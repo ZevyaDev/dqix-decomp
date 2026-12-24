@@ -2,12 +2,12 @@
 #include "Memory/SafeAllocator.h"
 
 struct AccoladeDisplayBufferSizes_ov023_021fd850 { unsigned int sizes_0_[4]; };
-extern struct AccoladeDisplayBufferSizes_ov023_021fd850 data_ov023_021fd850;
+extern struct AccoladeDisplayBufferSizes_ov023_021fd850 gAccoladeDisplayBufferSizes_ov023_021fd850;
 
 // USA: AllocateAccoladeDisplayBuffers_ov023_021eb080
 extern "C" ARM void AllocateAccoladeDisplayBuffers_ov023_021eb080(void* display, SafeAllocator* allocator) {
     if (allocator == NULL) return;
-    struct AccoladeDisplayBufferSizes_ov023_021fd850 bufferSizes = data_ov023_021fd850;
+    struct AccoladeDisplayBufferSizes_ov023_021fd850 bufferSizes = gAccoladeDisplayBufferSizes_ov023_021fd850;
     *(void**)display = allocator->Allocate(0x50);
     for (int i = 0; i < 4; i++) {
         SafeAllocator* bufferAllocator = &((SafeAllocator*)(*(void**)display))[i];

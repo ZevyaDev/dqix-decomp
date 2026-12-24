@@ -22,23 +22,23 @@ extern int data_020eeccc[];
 #define LDBL_MIN 0x1.0000000000000P-1022L
 #define LDBL_MAX 0x1.fffffffffffffP1023L
 
-extern const unsigned short data_020e69ac[128];
+extern const unsigned short gCharacterCodeClassTable_020e69ac[128];
 extern const unsigned char data_020e692c[128];
 
 static inline int inline_020042a8_3(int arg0) {
-    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(data_020e69ac[arg0] & 0x001);
+    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x001);
 }
 
 static inline int inline_02001bdc(int arg0) {
-    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(data_020e69ac[arg0] & 0x008);
+    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x008);
 }
 
 static inline int inline_020042a8_4(int arg0) {
-    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(data_020e69ac[arg0] & 0x100);
+    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x100);
 }
 
 static inline int inline_020042a8(int arg0) {
-    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(data_020e69ac[arg0] & 0x400);
+    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x400);
 }
 
 static inline int inline_020042a8_2(int arg0) {

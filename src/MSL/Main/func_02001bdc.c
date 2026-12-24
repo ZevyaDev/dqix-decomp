@@ -43,10 +43,10 @@ typedef char* Type_02001bdc;
 #define __fourbytealign(n) ((((unsigned int)(n)) + 3U) & ~3U)
 #define va_arg(ap, type) (*(type*)((ap += __fourbytealign(sizeof(type))) - __fourbytealign(sizeof(type))))
 
-extern const unsigned short data_020e69ac[128];
+extern const unsigned short gCharacterCodeClassTable_020e69ac[128];
 
 static inline int inline_02001bdc(int arg0) {
-    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(data_020e69ac[arg0] & 0x008);
+    return ((arg0 < 0) || (arg0 >= 128)) ? 0 : (int)(gCharacterCodeClassTable_020e69ac[arg0] & 0x008);
 }
 
 // USA: func_02001bdc

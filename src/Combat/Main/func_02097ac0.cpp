@@ -15,15 +15,15 @@ struct Struct_021098e0 {
     void* pLayoutId_0_;
     void* pBankSwitch_4_;
 };
-extern struct Struct_021098e0 data_021098e0;
+extern struct Struct_021098e0 gVRAMBankScriptContext_021098e0;
 extern int data_020f14dc;
 
 // USA: RunVRAMBankScript_02097ac0
 extern "C" ARM void RunVRAMBankScript_02097ac0(void* bankSwitch, void* layoutId, struct Struct_02013fb4* scriptData, int scriptSize) {
     char script[0x430];
     if (scriptData != 0 && scriptSize != 0) {
-        data_021098e0.pBankSwitch_4_ = bankSwitch;
-        data_021098e0.pLayoutId_0_ = &layoutId;
+        gVRAMBankScriptContext_021098e0.pBankSwitch_4_ = bankSwitch;
+        gVRAMBankScriptContext_021098e0.pLayoutId_0_ = &layoutId;
         ((Script*)((struct Struct_0201f040*)script))->Initialize();
         ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f14dc);
         ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptData, scriptSize);

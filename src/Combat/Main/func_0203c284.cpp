@@ -47,11 +47,11 @@ struct Struct_0203c1c8 {
     short entryIndex;
 #endif
 };
-extern Struct_0203bdf4* data_02105244;
-extern "C" int func_020d2ff0(const char* string);
+extern Struct_0203bdf4* gSpriteTextManager_02105244;
+extern "C" int func_020d2ff0(const char* arg0);
 
 extern "C" ARM int func_0203c284(const Struct_0203c1c8* arg0) {
-    Struct_0203bdf4* var0 = data_02105244;
+    Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
     if (var0 == NULL) return 0;
     Struct_0203bdf4_2* var1;
     int var2 = 0;
@@ -70,7 +70,7 @@ extern "C" ARM int func_0203c284(const Struct_0203c1c8* arg0) {
 }
 #else
 
-extern void* data_02105244;
+extern void* gSpriteTextManager_02105244;
 
 struct Struct_0203c284 {
     char unknown_0_[0x21];
@@ -80,7 +80,7 @@ struct Struct_0203c284 {
 
 // USA: func_0203c284
 extern "C" ARM unsigned char func_0203c284(char* arg0) {
-    char* var6 = (char*)data_02105244;
+    char* var6 = (char*)gSpriteTextManager_02105244;
     if (var6 == NULL) return 0;
     {
         struct Struct_0203c284* var7 = (struct Struct_0203c284*)(var6 + 4);

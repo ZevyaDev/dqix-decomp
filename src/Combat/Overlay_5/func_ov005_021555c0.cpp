@@ -1,7 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define data_ov005_0215cbd4 data_ov005_0215dfb4
-#define data_ov005_0215cd60 data_ov005_0215e140
 #define data_ov014_02189480 data_ov014_0218a2c0
 #define data_ov014_02189498 data_ov014_0218a2d8
 #define data_ov015_02193fe0 data_ov015_02194b20
@@ -20,7 +19,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" signed char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 
-extern "C" unsigned char data_ov005_0215cd60[8];
+extern "C" unsigned char gEquipMenuItemCategories_ov005_0215cd60[8];
 
 struct Struct_ov005_02153ba4 {
     short itemId_0_;
@@ -45,8 +44,8 @@ struct Struct_ov005_02153954 {
 // USA: FillEquipMenuItemGrid_ov005_021555c0
 extern "C" ARM void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equipMenuUI) {
     char* party = (char*)GetParty_02010828(GameState::GetInstance());
-    short* itemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)(party + 0x1d4), data_ov005_0215cd60[equipMenuUI->unknown_3dbc_]);
-    signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd60[equipMenuUI->unknown_3dbc_]);
+    short* itemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)(party + 0x1d4), gEquipMenuItemCategories_ov005_0215cd60[equipMenuUI->unknown_3dbc_]);
+    signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd60[equipMenuUI->unknown_3dbc_]);
     signed char page = equipMenuUI->unknown_3dbd_;
     for (int i = 0; i < 16; i++) {
         Struct_ov005_02153ba4* cell = &equipMenuUI->unknown_2d90_[i + 8];

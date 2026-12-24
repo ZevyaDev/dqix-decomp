@@ -12,17 +12,17 @@ struct Struct_0209bb6c {
     int isSearching_10_;
     int isCollecting_14_;
 };
-extern struct Struct_0209bb6c* data_02109bb0;
+extern struct Struct_0209bb6c* gFieldEncounterScriptContext_02109bb0;
 
 // USA: RunStartFieldEncounterSectionCommand_0209bb6c
 extern "C" ARM int RunStartFieldEncounterSectionCommand_0209bb6c(struct Struct_0201c1c8* params, int numParams) {
     int fromChapter, fromStep, toChapter, toStep;
 
-    data_02109bb0->isCollecting_14_ = 0;
-    if (data_02109bb0->isSearching_10_ == 0) return 1;
+    gFieldEncounterScriptContext_02109bb0->isCollecting_14_ = 0;
+    if (gFieldEncounterScriptContext_02109bb0->isSearching_10_ == 0) return 1;
     {
         int sectionZoneId = ((Script::Parameter*)params)->ToInt();
-        if (sectionZoneId != data_02109bb0->zoneId_4_) return 1;
+        if (sectionZoneId != gFieldEncounterScriptContext_02109bb0->zoneId_4_) return 1;
     }
 
     fromChapter = 0;
@@ -39,15 +39,15 @@ extern "C" ARM int RunStartFieldEncounterSectionCommand_0209bb6c(struct Struct_0
     {
         int rangeStart = fromChapter * 100 + fromStep;
         int rangeEnd = toChapter * 100 + toStep;
-        int chapterStep = data_02109bb0->storyChapter_8_ * 100 + data_02109bb0->storyStep_c_;
+        int chapterStep = gFieldEncounterScriptContext_02109bb0->storyChapter_8_ * 100 + gFieldEncounterScriptContext_02109bb0->storyStep_c_;
 
         if (fromChapter == 0 && fromStep == 0 && toChapter == 0 && toStep == 0) {
-            data_02109bb0->isCollecting_14_ = 1;
-            data_02109bb0->pGroups_0_->groupCount_c0_ = 0;
+            gFieldEncounterScriptContext_02109bb0->isCollecting_14_ = 1;
+            gFieldEncounterScriptContext_02109bb0->pGroups_0_->groupCount_c0_ = 0;
         } else if (rangeStart <= chapterStep && chapterStep <= rangeEnd) {
-            data_02109bb0->isCollecting_14_ = 1;
-            data_02109bb0->isSearching_10_ = 0;
-            data_02109bb0->pGroups_0_->groupCount_c0_ = 0;
+            gFieldEncounterScriptContext_02109bb0->isCollecting_14_ = 1;
+            gFieldEncounterScriptContext_02109bb0->isSearching_10_ = 0;
+            gFieldEncounterScriptContext_02109bb0->pGroups_0_->groupCount_c0_ = 0;
         }
     }
     return 1;

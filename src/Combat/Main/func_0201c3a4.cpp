@@ -13,7 +13,7 @@ struct Struct_020fdc14_3 {
     char unknown_0_[8];
     struct Struct_0201c470_2* unknown_8_;
 };
-extern struct Struct_020fdc14_3 data_020fdc14;
+extern struct Struct_020fdc14_3 gMapListScriptContext_020fdc14;
 
 // USA: func_0201c3a4
 extern "C" ARM int func_0201c3a4(struct Struct_0201c3a4* arg0) {
@@ -21,6 +21,6 @@ extern "C" ARM int func_0201c3a4(struct Struct_0201c3a4* arg0) {
     void* var1 = (void*)((Script::Parameter*)arg0)->ToString();
     memset(&var0, 0, 0x1f);
     strcpy((char*)&var0, (char*)var1);
-    func_0201c470(data_020fdc14.unknown_8_, &var0);
+    func_0201c470(gMapListScriptContext_020fdc14.unknown_8_, &var0);
     return 1;
 }

@@ -11,4 +11,4 @@ struct Struct_020fdc60 {
 
 extern "C" void HidePartyMemberPanel_0201fbe0(Struct_020fdc60 *panel, int isForced);
 
-extern Struct_020fdc60 data_020fdc60[4];
+extern Struct_020fdc60 gPartyMemberPanels_020fdc60[4];

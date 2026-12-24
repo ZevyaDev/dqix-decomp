@@ -32,7 +32,7 @@ struct Struct_0207f158 {
 };
 struct Struct_0207f158_2;
 extern "C" void AppendMenuLayoutTextEntry_0207f5d0(Struct_0207f158_2*, Struct_0207f158*);
-extern void* data_02108ee0[2];
+extern void* gMenuLayoutTextScriptContext_02108ee0[2];
 
 // USA: RunAppendMenuLayoutTextEntryCommand_0207f158
 extern "C" ARM int RunAppendMenuLayoutTextEntryCommand_0207f158(Script::Parameter* params) {
@@ -101,6 +101,6 @@ extern "C" ARM int RunAppendMenuLayoutTextEntryCommand_0207f158(Script::Paramete
         textEntry.unknown_10_ = params[8].ToInt();
         break;
     }
-    AppendMenuLayoutTextEntry_0207f5d0((Struct_0207f158_2*)data_02108ee0[1], &textEntry);
+    AppendMenuLayoutTextEntry_0207f5d0((Struct_0207f158_2*)gMenuLayoutTextScriptContext_02108ee0[1], &textEntry);
     return 1;
 }

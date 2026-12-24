@@ -14,16 +14,16 @@ struct Struct_ov031_0223e120 {
 };
 
 extern "C" void FreeAndClearPointer_ov031_0223cf70(void** pointer);
-extern "C" Struct_ov031_0223e120* data_ov031_02290d9c;
+extern "C" Struct_ov031_0223e120* gTaskLists_ov031_02290d9c;
 namespace DuplicatePool {
-    extern "C" Struct_ov031_0223e120* data_ov031_02290d9c;
+    extern "C" Struct_ov031_0223e120* gTaskLists_ov031_02290d9c;
 }
 
 // USA: func_ov031_0223e120
 extern "C" ARM void func_ov031_0223e120(void) {
 	for (int var0 = 0; var0 < 2; var0++) {
-		((Type_ov031_0223e120)func_ov031_0223d884)(data_ov031_02290d9c[var0].unknown_8_);
-		((Type_ov031_0223e120)func_ov031_0223bf2c)(data_ov031_02290d9c[var0].unknown_0_);
+		((Type_ov031_0223e120)func_ov031_0223d884)(gTaskLists_ov031_02290d9c[var0].unknown_8_);
+		((Type_ov031_0223e120)func_ov031_0223bf2c)(gTaskLists_ov031_02290d9c[var0].unknown_0_);
 	}
-	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::data_ov031_02290d9c);
+	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gTaskLists_ov031_02290d9c);
 }

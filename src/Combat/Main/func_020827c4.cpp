@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" unsigned char data_020e8bd8[];
+extern "C" unsigned char gDefaultAppearanceEquipmentItemIds_020e8bd8[];
 
 struct Appearance_020827c4 {
     unsigned char unknown_0_[0x14];
@@ -14,7 +14,7 @@ struct Appearance_020827c4 {
 
 // USA: InitAppearance_020827c4
 extern "C" ARM void InitAppearance_020827c4(struct Appearance_020827c4* appearance) {
-    memcpy(appearance, data_020e8bd8, 0x14);
+    memcpy(appearance, gDefaultAppearanceEquipmentItemIds_020e8bd8, 0x14);
     appearance->unknown_14_ = appearance->unknown_14_ & ~1;
     appearance->unknown_14_ = (appearance->unknown_14_ & ~0xE) | 4;
     appearance->unknown_14_ = appearance->unknown_14_ & ~0xF0;

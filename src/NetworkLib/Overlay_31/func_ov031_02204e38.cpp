@@ -32,7 +32,7 @@ struct Struct_ov031_022496c4 {
 	char unknown_6_[0x12];
 };
 extern Struct_ov031_022496c4 data_ov031_022496c4;
-extern int data_ov031_0224c9d0;
+extern int gLocalIPAddress_ov031_0224c9d0;
 
 struct Struct_ov031_02204e38_2 {
 	int unknown_0_;
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov031_02204e38(void) {
 	data_ov031_022496c4.unknown_2_ = var4;
 	data_ov031_022496c4.unknown_4_ = var4 / 2;
 	var0->unknown_24_ = var3 - 0x28;
-	data_ov031_0224c9d0 = 0;
+	gLocalIPAddress_ov031_0224c9d0 = 0;
 
 	var5 = Enum_ov031_02204e38_1;
 	if (var1->unknown_0_ != 0) {

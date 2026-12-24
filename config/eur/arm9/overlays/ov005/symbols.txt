@@ -111,7 +111,7 @@ data_ov005_0215cd40 kind:data(any) addr:0x0215cd40
 data_ov005_0215cd48 kind:data(any) addr:0x0215cd48
 data_ov005_0215cd50 kind:data(any) addr:0x0215cd50
 data_ov005_0215cd58 kind:data(any) addr:0x0215cd58
-data_ov005_0215cd60 kind:data(any) addr:0x0215cd60
+gEquipMenuItemCategories_ov005_0215cd60 kind:data(any) addr:0x0215cd60
 data_ov005_0215cd68 kind:data(any) addr:0x0215cd68
 data_ov005_0215cd74 kind:data(any) addr:0x0215cd74
 data_ov005_0215cdb4 kind:data(any) addr:0x0215cdb4

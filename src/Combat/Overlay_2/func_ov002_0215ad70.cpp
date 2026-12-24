@@ -19,12 +19,11 @@ extern "C" void SetTextWindowEntryRect_0204c654(TextWindow_0204c654 *textWindow,
 #if defined(jpn)
 enum { Enum_ov002_0215ad70_3784 = 0xe20, Enum_ov002_0215ad70_6760 = 0x19c0, Enum_ov002_0215ad70_7174 = 0x1ace,
        Enum_ov002_0215ad70_28 = 0x1d, Enum_ov002_0215ad70_29 = 0x1e, Enum_ov002_0215ad70_22 = 0x18, Enum_ov002_0215ad70_17 = 0x13, Enum_ov002_0215ad70_20 = 0x16 };
-#define data_ov002_0216c98a data_ov002_0216cfe6
 #else
 enum { Enum_ov002_0215ad70_3784 = 0xec8, Enum_ov002_0215ad70_6760 = 0x1a68, Enum_ov002_0215ad70_7174 = 0x1c06,
        Enum_ov002_0215ad70_28 = 0x1c, Enum_ov002_0215ad70_29 = 0x1d, Enum_ov002_0215ad70_22 = 0x16, Enum_ov002_0215ad70_17 = 0x11, Enum_ov002_0215ad70_20 = 0x14 };
 #endif
-extern Struct_ov002_0216c98a data_ov002_0216c98a;
+extern Struct_ov002_0216c98a gColorSwatchOffsets_ov002_0216c98a;
 
 namespace {
 struct Struct_ov002_0215ad70 {
@@ -48,7 +47,7 @@ extern "C" ARM void DrawColorWindowSprites_ov002_0215ad70(unsigned char *menuByt
     }
     int windowX             = static_cast<short>(window->tileX_ac_ * 8);
     int windowY             = static_cast<short>(window->tileY_ae_ * 8);
-    Struct_ov002_0216c98a swatchOffsets = data_ov002_0216c98a;
+    Struct_ov002_0216c98a swatchOffsets = gColorSwatchOffsets_ov002_0216c98a;
     unsigned char swatchNumber       = 0;
     unsigned short metatileIndex   = Enum_ov002_0215ad70_22;
     for (unsigned char row = 0; row < 4; row++) {
@@ -82,5 +81,5 @@ extern "C" ARM void DrawColorWindowSprites_ov002_0215ad70(unsigned char *menuByt
 }
 
 #if defined(jpn)
-#undef data_ov002_0216c98a
+#undef gColorSwatchOffsets_ov002_0216c98a
 #endif

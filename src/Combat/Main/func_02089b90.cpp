@@ -50,8 +50,8 @@ struct PresetScriptContext_02108efc_4 {
 };
 extern struct PresetScriptContext_02108efc_4 gPresetScriptContext_02108efc;
 
-extern int data_020e8c58[5][5][2];
-extern int data_020e8c5c[5][5][2];
+extern int gPresetWidthScales_020e8c58[5][5][2];
+extern int gPresetHeightScales_020e8c5c[5][5][2];
 
 struct Struct_02089b90 {
     int unknown_0_;
@@ -103,8 +103,8 @@ extern "C" ARM int RunAppendPresetEntryCommand_02089b90(struct Struct_02089b90* 
         params += 9;
         bodyType = ((Script::Parameter*)&recordParams[8])->ToInt();
         if (bodyType >= 0 && bodyType <= 5) {
-            entry.unknown_14_ = _fdiv(_fflt(data_020e8c58[entry.gender_8_][bodyType][0]), 4096.0f);
-            entry.unknown_18_ = _fdiv(_fflt(data_020e8c5c[entry.gender_8_][bodyType][0]), 4096.0f);
+            entry.unknown_14_ = _fdiv(_fflt(gPresetWidthScales_020e8c58[entry.gender_8_][bodyType][0]), 4096.0f);
+            entry.unknown_18_ = _fdiv(_fflt(gPresetHeightScales_020e8c5c[entry.gender_8_][bodyType][0]), 4096.0f);
         }
         for (i = 0; i < 10; i++) {
             entry.equipmentItemIds_1c_.itemIds_0_[i] = (short)((Script::Parameter*)params)->ToInt();

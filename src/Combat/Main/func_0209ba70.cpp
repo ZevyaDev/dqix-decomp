@@ -15,7 +15,7 @@ struct Struct_0209ba2c {
     int isCollecting_14_;
     int currentGroupId_18_;
 };
-extern struct Struct_0209ba2c* data_02109bb0;
+extern struct Struct_0209ba2c* gFieldEncounterScriptContext_02109bb0;
 
 struct Struct_0209ba70_2 {
     struct Struct_0201c1c8 unknown_0_;
@@ -25,7 +25,7 @@ struct Struct_0209ba70_2 {
 // USA: func_0209ba70
 extern "C" ARM int func_0209ba70(struct Struct_0209ba70_2* arg0) {
     struct Struct_0209ba70 var0;
-    if (data_02109bb0->isCollecting_14_ == 0) {
+    if (gFieldEncounterScriptContext_02109bb0->isCollecting_14_ == 0) {
         return 1;
     }
     *(int*)&var0 = ((Script::Parameter*)&arg0->unknown_0_)->ToInt();
@@ -37,6 +37,6 @@ extern "C" ARM int func_0209ba70(struct Struct_0209ba70_2* arg0) {
     if (var0.scale_2_ == 0) {
         var0.scale_2_ = 0x1000;
     }
-    AppendFieldEncounterMonster_0209be44(data_02109bb0->pGroups_0_, data_02109bb0->currentGroupId_18_, &var0);
+    AppendFieldEncounterMonster_0209be44(gFieldEncounterScriptContext_02109bb0->pGroups_0_, gFieldEncounterScriptContext_02109bb0->currentGroupId_18_, &var0);
     return 1;
 }

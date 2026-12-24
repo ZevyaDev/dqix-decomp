@@ -3,7 +3,6 @@
 
 #if defined(jpn)
 #define data_ov002_0216d10c data_ov002_0216d790
-#define data_ov002_0216d3b0 data_ov002_0216db30
 #define data_ov002_0216cb18 data_ov002_0216d120
 #define data_ov002_0216cb1c data_ov002_0216d124
 #define RG(u, j) (j)
@@ -28,7 +27,7 @@ struct Struct_ov002_0216cb18 {
 };
 
 extern Type_ov002_0215bba8 data_ov002_0216d10c[PAGES];
-extern unsigned int data_ov002_0216d3b0[2];
+extern unsigned int gMenuTextBuilderInitFlags_ov002_0216d3b0[2];
 extern Type_ov002_0215bba8 gNullMemberFunctionPointer_020e6d5c;
 extern Struct_ov002_0216cb18 data_ov002_0216cb18[];
 extern Struct_ov002_0216cb18 data_ov002_0216cb1c[];
@@ -67,7 +66,7 @@ extern "C" ARM void func_ov002_0215bba8(Struct_ov002_0215bba8_2 *arg0) {
         var2 = 1;
     }
     memset(*(void **) (var0 + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
-    if (!(data_ov002_0216d3b0[0] & 1)) {
+    if (!(gMenuTextBuilderInitFlags_ov002_0216d3b0[0] & 1)) {
         Type_ov002_0215bba8 var4      = gNullMemberFunctionPointer_020e6d5c;
         data_ov002_0216d10c[0]  = var4;
 #if defined(jpn)
@@ -89,7 +88,7 @@ extern "C" ARM void func_ov002_0215bba8(Struct_ov002_0215bba8_2 *arg0) {
         data_ov002_0216d10c[42] = var4;
         data_ov002_0216d10c[43] = var4;
 #endif
-        data_ov002_0216d3b0[0] |= 1;
+        gMenuTextBuilderInitFlags_ov002_0216d3b0[0] |= 1;
     }
     int var5 = *(int *) (var0 + 0x1000 + RG(0xbb8, 0xa80));
     if (data_ov002_0216d10c[var5] == 0) {

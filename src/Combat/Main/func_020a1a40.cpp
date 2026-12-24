@@ -18,14 +18,14 @@ void NitroVM_Initialize(NitroVM* vm);
 void DecompressAndStaticInitializeOverlay(const OverlayMetadata& overlay);
 extern "C" int func_020a1ccc(unsigned int arg0);
 
-extern volatile int data_01ffd348;
-extern volatile unsigned char data_01ffd344;
-extern volatile unsigned char data_01ffd340;
-extern signed char data_01ffd364;
-extern Mutex data_01ffd34c;
-extern struct OverlayMetadata data_01ffd394[35];
+extern volatile int gOverlaySlotSetIndex_01ffd348;
+extern volatile unsigned char gIsOverlayMutexEnabled_01ffd344;
+extern volatile unsigned char gIsOverlayLoadingOrUnloading_01ffd340;
+extern signed char gLoadedOverlayIds_01ffd364;
+extern Mutex gLoadedOverlaysMutex_01ffd34c;
+extern struct OverlayMetadata gOverlayMetadataTable_01ffd394[35];
 
-extern int data_020e8f20[][2];
+extern int gOverlaySlotTable_020e8f20[][2];
 
 // USA: func_020a1a40
 extern "C" ARM int func_020a1a40(unsigned int arg0) {
@@ -38,18 +38,18 @@ extern "C" ARM int func_020a1a40(unsigned int arg0) {
     NitroVM var6;
     bool var7;
     if (arg0 < 0x23) {
-        var1 = data_020e8f20;
-        var2 = data_01ffd348;
-        var3 = &data_01ffd364 + var2 * 6;
+        var1 = gOverlaySlotTable_020e8f20;
+        var2 = gOverlaySlotSetIndex_01ffd348;
+        var3 = &gLoadedOverlayIds_01ffd364 + var2 * 6;
         var4 = var3[var1[arg0][0]];
         if (var4 != (int)arg0) {
             func_020a1ccc(var4);
-            while (data_01ffd340) {
+            while (gIsOverlayLoadingOrUnloading_01ffd340) {
                 SleepOrCycleCurrentContext_020d9834(0);
             }
-            data_01ffd340 = 1;
+            gIsOverlayLoadingOrUnloading_01ffd340 = 1;
             LockResourceMutex();
-            var5 = &data_01ffd394[arg0];
+            var5 = &gOverlayMetadataTable_01ffd394[arg0];
             NitroVM_Initialize(&var6);
             var7 = LoadCompressedOverlay(*var5, &var6);
             UnlockResourceMutex();
@@ -65,17 +65,17 @@ extern "C" ARM int func_020a1a40(unsigned int arg0) {
                 NitroVM_FinishRead(&var6);
                 DecompressAndStaticInitializeOverlay(*var5);
                 UnlockResourceMutex();
-                data_01ffd340 = 0;
-                if (data_01ffd344) {
-                    LockMutex(&data_01ffd34c);
+                gIsOverlayLoadingOrUnloading_01ffd340 = 0;
+                if (gIsOverlayMutexEnabled_01ffd344) {
+                    LockMutex(&gLoadedOverlaysMutex_01ffd34c);
                 }
                 var3[var1[arg0][0]] = arg0;
-                if (data_01ffd344) {
-                    UnlockMutex(&data_01ffd34c);
+                if (gIsOverlayMutexEnabled_01ffd344) {
+                    UnlockMutex(&gLoadedOverlaysMutex_01ffd34c);
                 }
                 var0 = 1;
             } else {
-                data_01ffd340 = 0;
+                gIsOverlayLoadingOrUnloading_01ffd340 = 0;
             }
         } else {
             var0 = 1;

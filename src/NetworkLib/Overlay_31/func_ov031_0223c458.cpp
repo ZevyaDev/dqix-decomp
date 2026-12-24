@@ -22,11 +22,11 @@ extern "C" int func_ov031_0223db7c(int arg0, int arg1, int arg2, int* arg3);
 extern "C" int func_020b2054(int arg0, int arg1);
 extern "C" int func_020b1ec0(void* arg0, int arg1, int arg2, int arg3, int arg4);
 
-extern void* data_ov031_02290d38;
+extern void* gScreenTextSystem_ov031_02290d38;
 
 // USA: func_ov031_0223c458
 extern "C" ARM void* func_ov031_0223c458(int arg0, int arg1, int arg2, int arg3, void** arg4, int arg5) {
-    unsigned char* var0 = (unsigned char*)data_ov031_02290d38;
+    unsigned char* var0 = (unsigned char*)gScreenTextSystem_ov031_02290d38;
     Struct_ov031_0223c458* var1 = (Struct_ov031_0223c458*)func_ov031_0223bfa0(*(int*)(var0 + 0x670));
 
     var1->unknown1_2e_ = (unsigned char)arg1;
@@ -45,7 +45,7 @@ extern "C" ARM void* func_ov031_0223c458(int arg0, int arg1, int arg2, int arg3,
 
     var1->unknown_14_->unknown_4_(var1, 0);
 
-    void* var6 = data_ov031_02290d38;
+    void* var6 = gScreenTextSystem_ov031_02290d38;
     var1->unknown1_18_ = var1;
     var1->unknown_1c_ = (char*)var6 + arg5 * 8;
     var1->unknown_20_ = 1;

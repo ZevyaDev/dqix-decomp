@@ -19,7 +19,7 @@ struct Struct_ov031_0224e6a0 {
     int unknown_8_;
 };
 extern Struct_ov031_0224e6a0 gConnectionSettingsStorage_ov031_0224e6a0;
-extern unsigned char data_ov031_0224e6ac[];
+extern unsigned char gPackedWifiCredentials_ov031_0224e6ac[];
 extern "C" void* func_ov031_0221b8e4(void*);
 extern "C" int func_ov031_0221b6f0(int, int, int);
 extern "C" int func_ov031_0221b780(int, int, int);
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov031_0221aed8(void* arg0, Struct_ov031_0221aed8* arg1) 
             func_020c9be0();
             return 0;
         }
-        VectorizedInvertedMemcpy(data_ov031_0224e6ac, arg1->unknown_f0_, 14);
+        VectorizedInvertedMemcpy(gPackedWifiCredentials_ov031_0224e6ac, arg1->unknown_f0_, 14);
         arg1->unknown_fe_ = func_020d1cc8(arg1->unknown_200_, arg1->unknown_0_, 0xfe);
         do {
             func_ov031_0221b780(var1, 0x100, (int)arg1);

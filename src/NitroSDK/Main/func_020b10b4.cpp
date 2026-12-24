@@ -6,7 +6,7 @@ struct Struct_020e91e0 {
     unsigned char unknown_1_;
 };
 
-extern Struct_020e91e0 data_020e91e0[4][4];
+extern Struct_020e91e0 gFittingOBJSizeShifts_020e91e0[4][4];
 
 static inline unsigned int inline_020b10b4(unsigned int arg0) {
     asm {
@@ -23,7 +23,7 @@ static inline Struct_020e91e0* inline_020b10b4_3(int arg0, int arg1) {
     int var0 = (arg0 >= 8) ? 3 : inline_020b10b4_2((unsigned long)arg0);
     int var1 = (arg1 >= 8) ? 3 : inline_020b10b4_2((unsigned long)arg1);
 
-    return &data_020e91e0[var1][var0];
+    return &gFittingOBJSizeShifts_020e91e0[var1][var0];
 }
 
 // USA: func_020b10b4

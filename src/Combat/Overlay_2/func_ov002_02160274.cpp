@@ -12,7 +12,7 @@ extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg
 #else
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
-extern "C" unsigned char data_ov002_0216c9f9[];
+extern "C" unsigned char gSkillPointsWindowIds_ov002_0216c9f9[];
 
 struct Struct_ov002_02155960_2;
 struct Struct_ov002_02155960_3;
@@ -94,7 +94,7 @@ extern "C" ARM void OpenSkillPointsWindows_ov002_02160274(char *menu) {
         int x = miscWindow->unknown_ac_ + miscWindow->unknown_a8_;
         for (int i = 0; i < 2; i++) {
             struct Struct_ov002_02155960_4 *window = FindTextWindow_0205d81c(
-                (struct Struct_ov002_02155960_2 *) (menu + 0x2c8 + 0xc00), data_ov002_0216c9f9[i]);
+                (struct Struct_ov002_02155960_2 *) (menu + 0x2c8 + 0xc00), gSkillPointsWindowIds_ov002_0216c9f9[i]);
             if (window != NULL) {
                 inline_ov002_02160274_2(window, x, window->unknown_ae_);
             }

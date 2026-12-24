@@ -23,21 +23,19 @@ extern "C" void AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int func_02042084(char *arg0, char *arg1, int arg2, int arg3);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 
-extern Struct_ov002_0216caa4 data_ov002_0216caa4;
-extern Struct_ov002_0216ca88 data_ov002_0216ca88;
+extern Struct_ov002_0216caa4 gPartyTrickEntryYPositions_ov002_0216caa4;
+extern Struct_ov002_0216ca88 gPartyTrickEntrySlots_ov002_0216ca88;
 
 // USA: BuildPartyTricksWindowText_ov002_021607cc
 #if defined(jpn)
 extern "C" int AppendHorizontalLineTag_02041cc0(char *arg0, int arg1);
-extern Struct_ov002_0216caa4 data_ov002_0216d0d0;
-extern Struct_ov002_0216ca88 data_ov002_0216d0b4;
-#define data_ov002_0216caa4 data_ov002_0216d0d0
-#define data_ov002_0216ca88 data_ov002_0216d0b4
+extern Struct_ov002_0216caa4 gPartyTrickEntryYPositions_ov002_0216caa4;
+extern Struct_ov002_0216ca88 gPartyTrickEntrySlots_ov002_0216ca88;
 extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *menu, char *buffer, int hasFrame) {
     if (buffer == NULL) return;
     GameState::GetInstance();
     int cursorIndex        = *(short *) (menu + 0x1ad2);
-    Struct_ov002_0216caa4 rowY = data_ov002_0216caa4;
+    Struct_ov002_0216caa4 rowY = gPartyTrickEntryYPositions_ov002_0216caa4;
     if (hasFrame) {
         AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
@@ -46,7 +44,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     char *title = ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString(0x1194));
     AppendText_02042058(buffer, title);
     AppendHorizontalLineTag_02041cc0(buffer, 0x11);
-    Struct_ov002_0216ca88 slotOffsets = data_ov002_0216ca88;
+    Struct_ov002_0216ca88 slotOffsets = gPartyTrickEntrySlots_ov002_0216ca88;
     char entryText[0x40];
     int i;
     for (i = 0; i < 7; i++) {
@@ -80,7 +78,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     if (buffer == NULL) return;
     GameState::GetInstance();
     int cursorIndex        = *(short *) (menu + 0x1c0a);
-    Struct_ov002_0216caa4 rowY = data_ov002_0216caa4;
+    Struct_ov002_0216caa4 rowY = gPartyTrickEntryYPositions_ov002_0216caa4;
     if (hasFrame) {
         AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
@@ -90,7 +88,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
     AppendXPositionTag_02041a28(buffer, (0x98 - func_020420e8(title, 0)) >> 1);
     AppendText_02042058(buffer, title);
     AppendHorizontalLineTag_02041cc0(buffer, 0x11);
-    Struct_ov002_0216ca88 slotOffsets = data_ov002_0216ca88;
+    Struct_ov002_0216ca88 slotOffsets = gPartyTrickEntrySlots_ov002_0216ca88;
     char entryText[0x40];
     int i;
     for (i = 0; i < 7; i++) {

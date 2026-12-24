@@ -10,7 +10,7 @@ struct Struct_ov031_0223b870 {
     void* unknown_220_;
     void* unknown_224_;
 };
-extern Struct_ov031_0223b870* data_ov031_02290d28;
+extern Struct_ov031_0223b870* gOAMRangeAllocators_ov031_02290d28;
 extern Struct_ov031_0223b870* data_ov031_02290d28_arg;
 
 static inline void inline_ov031_0223b870(void* arg0) {
@@ -29,8 +29,8 @@ extern "C" ARM void func_ov031_0223b870() {
     int var0 = 0;
     unsigned int var1 = 0;
     do {
-        inline_ov031_0223b870(((Struct_ov031_0223b870*)((char*)data_ov031_02290d28 + var1))->unknown_220_);
-        inline_ov031_0223b870_2(((Struct_ov031_0223b870*)((char*)data_ov031_02290d28 + var1))->unknown_224_);
+        inline_ov031_0223b870(((Struct_ov031_0223b870*)((char*)gOAMRangeAllocators_ov031_02290d28 + var1))->unknown_220_);
+        inline_ov031_0223b870_2(((Struct_ov031_0223b870*)((char*)gOAMRangeAllocators_ov031_02290d28 + var1))->unknown_224_);
         var0++;
         var1 += sizeof(Struct_ov031_0223b870);
     } while (var0 < 2);

@@ -42,8 +42,8 @@ struct Struct_ov024_021fe7e0 {
     int unknown_0_[8];
 };
 
-extern const struct Struct_ov024_021fe6f8 data_ov024_021fe6f8;
-extern const struct Struct_ov024_021fe7e0 data_ov024_021fe7e0;
+extern const struct Struct_ov024_021fe6f8 gInitialAllyCombatantIndices_ov024_021fe6f8;
+extern const struct Struct_ov024_021fe7e0 gInitialCandidateCombatantIndices_ov024_021fe7e0;
 
 struct Struct_ov024_021e9b74* GetCombatantByID(int unused, int id);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
@@ -85,7 +85,7 @@ extern "C" ARM int func_ov024_021e9b74(struct Struct_ov024_021e9b74_2* arg0, int
     var3 = (struct Random*)arg0->unknown_10_;
     var0 = arg0->unknown_c_;
     if (arg3->unknown_10_ & 0x1000) {
-        struct Struct_ov024_021fe6f8 var5 = data_ov024_021fe6f8;
+        struct Struct_ov024_021fe6f8 var5 = gInitialAllyCombatantIndices_ov024_021fe6f8;
         int var6 = arg2->unknown_0_ >= 0 && arg2->unknown_0_ <= 3;
         int var7;
         if (var6) {
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov024_021e9b74(struct Struct_ov024_021e9b74_2* arg0, int
         } else {
             var7 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_10_, var5.unknown_0_, 8, 1);
         }
-        struct Struct_ov024_021fe7e0 var8 = data_ov024_021fe7e0;
+        struct Struct_ov024_021fe7e0 var8 = gInitialCandidateCombatantIndices_ov024_021fe7e0;
         var1 = 0;
         for (var2 = 0; var2 < var7; var2++) {
             struct Struct_ov024_021e9b74* var9 = GetCombatantByID(arg0->unknown_10_, var5.unknown_0_[var2]);

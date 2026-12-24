@@ -59,9 +59,9 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void UpdateGameStateCamera_ov017_021959ec(void*);
 extern "C" Struct_ov003_02174114* GetMessageWindow_020421a0();
 
-extern Vector3fix data_ov017_021d6408;
-extern Vector3fix data_ov017_021d6414;
-extern int data_ov017_021d8340;
+extern Vector3fix gField2DCameraTarget_ov017_021d6408;
+extern Vector3fix gField2DCameraUpVector_ov017_021d6414;
+extern int gIsFieldTouchHeld_ov017_021d8340;
 extern int data_ov017_021d8344;
 extern int data_ov017_021d834c;
 extern int data_ov017_021d8348;
@@ -75,10 +75,10 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     gameState->GetTickCount();
 
-    Vector3fix targetPosition = data_ov017_021d6408;
+    Vector3fix targetPosition = gField2DCameraTarget_ov017_021d6408;
     Vector3fix eyePosition;
     __clear(&eyePosition, sizeof(eyePosition));
-    Vector3fix upDirection = data_ov017_021d6414;
+    Vector3fix upDirection = gField2DCameraUpVector_ov017_021d6414;
 
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
@@ -117,13 +117,13 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
     if (TestFlags04((GameResources*)(resources->unknown_0_), 0x80) == 0 && resources->unknown_3658_ == 0 && currentLeader != NULL &&
         (IsControllable_02039820(currentLeader) != 0 || IsOnLadder_02039d7c((char*)currentLeader) != 0)) {
         if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) {
-            if (data_ov017_021d8340 == 0) {
-                data_ov017_021d8340 = 1;
+            if (gIsFieldTouchHeld_ov017_021d8340 == 0) {
+                gIsFieldTouchHeld_ov017_021d8340 = 1;
                 g_touchInput.GetTouchPoint(&data_ov017_021d8344, &data_ov017_021d834c);
             }
             g_touchInput.GetTouchPoint(&data_ov017_021d8348, &data_ov017_021d8350);
         } else {
-            data_ov017_021d8340 = 0;
+            gIsFieldTouchHeld_ov017_021d8340 = 0;
         }
         func_02096824(resources->unknown_4328_);
     }

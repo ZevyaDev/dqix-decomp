@@ -30,7 +30,7 @@ struct Struct_0209c008 {
     unsigned short zoneId_6_;
     int isSearching_8_;
 };
-extern struct Struct_0209c008* data_02109bc8;
+extern struct Struct_0209c008* gZoneMonsterIdsScriptContext_02109bc8;
 
 // USA: RunZoneMonsterIdsScript_0209c008
 extern "C" ARM void RunZoneMonsterIdsScript_0209c008(void* monsterIds, struct Struct_02013fb4* fileData, int fileSize, int zoneId, int storyChapter, int storyStep) {
@@ -39,7 +39,7 @@ extern "C" ARM void RunZoneMonsterIdsScript_0209c008(void* monsterIds, struct St
     context.chapterStep_4_ = storyChapter * 100 + storyStep;
     context.zoneId_6_ = zoneId;
     context.isSearching_8_ = 1;
-    data_02109bc8 = &context;
+    gZoneMonsterIdsScriptContext_02109bc8 = &context;
 
     struct Struct_0201f040 runner;
     ((Script*)&runner)->Initialize();

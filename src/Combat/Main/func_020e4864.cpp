@@ -6,8 +6,8 @@
 #endif
 extern "C" int func_020d2ff0(const char*);
 extern char data_020f2d2c[][11];
-extern signed char data_020eeab0[][8];
-extern char data_020ee9d8[][3];
+extern signed char gInflectionEndingIndices_020eeab0[][8];
+extern char gInflectionEndings_020ee9d8[][3];
 // USA: ExpandInflectionTags_020e4864
 extern "C" ARM void ExpandInflectionTags_020e4864(const char* text, char* buffer, int isIndefinite, int, int, int grammaticalCase) {
     int endingLength;
@@ -21,8 +21,8 @@ extern "C" ARM void ExpandInflectionTags_020e4864(const char* text, char* buffer
                 int tagLength = func_020d2ff0(data_020f2d2c[i]);
                 if (memcmp(text + 1, data_020f2d2c[i], tagLength) == 0) {
                     if (isIndefinite >= 0 && grammaticalCase >= 0) {
-                        int endingOffset = data_020eeab0[i][isIndefinite + grammaticalCase * 2] * 3;
-                        const char* endings = (const char*)data_020ee9d8;
+                        int endingOffset = gInflectionEndingIndices_020eeab0[i][isIndefinite + grammaticalCase * 2] * 3;
+                        const char* endings = (const char*)gInflectionEndings_020ee9d8;
                         endingLength = func_020d2ff0(endings + endingOffset);
                         memcpy(buffer, endings + endingOffset, endingLength);
                         buffer += endingLength;

@@ -34,7 +34,7 @@ extern "C" void ClearCombatantPath_02048c90(Combatant_02048c90*);
 extern "C" struct CellPosition_02048cf0 GetCellPosition_ov000_0216f74c(int* cell);
 struct Vector3i;
 
-extern Struct_020e7b48 data_020e7b48;
+extern Struct_020e7b48 gInitialCombatantCellPosition_020e7b48;
 
 // USA: PlaceCombatantOnCell_02048cf0
 extern "C" ARM void PlaceCombatantOnCell_02048cf0(struct Combatant_02048cf0_3* combatant, int isCurrentCellKept) {
@@ -50,7 +50,7 @@ extern "C" ARM void PlaceCombatantOnCell_02048cf0(struct Combatant_02048cf0_3* c
     }
     if (cell != 0xff) {
         struct CellPosition_02048cf0 cellPosition = GetCellPosition_ov000_0216f74c(&cell);
-        struct Struct_020e7b48 position = data_020e7b48;
+        struct Struct_020e7b48 position = gInitialCombatantCellPosition_020e7b48;
         position.unknown_0_[0] = cellPosition.x_0_;
         position.unknown_0_[2] = cellPosition.z_4_;
         unsigned int flags = combatant->pBattleState_13c_->flags_20_;

@@ -6,7 +6,7 @@ struct Struct_0209af58 {
     int fieldEncounterGroups_4_;
     int isCollecting_8_;
 };
-extern struct Struct_0209af58* data_02109bac;
+extern struct Struct_0209af58* gBattleEncounterScriptContext_02109bac;
 
 struct Struct_0201f040;
 
@@ -23,10 +23,10 @@ extern "C" ARM void RunBattleEncounterScript_0209af58(void* battleEncounterGroup
         struct Struct_0209af58 context;
         char runner[0x430];
 
-        data_02109bac = &context;
-        data_02109bac->pBattleEncounterGroups_0_ = battleEncounterGroups;
-        data_02109bac->fieldEncounterGroups_4_ = fieldEncounterGroups;
-        data_02109bac->isCollecting_8_ = 0;
+        gBattleEncounterScriptContext_02109bac = &context;
+        gBattleEncounterScriptContext_02109bac->pBattleEncounterGroups_0_ = battleEncounterGroups;
+        gBattleEncounterScriptContext_02109bac->fieldEncounterGroups_4_ = fieldEncounterGroups;
+        gBattleEncounterScriptContext_02109bac->isCollecting_8_ = 0;
 
         ((Script*)((struct Struct_0201f040*)runner))->Initialize();
         ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f1680);

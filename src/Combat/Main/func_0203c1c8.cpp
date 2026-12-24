@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0203bdf4;
-extern Struct_0203bdf4* data_02105244;
+extern Struct_0203bdf4* gSpriteTextManager_02105244;
 
 struct Struct_0203c1c8 {
 #if defined(jpn)
@@ -43,7 +43,7 @@ extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0, int arg1) {
 #else
 extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0) {
 #endif
-    if (data_02105244 == NULL) return;
+    if (gSpriteTextManager_02105244 == NULL) return;
 
 #if defined(jpn)
     int var0 = func_0203c284(arg0);
@@ -62,10 +62,10 @@ extern "C" ARM void func_0203c1c8(Struct_0203c1c8* arg0) {
     }
 
 #if defined(jpn)
-    func_0203c4d0(data_02105244, arg1, arg0->unknown_0_, arg0->unknown_34_,
+    func_0203c4d0(gSpriteTextManager_02105244, arg1, arg0->unknown_0_, arg0->unknown_34_,
                   arg0->unknown_10_, arg0->unknown_30_0_, var2, var3,
                   arg0->unknown_8_, arg0->unknown_20_, arg0->unknown_1c_);
 #else
-    func_0203c4d0(data_02105244, arg0->unknown_14_, arg0->unknown_10_, var2, var3, arg0->unknown_8_);
+    func_0203c4d0(gSpriteTextManager_02105244, arg0->unknown_14_, arg0->unknown_10_, var2, var3, arg0->unknown_8_);
 #endif
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void SetSoundGroupVolume_020bbf34(int groupIndex, int volume);
-extern float data_020e7dd4[];
+extern float gSoundEffectVolumeScales_020e7dd4[];
 
 struct SoundEffectManager_0205e944 {
     unsigned char unknown_0_[0xc8];
@@ -15,7 +15,7 @@ extern "C" ARM void SetSoundEffectVolume_0205e944(SoundEffectManager_0205e944* m
     int groupVolume;
     manager->volume_c8_ = volume;
     scaledVolume = (float)volume;
-    scaledVolume = scaledVolume * data_020e7dd4[manager->volumeLevel_cc_ - 1];
+    scaledVolume = scaledVolume * gSoundEffectVolumeScales_020e7dd4[manager->volumeLevel_cc_ - 1];
     groupVolume = (int)scaledVolume;
     SetSoundGroupVolume_020bbf34(0xa, groupVolume);
     SetSoundGroupVolume_020bbf34(0xb, groupVolume);

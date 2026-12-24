@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern unsigned char data_ov031_02248998[];
-extern int* data_ov031_02250bf0;
+extern int* gCursorSprites_ov031_02250bf0;
 
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" int CreateSprite_ov031_0223be70(int isSubScreen, int spriteId, int isFromFront);
@@ -21,10 +21,10 @@ extern "C" ARM void func_ov031_02223720(int arg0, int arg1, int arg2, int arg3) 
 	int var5 = var3;
 	do {
 		int var6 = CreateSprite_ov031_0223be70(var2, *var0++, var3);
-		data_ov031_02250bf0[var1] = var6;
-		SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)data_ov031_02250bf0[var1], var4, var5);
+		gCursorSprites_ov031_02250bf0[var1] = var6;
+		SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gCursorSprites_ov031_02250bf0[var1], var4, var5);
 		var1++;
 	} while (var1 < 2);
-	SetSpritePosition_ov031_0223bbd8((void*)data_ov031_02250bf0[0], -1, arg1, arg3);
-	SetSpritePosition_ov031_0223bbd8((void*)data_ov031_02250bf0[1], -1, arg2, arg3);
+	SetSpritePosition_ov031_0223bbd8((void*)gCursorSprites_ov031_02250bf0[0], -1, arg1, arg3);
+	SetSpritePosition_ov031_0223bbd8((void*)gCursorSprites_ov031_02250bf0[1], -1, arg2, arg3);
 }

@@ -23,22 +23,22 @@ struct Struct_0209ae9c_2 {
     struct FieldEncounterGroupList_02073ec4_2* pFieldEncounterGroups_4_;
     int isCollecting_8_;
 };
-extern struct Struct_0209ae9c_2* data_02109bac;
+extern struct Struct_0209ae9c_2* gBattleEncounterScriptContext_02109bac;
 
 // USA: RunAddBattleEncounterGroupCommand_0209ae9c
 extern "C" ARM int RunAddBattleEncounterGroupCommand_0209ae9c(struct Struct_0201c1c8* params) {
-    data_02109bac->isCollecting_8_ = 0;
+    gBattleEncounterScriptContext_02109bac->isCollecting_8_ = 0;
 
     int groupId = ((Script::Parameter*)params)->ToInt();
-    if (FindFieldEncounterGroup_0209bd94(data_02109bac->pFieldEncounterGroups_4_, groupId) == NULL) {
+    if (FindFieldEncounterGroup_0209bd94(gBattleEncounterScriptContext_02109bac->pFieldEncounterGroups_4_, groupId) == NULL) {
         return 1;
     }
 
-    struct Struct_0209ae9c* battleEncounterGroups = data_02109bac->pBattleEncounterGroups_0_;
+    struct Struct_0209ae9c* battleEncounterGroups = gBattleEncounterScriptContext_02109bac->pBattleEncounterGroups_0_;
     int groupIndex = ++battleEncounterGroups->lastGroupIndex_1c8_;
-    data_02109bac->pBattleEncounterGroups_0_->fieldMonsterEntryCount_1cc_ = 0;
-    data_02109bac->pBattleEncounterGroups_0_->extraMonsterEntryCount_1d0_ = 0;
-    *(short*)((char*)data_02109bac->pBattleEncounterGroups_0_ + groupIndex * 0x4c) = (short)groupId;
-    data_02109bac->isCollecting_8_ = 1;
+    gBattleEncounterScriptContext_02109bac->pBattleEncounterGroups_0_->fieldMonsterEntryCount_1cc_ = 0;
+    gBattleEncounterScriptContext_02109bac->pBattleEncounterGroups_0_->extraMonsterEntryCount_1d0_ = 0;
+    *(short*)((char*)gBattleEncounterScriptContext_02109bac->pBattleEncounterGroups_0_ + groupIndex * 0x4c) = (short)groupId;
+    gBattleEncounterScriptContext_02109bac->isCollecting_8_ = 1;
     return 1;
 }

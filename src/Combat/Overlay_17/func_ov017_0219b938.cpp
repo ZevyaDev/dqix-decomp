@@ -27,7 +27,7 @@ struct Struct_ov017_021d64b0 {
     int indices_0_[17];
 };
 
-extern struct Struct_ov017_021d64b0 data_ov017_021d64b0;
+extern struct Struct_ov017_021d64b0 gFieldIconSpriteIndices_ov017_021d64b0;
 
 struct Struct_02000c9c_55 {
     char unknown_0_[0x88];
@@ -58,7 +58,7 @@ extern "C" ARM void UnloadFieldIcons_ov017_0219b938(struct Struct_ov017_0219b938
     zone->inline_ov017_0219b938(0)->Func0207e2e0();
     zone->inline_ov017_0219b938(1)->Func0207e2e0();
     ReleaseArrowSprites_020966a0(gameResources->unknown_4328_);
-    struct Struct_ov017_021d64b0 spriteIndices = data_ov017_021d64b0;
+    struct Struct_ov017_021d64b0 spriteIndices = gFieldIconSpriteIndices_ov017_021d64b0;
     int i;
     for (i = 0; spriteIndices.indices_0_[i] >= 0; i++) {
         ((SPRSprite*)(&gameResources->unknown_2b90_[spriteIndices.indices_0_[i]]))->Reset();

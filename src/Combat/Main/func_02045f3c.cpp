@@ -7,7 +7,7 @@ extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, i
 extern "C" void func_020654b8(void* arg0, void* arg1, Struct_0204166c* arg2, short arg3, short arg4, int arg5);
 extern "C" void func_020417b0(Struct_0204166c* arg0, int arg1, void* arg2, int arg3);
 
-extern const int data_020e7a94[];
+extern const int gFontDefaultWidths_020e7a94[];
 
 struct Struct_02045f3c {
     char unknown_0_[0x34];
@@ -40,7 +40,7 @@ extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, i
     int var5;
     unsigned short var6;
     *(volatile int*)0x04000444 = 0;
-    int var7 = data_020e7a94[arg8] & 0xff;
+    int var7 = gFontDefaultWidths_020e7a94[arg8] & 0xff;
     var4 = 0;
     unsigned char var8 = 0xff;
     var6 = arg1[0];

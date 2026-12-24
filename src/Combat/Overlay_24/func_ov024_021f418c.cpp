@@ -3,7 +3,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
-extern unsigned short data_ov024_021fec54[4];
+extern unsigned short gInitialPartyCombatantIndices_ov024_021fec54[4];
 
 struct Struct_ov024_021f418c { int unknown_0_; };
 
@@ -14,7 +14,7 @@ extern "C" ARM int func_ov024_021f418c(Struct_ov024_021f418c* arg0, unsigned cha
     void* arg2, int* arg3, short* arg4) {
     short var0[4];
     short* var1 = var0;
-    unsigned short* var2 = data_ov024_021fec54;
+    unsigned short* var2 = gInitialPartyCombatantIndices_ov024_021fec54;
     int var3 = 4;
     do {
         short* var4 = var1++;

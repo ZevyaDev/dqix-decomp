@@ -7,7 +7,6 @@
 #endif
 
 #if defined(jpn)
-#define data_ov002_0216cc98 data_ov002_0216d2b0
 #define RG(u, j) (j)
 #define OBJ (menu + 0xe20)
 #else
@@ -57,7 +56,7 @@ extern "C" void func_ov002_021619b4(int arg0, int arg1, int arg2);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 
-extern unsigned char data_ov002_0216cc98[];
+extern unsigned char gTacticsHiddenWindowIds_ov002_0216cc98[];
 extern char gSoundEffectManager_02108760[];
 
 // USA: UpdateTacticsWindow_ov002_02167998
@@ -74,7 +73,7 @@ extern "C" ARM void UpdateTacticsWindow_ov002_02167998(char *menu) {
         menu[0x1c34] = 0;
 #endif
         for (int i = 0; i < 5; i++) {
-            SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) windowManager, 0, data_ov002_0216cc98[i]);
+            SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) windowManager, 0, gTacticsHiddenWindowIds_ov002_0216cc98[i]);
         }
         menu[RG(0x1c20, 0x1ae8)]               = GetProtagonistObjectIndex_020100a8(gameState);
         *(short *) (menu + RG(0x1c02, 0x1aca)) = 0;
@@ -137,7 +136,7 @@ extern "C" ARM void UpdateTacticsWindow_ov002_02167998(char *menu) {
         if (row == *(signed char *) (menu + RG(0x1c73, 0x1b37))) {
             PlaySoundEffect_0205eaa0((struct Struct_ov002_02157d40_7 *) gSoundEffectManager_02108760, 1, 0);
             for (int i = 0; i < 5; i++) {
-                SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) windowManager, 1, data_ov002_0216cc98[i]);
+                SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) windowManager, 1, gTacticsHiddenWindowIds_ov002_0216cc98[i]);
             }
             *(short *) (menu + RG(0x1c02, 0x1aca)) = -1;
             ReturnToPreviousMenuWindow_ov002_02156e90(menu);
@@ -182,7 +181,7 @@ extern "C" ARM void UpdateTacticsWindow_ov002_02167998(char *menu) {
     }
     if (IsCancelPressed_ov002_02161b48(menu, 1)) {
         for (int i = 0; i < 5; i++) {
-            SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) windowManager, 1, data_ov002_0216cc98[i]);
+            SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) windowManager, 1, gTacticsHiddenWindowIds_ov002_0216cc98[i]);
         }
         *(short *) (menu + RG(0x1c02, 0x1aca)) = -1;
         ReturnToPreviousMenuWindow_ov002_02156e90(menu);

@@ -7,14 +7,14 @@ struct WifiCredentials_ov031_0221ae00 {
     unsigned short unknown_10_;
     unsigned short unknown_12_;
 };
-extern unsigned char data_ov031_0224e6ac[];
+extern unsigned char gPackedWifiCredentials_ov031_0224e6ac[];
 extern unsigned char data_ov031_0224e6b1[];
 extern unsigned char data_ov031_0224e6b6[];
 extern unsigned char data_ov031_0224e6b8[];
 
 // USA: UnpackWifiCredentials_ov031_0221ae00
 extern "C" ARM void UnpackWifiCredentials_ov031_0221ae00(WifiCredentials_ov031_0221ae00* credentials) {
-    VectorizedInvertedMemcpy(data_ov031_0224e6ac, &credentials->unknown_0_, 6);
+    VectorizedInvertedMemcpy(gPackedWifiCredentials_ov031_0224e6ac, &credentials->unknown_0_, 6);
     credentials->unknown_0_ &= 0x7ffffffffffULL;
     VectorizedInvertedMemcpy(data_ov031_0224e6b1, &credentials->unknown_8_, 6);
     credentials->unknown_8_ >>= 3;

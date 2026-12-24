@@ -36,8 +36,8 @@ extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
 extern "C" void ChangeMenuCursorPage_0205c4a8(MenuCursor_0205c4a8*, int);
 extern "C" void SetMenuCursorIndex_0205bb04(KeyMenuCursor_0205bf3c*, int);
 extern const Struct_020e7db8 data_020e7db8;
-extern const Struct_020e7dc4 data_020e7dc4;
-extern const Struct_020e7db0 data_020e7db0, data_020e7db4;
+extern const Struct_020e7dc4 gKeyMenuCursorSteps_020e7dc4;
+extern const Struct_020e7db0 gKeyMenuVerticalKeyFlags_020e7db0, gKeyMenuHorizontalKeyFlags_020e7db4;
 
 // USA: UpdateKeyMenuCursor_0205bf58
 extern "C" ARM int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_0205bf3c* cursor, unsigned int ticks) {
@@ -55,9 +55,9 @@ extern "C" ARM int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_0205bf3c* cursor, 
                 ResetKeyMenuCursorInput_0205bf3c(cursor);
                 break;
             }
-            Struct_020e7dc4 steps = data_020e7dc4;
-            Struct_020e7db0 isVerticalKey = data_020e7db0;
-            Struct_020e7db0 isHorizontalKey = data_020e7db4;
+            Struct_020e7dc4 steps = gKeyMenuCursorSteps_020e7dc4;
+            Struct_020e7db0 isVerticalKey = gKeyMenuVerticalKeyFlags_020e7db0;
+            Struct_020e7db0 isHorizontalKey = gKeyMenuHorizontalKeyFlags_020e7db4;
             cursor->heldKey_34_ = key;
             cursor->repeatTimer_38_ = repeatDelay;
             cursor->step_30_ = steps.unknown_0_[i];

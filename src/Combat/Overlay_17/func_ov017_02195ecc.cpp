@@ -17,8 +17,8 @@ extern "C" int func_020ca4b4(const void* arg0, void* arg1, int arg2);
 extern "C" void DrawFixedViewEffects_02057a6c(Struct_02057a6c* effectManager);
 extern "C" void func_ov017_021a3af0(int arg0);
 
-extern const Vector3fix data_ov017_021d6420;
-extern const Vector3fix data_ov017_021d642c;
+extern const Vector3fix gFixedViewCameraEyePosition_ov017_021d6420;
+extern const Vector3fix gFixedViewCameraUpVector_ov017_021d642c;
 
 struct Struct_ov017_02195ecc {
     unsigned int unknown_0_[2];
@@ -40,10 +40,10 @@ extern "C" ARM void DrawWithFixedView_ov017_02195ecc(Struct_ov017_02195ecc* reso
     Vector3fix savedUp = g_nitro3DRenderConfig.upVector;
     Vector3fix savedTarget = g_nitro3DRenderConfig.targetVector;
     Matrix4x4 savedProjection = g_nitro3DRenderConfig.projectionMatrix;
-    Vector3fix fixedEye = data_ov017_021d6420;
+    Vector3fix fixedEye = gFixedViewCameraEyePosition_ov017_021d6420;
     Vector3fix fixedTarget;
     __clear(&fixedTarget, sizeof(fixedTarget));
-    Vector3fix fixedUp = data_ov017_021d642c;
+    Vector3fix fixedUp = gFixedViewCameraUpVector_ov017_021d642c;
 
     Mat4x4_WriteProjectionUnknown(0xe000, -0x22000, -0x20000, 0x20000, 0x1000, 0x190000, 0x1000,
                                   &g_nitro3DRenderConfig.projectionMatrix);

@@ -60,7 +60,7 @@ struct Struct_02026f34 {
     unsigned short battleId_1b2_;
 };
 
-extern Struct_020fdc60_4 data_020fdc60[4];
+extern Struct_020fdc60_4 gPartyMemberPanels_020fdc60[4];
 extern Struct_020fdcb0_5 gPartyStatsCache_020fdcb0[4];
 
 extern "C" void ShowPartyMemberPanel_0201fbac(struct Struct_0201fbac* panel);
@@ -93,7 +93,7 @@ extern "C" ARM void func_02026f34(void* arg0) {
 
         if (!(var0[0x55d] & var8)) continue;
 
-        var6 = (Struct_020fdc60_4*)((char*)data_020fdc60 + var3 * 0x14);
+        var6 = (Struct_020fdc60_4*)((char*)gPartyMemberPanels_020fdc60 + var3 * 0x14);
         var7 = (Struct_020fdcb0_5*)((char*)gPartyStatsCache_020fdcb0 + (var5 << 5));
         void* var9 = var1->GetPartyMemberByIndex(var5);
         if (var9 == NULL) continue;
@@ -106,7 +106,7 @@ extern "C" ARM void func_02026f34(void* arg0) {
             var0[0x55e] &= ~var8;
         }
 
-        if (data_020fdc60[0].flags_2_ & 2) {
+        if (gPartyMemberPanels_020fdc60[0].flags_2_ & 2) {
             ShowPartyMemberPanel_0201fbac((struct Struct_0201fbac*)var6);
         } else {
             if ((var6->flags_2_ & 1) && ((Struct_02026f34*)var9)->battleId_1b2_ == 0) {

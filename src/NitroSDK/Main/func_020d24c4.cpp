@@ -19,8 +19,8 @@ struct Struct_02112780_4 {
 };
 
 extern Struct_02112780_4 gSoundCommandQueue_02112780;
-extern Struct_01ff8300_3* data_021127a4[9];
-extern unsigned char data_02112a60[0x1800];
+extern Struct_01ff8300_3* gSentSoundCommandBatches_021127a4[9];
+extern unsigned char gSoundCommandPool_02112a60[0x1800];
 
 int SendCommandToArm7(int command, int data, bool error);
 extern "C" void func_020d2880();
@@ -46,7 +46,7 @@ extern "C" ARM int SendSoundCommands_020d24c4(unsigned long flags) {
             return true;
         }
     }
-    CleanInvalidateCacheRange((const void*)(data_02112a60), sizeof(data_02112a60));
+    CleanInvalidateCacheRange((const void*)(gSoundCommandPool_02112a60), sizeof(gSoundCommandPool_02112a60));
     if (SendCommandToArm7(7, (int)gSoundCommandQueue_02112780.pPendingHead_8_, false) < 0) {
         if (!(flags & 1)) {
             SetIRQInterruptState(priorState);
@@ -57,14 +57,14 @@ extern "C" ARM int SendSoundCommands_020d24c4(unsigned long flags) {
             SetIRQInterruptState(priorState);
             func_020d22f4(0);
             priorState = DisableIRQInterrupts();
-            CleanInvalidateCacheRange((const void*)(data_02112a60), sizeof(data_02112a60));
+            CleanInvalidateCacheRange((const void*)(gSoundCommandPool_02112a60), sizeof(gSoundCommandPool_02112a60));
             if (gSoundCommandQueue_02112780.pPendingHead_8_ == NULL) {
                 SetIRQInterruptState(priorState);
                 return true;
             }
         }
     }
-    data_021127a4[gSoundCommandQueue_02112780.nextSendSlot_18_] = gSoundCommandQueue_02112780.pPendingHead_8_;
+    gSentSoundCommandBatches_021127a4[gSoundCommandQueue_02112780.nextSendSlot_18_] = gSoundCommandQueue_02112780.pPendingHead_8_;
     gSoundCommandQueue_02112780.nextSendSlot_18_++;
     if (gSoundCommandQueue_02112780.nextSendSlot_18_ > 8)
         gSoundCommandQueue_02112780.nextSendSlot_18_ = 0;

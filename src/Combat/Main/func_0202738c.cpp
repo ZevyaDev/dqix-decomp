@@ -13,7 +13,7 @@ extern "C" ARM void SetPartyMemberPanelFlags_0202738c(unsigned char *subScreenDi
     if (memberIndex < 0) {
         int i;
         for (i = 0; i < 4; i++) {
-            Struct_020fdc60 *panel = &data_020fdc60[i];
+            Struct_020fdc60 *panel = &gPartyMemberPanels_020fdc60[i];
             if (isSet) {
                 panel->flags_2_ = panel->flags_2_ | flagBits;
             } else {
@@ -29,7 +29,7 @@ extern "C" ARM void SetPartyMemberPanelFlags_0202738c(unsigned char *subScreenDi
         Struct_020fdc60 *slotPanel;
         for (panelIndex = 0; panelIndex < 4; panelIndex++) {
             slotBase = subScreenDisplay + panelIndex;
-            slotPanel = &data_020fdc60[panelIndex];
+            slotPanel = &gPartyMemberPanels_020fdc60[panelIndex];
             if (memberIndex == slotBase[Enum_0202738c_1880]) {
                 if (isSet) {
                     slotPanel->flags_2_ = slotPanel->flags_2_ | flagBits;

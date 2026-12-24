@@ -1183,9 +1183,9 @@ SetScriptRefInt_ov017_021d6134 kind:function(arm,size=0x14) addr:0x021d6134
 func_ov017_021d6148 kind:function(arm,size=0x14) addr:0x021d6148
 data_ov017_021d615c kind:data(any) addr:0x021d615c
 data_ov017_021d616c kind:data(any) addr:0x021d616c
-data_ov017_021d6186 kind:data(any) addr:0x021d6186
+gInitialPartyMemberPolygonIDs_ov017_021d6186 kind:data(any) addr:0x021d6186
 data_ov017_021d618e kind:data(any) addr:0x021d618e
-data_ov017_021d619e kind:data(any) addr:0x021d619e
+gInitialPartyMemberPartObjectIndices_ov017_021d619e kind:data(any) addr:0x021d619e
 data_ov017_021d61c0 kind:data(any) addr:0x021d61c0
 data_ov017_021d61dc kind:data(any) addr:0x021d61dc
 data_ov017_021d61fc kind:data(any) addr:0x021d61fc
@@ -1199,10 +1199,10 @@ data_ov017_021d63d8 kind:data(any) addr:0x021d63d8
 data_ov017_021d63e4 kind:data(any) addr:0x021d63e4
 data_ov017_021d63f0 kind:data(any) addr:0x021d63f0
 data_ov017_021d63fc kind:data(any) addr:0x021d63fc
-data_ov017_021d6408 kind:data(any) addr:0x021d6408
-data_ov017_021d6414 kind:data(any) addr:0x021d6414
-data_ov017_021d6420 kind:data(any) addr:0x021d6420
-data_ov017_021d642c kind:data(any) addr:0x021d642c
+gField2DCameraTarget_ov017_021d6408 kind:data(any) addr:0x021d6408
+gField2DCameraUpVector_ov017_021d6414 kind:data(any) addr:0x021d6414
+gFixedViewCameraEyePosition_ov017_021d6420 kind:data(any) addr:0x021d6420
+gFixedViewCameraUpVector_ov017_021d642c kind:data(any) addr:0x021d642c
 data_ov017_021d6438 kind:data(any) addr:0x021d6438
 data_ov017_021d643c kind:data(any) addr:0x021d643c
 data_ov017_021d6444 kind:data(any) addr:0x021d6444
@@ -1212,8 +1212,8 @@ data_ov017_021d6458 kind:data(any) addr:0x021d6458
 data_ov017_021d6460 kind:data(any) addr:0x021d6460
 data_ov017_021d6470 kind:data(any) addr:0x021d6470
 data_ov017_021d6484 kind:data(any) addr:0x021d6484
-data_ov017_021d64a0 kind:data(any) addr:0x021d64a0
-data_ov017_021d64b0 kind:data(any) addr:0x021d64b0
+gDefaultPromptSpriteIndexTable_ov017_021d64a0 kind:data(any) addr:0x021d64a0
+gFieldIconSpriteIndices_ov017_021d64b0 kind:data(any) addr:0x021d64b0
 data_ov017_021d64f4 kind:data(any) addr:0x021d64f4
 data_ov017_021d656c kind:data(any) addr:0x021d656c
 data_ov017_021d65ec kind:data(any) addr:0x021d65ec
@@ -1284,7 +1284,7 @@ data_ov017_021d6928 kind:data(any) addr:0x021d6928
 data_ov017_021d692c kind:data(any) addr:0x021d692c
 data_ov017_021d6984 kind:data(any) addr:0x021d6984
 data_ov017_021d6988 kind:data(any) addr:0x021d6988
-data_ov017_021d6a34 kind:data(any) addr:0x021d6a34
+gInputCooldownTaskTypes_ov017_021d6a34 kind:data(any) addr:0x021d6a34
 data_ov017_021d6a80 kind:data(any) addr:0x021d6a80
 data_ov017_021d6a8c kind:data(any) addr:0x021d6a8c
 data_ov017_021d6a94 kind:data(any) addr:0x021d6a94
@@ -1524,7 +1524,7 @@ gLadderLoopAnimationName_ov017_021d82c6 kind:data(any) addr:0x021d82c6
 gGlobalsScriptSignature_ov017_021d82d4 kind:data(any) addr:0x021d82d4
 data_ov017_021d82e0 kind:bss addr:0x021d82e0
 data_ov017_021d82fc kind:bss addr:0x021d82fc
-data_ov017_021d8340 kind:bss addr:0x021d8340
+gIsFieldTouchHeld_ov017_021d8340 kind:bss addr:0x021d8340
 data_ov017_021d8344 kind:bss addr:0x021d8344
 data_ov017_021d8348 kind:bss addr:0x021d8348
 data_ov017_021d834c kind:bss addr:0x021d834c

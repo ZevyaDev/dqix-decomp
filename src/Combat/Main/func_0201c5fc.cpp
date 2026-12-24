@@ -12,7 +12,7 @@ enum { Enum_0201c5fc_52 = 0x34, Enum_0201c5fc_56 = 0x38, Enum_0201c5fc_60 = 0x3c
 int fix32ReduceAngle0To2Pi(int v);
 
 extern int gMapListZoneId_020ef2bc;
-extern int data_020fdc14;
+extern int gMapListScriptContext_020fdc14;
 
 // USA: func_0201c5fc
 extern "C" ARM int func_0201c5fc(void* arg0) {
@@ -24,7 +24,7 @@ extern "C" ARM int func_0201c5fc(void* arg0) {
     var0[1].ToInt();
 #if defined(jpn)
     const char* var1 = var0[2].ToString();
-    strcpy(*(char**)((char*)&data_020fdc14 + 0x4) + 0x2a, var1);
+    strcpy(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + 0x2a, var1);
 #else
     var0[2].ToString();
 #endif
@@ -39,18 +39,18 @@ extern "C" ARM int func_0201c5fc(void* arg0) {
 
     const char* var2 = var0[11].ToString();
     if (var2 != NULL) {
-        strcpy(*(char**)((char*)&data_020fdc14 + 0x4), var2);
+        strcpy(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4), var2);
     }
 
     var0[12].ToInt();
 
-    *(unsigned short*)(*(char**)((char*)&data_020fdc14 + 0x4) + Enum_0201c5fc_52) =
+    *(unsigned short*)(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + Enum_0201c5fc_52) =
         (unsigned short)fix32ReduceAngle0To2Pi((int)(4096.0f * var0[13].ToFloat()));
 
-    *(int*)(*(char**)((char*)&data_020fdc14 + 0x4) + Enum_0201c5fc_56) =
+    *(int*)(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + Enum_0201c5fc_56) =
         (int)(4096.0f * var0[14].ToFloat());
 
-    *(int*)(*(char**)((char*)&data_020fdc14 + 0x4) + Enum_0201c5fc_60) =
+    *(int*)(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + Enum_0201c5fc_60) =
         (int)(4096.0f * var0[15].ToFloat());
 
     return 1;

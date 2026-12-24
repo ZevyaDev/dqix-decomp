@@ -3,8 +3,8 @@
 
 extern "C" int LoadToSubBG0CharacterData(int arg0, int arg1, unsigned int arg2);
 extern "C" int LoadToSubBG1CharacterData(int arg0, int arg1, unsigned int arg2);
-extern int data_021065d8;
-extern int data_02105fd8;
+extern int gSubBG0ScreenBuffer_021065d8;
+extern int gSubBG1ScreenBuffer_02105fd8;
 
 // USA: func_0203b678
 extern "C" ARM void func_0203b678(int* arg0, int arg1, int arg2) {
@@ -15,11 +15,11 @@ extern "C" ARM void func_0203b678(int* arg0, int arg1, int arg2) {
     if (arg1 == 1) {
         switch (arg2) {
         case 0:
-            memset(&data_021065d8, 0, 0x1000);
+            memset(&gSubBG0ScreenBuffer_021065d8, 0, 0x1000);
             LoadToSubBG0CharacterData((int)var0, 0, 0x20);
             break;
         case 1:
-            memset(&data_02105fd8, 0, 0x600);
+            memset(&gSubBG1ScreenBuffer_02105fd8, 0, 0x600);
             LoadToSubBG1CharacterData((int)var0, 0, 0x20);
             break;
         }

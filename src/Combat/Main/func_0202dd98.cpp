@@ -6,7 +6,7 @@
 struct Struct_021015a0_7 { char unknown_0_[0x10]; int unknown_10_; char unknown_14_[0x34 - 0x14]; int unknown_34_; };
 struct Struct_021023c0 { char unknown_0_[0x820]; };
 extern Struct_021015a0_7 gLocalWirelessLink_021015a0;
-extern Struct_021023c0 data_021023c0, data_02102be0;
+extern Struct_021023c0 data_021023c0, gWirelessRecordShare_02102be0;
 extern "C" int func_0202d0b4();
 extern "C" void ResetLocalWirelessLink_0202dd28();
 extern "C" int func_020d68d0(void*);
@@ -46,7 +46,7 @@ extern "C" ARM void func_0202dd98() {
         break;
     }
     case 5:
-        if (func_020d5f88(&data_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
+        if (func_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
     case 1:
         if (!func_0202d54c()) ResetLocalWirelessLink_0202dd28();
         break;
@@ -60,7 +60,7 @@ extern "C" ARM void func_0202dd98() {
         break;
     }
     case 4:
-        if (func_020d5f88(&data_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
+        if (func_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
     case 0:
         if (!func_0202cca4()) ResetLocalWirelessLink_0202dd28();
         break;

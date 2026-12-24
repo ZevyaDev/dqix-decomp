@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern int data_ov002_0216c9c0;
+extern int gPartyTrickEntrySlots_ov002_0216c9c0;
 
 // USA: SetSelectedSlotPartyTrick_ov002_0215a9cc
 extern "C" ARM void SetSelectedSlotPartyTrick_ov002_0215a9cc(void* menu, int trick) {
@@ -11,7 +11,7 @@ extern "C" ARM void SetSelectedSlotPartyTrick_ov002_0215a9cc(void* menu, int tri
 #endif
     unsigned char* cursorBase = (unsigned char*)menu + Enum_ov002_0215a9cc_7168;
     short cursorIndex = *(short*)(cursorBase + Enum_ov002_0215a9cc_10);
-    int slot = (&data_ov002_0216c9c0)[cursorIndex];
+    int slot = (&gPartyTrickEntrySlots_ov002_0216c9c0)[cursorIndex];
     unsigned char* slotBase = (unsigned char*)menu + slot + 0x1000;
     slotBase[Enum_ov002_0215a9cc_3196] = (unsigned char)trick;
 }

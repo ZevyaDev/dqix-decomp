@@ -851,7 +851,7 @@ data_ov023_021fd7b4 kind:data(any) addr:0x021fca80
 data_ov023_021fd79c kind:data(any) addr:0x021fca98
 data_ov023_021fd7fc kind:data(any) addr:0x021fcab0
 data_ov023_021fd844 kind:data(any) addr:0x021fcaf8
-data_ov023_021fd850 kind:data(any) addr:0x021fcb04
+gAccoladeDisplayBufferSizes_ov023_021fd850 kind:data(any) addr:0x021fcb04
 data_ov023_021fd862 kind:data(any) addr:0x021fcb16
 data_ov023_021fd870 kind:data(any) addr:0x021fcb24
 data_ov023_021fcb3c kind:data(any) addr:0x021fcb3c
@@ -877,7 +877,7 @@ data_ov023_021fcd29 kind:data(any) addr:0x021fcd29
 data_ov023_021fcd2f kind:data(any) addr:0x021fcd2f
 data_ov023_021fcd35 kind:data(any) addr:0x021fcd35
 data_ov023_021fda78 kind:data(any) addr:0x021fcd3c
-data_ov023_021fcd4c kind:data(any) addr:0x021fcd4c
+gItemInfoPanelStateMethods_ov023_021fda88 kind:data(any) addr:0x021fcd4c
 data_ov023_021fdaa8 kind:data(any) addr:0x021fcd6c
 gDecimalFormat_ov023_021fdb3b kind:data(any) addr:0x021fcdec
 data_ov023_021fcdef kind:data(any) addr:0x021fcdef
@@ -989,8 +989,8 @@ data_ov023_021fea44 kind:data(any) addr:0x021fea44
 data_ov023_021feb44 kind:data(any) addr:0x021feb44
 data_ov023_021ff9e0 kind:bss addr:0x021fec40
 data_ov023_021ffa0c kind:bss addr:0x021fec6c
-data_ov023_021ffa34 kind:bss addr:0x021fec94
-data_ov023_021ffa4c kind:bss addr:0x021feca4
+gItemSortListScriptContext_ov023_021ffa34 kind:bss addr:0x021fec94
+gSelectionScriptNatives_ov023_021ffa4c kind:bss addr:0x021feca4
 _ZZ21inline_ov023_021f4c04vE1s kind:bss addr:0x021ff154
 data_ov023_021fff08 kind:bss addr:0x021ff160
 data_ov023_021fff1c kind:bss addr:0x021ff174

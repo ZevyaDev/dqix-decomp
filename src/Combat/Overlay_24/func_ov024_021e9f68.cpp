@@ -50,8 +50,8 @@ struct Struct_ov024_021fe708 {
     short unknown_0_[8];
 };
 
-extern const struct Struct_ov024_021fe708 data_ov024_021fe768;
-extern const struct Struct_ov024_021fe708 data_ov024_021fe708;
+extern const struct Struct_ov024_021fe708 gInitialOpponentCombatantIndices_ov024_021fe768;
+extern const struct Struct_ov024_021fe708 gInitialRandomSideCombatantIndices_ov024_021fe708;
 
 struct Struct_ov024_021e9f68_2* GetCombatantByID(int, int);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
@@ -154,7 +154,7 @@ extern "C" ARM int func_ov024_021e9f68(struct Struct_ov024_021e9f68_3* arg0, sho
             return 1;
         }
         if (inline_ov024_021e9f68(var0, 5)) {
-            struct Struct_ov024_021fe708 var12 = data_ov024_021fe768;
+            struct Struct_ov024_021fe708 var12 = gInitialOpponentCombatantIndices_ov024_021fe768;
             int var13 = *arg2 >= 0 && *arg2 <= 3;
             int var14;
             if (var13) {
@@ -174,7 +174,7 @@ extern "C" ARM int func_ov024_021e9f68(struct Struct_ov024_021e9f68_3* arg0, sho
         }
         if (inline_ov024_021e9f68(var0, 9)) {
             int var15 = NextRandomMax(var4, 5);
-            struct Struct_ov024_021fe708 var16 = data_ov024_021fe708;
+            struct Struct_ov024_021fe708 var16 = gInitialRandomSideCombatantIndices_ov024_021fe708;
             int var17 = *arg2 >= 0 && *arg2 <= 3;
             int var18;
             if (var17) {

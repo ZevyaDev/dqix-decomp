@@ -47,7 +47,7 @@ struct Struct_02022dc8_2 : GameObject {
 struct GlobalFlags_02012de8;
 struct Struct_020214f0;
 extern Struct_020fdcb0_3 gPartyStatsCache_020fdcb0[4];
-extern Struct_020fdc60_3 data_020fdc60[4];
+extern Struct_020fdc60_3 gPartyMemberPanels_020fdc60[4];
 extern "C" void func_0201f9b8(Struct_020fdcb0_3*);
 extern "C" void func_0201f9e8(Struct_020fdc60_3*);
 extern "C" unsigned short GetLevel_0202053c(void*);
@@ -71,7 +71,7 @@ extern "C" ARM void func_02022dc8(Struct_02020554* arg0) {
     }
     int var2 = arg0->unknown_75c_;
     if (var2) {
-        for (int var3 = var2; var3 < 4; ++var3) func_0201f9e8(&data_020fdc60[var3]);
+        for (int var3 = var2; var3 < 4; ++var3) func_0201f9e8(&gPartyMemberPanels_020fdc60[var3]);
     }
     for (int var4 = 0; var4 < arg0->unknown_75c_; ++var4) {
         int var5 = arg0->unknown_758_[var4];

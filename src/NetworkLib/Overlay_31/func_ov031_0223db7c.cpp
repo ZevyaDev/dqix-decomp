@@ -29,13 +29,13 @@ struct Struct_ov031_0223db7c_4 {
     Struct_ov031_0223db7c_3 unknown_0_[2];
 };
 
-extern Struct_ov031_0223db7c_4* data_ov031_02290d64;
+extern Struct_ov031_0223db7c_4* gOBJCharacterAllocators_ov031_02290d64;
 extern "C" void* func_ov031_0223bfa0(void*);
 extern "C" void func_ov031_0223d8d8(void*, void*);
 extern "C" void func_020c9be0();
 
 static inline Struct_ov031_0223db7c_3* inline_ov031_0223db7c(int arg0) {
-    Struct_ov031_0223db7c_3* var0 = data_ov031_02290d64->unknown_0_;
+    Struct_ov031_0223db7c_3* var0 = gOBJCharacterAllocators_ov031_02290d64->unknown_0_;
     var0 += arg0;
     return var0;
 }
@@ -62,9 +62,9 @@ extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2,
                     break;
                 }
                 var1 = var2;
-            } while (var1 != &data_ov031_02290d64->unknown_0_[arg0].unknown_18c_);
+            } while (var1 != &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].unknown_18c_);
         }
-        if (var1 == &data_ov031_02290d64->unknown_0_[arg0].unknown_18c_) {
+        if (var1 == &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].unknown_18c_) {
             func_020c9be0();
         }
     } else {
@@ -79,9 +79,9 @@ extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2,
                     break;
                 }
                 var1 = var2;
-            } while (var1 != &data_ov031_02290d64->unknown_0_[arg0].unknown_180_);
+            } while (var1 != &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].unknown_180_);
         }
-        if (var1 == &data_ov031_02290d64->unknown_0_[arg0].unknown_180_) {
+        if (var1 == &gOBJCharacterAllocators_ov031_02290d64->unknown_0_[arg0].unknown_180_) {
             func_020c9be0();
         }
     }

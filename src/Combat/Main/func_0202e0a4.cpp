@@ -37,7 +37,7 @@ struct Camera_0202e0a4 {
 };
 extern "C" void UpdateCameraMotions_0202ef14(Camera_0202e0a4*);
 extern "C" void func_0202f0e0(Camera_0202e0a4*);
-extern const Vector3i data_020e73c0;
+extern const Vector3i gCameraUpVector_020e73c0;
 
 static inline void inline_0202e0a4(Vector3i& arg0, Vector3i& arg1, short arg2) {
     Vector3i var0;
@@ -65,7 +65,7 @@ extern "C" ARM void UpdateCamera_0202e0a4(Camera_0202e0a4* camera) {
         camera->up_1c_.y = 0x1000;
         camera->up_1c_.z = 0;
     } else {
-        Vector3i up = data_020e73c0;
+        Vector3i up = gCameraUpVector_020e73c0;
         Matrix4x3 rotation;
         rotation = RotationMatrixZ(camera->roll_7c_);
         Mat4x3_ApplyToVector(&up, &rotation, &up);

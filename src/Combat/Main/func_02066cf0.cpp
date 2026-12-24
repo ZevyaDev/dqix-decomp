@@ -96,7 +96,7 @@ extern "C" void func_02066794(void* arg0, int arg1, int arg2, Struct_02066cf0_2*
 extern "C" void func_020417b0(Struct_02066cf0_2* arg0, unsigned short arg1, void* arg2, int arg3);
 extern "C" void func_0204459c(void* arg0, int arg1);
 extern "C" void func_020653e4(int arg0, int arg1);
-extern int data_0210773c;
+extern int gMessageGlyphPaletteAddress_021077fc;
 
 extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window, int isTextWindowPass) {
     unsigned short var0;
@@ -321,7 +321,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     *(volatile unsigned int*)0x040004c0 = 0x7fffffff;
     *(volatile unsigned int*)0x040004c4 = 0x4210;
     *(volatile unsigned int*)0x040004a8 = 0x6e500000u | ((var29 + 0x700) >> 3);
-    *(volatile unsigned int*)0x040004ac = (unsigned int)data_0210773c >> 4;
+    *(volatile unsigned int*)0x040004ac = (unsigned int)gMessageGlyphPaletteAddress_021077fc >> 4;
     *(volatile unsigned int*)0x040004a4 = 0x3e1f00c0;
 
     *(volatile unsigned int*)0x0400046c = 0x100000;
@@ -400,7 +400,7 @@ extern "C" void func_020653e4(int arg0, int arg1);
 
 extern short data_020e7e54[];
 extern short data_020e7e3c[];
-extern int data_021077fc;
+extern int gMessageGlyphPaletteAddress_021077fc;
 
 struct Struct_02066cf0 {
     char unknown_0_[4];
@@ -680,7 +680,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     *(volatile unsigned int*)0x040004c0 = 0x7fffffff;
     *(volatile unsigned int*)0x040004c4 = 0x4210;
     *(volatile unsigned int*)0x040004a8 = 0x6e500000u | (textureAddress >> 16);
-    *(volatile unsigned int*)0x040004ac = (unsigned int)data_021077fc >> 4;
+    *(volatile unsigned int*)0x040004ac = (unsigned int)gMessageGlyphPaletteAddress_021077fc >> 4;
     *(volatile unsigned int*)0x040004a4 = 0x3e1f00c0;
 
     *(volatile unsigned int*)0x0400046c = 0x100000;

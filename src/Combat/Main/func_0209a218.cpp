@@ -23,7 +23,7 @@ struct Struct_0209a104_2 {
 struct Struct_0209a55c;
 extern "C" void AppendSkillBonusTableEntry_0209a55c(struct Struct_0209a55c* table, struct Struct_0209a104_2* entry);
 
-extern struct Struct_0209a55c* data_02109ba4;
+extern struct Struct_0209a55c* gLoadingSkillTable_02109ba4;
 
 static inline int inline_0209a218(const struct Struct_0209a218* arg0) { return ((Script::Parameter*)arg0)->ToInt(); }
 
@@ -48,7 +48,7 @@ extern "C" ARM int RunAppendSkillBonusTableEntryCommand_0209a218(struct Struct_0
     entry.unknown_4_.unknown_0_.unknown_3_1_ = 0;
 
     if (entry.unknown_4_.unknown_0_.bonus_1_4_ != 0) {
-        AppendSkillBonusTableEntry_0209a55c(data_02109ba4, &entry);
+        AppendSkillBonusTableEntry_0209a55c(gLoadingSkillTable_02109ba4, &entry);
     }
     return 1;
 }

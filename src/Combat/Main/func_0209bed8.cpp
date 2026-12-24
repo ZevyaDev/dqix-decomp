@@ -19,15 +19,15 @@ struct Struct_0209bed8 {
     void* unknown_8_;
 };
 
-extern struct Struct_0209bed8* data_02109bc8;
+extern struct Struct_0209bed8* gZoneMonsterIdsScriptContext_02109bc8;
 
 // USA: func_0209bed8
 extern "C" ARM bool func_0209bed8(struct Struct_0201c1c8* arg0, int arg1) {
-    if (data_02109bc8->unknown_8_ == 0) {
+    if (gZoneMonsterIdsScriptContext_02109bc8->unknown_8_ == 0) {
         return true;
     }
     int var0 = ((Script::Parameter*)arg0)->ToInt();
-    if (var0 != data_02109bc8->unknown_6_) {
+    if (var0 != gZoneMonsterIdsScriptContext_02109bc8->unknown_6_) {
         return true;
     }
 
@@ -42,8 +42,8 @@ extern "C" ARM bool func_0209bed8(struct Struct_0201c1c8* arg0, int arg1) {
     int var8 = var5 * 100 + var6;
 
     int var9 = 0;
-    if (var7 <= data_02109bc8->unknown_4_ && data_02109bc8->unknown_4_ <= var8) {
-        data_02109bc8->unknown_8_ = 0;
+    if (var7 <= gZoneMonsterIdsScriptContext_02109bc8->unknown_4_ && gZoneMonsterIdsScriptContext_02109bc8->unknown_4_ <= var8) {
+        gZoneMonsterIdsScriptContext_02109bc8->unknown_8_ = 0;
         var9 = 1;
     } else if (var3 == 0 && var4 == 0 && var5 == 0 && var6 == 0) {
         var9 = 1;
@@ -55,10 +55,10 @@ extern "C" ARM bool func_0209bed8(struct Struct_0201c1c8* arg0, int arg1) {
             unsigned short var12 = (unsigned short)(var11 >> 16);
             unsigned short var13 = (unsigned short)var11;
             if (var12 != 0) {
-                AddZoneMonsterId_0209c08c(data_02109bc8->unknown_0_, var12);
+                AddZoneMonsterId_0209c08c(gZoneMonsterIdsScriptContext_02109bc8->unknown_0_, var12);
             }
             if (var13 != 0) {
-                AddZoneMonsterId_0209c08c(data_02109bc8->unknown_0_, var13);
+                AddZoneMonsterId_0209c08c(gZoneMonsterIdsScriptContext_02109bc8->unknown_0_, var13);
             }
         }
     }

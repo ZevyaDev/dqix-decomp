@@ -123,11 +123,11 @@ data_ov016_0219d190 kind:bss addr:0x0219d068
 data_ov016_0219d1bc kind:bss addr:0x0219d094
 data_ov016_0219d1c0 kind:bss addr:0x0219d098
 
-data_ov016_0219d148 kind:bss addr:0x0219d024
+gTwoScreenMovieBufferIndex_ov016_0219d148 kind:bss addr:0x0219d024
 data_ov016_0219d150 kind:bss addr:0x0219d028
-data_ov016_0219d174 kind:bss addr:0x0219d02c
-data_ov016_0219d158 kind:bss addr:0x0219d030
-data_ov016_0219d15c kind:bss addr:0x0219d034
+gIsTwoScreenMovieFramePresented_ov016_0219d174 kind:bss addr:0x0219d02c
+gIsTwoScreenMovieSuspended_ov016_0219d158 kind:bss addr:0x0219d030
+gTwoScreenMovieFrameTickCount_ov016_0219d15c kind:bss addr:0x0219d034
 data_ov016_0219d160 kind:bss addr:0x0219d038
 data_ov016_0219d164 kind:bss addr:0x0219d03c
 data_ov016_0219d168 kind:bss addr:0x0219d040

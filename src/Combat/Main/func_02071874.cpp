@@ -58,18 +58,18 @@ struct Struct_02108d98 {
     int allocator_8_;
     struct Struct_02071cc8* unknown_c_;
 };
-extern struct Struct_02108d98 data_02108d98;
+extern struct Struct_02108d98 gAlchemyRecipeScriptContext_02108d98;
 
 // USA: func_02071874
 extern "C" ARM int func_02071874(struct Struct_0201c1c8* arg0) {
     struct Struct_02071874_5 var0;
     short var1 = (short)((Script::Parameter*)(arg0++))->ToInt();
 
-    if (data_02108d98.unknown_4_ != 0) {
+    if (gAlchemyRecipeScriptContext_02108d98.unknown_4_ != 0) {
         int var2 = 0;
         unsigned short var3;
-        for (var3 = 0; var3 < data_02108d98.idFilterCount_0_; var3++) {
-            if (data_02108d98.unknown_4_[var3] == var1) {
+        for (var3 = 0; var3 < gAlchemyRecipeScriptContext_02108d98.idFilterCount_0_; var3++) {
+            if (gAlchemyRecipeScriptContext_02108d98.unknown_4_[var3] == var1) {
                 var2 = 1;
                 break;
             }
@@ -116,6 +116,6 @@ extern "C" ARM int func_02071874(struct Struct_0201c1c8* arg0) {
     var0.typeSortIndex_18_ = (short)((Script::Parameter*)(arg0++))->ToInt();
     var0.nameSortIndex_1a_ = (short)((Script::Parameter*)(arg0++))->ToInt();
 
-    AppendAlchemyRecipe_02071cc8(data_02108d98.unknown_c_, (struct Struct_02071874*)&var0);
+    AppendAlchemyRecipe_02071cc8(gAlchemyRecipeScriptContext_02108d98.unknown_c_, (struct Struct_02071874*)&var0);
     return 1;
 }

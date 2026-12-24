@@ -6,12 +6,12 @@ extern "C" int ResetWirelessDriver_020d5004(int callback);
 extern "C" void func_0202d614(unsigned short* arg0);
 
 extern char gLocalWirelessLink_021015a0;
-extern char data_02102be0;
+extern char gWirelessRecordShare_02102be0;
 
 // USA: ResetLocalWirelessLink_0202dd28
 extern "C" ARM void ResetLocalWirelessLink_0202dd28(void) {
     if (*(int*)(&gLocalWirelessLink_021015a0 + 0x10) == 5) {
-        int errorCode = func_020d5f88(&data_02102be0);
+        int errorCode = func_020d5f88(&gWirelessRecordShare_02102be0);
         if (errorCode) {
             SetLocalWirelessLinkError_0202c848(errorCode);
         }

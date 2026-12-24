@@ -13,7 +13,7 @@ extern "C" ARM void HidePartyMemberPanels_02027304(unsigned char *subScreenDispl
     if (memberIndex < 0) {
         int i;
         for (i = 0; i < 4; i++) {
-            HidePartyMemberPanel_0201fbe0(&data_020fdc60[i], 0);
+            HidePartyMemberPanel_0201fbe0(&gPartyMemberPanels_020fdc60[i], 0);
         }
         return;
     }
@@ -24,7 +24,7 @@ extern "C" ARM void HidePartyMemberPanels_02027304(unsigned char *subScreenDispl
         for (panelIndex = 0; panelIndex < 4; panelIndex++) {
             slotBase = subScreenDisplay + panelIndex;
             if (memberIndex == slotBase[Enum_02027304_1880]) {
-                HidePartyMemberPanel_0201fbe0(&data_020fdc60[panelIndex], 0);
+                HidePartyMemberPanel_0201fbe0(&gPartyMemberPanels_020fdc60[panelIndex], 0);
                 return;
             }
         }

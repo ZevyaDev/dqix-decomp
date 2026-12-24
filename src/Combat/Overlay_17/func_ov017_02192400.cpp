@@ -15,8 +15,8 @@ struct Struct_ov017_021d619e {
 struct Struct_ov017_021d6186 {
     signed char polygonIDs_0_[8];
 };
-extern Struct_ov017_021d619e data_ov017_021d619e;
-extern Struct_ov017_021d6186 data_ov017_021d6186;
+extern Struct_ov017_021d619e gInitialPartyMemberPartObjectIndices_ov017_021d619e;
+extern Struct_ov017_021d6186 gInitialPartyMemberPolygonIDs_ov017_021d6186;
 
 // USA: RestorePartyMemberPolygonIDs_ov017_02192400
 extern "C" ARM void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* gameResources, int memberIndex) {
@@ -31,7 +31,7 @@ extern "C" ARM void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* g
     }
 
     GameState* gameState = GameState::GetInstance();
-    Struct_ov017_021d619e partObjectIndices = data_ov017_021d619e;
+    Struct_ov017_021d619e partObjectIndices = gInitialPartyMemberPartObjectIndices_ov017_021d619e;
     partObjectIndices.objectIndices_0_[0] = memberIndex;
     partObjectIndices.objectIndices_0_[1] = memberIndex * 0xc + 0x13;
     partObjectIndices.objectIndices_0_[2] = memberIndex * 0xc + 0x14;
@@ -41,7 +41,7 @@ extern "C" ARM void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* g
     partObjectIndices.objectIndices_0_[6] = memberIndex * 0xc + 0x1d;
     signed char* savedPolygonIDs = (signed char*)(gameResources + Enum_ov017_02192400_17500) + memberIndex * 11;
 
-    Struct_ov017_021d6186 polygonIDs = data_ov017_021d6186;
+    Struct_ov017_021d6186 polygonIDs = gInitialPartyMemberPolygonIDs_ov017_021d6186;
     polygonIDs.polygonIDs_0_[0] = savedPolygonIDs[0];
     polygonIDs.polygonIDs_0_[1] = savedPolygonIDs[1];
     polygonIDs.polygonIDs_0_[2] = savedPolygonIDs[2];

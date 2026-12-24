@@ -20,11 +20,11 @@ struct Struct_0210f824_3 {
     unsigned int maxSlotCount_18_;
     char unknown_1c_[0x24 - 0x1c];
 };
-extern struct Struct_0210f824_3 data_0210f824[];
+extern struct Struct_0210f824_3 gSoundGroups_0210f824[];
 
 // USA: AllocateGroupSoundSlot_020bc454
 extern "C" ARM void* AllocateGroupSoundSlot_020bc454(struct Struct_020bc454* handle, int groupIndex, int priority) {
-    struct Struct_0210f824_3* group = &data_0210f824[groupIndex];
+    struct Struct_0210f824_3* group = &gSoundGroups_0210f824[groupIndex];
 
     if (handle->pSlot_0_ != NULL) {
         func_020bc084((struct Struct_020bc084**)handle);

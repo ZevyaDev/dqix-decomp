@@ -4,9 +4,9 @@
 #define func_0203be4c func_0203b8a4
 #endif
 
-extern int data_021056b4;
+extern int gSubOAMBuffer_021056b4;
 
 // USA: func_0203be4c
 extern "C" ARM void* func_0203be4c(void) {
-    return &data_021056b4;
+    return &gSubOAMBuffer_021056b4;
 }

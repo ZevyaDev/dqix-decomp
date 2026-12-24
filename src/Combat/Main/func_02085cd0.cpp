@@ -2,9 +2,9 @@
 #include "GameState/GameState.h"
 
 #if defined(jpn)
-extern unsigned short __attribute__((aligned(2))) data_020e8a8c[];
+extern unsigned short __attribute__((aligned(2))) gInitialWeaponAttackBonusSkillEntryIds_020e8a8c[];
 #else
-extern unsigned short __attribute__((aligned(4))) data_020e8a8c[];
+extern unsigned short __attribute__((aligned(4))) gInitialWeaponAttackBonusSkillEntryIds_020e8a8c[];
 #endif
 
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
@@ -24,7 +24,7 @@ extern "C" ARM int GetSkillWeaponAttackBonus_02085cd0(unsigned char* memberData,
     GameState* gameState = GameState::GetInstance();
     short skillEntryIds[4];
     {
-        const unsigned short* source = data_020e8a8c;
+        const unsigned short* source = gInitialWeaponAttackBonusSkillEntryIds_020e8a8c;
         short* destination = skillEntryIds;
         int count = 4;
         do {

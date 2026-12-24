@@ -11,7 +11,7 @@ struct Struct_02112a60 {
     struct Struct_02112a60* unknown_0_;
     unsigned char unknown_4_[20];
 };
-extern struct Struct_02112a60 data_02112a60[256] __attribute__((aligned(32)));
+extern struct Struct_02112a60 gSoundCommandPool_02112a60[256] __attribute__((aligned(32)));
 
 extern int data_02114248;
 
@@ -51,9 +51,9 @@ extern "C" ARM void func_020d2220(void) {
     int var0;
     struct Struct_020d2220* var1;
     func_020d2820();
-    gSoundCommandQueue_02112780.unknown_0_ = data_02112a60;
+    gSoundCommandQueue_02112780.unknown_0_ = gSoundCommandPool_02112a60;
     for (var0 = 0; var0 < 255; var0++) {
-        data_02112a60[var0].unknown_0_ = &data_02112a60[var0 + 1];
+        gSoundCommandPool_02112a60[var0].unknown_0_ = &gSoundCommandPool_02112a60[var0 + 1];
     }
     data_02113780.unknown_ac8_ = 0;
     gSoundCommandQueue_02112780.unknown_10_ = &data_02114248;

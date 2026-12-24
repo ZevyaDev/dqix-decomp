@@ -24,7 +24,7 @@ struct Struct_0201c1f8_2 {
     void inline_0201c1f8_9(unsigned char arg0) { unknown_29_7_ = arg0; }
 };
 struct Struct_020fdc14_2 { void* unknown_0_[2]; Struct_0201c1f8* unknown_8_; };
-extern Struct_020fdc14_2 data_020fdc14 __attribute__((aligned(4)));
+extern Struct_020fdc14_2 gMapListScriptContext_020fdc14 __attribute__((aligned(4)));
 extern "C" void func_0201c4d4(Struct_0201c1f8*, Struct_0201c1f8_2*);
 
 // USA: func_0201c1f8
@@ -59,7 +59,7 @@ extern "C" ARM int func_0201c1f8(Script::Parameter* arg0) {
         memcpy(var0.unknown_5_, var3, sizeof(var0.unknown_5_));
         var0.unknown_5_[7] = 0;
         memcpy(var0.unknown_d_, var4, sizeof(var0.unknown_d_));
-        Struct_020fdc14_2* var5 = &data_020fdc14;
+        Struct_020fdc14_2* var5 = &gMapListScriptContext_020fdc14;
         Struct_0201c1f8* var6 = var5->unknown_8_;
         var0.unknown_d_[27] = 0;
         func_0201c4d4(var6, &var0);

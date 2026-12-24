@@ -21,12 +21,12 @@ struct OAMEntry_ov031_0223bdb0_2 {
     unsigned short unknown_0_[3];
     unsigned short unknown_6_;
 };
-extern SpriteDefinition_ov031_0223bdb0* data_ov031_02290d2c[];
+extern SpriteDefinition_ov031_0223bdb0* gSpriteDefinitions_ov031_02290d2c[];
 extern "C" void Memcpy16Bit_020ca3b8(const void* arg0, void* arg1, unsigned int arg2);
 
 // USA: CopySpriteOAMEntries_ov031_0223bdb0
 extern "C" ARM void CopySpriteOAMEntries_ov031_0223bdb0(int isSubScreen, int spriteId, void* oamEntries) {
-    SpriteDefinition_ov031_0223bdb0* definitions = data_ov031_02290d2c[isSubScreen];
+    SpriteDefinition_ov031_0223bdb0* definitions = gSpriteDefinitions_ov031_02290d2c[isSubScreen];
     const unsigned char* source = (const unsigned char*)definitions + definitions[spriteId].entriesOffset_4_;
     int entryCount = definitions[spriteId].entryCount_0_;
     OAMEntry_ov031_0223bdb0_2 entry;

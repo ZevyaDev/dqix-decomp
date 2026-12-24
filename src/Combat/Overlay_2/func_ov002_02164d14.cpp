@@ -37,8 +37,8 @@ extern "C" void OpenAttributesMenu_020d79e0(char *menu, int memberIndex);
 extern "C" void GetZone3D_02012fe4(void);
 extern "C" void SaveBMDJEntryVisibility_02017c58(void);
 extern "C" char gSoundEffectManager_02108760[];
-extern "C" unsigned short data_ov002_0216cca4[];
-extern "C" unsigned short data_ov002_0216cc86[];
+extern "C" unsigned short gPartyMemberCardPaletteIndices_ov002_0216cca4[];
+extern "C" unsigned short gPartyMemberCardPaletteColor_ov002_0216cc86[];
 
 #if defined(jpn)
 #define OFF_STATE_02164d14 0x1a88
@@ -119,10 +119,10 @@ extern "C" ARM void UpdateAttributesMemberListWindow_ov002_02164d14(char *menu) 
                 *(int *) (menu + OFF_NEXT_02164d14) = K_0F_02164d14;
                 *(int *) (menu + OFF_STATE_02164d14) = 0;
                 for (int i = 0; i < 4; i++) {
-                    unsigned short paletteOffset = data_ov002_0216cca4[i] * 0x20;
-                    CleanInvalidateCacheRange((const void*)(data_ov002_0216cc86), 2);
-                    LoadToMainBGStandardPalette(data_ov002_0216cc86, (unsigned short) (paletteOffset + 2), 2);
-                    CleanCacheRange(data_ov002_0216cc86, 2);
+                    unsigned short paletteOffset = gPartyMemberCardPaletteIndices_ov002_0216cca4[i] * 0x20;
+                    CleanInvalidateCacheRange((const void*)(gPartyMemberCardPaletteColor_ov002_0216cc86), 2);
+                    LoadToMainBGStandardPalette(gPartyMemberCardPaletteColor_ov002_0216cc86, (unsigned short) (paletteOffset + 2), 2);
+                    CleanCacheRange(gPartyMemberCardPaletteColor_ov002_0216cc86, 2);
                 }
                 return;
             }

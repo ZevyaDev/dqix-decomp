@@ -27,22 +27,20 @@ struct ColorScale_020e78c4 {
     float blue_8_;
 };
 #if defined(jpn)
-extern SpriteTextManager_0203c35c* data_02105244;
-#define data_020e78c4 data_020e8220
+extern SpriteTextManager_0203c35c* gSpriteTextManager_02105244;
 #define data_020e78b0 data_020e81ec
-#define data_020e78a0 data_020e81dc
 #else
 extern "C" int GetMessageWindow_020421a0();
 #endif
-extern const ColorScale_020e78c4 data_020e78c4[7];
+extern const ColorScale_020e78c4 gSpriteTextPaletteColorScales_020e78c4[7];
 extern const float data_020e78b0[5];
-extern const unsigned short data_020e78a0[7];
+extern const unsigned short gSpriteTextPaletteLastColors_020e78a0[7];
 
 // USA: LoadSpriteTextPalettes_0203c35c
 extern "C" ARM void LoadSpriteTextPalettes_0203c35c(SpriteTextManager_0203c35c* spriteTextManager) {
     unsigned short palette[16] __attribute__((aligned(4))) = {};
 #if defined(jpn)
-    unsigned short* palettes = data_02105244->paletteBuffer_614_;
+    unsigned short* palettes = gSpriteTextManager_02105244->paletteBuffer_614_;
 #else
     unsigned short* palettes = ((MessageWindow_0203c35c_2*)GetMessageWindow_020421a0())->unknown_60_;
 #endif
@@ -52,15 +50,15 @@ extern "C" ARM void LoadSpriteTextPalettes_0203c35c(SpriteTextManager_0203c35c* 
         palette[1] = 0x294a;
         if (i == 6) palette[1] = 0x18c6;
         for (int j = 0; j < 5; j++) {
-            int red = (int)(data_020e78b0[j] * data_020e78c4[i].red_0_);
-            int green = (int)(data_020e78b0[j] * data_020e78c4[i].green_4_);
-            int blue = (int)(data_020e78b0[j] * data_020e78c4[i].blue_8_);
+            int red = (int)(data_020e78b0[j] * gSpriteTextPaletteColorScales_020e78c4[i].red_0_);
+            int green = (int)(data_020e78b0[j] * gSpriteTextPaletteColorScales_020e78c4[i].green_4_);
+            int blue = (int)(data_020e78b0[j] * gSpriteTextPaletteColorScales_020e78c4[i].blue_8_);
             red >>= 3;
             green >>= 3;
             blue >>= 3;
             palette[j + 2] = red | (green << 5) | (blue << 10);
         }
-        palette[15] = data_020e78a0[i];
+        palette[15] = gSpriteTextPaletteLastColors_020e78a0[i];
         memcpy(palettes + i * 16, palette, sizeof(palette));
     }
     CleanInvalidateCacheRange((const void*)(palettes), palettesSize);

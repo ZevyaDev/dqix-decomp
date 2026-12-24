@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern char data_021065d8[];
-extern char data_02105fd8[];
+extern char gSubBG0ScreenBuffer_021065d8[];
+extern char gSubBG1ScreenBuffer_02105fd8[];
 
 // USA: FillBGScreenBuffer_0203b718
 extern "C" ARM void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte) {
@@ -12,10 +12,10 @@ extern "C" ARM void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen,
     case 1:
         switch (bg) {
         case 0:
-            memset(data_021065d8, fillByte, 0x1000);
+            memset(gSubBG0ScreenBuffer_021065d8, fillByte, 0x1000);
             break;
         case 1:
-            memset(data_02105fd8, fillByte, 0x600);
+            memset(gSubBG1ScreenBuffer_02105fd8, fillByte, 0x600);
             break;
         }
         break;

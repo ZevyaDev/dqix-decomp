@@ -1,9 +1,6 @@
 #include <globaldefs.h>
 #include "Util/Random.h"
 
-#if defined(jpn)
-#define data_020e8e2c data_020e8f40
-#endif
 
 struct Struct_0209afd4_3 {
     unsigned int unknown_0_0_ : 12;
@@ -69,7 +66,7 @@ extern "C" struct Struct_0209afd4_3* FindBattleEncounterFieldMonster_0209b8d4(st
 extern "C" struct Struct_0209afd4_5* FindBattleEncounterGroup_0209b9e4(struct Struct_0209afd4_5* groups, int groupId);
 extern "C" struct FieldEncounterGroup_02073ec4_3* FindFieldEncounterGroup_0209bd94(struct FieldEncounterGroupList_02073ec4_2* groups, int groupId);
 
-extern struct Struct_020e8e2c data_020e8e2c;
+extern struct Struct_020e8e2c gEncounterMonsterSlotOrders_020e8e2c;
 
 // USA: PickBattleEncounterMonsters_0209afd4
 extern "C" ARM void PickBattleEncounterMonsters_0209afd4(struct Struct_0209afd4_5* battleEncounterGroups, int monsterId, int groupId, int monsterGroupId, struct Struct_0209afd4_2* pickedMonsters, struct Struct_0209afd4* activeZone) {
@@ -194,7 +191,7 @@ extern "C" ARM void PickBattleEncounterMonsters_0209afd4(struct Struct_0209afd4_
             pickedMonsters->monsterCounts_6_[1] = savedCount;
         }
     } else if (kindCount == 3) {
-        struct Struct_020e8e2c slotOrders = data_020e8e2c;
+        struct Struct_020e8e2c slotOrders = gEncounterMonsterSlotOrders_020e8e2c;
         struct Struct_0209afd4_2 original;
         int orderIndex = NextRandomMax(random, 6);
         original = *pickedMonsters;

@@ -11,7 +11,7 @@ struct Struct_020cd494
 int DisableIRQInterrupts();
 int SetIRQInterruptState(int);
 
-extern Struct_020cd494* data_020f33b0;
+extern Struct_020cd494* gGlobalDestructorList_020f33b0;
 
 // USA: func_020cd494
 extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
@@ -26,7 +26,7 @@ extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
         {
             int var4 = DisableIRQInterrupts();
             Struct_020cd494* var5 = NULL;
-            Struct_020cd494* var6 = data_020f33b0;
+            Struct_020cd494* var6 = gGlobalDestructorList_020f33b0;
             Struct_020cd494* var7 = var6;
 
             while (var7)
@@ -48,7 +48,7 @@ extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
                     }
                     if (var6 == var7)
                     {
-                        var6 = data_020f33b0 = var8;
+                        var6 = gGlobalDestructorList_020f33b0 = var8;
                     }
                     var1 = var7, var7->unknown_0_ = NULL;
                     if (var5)

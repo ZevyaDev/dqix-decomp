@@ -12,7 +12,7 @@ struct ActionData_ov024_021ed8c0 {
 };
 
 struct Struct_ov024_021fec5c { short unknown_0_[8]; };
-extern struct Struct_ov024_021fec5c data_ov024_021fec5c;
+extern struct Struct_ov024_021fec5c gInitialPickedTargetIndices_ov024_021fec5c;
 
 // USA: ChooseEnemyActionTargets_ov024_021ed8c0
 extern "C" ARM void ChooseEnemyActionTargets_ov024_021ed8c0(struct Random** targetSelector, int actorIndex, struct ActionData_ov024_021ed8c0* action, int* count, short* targetIndices) {
@@ -40,7 +40,7 @@ extern "C" ARM void ChooseEnemyActionTargets_ov024_021ed8c0(struct Random** targ
 	}
 
 	short pickedCount = 0;
-	struct Struct_ov024_021fec5c picks = data_ov024_021fec5c;
+	struct Struct_ov024_021fec5c picks = gInitialPickedTargetIndices_ov024_021fec5c;
 	for (int i = 0; i < pickCount; i++) {
 		int targetIndex = func_ov000_02154f30(*targetSelector, actorIndex, *count, targetIndices);
 		if (targetIndex < 0) break;

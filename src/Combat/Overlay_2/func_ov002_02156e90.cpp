@@ -2,8 +2,6 @@
 
 #if defined(jpn)
 #define RG(u, j) (j)
-#define data_ov002_0216c99d data_ov002_0216cff9
-#define data_ov002_0216c99e data_ov002_0216cffa
 #else
 #define RG(u, j) (u)
 #endif
@@ -21,8 +19,8 @@ extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0 *win
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
-extern "C" const unsigned char data_ov002_0216c99d[];
-extern "C" const unsigned char data_ov002_0216c99e[];
+extern "C" const unsigned char gPairedMenuWindowIds_ov002_0216c99d[];
+extern "C" const unsigned char gPairedMenuWindowCompanionIds_ov002_0216c99e[];
 
 // USA: ReturnToPreviousMenuWindow_ov002_02156e90
 extern "C" ARM void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu) {
@@ -31,7 +29,7 @@ extern "C" ARM void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu) {
     if (topWindow != NULL) {
         for (int i = 0; i < 8; i++) {
             unsigned char topWindowId = topWindow->id_c4_;
-            unsigned char pairedWindowId = data_ov002_0216c99d[i * 2];
+            unsigned char pairedWindowId = gPairedMenuWindowIds_ov002_0216c99d[i * 2];
             if (pairedWindowId == topWindowId) {
                 closeCount = 2;
                 break;
@@ -55,9 +53,9 @@ extern "C" ARM void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu) {
     *(int *) (menu + 0x1000 + RG(0xbb8, 0xa80)) = topWindow->id_c4_;
     ConfigureMenuCursors_ov002_02161cf0(menu);
     for (int i = 0; i < 8; i++) {
-        unsigned char pairedWindowId = data_ov002_0216c99d[i * 2];
+        unsigned char pairedWindowId = gPairedMenuWindowIds_ov002_0216c99d[i * 2];
         if (pairedWindowId == topWindow->id_c4_) {
-            unsigned char companionWindowId = data_ov002_0216c99e[i * 2];
+            unsigned char companionWindowId = gPairedMenuWindowCompanionIds_ov002_0216c99e[i * 2];
             FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (menu + RG(0xec8, 0xe20)), companionWindowId);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (menu + RG(0xec8, 0xe20)), companionWindowId, 0);
             break;

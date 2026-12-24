@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-extern int data_020e88e4[];
+extern int gMonsterChanceRates_020e88e4[];
 
 // USA: GetMonsterChanceRate_02074988
 extern "C" ARM int GetMonsterChanceRate_02074988(int rateClass) {
     if (rateClass < 0) return 0;
     if (rateClass > 4) return 0;
-    return data_020e88e4[rateClass];
+    return gMonsterChanceRates_020e88e4[rateClass];
 }

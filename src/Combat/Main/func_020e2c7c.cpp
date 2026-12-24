@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 typedef void (*Type_020e2bd8)(int, int);
-extern Type_020e2bd8 data_020f2c04[][2];
-extern Type_020e2bd8 data_020f2be4[];
+extern Type_020e2bd8 gSetWindowInsideLayersProcs_020f2c04[][2];
+extern Type_020e2bd8 gSetWindowOutsideLayersProcs_020f2be4[];
 struct DisplayWindow_020e2bd8_2 {
     unsigned char unknown_0_;
     unsigned char isSubScreen_1_;
@@ -14,6 +14,6 @@ struct DisplayWindow_020e2bd8_2 {
 };
 // USA: ApplyDisplayWindowLayers_020e2c7c
 extern "C" ARM void ApplyDisplayWindowLayers_020e2c7c(struct DisplayWindow_020e2bd8_2* displayWindow) {
-    data_020f2c04[displayWindow->isSubScreen_1_][displayWindow->windowIndex_2_](displayWindow->insideLayers_4_, displayWindow->isInsideEffectEnabled_8_);
-    data_020f2be4[displayWindow->isSubScreen_1_](displayWindow->outsideLayers_c_, displayWindow->isOutsideEffectEnabled_10_);
+    gSetWindowInsideLayersProcs_020f2c04[displayWindow->isSubScreen_1_][displayWindow->windowIndex_2_](displayWindow->insideLayers_4_, displayWindow->isInsideEffectEnabled_8_);
+    gSetWindowOutsideLayersProcs_020f2be4[displayWindow->isSubScreen_1_](displayWindow->outsideLayers_c_, displayWindow->isOutsideEffectEnabled_10_);
 }

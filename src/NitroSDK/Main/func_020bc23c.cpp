@@ -20,7 +20,7 @@ struct Struct_0210f824_2 {
 extern SignedAllocatorList gActiveSoundList_0210f3d8;
 extern SignedAllocatorList gFreeSoundList_0210f3cc;
 extern Struct_0210f3e4_2 data_0210f3e4[16];
-extern Struct_0210f824_2 data_0210f824[32];
+extern Struct_0210f824_2 gSoundGroups_0210f824[32];
 
 // USA: func_020bc23c
 extern "C" ARM void func_020bc23c(void) {
@@ -40,7 +40,7 @@ extern "C" ARM void func_020bc23c(void) {
     }
 
     {
-        Struct_0210f824_2 *var2 = data_0210f824;
+        Struct_0210f824_2 *var2 = gSoundGroups_0210f824;
         int var3 = 0;
         do {
             var2->unknown_0_.Initialize(0xc);

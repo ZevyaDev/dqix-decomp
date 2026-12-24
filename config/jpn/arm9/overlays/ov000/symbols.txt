@@ -841,7 +841,7 @@ data_ov000_02182ab8 kind:data(any) addr:0x02183b70
 data_ov000_02182ac5 kind:data(any) addr:0x02183b7d
 data_ov000_02182ad4 kind:data(any) addr:0x02183b8c
 data_ov000_02182ae4 kind:data(any) addr:0x02183b9c
-data_ov000_02182af4 kind:data(any) addr:0x02183bac
+gInitialPickedTargetIndices_ov000_02182af4 kind:data(any) addr:0x02183bac
 data_ov000_02182b04 kind:data(any) addr:0x02183bbc
 data_ov000_02182b14 kind:data(any) addr:0x02183bcc
 data_ov000_02182b24 kind:data(any) addr:0x02183bdc
@@ -949,7 +949,7 @@ data_ov000_02184590 kind:data(any) addr:0x02184590
 data_ov000_0218352a kind:data(any) addr:0x021845aa
 data_ov000_0218352c kind:data(any) addr:0x021845ac
 data_ov000_021845c6 kind:data(any) addr:0x021845c6
-data_ov000_02183548 kind:data(any) addr:0x021845ec
+gPanelWindowTileOffsetTable_ov000_02183548 kind:data(any) addr:0x021845ec
 data_ov000_021845ee kind:data(any) addr:0x021845ee
 data_ov000_021845f0 kind:data(any) addr:0x021845f0
 data_ov000_021846f4 kind:data(any) addr:0x021846f4
