@@ -73,7 +73,7 @@ public:
     {
         unsigned short id_0_;
         int type_4_;
-        Struct_02014900 unknown_8_;
+        Struct_02014900 center_8_;
         Struct_02014900 size_14_;
         short facing_20_;
         short angle_22_;
@@ -174,7 +174,7 @@ public:
                     } unknown2_4_;
                 };
             } unknown7_0_;
-        } unknown_2c_;
+        } typeData_2c_;
         Struct_02018300* pNext_70_;
 
         void func_0201d424();

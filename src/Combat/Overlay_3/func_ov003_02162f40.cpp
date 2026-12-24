@@ -100,7 +100,7 @@ extern "C" int func_ov003_02160b84(void *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void RemovePattyMember_02086a04(Party_02086a04 *, int);
-extern "C" int func_ov003_02166a90(Struct_ov003_02154af4_3 *, int);
+extern "C" int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02154af4_3 *, int);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3 *, int);
 
 extern int gSoundEffectManager_02108760;
@@ -243,7 +243,7 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
         arg0->step_4a4_ = 0;
         RemovePattyMember_02086a04((Party_02086a04 *) inline_ov003_02162f40(), (signed char) arg0->unknown_480_);
     } else if (var0 == 10) {
-        if (func_ov003_02166a90(arg0, arg0->unknown_480_) == 0) {
+        if (UpdateJoinPattyMember_ov003_02166a90(arg0, arg0->unknown_480_) == 0) {
             return;
         }
         GameObject *var16 = GameState::GetInstance()->GetProtagonist();

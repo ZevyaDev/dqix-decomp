@@ -16,7 +16,7 @@ extern "C" void func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void func_020391ac(void* arg0);
 extern "C" void func_02038138(void* arg0);
-extern "C" void func_02038598(void* arg0);
+extern "C" void UpdateLadderAction_02038598(void* object);
 
 struct Vector3i;
 
@@ -237,7 +237,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
         if (((Object3D*)partyMember)->GetFlag(0x1000000) == 0) {
             func_02038138(partyMember);
         }
-        func_02038598(partyMember);
+        UpdateLadderAction_02038598(partyMember);
     }
 }
 

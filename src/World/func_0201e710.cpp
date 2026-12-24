@@ -7,13 +7,13 @@ ARM Struct_020134e0::Struct_02018300 *Struct_020134e0::func_0201e710(const Struc
         Struct_02018300 &var0            = pFeatures_24_[featureCount_28_];
         pFeatures_24_[featureCount_28_].id_0_ = arg0.id_0_;
         var0.type_4_                 = arg0.type_4_;
-        var0.unknown_8_                     = arg0.unknown_8_;
+        var0.center_8_                     = arg0.center_8_;
         var0.size_14_                    = arg0.size_14_;
         var0.facing_20_                    = arg0.facing_20_;
         var0.angle_22_                    = arg0.angle_22_;
         var0.maxDistanceSq_24_                    = arg0.maxDistanceSq_24_;
         var0.triggerFlags_28_                    = arg0.triggerFlags_28_;
-        var0.unknown_2c_                    = arg0.unknown_2c_;
+        var0.typeData_2c_                    = arg0.typeData_2c_;
         var0.pNext_70_                     = arg0.pNext_70_;
 
         int var1 = pFeatures_24_[featureCount_28_].type_4_;

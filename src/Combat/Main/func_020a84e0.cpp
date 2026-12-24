@@ -69,7 +69,7 @@ extern "C" ARM void func_020a84e0() {
         if (var8->type_4_ != 0xc) {
             continue;
         }
-        unsigned char* var9 = (unsigned char*)&var8->unknown_2c_.unknown7_0_;
+        unsigned char* var9 = (unsigned char*)&var8->typeData_2c_.unknown7_0_;
         var4 = (unsigned char*)GetParty_02010828(var0);
         var5 = 0;
         while (var5 < *(unsigned char*)(var4 + 0xf7c)) {

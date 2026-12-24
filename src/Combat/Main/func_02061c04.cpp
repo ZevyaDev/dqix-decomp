@@ -367,9 +367,9 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         Zone3D* var34 = (Zone3D*)GetZone3D_02012fe4();
         Struct_020134e0::Struct_02018300* var35 = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&var34->substruct_6c_, 2);
         while (var35) {
-            if (!(var35->unknown_2c_.unknown1_0_.unknown_2_4_ & 1) &&
-                var35->unknown_2c_.unknown1_0_.unknown_0_ == action->unknown_4_ &&
-                var35->unknown_2c_.unknown1_0_.unknown_1_ == action->unknown_6_ &&
+            if (!(var35->typeData_2c_.unknown1_0_.unknown_2_4_ & 1) &&
+                var35->typeData_2c_.unknown1_0_.unknown_0_ == action->unknown_4_ &&
+                var35->typeData_2c_.unknown1_0_.unknown_1_ == action->unknown_6_ &&
                 var35->facing_20_ == (short)action->unknown_2_) {
                 OpenDoor_02018300(var34, var35, 1, 1, 1);
             }
@@ -381,11 +381,11 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         Zone3D* var36 = (Zone3D*)GetZone3D_02012fe4();
         Struct_020134e0::Struct_02018300* var37 = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&var36->substruct_6c_, 2);
         while (var37) {
-            if (!(var37->unknown_2c_.unknown1_0_.unknown_2_4_ & 1) &&
-                var37->unknown_2c_.unknown1_0_.unknown_0_ == action->unknown_4_ &&
-                var37->unknown_2c_.unknown1_0_.unknown_1_ == action->unknown_6_ &&
+            if (!(var37->typeData_2c_.unknown1_0_.unknown_2_4_ & 1) &&
+                var37->typeData_2c_.unknown1_0_.unknown_0_ == action->unknown_4_ &&
+                var37->typeData_2c_.unknown1_0_.unknown_1_ == action->unknown_6_ &&
                 var37->facing_20_ == (short)action->unknown_2_) {
-                var37->unknown_2c_.unknown1_0_.unknown_2_4_ |= 0x100;
+                var37->typeData_2c_.unknown1_0_.unknown_2_4_ |= 0x100;
                 OpenDoor_02018300(var36, var37, 0, 1, 1);
             }
             var37 = var37->pNext_70_;

@@ -8,7 +8,7 @@ enum { Enum_ov003_021668fc_1152 = 0x2a8 };
 enum { Enum_ov003_021668fc_1152 = 0x480 };
 #endif
 
-extern "C" void* func_ov003_02160bf8(void* arg0, int arg1);
+extern "C" void* FindPattyMemberById_ov003_02160bf8(void* unused, int id);
 
 struct EquipmentBag_020732cc;
 extern "C" int AddEquipmentToBag_0207c378(struct EquipmentBag_020732cc* bag, int itemId, int count, int category);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov003_021668fc(char* arg0) {
 
     GameState* var0 = GameState::GetInstance();
     void* var1 = GetParty_02010828(var0);
-    void* var2 = func_ov003_02160bf8(arg0, *(short*)(arg0 + Enum_ov003_021668fc_1152));
+    void* var2 = FindPattyMemberById_ov003_02160bf8(arg0, *(short*)(arg0 + Enum_ov003_021668fc_1152));
     if (var2 == 0) return;
 
     char* var3 = (char*)var2 + 0x160;

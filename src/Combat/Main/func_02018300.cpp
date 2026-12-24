@@ -51,24 +51,24 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_02018300* door, int isSoundPlayed, int isOpenedHere, int isSentToOtherConsoles) {
     BMDJEntry_02016874_2* doorEntry = FindDoorEntry_02018b34(zone, door);
     if (!doorEntry) return;
-    if (!isOpenedHere && (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 8)) return;
-    if (!isOpenedHere && (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 4)) return;
+    if (!isOpenedHere && (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) return;
+    if (!isOpenedHere && (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 4)) return;
     if (!isOpenedHere) {
         void* flagManager = func_0205ec34();
         Struct_02018300_5 triggerResult;
         triggerResult.unknown_28_ = door->facing_20_;
-        triggerResult.unknown_1e_ = door->unknown_2c_.unknown1_0_.unknown_1_;
-        triggerResult.unknown_1c_ = door->unknown_2c_.unknown1_0_.unknown_0_;
+        triggerResult.unknown_1e_ = door->typeData_2c_.unknown1_0_.unknown_1_;
+        triggerResult.unknown_1c_ = door->typeData_2c_.unknown1_0_.unknown_0_;
         triggerResult.unknown_c_ = zone->currentZoneID_;
         RunTriggerActionsOfType_02064b24(flagManager, 17, 108, &triggerResult);
         RunTriggerActionsOfType_02064b24(flagManager, 3, 108, &triggerResult);
-        if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 4) {
-            door->unknown_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(door->unknown_2c_.unknown1_0_.unknown_2_4_ & ~4);
-            door->unknown_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(door->unknown_2c_.unknown1_0_.unknown_2_4_ & ~1);
+        if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 4) {
+            door->typeData_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(door->typeData_2c_.unknown1_0_.unknown_2_4_ & ~4);
+            door->typeData_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(door->typeData_2c_.unknown1_0_.unknown_2_4_ & ~1);
             return;
         }
     }
-    if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 32) {
+    if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 32) {
         short slideAngle = fix32ReduceAngle0To2Pi((short)(door->facing_20_ + 0x1922));
         int slideCos = fix32cos(slideAngle);
         Vector3i slideOffset;
@@ -76,7 +76,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         slideOffset.y = 0;
         slideOffset.z = slideCos;
         Vector3fix_Normalize(&slideOffset, &slideOffset);
-        Vector3fixMultiplyScalar(&slideOffset, door->unknown_2c_.unknown1_0_.unknown_40_, &slideOffset);
+        Vector3fixMultiplyScalar(&slideOffset, door->typeData_2c_.unknown1_0_.unknown_40_, &slideOffset);
         Vector3i slideDirection;
         Vector3fix_Normalize(&slideOffset, &slideDirection);
         doorEntry->slideDirection_48_ = slideDirection;
@@ -85,11 +85,11 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         doorEntry->slideTarget_3c_ = slideTarget;
         doorEntry->slideSpeed_3a_ = 0x266;
     } else {
-        int swingAngle = (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 64) ? 0x1922 : 0x141b;
-        if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 256) {
-            if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 128) {
+        int swingAngle = (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 64) ? 0x1922 : 0x141b;
+        if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 256) {
+            if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 128) {
                 doorEntry->flags_2_ |= 16;
-                if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) {
+                if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 2) {
                     doorEntry->unknown_34_ = doorEntry->rotation_6_ - swingAngle;
                     doorEntry->currentRotation_38_ = doorEntry->unknown_34_;
                 } else {
@@ -98,8 +98,8 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
                 }
             } else doorEntry->flags_2_ |= 4;
         } else {
-            if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 128) doorEntry->flags_2_ |= 16;
-            if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 2) {
+            if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 128) doorEntry->flags_2_ |= 16;
+            if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 2) {
                 doorEntry->unknown_34_ = doorEntry->rotation_6_ - swingAngle;
             } else {
                 doorEntry->unknown_34_ = doorEntry->rotation_6_ + swingAngle;
@@ -107,7 +107,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         }
         doorEntry->unknown_36_ = 0x199;
     }
-    door->unknown_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(door->unknown_2c_.unknown1_0_.unknown_2_4_ | 1);
+    door->typeData_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(door->typeData_2c_.unknown1_0_.unknown_2_4_ | 1);
     doorEntry->flags_2_ |= 1;
     for (int i = 0; i < zone->unknown_82c_; i++) {
         BMDJEntry_02016874_2* collisionEntry = (*(BMDJEntry_02016874_2***)(zone->unk_5f0 + 0x234))[i];
@@ -118,15 +118,15 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     }
     Struct_020134e0::Struct_02018300* matchingDoor = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&zone->substruct_6c_, 2);
     while (matchingDoor) {
-        if (matchingDoor->unknown_2c_.unknown1_0_.unknown_0_ == door->unknown_2c_.unknown1_0_.unknown_0_ && matchingDoor->unknown_2c_.unknown1_0_.unknown_1_ == door->unknown_2c_.unknown1_0_.unknown_1_)
-            matchingDoor->unknown_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(matchingDoor->unknown_2c_.unknown1_0_.unknown_2_4_ | 1);
+        if (matchingDoor->typeData_2c_.unknown1_0_.unknown_0_ == door->typeData_2c_.unknown1_0_.unknown_0_ && matchingDoor->typeData_2c_.unknown1_0_.unknown_1_ == door->typeData_2c_.unknown1_0_.unknown_1_)
+            matchingDoor->typeData_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(matchingDoor->typeData_2c_.unknown1_0_.unknown_2_4_ | 1);
         matchingDoor = matchingDoor->pNext_70_;
     }
     if (isSoundPlayed) {
         Struct_020e6e74 doorSounds = data_020e6e74;
-        PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, doorSounds.unknown_0_[door->unknown_2c_.unknown1_0_.unknown_2_0_], 0);
+        PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, doorSounds.unknown_0_[door->typeData_2c_.unknown1_0_.unknown_2_0_], 0);
     }
-    if (isOpenedHere && (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 8)) {
+    if (isOpenedHere && (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
         GameObject* protagonist = GameState::GetInstance()->GetProtagonist();
         ((Struct_02018300_4*)protagonist)->unknown_b2_ = 0;
         DisablePlayerControl_020397cc((Struct_02018300_3*)protagonist, 1);
@@ -136,5 +136,5 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     int doorIndex = func_02018bc4(zone, door);
     if (isOpenedHere && isSentToOtherConsoles) func_ov017_021d196c(zone->currentZoneID_, (unsigned short)doorIndex, isSoundPlayed);
     Struct_02018300_2* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zone->currentZoneID_);
-    if (activeZone && !(door->unknown_2c_.unknown1_0_.unknown_2_4_ & 512)) func_02028c64(activeZone, doorIndex);
+    if (activeZone && !(door->typeData_2c_.unknown1_0_.unknown_2_4_ & 512)) func_02028c64(activeZone, doorIndex);
 }
