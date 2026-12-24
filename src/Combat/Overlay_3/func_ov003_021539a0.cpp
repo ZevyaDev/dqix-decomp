@@ -57,7 +57,7 @@ struct Struct_ov003_021539a0_8 {
     short width_a8_;
     short height_aa_;
     char unknown_ac_[8];
-    short fontSize_b4_;
+    short characterAdvance_b4_;
     short lineHeight_b6_;
     short characterAdvanceOverride_b8_;
     short lineAdvanceOverride_ba_;
@@ -174,7 +174,7 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
             InitTextWindow_0204c684(&var2);
             var2.width_a8_ = 0x20;
             var2.height_aa_ = 0x18;
-            var2.fontSize_b4_ = 0xc;
+            var2.characterAdvance_b4_ = 0xc;
             var2.pCharacterData_8_ = var12;
             var2.lineHeight_b6_ = 0x10;
             struct Struct_ov003_021539a0_6* var13;
@@ -308,7 +308,7 @@ extern "C" ARM void UpdateVocationDisplay_ov003_021539a0(struct Struct_ov003_021
             InitTextWindow_0204c684(&textWindow);
             textWindow.width_a8_ = 0x20;
             textWindow.height_aa_ = 0x18;
-            textWindow.fontSize_b4_ = 0xc;
+            textWindow.characterAdvance_b4_ = 0xc;
             textWindow.pCharacterData_8_ = characterData;
             textWindow.lineHeight_b6_ = 0x10;
             struct Struct_ov003_021539a0_6* layout;

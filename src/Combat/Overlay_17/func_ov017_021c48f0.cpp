@@ -13,7 +13,7 @@ struct Struct_ov017_021c48f0_8 { char unknown_0_[3]; unsigned char isRunning_3_;
 #else
 struct Struct_ov017_021c48f0_8 { char unknown_0_[3]; unsigned char isRunning_3_; char unknown_4_[0x101-4]; unsigned char isMainScreenFaded_101_; };
 #endif
-struct Struct_ov017_021c48f0 { char unknown_0_[0xf7d]; unsigned char companionId_f7d_; };
+struct Struct_ov017_021c48f0 { char unknown_0_[0xf7d]; unsigned char npcCompanionKind_f7d_; };
 #if defined(jpn)
 struct Struct_ov017_021c48f0_2 { char unknown_0_[0x34c0]; unsigned char* pSubScreenDisplay_36d0_; char unknown_34c4_[0x3524-0x34c4]; Struct_ov017_021c48f0_8* pEventTask_3734_; };
 #else
@@ -105,7 +105,7 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
         }
     }
     Struct_ov017_021c48f0* party=(Struct_ov017_021c48f0*)GetParty_02010828(gameState);
-    if(IsNotLocalWirelessGuest_0202c508(wireless) && party->companionId_f7d_!=0) func_ov017_021ce400(party->companionId_f7d_,*GetZone3D_02012fe4());
+    if(IsNotLocalWirelessGuest_0202c508(wireless) && party->npcCompanionKind_f7d_!=0) func_ov017_021ce400(party->npcCompanionKind_f7d_,*GetZone3D_02012fe4());
     if(gameState->GetPartyMemberByIndex(leaderObjectIndex)!=NULL && func_02039790(gameState->GetPartyMemberByIndex(leaderObjectIndex),0x20)) func_ov017_021bd4d0(eventTask,(unsigned char)leaderObjectIndex,0,1);
     if(zoneId==*GetZone3D_02012fe4()) SendPartyPositions_ov017_021c3e18(0);
 }

@@ -13,15 +13,15 @@ struct Struct_ov024_021e2bd0_4 {
     char unknown_0_[0x14];
     unsigned int statusFlags_14_;
     char unknown_18_[0x35];
-    unsigned char unknown_4d_;
+    unsigned char envenomSusceptibility_4d_;
 };
 struct Struct_ov024_021e303c {
     char unknown_0_[0x14];
-    unsigned int unknown_14_0_ : 7;
-    unsigned int unknown_14_7_ : 7;
+    unsigned int enemyHitChance_14_0_ : 7;
+    unsigned int minHitChance_14_7_ : 7;
     unsigned int unknown_15_6_ : 18;
     char unknown_18_[0x1a];
-    short unknown_32_;
+    short isEnvenom_32_;
 };
 union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; unsigned long long unknown1_0_; };
 
@@ -35,37 +35,37 @@ extern "C" void SetPoisoned_02088624(Struct_02088624*);
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(ActionRunner_ov024_021e2bd0*, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
 
-// USA: func_ov024_021e303c
-extern "C" ARM unsigned long long func_ov024_021e303c(Struct_ov024_021e2bd0_3* arg0, int arg1, int arg2, Struct_ov024_021e303c* arg3, int arg4) {
-    if (arg4 <= 0) return 0;
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
-    if (((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_4d_ == 0) return 0;
-    if (arg3->unknown_32_ > 0) {
-        if (!func_02088540((unsigned char*)var0->currentStats_)) return 0;
-    } else if (!func_020885e0((Struct_020885e0*)var0->currentStats_)) return 0;
-    int var1 = NextRandomMax(arg0->pBattle_10_, 100);
-    float var2 = 100.0f;
-    if (!arg0->pTarget_c_->isCriticalHit_1c_7_) {
-        int var3;
-        if (arg1 >= 0 && arg1 <= 3) var3 = 1; else var3 = 0;
-        if (var3) var2 = (float)arg3->unknown_14_7_;
-        else var2 = (float)arg3->unknown_14_0_;
-        var2 *= (float)((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_4d_ / 100.0f;
+// USA: ApplyPoisonStatus_ov024_021e303c
+extern "C" ARM unsigned long long ApplyPoisonStatus_ov024_021e303c(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* action, int amount) {
+    if (amount <= 0) return 0;
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->envenomSusceptibility_4d_ == 0) return 0;
+    if (action->isEnvenom_32_ > 0) {
+        if (!func_02088540((unsigned char*)target->currentStats_)) return 0;
+    } else if (!func_020885e0((Struct_020885e0*)target->currentStats_)) return 0;
+    int roll = NextRandomMax(actionRunner->pBattle_10_, 100);
+    float chance = 100.0f;
+    if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
+        int isPartyAttacker;
+        if (attackerIndex >= 0 && attackerIndex <= 3) isPartyAttacker = 1; else isPartyAttacker = 0;
+        if (isPartyAttacker) chance = (float)action->minHitChance_14_7_;
+        else chance = (float)action->enemyHitChance_14_0_;
+        chance *= (float)((Struct_ov024_021e2bd0_4*)target->currentStats_)->envenomSusceptibility_4d_ / 100.0f;
     }
-    int var4 = 0;
-    if (arg3->unknown_32_ > 0) var4 = 1;
-    if ((float)var1 >= var2) return 0;
-    int var5 = func_ov024_021e939c((Struct_ov024_021dbaf4_4*)arg0, arg2, var4, 1);
-    Struct_ov024_021e2bd0_6 var6;
-    var6.unknown_0_ = 0;
-    var6.highBits_4_ = 0;
-    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->statusFlags_14_, 2))
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var6, 0x2b);
-    if (var4) SetEnvenomated_02088560((unsigned char*)var0->currentStats_);
-    else SetPoisoned_02088624((Struct_02088624*)var0->currentStats_);
-    SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var6, 0xf);
-    void* var7 = AddExtraTargetResult_ov024_021e8ca0((ActionRunner_ov024_021e2bd0*)arg0, var5);
-    if (var7) SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var7, var0, 0, 0, 0, 0);
-    return var6.unknown1_0_;
+    int isEnvenom = 0;
+    if (action->isEnvenom_32_ > 0) isEnvenom = 1;
+    if ((float)roll >= chance) return 0;
+    int messageId = func_ov024_021e939c((Struct_ov024_021dbaf4_4*)actionRunner, targetIndex, isEnvenom, 1);
+    Struct_ov024_021e2bd0_6 resultFlags;
+    resultFlags.unknown_0_ = 0;
+    resultFlags.highBits_4_ = 0;
+    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)actionRunner, ((Struct_ov024_021e2bd0_4*)target->currentStats_)->statusFlags_14_, 2))
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2b);
+    if (isEnvenom) SetEnvenomated_02088560((unsigned char*)target->currentStats_);
+    else SetPoisoned_02088624((Struct_02088624*)target->currentStats_);
+    SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0xf);
+    void* extraResult = AddExtraTargetResult_ov024_021e8ca0((ActionRunner_ov024_021e2bd0*)actionRunner, messageId);
+    if (extraResult) SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, extraResult, target, 0, 0, 0, 0);
+    return resultFlags.unknown1_0_;
 }

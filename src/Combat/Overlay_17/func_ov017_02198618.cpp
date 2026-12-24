@@ -13,12 +13,12 @@ enum {Enum_ov017_02198618_108=0x6c, Enum_ov017_02198618_132=0x84, Enum_ov017_021
 
 struct Struct_0203402c {
     char unknown_0_[0xc4];
-    unsigned short unknown_c4_0_ : 15;
+    unsigned short pitfallTime_c4_0_ : 15;
     unsigned short unknown_c5_7_ : 1;
 };
 
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
-extern "C" int func_0203402c(struct Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char* zoneFeatures, unsigned int type);
 extern "C" int IsInsideZoneFeature_02094b9c(void* feature, void* position);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov017_02198618(void* arg0) {
     GameObject* var1 = var0->GetUnknownGameObject();
     if (var1 == NULL) return;
     if (IsPerformingGesture_020535c8((signed char*)var1) != 0) return;
-    if (func_0203402c((struct Struct_0203402c*)var1) != 0) return;
+    if (IsInPitfall_0203402c((struct Struct_0203402c*)var1) != 0) return;
 
     unsigned char* var2 = (unsigned char*)GetZone3D_02012fe4();
     func_020100bc(var0);

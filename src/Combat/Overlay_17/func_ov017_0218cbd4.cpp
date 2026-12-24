@@ -56,7 +56,7 @@ extern "C" void func_020ac9ac(GameResources*);
 extern "C" void func_02011b68(GameState*);
 extern "C" int GetCameraClassFlags_0202e09c(int);
 extern "C" void UpdateFollowCamera_020a20d8(void*);
-extern "C" void func_ov000_0216d464(void*);
+extern "C" void UpdateBattleCamera_ov000_0216d464(void*);
 extern "C" void UpdateBoneCamera_0204a170(void*);
 extern "C" void func_ov017_0218d0ec(GameResources*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
@@ -139,7 +139,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     void* camera = func_020100bc(gameState);
     if (camera) {
         if (GetCameraClassFlags_0202e09c((int)camera) & 4) UpdateFollowCamera_020a20d8(camera);
-        else if (GetCameraClassFlags_0202e09c((int)camera) & 8) func_ov000_0216d464(camera);
+        else if (GetCameraClassFlags_0202e09c((int)camera) & 8) UpdateBattleCamera_ov000_0216d464(camera);
         else if (GetCameraClassFlags_0202e09c((int)camera) & 16) UpdateBoneCamera_0204a170(camera);
     }
     func_ov017_0218d0ec(gameResources);

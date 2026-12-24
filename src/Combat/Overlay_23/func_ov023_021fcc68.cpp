@@ -12,7 +12,7 @@ struct Struct_ov023_021fcc68_2 { unsigned char unknown_0_[0x864]; unsigned char 
 extern "C" void GetCharacterModelRotation_ov023_021e613c(struct Struct_ov023_021fcc68* rotation, void* model);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void func_020c54a4(int arg0, unsigned int arg1, unsigned int arg2, unsigned short arg3);
-extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, struct Struct_ov009_02188454* rotation);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void* characterModel, struct Struct_ov009_02188454* rotation);
 
 // USA: func_ov023_021fcc68
 extern "C" ARM void func_ov023_021fcc68(void* arg0) {

@@ -29,7 +29,7 @@ extern "C" void SendBattleRecords_ov017_021d1118(int recipientIndex, int section
 extern "C" void SendBattleRecordsRequest_ov017_021d1014(int recipientIndex, int isForStoredRecords, int isPlayerIdRequested);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* func_0202ae24(void);
-extern "C" int func_0205e488(void* arg0);
+extern "C" int AreAllOutgoingPacketsSent_0205e488(void* packetQueue);
 
 // USA: func_ov017_021b04e0
 extern "C" ARM unsigned char func_ov017_021b04e0(struct Struct_ov017_021b04e0* arg0) {
@@ -56,7 +56,7 @@ extern "C" ARM unsigned char func_ov017_021b04e0(struct Struct_ov017_021b04e0* a
         arg0->unknown_21_ = arg0->unknown_21_ + 1;
     } else if (var1 == 1) {
         void* var8 = func_0202ae24();
-        if (func_0205e488(var8) != 0) {
+        if (AreAllOutgoingPacketsSent_0205e488(var8) != 0) {
             arg0->unknown_21_ = 0;
         }
     }

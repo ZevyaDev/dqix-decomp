@@ -10,13 +10,13 @@ struct Struct_ov000_0215767c_8 {
     char unknown_0_[4];
     int unknown_4_;
     char unknown_8_[0x1c - 8];
-    short unknown_1c_;
+    short drainedCombatantIndex_1c_;
     short unknown_1e_;
     unsigned short unknown_20_;
     char unknown_22_[0x27 - 0x22];
     unsigned char messageResultCount_27_;
     char unknown_28_[0x30 - 0x28];
-    int next_30_;
+    int pNext_30_;
 };
 
 struct Struct_ov000_0215767c_9 {
@@ -97,8 +97,8 @@ extern "C" ARM void MoveActorMessagesToNewAction_ov000_0215c2d0(Struct_ov000_021
             continue;
         }
         memset(newActor, 0, 0x30);
-        newActor->unknown_1c_ = -1;
-        newActor->next_30_ = 0;
+        newActor->drainedCombatantIndex_1c_ = -1;
+        newActor->pNext_30_ = 0;
         Struct_ov000_0215767c_9* newTarget = GetNextActionTarget_ov000_0215e938(battle);
         if (newTarget == 0) {
             continue;
@@ -114,7 +114,7 @@ extern "C" ARM void MoveActorMessagesToNewAction_ov000_0215c2d0(Struct_ov000_021
         memcpy(newActor, actor, sizeof(Struct_ov000_0215767c_8));
         actor->unknown_4_ = 0;
         actor->messageResultCount_27_ = 0;
-        actor->unknown_1c_ = -1;
+        actor->drainedCombatantIndex_1c_ = -1;
         actor->unknown_1e_ = 0;
         SetActionResult_ov000_0215ccbc((int)battle, (ActionResult_ov000_021584e8*)newResult, combatant, 0, inline_ov000_021584e8(combatant), inline_ov000_021584e8_2(combatant), 0, 0);
         newTarget->unknown_e_ = actor->unknown_20_;

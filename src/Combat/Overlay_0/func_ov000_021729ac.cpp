@@ -355,9 +355,9 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
     } else if (battleUI->step_908_ == 4) {
         if (loader->GetTaskStatus(battleUI->loadTaskId_90c_) != 0) {
             loader->GetLoadedFileByID(battleUI->loadTaskId_90c_, &spritePac, &spritePacSize);
-            int numMetatiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePac));
+            int spriteFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePac));
             battleUI->allocators_1a78_[0].Reset();
-            for (int i = 0; i < numMetatiles; i++) {
+            for (int i = 0; i < spriteFileCount; i++) {
                 void* innerFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)spritePac), i, (const char**)(&innerName), (unsigned int*)(&innerLength));
                 if (innerFile != 0) {
                     ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->LoadFromNitroFile((void*)(innerFile), innerLength, (SafeAllocator*)(&battleUI->allocators_1a78_[0]));
@@ -365,9 +365,9 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
             }
 
 #if defined(jpn)
-            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_), (unsigned short)numMetatiles, 0x40);
+            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_), (unsigned short)spriteFileCount, 0x40);
 #else
-            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_), (unsigned short)numMetatiles, 0x44);
+            ((OBJSpriteSet*)(battleUI->spriteSet_11c_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_), (unsigned short)spriteFileCount, 0x44);
 #endif
 
             ((OBJSpriteSet*)((int)battleUI->spriteSet_11c_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)(battleUI->pMetatiles_170_ + 0x2a8), 1, 1);

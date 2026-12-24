@@ -114,8 +114,8 @@ struct Struct_ov003_0215704c_5 {
     short windowId_1e6_;
     short currentTextId_1e8_;
     char unknown_1ea_[2];
-    short messageIds_1ec_;
-    short messageIds_1ee_;
+    short messageId_1ec_;
+    short nextMessageId_1ee_;
     char unknown_1f0_[7];
     signed char memberIndex_1f7_;
     unsigned char state_1f8_;
@@ -171,19 +171,19 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
             PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c(abbey->keyRepeat_80_);
             abbey->pCursorTextId_8_   = 0;
-            abbey->messageIds_1ec_   = 0xa;
+            abbey->messageId_1ec_   = 0xa;
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
             CloseMenuLayoutWindows_0207fe44(menuLayout);
             if (IsSelectedVocationCurrent_ov003_02155f40(abbey, abbey->memberIndex_1f7_)) {
                 abbey->menuFlags_1fc_ = abbey->menuFlags_1fc_ | 2;
-                abbey->messageIds_1ec_   = 0x30;
-                abbey->messageIds_1ee_  = 9;
+                abbey->messageId_1ec_   = 0x30;
+                abbey->nextMessageId_1ee_  = 9;
                 abbey->step_1f9_ = 0;
                 return;
             }
         } else if (func_ov003_02155208(abbey) != 0 && isReady != 0) {
             abbey->pCursorTextId_8_  = 0;
-            abbey->messageIds_1ec_  = 7;
+            abbey->messageId_1ec_  = 7;
             abbey->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44(menuLayout);
             vocationDisplay->memberIndex_59_ = -1;
@@ -196,7 +196,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
         int answer = UpdateAbbeyYesNoChoice_ov003_02155618(abbey);
         if (answer != -1) {
             if (answer == 1) {
-                abbey->messageIds_1ec_             = 0xc;
+                abbey->messageId_1ec_             = 0xc;
                 struct Struct_ov003_0215704c_2 *partyMemberBase = (struct Struct_ov003_0215704c_2 *) GetPartyMemberBaseByIndex_0200ff1c((GameState *)gameState, abbey->memberIndex_1f7_);
                 if (partyMemberBase != 0) {
                     partyMemberBase->pStatus_130_[8] = 0;
@@ -205,7 +205,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
             }
         } else {
             abbey->menuFlags_1fc_ = abbey->menuFlags_1fc_ | 2;
-            abbey->messageIds_1ec_   = 0xb;
+            abbey->messageId_1ec_   = 0xb;
             abbey->step_1f9_ = 0;
         }
     } else if (step == 4) {
@@ -282,7 +282,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
             }
         }
         abbey->isChangeInProgress_338_  = 0;
-        abbey->messageIds_1ec_   = 0xd;
+        abbey->messageId_1ec_   = 0xd;
         abbey->step_1f9_ = abbey->step_1f9_ + 1;
     } else if (step == 0xa) {
         abbey->state_1f8_ = 7;

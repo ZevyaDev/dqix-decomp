@@ -23,7 +23,7 @@ struct FlagManager_0205faf4_3 {
 };
 extern "C" int GetQuestState_0206e120(struct FlagManager_0205faf4_3* flagManager, int questId);
 
-extern "C" void func_0205ec70(SafeAllocator* arg0, int arg1, struct Struct_0201c1c8* arg2, void* arg3, void* arg4);
+extern "C" void ParseConditionsAndActions_0205ec70(SafeAllocator* allocator, int parameterCount, struct Struct_0201c1c8* parameters, void* outConditions, void* outActions);
 
 struct Struct_02109418 { unsigned char unknown_0_[0xa0]; void* pQuestRecords_a0_; };
 struct Struct_02094d88 {
@@ -114,7 +114,7 @@ tail:
     var9->pNext_c_ = 0;
 
     int var14 = 0;
-    func_0205ec70(data_02109404.pAllocator_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
+    ParseConditionsAndActions_0205ec70(data_02109404.pAllocator_c_, arg1 - 0xb, &arg0[11], &var9->unknown_8_, &var14);
 
     AddQuestRecord_020958fc(&data_02109418, var9);
     return 1;

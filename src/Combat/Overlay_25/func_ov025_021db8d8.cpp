@@ -96,7 +96,7 @@ extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, in
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void PlaceCombatantOnCell_02048cf0(GameObject* combatant, int isCurrentCellKept);
 extern "C" void StartActorTargetCamera_ov000_0216e678(void* camera, int actorIndex, int targetIndex, int isSnapSkipped, int isOrbitRandomized);
-extern "C" void func_ov000_0216d464(void* arg0);
+extern "C" void UpdateBattleCamera_ov000_0216d464(void* camera);
 extern "C" void func_02048e2c(GameObject* arg0);
 extern "C" void func_ov025_021dc220(void* arg0);
 extern "C" void func_ov025_021eb7fc(void* arg0);
@@ -253,7 +253,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
         func_ov000_02167dd8((unsigned char*)battleScene);
     shown:
         isCameraFramed = 1;
-        func_ov000_0216d464(battleSceneView->battleCamera_c00_);
+        UpdateBattleCamera_ov000_0216d464(battleSceneView->battleCamera_c00_);
     }
     if (battleScene->stagingFlags_5951_.hasPlannedPaths_0_2_ && isCameraScripted) {
         battleScene->flags_46c_ |= 0x40;

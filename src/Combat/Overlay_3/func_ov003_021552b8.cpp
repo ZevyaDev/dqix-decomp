@@ -43,8 +43,8 @@ struct Struct_ov003_021552b8_5 {
     void *pVocationDisplay_4_;
     char unknown_8_[0xe4 - 8];
     char messages_e4_[LOW_REGION(0x1e8,0x1ec) - 0xe4];
-    short messageIds_1ec_;
-    short messageIds_1ee_;
+    short messageId_1ec_;
+    short nextMessageId_1ee_;
     char unknown_1f0_[0x1f7 - 0x1f0];
     signed char memberIndex_1f7_;
     unsigned char state_1f8_;
@@ -79,11 +79,11 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
     Struct_ov003_021552b8_2 *messageWindow = GetMessageWindow_020421a0();
     if (abbey->messageStep_1fa_ == 0) {
 #if !defined(jpn)
-        int messageId = abbey->messageIds_1ec_;
+        int messageId = abbey->messageId_1ec_;
 #endif
         if (abbey->menuFlags_1fc_ & 1) {
 #if defined(jpn)
-            int messageId = abbey->messageIds_1ec_;
+            int messageId = abbey->messageId_1ec_;
 #endif
             switch (messageId) {
                 case 6: messageId = 0x1b; break;
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
                 case 0x30: messageId = 0x32; break;
                 case 0x31: messageId = 0x33; break;
             }
-            abbey->messageIds_1ec_ = messageId;
+            abbey->messageId_1ec_ = messageId;
         }
         ClearMessageParams_02046380(messageWindow);
         GameState *gameState           = GameState::GetInstance();
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, (char*)(((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString(selectedVocationStringId))));
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, (char*)(((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString((short)(vocation + 0x23)))));
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, (char*)(((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString((short)(vocation + 0x34)))));
-        StartMessage_0204500c(messageWindow, ((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString(abbey->messageIds_1ec_)), 0);
+        StartMessage_0204500c(messageWindow, ((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString(abbey->messageId_1ec_)), 0);
 #else
         int vocation            = 0;
         if (partyMember) {
@@ -144,8 +144,8 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
         abbey->messageStep_1fa_++;
     } else if (abbey->messageStep_1fa_ == 1) {
         if (messageWindow->isOpen_998_ == 0) {
-            abbey->messageIds_1ec_  = abbey->messageIds_1ee_;
-            abbey->messageIds_1ee_ = -1;
+            abbey->messageId_1ec_  = abbey->nextMessageId_1ee_;
+            abbey->nextMessageId_1ee_ = -1;
             abbey->state_1f8_   = 7;
             abbey->messageStep_1fa_   = 0;
             if (func_ov003_021538e0(abbey->pVocationDisplay_4_) == 0) {
@@ -153,9 +153,9 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
                 abbey->step_1f9_  = 0;
             }
         } else if (messageWindow->messageState_9a0_ == 3) {
-            abbey->messageIds_1ec_  = abbey->messageIds_1ee_;
-            abbey->messageIds_1ee_ = -1;
-            if (abbey->messageIds_1ec_ < 0 && (abbey->menuFlags_1fc_ & 2)) {
+            abbey->messageId_1ec_  = abbey->nextMessageId_1ee_;
+            abbey->nextMessageId_1ee_ = -1;
+            if (abbey->messageId_1ec_ < 0 && (abbey->menuFlags_1fc_ & 2)) {
                 ResetMessageWindow_02043204((char *) messageWindow);
                 CloseMessageWindow_02043124(messageWindow);
                 abbey->menuFlags_1fc_ &= ~2;

@@ -66,7 +66,7 @@ extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int 
 
 extern "C" void StartTagMode_ov003_02170d88(void* tagMode);
 extern "C" int func_ov003_021727c8(char* arg0);
-extern "C" void func_ov003_02173d40(char* arg0);
+extern "C" void CloseCanvassingScreen_ov003_02173d40(char* canvassingScreen);
 
 extern "C" void GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
@@ -372,7 +372,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         int var20 = *(unsigned char*)(reception + 0xd97);
         *(unsigned char*)(reception + 0x1000 + 0x27d) = *(unsigned char*)(reception + 0xe62);
         StopCanvassingWireless_ov003_02170d38(reception + 0x368 + 0x400);
-        func_ov003_02173d40(reception + 0xda0);
+        CloseCanvassingScreen_ov003_02173d40(reception + 0xda0);
         void* var21 = ((SafeAllocator*)(reception + 0x164 + 0x1000))->GetSignedAllocator();
         if (var21 != 0) {
             ((SafeAllocator*)(reception + 0x164 + 0x1000))->Destroy();
@@ -883,7 +883,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         int hasLegacyBossMap = *(unsigned char*)(reception + 0xf13);
         *(unsigned char*)(reception + 0x1000 + 0x3ed) = *(unsigned char*)(reception + 0xfe0);
         StopCanvassingWireless_ov003_02170d38(reception + 0x7e0);
-        func_ov003_02173d40(reception + 0x31c + 0xc00);
+        CloseCanvassingScreen_ov003_02173d40(reception + 0x31c + 0xc00);
         void* block = ((SafeAllocator*)(reception + 0x2d4 + 0x1000))->GetSignedAllocator();
         if (block != 0) {
             ((SafeAllocator*)(reception + 0x2d4 + 0x1000))->Destroy();

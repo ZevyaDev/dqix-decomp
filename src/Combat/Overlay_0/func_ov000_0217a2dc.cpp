@@ -5,7 +5,7 @@
 struct Struct_0201099c_3;
 
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 
 extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov000_0217a2dc(struct Struct_ov000_0217a2dc* arg0, int 
     AppendText_02042058(arg2, var2);
 
     if (arg0->unknown_1d81_) {
-        if (func_ov000_0217542c(arg0)) {
+        if (HasCursorFrame_ov000_0217542c(arg0)) {
             AppendFrameTag_02041c08(arg2, var3, 8, 5, 5, 5);
         }
         ActionTables_02108e10* var4 = GetActionTables_020797dc();
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov000_0217a2dc(struct Struct_ov000_0217a2dc* arg0, int 
             AppendText_02042058(arg2, var2);
         }
     } else {
-        if (func_ov000_0217542c(arg0)) {
+        if (HasCursorFrame_ov000_0217542c(arg0)) {
             AppendFrameTag_02041c08(arg2, var3, 8, 5, 5, 5);
         }
         AppendCursorTag_02041ea4(arg2, var3);

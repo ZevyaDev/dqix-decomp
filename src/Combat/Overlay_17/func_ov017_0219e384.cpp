@@ -68,7 +68,7 @@ struct Struct_ov017_0219e384_2 {
 	unsigned char isMusicRestarted_a_;
 	unsigned char isWaitOver_b_;
 	unsigned char unknown_c_[2];
-	unsigned short unknown_e_;
+	unsigned short brokenPotOrBarrelMask_e_;
 	unsigned short openDoorMask_10_;
 	short unknown_12_;
 	short unknown_14_;
@@ -130,7 +130,7 @@ struct Struct_ov017_0219e384_3 {
 	unsigned char unknown_ba_[4];
 	unsigned char motion_be_;
 	unsigned char unknown_bf_[3];
-	unsigned char unknown_c2_;
+	unsigned char flags_c2_;
 	unsigned char unknown_c3_[0x6d];
 	unsigned int* pStatus_130_;
 	unsigned char unknown_134_[0x2c];
@@ -201,7 +201,7 @@ struct Struct_ov017_0219e384_6 {
 	unsigned char unknown_0_[0xf78];
 	unsigned char memberObjectIndices_f78_[4];
 	unsigned char memberCount_f7c_;
-	unsigned char unknown_f7d_;
+	unsigned char npcCompanionKind_f7d_;
 };
 
 struct Struct_ov017_0219e384_7 {
@@ -322,7 +322,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void SwitchFieldZone_ov017_0219d250(void* gameResources, unsigned char arg1);
 extern "C" int func_020bc0f8(int arg0, int arg1);
 extern "C" void PlacePartyOnZoneEntry_ov017_0219c598(int requestedPosition, int requestedFacing, int isForced);
-extern "C" int func_02028a54(struct Struct_ov017_0219dc90_2* arg0, int arg1);
+extern "C" int ActivateZone_02028a54(struct Struct_ov017_0219dc90_2* activeZones, int zoneId);
 struct ActiveZone_020fdd44;
 extern "C" struct Struct_ov017_0219dc90_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" int func_0201b588(int arg0);
@@ -512,7 +512,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 15, 0);
 			}
 			DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
-			currentLeader->unknown_c2_ &= ~0x40;
+			currentLeader->flags_c2_ &= ~0x40;
 			var26 = (unsigned short*)(gameResources + Enum_ov017_0219e384_174);
 			var26 = (unsigned short*)((char*)var26 + Enum_ov017_0219e384_17408);
 			*(unsigned short*)(gameResources + Enum_ov017_0219e384_17582) = 0;
@@ -627,7 +627,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		}
 		PlacePartyOnZoneEntry_ov017_0219c598(0, 0, 0);
 		zones = GetActiveZones_02027ca4();
-		isZoneActivated = func_02028a54(zones, zone->currentZoneID_);
+		isZoneActivated = ActivateZone_02028a54(zones, zone->currentZoneID_);
 		activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, zone->currentZoneID_);
 		*(struct Struct_ov017_0219dc90_2**)(gameResources + Enum_ov017_0219e384_14072) = activeZone;
 		grotto = (signed char*)gameState->GetGrottoStruct();
@@ -700,8 +700,8 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				}
 			}
 		}
-		if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && party->unknown_f7d_ != 0) {
-			func_ov017_021ce400(party->unknown_f7d_, zone->currentZoneID_);
+		if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && party->npcCompanionKind_f7d_ != 0) {
+			func_ov017_021ce400(party->npcCompanionKind_f7d_, zone->currentZoneID_);
 		}
 		return;
 	}
@@ -844,7 +844,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				func_02018c74(zone, activeZone->openDoorMask_4_);
 			}
 		} else if (hasEventId == 0 && *(unsigned char*)((char*)gameState + Enum_ov017_0219e384_23724) == 0) {
-			func_02013cb0(zone, task->unknown_e_);
+			func_02013cb0(zone, task->brokenPotOrBarrelMask_e_);
 			func_02018c74(zone, task->openDoorMask_10_);
 		}
 		func_02097ec8((char*)zone + Enum_ov017_0219e384_2112);
@@ -863,7 +863,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			ResetFieldMonsterSpawnTimer_020733c8((Struct_020733c8*)activeZone);
 			if (activeZone->unknown_34_ != 0) {
 				currentLeader->nodeIndex_b8_ = FindNearestNodeGraphNodeIndex_02028460(activeZone->nodeGraph_18_, currentLeader->position_44_);
-				currentLeader->unknown_c2_ |= 0x40;
+				currentLeader->flags_c2_ |= 0x40;
 			}
 		}
 		ClearFlags04((GameResources*)gameResources, 1);

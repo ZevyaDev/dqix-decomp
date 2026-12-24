@@ -27,11 +27,11 @@ struct Struct_ov000_0215ab88 {
 
 struct Struct_ov000_0215767c_8 {
     char unknown_0_[0x1c];
-    short unknown_1c_;
+    short drainedCombatantIndex_1c_;
     short unknown_1e_;
     unsigned short unknown_20_;
     char unknown_22_[0x30 - 0x22];
-    int next_30_;
+    int pNext_30_;
 };
 
 struct Struct_ov000_0215767c_9 {
@@ -573,15 +573,15 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                         break;
                     }
                     memset(var82, 0, 0x30);
-                    var82->unknown_1c_ = -1;
-                    var82->next_30_ = 0;
+                    var82->drainedCombatantIndex_1c_ = -1;
+                    var82->pNext_30_ = 0;
                     var82->unknown_20_ = var79->unknown_20_;
                     AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var72, (ActionActor_ov000_0215767c_6*)var82);
                     arg0->unknown_8e00_++;
                     var82 = &arg0->unknown_8e70_[arg0->unknown_8e80_];
                     memset(var82, 0, 0x30);
-                    var82->unknown_1c_ = -1;
-                    var82->next_30_ = 0;
+                    var82->drainedCombatantIndex_1c_ = -1;
+                    var82->pNext_30_ = 0;
                     var82->unknown_20_ = var79->unknown_20_;
                     AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var71, (ActionActor_ov000_0215767c_6*)var82);
                     arg0->unknown_8e80_++;

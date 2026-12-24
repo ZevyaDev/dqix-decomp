@@ -13,13 +13,13 @@ extern "C" void* func_0202ae18(void);
 extern int data_020e8d48;
 
 struct Struct_0208f748 { int unknown_0_, unknown_4_, unknown_8_; };
-struct Struct_0208f748_2 { char unknown_0_[0xc]; unsigned char unknown_c_0_:4; };
+struct Struct_0208f748_2 { char unknown_0_[0xc]; unsigned char zoneType_c_0_:4; };
 
 // USA: ShowGrottoEntrance_0208f748
 extern "C" ARM int ShowGrottoEntrance_0208f748(unsigned char* grottoEntrance) {
     void* zone = GetZone3D_02012fe4(grottoEntrance);
     Struct_0208f748_2* currentMap = (Struct_0208f748_2*)*(void**)((char*)zone + 8);
-    if (currentMap->unknown_c_0_ != 0) return 0;
+    if (currentMap->zoneType_c_0_ != 0) return 0;
     GameState* gameState = GameState::GetInstance();
     gameState->GetProtagonist();
     ((int)GetGameResources());

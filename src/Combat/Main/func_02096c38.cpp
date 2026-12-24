@@ -11,114 +11,114 @@
 struct SPRSprite_02015ef4_2 { char unknown_0_[0x88]; };
 struct SPRSprite_0201730c_2 { char unknown_0_[0x88]; };
 union Struct_02096c38 {
-    SPRSprite_02015ef4_2 unknown_0_;
-    SPRSprite_0201730c_2 unknown1_0_;
+    SPRSprite_02015ef4_2 unrotatedSprite_0_;
+    SPRSprite_0201730c_2 rotatedSprite_0_;
 };
 struct Struct_020968d0 {
     Struct_02096c38 unknown_0_[4];
-    unsigned char unknown_220_, unknown_221_, unknown_222_, unknown_223_, unknown_224_;
+    unsigned char touchStartX_220_, touchStartY_221_, touchX_222_, touchY_223_, isTouchActive_224_;
 };
-struct Struct_02096c38_2 { char unknown_0_[0xae]; short unknown_ae_; };
-extern "C" int func_020968d0(Struct_020968d0*, int*);
+struct Struct_02096c38_2 { char unknown_0_[0xae]; short targetFacing_ae_; };
+extern "C" int IsTouchDragged_020968d0(Struct_020968d0*, int*);
 extern "C" void func_020c51a4(int);
 extern "C" void __clear(void*, int);
 
-// USA: func_02096c38
-extern "C" ARM void func_02096c38(Struct_020968d0* arg0, int arg1, int arg2, int arg3, int arg4) {
-    float var0;
-    int var1, var2, var3, var4;
-    int var5 = arg1 << 12;
-    if (arg1 > 0) var0 = 0.5f + (float)var5;
-    else var0 = (float)var5 - 0.5f;
-    var1 = (int)var0;
-    var5 = arg2 << 12;
-    if (arg2 > 0) var0 = 0.5f + (float)var5;
-    else var0 = (float)var5 - 0.5f;
-    var2 = (int)var0;
-    var5 = arg3 << 12;
-    if (arg3 > 0) var0 = 0.5f + (float)var5;
-    else var0 = (float)var5 - 0.5f;
-    var3 = (int)var0;
-    var5 = arg4 << 12;
-    if (arg4 > 0) var0 = 0.5f + (float)var5;
-    else var0 = (float)var5 - 0.5f;
-    var4 = (int)var0;
-    Vector3fix var6, var7;
-    Matrix4x3 var8;
-    Vector3fix var9;
-    int var10;
-    __clear(&var6, 12);
-    var6.x = var1;
-    var6.y = var2;
-    __clear(&var7, 12);
-    var7.x = var3;
-    var7.y = var4;
-    int var11 = 0;
-    if (!func_020968d0(arg0, &var10)) {
-        if (!arg0->unknown_224_) return;
-        var10 = 0x8000;
-        var11 = 1;
+// USA: DrawTouchDragArrow_02096c38
+extern "C" ARM void DrawTouchDragArrow_02096c38(Struct_020968d0* arrowSprites, int startX, int startY, int endX, int endY) {
+    float roundedCoordinate;
+    int fixedStartX, fixedStartY, fixedEndX, fixedEndY;
+    int fixedCoordinate = startX << 12;
+    if (startX > 0) roundedCoordinate = 0.5f + (float)fixedCoordinate;
+    else roundedCoordinate = (float)fixedCoordinate - 0.5f;
+    fixedStartX = (int)roundedCoordinate;
+    fixedCoordinate = startY << 12;
+    if (startY > 0) roundedCoordinate = 0.5f + (float)fixedCoordinate;
+    else roundedCoordinate = (float)fixedCoordinate - 0.5f;
+    fixedStartY = (int)roundedCoordinate;
+    fixedCoordinate = endX << 12;
+    if (endX > 0) roundedCoordinate = 0.5f + (float)fixedCoordinate;
+    else roundedCoordinate = (float)fixedCoordinate - 0.5f;
+    fixedEndX = (int)roundedCoordinate;
+    fixedCoordinate = endY << 12;
+    if (endY > 0) roundedCoordinate = 0.5f + (float)fixedCoordinate;
+    else roundedCoordinate = (float)fixedCoordinate - 0.5f;
+    fixedEndY = (int)roundedCoordinate;
+    Vector3fix startPosition, endPosition;
+    Matrix4x3 rotation;
+    Vector3fix direction;
+    int length;
+    __clear(&startPosition, 12);
+    startPosition.x = fixedStartX;
+    startPosition.y = fixedStartY;
+    __clear(&endPosition, 12);
+    endPosition.x = fixedEndX;
+    endPosition.y = fixedEndY;
+    int isDragShort = 0;
+    if (!IsTouchDragged_020968d0(arrowSprites, &length)) {
+        if (!arrowSprites->isTouchActive_224_) return;
+        length = 0x8000;
+        isDragShort = 1;
     }
-    if (var11) {
-        GameState* var12 = GameState::GetInstance();
-        if (var12) {
-            GameObject* var13 = var12->GetProtagonist();
-            if (var13) {
-                int var14 = ((Struct_02096c38_2*)var13)->unknown_ae_;
-                int var15 = fix32cos(var14);
-                var9.x = fix32sin(var14);
-                var9.y = 0;
-                var9.z = var15;
-                Vector3fix_Normalize(&var9, &var9);
+    if (isDragShort) {
+        GameState* gameState = GameState::GetInstance();
+        if (gameState) {
+            GameObject* protagonist = gameState->GetProtagonist();
+            if (protagonist) {
+                int facing = ((Struct_02096c38_2*)protagonist)->targetFacing_ae_;
+                int cosine = fix32cos(facing);
+                direction.x = fix32sin(facing);
+                direction.y = 0;
+                direction.z = cosine;
+                Vector3fix_Normalize(&direction, &direction);
             }
         }
     } else {
-        Vector3fix_Subtract(&var7, &var6, &var9);
-        Vector3fix_Normalize(&var9, &var9);
+        Vector3fix_Subtract(&endPosition, &startPosition, &direction);
+        Vector3fix_Normalize(&direction, &direction);
     }
     GXFIFO_MATRIX_PUSH = 0;
-    GXFIFO_MATRIX_TRANSLATE = var1;
-    GXFIFO_MATRIX_TRANSLATE = var2;
+    GXFIFO_MATRIX_TRANSLATE = fixedStartX;
+    GXFIFO_MATRIX_TRANSLATE = fixedStartY;
     GXFIFO_MATRIX_TRANSLATE = 0;
     GXFIFO_MATRIX_PUSH = 0;
     GXFIFO_MATRIX_TRANSLATE = -0x8000;
     GXFIFO_MATRIX_TRANSLATE = -0x8000;
     GXFIFO_MATRIX_TRANSLATE = 0;
-    ((SPRSprite*)(&arg0->unknown_0_[0].unknown_0_))->DrawAnimatedNoRotation(1);
+    ((SPRSprite*)(&arrowSprites->unknown_0_[0].unrotatedSprite_0_))->DrawAnimatedNoRotation(1);
     GXFIFO_MATRIX_POP = 1;
     GXFIFO_MATRIX_PUSH = 0;
-    short var16 = fix32ReduceAngle0To2Pi(-fix32_Atan2(var9.x, var9.y));
-    var8 = RotationMatrixZ(var16);
-    func_020c51a4((int)&var8);
+    short angle = fix32ReduceAngle0To2Pi(-fix32_Atan2(direction.x, direction.y));
+    rotation = RotationMatrixZ(angle);
+    func_020c51a4((int)&rotation);
     GXFIFO_MATRIX_PUSH = 0;
     GXFIFO_MATRIX_TRANSLATE = 0;
     GXFIFO_MATRIX_TRANSLATE = 0;
     GXFIFO_MATRIX_TRANSLATE = 0x1000;
     GXFIFO_MATRIX_PUSH = 0;
-    int var17 = fix32_Divide(var10 - 0x5000, 0x8000);
+    int shaftScale = fix32_Divide(length - 0x5000, 0x8000);
     GXFIFO_MATRIX_SCALE = 0x800;
-    GXFIFO_MATRIX_SCALE = var17;
+    GXFIFO_MATRIX_SCALE = shaftScale;
     GXFIFO_MATRIX_SCALE = 0x1000;
-    ((SPRSprite*)(&arg0->unknown_0_[1].unknown1_0_))->DrawAnimatedWithRotation(1);
+    ((SPRSprite*)(&arrowSprites->unknown_0_[1].rotatedSprite_0_))->DrawAnimatedWithRotation(1);
     GXFIFO_MATRIX_POP = 1;
     GXFIFO_MATRIX_POP = 1;
     GXFIFO_MATRIX_PUSH = 0;
-    int var18 = var10;
-    int var19 = 0x3000;
+    int headY = length;
+    int headZ = 0x3000;
     GXFIFO_MATRIX_TRANSLATE = 0;
-    GXFIFO_MATRIX_TRANSLATE = var18;
-    GXFIFO_MATRIX_TRANSLATE = var19;
+    GXFIFO_MATRIX_TRANSLATE = headY;
+    GXFIFO_MATRIX_TRANSLATE = headZ;
     GXFIFO_MATRIX_SCALE = 0xc00;
     GXFIFO_MATRIX_SCALE = -0xc00;
     GXFIFO_MATRIX_SCALE = 0x1000;
-    ((SPRSprite*)(&arg0->unknown_0_[2].unknown1_0_))->DrawAnimatedWithRotation(1);
+    ((SPRSprite*)(&arrowSprites->unknown_0_[2].rotatedSprite_0_))->DrawAnimatedWithRotation(1);
     GXFIFO_MATRIX_POP = 1;
     GXFIFO_MATRIX_POP = 1;
     GXFIFO_MATRIX_PUSH = 0;
     GXFIFO_MATRIX_TRANSLATE = -0x4000;
     GXFIFO_MATRIX_TRANSLATE = -0x4000;
     GXFIFO_MATRIX_TRANSLATE = 0x2000;
-    ((SPRSprite*)(&arg0->unknown_0_[3].unknown_0_))->DrawAnimatedNoRotation(1);
+    ((SPRSprite*)(&arrowSprites->unknown_0_[3].unrotatedSprite_0_))->DrawAnimatedNoRotation(1);
     GXFIFO_MATRIX_POP = 1;
     GXFIFO_MATRIX_POP = 1;
 }

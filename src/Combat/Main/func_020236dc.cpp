@@ -135,7 +135,7 @@ extern "C" ARM int CollectMinimapMarkers_020236dc(Struct_020236dc* markers, unsi
     int isShipZoneListed = 0;
     Struct_02020554* subScreenDisplayView = GetGameResources()->unknown_ptr_36d0;
     if (subScreenDisplayView) {
-        for (Struct_02021f88* zoneGroup = subScreenDisplayView->unknown_754_; zoneGroup; zoneGroup = zoneGroup->pNext_10_) {
+        for (Struct_02021f88* zoneGroup = subScreenDisplayView->pZoneGroups_754_; zoneGroup; zoneGroup = zoneGroup->pNext_10_) {
             for (int i = 0; i < zoneGroup->zoneCount_2_; ++i) {
                 int groupZoneId = (unsigned short)zoneGroup->pZoneIds_4_[i];
                 int shipZoneId = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipZoneId_12_;

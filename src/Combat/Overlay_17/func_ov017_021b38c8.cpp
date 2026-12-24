@@ -26,7 +26,7 @@ struct Struct_ov017_021b38c8_5 {
     Struct_ov017_021b38c8_4* unknown_154_;
     Struct_ov017_021b38c8_4* inline_ov017_021b38c8_2() { return unknown_154_; }
 };
-struct Struct_ov017_021b38c8_6 { char unknown_0_[8]; short headgearItemId_8_; char unknown_a_[0x18-0xa]; short widthScale_18_, heightScale_1a_; };
+struct Struct_ov017_021b38c8_6 { char unknown_0_[8]; short armsItemId_8_; char unknown_a_[0x18-0xa]; short widthScale_18_, heightScale_1a_; };
 struct Struct_ov017_021b38c8 {
     char unknown_0_[8]; short memberIndex_8_; char unknown_a_;
     unsigned char loadFlags_b_;
@@ -37,7 +37,7 @@ extern "C" Struct_ov017_021b38c8_6* GetAppearance_02052e2c(Struct_02052e2c*);
 extern "C" void func_020543ec(char*, char*);
 extern "C" void GetPartyMemberModelParts_02072afc(int, int*, short*);
 extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f81c*, int);
-extern "C" int func_02072e94(char*, int, int, ItemData_0206f81c_8*, ItemData_0206f81c_8*);
+extern "C" int FormatPartyMemberPartFileName_02072e94(char*, int, int, ItemData_0206f81c_8*, ItemData_0206f81c_8*);
 extern "C" void FormatPartyMemberAnimationNames_02072d58(int, char*, char*);
 #if defined(jpn)
 #define data_ov017_021d7a38 data_ov017_021d8188
@@ -89,7 +89,7 @@ extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38
         part = gameState->GetGameObjectByIndex(partObjectIndices[0]);
         if (part) part->obj3D_.unknown_2_ = -1;
     }
-    if (partModelIds[0] != partyMemberBase->obj3D_.unknown_2_ && appearance->headgearItemId_8_ < 0) {
+    if (partModelIds[0] != partyMemberBase->obj3D_.unknown_2_ && appearance->armsItemId_8_ < 0) {
         part = gameState->GetGameObjectByIndex(partObjectIndices[5]);
         if (part) part->obj3D_.unknown_2_ = -1;
     }
@@ -117,7 +117,7 @@ extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38
         ItemData_0206f81c_8* equippedItem = FindEquippedItem_02083554(memberData, partModelIds[i]);
         if (!equippedItem) continue;
         char fileName[0x80];
-        if (!func_02072e94(fileName, task->memberIndex_8_, i, equippedItem, equipment)) {
+        if (!FormatPartyMemberPartFileName_02072e94(fileName, task->memberIndex_8_, i, equippedItem, equipment)) {
             part->obj3D_.Initialize();
             part->obj3D_.unknown_2_ = partModelIds[i];
             continue;

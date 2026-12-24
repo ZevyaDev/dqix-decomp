@@ -17,13 +17,13 @@ struct Struct_ov000_0215767c {
 
 struct Struct_ov000_0215767c_8 {
     char unknown_0_[0x1c];
-    short unknown_1c_;
+    short drainedCombatantIndex_1c_;
     short unknown_1e_;
     unsigned short unknown_20_;
     unsigned short unknown_22_;
     unsigned short currMP_24_;
     char unknown_26_[0x30 - 0x26];
-    int next_30_;
+    int pNext_30_;
 };
 
 struct Struct_ov000_0215767c_9 {
@@ -83,8 +83,8 @@ extern "C" ARM void AddRoundEndHPOrMPAction_ov000_0215c758(Struct_ov000_0215767c
     }
     InitBattleAction_ov000_02160030(action);
     memset(actor, 0, 0x30);
-    actor->unknown_1c_ = -1;
-    actor->next_30_ = 0;
+    actor->drainedCombatantIndex_1c_ = -1;
+    actor->pNext_30_ = 0;
     action->unknown_0_ = 0x3a6;
     if (changeKind == 0) {
         if (combatantCount == 1) {

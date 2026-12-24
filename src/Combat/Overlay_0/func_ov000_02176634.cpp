@@ -22,7 +22,7 @@ struct Struct_ov000_02176634_5 {
 struct Struct_ov000_02176634_9 {
     Struct_ov000_02176634_5* pNoun_0_;
     char unknown_4_[0x10 - 0x4];
-    Struct_ov000_02176634_5* pNoun_10_;
+    Struct_ov000_02176634_5* pTargetNoun_10_;
     char unknown_14_[0x18 - 0x14];
     Struct_ov000_02176634_5* pItemNoun_18_;
     char unknown_1c_[LOW_REGION(0x28,0x5c) - 0x1c];
@@ -441,7 +441,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     tileX = (panelX >> 3) + 9;
     tileY = (short)(panelY >> 3) + 1;
     messageWindow->pNoun_0_ = &memberNoun;
-    messageWindow->pNoun_10_ = &memberNoun;
+    messageWindow->pTargetNoun_10_ = &memberNoun;
 
     switch (windowId) {
     case 0xc:

@@ -161,11 +161,11 @@ extern "C" void UpdateTaskQueue_ov017_021a3498(struct Queue_0203d028_4* queue);
 struct QueueNode_02015438 { signed char type_0_; };
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 
-extern "C" void func_0203c794(void* arg0);
+extern "C" void InitNPCSprite_0203c794(void* sprite);
 extern "C" void SetNPCSpriteCache_0203db24(unsigned char* npc, int spriteCache);
 
 struct Struct_0203d028_14;
-extern "C" void func_0203f02c(struct Struct_0203d028_14* arg0, int arg1, int arg2, char* arg3, int arg4, int arg5);
+extern "C" void LoadNPCSprite_0203f02c(struct Struct_0203d028_14* sprite, int spriteFileName, int allocator, char* textureArena, int fileData, int fileSize);
 
 extern "C" void SetNPCSpriteAnimation_0203f138(void* sprite, int animationIndex);
 
@@ -241,7 +241,7 @@ struct NPCModel_0203d028_21 {
 };
 extern "C" int SetNPCModelAnimation_020415b0(NPCModel_0203d028_21*, int, int);
 
-extern "C" void func_0203db44(void* arg0, void* arg1, void* arg2);
+extern "C" void TintNPCModelPalette_0203db44(void* arg0, void* npc, void* allocator);
 
 extern "C" void func_02041628(void* arg0, int arg1, int arg2);
 extern "C" void func_02041640(void* arg0, int arg1, int arg2);
@@ -454,12 +454,12 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
 
                     npc->pSprite_14_ = allocator->Allocate(0x9c);
                     if (npc->pSprite_14_ == 0) goto abort_unlock;
-                    func_0203c794(npc->pSprite_14_);
+                    InitNPCSprite_0203c794(npc->pSprite_14_);
                     SetNPCSpriteCache_0203db24((unsigned char*)npc, (int)npcManager);
 
                     const char* spriteFileName = &data_020efdda;
                     if (npc->pSprite_14_ != 0) {
-                        func_0203f02c(*(struct Struct_0203d028_14**)((char*)npc + 0x14), (int)spriteFileName, (int)allocator, textureArena, 0, 0);
+                        LoadNPCSprite_0203f02c(*(struct Struct_0203d028_14**)((char*)npc + 0x14), (int)spriteFileName, (int)allocator, textureArena, 0, 0);
                     }
                     if (npc->pSprite_14_ != 0) {
                         SetNPCSpriteAnimation_0203f138(npc->pSprite_14_, 1);
@@ -544,7 +544,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
         else {
             npc->pSprite_14_ = allocator->Allocate(0x9c);
             if (npc->pSprite_14_ == 0) goto abort_unlock;
-            func_0203c794(npc->pSprite_14_);
+            InitNPCSprite_0203c794(npc->pSprite_14_);
             SetNPCSpriteCache_0203db24((unsigned char*)npc, (int)npcManager);
 
             if (npcData->resourceName_4_[0] != 0 && npcData->npcType_2_ == 0) {
@@ -565,7 +565,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                     sprintf(spriteFileName, &data_020efe27, npcData->resourceName_4_);
                 }
                 if (npc->pSprite_14_ != 0) {
-                    func_0203f02c(*(struct Struct_0203d028_14**)((char*)npc + 0x14), (int)spriteFileName, (int)allocator, textureArena, 0, 0);
+                    LoadNPCSprite_0203f02c(*(struct Struct_0203d028_14**)((char*)npc + 0x14), (int)spriteFileName, (int)allocator, textureArena, 0, 0);
                 }
                 if (npc->pSprite_14_ != 0) {
                     SetNPCSpriteAnimation_0203f138(npc->pSprite_14_, 1);
@@ -656,7 +656,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                     SetNPCModelAnimation_020415b0((struct NPCModel_0203d028_21*)npc->pModelObject_18_, placement->animationName_58_, 0);
                 }
                 if (placement->unknown_a_7_) {
-                    func_0203db44(npcManager, npc, allocator);
+                    TintNPCModelPalette_0203db44(npcManager, npc, allocator);
                 }
             }
             else if (npc->pGameObject_1c_ != 0) {

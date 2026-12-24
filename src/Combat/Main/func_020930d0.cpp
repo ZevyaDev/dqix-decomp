@@ -24,19 +24,19 @@ extern "C" int CountPartyMembersInBattle_020a35f8(unsigned char* battleSetup);
 
 struct Struct_02092cd0 {
     char unknown_0_[0x30];
-    short unknown_30_;
-    short unknown_32_;
-    unsigned char unknown_34_;
-    unsigned char unknown_35_;
+    short messageIndex_30_;
+    short messageDelay_32_;
+    unsigned char step_34_;
+    unsigned char subStep_35_;
     char unknown_36_[0x39 - 0x36];
-    signed char unknown_39_;
+    signed char noticeDelayCount_39_;
     char unknown_3a_;
-    unsigned char unknown_3b_;
+    unsigned char hasNothingHappened_3b_;
 };
 
 struct Struct_020930d0 {
     char unknown_0_[0xf7c];
-    unsigned char unknown_f7c_;
+    unsigned char memberCount_f7c_;
 };
 
 struct Struct_020930d0_2 {
@@ -45,8 +45,8 @@ struct Struct_020930d0_2 {
 #else
     char unknown1_0_[0x7f76];
 #endif
-    unsigned char unknown_7f76_[4];
-    unsigned char unknown_7f7a_;
+    unsigned char callToArmsAnswers_7f76_[4];
+    unsigned char callToArmsAnswerFlags_7f7a_;
 };
 
 struct Struct_020930d0_3 {
@@ -55,123 +55,123 @@ struct Struct_020930d0_3 {
 #else
     char unknown1_0_[0x998];
 #endif
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[0x9a0 - 0x99c];
-    int unknown_9a0_;
+    int messageState_9a0_;
 };
 
-// USA: func_020930d0
-extern "C" ARM void func_020930d0(struct Struct_02092cd0* arg0) {
-    GameResources* var0;
-    GameState* var1;
-    Struct_020930d0_3* var2;
-    int* var3;
-    unsigned int var4;
-    unsigned char var5;
-    int var6;
-    struct Struct_020930d0* var7;
-    struct Queue_02038598_5* var8;
-    unsigned char var9;
+// USA: UpdateCallToArmsWait_020930d0
+extern "C" ARM void UpdateCallToArmsWait_020930d0(struct Struct_02092cd0* callToArms) {
+    GameResources* gameResources;
+    GameState* gameState;
+    Struct_020930d0_3* messageWindow;
+    int* noticeQueue;
+    unsigned int answerCount;
+    unsigned char totalMemberCount;
+    int i;
+    struct Struct_020930d0* party;
+    struct Queue_02038598_5* taskQueue;
+    unsigned char subStep;
 
-    var1 = GameState::GetInstance();
-    var2 = (Struct_020930d0_3*)GetMessageWindow_020421a0();
-    var0 = GetGameResources();
-    var8 = (struct Queue_02038598_5*)var0->unknown_ptr_array_36fc[0];
-    var7 = (struct Struct_020930d0*)GetParty_02010828(var1);
-    var3 = GetNoticeQueue_020936f8();
-    var9 = arg0->unknown_35_;
+    gameState = GameState::GetInstance();
+    messageWindow = (Struct_020930d0_3*)GetMessageWindow_020421a0();
+    gameResources = GetGameResources();
+    taskQueue = (struct Queue_02038598_5*)gameResources->unknown_ptr_array_36fc[0];
+    party = (struct Struct_020930d0*)GetParty_02010828(gameState);
+    noticeQueue = GetNoticeQueue_020936f8();
+    subStep = callToArms->subStep_35_;
 
-    if (var9 == 0) {
-        arg0->unknown_30_ = 0;
-        arg0->unknown_35_++;
+    if (subStep == 0) {
+        callToArms->messageIndex_30_ = 0;
+        callToArms->subStep_35_++;
         return;
     }
 
-    if (var9 == 1) {
-        var4 = func_02092cd0(arg0, 1);
-        var5 = 0;
-        for (var6 = 0; var6 < 4; var6++) {
-            if (var1->GetPartyMemberByIndex(var6)) var5++;
+    if (subStep == 1) {
+        answerCount = func_02092cd0(callToArms, 1);
+        totalMemberCount = 0;
+        for (i = 0; i < 4; i++) {
+            if (gameState->GetPartyMemberByIndex(i)) totalMemberCount++;
         }
-        unsigned char var10 = var7->unknown_f7c_;
-        unsigned char var11 = var5 - var10;
-        unsigned char var12 = var10 + var11;
-        int var13 = 0;
-        if (var11 == 0) {
-            var13 = 1;
-        } else if (var4 == 0) {
-            var4 = 0;
-            for (int var14 = 0; var14 < 4; var14++) {
-                if (((struct Struct_020930d0_2*)var1)->unknown_7f7a_ & (1 << var14)) var4 = (var4 + 1) & 0xff;
+        unsigned char partyMemberCount = party->memberCount_f7c_;
+        unsigned char absentMemberCount = totalMemberCount - partyMemberCount;
+        unsigned char expectedMemberCount = partyMemberCount + absentMemberCount;
+        int isCallOver = 0;
+        if (absentMemberCount == 0) {
+            isCallOver = 1;
+        } else if (answerCount == 0) {
+            answerCount = 0;
+            for (int j = 0; j < 4; j++) {
+                if (((struct Struct_020930d0_2*)gameState)->callToArmsAnswerFlags_7f7a_ & (1 << j)) answerCount = (answerCount + 1) & 0xff;
             }
-            if (var4 >= var11) var13 = 1;
+            if (answerCount >= absentMemberCount) isCallOver = 1;
         }
-        if (var13) {
-            if (arg0->unknown_32_ != 0) return;
-            ResetMessageWindow_02043204((char*)var2);
-            int var15;
-            int var16 = func_02092cd0(arg0, 0);
-            int var17 = func_02092cd0(arg0, 5);
-            if (var16 == 4 && var11 == 0) {
-                var15 = 8;
+        if (isCallOver) {
+            if (callToArms->messageDelay_32_ != 0) return;
+            ResetMessageWindow_02043204((char*)messageWindow);
+            int messageIndex;
+            int noAnswerCount = func_02092cd0(callToArms, 0);
+            int sameBattleCount = func_02092cd0(callToArms, 5);
+            if (noAnswerCount == 4 && absentMemberCount == 0) {
+                messageIndex = 8;
             } else {
-                var15 = 6;
-                if (IsTypeInQueue_02046b60(var8, 10)) {
-                    if (var12 == CountPartyMembersInBattle_020a35f8(func_ov017_021b8478(var0->unknown_ptr_3718)) && var16 + var17 == 4) arg0->unknown_3b_ = 1;
+                messageIndex = 6;
+                if (IsTypeInQueue_02046b60(taskQueue, 10)) {
+                    if (expectedMemberCount == CountPartyMembersInBattle_020a35f8(func_ov017_021b8478(gameResources->unknown_ptr_3718)) && noAnswerCount + sameBattleCount == 4) callToArms->hasNothingHappened_3b_ = 1;
                 }
             }
-            arg0->unknown_30_ = var15;
-            arg0->unknown_35_ = 3;
+            callToArms->messageIndex_30_ = messageIndex;
+            callToArms->subStep_35_ = 3;
         } else {
-            if (var2->unknown_998_ != 0) return;
-            arg0->unknown_30_ = 5;
-            arg0->unknown_35_++;
+            if (messageWindow->isOpen_998_ != 0) return;
+            callToArms->messageIndex_30_ = 5;
+            callToArms->subStep_35_++;
         }
         return;
     }
 
-    if (var9 == 2) {
-        if (var2->unknown_9a0_ != 0) return;
-        int var18 = GetMessageChoice_020457e0((char*)var2);
-        if (var18 == 0) {
-            arg0->unknown_35_ = 3;
-            func_02092d60(arg0, 0);
+    if (subStep == 2) {
+        if (messageWindow->messageState_9a0_ != 0) return;
+        int choice = GetMessageChoice_020457e0((char*)messageWindow);
+        if (choice == 0) {
+            callToArms->subStep_35_ = 3;
+            func_02092d60(callToArms, 0);
             return;
         }
-        if (var18 == 1) {
-            arg0->unknown_35_ = 1;
-            arg0->unknown_32_ = 0;
+        if (choice == 1) {
+            callToArms->subStep_35_ = 1;
+            callToArms->messageDelay_32_ = 0;
         }
         return;
     }
 
-    if (var9 == 3) {
-        if (arg0->unknown_39_ < 10) {
-            arg0->unknown_39_ += var1->GetTickCount();
+    if (subStep == 3) {
+        if (callToArms->noticeDelayCount_39_ < 10) {
+            callToArms->noticeDelayCount_39_ += gameState->GetTickCount();
             return;
         }
-        if (arg0->unknown_3b_ != 0) {
-            arg0->unknown_3b_ = 0;
-            QueueNotice_02094030(var3, 0x4e24, -1, 0);
+        if (callToArms->hasNothingHappened_3b_ != 0) {
+            callToArms->hasNothingHappened_3b_ = 0;
+            QueueNotice_02094030(noticeQueue, 0x4e24, -1, 0);
         }
-        if (func_02092cd0(arg0, 2) > 1) {
-            QueueNotice_02094030(var3, 0x4e22, -1, func_02092d18(arg0, 2));
-        } else if (func_02092cd0(arg0, 2) == 1) {
-            QueueNotice_02094030(var3, 0x4e21, -1, func_02092d18(arg0, 2));
+        if (func_02092cd0(callToArms, 2) > 1) {
+            QueueNotice_02094030(noticeQueue, 0x4e22, -1, func_02092d18(callToArms, 2));
+        } else if (func_02092cd0(callToArms, 2) == 1) {
+            QueueNotice_02094030(noticeQueue, 0x4e21, -1, func_02092d18(callToArms, 2));
         }
-        for (unsigned char var19 = 0; var19 < 4; var19++) {
-            if (((struct Struct_020930d0_2*)var1)->unknown_7f76_[var19] == 4) {
-                QueueNotice_02094030(var3, 0x2711, -1, (signed char)var19);
+        for (unsigned char k = 0; k < 4; k++) {
+            if (((struct Struct_020930d0_2*)gameState)->callToArmsAnswers_7f76_[k] == 4) {
+                QueueNotice_02094030(noticeQueue, 0x2711, -1, (signed char)k);
             }
         }
-        arg0->unknown_35_++;
+        callToArms->subStep_35_++;
         return;
     }
 
-    if (var9 == 4) {
-        if (var2->unknown_998_ == 0) {
-            arg0->unknown_34_ = 4;
-            arg0->unknown_35_ = 0;
+    if (subStep == 4) {
+        if (messageWindow->isOpen_998_ == 0) {
+            callToArms->step_34_ = 4;
+            callToArms->subStep_35_ = 0;
         }
     }
 }

@@ -176,5 +176,5 @@ extern "C" ARM void DrawVerticallyScrollingMinimap_0202555c(Struct_0202555c_2* s
                                  marker->palette_d_, 0xff, 0x1000, 0x1000);
     }
     func_02023b5c(subScreenDisplay, subScreenDisplay->mapOffsetX_18_ << 3, subScreenDisplay->centerMapY_48_, -4, 0x5c, 0);
-    func_02023d84(subScreenDisplay, markers, markerCount, subScreenDisplay->mapOffsetX_18_ << 3, subScreenDisplay->centerMapY_48_, -4, 0x5c, 0);
+    DrawMinimapBattleMarkers_02023d84(subScreenDisplay, markers, markerCount, subScreenDisplay->mapOffsetX_18_ << 3, subScreenDisplay->centerMapY_48_, -4, 0x5c, 0);
 }

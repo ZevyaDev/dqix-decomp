@@ -40,39 +40,39 @@ extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWind
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov003_02161344
-extern "C" ARM int func_ov003_02161344(char* arg0) {
-    *(void**)(arg0 + Enum_ov003_02161344_1136) = arg0 + Enum_ov003_02161344_1180;
-    int var0 = 0;
-    int var1 = var0;
+// USA: UpdatePattyMenuYesNoChoice_ov003_02161344
+extern "C" ARM int UpdatePattyMenuYesNoChoice_ov003_02161344(char* pattyMenu) {
+    *(void**)(pattyMenu + Enum_ov003_02161344_1136) = pattyMenu + Enum_ov003_02161344_1180;
+    int answer = 0;
+    int isLPressed = answer;
 
-    GameState* var2 = GameState::GetInstance();
-    struct Struct_020676e0* var3 = (struct Struct_020676e0*)GetFollowCamera_020100f8((char*)var2);
-    if (var3 != 0 && ((*((unsigned char*)var3 + 0x244) & 2) != 0 || IsCameraTurningEnabled_020a27c4(var3) == 0)) {
-        var1 = (g_keyManager.TestKeysPressed(0x200) != 0) ? 1 : 0;
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_020676e0* camera = (struct Struct_020676e0*)GetFollowCamera_020100f8((char*)gameState);
+    if (camera != 0 && ((*((unsigned char*)camera + 0x244) & 2) != 0 || IsCameraTurningEnabled_020a27c4(camera) == 0)) {
+        isLPressed = (g_keyManager.TestKeysPressed(0x200) != 0) ? 1 : 0;
     }
 
-    if (func_ov003_02160854(arg0) != 0 || var1 != 0) {
+    if (func_ov003_02160854(pattyMenu) != 0 || isLPressed != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-        var0 = -1;
-        if (*(short*)(arg0 + Enum_ov003_02161344_1180) == 0x2c) {
-            var0 = 1;
+        answer = -1;
+        if (*(short*)(pattyMenu + Enum_ov003_02161344_1180) == 0x2c) {
+            answer = 1;
         }
     } else {
-        if (func_ov003_02160a68((struct Struct_ov003_02160a68*)arg0) != 0) {
-            var0 = -1;
+        if (func_ov003_02160a68((struct Struct_ov003_02160a68*)pattyMenu) != 0) {
+            answer = -1;
         }
     }
 
-    if (var0 != 0) {
-        CloseMenuLayoutWindow_0207fdcc(*(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_02161344_804), *(short*)(arg0 + Enum_ov003_02161344_1160));
-        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + Enum_ov003_02161344_776));
-        *(void**)(arg0 + Enum_ov003_02161344_1136) = 0;
+    if (answer != 0) {
+        CloseMenuLayoutWindow_0207fdcc(*(struct MenuLayout_0207fdcc_2**)(pattyMenu + Enum_ov003_02161344_804), *(short*)(pattyMenu + Enum_ov003_02161344_1160));
+        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(pattyMenu + Enum_ov003_02161344_776));
+        *(void**)(pattyMenu + Enum_ov003_02161344_1136) = 0;
     }
 
-    if (*(void**)(arg0 + Enum_ov003_02161344_912) != 0 && var0 != 0) {
-        CloseYesNoWindow_020e25e8(*(struct YesNoWindow_020e25e8**)(arg0 + Enum_ov003_02161344_912));
+    if (*(void**)(pattyMenu + Enum_ov003_02161344_912) != 0 && answer != 0) {
+        CloseYesNoWindow_020e25e8(*(struct YesNoWindow_020e25e8**)(pattyMenu + Enum_ov003_02161344_912));
     }
 
-    return var0;
+    return answer;
 }

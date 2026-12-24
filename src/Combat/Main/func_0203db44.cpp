@@ -9,61 +9,61 @@
 #include "NitroSDK/Graphics3D/Graphics3D.h"
 
 struct Struct_0203db44 {
-    NPC_0203e0a0 unknown_0_;
+    NPC_0203e0a0 base_0_;
     char unknown_10_[8];
-    Object3D* unknown_18_;
+    Object3D* pModelObject_18_;
 };
 
 struct Struct_0203db44_2 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short tintColor_20_;
 };
 
-// USA: func_0203db44
-extern "C" ARM void func_0203db44(void*, Struct_0203db44* arg1, SafeAllocator* arg2) {
-    unsigned short* var0;
-    unsigned short* var1;
-    unsigned int var2;
-    unsigned int var3;
-    if (arg1->unknown_18_ == NULL) return;
+// USA: TintNPCModelPalette_0203db44
+extern "C" ARM void TintNPCModelPalette_0203db44(void*, Struct_0203db44* npc, SafeAllocator* allocator) {
+    unsigned short* tintedPalette;
+    unsigned short* sourcePalette;
+    unsigned int paletteSize;
+    unsigned int paletteVRAMOffset;
+    if (npc->pModelObject_18_ == NULL) return;
     GameState::GetInstance();
-    Object3D* var4 = arg1->unknown_18_;
-    Struct_0203db44_2* var5 = (Struct_0203db44_2*)GetNPCPlacement_02040538(&arg1->unknown_0_);
-    if (var5 == NULL) return;
-    unsigned short var6 = var5->unknown_20_;
-    unsigned short var7 = var6 & 31;
-    unsigned short var8 = (var6 & 0x3e0) >> 5;
-    unsigned short var9 = (var6 & 0x7c00) >> 10;
+    Object3D* modelObject = npc->pModelObject_18_;
+    Struct_0203db44_2* placement = (Struct_0203db44_2*)GetNPCPlacement_02040538(&npc->base_0_);
+    if (placement == NULL) return;
+    unsigned short tintColor = placement->tintColor_20_;
+    unsigned short red = tintColor & 31;
+    unsigned short green = (tintColor & 0x3e0) >> 5;
+    unsigned short blue = (tintColor & 0x7c00) >> 10;
     LockStagedTextureVRAMCopying();
     MemoryMapTexturePalette();
-    if (var4->pModel_ != NULL) {
-        Nitro3DTextureSet* var10 = var4->pModel_->GetTEX0();
-        if (var10 != NULL) {
-            if (var6 == 0 && var4->GetTexturePaletteOffset() == 0) {
-                Nitro3D_LoadTexturePaletteToVRAM((Nitro3DTextureSet*)(var10), false);
+    if (modelObject->pModel_ != NULL) {
+        Nitro3DTextureSet* textureSet = modelObject->pModel_->GetTEX0();
+        if (textureSet != NULL) {
+            if (tintColor == 0 && modelObject->GetTexturePaletteOffset() == 0) {
+                Nitro3D_LoadTexturePaletteToVRAM((Nitro3DTextureSet*)(textureSet), false);
             } else {
-                var3 = var10->block4VRAMLoadOffset;
-                if (var4->GetTexturePaletteOffset() != 0)
-                    var3 = var4->GetTexturePaletteOffset();
-                var2 = var10->block4NumEightBytes << 3;
-                var3 = (var3 & 0xffff) << 3;
-                var1 = (unsigned short*)((char*)var10 + var10->block4Offset);
-                var0 = (unsigned short*)arg2->Allocate(var2);
-                if (var0 != NULL) {
-                    for (unsigned int var11 = 0; var11 < var2 / 2; var11++) {
-                        unsigned short var12 = var1[var11] & 31;
-                        unsigned short var13 = (var1[var11] & 0x3e0) >> 5;
-                        unsigned short var14 = (var1[var11] & 0x7c00) >> 10;
-                        var12 += var7;
-                        var13 += var8;
-                        var14 += var9;
-                        if (var12 > 31) var12 = 31;
-                        if (var13 > 31) var13 = 31;
-                        if (var14 > 31) var14 = 31;
-                        var0[var11] = var12 | (var13 << 5) | (var14 << 10);
+                paletteVRAMOffset = textureSet->block4VRAMLoadOffset;
+                if (modelObject->GetTexturePaletteOffset() != 0)
+                    paletteVRAMOffset = modelObject->GetTexturePaletteOffset();
+                paletteSize = textureSet->block4NumEightBytes << 3;
+                paletteVRAMOffset = (paletteVRAMOffset & 0xffff) << 3;
+                sourcePalette = (unsigned short*)((char*)textureSet + textureSet->block4Offset);
+                tintedPalette = (unsigned short*)allocator->Allocate(paletteSize);
+                if (tintedPalette != NULL) {
+                    for (unsigned int i = 0; i < paletteSize / 2; i++) {
+                        unsigned short redSum = sourcePalette[i] & 31;
+                        unsigned short greenSum = (sourcePalette[i] & 0x3e0) >> 5;
+                        unsigned short blueSum = (sourcePalette[i] & 0x7c00) >> 10;
+                        redSum += red;
+                        greenSum += green;
+                        blueSum += blue;
+                        if (redSum > 31) redSum = 31;
+                        if (greenSum > 31) greenSum = 31;
+                        if (blueSum > 31) blueSum = 31;
+                        tintedPalette[i] = redSum | (greenSum << 5) | (blueSum << 10);
                     }
-                    CleanInvalidateCacheRange((const void*)(var0), var2);
-                    LoadToTexturePalette(var0, var3, var2);
+                    CleanInvalidateCacheRange((const void*)(tintedPalette), paletteSize);
+                    LoadToTexturePalette(tintedPalette, paletteVRAMOffset, paletteSize);
                 }
             }
         }

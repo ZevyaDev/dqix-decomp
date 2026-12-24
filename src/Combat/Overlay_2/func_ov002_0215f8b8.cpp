@@ -23,7 +23,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
 extern "C" int func_020420e8(int arg0, int arg1);
 extern "C" void *__clear(void *arg0, int arg1);
-extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 struct Struct_ov002_0216ca70 {
     short unknown_0_;
     short unknown_2_;

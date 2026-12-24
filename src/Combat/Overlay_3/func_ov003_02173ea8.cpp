@@ -8,14 +8,14 @@ enum { Enum_ov003_02173ea8_238 = 0xee };
 #endif
 
 extern "C" int* GetNoticeQueue_020936f8(void);
-extern "C" void func_02093f68(char* arg0);
+extern "C" void DrawWirelessIconAndNotice_02093f68(char* noticeQueue);
 extern "C" void func_ov003_02173b4c(void* arg0);
 extern "C" void func_ov003_02173bd8(void* arg0);
 
 // USA: func_ov003_02173ea8
 extern "C" ARM void func_ov003_02173ea8(unsigned char* arg0) {
 	unsigned char var0;
-	func_02093f68((char*)GetNoticeQueue_020936f8());
+	DrawWirelessIconAndNotice_02093f68((char*)GetNoticeQueue_020936f8());
 	var0 = arg0[Enum_ov003_02173ea8_236];
 	if (var0 == 0) return;
 	if (var0 == 1) {

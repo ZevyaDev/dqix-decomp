@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" void func_ov024_021fd088(void* arg0, float arg1, int arg2);
+extern "C" void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect);
 struct Struct_ov024_021fd1bc;
 extern "C" void func_ov024_021fe6b4(struct Struct_ov024_021fd1bc* arg0, int arg1);
 
@@ -29,5 +29,5 @@ extern "C" ARM void func_ov024_021fd2b4(struct Struct_ov024_021fd2b4_3* arg0) {
 	if (var5 > 100.0f) var5 = 100.0f;
 	if (var1 >= 0) return;
 	func_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 0xd);
-	func_ov024_021fd088(arg0, var5, 0x11);
+	AppendStatusChanceEffect_ov024_021fd088(arg0, var5, 0x11);
 }

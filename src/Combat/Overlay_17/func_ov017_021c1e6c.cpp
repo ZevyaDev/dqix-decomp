@@ -36,7 +36,7 @@ struct Struct_ov017_021c1e6c { GameObject gameObject_0_; char unknown_13c_[0x144
 #else
 struct Struct_ov017_021c1e6c { GameObject gameObject_0_; char unknown_13c_[0x150 - 0x13c]; Struct_01ff8b48_14* pPartyMemberData_150_; char unknown_154_[0x1c4 - 0x154]; Struct_ov017_021c1e6c_7* pNPCCompanionRecord_1c4_; };
 #endif
-struct Struct_ov017_021c1e6c_2 { char unknown_0_[0xf7d]; unsigned char companionId_f7d_; };
+struct Struct_ov017_021c1e6c_2 { char unknown_0_[0xf7d]; unsigned char npcCompanionKind_f7d_; };
 #if defined(jpn)
 struct Struct_ov017_021c1e6c_3 { char unknown_0_[0x7c88]; int companionFacing_7f5c_; Vector3i companionPosition_7f60_; };
 #else
@@ -128,7 +128,7 @@ extern "C" ARM void UpdateNPCCompanionLoadTask_ov017_021c1e6c(Struct_ov017_021c1
             followerIndex = func_ov017_02191764(companionIndex, 0);
             task->isFinished_1_ = 1;
         } else {
-            if (IsNotLocalWirelessGuest_0202c508(func_0202ae18())) ((Struct_ov017_021c1e6c_2*)GetParty_02010828(gameState))->companionId_f7d_ = task->npcCompanionKind_b_;
+            if (IsNotLocalWirelessGuest_0202c508(func_0202ae18())) ((Struct_ov017_021c1e6c_2*)GetParty_02010828(gameState))->npcCompanionKind_f7d_ = task->npcCompanionKind_b_;
             companionIndex = 0xce;
             followerIndex = 4;
             Struct_ov017_021c1e6c_4* textureArena = ((Struct_ov017_021c1e6c_5*)gameResources)->inline_ov017_021c1e6c(1);

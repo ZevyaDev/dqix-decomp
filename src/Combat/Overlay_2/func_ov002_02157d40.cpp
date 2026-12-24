@@ -38,7 +38,7 @@ struct Struct_ov002_02157634_8 {
     int unknown_4_;
     unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 2;
-    unsigned int unknown_9_2_ : 2;
+    unsigned int usableContexts_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
 };
 struct Struct_ov002_02157d40 {
@@ -116,7 +116,7 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 
-extern "C" int func_02026780(void* arg0, void* arg1, unsigned int arg2);
+extern "C" int LoadTreasureMarkers_02026780(void* subScreenDisplay, void* treasureArchive, unsigned int archiveLength);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void func_02046608(void* arg0, int arg1, int arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
@@ -147,7 +147,7 @@ extern int data_ov002_0216cf51;
 extern int data_ov002_0216cf66;
 
 struct Struct_ov002_02157d40_14 {
-    unsigned char npcCompanionId_0_0_ : 4;
+    unsigned char npcCompanionKind_0_0_ : 4;
     unsigned char unknown_0_4_ : 4;
 };
 struct Struct_ov002_02157d40_15 {
@@ -381,7 +381,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             if (actionData != 0) {
                 __clear(scratch.partyOrder_18_, 4);
                 int memberCount = GetPartyOrder_020114ec((char*)gameState, scratch.partyOrder_18_);
-                if (actionData->unknown_9_2_ & 1) {
+                if (actionData->usableContexts_9_2_ & 1) {
                     func_ov016_0218b5c0(0, -1);
                     scratch.request_c8_.actionId_0_ = menu->unknown_1c26_;
                     scratch.request_c8_.casterIndex_2_ = menu->holderIndex_1c20_;
@@ -553,7 +553,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 struct Struct_ov002_02157d40_16* memberData = partyMember->pPartyMemberData_150_;
                 int isNPCCompanion;
                 if (memberData != 0) {
-                    isNPCCompanion = memberData->npcCompanion_56b_.npcCompanionId_0_0_ != 0;
+                    isNPCCompanion = memberData->npcCompanion_56b_.npcCompanionKind_0_0_ != 0;
                 } else {
                     isNPCCompanion = 0;
                 }
@@ -654,7 +654,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     BackgroundLoader::AddLockGlobal();
                     scratch.fileSize_8_ = 0;
                     void* treasureData = LoadFileIntoMemory((const char*)&data_ov002_0216cf66, &g_fileScratchSpace, &scratch.fileSize_8_);
-                    if (func_02026780(subScreenDisplay, treasureData, scratch.fileSize_8_) == 0) {
+                    if (LoadTreasureMarkers_02026780(subScreenDisplay, treasureData, scratch.fileSize_8_) == 0) {
                         hasTreasureData = 0;
                     } else {
                         func_02026a78((char*)subScreenDisplay);
@@ -697,7 +697,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
             int castResult = 0;
             struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
-            if (actionData != 0 && (actionData->unknown_9_2_ & 1)) {
+            if (actionData != 0 && (actionData->usableContexts_9_2_ & 1)) {
                 func_ov016_0218b5c0(castResult, -1);
                 func_ov002_02157ce0((char*)&scratch.request_64_);
                 func_ov002_02157ce0((char*)&scratch.request_64_);
@@ -766,7 +766,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
         scratch.request_28_.targetCount_3_ = 1;
         scratch.request_28_.targetIndices_4_[0] = menu->targetIndex_1c21_;
         struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
-        if (actionData != 0 && (actionData->unknown_9_2_ & 1)) {
+        if (actionData != 0 && (actionData->usableContexts_9_2_ & 1)) {
             func_ov016_0218b5c0(0, -1);
             ResetActionContext_ov002_021536e0(&scratch.actionContext_0_);
             scratch.actionContext_0_ = actionTablesOrBuffer;

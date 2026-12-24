@@ -116,8 +116,8 @@ struct Struct_ov003_021560e4 {
     char layout_114_[Enum_ov003_021560e4_464 - 0x114];
     int taskID_1d0_;
     char unknown_1d4_[0x1ec - 0x1d4];
-    short messageIds_1ec_;
-    short messageIds_1ee_;
+    short messageId_1ec_;
+    short nextMessageId_1ee_;
     char unknown_1f0_[2];
     unsigned char partyOrder_1f2_;
     char unknown_1f3_[4];
@@ -192,8 +192,8 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
                 if (func_0206dfb0(flagManager, flagManager + 0x8c, 0x799)) {
                     idx = 0;
                 } else {
-                    abbey->messageIds_1ec_ = 0;
-                    abbey->messageIds_1ee_ = 1;
+                    abbey->messageId_1ec_ = 0;
+                    abbey->nextMessageId_1ee_ = 1;
                     abbey->state_1f8_ = 7;
                 }
             }
@@ -388,28 +388,28 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
                     abbey->memberIndex_1f7_ = GetProtagonistObjectIndex_020100a8(gameState);
                     abbey->step_1f9_ = 0;
                     if (func_ov003_02155f88(abbey, abbey->memberIndex_1f7_)) {
-                        abbey->messageIds_1ec_ = 8;
+                        abbey->messageId_1ec_ = 8;
                         abbey->state_1f8_ = 7;
                         CloseMenuLayoutWindows_0207fe44(menuLayout);
                     } else {
                         abbey->menuFlags_1fc_ = abbey->menuFlags_1fc_ | 2;
-                        abbey->messageIds_1ec_ = 9;
+                        abbey->messageId_1ec_ = 9;
                         abbey->state_1f8_ = 3;
                         abbey->step_1f9_ = 0;
                     }
                 } else {
                     abbey->memberIndex_1f7_ = abbey->partyOrder_1f2_;
-                    abbey->messageIds_1ec_ = 6;
+                    abbey->messageId_1ec_ = 6;
                     abbey->state_1f8_ = 2;
                     abbey->step_1f9_ = 2;
                 }
             } else {
                 char* flagManager = (char*)func_0205ec34();
                 if (func_0206dfb0(flagManager, flagManager + 0x8c, 0x796)) {
-                    abbey->messageIds_1ec_ = 4;
+                    abbey->messageId_1ec_ = 4;
                     abbey->state_1f8_ = 1;
                 } else {
-                    abbey->messageIds_1ec_ = 2;
+                    abbey->messageId_1ec_ = 2;
                     abbey->state_1f8_ = 2;
                 }
             }

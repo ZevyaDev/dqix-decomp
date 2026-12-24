@@ -31,7 +31,7 @@ extern "C" unsigned int func_ov023_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" void* FindMenuWindowForText_ov023_021f9cb8(void* grid, void* menu, void* textObject);
-extern "C" int func_ov023_021f88b8(void* arg0, void* arg1, int arg2);
+extern "C" int HighlightMenuTextLabel_ov023_021f88b8(void* window, void* menu, int textLabelId);
 
 // USA: MoveQuestListCursorToQuest_ov004_02166730
 extern "C" ARM int MoveQuestListCursorToQuest_ov004_02166730(void* menu, short questNumber) {
@@ -72,5 +72,5 @@ extern "C" ARM int MoveQuestListCursorToQuest_ov004_02166730(void* menu, short q
     void* window = FindMenuWindowForText_ov023_021f9cb8(grid, menu, cursorObject);
     if (!window) return (int)window;
 
-    return func_ov023_021f88b8(window, menu, 0x8000);
+    return HighlightMenuTextLabel_ov023_021f88b8(window, menu, 0x8000);
 }

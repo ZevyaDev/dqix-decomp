@@ -54,7 +54,7 @@ extern "C" unsigned char IsControllable_02039820(void*);
 extern "C" int IsOnLadder_02039d7c(char*);
 extern "C" void func_02096824(unsigned char*);
 extern "C" int* GetNoticeQueue_020936f8();
-extern "C" void func_02093f68(char*);
+extern "C" void DrawWirelessIconAndNotice_02093f68(char*);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void UpdateGameStateCamera_ov017_021959ec(void*);
 extern "C" Struct_ov003_02174114* GetMessageWindow_020421a0();
@@ -128,7 +128,7 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
         func_02096824(resources->unknown_4328_);
     }
 
-    func_02093f68((char*)GetNoticeQueue_020936f8());
+    DrawWirelessIconAndNotice_02093f68((char*)GetNoticeQueue_020936f8());
     if (((AtmosphericEffectSet*)((char*)GetZone3D_02012fe4() + Enum_ov017_021960b8_244))->Draw()) {
         UpdateGameStateCamera_ov017_021959ec(resources);
     }

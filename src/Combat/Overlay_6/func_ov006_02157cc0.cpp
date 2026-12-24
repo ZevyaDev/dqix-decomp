@@ -64,31 +64,31 @@ struct KrakPotMenu_ov006_02157a60 {
 };
 
 // USA: ReleaseKrakPotMenu_ov006_02157cc0
-extern "C" ARM void ReleaseKrakPotMenu_ov006_02157cc0(KrakPotMenu_ov006_02157a60* krakPotMenu)
+extern "C" ARM void ReleaseKrakPotMenu_ov006_02157cc0(KrakPotMenu_ov006_02157a60* menu)
 {
-    if (krakPotMenu->unknown_10_ != 0)
+    if (menu->unknown_10_ != 0)
     {
-        func_ov006_021547c8(krakPotMenu->unknown_10_);
-        krakPotMenu->unknown_10_ = 0;
+        func_ov006_021547c8(menu->unknown_10_);
+        menu->unknown_10_ = 0;
     }
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
-    if (krakPotMenu->loadTaskId_354_ >= 0)
+    if (menu->loadTaskId_354_ >= 0)
     {
-        backgroundLoader->RemoveTask(krakPotMenu->loadTaskId_354_);
-        krakPotMenu->loadTaskId_354_ = -1;
+        backgroundLoader->RemoveTask(menu->loadTaskId_354_);
+        menu->loadTaskId_354_ = -1;
     }
-    if (krakPotMenu->unknown_358_ >= 0)
+    if (menu->unknown_358_ >= 0)
     {
-        backgroundLoader->RemoveTask(krakPotMenu->unknown_358_);
-        krakPotMenu->unknown_358_ = -1;
+        backgroundLoader->RemoveTask(menu->unknown_358_);
+        menu->unknown_358_ = -1;
     }
-    func_ov006_02153730((Struct_ov006_021536e0*)krakPotMenu->unknown_74_);
+    func_ov006_02153730((Struct_ov006_021536e0*)menu->unknown_74_);
     *(int*)(GetMessageWindow_020421a0() + R(0x228, 0x2d8)) = 0;
-    if (krakPotMenu->pAllocators_c_ == 0)
+    if (menu->pAllocators_c_ == 0)
         return;
     for (unsigned char i = 0; i < 10; i++)
     {
-        if (krakPotMenu->pAllocators_c_[i].GetSignedAllocator() != 0)
-            krakPotMenu->pAllocators_c_[i].Destroy();
+        if (menu->pAllocators_c_[i].GetSignedAllocator() != 0)
+            menu->pAllocators_c_[i].Destroy();
     }
 }

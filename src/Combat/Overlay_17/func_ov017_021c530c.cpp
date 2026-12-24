@@ -22,11 +22,11 @@ extern "C" void func_ov017_021c5e28(int, int);
 extern "C" void func_ov017_021c5a8c(int arg0, int arg1);
 extern "C" int func_ov017_021c5a1c(int arg0);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
-extern "C" int func_0207d7f4(void* arg0, unsigned short arg1, int arg2, int arg3,
-                             signed char arg4, unsigned short arg5, unsigned char arg6);
+extern "C" int SetBattleJoinDecision_0207d7f4(void* battleJoinTable, unsigned short battleId, int memberIndex, int isJoining,
+                             signed char ownerObjectIndex, unsigned short battleZoneId, unsigned char surpriseSide);
 extern "C" int TryJoinFieldBattle_ov017_021c5c5c(int protagonistObjectIndex, int battleId, int requestProtagonistObjectIndex);
 extern "C" void func_ov017_021c5b44(unsigned char arg0, int arg1, unsigned int arg2, unsigned char arg3, unsigned char arg4);
-extern "C" void StartJoinedBattle_0207dcf0(unsigned short monsterId);
+extern "C" void StartJoinedBattle_0207dcf0(unsigned short battleId);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 struct Struct_ov017_021c530c;
@@ -213,9 +213,9 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                         isHostJoined = false;
                     } else {
                         battleJoinTable = GetBattleJoinTable_0207d78c();
-                        func_0207d7f4(battleJoinTable, packet->battleId_4_, protagonistObjectIndex, 1, protagonistObjectIndex, packet->battleZoneId_6_, packet->surpriseSide_c_);
+                        SetBattleJoinDecision_0207d7f4(battleJoinTable, packet->battleId_4_, protagonistObjectIndex, 1, protagonistObjectIndex, packet->battleZoneId_6_, packet->surpriseSide_c_);
                         isHostJoined = TryJoinFieldBattle_ov017_021c5c5c(protagonistObjectIndex, packet->battleId_4_, protagonistObjectIndex) != 0;
-                        func_0207d7f4(battleJoinTable, packet->battleId_4_, 0, isHostJoined, protagonistObjectIndex, packet->battleZoneId_6_, packet->surpriseSide_c_);
+                        SetBattleJoinDecision_0207d7f4(battleJoinTable, packet->battleId_4_, 0, isHostJoined, protagonistObjectIndex, packet->battleZoneId_6_, packet->surpriseSide_c_);
                     }
                     if (isHostJoined) {
                         func_ov017_021c5b44(packet->protagonistObjectIndex_8_, packet->battleId_4_, -1, packet->surpriseSide_c_, packet->timeOfDayIndex_10_);

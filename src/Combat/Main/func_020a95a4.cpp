@@ -38,7 +38,7 @@ struct Struct_020a95a4_8 {
     int miniMedalsHandedInCount_f74_;
     unsigned char unknown_f78_[4];
     unsigned char unknown_f7c_;
-    unsigned char companionId_f7d_;
+    unsigned char npcCompanionKind_f7d_;
     unsigned char unknown_f7e_[2];
     Struct_020a95a4_7 pattyMembers_f80_[13];
     unsigned char pattyMemberCount_2c8c_;
@@ -60,7 +60,7 @@ struct Struct_020a95a4_2 {
     int shipRotation_2780_;
     short shipFeatureId_2784_;
     unsigned short shipZoneId_2786_;
-    unsigned char unknown_2788_;
+    unsigned char isShipAtSea_2788_;
     unsigned char unknown_2789_[0x2794 - 0x2789];
     int stepsUntilEncounter_2794_;
     unsigned char unknown_2798_[0x27b4 - 0x2798];
@@ -122,7 +122,7 @@ struct Struct_020a95a4_6 {
     unsigned short zoneIdAndPosition_2c50_[4];
     unsigned char musicVolumeLevel_2c58_;
     unsigned char soundEffectVolumeLevel_2c59_;
-    unsigned char companionId_2c5a_;
+    unsigned char npcCompanionKind_2c5a_;
     unsigned char unknown_2c5b_;
     unsigned short shipZoneId_2c5c_;
     short shipFeatureId_2c5e_;
@@ -241,14 +241,14 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
     memcpy(func_020120a0((char*)var0, 0), arg0->zoneIdAndPosition_2c50_, sizeof(arg0->zoneIdAndPosition_2c50_));
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, arg0->musicVolumeLevel_2c58_);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)gSoundEffectManager_02108760, arg0->soundEffectVolumeLevel_2c59_);
-    var1->companionId_f7d_ = arg0->companionId_2c5a_;
+    var1->npcCompanionKind_f7d_ = arg0->npcCompanionKind_2c5a_;
     var14->unknown_63dc_ = arg0->unknown_2c5b_;
     var2->shipZoneId_2786_ = arg0->shipZoneId_2c5c_;
     var2->shipFeatureId_2784_ = arg0->shipFeatureId_2c5e_;
     var2->shipPosition_2774_ = arg0->shipPosition_2c60_;
     var2->shipRotation_2780_ = arg0->shipRotation_2c6c_;
     var2->stepsUntilEncounter_2794_ = arg0->stepsUntilEncounter_2c70_;
-    var2->unknown_2788_ = arg0->isShipAtSea_2c74_;
+    var2->isShipAtSea_2788_ = arg0->isShipAtSea_2c74_;
     var2->starflightStop_27b4_ = arg0->starflightStop_2c75_;
     var2->unknown_27b6_ = arg0->unknown_2c76_;
     var2->starflightDepartureCount_27d0_ = arg0->starflightDepartureCount_2c77_;

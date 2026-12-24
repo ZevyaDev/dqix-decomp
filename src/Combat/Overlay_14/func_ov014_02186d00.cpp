@@ -86,7 +86,7 @@ struct Struct_ov014_02185c90 {
     short width_a8_;
     short height_aa_;
     char unknown_ac_[8];
-    short fontSize_b4_;
+    short characterAdvance_b4_;
     short lineHeight_b6_;
     char unknown_b8_[0x28];
 };
@@ -132,7 +132,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                 InitTextWindow_0204c684(&var5);
                 var5.width_a8_ = 0x20;
                 var5.height_aa_ = 0x18;
-                var5.fontSize_b4_ = 0xa;
+                var5.characterAdvance_b4_ = 0xa;
                 var5.lineHeight_b6_ = 0xb;
                 var5.pCharacterData_8_ = var13 + 0x10;
                 func_02097224((Struct_02097054_5*)((char*)arg0 + 0xc), arg0->pMonsterListItem_48_->monsterId_c_);

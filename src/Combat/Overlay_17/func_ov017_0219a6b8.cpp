@@ -25,7 +25,7 @@ extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" unsigned char* func_0200ffc0(Struct_0200ffc0*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
-extern "C" int func_0203402c(Struct_0203402c*);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c*);
 extern "C" unsigned char IsOnLadder_02039d7c(char*);
 extern "C" void __clear(void*, int);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
@@ -48,7 +48,7 @@ extern "C" ARM void UpdateMenuIconTouch_ov017_0219a6b8(GameResources* gameResour
     ship = func_0200ffc0((Struct_0200ffc0*)gameState);
     if (IsPerformingGesture_020535c8((signed char*)currentLeader)) return;
     if (g_keyManager.TestKeysHeld(2) && !gameResources->unknown_3658_[0]) return;
-    if (func_0203402c((Struct_0203402c*)currentLeader)) return;
+    if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader)) return;
     if (IsOnLadder_02039d7c((char*)currentLeader)) return;
     if (zoneId == 0x2774) return;
     int spriteIndices[1];

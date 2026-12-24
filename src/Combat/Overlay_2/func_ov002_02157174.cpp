@@ -13,7 +13,7 @@ struct Struct_ov002_02157174 {
     int unknown_0_;
     int unknown_4_;
     unsigned int unknown_8_0_ : 10;
-    unsigned int unknown_9_2_ : 2;
+    unsigned int usableContexts_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
     int unknown_c_;
     int unknown_10_;
@@ -79,7 +79,7 @@ extern "C" ARM void BuildMemberActionList_ov002_02157174(char *arg0, int arg1) {
     for (var9 = 0; var9 < var6; var9++) {
         Struct_ov002_02157174 *var12 = FindActionData_02079e2c((char*)var8, var1[var9]);
         if (var12 != 0 && var0[var9] == 0x3c) {
-            if (var12->unknown_9_2_ & 1) {
+            if (var12->usableContexts_9_2_ & 1) {
                 var3[var7] = var12;
                 var7++;
             }
@@ -97,7 +97,7 @@ extern "C" ARM void BuildMemberActionList_ov002_02157174(char *arg0, int arg1) {
     for (var10 = 0; var10 < var6; var10++) {
         Struct_ov002_02157174 *var13 = FindActionData_02079e2c((char*)var8, var1[var10]);
         if (var13 != 0 && var0[var10] != 0x3c) {
-            if (var13->unknown_9_2_ & 1) {
+            if (var13->usableContexts_9_2_ & 1) {
                 var3[var7] = var13;
                 var7++;
             }
@@ -109,7 +109,7 @@ extern "C" ARM void BuildMemberActionList_ov002_02157174(char *arg0, int arg1) {
             if (var14 != 0 && var14->actionId_8_ != 0) {
                 Struct_ov002_02157174 *var15 = FindActionData_02079e2c((char*)var8, (short) var14->actionId_8_);
                 if (var15 != 0 && var15->unknown_19_4_ == 1) {
-                    if (var15->unknown_9_2_ & 1) {
+                    if (var15->usableContexts_9_2_ & 1) {
                         var3[var7] = var15;
                         var7++;
                     }

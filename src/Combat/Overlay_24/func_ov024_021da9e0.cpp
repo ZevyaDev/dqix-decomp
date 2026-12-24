@@ -86,7 +86,7 @@ extern "C" struct Struct_ov024_021da9e0_8* FindActionData_02079e2c(char*, int);
 extern "C" short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, void* resultFlags, struct Struct_ov024_021da9e0_8* action, int isCriticalHit, int defeatFlags);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
-extern "C" int func_ov024_021eb08c(struct Struct_ov024_021da9e0_2* arg0, int arg1, int arg2, int arg3);
+extern "C" int TryEnrageEnemy_ov024_021eb08c(struct Struct_ov024_021da9e0_2* actionRunner, int actorIndex, int enemyIndex, int rageTrigger);
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021da9e0_2* actionRunner, int targetIndex, struct Struct_ov024_021da9e0_8* action, int isIneffective);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
@@ -212,9 +212,9 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
             int var21 = 0;
             float var22 = GetHPRatio_ov024_021db358(var0);
             if (var1 >= 0.25f && var22 < 0.25f) {
-                if (func_ov024_021eb08c(arg0, arg1, arg2, 4)) var21 = 1;
+                if (TryEnrageEnemy_ov024_021eb08c(arg0, arg1, arg2, 4)) var21 = 1;
             } else if (var1 >= 0.5f && var22 < 0.5f) {
-                if (func_ov024_021eb08c(arg0, arg1, arg2, 3)) var21 = 1;
+                if (TryEnrageEnemy_ov024_021eb08c(arg0, arg1, arg2, 3)) var21 = 1;
             }
             if (var21) QueueRageAction_ov000_0215a908(arg0->pBattle_10_, arg2);
         }

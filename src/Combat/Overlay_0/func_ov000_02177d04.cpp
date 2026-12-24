@@ -11,7 +11,7 @@ struct Struct_ov000_02177d04 {
 };
 
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
@@ -36,7 +36,7 @@ extern "C" ARM void BuildPartyMemberWeaponListText_ov000_02177d04(char* battleUI
     signed char cursorIndex = *(signed char*)(battleUI + 0x1d00 + 0x6b);
 #endif
 
-    if (func_ov000_0217542c(battleUI)) {
+    if (HasCursorFrame_ov000_0217542c(battleUI)) {
         AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(buffer, cursorIndex);

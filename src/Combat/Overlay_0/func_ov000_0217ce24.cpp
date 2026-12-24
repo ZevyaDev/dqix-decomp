@@ -17,7 +17,7 @@ struct Struct_ov000_021682ec_5 {
     char unknown_1b0c_[Enum_ov000_0217ce24_7520-Enum_ov000_0217ce24_6904-0x14];signed char windowStack_1d60_[8];signed char windowStackTop_1d68_;
     char unknown_1d69_;signed char miscMenuRow_1d6a_;unsigned char memberListRow_1d6b_;
     char unknown_1d6c_[2];unsigned char weaponTypeRow_1d6e_;char unknown_1d6f_[3];unsigned short flags_1d72_;
-    char unknown_1d74_[4];bool unknown_1d78_;
+    char unknown_1d74_[4];bool isBattleUnwinnable_1d78_;
 };
 struct Struct_ov000_02182a74 {char unknown_0_[0xf78];signed char unknown_f78_[4];unsigned char memberCount_f7c_;};
 struct Struct_ov000_0217ce24_2 {char unknown_0_[0x56b];unsigned char npcCompanionKind_56b_0_:4,unknown_56b_4_:4;};
@@ -76,7 +76,7 @@ extern "C" ARM void UpdateBattleMiscMenu_ov000_0217ce24(Struct_ov000_021682ec_5*
         switch(battleUI->miscMenuRow_1d6a_){
         case 0:
             UpdateBattleMenuWindowText_ov000_02177038(battleUI,0,battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_],panelCount,enemyTargetCount);
-            if(party->memberCount_f7c_==1||hasNPCCompanion||battleUI->unknown_1d78_||lineUpMemberCount==1){
+            if(party->memberCount_f7c_==1||hasNPCCompanion||battleUI->isBattleUnwinnable_1d78_||lineUpMemberCount==1){
                 battleUI->memberListRow_1d6b_=0;battleUI->windowStackTop_1d68_++;battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]=12;
                 OpenPanelMenu_ov000_02176634(battleUI,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)battleUI),12,panelCount,enemyTargetCount);
             }else{

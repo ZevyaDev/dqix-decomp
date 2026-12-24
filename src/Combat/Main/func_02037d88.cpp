@@ -35,7 +35,7 @@ extern "C" int func_ov017_0219a370(unsigned char* arg0);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 
 struct Struct_0203402c;
-extern "C" int func_0203402c(struct Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 
 extern "C" int GetMessageWindow_020421a0();
 
@@ -165,7 +165,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
             && func_ov017_0219a370(gameResources) != 0
             && IsQueueEmpty_02046b08((void**)queue) != 0
             && g_keyManager.TestKeysHeld(2) != 0
-            && func_0203402c((struct Struct_0203402c*)partyMember) == 0
+            && IsInPitfall_0203402c((struct Struct_0203402c*)partyMember) == 0
             && ((struct Struct_02037d88_6*)GetMessageWindow_020421a0())->unknown_1000_.isFrameVisible_9b1_ == 0) {
 
             unsigned char* party = (unsigned char*)GetParty_02010828((GameState*)gameState);

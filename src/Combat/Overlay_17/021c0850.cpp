@@ -159,7 +159,7 @@ extern "C" void LoadFieldIcons_ov017_0219b624(GameResources* gameResources);
 extern "C" int GetMessageWindow_020421a0(void);
 struct TextureVRAMArea_0203d028;
 extern "C" void InitMessageGlyphs_020432c4(void* window);
-extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isInnLevelApplied);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isQuestersRestLevelApplied);
 extern "C" void ResetBattleRecordsTask_ov017_021c0820(Struct_ov017_021c0580*);
 struct Struct_ov017_021c0334;
 extern "C" void func_ov017_021c0334(Struct_ov017_021c0334*);

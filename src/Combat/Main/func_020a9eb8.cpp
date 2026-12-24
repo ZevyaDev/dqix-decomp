@@ -51,7 +51,7 @@ struct Struct_020a95a4_8 {
     int extraRosterSlots_f70_;
     int miniMedalsHandedInCount_f74_;
     unsigned char unknown_f78_[5];
-    unsigned char companionId_f7d_;
+    unsigned char npcCompanionKind_f7d_;
     unsigned char unknown_f7e_[2];
     Struct_020a95a4_7 pattyMembers_f80_[13];
     unsigned char pattyMemberCount_2c8c_;
@@ -93,7 +93,7 @@ struct Struct_020a95a4_2 {
     int shipRotation_2780_;
     short shipFeatureId_2784_;
     unsigned short shipZoneId_2786_;
-    unsigned char unknown_2788_;
+    unsigned char isShipAtSea_2788_;
     unsigned char unknown_2789_[0x2794 - 0x2789];
     int stepsUntilEncounter_2794_;
     Vector3i unknown_2798_;
@@ -225,7 +225,7 @@ struct Struct_020a95a4_6 {
     unsigned short zoneIdAndPosition_2c50_[4];
     unsigned char musicVolumeLevel_2c58_;
     unsigned char soundEffectVolumeLevel_2c59_;
-    unsigned char companionId_2c5a_;
+    unsigned char npcCompanionKind_2c5a_;
     unsigned char unknown_2c5b_;
     unsigned short shipZoneId_2c5c_;
     short shipFeatureId_2c5e_;
@@ -554,7 +554,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
             source->zoneIdAndPosition_2c50_[3] = zoneIdAndPosition[3];
             source->musicVolumeLevel_2c58_ = GetMusicVolumeLevel_0209ca98((char*)&gMusicManager_02109bf4);
             source->soundEffectVolumeLevel_2c59_ = GetSoundEffectVolumeLevel_0205ea18(gSoundEffectManager_02108760);
-            source->companionId_2c5a_ = partyToSave->companionId_f7d_;
+            source->npcCompanionKind_2c5a_ = partyToSave->npcCompanionKind_f7d_;
             source->unknown_2c5b_ = gameStateView->unknown_63dc_;
             Struct_020a9eb8_2::Struct_020a9eb8_3* playerIdView = &playerId;
             *playerIdView = gameStateView->playerId_74fe_;
@@ -589,7 +589,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
                 source->shipFeatureId_2c5e_ = zone->shipFeatureId_2784_;
                 source->shipPosition_2c60_ = zone->shipPosition_2774_;
                 source->shipRotation_2c6c_ = zone->shipRotation_2780_;
-                source->isShipAtSea_2c74_ = zone->unknown_2788_;
+                source->isShipAtSea_2c74_ = zone->isShipAtSea_2788_;
                 source->stepsUntilEncounter_2c70_ = zone->stepsUntilEncounter_2794_;
                 zone->unknown_27aa_ = source->shipZoneId_2c5c_;
                 zone->unknown_27a8_ = source->shipFeatureId_2c5e_;

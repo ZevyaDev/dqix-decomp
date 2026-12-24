@@ -2,7 +2,7 @@
 
 extern "C" int func_ov000_0217f7d4(void* arg0);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" void func_ov000_0217fa60(void* arg0);
+extern "C" void RestartPartyCommandInput_ov000_0217fa60(void* battleUI);
 extern "C" void func_ov000_02174c14(void* arg0);
 struct Struct_ov000_02170fd0;
 extern "C" void func_ov000_02170fd0(struct Struct_ov000_02170fd0* arg0, int arg1);
@@ -17,6 +17,6 @@ extern "C" ARM void func_ov000_0217f78c(void* arg0) {
         func_ov000_02170fd0((struct Struct_ov000_02170fd0*)var2, 0);
         return;
     }
-    func_ov000_0217fa60(var0);
+    RestartPartyCommandInput_ov000_0217fa60(var0);
     func_ov000_02174c14(var0);
 }

@@ -3,8 +3,8 @@
 #include "Resource/GameResources.h"
 
 struct Struct_ov000_021830b4 {
-    int unknown_0_;
-    int unknown_4_;
+    int x_0_;
+    int y_4_;
     int unknown_8_;
 };
 
@@ -13,21 +13,21 @@ struct Struct_ov000_021675a0 {
     char unknown_0_[0x800];
 #else
     char unknown1_0_[0x284];
-    char* unknown_284_;
+    char* pBattle_284_;
     char unknown_288_[0xc00 - 0x288];
 #endif
-    char unknown_c00_[0x230];
+    char battleCamera_c00_[0x230];
 };
 
 struct Struct_ov000_021675a0_2 {
 #if defined(jpn)
     char unknown_0_[0x218];
-    char* unknown_218_;
+    char* pBattle_218_;
     char unknown_21c_[0x394 - 0x21c];
 #else
     char unknown1_0_[0x18];
 #endif
-    struct Struct_ov000_021675a0 unknown_18_;
+    struct Struct_ov000_021675a0 battleSceneView_18_;
 };
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(char* battle, short* indices, int maxCount, int filterFlags);
@@ -41,40 +41,40 @@ extern int gPartyLineupFacingTable_ov000_02183158[][4];
 extern struct Struct_ov000_021830b4 data_ov000_021830e4;
 extern struct Struct_ov000_021830b4 data_ov000_021830b4;
 
-// USA: func_ov000_021675a0
-extern "C" ARM void func_ov000_021675a0(struct Struct_ov000_021675a0_2* arg0) {
-    char* var0;
-    char* var1;
-    int var2;
-    int var3;
-    int var4;
-    int var5;
-    GameState* var6 = GameState::GetInstance();
+// USA: ArrangePartyLineup_ov000_021675a0
+extern "C" ARM void ArrangePartyLineup_ov000_021675a0(struct Struct_ov000_021675a0_2* battleScene) {
+    char* battle;
+    char* camera;
+    int memberCount;
+    int x;
+    int i;
+    int lineupWidth;
+    GameState* gameState = GameState::GetInstance();
     GetGameResources();
-    short var7[4];
+    short memberIndices[4];
 #if defined(jpn)
-    var0 = arg0->unknown_218_;
+    battle = battleScene->pBattle_218_;
 #else
-    var0 = arg0->unknown_18_.unknown_284_;
+    battle = battleScene->battleSceneView_18_.pBattle_284_;
 #endif
-    var1 = arg0->unknown_18_.unknown_c00_;
-    var2 = CollectPartyCombatantIndices_ov000_0215e9fc(var0, var7, 4, 0);
-    if (GetUnwinnableBattleKind_ov000_0215fc60(var0)) var2 = 1;
+    camera = battleScene->battleSceneView_18_.battleCamera_c00_;
+    memberCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, memberIndices, 4, 0);
+    if (GetUnwinnableBattleKind_ov000_0215fc60(battle)) memberCount = 1;
 
-    var5 = (var2 - 1) * 0x1800;
-    var3 = var5 / 2;
-    for (var4 = 0; var4 < var2; var4++) {
-        GameObject* var8 = var6->GetCombatantByIndex(var7[var4]);
-        if (var8 != NULL) {
-            struct Struct_ov000_021830b4 var9 = data_ov000_021830e4;
-            struct Struct_ov000_021830b4 var10 = data_ov000_021830b4;
-            var9.unknown_0_ = var3;
-            var10.unknown_4_ = gPartyLineupFacingTable_ov000_02183158[var2 - 1][var4];
-            SetCombatantLineupPosition_02049b20((unsigned char*)var8, (int*)&var9);
-            SetCombatantLineupFacing_02049bac((unsigned char*)var8, (int*)&var10);
+    lineupWidth = (memberCount - 1) * 0x1800;
+    x = lineupWidth / 2;
+    for (i = 0; i < memberCount; i++) {
+        GameObject* member = gameState->GetCombatantByIndex(memberIndices[i]);
+        if (member != NULL) {
+            struct Struct_ov000_021830b4 position = data_ov000_021830e4;
+            struct Struct_ov000_021830b4 rotation = data_ov000_021830b4;
+            position.x_0_ = x;
+            rotation.y_4_ = gPartyLineupFacingTable_ov000_02183158[memberCount - 1][i];
+            SetCombatantLineupPosition_02049b20((unsigned char*)member, (int*)&position);
+            SetCombatantLineupFacing_02049bac((unsigned char*)member, (int*)&rotation);
         }
-        var3 -= 0x1800;
+        x -= 0x1800;
     }
-    func_ov000_0216f708(var1, var5 + 0x1000);
-    func_ov000_0216f710(var1, 0x1800);
+    func_ov000_0216f708(camera, lineupWidth + 0x1000);
+    func_ov000_0216f710(camera, 0x1800);
 }

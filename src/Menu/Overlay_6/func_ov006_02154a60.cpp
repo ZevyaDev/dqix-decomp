@@ -75,7 +75,7 @@ void func_0202ec84(void*, const Vector3fix*, int*, int*);
 void func_0203bd08();
 void* func_0203be40();
 void func_02076988(Struct_ov006_02154a60*, int, int);
-void func_02075db0(Struct_ov006_02154a60*, short, short);
+void DrawOBJSPRSprite_02075db0(Struct_ov006_02154a60*, short, short);
 }
 inline int inline_ov006_02154a60(int arg0, int arg1)
 {
@@ -140,7 +140,7 @@ extern "C" ARM void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154a60_
                 ingredientSprite->pOAMEntries_14_ = (char*)mainOAMBuffer + oamIndex * 8;
                 ingredientSprite->affineIndex_44_ = oamIndex / 4;
                 func_02076988(ingredientSprite, xScales[boneIndex], yScales[boneIndex]);
-                func_02075db0(ingredientSprite, ingredientSprite->x_76_, ingredientSprite->y_78_);
+                DrawOBJSPRSprite_02075db0(ingredientSprite, ingredientSprite->x_76_, ingredientSprite->y_78_);
                 ingredientSprite++;
             }
         }
@@ -153,7 +153,7 @@ extern "C" ARM void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154a60_
             madeItemSprite->pOAMEntries_14_ = (char*)mainOAMBuffer + 0x120;
             madeItemSprite->affineIndex_44_ = 9;
             func_02076988(madeItemSprite, xScales[0], yScales[0]);
-            func_02075db0(madeItemSprite, madeItemSprite->x_76_, madeItemSprite->y_78_);
+            DrawOBJSPRSprite_02075db0(madeItemSprite, madeItemSprite->x_76_, madeItemSprite->y_78_);
         }
     }
 }

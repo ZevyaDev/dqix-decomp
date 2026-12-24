@@ -12,7 +12,7 @@ extern "C" int IsActionResultFlagSet_ov000_02159f18(void*,unsigned long long,int
 extern "C" void ClearAlmaMater_02088b34(unsigned char*);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int,int,int);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
-extern "C" void func_ov024_021e8bf0(Struct_ov024_021de9dc_2*,void*,unsigned short*);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(Struct_ov024_021de9dc_2*,void*,unsigned short*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
 extern "C" void SetActionResult_ov000_0215ccbc(void*,void*,GameObject*,short,short,short,unsigned long long,unsigned char);
 struct Struct_ov024_021de9dc_4 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char unknown_1c_7_:1;};
@@ -53,7 +53,7 @@ extern "C" ARM void* func_ov024_021de9dc(Struct_ov024_021de9dc_2* arg0,int arg1,
     }
     void* var5=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if(!var5)return 0;
-    func_ov024_021e8bf0(arg0,arg0->pTarget_c_,&var3);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0,arg0->pTarget_c_,&var3);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var5,var3);
     unsigned short var6=var0->currentStats_->primaryStats.currMP;
     unsigned char var7;

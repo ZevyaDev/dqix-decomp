@@ -55,7 +55,7 @@ struct Struct_ov000_02178d28_2 {
     char unknown_1d69_[2];
     signed char memberListRow_1d6b_;
     char unknown_1d6c_[2];
-    signed char unknown_1d6e_;
+    signed char weaponTypeRow_1d6e_;
     unsigned char unknown_1d6f_;
     char unknown_1d70_[2];
     unsigned short flags_1d72_;
@@ -86,9 +86,9 @@ extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_02178d28_
 // USA: UpdateBattleWeaponTypeMenu_ov000_0217d87c
 extern "C" ARM void UpdateBattleWeaponTypeMenu_ov000_0217d87c(Struct_ov000_02178d28_2* battleUI, int panelCount, int enemyTargetCount) {
     battleUI->flags_1d72_ |= 0x100;
-    signed char previousRow = battleUI->unknown_1d6e_;
+    signed char previousRow = battleUI->weaponTypeRow_1d6e_;
     int row = GetCursorIndex_0205d794((Struct_0205c570*)battleUI->unknown_188_);
-    battleUI->unknown_1d6e_ = row;
+    battleUI->weaponTypeRow_1d6e_ = row;
     int memberIndex = battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_];
     if (previousRow != row) {
         return;
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateBattleWeaponTypeMenu_ov000_0217d87c(Struct_ov000_02178
         battleUI->confirmDelayCount_956_ = 0;
         GameState* gameState = GameState::GetInstance();
         unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
-        int weaponType = func_ov000_0218158c(battleUI, battleUI->unknown_1d6e_);
+        int weaponType = func_ov000_0218158c(battleUI, battleUI->weaponTypeRow_1d6e_);
         if (func_0207c984(party + 0x1d4, memberIndex, weaponType & 0xff, battleUI->itemIds_26_, &battleUI->itemCount_66_) != 0) {
             return;
         }

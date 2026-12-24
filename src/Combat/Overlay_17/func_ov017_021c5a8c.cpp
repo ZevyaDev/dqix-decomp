@@ -14,8 +14,8 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void);
 extern "C" void func_ov017_021ca2a0(int arg0, int arg1);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 struct BattleJoinRecord_0207d7f4;
-extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
-extern "C" void func_0207d7f4(void* arg0, unsigned short arg1, int arg2, int arg3, int arg4, unsigned short arg5, unsigned char arg6);
+extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
+extern "C" void SetBattleJoinDecision_0207d7f4(void* battleJoinTable, unsigned short battleId, int memberIndex, int isJoining, int ownerObjectIndex, unsigned short battleZoneId, unsigned char surpriseSide);
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void func_ov017_021b88d0(void* arg0, int arg1, unsigned short arg2);
 
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov017_021c5a8c(int arg0, int arg1) {
         struct BattleJoinRecord_0207d7f4* var1 = FindBattleJoinRecord_0207d9bc((struct BattleJoinRecord_0207d7f4*)var0, arg1);
         if (var1 != NULL) {
             char* var2 = (char*)var1;
-            func_0207d7f4(var0, arg1, arg0, 1, var2[4], *(unsigned short*)(var2 + 2), *(unsigned char*)(var2 + 5));
+            SetBattleJoinDecision_0207d7f4(var0, arg1, arg0, 1, var2[4], *(unsigned short*)(var2 + 2), *(unsigned char*)(var2 + 5));
         }
 
         void* var3 = (char*)GetGameResources() + 0x3000;

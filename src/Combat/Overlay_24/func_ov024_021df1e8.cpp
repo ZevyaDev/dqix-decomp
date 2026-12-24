@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_ov024_021eae14(void* arg0, int arg1);
+extern "C" int CureAilmentsAndDebuffs_ov024_021eae14(void* actionRunner, int targetIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
@@ -13,7 +13,7 @@ struct Struct_ov024_021df1e8_2 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 extern "C" ARM void* ApplyWaveOfReliefEffect_ov024_021df1e8(struct Struct_ov024_021df1e8_2* actionRunner, int actorIndex, int targetIndex) {
 	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
 	if (!target) return 0;
-	if (func_ov024_021eae14(actionRunner, targetIndex) > 0) {
+	if (CureAilmentsAndDebuffs_ov024_021eae14(actionRunner, targetIndex) > 0) {
 		actionRunner->successCount_14_ = actionRunner->successCount_14_ + 1;
 	}
 	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);

@@ -15,8 +15,8 @@ struct Struct_ov009_02188454;
 
 extern "C" Vector3fix GetCharacterModelRotation_ov023_021e613c(void* rotation);
 int fix32ReduceAngle0To2Pi(int angle);
-extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* model, unsigned int angle);
-extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, Struct_ov009_02188454* rotation);
+extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
+extern "C" void SetCharacterModelRotation_ov023_021e6088(void* characterModel, Struct_ov009_02188454* rotation);
 
 struct Struct_ov009_021842a0_2 {
 #if defined(jpn)

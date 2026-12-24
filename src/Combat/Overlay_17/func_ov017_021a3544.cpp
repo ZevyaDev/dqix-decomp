@@ -10,7 +10,7 @@ extern "C" {
     void UpdateBattleManager_ov017_021b790c(void*, void*);
     void UpdateFieldMenuTask_ov017_021a5600(void*, void*);
     void func_ov017_021bf534(void*, void*);
-    void func_ov017_021bacd8(void*, void*);
+    void UpdateInnTask_ov017_021bacd8(void*, void*);
     void UpdateChurchTask_ov017_021ba998(void*, void*);
     void UpdateBankTask_ov003_0217e3b8(void*, void*);
     void UpdateShopTask_ov017_021b2ce8(void*, void*);
@@ -108,7 +108,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021b8c84((Struct_ov017_021a3544_4*)task, queue);
         break;
     case 15:
-        func_ov017_021bacd8(task, queue);
+        UpdateInnTask_ov017_021bacd8(task, queue);
         break;
     case 16:
         UpdateChurchTask_ov017_021ba998(task, queue);

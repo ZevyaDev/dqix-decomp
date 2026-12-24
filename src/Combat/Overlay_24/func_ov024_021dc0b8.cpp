@@ -34,7 +34,7 @@ struct Struct_ov024_021dc0b8_2 { char unknown_0_[0xc]; char* pTarget_c_; void* p
 
 extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, struct Struct_ov024_021dc0b8_4* arg3, int arg4);
 extern "C" unsigned short func_ov024_021e9018(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 
 // USA: func_ov024_021dc0b8
 extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, struct Struct_ov024_021dc0b8_4* arg3, int arg4, int arg5, unsigned char arg6) {
@@ -65,7 +65,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 	if (arg3->unknown_4_0_ == 0x20f) var1 = 0;
 	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var6) return 0;
-	func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var1);
 	struct Struct_ov024_021dc0b8* var7 = (struct Struct_ov024_021dc0b8*)(arg0->pTarget_c_ + 0x1c);
 	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var2, var7->unknown_0_7_ != 0);

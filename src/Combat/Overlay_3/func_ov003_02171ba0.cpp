@@ -31,7 +31,7 @@ struct LocalWireless_0202bad4_2;
 extern "C" FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2*, int);
 
 extern "C" void func_ov003_02171e1c(void*, void*);
-extern "C" int func_0205e488(void*);
+extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
 
 struct Struct_ov003_02171ba0 {
     unsigned char unknown_0_;
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov003_02171ba0(struct Struct_ov003_02171ba0* arg0) {
         StopLocalWireless_0202b0f4(var1);
         arg0->unknown_0_ = 0;
     }
-    if (func_0205e488(var2) != 0) {
+    if (AreAllOutgoingPacketsSent_0205e488(var2) != 0) {
         arg0->unknown_720_ = 1;
     }
 }

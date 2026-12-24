@@ -15,13 +15,13 @@ struct ActiveZone_020288e0 {
     char unknown_4_[0xc];
     SafeAllocator* pMonsterAllocator_10_;
 #if !defined(jpn)
-    SafeAllocator* unknown_14_;
+    SafeAllocator* pStringAllocator_14_;
 #endif
     char unknown_18_[0x300];
 };
 
 struct Struct_02028a54 {
-    GameObject unknown_0_;
+    GameObject gameObject_0_;
     char unknown_13c_[0x5c];
 };
 
@@ -32,46 +32,46 @@ extern "C" void func_0202ae18();
 extern "C" void GetZone3D_02012fe4();
 extern "C" void InitFieldMonster_02076a8c(GameObject*);
 
-// USA: func_02028a54
-extern "C" ARM int func_02028a54(ActiveZone_020288e0* arg0, int arg1)
+// USA: ActivateZone_02028a54
+extern "C" ARM int ActivateZone_02028a54(ActiveZone_020288e0* activeZones, int zoneId)
 {
-    GameState* var0 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
     func_0202ae18();
     GetGameResources();
     GetZone3D_02012fe4();
-    var0->GetGrottoStruct();
-    for (int var1 = 0; var1 < 4; ++var1) {
-        if (arg1 == arg0[var1].zoneId_0_) return 0;
+    gameState->GetGrottoStruct();
+    for (int i = 0; i < 4; ++i) {
+        if (zoneId == activeZones[i].zoneId_0_) return 0;
     }
-    int var2 = -1;
-    for (int var3 = 0; var3 < 4; ++var3) {
-        if (!arg0[var3].isInUse_2_2_) {
-            var2 = var3;
+    int slotIndex = -1;
+    for (int i = 0; i < 4; ++i) {
+        if (!activeZones[i].isInUse_2_2_) {
+            slotIndex = i;
             break;
         }
     }
-    if (var2 < 0) return 0;
-    ActiveZone_020288e0* var4 = &arg0[var2];
-    ResetActiveZone_020289c4(var4);
-    var4->isInUse_2_2_ = 1;
-    var4->zoneId_0_ = arg1;
-    var4->pMonsterAllocator_10_->Reset();
+    if (slotIndex < 0) return 0;
+    ActiveZone_020288e0* activeZone = &activeZones[slotIndex];
+    ResetActiveZone_020289c4(activeZone);
+    activeZone->isInUse_2_2_ = 1;
+    activeZone->zoneId_0_ = zoneId;
+    activeZone->pMonsterAllocator_10_->Reset();
 #if !defined(jpn)
-    var4->unknown_14_->Reset();
+    activeZone->pStringAllocator_14_->Reset();
 #endif
-    Struct_02028a54* var5 = (Struct_02028a54*)var4->pMonsterAllocator_10_->Allocate(0x1320);
-    int var6 = 0;
-    if (!var5) {
-        int var7 = var2 * 12 + 0x70;
-        for (; var6 < 12; ++var6) ClearGameObjectByIndex_0200fd48(var0, var6 + var7);
+    Struct_02028a54* monsters = (Struct_02028a54*)activeZone->pMonsterAllocator_10_->Allocate(0x1320);
+    int monsterIndex = 0;
+    if (!monsters) {
+        int firstClearedObjectIndex = slotIndex * 12 + 0x70;
+        for (; monsterIndex < 12; ++monsterIndex) ClearGameObjectByIndex_0200fd48(gameState, monsterIndex + firstClearedObjectIndex);
         return 0;
     }
-    int var8 = var2 * 12;
-    var8 += 0x70;
-    for (; var6 < 12; ++var6) {
-        InitFieldMonster_02076a8c(&var5[var6].unknown_0_);
-        var5[var6].unknown_0_.obj3D_.MakeHidden();
-        SetGameObjectByIndex_0200fd38(var0, var6 + var8, &var5[var6].unknown_0_);
+    int firstObjectIndex = slotIndex * 12;
+    firstObjectIndex += 0x70;
+    for (; monsterIndex < 12; ++monsterIndex) {
+        InitFieldMonster_02076a8c(&monsters[monsterIndex].gameObject_0_);
+        monsters[monsterIndex].gameObject_0_.obj3D_.MakeHidden();
+        SetGameObjectByIndex_0200fd38(gameState, monsterIndex + firstObjectIndex, &monsters[monsterIndex].gameObject_0_);
     }
     return 1;
 }

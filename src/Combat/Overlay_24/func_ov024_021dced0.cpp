@@ -8,7 +8,7 @@ extern "C" int IsSpellcastingBlocked_ov024_021dd010(struct Struct_ov024_021dced0
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void func_020888a4(unsigned char* arg0);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
@@ -40,7 +40,7 @@ extern "C" ARM void* ApplySpellcastingBlockedEffect_ov024_021dced0(struct Struct
 	}
 	void* var2 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var2) return 0;
-	func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var2, var1);
 	struct Struct_ov024_021dced0_4* var3 = (struct Struct_ov024_021dced0_4*)((char*)arg0->pTarget_c_ + 0x1c);
 	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var2, var0, 0, 0, 0, var3->unknown_0_7_ != 0);

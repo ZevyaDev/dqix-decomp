@@ -12,7 +12,7 @@ extern "C" void SetPartyMemberBattleId_02053f7c(struct PartyMember_02053f7c_3* m
 extern "C" void func_ov017_021c6034(signed char* arg0);
 
 struct Struct_0207dcf0 {
-    unsigned short monsterId_0_;
+    unsigned short battleId_0_;
     unsigned short battleZoneId_2_;
     unsigned char memberJoinFlags_4_[4];
     unsigned char ownerObjectIndex_8_;
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov017_021c60a4(struct Struct_0207dcf0* arg0) {
 
     struct Struct_ov017_021c60a4 var1;
     var1.unknown_0_ = 0x65;
-    var1.unknown_4_ = arg0->monsterId_0_;
+    var1.unknown_4_ = arg0->battleId_0_;
     int var2 = 4;
     unsigned char* var3 = var1.unknown_8_;
     unsigned char* var4 = arg0->memberJoinFlags_4_;
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov017_021c60a4(struct Struct_0207dcf0* arg0) {
         if ((signed char)arg0->memberJoinFlags_4_[var6] == 0) continue;
         GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var5, var6);
         if (var7 == NULL) continue;
-        SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)var7, arg0->monsterId_0_, 1);
+        SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)var7, arg0->battleId_0_, 1);
     }
 
     func_ov017_021c6034((signed char*)var1.unknown_8_);

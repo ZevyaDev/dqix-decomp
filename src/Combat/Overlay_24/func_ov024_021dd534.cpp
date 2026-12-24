@@ -43,7 +43,7 @@ extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatant
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, unsigned long long* flags, int flagIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(struct Struct_ov024_021dd534_6* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(struct Struct_ov024_021dd534_6* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, GameObject* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
@@ -73,7 +73,7 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
     }
     void* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var4) return 0;
-    func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var1);
     struct Struct_ov024_021dd534_5* var5 = (struct Struct_ov024_021dd534_5*)((char*)arg0->pTarget_c_ + 0x1c);
     SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var4, var0, 0, var2, var5->unknown_0_7_ != 0);

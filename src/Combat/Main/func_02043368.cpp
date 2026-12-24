@@ -17,10 +17,10 @@ extern char gTopMenuSpriteFileName_020f0093;
 
 struct SpriteSet_02043368_3 {
     char unknown_0_[0x3c];
-    struct SpriteAnimationList_02043368* pAnimationList_3c_;
-    void* pSprites_40_;
+    struct SpriteAnimationList_02043368* pSpriteList_3c_;
+    void* pMetatiles_40_;
     char unknown_44_[8];
-    unsigned short spriteCount_4c_;
+    unsigned short metatileCount_4c_;
     char unknown_4e_[2];
     unsigned char isSubScreen_50_;
 };
@@ -34,8 +34,8 @@ struct MessageWindow_02043368_4 {
     int spriteLoadTaskId_2d0_;
     SafeAllocator* pSpriteAllocator_2d4_;
     struct SpriteSet_02043368_3* pSpriteSet_2d8_;
-    char* pSprites_2dc_;
-    struct SpriteAnimationList_02043368* pAnimationList_2e0_;
+    char* pMetatiles_2dc_;
+    struct SpriteAnimationList_02043368* pSpriteList_2e0_;
     unsigned short unknown_2e4_;
     char unknown_2e6_[1];
     unsigned char spriteLoadState_2e7_;
@@ -71,22 +71,22 @@ extern "C" ARM void UpdateMessageWindowSpriteLoad_02043368(struct MessageWindow_
         }
         window->pSpriteAllocator_2d4_->Reset();
         window->pSpriteSet_2d8_ = (struct SpriteSet_02043368_3*)window->pSpriteAllocator_2d4_->Allocate(0x54);
-        window->pSprites_2dc_ = (char*)window->pSpriteAllocator_2d4_->Allocate(0xf0);
-        window->pAnimationList_2e0_ = (struct SpriteAnimationList_02043368*)window->pSpriteAllocator_2d4_->Allocate(8);
+        window->pMetatiles_2dc_ = (char*)window->pSpriteAllocator_2d4_->Allocate(0xf0);
+        window->pSpriteList_2e0_ = (struct SpriteAnimationList_02043368*)window->pSpriteAllocator_2d4_->Allocate(8);
 
-        if (window->pSpriteSet_2d8_ != 0 && window->pSprites_2dc_ != 0 && window->pAnimationList_2e0_ != 0) {
+        if (window->pSpriteSet_2d8_ != 0 && window->pMetatiles_2dc_ != 0 && window->pSpriteList_2e0_ != 0) {
             ((OBJSpriteSet*)((char*)window->pSpriteSet_2d8_))->Reset();
             for (unsigned short i = 0; i < 6; i++) {
-                ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)(window->pSprites_2dc_ + i * 0x28)))->Reset();
+                ((OBJSpriteSet::Metatile*)((struct Sprite_02043368_2*)(window->pMetatiles_2dc_ + i * 0x28)))->Reset();
             }
-            ((OBJSpriteSet::List*)(window->pAnimationList_2e0_))->Reset();
+            ((OBJSpriteSet::List*)(window->pSpriteList_2e0_))->Reset();
             window->pSpriteSet_2d8_->isSubScreen_50_ = 0;
             {
                 struct SpriteSet_02043368_3* spriteSet = window->pSpriteSet_2d8_;
-                spriteSet->pSprites_40_ = window->pSprites_2dc_;
-                spriteSet->spriteCount_4c_ = 6;
+                spriteSet->pMetatiles_40_ = window->pMetatiles_2dc_;
+                spriteSet->metatileCount_4c_ = 6;
             }
-            window->pSpriteSet_2d8_->pAnimationList_3c_ = window->pAnimationList_2e0_;
+            window->pSpriteSet_2d8_->pSpriteList_3c_ = window->pSpriteList_2e0_;
             window->unknown_2e4_ = 0;
 
             void* innerName;
@@ -108,12 +108,12 @@ extern "C" ARM void UpdateMessageWindowSpriteLoad_02043368(struct MessageWindow_
     }
 
     if (window->spriteLoadState_2e7_ == 2) {
-        if (window->pSpriteSet_2d8_ != 0 && window->pAnimationList_2e0_ != 0) {
+        if (window->pSpriteSet_2d8_ != 0 && window->pSpriteList_2e0_ != 0) {
             return;
         }
         window->pSpriteSet_2d8_ = 0;
-        window->pSprites_2dc_ = 0;
-        window->pAnimationList_2e0_ = 0;
+        window->pMetatiles_2dc_ = 0;
+        window->pSpriteList_2e0_ = 0;
         window->unknown_2e4_ = 0;
         window->spriteLoadTaskId_2d0_ = -1;
         window->spriteLoadState_2e7_ = 0;

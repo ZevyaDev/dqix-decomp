@@ -9,7 +9,7 @@
 struct MenuCursor_0205c508;
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* cursor, int* outPageStartIndex, int* outPageEndIndex);
 
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov000_02179ed8(char* arg0, struct Struct_ov000_02179ed8
             int var4 = *(int*)((char*)func_02053c6c((unsigned char*)var3) + 0x950);
 #endif
             signed char var5 = arg1->unknown_23_;
-            if (func_ov000_0217542c(arg0)) {
+            if (HasCursorFrame_ov000_0217542c(arg0)) {
                 AppendFrameTag_02041c08(arg2, var5 - (var2 >> 24), 8, 5, 5, 5);
             }
             AppendCursorTag_02041ea4(arg2, var5 - (var2 >> 24));

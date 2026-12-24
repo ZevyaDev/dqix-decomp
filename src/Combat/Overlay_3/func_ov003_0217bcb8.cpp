@@ -14,7 +14,7 @@ struct Struct_ov003_02173c40 {
     unsigned char unknown_60_[0x20];
     unsigned char unknown_80_[0xac];
     unsigned char unknown_12c_;
-    signed char enemyAppearanceId_12d_;
+    signed char legacyBossID_12d_;
     int modelLoadTaskId_130_;
     int enemyAppearanceBGLoadTaskId_134_;
     int scriptBGLoadTaskId_138_;
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov003_0217bcb8(Struct_ov003_02173c40* arg0) {
     ((Object3D*)arg0->unknown_80_)->Initialize();
     arg0->unknown_12c_ = 0;
     int var0 = arg0->unknown_12c_ - 1;
-    arg0->enemyAppearanceId_12d_ = var0;
+    arg0->legacyBossID_12d_ = var0;
     arg0->modelLoadTaskId_130_ = var0;
     arg0->enemyAppearanceBGLoadTaskId_134_ = var0;
     arg0->scriptBGLoadTaskId_138_ = var0;

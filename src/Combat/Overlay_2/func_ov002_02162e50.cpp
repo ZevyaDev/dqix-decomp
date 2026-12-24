@@ -34,7 +34,7 @@ extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void SortBagItems_ov002_0215b458(char *menu, int isSelectionKept);
 extern "C" int IsTextWindowTouched_0205df38(void *windowManager, int windowId);
-extern "C" void func_ov023_021dc9e8(char *arg0, SafeAllocator *arg1, int arg2, char *arg3, int arg4);
+extern "C" void ReopenItemInfoPanel_ov023_021dc9e8(char *panel, SafeAllocator *allocator, int itemId, char *itemTable, int addedFlags);
 extern "C" void InitItemInfoPanel_ov023_021dc134(char *panel, int itemId, int isEmbedded);
 extern "C" void AllocateItemInfoPanelBuffers_ov023_021dbfd0(char *panel, SafeAllocator *allocator);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(char *panel, int itemId);
@@ -64,15 +64,15 @@ extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
         SetGlobalFlags_020466e4((unsigned int *) func_020d6c00(), 1);
         if (*(unsigned int *) (arg0 + 0x22ac) & 1) {
             ((SafeAllocator *) (arg0 + 0x7c8))->Reset();
-            func_ov023_021dc9e8(var1, (SafeAllocator *) (arg0 + 0x7c8), var2, arg0 + 0x750, 0x50);
+            ReopenItemInfoPanel_ov023_021dc9e8(var1, (SafeAllocator *) (arg0 + 0x7c8), var2, arg0 + 0x750, 0x50);
         } else {
             ((SafeAllocator *) (arg0 + 0x7c8))->Reset();
             InitItemInfoPanel_ov023_021dc134(var1, var2, 0);
             struct Struct_ov002_02162e50 {
                 char unknown_0_[0x6f0];
-                unsigned short unknown_6f0_;
+                unsigned short flags_6f0_;
             };
-            ((Struct_ov002_02162e50 *) (var1))->unknown_6f0_ |= 0x50;
+            ((Struct_ov002_02162e50 *) (var1))->flags_6f0_ |= 0x50;
             AllocateItemInfoPanelBuffers_ov023_021dbfd0(var1, (SafeAllocator *) (arg0 + 0x7c8));
             *(char **) (var1 + 0x48) = arg0 + 0x750;
             *(unsigned int *) (arg0 + 0x22ac) |= 1;
@@ -142,15 +142,15 @@ extern "C" ARM void UpdateItemListWindow_ov002_02162e50(char *arg0) {
         SetGlobalFlags_020466e4((unsigned int *) func_020d6c00(), 1);
         if (*(unsigned int *) (arg0 + 0x2000 + 0x47c) & 1) {
             ((SafeAllocator *) (arg0 + 0x64 + 0x800))->Reset();
-            func_ov023_021dc9e8(arg0 + 0x50, (SafeAllocator *) (arg0 + 0x64 + 0x800), var10, arg0 + 0x3ec + 0x400, 0x50);
+            ReopenItemInfoPanel_ov023_021dc9e8(arg0 + 0x50, (SafeAllocator *) (arg0 + 0x64 + 0x800), var10, arg0 + 0x3ec + 0x400, 0x50);
         } else {
             ((SafeAllocator *) (arg0 + 0x64 + 0x800))->Reset();
             InitItemInfoPanel_ov023_021dc134(arg0 + 0x50, var10, 0);
             struct Struct_ov002_02162e50 {
                 char unknown_0_[0x774];
-                unsigned short unknown_774_;
+                unsigned short flags_774_;
             };
-            ((Struct_ov002_02162e50 *) (arg0 + 0x50))->unknown_774_ |= 0x50;
+            ((Struct_ov002_02162e50 *) (arg0 + 0x50))->flags_774_ |= 0x50;
             AllocateItemInfoPanelBuffers_ov023_021dbfd0(arg0 + 0x50, (SafeAllocator *) (arg0 + 0x64 + 0x800));
             *(char **) (arg0 + 0x98) = arg0 + 0x3ec + 0x400;
             *(unsigned int *) (arg0 + 0x2000 + 0x47c) |= 1;

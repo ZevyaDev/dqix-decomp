@@ -63,11 +63,11 @@ extern "C" void SetScriptRefInt_ov017_021d6134(void*, int);
 extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char*, void**);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_ov001_0215f3fc_3*);
 extern "C" void InitNPC_020404c0(int*);
-extern "C" void func_0203c794(void*);
+extern "C" void InitNPCSprite_0203c794(void*);
 extern "C" void* func_0203d004(void*);
 extern "C" void SetNPCPlacement_02040530(int*, int);
 extern "C" void SetNPCData_02040520(int*, int);
-extern "C" void func_0203f02c(Struct_0203d028_14*, int, int, char*, int, int);
+extern "C" void LoadNPCSprite_0203f02c(Struct_0203d028_14*, int, int, char*, int, int);
 extern "C" void SetNPCSpriteAnimation_0203f138(Struct_0203d028_14*, int);
 extern "C" void func_020408c8(Struct_0203d028_19*, short, short, short);
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10*, unsigned int, int);
@@ -178,7 +178,7 @@ extern "C" ARM int RunCreateSpriteNPCScriptCommand_ov001_0215f3fc(Struct_ov001_0
         }
         return 0;
     }
-    func_0203c794(npc->pSprite_14_);
+    InitNPCSprite_0203c794(npc->pSprite_14_);
     void* spriteCache = func_0203d004(npcManager);
     if (npc->pSprite_14_)
     {
@@ -208,7 +208,7 @@ extern "C" ARM int RunCreateSpriteNPCScriptCommand_ov001_0215f3fc(Struct_ov001_0
     void* spriteFileData = fileData;
     if (npc->pSprite_14_)
     {
-        func_0203f02c(npc->pSprite_14_, (int)(path + 9), (int)allocator,
+        LoadNPCSprite_0203f02c(npc->pSprite_14_, (int)(path + 9), (int)allocator,
             textureArena, (int)spriteFileData, spriteFileSize);
     }
     if (npc->pSprite_14_)

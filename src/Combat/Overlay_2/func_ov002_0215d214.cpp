@@ -43,7 +43,7 @@ extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, 
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *noun, int partyMemberIndex);
-extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 extern "C" int func_0200fb08(Struct_02000c9c_8 *arg0);
 extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" char *strstr(const char *arg0, const char *arg1);

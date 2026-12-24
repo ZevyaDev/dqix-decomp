@@ -5,7 +5,7 @@ struct Struct_021fa76c;
 extern "C" int func_ov024_021fa76c(struct Struct_021fa76c* arg0);
 extern "C" int func_0208830c(unsigned char* arg0);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
-extern "C" void func_ov024_021fd088(void* arg0, float arg1, int arg2);
+extern "C" void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect);
 struct Struct_ov024_021fd1bc;
 extern "C" void func_ov024_021fe6b4(struct Struct_ov024_021fd1bc* arg0, int arg1);
 
@@ -30,5 +30,5 @@ extern "C" ARM void func_ov024_021fd45c(struct Struct_ov024_021fd45c_3* arg0) {
 	float var3 = var1 * ((float)var2 / 100.0f);
 	if (var3 > 100.0f) var3 = 100.0f;
 	func_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 1);
-	func_ov024_021fd088(arg0, var3, 4);
+	AppendStatusChanceEffect_ov024_021fd088(arg0, var3, 4);
 }

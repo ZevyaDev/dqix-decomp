@@ -20,7 +20,7 @@ enum { Enum_ov003_021748c4_1968 = 0x7b0 };
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 
-extern "C" void func_ov023_021dc9e8(void* arg0, void* arg1, int arg2, void* arg3, int arg4);
+extern "C" void ReopenItemInfoPanel_ov023_021dc9e8(void* panel, void* allocator, int itemId, void* itemTable, int addedFlags);
 extern "C" void InitItemInfoPanel_ov023_021dc134(void* panel, int itemId, int isEmbedded);
 extern "C" void AllocateItemInfoPanelBuffers_ov023_021dbfd0(void* panel, void* allocator);
 
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov003_021748c4(unsigned char* arg0) {
     if (var1 & 0x80) {
         var2->Reset();
         short var3 = *(short*)(arg0 + Enum_ov003_021748c4_4154);
-        func_ov023_021dc9e8(arg0 + 0x3c, var2, var3, arg0 + Enum_ov003_021748c4_2164, 0x450);
+        ReopenItemInfoPanel_ov023_021dc9e8(arg0 + 0x3c, var2, var3, arg0 + Enum_ov003_021748c4_2164, 0x450);
 #if !defined(jpn)
         *(unsigned short*)(arg0 + Enum_ov003_021748c4_4166) |= 0x800;
 #endif

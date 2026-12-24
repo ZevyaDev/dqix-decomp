@@ -17,8 +17,8 @@
 #include <globaldefs.h>
 
 extern "C" void UpdateTextWindowManager_0205d0e0(void* windowManager);
-extern "C" void UpdateBattleRecordsDialogLoad_ov008_021895a8(void* battleRecordsScreen);
-extern "C" void UpdateBattleRecordsDialog_ov008_02189c70(void* battleRecordsScreen);
+extern "C" void UpdateBattleRecordsDialogLoad_ov008_021895a8(void* battleRecordsDialog);
+extern "C" void UpdateBattleRecordsDialog_ov008_02189c70(void* battleRecordsDialog);
 extern "C" void func_ov008_0218af80(void* arg0);
 extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
 extern "C" void func_ov008_0218b084(void* arg0);

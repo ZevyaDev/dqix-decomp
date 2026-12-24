@@ -8,7 +8,7 @@ extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* win
 
 extern "C" void func_ov023_021d921c(void* arg0, int arg1, int arg2, int arg3);
 
-extern "C" void func_ov023_021d9290(void* arg0, void* arg1, unsigned char arg2);
+extern "C" void BuildExperienceEarnedText_ov023_021d9290(void* resultPanel, void* textBuffer, unsigned char rowCount);
 
 struct TextWindowManager_0205d5d0;
 // USA: func_ov023_021d8f2c
@@ -59,7 +59,7 @@ extern "C" ARM int func_ov023_021d8f2c(char* arg0) {
                 break;
         }
         memset(*(void**)(arg0 + 4), 0, Enum_ov023_021d8f2c_2400);
-        func_ov023_021d9290(arg0, *(void**)(arg0 + 4), *(unsigned char*)(arg0 + 0x118));
+        BuildExperienceEarnedText_ov023_021d9290(arg0, *(void**)(arg0 + 4), *(unsigned char*)(arg0 + 0x118));
         func_ov023_021d921c(arg0, *(int*)(arg0 + 4), 0x18, var5);
         int var6 = *(unsigned char*)(arg0 + 0x11c) + 1;
         *(unsigned char*)(arg0 + 0x11c) = (unsigned char)var6;
@@ -77,7 +77,7 @@ extern "C" ARM int func_ov023_021d8f2c(char* arg0) {
     *(unsigned char*)(arg0 + 0x11d) = 5;
     *(unsigned char*)(arg0 + 0x118) = *(unsigned char*)(arg0 + 0x118) + 1;
     memset(*(void**)(arg0 + 4), 0, Enum_ov023_021d8f2c_2400);
-    func_ov023_021d9290(arg0, *(void**)(arg0 + 4), *(unsigned char*)(arg0 + 0x118));
+    BuildExperienceEarnedText_ov023_021d9290(arg0, *(void**)(arg0 + 4), *(unsigned char*)(arg0 + 0x118));
 #if defined(jpn)
     SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(arg0 + 0x20), 0, *(int*)(arg0 + 4), 1);
 #else

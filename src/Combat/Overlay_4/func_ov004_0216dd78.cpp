@@ -26,71 +26,71 @@ struct Struct_ov004_02171034_3 {
 #else
     unsigned char unknown1_0_[0x10];
 #endif
-    unsigned char* unknown_10_;
+    unsigned char* pSaveProgress_10_;
 };
 extern struct Struct_ov004_02171034_3 data_ov004_02171034;
 
-// USA: func_ov004_0216dd78
-extern "C" ARM int func_ov004_0216dd78(void* arg0) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
-    void* var1 = FindMenuObjectById_ov023_021f6880(var0, 0x192);
-    if (!var1) return 0;
-    if (func_ov023_021f6f10(var1) != 4) return 0;
+// USA: RecoverAdventureLog_ov004_0216dd78
+extern "C" ARM int RecoverAdventureLog_ov004_0216dd78(void* menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x192);
+    if (!stringListObject) return 0;
+    if (func_ov023_021f6f10(stringListObject) != 4) return 0;
 
-    void* var2 = GetMenuObjectStringList_ov023_021fa598(var1);
-    void* var3 = GameState::GetInstance();
-    MessageWindow_02021b84* var4 = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
-    struct GlobalFlags_02038598_4* var5 = (struct GlobalFlags_02038598_4*)func_020d6c00();
+    void* stringList = GetMenuObjectStringList_ov023_021fa598(stringListObject);
+    void* gameState = GameState::GetInstance();
+    MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
+    struct GlobalFlags_02038598_4* globalFlags = (struct GlobalFlags_02038598_4*)func_020d6c00();
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
 
-    int var6 = 1;
-    void* var7 = FindMenuObjectById_ov023_021f6880(var0, 2);
-    if (!var7) return 0;
-    if (func_ov023_021f6f10(var7) != 0xb) return 0;
+    int isRunning = 1;
+    void* busyIndicator = FindMenuObjectById_ov023_021f6880(objectList, 2);
+    if (!busyIndicator) return 0;
+    if (func_ov023_021f6f10(busyIndicator) != 0xb) return 0;
 
-    *(unsigned char*)((char*)var7 + 0xc) &= ~8;
-    var4->hasNextPageMarker_19ca_ = 0;
-    var4->unknown_19af_ = 0;
+    *(unsigned char*)((char*)busyIndicator + 0xc) &= ~8;
+    messageWindow->hasNextPageMarker_19ca_ = 0;
+    messageWindow->isNextPageMarkerVisible_19af_ = 0;
 
-    int var8 = func_020ab7a8((void*)data_ov004_02171034.unknown_10_, var6);
-    if (var8 == 5) {
-        ClearGlobalFlags_020466f4(var5, 0x80);
-        data_ov004_02171034.unknown_10_[1] = 0;
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x194);
-        var6 = 0;
-    } else if (var8 == 1) {
-        ClearGlobalFlags_020466f4(var5, 0x80);
-        data_ov004_02171034.unknown_10_[1] = 0;
-        void* var9 = FindStringInList_02072a68((struct StringList_02072a68_2*)var2, 0x5dc);
+    int recoveryResult = func_020ab7a8((void*)data_ov004_02171034.pSaveProgress_10_, isRunning);
+    if (recoveryResult == 5) {
+        ClearGlobalFlags_020466f4(globalFlags, 0x80);
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x194);
+        isRunning = 0;
+    } else if (recoveryResult == 1) {
+        ClearGlobalFlags_020466f4(globalFlags, 0x80);
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        void* accessErrorText = FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, 0x5dc);
 #if defined(jpn)
-        StartMessage_0204500c(var4, (const char*)var9, 0);
+        StartMessage_0204500c(messageWindow, (const char*)accessErrorText, 0);
 #else
-        StartMessage_0204500c(var4, (const char*)var9, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, (const char*)accessErrorText, 0, 0xe3);
 #endif
-        SetTitleIdleTimeoutEnabled_02012028(var3, 0);
-        var6 = 0;
-    } else if (var8 == 2) {
-        ClearGlobalFlags_020466f4(var5, 0x80);
-        data_ov004_02171034.unknown_10_[1] = 0;
-        void* var10 = FindStringInList_02072a68((struct StringList_02072a68_2*)var2, 0x5dd);
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
+        isRunning = 0;
+    } else if (recoveryResult == 2) {
+        ClearGlobalFlags_020466f4(globalFlags, 0x80);
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        void* accessErrorText = FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, 0x5dd);
 #if defined(jpn)
-        StartMessage_0204500c(var4, (const char*)var10, 0);
+        StartMessage_0204500c(messageWindow, (const char*)accessErrorText, 0);
 #else
-        StartMessage_0204500c(var4, (const char*)var10, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, (const char*)accessErrorText, 0, 0xe3);
 #endif
-        SetTitleIdleTimeoutEnabled_02012028(var3, 0);
-        var6 = 0;
-    } else if (var8 == 3) {
-        ClearGlobalFlags_020466f4(var5, 0x80);
-        data_ov004_02171034.unknown_10_[1] = 0;
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x195);
-        var6 = 0;
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
+        isRunning = 0;
+    } else if (recoveryResult == 3) {
+        ClearGlobalFlags_020466f4(globalFlags, 0x80);
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x195);
+        isRunning = 0;
     }
 
-    if (var6 == 0) {
-        *(unsigned char*)((char*)var7 + 0xc) |= 8;
+    if (isRunning == 0) {
+        *(unsigned char*)((char*)busyIndicator + 0xc) |= 8;
     }
     BackgroundLoader::RemoveLockGlobal();
-    return var6;
+    return isRunning;
 }

@@ -37,7 +37,7 @@ struct Struct_ov017_0219bd1c {
 };
 
 // USA: QueueZoneReload_ov017_0219bd1c
-extern "C" ARM void QueueZoneReload_ov017_0219bd1c(int isPrepended, unsigned char loadFlags, int isInsertedAfterHead, unsigned char isInnLevelApplied) {
+extern "C" ARM void QueueZoneReload_ov017_0219bd1c(int isPrepended, unsigned char loadFlags, int isInsertedAfterHead, unsigned char isQuestersRestLevelApplied) {
     GameState* gameState = GameState::GetInstance();
     void* gameResources = GetGameResources();
     char* taskPointersBase = (char*)gameResources + 0x3000;
@@ -49,7 +49,7 @@ extern "C" ARM void QueueZoneReload_ov017_0219bd1c(int isPrepended, unsigned cha
     if (zoneLoadTask->isQueued_2_) {
         RemoveFromQueue_02046a8c(queue, zoneLoadTask);
     }
-    func_ov017_0219bcac(isInnLevelApplied);
+    func_ov017_0219bcac(isQuestersRestLevelApplied);
     zoneEntry->isZoneChangeRequested_2_ = 0;
     zoneEntry->loadFlags_6e_ = loadFlags;
     ResetZoneLoadTask_ov017_0219e310((unsigned char*)zoneLoadTask, 0);

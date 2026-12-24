@@ -35,39 +35,39 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 struct Struct_0201099c_3;
 extern "C" void StartChurchMessage_ov003_02159250(Struct_ov003_021594c4_2*, void*);
 
-// USA: func_ov003_0215af9c
-extern "C" ARM void func_ov003_0215af9c(Struct_ov003_021594c4_2* arg0) {
-    GameResources* var0 = GetGameResources();
-    Struct_ov003_0215af9c* var1 = GetMessageWindow_020421a0();
-    unsigned char var2 = arg0->step_580_;
+// USA: UpdateChurchBlessing_ov003_0215af9c
+extern "C" ARM void UpdateChurchBlessing_ov003_0215af9c(Struct_ov003_021594c4_2* church) {
+    GameResources* gameResources = GetGameResources();
+    Struct_ov003_0215af9c* messageWindow = GetMessageWindow_020421a0();
+    unsigned char step = church->step_580_;
 
-    if (var2 == 0) {
-        if (!IsBrightnessTransitionActive(var0) &&
-            GetBrightness((GameResources*)var0, false) &&
-            GetBrightness((GameResources*)var0, true)) {
-            SetMainBrightness(var0, 0, 0xf);
+    if (step == 0) {
+        if (!IsBrightnessTransitionActive(gameResources) &&
+            GetBrightness((GameResources*)gameResources, false) &&
+            GetBrightness((GameResources*)gameResources, true)) {
+            SetMainBrightness(gameResources, 0, 0xf);
         }
-        arg0->step_580_++;
+        church->step_580_++;
     }
 
-    if (var2 == 1) {
-        if (arg0->isFontLoading_59d_ != 0) return;
-        if (IsBrightnessTransitionActive(var0)) return;
-        if (GetBrightness((GameResources*)var0, false)) return;
+    if (step == 1) {
+        if (church->isFontLoading_59d_ != 0) return;
+        if (IsBrightnessTransitionActive(gameResources)) return;
+        if (GetBrightness((GameResources*)gameResources, false)) return;
 
-        if (arg0->visitType_587_ == 1) {
-            GameState* var3 = GameState::GetInstance();
-            GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var3, GetOwnPartyLeaderObjectIndex_020100b0(var3));
-            ClearMessageParams_02046380(var1);
-            SetMessageString_02046574((Struct_02046574_2*)var1, 0, (char*)var4->baseStats_);
+        if (church->visitType_587_ == 1) {
+            GameState* gameState = GameState::GetInstance();
+            GameObject* leader = GetPartyMemberBaseByIndex_0200ff1c(gameState, GetOwnPartyLeaderObjectIndex_020100b0(gameState));
+            ClearMessageParams_02046380(messageWindow);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)leader->baseStats_);
         }
-        var1->isOpen_998_ = 1;
-        StartChurchMessage_ov003_02159250(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->stringList_64_))->GetString((short)(arg0->visitType_587_ + 0x438))));
-        arg0->step_580_++;
+        messageWindow->isOpen_998_ = 1;
+        StartChurchMessage_ov003_02159250(church, ((void*)((StringList*)((Struct_0201099c_3*)church->stringList_64_))->GetString((short)(church->visitType_587_ + 0x438))));
+        church->step_580_++;
     }
 
-    if (var2 == 2 && var1->isOpen_998_ == 0) {
-        arg0->state_588_ = 0xb;
-        arg0->step_580_ = 0;
+    if (step == 2 && messageWindow->isOpen_998_ == 0) {
+        church->state_588_ = 0xb;
+        church->step_580_ = 0;
     }
 }

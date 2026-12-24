@@ -4,7 +4,7 @@
 extern "C" int func_02088540(unsigned char* arg0);
 struct Struct_02088514;
 extern "C" int IsEnvenomated_02088514(struct Struct_02088514* stats);
-extern "C" void func_ov024_021fd088(void* arg0, float arg1, int arg2);
+extern "C" void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect);
 struct Struct_ov024_021fd1bc;
 extern "C" void func_ov024_021fe6b4(struct Struct_ov024_021fd1bc* arg0, int arg1);
 
@@ -28,5 +28,5 @@ extern "C" ARM void func_ov024_021fd358(struct Struct_ov024_021fd358_3* arg0) {
 	float var3 = var1 * ((float)var2 / 100.0f);
 	if (var3 > 100.0f) var3 = 100.0f;
 	func_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 1);
-	func_ov024_021fd088(arg0, var3, 2);
+	AppendStatusChanceEffect_ov024_021fd088(arg0, var3, 2);
 }

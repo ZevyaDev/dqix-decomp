@@ -13,48 +13,48 @@ extern "C" void __clear(void*, unsigned int);
 extern "C" int func_0207a6fc(void*, Struct_02079808*);
 #endif
 extern char gActionDataPath_020f0dcc[], gActionDataFileName_020f0de1[], gActionDamageDataFileName_020f0df2[];
-// USA: func_02079900
+// USA: LoadActionTables_02079900
 // JPN: func_0207a7c8
-extern "C" ARM void func_02079900(ActionTables_02108e10* arg0, SafeAllocator* arg1) {
+extern "C" ARM void LoadActionTables_02079900(ActionTables_02108e10* actionTables, SafeAllocator* allocator) {
     BackgroundLoader::AddLockGlobal();
-    GPCReadPair var0;
-    unsigned int var1 = 0;
-    unsigned char* var2 = g_fileScratchSpace;
-    int var3 = 0x30000;
-    InitGPCReadPair_02079a3c(&var0);
-    unsigned int var4;
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0.pGPCFile, &var0.machine, gActionDataPath_020f0dcc, var2, &var4, var3, false, 0)) {
-        var1 = var4;
-        unsigned int var5 = 0;
-        unsigned int var6 = var3 - var1;
-        unsigned char* var7 = var2 + var1;
+    GPCReadPair readPair;
+    unsigned int headerSize = 0;
+    unsigned char* scratchSpace = g_fileScratchSpace;
+    int scratchSize = 0x30000;
+    InitGPCReadPair_02079a3c(&readPair);
+    unsigned int decompressedLength;
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&readPair.pGPCFile, &readPair.machine, gActionDataPath_020f0dcc, scratchSpace, &decompressedLength, scratchSize, false, 0)) {
+        headerSize = decompressedLength;
+        unsigned int fileSize = 0;
+        unsigned int remainingSize = scratchSize - headerSize;
+        unsigned char* fileData = scratchSpace + headerSize;
 #if !defined(jpn)
-        GameState* var8 = GameState::GetInstance();
-        char var9[0x20];
-        __clear(var9, 0x20);
-        StringReplaceLanguageTag(gActionDataFileName_020f0de1, var9, func_0200fb08((Struct_02000c9c_8*)var8));
+        GameState* gameState = GameState::GetInstance();
+        char fileName[0x20];
+        __clear(fileName, 0x20);
+        StringReplaceLanguageTag(gActionDataFileName_020f0de1, fileName, func_0200fb08((Struct_02000c9c_8*)gameState));
 #else
-        const char* var9 = gActionDataFileName_020f0de1;
+        const char* fileName = gActionDataFileName_020f0de1;
 #endif
-        DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var5, var6, var9);
+        DecompressFileFromGPCByName(&readPair.pGPCFile, &readPair.machine, fileData, &fileSize, remainingSize, fileName);
 #if defined(jpn)
-        Type_02079900 var10 = &func_0207a6fc;
+        Type_02079900 entryCallback = &func_0207a6fc;
 #else
-        Type_02079900 var10 = &func_02079808;
+        Type_02079900 entryCallback = &func_02079808;
 #endif
-        func_02079a58(&arg0->unknown_0_, arg1, var7, var10, NULL
+        func_02079a58(&actionTables->actionTable_0_, allocator, fileData, entryCallback, NULL
 #if !defined(jpn)
                       , NULL
 #endif
         );
-        DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var5, var6, gActionDamageDataFileName_020f0df2);
-        func_02079bac(&arg0->unknown_18_, arg1, var7, NULL, NULL
+        DecompressFileFromGPCByName(&readPair.pGPCFile, &readPair.machine, fileData, &fileSize, remainingSize, gActionDamageDataFileName_020f0df2);
+        func_02079bac(&actionTables->damageTable_18_, allocator, fileData, NULL, NULL
 #if !defined(jpn)
                       , NULL
 #endif
         );
     }
     BackgroundLoader::RemoveLockGlobal();
-    var0.Reset();
-    ZeroDestroyGPCPointer(&var0.pGPCFile);
+    readPair.Reset();
+    ZeroDestroyGPCPointer(&readPair.pGPCFile);
 }

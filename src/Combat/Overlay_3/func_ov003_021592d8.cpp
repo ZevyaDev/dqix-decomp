@@ -17,28 +17,28 @@ enum { Enum_ov003_021592d8_2384 = 0x950 };
 
 struct Struct_ov003_021592d8 {
     char unknown_0_[0x138];
-    int unknown_138_[0xd];
-    unsigned short unknown_16c_[0xd];
+    int experience_138_[0xd];
+    unsigned short levels_16c_[0xd];
     char unknown_186_[Enum_ov003_021592d8_2384 - 0x186];
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov003_021592d8_2 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
 #if defined(jpn)
     char unknown_6_[0x134 - 6];
-    char* unknown_134_;
+    char* pBaseStats_134_;
 #endif
 };
 
 struct Struct_ov003_021592d8_3 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pTargetNoun_10_;
 };
 
 struct Struct_ov003_021592d8_4 {
-    int unknown_0_;
+    int requiredExperience_0_;
     char unknown_4_[0x54 - 4];
 };
 
@@ -52,7 +52,7 @@ struct MessageWindow_020465c0;
 
 struct Struct_ov003_021592d8_6 {
     char unknown_0_[0x64];
-    char unknown_64_[0x18];
+    char stringList_64_[0x18];
 };
 
 extern "C" struct Struct_ov003_021592d8_3* GetMessageWindow_020421a0();
@@ -68,57 +68,57 @@ extern "C" void func_02046608(void* arg0, int arg1, const char* arg2, char* arg3
 
 extern char data_ov003_0217fe18[];
 
-// USA: func_ov003_021592d8
-extern "C" ARM void func_ov003_021592d8(struct Struct_ov003_021592d8_6* arg0, struct Struct_ov003_021592d8_2* arg1,
-                                        char* arg2) {
-    if (arg2 == NULL || arg1 == NULL) {
+// USA: BuildChurchNextLevelText_ov003_021592d8
+extern "C" ARM void BuildChurchNextLevelText_ov003_021592d8(struct Struct_ov003_021592d8_6* church, struct Struct_ov003_021592d8_2* partyMember,
+                                        char* textBuffer) {
+    if (textBuffer == NULL || partyMember == NULL) {
         return;
     }
-    struct Struct_ov003_021592d8_3* var0 = GetMessageWindow_020421a0();
-    struct Struct_ov003_021592d8* var1 = func_02053c6c((unsigned char*)arg1);
-    int var2 = var1->unknown_950_;
-    ClearMessageParams_02046380(var0);
+    struct Struct_ov003_021592d8_3* messageWindow = GetMessageWindow_020421a0();
+    struct Struct_ov003_021592d8* memberData = func_02053c6c((unsigned char*)partyMember);
+    int vocation = memberData->vocation_950_;
+    ClearMessageParams_02046380(messageWindow);
 #if defined(jpn)
-    SetMessageString_02046574((struct Struct_02046574_2*)var0, 0, arg1->unknown_134_);
+    SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 0, partyMember->pBaseStats_134_);
 #else
-    struct Struct_ov003_021592d8_5 var3;
-    InitPartyMemberNoun_020e4bf4(&var3, arg1->unknown_4_);
-    var0->unknown_10_ = &var3;
+    struct Struct_ov003_021592d8_5 memberNoun;
+    InitPartyMemberNoun_020e4bf4(&memberNoun, partyMember->objectIndex_4_);
+    messageWindow->pTargetNoun_10_ = &memberNoun;
 #endif
-    int var4;
-    if (var1->unknown_16c_[var2] == 99) {
-        SetMessageString_02046574((struct Struct_02046574_2*)var0, 1,
-                               (char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString((short)(var1->unknown_950_ + 0x1e))));
-        var4 = 0x3fe;
+    int stringIndex;
+    if (memberData->levels_16c_[vocation] == 99) {
+        SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 1,
+                               (char*)((int)((StringList*)((struct Struct_0201099c_3*)church->stringList_64_))->GetString((short)(memberData->vocation_950_ + 0x1e))));
+        stringIndex = 0x3fe;
     } else {
-        char var5[0x28];
-        unsigned int var6;
-        sprintf(var5, data_ov003_0217fe18, var1->unknown_950_);
+        char path[0x28];
+        unsigned int scriptSize;
+        sprintf(path, data_ov003_0217fe18, memberData->vocation_950_);
         BackgroundLoader::AddLockGlobal();
-        void* var7 = LoadFileIntoMemory(var5, g_fileScratchSpace, &var6);
-        struct Struct_ov003_021592d8_4 var8;
-        ClearLevelEntries_0208247c(&var8);
-        if (var7 != NULL) {
-            ReadLevelEntries_02082490(&var8, var7, var6, var1->unknown_16c_[var2] + 1, 0);
+        void* scriptData = LoadFileIntoMemory(path, g_fileScratchSpace, &scriptSize);
+        struct Struct_ov003_021592d8_4 levelEntries;
+        ClearLevelEntries_0208247c(&levelEntries);
+        if (scriptData != NULL) {
+            ReadLevelEntries_02082490(&levelEntries, scriptData, scriptSize, memberData->levels_16c_[vocation] + 1, 0);
         }
-        struct Struct_ov003_021592d8_4* var9 = &var8;
-        int var10 = 0;
-        if (var9 != NULL) {
-            var10 = var9->unknown_0_ - var1->unknown_138_[var2];
+        struct Struct_ov003_021592d8_4* nextLevelEntry = &levelEntries;
+        int experienceNeeded = 0;
+        if (nextLevelEntry != NULL) {
+            experienceNeeded = nextLevelEntry->requiredExperience_0_ - memberData->experience_138_[vocation];
         }
-        if (var10 > 0) {
-            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, var10);
-            SetMessageNumberWidth_020465f0((unsigned char*)var0, 0, 0);
-            var4 = 0x3fd;
+        if (experienceNeeded > 0) {
+            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, experienceNeeded);
+            SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 0);
+            stringIndex = 0x3fd;
         } else {
-            var4 = 0x3ff;
+            stringIndex = 0x3ff;
         }
         BackgroundLoader::RemoveLockGlobal();
     }
 #if defined(jpn)
-    func_020474a8(var0, 0xc, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(var4)), arg2);
+    func_020474a8(messageWindow, 0xc, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)church->stringList_64_))->GetString(stringIndex)), textBuffer);
 #else
-    func_02046608(var0, 0xc, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(var4)), arg2,
+    func_02046608(messageWindow, 0xc, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)church->stringList_64_))->GetString(stringIndex)), textBuffer,
                   0xe3, 0, 1);
 #endif
 }

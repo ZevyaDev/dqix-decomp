@@ -32,7 +32,7 @@ struct GameObject_02032e58 {
     unsigned char isInBattle_c2_5_ : 1;
     unsigned char hasNodeIndex_c2_6_ : 1;
     unsigned char unknown_c2_7_ : 1;
-    unsigned char unknown_c3_;
+    unsigned char battleCooldown_c3_;
     unsigned short unknown_c4_0_ : 15;
     unsigned short isTurnAnimated_c5_7_ : 1;
     unsigned short targetMoveStep_c6_;
@@ -42,7 +42,7 @@ struct GameObject_02032e58 {
     unsigned char isMovementPaused_e0_2_ : 1;
     unsigned char isFadeOutPending_e0_3_ : 1;
     unsigned char hasMoveTarget_e0_4_ : 1;
-    unsigned char unknown_e0_5_ : 1;
+    unsigned char isSnappingToMoveTarget_e0_5_ : 1;
     unsigned char unknown_e0_6_ : 1;
     unsigned char unknown_e0_7_ : 1;
     unsigned char unknown_e1_[0x33];

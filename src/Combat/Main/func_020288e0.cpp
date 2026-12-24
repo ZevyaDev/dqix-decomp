@@ -9,7 +9,7 @@ struct ActiveZone_020288e0 {
     unsigned short unknown_2_3_ : 13;
     char unknown_4_[0xc];
     SafeAllocator* pMonsterAllocator_10_;
-    SafeAllocator* unknown_14_;
+    SafeAllocator* pStringAllocator_14_;
 #if defined(jpn)
     char unknown_18_[0x2fc];
 #else

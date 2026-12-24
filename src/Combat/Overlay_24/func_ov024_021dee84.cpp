@@ -11,7 +11,7 @@ struct Struct_ov024_021dee84_4;
 extern "C" unsigned short func_ov024_021e9990(Struct_ov024_021dee84_4* arg0, int arg1, int arg2, unsigned char arg3, signed char arg4);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
@@ -52,7 +52,7 @@ extern "C" ARM void* ApplyMagicalMendingBuffEffect_ov024_021dee84(struct Struct_
 	}
 	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var6) return 0;
-	func_ov024_021e8bf0(arg0, arg0->unknown_c_, &var5);
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->unknown_c_, &var5);
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var5);
 	struct Struct_ov024_021dee84* var7 = (struct Struct_ov024_021dee84*)((char*)arg0->unknown_c_ + 0x1c);
 	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, 0, 0, var7->unknown_0_7_ != 0);

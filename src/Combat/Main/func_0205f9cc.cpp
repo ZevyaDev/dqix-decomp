@@ -24,7 +24,7 @@ struct Struct_0205ec40 {
 };
 
 extern "C" void func_0205ec40(struct Struct_0205ec40* arg0);
-extern "C" void func_0205ec70(SafeAllocator* arg0, int arg1, struct Struct_0201c1c8* arg2, void* arg3, void* arg4);
+extern "C" void ParseConditionsAndActions_0205ec70(SafeAllocator* allocator, int parameterCount, struct Struct_0201c1c8* parameters, void* outConditions, void* outActions);
 struct Struct_0205f9cc;
 extern "C" void func_020643fc(void* arg0, struct Struct_0205f9cc* arg1);
 
@@ -64,7 +64,7 @@ extern "C" ARM int func_0205f9cc(struct Struct_0201c1c8* arg0, int arg1) {
     var9->unknown_5_ = var4;
     var9->triggerType_6_ = ((Script::Parameter*)&arg0[5])->ToInt();
 
-    func_0205ec70(var8, arg1 - 6, &arg0[6], &var9->unknown_8_, &var9->unknown_c_);
+    ParseConditionsAndActions_0205ec70(var8, arg1 - 6, &arg0[6], &var9->unknown_8_, &var9->unknown_c_);
 
     func_020643fc(&data_02108844, (struct Struct_0205f9cc*)var9);
     return 1;

@@ -5,7 +5,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" void* func_0206a3c0(void* arg0, int arg1);
+extern "C" void* ApplyMessageStartTags_0206a3c0(void* window, int text);
 extern "C" int ParseDecimal_02005a94(char* string);
 
 extern "C" char* func_020424ac(char* arg0);
@@ -51,7 +51,7 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
     char* var1;
     if (arg1 == 0 || arg2 == 0) return;
     char* var2 = arg2;
-    var1 = (char*)func_0206a3c0(arg0, arg1);
+    var1 = (char*)ApplyMessageStartTags_0206a3c0(arg0, arg1);
     arg0->unknown_1000_.unknown_9d4_ = 1;
     unsigned short var3 = 0;
 

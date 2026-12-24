@@ -18,7 +18,7 @@ struct Struct_ov003_02154720_2 {
  char spriteSet_2c_[0x54];char keyRepeat_80_[0xc];char repeatedKey_8c_[4];char levelEntries_90_[0x54];char messages_e4_[0x18];char vocationTexts_fc_[0x18];char layout_114_[Enum_ov003_02154720_76];
  char bgControlSave_160_[0x10];unsigned char isMainSaved_170_,isSubSaved_171_;char unknown_172_[2];unsigned int savedMainScreenLayers_174_;
  char itemTable_178_[0x18];Struct_02000c9c_81 lastMemberStats_190_[4];int taskID_1d0_,elapsedTicks_1d4_,cursorMoveFlags_1d8_;unsigned int numTicks_1dc_;
- short menuCursorTextId_1e0_,memberCursorTextId_1e2_,vocationCursorTextId_1e4_,windowId_1e6_,currentTextId_1e8_,yesNoCursorTextId_1ea_,messageIds_1ec_,messageIds_1ee_,itemId_1f0_;
+ short menuCursorTextId_1e0_,memberCursorTextId_1e2_,vocationCursorTextId_1e4_,windowId_1e6_,currentTextId_1e8_,yesNoCursorTextId_1ea_,messageId_1ec_,nextMessageId_1ee_,itemId_1f0_;
  unsigned char partyOrder_1f2_[4],memberCount_1f6_,memberIndex_1f7_,state_1f8_,step_1f9_,messageStep_1fa_,hasCompanions_1fb_;unsigned int menuFlags_1fc_;int pAccoladeEntries_200_,pAccoladeDisplay_204_;
  char unknown_208_[0x330-0x208];int hpRatio_330_,mpRatio_334_;unsigned char isChangeInProgress_338_,isDisconnectPending_339_,isHostDisconnected_33a_;
 };
@@ -57,7 +57,7 @@ extern "C" ARM void InitAbbeyMenu_ov003_02154720(void* abbeyAddress,unsigned cha
  ResetLayout_ov023_021e20c0(abbey->layout_114_);
  func_020de848(abbey->itemTable_178_);
  abbey->taskID_1d0_=-1;abbey->elapsedTicks_1d4_=0;abbey->cursorMoveFlags_1d8_=0;abbey->numTicks_1dc_=0;
- abbey->menuCursorTextId_1e0_=-1;abbey->memberCursorTextId_1e2_=-1;abbey->vocationCursorTextId_1e4_=-1;abbey->windowId_1e6_=-1;abbey->currentTextId_1e8_=-1;abbey->yesNoCursorTextId_1ea_=-1;abbey->messageIds_1ee_=-1;abbey->messageIds_1ec_=abbey->messageIds_1ee_;abbey->itemId_1f0_=-1;
+ abbey->menuCursorTextId_1e0_=-1;abbey->memberCursorTextId_1e2_=-1;abbey->vocationCursorTextId_1e4_=-1;abbey->windowId_1e6_=-1;abbey->currentTextId_1e8_=-1;abbey->yesNoCursorTextId_1ea_=-1;abbey->nextMessageId_1ee_=-1;abbey->messageId_1ec_=abbey->nextMessageId_1ee_;abbey->itemId_1f0_=-1;
  abbey->memberIndex_1f7_=GetProtagonistObjectIndex_020100a8(gameState);
  abbey->state_1f8_=0;abbey->step_1f9_=0;abbey->messageStep_1fa_=0;abbey->hasCompanions_1fb_=0;abbey->menuFlags_1fc_=0;abbey->pAccoladeEntries_200_=0;abbey->pAccoladeDisplay_204_=0;
  abbey->hpRatio_330_=0;abbey->mpRatio_334_=0;abbey->isChangeInProgress_338_=0;abbey->isDisconnectPending_339_=0;abbey->isHostDisconnected_33a_=0;

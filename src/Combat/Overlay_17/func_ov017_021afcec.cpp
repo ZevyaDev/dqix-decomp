@@ -10,7 +10,7 @@
 struct GameResources;
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void* func_020d6c00(void);
-extern "C" void func_ov017_021b6c78(void);
+extern "C" void MoveOwnMembersToPattyList_ov017_021b6c78(void);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 extern "C" void OpenPlayerConnectingWindow_ov017_021afb8c(char* joinTask, char* joiningPlayerName);
@@ -37,7 +37,7 @@ extern "C" ARM int StartPlayerJoin_ov017_021afcec(unsigned char* joinTask) {
     unsigned int* globalFlags = (unsigned int*)func_020d6c00();
 
     if (joinTask[9] == 2) {
-        func_ov017_021b6c78();
+        MoveOwnMembersToPattyList_ov017_021b6c78();
     }
     if (joinTask[Enum_ov017_021afcec_644] != 0) {
         GameObject* currentLeader = gameState->GetUnknownGameObject();

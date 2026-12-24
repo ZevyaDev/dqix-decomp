@@ -80,21 +80,21 @@ struct BattleScene_ov000_02160da0 {
     char unknown_3818_[0xc4];
     int selectedMemberIndex_38dc_;
     char unknown_38e0_[0x7d0];
-    int unknown_40b0_;
+    int turnCount_40b0_;
     unsigned char surpriseSide_40b4_;
     char unknown_40b5_[REGION_LAYOUT(0x124f, 0x11b7)];
     char unknown_526c_[REGION_LAYOUT(0x1f0, 0x150)];
     char unknown_53bc_[REGION_LAYOUT(0x1c0, 0xc0)];
     int enemyGroupIndices_547c_[8];
     int enemyCombatantIndices_549c_[8];
-    unsigned char unknown_54bc_;
+    unsigned char aliveEnemyCount_54bc_;
     char unknown_54bd_[0x3];
     signed char unknown_54c0_[8];
     signed char unknown_54c8_;
     char unknown_54c9_[0x9];
     unsigned short unknown_54d2_;
     char unknown_54d4_[0x4];
-    unsigned char unknown_54d8_;
+    unsigned char isBattleUnwinnable_54d8_;
     char unknown_54d9_[0x7];
     unsigned char isCommandInputDone_54e0_;
     unsigned char unknown_54e1_;
@@ -183,7 +183,7 @@ extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" void LoadStringList_020728ac(void* stringList, void* allocator, void* scriptData, int scriptSize, int idFilter, int idFilterCount,
                               int skippedStringCount);
 extern "C" void func_ov023_021f50fc();
-extern "C" int func_ov000_02163c80(void* arg0, int arg1);
+extern "C" int IsMapBossKeptAfterDefeat_ov000_02163c80(void* battleScene, int isBattleMembersOnly);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void func_ov017_021c9b20(int arg0, int arg1);
 extern "C" int SetFieldMonsterState_02076ccc(void* monster, int state);
@@ -259,7 +259,7 @@ extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0
 #endif
         func_ov023_021f50fc();
         int fieldMonsterId = battleScene->unknown_2a0_->fieldMonsterId_8_;
-        if (func_ov000_02163c80(battleScene, 1)) {
+        if (IsMapBossKeptAfterDefeat_ov000_02163c80(battleScene, 1)) {
             GameObject* fieldMonster = FindFieldMonsterById_ov017_021a278c((void*)gameResources, fieldMonsterId);
             if (fieldMonster != NULL) {
                 func_ov017_021c9b20((unsigned short)fieldMonsterId, 1);

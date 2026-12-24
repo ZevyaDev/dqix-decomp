@@ -42,73 +42,73 @@ extern "C" void CloseMessageWindow_02043124(char* window);
 
 struct Struct_ov003_0215fb94 {
     unsigned char unknown_0_[Enum_ov003_0215fb94_552];
-    SafeAllocator unknown_228_;
-    SafeAllocator unknown_23c_;
+    SafeAllocator objectAllocator_228_;
+    SafeAllocator memberInfoPanelAllocator_23c_;
     unsigned char unknown_250_[0x14];
-    SafeAllocator unknown_264_;
-    SafeAllocator unknown_278_;
-    SafeAllocator unknown_28c_;
-    SafeAllocator unknown_2a0_;
-    SafeAllocator unknown_2b4_;
-    SafeAllocator unknown_2c8_;
+    SafeAllocator bgAllocator_264_;
+    SafeAllocator textWindowAllocator_278_;
+    SafeAllocator menuLayoutAllocator_28c_;
+    SafeAllocator spriteAllocator_2a0_;
+    SafeAllocator stringAllocator_2b4_;
+    SafeAllocator yesNoWindowAllocator_2c8_;
     unsigned char unknown_2dc_[0x18];
-    unsigned char unknown_2f4_[0x30];
-    MenuLayout_0207f7f0* unknown_324_;
+    unsigned char bgControlSave_2f4_[0x30];
+    MenuLayout_0207f7f0* pMenuLayout_324_;
     unsigned char unknown_328_[0x8];
     int savedMainScreenLayers_330_;
     unsigned char unknown_334_[0x64];
-    void* unknown_398_;
+    void* pCharacterData_398_;
     unsigned char unknown_39c_[Enum_ov003_0215fb94_208];
-    int unknown_46c_;
+    int loadTaskId_46c_;
 };
 
-// USA: func_ov003_0215fb94
-extern "C" ARM void func_ov003_0215fb94(Struct_ov003_0215fb94* arg0) {
+// USA: ClosePattyPavoMenu_ov003_0215fb94
+extern "C" ARM void ClosePattyPavoMenu_ov003_0215fb94(Struct_ov003_0215fb94* pattyMenu) {
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80000);
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_46c_ >= 0) {
-        var0->RemoveTask(arg0->unknown_46c_);
-        arg0->unknown_46c_ = -1;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (pattyMenu->loadTaskId_46c_ >= 0) {
+        backgroundLoader->RemoveTask(pattyMenu->loadTaskId_46c_);
+        pattyMenu->loadTaskId_46c_ = -1;
     }
 
-    GameResources* var1 = GetGameResources();
-    volatile unsigned int* var2 = (volatile unsigned int*)0x4000000;
-    *var2 = (*var2 & ~0x1f00) | (arg0->savedMainScreenLayers_330_ << 8);
-    ClearFlags04(var1, 0xc0);
-    *var2 = (*var2 & ~0x1f00) | 0x100;
+    GameResources* gameResources = GetGameResources();
+    volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;
+    *displayControl = (*displayControl & ~0x1f00) | (pattyMenu->savedMainScreenLayers_330_ << 8);
+    ClearFlags04(gameResources, 0xc0);
+    *displayControl = (*displayControl & ~0x1f00) | 0x100;
     *(volatile unsigned short*)0x4000050 = 0;
 
-    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)arg0->unknown_2f4_);
+    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)pattyMenu->bgControlSave_2f4_);
 
-    MenuLayout_0207f7f0* var3 = arg0->unknown_324_;
-    if (var3 != NULL) {
-        ClearMenuLayoutBGScreenData_0207fcb8((struct MenuLayout_0207fcb8*)var3);
-        FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)var3);
-        CopyMenuLayoutBGScreenDataToVRAM_0207fd88((struct MenuLayout_0207fd88*)var3);
-        CancelMenuLayout_0207f8bc(var3);
+    MenuLayout_0207f7f0* menuLayout = pattyMenu->pMenuLayout_324_;
+    if (menuLayout != NULL) {
+        ClearMenuLayoutBGScreenData_0207fcb8((struct MenuLayout_0207fcb8*)menuLayout);
+        FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)menuLayout);
+        CopyMenuLayoutBGScreenDataToVRAM_0207fd88((struct MenuLayout_0207fd88*)menuLayout);
+        CancelMenuLayout_0207f8bc(menuLayout);
     }
 
-    if (arg0->unknown_398_ != NULL) {
-        memset(arg0->unknown_398_, 0, 0x20);
-        CleanInvalidateCacheRange((const void*)(arg0->unknown_398_), 0x20);
-        LoadToMainBG1CharacterData((int)arg0->unknown_398_, 0, 0x20);
+    if (pattyMenu->pCharacterData_398_ != NULL) {
+        memset(pattyMenu->pCharacterData_398_, 0, 0x20);
+        CleanInvalidateCacheRange((const void*)(pattyMenu->pCharacterData_398_), 0x20);
+        LoadToMainBG1CharacterData((int)pattyMenu->pCharacterData_398_, 0, 0x20);
     }
-    arg0->unknown_398_ = NULL;
+    pattyMenu->pCharacterData_398_ = NULL;
 
-    char* var4 = (char*)GetMessageWindow_020421a0();
-    if (*(int*)(var4 + Enum_ov003_0215fb94_2456) != 0) {
-        ResetMessageWindow_02043204(var4);
-        CloseMessageWindow_02043124(var4);
+    char* messageWindow = (char*)GetMessageWindow_020421a0();
+    if (*(int*)(messageWindow + Enum_ov003_0215fb94_2456) != 0) {
+        ResetMessageWindow_02043204(messageWindow);
+        CloseMessageWindow_02043124(messageWindow);
     }
-    *(int*)(var4 + Enum_ov003_0215fb94_728) = 0;
-    var4[Enum_ov003_0215fb94_742] = 1;
+    *(int*)(messageWindow + Enum_ov003_0215fb94_728) = 0;
+    messageWindow[Enum_ov003_0215fb94_742] = 1;
 
-    arg0->unknown_2c8_.Destroy();
-    arg0->unknown_2b4_.Destroy();
-    arg0->unknown_2a0_.Destroy();
-    arg0->unknown_28c_.Destroy();
-    arg0->unknown_278_.Destroy();
-    arg0->unknown_264_.Destroy();
-    arg0->unknown_23c_.Destroy();
-    arg0->unknown_228_.Destroy();
+    pattyMenu->yesNoWindowAllocator_2c8_.Destroy();
+    pattyMenu->stringAllocator_2b4_.Destroy();
+    pattyMenu->spriteAllocator_2a0_.Destroy();
+    pattyMenu->menuLayoutAllocator_28c_.Destroy();
+    pattyMenu->textWindowAllocator_278_.Destroy();
+    pattyMenu->bgAllocator_264_.Destroy();
+    pattyMenu->memberInfoPanelAllocator_23c_.Destroy();
+    pattyMenu->objectAllocator_228_.Destroy();
 }

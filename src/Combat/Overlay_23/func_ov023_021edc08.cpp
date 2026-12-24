@@ -56,7 +56,7 @@ struct Struct_02081870 {
 #if defined(jpn)
     char unknown_0_[0x10]; void* pTargetNoun_10_; char unknown_14_[0x868 - 0x14]; int isOpen_998_;
 #else
-    char unknown1_0_[0x10]; void* pNoun_10_; char unknown1_14_[0x998 - 0x14]; int isOpen_998_;
+    char unknown1_0_[0x10]; void* pTargetNoun_10_; char unknown1_14_[0x998 - 0x14]; int isOpen_998_;
 #endif
 
 };
@@ -187,7 +187,7 @@ extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6
             if (monsterData) {
                 const Struct_ov023_021edc08_5& monsterNoun = func_ov023_021ed804(noun, monsterData);
                 func_ov023_021edf38(&noun, const_cast<Struct_ov023_021edc08_5*>(&monsterNoun));
-                messageWindow->pNoun_10_ = &noun;
+                messageWindow->pTargetNoun_10_ = &noun;
                 break;
             }
         }

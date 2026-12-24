@@ -689,8 +689,8 @@ extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" void func_020de848(void* arg0);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
-extern "C" void InitCharacterModel_ov023_021e4e8c(void* model);
-extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* model, SafeAllocator* allocator);
+extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
+extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
 extern "C" void func_ov023_021e4fd8(void* arg0);
 extern "C" void func_ov023_021e6198(void* arg0, int arg1);
 extern "C" void InitFollowCamera_020a2010(void* storage);
@@ -713,7 +713,7 @@ struct SpriteAnimationList_02043368;
 extern "C" void func_ov003_0215e6f8(void* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
 extern "C" void func_ov003_0215f41c(Struct_ov009_02185634_2* arg0, const char* arg1);
 extern "C" unsigned char* func_ov003_0215f4fc(Struct_ov009_02185634_2* arg0, const char* arg1);
-extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* model, unsigned int angle);
+extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void StartCharacterModelLoad_ov023_021e5974(void* characterModel, Struct_ov008_02187f6c_3* memberData, short memberIndex, int arg3, int isReloadForced);
 extern "C" void func_ov023_021d99a4(void* arg0);
 extern "C" void func_ov023_021d9c7c(void* arg0);
@@ -1253,7 +1253,7 @@ extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
 extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
-extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(Struct_ov009_021863d0* model, int part);
+extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(Struct_ov009_021863d0* characterModel, int part);
 #if defined(jpn)
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else

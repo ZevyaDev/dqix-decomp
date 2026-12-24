@@ -16,15 +16,15 @@ struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
-extern void* gBattleRecordsMenu_ov004_02171030;
+extern void* gPalsMenu_ov004_02171030;
 
 // USA: func_ov004_02169a28
 // KEEP-NAME
 extern "C" ARM int func_ov004_02169a28(void* arg0) {
 #if defined(jpn)
-    char* var0 = *(char**)((char*)gBattleRecordsMenu_ov004_02171030 + 0x10);
+    char* var0 = *(char**)((char*)gPalsMenu_ov004_02171030 + 0x10);
 #else
-    char* var0 = *(char**)((char*)gBattleRecordsMenu_ov004_02171030 + 0x190);
+    char* var0 = *(char**)((char*)gPalsMenu_ov004_02171030 + 0x190);
 #endif
     if (!var0) return 0;
 

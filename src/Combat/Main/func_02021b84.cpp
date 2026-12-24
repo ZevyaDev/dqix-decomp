@@ -95,7 +95,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
     bgVRAMManager = (char*)GetBGVRAMManager_0203b628();
     allocator = inline_02021b84(gameResources, 12);
     grotto = gameState->GetGrottoStruct();
-    step = subScreenDisplay->unknown_9c2_;
+    step = subScreenDisplay->step_9c2_;
 
     if (step == 0) {
         func_02021428(subScreenDisplay, 0x19);
@@ -123,7 +123,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
 #endif
             imageInnerFile, (SafeAllocator*)0);
         strcpy((char*)subScreenDisplay->treasureMapImageName_a45_, grotto->activeMapImageName);
-        subScreenDisplay->unknown_9d0_ = QueueMinimapScript_02020b98(subScreenDisplay);
+        subScreenDisplay->minimapScriptLoadTaskId_9d0_ = QueueMinimapScript_02020b98(subScreenDisplay);
         subScreenDisplay->treasureMapMinimapSpriteLoadTaskId_a04_ = loader->QueueLoadFile(
 #if defined(jpn)
             data_020ef4d0,
@@ -131,7 +131,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
             data_020ef5df,
 #endif
             (SafeAllocator*)0);
-        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+        subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     } else if (step == 1) {
         func_02021428(subScreenDisplay, 0x19);
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
@@ -157,24 +157,24 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
 #else
         UploadTreasureMapImage_02020e58(subScreenDisplay, &subScreenDisplay->treasureMapImageLoadTaskId_a00_);
 #endif
-        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+        subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     } else if (step == 2) {
-        int taskStatus = loader->GetTaskStatus(subScreenDisplay->unknown_9d0_);
+        int taskStatus = loader->GetTaskStatus(subScreenDisplay->minimapScriptLoadTaskId_9d0_);
         if (taskStatus == 0) return;
         if (taskStatus > 0) {
             RunMinimapScript_02020c18(subScreenDisplay,
 #if defined(jpn)
-                subScreenDisplay->unknown_9d0_,
+                subScreenDisplay->minimapScriptLoadTaskId_9d0_,
 #else
-                &subScreenDisplay->unknown_9d0_,
+                &subScreenDisplay->minimapScriptLoadTaskId_9d0_,
 #endif
                 allocator);
         } else {
-            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_9d0_);
-            subScreenDisplay->unknown_9d0_ = -1;
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->minimapScriptLoadTaskId_9d0_);
+            subScreenDisplay->minimapScriptLoadTaskId_9d0_ = -1;
         }
-        subScreenDisplay->unknown_14_ = 1;
-        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+        subScreenDisplay->scrollMode_14_ = 1;
+        subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     } else if (step == 3) {
         if (loader->GetTaskStatus(subScreenDisplay->treasureMapMinimapSpriteLoadTaskId_a04_) == 0) return;
  #if !defined(jpn)
@@ -191,15 +191,15 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         length = 0;
         loader->GetLoadedFileByID(subScreenDisplay->treasureMapMinimapSpriteLoadTaskId_a04_, &fileData, &length);
         for (int i = 0; i < 0x1c; i++) {
-            ((OBJSpriteSet::Metatile*)(&subScreenDisplay->unknown_e8_[i]))->Reset();
+            ((OBJSpriteSet::Metatile*)(&subScreenDisplay->metatiles_e8_[i]))->Reset();
         }
-        ((OBJSpriteSet*)((char*)&subScreenDisplay->unknown_94_))->Reset();
-        subScreenDisplay->unknown_94_.isSubScreen_50_ = 1;
-        subScreenDisplay->unknown_94_.pMetatiles_40_ = subScreenDisplay->unknown_e8_;
-        subScreenDisplay->unknown_94_.metatileCount_4c_ = 0x18;
-        ((OBJSpriteSet*)((char*)&subScreenDisplay->unknown_94_))->LoadFromPAC((void*)((struct PacEntry_02020aec*)fileData), length, (SafeAllocator*)(allocator));
-        ((OBJSpriteSet*)((int)((char*)&subScreenDisplay->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[9]), 1, 1);
-        ((OBJSpriteSet*)((int)((char*)&subScreenDisplay->unknown_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[11]), 1, 1);
+        ((OBJSpriteSet*)((char*)&subScreenDisplay->spriteSet_94_))->Reset();
+        subScreenDisplay->spriteSet_94_.isSubScreen_50_ = 1;
+        subScreenDisplay->spriteSet_94_.pMetatiles_40_ = subScreenDisplay->metatiles_e8_;
+        subScreenDisplay->spriteSet_94_.metatileCount_4c_ = 0x18;
+        ((OBJSpriteSet*)((char*)&subScreenDisplay->spriteSet_94_))->LoadFromPAC((void*)((struct PacEntry_02020aec*)fileData), length, (SafeAllocator*)(allocator));
+        ((OBJSpriteSet*)((int)((char*)&subScreenDisplay->spriteSet_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->metatiles_e8_[9]), 1, 1);
+        ((OBJSpriteSet*)((int)((char*)&subScreenDisplay->spriteSet_94_)))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->metatiles_e8_[11]), 1, 1);
         *(int*)((char*)GetSpriteTextManager_0203bd14() +
 #if defined(jpn)
                 0x608
@@ -233,10 +233,10 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         func_02026f34(subScreenDisplay);
 #endif
         RebuildPartyOrders_ov017_02191234(gameResources);
-        subScreenDisplay->unknown_9c4_ = 1;
-        subScreenDisplay->unknown_9c8_ = 0;
-        subScreenDisplay->unknown_9c3_ = 0;
-        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+        subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;
+        subScreenDisplay->subScreenFadeInDelay_9c8_ = 0;
+        subScreenDisplay->isLoading_9c3_ = 0;
+        subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
         WaitForVBlank_020c9820();
         DrawSubScreenDisplay_0202343c(subScreenDisplay);
         InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);

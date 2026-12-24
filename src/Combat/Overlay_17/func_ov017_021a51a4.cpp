@@ -46,7 +46,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int IsControllable_02039820(void* object);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
-extern "C" int func_0203402c(Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 extern "C" int ReadBrightnessRegister_020c39c8(volatile unsigned short* reg);
 extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202b2f0* wireless);
@@ -92,7 +92,7 @@ struct Struct_ov017_021a51a4_2 {
 
 struct Struct_ov017_021a51a4_3 {
     char unknown_0_[0xc];
-    unsigned char mapType_c_0_ : 4;
+    unsigned char zoneType_c_0_ : 4;
 };
 
 struct Struct_ov017_021a51a4_4 {
@@ -154,7 +154,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     isFieldMenuRequested = 0;
     if (!func_02046708(globalFlags, 0x800)) {
         if ((g_keyManager.TestKeysPressed(0x400) || gameResources->isFieldMenuRequested_42e4_ == 1) && currentLeader->fallSpeed_ac_ == 0) {
-            if (!func_0203402c((Struct_0203402c*)currentLeader)) {
+            if (!IsInPitfall_0203402c((Struct_0203402c*)currentLeader)) {
                 isFieldMenuRequested = 1;
             }
         }
@@ -183,7 +183,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     } else {
         isPutMapAwayTouched = 0;
     }
-    if (IsNotLocalWirelessGuest_0202c508(wireless) && grotto[0] != 0 && currentMap->mapType_c_0_ == 0
+    if (IsNotLocalWirelessGuest_0202c508(wireless) && grotto[0] != 0 && currentMap->zoneType_c_0_ == 0
         && (g_keyManager.TestKeysPressed(0x800) || isPutMapAwayTouched)) {
         func_ov017_021befe4(gameResources->pStopFollowingTreasureMapTask_3b70_);
         AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pStopFollowingTreasureMapTask_3b70_);
@@ -202,7 +202,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
         AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pFieldMenuTask_371c_);
         return;
     }
-    if (grotto[0] != 0 && IsLocalWirelessGuest_0202c540(wireless) == 0 && currentMap->mapType_c_0_ == 0) {
+    if (grotto[0] != 0 && IsLocalWirelessGuest_0202c540(wireless) == 0 && currentMap->zoneType_c_0_ == 0) {
         return;
     }
     if (gameResources->isPutMapAwayButtonActive_41c0_ != 0) {
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     if (gameResources->isFieldMenuRequested_42e4_ != 0 || currentLeader->fallSpeed_ac_ != 0) {
         return;
     }
-    if (func_0203402c((Struct_0203402c*)currentLeader)) {
+    if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader)) {
         return;
     }
     if (IsOnLadder_02039d7c((char*)currentLeader)) {

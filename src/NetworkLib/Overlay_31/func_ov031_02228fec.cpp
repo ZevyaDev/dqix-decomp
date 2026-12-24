@@ -5,7 +5,7 @@ extern "C" ARM int func_ov031_02222e54(void);
 extern "C" ARM void* CloseScreenTextLayer_ov031_0223c7c4(int isSubScreen);
 extern "C" ARM int CloseSubScreenMessage_ov031_02223440(void);
 extern "C" int HideScreenLayers_ov031_0223cbbc(int, int);
-extern "C" ARM void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int buttonBarMode);
+extern "C" ARM void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int hasButtonBar);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void func_ov031_0222905c(void);
 

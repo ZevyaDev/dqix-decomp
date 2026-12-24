@@ -24,7 +24,7 @@ struct Struct_02072e34 {
 extern "C" void func_02072e34(int arg0, struct Struct_02072e34* arg1);
 
 struct TextureVRAMArea_0203d028;
-extern "C" void func_020730e0(int arg0, int arg1);
+extern "C" void ApplyPartyMemberPartColors_020730e0(int memberIndex, int partIndex);
 extern "C" int GetBattle_ov017_021b8470(void* battleManager);
 extern "C" unsigned char* func_ov017_021b8478(void* arg0);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
@@ -190,7 +190,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
             part->obj3D_.position_.z = 0;
         }
         if (i == 0 || i == 1 || i == 5 || i == 4 || i == 2 || i == 6 || i == 7) {
-            func_020730e0(task->memberIndex_8_, i);
+            ApplyPartyMemberPartColors_020730e0(task->memberIndex_8_, i);
         }
         loader->RemoveTask(task->loadTaskIds_10_[i]);
         task->loadTaskIds_10_[i] = -1;

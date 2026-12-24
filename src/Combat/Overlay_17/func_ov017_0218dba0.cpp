@@ -13,7 +13,7 @@ enum { Enum_ov017_0218dba0_14076 = 0x36fc, Enum_ov017_0218dba0_56 = 0x38, Enum_o
 extern "C" void* GetZone3D_02012fe4(void);
 
 struct Struct_0203402c;
-extern "C" int func_0203402c(struct Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_0218dba0(int arg0) {
     if (var1 == 0) {
         return;
     }
-    if (func_0203402c((struct Struct_0203402c*)var1) != 0) {
+    if (IsInPitfall_0203402c((struct Struct_0203402c*)var1) != 0) {
         return;
     }
 

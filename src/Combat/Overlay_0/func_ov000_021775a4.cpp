@@ -8,7 +8,7 @@
 
 struct Struct_0201099c_3;
 
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" void* func_0202ae18(void);
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov000_021775a4(void* arg0, char* arg1) {
 #endif
     int var1 = 0;
 
-    if (func_ov000_0217542c(arg0)) {
+    if (HasCursorFrame_ov000_0217542c(arg0)) {
         AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(arg1, var0);

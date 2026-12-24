@@ -32,103 +32,103 @@ extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char
 extern int data_020fdc4c;
 
 struct Struct_02025f28 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned short zoneNumber_0_;
+    unsigned char locationType_2_;
     char unknown_3_;
-    int unknown_4_;
-    int unknown_8_;
+    int mapX_4_;
+    int mapZ_8_;
 };
 
 struct Struct_ov026_021de6dc { int unknown_0_, unknown_4_, unknown_8_; };
 
 struct Struct_02025f28_2 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_0_ : 4;
+    unsigned char zoneType_c_0_ : 4;
     unsigned char unknown_c_4_ : 4;
 };
 
-// USA: func_02025f28
-extern "C" ARM void func_02025f28(unsigned char* arg0) {
+// USA: DrawWorldMap_02025f28
+extern "C" ARM void DrawWorldMap_02025f28(unsigned char* subScreenDisplay) {
 #if defined(jpn)
     enum { Enum_02025f28_2713 = 0x9cd, Enum_02025f28_2716 = 0x9d0, Enum_02025f28_68 = 0x64, Enum_02025f28_72 = 0x68, Enum_02025f28_10100 = 0x27b4, Enum_02025f28_12 = 0x8 };
 #else
     enum { Enum_02025f28_2713 = 0xa99, Enum_02025f28_2716 = 0xa9c, Enum_02025f28_68 = 0x44, Enum_02025f28_72 = 0x48, Enum_02025f28_10100 = 0x2774, Enum_02025f28_12 = 0xc };
 #endif
-    GameState* var0 = GameState::GetInstance();
-    unsigned char* var1 = (unsigned char*)func_0205ec34();
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* flagManager = (unsigned char*)func_0205ec34();
     GetBGVRAMManager_0203b628();
-    void* var2 = GetZone3D_02012fe4();
-    unsigned short var3 = *(unsigned short*)var2;
-    GameObject* var4;
-    int var5;
-    int var6;
-    void* var7 = *(void**)((char*)var2 + 8);
-    var4 = var0->GetUnknownGameObject();
-    var0->GetProtagonist();
-    struct Struct_ov026_021de6dc var8 = *(struct Struct_ov026_021de6dc*)((char*)var4 + 0x44);
+    void* zone = GetZone3D_02012fe4();
+    unsigned short zoneId = *(unsigned short*)zone;
+    GameObject* currentLeader;
+    int i;
+    int priorityOrIsShipShown;
+    void* zoneRecord = *(void**)((char*)zone + 8);
+    currentLeader = gameState->GetUnknownGameObject();
+    gameState->GetProtagonist();
+    struct Struct_ov026_021de6dc leaderPosition = *(struct Struct_ov026_021de6dc*)((char*)currentLeader + 0x44);
 
-    if (*(unsigned char*)(arg0 + 0x55c) != 0) {
-        *(unsigned char*)(arg0 + 0x55c) = 0;
-        DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)(*(char**)(arg0 + 0x20) + 8), 0, 0);
+    if (*(unsigned char*)(subScreenDisplay + 0x55c) != 0) {
+        *(unsigned char*)(subScreenDisplay + 0x55c) = 0;
+        DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)(*(char**)(subScreenDisplay + 0x20) + 8), 0, 0);
     }
 
-    var6 = 1;
-    for (var5 = 0; var5 < *(unsigned char*)(arg0 + Enum_02025f28_2713); var5++) {
-        if (HasVisitedZone_0201bb78((struct Zone3D_0201bb78*)var2, (unsigned short)((*(struct Struct_02025f28**)(arg0 + Enum_02025f28_2716))[var5].unknown_0_ * 100)) == 0) continue;
-        struct Struct_02025f28* var9 = &(*(struct Struct_02025f28**)(arg0 + Enum_02025f28_2716))[var5];
-        int var10 = var9->unknown_4_;
-        int var11 = var9->unknown_8_;
-        if ((*(struct Struct_02025f28**)(arg0 + Enum_02025f28_2716))[var5].unknown_2_ == 1) {
-            DrawMetatileAt_0202756c(arg0, var10 + 0x7d000, var11 + 0x5d000, 0x18,
-                (var5 + 0x55) & 0xff, var6, 0xff, 0xff, 0x1000, 0x1000);
-        } else if ((*(struct Struct_02025f28**)(arg0 + Enum_02025f28_2716))[var5].unknown_2_ == 2) {
-            DrawMetatileAt_0202756c(arg0, var10 + 0x7d000, var11 + 0x5d000, 0x17,
-                (var5 + 0x55) & 0xff, 0, 0xff, 0xff, 0x1000, 0x1000);
+    priorityOrIsShipShown = 1;
+    for (i = 0; i < *(unsigned char*)(subScreenDisplay + Enum_02025f28_2713); i++) {
+        if (HasVisitedZone_0201bb78((struct Zone3D_0201bb78*)zone, (unsigned short)((*(struct Struct_02025f28**)(subScreenDisplay + Enum_02025f28_2716))[i].zoneNumber_0_ * 100)) == 0) continue;
+        struct Struct_02025f28* location = &(*(struct Struct_02025f28**)(subScreenDisplay + Enum_02025f28_2716))[i];
+        int locationMapX = location->mapX_4_;
+        int locationMapZ = location->mapZ_8_;
+        if ((*(struct Struct_02025f28**)(subScreenDisplay + Enum_02025f28_2716))[i].locationType_2_ == 1) {
+            DrawMetatileAt_0202756c(subScreenDisplay, locationMapX + 0x7d000, locationMapZ + 0x5d000, 0x18,
+                (i + 0x55) & 0xff, priorityOrIsShipShown, 0xff, 0xff, 0x1000, 0x1000);
+        } else if ((*(struct Struct_02025f28**)(subScreenDisplay + Enum_02025f28_2716))[i].locationType_2_ == 2) {
+            DrawMetatileAt_0202756c(subScreenDisplay, locationMapX + 0x7d000, locationMapZ + 0x5d000, 0x17,
+                (i + 0x55) & 0xff, 0, 0xff, 0xff, 0x1000, 0x1000);
         }
     }
 
-    var5 = 1;
-    var6 = var5;
-    if (var3 == 10000 || func_0206dfb0((int)var1, var1 + 0x8c, 0x2b) == 0) var6 = 0;
-    int var12[3];
-    if (var3 == 10000 || var3 == 10100) {
-        var12[0] = var8.unknown_0_ + 0x80000;
-        var12[2] = var8.unknown_8_ + 0x60000;
-    } else if (((struct Struct_02025f28_2*)var7)->unknown_c_0_ == 0) {
-        var12[0] = fix32_Divide((fix32_t)(var8.unknown_0_ + *(int*)((char*)var2 + Enum_02025f28_68)), (fix32_t)(0x6000)) + 0x80000;
-        var12[2] = fix32_Divide((fix32_t)(var8.unknown_8_ + *(int*)((char*)var2 + Enum_02025f28_72)), (fix32_t)(0x6000)) + 0x60000;
-    } else if (*(int*)((char*)var2 + Enum_02025f28_68) != 0 && *(int*)((char*)var2 + Enum_02025f28_72) != 0) {
-        var12[0] = *(int*)((char*)var2 + Enum_02025f28_68) + 0x80000;
-        var12[2] = *(int*)((char*)var2 + Enum_02025f28_72) + 0x60000;
+    i = 1;
+    priorityOrIsShipShown = i;
+    if (zoneId == 10000 || func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x2b) == 0) priorityOrIsShipShown = 0;
+    int leaderMapPosition[3];
+    if (zoneId == 10000 || zoneId == 10100) {
+        leaderMapPosition[0] = leaderPosition.unknown_0_ + 0x80000;
+        leaderMapPosition[2] = leaderPosition.unknown_8_ + 0x60000;
+    } else if (((struct Struct_02025f28_2*)zoneRecord)->zoneType_c_0_ == 0) {
+        leaderMapPosition[0] = fix32_Divide((fix32_t)(leaderPosition.unknown_0_ + *(int*)((char*)zone + Enum_02025f28_68)), (fix32_t)(0x6000)) + 0x80000;
+        leaderMapPosition[2] = fix32_Divide((fix32_t)(leaderPosition.unknown_8_ + *(int*)((char*)zone + Enum_02025f28_72)), (fix32_t)(0x6000)) + 0x60000;
+    } else if (*(int*)((char*)zone + Enum_02025f28_68) != 0 && *(int*)((char*)zone + Enum_02025f28_72) != 0) {
+        leaderMapPosition[0] = *(int*)((char*)zone + Enum_02025f28_68) + 0x80000;
+        leaderMapPosition[2] = *(int*)((char*)zone + Enum_02025f28_72) + 0x60000;
     } else {
-        var5 = 0;
+        i = 0;
     }
 
-    if (var6) {
-        struct Struct_ov026_021de6dc var13 = *(struct Struct_ov026_021de6dc*)((char*)var2 + Enum_02025f28_10100);
-        var13.unknown_0_ += 0x80000;
-        var13.unknown_8_ += 0x60000;
-        func_0202630c(arg0, (int*)&var13, 0x7000);
-        var13.unknown_0_ -= 0x4000;
-        var13.unknown_8_ -= 0x4000;
-        DrawMetatileAt_0202756c(arg0, var13.unknown_0_, var13.unknown_8_, 0x19, 0x54, 0, 0xff, 0xff, 0x1000, 0x1000);
+    if (priorityOrIsShipShown) {
+        struct Struct_ov026_021de6dc shipMapPosition = *(struct Struct_ov026_021de6dc*)((char*)zone + Enum_02025f28_10100);
+        shipMapPosition.unknown_0_ += 0x80000;
+        shipMapPosition.unknown_8_ += 0x60000;
+        func_0202630c(subScreenDisplay, (int*)&shipMapPosition, 0x7000);
+        shipMapPosition.unknown_0_ -= 0x4000;
+        shipMapPosition.unknown_8_ -= 0x4000;
+        DrawMetatileAt_0202756c(subScreenDisplay, shipMapPosition.unknown_0_, shipMapPosition.unknown_8_, 0x19, 0x54, 0, 0xff, 0xff, 0x1000, 0x1000);
     }
 
-    int var14 = (*(unsigned int*)((char*)&data_020fdc4c + Enum_02025f28_12) + var0->GetEffectiveDeltaTime()) % 0x560u;
-    *(unsigned int*)((char*)&data_020fdc4c + Enum_02025f28_12) = var14;
-    var14 = abs((var14 - 0x2b0) / 0x2b) * 0x4b / 100 + 5;
-    if (var14 > 0x10) var14 = 0x10;
-    int var15 = 0x10 - var14;
-    ColorEffect_ConfigureAlphaBlend((unsigned int*)0x04001050, 0, 3, var14, var15);
+    int timerOrBlendWeight = (*(unsigned int*)((char*)&data_020fdc4c + Enum_02025f28_12) + gameState->GetEffectiveDeltaTime()) % 0x560u;
+    *(unsigned int*)((char*)&data_020fdc4c + Enum_02025f28_12) = timerOrBlendWeight;
+    timerOrBlendWeight = abs((timerOrBlendWeight - 0x2b0) / 0x2b) * 0x4b / 100 + 5;
+    if (timerOrBlendWeight > 0x10) timerOrBlendWeight = 0x10;
+    int remainingBlendWeight = 0x10 - timerOrBlendWeight;
+    ColorEffect_ConfigureAlphaBlend((unsigned int*)0x04001050, 0, 3, timerOrBlendWeight, remainingBlendWeight);
 
-    func_0202630c(arg0, var12, 0x5000);
-    var12[0] -= 0x4000;
-    var12[2] -= 0x4000;
+    func_0202630c(subScreenDisplay, leaderMapPosition, 0x5000);
+    leaderMapPosition[0] -= 0x4000;
+    leaderMapPosition[2] -= 0x4000;
 
-    if (var5) {
-        short var16 = var4->obj3D_.unknown_4_;
-        unsigned char var17 = (unsigned char)(var16 + 0x44);
-        unsigned short var18 = (unsigned short)(var16 + 4);
-        DrawMetatileAt_0202756c(arg0, var12[0], var12[2], 5, var17, 0, var18, 0xff, 0x1000, 0x1000);
+    if (i) {
+        short leaderObjectIndex = currentLeader->obj3D_.unknown_4_;
+        unsigned char destinationObjIndex = (unsigned char)(leaderObjectIndex + 0x44);
+        unsigned short palette = (unsigned short)(leaderObjectIndex + 4);
+        DrawMetatileAt_0202756c(subScreenDisplay, leaderMapPosition[0], leaderMapPosition[2], 5, destinationObjIndex, 0, palette, 0xff, 0x1000, 0x1000);
     }
 }

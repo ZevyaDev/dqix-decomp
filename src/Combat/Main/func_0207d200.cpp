@@ -12,7 +12,7 @@ struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 
-extern "C" void* func_0207d6dc(SafeAllocator* arg0, int arg1, int arg2);
+extern "C" void* LoadItemContextItemTable_0207d6dc(SafeAllocator* itemContext, int itemIds, int itemIdCount);
 extern "C" void* GetParty_02010828(GameState* gameState);
 
 struct ItemBag_0207cf30_4;
@@ -34,7 +34,7 @@ struct Struct_0207ccf0_4 {
 extern "C" ARM int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int arg2) {
     int var0 = 0;
     if (arg0->pItemTable_2c_ == NULL) {
-        func_0207d6dc((SafeAllocator*)arg0, (int)&arg1, 1);
+        LoadItemContextItemTable_0207d6dc((SafeAllocator*)arg0, (int)&arg1, 1);
         var0 = 1;
     }
     int var1 = 0;

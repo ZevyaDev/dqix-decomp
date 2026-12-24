@@ -12,7 +12,7 @@ extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 extern "C" void* func_ov024_021e8cfc(void* arg0, void* arg1, int arg2, int arg3);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
@@ -67,7 +67,7 @@ extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd8
     }
     void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;
-    func_ov024_021e8bf0(arg0, arg0->unknown_c_, &var4);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->unknown_c_, &var4);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var4);
     struct Struct_ov024_021dbd84* var7 = (struct Struct_ov024_021dbd84*)((char*)arg0->unknown_c_ + 0x1c);
     SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var2.unknown1_0_, var7->unknown_0_7_ != 0);

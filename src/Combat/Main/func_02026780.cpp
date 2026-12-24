@@ -17,14 +17,14 @@ extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 extern "C" void func_020269e4(char* arg0, const void* arg1);
 
 struct Struct_02026780_4 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_0_ : 2;
-    unsigned short unknown_4_2_ : 2;
-    unsigned short unknown_4_4_ : 3;
+    unsigned short uniqueID_0_;
+    unsigned short itemIDOrRank_2_;
+    unsigned short lockType_4_0_ : 2;
+    unsigned short lootType_4_2_ : 2;
+    unsigned short containerType_4_4_ : 3;
     short unknown_6_;
-    Vector3fix unknown_8_;
-    struct Struct_02026780_4* unknown_14_;
+    Vector3fix position_8_;
+    struct Struct_02026780_4* pNext_14_;
 };
 
 struct Struct_02026780_5 {
@@ -44,119 +44,119 @@ struct Struct_02026780 {
 #else
     unsigned char unknown1_0_[0x754];
 #endif
-    struct Struct_02026780_5* unknown_754_;
+    struct Struct_02026780_5* pZoneGroups_754_;
     unsigned char unknown_758_[0x22];
-    unsigned char unknown_77a_;
+    unsigned char treasureZoneCount_77a_;
     unsigned char unknown_77b_[1];
-    char* unknown_77c_;
-    unsigned char unknown_780_;
+    char* pTreasureZones_77c_;
+    unsigned char treasureMarkerCount_780_;
     unsigned char unknown_781_[0x9b8 - 0x781];
-    unsigned char unknown_9b8_;
+    unsigned char isTreasureMarkerLoadPending_9b8_;
 };
 
 struct Struct_02026780_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short uniqueID_0_;
+    unsigned short lockType_2_;
+    unsigned short lootType_4_;
+    unsigned short containerType_6_;
+    unsigned short hasLoot_8_;
+    unsigned short hasLootLeft_a_;
     unsigned int unknown_c_;
-    Vector3fix unknown_10_;
+    Vector3fix position_10_;
 };
 
 struct Struct_02026780_3 {
     char unknown_0_[4];
-    Struct_02026780_4* unknown_4_;
+    Struct_02026780_4* pContainerList_4_;
     unsigned short unknown_8_;
 };
 
-// USA: func_02026780
-extern "C" ARM int func_02026780(Struct_02020554* arg0, void* arg1, unsigned int arg2) {
-    Struct_02026780* var0 = (Struct_02026780*)arg0;
-    int var5;
-    int var6;
-    fix32_t var7;
-    fix32_t var8;
-    struct Struct_02026780_5* var9;
+// USA: LoadTreasureMarkers_02026780
+extern "C" ARM int LoadTreasureMarkers_02026780(Struct_02020554* subScreenDisplay, void* treasureArchive, unsigned int archiveLength) {
+    Struct_02026780* subScreenDisplayView = (Struct_02026780*)subScreenDisplay;
+    int i;
+    int isGroupNotFound;
+    fix32_t groupMapX;
+    fix32_t groupMapZ;
+    struct Struct_02026780_5* zoneGroup;
 
-    if (var0->unknown_77a_ == 0 || var0->unknown_77c_ == 0) {
+    if (subScreenDisplayView->treasureZoneCount_77a_ == 0 || subScreenDisplayView->pTreasureZones_77c_ == 0) {
         return 0;
     }
 
     if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
-        ClearTreasureMarkers_02026644((char*)var0);
+        ClearTreasureMarkers_02026644((char*)subScreenDisplayView);
         return 0;
     }
 
     GetZone3D_02012fe4();
-    char var1[0x800];
-    SafeAllocator var2;
-    Struct_02026780_3 var3;
-    Struct_02026780_2 var4;
-    var2.ResetAllocatorPointer();
-    var2.CreateTypeA(var1, sizeof(var1));
+    char allocatorBuffer[0x800];
+    SafeAllocator allocator;
+    Struct_02026780_3 containerManager;
+    Struct_02026780_2 marker;
+    allocator.ResetAllocatorPointer();
+    allocator.CreateTypeA(allocatorBuffer, sizeof(allocatorBuffer));
 
-    var0->unknown_780_ = 0;
+    subScreenDisplayView->treasureMarkerCount_780_ = 0;
 
-    for (var5 = 0; var5 < var0->unknown_77a_; var5++) {
-        var7 = 0;
-        var8 = var7;
-        var9 = var0->unknown_754_;
-        var6 = 1;
+    for (i = 0; i < subScreenDisplayView->treasureZoneCount_77a_; i++) {
+        groupMapX = 0;
+        groupMapZ = groupMapX;
+        zoneGroup = subScreenDisplayView->pZoneGroups_754_;
+        isGroupNotFound = 1;
 
-        while (var9 != 0 && var6) {
-            if (var9->hasMapPosition_0_ == 1) {
-                int var10 = 0;
-                while (var10 < var9->zoneCount_2_ && var6) {
-                    if (*(unsigned short*)(var9->pZoneIds_4_ + var10 * 2)
-                        == *(unsigned short*)(var0->unknown_77c_ + var5 * 0x1a)) {
-                        var7 = var9->mapX_8_;
-                        var8 = var9->mapZ_c_;
-                        var6 = 0;
+        while (zoneGroup != 0 && isGroupNotFound) {
+            if (zoneGroup->hasMapPosition_0_ == 1) {
+                int zoneIndex = 0;
+                while (zoneIndex < zoneGroup->zoneCount_2_ && isGroupNotFound) {
+                    if (*(unsigned short*)(zoneGroup->pZoneIds_4_ + zoneIndex * 2)
+                        == *(unsigned short*)(subScreenDisplayView->pTreasureZones_77c_ + i * 0x1a)) {
+                        groupMapX = zoneGroup->mapX_8_;
+                        groupMapZ = zoneGroup->mapZ_c_;
+                        isGroupNotFound = 0;
                     }
-                    var10++;
+                    zoneIndex++;
                 }
             }
-            var9 = var9->pNext_10_;
+            zoneGroup = zoneGroup->pNext_10_;
         }
 
-        var2.Reset();
-        ((LootableContainerManager*)&var3)->Reset();
-        ((LootableContainerManager*)&var3)->Reset();
+        allocator.Reset();
+        ((LootableContainerManager*)&containerManager)->Reset();
+        ((LootableContainerManager*)&containerManager)->Reset();
 
-        ((LootableContainerManager*)&var3)->LoadZoneContainers(
-            arg1, arg2, var0->unknown_77c_ + var5 * 0x1a + 2, &var2);
+        ((LootableContainerManager*)&containerManager)->LoadZoneContainers(
+            treasureArchive, archiveLength, subScreenDisplayView->pTreasureZones_77c_ + i * 0x1a + 2, &allocator);
 
-        for (Struct_02026780_4* var11 = var3.unknown_4_; var11 != 0; var11 = var11->unknown_14_) {
-            VectorizedMemset(&var4, 0, sizeof(var4));
-            var4.unknown_0_ = var11->unknown_0_;
-            var4.unknown_2_ = var11->unknown_4_0_;
-            var4.unknown_4_ = var11->unknown_4_2_;
-            var4.unknown_6_ = var11->unknown_4_4_;
-            var4.unknown_10_ = var11->unknown_8_;
+        for (Struct_02026780_4* container = containerManager.pContainerList_4_; container != 0; container = container->pNext_14_) {
+            VectorizedMemset(&marker, 0, sizeof(marker));
+            marker.uniqueID_0_ = container->uniqueID_0_;
+            marker.lockType_2_ = container->lockType_4_0_;
+            marker.lootType_4_ = container->lootType_4_2_;
+            marker.containerType_6_ = container->containerType_4_4_;
+            marker.position_10_ = container->position_8_;
 
-            if (var4.unknown_6_ == 0) {
-                if (var11->unknown_2_ == 0) {
-                    var4.unknown_8_ = 0;
+            if (marker.containerType_6_ == 0) {
+                if (container->itemIDOrRank_2_ == 0) {
+                    marker.hasLoot_8_ = 0;
                 } else {
-                    var4.unknown_8_ = 1;
+                    marker.hasLoot_8_ = 1;
                 }
-                var4.unknown_a_ = var4.unknown_8_;
-                if (!var6) {
-                    var4.unknown_10_.x = var7 + fix32_Divide(var11->unknown_8_.x, 9830);
-                    var4.unknown_10_.z = var8 + fix32_Divide(var11->unknown_8_.z, 9830);
+                marker.hasLootLeft_a_ = marker.hasLoot_8_;
+                if (!isGroupNotFound) {
+                    marker.position_10_.x = groupMapX + fix32_Divide(container->position_8_.x, 9830);
+                    marker.position_10_.z = groupMapZ + fix32_Divide(container->position_8_.z, 9830);
                 }
-                func_020269e4((char*)var0, &var4);
+                func_020269e4((char*)subScreenDisplayView, &marker);
             }
         }
 
-        ((LootableContainerManager*)&var3)->ResetAllocator(&var2);
-        ((LootableContainerManager*)&var3)->Reset();
+        ((LootableContainerManager*)&containerManager)->ResetAllocator(&allocator);
+        ((LootableContainerManager*)&containerManager)->Reset();
     }
 
-    var2.Destroy();
-    var0->unknown_9b8_ = 0;
+    allocator.Destroy();
+    subScreenDisplayView->isTreasureMarkerLoadPending_9b8_ = 0;
     return 1;
 }
 

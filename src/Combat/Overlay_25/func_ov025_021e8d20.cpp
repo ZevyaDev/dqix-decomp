@@ -80,7 +80,7 @@ struct Struct_ov000_0215b278 {
     char unknown_22_[10];
     unsigned char unknown_2c_;
     char unknown_2d_[3];
-    struct Struct_ov000_0215b278* unknown_30_;
+    struct Struct_ov000_0215b278* pNext_30_;
 };
 
 struct Entry {
@@ -314,7 +314,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
         bactResources[0x87c] = 1;
         func_ov025_021ed324(bactResources + 0x5e8, 0);
     }
-    for (Struct_ov000_0215b278* actorNode = action->unknown_10_; actorNode != 0; actorNode = actorNode->unknown_30_) {
+    for (Struct_ov000_0215b278* actorNode = action->unknown_10_; actorNode != 0; actorNode = actorNode->pNext_30_) {
         void* combatant = ((GameState*)gameState)->GetCombatantByIndex(actorNode->combatantIndex_20_);
         if (combatant != 0) {
             ((Object3D*)combatant)->EnableFlag(0x800);

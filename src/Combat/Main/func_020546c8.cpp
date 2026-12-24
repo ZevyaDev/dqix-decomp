@@ -25,16 +25,16 @@ extern "C" int func_02054e70(struct Struct_020546c8_12** arg0, SafeAllocator* ar
 struct Struct_020546c8 {
     SafeAllocator* unknown_0_;
     void* pBeffFile_4_;
-    SignedAllocatorList unknown_8_[3];
-    SignedAllocatorList unknown_2c_[3];
-    SignedAllocatorList unknown_50_[3];
-    SignedAllocatorList unknown_74_;
-    SignedAllocatorList unknown_80_[3];
-    SignedAllocatorList unknown_a4_;
+    SignedAllocatorList sizeScaleKeyLists_8_[3];
+    SignedAllocatorList directionAngleKeyLists_2c_[3];
+    SignedAllocatorList offsetKeyLists_50_[3];
+    SignedAllocatorList spawnRateKeyList_74_;
+    SignedAllocatorList launchValueKeyLists_80_[3];
+    SignedAllocatorList baseDirectionKeyList_a4_;
     SignedAllocatorList colorKeyLists_b0_[2];
     SignedAllocatorList scaleKeyLists_c8_[2];
     SignedAllocatorList angleKeyList_e0_;
-    SignedAllocatorList unknown_ec_[4];
+    SignedAllocatorList sizeKeyLists_ec_[4];
     SignedAllocatorList keyframes_11c_;
 };
 
@@ -106,12 +106,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
             if (var3->unknown_24_[var4] != 0) {
                 struct Struct_020546c8_10* var5 = NULL;
                 if (func_02054ef8(&var5, arg0->unknown_0_)) {
-                    arg0->unknown_8_[var4].InsertAtEnd((SignedAllocatorHeader*)var5);
+                    arg0->sizeScaleKeyLists_8_[var4].InsertAtEnd((SignedAllocatorHeader*)var5);
                     *(int*)var5 = (int)var3->unknown_0_[var4];
                     for (int var6 = 1; var6 < var3->unknown_24_[var4]; var6++) {
                         var5 = NULL;
                         if (func_02054ef8(&var5, arg0->unknown_0_)) {
-                            arg0->unknown_8_[var4].InsertAtEnd((SignedAllocatorHeader*)var5);
+                            arg0->sizeScaleKeyLists_8_[var4].InsertAtEnd((SignedAllocatorHeader*)var5);
                             *(int*)var5 = (int)((char*)var3->unknown_0_[var4] + var6 * 8);
                         }
                     }
@@ -120,12 +120,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
             if (var3->unknown_27_[var4] != 0) {
                 struct Struct_020546c8_10* var7 = NULL;
                 if (func_02054ef8(&var7, arg0->unknown_0_)) {
-                    arg0->unknown_2c_[var4].InsertAtEnd((SignedAllocatorHeader*)var7);
+                    arg0->directionAngleKeyLists_2c_[var4].InsertAtEnd((SignedAllocatorHeader*)var7);
                     *(int*)var7 = (int)var3->unknown_c_[var4];
                     for (int var8 = 1; var8 < var3->unknown_27_[var4]; var8++) {
                         var7 = NULL;
                         if (func_02054ef8(&var7, arg0->unknown_0_)) {
-                            arg0->unknown_2c_[var4].InsertAtEnd((SignedAllocatorHeader*)var7);
+                            arg0->directionAngleKeyLists_2c_[var4].InsertAtEnd((SignedAllocatorHeader*)var7);
                             *(int*)var7 = (int)((char*)var3->unknown_c_[var4] + var8 * 8);
                         }
                     }
@@ -134,12 +134,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
             if (var3->unknown_2a_[var4] != 0) {
                 struct Struct_020546c8_10* var9 = NULL;
                 if (func_02054ef8(&var9, arg0->unknown_0_)) {
-                    arg0->unknown_50_[var4].InsertAtEnd((SignedAllocatorHeader*)var9);
+                    arg0->offsetKeyLists_50_[var4].InsertAtEnd((SignedAllocatorHeader*)var9);
                     *(int*)var9 = (int)var3->unknown_18_[var4];
                     for (int var10 = 1; var10 < var3->unknown_2a_[var4]; var10++) {
                         var9 = NULL;
                         if (func_02054ef8(&var9, arg0->unknown_0_)) {
-                            arg0->unknown_50_[var4].InsertAtEnd((SignedAllocatorHeader*)var9);
+                            arg0->offsetKeyLists_50_[var4].InsertAtEnd((SignedAllocatorHeader*)var9);
                             *(int*)var9 = (int)((char*)var3->unknown_18_[var4] + var10 * 8);
                         }
                     }
@@ -152,12 +152,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
     if (var11 != NULL && var11->unknown_4_ != 0) {
         struct Struct_020546c8_10* var12 = NULL;
         if (func_02054ef8(&var12, arg0->unknown_0_)) {
-            arg0->unknown_74_.InsertAtEnd((SignedAllocatorHeader*)var12);
+            arg0->spawnRateKeyList_74_.InsertAtEnd((SignedAllocatorHeader*)var12);
             *(int*)var12 = (int)var11->unknown_0_;
             for (int var13 = 1; var13 < var11->unknown_4_; var13++) {
                 var12 = NULL;
                 if (func_02054ef8(&var12, arg0->unknown_0_)) {
-                    arg0->unknown_74_.InsertAtEnd((SignedAllocatorHeader*)var12);
+                    arg0->spawnRateKeyList_74_.InsertAtEnd((SignedAllocatorHeader*)var12);
                     *(int*)var12 = (int)((char*)var11->unknown_0_ + var13 * 8);
                 }
             }
@@ -170,12 +170,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
             if (var14->unknown_10_[var15] != 0) {
                 struct Struct_020546c8_10* var16 = NULL;
                 if (func_02054ef8(&var16, arg0->unknown_0_)) {
-                    arg0->unknown_80_[var15].InsertAtEnd((SignedAllocatorHeader*)var16);
+                    arg0->launchValueKeyLists_80_[var15].InsertAtEnd((SignedAllocatorHeader*)var16);
                     *(int*)var16 = (int)var14->unknown_0_[var15];
                     for (int var17 = 1; var17 < var14->unknown_10_[var15]; var17++) {
                         var16 = NULL;
                         if (func_02054ef8(&var16, arg0->unknown_0_)) {
-                            arg0->unknown_80_[var15].InsertAtEnd((SignedAllocatorHeader*)var16);
+                            arg0->launchValueKeyLists_80_[var15].InsertAtEnd((SignedAllocatorHeader*)var16);
                             *(int*)var16 = (int)((char*)var14->unknown_0_[var15] + var17 * 8);
                         }
                     }
@@ -185,12 +185,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         if (var14->unknown_13_ != 0) {
             struct Struct_020546c8_11* var18 = NULL;
             if (func_02054eb4(&var18, arg0->unknown_0_)) {
-                arg0->unknown_a4_.InsertAtEnd((SignedAllocatorHeader*)var18);
+                arg0->baseDirectionKeyList_a4_.InsertAtEnd((SignedAllocatorHeader*)var18);
                 *(int*)var18 = (int)var14->unknown_c_;
                 for (int var19 = 1; var19 < var14->unknown_13_; var19++) {
                     var18 = NULL;
                     if (func_02054eb4(&var18, arg0->unknown_0_)) {
-                        arg0->unknown_a4_.InsertAtEnd((SignedAllocatorHeader*)var18);
+                        arg0->baseDirectionKeyList_a4_.InsertAtEnd((SignedAllocatorHeader*)var18);
                         *(int*)var18 = (int)((char*)var14->unknown_c_ + var19 * 0x10);
                     }
                 }
@@ -260,12 +260,12 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
             if (var31->unknown_10_[var32] != 0) {
                 struct Struct_020546c8_10* var33 = NULL;
                 if (func_02054ef8(&var33, arg0->unknown_0_)) {
-                    arg0->unknown_ec_[var32].InsertAtEnd((SignedAllocatorHeader*)var33);
+                    arg0->sizeKeyLists_ec_[var32].InsertAtEnd((SignedAllocatorHeader*)var33);
                     *(int*)var33 = (int)var31->unknown_0_[var32];
                     for (int var34 = 1; var34 < var31->unknown_10_[var32]; var34++) {
                         var33 = NULL;
                         if (func_02054ef8(&var33, arg0->unknown_0_)) {
-                            arg0->unknown_ec_[var32].InsertAtEnd((SignedAllocatorHeader*)var33);
+                            arg0->sizeKeyLists_ec_[var32].InsertAtEnd((SignedAllocatorHeader*)var33);
                             *(int*)var33 = (int)((char*)var31->unknown_0_[var32] + var34 * 8);
                         }
                     }

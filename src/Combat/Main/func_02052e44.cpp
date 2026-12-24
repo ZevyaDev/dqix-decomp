@@ -19,7 +19,7 @@ extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02012de8;
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 
-extern "C" void func_0205308c(void* arg0, int arg1);
+extern "C" void QueueGestureFileLoads_0205308c(void* gameObject, int gestureId);
 extern "C" void func_ov017_021cc1f8(int arg0, void* arg1, int arg2, int arg3);
 
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
@@ -80,7 +80,7 @@ extern "C" ARM int func_02052e44(Struct_02037d88* arg0, signed char arg1) {
 
     var0 = ((signed char*)((char*)arg0 + 0x100))[(IS_JPN ? 0x71 : 0x7d)];
     var1 = arg0->unknown_178_[var0];
-    func_0205308c(arg0, var1);
+    QueueGestureFileLoads_0205308c(arg0, var1);
 
     func_ov017_021cc1f8(arg0->unknown_4_, &arg1, 1, 0);
 

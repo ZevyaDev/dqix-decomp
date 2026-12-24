@@ -16,7 +16,7 @@ struct Struct_ov000_0217936c {
 };
 
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* cursor, int* outPageStartIndex, int* outPageEndIndex);
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int* GetPanelAbility_ov000_0217199c(void* panel, int index);
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov000_0217936c(struct Struct_ov000_0217936c* arg0, stru
     short var4 = var2;
     short var5 = var3;
     short var6 = arg1->unknown_1e_;
-    if (func_ov000_0217542c(arg0)) {
+    if (HasCursorFrame_ov000_0217542c(arg0)) {
         AppendFrameTag_02041c08(arg2, var6 - var4, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(arg2, var6 - var4);

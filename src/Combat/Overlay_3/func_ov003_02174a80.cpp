@@ -41,8 +41,8 @@ struct Struct_ov003_02174a80_8 {
 struct Struct_ov003_02174a80 {
     char unknown_0_[Enum_ov003_02174a80_728];
     void* pSpriteSet_2d8_;
-    int pSprites_2dc_;
-    int pAnimationList_2e0_;
+    int pMetatiles_2dc_;
+    int pSpriteList_2e0_;
     unsigned short cursorSpriteId_2e4_;
     unsigned char isAnimationUpdateEnabled_2e6_;
     char unknown_2e7_[Enum_ov003_02174a80_1721];
@@ -366,9 +366,9 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             shop->loadTaskId_fec_ = -1;
             Struct_ov003_02174a80* messageWindow = GetMessageWindow_020421a0();
             messageWindow->pSpriteSet_2d8_ = (char*)shop + Enum_ov003_02174a80_2008;
-            messageWindow->pSprites_2dc_ = shop->pMetatiles_830_;
+            messageWindow->pMetatiles_2dc_ = shop->pMetatiles_830_;
             if (shop->pYesNoWindow_0_ != 0) {
-                messageWindow->pAnimationList_2e0_ = shop->pYesNoWindow_0_->pCursorAnimationList_20_;
+                messageWindow->pSpriteList_2e0_ = shop->pYesNoWindow_0_->pCursorAnimationList_20_;
             }
             messageWindow->cursorSpriteId_2e4_ = 0;
             messageWindow->isAnimationUpdateEnabled_2e6_ = 0;

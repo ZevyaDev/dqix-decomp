@@ -125,7 +125,7 @@ extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void* task, int mapType
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void* InitItemTable_020de824(void*);
 extern "C" void ResetItemContext_0207cbe8(char*);
-extern "C" int func_0207d538(void*, int, int, char*, int);
+extern "C" int CollectLoot_0207d538(void*, int, int, char*, int);
 extern "C" void func_ov017_0218d644(GameResources*, Vector3fix*, int);
 extern "C" void UnloadExtraSoundSet_0205eb80(void* manager);
 extern "C" void LoadExtraSoundSet_0205eb54(void* manager, int soundSetToLoad, int soundSet);
@@ -357,7 +357,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                         char lootMessage[0x80] = {};
                         ResetItemContext_0207cbe8((char*)&itemContext);
                         itemContext.pItemTable_2c_ = (ItemTable_0201099c_10*)(zone + Enum_ov017_021adcb0_10068);
-                        if (func_0207d538(&itemContext, container->lootType, container->itemIDOrRank, lootMessage, 1)) {
+                        if (CollectLoot_0207d538(&itemContext, container->lootType, container->itemIDOrRank, lootMessage, 1)) {
 #if defined(jpn)
                             sprintf(messageText, data_ov017_021d80b0, lootMessage);
 #else

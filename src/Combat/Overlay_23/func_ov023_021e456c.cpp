@@ -10,7 +10,7 @@ enum {Enum_ov023_021e456c_1588=0x634, Enum_ov023_021e456c_1276=0x4fc, Enum_ov023
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int GetCharacterModelObject_ov023_021e6194(int model);
+extern "C" int GetCharacterModelObject_ov023_021e6194(int characterModel);
 
 struct Struct_0208f410;
 

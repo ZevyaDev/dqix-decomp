@@ -108,7 +108,7 @@ extern "C" void StartMenuCallback_ov011_02184a40(void* menu, int callbackIndex);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(void* grid);
 extern "C" Struct_ov023_021f8e1c_3* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(void* arg0);
-extern "C" void func_ov023_021f88b8(void* arg0, void* arg1, int arg2);
+extern "C" void HighlightMenuTextLabel_ov023_021f88b8(void* window, void* menu, int textLabelId);
 extern "C" Struct_ov023_021f8e1c func_ov023_021f8b78(void* arg0, void* arg1);
 extern "C" void func_ov023_021f98e0(void* arg0, void* arg1);
 extern "C" int func_ov023_021f9da8(void* arg0, void* arg1, int arg2, int arg3);
@@ -315,7 +315,7 @@ extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid,
         Struct_ov023_021f8e1c_3* object = FindMenuObjectById_ov023_021f6880(objectList, grid->pCells_20_[GetMenuGridCursorIndex_ov023_021f9bc8(grid)]);
         void* window = FindMenuWindowForText_ov023_021f9cb8(grid, menu, object);
         if (window != 0) {
-            func_ov023_021f88b8(window, menu, 0x8000);
+            HighlightMenuTextLabel_ov023_021f88b8(window, menu, 0x8000);
         }
     }
 
@@ -363,7 +363,7 @@ extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid,
                     if (object != 0 && func_ov023_021f6f10(object) == 8 && object->inline_ov023_021f8e1c_34() == 0) {
                         void* window = FindMenuWindowForText_ov023_021f9cb8(grid, menu, object);
                         if (window != 0) {
-                            func_ov023_021f88b8(window, menu, (unsigned short)GetMenuObjectId_ov023_021f6f08((struct MenuObject_ov004_02153978*)object));
+                            HighlightMenuTextLabel_ov023_021f88b8(window, menu, (unsigned short)GetMenuObjectId_ov023_021f6f08((struct MenuObject_ov004_02153978*)object));
                         }
                     } else if (cursorRow == grid->cursorRow_28_ && cursorColumn == grid->cursorColumn_2a_) {
                         isConfirmed = 1;

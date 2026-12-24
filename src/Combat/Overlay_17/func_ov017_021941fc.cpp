@@ -218,7 +218,7 @@ extern "C" void RemovePlayerFromSession_ov017_021905b8(unsigned char* gameResour
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void* GetOwnLocalWirelessPlayerRecord_0202c19c(void* wireless);
 extern "C" int func_02053ed0(void* arg0);
-extern "C" int func_0203402c(struct Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 extern "C" int fix32_Divide(int arg0, int arg1);
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" unsigned short GetConnectedConsoleMask_0202bc8c(struct LocalWireless_0202b2f0* wireless);
@@ -479,7 +479,7 @@ dispatched:
         } else if (func_02053ed0(currentLeader) == 0) {
             *(Vector3i*)position = *(Vector3i const*)(&currentLeader->obj3D_.position_.x);
             *(Vector3i*)rotation = *(Vector3i const*)(&currentLeader->obj3D_.rotation_.x);
-            if (func_0203402c((struct Struct_0203402c*)currentLeader) != 0) {
+            if (IsInPitfall_0203402c((struct Struct_0203402c*)currentLeader) != 0) {
                 position[1] = position[1] - fix32_Divide(currentLeader->obj3D_.GetHeight(), 0x1800);
             }
             motion = *(unsigned char*)((char*)currentLeader + 0xbe);

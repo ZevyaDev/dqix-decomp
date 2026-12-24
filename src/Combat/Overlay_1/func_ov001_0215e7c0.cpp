@@ -20,7 +20,7 @@ struct TextWindow_0204fbf8_2 {
     short width_a8_;
     short height_aa_;
     char unknown_ac_[0xb4 - 0xac];
-    short fontSize_b4_;
+    short characterAdvance_b4_;
     short lineHeight_b6_;
     char unknown_b8_[0xc4 - 0xb8];
     unsigned char unknown_c4_;
@@ -65,7 +65,7 @@ extern "C" ARM int RunDrawTextScreenMessageScriptCommand_ov001_0215e7c0(void* ar
     textWindow.width_a8_ = 0x20;
     textWindow.height_aa_ = 0x18;
     textWindow.characterDataSize_a4_ = 0x6000;
-    textWindow.fontSize_b4_ = 0xc;
+    textWindow.characterAdvance_b4_ = 0xc;
     textWindow.lineHeight_b6_ = 0x10;
     unsigned char windowFlags = textWindow.flags_c5_;
     textWindow.characterDataOffset_a0_ = 0x60;

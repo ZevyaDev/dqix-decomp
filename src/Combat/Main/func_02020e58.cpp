@@ -67,7 +67,7 @@ extern "C" ARM void UploadTreasureMapImage_02020e58(void* subScreenDisplay, Type
         }
         ((BGLayer*)((BGLayer_02020cb8_2*)&bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
         ((BGLayer*)((BGLayer_02020cb8_3*)&bgLayer))->MaybeDestroy();
-        ((Struct_02020554*)subScreenDisplay)->unknown_55c_ = 1;
+        ((Struct_02020554*)subScreenDisplay)->isRedrawPending_55c_ = 1;
     }
     BackgroundLoader* taskLoader = BackgroundLoader::GetInstance();
     taskLoader->RemoveTask(

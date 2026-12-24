@@ -30,7 +30,7 @@ struct ItemData_0201099c_9 {
 };
 
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" void* func_0207d6dc(SafeAllocator* arg0, int arg1, int arg2);
+extern "C" void* LoadItemContextItemTable_0207d6dc(SafeAllocator* itemContext, int itemIds, int itemIdCount);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
@@ -51,7 +51,7 @@ static inline int inline_0207d300(struct ItemData_0201099c_9* arg0) {
 extern "C" ARM int AddItem_0207d300(struct Struct_0207ccf0_4* itemContext, short itemId, short count, int isAliveRequired) {
     int hasLoadedItemTable = 0;
     if (itemContext->pItemTable_2c_ == NULL) {
-        func_0207d6dc((SafeAllocator*)itemContext, (int)&itemId, 1);
+        LoadItemContextItemTable_0207d6dc((SafeAllocator*)itemContext, (int)&itemId, 1);
         hasLoadedItemTable = 1;
     }
     int result = -1;

@@ -89,7 +89,7 @@ extern "C" void func_02048bf8(unsigned char*);
 extern "C" Struct_ov000_02166540_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
-extern "C" void func_ov000_02166784(Struct_ov000_02161c0c_3*, unsigned char*, unsigned char*);
+extern "C" void StageEnemyTexturePalette_ov000_02166784(Struct_ov000_02161c0c_3*, unsigned char*, unsigned char*);
 extern "C" int func_ov000_02167c28(unsigned char*, int);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(void*, int, int, int);
 
@@ -142,7 +142,7 @@ extern "C" ARM void SpawnBattleEnemy_ov000_02166540(Struct_ov000_02161c0c_3* bat
     }
     SetMotion_02033b88((Struct_02010604*)enemy, 0);
     SetGameObjectByIndex_0200fd38(gameState, combatantIndex, (GameObject*)enemy);
-    func_ov000_02166784(battleScene, (unsigned char*)enemyModel, (unsigned char*)enemy);
+    StageEnemyTexturePalette_ov000_02166784(battleScene, (unsigned char*)enemyModel, (unsigned char*)enemy);
     func_ov000_02167c28((unsigned char*)battleScene, combatantIndex);
     GameObject* spawnedCombatant = gameState->GetCombatantByIndex(combatantIndex);
     if (spawnedCombatant) {

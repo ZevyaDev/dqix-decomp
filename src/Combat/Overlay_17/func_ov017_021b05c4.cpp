@@ -31,7 +31,7 @@ struct Struct_ov017_021b05c4 {
 extern "C" void SendReturnZone_ov017_021d0d58(void);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* func_0202ae24(void);
-extern "C" int func_0205e488(void* arg0);
+extern "C" int AreAllOutgoingPacketsSent_0205e488(void* packetQueue);
 extern "C" void* SendPartyMemberDetails_ov017_021b0fe0(int memberIndex, int arg1);
 
 // USA: func_ov017_021b05c4
@@ -66,7 +66,7 @@ extern "C" ARM unsigned char func_ov017_021b05c4(struct Struct_ov017_021b05c4* a
         arg0->unknown_23_ = arg0->unknown_23_ + 1;
     } else if (arg0->unknown_23_ == 1) {
         void* var6 = func_0202ae24();
-        if (func_0205e488(var6) != 0) {
+        if (AreAllOutgoingPacketsSent_0205e488(var6) != 0) {
             arg0->unknown_23_ = 0;
         }
     }

@@ -14,7 +14,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov017_021d6260 {
-    int unknown_0_[14];
+    int objectIndices_0_[14];
 };
 extern struct Struct_ov017_021d6260 gInitialPartyMemberPartObjectIndices_ov017_021d6260;
 extern AllocatorUnion gMainHeap_02114e20;
@@ -35,130 +35,130 @@ static inline unsigned int inline_ov017_0218fd34(Nitro3DTextureSet* arg0) {
     return (arg0->block4VRAMLoadOffset & 0xffff) << 3;
 }
 
-// USA: func_ov017_0218fd34
-extern "C" ARM void func_ov017_0218fd34(unsigned char* arg0, int arg1, unsigned short arg2) {
-    GameState* var0 = GameState::GetInstance();
+// USA: ApplyPartyMemberTint_ov017_0218fd34
+extern "C" ARM void ApplyPartyMemberTint_ov017_0218fd34(unsigned char* gameResources, int memberIndex, unsigned short color) {
+    GameState* gameState = GameState::GetInstance();
 
-    struct Struct_ov017_021d6260 var1 = gInitialPartyMemberPartObjectIndices_ov017_021d6260;
-    int var2 = arg1 * 12;
-    var1.unknown_0_[0] = arg1;
-    var1.unknown_0_[1] = var2 + 0x13;
-    var1.unknown_0_[2] = var2 + 0x14;
-    var1.unknown_0_[3] = var2 + 0x16;
-    var1.unknown_0_[4] = var2 + 0x17;
-    var1.unknown_0_[5] = var2 + 0x18;
-    var1.unknown_0_[6] = var2 + 0x19;
-    var1.unknown_0_[7] = var2 + 0x1a;
-    var1.unknown_0_[8] = var2 + 0x1b;
-    var1.unknown_0_[9] = var2 + 0x1c;
-    var1.unknown_0_[10] = var2 + 0x1d;
+    struct Struct_ov017_021d6260 partObjectIndices = gInitialPartyMemberPartObjectIndices_ov017_021d6260;
+    int partIndexBase = memberIndex * 12;
+    partObjectIndices.objectIndices_0_[0] = memberIndex;
+    partObjectIndices.objectIndices_0_[1] = partIndexBase + 0x13;
+    partObjectIndices.objectIndices_0_[2] = partIndexBase + 0x14;
+    partObjectIndices.objectIndices_0_[3] = partIndexBase + 0x16;
+    partObjectIndices.objectIndices_0_[4] = partIndexBase + 0x17;
+    partObjectIndices.objectIndices_0_[5] = partIndexBase + 0x18;
+    partObjectIndices.objectIndices_0_[6] = partIndexBase + 0x19;
+    partObjectIndices.objectIndices_0_[7] = partIndexBase + 0x1a;
+    partObjectIndices.objectIndices_0_[8] = partIndexBase + 0x1b;
+    partObjectIndices.objectIndices_0_[9] = partIndexBase + 0x1c;
+    partObjectIndices.objectIndices_0_[10] = partIndexBase + 0x1d;
 
-    unsigned short var3 = inline_ov017_0218f968(arg2);
-    unsigned short var4 = inline_ov017_0218f968_2(arg2);
-    unsigned short var5 = inline_ov017_0218f968_3(arg2);
+    unsigned short red = inline_ov017_0218f968(color);
+    unsigned short green = inline_ov017_0218f968_2(color);
+    unsigned short blue = inline_ov017_0218f968_3(color);
 
-    unsigned short* var6[13] = {0};
+    unsigned short* tintedPalettes[13] = {0};
 
-    int var7 = 0;
-    GameObject* var8 = var0->GetGameObjectByIndex(var1.unknown_0_[0]);
-    if (var8 != NULL) {
-        var7 = var8->obj3D_.GetField9e();
+    int tintMode = 0;
+    GameObject* member = gameState->GetGameObjectByIndex(partObjectIndices.objectIndices_0_[0]);
+    if (member != NULL) {
+        tintMode = member->obj3D_.GetField9e();
     }
     LockStagedTextureVRAMCopying();
 
-    int var9;
-    int var10;
-    for (var9 = 0; (var10 = var1.unknown_0_[var9]) > -1; var9++) {
-        GameObject* var11;
-        if (var10 == 0xff) {
-            var11 = GetWingsObject_ov017_021bdbc0(arg0);
+    int i;
+    int objectIndex;
+    for (i = 0; (objectIndex = partObjectIndices.objectIndices_0_[i]) > -1; i++) {
+        GameObject* object;
+        if (objectIndex == 0xff) {
+            object = GetWingsObject_ov017_021bdbc0(gameResources);
         } else {
-            var11 = var0->GetGameObjectByIndex(var10);
+            object = gameState->GetGameObjectByIndex(objectIndex);
         }
-        if (var11 == NULL) {
+        if (object == NULL) {
             continue;
         }
-        if (var11->obj3D_.unknown_2_ <= -1 && var10 != 0xff) {
+        if (object->obj3D_.unknown_2_ <= -1 && objectIndex != 0xff) {
             continue;
         }
-        Model3D* var12 = var11->obj3D_.pModel_;
-        if (var12 == NULL) {
+        Model3D* model = object->obj3D_.pModel_;
+        if (model == NULL) {
             continue;
         }
-        Nitro3DTextureSet* var13 = var12->GetTEX0();
-        if (var13 == NULL) {
+        Nitro3DTextureSet* textureSet = model->GetTEX0();
+        if (textureSet == NULL) {
             continue;
         }
-        unsigned short* var14;
-        unsigned int var15;
-        unsigned int var16;
-        var16 = inline_ov017_0218fd34(var13);
-        var14 = (unsigned short*)((char*)var13 + var13->block4Offset);
-        var15 = var13->block4NumEightBytes << 3;
+        unsigned short* sourcePalette;
+        unsigned int paletteSize;
+        unsigned int vramOffset;
+        vramOffset = inline_ov017_0218fd34(textureSet);
+        sourcePalette = (unsigned short*)((char*)textureSet + textureSet->block4Offset);
+        paletteSize = textureSet->block4NumEightBytes << 3;
 
-        if (var7 == 0) {
-            var6[var9] = (unsigned short*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var15);
-            if (var6[var9] == NULL) {
+        if (tintMode == 0) {
+            tintedPalettes[i] = (unsigned short*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, paletteSize);
+            if (tintedPalettes[i] == NULL) {
                 continue;
             }
-            for (unsigned int var17 = 0; var17 < var15 / 2; var17++) {
-                unsigned short var18 = var14[var17];
-                unsigned short var19 = inline_ov017_0218f968(var18);
-                unsigned short var20 = inline_ov017_0218f968_2(var18);
-                unsigned short var21 = inline_ov017_0218f968_3(var18);
-                var19 += var3;
-                var20 += var4;
-                var21 += var5;
-                if (var19 > 31) {
-                    var19 = 31;
+            for (unsigned int j = 0; j < paletteSize / 2; j++) {
+                unsigned short addSourceColor = sourcePalette[j];
+                unsigned short redSum = inline_ov017_0218f968(addSourceColor);
+                unsigned short greenSum = inline_ov017_0218f968_2(addSourceColor);
+                unsigned short blueSum = inline_ov017_0218f968_3(addSourceColor);
+                redSum += red;
+                greenSum += green;
+                blueSum += blue;
+                if (redSum > 31) {
+                    redSum = 31;
                 }
-                if (var20 > 31) {
-                    var20 = 31;
+                if (greenSum > 31) {
+                    greenSum = 31;
                 }
-                if (var21 > 31) {
-                    var21 = 31;
+                if (blueSum > 31) {
+                    blueSum = 31;
                 }
-                var6[var9][var17] = var19 | (var20 << 5) | (var21 << 10);
+                tintedPalettes[i][j] = redSum | (greenSum << 5) | (blueSum << 10);
             }
-            CleanInvalidateCacheRange((const void*)(var6[var9]), var15);
-            StageMemoryToVRAM(VRAMSubregion_TexturePalette, var6[var9], var16, var15, false, true);
-        } else if (var7 == 1) {
-            var6[var9] = (unsigned short*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var15);
-            if (var6[var9] == NULL) {
+            CleanInvalidateCacheRange((const void*)(tintedPalettes[i]), paletteSize);
+            StageMemoryToVRAM(VRAMSubregion_TexturePalette, tintedPalettes[i], vramOffset, paletteSize, false, true);
+        } else if (tintMode == 1) {
+            tintedPalettes[i] = (unsigned short*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, paletteSize);
+            if (tintedPalettes[i] == NULL) {
                 continue;
             }
-            for (unsigned int var22 = 0; var22 < var15 / 2; var22++) {
-                var6[var9][var22] = arg2;
+            for (unsigned int j = 0; j < paletteSize / 2; j++) {
+                tintedPalettes[i][j] = color;
             }
-            CleanInvalidateCacheRange((const void*)(var6[var9]), var15);
-            StageMemoryToVRAM(VRAMSubregion_TexturePalette, var6[var9], var16, var15, false, true);
-        } else if (var7 == 2) {
-            var6[var9] = (unsigned short*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var15);
-            if (var6[var9] == NULL) {
+            CleanInvalidateCacheRange((const void*)(tintedPalettes[i]), paletteSize);
+            StageMemoryToVRAM(VRAMSubregion_TexturePalette, tintedPalettes[i], vramOffset, paletteSize, false, true);
+        } else if (tintMode == 2) {
+            tintedPalettes[i] = (unsigned short*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, paletteSize);
+            if (tintedPalettes[i] == NULL) {
                 continue;
             }
-            float var23 = var3 / 31.0f;
-            float var24 = var4 / 31.0f;
-            float var25 = var5 / 31.0f;
-            for (unsigned int var26 = 0; var26 < var15 / 2; var26++) {
-                unsigned short var27 = var14[var26];
-                unsigned short var28 = inline_ov017_0218f968(var27);
-                unsigned short var29 = inline_ov017_0218f968_2(var27);
-                unsigned short var30 = inline_ov017_0218f968_3(var27);
-                unsigned short var31 = var28 * var23;
-                unsigned short var32 = var29 * var24;
-                unsigned short var33 = var30 * var25;
-                var6[var9][var26] = var31 | (var32 << 5) | (var33 << 10);
+            float redScale = red / 31.0f;
+            float greenScale = green / 31.0f;
+            float blueScale = blue / 31.0f;
+            for (unsigned int j = 0; j < paletteSize / 2; j++) {
+                unsigned short scaleSourceColor = sourcePalette[j];
+                unsigned short sourceRed = inline_ov017_0218f968(scaleSourceColor);
+                unsigned short sourceGreen = inline_ov017_0218f968_2(scaleSourceColor);
+                unsigned short sourceBlue = inline_ov017_0218f968_3(scaleSourceColor);
+                unsigned short scaledRed = sourceRed * redScale;
+                unsigned short scaledGreen = sourceGreen * greenScale;
+                unsigned short scaledBlue = sourceBlue * blueScale;
+                tintedPalettes[i][j] = scaledRed | (scaledGreen << 5) | (scaledBlue << 10);
             }
-            CleanInvalidateCacheRange((const void*)(var6[var9]), var15);
-            StageMemoryToVRAM(VRAMSubregion_TexturePalette, var6[var9], var16, var15, false, true);
+            CleanInvalidateCacheRange((const void*)(tintedPalettes[i]), paletteSize);
+            StageMemoryToVRAM(VRAMSubregion_TexturePalette, tintedPalettes[i], vramOffset, paletteSize, false, true);
         }
     }
     UnlockStagedTextureVRAMCopying();
 
-    for (unsigned int var34 = 0; var34 < 13; var34++) {
-        if (var6[var34] != NULL) {
-            func_02012da4(&gMainHeap_02114e20, var6[var34]);
+    for (unsigned int j = 0; j < 13; j++) {
+        if (tintedPalettes[j] != NULL) {
+            func_02012da4(&gMainHeap_02114e20, tintedPalettes[j]);
         }
     }
 }

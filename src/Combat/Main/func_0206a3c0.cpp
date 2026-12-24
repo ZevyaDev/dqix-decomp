@@ -4,7 +4,6 @@
 #include "std_library_functions.h"
 
 #if defined(jpn)
-#define func_0206a3c0 func_0206bed8
 #define data_020f0934 data_020f0a2c
 #define data_020f093d data_020f0a54
 #define data_020f0943 data_020f0a5a
@@ -43,33 +42,33 @@ struct Struct_0206a3c0
 #else
     char unknown1_0_[0x838];
 #endif
-    int unknown_838_;
-    int unknown_83c_;
+    int npcIndex_838_;
+    int savedNPCFacing_83c_;
     int unknown_840_;
-    int unknown_844_;
+    int npcTargetFacing_844_;
     char unknown_848_[0x18];
-    int unknown_860_;
-    int unknown_864_;
+    int characterWidth_860_;
+    int lineHeight_864_;
     char unknown_868_[0x14];
-    unsigned short unknown_87c_;
+    unsigned short textColor_87c_;
 #if defined(jpn)
     char unknown_74e_[0x39];
 #else
     char unknown_87e_[0xdb];
 #endif
-    unsigned char unknown_959_;
+    unsigned char markTicksLeft_959_;
     char unknown_95a_[2];
-    unsigned char unknown_95c_;
+    unsigned char isQuestionMark_95c_;
 #if defined(jpn)
     char unknown_78b_[0x56];
 #else
     char unknown_95d_[0x54];
 #endif
-    unsigned char unknown_9b1_;
+    unsigned char isFrameVisible_9b1_;
     char unknown_9b2_[4];
-    unsigned char unknown_9b6_;
-    unsigned char unknown_9b7_;
-    unsigned char unknown_9b8_;
+    unsigned char isTurningNPC_9b6_;
+    unsigned char isMarkVisible_9b7_;
+    unsigned char isTextCentered_9b8_;
     char unknown_9b9_[2];
     unsigned char unknown_9bb_;
 };
@@ -80,7 +79,7 @@ struct Struct_0206a3c0_2
 #else
     char unknown1_0_[0x9a4];
 #endif
-    int unknown_9a4_;
+    int lineCount_9a4_;
 #if defined(jpn)
     char unknown_878_[0x788];
 #else
@@ -89,232 +88,231 @@ struct Struct_0206a3c0_2
     Struct_0206a3c0 unknown_1000_;
 };
 
-// JPN: func_0206bed8
-// USA: func_0206a3c0
-extern "C" ARM const char* func_0206a3c0(Struct_0206a3c0_2* arg0, const char* arg1)
+// JPN: ApplyMessageStartTags_0206a3c0
+// USA: ApplyMessageStartTags_0206a3c0
+extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* window, const char* text)
 {
-    unsigned char var0 = 1;
-    arg0->unknown_1000_.unknown_9b6_ = (unsigned char)var0;
-    GameObject* var1 = GameState::GetInstance()->GetUnknownGameObject();
-    NPC_0203dce4* var2 = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), arg0->unknown_1000_.unknown_838_);
-    if (var1 != NULL && var2 != NULL)
+    unsigned char isTagFound = 1;
+    window->unknown_1000_.isTurningNPC_9b6_ = (unsigned char)isTagFound;
+    GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+    NPC_0203dce4* npc = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), window->unknown_1000_.npcIndex_838_);
+    if (currentLeader != NULL && npc != NULL)
     {
-        Struct_0203de84 var3;
-        Struct_0203de84 var4;
-        Struct_0203de84 var5;
-        var3 = *(Struct_0203de84*)&var1->obj3D_.position_;
-        GetNPCPosition_020406f8(&var5, (NPC_0203de84_2*)var2);
-        var4 = var5;
-        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.unknown_0_[0] - var4.unknown_0_[0], var3.unknown_0_[2] - var4.unknown_0_[2]));
-        arg0->unknown_1000_.unknown_9b6_ = 1;
+        Struct_0203de84 leaderPosition;
+        Struct_0203de84 npcPosition;
+        Struct_0203de84 outPosition;
+        leaderPosition = *(Struct_0203de84*)&currentLeader->obj3D_.position_;
+        GetNPCPosition_020406f8(&outPosition, (NPC_0203de84_2*)npc);
+        npcPosition = outPosition;
+        window->unknown_1000_.npcTargetFacing_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(leaderPosition.unknown_0_[0] - npcPosition.unknown_0_[0], leaderPosition.unknown_0_[2] - npcPosition.unknown_0_[2]));
+        window->unknown_1000_.isTurningNPC_9b6_ = 1;
     }
-    arg0->unknown_1000_.unknown_959_ = 0;
-    arg0->unknown_1000_.unknown_9b7_ = 0;
-    while (var0)
+    window->unknown_1000_.markTicksLeft_959_ = 0;
+    window->unknown_1000_.isMarkVisible_9b7_ = 0;
+    while (isTagFound)
     {
-        if (StringStartsWith_020d857c((signed char*)arg1, (signed char*)data_020f0934))
+        if (StringStartsWith_020d857c((signed char*)text, (signed char*)data_020f0934))
         {
-            arg0->unknown_1000_.unknown_844_ = arg0->unknown_1000_.unknown_83c_;
-            arg0->unknown_1000_.unknown_9b6_ = 0;
-            arg1 += 8;
+            window->unknown_1000_.npcTargetFacing_844_ = window->unknown_1000_.savedNPCFacing_83c_;
+            window->unknown_1000_.isTurningNPC_9b6_ = 0;
+            text += 8;
         }
-        else if (StringStartsWith_020d857c((signed char*)arg1, (signed char*)data_020f093d))
+        else if (StringStartsWith_020d857c((signed char*)text, (signed char*)data_020f093d))
         {
-            arg0->unknown_1000_.unknown_959_ = 60;
-            arg0->unknown_1000_.unknown_9b7_ = 1;
-            arg0->unknown_1000_.unknown_95c_ = 0;
-            arg1 += 5;
+            window->unknown_1000_.markTicksLeft_959_ = 60;
+            window->unknown_1000_.isMarkVisible_9b7_ = 1;
+            window->unknown_1000_.isQuestionMark_95c_ = 0;
+            text += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 6, 0);
         }
-        else if (StringStartsWith_020d857c((signed char*)arg1, (signed char*)data_020f0943))
+        else if (StringStartsWith_020d857c((signed char*)text, (signed char*)data_020f0943))
         {
-            arg0->unknown_1000_.unknown_959_ = 60;
-            arg0->unknown_1000_.unknown_9b7_ = 1;
-            arg0->unknown_1000_.unknown_95c_ = 1;
-            arg1 += 5;
+            window->unknown_1000_.markTicksLeft_959_ = 60;
+            window->unknown_1000_.isMarkVisible_9b7_ = 1;
+            window->unknown_1000_.isQuestionMark_95c_ = 1;
+            text += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 28, 0);
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0949))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0949))
         {
-            unsigned char var6;
-            int var7 = 6;
-            int var8 = var7;
-            var6 = 0;
-            while (arg1[var8] != '>')
+            unsigned char isRectIncomplete;
+            int rectOffset = 6;
+            int rectTagEnd = rectOffset;
+            isRectIncomplete = 0;
+            while (text[rectTagEnd] != '>')
             {
-                if (arg1[var8] == 0) return arg1 + var8;
-                var8++;
+                if (text[rectTagEnd] == 0) return text + rectTagEnd;
+                rectTagEnd++;
             }
-            int var9 = ParseDecimal_02005a94(arg1 + 6);
-            while (arg1[var7] != ',')
+            int x = ParseDecimal_02005a94(text + 6);
+            while (text[rectOffset] != ',')
             {
-                if (arg1[var7] == '>')
+                if (text[rectOffset] == '>')
                 {
-                    arg1 += var7 + 1;
-                    var6 = 1;
+                    text += rectOffset + 1;
+                    isRectIncomplete = 1;
                     break;
                 }
-                var7++;
+                rectOffset++;
             }
-            if (var6) return arg1;
-            var7++;
-            int var10 = ParseDecimal_02005a94(arg1 + var7);
-            while (arg1[var7] != ',')
+            if (isRectIncomplete) return text;
+            rectOffset++;
+            int y = ParseDecimal_02005a94(text + rectOffset);
+            while (text[rectOffset] != ',')
             {
-                if (arg1[var7] == '>')
+                if (text[rectOffset] == '>')
                 {
-                    arg1 += var7 + 1;
-                    var6 = 1;
+                    text += rectOffset + 1;
+                    isRectIncomplete = 1;
                     break;
                 }
-                var7++;
+                rectOffset++;
             }
-            if (var6) return arg1;
-            var7++;
-            int var11 = ParseDecimal_02005a94(arg1 + var7);
-            while (arg1[var7] != ',')
+            if (isRectIncomplete) return text;
+            rectOffset++;
+            int width = ParseDecimal_02005a94(text + rectOffset);
+            while (text[rectOffset] != ',')
             {
-                if (arg1[var7] == '>')
+                if (text[rectOffset] == '>')
                 {
-                    arg1 += var7 + 1;
-                    var6 = 1;
+                    text += rectOffset + 1;
+                    isRectIncomplete = 1;
                     break;
                 }
-                var7++;
+                rectOffset++;
             }
-            if (var6) return arg1;
-            int var12 = ParseDecimal_02005a94(arg1 + (var7 + 1));
-            if (var9 < 0) var9 = 0;
-            if (var9 > 256) var9 = 256;
-            if (var10 < 0) var10 = 0;
-            if (var10 > 192) var10 = 192;
-            if (var11 < 0) var11 = 256 - var9;
-            if (var11 > 256) var11 = 256 - var9;
-            if (var12 < 0) var12 = 192 - var10;
-            if (var12 > 192) var12 = 192 - var10;
-            SetMessageWindowRect_02042b98(arg0, var9, var10, var11, var12);
-            arg1 += var8 + 1;
+            if (isRectIncomplete) return text;
+            int height = ParseDecimal_02005a94(text + (rectOffset + 1));
+            if (x < 0) x = 0;
+            if (x > 256) x = 256;
+            if (y < 0) y = 0;
+            if (y > 192) y = 192;
+            if (width < 0) width = 256 - x;
+            if (width > 256) width = 256 - x;
+            if (height < 0) height = 192 - y;
+            if (height > 192) height = 192 - y;
+            SetMessageWindowRect_02042b98(window, x, y, width, height);
+            text += rectTagEnd + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0950))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0950))
         {
-            arg0->unknown_1000_.unknown_9b1_ = 0;
-            arg1 += 5;
+            window->unknown_1000_.isFrameVisible_9b1_ = 0;
+            text += 5;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0956))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0956))
         {
-            arg0->unknown_1000_.unknown_9b8_ = 1;
-            arg1 += 5;
+            window->unknown_1000_.isTextCentered_9b8_ = 1;
+            text += 5;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f095c))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f095c))
         {
-            int var13 = 6;
-            int var14 = ParseDecimal_02005a94(arg1 + 6);
-            while (arg1[var13] != '>')
+            int lineCountTagEnd = 6;
+            int lineCount = ParseDecimal_02005a94(text + 6);
+            while (text[lineCountTagEnd] != '>')
             {
-                if (arg1[var13] == 0) return arg1 + var13;
-                var13++;
+                if (text[lineCountTagEnd] == 0) return text + lineCountTagEnd;
+                lineCountTagEnd++;
             }
-            if (var14 < 1) var14 = 1;
-            arg0->unknown_9a4_ = var14;
-            arg1 += var13 + 1;
+            if (lineCount < 1) lineCount = 1;
+            window->lineCount_9a4_ = lineCount;
+            text += lineCountTagEnd + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0963))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0963))
         {
-            int var15 = 6;
-            int var16 = var15;
-            while (arg1[var16] != '>')
+            int glyphSizeOffset = 6;
+            int glyphSizeTagEnd = glyphSizeOffset;
+            while (text[glyphSizeTagEnd] != '>')
             {
-                if (arg1[var16] == 0) return arg1 + var16;
-                var16++;
+                if (text[glyphSizeTagEnd] == 0) return text + glyphSizeTagEnd;
+                glyphSizeTagEnd++;
             }
-            int var17 = ParseDecimal_02005a94(arg1 + 6);
-            if (var17 <= 0) var17 = 12;
-            while (arg1[var15] != ',')
+            int characterWidth = ParseDecimal_02005a94(text + 6);
+            if (characterWidth <= 0) characterWidth = 12;
+            while (text[glyphSizeOffset] != ',')
             {
-                if (arg1[var15] == '>')
+                if (text[glyphSizeOffset] == '>')
                 {
-                    arg1 += var15 + 1;
+                    text += glyphSizeOffset + 1;
                     break;
                 }
-                var15++;
+                glyphSizeOffset++;
             }
-            int var18 = ParseDecimal_02005a94(arg1 + (var15 + 1));
-            if (var18 <= 0) var18 = 16;
-            arg0->unknown_1000_.unknown_860_ = var17;
-            arg0->unknown_1000_.unknown_864_ = var18;
-            arg1 += var16 + 1;
+            int lineHeight = ParseDecimal_02005a94(text + (glyphSizeOffset + 1));
+            if (lineHeight <= 0) lineHeight = 16;
+            window->unknown_1000_.characterWidth_860_ = characterWidth;
+            window->unknown_1000_.lineHeight_864_ = lineHeight;
+            text += glyphSizeTagEnd + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f096a))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f096a))
         {
-            int var19 = 7;
-            int var20 = var19;
-            while (arg1[var20] != '>')
+            int colorOffset = 7;
+            int colorTagEnd = colorOffset;
+            while (text[colorTagEnd] != '>')
             {
-                if (arg1[var20] == 0) return arg1 + var20;
-                var20++;
+                if (text[colorTagEnd] == 0) return text + colorTagEnd;
+                colorTagEnd++;
             }
-            unsigned char var21 = 0;
+            unsigned char isColorTagConsumed = 0;
 #if defined(jpn)
-            char var22[3] = {};
-            signed char var23 = 0;
-            memcpy(var22, arg1 + 7, 2);
-            for (; data_020e88a5[var23][0]; var23++) {
-                if (memcmp(var22, data_020e88a5[var23], 2) == 0) {
-                    arg0->unknown_1000_.unknown_87c_ = data_020e884a[var23];
-                    arg1 += var20 + 1;
-                    var21 = 1;
+            char colorCode[3] = {};
+            signed char colorIndex = 0;
+            memcpy(colorCode, text + 7, 2);
+            for (; data_020e88a5[colorIndex][0]; colorIndex++) {
+                if (memcmp(colorCode, data_020e88a5[colorIndex], 2) == 0) {
+                    window->unknown_1000_.textColor_87c_ = data_020e884a[colorIndex];
+                    text += colorTagEnd + 1;
+                    isColorTagConsumed = 1;
                     break;
                 }
             }
-            if (var21) continue;
+            if (isColorTagConsumed) continue;
 #endif
-            int var24 = ParseDecimal_02005a94(arg1 + 7);
-            if (var24 < 0) var24 = 255;
-            if (var24 > 255) var24 = 255;
-            while (arg1[var19] != ',')
+            int red = ParseDecimal_02005a94(text + 7);
+            if (red < 0) red = 255;
+            if (red > 255) red = 255;
+            while (text[colorOffset] != ',')
             {
-                if (arg1[var19] == '>')
+                if (text[colorOffset] == '>')
                 {
-                    arg1 += var19 + 1;
-                    var21 = 1;
+                    text += colorOffset + 1;
+                    isColorTagConsumed = 1;
                     break;
                 }
-                var19++;
+                colorOffset++;
             }
-            if (var21) continue;
-            var19++;
-            int var25 = ParseDecimal_02005a94(arg1 + var19);
-            if (var25 < 0) var25 = 255;
-            if (var25 > 255) var25 = 255;
-            while (arg1[var19] != ',')
+            if (isColorTagConsumed) continue;
+            colorOffset++;
+            int green = ParseDecimal_02005a94(text + colorOffset);
+            if (green < 0) green = 255;
+            if (green > 255) green = 255;
+            while (text[colorOffset] != ',')
             {
-                if (arg1[var19] == '>')
+                if (text[colorOffset] == '>')
                 {
-                    arg1 += var19 + 1;
-                    var21 = 1;
+                    text += colorOffset + 1;
+                    isColorTagConsumed = 1;
                     break;
                 }
-                var19++;
+                colorOffset++;
             }
-            if (var21) continue;
-            int var26 = ParseDecimal_02005a94(arg1 + (var19 + 1));
-            if (var26 < 0) var26 = 255;
-            if (var26 > 255) var26 = 255;
-            arg0->unknown_1000_.unknown_87c_ = (var24 >> 3) | ((var25 >> 3) << 5) | ((var26 >> 3) << 10);
-            arg1 += var20 + 1;
+            if (isColorTagConsumed) continue;
+            int blue = ParseDecimal_02005a94(text + (colorOffset + 1));
+            if (blue < 0) blue = 255;
+            if (blue > 255) blue = 255;
+            window->unknown_1000_.textColor_87c_ = (red >> 3) | ((green >> 3) << 5) | ((blue >> 3) << 10);
+            text += colorTagEnd + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0972))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0972))
         {
-            arg0->unknown_1000_.unknown_9bb_ = 0;
-            arg1 += 6;
+            window->unknown_1000_.unknown_9bb_ = 0;
+            text += 6;
         }
-        else var0 = 0;
+        else isTagFound = 0;
     }
-    return arg1;
+    return text;
 }
 
 #if defined(jpn)
-#undef func_0206a3c0
 #undef SetMessageWindowRect_02042b98
 #undef data_020f0934
 #undef data_020f093d

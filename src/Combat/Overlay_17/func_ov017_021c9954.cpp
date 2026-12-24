@@ -64,7 +64,7 @@ struct Struct_ov017_021c9954_7 {
     Struct_ov017_021c9954_6 pendingBattle_44ae_;
 };
 
-extern "C" void func_ov017_021b86f8(Struct_ov017_021c9954_2* arg0, int arg1, int arg2, int arg3);
+extern "C" void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021c9954_2* battleManager, int battleId, int isMessageShown, int isFieldMonsterKept);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
 extern "C" Struct_ov017_021c9954_3* func_ov017_021b8478(Struct_ov017_021c9954_2* arg0);
 extern "C" Struct_ov017_021c9954_3* func_ov017_021b8468(Struct_ov017_021c9954_2* arg0);
@@ -83,7 +83,7 @@ extern "C" ARM void EndBattle_ov017_021c9954(int battleId, int arg1, int isField
     Struct_ov017_021c9954_7* gameResources = (Struct_ov017_021c9954_7*)GetGameResources();
     Struct_ov017_021c9954* monster;
     Struct_ov017_021c9954_2* battleManager = gameResources->pBattleManager_3718_;
-    func_ov017_021b86f8(battleManager, battleId, 1, isFieldMonsterKept);
+    CancelBattleJoin_ov017_021b86f8(battleManager, battleId, 1, isFieldMonsterKept);
 
     monster = FindFieldMonsterById_ov017_021a278c(gameResources, battleId);
     if (monster != 0 && isFieldMonsterKept == 0) {

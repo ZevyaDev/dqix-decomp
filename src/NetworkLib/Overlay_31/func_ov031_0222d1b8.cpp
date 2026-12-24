@@ -14,7 +14,7 @@ extern "C" int LoadToMainObjStandardPalette(int, int, unsigned int);
 extern "C" void HideScreenLayers_ov031_0223cbbc(int, int);
 
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
-extern "C" ARM void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int buttonBarMode);
+extern "C" ARM void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int hasButtonBar);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 

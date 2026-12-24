@@ -21,7 +21,7 @@ extern "C" ARM void InitGameObject_02032e58(void *object) {
     gameObject->nodeIndex_b8_     = 0;
     gameObject->touchingMemberMask_c2_0_  = 0;
     gameObject->unknown_c1_0_  = 0;
-    gameObject->unknown_c3_     = 0;
+    gameObject->battleCooldown_c3_     = 0;
     gameObject->targetMoveStep_c6_     = 0;
     gameObject->idlePose_c1_4_ = 0;
     gameObject->unknown_c2_4_ = 0;
@@ -44,6 +44,6 @@ extern "C" ARM void InitGameObject_02032e58(void *object) {
     gameObject->isRemoteLeader_c1_2_ = 0;
     gameObject->isFadeOutPending_e0_3_ = 0;
     gameObject->hasMoveTarget_e0_4_ = 0;
-    gameObject->unknown_e0_5_ = 0;
+    gameObject->isSnappingToMoveTarget_e0_5_ = 0;
     gameObject->isTurnAnimated_c5_7_ = 0;
 }

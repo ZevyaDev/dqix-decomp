@@ -6,14 +6,14 @@
 #endif
 
 struct BattleJoinRecord_0207d7f4 { unsigned short unknown_0_; unsigned short battleZoneId_2_; unsigned int unknown_4_; unsigned int unknown_8_; };
-extern "C" int IsBattleJoinRecordComplete_0207d978(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
-extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
+extern "C" int IsBattleJoinRecordComplete_0207d978(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
+extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" void StartBattleWithMembers_ov017_021b848c(unsigned char* battleManager, signed char* joinedMembers, int ownerObjectIndex, int isJoiningLate, unsigned short battleZoneId, signed char surpriseSide, int isStartMessageShown, int scriptedBattleId);
 
 struct Struct_0207dcf0 {
-    unsigned short monsterId_0_;
+    unsigned short battleId_0_;
     unsigned short battleZoneId_2_;
     unsigned char memberJoinFlags_4_[4];
     unsigned char ownerObjectIndex_8_;
@@ -31,11 +31,11 @@ enum { Enum_0207dcf0_14104 = 0x3718 };
 #endif
 
 // USA: StartJoinedBattle_0207dcf0
-extern "C" ARM void StartJoinedBattle_0207dcf0(unsigned short monsterId) {
+extern "C" ARM void StartJoinedBattle_0207dcf0(unsigned short battleId) {
     struct BattleJoinRecord_0207d7f4* battleJoinTable = (struct BattleJoinRecord_0207d7f4*)&gBattleJoinTable_02108ea8;
-    if (!IsBattleJoinRecordComplete_0207d978(battleJoinTable, monsterId)) return;
+    if (!IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleId)) return;
 
-    struct BattleJoinRecord_0207d7f4* record = FindBattleJoinRecord_0207d9bc(battleJoinTable, monsterId);
+    struct BattleJoinRecord_0207d7f4* record = FindBattleJoinRecord_0207d9bc(battleJoinTable, battleId);
     if (!record) return;
 
     unsigned char* battleManager = *(unsigned char**)((char*)GetGameResources() + Enum_0207dcf0_14104);
@@ -56,7 +56,7 @@ extern "C" ARM void StartJoinedBattle_0207dcf0(unsigned short monsterId) {
     }
 
     struct Struct_0207dcf0 battleStartNotice;
-    battleStartNotice.monsterId_0_ = monsterId;
+    battleStartNotice.battleId_0_ = battleId;
     battleStartNotice.ownerObjectIndex_8_ = ((signed char*)record)[4];
     battleStartNotice.memberJoinFlags_4_[0] = ((signed char*)record)[8];
     battleStartNotice.memberJoinFlags_4_[1] = ((signed char*)record)[9];

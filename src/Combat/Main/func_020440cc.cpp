@@ -58,7 +58,7 @@ ARM int MessageWindow_02021b84::func_020440cc() {
         return 1;
     case 1:
         nextPageMarkerCounter_19ae_ = 0;
-        unknown_19af_ = 0;
+        isNextPageMarkerVisible_19af_ = 0;
         isCharacterDataClearPending_19cd_ = 1;
         unknown_40_ = 0;
         unknown_44_ = 0;

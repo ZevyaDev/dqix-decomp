@@ -83,7 +83,7 @@ extern "C" void func_020807c4(void*, int, short*, short*);
 extern "C" void* func_0203bd08();
 extern "C" unsigned int func_0203be4c(void*);
 extern "C" void func_02076988(int*, int, int);
-extern "C" void func_02075db0(Struct_02075db0*, int, int);
+extern "C" void DrawOBJSPRSprite_02075db0(Struct_02075db0*, int, int);
 
 struct KrakPotMenu_ov006_02157a60 {
 #if !defined(jpn)
@@ -289,6 +289,6 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
         arg0->unknown_3b8_.unknown_14_ = var10 + 0x1b8;
         arg0->unknown_3b8_.unknown_44_ = 0x37;
         func_02076988((int*)&arg0->unknown_3b8_, 0x1000, 0x1000);
-        func_02075db0((Struct_02075db0*)&arg0->unknown_3b8_, var7 + 8, var8 + 8);
+        DrawOBJSPRSprite_02075db0((Struct_02075db0*)&arg0->unknown_3b8_, var7 + 8, var8 + 8);
     }
 }

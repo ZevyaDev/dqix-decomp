@@ -20,7 +20,7 @@ struct PartyMember_0205faf4_11;
 struct PartyMemberData_0207cf30;
 
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" void* func_0207d6dc(SafeAllocator* arg0, int arg1, int arg2);
+extern "C" void* LoadItemContextItemTable_0207d6dc(SafeAllocator* itemContext, int itemIds, int itemIdCount);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int GetBagItemCount_020a0b3c(struct ItemBag_0207cf30_3* bag, int itemId);
 extern "C" int AddItemToBag_020a095c(struct ItemBag_0207cf30_4* bag, int itemId, int count);
@@ -50,7 +50,7 @@ struct ItemContext_0207cf30_2 {
 extern "C" ARM int AddItemToBagThenHeldItems_0207cf30(struct ItemContext_0207cf30_2* itemContext, short itemId, int count, int isOverflowToHeldItems) {
     int hasLoadedItemTable = 0;
     if (itemContext->pItemTable_2c_ == NULL) {
-        func_0207d6dc((SafeAllocator*)itemContext, (int)&itemId, 1);
+        LoadItemContextItemTable_0207d6dc((SafeAllocator*)itemContext, (int)&itemId, 1);
         hasLoadedItemTable = 1;
     }
     int result = 0;

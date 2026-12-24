@@ -137,7 +137,7 @@ struct Struct_ov003_02154af4_3 {
     int pSpriteList_e8_;
     int pSpriteSetMetatiles_ec_;
     unsigned char unknown_f0_[0xf8 - 0xf0];
-    unsigned short numMetatiles_f8_;
+    unsigned short metatileCount_f8_;
     unsigned char unknown_fa_[0xfc - 0xfa];
     unsigned char isSubScreen_fc_;
     unsigned char unknown_fd_[0x100 - 0xfd];
@@ -186,14 +186,14 @@ struct Struct_ov006_0215a5fc_2 {
 };
 
 // USA: LoadKrakPotMenu_ov006_0215a5fc
-extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krakPotMenu) {
+extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu) {
     Struct_ov006_0215a5fc_2 scratch;
     GetResources_0200fb8c((int*)GameState::GetInstance());
     void* backgroundLoader = BackgroundLoader::GetInstance();
-    unsigned char step = krakPotMenu->step_390_;
+    unsigned char step = menu->step_390_;
 
     if (step == 0) {
-        if ((krakPotMenu->flags_394_ & 2) == 0) {
+        if ((menu->flags_394_ & 2) == 0) {
             PlayMusic_0209c3b4((Struct_0209c3b4_2*)&gMusicManager_02109bf4, 8);
         }
         func_020c54a4(0, 0, 0, 0);
@@ -201,47 +201,47 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
         ClearLoadedFontSets_02094b40(fontLoader);
         RequestFontLoad_02094b34(fontLoader, 0x6c, 0x1fd, 0, 0);
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 1) {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) != 0) {
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            menu->step_390_ = menu->step_390_ + 1;
         }
     }
     else if (step == 2) {
-        krakPotMenu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_0216026c, data_ov006_02160286, data_ov006_021615ce);
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_0216026c, data_ov006_02160286, data_ov006_021615ce);
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 3) {
-        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(krakPotMenu->loadTaskId_354_) != 0) {
-            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(krakPotMenu->loadTaskId_354_, &scratch.pStringFileData_40_, &scratch.stringFileSize_3c_);
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(menu->loadTaskId_354_) != 0) {
+            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(menu->loadTaskId_354_, &scratch.pStringFileData_40_, &scratch.stringFileSize_3c_);
             if (scratch.pStringFileData_40_ != 0) {
-                void* allocators = krakPotMenu->unknown_c_;
+                void* allocators = menu->unknown_c_;
                 ((SafeAllocator*)((char*)allocators + 0x14))->Reset();
-                ((StringList*)((StringTable_0201099c_14*)((char*)krakPotMenu + REGIONAL_OFFSET(0x14c, 0x158))))->Reset();
-                ((StringList*)((char*)krakPotMenu + REGIONAL_OFFSET(0x14c, 0x158)))->LoadFromMemory((SafeAllocator*)((char*)allocators + 0x14), (const void*)(scratch.pStringFileData_40_), scratch.stringFileSize_3c_);
+                ((StringList*)((StringTable_0201099c_14*)((char*)menu + REGIONAL_OFFSET(0x14c, 0x158))))->Reset();
+                ((StringList*)((char*)menu + REGIONAL_OFFSET(0x14c, 0x158)))->LoadFromMemory((SafeAllocator*)((char*)allocators + 0x14), (const void*)(scratch.pStringFileData_40_), scratch.stringFileSize_3c_);
             }
-            ((BackgroundLoader*)backgroundLoader)->RemoveTask(krakPotMenu->loadTaskId_354_);
-            krakPotMenu->loadTaskId_354_ = -1;
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            ((BackgroundLoader*)backgroundLoader)->RemoveTask(menu->loadTaskId_354_);
+            menu->loadTaskId_354_ = -1;
+            menu->step_390_ = menu->step_390_ + 1;
         }
     }
     else if (step == 4) {
-        krakPotMenu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_02160297, data_ov006_021602ab, data_ov006_021615e8);
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_02160297, data_ov006_021602ab, data_ov006_021615e8);
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 5) {
-        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(krakPotMenu->loadTaskId_354_) != 0) {
-            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(krakPotMenu->loadTaskId_354_, &scratch.pRecipeFileData_38_, &scratch.recipeFileSize_34_);
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(menu->loadTaskId_354_) != 0) {
+            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(menu->loadTaskId_354_, &scratch.pRecipeFileData_38_, &scratch.recipeFileSize_34_);
             if (scratch.pRecipeFileData_38_ != 0) {
-                void* allocator = krakPotMenu->unknown_c_;
+                void* allocator = menu->unknown_c_;
                 ((SafeAllocator*)allocator)->Reset();
-                ResetAlchemyRecipeList_02071be8((Struct_02071be8*)((char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c)));
-                LoadAlchemyRecipeList_02071c00((int)((char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c)), (unsigned int)allocator, (Struct_02013fb4*)scratch.pRecipeFileData_38_, (int)scratch.recipeFileSize_34_);
+                ResetAlchemyRecipeList_02071be8((Struct_02071be8*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)));
+                LoadAlchemyRecipeList_02071c00((int)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), (unsigned int)allocator, (Struct_02013fb4*)scratch.pRecipeFileData_38_, (int)scratch.recipeFileSize_34_);
             }
-            ((BackgroundLoader*)backgroundLoader)->RemoveTask(krakPotMenu->loadTaskId_354_);
-            krakPotMenu->loadTaskId_354_ = -1;
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            ((BackgroundLoader*)backgroundLoader)->RemoveTask(menu->loadTaskId_354_);
+            menu->loadTaskId_354_ = -1;
+            menu->step_390_ = menu->step_390_ + 1;
         }
     }
     else if (step == 6) {
@@ -252,21 +252,21 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
         *(volatile unsigned short*)0x0400100e = (*(volatile unsigned short*)0x0400100e & 0x43) | 0x1300;
         memset(GetSubBG0ScreenBase(), 0, 0x800);
         *(volatile unsigned int*)0x04001010 = 0;
-        ((SafeAllocator*)((char*)krakPotMenu->unknown_c_ + 0x3c))->Reset();
-        ((BGLayer*)((BGLayer_02020cb8*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54))))->Reset();
-        ((BGLayer*)((unsigned char*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54))))->ConfigureTextMode(0);
-        krakPotMenu->screenAndBGIndex_70_ = (unsigned char)((krakPotMenu->screenAndBGIndex_70_ & ~0xf) | 1);
-        krakPotMenu->screenAndBGIndex_70_ = (unsigned char)((krakPotMenu->screenAndBGIndex_70_ & ~0xf0) | 0x30);
-        ((BGLayer*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54)))->SetPriority(3);
-        ((BGLayer*)((BGLayer_02020cb8_5*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54))))->SetOffset(0, 0);
-        ((BGLayer*)((BGLayer_0204b12c*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54))))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)((char*)krakPotMenu->unknown_c_ + 0x3c)));
-        ((BGLayer*)((BGLayer_0204af38*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54))))->AllocateSprites(REGIONAL_OFFSET(3, 7), (SafeAllocator*)((SafeAllocator*)((char*)krakPotMenu->unknown_c_ + 0x3c)));
-        krakPotMenu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile(data_ov006_021602bb, (SafeAllocator*)0);
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        ((SafeAllocator*)((char*)menu->unknown_c_ + 0x3c))->Reset();
+        ((BGLayer*)((BGLayer_02020cb8*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->Reset();
+        ((BGLayer*)((unsigned char*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->ConfigureTextMode(0);
+        menu->screenAndBGIndex_70_ = (unsigned char)((menu->screenAndBGIndex_70_ & ~0xf) | 1);
+        menu->screenAndBGIndex_70_ = (unsigned char)((menu->screenAndBGIndex_70_ & ~0xf0) | 0x30);
+        ((BGLayer*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54)))->SetPriority(3);
+        ((BGLayer*)((BGLayer_02020cb8_5*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->SetOffset(0, 0);
+        ((BGLayer*)((BGLayer_0204b12c*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)((char*)menu->unknown_c_ + 0x3c)));
+        ((BGLayer*)((BGLayer_0204af38*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->AllocateSprites(REGIONAL_OFFSET(3, 7), (SafeAllocator*)((SafeAllocator*)((char*)menu->unknown_c_ + 0x3c)));
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->QueueLoadFile(data_ov006_021602bb, (SafeAllocator*)0);
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 7) {
-        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(krakPotMenu->loadTaskId_354_) != 0) {
-            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(krakPotMenu->loadTaskId_354_, &scratch.pBGPacData_2c_, &scratch.bgPacSize_28_);
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(menu->loadTaskId_354_) != 0) {
+            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(menu->loadTaskId_354_, &scratch.pBGPacData_2c_, &scratch.bgPacSize_28_);
             void* fileData;
             int fileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)scratch.pBGPacData_2c_));
             int i;
@@ -276,7 +276,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
                 if (i == 0) {
                     int j;
                     for (j = 0; j < 2; j++) {
-                        unsigned char* layer = (unsigned char*)krakPotMenu->unknown_1c_ + (j << 5);
+                        unsigned char* layer = (unsigned char*)menu->unknown_1c_ + (j << 5);
                         ((BGLayer*)((BGLayer_02020cb8*)layer))->Reset();
                         ((BGLayer*)((unsigned char*)layer))->ConfigureTextMode(0);
                         Struct_ov006_0215a5fc* screenAndBGIndex = (Struct_ov006_0215a5fc*)(layer + 0x1c);
@@ -284,147 +284,147 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
                         screenAndBGIndex->bgIndex_0_4_ = (unsigned char)(j + 1);
                         ((BGLayer*)((BGLayer_02020cb8_5*)layer))->SetOffset(0, 0);
                         ((BGLayer*)(layer))->SetPriority(j + 1);
-                        ((BGLayer*)((BGLayer_0204b12c*)layer))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)((char*)krakPotMenu->unknown_c_ + 0x3c)));
-                        ((BGLayer*)layer)->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)((char*)krakPotMenu->unknown_c_ + 0x3c), scratch.bgFileSize_24_);
+                        ((BGLayer*)((BGLayer_0204b12c*)layer))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)((char*)menu->unknown_c_ + 0x3c)));
+                        ((BGLayer*)layer)->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)((char*)menu->unknown_c_ + 0x3c), scratch.bgFileSize_24_);
                     }
                 }
                 else {
-                    ((BGLayer*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54)))->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)((char*)krakPotMenu->unknown_c_ + 0x3c), scratch.bgFileSize_24_);
+                    ((BGLayer*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54)))->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)((char*)menu->unknown_c_ + 0x3c), scratch.bgFileSize_24_);
                 }
                 }
             }
-            ((BGLayer*)((BGLayer_02020cb8_2*)((char*)krakPotMenu + REGIONAL_OFFSET(0x4c, 0x54))))->CleanCacheAndUploadIndexBuffer((const void*)(0));
-            ((BackgroundLoader*)backgroundLoader)->RemoveTask(krakPotMenu->loadTaskId_354_);
-            krakPotMenu->loadTaskId_354_ = -1;
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            ((BGLayer*)((BGLayer_02020cb8_2*)((char*)menu + REGIONAL_OFFSET(0x4c, 0x54))))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            ((BackgroundLoader*)backgroundLoader)->RemoveTask(menu->loadTaskId_354_);
+            menu->loadTaskId_354_ = -1;
+            menu->step_390_ = menu->step_390_ + 1;
         }
     }
     else if (step == 8) {
-        void* allocators = krakPotMenu->unknown_c_;
+        void* allocators = menu->unknown_c_;
         ((SafeAllocator*)((char*)allocators + 0x50))->Reset();
         unsigned int i;
         for (i = 0; i < 7; i = (i + 1) & 0xff) {
-            void* textWindow = (char*)krakPotMenu->unknown_20_ + i * 0xe0;
+            void* textWindow = (char*)menu->unknown_20_ + i * 0xe0;
             InitTextWindow_0204c684(textWindow);
-            SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)textWindow, (SafeAllocator*)((char*)allocators + 0x50), (int)krakPotMenu->unknown_8_, 0x600);
-            *(unsigned int*)((char*)textWindow + 4) = (unsigned int)krakPotMenu->unknown_1c_;
+            SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)textWindow, (SafeAllocator*)((char*)allocators + 0x50), (int)menu->unknown_8_, 0x600);
+            *(unsigned int*)((char*)textWindow + 4) = (unsigned int)menu->unknown_1c_;
         }
-        krakPotMenu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_021602d2, data_ov006_021602e7, data_ov006_02161617);
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_021602d2, data_ov006_021602e7, data_ov006_02161617);
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 9) {
-        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(krakPotMenu->loadTaskId_354_) != 0) {
-            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(krakPotMenu->loadTaskId_354_, &scratch.pLayoutFileData_20_, &scratch.layoutFileSize_1c_);
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(menu->loadTaskId_354_) != 0) {
+            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(menu->loadTaskId_354_, &scratch.pLayoutFileData_20_, &scratch.layoutFileSize_1c_);
             if (scratch.pLayoutFileData_20_ != 0) {
-                void* allocators = krakPotMenu->unknown_c_;
+                void* allocators = menu->unknown_c_;
                 ((SafeAllocator*)((char*)allocators + 0x78))->Reset();
-                ResetLayout_ov023_021e20c0((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100));
-                LoadLayout_ov023_021e20f0((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100), (char*)allocators + 0x78, scratch.pLayoutFileData_20_, scratch.layoutFileSize_1c_);
-                unsigned char* group = (unsigned char*)FindLayoutGroup_ov006_02157368((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100), 1);
+                ResetLayout_ov023_021e20c0((char*)menu + REGIONAL_OFFSET(0xf8, 0x100));
+                LoadLayout_ov023_021e20f0((char*)menu + REGIONAL_OFFSET(0xf8, 0x100), (char*)allocators + 0x78, scratch.pLayoutFileData_20_, scratch.layoutFileSize_1c_);
+                unsigned char* group = (unsigned char*)FindLayoutGroup_ov006_02157368((char*)menu + REGIONAL_OFFSET(0xf8, 0x100), 1);
                 if (group != 0) {
                     group[0x16] = (unsigned char)(group[0x16] & ~1);
                 }
-                group = (unsigned char*)FindLayoutGroup_ov006_02157368((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100), 0x23);
+                group = (unsigned char*)FindLayoutGroup_ov006_02157368((char*)menu + REGIONAL_OFFSET(0xf8, 0x100), 0x23);
                 if (group != 0) {
                     group[0x16] = (unsigned char)(group[0x16] & ~1);
                 }
-                group = (unsigned char*)FindLayoutGroup_ov006_02157368((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100), 0x24);
+                group = (unsigned char*)FindLayoutGroup_ov006_02157368((char*)menu + REGIONAL_OFFSET(0xf8, 0x100), 0x24);
                 if (group != 0) {
                     group[0x16] = (unsigned char)(group[0x16] & ~1);
                 }
             }
-            ((BackgroundLoader*)backgroundLoader)->RemoveTask(krakPotMenu->loadTaskId_354_);
-            krakPotMenu->loadTaskId_354_ = -1;
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            ((BackgroundLoader*)backgroundLoader)->RemoveTask(menu->loadTaskId_354_);
+            menu->loadTaskId_354_ = -1;
+            menu->step_390_ = menu->step_390_ + 1;
         }
     }
     else if (step == 0xa) {
-        ((OBJSpriteSet*)((char*)((char*)krakPotMenu + REGIONAL_OFFSET(0xa4, 0xac))))->Reset();
-        krakPotMenu->isSubScreen_fc_ = 1;
-        krakPotMenu->pSpriteSetMetatiles_ec_ = (int)krakPotMenu->pMetatiles_24_;
-        krakPotMenu->numMetatiles_f8_ = 0x1d;
-        krakPotMenu->pSpriteList_e8_ = *(int*)((char*)krakPotMenu->unknown_18_ + 0x20);
-        krakPotMenu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_021602f8, data_ov006_0216030a, data_ov006_0216162c);
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        ((OBJSpriteSet*)((char*)((char*)menu + REGIONAL_OFFSET(0xa4, 0xac))))->Reset();
+        menu->isSubScreen_fc_ = 1;
+        menu->pSpriteSetMetatiles_ec_ = (int)menu->pMetatiles_24_;
+        menu->metatileCount_f8_ = 0x1d;
+        menu->pSpriteList_e8_ = *(int*)((char*)menu->unknown_18_ + 0x20);
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_021602f8, data_ov006_0216030a, data_ov006_0216162c);
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 0xb) {
-        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(krakPotMenu->loadTaskId_354_) != 0) {
-            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(krakPotMenu->loadTaskId_354_, &scratch.pSpritePacData_14_, &scratch.spritePacSize_10_);
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(menu->loadTaskId_354_) != 0) {
+            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(menu->loadTaskId_354_, &scratch.pSpritePacData_14_, &scratch.spritePacSize_10_);
             void* allocators;
             int fileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)scratch.pSpritePacData_14_));
-            allocators = krakPotMenu->unknown_c_;
+            allocators = menu->unknown_c_;
             ((SafeAllocator*)((char*)allocators + 0x8c))->Reset();
             int i;
             for (i = 0; i < fileCount; i++) {
                 void* spriteFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)scratch.pSpritePacData_14_), i, (const char**)(&scratch.pSpriteFileName_18_), (unsigned int*)(&scratch.spriteFileSize_c_));
                 if (spriteFileData != 0) {
-                ((OBJSpriteSet*)((char*)krakPotMenu + REGIONAL_OFFSET(0xa4, 0xac)))->LoadFromNitroFile((void*)(spriteFileData), (unsigned int)((void*)scratch.spriteFileSize_c_), (SafeAllocator*)((char*)allocators + 0x8c));
+                ((OBJSpriteSet*)((char*)menu + REGIONAL_OFFSET(0xa4, 0xac)))->LoadFromNitroFile((void*)(spriteFileData), (unsigned int)((void*)scratch.spriteFileSize_c_), (SafeAllocator*)((char*)allocators + 0x8c));
                 }
             }
-            ((BackgroundLoader*)backgroundLoader)->RemoveTask(krakPotMenu->loadTaskId_354_);
-            krakPotMenu->loadTaskId_354_ = -1;
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            ((BackgroundLoader*)backgroundLoader)->RemoveTask(menu->loadTaskId_354_);
+            menu->loadTaskId_354_ = -1;
+            menu->step_390_ = menu->step_390_ + 1;
             int metatileIndex;
             for (metatileIndex = 0; metatileIndex < 8; metatileIndex++) {
-                *((unsigned char*)krakPotMenu->pMetatiles_24_ + (metatileIndex + 0x12) * 0x28 + 0x22) = 0x18;
+                *((unsigned char*)menu->pMetatiles_24_ + (metatileIndex + 0x12) * 0x28 + 0x22) = 0x18;
             }
         }
     }
     else if (step == 0xc) {
-        krakPotMenu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_02160318, data_ov006_0216032e, data_ov006_02161641);
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        menu->loadTaskId_354_ = ((BackgroundLoader*)backgroundLoader)->REGION_LOAD(data_ov006_02160318, data_ov006_0216032e, data_ov006_02161641);
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 0xd) {
-        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(krakPotMenu->loadTaskId_354_) != 0) {
-            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(krakPotMenu->loadTaskId_354_, &scratch.pItemNameFileData_8_, &scratch.itemNameFileSize_4_);
+        if (((BackgroundLoader*)backgroundLoader)->GetTaskStatus(menu->loadTaskId_354_) != 0) {
+            ((BackgroundLoader*)backgroundLoader)->GetLoadedFileByID(menu->loadTaskId_354_, &scratch.pItemNameFileData_8_, &scratch.itemNameFileSize_4_);
             if (scratch.pItemNameFileData_8_ != 0) {
-                void* allocators = krakPotMenu->unknown_c_;
+                void* allocators = menu->unknown_c_;
                 ((SafeAllocator*)((char*)allocators + 0x28))->Reset();
 #if defined(jpn)
-                ((StringList*)((StringTable_0201099c_14*)((char*)krakPotMenu + REGIONAL_OFFSET(0x164, 0x170))))->Reset();
-                ((StringList*)((char*)krakPotMenu + REGIONAL_OFFSET(0x164, 0x170)))->LoadFromMemory((SafeAllocator*)((char*)allocators + 0x28), (const void*)(scratch.pItemNameFileData_8_), scratch.itemNameFileSize_4_);
+                ((StringList*)((StringTable_0201099c_14*)((char*)menu + REGIONAL_OFFSET(0x164, 0x170))))->Reset();
+                ((StringList*)((char*)menu + REGIONAL_OFFSET(0x164, 0x170)))->LoadFromMemory((SafeAllocator*)((char*)allocators + 0x28), (const void*)(scratch.pItemNameFileData_8_), scratch.itemNameFileSize_4_);
 #else
-                InitNounTable_020e526c((char*)krakPotMenu + REGIONAL_OFFSET(0x164, 0x170));
-                LoadNounTable_020e5604((char*)krakPotMenu + REGIONAL_OFFSET(0x164, 0x170), (char*)allocators + 0x28, scratch.pItemNameFileData_8_, scratch.itemNameFileSize_4_);
+                InitNounTable_020e526c((char*)menu + REGIONAL_OFFSET(0x164, 0x170));
+                LoadNounTable_020e5604((char*)menu + REGIONAL_OFFSET(0x164, 0x170), (char*)allocators + 0x28, scratch.pItemNameFileData_8_, scratch.itemNameFileSize_4_);
 #endif
             }
-            ((BackgroundLoader*)backgroundLoader)->RemoveTask(krakPotMenu->loadTaskId_354_);
-            krakPotMenu->loadTaskId_354_ = -1;
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            ((BackgroundLoader*)backgroundLoader)->RemoveTask(menu->loadTaskId_354_);
+            menu->loadTaskId_354_ = -1;
+            menu->step_390_ = menu->step_390_ + 1;
         }
     }
     else if (step == 0xe) {
-        void* allocators = krakPotMenu->unknown_c_;
+        void* allocators = menu->unknown_c_;
         ((SafeAllocator*)((char*)allocators + 0x64))->Reset();
-        ResetMenuLayout_0207f84c(krakPotMenu->pMenuLayout_14_);
+        ResetMenuLayout_0207f84c(menu->pMenuLayout_14_);
 #if defined(jpn)
-        func_02080654((Struct_0207f914*)krakPotMenu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02161657);
+        func_02080654((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02161657);
 #else
-        func_0207f914((Struct_0207f914*)krakPotMenu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02160340, (int)data_ov006_02160359);
+        func_0207f914((Struct_0207f914*)menu->pMenuLayout_14_, (unsigned int)allocators + 0x64, (int)data_ov006_02160340, (int)data_ov006_02160359);
 #endif
-        krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+        menu->step_390_ = menu->step_390_ + 1;
     }
     else if (step == 0xf) {
-        int loadStatus = UpdateMenuLayoutLoad_0207f9f4(krakPotMenu->pMenuLayout_14_);
+        int loadStatus = UpdateMenuLayoutLoad_0207f9f4(menu->pMenuLayout_14_);
         if (loadStatus == 0) {
-            krakPotMenu->step_390_ = krakPotMenu->step_390_ + 1;
+            menu->step_390_ = menu->step_390_ + 1;
         }
         if (loadStatus < 0) {
-            krakPotMenu->state_38f_ = 0xc;
+            menu->state_38f_ = 0xc;
         }
     }
     else if (step == 0x10) {
-        func_020810a0(krakPotMenu->pMenuLayout_14_, 1);
+        func_020810a0(menu->pMenuLayout_14_, 1);
         {
-            MenuLayout_0207f7f0* menuLayout = krakPotMenu->pMenuLayout_14_;
-            menuLayout->pBGLayers_2c_ = krakPotMenu->unknown_1c_;
+            MenuLayout_0207f7f0* menuLayout = menu->pMenuLayout_14_;
+            menuLayout->pBGLayers_2c_ = menu->unknown_1c_;
             menuLayout->bgLayerCount_38_ = 2;
         }
-        SetMenuLayoutWindowArray_0207f7f0(krakPotMenu->pMenuLayout_14_, krakPotMenu->unknown_20_, 7);
-        krakPotMenu->pMenuLayout_14_->windowBGIndex_3a_ = 1;
+        SetMenuLayoutWindowArray_0207f7f0(menu->pMenuLayout_14_, menu->unknown_20_, 7);
+        menu->pMenuLayout_14_->windowBGIndex_3a_ = 1;
 #if !defined(jpn)
-        CenterMenuLayoutText_0208108c(krakPotMenu->pMenuLayout_14_, 0x20);
-        CenterMenuLayoutText_0208108c(krakPotMenu->pMenuLayout_14_, 0x3e);
+        CenterMenuLayoutText_0208108c(menu->pMenuLayout_14_, 0x20);
+        CenterMenuLayoutText_0208108c(menu->pMenuLayout_14_, 0x3e);
 #endif
         volatile unsigned short* bgControl = (volatile unsigned short*)0x04001008;
         bgControl[0] = bgControl[0] & ~3;
@@ -433,40 +433,40 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
         bgControl[3] = (bgControl[3] & ~3) | 3;
         *(volatile unsigned int*)0x04001000 = (*(volatile unsigned int*)0x04001000 & ~0x1f00) | 0x1f00;
         ColorEffect_ConfigureAlphaBlend((unsigned int*)((char*)bgControl + 0x48), 4, 0x18, 0xa, 6);
-        func_ov006_02158de0(krakPotMenu);
-        krakPotMenu->state_38f_ = 1;
-        krakPotMenu->step_390_ = 0;
-        func_ov006_02153744((char*)krakPotMenu + REGIONAL_OFFSET(0x6c, 0x74), (char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c), (void*)krakPotMenu->pRecipeStates_38_, 0x1d8 - 1);
-        func_02071ffc((Struct_02071ffc_4*)((char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c)), -1, -1, 0, 0, (short*)((char*)krakPotMenu + 0x35c));
+        func_ov006_02158de0(menu);
+        menu->state_38f_ = 1;
+        menu->step_390_ = 0;
+        func_ov006_02153744((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), (char*)menu + REGIONAL_OFFSET(0x140, 0x14c), (void*)menu->pRecipeStates_38_, 0x1d8 - 1);
+        func_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), -1, -1, 0, 0, (short*)((char*)menu + 0x35c));
         scratch.recipeCount_0_ = 0;
-        func_02071ffc((Struct_02071ffc_4*)((char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c)), krakPotMenu->categoryFilter_384_, krakPotMenu->subcategoryFilter_385_, krakPotMenu->sortOrder_386_, 0x10, &scratch.recipeCount_0_);
-        int firstRecipe = krakPotMenu->pListFirstRecipe_14c_;
-        krakPotMenu->pFirstRecipe_2c_ = firstRecipe;
-        krakPotMenu->pPageFirstRecipe_30_ = firstRecipe;
-        func_ov006_02158cac(krakPotMenu);
-        SetKrakPotRecipeStates_ov006_02153c60((char*)krakPotMenu + REGIONAL_OFFSET(0x6c, 0x74), krakPotMenu->pRecipeStates_38_, 0x1d7);
-        SetKrakPotRecipeList_ov006_0215373c((char*)krakPotMenu + REGIONAL_OFFSET(0x6c, 0x74), (char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c));
-        if ((krakPotMenu->flags_394_ & 2) == 0) {
-            SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)krakPotMenu->pMenuLayout_14_, 0, 1);
-            SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)krakPotMenu->pMenuLayout_14_, 1, 1);
-            OpenMenuLayoutWindow_020813ec(krakPotMenu->pMenuLayout_14_, 0);
-            OpenMenuLayoutWindow_020813ec(krakPotMenu->pMenuLayout_14_, 1);
-            Struct_ov006_02158478* textWindow = (Struct_ov006_02158478*)FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)krakPotMenu->pMenuLayout_14_, 1);
+        func_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &scratch.recipeCount_0_);
+        int firstRecipe = menu->pListFirstRecipe_14c_;
+        menu->pFirstRecipe_2c_ = firstRecipe;
+        menu->pPageFirstRecipe_30_ = firstRecipe;
+        func_ov006_02158cac(menu);
+        SetKrakPotRecipeStates_ov006_02153c60((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), menu->pRecipeStates_38_, 0x1d7);
+        SetKrakPotRecipeList_ov006_0215373c((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), (char*)menu + REGIONAL_OFFSET(0x140, 0x14c));
+        if ((menu->flags_394_ & 2) == 0) {
+            SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)menu->pMenuLayout_14_, 0, 1);
+            SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)menu->pMenuLayout_14_, 1, 1);
+            OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 0);
+            OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 1);
+            Struct_ov006_02158478* textWindow = (Struct_ov006_02158478*)FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 1);
             if (textWindow != 0) {
                 textWindow->characterAdvanceOverride_b8_ = 0xc;
                 textWindow->lineAdvanceOverride_ba_ = 0x10;
             }
 #if defined(jpn)
-            void* var30 = ((void*)((StringList*)((Struct_0201099c_3*)((char*)krakPotMenu + REGIONAL_OFFSET(0x14c, 0x158))))->GetString(0));
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)krakPotMenu->pMenuLayout_14_, 1, (int)var30);
+            void* var30 = ((void*)((StringList*)((Struct_0201099c_3*)((char*)menu + REGIONAL_OFFSET(0x14c, 0x158))))->GetString(0));
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 1, (int)var30);
 #else
             __clear(scratch.textBuffer_44_, 0x400);
             void* messageWindow = GetMessageWindow_020421a0();
-            void* questionText = ((void*)((StringList*)((Struct_0201099c_3*)((char*)krakPotMenu + REGIONAL_OFFSET(0x14c, 0x158))))->GetString(0));
+            void* questionText = ((void*)((StringList*)((Struct_0201099c_3*)((char*)menu + REGIONAL_OFFSET(0x14c, 0x158))))->GetString(0));
             func_02046608(messageWindow, 0xc, questionText, scratch.textBuffer_44_, 0xe3, 0, 1);
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)krakPotMenu->pMenuLayout_14_, 1, (int)scratch.textBuffer_44_);
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 1, (int)scratch.textBuffer_44_);
 #endif
-            OpenMenuLayoutWindow_020813ec(krakPotMenu->pMenuLayout_14_, 1);
+            OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 1);
         }
     }
 }

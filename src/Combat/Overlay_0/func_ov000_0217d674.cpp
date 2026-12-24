@@ -23,7 +23,7 @@ struct Struct_ov000_02178d28_2 {
     char unknown_1d69_[2];
     signed char memberListRow_1d6b_;
     char unknown_1d6c_[2];
-    unsigned char unknown_1d6e_;
+    unsigned char weaponTypeRow_1d6e_;
     char unknown_1d6f_[3];
     unsigned short flags_1d72_;
 };
@@ -61,7 +61,7 @@ extern "C" ARM void UpdateBattleEquipmentMemberList_ov000_0217d674(Struct_ov000_
     if (IsBattleMenuConfirmPressed_ov000_0217c594(battleUI, 0) != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         int memberIndex = battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_];
-        battleUI->unknown_1d6e_ = 0;
+        battleUI->weaponTypeRow_1d6e_ = 0;
         battleUI->unknown_68_ = func_020dd3cc(memberIndex);
         battleUI->unknown_68_ = func_ov000_0217c514(memberIndex, battleUI->unknown_68_);
         if (battleUI->unknown_68_ == 0) {

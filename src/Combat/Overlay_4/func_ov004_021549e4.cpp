@@ -11,7 +11,7 @@ extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov00
 extern "C" unsigned short GetMenuGridCursorColumn_ov023_021f9bc0(struct MenuGrid_ov004_021549e4_4* grid);
 extern "C" unsigned int GetMenuGridCell_ov023_021f9b6c(struct MenuGrid_ov004_021549e4_3* grid, unsigned int row, unsigned int column);
 extern "C" void* FindMenuWindowForText_ov023_021f9cb8(void* grid, void* menu, void* textObject);
-extern "C" void func_ov023_021f88b8(void* arg0, void* arg1, int arg2);
+extern "C" void HighlightMenuTextLabel_ov023_021f88b8(void* window, void* menu, int textLabelId);
 extern "C" void func_ov004_02153e20(void*);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -97,7 +97,7 @@ extern "C" ARM int ToggleWardrobeSortOrder_ov004_021549e4(void* menu) {
         if (func_ov023_021f6f10(textObject) == 8) {
             void* window = FindMenuWindowForText_ov023_021f9cb8(gridObject, menu, textObject);
             if (window) {
-                func_ov023_021f88b8(window, menu, 0x8000);
+                HighlightMenuTextLabel_ov023_021f88b8(window, menu, 0x8000);
             }
         }
     }

@@ -37,7 +37,7 @@ extern "C" void RemoveLocalWirelessPlayer_0202c21c(struct LocalWireless_0202b2f0
 
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" void func_ov003_02171e1c(void*, void*);
-extern "C" int func_0205e488(void* arg0);
+extern "C" int AreAllOutgoingPacketsSent_0205e488(void* packetQueue);
 
 // USA: func_ov003_02171764
 extern "C" ARM void func_ov003_02171764(char* arg0) {
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov003_02171764(char* arg0) {
         arg0[0] = 4;
     }
 
-    if (func_0205e488(var2) != 0) {
+    if (AreAllOutgoingPacketsSent_0205e488(var2) != 0) {
         *(int*)(arg0 + Enum_ov003_02171764_1824) = 1;
     }
 }

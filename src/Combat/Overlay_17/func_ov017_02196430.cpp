@@ -140,7 +140,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 struct BattleJoinRecord_0207d7f4;
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c();
-extern "C" Struct_ov017_02196430_6* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
+extern "C" Struct_ov017_02196430_6* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void func_ov017_02196c08(unsigned char* arg0);
 extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(Struct_ov017_02196430_5* request, int monsterIndex);

@@ -23,7 +23,7 @@ struct Struct_ov003_02154af4_3 {
  void* unknown_0_; void* pVocationDisplay_4_; short* unknown_8_; char unknown_c_[0x18-0xc]; Struct_ov003_02154af4_2* unknown_18_; void* unknown_1c_;
  char unknown_20_[0x80-0x20]; char keyRepeat_80_[0xc]; unsigned short key_8c_; unsigned char keyEvent_8e_;
  char unknown_8f_[Enum_ov003_02154af4_400-0x8f]; Struct_ov003_02154af4 lastMemberStats_190_[4]; int taskID_1d0_; int unknown_1d4_; int cursorMoveFlags_1d8_; unsigned int numTicks_1dc_;
- char unknown_1e0_[6]; short windowId_1e6_; short currentTextId_1e8_; short unknown_1ea_; short messageIds_1ec_, messageIds_1ee_;
+ char unknown_1e0_[6]; short windowId_1e6_; short currentTextId_1e8_; short unknown_1ea_; short messageId_1ec_, nextMessageId_1ee_;
  char unknown_1f0_[8]; unsigned char state_1f8_, step_1f9_; char unknown_1fa_[2]; unsigned int menuFlags_1fc_; int unknown_200_; int pAccoladeDisplay_204_;
  char unknown_208_[0x334-0x204]; unsigned char isChangeInProgress_338_, isDisconnectPending_339_, isHostDisconnected_33a_;
 };
@@ -62,12 +62,12 @@ extern "C" ARM int UpdateAbbeyMenu_ov003_02154af4(Struct_ov003_02154af4_3* abbey
   if(abbey->unknown_8_) *abbey->unknown_8_=-1;
   abbey->unknown_8_=0;
   ResetMessageWindow_02043204(GetMessageWindow_020421a0());
-  abbey->messageIds_1ee_=-1; abbey->messageIds_1ec_=abbey->messageIds_1ee_;
+  abbey->nextMessageId_1ee_=-1; abbey->messageId_1ec_=abbey->nextMessageId_1ee_;
   if(abbey->unknown_1c_ && IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)abbey->unknown_1c_)) CloseYesNoWindow_020e25e8((YesNoWindow_020e25e8*)abbey->unknown_1c_);
   abbey->state_1f8_=6; abbey->step_1f9_=0; abbey->isDisconnectPending_339_=0;
  }
  if(!abbey->pAccoladeDisplay_204_) func_ov003_021537d4(abbey->pVocationDisplay_4_,ticks);
- if(abbey->messageIds_1ec_>=0) { UpdateAbbeyMessage_ov003_021552b8(abbey); return 0; }
+ if(abbey->messageId_1ec_>=0) { UpdateAbbeyMessage_ov003_021552b8(abbey); return 0; }
  if(abbey->state_1f8_) GetMessageWindow_020421a0()[Enum_ov003_02154af4_6574]=0;
  Struct_ov003_02154af4_2* menuLayout=abbey->unknown_18_;
  if(menuLayout) {

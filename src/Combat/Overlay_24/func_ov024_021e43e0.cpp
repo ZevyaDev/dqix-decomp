@@ -6,21 +6,21 @@
 struct Struct_ov024_021e43e0 { char unknown_0_[0x10]; void* pBattle_10_; };
 struct Struct_ov024_021e43e0_2 {
 	char unknown_0_[0x14];
-	unsigned int unknown_14_0_ : 7;
-	unsigned int unknown_14_7_ : 7;
+	unsigned int enemyHitChance_14_0_ : 7;
+	unsigned int minHitChance_14_7_ : 7;
 	unsigned int unknown_15_6_ : 18;
 	char unknown_18_[0x32 - 0x18];
-	short unknown_32_;
+	short dazzleType_32_;
 };
 struct Struct_ov024_021e43e0_3 {
 	char unknown_0_[0x14];
-	int unknown_14_;
+	int statusFlags_14_;
 	char unknown_18_[0x22 - 0x18];
 	unsigned short unknown_22_0_ : 6;
-	unsigned short unknown_22_6_ : 3;
+	unsigned short dazzleType_22_6_ : 3;
 	unsigned short unknown_23_1_ : 7;
 	char unknown_24_[0x46 - 0x24];
-	unsigned char unknown_46_;
+	unsigned char dazzleSusceptibility_46_;
 };
 
 extern "C" int func_02088840(unsigned char* arg0);
@@ -36,37 +36,37 @@ static inline int inline_ov000_02169850(int arg0) {
 	return arg0 >= 0 && arg0 <= 3;
 }
 
-// USA: func_ov024_021e43e0
-extern "C" ARM unsigned long long func_ov024_021e43e0(struct Struct_ov024_021e43e0* arg0, int arg1, int arg2, struct Struct_ov024_021e43e0_2* arg3, int arg4) {
-	if (arg4 <= 0) return 0;
-	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-	if (!var0) return 0;
-	int var1 = NextRandomMax((struct Random*)arg0->pBattle_10_, 100);
-	float var2;
-	if (inline_ov000_02169850(arg1)) {
-		var2 = arg3->unknown_14_7_;
+// USA: ApplyDazzleStatus_ov024_021e43e0
+extern "C" ARM unsigned long long ApplyDazzleStatus_ov024_021e43e0(struct Struct_ov024_021e43e0* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e43e0_2* action, int amount) {
+	if (amount <= 0) return 0;
+	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+	if (!target) return 0;
+	int roll = NextRandomMax((struct Random*)actionRunner->pBattle_10_, 100);
+	float hitChance;
+	if (inline_ov000_02169850(attackerIndex)) {
+		hitChance = action->minHitChance_14_7_;
 	} else {
-		var2 = arg3->unknown_14_0_;
+		hitChance = action->enemyHitChance_14_0_;
 	}
-	struct Struct_ov024_021e43e0_3* var3 = (struct Struct_ov024_021e43e0_3*)var0->currentStats_;
-	float var4 = var2 * (var3->unknown_46_ / 100.0f);
-	int var5 = 0;
-	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var6;
-	var6.unknown_0_ = 0;
-	var6.unknown_4_ = 0;
-	int var7 = arg3->unknown_32_;
-	if (func_02088840((unsigned char*)var0->currentStats_) && var1 < var4) {
-		var5 = func_ov024_021e9198(arg0, arg2, var7, 1);
-		if (!var5) var5 = 0xf5;
-		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021e43e0_3*)var0->currentStats_)->unknown_14_, 0x40)) {
-			SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var6, 0x2b);
+	struct Struct_ov024_021e43e0_3* stats = (struct Struct_ov024_021e43e0_3*)target->currentStats_;
+	float chance = hitChance * (stats->dazzleSusceptibility_46_ / 100.0f);
+	int messageId = 0;
+	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;
+	resultFlags.unknown_0_ = 0;
+	resultFlags.unknown_4_ = 0;
+	int dazzleType = action->dazzleType_32_;
+	if (func_02088840((unsigned char*)target->currentStats_) && roll < chance) {
+		messageId = func_ov024_021e9198(actionRunner, targetIndex, dazzleType, 1);
+		if (!messageId) messageId = 0xf5;
+		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)actionRunner, ((struct Struct_ov024_021e43e0_3*)target->currentStats_)->statusFlags_14_, 0x40)) {
+			SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2b);
 		}
-		SetDazzle_02088854((unsigned char*)var0->currentStats_);
-		((struct Struct_ov024_021e43e0_3*)var0->currentStats_)->unknown_22_6_ = (unsigned char)var7;
+		SetDazzle_02088854((unsigned char*)target->currentStats_);
+		((struct Struct_ov024_021e43e0_3*)target->currentStats_)->dazzleType_22_6_ = (unsigned char)dazzleType;
 	}
-	void* var8 = AddExtraTargetResult_ov024_021e8ca0((struct ActionRunner_ov024_021e2bd0*)arg0, var5);
-	if (var8) {
-		SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var8, var0, 0, 0, 0, 0);
+	void* extraResult = AddExtraTargetResult_ov024_021e8ca0((struct ActionRunner_ov024_021e2bd0*)actionRunner, messageId);
+	if (extraResult) {
+		SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, extraResult, target, 0, 0, 0, 0);
 	}
 	return 0;
 }

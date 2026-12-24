@@ -12,20 +12,20 @@ struct Struct_0207964c {
     unsigned char unknown_c1_0_ : 2;
 };
 
-// USA: func_0207964c
-extern "C" ARM void func_0207964c(unsigned char* arg0) {
-    if (arg0[0x17d] & 8) {
-        GameState* var0 = GameState::GetInstance();
-        int var1 = func_020795cc(arg0);
-        unsigned char* var2 = (unsigned char*)var0->GetPartyMemberByIndex(var1);
-        if (var2 != NULL) {
-            if (!(((struct Struct_0207964c*)var2)->unknown_c1_0_ & 1)) {
-                int var3 = ((Object3D*)var2)->GetRadius() / 4 + ((Object3D*)arg0)->GetRadius() / 2;
-                Vector3fix var4 = ((Object3D*)var2)->GetPointInFront(var3);
-                int var5 = *(int*)(var2 + 0x54) + 0x3244;
-                int var6 = fix32ReduceAngle0To2Pi(var5);
-                *(Vector3i*)((int*)(arg0 + 0x44)) = *(Vector3i const*)((int*)&var4);
-                SetFacingInstantly_02033874((struct Struct_02033834*)arg0, var6);
+// USA: PlaceSummonedMonsterBeforeMember_0207964c
+extern "C" ARM void PlaceSummonedMonsterBeforeMember_0207964c(unsigned char* monster) {
+    if (monster[0x17d] & 8) {
+        GameState* gameState = GameState::GetInstance();
+        int memberIndex = func_020795cc(monster);
+        unsigned char* member = (unsigned char*)gameState->GetPartyMemberByIndex(memberIndex);
+        if (member != NULL) {
+            if (!(((struct Struct_0207964c*)member)->unknown_c1_0_ & 1)) {
+                int distance = ((Object3D*)member)->GetRadius() / 4 + ((Object3D*)monster)->GetRadius() / 2;
+                Vector3fix position = ((Object3D*)member)->GetPointInFront(distance);
+                int angle = *(int*)(member + 0x54) + 0x3244;
+                int facing = fix32ReduceAngle0To2Pi(angle);
+                *(Vector3i*)((int*)(monster + 0x44)) = *(Vector3i const*)((int*)&position);
+                SetFacingInstantly_02033874((struct Struct_02033834*)monster, facing);
             }
         }
     }

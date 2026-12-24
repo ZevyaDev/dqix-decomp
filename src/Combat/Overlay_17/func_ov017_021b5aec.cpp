@@ -54,7 +54,7 @@ extern "C" void EndPotOrBarrelLoot_ov017_021b5a30(Struct_ov017_021b5aec_2* task)
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);
-extern "C" void func_0207d538(Struct_ov017_021b5aec* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void CollectLoot_0207d538(Struct_ov017_021b5aec* itemContext, int lootType, int itemIdOrGoldAmount, int message, int isNameLoadedById);
 extern "C" void func_ov017_021b6174(int arg0, int arg1, int arg2);
 extern "C" void func_ov017_021cfde0(unsigned short arg0, unsigned short arg1, unsigned short arg2);
 
@@ -96,7 +96,7 @@ extern "C" ARM int CollectPotOrBarrelLoot_ov017_021b5aec(Struct_ov017_021b5aec_2
                 ResetItemContext_0207cbe8((char*)&itemContext);
                 ResetItemContext_0207cbe8((char*)&itemContext);
                 itemContext.pItemTable_2c_ = (char*)zone + Enum_ov017_021b5aec_10068;
-                func_0207d538(&itemContext, container->lootType, container->itemIDOrRank, task->textBuffer_3c_, 1);
+                CollectLoot_0207d538(&itemContext, container->lootType, container->itemIDOrRank, task->textBuffer_3c_, 1);
                 task->itemIdOrGoldAmount_12_ = container->itemIDOrRank;
             }
         }

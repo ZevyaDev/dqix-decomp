@@ -46,7 +46,7 @@ struct Struct_ov017_021a6c2c_6 {
 };
 struct Struct_ov017_021a6c2c {
     unsigned char animName_0_; char unknown_1_[15]; unsigned char animationFlags_10_;
-    unsigned char isFixedView_11_0_:1, isViewRelative_11_1_:1, isClipped_11_2_:1, unknown_11_3_:1, unknown_11_4_:1, unknown_11_5_:1, unknown_11_6_:1, unknown_11_7_:1;
+    unsigned char isFixedView_11_0_:1, isViewRelative_11_1_:1, isClipped_11_2_:1, isLoopDisabled_11_3_:1, isLifetimeOverridden_11_4_:1, isKeptAlive_11_5_:1, isWrappedWithShip_11_6_:1, isWrappedWithStarflight_11_7_:1;
     unsigned short startDelay_12_; short parentObjectIndex_14_, parentBoneIndex_16_, lifetime_18_, soundEffectIndex_1a_, soundEffectTime_1c_, unknown_1e_;
     int velocity_20_[3]; Vector3fix position_2c_; int rotation_38_[3]; Vector3fix scale_44_;
 };
@@ -146,8 +146,8 @@ extern "C" ARM void UpdateStarflightBoardingTask_ov017_021a6c2c(Struct_ov017_021
             params[i].scale_44_.x = 0x1000; params[i].scale_44_.y = 0x1000; params[i].scale_44_.z = 0x1000;
             Struct_ov017_021a6c2c* memberParams = &params[i];
             Vector3fix* memberPosition = &member->obj3D_.position_;
-            memberParams->isFixedView_11_0_ = 0; memberParams->isViewRelative_11_1_ = 0; memberParams->isClipped_11_2_ = 1; memberParams->unknown_11_3_ = 0;
-            memberParams->unknown_11_4_ = 0; memberParams->unknown_11_5_ = 0; memberParams->unknown_11_6_ = 0; memberParams->unknown_11_7_ = 0;
+            memberParams->isFixedView_11_0_ = 0; memberParams->isViewRelative_11_1_ = 0; memberParams->isClipped_11_2_ = 1; memberParams->isLoopDisabled_11_3_ = 0;
+            memberParams->isLifetimeOverridden_11_4_ = 0; memberParams->isKeptAlive_11_5_ = 0; memberParams->isWrappedWithShip_11_6_ = 0; memberParams->isWrappedWithStarflight_11_7_ = 0;
             memberParams->position_2c_ = *memberPosition;
             memberParams->scale_44_ = member->obj3D_.GetScale();
             PlayEffect_02057fb4(effectManager, 13, memberParams);

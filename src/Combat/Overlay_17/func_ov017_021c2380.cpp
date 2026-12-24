@@ -25,7 +25,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int func_020340d4(Struct_020340d4* arg0);
 extern "C" void func_020340c4(Struct_020340c4* arg0);
 extern "C" void func_020340b4(Struct_020340b4* arg0);
-extern "C" int func_0203402c(Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 extern "C" void func_02034044(unsigned char* arg0, int arg1);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -53,7 +53,7 @@ extern "C" ARM int TryDropObjectIntoPitfall_ov017_021c2380(int diggerObjectIndex
         hasNotLeftOwnPit = func_020340d4((Struct_020340d4*)object);
         func_020340c4((Struct_020340c4*)object);
     }
-    if (func_0203402c((Struct_0203402c*)object)) {
+    if (IsInPitfall_0203402c((Struct_0203402c*)object)) {
         return 0;
     }
     if (partyMember != NULL && IsOnLadder_02039d7c((char*)partyMember)) {

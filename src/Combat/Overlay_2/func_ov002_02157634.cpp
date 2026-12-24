@@ -35,7 +35,7 @@ struct Struct_ov002_02157634_8 {
     int unknown_4_;
     unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 2;
-    unsigned int unknown_9_2_ : 2;
+    unsigned int usableContexts_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
     int unknown_c_;
     int unknown_10_;
@@ -253,7 +253,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
             }
             struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c((char*)actionTables, actionId);
             if (actionData != 0) {
-                if (actionData->unknown_9_2_ & 1) {
+                if (actionData->usableContexts_9_2_ & 1) {
                     menu->itemUseFlags_1c85_.isUsableInField_0_0_ = 1;
                 }
                 menu->effect_1c83_ = actionData->effect_18_5_;

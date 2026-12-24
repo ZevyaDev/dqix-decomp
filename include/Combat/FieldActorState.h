@@ -8,11 +8,11 @@ struct FieldMonster_02076a8c_2 {
     GameObject_02032e58 gameObject_0_;
     int state_130_;
     int previousState_134_;
-    unsigned char unknown_138_;
+    unsigned char moveType_138_;
     unsigned char speedLevel_139_;
     unsigned char detectionMode_13a_;
-    unsigned char unknown_13b_;
-    unsigned char unknown_13c_;
+    unsigned char strongTargetReaction_13b_;
+    unsigned char weakTargetReaction_13c_;
     unsigned char unknown_13d_[3];
     int unknown_140_;
     int unknown_144_;

@@ -11,7 +11,7 @@ struct GameResources;
 void SetBrightness(GameResources*, int, int);
 int IsBrightnessTransitionActive(GameResources*);
 
-extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* model);
+extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* characterModel);
 extern "C" void func_ov023_021e4c18(void* arg0);
 extern "C" void RotateEquipMenuModel_ov023_021e463c(void* equipMenu, int tickCount);
 extern "C" void SwapInNextEquipMenuModel_ov023_021e447c(void* equipMenu);

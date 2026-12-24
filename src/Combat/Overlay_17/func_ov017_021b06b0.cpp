@@ -30,7 +30,7 @@ extern "C" void func_ov017_021d2184(unsigned char);
 extern "C" Struct_ov017_021b06b0_2* func_020120a0(char*, unsigned int);
 extern "C" void func_ov017_021d360c(int, unsigned char, unsigned short, Vector3fix16);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(int, int, int, int);
-extern "C" int func_0205e488(void*);
+extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
 extern "C" void func_ov017_021cdc24(unsigned char, unsigned int);
 extern "C" void func_ov017_021d22d4(unsigned char, unsigned short, void*);
 struct Struct_ov017_021b06b0 { unsigned int sendOffset_0_; char unknown_4_[0x18 - 0x4]; };
@@ -59,7 +59,7 @@ extern "C" ARM unsigned char SendWorldStateToJoiningPlayer_ov017_021b06b0(Struct
         else QueueShipPositionPacket_ov017_021d1a18(zone->shipZoneId_2786_, zone->shipFeatureId_2784_, 0, 0);
         joinTask->sendStep_25_ = 1;
     } else if (joinTask->sendStep_25_ == 1) {
-        if (func_0205e488(packetQueue)) {
+        if (AreAllOutgoingPacketsSent_0205e488(packetQueue)) {
             inline_ov017_021b06b0().sendOffset_0_ = 0;
             joinTask->sendStep_25_ = 2;
         }
@@ -73,7 +73,7 @@ extern "C" ARM unsigned char SendWorldStateToJoiningPlayer_ov017_021b06b0(Struct
         }
         joinTask->sendStep_25_ = 3;
     } else if (joinTask->sendStep_25_ == 3) {
-        if (func_0205e488(packetQueue)) {
+        if (AreAllOutgoingPacketsSent_0205e488(packetQueue)) {
             if (inline_ov017_021b06b0().sendOffset_0_ >= 253) {
                 inline_ov017_021b06b0().sendOffset_0_ = 0;
                 joinTask->sendStep_25_ = 4;
@@ -89,7 +89,7 @@ extern "C" ARM unsigned char SendWorldStateToJoiningPlayer_ov017_021b06b0(Struct
         }
         joinTask->sendStep_25_ = 5;
     } else if (joinTask->sendStep_25_ == 5) {
-        if (func_0205e488(packetQueue)) {
+        if (AreAllOutgoingPacketsSent_0205e488(packetQueue)) {
             if (inline_ov017_021b06b0().sendOffset_0_ >= 736) return 11;
             joinTask->sendStep_25_ = 4;
         }

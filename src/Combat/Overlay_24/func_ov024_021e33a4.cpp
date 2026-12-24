@@ -12,12 +12,12 @@ struct Struct_ov024_021e2bd0_4 {
     char unknown_0_[0x14];
     unsigned int statusFlags_14_;
     char unknown_18_[0x2f];
-    unsigned char unknown_47_;
+    unsigned char sleepSusceptibility_47_;
 };
 struct Struct_ov024_021e303c {
     char unknown_0_[0x14];
-    unsigned int unknown_14_0_ : 7;
-    unsigned int unknown_14_7_ : 7;
+    unsigned int enemyHitChance_14_0_ : 7;
+    unsigned int minHitChance_14_7_ : 7;
     unsigned int unknown_15_6_ : 18;
 };
 union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; unsigned long long unknown1_0_; };
@@ -32,34 +32,34 @@ extern "C" void* AddExtraTargetResult_ov024_021e8ca0(ActionRunner_ov024_021e2bd0
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
 extern "C" void func_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
 
-// USA: func_ov024_021e33a4
-extern "C" ARM unsigned long long func_ov024_021e33a4(Struct_ov024_021e2bd0_3* arg0, int arg1, int arg2, Struct_ov024_021e303c* arg3, int arg4) {
-    if (arg4 <= 0) return 0;
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
-    if (((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_47_ == 0) return 0;
-    if (!func_0208830c((unsigned char*)var0->currentStats_)) return 0;
-    int var1 = NextRandomMax(arg0->pBattle_10_, 100);
-    float var2 = 100.0f;
-    if (!arg0->pTarget_c_->isCriticalHit_1c_7_) {
-        int var3;
-        if (arg1 >= 0 && arg1 <= 3) var3 = 1; else var3 = 0;
-        if (var3) var2 = (float)arg3->unknown_14_7_;
-        else var2 = (float)arg3->unknown_14_0_;
-        var2 *= (float)((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_47_ / 100.0f;
+// USA: ApplySleepStatus_ov024_021e33a4
+extern "C" ARM unsigned long long ApplySleepStatus_ov024_021e33a4(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* action, int amount) {
+    if (amount <= 0) return 0;
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->sleepSusceptibility_47_ == 0) return 0;
+    if (!func_0208830c((unsigned char*)target->currentStats_)) return 0;
+    int roll = NextRandomMax(actionRunner->pBattle_10_, 100);
+    float chance = 100.0f;
+    if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
+        int isPartyAttacker;
+        if (attackerIndex >= 0 && attackerIndex <= 3) isPartyAttacker = 1; else isPartyAttacker = 0;
+        if (isPartyAttacker) chance = (float)action->minHitChance_14_7_;
+        else chance = (float)action->enemyHitChance_14_0_;
+        chance *= (float)((Struct_ov024_021e2bd0_4*)target->currentStats_)->sleepSusceptibility_47_ / 100.0f;
     }
-    if ((float)var1 >= var2) return 0;
-    int var4 = SelectSleepMessage_ov024_021e929c((Struct_ov024_021dbd84_6*)arg0, arg2, 1);
-    Struct_ov024_021e2bd0_6 var5;
-    var5.unknown_0_ = 0;
-    var5.highBits_4_ = 0;
-    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((Struct_ov024_021e2bd0_4*)var0->currentStats_)->statusFlags_14_, 0x10))
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x2b);
-    int var6 = HasTension_ov024_021da998((Struct_ov024_021da670_6*)var0);
-    SetSleep_02088338((unsigned char*)var0->currentStats_);
-    SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0xe);
-    void* var7 = AddExtraTargetResult_ov024_021e8ca0((ActionRunner_ov024_021e2bd0*)arg0, var4);
-    if (var7) SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var7, var0, 0, 0, 0, 0);
-    if (var6) func_ov024_021e8cfc(arg0, var0, 0, 0);
-    return var5.unknown1_0_;
+    if ((float)roll >= chance) return 0;
+    int messageId = SelectSleepMessage_ov024_021e929c((Struct_ov024_021dbd84_6*)actionRunner, targetIndex, 1);
+    Struct_ov024_021e2bd0_6 resultFlags;
+    resultFlags.unknown_0_ = 0;
+    resultFlags.highBits_4_ = 0;
+    if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)actionRunner, ((Struct_ov024_021e2bd0_4*)target->currentStats_)->statusFlags_14_, 0x10))
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2b);
+    int hasTension = HasTension_ov024_021da998((Struct_ov024_021da670_6*)target);
+    SetSleep_02088338((unsigned char*)target->currentStats_);
+    SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0xe);
+    void* extraResult = AddExtraTargetResult_ov024_021e8ca0((ActionRunner_ov024_021e2bd0*)actionRunner, messageId);
+    if (extraResult) SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, extraResult, target, 0, 0, 0, 0);
+    if (hasTension) func_ov024_021e8cfc(actionRunner, target, 0, 0);
+    return resultFlags.unknown1_0_;
 }

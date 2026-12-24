@@ -110,7 +110,7 @@ struct Struct_ov023_021f454c_6 {
     int isTreasureMapDropped_6e24_;
     unsigned short treasureMapItemId_6e28_;
     unsigned char treasureMapType_6e2a_;
-    unsigned char treasureMapLegacyBossId_6e2b_;
+    unsigned char treasureMapLegacyBossID_6e2b_;
     unsigned short isTreasureMapLegacy_6e2c_;
 };
 
@@ -203,7 +203,7 @@ extern "C" ARM void RollBattleDrops_ov023_021f454c(struct Struct_ov023_021f454c_
                         battleScene->isTreasureMapDropped_6e24_ = 1;
                         battleScene->treasureMapItemId_6e28_ = treasureMap->treasureItemIDs_[k];
                         battleScene->treasureMapType_6e2a_ = treasureMapInfo[0];
-                        battleScene->treasureMapLegacyBossId_6e2b_ = treasureMapInfo[1];
+                        battleScene->treasureMapLegacyBossID_6e2b_ = treasureMapInfo[1];
                         battleScene->isTreasureMapLegacy_6e2c_ = *(unsigned short*)&treasureMapInfo[2];
                     }
                     continue;

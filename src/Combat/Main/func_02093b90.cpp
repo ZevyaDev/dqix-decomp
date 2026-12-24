@@ -43,7 +43,7 @@ struct Struct_02093b90_2 {
     int unknown_340_;
     float unknown_344_;
     unsigned char text_348_[TEXT_LEN_02093b90];
-    unsigned char unknown_3c8_0_:7, isMainScreenOnBottom_3c8_7_:1;
+    unsigned char unknown_3c8_0_:7, isSubScreen_3c8_7_:1;
     unsigned char isRunning_3c9_0_:1, unknown_3c9_1_:7;
     unsigned char displayTicks_3ca_;
     signed char noticeCount_3cb_;
@@ -62,8 +62,8 @@ extern "C" void SetOAMUploadEnabled_0203be58(char*, int, int);
 extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void func_020941b0(Struct_02093b90_2*);
-extern "C" int func_020941f8(Struct_02093b90_2*);
-extern "C" int func_020943dc(Struct_02093b90_2*);
+extern "C" int LoadWirelessSignalSprites_020941f8(Struct_02093b90_2*);
+extern "C" int LoadNoticeText_020943dc(Struct_02093b90_2*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" int GetOBJCharBoundaryShift_0209378c(int);
 extern "C" int GetOBJVRAMSize_020937f0(int);
@@ -90,25 +90,25 @@ extern "C" ARM void UpdateNoticeQueue_02093b90(Struct_02093b90_2* noticeQueue, i
     }
     if (!noticeQueue->isRunning_3c9_0_) return;
     unsigned char isMainScreenOnBottom = IsMainScreenOnBottom_020938cc();
-    if (noticeQueue->isMainScreenOnBottom_3c8_7_ != isMainScreenOnBottom) {
+    if (noticeQueue->isSubScreen_3c8_7_ != isMainScreenOnBottom) {
         func_020941b0(noticeQueue);
-        noticeQueue->isMainScreenOnBottom_3c8_7_ = isMainScreenOnBottom;
+        noticeQueue->isSubScreen_3c8_7_ = isMainScreenOnBottom;
         return;
     }
     if (IsBrightnessOutsideValidRange(GetGameResources(), true)) {
         func_020941b0(noticeQueue);
         return;
     }
-    if (func_020941f8(noticeQueue)) return;
+    if (LoadWirelessSignalSprites_020941f8(noticeQueue)) return;
     noticeQueue->unknown_344_ += 0.2f;
     if (6.28f <= noticeQueue->unknown_344_) noticeQueue->unknown_344_ -= 6.28f;
     if (noticeQueue->noticeCount_3cb_ <= 0) return;
-    if (func_020943dc(noticeQueue)) return;
+    if (LoadNoticeText_020943dc(noticeQueue)) return;
     if (func_02046708(globalFlags, 0x8000)) return;
     if (noticeQueue->text_348_[0]) {
         void* characterData = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x800);
         if (!characterData) return;
-        int isSubScreen = noticeQueue->isMainScreenOnBottom_3c8_7_;
+        int isSubScreen = noticeQueue->isSubScreen_3c8_7_;
         if (characterData) {
           unsigned char* text = inline_02093b90(noticeQueue);
           if (text) {
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateNoticeQueue_02093b90(Struct_02093b90_2* noticeQueue, i
     if (displayDuration>=noticeQueue->displayTicks_3ca_) return;
     void* blankCharacterData = AllocateRoundedSize_02012d88(&gMainHeap_02114e20,0x800);
     if (blankCharacterData) {
-        int isSubScreen=noticeQueue->isMainScreenOnBottom_3c8_7_;
+        int isSubScreen=noticeQueue->isSubScreen_3c8_7_;
         if (blankCharacterData) {
             int objVRAMSize=GetOBJVRAMSize_020937f0(isSubScreen);
             if (objVRAMSize) {

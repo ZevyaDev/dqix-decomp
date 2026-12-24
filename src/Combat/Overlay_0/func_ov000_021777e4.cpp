@@ -52,7 +52,7 @@ struct Struct_ov000_021777e4_3 {
     unsigned char memberIndices_1d74_[8];
 };
 
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" Struct_ov000_021777e4_2* func_02053c6c(unsigned char* arg0);
@@ -100,7 +100,7 @@ extern "C" ARM void BuildTacticsMemberListText_ov000_021777e4(Struct_ov000_02177
     memberListRow = battleUI->memberListRow_1d6b_;
     entryIndex = 0;
 
-    if (func_ov000_0217542c(battleUI)) {
+    if (HasCursorFrame_ov000_0217542c(battleUI)) {
         AppendFrameTag_02041c08(buffer, memberListRow, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(buffer, memberListRow);

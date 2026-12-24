@@ -48,7 +48,7 @@ struct Struct_ov003_02165278_2 {
 extern "C" void* func_020d6c00(void);
 extern "C" Struct_ov003_02165278* GetNoticeQueue_020936f8(void);
 extern "C" void func_ov003_021612c0(struct Struct_ov003_02165278_2* arg0);
-extern "C" int func_ov003_02161344(struct Struct_ov003_02165278_2* arg0);
+extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(struct Struct_ov003_02165278_2* pattyMenu);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         func_ov003_021612c0(arg0);
         arg0->unknown_4a4_++;
     } else if (var2 == 0xd) {
-        int var4 = func_ov003_02161344(arg0);
+        int var4 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);
         if (var4 != -1) {
             if (var4 != 1) {
                 return;
@@ -130,7 +130,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         func_ov003_021612c0(arg0);
         arg0->unknown_4a4_++;
     } else if (var2 == 0x12) {
-        int var7 = func_ov003_02161344(arg0);
+        int var7 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);
         if (var7 != -1) {
             if (var7 != 1) {
                 return;

@@ -83,7 +83,7 @@ extern "C" Struct_ov017_021ae85c* GetMessageWindow_020421a0();
 extern "C" void __clear(void*, int);
 extern "C" void* InitItemTable_020de824(void*);
 extern "C" void ResetItemContext_0207cbe8(char*);
-extern "C" int func_0207d538(void*, int, int, char*, int);
+extern "C" int CollectLoot_0207d538(void*, int, int, char*, int);
 extern "C" void* GetTimedMessageQueue_020d7a50();
 extern "C" void* func_020100bc(GameState*);
 extern "C" void func_0202ec84(void*, Struct_02015ef4*, int*, int*);
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateFieldItemSpotPickupTask_ov017_021ae85c(Struct_ov017_02
         InitItemTable_020de824(itemContext.itemTable_14_);
         ResetItemContext_0207cbe8((char*)&itemContext); ResetItemContext_0207cbe8((char*)&itemContext);
         itemContext.pItemTable_2c_ = &zone->itemTable_2754_;
-        if (func_0207d538(&itemContext, 2, (unsigned short)task->itemId_c_, message, 1))
+        if (CollectLoot_0207d538(&itemContext, 2, (unsigned short)task->itemId_c_, message, 1))
 #if defined(jpn)
             func_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1);
 #else

@@ -38,7 +38,7 @@ extern "C" ARM int func_ov004_0216d5b0(void* arg0) {
         StartMessage_0204500c(var3, (const char*)var4, 0, 0xe3);
 #endif
         var3->hasNextPageMarker_19ca_ = 0;
-        var3->unknown_19af_ = 0;
+        var3->isNextPageMarkerVisible_19af_ = 0;
         SetTitleIdleTimeoutEnabled_02012028(var2, 0);
         return 0;
     }

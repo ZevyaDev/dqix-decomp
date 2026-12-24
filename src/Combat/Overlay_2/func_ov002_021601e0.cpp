@@ -4,7 +4,7 @@
 struct Struct_0201099c_3;
 
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
-extern "C" int func_02042084(char* arg0, char* arg1, int arg2, int arg3);
+extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int arg3);
 #if defined(jpn)
 extern "C" int AppendHorizontalLineTag_02041cc0(char* arg0, int arg1);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
@@ -29,7 +29,7 @@ extern "C" ARM void BuildColorNameWindowText_ov002_021601e0(char* menu, char* bu
     AppendPositionTag_02041a90(buffer, 0, 0x3a);
 
     text = ((int)((StringList*)(stringList))->GetString((short)(*(short*)(menu + 0x1a00 + 0xce) + 0x31 + 0x1100)));
-    func_02042084(buffer, (char*)text, 0x48, 0xa);
+    AppendTextCenteredInWidth_02042084(buffer, (char*)text, 0x48, 0xa);
 }
 #else
 extern "C" ARM void BuildColorNameWindowText_ov002_021601e0(char* menu, char* buffer, int) {
@@ -42,12 +42,12 @@ extern "C" ARM void BuildColorNameWindowText_ov002_021601e0(char* menu, char* bu
 
     stringList = (struct Struct_0201099c_3*)(menu + 0x20);
     text = ((int)((StringList*)(stringList))->GetString(0x1130));
-    func_02042084(buffer, (char*)text, 0x48, 0);
+    AppendTextCenteredInWidth_02042084(buffer, (char*)text, 0x48, 0);
 
     AppendHorizontalLineTag_02041cc0(buffer, 0x10);
     AppendPositionTag_02041a90(buffer, 0, 0x3a);
 
     text = ((int)((StringList*)(stringList))->GetString((short)(*(short*)(menu + 0x1c00 + 0x6) + 0x31 + 0x1100)));
-    func_02042084(buffer, (char*)text, 0x48, 0);
+    AppendTextCenteredInWidth_02042084(buffer, (char*)text, 0x48, 0);
 }
 #endif

@@ -66,15 +66,15 @@ struct Struct_ov003_02172e84 {
 
 struct Struct_ov003_02172e84_2 {
     char unknown_0_[0x28];
-    unsigned char legacyBossId_28_;
+    unsigned char legacyBossID_28_;
 };
 
 struct Struct_ov003_02172e84_3 {
 #if defined(jpn)
     char unknown_0_[0x228];
     void *pSpriteSet_228_;
-    int pSprites_22c_;
-    SpriteAnimationList_0205a330 *pAnimationList_230_;
+    int pMetatiles_22c_;
+    SpriteAnimationList_0205a330 *pSpriteList_230_;
     char unknown_234_[0x868 - 0x234];
     int isOpen_868_;
     int unknown_86c_;
@@ -84,8 +84,8 @@ struct Struct_ov003_02172e84_3 {
 #else
     char unknown1_0_[0x2d8];
     void *pSpriteSet_2d8_;
-    int pSprites_2dc_;
-    SpriteAnimationList_0205a330 *pAnimationList_2e0_;
+    int pMetatiles_2dc_;
+    SpriteAnimationList_0205a330 *pSpriteList_2e0_;
     char unknown_2e4_[0x998 - 0x2e4];
     int isOpen_998_;
     int unknown_99c_;
@@ -137,15 +137,15 @@ struct Struct_ov003_02172e84_7 {
     unsigned char subScreenState_e9_;
     unsigned char step_ea_;
     char unknown_eb_[0x134 - 0xeb];
-    int pSprites_134_;
-    SpriteAnimationList_0205a330 *pAnimationList_138_;
+    int pMetatiles_134_;
+    SpriteAnimationList_0205a330 *pSpriteList_138_;
     char spriteSet_13c_[0x1cc - 0x13c];
     int pAllocator_1cc_;
     char unknown_1d0_[0x1dc - 0x1d0];
     StringList_02072a68_2 titleStringList_1dc_;
     StringList_02072a68_2 stringList_1e4_;
     char legacyBossMapGift_1ec_[0x319 - 0x1ec];
-    unsigned char legacyBossId_319_;
+    unsigned char legacyBossID_319_;
     char unknown_31a_[0x34c - 0x31a];
     void *pScrollingBackground_34c_;
     unsigned char hasLegacyBossMap_350_;
@@ -171,15 +171,15 @@ struct Struct_ov003_02172e84_7 {
     unsigned char subScreenState_ed_;
     unsigned char step_ee_;
     char unknown_ef_[0x128 - 0xef];
-    int pSprites_128_;
-    SpriteAnimationList_0205a330 *pAnimationList_12c_;
+    int pMetatiles_128_;
+    SpriteAnimationList_0205a330 *pSpriteList_12c_;
     char spriteSet_130_[0x1c0 - 0x130];
     int pAllocator_1c0_;
     char unknown_1c4_[0x1d0 - 0x1c4];
     StringList_02072a68_2 unknown_1d0_;
     StringList_02072a68_2 stringList_1d8_;
     char legacyBossMapGift_1e0_[0x30d - 0x1e0];
-    unsigned char legacyBossId_30d_;
+    unsigned char legacyBossID_30d_;
     char unknown_30e_[0x340 - 0x30e];
     void *pScrollingBackground_340_;
     unsigned char hasLegacyBossMap_344_;
@@ -232,7 +232,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
         unsigned char var5 = canvassingScreen->unknown_cc_->guestCount_614_;
         unsigned int var6 = canvassingScreen->unknown_cc_->suiteGuestBits_738_ & ~1;
         var6 &= var6 ^ var4->unknown_1000_.suiteGuestBits_b48_;
-        if (var2->legacyBossId_28_ != 0) {
+        if (var2->legacyBossID_28_ != 0) {
             if (!inline_ov003_02172e84_3(canvassingScreen->unknown_cc_)) {
                 canvassingScreen->hasLegacyBossMap_350_ = 1;
             }
@@ -267,7 +267,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
         } else if (canvassingScreen->hasLegacyBossMap_350_ != 0 && !((*(unsigned short *) 0x27fffa8 & 0x8000) >> 15)) {
             canvassingScreen->pScrollingBackground_34c_ = canvassingScreen->unknown_d4_;
             func_ov003_0217bd38(canvassingScreen->legacyBossMapGift_1ec_, canvassingScreen->pAllocator_1cc_);
-            canvassingScreen->legacyBossId_319_ = func_ov017_021b1fa8(var2);
+            canvassingScreen->legacyBossID_319_ = func_ov017_021b1fa8(var2);
             canvassingScreen->state_e8_ = 5;
             canvassingScreen->step_ea_ = 0;
         } else {
@@ -295,10 +295,10 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
     } else if (canvassingScreen->step_ea_ == 3) {
         GameState *var14 = GameState::GetInstance();
         var1->pSpriteSet_228_ = canvassingScreen->spriteSet_13c_;
-        var1->pSprites_22c_ = canvassingScreen->pSprites_134_;
-        var1->pAnimationList_230_ = canvassingScreen->pAnimationList_138_;
+        var1->pMetatiles_22c_ = canvassingScreen->pMetatiles_134_;
+        var1->pSpriteList_230_ = canvassingScreen->pSpriteList_138_;
         canvassingScreen->isFinishButtonPressed_0_ = 0;
-        SpriteAnimationList_0205a330 *var15 = var1->pAnimationList_230_;
+        SpriteAnimationList_0205a330 *var15 = var1->pSpriteList_230_;
         ((OBJSpriteSet::List*)(var15))->UpdateAll(var14->GetTickCount() >> 2);
         if (var1->messageState_870_ == 0) {
             var1->isOpen_868_ = 1;
@@ -341,7 +341,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
         unsigned char guestCount = canvassingScreen->unknown_d0_->guestCount_718_;
         unsigned int newSuiteGuestBits = canvassingScreen->unknown_d0_->suiteGuestBits_738_ & ~1;
         newSuiteGuestBits &= newSuiteGuestBits ^ questersRest->unknown_1000_.suiteGuestBits_b48_;
-        if (wirelessTask->legacyBossId_28_ != 0) {
+        if (wirelessTask->legacyBossID_28_ != 0) {
             if (!inline_ov003_02172e84_3(canvassingScreen->unknown_d0_)) {
                 canvassingScreen->hasLegacyBossMap_344_ = 1;
             }
@@ -391,7 +391,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
         } else if (canvassingScreen->hasLegacyBossMap_344_ != 0 && !((*(unsigned short *) 0x27fffa8 & 0x8000) >> 15)) {
             canvassingScreen->pScrollingBackground_340_ = canvassingScreen->scrollingBackground_d8_;
             func_ov003_0217bd38(canvassingScreen->legacyBossMapGift_1e0_, canvassingScreen->pAllocator_1c0_);
-            canvassingScreen->legacyBossId_30d_ = func_ov017_021b1fa8(wirelessTask);
+            canvassingScreen->legacyBossID_30d_ = func_ov017_021b1fa8(wirelessTask);
             canvassingScreen->unknown_d0_->state_0_ = 10;
             void *wireless = func_0202ae18();
             if (IsLocalWirelessOn_0202b7d8((int *) wireless)) {
@@ -424,11 +424,11 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
     } else if (canvassingScreen->step_ee_ == 3) {
         GameState *gameState = GameState::GetInstance();
         messageWindow->pSpriteSet_2d8_ = canvassingScreen->spriteSet_130_;
-        messageWindow->pSprites_2dc_ = canvassingScreen->pSprites_128_;
-        messageWindow->pAnimationList_2e0_ = canvassingScreen->pAnimationList_12c_;
+        messageWindow->pMetatiles_2dc_ = canvassingScreen->pMetatiles_128_;
+        messageWindow->pSpriteList_2e0_ = canvassingScreen->pSpriteList_12c_;
         canvassingScreen->isFinishButtonPressed_0_ = 0;
-        SpriteAnimationList_0205a330 *animationList = messageWindow->pAnimationList_2e0_;
-        ((OBJSpriteSet::List*)(animationList))->UpdateAll(gameState->GetTickCount() >> 2);
+        SpriteAnimationList_0205a330 *spriteList = messageWindow->pSpriteList_2e0_;
+        ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount() >> 2);
         if (messageWindow->messageState_9a0_ == 0) {
             messageWindow->isOpen_998_ = 1;
             if (GetMessageChoice_020457e0(messageWindow) == 0) {

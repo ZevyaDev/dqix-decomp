@@ -6,7 +6,7 @@ extern "C" int func_02088d10(unsigned char* arg0);
 extern "C" void SetEerieLight_02088d24(unsigned char* stats);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
@@ -34,7 +34,7 @@ extern "C" ARM void* ApplyEerieLightEffect_ov024_021e1218(struct Struct_ov024_02
 	}
 	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
 	if (!result) return 0;
-	func_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
 	AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
 	struct Struct_ov024_021e1218_2* targetFlags = (struct Struct_ov024_021e1218_2*)((char*)actionRunner->pTarget_c_ + 0x1c);
 	SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, 0, 0, targetFlags->isCriticalHit_0_7_ != 0);

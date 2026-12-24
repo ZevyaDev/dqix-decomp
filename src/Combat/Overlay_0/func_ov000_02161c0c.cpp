@@ -20,7 +20,7 @@ extern "C" void SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" void func_ov000_02161dfc(unsigned char* arg0, unsigned char* arg1);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void func_ov000_02161274(GameObject* arg0);
-extern "C" void func_ov000_02166784(struct Struct_ov000_02161c0c_3* arg0, unsigned char* arg1, unsigned char* arg2);
+extern "C" void StageEnemyTexturePalette_ov000_02166784(struct Struct_ov000_02161c0c_3* battleScene, unsigned char* enemyModel, unsigned char* enemy);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
 struct Struct_ov000_02161c0c {
@@ -86,7 +86,7 @@ extern "C" ARM void RebuildEnemyAsNextMonster_ov000_02161c0c(unsigned char* batt
     if (nameSuffixIndex == 2) {
         func_ov000_02161274((GameObject*)enemy);
     }
-    func_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, (unsigned char*)enemyModel, enemy);
+    StageEnemyTexturePalette_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, (unsigned char*)enemyModel, enemy);
 
     int clearedGroupIndex = groupIndex;
     battleScene = *(unsigned char**)(battleScene + Enum_ov000_02161c0c_668) + 0x81b0;

@@ -4,7 +4,7 @@ union Struct_ov000_021573a8_2 { struct { short unknown1_0_,unknown1_2_; }; struc
 struct GameObject { char unknown_0_[0x138]; Struct_ov000_021573a8_2* unknown_138_; int inline_ov000_0215b278() const { return unknown_138_->unknown1_0_; } int inline_ov000_0215b278_2() const { return unknown_138_->unknown1_2_; } };
 class GameState { public: static GameState* GetInstance(); GameObject* GetCombatantByIndex(int); };
 struct BattleAction_ov000_0215440c_2 { void* unknown_0_; void* unknown_4_; unsigned char actorCount_8_; };
-struct Struct_ov000_0215b278 { void* unknown_0_[6]; char unknown_18_[4]; short drainedCombatantIndex_1c_,unknown_1e_; unsigned short combatantIndex_20_,unknown_22_,currMP_24_; unsigned char resultCounts_26_[6],unknown_2c_,unknown_2d_; char unknown_2e_[2]; int unknown_30_; };
+struct Struct_ov000_0215b278 { void* unknown_0_[6]; char unknown_18_[4]; short drainedCombatantIndex_1c_,unknown_1e_; unsigned short combatantIndex_20_,unknown_22_,currMP_24_; unsigned char resultCounts_26_[6],unknown_2c_,unknown_2d_; char unknown_2e_[2]; int pNext_30_; };
 struct Struct_ov000_021537b8 { unsigned short unknown_0_; char unknown_2_[9]; unsigned char flags_b_; };
 struct Struct_ov000_0215b278_2 { char unknown_0_[0xe]; unsigned short combatantIndex_e_; char unknown_10_[7]; unsigned char indexCount_17_; };
 struct Struct_ov000_0215b278_3 { char unknown_0_[0x20]; int pNext_20_; };
@@ -37,7 +37,7 @@ extern "C" ARM void SplitOmnipotenseTargets_ov000_0215b278(unsigned char* battle
   Struct_ov000_021537b8* targetAction=(Struct_ov000_021537b8*)GetNextBattleAction_ov000_0215e9d8(battle);
   if(!targetAction) continue; InitBattleAction_ov000_02160030(targetAction);
   Struct_ov000_0215b278* newActor=(Struct_ov000_0215b278*)GetNextActionActor_ov000_0215e918(battle);
-  if(!newActor) continue; memset(newActor,0,0x30);newActor->drainedCombatantIndex_1c_=-1;newActor->unknown_30_=0;
+  if(!newActor) continue; memset(newActor,0,0x30);newActor->drainedCombatantIndex_1c_=-1;newActor->pNext_30_=0;
   Struct_ov000_0215b278_2* copiedTarget=(Struct_ov000_0215b278_2*)GetNextActionTarget_ov000_0215e938(battle);
   if(!copiedTarget) continue;InitActionTarget_ov000_02157cdc(copiedTarget);
   targetAction->unknown_0_=0x3b1;
@@ -51,7 +51,7 @@ extern "C" ARM void SplitOmnipotenseTargets_ov000_0215b278(unsigned char* battle
    Struct_ov000_021537b8* tensionAction=(Struct_ov000_021537b8*)GetNextBattleAction_ov000_0215e9d8(battle);
    if(!tensionAction) continue;InitBattleAction_ov000_02160030(tensionAction);
    newActor=(Struct_ov000_0215b278*)GetNextActionActor_ov000_0215e918(battle);
-   if(!newActor) continue;memset(newActor,0,0x30);newActor->drainedCombatantIndex_1c_=-1;newActor->unknown_30_=0;
+   if(!newActor) continue;memset(newActor,0,0x30);newActor->drainedCombatantIndex_1c_=-1;newActor->pNext_30_=0;
    Struct_ov000_0215b278_2* tensionTarget=(Struct_ov000_0215b278_2*)GetNextActionTarget_ov000_0215e938(battle);
    if(!tensionTarget) continue;InitActionTarget_ov000_02157cdc(tensionTarget);
    Struct_ov000_0215b278_3* tensionResult=GetNextActionResult_ov000_0215e958(battle);

@@ -8,10 +8,10 @@ struct EffectParams_02078398_2 {
     unsigned char isViewRelative_11_1_ : 1;
     unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
-    unsigned char unknown_11_4_ : 1;
-    unsigned char unknown_11_5_ : 1;
-    unsigned char unknown_11_6_ : 1;
-    unsigned char unknown_11_7_ : 1;
+    unsigned char isLifetimeOverridden_11_4_ : 1;
+    unsigned char isKeptAlive_11_5_ : 1;
+    unsigned char isWrappedWithShip_11_6_ : 1;
+    unsigned char isWrappedWithStarflight_11_7_ : 1;
     short startDelay_12_;
     short parentObjectIndex_14_;
     short parentBoneIndex_16_;
@@ -50,8 +50,8 @@ extern "C" ARM void InitEffectParams_02078484(struct EffectParams_02078398_2* pa
     params->isViewRelative_11_1_ = 0;
     params->isClipped_11_2_ = 1;
     params->unknown_11_3_ = 0;
-    params->unknown_11_4_ = 0;
-    params->unknown_11_5_ = 0;
-    params->unknown_11_6_ = 0;
-    params->unknown_11_7_ = 0;
+    params->isLifetimeOverridden_11_4_ = 0;
+    params->isKeptAlive_11_5_ = 0;
+    params->isWrappedWithShip_11_6_ = 0;
+    params->isWrappedWithStarflight_11_7_ = 0;
 }

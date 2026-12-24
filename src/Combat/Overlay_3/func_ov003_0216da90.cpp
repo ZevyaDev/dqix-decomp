@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov003_0216da90 func_ov003_0216d478
-#endif
 #include "GameState/GameState.h"
 #include "Resource/StringList.h"
 
@@ -17,7 +14,7 @@ struct Struct_02000c9c_8;
 struct Struct_ov003_0216da90_2
 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     char unknown_8_[0x40 - 0x8];
 };
 
@@ -44,24 +41,24 @@ struct Struct_ov003_0216da90_3
 struct Struct_ov003_0216da90_4
 {
     int unknown_0_;
-    Struct_ov003_0216da90_2 unknown_4_;
+    Struct_ov003_0216da90_2 touchCursor_4_;
     char unknown_44_[0x54 - 0x44];
-    Struct_ov003_0216da90_2 unknown_54_;
-    unsigned char unknown_94_;
-    unsigned char unknown_95_;
+    Struct_ov003_0216da90_2 keyCursor_54_;
+    unsigned char isTouchMenuCursorEnabled_94_;
+    unsigned char isKeyMenuCursorEnabled_95_;
     char unknown_96_[0xa0 - 0x96];
-    Struct_ov003_0216da90_3 unknown_a0_;
-    Struct_ov003_0216da90_3 unknown_a8_;
+    Struct_ov003_0216da90_3 nextLayout_a0_;
+    Struct_ov003_0216da90_3 layout_a8_;
     char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
     char unknown_b2_[3];
-    unsigned char unknown_b5_;
+    unsigned char isNextWindowTransparent_b5_;
 };
 
 struct Struct_ov003_0216da90
 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int cursorChange_10_;
 #if defined(jpn)
     char unknown_14_[0x1150 - 0x14];
 #else
@@ -69,7 +66,7 @@ struct Struct_ov003_0216da90
 #endif
     Struct_ov003_0216da90_4* pWindowManager_12c0_;
     char unknown_12c4_[0x1324 - 0x12c4];
-    char unknown_1324_[4];
+    char stringList_1324_[4];
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -90,52 +87,52 @@ extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int
 
 extern short data_ov003_0217f560[];
 
-// USA: func_ov003_0216da90
-extern "C" ARM void func_ov003_0216da90(Struct_ov003_0216da90* arg0)
+// USA: OpenInnReceptionMenuWindow_ov003_0216da90
+extern "C" ARM void OpenInnReceptionMenuWindow_ov003_0216da90(Struct_ov003_0216da90* reception)
 {
-    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->pWindowManager_12c0_, 0, 1);
-    arg0->pWindowManager_12c0_->unknown_b1_ = 0;
+    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)reception->pWindowManager_12c0_, 0, 1);
+    reception->pWindowManager_12c0_->nextWindowId_b1_ = 0;
 #if defined(jpn)
-    arg0->pWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90(0xc, 7);
-    arg0->pWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90_2(0x11, 1);
+    reception->pWindowManager_12c0_->nextLayout_a0_.inline_ov003_0216da90(0xc, 7);
+    reception->pWindowManager_12c0_->nextLayout_a0_.inline_ov003_0216da90_2(0x11, 1);
 #endif
-    arg0->pWindowManager_12c0_->unknown_a8_.inline_ov003_0216da90(0xd, 5);
-    arg0->pWindowManager_12c0_->unknown_a8_.inline_ov003_0216da90_2(0xa, 0xc);
-    arg0->pWindowManager_12c0_->unknown_b5_ = 1;
-    EnableTouchMenuCursor_0205cef8(arg0->pWindowManager_12c0_);
+    reception->pWindowManager_12c0_->layout_a8_.inline_ov003_0216da90(0xd, 5);
+    reception->pWindowManager_12c0_->layout_a8_.inline_ov003_0216da90_2(0xa, 0xc);
+    reception->pWindowManager_12c0_->isNextWindowTransparent_b5_ = 1;
+    EnableTouchMenuCursor_0205cef8(reception->pWindowManager_12c0_);
 
 #if !defined(jpn)
-    short var0 = data_ov003_0217f560[func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance())];
-    arg0->pWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90(var0, 7);
-    arg0->pWindowManager_12c0_->unknown_a0_.inline_ov003_0216da90_2(0x1f - var0, 1);
+    short windowWidth = data_ov003_0217f560[func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance())];
+    reception->pWindowManager_12c0_->nextLayout_a0_.inline_ov003_0216da90(windowWidth, 7);
+    reception->pWindowManager_12c0_->nextLayout_a0_.inline_ov003_0216da90_2(0x1f - windowWidth, 1);
 #endif
 
-    char var1[0x100];
+    char menuText[0x100];
     char var2[0x40];
-    __clear(var1, 0x100);
+    __clear(menuText, 0x100);
     __clear(var2, 0x40);
-    if (arg0->unknown_10_ == 2)
-        AppendFrameTag_02041c08(var1, GetCursorIndex_0205d794((Struct_0205c570*)arg0->pWindowManager_12c0_), 8, 5, 5, 5);
-    AppendText_02042058(var1, ((StringList*)((Struct_0201099c_3*)arg0->unknown_1324_))->GetString(0x5c));
+    if (reception->cursorChange_10_ == 2)
+        AppendFrameTag_02041c08(menuText, GetCursorIndex_0205d794((Struct_0205c570*)reception->pWindowManager_12c0_), 8, 5, 5, 5);
+    AppendText_02042058(menuText, ((StringList*)((Struct_0201099c_3*)reception->stringList_1324_))->GetString(0x5c));
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0->pWindowManager_12c0_, var1, 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(reception->pWindowManager_12c0_, menuText, 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0->pWindowManager_12c0_, var1, 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(reception->pWindowManager_12c0_, menuText, 0, 0, 0, 1, 0, 0);
 #endif
 
 #if !defined(jpn)
-    Struct_ov003_0216da90_4* var3 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->pWindowManager_12c0_, 0);
-    if (var3)
-        var3->unknown_a8_.inline_ov003_0216da90_2(0x1f - var3->unknown_a8_.unknown_0_, var3->unknown_a8_.unknown_6_);
+    Struct_ov003_0216da90_4* textWindow = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)reception->pWindowManager_12c0_, 0);
+    if (textWindow)
+        textWindow->layout_a8_.inline_ov003_0216da90_2(0x1f - textWindow->layout_a8_.unknown_0_, textWindow->layout_a8_.unknown_6_);
 #endif
 
-    Struct_ov003_0216da90_4* var4 = arg0->pWindowManager_12c0_;
-    var4->unknown_4_.unknown_4_ = 1;
-    var4->unknown_54_.unknown_4_ = 1;
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var4->unknown_4_, 1, 4, 0);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var4->unknown_54_, 1, 4, 0);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var4->unknown_4_, 4);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var4->unknown_54_, 4);
-    var4->unknown_94_ = 1;
-    var4->unknown_95_ = 1;
+    Struct_ov003_0216da90_4* windowManager = reception->pWindowManager_12c0_;
+    windowManager->touchCursor_4_.pageCount_4_ = 1;
+    windowManager->keyCursor_54_.pageCount_4_ = 1;
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->touchCursor_4_, 1, 4, 0);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&windowManager->keyCursor_54_, 1, 4, 0);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->touchCursor_4_, 4);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&windowManager->keyCursor_54_, 4);
+    windowManager->isTouchMenuCursorEnabled_94_ = 1;
+    windowManager->isKeyMenuCursorEnabled_95_ = 1;
 }

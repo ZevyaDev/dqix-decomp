@@ -4,7 +4,7 @@
 #include "Resource/GameStrings.h"
 
 struct Struct_0207d538 { int unknown_0_[3]; };
-struct Struct_0207d538_2 { char* unknown_0_; char* unknown_4_; int unknown_8_; };
+struct Struct_0207d538_2 { char* pSingularText_0_; char* pPluralText_4_; int unknown_8_; };
 struct MessageWindow_020465c0 {
     Struct_0207d538* unknown_0_;
     char unknown_4_[0x18 - 4];
@@ -28,20 +28,20 @@ extern char data_020f106e;
 extern char data_020f1094;
 #endif
 
-// USA: func_0207d538
+// USA: CollectLoot_0207d538
 #if defined(jpn)
-extern "C" ARM int func_0207d538(void* arg0, int arg1, int arg2, char* arg3, unsigned char arg4) {
+extern "C" ARM int CollectLoot_0207d538(void* itemContext, int lootType, int itemIdOrGoldAmount, char* message, unsigned char isNameLoadedById) {
 #else
-extern "C" ARM int func_0207d538(void* arg0, int arg1, int arg2, char* arg3) {
+extern "C" ARM int CollectLoot_0207d538(void* itemContext, int lootType, int itemIdOrGoldAmount, char* message) {
 #endif
-    if (arg1 == 2) {
+    if (lootType == 2) {
 #if defined(jpn)
-        int var0 = (short)arg2;
+        int itemId = (short)itemIdOrGoldAmount;
 #else
-        short var0 = arg2;
+        short itemId = itemIdOrGoldAmount;
 #endif
-        int var1 = AddItem_0207d300(arg0, var0, 1, 0);
-        switch (var1) {
+        int result = AddItem_0207d300(itemContext, itemId, 1, 0);
+        switch (result) {
         case -1:
             return 0;
         case 0:
@@ -51,52 +51,52 @@ extern "C" ARM int func_0207d538(void* arg0, int arg1, int arg2, char* arg3) {
         case 5:
         {
 #if defined(jpn)
-            if (arg4) {
-                char var2[0x30] = {};
-                func_020de968(var0, var2);
-                sprintf(arg3, &data_020f1050, var2);
+            if (isNameLoadedById) {
+                char itemName[0x30] = {};
+                func_020de968(itemId, itemName);
+                sprintf(message, &data_020f1050, itemName);
             } else {
-                sprintf(arg3, &data_020f1050, *(char**)((char*)arg0 + 0x30));
+                sprintf(message, &data_020f1050, *(char**)((char*)itemContext + 0x30));
             }
 #else
-            MessageWindow_020465c0* var3 = GetMessageWindow_020421a0();
-            ClearMessageParams_02046380(var3);
-            Struct_0207d538 var4;
-            InitPartyMemberNoun_020e4bf4(&var4, GetOwnPartyLeaderObjectIndex_020100b0(GameState::GetInstance()));
-            var3->unknown_0_ = &var4;
-            char var5[0x80] = {};
-            char var6[0x80] = {};
-            Struct_0207d538_2 var7;
-            InitNoun_020e46c4(&var7);
-            var7.unknown_0_ = var5;
-            var7.unknown_4_ = var6;
-            func_020dcf7c(var0, &var7);
-            var3->pItemNoun_18_ = &var7;
-            char* var8 = ((char*)GetGameString((eGameString)(0x54)));
-            func_02046608(var3, 12, var8, arg3, 0xe3, 0, 1);
+            MessageWindow_020465c0* messageWindow = GetMessageWindow_020421a0();
+            ClearMessageParams_02046380(messageWindow);
+            Struct_0207d538 leaderNoun;
+            InitPartyMemberNoun_020e4bf4(&leaderNoun, GetOwnPartyLeaderObjectIndex_020100b0(GameState::GetInstance()));
+            messageWindow->unknown_0_ = &leaderNoun;
+            char singularText[0x80] = {};
+            char pluralText[0x80] = {};
+            Struct_0207d538_2 itemNoun;
+            InitNoun_020e46c4(&itemNoun);
+            itemNoun.pSingularText_0_ = singularText;
+            itemNoun.pPluralText_4_ = pluralText;
+            func_020dcf7c(itemId, &itemNoun);
+            messageWindow->pItemNoun_18_ = &itemNoun;
+            char* itemMessageTemplate = ((char*)GetGameString((eGameString)(0x54)));
+            func_02046608(messageWindow, 12, itemMessageTemplate, message, 0xe3, 0, 1);
 #endif
             break;
         }
         }
-        if (var1 == -2) return 0;
+        if (result == -2) return 0;
         return 1;
-    } else if (arg1 == 1) {
-        func_0207d2c4(arg0, arg2);
+    } else if (lootType == 1) {
+        func_0207d2c4(itemContext, itemIdOrGoldAmount);
 #if defined(jpn)
-        sprintf(arg3, &data_020f106e, arg2);
+        sprintf(message, &data_020f106e, itemIdOrGoldAmount);
 #else
-        MessageWindow_020465c0* var9 = GetMessageWindow_020421a0();
-        ClearMessageParams_02046380(var9);
-        SetMessageNumber_020465c0(var9, 0, arg2);
-        char* var10 = ((char*)GetGameString((eGameString)(0x3f4)));
-        func_02046608(var9, 12, var10, arg3, 0xe3, 0, 1);
+        MessageWindow_020465c0* goldMessageWindow = GetMessageWindow_020421a0();
+        ClearMessageParams_02046380(goldMessageWindow);
+        SetMessageNumber_020465c0(goldMessageWindow, 0, itemIdOrGoldAmount);
+        char* goldMessageTemplate = ((char*)GetGameString((eGameString)(0x3f4)));
+        func_02046608(goldMessageWindow, 12, goldMessageTemplate, message, 0xe3, 0, 1);
 #endif
         return 1;
     } else {
 #if defined(jpn)
-        sprintf(arg3, &data_020f1094);
+        sprintf(message, &data_020f1094);
 #else
-        sprintf(arg3, ((char*)GetGameString((eGameString)(0x2d))));
+        sprintf(message, ((char*)GetGameString((eGameString)(0x2d))));
 #endif
         return 0;
     }

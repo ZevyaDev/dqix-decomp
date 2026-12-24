@@ -45,9 +45,9 @@ struct Struct_ov000_021537b8 {
 #endif
 
 #if defined(jpn)
-    unsigned char unknown_e78_; char unknown_df5_[0xe28-0xdf5]; int step_eac_;
+    unsigned char isActorTargetViewActive_e78_; char unknown_df5_[0xe28-0xdf5]; int step_eac_;
 #else
-    unsigned char unknown_e78_; char unknown_e79_[0xeac-0xe79]; int step_eac_;
+    unsigned char isActorTargetViewActive_e78_; char unknown_e79_[0xeac-0xe79]; int step_eac_;
 #endif
 
 #if defined(jpn)
@@ -57,9 +57,9 @@ struct Struct_ov000_021537b8 {
 #endif
 
 #if defined(jpn)
-    char unknown_57cc_[0x5b41-0x57cc]; unsigned char unknown_5951_0_ : 2; unsigned char unknown_5b41_2_ : 6;
+    char unknown_57cc_[0x5b41-0x57cc]; unsigned char combatantPlacement_5951_0_ : 2; unsigned char unknown_5b41_2_ : 6;
 #else
-    char unknown_55dc_[0x5951-0x55dc]; unsigned char unknown_5951_0_ : 2; unsigned char unknown_5951_2_ : 6;
+    char unknown_55dc_[0x5951-0x55dc]; unsigned char combatantPlacement_5951_0_ : 2; unsigned char unknown_5951_2_ : 6;
 #endif
 
 };
@@ -137,7 +137,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     func_ov000_02163524(battleScene);
     _ZZ21inline_ov025_021dcf14vE1s = 0;
     actionMessages = &battleScene->actionMessages_a40_;
-    if (!battleScene->unknown_e78_) _ZZ21inline_ov025_021dcf14vE1s = 1;
+    if (!battleScene->isActorTargetViewActive_e78_) _ZZ21inline_ov025_021dcf14vE1s = 1;
     if (!battleScene->step_eac_) ResetBattleActionPlayback_ov025_021db6dc(battleScene);
     if (battleScene->step_eac_ == 1) {
         int actorCombatantIndex;
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     UpdateRedirectSequence_ov025_021dcf14(battleScene);
     UpdateReflectSequence_ov025_021de124(battleScene);
     func_ov025_021e9fc4(battleScene->bactResources_2a8_);
-    if (battleScene->unknown_5951_0_ != 1) func_ov025_021dc168(battleScene);
+    if (battleScene->combatantPlacement_5951_0_ != 1) func_ov025_021dc168(battleScene);
     if (battleScene->step_eac_ == 6) PrepareActionTarget_ov025_021dc324(battleScene);
     if (battleScene->step_eac_ == 3) func_ov025_021dc590(battleScene);
     if (battleScene->step_eac_ == 4) StartLoadedBACTEntry_ov025_021dc694(battleScene);

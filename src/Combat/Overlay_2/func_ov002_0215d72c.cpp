@@ -17,7 +17,7 @@ extern "C" int func_02041fac(char *arg0, int arg1, int arg2);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
-extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 
 // USA: func_ov002_0215d72c
 extern "C" ARM void func_ov002_0215d72c(unsigned char *arg0, char *arg1, int arg2) {

@@ -40,7 +40,7 @@ struct Struct_0203d028_2 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_020703c8(int arg0, int arg1, int arg2, int arg3);
+extern "C" void AdvanceStoryRecord_020703c8(int storyRecordIndex, int chapter, int step, int subStep);
 extern "C" void* ResetEventTask_ov017_021baedc(void* node, int isRestart);
 
 struct QueueNode_0201bdac;
@@ -205,21 +205,21 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
             unsigned short opcode = *(unsigned short*)(action + 0);
             switch (opcode) {
             case 0x84: {
-                func_020703c8(((unsigned char*)flagManager)[0x332], *(unsigned short*)(action + 4), *(unsigned short*)(action + 6), *(unsigned short*)(action + 8));
+                AdvanceStoryRecord_020703c8(((unsigned char*)flagManager)[0x332], *(unsigned short*)(action + 4), *(unsigned short*)(action + 6), *(unsigned short*)(action + 8));
                 isTriggerReloadNeeded = 1;
                 break;
             }
 
             case 0x94: {
                 for (int i = 0; i < 5; i++) {
-                    func_020703c8(i, *(unsigned short*)(action + 4), *(unsigned short*)(action + 6), *(unsigned short*)(action + 8));
+                    AdvanceStoryRecord_020703c8(i, *(unsigned short*)(action + 4), *(unsigned short*)(action + 6), *(unsigned short*)(action + 8));
                 }
                 isTriggerReloadNeeded = 1;
                 break;
             }
 
             case 0xd6: {
-                func_020703c8(*(unsigned short*)(action + 2), *(unsigned short*)(action + 4), *(unsigned short*)(action + 6), *(unsigned short*)(action + 8));
+                AdvanceStoryRecord_020703c8(*(unsigned short*)(action + 2), *(unsigned short*)(action + 4), *(unsigned short*)(action + 6), *(unsigned short*)(action + 8));
                 isTriggerReloadNeeded = 1;
                 break;
             }

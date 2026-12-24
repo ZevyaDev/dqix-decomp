@@ -45,7 +45,7 @@ struct Struct_ov000_02165490_11 {
     short rewardGold_c_;
     char unknown_e_[2];
     unsigned int unknown_10_0_ : 3;
-    unsigned int decisionLevel_10_3_ : 2;
+    unsigned int actionChoiceTiming_10_3_ : 2;
     unsigned int actionSelectorIndex_10_5_ : 3;
     unsigned int extraActionPattern_11_0_ : 3;
     unsigned int unknown_11_3_ : 2;
@@ -82,7 +82,7 @@ struct Struct_ov000_02165490 {
     unsigned int unknown_d_4_ : 2;
     unsigned int evasionClass_d_6_ : 3;
     unsigned int blockClass_e_1_ : 3;
-    unsigned int decisionLevel_e_4_ : 2;
+    unsigned int actionChoiceTiming_e_4_ : 2;
     char unknown_f_[0x18];
     int rewardExp_28_;
     int rewardGold_2c_;
@@ -154,7 +154,7 @@ struct Struct_ov000_02165490_10 {
 extern "C" int* func_0202ae18(GameResources*);
 extern "C" int func_ov000_0215ed34(Struct_ov000_02165490_14* arg0, short* arg1, int arg2);
 extern "C" void ClearMonsterBattleDataTable_020709d8(void*);
-extern "C" void func_02070b6c(void*, void*, void*, unsigned int, short*, short);
+extern "C" void BuildMonsterBattleDataTable_02070b6c(void*, void*, void*, unsigned int, short*, short);
 extern "C" Struct_ov000_02165490_11* FindMonsterBattleData_02070fd0(void*, int);
 extern "C" char* GetActionTables_020797dc();
 extern "C" Struct_ov000_02165490_13* FindActionData_02079e2c(char*, int);
@@ -180,7 +180,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(void*);
 extern "C" void func_ov000_0215ed8c(Struct_ov000_02165490_14*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_ov017_021cdf80(Struct_ov000_02165490_14*, int);
+extern "C" void SendBattleState_ov017_021cdf80(Struct_ov000_02165490_14*, int);
 extern "C" void InitGPCReadPair_02079a3c(void*);
 extern "C" unsigned int func_ov000_02166008(void*, void*, int);
 extern "C" void LoadEnemyModel_ov000_02166070(void*, void*, int, int, int, unsigned int);
@@ -246,7 +246,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
     BackgroundLoader::AddLockGlobal();
     if (LoadFileIntoMemory(gMonsterBattleDataPath_ov000_021839ee, g_fileScratchSpace, &fileSize)) {
         ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
-        func_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);
+        BuildMonsterBattleDataTable_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);
 
         {
             Struct_ov000_02165490_14* battle = battleScene->pBattle_29c_;
@@ -363,7 +363,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
 
         battleScene->enemyAllocator_44_.Reset();
         ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
-        func_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, modelMonsterIds, modelMonsterCount);
+        BuildMonsterBattleDataTable_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, modelMonsterIds, modelMonsterCount);
         memcpy(monsterIds, modelMonsterIds, modelMonsterCount * 2);
 
         {
@@ -388,7 +388,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
                 if (hasAddedMonster) {
                     battleScene->enemyAllocator_44_.Reset();
                     ClearMonsterBattleDataTable_020709d8(&((Struct_ov000_02165490_6*)battleSetupBytes)->table_400_);
-                    func_02070b6c(&((Struct_ov000_02165490_6*)battleSetupBytes)->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, battleDataFileSize, monsterIds, monsterCount);
+                    BuildMonsterBattleDataTable_02070b6c(&((Struct_ov000_02165490_6*)battleSetupBytes)->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, battleDataFileSize, monsterIds, monsterCount);
                 }
             }
         }
@@ -396,7 +396,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
         monsterCount = func_ov000_02167484(monsterIds, monsterCount);
         battleScene->enemyAllocator_44_.Reset();
         ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
-        func_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);
+        BuildMonsterBattleDataTable_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);
     }
 
     Zone3D* zone = GetZone3D_02012fe4();
@@ -417,7 +417,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
                     battleData->stats_5c_.agility_8_ = battleDataOverride->agility_6_;
                     battleData->stats_5c_.attack_4_ = battleDataOverride->attack_8_;
                     battleData->stats_5c_.defense_6_ = battleDataOverride->defense_a_;
-                    battleData->decisionLevel_10_3_ = battleDataOverride->decisionLevel_e_4_;
+                    battleData->actionChoiceTiming_10_3_ = battleDataOverride->actionChoiceTiming_e_4_;
                     battleData->actionSelectorIndex_10_5_ = battleDataOverride->actionSelectorIndex_c_0_;
                     memcpy(battleData->actionIds_18_, battleDataOverride->actionIds_32_, 0xc);
                     battleData->limitedActionMask_12_4_ = battleDataOverride->limitedActionMask_c_3_;
@@ -516,7 +516,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
             func_ov000_0215ed8c(battleScene->pBattle_29c_);
             SetBattleSceneFlags_ov000_02160fa8(battleScene, 4);
             if (IsLocalWirelessOn_0202b7d8(wireless)) {
-                func_ov017_021cdf80(battleScene->pBattle_29c_, 0);
+                SendBattleState_ov017_021cdf80(battleScene->pBattle_29c_, 0);
             }
         }
     }

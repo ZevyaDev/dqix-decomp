@@ -26,7 +26,7 @@
 
 struct Struct_ov023_021dc520_2 { int unknown_0_; unsigned int unknown_4_0_:27; unsigned int isEquippableByMale_7_3_:1; unsigned int isEquippableByFemale_7_4_:1; unsigned int unknown_7_5_:3; };
 struct Struct_020dee58 { Struct_ov023_021dc520_2* unknown_0_; int unknown_4_; unsigned int category_8_0_:4; unsigned int subcategory_8_4_:5; unsigned int unknown_9_1_:3; unsigned int unknown_9_4_:20; };
-struct Struct_02075db0 { char unknown_0_[0x14]; void* pOAMEntries_14_; char unknown_18_[0xc]; int** unknown_24_; char unknown_28_[0x34]; unsigned short unknown_5c_; char unknown_5e_[2]; int unknown_60_, unknown_64_; };
+struct Struct_02075db0 { char unknown_0_[0x14]; void* pOAMEntries_14_; char unknown_18_[0xc]; int** pFrameTextureIndices_24_; char unknown_28_[0x34]; unsigned short textureCount_5c_; char unknown_5e_[2]; int currentFrameIndex_60_, animationIndex_64_; };
 struct Struct_ov023_021dc520_3 { char unknown_0_[0x2a0]; char itemSpriteOAMEntries_2a0_[1]; };
 struct Struct_ov023_021ffa0c { short stepsLeft_0_; short unknown_2_; short x_4_, y_6_; };
 struct Struct_ov023_021ff9e0_6 { char unknown_0_[0x4c]; short starPulseCounter_4c_; char unknown_4e_[2]; unsigned char hasFiveStars_50_; };
@@ -54,7 +54,7 @@ extern "C" void* func_0203bd08();
 extern "C" Struct_ov023_021dc520_3* func_0203be40(void*);
 extern "C" Struct_ov023_021dc520_3* func_0203be4c(void*);
 extern "C" short GetItemIconIndex_020dee58(Struct_020dee58*);
-extern "C" int func_02075db0(Struct_02075db0*, int, int);
+extern "C" int DrawOBJSPRSprite_02075db0(Struct_02075db0*, int, int);
 inline int inline_ov023_021dc520(int arg0) { return arg0 * 2; }
 inline int inline_ov023_021dc520_2(Struct_020dee58* arg0) {
     return arg0->category_8_0_ <= 7;
@@ -167,12 +167,12 @@ extern "C" ARM void DrawItemInfoPanelSprites_ov023_021dc520(Struct_ov023_021dc52
         if (!(panel->flags_774_ & 8)) {
             func_0203bd08();
             panel->pItemSprite_c4_->pOAMEntries_14_ = oamBuffer->itemSpriteOAMEntries_2a0_;
-            func_02075db0(panel->pItemSprite_c4_, 0x1c, 0x34);
+            DrawOBJSPRSprite_02075db0(panel->pItemSprite_c4_, 0x1c, 0x34);
         }
     } else {
         if (!(panel->flags_774_ & 8)) {
             panel->pItemSprite_c4_->pOAMEntries_14_ = oamBuffer->itemSpriteOAMEntries_2a0_;
-            func_02075db0(panel->pItemSprite_c4_, 0x1c, 0x34);
+            DrawOBJSPRSprite_02075db0(panel->pItemSprite_c4_, 0x1c, 0x34);
         }
     }
 }

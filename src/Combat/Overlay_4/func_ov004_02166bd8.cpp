@@ -30,7 +30,7 @@ struct Struct_ov004_02166bd8_2 {
     unsigned short questState_2_0_ : 2;
     unsigned short isExtraQuest_2_2_ : 1;
     unsigned short unknown_2_3_ : 1;
-    unsigned short unknown_2_4_ : 1;
+    unsigned short isNonStoryQuest_2_4_ : 1;
     unsigned short unknown_2_5_ : 11;
     char numberText_4_[4];
     Struct_ov004_02166bd8_2* pNext_8_;
@@ -127,7 +127,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
     int rowTextId = 0xbe;
     int hiddenObjectId = 0xc8;
     int stateIconId = 0xd2;
-    int secondIconId = 0xdc;
+    int storyIconId = 0xdc;
 #if !defined(jpn)
     Struct_ov004_02166bd8_4* questList = gQuestList_ov004_0217101c.unknown_0_;
 #endif
@@ -142,31 +142,31 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
 #if !defined(jpn)
     unsigned char* var11 = questManager->unknown_a8_;
 #endif
-    for (short row = 0; row < 8; rowTextId++, hiddenObjectId++, stateIconId++, secondIconId++, row++) {
+    for (short row = 0; row < 8; rowTextId++, hiddenObjectId++, stateIconId++, storyIconId++, row++) {
         int isRowFilled = 0;
         func_ov023_021f65d4(menu, rowTextId, 8);
         func_ov023_021f65d4(menu, hiddenObjectId, 8);
         func_ov023_021f65d4(menu, stateIconId, 8);
-        func_ov023_021f65d4(menu, secondIconId, 8);
+        func_ov023_021f65d4(menu, storyIconId, 8);
         if (quest) {
             Struct_ov004_02166bd8_3* questMessage = FindQuestMessage_0208d994(&questList->questMessages_c_, quest->questNumber_0_);
             if (questMessage) {
                 isRowFilled = 1;
                 SetMenuGridCell_ov023_021f9b30(grid, rowTextId, (unsigned short)row, 0);
-                int isSecondIconShown = 0;
-                if (!quest->unknown_2_4_) {
+                int isStoryIconShown = 0;
+                if (!quest->isNonStoryQuest_2_4_) {
 #if defined(jpn)
-                    Struct_ov004_0215de9c* var25 = inline_ov004_02166bd8(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), secondIconId));
-                    Struct_ov004_0215de9c* secondIcon = (var25 == NULL) ? NULL : var25->inline_ov004_02166bd8_2(6);
-                    func_ov023_021fa62c(secondIcon, 0x40004000);
-                    func_ov023_021fa634(secondIcon, -1);
+                    Struct_ov004_0215de9c* var25 = inline_ov004_02166bd8(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), storyIconId));
+                    Struct_ov004_0215de9c* storyIcon = (var25 == NULL) ? NULL : var25->inline_ov004_02166bd8_2(6);
+                    func_ov023_021fa62c(storyIcon, 0x40004000);
+                    func_ov023_021fa634(storyIcon, -1);
                     if (row >= 1 && row <= 3)
-                        func_ov023_021fa634(secondIcon, 0x4000);
+                        func_ov023_021fa634(storyIcon, 0x4000);
 #else
-                    Struct_ov004_02166bd8* secondIcon = func_ov004_02165ea4(menu, secondIconId, 6);
-                    secondIcon->oamCount_44_ = 4;
-                    secondIcon->oamCountUnderWindow_46_ = 0;
-                    secondIcon->isShortenedUnderWindow_3a_ = (row != 0);
+                    Struct_ov004_02166bd8* storyIcon = func_ov004_02165ea4(menu, storyIconId, 6);
+                    storyIcon->oamCount_44_ = 4;
+                    storyIcon->oamCountUnderWindow_46_ = 0;
+                    storyIcon->isShortenedUnderWindow_3a_ = (row != 0);
                     if (row >= 1 && row <= 3) {
                         int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
                         int oamCountUnderWindow = 2;
@@ -181,10 +181,10 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
                             oamCountUnderWindow = 3;
                             break;
                         }
-                        secondIcon->oamCountUnderWindow_46_ = oamCountUnderWindow;
+                        storyIcon->oamCountUnderWindow_46_ = oamCountUnderWindow;
                     }
 #endif
-                    isSecondIconShown = 1;
+                    isStoryIconShown = 1;
                 }
 #if defined(jpn)
                 unsigned short metatileIndex = 5;
@@ -253,8 +253,8 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
 #endif
                 func_ov023_021f6600(menu, rowTextId, 8);
                 func_ov023_021f6600(menu, stateIconId, 8);
-                if (isSecondIconShown)
-                    func_ov023_021f6600(menu, secondIconId, 8);
+                if (isStoryIconShown)
+                    func_ov023_021f6600(menu, storyIconId, 8);
             }
             quest = quest->pNext_8_;
         }

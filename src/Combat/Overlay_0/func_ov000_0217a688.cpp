@@ -22,7 +22,7 @@ struct Struct_ov000_02178938 {
 
 extern "C" int func_ov000_02175348(void*, int);
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
-extern "C" int func_ov000_0217542c(void*);
+extern "C" int HasCursorFrame_ov000_0217542c(void*);
 extern "C" int AppendFrameTag_02041c08(char*, int, int, int, int, int);
 extern "C" int AppendCursorTag_02041ea4(char*, int);
 extern "C" int AppendText_02042058(char*, const char*);
@@ -76,10 +76,10 @@ extern "C" ARM void BuildPartyEnemyTargetListText_ov000_0217a688(Struct_ov000_02
 #endif
     previousGroupIndex = -1;
 #if defined(jpn)
-    int hasFrame = func_ov000_0217542c(battleUI);
+    int hasFrame = HasCursorFrame_ov000_0217542c(battleUI);
     if (hasFrame)
 #else
-    if (func_ov000_0217542c(battleUI))
+    if (HasCursorFrame_ov000_0217542c(battleUI))
 #endif
         AppendFrameTag_02041c08(text, cursorEntryIndex, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(text, cursorEntryIndex);

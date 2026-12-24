@@ -26,69 +26,69 @@ extern "C" int func_020243b8(void*, int);
 extern "C" int func_02024d48(Struct_020236dc*, int);
 extern "C" void DrawMetatileAt_0202756c(void*, int, int, int, unsigned char, unsigned char, unsigned short, unsigned char, int, int);
 
-// USA: func_02025b0c
-extern "C" ARM void func_02025b0c(Struct_02020554* arg0) {
-    GameObject* var0 = GameState::GetInstance()->GetUnknownGameObject();
-    void* var1 = GetBGVRAMManager_0203b628();
+// USA: DrawSideViewMinimap_02025b0c
+extern "C" ARM void DrawSideViewMinimap_02025b0c(Struct_02020554* subScreenDisplay) {
+    GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+    void* bgVRAMManager = GetBGVRAMManager_0203b628();
     GetZone3D_02012fe4();
-    Vector3i var2 = var0->obj3D_.position_;
-    Struct_020236dc var3[17];
-    unsigned char var4[32];
-    memset(var4, 0, sizeof(var4));
-    int var5 = CollectMinimapMarkers_020236dc(var3, var4, &var2);
-    int var6;
-    int var7;
-    fix32_t var8;
-    var8 = arg0->unknown_38_;
-    var6 = (int)((float)FIX32_MULTIPLY(var2.x, var8) / 4096.0f);
-    var7 = (int)((float)FIX32_MULTIPLY(arg0->unknown_5b0_, var8) / 4096.0f);
-    int var9 = (int)((float)FIX32_MULTIPLY(var2.y, var8) / 4096.0f);
-    if (var7 - var9 > 5 || var9 - var7 > 5) {
-        if (var9 < var7) {
-            arg0->unknown_5b0_ -= fix32_Divide((var7 - var9 - 5) << 12, var8);
+    Vector3i leaderPosition = currentLeader->obj3D_.position_;
+    Struct_020236dc markers[17];
+    unsigned char groupMarkerCounts[32];
+    memset(groupMarkerCounts, 0, sizeof(groupMarkerCounts));
+    int markerCount = CollectMinimapMarkers_020236dc(markers, groupMarkerCounts, &leaderPosition);
+    int leaderMapX;
+    int centerMapY;
+    fix32_t mapScale;
+    mapScale = subScreenDisplay->mapScale_38_;
+    leaderMapX = (int)((float)FIX32_MULTIPLY(leaderPosition.x, mapScale) / 4096.0f);
+    centerMapY = (int)((float)FIX32_MULTIPLY(subScreenDisplay->centerZOrY_5b0_, mapScale) / 4096.0f);
+    int leaderMapY = (int)((float)FIX32_MULTIPLY(leaderPosition.y, mapScale) / 4096.0f);
+    if (centerMapY - leaderMapY > 5 || leaderMapY - centerMapY > 5) {
+        if (leaderMapY < centerMapY) {
+            subScreenDisplay->centerZOrY_5b0_ -= fix32_Divide((centerMapY - leaderMapY - 5) << 12, mapScale);
         } else {
-            arg0->unknown_5b0_ += fix32_Divide((var9 - var7 - 5) << 12, var8);
+            subScreenDisplay->centerZOrY_5b0_ += fix32_Divide((leaderMapY - centerMapY - 5) << 12, mapScale);
         }
     }
-    var7 = (int)((float)FIX32_MULTIPLY(arg0->unknown_5b0_, arg0->unknown_38_) / 4096.0f);
-    arg0->unknown_44_ = var6;
-    arg0->unknown_48_ = var7;
-    int var10 = var7 < 0 ? var7 / 8 - 1 : var7 / 8;
-    arg0->unknown_55c_ = 0;
-    FillBGScreenBuffer_0203b718(var1, 1, 0, arg0->unknown_74_);
-    for (int var11 = 0; var11 < arg0->unknown_30_; ++var11) {
-        Struct_02024518_3* var12 = func_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var11].imageIndex_4_);
-        if (var12) {
-            int var13 = arg0->unknown_1c_ + arg0->unknown_2c_[var11].y_c_;
-            int var14 = arg0->unknown_18_ + arg0->unknown_2c_[var11].x_8_;
-            DrawBGImage_0203bcb8(reinterpret_cast<BGImage_02020fc4_3*>(reinterpret_cast<unsigned char*>(var12) + 8), var14 + 16, var10 + var13 + 16);
+    centerMapY = (int)((float)FIX32_MULTIPLY(subScreenDisplay->centerZOrY_5b0_, subScreenDisplay->mapScale_38_) / 4096.0f);
+    subScreenDisplay->leaderMapX_44_ = leaderMapX;
+    subScreenDisplay->centerMapY_48_ = centerMapY;
+    int centerRow = centerMapY < 0 ? centerMapY / 8 - 1 : centerMapY / 8;
+    subScreenDisplay->isRedrawPending_55c_ = 0;
+    FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, subScreenDisplay->fillByte_74_);
+    for (int i = 0; i < subScreenDisplay->pieceCount_30_; ++i) {
+        Struct_02024518_3* minimapImage = func_02027878((Struct_02024518_2*)subScreenDisplay, subScreenDisplay->pPieces_2c_[i].imageIndex_4_);
+        if (minimapImage) {
+            int pieceRow = subScreenDisplay->mapOffsetY_1c_ + subScreenDisplay->pPieces_2c_[i].y_c_;
+            int pieceColumn = subScreenDisplay->mapOffsetX_18_ + subScreenDisplay->pPieces_2c_[i].x_8_;
+            DrawBGImage_0203bcb8(reinterpret_cast<BGImage_02020fc4_3*>(reinterpret_cast<unsigned char*>(minimapImage) + 8), pieceColumn + 16, centerRow + pieceRow + 16);
         }
     }
-    func_0202441c((Struct_0202441c*)arg0);
-    for (int var15 = 0; var15 < var5; ++var15) {
-        Struct_020236dc* var16 = &var3[var15];
-        if (!func_020243b8(arg0, var16->memberIndex_14_)) {
+    func_0202441c((Struct_0202441c*)subScreenDisplay);
+    for (int i = 0; i < markerCount; ++i) {
+        Struct_020236dc* marker = &markers[i];
+        if (!func_020243b8(subScreenDisplay, marker->memberIndex_14_)) {
             continue;
         }
-        fix32_t var17 = arg0->unknown_38_;
-        int var18 = (int)((float)FIX32_MULTIPLY(var16->position_0_.x, var17) / 4096.0f);
-        int var19 = -((int)((float)FIX32_MULTIPLY(var16->position_0_.y, var17) / 4096.0f) - arg0->unknown_48_);
-        if (var16->indexInGroup_f_ >= 0) {
-            int var20 = var4[var16->zoneGroupNumber_10_] - 1;
-            var18 += gMinimapGroupMarkerOffsets_020e70f0[var20][var16->indexInGroup_f_][0];
-            var19 -= data_020e70f4[var20][var16->indexInGroup_f_][0];
+        fix32_t markerMapScale = subScreenDisplay->mapScale_38_;
+        int markerX = (int)((float)FIX32_MULTIPLY(marker->position_0_.x, markerMapScale) / 4096.0f);
+        int markerY = -((int)((float)FIX32_MULTIPLY(marker->position_0_.y, markerMapScale) / 4096.0f) - subScreenDisplay->centerMapY_48_);
+        if (marker->indexInGroup_f_ >= 0) {
+            int groupSizeIndex = groupMarkerCounts[marker->zoneGroupNumber_10_] - 1;
+            markerX += gMinimapGroupMarkerOffsets_020e70f0[groupSizeIndex][marker->indexInGroup_f_][0];
+            markerY -= data_020e70f4[groupSizeIndex][marker->indexInGroup_f_][0];
         }
-        if (arg0->unknown_5a4_ & 1) {
-            if (inline_02024518(var16->destinationObjIndex_e_)) {
+        if (subScreenDisplay->flags_5a4_ & 1) {
+            if (inline_02024518(marker->destinationObjIndex_e_)) {
                 continue;
             }
         }
-        if (!func_02024d48(var16, arg0->unknown_9c0_)) {
+        if (!func_02024d48(marker, subScreenDisplay->isBlinkPhase_9c0_)) {
             continue;
         }
-        DrawMetatileAt_0202756c(arg0, (var18 + 0x7c) << 12, (var19 + 0x5c) << 12,
-            var16->metatileIndex_c_, var16->destinationObjIndex_e_, 0, var16->palette_d_, 0xff, 0x1000, 0x1000);
+        DrawMetatileAt_0202756c(subScreenDisplay, (markerX + 0x7c) << 12, (markerY + 0x5c) << 12,
+            marker->metatileIndex_c_, marker->destinationObjIndex_e_, 0, marker->palette_d_, 0xff, 0x1000, 0x1000);
     }
-    func_02023b5c(arg0, 0, arg0->unknown_48_, 0x7c, 0x5c, 1);
-    func_02023d84(arg0, var3, var5, 0, arg0->unknown_48_, 0x7c, 0x5c, 1);
+    func_02023b5c(subScreenDisplay, 0, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 1);
+    DrawMinimapBattleMarkers_02023d84(subScreenDisplay, markers, markerCount, 0, subScreenDisplay->centerMapY_48_, 0x7c, 0x5c, 1);
 }

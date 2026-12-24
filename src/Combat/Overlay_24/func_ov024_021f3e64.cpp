@@ -83,7 +83,7 @@ extern "C" ARM int func_ov024_021f3e64(int* arg0, int arg1, int arg2, int* arg3,
             || var8->currentStats_->charmBuff != 0
             || var8->currentStats_->magicalMightBuff > 0
             || var8->currentStats_->magicalMendingBuff != 0
-            || var8->currentStats_->unknown_5a_2_ > 0
+            || var8->currentStats_->spellResistanceBuff_5a_2_ > 0
             || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->unknown_5a_5_ != 0
             || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->unknown_5b_0_ != 0
             || ((Struct_ov024_021e2bd0_4*)var8->currentStats_)->unknown_5b_3_ != 0) var6 = 1;

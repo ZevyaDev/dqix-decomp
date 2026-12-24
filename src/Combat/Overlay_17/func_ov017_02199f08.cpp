@@ -16,7 +16,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void CloseGestureMenu_ov017_02199e98(void* gameResources);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int func_02039750(void* arg0);
-extern "C" int func_0203402c(struct Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 extern "C" unsigned char IsControllable_02039820(void* object);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
@@ -65,7 +65,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
     int gestureDirection = func_02039750(currentLeader);
 
     if (gestureDirection == -1) {
-        if (func_0203402c((Struct_0203402c*)currentLeader) == 0 &&
+        if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader) == 0 &&
             *(int*)(gameResources + Enum_ov017_02199f08_16512) == 0) {
             if (g_keyManager.TestKeysPressed(2) &&
                 IsControllable_02039820(currentLeader) &&
@@ -101,7 +101,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
 
     if (g_keyManager.TestKeysReleased(2) != 0 ||
         *(short*)((char*)currentLeader + 0xac) != 0 ||
-        func_0203402c((Struct_0203402c*)currentLeader) != 0) {
+        IsInPitfall_0203402c((Struct_0203402c*)currentLeader) != 0) {
         CloseGestureMenu_ov017_02199e98(gameResources);
         return;
     }

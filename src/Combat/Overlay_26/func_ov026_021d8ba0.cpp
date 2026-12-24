@@ -197,7 +197,7 @@ extern "C" void LoadExtraSoundSet_0205eb54(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205eb90(void*, int, int);
 extern "C" void func_ov017_021cefe0(unsigned short, unsigned char, unsigned char);
 extern "C" void func_ov017_021cf650(unsigned short, int, int);
-extern "C" int func_0205e488(void*);
+extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
 extern "C" void func_02053dd0(Struct_02053dd0*);
 extern "C" void func_ov000_021637c8(void*);
 
@@ -221,7 +221,7 @@ void __clear(void*, int);
 void func_02046608(Struct_ov023_021f4c04*, int, char*, char*, int, int, int);
 void ClearPanelCommand_ov000_0217f518(Struct_ov026_021d8ba0_6*);
 void GetPartyMemberCommand_ov000_02162c14( BattleScene_ov000_02160da0*, int, void*);
-void func_ov000_0217fa60(void*);
+void RestartPartyCommandInput_ov000_0217fa60(void*);
 void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_02174c14(void*);
 void ShowIncapacitatedPanelStatusText_ov000_021814bc(void*);
@@ -299,7 +299,7 @@ struct Struct_ov026_021d8ba0_8 {
 
 struct Struct_ov026_021d8ba0_9 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int scriptedBattleId_c_;
 };
 
 struct Struct_ov023_021f4c04 {
@@ -334,7 +334,7 @@ struct Struct_ov000_0217e870_2 {
     char unknown_0_[0x8];
     unsigned short fieldMonsterId_8_;
     char unknown_a_[0x2];
-    int unknown_c_;
+    int scriptedBattleId_c_;
     char unknown_10_[0x1a];
     unsigned char unknown_2a_;
     char unknown_2b_[0x1];
@@ -393,7 +393,7 @@ struct BattleScene_ov000_02160da0 {
     char unknown_3820_[0xbc];
     int selectedMemberIndex_38dc_;
     char unknown_38e0_[0x7d0];
-    int unknown_40b0_;
+    int turnCount_40b0_;
     unsigned char surpriseSide_40b4_;
 #if defined(jpn)
     char unknown_4071_[0x143f];
@@ -405,14 +405,14 @@ struct BattleScene_ov000_02160da0 {
 #endif
     int enemyGroupIndices_547c_[8];
     int enemyCombatantIndices_549c_[8];
-    unsigned char unknown_54bc_;
+    unsigned char aliveEnemyCount_54bc_;
     char unknown_54bd_[0x3];
     signed char unknown_54c0_[8];
     signed char unknown_54c8_;
     char unknown_54c9_[0x9];
     unsigned short unknown_54d2_;
     char unknown_54d4_[0x4];
-    unsigned char unknown_54d8_;
+    unsigned char isBattleUnwinnable_54d8_;
     char unknown_54d9_[0x7];
     unsigned char isCommandInputDone_54e0_;
     unsigned char unknown_54e1_;
@@ -555,7 +555,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
         battleScene->unknown_774a_ = 0;
         if (func_02012060(gameState) != 0) {
             Struct_ov000_0217e870_2* battleSetup = battleScene->unknown_2a0_;
-            if (battleSetup->unknown_c_ < 0 && battleSetup->unknown_2c_ == 0) {
+            if (battleSetup->scriptedBattleId_c_ < 0 && battleSetup->unknown_2c_ == 0) {
                 battleScene->step_eac_ = 6;
                 goto state1;
             }
@@ -622,7 +622,7 @@ state1:
         }
         var49 = 1;
         battleScene->unknown_772f_ = 1;
-        battleScene->unknown_40b0_ = battle->turnCount_8e20_;
+        battleScene->turnCount_40b0_ = battle->turnCount_8e20_;
         battleScene->surpriseSide_40b4_ = battle->surpriseSide_8e49_;
         if (battleScene->unknown_e38_ == 2) {
             var49 = 0;
@@ -785,7 +785,7 @@ state1:
 #endif
             func_ov000_021744f4((int)battleScene->unknown_3760_, (void*)listedEnemyCount);
             groups = battle->unknown_81b0_;
-            battleScene->unknown_54bc_ = groups->unknown_1_0_;
+            battleScene->aliveEnemyCount_54bc_ = groups->unknown_1_0_;
         }
         battleScene->fleeResult_5950_ = 0;
         ((Object3D*)(battleScene->unknown_5954_))->MakeHidden();
@@ -798,14 +798,14 @@ state1:
             }
         }
         GetPartyMemberCommand_ov000_02162c14(battleScene, GetProtagonistObjectIndex_020100a8(gameState), &battleScene->sentCommand_54e4_);
-        func_ov000_0217fa60(battleScene->unknown_3760_);
+        RestartPartyCommandInput_ov000_0217fa60(battleScene->unknown_3760_);
         func_ov000_02176054(battleScene->unknown_3760_);
         ExpandSelectedMemberPanel_ov000_02175258(battleScene->unknown_3760_);
         func_ov000_02174c14(battleScene->unknown_3760_);
         ShowIncapacitatedPanelStatusText_ov000_021814bc(battleScene->unknown_3760_);
         battleScene->unknown_54d2_ &= ~0x600;
         if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
-            battleScene->unknown_54d8_ = 1;
+            battleScene->isBattleUnwinnable_54d8_ = 1;
         }
         {
             Struct_ov000_0217e870_2* battleSetup;
@@ -899,7 +899,7 @@ state1:
     if (battleScene->step_eac_ == 0x11) {
         int var85;
         EventSyncEntry_020e385c* eventSyncTable;
-        var85 = battle->pBattleSetup_8e18_->unknown_c_ >= 0 ? 1 : 0;
+        var85 = battle->pBattleSetup_8e18_->scriptedBattleId_c_ >= 0 ? 1 : 0;
         messageWindow->unknown_19af_ = 0;
         messageWindow->unknown_19ca_ = 0;
         eventSyncTable = GetEventSyncTable_020e3808();
@@ -1213,7 +1213,7 @@ state1:
         if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
             return;
         }
-        if (func_0205e488(packetQueue)) {
+        if (AreAllOutgoingPacketsSent_0205e488(packetQueue)) {
             int i;
             for (i = 0; i < 4; i++) {
                 if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, i)) {
@@ -1228,7 +1228,7 @@ state1:
         if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 0) != 0) {
             return;
         }
-        if (func_0205e488(packetQueue)) {
+        if (AreAllOutgoingPacketsSent_0205e488(packetQueue)) {
             Random* random = &battleScene->pBattle_29c_->unknown_0_;
             battleScene->unknown_6e3c_ = GetRandomStateHi(random);
             battleScene->unknown_6e40_ = GetRandomStateLo(random);

@@ -4,17 +4,17 @@
 
 union Struct_02070b6c {
     struct Header {
-        unsigned short unknown_0_0_ : 15;
+        unsigned short monsterId_0_0_ : 15;
         unsigned short unknown_1_7_ : 1;
     } header_0_;
     unsigned int unknown1_0_[33];
 };
 
 struct Struct_02070b6c_2 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
     unsigned int unknown_1_4_ : 19;
-    unsigned int unknown_3_7_ : 1;
-    Struct_02070b6c* unknown_4_;
+    unsigned int isResolved_3_7_ : 1;
+    Struct_02070b6c* pEntries_4_;
     void* unknown_8_;
 };
 
@@ -31,80 +31,80 @@ extern "C" Struct_02070b6c_4* func_02070e60(Struct_02070b6c_3*, int, int (*)(Str
 extern "C" Struct_02070b6c_5* func_02070ee0(Struct_02070b6c_5*, Struct_02070b6c_5*);
 extern "C" int func_020709c8(Struct_020709c8*);
 
-// USA: func_02070b6c
-extern "C" ARM void func_02070b6c(Struct_02070b6c_2* arg0, SafeAllocator* arg1, Struct_02070b6c_2* arg2, unsigned int arg3, short* arg4, short arg5) {
-    if (!arg1 || !arg2 || !arg3 || !arg4) return;
-    if (arg5 <= 0) return;
-    memset(arg0, 0, sizeof(*arg0));
-    Struct_02070b6c_2 var0;
-    memset(&var0, 0, sizeof(var0));
-    if (arg2) {
-        memcpy(&var0, arg2, 4);
-        var0.unknown_4_ = (Struct_02070b6c*)((char*)arg2 + 4);
-        var0.unknown_8_ = (char*)arg2 + (func_02070af4((Struct_02070a30*)&var0) + 4);
-        if (!var0.unknown_3_7_) {
-            func_02070b0c((Struct_02070b0c*)&var0, 0);
-            var0.unknown_3_7_ = 1;
-            arg2->unknown_3_7_ = 1;
+// USA: BuildMonsterBattleDataTable_02070b6c
+extern "C" ARM void BuildMonsterBattleDataTable_02070b6c(Struct_02070b6c_2* table, SafeAllocator* allocator, Struct_02070b6c_2* fileData, unsigned int fileSize, short* monsterIds, short monsterIdCount) {
+    if (!allocator || !fileData || !fileSize || !monsterIds) return;
+    if (monsterIdCount <= 0) return;
+    memset(table, 0, sizeof(*table));
+    Struct_02070b6c_2 fileTable;
+    memset(&fileTable, 0, sizeof(fileTable));
+    if (fileData) {
+        memcpy(&fileTable, fileData, 4);
+        fileTable.pEntries_4_ = (Struct_02070b6c*)((char*)fileData + 4);
+        fileTable.unknown_8_ = (char*)fileData + (func_02070af4((Struct_02070a30*)&fileTable) + 4);
+        if (!fileTable.isResolved_3_7_) {
+            func_02070b0c((Struct_02070b0c*)&fileTable, 0);
+            fileTable.isResolved_3_7_ = 1;
+            fileData->isResolved_3_7_ = 1;
         }
     }
-    short* var1 = arg4;
-    int var2 = 0;
-    for (int var3 = arg5, var4 = 0; var4 < var3; var4++, var1++) {
-        if (func_02070e60((Struct_02070b6c_3*)&var0, *var1, (int (*)(Struct_02070b6c_4*))func_020709c8)) var2++;
+    short* monsterIdCursor = monsterIds;
+    int foundCount = 0;
+    for (int idCount = monsterIdCount, i = 0; i < idCount; i++, monsterIdCursor++) {
+        if (func_02070e60((Struct_02070b6c_3*)&fileTable, *monsterIdCursor, (int (*)(Struct_02070b6c_4*))func_020709c8)) foundCount++;
     }
-    arg0->unknown_4_ = (Struct_02070b6c*)arg1->Allocate(var2 * sizeof(Struct_02070b6c));
-    if (arg0->unknown_4_) {
-        arg0->unknown_0_0_ = var2;
-        Struct_02070b6c* var5;
-        var1 = arg4;
-        var5 = arg0->unknown_4_;
-        for (int var6 = 0; var6 < arg5; var6++, var1++) {
-            Struct_02070b6c* var7 = (Struct_02070b6c*)func_02070e60((Struct_02070b6c_3*)&var0, *var1, (int (*)(Struct_02070b6c_4*))func_020709c8);
-            if (var7) {
-                memcpy(var5, var7, sizeof(*var5));
-                var5++;
+    table->pEntries_4_ = (Struct_02070b6c*)allocator->Allocate(foundCount * sizeof(Struct_02070b6c));
+    if (table->pEntries_4_) {
+        table->entryCount_0_0_ = foundCount;
+        Struct_02070b6c* destination;
+        monsterIdCursor = monsterIds;
+        destination = table->pEntries_4_;
+        for (int i = 0; i < monsterIdCount; i++, monsterIdCursor++) {
+            Struct_02070b6c* foundEntry = (Struct_02070b6c*)func_02070e60((Struct_02070b6c_3*)&fileTable, *monsterIdCursor, (int (*)(Struct_02070b6c_4*))func_020709c8);
+            if (foundEntry) {
+                memcpy(destination, foundEntry, sizeof(*destination));
+                destination++;
             }
         }
     }
-    if (var2 < 2) return;
-    if (!arg0) return;
-    int var8 = arg0->unknown_0_0_;
-    if (!arg0->unknown_4_ || !var8) return;
-    int var9 = var8 - 1;
-    Struct_02070b6c* var10;
-    int var11;
-    int var12;
-    int var13 = 0;
-    Struct_02070b6c var14;
-    Struct_02070b6c var15;
+    if (foundCount < 2) return;
+    if (!table) return;
+    int entryCount = table->entryCount_0_0_;
+    if (!table->pEntries_4_ || !entryCount) return;
+    int sortEnd = entryCount - 1;
+    Struct_02070b6c* previousEntry;
+    int lastBackwardSwapIndex;
+    int lastSwapIndex;
+    int sortStart = 0;
+    Struct_02070b6c backwardSwapCopy;
+    Struct_02070b6c forwardSwapCopy;
     do {
-        int var16 = var13;
-        var12 = -1;
-        Struct_02070b6c* var17 = &arg0->unknown_4_[var13];
-        for (; var16 < var9; var17++, var16++) {
-            if (var17->header_0_.unknown_0_0_ > var17[1].header_0_.unknown_0_0_) {
-                var12 = var16;
-                var15 = *var17;
-                func_02070ee0((Struct_02070b6c_5*)var17, (Struct_02070b6c_5*)(var17 + 1));
-                func_02070ee0((Struct_02070b6c_5*)(var17 + 1), (Struct_02070b6c_5*)&var15);
+        int i = sortStart;
+        lastSwapIndex = -1;
+        Struct_02070b6c* entry = &table->pEntries_4_[sortStart];
+        for (; i < sortEnd; entry++, i++) {
+            if (entry->header_0_.monsterId_0_0_ > entry[1].header_0_.monsterId_0_0_) {
+                lastSwapIndex = i;
+                forwardSwapCopy = *entry;
+                func_02070ee0((Struct_02070b6c_5*)entry, (Struct_02070b6c_5*)(entry + 1));
+                func_02070ee0((Struct_02070b6c_5*)(entry + 1), (Struct_02070b6c_5*)&forwardSwapCopy);
             }
         }
-        if (var12 == -1) break;
-        Struct_02070b6c* var18 = &arg0->unknown_4_[var12];
-        var9 = var12;
-        var11 = -1;
-        for (; var12 > var13; var12--) {
-            var10 = var18 - 1;
-            if (var10->header_0_.unknown_0_0_ > var18->header_0_.unknown_0_0_) {
-                var11 = var12;
-                var14 = *var18;
-                func_02070ee0((Struct_02070b6c_5*)var18, (Struct_02070b6c_5*)var10);
-                func_02070ee0((Struct_02070b6c_5*)var10, (Struct_02070b6c_5*)&var14);
+        if (lastSwapIndex == -1) break;
+        Struct_02070b6c* backwardEntry = &table->pEntries_4_[lastSwapIndex];
+        sortEnd = lastSwapIndex;
+        lastBackwardSwapIndex = -1;
+        for (; lastSwapIndex > sortStart; lastSwapIndex--) {
+            previousEntry = backwardEntry - 1;
+            if (previousEntry->header_0_.monsterId_0_0_ > backwardEntry->header_0_.monsterId_0_0_) {
+                lastBackwardSwapIndex = lastSwapIndex;
+                backwardSwapCopy = *backwardEntry;
+                func_02070ee0((Struct_02070b6c_5*)backwardEntry, (Struct_02070b6c_5*)previousEntry);
+                func_02070ee0((Struct_02070b6c_5*)previousEntry, (Struct_02070b6c_5*)&backwardSwapCopy);
             }
-            var18 = var10;
+            backwardEntry = previousEntry;
         }
-        if (var11 != -1) var13 = var11;
+        if (lastBackwardSwapIndex != -1) sortStart = lastBackwardSwapIndex;
         else break;
     } while (1);
 }

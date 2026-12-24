@@ -108,7 +108,7 @@ struct Struct_ov001_021539d8_4 {
 
 struct Struct_ov001_021539d8_5 {
     char unknown_0_[0x98];
-    unsigned int unknown_98_;
+    unsigned int hideFlags_98_;
 };
 
 struct Struct_ov001_021539d8_6 {
@@ -163,13 +163,13 @@ void _ZN8Object3D16SetModelFromFileEP13SafeAllocatorPvjN7Model3D18TextureStaging
 void GetZone3D_02012fe4(void);
 void InitNPC_020404c0(struct Struct_ov001_021539d8* npc);
 void InitNPCPlacement_0206bf2c(void* placement);
-void func_0203c794(struct Struct_ov001_021539d8_12* arg0);
+void InitNPCSprite_0203c794(struct Struct_ov001_021539d8_12* sprite);
 char* strstr(const char* arg0, const char* arg1);
 void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 int sprintf(char* arg0, const char* arg1, ...);
 void SetNPCPlacement_02040530(struct Struct_ov001_021539d8* npc, void* placement);
 void SetNPCData_02040520(struct Struct_ov001_021539d8* npc, struct Struct_ov001_021539d8_2* npcData);
-void func_0203f02c(struct Struct_ov001_021539d8_12* arg0, char* arg1, SafeAllocator* arg2, struct Struct_ov001_021539d8_7* arg3, void* arg4, unsigned int arg5);
+void LoadNPCSprite_0203f02c(struct Struct_ov001_021539d8_12* sprite, char* spriteFileName, SafeAllocator* allocator, struct Struct_ov001_021539d8_7* textureArena, void* fileData, unsigned int fileSize);
 void SetNPCSpriteAnimation_0203f138(struct Struct_ov001_021539d8_12* sprite, int animationIndex);
 void func_020408c8(struct Struct_ov001_021539d8* arg0, int arg1, int arg2, int arg3);
 int FindFreeNPCSlot_0203e03c(void* npcManager);
@@ -183,7 +183,7 @@ extern "C" int func_0203d004(void* arg0);
 static inline void inline_ov001_021539d8(struct Struct_ov001_021539d8* arg0, char* arg1, SafeAllocator* arg2,
                                         struct Struct_ov001_021539d8_7* arg3, void* arg4, unsigned int arg5) {
     if (arg0->pSprite_14_ != 0) {
-        func_0203f02c(arg0->pSprite_14_, arg1, arg2, arg3, arg4, arg5);
+        LoadNPCSprite_0203f02c(arg0->pSprite_14_, arg1, arg2, arg3, arg4, arg5);
     }
 }
 
@@ -438,7 +438,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             }
             InitNPC_020404c0(npc);
             InitNPCPlacement_0206bf2c(placement);
-            func_0203c794(sprite);
+            InitNPCSprite_0203c794(sprite);
             npcData->npcType_2_ = 3;
             if (strstr(actorEntry->filename_8_, gSPRExtension_ov001_02164bc0) != 0) {
                 nameLength = 5;
@@ -683,7 +683,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             SetFlags04((GameResources*)resources, 0x400);
         }
         if (eventTask->unknown_f8_0_ & 0x20) {
-            GetNPCManager_0203cf4c()->unknown_98_ |= 2;
+            GetNPCManager_0203cf4c()->hideFlags_98_ |= 2;
         }
     }
 }

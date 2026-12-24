@@ -161,7 +161,7 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
             if ((unsigned short)stats->primaryStats.magicalMending >= 999) isNeeded = false;
             kind = 7;
         } else if (statusEffect == 0x16) {
-            if (member->pCurrentStats_138_->unknown_5a_2_ <= 0) isNeeded = true;
+            if (member->pCurrentStats_138_->spellResistanceBuff_5a_2_ <= 0) isNeeded = true;
             kind = 7;
         } else if (statusEffect == 0x17) {
             if ((((*(int*)((char*)member->pCurrentStats_138_ + 0x58)) << 8) >> 29) <= 0) isNeeded = true;

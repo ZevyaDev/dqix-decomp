@@ -47,7 +47,7 @@ struct Struct_ov017_021b1564_8 {
 #else
     char unknown1_0_[0x5c];
 #endif
-    signed char* pText_5c_;
+    signed char* pTextBuffer_5c_;
 #if defined(jpn)
     char unknown_2c_[0x868 - 0x2c];
 #else
@@ -153,11 +153,11 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         if (!task->isOpenedFromRecordsMenu_49_) {
             GameObject* currentLeader = gameState->GetUnknownGameObject();
             if (currentLeader) DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
-            if (*messageWindow->pText_5c_) {
+            if (*messageWindow->pTextBuffer_5c_) {
 #if defined(jpn)
-                StartMessage_0204500c(messageWindow, messageWindow->pText_5c_, 0);
+                StartMessage_0204500c(messageWindow, messageWindow->pTextBuffer_5c_, 0);
 #else
-                StartMessage_0204500c(messageWindow, messageWindow->pText_5c_, 0, 0xe3);
+                StartMessage_0204500c(messageWindow, messageWindow->pTextBuffer_5c_, 0, 0xe3);
 #endif
                 messageWindow->isOpen_998_ = 1;
             } else ResetMessageWindow_02043204((char*)messageWindow);

@@ -117,7 +117,7 @@ extern "C" void func_02048b0c(void* arg0, int arg1);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
-extern "C" int func_ov000_02163c80(void* arg0, int arg1);
+extern "C" int IsMapBossKeptAfterDefeat_ov000_02163c80(void* battleScene, int isBattleMembersOnly);
 extern "C" void RemovePartyMemberAnimationLoadTasks_ov000_02168284(void* battleScene);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
@@ -127,7 +127,7 @@ extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(int gameResources, int isSet, int combatantIndex, int flags);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
-extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isInnLevelApplied);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isQuestersRestLevelApplied);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 
 extern "C" void InitTextureVRAM_ov017_0218d274(void* arg0);
@@ -153,7 +153,7 @@ struct Party_02048150 {
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
 
 struct BattleJoinRecord_0207d7f4;
-extern "C" void RemoveBattleJoinRecord_0207da7c(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
+extern "C" void RemoveBattleJoinRecord_0207da7c(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_02053c6c(unsigned char* arg0);
@@ -428,7 +428,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
         GameObject* monster = FindFieldMonsterById_ov017_021a278c((void*)gameResources,
             *(unsigned short*)(*(unsigned char**)(battleScene + Enum_ov000_021688dc_672) + 8));
         if (monster != NULL) {
-            if (func_ov000_02163c80(battleScene, 0) != 0) {
+            if (IsMapBossKeptAfterDefeat_ov000_02163c80(battleScene, 0) != 0) {
                 isFieldMonsterKept = 1;
             } else {
                 InitFieldMonster_02076a8c(monster);

@@ -36,69 +36,69 @@ extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int
 
 struct Struct_ov017_021cc4f8 {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char memberIndex_4_;
+    unsigned char recipientIndex_5_;
     unsigned char unknown_6_[2];
-    unsigned int unknown_8_;
+    unsigned int requestedDetails_8_;
 };
 
-// USA: func_ov017_021cc4f8
-extern "C" ARM void func_ov017_021cc4f8(signed char arg0, struct Struct_ov017_021cc4f8* arg1, GameState* arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
-    int var0 = arg1->unknown_4_;
-    signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-    if (arg1->unknown_5_ != var1) return;
+// USA: HandleMemberDetailsRequestPacket_ov017_021cc4f8
+extern "C" ARM void HandleMemberDetailsRequestPacket_ov017_021cc4f8(signed char senderIndex, struct Struct_ov017_021cc4f8* packet, GameState* gameState, int gameResources, struct LocalWireless_0202c1a4* wireless) {
+    int memberIndex = packet->memberIndex_4_;
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+    if (packet->recipientIndex_5_ != protagonistObjectIndex) return;
 
-    int var2 = 0;
-    unsigned int var3 = arg1->unknown_8_;
+    int isStatusPacketNeeded = 0;
+    unsigned int requestedDetails = packet->requestedDetails_8_;
 
-    if (var3 & 0x2) {
-        func_ov017_021c41fc(var0, arg0);
-        SendPartyMemberBodyAppearance_ov017_021c4418(var0, arg0);
+    if (requestedDetails & 0x2) {
+        func_ov017_021c41fc(memberIndex, senderIndex);
+        SendPartyMemberBodyAppearance_ov017_021c4418(memberIndex, senderIndex);
     }
-    if (var3 & 0x4) {
-        func_ov017_021c45b4(var0);
+    if (requestedDetails & 0x4) {
+        func_ov017_021c45b4(memberIndex);
     }
-    if (var3 & 0x8) {
-        func_ov017_021ce704(var0);
-        GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var0);
-        if (var4) {
-            int var5 = func_02053c6c((unsigned char*)var4);
-            unsigned char var6 = *(int*)((char*)var5 + Enum_ov017_021cc4f8_2384) & 0xff;
-            func_ov017_021cf078(var0, var6, 1);
+    if (requestedDetails & 0x8) {
+        func_ov017_021ce704(memberIndex);
+        GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+        if (partyMemberBase) {
+            int memberData = func_02053c6c((unsigned char*)partyMemberBase);
+            unsigned char vocation = *(int*)((char*)memberData + Enum_ov017_021cc4f8_2384) & 0xff;
+            func_ov017_021cf078(memberIndex, vocation, 1);
         }
-        var2 = 1;
+        isStatusPacketNeeded = 1;
     }
-    if (var3 & 0x1) {
-        SendPartyMemberEquippedItems_ov017_021c3fb4(var0, 1);
-        var2 = 1;
+    if (requestedDetails & 0x1) {
+        SendPartyMemberEquippedItems_ov017_021c3fb4(memberIndex, 1);
+        isStatusPacketNeeded = 1;
     }
-    if (var3 & 0x10) {
-        func_ov017_021cc730(var0, 0, 0, 1);
-        func_ov017_021ccc34(var0);
-        func_ov017_021ce524((short)var0);
+    if (requestedDetails & 0x10) {
+        func_ov017_021cc730(memberIndex, 0, 0, 1);
+        func_ov017_021ccc34(memberIndex);
+        func_ov017_021ce524((short)memberIndex);
     }
-    if (var3 & 0x40) {
-        func_ov017_021ccdac(var0);
+    if (requestedDetails & 0x40) {
+        func_ov017_021ccdac(memberIndex);
     }
-    if (var3 & 0x20) {
-        func_ov017_021ccfd0(var0);
-        var2 = 1;
+    if (requestedDetails & 0x20) {
+        func_ov017_021ccfd0(memberIndex);
+        isStatusPacketNeeded = 1;
     }
-    if (var3 & 0x80) {
-        func_ov017_021ce32c(var0);
+    if (requestedDetails & 0x80) {
+        func_ov017_021ce32c(memberIndex);
     }
-    if (var3 & 0x100) {
-        SendObjectPosition_ov017_021cee78(var0, 0);
+    if (requestedDetails & 0x100) {
+        SendObjectPosition_ov017_021cee78(memberIndex, 0);
     }
-    if (var3 & 0x800) {
-        SendPartyMemberHeldItems_ov017_021cff8c(var0, 0);
+    if (requestedDetails & 0x800) {
+        SendPartyMemberHeldItems_ov017_021cff8c(memberIndex, 0);
     }
-    if (var3 & 0x200) {
-        func_ov017_021cfed0((unsigned char)arg0, (unsigned char)var0);
+    if (requestedDetails & 0x200) {
+        func_ov017_021cfed0((unsigned char)senderIndex, (unsigned char)memberIndex);
     }
-    if (var2) {
-        QueuePartyMemberStatusPacket_ov017_021c9e00(var0, 1, 0, 1);
+    if (isStatusPacketNeeded) {
+        QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 1, 0, 1);
     }
-    if (!(var3 & 0x1000)) return;
-    QueuePartyMemberStatusPacket_ov017_021c9e00(var0, 1, 0, 1);
+    if (!(requestedDetails & 0x1000)) return;
+    QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 1, 0, 1);
 }

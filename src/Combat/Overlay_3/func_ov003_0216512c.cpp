@@ -51,7 +51,7 @@ struct Struct_ov003_0216512c {
 
 extern "C" unsigned char* GetNoticeQueue_020936f8(void);
 extern "C" void func_ov003_021612c0(struct Struct_ov003_0216512c* arg0);
-extern "C" int func_ov003_02161344(struct Struct_ov003_0216512c* arg0);
+extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(struct Struct_ov003_0216512c* pattyMenu);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 extern "C" void func_ov017_021cea8c(void);
 extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov003_0216512c(struct Struct_ov003_0216512c* arg0) {
         func_ov003_021612c0(arg0);
         arg0->unknown_4a4_++;
     } else if (arg0->unknown_4a4_ == 1) {
-        int var1 = func_ov003_02161344(arg0);
+        int var1 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);
         if (var1 != -1) {
             if (var1 != 1) {
                 return;

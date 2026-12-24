@@ -7,75 +7,75 @@ extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
 extern Vector3i gInitialBattleCameraTarget_ov000_02183280;
 
-// USA: func_ov000_0216dbf0
-extern "C" ARM void func_ov000_0216dbf0(char* arg0, int* arg1, int arg2, short arg3) {
-    ResetBattleCamera_ov000_0216d370(arg0, 1, 1, 1);
-    *(unsigned char*)(arg0 + 0x220) = 3;
+// USA: AimBattleCameraAtObjects_ov000_0216dbf0
+extern "C" ARM void AimBattleCameraAtObjects_ov000_0216dbf0(char* camera, int* objectIndices, int objectCount, short isHighView) {
+    ResetBattleCamera_ov000_0216d370(camera, 1, 1, 1);
+    *(unsigned char*)(camera + 0x220) = 3;
 
-    Vector3i var0 = gInitialBattleCameraTarget_ov000_02183280;
-    Vector3i var1;
-    var1.x = 0x5e38;
+    Vector3i cameraTarget = gInitialBattleCameraTarget_ov000_02183280;
+    Vector3i orbit;
+    orbit.x = 0x5e38;
 
-    GameState* var2 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
 
-    int var3 = 0;
-    int var4 = 0;
-    int var5 = 0x2000;
+    int farthestDistance = 0;
+    int halfRadius = 0;
+    int tallestHeight = 0x2000;
 
-    if (arg2 == 1) {
-        GameObject* var6 = var2->GetGameObjectByIndex(*arg1);
-        if (var6 != 0) {
-            SetBattleCameraAnchor_ov000_0216d530(arg0, *arg1);
-            var4 = var6->obj3D_.GetRadius() >> 1;
-            var5 = var6->obj3D_.GetHeight();
+    if (objectCount == 1) {
+        GameObject* object = gameState->GetGameObjectByIndex(*objectIndices);
+        if (object != 0) {
+            SetBattleCameraAnchor_ov000_0216d530(camera, *objectIndices);
+            halfRadius = object->obj3D_.GetRadius() >> 1;
+            tallestHeight = object->obj3D_.GetHeight();
         }
     } else {
-        for (int var7 = 0; var7 < arg2; var7++, arg1++) {
-            GameObject* var8 = var2->GetGameObjectByIndex(*arg1);
-            if (var8 != 0) {
-                Vector3i var9 = var8->obj3D_.position_;
-                int var10 = Vector3fix_Length(&var9);
-                if (var3 < var10) {
-                    var3 = var10;
-                    var4 = var8->obj3D_.GetRadius() >> 1;
+        for (int i = 0; i < objectCount; i++, objectIndices++) {
+            GameObject* object = gameState->GetGameObjectByIndex(*objectIndices);
+            if (object != 0) {
+                Vector3i position = object->obj3D_.position_;
+                int objectDistance = Vector3fix_Length(&position);
+                if (farthestDistance < objectDistance) {
+                    farthestDistance = objectDistance;
+                    halfRadius = object->obj3D_.GetRadius() >> 1;
                 }
-                if (var5 < var8->obj3D_.GetHeight()) {
-                    var5 = var8->obj3D_.GetHeight();
+                if (tallestHeight < object->obj3D_.GetHeight()) {
+                    tallestHeight = object->obj3D_.GetHeight();
                 }
             }
         }
     }
 
-    var0.y = var5 >> 1;
-    var1.y = 0x1000;
-    int var11 = (int)((((unsigned long long)((long long)(var3 + var4) * 0x3000)) + 0x800ULL) >> 12);
-    int var12 = (int)((((unsigned long long)((long long)var5 * 0x3000)) + 0x800ULL) >> 12);
+    cameraTarget.y = tallestHeight >> 1;
+    orbit.y = 0x1000;
+    int widthFitDistance = (int)((((unsigned long long)((long long)(farthestDistance + halfRadius) * 0x3000)) + 0x800ULL) >> 12);
+    int heightFitDistance = (int)((((unsigned long long)((long long)tallestHeight * 0x3000)) + 0x800ULL) >> 12);
 
-    if (var12 < var11) {
-        var1.z = var11;
+    if (heightFitDistance < widthFitDistance) {
+        orbit.z = widthFitDistance;
     } else {
-        var1.z = var12;
+        orbit.z = heightFitDistance;
     }
 
-    if (!(arg3 != 0)) {
-        var1.y = 0x1000;
-        if (var1.z < 0x7000) {
-            var1.z = 0x7000;
-        } else if (var1.z > 0x10000) {
-            var1.y = var1.y + (var1.z - 0x10000) / 2;
+    if (!(isHighView != 0)) {
+        orbit.y = 0x1000;
+        if (orbit.z < 0x7000) {
+            orbit.z = 0x7000;
+        } else if (orbit.z > 0x10000) {
+            orbit.y = orbit.y + (orbit.z - 0x10000) / 2;
         }
     } else {
-        var0.y = 0xb85;
-        var1.y = 0x3999;
-        if (var1.z < 0xe000) {
-            var1.z = 0xe000;
+        cameraTarget.y = 0xb85;
+        orbit.y = 0x3999;
+        if (orbit.z < 0xe000) {
+            orbit.z = 0xe000;
         }
     }
 
-    *(Vector3i*)(arg0 + 0x10) = var0;
-    SetCameraOrbitFromArray_0202e694(arg0, (int*)&var1);
-    *(int*)(arg0 + 0x238) = 0x1c;
-    *(int*)(arg0 + 0x23c) = 0x14;
+    *(Vector3i*)(camera + 0x10) = cameraTarget;
+    SetCameraOrbitFromArray_0202e694(camera, (int*)&orbit);
+    *(int*)(camera + 0x238) = 0x1c;
+    *(int*)(camera + 0x23c) = 0x14;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

@@ -26,7 +26,7 @@ extern "C" ARM void DrawPartyMemberPanelHP_0201fca0(Struct_020fdc60_2* panel, in
         struct Struct_020fdcb0_4* stats = &gPartyStatsCache_020fdcb0[memberIndex];
         int currHP = stats->currHP_0_;
         if (currHP >= 0) {
-            func_0201fdd0(panel, panelIndex, memberIndex, currHP, stats->maxHP_8_, 0x30, 0x10, 7, Enum_0201fca0_24, 9, 0xa, 0);
+            DrawPartyMemberPanelStat_0201fdd0(panel, panelIndex, memberIndex, currHP, stats->maxHP_8_, 0x30, 0x10, 7, Enum_0201fca0_24, 9, 0xa, 0);
         }
     }
 }

@@ -35,7 +35,7 @@ extern "C" int func_02053ed0(void* arg0);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneId, int isOwnParty, signed char memberIndex);
-extern "C" void func_0203409c(unsigned char* arg0);
+extern "C" void ClearPitfallTime_0203409c(unsigned char* gameObject);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void func_ov017_021a01bc(unsigned char* arg0);
@@ -74,7 +74,7 @@ extern "C" ARM void MoveMemberToZone_ov017_0219dac4(unsigned char* gameResources
     ReviveMembersOnZoneEntry_ov017_0219cdc0(zoneId, 0, memberIndex);
     member->obj3D_0_.SetInheritedAlpha(31);
     member->flags_c2_ &= ~0x40;
-    func_0203409c((unsigned char*)member);
+    ClearPitfallTime_0203409c((unsigned char*)member);
     ResetLadderAction_02038508(GetLadderAction_020399a8(member));
 
     for (int i = 0; i < 4; i++) {

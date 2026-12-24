@@ -686,7 +686,7 @@ struct Struct_ov025_021de124_3 {
 
 extern "C" void ResetBattleCamera_ov000_0216d370(void* camera, int resetRoll, int resetFieldOfView, int resetTurns);
 extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(void* camera, int combatantIndex, int isReframeForced, int partyTargetDrop, float partyDistanceScale);
-extern "C" void func_ov000_0216dbf0(void* arg0, int* arg1, int arg2, int arg3);
+extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(void* camera, int* objectIndices, int objectCount, int isHighView);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(void* battleScene);
@@ -985,7 +985,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
             ResetBattleCamera_ov000_0216d370(battleScene + Enum_ov025_021dcf14_3096, 1, 1, 1);
             reflectTargetIndex = *(short*)(battleScene + Enum_ov025_021dcf14_28412);
             if (isSpell) {
-                func_ov000_0216dbf0(battleScene + Enum_ov025_021dcf14_3096, &reflectTargetIndex, 1, 1);
+                AimBattleCameraAtObjects_ov000_0216dbf0(battleScene + Enum_ov025_021dcf14_3096, &reflectTargetIndex, 1, 1);
             } else {
                 AimBattleCameraAtCombatant_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, *(short*)(battleScene + Enum_ov025_021dcf14_28412), 0, 0, 1.8f);
             }

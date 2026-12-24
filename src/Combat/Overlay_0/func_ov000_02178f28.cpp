@@ -4,7 +4,7 @@
 struct MenuCursor_0205c508;
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* cursor, int* outPageStartIndex, int* outPageEndIndex);
 
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int GetPanelSpell_ov000_02171674(void* panel, int index);
@@ -25,7 +25,7 @@ extern "C" ARM void BuildSpellListText_ov000_02178f28(char* battleUI, struct Str
         signed char pageStart = pageStartIndex;
         signed char pageEnd = pageEndIndex;
         signed char spellIndex = panel->spellIndex_20_;
-        if (func_ov000_0217542c(battleUI)) {
+        if (HasCursorFrame_ov000_0217542c(battleUI)) {
             AppendFrameTag_02041c08(buffer, spellIndex - pageStart, 8, 5, 5, 5);
         }
         AppendCursorTag_02041ea4(buffer, spellIndex - pageStart);

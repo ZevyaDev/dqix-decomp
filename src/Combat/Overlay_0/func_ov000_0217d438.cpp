@@ -60,7 +60,7 @@ extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* arg0);
 extern "C" void func_ov000_02170ffc(void* arg0);
 extern "C" int func_ov000_02177798(void* arg0);
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
-extern "C" void func_ov000_0217fa60(void* arg0);
+extern "C" void RestartPartyCommandInput_ov000_0217fa60(void* battleUI);
 extern "C" void func_ov000_02174c14(void* arg0);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
                 func_ov000_02170ffc(var5);
             }
             SendPartyTacticsAndPositions_ov017_021c847c();
-            func_ov000_0217fa60(arg0);
+            RestartPartyCommandInput_ov000_0217fa60(arg0);
             func_ov000_02174c14(arg0);
             return;
         }

@@ -154,7 +154,7 @@ struct Struct_ov019_0218b5a8 {
     int penFlags_4c_;
     int unknown_50_;
     char spriteSet_54_[0x90 - 0x54];
-    SpriteAnimationList_02043368* pAnimationList_90_;
+    SpriteAnimationList_02043368* pSpriteList_90_;
     Sprite_02043368_2* pMetatiles_94_;
     char unknown_98_[0xa0 - 0x98];
     short metatileCount_a0_;
@@ -162,7 +162,7 @@ struct Struct_ov019_0218b5a8 {
     unsigned char unknown_a4_;
     char unknown_a5_[0xa8 - 0xa5];
     Sprite_02043368_2 metatiles_a8_[14];
-    SpriteAnimationList_02043368 animationList_2d8_;
+    SpriteAnimationList_02043368 spriteList_2d8_;
 };
 
 static inline void inline_ov019_0218b5a8(MessageWindow_02021b84* arg0, Struct_ov019_0218b5a8* arg1, int arg2) {
@@ -237,7 +237,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
     for (int i = 0; i < 14; i++) {
         ((OBJSpriteSet::Metatile*)(&gameResources->metatiles_a8_[i]))->Reset();
     }
-    ((OBJSpriteSet::List*)(&gameResources->animationList_2d8_))->Reset();
+    ((OBJSpriteSet::List*)(&gameResources->spriteList_2d8_))->Reset();
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
     SetResources_0200fb84((int*)gameState, (int)gameResources);
@@ -401,11 +401,11 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
                     for (int i = 0; i < 14; i++) {
                         ((OBJSpriteSet::Metatile*)(&gameResources->metatiles_a8_[i]))->Reset();
                     }
-                    ((OBJSpriteSet::List*)(&gameResources->animationList_2d8_))->Reset();
+                    ((OBJSpriteSet::List*)(&gameResources->spriteList_2d8_))->Reset();
                     gameResources->unknown_a4_ = 0;
                     gameResources->pMetatiles_94_ = gameResources->metatiles_a8_;
                     gameResources->metatileCount_a0_ = 14;
-                    gameResources->pAnimationList_90_ = &gameResources->animationList_2d8_;
+                    gameResources->pSpriteList_90_ = &gameResources->spriteList_2d8_;
                     void* pac = g_fileScratchSpace;
                     int entryCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
                     for (int i = 0; i < entryCount; i++) {

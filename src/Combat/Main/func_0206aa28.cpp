@@ -42,109 +42,109 @@ extern "C" char* FindControlCode_0206ac94(void*, unsigned short, char*);
 extern "C" void func_0206ad74(void*);
 #endif
 
-// USA: func_0206aa28
-extern "C" ARM void func_0206aa28(char* arg0) {
+// USA: CopyMessagePage_0206aa28
+extern "C" ARM void CopyMessagePage_0206aa28(char* window) {
 #if !defined(jpn)
-    *(int*)(arg0 + 0x7c) = 0;
+    *(int*)(window + 0x7c) = 0;
 #endif
-    (*(int*)(arg0 + Enum_0206aa28_108)) = 0;
-    (*(int*)(arg0 + Enum_0206aa28_112)) = 0;
-    (*(int*)(arg0 + Enum_0206aa28_116)) = 0;
-    (*(int*)(arg0 + Enum_0206aa28_120)) = 0;
-    Type_0206aa28* var0 = *(Type_0206aa28**)(arg0 + Enum_0206aa28_84);
-    Type_0206aa28* var1 = *(Type_0206aa28**)(arg0 + Enum_0206aa28_80);
-    bool var2 = false;
+    (*(int*)(window + Enum_0206aa28_108)) = 0;
+    (*(int*)(window + Enum_0206aa28_112)) = 0;
+    (*(int*)(window + Enum_0206aa28_116)) = 0;
+    (*(int*)(window + Enum_0206aa28_120)) = 0;
+    Type_0206aa28* source = *(Type_0206aa28**)(window + Enum_0206aa28_84);
+    Type_0206aa28* destination = *(Type_0206aa28**)(window + Enum_0206aa28_80);
+    bool hasText = false;
 #if defined(jpn)
-    while (var0 != 0) {
-        *var1 = *var0;
-        ++var1;
-        (*(int*)(arg0 + Enum_0206aa28_112))++;
-        if (*(unsigned int*)(arg0 + Enum_0206aa28_52) < (unsigned int)(var0 - *(Type_0206aa28**)(arg0 + Enum_0206aa28_20))) {
-            *(int*)(arg0 + 0x868) = 0;
+    while (source != 0) {
+        *destination = *source;
+        ++destination;
+        (*(int*)(window + Enum_0206aa28_112))++;
+        if (*(unsigned int*)(window + Enum_0206aa28_52) < (unsigned int)(source - *(Type_0206aa28**)(window + Enum_0206aa28_20))) {
+            *(int*)(window + 0x868) = 0;
             break;
         }
-        if (func_02069430(arg0, *var0)) {
-            if (*var0 == 0xff1a || *var0 == 0xff1b) var2 = 1;
-            if (func_02069408(arg0, *var0)) {
-                if (!var2) {
-                    (*(int*)(arg0 + Enum_0206aa28_112))--;
-                    *(Type_0206aa28**)(arg0 + Enum_0206aa28_84) = ++var0;
-                    --var1;
+        if (func_02069430(window, *source)) {
+            if (*source == 0xff1a || *source == 0xff1b) hasText = 1;
+            if (func_02069408(window, *source)) {
+                if (!hasText) {
+                    (*(int*)(window + Enum_0206aa28_112))--;
+                    *(Type_0206aa28**)(window + Enum_0206aa28_84) = ++source;
+                    --destination;
                     continue;
                 }
-                *(Type_0206aa28**)(arg0 + Enum_0206aa28_36) = var0;
+                *(Type_0206aa28**)(window + Enum_0206aa28_36) = source;
                 break;
             }
-            unsigned short var3 = *var0;
-            if ((var3 & 0xffe0) == 0xffe0) {
-                var3 = (unsigned short)(var3 ^ 0xffe0) + 0xffd0;
-                var0 = func_0206c730(arg0, var3, *(Type_0206aa28**)(arg0 + Enum_0206aa28_20));
-                if (!var0) {
-                    unsigned char var4 = *(unsigned char*)(arg0 + 0x17fd);
-                    ResetMessageWindow_02043204(arg0);
-                    CloseMessageWindow_02043124((Struct_02043124*)(arg0));
-                    arg0[0x17fd] = var4;
+            unsigned short controlCode = *source;
+            if ((controlCode & 0xffe0) == 0xffe0) {
+                controlCode = (unsigned short)(controlCode ^ 0xffe0) + 0xffd0;
+                source = func_0206c730(window, controlCode, *(Type_0206aa28**)(window + Enum_0206aa28_20));
+                if (!source) {
+                    unsigned char isDrawnOnBG = *(unsigned char*)(window + 0x17fd);
+                    ResetMessageWindow_02043204(window);
+                    CloseMessageWindow_02043124((Struct_02043124*)(window));
+                    window[0x17fd] = isDrawnOnBG;
                     break;
                 }
             }
         } else {
-            var2 = 1;
+            hasText = 1;
         }
-        ++var0;
+        ++source;
     }
-    func_0206c794(arg0);
+    func_0206c794(window);
 #else
     for (;;) {
-        if (!*var0) break;
-        int var5 = 0;
-        if (IsControlCode_0206ac6c(arg0, var0)) {
-            int var6 = GetControlCodeParamCount_0206abf8(arg0, var0) + 1;
-            var5 = var6 * 2;
-            memcpy(var1, var0, var5);
-            var1 += var6 * 2;
-            (*(int*)(arg0 + Enum_0206aa28_112)) += var6 * 2;
+        if (!*source) break;
+        int controlCodeSize = 0;
+        if (IsControlCode_0206ac6c(window, source)) {
+            int codeUnitCount = GetControlCodeParamCount_0206abf8(window, source) + 1;
+            controlCodeSize = codeUnitCount * 2;
+            memcpy(destination, source, controlCodeSize);
+            destination += codeUnitCount * 2;
+            (*(int*)(window + Enum_0206aa28_112)) += codeUnitCount * 2;
         }
-        if (*(unsigned int*)(arg0 + Enum_0206aa28_104) < (unsigned int)(var0 - *(Type_0206aa28**)(arg0 + Enum_0206aa28_72))) {
-            *(int*)(arg0 + 0x998) = 0;
+        if (*(unsigned int*)(window + Enum_0206aa28_104) < (unsigned int)(source - *(Type_0206aa28**)(window + Enum_0206aa28_72))) {
+            *(int*)(window + 0x998) = 0;
             break;
         }
-        if (IsControlCode_0206ac6c(arg0, var0)) {
-            if (func_02067a9c(arg0, var0)) {
-                if (var2) {
-                    *(Type_0206aa28**)(arg0 + Enum_0206aa28_88) = var0;
+        if (IsControlCode_0206ac6c(window, source)) {
+            if (func_02067a9c(window, source)) {
+                if (hasText) {
+                    *(Type_0206aa28**)(window + Enum_0206aa28_88) = source;
                     break;
                 }
-                unsigned char var7 = *(unsigned char*)(arg0 + 0x19cc);
-                ResetMessageWindow_02043204(arg0);
-                CloseMessageWindow_02043124((Struct_02043124*)(arg0));
-                arg0[0x19cc] = var7;
+                unsigned char isDrawnOnBG = *(unsigned char*)(window + 0x19cc);
+                ResetMessageWindow_02043204(window);
+                CloseMessageWindow_02043124((Struct_02043124*)(window));
+                window[0x19cc] = isDrawnOnBG;
                 break;
             }
-            unsigned short var8;
-            memcpy(&var8, var0, 2);
-            var0 += var5;
-            if ((var8 & 0xffe0) == 0xffe0) {
-                var8 = (unsigned short)(var8 ^ 0xffe0) + 0xffd0;
-                var0 = FindControlCode_0206ac94(arg0, var8, *(Type_0206aa28**)(arg0 + Enum_0206aa28_72));
-                if (!var0) {
-                    unsigned char var9 = *(unsigned char*)(arg0 + 0x19cc);
-                    ResetMessageWindow_02043204(arg0);
-                    CloseMessageWindow_02043124((Struct_02043124*)(arg0));
-                    arg0[0x19cc] = var9;
+            unsigned short controlCode;
+            memcpy(&controlCode, source, 2);
+            source += controlCodeSize;
+            if ((controlCode & 0xffe0) == 0xffe0) {
+                controlCode = (unsigned short)(controlCode ^ 0xffe0) + 0xffd0;
+                source = FindControlCode_0206ac94(window, controlCode, *(Type_0206aa28**)(window + Enum_0206aa28_72));
+                if (!source) {
+                    unsigned char isDrawnOnBG = *(unsigned char*)(window + 0x19cc);
+                    ResetMessageWindow_02043204(window);
+                    CloseMessageWindow_02043124((Struct_02043124*)(window));
+                    window[0x19cc] = isDrawnOnBG;
                     break;
                 }
             }
         } else {
-            var2 = 1;
-            int var10 = 1;
-            FontGlyph_0204254c* var11 = FindFontGlyph_0204254c((int)(var0), (unsigned char)(arg0[0x19dc]));
-            if (var11) var10 = var11->codeLength_5_0_;
-            memcpy(var1, var0, var10);
-            var1 += var10;
-            (*(int*)(arg0 + Enum_0206aa28_112))++;
-            var0 += var10;
+            hasText = 1;
+            int codeLength = 1;
+            FontGlyph_0204254c* glyph = FindFontGlyph_0204254c((int)(source), (unsigned char)(window[0x19dc]));
+            if (glyph) codeLength = glyph->codeLength_5_0_;
+            memcpy(destination, source, codeLength);
+            destination += codeLength;
+            (*(int*)(window + Enum_0206aa28_112))++;
+            source += codeLength;
         }
     }
-    func_0206ad74(arg0);
+    func_0206ad74(window);
 #endif
 }

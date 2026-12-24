@@ -7,7 +7,7 @@ extern "C" int func_02087954(struct Struct_02087954* arg0, int arg1);
 extern "C" int ChangeAgilityBuff_020879a8(struct Struct_02087954* stats, int stages);
 void UpdateCombatantAgility(int a, int id);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
@@ -52,7 +52,7 @@ extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_0
     void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var5) return 0;
     unsigned short var6 = func_ov024_021e96e4(arg0, arg2, arg3, (unsigned char)var3, (signed char)var2, var1, arg6);
-    func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var6);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var6);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var6);
     struct Struct_ov024_021db994* var7 = (struct Struct_ov024_021db994*)((char*)arg0->pTarget_c_ + 0x1c);
     SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, var7->unknown_0_7_ != 0);

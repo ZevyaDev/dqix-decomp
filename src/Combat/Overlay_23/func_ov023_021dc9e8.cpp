@@ -14,23 +14,23 @@ extern "C" void AllocateItemInfoPanelBuffers_ov023_021dbfd0(void* panel, void* a
 #define FIELD_OFFSET(value) (value)
 #endif
 
-// USA: func_ov023_021dc9e8
-extern "C" ARM void func_ov023_021dc9e8(void* arg0, void* arg1, int arg2, int arg3, unsigned short arg4) {
+// USA: ReopenItemInfoPanel_ov023_021dc9e8
+extern "C" ARM void ReopenItemInfoPanel_ov023_021dc9e8(void* panel, void* allocator, int itemId, int itemTable, unsigned short addedFlags) {
     GetResources_0200fb8c((int*)GameState::GetInstance());
-    SetItemInfoPanelBrightness_ov023_021ddbb8(arg0, -16, 1);
+    SetItemInfoPanelBrightness_ov023_021ddbb8(panel, -16, 1);
 
-    RemoveLoadTask_ov023_021db2e4((volatile int*)((char*)arg0 + FIELD_OFFSET(0x734)));
-    for (int var0 = 0; var0 < 7; var0++) {
-        RemoveLoadTask_ov023_021db2e4((volatile int*)((char*)arg0 + FIELD_OFFSET(0x738) + var0 * 4));
+    RemoveLoadTask_ov023_021db2e4((volatile int*)((char*)panel + FIELD_OFFSET(0x734)));
+    for (int i = 0; i < 7; i++) {
+        RemoveLoadTask_ov023_021db2e4((volatile int*)((char*)panel + FIELD_OFFSET(0x738) + i * 4));
     }
 
-    ReleaseItemInfoPanel_ov023_021dc354(arg0);
-    signed char var1 = *(signed char*)((char*)arg0 + FIELD_OFFSET(0x77b));
-    InitItemInfoPanel_ov023_021dc134(arg0, arg2, var1);
+    ReleaseItemInfoPanel_ov023_021dc354(panel);
+    signed char isEmbedded = *(signed char*)((char*)panel + FIELD_OFFSET(0x77b));
+    InitItemInfoPanel_ov023_021dc134(panel, itemId, isEmbedded);
 
-    unsigned short var2 = *(unsigned short*)((char*)arg0 + FIELD_OFFSET(0x774));
-    *(unsigned short*)((char*)arg0 + FIELD_OFFSET(0x774)) = var2 | arg4;
+    unsigned short flags = *(unsigned short*)((char*)panel + FIELD_OFFSET(0x774));
+    *(unsigned short*)((char*)panel + FIELD_OFFSET(0x774)) = flags | addedFlags;
 
-    AllocateItemInfoPanelBuffers_ov023_021dbfd0(arg0, arg1);
-    *(int*)((char*)arg0 + 0x48) = arg3;
+    AllocateItemInfoPanelBuffers_ov023_021dbfd0(panel, allocator);
+    *(int*)((char*)panel + 0x48) = itemTable;
 }

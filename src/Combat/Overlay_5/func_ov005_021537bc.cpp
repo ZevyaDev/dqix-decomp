@@ -8,7 +8,7 @@
 #include "Graphics/SPRSprite.h"
 
 struct Struct_02075db0;
-extern "C" int func_02075db0(Struct_02075db0* arg0, int arg1, int arg2);
+extern "C" int DrawOBJSPRSprite_02075db0(Struct_02075db0* sprite, int x, int y);
 
 struct Struct_ov005_021537bc {
     unsigned char* pCorners_0_;
@@ -53,7 +53,7 @@ extern "C" ARM void DrawSelectionFrame_ov005_021537bc(void* frame, int cornerKin
             break;
         }
         case 1:
-            func_02075db0((Struct_02075db0*)(selectionFrame->pCorners_0_ + i * 0x70),
+            DrawOBJSPRSprite_02075db0((Struct_02075db0*)(selectionFrame->pCorners_0_ + i * 0x70),
                 cornerX >> 12, cornerY >> 12);
             break;
         case 2: {

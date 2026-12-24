@@ -220,7 +220,7 @@ extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
 extern "C" void func_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, int, int);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char* combatant);
 extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
-extern "C" void func_ov000_02166784(struct Struct_ov000_02161c0c_3* arg0, unsigned char* arg1, unsigned char* arg2);
+extern "C" void StageEnemyTexturePalette_ov000_02166784(struct Struct_ov000_02161c0c_3* battleScene, unsigned char* enemyModel, unsigned char* enemy);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
@@ -793,7 +793,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                 if (combatant->obj3D_.pModel_ == 0) {
                     CloneEnemyObject_02048588(matchingMonsterTemplate, (unsigned char*)combatant);
                 }
-                func_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, matchingMonsterTemplate, (unsigned char*)combatant);
+                StageEnemyTexturePalette_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, matchingMonsterTemplate, (unsigned char*)combatant);
                 ArrangeEnemyLineup_ov000_021677fc(battleScene);
             }
         }

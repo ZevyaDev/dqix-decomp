@@ -20,16 +20,16 @@ struct Struct_ov000_0217964c {
 
 struct Struct_ov000_02171ffc_5 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov000_0217964c_2 {
     char unknown_0_[0x22];
-    signed char unknown_22_;
+    signed char itemIndex_22_;
     char unknown_23_[0x44 - 0x23];
-    int unknown_44_;
-    int unknown_48_;
-    int unknown_4c_;
+    int x_44_;
+    int y_48_;
+    int memberIndex_4c_;
 };
 
 struct TextWindowManager_0205d81c;
@@ -37,16 +37,16 @@ struct TextWindowManager_0205d5d0;
 
 struct Struct_ov000_0217964c_3 {
     char unknown_0_[0xa0];
-    short unknown_a0_;
-    short unknown_a2_;
-    short unknown_a4_;
-    short unknown_a6_;
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short nextWidth_a0_;
+    short nextHeight_a2_;
+    short nextX_a4_;
+    short nextY_a6_;
+    short nextTextX_a8_;
+    short nextTextY_aa_;
+    short nextCharacterAdvance_ac_;
+    short nextLineHeight_ae_;
     char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
 };
 
 struct Struct_ov000_02176e3c {
@@ -69,54 +69,54 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 #define DRAW_TEXT(s,t) OpenTextWindow_0205d304(s,t,0,0,0,1,0,0)
 #endif
 
-// USA: func_ov000_0217964c
-extern "C" ARM void func_ov000_0217964c(Struct_ov000_02176e3c* arg0, Struct_ov000_0217964c_2* arg1) {
-    char* var0;
-    Struct_ov000_0217964c_3* var1;
+// USA: ShowPanelItemDescription_ov000_0217964c
+extern "C" ARM void ShowPanelItemDescription_ov000_0217964c(Struct_ov000_02176e3c* battleUI, Struct_ov000_0217964c_2* panel) {
+    char* windowText;
+    Struct_ov000_0217964c_3* windowManager;
 #if !defined(jpn)
-    char var2[0x800];
+    char expandedText[0x800];
 #endif
-    if (arg1 == NULL) {
+    if (panel == NULL) {
         return;
     }
-    char* var3 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
-    memset(var3, 0, Enum_ov000_0217964c_2400);
-    GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1->unknown_4c_);
-    if (var4 == NULL) {
+    char* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+    memset(textBuffer, 0, Enum_ov000_0217964c_2400);
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), panel->memberIndex_4c_);
+    if (partyMember == NULL) {
         return;
     }
-    func_02053c6c((unsigned char*)var4);
-    Struct_ov000_02171ffc_5* var5 = GetPanelItem_ov000_02171b9c(arg1, arg1->unknown_22_);
-    if (var5 == NULL) {
+    func_02053c6c((unsigned char*)partyMember);
+    Struct_ov000_02171ffc_5* item = GetPanelItem_ov000_02171b9c(panel, panel->itemIndex_22_);
+    if (item == NULL) {
         return;
     }
-    if (var5->unknown_18_ <= 0) {
+    if (item->itemId_18_ <= 0) {
         return;
     }
-    func_020dcfc8(var5->unknown_18_, var3);
+    func_020dcfc8(item->itemId_18_, textBuffer);
 #if !defined(jpn)
-    func_02046608(GetMessageWindow_020421a0(), 0xa, var3, var2, 0x72, 0, 0);
+    func_02046608(GetMessageWindow_020421a0(), 0xa, textBuffer, expandedText, 0x72, 0, 0);
 #endif
-    var1 = &arg0->unknown_188_;
+    windowManager = &battleUI->unknown_188_;
 #if defined(jpn)
-    var0 = var3;
+    windowText = textBuffer;
 #else
-    var0 = var2;
+    windowText = expandedText;
 #endif
-    if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)var1, 0x24) != NULL) {
-        APPLY_TEXT((struct TextWindowManager_0205d5d0*)var1, 0x24, var0);
+    if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)windowManager, 0x24) != NULL) {
+        APPLY_TEXT((struct TextWindowManager_0205d5d0*)windowManager, 0x24, windowText);
     } else {
-        int var6 = arg1->unknown_44_;
-        int var7 = arg1->unknown_48_;
-        var1->unknown_a0_ = Enum_ov000_0217964c_16;
-        var1->unknown_a2_ = Enum_ov000_0217964c_8;
-        var1->unknown_a4_ = (var6 >> 3) + Enum_ov000_0217964c_16_2;
-        var1->unknown_a6_ = var7 >> 3;
-        var1->unknown_a8_ = 7;
-        var1->unknown_aa_ = Enum_ov000_0217964c_5;
-        var1->unknown_ac_ = 0xa;
-        var1->unknown_ae_ = 0xe;
-        var1->unknown_b1_ = 0x24;
-        DRAW_TEXT(var1, var0);
+        int panelX = panel->x_44_;
+        int panelY = panel->y_48_;
+        windowManager->nextWidth_a0_ = Enum_ov000_0217964c_16;
+        windowManager->nextHeight_a2_ = Enum_ov000_0217964c_8;
+        windowManager->nextX_a4_ = (panelX >> 3) + Enum_ov000_0217964c_16_2;
+        windowManager->nextY_a6_ = panelY >> 3;
+        windowManager->nextTextX_a8_ = 7;
+        windowManager->nextTextY_aa_ = Enum_ov000_0217964c_5;
+        windowManager->nextCharacterAdvance_ac_ = 0xa;
+        windowManager->nextLineHeight_ae_ = 0xe;
+        windowManager->nextWindowId_b1_ = 0x24;
+        DRAW_TEXT(windowManager, windowText);
     }
 }

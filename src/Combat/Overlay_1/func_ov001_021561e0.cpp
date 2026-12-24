@@ -36,7 +36,7 @@ struct Struct_ov001_021561e0_4 {
     char unknown_fd_[6];
     unsigned char isMemberPositionSyncBlocked_103_;
     char unknown_104_[2];
-    unsigned char unknown_106_;
+    unsigned char isScriptFinished_106_;
     char unknown_107_[0x13];
     unsigned short nextEventId_11a_;
     char unknown_11c_[8];
@@ -74,7 +74,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 // USA: UpdateEventTeardownState_ov001_021561e0
 extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0_4* eventTask) {
     if (func_ov001_02153994() != 1) return eventTask->state_a_;
-    eventTask->unknown_106_ = 1;
+    eventTask->isScriptFinished_106_ = 1;
     if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return 11;
     GameResources* gameResources = GetGameResources();
     GameState* gameState = GameState::GetInstance();

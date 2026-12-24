@@ -60,7 +60,7 @@ extern "C" void func_ov003_0215f9c0(Struct_ov017_021b688c*, int);
 extern "C" void func_ov003_0215f8cc(Struct_ov017_021b688c*, SafeAllocator*);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char*);
 extern "C" int UpdatePattyPavoMenu_ov003_0215fce8(Struct_ov017_021b688c*, unsigned int);
-extern "C" void func_ov003_0215fb94(Struct_ov017_021b688c*);
+extern "C" void ClosePattyPavoMenu_ov003_0215fb94(Struct_ov017_021b688c*);
 extern "C" void func_ov017_021b67d8(Struct_ov017_021b688c_2*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
@@ -111,7 +111,7 @@ extern "C" ARM void UpdatePattyMenuTask_ov017_021b688c(Struct_ov017_021b688c_2* 
         task->step_1d_++;
     } else if (task->step_1d_ == 2) {
         if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return;
-        func_ov003_0215fb94(task->pPattyMenu_24_);
+        ClosePattyPavoMenu_ov003_0215fb94(task->pPattyMenu_24_);
         task->step_1d_++;
     } else if (task->step_1d_ == 3) {
         DISPCNT = (task->pPattyMenu_24_->savedMainScreenLayers_330_ << 8) | (DISPCNT & ~0x1f00);

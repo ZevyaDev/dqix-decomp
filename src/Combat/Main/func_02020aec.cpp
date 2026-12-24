@@ -45,7 +45,7 @@ extern "C" ARM void LoadMinimapSprites_02020aec(Struct_02020554* subScreenDispla
     spriteTextManager = (char*)GetSpriteTextManager_0203bd14();
     *(char**)spriteTextManager = subOAMEntries;
 
-    ((OBJSpriteSet*)(&subScreenDisplay->unknown_94_))->LoadFromPAC((void*)((PacEntry_02020aec*)fileData), length, (SafeAllocator*)(allocator));
+    ((OBJSpriteSet*)(&subScreenDisplay->spriteSet_94_))->LoadFromPAC((void*)((PacEntry_02020aec*)fileData), length, (SafeAllocator*)(allocator));
 
     loader = BackgroundLoader::GetInstance();
 #if defined(jpn)
@@ -55,6 +55,6 @@ extern "C" ARM void LoadMinimapSprites_02020aec(Struct_02020554* subScreenDispla
     *loadTaskId = -1;
 #endif
 
-    ((OBJSpriteSet*)((int)&subScreenDisplay->unknown_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[9]), 1, 1);
-    ((OBJSpriteSet*)((int)&subScreenDisplay->unknown_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->unknown_e8_[11]), 1, 1);
+    ((OBJSpriteSet*)((int)&subScreenDisplay->spriteSet_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->metatiles_e8_[9]), 1, 1);
+    ((OBJSpriteSet*)((int)&subScreenDisplay->spriteSet_94_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&subScreenDisplay->metatiles_e8_[11]), 1, 1);
 }

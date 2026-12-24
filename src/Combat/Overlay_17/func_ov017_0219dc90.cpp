@@ -80,7 +80,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void ResetUnoccupiedActiveZones_020288e0(Struct_ov017_0219dc90_2* activeZones);
 extern "C" void ResetUnusedZoneMonsters_ov017_0219e0ec(void* arg0);
-extern "C" int func_02028a54(Struct_ov017_0219dc90_2* arg0, int arg1);
+extern "C" int ActivateZone_02028a54(Struct_ov017_0219dc90_2* activeZones, int zoneId);
 extern "C" void func_ov017_0219e180(Struct_ov017_0219dc90* arg0, int arg1);
 struct ActiveZone_020fdd44;
 extern "C" Struct_ov017_0219dc90_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
@@ -105,7 +105,7 @@ extern "C" ARM void ActivateZoneForMember_ov017_0219dc90(Struct_ov017_0219dc90* 
     ResetUnoccupiedActiveZones_020288e0(activeZones);
     ResetUnusedZoneMonsters_ov017_0219e0ec(gameResources);
     if (member == NULL) return;
-    int isNewlyActivated = func_02028a54(activeZones, zoneId);
+    int isNewlyActivated = ActivateZone_02028a54(activeZones, zoneId);
     func_ov017_0219e180(gameResources, zoneId);
     Struct_ov017_0219dc90_2* activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)activeZones, zoneId);
     Struct_ov017_0219dc90_6* brokenMaskRecord = &gameResources->brokenMaskRecord_44b4_;

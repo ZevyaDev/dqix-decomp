@@ -10,7 +10,7 @@
 
 extern "C" unsigned char* GetNoticeQueue_020936f8(void);
 extern "C" void func_ov003_021612c0(void* arg0);
-extern "C" int func_ov003_02161344(void* arg0);
+extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(void* pattyMenu);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void* arg0);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 struct Vector3i;
@@ -71,7 +71,7 @@ extern "C" ARM void UpdateStopInvitingFriends_ov003_0216552c(Struct_ov003_021655
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0) {
             return;
         }
-        int answer = func_ov003_02161344(pattyMenu);
+        int answer = UpdatePattyMenuYesNoChoice_ov003_02161344(pattyMenu);
         if (answer != -1) {
             if (answer != 1) {
                 return;

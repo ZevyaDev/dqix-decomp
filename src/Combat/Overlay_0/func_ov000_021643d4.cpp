@@ -180,7 +180,7 @@ extern "C" int IsOnLadder_02039d7c(char*);
 struct Struct_02039d84;
 extern "C" void StopLadderAction_02039d84(Struct_02039d84*);
 extern "C" void SendStopLadderAction_ov017_021d440c(int memberIndex);
-extern "C" void func_0203409c(unsigned char*);
+extern "C" void ClearPitfallTime_0203409c(unsigned char*);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" int GetPartyLeaderObjectIndex_02039888(void*);
 void Vector3fixMultiplyScalar(const Vector3i* v, int s, Vector3i* out);
@@ -193,7 +193,7 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" void InitFieldMonster_02076a8c(Struct_ov000_0215f7a8* monster);
 extern "C" void UnloadZone_ov017_0219bf74();
-extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isInnLevelApplied);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isQuestersRestLevelApplied);
 extern "C" struct Struct_ov017_0219e384* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(void* gameResources);
@@ -272,7 +272,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         }
         battleScene->fieldPositions_5910_[i].unknown_0_ = object->position_44_;
         battleScene->fieldPositions_5910_[i].unknown_c_ = object->rotation_50_.y;
-        func_0203409c((unsigned char*)object);
+        ClearPitfallTime_0203409c((unsigned char*)object);
         ((Object3D*)object)->SetInheritedAlpha(0x1f);
         ClearFadeInOnMove_02039d58((unsigned char*)object);
         if (battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ == 0x1b) {

@@ -13,7 +13,7 @@ extern "C" int ChangeDefenseBuff_020878b4(struct Struct_020878b4* stats, int sta
 void UpdateCombatantDefense(int unused, int combatantId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" unsigned short func_ov024_021e95d4(struct Struct_ov024_021db7c0_2* arg0, int arg1, struct Struct_ov024_021db7c0_3* arg2, unsigned char arg3, signed char arg4, int arg5, unsigned char arg6);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
@@ -74,7 +74,7 @@ extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_0
     if (inline_ov000_02169850(arg2) && var2) {
         if (!var3) arg0->unknown_73_ = 1;
     }
-    func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var7);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var7);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var7);
     struct Struct_ov024_021db7c0* var8 = (struct Struct_ov024_021db7c0*)((char*)arg0->pTarget_c_ + 0x1c);
     SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var1, var8->unknown_0_7_ != 0);

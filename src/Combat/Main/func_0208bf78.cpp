@@ -74,7 +74,7 @@ struct Struct_0208bf78 {
     short width_1c_;
     short height_1e_;
     unsigned char unknown_20_[8];
-    short fontSize_28_;
+    short characterAdvance_28_;
     short lineHeight_2a_;
     unsigned char unknown_2c_[0x28];
 };
@@ -255,7 +255,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
         textWindow.pCharacterData_8_ = characterFile + 0x10;
         textWindow.unknown_8c_.width_1c_ = 0x20;
         textWindow.unknown_8c_.height_1e_ = 0x18;
-        textWindow.unknown_8c_.fontSize_28_ = 0xc;
+        textWindow.unknown_8c_.characterAdvance_28_ = 0xc;
 #if defined(jpn)
         textWindow.unknown_8c_.lineHeight_2a_ = 0x15;
 #else
@@ -353,14 +353,14 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             func_02046608(messageWindow, 0xc, (const char*)text, bodyText, 0xe0, 0, 1);
             func_0204f41c(&textWindow, 0x10, 0x28, bodyText, 0xc, 0xf, &textWidth, &textHeight, 0);
 #endif
-            textWindow.unknown_8c_.fontSize_28_ = 0xa;
+            textWindow.unknown_8c_.characterAdvance_28_ = 0xa;
             textWindow.unknown_8c_.lineHeight_2a_ = 0x10;
 #if defined(jpn)
             func_02050678(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight);
 #else
             func_0204f41c(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight, 0);
 #endif
-            textWindow.unknown_8c_.fontSize_28_ = 8;
+            textWindow.unknown_8c_.characterAdvance_28_ = 8;
             textWindow.unknown_8c_.lineHeight_2a_ = 0x10;
 #if defined(jpn)
             if (idx) {

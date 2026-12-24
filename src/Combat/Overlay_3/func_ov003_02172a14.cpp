@@ -121,8 +121,8 @@ struct Struct_ov003_02172a14_4 {
 #else
     char unknown_f4_[0x128 - 0xf4];
 #endif
-    int pSprites_128_;
-    int pAnimationList_12c_;
+    int pMetatiles_128_;
+    int pSpriteList_12c_;
     char spriteSet_130_[0x16c - 0x130];
     int pSpriteList_16c_;
     int pMetatiles_170_;
@@ -145,13 +145,13 @@ extern "C" ARM void LoadCanvassingScreen_ov003_02172a14(Struct_ov003_02172a14_4 
     FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
     if (canvassingScreen->step_ee_ == 0) {
         canvassingScreen->isSubScreen_180_ = 0;
-        canvassingScreen->pMetatiles_170_ = canvassingScreen->pSprites_128_;
+        canvassingScreen->pMetatiles_170_ = canvassingScreen->pMetatiles_128_;
 #if defined(jpn)
         canvassingScreen->metatileCount_17c_ = 0xc;
 #else
         canvassingScreen->metatileCount_17c_ = 0xd;
 #endif
-        canvassingScreen->pSpriteList_16c_ = canvassingScreen->pAnimationList_12c_;
+        canvassingScreen->pSpriteList_16c_ = canvassingScreen->pSpriteList_12c_;
 #if defined(jpn)
         canvassingScreen->loadTaskId_f0_ = backgroundLoader->QueueLoadFile(gCanvassingSpritePath_ov003_jpn_0217eb38, 0);
 #else

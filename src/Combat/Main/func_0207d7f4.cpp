@@ -19,55 +19,55 @@ struct BattleJoinRecord_0207d7f4 {
 
 extern "C" void* func_0207d9f4(unsigned char* arg0, int arg1);
 extern "C" void ResetBattleJoinRecord_0207d7c0(struct Struct_0207d798* record);
-extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
+extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" int IsBattleJoinRecordComplete_0207d978(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
+extern "C" int IsBattleJoinRecordComplete_0207d978(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 
-// USA: func_0207d7f4
-extern "C" ARM int func_0207d7f4(struct BattleJoinRecord_0207d7f4* arg0, unsigned short arg1, int arg2, int arg3,
-                      signed char arg4, unsigned short arg5, unsigned char arg6) {
-    signed char var0;
-    GameState* var1 = GameState::GetInstance();
-    struct BattleJoinRecord_0207d7f4* var2;
-    struct LocalWireless_0202b2f0* var3;
-    GameObject* var4;
-    int var5;
+// USA: SetBattleJoinDecision_0207d7f4
+extern "C" ARM int SetBattleJoinDecision_0207d7f4(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId, int memberIndex, int isJoining,
+                      signed char ownerObjectIndex, unsigned short battleZoneId, unsigned char surpriseSide) {
+    signed char joinFlag;
+    GameState* gameState = GameState::GetInstance();
+    struct BattleJoinRecord_0207d7f4* record;
+    struct LocalWireless_0202b2f0* wireless;
+    GameObject* companion;
+    int i;
 
-    if (arg3 != 0) {
-        var2 = (struct BattleJoinRecord_0207d7f4*)func_0207d9f4((unsigned char*)arg0, arg2);
-        if (var2 != NULL && var2->unknown_0_ != arg1) {
-            ResetBattleJoinRecord_0207d7c0((struct Struct_0207d798*)var2);
+    if (isJoining != 0) {
+        record = (struct BattleJoinRecord_0207d7f4*)func_0207d9f4((unsigned char*)battleJoinTable, memberIndex);
+        if (record != NULL && record->unknown_0_ != battleId) {
+            ResetBattleJoinRecord_0207d7c0((struct Struct_0207d798*)record);
         }
     }
-    var2 = FindBattleJoinRecord_0207d9bc(arg0, arg1);
-    if (var2 == NULL) {
-        var2 = FindBattleJoinRecord_0207d9bc(arg0, 0);
-        if (var2 == NULL) return 0;
-        ResetBattleJoinRecord_0207d7c0((struct Struct_0207d798*)var2);
-        var2->unknown_0_ = arg1;
-        var3 = (struct LocalWireless_0202b2f0*)func_0202ae18();
-        for (var5 = 0; var5 < 4; var5++) {
-            if (!IsLocalWirelessPlayerJoined_0202c1c0(var3, var5) || var1->GetPartyMemberByIndex(var5) == NULL)
-                var2->unknown_8_[var5] = 0;
+    record = FindBattleJoinRecord_0207d9bc(battleJoinTable, battleId);
+    if (record == NULL) {
+        record = FindBattleJoinRecord_0207d9bc(battleJoinTable, 0);
+        if (record == NULL) return 0;
+        ResetBattleJoinRecord_0207d7c0((struct Struct_0207d798*)record);
+        record->unknown_0_ = battleId;
+        wireless = (struct LocalWireless_0202b2f0*)func_0202ae18();
+        for (i = 0; i < 4; i++) {
+            if (!IsLocalWirelessPlayerJoined_0202c1c0(wireless, i) || gameState->GetPartyMemberByIndex(i) == NULL)
+                record->unknown_8_[i] = 0;
         }
-    } else if (var1->GetGameObjectByIndex(arg2) == NULL) {
-        var2->unknown_8_[arg2] = 0;
-        return IsBattleJoinRecordComplete_0207d978(arg0, arg1);
+    } else if (gameState->GetGameObjectByIndex(memberIndex) == NULL) {
+        record->unknown_8_[memberIndex] = 0;
+        return IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleId);
     }
-    var0 = (signed char)arg3;
-    var2->unknown_8_[arg2] = var0;
-    for (var5 = 0; var5 < 4; var5++) {
-        var4 = GetCompanionByIndex_0200ff58(var1, var5);
-        if (var4 != NULL && GetLeaderObjectIndex_020546a8(var4) == arg2)
-            var2->unknown_8_[var5] = var0;
+    joinFlag = (signed char)isJoining;
+    record->unknown_8_[memberIndex] = joinFlag;
+    for (i = 0; i < 4; i++) {
+        companion = GetCompanionByIndex_0200ff58(gameState, i);
+        if (companion != NULL && GetLeaderObjectIndex_020546a8(companion) == memberIndex)
+            record->unknown_8_[i] = joinFlag;
     }
-    if (arg3 != 0 && var2->unknown_4_ < 0 && arg4 >= 0) {
-        var2->unknown_4_ = arg4;
-        var2->battleZoneId_2_ = arg5;
-        var2->unknown_5_ = arg6;
+    if (isJoining != 0 && record->unknown_4_ < 0 && ownerObjectIndex >= 0) {
+        record->unknown_4_ = ownerObjectIndex;
+        record->battleZoneId_2_ = battleZoneId;
+        record->unknown_5_ = surpriseSide;
     }
-    return IsBattleJoinRecordComplete_0207d978(arg0, arg1);
+    return IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleId);
 }

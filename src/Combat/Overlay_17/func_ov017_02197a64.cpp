@@ -67,7 +67,7 @@ extern "C" Struct_020968d0* GetArrowSprites_ov017_0218d268(void* gameResources);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" int IsInsideZoneFeature_02094b9c(void* feature, void* position);
 extern "C" int func_ov017_0218da48(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
-extern "C" int func_020968d0(Struct_020968d0* arg0, int* arg1);
+extern "C" int IsTouchDragged_020968d0(Struct_020968d0* arrowSprites, int* outDistance);
 extern "C" void __clear(void* arg0, int arg1);
 struct Struct_ov009_0218aa28;
 extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
@@ -112,7 +112,7 @@ extern "C" ARM void UpdateDoorInteraction_ov017_02197a64(Struct_ov017_02197a64_5
             int facingDot = Vector3fix_InnerProduct(&doorDirection, &leaderDirection);
             int inputDot = Vector3fix_InnerProduct(&doorDirection, &inputDirection);
             if ((inputDirection.x != 0 || inputDirection.z != 0) &&
-                (func_020968d0(arrowSprites, NULL) != 0 || g_keyManager.TestKeysHeld(0xf0) != 0)) {
+                (IsTouchDragged_020968d0(arrowSprites, NULL) != 0 || g_keyManager.TestKeysHeld(0xf0) != 0)) {
                 facingDot = inputDot;
             }
             if (door->doorFlags_2e_4_ & 0x10) {

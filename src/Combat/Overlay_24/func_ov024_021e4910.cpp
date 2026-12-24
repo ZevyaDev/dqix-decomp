@@ -3,7 +3,7 @@
 
 struct Struct_ov024_021e4910_3 {
     unsigned char unknown_0_[0x8e02];
-    unsigned char unknown_8e02_;
+    unsigned char resultCount_8e02_;
 };
 struct Struct_ov024_021e4910 {
     unsigned char unknown_0_[0xc];
@@ -12,7 +12,7 @@ struct Struct_ov024_021e4910 {
 };
 struct Struct_ov024_021e4910_2 {
     unsigned char unknown_0_[0x32];
-    short unknown_32_;
+    short stages_32_;
 };
 struct Struct_02087860;
 struct Struct_02087954;
@@ -30,47 +30,47 @@ extern "C" void SetActionResultFlag_ov000_02159eac(void*, void*, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void*, void*, int);
 
-// USA: func_ov024_021e4910
-extern "C" ARM unsigned long long func_ov024_021e4910(Struct_ov024_021e4910* arg0, int arg1, short arg2, Struct_ov024_021e4910_2* arg3) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
-    int var1 = arg3->unknown_32_;
-    if (var1 < -2) var1 = -2;
-    if (var1 > 2) var1 = 2;
-    int var2 = 0;
-    if (var1 < 0) var2 = 1;
-    int var3 = 0;
-    int var4 = 0;
-    void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var5) return 0;
-    if (func_02087860((Struct_02087860*)var0->currentStats_, var2)) {
-        var4 = ChangeDefenseBuff_020878b4(var0->currentStats_, (signed char)var1);
-        UpdateCombatantDefense((int)arg0->pBattle_10_, arg2);
-        var3 = 1;
+// USA: ApplyDefenseAndAgilityBuffStatus_ov024_021e4910
+extern "C" ARM unsigned long long ApplyDefenseAndAgilityBuffStatus_ov024_021e4910(Struct_ov024_021e4910* actionRunner, int attackerIndex, short targetIndex, Struct_ov024_021e4910_2* action) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    int stages = action->stages_32_;
+    if (stages < -2) stages = -2;
+    if (stages > 2) stages = 2;
+    int isLowering = 0;
+    if (stages < 0) isLowering = 1;
+    int isDefenseChanged = 0;
+    int buff = 0;
+    void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!result) return 0;
+    if (func_02087860((Struct_02087860*)target->currentStats_, isLowering)) {
+        buff = ChangeDefenseBuff_020878b4(target->currentStats_, (signed char)stages);
+        UpdateCombatantDefense((int)actionRunner->pBattle_10_, targetIndex);
+        isDefenseChanged = 1;
     }
-    if (var3) {
-        int var6 = func_ov024_021e95d4(arg0, arg2, arg3, (unsigned char)var2, (signed char)var4, 1, 1);
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var6);
+    if (isDefenseChanged) {
+        int defenseMessageId = func_ov024_021e95d4(actionRunner, targetIndex, action, (unsigned char)isLowering, (signed char)buff, 1, 1);
+        AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, defenseMessageId);
     }
-    int var7 = 0;
-    if (func_02087954((Struct_02087954*)var0->currentStats_, var2 & 0xff)) {
-        var4 = ChangeAgilityBuff_020879a8(var0->currentStats_, (signed char)var1);
-        UpdateCombatantAgility((int)arg0->pBattle_10_, arg2);
-        var7 = 1;
+    int isAgilityChanged = 0;
+    if (func_02087954((Struct_02087954*)target->currentStats_, isLowering & 0xff)) {
+        buff = ChangeAgilityBuff_020879a8(target->currentStats_, (signed char)stages);
+        UpdateCombatantAgility((int)actionRunner->pBattle_10_, targetIndex);
+        isAgilityChanged = 1;
     }
-    if (var7) {
-        int var8 = func_ov024_021e96e4(arg0, arg2, arg3, (unsigned char)var2, (signed char)var4, 1, 1);
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var8);
+    if (isAgilityChanged) {
+        int agilityMessageId = func_ov024_021e96e4(actionRunner, targetIndex, action, (unsigned char)isLowering, (signed char)buff, 1, 1);
+        AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, agilityMessageId);
     }
-    union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var9;
-    var9.unknown_0_ = 0;
-    var9.unknown_4_ = 0;
-    if (var3 || var7) {
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var9, 0x1e);
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var9, 0x1f);
-        SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, 0);
-        AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_, var5, 1);
-        arg0->pBattle_10_->unknown_8e02_++;
+    union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;
+    resultFlags.unknown_0_ = 0;
+    resultFlags.unknown_4_ = 0;
+    if (isDefenseChanged || isAgilityChanged) {
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x1e);
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x1f);
+        SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, 0, 0, 0);
+        AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_, result, 1);
+        actionRunner->pBattle_10_->resultCount_8e02_++;
     }
-    return var9.unknown1_0_;
+    return resultFlags.unknown1_0_;
 }

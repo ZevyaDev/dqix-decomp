@@ -281,27 +281,27 @@ struct Struct_020676e0 {
     char unknown_0_[0x23c];
     int unknown_23c_;
     char unknown_240_[4];
-    unsigned char unknown_244_;
+    unsigned char flags_244_;
 };
 
-struct Struct_020676e0_2 { char unknown_0_[0xda]; unsigned short unknown_da_; };
+struct Struct_020676e0_2 { char unknown_0_[0xda]; unsigned short displayFlags_da_; };
 
-struct Struct_020676e0_3 { char unknown_0_[0x5a68]; unsigned char unknown_5cc8_; };
+struct Struct_020676e0_3 { char unknown_0_[0x5a68]; unsigned char errorType_5cc8_; };
 
 struct Struct_020676e0_4 {
     char unknown_0_[0x4c];
-    Struct_020676e0_2* unknown_8c_;
-    unsigned char unknown_90_[0x824 - 0x50];
-    int unknown_954_;
+    Struct_020676e0_2* pQuestDisplay_8c_;
+    unsigned char choiceList_90_[0x824 - 0x50];
+    int choice_954_;
     char unknown_958_[0x85c - 0x828];
-    int unknown_98c_;
+    int choiceKind_98c_;
     char unknown_990_[0x870 - 0x860];
-    int unknown_9a0_;
+    int messageState_9a0_;
     char unknown_9a4_[0x17ea - 0x874];
-    unsigned char unknown_19ba_;
+    unsigned char hasChoiceList_19ba_;
     char unknown_19bb_[0x17ff - 0x17eb];
     unsigned char unknown_17ff_0_ : 4;
-    unsigned char unknown_19d2_ : 1;
+    unsigned char isLButtonConfirmEnabled_19d2_ : 1;
     unsigned char unknown_17ff_5_ : 3;
 };
 
@@ -442,25 +442,25 @@ struct Struct_02069ecc_4 {
 struct Struct_0206a3c0
 {
     char unknown_0_[0x708];
-    int unknown_838_;
-    int unknown_83c_;
+    int npcIndex_838_;
+    int savedNPCFacing_83c_;
     int unknown_840_;
-    int unknown_844_;
+    int npcTargetFacing_844_;
     char unknown_848_[0x18];
-    int unknown_860_;
-    int unknown_864_;
+    int characterWidth_860_;
+    int lineHeight_864_;
     char unknown_868_[0x14];
-    unsigned short unknown_87c_;
+    unsigned short textColor_87c_;
     char unknown_74e_[0x39];
-    unsigned char unknown_959_;
+    unsigned char markTicksLeft_959_;
     char unknown_95a_[2];
-    unsigned char unknown_95c_;
+    unsigned char isQuestionMark_95c_;
     char unknown_78b_[0x56];
-    unsigned char unknown_9b1_;
+    unsigned char isFrameVisible_9b1_;
     char unknown_9b2_[4];
-    unsigned char unknown_9b6_;
-    unsigned char unknown_9b7_;
-    unsigned char unknown_9b8_;
+    unsigned char isTurningNPC_9b6_;
+    unsigned char isMarkVisible_9b7_;
+    unsigned char isTextCentered_9b8_;
     char unknown_9b9_[2];
     unsigned char unknown_9bb_;
 };
@@ -468,7 +468,7 @@ struct Struct_0206a3c0
 struct Struct_0206a3c0_2
 {
     char unknown_0_[0x874];
-    int unknown_9a4_;
+    int lineCount_9a4_;
     char unknown_878_[0x788];
     Struct_0206a3c0 unknown_1000_;
 };
@@ -537,7 +537,7 @@ extern "C" void func_020658ac(unsigned char* arg0, unsigned int arg1);
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 extern "C" void func_020456d0(Struct_020456d0*);
 extern "C" void func_02065920(unsigned char* arg0, unsigned int arg1);
-extern "C" void func_020676e0(Struct_020676e0_4* arg0, int arg1);
+extern "C" void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window, int numTicks);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void func_ov017_0218d7b0(unsigned char* arg0, char* arg1);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -549,7 +549,7 @@ extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void func_02065418(int arg0);
-extern "C" void func_020652d0(char* arg0, int arg1, int arg2, int arg3);
+extern "C" void OpenMessageWindowChoiceList_020652d0(char* choiceList, int defaultCursorIndex, int firstEntryText, int secondEntryText);
 extern "C" unsigned char* GetResources_0200fb8c(int* gameState);
 extern "C" void ReloadQuestDisplay_0208bf28(QuestDisplay_02065990_2*, int, unsigned char);
 extern "C" unsigned char* GetQuestManager_02094d6c();
@@ -610,7 +610,7 @@ extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameSt
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int func_020474b4(Struct_020698d8* arg0, int arg1);
 extern "C" void func_020de968(int arg0, char* arg1);
-extern "C" const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* arg1);
+extern "C" const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg0, const char* arg1);
 extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
 extern "C" double func_020055d4(const char* arg0);
 extern "C" void func_020436dc(Struct_02069ecc* arg0, int arg1, int arg2);
@@ -620,7 +620,7 @@ extern "C" Struct_02069ecc_4* GetAppearance_02052e2c(GameObject* gameObject);
 extern "C" void func_0206c520(void* arg0, const char** arg1, const char* arg2, int arg3);
 extern "C" unsigned short func_jpn_02098210(void* arg0, unsigned int arg1);
 extern "C" void SetMessageWindowRect_02042b98(void*, int, int, int, int);
-extern "C" void func_0206aa28(char* arg0);
+extern "C" void CopyMessagePage_0206aa28(char* window);
 extern "C" unsigned short* func_0206c730(void* arg0, unsigned short arg1, unsigned short* arg2);
 extern "C" void func_0206c794(void* arg0);
 extern "C" void func_0206cb14(void* arg0, int arg1, unsigned short arg2);
@@ -1019,7 +1019,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
             if (window->unknown_19bc_ != 0) {
                 window->func_02045740();
             }
-            func_020676e0((Struct_020676e0_4*)windowView, numTicks);
+            UpdateMessageWindowChoice_020676e0((Struct_020676e0_4*)windowView, numTicks);
             window->func_02045688();
             return;
         }
@@ -1775,49 +1775,49 @@ extern "C" ARM void func_020675fc(Struct_020675fc_2* arg0) {
     }
 }
 
-extern "C" ARM void func_020676e0(Struct_020676e0_4* arg0, int arg1) {
-    if (arg0->unknown_9a0_ != 6) return;
-    if (!arg0->unknown_19ba_) return;
-    UpdateChoiceList_0205c904(arg0->unknown_90_, arg1);
-    if (!IsChoiceListFrameExpanded_0205cde8(arg0->unknown_90_)) {
-        func_0205cd94(arg0->unknown_90_);
+extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window, int numTicks) {
+    if (window->messageState_9a0_ != 6) return;
+    if (!window->hasChoiceList_19ba_) return;
+    UpdateChoiceList_0205c904(window->choiceList_90_, numTicks);
+    if (!IsChoiceListFrameExpanded_0205cde8(window->choiceList_90_)) {
+        func_0205cd94(window->choiceList_90_);
         return;
     }
-    int var0 = 1;
-    bool var1 = g_keyManager.TestKeysPressed(0x401) != 0;
-    bool var2 = g_keyManager.TestKeysPressed(2) != 0;
-    GameState* var3;
-    unsigned char* var4;
-    int var5 = arg0->unknown_98c_;
-    var3 = GameState::GetInstance();
-    Struct_020676e0* var6 = (Struct_020676e0*)GetFollowCamera_020100f8((char*)var3);
-    var4 = (unsigned char*)GetResources_0200fb8c((int*)var3);
-    if (var5 != 1 && arg0->unknown_19d2_) {
-        if (var6) {
-            if ((var6->unknown_244_ & 2) || !IsCameraTurningEnabled_020a27c4(var6))
-                var1 |= g_keyManager.TestKeysPressed(0x200);
+    int isTouchAccepted = 1;
+    bool isConfirmPressed = g_keyManager.TestKeysPressed(0x401) != 0;
+    bool isCancelPressed = g_keyManager.TestKeysPressed(2) != 0;
+    GameState* gameState;
+    unsigned char* gameResources;
+    int choiceKind = window->choiceKind_98c_;
+    gameState = GameState::GetInstance();
+    Struct_020676e0* camera = (Struct_020676e0*)GetFollowCamera_020100f8((char*)gameState);
+    gameResources = (unsigned char*)GetResources_0200fb8c((int*)gameState);
+    if (choiceKind != 1 && window->isLButtonConfirmEnabled_19d2_) {
+        if (camera) {
+            if ((camera->flags_244_ & 2) || !IsCameraTurningEnabled_020a27c4(camera))
+                isConfirmPressed |= g_keyManager.TestKeysPressed(0x200);
         } else {
-            var1 |= g_keyManager.TestKeysPressed(0x200);
+            isConfirmPressed |= g_keyManager.TestKeysPressed(0x200);
         }
     }
-    int var7 = 0;
-    if (((Struct_020676e0_3*)var3)->unknown_5cc8_ == 2) var7 = 1;
-    if (!var7 && var4 && !IsInputCooldownOver_ov017_021a4e70(var4)) {
-        var1 = 0;
-        var2 = 0;
-        var0 = 0;
+    int isInputAlwaysAccepted = 0;
+    if (((Struct_020676e0_3*)gameState)->errorType_5cc8_ == 2) isInputAlwaysAccepted = 1;
+    if (!isInputAlwaysAccepted && gameResources && !IsInputCooldownOver_ov017_021a4e70(gameResources)) {
+        isConfirmPressed = 0;
+        isCancelPressed = 0;
+        isTouchAccepted = 0;
     }
-    if (!var7 && arg0->unknown_8c_ && (arg0->unknown_8c_->unknown_da_ & 0x20)) {
-        var1 = 0;
-        var2 = 0;
-        var0 = 0;
+    if (!isInputAlwaysAccepted && window->pQuestDisplay_8c_ && (window->pQuestDisplay_8c_->displayFlags_da_ & 0x20)) {
+        isConfirmPressed = 0;
+        isCancelPressed = 0;
+        isTouchAccepted = 0;
     }
-    int var8 = -1;
-    if (var0) var8 = GetChoiceListEntryTouchedAgain_0205cecc(arg0->unknown_90_);
-    if (var1) var8 = GetChoiceListCursorIndex_0205cb64(arg0->unknown_90_);
-    else if (var2) var8 = -2;
-    arg0->unknown_954_ = var8;
-    (arg0->*data_020f079c[var5])(var8);
+    int choice = -1;
+    if (isTouchAccepted) choice = GetChoiceListEntryTouchedAgain_0205cecc(window->choiceList_90_);
+    if (isConfirmPressed) choice = GetChoiceListCursorIndex_0205cb64(window->choiceList_90_);
+    else if (isCancelPressed) choice = -2;
+    window->choice_954_ = choice;
+    (window->*data_020f079c[choiceKind])(choice);
 }
 
 extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
@@ -2204,7 +2204,7 @@ extern "C" ARM void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2)
         return;
     }
     const char* var140 = arg1;
-    var140 = func_0206bed8((Struct_0206a3c0_2*)arg0, var140);
+    var140 = ApplyMessageStartTags_0206a3c0((Struct_0206a3c0_2*)arg0, var140);
     unsigned char var3 = 1;
     unsigned char var2 = 1;
     unsigned char var1 = 1;
@@ -3031,14 +3031,14 @@ extern "C" ARM void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2)
     arg2[2] = 0;
 }
 
-extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* arg1)
+extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg0, const char* arg1)
 {
     static const char data_020e88a5[9][3] = {"\x94\x92", "\x92\x83", "\x90\xd4", "\x89\xa9", "\x97\xce", "\x90\xc2", "\x8e\x87", "\x90\x85", "\x8a\x44"};
     static const unsigned short data_020e884a[10] = {0x7fff, 0x1ff, 0x1f, 0x3ff, 0x3e0, 0x7c00, 0x7c1f, 0x7fe0, 0x3def, 0};
     unsigned char var0 = 1;
-    arg0->unknown_1000_.unknown_9b6_ = (unsigned char)var0;
+    arg0->unknown_1000_.isTurningNPC_9b6_ = (unsigned char)var0;
     GameObject* var1 = GameState::GetInstance()->GetUnknownGameObject();
-    NPC_0203dce4* var2 = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), arg0->unknown_1000_.unknown_838_);
+    NPC_0203dce4* var2 = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), arg0->unknown_1000_.npcIndex_838_);
     if (var1 != NULL && var2 != NULL)
     {
         Struct_0203de84 var3;
@@ -3047,32 +3047,32 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
         var3 = *(Struct_0203de84*)&var1->obj3D_.position_;
         GetNPCPosition_020406f8(&var5, (NPC_0203de84_2*)var2);
         var4 = var5;
-        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.unknown_0_[0] - var4.unknown_0_[0], var3.unknown_0_[2] - var4.unknown_0_[2]));
-        arg0->unknown_1000_.unknown_9b6_ = 1;
+        arg0->unknown_1000_.npcTargetFacing_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.unknown_0_[0] - var4.unknown_0_[0], var3.unknown_0_[2] - var4.unknown_0_[2]));
+        arg0->unknown_1000_.isTurningNPC_9b6_ = 1;
     }
-    arg0->unknown_1000_.unknown_959_ = 0;
-    arg0->unknown_1000_.unknown_9b7_ = 0;
+    arg0->unknown_1000_.markTicksLeft_959_ = 0;
+    arg0->unknown_1000_.isMarkVisible_9b7_ = 0;
     while (var0)
     {
         if (StringStartsWith_020d857c(arg1, data_020f0a2c))
         {
-            arg0->unknown_1000_.unknown_844_ = arg0->unknown_1000_.unknown_83c_;
-            arg0->unknown_1000_.unknown_9b6_ = 0;
+            arg0->unknown_1000_.npcTargetFacing_844_ = arg0->unknown_1000_.savedNPCFacing_83c_;
+            arg0->unknown_1000_.isTurningNPC_9b6_ = 0;
             arg1 += 8;
         }
         else if (StringStartsWith_020d857c(arg1, data_020f0a54))
         {
-            arg0->unknown_1000_.unknown_959_ = 60;
-            arg0->unknown_1000_.unknown_9b7_ = 1;
-            arg0->unknown_1000_.unknown_95c_ = 0;
+            arg0->unknown_1000_.markTicksLeft_959_ = 60;
+            arg0->unknown_1000_.isMarkVisible_9b7_ = 1;
+            arg0->unknown_1000_.isQuestionMark_95c_ = 0;
             arg1 += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 6, 0);
         }
         else if (StringStartsWith_020d857c(arg1, data_020f0a5a))
         {
-            arg0->unknown_1000_.unknown_959_ = 60;
-            arg0->unknown_1000_.unknown_9b7_ = 1;
-            arg0->unknown_1000_.unknown_95c_ = 1;
+            arg0->unknown_1000_.markTicksLeft_959_ = 60;
+            arg0->unknown_1000_.isMarkVisible_9b7_ = 1;
+            arg0->unknown_1000_.isQuestionMark_95c_ = 1;
             arg1 += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 28, 0);
         }
@@ -3139,12 +3139,12 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
         }
         else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ac2))
         {
-            arg0->unknown_1000_.unknown_9b1_ = 0;
+            arg0->unknown_1000_.isFrameVisible_9b1_ = 0;
             arg1 += 5;
         }
         else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ac8))
         {
-            arg0->unknown_1000_.unknown_9b8_ = 1;
+            arg0->unknown_1000_.isTextCentered_9b8_ = 1;
             arg1 += 5;
         }
         else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ace))
@@ -3157,7 +3157,7 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
                 var13++;
             }
             if (var14 < 1) var14 = 1;
-            arg0->unknown_9a4_ = var14;
+            arg0->lineCount_9a4_ = var14;
             arg1 += var13 + 1;
         }
         else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ad5))
@@ -3182,8 +3182,8 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
             }
             int var18 = ParseDecimal_02005a94(arg1 + (var15 + 1));
             if (var18 <= 0) var18 = 16;
-            arg0->unknown_1000_.unknown_860_ = var17;
-            arg0->unknown_1000_.unknown_864_ = var18;
+            arg0->unknown_1000_.characterWidth_860_ = var17;
+            arg0->unknown_1000_.lineHeight_864_ = var18;
             arg1 += var16 + 1;
         }
         else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0adc))
@@ -3201,7 +3201,7 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
             memcpy(var22, arg1 + 7, 2);
             for (; data_020e88a5[var23][0]; var23++) {
                 if (memcmp(var22, data_020e88a5[var23], 2) == 0) {
-                    arg0->unknown_1000_.unknown_87c_ = data_020e884a[var23];
+                    arg0->unknown_1000_.textColor_87c_ = data_020e884a[var23];
                     arg1 += var20 + 1;
                     var21 = 1;
                     break;
@@ -3240,7 +3240,7 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
             int var26 = ParseDecimal_02005a94(arg1 + (var19 + 1));
             if (var26 < 0) var26 = 255;
             if (var26 > 255) var26 = 255;
-            arg0->unknown_1000_.unknown_87c_ = (var24 >> 3) | ((var25 >> 3) << 5) | ((var26 >> 3) << 10);
+            arg0->unknown_1000_.textColor_87c_ = (var24 >> 3) | ((var25 >> 3) << 5) | ((var26 >> 3) << 10);
             arg1 += var20 + 1;
         }
         else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ae4))
@@ -3277,55 +3277,55 @@ extern "C" ARM void func_0206c570(void* arg0, const char* arg1) {
     }
     memset(var0->pGlyphCodes_4c_, 0, 0x140);
     memset(var0->unknown_1c_, 0, 0x140);
-    func_0206aa28((char*)arg0);
+    CopyMessagePage_0206aa28((char*)arg0);
 }
 
-extern "C" ARM void func_0206aa28(char* arg0) {
-    (*(int*)(arg0 + Enum_0206aa28_108)) = 0;
-    (*(int*)(arg0 + Enum_0206aa28_112)) = 0;
-    (*(int*)(arg0 + Enum_0206aa28_116)) = 0;
-    (*(int*)(arg0 + Enum_0206aa28_120)) = 0;
-    Type_0206aa28* var0 = *(Type_0206aa28**)(arg0 + Enum_0206aa28_84);
-    Type_0206aa28* var1 = *(Type_0206aa28**)(arg0 + Enum_0206aa28_80);
-    bool var2 = false;
-    while (var0 != 0) {
-        *var1 = *var0;
-        ++var1;
-        (*(int*)(arg0 + Enum_0206aa28_112))++;
-        if (*(unsigned int*)(arg0 + Enum_0206aa28_52) < (unsigned int)(var0 - *(Type_0206aa28**)(arg0 + Enum_0206aa28_20))) {
-            *(int*)(arg0 + 0x868) = 0;
+extern "C" ARM void CopyMessagePage_0206aa28(char* window) {
+    (*(int*)(window + Enum_0206aa28_108)) = 0;
+    (*(int*)(window + Enum_0206aa28_112)) = 0;
+    (*(int*)(window + Enum_0206aa28_116)) = 0;
+    (*(int*)(window + Enum_0206aa28_120)) = 0;
+    Type_0206aa28* source = *(Type_0206aa28**)(window + Enum_0206aa28_84);
+    Type_0206aa28* destination = *(Type_0206aa28**)(window + Enum_0206aa28_80);
+    bool hasText = false;
+    while (source != 0) {
+        *destination = *source;
+        ++destination;
+        (*(int*)(window + Enum_0206aa28_112))++;
+        if (*(unsigned int*)(window + Enum_0206aa28_52) < (unsigned int)(source - *(Type_0206aa28**)(window + Enum_0206aa28_20))) {
+            *(int*)(window + 0x868) = 0;
             break;
         }
-        if (func_02069430(arg0, *var0)) {
-            if (*var0 == 0xff1a || *var0 == 0xff1b) var2 = 1;
-            if (func_02069408(arg0, *var0)) {
-                if (!var2) {
-                    (*(int*)(arg0 + Enum_0206aa28_112))--;
-                    *(Type_0206aa28**)(arg0 + Enum_0206aa28_84) = ++var0;
-                    --var1;
+        if (func_02069430(window, *source)) {
+            if (*source == 0xff1a || *source == 0xff1b) hasText = 1;
+            if (func_02069408(window, *source)) {
+                if (!hasText) {
+                    (*(int*)(window + Enum_0206aa28_112))--;
+                    *(Type_0206aa28**)(window + Enum_0206aa28_84) = ++source;
+                    --destination;
                     continue;
                 }
-                *(Type_0206aa28**)(arg0 + Enum_0206aa28_36) = var0;
+                *(Type_0206aa28**)(window + Enum_0206aa28_36) = source;
                 break;
             }
-            unsigned short var3 = *var0;
-            if ((var3 & 0xffe0) == 0xffe0) {
-                var3 = (unsigned short)(var3 ^ 0xffe0) + 0xffd0;
-                var0 = func_0206c730(arg0, var3, *(Type_0206aa28**)(arg0 + Enum_0206aa28_20));
-                if (!var0) {
-                    unsigned char var4 = *(unsigned char*)(arg0 + 0x17fd);
-                    ResetMessageWindow_02043204(arg0);
-                    CloseMessageWindow_02043124((Struct_02043124*)(arg0));
-                    arg0[0x17fd] = var4;
+            unsigned short controlCode = *source;
+            if ((controlCode & 0xffe0) == 0xffe0) {
+                controlCode = (unsigned short)(controlCode ^ 0xffe0) + 0xffd0;
+                source = func_0206c730(window, controlCode, *(Type_0206aa28**)(window + Enum_0206aa28_20));
+                if (!source) {
+                    unsigned char isDrawnOnBG = *(unsigned char*)(window + 0x17fd);
+                    ResetMessageWindow_02043204(window);
+                    CloseMessageWindow_02043124((Struct_02043124*)(window));
+                    window[0x17fd] = isDrawnOnBG;
                     break;
                 }
             }
         } else {
-            var2 = 1;
+            hasText = 1;
         }
-        ++var0;
+        ++source;
     }
-    func_0206c794(arg0);
+    func_0206c794(window);
 }
 
 extern "C" ARM unsigned short* func_0206c730(void* arg0, unsigned short arg1, unsigned short* arg2) {
@@ -3461,7 +3461,7 @@ extern "C" ARM void func_0206cba0(struct Struct_0206b224* arg0) {
     arg0->unknown_54_ = var1 + var0;
     arg0->unknown_58_ = var1 + var0;
 
-    func_0206aa28((char*)arg0);
+    CopyMessagePage_0206aa28((char*)arg0);
 }
 
 extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned short* arg2) {
@@ -3478,7 +3478,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
     memset(var0->unknown_1c_, 0, 0x140);
     var0->unknown_24_ = var2;
     var0->unknown_20_ = var2;
-    func_0206aa28((char*)arg0);
+    CopyMessagePage_0206aa28((char*)arg0);
     var0->messageState_9a0_ = 5;
 }
 

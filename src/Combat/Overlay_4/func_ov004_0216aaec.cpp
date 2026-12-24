@@ -25,22 +25,22 @@ enum { Enum_ov004_0216aaec_2400 = 0x960, Enum_ov004_0216aaec_4 = 4 };
 #endif
 
 struct Struct_ov004_02170138 {
-    int unknown_0_[7];
+    int fyggFlagIndices_0_[7];
 };
 
 struct Struct_ov004_0216aaec {
     char unknown_0_[0x8c];
-    unsigned char unknown_8c_[0x234];
+    unsigned char flags_8c_[0x234];
 };
 
 struct Struct_ov004_0216aaec_2 {
     char unknown_0_[4];
-    SafeAllocator unknown_4_;
+    SafeAllocator allocator_4_;
 };
 
 struct Struct_ov004_0216aaec_3 {
     char unknown_0_[0x20];
-    void* unknown_20_;
+    void* pText_20_;
 };
 
 struct StringList_02072a68_2;
@@ -73,65 +73,65 @@ extern "C" void SetSubScreenFadeInHeld_020213fc(struct Struct_020213fc* subScree
 
 extern struct Struct_ov004_02170138 data_ov004_02170138;
 
-// USA: func_ov004_0216aaec
-extern "C" ARM int func_ov004_0216aaec(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov004_0216aaec* var1 = (struct Struct_ov004_0216aaec*)func_0205ec34();
-    struct Struct_ov004_02170138 var2 = data_ov004_02170138;
-    unsigned char var3 = 0;
-    int var4;
-    for (var4 = 0; var4 < 7; var4++) {
-        if (func_0206dfb0((int)var1, var1->unknown_8c_, var2.unknown_0_[var4])) {
-            var3++;
+// USA: ShowStorySoFar_ov004_0216aaec
+extern "C" ARM int ShowStorySoFar_ov004_0216aaec(void* menu) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov004_0216aaec* flagManager = (struct Struct_ov004_0216aaec*)func_0205ec34();
+    struct Struct_ov004_02170138 fyggFlagIndices = data_ov004_02170138;
+    unsigned char fyggCount = 0;
+    int i;
+    for (i = 0; i < 7; i++) {
+        if (func_0206dfb0((int)flagManager, flagManager->flags_8c_, fyggFlagIndices.fyggFlagIndices_0_[i])) {
+            fyggCount++;
         }
     }
-    int var5 = GetStoryProgress_0201081c((char*)var0);
+    int storyProgress = GetStoryProgress_0201081c((char*)gameState);
 
-    struct Struct_ov004_0216aaec_2* var6 = func_ov011_021845f8(arg0, 4);
-    if (var6 == 0) {
+    struct Struct_ov004_0216aaec_2* heap = func_ov011_021845f8(menu, 4);
+    if (heap == 0) {
         return 0;
     }
-    var6->unknown_4_.GetSizeWithLargestBlockRemoved();
+    heap->allocator_4_.GetSizeWithLargestBlockRemoved();
 #if defined(jpn)
-    void* var10 = var6->unknown_4_.Allocate(4);
+    void* textBuffer = heap->allocator_4_.Allocate(4);
 #endif
 
-    struct Struct_ov004_0216aaec_3* var7 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x192);
-    if (var7 == 0) {
+    struct Struct_ov004_0216aaec_3* stringListObject = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x192);
+    if (stringListObject == 0) {
         return 0;
     }
-    if (func_ov023_021f6f10(var7) != 4) {
+    if (func_ov023_021f6f10(stringListObject) != 4) {
         return 0;
     }
-    struct StringList_02072a68_2* var8 = GetMenuObjectStringList_ov023_021fa598(var7);
-    struct MessageWindow_020465c0* var9 = GetMessageWindow_020421a0();
+    struct StringList_02072a68_2* stringList = GetMenuObjectStringList_ov023_021fa598(stringListObject);
+    struct MessageWindow_020465c0* messageWindow = GetMessageWindow_020421a0();
 #if !defined(jpn)
-    void* var10 = var6->unknown_4_.Allocate(4);
+    void* textBuffer = heap->allocator_4_.Allocate(4);
 #endif
     if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
-        var5 = 1000;
+        storyProgress = 1000;
     }
-    memset(var10, 0, Enum_ov004_0216aaec_2400);
-    ClearMessageParams_02046380(var9);
-    SetMessageNumber_020465c0(var9, 0, var3);
+    memset(textBuffer, 0, Enum_ov004_0216aaec_2400);
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0(messageWindow, 0, fyggCount);
 #if defined(jpn)
-    func_02046608(var9, 0xc, FindStringInList_02072a68(var8, (short)var5), var10);
+    func_02046608(messageWindow, 0xc, FindStringInList_02072a68(stringList, (short)storyProgress), textBuffer);
 #else
-    func_02046608(var9, 0xc, FindStringInList_02072a68(var8, (short)var5), var10, 0xd7, 0, 1);
+    func_02046608(messageWindow, 0xc, FindStringInList_02072a68(stringList, (short)storyProgress), textBuffer, 0xd7, 0, 1);
 #endif
 
-    struct Struct_ov004_0216aaec_3* var11 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
-    if (var11 != 0) {
-        var11->unknown_20_ = var10;
+    struct Struct_ov004_0216aaec_3* textLabel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x32);
+    if (textLabel != 0) {
+        textLabel->pText_20_ = textBuffer;
     }
 
-    struct Struct_ov004_0216aaec_3* var12 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc8);
-    if (var12 != 0 && func_ov023_021f6f10(var12) == 6) {
-        func_ov023_021f8960((char*)var12, 0, Enum_ov004_0216aaec_4);
+    struct Struct_ov004_0216aaec_3* window = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc8);
+    if (window != 0 && func_ov023_021f6f10(window) == 6) {
+        func_ov023_021f8960((char*)window, 0, Enum_ov004_0216aaec_4);
     }
 
-    struct Struct_02021410* var13 = (struct Struct_02021410*)GetGameResources()->unknown_ptr_36d0;
-    func_02021410(var13, 1, 0);
-    SetSubScreenFadeInHeld_020213fc((struct Struct_020213fc*)var13, 0);
+    struct Struct_02021410* subScreenDisplay = (struct Struct_02021410*)GetGameResources()->unknown_ptr_36d0;
+    func_02021410(subScreenDisplay, 1, 0);
+    SetSubScreenFadeInHeld_020213fc((struct Struct_020213fc*)subScreenDisplay, 0);
     return 0;
 }

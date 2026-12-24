@@ -43,7 +43,7 @@ extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void* func_0202ae18(void);
 
 extern "C" void func_ov003_021612c0(void* arg0);
-extern "C" int func_ov003_02161344(void* arg0);
+extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(void* pattyMenu);
 extern "C" int func_ov003_02160a68(void* arg0);
 extern "C" int func_ov003_02160854(void* arg0);
 extern "C" void func_ov003_0215f698(void* arg0, void* arg1);
@@ -130,7 +130,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         return;
     }
     if (step == 1) {
-        int answer = func_ov003_02161344(menu);
+        int answer = UpdatePattyMenuYesNoChoice_ov003_02161344(menu);
         if (answer != -1) {
             if (answer == 1) {
                 menu[HI(0x4a4)] = 2;
@@ -162,7 +162,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         return;
     }
     if (step == 4) {
-        int answer = func_ov003_02161344(menu);
+        int answer = UpdatePattyMenuYesNoChoice_ov003_02161344(menu);
         if (answer != -1) {
             if (answer == 1) {
                 messageIds[0] = 0x1a;
@@ -389,7 +389,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         return;
     }
     if (step == 0xa) {
-        int answer = func_ov003_02161344(menu);
+        int answer = UpdatePattyMenuYesNoChoice_ov003_02161344(menu);
         if (answer != -1) {
             if (answer == 1) {
                 *(short*)(menu + HI(0x47a)) = 0;

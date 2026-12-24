@@ -23,35 +23,35 @@ extern unsigned char data_ov004_02171034[];
 extern int gMusicManager_02109bf4;
 extern int gSoundEffectManager_02108760;
 
-// USA: func_ov004_0216e490
-extern "C" ARM int func_ov004_0216e490(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: LoadQuickSave_ov004_0216e490
+extern "C" ARM int LoadQuickSave_ov004_0216e490(void* menu) {
+    GameState* gameState = GameState::GetInstance();
 #if defined(jpn)
     data_ov004_02171034[3] = 0;
-    int var1 = LoadSaveData_020aaf84(*(void**)&data_ov004_02171034[0xc], 0, 1, 0);
+    int isLoaded = LoadSaveData_020aaf84(*(void**)&data_ov004_02171034[0xc], 0, 1, 0);
 #else
     data_ov004_02171034[5] = 0;
-    int var1 = LoadSaveData_020aaf84(*(void**)&data_ov004_02171034[0x10], 0, 1, 0);
+    int isLoaded = LoadSaveData_020aaf84(*(void**)&data_ov004_02171034[0x10], 0, 1, 0);
 #endif
-    if (var1 == 0) {
-        ClearErrorScreenRequest_0201155c((struct Struct_02000c9c_11*)var0);
+    if (isLoaded == 0) {
+        ClearErrorScreenRequest_0201155c((struct Struct_02000c9c_11*)gameState);
 #if defined(jpn)
         data_ov004_02171034[3] = 1;
 #else
         data_ov004_02171034[5] = 1;
 #endif
     } else {
-        unsigned char var2 = GetMusicVolumeLevel_0209ca98((char*)&gMusicManager_02109bf4);
+        unsigned char musicVolumeLevel = GetMusicVolumeLevel_0209ca98((char*)&gMusicManager_02109bf4);
 #if defined(jpn)
-        data_ov004_02171034[7] = var2;
+        data_ov004_02171034[7] = musicVolumeLevel;
 #else
-        data_ov004_02171034[4] = var2;
+        data_ov004_02171034[4] = musicVolumeLevel;
 #endif
-        unsigned char var3 = GetSoundEffectVolumeLevel_0205ea18((unsigned char*)&gSoundEffectManager_02108760);
+        unsigned char soundEffectVolumeLevel = GetSoundEffectVolumeLevel_0205ea18((unsigned char*)&gSoundEffectManager_02108760);
 #if defined(jpn)
-        data_ov004_02171034[6] = var3;
+        data_ov004_02171034[6] = soundEffectVolumeLevel;
 #else
-        data_ov004_02171034[1] = var3;
+        data_ov004_02171034[1] = soundEffectVolumeLevel;
 #endif
         SetMusicVolumeLevel_0209ca70(&gMusicManager_02109bf4, 3);
         SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, 3);
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov004_0216e490(void* arg0) {
 #else
     if (data_ov004_02171034[5] != 0) {
 #endif
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3e7);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x3e7);
         return 0;
     }
 #if defined(jpn)
@@ -78,21 +78,21 @@ extern "C" ARM int func_ov004_0216e490(void* arg0) {
     if (data_ov004_02171034[0] == 1) {
 #endif
         if (ClearSaveHeader_020aba5c(1) == 0) {
-            char* var4 = (char*)GetMessageWindow_020421a0();
-            ResetMessageWindow_02043204(var4);
-            CloseMessageWindow_02043124(var4);
-            void* var5 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd4);
-            func_ov023_021f8960((char*)var5, 0, 7);
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x1f5);
+            char* messageWindow = (char*)GetMessageWindow_020421a0();
+            ResetMessageWindow_02043204(messageWindow);
+            CloseMessageWindow_02043124(messageWindow);
+            void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd4);
+            func_ov023_021f8960((char*)window, 0, 7);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x1f5);
             return 0;
         } else {
-            SetGameMode_0200fb94((char*)var0, 5);
+            SetGameMode_0200fb94((char*)gameState, 5);
 #if defined(jpn)
             data_ov004_02171034[0] = 0;
 #else
             data_ov004_02171034[2] = 0;
 #endif
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3e7);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x3e7);
             return 0;
         }
     }

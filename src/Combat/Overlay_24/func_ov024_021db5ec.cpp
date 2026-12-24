@@ -26,7 +26,7 @@ struct Struct_ov024_021db5ec_3 {
 extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021db5ec_3* arg0, short arg1, int arg2, struct Struct_ov024_021db5ec* arg3, int arg4);
 extern "C" int func_ov024_021e94c4(struct Struct_ov024_021db5ec_3* arg0, int arg1, struct Struct_ov024_021db5ec* arg2, unsigned char arg3, signed char arg4, unsigned char arg5, unsigned char arg6);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(struct Struct_ov024_021db5ec_3* arg0, struct Struct_ov024_021db5ec_2* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(struct Struct_ov024_021db5ec_3* actionRunner, struct Struct_ov024_021db5ec_2* target, unsigned short* messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, GameObject* combatant, int amount, unsigned long long flags, unsigned char isCriticalHit);
 
 // USA: ApplyAttackBuffEffect_ov024_021db5ec
@@ -63,7 +63,7 @@ extern "C" ARM void* ApplyAttackBuffEffect_ov024_021db5ec(struct Struct_ov024_02
     if (var8 && var2) {
         if (var3 == 0) arg0->unknown_72_ = 1;
     }
-    func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var7);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var7);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var7);
     SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var1, arg0->pTarget_c_->unknown_1c_7_ != 0);
     return var6;

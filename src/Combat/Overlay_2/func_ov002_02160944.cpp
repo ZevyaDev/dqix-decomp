@@ -19,7 +19,7 @@ extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *gameState);
 extern "C" unsigned char *func_02053c6c(unsigned char *arg0);
-extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 
 // JPN: BuildTacticsWindowText_ov002_0215f8b8
 extern "C" ARM void BuildTacticsWindowText_ov002_0215f8b8(unsigned char *arg0, char *arg1, int arg2) {

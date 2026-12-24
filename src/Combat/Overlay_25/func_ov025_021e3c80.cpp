@@ -38,14 +38,14 @@ extern "C" void ApplyPendingCombatantUpdates_ov025_021eb8e8(char* state);
 extern "C" void AimBattleCameraAtLineup_ov000_0216d600(char* camera, int isEnemyLineup, int isWideAngle, int eyeOffsetMode, float eyeOffsetX, float eyeOffsetY, float eyeOffsetZ, unsigned char isPresetUsed);
 extern "C" void func_ov000_0216d90c(char* arg0, int arg1);
 extern "C" void func_ov025_021eba60(char* arg0);
-extern "C" void func_ov000_0216da34(char* arg0, int arg1, int arg2);
+extern "C" void AimBattleCameraBetweenCombatants_ov000_0216da34(char* camera, int actorIndex, int targetIndex);
 extern "C" struct Random* func_ov000_02160ef8(unsigned char* arg0);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
-extern "C" void func_ov000_0216dbf0(char* arg0, int* arg1, int arg2, short arg3);
+extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(char* camera, int* objectIndices, int objectCount, short isHighView);
 extern "C" void func_ov000_0216de00(char* arg0, int arg1, int arg2);
 extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(char* camera, int combatantIndex, int isReframeForced, float partyTargetDrop, float partyDistanceScale);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
-extern "C" void func_ov000_0216e250(char* arg0, int* arg1, int arg2);
+extern "C" void AimBattleCameraAtTargets_ov000_0216e250(char* camera, int* targetIndices, int targetCount);
 extern "C" void ResetBattleCamera_ov000_0216d370(char* camera, int resetRoll, int resetFieldOfView, int resetTurns);
 extern "C" void func_ov000_0216f2b8(char* arg0);
 
@@ -81,13 +81,13 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
         break;
     case 2:
         if (actor == 0 || target == 0) return 1;
-        func_ov000_0216da34(battleCamera, actor->combatantIndex_20_, target->unknown_e_);
+        AimBattleCameraBetweenCombatants_ov000_0216da34(battleCamera, actor->combatantIndex_20_, target->unknown_e_);
         break;
     case 3:
     case 11: {
         struct Random* battle = func_ov000_02160ef8(battleScene);
         int objectCount = CollectObjectIndicesBySelector_ov000_021820bc(battle, (int)action, 0x33, (int)objectIndices);
-        func_ov000_0216dbf0(battleCamera, objectIndices, objectCount, command->viewKind_8_ == 11);
+        AimBattleCameraAtObjects_ov000_0216dbf0(battleCamera, objectIndices, objectCount, command->viewKind_8_ == 11);
         isCameraSetByScript = 1;
         break;
     }
@@ -141,7 +141,7 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
                 targetIndices[i] = listedTarget->unknown_e_;
             }
         }
-        func_ov000_0216e250(battleCamera, targetIndices, targetCount);
+        AimBattleCameraAtTargets_ov000_0216e250(battleCamera, targetIndices, targetCount);
         isCameraSetByScript = 1;
         break;
     }

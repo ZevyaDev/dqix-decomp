@@ -23,65 +23,65 @@ struct Struct_ov004_02171034_3 {
 #else
     unsigned char unknown_0_[2];
 #endif
-    unsigned char unknown_2_;
+    unsigned char isReturningToTitle_2_;
 #if defined(jpn)
     unsigned char unknown_1_[4];
 #else
 #endif
-    unsigned char unknown_3_;
+    unsigned char titleState_3_;
 #if defined(jpn)
     unsigned char unknown_6_[6];
 #else
     unsigned char unknown_4_[0xc];
 #endif
-    unsigned char* unknown_10_;
+    unsigned char* pSaveProgress_10_;
 };
 extern struct Struct_ov004_02171034_3 data_ov004_02171034;
 
-// USA: func_ov004_0216e258
-extern "C" ARM int func_ov004_0216e258(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: BackUpAdventureLog_ov004_0216e258
+extern "C" ARM int BackUpAdventureLog_ov004_0216e258(void* menu) {
+    GameState* gameState = GameState::GetInstance();
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
-    int var1 = func_020ab7a8((void*)data_ov004_02171034.unknown_10_, 0);
-    int var2 = 1;
-    if (var1 == 5) {
-        SetGameMode_0200fb94((char*)var0, 5);
+    int backupResult = func_020ab7a8((void*)data_ov004_02171034.pSaveProgress_10_, 0);
+    int isRunning = 1;
+    if (backupResult == 5) {
+        SetGameMode_0200fb94((char*)gameState, 5);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
-        data_ov004_02171034.unknown_2_ = 0;
-        data_ov004_02171034.unknown_10_[1] = 0;
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x3e7);
-        var2 = 0;
-    } else if (var1 == 1) {
-        char* var3 = (char*)GetMessageWindow_020421a0();
-        ResetMessageWindow_02043204(var3);
-        CloseMessageWindow_02043124(var3);
+        data_ov004_02171034.isReturningToTitle_2_ = 0;
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x3e7);
+        isRunning = 0;
+    } else if (backupResult == 1) {
+        char* messageWindow = (char*)GetMessageWindow_020421a0();
+        ResetMessageWindow_02043204(messageWindow);
+        CloseMessageWindow_02043124(messageWindow);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
-        void* var4 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd4);
-        func_ov023_021f8960((char*)var4, 0, 7);
-        data_ov004_02171034.unknown_10_[1] = 0;
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x1f4);
-        var2 = 0;
-    } else if (var1 == 2) {
-        char* var5 = (char*)GetMessageWindow_020421a0();
-        ResetMessageWindow_02043204(var5);
-        CloseMessageWindow_02043124(var5);
+        void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd4);
+        func_ov023_021f8960((char*)window, 0, 7);
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x1f4);
+        isRunning = 0;
+    } else if (backupResult == 2) {
+        char* messageWindow = (char*)GetMessageWindow_020421a0();
+        ResetMessageWindow_02043204(messageWindow);
+        CloseMessageWindow_02043124(messageWindow);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
-        void* var6 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd4);
-        func_ov023_021f8960((char*)var6, 0, 7);
-        data_ov004_02171034.unknown_10_[1] = 0;
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x1f5);
-        var2 = 0;
-    } else if (var1 == 3) {
-        char* var7 = (char*)GetMessageWindow_020421a0();
-        ResetMessageWindow_02043204(var7);
-        CloseMessageWindow_02043124(var7);
-        data_ov004_02171034.unknown_3_ = 4;
-        data_ov004_02171034.unknown_10_[1] = 0;
+        void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd4);
+        func_ov023_021f8960((char*)window, 0, 7);
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x1f5);
+        isRunning = 0;
+    } else if (backupResult == 3) {
+        char* messageWindow = (char*)GetMessageWindow_020421a0();
+        ResetMessageWindow_02043204(messageWindow);
+        CloseMessageWindow_02043124(messageWindow);
+        data_ov004_02171034.titleState_3_ = 4;
+        data_ov004_02171034.pSaveProgress_10_[1] = 0;
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x190);
-        var2 = 0;
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x190);
+        isRunning = 0;
     }
     BackgroundLoader::RemoveLockGlobal();
-    return var2;
+    return isRunning;
 }

@@ -34,7 +34,7 @@ struct PattyMember_02082d6c_2 {
     unsigned char learnedSpells_111_[9];
     unsigned char learnedSkillEntries_11a_[0x24];
     unsigned char flags_13e_;
-    unsigned char unknown_13f_0_ : 3;
+    unsigned char presetIndex_13f_0_ : 3;
     unsigned char tactic_13f_3_ : 5;
     unsigned char name_140_[0x14];
     struct Struct_02082cdc_2 currHPAndMP_154_;
@@ -67,7 +67,7 @@ struct PartyMemberData_02082d6c {
     unsigned char unknown_566_[4];
     unsigned char color_56a_;
     unsigned char npcCompanionKind_56b_0_ : 4;
-    unsigned char unknown_56b_4_ : 4;
+    unsigned char presetIndex_56b_4_ : 4;
     unsigned char unknown_56c_[Enum_02082d6c_2128 - 0x56c];
     struct Struct_02082fa8 seedBonuses_850_[13];
     unsigned char learnedSkillEntries_8ec_[0x24];
@@ -132,7 +132,7 @@ extern "C" ARM void BuildPartyMemberData_02082d6c(struct PartyMemberData_02082d6
     memberData->currMP_1e_ = pattyMember->currHPAndMP_154_.unknown_2_4_;
     memcpy(memberData->appearance_488_, pattyMember->appearance_160_, 0x1c);
     memberData->npcCompanionKind_56b_0_ = pattyMember->npcCompanionKind_1_5_;
-    memberData->unknown_56b_4_ = pattyMember->unknown_13f_0_;
+    memberData->presetIndex_56b_4_ = pattyMember->presetIndex_13f_0_;
     memcpy(memberData->vocationEquipment_4a4_, pattyMember->vocationEquipment_17c_, 0xc0);
     memberData->tactic_94c_ = pattyMember->tactic_13f_3_;
 }

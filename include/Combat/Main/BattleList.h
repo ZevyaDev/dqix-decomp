@@ -28,7 +28,7 @@ struct ModifiableCombatStats {
     signed int charmBuff : 3;
     signed int magicalMightBuff : 3;
     signed int magicalMendingBuff : 3;
-    signed int unknown_5a_2_ : 3;
+    signed int spellResistanceBuff_5a_2_ : 3;
 };
 
 class GameState;

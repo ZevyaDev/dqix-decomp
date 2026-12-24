@@ -72,9 +72,9 @@ struct BattleScene_ov000_02160da0 {
 };
 struct Struct_02092e0c {
 #if defined(jpn)
-    char unknown_0_[0x10]; void* pNoun_10_; char unknown_14_[0x868-0x14]; int isOpen_998_;
+    char unknown_0_[0x10]; void* pTargetNoun_10_; char unknown_14_[0x868-0x14]; int isOpen_998_;
 #else
-    char unknown1_0_[0x10]; void* pNoun_10_; char unknown1_14_[0x998-0x14]; int isOpen_998_;
+    char unknown1_0_[0x10]; void* pTargetNoun_10_; char unknown1_14_[0x998-0x14]; int isOpen_998_;
 #endif
 
 #if defined(jpn)
@@ -272,7 +272,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
         if (earnerCount > 1) sprintf(text, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x1a), baseStats);
         else sprintf(text, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x19), baseStats);
 #else
-        messageWindow->pNoun_10_ = noun;
+        messageWindow->pTargetNoun_10_ = noun;
         int stringId = 0x19;
         if (earnerCount > 1) stringId = 0x1a;
         sprintf(text, FindStringInList_02072a68(&battleScene->resultStringList_5904_, stringId));

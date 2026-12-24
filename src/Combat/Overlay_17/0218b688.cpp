@@ -593,7 +593,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x100);
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     ClearActionTables_02079870((char*)actionTables);
-    func_02079900(actionTables, (SafeAllocator*)gameResources->unknown_150_);
+    LoadActionTables_02079900(actionTables, (SafeAllocator*)gameResources->unknown_150_);
     func_020998c4((Struct_020995c0*)mapList);
     void* overrides = GetZoneMusicOverrides_0209cb68();
     ResetZoneMusicOverrides_0209cbb8((Struct_0209cbb8*)overrides);

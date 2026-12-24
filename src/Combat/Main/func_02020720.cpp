@@ -16,25 +16,25 @@ extern "C" ARM void func_0202445c(void* arg0);
 
 // USA: ResetSubScreenDisplay_02020720
 extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDisplay) {
-    subScreenDisplay->unknown_18_ = 0;
-    subScreenDisplay->unknown_1c_ = 0;
-    subScreenDisplay->unknown_20_ = 0;
-    subScreenDisplay->unknown_24_ = 0;
+    subScreenDisplay->mapOffsetX_18_ = 0;
+    subScreenDisplay->mapOffsetY_1c_ = 0;
+    subScreenDisplay->pImages_20_ = 0;
+    subScreenDisplay->imageCount_24_ = 0;
     subScreenDisplay->unknown_28_ = 0;
-    subScreenDisplay->unknown_2c_ = 0;
-    subScreenDisplay->unknown_30_ = 0;
+    subScreenDisplay->pPieces_2c_ = 0;
+    subScreenDisplay->pieceCount_30_ = 0;
     subScreenDisplay->unknown_34_ = 0;
-    subScreenDisplay->unknown_38_ = 0x1000;
+    subScreenDisplay->mapScale_38_ = 0x1000;
     int initialTile = 0x1000 - 0x1400;
     subScreenDisplay->unknown_3c_ = initialTile;
     subScreenDisplay->unknown_40_ = initialTile;
-    subScreenDisplay->unknown_6c_ = 0;
-    subScreenDisplay->unknown_70_ = 0;
-    subScreenDisplay->unknown_74_ = 0;
-    subScreenDisplay->unknown_14_ = 1;
-    subScreenDisplay->unknown_55c_ = 0;
-    subScreenDisplay->unknown_754_ = 0;
-    subScreenDisplay->unknown_5a4_ = subScreenDisplay->unknown_5a4_ & 1;
+    subScreenDisplay->floorMapScreen_6c_ = 0;
+    subScreenDisplay->floorMapFirstTile_70_ = 0;
+    subScreenDisplay->fillByte_74_ = 0;
+    subScreenDisplay->scrollMode_14_ = 1;
+    subScreenDisplay->isRedrawPending_55c_ = 0;
+    subScreenDisplay->pZoneGroups_754_ = 0;
+    subScreenDisplay->flags_5a4_ = subScreenDisplay->flags_5a4_ & 1;
     subScreenDisplay->unknown_0_ = 0;
     subScreenDisplay->unknown_a9c_ = 0;
 
@@ -45,7 +45,7 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
         subScreenDisplay->unknown_558_[i] = 1;
     }
 
-    ((BGLayer*)(&subScreenDisplay->unknown_4c_))->Reset();
+    ((BGLayer*)(&subScreenDisplay->floorMapLayer_4c_))->Reset();
 
     subScreenDisplay->unknown_75c_ = 0;
     subScreenDisplay->unknown_75d_ = 0;
@@ -60,7 +60,7 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
     func_0202445c(subScreenDisplay);
 
     subScreenDisplay->unknown_9bc_ = 0;
-    subScreenDisplay->unknown_9c0_ = 0;
+    subScreenDisplay->isBlinkPhase_9c0_ = 0;
     data_020fdc4c.unknown_c_ = 0;
     subScreenDisplay->unknown_aa0_ = 0;
 

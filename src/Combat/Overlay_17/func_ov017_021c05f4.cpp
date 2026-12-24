@@ -34,7 +34,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int IsControllable_02039820(void* object);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 struct Struct_0203402c;
-extern "C" int func_0203402c(Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 struct GlobalFlags_02012de8;
 extern "C" int func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int IsOnLadder_02039d7c(char* object);
@@ -66,7 +66,7 @@ extern "C" ARM void QueueBattleRecordsTask_ov017_021c05f4(void* gameResources, u
         if (IsControllable_02039820(currentLeader) == 0) return;
         if (IsPerformingGesture_020535c8((signed char*)currentLeader) != 0) return;
         if (*(int*)((char*)currentLeader + Enum_ov017_021c05f4_396) & 1) return;
-        if (func_0203402c((Struct_0203402c*)currentLeader) != 0 ||
+        if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader) != 0 ||
             *(short*)((char*)currentLeader + 0xac) != 0 ||
             *(int*)((char*)messageWindow + Enum_ov017_021c05f4_2456) != 0) return;
         if (func_02046708((GlobalFlags_02012de8*)globalFlags, 0x800) != 0) return;

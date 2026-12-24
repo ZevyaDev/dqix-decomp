@@ -12,7 +12,7 @@ struct Struct_ov000_02178938 { char unknown_0_[0xb8]; char stringList_b8_[0x20];
 #endif
 struct Struct_ov000_02178938_2 { char unknown_0_[0x1d]; signed char enemyTargetSlot_1d_; };
 extern "C" int func_ov000_02175348(void*, int);
-extern "C" int func_ov000_0217542c(void*);
+extern "C" int HasCursorFrame_ov000_0217542c(void*);
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" void AppendFrameTag_02041c08(char*, int, int, int, int, int);
 extern "C" void AppendCursorTag_02041ea4(char*, int);
@@ -57,7 +57,7 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
             if (i <= enemyTargetSlot && enemyTargetSlot < i + enemyCount) cursorEntryIndex = i;
         }
     }
-    int hasFrame = func_ov000_0217542c(battleUI);
+    int hasFrame = HasCursorFrame_ov000_0217542c(battleUI);
     MessageWindow_020465c0* messageWindow = GetMessageWindow_020421a0();
 #if !defined(jpn)
     GameState* gameState = GameState::GetInstance();

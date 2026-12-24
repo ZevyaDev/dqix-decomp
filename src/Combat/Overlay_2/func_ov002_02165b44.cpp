@@ -31,7 +31,7 @@ struct Struct_ov002_02165b44 {
     int unknown_4_;
     unsigned int mpCost_8_0_ : 8;
     unsigned int unknown_9_0_ : 2;
-    unsigned int unknown_9_2_ : 2;
+    unsigned int usableContexts_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
 };
 struct Queue_0201bdac_2;

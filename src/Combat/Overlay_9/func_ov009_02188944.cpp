@@ -18,11 +18,11 @@ struct Struct_ov005_0215840c_2 {
     Struct_ov009_02187b34 appearance_488_;
 };
 
-extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void* model, int part);
+extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void* characterModel, int part);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
 extern "C" void func_ov023_021e5e68(void* arg0, int arg1, int arg2);
 extern "C" int func_ov009_02188b14(void* arg0, int arg1, int arg2);
-extern "C" void StageCharacterModelPalettes_ov023_021e540c(void* model);
+extern "C" void StageCharacterModelPalettes_ov023_021e540c(void* characterModel);
 
 // USA: func_ov009_02188944
 #if defined(jpn)

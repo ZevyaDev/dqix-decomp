@@ -15,16 +15,16 @@ extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffR
 struct Struct_020546c8 {
     SafeAllocator* unknown_0_;
     void* pBeffFile_4_;
-    SignedAllocatorList unknown_8_[3];
-    SignedAllocatorList unknown_2c_[3];
-    SignedAllocatorList unknown_50_[3];
-    SignedAllocatorList unknown_74_;
-    SignedAllocatorList unknown_80_[3];
-    SignedAllocatorList unknown_a4_;
+    SignedAllocatorList sizeScaleKeyLists_8_[3];
+    SignedAllocatorList directionAngleKeyLists_2c_[3];
+    SignedAllocatorList offsetKeyLists_50_[3];
+    SignedAllocatorList spawnRateKeyList_74_;
+    SignedAllocatorList launchValueKeyLists_80_[3];
+    SignedAllocatorList baseDirectionKeyList_a4_;
     SignedAllocatorList colorKeyLists_b0_[2];
     SignedAllocatorList scaleKeyLists_c8_[2];
     SignedAllocatorList angleKeyList_e0_;
-    SignedAllocatorList unknown_ec_[4];
+    SignedAllocatorList sizeKeyLists_ec_[4];
     SignedAllocatorList keyframes_11c_;
 };
 

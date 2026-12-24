@@ -3,7 +3,7 @@
 struct TextWindow_ov023_021f7eb8_2 {
 #if defined(jpn)
     char unknown1_0_[0xb4];
-    short unknown_b4_;
+    short characterAdvance_b4_;
     short lineHeight_b6_;
     char unknown_b8_[0xe0 - 0xb8];
 #else
@@ -79,7 +79,7 @@ extern "C" ARM void DrawMenuWindow_ov023_021f7eb8(MenuWindow_ov023_021f7eb8_3* w
             func_0204fae8(&window->textWindow_20_);
 #if defined(jpn)
         unsigned char colorIndex = window->pageNumberColorIndex_10a_;
-        window->textWindow_20_.unknown_b4_ = 8;
+        window->textWindow_20_.characterAdvance_b4_ = 8;
         window->textWindow_20_.lineHeight_b6_ = 9;
         width = (short)(width * 4) - 4;
         height = (short)(height * 8) - 12;

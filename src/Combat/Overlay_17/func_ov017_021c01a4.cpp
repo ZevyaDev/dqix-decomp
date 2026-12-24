@@ -16,7 +16,7 @@ extern "C" void func_02092a74(SafeAllocator* arg0, SafeAllocator* arg1);
 extern "C" int ReleaseFileTablesForSpace_020a0cc4(int neededSize);
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" int func_02092bcc(struct CallToArms_02092aa4* arg0, int arg1);
-extern "C" void func_02092b34(struct CallToArms_02092aa4* arg0);
+extern "C" void ReleaseCallToArms_02092b34(struct CallToArms_02092aa4* callToArms);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern struct CallToArms_02092aa4* gCallToArms_ov017_021d8474;
@@ -64,7 +64,7 @@ extern "C" ARM void UpdateCallToArmsTask_ov017_021c01a4(struct Struct_ov017_021c
             task->step_1c_++;
         }
     } else if (task->step_1c_ == 2) {
-        func_02092b34(gCallToArms_ov017_021d8474);
+        ReleaseCallToArms_02092b34(gCallToArms_ov017_021d8474);
         task->step_1c_++;
     } else if (task->step_1c_ == 3) {
         func_ov017_021c0160(task);

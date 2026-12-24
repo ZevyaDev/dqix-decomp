@@ -37,57 +37,57 @@ extern "C" void func_0205c77c(struct Struct_0205c77c* arg0, int arg1);
 extern "C" void OpenChoiceList_0205cd28(unsigned char* choiceList);
 
 // JPN: func_020665bc
-// USA: func_020652d0
+// USA: OpenMessageWindowChoiceList_020652d0
 #if defined(jpn)
-extern "C" ARM void func_020665bc(char* arg0, int arg1, const char* arg2, const char* arg3) {
+extern "C" ARM void func_020665bc(char* choiceList, int defaultCursorIndex, const char* firstEntryText, const char* secondEntryText) {
 #else
-extern "C" ARM void func_020652d0(char* arg0, int arg1, int arg2, int arg3) {
+extern "C" ARM void OpenMessageWindowChoiceList_020652d0(char* choiceList, int defaultCursorIndex, int firstEntryText, int secondEntryText) {
 #endif
-    InitChoiceList_0205c790(arg0);
+    InitChoiceList_0205c790(choiceList);
 
-    arg0[0xb1] = 1;
-    arg0[0xb0] = 1;
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(arg0 + 0x20), 1, 2, 0);
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(arg0 + 0x70), 1, 2, 0);
+    choiceList[0xb1] = 1;
+    choiceList[0xb0] = 1;
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(choiceList + 0x20), 1, 2, 0);
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(choiceList + 0x70), 1, 2, 0);
 
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(arg0 + 0x20), 2);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(arg0 + 0x70), 2);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(choiceList + 0x20), 2);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(choiceList + 0x70), 2);
 
 #if defined(jpn)
-    AddChoiceListEntry_0205cb74(arg0, (int)arg2);
-    AddChoiceListEntry_0205cb74(arg0, (int)arg3);
+    AddChoiceListEntry_0205cb74(choiceList, (int)firstEntryText);
+    AddChoiceListEntry_0205cb74(choiceList, (int)secondEntryText);
 #else
-    AddChoiceListEntry_0205cb74(arg0, arg2);
-    AddChoiceListEntry_0205cb74(arg0, arg3);
+    AddChoiceListEntry_0205cb74(choiceList, firstEntryText);
+    AddChoiceListEntry_0205cb74(choiceList, secondEntryText);
 #endif
 
-    *(short*)(arg0 + 0xb4) = 0;
-    *(short*)(arg0 + 0xb6) = 0;
+    *(short*)(choiceList + 0xb4) = 0;
+    *(short*)(choiceList + 0xb6) = 0;
 
 #if defined(jpn)
-    func_0205dfa8(arg0);
+    func_0205dfa8(choiceList);
     func_0206cfd4((char*)GetMessageWindow_020421a0());
-    func_0205dfa8(arg0);
+    func_0205dfa8(choiceList);
 #else
-    func_0205cc50(arg0, 1, -4);
+    func_0205cc50(choiceList, 1, -4);
     func_0206b7b0((char*)GetMessageWindow_020421a0());
-    func_0205cc50(arg0, 1, -4);
+    func_0205cc50(choiceList, 1, -4);
 #endif
 
-    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(arg0 + 0x20), arg1);
-    SetMenuCursorIndex_0205bb04(arg0 + 0x70, arg1);
+    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(choiceList + 0x20), defaultCursorIndex);
+    SetMenuCursorIndex_0205bb04(choiceList + 0x70, defaultCursorIndex);
 
-    arg0[Enum_020652d0_564] = 1;
-    func_0205c77c((struct Struct_0205c77c*)(arg0 + 0x4), 1);
+    choiceList[Enum_020652d0_564] = 1;
+    func_0205c77c((struct Struct_0205c77c*)(choiceList + 0x4), 1);
 
-    arg0[Enum_020652d0_563] = 1;
-    arg0[Enum_020652d0_564] = 1;
-    func_0205c77c((struct Struct_0205c77c*)(arg0 + 0x4), 1);
+    choiceList[Enum_020652d0_563] = 1;
+    choiceList[Enum_020652d0_564] = 1;
+    func_0205c77c((struct Struct_0205c77c*)(choiceList + 0x4), 1);
 
-    OpenChoiceList_0205cd28((unsigned char*)arg0);
+    OpenChoiceList_0205cd28((unsigned char*)choiceList);
 
-    int var0 = (*(volatile unsigned short*)0x4000304 & 0x8000) >> 15;
-    if (var0 == 1) {
-        arg0[0xb0] = 0;
+    int isMainScreenOnTop = (*(volatile unsigned short*)0x4000304 & 0x8000) >> 15;
+    if (isMainScreenOnTop == 1) {
+        choiceList[0xb0] = 0;
     }
 }

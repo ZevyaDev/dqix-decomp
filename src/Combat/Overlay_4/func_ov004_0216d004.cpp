@@ -17,18 +17,18 @@ struct Struct_ov004_02171034_3 {
 #else
     unsigned char unknown_0_[2];
 #endif
-    unsigned char unknown_2_;
+    unsigned char isReturningToTitle_2_;
 #if defined(jpn)
     unsigned char unknown_1_[4];
 #else
 #endif
-    unsigned char unknown_3_;
+    unsigned char titleState_3_;
 #if defined(jpn)
     unsigned char unknown_6_[6];
 #else
     unsigned char unknown_4_[0xc];
 #endif
-    struct SaveProgress_020a9ea4* unknown_10_;
+    struct SaveProgress_020a9ea4* pSaveProgress_10_;
 };
 extern struct Struct_ov004_02171034_3 data_ov004_02171034;
 
@@ -43,10 +43,10 @@ extern "C" ARM int func_ov004_0216d004(void* arg0) {
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
 
     SetTitleIdleTimeoutEnabled_02012028((void*)GameState::GetInstance(), 0);
-    ResetSaveProgress_020a9ea4(data_ov004_02171034.unknown_10_);
-    data_ov004_02171034.unknown_2_ = 1;
+    ResetSaveProgress_020a9ea4(data_ov004_02171034.pSaveProgress_10_);
+    data_ov004_02171034.isReturningToTitle_2_ = 1;
 
-    if (data_ov004_02171034.unknown_3_ == 4) {
+    if (data_ov004_02171034.titleState_3_ == 4) {
         AddMenuTextLabel_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3d, 0xc, 0x6, 0xc, 1);
         AddMenuTextLabel_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e, 0xc, 0x14, 0xc, 1);
     } else {

@@ -55,7 +55,7 @@ struct Struct_0201099c_3;
 struct TextureVRAMArea_0203d028;
 struct GlobalFlags_02038598_4;
 
-extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(void* model);
+extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(void* characterModel);
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 extern "C" unsigned int* func_020d6c00();
 extern "C" void UpdateFade_ov023_021dac40(void* menu, unsigned int tickCount);

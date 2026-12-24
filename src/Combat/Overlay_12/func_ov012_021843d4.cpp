@@ -35,7 +35,7 @@ struct Struct_ov012_021843d4
     unsigned char unknown_18_;
     unsigned char unknown_19_;
     char unknown_1a_[2];
-    int savedDisplayPlanes_1c_;
+    int savedMainScreenLayers_1c_;
 #if defined(jpn)
     SafeAllocator allocators_20_[6];
 #else
@@ -52,7 +52,7 @@ struct Struct_ov012_021843d4
     char unknown_133c_[8];
     char unknown_1344_[0x18];
     void* pSpriteSet_135c_;
-    void* pAnimationList_1360_;
+    void* pSpriteList_1360_;
     void* pMetatiles_1364_;
 #if !defined(jpn)
     void* pSubScreenSpriteSet_1368_;
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
     arg0->unknown_18_ = 0;
     arg0->unknown_19_ = 0;
     SaveMainBGControl_02074af4(arg0->unknown_8_);
-    arg0->savedDisplayPlanes_1c_ = (DISPCNT & 0x1f00) >> 8;
+    arg0->savedMainScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
     arg0->unknown_14bc_ = 0;
     arg0->allocators_20_[0].ResetAllocatorPointer();
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
     ((StringList*)((StringTable_0201099c_14*)arg0->unknown_1344_))->Reset();
     arg0->pSpriteSet_135c_ = 0;
     arg0->pMetatiles_1364_ = 0;
-    arg0->pAnimationList_1360_ = 0;
+    arg0->pSpriteList_1360_ = 0;
 #if !defined(jpn)
     arg0->pSubScreenSpriteSet_1368_ = 0;
     arg0->pSubScreenMetatiles_136c_ = 0;

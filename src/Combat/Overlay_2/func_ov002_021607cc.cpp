@@ -20,7 +20,7 @@ extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" int AppendHorizontalLineTag_02041cc0(char *buffer, int y);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" void AppendPositionTag_02041a90(char *buffer, int x, int y);
-extern "C" int func_02042084(char *arg0, char *arg1, int arg2, int arg3);
+extern "C" int AppendTextCenteredInWidth_02042084(char *buffer, char *text, int availableWidth, int arg3);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 
 extern Struct_ov002_0216caa4 gPartyTrickEntryYPositions_ov002_0216caa4;
@@ -62,7 +62,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
             AppendText_02042058(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString((short) stringId)));
         } else {
-            func_02042084(
+            AppendTextCenteredInWidth_02042084(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString((short) stringId)),
                 0x64, 0xa);
         }
@@ -106,7 +106,7 @@ extern "C" ARM void BuildPartyTricksWindowText_ov002_021607cc(unsigned char *men
             AppendText_02042058(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString((short) stringId)));
         } else {
-            func_02042084(
+            AppendTextCenteredInWidth_02042084(
                 entryText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString((short) stringId)),
                 0x64, 0);
         }

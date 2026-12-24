@@ -64,57 +64,57 @@ unsigned long long GetCurrentTimestamp(void);
 
 struct Struct_ov003_02173d40 {
     unsigned char unknown_0_[Enum_ov003_02173d40_216];
-    unsigned char unknown_d8_[Enum_ov003_02173d40_250 - Enum_ov003_02173d40_216];
-    unsigned char unknown_fa_[Enum_ov003_02173d40_268 - Enum_ov003_02173d40_250];
-    unsigned char unknown_10c_[Enum_ov003_02173d40_288 - Enum_ov003_02173d40_268];
-    int unknown_120_;
-    int unknown_124_;
+    unsigned char scrollingBackground_d8_[Enum_ov003_02173d40_250 - Enum_ov003_02173d40_216];
+    unsigned char bgControlSave_fa_[Enum_ov003_02173d40_268 - Enum_ov003_02173d40_250];
+    unsigned char subBGControlSave_10c_[Enum_ov003_02173d40_288 - Enum_ov003_02173d40_268];
+    int savedMainScreenLayers_120_;
+    int savedSubScreenLayers_124_;
     unsigned char unknown_128_[Enum_ov003_02173d40_300 - Enum_ov003_02173d40_296];
-    struct Struct_0205a244* unknown_12c_;
-    unsigned char unknown_130_[Enum_ov003_02173d40_388 - Enum_ov003_02173d40_304];
-    SafeAllocator unknown_184_[3];
+    struct Struct_0205a244* pAnimationList_12c_;
+    unsigned char spriteSet_130_[Enum_ov003_02173d40_388 - Enum_ov003_02173d40_304];
+    SafeAllocator allocators_184_[3];
     unsigned char unknown_1c0_[Enum_ov003_02173d40_456 - Enum_ov003_02173d40_448];
-    struct StringList_020727d8 unknown_1c8_[3];
+    struct StringList_020727d8 stringLists_1c8_[3];
 };
 
-// USA: func_ov003_02173d40
-extern "C" ARM void func_ov003_02173d40(Struct_ov003_02173d40* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    unsigned char* var2 = (unsigned char*)GetMessageWindow_020421a0();
+// USA: CloseCanvassingScreen_ov003_02173d40
+extern "C" ARM void CloseCanvassingScreen_ov003_02173d40(Struct_ov003_02173d40* canvassingScreen) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    unsigned char* messageWindow = (unsigned char*)GetMessageWindow_020421a0();
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x1000);
-    var2[0x1000 + Enum_ov003_02173d40_2494] = 0;
-    ((OBJSpriteSet::List*)(arg0->unknown_12c_))->Destroy();
-    ((OBJSpriteSet*)(arg0->unknown_130_))->Destroy();
-    func_020a64e8(arg0->unknown_d8_);
+    messageWindow[0x1000 + Enum_ov003_02173d40_2494] = 0;
+    ((OBJSpriteSet::List*)(canvassingScreen->pAnimationList_12c_))->Destroy();
+    ((OBJSpriteSet*)(canvassingScreen->spriteSet_130_))->Destroy();
+    func_020a64e8(canvassingScreen->scrollingBackground_d8_);
     *(volatile int*)0x4001010 = 0;
-    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)arg0->unknown_fa_);
-    RestoreSubBGControl_02074bf4((struct BGControlSave_02074bf4*)arg0->unknown_10c_);
+    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)canvassingScreen->bgControlSave_fa_);
+    RestoreSubBGControl_02074bf4((struct BGControlSave_02074bf4*)canvassingScreen->subBGControlSave_10c_);
 
-    volatile unsigned int* var3 = (volatile unsigned int*)0x4000000;
-    *var3 = (*var3 & ~0x1f00) | (arg0->unknown_120_ << 8);
-    volatile unsigned int* var4 = (volatile unsigned int*)0x4001000;
-    *var4 = (*var4 & ~0x1f00) | (arg0->unknown_124_ << 8);
+    volatile unsigned int* mainDisplayControl = (volatile unsigned int*)0x4000000;
+    *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | (canvassingScreen->savedMainScreenLayers_120_ << 8);
+    volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
+    *subDisplayControl = (*subDisplayControl & ~0x1f00) | (canvassingScreen->savedSubScreenLayers_124_ << 8);
 
-    ClearFlags00(var1, 4);
-    ClearFlags04(var1, 0x81e);
-    DestroyStringList_020727ec(&arg0->unknown_1c8_[0]);
-    DestroyStringList_020727ec(&arg0->unknown_1c8_[1]);
-    DestroyStringList_020727ec(&arg0->unknown_1c8_[2]);
-    arg0->unknown_184_[0].Destroy();
-    arg0->unknown_184_[1].Destroy();
-    arg0->unknown_184_[2].Destroy();
+    ClearFlags00(gameResources, 4);
+    ClearFlags04(gameResources, 0x81e);
+    DestroyStringList_020727ec(&canvassingScreen->stringLists_1c8_[0]);
+    DestroyStringList_020727ec(&canvassingScreen->stringLists_1c8_[1]);
+    DestroyStringList_020727ec(&canvassingScreen->stringLists_1c8_[2]);
+    canvassingScreen->allocators_184_[0].Destroy();
+    canvassingScreen->allocators_184_[1].Destroy();
+    canvassingScreen->allocators_184_[2].Destroy();
 
-    unsigned char var5[0x20];
-    memset(var5, 0, 0x20);
-    CleanCacheRange(var5, 0x20);
-    CleanInvalidateCacheRange((const void*)(var5), 0x20);
-    LoadToMainBG1CharacterData(var5, 0, 0x20);
+    unsigned char blankTile[0x20];
+    memset(blankTile, 0, 0x20);
+    CleanCacheRange(blankTile, 0x20);
+    CleanInvalidateCacheRange((const void*)(blankTile), 0x20);
+    LoadToMainBG1CharacterData(blankTile, 0, 0x20);
     memset(GetMainBG1ScreenBase(), 0, 0x800);
 
-    *(int*)(var2 + Enum_ov003_02173d40_728) = 0;
-    *(int*)(var2 + Enum_ov003_02173d40_732) = 0;
-    *(int*)(var2 + Enum_ov003_02173d40_736) = 0;
-    var0->mainTimestamp_ = GetCurrentTimestamp();
-    var0->altTimestamp_ = GetCurrentTimestamp();
+    *(int*)(messageWindow + Enum_ov003_02173d40_728) = 0;
+    *(int*)(messageWindow + Enum_ov003_02173d40_732) = 0;
+    *(int*)(messageWindow + Enum_ov003_02173d40_736) = 0;
+    gameState->mainTimestamp_ = GetCurrentTimestamp();
+    gameState->altTimestamp_ = GetCurrentTimestamp();
 }

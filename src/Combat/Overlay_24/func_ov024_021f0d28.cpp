@@ -35,7 +35,7 @@ extern "C" ARM int func_ov024_021f0d28(struct Struct_ov024_021f0d28* arg0, int a
 	for (int var4 = 0; var4 < var2; var4++) {
 		GameObject* var5 = GetCombatantByID(arg0->unknown_0_, var1.unknown_0_[var4]);
 		if (!var5) continue;
-		if (var5->currentStats_->unknown_5a_2_ >= 2) continue;
+		if (var5->currentStats_->spellResistanceBuff_5a_2_ >= 2) continue;
 		int var6 = *arg3;
 		*arg3 = var6 + 1;
 		arg4[var6] = var1.unknown_0_[var4];

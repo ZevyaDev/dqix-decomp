@@ -22,8 +22,8 @@ extern "C" void StartMessage_0204500c(void*, void*, int);
 #endif
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern const char gQuestTutorialStringPath_020f2810[];
-extern const char gQuestTutorialStringFileName_020f2826[];
+extern const char gQuestMessageStringPath_020f2810[];
+extern const char gQuestMessageStringFileName_020f2826[];
 
 struct AllocatorTypeB_02114e20;
 extern "C" unsigned int GetMaxPossibleAllocation_02012dd0(AllocatorTypeB_02114e20* allocator);
@@ -75,7 +75,7 @@ extern "C" ARM void UpdateQuestMessageTask_020d9b34(struct Struct_020d9b34_2* ta
 #if defined(jpn)
         task->loadTaskId_c_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_020f2a18, NULL);
 #else
-        task->loadTaskId_c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gQuestTutorialStringPath_020f2810, gQuestTutorialStringFileName_020f2826, NULL);
+        task->loadTaskId_c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gQuestMessageStringPath_020f2810, gQuestMessageStringFileName_020f2826, NULL);
 #endif
         task->step_9_++;
     } else if (task->step_9_ == 1) {

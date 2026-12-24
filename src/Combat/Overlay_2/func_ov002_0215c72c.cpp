@@ -17,7 +17,7 @@ extern "C" void func_02042638(char *arg0, int arg1, int arg2);
 struct Struct_0201099c_3;
 
 extern "C" void *func_0202ae18(void);
-extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int arg3, int arg4);
+extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 extern "C" void AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendCursorTag_02041ea4(char *buffer, int entryIndex);
 extern "C" void func_02041fac(char *arg0, int arg1, int arg2);

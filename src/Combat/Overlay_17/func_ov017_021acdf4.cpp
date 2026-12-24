@@ -51,11 +51,11 @@ struct Struct_ov017_021abba8_2 {
     unsigned char isFixedView_11_0_ : 1;
     unsigned char isViewRelative_11_1_ : 1;
     unsigned char isClipped_11_2_ : 1;
-    unsigned char unknown_11_3_ : 1;
-    unsigned char unknown_11_4_ : 1;
-    unsigned char unknown_11_5_ : 1;
-    unsigned char unknown_11_6_ : 1;
-    unsigned char unknown_11_7_ : 1;
+    unsigned char isLoopDisabled_11_3_ : 1;
+    unsigned char isLifetimeOverridden_11_4_ : 1;
+    unsigned char isKeptAlive_11_5_ : 1;
+    unsigned char isWrappedWithShip_11_6_ : 1;
+    unsigned char isWrappedWithStarflight_11_7_ : 1;
     short startDelay_12_;
     short parentObjectIndex_14_;
     short parentBoneIndex_16_;
@@ -97,8 +97,8 @@ struct Struct_ov017_021acdf4 {
     unsigned char isCeilingHit_27e_;
     unsigned char isWatchersWingsUsed_27f_;
     unsigned char isReturningHome_280_;
-    unsigned char unknown_281_;
-    unsigned char unknown_282_;
+    unsigned char isZoneEntryDeferred_281_;
+    unsigned char isErrorWindowDeferred_282_;
 };
 
 extern "C" void* func_0202ae18(void);
@@ -198,10 +198,10 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
             return;
         }
         ReleaseFileTablesForSpace_020a0cc4(0x7000);
-        if (task->unknown_282_) {
+        if (task->isErrorWindowDeferred_282_) {
             OpenCommunicationErrorWindow_ov017_021adb50((char*)task);
         }
-        if (task->unknown_281_) {
+        if (task->isZoneEntryDeferred_281_) {
             unsigned char* zoneEntry = GetZoneEntry_0200fd0c(gameState);
             InitZoneEntry_02070378((char*)zoneEntry);
             zoneEntry[2] = 1;
@@ -296,11 +296,11 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
                     params[i].isFixedView_11_0_ = 0;
                     params[i].isViewRelative_11_1_ = 0;
                     params[i].isClipped_11_2_ = 1;
-                    params[i].unknown_11_3_ = 0;
-                    params[i].unknown_11_4_ = 0;
-                    params[i].unknown_11_5_ = 0;
-                    params[i].unknown_11_6_ = 0;
-                    params[i].unknown_11_7_ = 0;
+                    params[i].isLoopDisabled_11_3_ = 0;
+                    params[i].isLifetimeOverridden_11_4_ = 0;
+                    params[i].isKeptAlive_11_5_ = 0;
+                    params[i].isWrappedWithShip_11_6_ = 0;
+                    params[i].isWrappedWithStarflight_11_7_ = 0;
                     params[i].position_2c_ = ((Object3D*)member)->position_;
                     params[i].scale_44_ = ((Object3D*)member)->GetScale();
                     PlayEffect_02057fb4(effectManager, 8, &params[i]);

@@ -18,7 +18,7 @@ struct Struct_ov002_02159774 {
 };
 
 // USA: GetPartyMemberTextColor_ov002_02159774
-extern "C" ARM int GetPartyMemberTextColor_ov002_02159774(char *menu, int memberIndex, int isTargetWindow, int arg3, unsigned char arg4) {
+extern "C" ARM int GetPartyMemberTextColor_ov002_02159774(char *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, unsigned char isPairedZoneAllowed) {
 #if defined(jpn)
     enum { Enum_ov002_02159774_7206 = 0x1aee, Enum_ov002_02159774_9340 = 0x22ac, Enum_ov002_02159774_7096 = 0x1a80, Enum_ov002_02159774_6832 = 0x1a08 };
 #else
@@ -32,7 +32,7 @@ extern "C" ARM int GetPartyMemberTextColor_ov002_02159774(char *menu, int member
     if (isTargetWindow) {
         int isBenediction = 0;
         if (*(short *) (menu + Enum_ov002_02159774_7206) == 0xd1) isBenediction = 1;
-        if (IsPartyMemberReachable_020dc920(memberIndex & 0xff, arg3, arg4, isBenediction) == 0) return 3;
+        if (IsPartyMemberReachable_020dc920(memberIndex & 0xff, isWirelessStatusChecked, isPairedZoneAllowed, isBenediction) == 0) return 3;
     }
     int *stats = gPartyStatsCache_020fdcb0[member->obj3D_.unknown_4_];
     currHP    = (float) stats[0];

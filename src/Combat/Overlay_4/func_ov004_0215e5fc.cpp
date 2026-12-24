@@ -36,7 +36,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" char* func_020d2f88(char*, char*);
 
-struct Struct_ov004_0215e5fc { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov004_0215e5fc { int unknown_0_, y_4_, unknown_8_; };
 
 class Struct_ov004_0215e5fc_2 {
 public:
@@ -101,21 +101,21 @@ public:
     virtual void* inline_ov004_0215e5fc_59();
 
     char unknown_4_[8];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x13];
-    char* unknown_20_;
+    char* pText_20_;
     char unknown_24_[0x21];
-    unsigned char unknown_45_;
+    unsigned char textFlags_45_;
 };
 
 struct Struct_ov004_0215e5fc_3 {
-    void** unknown_0_;
-    char* unknown_4_;
+    void** pEquipData_0_;
+    char* pName_4_;
     char unknown_8_[0x10];
-    short unknown_18_;
+    short itemId_18_;
 };
 
-struct Struct_ov004_0215e5fc_4 { unsigned int :7; unsigned int unknown_0_7_ :4; };
+struct Struct_ov004_0215e5fc_4 { unsigned int :7; unsigned int weaponType_0_7_ :4; };
 
 extern int gEquipMenuSlots_ov004_0216fe3c[];
 extern unsigned char gEquipMenuItemCategories_ov004_0216fdfc[];
@@ -136,193 +136,193 @@ extern unsigned char data_ov004_02171090[];
 extern short data_ov004_02171118[][4];
 extern char data_ov004_02170de0[];
 
-// JPN: func_ov004_0215e5fc
-extern "C" ARM void func_ov004_0215e5fc(void* arg0, int arg1) {
-    struct Struct_ov004_0215e5fc_5* var0;
-    void* var1 = GetMenuObjectList_ov011_021849c8(arg0);
-    char* var2;
-    short var3;
-    int var4;
-    struct GameState* var5 = GameState::GetInstance();
-    void* var6;
-    int var7 = 0;
-    char* var8;
-    int var9;
-    int var10;
-    int var11;
-    void* var12 = GetPartyMemberBaseByIndex_0200ff1c(var5, arg1);
-    if (var12 != 0) {
-        var8 = (char*)func_02053c6c((unsigned char*)var12);
-        Struct_ov004_0215e5fc_2* var13 = (Struct_ov004_0215e5fc_2*)FindMenuObject_ov004_0215e47c(arg0, 0x81);
-        if (var13 != 0) {
-            var6 = var13->inline_ov004_0215e5fc_59();
-            if (var6 != 0) {
-                var2 = var8 + 0x488;
-                for (var4 = 0; var4 < 8; var4++) {
-                    var3 = *(short*)(var2 + data_ov004_021705a4[var4] * 2);
-                    if (var3 == data_ov004_02171118[var4][arg1] && data_ov004_0217057c[var4] != 1) continue;
-                    var7 = 1;
-                    var0 = (struct Struct_ov004_0215e5fc_5*)FindItemData_020dedd0((struct Struct_ov002_02157634_5*)var6, var3);
-                    if (var0 == 0) {
-                        var9 = data_ov004_0217057c[var4];
-                        UnequipCategory_02083738(var8, var9);
-                        data_ov004_02171118[var4][arg1] = -1;
-                        if (var3 < 0 && var4 == 0) {
-                            data_ov004_021710a8[arg1] = 0xe;
+// JPN: UpdateAttributesEquipment_ov004_0215e5fc
+extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int memberIndex) {
+    struct Struct_ov004_0215e5fc_5* itemData;
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    char* equippedItemIds;
+    short itemId;
+    int slotIndex;
+    struct GameState* gameState = GameState::GetInstance();
+    void* itemTable;
+    int isEquipmentChanged = 0;
+    char* memberData;
+    int itemCategory;
+    int replacementItemId;
+    int explicitRecordIndex;
+    void* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMember != 0) {
+        memberData = (char*)func_02053c6c((unsigned char*)partyMember);
+        Struct_ov004_0215e5fc_2* itemTableObject = (Struct_ov004_0215e5fc_2*)FindMenuObject_ov004_0215e47c(menu, 0x81);
+        if (itemTableObject != 0) {
+            itemTable = itemTableObject->inline_ov004_0215e5fc_59();
+            if (itemTable != 0) {
+                equippedItemIds = memberData + 0x488;
+                for (slotIndex = 0; slotIndex < 8; slotIndex++) {
+                    itemId = *(short*)(equippedItemIds + data_ov004_021705a4[slotIndex] * 2);
+                    if (itemId == data_ov004_02171118[slotIndex][memberIndex] && data_ov004_0217057c[slotIndex] != 1) continue;
+                    isEquipmentChanged = 1;
+                    itemData = (struct Struct_ov004_0215e5fc_5*)FindItemData_020dedd0((struct Struct_ov002_02157634_5*)itemTable, itemId);
+                    if (itemData == 0) {
+                        itemCategory = data_ov004_0217057c[slotIndex];
+                        UnequipCategory_02083738(memberData, itemCategory);
+                        data_ov004_02171118[slotIndex][memberIndex] = -1;
+                        if (itemId < 0 && slotIndex == 0) {
+                            data_ov004_021710a8[memberIndex] = 0xe;
                         }
-                        var10 = -1;
-                        var11 = -1;
-                        if (var9 == 2) {
-                            var10 = 1000;
-                            var11 = 0;
+                        replacementItemId = -1;
+                        explicitRecordIndex = -1;
+                        if (itemCategory == 2) {
+                            replacementItemId = 1000;
+                            explicitRecordIndex = 0;
                         }
-                        void* var14 = FindItemData_020dedd0((struct Struct_ov002_02157634_5*)var6, var10);
-                        if (var14 != 0) {
-                            SetEquipment_0208358c(var8, var14, var11);
+                        void* replacementItemData = FindItemData_020dedd0((struct Struct_ov002_02157634_5*)itemTable, replacementItemId);
+                        if (replacementItemData != 0) {
+                            SetEquipment_0208358c(memberData, replacementItemData, explicitRecordIndex);
                         }
-                        data_ov004_02171090[arg1] = 0;
+                        data_ov004_02171090[memberIndex] = 0;
                     } else {
-                        SetEquipment_0208358c(var8, var0, -1);
-                        data_ov004_02171118[var4][arg1] = ((struct Struct_ov004_0215e5fc_3*)var0)->unknown_18_;
-                        data_ov004_02170d60[var4][arg1] = ((struct Struct_ov004_0215e5fc_3*)var0)->unknown_4_;
-                        if (var4 == 0) {
-                            short var15 = ((struct Struct_ov004_0215e5fc_4*)((struct Struct_ov004_0215e5fc_3*)var0)->unknown_0_)->unknown_0_7_;
-                            if (var15 == 0) var15 = 0xe;
-                            data_ov004_021710a8[arg1] = var15;
+                        SetEquipment_0208358c(memberData, itemData, -1);
+                        data_ov004_02171118[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_;
+                        data_ov004_02170d60[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->pName_4_;
+                        if (slotIndex == 0) {
+                            short weaponType = ((struct Struct_ov004_0215e5fc_4*)((struct Struct_ov004_0215e5fc_3*)itemData)->pEquipData_0_)->weaponType_0_7_;
+                            if (weaponType == 0) weaponType = 0xe;
+                            data_ov004_021710a8[memberIndex] = weaponType;
                         }
-                        if (var4 == 1) {
-                            data_ov004_02171090[arg1] = 0;
-                            if (((struct Struct_ov004_0215e5fc_3*)var0)->unknown_18_ != -1) {
-                                data_ov004_02171090[arg1] = 1;
+                        if (slotIndex == 1) {
+                            data_ov004_02171090[memberIndex] = 0;
+                            if (((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_ != -1) {
+                                data_ov004_02171090[memberIndex] = 1;
                             }
                         }
                     }
                 }
-                if (var7) {
-                    CalculatePartyMemberStats_02083e28(var8, 0);
+                if (isEquipmentChanged) {
+                    CalculatePartyMemberStats_02083e28(memberData, 0);
                 }
             }
         }
     }
-    for (int var16 = 0; var16 < 8; var16++) {
-        Struct_ov004_0215e5fc_2* var17 = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(var1, var16 + 0xfa);
-        if (var17 == 0) continue;
-        if (func_ov023_021f6f10(var17) != 8) continue;
-        short var18 = data_ov004_02171118[var16][arg1];
-        if (var18 < 10000 || (var18 >= 14000 && var18 < 15000)) {
-            var17->unknown_20_ = data_ov004_02170de0;
-            var17->inline_ov004_0215e5fc_55(3);
+    for (int i = 0; i < 8; i++) {
+        Struct_ov004_0215e5fc_2* itemLabel = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0xfa);
+        if (itemLabel == 0) continue;
+        if (func_ov023_021f6f10(itemLabel) != 8) continue;
+        short shownItemId = data_ov004_02171118[i][memberIndex];
+        if (shownItemId < 10000 || (shownItemId >= 14000 && shownItemId < 15000)) {
+            itemLabel->pText_20_ = data_ov004_02170de0;
+            itemLabel->inline_ov004_0215e5fc_55(3);
         } else {
-            var17->unknown_20_ = data_ov004_02170d60[var16][arg1];
-            var17->inline_ov004_0215e5fc_55(0xf);
+            itemLabel->pText_20_ = data_ov004_02170d60[i][memberIndex];
+            itemLabel->inline_ov004_0215e5fc_55(0xf);
         }
     }
-    RedrawMenuWindow_ov023_021f809c(func_ov004_0215e4c0(arg0, 4), arg0);
+    RedrawMenuWindow_ov023_021f809c(func_ov004_0215e4c0(menu, 4), menu);
 }
 #else
-// USA: func_ov004_0215e5fc
-extern "C" ARM void func_ov004_0215e5fc(void* arg0, int arg1) {
-    struct Struct_ov004_0215e5fc_5* var19;
-    void* var20 = GetMenuObjectList_ov011_021849c8(arg0);
-    char* var21;
-    short var22;
-    int var23;
-    struct GameState* var24 = GameState::GetInstance();
-    int var25 = 0;
-    char* var26;
-    int var27;
-    int var28;
-    int var29;
-    void* var30;
-    void* var31 = GetPartyMemberBaseByIndex_0200ff1c(var24, arg1);
-    if (var31 != 0) {
-        var26 = (char*)func_02053c6c((unsigned char*)var31);
-        Struct_ov004_0215e5fc_2* var32 = (Struct_ov004_0215e5fc_2*)FindMenuObject_ov004_0215e47c(arg0, 0x81);
-        if (var32 != 0) {
-            var30 = var32->inline_ov004_0215e5fc_59();
-            if (var30 != 0) {
-                var21 = var26 + 0x488;
-                for (var23 = 0; var23 < 8; var23++) {
-                    var22 = *(short*)(var21 + gEquipMenuSlots_ov004_0216fe3c[var23] * 2);
-                    if (var22 == data_ov004_02170888[var23][arg1] && gEquipMenuItemCategories_ov004_0216fdfc[var23] != 1) continue;
-                    var25 = 1;
-                    var19 = (struct Struct_ov004_0215e5fc_5*)FindItemData_020dedd0((struct Struct_ov002_02157634_5*)var30, var22);
-                    if (var19 == 0) {
-                        var27 = gEquipMenuItemCategories_ov004_0216fdfc[var23];
-                        UnequipCategory_02083738(var26, var27);
-                        data_ov004_02170888[var23][arg1] = -1;
-                        if (var22 < 0 && var23 == 0) {
-                            data_ov004_02170818[arg1] = 0xe;
+// USA: UpdateAttributesEquipment_ov004_0215e5fc
+extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int memberIndex) {
+    struct Struct_ov004_0215e5fc_5* itemData;
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    char* equippedItemIds;
+    short itemId;
+    int slotIndex;
+    struct GameState* gameState = GameState::GetInstance();
+    int isEquipmentChanged = 0;
+    char* memberData;
+    int itemCategory;
+    int replacementItemId;
+    int explicitRecordIndex;
+    void* itemTable;
+    void* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMember != 0) {
+        memberData = (char*)func_02053c6c((unsigned char*)partyMember);
+        Struct_ov004_0215e5fc_2* itemTableObject = (Struct_ov004_0215e5fc_2*)FindMenuObject_ov004_0215e47c(menu, 0x81);
+        if (itemTableObject != 0) {
+            itemTable = itemTableObject->inline_ov004_0215e5fc_59();
+            if (itemTable != 0) {
+                equippedItemIds = memberData + 0x488;
+                for (slotIndex = 0; slotIndex < 8; slotIndex++) {
+                    itemId = *(short*)(equippedItemIds + gEquipMenuSlots_ov004_0216fe3c[slotIndex] * 2);
+                    if (itemId == data_ov004_02170888[slotIndex][memberIndex] && gEquipMenuItemCategories_ov004_0216fdfc[slotIndex] != 1) continue;
+                    isEquipmentChanged = 1;
+                    itemData = (struct Struct_ov004_0215e5fc_5*)FindItemData_020dedd0((struct Struct_ov002_02157634_5*)itemTable, itemId);
+                    if (itemData == 0) {
+                        itemCategory = gEquipMenuItemCategories_ov004_0216fdfc[slotIndex];
+                        UnequipCategory_02083738(memberData, itemCategory);
+                        data_ov004_02170888[slotIndex][memberIndex] = -1;
+                        if (itemId < 0 && slotIndex == 0) {
+                            data_ov004_02170818[memberIndex] = 0xe;
                         }
-                        var28 = -1;
-                        var29 = -1;
-                        if (var27 == 2) {
-                            var28 = 1000;
-                            var29 = 0;
+                        replacementItemId = -1;
+                        explicitRecordIndex = -1;
+                        if (itemCategory == 2) {
+                            replacementItemId = 1000;
+                            explicitRecordIndex = 0;
                         }
-                        void* var33 = FindItemData_020dedd0((struct Struct_ov002_02157634_5*)var30, var28);
-                        if (var33 != 0) {
-                            SetEquipment_0208358c(var26, var33, var29);
+                        void* replacementItemData = FindItemData_020dedd0((struct Struct_ov002_02157634_5*)itemTable, replacementItemId);
+                        if (replacementItemData != 0) {
+                            SetEquipment_0208358c(memberData, replacementItemData, explicitRecordIndex);
                         }
-                        data_ov004_02170814[arg1] = 0;
+                        data_ov004_02170814[memberIndex] = 0;
                     } else {
-                        char* var34 = *(char**)(data_ov004_021707e8 + 0x18) + (var23 + arg1 * 8) * 0x80;
-                        memset(var34, 0, 0x80);
-                        func_02046608(GetMessageWindow_020421a0(), 0, ((struct Struct_ov004_0215e5fc_3*)var19)->unknown_4_, var34, 0x60, 0, 0);
-                        SetEquipment_0208358c(var26, var19, -1);
-                        data_ov004_02170888[var23][arg1] = ((struct Struct_ov004_0215e5fc_3*)var19)->unknown_18_;
-                        data_ov004_021704a4[var23][arg1] = var34;
-                        if (var23 == 0) {
-                            short var35 = ((struct Struct_ov004_0215e5fc_4*)((struct Struct_ov004_0215e5fc_3*)var19)->unknown_0_)->unknown_0_7_;
-                            if (var35 == 0) var35 = 0xe;
-                            data_ov004_02170818[arg1] = var35;
+                        char* itemName = *(char**)(data_ov004_021707e8 + 0x18) + (slotIndex + memberIndex * 8) * 0x80;
+                        memset(itemName, 0, 0x80);
+                        func_02046608(GetMessageWindow_020421a0(), 0, ((struct Struct_ov004_0215e5fc_3*)itemData)->pName_4_, itemName, 0x60, 0, 0);
+                        SetEquipment_0208358c(memberData, itemData, -1);
+                        data_ov004_02170888[slotIndex][memberIndex] = ((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_;
+                        data_ov004_021704a4[slotIndex][memberIndex] = itemName;
+                        if (slotIndex == 0) {
+                            short weaponType = ((struct Struct_ov004_0215e5fc_4*)((struct Struct_ov004_0215e5fc_3*)itemData)->pEquipData_0_)->weaponType_0_7_;
+                            if (weaponType == 0) weaponType = 0xe;
+                            data_ov004_02170818[memberIndex] = weaponType;
                         }
-                        if (var23 == 1) {
-                            data_ov004_02170814[arg1] = 0;
-                            if (((struct Struct_ov004_0215e5fc_3*)var19)->unknown_18_ != -1) {
-                                data_ov004_02170814[arg1] = 1;
+                        if (slotIndex == 1) {
+                            data_ov004_02170814[memberIndex] = 0;
+                            if (((struct Struct_ov004_0215e5fc_3*)itemData)->itemId_18_ != -1) {
+                                data_ov004_02170814[memberIndex] = 1;
                             }
                         }
                     }
                 }
-                if (var25) {
-                    CalculatePartyMemberStats_02083e28(var26, 0);
+                if (isEquipmentChanged) {
+                    CalculatePartyMemberStats_02083e28(memberData, 0);
                 }
             }
         }
     }
-    for (int var36 = 0; var36 < 8; var36++) {
-        Struct_ov004_0215e5fc_2* var37 = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(var20, var36 + 0xfa);
-        if (var37 == 0) continue;
-        if (func_ov023_021f6f10(var37) != 8) continue;
-        short var38 = data_ov004_02170888[var36][arg1];
-        if (var38 < 10000 || (var38 >= 14000 && var38 < 15000)) {
-            var37->unknown_20_ = data_ov004_02170524;
-            Struct_ov004_0215e5fc_2* var39 = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(var20, var36 + 0x141);
-            if (var39 != 0) {
-                var39->unknown_c_ &= ~8;
-                var39->inline_ov004_0215e5fc_55(3);
+    for (int i = 0; i < 8; i++) {
+        Struct_ov004_0215e5fc_2* itemLabel = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0xfa);
+        if (itemLabel == 0) continue;
+        if (func_ov023_021f6f10(itemLabel) != 8) continue;
+        short shownItemId = data_ov004_02170888[i][memberIndex];
+        if (shownItemId < 10000 || (shownItemId >= 14000 && shownItemId < 15000)) {
+            itemLabel->pText_20_ = data_ov004_02170524;
+            Struct_ov004_0215e5fc_2* emptySlotObject = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0x141);
+            if (emptySlotObject != 0) {
+                emptySlotObject->flags_c_ &= ~8;
+                emptySlotObject->inline_ov004_0215e5fc_55(3);
             }
         } else {
-            char* var40 = data_ov004_021704a4[var36][arg1];
-            struct Struct_ov004_0215e5fc var41 = var37->inline_ov004_0215e5fc_9();
-            int var42 = (var36 * 20) << 12;
-            if (func_020d2f88(var40, gNewlineText_ov004_02170525)) {
-                var42 -= 0x5000;
+            char* shownItemName = data_ov004_021704a4[i][memberIndex];
+            struct Struct_ov004_0215e5fc labelPosition = itemLabel->inline_ov004_0215e5fc_9();
+            int labelY = (i * 20) << 12;
+            if (func_020d2f88(shownItemName, gNewlineText_ov004_02170525)) {
+                labelY -= 0x5000;
             }
-            var41.unknown_4_ = var42 + 0x15000;
-            var37->inline_ov004_0215e5fc_8(&var41);
-            var37->unknown_20_ = var40;
-            var37->unknown_45_ |= 0x80;
-            var37->inline_ov004_0215e5fc_55(0xf);
-            Struct_ov004_0215e5fc_2* var43 = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(var20, var36 + 0x141);
-            if (var43 != 0) {
-                var43->unknown_c_ |= 8;
+            labelPosition.y_4_ = labelY + 0x15000;
+            itemLabel->inline_ov004_0215e5fc_8(&labelPosition);
+            itemLabel->pText_20_ = shownItemName;
+            itemLabel->textFlags_45_ |= 0x80;
+            itemLabel->inline_ov004_0215e5fc_55(0xf);
+            Struct_ov004_0215e5fc_2* emptySlotObject = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0x141);
+            if (emptySlotObject != 0) {
+                emptySlotObject->flags_c_ |= 8;
             }
         }
     }
-    Struct_ov004_0215e5fc_2* var44 = (Struct_ov004_0215e5fc_2*)func_ov004_0215e4c0(arg0, 4);
-    func_ov023_021f8960((char*)var44, 0, 0xffff);
-    RedrawMenuWindow_ov023_021f809c(var44, arg0);
+    Struct_ov004_0215e5fc_2* window = (Struct_ov004_0215e5fc_2*)func_ov004_0215e4c0(menu, 4);
+    func_ov023_021f8960((char*)window, 0, 0xffff);
+    RedrawMenuWindow_ov023_021f809c(window, menu);
 }
 #endif

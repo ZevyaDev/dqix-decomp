@@ -136,13 +136,13 @@ public:
     unsigned char alignment_45_1_ : 6;
 };
 
-extern struct Struct_ov004_02169b4c_4* gBattleRecordsMenu_ov004_02171030;
+extern struct Struct_ov004_02169b4c_4* gPalsMenu_ov004_02171030;
 extern char gNewlineText_ov004_02170704[];
 
 // JPN: ShowPlayerRecords_ov004_02169b4c (0216a044)
 // USA: ShowPlayerRecords_ov004_02169b4c
 extern "C" ARM int ShowPlayerRecords_ov004_02169b4c(void* menu) {
-    char* palsList = gBattleRecordsMenu_ov004_02171030->pPalsList_190_;
+    char* palsList = gPalsMenu_ov004_02171030->pPalsList_190_;
     if (!palsList) return 0;
 
 #if defined(jpn)
@@ -185,9 +185,9 @@ extern "C" ARM int ShowPlayerRecords_ov004_02169b4c(void* menu) {
 #endif
     char* name;
     struct Struct_ov004_02169b4c* summary;
-    if (gBattleRecordsMenu_ov004_02171030->isOwnRecordsShown_198_) {
+    if (gPalsMenu_ov004_02171030->isOwnRecordsShown_198_) {
         name = (char*)(memberData + 0x3c);
-        summary = gBattleRecordsMenu_ov004_02171030->pOwnSummary_194_;
+        summary = gPalsMenu_ov004_02171030->pOwnSummary_194_;
     } else {
         summary = &palRecord->summary_14_;
 #if defined(jpn)
@@ -198,7 +198,7 @@ extern "C" ARM int ShowPlayerRecords_ov004_02169b4c(void* menu) {
 #endif
     }
 
-    char* textCursor = gBattleRecordsMenu_ov004_02171030->pTextBuffer_19c_;
+    char* textCursor = gPalsMenu_ov004_02171030->pTextBuffer_19c_;
     memset(textCursor, 0, 4);
     Struct_ov004_02169b4c_7* label;
 

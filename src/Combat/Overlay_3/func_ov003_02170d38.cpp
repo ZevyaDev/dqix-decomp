@@ -12,7 +12,7 @@ enum { Enum_ov003_02170d38_17556 = 0x4494 };
 
 extern "C" void func_0202ae18();
 extern "C" void StopLocalWireless_0202b0f4();
-extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isInnLevelApplied);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isQuestersRestLevelApplied);
 
 // USA: StopCanvassingWireless_ov003_02170d38
 extern "C" ARM void StopCanvassingWireless_ov003_02170d38(char*) {

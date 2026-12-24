@@ -18,7 +18,7 @@ extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
 extern "C" void StopGesture_020531f0(void* gameObject);
 struct ObjectArchiveLoadInfo;
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_0205308c(void* arg0, int arg1);
+extern "C" void QueueGestureFileLoads_0205308c(void* gameObject, int gestureId);
 extern "C" void* func_0205ec34(void);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 
@@ -176,7 +176,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
             } else {
                 signed char gestureIndex = gameObjectBytes[OBJECT_OFFSET(0x17d)];
                 char* nextGestureBytes = gameObjectBytes + (gestureIndex + 1) + 0x100;
-                func_0205308c(gameObjectBytes, nextGestureBytes[OBJECT_OFFSET(0x78)]);
+                QueueGestureFileLoads_0205308c(gameObjectBytes, nextGestureBytes[OBJECT_OFFSET(0x78)]);
             }
         }
     } else {
@@ -262,7 +262,7 @@ extern "C" ARM void UpdateGesture_02053634(void* gameObject) {
                 int nextGestureIndex = gestureIndex + 1;
                 if (nextGestureIndex < gestureCount) {
                     char* nextGestureBytes = gameObjectBytes + nextGestureIndex + 0x100;
-                    func_0205308c(gameObjectBytes, nextGestureBytes[OBJECT_OFFSET(0x78)]);
+                    QueueGestureFileLoads_0205308c(gameObjectBytes, nextGestureBytes[OBJECT_OFFSET(0x78)]);
                 }
             }
             gameObjectBytes[OBJECT_OFFSET(0x17e)] = 3;

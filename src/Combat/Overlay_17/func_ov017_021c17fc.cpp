@@ -40,7 +40,7 @@ extern char gMainHeap_02114e20;
 
 struct Struct_ov017_021c17fc {
     char unknown_0_[Enum_ov017_021c17fc_28];
-    int savedDisplayPlanes_1c_;
+    int savedMainScreenLayers_1c_;
     char unknown_20_[Enum_ov017_021c17fc_5308 - Enum_ov017_021c17fc_28 - 4];
     unsigned char isReturningToField_14bc_;
 };
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
         return;
     }
     unsigned char isReturningToField = task->pProfileMenu_20_->isReturningToField_14bc_;
-    *(volatile unsigned int*)0x4000000 = (task->pProfileMenu_20_->savedDisplayPlanes_1c_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
+    *(volatile unsigned int*)0x4000000 = (task->pProfileMenu_20_->savedMainScreenLayers_1c_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
     func_ov017_021c1a24(task);
     RestartMapDisplay_020dc2d0(0);
     if (task->isOpenedFromField_1d_) {

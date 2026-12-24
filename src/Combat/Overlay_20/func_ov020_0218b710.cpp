@@ -64,7 +64,7 @@ extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowMa
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" int func_02042084(char* arg0, char* arg1, int arg2, int arg3);
+extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int arg3);
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228* windowManager);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274* windowManager);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc* windowManager);
@@ -367,11 +367,11 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         AppendText_02042058(buffer, gCompanyNameText_ov020_0218dc91);
 #else
         AppendPositionTag_02041a90(buffer, 0, 0x28);
-        func_02042084(buffer, gGameTitleText_ov020_0218dc72, 0x100, 0);
+        AppendTextCenteredInWidth_02042084(buffer, gGameTitleText_ov020_0218dc72, 0x100, 0);
         AppendPositionTag_02041a90(buffer, 0, 0x36);
-        func_02042084(buffer, gProjectNameText_ov020_0218dc82, 0x100, 0);
+        AppendTextCenteredInWidth_02042084(buffer, gProjectNameText_ov020_0218dc82, 0x100, 0);
         AppendPositionTag_02041a90(buffer, 0, 0x50);
-        func_02042084(buffer, gCompanyNameText_ov020_0218dc91, 0x100, 0);
+        AppendTextCenteredInWidth_02042084(buffer, gCompanyNameText_ov020_0218dc91, 0x100, 0);
 #endif
 
 #if defined(jpn)

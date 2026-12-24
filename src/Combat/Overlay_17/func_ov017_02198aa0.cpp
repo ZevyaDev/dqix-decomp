@@ -32,7 +32,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void* func_0202ae18();
 extern "C" void* GetZone3D_02012fe4();
 extern "C" int IsPerformingGesture_020535c8(signed char*);
-extern "C" int func_0203402c(Struct_0203402c*);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsLocalWirelessGuest_0202c540(void*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
@@ -60,7 +60,7 @@ extern "C" ARM void UpdateGrottoSpotInteraction_ov017_02198aa0(GameResources* ga
     if (IsPerformingGesture_020535c8((signed char*)currentLeader) || !grotto->unknown_0[0]) return;
     if (((Struct_ov017_02198aa0_2*)grotto)->entranceZoneId_c_ != currentLeader->obj3D_.GetField06() || messageWindow->messageState_9a0_) return;
     if (IsBrightnessTransitionActive(globalResources)) return;
-    if (func_0203402c((Struct_0203402c*)currentLeader)) return;
+    if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader)) return;
     if (discoveryState != 2 && discoveryState != 3 && IsLocalWirelessOn_0202b7d8((int*)wireless) && IsLocalWirelessGuest_0202c540(wireless)) return;
     Struct_ov017_02198aa0 entrancePosition = ((Struct_ov017_02198aa0_2*)grotto)->entrancePosition_10_;
     int isAtEntrance = 0;

@@ -81,7 +81,7 @@ struct Struct_ov013_021870f0_4 {
     short width_a8_;
     short height_aa_;
     char unknown_ac_[0xb4 - 0xac];
-    short unknown_b4_;
+    short characterAdvance_b4_;
     short lineHeight_b6_;
     char unknown_b8_[0xe0 - 0xb8];
 };
@@ -315,7 +315,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
                     {
                         Struct_ov013_021870f0_4 textWindow;
                         InitTextWindow_0204c684(&textWindow);
-                        textWindow.unknown_b4_ = 0xa;
+                        textWindow.characterAdvance_b4_ = 0xa;
                         textWindow.lineHeight_b6_ = 0xb;
                         textWindow.width_a8_ = 0x20;
                         textWindow.height_aa_ = 0x18;

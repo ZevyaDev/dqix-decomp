@@ -106,7 +106,7 @@ struct MessageWindow_02021b84 {
     unsigned char waitIndex_19ac_;
     unsigned char unknown_17dd_;
     unsigned char nextPageMarkerCounter_19ae_;
-    unsigned char unknown_19af_;
+    unsigned char isNextPageMarkerVisible_19af_;
     unsigned char unknown_17e0_;
     unsigned char isFrameVisible_19b1_;
     unsigned char hasTextSound_19b2_;
@@ -257,7 +257,7 @@ struct MessageWindow_02021b84 {
     unsigned char waitIndex_19ac_;
     unsigned char unknown_19ad_;
     unsigned char nextPageMarkerCounter_19ae_;
-    unsigned char unknown_19af_;
+    unsigned char isNextPageMarkerVisible_19af_;
     unsigned char unknown_19b0_;
     unsigned char isFrameVisible_19b1_;
     unsigned char hasTextSound_19b2_;

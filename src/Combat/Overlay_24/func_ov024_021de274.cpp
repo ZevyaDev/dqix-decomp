@@ -35,7 +35,7 @@ extern "C" void SetActionResult_ov000_0215ccbc(void* battle, struct ActionResult
 static inline int inline_ov024_021dc540(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currHP; }
 
 extern "C" void AppendActorResult_ov000_0215fe84(void*,void*,int);
-extern "C" void func_ov024_021e8bf0(Struct_ov024_021de274_6*,void*,unsigned short*);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(Struct_ov024_021de274_6*,void*,unsigned short*);
 static inline int inline_ov000_021537b8(int arg0){return arg0>=0 && arg0<=3;}
 // USA: func_ov024_021de274
 extern "C" ARM ActionResult_ov000_021584e8* func_ov024_021de274(Struct_ov024_021de274_6* arg0,short arg1,int arg2,Struct_ov024_021de274_2* arg3,int arg4,int arg5,unsigned char arg6){
@@ -87,7 +87,7 @@ extern "C" ARM ActionResult_ov000_021584e8* func_ov024_021de274(Struct_ov024_021
  }
  ActionResult_ov000_021584e8* var13=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
  if(!var13)return 0;
- func_ov024_021e8bf0(arg0,arg0->pTarget_c_,&var7);
+ ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0,arg0->pTarget_c_,&var7);
  AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var13,var7);
  Struct_ov024_021de274_3* var14=(Struct_ov024_021de274_3*)((char*)arg0->pTarget_c_+0x1c);
  SetActionResult_ov000_0215ccbc(arg0->pBattle_10_,var13,var1,arg4,inline_ov024_021dc540(var1),var8,var5,var14->unknown_0_7_!=0);

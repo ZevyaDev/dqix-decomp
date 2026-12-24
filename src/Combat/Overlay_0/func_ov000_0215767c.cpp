@@ -10,7 +10,7 @@ char unknown1_13c_[20];
 #endif
 unsigned char* unknown_150_;};
 class GameState {public:static GameState* GetInstance();GameObject* GetCombatantByIndex(int);};
-struct Struct_ov000_0215767c_8 {char unknown_0_[0x1c];short unknown_1c_,unknown_1e_;unsigned short unknown_20_;char unknown_22_[0xe];int next_30_;};
+struct Struct_ov000_0215767c_8 {char unknown_0_[0x1c];short drainedCombatantIndex_1c_,unknown_1e_;unsigned short unknown_20_;char unknown_22_[0xe];int pNext_30_;};
 struct Struct_ov000_0215767c_9 {char unknown_0_[0xe];short unknown_e_;char unknown_10_[7];unsigned char indexCount_17_;char unknown_18_[0xc];};
 struct Struct_ov000_0215767c_10 {unsigned short unknown_0_;char unknown_2_[7];unsigned char targetCount_9_;char unknown_a_;unsigned char unknown_b_0_:1,unknown_b_1_:7;char unknown_c_[4];Struct_ov000_0215767c_8* pFirstActor_10_;char unknown_14_[0x14];};
 struct Struct_ov000_0215767c_2 {char unknown_0_[0x8e00];unsigned char unknown_8e00_;char unknown_8e01_[0x17];char* unknown_8e18_;char unknown_8e1c_[0x58];Struct_ov000_0215767c_9* pPlannedTargets_8e74_;char unknown_8e78_[8];unsigned char unknown_8e80_,plannedTargetCount_8e81_;char unknown_8e82_[0x14];unsigned char hasLostTension_8e96_;};
@@ -64,7 +64,7 @@ extern "C" ARM void ResolveTurnAction_ov000_0215767c(Struct_ov000_0215767c_2* ba
   }
  }
  for(signed char i=0;i<actorCount;i++){
-  Struct_ov000_0215767c_8* actionActor=(Struct_ov000_0215767c_8*)GetNextActionActor_ov000_0215e918(battle);if(!actionActor)break;memset(actionActor,0,0x30);actionActor->unknown_1c_=-1;actionActor->next_30_=0;int actorIndex=actorIndices.combatantIndices_0_[i];int hasRecovered=0;actionActor->unknown_20_=actorIndex;
+  Struct_ov000_0215767c_8* actionActor=(Struct_ov000_0215767c_8*)GetNextActionActor_ov000_0215e918(battle);if(!actionActor)break;memset(actionActor,0,0x30);actionActor->drainedCombatantIndex_1c_=-1;actionActor->pNext_30_=0;int actorIndex=actorIndices.combatantIndices_0_[i];int hasRecovered=0;actionActor->unknown_20_=actorIndex;
   if(!isPartyAction)hasRecovered=func_ov000_0215833c(battle,actorIndex,plannedAction);
   GameObject* combatant=GameState::GetInstance()->GetCombatantByIndex(actorIndex);if(combatant)func_02089758((unsigned char*)combatant->unknown_138_);
   if(!hasRecovered){

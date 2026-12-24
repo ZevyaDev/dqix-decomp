@@ -39,7 +39,7 @@ extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*, in
 extern "C" Struct_ov017_021a1d98_2* GetZone3D_02012fe4();
 extern "C" int func_02076bec(GameObject*, void*);
 struct Struct_0203402c;
-extern "C" int func_0203402c(Struct_0203402c*);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c*);
 extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, int alpha, int polygonId);
 
 // USA: DrawFieldMonsters_ov017_021a1d98
@@ -84,7 +84,7 @@ extern "C" ARM void DrawFieldMonsters_ov017_021a1d98(unsigned int* gameResources
         Struct_ov017_021a1d98_3* drawnMonster = (Struct_ov017_021a1d98_3*)gameState->GetMaybeFieldMonsterByIndex(activeZone->unknown_2_0_ * 12 + 0x70 + i);
         if (drawnMonster && drawnMonster->obj3D_.IsVisible()
             && func_02076bec(drawnMonster, (void*)isClippingApplied)
-            && !func_0203402c((Struct_0203402c*)drawnMonster)) {
+            && !IsInPitfall_0203402c((Struct_0203402c*)drawnMonster)) {
             int combinedAlpha = drawnMonster->obj3D_.GetCombinedAlpha();
             int alpha = (int)((float)shadowAlpha / 31.0f * (float)combinedAlpha);
             int shadowScale = drawnMonster->pMonsterData_180_ ? drawnMonster->pMonsterData_180_->shadowScale_12_ : 0x1000;

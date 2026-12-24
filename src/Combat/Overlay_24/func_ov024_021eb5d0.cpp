@@ -313,8 +313,8 @@ extern "C" struct Struct_ov024_021eb5d0_5* GetNextActionTarget_ov000_0215e938(vo
 struct Struct_ov000_0215fef0;
 extern "C" void func_ov000_0215fef0(Struct_ov000_0215fef0*);
 extern "C" short func_ov000_02154c68(void* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
-extern "C" int func_ov024_021e9b74(struct Struct_ov024_021ea4d0* arg0, int arg1, short* arg2, struct Struct_ov024_021eaa50_2* arg3);
-extern "C" int func_ov024_021e9f68(struct Struct_ov024_021ea4d0* arg0, short* arg1, short* arg2, struct Struct_ov024_021eaa50_2* arg3, unsigned char* arg4);
+extern "C" int RedirectToCoveringAlly_ov024_021e9b74(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* action);
+extern "C" int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_021ea4d0* actionRunner, short* actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* action, unsigned char* isReflected);
 extern "C" int func_ov024_021ea584(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3);
 extern "C" void func_ov000_0215cd80(void* arg0);
 extern "C" int func_ov000_02156f98(void* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
@@ -325,8 +325,8 @@ extern "C" void func_ov024_021da550(int* arg0);
 extern "C" int func_ov024_021da55c(int* arg0, void* arg1, unsigned short arg2, unsigned short arg3, int arg4, struct Struct_ov024_021eaa50_2* arg5, int arg6);
 extern "C" unsigned char* func_02053c6c(unsigned char*);
 extern "C" float func_02074948(int arg0);
-extern "C" int func_ov024_021e67c8(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2);
-extern "C" int func_ov024_021e6948(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, int arg3);
+extern "C" int CalculateFollowUpHitDamage_ov024_021e67c8(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int targetIndex);
+extern "C" int CalculateFinalHitDamage_ov024_021e6948(struct Struct_ov024_021ea4d0* actionRunner, int targetIndex, int firstHitDamage, int earlierHitCount);
 extern "C" int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021eaa50_2* action, unsigned short baseDamage);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
@@ -363,7 +363,7 @@ extern "C" void QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(void* ba
 struct Struct_0208978c;
 extern "C" void func_0208978c(Struct_0208978c*, short);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
-extern "C" int func_ov024_021eb08c(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, int arg3);
+extern "C" int TryEnrageEnemy_ov024_021eb08c(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int enemyIndex, int rageTrigger);
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(void* battle, int combatantIndex, int isConfusionCounted);
 extern "C" void func_ov024_021e6060(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
@@ -629,7 +629,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             previousTargetIndex = currentTargetIndex;
         }
         struct Struct_ov024_021eaa50_2* appliedActionData = actionData;
-        int isCovered = func_ov024_021e9b74(actionRunner, currentActorIndex, &currentTargetIndex, actionData);
+        int isCovered = RedirectToCoveringAlly_ov024_021e9b74(actionRunner, currentActorIndex, &currentTargetIndex, actionData);
         if (isCovered != 0) {
             if (IN_RANGE_021eb5d0(currentTargetIndex)) actionRunner->pCurrentAction_4_->flags_c_.unknown_0_2_ = 1;
             else actionRunner->pCurrentAction_4_->flags_c_.unknown_0_5_ = 1;
@@ -639,7 +639,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         actionRunner->isRedirected_77_ = 0;
         isReflected = 0;
         int targetIndexBeforeRedirect = currentTargetIndex;
-        int isCounterattack = func_ov024_021e9f68(actionRunner, &currentActorIndex, &currentTargetIndex, actionData, &isReflected);
+        int isCounterattack = RedirectOrCounterAction_ov024_021e9f68(actionRunner, &currentActorIndex, &currentTargetIndex, actionData, &isReflected);
         if (isCounterattack != 0) hasCounterattack = 1;
         if (currentActorIndex != actorIndex) {
             messageActionData = actionData;
@@ -754,9 +754,9 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
                 if (appliedActionData->idWord_4_.id_0_0_ == 0x79) damage = (int)(0.8f * (float)damage);
             }
             if (isFollowUpHit != 0) {
-                damage = func_ov024_021e67c8(actionRunner, currentActorIndex, currentTargetIndex);
+                damage = CalculateFollowUpHitDamage_ov024_021e67c8(actionRunner, currentActorIndex, currentTargetIndex);
             } else if (isFinalHit != 0) {
-                damage = func_ov024_021e6948(actionRunner, currentTargetIndex, firstHitDamage, (targetCount - 1));
+                damage = CalculateFinalHitDamage_ov024_021e6948(actionRunner, currentTargetIndex, firstHitDamage, (targetCount - 1));
             } else {
                 damage = CalculateFinalDamage_ov024_021e6a90(actionRunner, currentActorIndex, currentTargetIndex, appliedActionData, (unsigned short)damage);
             }
@@ -927,13 +927,13 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         for (int i = 0; i < enemyCount; i++) {
             unsigned char isEnraged = 0;
             if (actionData->unknown_1c_.unknown_2_3_ == 5) {
-                if (func_ov024_021eb08c(actionRunner, actorIndex, enemyIndices.combatantIndices_0_[i], 0x13) != 0) isEnraged = 1;
+                if (TryEnrageEnemy_ov024_021eb08c(actionRunner, actorIndex, enemyIndices.combatantIndices_0_[i], 0x13) != 0) isEnraged = 1;
             }
             if (actionData->unknown_1c_.unknown_2_3_ == 0xc) {
-                if (func_ov024_021eb08c(actionRunner, actorIndex, enemyIndices.combatantIndices_0_[i], 0x14) != 0) isEnraged = 1;
+                if (TryEnrageEnemy_ov024_021eb08c(actionRunner, actorIndex, enemyIndices.combatantIndices_0_[i], 0x14) != 0) isEnraged = 1;
             }
             if ((action->flags_a_ & 1) != 0) {
-                if (func_ov024_021eb08c(actionRunner, actorIndex, enemyIndices.combatantIndices_0_[i], 0x18) != 0) isEnraged = 1;
+                if (TryEnrageEnemy_ov024_021eb08c(actionRunner, actorIndex, enemyIndices.combatantIndices_0_[i], 0x18) != 0) isEnraged = 1;
             }
             if (isEnraged != 0) QueueRageAction_ov000_0215a908(actionRunner->pBattle_10_, enemyIndices.combatantIndices_0_[i]);
         }

@@ -15,7 +15,7 @@ extern "C" void func_ov023_021fc71c(void*, int, int);
 extern "C" void LoadPartyMemberColors_020dc7e8(int, int);
 extern "C" void func_ov004_0215ee90(void*);
 extern "C" void UpdateAttributesHeader_ov004_0215f0c0(void*);
-extern "C" void func_ov004_0215e5fc(void*, int);
+extern "C" void UpdateAttributesEquipment_ov004_0215e5fc(void*, int);
 extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void*);
 extern "C" void func_ov004_0215ef14();
 extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
@@ -234,11 +234,11 @@ extern "C" ARM int func_ov004_0215fdfc(void* arg0) {
     data_ov004_021707e8.unknown_9_ = 0;
     data_ov004_021707e8.unknown_5_ = 0;
 #if defined(jpn)
-    func_ov004_0215e5fc(arg0, data_ov004_021707e8.unknown_1c_);
+    UpdateAttributesEquipment_ov004_0215e5fc(arg0, data_ov004_021707e8.unknown_1c_);
     UpdateAttributesHeader_ov004_0215f0c0(arg0);
 #else
     UpdateAttributesHeader_ov004_0215f0c0(arg0);
-    func_ov004_0215e5fc(arg0, data_ov004_021707e8.unknown_1c_);
+    UpdateAttributesEquipment_ov004_0215e5fc(arg0, data_ov004_021707e8.unknown_1c_);
 #endif
     BuildLearnedSkillLists_ov004_0215eb40(arg0);
 #if defined(jpn)

@@ -26,7 +26,7 @@ extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* qu
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
-extern "C" void InitBattleRecordsDialog_ov008_02188f5c(void* battleRecordsScreen, int protagonistObjectIndex, int guest);
+extern "C" void InitBattleRecordsDialog_ov008_02188f5c(void* battleRecordsDialog, int protagonistObjectIndex, int guest);
 extern "C" void func_ov008_02189284(Struct_ov008_02189284* arg0, SafeAllocator* arg1);
 extern "C" unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, unsigned int arg1);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);

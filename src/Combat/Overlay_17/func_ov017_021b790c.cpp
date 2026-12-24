@@ -240,7 +240,7 @@ extern "C" void func_020d7e10(void* arg0, char* arg1, int arg2, int arg3, int ar
 #endif
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021cbf18(unsigned char arg0, unsigned short arg1);
-extern "C" void func_ov017_021b86f8(Struct_ov017_021b790c_4* arg0, int arg1, int arg2, int arg3);
+extern "C" void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021b790c_4* battleManager, int battleId, int isMessageShown, int isFieldMonsterKept);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(void* gameResources);
 extern "C" void func_020a367c(unsigned char* arg0, int arg1);
 extern "C" void func_02039758(void* arg0, int arg1);
@@ -481,7 +481,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             battleManager->unknown_6c8_ += gameState->GetEffectiveDeltaTime();
             if (battleManager->unknown_6c8_ > 3000) {
                 if (battleManager->unknown_6c7_ == 1) {
-                    func_ov017_021b86f8(battleManager, battleManager->battleId_24_, 1, 0);
+                    CancelBattleJoin_ov017_021b86f8(battleManager, battleManager->battleId_24_, 1, 0);
                 }
                 if (battleManager->unknown_6c7_ == 2) {
                     battleManager->unknown_6c7_ = 0;
@@ -493,7 +493,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             func_020a367c(battleManager->battleSetup_1c_, (unsigned char)departedPlayerIndex);
         }
         if (*(unsigned char*)(gameResources + 0x4000 + SCENE_EVENT_FLAG_021b790c) != 0) {
-            func_ov017_021b86f8(battleManager, battleManager->battleId_24_, 0, 0);
+            CancelBattleJoin_ov017_021b86f8(battleManager, battleManager->battleId_24_, 0, 0);
             func_02039758(object, 0);
             TearDownBattle_ov017_021b6f9c(battleManager);
             battleManager->isFinished_1_ = 1;

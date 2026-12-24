@@ -13,7 +13,7 @@ struct Struct_02033834;
 struct Struct_02038138;
 struct Struct_020968d0 {
     char unknown_0_[0x224];
-    unsigned char unknown_224_;
+    unsigned char isTouchActive_224_;
 };
 struct Struct_020adaac {
     char unknown_0_[0x44];
@@ -45,7 +45,7 @@ extern "C" int GetCameraYaw_0202e7f0(void*);
 extern "C" int func_020968c4(Struct_02038138*);
 int fix32ReduceAngle0To2Pi(int);
 int fix32SignedAngleDistance(int, int);
-extern "C" int func_020968d0(Struct_020968d0*, int*);
+extern "C" int IsTouchDragged_020968d0(Struct_020968d0*, int*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern const int gDPadHeadingTable_020e9118[8];
 
@@ -98,7 +98,7 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
         if (arg0->unknown_134_ == 1) {
             int var6 = gDPadHeadingTable_020e9118[arg0->unknown_1a0_ - 8];
             var2 = var6 + GetCameraYaw_0202e7f0(var0);
-        } else if (var5->unknown_224_) {
+        } else if (var5->isTouchActive_224_) {
             var2 = func_020968c4((Struct_02038138*)var5);
         }
         int var7 = arg0->unknown_54_;
@@ -114,7 +114,7 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
             else var7 -= var8;
         }
         var7 = fix32ReduceAngle0To2Pi(var7);
-        if (func_020968d0(var5, 0) || !var5->unknown_224_)
+        if (IsTouchDragged_020968d0(var5, 0) || !var5->isTouchActive_224_)
             SetFacingInstantly_02033874((Struct_02033834*)arg0, var7);
     }
     arg0->unknown_b2_ = arg0->unknown_144_;

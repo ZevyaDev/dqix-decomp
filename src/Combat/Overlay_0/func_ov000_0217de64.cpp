@@ -12,7 +12,7 @@
 
 
 extern "C" int func_02092bcc(void* arg0, int arg1);
-extern "C" int func_02092b34(void* arg0);
+extern "C" int ReleaseCallToArms_02092b34(void* callToArms);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov000_0217de64(char* arg0, int arg1, int arg2) {
     if (var1 == 0) {
         return;
     }
-    func_02092b34(arg0 + 0x7c);
+    ReleaseCallToArms_02092b34(arg0 + 0x7c);
     signed char var2 = *(signed char*)(arg0 + REGION_OFFSET_1);
     *(unsigned char*)(arg0 + var2 + REGION_OFFSET_2) = 0;
     *(signed char*)(arg0 + REGION_OFFSET_1) = *(signed char*)(arg0 + REGION_OFFSET_1) - 1;

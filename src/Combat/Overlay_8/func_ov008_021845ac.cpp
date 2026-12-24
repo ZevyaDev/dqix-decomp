@@ -108,8 +108,8 @@ struct Struct_ov008_021842a0_2 {
 struct MessageWindow_02021b84 {
     char unknown_0_[R(0x228, 0x2d8)];
     void* pSpriteSet_2d8_;
-    void* pSprites_2dc_;
-    void* pAnimationList_2e0_;
+    void* pMetatiles_2dc_;
+    void* pSpriteList_2e0_;
 };
 
 struct MessageWindow_02045cac;
@@ -153,8 +153,8 @@ extern "C" ARM void DestroyBattleRecords_ov008_021845ac(Struct_ov008_021842a0_2*
     ResetMessageWindow_02043204((char*)messageWindow);
     CloseMessageWindow_02043124(messageWindow);
     messageWindow->pSpriteSet_2d8_ = NULL;
-    messageWindow->pSprites_2dc_ = NULL;
-    messageWindow->pAnimationList_2e0_ = NULL;
+    messageWindow->pMetatiles_2dc_ = NULL;
+    messageWindow->pSpriteList_2e0_ = NULL;
     Struct_ov003_021594c4* bgLayers[3] = {&battleRecords->unknown_d0_[0], &battleRecords->unknown_d0_[1], &battleRecords->unknown_d0_[2]};
     for (int i = 0; i < 3; i++)
     {

@@ -7,7 +7,7 @@ extern "C" short HealCombatant_ov000_0215a16c(void*, int, int, short*);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, void*, int);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
-extern "C" int func_ov024_021eae14(void*, int);
+extern "C" int CureAilmentsAndDebuffs_ov024_021eae14(void*, int);
 extern "C" void SetActionResult_ov000_0215ccbc(void*, void*, GameObject*, short, short, short, unsigned long long, unsigned char);
 struct Struct_ov024_021e13e0 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_:7; unsigned char unknown_1c_7_:1; };
 struct Struct_ov024_021e13e0_2 { char unknown_0_[0xc]; Struct_ov024_021e13e0* unknown_c_; void* unknown_10_; };
@@ -32,7 +32,7 @@ extern "C" ARM void* func_ov024_021e13e0(Struct_ov024_021e13e0_2* arg0, int arg1
         AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var5, 0x16);
         var6 = 1;
     }
-    if (func_ov024_021eae14(arg0, arg2) > 0) {
+    if (CureAilmentsAndDebuffs_ov024_021eae14(arg0, arg2) > 0) {
         if (!var6) {
             AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var5, 0x1ba);
             var6 = 1;

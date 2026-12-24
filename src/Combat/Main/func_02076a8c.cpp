@@ -10,11 +10,11 @@ extern "C" ARM void InitFieldMonster_02076a8c(FieldMonster_02076a8c* monster) {
     monster->base_0_.gameObject_0_.maxMoveSpeed_b4_ = 0x1c2;
     monster->base_0_.state_130_ = 1;
     monster->base_0_.previousState_134_ = 1;
-    monster->base_0_.unknown_138_ = 1;
+    monster->base_0_.moveType_138_ = 1;
     monster->base_0_.speedLevel_139_ = 2;
     monster->base_0_.detectionMode_13a_ = 1;
-    monster->base_0_.unknown_13b_ = 3;
-    monster->base_0_.unknown_13c_ = 1;
+    monster->base_0_.strongTargetReaction_13b_ = 3;
+    monster->base_0_.weakTargetReaction_13c_ = 1;
     monster->base_0_.unknown_140_ = 0x1e;
     monster->base_0_.unknown_144_ = 5;
     monster->base_0_.unknown_148_ = 0x1000;

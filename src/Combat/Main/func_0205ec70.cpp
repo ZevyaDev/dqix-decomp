@@ -3,410 +3,410 @@
 #include "Resource/Script.h"
 
 struct Struct_0205ec70_3 {
-    unsigned short unknown_0_;
-    short unknown_2_;
+    unsigned short opcode_0_;
+    short operand_2_;
     union {
         short unknown_0_[4];
         unsigned char unknown1_0_[4];
         int unknown2_0_;
         char* unknown3_0_;
-    } unknown_4_;
-    Struct_0205ec70_3* unknown_c_;
+    } operands_4_;
+    Struct_0205ec70_3* pNext_c_;
 };
 
 struct Struct_0205ec70 {
-    unsigned short unknown_0_;
+    unsigned short opcode_0_;
     union {
         short unknown_0_;
         unsigned char unknown1_0_;
-    } unknown_2_;
+    } operand_2_;
     union {
         int unknown_0_[4];
         short unknown1_0_[8];
         unsigned char unknown2_0_[16];
-    } unknown_4_;
-    Struct_0205ec70* unknown_14_;
-    int unknown_18_;
+    } operands_4_;
+    Struct_0205ec70* pNext_14_;
+    int nextDeferredAction_18_;
 };
 
 struct Struct_0205ec70_2 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int parameterIndex_0_;
+    int packedOpcode_4_;
+    int opcode_8_;
 };
 
-// USA: func_0205ec70
-extern "C" ARM void func_0205ec70(SafeAllocator* arg0, int arg1, const Script::Parameter* arg2, Struct_0205ec70_3** arg3, Struct_0205ec70** arg4) {
-    Struct_0205ec70_3* var0 = 0;
-    Struct_0205ec70* var1 = 0;
-    Struct_0205ec70_2 var2;
-    var2.unknown_0_ = 0;
+// USA: ParseConditionsAndActions_0205ec70
+extern "C" ARM void ParseConditionsAndActions_0205ec70(SafeAllocator* allocator, int parameterCount, const Script::Parameter* parameters, Struct_0205ec70_3** outConditions, Struct_0205ec70** outActions) {
+    Struct_0205ec70_3* lastCondition = 0;
+    Struct_0205ec70* lastAction = 0;
+    Struct_0205ec70_2 parseState;
+    parseState.parameterIndex_0_ = 0;
 
-    while (var2.unknown_0_ < arg1) {
-        var2.unknown_4_ = arg2->ToInt();
-        arg2++;
-        var2.unknown_8_ = var2.unknown_4_ >> 16;
+    while (parseState.parameterIndex_0_ < parameterCount) {
+        parseState.packedOpcode_4_ = parameters->ToInt();
+        parameters++;
+        parseState.opcode_8_ = parseState.packedOpcode_4_ >> 16;
 
-        if (var2.unknown_8_ < 100 || var2.unknown_8_ >= 500) {
-            Struct_0205ec70_3* var3 = (Struct_0205ec70_3*)arg0->Allocate(sizeof(Struct_0205ec70_3));
-            if (var3 == 0) return;
-            if (*arg3 == 0) *arg3 = var3;
-            else var0->unknown_c_ = var3;
+        if (parseState.opcode_8_ < 100 || parseState.opcode_8_ >= 500) {
+            Struct_0205ec70_3* condition = (Struct_0205ec70_3*)allocator->Allocate(sizeof(Struct_0205ec70_3));
+            if (condition == 0) return;
+            if (*outConditions == 0) *outConditions = condition;
+            else lastCondition->pNext_c_ = condition;
 
-            switch (var2.unknown_8_) {
+            switch (parseState.opcode_8_) {
             case 29: {
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_4_.unknown_0_[0] = var2.unknown_4_;
-                var3->unknown_4_.unknown_0_[1] = (arg2++)->ToInt();
-                int var4 = (arg2++)->ToInt();
-                float var5 = 3.14159274f * var4 / 180.0f;
-                if (var5 > 3.14159274f * 2.0f) var5 -= 3.14159274f * 2.0f;
-                else if (var5 < 0.0f) var5 += 3.14159274f * 2.0f;
-                var3->unknown_2_ = (int)(4096.0f * var5);
-                var2.unknown_0_ += 2;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operands_4_.unknown_0_[0] = parseState.packedOpcode_4_;
+                condition->operands_4_.unknown_0_[1] = (parameters++)->ToInt();
+                int openedDoorFacingDegrees = (parameters++)->ToInt();
+                float openedDoorFacingRadians = 3.14159274f * openedDoorFacingDegrees / 180.0f;
+                if (openedDoorFacingRadians > 3.14159274f * 2.0f) openedDoorFacingRadians -= 3.14159274f * 2.0f;
+                else if (openedDoorFacingRadians < 0.0f) openedDoorFacingRadians += 3.14159274f * 2.0f;
+                condition->operand_2_ = (int)(4096.0f * openedDoorFacingRadians);
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 32:
             case 33: {
-                int var6 = (arg2++)->ToInt();
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_4_.unknown1_0_[0] = (unsigned int)var6 >> 24;
-                var3->unknown_4_.unknown1_0_[1] = (unsigned int)var6 >> 16;
-                var3->unknown_4_.unknown1_0_[2] = (unsigned int)var6 >> 8;
-                var3->unknown_4_.unknown1_0_[3] = var6;
-                var2.unknown_0_ += 1;
+                int packedGestureIds = (parameters++)->ToInt();
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operands_4_.unknown1_0_[0] = (unsigned int)packedGestureIds >> 24;
+                condition->operands_4_.unknown1_0_[1] = (unsigned int)packedGestureIds >> 16;
+                condition->operands_4_.unknown1_0_[2] = (unsigned int)packedGestureIds >> 8;
+                condition->operands_4_.unknown1_0_[3] = packedGestureIds;
+                parseState.parameterIndex_0_ += 1;
                 break;
             }
             case 44: case 47: case 48: case 49: case 70: case 73: case 75: case 76: case 83: case 90: case 500:
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                var3->unknown_4_.unknown_0_[0] = (arg2++)->ToInt();
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                condition->operands_4_.unknown_0_[0] = (parameters++)->ToInt();
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 85:
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                var3->unknown_4_.unknown2_0_ = (arg2++)->ToInt();
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                condition->operands_4_.unknown2_0_ = (parameters++)->ToInt();
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 46: {
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                int var7 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[0] = var7 >> 16;
-                var3->unknown_4_.unknown_0_[1] = var7;
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                int packedStatThreshold = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[0] = packedStatThreshold >> 16;
+                condition->operands_4_.unknown_0_[1] = packedStatThreshold;
+                parseState.parameterIndex_0_ += 1;
                 break;
             }
             case 66: {
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                int var8 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[0] = var8 >> 16;
-                var3->unknown_4_.unknown_0_[1] = var8;
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                int packedItemIdAndCount = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[0] = packedItemIdAndCount >> 16;
+                condition->operands_4_.unknown_0_[1] = packedItemIdAndCount;
+                parseState.parameterIndex_0_ += 1;
                 break;
             }
             case 50:
             case 82: {
-                unsigned short var9 = var2.unknown_8_;
-                int var10 = (arg2++)->ToInt();
-                int var11 = (arg2++)->ToInt();
-                int var12 = (arg2++)->ToInt();
-                int var13 = (arg2++)->ToInt();
-                var3->unknown_0_ = var9;
-                var3->unknown_2_ = 1;
-                var3->unknown_4_.unknown_0_[0] = var2.unknown_4_;
-                var3->unknown_4_.unknown_0_[1] = var10 >> 16;
-                var3->unknown_4_.unknown_0_[2] = var10;
-                var3->unknown_4_.unknown_0_[3] = var11 >> 16;
-                var2.unknown_0_ += 4;
-                Struct_0205ec70_3* var14 = (Struct_0205ec70_3*)arg0->Allocate(sizeof(Struct_0205ec70_3));
-                var14->unknown_0_ = var9;
-                var14->unknown_2_ = 2;
-                var14->unknown_4_.unknown_0_[0] = var11;
-                var14->unknown_4_.unknown_0_[1] = var12 >> 16;
-                var14->unknown_4_.unknown_0_[2] = var12;
-                var14->unknown_4_.unknown_0_[3] = var13;
-                var3->unknown_c_ = var14;
-                var3 = var14;
+                unsigned short equipOpcode = parseState.opcode_8_;
+                int packedTrousersAndArmIds = (parameters++)->ToInt();
+                int packedShoesAndHelmetIds = (parameters++)->ToInt();
+                int packedWeaponAndShieldIds = (parameters++)->ToInt();
+                int accessoryId = (parameters++)->ToInt();
+                condition->opcode_0_ = equipOpcode;
+                condition->operand_2_ = 1;
+                condition->operands_4_.unknown_0_[0] = parseState.packedOpcode_4_;
+                condition->operands_4_.unknown_0_[1] = packedTrousersAndArmIds >> 16;
+                condition->operands_4_.unknown_0_[2] = packedTrousersAndArmIds;
+                condition->operands_4_.unknown_0_[3] = packedShoesAndHelmetIds >> 16;
+                parseState.parameterIndex_0_ += 4;
+                Struct_0205ec70_3* secondCondition = (Struct_0205ec70_3*)allocator->Allocate(sizeof(Struct_0205ec70_3));
+                secondCondition->opcode_0_ = equipOpcode;
+                secondCondition->operand_2_ = 2;
+                secondCondition->operands_4_.unknown_0_[0] = packedShoesAndHelmetIds;
+                secondCondition->operands_4_.unknown_0_[1] = packedWeaponAndShieldIds >> 16;
+                secondCondition->operands_4_.unknown_0_[2] = packedWeaponAndShieldIds;
+                secondCondition->operands_4_.unknown_0_[3] = accessoryId;
+                condition->pNext_c_ = secondCondition;
+                condition = secondCondition;
                 break;
             }
             case 69:
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                var3->unknown_4_.unknown3_0_ = (char*)arg0->Allocate(11);
-                memcpy(var3->unknown_4_.unknown3_0_, (arg2++)->ToString(), 11);
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                condition->operands_4_.unknown3_0_ = (char*)allocator->Allocate(11);
+                memcpy(condition->operands_4_.unknown3_0_, (parameters++)->ToString(), 11);
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 52: case 55: case 62: case 63: {
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                int var15 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[0] = var15 >> 16;
-                var3->unknown_4_.unknown_0_[1] = var15;
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                int packedFlagOrQuestCheck = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[0] = packedFlagOrQuestCheck >> 16;
+                condition->operands_4_.unknown_0_[1] = packedFlagOrQuestCheck;
+                parseState.parameterIndex_0_ += 1;
                 break;
             }
             case 53: case 54: case 56: case 57: case 58: case 59: case 60: case 61: {
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                int var16 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[0] = var16 >> 16;
-                var3->unknown_4_.unknown_0_[1] = var16;
-                int var17 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[2] = var17 >> 16;
-                var3->unknown_4_.unknown_0_[3] = var17;
-                var2.unknown_0_ += 2;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                int packedQuestIdAndState = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[0] = packedQuestIdAndState >> 16;
+                condition->operands_4_.unknown_0_[1] = packedQuestIdAndState;
+                int packedExtraOperands = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[2] = packedExtraOperands >> 16;
+                condition->operands_4_.unknown_0_[3] = packedExtraOperands;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 64:
             case 65: {
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_4_.unknown_0_[0] = var2.unknown_4_;
-                int var18 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[1] = var18 >> 16;
-                var3->unknown_4_.unknown_0_[2] = var18;
-                int var19 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[3] = var19 >> 16;
-                var2.unknown_0_ += 2;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operands_4_.unknown_0_[0] = parseState.packedOpcode_4_;
+                int packedMiddleFlagIndices = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[1] = packedMiddleFlagIndices >> 16;
+                condition->operands_4_.unknown_0_[2] = packedMiddleFlagIndices;
+                int packedLastFlagIndex = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[3] = packedLastFlagIndex >> 16;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 74:
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = (arg2++)->ToInt();
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = (parameters++)->ToInt();
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 78: {
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
-                int var20 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[0] = var20 >> 16;
-                var3->unknown_4_.unknown_0_[1] = var20;
-                int var21 = (arg2++)->ToInt();
-                var3->unknown_4_.unknown_0_[2] = var21;
-                var2.unknown_0_ += 2;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
+                int packedCounterCheck = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[0] = packedCounterCheck >> 16;
+                condition->operands_4_.unknown_0_[1] = packedCounterCheck;
+                int comparisonMode = (parameters++)->ToInt();
+                condition->operands_4_.unknown_0_[2] = comparisonMode;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 79:
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_4_.unknown1_0_[0] = var2.unknown_4_;
-                var3->unknown_2_ = (arg2++)->ToInt();
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operands_4_.unknown1_0_[0] = parseState.packedOpcode_4_;
+                condition->operand_2_ = (parameters++)->ToInt();
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 91:
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_4_.unknown1_0_[0] = var2.unknown_4_;
-                var3->unknown_2_ = (arg2++)->ToInt();
-                var2.unknown_0_ += 1;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operands_4_.unknown1_0_[0] = parseState.packedOpcode_4_;
+                condition->operand_2_ = (parameters++)->ToInt();
+                parseState.parameterIndex_0_ += 1;
                 break;
             default:
-                var3->unknown_0_ = var2.unknown_8_;
-                var3->unknown_2_ = var2.unknown_4_;
+                condition->opcode_0_ = parseState.opcode_8_;
+                condition->operand_2_ = parseState.packedOpcode_4_;
                 break;
             }
 
-            var3->unknown_c_ = 0;
-            var0 = var3;
+            condition->pNext_c_ = 0;
+            lastCondition = condition;
         } else {
-            Struct_0205ec70* var22 = (Struct_0205ec70*)arg0->Allocate(sizeof(Struct_0205ec70));
-            if (var22 == 0) return;
-            if (*arg4 == 0) *arg4 = var22;
-            else var1->unknown_14_ = var22;
+            Struct_0205ec70* action = (Struct_0205ec70*)allocator->Allocate(sizeof(Struct_0205ec70));
+            if (action == 0) return;
+            if (*outActions == 0) *outActions = action;
+            else lastAction->pNext_14_ = action;
 
-            switch (var2.unknown_8_) {
+            switch (parseState.opcode_8_) {
             case 116: case 117: case 118: case 130: case 131: case 133: case 134: case 135: case 138:
             case 144: case 149: case 150: case 155: case 158: case 159: case 176: case 177: case 179:
             case 180: case 226: case 230: case 232:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                var22->unknown_4_.unknown1_0_[0] = (arg2++)->ToInt() >> 16;
-                var2.unknown_0_ += 1;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                action->operands_4_.unknown1_0_[0] = (parameters++)->ToInt() >> 16;
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 122: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                float var23 = (arg2++)->ToFloat();
-                float var24 = (arg2++)->ToFloat();
-                float var25 = (arg2++)->ToFloat();
-                var22->unknown_4_.unknown_0_[0] = (int)(var23 > 0 ? var23 * 4096.0f + 0.5f : var23 * 4096.0f - 0.5f);
-                var22->unknown_4_.unknown_0_[1] = (int)(var24 > 0 ? var24 * 4096.0f + 0.5f : var24 * 4096.0f - 0.5f);
-                var22->unknown_4_.unknown_0_[2] = (int)(var25 > 0 ? var25 * 4096.0f + 0.5f : var25 * 4096.0f - 0.5f);
-                var2.unknown_0_ += 3;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                float entryX = (parameters++)->ToFloat();
+                float entryY = (parameters++)->ToFloat();
+                float entryZ = (parameters++)->ToFloat();
+                action->operands_4_.unknown_0_[0] = (int)(entryX > 0 ? entryX * 4096.0f + 0.5f : entryX * 4096.0f - 0.5f);
+                action->operands_4_.unknown_0_[1] = (int)(entryY > 0 ? entryY * 4096.0f + 0.5f : entryY * 4096.0f - 0.5f);
+                action->operands_4_.unknown_0_[2] = (int)(entryZ > 0 ? entryZ * 4096.0f + 0.5f : entryZ * 4096.0f - 0.5f);
+                parseState.parameterIndex_0_ += 3;
                 break;
             }
             case 132: case 148: case 214:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                var22->unknown_4_.unknown1_0_[0] = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[1] = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[2] = (arg2++)->ToInt();
-                var2.unknown_0_ += 3;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                action->operands_4_.unknown1_0_[0] = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[1] = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[2] = (parameters++)->ToInt();
+                parseState.parameterIndex_0_ += 3;
                 break;
             case 123: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                float var26 = (arg2++)->ToFloat();
-                var22->unknown_4_.unknown1_0_[0] = (short)(var26 > 0 ? (short)(var26 * 4096.0f + 0.5f) : (short)(var26 * 4096.0f - 0.5f));
-                var2.unknown_0_ += 1;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                float entryFacing = (parameters++)->ToFloat();
+                action->operands_4_.unknown1_0_[0] = (short)(entryFacing > 0 ? (short)(entryFacing * 4096.0f + 0.5f) : (short)(entryFacing * 4096.0f - 0.5f));
+                parseState.parameterIndex_0_ += 1;
                 break;
             }
             case 108: case 109: case 136: case 152: case 153: case 154: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_4_.unknown1_0_[0] = var2.unknown_4_;
-                var22->unknown_4_.unknown1_0_[1] = (arg2++)->ToInt();
-                int var27 = (arg2++)->ToInt();
-                float var28 = 3.14159274f * var27 / 180.0f;
-                if (var28 > 3.14159274f * 2.0f) var28 -= 3.14159274f * 2.0f;
-                else if (var28 < 0.0f) var28 += 3.14159274f * 2.0f;
-                var22->unknown_2_.unknown_0_ = (int)(4096.0f * var28);
-                var2.unknown_0_ += 2;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operands_4_.unknown1_0_[0] = parseState.packedOpcode_4_;
+                action->operands_4_.unknown1_0_[1] = (parameters++)->ToInt();
+                int doorFacingDegrees = (parameters++)->ToInt();
+                float doorFacingRadians = 3.14159274f * doorFacingDegrees / 180.0f;
+                if (doorFacingRadians > 3.14159274f * 2.0f) doorFacingRadians -= 3.14159274f * 2.0f;
+                else if (doorFacingRadians < 0.0f) doorFacingRadians += 3.14159274f * 2.0f;
+                action->operand_2_.unknown_0_ = (int)(4096.0f * doorFacingRadians);
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 139:
             case 140:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_4_.unknown_0_[0] = (arg2++)->ToInt();
-                var2.unknown_0_ += 1;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operands_4_.unknown_0_[0] = (parameters++)->ToInt();
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 143: {
-                var22->unknown_0_ = var2.unknown_8_;
-                int var29 = (int)((arg2++)->ToFloat() * 4096.0f);
-                int var30 = (int)((arg2++)->ToFloat() * 4096.0f);
-                int var31 = (int)((arg2++)->ToFloat() * 4096.0f);
-                int var32 = (int)((arg2++)->ToFloat() * 4096.0f);
-                int var33 = (int)((arg2++)->ToFloat() * 4096.0f);
-                int var34 = (int)((arg2++)->ToFloat() * 4096.0f);
-                int var35 = (arg2++)->ToInt();
-                var22->unknown_2_.unknown_0_ = 1;
-                var22->unknown_4_.unknown_0_[0] = (unsigned short)var2.unknown_4_;
-                var22->unknown_4_.unknown_0_[1] = var29;
-                var22->unknown_4_.unknown_0_[2] = var30;
-                var22->unknown_4_.unknown_0_[3] = var31;
-                Struct_0205ec70* var36 = (Struct_0205ec70*)arg0->Allocate(sizeof(Struct_0205ec70));
-                var36->unknown_0_ = var22->unknown_0_;
-                var36->unknown_2_.unknown_0_ = 2;
-                var36->unknown_4_.unknown_0_[3] = var35;
-                var36->unknown_4_.unknown_0_[0] = var32;
-                var36->unknown_4_.unknown_0_[1] = var33;
-                var36->unknown_4_.unknown_0_[2] = var34;
-                var22->unknown_14_ = var36;
-                var22->unknown_18_ = 0;
-                var22 = var36;
-                var2.unknown_0_ += 7;
+                action->opcode_0_ = parseState.opcode_8_;
+                int boxMaxX = (int)((parameters++)->ToFloat() * 4096.0f);
+                int boxMaxY = (int)((parameters++)->ToFloat() * 4096.0f);
+                int boxMaxZ = (int)((parameters++)->ToFloat() * 4096.0f);
+                int boxMinX = (int)((parameters++)->ToFloat() * 4096.0f);
+                int boxMinY = (int)((parameters++)->ToFloat() * 4096.0f);
+                int boxMinZ = (int)((parameters++)->ToFloat() * 4096.0f);
+                int boxAngleDeg = (parameters++)->ToInt();
+                action->operand_2_.unknown_0_ = 1;
+                action->operands_4_.unknown_0_[0] = (unsigned short)parseState.packedOpcode_4_;
+                action->operands_4_.unknown_0_[1] = boxMaxX;
+                action->operands_4_.unknown_0_[2] = boxMaxY;
+                action->operands_4_.unknown_0_[3] = boxMaxZ;
+                Struct_0205ec70* secondAction = (Struct_0205ec70*)allocator->Allocate(sizeof(Struct_0205ec70));
+                secondAction->opcode_0_ = action->opcode_0_;
+                secondAction->operand_2_.unknown_0_ = 2;
+                secondAction->operands_4_.unknown_0_[3] = boxAngleDeg;
+                secondAction->operands_4_.unknown_0_[0] = boxMinX;
+                secondAction->operands_4_.unknown_0_[1] = boxMinY;
+                secondAction->operands_4_.unknown_0_[2] = boxMinZ;
+                action->pNext_14_ = secondAction;
+                action->nextDeferredAction_18_ = 0;
+                action = secondAction;
+                parseState.parameterIndex_0_ += 7;
                 break;
             }
             case 156:
             case 157: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                int var37 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[0] = var37 >> 16;
-                var22->unknown_4_.unknown1_0_[1] = var37;
-                var2.unknown_0_ += 1;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                int packedItemSwap = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[0] = packedItemSwap >> 16;
+                action->operands_4_.unknown1_0_[1] = packedItemSwap;
+                parseState.parameterIndex_0_ += 1;
                 break;
             }
             case 167: case 168: case 169: case 171: case 172: case 174: case 196: case 200: case 201:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown1_0_ = var2.unknown_4_;
-                var22->unknown_4_.unknown2_0_[0] = (arg2++)->ToInt() >> 16;
-                var2.unknown_0_ += 1;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown1_0_ = parseState.packedOpcode_4_;
+                action->operands_4_.unknown2_0_[0] = (parameters++)->ToInt() >> 16;
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 178: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown1_0_ = var2.unknown_4_;
-                int var38 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown2_0_[0] = var38 >> 16;
-                var22->unknown_4_.unknown2_0_[1] = var38;
-                var22->unknown_4_.unknown1_0_[1] = (arg2++)->ToInt();
-                int var39 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown2_0_[4] = var39 >> 16;
-                var2.unknown_0_ += 3;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown1_0_ = parseState.packedOpcode_4_;
+                int packedMapTypeAndQuality = (parameters++)->ToInt();
+                action->operands_4_.unknown2_0_[0] = packedMapTypeAndQuality >> 16;
+                action->operands_4_.unknown2_0_[1] = packedMapTypeAndQuality;
+                action->operands_4_.unknown1_0_[1] = (parameters++)->ToInt();
+                int packedMapLocation = (parameters++)->ToInt();
+                action->operands_4_.unknown2_0_[4] = packedMapLocation >> 16;
+                parseState.parameterIndex_0_ += 3;
                 break;
             }
             case 188: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                int var40 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[0] = var40 >> 16;
-                var22->unknown_4_.unknown1_0_[1] = var40;
-                int var41 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[2] = var41;
-                var2.unknown_0_ += 2;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                int packedCounterChange = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[0] = packedCounterChange >> 16;
+                action->operands_4_.unknown1_0_[1] = packedCounterChange;
+                int counterOperation = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[2] = counterOperation;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 189:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown1_0_ = (unsigned short)var2.unknown_4_ != 0;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown1_0_ = (unsigned short)parseState.packedOpcode_4_ != 0;
                 break;
             case 190: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                int var42 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[0] = var42 >> 16;
-                var22->unknown_4_.unknown1_0_[1] = var42;
-                int var43 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[2] = var43;
-                var2.unknown_0_ += 2;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                int packedCounterAndRandomLow = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[0] = packedCounterAndRandomLow >> 16;
+                action->operands_4_.unknown1_0_[1] = packedCounterAndRandomLow;
+                int randomHigh = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[2] = randomHigh;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 195:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown1_0_ = var2.unknown_4_;
-                var22->unknown_4_.unknown2_0_[0] = (arg2++)->ToInt() >> 16;
-                var2.unknown_0_ += 1;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown1_0_ = parseState.packedOpcode_4_;
+                action->operands_4_.unknown2_0_[0] = (parameters++)->ToInt() >> 16;
+                parseState.parameterIndex_0_ += 1;
                 break;
             case 207: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                int var44 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[0] = var44 >> 16;
-                var22->unknown_4_.unknown1_0_[1] = var44;
-                int var45 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[2] = var45 >> 16;
-                var22->unknown_4_.unknown1_0_[3] = var45;
-                var2.unknown_0_ += 2;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                int packedFirstNPCIndices = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[0] = packedFirstNPCIndices >> 16;
+                action->operands_4_.unknown1_0_[1] = packedFirstNPCIndices;
+                int packedLastNPCIndices = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[2] = packedLastNPCIndices >> 16;
+                action->operands_4_.unknown1_0_[3] = packedLastNPCIndices;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 213: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_4_.unknown1_0_[0] = var2.unknown_4_;
-                int var46 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[1] = var46 >> 16;
-                var22->unknown_4_.unknown1_0_[2] = var46;
-                int var47 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[3] = var47;
-                var2.unknown_0_ += 2;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operands_4_.unknown1_0_[0] = parseState.packedOpcode_4_;
+                int packedCureAndRecoveryAmount = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[1] = packedCureAndRecoveryAmount >> 16;
+                action->operands_4_.unknown1_0_[2] = packedCureAndRecoveryAmount;
+                int recoveryTargetMode = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[3] = recoveryTargetMode;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 215: {
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
-                int var48 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[0] = var48 >> 16;
-                var22->unknown_4_.unknown1_0_[1] = var48;
-                int var49 = (arg2++)->ToInt();
-                var22->unknown_4_.unknown1_0_[2] = var49 >> 16;
-                var22->unknown_4_.unknown1_0_[3] = var49;
-                var2.unknown_0_ += 2;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
+                int packedFirstStopIds = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[0] = packedFirstStopIds >> 16;
+                action->operands_4_.unknown1_0_[1] = packedFirstStopIds;
+                int packedLastStopIds = (parameters++)->ToInt();
+                action->operands_4_.unknown1_0_[2] = packedLastStopIds >> 16;
+                action->operands_4_.unknown1_0_[3] = packedLastStopIds;
+                parseState.parameterIndex_0_ += 2;
                 break;
             }
             case 220:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = (var2.unknown_4_ & 0xff00) >> 8;
-                var22->unknown_4_.unknown2_0_[0] = var2.unknown_4_;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = (parseState.packedOpcode_4_ & 0xff00) >> 8;
+                action->operands_4_.unknown2_0_[0] = parseState.packedOpcode_4_;
                 break;
             default:
-                var22->unknown_0_ = var2.unknown_8_;
-                var22->unknown_2_.unknown_0_ = var2.unknown_4_;
+                action->opcode_0_ = parseState.opcode_8_;
+                action->operand_2_.unknown_0_ = parseState.packedOpcode_4_;
                 break;
             }
 
-            var22->unknown_14_ = 0;
-            var22->unknown_18_ = 0;
-            var1 = var22;
+            action->pNext_14_ = 0;
+            action->nextDeferredAction_18_ = 0;
+            lastAction = action;
         }
 
-        var2.unknown_0_++;
+        parseState.parameterIndex_0_++;
     }
 }

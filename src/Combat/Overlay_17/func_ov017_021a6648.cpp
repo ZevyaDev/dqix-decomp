@@ -27,7 +27,7 @@ struct Struct_ov017_021a6648_2 {
 };
 struct Struct_ov017_021a6648_3 {
     char animName_0_[0x10]; unsigned char animationFlags_10_;
-    unsigned char isFixedView_11_0_:1, isViewRelative_11_1_:1, isClipped_11_2_:1, unknown_11_3_:1, unknown_11_4_:1, unknown_11_5_:1, unknown_11_6_:1, unknown_11_7_:1;
+    unsigned char isFixedView_11_0_:1, isViewRelative_11_1_:1, isClipped_11_2_:1, isLoopDisabled_11_3_:1, isLifetimeOverridden_11_4_:1, isKeptAlive_11_5_:1, isWrappedWithShip_11_6_:1, isWrappedWithStarflight_11_7_:1;
     short startDelay_12_, parentObjectIndex_14_, parentBoneIndex_16_, lifetime_18_, soundEffectIndex_1a_, soundEffectTime_1c_, unknown_1e_;
     int velocityX_20_, velocityY_24_, velocityZ_28_; Vector3i position_2c_;
     int rotationX_38_, rotationY_3c_, rotationZ_40_; Vector3i scale_44_;
@@ -115,8 +115,8 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         params.position_2c_.x = 0; params.position_2c_.y = 0; params.position_2c_.z = 0;
         params.rotationX_38_ = 0; params.rotationY_3c_ = 0; params.rotationZ_40_ = 0;
         params.scale_44_.x = 0x1000; params.scale_44_.y = 0x1000; params.scale_44_.z = 0x1000;
-        params.isFixedView_11_0_ = 0; params.isViewRelative_11_1_ = 0; params.isClipped_11_2_ = 1; params.unknown_11_3_ = 0;
-        params.unknown_11_4_ = 0; params.unknown_11_5_ = 0; params.unknown_11_6_ = 0; params.unknown_11_7_ = 0;
+        params.isFixedView_11_0_ = 0; params.isViewRelative_11_1_ = 0; params.isClipped_11_2_ = 1; params.isLoopDisabled_11_3_ = 0;
+        params.isLifetimeOverridden_11_4_ = 0; params.isKeptAlive_11_5_ = 0; params.isWrappedWithShip_11_6_ = 0; params.isWrappedWithStarflight_11_7_ = 0;
         if (task->arrivalKind_c_ == 2) sprintf(params.animName_0_, gArrivalEffectAnimationName_ov017_021d7778);
         else sprintf(params.animName_0_, data_ov017_021d777a);
         params.position_2c_ = currentLeader->obj3D_.position_;

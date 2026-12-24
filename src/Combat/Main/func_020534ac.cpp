@@ -28,7 +28,7 @@ struct Struct_020534ac;
 
 struct TextureVRAMArea_0203d028;
 
-extern "C" void func_0205308c(void* arg0, int arg1);
+extern "C" void QueueGestureFileLoads_0205308c(void* gameObject, int gestureId);
 
 // USA: func_020534ac
 extern "C" ARM void func_020534ac(char* arg0) {
@@ -75,7 +75,7 @@ extern "C" ARM void func_020534ac(char* arg0) {
     if (*(unsigned char*)(arg0 + (IS_JPN ? 0x17a : 0x186)) != 0) {
         signed char var7 = *(signed char*)(arg0 + (IS_JPN ? 0x171 : 0x17d));
         char* var8 = arg0 + (var7 + 1);
-        func_0205308c(arg0, *(signed char*)(var8 + 0x100 + (IS_JPN ? 0x6c : 0x78)));
+        QueueGestureFileLoads_0205308c(arg0, *(signed char*)(var8 + 0x100 + (IS_JPN ? 0x6c : 0x78)));
         *(unsigned char*)(arg0 + (IS_JPN ? 0x17a : 0x186)) = 0;
     }
 }

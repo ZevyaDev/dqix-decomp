@@ -41,71 +41,71 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov017_021bacd8 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    int unknown_8_;
+    int step_8_;
     SafeAllocator allocator_c_;
     void* pInn_20_;
 };
 
-// USA: func_ov017_021bacd8
-extern "C" ARM void func_ov017_021bacd8(Struct_ov017_021bacd8* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned int* var1 = ((unsigned int*)GetGameResources());
-    GameObject* var2 = var0->GetUnknownGameObject();
-    int var3 = GetFollowCamera_020100f8((char*)var0);
-    SetFlags04((GameResources*)var1, 0xc0);
-    DisablePlayerControl_020397cc((struct Struct_02018300_3*)var2, 1);
-    SetCameraFlags_020a28a0((unsigned char*)var3, 3);
-    int var4 = (int)var0->GetTickCount();
-    if (var4 < 0) {
-        var4 = 1;
+// USA: UpdateInnTask_ov017_021bacd8
+extern "C" ARM void UpdateInnTask_ov017_021bacd8(Struct_ov017_021bacd8* innTask) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned int* gameResources = ((unsigned int*)GetGameResources());
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    int camera = GetFollowCamera_020100f8((char*)gameState);
+    SetFlags04((GameResources*)gameResources, 0xc0);
+    DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
+    SetCameraFlags_020a28a0((unsigned char*)camera, 3);
+    int tickCount = (int)gameState->GetTickCount();
+    if (tickCount < 0) {
+        tickCount = 1;
     }
-    int var5 = arg0->unknown_8_;
-    if (var5 == 0) {
+    int step = innTask->step_8_;
+    if (step == 0) {
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021bacd8_62524);
-        void* var6 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021bacd8_62524);
-        if (var6 == NULL) {
+        void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021bacd8_62524);
+        if (bufferStart == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            innTask->isFinished_1_ = 1;
             return;
         }
-        arg0->allocator_c_.CreateTypeA(var6, Enum_ov017_021bacd8_62524);
-        arg0->allocator_c_.Reset();
-        void* var7 = arg0->allocator_c_.Allocate(Enum_ov017_021bacd8_1020);
-        arg0->pInn_20_ = var7;
-        if (var7 == NULL) {
+        innTask->allocator_c_.CreateTypeA(bufferStart, Enum_ov017_021bacd8_62524);
+        innTask->allocator_c_.Reset();
+        void* inn = innTask->allocator_c_.Allocate(Enum_ov017_021bacd8_1020);
+        innTask->pInn_20_ = inn;
+        if (inn == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            innTask->isFinished_1_ = 1;
             return;
         }
         func_020a1df8(3);
-        ResetInn_ov003_0215c650(arg0->pInn_20_);
-        CreateInnAllocators_ov003_0215c568(arg0->pInn_20_, &arg0->allocator_c_);
-        arg0->unknown_8_ += 1;
+        ResetInn_ov003_0215c650(innTask->pInn_20_);
+        CreateInnAllocators_ov003_0215c568(innTask->pInn_20_, &innTask->allocator_c_);
+        innTask->step_8_ += 1;
         return;
     }
-    if (var5 == 1) {
+    if (step == 1) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-            func_ov003_0215caa4(arg0->pInn_20_);
+            func_ov003_0215caa4(innTask->pInn_20_);
         }
-        if (UpdateInn_ov003_0215c924(arg0->pInn_20_, var4) != 0) {
-            arg0->unknown_8_ += 1;
+        if (UpdateInn_ov003_0215c924(innTask->pInn_20_, tickCount) != 0) {
+            innTask->step_8_ += 1;
         }
         return;
     }
-    if (var5 == 2) {
-        CloseInn_ov003_0215c800(arg0->pInn_20_);
-        arg0->unknown_8_ += 1;
+    if (step == 2) {
+        CloseInn_ov003_0215c800(innTask->pInn_20_);
+        innTask->step_8_ += 1;
         return;
     }
-    if (var5 != 3) {
+    if (step != 3) {
         return;
     }
-    func_ov017_021bac8c((struct Struct_ov017_021bac8c*)arg0);
-    ClearFlags04((GameResources*)var1, 0xc0);
-    EnablePlayerControl_020397c0(var2);
-    ClearCameraFlags_020a28b0((unsigned char*)var3, 3);
+    func_ov017_021bac8c((struct Struct_ov017_021bac8c*)innTask);
+    ClearFlags04((GameResources*)gameResources, 0xc0);
+    EnablePlayerControl_020397c0(currentLeader);
+    ClearCameraFlags_020a28b0((unsigned char*)camera, 3);
     LoadFileTables_020a0c0c();
-    arg0->unknown_1_ = 1;
+    innTask->isFinished_1_ = 1;
 }

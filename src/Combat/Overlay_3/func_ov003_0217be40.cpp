@@ -11,7 +11,7 @@ extern Script::OpcodeLookupEntry data_ov003_02180bc8[];
 
 struct Struct_ov003_0217be40 {
 	char unknown_0_[0x12d];
-	signed char legacyBossId_12d_;
+	signed char legacyBossID_12d_;
 	char unknown_12e_[0x13c - 0x12e];
 	int enemyAppearanceScriptLoadTaskId_13c_;
 	unsigned char state_140_;
@@ -25,8 +25,8 @@ extern "C" ARM void LoadEnemyAppearanceScript_ov003_0217be40(struct Struct_ov003
 
 	if (legacyBossMapGift->step_141_ == 0) {
 		GameState::GetInstance();
-		if (legacyBossMapGift->legacyBossId_12d_ >= 0) {
-			data_ov003_02180cd0 = legacyBossMapGift->legacyBossId_12d_;
+		if (legacyBossMapGift->legacyBossID_12d_ >= 0) {
+			data_ov003_02180cd0 = legacyBossMapGift->legacyBossID_12d_;
 			legacyBossMapGift->enemyAppearanceScriptLoadTaskId_13c_ = backgroundLoader->QueueLoadFile(gEnemyAppearanceScriptPath_ov003_02180bd8, NULL);
 			SetBrightness(gameResources, -16, 10);
 			legacyBossMapGift->step_141_++;

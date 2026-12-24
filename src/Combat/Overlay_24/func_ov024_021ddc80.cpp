@@ -13,7 +13,7 @@ extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, in
 struct Struct_ov024_021ddc80_5;
 extern "C" void* func_ov024_021e8cfc(struct Struct_ov024_021ddc80_5* arg0, void* arg1, int arg2, int arg3);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
@@ -52,7 +52,7 @@ extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int
 	}
 	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var6) return 0;
-	func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var3);
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var3);
 	if (var3 != 0) {
 		AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var3);
 	}

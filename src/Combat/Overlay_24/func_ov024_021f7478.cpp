@@ -38,7 +38,7 @@ struct Struct_ov024_021f68c8 {
 struct Struct_ov024_021f7478_8 {
     char unknown_0_[0x3b];
     unsigned char unknown_3b_0_ : 3;
-    unsigned char unknown_3b_3_ : 1;
+    unsigned char isCoupDeGraceReady_3b_3_ : 1;
 };
 
 struct Struct_ov024_021f7478_9 {
@@ -355,7 +355,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
     entry->unknown_3_ = 0;
     tacticAI->candidateCount_174_++;
 
-    if (((struct Struct_ov024_021f7478_8*)actor->pCurrentStats_138_)->unknown_3b_3_) {
+    if (((struct Struct_ov024_021f7478_8*)actor->pCurrentStats_138_)->isCoupDeGraceReady_3b_3_) {
         int vocationActionId = func_ov000_02159cb4((int)tacticAI->pBattle_0_, actor->objectIndex_4_);
         if (vocationActionId != 0) {
             struct Struct_ov024_021f7478_6* vocationEntry = &candidates[tacticAI->candidateCount_174_];

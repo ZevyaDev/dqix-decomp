@@ -4,8 +4,8 @@
 #include "World/Object3D.h"
 
 // USA: InitCharacterModel_ov023_021e4e8c
-extern "C" ARM void InitCharacterModel_ov023_021e4e8c(void* model) {
-	char *modelBytes = (char*)model;
+extern "C" ARM void InitCharacterModel_ov023_021e4e8c(void* characterModel) {
+	char *modelBytes = (char*)characterModel;
 	modelBytes[0xc11] = 0;
 	for (int part = 0; part < 10; part++) {
 		((Object3D*)(modelBytes + part * 0xac))->Initialize();

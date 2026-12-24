@@ -7,7 +7,7 @@ extern "C" int func_0208824c(unsigned char* arg0);
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
 extern "C" int HasEnemyTrait_ov000_02156068(void* battle, int combatantIndex, int kind, int traitType);
-extern "C" void func_ov024_021fd088(void* arg0, float arg1, int arg2);
+extern "C" void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect);
 struct Struct_ov024_021fd1bc;
 extern "C" void func_ov024_021fe6b4(struct Struct_ov024_021fd1bc* arg0, int arg1);
 
@@ -63,5 +63,5 @@ extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
 	}
 	if (var4 > 100.0f) var4 = 100.0f;
 	func_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 1);
-	func_ov024_021fd088(arg0, var4, 3);
+	AppendStatusChanceEffect_ov024_021fd088(arg0, var4, 3);
 }

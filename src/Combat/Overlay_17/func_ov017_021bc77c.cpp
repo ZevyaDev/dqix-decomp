@@ -418,7 +418,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             guestFlagManager = func_0205ec34();
             resources = GetGameResources();
             unsigned char* eventTaskBytes = RES_PTR(resources, 734);
-            unsigned char var38 = 0;
+            unsigned char isQuestersRestLevelApplied = 0;
             unsigned short zoneId = *zone;
             if (!IsLocalWirelessGuest_0202c540(wireless)) { isReceivedEventStarted = 0; goto checked; }
             if (eventTask->hostSyncType_13c_ != 1) { isReceivedEventStarted = 0; goto checked; }
@@ -434,14 +434,14 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
                     goto checked;
                 }
             }
-            int var41 = IsGuestZoneReloadNeeded_ov017_0219bddc(&var38);
-            if (var41) {
+            int isReloadNeeded = IsGuestZoneReloadNeeded_ov017_0219bddc(&isQuestersRestLevelApplied);
+            if (isReloadNeeded) {
                 func_ov017_0219bf04(0, 1);
                 eventTaskBytes[Enum_ov017_021bc77c_268] = 1;
             }
             unsigned char* fieldReloadTask = RES_PTR(resources, b58);
             if (fieldReloadTask[2]) {
-                if (var41) {
+                if (isReloadNeeded) {
                     func_ov017_021c178c(fieldReloadTask);
                     isReceivedEventStarted = 0;
                     goto checked;
@@ -454,10 +454,10 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
                 isReceivedEventStarted = 0;
                 goto checked;
             }
-            if (!var41) {
+            if (!isReloadNeeded) {
                 ClearFlags00(resources, 0x10);
             }
-            isReceivedEventStarted = var41 == 0;
+            isReceivedEventStarted = isReloadNeeded == 0;
         }
     checked:
         if (isReceivedEventStarted) {

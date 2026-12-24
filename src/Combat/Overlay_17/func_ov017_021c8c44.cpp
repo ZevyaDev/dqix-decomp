@@ -35,10 +35,10 @@ extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int in
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void SetPartyMemberPanelFlags_0202738c(void* subScreenDisplay, int isSet, int flagBits, int memberIndex);
 extern "C" void HidePartyMemberPanels_02027304(void* subScreenDisplay, int memberIndex);
-extern "C" void func_ov017_021b86f8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void CancelBattleJoin_ov017_021b86f8(void* battleManager, int battleId, int isMessageShown, int isFieldMonsterKept);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c(void);
-extern "C" void RemoveBattleJoinRecord_0207da7c(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
+extern "C" void RemoveBattleJoinRecord_0207da7c(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" void func_ov017_021a33e0(void* arg0, int arg1);
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3* member, unsigned short battleId, int isForced);
 extern "C" void LinkPartyFollowers_ov017_021907dc(int gameResources, int leaderIndex, int resumeFollowing, int updatePlayerControl, int clearFollowTrails);
@@ -71,9 +71,9 @@ extern "C" ARM void HandleBattleReturnPacket_ov017_021c8c44(int protagonistObjec
     }
 
 #if defined(jpn)
-    func_ov017_021b86f8(*(void**)(gameResources + 0x3508), fieldMonsterId, 1, isFieldMonsterKept);
+    CancelBattleJoin_ov017_021b86f8(*(void**)(gameResources + 0x3508), fieldMonsterId, 1, isFieldMonsterKept);
 #else
-    func_ov017_021b86f8(*(void**)(gameResources + 0x3718), fieldMonsterId, 1, isFieldMonsterKept);
+    CancelBattleJoin_ov017_021b86f8(*(void**)(gameResources + 0x3718), fieldMonsterId, 1, isFieldMonsterKept);
 #endif
 
     if (IsNotLocalWirelessGuest_0202c508(wireless)) {

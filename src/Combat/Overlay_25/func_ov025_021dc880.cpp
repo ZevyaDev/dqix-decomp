@@ -3,7 +3,7 @@
 
 extern "C" void* func_ov000_02163524(void* arg0);
 extern "C" void* GetMessageWindow_020421a0(void);
-extern "C" void func_ov000_0216dbf0(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(void* camera, int objectIndices, int objectCount, int isHighView);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
@@ -29,9 +29,9 @@ extern "C" ARM void func_ov025_021dc880(unsigned char* arg0) {
 
     if (_ZZ21inline_ov025_021dcf14vE1s.unknown_8_ == 0) {
 #if defined(jpn)
-        func_ov000_0216dbf0(arg0 + 0xb94, 0, 0, 0);
+        AimBattleCameraAtObjects_ov000_0216dbf0(arg0 + 0xb94, 0, 0, 0);
 #else
-        func_ov000_0216dbf0(arg0 + 0xc18, 0, 0, 0);
+        AimBattleCameraAtObjects_ov000_0216dbf0(arg0 + 0xc18, 0, 0, 0);
 #endif
         SetObjectsVisibleBySelector_ov000_021626a0(arg0, 4, 1);
         CloseMessageWindow_02043124(var0);

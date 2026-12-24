@@ -23,10 +23,10 @@ struct EffectParams_02078398_2 {
     unsigned char isViewRelative_11_1_ : 1;
     unsigned char isClipped_11_2_ : 1;
     unsigned char unknown_11_3_ : 1;
-    unsigned char unknown_11_4_ : 1;
-    unsigned char unknown_11_5_ : 1;
-    unsigned char unknown_11_6_ : 1;
-    unsigned char unknown_11_7_ : 1;
+    unsigned char isLifetimeOverridden_11_4_ : 1;
+    unsigned char isKeptAlive_11_5_ : 1;
+    unsigned char isWrappedWithShip_11_6_ : 1;
+    unsigned char isWrappedWithStarflight_11_7_ : 1;
     short startDelay_12_;
     short parentObjectIndex_14_;
     short parentBoneIndex_16_;

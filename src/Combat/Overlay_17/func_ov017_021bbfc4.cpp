@@ -35,7 +35,7 @@ struct GroundAttributes_0204bd7c;
 struct Struct_02071488 {
     unsigned char unknown_0_, storyStep_1_;
     char unknown_2_[2];
-    unsigned char unknown_4_, unknown_5_, isSentToGuests_6_, unknown_7_, isQuestEvent_8_;
+    unsigned char unknown_4_, hasPosition_5_, isSentToGuests_6_, unknown_7_, isQuestEvent_8_;
     char unknown_9_[3];
     unsigned short syncEventId_c_, zoneId_e_;
     char unknown_10_[0x34];
@@ -68,7 +68,7 @@ struct Struct_ov017_021bbfc4_5 {
     char unknown_fe_[3];
     unsigned char isMainScreenFaded_101_, unknown_102_;
     char unknown_103_[3];
-    unsigned char unknown_106_;
+    unsigned char isScriptFinished_106_;
     char unknown_107_[0xf];
     signed char starterMemberIndex_116_;
     char unknown_117_;
@@ -180,7 +180,7 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
         }
         memcpy(&eventTask->position_54_, &eventTask->zoneEntryEvent_a0_.position_1c_, 12);
         eventTask->facing_60_ = eventTask->zoneEntryEvent_a0_.facing_28_;
-        eventTask->eventEntry_c_.unknown_5_ = 1;
+        eventTask->eventEntry_c_.hasPosition_5_ = 1;
         if (eventTask->zoneEntryEvent_a0_.eventZoneId_2a_ != zone->currentZoneID_) {
             backgroundLoader->RemoveTask(eventTask->loadTaskId_74_);
             Struct_ov017_021bbfc4_2* zoneEntry = GetZoneEntry_0200fd0c(gameState);
@@ -288,7 +288,7 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
         eventTask->isMainScreenFaded_101_ = 1;
         eventTask->unknown_102_ = 1;
     }
-    if (eventTask->isChainedEvent_fd_ && eventTask->unknown_106_) eventTask->unknown_106_ = 0;
+    if (eventTask->isChainedEvent_fd_ && eventTask->isScriptFinished_106_) eventTask->isScriptFinished_106_ = 0;
     eventTask->isChainedEvent_fd_ = 0;
     return TestFlags00(gameResources, 0x1000) ? 13 : 12;
 }

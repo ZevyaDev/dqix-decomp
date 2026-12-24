@@ -15,7 +15,7 @@ struct Struct_ov024_021dd968_2 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 struct Struct_ov024_021dd968_3 { char unknown_0_[0x30]; short unknown_30_; };
 
 extern "C" int func_ov024_021e97f4(struct Struct_ov024_021dd968_2* arg0, int arg1, struct Struct_ov024_021dd968_3* arg2, unsigned char arg3, signed char arg4, unsigned char arg5, unsigned char arg6);
-extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2);
+extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 
 // USA: ApplySpellResistanceBuffEffect_ov024_021dd968
 extern "C" ARM void* ApplySpellResistanceBuffEffect_ov024_021dd968(struct Struct_ov024_021dd968_2* arg0, int arg1, int arg2, struct Struct_ov024_021dd968_3* arg3, int arg4, int arg5, unsigned char arg6) {
@@ -37,7 +37,7 @@ extern "C" ARM void* ApplySpellResistanceBuffEffect_ov024_021dd968(struct Struct
 	void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var5) return 0;
 	unsigned short var6 = func_ov024_021e97f4(arg0, arg2, arg3, var3, var2, var1, arg6);
-	func_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var6);
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var6);
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var6);
 	struct Struct_ov024_021dd968* var7 = (struct Struct_ov024_021dd968*)((char*)arg0->pTarget_c_ + 0x1c);
 	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, var7->unknown_0_7_ != 0);

@@ -38,7 +38,7 @@ extern "C" void func_0202c718(LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" Struct_0207da94* GetBattleJoinTable_0207d78c(void);
 extern "C" void func_ov017_0218d500(void* arg0);
-extern "C" void func_0207da94(Struct_0207da94* arg0, int arg1);
+extern "C" void RemoveMemberFromBattleJoinTable_0207da94(Struct_0207da94* record, int memberIndex);
 extern "C" Struct_020e3544* GetWirelessLockTable_020e2ff8(void);
 extern "C" void func_020e3544(Struct_020e3544* arg0, int arg1);
 extern "C" Struct_020e3b08* GetEventSyncTable_020e3808(void);
@@ -51,7 +51,7 @@ extern "C" unsigned short func_ov017_021b8480(void* arg0);
 struct Struct_ov017_021905b8 {
     char unknown_0_[6];
     signed char senderId_6_;
-    unsigned char isReceiving_7_;
+    unsigned char isReceivingRecord_7_;
     unsigned char byteOffset_8_;
     signed char recordIndex_9_;
 };
@@ -103,7 +103,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
         RemoveLocalWirelessPlayer_0202c21c(wireless, playerIndex);
     }
     RemovePartyMember_ov017_02190264(gameResources, playerIndex);
-    func_0207da94(battleJoinTable, (unsigned char)playerIndex);
+    RemoveMemberFromBattleJoinTable_0207da94(battleJoinTable, (unsigned char)playerIndex);
 
 #if defined(jpn)
     Struct_ov017_021905b8* receiveSlot = (Struct_ov017_021905b8*)((char*)gameState + 0x7280);
@@ -114,7 +114,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
         if (receiveSlot->senderId_6_ == playerIndex) {
             VectorizedMemset(receiveSlot, 0, 6);
             receiveSlot->senderId_6_ = -1;
-            receiveSlot->isReceiving_7_ = 0;
+            receiveSlot->isReceivingRecord_7_ = 0;
             receiveSlot->byteOffset_8_ = 0;
             receiveSlot->recordIndex_9_ = -1;
             break;

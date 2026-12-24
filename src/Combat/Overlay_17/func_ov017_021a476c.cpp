@@ -133,7 +133,7 @@ extern "C" Struct_ov017_021a476c_4* GetNPCData_02040528(int* npc);
 extern "C" Struct_ov017_021a476c_5* GetNPCPlacement_02040538(NPC_0203e0a0* npc);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
-extern "C" int func_0203402c(Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84* outPosition, NPC_0203de84_2* npc);
 extern "C" short GetAngleToTarget_ov017_021a4700(Struct_ov009_0218aa28* position, int facing, Struct_ov009_0218aa28* targetPosition);
@@ -190,7 +190,7 @@ extern "C" ARM void UpdateInteractionTarget_ov017_021a476c(Struct_ov017_021a476c
             if (IsPerformingGesture_020535c8((signed char*)currentLeader)) {
                 return;
             }
-            if (func_0203402c((Struct_0203402c*)currentLeader)) {
+            if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader)) {
                 return;
             }
             if (npcData != NULL && placement != NULL) {

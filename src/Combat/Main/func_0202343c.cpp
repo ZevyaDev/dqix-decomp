@@ -35,7 +35,7 @@ extern "C" void MoveHeldNoticesToQueue_02093a98(char *noticeQueueBytes);
 extern "C" int DrawTreasureMapInfo_020e0a78(void *display);
 extern "C" void func_020e0f74(void *arg0);
 extern "C" void func_02026f34(void *arg0);
-extern "C" void func_020235c8(Struct_0202343c_3 *arg0);
+extern "C" void DrawMapDisplay_020235c8(Struct_0202343c_3 *subScreenDisplay);
 extern "C" void func_02027438(Struct_0202343c_4 *arg0);
 
 struct SubScreenDisplay_0202343c_5 {
@@ -77,7 +77,7 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
         func_020e0f74(display);
     } else {
         func_02026f34(display);
-        func_020235c8(static_cast<Struct_0202343c_3 *>(display));
+        DrawMapDisplay_020235c8(static_cast<Struct_0202343c_3 *>(display));
     }
     if (func_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {
         subScreenDisplay->isSubScreenFadeInHeld_9c6_          = 0;

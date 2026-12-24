@@ -121,7 +121,7 @@ extern "C" void func_ov023_021f9da0(void*, unsigned char);
 extern "C" void ShowPlayerRecords_ov004_02169b4c(void*);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
 
-extern struct Struct_ov004_0216920c_4* gBattleRecordsMenu_ov004_02171030;
+extern struct Struct_ov004_0216920c_4* gPalsMenu_ov004_02171030;
 
 #if defined(jpn)
 extern "C" Struct_ov004_0216920c_8* func_ov004_02168f08(void*, int);
@@ -141,7 +141,7 @@ extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 
 // USA: RefreshPalsList_ov004_0216920c
 extern "C" ARM int RefreshPalsList_ov004_0216920c(struct Struct_ov004_0216920c_5* menu) {
-    struct Struct_ov004_0216920c_2* palsList = gBattleRecordsMenu_ov004_02171030->pPalsList_190_;
+    struct Struct_ov004_0216920c_2* palsList = gPalsMenu_ov004_02171030->pPalsList_190_;
     if (!palsList) return 0;
     Struct_ov004_0216920c_8* grid = func_ov023_021f6524(menu, 0x64);
     short page = grid->page_5c_;
@@ -159,7 +159,7 @@ extern "C" ARM int RefreshPalsList_ov004_0216920c(struct Struct_ov004_0216920c_5
 #if defined(jpn)
             nameLabel->pText_20_ = palRecord->name_6_;
 #else
-            struct Struct_ov004_0216920c_3* nameBuffer = &gBattleRecordsMenu_ov004_02171030->nameBuffers_0_[i];
+            struct Struct_ov004_0216920c_3* nameBuffer = &gPalsMenu_ov004_02171030->nameBuffers_0_[i];
             func_02042764(palRecord->name_6_, nameBuffer, 1);
             nameLabel->pText_20_ = nameBuffer;
 #endif
@@ -187,7 +187,7 @@ extern "C" ARM int RefreshPalsList_ov004_0216920c(struct Struct_ov004_0216920c_5
         func_ov023_021f9da0(grid, 0);
     }
     func_ov023_021f65d4(menu, 0x14, 4);
-    gBattleRecordsMenu_ov004_02171030->isOwnRecordsShown_198_ = 0;
+    gPalsMenu_ov004_02171030->isOwnRecordsShown_198_ = 0;
     ShowPlayerRecords_ov004_02169b4c(menu);
     grid->inline_ov004_0216920c_51(3);
     Struct_ov004_0216920c_8* firstNameLabel = FindMenuTextLabel_ov004_02168a6c(menu, 0xc8);

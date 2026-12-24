@@ -76,13 +76,13 @@ struct Struct_ov023_021f0a5c {
 };
 #if defined(jpn)
 struct Struct_02092e0c {
-    char unknown_0_[0x10]; void* pNoun_10_; char unknown_14_[0x868 - 0x14]; int isOpen_868_;
+    char unknown_0_[0x10]; void* pTargetNoun_10_; char unknown_14_[0x868 - 0x14]; int isOpen_868_;
     char unknown_86c_[0x17e2 - 0x86c]; unsigned char hasTextSound_17e2_;
     char unknown_17e3_[0x17fb - 0x17e3]; unsigned char hasNextPageMarker_19ca_;
 };
 #else
 struct Struct_02092e0c {
-    char unknown_0_[0x10]; void* pNoun_10_; char unknown_14_[0x998 - 0x14]; int isOpen_998_;
+    char unknown_0_[0x10]; void* pTargetNoun_10_; char unknown_14_[0x998 - 0x14]; int isOpen_998_;
     char unknown_99c_[0x19b2 - 0x99c]; unsigned char hasTextSound_19b2_;
     char unknown_19b3_[0x19ca - 0x19b3]; unsigned char hasNextPageMarker_19ca_;
 };
@@ -270,7 +270,7 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
             }
             strcat(levelUpText, addTag);
             InitPartyMemberNoun_020e4bf4(levelUpNoun, levelUpMemberIndex);
-            messageWindow->pNoun_10_ = levelUpNoun;
+            messageWindow->pTargetNoun_10_ = levelUpNoun;
             StartMessage_0204500c(messageWindow, levelUpText, 1, 0xe3);
             messageWindow->hasTextSound_19b2_ = 0;
             messageWindow->isOpen_998_ = 1;
@@ -302,7 +302,7 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
                 sprintf(attributesText, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x26));
                 strcat(attributesText, addTag);
                 InitPartyMemberNoun_020e4bf4(attributesNoun, attributesMemberIndex);
-                messageWindow->pNoun_10_ = attributesNoun;
+                messageWindow->pTargetNoun_10_ = attributesNoun;
                 StartMessage_0204500c(messageWindow, attributesText, 1, 0xe3);
                 messageWindow->hasTextSound_19b2_ = 0;
                 messageWindow->isOpen_998_ = 1;

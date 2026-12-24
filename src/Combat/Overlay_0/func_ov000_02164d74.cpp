@@ -75,7 +75,7 @@ extern "C" void func_0208936c(char* arg0, char* arg1, char* arg2);
 void ApplyCombatantBuffs(int unused, int combatantId);
 extern "C" void AddPartyMemberPanel_ov000_02174738(void* battleUI, int memberIndex);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
-extern "C" void func_ov000_021675a0(struct Struct_ov000_02164d74_5* arg0);
+extern "C" void ArrangePartyLineup_ov000_021675a0(struct Struct_ov000_02164d74_5* battleScene);
 extern "C" void PlacePartyInFormation_ov000_021676a8(struct Struct_ov000_02164d74_5* battleScene);
 extern "C" void func_ov017_021901ac(void* arg0);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
@@ -125,7 +125,7 @@ extern "C" ARM void SetUpCombatants_ov000_02164d74(struct Struct_ov000_02164d74_
         AttachPartyMemberWeapon_ov017_021917f0(i, 1);
     }
     battleScene->hasSetUpCombatants_77d2_ = 1;
-    func_ov000_021675a0(battleScene);
+    ArrangePartyLineup_ov000_021675a0(battleScene);
     PlacePartyInFormation_ov000_021676a8(battleScene);
     func_ov017_021901ac(gameResources);
     ClearFlags04(gameResources, 4);

@@ -18,33 +18,33 @@ extern "C" void func_ov000_0216f2b8(void* arg0);
 
 struct Struct_ov000_0216d464 {
     unsigned char unknown_0_[0x238];
-    int unknown_238_;
-    int unknown_23c_;
+    int yawSpeed_238_;
+    int distancePerUpdate_23c_;
 };
 
-// USA: func_ov000_0216d464
-extern "C" ARM void func_ov000_0216d464(struct Struct_ov000_0216d464* arg0) {
-    UpdateKeyControlledCamera_020a2d14(arg0);
-    if (GetKeyControlledCameraMode_020a3570((struct Struct_0204a170*)arg0) != 0) {
-        FadeCombatantsNearCamera_ov000_0216f3d4(arg0);
+// USA: UpdateBattleCamera_ov000_0216d464
+extern "C" ARM void UpdateBattleCamera_ov000_0216d464(struct Struct_ov000_0216d464* camera) {
+    UpdateKeyControlledCamera_020a2d14(camera);
+    if (GetKeyControlledCameraMode_020a3570((struct Struct_0204a170*)camera) != 0) {
+        FadeCombatantsNearCamera_ov000_0216f3d4(camera);
         return;
     }
-    UpdateActorTargetCamera_ov000_0216ea38(arg0);
-    UpdateCameraOrbitEasing_ov000_0216f0d0(arg0);
-    if (arg0->unknown_238_ != 0) {
-        int var0 = GetCameraYaw_0202e7f0(arg0);
-        int var1 = fix32ReduceAngle0To2Pi(var0 + arg0->unknown_238_);
-        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var1);
+    UpdateActorTargetCamera_ov000_0216ea38(camera);
+    UpdateCameraOrbitEasing_ov000_0216f0d0(camera);
+    if (camera->yawSpeed_238_ != 0) {
+        int yaw = GetCameraYaw_0202e7f0(camera);
+        int newYaw = fix32ReduceAngle0To2Pi(yaw + camera->yawSpeed_238_);
+        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)camera, newYaw);
     }
-    if (arg0->unknown_23c_ != 0) {
-        int var2 = GetCameraDistance_0202e800(arg0);
-        int var3 = arg0->unknown_23c_;
-        int var4 = (var3 < var2) ? (var2 + var3) : 0;
-        if (var4 < 0x3000) {
-            var4 = 0x3000;
+    if (camera->distancePerUpdate_23c_ != 0) {
+        int distance = GetCameraDistance_0202e800(camera);
+        int distanceChange = camera->distancePerUpdate_23c_;
+        int newDistance = (distanceChange < distance) ? (distance + distanceChange) : 0;
+        if (newDistance < 0x3000) {
+            newDistance = 0x3000;
         }
-        SetCameraDistance_0202e71c((struct Camera_0202e71c*)arg0, var4);
+        SetCameraDistance_0202e71c((struct Camera_0202e71c*)camera, newDistance);
     }
-    func_ov000_0216f2b8(arg0);
-    FadeCombatantsNearCamera_ov000_0216f3d4(arg0);
+    func_ov000_0216f2b8(camera);
+    FadeCombatantsNearCamera_ov000_0216f3d4(camera);
 }

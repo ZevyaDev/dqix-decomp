@@ -48,7 +48,7 @@ extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c*
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
-extern "C" void func_ov003_021592d8(struct Struct_ov003_0215a5b4_4* arg0, struct Struct_ov003_0215a5b4_2* arg1, char* arg2);
+extern "C" void BuildChurchNextLevelText_ov003_021592d8(struct Struct_ov003_0215a5b4_4* church, struct Struct_ov003_0215a5b4_2* partyMember, char* textBuffer);
 extern "C" void StartChurchMessage_ov003_02159250(struct Struct_ov003_0215a5b4_4* church, char* text);
 extern "C" void RebuildChurchWindowText_ov003_0215c01c(struct Struct_ov003_0215a5b4_4* church, int windowId, int hasCursorMark);
 
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov003_0215a5b4(struct Struct_ov003_0215a5b4_4* arg0) {
                 continue;
             }
             memset(var4, 0, 0x80);
-            func_ov003_021592d8(arg0, var7, var4);
+            BuildChurchNextLevelText_ov003_021592d8(arg0, var7, var4);
             AppendText_02042058(arg0->unknown_7c_, var4);
         }
         AppendText_02042058(arg0->unknown_7c_,

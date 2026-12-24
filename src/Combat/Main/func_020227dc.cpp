@@ -98,17 +98,17 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     int i;
     SafeAllocator* allocator = (SafeAllocator*)(gameResources + 0x128);
 
-    if (subScreenDisplay->unknown_9c2_ == 0) {
+    if (subScreenDisplay->step_9c2_ == 0) {
         func_02021428(subScreenDisplay, 0x19);
         loader->AddFence();
         subScreenDisplay->worldMapSpriteLoadTaskId_a24_ = loader->QueueLoadFile(&data_020ef67c, 0);
         subScreenDisplay->worldMapImageLoadTaskId_a20_ = loader->QueueLoadFileInGP2((const char*)(*(int*)((char*)&data_020ef460 + 8 - Enum_020227dc_0_2)), &data_020ef692, 0);
         subScreenDisplay->worldMapScriptLoadTaskId_a28_ = loader->QueueLoadFile(&data_020ef69f, 0);
-        subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+        subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
         return;
     }
 
-    if (subScreenDisplay->unknown_9c2_ != 1) return;
+    if (subScreenDisplay->step_9c2_ != 1) return;
 
     if (loader->GetTaskStatus(subScreenDisplay->worldMapSpriteLoadTaskId_a24_) == 0) return;
     if (loader->GetTaskStatus(subScreenDisplay->worldMapImageLoadTaskId_a20_) == 0) return;
@@ -132,14 +132,14 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     UploadBGScreenBuffers_0203ba74(bgVRAMManager);
 
     for (i = 0; i < 0x1c; i++) {
-        ((OBJSpriteSet::Metatile*)(&subScreenDisplay->unknown_e8_[i]))->Reset();
+        ((OBJSpriteSet::Metatile*)(&subScreenDisplay->metatiles_e8_[i]))->Reset();
     }
 
-    ((OBJSpriteSet*)((char*)&subScreenDisplay->unknown_94_))->Reset();
-    subScreenDisplay->unknown_94_.isSubScreen_50_ = 1;
-    subScreenDisplay->unknown_94_.pMetatiles_40_ = subScreenDisplay->unknown_e8_;
-    subScreenDisplay->unknown_94_.metatileCount_4c_ = 0x1c;
-    subScreenDisplay->unknown_14_ = 1;
+    ((OBJSpriteSet*)((char*)&subScreenDisplay->spriteSet_94_))->Reset();
+    subScreenDisplay->spriteSet_94_.isSubScreen_50_ = 1;
+    subScreenDisplay->spriteSet_94_.pMetatiles_40_ = subScreenDisplay->metatiles_e8_;
+    subScreenDisplay->spriteSet_94_.metatileCount_4c_ = 0x1c;
+    subScreenDisplay->scrollMode_14_ = 1;
 #if defined(jpn)
     LoadMinimapSprites_02020aec(subScreenDisplay, subScreenDisplay->worldMapSpriteLoadTaskId_a24_, allocator);
 #else
@@ -147,18 +147,18 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
 #endif
 
     func_02020aa0(subScreenDisplay);
-    subScreenDisplay->unknown_24_ = 1;
-    subScreenDisplay->unknown_30_ = 1;
+    subScreenDisplay->imageCount_24_ = 1;
+    subScreenDisplay->pieceCount_30_ = 1;
 
     void* fileData = 0;
     unsigned int length = 0;
     loader->GetLoadedFileByID(subScreenDisplay->worldMapImageLoadTaskId_a20_, &fileData, &length);
 
-    subScreenDisplay->unknown_20_ = (Struct_020210f8*)allocator->Allocate(sizeof(Struct_020210f8));
-    func_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay->unknown_20_ + 8));
+    subScreenDisplay->pImages_20_ = (Struct_020210f8*)allocator->Allocate(sizeof(Struct_020210f8));
+    func_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay->pImages_20_ + 8));
 
-    func_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay->unknown_20_ + 8), (char*)fileData, allocator, 1, 0);
-    DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)subScreenDisplay->unknown_20_ + 8), 0, 0);
+    func_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay->pImages_20_ + 8), (char*)fileData, allocator, 1, 0);
+    DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)subScreenDisplay->pImages_20_ + 8), 0, 0);
 
     BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->worldMapImageLoadTaskId_a20_);
     subScreenDisplay->worldMapImageLoadTaskId_a20_ = -1;
@@ -185,11 +185,11 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
 
     func_0202445c(subScreenDisplay);
     RebuildPartyOrders_ov017_02191234(gameResources);
-    subScreenDisplay->unknown_55c_ = 1;
-    subScreenDisplay->unknown_9c4_ = 1;
-    subScreenDisplay->unknown_9c8_ = 0;
-    subScreenDisplay->unknown_9c3_ = 0;
-    subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
+    subScreenDisplay->isRedrawPending_55c_ = 1;
+    subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;
+    subScreenDisplay->subScreenFadeInDelay_9c8_ = 0;
+    subScreenDisplay->isLoading_9c3_ = 0;
+    subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     WaitForVBlank_020c9820();
     DrawSubScreenDisplay_0202343c(subScreenDisplay);
     InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);

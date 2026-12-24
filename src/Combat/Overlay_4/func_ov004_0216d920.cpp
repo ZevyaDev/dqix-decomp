@@ -32,33 +32,33 @@ enum { Enum_ov004_0216d920_1 = 6, Enum_ov004_0216d920_2 = 0, Enum_ov004_0216d920
 enum { Enum_ov004_0216d920_1 = 1, Enum_ov004_0216d920_2 = 2, Enum_ov004_0216d920_3 = 3, Enum_ov004_0216d920_4 = 4, Enum_ov004_0216d920_5 = 5 };
 #endif
 
-// USA: func_ov004_0216d920
-extern "C" ARM int func_ov004_0216d920() {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    if (GetGameMode_0200fb9c((char*)var0) != 2) {
+// USA: CloseTitleMenu_ov004_0216d920
+extern "C" ARM int CloseTitleMenu_ov004_0216d920() {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    if (GetGameMode_0200fb9c((char*)gameState) != 2) {
         StopMusic_0209c678((struct MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
         ResetMusic_0209c20c((struct Struct_02109bf4_3*)&gMusicManager_02109bf4);
         ResetSoundEffects_0205e8ec((struct SoundEffectManager_0205e8ec*)&gSoundEffectManager_02108760);
     }
     SetMusicVolumeLevel_0209ca70((void*)&gMusicManager_02109bf4, data_ov004_02171034[Enum_ov004_0216d920_4]);
     SetSoundEffectVolumeLevel_0205e9f4((struct SoundEffectManager_02108760_2*)&gSoundEffectManager_02108760, data_ov004_02171034[Enum_ov004_0216d920_1]);
-    ClearFlags00(var1, -1);
-    ClearFlags04(var1, -1);
-    ClearFlags08(var1, -1);
-    RequestGameLoopExit_ov017_0218d258(var1);
-    SetTitleState_02012010(var0, 5);
+    ClearFlags00(gameResources, -1);
+    ClearFlags04(gameResources, -1);
+    ClearFlags08(gameResources, -1);
+    RequestGameLoopExit_ov017_0218d258(gameResources);
+    SetTitleState_02012010(gameState, 5);
     if (data_ov004_02171034[Enum_ov004_0216d920_2] == 1 && data_ov004_02171034[Enum_ov004_0216d920_3] != 4) {
-        SetGameMode_0200fb94((char*)var0, 6);
-        SetTitleState_02012010(var0, 2);
+        SetGameMode_0200fb94((char*)gameState, 6);
+        SetTitleState_02012010(gameState, 2);
     }
-    if (IsTitleIdleTimeoutEnabled_02012034(var0) == 1) {
-        SetGameMode_0200fb94((char*)var0, 6);
-        SetTitleState_02012010(var0, 0);
-        SetTitleIdleTimeoutEnabled_02012028(var0, 0);
+    if (IsTitleIdleTimeoutEnabled_02012034(gameState) == 1) {
+        SetGameMode_0200fb94((char*)gameState, 6);
+        SetTitleState_02012010(gameState, 0);
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
     }
     if (data_ov004_02171034[Enum_ov004_0216d920_5] != 0) {
-        RequestErrorScreen_02011544((struct Struct_02011544*)var0);
+        RequestErrorScreen_02011544((struct Struct_02011544*)gameState);
         data_ov004_02171034[Enum_ov004_0216d920_5] = 0;
     }
     return 0;

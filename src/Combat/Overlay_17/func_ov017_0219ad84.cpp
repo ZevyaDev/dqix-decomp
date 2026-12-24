@@ -52,7 +52,7 @@ extern "C" Struct_ov017_0219ad84* GetZone3D_02012fe4();
 extern "C" Struct_ov017_0219ad84_2* GetMessageWindow_020421a0();
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" unsigned char IsOnLadder_02039d7c(char*);
-extern "C" int func_0203402c(Struct_0203402c*);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c*);
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c*, int, int, int);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
 extern "C" int IsQueueEmpty_02046b08(void**);
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov017_0219ad84(GameResources* arg0) {
     var7 |= inline_ov017_0219ad84_2(arg0->unknown_ptr_array_3afc[21]);
     var7 |= inline_ov017_0219ad84_2(arg0->unknown_ptr_array_3afc[43]);
     var7 |= IsOnLadder_02039d7c((char*)var5);
-    int var8 = func_0203402c((Struct_0203402c*)var5);
+    int var8 = IsInPitfall_0203402c((Struct_0203402c*)var5);
     if (var7 | var8 | inline_ov017_0219ad84_2(var4)) var6 = 0;
     if (var6) {
         SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->substruct_array_2b90[0], arg0->unknown_3634_[0] << 12, arg0->unknown_3646_[0] << 12, -0x1000);

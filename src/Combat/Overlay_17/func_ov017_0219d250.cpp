@@ -31,7 +31,7 @@ struct Struct_ov017_0219d250_6 {
     signed char secondPrefixCharacter_6_;
     signed char thirdPrefixCharacter_7_;
     unsigned char unknown_8_[4];
-    unsigned char unknown_c_0_ : 4;
+    unsigned char zoneType_c_0_ : 4;
 };
 
 struct Struct_ov017_0219d250_7 {
@@ -166,7 +166,7 @@ extern "C" void ResetFollowTrail_02039d24(unsigned char*);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void StopGesture_020531f0(void* gameObject);
-extern "C" void func_0203409c(unsigned char* arg0);
+extern "C" void ClearPitfallTime_0203409c(unsigned char* gameObject);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" void SetDQLocationVisitedFlag_ov017_0219e290(void*, unsigned short);
@@ -359,7 +359,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     if (IsPerformingGesture_020535c8((signed char*)currentLeader)) {
         StopGesture_020531f0(currentLeader);
     }
-    func_0203409c((unsigned char*)protagonist);
+    ClearPitfallTime_0203409c((unsigned char*)protagonist);
     if (((MessageWindow_02021b84*)messageWindow)->isOpen_998_ != NULL) {
         ResetMessageWindow_02043204(messageWindow);
     }
@@ -391,7 +391,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         }
         SwitchAllocatorLayout_ov017_0219de70(gameResources, previousZoneMap, zoneMap);
     }
-    if (zoneMap->unknown_c_0_ == 2 && zoneMap->zoneId_0_ != 0x170c) {
+    if (zoneMap->zoneType_c_0_ == 2 && zoneMap->zoneId_0_ != 0x170c) {
         func_02012040(gameState);
     }
     if (zoneEntry->isModelReloadPending_3_ != 0) {

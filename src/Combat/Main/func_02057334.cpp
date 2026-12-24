@@ -52,7 +52,7 @@ extern "C" int func_02057854(Struct_02057334_2*);
 extern "C" void func_02058c88(Struct_02055ed0_3*);
 extern "C" void* func_020550c0(Struct_020546c8*);
 extern "C" void func_02055c30(Struct_02055c30*);
-extern "C" void func_02056d80(Struct_02057334_2*);
+extern "C" void StartBeffEmitter_02056d80(Struct_02057334_2*);
 extern "C" void func_020557a4(Struct_02057334_2*);
 extern "C" void func_020559cc(Struct_02057334_2*);
 extern "C" void func_02055ccc(Struct_02057334_2*);
@@ -82,7 +82,7 @@ extern "C" ARM int UpdateBeffEmitter_02057334(Struct_02057334_2* emitter)
         }
         if (emitter->age_4_ > emitter->lifetime_8_ && emitter->unknown_c_)
         {
-            func_02056d80(emitter);
+            StartBeffEmitter_02056d80(emitter);
             isStepSkipped = 1;
         }
         if (!isStepSkipped)

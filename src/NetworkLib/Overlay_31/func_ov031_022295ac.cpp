@@ -7,7 +7,7 @@ extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" void CloseSubScreenMessage_ov031_02223440(void);
 extern "C" void FreeLoadedFile_ov031_0223b710(void* fileData);
 extern "C" void HideScreenLayers_ov031_0223cbbc(int isSubScreen, int layerMask);
-extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int buttonBarMode);
+extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int hasButtonBar);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void func_ov031_02228024(void);
 extern "C" void func_ov031_02228bac(void);

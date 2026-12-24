@@ -72,7 +72,7 @@ extern "C" int IsJinglePlaying_0209ca2c(void* manager);
 struct Struct_020456d0;
 extern "C" void func_020456d0(Struct_020456d0*);
 extern "C" void func_02065920(unsigned char*, unsigned int);
-extern "C" void func_020676e0(void* arg0, int arg1);
+extern "C" void UpdateMessageWindowChoice_020676e0(void* window, int numTicks);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void func_ov017_0218d7b0(unsigned char* arg0, char* arg1);
 struct SoundEffectManager_02108760;
@@ -90,7 +90,7 @@ extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void func_02065418(int arg0);
-extern "C" void func_020652d0(char* arg0, int arg1, int arg2, int arg3);
+extern "C" void OpenMessageWindowChoiceList_020652d0(char* choiceList, int defaultCursorIndex, int firstEntryText, int secondEntryText);
 extern "C" unsigned char* GetResources_0200fb8c(int*);
 struct QuestDisplay_02065990_2;
 extern "C" void ReloadQuestDisplay_0208bf28(QuestDisplay_02065990_2*, int, unsigned char);
@@ -199,7 +199,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
             if (window->unknown_19bc_ != 0) {
                 window->func_02045740();
             }
-            func_020676e0(windowView, numTicks);
+            UpdateMessageWindowChoice_020676e0(windowView, numTicks);
             window->func_02045688();
             return;
         }
@@ -440,7 +440,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 #else
                 int yesText = ((int)GetGameString((eGameString)(0x1b)));
                 int noText = ((int)GetGameString((eGameString)(0x1c)));
-                func_020652d0((char*)(windowView + REGION_VALUE(0x50, 0x90)), defaultCursorIndex, yesText, noText);
+                OpenMessageWindowChoiceList_020652d0((char*)(windowView + REGION_VALUE(0x50, 0x90)), defaultCursorIndex, yesText, noText);
 #endif
                 window->scrollAndChoiceState_94c_[2] = defaultCursorIndex;
                 (windowView + 0x1000)[REGION_VALUE(0x7ea, 0x9ba)] = 1;
@@ -465,7 +465,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 #else
                 int acceptText = ((int)GetGameString((eGameString)(0x1d)));
                 int declineText = ((int)GetGameString((eGameString)(0x1e)));
-                func_020652d0((char*)(windowView + REGION_VALUE(0x50, 0x90)), 0, acceptText, declineText);
+                OpenMessageWindowChoiceList_020652d0((char*)(windowView + REGION_VALUE(0x50, 0x90)), 0, acceptText, declineText);
 #endif
                 window->scrollAndChoiceState_94c_[2] = 0;
                 (windowView + 0x1000)[REGION_VALUE(0x7ea, 0x9ba)] = 1;

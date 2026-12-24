@@ -19,7 +19,7 @@ struct Queue_02038598_5;
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" unsigned int* func_020d6c00();
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
-extern "C" int func_0203402c(Struct_0203402c* arg0);
+extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char* zoneFeatures, unsigned int type);
 extern "C" int IsInsideZoneFeature_02094b9c(Struct_02018300* feature, Vector3i* position);
@@ -38,7 +38,7 @@ extern "C" ARM void TryStartLadderClimb_ov017_021975e4(GameResources* gameResour
 
     if (g_keyManager.TestKeysHeld(0x402)) return;
     if (IsPerformingGesture_020535c8((signed char*)currentLeader) || currentAction->isOnLadder_0_) return;
-    if (func_0203402c((Struct_0203402c*)currentLeader)) return;
+    if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader)) return;
     if (IsTypeInQueue_02046b60(taskQueue, 0xc)) return;
     if (IsTypeInQueue_02046b60(taskQueue, 0x2d)) return;
     if (IsTypeInQueue_02046b60(taskQueue, 0x26)) return;

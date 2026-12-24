@@ -3,7 +3,7 @@
 #include "Resource/StringList.h"
 
 extern "C" void* func_ov000_02174da4(int arg0, void* arg1);
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov000_0217737c(void* arg0, char* arg1) {
 #if !defined(jpn)
     int var4 = 0;
 #endif
-    if (func_ov000_0217542c(var0)) {
+    if (HasCursorFrame_ov000_0217542c(var0)) {
         AppendFrameTag_02041c08(arg1, var3, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(arg1, var3);

@@ -23,7 +23,7 @@ extern "C" void func_ov000_02177cb8(void*);
 extern "C" void func_ov000_02177f28(void*);
 extern "C" void func_ov000_0217819c(void*);
 extern "C" void RefreshBattleLineUpMenuText_ov000_021785fc(void*);
-extern "C" int func_ov000_0217542c(void*);
+extern "C" int HasCursorFrame_ov000_0217542c(void*);
 extern "C" void RefreshPanelCommandMenuText_ov000_02176498(void* panel, int hasFrame);
 extern "C" void func_ov000_021788d8(void*, int, int);
 extern "C" void RefreshSpellListText_ov000_02178cbc(void* battleUI, int arg1, int arg2);
@@ -79,7 +79,7 @@ extern "C" ARM void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217
         break;
     case 13:
         if (panel != 0) {
-            RefreshPanelCommandMenuText_ov000_02176498((void*)panel, func_ov000_0217542c(battleUI));
+            RefreshPanelCommandMenuText_ov000_02176498((void*)panel, HasCursorFrame_ov000_0217542c(battleUI));
         }
         break;
     case 14:

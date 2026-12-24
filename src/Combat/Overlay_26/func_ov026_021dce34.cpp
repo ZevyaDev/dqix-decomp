@@ -31,7 +31,7 @@ struct Struct_ov000_0217e870_2 {
     char unknown_4_[0x4];
     unsigned short fieldMonsterId_8_;
     char unknown_a_[0x2];
-    int unknown_c_;
+    int scriptedBattleId_c_;
     char unknown_10_[0x1a];
     signed char unknown_2a_;
     char unknown_2b_[0xa];
@@ -110,7 +110,7 @@ extern "C" void func_0208936c(char*, char*, char*);
 extern "C" void StopLadderAction_02039d84(Struct_02039d84*);
 extern "C" void ResumeMovementUpdate_02033fdc(Struct_02033fdc*);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
-extern "C" void func_0203409c(unsigned char*);
+extern "C" void ClearPitfallTime_0203409c(unsigned char*);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" void func_ov000_02168644(char*, int);
 extern "C" void func_02039894(unsigned char*);
@@ -118,7 +118,7 @@ extern "C" void func_ov000_02167e6c(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void func_ov017_021cbc48(Struct_ov017_021cbc48*);
-extern "C" void func_ov017_021cdf80(char*, unsigned char);
+extern "C" void SendBattleState_ov017_021cdf80(char*, unsigned char);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void func_ov000_02181364(void*);
 extern "C" void func_ov000_021816e8(void*, int);
@@ -138,7 +138,7 @@ void func_ov000_02167fb0(void*, GameObject*);
 int IsLocalWirelessGuest_0202c540(int*);
 int SyncDayTimerWithHost_ov017_0219c774(int, int, int);
 void AttachPartyMemberWeapon_ov017_021917f0(int, int);
-void func_ov000_021675a0(BattleScene_ov000_02160da0*);
+void ArrangePartyLineup_ov000_021675a0(BattleScene_ov000_02160da0*);
 void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
 void PlacePartyInFormation_ov000_021676a8(BattleScene_ov000_02160da0*);
 void PositionPartyMemberPanels_ov000_02174b14(void*);
@@ -197,7 +197,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             ((Struct_ov023_021f2a48_2*)member)->isInBattle_c2_5_ = 1;
             ResumeMovementUpdate_02033fdc((Struct_02033fdc*)member);
             SetMotion_02033b88((Struct_02010604*)member, 0);
-            func_0203409c((unsigned char*)member);
+            ClearPitfallTime_0203409c((unsigned char*)member);
             member->obj3D_.SetInheritedAlpha(0x1f);
             ClearFadeInOnMove_02039d58((unsigned char*)member);
             if (!(*((Struct_ov023_021f2a48_2*)member)->pStatus_130_ & 1)) {
@@ -225,7 +225,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
     }
     if (hasAddedMember) {
         ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x80000000);
-        func_ov000_021675a0(battleScene);
+        ArrangePartyLineup_ov000_021675a0(battleScene);
         func_ov000_02167e6c((unsigned char*)battleScene);
         TurnEnemiesTowardCamera_ov026_021daec8(battle, battleCamera, 0);
         if (battle->turnCount_8e20_ == 0) {
@@ -256,7 +256,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             joinPacket.activeMemberMask_a_ = activeMemberMask;
             joinPacket.unknown_4_ = arg0;
             joinPacket.surpriseSide_c_ = battleSetup->surpriseSide_35_;
-            joinPacket.scriptedBattleId_e_ = battleSetup->unknown_c_;
+            joinPacket.scriptedBattleId_e_ = battleSetup->scriptedBattleId_c_;
             for (int j = 0; j < 4; j++) {
                 if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, j)) {
                     joinPacket.battleMemberMask_8_ |= 1 << j;
@@ -267,7 +267,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             joinPacket.ownerObjectIndex_9_ = battleSetup->unknown_2a_;
             joinPacket.battleZoneId_2_ = battleSetup->battleZoneId_2_;
             func_ov017_021cbc48(&joinPacket);
-            func_ov017_021cdf80((char*)battle, 1);
+            SendBattleState_ov017_021cdf80((char*)battle, 1);
             SendPartyTacticsAndPositions_ov017_021c847c();
             if (battleSetup->surpriseSide_35_ == 2) {
                 func_ov000_0217fcc4(battleUI, -1);

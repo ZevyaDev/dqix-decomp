@@ -9,7 +9,7 @@ struct Struct_ov005_0215690c {
 	void *unknown_128_;
 };
 
-extern "C" int GetCharacterModelObject_ov023_021e6194(void *model);
+extern "C" int GetCharacterModelObject_ov023_021e6194(void *characterModel);
 
 // USA: func_ov023_021e4e20
 extern "C" ARM int func_ov023_021e4e20(struct Struct_ov005_0215690c *arg0) {

@@ -111,7 +111,7 @@ extern "C" ARM void* func_ov024_021df454(Struct_ov024_021df454_3* arg0, int arg1
         ClearMagicalMendingBuff_02087cfc(var0->currentStats_);
         ++var1;
     }
-    if (var0->currentStats_->unknown_5a_2_ < 0) {
+    if (var0->currentStats_->spellResistanceBuff_5a_2_ < 0) {
         ClearSpellResistanceBuff_02087df0(var0->currentStats_);
         ++var1;
     }

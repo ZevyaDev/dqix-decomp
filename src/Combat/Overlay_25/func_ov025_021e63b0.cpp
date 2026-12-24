@@ -45,7 +45,7 @@ extern char gBattleWeaponModelSuffix_ov025_021ef809[];
 extern char gPCModelArchivePath_ov025_021ef791[];
 extern "C" void ResetBACTCommandState_ov025_021e3158(Struct_ov025_021ef9a8*);
 extern "C" void* GetEquippedWeaponItemData_02054000(PartyMember_02054000*);
-extern "C" void func_02072e94(char*, int, int, void*, int);
+extern "C" void FormatPartyMemberPartFileName_02072e94(char*, int, int, void*, int);
 extern "C" int func_ov025_021e2628(int, int);
 extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char*);
 extern "C" char* func_ov025_021e8a64(char*);
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
             return 1;
         }
         char var5[0x50];
-        func_02072e94(var5, var2, 8, var4, 0);
+        FormatPartyMemberPartFileName_02072e94(var5, var2, 8, var4, 0);
         char* var6 = strrchr(var5, '.');
         if (var6) sprintf(var6, gBattleWeaponModelSuffix_ov025_021ef809);
         if (!(data_ov025_021ef988.unknown_1c_ & 0x2000)) {

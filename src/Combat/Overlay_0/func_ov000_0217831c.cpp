@@ -34,7 +34,7 @@ struct Struct_ov000_0217831c_3 {
 
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* cursor, int* outPageStartIndex, int* outPageEndIndex);
 extern "C" struct Struct_ov000_0217831c_2* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
-extern "C" int func_ov000_0217542c(void* arg0);
+extern "C" int HasCursorFrame_ov000_0217542c(void* battleUI);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" struct Struct_ov000_0217831c* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
@@ -69,7 +69,7 @@ extern "C" ARM void BuildBattleWeaponListText_ov000_0217831c(Struct_ov000_021783
     if (weaponItemData != NULL) {
         equippedItemId = weaponItemData->itemId_18_;
     }
-    if (func_ov000_0217542c(battleUI)) {
+    if (HasCursorFrame_ov000_0217542c(battleUI)) {
         AppendFrameTag_02041c08(buffer, weaponListRow - pageStart, 8, 5, 5, 5);
     }
     AppendCursorTag_02041ea4(buffer, weaponListRow - pageStart);

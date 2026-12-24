@@ -33,7 +33,7 @@ extern "C" void func_ov000_02166804(Struct_ov025_021e771c_3* arg0);
 void* LoadFileIntoMemory(const char* path, void* dst, unsigned int* outSize);
 extern "C" void* ClearMonsterBattleDataTable_020709d8(void* table);
 extern "C" void* ClearMonsterTable_0206efc4(void* monsterTable);
-extern "C" void func_02070b6c(void* arg0, void* arg1, void* arg2, unsigned int arg3, int arg4, int arg5);
+extern "C" void BuildMonsterBattleDataTable_02070b6c(void* table, void* allocator, void* fileData, unsigned int fileSize, int monsterIds, int monsterIdCount);
 #if defined(jpn)
 extern "C" void func_0206f230(void* arg0, void* arg1, void* arg2, unsigned int arg3, int arg4, int arg5);
 #else
@@ -72,7 +72,7 @@ extern "C" ARM int ReloadBattleMonsters_ov025_021e771c(short* modelMonsterIds, i
 
     if (battleDataFile != 0) {
         ClearMonsterBattleDataTable_020709d8(monsterBattleDataTable);
-        func_02070b6c(monsterBattleDataTable, enemyAllocator, battleDataFile, fileSize, monsterIds, monsterIdCount);
+        BuildMonsterBattleDataTable_02070b6c(monsterBattleDataTable, enemyAllocator, battleDataFile, fileSize, monsterIds, monsterIdCount);
 #if defined(jpn)
         void* monsterTableFile = LoadFileIntoMemory(gMonsterDataPath_ov025_jpn_021efb3a, g_fileScratchSpace, &fileSize);
 #else

@@ -26,7 +26,7 @@ extern "C" ARM void DrawPartyMemberPanelMP_0201fd38(Struct_020fdc60_2* panel, in
         struct Struct_020fdcb0_4* stats = &gPartyStatsCache_020fdcb0[memberIndex];
         int currMP = stats->currMP_4_;
         if (currMP >= 0) {
-            func_0201fdd0(panel, panelIndex, memberIndex, currMP, stats->maxMP_c_, 0x30, Enum_0201fd38_28, 7, Enum_0201fd38_36, 0xb, 0xc, 1);
+            DrawPartyMemberPanelStat_0201fdd0(panel, panelIndex, memberIndex, currMP, stats->maxMP_c_, 0x30, Enum_0201fd38_28, 7, Enum_0201fd38_36, 0xb, 0xc, 1);
         }
     }
 }

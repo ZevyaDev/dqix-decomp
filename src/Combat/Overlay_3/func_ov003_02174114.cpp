@@ -39,7 +39,7 @@ struct Struct_ov003_02174114_3 {
     unsigned char isMainSaved_34_;
     unsigned char isSubSaved_35_;
     char unknown_36_[2];
-    int savedDisplayPlanes_38_;
+    int savedMainScreenLayers_38_;
 #if defined(jpn)
     char unknown_3c_[0x7d8 - 0x3c - 0x84];
 #else
@@ -130,7 +130,7 @@ extern "C" ARM void InitShop_ov003_02174114(Struct_ov003_02174114_3 *shop) {
     SaveMainBGControl_02074af4(shop->bgControlSave_24_);
     volatile unsigned int *displayControl = (volatile unsigned int *) 0x4000000;
     unsigned int displayControlValue             = *displayControl;
-    shop->savedDisplayPlanes_38_             = (displayControlValue & 0x1f00u) >> 8;
+    shop->savedMainScreenLayers_38_             = (displayControlValue & 0x1f00u) >> 8;
     displayControlValue                          = *displayControl;
     *displayControl                       = (displayControlValue & ~0x1f00u) | 0x100u;
     InitItemInfoPanel_ov023_021dc134((char *) shop + 0x3c, -1, 0);

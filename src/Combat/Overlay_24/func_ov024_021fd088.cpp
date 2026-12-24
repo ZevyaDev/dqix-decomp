@@ -5,16 +5,16 @@ extern "C" void AppendActionEffect_ov024_021f6a1c(struct ActionEffectList_ov024_
 
 struct Struct_ov024_021fd088 { unsigned int unknown_0_[3]; };
 
-// USA: func_ov024_021fd088
-extern "C" ARM void func_ov024_021fd088(void* arg0, float arg1, int arg2) {
-	char* var0 = (char*)arg0;
-	struct Struct_ov024_021fd088 var1 = *(struct Struct_ov024_021fd088*)(var0 + 0x65c);
-	short var2 = *(short*)(*(char**)(var0 + 0x64c) + 0x32);
-	*(float*)&var1.unknown_0_[0] = (float)var2;
-	unsigned char var3 = ((unsigned char*)&var1)[7];
-	((unsigned char*)&var1)[4] = (unsigned char)arg2;
-	int var4 = (int)((float)var3 * arg1 / 100.0f);
-	((unsigned char*)&var1)[8] = 5;
-	((unsigned char*)&var1)[7] = (unsigned char)var4;
-	AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)*(void**)(var0 + 0x658), &var1);
+// USA: AppendStatusChanceEffect_ov024_021fd088
+extern "C" ARM void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect) {
+	char* tacticAIBytes = (char*)tacticAI;
+	struct Struct_ov024_021fd088 effect = *(struct Struct_ov024_021fd088*)(tacticAIBytes + 0x65c);
+	short amount = *(short*)(*(char**)(tacticAIBytes + 0x64c) + 0x32);
+	*(float*)&effect.unknown_0_[0] = (float)amount;
+	unsigned char effectChance = ((unsigned char*)&effect)[7];
+	((unsigned char*)&effect)[4] = (unsigned char)statusEffect;
+	int scaledChance = (int)((float)effectChance * statusChance / 100.0f);
+	((unsigned char*)&effect)[8] = 5;
+	((unsigned char*)&effect)[7] = (unsigned char)scaledChance;
+	AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)*(void**)(tacticAIBytes + 0x658), &effect);
 }

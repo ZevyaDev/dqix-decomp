@@ -190,7 +190,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->hasTextSound_19b2_ = 1;
         window->textSoundType_99c_ = 0;
         window->nextPageMarkerCounter_19ae_ = 0;
-        window->unknown_19af_ = 0;
+        window->isNextPageMarkerVisible_19af_ = 0;
         window->unknown_19b5_ = 0;
         window->isFastText_19c5_ = 0;
         window->hasNextPageMarker_19ca_ = 1;
@@ -361,7 +361,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->hasTextSound_19b2_ = 1;
         window->textSoundType_99c_ = 0;
         window->nextPageMarkerCounter_19ae_ = 0;
-        window->unknown_19af_ = 0;
+        window->isNextPageMarkerVisible_19af_ = 0;
         window->unknown_19b5_ = 0;
         window->isFastText_19c5_ = 0;
         window->hasNextPageMarker_19ca_ = 1;

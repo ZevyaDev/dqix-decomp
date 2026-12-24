@@ -34,7 +34,7 @@ struct Struct_ov002_021594e8_3 {
     int unknown_4_;
     unsigned int unknown_8_0_ : 8;
     unsigned int unknown_9_0_ : 2;
-    unsigned int unknown_9_2_ : 2;
+    unsigned int usableContexts_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
 };
 struct Struct_01ff91ac_26 {
@@ -94,7 +94,7 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
             if (partyActionData != NULL) {
                 __clear(partyOrder, 4);
                 int memberCount = GetPartyOrder_020114ec((char *) gameState, partyOrder);
-                if (partyActionData->unknown_9_2_ & 1) {
+                if (partyActionData->usableContexts_9_2_ & 1) {
                     partyRequest.actionId_0_    = menu->unknown_1c26_;
                     partyRequest.casterIndex_2_ = casterIndex;
                     partyRequest.targetCount_3_ = memberCount;
@@ -108,7 +108,7 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
             }
         } else {
             struct Struct_ov002_021594e8_3 *targetActionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->unknown_1c26_);
-            if (targetActionData != NULL && (targetActionData->unknown_9_2_ & 1)) {
+            if (targetActionData != NULL && (targetActionData->usableContexts_9_2_ & 1)) {
                 func_ov016_0218b5c0(castResult, -1);
                 func_ov002_02157ce0((char *) &targetRequest);
                 func_ov002_02157ce0((char *) &targetRequest);
