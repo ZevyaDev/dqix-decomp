@@ -20,7 +20,7 @@ extern "C" void func_ov017_021a0fa4(char* arg0);
 
 extern "C" void ClearOverlayStack_020a1de4();
 extern "C" void ClearSubOverlayStack_020a1edc();
-extern "C" void func_020a1df8(int overlayEntry);
+extern "C" void func_020a1df8(int arg0);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 
 struct Struct_ov017_0219de70 {

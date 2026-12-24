@@ -14,7 +14,7 @@ extern "C" int GetCharacterModelObject_ov023_021e6194(int model);
 
 struct Struct_0208f410;
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 extern "C" int StartCharacterModelLoad_ov023_021e5974(int characterModel, int memberData, int memberIndex, int arg3, int isReloadForced);
 

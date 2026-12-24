@@ -26,7 +26,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void* func_0205ec34(void);
 extern "C" void func_0208f048(unsigned char* arg0);
 extern "C" int rand(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 struct Struct_0208ec78_2 {
     char unknown_0_[0x10];

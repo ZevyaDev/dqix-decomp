@@ -19,7 +19,7 @@ extern "C" void func_020df83c(void* arg0);
 extern "C" void RemoveLoadTask_ov023_021db2e4(volatile int* loadTaskId);
 extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
 
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 extern "C" {
     void func_020df850(void* arg0, void* arg1, int arg2, int arg3, int arg4);

@@ -13,7 +13,7 @@ enum { Enum_ov004_0216033c_7=7,Enum_ov004_0216033c_11=0xb,Enum_ov004_0216033c_6=
 #endif
 
 extern "C" void func_ov004_0215f6f4(void* arg0, short arg1, short arg2, int arg3);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" int GetSkillStrengthBonus_02085fb4(unsigned char* memberData);
 extern "C" int GetSkillAgilityBonus_02086020(unsigned char* memberData);

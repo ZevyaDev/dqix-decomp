@@ -14,7 +14,7 @@ struct Vector3i;
 extern "C" struct BattleAction_ov000_0215440c_2* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
 extern "C" struct BattleAction_ov000_0215440c* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
-extern "C" void* func_020100bc(GameState* gameState);
+extern "C" void* func_020100bc(GameState* arg0);
 extern "C" int GetCameraYaw_0202e7f0(void* camera);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" void SetObject3DRotation_0203db34(unsigned char* object, int x, int y, int z);

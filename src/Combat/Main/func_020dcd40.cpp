@@ -27,7 +27,7 @@ extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void SetFollowerIndex_020546b4(void*, int);
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16* pattyMember);

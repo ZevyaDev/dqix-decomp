@@ -12,7 +12,7 @@ enum { Enum_ov017_021c616c_1816 = 0x718 };
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void StartBattleWithMembers_ov017_021b848c(void* battleManager, void* joinedMembers, int ownerObjectIndex, int isJoiningLate, int battleZoneId, int surpriseSide, int isStartMessageShown, int scriptedBattleId);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);

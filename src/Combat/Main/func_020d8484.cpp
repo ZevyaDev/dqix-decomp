@@ -28,7 +28,7 @@ struct Struct_020d80b0_3 {
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" void DestroyStringList_020727ec(struct StringList_020727d8* stringList);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern int gMainHeap_02114e20;
 
 // USA: func_020d8484

@@ -14,7 +14,7 @@ extern "C" void* func_0202ae18(void);
 struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 extern "C" void __clear(void* arg0, int arg1);
 
