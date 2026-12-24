@@ -12,7 +12,7 @@ struct Struct_020e2794 {
 
 struct YesNoWindow_020e2794_2 {
     unsigned char unknown_0_[0xc];
-    struct Struct_020e2794* unknown_c_;
+    struct Struct_020e2794* pLayout_c_;
     void* pWindow_10_;
     unsigned char unknown_14_[4];
     short cursorX_18_;
@@ -24,7 +24,7 @@ struct YesNoWindow_020e2794_2 {
 
 // USA: DrawYesNoWindow_020e2794
 extern "C" ARM void DrawYesNoWindow_020e2794(struct YesNoWindow_020e2794_2* yesNoWindow, void* spriteSet) {
-    if (!yesNoWindow->unknown_c_->isOpen_3f_0_) return;
+    if (!yesNoWindow->pLayout_c_->isOpen_3f_0_) return;
     if (yesNoWindow->pCursorAnimationList_20_ != NULL) {
         SetSpriteAnimationPosition_020e27ec(yesNoWindow->pCursorAnimationList_20_, yesNoWindow->cursorAnimationIndex_1c_, yesNoWindow->cursorX_18_, yesNoWindow->cursorY_1a_);
         if (spriteSet != NULL) ((OBJSpriteSet*)(spriteSet))->DrawAll();

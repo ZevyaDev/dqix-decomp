@@ -19,8 +19,8 @@ struct Struct_02074c18 {
     Struct_02074c18_2 unknown_a_;
     Struct_02074c18_2 unknown_c_;
     Struct_02074c18_2 unknown_e_;
-    unsigned char unknown_10_;
-    unsigned char unknown_11_;
+    unsigned char isMainSaved_10_;
+    unsigned char isSubSaved_11_;
 };
 
 #define REG_DB_BG0CNT (*(volatile unsigned short*)0x4000008)
@@ -30,7 +30,7 @@ struct Struct_02074c18 {
 
 // USA: func_02074c18
 extern "C" ARM void func_02074c18(struct Struct_02074c18* arg0) {
-    if (!arg0->unknown_10_) return;
+    if (!arg0->isMainSaved_10_) return;
     REG_DB_BG0CNT = (unsigned short)(((short)arg0->unknown_0_.unknown_1_6_ << 14) | (REG_DB_BG0CNT & 0x43) |
                                      ((short)arg0->unknown_0_.unknown_0_7_ << 7) | ((short)arg0->unknown_0_.unknown_1_0_ << 8) |
                                      ((short)arg0->unknown_0_.unknown_0_2_ << 2) | ((short)arg0->unknown_0_.unknown_1_5_ << 13));

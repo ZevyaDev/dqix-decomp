@@ -19,7 +19,7 @@ struct Struct_02078cc0 {
     char unknown_0_[0x44];
     struct Struct_ov009_0218aa28 unknown_44_;
     char unknown_50_[0xb0 - 0x50];
-    unsigned short unknown_b0_;
+    unsigned short turnSpeed_b0_;
     unsigned short unknown_b2_;
     char unknown_b4_[0x166 - 0xb4];
     unsigned short unknown_166_;
@@ -35,7 +35,7 @@ extern "C" ARM int func_02078cc0(struct Struct_02078cc0* arg0) {
         return 0;
     }
     SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)arg0, 0);
-    arg0->unknown_b0_ = 0x328;
+    arg0->turnSpeed_b0_ = 0x328;
     arg0->unknown_b2_ = 0;
     struct Struct_ov009_0218aa28 var2 = func_02034104(var1);
     struct Struct_ov009_0218aa28 var3;

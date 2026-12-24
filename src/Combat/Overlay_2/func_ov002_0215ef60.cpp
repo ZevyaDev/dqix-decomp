@@ -27,7 +27,7 @@ extern "C" void SetTextWindowText_0205d5d0(struct Struct_ov002_0215bba8_3 *windo
 
 struct Struct_ov002_0215ef60 {
     char unknown_0_[0xbd0];
-    void *unknown_bd0_;
+    void *pTextBuffer_bd0_;
 };
 
 static inline void inline_ov002_0215ef60(struct Struct_ov002_02155960_4 *arg0, short arg1, short arg2) {
@@ -59,15 +59,15 @@ extern "C" ARM void OpenMPRequiredWindow_ov002_0215ef60(char *menu) {
     SetNextTextWindowBGLayer_0205de24((struct Struct_ov002_0215624c_11 *) (menu + 0xec8), 0, 2);
     SetNextTextWindow_ov002_0215be00(menu, 0x13, x, y);
 
-    memset(((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->unknown_bd0_, 0, 0x960);
-    BuildMPRequiredWindowText_ov002_0215f084(menu, ((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->unknown_bd0_, 0);
+    memset(((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
+    BuildMPRequiredWindowText_ov002_0215f084(menu, ((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->pTextBuffer_bd0_, 0);
 
-    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->unknown_bd0_, 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->pTextBuffer_bd0_, 0, 0, 0, 1, 0, 0);
 
     window = FindTextWindow_0205d81c((struct Struct_ov002_02155960_2 *) (menu + 0xec8), 0x13);
     if (window == NULL) return;
     inline_ov002_0215ef60(window, x + partyListWidth - window->unknown_a8_, window->unknown_ae_);
     SetTextWindowText_0205d5d0((struct Struct_ov002_0215bba8_3 *) (menu + 0xec8), 0x13,
-                                                         (int) ((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->unknown_bd0_, 1, 0);
+                                                         (int) ((struct Struct_ov002_0215ef60 *) (menu + 0x1000))->pTextBuffer_bd0_, 1, 0);
 #endif
 }

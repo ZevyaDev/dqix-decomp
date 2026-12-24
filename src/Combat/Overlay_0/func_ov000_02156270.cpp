@@ -26,7 +26,7 @@ extern "C" float GetMonsterChanceRate_02074988(int rateClass);
 
 struct Struct_ov000_02156270 {
     char unknown_0_[0x8e18];
-    char* unknown_8e18_;
+    char* pBattleSetup_8e18_;
 };
 
 // USA: GetCombatantEvasionChance_ov000_02156270
@@ -63,7 +63,7 @@ extern "C" ARM float GetCombatantEvasionChance_ov000_02156270(struct Struct_ov00
             return 0.0f;
         }
         struct Struct_02070b6c_4* battleData = FindMonsterBattleData_02070fd0(
-            (struct Struct_02070b6c_3*)(battle->unknown_8e18_ + 0x684), monster->obj3D_.unknown_2_);
+            (struct Struct_02070b6c_3*)(battle->pBattleSetup_8e18_ + 0x684), monster->obj3D_.unknown_2_);
         evasionChance = GetMonsterChanceRate_02074988((signed char)battleData->unknown_11_5_);
     }
     if (HasEvasionBuff_ov000_021563ec(combatant)) {

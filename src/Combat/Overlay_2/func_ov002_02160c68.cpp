@@ -13,8 +13,8 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 struct Struct_ov002_02160c68 { char unknown_0_[0xa98]; void* unknown_a98_; };
 struct Struct_ov002_02160c68_2 { char unknown_0_[0xa80]; int unknown_a80_; };
 #else
-struct Struct_ov002_02160c68 { char unknown_0_[0xbd0]; void* unknown_bd0_; };
-struct Struct_ov002_02160c68_2 { char unknown_0_[0xbb8]; int unknown_bb8_; };
+struct Struct_ov002_02160c68 { char unknown_0_[0xbd0]; void* pTextBuffer_bd0_; };
+struct Struct_ov002_02160c68_2 { char unknown_0_[0xbb8]; int activeWindowId_bb8_; };
 #endif
 
 // USA: OpenVolumeSettingsWindow_ov002_02160c68
@@ -30,11 +30,11 @@ extern "C" ARM void OpenVolumeSettingsWindow_ov002_02160c68(char* menu) {
 }
 #else
 extern "C" ARM void OpenVolumeSettingsWindow_ov002_02160c68(char* menu) {
-    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_02160c68_2*)(menu + 0x1000))->unknown_bb8_ & 0xff, 1, 0xe);
+    SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_02160c68_2*)(menu + 0x1000))->activeWindowId_bb8_ & 0xff, 1, 0xe);
 
-    memset(((struct Struct_ov002_02160c68*)(menu + 0x1000))->unknown_bd0_, 0, 0x960);
-    BuildVolumeSettingsWindowText_ov002_02160ce8(menu, ((struct Struct_ov002_02160c68*)(menu + 0x1000))->unknown_bd0_, 0);
+    memset(((struct Struct_ov002_02160c68*)(menu + 0x1000))->pTextBuffer_bd0_, 0, 0x960);
+    BuildVolumeSettingsWindowText_ov002_02160ce8(menu, ((struct Struct_ov002_02160c68*)(menu + 0x1000))->pTextBuffer_bd0_, 0);
 
-    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_02160c68*)(menu + 0x1000))->unknown_bd0_, 0, 0, 0, 0, 0, 0);
+    OpenTextWindow_0205d304(menu + 0xec8, ((struct Struct_ov002_02160c68*)(menu + 0x1000))->pTextBuffer_bd0_, 0, 0, 0, 0, 0, 0);
 }
 #endif

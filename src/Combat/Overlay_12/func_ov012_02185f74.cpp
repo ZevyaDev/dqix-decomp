@@ -26,7 +26,7 @@ struct Struct_ov012_02185f74_3
 struct Struct_ov012_02185f74_4
 {
     void* unknown_0_;
-    Struct_ov012_02185f74_3* unknown_4_;
+    Struct_ov012_02185f74_3* pBGLayer_4_;
     char unknown_8_[0xe0 - 8];
 };
 
@@ -88,7 +88,7 @@ struct Struct_ov012_02185f74_2
 #else
     SafeAllocator unknown_20_[7];
 #endif
-    Struct_ov012_02185f74 unknown_ac_;
+    Struct_ov012_02185f74 windowManager_ac_;
     Struct_ov012_02185f74_3 unknown_168_[3];
     Struct_ov012_02185f74_4 unknown_1c8_[13];
 };
@@ -159,11 +159,11 @@ extern "C" ARM void func_ov012_02185f74(Struct_ov012_02185f74_2* arg0)
     {
         var3 = &arg0->unknown_1c8_[var13];
         SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var3, &arg0->unknown_20_[0], (int)*(void**)(var12 + Enum_ov012_02185f74_4988), 0x800);
-        var3->unknown_4_ = &arg0->unknown_168_[1];
+        var3->pBGLayer_4_ = &arg0->unknown_168_[1];
     }
-    arg0->unknown_ac_.unknown_98_ = arg0->unknown_168_;
-    arg0->unknown_ac_.unknown_b2_ = 3;
-    SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&arg0->unknown_ac_, (TextWindow_0205cf78_2*)arg0->unknown_1c8_, 13);
+    arg0->windowManager_ac_.unknown_98_ = arg0->unknown_168_;
+    arg0->windowManager_ac_.unknown_b2_ = 3;
+    SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&arg0->windowManager_ac_, (TextWindow_0205cf78_2*)arg0->unknown_1c8_, 13);
     var2->RemoveTask(*(int*)((char*)arg0 + Enum_ov012_02185f74_5004));
     *(int*)((char*)arg0 + Enum_ov012_02185f74_5004) = -1;
 }

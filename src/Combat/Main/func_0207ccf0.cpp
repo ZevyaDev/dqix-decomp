@@ -21,12 +21,12 @@ extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_02
 extern "C" void* func_0207d6dc(SafeAllocator* arg0, int arg1, int arg2);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int AddItemToBagThenHeldItems_0207cf30(void* itemContext, short itemId, int count, unsigned char isOverflowToHeldItems);
 extern "C" void func_0207cc18(void* arg0, struct ItemData_0201099c_9* arg1);
 extern "C" int AddItemToEquipmentBag_0207d134(void* itemContext, short itemId, int count);
 extern "C" int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int arg2);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern AllocatorUnion gMainHeap_02114e20;
 
 struct ItemContext_0207ccf0 {
@@ -44,7 +44,7 @@ struct ItemData_0207ccf0_2 {
 
 struct Struct_0207ccf0_3 {
     char unknown_0_[0x134];
-    int unknown_134_;
+    int pBaseStats_134_;
 };
 
 static inline int inline_0207ccf0(unsigned int arg0) { return arg0 <= 7; }
@@ -77,7 +77,7 @@ extern "C" ARM int AddItemToPartyMember_0207ccf0(struct ItemContext_0207ccf0* it
                     result = 0;
                     func_0207cc18(itemContext, (struct ItemData_0201099c_9*)item);
                     itemContext->pItemName_30_ = item->pName_4_;
-                    itemContext->pRecipientStats_34_ = partyMemberBase->unknown_134_;
+                    itemContext->pRecipientStats_34_ = partyMemberBase->pBaseStats_134_;
                     if (placedCount == count) break;
                 }
             }

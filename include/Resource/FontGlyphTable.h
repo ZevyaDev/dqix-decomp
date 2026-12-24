@@ -3,8 +3,8 @@
 #include <globaldefs.h>
 
 struct Struct_020429e4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char leadByte_0_;
+    unsigned char trailByte_1_;
 };
 
 struct Struct_0203bebc {

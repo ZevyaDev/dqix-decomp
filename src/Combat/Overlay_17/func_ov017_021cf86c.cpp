@@ -12,8 +12,8 @@ struct Struct_ov017_021cf730_2 {
         struct { unsigned char unknown_0_0_ : 1; unsigned char unknown_0_1_ : 1; unsigned char unknown_0_2_ : 1; signed char unknown_0_3_ : 5; } unknown1_0_;
     } unknown_7_;
     unsigned char unknown_8_; unsigned char unknown_9_; unsigned short unknown_a_;
-    unsigned short unknown_c_; unsigned short unknown_e_; unsigned short unknown_10_; unsigned char unknown_12_;
-    union { unsigned char unknown_0_; struct { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; } unknown1_0_; } unknown_13_;
+    unsigned short unknown_c_; unsigned short unknown_e_; unsigned short entranceZ_10_; unsigned char unknown_12_;
+    union { unsigned char unknown_0_; struct { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; } unknown1_0_; } grottoRankAndEnviron_13_;
 };
 struct Struct_ov017_021cf86c_4 {
     char unknown_0_[0x39]; unsigned char unknown_39_;
@@ -66,9 +66,9 @@ extern "C" ARM void func_ov017_021cf86c(void*, Struct_ov017_021cf730_2* arg1, Ga
         var3->unknown_40_ = arg1->unknown_a_;
         var3->unknown_42_ = arg1->unknown_c_;
         var3->unknown_44_ = arg1->unknown_e_;
-        var3->unknown_46_ = arg1->unknown_10_;
+        var3->unknown_46_ = arg1->entranceZ_10_;
         var3->unknown_48_ = arg1->unknown_12_;
-        var3->unknown_49_ = arg1->unknown_13_.unknown_0_;
+        var3->unknown_49_ = arg1->grottoRankAndEnviron_13_.unknown_0_;
         var3->unknown_39_ = 1;
     } else {
         ((Struct_ov017_021cf86c_3*)var1)->unknown_c_ = arg1->unknown_4_;
@@ -76,12 +76,12 @@ extern "C" ARM void func_ov017_021cf86c(void*, Struct_ov017_021cf730_2* arg1, Ga
         var1->unknown_0[0] = arg1->unknown_7_.unknown1_0_.unknown_0_0_ != 0;
         var1->entranceX = (short)arg1->unknown_c_ << 7;
         var1->entranceY = (short)arg1->unknown_e_ << 7;
-        var1->entranceZ = (short)arg1->unknown_10_ << 7;
+        var1->entranceZ = (short)arg1->entranceZ_10_ << 7;
         var1->activeMapData.QualityOrLegacyBossID = arg1->unknown_8_;
         var1->activeMapData.LegacyBossLevel = arg1->unknown_9_;
         var1->activeMapData.SeedOrMinTurns = arg1->unknown_a_;
-        var1->activeStartingMonsterRank = arg1->unknown_13_.unknown1_0_.unknown_0_0_;
-        var1->activeEnviron = arg1->unknown_13_.unknown1_0_.unknown_0_4_;
+        var1->activeStartingMonsterRank = arg1->grottoRankAndEnviron_13_.unknown1_0_.unknown_0_0_;
+        var1->activeEnviron = arg1->grottoRankAndEnviron_13_.unknown1_0_.unknown_0_4_;
         var1->unknown_8 = arg1->unknown_12_;
         var1->unknown_0[1] = 0;
     }

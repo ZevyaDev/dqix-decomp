@@ -11,11 +11,11 @@
 #endif
 
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov002_0215707c {
     char unknown_0_[0xc];
-    short unknown_c_[1];
+    short itemIds_c_[1];
 };
 
 struct Struct_02000c9c_63 {
@@ -42,7 +42,7 @@ extern "C" ARM int GetInventoryItemByID(void* arg0, int arg1, int arg2) {
     GameState* var0 = GameState::GetInstance();
     if (arg2 == 5) {
         Struct_ov002_0215707c_2* var1 = (Struct_ov002_0215707c_2*)GetParty_02010828(var0);
-        return var1->inline_ov002_0215707c_2()->inline_ov002_0215707c()->unknown_c_[arg1];
+        return var1->inline_ov002_0215707c_2()->inline_ov002_0215707c()->itemIds_c_[arg1];
     }
     if (arg2 == 4) {
         char* var2 = (char*)GetParty_02010828(var0);

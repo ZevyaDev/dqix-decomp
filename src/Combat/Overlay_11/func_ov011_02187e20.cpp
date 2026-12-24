@@ -40,12 +40,12 @@ struct Struct_ov011_02187e20_3 {
 };
 
 struct Struct_ov011_02187e20_2 {
-    void* unknown_0_;
+    void* pVtable_0_;
     char unknown_4_[0x20 - 4];
     SafeAllocator unknown_20_;
     Struct_ov011_02187e20_3 unknown_34_;
 
-    Struct_ov011_02187e20_2() : unknown_0_(&data_ov004_021705f8) {}
+    Struct_ov011_02187e20_2() : pVtable_0_(&data_ov004_021705f8) {}
 };
 
 // USA: func_ov011_02187e20

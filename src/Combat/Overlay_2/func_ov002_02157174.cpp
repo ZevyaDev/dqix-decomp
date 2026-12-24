@@ -26,7 +26,7 @@ struct Struct_ov002_02157174 {
 struct Struct_ov002_02157174_2 {
     int unknown_0_;
     int unknown_4_;
-    unsigned short unknown_8_;
+    unsigned short actionId_8_;
 };
 
 extern "C" int CollectLearnedSpellIds_020839dc(struct PartyMemberData_020839dc *memberData, unsigned char *spellIds, int maxCount);
@@ -106,8 +106,8 @@ extern "C" ARM void BuildMemberActionList_ov002_02157174(char *arg0, int arg1) {
     for (var11 = 0; var11 < 0x11f; var11++) {
         if (HasLearnedSkillEntry_02083b00(var5, var11)) {
             Struct_ov002_02157174_2 *var14 = FindSkillEntry_0209a594(arg0 + Enum_ov002_02157174_60 + Enum_ov002_02157174_9216, var11);
-            if (var14 != 0 && var14->unknown_8_ != 0) {
-                Struct_ov002_02157174 *var15 = FindActionData_02079e2c((char*)var8, (short) var14->unknown_8_);
+            if (var14 != 0 && var14->actionId_8_ != 0) {
+                Struct_ov002_02157174 *var15 = FindActionData_02079e2c((char*)var8, (short) var14->actionId_8_);
                 if (var15 != 0 && var15->unknown_19_4_ == 1) {
                     if (var15->unknown_9_2_ & 1) {
                         var3[var7] = var15;

@@ -16,8 +16,8 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-struct Struct_ov002_0215ccc4 { char unknown_0_[RG(0xbd0, 0xa98)]; void* unknown_bd0_; };
-struct Struct_ov002_0215ccc4_2 { char unknown_0_[RG(0xbb8, 0xa80)]; int unknown_bb8_; };
+struct Struct_ov002_0215ccc4 { char unknown_0_[RG(0xbd0, 0xa98)]; void* pTextBuffer_bd0_; };
+struct Struct_ov002_0215ccc4_2 { char unknown_0_[RG(0xbb8, 0xa80)]; int activeWindowId_bb8_; };
 
 // USA: OpenItemCommandWindow_ov002_0215ccc4
 extern "C" ARM void OpenItemCommandWindow_ov002_0215ccc4(char* arg0) {
@@ -25,14 +25,14 @@ extern "C" ARM void OpenItemCommandWindow_ov002_0215ccc4(char* arg0) {
     GetMenuWindowRect_ov002_02157030(arg0, 4, &var0, &var1, &var2, &var3);
     var0 = var0 + 1;
     var1 = var1 + 8;
-    SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_0215ccc4_2*)(arg0 + 0x1000))->unknown_bb8_ & 0xff, var0, var1);
+    SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_0215ccc4_2*)(arg0 + 0x1000))->activeWindowId_bb8_ & 0xff, var0, var1);
 
-    memset(((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->unknown_bd0_, 0, RG(0x960, 0x800));
-    BuildItemCommandWindowText_ov002_0215cd98(arg0, ((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->unknown_bd0_, 0);
+    memset(((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->pTextBuffer_bd0_, 0, RG(0x960, 0x800));
+    BuildItemCommandWindowText_ov002_0215cd98(arg0, ((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->pTextBuffer_bd0_, 0);
 
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + 0xe20, ((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(arg0 + 0xe20, ((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_0215ccc4*)(arg0 + 0x1000))->pTextBuffer_bd0_, 0, 1, 0, 1, 0, 0);
 #endif
 }

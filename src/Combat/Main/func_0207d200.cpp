@@ -20,14 +20,14 @@ extern "C" int AddItemToBag_020a095c(struct ItemBag_0207cf30_4* bag, int itemId,
 
 extern "C" void func_0207cc18(void* arg0, struct ItemData_0201099c_9* arg1);
 
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_0207ccf0_4 {
     char unknown_0_[0x2c];
     struct ItemTable_0201099c_10* pItemTable_2c_;
-    void* unknown_30_;
+    void* pItemName_30_;
 };
 
 // USA: func_0207d200
@@ -45,7 +45,7 @@ extern "C" ARM int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int
         var1 = AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)var4, arg1, arg2);
         if (var1) {
             func_0207cc18(arg0, var2);
-            arg0->unknown_30_ = *(void**)((char*)var2 + 4);
+            arg0->pItemName_30_ = *(void**)((char*)var2 + 4);
         }
     }
     if (var0) {

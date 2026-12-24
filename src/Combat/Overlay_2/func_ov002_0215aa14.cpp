@@ -5,10 +5,10 @@ extern "C" void func_0203970c(void* arg0, int arg1, int arg2);
 
 #if defined(jpn)
 #define SUB_BASE_0215aa14 0x1b00
-struct Struct_ov002_0215aa14 { char unknown_0_[0x40]; signed char unknown_7c_; };
+struct Struct_ov002_0215aa14 { char unknown_0_[0x40]; signed char trickId_7c_; };
 #else
 #define SUB_BASE_0215aa14 0x1c00
-struct Struct_ov002_0215aa14 { char unknown_0_[0x7c]; signed char unknown_7c_; };
+struct Struct_ov002_0215aa14 { char unknown_0_[0x7c]; signed char trickId_7c_; };
 #endif
 
 // USA: SavePartyTrickSlots_ov002_0215aa14
@@ -17,6 +17,6 @@ extern "C" ARM void SavePartyTrickSlots_ov002_0215aa14(char* menu) {
     if (!protagonist) return;
     for (int i = 0; i < 7; i++) {
         struct Struct_ov002_0215aa14* trickSlot = (struct Struct_ov002_0215aa14*)(menu + i + SUB_BASE_0215aa14);
-        func_0203970c(protagonist, i, trickSlot->unknown_7c_);
+        func_0203970c(protagonist, i, trickSlot->trickId_7c_);
     }
 }

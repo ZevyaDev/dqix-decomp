@@ -31,7 +31,7 @@ struct MenuLayoutWindowEntryList_0207f0ac {
 struct Struct_020806d8_3 {
     StringList_02072a68_2* unknown_0_;
     MenuLayoutTextEntryList_0207f524 unknown_4_;
-    MenuLayoutWindowEntryList_0207f0ac unknown_c_;
+    MenuLayoutWindowEntryList_0207f0ac windowEntries_c_;
 };
 
 extern "C" void* FindMenuLayoutTextEntry_0207f6ac(MenuLayoutTextEntryList_0207f524*, int);
@@ -62,7 +62,7 @@ extern "C" ARM void func_020806d8(Struct_020806d8_3* arg0, int arg1, int arg2, i
     int var3 = GetFontForFontSize_02042190(var0->unknown_13_0_);
     int var4 = func_020420e8(var1, var3);
 #endif
-    Struct_020806d8* var5 = FindMenuLayoutWindowEntry_0207f0ac(&arg0->unknown_c_, arg1);
+    Struct_020806d8* var5 = FindMenuLayoutWindowEntry_0207f0ac(&arg0->windowEntries_c_, arg1);
     if (var5 == NULL) return;
     short var6 = var5->unknown_e_ << 3;
     var0->unknown_6_ = var6 - var4 - arg4;

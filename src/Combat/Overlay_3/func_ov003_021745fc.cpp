@@ -15,7 +15,7 @@ struct Struct_ov003_021745fc {
 #else
     char unknown1_0_[0x36];
 #endif
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 class Struct_ov003_021745fc_2 {
@@ -98,7 +98,7 @@ extern "C" ARM bool func_ov003_021745fc(Struct_ov003_021745fc_2* arg0, int arg1)
             UpdateKeyRepeat_02081f20(arg0->unknown_88c_, arg1);
             arg0->unknown_1000_ = *arg0->unknown_ff8_;
             arg0->unknown_fe4_ = UpdateMenuLayoutCursor_020800fc(var0, arg0->unknown_ff8_, arg0->unknown_1000_, arg0->unknown_898_, arg0->unknown_89a_, (arg0->unknown_1046_ & 0x400) != 0);
-            var0->unknown_36_ = *arg0->unknown_ff8_;
+            var0->cursorTextId_36_ = *arg0->unknown_ff8_;
             if (arg0->unknown_fe4_ != 0)
                 ClearMenuLayoutWindowHighlights_020804fc(var0, arg0->unknown_ffe_);
             if (arg0->unknown_1000_ != *arg0->unknown_ff8_)

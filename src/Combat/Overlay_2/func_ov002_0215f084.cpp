@@ -19,7 +19,7 @@ extern "C" void func_020474a8(void *arg0, int arg1, int arg2, int arg3);
 #define RG(u, j) (u)
 #endif
 
-struct Struct_020fdcb0 { int unknown_0_; int unknown_4_; char unknown_8_[0x18]; };
+struct Struct_020fdcb0 { int unknown_0_; int currMP_4_; char unknown_8_[0x18]; };
 extern Struct_020fdcb0 gPartyStatsCache_020fdcb0[];
 
 // USA: BuildMPRequiredWindowText_ov002_0215f084
@@ -44,8 +44,8 @@ extern "C" ARM void BuildMPRequiredWindowText_ov002_0215f084(void *arg0, int arg
     if (var5 == 0) {
         return;
     }
-    struct Struct_ov002_0215f084 { unsigned int unknown_0_0_ : 8; unsigned int unknown_1_0_ : 24; };
-    unsigned int var6 = ((Struct_ov002_0215f084*)((char*)var5 + 8))->unknown_0_0_;
+    struct Struct_ov002_0215f084 { unsigned int mpCost_0_0_ : 8; unsigned int unknown_1_0_ : 24; };
+    unsigned int var6 = ((Struct_ov002_0215f084*)((char*)var5 + 8))->mpCost_0_0_;
     int var7 = GetSkillAdjustedMPCost_020dd290(var3, var6);
     short var8 = *(short*)((char*)var3 + 4);
     Struct_020fdcb0 *var9 = &gPartyStatsCache_020fdcb0[var8];
@@ -56,7 +56,7 @@ extern "C" ARM void BuildMPRequiredWindowText_ov002_0215f084(void *arg0, int arg
     SetMessageNumberWidth_020465f0((Struct_ov002_02157d40_2*)var10, 0, 3);
     SetMessageNumberAlignment_020465d8((Struct_ov002_02157d40_2*)var10, 0, 1);
 #endif
-    SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)var10, 1, var9->unknown_4_);
+    SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)var10, 1, var9->currMP_4_);
 #if defined(jpn)
     SetMessageNumberWidth_020465f0((Struct_ov002_02157d40_2*)var10, 1, 3);
     SetMessageNumberAlignment_020465d8((Struct_ov002_02157d40_2*)var10, 1, 0);

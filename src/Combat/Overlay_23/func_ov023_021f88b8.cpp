@@ -2,7 +2,7 @@
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 
-struct Struct_ov023_021f68b8 { void* unknown_0_; };
+struct Struct_ov023_021f68b8 { void* pHead_0_; };
 extern "C" void* GetMenuObjectByIndex_ov023_021f68b8(struct Struct_ov023_021f68b8* objectList, int index);
 
 extern "C" unsigned int func_ov023_021f6f10(void* arg0);
