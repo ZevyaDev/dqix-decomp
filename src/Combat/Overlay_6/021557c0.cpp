@@ -141,7 +141,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int func_020e12ec(char* arg0, const char* arg1);
 #define data_ov006_0215ff5c data_ov006_021612c0
 #endif
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" int LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void func_ov023_021dcd90(Struct_ov006_02154614_2* arg0, unsigned char arg1);

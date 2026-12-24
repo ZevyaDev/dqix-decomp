@@ -10,10 +10,10 @@
 #endif
 
 extern "C" float _fsub(float arg0, float arg1);
-extern "C" int _fleq(float a, float b);
+extern "C" int _fleq(float arg0, float arg1);
 extern "C" float _fdiv(float arg0, float arg1);
-extern "C" float _fmul(float a, float b);
-extern "C" int _ffix(float v);
+extern "C" float _fmul(float arg0, float arg1);
+extern "C" int _ffix(float arg0);
 
 extern "C" void SetCameraRoll_0202e874(unsigned char* camera, short roll);
 

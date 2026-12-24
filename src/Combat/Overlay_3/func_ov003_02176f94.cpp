@@ -47,7 +47,7 @@ extern "C" void ShowMenuLayoutWindowTexts_02080bac(void *menuLayout, int windowI
 struct ItemTable_0201099c_10;
 struct Struct_ov003_02176f94;
 extern "C" struct Struct_ov003_02176f94 *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
-extern "C" void *func_02053c6c(unsigned char *gameObject);
+extern "C" void *func_02053c6c(unsigned char *arg0);
 struct PartyMemberData_02083994;
 extern "C" int GetHeldItemCount_02083994(struct PartyMemberData_02083994 *memberData, int itemId);
 struct MenuLayout_02080f8c;

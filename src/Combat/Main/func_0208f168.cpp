@@ -6,7 +6,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* GetFieldItemSpots_0208e0a8(void);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" int rand(void);
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 extern "C" int GetGroundHeight_02018fbc(int zone, void* position);
 extern "C" int HasFieldItemSpots_0208e824(void* itemSpots, char* mapShortName);
 

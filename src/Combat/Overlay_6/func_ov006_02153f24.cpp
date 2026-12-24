@@ -56,15 +56,15 @@ struct PrimaryCombatStats {
 };
 
 struct BaseCombatStats {
-    char unk[0x2C];
+    char unknown_0_[0x2C];
     PrimaryCombatStats primaryStats;
 };
 
 class GameObject {
 public:
     char unknown_0_[0x134];
-    BaseCombatStats* baseStats_;
-    void* currentStats_;
+    BaseCombatStats* unknown_134_;
+    void* unknown_138_;
     char unknown_13c_[R(8, 0x14)];
     Struct_ov005_0215840c_2* unknown_150_;
 };
@@ -112,10 +112,10 @@ extern "C" ARM short func_ov006_02153f24(Struct_ov006_021537c8* arg0, short arg1
                 var3 = var2->unknown_150_->unknown_8_0_;
                 break;
             case 8:
-                var3 = var2->baseStats_->primaryStats.maxHP;
+                var3 = var2->unknown_134_->primaryStats.maxHP;
                 break;
             case 9:
-                var3 = var2->baseStats_->primaryStats.maxMP;
+                var3 = var2->unknown_134_->primaryStats.maxMP;
                 break;
             }
             unsigned int var4 = var0->unknown_c_0_;

@@ -77,7 +77,7 @@ extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20* grid, unsigned short objectId, unsigned int row, unsigned int column);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void func_ov023_021f9d14(void* arg0, void* arg1);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 extern "C" int func_ov004_02153d8c(void* arg0);

@@ -20,7 +20,7 @@ extern "C" void* func_0205ec34(void);
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void func_020aee04(int arg0, int arg1);
 
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void func_020ae6e8(int arg0);
 extern "C" void func_020ae730(int arg0);
 extern "C" void func_020ae7d4(int arg0);

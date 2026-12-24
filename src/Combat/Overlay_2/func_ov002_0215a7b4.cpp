@@ -22,7 +22,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int itemId, int count);
 extern "C" int func_020ddcbc(int arg0, int arg1, struct ItemTable_0201099c_10* arg2, int arg3);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void RemoveHeldItemByIndex_0208386c(struct PartyMemberData_02061c04_22* memberData, int index);
 
 #if defined(jpn)

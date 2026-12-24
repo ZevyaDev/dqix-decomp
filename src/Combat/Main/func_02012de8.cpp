@@ -20,7 +20,7 @@ struct GlobalFlags_02012de8 { unsigned int bits_0_; };
 extern "C" void* func_020d6c00(void);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int func_020bbdcc(int arg0);
 extern "C" int SleepUntilWoken_020ce89c(int wakeCauses, int arg1, int arg2);
 extern "C" int SetScreenPower_020cedc0(int isOn);

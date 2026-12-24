@@ -5,8 +5,8 @@
 extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short* words, int wordCount);
 extern "C" unsigned long long func_ov031_0220c090(unsigned short* arg0);
 extern "C" unsigned long long func_ov031_0220c09c(volatile unsigned short* arg0);
-extern "C" unsigned long long func_ov031_0220c0ac(unsigned short* p);
-extern "C" unsigned long long func_ov031_0220c0c0(unsigned short* p);
+extern "C" unsigned long long func_ov031_0220c0ac(unsigned short* arg0);
+extern "C" unsigned long long func_ov031_0220c0c0(unsigned short* arg0);
 extern "C" void func_ov031_0220bee4(unsigned short* arg0, unsigned short* arg1, int arg2, int arg3);
 extern "C" int func_ov031_0220bdcc(unsigned short* arg0, unsigned short* arg1, int arg2);
 extern "C" void func_ov031_0220bcbc(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3);
