@@ -16,7 +16,7 @@ struct Struct_ov017_021be468_5 {
     SafeAllocator allocator_24_; unsigned char memberObjectMask_38_,hasPendingGrotto_39_; unsigned short pendingEntranceZoneId_3a_; unsigned char pendingDiscoveryStateAndMapTypeAndUnknown_3c_; unsigned char isFollowingMapPending_3d_0_:1,unknown_3d_1_:7; unsigned char pendingQualityOrLegacyBossID_3e_,pendingLegacyBossLevel_3f_; unsigned short pendingSeedOrMinTurns_40_;
     short pendingEntranceX_42_,pendingEntranceY_44_,pendingEntranceZ_46_; unsigned char pendingFloorZoneSetIndex_48_; unsigned char pendingStartingMonsterRank_49_0_:4,pendingEnviron_49_4_:4;
 };
-struct TextureVRAMArea_0203d028 { unsigned int unknown_0_[10],savedImageState_28_[10],unknown_50_,unknown_54_,basePaletteState_58_[2],savedPaletteState_60_[2]; };
+struct TextureVRAMArea_0203d028 { unsigned int unknown_0_[10],savedImageState_28_[10],imageAllocation_50_,imageSize_54_,basePaletteState_58_[2],savedPaletteState_60_[2]; };
 struct Struct_ov017_021be468_6 { char unknown_0_[0x568]; TextureVRAMArea_0203d028 textureVRAMArea_568_; };
 struct Struct_ov017_021be468_7 {
 #if defined(jpn)

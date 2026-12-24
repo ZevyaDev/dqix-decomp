@@ -109,11 +109,11 @@ public:
     virtual void inline_ov004_0216033c_58();
     virtual void inline_ov004_0216033c_59(int arg0);
     unsigned char unknown_4_[0xc - 4];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x20 - 0xd];
-    int unknown_20_;
+    int pText_20_;
     char unknown_24_[0x38 - 0x24];
-    short unknown_38_;
+    short stringId_38_;
 };
 extern "C" Struct_ov004_0216033c* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
@@ -124,7 +124,7 @@ struct Struct_02000c9c_90 {
 
 struct Struct_ov004_0216033c_2 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 };
 
 struct Struct_ov003_021539a0_3 {
@@ -134,144 +134,144 @@ struct Struct_ov003_021539a0_3 {
     unsigned int unknown_3_6_ : 2;
 };
 
-// USA: func_ov004_0216033c
-extern "C" ARM int func_ov004_0216033c(void* arg0) {
-    int var0;
-    Struct_ov003_021539a0_3* var1;
-    Struct_ov004_0216033c* var2;
-    unsigned char* var3;
-    unsigned char* var4;
+// USA: ShowVocationAttributes_ov004_0216033c
+extern "C" ARM int ShowVocationAttributes_ov004_0216033c(void* menu) {
+    int statIndex;
+    Struct_ov003_021539a0_3* levelStats;
+    Struct_ov004_0216033c* statNumber;
+    unsigned char* memberData;
+    unsigned char* member;
     *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_7) = 0x64;
-    short var5 = *(signed char*)((char*)D0 + Enum_ov004_0216033c_11);
-    short var6 = *(signed char*)((char*)D0 + Enum_ov004_0216033c_6);
-    func_ov004_0215f6f4(arg0, var5, var6, 0);
+    short page = *(signed char*)((char*)D0 + Enum_ov004_0216033c_11);
+    short pageCount = *(signed char*)((char*)D0 + Enum_ov004_0216033c_6);
+    func_ov004_0215f6f4(menu, page, pageCount, 0);
 
-    int var7 = *(int*)((char*)D0 + 0x1c);
-    unsigned char var8 = *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8);
-    GameState* var9 = GameState::GetInstance();
-    var4 = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c(var9, var7);
-    if (!var4) goto stats_done;
-    var3 = (unsigned char*)func_02053c6c(var4);
-    if (!var3) goto stats_done;
+    int memberIndex = *(int*)((char*)D0 + 0x1c);
+    unsigned char vocationSlot = *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8);
+    GameState* gameState = GameState::GetInstance();
+    member = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!member) goto stats_done;
+    memberData = (unsigned char*)func_02053c6c(member);
+    if (!memberData) goto stats_done;
     {
 
-    short var10, var11, var12, var13, var14, var15, var16, var17, var18, var19, var20;
-    void* var21 = GetMenuObjectList_ov011_021849c8(arg0);
+    short defence, attack, maxMP, maxHP, magicalMight, magicalMending, charm, deftness, resilience, agility, strength;
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
 
-    int var22 = D1[var8];
-    int var23 = var7 * 0xc + (var22 - 1);
-    var1 = (Struct_ov003_021539a0_3*)(*(int*)((char*)D0 + 0x14) + var23 * 0x18);
+    int vocation = D1[vocationSlot];
+    int levelStatsIndex = memberIndex * 0xc + (vocation - 1);
+    levelStats = (Struct_ov003_021539a0_3*)(*(int*)((char*)D0 + 0x14) + levelStatsIndex * 0x18);
 
-    for (var0 = 0; var0 < 0xe; var0++) {
-        var2 = FindMenuObjectById_ov023_021f6880(var21, var0 + 0x51);
-        if (!var2) continue;
+    for (statIndex = 0; statIndex < 0xe; statIndex++) {
+        statNumber = FindMenuObjectById_ov023_021f6880(objectList, statIndex + 0x51);
+        if (!statNumber) continue;
 
-        int var24 = D1[var8];
-        if (*(unsigned char*)((char*)D0 + 2) == var24) {
-            Struct_ov003_021539a0_3* var25;
-            unsigned short var26;
-            switch (var0) {
-            case 0: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[0].unknown_0_0_; var2->inline_ov004_0216033c_59(var26); break;
-            case 1: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[0].unknown_1_2_; var2->inline_ov004_0216033c_59(var26); break;
-            case 2: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[0].unknown_2_4_; var2->inline_ov004_0216033c_59(var26); break;
-            case 3: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[1].unknown_0_0_; var2->inline_ov004_0216033c_59(var26); break;
-            case 4: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[1].unknown_1_2_; var2->inline_ov004_0216033c_59(var26); break;
-            case 5: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[1].unknown_2_4_; var2->inline_ov004_0216033c_59(var26); break;
-            case 6: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[2].unknown_0_0_; var2->inline_ov004_0216033c_59(var26); break;
-            case 7: var26 = *(unsigned short*)((char*)*(void**)((char*)var4 + 0x134) + 0x30); var2->inline_ov004_0216033c_59(var26); break;
-            case 8: var26 = *(unsigned short*)((char*)*(void**)((char*)var4 + 0x134) + 0x32); var2->inline_ov004_0216033c_59(var26); break;
-            case 9: var26 = *(unsigned short*)((char*)*(void**)((char*)var4 + 0x134) + 0x34); var2->inline_ov004_0216033c_59(var26); break;
-            case 10: var26 = *(unsigned short*)((char*)*(void**)((char*)var4 + 0x134) + 0x36); var2->inline_ov004_0216033c_59(var26); break;
-            case 11: var25 = *(Struct_ov003_021539a0_3**)((char*)var4 + Enum_ov004_0216033c_336); var26 = var25[3].unknown_0_0_; var2->inline_ov004_0216033c_59(var26); break;
-            case 12: var26 = *(unsigned short*)(var3 + 0x100 + var24 * 2 + 0x6c); var2->inline_ov004_0216033c_59(var26); break;
-            case 13: { int var27 = *(int*)(var3 + var24 * 4 + 0x138); var2->inline_ov004_0216033c_59(var27); } break;
+        int shownVocation = D1[vocationSlot];
+        if (*(unsigned char*)((char*)D0 + 2) == shownVocation) {
+            Struct_ov003_021539a0_3* memberStats;
+            unsigned short statValue;
+            switch (statIndex) {
+            case 0: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[0].unknown_0_0_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 1: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[0].unknown_1_2_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 2: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[0].unknown_2_4_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 3: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[1].unknown_0_0_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 4: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[1].unknown_1_2_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 5: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[1].unknown_2_4_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 6: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[2].unknown_0_0_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 7: statValue = *(unsigned short*)((char*)*(void**)((char*)member + 0x134) + 0x30); statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 8: statValue = *(unsigned short*)((char*)*(void**)((char*)member + 0x134) + 0x32); statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 9: statValue = *(unsigned short*)((char*)*(void**)((char*)member + 0x134) + 0x34); statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 10: statValue = *(unsigned short*)((char*)*(void**)((char*)member + 0x134) + 0x36); statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 11: memberStats = *(Struct_ov003_021539a0_3**)((char*)member + Enum_ov004_0216033c_336); statValue = memberStats[3].unknown_0_0_; statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 12: statValue = *(unsigned short*)(memberData + 0x100 + shownVocation * 2 + 0x6c); statNumber->inline_ov004_0216033c_59(statValue); break;
+            case 13: { int experience = *(int*)(memberData + shownVocation * 4 + 0x138); statNumber->inline_ov004_0216033c_59(experience); } break;
             default: break;
             }
-            var2->inline_ov004_0216033c_57(0xf);
+            statNumber->inline_ov004_0216033c_57(0xf);
         } else {
-            int var28 = func_02053c6c(var4) + Enum_ov004_0216033c_2128;
-            int var29 = D1[var8];
-            int var30 = (var29 & 0xff) * 0xc;
-            Struct_ov003_021539a0_3* var31 = (Struct_ov003_021539a0_3*)(var28 + var30);
+            int seedBonuses = func_02053c6c(member) + Enum_ov004_0216033c_2128;
+            int seedVocation = D1[vocationSlot];
+            int seedBonusOffset = (seedVocation & 0xff) * 0xc;
+            Struct_ov003_021539a0_3* seedBonus = (Struct_ov003_021539a0_3*)(seedBonuses + seedBonusOffset);
 
-            var20 = (GetSkillStrengthBonus_02085fb4(var3) + var1[0].unknown_0_0_ + var31[0].unknown_0_0_);
-            var19 = (GetSkillAgilityBonus_02086020(var3) + var1[0].unknown_1_2_ + var31[0].unknown_1_2_);
-            var18 = (GetSkillResilienceBonus_0208608c(var3) + var1[0].unknown_2_4_ + var31[0].unknown_2_4_);
-            var17 = (GetSkillDeftnessBonus_020860f8(var3) + var1[1].unknown_0_0_ + var31[1].unknown_0_0_);
-            var16 = (GetSkillCharmBonus_02086164(var3) + var1[1].unknown_1_2_ + var31[1].unknown_1_2_);
-            var15 = (GetSkillMagicalMendingBonus_020861d0(var3) + var1[1].unknown_2_4_ + var31[1].unknown_2_4_);
-            var14 = (GetSkillMagicalMightBonus_0208623c(var3) + var1[2].unknown_0_0_ + var31[2].unknown_0_0_);
-            var13 = (GetSkillMaxHPBonus_020862a8(var3) + var1[2].unknown_1_2_ + var31[2].unknown_1_2_);
-            var12 = (GetSkillMaxMPBonus_02086314(var3) + var1[2].unknown_2_4_ + var31[2].unknown_2_4_);
-            var11 = var20;
-            var10 = var18;
-            int var32 = (short)(GetSkillCharmBonus_02086164(var3) + var1[3].unknown_0_0_ + var31[1].unknown_1_2_);
+            strength = (GetSkillStrengthBonus_02085fb4(memberData) + levelStats[0].unknown_0_0_ + seedBonus[0].unknown_0_0_);
+            agility = (GetSkillAgilityBonus_02086020(memberData) + levelStats[0].unknown_1_2_ + seedBonus[0].unknown_1_2_);
+            resilience = (GetSkillResilienceBonus_0208608c(memberData) + levelStats[0].unknown_2_4_ + seedBonus[0].unknown_2_4_);
+            deftness = (GetSkillDeftnessBonus_020860f8(memberData) + levelStats[1].unknown_0_0_ + seedBonus[1].unknown_0_0_);
+            charm = (GetSkillCharmBonus_02086164(memberData) + levelStats[1].unknown_1_2_ + seedBonus[1].unknown_1_2_);
+            magicalMending = (GetSkillMagicalMendingBonus_020861d0(memberData) + levelStats[1].unknown_2_4_ + seedBonus[1].unknown_2_4_);
+            magicalMight = (GetSkillMagicalMightBonus_0208623c(memberData) + levelStats[2].unknown_0_0_ + seedBonus[2].unknown_0_0_);
+            maxHP = (GetSkillMaxHPBonus_020862a8(memberData) + levelStats[2].unknown_1_2_ + seedBonus[2].unknown_1_2_);
+            maxMP = (GetSkillMaxMPBonus_02086314(memberData) + levelStats[2].unknown_2_4_ + seedBonus[2].unknown_2_4_);
+            attack = strength;
+            defence = resilience;
+            int style = (short)(GetSkillCharmBonus_02086164(memberData) + levelStats[3].unknown_0_0_ + seedBonus[1].unknown_1_2_);
 
             enum { Enum_ov004_0216033c_999 = 999 };
-            if (var20 > Enum_ov004_0216033c_999) var20 = Enum_ov004_0216033c_999;
-            if (var19 > Enum_ov004_0216033c_999) var19 = Enum_ov004_0216033c_999;
-            if (var18 > Enum_ov004_0216033c_999) var18 = Enum_ov004_0216033c_999;
-            if (var17 > Enum_ov004_0216033c_999) var17 = Enum_ov004_0216033c_999;
-            if (var16 > Enum_ov004_0216033c_999) var16 = Enum_ov004_0216033c_999;
-            if (var15 > Enum_ov004_0216033c_999) var15 = Enum_ov004_0216033c_999;
-            if (var14 > Enum_ov004_0216033c_999) var14 = Enum_ov004_0216033c_999;
-            if (var13 > Enum_ov004_0216033c_999) var13 = Enum_ov004_0216033c_999;
-            if (var12 > Enum_ov004_0216033c_999) var12 = Enum_ov004_0216033c_999;
-            if (var11 > Enum_ov004_0216033c_999) var11 = Enum_ov004_0216033c_999;
-            if (var10 > Enum_ov004_0216033c_999) var10 = Enum_ov004_0216033c_999;
-            if (var32 > Enum_ov004_0216033c_999) var32 = Enum_ov004_0216033c_999;
+            if (strength > Enum_ov004_0216033c_999) strength = Enum_ov004_0216033c_999;
+            if (agility > Enum_ov004_0216033c_999) agility = Enum_ov004_0216033c_999;
+            if (resilience > Enum_ov004_0216033c_999) resilience = Enum_ov004_0216033c_999;
+            if (deftness > Enum_ov004_0216033c_999) deftness = Enum_ov004_0216033c_999;
+            if (charm > Enum_ov004_0216033c_999) charm = Enum_ov004_0216033c_999;
+            if (magicalMending > Enum_ov004_0216033c_999) magicalMending = Enum_ov004_0216033c_999;
+            if (magicalMight > Enum_ov004_0216033c_999) magicalMight = Enum_ov004_0216033c_999;
+            if (maxHP > Enum_ov004_0216033c_999) maxHP = Enum_ov004_0216033c_999;
+            if (maxMP > Enum_ov004_0216033c_999) maxMP = Enum_ov004_0216033c_999;
+            if (attack > Enum_ov004_0216033c_999) attack = Enum_ov004_0216033c_999;
+            if (defence > Enum_ov004_0216033c_999) defence = Enum_ov004_0216033c_999;
+            if (style > Enum_ov004_0216033c_999) style = Enum_ov004_0216033c_999;
 
-            switch (var0) {
-            case 0: var2->inline_ov004_0216033c_59(var20); break;
-            case 1: var2->inline_ov004_0216033c_59(var19); break;
-            case 2: var2->inline_ov004_0216033c_59(var18); break;
-            case 3: var2->inline_ov004_0216033c_59(var17); break;
-            case 4: var2->inline_ov004_0216033c_59(var16); break;
-            case 5: var2->inline_ov004_0216033c_59(var15); break;
-            case 6: var2->inline_ov004_0216033c_59(var14); break;
-            case 7: var2->inline_ov004_0216033c_59(var13); break;
-            case 8: var2->inline_ov004_0216033c_59(var12); break;
-            case 9: var2->inline_ov004_0216033c_59(var11); break;
-            case 10: var2->inline_ov004_0216033c_59(var10); break;
-            case 11: var2->inline_ov004_0216033c_59(var32); break;
-            case 12: { unsigned short var33 = *(unsigned short*)(var3 + 0x100 + D1[var8] * 2 + 0x6c); var2->inline_ov004_0216033c_59(var33); } break;
-            case 13: { int var34 = *(int*)(var3 + D1[var8] * 4 + 0x138); var2->inline_ov004_0216033c_59(var34); } break;
+            switch (statIndex) {
+            case 0: statNumber->inline_ov004_0216033c_59(strength); break;
+            case 1: statNumber->inline_ov004_0216033c_59(agility); break;
+            case 2: statNumber->inline_ov004_0216033c_59(resilience); break;
+            case 3: statNumber->inline_ov004_0216033c_59(deftness); break;
+            case 4: statNumber->inline_ov004_0216033c_59(charm); break;
+            case 5: statNumber->inline_ov004_0216033c_59(magicalMending); break;
+            case 6: statNumber->inline_ov004_0216033c_59(magicalMight); break;
+            case 7: statNumber->inline_ov004_0216033c_59(maxHP); break;
+            case 8: statNumber->inline_ov004_0216033c_59(maxMP); break;
+            case 9: statNumber->inline_ov004_0216033c_59(attack); break;
+            case 10: statNumber->inline_ov004_0216033c_59(defence); break;
+            case 11: statNumber->inline_ov004_0216033c_59(style); break;
+            case 12: { unsigned short level = *(unsigned short*)(memberData + 0x100 + D1[vocationSlot] * 2 + 0x6c); statNumber->inline_ov004_0216033c_59(level); } break;
+            case 13: { int vocationExperience = *(int*)(memberData + D1[vocationSlot] * 4 + 0x138); statNumber->inline_ov004_0216033c_59(vocationExperience); } break;
             default: break;
             }
-            var2->inline_ov004_0216033c_57(3);
+            statNumber->inline_ov004_0216033c_57(3);
         }
     }
 
     {
-        if (!(*(Struct_ov004_0216033c_2**)(var4 + Enum_ov004_0216033c_336))->unknown_49c_0_) {
-            func_ov004_0215e49c(arg0, 0xe, 2);
+        if (!(*(Struct_ov004_0216033c_2**)(member + Enum_ov004_0216033c_336))->gender_49c_0_) {
+            func_ov004_0215e49c(menu, 0xe, 2);
         } else {
-            func_ov004_0215e49c(arg0, 0xe, 3);
+            func_ov004_0215e49c(menu, 0xe, 3);
         }
     }
 
     {
-        Struct_ov004_0216033c* var35 = FindMenuObjectById_ov023_021f6880(var21, 0xe);
-        if (var35) {
-            if (*(unsigned char*)((char*)D0 + 2) == D1[var8]) {
-                var35->inline_ov004_0216033c_57(0xf);
+        Struct_ov004_0216033c* genderLabel = FindMenuObjectById_ov023_021f6880(objectList, 0xe);
+        if (genderLabel) {
+            if (*(unsigned char*)((char*)D0 + 2) == D1[vocationSlot]) {
+                genderLabel->inline_ov004_0216033c_57(0xf);
             } else {
-                var35->inline_ov004_0216033c_57(3);
+                genderLabel->inline_ov004_0216033c_57(3);
             }
         }
     }
 
     {
-        Struct_ov004_0216033c* var36 = FindMenuObjectById_ov023_021f6880(var21, 0xc);
-        if (var36) {
-            if (func_ov023_021f6f10(var36) == 8) {
-                var36->unknown_20_ = *(int*)((char*)var4 + 0x134);
-                Struct_ov004_0216033c* var37 = FindMenuObjectById_ov023_021f6880(var21, 0xe);
-                if (var37) {
-                    if (*(unsigned char*)((char*)D0 + 2) == D1[var8]) {
-                        var37->inline_ov004_0216033c_57(0xf);
+        Struct_ov004_0216033c* nameLabel = FindMenuObjectById_ov023_021f6880(objectList, 0xc);
+        if (nameLabel) {
+            if (func_ov023_021f6f10(nameLabel) == 8) {
+                nameLabel->pText_20_ = *(int*)((char*)member + 0x134);
+                Struct_ov004_0216033c* recolouredGenderLabel = FindMenuObjectById_ov023_021f6880(objectList, 0xe);
+                if (recolouredGenderLabel) {
+                    if (*(unsigned char*)((char*)D0 + 2) == D1[vocationSlot]) {
+                        recolouredGenderLabel->inline_ov004_0216033c_57(0xf);
                     } else {
-                        var37->inline_ov004_0216033c_57(3);
+                        recolouredGenderLabel->inline_ov004_0216033c_57(3);
                     }
                 }
             }
@@ -279,33 +279,33 @@ extern "C" ARM int func_ov004_0216033c(void* arg0) {
     }
 
     {
-        for (int var38 = 0; var38 < 0x13; var38++) {
-            Struct_ov004_0216033c* var39 = FindMenuObjectById_ov023_021f6880(var21, var38 + 0x12c);
-            if (var39 && func_ov023_021f6f10(var39) == 8) {
-                if (*(unsigned char*)((char*)D0 + 2) == D1[var8]) {
-                    var39->inline_ov004_0216033c_57(0xf);
+        for (int i = 0; i < 0x13; i++) {
+            Struct_ov004_0216033c* lineLabel = FindMenuObjectById_ov023_021f6880(objectList, i + 0x12c);
+            if (lineLabel && func_ov023_021f6f10(lineLabel) == 8) {
+                if (*(unsigned char*)((char*)D0 + 2) == D1[vocationSlot]) {
+                    lineLabel->inline_ov004_0216033c_57(0xf);
                 } else {
-                    var39->inline_ov004_0216033c_57(3);
+                    lineLabel->inline_ov004_0216033c_57(3);
                 }
             }
         }
     }
 
     {
-        int var40 = D1[var8];
-        unsigned char var41 = *(unsigned char*)(var3 + var40 + 0x186);
-        Struct_ov004_0216033c* var42 = FindMenuObjectById_ov023_021f6880(var21, 0xc8);
-        if (var42) {
-            if (var41 != 0) {
-                var42->unknown_c_ &= ~8;
-                var42->unknown_38_ = var41 + 0x1d3;
-                if (var41 == 0xa) {
-                    var42->inline_ov004_0216033c_57(0xd);
+        int revocationVocation = D1[vocationSlot];
+        unsigned char revocationCount = *(unsigned char*)(memberData + revocationVocation + 0x186);
+        Struct_ov004_0216033c* revocationLabel = FindMenuObjectById_ov023_021f6880(objectList, 0xc8);
+        if (revocationLabel) {
+            if (revocationCount != 0) {
+                revocationLabel->flags_c_ &= ~8;
+                revocationLabel->stringId_38_ = revocationCount + 0x1d3;
+                if (revocationCount == 0xa) {
+                    revocationLabel->inline_ov004_0216033c_57(0xd);
                 } else {
-                    var42->inline_ov004_0216033c_57(5);
+                    revocationLabel->inline_ov004_0216033c_57(5);
                 }
             } else {
-                var42->unknown_c_ |= 8;
+                revocationLabel->flags_c_ |= 8;
             }
         }
     }
@@ -313,157 +313,157 @@ extern "C" ARM int func_ov004_0216033c(void* arg0) {
     }
 stats_done:
 
-    int var43 = 0;
+    int vocationStringId = 0;
     switch (D1[*(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8)]) {
-    case 0: var43 = 4; break;
-    case 1: var43 = 5; break;
-    case 2: var43 = 6; break;
-    case 3: var43 = 7; break;
-    case 4: var43 = 8; break;
-    case 5: var43 = 9; break;
-    case 6: var43 = 0xa; break;
-    case 7: var43 = 0xb; break;
-    case 9: var43 = 0xd; break;
-    case 8: var43 = 0xc; break;
-    case 12: var43 = 0x10; break;
-    case 10: var43 = 0xe; break;
-    case 11: var43 = 0xf; break;
+    case 0: vocationStringId = 4; break;
+    case 1: vocationStringId = 5; break;
+    case 2: vocationStringId = 6; break;
+    case 3: vocationStringId = 7; break;
+    case 4: vocationStringId = 8; break;
+    case 5: vocationStringId = 9; break;
+    case 6: vocationStringId = 0xa; break;
+    case 7: vocationStringId = 0xb; break;
+    case 9: vocationStringId = 0xd; break;
+    case 8: vocationStringId = 0xc; break;
+    case 12: vocationStringId = 0x10; break;
+    case 10: vocationStringId = 0xe; break;
+    case 11: vocationStringId = 0xf; break;
     }
-    if (func_ov004_0215e460() != 0) var43 = 4;
-    func_ov004_0215e49c(arg0, 0xf, var43);
+    if (func_ov004_0215e460() != 0) vocationStringId = 4;
+    func_ov004_0215e49c(menu, 0xf, vocationStringId);
 
-    int var44 = func_ov004_0215e4e8(arg0, 0xf);
-    Struct_ov004_0215fdfc_4* var45 = FindMenuObject_ov004_0215e47c(arg0, 0xf);
-    if (var45) {
-        const Vector3i& var46 = var45->inline_ov004_0216033c_2();
-        Vector3i var47;
-        var47 = var46;
-        var47.x = ((0x80 - var44) >> 1) << 12;
-        var45->inline_ov004_0216033c(var47);
-        int var48 = var47.x + ((var44 + 2) << 12);
-        var47.x = var48;
+    int vocationTextWidth = func_ov004_0215e4e8(menu, 0xf);
+    Struct_ov004_0215fdfc_4* vocationLabel = FindMenuObject_ov004_0215e47c(menu, 0xf);
+    if (vocationLabel) {
+        const Vector3i& vocationPosition = vocationLabel->inline_ov004_0216033c_2();
+        Vector3i position;
+        position = vocationPosition;
+        position.x = ((0x80 - vocationTextWidth) >> 1) << 12;
+        vocationLabel->inline_ov004_0216033c(position);
+        int revocationX = position.x + ((vocationTextWidth + 2) << 12);
+        position.x = revocationX;
 #if defined(jpn)
-        var47.y += 0x2000;
+        position.y += 0x2000;
 #endif
-        Struct_ov004_0215fdfc_4* var49 = FindMenuObject_ov004_0215e47c(arg0, 0xc8);
-        if (var49) {
-            var49->inline_ov004_0216033c(var47);
+        Struct_ov004_0215fdfc_4* movedRevocationLabel = FindMenuObject_ov004_0215e47c(menu, 0xc8);
+        if (movedRevocationLabel) {
+            movedRevocationLabel->inline_ov004_0216033c(position);
         }
     }
 
-    int var50 = *(int*)((char*)D0 + 0x1c);
-    unsigned char var51 = *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8);
-    GameState* var52 = GameState::GetInstance();
-    unsigned char* var53 = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c(var52, var50);
-    Struct_ov004_0216033c* var54;
-    int var55;
-    Struct_ov004_0216033c* var56;
-    int var57;
-    int var58;
-    Struct_ov004_0216033c* var59;
-    int var60;
-    int var61;
-    void* var62 = GetMenuObjectList_ov011_021849c8(arg0);
-    var58 = 0;
-    var61 = 0;
-    var60 = 0;
-    if (func_ov004_0215e460() != 0) var60 = 1;
+    int skillMemberIndex = *(int*)((char*)D0 + 0x1c);
+    unsigned char skillVocationSlot = *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8);
+    GameState* skillGameState = GameState::GetInstance();
+    unsigned char* skillMember = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c(skillGameState, skillMemberIndex);
+    Struct_ov004_0216033c* skillLineLabel;
+    int skill;
+    Struct_ov004_0216033c* skillNameLabel;
+    int skillIndex;
+    int skillNameOffset;
+    Struct_ov004_0216033c* skillPointsNumber;
+    int isSkillHidden;
+    int skillNameStringId;
+    void* skillObjectList = GetMenuObjectList_ov011_021849c8(menu);
+    skillNameOffset = 0;
+    skillNameStringId = 0;
+    isSkillHidden = 0;
+    if (func_ov004_0215e460() != 0) isSkillHidden = 1;
 
-    for (var57 = 0; var57 < 5; var57++) {
-        var55 = GetVocationSkill_020dd11c(D1[var51] & 0xff, var57 & 0xff);
-        switch (var55) {
-        case 1: var61 = 0x12; break;
-        case 2: var61 = 0x13; break;
-        case 3: var61 = 0x14; break;
-        case 4: var61 = 0x15; break;
-        case 5: var61 = 0x16; break;
-        case 6: var61 = 0x17; break;
-        case 7: var61 = 0x18; break;
-        case 8: var61 = 0x19; break;
-        case 9: var61 = 0x1a; break;
-        case 10: var61 = 0x1b; break;
-        case 11: var61 = 0x1c; break;
-        case 12: var61 = 0x1d; break;
-        case 13: var61 = 0x1e; break;
-        case 14: var61 = 0x1f; break;
-        case 15: var61 = 0x20; break;
-        case 16: var61 = 0x21; break;
-        case 17: var61 = 0x22; break;
-        case 18: var61 = 0x23; break;
-        case 19: var61 = 0x24; break;
-        case 20: var61 = 0x25; break;
-        case 21: var61 = 0x26; break;
-        case 22: var61 = 0x27; break;
-        case 23: var61 = 0x28; break;
-        case 24: var61 = 0x29; break;
-        case 25: var61 = 0x2a; break;
-        case 26: var61 = 0x2b; break;
+    for (skillIndex = 0; skillIndex < 5; skillIndex++) {
+        skill = GetVocationSkill_020dd11c(D1[skillVocationSlot] & 0xff, skillIndex & 0xff);
+        switch (skill) {
+        case 1: skillNameStringId = 0x12; break;
+        case 2: skillNameStringId = 0x13; break;
+        case 3: skillNameStringId = 0x14; break;
+        case 4: skillNameStringId = 0x15; break;
+        case 5: skillNameStringId = 0x16; break;
+        case 6: skillNameStringId = 0x17; break;
+        case 7: skillNameStringId = 0x18; break;
+        case 8: skillNameStringId = 0x19; break;
+        case 9: skillNameStringId = 0x1a; break;
+        case 10: skillNameStringId = 0x1b; break;
+        case 11: skillNameStringId = 0x1c; break;
+        case 12: skillNameStringId = 0x1d; break;
+        case 13: skillNameStringId = 0x1e; break;
+        case 14: skillNameStringId = 0x1f; break;
+        case 15: skillNameStringId = 0x20; break;
+        case 16: skillNameStringId = 0x21; break;
+        case 17: skillNameStringId = 0x22; break;
+        case 18: skillNameStringId = 0x23; break;
+        case 19: skillNameStringId = 0x24; break;
+        case 20: skillNameStringId = 0x25; break;
+        case 21: skillNameStringId = 0x26; break;
+        case 22: skillNameStringId = 0x27; break;
+        case 23: skillNameStringId = 0x28; break;
+        case 24: skillNameStringId = 0x29; break;
+        case 25: skillNameStringId = 0x2a; break;
+        case 26: skillNameStringId = 0x2b; break;
         }
-        func_ov004_0215e49c(arg0, var58 + 0x2a, var61);
+        func_ov004_0215e49c(menu, skillNameOffset + 0x2a, skillNameStringId);
 
-        var59 = FindMenuObjectById_ov023_021f6880(var62, var57 + 0x5f);
-        if (var59) {
-            var59->inline_ov004_0216033c_59(*(unsigned char*)(*(unsigned char**)(var53 + Enum_ov004_0216033c_336) + var55 + 0x464));
-            if (*(unsigned char*)((char*)D0 + 2) != D1[var51]) {
-                var59->inline_ov004_0216033c_57(3);
-            } else if (*(unsigned char*)(*(unsigned char**)(var53 + Enum_ov004_0216033c_336) + var55 + 0x464) >= 100) {
-                var59->inline_ov004_0216033c_57(0xd);
+        skillPointsNumber = FindMenuObjectById_ov023_021f6880(skillObjectList, skillIndex + 0x5f);
+        if (skillPointsNumber) {
+            skillPointsNumber->inline_ov004_0216033c_59(*(unsigned char*)(*(unsigned char**)(skillMember + Enum_ov004_0216033c_336) + skill + 0x464));
+            if (*(unsigned char*)((char*)D0 + 2) != D1[skillVocationSlot]) {
+                skillPointsNumber->inline_ov004_0216033c_57(3);
+            } else if (*(unsigned char*)(*(unsigned char**)(skillMember + Enum_ov004_0216033c_336) + skill + 0x464) >= 100) {
+                skillPointsNumber->inline_ov004_0216033c_57(0xd);
             } else {
-                var59->inline_ov004_0216033c_57(0xf);
+                skillPointsNumber->inline_ov004_0216033c_57(0xf);
             }
 
-            var56 = 0;
-            Struct_ov004_0216033c* var63 = FindMenuObjectById_ov023_021f6880(var62, var58 + 0x2a);
-            if (var63 && func_ov023_021f6f10(var63) == 8) var56 = var63;
-            var54 = 0;
-            Struct_ov004_0216033c* var64 = FindMenuObjectById_ov023_021f6880(var62, var57 + 0x13a);
-            if (var64 && func_ov023_021f6f10(var64) == 8) var54 = var64;
+            skillNameLabel = 0;
+            Struct_ov004_0216033c* skillNameObject = FindMenuObjectById_ov023_021f6880(skillObjectList, skillNameOffset + 0x2a);
+            if (skillNameObject && func_ov023_021f6f10(skillNameObject) == 8) skillNameLabel = skillNameObject;
+            skillLineLabel = 0;
+            Struct_ov004_0216033c* skillLineObject = FindMenuObjectById_ov023_021f6880(skillObjectList, skillIndex + 0x13a);
+            if (skillLineObject && func_ov023_021f6f10(skillLineObject) == 8) skillLineLabel = skillLineObject;
 
-            if (var60 != 0) {
-                var59->unknown_c_ |= 8;
-                if (var56) var56->unknown_c_ |= 8;
-                if (var54) var54->unknown_c_ |= 8;
+            if (isSkillHidden != 0) {
+                skillPointsNumber->flags_c_ |= 8;
+                if (skillNameLabel) skillNameLabel->flags_c_ |= 8;
+                if (skillLineLabel) skillLineLabel->flags_c_ |= 8;
             } else {
-                var59->unknown_c_ &= ~8;
-                if (var56) var56->unknown_c_ &= ~8;
-                if (var54) var54->unknown_c_ &= ~8;
+                skillPointsNumber->flags_c_ &= ~8;
+                if (skillNameLabel) skillNameLabel->flags_c_ &= ~8;
+                if (skillLineLabel) skillLineLabel->flags_c_ &= ~8;
             }
 
-            var58 += 2;
+            skillNameOffset += 2;
         }
     }
 
-    unsigned char var65 = *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8);
-    int var66;
+    unsigned char colorVocationSlot = *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8);
+    int colorIndex;
     int var67;
-    void* var68 = GetMenuObjectList_ov011_021849c8(arg0);
+    void* colorObjectList = GetMenuObjectList_ov011_021849c8(menu);
     var67 = 0;
-    var66 = 0xf;
-    if (*(unsigned char*)((char*)D0 + 2) == D1[var65]) {
-        for (int var69 = 0; var69 < 0x28; var69++) {
-            Struct_ov004_0216033c* var70 = FindMenuObjectById_ov023_021f6880(var68, var69 + 0xc);
-            if (var70) var70->inline_ov004_0216033c_57(var66);
+    colorIndex = 0xf;
+    if (*(unsigned char*)((char*)D0 + 2) == D1[colorVocationSlot]) {
+        for (int i = 0; i < 0x28; i++) {
+            Struct_ov004_0216033c* object = FindMenuObjectById_ov023_021f6880(colorObjectList, i + 0xc);
+            if (object) object->inline_ov004_0216033c_57(colorIndex);
         }
-        for (int var71 = 0; var71 < 3; var71++) {
-            Struct_ov004_0216033c* var72 = FindMenuObjectById_ov023_021f6880(var68, var71 + 0x64);
-            if (var72) var72->inline_ov004_0216033c_57(var66);
+        for (int i = 0; i < 3; i++) {
+            Struct_ov004_0216033c* extraObject = FindMenuObjectById_ov023_021f6880(colorObjectList, i + 0x64);
+            if (extraObject) extraObject->inline_ov004_0216033c_57(colorIndex);
         }
     } else {
         for (var67 = 0; var67 < 0x28; var67++) {
-            Struct_ov004_0216033c* var73 = FindMenuObjectById_ov023_021f6880(var68, var67 + 0xc);
-            if (var73) var73->inline_ov004_0216033c_57(3);
+            Struct_ov004_0216033c* greyedObject = FindMenuObjectById_ov023_021f6880(colorObjectList, var67 + 0xc);
+            if (greyedObject) greyedObject->inline_ov004_0216033c_57(3);
         }
         for (var67 = 0; var67 < 3; var67++) {
-            Struct_ov004_0216033c* var74 = FindMenuObjectById_ov023_021f6880(var68, var67 + 0x64);
-            if (var74) var74->inline_ov004_0216033c_57(3);
+            Struct_ov004_0216033c* greyedExtraObject = FindMenuObjectById_ov023_021f6880(colorObjectList, var67 + 0x64);
+            if (greyedExtraObject) greyedExtraObject->inline_ov004_0216033c_57(3);
         }
         var67 = 1;
-        var66 = 3;
+        colorIndex = 3;
     }
-    void* var75 = func_ov004_0215e4c0(arg0, 3);
-    if (var75) {
-        *(unsigned char*)((char*)var75 + 0x10a) = (unsigned char)var66;
-        func_ov023_021f8944((struct Struct_ov004_0215f6f4*)var75, (int)(long)arg0, var67, 1);
+    void* window = func_ov004_0215e4c0(menu, 3);
+    if (window) {
+        *(unsigned char*)((char*)window + 0x10a) = (unsigned char)colorIndex;
+        func_ov023_021f8944((struct Struct_ov004_0215f6f4*)window, (int)(long)menu, var67, 1);
     }
 
     return 0;

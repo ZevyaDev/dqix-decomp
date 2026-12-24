@@ -16,9 +16,9 @@ struct MessageWindow_020465c0;
 struct Struct_ov026_021d8ba0_4;
 
 struct Struct_ov026_021dd8a8_2 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
+    unsigned short monsterId_0_;
+    unsigned char enemySlots_2_[8];
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     unsigned char unknown_b_[0xd];
 };
@@ -26,10 +26,10 @@ struct Struct_ov026_021dd8a8_2 {
 struct Struct_ov026_021dd8a8_3 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     unsigned char unknown_2_[2];
-    Struct_ov026_021dd8a8_2 unknown_4_[4];
+    Struct_ov026_021dd8a8_2 enemyGroups_4_[4];
 };
 
 struct Struct_ov000_02161e30 {
@@ -56,9 +56,9 @@ struct Struct_ov026_021db090_2 {
 
 struct Struct_ov017_021af66c_5 {
     char unknown_0_[0x130];
-    Struct_ov026_021db090_2* unknown_130_;
+    Struct_ov026_021db090_2* pStatus_130_;
     char unknown_134_[0x14];
-    void* unknown_148_;
+    void* pMonsterBattleData_148_;
 };
 
 struct Struct_ov026_021d8ba0_8 {
@@ -68,7 +68,7 @@ struct Struct_ov026_021d8ba0_8 {
 
 struct Struct_ov026_021dd8a8 {
     char unknown_0_[0x955];
-    unsigned char unknown_955_;
+    unsigned char surpriseMessageVariant_955_;
 };
 
 struct Struct_ov023_021f4c04 {
@@ -81,12 +81,12 @@ struct Struct_ov023_021f4c04 {
     char unknown_60_[0x998 - 0x60];
     int unknown_998_;
     char unknown_99c_[0x195b - 0x99c];
-    unsigned char unknown_195b_;
+    unsigned char messageFlags_195b_;
     char unknown_195c_[0x19b1 - 0x195c];
-    unsigned char unknown_19b1_;
-    unsigned char unknown_19b2_;
+    unsigned char isFrameVisible_19b1_;
+    unsigned char hasTextSound_19b2_;
     char unknown_19b3_[0x19d7 - 0x19b3];
-    unsigned char unknown_19d7_;
+    unsigned char isTargetPlural_19d7_;
 };
 
 extern "C" void __clear(void*, int);
@@ -116,182 +116,182 @@ extern signed char data_ov026_021de6a2[];
 extern char gSurpriseMessageCloseTag_ov026_021deec7[];
 extern char gEncounterMessageCloseTag_ov026_021deed8[];
 
-// USA: func_ov026_021dd8a8
-extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov000_0217e870_2* arg1) {
-    char var0[0x300];
-    Struct_ov026_021db090_3 var1[3];
-    unsigned short var2[3];
-    unsigned char var3[3];
-    unsigned char var4[3];
-    unsigned char var5[4];
-    GameState* var6;
-    void* var7;
-    Struct_ov023_021f4c04* var8;
-    int var9;
-    Struct_ov026_021dd8a8_2* var10;
-    int var11;
-    int var12;
-    int var13;
-    int var14;
+// USA: StartBattleOpeningMessage_ov026_021dd8a8
+extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e30* battle, Struct_ov000_0217e870_2* battleSetup) {
+    char message[0x300];
+    Struct_ov026_021db090_3 enemyNouns[3];
+    unsigned short groupMonsterIds[3];
+    unsigned char isGroupRepeated[3];
+    unsigned char groupEnemyCounts[3];
+    unsigned char partyOrder[4];
+    GameState* gameState;
+    void* battleManager;
+    Struct_ov023_021f4c04* messageWindow;
+    int nounCount;
+    Struct_ov026_021dd8a8_2* enemyGroup;
+    int scriptedBattleId;
+    int groupIndex;
+    int isTargetPlural;
+    int j;
     int var15;
-    unsigned char var16;
-    Struct_ov026_021dd8a8_3* var17;
-    int var18;
-    unsigned char var19;
-    int var20;
-    void* var21;
-    GameResources* var22;
-    Struct_ov026_021d8ba0_8* var23;
-    char* var24;
-    int var25;
-    int var26;
+    unsigned char livingMemberCount;
+    Struct_ov026_021dd8a8_3* encounter;
+    int k;
+    unsigned char battleMemberCount;
+    int partyCount;
+    void* battleUI;
+    GameResources* gameResources;
+    Struct_ov026_021d8ba0_8* currentSetup;
+    char* textBuffer;
+    int isGroupListed;
+    int stringIndex;
 
-    var6 = GameState::GetInstance();
-    var8 = GetMessageWindow_020421a0();
-    if (arg0->unknown_8e24_ != 0) {
+    gameState = GameState::GetInstance();
+    messageWindow = GetMessageWindow_020421a0();
+    if (battle->unknown_8e24_ != 0) {
         return;
     }
-    ClearMessageParams_02046380(var8);
-    var17 = &arg0->unknown_81b0_;
-    var9 = 0;
-    __clear(var3, sizeof(var3));
-    __clear(var4, sizeof(var4));
-    for (var10 = var17->unknown_4_, var12 = 0; var12 < var17->unknown_1_4_; var10++, var12++) {
-        var25 = 0;
-        for (int var27 = 0; var27 < var9; var27++) {
-            if (var10->unknown_0_ == var2[var27] || var10->unknown_0_ == 0) {
-                if (var10->unknown_0_ == var2[var27]) {
-                    var3[var27] = 1;
+    ClearMessageParams_02046380(messageWindow);
+    encounter = &battle->unknown_81b0_;
+    nounCount = 0;
+    __clear(isGroupRepeated, sizeof(isGroupRepeated));
+    __clear(groupEnemyCounts, sizeof(groupEnemyCounts));
+    for (enemyGroup = encounter->enemyGroups_4_, groupIndex = 0; groupIndex < encounter->enemyGroupCount_1_4_; enemyGroup++, groupIndex++) {
+        isGroupListed = 0;
+        for (int i = 0; i < nounCount; i++) {
+            if (enemyGroup->monsterId_0_ == groupMonsterIds[i] || enemyGroup->monsterId_0_ == 0) {
+                if (enemyGroup->monsterId_0_ == groupMonsterIds[i]) {
+                    isGroupRepeated[i] = 1;
                 }
-                var25 = 1;
+                isGroupListed = 1;
                 break;
             }
         }
-        if (var25) {
+        if (isGroupListed) {
             continue;
         }
-        var2[var9] = var10->unknown_0_;
-        for (var14 = 0; var14 < var10->unknown_a_0_; var14++) {
-            GameObject* var28 = GetEnemyByIndex_0200fea4(var6, var10->unknown_2_[var14] + 0xc0);
-            if (var28 == NULL || IsDead_02010088((Struct_02010088*)var28) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)var28)) {
+        groupMonsterIds[nounCount] = enemyGroup->monsterId_0_;
+        for (j = 0; j < enemyGroup->enemyCount_a_0_; j++) {
+            GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, enemyGroup->enemySlots_2_[j] + 0xc0);
+            if (enemy == NULL || IsDead_02010088((Struct_02010088*)enemy) || func_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                 continue;
             }
-            if (((Struct_ov017_021af66c_5*)var28)->unknown_148_ == NULL) {
+            if (((Struct_ov017_021af66c_5*)enemy)->pMonsterBattleData_148_ == NULL) {
                 continue;
             }
-            Struct_ov026_021db090_3* var29 = &var1[var9];
-            InitEnemyNoun_020e4ce8(var29, var28, 1);
-            var29->unknown_0_[2] &= ~0x80000000;
-            var8->unknown_20_[var9] = var29;
-            var4[var9] = var10->unknown_a_0_;
-            var9++;
+            Struct_ov026_021db090_3* noun = &enemyNouns[nounCount];
+            InitEnemyNoun_020e4ce8(noun, enemy, 1);
+            noun->unknown_0_[2] &= ~0x80000000;
+            messageWindow->unknown_20_[nounCount] = noun;
+            groupEnemyCounts[nounCount] = enemyGroup->enemyCount_a_0_;
+            nounCount++;
             break;
         }
     }
 
-    var22 = GetGameResources();
-    var7 = NULL;
-    var23 = NULL;
-    var15 = (int)var7;
-    if (var22 != NULL) {
-        var7 = var22->unknown_ptr_3718;
+    gameResources = GetGameResources();
+    battleManager = NULL;
+    currentSetup = NULL;
+    var15 = (int)battleManager;
+    if (gameResources != NULL) {
+        battleManager = gameResources->unknown_ptr_3718;
     }
-    var11 = var15 - 1;
-    if (var7 != NULL) {
-        var23 = func_ov017_021b8478(var7);
+    scriptedBattleId = var15 - 1;
+    if (battleManager != NULL) {
+        currentSetup = func_ov017_021b8478(battleManager);
     }
-    if (var23 != NULL) {
-        var11 = var23->unknown_c_;
+    if (currentSetup != NULL) {
+        scriptedBattleId = currentSetup->unknown_c_;
     }
-    var13 = 0;
-    if (var4[0] > 1 || var3[0] == 1) {
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var8, 0, 0);
-        var13 = 1;
+    isTargetPlural = 0;
+    if (groupEnemyCounts[0] > 1 || isGroupRepeated[0] == 1) {
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, 0);
+        isTargetPlural = 1;
     } else {
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var8, 0, 1);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, 1);
     }
 
-    var20 = GetPartyOrder_020114ec((char*)var6, var5);
-    var16 = 0;
-    var19 = 0;
-    var21 = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
-    for (var18 = 0; var18 < var20; var18++) {
-        GameObject* var30 = var6->GetCombatantByIndex(var5[var18]);
-        FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)var21, var5[var18]);
-        if (var30 == NULL) {
+    partyCount = GetPartyOrder_020114ec((char*)gameState, partyOrder);
+    livingMemberCount = 0;
+    battleMemberCount = 0;
+    battleUI = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
+    for (k = 0; k < partyCount; k++) {
+        GameObject* combatant = gameState->GetCombatantByIndex(partyOrder[k]);
+        FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)battleUI, partyOrder[k]);
+        if (combatant == NULL) {
             continue;
         }
-        if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var5[var18])) {
+        if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, partyOrder[k])) {
             continue;
         }
-        var19++;
-        if (!(((Struct_ov017_021af66c_5*)var30)->unknown_130_->unknown_0_ & 1)) {
-            var16++;
+        battleMemberCount++;
+        if (!(((Struct_ov017_021af66c_5*)combatant)->pStatus_130_->unknown_0_ & 1)) {
+            livingMemberCount++;
         }
     }
-    var8->battleMemberCount_30_ = var19;
-    var8->livingMemberCount_31_ = var16;
+    messageWindow->battleMemberCount_30_ = battleMemberCount;
+    messageWindow->livingMemberCount_31_ = livingMemberCount;
 
-    switch (var9) {
+    switch (nounCount) {
     case 1:
-        var26 = 6;
+        stringIndex = 6;
         break;
     case 2:
-        var26 = 7;
+        stringIndex = 7;
         {
-            int var31 = 1;
-            if (var4[1] > 1 || var3[1] == 1) {
-                var31 = 0;
+            int isSingular = 1;
+            if (groupEnemyCounts[1] > 1 || isGroupRepeated[1] == 1) {
+                isSingular = 0;
             }
-            SetMessageNumber_020465c0((MessageWindow_020465c0*)var8, 1, var31);
+            SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 1, isSingular);
         }
-        var13 = 1;
+        isTargetPlural = 1;
         break;
     default:
-        if (var11 == 0x36 || var11 == 0x43 || var11 == 0x50) {
-            var26 = 8;
+        if (scriptedBattleId == 0x36 || scriptedBattleId == 0x43 || scriptedBattleId == 0x50) {
+            stringIndex = 8;
         } else {
-            var13 = 1;
-            var26 = 9;
+            isTargetPlural = 1;
+            stringIndex = 9;
         }
         break;
     }
 
-    var24 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
-    memset(var24, 0, 0x960);
-    GetBattleString_020dd0b0(var26, var24);
-    strcpy(var0, var24);
-    if (arg0->surpriseSide_8e49_ == 1) {
-        Struct_ov026_021dd8a8* var32 = (Struct_ov026_021dd8a8*)GetBattleUI_ov000_02160f08(func_ov017_021b8468(var7));
-        unsigned char var33 = arg1->fieldMonsterId_8_ % 2;
-        if (var32 != NULL) {
-            var32->unknown_955_ = var33;
+    textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+    memset(textBuffer, 0, 0x960);
+    GetBattleString_020dd0b0(stringIndex, textBuffer);
+    strcpy(message, textBuffer);
+    if (battle->surpriseSide_8e49_ == 1) {
+        Struct_ov026_021dd8a8* surpriseBattleUI = (Struct_ov026_021dd8a8*)GetBattleUI_ov000_02160f08(func_ov017_021b8468(battleManager));
+        unsigned char messageVariant = battleSetup->fieldMonsterId_8_ % 2;
+        if (surpriseBattleUI != NULL) {
+            surpriseBattleUI->surpriseMessageVariant_955_ = messageVariant;
         }
-        var26 = data_ov026_021de6a6[var33];
-        if (var13) {
-            var26 = data_ov026_021de6a8[var33];
-            var8->unknown_19d7_ = 1;
+        stringIndex = data_ov026_021de6a6[messageVariant];
+        if (isTargetPlural) {
+            stringIndex = data_ov026_021de6a8[messageVariant];
+            messageWindow->isTargetPlural_19d7_ = 1;
         }
-        var24 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
-        memset(var24, 0, 0x960);
-        GetBattleString_020dd0b0(var26, var24);
-        strcat(var0, var24);
-    } else if (arg0->surpriseSide_8e49_ == 2) {
-        strcat(var0, gMessageAutoTag_ov026_021deebd);
-        strcat(var0, func_ov026_021d8a78((void*)data_ov026_021de6a2[arg1->fieldMonsterId_8_ % 2]));
-        if (var13) {
-            var8->unknown_19d7_ = 1;
+        textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+        memset(textBuffer, 0, 0x960);
+        GetBattleString_020dd0b0(stringIndex, textBuffer);
+        strcat(message, textBuffer);
+    } else if (battle->surpriseSide_8e49_ == 2) {
+        strcat(message, gMessageAutoTag_ov026_021deebd);
+        strcat(message, func_ov026_021d8a78((void*)data_ov026_021de6a2[battleSetup->fieldMonsterId_8_ % 2]));
+        if (isTargetPlural) {
+            messageWindow->isTargetPlural_19d7_ = 1;
         }
     }
-    if (arg0->surpriseSide_8e49_ != 0) {
-        strcat(var0, gSurpriseMessageCloseTag_ov026_021deec7);
+    if (battle->surpriseSide_8e49_ != 0) {
+        strcat(message, gSurpriseMessageCloseTag_ov026_021deec7);
     } else {
-        strcat(var0, gEncounterMessageCloseTag_ov026_021deed8);
+        strcat(message, gEncounterMessageCloseTag_ov026_021deed8);
     }
-    StartMessage_0204500c(var8, var0, 0, 0xe3);
-    var8->unknown_19b1_ = 0;
-    SetMessageWindowRect_02042b98(var8, 2, 0x92, 0xfc, 0x4a);
-    var8->unknown_19b2_ = 0;
-    var8->unknown_195b_ |= 2;
-    var8->unknown_998_ = 1;
+    StartMessage_0204500c(messageWindow, message, 0, 0xe3);
+    messageWindow->isFrameVisible_19b1_ = 0;
+    SetMessageWindowRect_02042b98(messageWindow, 2, 0x92, 0xfc, 0x4a);
+    messageWindow->hasTextSound_19b2_ = 0;
+    messageWindow->messageFlags_195b_ |= 2;
+    messageWindow->unknown_998_ = 1;
 }

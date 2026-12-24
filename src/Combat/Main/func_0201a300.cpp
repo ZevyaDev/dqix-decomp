@@ -34,7 +34,7 @@ static inline unsigned int inline_0201a300(unsigned int arg0, unsigned int arg1)
 extern "C" ARM int func_0201a300(Zone3D* arg0, int arg1, Struct_0201a300_4* arg2, const TileFeaturePlacementData* arg3, FloorMap* arg4) {
     GameState* var0 = GameState::GetInstance();
     if (!arg2) return 1;
-    srand(arg2->unknown_0_ % 20);
+    srand(arg2->zoneId_0_ % 20);
     unsigned char var1[256];
     FloorMap* var2 = arg4 ? arg4 : &arg0->grotto_.floorMap_;
     memcpy(var1, var2->pMapData, 256);
@@ -60,9 +60,9 @@ extern "C" ARM int func_0201a300(Zone3D* arg0, int arg1, Struct_0201a300_4* arg2
     if (var11 < 0) var4 -= abs(var11 / 8) + 1;
     func_020280f8((Struct_0201a300_5*)&arg2->unknown_18_);
     ResetNodeGraph_020280b0((Struct_0201a300_5*)&arg2->unknown_18_);
-    func_020286fc((Struct_0201a300_6*)&arg2->unknown_18_, arg2->unknown_10_, var3);
-    func_02028754((Struct_0201a300_7*)&arg2->unknown_18_, arg2->unknown_10_, var4);
-    func_0202834c((Struct_0201a300_8*)&arg2->unknown_18_, arg2->unknown_10_, 1);
+    func_020286fc((Struct_0201a300_6*)&arg2->unknown_18_, arg2->pMonsterAllocator_10_, var3);
+    func_02028754((Struct_0201a300_7*)&arg2->unknown_18_, arg2->pMonsterAllocator_10_, var4);
+    func_0202834c((Struct_0201a300_8*)&arg2->unknown_18_, arg2->pMonsterAllocator_10_, 1);
     Struct_0201a300_2 var12;
     var12.unknown_0_ = 0;
     var12.unknown_2_ = 0;
@@ -111,7 +111,7 @@ extern "C" ARM int func_0201a300(Zone3D* arg0, int arg1, Struct_0201a300_4* arg2
             }
         }
     }
-    func_02028214(&arg2->unknown_18_, arg2->unknown_10_);
+    func_02028214(&arg2->unknown_18_, arg2->pMonsterAllocator_10_);
     int var26;
     func_020105a8((Struct_020105a8*)var0, &var26);
     srand(var26);

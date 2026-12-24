@@ -20,12 +20,12 @@ struct NPCManager_0203dce4_2;
 struct SPRSprite_0203a46c;
 struct Struct_020479fc;
 struct Struct_020479b8_3;
-struct Struct_ov017_0219aa7c { unsigned char unknown_0_, unknown_1_; unsigned short unknown_2_; };
+struct Struct_ov017_0219aa7c { unsigned char kind_0_, spriteIndex_1_; unsigned short targetIndex_2_; };
 #if defined(jpn)
 #define data_ov017_021d64f4 data_ov017_021d6944
 #endif
 typedef void (GameResources::*Type_02000c9c_15)();
-struct Struct_ov017_021d64f4 { Type_02000c9c_15 unknown_0_[15]; };
+struct Struct_ov017_021d64f4 { Type_02000c9c_15 actions_0_[15]; };
 extern const Struct_ov017_021d64f4 data_ov017_021d64f4;
 extern const Type_02000c9c_15 gNullMemberFunctionPointer_020e6d5c;
 extern "C" void* func_020100bc(GameState*);
@@ -39,69 +39,69 @@ extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c*, int, int, int
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" void __clear(void*, unsigned int);
 
-// USA: func_ov017_0219aa7c
-extern "C" ARM void func_ov017_0219aa7c(GameResources* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_020100bc(var0);
-    GameObject* var2 = var0->GetUnknownGameObject();
-    if (var2 == 0 || IsPerformingGesture_020535c8((signed char*)var2) || ((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_1_ == 18) return;
-    Struct_02012fa4* var3 = &arg0->substruct_array_2b90[((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_1_];
-    Vector3fix var4;
-    __clear(&var4, 12);
-    int var5 = 0;
-    int var6 = 0;
-    arg0->unknown_42e3_[3] = 0;
-    int var7 = 1;
-    if (((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_0_ == 0) {
-        NPC_0203de84_2* var8 = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), ((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_2_);
-        if (var8 != 0) {
-            Struct_0203de84 var9;
-            GetNPCPosition_020406f8(&var9, var8);
-            var4 = *(Vector3fix*)&var9;
-            var4.y += 0x1800;
-            void* var10 = GetNPCPlacement_02040538((NPC_0203e0a0*)var8);
-            if (var10 != 0) var4.y += *reinterpret_cast<int*>(static_cast<char*>(var10) + 0x60);
-            var7 = 0;
+// USA: UpdateInteractionPrompt_ov017_0219aa7c
+extern "C" ARM void UpdateInteractionPrompt_ov017_0219aa7c(GameResources* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    void* camera = func_020100bc(gameState);
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (currentLeader == 0 || IsPerformingGesture_020535c8((signed char*)currentLeader) || ((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->spriteIndex_1_ == 18) return;
+    Struct_02012fa4* promptSprite = &gameResources->substruct_array_2b90[((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->spriteIndex_1_];
+    Vector3fix targetPosition;
+    __clear(&targetPosition, 12);
+    int spriteLeft = 0;
+    int spriteTop = 0;
+    gameResources->unknown_42e3_[3] = 0;
+    int isTargetMissing = 1;
+    if (((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_ == 0) {
+        NPC_0203de84_2* npc = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), ((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->targetIndex_2_);
+        if (npc != 0) {
+            Struct_0203de84 npcPosition;
+            GetNPCPosition_020406f8(&npcPosition, npc);
+            targetPosition = *(Vector3fix*)&npcPosition;
+            targetPosition.y += 0x1800;
+            void* npcPlacement = GetNPCPlacement_02040538((NPC_0203e0a0*)npc);
+            if (npcPlacement != 0) targetPosition.y += *reinterpret_cast<int*>(static_cast<char*>(npcPlacement) + 0x60);
+            isTargetMissing = 0;
         }
-    } else if (((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_0_ == 10 || ((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_0_ == 13) {
-        GameObject* var11 = var0->GetPartyMemberByIndex(((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_2_);
-        if (var11 != 0) {
-            var4 = var11->obj3D_.position_;
-            var4.y += 0x1800;
-            var7 = 0;
+    } else if (((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_ == 10 || ((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_ == 13) {
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->targetIndex_2_);
+        if (partyMember != 0) {
+            targetPosition = partyMember->obj3D_.position_;
+            targetPosition.y += 0x1800;
+            isTargetMissing = 0;
         }
-    } else if (((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_0_ == 9) {
-        GameObject* var12 = var0->GetMaybeFieldMonsterByIndex(((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_2_);
-        if (var12 != 0) {
-            var4 = var12->obj3D_.position_;
-            var4.y += var12->obj3D_.GetHeight();
-            var7 = 0;
+    } else if (((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_ == 9) {
+        GameObject* fieldMonster = gameState->GetMaybeFieldMonsterByIndex(((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->targetIndex_2_);
+        if (fieldMonster != 0) {
+            targetPosition = fieldMonster->obj3D_.position_;
+            targetPosition.y += fieldMonster->obj3D_.GetHeight();
+            isTargetMissing = 0;
         }
     }
-    if (var7) {
-        var4 = var2->obj3D_.position_;
-        var4.y += var2->obj3D_.GetHeight();
+    if (isTargetMissing) {
+        targetPosition = currentLeader->obj3D_.position_;
+        targetPosition.y += currentLeader->obj3D_.GetHeight();
     }
-    func_0202ec84(var1, (Struct_02015ef4*)&var4, &var5, &var6);
-    var5 -= 12;
-    var6 -= 24;
-    SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)var3, var5 << 12, var6 << 12, 0);
-    if (!IsQueueEmpty_02046b08(static_cast<void**>(arg0->unknown_ptr_array_36fc[0]))) return;
-    int var13 = 0;
+    func_0202ec84(camera, (Struct_02015ef4*)&targetPosition, &spriteLeft, &spriteTop);
+    spriteLeft -= 12;
+    spriteTop -= 24;
+    SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)promptSprite, spriteLeft << 12, spriteTop << 12, 0);
+    if (!IsQueueEmpty_02046b08(static_cast<void**>(gameResources->unknown_ptr_array_36fc[0]))) return;
+    int isActivated = 0;
     if (g_touchInput.released_ && (unsigned int)g_touchInput.prevTimeHeld_ < 10) {
-        int var14 = ((int)((SPRSprite*)((Struct_020479fc*)var3))->GetCurrentTextureWidth());
-        int var15 = ((SPRSprite*)((Struct_020479b8_3*)var3))->GetCurrentTextureHeight();
-        int var16 = g_touchInput.prevX_;
-        int var17 = g_touchInput.prevY_;
-        if (var5 < var16 && var6 < var17 && var16 < var5 + var14 && var17 < var6 + var15) var13 = 1;
+        int spriteWidth = ((int)((SPRSprite*)((Struct_020479fc*)promptSprite))->GetCurrentTextureWidth());
+        int spriteHeight = ((SPRSprite*)((Struct_020479b8_3*)promptSprite))->GetCurrentTextureHeight();
+        int touchX = g_touchInput.prevX_;
+        int touchY = g_touchInput.prevY_;
+        if (spriteLeft < touchX && spriteTop < touchY && touchX < spriteLeft + spriteWidth && touchY < spriteTop + spriteHeight) isActivated = 1;
     }
-    if (g_keyManager.TestKeysPressed(1)) var13 = 1;
-    if (var13) {
-        Struct_ov017_021d64f4 var18 = data_ov017_021d64f4;
-        var18.unknown_0_[3] = gNullMemberFunctionPointer_020e6d5c;
-        if (var18.unknown_0_[((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_0_] != 0) {
-            (arg0->*var18.unknown_0_[((Struct_ov017_0219aa7c*)arg0->unknown_36b4_)->unknown_0_])();
-            arg0->unknown_42e3_[1] = 0;
+    if (g_keyManager.TestKeysPressed(1)) isActivated = 1;
+    if (isActivated) {
+        Struct_ov017_021d64f4 promptActions = data_ov017_021d64f4;
+        promptActions.actions_0_[3] = gNullMemberFunctionPointer_020e6d5c;
+        if (promptActions.actions_0_[((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_] != 0) {
+            (gameResources->*promptActions.actions_0_[((Struct_ov017_0219aa7c*)gameResources->unknown_36b4_)->kind_0_])();
+            gameResources->unknown_42e3_[1] = 0;
         }
     }
 }

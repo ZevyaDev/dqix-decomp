@@ -13,7 +13,7 @@ extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" void func_ov025_021dfce0(void* arg0);
-extern "C" int func_ov025_021dffac(void* arg0);
+extern "C" int PlanCombatantDestinations_ov025_021dffac(void* battleScene);
 extern "C" void PlanCombatantPaths_ov025_021e0638(void* battleScene);
 
 struct Struct_ov025_021dc0d8 {
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov025_021dc0d8(void* arg0) {
         }
     }
     {
-        int var3 = func_ov025_021dffac(arg0);
+        int var3 = PlanCombatantDestinations_ov025_021dffac(arg0);
         unsigned char var4 = (unsigned char)var3;
         struct Struct_ov025_021dc0d8* var5 = (struct Struct_ov025_021dc0d8*)((char*)arg0 + Enum_ov025_021dc0d8_22865);
         var5->unknown_0_2_ = var4;

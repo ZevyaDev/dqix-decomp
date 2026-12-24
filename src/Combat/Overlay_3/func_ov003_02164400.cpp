@@ -52,7 +52,7 @@ extern "C" void* func_ov003_0215f650(struct Struct_ov003_02164400_2* arg0, struc
 extern "C" void func_ov003_021666c4(void* arg0);
 extern "C" void func_ov003_0216664c(void* arg0);
 extern "C" void func_ov003_02160344(void* arg0);
-extern "C" void func_ov017_021c36a0(void);
+extern "C" void StartLocalWirelessHostSearch_ov017_021c36a0(void);
 extern "C" void func_ov017_021aeedc(struct Struct_ov003_02164400* arg0);
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
 
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
             menu[HI(0x4a4)] = 6;
             StopLocalWireless_0202b0f4((int*)wireless);
             StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
-            func_ov017_021c36a0();
+            StartLocalWirelessHostSearch_ov017_021c36a0();
             *(short*)(menu + HI(0x476)) = 0;
             *(short*)(menu + HI(0x478)) = 0;
             func_020939dc((unsigned char*)noticeQueue);

@@ -122,9 +122,9 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     if (!var14) return;
 
     func_ov017_021d38f8(1, GetOwnProtagonistObjectIndex_0202c1a4(func_0202ae18()), var8, var5->unknown_2_0_, var5->unknown_8_);
-    var5->unknown_8_->unknown_0_.unknown_2_1_ = ~var8 & var5->unknown_8_->unknown_0_.unknown_2_1_;
+    var5->unknown_8_->bits_0_.unknown_2_1_ = ~var8 & var5->unknown_8_->bits_0_.unknown_2_1_;
     var5->unknown_6_5_ = ~var8 & var5->unknown_6_5_;
-    var5->unknown_8_->unknown_0_.unknown_0_0_ = var5->unknown_8_->unknown_0_.unknown_3_1_ * 30;
+    var5->unknown_8_->bits_0_.unknown_0_0_ = var5->unknown_8_->bits_0_.unknown_3_1_ * 30;
     void* var19 = func_0205ec34();
     SetFlag_0206df6c(var19, (unsigned char*)var19 + 0x8c, var5->unknown_2_0_ + 0xc12, 1);
     func_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var10);

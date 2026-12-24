@@ -26,7 +26,7 @@ struct Struct_ov023_021f2a48_7 { int unknown_0_; char unknown_4_[0xe4 - 4]; sign
 struct Struct_ov023_021f2a48_8 { Struct_ov023_021f2a48_7* unknown_0_; int unknown_4_; int unknown_8_; };
 struct Struct_02081870 {
     void* unknown_0_; char unknown_4_[12]; void* unknown_10_; char unknown_14_[4]; void* unknown_18_;
-    char unknown_1c_[4]; void* unknown_20_; char unknown_24_[0x998 - 0x24]; int unknown_998_;
+    char unknown_1c_[4]; void* unknown_20_; char unknown_24_[0x998 - 0x24]; int isOpen_998_;
     char unknown_99c_[0x19b2 - 0x99c]; unsigned char unknown_19b2_;
 };
 struct Struct_ov023_021f2a48 { unsigned int unknown_0_; };
@@ -115,7 +115,7 @@ extern "C" ARM int func_ov023_021f2a48(Struct_ov023_021f2a48_6* arg0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x15, 0);
         StartMessage_0204500c(var2, var19, 1, 0xe3);
         var2->unknown_19b2_ = 0;
-        var2->unknown_998_ = 1;
+        var2->isOpen_998_ = 1;
         if (arg0->unknown_58d0_[var1->unknown_e4_].unknown_4_) {
             Struct_ov023_021ed7e0 var21;
             func_ov023_021ed7e0(&var21);

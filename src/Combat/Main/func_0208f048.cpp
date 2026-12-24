@@ -44,24 +44,24 @@ extern "C" ARM void func_0208f048(unsigned char* arg0) {
 
     var4 = 0;
     while (var3 > 0) {
-        unsigned int var7 = var6->unknown_18c_.unknown1_0_;
+        unsigned int var7 = var6->unknown_18c_.word_0_;
         unsigned int var8 = (var7 << 7) >> 24;
-        var6->unknown_18c_.unknown1_0_ = (var7 & 0xfe01ffff) | (((var8 | (1u << var4)) << 24) >> 7);
+        var6->unknown_18c_.word_0_ = (var7 & 0xfe01ffff) | (((var8 | (1u << var4)) << 24) >> 7);
         var4++;
         var3--;
     }
-    func_ov017_021d38f8(0, 0, (var6->unknown_18c_.unknown1_0_ << 7) >> 24, 0x63, &var6->unknown_18c_);
+    func_ov017_021d38f8(0, 0, (var6->unknown_18c_.word_0_ << 7) >> 24, 0x63, &var6->unknown_18c_);
 
     if (var4 > 0) {
         var4 = 0;
         var2 = 7;
     }
     while (var2 > 0) {
-        unsigned int var9 = var6->unknown_188_.unknown1_0_;
+        unsigned int var9 = var6->unknown_188_.word_0_;
         unsigned int var10 = (var9 << 7) >> 24;
-        var6->unknown_188_.unknown1_0_ = (var9 & 0xfe01ffff) | (((var10 | (1u << var4)) << 24) >> 7);
+        var6->unknown_188_.word_0_ = (var9 & 0xfe01ffff) | (((var10 | (1u << var4)) << 24) >> 7);
         var2--;
         var4++;
     }
-    func_ov017_021d38f8(0, 0, (var6->unknown_188_.unknown1_0_ << 7) >> 24, 0x62, &var6->unknown_188_);
+    func_ov017_021d38f8(0, 0, (var6->unknown_188_.word_0_ << 7) >> 24, 0x62, &var6->unknown_188_);
 }

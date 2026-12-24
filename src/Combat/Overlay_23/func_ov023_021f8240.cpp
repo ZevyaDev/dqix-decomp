@@ -9,8 +9,8 @@
 
 struct Struct_ov023_021f8240_8
 {
-    int unknown_0_;
-    int unknown_4_;
+    int x_0_;
+    int y_4_;
     int unknown_8_;
 };
 
@@ -18,10 +18,10 @@ class Struct_ov023_021f8240
 {
 public:
     unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short id_6_;
     unsigned short unknown_8_;
     unsigned short unknown_a_;
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[3];
     const char* unknown_10_;
     Struct_ov023_021f8240* unknown_14_;
@@ -91,26 +91,26 @@ public:
 class Struct_ov023_021f8240_2 : public Struct_ov023_021f8240
 {
 public:
-    const char* unknown_20_;
+    const char* pText_20_;
     Struct_ov023_021f8240_8 unknown_24_;
     short unknown_30_;
     short unknown_32_;
-    unsigned short unknown_34_;
-    unsigned short unknown_36_;
-    short unknown_38_;
+    unsigned short windowId_34_;
+    unsigned short stringListId_36_;
+    short stringId_38_;
     unsigned short unknown_3a_;
     unsigned short unknown_3c_;
     unsigned short unknown_3e_;
     unsigned short unknown_40_;
-    short unknown_42_;
-    unsigned char unknown_44_0_ : 4;
+    short xOffset_42_;
+    unsigned char fontSize_44_0_ : 4;
     unsigned char unknown_44_4_ : 4;
     unsigned char unknown_45_0_ : 1;
 #if defined(jpn)
-    unsigned char unknown_45_1_ : 7;
+    unsigned char alignment_45_1_ : 7;
 #else
-    unsigned char unknown1_45_1_ : 6;
-    unsigned char unknown_45_7_ : 1;
+    unsigned char alignment_45_1_ : 6;
+    unsigned char isCapitalized_45_7_ : 1;
 #endif
 };
 
@@ -119,23 +119,23 @@ class Struct_ov023_021f8240_3 : public Struct_ov023_021f8240
 public:
     Struct_ov023_021f8240_8 unknown_20_;
     int unknown_2c_;
-    unsigned short unknown_30_;
+    unsigned short windowId_30_;
     unsigned short unknown_32_;
     unsigned short unknown_34_;
     unsigned short unknown_36_;
     unsigned short unknown_38_;
-    unsigned char unknown_3a_0_ : 4;
+    unsigned char fontSize_3a_0_ : 4;
     unsigned char unknown_3a_4_ : 4;
-    unsigned char unknown_3b_;
-    unsigned char unknown_3c_;
-    unsigned char unknown_3d_;
+    unsigned char isRightAligned_3b_;
+    unsigned char digitCount_3c_;
+    unsigned char isZeroPadded_3d_;
 };
 
 class Struct_ov023_021f8240_4 : public Struct_ov023_021f8240
 {
 public:
     char unknown_20_[4];
-    unsigned short unknown_24_;
+    unsigned short windowId_24_;
     unsigned short unknown_26_;
     unsigned short unknown_28_;
     unsigned short unknown_2a_;
@@ -146,7 +146,7 @@ public:
 struct Struct_ov023_021f8240_5
 {
     char unknown_0_[0xb4];
-    short unknown_b4_;
+    short characterAdvance_b4_;
     short lineHeight_b6_;
     char unknown_b8_[0xe0 - 0xb8];
 };
@@ -163,8 +163,8 @@ public:
     char unknown_109_;
     unsigned char unknown_10a_;
     char unknown_10b_;
-    unsigned short unknown_10c_;
-    unsigned short unknown_10e_;
+    unsigned short characterSpacing_10c_;
+    unsigned short lineSpacing_10e_;
 };
 
 struct Struct_ov023_021f68b8;
@@ -202,149 +202,149 @@ extern "C" int func_020d2ff0(const char*);
 extern "C" void func_02050678(Struct_ov023_021f8240_5*, short, short, const char*, int, unsigned char, unsigned short*, unsigned short*);
 #endif
 
-// USA: func_ov023_021f8240
-extern "C" ARM void func_ov023_021f8240(Struct_ov023_021f8240_6* arg0, void* arg1)
+// USA: DrawMenuWindowContents_ov023_021f8240
+extern "C" ARM void DrawMenuWindowContents_ov023_021f8240(Struct_ov023_021f8240_6* window, void* menu)
 {
 #if defined(jpn)
-    short var0 = *(short*)((char*)arg0 + 0xc8) * 8;
+    short var0 = *(short*)((char*)window + 0xc8) * 8;
 #endif
-    Struct_ov023_021f68b8* var1 = GetMenuObjectList_ov011_021849c8(arg1);
-    for (Struct_ov023_021f8240* var2 = GetMenuObjectByIndex_ov023_021f68b8(var1, 0); var2 != NULL;
-         var2 = GetNextMenuObject_ov023_021f6f18(var2))
+    Struct_ov023_021f68b8* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    for (Struct_ov023_021f8240* object = GetMenuObjectByIndex_ov023_021f68b8(objectList, 0); object != NULL;
+         object = GetNextMenuObject_ov023_021f6f18(object))
     {
-        int var3 = 0;
-        if (!(var2->unknown_c_ & 8))
+        int drawKind = 0;
+        if (!(object->flags_c_ & 8))
         {
-            switch (func_ov023_021f6f10(var2))
+            switch (func_ov023_021f6f10(object))
             {
             case 8:
-                var3 = 1;
+                drawKind = 1;
                 break;
             case 15:
-                var3 = 2;
+                drawKind = 2;
                 break;
             case 19:
-                var3 = 3;
+                drawKind = 3;
                 break;
             }
         }
-        if (var3 == 1)
+        if (drawKind == 1)
         {
-            Struct_ov023_021f8240_2* var4 = (Struct_ov023_021f8240_2*)var2;
-            int var5;
+            Struct_ov023_021f8240_2* textLabel = (Struct_ov023_021f8240_2*)object;
+            int font;
 #if !defined(jpn)
-            const char* var6;
+            const char* text;
 #endif
-            int var7;
+            int isCapitalized;
 #if defined(jpn)
-            unsigned char var8;
+            unsigned char fontSize;
 #else
-            unsigned char var8;
+            unsigned char fontSize;
 #endif
-            if (var4->unknown_34_ != arg0->unknown_6_)
+            if (textLabel->windowId_34_ != window->id_6_)
                 continue;
 #if defined(jpn)
-            const char* var6 = var4->unknown_20_;
+            const char* text = textLabel->pText_20_;
 #else
-            var6 = var4->unknown_20_;
+            text = textLabel->pText_20_;
 #endif
-            if (var6 == NULL)
+            if (text == NULL)
             {
-                Struct_ov023_021f8240* var9 = FindMenuObjectById_ov023_021f6880(var1, var4->unknown_36_);
-                if (var9 != NULL && func_ov023_021f6f10(var9) == 4)
-                    var6 = FindStringInList_02072a68(GetMenuObjectStringList_ov023_021fa598(var9), var4->unknown_38_);
+                Struct_ov023_021f8240* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, textLabel->stringListId_36_);
+                if (stringListObject != NULL && func_ov023_021f6f10(stringListObject) == 4)
+                    text = FindStringInList_02072a68(GetMenuObjectStringList_ov023_021fa598(stringListObject), textLabel->stringId_38_);
             }
-            if (var6 == NULL)
+            if (text == NULL)
                 continue;
-            Struct_ov023_021f8240_8 var10 = var4->inline_ov023_021f8240_46();
-            var8 = var4->unknown_44_0_;
-            unsigned char var11 = var4->inline_ov023_021f8240_35();
-            short var12 = arg0->unknown_10c_ + var8;
-            short var13 = arg0->unknown_10e_ + var8;
-            arg0->textWindow_20_.unknown_b4_ = var12;
-            arg0->textWindow_20_.lineHeight_b6_ = var13;
+            Struct_ov023_021f8240_8 labelPosition = textLabel->inline_ov023_021f8240_46();
+            fontSize = textLabel->fontSize_44_0_;
+            unsigned char textColorIndex = textLabel->inline_ov023_021f8240_35();
+            short characterAdvance = window->characterSpacing_10c_ + fontSize;
+            short lineHeight = window->lineSpacing_10e_ + fontSize;
+            window->textWindow_20_.characterAdvance_b4_ = characterAdvance;
+            window->textWindow_20_.lineHeight_b6_ = lineHeight;
 #if defined(jpn)
-            short var14 = var4->unknown_42_;
-            int var15 = func_020d2ff0(var6);
-            int var16 = (var15 * var8) >> 1;
-            switch (var4->unknown_45_1_)
+            short var14 = textLabel->xOffset_42_;
+            int var15 = func_020d2ff0(text);
+            int var16 = (var15 * fontSize) >> 1;
+            switch (textLabel->alignment_45_1_)
             {
-            case 1: var10.unknown_0_ = var14 * 4096; break;
-            case 3: var10.unknown_0_ = ((var0 - var16) >> 1) * 4096; break;
-            case 2: var10.unknown_0_ = (var14 + (var0 - var16)) * 4096; break;
+            case 1: labelPosition.x_0_ = var14 * 4096; break;
+            case 3: labelPosition.x_0_ = ((var0 - var16) >> 1) * 4096; break;
+            case 2: labelPosition.x_0_ = (var14 + (var0 - var16)) * 4096; break;
             }
-            int var17 = var10.unknown_0_ / 4096.0f;
-            int var18 = var10.unknown_4_ / 4096.0f;
+            int var17 = labelPosition.x_0_ / 4096.0f;
+            int var18 = labelPosition.y_4_ / 4096.0f;
 #else
-            var7 = var4->unknown_45_7_;
-            var5 = GetFontForFontSize_02042190(var4->unknown_44_0_);
-            char var19[0x100] = {0};
-            char var20[0x100] = {0};
-            if (var7)
+            isCapitalized = textLabel->isCapitalized_45_7_;
+            font = GetFontForFontSize_02042190(textLabel->fontSize_44_0_);
+            char capitalizedText[0x100] = {0};
+            char formattedText[0x100] = {0};
+            if (isCapitalized)
             {
-                CopyCapitalizedText_0206819c(var6, var19, var5);
-                func_02046608(GetMessageWindow_020421a0(), 10, var19, var20, 0x400, 0, 0);
-                var6 = var20;
+                CopyCapitalizedText_0206819c(text, capitalizedText, font);
+                func_02046608(GetMessageWindow_020421a0(), 10, capitalizedText, formattedText, 0x400, 0, 0);
+                text = formattedText;
             }
-            int var21 = func_020420e8(var6, var5);
-            int var22 = var10.unknown_0_ / 4096.0f;
-            int var23 = var10.unknown_4_ / 4096.0f;
-            switch (var4->unknown1_45_1_)
+            int textWidth = func_020420e8(text, font);
+            int textX = labelPosition.x_0_ / 4096.0f;
+            int textY = labelPosition.y_4_ / 4096.0f;
+            switch (textLabel->alignment_45_1_)
             {
             case 1:
                 break;
             case 3:
-                var22 -= var21 >> 1;
+                textX -= textWidth >> 1;
                 break;
             case 2:
-                var22 -= var21;
+                textX -= textWidth;
                 break;
             }
 #endif
-            unsigned short var24;
-            unsigned short var25;
+            unsigned short drawnTextWidth;
+            unsigned short drawnTextHeight;
 #if defined(jpn)
-            func_02050678(&arg0->textWindow_20_, var17, var18, var6, var8, var11, &var24, &var25);
+            func_02050678(&window->textWindow_20_, var17, var18, text, fontSize, textColorIndex, &drawnTextWidth, &drawnTextHeight);
 #else
-            func_0204f41c(&arg0->textWindow_20_, var22, var23, var6, var8, var11, &var24, &var25, 0);
+            func_0204f41c(&window->textWindow_20_, textX, textY, text, fontSize, textColorIndex, &drawnTextWidth, &drawnTextHeight, 0);
 #endif
-            func_ov023_021f8c48((unsigned char*)var4, var24);
-            func_ov023_021f8c58((unsigned char*)var4, var25);
+            func_ov023_021f8c48((unsigned char*)textLabel, drawnTextWidth);
+            func_ov023_021f8c58((unsigned char*)textLabel, drawnTextHeight);
         }
-        else if (var3 == 2)
+        else if (drawKind == 2)
         {
-            Struct_ov023_021f8240_3* var26 = (Struct_ov023_021f8240_3*)var2;
-            if (var26->unknown_30_ != arg0->unknown_6_)
+            Struct_ov023_021f8240_3* numberLabel = (Struct_ov023_021f8240_3*)object;
+            if (numberLabel->windowId_30_ != window->id_6_)
                 continue;
-            unsigned char var27 = var26->unknown_3a_0_;
-            int var28 = var26->inline_ov023_021f8240_37();
-            unsigned char var29 = var26->unknown_3b_;
-            unsigned char var30 = var26->unknown_3c_;
-            unsigned char var31 = var26->inline_ov023_021f8240_35();
-            Struct_ov023_021f8240_8 var32 = var26->inline_ov023_021f8240_46();
-            unsigned char var33 = var26->unknown_3d_;
-            arg0->textWindow_20_.unknown_b4_ = var27;
-            arg0->textWindow_20_.lineHeight_b6_ = var27 + 1;
-            int var34 = var32.unknown_0_ / 4096.0f;
-            int var35 = var32.unknown_4_ / 4096.0f;
-            unsigned short var36;
-            unsigned short var37;
-            func_0204f7e8(&arg0->textWindow_20_, var34, var35, var28, var27, var31, &var36, &var37, var29, var30, 0, var33);
-            func_ov023_021fbcb0(var26, var36);
-            func_ov023_021fbcb8(var26, var37);
+            unsigned char numberFontSize = numberLabel->fontSize_3a_0_;
+            int value = numberLabel->inline_ov023_021f8240_37();
+            unsigned char isRightAligned = numberLabel->isRightAligned_3b_;
+            unsigned char digitCount = numberLabel->digitCount_3c_;
+            unsigned char numberColorIndex = numberLabel->inline_ov023_021f8240_35();
+            Struct_ov023_021f8240_8 numberPosition = numberLabel->inline_ov023_021f8240_46();
+            unsigned char isZeroPadded = numberLabel->isZeroPadded_3d_;
+            window->textWindow_20_.characterAdvance_b4_ = numberFontSize;
+            window->textWindow_20_.lineHeight_b6_ = numberFontSize + 1;
+            int numberX = numberPosition.x_0_ / 4096.0f;
+            int numberY = numberPosition.y_4_ / 4096.0f;
+            unsigned short drawnNumberWidth;
+            unsigned short drawnNumberHeight;
+            func_0204f7e8(&window->textWindow_20_, numberX, numberY, value, numberFontSize, numberColorIndex, &drawnNumberWidth, &drawnNumberHeight, isRightAligned, digitCount, 0, isZeroPadded);
+            func_ov023_021fbcb0(numberLabel, drawnNumberWidth);
+            func_ov023_021fbcb8(numberLabel, drawnNumberHeight);
         }
-        else if (var3 == 3)
+        else if (drawKind == 3)
         {
-            Struct_ov023_021f8240_4* var38 = (Struct_ov023_021f8240_4*)var2;
-            if (var38->unknown_24_ != arg0->unknown_6_)
+            Struct_ov023_021f8240_4* filledRect = (Struct_ov023_021f8240_4*)object;
+            if (filledRect->windowId_24_ != window->id_6_)
                 continue;
-            unsigned char var39 = var38->inline_ov023_021f8240_35();
-            Struct_ov023_021f8240_8 var40 = var38->inline_ov023_021f8240_46();
-            unsigned short var41 = var40.unknown_0_ / 4096.0f;
-            unsigned short var42 = var40.unknown_4_ / 4096.0f;
-            unsigned short var43 = func_ov023_021fc4fc(var38) + var41;
-            unsigned short var44 = func_ov023_021fc504((Struct_ov023_021f8240_7*)var38) + var42;
-            FillTextWindowRect_0204f914(&arg0->textWindow_20_, var39, var41, var42, var43, var44);
+            unsigned char rectColorIndex = filledRect->inline_ov023_021f8240_35();
+            Struct_ov023_021f8240_8 rectPosition = filledRect->inline_ov023_021f8240_46();
+            unsigned short left = rectPosition.x_0_ / 4096.0f;
+            unsigned short top = rectPosition.y_4_ / 4096.0f;
+            unsigned short right = func_ov023_021fc4fc(filledRect) + left;
+            unsigned short bottom = func_ov023_021fc504((Struct_ov023_021f8240_7*)filledRect) + top;
+            FillTextWindowRect_0204f914(&window->textWindow_20_, rectColorIndex, left, top, right, bottom);
         }
     }
 }

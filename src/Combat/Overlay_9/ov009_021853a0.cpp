@@ -757,7 +757,7 @@ extern "C" void func_ov003_0215e6f8(void* arg0, SafeAllocator* arg1, void* arg2,
 extern "C" void func_ov003_0215f41c(Struct_ov009_02185634_2* arg0, const char* arg1);
 extern "C" unsigned char* func_ov003_0215f4fc(void*, const char*);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void*, unsigned int);
-extern "C" void func_ov023_021e5974(void*, void*, int, int, int);
+extern "C" void StartCharacterModelLoad_ov023_021e5974(void*, void*, int, int, int);
 extern "C" void func_ov023_021d99a4(void* arg0);
 extern "C" void func_ov023_021d9c7c(void* arg0);
 extern "C" void func_ov023_021d9da4(void* arg0);
@@ -1846,8 +1846,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
     {
         SetCharacterModelFacing_ov023_021e60e0(menu->unknown_7f0_[0], 0x1eb);
         SetCharacterModelFacing_ov023_021e60e0(menu->unknown_7f0_[1], 0x1eb);
-        func_ov023_021e5974(menu->unknown_7f0_[0], menu->unknown_d88_, (short)menu->unknown_d88_->objectIndex_568_, 0, 0);
-        func_ov023_021e5974(menu->unknown_7f0_[1], menu->unknown_d88_, (short)menu->unknown_d88_->objectIndex_568_, 0, 0);
+        StartCharacterModelLoad_ov023_021e5974(menu->unknown_7f0_[0], menu->unknown_d88_, (short)menu->unknown_d88_->objectIndex_568_, 0, 0);
+        StartCharacterModelLoad_ov023_021e5974(menu->unknown_7f0_[1], menu->unknown_d88_, (short)menu->unknown_d88_->objectIndex_568_, 0, 0);
         menu->unknown_7f8_ = menu->unknown_7f0_[0];
         menu->unknown_7fc_ = menu->unknown_7f0_[1];
         func_ov023_021d99a4(menu);
@@ -2709,7 +2709,7 @@ extern "C" ARM void func_ov009_021885b8(Struct_ov009_02184a18* arg0) {
     if (var0->flags_d9c_ & 2) {
         void* var1 = var0->pNextModel_7fc_;
         Struct_ov009_021885b8* var2 = (Struct_ov009_021885b8*)var0->pMemberData_d88_;
-        func_ov023_021e5974(var1, var2, var2->unknown_568_, 0, 0);
+        StartCharacterModelLoad_ov023_021e5974(var1, var2, var2->unknown_568_, 0, 0);
         var0->flags_d9c_ = (var0->flags_d9c_ | 4) & ~2;
     }
 }

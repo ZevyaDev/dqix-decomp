@@ -32,7 +32,7 @@ struct Struct_ov001_02158ae4_3 {
     char unknown_15c_[0x8c8];
     int unknown_a24_;
 };
-struct Struct_ov000_0216df00 { int unknown_0_; Vector3i unknown_4_; Vector3i unknown_10_; };
+struct Struct_ov000_0216df00 { int unknown_0_; Vector3i eye_4_; Vector3i unknown_10_; };
 extern "C" void* func_020100bc(GameState*);
 extern "C" void func_ov001_021588e4(Struct_ov001_02158ae4_3*);
 extern "C" void GetCameraOrbit_0202e7d4(unsigned char*, int*, int*, int*);
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov001_02158ae4(Struct_ov001_02158ae4_3* arg0) {
     if (!var1) { func_ov001_021588e4(arg0); return; }
     Struct_ov000_0216df00* var2 = (Struct_ov000_0216df00*)func_020100bc(var1);
     if (!var2) { func_ov001_021588e4(arg0); return; }
-    arg0->unknown_4c_ = var2->unknown_4_;
+    arg0->unknown_4c_ = var2->eye_4_;
     arg0->unknown_58_ = var2->unknown_10_;
     GetCameraOrbit_0202e7d4((unsigned char*)var2, &arg0->unknown_64_, &arg0->unknown_68_, &arg0->unknown_6c_);
     Vector3i var3 = arg0->unknown_4c_;
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov001_02158ae4(Struct_ov001_02158ae4_3* arg0) {
     if (var4.x != arg0->unknown_58_.x || var4.y != arg0->unknown_58_.y || var4.z != arg0->unknown_58_.z) var2->unknown_10_ = arg0->unknown_58_;
     if (var5 != arg0->unknown_64_ || var6 != arg0->unknown_68_ || var7 != arg0->unknown_6c_) SetCameraOrbit_0202e5d8(var2, arg0->unknown_64_, arg0->unknown_68_, arg0->unknown_6c_);
     if (var3.x != arg0->unknown_4c_.x || var3.y != arg0->unknown_4c_.y || var3.z != arg0->unknown_4c_.z) {
-        var2->unknown_4_ = arg0->unknown_4c_;
+        var2->eye_4_ = arg0->unknown_4c_;
         SetCameraOrbitFromEye_0202eab8(var2);
     }
     if (arg0->unknown_a24_) {

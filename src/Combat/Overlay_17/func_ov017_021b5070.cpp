@@ -13,27 +13,27 @@ struct Struct_0209c0c0 {
 
 struct Struct_ov017_021b5070 {
     char unknown_0_[0x10];
-    int unknown_10_;
-    SafeAllocator* unknown_14_;
+    int monsterAllocator_10_;
+    SafeAllocator* pStringAllocator_14_;
 #if defined(jpn)
     char unknown_18_[0x40 - 0x18];
 #else
     char unknown1_18_[0x44 - 0x18];
 #endif
 
-    Struct_0209c0c0 unknown_44_;
+    Struct_0209c0c0 monsterIds_44_;
     char unknown_5e_[0x60 - 0x5e];
-    char unknown_60_[0x124 - 0x60];
-    char unknown_124_[1];
+    char fieldEncounterGroups_60_[0x124 - 0x60];
+    char battleEncounterGroups_124_[1];
 };
 
 struct Struct_ov017_021b5070_2 {
     char unknown_0_[8];
-    Struct_ov017_021b5070* unknown_8_;
-    int unknown_c_;
-    unsigned char unknown_10_;
+    Struct_ov017_021b5070* pActiveZone_8_;
+    int loadTaskId_c_;
+    unsigned char step_10_;
     char unknown_11_[3];
-    unsigned char* unknown_14_;
+    unsigned char* pPaddingSizes_14_;
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -51,75 +51,75 @@ extern char gMonsterDataFileName_ov017_021d7bb1[];
 extern char gMonsterDataPath_ov017_jpn_021d82c5[];
 #endif
 
-// USA: func_ov017_021b5070
-extern "C" ARM void func_ov017_021b5070(Struct_ov017_021b5070_2* arg0) {
+// USA: LoadBattleEncounterGroups_ov017_021b5070
+extern "C" ARM void LoadBattleEncounterGroups_ov017_021b5070(Struct_ov017_021b5070_2* task) {
     GameState::GetInstance();
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (!var0->GetTaskStatus(arg0->unknown_c_)) return;
-    if (var0->GetDetailedTaskStatus(arg0->unknown_c_) == 2) {
-        unsigned int var1;
-        void* var2;
-        var0->GetLoadedFileByID(arg0->unknown_c_, &var2, &var1);
-        if (var2 != NULL) {
-            Struct_ov017_021b5070* var3 = arg0->unknown_8_;
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    if (!loader->GetTaskStatus(task->loadTaskId_c_)) return;
+    if (loader->GetDetailedTaskStatus(task->loadTaskId_c_) == 2) {
+        unsigned int fileSize;
+        void* fileData;
+        loader->GetLoadedFileByID(task->loadTaskId_c_, &fileData, &fileSize);
+        if (fileData != NULL) {
+            Struct_ov017_021b5070* activeZone = task->pActiveZone_8_;
 #if defined(jpn)
-            RunBattleEncounterScript_0209af58(var3->unknown_124_, (Struct_02013fb4*)var2, var1, var3->unknown_10_, (int)var3->unknown_60_);
+            RunBattleEncounterScript_0209af58(activeZone->battleEncounterGroups_124_, (Struct_02013fb4*)fileData, fileSize, activeZone->monsterAllocator_10_, (int)activeZone->fieldEncounterGroups_60_);
 #else
-            RunBattleEncounterScript_0209af58(var3->unknown_124_, (Struct_02013fb4*)var2, var1, arg0->unknown_8_->unknown_10_, (int)var3->unknown_60_);
+            RunBattleEncounterScript_0209af58(activeZone->battleEncounterGroups_124_, (Struct_02013fb4*)fileData, fileSize, task->pActiveZone_8_->monsterAllocator_10_, (int)activeZone->fieldEncounterGroups_60_);
 #endif
 
         }
     }
-    var0->RemoveTask(arg0->unknown_c_);
-    arg0->unknown_c_ = -1;
+    loader->RemoveTask(task->loadTaskId_c_);
+    task->loadTaskId_c_ = -1;
 #if defined(jpn)
-    arg0->unknown_c_ = var0->QueueLoadFile(gMonsterDataPath_ov017_jpn_021d82c5, NULL);
+    task->loadTaskId_c_ = loader->QueueLoadFile(gMonsterDataPath_ov017_jpn_021d82c5, NULL);
 
 #else
-    Struct_ov017_021b5070* var4 = arg0->unknown_8_;
-    unsigned short var5[12];
-    __clear(var5, sizeof(var5));
-    short var6 = CopyZoneMonsterIds_0209c0c0(&var4->unknown_44_, (Struct_0209c0c0*)var5);
-    SafeAllocator* var7 = arg0->unknown_8_->unknown_14_;
-    unsigned char* var8;
-    if (var7 == NULL) {
-        var8 = NULL;
-    } else if ((unsigned short)var6 == 0) {
-        var8 = NULL;
+    Struct_ov017_021b5070* monsterIdsZone = task->pActiveZone_8_;
+    unsigned short monsterIds[12];
+    __clear(monsterIds, sizeof(monsterIds));
+    short monsterCount = CopyZoneMonsterIds_0209c0c0(&monsterIdsZone->monsterIds_44_, (Struct_0209c0c0*)monsterIds);
+    SafeAllocator* stringAllocator = task->pActiveZone_8_->pStringAllocator_14_;
+    unsigned char* paddingSizes;
+    if (stringAllocator == NULL) {
+        paddingSizes = NULL;
+    } else if ((unsigned short)monsterCount == 0) {
+        paddingSizes = NULL;
     } else {
-        unsigned int var9;
+        unsigned int tableFileSize;
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
-        short* var10 = (short*)LoadFileIntoMemory(gMonsterPaddingSizeTablePath_ov017_021d7b85, g_fileScratchSpace, &var9);
+        short* paddingSizeTable = (short*)LoadFileIntoMemory(gMonsterPaddingSizeTablePath_ov017_021d7b85, g_fileScratchSpace, &tableFileSize);
         BackgroundLoader::RemoveLockGlobal();
-        if (var10 == NULL) {
-            var8 = NULL;
-        } else if (var9 == 0) {
-            var8 = NULL;
+        if (paddingSizeTable == NULL) {
+            paddingSizes = NULL;
+        } else if (tableFileSize == 0) {
+            paddingSizes = NULL;
         } else {
-            unsigned char* var11;
-            int var12;
-            int var13;
-            int var14;
-            var12 = var10[0];
-            var11 = (unsigned char*)var10 + (var12 * 2 + 2);
-            var8 = (unsigned char*)var7->Allocate(0xc);
-            memset(var8, 0, 0xc);
-            for (var14 = 0; var14 < (unsigned short)var6; var14++) {
-                short var15 = var5[var14];
-                short* var16 = var10 + 1;
-                for (var13 = 0; var13 < var12; var13++) {
-                    if (*var16++ == var15) break;
+            unsigned char* tablePaddingSizes;
+            int tableMonsterCount;
+            int tableIndex;
+            int i;
+            tableMonsterCount = paddingSizeTable[0];
+            tablePaddingSizes = (unsigned char*)paddingSizeTable + (tableMonsterCount * 2 + 2);
+            paddingSizes = (unsigned char*)stringAllocator->Allocate(0xc);
+            memset(paddingSizes, 0, 0xc);
+            for (i = 0; i < (unsigned short)monsterCount; i++) {
+                short monsterId = monsterIds[i];
+                short* tableMonsterId = paddingSizeTable + 1;
+                for (tableIndex = 0; tableIndex < tableMonsterCount; tableIndex++) {
+                    if (*tableMonsterId++ == monsterId) break;
                 }
-                if (var13 >= 0 && var13 < var12) {
-                    var8[var14] = var11[var13];
+                if (tableIndex >= 0 && tableIndex < tableMonsterCount) {
+                    paddingSizes[i] = tablePaddingSizes[tableIndex];
                 }
             }
         }
     }
-    arg0->unknown_14_ = var8;
-    arg0->unknown_c_ = var0->QueueLoadFileInGP2(gMonsterDataPath_ov017_021d7b9b, gMonsterDataFileName_ov017_021d7bb1, NULL);
+    task->pPaddingSizes_14_ = paddingSizes;
+    task->loadTaskId_c_ = loader->QueueLoadFileInGP2(gMonsterDataPath_ov017_021d7b9b, gMonsterDataFileName_ov017_021d7bb1, NULL);
 
 #endif
-    arg0->unknown_10_ = 6;
+    task->step_10_ = 6;
 }

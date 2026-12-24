@@ -67,7 +67,7 @@ extern "C" void func_ov003_02160b2c(struct Struct_ov003_0215fce8_2 *arg0);
 extern "C" int func_ov003_02160cc0(char *arg0);
 extern "C" void func_ov003_02167494(void *arg0, int arg1);
 extern "C" void UpdatePattyMenuFontLoad_ov003_02160ec4(void *pattyMenu);
-extern "C" void func_ov003_02160f4c(void *arg0);
+extern "C" void UpdatePattyMenuMessage_ov003_02160f4c(void *pattyMenu);
 extern "C" void func_ov003_02160794(void *arg0);
 extern "C" int UpdateKeyRepeat_02081f20(void *keyRepeat, int elapsedFrames);
 extern "C" int UpdateMenuLayoutCursor_020800fc(void *menuLayout, short *cursorTextId, short currentTextId, unsigned short key, unsigned char keyEvent, bool hasPages);
@@ -140,7 +140,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
     UpdatePattyMenuFontLoad_ov003_02160ec4(pattyMenu);
     if (*(short *) (pattyMenu + SO(0x484)) >= 0) {
         *(unsigned int *) (pattyMenu + SO(0x464)) &= ~1u;
-        func_ov003_02160f4c(pattyMenu);
+        UpdatePattyMenuMessage_ov003_02160f4c(pattyMenu);
         return 0;
     }
     func_ov003_02160b2c((struct Struct_ov003_0215fce8_2 *) pattyMenu);

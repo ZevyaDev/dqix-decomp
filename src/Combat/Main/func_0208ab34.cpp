@@ -13,8 +13,8 @@ struct WirelessLockTable_0208ab34;
 struct WirelessLock_0208ab34_2;
 struct Struct_0208ab34_3 {
     char unknown_0_[0xf78];
-    unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberObjectIndices_f78_[4];
+    unsigned char memberCount_f7c_;
 };
 class Struct_0208ab34_4 {
 public:
@@ -43,9 +43,9 @@ extern "C" ARM void func_0208ab34(Struct_0208ab34_4* arg0, void* arg1) {
     int var2 = 0;
     int var3 = 0;
     WirelessLockTable_0208ab34* var4 = GetWirelessLockTable_020e2ff8();
-    for (int var5 = 0; var5 < var0->unknown_f7c_; ++var5) {
+    for (int var5 = 0; var5 < var0->memberCount_f7c_; ++var5) {
         int var6 = GetWirelessLockStatus_020e34bc(var4, 1);
-        int var7 = var0->unknown_f78_[var5];
+        int var7 = var0->memberObjectIndices_f78_[var5];
         if ((!IsLocalWirelessOn_0202b7d8(var1) ||
              (IsLocalWirelessOn_0202b7d8(var1) && var6 != 1)) &&
             !arg0->inline_0208ab34(var7, arg1)) {

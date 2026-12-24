@@ -6,7 +6,7 @@ struct Camera_0202e71c;
 
 extern "C" void UpdateKeyControlledCamera_020a2d14(void* camera);
 extern "C" int GetKeyControlledCameraMode_020a3570(struct Struct_0204a170* camera);
-extern "C" void func_ov000_0216f3d4(void* arg0);
+extern "C" void FadeCombatantsNearCamera_ov000_0216f3d4(void* camera);
 extern "C" void UpdateActorTargetCamera_ov000_0216ea38(void* camera);
 extern "C" void UpdateCameraOrbitEasing_ov000_0216f0d0(void* camera);
 extern "C" int GetCameraYaw_0202e7f0(void* camera);
@@ -26,7 +26,7 @@ struct Struct_ov000_0216d464 {
 extern "C" ARM void func_ov000_0216d464(struct Struct_ov000_0216d464* arg0) {
     UpdateKeyControlledCamera_020a2d14(arg0);
     if (GetKeyControlledCameraMode_020a3570((struct Struct_0204a170*)arg0) != 0) {
-        func_ov000_0216f3d4(arg0);
+        FadeCombatantsNearCamera_ov000_0216f3d4(arg0);
         return;
     }
     UpdateActorTargetCamera_ov000_0216ea38(arg0);
@@ -46,5 +46,5 @@ extern "C" ARM void func_ov000_0216d464(struct Struct_ov000_0216d464* arg0) {
         SetCameraDistance_0202e71c((struct Camera_0202e71c*)arg0, var4);
     }
     func_ov000_0216f2b8(arg0);
-    func_ov000_0216f3d4(arg0);
+    FadeCombatantsNearCamera_ov000_0216f3d4(arg0);
 }

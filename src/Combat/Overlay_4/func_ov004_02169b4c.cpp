@@ -55,33 +55,33 @@ extern "C" int func_ov023_021f6680(void* arg0, int arg1);
 #endif
 
 struct Struct_ov004_02169b4c {
-    unsigned int unknown_0_0_ : 14;
-    unsigned int unknown_1_6_ : 17;
+    unsigned int playTimeHours_0_0_ : 14;
+    unsigned int alchemyCount_1_6_ : 17;
     unsigned int unknown_3_7_ : 1;
-    unsigned int unknown_4_0_ : 14;
-    unsigned int unknown_5_6_ : 17;
+    unsigned int multiplayerTimeHours_4_0_ : 14;
+    unsigned int battleVictoryCount_5_6_ : 17;
     unsigned int unknown_7_7_ : 1;
-    unsigned int unknown_8_0_ : 7;
-    unsigned int unknown_8_7_ : 7;
-    unsigned int unknown_9_6_ : 7;
-    unsigned int unknown_a_5_ : 7;
+    unsigned int playTimeMinutes_8_0_ : 7;
+    unsigned int multiplayerTimeMinutes_8_7_ : 7;
+    unsigned int defeatedMonsterListCompletion_9_6_ : 7;
+    unsigned int itemListCompletion_a_5_ : 7;
     unsigned int unknown_b_4_ : 4;
-    unsigned int unknown_c_0_ : 10;
-    unsigned int unknown_d_2_ : 14;
-    unsigned int unknown_f_0_ : 7;
+    unsigned int accoladeCount_c_0_ : 10;
+    unsigned int completedGrottoCount_d_2_ : 14;
+    unsigned int wardrobeCompletion_f_0_ : 7;
     unsigned int unknown_f_7_ : 1;
-    unsigned int unknown_10_0_ : 9;
-    unsigned int unknown_11_1_ : 14;
-    unsigned int unknown_12_7_ : 7;
+    unsigned int completedQuestCount_10_0_ : 9;
+    unsigned int canvassedGuestCount_11_1_ : 14;
+    unsigned int alchenomiconCompletion_12_7_ : 7;
     unsigned int unknown_13_6_ : 2;
-    short unknown_14_;
-    unsigned char unknown_16_0_ : 1;
+    short titleId_14_;
+    unsigned char gender_16_0_ : 1;
 };
 
 struct Struct_ov004_02169b4c_2 {
     char unknown_0_[6];
-    char unknown_6_[0xe];
-    struct Struct_ov004_02169b4c unknown_14_;
+    char name_6_[0xe];
+    struct Struct_ov004_02169b4c summary_14_;
 };
 
 struct Struct_ov004_02169b4c_3 {
@@ -92,9 +92,9 @@ struct Struct_ov004_02169b4c_3 {
     unsigned char unknown_6_;
     unsigned char unknown_7_;
     unsigned int unknown_8_0_ : 24;
-    unsigned int unknown_b_0_ : 8;
+    unsigned int completedQuestCount_b_0_ : 8;
     unsigned int unknown_c_0_ : 14;
-    unsigned int unknown_d_6_ : 14;
+    unsigned int completedGrottoCount_d_6_ : 14;
     unsigned int unknown_f_4_ : 4;
     char unknown_10_[0xb0 - 0x10];
 };
@@ -105,15 +105,15 @@ struct Struct_ov004_02169b4c_4 {
 #else
     char unknown1_0_[0x190];
 #endif
-    char* unknown_190_;
-    struct Struct_ov004_02169b4c* unknown_194_;
-    unsigned char unknown_198_;
+    char* pPalsList_190_;
+    struct Struct_ov004_02169b4c* pOwnSummary_194_;
+    unsigned char isOwnRecordsShown_198_;
     char unknown_199_[3];
-    char* unknown_19c_;
+    char* pTextBuffer_19c_;
 };
 
-struct Struct_ov004_02169b4c_5 { char unknown_0_[0x5c]; short unknown_5c_; };
-struct Struct_ov004_02169b4c_6 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov004_02169b4c_5 { char unknown_0_[0x5c]; short page_5c_; };
+struct Struct_ov004_02169b4c_6 { int unknown_0_, y_4_, unknown_8_; };
 
 class Struct_ov004_02169b4c_7 {
 public:
@@ -128,291 +128,291 @@ public:
     virtual struct Struct_ov004_02169b4c_6 inline_ov004_02169b4c_9();
     char unknown_4_[8];
     unsigned char unknown_c_0_ : 3;
-    unsigned char unknown_c_3_ : 1;
+    unsigned char isHidden_c_3_ : 1;
     char unknown_d_[0x20 - 0xd];
-    char* unknown_20_;
+    char* pText_20_;
     char unknown_24_[0x45 - 0x24];
     unsigned char unknown_45_0_ : 1;
-    unsigned char unknown_45_1_ : 6;
+    unsigned char alignment_45_1_ : 6;
 };
 
 extern struct Struct_ov004_02169b4c_4* gBattleRecordsMenu_ov004_02171030;
 extern char gNewlineText_ov004_02170704[];
 
-// JPN: func_ov004_02169b4c (0216a044)
-// USA: func_ov004_02169b4c
-extern "C" ARM int func_ov004_02169b4c(void* arg0) {
-    char* var0 = gBattleRecordsMenu_ov004_02171030->unknown_190_;
-    if (!var0) return 0;
+// JPN: ShowPlayerRecords_ov004_02169b4c (0216a044)
+// USA: ShowPlayerRecords_ov004_02169b4c
+extern "C" ARM int ShowPlayerRecords_ov004_02169b4c(void* menu) {
+    char* palsList = gBattleRecordsMenu_ov004_02171030->pPalsList_190_;
+    if (!palsList) return 0;
 
 #if defined(jpn)
-    struct Struct_ov004_02169b4c_5* var1 = static_cast<Struct_ov004_02169b4c_5*>(func_ov004_02168f08(arg0, 0x64));
+    struct Struct_ov004_02169b4c_5* grid = static_cast<Struct_ov004_02169b4c_5*>(func_ov004_02168f08(menu, 0x64));
 #else
-    struct Struct_ov004_02169b4c_5* var1 = static_cast<Struct_ov004_02169b4c_5*>(func_ov023_021f6524(arg0, 0x64));
+    struct Struct_ov004_02169b4c_5* grid = static_cast<Struct_ov004_02169b4c_5*>(func_ov023_021f6524(menu, 0x64));
 #endif
 #if defined(jpn)
-    struct StringList_02072a68_2* var2 = FindMenuStringList_ov004_02168b08(arg0, 3);
+    struct StringList_02072a68_2* stringList = FindMenuStringList_ov004_02168b08(menu, 3);
 #else
-    struct StringList_02072a68_2* var2 = FindMenuStringList_ov004_02168b08(arg0, 3);
+    struct StringList_02072a68_2* stringList = FindMenuStringList_ov004_02168b08(menu, 3);
 #endif
-    void* var3 = (void*)GetMessageWindow_020421a0();
-    unsigned char* var4 = (unsigned char*)func_02053c6c((unsigned char*)GameState::GetInstance()->GetProtagonist());
-    unsigned char* var5 = (unsigned char*)func_0205ec34(var4);
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)GameState::GetInstance()->GetProtagonist());
+    unsigned char* flagManager = (unsigned char*)func_0205ec34(memberData);
 #if defined(jpn)
-    struct StringList_02072a68_2* var6 = FindMenuStringList_ov004_02168b08(arg0, 9);
+    struct StringList_02072a68_2* profileStringList = FindMenuStringList_ov004_02168b08(menu, 9);
 #else
-    struct StringList_02072a68_2* var6 = FindMenuStringList_ov004_02168b08(arg0, 9);
-#endif
-#if defined(jpn)
-    struct StringList_02072a68_2* var7 = FindMenuStringList_ov004_02168b08(arg0, 6);
-#else
-    struct StringList_02072a68_2* var7 = FindMenuStringList_ov004_02168b08(arg0, 6);
+    struct StringList_02072a68_2* profileStringList = FindMenuStringList_ov004_02168b08(menu, 9);
 #endif
 #if defined(jpn)
-    struct StringList_02072a68_2* var8 = FindMenuStringList_ov004_02168b08(arg0, 7);
+    struct StringList_02072a68_2* maleTitleStringList = FindMenuStringList_ov004_02168b08(menu, 6);
 #else
-    struct StringList_02072a68_2* var8 = FindMenuStringList_ov004_02168b08(arg0, 7);
+    struct StringList_02072a68_2* maleTitleStringList = FindMenuStringList_ov004_02168b08(menu, 6);
 #endif
-    short var9 = var1->unknown_5c_;
-    int var10 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var1);
-    int var11 = var10 + var9 * 8;
-    if (!GetMenuGridCell_ov023_021f9b6c((struct MenuGrid_ov004_021549e4_3*)var1, (unsigned short)var10, 0)) return 0;
+#if defined(jpn)
+    struct StringList_02072a68_2* femaleTitleStringList = FindMenuStringList_ov004_02168b08(menu, 7);
+#else
+    struct StringList_02072a68_2* femaleTitleStringList = FindMenuStringList_ov004_02168b08(menu, 7);
+#endif
+    short page = grid->page_5c_;
+    int cursorIndex = GetMenuGridCursorIndex_ov023_021f9bc8((char*)grid);
+    int palIndex = cursorIndex + page * 8;
+    if (!GetMenuGridCell_ov023_021f9b6c((struct MenuGrid_ov004_021549e4_3*)grid, (unsigned short)cursorIndex, 0)) return 0;
 
-    struct Struct_ov004_02169b4c_2* var12 = (struct Struct_ov004_02169b4c_2*)(var0 + 4) + var11;
+    struct Struct_ov004_02169b4c_2* palRecord = (struct Struct_ov004_02169b4c_2*)(palsList + 4) + palIndex;
 #if !defined(jpn)
-    char var13[0x30];
-    __clear(var13, 0x30);
+    char nameBuffer[0x30];
+    __clear(nameBuffer, 0x30);
 #endif
-    char* var14;
-    struct Struct_ov004_02169b4c* var15;
-    if (gBattleRecordsMenu_ov004_02171030->unknown_198_) {
-        var14 = (char*)(var4 + 0x3c);
-        var15 = gBattleRecordsMenu_ov004_02171030->unknown_194_;
+    char* name;
+    struct Struct_ov004_02169b4c* summary;
+    if (gBattleRecordsMenu_ov004_02171030->isOwnRecordsShown_198_) {
+        name = (char*)(memberData + 0x3c);
+        summary = gBattleRecordsMenu_ov004_02171030->pOwnSummary_194_;
     } else {
-        var15 = &var12->unknown_14_;
+        summary = &palRecord->summary_14_;
 #if defined(jpn)
-        var14 = var12->unknown_6_;
+        name = palRecord->name_6_;
 #else
-        func_02042764(var12->unknown_6_, var13, 1);
-        var14 = var13;
+        func_02042764(palRecord->name_6_, nameBuffer, 1);
+        name = nameBuffer;
 #endif
     }
 
-    char* var16 = gBattleRecordsMenu_ov004_02171030->unknown_19c_;
-    memset(var16, 0, 4);
-    Struct_ov004_02169b4c_7* var17;
+    char* textCursor = gBattleRecordsMenu_ov004_02171030->pTextBuffer_19c_;
+    memset(textCursor, 0, 4);
+    Struct_ov004_02169b4c_7* label;
 
 #if defined(jpn)
-    ClearMessageParams_02046380(var3);
-    char* var18 = static_cast<char*>(FindStringInList_02072a68(var2, 0x23));
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 0, var15->unknown_0_0_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 0, 4);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 0, 1);
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 1, var15->unknown_8_0_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 1, 2);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 1, 1);
-    func_020474a8(var3, 8, var18, var16);
-    var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x190));
-    var17->unknown_20_ = var16;
-    var16 += strlen(var16) + 1;
+    ClearMessageParams_02046380(messageWindow);
+    char* timeFormat = static_cast<char*>(FindStringInList_02072a68(stringList, 0x23));
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 0, summary->playTimeHours_0_0_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 0, 4);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 0, 1);
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 1, summary->playTimeMinutes_8_0_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 1, 2);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 1, 1);
+    func_020474a8(messageWindow, 8, timeFormat, textCursor);
+    label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x190));
+    label->pText_20_ = textCursor;
+    textCursor += strlen(textCursor) + 1;
 
-    ClearMessageParams_02046380(var3);
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 0, var15->unknown_4_0_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 0, 4);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 0, 1);
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 1, var15->unknown_8_7_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 1, 2);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 1, 1);
-    func_020474a8(var3, 8, static_cast<char*>(FindStringInList_02072a68(var2, 0x23)), var16);
-    var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x191));
-    var17->unknown_20_ = var16;
-    var16 += strlen(var16) + 1;
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 0, summary->multiplayerTimeHours_4_0_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 0, 4);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 0, 1);
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 1, summary->multiplayerTimeMinutes_8_7_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 1, 2);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 1, 1);
+    func_020474a8(messageWindow, 8, static_cast<char*>(FindStringInList_02072a68(stringList, 0x23)), textCursor);
+    label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x191));
+    label->pText_20_ = textCursor;
+    textCursor += strlen(textCursor) + 1;
 
 #else
-    var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x190));
-    var17->unknown_45_1_ = 2;
-    sprintf(var16, static_cast<char*>(FindStringInList_02072a68(var2, 0x23)), var15->unknown_0_0_);
-    var17->unknown_20_ = var16;
-    var16 += strlen(var16) + 1;
+    label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x190));
+    label->alignment_45_1_ = 2;
+    sprintf(textCursor, static_cast<char*>(FindStringInList_02072a68(stringList, 0x23)), summary->playTimeHours_0_0_);
+    label->pText_20_ = textCursor;
+    textCursor += strlen(textCursor) + 1;
 
-    var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x1c2));
-    var17->unknown_45_1_ = 2;
-    sprintf(var16, static_cast<char*>(FindStringInList_02072a68(var2, 0x23)), var15->unknown_8_0_);
-    var17->unknown_20_ = var16;
-    var16 += strlen(var16) + 1;
+    label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x1c2));
+    label->alignment_45_1_ = 2;
+    sprintf(textCursor, static_cast<char*>(FindStringInList_02072a68(stringList, 0x23)), summary->playTimeMinutes_8_0_);
+    label->pText_20_ = textCursor;
+    textCursor += strlen(textCursor) + 1;
 
-    var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x191));
-    var17->unknown_45_1_ = 2;
-    sprintf(var16, static_cast<char*>(FindStringInList_02072a68(var2, 0x23)), var15->unknown_4_0_);
-    var17->unknown_20_ = var16;
-    var16 += strlen(var16) + 1;
+    label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x191));
+    label->alignment_45_1_ = 2;
+    sprintf(textCursor, static_cast<char*>(FindStringInList_02072a68(stringList, 0x23)), summary->multiplayerTimeHours_4_0_);
+    label->pText_20_ = textCursor;
+    textCursor += strlen(textCursor) + 1;
 
-    var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x1c3));
-    var17->unknown_45_1_ = 2;
-    sprintf(var16, static_cast<char*>(FindStringInList_02072a68(var2, 0x23)), var15->unknown_8_7_);
-    var17->unknown_20_ = var16;
-    var16 += strlen(var16) + 1;
+    label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x1c3));
+    label->alignment_45_1_ = 2;
+    sprintf(textCursor, static_cast<char*>(FindStringInList_02072a68(stringList, 0x23)), summary->multiplayerTimeMinutes_8_7_);
+    label->pText_20_ = textCursor;
+    textCursor += strlen(textCursor) + 1;
 
 #endif
-    ClearMessageParams_02046380(var3);
-    char* var19;
-    if (var15->unknown_14_ >= 700) {
-        var19 = static_cast<char*>(FindStringInList_02072a68(var6, (short)(var15->unknown_14_ + 20000)));
-    } else if (var15->unknown_16_0_) {
-        var19 = static_cast<char*>(FindStringInList_02072a68(var8, var15->unknown_14_));
+    ClearMessageParams_02046380(messageWindow);
+    char* title;
+    if (summary->titleId_14_ >= 700) {
+        title = static_cast<char*>(FindStringInList_02072a68(profileStringList, (short)(summary->titleId_14_ + 20000)));
+    } else if (summary->gender_16_0_) {
+        title = static_cast<char*>(FindStringInList_02072a68(femaleTitleStringList, summary->titleId_14_));
     } else {
-        var19 = static_cast<char*>(FindStringInList_02072a68(var7, var15->unknown_14_));
+        title = static_cast<char*>(FindStringInList_02072a68(maleTitleStringList, summary->titleId_14_));
     }
-    SetMessageString_02046574((struct Struct_02046574_2*)var3, 0, var19);
-    SetMessageString_02046574((struct Struct_02046574_2*)var3, 1, var14);
+    SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 0, title);
+    SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 1, name);
 #if defined(jpn)
-    func_020474a8(var3, 0xa, static_cast<char*>(FindStringInList_02072a68(var2, 0x22)), var16);
+    func_020474a8(messageWindow, 0xa, static_cast<char*>(FindStringInList_02072a68(stringList, 0x22)), textCursor);
 #else
-    func_02046608(var3, 0xa, static_cast<char*>(FindStringInList_02072a68(var2, 0x22)), var16, 0xf0, 1, 0);
+    func_02046608(messageWindow, 0xa, static_cast<char*>(FindStringInList_02072a68(stringList, 0x22)), textCursor, 0xf0, 1, 0);
 #endif
 
-    var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x192));
-    var17->unknown_20_ = var16;
+    label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x192));
+    label->pText_20_ = textCursor;
 #if !defined(jpn)
-    struct Struct_ov004_02169b4c_6 var20 = var17->inline_ov004_02169b4c_9();
-    var20.unknown_4_ = 0x7000;
-    if (func_020d2f88(var16, gNewlineText_ov004_02170704)) var20.unknown_4_ = 0x2000;
-    var17->inline_ov004_02169b4c_8(&var20);
+    struct Struct_ov004_02169b4c_6 titlePosition = label->inline_ov004_02169b4c_9();
+    titlePosition.y_4_ = 0x7000;
+    if (func_020d2f88(textCursor, gNewlineText_ov004_02170704)) titlePosition.y_4_ = 0x2000;
+    label->inline_ov004_02169b4c_8(&titlePosition);
 #endif
-    var16 += strlen(var16) + 1;
+    textCursor += strlen(textCursor) + 1;
 
-    ClearMessageParams_02046380(var3);
-    unsigned char var21 = 0;
-    unsigned char var22 = 0;
-    struct Struct_ov004_02169b4c_3 var23;
-    GetBattleRecords_020ac4c0(&var23);
-    var22 |= 1;
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), var21++, var15->unknown_5_6_);
-    if (func_0206dfb0((int)var5, var5 + 0x8c, 0x1198)) {
-        var22 |= 2;
-        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), var21++, var15->unknown_1_6_);
+    ClearMessageParams_02046380(messageWindow);
+    unsigned char paramIndex = 0;
+    unsigned char shownRecordMask = 0;
+    struct Struct_ov004_02169b4c_3 battleRecords;
+    GetBattleRecords_020ac4c0(&battleRecords);
+    shownRecordMask |= 1;
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), paramIndex++, summary->battleVictoryCount_5_6_);
+    if (func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x1198)) {
+        shownRecordMask |= 2;
+        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), paramIndex++, summary->alchemyCount_1_6_);
     }
-    var22 |= 4;
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), var21++, var15->unknown_c_0_);
-    if (var23.unknown_b_0_) {
-        var22 |= 8;
-        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), var21++, var15->unknown_10_0_);
+    shownRecordMask |= 4;
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), paramIndex++, summary->accoladeCount_c_0_);
+    if (battleRecords.completedQuestCount_b_0_) {
+        shownRecordMask |= 8;
+        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), paramIndex++, summary->completedQuestCount_10_0_);
     }
-    if (var23.unknown_d_6_) {
-        var22 |= 0x10;
-        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), var21++, var15->unknown_d_2_);
+    if (battleRecords.completedGrottoCount_d_6_) {
+        shownRecordMask |= 0x10;
+        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), paramIndex++, summary->completedGrottoCount_d_2_);
     }
-    if (func_0206dfb0((int)var5, var5 + 0x8c, 0x1199)) {
-        var22 |= 0x20;
-        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), var21++, var15->unknown_11_1_);
+    if (func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x1199)) {
+        shownRecordMask |= 0x20;
+        SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), paramIndex++, summary->canvassedGuestCount_11_1_);
     }
 
-    unsigned char var24 = 0;
-    int var25;
-    for (var25 = 0; var25 < 6; var25++) {
-        if (var22 & (1 << var25)) {
-            SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), var24, 5);
-            SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), var24, 1);
-            strcpy(var16, static_cast<char*>(FindStringInList_02072a68(var2, (short)(var25 + 0x28))));
-            int var26 = var24 * 3;
-            var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, var26 + 0x1f4));
-            if (!var17) continue;
-            var17->unknown_20_ = var16;
-            var16 += strlen(var16) + 1;
+    unsigned char shownRecordCount = 0;
+    int i;
+    for (i = 0; i < 6; i++) {
+        if (shownRecordMask & (1 << i)) {
+            SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), shownRecordCount, 5);
+            SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), shownRecordCount, 1);
+            strcpy(textCursor, static_cast<char*>(FindStringInList_02072a68(stringList, (short)(i + 0x28))));
+            int labelOffset = shownRecordCount * 3;
+            label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, labelOffset + 0x1f4));
+            if (!label) continue;
+            label->pText_20_ = textCursor;
+            textCursor += strlen(textCursor) + 1;
 #if defined(jpn)
-            func_020474a8(var3, 8, static_cast<char*>(FindStringInList_02072a68(var2, (short)(var24 + 0x14))), var16);
+            func_020474a8(messageWindow, 8, static_cast<char*>(FindStringInList_02072a68(stringList, (short)(shownRecordCount + 0x14))), textCursor);
 #else
-            func_02046608(var3, 8, static_cast<char*>(FindStringInList_02072a68(var2, (short)(var24 + 0x14))), var16, 0x100, 0, 0);
+            func_02046608(messageWindow, 8, static_cast<char*>(FindStringInList_02072a68(stringList, (short)(shownRecordCount + 0x14))), textCursor, 0x100, 0, 0);
 #endif
-            var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, var26 + 0x1f5));
-            if (!var17) continue;
-            var17->unknown_20_ = var16;
-            var16 += strlen(var16) + 1;
-            int var27;
-            if (var25 == 5) {
-                var27 = 0x30;
-            } else if ((var25 == 2) | (var25 == 3)) {
-                var27 = 0x2f;
+            label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, labelOffset + 0x1f5));
+            if (!label) continue;
+            label->pText_20_ = textCursor;
+            textCursor += strlen(textCursor) + 1;
+            int unitStringId;
+            if (i == 5) {
+                unitStringId = 0x30;
+            } else if ((i == 2) | (i == 3)) {
+                unitStringId = 0x2f;
             } else {
-                var27 = 0x2e;
+                unitStringId = 0x2e;
             }
-            strcpy(var16, static_cast<char*>(FindStringInList_02072a68(var2, var27)));
-            var17 = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, var26 + 0x1f6));
-            if (!var17) continue;
-            var17->unknown_20_ = var16;
-            var16 += strlen(var16) + 1;
-            var24++;
+            strcpy(textCursor, static_cast<char*>(FindStringInList_02072a68(stringList, unitStringId)));
+            label = static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, labelOffset + 0x1f6));
+            if (!label) continue;
+            label->pText_20_ = textCursor;
+            textCursor += strlen(textCursor) + 1;
+            shownRecordCount++;
         }
     }
-    for (int var28 = var24; var28 < 6; var28++) {
-        int var29 = var28 * 3;
-        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, var29 + 0x1f4)))->unknown_c_3_ = 1;
-        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, var29 + 0x1f5)))->unknown_c_3_ = 1;
-        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, var29 + 0x1f6)))->unknown_c_3_ = 1;
+    for (int j = shownRecordCount; j < 6; j++) {
+        int hiddenLabelOffset = j * 3;
+        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, hiddenLabelOffset + 0x1f4)))->isHidden_c_3_ = 1;
+        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, hiddenLabelOffset + 0x1f5)))->isHidden_c_3_ = 1;
+        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, hiddenLabelOffset + 0x1f6)))->isHidden_c_3_ = 1;
     }
 
-    ClearMessageParams_02046380(var3);
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 0, var15->unknown_9_6_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 0, 3);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 0, 1);
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 1, var15->unknown_f_0_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 1, 3);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 1, 1);
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 2, var15->unknown_a_5_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 2, 3);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 2, 1);
-    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(var3), 3, var15->unknown_12_7_);
-    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(var3), 3, 3);
-    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(var3), 3, 1);
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 0, summary->defeatedMonsterListCompletion_9_6_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 0, 3);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 0, 1);
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 1, summary->wardrobeCompletion_f_0_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 1, 3);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 1, 1);
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 2, summary->itemListCompletion_a_5_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 2, 3);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 2, 1);
+    SetMessageNumber_020465c0(static_cast<MessageWindow_020465c0*>(messageWindow), 3, summary->alchenomiconCompletion_12_7_);
+    SetMessageNumberWidth_020465f0(static_cast<unsigned char*>(messageWindow), 3, 3);
+    SetMessageNumberAlignment_020465d8(static_cast<unsigned char*>(messageWindow), 3, 1);
 
-    int var30 = (var22 & 2) ? 4 : 3;
-    for (int var31 = 0; var31 < var30; var31++) {
+    int completionCount = (shownRecordMask & 2) ? 4 : 3;
+    for (int k = 0; k < completionCount; k++) {
 #if defined(jpn)
-        func_020474a8(var3, 8, static_cast<char*>(FindStringInList_02072a68(var2, (short)(var31 + 0x1e))), var16);
+        func_020474a8(messageWindow, 8, static_cast<char*>(FindStringInList_02072a68(stringList, (short)(k + 0x1e))), textCursor);
 #else
-        func_02046608(var3, 8, static_cast<char*>(FindStringInList_02072a68(var2, (short)(var31 + 0x1e))), var16, 0x100, 0, 0);
+        func_02046608(messageWindow, 8, static_cast<char*>(FindStringInList_02072a68(stringList, (short)(k + 0x1e))), textCursor, 0x100, 0, 0);
 #endif
-        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, var31 * 2 + 6 + 0x200)))->unknown_20_ = var16;
-        var16 += strlen(var16) + 1;
+        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, k * 2 + 6 + 0x200)))->pText_20_ = textCursor;
+        textCursor += strlen(textCursor) + 1;
     }
-    if (var30 == 3) {
-        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x19c)))->unknown_c_3_ = 1;
-        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x20c)))->unknown_c_3_ = 1;
-        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(arg0, 0x20d)))->unknown_c_3_ = 1;
+    if (completionCount == 3) {
+        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x19c)))->isHidden_c_3_ = 1;
+        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x20c)))->isHidden_c_3_ = 1;
+        (static_cast<Struct_ov004_02169b4c_7*>(FindMenuTextLabel_ov004_02168a6c(menu, 0x20d)))->isHidden_c_3_ = 1;
     }
 
 #if defined(jpn)
     {
-        void* var32 = func_ov004_02168fa4(arg0, 0x18);
-        if (var32 != 0) RedrawMenuWindow_ov023_021f809c(var32, arg0);
+        void* window = func_ov004_02168fa4(menu, 0x18);
+        if (window != 0) RedrawMenuWindow_ov023_021f809c(window, menu);
     }
     {
-        void* var33 = func_ov004_02168fa4(arg0, 0x19);
-        if (var33 != 0) RedrawMenuWindow_ov023_021f809c(var33, arg0);
+        void* window = func_ov004_02168fa4(menu, 0x19);
+        if (window != 0) RedrawMenuWindow_ov023_021f809c(window, menu);
     }
     {
-        void* var34 = func_ov004_02168fa4(arg0, 0x1c);
-        if (var34 != 0) RedrawMenuWindow_ov023_021f809c(var34, arg0);
+        void* window = func_ov004_02168fa4(menu, 0x1c);
+        if (window != 0) RedrawMenuWindow_ov023_021f809c(window, menu);
     }
     {
-        void* var35 = func_ov004_02168fa4(arg0, 0x1a);
-        if (var35 != 0) RedrawMenuWindow_ov023_021f809c(var35, arg0);
+        void* window = func_ov004_02168fa4(menu, 0x1a);
+        if (window != 0) RedrawMenuWindow_ov023_021f809c(window, menu);
     }
     {
-        void* var36 = func_ov004_02168fa4(arg0, 0x1d);
-        if (var36 != 0) RedrawMenuWindow_ov023_021f809c(var36, arg0);
+        void* window = func_ov004_02168fa4(menu, 0x1d);
+        if (window != 0) RedrawMenuWindow_ov023_021f809c(window, menu);
     }
     {
-        void* var37 = func_ov004_02168fa4(arg0, 0x1b);
-        if (var37 != 0) RedrawMenuWindow_ov023_021f809c(var37, arg0);
+        void* window = func_ov004_02168fa4(menu, 0x1b);
+        if (window != 0) RedrawMenuWindow_ov023_021f809c(window, menu);
     }
 #else
-    func_ov023_021f6680(arg0, 0x18);
-    func_ov023_021f6680(arg0, 0x19);
-    func_ov023_021f6680(arg0, 0x1c);
-    func_ov023_021f6680(arg0, 0x1a);
-    func_ov023_021f6680(arg0, 0x1d);
-    func_ov023_021f6680(arg0, 0x1b);
+    func_ov023_021f6680(menu, 0x18);
+    func_ov023_021f6680(menu, 0x19);
+    func_ov023_021f6680(menu, 0x1c);
+    func_ov023_021f6680(menu, 0x1a);
+    func_ov023_021f6680(menu, 0x1d);
+    func_ov023_021f6680(menu, 0x1b);
 #endif
     return 0;
 }

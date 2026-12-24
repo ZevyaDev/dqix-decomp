@@ -95,7 +95,7 @@ extern "C" int func_ov025_021dfa9c(void* arg0, void* arg1);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void PlaceCombatantOnCell_02048cf0(GameObject* combatant, int isCurrentCellKept);
-extern "C" void func_ov000_0216e678(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartActorTargetCamera_ov000_0216e678(void* camera, int actorIndex, int targetIndex, int isSnapSkipped, int isOrbitRandomized);
 extern "C" void func_ov000_0216d464(void* arg0);
 extern "C" void func_02048e2c(GameObject* arg0);
 extern "C" void func_ov025_021dc220(void* arg0);
@@ -238,7 +238,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
             }
             func_ov000_02167dd8((unsigned char*)battleScene);
             battleSceneView->pAction_e7c_ = action;
-            func_ov000_0216e678(battleSceneView->battleCamera_c00_, actorIndex, targetIndex, 0, 1);
+            StartActorTargetCamera_ov000_0216e678(battleSceneView->battleCamera_c00_, actorIndex, targetIndex, 0, 1);
             SetCombatantsOpaque_ov000_02163a7c((struct BattleScene_ov000_02163a7c*)battleScene);
             battleScene->stagingFlags_5951_.hasPlannedPaths_0_2_ = 0;
             hasActorPath = 0;
@@ -249,7 +249,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
         }
     quiet:
         battleSceneView->pAction_e7c_ = action;
-        func_ov000_0216e678(battleSceneView->battleCamera_c00_, actorIndex, targetIndex, 0, 0);
+        StartActorTargetCamera_ov000_0216e678(battleSceneView->battleCamera_c00_, actorIndex, targetIndex, 0, 0);
         func_ov000_02167dd8((unsigned char*)battleScene);
     shown:
         isCameraFramed = 1;

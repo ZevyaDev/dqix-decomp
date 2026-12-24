@@ -33,8 +33,8 @@ struct Struct_ov000_02162cbc_2 {
 
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void SetCombatantOffBattlefieldIfDead_02049efc(struct Struct_02049efc_2* combatant);
-extern "C" void func_ov000_02162dc4(Struct_ov000_02162cbc_2* arg0, GameObject* arg1, Struct_ov000_02162cbc* arg2, unsigned int arg3,
-                                    int arg4, int arg5, unsigned long long arg6, int arg7);
+extern "C" void UpdateCombatantStatusDisplay_ov000_02162dc4(Struct_ov000_02162cbc_2* battleScene, GameObject* actor, Struct_ov000_02162cbc* combatant, unsigned int statusFlags,
+                                    int inactiveCause, int poisonType, unsigned long long resultFlags, int isStoredResult);
 
 // USA: func_ov000_02162cbc
 extern "C" ARM void func_ov000_02162cbc(Struct_ov000_02162cbc_2* arg0) {
@@ -47,6 +47,6 @@ extern "C" ARM void func_ov000_02162cbc(Struct_ov000_02162cbc_2* arg0) {
         SetCombatantOffBattlefieldIfDead_02049efc((struct Struct_02049efc_2*)var4);
         if (var4->pCurrentStats_138_->unknown_14_ & 1) continue;
         var4->unknown_c1_ &= ~0xf0;
-        func_ov000_02162dc4(arg0, NULL, var4, var4->pCurrentStats_138_->inline_ov000_02162cbc(), var4->pCurrentStats_138_->inline_ov000_02162cbc_2(), var4->pCurrentStats_138_->inline_ov000_02162cbc_3(), 0, 0);
+        UpdateCombatantStatusDisplay_ov000_02162dc4(arg0, NULL, var4, var4->pCurrentStats_138_->inline_ov000_02162cbc(), var4->pCurrentStats_138_->inline_ov000_02162cbc_2(), var4->pCurrentStats_138_->inline_ov000_02162cbc_3(), 0, 0);
     }
 }

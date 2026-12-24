@@ -35,131 +35,131 @@ extern "C" unsigned int GetMainBG2ScreenBase(void);
 
 extern const char* data_ov023_021fda78[];
 
-// USA: func_ov023_021dfecc
-extern "C" ARM int func_ov023_021dfecc(void* arg0) {
+// USA: LoadItemInfoPanelBackground_ov023_021dfecc
+extern "C" ARM int LoadItemInfoPanelBackground_ov023_021dfecc(void* panel) {
 #if defined(jpn)
  enum {Enum_ov023_021dfecc_1844=0x6b0, Enum_ov023_021dfecc_1792=0x600, Enum_ov023_021dfecc_124=0xf8, Enum_ov023_021dfecc_1912=0x6f4, Enum_ov023_021dfecc_1884=0x6d8, Enum_ov023_021dfecc_123=0xf7, Enum_ov023_021dfecc_1888=0x6dc, Enum_ov023_021dfecc_1896=0x6e4, Enum_ov023_021dfecc_1913=0x6f5, Enum_ov023_021dfecc_116=0xf0, Enum_ov023_021dfecc_1848=0x6b4};
 #else
  enum {Enum_ov023_021dfecc_1844=0x734, Enum_ov023_021dfecc_1792=0x700, Enum_ov023_021dfecc_124=0x7c, Enum_ov023_021dfecc_1912=0x778, Enum_ov023_021dfecc_1884=0x75c, Enum_ov023_021dfecc_123=0x7b, Enum_ov023_021dfecc_1888=0x760, Enum_ov023_021dfecc_1896=0x768, Enum_ov023_021dfecc_1913=0x779, Enum_ov023_021dfecc_116=0x74, Enum_ov023_021dfecc_1848=0x738};
 #endif
-    unsigned char* var0 = (unsigned char*)arg0;
-    struct BGLayer_02020cb8 var1;
-    int var2;
-    void* var3;
-    int var4;
-    int var5;
-    void* var6;
-    int var7;
+    unsigned char* panelBytes = (unsigned char*)panel;
+    struct BGLayer_02020cb8 bgLayer;
+    int panelArchive;
+    void* panelFile;
+    int panelArchiveSize;
+    int panelFileSize;
+    void* panelFileName;
+    int nextStep;
 
-    int var8 = (int)BackgroundLoader::GetInstance();
-    int var9 = *(int*)(var0 + Enum_ov023_021dfecc_1844);
-    if (((BackgroundLoader*)(var8))->GetTaskStatus((int)(var9)) != 0) {
-        unsigned char var10 = func_ov023_021dcb70((struct Struct_ov023_021dcb70*)*(void**)(var0 + 0x50));
-        ((BackgroundLoader*)((struct Struct_020534ac*)var8))->GetLoadedFileByID((int)(*(int*)(var0 + Enum_ov023_021dfecc_1844)), (void**)(&var2), (unsigned int*)(&var4));
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    int loadTaskId = *(int*)(panelBytes + Enum_ov023_021dfecc_1844);
+    if (((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(loadTaskId)) != 0) {
+        unsigned char panelKind = func_ov023_021dcb70((struct Struct_ov023_021dcb70*)*(void**)(panelBytes + 0x50));
+        ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(*(int*)(panelBytes + Enum_ov023_021dfecc_1844)), (void**)(&panelArchive), (unsigned int*)(&panelArchiveSize));
 
 #if defined(jpn)
-        if (var2 != 0) {
+        if (panelArchive != 0) {
 #else
-        if (var2 != 0 && var4 != 0) {
+        if (panelArchive != 0 && panelArchiveSize != 0) {
 #endif
 
-            ((BGLayer*)(&var1))->Reset();
+            ((BGLayer*)(&bgLayer))->Reset();
 
-            signed char var11 = *(signed char*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_124);
-            if (var11 == 1) {
-                var1.isSubScreen_1c_0_ = var11;
-                var1.bgIndex_1c_4_ = 1;
+            signed char isSubScreen = *(signed char*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_124);
+            if (isSubScreen == 1) {
+                bgLayer.isSubScreen_1c_0_ = isSubScreen;
+                bgLayer.bgIndex_1c_4_ = 1;
             } else {
-                var1.isSubScreen_1c_0_ = var11;
-                var1.bgIndex_1c_4_ = 3;
+                bgLayer.isSubScreen_1c_0_ = isSubScreen;
+                bgLayer.bgIndex_1c_4_ = 3;
             }
 
-            ((BGLayer*)(&var1))->SetPriority(3);
-            ((BGLayer*)((unsigned char*)&var1))->ConfigureTextMode(0);
-            ((BGLayer*)((struct BGLayer_02020cb8_5*)&var1))->SetOffset(0, 0);
+            ((BGLayer*)(&bgLayer))->SetPriority(3);
+            ((BGLayer*)((unsigned char*)&bgLayer))->ConfigureTextMode(0);
+            ((BGLayer*)((struct BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
 
-            if (*(signed char*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_124) == 1) {
-                volatile unsigned int* var12 = (volatile unsigned int*)0x4001000;
-                unsigned int var13 = 0x12;
-                if (var10 != 0) var13 |= 1;
-                *var12 = (*var12 & ~0x1f00) | (var13 << 8);
+            if (*(signed char*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_124) == 1) {
+                volatile unsigned int* displayControl = (volatile unsigned int*)0x4001000;
+                unsigned int layerMask = 0x12;
+                if (panelKind != 0) layerMask |= 1;
+                *displayControl = (*displayControl & ~0x1f00) | (layerMask << 8);
             }
 
-            if (var10 == 0 && *(unsigned char*)(var0 + Enum_ov023_021dfecc_1912) != 0) {
-                int var14 = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)var2));
-                for (unsigned char var15 = 0; var15 < var14; var15++) {
-                    var3 = GetFileInPACByIndex((void*)((struct PacEntry_02020aec*)var2), var15, (const char**)(&var6), (unsigned int*)(&var5));
-                    if (var3) {
-                        ((BGLayer*)(&var1))->ProcessGraphicsFileMetadata((const void*)((char*)var3));
-                        ((BGLayer*)((struct BGLayer_02020cb8_6*)&var1))->StageGraphicsFileBuffer((const void*)((char*)var3));
-                        LoadLayout_ov023_021e20f0(var0 + 0xcc, var0, var3, (void*)var5);
+            if (panelKind == 0 && *(unsigned char*)(panelBytes + Enum_ov023_021dfecc_1912) != 0) {
+                int fileCount = GetNumFilesInPAC((const void*)((struct PacEntry_02020cb8_4*)panelArchive));
+                for (unsigned char i = 0; i < fileCount; i++) {
+                    panelFile = GetFileInPACByIndex((void*)((struct PacEntry_02020aec*)panelArchive), i, (const char**)(&panelFileName), (unsigned int*)(&panelFileSize));
+                    if (panelFile) {
+                        ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char*)panelFile));
+                        ((BGLayer*)((struct BGLayer_02020cb8_6*)&bgLayer))->StageGraphicsFileBuffer((const void*)((char*)panelFile));
+                        LoadLayout_ov023_021e20f0(panelBytes + 0xcc, panelBytes, panelFile, (void*)panelFileSize);
                     }
                 }
             } else {
-                ResetLayout_ov023_021e20c0(var0 + 0xcc);
-                ((SafeAllocator*)var0)->Reset();
-                for (unsigned char var16 = 0; var16 < 4; var16++) {
-                    if (FindFilesInNarcBySubstring((const void*)var2, data_ov023_021fda78[var16],
-                            (const void**)&var3, (unsigned int*)&var5, 1) != 0) {
-                        if (var16 != 3) {
-                            ((BGLayer*)(&var1))->ProcessGraphicsFileMetadata((const void*)((char*)var3));
-                            ((BGLayer*)((struct BGLayer_02020cb8_6*)&var1))->StageGraphicsFileBuffer((const void*)((char*)var3));
+                ResetLayout_ov023_021e20c0(panelBytes + 0xcc);
+                ((SafeAllocator*)panelBytes)->Reset();
+                for (unsigned char i = 0; i < 4; i++) {
+                    if (FindFilesInNarcBySubstring((const void*)panelArchive, data_ov023_021fda78[i],
+                            (const void**)&panelFile, (unsigned int*)&panelFileSize, 1) != 0) {
+                        if (i != 3) {
+                            ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char*)panelFile));
+                            ((BGLayer*)((struct BGLayer_02020cb8_6*)&bgLayer))->StageGraphicsFileBuffer((const void*)((char*)panelFile));
                         } else {
-                            LoadLayout_ov023_021e20f0(var0 + 0xcc, var0, var3, (void*)var5);
+                            LoadLayout_ov023_021e20f0(panelBytes + 0xcc, panelBytes, panelFile, (void*)panelFileSize);
                         }
                     }
                 }
             }
 
-            *(int*)(var0 + Enum_ov023_021dfecc_1884) = 0x3800;
-            if (*(signed char*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_123) == 1) {
-                *(int*)(var0 + Enum_ov023_021dfecc_1884) = 0x2800;
+            *(int*)(panelBytes + Enum_ov023_021dfecc_1884) = 0x3800;
+            if (*(signed char*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_123) == 1) {
+                *(int*)(panelBytes + Enum_ov023_021dfecc_1884) = 0x2800;
             }
-            *(int*)(var0 + Enum_ov023_021dfecc_1888) = 0;
-            *(int*)(var0 + Enum_ov023_021dfecc_1896) = 0;
+            *(int*)(panelBytes + Enum_ov023_021dfecc_1888) = 0;
+            *(int*)(panelBytes + Enum_ov023_021dfecc_1896) = 0;
 
-            if (*(signed char*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_124) == 1) {
+            if (*(signed char*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_124) == 1) {
                 memset((void*)GetSubBG0ScreenBase(), 0, 0x800);
-                if (*(void**)(var0 + 0x50) != 0) {
-                    func_ov023_021dde00(var0);
-                    volatile unsigned int* var17 = (volatile unsigned int*)0x4001000;
-                    *var17 = (*var17 & ~0x1f00) | 0x1300;
+                if (*(void**)(panelBytes + 0x50) != 0) {
+                    func_ov023_021dde00(panelBytes);
+                    volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
+                    *subDisplayControl = (*subDisplayControl & ~0x1f00) | 0x1300;
                 }
             } else {
                 memset((void*)GetMainBG2ScreenBase(), 0, 0x800);
-                if (*(void**)(var0 + 0x50) != 0) {
-                    func_ov023_021dde00(var0);
+                if (*(void**)(panelBytes + 0x50) != 0) {
+                    func_ov023_021dde00(panelBytes);
                 }
             }
-            func_ov023_021dbd10(var0 + 0xcc, *(void**)(var0 + 0x50));
+            func_ov023_021dbd10(panelBytes + 0xcc, *(void**)(panelBytes + 0x50));
         }
 
-        *(unsigned char*)(var0 + Enum_ov023_021dfecc_1913) = var10;
-        ((BackgroundLoader*)(var8))->RemoveTask((int)(*(int*)(var0 + Enum_ov023_021dfecc_1844)));
-        *(int*)(var0 + Enum_ov023_021dfecc_1844) = -1;
-        *(void**)(var0 + 0x4c) = *(void**)(var0 + 0x50);
-        *(void**)(var0 + 0x50) = 0;
+        *(unsigned char*)(panelBytes + Enum_ov023_021dfecc_1913) = panelKind;
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(int*)(panelBytes + Enum_ov023_021dfecc_1844)));
+        *(int*)(panelBytes + Enum_ov023_021dfecc_1844) = -1;
+        *(void**)(panelBytes + 0x4c) = *(void**)(panelBytes + 0x50);
+        *(void**)(panelBytes + 0x50) = 0;
 
-        unsigned short var18 = *(unsigned short*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116);
-        if (var18 & 0x40) {
-            if (!(var18 & 4)) {
-                var18 |= 0x20;
-                *(unsigned short*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116) = var18;
+        unsigned short flags = *(unsigned short*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116);
+        if (flags & 0x40) {
+            if (!(flags & 4)) {
+                flags |= 0x20;
+                *(unsigned short*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116) = flags;
             }
         }
 
-        for (int var19 = 0; var19 < 7; var19++) {
-            *(int*)(var0 + Enum_ov023_021dfecc_1848 + var19 * 4) = -1;
+        for (int i = 0; i < 7; i++) {
+            *(int*)(panelBytes + Enum_ov023_021dfecc_1848 + i * 4) = -1;
         }
 
-        var18 = *(unsigned short*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116);
-        var18 |= 0x4;
-        var18 |= 0x2000;
-        *(unsigned short*)(var0 + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116) = var18;
+        flags = *(unsigned short*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116);
+        flags |= 0x4;
+        flags |= 0x2000;
+        *(unsigned short*)(panelBytes + Enum_ov023_021dfecc_1792 + Enum_ov023_021dfecc_116) = flags;
 
-        var7 = (*(void**)(var0 + 0x4c) == 0) ? -1 : 2;
+        nextStep = (*(void**)(panelBytes + 0x4c) == 0) ? -1 : 2;
     } else {
-        var7 = 1;
+        nextStep = 1;
     }
-    return var7;
+    return nextStep;
 }

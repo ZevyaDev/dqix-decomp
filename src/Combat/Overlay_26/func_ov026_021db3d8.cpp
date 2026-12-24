@@ -7,8 +7,8 @@
 struct TextureVRAMArea_0203d028 {
     unsigned int unknown_0_[10];
     unsigned int savedImageState_28_[10];
-    unsigned int unknown_50_;
-    unsigned int unknown_54_;
+    unsigned int imageAllocation_50_;
+    unsigned int imageSize_54_;
     unsigned int basePaletteState_58_[2];
     unsigned int savedPaletteState_60_[2];
 };

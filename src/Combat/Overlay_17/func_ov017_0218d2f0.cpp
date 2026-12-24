@@ -2,7 +2,7 @@
 #include "Combat/CombatantRecovery.h"
 #include "GameState/GameState.h"
 
-struct Struct_ov000_02175808_4 { char unknown_0_[0xf78]; signed char unknown_f78_[4]; unsigned char unknown_f7c_; };
+struct Struct_ov000_02175808_4 { char unknown_0_[0xf78]; signed char memberObjectIndices_f78_[4]; unsigned char memberCount_f7c_; };
 struct Struct_ov017_021d82e0 { int unknown_0_; void* unknown_4_; };
 extern Struct_ov017_021d82e0 data_ov017_021d82e0;
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
@@ -20,14 +20,14 @@ extern "C" ARM void func_ov017_0218d2f0(unsigned char arg0, unsigned char arg1, 
     GameState* var0 = GameState::GetInstance();
     Struct_ov000_02175808_4* var1 = (Struct_ov000_02175808_4*)GetParty_02010828(var0);
     int var2 = 1;
-    unsigned char var3 = var1->unknown_f7c_;
+    unsigned char var3 = var1->memberCount_f7c_;
     GameObject* var4 = var0->GetUnknownGameObject();
     if (var4) {
         ApplyPlayerControlRequest_02039830(var4);
         var2 = IsControllable_02039820(var4) != 0;
     }
     for (unsigned char var5 = 0; var5 < var3; ++var5) {
-        short var6 = var1->unknown_f78_[var5];
+        short var6 = var1->memberObjectIndices_f78_[var5];
         GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
         if (!var7 || (!arg3 && var6 != GetOwnPartyLeaderObjectIndex_020100b0(var0))) continue;
         if (arg0) {

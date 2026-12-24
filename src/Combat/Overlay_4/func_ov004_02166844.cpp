@@ -36,87 +36,87 @@ extern void* gQuestList_ov004_0217101c[2];
 extern int gQuestListHeapSize_ov004_0217059c;
 
 struct Struct_ov004_02166844 {
-    int unknown_0_, unknown_4_, unknown_8_;
-    Struct_0208b9a0 unknown_c_;
-    SafeAllocator unknown_1c_[2];
-    int unknown_44_;
-    short unknown_48_, unknown_4a_, unknown_4c_, unknown_4e_;
-    unsigned char unknown_50_0_ : 6;
-    unsigned char unknown_50_6_ : 1;
-    unsigned char unknown_50_7_ : 1;
-    unsigned char unknown_51_[0x66];
-    int unknown_b8_;
+    int pQuests_0_, pExtraQuests_4_, pFirstShownQuest_8_;
+    Struct_0208b9a0 questMessages_c_;
+    SafeAllocator allocators_1c_[2];
+    int loadTaskId_44_;
+    short questCount_48_, extraQuestCount_4a_, shownQuestCount_4c_, questMessageCount_4e_;
+    unsigned char loadStep_50_0_ : 6;
+    unsigned char isExtraQuestList_50_6_ : 1;
+    unsigned char isSortedByStatus_50_7_ : 1;
+    unsigned char savedQuestStates_51_[0x66];
+    int pSavedQuestRecords_b8_;
 };
 
-// USA: func_ov004_02166844
-extern "C" ARM int func_ov004_02166844(void* arg0) {
-    char* var0;
+// USA: OpenQuestList_ov004_02166844
+extern "C" ARM int OpenQuestList_ov004_02166844(void* menu) {
+    char* heap;
     gQuestList_ov004_0217101c[Enum_ov004_02166844_0] = 0;
-    int* var1 = GetQuestManager_02094d6c();
-    char* var2 = (char*)func_0205ec34();
-    var0 = (char*)func_ov011_021845f8(arg0, 0);
-    if (var0 == 0) {
+    int* questManager = GetQuestManager_02094d6c();
+    char* flagManager = (char*)func_0205ec34();
+    heap = (char*)func_ov011_021845f8(menu, 0);
+    if (heap == 0) {
         return 0;
     }
 
-    gQuestList_ov004_0217101c[Enum_ov004_02166844_0] = ((SafeAllocator*)(var0 + 4))->Allocate(sizeof(Struct_ov004_02166844));
-    void* var3 = ((SafeAllocator*)(var0 + 4))->Allocate(2);
-    if (var3 != 0) {
-        *(short*)var3 = 0x7de0;
-        CleanInvalidateCacheRange((const void*)(var3), 2);
-        LoadToMainBGStandardPalette(var3, 0x12, 2);
-        CleanCacheRange(var3, 2);
+    gQuestList_ov004_0217101c[Enum_ov004_02166844_0] = ((SafeAllocator*)(heap + 4))->Allocate(sizeof(Struct_ov004_02166844));
+    void* paletteColor = ((SafeAllocator*)(heap + 4))->Allocate(2);
+    if (paletteColor != 0) {
+        *(short*)paletteColor = 0x7de0;
+        CleanInvalidateCacheRange((const void*)(paletteColor), 2);
+        LoadToMainBGStandardPalette(paletteColor, 0x12, 2);
+        CleanCacheRange(paletteColor, 2);
     }
 
-    Struct_ov004_02166844* var4 = (Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0];
-    if (var4 == 0) {
+    Struct_ov004_02166844* questList = (Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0];
+    if (questList == 0) {
         return 0;
     }
-    var4->unknown_0_ = 0;
-    var4->unknown_4_ = 0;
-    var4->unknown_8_ = 0;
-    InitQuestMessages_0208d82c(&var4->unknown_c_);
-    var4->unknown_1c_[0].ResetAllocatorPointer();
-    var4->unknown_44_ = -1;
-    var4->unknown_48_ = 0;
-    var4->unknown_4a_ = 0;
-    var4->unknown_4c_ = 0;
-    var4->unknown_4e_ = 0;
-    var4->unknown_50_0_ = 0;
-    var4->unknown_50_6_ = 0;
-    var4->unknown_50_7_ = 1;
-    memset(var4->unknown_51_, 0, sizeof(var4->unknown_51_));
-    var4->unknown_b8_ = 0;
+    questList->pQuests_0_ = 0;
+    questList->pExtraQuests_4_ = 0;
+    questList->pFirstShownQuest_8_ = 0;
+    InitQuestMessages_0208d82c(&questList->questMessages_c_);
+    questList->allocators_1c_[0].ResetAllocatorPointer();
+    questList->loadTaskId_44_ = -1;
+    questList->questCount_48_ = 0;
+    questList->extraQuestCount_4a_ = 0;
+    questList->shownQuestCount_4c_ = 0;
+    questList->questMessageCount_4e_ = 0;
+    questList->loadStep_50_0_ = 0;
+    questList->isExtraQuestList_50_6_ = 0;
+    questList->isSortedByStatus_50_7_ = 1;
+    memset(questList->savedQuestStates_51_, 0, sizeof(questList->savedQuestStates_51_));
+    questList->pSavedQuestRecords_b8_ = 0;
 
-    int var5 = gQuestListHeapSize_ov004_0217059c;
-    void* var6 = ((SafeAllocator*)(var0 + 4))->Allocate(var5);
-    ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_1c_[0].CreateTypeA(var6, var5);
-    var5 = gQuestListHeapSize_ov004_0217059c;
-    var6 = ((SafeAllocator*)(var0 + 4))->Allocate(var5);
-    ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_1c_[1].CreateTypeA(var6, var5);
+    int heapSize = gQuestListHeapSize_ov004_0217059c;
+    void* heapStart = ((SafeAllocator*)(heap + 4))->Allocate(heapSize);
+    ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->allocators_1c_[0].CreateTypeA(heapStart, heapSize);
+    heapSize = gQuestListHeapSize_ov004_0217059c;
+    heapStart = ((SafeAllocator*)(heap + 4))->Allocate(heapSize);
+    ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->allocators_1c_[1].CreateTypeA(heapStart, heapSize);
 
-    char* var7 = (char*)FindMenuQuestDisplay_ov004_02165e70(arg0, 7);
-    if (var7 != 0) {
-        unsigned short* var8 = (unsigned short*)(var7 + 0x34);
-        var8[0x6d] |= 0x10;
+    char* questDisplay = (char*)FindMenuQuestDisplay_ov004_02165e70(menu, 7);
+    if (questDisplay != 0) {
+        unsigned short* questDisplayFields = (unsigned short*)(questDisplay + 0x34);
+        questDisplayFields[0x6d] |= 0x10;
     }
-    var7[0x110] = 0;
+    questDisplay[0x110] = 0;
 
-    memcpy(((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_51_, var2 + 0x2cc, 0x66);
-    ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->unknown_b8_ = *(int*)((char*)var1 + 0xa0);
-    LoadQuestRecords_020956b8((Struct_020956b8*)var1, (SafeAllocator*)(var0 + 4));
-    func_02095b30(var1, 1);
+    memcpy(((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->savedQuestStates_51_, flagManager + 0x2cc, 0x66);
+    ((Struct_ov004_02166844*)gQuestList_ov004_0217101c[Enum_ov004_02166844_0])->pSavedQuestRecords_b8_ = *(int*)((char*)questManager + 0xa0);
+    LoadQuestRecords_020956b8((Struct_020956b8*)questManager, (SafeAllocator*)(heap + 4));
+    func_02095b30(questManager, 1);
 
     gQuestList_ov004_0217101c[Enum_ov004_02166844_1] = 0;
-    gQuestList_ov004_0217101c[Enum_ov004_02166844_1] = ((SafeAllocator*)(var0 + 4))->Allocate(0x20);
-    for (unsigned char var9 = 0; var9 < 8; var9++) {
-        ((void**)gQuestList_ov004_0217101c[Enum_ov004_02166844_1])[var9] = 0;
-        ((void**)gQuestList_ov004_0217101c[Enum_ov004_02166844_1])[var9] = ((SafeAllocator*)(var0 + 4))->Allocate(0x80);
+    gQuestList_ov004_0217101c[Enum_ov004_02166844_1] = ((SafeAllocator*)(heap + 4))->Allocate(0x20);
+    for (unsigned char i = 0; i < 8; i++) {
+        ((void**)gQuestList_ov004_0217101c[Enum_ov004_02166844_1])[i] = 0;
+        ((void**)gQuestList_ov004_0217101c[Enum_ov004_02166844_1])[i] = ((SafeAllocator*)(heap + 4))->Allocate(0x80);
     }
 
-    char* var10 = (char*)GetMessageWindow_020421a0();
-    *(unsigned char*)(var10 + 0x1000 + Enum_ov004_02166844_2402) = 1;
-    SetDisplayWindowInsideLayers_020e2d24((int*)(var10 + Enum_ov004_02166844_356 + Enum_ov004_02166844_6144), 9, 1);
-    SetDisplayWindowInsideLayers_020e2d24((int*)(var10 + Enum_ov004_02166844_392 + Enum_ov004_02166844_6144), 0x19, 1);
+    char* messageWindow = (char*)GetMessageWindow_020421a0();
+    *(unsigned char*)(messageWindow + 0x1000 + Enum_ov004_02166844_2402) = 1;
+    SetDisplayWindowInsideLayers_020e2d24((int*)(messageWindow + Enum_ov004_02166844_356 + Enum_ov004_02166844_6144), 9, 1);
+    SetDisplayWindowInsideLayers_020e2d24((int*)(messageWindow + Enum_ov004_02166844_392 + Enum_ov004_02166844_6144), 0x19, 1);
     return 0;
 }

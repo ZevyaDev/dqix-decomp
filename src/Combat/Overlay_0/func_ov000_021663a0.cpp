@@ -3,7 +3,7 @@
 #include "Resource/GameResources.h"
 
 extern "C" void func_ov000_0216733c(struct Struct_ov000_021663a0_2* arg0);
-extern "C" void func_ov000_02166540(struct Struct_ov000_021663a0_2* arg0, int arg1, int arg2, int arg3);
+extern "C" void SpawnBattleEnemy_ov000_02166540(struct Struct_ov000_021663a0_2* battleScene, int combatantIndex, int monsterId, int groupIndex);
 extern "C" void func_0203232c(int* arg0, int arg1);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" int func_02048bd0(unsigned char* arg0);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov000_021663a0(struct Struct_ov000_021663a0_2* arg0) {
         struct Struct_ov000_021663a0_3* var8 = &var1->unknown_4_[var7];
         for (int var9 = 0; var9 < var8->unknown_a_0_; var9++) {
             int var10 = var8->unknown_2_[var9] + 0xc0;
-            func_ov000_02166540(arg0, var10, var8->unknown_0_, var7);
+            SpawnBattleEnemy_ov000_02166540(arg0, var10, var8->unknown_0_, var7);
             var4[var2++] = var10;
         }
     }

@@ -127,7 +127,7 @@ extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(int gameResources, int isSet, int combatantIndex, int flags);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
-extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isInnLevelApplied);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 
 extern "C" void InitTextureVRAM_ov017_0218d274(void* arg0);
@@ -619,7 +619,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
 
     if (i == 0) {
         if (!func_ov000_02160fd4(battleScene, 1)) {
-            func_ov017_0219bd1c(0, 4, 0, 0);
+            QueueZoneReload_ov017_0219bd1c(0, 4, 0, 0);
         }
     } else {
         unsigned char* zoneLoadTask = *(unsigned char**)(gameResources + Enum_ov000_021688dc_14092);

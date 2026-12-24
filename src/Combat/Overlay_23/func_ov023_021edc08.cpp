@@ -22,52 +22,52 @@ struct Struct_020d6d18_2;
 struct BattleNumberPopups_0203a54c;
 struct EventSyncEntry_020e385c;
 struct Struct_ov003_02162f40 {
-    char unknown_0_[8]; unsigned short unknown_8_; char unknown_a_[2]; int unknown_c_;
+    char unknown_0_[8]; unsigned short fieldMonsterId_8_; char unknown_a_[2]; int scriptedBattleId_c_;
     char unknown_10_[0x25 - 0x10]; unsigned char isLegacyMapBoss_25_; char unknown_26_[0x678 - 0x26];
-    Struct_0206f01c_2 unknown_678_;
+    Struct_0206f01c_2 monsterTable_678_;
 };
 struct Struct_ov023_021edc08_6 {
 #if defined(jpn)
-    char unknown_0_[0x21c]; Struct_ov003_02162f40* unknown_2a0_; char unknown_220_[0xb94 - 0x220];
-    int unknown_c18_[1]; char unknown_b98_[0xe20 - 0xb98]; Struct_020d6f0c* unknown_ea4_;
-    char unknown_e24_[0x71ec - 0xe24]; char unknown_6ffc_[1];
+    char unknown_0_[0x21c]; Struct_ov003_02162f40* pBattleSetup_2a0_; char unknown_220_[0xb94 - 0x220];
+    int battleCamera_c18_[1]; char unknown_b98_[0xe20 - 0xb98]; Struct_020d6f0c* pCombatantSlots_ea4_;
+    char unknown_e24_[0x71ec - 0xe24]; char hitsBanner_6ffc_[1];
 #else
-    char unknown1_0_[0x2a0]; Struct_ov003_02162f40* unknown_2a0_; char unknown_2a4_[0xc18 - 0x2a4];
-    int unknown_c18_[1]; char unknown_c1c_[0xea4 - 0xc1c]; Struct_020d6f0c* unknown_ea4_;
-    char unknown_ea8_[0x6ffc - 0xea8]; char unknown_6ffc_[1];
+    char unknown1_0_[0x2a0]; Struct_ov003_02162f40* pBattleSetup_2a0_; char unknown_2a4_[0xc18 - 0x2a4];
+    int battleCamera_c18_[1]; char unknown_c1c_[0xea4 - 0xc1c]; Struct_020d6f0c* pCombatantSlots_ea4_;
+    char unknown_ea8_[0x6ffc - 0xea8]; char hitsBanner_6ffc_[1];
 #endif
 
 };
 struct Struct_ov023_021edc08 {
-    int unknown_0_; int unknown_4_[3]; unsigned char unknown_10_; unsigned char unknown_11_;
-    unsigned char unknown_12_[4]; char unknown_16_[2]; int unknown_18_; char unknown_1c_[0x20];
-    char unknown_3c_[0x6c - 0x3c]; int unknown_6c_; int unknown_70_; char unknown_74_[0xe2 - 0x74];
-    unsigned char unknown_e2_; char unknown_e3_; signed char unknown_e4_; signed char unknown_e5_;
-    char unknown_e6_[2]; SkillTable_0200f3a4_8 unknown_e8_; int unknown_f0_; int unknown_f4_[6];
+    int state_0_; int loadTaskIds_4_[3]; unsigned char isNothingGained_10_; unsigned char levelEntriesMemberIndex_11_;
+    unsigned char hasLevelUp_12_[4]; char unknown_16_[2]; int memberIndex_18_; char learnedSpellIds_1c_[0x20];
+    char unknown_3c_[0x6c - 0x3c]; int learnedSpellCounts_6c_; int learnedSpellIndex_70_; char unknown_74_[0xe2 - 0x74];
+    unsigned char learnedSkillEntryCount_e2_; char unknown_e3_; signed char dropIndex_e4_; signed char nextPhase_e5_;
+    char unknown_e6_[2]; SkillTable_0200f3a4_8 skillTable_e8_; int spellTable_f0_; int experienceAdjustTable_f4_[6];
 #if defined(jpn)
-    Struct_ov023_021edc08_5 unknown_10c_; char unknown_118_[0x2380]; unsigned char unknown_2788_; char unknown_2499_[7];
+    Struct_ov023_021edc08_5 monsterTable_10c_; char memberRecords_118_[0x2380]; unsigned char memberRecordCount_2788_; char unknown_2499_[7];
 #else
-    Struct_ov023_021edc08_5 unknown_10c_; char unknown_118_[0x2670]; unsigned char unknown_2788_; char unknown_2789_[7];
+    Struct_ov023_021edc08_5 monsterTable_10c_; char memberRecords_118_[0x2670]; unsigned char memberRecordCount_2788_; char unknown_2789_[7];
 #endif
 
 };
-struct Struct_ov023_021edc08_2 { Struct_ov023_021edc08* unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov023_021edc08_2 { Struct_ov023_021edc08* pPhaseState_0_; int unknown_4_; int unknown_8_; };
 struct Struct_02081870 {
 #if defined(jpn)
-    char unknown_0_[0x10]; void* unknown_10_; char unknown_14_[0x868 - 0x14]; int unknown_998_;
+    char unknown_0_[0x10]; void* unknown_10_; char unknown_14_[0x868 - 0x14]; int isOpen_998_;
 #else
-    char unknown1_0_[0x10]; void* unknown1_10_; char unknown1_14_[0x998 - 0x14]; int unknown_998_;
+    char unknown1_0_[0x10]; void* pNoun_10_; char unknown1_14_[0x998 - 0x14]; int isOpen_998_;
 #endif
 
 };
 #if defined(jpn)
-struct Struct_ov023_021edc08_3 { char unknown_0_[0x240c]; ActiveGrottoClass unknown_240c_; };
+struct Struct_ov023_021edc08_3 { char unknown_0_[0x240c]; ActiveGrottoClass grotto_240c_; };
 #else
-struct Struct_ov023_021edc08_3 { char unknown_0_[0x23ec]; ActiveGrottoClass unknown_23ec_; };
+struct Struct_ov023_021edc08_3 { char unknown_0_[0x23ec]; ActiveGrottoClass grotto_23ec_; };
 #endif
 
-struct Struct_ov023_021edc08_4 { short unknown_0_, unknown_2_; short unknown_4_[3]; };
-struct Struct_ov023_021fd870 { int unknown_0_[6]; };
+struct Struct_ov023_021edc08_4 { short unknown_0_, unknown_2_; short alternateVersionIds_4_[3]; };
+struct Struct_ov023_021fd870 { int effectIds_0_[6]; };
 extern "C" Struct_ov023_021edc08_2 _ZZ21inline_ov023_021f4c04vE1s;
 extern MusicManager_02109bf4_4 gMusicManager_02109bf4;
 extern const Struct_ov023_021fd870 gBattleEndRemovedEffectIds_ov023_021fd870;
@@ -117,93 +117,93 @@ static inline SafeAllocator* inline_ov000_02166804(GameResources* arg0, int arg1
     return &arg0->allocator_array_38[arg1];
 }
 
-// USA: func_ov023_021edc08
-extern "C" ARM int func_ov023_021edc08(Struct_ov023_021edc08_6* arg0) {
+// USA: StartBattleEndSequence_ov023_021edc08
+extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6* battleScene) {
 #if defined(jpn)
     GameState* var0 = GameState::GetInstance();
 #else
     GameState::GetInstance();
 #endif
 
-    GameResources* var1 = GetGameResources();
-    void* var2 = func_0202ae18();
-    Struct_02081870* var3 = GetMessageWindow_020421a0();
+    GameResources* gameResources = GetGameResources();
+    void* wireless = func_0202ae18();
+    Struct_02081870* messageWindow = GetMessageWindow_020421a0();
     SetGlobalFlags_020466e4(func_020d6c00(), 0x20000);
-    func_ov017_021c9ad4(arg0->unknown_2a0_->unknown_8_);
-    DespawnFieldMonster_ov017_021a23b0(var1, arg0->unknown_2a0_->unknown_8_);
+    func_ov017_021c9ad4(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
+    DespawnFieldMonster_ov017_021a23b0(gameResources, battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
     StopMusic_0209c678(&gMusicManager_02109bf4, 0);
-    ResetBattleCamera_ov000_0216d370(arg0->unknown_c18_, 0, 0, 1);
-    void* var4 = GetEffectManager_02057924();
-    Struct_ov023_021fd870 var5 = gBattleEndRemovedEffectIds_ov023_021fd870;
-    for (int* var6 = var5.unknown_0_; *var6 >= 0; ++var6) RemoveEffectResource_02057f00(var4, *var6);
-    if (arg0->unknown_ea4_) {
-        func_020d6f0c(arg0->unknown_ea4_);
-        func_020d6d18((Struct_020d6d18_2*)arg0->unknown_ea4_);
-        arg0->unknown_ea4_ = 0;
+    ResetBattleCamera_ov000_0216d370(battleScene->battleCamera_c18_, 0, 0, 1);
+    void* effectManager = GetEffectManager_02057924();
+    Struct_ov023_021fd870 removedEffectIds = gBattleEndRemovedEffectIds_ov023_021fd870;
+    for (int* effectIdEntry = removedEffectIds.effectIds_0_; *effectIdEntry >= 0; ++effectIdEntry) RemoveEffectResource_02057f00(effectManager, *effectIdEntry);
+    if (battleScene->pCombatantSlots_ea4_) {
+        func_020d6f0c(battleScene->pCombatantSlots_ea4_);
+        func_020d6d18((Struct_020d6d18_2*)battleScene->pCombatantSlots_ea4_);
+        battleScene->pCombatantSlots_ea4_ = 0;
     }
-    func_ov000_021823a4(arg0->unknown_6ffc_);
+    func_ov000_021823a4(battleScene->hitsBanner_6ffc_);
     ReleaseBattleNumberPopupSprites_0203a54c(GetBattleNumberPopups_02039e70());
-    SafeAllocator* const var7 = inline_ov000_02166804(var1, 5);
-    var7->Reset();
-    Struct_ov023_021edc08* var8 = (Struct_ov023_021edc08*)var7->Allocate(sizeof(Struct_ov023_021edc08));
-    _ZZ21inline_ov023_021f4c04vE1s.unknown_0_ = var8;
-    var8->unknown_0_ = 0;
-    var8->unknown_4_[0] = -1;
-    var8->unknown_4_[1] = -1;
-    var8->unknown_4_[2] = -1;
-    var8->unknown_10_ = 0;
-    var8->unknown_18_ = -1;
-    var8->unknown_70_ = 0;
-    var8->unknown_e2_ = 0;
-    var8->unknown_e4_ = -1;
-    var8->unknown_11_ = 0;
-    for (int var9 = 0; var9 < 4; ++var9) var8->unknown_12_[var9] = 0;
-    var8->unknown_e5_ = -1;
-    memset(var8->unknown_1c_, 0, sizeof(var8->unknown_1c_));
-    memset(&var8->unknown_6c_, 0, 4);
-    memset(var8->unknown_118_, 0, sizeof(var8->unknown_118_));
-    var8->unknown_2788_ = 0;
-    ClearSkillTable_0209a338(&var8->unknown_e8_);
-    ClearSpellTable_0209a804(&var8->unknown_f0_);
-    func_ov023_021f52a0(var8->unknown_f4_);
-    ClearMonsterTable_0206efc4(&var8->unknown_10c_);
+    SafeAllocator* const allocator = inline_ov000_02166804(gameResources, 5);
+    allocator->Reset();
+    Struct_ov023_021edc08* phaseState = (Struct_ov023_021edc08*)allocator->Allocate(sizeof(Struct_ov023_021edc08));
+    _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_ = phaseState;
+    phaseState->state_0_ = 0;
+    phaseState->loadTaskIds_4_[0] = -1;
+    phaseState->loadTaskIds_4_[1] = -1;
+    phaseState->loadTaskIds_4_[2] = -1;
+    phaseState->isNothingGained_10_ = 0;
+    phaseState->memberIndex_18_ = -1;
+    phaseState->learnedSpellIndex_70_ = 0;
+    phaseState->learnedSkillEntryCount_e2_ = 0;
+    phaseState->dropIndex_e4_ = -1;
+    phaseState->levelEntriesMemberIndex_11_ = 0;
+    for (int i = 0; i < 4; ++i) phaseState->hasLevelUp_12_[i] = 0;
+    phaseState->nextPhase_e5_ = -1;
+    memset(phaseState->learnedSpellIds_1c_, 0, sizeof(phaseState->learnedSpellIds_1c_));
+    memset(&phaseState->learnedSpellCounts_6c_, 0, 4);
+    memset(phaseState->memberRecords_118_, 0, sizeof(phaseState->memberRecords_118_));
+    phaseState->memberRecordCount_2788_ = 0;
+    ClearSkillTable_0209a338(&phaseState->skillTable_e8_);
+    ClearSpellTable_0209a804(&phaseState->spellTable_f0_);
+    func_ov023_021f52a0(phaseState->experienceAdjustTable_f4_);
+    ClearMonsterTable_0206efc4(&phaseState->monsterTable_10c_);
     PushSubOverlay_020a1ef0(1);
-    func_ov023_021f52f8(_ZZ21inline_ov023_021f4c04vE1s.unknown_0_->unknown_f4_, var7);
-    if (IsLocalWirelessGuest_0202c540(var2) && arg0->unknown_2a0_->isLegacyMapBoss_25_) {
+    func_ov023_021f52f8(_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->experienceAdjustTable_f4_, allocator);
+    if (IsLocalWirelessGuest_0202c540(wireless) && battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_) {
 #if defined(jpn)
         GameObject* var10 = var0->GetPartyMemberByIndex(0);
-        DetailedTreasureMapData* var11 = GetZone3D_02012fe4()->unknown_240c_.GetDetailedData();
+        DetailedTreasureMapData* var11 = GetZone3D_02012fe4()->grotto_240c_.GetDetailedData();
         char var12[128];
         sprintf(var12, data_ov023_021fd45c, *(const char**)((char*)var10 + 0x134), (char*)var11 + 0x5a);
-        StartMessage_0204500c(var3, var12, 1);
+        StartMessage_0204500c(messageWindow, var12, 1);
 #else
-        ClearMessageParams_02046380(var3);
-        Struct_ov023_021edc08_4* var13 = (Struct_ov023_021edc08_4*)&GetZone3D_02012fe4()->unknown_23ec_.GetDetailedData()->regular_;
-        Struct_ov023_021edc08_5 var14;
-        InitNoun_020e46c4(&var14);
-        Struct_ov003_02162f40* var15 = arg0->unknown_2a0_;
-        for (int var16 = 0; var16 < 3; ++var16) {
-            void* var17 = FindMonsterData_0206f4f0(&var15->unknown_678_, var13->unknown_4_[var16]);
-            if (var17) {
-                const Struct_ov023_021edc08_5& var18 = func_ov023_021ed804(var14, var17);
-                func_ov023_021edf38(&var14, const_cast<Struct_ov023_021edc08_5*>(&var18));
-                var3->unknown1_10_ = &var14;
+        ClearMessageParams_02046380(messageWindow);
+        Struct_ov023_021edc08_4* legacyMap = (Struct_ov023_021edc08_4*)&GetZone3D_02012fe4()->grotto_23ec_.GetDetailedData()->regular_;
+        Struct_ov023_021edc08_5 noun;
+        InitNoun_020e46c4(&noun);
+        Struct_ov003_02162f40* battleSetup = battleScene->pBattleSetup_2a0_;
+        for (int i = 0; i < 3; ++i) {
+            void* monsterData = FindMonsterData_0206f4f0(&battleSetup->monsterTable_678_, legacyMap->alternateVersionIds_4_[i]);
+            if (monsterData) {
+                const Struct_ov023_021edc08_5& monsterNoun = func_ov023_021ed804(noun, monsterData);
+                func_ov023_021edf38(&noun, const_cast<Struct_ov023_021edc08_5*>(&monsterNoun));
+                messageWindow->pNoun_10_ = &noun;
                 break;
             }
         }
-        char var19[256];
-        sprintf(var19, GetGameString((eGameString)(200)));
-        StartMessage_0204500c(var3, var19, 1, 0xe3);
+        char text[256];
+        sprintf(text, GetGameString((eGameString)(200)));
+        StartMessage_0204500c(messageWindow, text, 1, 0xe3);
 
 #endif
-        var3->unknown_998_ = 1;
+        messageWindow->isOpen_998_ = 1;
         PlayJingle_0209c6d8(&gMusicManager_02109bf4, 0x36);
     }
-    if (IsNotLocalWirelessGuest_0202c508(var2) && arg0->unknown_2a0_->unknown_c_ == 19) {
-        EventSyncEntry_020e385c* var20 = GetEventSyncTable_020e3808();
-        RemoveEventSyncEntry_020e3994(var20, 1, -1);
-        AddEventSyncEntry_020e392c(var20, 1, 0x71e8);
-        AddEventSyncPlayer_020e39d4(var20, 0, 1, 0x71e8);
+    if (IsNotLocalWirelessGuest_0202c508(wireless) && battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ == 19) {
+        EventSyncEntry_020e385c* eventSyncTable = GetEventSyncTable_020e3808();
+        RemoveEventSyncEntry_020e3994(eventSyncTable, 1, -1);
+        AddEventSyncEntry_020e392c(eventSyncTable, 1, 0x71e8);
+        AddEventSyncPlayer_020e39d4(eventSyncTable, 0, 1, 0x71e8);
     }
     return 1;
 }

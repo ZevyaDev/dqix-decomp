@@ -10,8 +10,8 @@ struct TexturePaletteVRAMState_0207df50_2 { unsigned int unknown_0_[2]; };
 struct TextureVRAMArea_0203d028 {
     struct TextureImageVRAMState_0207df50 unknown_0_;
     struct TextureImageVRAMState_0207df50 savedImageState_28_;
-    unsigned int unknown_50_;
-    unsigned int unknown_54_;
+    unsigned int imageAllocation_50_;
+    unsigned int imageSize_54_;
     struct TexturePaletteVRAMState_0207df50_2 basePaletteState_58_;
     struct TexturePaletteVRAMState_0207df50_2 savedPaletteState_60_;
 };

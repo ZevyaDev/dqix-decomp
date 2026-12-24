@@ -38,64 +38,64 @@ extern char gMenuPathFormat_ov017_021d7a28;
 
 struct Struct_ov017_021b2388 {
     unsigned int unknown_0_0_ : 4;
-    unsigned int unknown_0_4_ : 1;
+    unsigned int isFadeOutSkipped_0_4_ : 1;
     unsigned int unknown_0_5_ : 27;
 };
 
 struct Struct_ov017_021b2388_2 {
     char unknown_0_[0x8];
-    int unknown_8_;
-    int unknown_c_;
-    SafeAllocator unknown_10_;
-    char unknown_24_[0x14];
-    struct Struct_ov017_021b2388 unknown_38_;
+    int state_8_;
+    int loadTaskId_c_;
+    SafeAllocator allocator_10_;
+    char fileName_24_[0x14];
+    struct Struct_ov017_021b2388 flags_38_;
     char unknown_3c_[0x2];
-    unsigned char unknown_3e_;
-    unsigned int unknown_40_;
-    void* unknown_44_;
+    unsigned char isCameraFlagKept_3e_;
+    unsigned int savedFlags_40_;
+    void* pCamera_44_;
 };
 
-// USA: func_ov017_021b2388
-extern "C" ARM int func_ov017_021b2388(struct Struct_ov017_021b2388_2* arg0) {
-    GameState* var0 = (GameState*)GameState::GetInstance();
-    int var1 = ((int)GetGameResources());
-    unsigned char* var2;
-    GameObject* var3 = var0->GetUnknownGameObject();
-    var2 = (unsigned char*)GetFollowCamera_020100f8((char*)var0);
-    int var4 = (int)BackgroundLoader::GetInstance();
-    void** var5 = *(void***)((char*)var1 + Enum_ov017_021b2388_14080);
-    unsigned int var6 = GetFlags04((GameResources*)var1);
-    arg0->unknown_40_ = var6;
+// USA: StartMenuTaskLoad_ov017_021b2388
+extern "C" ARM int StartMenuTaskLoad_ov017_021b2388(struct Struct_ov017_021b2388_2* menuTask) {
+    GameState* gameState = (GameState*)GameState::GetInstance();
+    int gameResources = ((int)GetGameResources());
+    unsigned char* camera;
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    camera = (unsigned char*)GetFollowCamera_020100f8((char*)gameState);
+    int loader = (int)BackgroundLoader::GetInstance();
+    void** modelLoadQueue = *(void***)((char*)gameResources + Enum_ov017_021b2388_14080);
+    unsigned int savedFlags = GetFlags04((GameResources*)gameResources);
+    menuTask->savedFlags_40_ = savedFlags;
 
-    if (var3) {
-        DisablePlayerControl_020397cc((struct Struct_02018300_3*)var3, 1);
+    if (currentLeader) {
+        DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
     }
 
-    if (var2) {
-        arg0->unknown_3e_ = (var2[0x244] & 2) != 0;
-        SetCameraFlags_020a28a0(var2, 2);
-        DisableCameraTurning_020a27b8(var2);
-        arg0->unknown_44_ = var2;
+    if (camera) {
+        menuTask->isCameraFlagKept_3e_ = (camera[0x244] & 2) != 0;
+        SetCameraFlags_020a28a0(camera, 2);
+        DisableCameraTurning_020a27b8(camera);
+        menuTask->pCamera_44_ = camera;
     }
 
-    if (!IsQueueEmpty_02046b08(var5)) {
-        return arg0->unknown_8_;
+    if (!IsQueueEmpty_02046b08(modelLoadQueue)) {
+        return menuTask->state_8_;
     }
 
-    SetFlags00((GameResources*)var1, 0x10);
+    SetFlags00((GameResources*)gameResources, 0x10);
     ReleaseFileTablesForSpace_020a0cc4(0x2f800);
-    void* var7 = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x2f800);
-    if (!var7) {
+    void* bufferStart = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x2f800);
+    if (!bufferStart) {
         func_020c9be0();
     }
-    arg0->unknown_10_.CreateTypeA(var7, 0x2f800);
+    menuTask->allocator_10_.CreateTypeA(bufferStart, 0x2f800);
 
-    char var8[0x50];
-    sprintf(var8, &gMenuPathFormat_ov017_021d7a28, arg0->unknown_24_);
-    arg0->unknown_c_ = ((BackgroundLoader*)(var4))->QueueLoadFile((const char*)((int)var8), (SafeAllocator*)((int)&arg0->unknown_10_));
+    char menuPath[0x50];
+    sprintf(menuPath, &gMenuPathFormat_ov017_021d7a28, menuTask->fileName_24_);
+    menuTask->loadTaskId_c_ = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)menuPath), (SafeAllocator*)((int)&menuTask->allocator_10_));
 
-    if (!arg0->unknown_38_.unknown_0_4_) {
-        SetBrightness((GameResources*)var1, -16, 30);
+    if (!menuTask->flags_38_.isFadeOutSkipped_0_4_) {
+        SetBrightness((GameResources*)gameResources, -16, 30);
     }
 
     ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)GetTimedMessageQueue_020d7a50());

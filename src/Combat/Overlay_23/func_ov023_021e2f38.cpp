@@ -26,52 +26,52 @@ extern "C" void ClearMessageGlyphs_02045cac(struct MessageWindow_02045cac*);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void CloseMessageWindow_02043124(int);
 
-// USA: func_ov023_021e2f38
-extern "C" ARM void func_ov023_021e2f38(void* arg0) {
-    char* var0 = (char*)arg0;
+// USA: ReleaseEquipMenuResources_ov023_021e2f38
+extern "C" ARM void ReleaseEquipMenuResources_ov023_021e2f38(void* equipMenu) {
+    char* equipMenuBytes = (char*)equipMenu;
 
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0xf);
 
-    int var1 = (int)BackgroundLoader::GetInstance();
-    if (*(int*)(var0 + Enum_ov023_021e2f38_1584) > 0) {
-        ((BackgroundLoader*)(var1))->RemoveTask((int)(*(int*)(var0 + Enum_ov023_021e2f38_1584)));
-        *(int*)(var0 + Enum_ov023_021e2f38_1584) = -1;
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (*(int*)(equipMenuBytes + Enum_ov023_021e2f38_1584) > 0) {
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(int*)(equipMenuBytes + Enum_ov023_021e2f38_1584)));
+        *(int*)(equipMenuBytes + Enum_ov023_021e2f38_1584) = -1;
     }
 
-    FontLoader_0208cb08* var2 = GetFontLoader_02094a00();
-    ClearLoadedFontSets_02094b40(var2);
-    CancelFontLoad_02094ab0(var2);
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    ClearLoadedFontSets_02094b40(fontLoader);
+    CancelFontLoad_02094ab0(fontLoader);
 
-    if (*(void**)(var0 + 0x0) != 0) {
-        func_ov005_02154198(*(void**)(var0 + 0x0));
-        *(void**)(var0 + 0x0) = 0;
+    if (*(void**)(equipMenuBytes + 0x0) != 0) {
+        func_ov005_02154198(*(void**)(equipMenuBytes + 0x0));
+        *(void**)(equipMenuBytes + 0x0) = 0;
         func_02017d68(GetZone3D_02012fe4());
     }
 
-    func_ov023_021e4f18(*(void**)(var0 + Enum_ov023_021e2f38_292));
-    if (*(void**)(var0 + Enum_ov023_021e2f38_288) != 0) {
-        func_ov023_021e4f18(*(void**)(var0 + Enum_ov023_021e2f38_288));
+    func_ov023_021e4f18(*(void**)(equipMenuBytes + Enum_ov023_021e2f38_292));
+    if (*(void**)(equipMenuBytes + Enum_ov023_021e2f38_288) != 0) {
+        func_ov023_021e4f18(*(void**)(equipMenuBytes + Enum_ov023_021e2f38_288));
     }
-    if (*(void**)(var0 + 0xc8) != 0) {
-        ((OBJSpriteSet*)(*(void**)(var0 + 0xc8)))->Destroy();
+    if (*(void**)(equipMenuBytes + 0xc8) != 0) {
+        ((OBJSpriteSet*)(*(void**)(equipMenuBytes + 0xc8)))->Destroy();
     }
 
-    ((SafeAllocator*)(var0 + 0x90))->Destroy();
-    ((SafeAllocator*)(var0 + 0x7c))->Destroy();
-    ((SafeAllocator*)(var0 + 0x68))->Destroy();
-    ((SafeAllocator*)(var0 + 0x54))->Destroy();
-    ((SafeAllocator*)(var0 + 0x40))->Destroy();
-    ((SafeAllocator*)(var0 + 0x2c))->Destroy();
+    ((SafeAllocator*)(equipMenuBytes + 0x90))->Destroy();
+    ((SafeAllocator*)(equipMenuBytes + 0x7c))->Destroy();
+    ((SafeAllocator*)(equipMenuBytes + 0x68))->Destroy();
+    ((SafeAllocator*)(equipMenuBytes + 0x54))->Destroy();
+    ((SafeAllocator*)(equipMenuBytes + 0x40))->Destroy();
+    ((SafeAllocator*)(equipMenuBytes + 0x2c))->Destroy();
 
-    *(int*)(var0 + 0xc0) = 0;
-    *(int*)(var0 + 0xc4) = 0;
+    *(int*)(equipMenuBytes + 0xc0) = 0;
+    *(int*)(equipMenuBytes + 0xc4) = 0;
 
-    int var3 = GetMessageWindow_020421a0();
-    ClearMessageGlyphs_02045cac((struct MessageWindow_02045cac*)var3);
-    ResetMessageWindow_02043204((char*)var3);
-    CloseMessageWindow_02043124(var3);
+    int messageWindow = GetMessageWindow_020421a0();
+    ClearMessageGlyphs_02045cac((struct MessageWindow_02045cac*)messageWindow);
+    ResetMessageWindow_02043204((char*)messageWindow);
+    CloseMessageWindow_02043124(messageWindow);
 
-    *(int*)((char*)var3 + Enum_ov023_021e2f38_728) = 0;
-    *(int*)((char*)var3 + Enum_ov023_021e2f38_732) = 0;
-    *(int*)((char*)var3 + Enum_ov023_021e2f38_736) = 0;
+    *(int*)((char*)messageWindow + Enum_ov023_021e2f38_728) = 0;
+    *(int*)((char*)messageWindow + Enum_ov023_021e2f38_732) = 0;
+    *(int*)((char*)messageWindow + Enum_ov023_021e2f38_736) = 0;
 }

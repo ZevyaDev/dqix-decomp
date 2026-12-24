@@ -14,21 +14,21 @@ struct Struct_ov026_021dc8fc_4;
 
 struct Struct_ov026_021d8ba0_6 {
     char unknown_0_[0x1c];
-    signed char unknown_1c_;
+    signed char commandType_1c_;
 };
 
 struct Struct_ov026_021dd3dc_2 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
 };
 
 struct Struct_ov017_021af66c_5 {
     char unknown_0_[0x138];
-    Struct_ov026_021dd3dc_2* unknown_138_;
+    Struct_ov026_021dd3dc_2* pCurrentStats_138_;
 };
 
 struct Struct_ov026_021de6cc {
-    short unknown_0_[4];
+    short combatantIndices_0_[4];
 };
 
 struct Struct_ov026_021dd3dc {
@@ -63,142 +63,142 @@ extern "C" void func_020a07b0(struct Struct_020a07b0*, unsigned int);
 extern "C" void func_020a00a4(struct Struct_020a00a4*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
 
-// USA: func_ov026_021dd3dc
-extern "C" ARM int func_ov026_021dd3dc(Struct_ov000_02161e30* arg0, Struct_ov000_0217e870_2* arg1, Struct_ov026_021d8ba0_4* arg2) {
-    Struct_ov026_021de6cc var0;
-    Struct_ov026_021de6cc var1;
-    short var2[4];
-    int var3[4];
-    Struct_ov000_021643d4_3 var4;
-    GameState* var5 = GameState::GetInstance();
-    LocalWireless_0202b2f0* var6 = func_0202ae18();
-    int var7;
-    int var8;
-    int var9 = 0;
-    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
+// USA: ResolveFleeAttempt_ov026_021dd3dc
+extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* battle, Struct_ov000_0217e870_2* battleSetup, Struct_ov026_021d8ba0_4* battleUI) {
+    Struct_ov026_021de6cc joinedMemberIndices;
+    Struct_ov026_021de6cc ableMemberIndices;
+    short battleMemberIndices[4];
+    int playerChoices[4];
+    Struct_ov000_021643d4_3 battleRecords;
+    GameState* gameState = GameState::GetInstance();
+    LocalWireless_0202b2f0* wireless = func_0202ae18();
+    int memberIndex;
+    int result;
+    int choiceCount = 0;
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
         return 1;
     }
-    if (IsLocalWirelessOn_0202b7d8((int*)var6) == 0 || IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var9)) {
-        var8 = 0;
-        for (var7 = 0; var7 < 4; var7++) {
-            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var7)) continue;
-            if (var7 != 0 && !GetCompanionByIndex_0200ff58(var5, var7)) continue;
-            Struct_ov026_021d8ba0_6* var10 = FindPartyMemberPanel_ov026_021dae60(arg2, var7);
-            if (!var10) continue;
-            if (var10->unknown_1c_ == 6) {
-                var8 = 1;
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0 || IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, choiceCount)) {
+        result = 0;
+        for (memberIndex = 0; memberIndex < 4; memberIndex++) {
+            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, memberIndex)) continue;
+            if (memberIndex != 0 && !GetCompanionByIndex_0200ff58(gameState, memberIndex)) continue;
+            Struct_ov026_021d8ba0_6* panel = FindPartyMemberPanel_ov026_021dae60(battleUI, memberIndex);
+            if (!panel) continue;
+            if (panel->commandType_1c_ == 6) {
+                result = 1;
                 break;
             }
         }
-        if (var8 == 0) {
-            for (var7 = 0; var7 < 4; var7++) {
-                if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var7)) continue;
-                if (var7 != 0 && !GetCompanionByIndex_0200ff58(var5, var7)) continue;
-                GameObject* var11 = var5->GetCombatantByIndex(var7);
-                if (!var11) continue;
-                if ((((Struct_ov017_021af66c_5*)var11)->unknown_138_->unknown_14_ & 0x80019) == 0) {
-                    var8 = 2;
+        if (result == 0) {
+            for (memberIndex = 0; memberIndex < 4; memberIndex++) {
+                if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, memberIndex)) continue;
+                if (memberIndex != 0 && !GetCompanionByIndex_0200ff58(gameState, memberIndex)) continue;
+                GameObject* combatant = gameState->GetCombatantByIndex(memberIndex);
+                if (!combatant) continue;
+                if ((((Struct_ov017_021af66c_5*)combatant)->pCurrentStats_138_->statusFlags_14_ & 0x80019) == 0) {
+                    result = 2;
                     break;
                 }
             }
         }
-        var3[var9] = var8;
-        var9++;
+        playerChoices[choiceCount] = result;
+        choiceCount++;
     }
-    if (IsLocalWirelessOn_0202b7d8((int*)var6)) {
-        for (var7 = 1; var7 < 4; var7++) {
-            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var7)) continue;
-            if (GetCompanionByIndex_0200ff58(var5, var7)) continue;
-            GameObject* var12 = var5->GetCombatantByIndex(var7);
-            if (!var12) continue;
-            Struct_ov026_021d8ba0_6* var13 = FindPartyMemberPanel_ov026_021dae60(arg2, var7);
-            if (!var13) continue;
-            int var14 = 0;
-            if (var13->unknown_1c_ == 6) {
-                var14 = 1;
-            } else if ((((Struct_ov017_021af66c_5*)var12)->unknown_138_->unknown_14_ & 0x80019) == 0) {
-                var14 = 2;
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+        for (memberIndex = 1; memberIndex < 4; memberIndex++) {
+            if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, memberIndex)) continue;
+            if (GetCompanionByIndex_0200ff58(gameState, memberIndex)) continue;
+            GameObject* playerMember = gameState->GetCombatantByIndex(memberIndex);
+            if (!playerMember) continue;
+            Struct_ov026_021d8ba0_6* playerPanel = FindPartyMemberPanel_ov026_021dae60(battleUI, memberIndex);
+            if (!playerPanel) continue;
+            int playerChoice = 0;
+            if (playerPanel->commandType_1c_ == 6) {
+                playerChoice = 1;
+            } else if ((((Struct_ov017_021af66c_5*)playerMember)->pCurrentStats_138_->statusFlags_14_ & 0x80019) == 0) {
+                playerChoice = 2;
             }
-            var3[var9] = var14;
-            var9++;
+            playerChoices[choiceCount] = playerChoice;
+            choiceCount++;
         }
     }
-    int var15 = 0;
-    for (int var16 = 0; var16 < var9; var16++) {
-        if (var3[var16] == 1) var15 = 1;
+    int isAnyoneFleeing = 0;
+    for (int i = 0; i < choiceCount; i++) {
+        if (playerChoices[i] == 1) isAnyoneFleeing = 1;
     }
-    if (var15) {
-        for (int var17 = 0; var17 < var9; var17++) {
-            if (var3[var17] == 2) return 4;
+    if (isAnyoneFleeing) {
+        for (int i = 0; i < choiceCount; i++) {
+            if (playerChoices[i] == 2) return 4;
         }
     }
-    var8 = 1;
-    for (int var18 = 0; var18 < var9; var18++) {
-        if (var3[var18] == 1) {
-            var0 = gInitialPartyCombatantIndices_ov026_021de6cc;
-            int var19 = 0;
-            int var20;
-            for (var20 = 0; var20 < 4; var20++) {
-                if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var20)) continue;
-                if (IsLocalWirelessPlayerJoined_0202c1c0(var6, var20)) {
-                    var0.unknown_0_[var19] = var20;
-                    var19++;
+    result = 1;
+    for (int i = 0; i < choiceCount; i++) {
+        if (playerChoices[i] == 1) {
+            joinedMemberIndices = gInitialPartyCombatantIndices_ov026_021de6cc;
+            int joinedMemberCount = 0;
+            int joinedMemberIndex;
+            for (joinedMemberIndex = 0; joinedMemberIndex < 4; joinedMemberIndex++) {
+                if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, joinedMemberIndex)) continue;
+                if (IsLocalWirelessPlayerJoined_0202c1c0(wireless, joinedMemberIndex)) {
+                    joinedMemberIndices.combatantIndices_0_[joinedMemberCount] = joinedMemberIndex;
+                    joinedMemberCount++;
                 }
             }
-            for (var20 = 0; var20 < 4; var20++) {
-                if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var20)) continue;
-                GameObject* var21 = GetCompanionByIndex_0200ff58(var5, var20);
-                if (!var21) continue;
-                if (IsLocalWirelessPlayerJoined_0202c1c0(var6, GetLeaderObjectIndex_020546a8(var21))) {
-                    var0.unknown_0_[var19] = var20;
-                    var19++;
+            for (joinedMemberIndex = 0; joinedMemberIndex < 4; joinedMemberIndex++) {
+                if (!IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, joinedMemberIndex)) continue;
+                GameObject* companion = GetCompanionByIndex_0200ff58(gameState, joinedMemberIndex);
+                if (!companion) continue;
+                if (IsLocalWirelessPlayerJoined_0202c1c0(wireless, GetLeaderObjectIndex_020546a8(companion))) {
+                    joinedMemberIndices.combatantIndices_0_[joinedMemberCount] = joinedMemberIndex;
+                    joinedMemberCount++;
                 }
             }
-            var1 = data_ov026_021de6d4;
-            int var22;
-            int var23 = 0;
-            for (var22 = 0; var22 < var19; var22++) {
-                short var24 = var0.unknown_0_[var22];
-                GameObject* var25 = var5->GetCombatantByIndex(var24);
-                if (!var25) continue;
-                if (IsDead_02010088((Struct_02010088*)var25)) continue;
-                if (func_ov026_021dce1c((Struct_ov026_021dc8fc_4*)var25)) continue;
-                if (IsAsleep_020882f8((unsigned char*)((Struct_ov017_021af66c_5*)var25)->unknown_138_)) continue;
-                if ((((Struct_ov017_021af66c_5*)var25)->unknown_138_->unknown_14_ & 0x80000) == 0) {
-                    var1.unknown_0_[var23] = var24;
-                    var23++;
+            ableMemberIndices = data_ov026_021de6d4;
+            int j;
+            int ableMemberCount = 0;
+            for (j = 0; j < joinedMemberCount; j++) {
+                short joinedIndex = joinedMemberIndices.combatantIndices_0_[j];
+                GameObject* joinedMember = gameState->GetCombatantByIndex(joinedIndex);
+                if (!joinedMember) continue;
+                if (IsDead_02010088((Struct_02010088*)joinedMember)) continue;
+                if (func_ov026_021dce1c((Struct_ov026_021dc8fc_4*)joinedMember)) continue;
+                if (IsAsleep_020882f8((unsigned char*)((Struct_ov017_021af66c_5*)joinedMember)->pCurrentStats_138_)) continue;
+                if ((((Struct_ov017_021af66c_5*)joinedMember)->pCurrentStats_138_->statusFlags_14_ & 0x80000) == 0) {
+                    ableMemberIndices.combatantIndices_0_[ableMemberCount] = joinedIndex;
+                    ableMemberCount++;
                 }
             }
-            if (func_ov000_0215f7a8(arg0, var1.unknown_0_, var23)) {
-                var8 = 2;
+            if (func_ov000_0215f7a8(battle, ableMemberIndices.combatantIndices_0_, ableMemberCount)) {
+                result = 2;
             } else {
-                var8 = 3;
+                result = 3;
             }
             break;
         }
     }
-    if (var8 != 1) {
-        GetBattleRecords_020ac4c0(&var4);
-        Struct_ov026_021dd3dc* var26 = &var4.unknown_68_;
-        func_020a0780((Struct_020a0780*)&var4, 1);
+    if (result != 1) {
+        GetBattleRecords_020ac4c0(&battleRecords);
+        Struct_ov026_021dd3dc* var26 = &battleRecords.unknown_68_;
+        func_020a0780((Struct_020a0780*)&battleRecords, 1);
         func_020a0068((Struct_020a0068*)var26, 1);
-        if (var8 == 2) {
-            int var27 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var2, 4, 0);
-            int var28 = 0;
-            for (int var29 = 0; var29 < var27; var29++) {
-                GameObject* var30 = var5->GetCombatantByIndex(var2[var29]);
-                if (!var30) continue;
-                if (IsDead_02010088((Struct_02010088*)var30)) {
-                    var28 = 1;
+        if (result == 2) {
+            int battleMemberCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, battleMemberIndices, 4, 0);
+            int hasDeadMember = 0;
+            for (int i = 0; i < battleMemberCount; i++) {
+                GameObject* battleMember = gameState->GetCombatantByIndex(battleMemberIndices[i]);
+                if (!battleMember) continue;
+                if (IsDead_02010088((Struct_02010088*)battleMember)) {
+                    hasDeadMember = 1;
                     break;
                 }
             }
-            if (!var28) {
-                func_020a07b0((Struct_020a07b0*)&var4, 1);
+            if (!hasDeadMember) {
+                func_020a07b0((Struct_020a07b0*)&battleRecords, 1);
                 func_020a00a4((Struct_020a00a4*)var26, 1);
             }
         }
-        SetBattleRecords_020ac494(&var4);
+        SetBattleRecords_020ac494(&battleRecords);
     }
-    return var8;
+    return result;
 }

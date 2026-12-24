@@ -55,7 +55,7 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" int GetCameraClassFlags_0202e09c(int);
 extern "C" Object3D* GetBoneCameraObject_0204a438(Struct_0204a438*);
 extern "C" void SetCameraFieldOfView_0202e9a4(Struct_0202df68*, int);
-extern "C" void func_0204a170(int);
+extern "C" void UpdateBoneCamera_0204a170(int);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void*, int, int, int);
 extern "C" void ClearCombatantPath_02048c90(Combatant_02048c90*);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char*);
@@ -73,7 +73,7 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
             if (var2) {
                 SetCameraFieldOfView_0202e9a4((Struct_0202df68*)var1, 0xf000);
                 var2->MaybeSetRegularAnimation(command->unknown_8_, command->unknown_c_);
-                func_0204a170((int)var1);
+                UpdateBoneCamera_0204a170((int)var1);
                 data_ov025_021ef988.unknown_1c_ |= 8;
             }
         }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 extern "C" int GetKeyControlledCameraMode_020a3570(struct Struct_0204a170*);
 
-extern "C" void func_020a212c(void* arg0, int arg1);
+extern "C" void UpdateFollowCameraOrbit_020a212c(void* camera, int isTurnInputRead);
 
 // USA: func_020a20f0
 extern "C" ARM void func_020a20f0(void* arg0) {
@@ -13,5 +13,5 @@ extern "C" ARM void func_020a20f0(void* arg0) {
     if (*(int*)(var0 + 0x238) == 0) {
         return;
     }
-    func_020a212c(arg0, 1);
+    UpdateFollowCameraOrbit_020a212c(arg0, 1);
 }

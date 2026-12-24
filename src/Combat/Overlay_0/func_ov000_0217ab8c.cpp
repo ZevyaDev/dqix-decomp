@@ -58,7 +58,7 @@ struct Struct_ov000_0217ab8c_2 {
 #else
     char unknown1_0_[0x1d72];
 #endif
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 struct Struct_ov000_02184294_2 {
 #if defined(jpn)
@@ -209,5 +209,5 @@ extern "C" ARM void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_0217ab
     windowManager->unknown_54_.unknown_4_ = pageCount;
     SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&windowManager->unknown_4_, index);
     SetMenuCursorIndex_0205bb04(&windowManager->unknown_54_, index);
-    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ &= ~0x100;
+    data_ov000_02184294.pBattleUI_8_->flags_1d72_ &= ~0x100;
 }

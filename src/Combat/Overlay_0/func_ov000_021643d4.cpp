@@ -193,7 +193,7 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" void InitFieldMonster_02076a8c(Struct_ov000_0215f7a8* monster);
 extern "C" void UnloadZone_ov017_0219bf74();
-extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isInnLevelApplied);
 extern "C" struct Struct_ov017_0219e384* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(void* gameResources);
@@ -230,8 +230,8 @@ struct Struct_020a00d4;
 extern "C" void func_020a00d4(Struct_020a00d4*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void*);
 extern "C" void SetPartyWipedOut_0201075c(char*, unsigned char);
-extern "C" void func_ov017_021c894c(int arg0);
-extern "C" void func_ov017_021c8758(int arg0);
+extern "C" void SendCombatantCells_ov017_021c894c(int fieldMonsterId);
+extern "C" void SendCombatantCellPositions_ov017_021c8758(int fieldMonsterId);
 extern "C" void func_ov017_021c8654();
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
 extern "C" void ClearActionLine_02048994();
@@ -326,7 +326,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         }
     }
     UnloadZone_ov017_0219bf74();
-    func_ov017_0219bd1c(0, 4, 1, 0);
+    QueueZoneReload_ov017_0219bd1c(0, 4, 1, 0);
     char* zoneEntry = (char*)GetZoneEntry_0200fd0c(gameState);
     int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
     *(Vector3i*)(zoneEntry + 0x10) = battleScene->fieldPositions_5910_[protagonistObjectIndex].unknown_0_;
@@ -455,8 +455,8 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     SetBattleRecords_020ac494(&records);
     ((Struct_ov000_021643d4_5*)gameState)->unknown_5728_ = 0;
     SetPartyWipedOut_0201075c((char*)gameState, 0);
-    func_ov017_021c894c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
-    func_ov017_021c8758(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
+    SendCombatantCells_ov017_021c894c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
+    SendCombatantCellPositions_ov017_021c8758(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
     func_ov017_021c8654();
     SendPartyTacticsAndPositions_ov017_021c847c();
     battleScene->cameraPresetId_77f0_ = -1;

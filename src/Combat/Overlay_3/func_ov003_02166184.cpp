@@ -11,7 +11,7 @@ enum { Enum_ov003_02166184_1183 = 0x49f };
 
 extern "C" void func_ov003_02160c58(unsigned char* arg0, short* arg1, short* arg2);
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_ov003_02166220(unsigned char* arg0);
+extern "C" void OpenPattyMemberListWindow_ov003_02166220(unsigned char* pattyMenu);
 
 // USA: func_ov003_02166184
 extern "C" ARM void func_ov003_02166184(unsigned char* arg0) {
@@ -38,5 +38,5 @@ extern "C" ARM void func_ov003_02166184(unsigned char* arg0) {
 		arg0[Enum_ov003_02166184_1183] = var4 - 1;
 	}
 
-	func_ov003_02166220(arg0);
+	OpenPattyMemberListWindow_ov003_02166220(arg0);
 }

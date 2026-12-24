@@ -148,7 +148,7 @@ extern "C" void InitMessageGlyphs_020432c4(void* window);
 extern "C" void QueuePattyMenuAfterCreation_ov017_021b66b8(char* gameResources);
 extern "C" void QueuePattyMenuAfterCancel_ov017_021b66f0(unsigned char* gameResources);
 extern "C" void CloseCompanionCreation_ov003_0217e67c(void* task);
-extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int isPrepended, int loadFlags, int isInsertedAfterHead, int isInnLevelApplied);
 extern "C" void QueueAllPartyMemberModelLoads_ov017_0218f758(void* gameResources);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -332,7 +332,7 @@ extern "C" ARM void UpdateCompanionCreationTask_ov003_0217e6b0(Struct_ov003_0217
         }
         CloseCompanionCreation_ov003_0217e67c(task);
         ClearFlags00(gameResources, 0x10);
-        func_ov017_0219bd1c(1, 0, 0, 0);
+        QueueZoneReload_ov017_0219bd1c(1, 0, 0, 0);
         task->state_20_++;
     } else if (task->state_20_ == 6) {
         if (*(int*)((char*)GetZone3D_02012fe4() + Enum_ov003_0217e6b0_1060) != 0) {

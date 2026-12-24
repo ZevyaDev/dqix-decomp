@@ -173,7 +173,7 @@ extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3* member, 
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov017_021b848c(Struct_ov017_021b7284_9* arg0, signed char* arg1, signed char arg2, int arg3, unsigned short arg4, signed char arg5, int arg6, int arg7);
+extern "C" void StartBattleWithMembers_ov017_021b848c(Struct_ov017_021b7284_9* battleManager, signed char* joinedMembers, signed char ownerObjectIndex, int isJoiningLate, unsigned short battleZoneId, signed char surpriseSide, int isStartMessageShown, int scriptedBattleId);
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c(void);
 extern "C" int IsBattleJoinRecordComplete_0207d978(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" int func_0207da30(unsigned char* arg0, int arg1, int arg2);
@@ -329,7 +329,7 @@ done:
                 joinedMembers[party->memberObjectIndices_f78_[i]] = 1;
             }
             int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
-            func_ov017_021b848c(battleManager, joinedMembers, protagonistIndex, 0, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->unknown_51_, 1, battleManager->scriptedBattleId_28_);
+            StartBattleWithMembers_ov017_021b848c(battleManager, joinedMembers, protagonistIndex, 0, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->unknown_51_, 1, battleManager->scriptedBattleId_28_);
         } else {
             BattleJoinRecord_0207d7f4* battleJoinTable = GetBattleJoinTable_0207d78c();
             int isJoiningLate = IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleManager->battleId_24_) != 0 ? 1 : 0;
@@ -343,7 +343,7 @@ done:
                 if (IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleManager->battleId_24_)) {
                     BattleJoinRecord_0207d7f4* record = FindBattleJoinRecord_0207d9bc(battleJoinTable, battleManager->battleId_24_);
                     if (record != NULL) {
-                        func_ov017_021b848c(battleManager, record->unknown_8_, record->unknown_4_, isJoiningLate, record->battleZoneId_2_, record->unknown_5_, isJoiningLate == 0, battleManager->scriptedBattleId_28_);
+                        StartBattleWithMembers_ov017_021b848c(battleManager, record->unknown_8_, record->unknown_4_, isJoiningLate, record->battleZoneId_2_, record->unknown_5_, isJoiningLate == 0, battleManager->scriptedBattleId_28_);
                     }
                 }
             }

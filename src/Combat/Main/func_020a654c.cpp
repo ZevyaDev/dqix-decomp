@@ -35,7 +35,7 @@ struct Queue_02046b1c;
 extern "C" void* GetQueueHead_02046b1c(Queue_02046b1c*);
 struct GameResources;
 int IsBrightnessTransitionActive(GameResources*);
-extern "C" void func_020a75ec(void* arg0);
+extern "C" void UpdateShip_020a75ec(void* ship);
 extern "C" void func_ov017_02193428(void*, void*);
 extern "C" void func_020a7ce0(void* arg0);
 extern "C" int func_020a7d74(void* arg0, int* arg1, int* arg2);
@@ -64,7 +64,7 @@ extern "C" ARM void func_020a654c(struct Struct_020a654c* arg0) {
             return;
         }
     }
-    func_020a75ec(var3);
+    UpdateShip_020a75ec(var3);
     if (TestFlags00((GameResources*)arg0, 0x2020) == 0) {
         func_ov017_02193428(var3, (void*)1);
     }

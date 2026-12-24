@@ -39,7 +39,7 @@ extern "C" struct Struct_ov025_021eb7fc_2* GetBattleCamera_ov000_02160f14(void* 
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void func_ov025_021eb00c(struct Struct_ov025_021e4450* arg0);
 extern "C" void func_ov000_02163710(void* arg0, int arg1);
-extern "C" void func_ov025_021eb8e8(struct Struct_ov025_021eb7fc* arg0);
+extern "C" void ApplyPendingCombatantUpdates_ov025_021eb8e8(struct Struct_ov025_021eb7fc* state);
 extern "C" struct Struct_ov025_021eb7fc_4* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
 extern "C" struct Struct_ov025_021eb7fc_5* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" void FaceGameObject_02033920(struct Struct_ov025_021eb7fc_3* object, int targetObjectIndex, int isTurnAnimated);
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov025_021eb7fc(struct Struct_ov025_021eb7fc* arg0) {
     var3->unknown_27c_ = GetCurrentBattleAction_ov000_02160f20(var2);
     func_ov025_021eb00c((struct Struct_ov025_021e4450*)arg0);
     func_ov000_02163710(var2, 0);
-    func_ov025_021eb8e8(arg0);
+    ApplyPendingCombatantUpdates_ov025_021eb8e8(arg0);
     if (!(arg0->unknown_1c4_ & 0x20)) {
         ClearFlags04((GameResources*)var1, 0x400);
         if (arg0->unknown_1c4_ & 0x80) {

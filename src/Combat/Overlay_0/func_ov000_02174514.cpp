@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" void func_ov000_02170db0(void* arg0);
+extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(void* panel);
 
 // USA: RefreshChangedPartyMemberPanels_ov000_02174514
 extern "C" ARM void RefreshChangedPartyMemberPanels_ov000_02174514(void* battleUI) {
@@ -16,7 +16,7 @@ extern "C" ARM void RefreshChangedPartyMemberPanels_ov000_02174514(void* battleU
             int statusFlags = *(int*)(*(char**)((char*)member + 0x138) + 0x14);
             if (*(int*)((char*)panel + 0x28) != statusFlags) {
                 *(int*)((char*)panel + 0x28) = statusFlags;
-                func_ov000_02170db0(panel);
+                RefreshPartyMemberPanelCommandText_ov000_02170db0(panel);
             }
         }
     }

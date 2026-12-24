@@ -27,10 +27,10 @@ struct StringList_02072a68_2 { StringListEntry_02072a68* unknown_0_; short capac
 struct Struct_020d80b0_3 {
     unsigned char unknown_0_[4];
     int unknown_4_;
-    int unknown_8_;
-    StringList_02072a68_2 unknown_c_;
-    SafeAllocator unknown_14_;
-    int unknown_28_;
+    int step_8_;
+    StringList_02072a68_2 stringList_c_;
+    SafeAllocator allocator_14_;
+    int loadTaskId_28_;
 };
 struct Struct_02018300_3;
 struct SoundEffectManager_02108760;
@@ -66,107 +66,107 @@ extern "C" void RestartMapDisplay_020dc2d0(int);
 struct Struct_020d80b0 {
 #if defined(jpn)
     unsigned char unknown_0_[0x28];
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
     unsigned char unknown_2c_[0x868-0x2c];
-    int unknown_998_;
+    int isOpen_998_;
     unsigned char unknown_86c_[0x17e2-0x86c];
 #else
     unsigned char unknown1_0_[0x5c];
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
     unsigned char unknown_60_[0x998-0x60];
-    int unknown_998_;
+    int isOpen_998_;
     unsigned char unknown_99c_[0x19b2-0x99c];
 #endif
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
-struct Struct_020d80b0_2 { unsigned char unknown_0_[0x8c]; unsigned char unknown_8c_[1]; };
+struct Struct_020d80b0_2 { unsigned char unknown_0_[0x8c]; unsigned char flags_8c_[1]; };
 
-// USA: func_020d80b0
-extern "C" ARM void func_020d80b0(Struct_020d80b0_3* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    func_0202ae18(var0);
-    GameResources* var1 = GetGameResources();
-    Struct_020d80b0* var2 = (Struct_020d80b0*)GetMessageWindow_020421a0();
-    GameObject* var3;
-    Struct_020d80b0_2* var4;
-    Zone3D_StructPtr_8* var5 = GetZone3D_02012fe4()->pUnknownStruct_8_;
-    GrottoStruct* var6 = var0->GetGrottoStruct();
-    var3 = var0->GetUnknownGameObject();
-    var4 = (Struct_020d80b0_2*)func_0205ec34();
-    unsigned char* var7 = (unsigned char*)GetFollowCamera_020100f8((char*)var0);
-    if (var6->activeMapData.GetDiscoveryState() != 1) {
-        arg0->unknown_8_ = 7;
-        func_020d8484(arg0);
+// USA: UpdateTreasureMapTask_020d80b0
+extern "C" ARM void UpdateTreasureMapTask_020d80b0(Struct_020d80b0_3* task) {
+    GameState* gameState = GameState::GetInstance();
+    func_0202ae18(gameState);
+    GameResources* gameResources = GetGameResources();
+    Struct_020d80b0* messageWindow = (Struct_020d80b0*)GetMessageWindow_020421a0();
+    GameObject* currentLeader;
+    Struct_020d80b0_2* flagManager;
+    Zone3D_StructPtr_8* currentMap = GetZone3D_02012fe4()->pUnknownStruct_8_;
+    GrottoStruct* grotto = gameState->GetGrottoStruct();
+    currentLeader = gameState->GetUnknownGameObject();
+    flagManager = (Struct_020d80b0_2*)func_0205ec34();
+    unsigned char* camera = (unsigned char*)GetFollowCamera_020100f8((char*)gameState);
+    if (grotto->activeMapData.GetDiscoveryState() != 1) {
+        task->step_8_ = 7;
+        func_020d8484(task);
     }
-    if (arg0->unknown_8_ == 0) {
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var3, 1);
-        DisableCameraTurning_020a27b8(var7);
-        arg0->unknown_14_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x300), 0x300);
+    if (task->step_8_ == 0) {
+        DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+        DisableCameraTurning_020a27b8(camera);
+        task->allocator_14_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x300), 0x300);
 #if defined(jpn)
-        arg0->unknown_28_ = BackgroundLoader::GetInstance()->QueueLoadFile(gTreasureMapTutorialStringPath_jpn_020f24b8, 0);
+        task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFile(gTreasureMapTutorialStringPath_jpn_020f24b8, 0);
 #else
-        arg0->unknown_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gTreasureMapTutorialStringPath_020f235c, gTreasureMapTutorialStringFileName_020f2371, 0);
+        task->loadTaskId_28_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gTreasureMapTutorialStringPath_020f235c, gTreasureMapTutorialStringFileName_020f2371, 0);
 #endif
-        arg0->unknown_8_ = 1;
-    } else if (arg0->unknown_8_ == 1) {
-        if (BackgroundLoader::GetInstance()->GetTaskStatus(arg0->unknown_28_)) {
-            void* var8;
-            unsigned int var9;
-            BackgroundLoader::GetInstance()->GetLoadedFileByID(arg0->unknown_28_, &var8, &var9);
-            arg0->unknown_14_.Reset();
-            LoadStringList_020728ac(&arg0->unknown_c_, &arg0->unknown_14_, var8, var9, 0, 0, 0);
-            BackgroundLoader::GetInstance()->RemoveTask(arg0->unknown_28_);
-            arg0->unknown_28_ = -1;
-            ClearMessageParams_02046380(var2);
+        task->step_8_ = 1;
+    } else if (task->step_8_ == 1) {
+        if (BackgroundLoader::GetInstance()->GetTaskStatus(task->loadTaskId_28_)) {
+            void* fileData;
+            unsigned int fileSize;
+            BackgroundLoader::GetInstance()->GetLoadedFileByID(task->loadTaskId_28_, &fileData, &fileSize);
+            task->allocator_14_.Reset();
+            LoadStringList_020728ac(&task->stringList_c_, &task->allocator_14_, fileData, fileSize, 0, 0, 0);
+            BackgroundLoader::GetInstance()->RemoveTask(task->loadTaskId_28_);
+            task->loadTaskId_28_ = -1;
+            ClearMessageParams_02046380(messageWindow);
             RequestSingleFontLoad_02094b30(GetFontLoader_02094a00(), 0x203, 0);
-            arg0->unknown_8_ = 2;
+            task->step_8_ = 2;
         }
-    } else if (arg0->unknown_8_ == 2) {
+    } else if (task->step_8_ == 2) {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) {
-            if (func_0206dfb0((int)var4, var4->unknown_8c_, 0x119e)) arg0->unknown_8_ = 5;
+            if (func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x119e)) task->step_8_ = 5;
             else {
-                arg0->unknown_8_ = 3;
-                SetFlag_0206df6c(var4, var4->unknown_8c_, 0x119e, 1);
+                task->step_8_ = 3;
+                SetFlag_0206df6c(flagManager, flagManager->flags_8c_, 0x119e, 1);
             }
         }
-    } else if (arg0->unknown_8_ == 3) {
-        char* var10 = var2->unknown_5c_;
-        strcpy(var10, (char*)FindStringInList_02072a68(&arg0->unknown_c_, 2));
-        SHOW_TEXT_020d80b0(var2, var10);
-        var2->unknown_19b2_ = 0;
-        var2->unknown_998_ = 1;
-        arg0->unknown_8_ = 4;
-    } else if (arg0->unknown_8_ == 4) {
-        if (!var2->unknown_998_) {
+    } else if (task->step_8_ == 3) {
+        char* tutorialText = messageWindow->pTextBuffer_5c_;
+        strcpy(tutorialText, (char*)FindStringInList_02072a68(&task->stringList_c_, 2));
+        SHOW_TEXT_020d80b0(messageWindow, tutorialText);
+        messageWindow->hasTextSound_19b2_ = 0;
+        messageWindow->isOpen_998_ = 1;
+        task->step_8_ = 4;
+    } else if (task->step_8_ == 4) {
+        if (!messageWindow->isOpen_998_) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            arg0->unknown_8_ = 5;
+            task->step_8_ = 5;
         }
-    } else if (arg0->unknown_8_ == 5) {
-        char* var11 = var2->unknown_5c_;
-        strcpy(var11, (char*)FindStringInList_02072a68(&arg0->unknown_c_, 1));
-        SHOW_TEXT_020d80b0(var2, var11);
-        var2->unknown_19b2_ = 0;
-        var2->unknown_998_ = 1;
-        arg0->unknown_8_ = 6;
-    } else if (arg0->unknown_8_ == 6) {
-        if (!var2->unknown_998_) {
+    } else if (task->step_8_ == 5) {
+        char* goalText = messageWindow->pTextBuffer_5c_;
+        strcpy(goalText, (char*)FindStringInList_02072a68(&task->stringList_c_, 1));
+        SHOW_TEXT_020d80b0(messageWindow, goalText);
+        messageWindow->hasTextSound_19b2_ = 0;
+        messageWindow->isOpen_998_ = 1;
+        task->step_8_ = 6;
+    } else if (task->step_8_ == 6) {
+        if (!messageWindow->isOpen_998_) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            arg0->unknown_8_ = 7;
+            task->step_8_ = 7;
         }
-    } else if (arg0->unknown_8_ == 7) {
-        EnablePlayerControl_020397c0(var3);
-        FontLoader_0208cb08* var12 = GetFontLoader_02094a00();
-        ClearLoadedFontSet_02094b38(var12, 0x203);
-        CancelFontLoad_02094ab0(var12);
-        if (var5 && !var5->unknown_c_low_) func_020d8484(arg0);
+    } else if (task->step_8_ == 7) {
+        EnablePlayerControl_020397c0(currentLeader);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSet_02094b38(fontLoader, 0x203);
+        CancelFontLoad_02094ab0(fontLoader);
+        if (currentMap && !currentMap->unknown_c_low_) func_020d8484(task);
         else {
-            SetSubBrightness(var1, -16, 15);
-            arg0->unknown_8_ = 8;
+            SetSubBrightness(gameResources, -16, 15);
+            task->step_8_ = 8;
         }
-    } else if (arg0->unknown_8_ == 8) {
-        if (!IsBrightnessTransitionActive(var1)) {
+    } else if (task->step_8_ == 8) {
+        if (!IsBrightnessTransitionActive(gameResources)) {
             RestartMapDisplay_020dc2d0(2);
-            arg0->unknown_8_ = 9;
+            task->step_8_ = 9;
         }
-    } else if (arg0->unknown_8_ == 9) func_020d8484(arg0);
+    } else if (task->step_8_ == 9) func_020d8484(task);
 }

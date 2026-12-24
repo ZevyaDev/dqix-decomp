@@ -368,7 +368,7 @@ extern "C" void func_ov000_0215a908(void* arg0, int arg1);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(void* battle, int combatantIndex, int isConfusionCounted);
 extern "C" void func_ov024_021e6060(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
 extern "C" void func_ov024_021e6104(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
-extern "C" void func_ov024_021e62cc(struct Struct_ov024_021ea4d0* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
+extern "C" void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, struct Struct_ov024_021eaa50_2* action);
 extern "C" int func_02085038(char*);
 extern "C" int func_ov000_02159d24(void* arg0, int arg1);
 struct BattleAction_ov000_0215440c_2;
@@ -943,7 +943,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
             func_ov024_021e6060(arg0, var18, var15, var32);
             func_ov024_021e6104(arg0, var18, var15);
         }
-        func_ov024_021e62cc(arg0, var18, var15);
+        ReturnDamageToActor_ov024_021e62cc(arg0, var18, var15);
     }
     if (IN_RANGE_021eb5d0(var18)) {
         var9 = data_ov024_021fe718;

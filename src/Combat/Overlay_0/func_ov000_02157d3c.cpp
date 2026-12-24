@@ -11,7 +11,7 @@ struct BattleAction_ov000_0215440c_2 {
 };
 
 struct Struct_ov000_02182c74 {
-    short unknown_0_[8];
+    short combatantIndices_0_[8];
 };
 
 struct Struct_ov000_0215767c_2 {
@@ -34,7 +34,7 @@ extern "C" Struct_ov000_0215767c_8* GetActionActor_ov000_02160094(BattleAction_o
 extern "C" ARM void func_ov000_02157d3c(Struct_ov000_0215767c_2* arg0, BattleAction_ov000_0215440c_2* arg1, int arg2) {
     func_ov000_02155e94(arg0);
     Struct_ov000_02182c74 var0 = gInitialPartyCombatantIndices_ov000_02182c74;
-    if (CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var0.unknown_0_, 8, 9) <= 0) {
+    if (CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var0.combatantIndices_0_, 8, 9) <= 0) {
         arg0->unknown_8e14_ = 2;
     } else if (arg0->unknown_81b1_0_ == 0) {
         arg0->unknown_8e14_ = 1;

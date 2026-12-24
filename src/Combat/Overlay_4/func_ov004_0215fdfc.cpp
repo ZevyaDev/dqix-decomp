@@ -16,9 +16,9 @@ extern "C" void LoadPartyMemberColors_020dc7e8(int, int);
 extern "C" void func_ov004_0215ee90(void*);
 extern "C" void UpdateAttributesHeader_ov004_0215f0c0(void*);
 extern "C" void func_ov004_0215e5fc(void*, int);
-extern "C" void func_ov004_0215eb40(void*);
+extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void*);
 extern "C" void func_ov004_0215ef14();
-extern "C" void func_ov004_0216033c(void*);
+extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
 extern "C" void func_ov004_02161514(void*);
 extern "C" void func_ov004_02161c18(void*);
 extern "C" void func_ov004_02162108(void*);
@@ -240,7 +240,7 @@ extern "C" ARM int func_ov004_0215fdfc(void* arg0) {
     UpdateAttributesHeader_ov004_0215f0c0(arg0);
     func_ov004_0215e5fc(arg0, data_ov004_021707e8.unknown_1c_);
 #endif
-    func_ov004_0215eb40(arg0);
+    BuildLearnedSkillLists_ov004_0215eb40(arg0);
 #if defined(jpn)
     func_ov004_0215fa1c();
 #else
@@ -255,7 +255,7 @@ extern "C" ARM int func_ov004_0215fdfc(void* arg0) {
     switch (data_ov004_021707e8.unknown_7_ - 0x64) {
     case 0:
         data_ov004_021707e8.unknown_6_ = data_ov004_021707e8.unknown_9_;
-        func_ov004_0216033c(arg0);
+        ShowVocationAttributes_ov004_0216033c(arg0);
         break;
     case 1:
         data_ov004_021707e8.unknown_6_ = data_ov004_021707e8.unknown_5_;

@@ -19,7 +19,7 @@ struct Struct_020e6f48 {
 
 struct Struct_02014d80 {
     char unknown_0_[0x20];
-    int unknown_20_;
+    int eventId_20_;
 };
 
 extern "C" void *GetZoneEntry_0200fd0c(GameState *gameState);

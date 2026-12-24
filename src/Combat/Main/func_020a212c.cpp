@@ -6,32 +6,32 @@
 #include "Resource/Brightness.h"
 
 struct Struct_020a212c {
-    int unknown_0_;
-    Vector3i unknown_4_;
-    Vector3i unknown_10_;
+    int motionType_0_;
+    Vector3i currentPosition_4_;
+    Vector3i goalPosition_10_;
 };
 
 struct Struct_020a212c_2 {
     char unknown_0_[0x10];
     Vector3i target_10_;
     char unknown_1c_[0x70 - 0x1c];
-    Vector3i unknown_70_;
+    Vector3i orbit_70_;
     char unknown_7c_[0x21c - 0x7c];
     short unknown_21c_;
     char unknown_21e_[2];
-    Vector3i unknown_220_;
-    Vector3i unknown_22c_;
+    Vector3i baseOrbit_220_;
+    Vector3i targetOffset_22c_;
     int unknown_238_;
-    int unknown_23c_;
-    int unknown_240_;
-    unsigned char unknown_244_;
-    unsigned char unknown_245_;
-    short unknown_246_;
-    Struct_020a212c unknown_248_;
+    int isTurningEnabled_23c_;
+    int isZoneTurningEnabled_240_;
+    unsigned char flags_244_;
+    unsigned char stateFlags_245_;
+    short homeAngle_246_;
+    Struct_020a212c motion_248_;
     char unknown_264_[0x2c4 - 0x264];
-    unsigned char unknown_2c4_;
+    unsigned char zoomState_2c4_;
     char unknown_2c5_;
-    short unknown_2c6_;
+    short zoomFraction_2c6_;
 };
 
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
@@ -59,148 +59,148 @@ static inline int inline_02061c04_5(int arg0, int arg1) {
     return (int)(((long long)arg0 * arg1 + 0x800) >> 12);
 }
 
-// USA: func_020a212c
-extern "C" ARM void func_020a212c(Struct_020a212c_2* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetGameObjectByIndex(arg0->unknown_21c_);
-    GameResources* var2 = GetResources_0200fb8c((int*)var0);
-    int var3 = GetCameraYaw_0202e7f0(arg0);
-    int var4 = 0;
-    int var5 = 0;
-    if (arg1) {
-        var4 = g_keyManager.TestKeysHeld(0x200);
-        var5 = g_keyManager.TestKeysHeld(0x100);
+// USA: UpdateFollowCameraOrbit_020a212c
+extern "C" ARM void UpdateFollowCameraOrbit_020a212c(Struct_020a212c_2* camera, int isTurnInputRead) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* targetObject = gameState->GetGameObjectByIndex(camera->unknown_21c_);
+    GameResources* gameResources = GetResources_0200fb8c((int*)gameState);
+    int yaw = GetCameraYaw_0202e7f0(camera);
+    int isLHeld = 0;
+    int isRHeld = 0;
+    if (isTurnInputRead) {
+        isLHeld = g_keyManager.TestKeysHeld(0x200);
+        isRHeld = g_keyManager.TestKeysHeld(0x100);
     }
-    if (IsBrightnessTransitionActive(var2) || IsBrightnessOutsideValidRange((GameResources*)var2, false)) {
-        var4 = 0;
-        var5 = 0;
+    if (IsBrightnessTransitionActive(gameResources) || IsBrightnessOutsideValidRange((GameResources*)gameResources, false)) {
+        isLHeld = 0;
+        isRHeld = 0;
     }
-    if (arg0->unknown_244_ & 2) {
-        var4 = 0;
-        var5 = 0;
+    if (camera->flags_244_ & 2) {
+        isLHeld = 0;
+        isRHeld = 0;
     }
-    if (arg0->unknown_244_ & 0x10) {
-        var4 = 0;
-        var5 = 0;
+    if (camera->flags_244_ & 0x10) {
+        isLHeld = 0;
+        isRHeld = 0;
     }
-    if (arg0->unknown_23c_ == 0) {
-        var4 = 0;
-        var5 = 0;
+    if (camera->isTurningEnabled_23c_ == 0) {
+        isLHeld = 0;
+        isRHeld = 0;
     }
-    if (arg0->unknown_240_ == 0) {
-        var4 = 0;
-        var5 = 0;
+    if (camera->isZoneTurningEnabled_240_ == 0) {
+        isLHeld = 0;
+        isRHeld = 0;
     }
-    if (arg0->unknown_245_ & 2) {
-        if (var4 == 0 && var5 == 0 && var3 == arg0->unknown_246_) {
-            arg0->unknown_245_ &= ~2;
+    if (camera->stateFlags_245_ & 2) {
+        if (isLHeld == 0 && isRHeld == 0 && yaw == camera->homeAngle_246_) {
+            camera->stateFlags_245_ &= ~2;
         }
-        var4 = 0;
-        var5 = 0;
+        isLHeld = 0;
+        isRHeld = 0;
     }
-    unsigned int var6 = var0->GetEffectiveDeltaTime();
-    if (arg0->unknown_245_ & 2) {
-        int var7 = fix32SignedAngleDistance(var3, arg0->unknown_246_);
-        int var8 = fix32abs(var7);
-        int var9 = (int)(4096.0f * (0.00225f * (float)var6));
-        if (var9 > var8 >> 1) {
-            var9 = var8 >> 1;
+    unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
+    if (camera->stateFlags_245_ & 2) {
+        int angleToHome = fix32SignedAngleDistance(yaw, camera->homeAngle_246_);
+        int remainingAngle = fix32abs(angleToHome);
+        int turnStep = (int)(4096.0f * (0.00225f * (float)deltaTime));
+        if (turnStep > remainingAngle >> 1) {
+            turnStep = remainingAngle >> 1;
         }
-        if (var8 < 0x28) {
-            SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, arg0->unknown_246_);
-            arg0->unknown_220_.x = arg0->unknown_246_;
+        if (remainingAngle < 0x28) {
+            SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)camera, camera->homeAngle_246_);
+            camera->baseOrbit_220_.x = camera->homeAngle_246_;
         } else {
-            if (var7 < 0) {
-                var9 = -var9;
+            if (angleToHome < 0) {
+                turnStep = -turnStep;
             }
-            int var10 = fix32ReduceAngle0To2Pi(var3 + var9);
-            SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var10);
-            arg0->unknown_220_.x = var10;
+            int turnedYaw = fix32ReduceAngle0To2Pi(yaw + turnStep);
+            SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)camera, turnedYaw);
+            camera->baseOrbit_220_.x = turnedYaw;
         }
-    } else if (var5 && var4) {
-        arg0->unknown_245_ |= 2;
-        SetCameraHeight_0202e6c0((struct Struct_0202e6c0*)arg0, arg0->unknown_220_.y);
-        SetCameraDistance_0202e71c((struct Camera_0202e71c*)arg0, arg0->unknown_220_.z);
-    } else if (var4) {
-        var3 = fix32ReduceAngle0To2Pi(var3 + (int)(4096.0f * (0.0015f * (float)var6)));
-        if (var3 > 0xc91 && var3 < 0x57f7) {
-            var3 = 0xc91;
+    } else if (isRHeld && isLHeld) {
+        camera->stateFlags_245_ |= 2;
+        SetCameraHeight_0202e6c0((struct Struct_0202e6c0*)camera, camera->baseOrbit_220_.y);
+        SetCameraDistance_0202e71c((struct Camera_0202e71c*)camera, camera->baseOrbit_220_.z);
+    } else if (isLHeld) {
+        yaw = fix32ReduceAngle0To2Pi(yaw + (int)(4096.0f * (0.0015f * (float)deltaTime)));
+        if (yaw > 0xc91 && yaw < 0x57f7) {
+            yaw = 0xc91;
         }
-        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var3);
-        arg0->unknown_220_.x = var3;
-    } else if (var5) {
-        var3 = fix32ReduceAngle0To2Pi(var3 - (int)(4096.0f * (0.0015f * (float)var6)));
-        if (var3 > 0xc91 && var3 < 0x57f7) {
-            var3 = 0x57f7;
+        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)camera, yaw);
+        camera->baseOrbit_220_.x = yaw;
+    } else if (isRHeld) {
+        yaw = fix32ReduceAngle0To2Pi(yaw - (int)(4096.0f * (0.0015f * (float)deltaTime)));
+        if (yaw > 0xc91 && yaw < 0x57f7) {
+            yaw = 0x57f7;
         }
-        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)arg0, var3);
-        arg0->unknown_220_.x = var3;
+        SetCameraYaw_0202e6a8((struct Camera_0202e6a8*)camera, yaw);
+        camera->baseOrbit_220_.x = yaw;
     }
 
-    Vector3i var11;
-    int var12 = 0;
-    __clear(&var11, 0xc);
-    if (var1) {
-        var11 = var1->obj3D_.position_;
-        var11.y += var1->obj3D_.GetHeight() / 2;
-        Vector3fix_Add(&var11, &arg0->unknown_22c_, &var11);
-        Vector3i var13 = var11;
-        if (IsCameraMotionActive_020a10a8(&arg0->unknown_248_.unknown_0_)) {
-            arg0->unknown_248_.unknown_10_ = var13;
-            UpdateCameraMotion_020a0dec((struct Struct_0202ef14_2*)&arg0->unknown_248_);
-            var13 = arg0->unknown_248_.unknown_4_;
+    Vector3i focusPosition;
+    int isPlaneBlended = 0;
+    __clear(&focusPosition, 0xc);
+    if (targetObject) {
+        focusPosition = targetObject->obj3D_.position_;
+        focusPosition.y += targetObject->obj3D_.GetHeight() / 2;
+        Vector3fix_Add(&focusPosition, &camera->targetOffset_22c_, &focusPosition);
+        Vector3i orbitTarget = focusPosition;
+        if (IsCameraMotionActive_020a10a8(&camera->motion_248_.motionType_0_)) {
+            camera->motion_248_.goalPosition_10_ = orbitTarget;
+            UpdateCameraMotion_020a0dec((struct Struct_0202ef14_2*)&camera->motion_248_);
+            orbitTarget = camera->motion_248_.currentPosition_4_;
         }
-        SetCameraOrbitTarget_0202ec5c((char*)arg0, (int*)&var13);
-        var12 = func_020a299c(arg0, &var11, &var1->obj3D_);
+        SetCameraOrbitTarget_0202ec5c((char*)camera, (int*)&orbitTarget);
+        isPlaneBlended = func_020a299c(camera, &focusPosition, &targetObject->obj3D_);
     }
-    if (arg0->unknown_245_ & 0x10) {
-        Vector3fixMultiplyScalar(&arg0->unknown_22c_, 0xccc, &arg0->unknown_22c_);
-        if (Vector3fix_Length(&arg0->unknown_22c_) < 0x28) {
-            arg0->unknown_22c_.x = 0;
-            arg0->unknown_22c_.y = 0;
-            arg0->unknown_22c_.z = 0;
-            arg0->unknown_245_ &= ~0x10;
+    if (camera->stateFlags_245_ & 0x10) {
+        Vector3fixMultiplyScalar(&camera->targetOffset_22c_, 0xccc, &camera->targetOffset_22c_);
+        if (Vector3fix_Length(&camera->targetOffset_22c_) < 0x28) {
+            camera->targetOffset_22c_.x = 0;
+            camera->targetOffset_22c_.y = 0;
+            camera->targetOffset_22c_.z = 0;
+            camera->stateFlags_245_ &= ~0x10;
         }
     }
-    if (arg0->unknown_2c4_ == 0) {
+    if (camera->zoomState_2c4_ == 0) {
         return;
     }
-    Vector3i var14 = arg0->unknown_220_;
-    if (var12) {
-        var14 = arg0->unknown_70_;
+    Vector3i orbit = camera->baseOrbit_220_;
+    if (isPlaneBlended) {
+        orbit = camera->orbit_70_;
     }
-    int var15 = 1;
-    if (arg0->unknown_2c4_ == 1) {
-        arg0->unknown_2c6_ += (0x1000 - arg0->unknown_2c6_) / 10;
-    } else if (arg0->unknown_2c4_ == 2) {
-        arg0->unknown_2c6_ += -arg0->unknown_2c6_ / 10;
-        if (arg0->unknown_2c6_ < 0x28) {
-            arg0->unknown_2c4_ = 0;
-            SetCameraDistance_0202e71c((struct Camera_0202e71c*)arg0, var14.z);
-            SetCameraHeight_0202e6c0((struct Struct_0202e6c0*)arg0, var14.y);
-            var15 = 0;
+    int isZoomActive = 1;
+    if (camera->zoomState_2c4_ == 1) {
+        camera->zoomFraction_2c6_ += (0x1000 - camera->zoomFraction_2c6_) / 10;
+    } else if (camera->zoomState_2c4_ == 2) {
+        camera->zoomFraction_2c6_ += -camera->zoomFraction_2c6_ / 10;
+        if (camera->zoomFraction_2c6_ < 0x28) {
+            camera->zoomState_2c4_ = 0;
+            SetCameraDistance_0202e71c((struct Camera_0202e71c*)camera, orbit.z);
+            SetCameraHeight_0202e6c0((struct Struct_0202e6c0*)camera, orbit.y);
+            isZoomActive = 0;
         }
     }
-    if (var15 == 0) {
+    if (isZoomActive == 0) {
         return;
     }
-    if (var12) {
-        Vector3i var16 = arg0->target_10_;
-        var16.y = var11.y + inline_02061c04_5(var16.y - var11.y, 0x1000 - arg0->unknown_2c6_);
-        SetCameraOrbitTarget_0202ec5c((char*)arg0, (int*)&var16);
-        SetCameraOrbitFromEye_0202eab8(arg0);
-        var14 = arg0->unknown_70_;
+    if (isPlaneBlended) {
+        Vector3i raisedTarget = camera->target_10_;
+        raisedTarget.y = focusPosition.y + inline_02061c04_5(raisedTarget.y - focusPosition.y, 0x1000 - camera->zoomFraction_2c6_);
+        SetCameraOrbitTarget_0202ec5c((char*)camera, (int*)&raisedTarget);
+        SetCameraOrbitFromEye_0202eab8(camera);
+        orbit = camera->orbit_70_;
     }
-    if (arg0->unknown_2c6_ != 0) {
-        Vector3i var17 = arg0->target_10_;
-        Vector3i var18 = var1->obj3D_.position_;
-        var18.y += var1->obj3D_.GetHeight() / 2;
-        Vector3i var19;
-        Vector3fix_Subtract(&var17, &var18, &var19);
-        Vector3fixMultiplyScalar(&var19, arg0->unknown_2c6_, &var19);
-        Vector3fix_Subtract(&var17, &var19, &var17);
-        SetCameraOrbitTarget_0202ec5c((char*)arg0, (int*)&var17);
+    if (camera->zoomFraction_2c6_ != 0) {
+        Vector3i zoomedTarget = camera->target_10_;
+        Vector3i objectCenter = targetObject->obj3D_.position_;
+        objectCenter.y += targetObject->obj3D_.GetHeight() / 2;
+        Vector3i centerOffset;
+        Vector3fix_Subtract(&zoomedTarget, &objectCenter, &centerOffset);
+        Vector3fixMultiplyScalar(&centerOffset, camera->zoomFraction_2c6_, &centerOffset);
+        Vector3fix_Subtract(&zoomedTarget, &centerOffset, &zoomedTarget);
+        SetCameraOrbitTarget_0202ec5c((char*)camera, (int*)&zoomedTarget);
     }
-    int var20 = 0x1000 - arg0->unknown_2c6_;
-    SetCameraOrbit_0202e5d8(arg0, var14.x, inline_02061c04_5(var14.y - 0x34cc, var20) + 0x34cc, inline_02061c04_5(var14.z - 0x6000, var20) + 0x6000);
+    int remainingZoom = 0x1000 - camera->zoomFraction_2c6_;
+    SetCameraOrbit_0202e5d8(camera, orbit.x, inline_02061c04_5(orbit.y - 0x34cc, remainingZoom) + 0x34cc, inline_02061c04_5(orbit.z - 0x6000, remainingZoom) + 0x6000);
 }

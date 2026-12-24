@@ -9,7 +9,7 @@ struct Struct_ov025_021dfce0 {
 };
 struct Struct_ov023_021edc08 {
 #if defined(jpn)
-    char unknown_0_[0x218];
+    char state_0_[0x218];
     void* unknown_29c_;
     char unknown_21c_[0x57c8-0x21c];
 #else

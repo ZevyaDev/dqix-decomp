@@ -59,7 +59,7 @@ extern "C" void func_0204f7e8(TextWindow_ov023_021f7eb8_2* arg0, short arg1, sho
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int, int, int, int);
 extern "C" void func_0204f41c(TextWindow_ov023_021f7eb8_2* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int);
-extern "C" void func_ov023_021f8240(MenuWindow_ov023_021f7eb8_3* arg0, void* arg1);
+extern "C" void DrawMenuWindowContents_ov023_021f8240(MenuWindow_ov023_021f7eb8_3* window, void* menu);
 extern "C" void LoadTextWindowCharacterData_0204fbf8(TextWindow_0204fbf8_2*);
 
 extern const char data_ov023_021fd91c[];
@@ -109,7 +109,7 @@ extern "C" ARM void DrawMenuWindow_ov023_021f7eb8(MenuWindow_ov023_021f7eb8_3* w
 
 #endif
     }
-    func_ov023_021f8240(window, menu);
+    DrawMenuWindowContents_ov023_021f8240(window, menu);
     LoadTextWindowCharacterData_0204fbf8((TextWindow_0204fbf8_2*)&window->textWindow_20_);
     window->pixelX_100_ = x * 8;
     window->pixelY_102_ = y * 8;

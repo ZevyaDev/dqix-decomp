@@ -3718,7 +3718,7 @@ extern "C" ARM int func_ov004_0215c194(void* arg0) {
     QueueMenuScriptEntry_ov011_021848a0(arg0, 0x39f);
     return 0;
 }
-extern "C" void func_ov023_021f8240(void*, void*);
+extern "C" void DrawMenuWindowContents_ov023_021f8240(void*, void*);
 
 class Struct_ov004_0215c1ac {
 public:
@@ -3748,7 +3748,7 @@ extern "C" ARM int func_ov004_0215c1ac(void* arg0) {
     }
     void* var2 = FindMenuWindow_ov004_02156f6c(arg0, 0x17);
     if (var2) {
-        func_ov023_021f8240(var2, arg0);
+        DrawMenuWindowContents_ov023_021f8240(var2, arg0);
     }
     QueueMenuScriptEntry_ov011_021848a0(arg0, 0x6b);
     return 0;

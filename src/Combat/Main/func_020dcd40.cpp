@@ -35,75 +35,75 @@ extern "C" void SetVocation_02083ca0(unsigned char* memberData, int vocation);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void RemovePattyMember_02086a04(Party_02086a04* party, int id);
 
-// USA: func_020dcd40
-extern "C" ARM int func_020dcd40() {
-    int var0 = 0;
-    GameResources* var1 = GetGameResources();
-    GameState* var2 = GameState::GetInstance();
-    void* var3 = GetParty_02010828(var2);
-    unsigned short* var4 = GetZone3D_02012fe4(var3);
+// USA: AddJoiningPattyMembers_020dcd40
+extern "C" ARM int AddJoiningPattyMembers_020dcd40() {
+    int addedCount = 0;
+    GameResources* gameResources = GetGameResources();
+    GameState* gameState = GameState::GetInstance();
+    void* party = GetParty_02010828(gameState);
+    unsigned short* zone = GetZone3D_02012fe4(party);
     while (true) {
-        int var5 = func_02086e9c((Struct_02086e9c*)var3);
-        if (var5 < 0) {
+        int pattyMemberId = func_02086e9c((Struct_02086e9c*)party);
+        if (pattyMemberId < 0) {
             break;
         }
-        Struct_02086e50* var6 = func_02086e50((Struct_02086e50*)var3, var5);
-        if (var6 == NULL) {
+        Struct_02086e50* pattyMember = func_02086e50((Struct_02086e50*)party, pattyMemberId);
+        if (pattyMember == NULL) {
             break;
         }
-        int var7 = -1;
-        for (int var8 = 3; var8 >= 0; var8--) {
-            if (var2->GetGameObjectByIndex(var8) == NULL) {
-                var7 = var8;
+        int memberIndex = -1;
+        for (int i = 3; i >= 0; i--) {
+            if (gameState->GetGameObjectByIndex(i) == NULL) {
+                memberIndex = i;
                 break;
             }
         }
-        if (var7 < 0) {
+        if (memberIndex < 0) {
             break;
         }
-        void* var9 = FindPartyMemberDataByIndex_020108f0(var2, var7);
-        if (var9 == NULL) {
-            var9 = FindFreePartyMemberData_02010954((char*)var2);
+        void* memberData = FindPartyMemberDataByIndex_020108f0(gameState, memberIndex);
+        if (memberData == NULL) {
+            memberData = FindFreePartyMemberData_02010954((char*)gameState);
         }
-        *(short*)((char*)var9 + 0x568) = var7;
-        func_02086380((unsigned char*)var9);
-        BuildPartyMemberData_02082d6c(var9, var6);
-        CreatePartyMemberObject_ov017_0218f064(var1, var7, 0x1000, 1, 0);
-        GameObject* var10 = GetCompanionByIndex_0200ff58(var2, var7);
-        if (var10 == NULL) {
+        *(short*)((char*)memberData + 0x568) = memberIndex;
+        func_02086380((unsigned char*)memberData);
+        BuildPartyMemberData_02082d6c(memberData, pattyMember);
+        CreatePartyMemberObject_ov017_0218f064(gameResources, memberIndex, 0x1000, 1, 0);
+        GameObject* companion = GetCompanionByIndex_0200ff58(gameState, memberIndex);
+        if (companion == NULL) {
             break;
         }
-        void* var11 = GetParty_02010828(var2);
-        func_020875c4((Struct_02087574*)var11, var5, (signed char)var7);
-        var10->obj3D_.SetField06(*var4);
-        var2->GetProtagonist();
-        unsigned char var12 = GetProtagonistObjectIndex_020100a8(var2);
-        SetLeaderObjectIndex_020546a0(var10, var12);
-        int var13 = 0;
-        for (int var14 = 0; var14 < 4; var14++) {
-            GameObject* var15 = GetCompanionByIndex_0200ff58(var2, var14);
-            if (var15 != NULL && var14 != var7 && var12 == GetLeaderObjectIndex_020546a8(var15)) {
-                var13++;
+        void* currentParty = GetParty_02010828(gameState);
+        func_020875c4((Struct_02087574*)currentParty, pattyMemberId, (signed char)memberIndex);
+        companion->obj3D_.SetField06(*zone);
+        gameState->GetProtagonist();
+        unsigned char leaderObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
+        SetLeaderObjectIndex_020546a0(companion, leaderObjectIndex);
+        int followerIndex = 0;
+        for (int i = 0; i < 4; i++) {
+            GameObject* otherCompanion = GetCompanionByIndex_0200ff58(gameState, i);
+            if (otherCompanion != NULL && i != memberIndex && leaderObjectIndex == GetLeaderObjectIndex_020546a8(otherCompanion)) {
+                followerIndex++;
             }
         }
-        SetFollowerIndex_020546b4(var10, var13);
-        GetParty_02010828(var2);
-        unsigned char* var16 = func_02053c6c((unsigned char*)var10);
+        SetFollowerIndex_020546b4(companion, followerIndex);
+        GetParty_02010828(gameState);
+        unsigned char* companionData = func_02053c6c((unsigned char*)companion);
 #if defined(jpn)
-        strcpy((char*)var10->baseStats_, (const char*)var6 + 0x140);
+        strcpy((char*)companion->baseStats_, (const char*)pattyMember + 0x140);
 #else
-        Struct_020dcd40 var17;
-        __clear(&var17, 0x30);
-        func_02042764((char*)var6 + 0x140, &var17, 1);
-        strcpy((char*)var10->baseStats_, (const char*)&var17);
+        Struct_020dcd40 nameText;
+        __clear(&nameText, 0x30);
+        func_02042764((char*)pattyMember + 0x140, &nameText, 1);
+        strcpy((char*)companion->baseStats_, (const char*)&nameText);
 #endif
-        int var18 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var6);
-        unsigned char* var19 = (unsigned char*)var6 + GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var6);
-        *(unsigned short*)(var16 + var18 * 2 + 0x16c) = var19[2];
-        SetVocation_02083ca0(var16, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var6));
-        RebuildFieldPartyOrder_ov017_02191108(var1, 1, 1, 1, 1);
-        RemovePattyMember_02086a04((Party_02086a04*)var11, var5);
-        var0++;
+        int vocation = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember);
+        unsigned char* vocationLevelBase = (unsigned char*)pattyMember + GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember);
+        *(unsigned short*)(companionData + vocation * 2 + 0x16c) = vocationLevelBase[2];
+        SetVocation_02083ca0(companionData, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember));
+        RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
+        RemovePattyMember_02086a04((Party_02086a04*)currentParty, pattyMemberId);
+        addedCount++;
     }
-    return var0;
+    return addedCount;
 }

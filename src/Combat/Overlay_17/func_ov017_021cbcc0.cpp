@@ -22,7 +22,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags)
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov000_0216872c(void* arg0, int arg1, int arg2);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_ov017_021b848c(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void StartBattleWithMembers_ov017_021b848c(void* battleManager, void* joinedMembers, int ownerObjectIndex, int isJoiningLate, int battleZoneId, int surpriseSide, int isStartMessageShown, int scriptedBattleId);
 
 struct Struct_ov017_021cbcc0 {
     unsigned char unknown_0_[8];
@@ -81,5 +81,5 @@ extern "C" ARM void func_ov017_021cbcc0(int arg0, Struct_ov017_021cbcc0_2* arg1,
         if (arg1->unknown_c_ & (1 << var11)) var10[var11] = 1;
         else var10[var11] = 0;
     }
-    func_ov017_021b848c(var8, var10, arg1->unknown_d_, 1, arg1->unknown_6_, arg1->unknown_10_, 1, arg1->unknown_12_);
+    StartBattleWithMembers_ov017_021b848c(var8, var10, arg1->unknown_d_, 1, arg1->unknown_6_, arg1->unknown_10_, 1, arg1->unknown_12_);
 }

@@ -88,7 +88,7 @@ void SetBrightness(GameResources*, int, int);
 extern "C" int GetZoneMusicIndex_0209cd50(unsigned short zoneId);
 struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
-extern "C" void func_ov017_021bd704(void* arg0);
+extern "C" void PlacePartyAfterEvent_ov017_021bd704(void* eventEntry);
 void SetMainBrightness(GameResources*, int, int);
 extern "C" void func_ov017_021cdd70(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, unsigned char arg6);
 extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int selectedMemberId);
@@ -381,7 +381,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         SetBrightness(gameResources, -16, 0);
     } else if (talkTask[2]) {
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*zone));
-        func_ov017_021bd704(&eventTask->eventEntry_c_);
+        PlacePartyAfterEvent_ov017_021bd704(&eventTask->eventEntry_c_);
         SetMainBrightness(gameResources, 0, 0x28);
     } else if (battleManager[2]) {
         SetBrightness(gameResources, -16, 0);
@@ -498,7 +498,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
 #endif
         }
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*zone));
-        func_ov017_021bd704(&eventTask->eventEntry_c_);
+        PlacePartyAfterEvent_ov017_021bd704(&eventTask->eventEntry_c_);
         func_ov017_021a01bc((unsigned char*)gameResources);
         if (fieldReloadTask[2]) {
             SetBrightness(gameResources, -16, 0);

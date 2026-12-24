@@ -19,7 +19,7 @@ struct Struct_ov000_02175be4_3 { unsigned short unknown_0_; unsigned char unknow
 struct Struct_ov000_021833a8 { short unknown_0_[4]; };
 extern "C" {
 Struct_ov000_02175be4* FindPartyMemberPanel_ov000_02161318(void*,int);
-void func_ov000_02170db0(Struct_ov000_02175be4*);
+void RefreshPartyMemberPanelCommandText_ov000_02170db0(Struct_ov000_02175be4*);
 int rand();
 extern const Struct_ov000_021833a8 gInitialPanelTargetIndices_ov000_021833a8;
 }
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
                 var26->unknown_26_=arg0->unknown_0_[var25];
                 var26->unknown_1d_=arg0->unknown_8_[var25];
                 var26->unknown_2e_=arg0->unknown_c_[var25];
-                func_ov000_02170db0(var26);
+                RefreshPartyMemberPanelCommandText_ov000_02170db0(var26);
             }
         }
     } else {
@@ -107,7 +107,7 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
                 var28->unknown_26_=(unsigned short)var17;
                 var28->unknown_1d_=(signed char)var21;
                 var28->unknown_2e_=-1;
-                func_ov000_02170db0(var28);
+                RefreshPartyMemberPanelCommandText_ov000_02170db0(var28);
             }
         }
     }

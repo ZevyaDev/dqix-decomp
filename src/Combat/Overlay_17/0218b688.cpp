@@ -204,7 +204,7 @@ extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void func_0208ea10(void* arg0, int arg1);
 unsigned long long GetCurrentTimestamp();
 extern "C" int GetOwnPartyOrder_02011494(char*, void*);
-extern "C" int func_020dcd40();
+extern "C" int AddJoiningPattyMembers_020dcd40();
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void func_020897b4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
 extern "C" void CreateStartingPattyMembers_0201099c(void* gameState);
@@ -297,7 +297,7 @@ extern "C" void StopLocalWireless_0202aff4(void* wireless);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(void* window);
 extern "C" void UpdateGameFrame_ov017_0218cbd4(void* gameResources);
 extern "C" void func_ov017_02191cc0(void* arg0);
-extern "C" void func_ov017_02195a20(void* arg0);
+extern "C" void DrawGameFrame_ov017_02195a20(void* gameResources);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
 extern "C" void UpdateJingle_0209c840(void* manager);
 extern "C" void PlayPendingSound_0203aa08(void* manager);
@@ -315,7 +315,7 @@ extern "C" int* GetEquipMenu_ov017_021a193c(int*);
 extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
 struct Struct_020579ec;
 extern "C" void func_020579ec(Struct_020579ec**);
-extern "C" void func_ov017_021a63d0(void* arg0);
+extern "C" void DrawPutMapAwayButton_ov017_021a63d0(void* gameResources);
 extern "C" void func_ov017_0219a18c(void* arg0);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 extern "C" void func_02027438(void* arg0);
@@ -703,7 +703,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                     }
                 }
             }
-            if (func_020dcd40() != 0) {
+            if (AddJoiningPattyMembers_020dcd40() != 0) {
                 RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
             }
         } else {
@@ -934,7 +934,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         UpdateGameFrame_ov017_0218cbd4(gameResources);
         func_ov017_02191cc0(gameResources);
         if (data_ov017_021d82e0.unknown_0_ == 0 && TestFlags04((GameResources*)gameResources, 1) == 0) {
-            func_ov017_02195a20(gameResources);
+            DrawGameFrame_ov017_02195a20(gameResources);
         }
         if (hasExtraSleeps != 0) {
             SleepOrCycleCurrentContext_020d9834(1);
@@ -981,7 +981,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         }
         UpdateMessageWindowGraphics_020439b0(messageWindow, var66);
         func_020579ec((Struct_020579ec**)effectManager);
-        func_ov017_021a63d0(gameResources);
+        DrawPutMapAwayButton_ov017_021a63d0(gameResources);
         func_ov017_0219a18c(gameResources);
         UploadBGScreenBuffers_0203ba74(bgVRAMManager);
         func_02027438(gameResources->pSubScreenDisplay_36d0_);

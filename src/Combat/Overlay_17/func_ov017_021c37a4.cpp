@@ -158,7 +158,7 @@ extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int member
 extern "C" void func_ov017_021c32b0(Struct_ov017_021c37a4_2* arg0, int arg1);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
-extern "C" void func_020dcd40(void);
+extern "C" void AddJoiningPattyMembers_020dcd40(void);
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
@@ -295,7 +295,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     UpdateLocalWirelessPlayerCount_0202c288(wireless);
     SetProtagonistObjectIndex_020100a0(gameState, 0);
     if (isGuest) {
-        func_020dcd40();
+        AddJoiningPattyMembers_020dcd40();
         LoadPartyMemberColors_020dc7e8(6, -1);
         LoadPartyMemberColors_020dc7e8(7, -1);
         RebuildPartyOrders_ov017_02191234(gameResources);

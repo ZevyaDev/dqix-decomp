@@ -20,9 +20,9 @@ struct StringList_020727d8 {
 struct Struct_020d80b0_3 {
     struct Struct_020d8484 unknown_0_;
     int unknown_4_;
-    int unknown_8_;
-    struct StringList_020727d8 unknown_c_;
-    SafeAllocator unknown_14_;
+    int step_8_;
+    struct StringList_020727d8 stringList_c_;
+    SafeAllocator allocator_14_;
 };
 
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -34,11 +34,11 @@ extern int gMainHeap_02114e20;
 // USA: func_020d8484
 extern "C" ARM void func_020d8484(struct Struct_020d80b0_3* arg0) {
     EnableCameraTurning_020a27ac((void*)GetFollowCamera_020100f8((char*)GameState::GetInstance()));
-    void* var0 = arg0->unknown_14_.GetSignedAllocator();
+    void* var0 = arg0->allocator_14_.GetSignedAllocator();
     if (var0 != NULL) {
-        arg0->unknown_14_.Reset();
-        arg0->unknown_14_.Destroy();
-        DestroyStringList_020727ec(&arg0->unknown_c_);
+        arg0->allocator_14_.Reset();
+        arg0->allocator_14_.Destroy();
+        DestroyStringList_020727ec(&arg0->stringList_c_);
         func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
     }
     arg0->unknown_0_.unknown_1_ = 1;

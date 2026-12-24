@@ -33,7 +33,7 @@ extern "C" int func_ov000_02175348(void* arg0, int arg1);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int func_ov000_0217ab48(void* arg0);
-extern "C" void func_ov000_02170db0(void* arg0);
+extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(void* panel);
 extern "C" void func_ov000_0217629c(void* arg0);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov000_0217b380(struct Struct_ov000_0217b380* arg0, int a
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         arg0->unknown_18_++;
         arg0->unknown_10_[arg0->unknown_18_] = 100;
-        func_ov000_02170db0(arg0);
+        RefreshPartyMemberPanelCommandText_ov000_02170db0(arg0);
     } else if (func_ov000_0217ab48(arg0)) {
         func_ov000_0217629c(arg0);
         arg0->unknown_10_[arg0->unknown_18_] = 0;

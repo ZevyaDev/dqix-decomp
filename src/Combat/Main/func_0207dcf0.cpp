@@ -10,7 +10,7 @@ extern "C" int IsBattleJoinRecordComplete_0207d978(struct BattleJoinRecord_0207d
 extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short monsterId);
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
-extern "C" void func_ov017_021b848c(unsigned char* arg0, signed char* arg1, int arg2, int arg3, unsigned short arg4, signed char arg5, int arg6, int arg7);
+extern "C" void StartBattleWithMembers_ov017_021b848c(unsigned char* battleManager, signed char* joinedMembers, int ownerObjectIndex, int isJoiningLate, unsigned short battleZoneId, signed char surpriseSide, int isStartMessageShown, int scriptedBattleId);
 
 struct Struct_0207dcf0 {
     unsigned short monsterId_0_;
@@ -43,7 +43,7 @@ extern "C" ARM void StartJoinedBattle_0207dcf0(unsigned short monsterId) {
     GetBattle_ov017_021b8470(battleManager);
 
     if (((signed char*)record)[8] != 0) {
-        func_ov017_021b848c(
+        StartBattleWithMembers_ov017_021b848c(
             battleManager,
             (signed char*)record + 8,
             ((signed char*)record)[4],

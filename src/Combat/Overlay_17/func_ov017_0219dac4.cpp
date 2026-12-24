@@ -34,7 +34,7 @@ extern "C" void* func_0205ec34(void);
 extern "C" int func_02053ed0(void* arg0);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
-extern "C" void func_ov017_0219cdc0(unsigned short arg0, int arg1, signed char arg2);
+extern "C" void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneId, int isOwnParty, signed char memberIndex);
 extern "C" void func_0203409c(unsigned char* arg0);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov017_0219dac4(unsigned char* arg0, int arg1, int arg2)
     }
 
     _ZN8Object3D10SetField06Et(&var3->unknown_0_, arg2);
-    func_ov017_0219cdc0(arg2, 0, arg1);
+    ReviveMembersOnZoneEntry_ov017_0219cdc0(arg2, 0, arg1);
     var3->unknown_0_.SetInheritedAlpha(31);
     var3->unknown_c2_ &= ~0x40;
     func_0203409c((unsigned char*)var3);

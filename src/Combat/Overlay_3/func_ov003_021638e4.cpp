@@ -93,7 +93,7 @@ struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 struct GameResources;
 void SetBrightness(GameResources*, int, int);
-extern "C" void func_ov017_0219bd1c(int, int, int, int);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int, int, int, int);
 extern "C" int *GetZoneEntry_0200fd0c(GameState *);
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" void ResetMessageWindow_02043204(char *);
@@ -225,7 +225,7 @@ extern "C" ARM void UpdateRapportalTravel_ov003_021638e4(Struct_ov003_02154af4_3
             } else {
                 eventTask->unknown_cf_ = 3;
                 PrependToQueue_020469f8((Queue_020469f8*)taskQueue, (QueueNode_020469f8_2*)eventTask);
-                func_ov017_0219bd1c(1, 0, 0, 1);
+                QueueZoneReload_ov017_0219bd1c(1, 0, 0, 1);
                 int *zoneEntry                         = GetZoneEntry_0200fd0c(gameState);
                 zoneEntry[4]                           = 0x48cc;
                 zoneEntry[5]                           = 0x199;

@@ -149,7 +149,7 @@ extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectInde
 extern "C" int func_ov025_021ee438(struct Struct_ov025_021ee438* arg0, int arg1);
 extern "C" void UpdateRedirectSequence_ov025_021dcf14(void* battleScene);
 extern "C" void* GetBattleCamera_ov000_02160f14(void* battleScene);
-extern "C" void func_ov000_0216df00(void* arg0, int arg1, int arg2, int arg3, float arg4);
+extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(void* camera, int combatantIndex, int isReframeForced, int partyTargetDrop, float partyDistanceScale);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" void func_ov025_021ecb90(struct Struct_ov025_021ebb90_6* arg0, struct Struct_ov025_021ebb90_6* arg1);
 
@@ -315,7 +315,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                         if (var43 != 0) var41 = var43->combatantIndex_20_;
                     }
                     if (var41 >= 0) {
-                        func_ov000_0216df00(GetBattleCamera_ov000_02160f14(var12), var41, 0, 0, 1.8f);
+                        AimBattleCameraAtCombatant_ov000_0216df00(GetBattleCamera_ov000_02160f14(var12), var41, 0, 0, 1.8f);
                         SetObjectsVisibleBySelector_ov000_021626a0(var12, 4, 0);
                         GameObject* var44 = var11->GetCombatantByIndex(var41);
                         if (var44 != 0) {

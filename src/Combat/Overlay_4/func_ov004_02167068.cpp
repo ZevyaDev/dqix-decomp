@@ -8,20 +8,20 @@ struct Struct_02013fb4;
 struct Struct_02095e90;
 struct Struct_02095ee0;
 struct Struct_0208becc { unsigned char unknown_0_[0x100]; };
-struct Struct_ov004_02167068 { unsigned char unknown_0_[0x34]; Struct_0208becc unknown_34_; };
+struct Struct_ov004_02167068 { unsigned char unknown_0_[0x34]; Struct_0208becc questDisplay_34_; };
 struct Struct_ov004_02167068_2 {
     unsigned int unknown_0_;
     unsigned int unknown_4_;
     unsigned int unknown_8_;
-    Struct_0208d550 unknown_c_;
-    SafeAllocator unknown_1c_;
+    Struct_0208d550 questMessages_c_;
+    SafeAllocator allocator_1c_;
     SafeAllocator unknown_30_;
-    int unknown_44_;
-    short unknown_48_;
-    short unknown_4a_;
+    int loadTaskId_44_;
+    short questCount_48_;
+    short extraQuestCount_4a_;
     short unknown_4c_;
-    short unknown_4e_;
-    unsigned char unknown_50_0_ : 6;
+    short questMessageCount_4e_;
+    unsigned char loadStep_50_0_ : 6;
     unsigned char unknown_50_6_ : 1;
     unsigned char unknown_50_7_ : 1;
 };
@@ -47,71 +47,71 @@ extern "C" short func_ov004_021666bc(void*, char*);
 extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void*, int);
 extern "C" void func_0208becc(Struct_0208becc*, int, unsigned char);
 
-// USA: func_ov004_02167068
-extern "C" ARM int func_ov004_02167068(void* arg0) {
-    Struct_ov004_02167068_2* var0 = (Struct_ov004_02167068_2*)gQuestList_ov004_0217101c[Enum_ov004_02167068_0];
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    int* var2 = GetQuestManager_02094d6c();
-    int var3 = 1;
-    if (var0->unknown_50_0_ == 0) {
+// USA: UpdateQuestListLoad_ov004_02167068
+extern "C" ARM int UpdateQuestListLoad_ov004_02167068(void* menu) {
+    Struct_ov004_02167068_2* questList = (Struct_ov004_02167068_2*)gQuestList_ov004_0217101c[Enum_ov004_02167068_0];
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    int* questManager = GetQuestManager_02094d6c();
+    int isLoading = 1;
+    if (questList->loadStep_50_0_ == 0) {
 #if defined(jpn)
-        var0->unknown_44_ = var1->QueueLoadFile(gQuestMessagePath_ov004_jpn_02170e60, 0);
+        questList->loadTaskId_44_ = loader->QueueLoadFile(gQuestMessagePath_ov004_jpn_02170e60, 0);
 #else
-        var0->unknown_44_ = var1->QueueLoadFileInGP2(gQuestMessagePath_ov004_021705a5, gQuestMessageFileName_ov004_021705c0, 0);
+        questList->loadTaskId_44_ = loader->QueueLoadFileInGP2(gQuestMessagePath_ov004_021705a5, gQuestMessageFileName_ov004_021705c0, 0);
 #endif
-        var0->unknown_50_0_ = 1;
-    } else if (var0->unknown_50_0_ == 1) {
-        if (var1->GetTaskStatus(var0->unknown_44_)) {
-            void* var4;
-            unsigned int var5;
-            var1->GetLoadedFileByID(var0->unknown_44_, &var4, &var5);
-            if (var4) {
-                var0->unknown_4e_ = CountQuestMessages_020957f4(var2, (Struct_02013fb4*)var4, var5);
-                LoadQuestMessages_0208d860(&var0->unknown_c_, &var0->unknown_1c_, var4, var5, NULL, 0, 1);
+        questList->loadStep_50_0_ = 1;
+    } else if (questList->loadStep_50_0_ == 1) {
+        if (loader->GetTaskStatus(questList->loadTaskId_44_)) {
+            void* fileData;
+            unsigned int fileSize;
+            loader->GetLoadedFileByID(questList->loadTaskId_44_, &fileData, &fileSize);
+            if (fileData) {
+                questList->questMessageCount_4e_ = CountQuestMessages_020957f4(questManager, (Struct_02013fb4*)fileData, fileSize);
+                LoadQuestMessages_0208d860(&questList->questMessages_c_, &questList->allocator_1c_, fileData, fileSize, NULL, 0, 1);
             }
-            var1->RemoveTask(var0->unknown_44_);
-            var0->unknown_44_ = -1;
-            var0->unknown_50_0_ = 2;
+            loader->RemoveTask(questList->loadTaskId_44_);
+            questList->loadTaskId_44_ = -1;
+            questList->loadStep_50_0_ = 2;
         }
-    } else if (var0->unknown_50_0_ == 2) {
-        QueueQuestSummaryLoad_02095e90((Struct_02095e90*)var2, &var0->unknown_1c_);
-        var0->unknown_50_0_ = 3;
-    } else if (var0->unknown_50_0_ == 3) {
-        if (FinishQuestSummaryLoad_02095ee0((Struct_02095ee0*)var2) != 1) return var3;
+    } else if (questList->loadStep_50_0_ == 2) {
+        QueueQuestSummaryLoad_02095e90((Struct_02095e90*)questManager, &questList->allocator_1c_);
+        questList->loadStep_50_0_ = 3;
+    } else if (questList->loadStep_50_0_ == 3) {
+        if (FinishQuestSummaryLoad_02095ee0((Struct_02095ee0*)questManager) != 1) return isLoading;
 #if defined(jpn)
-        var0->unknown_44_ = var1->QueueLoadFile(gQuestCancelScriptPath_ov004_jpn_02170e7d, 0);
+        questList->loadTaskId_44_ = loader->QueueLoadFile(gQuestCancelScriptPath_ov004_jpn_02170e7d, 0);
 #else
-        var0->unknown_44_ = var1->QueueLoadFile(gQuestCancelScriptPath_ov004_021705d2, 0);
+        questList->loadTaskId_44_ = loader->QueueLoadFile(gQuestCancelScriptPath_ov004_021705d2, 0);
 #endif
-        var0->unknown_50_0_ = 4;
-    } else if (var0->unknown_50_0_ == 4) {
-        if (var1->GetTaskStatus(var0->unknown_44_)) {
-            void* var6;
-            unsigned int var7;
-            var1->GetLoadedFileByID(var0->unknown_44_, &var6, &var7);
-            if (var6) RunQuestCancelScript_0209576c((Struct_020956b8*)var2, &var0->unknown_1c_, var6, var7, 0);
-            var1->RemoveTask(var0->unknown_44_);
-            var0->unknown_44_ = -1;
-            var0->unknown_50_0_ = 5;
+        questList->loadStep_50_0_ = 4;
+    } else if (questList->loadStep_50_0_ == 4) {
+        if (loader->GetTaskStatus(questList->loadTaskId_44_)) {
+            void* cancelScriptData;
+            unsigned int cancelScriptSize;
+            loader->GetLoadedFileByID(questList->loadTaskId_44_, &cancelScriptData, &cancelScriptSize);
+            if (cancelScriptData) RunQuestCancelScript_0209576c((Struct_020956b8*)questManager, &questList->allocator_1c_, cancelScriptData, cancelScriptSize, 0);
+            loader->RemoveTask(questList->loadTaskId_44_);
+            questList->loadTaskId_44_ = -1;
+            questList->loadStep_50_0_ = 5;
         }
-    } else if (var0->unknown_50_0_ == 5) {
+    } else if (questList->loadStep_50_0_ == 5) {
         func_ov004_02166198();
-        var0->unknown_50_0_ = 6;
+        questList->loadStep_50_0_ = 6;
     } else {
-        var0->unknown_50_0_ = 0;
-        var3 = 0;
-        char var8 = 0;
-        if (var0->unknown_48_ == 0 && var0->unknown_4a_ == 0) {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x65);
-        } else if (var0->unknown_4a_ == 0) {
-            func_ov004_02166b40(arg0);
-            func_ov004_021666bc(arg0, &var8);
+        questList->loadStep_50_0_ = 0;
+        isLoading = 0;
+        char isExtraQuest = 0;
+        if (questList->questCount_48_ == 0 && questList->extraQuestCount_4a_ == 0) {
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x65);
+        } else if (questList->extraQuestCount_4a_ == 0) {
+            func_ov004_02166b40(menu);
+            func_ov004_021666bc(menu, &isExtraQuest);
         } else {
-            QueueMenuScriptEntry_ov011_021848a0(arg0, 0x12c);
+            QueueMenuScriptEntry_ov011_021848a0(menu, 0x12c);
         }
-        unsigned char var9 = var8;
-        Struct_ov004_02167068* var10 = (Struct_ov004_02167068*)FindMenuQuestDisplay_ov004_02165e70(arg0, 7);
-        if (var10) func_0208becc(&var10->unknown_34_, 0x270f, var9);
+        unsigned char isShownQuestExtra = isExtraQuest;
+        Struct_ov004_02167068* questDisplayObject = (Struct_ov004_02167068*)FindMenuQuestDisplay_ov004_02165e70(menu, 7);
+        if (questDisplayObject) func_0208becc(&questDisplayObject->questDisplay_34_, 0x270f, isShownQuestExtra);
     }
-    return var3;
+    return isLoading;
 }

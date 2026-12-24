@@ -20,7 +20,7 @@ struct Struct_ov000_0215d588_3 {
     struct Struct_ov000_0215d588_2 unknown_81b0_[3];
 };
 
-struct Struct_ov000_02182c74 { short unknown_0_[16]; };
+struct Struct_ov000_02182c74 { short combatantIndices_0_[16]; };
 extern Struct_ov000_02182c74 gInitialCombatantIndices_ov000_02182d14;
 
 extern "C" void func_ov000_0215d090(struct Struct_ov000_0215d588_3* arg0);
@@ -33,9 +33,9 @@ extern "C" ARM void func_ov000_0215d588(struct Struct_ov000_0215d588_3* arg0) {
         arg0->unknown_81b0_[var0].unknown_f_ = 0;
     }
     Struct_ov000_02182c74 var1 = gInitialCombatantIndices_ov000_02182d14;
-    int var2 = CollectCombatantIndices_ov000_02153e40(arg0, var1.unknown_0_, 0x10, 0);
+    int var2 = CollectCombatantIndices_ov000_02153e40(arg0, var1.combatantIndices_0_, 0x10, 0);
     for (int var3 = 0; var3 < var2; var3++) {
-        int var4 = var1.unknown_0_[var3];
+        int var4 = var1.combatantIndices_0_[var3];
         GameState* var5 = GameState::GetInstance();
         Struct_ov000_0215d588* var6 = (Struct_ov000_0215d588*)var5->GetCombatantByIndex(var4);
         if (var6 != NULL) {

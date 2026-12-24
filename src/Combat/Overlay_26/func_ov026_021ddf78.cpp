@@ -118,8 +118,8 @@ extern const char data_ov026_021df62e[];
 extern const char gSurpriseMessageCloseTag_ov026_jpn_021df639[];
 extern const char gEncounterMessageCloseTag_ov026_jpn_021df64a[];
 
-// JPN: func_ov026_021ddf78
-extern "C" ARM void func_ov026_021ddf78(Struct_ov026_021ddf78_5* arg0, Struct_ov026_021ddf78_6* arg1) {
+// JPN: StartBattleOpeningMessage_ov026_021dd8a8
+extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov026_021ddf78_5* arg0, Struct_ov026_021ddf78_6* arg1) {
     char var0[0xc8];
     char var1[0x28];
     short var2[8];

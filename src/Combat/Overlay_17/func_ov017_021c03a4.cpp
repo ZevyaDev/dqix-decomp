@@ -23,63 +23,63 @@ extern char gMainHeap_02114e20;
 
 struct Struct_ov017_021c03a4 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[8 - 2];
-    SafeAllocator unknown_8_;
-    void* unknown_1c_;
-    void* unknown_20_;
-    unsigned char unknown_24_;
+    SafeAllocator allocator_8_;
+    void* pBankSwitch_1c_;
+    void* pDefeatedMonsterList_20_;
+    unsigned char step_24_;
 };
 
 extern "C" void FreeDefeatedMonsterListTaskMemory_ov017_021c0364(Struct_ov017_021c03a4* task);
 
-// USA: func_ov017_021c03a4
-extern "C" ARM void func_ov017_021c03a4(Struct_ov017_021c03a4* arg0) {
-    if (arg0->unknown_24_ == 0) {
+// USA: UpdateDefeatedMonsterListTask_ov017_021c03a4
+extern "C" ARM void UpdateDefeatedMonsterListTask_ov017_021c03a4(Struct_ov017_021c03a4* task) {
+    if (task->step_24_ == 0) {
         *(unsigned short*)0x4000304 |= 0x8000;
         ReleaseFileTablesForSpace_020a0cc4(0x3f000);
-        void* var0 = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x3f000);
-        if (var0 == NULL) {
+        void* bufferStart = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x3f000);
+        if (bufferStart == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        arg0->unknown_8_.CreateTypeA(var0, 0x3f000);
-        arg0->unknown_8_.Reset();
-        arg0->unknown_1c_ = arg0->unknown_8_.Allocate(0x20);
-        arg0->unknown_20_ = arg0->unknown_8_.Allocate(0x194);
-        if (arg0->unknown_1c_ == NULL || arg0->unknown_20_ == NULL) {
+        task->allocator_8_.CreateTypeA(bufferStart, 0x3f000);
+        task->allocator_8_.Reset();
+        task->pBankSwitch_1c_ = task->allocator_8_.Allocate(0x20);
+        task->pDefeatedMonsterList_20_ = task->allocator_8_.Allocate(0x194);
+        if (task->pBankSwitch_1c_ == NULL || task->pDefeatedMonsterList_20_ == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        InitVRAMBankSwitch_020979c0((VRAMBankSwitch_020979c0*)arg0->unknown_1c_, 1);
+        InitVRAMBankSwitch_020979c0((VRAMBankSwitch_020979c0*)task->pBankSwitch_1c_, 1);
         LoadOverlay_020a1940(OVERLAY_ID(14));
         PushSubOverlay_020a1ef0(1);
-        ResetDefeatedMonsterListMenu_ov014_02186a70(arg0->unknown_20_);
-        func_ov014_021868b8(arg0->unknown_20_, &arg0->unknown_8_);
-        arg0->unknown_24_++;
+        ResetDefeatedMonsterListMenu_ov014_02186a70(task->pDefeatedMonsterList_20_);
+        func_ov014_021868b8(task->pDefeatedMonsterList_20_, &task->allocator_8_);
+        task->step_24_++;
         return;
     }
-    if (arg0->unknown_24_ == 1) {
-        if (UpdateVRAMBankSwitchLoad_02097a04(arg0->unknown_1c_)) {
-            arg0->unknown_24_++;
+    if (task->step_24_ == 1) {
+        if (UpdateVRAMBankSwitchLoad_02097a04(task->pBankSwitch_1c_)) {
+            task->step_24_++;
         }
         return;
     }
-    if (arg0->unknown_24_ == 2) {
-        if (func_ov014_02186bc8(arg0->unknown_20_, GameState::GetInstance()->GetTickCount())) {
-            arg0->unknown_24_++;
+    if (task->step_24_ == 2) {
+        if (func_ov014_02186bc8(task->pDefeatedMonsterList_20_, GameState::GetInstance()->GetTickCount())) {
+            task->step_24_++;
         }
         return;
     }
-    if (arg0->unknown_24_ != 3) {
+    if (task->step_24_ != 3) {
         return;
     }
-    func_ov014_02186b30(arg0->unknown_20_);
-    RestoreVRAMBanks_02097b34(arg0->unknown_1c_);
-    FreeDefeatedMonsterListTaskMemory_ov017_021c0364(arg0);
+    func_ov014_02186b30(task->pDefeatedMonsterList_20_);
+    RestoreVRAMBanks_02097b34(task->pBankSwitch_1c_);
+    FreeDefeatedMonsterListTaskMemory_ov017_021c0364(task);
     LoadFileTables_020a0c0c();
     PopSubOverlay_020a1f4c(1);
-    arg0->unknown_1_ = 1;
+    task->isFinished_1_ = 1;
 }

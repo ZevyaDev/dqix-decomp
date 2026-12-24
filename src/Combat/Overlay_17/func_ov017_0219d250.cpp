@@ -160,7 +160,7 @@ extern "C" int GetMusicIndex_0209cae8(Struct_0209cae8*);
 struct MusicManager_02109bf4_4;
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4*, int);
 extern "C" Struct_ov017_0219d250_6* func_020999d8(unsigned char*, unsigned int);
-extern "C" void func_ov017_0219cdc0(unsigned short arg0, int arg1, signed char arg2);
+extern "C" void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneId, int isOwnParty, signed char memberIndex);
 extern "C" void _ZN8Object3D10SetField06Et(Object3D* arg0, int arg1);
 extern "C" void ResetFollowTrail_02039d24(unsigned char*);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -173,7 +173,7 @@ extern "C" void SetDQLocationVisitedFlag_ov017_0219e290(void*, unsigned short);
 extern "C" void ClearMapTalkCounts_0206ebc8(void* talkCounts);
 extern "C" void ClearZoneTalkCounts_0206ebdc(unsigned char*);
 extern "C" void UnloadFieldObjects_ov017_021a316c(Struct_ov017_0219d250_5* gameResources);
-extern "C" void func_ov017_0219de70(Struct_ov017_0219d250_5* arg0, Struct_ov017_0219d250_6* arg1, Struct_ov017_0219d250_6* arg2);
+extern "C" void SwitchAllocatorLayout_ov017_0219de70(Struct_ov017_0219d250_5* gameResources, Struct_ov017_0219d250_6* previousZoneMap, Struct_ov017_0219d250_6* zoneMap);
 extern "C" void func_02012040(void*);
 extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(Struct_ov017_0219d250_5* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
@@ -340,7 +340,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         zoneId = zoneMap->zoneId_0_;
         zoneEntry->zoneId_0_ = zoneId;
     }
-    func_ov017_0219cdc0(zoneId, 1, -1);
+    ReviveMembersOnZoneEntry_ov017_0219cdc0(zoneId, 1, -1);
 
     for (int i = 0; i < party->memberCount_f7c_; i++) {
         partyMember = (Struct_ov017_0219d250_2*)gameState->GetPartyMemberByIndex(party->memberObjectIndices_f78_[i]);
@@ -389,7 +389,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
             ((Zone3D*)zone)->internalAllocator_.Destroy();
             ((Zone3D*)zone)->internalAllocator_.ResetAllocatorPointer();
         }
-        func_ov017_0219de70(gameResources, previousZoneMap, zoneMap);
+        SwitchAllocatorLayout_ov017_0219de70(gameResources, previousZoneMap, zoneMap);
     }
     if (zoneMap->unknown_c_0_ == 2 && zoneMap->zoneId_0_ != 0x170c) {
         func_02012040(gameState);

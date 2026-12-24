@@ -18,7 +18,7 @@ enum { Enum_ov017_021b6d60_340 = 0x154, Enum_ov017_021b6d60_47 = 0x2f, Enum_ov01
 struct Struct_02052e2c;
 
 struct Struct_ov017_021b6d60 {
-    unsigned char unknown_0_;
+    unsigned char firstCharacter_0_;
     unsigned char unknown_1_[Enum_ov017_021b6d60_47];
 };
 
@@ -37,40 +37,40 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void func_ov017_021cc68c(int arg0);
 
-// USA: func_ov017_021b6d60
-extern "C" ARM int func_ov017_021b6d60(int arg0, void* arg1) {
-    InitPattyMember_02086404(arg1);
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (var1 == NULL) {
+// USA: ConvertPartyMemberToPattyMember_ov017_021b6d60
+extern "C" ARM int ConvertPartyMemberToPattyMember_ov017_021b6d60(int memberIndex, void* pattyMember) {
+    InitPattyMember_02086404(pattyMember);
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMemberBase == NULL) {
         return 0;
     }
-    void* var2 = (void*)func_02053c6c((unsigned char*)var1);
-    short* var3 = GetAppearance_02052e2c((struct Struct_02052e2c*)var1);
-    if (var2 == NULL) {
+    void* memberData = (void*)func_02053c6c((unsigned char*)partyMemberBase);
+    short* appearance = GetAppearance_02052e2c((struct Struct_02052e2c*)partyMemberBase);
+    if (memberData == NULL) {
         return 0;
     }
-    if (var3 == NULL) {
+    if (appearance == NULL) {
         return 0;
     }
-    BuildPattyMember_020830cc(var2, arg1);
-    int var4 = GetResources_0200fb8c((int*)var0);
-    InitPartyMemberData_02082828(var2);
-    short* var5 = *(short**)((char*)var1 + Enum_ov017_021b6d60_340);
-    if (var5 != NULL) {
-        func_020545ac(var5);
+    BuildPattyMember_020830cc(memberData, pattyMember);
+    int gameResources = GetResources_0200fb8c((int*)gameState);
+    InitPartyMemberData_02082828(memberData);
+    short* modelMemory = *(short**)((char*)partyMemberBase + Enum_ov017_021b6d60_340);
+    if (modelMemory != NULL) {
+        func_020545ac(modelMemory);
     }
-    RemovePartyMember_ov017_02190264(var4, arg0);
-    RebuildFieldPartyOrder_ov017_02191108(var4, 1, 1, 1, 1);
-    RebuildPartyOrders_ov017_02191234(var4);
-    struct Struct_ov017_021b6d60* var6 = (struct Struct_ov017_021b6d60*)(((char*)var4 + Enum_ov017_021b6d60_860) + 0x4000);
-    var6 += arg0;
-    var6->unknown_0_ = 0;
-    void* var7 = func_0202ae18();
-    if (IsLocalWirelessOn_0202b7d8((int*)var7)) {
-        if (IsNotLocalWirelessGuest_0202c508(var7)) {
-            func_ov017_021cc68c(arg0);
+    RemovePartyMember_ov017_02190264(gameResources, memberIndex);
+    RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
+    RebuildPartyOrders_ov017_02191234(gameResources);
+    struct Struct_ov017_021b6d60* storedName = (struct Struct_ov017_021b6d60*)(((char*)gameResources + Enum_ov017_021b6d60_860) + 0x4000);
+    storedName += memberIndex;
+    storedName->firstCharacter_0_ = 0;
+    void* wireless = func_0202ae18();
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+        if (IsNotLocalWirelessGuest_0202c508(wireless)) {
+            func_ov017_021cc68c(memberIndex);
         }
     }
-    return arg1 != NULL;
+    return pattyMember != NULL;
 }

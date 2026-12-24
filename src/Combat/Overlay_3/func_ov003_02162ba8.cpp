@@ -18,7 +18,7 @@ struct Struct_ov003_02162ba8 {
 #else
     unsigned char unknown1_0_[0x400];
 #endif
-    unsigned int unknown_400_;
+    unsigned int flags_400_;
 };
 struct Struct_ov003_02162ba8_2 {
     unsigned char unknown_0_[0x64];
@@ -27,11 +27,11 @@ struct Struct_ov003_02162ba8_2 {
 struct Struct_ov003_02162ba8_3 {
     unsigned char unknown_0_[0x56b];
     unsigned char unknown_56b_0_ : 4;
-    unsigned char unknown_56b_4_ : 4;
+    unsigned char presetIndex_56b_4_ : 4;
 };
 
 static inline void inline_02000c9c_10(Struct_ov003_02162ba8 *arg0) {
-    arg0->unknown_400_ |= 0x800000;
+    arg0->flags_400_ |= 0x800000;
 }
 
 extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198 *, int, int);
@@ -60,106 +60,106 @@ extern int gSoundEffectManager_02108760;
 #define RO_36 0x36
 #endif
 
-// USA: func_ov003_02162ba8
-extern "C" ARM void func_ov003_02162ba8(unsigned char *arg0) {
-    GameState *var0       = GameState::GetInstance();
-    unsigned char var1 = arg0[RO(0x4a4)];
-    void *var2            = *(void **) (arg0 + RO(0x324));
-    short *var3           = (short *) (arg0 + RO(0x84 + 0x400));
+// USA: UpdateDropOffFriendMenu_ov003_02162ba8
+extern "C" ARM void UpdateDropOffFriendMenu_ov003_02162ba8(unsigned char *pattyMenu) {
+    GameState *gameState       = GameState::GetInstance();
+    unsigned char step = pattyMenu[RO(0x4a4)];
+    void *menuLayout            = *(void **) (pattyMenu + RO(0x324));
+    short *messageIds           = (short *) (pattyMenu + RO(0x84 + 0x400));
 
-    if (var1 == 0) {
-        *(short *) (arg0 + RO(0x482)) = -1;
-        *(short *) (arg0 + RO(0x488)) = 0x13;
-        SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198 *) var2, 0x12, 1);
-        SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164 *) var2, 0x12, 1);
-        OpenMenuLayoutWindow_020813ec(var2, 0x12);
-        *(short *) (arg0 + RO(0x48e))                = GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, *(short *) (arg0 + RO(0x488)));
-        *(short *) (arg0 + RO(0x474))                = *(short *) (arg0 + RO(0x48e));
-        *(short *) ((unsigned char *) var2 + RO_36) = *(short *) (arg0 + RO(0x48e));
-        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) (arg0 + RO(0x308)));
-        *(int *) (arg0 + RO(0x470)) = 0;
-        OpenDropOffMemberListWindow_ov003_02165888(arg0, 1);
-        *(unsigned int *) (arg0 + RO(0x464)) |= 0x580000;
-        if (*(unsigned int *) (arg0 + RO(0x464)) & 1) {
-            ((Struct_ov003_02162ba8_2 *) arg0)->unknown_64_.unknown_400_ |= 0x800000;
+    if (step == 0) {
+        *(short *) (pattyMenu + RO(0x482)) = -1;
+        *(short *) (pattyMenu + RO(0x488)) = 0x13;
+        SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198 *) menuLayout, 0x12, 1);
+        SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164 *) menuLayout, 0x12, 1);
+        OpenMenuLayoutWindow_020813ec(menuLayout, 0x12);
+        *(short *) (pattyMenu + RO(0x48e))                = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short *) (pattyMenu + RO(0x488)));
+        *(short *) (pattyMenu + RO(0x474))                = *(short *) (pattyMenu + RO(0x48e));
+        *(short *) ((unsigned char *) menuLayout + RO_36) = *(short *) (pattyMenu + RO(0x48e));
+        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) (pattyMenu + RO(0x308)));
+        *(int *) (pattyMenu + RO(0x470)) = 0;
+        OpenDropOffMemberListWindow_ov003_02165888(pattyMenu, 1);
+        *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x580000;
+        if (*(unsigned int *) (pattyMenu + RO(0x464)) & 1) {
+            ((Struct_ov003_02162ba8_2 *) pattyMenu)->unknown_64_.flags_400_ |= 0x800000;
         }
-        arg0[RO(0x4a4)]++;
-    } else if (var1 == 1) {
-        func_ov003_02160794(arg0);
-        *(short **) (arg0 + RO(0x470)) = (short *) (arg0 + RO(0x8e + 0x400));
-        if (*(unsigned int *) (arg0 + RO(0x464)) & 0x1000000) {
-            *(unsigned int *) (arg0 + RO(0x464)) |= 0x580000;
-            if (*(unsigned int *) (arg0 + RO(0x464)) & 1) {
-                ((Struct_ov003_02162ba8_2 *) arg0)->unknown_64_.unknown_400_ |= 0x800000;
+        pattyMenu[RO(0x4a4)]++;
+    } else if (step == 1) {
+        func_ov003_02160794(pattyMenu);
+        *(short **) (pattyMenu + RO(0x470)) = (short *) (pattyMenu + RO(0x8e + 0x400));
+        if (*(unsigned int *) (pattyMenu + RO(0x464)) & 0x1000000) {
+            *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x580000;
+            if (*(unsigned int *) (pattyMenu + RO(0x464)) & 1) {
+                ((Struct_ov003_02162ba8_2 *) pattyMenu)->unknown_64_.flags_400_ |= 0x800000;
             }
-            OpenDropOffMemberListWindow_ov003_02165888(arg0, 1);
+            OpenDropOffMemberListWindow_ov003_02165888(pattyMenu, 1);
         }
-        if (func_ov003_02160854(arg0) != 0) {
-            short var4 = *(short *) (arg0 + RO(0x48e)) - GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, *(short *) (arg0 + RO(0x488)));
-            if (arg0[RO(0x4ad)] <= var4) return;
-            *(short *) (arg0 + RO(0x482)) = (arg0 + var4)[RO(0x4a9)];
+        if (func_ov003_02160854(pattyMenu) != 0) {
+            short cursorRow = *(short *) (pattyMenu + RO(0x48e)) - GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short *) (pattyMenu + RO(0x488)));
+            if (pattyMenu[RO(0x4ad)] <= cursorRow) return;
+            *(short *) (pattyMenu + RO(0x482)) = (pattyMenu + cursorRow)[RO(0x4a9)];
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) (arg0 + RO(0x308)));
-            *(int *) (arg0 + RO(0x470)) = 0;
-            if (func_ov003_02161544(arg0) == 0) {
-                CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var2);
-                *(unsigned int *) (arg0 + RO(0x464)) |= 0x80000;
-                var3[0]       = 0x49;
-                var3[1]       = 2;
-                arg0[RO(0x4a3)] = 1;
-                arg0[RO(0x4a4)] = 0;
+            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) (pattyMenu + RO(0x308)));
+            *(int *) (pattyMenu + RO(0x470)) = 0;
+            if (func_ov003_02161544(pattyMenu) == 0) {
+                CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) menuLayout);
+                *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x80000;
+                messageIds[0]       = 0x49;
+                messageIds[1]       = 2;
+                pattyMenu[RO(0x4a3)] = 1;
+                pattyMenu[RO(0x4a4)] = 0;
             } else {
-                CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var2);
-                *(unsigned int *) (arg0 + RO(0x464)) |= 0x80000;
-                arg0[RO(0x4a4)]++;
+                CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) menuLayout);
+                *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x80000;
+                pattyMenu[RO(0x4a4)]++;
             }
         } else {
-            if (func_ov003_02160a68(arg0) == 0) return;
-            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) (arg0 + RO(0x308)));
-            *(int *) (arg0 + RO(0x470)) = 0;
-            CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var2);
-            *(unsigned int *) (arg0 + RO(0x464)) |= 0x80000;
-            var3[0]       = 2;
-            arg0[RO(0x4a3)] = 1;
-            arg0[RO(0x4a4)] = 0;
+            if (func_ov003_02160a68(pattyMenu) == 0) return;
+            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) (pattyMenu + RO(0x308)));
+            *(int *) (pattyMenu + RO(0x470)) = 0;
+            CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) menuLayout);
+            *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x80000;
+            messageIds[0]       = 2;
+            pattyMenu[RO(0x4a3)] = 1;
+            pattyMenu[RO(0x4a4)] = 0;
         }
-    } else if (var1 == 2) {
-        unsigned char var5 = arg0[RO(0x4a3)];
-        arg0[RO(0x4a3)]         = 0x10;
-        GameObject *var6       = GetPartyMemberBaseByIndex_0200ff1c(var0, *(short *) (arg0 + RO(0x482)));
-        if (var6 == 0) return;
-        unsigned char *var7 = func_02053c6c((unsigned char *) var6);
-        arg0[RO(0x4a3)]      = var5;
-        int var8            = (*(short *) (var7 + 0x454) > 0);
-        if (var6->unknown_ac_.unknown_84_->unknown_0_ & 1) {
-            var3[0]       = 0xc;
-            var3[1]       = 2;
-            arg0[RO(0x4a3)] = 1;
-            arg0[RO(0x4a4)] = 0;
+    } else if (step == 2) {
+        unsigned char savedState = pattyMenu[RO(0x4a3)];
+        pattyMenu[RO(0x4a3)]         = 0x10;
+        GameObject *partyMember       = GetPartyMemberBaseByIndex_0200ff1c(gameState, *(short *) (pattyMenu + RO(0x482)));
+        if (partyMember == 0) return;
+        unsigned char *memberData = func_02053c6c((unsigned char *) partyMember);
+        pattyMenu[RO(0x4a3)]      = savedState;
+        int hasHeldItem            = (*(short *) (memberData + 0x454) > 0);
+        if (partyMember->unknown_ac_.unknown_84_->unknown_0_ & 1) {
+            messageIds[0]       = 0xc;
+            messageIds[1]       = 2;
+            pattyMenu[RO(0x4a3)] = 1;
+            pattyMenu[RO(0x4a4)] = 0;
         } else {
-            int var9 = ((Struct_ov003_02162ba8_3 *) var7)->unknown_56b_4_;
-            if (var9 == 2 || var9 == 4) {
-                var3[0] = 0x54;
-                if (var8 != 0) var3[1] = 0xe;
-                arg0[RO(0x4a4)] = 5;
-            } else if (var9 == 3) {
-                var3[0] = 0x55;
-                if (var8 != 0) var3[1] = 0x1f;
-                arg0[RO(0x4a4)] = 5;
+            int presetIndex = ((Struct_ov003_02162ba8_3 *) memberData)->presetIndex_56b_4_;
+            if (presetIndex == 2 || presetIndex == 4) {
+                messageIds[0] = 0x54;
+                if (hasHeldItem != 0) messageIds[1] = 0xe;
+                pattyMenu[RO(0x4a4)] = 5;
+            } else if (presetIndex == 3) {
+                messageIds[0] = 0x55;
+                if (hasHeldItem != 0) messageIds[1] = 0x1f;
+                pattyMenu[RO(0x4a4)] = 5;
             } else {
-                var3[0]       = 0xb;
-                arg0[RO(0x4a3)] = 8;
-                arg0[RO(0x4a4)] = 0;
-                func_ov003_02161480(arg0);
-                *(unsigned int *) (arg0 + RO(0x464)) |= 0x202;
+                messageIds[0]       = 0xb;
+                pattyMenu[RO(0x4a3)] = 8;
+                pattyMenu[RO(0x4a4)] = 0;
+                func_ov003_02161480(pattyMenu);
+                *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x202;
             }
         }
-        *(unsigned int *) (arg0 + RO(0x464)) |= 0x10;
-    } else if (var1 == 5) {
-        func_ov003_02161480(arg0);
-        func_ov003_02166f40(arg0);
-        var3[0]       = 2;
-        arg0[RO(0x4a3)] = 1;
-        arg0[RO(0x4a4)] = 0;
+        *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x10;
+    } else if (step == 5) {
+        func_ov003_02161480(pattyMenu);
+        func_ov003_02166f40(pattyMenu);
+        messageIds[0]       = 2;
+        pattyMenu[RO(0x4a3)] = 1;
+        pattyMenu[RO(0x4a4)] = 0;
     }
 }

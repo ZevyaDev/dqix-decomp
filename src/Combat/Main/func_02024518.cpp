@@ -97,7 +97,7 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
     Struct_020236dc markers[17];
     unsigned char groupMarkerCounts[32];
     memset(groupMarkerCounts, 0, sizeof(groupMarkerCounts));
-    markerCount = func_020236dc(markers, groupMarkerCounts, &leaderPosition);
+    markerCount = CollectMinimapMarkers_020236dc(markers, groupMarkerCounts, &leaderPosition);
 
     fix32_t mapScale = subScreenDisplay->mapScale_38_;
     int centerMapX   = (int) ((float) FIX32_MULTIPLY(subScreenDisplay->centerX_5ac_, subScreenDisplay->mapScale_38_) / 4096.0f);

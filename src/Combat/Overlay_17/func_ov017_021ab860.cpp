@@ -35,7 +35,7 @@ extern "C" void func_ov017_021abb68(struct Struct_ov017_021ab860* arg0, unsigned
 struct Queue_02046a3c_2;
 struct QueueNode_02046a3c;
 extern "C" void InsertAfterQueueHead_02046a3c(struct Queue_02046a3c_2* queue, struct QueueNode_02046a3c* node);
-extern "C" int func_ov017_0219ff58(GameResources* arg0, int arg1, int arg2, int arg3);
+extern "C" int SendPartyToTemple_ov017_0219ff58(GameResources* gameResources, int isFieldTravel, int isLoadQueued, int isPartyRestored);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
@@ -162,7 +162,7 @@ extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char i
         func_ov017_021abb68((struct Struct_ov017_021ab860*)gameResources->unknown_ptr_array_3afc[6], isWholeParty);
         InsertAfterQueueHead_02046a3c((struct Queue_02046a3c_2*)gameResources->unknown_ptr_array_36fc[0],
                             (struct QueueNode_02046a3c*)gameResources->unknown_ptr_array_3afc[6]);
-        int isSentToTemple = func_ov017_0219ff58(gameResources, 1, 0, 0);
+        int isSentToTemple = SendPartyToTemple_ov017_0219ff58(gameResources, 1, 0, 0);
         if (isSentToTemple != 0) {
             return 3;
         }

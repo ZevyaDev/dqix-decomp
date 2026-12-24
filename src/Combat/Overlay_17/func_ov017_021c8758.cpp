@@ -15,65 +15,65 @@ extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* 
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c8758 {
-    Vector3i unknown_0_;
-    short unknown_c_;
-    unsigned short unknown_e_;
+    Vector3i cellPosition_0_;
+    short combatantIndex_c_;
+    unsigned short fieldMonsterId_e_;
 };
 
 struct Struct_ov017_021c8758_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021c8758 unknown_4_;
+    struct Struct_ov017_021c8758 body_4_;
 };
 
-// USA: func_ov017_021c8758
-extern "C" ARM void func_ov017_021c8758(unsigned short arg0) {
+// USA: SendCombatantCellPositions_ov017_021c8758
+extern "C" ARM void SendCombatantCellPositions_ov017_021c8758(unsigned short fieldMonsterId) {
 #if defined(jpn)
  enum { Enum_ov017_021c8758_1816=0x508 };
 #else
  enum { Enum_ov017_021c8758_1816=0x718 };
 #endif
-    GameState* var0 = GameState::GetInstance();
-    unsigned char* var1 = (unsigned char*)GetGameResources();
-    void* var2 = func_0202ae24();
-    void* var3 = GetBattle_ov017_021b8470(*(void**)(var1 + 0x3000 + Enum_ov017_021c8758_1816));
-    if (var3 == NULL) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* gameResources = (unsigned char*)GetGameResources();
+    void* packetQueue = func_0202ae24();
+    void* battle = GetBattle_ov017_021b8470(*(void**)(gameResources + 0x3000 + Enum_ov017_021c8758_1816));
+    if (battle == NULL) {
         return;
     }
 
-    short var4[8];
-    struct Struct_ov017_021c8758_2 var5;
-    struct Struct_ov017_021c8758_2 var6;
+    short combatantIndices[8];
+    struct Struct_ov017_021c8758_2 partyPacket;
+    struct Struct_ov017_021c8758_2 enemyPacket;
 
-    int var7 = CollectPartyCombatantIndices_ov000_0215e9fc(var3, var4, 8, 0x10);
-    for (int var8 = 0; var8 < var7; var8++) {
-        GameObject* var9 = var0->GetCombatantByIndex(var4[var8]);
-        unsigned char* var10;
-        if (var9 == NULL || (var10 = *(unsigned char**)((unsigned char*)var9 + 0x13c)) == NULL) {
+    int combatantCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, combatantIndices, 8, 0x10);
+    for (int i = 0; i < combatantCount; i++) {
+        GameObject* partyCombatant = gameState->GetCombatantByIndex(combatantIndices[i]);
+        unsigned char* partyBattleState;
+        if (partyCombatant == NULL || (partyBattleState = *(unsigned char**)((unsigned char*)partyCombatant + 0x13c)) == NULL) {
             continue;
         }
-        memset(&var5, 0, sizeof(var5));
-        var5.unknown_0_ = 0x78;
-        struct Struct_ov017_021c8758* var11 = &var5.unknown_4_;
-        var11->unknown_e_ = arg0;
-        var11->unknown_c_ = var4[var8];
-        var11->unknown_0_ = *(Vector3i*)(var10 + 0x10);
-        QueueOutgoingPacket_0205e330(var2, &var5, 0);
+        memset(&partyPacket, 0, sizeof(partyPacket));
+        partyPacket.kind_0_ = 0x78;
+        struct Struct_ov017_021c8758* partyBody = &partyPacket.body_4_;
+        partyBody->fieldMonsterId_e_ = fieldMonsterId;
+        partyBody->combatantIndex_c_ = combatantIndices[i];
+        partyBody->cellPosition_0_ = *(Vector3i*)(partyBattleState + 0x10);
+        QueueOutgoingPacket_0205e330(packetQueue, &partyPacket, 0);
     }
 
-    var7 = CollectEnemyCombatantIndices_ov000_0215eb1c(var3, var4, 8, 0x10);
-    for (int var12 = 0; var12 < var7; var12++) {
-        GameObject* var13 = var0->GetCombatantByIndex(var4[var12]);
-        unsigned char* var14;
-        if (var13 == NULL || (var14 = *(unsigned char**)((unsigned char*)var13 + 0x13c)) == NULL) {
+    combatantCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, combatantIndices, 8, 0x10);
+    for (int i = 0; i < combatantCount; i++) {
+        GameObject* enemyCombatant = gameState->GetCombatantByIndex(combatantIndices[i]);
+        unsigned char* enemyBattleState;
+        if (enemyCombatant == NULL || (enemyBattleState = *(unsigned char**)((unsigned char*)enemyCombatant + 0x13c)) == NULL) {
             continue;
         }
-        memset(&var6, 0, sizeof(var6));
-        var6.unknown_0_ = 0x78;
-        struct Struct_ov017_021c8758* var15 = &var6.unknown_4_;
-        var15->unknown_e_ = arg0;
-        var15->unknown_c_ = var4[var12];
-        var15->unknown_0_ = *(Vector3i*)(var14 + 0x10);
-        QueueOutgoingPacket_0205e330(var2, &var6, 0);
+        memset(&enemyPacket, 0, sizeof(enemyPacket));
+        enemyPacket.kind_0_ = 0x78;
+        struct Struct_ov017_021c8758* enemyBody = &enemyPacket.body_4_;
+        enemyBody->fieldMonsterId_e_ = fieldMonsterId;
+        enemyBody->combatantIndex_c_ = combatantIndices[i];
+        enemyBody->cellPosition_0_ = *(Vector3i*)(enemyBattleState + 0x10);
+        QueueOutgoingPacket_0205e330(packetQueue, &enemyPacket, 0);
     }
 }

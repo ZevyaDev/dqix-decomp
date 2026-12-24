@@ -8,17 +8,17 @@
 #endif
 
 struct Struct_ov004_0215eb40_2 {
-    unsigned short unknown_0_[7];
-    unsigned char unknown_e_[7];
-    unsigned char unknown_15_;
+    unsigned short skillEntryIds_0_[7];
+    unsigned char requiredSkillPoints_e_[7];
+    unsigned char entryCount_15_;
 };
 
 struct Struct_ov004_02170b90 {
-    struct Struct_ov004_0215eb40_2 unknown_0_[26];
+    struct Struct_ov004_0215eb40_2 skillSets_0_[26];
     unsigned char unknown_23c_;
-    unsigned char unknown_23d_;
-    unsigned char unknown_23e_;
-    unsigned char unknown_23f_;
+    unsigned char skillSetCount_23d_;
+    unsigned char highestSkill_23e_;
+    unsigned char pageCount_23f_;
 };
 
 struct Struct_0209a348 { void* pEntries_0_; void* unknown_4_; };
@@ -27,15 +27,15 @@ struct Struct_0209a670 { char unknown_0_[4]; int unknown_4_; };
 
 struct Struct_ov004_0215eb40_4 {
 #if defined(jpn)
-    unsigned short unknown_0_0_ : 12;
+    unsigned short id_0_0_ : 12;
     unsigned short unknown_1_4_ : 4;
 #else
-    unsigned short unknown_0_0_ : 11;
+    unsigned short id_0_0_ : 11;
     unsigned short unknown_1_3_ : 5;
 #endif
-    unsigned short unknown_2_;
-    unsigned int unknown_4_0_ : 5;
-    unsigned int unknown_4_5_ : 7;
+    unsigned short actionId_2_;
+    unsigned int skill_4_0_ : 5;
+    unsigned int requiredSkillPoints_4_5_ : 7;
     unsigned int unknown_5_4_ : 20;
     unsigned int unknown_8_;
 };
@@ -74,7 +74,7 @@ public:
     virtual ItemTable_0201099c_10* inline_ov004_0215eb40_59();
 };
 
-struct Struct_ov004_0215eb40_3 { unsigned char unknown_0_[0x454]; short unknown_454_[8]; };
+struct Struct_ov004_0215eb40_3 { unsigned char unknown_0_[0x454]; short heldItems_454_[8]; };
 struct Struct_0209a678_2 { unsigned char unknown_0_[0x464]; unsigned char skillPoints_464_[0x20]; };
 
 extern struct Struct_ov004_02170b90 data_ov004_02170b90[] __attribute__((aligned(4)));
@@ -94,141 +94,141 @@ extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_02
 extern "C" void* FindMenuObject_ov004_0215e47c(void*, int);
 extern "C" void func_ov004_0215ee90(void*);
 
-// USA: func_ov004_0215eb40
-extern "C" ARM void func_ov004_0215eb40(void* arg0) {
-    struct Struct_0209a348 var0;
-    GameState* var1;
-    unsigned char* var2;
-    unsigned char* var3;
-    BackgroundLoader* var4;
-    struct ItemTable_0201099c_10* var5;
-    int var6;
-    int var7;
-    short* var8;
-    int var9;
-    int var10;
-    int var11;
-    struct Struct_ov004_0215eb40_4* var12;
-    unsigned char var13[2];
+// USA: BuildLearnedSkillLists_ov004_0215eb40
+extern "C" ARM void BuildLearnedSkillLists_ov004_0215eb40(void* menu) {
+    struct Struct_0209a348 skillTable;
+    GameState* gameState;
+    unsigned char* member;
+    unsigned char* memberData;
+    BackgroundLoader* loader;
+    struct ItemTable_0201099c_10* itemTable;
+    int itemId;
+    int isHeld;
+    short* heldItems;
+    int i;
+    int entryCount;
+    int entryIndex;
+    struct Struct_ov004_0215eb40_4* skillEntry;
+    unsigned char lastSkillIndices[2];
 
     func_ov004_0215ee90(data_ov004_02170b90);
-    var1 = GameState::GetInstance();
-    var2 = (unsigned char*)(void*)GetPartyMemberBaseByIndex_0200ff1c(var1, *(int*)((char*)&data_ov004_021707e8 + 0x1c));
-    var3 = (unsigned char*)func_02053c6c(var2);
-    if (var2 == 0 || var3 == 0) {
+    gameState = GameState::GetInstance();
+    member = (unsigned char*)(void*)GetPartyMemberBaseByIndex_0200ff1c(gameState, *(int*)((char*)&data_ov004_021707e8 + 0x1c));
+    memberData = (unsigned char*)func_02053c6c(member);
+    if (member == 0 || memberData == 0) {
         return;
     }
-    var4 = BackgroundLoader::GetInstance();
-    var4->MaybeWaitIdle();
-    char* var14 = data_0212633c;
-    ClearSkillTable_0209a338((struct SkillTable_0200f3a4_8*)&var0);
-    LoadSkillTable_0209a348(&var0, var14);
-    GetParty_02010828(var1);
+    loader = BackgroundLoader::GetInstance();
+    loader->MaybeWaitIdle();
+    char* entries = data_0212633c;
+    ClearSkillTable_0209a338((struct SkillTable_0200f3a4_8*)&skillTable);
+    LoadSkillTable_0209a348(&skillTable, entries);
+    GetParty_02010828(gameState);
 
-    var5 = 0;
+    itemTable = 0;
     {
-        Struct_ov004_0215eb40* var15 = (Struct_ov004_0215eb40*)FindMenuObject_ov004_0215e47c(arg0, 0x8d);
-        if (var15 != 0) {
-            var5 = var15->inline_ov004_0215eb40_59();
+        Struct_ov004_0215eb40* itemTableObject = (Struct_ov004_0215eb40*)FindMenuObject_ov004_0215e47c(menu, 0x8d);
+        if (itemTableObject != 0) {
+            itemTable = itemTableObject->inline_ov004_0215eb40_59();
         }
     }
-    if (var5 == 0) {
+    if (itemTable == 0) {
         goto afterSlots;
     }
 
-    for (var6 = 0x56f9; var6 <= 0x5712; var6++) {
-        var7 = 0;
-        var8 = ((struct Struct_ov004_0215eb40_3*)*(void**)((char*)var2
+    for (itemId = 0x56f9; itemId <= 0x5712; itemId++) {
+        isHeld = 0;
+        heldItems = ((struct Struct_ov004_0215eb40_3*)*(void**)((char*)member
 #if defined(jpn)
-            + 0x144))->unknown_454_;
+            + 0x144))->heldItems_454_;
 #else
-            + 0x150))->unknown_454_;
+            + 0x150))->heldItems_454_;
 #endif
-        for (var9 = 0; var9 < 8; var9++) {
-            if (var8[var9] == var6) {
-                var7 = 1;
+        for (i = 0; i < 8; i++) {
+            if (heldItems[i] == itemId) {
+                isHeld = 1;
                 break;
             }
         }
-        struct ItemData_0201099c_9* var16 = FindItemData_020dedd0(var5, (short)var6);
-        if (var16 == 0) {
+        struct ItemData_0201099c_9* itemData = FindItemData_020dedd0(itemTable, (short)itemId);
+        if (itemData == 0) {
             continue;
         }
-        if (var16->unknown_8_4_ != 0x1f) {
+        if (itemData->unknown_8_4_ != 0x1f) {
             continue;
         }
-        if (var7) {
-            LearnSkillEntry_02083acc(var3, var16->unknown_14_);
+        if (isHeld) {
+            LearnSkillEntry_02083acc(memberData, itemData->unknown_14_);
         } else {
-            ClearLearnedSkillEntry_02083b28(var3, var16->unknown_14_);
+            ClearLearnedSkillEntry_02083b28(memberData, itemData->unknown_14_);
         }
     }
 
 afterSlots:
-    var13[0] = data_ov004_0216fdd0[0];
-    var13[1] = data_ov004_0216fdd0[1];
-    var10 = func_0209a670((struct Struct_0209a670*)&var0);
-    var12 = GetSkillTableEntry_0209a654((struct Struct_0209a654_2*)&var0, 0);
-    for (var11 = 0; var11 < var10; var12++, var11++) {
-        signed char var17 = var12->unknown_4_0_;
-        int var18 = (signed char)(var17 - 1);
-        if (var18 < 0) {
+    lastSkillIndices[0] = data_ov004_0216fdd0[0];
+    lastSkillIndices[1] = data_ov004_0216fdd0[1];
+    entryCount = func_0209a670((struct Struct_0209a670*)&skillTable);
+    skillEntry = GetSkillTableEntry_0209a654((struct Struct_0209a654_2*)&skillTable, 0);
+    for (entryIndex = 0; entryIndex < entryCount; skillEntry++, entryIndex++) {
+        signed char skill = skillEntry->skill_4_0_;
+        int skillIndex = (signed char)(skill - 1);
+        if (skillIndex < 0) {
             continue;
         }
-        unsigned short var19 = var12->unknown_0_0_;
-        bool var20 = HasLearnedSkillEntry_02083b00(var3, var19);
-        if (!var20) {
+        unsigned short skillEntryId = skillEntry->id_0_0_;
+        bool isLearned = HasLearnedSkillEntry_02083b00(memberData, skillEntryId);
+        if (!isLearned) {
             continue;
         }
-        unsigned char var21 = var12->unknown_4_5_;
-        unsigned char var22 = ((struct Struct_0209a678_2*)var3)->skillPoints_464_[var17];
-        int var23 = -1;
-        if ((int)var12->unknown_2_ > 0) {
-            var23 = 0;
-        } else if (var12->unknown_2_ == 0) {
-            if (var22 >= var21) {
-                var23 = 1;
+        unsigned char requiredSkillPoints = skillEntry->requiredSkillPoints_4_5_;
+        unsigned char skillPoints = ((struct Struct_0209a678_2*)memberData)->skillPoints_464_[skill];
+        int listIndex = -1;
+        if ((int)skillEntry->actionId_2_ > 0) {
+            listIndex = 0;
+        } else if (skillEntry->actionId_2_ == 0) {
+            if (skillPoints >= requiredSkillPoints) {
+                listIndex = 1;
             }
         }
-        if (var23 == -1) {
+        if (listIndex == -1) {
             continue;
         }
 
-        struct Struct_ov004_02170b90* var24 = &data_ov004_02170b90[var23];
-        unsigned char var25 = var21 ? var21 : 0x6e;
-        struct Struct_ov004_0215eb40_2* var26 = &var24->unknown_0_[var18];
-        unsigned short* var27 = var26->unknown_0_;
-        unsigned char* var28 = var26->unknown_e_;
-        unsigned char var29 = var26->unknown_15_;
-        int var30 = 0;
-        while (var30 < var29) {
-            if (var25 < *var28) {
+        struct Struct_ov004_02170b90* skillList = &data_ov004_02170b90[listIndex];
+        unsigned char sortSkillPoints = requiredSkillPoints ? requiredSkillPoints : 0x6e;
+        struct Struct_ov004_0215eb40_2* skillSet = &skillList->skillSets_0_[skillIndex];
+        unsigned short* insertedId = skillSet->skillEntryIds_0_;
+        unsigned char* insertedSkillPoints = skillSet->requiredSkillPoints_e_;
+        unsigned char setEntryCount = skillSet->entryCount_15_;
+        int insertIndex = 0;
+        while (insertIndex < setEntryCount) {
+            if (sortSkillPoints < *insertedSkillPoints) {
                 break;
             }
-            var30++;
-            var27++;
-            var28++;
+            insertIndex++;
+            insertedId++;
+            insertedSkillPoints++;
         }
-        int var31 = var29 - var30;
-        if (var31 > 0) {
-            memmove(var27 + 1, var27, var31 * sizeof(*var27));
-            memmove(var28 + 1, var28, var31);
+        int movedCount = setEntryCount - insertIndex;
+        if (movedCount > 0) {
+            memmove(insertedId + 1, insertedId, movedCount * sizeof(*insertedId));
+            memmove(insertedSkillPoints + 1, insertedSkillPoints, movedCount);
         }
-        *var27 = var19;
-        *var28 = var25;
-        var26->unknown_15_ = var26->unknown_15_ + 1;
-        if ((signed char)var13[var23] == var18) {
+        *insertedId = skillEntryId;
+        *insertedSkillPoints = sortSkillPoints;
+        skillSet->entryCount_15_ = skillSet->entryCount_15_ + 1;
+        if ((signed char)lastSkillIndices[listIndex] == skillIndex) {
             continue;
         }
-        var13[var23] = var18;
-        var24->unknown_23d_ = var24->unknown_23d_ + 1;
-        if (var24->unknown_23d_ & 1) {
-            var24->unknown_23f_ = var24->unknown_23f_ + 1;
+        lastSkillIndices[listIndex] = skillIndex;
+        skillList->skillSetCount_23d_ = skillList->skillSetCount_23d_ + 1;
+        if (skillList->skillSetCount_23d_ & 1) {
+            skillList->pageCount_23f_ = skillList->pageCount_23f_ + 1;
         }
-        if (var24->unknown_23e_ < var17) {
-            var24->unknown_23e_ = var17;
+        if (skillList->highestSkill_23e_ < skill) {
+            skillList->highestSkill_23e_ = skill;
         }
     }
 
-    var4->RemoveLock();
+    loader->RemoveLock();
 }

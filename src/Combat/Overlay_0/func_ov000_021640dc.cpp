@@ -20,7 +20,7 @@ extern "C" void func_ov017_021c8b78(unsigned short arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov000_0215f03c(struct Struct_02000c9c_33* arg0);
 extern "C" void func_ov000_021663a0(struct Struct_ov000_021640dc_4* arg0);
-extern "C" void func_ov000_02164d74(struct Struct_ov000_021640dc_4* arg0);
+extern "C" void SetUpCombatants_ov000_02164d74(struct Struct_ov000_021640dc_4* battleScene);
 extern "C" void func_ov000_021674f4(unsigned char* arg0, int arg1);
 extern "C" unsigned char* func_0208a9b4(void);
 extern "C" void func_0208b4c0(unsigned char* arg0);
@@ -30,7 +30,7 @@ extern "C" void RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(void* battleUI
 
 struct Struct_ov000_021640dc {
     unsigned char unknown_0_;
-    unsigned char unknown_1_0_ : 4;
+    unsigned char aliveEnemyCount_1_0_ : 4;
     unsigned char unknown_1_4_ : 4;
 };
 
@@ -41,22 +41,22 @@ struct Struct_02000c9c_33 {
 
 struct Struct_ov000_021640dc_2 {
     char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     char unknown_a_[2];
-    int unknown_c_;
+    int scriptedBattleId_c_;
     char unknown_10_[0x2a - 0x10];
-    signed char unknown_2a_;
+    signed char ownerObjectIndex_2a_;
     char unknown_2b_;
-    int unknown_2c_;
-    int unknown_30_;
+    int isJoiningLate_2c_;
+    int isLateJoinPending_30_;
 };
 
 struct Struct_ov000_021640dc_3 {
     char unknown_0_[0x1b];
-    signed char unknown_1b_;
+    signed char ownerObjectIndex_1b_;
     char unknown_1c_[4];
-    int unknown_20_;
-    unsigned short unknown_24_;
+    int scriptedBattleId_20_;
+    unsigned short fieldMonsterId_24_;
 };
 
 struct Struct_ov000_021640dc_4 {
@@ -72,13 +72,13 @@ struct Struct_ov000_021640dc_4 {
 #else
     char unknown_2a4_[0x3760 - 0x2a4];
 #endif
-    struct Struct_ov000_021640dc_3 unknown_3760_;
+    struct Struct_ov000_021640dc_3 battleUI_3760_;
 #if defined(jpn)
     char unknown_3744_[0x56b0 - 0x3744];
 #else
     char unknown_3788_[0x54bc - 0x3788];
 #endif
-    unsigned char unknown_54bc_;
+    unsigned char aliveEnemyCount_54bc_;
 };
 
 static inline void inline_ov000_02163db4(unsigned char* arg0, unsigned char arg1) {
@@ -89,46 +89,46 @@ static inline struct Struct_ov000_021640dc* inline_ov000_021640dc(struct Struct_
     return &arg0->unknown_81b0_;
 }
 
-// USA: func_ov000_021640dc
-extern "C" ARM void func_ov000_021640dc(struct Struct_ov000_021640dc_4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    if (var1->unknown_42e2_ != 0) {
-        SetBattleSceneFlags_ov000_02160fa8(arg0, 0x2000000);
+// USA: FinishBattleSetup_ov000_021640dc
+extern "C" ARM void FinishBattleSetup_ov000_021640dc(struct Struct_ov000_021640dc_4* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    if (gameResources->unknown_42e2_ != 0) {
+        SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
         return;
     }
-    struct Struct_ov000_021640dc_2* var2 = arg0->pBattleSetup_2a0_;
-    int var3 = RemoveDepartedPlayer_ov017_02195658(var1);
-    if (IsPartyMemberInBattle_020a35e0((unsigned char*)var2, var3)) {
-        if (var2->unknown_2a_ == var3) {
-            SetBattleSceneFlags_ov000_02160fa8(arg0, 0x2000000);
-            func_ov017_021c8b78(var2->unknown_8_);
+    struct Struct_ov000_021640dc_2* battleSetup = battleScene->pBattleSetup_2a0_;
+    int departedMemberIndex = RemoveDepartedPlayer_ov017_02195658(gameResources);
+    if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, departedMemberIndex)) {
+        if (battleSetup->ownerObjectIndex_2a_ == departedMemberIndex) {
+            SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
+            func_ov017_021c8b78(battleSetup->fieldMonsterId_8_);
         }
-        inline_ov000_02163db4((unsigned char*)var2, var3);
+        inline_ov000_02163db4((unsigned char*)battleSetup, departedMemberIndex);
         return;
     }
-    if (!func_ov000_02160fd4(arg0, 4)) {
+    if (!func_ov000_02160fd4(battleScene, 4)) {
         return;
     }
-    if (!func_ov000_02160fd4(arg0, 0x200000)) {
+    if (!func_ov000_02160fd4(battleScene, 0x200000)) {
         return;
     }
-    if (arg0->pBattleSetup_2a0_->unknown_2a_ != GetProtagonistObjectIndex_020100a8(var0)) {
-        func_ov000_0215f03c(arg0->pBattle_29c_);
+    if (battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_ != GetProtagonistObjectIndex_020100a8(gameState)) {
+        func_ov000_0215f03c(battleScene->pBattle_29c_);
     }
-    func_ov000_021663a0(arg0);
-    func_ov000_02164d74(arg0);
-    arg0->pBattleSetup_2a0_->unknown_30_ = 0;
-    func_ov000_021674f4((unsigned char*)arg0, arg0->pBattleSetup_2a0_->unknown_2c_ == 0);
+    func_ov000_021663a0(battleScene);
+    SetUpCombatants_ov000_02164d74(battleScene);
+    battleScene->pBattleSetup_2a0_->isLateJoinPending_30_ = 0;
+    func_ov000_021674f4((unsigned char*)battleScene, battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ == 0);
     func_0208b4c0(func_0208a9b4());
-    SetBattleSceneState_ov000_02160d80(arg0, 7);
-    SetBattleSceneFlags_ov000_02160fa8(arg0, 0x10000);
-    SetBattleSceneFlags_ov000_02160fa8(arg0, 0x40000000);
-    arg0->unknown_3760_.unknown_24_ = arg0->pBattleSetup_2a0_->unknown_8_;
-    arg0->unknown_54bc_ = inline_ov000_021640dc(arg0->pBattle_29c_)->unknown_1_0_;
-    arg0->unknown_3760_.unknown_20_ = arg0->pBattleSetup_2a0_->unknown_c_;
-    arg0->unknown_3760_.unknown_1b_ = arg0->pBattleSetup_2a0_->unknown_2a_;
-    func_ov000_021750e4(&arg0->unknown_3760_);
-    RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(&arg0->unknown_3760_);
-    ClearFlags00(var1, 0x10);
+    SetBattleSceneState_ov000_02160d80(battleScene, 7);
+    SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x10000);
+    SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x40000000);
+    battleScene->battleUI_3760_.fieldMonsterId_24_ = battleScene->pBattleSetup_2a0_->fieldMonsterId_8_;
+    battleScene->aliveEnemyCount_54bc_ = inline_ov000_021640dc(battleScene->pBattle_29c_)->aliveEnemyCount_1_0_;
+    battleScene->battleUI_3760_.scriptedBattleId_20_ = battleScene->pBattleSetup_2a0_->scriptedBattleId_c_;
+    battleScene->battleUI_3760_.ownerObjectIndex_1b_ = battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_;
+    func_ov000_021750e4(&battleScene->battleUI_3760_);
+    RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(&battleScene->battleUI_3760_);
+    ClearFlags00(gameResources, 0x10);
 }

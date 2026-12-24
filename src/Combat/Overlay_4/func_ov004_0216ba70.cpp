@@ -28,28 +28,28 @@ public:
     virtual void inline_ov004_0216ba70_17();
     virtual void inline_ov004_0216ba70_18(int arg0);
     char unknown_4_[0x1c];
-    void* unknown_20_;
+    void* pText_20_;
 };
 
 struct Struct_ov004_0216ba70_2 {
     char unknown_0_[0x30];
-    unsigned char unknown_30_;
-    unsigned char unknown_31_;
-    unsigned short unknown_32_;
+    unsigned char vocation_30_;
+    unsigned char revocationCount_31_;
+    unsigned short level_32_;
 };
 
 struct Struct_ov004_0216ba70_3 {
-    Struct_ov004_0216ba70_2 unknown_0_[4];
-    int unknown_d0_;
-    unsigned char unknown_d4_;
-    unsigned char unknown_d5_;
-    unsigned char unknown_d6_;
-    unsigned char unknown_d7_;
+    Struct_ov004_0216ba70_2 members_0_[4];
+    int returnZoneId_d0_;
+    unsigned char memberCount_d4_;
+    unsigned char hasTitleStar_d5_;
+    unsigned char storyChapter_d6_;
+    unsigned char isStartingInEvent_d7_;
 };
 
 struct Struct_ov004_0216ba70_4 {
     char unknown_0_[0x4000];
-    Struct_ov004_0216ba70_3 unknown_4000_;
+    Struct_ov004_0216ba70_3 saveSummary_4000_;
 };
 
 struct Struct_ov004_0216ba70_5 {
@@ -87,9 +87,9 @@ extern "C" int GetMenuTextLabelWidth_ov004_0216af24(void* menu, short id);
 extern Struct_ov004_02171034 data_ov004_02171034;
 
 static inline Struct_ov004_0216ba70_3* inline_ov004_0216ba70_27(GameState* arg0) {
-    return &((Struct_ov004_0216ba70_5*)arg0)->unknown_3e80_.unknown_4000_;
+    return &((Struct_ov004_0216ba70_5*)arg0)->unknown_3e80_.saveSummary_4000_;
 }
-struct Struct_ov004_0217017a { short unknown_0_; short unknown_2_; };
+struct Struct_ov004_0217017a { short y_0_; short height_2_; };
 extern Struct_ov004_0217017a data_ov004_0217017a[];
 
 static inline void inline_ov004_0216ba70_28(Struct_ov004_0216ba70* arg0, int arg1) {
@@ -142,221 +142,221 @@ static inline void inline_ov004_0216ba70_67(void* arg0) {
     inline_ov004_0216ba70_66(arg0, FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x37));
 }
 
-// USA: func_ov004_0216ba70
-extern "C" ARM int func_ov004_0216ba70(void* arg0) {
-    int var0;
-    int var1;
-    int var2;
-    int var3;
-    Struct_ov004_0216ba70_3* var4;
-    GameState* var5;
-    Struct_ov004_0216ba70_3* var6;
-    Type_ov004_0216ba70 var7;
+// USA: ShowAdventureLog_ov004_0216ba70
+extern "C" ARM int ShowAdventureLog_ov004_0216ba70(void* menu) {
+    int memberCount;
+    int i;
+    int titleWidth;
+    int yOffset;
+    Struct_ov004_0216ba70_3* saveSummary;
+    GameState* gameState;
+    Struct_ov004_0216ba70_3* titleSummary;
+    Type_ov004_0216ba70 revocationPosition;
 
-    var4 = &((Struct_ov004_0216ba70_5*)GameState::GetInstance())->unknown_3e80_.unknown_4000_;
-    var0 = var4->unknown_d4_;
+    saveSummary = &((Struct_ov004_0216ba70_5*)GameState::GetInstance())->unknown_3e80_.saveSummary_4000_;
+    memberCount = saveSummary->memberCount_d4_;
 
-    var5 = GameState::GetInstance();
-    var6 = inline_ov004_0216ba70_27(var5);
+    gameState = GameState::GetInstance();
+    titleSummary = inline_ov004_0216ba70_27(gameState);
 
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x37, 2, 0xd3, 6, 0x46, 4, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x37, 2, 0xd3, 6, 0x46, 4, 0xa, 1);
 
-    var2 = GetMenuTextLabelWidth_ov004_0216af24(arg0, 0x37);
+    titleWidth = GetMenuTextLabelWidth_ov004_0216af24(menu, 0x37);
 
-    Struct_ov004_0216ba70* var8 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x37);
-    if (var8) {
-        inline_ov004_0216ba70_28(var8, ((0xd0 - var2) >> 1) << 12);
+    Struct_ov004_0216ba70* titleLabel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x37);
+    if (titleLabel) {
+        inline_ov004_0216ba70_28(titleLabel, ((0xd0 - titleWidth) >> 1) << 12);
     }
 
-    if (var6->unknown_d5_ != 0) {
-        inline_ov004_0216ba70_67(arg0);
+    if (titleSummary->hasTitleStar_d5_ != 0) {
+        inline_ov004_0216ba70_67(menu);
     }
 
-    AddMenuFilledRect_ov004_0216b120(arg0, 0x28, 2, 0xd3, 2, 0x10, 0xcb, 1);
+    AddMenuFilledRect_ov004_0216b120(menu, 0x28, 2, 0xd3, 2, 0x10, 0xcb, 1);
 
     {
-    int var12 = 0;
-    if (func_0200fb08((struct Struct_02000c9c_8*)var5) == 4 ||
-        func_0200fb08((struct Struct_02000c9c_8*)var5) == 2) {
-        var12 = 2;
+    int languageXOffset = 0;
+    if (func_0200fb08((struct Struct_02000c9c_8*)gameState) == 4 ||
+        func_0200fb08((struct Struct_02000c9c_8*)gameState) == 2) {
+        languageXOffset = 2;
     }
-    var3 = 0;
+    yOffset = 0;
 
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x38, 2, 0xd3, 0x3e7, 7, var3 + 0x13, 0xa, 1);
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x39, 2, 0xd3, 0x3e7, 0x57, var3 + 0x13, 0xa, 1);
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x3a, 2, 0xd3, 0x15, 0xa8 - var12, var3 + 0x13, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x38, 2, 0xd3, 0x3e7, 7, yOffset + 0x13, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x39, 2, 0xd3, 0x3e7, 0x57, yOffset + 0x13, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x3a, 2, 0xd3, 0x15, 0xa8 - languageXOffset, yOffset + 0x13, 0xa, 1);
 
-    Struct_ov004_0216ba70* var13 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x3a);
-    if (var13) {
-        var13->unknown_20_ = (void*)((int)GetGameString((eGameString)(0x3f3)));
+    Struct_ov004_0216ba70* firstLevelCaption = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x3a);
+    if (firstLevelCaption) {
+        firstLevelCaption->pText_20_ = (void*)((int)GetGameString((eGameString)(0x3f3)));
     }
 
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x47, 2, 0xd3, 0x3e7, 0xa1, var3 + 0x13, 8, 1);
-    AddMenuNumberLabel_ov004_0216b06c(arg0, 0x96, 2, 0xd3, 0xbe, var3 + 0x13, 8, 2, 0);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x47, 2, 0xd3, 0x3e7, 0xa1, yOffset + 0x13, 8, 1);
+    AddMenuNumberLabel_ov004_0216b06c(menu, 0x96, 2, 0xd3, 0xbe, yOffset + 0x13, 8, 2, 0);
 
-    var3 += 0xc;
-    if (var0 > 1) {
-        switch (var0) {
-        case 2: var3 += 2; break;
-        case 3: var3 += 1; break;
+    yOffset += 0xc;
+    if (memberCount > 1) {
+        switch (memberCount) {
+        case 2: yOffset += 2; break;
+        case 3: yOffset += 1; break;
         }
 
-        int var14 = 0x3f3 - 0xc;
-        for (var1 = 1; var1 < var0; var1++) {
-            int var15 = var1 + var1 * 2;
-            AddMenuTextLabel_ov004_0216afb0(arg0, var15 + 0x38, 2, 0xd3, var14, 7, var3 + 0x13, 0xa, 1);
-            AddMenuTextLabel_ov004_0216afb0(arg0, var15 + 0x39, 2, 0xd3, var14, 0x57, var3 + 0x13, 0xa, 1);
-            AddMenuTextLabel_ov004_0216afb0(arg0, var15 + 0x3a, 2, 0xd3, 0x15, 0xa8 - var12, var3 + 0x13, 0xa, 1);
+        int emptyStringId = 0x3f3 - 0xc;
+        for (i = 1; i < memberCount; i++) {
+            int labelIdOffset = i + i * 2;
+            AddMenuTextLabel_ov004_0216afb0(menu, labelIdOffset + 0x38, 2, 0xd3, emptyStringId, 7, yOffset + 0x13, 0xa, 1);
+            AddMenuTextLabel_ov004_0216afb0(menu, labelIdOffset + 0x39, 2, 0xd3, emptyStringId, 0x57, yOffset + 0x13, 0xa, 1);
+            AddMenuTextLabel_ov004_0216afb0(menu, labelIdOffset + 0x3a, 2, 0xd3, 0x15, 0xa8 - languageXOffset, yOffset + 0x13, 0xa, 1);
 
-            Struct_ov004_0216ba70* var16 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), var15 + 0x3a);
-            if (var16) {
-                var16->unknown_20_ = (void*)((int)GetGameString((eGameString)(0x3f3)));
+            Struct_ov004_0216ba70* levelCaption = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), labelIdOffset + 0x3a);
+            if (levelCaption) {
+                levelCaption->pText_20_ = (void*)((int)GetGameString((eGameString)(0x3f3)));
             }
 
-            AddMenuTextLabel_ov004_0216afb0(arg0, var1 + 0x47, 2, 0xd3, var14, 0xa1, var3 + 0x13, 8, 1);
-            AddMenuNumberLabel_ov004_0216b06c(arg0, var1 + 0x96, 2, 0xd3, 0xbe, var3 + 0x13, 8, 2, 0);
+            AddMenuTextLabel_ov004_0216afb0(menu, i + 0x47, 2, 0xd3, emptyStringId, 0xa1, yOffset + 0x13, 8, 1);
+            AddMenuNumberLabel_ov004_0216b06c(menu, i + 0x96, 2, 0xd3, 0xbe, yOffset + 0x13, 8, 2, 0);
 
-            var3 += 0xc;
+            yOffset += 0xc;
         }
-        if (var0 == 4) var3 -= 1;
+        if (memberCount == 4) yOffset -= 1;
     }
 
-    AddMenuFilledRect_ov004_0216b120(arg0, 0x29, 2, 0xd3, 2, var3 + 0x14, 0xcb, 1);
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x44, 2, 0xd3, 0x13, 7, var3 + 0x17, 0xa, 1);
+    AddMenuFilledRect_ov004_0216b120(menu, 0x29, 2, 0xd3, 2, yOffset + 0x14, 0xcb, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x44, 2, 0xd3, 0x13, 7, yOffset + 0x17, 0xa, 1);
 
     if (data_ov004_02171034.unknown_8_ != 0) {
-        AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9a, 2, 0xd3, 0x92, var3 + 0x18, 8, 4, 0);
-        AddMenuTextLabel_ov004_0216afb0(arg0, 0x4f, 2, 0xd3, 0x34, 0x98, var3 + 0x18, 0xa, 1);
+        AddMenuNumberLabel_ov004_0216b06c(menu, 0x9a, 2, 0xd3, 0x92, yOffset + 0x18, 8, 4, 0);
+        AddMenuTextLabel_ov004_0216afb0(menu, 0x4f, 2, 0xd3, 0x34, 0x98, yOffset + 0x18, 0xa, 1);
     }
-    AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9b, 2, 0xd3, 0xa8, var3 + 0x18, 8, 2, 1);
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x50, 2, 0xd3, 0x34, 0xad, var3 + 0x18, 0xa, 1);
-    AddMenuNumberLabel_ov004_0216b06c(arg0, 0x9c, 2, 0xd3, 0xbd, var3 + 0x18, 8, 2, 1);
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x45, 2, 0xd3, 0x14, 7, var3 + 0x22, 0xa, 1);
-    AddMenuTextLabel_ov004_0216afb0(arg0, 0x46, 2, 0xd3, 0x3e7, 0xbd, var3 + 0x22, 0xa, 1);
+    AddMenuNumberLabel_ov004_0216b06c(menu, 0x9b, 2, 0xd3, 0xa8, yOffset + 0x18, 8, 2, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x50, 2, 0xd3, 0x34, 0xad, yOffset + 0x18, 0xa, 1);
+    AddMenuNumberLabel_ov004_0216b06c(menu, 0x9c, 2, 0xd3, 0xbd, yOffset + 0x18, 8, 2, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x45, 2, 0xd3, 0x14, 7, yOffset + 0x22, 0xa, 1);
+    AddMenuTextLabel_ov004_0216afb0(menu, 0x46, 2, 0xd3, 0x3e7, 0xbd, yOffset + 0x22, 0xa, 1);
     }
 
-    for (int var17 = 0; var17 < var0; var17++) {
-        void* var18 = GetMenuObjectList_ov011_021849c8(arg0);
-        Struct_ov004_0216ba70* var19 = FindMenuObjectById_ov023_021f6880(var18, var17 * 3 + 0x38);
-        if (var19) {
-            var19->unknown_20_ = &var4->unknown_0_[var17];
+    for (int j = 0; j < memberCount; j++) {
+        void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+        Struct_ov004_0216ba70* nameLabel = FindMenuObjectById_ov023_021f6880(objectList, j * 3 + 0x38);
+        if (nameLabel) {
+            nameLabel->pText_20_ = &saveSummary->members_0_[j];
         }
 
-        int var20 = var4->unknown_0_[var17].unknown_30_;
-        if (var20 >= 0 && var20 < 0xd) {
-            int var21 = 0x3e7;
-            if (var20 != 0) var21 = (short)(var20 + 6);
-            unsigned char var22 = inline_ov004_0216ba70_27(GameState::GetInstance())->unknown_d6_;
-            if (var22 == 1) var21 = 0x46;
-            func_ov004_0216aed0(arg0, var17 * 3 + 0x39, var21, 0);
+        int vocation = saveSummary->members_0_[j].vocation_30_;
+        if (vocation >= 0 && vocation < 0xd) {
+            int vocationStringId = 0x3e7;
+            if (vocation != 0) vocationStringId = (short)(vocation + 6);
+            unsigned char storyChapter = inline_ov004_0216ba70_27(GameState::GetInstance())->storyChapter_d6_;
+            if (storyChapter == 1) vocationStringId = 0x46;
+            func_ov004_0216aed0(menu, j * 3 + 0x39, vocationStringId, 0);
         }
 
-        int var23 = var4->unknown_0_[var17].unknown_31_;
-        if (var23 >= 0 && var23 <= 0xa) {
-            int var24 = 0x3e7;
-            if (var23 != 0) var24 = (short)(var23 + 0x15);
-            func_ov004_0216aed0(arg0, var17 + 0x47, var24, 0);
+        int revocationCount = saveSummary->members_0_[j].revocationCount_31_;
+        if (revocationCount >= 0 && revocationCount <= 0xa) {
+            int revocationStringId = 0x3e7;
+            if (revocationCount != 0) revocationStringId = (short)(revocationCount + 0x15);
+            func_ov004_0216aed0(menu, j + 0x47, revocationStringId, 0);
         }
 
-        int var25 = (unsigned int)var17 * 3 + 0x39;
-        int var26 = GetMenuTextLabelWidth_ov004_0216af24(arg0, var25);
-        Struct_ov004_0216ba70* var27 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), var25);
-        if (var27) {
-            const Type_ov004_0216ba70& var28 = var27->inline_ov004_0216ba70_29();
-            *(Vector3i*)((int*)&var7) = *(Vector3i const*)((int*)&var28);
-            var7.x = var7.x + ((var26 + 2) << 12);
+        int vocationLabelId = (unsigned int)j * 3 + 0x39;
+        int vocationWidth = GetMenuTextLabelWidth_ov004_0216af24(menu, vocationLabelId);
+        Struct_ov004_0216ba70* vocationLabel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), vocationLabelId);
+        if (vocationLabel) {
+            const Type_ov004_0216ba70& vocationPosition = vocationLabel->inline_ov004_0216ba70_29();
+            *(Vector3i*)((int*)&revocationPosition) = *(Vector3i const*)((int*)&vocationPosition);
+            revocationPosition.x = revocationPosition.x + ((vocationWidth + 2) << 12);
 
-            Struct_ov004_0216ba70* var29 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), var17 + 0x47);
-            if (var29) {
-                var29->inline_ov004_0216ba70_26(&var7);
-                unsigned char var30 = var4->unknown_0_[var17].unknown_31_;
-                if (var30 == 0xa) {
-                    var29->inline_ov004_0216ba70_16(0xd);
-                } else if (var30 != 0) {
-                    var29->inline_ov004_0216ba70_16(5);
+            Struct_ov004_0216ba70* revocationLabel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), j + 0x47);
+            if (revocationLabel) {
+                revocationLabel->inline_ov004_0216ba70_26(&revocationPosition);
+                unsigned char colorRevocationCount = saveSummary->members_0_[j].revocationCount_31_;
+                if (colorRevocationCount == 0xa) {
+                    revocationLabel->inline_ov004_0216ba70_16(0xd);
+                } else if (colorRevocationCount != 0) {
+                    revocationLabel->inline_ov004_0216ba70_16(5);
                 }
             }
         }
 
-        unsigned short var31 = var4->unknown_0_[var17].unknown_32_;
-        Struct_ov004_0216ba70* var32 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), var17 + 0x96);
-        if (var32) {
-            var32->inline_ov004_0216ba70_18(var31);
+        unsigned short level = saveSummary->members_0_[j].level_32_;
+        Struct_ov004_0216ba70* levelNumber = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), j + 0x96);
+        if (levelNumber) {
+            levelNumber->inline_ov004_0216ba70_18(level);
         }
     }
 
-    int var33 = var4->unknown_d0_;
-    int var34 = 0;
-    if (var33 >= 1100 && var33 < 1200) var34 = 1;
-    else if (var33 >= 100 && var33 < 200) var34 = 2;
-    else if (var33 >= 1200 && var33 < 1300) var34 = 3;
-    else if (var33 >= 1300 && var33 < 1400) var34 = 4;
-    else if (var33 >= 4200 && var33 < 4300) var34 = 5;
-    else if (var33 >= 1500 && var33 < 1600) var34 = 6;
-    else if (var33 >= 5800 && var33 < 5900) var34 = 7;
-    else if (var33 >= 1800 && var33 < 1900) var34 = 8;
-    else if (var33 >= 1900 && var33 < 2000) var34 = 9;
-    else if (var33 >= 200 && var33 < 300) var34 = 0xa;
-    else if (var33 >= 2100 && var33 < 2200) var34 = 0xb;
-    else if (var33 >= 2000 && var33 < 2100) var34 = 0xc;
-    else if (var33 >= 2200 && var33 < 2300) var34 = 0xd;
-    else if (var33 >= 2300 && var33 < 2400) var34 = 0xe;
-    else if (var33 >= 5700 && var33 < 5800) var34 = 0xf;
-    else if (var33 >= 400 && var33 < 500) var34 = 0x10;
+    int returnZoneId = saveSummary->returnZoneId_d0_;
+    int locationIndex = 0;
+    if (returnZoneId >= 1100 && returnZoneId < 1200) locationIndex = 1;
+    else if (returnZoneId >= 100 && returnZoneId < 200) locationIndex = 2;
+    else if (returnZoneId >= 1200 && returnZoneId < 1300) locationIndex = 3;
+    else if (returnZoneId >= 1300 && returnZoneId < 1400) locationIndex = 4;
+    else if (returnZoneId >= 4200 && returnZoneId < 4300) locationIndex = 5;
+    else if (returnZoneId >= 1500 && returnZoneId < 1600) locationIndex = 6;
+    else if (returnZoneId >= 5800 && returnZoneId < 5900) locationIndex = 7;
+    else if (returnZoneId >= 1800 && returnZoneId < 1900) locationIndex = 8;
+    else if (returnZoneId >= 1900 && returnZoneId < 2000) locationIndex = 9;
+    else if (returnZoneId >= 200 && returnZoneId < 300) locationIndex = 0xa;
+    else if (returnZoneId >= 2100 && returnZoneId < 2200) locationIndex = 0xb;
+    else if (returnZoneId >= 2000 && returnZoneId < 2100) locationIndex = 0xc;
+    else if (returnZoneId >= 2200 && returnZoneId < 2300) locationIndex = 0xd;
+    else if (returnZoneId >= 2300 && returnZoneId < 2400) locationIndex = 0xe;
+    else if (returnZoneId >= 5700 && returnZoneId < 5800) locationIndex = 0xf;
+    else if (returnZoneId >= 400 && returnZoneId < 500) locationIndex = 0x10;
 
-    int var35 = -1;
-    switch (var34) {
-    case 0: var35 = 0x24; break;
-    case 1: var35 = 0x25; break;
-    case 2: var35 = 0x26; break;
-    case 3: var35 = 0x27; break;
-    case 4: var35 = 0x28; break;
-    case 5: var35 = 0x29; break;
-    case 6: var35 = 0x2a; break;
-    case 7: var35 = 0x2b; break;
-    case 8: var35 = 0x2c; break;
-    case 9: var35 = 0x2d; break;
-    case 0xa: var35 = 0x2e; break;
-    case 0xb: var35 = 0x2f; break;
-    case 0xc: var35 = 0x30; break;
-    case 0xd: var35 = 0x31; break;
-    case 0xe: var35 = 0x32; break;
-    case 0xf: var35 = 0x33; break;
-    case 0x10: var35 = 0x47; break;
+    int locationStringId = -1;
+    switch (locationIndex) {
+    case 0: locationStringId = 0x24; break;
+    case 1: locationStringId = 0x25; break;
+    case 2: locationStringId = 0x26; break;
+    case 3: locationStringId = 0x27; break;
+    case 4: locationStringId = 0x28; break;
+    case 5: locationStringId = 0x29; break;
+    case 6: locationStringId = 0x2a; break;
+    case 7: locationStringId = 0x2b; break;
+    case 8: locationStringId = 0x2c; break;
+    case 9: locationStringId = 0x2d; break;
+    case 0xa: locationStringId = 0x2e; break;
+    case 0xb: locationStringId = 0x2f; break;
+    case 0xc: locationStringId = 0x30; break;
+    case 0xd: locationStringId = 0x31; break;
+    case 0xe: locationStringId = 0x32; break;
+    case 0xf: locationStringId = 0x33; break;
+    case 0x10: locationStringId = 0x47; break;
     }
 
-    if (inline_ov004_0216ba70_27(GameState::GetInstance())->unknown_d7_ != 0) {
-        var35 = 0x2bc;
+    if (inline_ov004_0216ba70_27(GameState::GetInstance())->isStartingInEvent_d7_ != 0) {
+        locationStringId = 0x2bc;
     }
-    if (var35 >= 0) {
-        func_ov004_0216aed0(arg0, 0x46, var35, 1);
-    }
-
-    unsigned char var36;
-    unsigned char var37;
-    unsigned short var38;
-    var38 = data_ov004_02171034.unknown_8_;
-    var36 = data_ov004_02171034.unknown_6_;
-    var37 = data_ov004_02171034.unknown_7_;
-    if (var38 != 0) {
-        Struct_ov004_0216ba70* var39 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x9a);
-        if (var39) var39->inline_ov004_0216ba70_18(var38);
-    }
-    Struct_ov004_0216ba70* var40 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x9b);
-    if (var40) var40->inline_ov004_0216ba70_18(var37);
-    Struct_ov004_0216ba70* var41 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x9c);
-    if (var41) var41->inline_ov004_0216ba70_18(var36);
-
-    void* var42 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd3);
-    func_ov023_021f8120(var42);
-
-    int var43 = data_ov004_02171034.unknown_c_;
-    if (var0 >= 1 && var0 <= 4) {
-        Struct_ov004_0217017a* var44 = &data_ov004_0217017a[var0 - 1];
-        DrawMenuWindow_ov023_021f7eb8(var42, arg0, var43, 6, var44->unknown_0_, 0x1a, var44->unknown_2_, 0, 1, 0);
+    if (locationStringId >= 0) {
+        func_ov004_0216aed0(menu, 0x46, locationStringId, 1);
     }
 
-    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
+    unsigned char playSeconds;
+    unsigned char playMinutes;
+    unsigned short playHours;
+    playHours = data_ov004_02171034.unknown_8_;
+    playSeconds = data_ov004_02171034.unknown_6_;
+    playMinutes = data_ov004_02171034.unknown_7_;
+    if (playHours != 0) {
+        Struct_ov004_0216ba70* hoursNumber = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x9a);
+        if (hoursNumber) hoursNumber->inline_ov004_0216ba70_18(playHours);
+    }
+    Struct_ov004_0216ba70* minutesNumber = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x9b);
+    if (minutesNumber) minutesNumber->inline_ov004_0216ba70_18(playMinutes);
+    Struct_ov004_0216ba70* secondsNumber = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x9c);
+    if (secondsNumber) secondsNumber->inline_ov004_0216ba70_18(playSeconds);
+
+    void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd3);
+    func_ov023_021f8120(window);
+
+    int characterDataOffset = data_ov004_02171034.unknown_c_;
+    if (memberCount >= 1 && memberCount <= 4) {
+        Struct_ov004_0217017a* windowSpan = &data_ov004_0217017a[memberCount - 1];
+        DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 6, windowSpan->y_0_, 0x1a, windowSpan->height_2_, 0, 1, 0);
+    }
+
+    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)menu);
     return 0;
 }
 #endif

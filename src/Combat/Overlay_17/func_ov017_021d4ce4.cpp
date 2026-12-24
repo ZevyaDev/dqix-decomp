@@ -19,7 +19,7 @@ struct ScriptFunction_ov017_021d4ce4_2 {
     int argCount_c_;
 };
 
-extern "C" void func_ov017_021d4e38(void* arg0, int arg1);
+extern "C" void RunScriptInstructions_ov017_021d4e38(void* scriptVM, int code);
 
 // USA: StartScriptEntry_ov017_021d4ce4
 extern "C" ARM int StartScriptEntry_ov017_021d4ce4(void* scriptVM, int entryId) {
@@ -65,7 +65,7 @@ extern "C" ARM int StartScriptEntry_ov017_021d4ce4(void* scriptVM, int entryId) 
     *(int*)(scriptVMBytes + 0x40) = 0;
     *(int*)(scriptVMBytes + 0x50) = 0;
 
-    func_ov017_021d4e38(scriptVMBytes, code);
+    RunScriptInstructions_ov017_021d4e38(scriptVMBytes, code);
 
     return (*(int*)(scriptVMBytes + 0x3c) == 0) ? 1 : 0;
 }

@@ -13,7 +13,7 @@ struct Struct_ov000_02161e30 {
 
 struct Struct_ov026_021daec8 {
     char unknown_0_[0x240];
-    Vector3fix unknown_240_;
+    Vector3fix lineupEye_240_;
 };
 
 struct Struct_02049b54_3 {
@@ -33,51 +33,51 @@ int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30*, short*, 
 void func_0203232c(int*, int);
 }
 
-// USA: func_ov026_021daec8
-extern "C" ARM void func_ov026_021daec8(Struct_ov000_02161e30* arg0, Struct_ov026_021daec8* arg1, int arg2) {
-    short var0[8];
-    GameState* var1 = GameState::GetInstance();
-    GetResources_0200fb8c((int*)var1);
+// USA: TurnEnemiesTowardCamera_ov026_021daec8
+extern "C" ARM void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30* battle, Struct_ov026_021daec8* battleCamera, int isAnimationStaggered) {
+    short enemyIndices[8];
+    GameState* gameState = GameState::GetInstance();
+    GetResources_0200fb8c((int*)gameState);
 
-    int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0, var0, 8, 0);
-    int var3 = 0;
-    Vector3fix var4 = arg1->unknown_240_;
-    int var5[8];
-    int var6 = var4.z;
+    int enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, enemyIndices, 8, 0);
+    int turnedEnemyCount = 0;
+    Vector3fix lineupEye = battleCamera->lineupEye_240_;
+    int turnedEnemyIndices[8];
+    int eyeZ = lineupEye.z;
 
-    for (int var7 = 0; var7 < var2; var7++) {
-        GameObject* var8 = GetEnemyByIndex_0200fea4(var1, var0[var7]);
-        if (var8 != NULL) {
-            Vector3fix var9;
-            __clear(&var9, sizeof(var9));
-            var9.z = var6;
+    for (int i = 0; i < enemyCount; i++) {
+        GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, enemyIndices[i]);
+        if (enemy != NULL) {
+            Vector3fix facedPoint;
+            __clear(&facedPoint, sizeof(facedPoint));
+            facedPoint.z = eyeZ;
 
-            Vector3fix var10 = GetCombatantLineupPosition_02049b54((Combatant_02049b54_2*)var8).unknown_0_;
-            var10.y = 0;
+            Vector3fix lineupPosition = GetCombatantLineupPosition_02049b54((Combatant_02049b54_2*)enemy).unknown_0_;
+            lineupPosition.y = 0;
 
-            Vector3fix var11;
-            Vector3fix_Subtract(&var9, &var10, &var11);
-            var11.y = 0;
-            Vector3fix_Normalize(&var11, &var11);
-            fix32_t var12 = fix32_Atan2(var11.x, var11.z);
-            SetFacingInstantly_02033874((Struct_02033834*)var8, var12);
+            Vector3fix direction;
+            Vector3fix_Subtract(&facedPoint, &lineupPosition, &direction);
+            direction.y = 0;
+            Vector3fix_Normalize(&direction, &direction);
+            fix32_t facing = fix32_Atan2(direction.x, direction.z);
+            SetFacingInstantly_02033874((Struct_02033834*)enemy, facing);
 
-            Vector3fix var13;
-            __clear(&var13, sizeof(var13));
-            var13.y = var12;
-            SetCombatantLineupFacing_02049bac((unsigned char*)var8, &var13.x);
+            Vector3fix rotation;
+            __clear(&rotation, sizeof(rotation));
+            rotation.y = facing;
+            SetCombatantLineupFacing_02049bac((unsigned char*)enemy, &rotation.x);
 
-            var5[var3++] = var0[var7];
+            turnedEnemyIndices[turnedEnemyCount++] = enemyIndices[i];
         }
     }
 
-    if (arg2 && arg0->turnCount_8e20_ > 0) {
-        func_0203232c(var5, var3);
-        for (int var14 = 0; var14 < var3; var14++) {
-            GameObject* var15 = GetEnemyByIndex_0200fea4(var1, var5[var14]);
-            if (var15 != NULL && !var15->obj3D_.IsTransitioningAnimations() && !IsDead_02010088((Struct_02010088*)var15)) {
-                var15->obj3D_.SetNormalizedAnimationTime(0x1000 / var3 * var14);
-                var15->obj3D_.AdvanceAnimations();
+    if (isAnimationStaggered && battle->turnCount_8e20_ > 0) {
+        func_0203232c(turnedEnemyIndices, turnedEnemyCount);
+        for (int i = 0; i < turnedEnemyCount; i++) {
+            GameObject* animatedEnemy = GetEnemyByIndex_0200fea4(gameState, turnedEnemyIndices[i]);
+            if (animatedEnemy != NULL && !animatedEnemy->obj3D_.IsTransitioningAnimations() && !IsDead_02010088((Struct_02010088*)animatedEnemy)) {
+                animatedEnemy->obj3D_.SetNormalizedAnimationTime(0x1000 / turnedEnemyCount * i);
+                animatedEnemy->obj3D_.AdvanceAnimations();
             }
         }
     }

@@ -607,7 +607,7 @@ extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, in
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void ReserveOBJIndices_ov023_021f6bec(void* objectList, int isSubScreen, unsigned int firstIndex, unsigned int count);
 extern "C" void func_ov004_0215ee90(void* arg0);
-extern "C" void func_ov004_0215eb40(void* arg0);
+extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void* menu);
 extern "C" void LoadPartyMemberColors_020dc7e8(unsigned int destination, int partyMemberIndex);
 
 // USA: OpenAttributesScreen_ov004_0215f770
@@ -712,7 +712,7 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
     data_ov004_021707ef = 0x64;
     data_ov004_021707f1 = 0;
     data_ov004_021707ed = 0;
-    func_ov004_0215eb40(menu);
+    BuildLearnedSkillLists_ov004_0215eb40(menu);
     func_ov004_0215ef14();
 
     int shownMemberIndex;

@@ -11,13 +11,13 @@ extern "C" {
     void UpdateFieldMenuTask_ov017_021a5600(void*, void*);
     void func_ov017_021bf534(void*, void*);
     void func_ov017_021bacd8(void*, void*);
-    void func_ov017_021ba998(void*, void*);
+    void UpdateChurchTask_ov017_021ba998(void*, void*);
     void func_ov003_0217e3b8(void*, void*);
     void UpdateShopTask_ov017_021b2ce8(void*, void*);
     void UpdatePartyMemberModelLoadTask_ov017_021b2fac(void*, void*);
     void func_ov017_021b58b8(void*, void*);
     void UpdateBattleTransitionTask_ov017_021b6290(void*, void*);
-    void func_ov017_021b688c(void*, void*);
+    void UpdatePattyMenuTask_ov017_021b688c(void*, void*);
     void UpdateCompanionCreationTask_ov003_0217e6b0(void*, void*);
     void func_ov017_021aa41c(void*, void*);
     void func_ov017_021aa59c(void*, void*);
@@ -28,16 +28,16 @@ extern "C" {
     void UpdateFieldItemSpotPickupTask_ov017_021ae85c(void*, void*);
     void UpdatePlayerJoinTask_ov017_021af66c(void*, void*);
     void func_ov017_021b11d8(void*, void*);
-    void func_ov017_021c03a4(void*, void*);
+    void UpdateDefeatedMonsterListTask_ov017_021c03a4(void*, void*);
     void UpdateBattleRecordsTask_ov017_021c0850(void*, void*);
     void UpdateInnReceptionTask_ov003_0217ef58(void*, void*);
     void UpdateKrakPotTask_ov017_021b1564(void*, void*);
     void UpdateWirelessTask_ov017_021b1e24(void*, void*);
     void UpdateMenuTask_ov017_021b228c(void*, void*);
     void UpdateAbbeyTask_ov017_021c1404(void*, void*);
-    void func_ov017_021c17fc(void*, void*);
+    void UpdateProfileSettingsTask_ov017_021c17fc(void*, void*);
     void UpdateFieldObjectReloadTask_ov017_021c16cc(void*, void*);
-    void func_ov017_021bdc34(void*, void*);
+    void UpdateWingsAndHaloTask_ov017_021bdc34(void*, void*);
     void UpdateGrottoDiscoveryTask_ov017_021be0c4(void*, void*);
     void UpdateGrottoNamePopupTask_ov017_021bec00(void*, void*);
     void UpdateStopFollowingTreasureMapTask_ov017_021bf014(void*, void*);
@@ -50,10 +50,10 @@ extern "C" {
     void func_ov017_021aa1ac(void*, void*);
     void UpdateArrivalEffectTask_ov017_021a6648(void*, void*);
     void UpdateStarflightBoardingTask_ov017_021a6c2c(void*, void*);
-    void func_ov017_021a7378(void*, void*);
+    void UpdateStarflightPromptTask_ov017_021a7378(void*, void*);
     void UpdateItemTransferReceiveTask_ov017_021a7e14(void*, void*);
     void UpdateNPCCompanionLoadTask_ov017_021c1e6c(void*, void*);
-    void func_020d80b0(void*, void*);
+    void UpdateTreasureMapTask_020d80b0(void*, void*);
     void func_ov017_021c26ac(void*, void*);
     void func_ov017_021c2784(void*, void*);
     void func_ov017_021c2f3c(void*, void*);
@@ -111,7 +111,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021bacd8(task, queue);
         break;
     case 16:
-        func_ov017_021ba998(task, queue);
+        UpdateChurchTask_ov017_021ba998(task, queue);
         break;
     case 17:
         func_ov003_0217e3b8(task, queue);
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateBattleTransitionTask_ov017_021b6290(task, queue);
         break;
     case 23:
-        func_ov017_021b688c(task, queue);
+        UpdatePattyMenuTask_ov017_021b688c(task, queue);
         break;
     case 24:
         UpdateCompanionCreationTask_ov003_0217e6b0(task, queue);
@@ -177,7 +177,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021b11d8(task, queue);
         break;
     case 40:
-        func_ov017_021c03a4(task, queue);
+        UpdateDefeatedMonsterListTask_ov017_021c03a4(task, queue);
         break;
     case 41:
         UpdateBattleRecordsTask_ov017_021c0850(task, queue);
@@ -198,13 +198,13 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateAbbeyTask_ov017_021c1404(task, queue);
         break;
     case 47:
-        func_ov017_021c17fc(task, queue);
+        UpdateProfileSettingsTask_ov017_021c17fc(task, queue);
         break;
     case 48:
         UpdateFieldObjectReloadTask_ov017_021c16cc(task, queue);
         break;
     case 50:
-        func_ov017_021bdc34(task, queue);
+        UpdateWingsAndHaloTask_ov017_021bdc34(task, queue);
         break;
     case 51:
         UpdateGrottoDiscoveryTask_ov017_021be0c4(task, queue);
@@ -243,7 +243,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateStarflightBoardingTask_ov017_021a6c2c(task, queue);
         break;
     case 63:
-        func_ov017_021a7378(task, queue);
+        UpdateStarflightPromptTask_ov017_021a7378(task, queue);
         break;
     case 64:
         func_ov017_021a7b38((Struct_ov017_021a3544_2*)task, queue);
@@ -255,7 +255,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateNPCCompanionLoadTask_ov017_021c1e6c(task, queue);
         break;
     case 67:
-        func_020d80b0(task, queue);
+        UpdateTreasureMapTask_020d80b0(task, queue);
         break;
     case 68:
         func_ov017_021c26ac(task, queue);

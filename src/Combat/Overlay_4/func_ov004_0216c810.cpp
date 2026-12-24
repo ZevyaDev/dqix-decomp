@@ -31,21 +31,21 @@ public:
     virtual void inline_ov004_0216c810_20();
     virtual void inline_ov004_0216c810_21(int arg0);
     char unknown_4_[8];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
 };
 
 struct Struct_ov004_0216c810 {
     char unknown_0_[0x998];
     int isOpen_998_;
     char unknown_99c_[0x19af - 0x99c];
-    unsigned char unknown_19af_;
+    unsigned char isNextPageMarkerVisible_19af_;
     char unknown_19b0_[0x19ca - 0x19b0];
-    unsigned char unknown_19ca_;
+    unsigned char hasNextPageMarker_19ca_;
 };
 
 struct Struct_ov004_0216c810_2 {
     char unknown_0_[0x7f73];
-    unsigned char unknown_7f73_;
+    unsigned char titleCursorRow_7f73_;
 };
 
 struct Struct_ov004_02170174 {
@@ -54,13 +54,13 @@ struct Struct_ov004_02170174 {
 
 struct Struct_ov004_02171034_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    unsigned char unknown_4_;
+    unsigned char soundEffectVolumeLevel_1_;
+    unsigned char isReturningToTitle_2_;
+    unsigned char titleState_3_;
+    unsigned char musicVolumeLevel_4_;
     char unknown_5_[5];
-    unsigned short unknown_a_;
-    int unknown_c_;
+    unsigned short activeGridId_a_;
+    int characterDataOffset_c_;
 };
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
@@ -76,207 +76,207 @@ extern "C" Struct_ov004_0216c810* GetMessageWindow_020421a0();
 extern "C" void StartMessage_0204500c(Struct_ov004_0216c810* window, void* text, int arg2, int arg3);
 extern "C" void func_ov023_021f8120(void* arg0);
 extern "C" void DrawMenuWindow_ov023_021f7eb8(void* window, void* menu, int characterDataOffset, int x, int y, int width, int height, int palette, int isTransparent, int isFrameless);
-extern "C" void func_ov004_0216ba70(void* arg0);
+extern "C" void ShowAdventureLog_ov004_0216ba70(void* menu);
 
 extern char gMusicManager_02109bf4[];
 extern struct SoundEffectManager_02108760_2 gSoundEffectManager_02108760;
 extern Struct_ov004_02171034_2 data_ov004_02171034;
 extern Struct_ov004_02170174 data_ov004_02170174;
 
-// USA: func_ov004_0216c810
-extern "C" ARM int func_ov004_0216c810(void* arg0) {
-    GameState* var0;
-    Struct_ov004_0216c810_2* var1;
-    int var2;
-    int var3;
-    int var4;
-    Struct_ov004_0216c810_3* var5;
+// USA: OpenTitleMenu_ov004_0216c810
+extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
+    GameState* gameState;
+    Struct_ov004_0216c810_2* titleGameState;
+    int layout;
+    int iconYIndex;
+    int gridId;
+    Struct_ov004_0216c810_3* object;
 
     SetMusicVolumeLevel_0209ca70(gMusicManager_02109bf4, 3);
     SetSoundEffectVolumeLevel_0205e9f4(&gSoundEffectManager_02108760, 3);
-    data_ov004_02171034.unknown_4_ = 3;
-    data_ov004_02171034.unknown_1_ = 3;
-    data_ov004_02171034.unknown_a_ = 0;
-    if (data_ov004_02171034.unknown_3_ != 4) {
+    data_ov004_02171034.musicVolumeLevel_4_ = 3;
+    data_ov004_02171034.soundEffectVolumeLevel_1_ = 3;
+    data_ov004_02171034.activeGridId_a_ = 0;
+    if (data_ov004_02171034.titleState_3_ != 4) {
         PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)gMusicManager_02109bf4, 2);
     }
-    var0 = GameState::GetInstance();
-    GetParty_02010828(var0);
-    var2 = 0;
-    var3 = 0;
-    data_ov004_02171034.unknown_2_ = 0;
-    FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xb)->unknown_c_ |= 8;
+    gameState = GameState::GetInstance();
+    GetParty_02010828(gameState);
+    layout = 0;
+    iconYIndex = 0;
+    data_ov004_02171034.isReturningToTitle_2_ = 0;
+    FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xb)->flags_c_ |= 8;
 
-    if (data_ov004_02171034.unknown_3_ == 0) {
-        FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 1)->unknown_c_ |= 8;
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0xc9);
+    if (data_ov004_02171034.titleState_3_ == 0) {
+        FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 1)->flags_c_ |= 8;
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0xc9);
         return 0;
-    } else if (data_ov004_02171034.unknown_3_ == 1) {
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc);
-        if (var5) var5->unknown_c_ &= ~8;
-        var2 = 1;
-        var3 = 0;
-        var4 = 0x12e;
-        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_a_ = var4;
-        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
-        for (int var6 = 0; var6 < 3; var6++) {
-            SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var6 + 0x32, var6);
+    } else if (data_ov004_02171034.titleState_3_ == 1) {
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc);
+        if (object) object->flags_c_ &= ~8;
+        layout = 1;
+        iconYIndex = 0;
+        gridId = 0x12e;
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
+        data_ov004_02171034.activeGridId_a_ = gridId;
+        AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
+        for (int i = 0; i < 3; i++) {
+            SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, i + 0x32, i);
         }
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
-        if (var5) {
-            var5->inline_ov004_0216c810_7(8);
-            var5->inline_ov004_0216c810_21(8);
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x32);
+        if (object) {
+            object->inline_ov004_0216c810_7(8);
+            object->inline_ov004_0216c810_21(8);
         }
-        func_ov004_0216b20c(arg0, 0x33, 0x96, 0);
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x34);
-        if (var5) {
-            var5->inline_ov004_0216c810_7(0xa);
-            var5->inline_ov004_0216c810_21(0xa);
+        func_ov004_0216b20c(menu, 0x33, 0x96, 0);
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x34);
+        if (object) {
+            object->inline_ov004_0216c810_7(0xa);
+            object->inline_ov004_0216c810_21(0xa);
         }
-        var1 = (Struct_ov004_0216c810_2*)var0;
-        int var7 = var1->unknown_7f73_;
-        if (var7 > 0) {
-            Struct_ov004_0216c810_3* var8 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x12e);
-            Struct_ov004_0216c810_3* var9;
-            if (var8 == 0) {
-                var9 = 0;
-            } else if (func_ov023_021f6f10(var8) != 7) {
-                var9 = 0;
+        titleGameState = (Struct_ov004_0216c810_2*)gameState;
+        int savedCursorRow = titleGameState->titleCursorRow_7f73_;
+        if (savedCursorRow > 0) {
+            Struct_ov004_0216c810_3* gridObject = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x12e);
+            Struct_ov004_0216c810_3* grid;
+            if (gridObject == 0) {
+                grid = 0;
+            } else if (func_ov023_021f6f10(gridObject) != 7) {
+                grid = 0;
             } else {
-                var9 = var8;
+                grid = gridObject;
             }
-            if (var9) {
-                SetMenuGridCursorRow_ov023_021f9ba8(var9, var7);
+            if (grid) {
+                SetMenuGridCursorRow_ov023_021f9ba8(grid, savedCursorRow);
             }
-            var1->unknown_7f73_ = 0;
+            titleGameState->titleCursorRow_7f73_ = 0;
         }
-    } else if (data_ov004_02171034.unknown_3_ == 2) {
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc);
-        if (var5) var5->unknown_c_ &= ~8;
-        var2 = 2;
-        var3 = 0;
-        var4 = 0x12d;
-        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_a_ = var4;
-        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
-        for (int var10 = 0; var10 < 2; var10++) {
-            SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var10 + 0x32, var10);
+    } else if (data_ov004_02171034.titleState_3_ == 2) {
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc);
+        if (object) object->flags_c_ &= ~8;
+        layout = 2;
+        iconYIndex = 0;
+        gridId = 0x12d;
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
+        data_ov004_02171034.activeGridId_a_ = gridId;
+        AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
+        for (int i = 0; i < 2; i++) {
+            SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, i + 0x32, i);
         }
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
-        if (var5) {
-            var5->inline_ov004_0216c810_7(5);
-            var5->inline_ov004_0216c810_21(5);
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x32);
+        if (object) {
+            object->inline_ov004_0216c810_7(5);
+            object->inline_ov004_0216c810_21(5);
         }
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x33);
-        if (var5) {
-            var5->inline_ov004_0216c810_7(0xa);
-            var5->inline_ov004_0216c810_21(0xa);
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x33);
+        if (object) {
+            object->inline_ov004_0216c810_7(0xa);
+            object->inline_ov004_0216c810_21(0xa);
         }
-    } else if (data_ov004_02171034.unknown_3_ == 3) {
-        var2 = 3;
-        var4 = 0x12c;
-        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_a_ = var4;
-        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
-        SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, 0x32, var3);
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
-        if (var5) {
-            var5->inline_ov004_0216c810_7(8);
-            var5->inline_ov004_0216c810_21(8);
+    } else if (data_ov004_02171034.titleState_3_ == 3) {
+        layout = 3;
+        gridId = 0x12c;
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
+        data_ov004_02171034.activeGridId_a_ = gridId;
+        AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
+        SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, 0x32, iconYIndex);
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x32);
+        if (object) {
+            object->inline_ov004_0216c810_7(8);
+            object->inline_ov004_0216c810_21(8);
         }
-    } else if (data_ov004_02171034.unknown_3_ == 4) {
-        SetTitleIdleTimeoutEnabled_02012028(var0, 0);
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x190);
+    } else if (data_ov004_02171034.titleState_3_ == 4) {
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x190);
         return 0;
-    } else if (data_ov004_02171034.unknown_3_ == 5) {
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xc);
-        if (var5) var5->unknown_c_ &= ~8;
-        var2 = 1;
-        var3 = 0;
-        var4 = 0x12e;
-        SetActiveMenuGridAndClearCells_ov004_0216b1c4(arg0, var4);
-        data_ov004_02171034.unknown_a_ = var4;
-        AddTitleMenuLabels_ov004_0216b498(arg0, var2, var3);
-        for (int var11 = 0; var11 < 3; var11++) {
-            SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, var4, var11 + 0x32, var11);
+    } else if (data_ov004_02171034.titleState_3_ == 5) {
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xc);
+        if (object) object->flags_c_ &= ~8;
+        layout = 1;
+        iconYIndex = 0;
+        gridId = 0x12e;
+        SetActiveMenuGridAndClearCells_ov004_0216b1c4(menu, gridId);
+        data_ov004_02171034.activeGridId_a_ = gridId;
+        AddTitleMenuLabels_ov004_0216b498(menu, layout, iconYIndex);
+        for (int i = 0; i < 3; i++) {
+            SetMenuGridFirstColumnCell_ov004_0216b2c8(menu, gridId, i + 0x32, i);
         }
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x32);
-        if (var5) {
-            var5->inline_ov004_0216c810_7(0);
-            var5->inline_ov004_0216c810_21(0);
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x32);
+        if (object) {
+            object->inline_ov004_0216c810_7(0);
+            object->inline_ov004_0216c810_21(0);
         }
-        func_ov004_0216b20c(arg0, 0x33, 0x96, 0);
-        var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x34);
-        if (var5) {
-            var5->inline_ov004_0216c810_7(0xa);
-            var5->inline_ov004_0216c810_21(0xa);
+        func_ov004_0216b20c(menu, 0x33, 0x96, 0);
+        object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x34);
+        if (object) {
+            object->inline_ov004_0216c810_7(0xa);
+            object->inline_ov004_0216c810_21(0xa);
         }
-    } else if (data_ov004_02171034.unknown_3_ == 6) {
-        SetTitleIdleTimeoutEnabled_02012028(var0, 0);
-        void* var12 = GetMenuObjectList_ov011_021849c8(arg0);
-        Struct_ov004_0216c810_3* var13 = FindMenuObjectById_ov023_021f6880(var12, 1);
-        if (var13 == 0) return 0;
-        if (func_ov023_021f6f10(var13) != 0xb) return 0;
-        var13->unknown_c_ |= 8;
-        Struct_ov004_0216c810_3* var14 = FindMenuObjectById_ov023_021f6880(var12, 0x192);
-        if (var14 == 0) return 0;
-        if (func_ov023_021f6f10(var14) != 4) return 0;
-        struct StringList_02072a68_2* var15 = GetMenuObjectStringList_ov023_021fa598(var14);
-        Struct_ov004_0216c810* var16 = GetMessageWindow_020421a0();
-        var16->isOpen_998_ = 1;
-        StartMessage_0204500c(var16, FindStringInList_02072a68(var15, 0x5dc), 0, 0xe3);
-        var16->unknown_19ca_ = 0;
-        var16->unknown_19af_ = 0;
-        SetTitleIdleTimeoutEnabled_02012028(var0, 0);
+    } else if (data_ov004_02171034.titleState_3_ == 6) {
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
+        void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+        Struct_ov004_0216c810_3* hiddenObject = FindMenuObjectById_ov023_021f6880(objectList, 1);
+        if (hiddenObject == 0) return 0;
+        if (func_ov023_021f6f10(hiddenObject) != 0xb) return 0;
+        hiddenObject->flags_c_ |= 8;
+        Struct_ov004_0216c810_3* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x192);
+        if (stringListObject == 0) return 0;
+        if (func_ov023_021f6f10(stringListObject) != 4) return 0;
+        struct StringList_02072a68_2* stringList = GetMenuObjectStringList_ov023_021fa598(stringListObject);
+        Struct_ov004_0216c810* messageWindow = GetMessageWindow_020421a0();
+        messageWindow->isOpen_998_ = 1;
+        StartMessage_0204500c(messageWindow, FindStringInList_02072a68(stringList, 0x5dc), 0, 0xe3);
+        messageWindow->hasNextPageMarker_19ca_ = 0;
+        messageWindow->isNextPageMarkerVisible_19af_ = 0;
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
         return 0;
-    } else if (data_ov004_02171034.unknown_3_ == 7) {
-        SetTitleIdleTimeoutEnabled_02012028(var0, 0);
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x258);
+    } else if (data_ov004_02171034.titleState_3_ == 7) {
+        SetTitleIdleTimeoutEnabled_02012028(gameState, 0);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x258);
         return 0;
     }
 
-    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
-    int var17;
-    void* var18 = FindMenuWindowById_ov004_0216ae9c(arg0, 0xd2);
-    func_ov023_021f8120(var18);
-    var17 = 0x60;
-    unsigned char var19 = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
-    Struct_ov004_02170174 var20 = data_ov004_02170174;
-    int var21;
-    switch (var2) {
+    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)menu);
+    int characterDataOffset;
+    void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd2);
+    func_ov023_021f8120(window);
+    characterDataOffset = 0x60;
+    unsigned char language = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
+    Struct_ov004_02170174 windowWidths = data_ov004_02170174;
+    int width;
+    switch (layout) {
     case 0:
-        DrawMenuWindow_ov023_021f7eb8(var18, arg0, var17, 1, 1, 0x12, 5, 0, 1, 0);
-        var17 += 0xb40;
+        DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 1, 1, 0x12, 5, 0, 1, 0);
+        characterDataOffset += 0xb40;
         break;
     case 1:
-        switch (var3) {
+        switch (iconYIndex) {
         case 0:
-            var21 = var20.unknown_0_[var19];
-            DrawMenuWindow_ov023_021f7eb8(var18, arg0, var17, 1, 1, var21, 6, 0, 1, 0);
-            var17 += var21 * 0xc0;
+            width = windowWidths.unknown_0_[language];
+            DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 1, 1, width, 6, 0, 1, 0);
+            characterDataOffset += width * 0xc0;
             break;
         default:
-            var21 = var20.unknown_0_[var19];
-            DrawMenuWindow_ov023_021f7eb8(var18, arg0, var17, 1, 1, var21, 6, 0, 1, 0);
-            var17 += var21 * 0xc0;
+            width = windowWidths.unknown_0_[language];
+            DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 1, 1, width, 6, 0, 1, 0);
+            characterDataOffset += width * 0xc0;
             break;
         }
         break;
     case 2:
-        var21 = var20.unknown_0_[var19];
-        DrawMenuWindow_ov023_021f7eb8(var18, arg0, var17, 1, 1, var21, 5, 0, 1, 0);
-        var17 += var21 * 0xa0;
+        width = windowWidths.unknown_0_[language];
+        DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 1, 1, width, 5, 0, 1, 0);
+        characterDataOffset += width * 0xa0;
         break;
     case 3:
-        DrawMenuWindow_ov023_021f7eb8(var18, arg0, var17, 1, 1, 0xc, 3, 0, 1, 0);
-        var17 += 0xb40;
+        DrawMenuWindow_ov023_021f7eb8(window, menu, characterDataOffset, 1, 1, 0xc, 3, 0, 1, 0);
+        characterDataOffset += 0xb40;
         break;
     }
-    data_ov004_02171034.unknown_c_ = var17;
-    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)arg0);
-    if (var2 == 1 && data_ov004_02171034.unknown_3_ != 5) {
-        func_ov004_0216ba70(arg0);
+    data_ov004_02171034.characterDataOffset_c_ = characterDataOffset;
+    RequestMenuGridRefresh_ov011_02184ad8((struct Menu_ov004_0216b7bc*)menu);
+    if (layout == 1 && data_ov004_02171034.titleState_3_ != 5) {
+        ShowAdventureLog_ov004_0216ba70(menu);
     }
     return 0;
 }

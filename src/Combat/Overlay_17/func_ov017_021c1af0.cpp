@@ -42,7 +42,7 @@ extern "C" Struct_02046574_2* GetMessageWindow_020421a0();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" int func_ov017_0219ff58(GameResources*, int, int, int);
+extern "C" int SendPartyToTemple_ov017_0219ff58(GameResources*, int, int, int);
 extern "C" Struct_ov017_021c1af0_2* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void ResetEventTask_ov017_021baedc(QueueNode_0201bdac*, int);
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov017_021c1af0(Struct_ov017_021c1af0* arg0) {
             GameResources* var5 = GetGameResources();
             Queue_0201bdac_2* var6 = static_cast<Queue_0201bdac_2*>(var5->unknown_ptr_array_36fc[0]);
             QueueNode_0201bdac* var7 = static_cast<QueueNode_0201bdac*>(var5->unknown_ptr_array_371c[6]);
-            if (func_ov017_0219ff58(var5, 1, 0, 0)) {
+            if (SendPartyToTemple_ov017_0219ff58(var5, 1, 0, 0)) {
                 arg0->unknown_8_ = 2;
                 return;
             }

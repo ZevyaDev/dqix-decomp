@@ -3,7 +3,7 @@
 
 extern "C" int func_ov004_0215f74c(int arg0, int arg1);
 extern "C" void func_ov004_0215fdfc(void*);
-extern "C" void func_ov004_0215eb40(void*);
+extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void*);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" void func_ov023_021f66bc(void* arg0, int arg1, void* arg2);
 struct SoundEffectManager_02108760;
@@ -59,7 +59,7 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
 #else
         *(unsigned char*)(D021707e8 + 6) = *(unsigned char*)(D02170b90 + 0x47f);
 #endif
-        func_ov004_0215eb40(arg0);
+        BuildLearnedSkillLists_ov004_0215eb40(arg0);
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x67);
         break;
     case 3:

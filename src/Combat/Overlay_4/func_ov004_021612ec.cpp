@@ -8,7 +8,7 @@ enum{Enum_ov004_021612ec_6=6,Enum_ov004_021612ec_11=0xb,Enum_ov004_021612ec_7=7,
 extern "C" int func_ov004_0215f74c(int arg0, int arg1);
 extern "C" void func_ov004_0215fdfc(void*);
 extern "C" int func_ov004_0215e9dc(void*, void*, int, int);
-extern "C" void func_ov004_0216033c(void*);
+extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
 extern "C" void func_ov004_02161514(void*);
 extern "C" void func_ov004_02161c18(void*);
 extern "C" void func_ov004_02162108(void*);
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov004_021612ec(void* arg0) {
     switch (*(unsigned char*)(D021707e8 + Enum_ov004_021612ec_7) - 0x64) {
     case 0:
         *(unsigned char*)(D021707e8 + Enum_ov004_021612ec_8) = (unsigned char)func_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021612ec_8), 1);
-        func_ov004_0216033c(arg0);
+        ShowVocationAttributes_ov004_0216033c(arg0);
         break;
     case 1:
         *(unsigned char*)(D021707e8 + Enum_ov004_021612ec_8) = (unsigned char)func_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021612ec_8), 1);

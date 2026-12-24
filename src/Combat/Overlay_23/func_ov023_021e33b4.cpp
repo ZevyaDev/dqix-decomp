@@ -200,7 +200,7 @@ void ClearMessageParams_02046380(void* window);
 void func_02046608(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6);
 void LoadLayout_ov023_021e20f0(void* layout, void* allocator, void* fileData, unsigned int fileSize);
 void func_ov023_021e3d3c(void* arg0, int arg1, int arg2);
-int func_ov023_021e5974(void* arg0, void* arg1, int arg2, int arg3, int arg4);
+int StartCharacterModelLoad_ov023_021e5974(void* characterModel, void* memberData, int memberIndex, int arg3, int isReloadForced);
 void func_ov023_021e49a4(Struct_ov023_021e33b4* arg0);
 void func_ov023_021e2ce8(int arg0, void* arg1);
 }
@@ -446,7 +446,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
         if (partyMemberBase != NULL)
         {
             SetCharacterModelFacing_ov023_021e60e0(equipMenu->pCharacterModels_120_[0], 0x1eb);
-            func_ov023_021e5974(equipMenu->pCharacterModels_120_[0], func_02053c6c((unsigned char*)partyMemberBase), equipMenu->memberIndex_4fc_, 0, 0);
+            StartCharacterModelLoad_ov023_021e5974(equipMenu->pCharacterModels_120_[0], func_02053c6c((unsigned char*)partyMemberBase), equipMenu->memberIndex_4fc_, 0, 0);
         }
         equipMenu->pSwapModels_128_[0] = equipMenu->pCharacterModels_120_[0];
         equipMenu->pSwapModels_128_[1] = equipMenu->pCharacterModels_120_[1];

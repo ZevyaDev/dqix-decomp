@@ -117,7 +117,7 @@ extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void StageAllPartyMemberTextures_ov017_0218f79c(void*);
 void SetAndLockMainBrightness(GameResources*, int, int);
 extern "C" void func_ov017_021921fc(Vector3i*, short, int);
-extern "C" void func_ov017_0219bd1c(int, int, int, int);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int, int, int, int);
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(GameResources*);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources*);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(GameResources*, int);
@@ -284,7 +284,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         StageAllPartyMemberTextures_ov017_0218f79c(gameResources);
         SetAndLockMainBrightness(gameResources, -16, 1);
         func_ov017_021921fc(&currentLeader->obj3D_.position_, ((Struct_ov017_021b1564_4*)currentLeader)->targetFacing_ae_, 1);
-        func_ov017_0219bd1c(1, 0, 0, 0);
+        QueueZoneReload_ov017_0219bd1c(1, 0, 0, 0);
         ReloadFieldObjects_ov017_021a2fa0(gameResources);
         LoadFieldIcons_ov017_0219b624(gameResources);
         LoadCommonFieldResources_ov017_0219ba0c(gameResources, 0);

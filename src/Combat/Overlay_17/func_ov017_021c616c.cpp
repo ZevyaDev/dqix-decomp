@@ -13,7 +13,7 @@ enum { Enum_ov017_021c616c_1816 = 0x718 };
 #endif
 
 extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void func_ov017_021b848c(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void StartBattleWithMembers_ov017_021b848c(void* battleManager, void* joinedMembers, int ownerObjectIndex, int isJoiningLate, int battleZoneId, int surpriseSide, int isStartMessageShown, int scriptedBattleId);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov017_021c616c(int arg0, unsigned char* arg1, GameState
     Struct_ov017_021c616c* var1 = (Struct_ov017_021c616c*)func_ov017_021b8478(var0);
     Struct_ov017_021c616c_2* var2 = (Struct_ov017_021c616c_2*)(arg1 + 4);
     if (var1 != NULL && var1->unknown_8_ == var2->unknown_0_) {
-        func_ov017_021b848c(var0, var2->unknown_4_, var2->unknown_8_, 0, var2->unknown_2_, var2->unknown_9_, 1, var2->unknown_a_);
+        StartBattleWithMembers_ov017_021b848c(var0, var2->unknown_4_, var2->unknown_8_, 0, var2->unknown_2_, var2->unknown_9_, 1, var2->unknown_a_);
     } else {
         void* var3 = GetGameResources();
         GameObject* var4 = FindFieldMonsterById_ov017_021a278c(var3, var2->unknown_0_);

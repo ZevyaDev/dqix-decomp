@@ -20,7 +20,7 @@ struct Struct_ov023_021db634;
 
 struct Struct_ov023_021db634_2 {
     char unknown_0_[0x16];
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
     unsigned char unknown_17_;
 };
 
@@ -34,29 +34,29 @@ struct Struct_ov023_021db634_3 {
 struct Struct_ov023_021db634_4
 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isShown_1_;
     short unknown_2_;
-    const char* unknown_4_;
+    const char* pPlaceCode_4_;
 };
 
 struct Struct_ov023_021db634_5
 {
     short unknown_0_;
-    short unknown_2_;
-    Struct_ov023_021db634_4* unknown_4_;
+    short entryCount_2_;
+    Struct_ov023_021db634_4* pEntries_4_;
 };
 
 struct Struct_ov023_021db634_6
 {
     char unknown_0_[8];
-    Struct_ov023_021db634_5* unknown_8_;
+    Struct_ov023_021db634_5* pGroups_8_;
     char unknown_c_[4];
 };
 
 struct Struct_ov023_021db634_7
 {
     const char* unknown_0_;
-    unsigned char unknown_4_;
+    unsigned char kind_4_;
 };
 
 struct Struct_0201099c_3;
@@ -73,21 +73,21 @@ struct Struct_ov023_021ff9e0 {
     void* pCharacterData_4_;
     int unknown_18_;
     void* unknown_1c_;
-    Struct_ov023_021db634_6* unknown_24_;
-    struct Struct_0201099c_3* unknown1_8_;
+    Struct_ov023_021db634_6* pItemPlaces_24_;
+    struct Struct_0201099c_3* pPlaceNameList_8_;
     int unknown_28_;
 
 #else
     void* unknown_0_;
     void* pCharacterData_4_;
-    struct Struct_0201099c_3* unknown1_8_;
+    struct Struct_0201099c_3* pPlaceNameList_8_;
     int unknown1_c_;
     int unknown1_10_;
     struct Struct_0201099c_3* pStringList_14_;
     int unknown1_18_;
     int unknown1_1c_;
     void* unknown_20_;
-    Struct_ov023_021db634_6* unknown_24_;
+    Struct_ov023_021db634_6* pItemPlaces_24_;
 
 #endif
 };
@@ -119,166 +119,166 @@ extern "C" void SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupI
     {                                                                      \
         Struct_ov023_021db634_2* element = FindLayoutGroup_ov023_021db4e4(layout, id); \
         if (element != NULL)                                               \
-            element->unknown_16_ |= 1;                                          \
+            element->flags_16_ |= 1;                                          \
     }
 
 #define HIDE_ELEMENT(layout, id)                                           \
     {                                                                      \
         Struct_ov023_021db634_2* element = FindLayoutGroup_ov023_021db4e4(layout, id); \
         if (element != NULL)                                               \
-            element->unknown_16_ &= ~1;                                         \
+            element->flags_16_ &= ~1;                                         \
     }
 
-// USA: func_ov023_021db634
-extern "C" ARM void func_ov023_021db634(Struct_ov023_021db634_3* arg0, Struct_ov023_021db634* arg1)
+// USA: DrawItemInfoPanelPlaces_ov023_021db634
+extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634_3* layout, Struct_ov023_021db634* textWindow)
 {
-    const char* var0;
-    const char* var1;
-    const char* var2;
-    const char* var3;
-    Struct_ov023_021db634_7 var4[4];
-    Struct_ov023_021db634_5* var5;
-    Struct_ov023_021db634_4* var6;
-    short var7;
-    unsigned char var8;
-    int var9;
-    int var10;
-    int var11;
-    int var12;
-    unsigned char var13;
-    int var14;
-    var0 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
-    var1 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
+    const char* emptyText;
+    const char* overflowText;
+    const char* miniMedalText;
+    const char* alchemyText;
+    Struct_ov023_021db634_7 places[4];
+    Struct_ov023_021db634_5* placeGroup;
+    Struct_ov023_021db634_4* placeEntry;
+    short entryCount;
+    unsigned char rowCount;
+    int lastRow;
+    int i;
+    int j;
+    int row;
+    unsigned char placeCount;
+    int entryIndex;
+    emptyText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
+    overflowText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
 #if defined(jpn)
-    var2 = data_ov023_021fcdef;
-    var3 = data_ov023_021fcdfe;
+    miniMedalText = data_ov023_021fcdef;
+    alchemyText = data_ov023_021fcdfe;
 #else
-    var2 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x2a);
-    var3 = GetGameString((eGameString)(0x56));
+    miniMedalText = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x2a);
+    alchemyText = GetGameString((eGameString)(0x56));
 #endif
 
-    SHOW_ELEMENT(arg0, 0xf);
-    SHOW_ELEMENT(arg0, 0xa);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 7, (int)var0, 10, 15);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 8, (int)var0, 10, 15);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 9, (int)var0, 10, 15);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0xa, (int)var1, 10, 15);
-    memset(var4, 0, sizeof(var4));
-    var13 = 0;
-    var5 = data_ov023_021ff9e0.unknown_24_->unknown_8_;
-    if (var5 != NULL)
+    SHOW_ELEMENT(layout, 0xf);
+    SHOW_ELEMENT(layout, 0xa);
+    SetLayoutGroupText_ov023_021e23d0(layout, 7, (int)emptyText, 10, 15);
+    SetLayoutGroupText_ov023_021e23d0(layout, 8, (int)emptyText, 10, 15);
+    SetLayoutGroupText_ov023_021e23d0(layout, 9, (int)emptyText, 10, 15);
+    SetLayoutGroupText_ov023_021e23d0(layout, 0xa, (int)overflowText, 10, 15);
+    memset(places, 0, sizeof(places));
+    placeCount = 0;
+    placeGroup = data_ov023_021ff9e0.pItemPlaces_24_->pGroups_8_;
+    if (placeGroup != NULL)
     {
-        var14 = 0;
-        var6 = var5->unknown_4_;
-        var7 = var5->unknown_2_;
-        for (; var14 < var7; var14++, var6++)
+        entryIndex = 0;
+        placeEntry = placeGroup->pEntries_4_;
+        entryCount = placeGroup->entryCount_2_;
+        for (; entryIndex < entryCount; entryIndex++, placeEntry++)
         {
-            Struct_ov023_021db634_7 var15;
-            var15.unknown_0_ = NULL;
-            var15.unknown_4_ = 0;
-            if (!var6->unknown_1_)
+            Struct_ov023_021db634_7 place;
+            place.unknown_0_ = NULL;
+            place.kind_4_ = 0;
+            if (!placeEntry->isShown_1_)
                 continue;
-            const char* var16 = var6->unknown_4_;
-            if (var16 != NULL)
+            const char* placeText = placeEntry->pPlaceCode_4_;
+            if (placeText != NULL)
             {
-            char var17 = var16[0];
-            if (var17 == 'f')
+            char codeLetter = placeText[0];
+            if (codeLetter == 'f')
             {
-                if (strlen(var16) >= 5)
+                if (strlen(placeText) >= 5)
                 {
-                    char var18[4] = {0};
-                    memcpy(var18, var6->unknown_4_ + 2, 2);
-                    short var19 = ParseDecimal_02005a94(var18);
-                    if (!HasVisitedZone_0201bb78((Zone3D_0201bb78*)GetZone3D_02012fe4(), (unsigned short)(var19 + 20000)))
+                    char fieldDigits[4] = {0};
+                    memcpy(fieldDigits, placeEntry->pPlaceCode_4_ + 2, 2);
+                    short fieldNumber = ParseDecimal_02005a94(fieldDigits);
+                    if (!HasVisitedZone_0201bb78((Zone3D_0201bb78*)GetZone3D_02012fe4(), (unsigned short)(fieldNumber + 20000)))
                         continue;
-                    var16 = ((StringList*)(data_ov023_021ff9e0.unknown1_8_))->GetString((short)ParseDecimal_02005a94(var6->unknown_4_ + 5));
-                    var15.unknown_4_ = 2;
+                    placeText = ((StringList*)(data_ov023_021ff9e0.pPlaceNameList_8_))->GetString((short)ParseDecimal_02005a94(placeEntry->pPlaceCode_4_ + 5));
+                    place.kind_4_ = 2;
                 }
             }
-            else if (var17 == 'a')
+            else if (codeLetter == 'a')
             {
-                short var20 = ParseDecimal_02005a94(var16 + 1);
-                void* var21 = func_0205ec34();
-                if (!func_0206dfb0((int)var21, (unsigned char*)var21 + 0x8c, 0x1198))
+                short recipeId = ParseDecimal_02005a94(placeText + 1);
+                void* flagManager = func_0205ec34();
+                if (!func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x1198))
                     continue;
                 struct
                 {
                     short unknown_0_;
                     unsigned short unknown_2_0_ : 1;
-                } var22;
-                memset(&var22, 0, sizeof(var22));
-                GetAlchemyRecipeStates_020ac2d4(0, &var20, &var22, 1);
-                if (var22.unknown_0_ == 0 || !var22.unknown_2_0_)
+                } recipeState;
+                memset(&recipeState, 0, sizeof(recipeState));
+                GetAlchemyRecipeStates_020ac2d4(0, &recipeId, &recipeState, 1);
+                if (recipeState.unknown_0_ == 0 || !recipeState.unknown_2_0_)
                     continue;
-                var15.unknown_4_ = 1;
-                var16 = var3;
+                place.kind_4_ = 1;
+                placeText = alchemyText;
             }
-            else if (var17 == 'b')
+            else if (codeLetter == 'b')
             {
-                void* var23 = func_0205ec34();
-                int var24 = func_0206e384((unsigned char*)var23);
-                if (!((1 << (GetPartyTrickByListId_0206e3d4((int)var23, 0x17) - 1)) & (var24 << 0x10)))
+                void* trickFlagManager = func_0205ec34();
+                int partyTrickMask = func_0206e384((unsigned char*)trickFlagManager);
+                if (!((1 << (GetPartyTrickByListId_0206e3d4((int)trickFlagManager, 0x17) - 1)) & (partyTrickMask << 0x10)))
                     continue;
-                var15.unknown_4_ = 3;
-                var16 = var2;
+                place.kind_4_ = 3;
+                placeText = miniMedalText;
             }
-            else if (var17 >= 'A' && var17 <= 'Z')
+            else if (codeLetter >= 'A' && codeLetter <= 'Z')
             {
-                void* var25 = GetZone3D_02012fe4();
-                unsigned short var26 = func_ov023_021db564((char*)var6->unknown_4_);
-                if (var26 == 0)
+                void* zone = GetZone3D_02012fe4();
+                unsigned short zoneId = func_ov023_021db564((char*)placeEntry->pPlaceCode_4_);
+                if (zoneId == 0)
                     continue;
-                if (!HasVisitedZone_0201bb78((Zone3D_0201bb78*)var25, var26))
+                if (!HasVisitedZone_0201bb78((Zone3D_0201bb78*)zone, zoneId))
                     continue;
-                var16 = ((StringList*)(data_ov023_021ff9e0.unknown1_8_))->GetString((short)var26);
-                var15.unknown_4_ = 4;
+                placeText = ((StringList*)(data_ov023_021ff9e0.pPlaceNameList_8_))->GetString((short)zoneId);
+                place.kind_4_ = 4;
             }
             }
-            if (var16 == NULL)
+            if (placeText == NULL)
                 continue;
-            var15.unknown_0_ = var16;
-            func_ov023_021dbb20(&var4[var13], &var15);
-            var13++;
-            if (var13 == 4)
+            place.unknown_0_ = placeText;
+            func_ov023_021dbb20(&places[placeCount], &place);
+            placeCount++;
+            if (placeCount == 4)
                 break;
         }
     }
     if (GetStoryChapter_0201079c((char*)GameState::GetInstance()) == 1)
-        var13 = 0;
-    var8 = var13;
-    if (var13 == 4)
-        var8 = 3;
-    var9 = var8;
-    var9 -= 1;
-    for (var10 = 0; var10 < var9; var10++)
+        placeCount = 0;
+    rowCount = placeCount;
+    if (placeCount == 4)
+        rowCount = 3;
+    lastRow = rowCount;
+    lastRow -= 1;
+    for (i = 0; i < lastRow; i++)
     {
-        for (var11 = 0; var11 < var9 - var10; var11++)
+        for (j = 0; j < lastRow - i; j++)
         {
-            if (var4[var11].unknown_4_ < var4[var11 + 1].unknown_4_)
+            if (places[j].kind_4_ < places[j + 1].kind_4_)
             {
-                Struct_ov023_021db634_7 var27 = var4[var11];
-                func_ov023_021dbb20(&var4[var11], &var4[var11 + 1]);
-                func_ov023_021dbb20(&var4[var11 + 1], &var27);
+                Struct_ov023_021db634_7 swappedPlace = places[j];
+                func_ov023_021dbb20(&places[j], &places[j + 1]);
+                func_ov023_021dbb20(&places[j + 1], &swappedPlace);
             }
         }
     }
-    for (var12 = 0; var12 < 3; var12++)
+    for (row = 0; row < 3; row++)
     {
-        if (var12 == var13)
+        if (row == placeCount)
             break;
-        SetLayoutGroupText_ov023_021e23d0(arg0, data_ov023_021fd5b8[var12], (int)var4[var12].unknown_0_, 10, 15);
+        SetLayoutGroupText_ov023_021e23d0(layout, data_ov023_021fd5b8[row], (int)places[row].unknown_0_, 10, 15);
     }
-    if (var13 != 4)
-        HIDE_ELEMENT(arg0, 0xa);
-    short var28;
-    short var29;
-    MoveTextWindowToLayoutGroup_ov023_021db45c(arg0, (Struct_ov023_021db45c*)arg1, 0xf, &var28, &var29);
+    if (placeCount != 4)
+        HIDE_ELEMENT(layout, 0xa);
+    short groupX;
+    short groupY;
+    MoveTextWindowToLayoutGroup_ov023_021db45c(layout, (Struct_ov023_021db45c*)textWindow, 0xf, &groupX, &groupY);
     if (data_ov023_021ff9e0.pCharacterData_4_ != NULL)
     {
-        arg0->pTextWindow_4_ = arg1;
-        arg0->unknown_12_ = 1;
-        DrawLayoutElements_ov023_021e257c(arg0);
+        layout->pTextWindow_4_ = textWindow;
+        layout->unknown_12_ = 1;
+        DrawLayoutElements_ov023_021e257c(layout);
     }
-    SetLayoutGroupPosition_ov023_021db544(arg0, (void*)0xf, var28, var29);
-    HIDE_ELEMENT(arg0, 0xf);
+    SetLayoutGroupPosition_ov023_021db544(layout, (void*)0xf, groupX, groupY);
+    HIDE_ELEMENT(layout, 0xf);
 }

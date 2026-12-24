@@ -16,7 +16,7 @@ extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg
 extern "C" {
     void LoadZoneMapDisplay_02021578(void* subScreenDisplay);
     void LoadTreasureMapDisplay_02021b84(void* subScreenDisplay);
-    void func_020e081c(void* arg0);
+    void LoadTreasureMapInfoDisplay_020e081c(void* subScreenDisplay);
     void LoadGrottoMapDisplay_02021f88(void* subScreenDisplay);
     void LoadWorldMapDisplay_020227dc(void* subScreenDisplay);
 }
@@ -49,7 +49,7 @@ extern "C" ARM void UpdateMapDisplayLoad_020214f0(struct Struct_020214f0* subScr
         LoadTreasureMapDisplay_02021b84(subScreenDisplay);
         break;
     case 2:
-        func_020e081c(subScreenDisplay);
+        LoadTreasureMapInfoDisplay_020e081c(subScreenDisplay);
         break;
     case 3:
         LoadGrottoMapDisplay_02021f88(subScreenDisplay);

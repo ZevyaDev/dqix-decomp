@@ -25,67 +25,67 @@ extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 
 struct Struct_ov017_0219de70 {
 	char unknown_0_[0xc];
-	unsigned char unknown_c_0_:4;
+	unsigned char zoneType_c_0_:4;
 	unsigned char unknown_c_4_:4;
 };
 
-// USA: func_ov017_0219de70
-extern "C" ARM void func_ov017_0219de70(char* arg0, void* arg1, Struct_ov017_0219de70* arg2) {
-	int var0 = arg2->unknown_c_0_;
-	int var1;
-	if ((unsigned int)(var0 - 2) <= 1) var1 = 0;
-	else if (var0 == 5) var1 = 2;
-	else if (var0 == 6) var1 = 3;
-	else if (var0 == 7) var1 = 4;
-	else if (var0 == 8) var1 = 5;
-	else var1 = 1;
+// USA: SwitchAllocatorLayout_ov017_0219de70
+extern "C" ARM void SwitchAllocatorLayout_ov017_0219de70(char* gameResources, void* previousZoneMap, Struct_ov017_0219de70* zoneMap) {
+	int zoneType = zoneMap->zoneType_c_0_;
+	int newLayout;
+	if ((unsigned int)(zoneType - 2) <= 1) newLayout = 0;
+	else if (zoneType == 5) newLayout = 2;
+	else if (zoneType == 6) newLayout = 3;
+	else if (zoneType == 7) newLayout = 4;
+	else if (zoneType == 8) newLayout = 5;
+	else newLayout = 1;
 
 #if defined(jpn)
-	if (*(int*)(arg0 + 0x2000 + 0x8f8) == var1) return;
+	if (*(int*)(gameResources + 0x2000 + 0x8f8) == newLayout) return;
 #else
-	if (*(int*)(arg0 + 0x2000 + 0xb08) == var1) return;
+	if (*(int*)(gameResources + 0x2000 + 0xb08) == newLayout) return;
 #endif
 
 #if defined(jpn)
-	switch (*(int*)(arg0 + 0x2000 + 0x8f8)) {
+	switch (*(int*)(gameResources + 0x2000 + 0x8f8)) {
 #else
-	switch (*(int*)(arg0 + 0x2000 + 0xb08)) {
+	switch (*(int*)(gameResources + 0x2000 + 0xb08)) {
 #endif
-	case 0: func_ov017_021a0790(arg0); break;
-	case 1: func_ov017_021a0964(arg0); break;
-	case 3: func_ov017_021a0f40(arg0); break;
-	case 4: func_ov017_021a1114(arg0); break;
-	case 2: func_ov017_021a0ba8(arg0); break;
-	case 5: func_ov017_021a0d6c(arg0); break;
+	case 0: func_ov017_021a0790(gameResources); break;
+	case 1: func_ov017_021a0964(gameResources); break;
+	case 3: func_ov017_021a0f40(gameResources); break;
+	case 4: func_ov017_021a1114(gameResources); break;
+	case 2: func_ov017_021a0ba8(gameResources); break;
+	case 5: func_ov017_021a0d6c(gameResources); break;
 	}
 
 #if defined(jpn)
-	*(int*)(arg0 + 0x2000 + 0x8f8) = var1;
+	*(int*)(gameResources + 0x2000 + 0x8f8) = newLayout;
 #else
-	*(int*)(arg0 + 0x2000 + 0xb08) = var1;
+	*(int*)(gameResources + 0x2000 + 0xb08) = newLayout;
 #endif
 
-	switch (var1) {
-	case 0: func_ov017_021a0630(arg0); break;
-	case 1: func_ov017_021a07f4(arg0); break;
-	case 3: func_ov017_021a0dd0(arg0); break;
-	case 4: func_ov017_021a0fa4(arg0); break;
-	case 2: func_ov017_021a09c8(arg0); break;
-	case 5: func_ov017_021a0c0c(arg0); break;
+	switch (newLayout) {
+	case 0: func_ov017_021a0630(gameResources); break;
+	case 1: func_ov017_021a07f4(gameResources); break;
+	case 3: func_ov017_021a0dd0(gameResources); break;
+	case 4: func_ov017_021a0fa4(gameResources); break;
+	case 2: func_ov017_021a09c8(gameResources); break;
+	case 5: func_ov017_021a0c0c(gameResources); break;
 	}
 
 	ClearOverlayStack_020a1de4();
 	ClearSubOverlayStack_020a1edc();
 
 #if defined(jpn)
-	int var2 = *(int*)(arg0 + 0x2000 + 0x8f8);
+	int currentLayout = *(int*)(gameResources + 0x2000 + 0x8f8);
 #else
-	int var2 = *(int*)(arg0 + 0x2000 + 0xb08);
+	int currentLayout = *(int*)(gameResources + 0x2000 + 0xb08);
 #endif
-	if (var2 == 0 || var2 == 2 || var2 == 5) {
+	if (currentLayout == 0 || currentLayout == 2 || currentLayout == 5) {
 		func_020a1df8(3);
 		PushSubOverlay_020a1ef0(1);
-	} else if (var2 == 1) {
+	} else if (currentLayout == 1) {
 		func_020a1df8(0);
 		PushSubOverlay_020a1ef0(1);
 	}

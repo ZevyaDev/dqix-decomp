@@ -14,7 +14,7 @@ extern "C" void func_ov025_021def30(unsigned char* arg0);
 struct Struct_ov025_021dbe10 {
     int unknown_0_;
     unsigned short stateTimer_4_;
-    unsigned short unknown_6_;
+    unsigned short reflectTimer_6_;
     int unknown_8_;
     int unknown_c_;
     int unknown_10_;

@@ -10,7 +10,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_ov023_021e2f38(void* arg0);
+extern "C" void ReleaseEquipMenuResources_ov023_021e2f38(void* equipMenu);
 extern "C" void func_020a1e54(int arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
@@ -26,7 +26,7 @@ struct Struct_ov017_021a18c8 {
 extern "C" ARM void ReleaseEquipMenu_ov017_021a18c8(struct Struct_ov017_021a18c8* task) {
 	int equipMenu = *(int*)((char*)task + 0x1c);
 	if (equipMenu != 0) {
-		func_ov023_021e2f38((void*)equipMenu);
+		ReleaseEquipMenuResources_ov023_021e2f38((void*)equipMenu);
 		*(int*)((char*)task + 0x1c) = 0;
 		func_020a1e54(1);
 		PopSubOverlay_020a1f4c(1);

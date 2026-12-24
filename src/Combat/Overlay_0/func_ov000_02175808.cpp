@@ -35,7 +35,7 @@ struct Struct_ov000_021735d0_3 {
     char unknown_1d6e_[0x13];
     unsigned char unknown_1d81_;
 };
-struct Struct_ov000_02175808_4 { char unknown_0_[0xf78]; signed char unknown_f78_[4]; unsigned char unknown_f7c_; };
+struct Struct_ov000_02175808_4 { char unknown_0_[0xf78]; signed char memberObjectIndices_f78_[4]; unsigned char memberCount_f7c_; };
 struct Struct_ov000_02175808 { char unknown_0_[0x10]; unsigned char unknown_10_[8]; signed char unknown_18_; };
 extern "C" void __clear(void*, unsigned long);
 extern "C" void func_ov000_021757ac(Struct_ov000_021735d0_3*, unsigned short);
@@ -74,9 +74,9 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
     arg0->selectedMemberIndex_17c_ = GetProtagonistObjectIndex_020100a8(var7);
     func_ov000_021757ac(arg0, 0);
     Struct_ov000_02175808_4* var8 = (Struct_ov000_02175808_4*)GetParty_02010828(var7);
-    unsigned char var9 = var8->unknown_f7c_;
+    unsigned char var9 = var8->memberCount_f7c_;
     for (unsigned char var10 = 0; var10 < var9; ++var10) {
-        Struct_ov000_02175808* var11 = FindPartyMemberPanel_ov000_02161318(arg0, var8->unknown_f78_[var10]);
+        Struct_ov000_02175808* var11 = FindPartyMemberPanel_ov000_02161318(arg0, var8->memberObjectIndices_f78_[var10]);
         if (var11) var11->unknown_10_[var11->unknown_18_] = 13;
     }
     CloseTextWindows_0205d6a0(&arg0->unknown_188_, 1);

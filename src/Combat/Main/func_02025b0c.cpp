@@ -35,7 +35,7 @@ extern "C" ARM void func_02025b0c(Struct_02020554* arg0) {
     Struct_020236dc var3[17];
     unsigned char var4[32];
     memset(var4, 0, sizeof(var4));
-    int var5 = func_020236dc(var3, var4, &var2);
+    int var5 = CollectMinimapMarkers_020236dc(var3, var4, &var2);
     int var6;
     int var7;
     fix32_t var8;

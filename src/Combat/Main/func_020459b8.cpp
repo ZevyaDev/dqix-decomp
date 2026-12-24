@@ -5,7 +5,7 @@
 struct TextureVRAMArea_0203d028 {
     unsigned int unknown_0_[10];
     unsigned int savedImageState_28_[10];
-    unsigned int unknown_50_;
+    unsigned int imageAllocation_50_;
 };
 
 struct Struct_02107800_4 {
@@ -22,7 +22,7 @@ extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, FontGlyph_020420e
                               unsigned char arg6, unsigned char arg7);
 
 static inline unsigned int inline_020459b8(TextureVRAMArea_0203d028* arg0) {
-    return (arg0->unknown_50_ << 16) >> 13;
+    return (arg0->imageAllocation_50_ << 16) >> 13;
 }
 
 // USA: AddMessageGlyph_020459b8

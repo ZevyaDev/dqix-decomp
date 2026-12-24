@@ -43,7 +43,7 @@ extern "C" ARM void func_ov017_021d3aa4(int arg0, struct Struct_ov017_021d3aa4* 
 
     if (arg1->unknown_4_ == 0) {
         int* var1 = func_020120b8(arg2, arg1->unknown_7_);
-        if (var1) *var1 = arg1->unknown_8_.unknown1_0_;
+        if (var1) *var1 = arg1->unknown_8_.word_0_;
     } else if (arg1->unknown_4_ == 1) {
         signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
         if (arg1->unknown_5_ == var2) {

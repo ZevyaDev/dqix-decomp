@@ -14,7 +14,7 @@
 
 extern "C" void func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_020391ac(void* arg0);
+extern "C" void FollowPartyMember_020391ac(void* partyMember);
 extern "C" void UpdateMovementFromInput_02038138(void* partyMember);
 extern "C" void UpdateLadderAction_02038598(void* object);
 
@@ -130,7 +130,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
         signed char followLineIndex = ((signed char*)partyMemberBytes)[0xc9 - Enum_02037d88_0];
         if (followLineIndex != 0) {
             func_02052ae8((struct Struct_02037d88_11*)partyMember);
-            func_020391ac(partyMember);
+            FollowPartyMember_020391ac(partyMember);
             return;
         }
     }

@@ -94,7 +94,7 @@ extern "C" ARM void DrawVerticallyScrollingMinimap_0202555c(Struct_0202555c_2* s
     Struct_020236dc markers[17];
     unsigned char groupMarkerCounts[32];
     memset(groupMarkerCounts, 0, sizeof(groupMarkerCounts));
-    markerCount = func_020236dc(markers, groupMarkerCounts, &leaderPosition);
+    markerCount = CollectMinimapMarkers_020236dc(markers, groupMarkerCounts, &leaderPosition);
     mapScale = subScreenDisplay->mapScale_38_;
     leaderMapX = (int)((float)FIX32_MULTIPLY(leaderPosition.x, mapScale) / 4096.0f);
     previousCenterZ = subScreenDisplay->centerZ_5b0_;

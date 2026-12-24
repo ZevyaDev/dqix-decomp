@@ -35,42 +35,42 @@
 struct NPCSpriteCache_02040468;
 struct Struct_0203f2b0_2 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_, unknown_6_;
+    unsigned short textureFormat_4_, unknown_6_;
     unsigned char unknown_8_[0xc];
-    unsigned int unknown_14_;
+    unsigned int paletteVRAMOffset_14_;
 };
 struct Struct_0203f53c_2 {
     unsigned char unknown_0_[0x10];
-    Struct_0203f2b0_2 unknown_10_;
+    Struct_0203f2b0_2 spriteData_10_;
 };
 struct Struct_0203f53c_3 {
     unsigned char unknown_0_[0x10];
-    unsigned int* unknown_10_;
+    unsigned int* pFrameTextureIndices_10_;
 };
 struct Struct_0203f53c_4 {
     unsigned int unknown_0_, unknown_4_;
-    int unknown_8_;
+    int size_8_;
     unsigned int unknown_c_;
 };
 struct Struct_0203f53c_5 {
-    unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_;
-    Struct_0203f53c_4* unknown_8_;
+    unsigned short width_0_, height_2_, numPieces_4_, unknown_6_;
+    Struct_0203f53c_4* pPieces_8_;
 };
 struct Struct_0203f53c {
-    NPCSpriteCache_02040468* unknown_0_;
-    Vector3i unknown_4_;
+    NPCSpriteCache_02040468* pSpriteCache_0_;
+    Vector3i position_4_;
     unsigned char unknown_10_[0xc];
-    Vector3i unknown_1c_;
-    short unknown_28_;
+    Vector3i scale_1c_;
+    short slotIndex_28_;
     unsigned char unknown_2a_[0x44 - 0x2a];
-    unsigned int unknown_44_, unknown_48_;
-    int unknown_4c_;
-    unsigned int unknown_50_;
-    int unknown_54_;
+    unsigned int displayedAnimationIndex_44_, displayedFrameIndex_48_;
+    int textureVRAMOffset_4c_;
+    unsigned int flags_50_;
+    int viewAngle_54_;
 };
 union Struct_020e79cc {
-    struct { short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_; } unknown_0_;
-    unsigned int unknown1_0_[3];
+    struct { short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_; } parameters_0_;
+    unsigned int registerWords_0_[3];
 };
 extern "C" Struct_0203f53c_2* GetNPCSpriteSlot_02040468(NPCSpriteCache_02040468*, int);
 extern "C" void* func_0203f1c8(unsigned char*, unsigned int);
@@ -90,94 +90,94 @@ extern Struct_020e79cc gInitialNPCSpriteBoxTestParameters_020e79cc;
 
 static inline int inline_0203f53c(int arg0, int arg1) { return FIX32_MULTIPLY(arg0, arg1); }
 
-// USA: func_0203f53c
-extern "C" ARM int func_0203f53c(Struct_0203f53c* arg0, void* arg1, int arg2) {
-    if (arg0->unknown_50_ & 1) return 0;
-    if (arg0->unknown_28_ < 0) return 0;
-    Struct_0203f53c_2* var0 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
-    if (!var0) return 0;
-    Struct_0203f53c_3* var1 = (Struct_0203f53c_3*)func_0203f1c8((unsigned char*)&var0->unknown_10_, arg0->unknown_44_);
-    if (!var1) return 0;
-    Struct_0203f53c_5* var2 = func_0203f354(&var0->unknown_10_, var1->unknown_10_[arg0->unknown_48_]);
-    if (!var2) return 0;
-    if (!var2->unknown_8_) return 0;
-    Matrix3x3* var3 = (Matrix3x3*)func_0202ed74(arg1);
-    int var4 = inline_0203f53c(arg0->unknown_1c_.x, arg2);
-    int var5 = inline_0203f53c(arg0->unknown_1c_.y, arg2);
-    int var6 = inline_0203f53c(arg0->unknown_1c_.z, arg2);
-    int var7 = var2->unknown_2_ * var5;
-    Vector3i var8;
-    var8.x = arg0->unknown_4_.x;
-    var8.y = arg0->unknown_4_.y + var7;
-    var8.z = arg0->unknown_4_.z;
-    Nitro3DRenderConfig::SetObjectPosition(&var8);
-    Matrix3x3 var9 = gNPCSpriteRotationMatrix_020e79e8;
-    func_020ca528(&var9, &g_nitro3DRenderConfig.objectRotationPosition);
+// USA: DrawNPCSprite_0203f53c
+extern "C" ARM int DrawNPCSprite_0203f53c(Struct_0203f53c* sprite, void* camera, int scaleFactor) {
+    if (sprite->flags_50_ & 1) return 0;
+    if (sprite->slotIndex_28_ < 0) return 0;
+    Struct_0203f53c_2* slot = GetNPCSpriteSlot_02040468(sprite->pSpriteCache_0_, sprite->slotIndex_28_);
+    if (!slot) return 0;
+    Struct_0203f53c_3* animation = (Struct_0203f53c_3*)func_0203f1c8((unsigned char*)&slot->spriteData_10_, sprite->displayedAnimationIndex_44_);
+    if (!animation) return 0;
+    Struct_0203f53c_5* texture = func_0203f354(&slot->spriteData_10_, animation->pFrameTextureIndices_10_[sprite->displayedFrameIndex_48_]);
+    if (!texture) return 0;
+    if (!texture->pPieces_8_) return 0;
+    Matrix3x3* inverseViewRotation = (Matrix3x3*)func_0202ed74(camera);
+    int scaleX = inline_0203f53c(sprite->scale_1c_.x, scaleFactor);
+    int scaleY = inline_0203f53c(sprite->scale_1c_.y, scaleFactor);
+    int scaleZ = inline_0203f53c(sprite->scale_1c_.z, scaleFactor);
+    int spriteHeight = texture->height_2_ * scaleY;
+    Vector3i topPosition;
+    topPosition.x = sprite->position_4_.x;
+    topPosition.y = sprite->position_4_.y + spriteHeight;
+    topPosition.z = sprite->position_4_.z;
+    Nitro3DRenderConfig::SetObjectPosition(&topPosition);
+    Matrix3x3 objectRotation = gNPCSpriteRotationMatrix_020e79e8;
+    func_020ca528(&objectRotation, &g_nitro3DRenderConfig.objectRotationPosition);
     g_nitro3DRenderConfig.flags &= ~0xa4;
-    Vector3i var10 = gNPCSpriteScale_020e79c0;
-    Nitro3DRenderConfig::SetObjectScale(&var10);
+    Vector3i objectScale = gNPCSpriteScale_020e79c0;
+    Nitro3DRenderConfig::SetObjectScale(&objectScale);
     Nitro3DRenderConfig::SubmitToFifo();
-    Struct_020e79cc var11 = gInitialNPCSpriteBoxTestParameters_020e79cc;
-    var11.unknown_0_.unknown_2_ = -var7;
-    var11.unknown_0_.unknown_8_ = var7;
-    REG_BOX_0203f53c = var11.unknown1_0_[0];
-    REG_BOX_0203f53c = var11.unknown1_0_[1];
-    REG_BOX_0203f53c = var11.unknown1_0_[2];
-    int var12;
-    while (func_020c56b0(&var12) != 0) {}
-    if (!var12) return 0;
+    Struct_020e79cc boxTest = gInitialNPCSpriteBoxTestParameters_020e79cc;
+    boxTest.parameters_0_.unknown_2_ = -spriteHeight;
+    boxTest.parameters_0_.unknown_8_ = spriteHeight;
+    REG_BOX_0203f53c = boxTest.registerWords_0_[0];
+    REG_BOX_0203f53c = boxTest.registerWords_0_[1];
+    REG_BOX_0203f53c = boxTest.registerWords_0_[2];
+    int boxTestResult;
+    while (func_020c56b0(&boxTestResult) != 0) {}
+    if (!boxTestResult) return 0;
     REG_MATRIX_MODE_0203f53c = 0;
-    if (arg0->unknown_50_ & 8) {
-        int var13 = 0x6488 - arg0->unknown_54_;
-        if (var13 >= 0x6488) var13 -= 0x6488;
-        int var14 = -(fix32abs(fix32cos(var13)) >> 1);
-        if (var13 < 0) {
-            while (var13 * 8 < -0x3244) var13 += 0xc91;
-            if (var13 < 0) var13 += 0x6488;
+    if (sprite->flags_50_ & 8) {
+        int rollAngle = 0x6488 - sprite->viewAngle_54_;
+        if (rollAngle >= 0x6488) rollAngle -= 0x6488;
+        int pitchAngle = -(fix32abs(fix32cos(rollAngle)) >> 1);
+        if (rollAngle < 0) {
+            while (rollAngle * 8 < -0x3244) rollAngle += 0xc91;
+            if (rollAngle < 0) rollAngle += 0x6488;
         } else {
-            while (var13 * 8 >= 0x3244) var13 -= 0xc91;
-            if (var13 < 0) var13 += 0x6488;
+            while (rollAngle * 8 >= 0x3244) rollAngle -= 0xc91;
+            if (rollAngle < 0) rollAngle += 0x6488;
         }
-        int var15 = fix32cos(var14 + 0x6488);
-        int var16 = fix32sin(var14 + 0x6488);
-        Matrix3x3 var17, var18;
-        Mat3x3_WriteRotationX(&var17, var16, var15);
-        Mat3x3_Multiply(&var17, var3, &var18);
-        int var19 = inline_0203f53c(var2->unknown_2_ * (arg2 == 0x1000 ? 0x800 : 0xc00), var4);
+        int pitchCos = fix32cos(pitchAngle + 0x6488);
+        int pitchSin = fix32sin(pitchAngle + 0x6488);
+        Matrix3x3 pitchRotation, pitchedViewRotation;
+        Mat3x3_WriteRotationX(&pitchRotation, pitchSin, pitchCos);
+        Mat3x3_Multiply(&pitchRotation, inverseViewRotation, &pitchedViewRotation);
+        int pitchedPivotOffset = inline_0203f53c(texture->height_2_ * (scaleFactor == 0x1000 ? 0x800 : 0xc00), scaleX);
         REG_TRANSLATE_0203f53c = 0;
-        REG_TRANSLATE_0203f53c = -var19;
+        REG_TRANSLATE_0203f53c = -pitchedPivotOffset;
         REG_TRANSLATE_0203f53c = 0;
-        func_020c51c0((int)&var18);
-        func_02031278((void*)var13);
+        func_020c51c0((int)&pitchedViewRotation);
+        func_02031278((void*)rollAngle);
         REG_TRANSLATE_0203f53c = 0;
-        REG_TRANSLATE_0203f53c = var19;
+        REG_TRANSLATE_0203f53c = pitchedPivotOffset;
         REG_TRANSLATE_0203f53c = 0;
     } else {
-        int var20 = inline_0203f53c(var2->unknown_2_ * (arg2 == 0x1000 ? 0x800 : 0xc00), var4);
+        int pivotOffset = inline_0203f53c(texture->height_2_ * (scaleFactor == 0x1000 ? 0x800 : 0xc00), scaleX);
         REG_TRANSLATE_0203f53c = 0;
-        REG_TRANSLATE_0203f53c = -var20;
+        REG_TRANSLATE_0203f53c = -pivotOffset;
         REG_TRANSLATE_0203f53c = 0;
-        if (!(arg0->unknown_50_ & 0x10)) func_020c51c0((int)var3);
-        else func_02031234(GetCameraYaw_0202e7f0(arg1));
+        if (!(sprite->flags_50_ & 0x10)) func_020c51c0((int)inverseViewRotation);
+        else func_02031234(GetCameraYaw_0202e7f0(camera));
         REG_TRANSLATE_0203f53c = 0;
-        REG_TRANSLATE_0203f53c = var20;
+        REG_TRANSLATE_0203f53c = pivotOffset;
         REG_TRANSLATE_0203f53c = 0;
     }
-    REG_TRANSLATE_0203f53c = ((-var2->unknown_0_) * var4) >> 1;
+    REG_TRANSLATE_0203f53c = ((-texture->width_0_) * scaleX) >> 1;
     REG_TRANSLATE_0203f53c = 0;
     REG_TRANSLATE_0203f53c = 0;
-    REG_SCALE_0203f53c = var4;
-    REG_SCALE_0203f53c = -var5;
-    REG_SCALE_0203f53c = var6;
-    int var21 = 0;
-    int var22 = arg0->unknown_4c_;
-    Struct_0203f53c_4* var23 = var2->unknown_8_;
-    for (; var21 < var2->unknown_4_;) {
-        func_0203f98c(arg0, var23, var22, var0->unknown_10_.unknown_14_,
-            var0->unknown_10_.unknown_4_, var2->unknown_0_, var2->unknown_2_);
-        ++var21;
-        var22 += var23->unknown_8_;
-        ++var23;
+    REG_SCALE_0203f53c = scaleX;
+    REG_SCALE_0203f53c = -scaleY;
+    REG_SCALE_0203f53c = scaleZ;
+    int i = 0;
+    int pieceTextureOffset = sprite->textureVRAMOffset_4c_;
+    Struct_0203f53c_4* piece = texture->pPieces_8_;
+    for (; i < texture->numPieces_4_;) {
+        func_0203f98c(sprite, piece, pieceTextureOffset, slot->spriteData_10_.paletteVRAMOffset_14_,
+            slot->spriteData_10_.textureFormat_4_, texture->width_0_, texture->height_2_);
+        ++i;
+        pieceTextureOffset += piece->size_8_;
+        ++piece;
     }
     REG_MATRIX_POP_0203f53c = 1;
     return 1;

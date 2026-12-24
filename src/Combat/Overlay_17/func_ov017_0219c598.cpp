@@ -22,51 +22,51 @@ struct Struct_0201e80c_2 { int unknown_0_; int unknown_4_; int unknown_8_; };
 extern "C" Struct_0201e80c_2 GetZoneDefaultPosition_0201e80c(Struct_0201e80c* zoneFeatures);
 extern "C" int GetZoneDefaultFacing_0201e820(Struct_0201e820* zoneFeatures);
 
-// USA: func_ov017_0219c598
-extern "C" ARM void func_ov017_0219c598(int* arg0, short* arg1, int arg2) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char* var1 = (unsigned char*)GetZoneEntry_0200fd0c(var0);
-    void* var2 = GetZone3D_02012fe4();
+// USA: PlacePartyOnZoneEntry_ov017_0219c598
+extern "C" ARM void PlacePartyOnZoneEntry_ov017_0219c598(int* requestedPosition, short* requestedFacing, int isForced) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* zoneEntry = (unsigned char*)GetZoneEntry_0200fd0c(gameState);
+    void* zone = GetZone3D_02012fe4();
     ((int)GetGameResources());
-    unsigned char* var3 = (unsigned char*)GetParty_02010828(var0);
-    GameObject* var4 = var0->GetUnknownGameObject();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
 
-    if (var1[0xa] != 0 && arg2 == 0) {
+    if (zoneEntry[0xa] != 0 && isForced == 0) {
         return;
     }
-    if (var1[0x67] != 0 && IsOnLadder_02039d7c((char*)var4) != 0) {
+    if (zoneEntry[0x67] != 0 && IsOnLadder_02039d7c((char*)currentLeader) != 0) {
         return;
     }
 
-    int var5[3];
-    int var6;
-    int var7;
-    if (arg0 != 0) {
-        *(Vector3i*)var5 = *(Vector3i const*)arg0;
-        if (arg1 != 0) {
-            var6 = *arg1;
+    int placementPosition[3];
+    int placementFacing;
+    int i;
+    if (requestedPosition != 0) {
+        *(Vector3i*)placementPosition = *(Vector3i const*)requestedPosition;
+        if (requestedFacing != 0) {
+            placementFacing = *requestedFacing;
         }
-    } else if (var1[0x7] != 0) {
-        *(Vector3i*)var5 = *(Vector3i const*)((int*)(var1 + 0x10));
-        var6 = *(short*)(var1 + 0x1c);
+    } else if (zoneEntry[0x7] != 0) {
+        *(Vector3i*)placementPosition = *(Vector3i const*)((int*)(zoneEntry + 0x10));
+        placementFacing = *(short*)(zoneEntry + 0x1c);
     } else {
-        *(Vector3i*)var5 = *(Vector3i const*)((int*)&GetZoneDefaultPosition_0201e80c((Struct_0201e80c*)((char*)var2 + Enum_ov017_0219c598_108)));
-        var6 = GetZoneDefaultFacing_0201e820((Struct_0201e820*)((char*)var2 + Enum_ov017_0219c598_108));
+        *(Vector3i*)placementPosition = *(Vector3i const*)((int*)&GetZoneDefaultPosition_0201e80c((Struct_0201e80c*)((char*)zone + Enum_ov017_0219c598_108)));
+        placementFacing = GetZoneDefaultFacing_0201e820((Struct_0201e820*)((char*)zone + Enum_ov017_0219c598_108));
     }
 
-    int var8 = fix32ReduceAngle0To2Pi(var6);
+    int reducedFacing = fix32ReduceAngle0To2Pi(placementFacing);
 
-    for (var7 = 0; var7 < var3[0xf7c]; var7++) {
-        GameObject* var9 = var0->GetPartyMemberByIndex((var3 + var7)[0xf78]);
-        if (var9 != 0) {
-            func_020399b0(var9, *(unsigned short*)var2, var5, var8);
+    for (i = 0; i < party[0xf7c]; i++) {
+        GameObject* partyMember = gameState->GetPartyMemberByIndex((party + i)[0xf78]);
+        if (partyMember != 0) {
+            func_020399b0(partyMember, *(unsigned short*)zone, placementPosition, reducedFacing);
         }
     }
 
-    if (var3[0xf7d] != 0) {
-        GameObject* var10 = var0->GetPartyMemberByIndex(0xce);
-        if (var10 != 0) {
-            func_020399b0(var10, *(unsigned short*)var2, var5, var8);
+    if (party[0xf7d] != 0) {
+        GameObject* npcCompanion = gameState->GetPartyMemberByIndex(0xce);
+        if (npcCompanion != 0) {
+            func_020399b0(npcCompanion, *(unsigned short*)zone, placementPosition, reducedFacing);
         }
     }
 }

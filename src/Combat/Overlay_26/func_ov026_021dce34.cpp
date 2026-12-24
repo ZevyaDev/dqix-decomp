@@ -132,15 +132,15 @@ int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, 
 void AddPartyMemberPanel_ov000_02174738(void*, int);
 void* memset(void*, int, unsigned int);
 void SetCombatantBattleState_02049c88(void*, void*);
-void func_ov026_021dc8fc(BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
+void FillPartyMemberPanel_ov026_021dc8fc(BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
 void StopGesture_020531f0(void*);
 void func_ov000_02167fb0(void*, GameObject*);
 int IsLocalWirelessGuest_0202c540(int*);
 int func_ov017_0219c774(int, int, int);
 void AttachPartyMemberWeapon_ov017_021917f0(int, int);
 void func_ov000_021675a0(BattleScene_ov000_02160da0*);
-void func_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
-void func_ov000_021676a8(BattleScene_ov000_02160da0*);
+void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
+void PlacePartyInFormation_ov000_021676a8(BattleScene_ov000_02160da0*);
 void PositionPartyMemberPanels_ov000_02174b14(void*);
 void PositionPanelMenuWindows_ov000_0217a8f4(void*);
 void SendPartyTacticsAndPositions_ov017_021c847c();
@@ -190,7 +190,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             SetCombatantBattleState_02049c88(member, &battleStates[memberIndex]);
             SetBattleCommand_02053da0((char*)member, (Struct_02053da0*)&battleCommands[memberIndex]);
             func_0208936c((char*)member->currentStats_, (char*)((Struct_ov023_021f2a48_2*)member)->pStatus_130_, (char*)member->baseStats_);
-            func_ov026_021dc8fc(battleScene, battle, battleSetup, battleUI, skillTable, spellTable, memberIndex);
+            FillPartyMemberPanel_ov026_021dc8fc(battleScene, battle, battleSetup, battleUI, skillTable, spellTable, memberIndex);
             StopGesture_020531f0(member);
             StopLadderAction_02039d84((Struct_02039d84*)member);
             ((Struct_ov023_021f2a48_2*)member)->unknown_c1_.unknown_0_0_ |= 3;
@@ -227,9 +227,9 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
         ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x80000000);
         func_ov000_021675a0(battleScene);
         func_ov000_02167e6c((unsigned char*)battleScene);
-        func_ov026_021daec8(battle, battleCamera, 0);
+        TurnEnemiesTowardCamera_ov026_021daec8(battle, battleCamera, 0);
         if (battle->turnCount_8e20_ == 0) {
-            func_ov000_021676a8(battleScene);
+            PlacePartyInFormation_ov000_021676a8(battleScene);
         }
         PositionPartyMemberPanels_ov000_02174b14(battleUI);
         PositionPanelMenuWindows_ov000_0217a8f4(battleUI);

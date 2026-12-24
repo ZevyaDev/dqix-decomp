@@ -8,7 +8,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern int gSoundEffectManager_02108760;
 struct Struct_ov000_02174428;
 extern "C" void func_ov000_02171d90(struct Struct_ov000_02174428* arg0, int arg1);
-extern "C" void func_ov000_02170db0(void* arg0);
+extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(void* panel);
 
 // USA: func_ov000_02174428
 extern "C" ARM void func_ov000_02174428(void* arg0, int arg1, int arg2, int arg3,
@@ -43,5 +43,5 @@ extern "C" ARM void func_ov000_02174428(void* arg0, int arg1, int arg2, int arg3
     *((unsigned char*)var0 + 0x2e) = (unsigned char)arg6;
     *(unsigned short*)((char*)var0 + 0x26) = arg7;
     func_ov000_02171d90((struct Struct_ov000_02174428*)var0, arg5);
-    func_ov000_02170db0(var0);
+    RefreshPartyMemberPanelCommandText_ov000_02170db0(var0);
 }

@@ -86,8 +86,8 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
                 var7.Destroy();
             }
 
-            int var15 = arg0->unknown_8_->unknown_0_;
-            arg0->unknown_8_->unknown_c_ = 1;
+            int var15 = arg0->unknown_8_->zoneId_0_;
+            arg0->unknown_8_->hasNodeGraph_c_ = 1;
             int var16 = var15 % 20;
             SafeAllocator var17;
             var17.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x600), 0x600);

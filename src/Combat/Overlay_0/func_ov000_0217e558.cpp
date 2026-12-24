@@ -65,7 +65,7 @@ extern "C" Struct_ov000_0217e558_2* func_ov017_021b8468(void*);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov000_0217e558*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" Struct_ov000_0217e558_5* FindPartyMemberPanel_ov000_02161318(Struct_ov000_0217e558*, int);
-extern "C" void func_ov000_02170db0(Struct_ov000_0217e558_5*);
+extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(Struct_ov000_0217e558_5*);
 
 extern "C" Struct_ov000_0217e558_4* FindActionData_02079e2c(char*, int);
 extern "C" void func_ov000_02175b54(Struct_ov000_0217e558*);
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
                 var5->unknown_26_ = 0;
                 var5->inline_ov000_0217e558_4(var5->inline_ov000_0217e558_2());
                 var5->unknown_10_[var5->unknown_18_] = 100;
-                func_ov000_02170db0(var5);
+                RefreshPartyMemberPanelCommandText_ov000_02170db0(var5);
             }
         }
     } else {
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
                 var16->unknown_26_ = var7->unknown_4_0_;
                 var16->unknown_2e_ = var12;
                 var16->unknown_10_[var16->unknown_18_] = arg0->unknown_1d60_[arg0->unknown_1d68_];
-                func_ov000_02170db0(var16);
+                RefreshPartyMemberPanelCommandText_ov000_02170db0(var16);
             }
         }
     }

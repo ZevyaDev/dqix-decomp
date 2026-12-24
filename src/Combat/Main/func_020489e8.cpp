@@ -16,7 +16,7 @@ struct Struct_020489e8_2 {
     float unknown_4_;
 };
 
-extern "C" void func_02048f64(void* arg0);
+extern "C" void MoveCombatantAlongPath_02048f64(void* combatant);
 extern "C" void UpdateCombatantSidestep_0204956c(void* combatant);
 
 struct Struct_020489e8_3;
@@ -56,7 +56,7 @@ extern "C" ARM void func_020489e8(struct Struct_020489e8_5* arg0) {
         unsigned char var5 = (unsigned char)(int)var4;
         ((struct Struct_020489e8*)arg0)->unknown_41_0_ = var5;
     }
-    func_02048f64(arg0);
+    MoveCombatantAlongPath_02048f64(arg0);
     UpdateCombatantSidestep_0204956c(arg0);
     func_0204a054((struct Struct_020489e8_3*)arg0);
 }

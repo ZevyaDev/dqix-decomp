@@ -35,13 +35,13 @@ struct BGLayer_0204bc74;
 struct BGLayer_02020cb8_2;
 
 struct Struct_ov017_02199780 {
-    unsigned short unknown_0_0_ : 2;
-    unsigned short unknown_0_2_ : 4;
+    unsigned short priority_0_0_ : 2;
+    unsigned short characterBase_0_2_ : 4;
     unsigned short unknown_0_6_ : 1;
-    unsigned short unknown_0_7_ : 1;
-    unsigned short unknown_1_0_ : 5;
-    unsigned short unknown_1_5_ : 1;
-    unsigned short unknown_1_6_ : 2;
+    unsigned short colorMode_0_7_ : 1;
+    unsigned short screenBase_1_0_ : 5;
+    unsigned short extPaletteSlot_1_5_ : 1;
+    unsigned short screenSize_1_6_ : 2;
 };
 
 // USA: UpdateGestureMenu_ov017_02199f08

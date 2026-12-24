@@ -9,12 +9,12 @@
 
 struct Struct_02018300_3;
 struct Struct_0206f7f4;
-struct Struct_ov017_021ba998 { char unknown_0_[0x5a0]; signed char unknown_5a0_; char unknown_5a1_[0x5c0 - 0x5a1]; };
+struct Struct_ov017_021ba998 { char unknown_0_[0x5a0]; signed char stringFileIndex_5a0_; char unknown_5a1_[0x5c0 - 0x5a1]; };
 struct Struct_ov017_021ba998_2 {
-    unsigned char unknown_0_; unsigned char unknown_1_; char unknown_2_[6];
+    unsigned char unknown_0_; unsigned char isFinished_1_; char unknown_2_[6];
     SafeAllocator allocator_8_;
     Struct_ov017_021ba998* pChurch_1c_;
-    unsigned char unknown_20_; signed char unknown_21_; unsigned char unknown_22_;
+    unsigned char visitType_20_; signed char stringFileIndex_21_; unsigned char step_22_;
 };
 extern "C" unsigned int* GetResources_0200fb8c(int*);
 extern "C" unsigned char* GetFollowCamera_020100f8(char*);
@@ -41,57 +41,57 @@ extern "C" void func_ov017_021ba94c(Struct_ov017_021ba998_2*);
 extern AllocatorUnion gMainHeap_02114e20;
 #define REG_DISPCNT (*(volatile unsigned int*)0x04000000)
 
-// USA: func_ov017_021ba998
-extern "C" ARM void func_ov017_021ba998(Struct_ov017_021ba998_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned int* var1 = GetResources_0200fb8c((int*)var0);
-    GameObject* var2 = var0->GetUnknownGameObject();
-    unsigned char* var3 = GetFollowCamera_020100f8((char*)var0);
-    SetFlags04((GameResources*)var1, 0xc0);
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var2, 1);
-    SetCameraFlags_020a28a0(var3, 3);
-    int var4 = var0->GetTickCount();
-    if (var4 < 0) var4 = 1;
-    if (arg0->unknown_22_ == 0) {
+// USA: UpdateChurchTask_ov017_021ba998
+extern "C" ARM void UpdateChurchTask_ov017_021ba998(Struct_ov017_021ba998_2* churchTask) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned int* gameResources = GetResources_0200fb8c((int*)gameState);
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    unsigned char* camera = GetFollowCamera_020100f8((char*)gameState);
+    SetFlags04((GameResources*)gameResources, 0xc0);
+    DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+    SetCameraFlags_020a28a0(camera, 3);
+    int tickCount = gameState->GetTickCount();
+    if (tickCount < 0) tickCount = 1;
+    if (churchTask->step_22_ == 0) {
         ReleaseFileTablesForSpace_020a0cc4(0x16e00);
-        void* var5 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x16e00);
-        if (!var5) {
-            LoadFileTables_020a0c0c(); arg0->unknown_1_ = 1;
+        void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x16e00);
+        if (!bufferStart) {
+            LoadFileTables_020a0c0c(); churchTask->isFinished_1_ = 1;
             return;
         }
-        arg0->allocator_8_.CreateTypeA(var5, 0x16e00);
-        arg0->allocator_8_.Reset();
-        arg0->pChurch_1c_ = (Struct_ov017_021ba998*)arg0->allocator_8_.Allocate(0x5c0);
-        if (!arg0->pChurch_1c_) {
-            LoadFileTables_020a0c0c(); arg0->unknown_1_ = 1;
+        churchTask->allocator_8_.CreateTypeA(bufferStart, 0x16e00);
+        churchTask->allocator_8_.Reset();
+        churchTask->pChurch_1c_ = (Struct_ov017_021ba998*)churchTask->allocator_8_.Allocate(0x5c0);
+        if (!churchTask->pChurch_1c_) {
+            LoadFileTables_020a0c0c(); churchTask->isFinished_1_ = 1;
             return;
         }
         func_020a1df8(3);
-        short var6;
-        if (arg0->unknown_20_) var6 = arg0->unknown_21_ - 1;
-        else var6 = func_0206f7f4(GetFacilityTags_0206f504(), 0) - 1;
-        if (var6 < 0) var6 = 0;
-        arg0->unknown_21_ = var6;
-        func_ov003_02158bb8(arg0->pChurch_1c_);
-        SetChurchVisitType_ov003_02159174(arg0->pChurch_1c_, arg0->unknown_20_);
-        arg0->pChurch_1c_->unknown_5a0_ = arg0->unknown_21_;
-        func_ov003_02158a84(arg0->pChurch_1c_, &arg0->allocator_8_);
-        ++arg0->unknown_22_;
-    } else if (arg0->unknown_22_ == 1) {
-        if (IsLocalWirelessHostDisconnected_ov017_021959b4()) func_ov003_02159240(arg0->pChurch_1c_);
-        if (UpdateChurch_ov003_02158e94(arg0->pChurch_1c_, var4)) ++arg0->unknown_22_;
-    } else if (arg0->unknown_22_ == 2) {
+        short stringFileIndex;
+        if (churchTask->visitType_20_) stringFileIndex = churchTask->stringFileIndex_21_ - 1;
+        else stringFileIndex = func_0206f7f4(GetFacilityTags_0206f504(), 0) - 1;
+        if (stringFileIndex < 0) stringFileIndex = 0;
+        churchTask->stringFileIndex_21_ = stringFileIndex;
+        func_ov003_02158bb8(churchTask->pChurch_1c_);
+        SetChurchVisitType_ov003_02159174(churchTask->pChurch_1c_, churchTask->visitType_20_);
+        churchTask->pChurch_1c_->stringFileIndex_5a0_ = churchTask->stringFileIndex_21_;
+        func_ov003_02158a84(churchTask->pChurch_1c_, &churchTask->allocator_8_);
+        ++churchTask->step_22_;
+    } else if (churchTask->step_22_ == 1) {
+        if (IsLocalWirelessHostDisconnected_ov017_021959b4()) func_ov003_02159240(churchTask->pChurch_1c_);
+        if (UpdateChurch_ov003_02158e94(churchTask->pChurch_1c_, tickCount)) ++churchTask->step_22_;
+    } else if (churchTask->step_22_ == 2) {
         RebuildFieldPartyOrder_ov017_02191108(GetGameResources(), 1, 1, 1, 1);
-        CloseChurch_ov003_02158d4c(arg0->pChurch_1c_);
-        ++arg0->unknown_22_;
-    } else if (arg0->unknown_22_ == 3) {
-        int var7 = GetChurchSavedScreenLayers_ov003_0215916c(arg0->pChurch_1c_);
-        REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | var7 << 8;
-        ClearFlags04((GameResources*)var1, 0xc0);
-        EnablePlayerControl_020397c0(var2);
-        ClearCameraFlags_020a28b0(var3, 3);
-        func_ov017_021ba94c(arg0);
+        CloseChurch_ov003_02158d4c(churchTask->pChurch_1c_);
+        ++churchTask->step_22_;
+    } else if (churchTask->step_22_ == 3) {
+        int savedMainScreenLayers = GetChurchSavedScreenLayers_ov003_0215916c(churchTask->pChurch_1c_);
+        REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | savedMainScreenLayers << 8;
+        ClearFlags04((GameResources*)gameResources, 0xc0);
+        EnablePlayerControl_020397c0(currentLeader);
+        ClearCameraFlags_020a28b0(camera, 3);
+        func_ov017_021ba94c(churchTask);
         LoadFileTables_020a0c0c();
-        arg0->unknown_1_ = 1;
+        churchTask->isFinished_1_ = 1;
     }
 }

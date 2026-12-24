@@ -7,7 +7,7 @@ struct Struct_0201099c_3;
 struct Struct_020444bc;
 
 struct Struct_ov003_02160f4c {
-    unsigned char unknown_0_0_ : 1;
+    unsigned char gender_0_0_ : 1;
 };
 
 extern "C" void *GetMessageWindow_020421a0(void);
@@ -29,181 +29,181 @@ extern "C" void ResetMessageWindow_02043204(char *window);
 extern "C" void CloseMessageWindow_02043124(char *window);
 extern "C" void func_ov003_02166f80(void *arg0, int arg1, int arg2);
 
-// USA: func_ov003_02160f4c
+// USA: UpdatePattyMenuMessage_ov003_02160f4c
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void *window, void *text, int arg2);
-extern "C" ARM void func_ov003_02160f4c(unsigned char *arg0) {
-    unsigned char *var0 = (unsigned char *) GetMessageWindow_020421a0();
+extern "C" ARM void UpdatePattyMenuMessage_ov003_02160f4c(unsigned char *pattyMenu) {
+    unsigned char *messageWindow = (unsigned char *) GetMessageWindow_020421a0();
 
-    if (arg0[0x2cd] == 0) {
-        ClearMessageParams_02046380(var0);
-        if (*(unsigned int *) (arg0 + 0x28c) & 4) {
-            unsigned char *var1 = arg0 + *(short *) (arg0 + 0x200 + 0xc0) * 0x1b;
-            if ((signed char) var1[1] != 0) {
-                SetMessageString_02046574((Struct_02046574_2 *) var0, 0, (char *) (var1 + 1));
+    if (pattyMenu[0x2cd] == 0) {
+        ClearMessageParams_02046380(messageWindow);
+        if (*(unsigned int *) (pattyMenu + 0x28c) & 4) {
+            unsigned char *selectedEntry = pattyMenu + *(short *) (pattyMenu + 0x200 + 0xc0) * 0x1b;
+            if ((signed char) selectedEntry[1] != 0) {
+                SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, (char *) (selectedEntry + 1));
             } else {
                 SetMessageString_02046574(
-                    (Struct_02046574_2 *) var0, 0,
-                    (char *) ((void*)((StringList*)((Struct_0201099c_3 *) (arg0 + 0x1c4)))->GetString(0x7530)));
+                    (Struct_02046574_2 *) messageWindow, 0,
+                    (char *) ((void*)((StringList*)((Struct_0201099c_3 *) (pattyMenu + 0x1c4)))->GetString(0x7530)));
             }
-            *(unsigned int *) (arg0 + 0x28c) &= ~4u;
+            *(unsigned int *) (pattyMenu + 0x28c) &= ~4u;
         }
-        if (*(unsigned int *) (arg0 + 0x28c) & 0x10) {
-            char *var2 = (char *) GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), *(short *) (arg0 + 0x200 + 0xaa));
-            if (var2 != 0) {
-                SetMessageString_02046574((Struct_02046574_2 *) var0, 0, *(char **) (var2 + 0x134));
+        if (*(unsigned int *) (pattyMenu + 0x28c) & 0x10) {
+            char *partyMember = (char *) GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), *(short *) (pattyMenu + 0x200 + 0xaa));
+            if (partyMember != 0) {
+                SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, *(char **) (partyMember + 0x134));
             }
-            *(unsigned int *) (arg0 + 0x28c) &= ~0x10u;
-            if (*(short *) (arg0 + 0x200 + 0xac) == 0x54) {
-                *(unsigned int *) (arg0 + 0x28c) |= 0x10;
+            *(unsigned int *) (pattyMenu + 0x28c) &= ~0x10u;
+            if (*(short *) (pattyMenu + 0x200 + 0xac) == 0x54) {
+                *(unsigned int *) (pattyMenu + 0x28c) |= 0x10;
             }
-        } else if ((*(unsigned int *) (arg0 + 0x28c) & 0x28) || *(short *) (arg0 + 0x200 + 0xac) == 0xe) {
-            unsigned char *var3 = (unsigned char *) FindPattyMemberById_ov003_02160bf8(arg0, *(short *) (arg0 + 0x200 + 0xa8));
-            if (var3 != 0) {
-                SetMessageString_02046574((Struct_02046574_2 *) var0, 0, (char *) (var3 + 0x140));
+        } else if ((*(unsigned int *) (pattyMenu + 0x28c) & 0x28) || *(short *) (pattyMenu + 0x200 + 0xac) == 0xe) {
+            unsigned char *pattyMember = (unsigned char *) FindPattyMemberById_ov003_02160bf8(pattyMenu, *(short *) (pattyMenu + 0x200 + 0xa8));
+            if (pattyMember != 0) {
+                SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, (char *) (pattyMember + 0x140));
             }
-            *(unsigned int *) (arg0 + 0x28c) &= ~0x28u;
+            *(unsigned int *) (pattyMenu + 0x28c) &= ~0x28u;
         }
-        short var4            = *(short *) (arg0 + 0x200 + 0xac);
-        unsigned char var5 = 1;
-        if (var4 == 8 || var4 == 0x3d) var5 = 0;
-        void *var6 = ((void*)((StringList*)((Struct_0201099c_3 *) (arg0 + 0x1c4)))->GetString(var4));
-        if (var6 == 0) {
-            *(short *) (arg0 + 0x200 + 0xac) = *(short *) (arg0 + 0x200 + 0xae);
-            *(short *) (arg0 + 0x200 + 0xae) = -1;
-            var6 = ((void*)((StringList*)((Struct_0201099c_3 *) (arg0 + 0x1c4)))->GetString(*(short *) (arg0 + 0x200 + 0xac)));
+        short messageId            = *(short *) (pattyMenu + 0x200 + 0xac);
+        unsigned char hasNextPageMarker = 1;
+        if (messageId == 8 || messageId == 0x3d) hasNextPageMarker = 0;
+        void *text = ((void*)((StringList*)((Struct_0201099c_3 *) (pattyMenu + 0x1c4)))->GetString(messageId));
+        if (text == 0) {
+            *(short *) (pattyMenu + 0x200 + 0xac) = *(short *) (pattyMenu + 0x200 + 0xae);
+            *(short *) (pattyMenu + 0x200 + 0xae) = -1;
+            text = ((void*)((StringList*)((Struct_0201099c_3 *) (pattyMenu + 0x1c4)))->GetString(*(short *) (pattyMenu + 0x200 + 0xac)));
         }
-        StartMessage_0204500c(var0, var6, 0);
-        *(int *) (var0 + 0x868) = 1;
-        *(int *) (var0 + 0x86c) = 2;
-        var0[0x1000 + 0x7fb]    = var5;
-        arg0[0x2cd]++;
-        if (*(unsigned int *) (arg0 + 0x28c) & 0x4000) {
-            arg0[0x2ce] = 0;
+        StartMessage_0204500c(messageWindow, text, 0);
+        *(int *) (messageWindow + 0x868) = 1;
+        *(int *) (messageWindow + 0x86c) = 2;
+        messageWindow[0x1000 + 0x7fb]    = hasNextPageMarker;
+        pattyMenu[0x2cd]++;
+        if (*(unsigned int *) (pattyMenu + 0x28c) & 0x4000) {
+            pattyMenu[0x2ce] = 0;
         }
-        if (*(unsigned int *) (arg0 + 0x28c) & 0x4000000) {
-            var0[0x1000 + 0x7fb] = 0;
-            *(unsigned int *) (arg0 + 0x28c) &= ~0x4000000u;
+        if (*(unsigned int *) (pattyMenu + 0x28c) & 0x4000000) {
+            messageWindow[0x1000 + 0x7fb] = 0;
+            *(unsigned int *) (pattyMenu + 0x28c) &= ~0x4000000u;
         }
-        if (*(unsigned int *) (arg0 + 0x28c) & 0x8000000) {
-            var0[0x1000 + 0x7ff] |= 0x20;
-            *(unsigned int *) (arg0 + 0x28c) &= ~0x8000000u;
+        if (*(unsigned int *) (pattyMenu + 0x28c) & 0x8000000) {
+            messageWindow[0x1000 + 0x7ff] |= 0x20;
+            *(unsigned int *) (pattyMenu + 0x28c) &= ~0x8000000u;
         }
-    } else if (arg0[0x2cd] == 1) {
-        if (*(int *) (var0 + 0x870) == 2 && (*(unsigned int *) (arg0 + 0x28c) & 0x4000) && ++arg0[0x2ce] > 0x3c) {
-            func_020444bc((Struct_020444bc *) var0);
+    } else if (pattyMenu[0x2cd] == 1) {
+        if (*(int *) (messageWindow + 0x870) == 2 && (*(unsigned int *) (pattyMenu + 0x28c) & 0x4000) && ++pattyMenu[0x2ce] > 0x3c) {
+            func_020444bc((Struct_020444bc *) messageWindow);
         }
-        if (*(int *) (var0 + 0x868) == 0) {
-            *(short *) (arg0 + 0x200 + 0xac) = *(short *) (arg0 + 0x200 + 0xae);
-            *(short *) (arg0 + 0x200 + 0xae) = -1;
-            arg0[0x2cb]                      = 0x10;
-            arg0[0x2cd]                      = 0;
-        } else if (*(int *) (var0 + 0x870) == 3) {
-            *(short *) (arg0 + 0x200 + 0xac) = *(short *) (arg0 + 0x200 + 0xae);
-            *(short *) (arg0 + 0x200 + 0xae) = -1;
-            if (*(short *) (arg0 + 0x200 + 0xac) < 0) {
-                if (*(unsigned int *) (arg0 + 0x28c) & 2) {
-                    ResetMessageWindow_02043204((char *) var0);
-                    CloseMessageWindow_02043124((char *) var0);
-                    *(unsigned int *) (arg0 + 0x28c) &= ~2u;
+        if (*(int *) (messageWindow + 0x868) == 0) {
+            *(short *) (pattyMenu + 0x200 + 0xac) = *(short *) (pattyMenu + 0x200 + 0xae);
+            *(short *) (pattyMenu + 0x200 + 0xae) = -1;
+            pattyMenu[0x2cb]                      = 0x10;
+            pattyMenu[0x2cd]                      = 0;
+        } else if (*(int *) (messageWindow + 0x870) == 3) {
+            *(short *) (pattyMenu + 0x200 + 0xac) = *(short *) (pattyMenu + 0x200 + 0xae);
+            *(short *) (pattyMenu + 0x200 + 0xae) = -1;
+            if (*(short *) (pattyMenu + 0x200 + 0xac) < 0) {
+                if (*(unsigned int *) (pattyMenu + 0x28c) & 2) {
+                    ResetMessageWindow_02043204((char *) messageWindow);
+                    CloseMessageWindow_02043124((char *) messageWindow);
+                    *(unsigned int *) (pattyMenu + 0x28c) &= ~2u;
                 }
-                if (*(unsigned int *) (arg0 + 0x28c) & 0x2000) {
-                    *(unsigned int *) (arg0 + 0x28c) &= ~0x2000u;
-                    func_ov003_02166f80(arg0, *(short *) (arg0 + 0x200 + 0xb0), 0);
+                if (*(unsigned int *) (pattyMenu + 0x28c) & 0x2000) {
+                    *(unsigned int *) (pattyMenu + 0x28c) &= ~0x2000u;
+                    func_ov003_02166f80(pattyMenu, *(short *) (pattyMenu + 0x200 + 0xb0), 0);
                 }
             }
-            arg0[0x2cd] = 0;
+            pattyMenu[0x2cd] = 0;
         }
     }
 }
 #else
-extern "C" ARM void func_ov003_02160f4c(unsigned char *arg0) {
-    unsigned char *var7 = (unsigned char *) GetMessageWindow_020421a0();
-    char var8[0x30];
-    char var9[0xc];
+extern "C" ARM void UpdatePattyMenuMessage_ov003_02160f4c(unsigned char *pattyMenu) {
+    unsigned char *messageWindow = (unsigned char *) GetMessageWindow_020421a0();
+    char nameText[0x30];
+    char noun[0xc];
 
-    if (arg0[0x4a5] == 0) {
-        ClearMessageParams_02046380(var7);
-        GameState *var10    = GameState::GetInstance();
-        unsigned char *var11 = (unsigned char *) GetParty_02010828(var10);
-        SetMessageNumber_020465c0((MessageWindow_020465c0 *) var7, 0, var11[0xf7c] - 1);
-        __clear(var8, 0x30);
-        if (*(unsigned int *) (arg0 + 0x464) & 4) {
-            unsigned char *var12 = arg0 + *(short *) (arg0 + 0x400 + 0x98) * 0x37;
-            if ((signed char) var12[1] != 0) {
-                SetMessageString_02046574((Struct_02046574_2 *) var7, 0, (char *) (var12 + 1));
+    if (pattyMenu[0x4a5] == 0) {
+        ClearMessageParams_02046380(messageWindow);
+        GameState *gameState    = GameState::GetInstance();
+        unsigned char *party = (unsigned char *) GetParty_02010828(gameState);
+        SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 0, party[0xf7c] - 1);
+        __clear(nameText, 0x30);
+        if (*(unsigned int *) (pattyMenu + 0x464) & 4) {
+            unsigned char *selectedEntry = pattyMenu + *(short *) (pattyMenu + 0x400 + 0x98) * 0x37;
+            if ((signed char) selectedEntry[1] != 0) {
+                SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, (char *) (selectedEntry + 1));
             } else {
                 SetMessageString_02046574(
-                    (Struct_02046574_2 *) var7, 0,
-                    (char *) ((void*)((StringList*)((Struct_0201099c_3 *) (arg0 + 0x2dc)))->GetString(0x7530)));
+                    (Struct_02046574_2 *) messageWindow, 0,
+                    (char *) ((void*)((StringList*)((Struct_0201099c_3 *) (pattyMenu + 0x2dc)))->GetString(0x7530)));
             }
-            *(unsigned int *) (arg0 + 0x464) &= ~4u;
+            *(unsigned int *) (pattyMenu + 0x464) &= ~4u;
         }
-        if (*(unsigned int *) (arg0 + 0x464) & 0x10) {
-            InitPartyMemberNoun_020e4bf4(var9, *(short *) (arg0 + 0x400 + 0x82));
-            *(void **) (var7 + 0x10) = var9;
-            *(unsigned int *) (arg0 + 0x464) &= ~0x10u;
-            if (*(short *) (arg0 + 0x400 + 0x84) == 0x54 || *(short *) (arg0 + 0x400 + 0x84) == 0x55) {
-                *(unsigned int *) (arg0 + 0x464) |= 0x10;
+        if (*(unsigned int *) (pattyMenu + 0x464) & 0x10) {
+            InitPartyMemberNoun_020e4bf4(noun, *(short *) (pattyMenu + 0x400 + 0x82));
+            *(void **) (messageWindow + 0x10) = noun;
+            *(unsigned int *) (pattyMenu + 0x464) &= ~0x10u;
+            if (*(short *) (pattyMenu + 0x400 + 0x84) == 0x54 || *(short *) (pattyMenu + 0x400 + 0x84) == 0x55) {
+                *(unsigned int *) (pattyMenu + 0x464) |= 0x10;
             }
-        } else if ((*(unsigned int *) (arg0 + 0x464) & 0x28) || *(short *) (arg0 + 0x400 + 0x84) == 0xe) {
-            unsigned char *var13 = (unsigned char *) FindPattyMemberById_ov003_02160bf8(arg0, *(short *) (arg0 + 0x400 + 0x80));
-            if (var13 != 0) {
-                func_02042764(var13 + 0x140, var8, 1);
-                SetNoun_020e4b34(var9, var8, 0, 0, 0, 0, 0, ((Struct_ov003_02160f4c *) (var13 + 0x174))->unknown_0_0_, 0, 1, 0, 1);
-                *(void **) (var7 + 0x10) = var9;
+        } else if ((*(unsigned int *) (pattyMenu + 0x464) & 0x28) || *(short *) (pattyMenu + 0x400 + 0x84) == 0xe) {
+            unsigned char *pattyMember = (unsigned char *) FindPattyMemberById_ov003_02160bf8(pattyMenu, *(short *) (pattyMenu + 0x400 + 0x80));
+            if (pattyMember != 0) {
+                func_02042764(pattyMember + 0x140, nameText, 1);
+                SetNoun_020e4b34(noun, nameText, 0, 0, 0, 0, 0, ((Struct_ov003_02160f4c *) (pattyMember + 0x174))->gender_0_0_, 0, 1, 0, 1);
+                *(void **) (messageWindow + 0x10) = noun;
             }
-            *(unsigned int *) (arg0 + 0x464) &= ~0x28u;
+            *(unsigned int *) (pattyMenu + 0x464) &= ~0x28u;
         }
-        short var14            = *(short *) (arg0 + 0x400 + 0x84);
-        unsigned char var15 = 1;
-        if (var14 == 8 || var14 == 0x3d) var15 = 0;
-        void *var16 = ((void*)((StringList*)((Struct_0201099c_3 *) (arg0 + 0x2dc)))->GetString(var14));
-        if (var16 == 0) {
-            *(short *) (arg0 + 0x400 + 0x84) = *(short *) (arg0 + 0x400 + 0x86);
-            *(short *) (arg0 + 0x400 + 0x86) = -1;
-            var16 = ((void*)((StringList*)((Struct_0201099c_3 *) (arg0 + 0x2dc)))->GetString(*(short *) (arg0 + 0x400 + 0x84)));
+        short messageId            = *(short *) (pattyMenu + 0x400 + 0x84);
+        unsigned char hasNextPageMarker = 1;
+        if (messageId == 8 || messageId == 0x3d) hasNextPageMarker = 0;
+        void *text = ((void*)((StringList*)((Struct_0201099c_3 *) (pattyMenu + 0x2dc)))->GetString(messageId));
+        if (text == 0) {
+            *(short *) (pattyMenu + 0x400 + 0x84) = *(short *) (pattyMenu + 0x400 + 0x86);
+            *(short *) (pattyMenu + 0x400 + 0x86) = -1;
+            text = ((void*)((StringList*)((Struct_0201099c_3 *) (pattyMenu + 0x2dc)))->GetString(*(short *) (pattyMenu + 0x400 + 0x84)));
         }
-        StartMessage_0204500c(var7, var16, 0, 0xe3);
-        *(int *) (var7 + 0x998) = 1;
-        *(int *) (var7 + 0x99c) = 2;
-        var7[0x1000 + 0x9ca]    = var15;
-        arg0[0x4a5]++;
-        if (*(unsigned int *) (arg0 + 0x464) & 0x4000) {
-            arg0[0x4a6] = 0;
+        StartMessage_0204500c(messageWindow, text, 0, 0xe3);
+        *(int *) (messageWindow + 0x998) = 1;
+        *(int *) (messageWindow + 0x99c) = 2;
+        messageWindow[0x1000 + 0x9ca]    = hasNextPageMarker;
+        pattyMenu[0x4a5]++;
+        if (*(unsigned int *) (pattyMenu + 0x464) & 0x4000) {
+            pattyMenu[0x4a6] = 0;
         }
-        if (*(unsigned int *) (arg0 + 0x464) & 0x4000000) {
-            var7[0x1000 + 0x9ca] = 0;
-            *(unsigned int *) (arg0 + 0x464) &= ~0x4000000u;
+        if (*(unsigned int *) (pattyMenu + 0x464) & 0x4000000) {
+            messageWindow[0x1000 + 0x9ca] = 0;
+            *(unsigned int *) (pattyMenu + 0x464) &= ~0x4000000u;
         }
-        if (*(unsigned int *) (arg0 + 0x464) & 0x8000000) {
-            var7[0x1000 + 0x9d3] = 1;
-            *(unsigned int *) (arg0 + 0x464) &= ~0x8000000u;
+        if (*(unsigned int *) (pattyMenu + 0x464) & 0x8000000) {
+            messageWindow[0x1000 + 0x9d3] = 1;
+            *(unsigned int *) (pattyMenu + 0x464) &= ~0x8000000u;
         }
-    } else if (arg0[0x4a5] == 1) {
-        if (*(int *) (var7 + 0x9a0) == 2 && (*(unsigned int *) (arg0 + 0x464) & 0x4000) && ++arg0[0x4a6] > 0x3c) {
-            func_020444bc((Struct_020444bc *) var7);
+    } else if (pattyMenu[0x4a5] == 1) {
+        if (*(int *) (messageWindow + 0x9a0) == 2 && (*(unsigned int *) (pattyMenu + 0x464) & 0x4000) && ++pattyMenu[0x4a6] > 0x3c) {
+            func_020444bc((Struct_020444bc *) messageWindow);
         }
-        if (*(int *) (var7 + 0x998) == 0) {
-            *(short *) (arg0 + 0x400 + 0x84) = *(short *) (arg0 + 0x400 + 0x86);
-            *(short *) (arg0 + 0x400 + 0x86) = -1;
-            arg0[0x4a3]                      = 0x10;
-            arg0[0x4a5]                      = 0;
-        } else if (*(int *) (var7 + 0x9a0) == 3) {
-            *(short *) (arg0 + 0x400 + 0x84) = *(short *) (arg0 + 0x400 + 0x86);
-            *(short *) (arg0 + 0x400 + 0x86) = -1;
-            if (*(short *) (arg0 + 0x400 + 0x84) < 0) {
-                if (*(unsigned int *) (arg0 + 0x464) & 2) {
-                    ResetMessageWindow_02043204((char *) var7);
-                    CloseMessageWindow_02043124((char *) var7);
-                    *(unsigned int *) (arg0 + 0x464) &= ~2u;
+        if (*(int *) (messageWindow + 0x998) == 0) {
+            *(short *) (pattyMenu + 0x400 + 0x84) = *(short *) (pattyMenu + 0x400 + 0x86);
+            *(short *) (pattyMenu + 0x400 + 0x86) = -1;
+            pattyMenu[0x4a3]                      = 0x10;
+            pattyMenu[0x4a5]                      = 0;
+        } else if (*(int *) (messageWindow + 0x9a0) == 3) {
+            *(short *) (pattyMenu + 0x400 + 0x84) = *(short *) (pattyMenu + 0x400 + 0x86);
+            *(short *) (pattyMenu + 0x400 + 0x86) = -1;
+            if (*(short *) (pattyMenu + 0x400 + 0x84) < 0) {
+                if (*(unsigned int *) (pattyMenu + 0x464) & 2) {
+                    ResetMessageWindow_02043204((char *) messageWindow);
+                    CloseMessageWindow_02043124((char *) messageWindow);
+                    *(unsigned int *) (pattyMenu + 0x464) &= ~2u;
                 }
-                if (*(unsigned int *) (arg0 + 0x464) & 0x2000) {
-                    *(unsigned int *) (arg0 + 0x464) &= ~0x2000u;
-                    func_ov003_02166f80(arg0, *(short *) (arg0 + 0x400 + 0x88), 0);
+                if (*(unsigned int *) (pattyMenu + 0x464) & 0x2000) {
+                    *(unsigned int *) (pattyMenu + 0x464) &= ~0x2000u;
+                    func_ov003_02166f80(pattyMenu, *(short *) (pattyMenu + 0x400 + 0x88), 0);
                 }
             }
-            arg0[0x4a5] = 0;
+            pattyMenu[0x4a5] = 0;
         }
     }
 }

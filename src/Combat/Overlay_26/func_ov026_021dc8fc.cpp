@@ -28,13 +28,13 @@ struct Struct_ov026_021dc8fc_5 {
     unsigned int unknown_8_0_ : 4;
     unsigned int unknown_8_4_ : 5;
     unsigned int unknown_9_1_ : 1;
-    unsigned int unknown_9_2_ : 2;
+    unsigned int usableContexts_9_2_ : 2;
     unsigned int unknown_9_4_ : 20;
     char unknown_c_[8];
     unsigned short unknown_14_;
     char unknown_16_[2];
     unsigned int unknown_18_0_ : 12;
-    unsigned int unknown_19_4_ : 4;
+    unsigned int actionType_19_4_ : 4;
     unsigned int unknown_1a_0_ : 16;
 };
 struct ItemData_0201099c_9 {
@@ -55,30 +55,30 @@ struct ItemData_0206f81c_8 {
     char unknown_1a_[6];
 };
 struct ItemTable_0201099c_10 { char unknown_0_[0x18]; };
-struct Struct_ov026_021d8ba0_4 { char unknown_0_[0xd0]; ItemTable_0201099c_10 unknown_d0_; };
+struct Struct_ov026_021d8ba0_4 { char unknown_0_[0xd0]; ItemTable_0201099c_10 itemTable_d0_; };
 struct Struct_ov026_021db090_4 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_[8];
-    signed char unknown_18_;
+    unsigned char windowStack_10_[8];
+    signed char windowStackTop_18_;
     char unknown_19_[Enum_02000c9c_F_135 - 0x19];
-    unsigned char unknown_87_;
+    unsigned char isInParty_87_;
 };
 struct Struct_ov026_021dc8fc {
     char unknown_0_[0x454];
     short heldItems_454_[8];
     char unknown_464_[0x488 - 0x464];
-    short unknown_488_[9];
+    short equippedItems_488_[9];
     char unknown_49a_[Enum_02000c9c_F_2384 - 0x49a];
-    int unknown_950_;
+    int vocation_950_;
 };
 struct Struct_ov017_021af66c_5 { char unknown_0_[Enum_02000c9c_F_336]; Struct_ov026_021dc8fc* unknown_150_; };
-struct Struct_ov026_021dc8fc_2 { unsigned short unknown_0_, unknown_2_; char unknown_4_[6]; unsigned short unknown_a_; };
+struct Struct_ov026_021dc8fc_2 { unsigned short unknown_0_, actionId_2_; char unknown_4_[6]; unsigned short listOrder_a_; };
 struct SpellEntry_0209a9dc_3 { unsigned short spellId_0_, actionId_2_; };
-struct Struct_0208ab34_3 { char unknown_0_[0xf78]; unsigned char unknown_f78_[4]; unsigned char unknown_f7c_; };
+struct Struct_0208ab34_3 { char unknown_0_[0xf78]; unsigned char memberObjectIndices_f78_[4]; unsigned char memberCount_f7c_; };
 struct Struct_ov026_021dc8fc_3 {
     char unknown_0_[0x22];
     unsigned short unknown_22_0_ : 2;
-    unsigned short unknown_22_2_ : 4;
+    unsigned short inactiveCause_22_2_ : 4;
     unsigned short unknown_22_6_ : 10;
 };
 
@@ -104,128 +104,128 @@ extern "C" int func_ov026_021dce1c(Struct_ov026_021dc8fc_4*);
 extern "C" Struct_ov026_021dc8fc_2* FindSkillEntry_0209a594(void*, int);
 extern "C" int CollectVocationSpellIds_0209ab7c(SpellTable_0209a9dc_2*, GameObject*, unsigned char*);
 
-// USA: func_ov026_021dc8fc
-extern "C" ARM void func_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8ba0_4* arg3,
-                                        void* arg4, SpellTable_0209a9dc_2* arg5, int arg6) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg6);
-    if (!var1) return;
-    Struct_ov026_021dc8fc* var2 = (Struct_ov026_021dc8fc*)func_02053c6c((unsigned char*)var1);
-    if (!var2) return;
-    Struct_ov026_021db090_4* var3 = FindPartyMemberPanel_ov026_021dae60(arg3, arg6);
-    if (!var3) return;
-    func_ov000_0217193c((Struct_ov000_0217193c*)var3);
-    func_ov000_02171614((Struct_ov000_02171614*)var3);
-    short var4[0x11f];
-    unsigned char var5[0x42];
-    Struct_ov026_021dc8fc_5* var6[0xd5];
-    int var7[8];
-    int var8 = 0;
-    memset(var4, -1, sizeof(var4));
-    for (int var9 = 0x56f9; var9 <= 0x5712; ++var9) {
-        short* var10 = ((Struct_ov017_021af66c_5*)var1)->unknown_150_->heldItems_454_;
-        int var11 = 0;
-        for (int var12 = 0; var12 < 8; ++var12) {
-            if (var9 == var10[var12]) { var11 = 1; break; }
+// USA: FillPartyMemberPanel_ov026_021dc8fc
+extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Struct_ov026_021d8ba0_4* battleUI,
+                                        void* skillTable, SpellTable_0209a9dc_2* spellTable, int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!member) return;
+    Struct_ov026_021dc8fc* memberData = (Struct_ov026_021dc8fc*)func_02053c6c((unsigned char*)member);
+    if (!memberData) return;
+    Struct_ov026_021db090_4* panel = FindPartyMemberPanel_ov026_021dae60(battleUI, memberIndex);
+    if (!panel) return;
+    func_ov000_0217193c((Struct_ov000_0217193c*)panel);
+    func_ov000_02171614((Struct_ov000_02171614*)panel);
+    short actionIds[0x11f];
+    unsigned char spellIds[0x42];
+    Struct_ov026_021dc8fc_5* actions[0xd5];
+    int heldItemIds[8];
+    int actionCount = 0;
+    memset(actionIds, -1, sizeof(actionIds));
+    for (int itemId = 0x56f9; itemId <= 0x5712; ++itemId) {
+        short* heldItems = ((Struct_ov017_021af66c_5*)member)->unknown_150_->heldItems_454_;
+        int isHeld = 0;
+        for (int i = 0; i < 8; ++i) {
+            if (itemId == heldItems[i]) { isHeld = 1; break; }
         }
-        ItemData_0201099c_9* var13 = FindItemData_020dedd0(&arg3->unknown_d0_, (short)var9);
-        if (var13 && var13->unknown_8_4_ == 0x1f) {
-            if (var11) LearnSkillEntry_02083acc((unsigned char*)var2, var13->unknown_14_);
-            else ClearLearnedSkillEntry_02083b28((unsigned char*)var2, var13->unknown_14_);
+        ItemData_0201099c_9* skillItem = FindItemData_020dedd0(&battleUI->itemTable_d0_, (short)itemId);
+        if (skillItem && skillItem->unknown_8_4_ == 0x1f) {
+            if (isHeld) LearnSkillEntry_02083acc((unsigned char*)memberData, skillItem->unknown_14_);
+            else ClearLearnedSkillEntry_02083b28((unsigned char*)memberData, skillItem->unknown_14_);
         }
     }
-    for (unsigned short var14 = 0; var14 < 0x11f; ++var14) {
-        if (HasLearnedSkillEntry_02083b00((unsigned char*)var2, var14)) {
-            Struct_ov026_021dc8fc_2* var15 = FindSkillEntry_0209a594(arg4, var14);
-            if (var15 && var15->unknown_2_) {
-                var4[var15->unknown_a_] = var15->unknown_2_;
-                ++var8;
+    for (unsigned short i = 0; i < 0x11f; ++i) {
+        if (HasLearnedSkillEntry_02083b00((unsigned char*)memberData, i)) {
+            Struct_ov026_021dc8fc_2* skillEntry = FindSkillEntry_0209a594(skillTable, i);
+            if (skillEntry && skillEntry->actionId_2_) {
+                actionIds[skillEntry->listOrder_a_] = skillEntry->actionId_2_;
+                ++actionCount;
             }
         }
     }
-    for (int var16 = 0; var16 < 0x11e; ++var16) {
-        if (var4[var16] < 0) {
-            for (int var17 = var16 + 1; var17 < 0x11f; ++var17) {
-                if (var4[var17] >= 0) {
-                    var4[var16] = var4[var17];
-                    var4[var17] = -1;
+    for (int i = 0; i < 0x11e; ++i) {
+        if (actionIds[i] < 0) {
+            for (int j = i + 1; j < 0x11f; ++j) {
+                if (actionIds[j] >= 0) {
+                    actionIds[i] = actionIds[j];
+                    actionIds[j] = -1;
                     break;
                 }
             }
         }
     }
-    int var18;
-    if (((Struct_ov017_021af66c_5*)var1)->unknown_150_->unknown_950_ == 0)
-        var18 = CollectLearnedSpellIds_020839dc((PartyMemberData_020839dc*)var2, var5, 0x80);
-    else var18 = CollectVocationSpellIds_0209ab7c(arg5, var1, var5);
-    for (int var19 = 0; var19 < var18; ++var19) {
-        SpellEntry_0209a9dc_3* var20 = FindSpellEntry_0209a9dc(arg5, var5[var19]);
-        if (var20 && var20->actionId_2_) var4[var8++] = var20->actionId_2_;
+    int spellCount;
+    if (((Struct_ov017_021af66c_5*)member)->unknown_150_->vocation_950_ == 0)
+        spellCount = CollectLearnedSpellIds_020839dc((PartyMemberData_020839dc*)memberData, spellIds, 0x80);
+    else spellCount = CollectVocationSpellIds_0209ab7c(spellTable, member, spellIds);
+    for (int i = 0; i < spellCount; ++i) {
+        SpellEntry_0209a9dc_3* spellEntry = FindSpellEntry_0209a9dc(spellTable, spellIds[i]);
+        if (spellEntry && spellEntry->actionId_2_) actionIds[actionCount++] = spellEntry->actionId_2_;
     }
-    ActionTables_02108e10* var21 = GetActionTables_020797dc();
-    for (int var22 = 0; var22 < var8; ++var22) var6[var22] = FindActionData_02079e2c((char*)var21, var4[var22]);
-    int var23 = 0;
-    int var24;
-    int var25 = 0;
-    for (var24 = 0; var24 < var8; ++var24) {
-        Struct_ov026_021dc8fc_5* var26 = var6[var24];
-        if (var26 && (var26->unknown_9_2_ & 2)) {
-            if (var26->unknown_19_4_ == 2) {
-                func_ov000_02171640((Struct_ov000_02171640*)var3, var23, (int)var26);
-                ++var23;
-            } else if (var26->unknown_19_4_ == 1) {
-                SetPanelAbility_ov000_02171968((Struct_ov000_02171968*)var3, var25, (int)var26);
-                ++var25;
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+    for (int i = 0; i < actionCount; ++i) actions[i] = FindActionData_02079e2c((char*)actionTables, actionIds[i]);
+    int spellIndex = 0;
+    int actionIndex;
+    int abilityIndex = 0;
+    for (actionIndex = 0; actionIndex < actionCount; ++actionIndex) {
+        Struct_ov026_021dc8fc_5* action = actions[actionIndex];
+        if (action && (action->usableContexts_9_2_ & 2)) {
+            if (action->actionType_19_4_ == 2) {
+                func_ov000_02171640((Struct_ov000_02171640*)panel, spellIndex, (int)action);
+                ++spellIndex;
+            } else if (action->actionType_19_4_ == 1) {
+                SetPanelAbility_ov000_02171968((Struct_ov000_02171968*)panel, abilityIndex, (int)action);
+                ++abilityIndex;
             }
         }
     }
-    int var27 = CountHeldItems_02083960((PartyMemberData_0207d300*)var2);
-    for (int var28 = 0; var28 < 8; ++var28) var7[var28] = var2->heldItems_454_[var28];
-    short* var29 = var2->unknown_488_;
-    int var30;
-    unsigned char var31[8] = {7, 8, 0, 1, 6, 4, 5, 0xff};
-    int var32;
-    var30 = 0;
-    func_ov000_02171b3c((Struct_ov000_02171b3c*)var3);
-    for (var32 = 0; var32 < 16; ++var32) {
-        if (var32 < 8) {
-            if (var32 < var27) {
-                ItemData_0201099c_9* var33 = FindItemData_020dedd0(&arg3->unknown_d0_, (short)var7[var32]);
-                if (var33) {
-                    SetPanelItem_ov000_02171b68(var3, var30, var33);
-                    ++var30;
+    int heldItemCount = CountHeldItems_02083960((PartyMemberData_0207d300*)memberData);
+    for (int i = 0; i < 8; ++i) heldItemIds[i] = memberData->heldItems_454_[i];
+    short* equippedItems = memberData->equippedItems_488_;
+    int itemIndex;
+    unsigned char equipmentOrder[8] = {7, 8, 0, 1, 6, 4, 5, 0xff};
+    int sourceSlot;
+    itemIndex = 0;
+    func_ov000_02171b3c((Struct_ov000_02171b3c*)panel);
+    for (sourceSlot = 0; sourceSlot < 16; ++sourceSlot) {
+        if (sourceSlot < 8) {
+            if (sourceSlot < heldItemCount) {
+                ItemData_0201099c_9* heldItem = FindItemData_020dedd0(&battleUI->itemTable_d0_, (short)heldItemIds[sourceSlot]);
+                if (heldItem) {
+                    SetPanelItem_ov000_02171b68(panel, itemIndex, heldItem);
+                    ++itemIndex;
                 }
             }
         } else {
-            if (var32 == 8) {
-                if (var30 > 4) var30 = 8;
-                else if (var30 > 0) var30 = 4;
+            if (sourceSlot == 8) {
+                if (itemIndex > 4) itemIndex = 8;
+                else if (itemIndex > 0) itemIndex = 4;
             }
-            unsigned char var34 = var31[var32 - 8];
-            if (var34 == 0xff) continue;
-            ItemData_0206f81c_8* var35 = FindEquippedItem_02083554((PartyMemberData_0206f81c*)var2, var29[var34]);
-            if (var35 && var35->itemId_18_ > 0) {
-                int var36 = var35->category_8_0_ <= 7 ? 1 : 0;
-                if (var36) {
-                    SetPanelItem_ov000_02171b68(var3, var30, var35);
-                    ++var30;
+            unsigned char equipmentSlot = equipmentOrder[sourceSlot - 8];
+            if (equipmentSlot == 0xff) continue;
+            ItemData_0206f81c_8* equippedItem = FindEquippedItem_02083554((PartyMemberData_0206f81c*)memberData, equippedItems[equipmentSlot]);
+            if (equippedItem && equippedItem->itemId_18_ > 0) {
+                int isEquipment = equippedItem->category_8_0_ <= 7 ? 1 : 0;
+                if (isEquipment) {
+                    SetPanelItem_ov000_02171b68(panel, itemIndex, equippedItem);
+                    ++itemIndex;
                 }
             }
         }
     }
-    int var37 = 0;
-    var3->unknown_87_ = 0;
-    Struct_0208ab34_3* var38 = (Struct_0208ab34_3*)GetParty_02010828(var0);
-    for (int var39 = 0; var39 < var38->unknown_f7c_; ++var39) {
-        if (arg6 == var38->unknown_f78_[var39]) { var37 = 1; break; }
+    int isInParty = 0;
+    panel->isInParty_87_ = 0;
+    Struct_0208ab34_3* party = (Struct_0208ab34_3*)GetParty_02010828(gameState);
+    for (int i = 0; i < party->memberCount_f7c_; ++i) {
+        if (memberIndex == party->memberObjectIndices_f78_[i]) { isInParty = 1; break; }
     }
-    GameObject* var40 = var0->GetCombatantByIndex(arg6);
-    if (var40) {
-        if (IsAsleep_020882f8((unsigned char*)var40->currentStats_) ||
-            ((Struct_ov026_021dc8fc_3*)var40->currentStats_)->unknown_22_2_ ||
-            func_ov026_021dce1c((Struct_ov026_021dc8fc_4*)var40)) {
-            var3->unknown_87_ = 0;
-            var3->unknown_10_[var3->unknown_18_] = 100;
-        } else if (var37) var3->unknown_87_ = 1;
+    GameObject* combatant = gameState->GetCombatantByIndex(memberIndex);
+    if (combatant) {
+        if (IsAsleep_020882f8((unsigned char*)combatant->currentStats_) ||
+            ((Struct_ov026_021dc8fc_3*)combatant->currentStats_)->inactiveCause_22_2_ ||
+            func_ov026_021dce1c((Struct_ov026_021dc8fc_4*)combatant)) {
+            panel->isInParty_87_ = 0;
+            panel->windowStack_10_[panel->windowStackTop_18_] = 100;
+        } else if (isInParty) panel->isInParty_87_ = 1;
     }
 }

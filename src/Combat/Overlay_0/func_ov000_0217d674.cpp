@@ -54,40 +54,40 @@ extern "C" void ExpandSelectedMemberPanel_ov000_02175258(Struct_ov000_02178d28_2
 extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_02178d28_2* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_02178d28_2* battleUI, int panelCount, int enemyTargetCount);
 
-// USA: func_ov000_0217d674
-extern "C" ARM void func_ov000_0217d674(Struct_ov000_02178d28_2* arg0, int arg1, int arg2) {
-    arg0->flags_1d72_ |= 0x100;
-    arg0->memberListRow_1d6b_ = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_188_);
-    if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 0) != 0) {
+// USA: UpdateBattleEquipmentMemberList_ov000_0217d674
+extern "C" ARM void UpdateBattleEquipmentMemberList_ov000_0217d674(Struct_ov000_02178d28_2* battleUI, int panelCount, int enemyTargetCount) {
+    battleUI->flags_1d72_ |= 0x100;
+    battleUI->memberListRow_1d6b_ = GetCursorIndex_0205d794((Struct_0205c570*)battleUI->unknown_188_);
+    if (IsBattleMenuConfirmPressed_ov000_0217c594(battleUI, 0) != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-        int var0 = arg0->partyOrder_70_[arg0->memberListRow_1d6b_];
-        arg0->unknown_1d6e_ = 0;
-        arg0->unknown_68_ = func_020dd3cc(var0);
-        arg0->unknown_68_ = func_ov000_0217c514(var0, arg0->unknown_68_);
-        if (arg0->unknown_68_ == 0) {
-            arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ + 1;
-            arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 0x2b;
-            OpenPanelMenu_ov000_02176634(arg0, FindPartyMemberPanel_ov000_02161318(arg0, arg0->selectedMemberIndex_17c_), 0x2b, arg1, arg2);
+        int memberIndex = battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_];
+        battleUI->unknown_1d6e_ = 0;
+        battleUI->unknown_68_ = func_020dd3cc(memberIndex);
+        battleUI->unknown_68_ = func_ov000_0217c514(memberIndex, battleUI->unknown_68_);
+        if (battleUI->unknown_68_ == 0) {
+            battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ + 1;
+            battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 0x2b;
+            OpenPanelMenu_ov000_02176634(battleUI, FindPartyMemberPanel_ov000_02161318(battleUI, battleUI->selectedMemberIndex_17c_), 0x2b, panelCount, enemyTargetCount);
             return;
         }
-        arg0->selectedMemberIndex_17c_ = var0;
-        Struct_ov000_0217d674* var1 = FindPartyMemberPanel_ov000_02161318(arg0, var0);
-        if (var1 == NULL) {
+        battleUI->selectedMemberIndex_17c_ = memberIndex;
+        Struct_ov000_0217d674* memberPanel = FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+        if (memberPanel == NULL) {
             return;
         }
-        var1->windowStack_10_[var1->windowStackTop_18_] = 1;
-        ExpandSelectedMemberPanel_ov000_02175258(arg0);
-        arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ + 1;
-        arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 6;
-        OpenPanelMenu_ov000_02176634(arg0, GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0), 6, arg1, arg2);
-        func_ov000_0217a9d0(6, func_ov000_0218155c(arg0), 4, (TextWindowManager_0205d81c*)arg0->unknown_188_);
-        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)arg0->unknown_188_, 0, 1);
-        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)arg0->unknown_188_, 0, 2);
-        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)arg0->unknown_188_, 0, 5);
-    } else if (func_ov000_0217c5f4(arg0) != 0) {
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
-        arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 0;
-        arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ - 1;
-        ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
+        memberPanel->windowStack_10_[memberPanel->windowStackTop_18_] = 1;
+        ExpandSelectedMemberPanel_ov000_02175258(battleUI);
+        battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ + 1;
+        battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 6;
+        OpenPanelMenu_ov000_02176634(battleUI, GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)battleUI), 6, panelCount, enemyTargetCount);
+        func_ov000_0217a9d0(6, func_ov000_0218155c(battleUI), 4, (TextWindowManager_0205d81c*)battleUI->unknown_188_);
+        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 1);
+        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 2);
+        SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 5);
+    } else if (func_ov000_0217c5f4(battleUI) != 0) {
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)battleUI->unknown_188_, 0);
+        battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 0;
+        battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ - 1;
+        ConfigureBattleMenuCursors_ov000_0217c638(battleUI, panelCount, enemyTargetCount);
     }
 }

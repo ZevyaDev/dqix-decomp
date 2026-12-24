@@ -10,7 +10,7 @@ enum { Enum_ov017_021d1b10_1804 = 0x70c, Enum_ov017_021d1b10_1844 = 0x734, Enum_
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_020a72ac(void* arg0, int arg1);
+extern "C" void UpdateShipPlacement_020a72ac(void* zone, int arg1);
 
 union Struct_ov017_021d1b10_2 {
     signed short unknown_0_;
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov017_021d1b10(int arg0, Struct_ov017_021d1b10_3* arg1,
         var0->unknown_2774_ = var4;
         var0->unknown_2780_ = arg1->unknown_e_;
         if (var2[3] == 0) {
-            func_020a72ac(var0, arg1->unknown_10_);
+            UpdateShipPlacement_020a72ac(var0, arg1->unknown_10_);
         }
     }
 }

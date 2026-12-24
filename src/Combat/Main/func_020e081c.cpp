@@ -38,11 +38,11 @@ struct Struct_020213fc;
 struct Struct_02021410;
 struct Struct_020e081c {
     char unknown_0_[0x40];
-    Sprite_02043368_2* unknown_40_;
+    Sprite_02043368_2* pMetatiles_40_;
     char unknown_44_[8];
-    unsigned short unknown_4c_;
+    unsigned short metatileCount_4c_;
     char unknown_4e_[2];
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
     char unknown_51_[3];
 };
 
@@ -71,65 +71,65 @@ static inline SafeAllocator* inline_02021578(GameResources* arg0, int arg1) {
     return &arg0->allocator_array_38[arg1];
 }
 
-// KEEP-NAME: func_020e081c is the shared regional export.
-// USA: func_020e081c
-extern "C" ARM void func_020e081c(char* arg0) {
+// KEEP-NAME: LoadTreasureMapInfoDisplay_020e081c is the shared regional export.
+// USA: LoadTreasureMapInfoDisplay_020e081c
+extern "C" ARM void LoadTreasureMapInfoDisplay_020e081c(char* subScreenDisplay) {
     GameState::GetInstance();
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
     GetZone3D_02012fe4();
-    GameResources* var1 = GetGameResources();
-    char* var2 = func_0203bd08();
-    char* var3 = GetBGVRAMManager_0203b628();
-    SafeAllocator* var4 = inline_02021578(var1, 12);
-    if (*(signed char*)(arg0 + Enum_020e081c_2498) == 0) {
-        SetSubScreenFadeInHeld_020213fc((Struct_020213fc*)arg0, 0);
-        func_02021428(arg0, 0x19);
-        SetUpSubScreenBackgrounds_020209d0(arg0);
-        var4->Reset();
-        func_0203b66c(var3);
-        ResetOAMManager_0203bd24(var2);
-        for (int var5 = 0; var5 < 28; ++var5)
-            ((OBJSpriteSet::Metatile*)(&((Sprite_02043368_2*)(arg0 + 0xe8))[var5]))->Reset();
-        ((OBJSpriteSet*)(arg0 + 0x94))->Reset();
-        Struct_020e081c* var6 = (Struct_020e081c*)(arg0 + 0x94);
-        var6->unknown_50_ = 1;
-        var6->unknown_40_ = (Sprite_02043368_2*)(arg0 + 0xe8);
-        var6->unknown_4c_ = 5;
-        var0->AddFence();
-        *(int*)(arg0 + Enum_020e081c_2556) = var0->QueueLoadFile(gTreasureMapBGPath_020f2b78, 0);
+    GameResources* gameResources = GetGameResources();
+    char* oamManager = func_0203bd08();
+    char* bgVRAMManager = GetBGVRAMManager_0203b628();
+    SafeAllocator* allocator = inline_02021578(gameResources, 12);
+    if (*(signed char*)(subScreenDisplay + Enum_020e081c_2498) == 0) {
+        SetSubScreenFadeInHeld_020213fc((Struct_020213fc*)subScreenDisplay, 0);
+        func_02021428(subScreenDisplay, 0x19);
+        SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
+        allocator->Reset();
+        func_0203b66c(bgVRAMManager);
+        ResetOAMManager_0203bd24(oamManager);
+        for (int i = 0; i < 28; ++i)
+            ((OBJSpriteSet::Metatile*)(&((Sprite_02043368_2*)(subScreenDisplay + 0xe8))[i]))->Reset();
+        ((OBJSpriteSet*)(subScreenDisplay + 0x94))->Reset();
+        Struct_020e081c* spriteSet = (Struct_020e081c*)(subScreenDisplay + 0x94);
+        spriteSet->isSubScreen_50_ = 1;
+        spriteSet->pMetatiles_40_ = (Sprite_02043368_2*)(subScreenDisplay + 0xe8);
+        spriteSet->metatileCount_4c_ = 5;
+        loader->AddFence();
+        *(int*)(subScreenDisplay + Enum_020e081c_2556) = loader->QueueLoadFile(gTreasureMapBGPath_020f2b78, 0);
 #if defined(jpn)
-        *(int*)(arg0 + Enum_020e081c_2568) = var0->QueueLoadFile(gTreasureMapSpritePath_jpn_020f2ce8, 0);
+        *(int*)(subScreenDisplay + Enum_020e081c_2568) = loader->QueueLoadFile(gTreasureMapSpritePath_jpn_020f2ce8, 0);
 #else
-        *(int*)(arg0 + Enum_020e081c_2568) = var0->QueueLoadFileInGP2(gTreasureMapSpritePath_020f2b90, gTreasureMapSpriteFileName_020f2ba2, 0);
+        *(int*)(subScreenDisplay + Enum_020e081c_2568) = loader->QueueLoadFileInGP2(gTreasureMapSpritePath_020f2b90, gTreasureMapSpriteFileName_020f2ba2, 0);
 #endif
-        ++*(signed char*)(arg0 + Enum_020e081c_2498);
-    } else if (*(signed char*)(arg0 + Enum_020e081c_2498) == 1) {
-        if (!var0->GetTaskStatus(*(int*)(arg0 + Enum_020e081c_2556))) return;
-        if (!var0->GetTaskStatus(*(int*)(arg0 + Enum_020e081c_2568))) return;
-        func_02021428(arg0, 0x19);
-        if (IsBrightnessWithinValidRange((GameResources*)var1, true)) return;
-        void* var7 = 0;
-        unsigned int var8 = 0;
-        var0->GetLoadedFileByID(*(int*)(arg0 + Enum_020e081c_2568), &var7, &var8);
-        ((OBJSpriteSet*)(arg0 + 0x94))->LoadFromPAC((void*)((PacEntry_02020aec*)var7), var8, (SafeAllocator*)(var4));
+        ++*(signed char*)(subScreenDisplay + Enum_020e081c_2498);
+    } else if (*(signed char*)(subScreenDisplay + Enum_020e081c_2498) == 1) {
+        if (!loader->GetTaskStatus(*(int*)(subScreenDisplay + Enum_020e081c_2556))) return;
+        if (!loader->GetTaskStatus(*(int*)(subScreenDisplay + Enum_020e081c_2568))) return;
+        func_02021428(subScreenDisplay, 0x19);
+        if (IsBrightnessWithinValidRange((GameResources*)gameResources, true)) return;
+        void* fileData = 0;
+        unsigned int fileSize = 0;
+        loader->GetLoadedFileByID(*(int*)(subScreenDisplay + Enum_020e081c_2568), &fileData, &fileSize);
+        ((OBJSpriteSet*)(subScreenDisplay + 0x94))->LoadFromPAC((void*)((PacEntry_02020aec*)fileData), fileSize, (SafeAllocator*)(allocator));
         *(int*)((char*)GetSpriteTextManager_0203bd14() + Enum_020e081c_1288) = 0x2800;
-        void* var9 = (char*)func_0203be4c(func_0203bd08()) + Enum_020e081c_600;
-        *(void**)GetSpriteTextManager_0203bd14() = var9;
-        if (!*(SafeAllocator**)(arg0 + Enum_020e081c_1900)) func_020c9be0();
-        if (*(SafeAllocator**)(arg0 + Enum_020e081c_1900) && *(void**)(arg0 + Enum_020e081c_1904))
-            (*(SafeAllocator**)(arg0 + Enum_020e081c_1900))->Free(*(void**)(arg0 + Enum_020e081c_1904));
-        *(unsigned int*)(arg0 + Enum_020e081c_1908) = Enum_020e081c_13312;
-        *(void**)(arg0 + Enum_020e081c_1904) = (*(SafeAllocator**)(arg0 + Enum_020e081c_1900))->Allocate(*(unsigned int*)(arg0 + Enum_020e081c_1908));
-        VectorizedInvertedMemcpy((const void*)0x06600000, *(void**)(arg0 + Enum_020e081c_1904), *(unsigned int*)(arg0 + Enum_020e081c_1908));
+        void* subOAMEntries = (char*)func_0203be4c(func_0203bd08()) + Enum_020e081c_600;
+        *(void**)GetSpriteTextManager_0203bd14() = subOAMEntries;
+        if (!*(SafeAllocator**)(subScreenDisplay + Enum_020e081c_1900)) func_020c9be0();
+        if (*(SafeAllocator**)(subScreenDisplay + Enum_020e081c_1900) && *(void**)(subScreenDisplay + Enum_020e081c_1904))
+            (*(SafeAllocator**)(subScreenDisplay + Enum_020e081c_1900))->Free(*(void**)(subScreenDisplay + Enum_020e081c_1904));
+        *(unsigned int*)(subScreenDisplay + Enum_020e081c_1908) = Enum_020e081c_13312;
+        *(void**)(subScreenDisplay + Enum_020e081c_1904) = (*(SafeAllocator**)(subScreenDisplay + Enum_020e081c_1900))->Allocate(*(unsigned int*)(subScreenDisplay + Enum_020e081c_1908));
+        VectorizedInvertedMemcpy((const void*)0x06600000, *(void**)(subScreenDisplay + Enum_020e081c_1904), *(unsigned int*)(subScreenDisplay + Enum_020e081c_1908));
         WaitForVBlank_020c9820();
 #if defined(jpn)
-        func_02020cb8(arg0, *(int*)(arg0 + Enum_020e081c_2556));
+        func_02020cb8(subScreenDisplay, *(int*)(subScreenDisplay + Enum_020e081c_2556));
 #else
-        func_02020cb8(arg0, (int*)(arg0 + Enum_020e081c_2556));
+        func_02020cb8(subScreenDisplay, (int*)(subScreenDisplay + Enum_020e081c_2556));
 #endif
-        RemoveLoadTask_02022b90(arg0, (int*)(arg0 + Enum_020e081c_2568));
-        func_02021410((Struct_02021410*)arg0, 1, 3);
-        *(unsigned char*)(arg0 + Enum_020e081c_2499) = 0;
-        ++*(signed char*)(arg0 + Enum_020e081c_2498);
+        RemoveLoadTask_02022b90(subScreenDisplay, (int*)(subScreenDisplay + Enum_020e081c_2568));
+        func_02021410((Struct_02021410*)subScreenDisplay, 1, 3);
+        *(unsigned char*)(subScreenDisplay + Enum_020e081c_2499) = 0;
+        ++*(signed char*)(subScreenDisplay + Enum_020e081c_2498);
     }
 }

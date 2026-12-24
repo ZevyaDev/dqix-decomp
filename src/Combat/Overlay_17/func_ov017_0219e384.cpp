@@ -321,7 +321,7 @@ extern "C" void func_0202c5bc(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void SwitchFieldZone_ov017_0219d250(void* gameResources, unsigned char arg1);
 extern "C" int func_020bc0f8(int arg0, int arg1);
-extern "C" void func_ov017_0219c598(int arg0, int arg1, int arg2);
+extern "C" void PlacePartyOnZoneEntry_ov017_0219c598(int requestedPosition, int requestedFacing, int isForced);
 extern "C" int func_02028a54(struct Struct_ov017_0219dc90_2* arg0, int arg1);
 struct ActiveZone_020fdd44;
 extern "C" struct Struct_ov017_0219dc90_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
@@ -370,7 +370,7 @@ extern "C" void ResetFieldMonsterSpawnTimer_020733c8(Struct_020733c8*);
 extern "C" int FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
 extern "C" void func_ov017_021901ac(void* arg0);
 extern "C" void PlaceShipOnZoneEntry_020a6aac(void* gameResources, int zoneId, int previousZoneId);
-extern "C" void func_020acecc(void* arg0, int arg1, int arg2);
+extern "C" void PlaceStarflightOnZoneEntry_020acecc(void* gameResources, int zoneId, int previousZoneId);
 extern "C" int func_ov017_021a01f4(void* arg0, int arg1, int arg2, void* arg3, int* arg4);
 extern "C" void func_ov017_0219fc88(void* arg0, int arg1);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
@@ -396,7 +396,7 @@ extern "C" void func_020a2868(Struct_020a2868*);
 struct Struct_0204a170;
 extern "C" int GetKeyControlledCameraMode_020a3570(Struct_0204a170*);
 extern "C" void SetCameraOrbitTarget_0202ec5c(char*, int*);
-extern "C" void func_ov017_021982ac(void* arg0);
+extern "C" void ApplyZoneCameraFeature_ov017_021982ac(void* gameResources);
 extern "C" void ResetFollowCameraAngle_020a2718(char*);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 struct FollowCamera_020a2cbc;
@@ -412,7 +412,7 @@ extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short, int, int, int, uns
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void func_ov017_021a7a74(void* arg0, struct Struct_ov017_0219e384_7* arg1);
 extern "C" int SetFieldMonsterState_02076ccc(void* monster, int state);
-extern "C" void func_020a72ac(void* arg0, unsigned char arg1);
+extern "C" void UpdateShipPlacement_020a72ac(void* zone, unsigned char arg1);
 extern "C" void* GetNoticeQueue_020936f8(void);
 extern "C" void QueueNotice_02094030(void* noticeQueue, int noticeId, int arg2, int memberIndex);
 
@@ -625,7 +625,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		if (loader->GetNumQueuedTasks() > 0) {
 			return;
 		}
-		func_ov017_0219c598(0, 0, 0);
+		PlacePartyOnZoneEntry_ov017_0219c598(0, 0, 0);
 		zones = GetActiveZones_02027ca4();
 		isZoneActivated = func_02028a54(zones, zone->currentZoneID_);
 		activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, zone->currentZoneID_);
@@ -870,7 +870,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		ClearFlags00((GameResources*)gameResources, 0x10);
 		func_ov017_021901ac(gameResources);
 		PlaceShipOnZoneEntry_020a6aac(gameResources, currentZoneId, previousZoneId);
-		func_020acecc(gameResources, currentZoneId, previousZoneId);
+		PlaceStarflightOnZoneEntry_020acecc(gameResources, currentZoneId, previousZoneId);
 		if ((zoneEntry->loadFlags_6e_ & 2) == 0 && IsLocalWirelessGuest_0202c540(wireless) != 0 && currentLeader != 0) {
 			if (func_ov017_021a01f4(gameResources, currentZoneId, gameState->GetTimeOfDay(), currentLeader, (int*)&var17.newLeaderPosition_84_) != 0 && currentLeader != 0) {
 				*(Vector3i*)currentLeader->position_44_ = *(Vector3i const*)((int*)&var17.newLeaderPosition_84_);
@@ -957,7 +957,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				Vector3fix_Add(&var18.orbitTarget_54_.unknown1_0_, &var18.leaderOffset_60_.unknown1_0_, &var18.orbitTarget_54_.unknown1_0_);
 				SetCameraOrbitTarget_0202ec5c((char*)camera, (int*)&var18.orbitTarget_54_);
 			}
-			func_ov017_021982ac(gameResources);
+			ApplyZoneCameraFeature_ov017_021982ac(gameResources);
 			ResetFollowCameraAngle_020a2718((char*)camera);
 		}
 		if ((zoneEntry->loadFlags_6e_ & 0x40) != 0) {
@@ -1060,7 +1060,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			SendPartyMemberPosition_ov017_021d2ad0(0xce, *(int*)((char*)gameState + Enum_ov017_0219e384_32608), position[1], position[2], 0);
 		}
 		if (zoneEntry != 0 && (zoneEntry->loadFlags_6e_ & 0x20) != 0) {
-			func_ov017_0219c598(0, 0, 1);
+			PlacePartyOnZoneEntry_ov017_0219c598(0, 0, 1);
 		}
 		*(int*)((char*)GetMessageWindow_020421a0() + Enum_ov017_0219e384_728) = 0;
 		if (zoneEntry->unknown_64_ != 0) {
@@ -1156,7 +1156,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			var18.unknown_3c_.unknown_0_[2] = task->unknown_1a_ << 7;
 			*(Vector3i*)((int*)((char*)zone + Enum_ov017_0219e384_10100)) = *(Vector3i const*)((int*)&var18.unknown_3c_);
 			*(int*)((char*)zone + Enum_ov017_0219e384_10112) = task->unknown_1c_;
-			func_020a72ac(zone, task->unknown_1e_);
+			UpdateShipPlacement_020a72ac(zone, task->unknown_1e_);
 			VectorizedMemset(&task->unknown_12_, 0, 0xe);
 		}
 		if (*(short*)(gameResources + Enum_ov017_0219e384_17586) >= 0) {

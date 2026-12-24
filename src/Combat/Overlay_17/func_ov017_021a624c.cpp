@@ -61,40 +61,40 @@ static inline Struct_ov017_021a624c inline_ov017_021a624c_2() {
     return *var0;
 }
 
-// USA: func_ov017_021a624c
-extern "C" ARM void func_ov017_021a624c(GameResources* arg0) {
-    void* var0 = func_0202ae18();
-    GameState* var1 = GameState::GetInstance();
-    GameObject* var2 = var1->GetProtagonist();
-    if (var2 == 0) return;
+// USA: UpdatePutMapAwayButton_ov017_021a624c
+extern "C" ARM void UpdatePutMapAwayButton_ov017_021a624c(GameResources* gameResources) {
+    void* wireless = func_0202ae18();
+    GameState* gameState = GameState::GetInstance();
+    GameObject* protagonist = gameState->GetProtagonist();
+    if (protagonist == 0) return;
 
-    int var3 = func_02039750(var2);
-    int var4 = GetMessageWindow_020421a0();
-    GrottoStruct* var5;
-    Zone3D_StructPtr_8* var6;
-    Zone3D* var7 = GetZone3D_02012fe4();
-    var6 = var7->pUnknownStruct_8_;
-    var5 = var1->GetGrottoStruct();
-    void* var8 = func_020daf90();
+    int gestureDirection = func_02039750(protagonist);
+    int messageWindow = GetMessageWindow_020421a0();
+    GrottoStruct* grotto;
+    Zone3D_StructPtr_8* currentMap;
+    Zone3D* zone = GetZone3D_02012fe4();
+    currentMap = zone->pUnknownStruct_8_;
+    grotto = gameState->GetGrottoStruct();
+    void* loadingIndicator = func_020daf90();
 
-    if (var1->GetGrottoStruct()->unknown_0[0] == 0 ||
-        arg0->unknown_4080_ != 0 || var3 != -1 ||
-        !IsQueueEmpty_02046b08((void**)arg0->unknown_ptr_array_36fc[0]) ||
-        IsLocalWirelessGuest_0202c540(var0) ||
+    if (gameState->GetGrottoStruct()->unknown_0[0] == 0 ||
+        gameResources->unknown_4080_ != 0 || gestureDirection != -1 ||
+        !IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[0]) ||
+        IsLocalWirelessGuest_0202c540(wireless) ||
         IsInGrotto_020117f0(GameState::GetInstance()) != 0 ||
-        *(int*)((char*)var4 + GLOB1C_FLAG_021a624c) != 0 ||
-        func_02015a2c((struct Struct_02015a2c_2*)var7) ||
-        var6 == 0 || var6->unknown_c_low_ != 0 ||
-        func_020db2d4(var8)) {
-        var5->unknown_0[2] = 1;
-        func_ov017_021a5bac((unsigned char*)arg0);
-    } else if (*(int*)(arg0->unknown_4094 + 0x12c) == 0) {
-        *(Struct_ov017_021a624c*)arg0->unknown_ptr_array_4088[0] = inline_ov017_021a624c();
-        *(Struct_ov017_021a624c*)arg0->unknown_ptr_array_4088[1] = inline_ov017_021a624c_2();
-        var5->unknown_0[2] = 0;
-        func_ov017_021a5b48((unsigned char*)arg0);
-        *(int*)(arg0->unknown_4094 + 0x12c) = 1;
+        *(int*)((char*)messageWindow + GLOB1C_FLAG_021a624c) != 0 ||
+        func_02015a2c((struct Struct_02015a2c_2*)zone) ||
+        currentMap == 0 || currentMap->unknown_c_low_ != 0 ||
+        func_020db2d4(loadingIndicator)) {
+        grotto->unknown_0[2] = 1;
+        func_ov017_021a5bac((unsigned char*)gameResources);
+    } else if (*(int*)(gameResources->unknown_4094 + 0x12c) == 0) {
+        *(Struct_ov017_021a624c*)gameResources->unknown_ptr_array_4088[0] = inline_ov017_021a624c();
+        *(Struct_ov017_021a624c*)gameResources->unknown_ptr_array_4088[1] = inline_ov017_021a624c_2();
+        grotto->unknown_0[2] = 0;
+        func_ov017_021a5b48((unsigned char*)gameResources);
+        *(int*)(gameResources->unknown_4094 + 0x12c) = 1;
     } else {
-        LoadPutMapAwayButton_ov017_021a5cbc(arg0);
+        LoadPutMapAwayButton_ov017_021a5cbc(gameResources);
     }
 }

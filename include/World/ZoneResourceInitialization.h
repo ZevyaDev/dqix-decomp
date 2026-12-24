@@ -39,7 +39,7 @@ extern "C" void *func_0201f144(unsigned char *arg0, int arg1);
 extern "C" void func_02012ff0(Struct_02012ff0 *arg0);
 extern "C" int func_02015134(Zone3D* arg0, Struct_02012ff0* arg1, Struct_02014a24* arg2);
 extern "C" int func_020151cc(Zone3D *arg0, Struct_02012ff0 *arg1, Struct_02014a24 *arg2);
-extern "C" int func_02014d80(Zone3D *arg0, void *arg1, Struct_02012ff0 *arg2, Struct_02014a24 *arg3);
+extern "C" int LoadBMDJModel_02014d80(Zone3D *zone, void *bmdjStruct, Struct_02012ff0 *slot, Struct_02014a24 *record);
 extern "C" void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2);
 
 extern "C" int func_02014a24(Zone3D *arg0, void *arg1);

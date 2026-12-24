@@ -65,7 +65,7 @@ extern "C" ARM void func_02024e78(void *arg0) {
     Struct_020236dc var4[17];
     unsigned char var5[32];
     memset(var5, 0, sizeof(var5));
-    int var6     = func_020236dc(var4, var5, &var3);
+    int var6     = CollectMinimapMarkers_020236dc(var4, var5, &var3);
     fix32_t var7 = var0->unknown_38_;
     int var8   = (int) ((float) FIX32_MULTIPLY(var3.x, var7) / 4096.0f);
     int var9   = (int) ((float) FIX32_MULTIPLY(var3.z, var7) / 4096.0f);
@@ -146,7 +146,7 @@ extern "C" ARM void func_020251bc(void *arg0) {
     Struct_020236dc var4[17];
     unsigned char var5[32];
     memset(var5, 0, sizeof(var5));
-    int var6 = func_020236dc(var4, var5, &var3);
+    int var6 = CollectMinimapMarkers_020236dc(var4, var5, &var3);
 
     fix32_t var7  = var0->unknown_38_;
     int var8    = (int) ((float) FIX32_MULTIPLY(var3.x, var7) / 4096.0f);

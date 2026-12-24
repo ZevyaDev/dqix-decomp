@@ -91,7 +91,7 @@ extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAct
 extern "C" void func_ov025_021e88d8(char*);
 extern "C" void func_ov025_021e8a40(char*, int, int);
 extern "C" void func_ov025_021e8a4c(char*, int);
-extern "C" void func_ov000_0216df00(void*, int, int, int, float);
+extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(void*, int, int, int, float);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void*, int, int);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" int func_ov000_02160fd4(void*, int);
@@ -111,7 +111,7 @@ extern "C" void StartMessage_0204500c(MessageWindow_02021b84*, char*, int, int);
 #endif
 extern "C" void UpdateCombatantMotions_ov025_021eedb0(char*);
 extern "C" void UpdateRedirectSequence_ov025_021dcf14(Struct_ov000_021537b8*);
-extern "C" void func_ov025_021de124(Struct_ov000_021537b8*);
+extern "C" void UpdateReflectSequence_ov025_021de124(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021e9fc4(char*);
 extern "C" void func_ov025_021dc168(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021dc324(Struct_ov000_021537b8*);
@@ -154,7 +154,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
                     func_ov025_021e88d8(battleScene->bactResources_2a8_);
                     func_ov025_021e8a40(battleScene->bactResources_2a8_, (int)&battleScene->workAllocator_30_, (int)battleScene->textureArena_14c_);
                     func_ov025_021e8a4c(battleScene->bactResources_2a8_, (int)battle);
-                    func_ov000_0216df00(battleScene->battleCamera_c18_, actorCombatantIndex, 0, 0, 1.8f);
+                    AimBattleCameraAtCombatant_ov000_0216df00(battleScene->battleCamera_c18_, actorCombatantIndex, 0, 0, 1.8f);
                     SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
                     SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0, 1);
                     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x1000000);
@@ -212,7 +212,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     }
     UpdateCombatantMotions_ov025_021eedb0(battleScene->combatantMotionQueue_b30_);
     UpdateRedirectSequence_ov025_021dcf14(battleScene);
-    func_ov025_021de124(battleScene);
+    UpdateReflectSequence_ov025_021de124(battleScene);
     func_ov025_021e9fc4(battleScene->bactResources_2a8_);
     if (battleScene->unknown_5951_0_ != 1) func_ov025_021dc168(battleScene);
     if (battleScene->step_eac_ == 6) func_ov025_021dc324(battleScene);

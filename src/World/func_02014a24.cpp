@@ -22,7 +22,7 @@ extern "C" ARM int func_02014a24(Zone3D *arg0, void *arg1) {
             } else if (static_cast<unsigned char>(var4->unknown_0_[2]) & 0x10) {
                 func_020151cc(arg0, var5 + var3, var4);
             } else {
-                func_02014d80(arg0, var0, var5 + var3, var4);
+                LoadBMDJModel_02014d80(arg0, var0, var5 + var3, var4);
             }
         }
     }

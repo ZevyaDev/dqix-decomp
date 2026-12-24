@@ -11,7 +11,7 @@ struct Struct_ov000_02161020 {
 #else
     char unknown1_0_[0xea4];
 #endif
-    Struct_020d76b8* unknown_ea4_;
+    Struct_020d76b8* pCombatantSlots_ea4_;
 };
 
 struct Struct_ov000_02161020_2 {
@@ -20,14 +20,14 @@ struct Struct_ov000_02161020_2 {
 #else
     char unknown1_0_[0x38];
 #endif
-    unsigned short unknown_38_;
+    unsigned short shadowColor_38_;
     char unknown_3a_[2];
-    int unknown_3c_;
+    int shadowAlpha_3c_;
 };
 
 struct Struct_ov000_02161020_3 {
     char unknown_0_[0x18e];
-    short unknown_18e_;
+    short shadowScale_18e_;
 };
 
 extern "C" void* GetEffectManager_02057924(void);
@@ -39,44 +39,44 @@ extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, 
 extern "C" void MarkCombatantVisible_020d76b8(Struct_020d76b8* combatantSlots, int combatantIndex);
 extern "C" void MarkCombatantHidden_020d76d8(unsigned char* combatantSlots, int combatantIndex);
 
-// USA: func_ov000_02161020
-extern "C" ARM void func_ov000_02161020(Struct_ov000_02161020* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    void* var2 = GetEffectManager_02057924();
-    Struct_ov000_02161020_2* var3 = GetZone3D_02012fe4();
-    Struct_020d76b8* var4 = arg0->unknown_ea4_;
-    unsigned short var5 = var3->unknown_38_;
-    for (int var6 = 0; var6 < 8; var6++) {
-        GameObject* var7 = GetEnemyByIndex_0200fea4(var0, var6 + 0xc0);
-        if (var7 == NULL) {
+// USA: DrawBattleEnemies_ov000_02161020
+extern "C" ARM void DrawBattleEnemies_ov000_02161020(Struct_ov000_02161020* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    void* effectManager = GetEffectManager_02057924();
+    Struct_ov000_02161020_2* zone = GetZone3D_02012fe4();
+    Struct_020d76b8* combatantSlots = battleScene->pCombatantSlots_ea4_;
+    unsigned short shadowColor = zone->shadowColor_38_;
+    for (int i = 0; i < 8; i++) {
+        GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, i + 0xc0);
+        if (enemy == NULL) {
             continue;
         }
-        if (!var7->obj3D_.IsVisible()) {
+        if (!enemy->obj3D_.IsVisible()) {
             continue;
         }
-        int var8 = 0;
-        if (TestFlags04(var1, 0x200) == 0) {
-            var8 = DrawGameObject_02032fdc(var7, 1, var8);
+        int isDrawn = 0;
+        if (TestFlags04(gameResources, 0x200) == 0) {
+            isDrawn = DrawGameObject_02032fdc(enemy, 1, isDrawn);
         }
-        if (var8 != 0) {
-            DrawAttachedEffects_02057ab8(var2, var6 + 0xc0);
-            int var9 = var3->unknown_3c_;
-            int var10 = var7->obj3D_.GetCombinedAlpha();
-            int var11 = (int)((float)var9 / 31.0f * (float)var10);
-            int var12 = 1;
-            Model3D* var13 = var7->obj3D_.pModel_;
-            if (var13 != NULL && var13->rawInternalModel_ != NULL) {
-                var12 = Nitro3D_GetModelMaterialPolygonID((Nitro3DModel*)(var13->rawInternalModel_), 0);
+        if (isDrawn != 0) {
+            DrawAttachedEffects_02057ab8(effectManager, i + 0xc0);
+            int zoneShadowAlpha = zone->shadowAlpha_3c_;
+            int enemyAlpha = enemy->obj3D_.GetCombinedAlpha();
+            int shadowAlpha = (int)((float)zoneShadowAlpha / 31.0f * (float)enemyAlpha);
+            int polygonId = 1;
+            Model3D* model = enemy->obj3D_.pModel_;
+            if (model != NULL && model->rawInternalModel_ != NULL) {
+                polygonId = Nitro3D_GetModelMaterialPolygonID((Nitro3DModel*)(model->rawInternalModel_), 0);
             }
-            const Vector3fix& var14 = var7->obj3D_.MaybeGetShadowSource();
-            DrawShadow_0208f87c(&var14, var5, ((Struct_ov000_02161020_3*)var7)->unknown_18e_, var11, var12);
-            if (var4 != NULL) {
-                MarkCombatantVisible_020d76b8(var4, var6 + 0xc0);
+            const Vector3fix& shadowPosition = enemy->obj3D_.MaybeGetShadowSource();
+            DrawShadow_0208f87c(&shadowPosition, shadowColor, ((Struct_ov000_02161020_3*)enemy)->shadowScale_18e_, shadowAlpha, polygonId);
+            if (combatantSlots != NULL) {
+                MarkCombatantVisible_020d76b8(combatantSlots, i + 0xc0);
             }
         } else {
-            if (var4 != NULL) {
-                MarkCombatantHidden_020d76d8((unsigned char*)var4, var6 + 0xc0);
+            if (combatantSlots != NULL) {
+                MarkCombatantHidden_020d76d8((unsigned char*)combatantSlots, i + 0xc0);
             }
         }
     }

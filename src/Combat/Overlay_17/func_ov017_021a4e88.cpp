@@ -5,36 +5,36 @@
 typedef Vector3fix Type_ov017_021a4e88;
 
 struct Struct_ov017_021a4e88 {
-    Type_ov017_021a4e88 unknown_0_;
-    int unknown_c_;
+    Type_ov017_021a4e88 offset_0_;
+    int radius_c_;
 };
 
 struct Struct_ov017_021a4e88_2 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    Struct_ov017_021a4e88_2* unknown_14_;
+    int scriptKey_0_;
+    int maxX_4_;
+    int maxZ_8_;
+    int minX_c_;
+    int minZ_10_;
+    Struct_ov017_021a4e88_2* pNext_14_;
 };
 
 struct Struct_ov017_021a4e88_3 {
     char unknown_0_[0xb];
-    unsigned char unknown_b_;
+    unsigned char linkedNPCId_b_;
     char unknown_c_[0x40 - 0xc];
-    Struct_ov017_021a4e88_2* unknown_40_;
+    Struct_ov017_021a4e88_2* pTalkAreas_40_;
     char unknown_44_[0x5c - 0x44];
-    Struct_ov017_021a4e88* unknown_5c_;
+    Struct_ov017_021a4e88* pCollisionCircle_5c_;
 };
 
 struct Struct_ov017_021a4e88_4 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
 };
 
 struct Struct_ov017_021a4e88_5 {
     char unknown_0_[0x44];
-    Type_ov017_021a4e88 unknown_44_;
-    Type_ov017_021a4e88 unknown_50_;
+    Type_ov017_021a4e88 position_44_;
+    Type_ov017_021a4e88 rotation_50_;
 };
 
 struct Struct_ov017_021a4e88_6 {
@@ -43,7 +43,7 @@ struct Struct_ov017_021a4e88_6 {
 #else
     char unknown1_0_[0x4080];
 #endif
-    int unknown_4080_;
+    int isGestureMenuActive_4080_;
 };
 
 extern "C" void* GetNPCManager_0203cf4c(void);
@@ -71,105 +71,105 @@ static inline short inline_ov017_021a4e88(Type_ov017_021a4e88* arg0, int arg1, S
     return GetAngleToTarget_ov017_021a4700((Struct_ov009_0218aa28*)arg0, arg1, (Struct_ov009_0218aa28*)&var0);
 }
 
-// USA: func_ov017_021a4e88
-extern "C" ARM int func_ov017_021a4e88(int arg0, unsigned short* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetNPCManager_0203cf4c();
-    Struct_ov017_021a4e88_6* var2 = (Struct_ov017_021a4e88_6*)GetGameResources();
-    Struct_ov017_021a4e88_5* var3 = (Struct_ov017_021a4e88_5*)var0->GetUnknownGameObject();
-    if (var3 == NULL) {
+// USA: FindTalkTargetNPC_ov017_021a4e88
+extern "C" ARM int FindTalkTargetNPC_ov017_021a4e88(int isTalkAreaOptional, unsigned short* scriptKey) {
+    GameState* gameState = GameState::GetInstance();
+    void* npcManager = GetNPCManager_0203cf4c();
+    Struct_ov017_021a4e88_6* gameResources = (Struct_ov017_021a4e88_6*)GetGameResources();
+    Struct_ov017_021a4e88_5* currentLeader = (Struct_ov017_021a4e88_5*)gameState->GetUnknownGameObject();
+    if (currentLeader == NULL) {
         return -1;
     }
-    Type_ov017_021a4e88 var4 = var3->unknown_44_;
-    Type_ov017_021a4e88 var5 = var3->unknown_50_;
-    int var6 = -1;
-    int var7 = 0x3244;
-    int var8 = 0x1c00;
-    unsigned short var9[0x20];
-    __clear(var9, sizeof(var9));
-    int var10 = -1;
-    short var11 = 0x3244;
-    for (int var12 = 0; var12 < 0x20; var12++) {
-        Struct_ov017_021a4e88_4* var13 = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)var1, var12);
-        if (var13 == NULL) {
+    Type_ov017_021a4e88 leaderPosition = currentLeader->position_44_;
+    Type_ov017_021a4e88 leaderRotation = currentLeader->rotation_50_;
+    int targetNPCIndex = -1;
+    int smallestAngleOutsideArea = 0x3244;
+    int talkDistanceLimit = 0x1c00;
+    unsigned short scriptKeys[0x20];
+    __clear(scriptKeys, sizeof(scriptKeys));
+    int scriptKeyIndex = -1;
+    short smallestAngle = 0x3244;
+    for (int i = 0; i < 0x20; i++) {
+        Struct_ov017_021a4e88_4* npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)npcManager, i);
+        if (npc == NULL) {
             continue;
         }
-        func_02040648((unsigned int*)var13);
-        int var14;
-        if (var13->unknown_0_ & 0x40000) {
-            var14 = 1;
+        func_02040648((unsigned int*)npc);
+        int isCollisionDisabled;
+        if (npc->flags_0_ & 0x40000) {
+            isCollisionDisabled = 1;
         } else {
-            var14 = 0;
+            isCollisionDisabled = 0;
         }
-        var13->unknown_0_ &= ~0x40000;
-        Type_ov017_021a4e88 var15 = ((Type_ov017_021a4e88 (*)(Struct_ov017_021a4e88_4*))GetNPCPosition_020406f8)(var13);
-        int var16 = 0;
-        int var17 = 0x1800;
-        Struct_ov017_021a4e88_3* var18 = GetNPCPlacement_02040538((NPC_0203e0a0*)var13);
-        if (var18 != NULL) {
-            if (var18->unknown_5c_ != NULL) {
-                Vector3fix_Add(&var15, &var18->unknown_5c_->unknown_0_, &var15);
-                var17 = var18->unknown_5c_->unknown_c_ + 0x1000;
-                var8 = var18->unknown_5c_->unknown_c_ + 0x1400;
+        npc->flags_0_ &= ~0x40000;
+        Type_ov017_021a4e88 npcPosition = ((Type_ov017_021a4e88 (*)(Struct_ov017_021a4e88_4*))GetNPCPosition_020406f8)(npc);
+        int isInTalkArea = 0;
+        int talkRange = 0x1800;
+        Struct_ov017_021a4e88_3* placement = GetNPCPlacement_02040538((NPC_0203e0a0*)npc);
+        if (placement != NULL) {
+            if (placement->pCollisionCircle_5c_ != NULL) {
+                Vector3fix_Add(&npcPosition, &placement->pCollisionCircle_5c_->offset_0_, &npcPosition);
+                talkRange = placement->pCollisionCircle_5c_->radius_c_ + 0x1000;
+                talkDistanceLimit = placement->pCollisionCircle_5c_->radius_c_ + 0x1400;
             }
-            for (Struct_ov017_021a4e88_2* var19 = var18->unknown_40_; var19 != NULL; var19 = var19->unknown_14_) {
-                if (var4.x < var19->unknown_4_ && var4.z < var19->unknown_8_ && var4.x > var19->unknown_c_ && var4.z > var19->unknown_10_) {
-                    var9[var12] = var19->unknown_0_;
-                    var16 = 1;
+            for (Struct_ov017_021a4e88_2* talkArea = placement->pTalkAreas_40_; talkArea != NULL; talkArea = talkArea->pNext_14_) {
+                if (leaderPosition.x < talkArea->maxX_4_ && leaderPosition.z < talkArea->maxZ_8_ && leaderPosition.x > talkArea->minX_c_ && leaderPosition.z > talkArea->minZ_10_) {
+                    scriptKeys[i] = talkArea->scriptKey_0_;
+                    isInTalkArea = 1;
                     break;
                 }
             }
         }
-        if (var16 == 0) {
-            if (var17 < fix32abs(var4.x - var15.x)) {
+        if (isInTalkArea == 0) {
+            if (talkRange < fix32abs(leaderPosition.x - npcPosition.x)) {
                 continue;
             }
-            if (var17 < fix32abs(var4.z - var15.z)) {
+            if (talkRange < fix32abs(leaderPosition.z - npcPosition.z)) {
                 continue;
             }
         }
-        if (var14) {
-            var13->unknown_0_ |= 0x40000;
+        if (isCollisionDisabled) {
+            npc->flags_0_ |= 0x40000;
         }
-        func_02040658((unsigned int*)var13);
-        func_02040bcc((char*)var13);
-        if (var18->unknown_b_ != 0) {
-            Struct_ov017_021a4e88_4* var20 = FindNPCById_0203df78(var1, var18->unknown_b_);
-            if (var20 != NULL) {
-                func_02040658((unsigned int*)var20);
-                func_02040bcc((char*)var20);
-                var20->unknown_0_ |= 0x20000;
+        func_02040658((unsigned int*)npc);
+        func_02040bcc((char*)npc);
+        if (placement->linkedNPCId_b_ != 0) {
+            Struct_ov017_021a4e88_4* linkedNPC = FindNPCById_0203df78(npcManager, placement->linkedNPCId_b_);
+            if (linkedNPC != NULL) {
+                func_02040658((unsigned int*)linkedNPC);
+                func_02040bcc((char*)linkedNPC);
+                linkedNPC->flags_0_ |= 0x20000;
             }
         }
-        if ((var13->unknown_0_ & 0x200) || var2->unknown_4080_ != 0) {
+        if ((npc->flags_0_ & 0x200) || gameResources->isGestureMenuActive_4080_ != 0) {
             continue;
         }
-        if (IsPerformingGesture_020535c8((signed char*)var3)) {
+        if (IsPerformingGesture_020535c8((signed char*)currentLeader)) {
             continue;
         }
-        int var21 = (short)fix32abs(inline_ov017_021a4e88(&var4, (short)var5.y, var13));
-        if (var21 > var11) {
+        int angleOffset = (short)fix32abs(inline_ov017_021a4e88(&leaderPosition, (short)leaderRotation.y, npc));
+        if (angleOffset > smallestAngle) {
             continue;
         }
-        if (var16) {
-            var6 = var12;
-            var10 = var12;
-            var11 = var21;
+        if (isInTalkArea) {
+            targetNPCIndex = i;
+            scriptKeyIndex = i;
+            smallestAngle = angleOffset;
             continue;
         }
-        unsigned char* var22 = GetNPCData_02040528((int*)var13);
-        if (arg0 == 0 || var22[2] == 1) {
+        unsigned char* npcData = GetNPCData_02040528((int*)npc);
+        if (isTalkAreaOptional == 0 || npcData[2] == 1) {
             continue;
         }
-        if (Vector3fix_Distance(&var4, &var15) < var8 && var21 < 0x3244 && var21 < var7) {
-            var7 = var21;
-            var6 = var12;
-            var10 = var12;
-            var11 = var21;
+        if (Vector3fix_Distance(&leaderPosition, &npcPosition) < talkDistanceLimit && angleOffset < 0x3244 && angleOffset < smallestAngleOutsideArea) {
+            smallestAngleOutsideArea = angleOffset;
+            targetNPCIndex = i;
+            scriptKeyIndex = i;
+            smallestAngle = angleOffset;
         }
     }
-    if (var10 >= 0) {
-        *arg1 = var9[var10];
+    if (scriptKeyIndex >= 0) {
+        *scriptKey = scriptKeys[scriptKeyIndex];
     }
-    return var6;
+    return targetNPCIndex;
 }

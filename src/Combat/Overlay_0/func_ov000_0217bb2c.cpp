@@ -25,7 +25,7 @@ struct Struct_ov000_0217bb2c_3 {
 };
 
 extern "C" int func_ov000_0217b518(void* arg0, int arg1, int arg2);
-extern "C" int func_ov000_0217b6d0(void* arg0, int arg1, int arg2);
+extern "C" int UpdatePanelAbilityMenu_ov000_0217b6d0(void* panel, int panelCount, int enemyTargetCount);
 extern "C" int func_ov000_0217b8a4(void* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217629c(void* arg0);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
@@ -105,7 +105,7 @@ extern "C" ARM int func_ov000_0217bb2c(Struct_ov000_0217bb2c_2* arg0, int arg1, 
             var0 = func_ov000_0217b518(arg0, data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_);
             break;
         case 0x10:
-            var0 = func_ov000_0217b6d0(arg0, data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_);
+            var0 = UpdatePanelAbilityMenu_ov000_0217b6d0(arg0, data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_);
             break;
         case 0x11:
             var0 = func_ov000_0217b8a4(arg0, data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_);

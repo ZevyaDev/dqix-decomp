@@ -12,7 +12,7 @@ struct Struct_ov023_021e5974_2
 {
     int unknown_0_;
     unsigned int unknown_4_0_ : 12;
-    unsigned int unknown_5_4_ : 8;
+    unsigned int animationNumber_5_4_ : 8;
     unsigned int unknown_6_4_ : 12;
 };
 
@@ -32,11 +32,11 @@ struct ItemData_02015ef4_4
 
 struct Struct_ov023_021e5974_3
 {
-    short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
+    short itemIds_0_[10];
+    unsigned char gender_14_0_ : 1;
     unsigned char unknown_14_1_ : 3;
     unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_;
     short unknown_18_;
@@ -46,10 +46,10 @@ struct Struct_ov023_021e5974_3
 struct Struct_ov023_021e5974_4
 {
     char unknown_0_[0x488];
-    Struct_ov023_021e5974_3 unknown_488_;
+    Struct_ov023_021e5974_3 appearance_488_;
     char unknown_4a4_[0x568 - 0x4a4];
-    short unknown_568_;
-    unsigned char unknown_56a_;
+    short objectIndex_568_;
+    unsigned char color_56a_;
 };
 
 struct Struct_02000c9c_72
@@ -59,28 +59,28 @@ struct Struct_02000c9c_72
 
 struct Struct_ov023_021e5974
 {
-    Object3D unknown_0_[10];
-    SafeAllocator unknown_6b8_[10];
-    SafeAllocator unknown_780_;
+    Object3D partObjects_0_[10];
+    SafeAllocator partAllocators_6b8_[10];
+    SafeAllocator animationAllocator_780_;
     Struct_02000c9c_72 unknown_794_[10];
-    short unknown_bf4_[12];
-    struct ItemTable_0201099c_10* unknown_c0c_;
+    short loadTaskIds_bf4_[12];
+    struct ItemTable_0201099c_10* pItemTable_c0c_;
     unsigned char unknown_c10_;
     unsigned char unknown_c11_;
-    unsigned char unknown_c12_;
-    unsigned char unknown_c13_;
+    unsigned char isLoading_c12_;
+    unsigned char isAnimationReloaded_c13_;
     unsigned char unknown_c14_;
-    unsigned char unknown_c15_;
+    unsigned char memberIndex_c15_;
     char unknown_c16_[2];
-    Struct_ov023_021e5974_4* unknown_c18_;
-    short unknown_c1c_;
-    unsigned char unknown_c1e_;
+    Struct_ov023_021e5974_4* pMemberData_c18_;
+    short rotationY_c1c_;
+    unsigned char hasStagedPalettes_c1e_;
     char unknown_c1f_;
 };
 
 struct Struct_ov023_021fd678
 {
-    char unknown_0_[8];
+    char extension_0_[8];
 };
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -98,161 +98,161 @@ extern const char gCharacterModelArchivePath_ov023_021fdd2a[];
 extern const char gModelAnimationFileNameFormat_ov023_021fdd45[];
 extern const char gModelAnimationConfigFileNameFormat_ov023_021fdd58[];
 
-// USA: func_ov023_021e5974
-extern "C" ARM void func_ov023_021e5974(Struct_ov023_021e5974* arg0, Struct_ov023_021e5974_4* arg1,
-                                        int arg2, int arg3, int arg4)
+// USA: StartCharacterModelLoad_ov023_021e5974
+extern "C" ARM void StartCharacterModelLoad_ov023_021e5974(Struct_ov023_021e5974* characterModel, Struct_ov023_021e5974_4* memberData,
+                                        int memberIndex, int arg3, int isReloadForced)
 {
-    char var0[0x80];
-    char var1[0x80];
-    short var2[10];
-    short var3;
+    char modelFileName[0x80];
+    char animationFileName[0x80];
+    short partItemIds[10];
+    short comparedItemId;
 
-    if (arg1 == NULL)
+    if (memberData == NULL)
         return;
 
-    arg0->unknown_c18_ = arg1;
-    RemoveCharacterModelLoadTasks_ov023_021e61a0(arg0);
-    GameState* var4 = GameState::GetInstance();
-    BackgroundLoader* var5 = BackgroundLoader::GetInstance();
-    Struct_ov023_021e5974_3* var6 = &arg1->unknown_488_;
-    if (arg2 < 0)
-        arg2 = arg1->unknown_568_;
-    if (arg2 < 0)
-        arg2 = GetProtagonistObjectIndex_020100a8(var4);
-    arg0->unknown_c15_ = arg2;
-    func_ov023_021e5fdc((void*)arg2, var2, var6->unknown_0_);
-    arg0->unknown_0_[3].unknown_2_ = -1;
-    arg0->unknown_0_[4].unknown_2_ = -1;
-    FindItemData_020dedd0(arg0->unknown_c0c_, var2[7]);
-    ItemData_02015ef4_4* var7[10] = {0};
-    var7[0] = FindItemData_020dedd0(arg0->unknown_c0c_, var2[0]);
-    var7[7] = FindItemData_020dedd0(arg0->unknown_c0c_, var2[7]);
-    arg0->unknown_c1c_ = arg0->unknown_0_[0].rotation_.y;
+    characterModel->pMemberData_c18_ = memberData;
+    RemoveCharacterModelLoadTasks_ov023_021e61a0(characterModel);
+    GameState* gameState = GameState::GetInstance();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    Struct_ov023_021e5974_3* appearance = &memberData->appearance_488_;
+    if (memberIndex < 0)
+        memberIndex = memberData->objectIndex_568_;
+    if (memberIndex < 0)
+        memberIndex = GetProtagonistObjectIndex_020100a8(gameState);
+    characterModel->memberIndex_c15_ = memberIndex;
+    func_ov023_021e5fdc((void*)memberIndex, partItemIds, appearance->itemIds_0_);
+    characterModel->partObjects_0_[3].unknown_2_ = -1;
+    characterModel->partObjects_0_[4].unknown_2_ = -1;
+    FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[7]);
+    ItemData_02015ef4_4* partItemData[10] = {0};
+    partItemData[0] = FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[0]);
+    partItemData[7] = FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[7]);
+    characterModel->rotationY_c1c_ = characterModel->partObjects_0_[0].rotation_.y;
 
-    arg0->unknown_c13_ = 0;
-    for (int var8 = 0; var8 < 5; var8++)
+    characterModel->isAnimationReloaded_c13_ = 0;
+    for (int i = 0; i < 5; i++)
     {
-        int var9 = data_ov023_021fd698[var8];
-        if (var2[var9] != (var3 = arg0->unknown_0_[var9].unknown_2_) || arg4 != 0)
+        int comparedPart = data_ov023_021fd698[i];
+        if (partItemIds[comparedPart] != (comparedItemId = characterModel->partObjects_0_[comparedPart].unknown_2_) || isReloadForced != 0)
         {
-            arg0->unknown_c13_ = 1;
-            arg0->unknown_0_[0].unknown_2_ = -1;
-            arg0->unknown_0_[6].unknown_2_ = -1;
-            arg0->unknown_0_[5].unknown_2_ = -1;
-            arg0->unknown_0_[1].unknown_2_ = -1;
+            characterModel->isAnimationReloaded_c13_ = 1;
+            characterModel->partObjects_0_[0].unknown_2_ = -1;
+            characterModel->partObjects_0_[6].unknown_2_ = -1;
+            characterModel->partObjects_0_[5].unknown_2_ = -1;
+            characterModel->partObjects_0_[1].unknown_2_ = -1;
             break;
         }
     }
 
-    for (int var10 = 0; var10 < 10; var10++)
+    for (int i = 0; i < 10; i++)
     {
-        if (var2[var10] < 0)
+        if (partItemIds[i] < 0)
         {
-            arg0->unknown_0_[var10].Destroy();
-            arg0->unknown_0_[var10].unknown_2_ = -1;
-            if (var10 == 0)
-                var2[5] = -1;
+            characterModel->partObjects_0_[i].Destroy();
+            characterModel->partObjects_0_[i].unknown_2_ = -1;
+            if (i == 0)
+                partItemIds[5] = -1;
             continue;
         }
-        ItemData_02015ef4_4* var11 = FindItemData_020dedd0(arg0->unknown_c0c_, var2[var10]);
-        if (var11 == NULL)
+        ItemData_02015ef4_4* itemData = FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[i]);
+        if (itemData == NULL)
         {
-            arg0->unknown_0_[var10].Initialize();
-            arg0->unknown_0_[var10].unknown_2_ = var2[var10];
+            characterModel->partObjects_0_[i].Initialize();
+            characterModel->partObjects_0_[i].unknown_2_ = partItemIds[i];
             continue;
         }
-        arg0->unknown_0_[var10].Destroy();
-        arg0->unknown_6b8_[var10].Reset();
-        bool var12;
-        if (arg1 == NULL)
+        characterModel->partObjects_0_[i].Destroy();
+        characterModel->partAllocators_6b8_[i].Reset();
+        bool hasModelFile;
+        if (memberData == NULL)
         {
-            var12 = false;
+            hasModelFile = false;
         }
         else
         {
-            int var13;
-            ItemData_02015ef4_4* var14 = var7[0];
-            ItemData_02015ef4_4* var15 = var7[7];
-            int var16 = arg1->unknown_488_.unknown_14_0_;
-            var13 = GetItemGraphicNumber_020de234(var11, var16);
-            Struct_ov023_021fd678 var17 = gCharacterModelExtension_ov023_021fd678;
-            char var18[2] = {0};
+            int graphicNumber;
+            ItemData_02015ef4_4* bodyItemData = partItemData[0];
+            ItemData_02015ef4_4* headItemData = partItemData[7];
+            int gender = memberData->appearance_488_.gender_14_0_;
+            graphicNumber = GetItemGraphicNumber_020de234(itemData, gender);
+            Struct_ov023_021fd678 fileExtension = gCharacterModelExtension_ov023_021fd678;
+            char variantSuffix[2] = {0};
 
-            if (var10 == 4)
+            if (i == 4)
             {
-                strcpy(var17.unknown_0_, gCharacterTextureExtension_ov023_021fdd16);
-                var18[0] = 'a';
-                var18[1] = 0;
-                var13 += var6->unknown_15_0_;
+                strcpy(fileExtension.extension_0_, gCharacterTextureExtension_ov023_021fdd16);
+                variantSuffix[0] = 'a';
+                variantSuffix[1] = 0;
+                graphicNumber += appearance->hairColor_15_0_;
             }
-            if (var10 == 3)
+            if (i == 3)
             {
-                var18[0] = 'a';
-                var18[1] = 0;
-                if (var15 != NULL && var15->itemId_18_ > -1)
+                variantSuffix[0] = 'a';
+                variantSuffix[1] = 0;
+                if (headItemData != NULL && headItemData->itemId_18_ > -1)
                 {
-                    unsigned int var19 = (unsigned int)GetItemGraphicNumber_020de234(var15, var16) / 100;
-                    if (var19 < 10)
+                    unsigned int headGraphicGroup = (unsigned int)GetItemGraphicNumber_020de234(headItemData, gender) / 100;
+                    if (headGraphicGroup < 10)
                     {
-                        char var20 = gHairModelVariantLetterTable_ov023_021fd680[var19];
-                        if (var20 == 0)
+                        char hairVariantLetter = gHairModelVariantLetterTable_ov023_021fd680[headGraphicGroup];
+                        if (hairVariantLetter == 0)
                         {
-                            var12 = false;
+                            hasModelFile = false;
                             goto queue;
                         }
-                        var18[0] = var20;
-                        if (var19 == 3 && var16 == 0 && var6->unknown_0_[3] == 0x2329)
-                            var18[0] = 'f';
+                        variantSuffix[0] = hairVariantLetter;
+                        if (headGraphicGroup == 3 && gender == 0 && appearance->itemIds_0_[3] == 0x2329)
+                            variantSuffix[0] = 'f';
                     }
                     else
                     {
-                        var12 = false;
+                        hasModelFile = false;
                         goto queue;
                     }
                 }
             }
-            if (var10 == 5)
+            if (i == 5)
             {
-                var3 = var6->unknown_0_[4];
-                if (var3 == 0x1f4a || var3 < 0)
-                    var13 = GetItemGraphicNumber_020de234(var14, var16);
+                comparedItemId = appearance->itemIds_0_[4];
+                if (comparedItemId == 0x1f4a || comparedItemId < 0)
+                    graphicNumber = GetItemGraphicNumber_020de234(bodyItemData, gender);
             }
-            if (var11->itemId_18_ == 1000)
-                var13 += arg1->unknown_56a_;
-            sprintf(var0, gItemModelFileNameFormat_ov023_021fdd1c, (char)var11->unknown_12_4_, var13, var18, var17.unknown_0_);
-            var12 = true;
+            if (itemData->itemId_18_ == 1000)
+                graphicNumber += memberData->color_56a_;
+            sprintf(modelFileName, gItemModelFileNameFormat_ov023_021fdd1c, (char)itemData->unknown_12_4_, graphicNumber, variantSuffix, fileExtension.extension_0_);
+            hasModelFile = true;
         }
     queue:
-        if (var12)
+        if (hasModelFile)
         {
-            arg0->unknown_bf4_[var10] = var5->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, var0, NULL);
-            arg0->unknown_0_[var10].unknown_2_ = var2[var10];
+            characterModel->loadTaskIds_bf4_[i] = backgroundLoader->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, modelFileName, NULL);
+            characterModel->partObjects_0_[i].unknown_2_ = partItemIds[i];
         }
     }
 
-    arg0->unknown_c13_ = 1;
-    if (arg0->unknown_c13_)
+    characterModel->isAnimationReloaded_c13_ = 1;
+    if (characterModel->isAnimationReloaded_c13_)
     {
-        ItemData_02015ef4_4* var21 = FindItemData_020dedd0(arg0->unknown_c0c_, var2[0]);
-        ItemData_02015ef4_4* var22 = FindItemData_020dedd0(arg0->unknown_c0c_, var2[8]);
-        unsigned char var23 = 0;
-        if (var22 != NULL)
-            var23 = var22->unknown_0_->unknown_5_4_;
-        if (var21 != NULL)
+        ItemData_02015ef4_4* animatedBodyItemData = FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[0]);
+        ItemData_02015ef4_4* weaponItemData = FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[8]);
+        unsigned char weaponAnimationNumber = 0;
+        if (weaponItemData != NULL)
+            weaponAnimationNumber = weaponItemData->unknown_0_->animationNumber_5_4_;
+        if (animatedBodyItemData != NULL)
         {
-            int var24 = 'm';
-            if (var6->unknown_14_0_ == 1)
-                var24 = 'w';
-            sprintf(var1, gModelAnimationFileNameFormat_ov023_021fdd45, var21->unknown_0_->unknown_5_4_, var23, var24);
-            arg0->unknown_bf4_[10] = var5->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, var1, NULL);
-            sprintf(var1, gModelAnimationConfigFileNameFormat_ov023_021fdd58, var21->unknown_0_->unknown_5_4_, var23, var24);
-            arg0->unknown_bf4_[11] = var5->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, var1, NULL);
-            if (arg0->unknown_0_[0].pModel_ != NULL)
-                arg0->unknown_0_[0].pModel_->RemoveAnimations();
-            arg0->unknown_0_[0].RemoveAllAnimationPackages();
-            arg0->unknown_780_.Reset();
+            int genderLetter = 'm';
+            if (appearance->gender_14_0_ == 1)
+                genderLetter = 'w';
+            sprintf(animationFileName, gModelAnimationFileNameFormat_ov023_021fdd45, animatedBodyItemData->unknown_0_->animationNumber_5_4_, weaponAnimationNumber, genderLetter);
+            characterModel->loadTaskIds_bf4_[10] = backgroundLoader->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, animationFileName, NULL);
+            sprintf(animationFileName, gModelAnimationConfigFileNameFormat_ov023_021fdd58, animatedBodyItemData->unknown_0_->animationNumber_5_4_, weaponAnimationNumber, genderLetter);
+            characterModel->loadTaskIds_bf4_[11] = backgroundLoader->QueueLoadFileInGP2(gCharacterModelArchivePath_ov023_021fdd2a, animationFileName, NULL);
+            if (characterModel->partObjects_0_[0].pModel_ != NULL)
+                characterModel->partObjects_0_[0].pModel_->RemoveAnimations();
+            characterModel->partObjects_0_[0].RemoveAllAnimationPackages();
+            characterModel->animationAllocator_780_.Reset();
         }
     }
-    arg0->unknown_c12_ = 1;
-    arg0->unknown_c1e_ = 0;
+    characterModel->isLoading_c12_ = 1;
+    characterModel->hasStagedPalettes_c1e_ = 0;
 }

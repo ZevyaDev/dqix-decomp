@@ -23,7 +23,7 @@ struct Struct_ov000_0215767c_2 {
     int unknown_8e20_;
 };
 
-struct Struct_ov000_02182c74 { short unknown_0_[16]; };
+struct Struct_ov000_02182c74 { short combatantIndices_0_[16]; };
 struct Struct_ov000_02182b04 { short unknown_0_[8]; };
 
 extern Struct_ov000_02182c74 data_ov000_02182cf4;
@@ -46,14 +46,14 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
     int var0;
     Struct_ov000_02182c74 var1 = data_ov000_02182cf4;
     if (arg0->unknown_8e14_ == 0) {
-        var0 = CollectCombatantIndices_ov000_02153e40(arg0, var1.unknown_0_, 0x10, 1);
+        var0 = CollectCombatantIndices_ov000_02153e40(arg0, var1.combatantIndices_0_, 0x10, 1);
         for (int var2 = 0; var2 < var0; var2++) {
-            int var3 = var1.unknown_0_[var2];
+            int var3 = var1.combatantIndices_0_[var2];
             void* var4 = GameState::GetInstance();
             Struct_ov000_0215ab88* var5 = (Struct_ov000_0215ab88*)((GameState*)var4)->GetCombatantByIndex(var3);
             if (var5 != NULL) {
                 int var6 = 0;
-                int var7 = var1.unknown_0_[var2];
+                int var7 = var1.combatantIndices_0_[var2];
                 if (var7 >= 0) {
                     if (var7 <= 3) {
                         var6 = 1;
@@ -88,10 +88,10 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
     }
     arg0->unknown_8e20_++;
     if (arg0->unknown_8e14_ != 0) {
-        var0 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var1.unknown_0_, 0x10, 0);
+        var0 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var1.combatantIndices_0_, 0x10, 0);
         void* var10 = GameState::GetInstance();
         for (int var11 = 0; var11 < var0; var11++) {
-            (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var10, var1.unknown_0_[var11]);
+            (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var10, var1.combatantIndices_0_[var11]);
         }
     }
 }

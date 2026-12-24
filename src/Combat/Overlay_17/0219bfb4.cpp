@@ -73,7 +73,7 @@ extern "C" void ClearFadeInOnMove_02039d58(unsigned char* object);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char* object);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" int func_ov017_0219ff58(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int SendPartyToTemple_ov017_0219ff58(void* gameResources, int isFieldTravel, int isLoadQueued, int isPartyRestored);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
@@ -187,7 +187,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
     char* messageWindow = (char*)GetMessageWindow_020421a0();
     memset(*(void**)(messageWindow + Enum_ov017_0219bfb4_92), 0, Enum_ov017_0219bfb4_2400);
     ResetMessageWindow_02043204(messageWindow);
-    if (func_ov017_0219ff58(gameResources, 0, 0, 1)) {
+    if (SendPartyToTemple_ov017_0219ff58(gameResources, 0, 0, 1)) {
         unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
         ResetMenuTask_ov017_021b2174(menuTask);
         SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_ov017_021d75d0);

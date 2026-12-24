@@ -40,85 +40,85 @@ extern char gMainHeap_02114e20;
 
 struct Struct_ov017_021c17fc {
     char unknown_0_[Enum_ov017_021c17fc_28];
-    int unknown_1c_;
+    int savedDisplayPlanes_1c_;
     char unknown_20_[Enum_ov017_021c17fc_5308 - Enum_ov017_021c17fc_28 - 4];
-    unsigned char unknown_14bc_;
+    unsigned char isReturningToField_14bc_;
 };
 
 struct Struct_ov017_021c17fc_2 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[8 - 2];
     SafeAllocator allocator_8_;
     unsigned char step_1c_;
-    unsigned char unknown_1d_;
+    unsigned char isOpenedFromField_1d_;
     char unknown_1e_[0x20 - 0x1e];
-    Struct_ov017_021c17fc* unknown_20_;
+    Struct_ov017_021c17fc* pProfileMenu_20_;
 };
 
 extern "C" void func_ov017_021c1a24(Struct_ov017_021c17fc_2* arg0);
 
-// USA: func_ov017_021c17fc
-extern "C" ARM void func_ov017_021c17fc(Struct_ov017_021c17fc_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    GameObject* var2 = var0->GetUnknownGameObject();
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var2, 1);
-    SetFlags04(var1, 0xc0);
-    unsigned char* var3 = (unsigned char*)GetFollowCamera_020100f8((char*)var0);
-    SetCameraFlags_020a28a0(var3, 3);
-    if (arg0->step_1c_ == 0) {
+// USA: UpdateProfileSettingsTask_ov017_021c17fc
+extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17fc_2* task) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+    SetFlags04(gameResources, 0xc0);
+    unsigned char* camera = (unsigned char*)GetFollowCamera_020100f8((char*)gameState);
+    SetCameraFlags_020a28a0(camera, 3);
+    if (task->step_1c_ == 0) {
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021c17fc_189632);
-        void* var4 = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, Enum_ov017_021c17fc_189632);
-        if (var4 == NULL) {
+        void* bufferStart = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, Enum_ov017_021c17fc_189632);
+        if (bufferStart == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        arg0->allocator_8_.CreateTypeA(var4, Enum_ov017_021c17fc_189632);
-        arg0->allocator_8_.Reset();
+        task->allocator_8_.CreateTypeA(bufferStart, Enum_ov017_021c17fc_189632);
+        task->allocator_8_.Reset();
 #if !defined(jpn)
-        if (arg0->unknown_1d_) {
+        if (task->isOpenedFromField_1d_) {
             func_020a1df8(3);
         }
 #endif
         LoadOverlay_020a1940(OVERLAY_ID(12));
         PushSubOverlay_020a1ef0(1);
-        arg0->unknown_20_ = (Struct_ov017_021c17fc*)arg0->allocator_8_.Allocate(Enum_ov017_021c17fc_5312);
-        func_ov012_021843d4(arg0->unknown_20_);
-        func_ov012_02184884(arg0->unknown_20_, &arg0->allocator_8_);
-        arg0->step_1c_++;
+        task->pProfileMenu_20_ = (Struct_ov017_021c17fc*)task->allocator_8_.Allocate(Enum_ov017_021c17fc_5312);
+        func_ov012_021843d4(task->pProfileMenu_20_);
+        func_ov012_02184884(task->pProfileMenu_20_, &task->allocator_8_);
+        task->step_1c_++;
         return;
     }
-    if (arg0->step_1c_ == 1) {
-        if (func_ov012_02184acc(arg0->unknown_20_, var0->GetTickCount())) {
-            arg0->step_1c_++;
+    if (task->step_1c_ == 1) {
+        if (func_ov012_02184acc(task->pProfileMenu_20_, gameState->GetTickCount())) {
+            task->step_1c_++;
         }
         return;
     }
-    if (arg0->step_1c_ == 2) {
-        func_ov012_02185af0(arg0->unknown_20_);
-        arg0->step_1c_++;
+    if (task->step_1c_ == 2) {
+        func_ov012_02185af0(task->pProfileMenu_20_);
+        task->step_1c_++;
         return;
     }
-    if (arg0->step_1c_ != 3) {
+    if (task->step_1c_ != 3) {
         return;
     }
-    unsigned char var5 = arg0->unknown_20_->unknown_14bc_;
-    *(volatile unsigned int*)0x4000000 = (arg0->unknown_20_->unknown_1c_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
-    func_ov017_021c1a24(arg0);
+    unsigned char isReturningToField = task->pProfileMenu_20_->isReturningToField_14bc_;
+    *(volatile unsigned int*)0x4000000 = (task->pProfileMenu_20_->savedDisplayPlanes_1c_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
+    func_ov017_021c1a24(task);
     RestartMapDisplay_020dc2d0(0);
-    if (arg0->unknown_1d_) {
-        if (var5) {
-            EnablePlayerControl_020397c0(var2);
-            ClearCameraFlags_020a28b0(var3, 3);
-            ClearFlags04(var1, 0xc0);
+    if (task->isOpenedFromField_1d_) {
+        if (isReturningToField) {
+            EnablePlayerControl_020397c0(currentLeader);
+            ClearCameraFlags_020a28b0(camera, 3);
+            ClearFlags04(gameResources, 0xc0);
         } else {
-            func_ov017_021a5530((char*)var1);
+            func_ov017_021a5530((char*)gameResources);
         }
     } else {
-        func_ov017_0218d77c(var1, 1);
+        func_ov017_0218d77c(gameResources, 1);
     }
     LoadFileTables_020a0c0c();
-    arg0->unknown_1_ = 1;
+    task->isFinished_1_ = 1;
 }

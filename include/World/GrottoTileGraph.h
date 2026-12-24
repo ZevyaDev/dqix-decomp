@@ -38,11 +38,11 @@ struct Struct_01ff87a4 {
 
 // Known prefix used by the tile graph builder and its resource-load callers.
 struct Struct_0201a300_4 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned char unknown_2_[0xa];
-    unsigned char unknown_c_;
+    unsigned char hasNodeGraph_c_;
     unsigned char unknown_d_[3];
-    SafeAllocator* unknown_10_;
+    SafeAllocator* pMonsterAllocator_10_;
 #if !defined(jpn)
     int unknown_14_;
 #endif

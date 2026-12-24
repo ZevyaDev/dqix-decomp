@@ -24,11 +24,11 @@
 
 
 struct Struct_020a75ec {
-    Object3D unknown_0_;
+    Object3D obj3D_0_;
     short unknown_ac_;
     short targetFacing_ae_;
     char unknown_b0_[4];
-    short unknown_b4_;
+    short maxMoveSpeed_b4_;
     char unknown_b6_[0x7a];
     unsigned int wrapFlags_130_;
     char unknown_134_[8];
@@ -38,11 +38,11 @@ struct Struct_020a75ec {
     Vector3i previousPosition_144_;
     unsigned char unknown_150_;
     char unknown_151_[3];
-    unsigned char unknown_154_;
+    unsigned char isControllable_154_;
     char unknown_155_[5];
     unsigned char unknown_15a_;
 };
-struct Struct_020a75ec_2 { Object3D unknown_0_; unsigned short unknown_ac_; };
+struct Struct_020a75ec_2 { Object3D obj3D_0_; unsigned short fallSpeed_ac_; };
 struct Queue_02038598_5;
 struct Struct_02010604;
 struct Struct_02015ef4;
@@ -65,83 +65,83 @@ enum { Enum_020a75ec_10100 = 0x27b4, Enum_020a75ec_10112 = 0x27c0 };
 enum { Enum_020a75ec_10100 = 0x2774, Enum_020a75ec_10112 = 0x2780 };
 #endif
 
-// USA: func_020a75ec
-extern "C" ARM void func_020a75ec(Struct_020a75ec* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Zone3D* var1 = GetZone3D_02012fe4();
-    short var2 = arg0->unknown_b4_;
-    func_020332ac(arg0);
-    arg0->unknown_b4_ = var2;
-    UpdateShipMovementFromInput_020a78dc(arg0);
-    arg0->swayAngle_13c_ += var0->GetTickCount() * 364;
-    arg0->swayOffset_140_ = g_fixSinCosTable[((arg0->swayAngle_13c_ >> 4) * 2 + 1)] >> 4;
-    if (var1->currentZoneID_ != 10000) return;
-    Vector3i var3;
-    int var4 = 0;
-    var3 = arg0->unknown_0_.position_;
-    arg0->wrapFlags_130_ = 0;
-    if (var3.x >= 0x90000) {
-        var3.x -= 0x120000;
-        arg0->wrapFlags_130_ |= 1;
-        var4 = 1;
-    } else if (var3.x < -0x90000) {
-        var3.x += 0x120000;
-        arg0->wrapFlags_130_ |= 2;
-        var4 = 1;
+// USA: UpdateShip_020a75ec
+extern "C" ARM void UpdateShip_020a75ec(Struct_020a75ec* ship) {
+    GameState* gameState = GameState::GetInstance();
+    Zone3D* zone = GetZone3D_02012fe4();
+    short maxMoveSpeed = ship->maxMoveSpeed_b4_;
+    func_020332ac(ship);
+    ship->maxMoveSpeed_b4_ = maxMoveSpeed;
+    UpdateShipMovementFromInput_020a78dc(ship);
+    ship->swayAngle_13c_ += gameState->GetTickCount() * 364;
+    ship->swayOffset_140_ = g_fixSinCosTable[((ship->swayAngle_13c_ >> 4) * 2 + 1)] >> 4;
+    if (zone->currentZoneID_ != 10000) return;
+    Vector3i position;
+    int isWrapped = 0;
+    position = ship->obj3D_0_.position_;
+    ship->wrapFlags_130_ = 0;
+    if (position.x >= 0x90000) {
+        position.x -= 0x120000;
+        ship->wrapFlags_130_ |= 1;
+        isWrapped = 1;
+    } else if (position.x < -0x90000) {
+        position.x += 0x120000;
+        ship->wrapFlags_130_ |= 2;
+        isWrapped = 1;
     }
-    if (var3.z >= 0x70000) {
-        var3.z -= 0xe0000;
-        arg0->wrapFlags_130_ |= 4;
-        var4 = 1;
-    } else if (var3.z < -0x70000) {
-        var3.z += 0xe0000;
-        arg0->wrapFlags_130_ |= 8;
-        var4 = 1;
+    if (position.z >= 0x70000) {
+        position.z -= 0xe0000;
+        ship->wrapFlags_130_ |= 4;
+        isWrapped = 1;
+    } else if (position.z < -0x70000) {
+        position.z += 0xe0000;
+        ship->wrapFlags_130_ |= 8;
+        isWrapped = 1;
     }
-    if (var4) {
-        arg0->unknown_0_.position_ = var3;
-        arg0->previousPosition_144_ = var3;
+    if (isWrapped) {
+        ship->obj3D_0_.position_ = position;
+        ship->previousPosition_144_ = position;
     }
-    GameResources* var5 = GetGameResources();
-    void* var6 = var5->unknown_ptr_array_36fc[0];
-    if (!IsTypeInQueue_02046b60((Queue_02038598_5*)var6, 3) && !IsTypeInQueue_02046b60((Queue_02038598_5*)var6, 1)) {
-        unsigned char* var7 = (unsigned char*)GetParty_02010828(var0);
-        for (int var8 = 0; var8 < var7[0xf7c]; var8++) {
-            Struct_020a75ec_2* var9 = (Struct_020a75ec_2*)var0->GetPartyMemberByIndex(*(var7 + 0xf78 + var8));
-            if (var9) {
-                var9->unknown_0_.position_ = arg0->unknown_0_.position_;
-                var9->unknown_ac_ = 0;
+    GameResources* gameResources = GetGameResources();
+    void* taskQueue = gameResources->unknown_ptr_array_36fc[0];
+    if (!IsTypeInQueue_02046b60((Queue_02038598_5*)taskQueue, 3) && !IsTypeInQueue_02046b60((Queue_02038598_5*)taskQueue, 1)) {
+        unsigned char* partyBytes = (unsigned char*)GetParty_02010828(gameState);
+        for (int i = 0; i < partyBytes[0xf7c]; i++) {
+            Struct_020a75ec_2* partyMember = (Struct_020a75ec_2*)gameState->GetPartyMemberByIndex(*(partyBytes + 0xf78 + i));
+            if (partyMember) {
+                partyMember->obj3D_0_.position_ = ship->obj3D_0_.position_;
+                partyMember->fallSpeed_ac_ = 0;
             }
         }
-        *(Vector3i*)((char*)var1 + Enum_020a75ec_10100) = arg0->unknown_0_.position_;
-        *(int*)((char*)var1 + Enum_020a75ec_10112) = arg0->targetFacing_ae_;
+        *(Vector3i*)((char*)zone + Enum_020a75ec_10100) = ship->obj3D_0_.position_;
+        *(int*)((char*)zone + Enum_020a75ec_10112) = ship->targetFacing_ae_;
     }
-    int var10;
-    int var11;
-    void* var12 = func_020100bc(var0);
-    int var13 = 0;
-    if (func_0202ec84(var12, (Struct_02015ef4*)&arg0->unknown_0_.position_, &var10, &var11) == 0) {
-        int var14;
-        int var15;
+    int screenX;
+    int screenY;
+    void* camera = func_020100bc(gameState);
+    int isShipTouched = 0;
+    if (func_0202ec84(camera, (Struct_02015ef4*)&ship->obj3D_0_.position_, &screenX, &screenY) == 0) {
+        int touchX;
+        int touchY;
         if (g_touchInput.released_ && (unsigned int)g_touchInput.prevTimeHeld_ < 10) {
-            var14 = g_touchInput.prevX_;
-            var15 = g_touchInput.prevY_;
+            touchX = g_touchInput.prevX_;
+            touchY = g_touchInput.prevY_;
         }
-        if (var10 - 16 < var14 && var14 < var10 + 16 && var11 - 20 < var15 && var15 < var11 + 8) var13 = 1;
+        if (screenX - 16 < touchX && touchX < screenX + 16 && screenY - 20 < touchY && touchY < screenY + 8) isShipTouched = 1;
     }
 #if !defined(jpn)
-    unsigned char* var16 = (unsigned char*)func_0205ec34();
+    unsigned char* flagManager = (unsigned char*)func_0205ec34();
 #endif
-    if (g_keyManager.TestKeysPressed(2) || var13) {
-        if (IsQueueEmpty_02046b08((void**)var6)
+    if (g_keyManager.TestKeysPressed(2) || isShipTouched) {
+        if (IsQueueEmpty_02046b08((void**)taskQueue)
 #if !defined(jpn)
-            && func_0206dfb0((int)var16, var16 + 0x8c, 43)
+            && func_0206dfb0((int)flagManager, flagManager + 0x8c, 43)
 #endif
         ) {
-            arg0->unknown_15a_ = 0;
-            arg0->unknown_154_ = 0;
-            SetMotion_02033b88((Struct_02010604*)arg0, 0);
-            func_ov017_021a93f0(var5, 0, 1);
+            ship->unknown_15a_ = 0;
+            ship->isControllable_154_ = 0;
+            SetMotion_02033b88((Struct_02010604*)ship, 0);
+            func_ov017_021a93f0(gameResources, 0, 1);
         }
     }
 }

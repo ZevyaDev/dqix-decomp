@@ -130,7 +130,7 @@ extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void*
 extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
-extern "C" int func_ov017_0219ff58(int arg0, int arg1, int arg2, int arg3);
+extern "C" int SendPartyToTemple_ov017_0219ff58(int gameResources, int isFieldTravel, int isLoadQueued, int isPartyRestored);
 extern "C" int StartEvac_ov017_021ab860(signed char userObjectIndex);
 extern "C" void QueueAbbeyTask_ov017_021c12fc(void* gameResources, int isOpenedByPartyMember, int isPacketSkipped);
 static inline short* inline_ov002_02157d40(char* arg0) {
@@ -492,7 +492,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 menu->hasPendingMessage_248a_ = 0;
             }
         } else if (menu->unknown_1c26_ == 0xca) {
-            if (func_ov017_0219ff58(gameResources, 1, 0, 0) != 0) {
+            if (SendPartyToTemple_ov017_0219ff58(gameResources, 1, 0, 0) != 0) {
                 isClosingMenu = 1;
                 QueueTeleportTask_ov017_021acd30((char*)gameResources, 0, 0, 0);
             } else {

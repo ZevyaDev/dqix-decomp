@@ -74,15 +74,15 @@ extern "C" void func_ov000_0215fb04(void*, int);
 extern "C" int func_ov017_02195550(unsigned char*);
 extern "C" void func_ov000_021682ec(Struct_ov000_02160620_2*);
 extern "C" void SetUpBattleScene_ov000_02163db4(Struct_ov000_02160620_2*);
-extern "C" void func_ov000_021640dc(Struct_ov000_02160620_2*);
+extern "C" void FinishBattleSetup_ov000_021640dc(Struct_ov000_02160620_2*);
 extern "C" void UnloadBattleResources_ov000_0216873c(Struct_ov000_02160620_2*);
 extern "C" void RestoreFieldAfterBattle_ov000_021688dc(Struct_ov000_02160620_2*);
 extern "C" void UpdateBattleCommandState_ov026_021d8ba0(Struct_ov000_02160620_2*);
 extern "C" void ProcessBattleTurn_ov000_02169770(unsigned char*);
 extern "C" void UpdateBattleActionState_ov025_021db038(Struct_ov000_02160620_2*);
-extern "C" void func_ov023_021ed9f8(Struct_ov000_02160620_2*);
+extern "C" void UpdateBattleEndSequence_ov023_021ed9f8(Struct_ov000_02160620_2*);
 extern "C" void UpdatePartyWipeout_ov023_021f4c04(Struct_ov000_02160620_2*);
-extern "C" void func_ov026_021db090(Struct_ov000_02160620_2*);
+extern "C" void UpdateFleeAttempt_ov026_021db090(Struct_ov000_02160620_2*);
 extern "C" void UpdateTurnProcessingLoad_ov000_02160de4(void*);
 extern "C" void UpdateActionDisplayLoad_ov000_02160e94(void*);
 extern "C" void UpdateBattleEnemies_ov000_02160fe4(void*);
@@ -129,7 +129,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
         func_ov000_021682ec(battleScene);
     switch (battleScene->state_ea8_) {
     case 0: SetUpBattleScene_ov000_02163db4(battleScene); break;
-    case 1: func_ov000_021640dc(battleScene); break;
+    case 1: FinishBattleSetup_ov000_021640dc(battleScene); break;
     case 4: UnloadBattleResources_ov000_0216873c(battleScene); break;
     case 6: RestoreFieldAfterBattle_ov000_021688dc(battleScene); break;
     case 7:
@@ -140,7 +140,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
     case 8: UpdateBattleActionState_ov025_021db038(battleScene); break;
     case 9:
         if (GetCurrentSubOverlay_020a1fa8() == 1) {
-            func_ov023_021ed9f8(battleScene);
+            UpdateBattleEndSequence_ov023_021ed9f8(battleScene);
             break;
         }
     case 10:
@@ -150,7 +150,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
         }
     case 11:
         if (GetCurrentSubOverlay_020a1fa8() == 3)
-            func_ov026_021db090(battleScene);
+            UpdateFleeAttempt_ov026_021db090(battleScene);
         break;
     case 18: UpdateTurnProcessingLoad_ov000_02160de4(battleScene); break;
     case 19: UpdateActionDisplayLoad_ov000_02160e94(battleScene); break;

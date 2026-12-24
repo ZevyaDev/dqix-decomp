@@ -146,9 +146,9 @@ struct BattleScene_ov000_02160da0 {
 };
 
 struct Struct_ov023_021ed9f8 {
-    void* unknown_0_;
+    void* pPhaseState_0_;
     unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int initGuard_8_;
 };
 
 inline Struct_ov023_021ed9f8& inline_ov023_021f4c04() {

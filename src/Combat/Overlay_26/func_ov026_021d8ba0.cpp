@@ -36,7 +36,6 @@
 #define data_ov026_021dedd4 data_ov026_021df3a8
 #define data_ov026_021dedec data_ov026_021df3f8
 #define data_ov026_021de6dc data_ov026_021decf8
-#define func_ov026_021dd8a8 func_ov026_021ddf78
 extern char data_ov026_021df3c0[];
 extern char data_ov026_021dedcc[];
 extern char data_ov026_021dee12[];
@@ -215,7 +214,7 @@ int CollectAllEnemyCombatantIndices_ov000_0215ec1c(Struct_ov000_02161e30*, short
 int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30*, short*, int, int);
 Struct_ov026_021d8ba0_2 GetCellPosition_ov000_0216f74c(int* cell);
 void CloseMessageWindow_02043124(Struct_ov023_021f4c04*);
-void func_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
+void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
 void func_ov000_02174614(void*, int);
 void ExpandInflectionTags_020e4864(void*, char*, int, int, int, int);
 void __clear(void*, int);
@@ -226,7 +225,7 @@ void func_ov000_0217fa60(void*);
 void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_02174c14(void*);
 void ShowIncapacitatedPanelStatusText_ov000_021814bc(void*);
-void func_ov026_021dc8fc( BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
+void FillPartyMemberPanel_ov026_021dc8fc( BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
 void* memset(void*, int, unsigned int);
 void func_ov000_0217fcc4(void*, int);
 int IsLocalWirelessGuest_0202c540(int*);
@@ -241,7 +240,7 @@ void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int, int);
 #endif
 int func_ov026_021d8a40();
 void AddPendingMembersToBattle_ov026_021dce34(int, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, void*, void*, void*, void*, void*);
-void func_ov026_021dd8a8(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
+void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
 void func_ov000_0217fbf4(void*, int);
 void ClearMessageParams_02046380(Struct_ov023_021f4c04*);
 void InitEnemyNoun_020e4ce8(void*, char*, int);
@@ -252,10 +251,10 @@ void func_ov000_02175be4(void*);
 void UpdateCoOpDeGraceIntro_ov026_021db5a4( BattleScene_ov000_02160da0*);
 void func_ov026_021dbba8( BattleScene_ov000_02160da0*);
 void func_ov000_0217457c(void*, int);
-unsigned char func_ov026_021dd3dc(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*);
+unsigned char ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*);
 void* GetBattleCamera_ov000_02160f14( BattleScene_ov000_02160da0*);
-void func_ov017_021c894c(unsigned short);
-void func_ov017_021c8758(unsigned short);
+void SendCombatantCells_ov017_021c894c(unsigned short);
+void SendCombatantCellPositions_ov017_021c8758(unsigned short);
 void func_ov017_021c8654();
 void* GetEffectManager_02057924();
 void RemoveEffectResource_02057f00(void*, int);
@@ -714,7 +713,7 @@ state1:
     shifted:
         ResetMessageWindow_02043204((char*)messageWindow);
         CloseMessageWindow_02043124(messageWindow);
-        func_ov026_021daec8(battleScene->pBattle_29c_, battleScene->unknown_c18_, var49);
+        TurnEnemiesTowardCamera_ov026_021daec8(battleScene->pBattle_29c_, battleScene->unknown_c18_, var49);
         {
             Struct_ov000_02161e30* groupBattle = battleScene->pBattle_29c_;
             int j;
@@ -815,7 +814,7 @@ state1:
             battleSetup = battleScene->unknown_2a0_;
             for (i = 0; i < 4; i++) {
                 if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, i)) {
-                    func_ov026_021dc8fc(battleScene, memberBattle, battleSetup, battleScene->unknown_3760_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, i);
+                    FillPartyMemberPanel_ov026_021dc8fc(battleScene, memberBattle, battleSetup, battleScene->unknown_3760_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, i);
                 }
             }
         }
@@ -949,10 +948,10 @@ state1:
         int i;
         if (((POWCNT & 0x8000) >> 15) == 1 && (IsBrightnessOutsideValidRange((GameResources*)gameResources, false) || IsBrightnessOutsideValidRange((GameResources*)gameResources, true)) && battleScene->unknown_7712_ == 0) {
             SetBrightness(gameResources, 0, 0xf);
-            func_ov026_021dd8a8(battle, battleScene->unknown_2a0_);
+            StartBattleOpeningMessage_ov026_021dd8a8(battle, battleScene->unknown_2a0_);
             battleScene->isOpeningMessagePending_eb5_ = 0;
         } else if (battleScene->isOpeningMessagePending_eb5_ != 0) {
-            func_ov026_021dd8a8(battle, battleScene->unknown_2a0_);
+            StartBattleOpeningMessage_ov026_021dd8a8(battle, battleScene->unknown_2a0_);
             battleScene->isOpeningMessagePending_eb5_ = 0;
         }
         if (battleScene->unknown_772f_ & (messageWindow->unknown_998_ == 0)) {
@@ -1157,7 +1156,7 @@ state1:
                 ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x40000000);
                 if (!IsLocalWirelessOn_0202b7d8(wireless)) {
                     Random* random;
-                    battleScene->fleeResult_5950_ = func_ov026_021dd3dc(battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_);
+                    battleScene->fleeResult_5950_ = ResolveFleeAttempt_ov026_021dd3dc(battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_);
                     random = &battleScene->pBattle_29c_->unknown_0_;
                     battleScene->unknown_6e3c_ = GetRandomStateHi(random);
                     battleScene->unknown_6e40_ = GetRandomStateLo(random);
@@ -1168,9 +1167,9 @@ state1:
                     if (battleScene->unknown_7749_ == 0) {
                         func_ov000_02167e6c((unsigned char*)battleScene);
                     }
-                    func_ov026_021daec8(battle, GetBattleCamera_ov000_02160f14(battleScene), 0);
+                    TurnEnemiesTowardCamera_ov026_021daec8(battle, GetBattleCamera_ov000_02160f14(battleScene), 0);
                     if (IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
-                        battleScene->fleeResult_5950_ = func_ov026_021dd3dc(battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_);
+                        battleScene->fleeResult_5950_ = ResolveFleeAttempt_ov026_021dd3dc(battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_);
                         func_ov017_021cefe0(battleScene->unknown_2a0_->fieldMonsterId_8_, battleScene->fleeResult_5950_, battleScene->hasBattleMemberLeft_7748_);
                         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x800000);
                     }
@@ -1178,8 +1177,8 @@ state1:
                         func_020e36f0(var26);
                     }
                     battleScene->step_eac_ = 0x12;
-                    func_ov017_021c894c(battleScene->unknown_2a0_->fieldMonsterId_8_);
-                    func_ov017_021c8758(battleScene->unknown_2a0_->fieldMonsterId_8_);
+                    SendCombatantCells_ov017_021c894c(battleScene->unknown_2a0_->fieldMonsterId_8_);
+                    SendCombatantCellPositions_ov017_021c8758(battleScene->unknown_2a0_->fieldMonsterId_8_);
                     func_ov017_021c8654();
                     SendPartyTacticsAndPositions_ov017_021c847c();
                     isPartyDead = 1;

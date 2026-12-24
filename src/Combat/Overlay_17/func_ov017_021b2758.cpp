@@ -27,7 +27,7 @@ extern "C" void func_ov017_021b2200(struct Struct_ov017_021a3ef0_12* arg0);
 
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void LoadFileTables_020a0c0c(void);
-extern "C" void func_ov017_0219bd1c(int, int, int, int);
+extern "C" void QueueZoneReload_ov017_0219bd1c(int, int, int, int);
 
 struct Struct_ov017_021d83f0_8 { unsigned int unknown_0_; int pCurrentMenu_4_; };
 extern Struct_ov017_021d83f0_8 data_ov017_021d83f0;
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov017_021b2758(Struct_ov017_021b2758_3* arg0) {
     if (arg0->unknown_38_.unknown1_0_.unknown_0_0_) {
         GetZone3D_02012fe4();
         ClearFlags00(var1, 4);
-        func_ov017_0219bd1c(1, 0, 0, 0);
+        QueueZoneReload_ov017_0219bd1c(1, 0, 0, 0);
         arg0->unknown_38_.unknown_0_ &= ~2;
         void* var2 = GetZoneEntry_0200fd0c(var0);
         if (arg0->unknown_48_ != 0) ((char*)var2)[0x67] = 1;

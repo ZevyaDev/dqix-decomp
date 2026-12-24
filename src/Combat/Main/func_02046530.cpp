@@ -7,7 +7,7 @@
 struct TextureVRAMArea_0203d028 {
     unsigned int unknown_0_[10];
     unsigned int savedImageState_28_[10];
-    unsigned int unknown_50_;
+    unsigned int imageAllocation_50_;
 };
 
 struct Struct_02107800_4 {
@@ -29,7 +29,7 @@ extern "C" void func_02041c10(Struct_0204166c*, const char*, unsigned char*, int
 extern "C" void func_02046458(int, short, unsigned char, unsigned char*, short, short, unsigned char*, short, short);
 
 static inline unsigned int inline_02046530(TextureVRAMArea_0203d028* arg0) {
-    return (arg0->unknown_50_ << 16) >> 13;
+    return (arg0->imageAllocation_50_ << 16) >> 13;
 }
 
 // JPN: func_02046530

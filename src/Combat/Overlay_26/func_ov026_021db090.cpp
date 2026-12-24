@@ -25,10 +25,10 @@ struct Struct_ov026_021d8ba0_4 {
 
 struct Struct_ov026_021db090_4 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_[8];
-    signed char unknown_18_;
+    unsigned char windowStack_10_[8];
+    signed char windowStackTop_18_;
     char unknown_19_[3];
-    signed char unknown_1c_;
+    signed char commandType_1c_;
 };
 
 struct BattleScene_ov000_02160da0 {
@@ -45,28 +45,28 @@ struct BattleScene_ov000_02160da0 {
 
 struct Struct_ov026_021db090 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char commandType_1_;
     char unknown_2_[8];
 };
 
 struct Struct_ov000_02182c74 {
-    short unknown_0_[4];
+    short combatantIndices_0_[4];
 };
 
 struct Struct_ov026_021db090_2 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
 };
 
 struct Struct_ov017_021af66c_5 {
     char unknown_0_[0x138];
-    Struct_ov026_021db090_2* unknown_138_;
+    Struct_ov026_021db090_2* pCurrentStats_138_;
 };
 
 struct Struct_ov000_02182a60 {
     char unknown_0_[0xf78];
-    unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberObjectIndices_f78_[4];
+    unsigned char memberCount_f7c_;
 };
 
 struct Struct_ov026_021db090_3 {
@@ -80,17 +80,17 @@ struct Struct_ov000_0217964c_3 {
     char unknown_99c_[4];
     int messageState_9a0_;
     char unknown_9a4_[Enum_ov026_021db090_6491 - Enum_ov026_021db090_2468];
-    unsigned char unknown_195b_;
+    unsigned char messageFlags_195b_;
     char unknown_195c_[Enum_ov026_021db090_6577 - Enum_ov026_021db090_6492];
-    unsigned char unknown_19b1_;
+    unsigned char isFrameVisible_19b1_;
     unsigned char hasTextSound_19b2_;
     char unknown_19b3_[Enum_ov026_021db090_6590 - Enum_ov026_021db090_6579];
-    unsigned char unknown_19be_;
+    unsigned char isDismissDisabled_19be_;
 };
 
 struct Struct_ov023_021f2a48_4 {
     char unknown_0_[0x5c];
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -130,153 +130,153 @@ extern char data_ov026_021dedee[];
 extern Struct_ov000_02182c74 data_ov026_021de6bc;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov026_021db090
-extern "C" ARM void func_ov026_021db090(BattleScene_ov000_02160da0* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov000_0217964c_3* var1 = GetMessageWindow_020421a0();
+// USA: UpdateFleeAttempt_ov026_021db090
+extern "C" ARM void UpdateFleeAttempt_ov026_021db090(BattleScene_ov000_02160da0* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov000_0217964c_3* messageWindow = GetMessageWindow_020421a0();
 
-    if (arg0->step_eac_ == 0) {
+    if (battleScene->step_eac_ == 0) {
 #if defined(jpn)
-        char var2[0x80];
-        char var5[0x40];
+        char formattedMessage[0x80];
+        char memberName[0x40];
 #else
-        char var3[0x100];
-        Struct_ov026_021db090_3 var4;
-        unsigned short var5[0x20];
+        char message[0x100];
+        Struct_ov026_021db090_3 memberNoun;
+        unsigned short memberName[0x20];
 #endif
-        Struct_ov026_021db090 var6;
-        short var7[4];
-        Struct_ov000_02182c74 var8;
-        int var9;
+        Struct_ov026_021db090 command;
+        short partyIndices[4];
+        Struct_ov000_02182c74 fleeingIndices;
+        int partyCount;
 #if defined(jpn)
-        int var11;
-        int var10;
+        int fleeingCount;
+        int fleeingMemberCount;
 #else
-        int var11;
+        int fleeingCount;
 #endif
-        int var12;
-        char* var13;
+        int i;
+        char* textBuffer;
 
 #if defined(jpn)
-        var0->GetProtagonist();
+        gameState->GetProtagonist();
 #else
-        sprintf(var3, data_ov026_021dedee);
+        sprintf(message, data_ov026_021dedee);
 #endif
-        __clear(var5, sizeof(var5));
-        var9 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_29c_, var7, 4, 0);
-        var8 = data_ov026_021de6bc;
+        __clear(memberName, sizeof(memberName));
+        partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(battleScene->pBattle_29c_, partyIndices, 4, 0);
+        fleeingIndices = data_ov026_021de6bc;
 #if defined(jpn)
-        var11 = 0;
-        var10 = 0;
+        fleeingCount = 0;
+        fleeingMemberCount = 0;
 #else
-        var11 = 0;
+        fleeingCount = 0;
 #endif
-        for (var12 = 0; var12 < var9; var12++) {
-            GameObject* var14 = var0->GetCombatantByIndex(var7[var12]);
-            if (var14 == NULL || IsDead_02010088((Struct_02010088*)var14)) {
+        for (i = 0; i < partyCount; i++) {
+            GameObject* combatant = gameState->GetCombatantByIndex(partyIndices[i]);
+            if (combatant == NULL || IsDead_02010088((Struct_02010088*)combatant)) {
                 continue;
             }
-            GetPartyMemberCommand_ov000_02162c14(arg0, var7[var12], &var6);
-            if (var6.unknown_1_ != 6) {
+            GetPartyMemberCommand_ov000_02162c14(battleScene, partyIndices[i], &command);
+            if (command.commandType_1_ != 6) {
                 continue;
             }
-            if (((Struct_ov017_021af66c_5*)var14)->unknown_138_->unknown_14_ & 0x80019) {
+            if (((Struct_ov017_021af66c_5*)combatant)->pCurrentStats_138_->statusFlags_14_ & 0x80019) {
                 continue;
             }
-            var8.unknown_0_[var11] = var7[var12];
+            fleeingIndices.combatantIndices_0_[fleeingCount] = partyIndices[i];
 #if defined(jpn)
-            var11++;
-            var10++;
+            fleeingCount++;
+            fleeingMemberCount++;
 #else
-            var11++;
+            fleeingCount++;
 #endif
         }
 #if defined(jpn)
-        GameObject* var15 = var0->GetCombatantByIndex(var8.unknown_0_[0]);
-        if (var15 != NULL) {
-            strcpy(var5, (char*)var15->baseStats_);
+        GameObject* firstFleeingMember = gameState->GetCombatantByIndex(fleeingIndices.combatantIndices_0_[0]);
+        if (firstFleeingMember != NULL) {
+            strcpy(memberName, (char*)firstFleeingMember->baseStats_);
         }
-        if (var10 > 1) {
-            strcat(var5, data_ov026_021df3fa);
+        if (fleeingMemberCount > 1) {
+            strcat(memberName, data_ov026_021df3fa);
         }
 #else
-        InitMemberNoun_020e4c74(&var4, var0->GetPartyMemberByIndex(var8.unknown_0_[0]));
+        InitMemberNoun_020e4c74(&memberNoun, gameState->GetPartyMemberByIndex(fleeingIndices.combatantIndices_0_[0]));
 #endif
 
-        if (arg0->fleeResult_5950_ == 2) {
+        if (battleScene->fleeResult_5950_ == 2) {
 #if defined(jpn)
-            sprintf(var2, data_ov026_021df3ff, var5);
+            sprintf(formattedMessage, data_ov026_021df3ff, memberName);
 #else
-            var13 = ((Struct_ov023_021f2a48_4*)GetMessageWindow_020421a0())->unknown_5c_;
-            memset(var13, 0, 0x960);
-            GetBattleString_020dd0b0(1, var13);
-            strcat(var3, var13);
+            textBuffer = ((Struct_ov023_021f2a48_4*)GetMessageWindow_020421a0())->pTextBuffer_5c_;
+            memset(textBuffer, 0, 0x960);
+            GetBattleString_020dd0b0(1, textBuffer);
+            strcat(message, textBuffer);
 #endif
 
-            int var16;
-            Struct_ov000_02182a60* var17;
-            GameState* var18;
-            var18 = GameState::GetInstance();
-            var17 = (Struct_ov000_02182a60*)GetParty_02010828(var18);
-            for (var16 = 0; var16 < var17->unknown_f7c_; var16++) {
-                GameObject* var19 = GetPartyMemberBaseByIndex_0200ff1c(var18, var17->unknown_f78_[var16]);
-                if (var19 != NULL) {
-                    func_02053ec8(var19, 2);
+            int j;
+            Struct_ov000_02182a60* party;
+            GameState* partyGameState;
+            partyGameState = GameState::GetInstance();
+            party = (Struct_ov000_02182a60*)GetParty_02010828(partyGameState);
+            for (j = 0; j < party->memberCount_f7c_; j++) {
+                GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(partyGameState, party->memberObjectIndices_f78_[j]);
+                if (partyMember != NULL) {
+                    func_02053ec8(partyMember, 2);
                 }
             }
-            GameResources* var20 = GetGameResources();
+            GameResources* gameResources = GetGameResources();
             GetZone3D_02012fe4();
-            unsigned short var21 = arg0->unknown_2a0_->fieldMonsterId_8_;
-            func_ov017_021c9ad4(var21);
-            DespawnFieldMonster_ov017_021a23b0(var20, var21);
-        } else if (arg0->fleeResult_5950_ == 4) {
+            unsigned short fieldMonsterId = battleScene->unknown_2a0_->fieldMonsterId_8_;
+            func_ov017_021c9ad4(fieldMonsterId);
+            DespawnFieldMonster_ov017_021a23b0(gameResources, fieldMonsterId);
+        } else if (battleScene->fleeResult_5950_ == 4) {
 #if defined(jpn)
-            sprintf(var2, data_ov026_021df423, var5);
+            sprintf(formattedMessage, data_ov026_021df423, memberName);
 #else
-            var13 = ((Struct_ov023_021f2a48_4*)GetMessageWindow_020421a0())->unknown_5c_;
-            memset(var13, 0, 0x960);
-            GetBattleString_020dd0b0(2, var13);
-            strcat(var3, var13);
+            textBuffer = ((Struct_ov023_021f2a48_4*)GetMessageWindow_020421a0())->pTextBuffer_5c_;
+            memset(textBuffer, 0, 0x960);
+            GetBattleString_020dd0b0(2, textBuffer);
+            strcat(message, textBuffer);
 #endif
         } else {
 #if defined(jpn)
-            sprintf(var2, data_ov026_021df465, var5);
+            sprintf(formattedMessage, data_ov026_021df465, memberName);
 #else
-            var13 = ((Struct_ov023_021f2a48_4*)GetMessageWindow_020421a0())->unknown_5c_;
-            memset(var13, 0, 0x960);
-            GetBattleString_020dd0b0(3, var13);
-            strcat(var3, var13);
+            textBuffer = ((Struct_ov023_021f2a48_4*)GetMessageWindow_020421a0())->pTextBuffer_5c_;
+            memset(textBuffer, 0, 0x960);
+            GetBattleString_020dd0b0(3, textBuffer);
+            strcat(message, textBuffer);
 #endif
         }
 
 #if defined(jpn)
-        StartMessage_0204500c(var1, var2, 0);
+        StartMessage_0204500c(messageWindow, formattedMessage, 0);
 #else
-        var1->unknown_0_ = &var4;
-        StartMessage_0204500c(var1, var3, 0, 0xe3);
+        messageWindow->unknown_0_ = &memberNoun;
+        StartMessage_0204500c(messageWindow, message, 0, 0xe3);
 #endif
-        var1->unknown_19b1_ = 0;
-        var1->hasTextSound_19b2_ = 0;
-        var1->unknown_19be_ = 1;
-        var1->unknown_195b_ |= 2;
-        var1->isOpen_998_ = 1;
+        messageWindow->isFrameVisible_19b1_ = 0;
+        messageWindow->hasTextSound_19b2_ = 0;
+        messageWindow->isDismissDisabled_19be_ = 1;
+        messageWindow->messageFlags_195b_ |= 2;
+        messageWindow->isOpen_998_ = 1;
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 9, 0);
-        arg0->step_eac_++;
-    } else if (var1->messageState_9a0_ == 0) {
-        arg0->step_eac_++;
-        if (arg0->step_eac_ >= 0x1e) {
-            ResetMessageWindow_02043204((char*)var1);
-            CloseMessageWindow_02043124(var1);
-            if (arg0->fleeResult_5950_ == 2) {
-                SetBattleSceneState_ov000_02160d80(arg0, 4);
+        battleScene->step_eac_++;
+    } else if (messageWindow->messageState_9a0_ == 0) {
+        battleScene->step_eac_++;
+        if (battleScene->step_eac_ >= 0x1e) {
+            ResetMessageWindow_02043204((char*)messageWindow);
+            CloseMessageWindow_02043124(messageWindow);
+            if (battleScene->fleeResult_5950_ == 2) {
+                SetBattleSceneState_ov000_02160d80(battleScene, 4);
             } else {
-                for (int var22 = 0; var22 < 4; var22++) {
-                    Struct_ov026_021db090_4* var23 = FindPartyMemberPanel_ov026_021dae60(&arg0->unknown_3760_, var22);
-                    if (var23 != NULL && var23->unknown_1c_ == 6) {
-                        var23->unknown_10_[var23->unknown_18_] = 0x66;
+                for (int i = 0; i < 4; i++) {
+                    Struct_ov026_021db090_4* panel = FindPartyMemberPanel_ov026_021dae60(&battleScene->unknown_3760_, i);
+                    if (panel != NULL && panel->commandType_1c_ == 6) {
+                        panel->windowStack_10_[panel->windowStackTop_18_] = 0x66;
                     }
                 }
-                QueueTurnProcessingLoad_ov000_02160da0(arg0);
+                QueueTurnProcessingLoad_ov000_02160da0(battleScene);
             }
         }
     }

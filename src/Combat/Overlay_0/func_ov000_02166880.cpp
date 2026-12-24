@@ -47,36 +47,36 @@ extern "C" void UpdateZone_02015438(void* zone);
 extern "C" void func_020d84f4(void);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
-// USA: func_ov000_02166880
-extern "C" ARM void func_ov000_02166880(unsigned char* arg0) {
+// USA: LoadBattleZone_ov000_02166880
+extern "C" ARM void LoadBattleZone_ov000_02166880(unsigned char* battleScene) {
     ((int)GetGameResources());
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov000_02166880* var1 = (struct Struct_ov000_02166880*)(int)BackgroundLoader::GetInstance();
-    var0->GetProtagonist();
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov000_02166880* backgroundLoader = (struct Struct_ov000_02166880*)(int)BackgroundLoader::GetInstance();
+    gameState->GetProtagonist();
     func_0202ae18();
-    InitZone_02013718((char*)(arg0 + REGION_OFFSET_0 + 0xc00), (int)(arg0 + 8), (int)(arg0 + REGION_OFFSET_1 + REGION_OFFSET_2));
+    InitZone_02013718((char*)(battleScene + REGION_OFFSET_0 + 0xc00), (int)(battleScene + 8), (int)(battleScene + REGION_OFFSET_1 + REGION_OFFSET_2));
     GetZone3D_02012fe4();
 
-    if (IsScriptedBattle_020a3694(*(int**)(arg0 + REGION_OFFSET_3))) {
-        unsigned short var2 = *(unsigned short*)((char*)*(int**)(arg0 + REGION_OFFSET_3) + 0x20);
-        if (var2 != 0) *(unsigned short*)((char*)*(int**)(arg0 + REGION_OFFSET_3) + 2) = var2;
+    if (IsScriptedBattle_020a3694(*(int**)(battleScene + REGION_OFFSET_3))) {
+        unsigned short scriptedBattleZoneId = *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 0x20);
+        if (scriptedBattleZoneId != 0) *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2) = scriptedBattleZoneId;
     }
 
-    void* var3 = func_02011584(var0);
-    struct Struct_02099950* var4 = func_02099950((struct Struct_02095924_2*)var3,
-        *(unsigned short*)((char*)*(int**)(arg0 + REGION_OFFSET_3) + 2));
-    if (var4 == NULL || *(unsigned short*)((char*)*(int**)(arg0 + REGION_OFFSET_3) + 2) == 30000) {
-        *(unsigned short*)((char*)*(int**)(arg0 + REGION_OFFSET_3) + 2) = 0x75a4;
+    void* zoneList = func_02011584(gameState);
+    struct Struct_02099950* zoneMap = func_02099950((struct Struct_02095924_2*)zoneList,
+        *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2));
+    if (zoneMap == NULL || *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2) == 30000) {
+        *(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2) = 0x75a4;
     }
-    ((Zone3D*)(arg0 + REGION_OFFSET_0 + 0xc00))->SwitchZone(*(unsigned short*)((char*)*(int**)(arg0 + REGION_OFFSET_3) + 2), 0);
+    ((Zone3D*)(battleScene + REGION_OFFSET_0 + 0xc00))->SwitchZone(*(unsigned short*)((char*)*(int**)(battleScene + REGION_OFFSET_3) + 2), 0);
 
     GetCurrentTimestamp();
     for (;;) {
         UpdateLidSleep_02012de8();
-        ((BackgroundLoader*)(var1))->RemoveAllLocks();
-        UpdateZone_02015438(arg0 + REGION_OFFSET_0 + 0xc00);
-        if (*(int*)(arg0 + 0x1000 + REGION_OFFSET_4) == 0) break;
+        ((BackgroundLoader*)(backgroundLoader))->RemoveAllLocks();
+        UpdateZone_02015438(battleScene + REGION_OFFSET_0 + 0xc00);
+        if (*(int*)(battleScene + 0x1000 + REGION_OFFSET_4) == 0) break;
         func_020d84f4();
     }
-    SetBattleSceneFlags_ov000_02160fa8(arg0, 0x10);
+    SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x10);
 }

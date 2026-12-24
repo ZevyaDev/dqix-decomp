@@ -194,8 +194,8 @@ extern "C" void HideChainDisplay_ov000_02182498(void* chainDisplay, int isDelaye
 extern "C" int strcmp(const char* arg0, const char* arg1);
 extern "C" void func_ov025_021eaf48(unsigned char* arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov025_021ea604(unsigned char* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_ov000_02162dc4(unsigned char* arg0, GameObject* arg1, GameObject* arg2, unsigned int arg3,
-                                    int arg4, int arg5, unsigned long long arg6, int arg7);
+extern "C" void UpdateCombatantStatusDisplay_ov000_02162dc4(unsigned char* battleScene, GameObject* actor, GameObject* combatant, unsigned int statusFlags,
+                                    int inactiveCause, int poisonType, unsigned long long resultFlags, int isStoredResult);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
 extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
@@ -469,7 +469,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         func_ov025_021ea604(battleScene + Enum_ov025_021d8c30_680, entryIndex, listOrder, returnedResult);
     }
     if (entryKind != 2) {
-        func_ov000_02162dc4(battleScene, actorCombatant, combatant, result->statusFlags_18_, result->inactiveCause_1d_, result->poisonType_1e_, result->flags_0_, 0);
+        UpdateCombatantStatusDisplay_ov000_02162dc4(battleScene, actorCombatant, combatant, result->statusFlags_18_, result->inactiveCause_1d_, result->poisonType_1e_, result->flags_0_, 0);
     }
     if (combatant) {
         StopCombatantSidestep_02049ae4((unsigned char*)combatant);

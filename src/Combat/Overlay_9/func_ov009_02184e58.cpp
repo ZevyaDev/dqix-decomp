@@ -714,7 +714,7 @@ extern "C" void func_ov003_0215e6f8(void* arg0, SafeAllocator* arg1, void* arg2,
 extern "C" void func_ov003_0215f41c(Struct_ov009_02185634_2* arg0, const char* arg1);
 extern "C" unsigned char* func_ov003_0215f4fc(Struct_ov009_02185634_2* arg0, const char* arg1);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* model, unsigned int angle);
-extern "C" void func_ov023_021e5974(void* arg0, Struct_ov008_02187f6c_3* arg1, short arg2, int arg3, int arg4);
+extern "C" void StartCharacterModelLoad_ov023_021e5974(void* characterModel, Struct_ov008_02187f6c_3* memberData, short memberIndex, int arg3, int isReloadForced);
 extern "C" void func_ov023_021d99a4(void* arg0);
 extern "C" void func_ov023_021d9c7c(void* arg0);
 extern "C" void func_ov023_021d9da4(void* arg0);
@@ -1223,8 +1223,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
     {
         SetCharacterModelFacing_ov023_021e60e0(menu->pModels_7f0_[0], 0x1eb);
         SetCharacterModelFacing_ov023_021e60e0(menu->pModels_7f0_[1], 0x1eb);
-        func_ov023_021e5974(menu->pModels_7f0_[0], menu->pMemberData_d88_, menu->pMemberData_d88_->objectIndex_568_, 0, 0);
-        func_ov023_021e5974(menu->pModels_7f0_[1], menu->pMemberData_d88_, menu->pMemberData_d88_->objectIndex_568_, 0, 0);
+        StartCharacterModelLoad_ov023_021e5974(menu->pModels_7f0_[0], menu->pMemberData_d88_, menu->pMemberData_d88_->objectIndex_568_, 0, 0);
+        StartCharacterModelLoad_ov023_021e5974(menu->pModels_7f0_[1], menu->pMemberData_d88_, menu->pMemberData_d88_->objectIndex_568_, 0, 0);
         menu->pShownModel_7f8_ = menu->pModels_7f0_[0];
         menu->pNextModel_7fc_ = menu->pModels_7f0_[1];
         func_ov023_021d99a4(menu);

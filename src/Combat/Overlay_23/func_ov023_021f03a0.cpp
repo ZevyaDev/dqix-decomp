@@ -30,7 +30,7 @@ struct Struct_ov023_021eeaac_2 {
 struct Struct_ov023_021f03a0 { unsigned char unknown_0_, vocation_1_, level_2_, isDead_3_; int experience_4_; };
 struct Struct_ov003_02162f40 { char unknown_0_[0x25]; unsigned char isLegacyMapBoss_25_; };
 struct Struct_ov023_021f03a0_2 { char unknown_0_[0x11b]; unsigned char setupState_11b_; char unknown_11c_[2]; unsigned char memberRecordCount_11e_; char unknown_11f_; void* pMemberRecords_120_; };
-struct Struct_ov023_021f0a5c_3 { char unknown_0_[0x54]; };
+struct Struct_ov023_021f0a5c_3 { char requestedLevelEntry_0_[0x54]; };
 struct BattleScene_ov000_02160da0 {
     char unknown_0_[0x30]; SafeAllocator unknown_30_;
 #if defined(jpn)
@@ -72,7 +72,7 @@ struct BattleScene_ov000_02160da0 {
 };
 struct Struct_02092e0c {
 #if defined(jpn)
-    char unknown_0_[0x10]; void* unknown_10_; char unknown_14_[0x868-0x14]; int isOpen_998_;
+    char unknown_0_[0x10]; void* pNoun_10_; char unknown_14_[0x868-0x14]; int isOpen_998_;
 #else
     char unknown1_0_[0x10]; void* pNoun_10_; char unknown1_14_[0x998-0x14]; int isOpen_998_;
 #endif
@@ -103,7 +103,7 @@ extern "C" void func_ov000_021639b4(BattleScene_ov000_02160da0*);
 extern "C" void func_ov000_02167dd8(unsigned char*);
 extern "C" int CollectCombatantIndices_ov000_02153e40(void*, short*, int, int);
 extern "C" void PlaceCombatantOnCell_02048cf0(GameObject*, int);
-extern "C" void func_ov000_0216e3c4(void*);
+extern "C" void AimBattleCameraAtParty_ov000_0216e3c4(void*);
 extern "C" unsigned char* func_ov000_02163524(void*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
@@ -170,7 +170,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
             GameObject* combatant = gameState->GetCombatantByIndex(indices[i]);
             if (combatant) PlaceCombatantOnCell_02048cf0(combatant, 0);
         }
-        func_ov000_0216e3c4(battleScene->unknown_c18_);
+        AimBattleCameraAtParty_ov000_0216e3c4(battleScene->unknown_c18_);
         unsigned char* combatantSlots = func_ov000_02163524(battleScene);
         GameState* visibilityGameState = GameState::GetInstance();
         for (int i = 0; i < 4; i++) {

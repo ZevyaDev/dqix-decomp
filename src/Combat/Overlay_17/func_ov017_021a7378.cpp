@@ -146,188 +146,188 @@ extern const char data_ov017_021d7798[];
 extern const char data_ov017_021d77b2[];
 #endif
 
-// USA: func_ov017_021a7378
+// USA: UpdateStarflightPromptTask_ov017_021a7378
 // JPN: func_ov017_021a7d20
-extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char* var1 = GetFollowCamera_020100f8((char*)var0);
-    Struct_ov000_0217964c_3* var2 = GetMessageWindow_020421a0();
-    Struct_ov017_021a7378_4* var3 = GetZone3D_02012fe4();
-    Struct_ov001_02158ae4_3* var4 = func_0200ffd0((Struct_0200ffd0*)var0);
-    UpdateChoiceList_0205c904(arg0->choiceList_24_, var0->GetTickCount());
+extern "C" ARM void UpdateStarflightPromptTask_ov017_021a7378(Struct_ov017_021a7378_3* task, int queue) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* followCamera = GetFollowCamera_020100f8((char*)gameState);
+    Struct_ov000_0217964c_3* messageWindow = GetMessageWindow_020421a0();
+    Struct_ov017_021a7378_4* zone = GetZone3D_02012fe4();
+    Struct_ov001_02158ae4_3* starflight = func_0200ffd0((Struct_0200ffd0*)gameState);
+    UpdateChoiceList_0205c904(task->choiceList_24_, gameState->GetTickCount());
 
-    if (arg0->step_8_ == 0) {
+    if (task->step_8_ == 0) {
         ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)GetTimedMessageQueue_020d7a50());
-        arg0->savedMainScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
+        task->savedMainScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
         DISPCNT = (DISPCNT & ~0x1f00) | 0x1100;
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021a7378_5120);
-        DisableStarflightControl_020ae38c((unsigned char*)func_0200ffd0((Struct_0200ffd0*)var0));
-        FontLoader_0208cb08* var5 = GetFontLoader_02094a00();
-        RequestSingleFontLoad_02094b30(var5, 0x205, 0);
-        if (UpdateFontLoad_02094b4c(var5)) {
+        DisableStarflightControl_020ae38c((unsigned char*)func_0200ffd0((Struct_0200ffd0*)gameState));
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        RequestSingleFontLoad_02094b30(fontLoader, 0x205, 0);
+        if (UpdateFontLoad_02094b4c(fontLoader)) {
 #if defined(jpn)
-            arg0->loadTaskId_20_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d7bd4, NULL);
+            task->loadTaskId_20_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d7bd4, NULL);
 #else
-            arg0->loadTaskId_20_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d7798, data_ov017_021d77b2, NULL);
+            task->loadTaskId_20_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(data_ov017_021d7798, data_ov017_021d77b2, NULL);
 #endif
-            arg0->allocator_25c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021a7378_5120), Enum_ov017_021a7378_5120);
-            arg0->step_8_ = 1;
+            task->allocator_25c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021a7378_5120), Enum_ov017_021a7378_5120);
+            task->step_8_ = 1;
         }
-    } else if (arg0->step_8_ == 1) {
-        BackgroundLoader* var6 = BackgroundLoader::GetInstance();
-        if (var6->GetTaskStatus(arg0->loadTaskId_20_)) {
-            void* var7;
-            unsigned int var8;
-            var6->GetLoadedFileByID(arg0->loadTaskId_20_, &var7, &var8);
-            arg0->allocator_25c_.Reset();
-            ((StringList*)(arg0->stringList_270_))->LoadFromMemory((SafeAllocator*)(&arg0->allocator_25c_), (const void*)(var7), var8);
-            var6->RemoveTask(arg0->loadTaskId_20_);
-            arg0->loadTaskId_20_ = -1;
-            if (arg0->isDisembarkPrompt_c_ == 0) {
+    } else if (task->step_8_ == 1) {
+        BackgroundLoader* loader = BackgroundLoader::GetInstance();
+        if (loader->GetTaskStatus(task->loadTaskId_20_)) {
+            void* fileData;
+            unsigned int fileSize;
+            loader->GetLoadedFileByID(task->loadTaskId_20_, &fileData, &fileSize);
+            task->allocator_25c_.Reset();
+            ((StringList*)(task->stringList_270_))->LoadFromMemory((SafeAllocator*)(&task->allocator_25c_), (const void*)(fileData), fileSize);
+            loader->RemoveTask(task->loadTaskId_20_);
+            task->loadTaskId_20_ = -1;
+            if (task->isDisembarkPrompt_c_ == 0) {
 #if defined(jpn)
-                StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x23)), 0);
+                StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x23)), 0);
 #else
-                StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x23)), 0, 0xe3);
+                StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x23)), 0, 0xe3);
 #endif
-                arg0->step_8_ = 0xc8;
+                task->step_8_ = 0xc8;
             } else {
 #if defined(jpn)
-                StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x24)), 0);
+                StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x24)), 0);
 #else
-                StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x24)), 0, 0xe3);
+                StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x24)), 0, 0xe3);
 #endif
-                arg0->step_8_ = 0x12c;
+                task->step_8_ = 0x12c;
             }
-            var2->hasTextSound_19b2_ = 0;
-            var2->isOpen_998_ = 1;
-            SetCameraFlags_020a28a0(var1, 2);
+            messageWindow->hasTextSound_19b2_ = 0;
+            messageWindow->isOpen_998_ = 1;
+            SetCameraFlags_020a28a0(followCamera, 2);
         }
-    } else if (arg0->step_8_ == 0xc8) {
-        if (var2->messageState_9a0_ == 0) {
-            ClearCameraFlags_020a28b0(var1, 2);
-            if (GetMessageChoice_020457e0(var2) == 0) {
-                Struct_ov017_021a7378* var9 = GetZoneEntry_0200fd0c(var0);
-                InitZoneEntry_02070378((char*)var9);
-                var9->isZoneChangeRequested_2_ = 1;
-                var9->hasPosition_7_ = 1;
-                var9->isDestinationKept_5_ = 1;
-                var9->zoneId_0_ = 0x1901;
-                var9->rotationY_1c_ = 0x25c2;
-                var9->positionX_10_ = 0x3800;
-                var9->positionY_14_ = 0x999;
-                var9->positionZ_18_ = -0x3800;
-                arg0->step_8_ = 0x64;
-                func_ov017_021a7378(arg0, arg1);
+    } else if (task->step_8_ == 0xc8) {
+        if (messageWindow->messageState_9a0_ == 0) {
+            ClearCameraFlags_020a28b0(followCamera, 2);
+            if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                Struct_ov017_021a7378* carriageEntry = GetZoneEntry_0200fd0c(gameState);
+                InitZoneEntry_02070378((char*)carriageEntry);
+                carriageEntry->isZoneChangeRequested_2_ = 1;
+                carriageEntry->hasPosition_7_ = 1;
+                carriageEntry->isDestinationKept_5_ = 1;
+                carriageEntry->zoneId_0_ = 0x1901;
+                carriageEntry->rotationY_1c_ = 0x25c2;
+                carriageEntry->positionX_10_ = 0x3800;
+                carriageEntry->positionY_14_ = 0x999;
+                carriageEntry->positionZ_18_ = -0x3800;
+                task->step_8_ = 0x64;
+                UpdateStarflightPromptTask_ov017_021a7378(task, queue);
             } else {
-                arg0->step_8_ = 0x64;
-                func_ov017_021a7378(arg0, arg1);
+                task->step_8_ = 0x64;
+                UpdateStarflightPromptTask_ov017_021a7378(task, queue);
             }
         }
-    } else if (arg0->step_8_ == 0x12c) {
-        if (var2->messageState_9a0_ == 0) {
-            ClearCameraFlags_020a28b0(var1, 2);
-            if (GetMessageChoice_020457e0(var2) == 0) {
-                void* var10 = func_02033fa0(var4);
-                if (var10 != NULL && CanDisembark_0204bedc((unsigned short*)var10)) {
-                    arg0->stopId_18_ = 0;
-                    arg0->step_8_ = 0x62;
-                    var4->flightPhase_13c_ = 1;
-                    func_ov017_021a7378(arg0, arg1);
+    } else if (task->step_8_ == 0x12c) {
+        if (messageWindow->messageState_9a0_ == 0) {
+            ClearCameraFlags_020a28b0(followCamera, 2);
+            if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                void* landingGroundAttributes = func_02033fa0(starflight);
+                if (landingGroundAttributes != NULL && CanDisembark_0204bedc((unsigned short*)landingGroundAttributes)) {
+                    task->stopId_18_ = 0;
+                    task->step_8_ = 0x62;
+                    starflight->flightPhase_13c_ = 1;
+                    UpdateStarflightPromptTask_ov017_021a7378(task, queue);
                 } else {
-                    var2->isOpen_998_ = 1;
+                    messageWindow->isOpen_998_ = 1;
 #if defined(jpn)
-                    StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x26)), 0);
+                    StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x26)), 0);
 #else
-                    StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x26)), 0, 0xe3);
+                    StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x26)), 0, 0xe3);
 #endif
-                    arg0->step_8_ = 0x12d;
-                    SetCameraFlags_020a28a0(var1, 2);
+                    task->step_8_ = 0x12d;
+                    SetCameraFlags_020a28a0(followCamera, 2);
                 }
             } else {
-                var2->isOpen_998_ = 1;
+                messageWindow->isOpen_998_ = 1;
 #if defined(jpn)
-                StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x25)), 0);
+                StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x25)), 0);
 #else
-                StartMessage_0204500c((MessageWindow_02021b84*)var2, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_270_))->GetString(0x25)), 0, 0xe3);
+                StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, (const char*)((int)((StringList*)((Struct_0201099c_3*)task->stringList_270_))->GetString(0x25)), 0, 0xe3);
 #endif
-                arg0->step_8_ = 0x12d;
-                SetCameraFlags_020a28a0(var1, 2);
+                task->step_8_ = 0x12d;
+                SetCameraFlags_020a28a0(followCamera, 2);
             }
         }
-    } else if (arg0->step_8_ == 0x12d) {
-        if (var2->messageState_9a0_ == 0) {
-            ClearCameraFlags_020a28b0(var1, 2);
-            if (GetMessageChoice_020457e0(var2) == 0) {
-                arg0->stopId_18_ = 3;
-                var4->flightPhase_13c_ = 2;
-                arg0->step_8_ = 0x63;
+    } else if (task->step_8_ == 0x12d) {
+        if (messageWindow->messageState_9a0_ == 0) {
+            ClearCameraFlags_020a28b0(followCamera, 2);
+            if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                task->stopId_18_ = 3;
+                starflight->flightPhase_13c_ = 2;
+                task->step_8_ = 0x63;
             } else {
-                arg0->step_8_ = 0x64;
-                func_ov017_021a7378(arg0, arg1);
+                task->step_8_ = 0x64;
+                UpdateStarflightPromptTask_ov017_021a7378(task, queue);
             }
         }
-    } else if (arg0->step_8_ == 0x62) {
-        if (++arg0->descentCount_10_ > 0xf) {
-            arg0->step_8_ = 0x63;
+    } else if (task->step_8_ == 0x62) {
+        if (++task->descentCount_10_ > 0xf) {
+            task->step_8_ = 0x63;
         }
-    } else if (arg0->step_8_ == 0x63) {
-        GameResources* var11 = GetGameResources();
-        Struct_ov017_021a7378* var12;
-        Queue_0201bdac_2* var13 = (Queue_0201bdac_2*)var11->unknown_ptr_array_36fc[0];
-        QueueNode_0201bdac* var14 = (QueueNode_0201bdac*)var11->unknown_ptr_array_371c[6];
-        var12 = GetZoneEntry_0200fd0c(var0);
-        InitZoneEntry_02070378((char*)var12);
-        var12->hasPosition_7_ = 1;
-        void* var15 = func_02033fa0(var4);
-        switch (arg0->stopId_18_) {
+    } else if (task->step_8_ == 0x63) {
+        GameResources* gameResources = GetGameResources();
+        Struct_ov017_021a7378* zoneEntry;
+        Queue_0201bdac_2* taskQueue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
+        QueueNode_0201bdac* eventTask = (QueueNode_0201bdac*)gameResources->unknown_ptr_array_371c[6];
+        zoneEntry = GetZoneEntry_0200fd0c(gameState);
+        InitZoneEntry_02070378((char*)zoneEntry);
+        zoneEntry->hasPosition_7_ = 1;
+        void* groundAttributes = func_02033fa0(starflight);
+        switch (task->stopId_18_) {
         case 0: {
-            var12->isStarflightArrival_61_ = 1;
-            var12->zoneId_0_ = GetFieldZoneId_0204bef4((Struct_0204bef4*)var15);
-            var12->rotationY_1c_ = 0;
-            var12->positionX_10_ = 0x100000;
-            var12->positionY_14_ = 0;
-            var12->positionZ_18_ = 0x100000;
-            var3->starflightPosition_27b8_ = var4->position_44_;
-            SetZoneEntry_0200fcfc(var0, var12);
-            QueueNode_0201bdac* var16 = (QueueNode_0201bdac*)var11->unknown_ptr_array_36fc[4];
-            ResetZoneLoadTask_ov017_0219e310((unsigned char*)var16, 0);
-            AppendToQueue_020469b4(var13, var16);
-            QueueArrivalEffectTask_ov017_021a65c4(var11, 1, 0);
+            zoneEntry->isStarflightArrival_61_ = 1;
+            zoneEntry->zoneId_0_ = GetFieldZoneId_0204bef4((Struct_0204bef4*)groundAttributes);
+            zoneEntry->rotationY_1c_ = 0;
+            zoneEntry->positionX_10_ = 0x100000;
+            zoneEntry->positionY_14_ = 0;
+            zoneEntry->positionZ_18_ = 0x100000;
+            zone->starflightPosition_27b8_ = starflight->position_44_;
+            SetZoneEntry_0200fcfc(gameState, zoneEntry);
+            QueueNode_0201bdac* zoneLoadTask = (QueueNode_0201bdac*)gameResources->unknown_ptr_array_36fc[4];
+            ResetZoneLoadTask_ov017_0219e310((unsigned char*)zoneLoadTask, 0);
+            AppendToQueue_020469b4(taskQueue, zoneLoadTask);
+            QueueArrivalEffectTask_ov017_021a65c4(gameResources, 1, 0);
             break;
         }
         case 3:
-            var4->flightPhase_13c_ = 2;
-            ResetEventTask_ov017_021baedc(var14, 1);
-            *(unsigned short*)((char*)var14 + 8) = 0x7346;
-            AppendToQueue_020469b4(var13, var14);
+            starflight->flightPhase_13c_ = 2;
+            ResetEventTask_ov017_021baedc(eventTask, 1);
+            *(unsigned short*)((char*)eventTask + 8) = 0x7346;
+            AppendToQueue_020469b4(taskQueue, eventTask);
             break;
         }
-        Vector3i var17;
-        if (arg0->stopId_18_ == 3) {
+        Vector3i position;
+        if (task->stopId_18_ == 3) {
             func_ov017_021d1c2c(3, 0);
-            func_ov017_021d1dc0(3, 0, (int*)&var17, 0x7346, 0);
+            func_ov017_021d1dc0(3, 0, (int*)&position, 0x7346, 0);
         } else {
-            var17 = var4->position_44_;
+            position = starflight->position_44_;
             func_ov017_021d1c2c(0, 0);
-            func_ov017_021d1dc0(0, var12->zoneId_0_, (int*)&var17, 0, 0);
+            func_ov017_021d1dc0(0, zoneEntry->zoneId_0_, (int*)&position, 0, 0);
         }
-        if (var3->starflightDepartureCount_27d0_ < 0xff) {
-            var3->starflightDepartureCount_27d0_++;
+        if (zone->starflightDepartureCount_27d0_ < 0xff) {
+            zone->starflightDepartureCount_27d0_++;
         }
-        Struct_ov017_021a7378_2* var18 = FindAcceptedQuest_02096134((QuestManager_0205faf4_7*)GetQuestManager_02094d6c(), 0xbc);
-        if (var18 != NULL && var18->messageNumbers_4_ < 10) {
-            var18->messageNumbers_4_++;
+        Struct_ov017_021a7378_2* quest = FindAcceptedQuest_02096134((QuestManager_0205faf4_7*)GetQuestManager_02094d6c(), 0xbc);
+        if (quest != NULL && quest->messageNumbers_4_ < 10) {
+            quest->messageNumbers_4_++;
         }
-        arg0->step_8_ = 0x64;
-        ResetMessageWindow_02043204((char*)var2);
-    } else if (arg0->step_8_ == 0x64) {
-        var2->nextPageMarkerCounter_19ae_ = 0;
-        if (var2->messageState_9a0_ == 0) {
-            ResetMessageWindow_02043204((char*)var2);
-            func_0205ce50(arg0->choiceList_24_);
-            EnableStarflightControl_020ae380((unsigned char*)func_0200ffd0((Struct_0200ffd0*)var0));
-            ReleaseStarflightPromptTask_ov017_021a79f0(arg0);
-            arg0->isFinished_1_ = 1;
+        task->step_8_ = 0x64;
+        ResetMessageWindow_02043204((char*)messageWindow);
+    } else if (task->step_8_ == 0x64) {
+        messageWindow->nextPageMarkerCounter_19ae_ = 0;
+        if (messageWindow->messageState_9a0_ == 0) {
+            ResetMessageWindow_02043204((char*)messageWindow);
+            func_0205ce50(task->choiceList_24_);
+            EnableStarflightControl_020ae380((unsigned char*)func_0200ffd0((Struct_0200ffd0*)gameState));
+            ReleaseStarflightPromptTask_ov017_021a79f0(task);
+            task->isFinished_1_ = 1;
         }
     }
 }

@@ -118,7 +118,7 @@ extern "C" void func_02042764(void*, void*, int);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct Struct_ov004_0216920c_7* grid, unsigned short objectId, unsigned int row, unsigned int column);
 extern "C" void func_ov023_021f65d4(void*, int, int);
 extern "C" void func_ov023_021f9da0(void*, unsigned char);
-extern "C" void func_ov004_02169b4c(void*);
+extern "C" void ShowPlayerRecords_ov004_02169b4c(void*);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
 
 extern struct Struct_ov004_0216920c_4* gBattleRecordsMenu_ov004_02171030;
@@ -188,7 +188,7 @@ extern "C" ARM int func_ov004_0216920c(struct Struct_ov004_0216920c_5* arg0) {
     }
     func_ov023_021f65d4(arg0, 0x14, 4);
     gBattleRecordsMenu_ov004_02171030->unknown_198_ = 0;
-    func_ov004_02169b4c(arg0);
+    ShowPlayerRecords_ov004_02169b4c(arg0);
     var1->inline_ov004_0216920c_51(3);
     Struct_ov004_0216920c_8* var12 = FindMenuTextLabel_ov004_02168a6c(arg0, 0xc8);
     var12->inline_ov004_0216920c_47(0xd);

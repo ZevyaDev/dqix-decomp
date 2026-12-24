@@ -8,7 +8,7 @@ enum { Enum_ov000_0216118c_3096 = 0xc18, Enum_ov000_0216118c_668 = 0x29c, Enum_o
 #include "Resource/GameResources.h"
 
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
-extern "C" void func_ov000_0216d600(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
+extern "C" void AimBattleCameraAtLineup_ov000_0216d600(void* camera, int isEnemyLineup, int isWideAngle, int eyeOffsetMode, int eyeOffsetX, int eyeOffsetY, int eyeOffsetZ, int isPresetUsed);
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov000_0216118c(void* arg0, int arg1) {
     GameState::GetInstance();
     ((int)GetGameResources());
     SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x26, 0);
-    func_ov000_0216d600((char*)arg0 + Enum_ov000_0216118c_3096, 1, 1, 0, 0, 0, 0, 1);
+    AimBattleCameraAtLineup_ov000_0216d600((char*)arg0 + Enum_ov000_0216118c_3096, 1, 1, 0, 0, 0, 0, 1);
     if (arg1 == 0) {
         return;
     }

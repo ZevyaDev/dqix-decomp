@@ -49,7 +49,7 @@ extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int 
 extern "C" void* func_0201b678(void* arg0, void* arg1);
 struct Struct_020a6aac;
 extern "C" int GetGroundHeight_02018fbc(Struct_020a6aac*, Vector3fix*);
-extern "C" void func_ov017_0219c598(int* arg0, short* arg1, int arg2);
+extern "C" void PlacePartyOnZoneEntry_ov017_0219c598(int* requestedPosition, short* requestedFacing, int isForced);
 
 extern "C" void* func_0201b754(void* arg0, int arg1);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
@@ -199,7 +199,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
                     if (zoneEntry->isDefaultPlacementSkipped_5_ == 0) {
                         currentLeader->obj3D_.position_ = landingPosition;
                         SetObject3DRotation_0203db34((unsigned char*)currentLeader, 0, mooring->landingFacing_2e_, 0);
-                        func_ov017_0219c598(&landingPosition.x, &mooring->landingFacing_2e_, 0);
+                        PlacePartyOnZoneEntry_ov017_0219c598(&landingPosition.x, &mooring->landingFacing_2e_, 0);
                     }
                     (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_ = mooring->featureId_2c_;
                     (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipZoneId_12_ = (unsigned short)zoneId;
@@ -218,7 +218,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
                     landingPosition.y = GetGroundHeight_02018fbc((Struct_020a6aac*)zone, &landingPosition);
                     if (zoneEntry->isDefaultPlacementSkipped_5_ == 0) {
                         currentLeader->obj3D_.position_ = landingPosition;
-                        func_ov017_0219c598(&landingPosition.x, &mooring->landingFacing_2e_, 0);
+                        PlacePartyOnZoneEntry_ov017_0219c598(&landingPosition.x, &mooring->landingFacing_2e_, 0);
                     }
                 }
                 SetCameraTargetObjectIndex_020a2770(camera, currentLeader->obj3D_.unknown_4_);
@@ -277,7 +277,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
             short landingFacing = 0x570;
             currentLeader->obj3D_.position_ = landingPosition;
             SetFacingInstantly_02033874((struct Struct_02033834*)currentLeader, landingFacing);
-            func_ov017_0219c598(&landingPosition.x, &landingFacing, 0);
+            PlacePartyOnZoneEntry_ov017_0219c598(&landingPosition.x, &landingFacing, 0);
             (*(Struct_020236dc_3*)(zone->unk_276c + 8)).isShipAtSea_14_ = 0;
             QueueShipPositionPacket_ov017_021d1a18((short)zoneId, -1, 0, 0);
             (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipFeatureId_10_ = 0;

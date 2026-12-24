@@ -49,7 +49,7 @@ extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void ResumeMovementUpdate_02033fdc(Struct_02033fdc*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" void func_020da1ac(void*);
-extern "C" void func_020a72ac(Zone3D*, int);
+extern "C" void UpdateShipPlacement_020a72ac(Zone3D*, int);
 extern char data_020f1b50[];
 extern char gShipModelPath_020f1b52[];
 extern Struct_ov017_021d82fc data_ov017_021d82fc;
@@ -120,5 +120,5 @@ extern "C" ARM void LoadShip_020a6728(GameResources* gameResources, int zoneId) 
         data_ov017_021d82fc.pAllocator_0_ = effectAllocator;
         data_ov017_021d82fc.pTextureArena_4_ = textureArena;
     }
-    func_020a72ac(GetZone3D_02012fe4(), 0);
+    UpdateShipPlacement_020a72ac(GetZone3D_02012fe4(), 0);
 }

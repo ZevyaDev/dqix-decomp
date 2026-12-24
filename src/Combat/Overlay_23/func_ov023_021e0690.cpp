@@ -10,7 +10,7 @@ struct StringTable_0201099c_14;
 
 extern "C" {
     void DrawItemInfoPanelStats_ov023_021ddf5c(void* panel);
-    void func_ov023_021df218(void* arg0);
+    void DrawItemInfoPanelVocations_ov023_021df218(void* panel);
     void func_ov023_021df558(void* arg0);
 }
 
@@ -84,7 +84,7 @@ extern "C" ARM int func_ov023_021e0690(void* arg0) {
         int var9 = (var8->unknown_0_0_ <= 7) ? 1 : 0;
         if (var9) {
             DrawItemInfoPanelStats_ov023_021ddf5c(var0);
-            func_ov023_021df218(var0);
+            DrawItemInfoPanelVocations_ov023_021df218(var0);
             func_ov023_021df558(var0);
             return -1;
         }

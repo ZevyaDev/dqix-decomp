@@ -27,7 +27,7 @@ enum { Enum_ov003_02163e4c_1124 = 0x464 };
 
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void AddPartyMemberHeldItemsToBag_ov017_021b6bb8(int partyMemberIndex);
-extern "C" int func_ov017_021b6d60(int arg0, void* arg1);
+extern "C" int ConvertPartyMemberToPattyMember_ov017_021b6d60(int memberIndex, void* pattyMember);
 extern "C" void AddPattyMember_02086778(void* party, void* pattyMember, int arg2, int arg3);
 
 // USA: func_ov003_02163e4c
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov003_02163e4c(char* arg0) {
             *(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_134) = 0xe;
         }
         AddPartyMemberHeldItemsToBag_ov017_021b6bb8(*(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130));
-        func_ov017_021b6d60(*(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130), var1);
+        ConvertPartyMemberToPattyMember_ov017_021b6d60(*(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130), var1);
         AddPattyMember_02086778(var3, var1, 0, 0);
         short var8 = (var1[0] << 26) >> 26;
         *(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_128) = var8;

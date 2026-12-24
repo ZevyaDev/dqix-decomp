@@ -32,7 +32,7 @@ extern "C" void func_ov000_02175544(void*);
 extern "C" void func_ov000_02180bac(void*);
 extern "C" void func_ov000_02170538(void*, int, int, int);
 extern "C" int func_ov000_0217f5dc(void*);
-extern "C" void func_ov000_021707f0(void*);
+extern "C" void DrawCoupDeGraceHighlight_ov000_021707f0(void*);
 extern "C" void func_ov000_02181164(void*, int, int, int, int, int, int, int);
 extern "C" int func_ov000_02174324(void*, int, int, int);
 extern "C" void func_ov000_02180ca8(void*, void*, void*);
@@ -217,7 +217,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
                 func_ov000_0218124c(battleUI, memberIndex, battleUI + 0x8c4, vocation, tileX + 2, tileY + 2, x + 0xc, y + 0x16);
 #endif
             }
-            func_ov000_021707f0(panel);
+            DrawCoupDeGraceHighlight_ov000_021707f0(panel);
         } else {
             int shakeOffsetX = 0;
             int shakeOffsetY = 0;

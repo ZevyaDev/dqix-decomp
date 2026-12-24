@@ -237,8 +237,8 @@ int func_ov023_021f5340(void* arg0);
 void* func_0202ae18();
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov023_021edf54_14* battle, short* indices, int maxCount, unsigned int filterFlags);
 int CollectAllEnemyCombatantIndices_ov000_0215ec1c(Struct_ov023_021edf54_14* battle, short* indices, int maxCount, int arg3);
-int func_ov023_021f4098(Struct_ov023_021edf54_16* arg0, int arg1, int arg2);
-void func_ov023_021f454c(Struct_ov023_021edf54_16* arg0);
+int CalculateExperienceShare_ov023_021f4098(Struct_ov023_021edf54_16* battleScene, int partyMemberIndex, int experienceOverride);
+void RollBattleDrops_ov023_021f454c(Struct_ov023_021edf54_16* battleScene);
 void func_ov017_021cd218(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5);
 void func_ov017_021cd590(unsigned short arg0, int* arg1, int arg2, int arg3);
 void func_ov017_021cd35c(unsigned short arg0, char* arg1, unsigned char arg2, signed char arg3);
@@ -333,7 +333,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
         int experienceOverride = 0;
         for (int i = 0; i < 4; i++) {
             if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, i))
-                battleScene->experienceGains_5758_[i] = func_ov023_021f4098(battleScene, i, experienceOverride);
+                battleScene->experienceGains_5758_[i] = CalculateExperienceShare_ov023_021f4098(battleScene, i, experienceOverride);
         }
 
         Struct_ov023_021edf54_14* battle = battleScene->pBattle_29c_;
@@ -392,7 +392,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
             }
         }
 
-        func_ov023_021f454c(battleScene);
+        RollBattleDrops_ov023_021f454c(battleScene);
         func_ov017_021cd218(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->totalGold_58c4_, battleScene->turnCount_58cc_, battleScene->livingMemberMask_58c8_, battleScene->resultMessageKind_58c9_, battleScene->resultMonsterId_58ca_);
         if (battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ == 0) {
             func_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, 0, 0);
@@ -404,7 +404,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
                 GameState* gameState = GameState::GetInstance();
                 for (int i = 0; i < 4; i++) {
                     if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, i))
-                        gainedMetalExperience[i] = func_ov023_021f4098(battleScene, i, metalExperience);
+                        gainedMetalExperience[i] = CalculateExperienceShare_ov023_021f4098(battleScene, i, metalExperience);
                 }
                 func_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, gainedMetalExperience, 0, 1);
                 int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);

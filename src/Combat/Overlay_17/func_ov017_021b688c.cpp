@@ -35,18 +35,18 @@ struct Struct_ov017_021b688c {
 };
 struct Struct_ov017_021b688c_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
     SafeAllocator allocator_8_;
-    unsigned char unknown_1c_;
-    unsigned char unknown_1d_;
+    unsigned char isPavo_1c_;
+    unsigned char step_1d_;
     unsigned char unknown_1e_;
-    unsigned char unknown_1f_;
-    signed char unknown_20_;
+    unsigned char entryKind_1f_;
+    signed char selectedMemberId_20_;
     char unknown_21_[3];
-    Struct_ov017_021b688c* unknown_24_;
+    Struct_ov017_021b688c* pPattyMenu_24_;
 };
-struct Struct_ov000_02175808_4 { char unknown_0_[0xf78]; signed char unknown_f78_[4]; unsigned char unknown_f7c_; };
+struct Struct_ov000_02175808_4 { char unknown_0_[0xf78]; signed char memberObjectIndices_f78_[4]; unsigned char memberCount_f7c_; };
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" int GetFollowCamera_020100f8(char*);
@@ -71,66 +71,66 @@ extern "C" void* func_0205ec34();
 extern "C" void* GetParty_02010828(GameState*);
 extern "C" void func_0206e424(void*, int);
 
-// USA: func_ov017_021b688c
-extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_02018300_3* var1 = (Struct_02018300_3*)var0->GetUnknownGameObject();
-    DisablePlayerControl_020397cc(var1, 1);
-    GameResources* var2 = (GameResources*)GetResources_0200fb8c((int*)var0);
-    SetFlags04(var2, 0xc0);
-    SetCameraFlags_020a28a0((unsigned char*)GetFollowCamera_020100f8((char*)var0), 1);
-    if (arg0->unknown_1d_ == 0) {
+// USA: UpdatePattyMenuTask_ov017_021b688c
+extern "C" ARM void UpdatePattyMenuTask_ov017_021b688c(Struct_ov017_021b688c_2* task) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_02018300_3* currentLeader = (Struct_02018300_3*)gameState->GetUnknownGameObject();
+    DisablePlayerControl_020397cc(currentLeader, 1);
+    GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);
+    SetFlags04(gameResources, 0xc0);
+    SetCameraFlags_020a28a0((unsigned char*)GetFollowCamera_020100f8((char*)gameState), 1);
+    if (task->step_1d_ == 0) {
         ReleaseFileTablesForSpace_020a0cc4(0x1b800);
-        void* var3 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1b800);
-        if (!var3) {
+        void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1b800);
+        if (!bufferStart) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        arg0->allocator_8_.CreateTypeA(var3, 0x1b800);
-        arg0->allocator_8_.Reset();
-        arg0->unknown_24_ = (Struct_ov017_021b688c*)arg0->allocator_8_.Allocate(sizeof(Struct_ov017_021b688c));
-        if (!arg0->unknown_24_) {
+        task->allocator_8_.CreateTypeA(bufferStart, 0x1b800);
+        task->allocator_8_.Reset();
+        task->pPattyMenu_24_ = (Struct_ov017_021b688c*)task->allocator_8_.Allocate(sizeof(Struct_ov017_021b688c));
+        if (!task->pPattyMenu_24_) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
         func_020a1df8(3);
-        func_ov003_0215f9c0(arg0->unknown_24_, arg0->unknown_1c_);
-        arg0->unknown_24_->entryKind_4a1_ = arg0->unknown_1f_;
-        arg0->unknown_24_->selectedMemberId_480_ = arg0->unknown_20_;
-        func_ov003_0215f8cc(arg0->unknown_24_, &arg0->allocator_8_);
-        DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)var0));
-        arg0->unknown_1d_++;
-    } else if (arg0->unknown_1d_ == 1) {
-        if (!UpdatePattyPavoMenu_ov003_0215fce8(arg0->unknown_24_, var0->GetTickCount())) return;
-        FontLoader_0208cb08* var4 = GetFontLoader_02094a00();
-        ClearLoadedFontSets_02094b40(var4);
-        CancelFontLoad_02094ab0(var4);
-        RequestFontLoad_02094b34(var4, 0x6f, 0x1388, 1, 1);
-        arg0->unknown_1d_++;
-    } else if (arg0->unknown_1d_ == 2) {
+        func_ov003_0215f9c0(task->pPattyMenu_24_, task->isPavo_1c_);
+        task->pPattyMenu_24_->entryKind_4a1_ = task->entryKind_1f_;
+        task->pPattyMenu_24_->selectedMemberId_480_ = task->selectedMemberId_20_;
+        func_ov003_0215f8cc(task->pPattyMenu_24_, &task->allocator_8_);
+        DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)gameState));
+        task->step_1d_++;
+    } else if (task->step_1d_ == 1) {
+        if (!UpdatePattyPavoMenu_ov003_0215fce8(task->pPattyMenu_24_, gameState->GetTickCount())) return;
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSets_02094b40(fontLoader);
+        CancelFontLoad_02094ab0(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x6f, 0x1388, 1, 1);
+        task->step_1d_++;
+    } else if (task->step_1d_ == 2) {
         if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return;
-        func_ov003_0215fb94(arg0->unknown_24_);
-        arg0->unknown_1d_++;
-    } else if (arg0->unknown_1d_ == 3) {
-        DISPCNT = (arg0->unknown_24_->savedMainScreenLayers_330_ << 8) | (DISPCNT & ~0x1f00);
-        arg0->unknown_1d_++;
-        func_ov017_021b67d8(arg0);
-        arg0->unknown_1_ = 1;
-        Queue_02038598_5* var5 = (Queue_02038598_5*)var2->unknown_ptr_array_36fc[0];
-        if (IsTypeInQueue_02046b60(var5, 4) || IsTypeInQueue_02046b60(var5, 0x18)) {
-            DisablePlayerControl_020397cc(var1, 1);
+        func_ov003_0215fb94(task->pPattyMenu_24_);
+        task->step_1d_++;
+    } else if (task->step_1d_ == 3) {
+        DISPCNT = (task->pPattyMenu_24_->savedMainScreenLayers_330_ << 8) | (DISPCNT & ~0x1f00);
+        task->step_1d_++;
+        func_ov017_021b67d8(task);
+        task->isFinished_1_ = 1;
+        Queue_02038598_5* taskQueue = (Queue_02038598_5*)gameResources->unknown_ptr_array_36fc[0];
+        if (IsTypeInQueue_02046b60(taskQueue, 4) || IsTypeInQueue_02046b60(taskQueue, 0x18)) {
+            DisablePlayerControl_020397cc(currentLeader, 1);
             return;
         }
-        ClearFlags04(var2, 0xc0);
-        EnablePlayerControl_020397c0(var1);
-        unsigned char* var6 = (unsigned char*)GetFollowCamera_020100f8((char*)var0);
-        if (!IsLocalWirelessHostDisconnected_ov017_021959b4()) EnableCameraTurning_020a27ac(var6);
-        ClearCameraFlags_020a28b0(var6, 2);
-        void* var7 = func_0205ec34();
-        GetParty_02010828(var0);
-        Struct_ov000_02175808_4* var8 = (Struct_ov000_02175808_4*)GetParty_02010828(var0);
-        for (int var9 = 0; var9 < var8->unknown_f7c_; var9++) func_0206e424(var7, var8->unknown_f78_[var9]);
+        ClearFlags04(gameResources, 0xc0);
+        EnablePlayerControl_020397c0(currentLeader);
+        unsigned char* camera = (unsigned char*)GetFollowCamera_020100f8((char*)gameState);
+        if (!IsLocalWirelessHostDisconnected_ov017_021959b4()) EnableCameraTurning_020a27ac(camera);
+        ClearCameraFlags_020a28b0(camera, 2);
+        void* flagManager = func_0205ec34();
+        GetParty_02010828(gameState);
+        Struct_ov000_02175808_4* party = (Struct_ov000_02175808_4*)GetParty_02010828(gameState);
+        for (int i = 0; i < party->memberCount_f7c_; i++) func_0206e424(flagManager, party->memberObjectIndices_f78_[i]);
     }
 }

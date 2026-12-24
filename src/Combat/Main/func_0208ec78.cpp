@@ -30,124 +30,124 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 
 struct Struct_0208ec78_2 {
     char unknown_0_[0x10];
-    int unknown_10_;
-    struct Struct_0208ec78_2* unknown_14_;
+    int animationTime_10_;
+    struct Struct_0208ec78_2* pNext_14_;
 };
 
 struct Struct_0208ec78_3 {
-    unsigned char unknown_0_;
-    float unknown_4_;
-    struct Struct_01ff91ac_7* unknown_8_;
-    struct Struct_0208ec78_2* unknown_c_;
+    unsigned char spotIndex_0_;
+    float secondsSincePass_4_;
+    struct Struct_01ff91ac_7* pObject_8_;
+    struct Struct_0208ec78_2* pFirstMarker_c_;
 };
 
-// USA: func_0208ec78
-extern "C" ARM void func_0208ec78(struct Struct_0208ec78_3* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: UpdateFieldItemSpots_0208ec78
+extern "C" ARM void UpdateFieldItemSpots_0208ec78(struct Struct_0208ec78_3* itemSpotMarkers) {
+    GameState* gameState = GameState::GetInstance();
     GetFieldItemSpots_0208e0a8();
-    void* var1;
-    char* var2;
+    void* wireless;
+    char* animationRecordBytes;
 #if defined(jpn)
-    Struct_0208ec78* var3 = (Struct_0208ec78*)((char*)var0 + 0x5a7c);
+    Struct_0208ec78* itemSpots = (Struct_0208ec78*)((char*)gameState + 0x5a7c);
 #else
-    Struct_0208ec78* var3 = (Struct_0208ec78*)((char*)var0 + 0x5cdc);
+    Struct_0208ec78* itemSpots = (Struct_0208ec78*)((char*)gameState + 0x5cdc);
 #endif
-    var1 = func_0202ae18();
+    wireless = func_0202ae18();
 
-    if (arg0->unknown_8_ != 0) {
-        void* var4 = ((Object3D*)arg0->unknown_8_)->GetCurrentAnimationConfig();
-        if (var4 != 0) {
-            Struct_0204a054_2* var5 = (Struct_0204a054_2*)((BCFG*)((Struct_0204a054*)var4))->GetAnimationRecord(0);
-            if (var5 != 0) {
-                var2 = (char*)var5;
-                int var6 = (int)(4096.0f * ((float)(unsigned int)var0->GetEffectiveDeltaTime() / 16.666666f));
-                int var7 = *(int*)(var2 + 0x18);
-                int var8 = (int)(((long long)var7 * var6 + 0x800) >> 12);
-                struct Struct_0208ec78_2* var9 = arg0->unknown_c_;
-                while (var9 != 0) {
-                    var9->unknown_10_ += var8;
-                    if (*(int*)(var2 + 0x14) < var9->unknown_10_) {
-                        var9->unknown_10_ = *(int*)(var2 + 0x10);
+    if (itemSpotMarkers->pObject_8_ != 0) {
+        void* animationConfig = ((Object3D*)itemSpotMarkers->pObject_8_)->GetCurrentAnimationConfig();
+        if (animationConfig != 0) {
+            Struct_0204a054_2* animationRecord = (Struct_0204a054_2*)((BCFG*)((Struct_0204a054*)animationConfig))->GetAnimationRecord(0);
+            if (animationRecord != 0) {
+                animationRecordBytes = (char*)animationRecord;
+                int frameDelta = (int)(4096.0f * ((float)(unsigned int)gameState->GetEffectiveDeltaTime() / 16.666666f));
+                int frameRate = *(int*)(animationRecordBytes + 0x18);
+                int animationStep = (int)(((long long)frameRate * frameDelta + 0x800) >> 12);
+                struct Struct_0208ec78_2* marker = itemSpotMarkers->pFirstMarker_c_;
+                while (marker != 0) {
+                    marker->animationTime_10_ += animationStep;
+                    if (*(int*)(animationRecordBytes + 0x14) < marker->animationTime_10_) {
+                        marker->animationTime_10_ = *(int*)(animationRecordBytes + 0x10);
                     }
-                    var9 = var9->unknown_14_;
+                    marker = marker->pNext_14_;
                 }
             }
         }
     }
 
-    if (IsLocalWirelessGuest_0202c540(var1) != 0) {
+    if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
         return;
     }
 
-    arg0->unknown_4_ = arg0->unknown_4_ + (float)(unsigned int)var0->GetEffectiveDeltaTime() / 1000.0f;
-    if (arg0->unknown_4_ < 60.0f) {
-        if (arg0->unknown_0_ == 0) return;
+    itemSpotMarkers->secondsSincePass_4_ = itemSpotMarkers->secondsSincePass_4_ + (float)(unsigned int)gameState->GetEffectiveDeltaTime() / 1000.0f;
+    if (itemSpotMarkers->secondsSincePass_4_ < 60.0f) {
+        if (itemSpotMarkers->spotIndex_0_ == 0) return;
     }
-    if (arg0->unknown_4_ >= 60.0f) {
-        arg0->unknown_4_ = 0.0f;
+    if (itemSpotMarkers->secondsSincePass_4_ >= 60.0f) {
+        itemSpotMarkers->secondsSincePass_4_ = 0.0f;
     }
 
-    unsigned char var10 = arg0->unknown_0_;
-    Struct_0208ec78* var11;
-    int var12 = 0;
-    var11 = &var3[var10];
-    if (var11->unknown_0_.unknown_3_7_ == 0) var12 = 1;
-    unsigned int var13 = var11->unknown_0_.unknown_3_5_;
-    if (var13 != 1) {
-        void* var14 = func_0205ec34();
-        if (var11->unknown_0_.unknown_3_5_ == 2 && func_0206dfb0((int)var14, (unsigned char*)var14 + 0x8c, 1944) == 0) {
-            var12 = 1;
-        } else if (var11->unknown_0_.unknown_3_5_ == 3 && func_0206dfb0((int)var14, (unsigned char*)var14 + 0x8c, 1942) == 0) {
-            var12 = 1;
+    unsigned char spotIndex = itemSpotMarkers->spotIndex_0_;
+    Struct_0208ec78* itemSpot;
+    int isSkipped = 0;
+    itemSpot = &itemSpots[spotIndex];
+    if (itemSpot->bits_0_.unknown_3_7_ == 0) isSkipped = 1;
+    unsigned int condition = itemSpot->bits_0_.unknown_3_5_;
+    if (condition != 1) {
+        void* flagManager = func_0205ec34();
+        if (itemSpot->bits_0_.unknown_3_5_ == 2 && func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 1944) == 0) {
+            isSkipped = 1;
+        } else if (itemSpot->bits_0_.unknown_3_5_ == 3 && func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 1942) == 0) {
+            isSkipped = 1;
         }
     }
 
-    if (var12 != 0) {
-        arg0->unknown_0_ = (unsigned char)((arg0->unknown_0_ + 1) % 100);
+    if (isSkipped != 0) {
+        itemSpotMarkers->spotIndex_0_ = (unsigned char)((itemSpotMarkers->spotIndex_0_ + 1) % 100);
         return;
     }
 
-    unsigned char var15 = 0;
+    unsigned char itemCount = 0;
     {
-        int var16;
-        for (var16 = 0; var16 < 8; var16++) {
-            if (((var11->unknown1_0_ << 7) >> 24) & (1u << var16)) var15++;
+        int i;
+        for (i = 0; i < 8; i++) {
+            if (((itemSpot->word_0_ << 7) >> 24) & (1u << i)) itemCount++;
         }
     }
 
-    unsigned int var17 = var15;
-    if (var11->unknown_0_.unknown_0_0_ == 0) {
-        unsigned char var18 = 0;
-        if (var15 == 0) {
-            var18 = rand() % (var11->unknown_0_.unknown_1_1_ + 1);
-            if (var18 < var11->unknown_0_.unknown_1_5_) var18 = var11->unknown_0_.unknown_1_5_;
-        } else if (var15 < var11->unknown_0_.unknown_1_1_) {
-            var18 = rand() % (var11->unknown_0_.unknown_1_1_ - var15 + 1);
+    unsigned int updatedItemCount = itemCount;
+    if (itemSpot->bits_0_.unknown_0_0_ == 0) {
+        unsigned char addedItemCount = 0;
+        if (itemCount == 0) {
+            addedItemCount = rand() % (itemSpot->bits_0_.unknown_1_1_ + 1);
+            if (addedItemCount < itemSpot->bits_0_.unknown_1_5_) addedItemCount = itemSpot->bits_0_.unknown_1_5_;
+        } else if (itemCount < itemSpot->bits_0_.unknown_1_1_) {
+            addedItemCount = rand() % (itemSpot->bits_0_.unknown_1_1_ - itemCount + 1);
         }
 
-        if (arg0->unknown_0_ < 0x62) {
-            var17 = (var15 + var18) & 0xff;
-            unsigned int var19 = rand() % var11->unknown_0_.unknown_1_1_;
-            while (var18 != 0) {
-                unsigned int var20 = 1u << var19;
-                unsigned int var21 = (var11->unknown1_0_ << 7) >> 24;
-                if ((var21 & var20) == 0) {
-                    var11->unknown_0_.unknown_2_1_ = var21 | var20;
-                    var18--;
+        if (itemSpotMarkers->spotIndex_0_ < 0x62) {
+            updatedItemCount = (itemCount + addedItemCount) & 0xff;
+            unsigned int positionIndex = rand() % itemSpot->bits_0_.unknown_1_1_;
+            while (addedItemCount != 0) {
+                unsigned int positionBit = 1u << positionIndex;
+                unsigned int itemMask = (itemSpot->word_0_ << 7) >> 24;
+                if ((itemMask & positionBit) == 0) {
+                    itemSpot->bits_0_.unknown_2_1_ = itemMask | positionBit;
+                    addedItemCount--;
                 }
-                var19++;
-                if (var19 >= var11->unknown_0_.unknown_1_1_) var19 = 0;
+                positionIndex++;
+                if (positionIndex >= itemSpot->bits_0_.unknown_1_1_) positionIndex = 0;
             }
-            func_ov017_021d38f8(0, 0, (unsigned char)((var11->unknown1_0_ << 7) >> 24), arg0->unknown_0_, var11);
+            func_ov017_021d38f8(0, 0, (unsigned char)((itemSpot->word_0_ << 7) >> 24), itemSpotMarkers->spotIndex_0_, itemSpot);
         } else {
-            func_0208f048((unsigned char*)arg0);
+            func_0208f048((unsigned char*)itemSpotMarkers);
         }
 
-        var11->unknown_0_.unknown_0_0_ = var11->unknown_0_.unknown_3_1_ * 30;
+        itemSpot->bits_0_.unknown_0_0_ = itemSpot->bits_0_.unknown_3_1_ * 30;
     }
 
-    if (var17 != var11->unknown_0_.unknown_1_1_ || arg0->unknown_0_ >= 0x62) {
-        var11->unknown_0_.unknown_0_0_ = var11->unknown_0_.unknown_0_0_ - 1;
+    if (updatedItemCount != itemSpot->bits_0_.unknown_1_1_ || itemSpotMarkers->spotIndex_0_ >= 0x62) {
+        itemSpot->bits_0_.unknown_0_0_ = itemSpot->bits_0_.unknown_0_0_ - 1;
     }
-    arg0->unknown_0_ = (unsigned char)((arg0->unknown_0_ + 1) % 100);
+    itemSpotMarkers->spotIndex_0_ = (unsigned char)((itemSpotMarkers->spotIndex_0_ + 1) % 100);
 }

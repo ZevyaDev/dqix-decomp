@@ -31,34 +31,34 @@ struct Struct_ov017_0219bd1c_2 {
 
 struct Struct_ov017_0219bd1c {
     char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isZoneChangeRequested_2_;
     char unknown_3_[0x6e - 3];
-    unsigned char unknown_6e_;
+    unsigned char loadFlags_6e_;
 };
 
-// USA: func_ov017_0219bd1c
-extern "C" ARM void func_ov017_0219bd1c(int arg0, unsigned char arg1, int arg2, unsigned char arg3) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetGameResources();
-    char* var2 = (char*)var1 + 0x3000;
-    struct Struct_ov017_0219bd1c* var3;
-    void* var4 = *(void**)(var2 + Enum_ov017_0219bd1c_1788);
-    struct Struct_ov017_0219bd1c_2* var5 = *(struct Struct_ov017_0219bd1c_2**)(var2 + Enum_ov017_0219bd1c_1804);
-    var3 = (struct Struct_ov017_0219bd1c*)GetZoneEntry_0200fd0c(var0);
-    if (var5->isRunning_3_) return;
-    if (var5->isQueued_2_) {
-        RemoveFromQueue_02046a8c(var4, var5);
+// USA: QueueZoneReload_ov017_0219bd1c
+extern "C" ARM void QueueZoneReload_ov017_0219bd1c(int isPrepended, unsigned char loadFlags, int isInsertedAfterHead, unsigned char isInnLevelApplied) {
+    GameState* gameState = GameState::GetInstance();
+    void* gameResources = GetGameResources();
+    char* taskPointersBase = (char*)gameResources + 0x3000;
+    struct Struct_ov017_0219bd1c* zoneEntry;
+    void* queue = *(void**)(taskPointersBase + Enum_ov017_0219bd1c_1788);
+    struct Struct_ov017_0219bd1c_2* zoneLoadTask = *(struct Struct_ov017_0219bd1c_2**)(taskPointersBase + Enum_ov017_0219bd1c_1804);
+    zoneEntry = (struct Struct_ov017_0219bd1c*)GetZoneEntry_0200fd0c(gameState);
+    if (zoneLoadTask->isRunning_3_) return;
+    if (zoneLoadTask->isQueued_2_) {
+        RemoveFromQueue_02046a8c(queue, zoneLoadTask);
     }
-    func_ov017_0219bcac(arg3);
-    var3->unknown_2_ = 0;
-    var3->unknown_6e_ = arg1;
-    ResetZoneLoadTask_ov017_0219e310((unsigned char*)var5, 0);
-    if (arg0) {
-        PrependToQueue_020469f8((struct Queue_020469f8*)var4, (struct QueueNode_020469f8_2*)var5);
-    } else if (arg2) {
-        InsertAfterQueueHead_02046a3c((struct Queue_02046a3c_2*)var4, (struct QueueNode_02046a3c*)var5);
+    func_ov017_0219bcac(isInnLevelApplied);
+    zoneEntry->isZoneChangeRequested_2_ = 0;
+    zoneEntry->loadFlags_6e_ = loadFlags;
+    ResetZoneLoadTask_ov017_0219e310((unsigned char*)zoneLoadTask, 0);
+    if (isPrepended) {
+        PrependToQueue_020469f8((struct Queue_020469f8*)queue, (struct QueueNode_020469f8_2*)zoneLoadTask);
+    } else if (isInsertedAfterHead) {
+        InsertAfterQueueHead_02046a3c((struct Queue_02046a3c_2*)queue, (struct QueueNode_02046a3c*)zoneLoadTask);
     } else {
-        AppendToQueue_020469b4((struct Queue_0201bdac_2*)var4, (struct QueueNode_0201bdac*)var5);
+        AppendToQueue_020469b4((struct Queue_0201bdac_2*)queue, (struct QueueNode_0201bdac*)zoneLoadTask);
     }
-    ClearFlags00((GameResources*)var1, 4);
+    ClearFlags00((GameResources*)gameResources, 4);
 }
