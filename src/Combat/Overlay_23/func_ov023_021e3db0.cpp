@@ -11,7 +11,7 @@ struct GameResources;
 void SetBrightness(GameResources*, int, int);
 int IsBrightnessTransitionActive(GameResources*);
 
-extern "C" void func_ov023_021e5020(void* arg0);
+extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* model);
 extern "C" void func_ov023_021e4c18(void* arg0);
 extern "C" void func_ov023_021e463c(void* arg0, int arg1);
 extern "C" void func_ov023_021e447c(void* arg0);
@@ -33,10 +33,10 @@ extern "C" ARM void func_ov023_021e3db0(struct Struct_ov023_021e3db0* arg0) {
     int var0 = GetResources_0200fb8c((int*)GameState::GetInstance());
 
     if (arg0->unknown_128_ != 0) {
-        func_ov023_021e5020(arg0->unknown_128_);
+        UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_128_);
     }
     if (arg0->unknown_12c_ != 0) {
-        func_ov023_021e5020(arg0->unknown_12c_);
+        UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_12c_);
     }
 
     if (arg0->unknown_4e4_ == 0) {

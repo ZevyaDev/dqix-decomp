@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov014_021886f8 func_ov014_021895c8
-#endif
 #include "GameState/GameState.h"
 #include "Filesystem/BackgroundLoader.h"
 #include "Graphics/BGLayer.h"
@@ -31,13 +28,13 @@ struct Struct_020974b0 {
 struct Struct_ov014_02186bc8 {
     char unknown_0_[0xa4];
     Struct_020974b0 unknown_a4_;
-    SafeAllocator* unknown_b4_;
+    SafeAllocator* pAllocators_b4_;
     Struct_ov014_02184f78* unknown_b8_;
     Struct_ov014_02184f78* unknown_bc_;
     void* unknown_c0_;
-    Struct_ov003_021594c4* unknown_c4_;
-    Struct_ov006_02158478* unknown_c8_;
-    void* unknown_cc_;
+    Struct_ov003_021594c4* pBGLayers_c4_;
+    Struct_ov006_02158478* pTextWindows_c8_;
+    void* pCharacterData_cc_;
     short* unknown_d0_;
     void* unknown_d4_;
     void* unknown_d8_;
@@ -52,17 +49,17 @@ struct Struct_ov014_02186bc8 {
     int unknown_160_;
     int unknown_164_;
     int unknown_168_;
-    int unknown_16c_;
+    int bgLoadTaskId_16c_;
     short unknown_170_;
     short unknown_172_;
     short unknown_174_;
     short unknown_176_;
     short unknown_178_;
-    unsigned char unknown_17a_;
+    unsigned char state_17a_;
     unsigned char unknown_17b_;
-    unsigned char unknown_17c_;
+    unsigned char bgLoadStep_17c_;
     signed char unknown_17d_;
-    unsigned char unknown_17e_;
+    unsigned char flags_17e_;
     bool unknown_17f_;
     short unknown_180_;
     short unknown_182_[8];
@@ -91,118 +88,118 @@ void InitTextWindow_0204c684(Struct_ov006_02158478* textWindow);
 extern const char gDefeatedMonsterListTitleBGPath_ov014_02189795[];
 extern const char gDefeatedMonsterListBGPath_ov014_021897ac[];
 
-// USA: func_ov014_021886f8
-extern "C" ARM void func_ov014_021886f8(Struct_ov014_02186bc8* arg0)
+// USA: LoadDefeatedMonsterListBG_ov014_021886f8
+extern "C" ARM void LoadDefeatedMonsterListBG_ov014_021886f8(Struct_ov014_02186bc8* defeatedMonsterList)
 {
-    SafeAllocator* var0;
+    SafeAllocator* allocators;
 #if !defined(jpn)
-    GameState* var1 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
 #endif
-    if (!(arg0->unknown_17e_ & 0x10))
+    if (!(defeatedMonsterList->flags_17e_ & 0x10))
         return;
 
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_17c_ == 0)
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (defeatedMonsterList->bgLoadStep_17c_ == 0)
     {
-        const char* var3 = gDefeatedMonsterListTitleBGPath_ov014_02189795;
-        if (arg0->unknown_17a_ == 4)
-            var3 = gDefeatedMonsterListBGPath_ov014_021897ac;
-        arg0->unknown_16c_ = var2->QueueLoadFile(var3, NULL);
-        arg0->unknown_17c_++;
+        const char* bgFileName = gDefeatedMonsterListTitleBGPath_ov014_02189795;
+        if (defeatedMonsterList->state_17a_ == 4)
+            bgFileName = gDefeatedMonsterListBGPath_ov014_021897ac;
+        defeatedMonsterList->bgLoadTaskId_16c_ = backgroundLoader->QueueLoadFile(bgFileName, NULL);
+        defeatedMonsterList->bgLoadStep_17c_++;
     }
-    else if (arg0->unknown_17c_ == 1)
+    else if (defeatedMonsterList->bgLoadStep_17c_ == 1)
     {
-        if (!var2->GetTaskStatus(arg0->unknown_16c_))
+        if (!backgroundLoader->GetTaskStatus(defeatedMonsterList->bgLoadTaskId_16c_))
             return;
 
-        Struct_ov003_021594c4 var4;
-        void* var5;
-        void* var6;
-        unsigned int var7;
-        unsigned int var8;
-        int var9;
-        var2->GetLoadedFileByID(arg0->unknown_16c_, &var6, &var7);
-        var9 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var6));
-        var0 = arg0->unknown_b4_;
-        var0[1].Reset();
-        ((BGLayer*)((BGLayer_02020cb8*)&var4))->Reset();
-        ((BGLayer*)((unsigned char*)&var4))->ConfigureTextMode(0);
-        var4.isSubScreen_1c_0_ = 1;
-        var4.bgIndex_1c_4_ = 2;
-        ((BGLayer*)(&var4))->SetPriority(2);
-        ((BGLayer*)((BGLayer_0204b12c*)&var4))->AllocateIndexBuffer((SafeAllocator*)(&var0[1]));
-        ((BGLayer*)((BGLayer_02020cb8_5*)&var4))->SetOffset(0, 0);
+        Struct_ov003_021594c4 backgroundLayer;
+        void* fileName;
+        void* bgPacData;
+        unsigned int bgPacSize;
+        unsigned int bgFileSize;
+        int bgFileCount;
+        backgroundLoader->GetLoadedFileByID(defeatedMonsterList->bgLoadTaskId_16c_, &bgPacData, &bgPacSize);
+        bgFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPacData));
+        allocators = defeatedMonsterList->pAllocators_b4_;
+        allocators[1].Reset();
+        ((BGLayer*)((BGLayer_02020cb8*)&backgroundLayer))->Reset();
+        ((BGLayer*)((unsigned char*)&backgroundLayer))->ConfigureTextMode(0);
+        backgroundLayer.isSubScreen_1c_0_ = 1;
+        backgroundLayer.bgIndex_1c_4_ = 2;
+        ((BGLayer*)(&backgroundLayer))->SetPriority(2);
+        ((BGLayer*)((BGLayer_0204b12c*)&backgroundLayer))->AllocateIndexBuffer((SafeAllocator*)(&allocators[1]));
+        ((BGLayer*)((BGLayer_02020cb8_5*)&backgroundLayer))->SetOffset(0, 0);
 #if defined(jpn)
-        ((BGLayer*)((BGLayer_0204af38*)&var4))->AllocateSprites(1, (SafeAllocator*)(&var0[1]));
+        ((BGLayer*)((BGLayer_0204af38*)&backgroundLayer))->AllocateSprites(1, (SafeAllocator*)(&allocators[1]));
 #else
-        ((BGLayer*)((BGLayer_0204af38*)&var4))->AllocateSprites(5, (SafeAllocator*)(&var0[1]));
+        ((BGLayer*)((BGLayer_0204af38*)&backgroundLayer))->AllocateSprites(5, (SafeAllocator*)(&allocators[1]));
 #endif
-        for (int var10 = 1; var10 < var9; var10++)
+        for (int i = 1; i < bgFileCount; i++)
         {
-            void* var11 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var6), var10, (const char**)(&var5), (unsigned int*)((int*)&var8));
-            if (var11 != NULL)
-                ((BGLayer*)(&var4))->ProcessGraphicsFile((const void*)var11, (SafeAllocator*)(&var0[1]), var8);
+            void* bgFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPacData), i, (const char**)(&fileName), (unsigned int*)((int*)&bgFileSize));
+            if (bgFileData != NULL)
+                ((BGLayer*)(&backgroundLayer))->ProcessGraphicsFile((const void*)bgFileData, (SafeAllocator*)(&allocators[1]), bgFileSize);
         }
-        var2->RemoveTask(arg0->unknown_16c_);
-        arg0->unknown_16c_ = -1;
+        backgroundLoader->RemoveTask(defeatedMonsterList->bgLoadTaskId_16c_);
+        defeatedMonsterList->bgLoadTaskId_16c_ = -1;
 
 #if !defined(jpn)
-        int var12 = func_0200fb08((Struct_02000c9c_8*)var1);
-        int var13 = 0;
-        switch (var12)
+        int language = func_0200fb08((Struct_02000c9c_8*)gameState);
+        int languageSpriteIndex = 0;
+        switch (language)
         {
         case 2:
-            var13 = 1;
+            languageSpriteIndex = 1;
             break;
         case 4:
-            var13 = 2;
+            languageSpriteIndex = 2;
             break;
         case 3:
-            var13 = 3;
+            languageSpriteIndex = 3;
             break;
         case 5:
-            var13 = 4;
+            languageSpriteIndex = 4;
             break;
         }
 #endif
-        ((BGLayer*)((BGLayer_0204b010*)&var4))->PrepareIndexBuffer((void*)(0));
-        ((BGLayer*)((BGLayer_0204b988*)&var4))->BlitSpriteByIndex(0, 0, 0, 0xffff);
+        ((BGLayer*)((BGLayer_0204b010*)&backgroundLayer))->PrepareIndexBuffer((void*)(0));
+        ((BGLayer*)((BGLayer_0204b988*)&backgroundLayer))->BlitSpriteByIndex(0, 0, 0, 0xffff);
 
 #if !defined(jpn)
-        if (var13 != 0)
-            ((BGLayer*)((BGLayer_0204b8d0*)&var4))->BlitSpriteByIndex(var13, 0, 0, 0x16, 2, 9, 2, 0xffff);
+        if (languageSpriteIndex != 0)
+            ((BGLayer*)((BGLayer_0204b8d0*)&backgroundLayer))->BlitSpriteByIndex(languageSpriteIndex, 0, 0, 0x16, 2, 9, 2, 0xffff);
 #endif
-        ((BGLayer*)((BGLayer_02020cb8_2*)&var4))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+        ((BGLayer*)((BGLayer_02020cb8_2*)&backgroundLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
 
-        var0[1].Reset();
-        for (unsigned char var14 = 0; var14 < 2; var14++)
+        allocators[1].Reset();
+        for (unsigned char i = 0; i < 2; i++)
         {
-            Struct_ov003_021594c4* var15 = &arg0->unknown_c4_[var14];
-            ((BGLayer*)((BGLayer_02020cb8*)var15))->Reset();
-            var15->isSubScreen_1c_0_ = 1;
-            var15->bgIndex_1c_4_ = var14;
-            ((BGLayer*)((unsigned char*)var15))->ConfigureTextMode(0);
-            ((BGLayer*)(var15))->SetPriority(var14);
-            ((BGLayer*)((BGLayer_0204b12c*)var15))->AllocateIndexBuffer((SafeAllocator*)(&var0[1]));
-            ((BGLayer*)((BGLayer_02020cb8_5*)var15))->SetOffset(0, 0);
+            Struct_ov003_021594c4* bgLayer = &defeatedMonsterList->pBGLayers_c4_[i];
+            ((BGLayer*)((BGLayer_02020cb8*)bgLayer))->Reset();
+            bgLayer->isSubScreen_1c_0_ = 1;
+            bgLayer->bgIndex_1c_4_ = i;
+            ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
+            ((BGLayer*)(bgLayer))->SetPriority(i);
+            ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&allocators[1]));
+            ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
         }
-        void* var16 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var6), 0, (const char**)(&var5), (unsigned int*)((int*)&var8));
-        if (var16 != NULL)
-            ((BGLayer*)arg0->unknown_c4_)->ProcessGraphicsFile((const void*)var16, (SafeAllocator*)(&var0[1]), var8);
-        for (unsigned char var17 = 0; var17 < 2; var17++)
+        void* firstFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPacData), 0, (const char**)(&fileName), (unsigned int*)((int*)&bgFileSize));
+        if (firstFileData != NULL)
+            ((BGLayer*)defeatedMonsterList->pBGLayers_c4_)->ProcessGraphicsFile((const void*)firstFileData, (SafeAllocator*)(&allocators[1]), bgFileSize);
+        for (unsigned char i = 0; i < 2; i++)
         {
-            Struct_ov003_021594c4* var18 = &arg0->unknown_c4_[var17];
-            ((BGLayer*)((BGLayer_0204b010*)var18))->PrepareIndexBuffer((void*)(0));
-            ((BGLayer*)((BGLayer_02020cb8_2*)var18))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+            Struct_ov003_021594c4* bgLayer = &defeatedMonsterList->pBGLayers_c4_[i];
+            ((BGLayer*)((BGLayer_0204b010*)bgLayer))->PrepareIndexBuffer((void*)(0));
+            ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
         }
-        for (unsigned char var19 = 0; var19 < 4; var19++)
+        for (unsigned char i = 0; i < 4; i++)
         {
-            Struct_ov006_02158478* var20 = &arg0->unknown_c8_[var19];
-            InitTextWindow_0204c684(var20);
-            SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var20, &var0[1], (int)arg0->unknown_cc_, 0x600);
-            var20->pBGLayer_4_ = arg0->unknown_c4_;
+            Struct_ov006_02158478* textWindow = &defeatedMonsterList->pTextWindows_c8_[i];
+            InitTextWindow_0204c684(textWindow);
+            SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)textWindow, &allocators[1], (int)defeatedMonsterList->pCharacterData_cc_, 0x600);
+            textWindow->pBGLayer_4_ = defeatedMonsterList->pBGLayers_c4_;
         }
-        arg0->unknown_17c_ = 0;
-        arg0->unknown_17e_ &= ~0x10;
+        defeatedMonsterList->bgLoadStep_17c_ = 0;
+        defeatedMonsterList->flags_17e_ &= ~0x10;
     }
 }

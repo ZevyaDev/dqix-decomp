@@ -31,13 +31,13 @@ struct Struct_ov009_02186e00_2 {
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     Struct_01ff8b48_13 unknown_a0_;
     char* unknown_b8_;
     char unknown_bc_[0x14];
@@ -66,14 +66,14 @@ struct Struct_ov008_021842a0_2 {
     short unknown_b16_;
     int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
-    int unknown_b24_;
+    int loadTaskId_b20_;
+    int isSubScreenOnly_b24_;
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
     unsigned char unknown_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
-    void* unknown_b34_;
+    void* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* unknown_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];

@@ -11,7 +11,6 @@
 #define data_ov015_02194160 data_ov015_02194ca0
 #define data_ov015_02194167 data_ov015_02194ca7
 #define func_ov008_0218aee4 func_ov008_0218bb50
-#define func_ov014_021886f8 func_ov014_021895c8
 #else
 #define R(j,u) (u)
 #endif
@@ -39,13 +38,13 @@ struct Struct_020974b0 {
 struct Struct_ov014_02186bc8 {
     char unknown_0_[0xa4];
     Struct_020974b0 unknown_a4_;
-    void* unknown_b4_;
+    void* pAllocators_b4_;
     Struct_ov014_02184f78* unknown_b8_;
     Struct_ov014_02184f78* unknown_bc_;
     Struct_ov000_0217ab8c* unknown_c0_;
-    void* unknown_c4_;
-    void* unknown_c8_;
-    void* unknown_cc_;
+    void* pBGLayers_c4_;
+    void* pTextWindows_c8_;
+    void* pCharacterData_cc_;
     short* unknown_d0_;
     void* unknown_d4_;
     void* unknown_d8_;
@@ -60,17 +59,17 @@ struct Struct_ov014_02186bc8 {
     int unknown_160_;
     int unknown_164_;
     int unknown_168_;
-    int unknown_16c_;
+    int bgLoadTaskId_16c_;
     short unknown_170_;
     short unknown_172_;
     short unknown_174_;
     short unknown_176_;
     short unknown_178_;
-    unsigned char unknown_17a_;
+    unsigned char state_17a_;
     unsigned char unknown_17b_;
-    unsigned char unknown_17c_;
+    unsigned char bgLoadStep_17c_;
     signed char unknown_17d_;
-    unsigned char unknown_17e_;
+    unsigned char flags_17e_;
     bool unknown_17f_;
     short unknown_180_;
     short unknown_182_[8];
@@ -93,7 +92,7 @@ void UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 int UpdateMenuLayoutCursor_020800fc(Struct_ov000_0217ab8c* menuLayout, short* cursorTextId, short currentTextId, unsigned short key, unsigned char, bool);
 void OpenMenuLayoutWindow_020813ec(Struct_ov000_0217ab8c* menuLayout, short windowId);
 void func_ov014_02184700(Struct_ov014_02186bc8* arg0);
-void func_ov014_021886f8(Struct_ov014_02186bc8* arg0);
+void LoadDefeatedMonsterListBG_ov014_021886f8(Struct_ov014_02186bc8* defeatedMonsterList);
 }
 
 extern unsigned int data_ov014_0218981c;
@@ -109,7 +108,7 @@ extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
     arg0->unknown_164_ = arg1;
     if (IsLocalWirelessHostDisconnected_ov017_021959b4())
         func_ov014_02186df0((Struct_ov014_02186bc8_2*)arg0);
-    if (arg0->unknown_17a_ != 0)
+    if (arg0->state_17a_ != 0)
     {
         UpdateMenuLayoutWindows_0207fc6c((MenuLayout_0207fc6c*)arg0->unknown_c0_, arg0->unknown_164_);
         if (arg0->unknown_d0_ != NULL)
@@ -117,7 +116,7 @@ extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
             UpdateKeyRepeat_02081f20(arg0->unknown_14c_, arg0->unknown_164_);
             arg0->unknown_178_ = *arg0->unknown_d0_;
             bool var0 = false;
-            if (arg0->unknown_17a_ == 4)
+            if (arg0->state_17a_ == 4)
                 var0 = func_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) > 16;
             arg0->unknown_160_ = UpdateMenuLayoutCursor_020800fc(arg0->unknown_c0_, arg0->unknown_d0_, arg0->unknown_178_, arg0->unknown_158_, arg0->unknown_15a_, var0);
             arg0->unknown_c0_->cursorTextId_36_ = *arg0->unknown_d0_;
@@ -128,15 +127,15 @@ extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
         }
     }
     func_ov014_02184700(arg0);
-    func_ov014_021886f8(arg0);
+    LoadDefeatedMonsterListBG_ov014_021886f8(arg0);
 
     if (!(data_ov014_0218981c & 1))
     {
         data_ov014_021896d4_dup[6] = gNullMemberFunctionPointer_020e6d5c;
         data_ov014_0218981c |= 1;
     }
-    if (data_ov014_021896d4[arg0->unknown_17a_] == NULL)
+    if (data_ov014_021896d4[arg0->state_17a_] == NULL)
         return true;
-    (arg0->*data_ov014_021896d4[arg0->unknown_17a_])();
+    (arg0->*data_ov014_021896d4[arg0->state_17a_])();
     return false;
 }

@@ -97,7 +97,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" int func_ov000_02160fd4(void*, int);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_ov025_021dbe10(Struct_ov000_021537b8*);
+extern "C" void StartBattleActionPlayback_ov025_021dbe10(Struct_ov000_021537b8*);
 extern "C" void func_ov000_0216fe48(Struct_ov000_0216fe48*);
 extern "C" void func_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
 extern "C" void func_ov000_0216fd0c(Struct_ov000_0216fd0c*);
@@ -167,7 +167,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
                 }
             }
         }
-        func_ov025_021dbe10(battleScene);
+        StartBattleActionPlayback_ov025_021dbe10(battleScene);
         if (messageId > 0) {
             func_ov000_0216fe48((Struct_ov000_0216fe48*)actionMessages);
             func_ov000_0216fdf8((Struct_ov000_0216fdf8*)actionMessages, (short)messageId);

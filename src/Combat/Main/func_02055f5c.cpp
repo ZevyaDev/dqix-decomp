@@ -13,7 +13,7 @@ struct Struct_02055ed0_3;
 
 extern "C" int rand(void);
 extern "C" Struct_02055f5c_2* GetFreeBeffParticle_02055ed0(Struct_02055f5c_3*);
-extern "C" void func_02058d40(Struct_02055f5c_2*, void*, Object3D*, int);
+extern "C" void InitBeffParticle_02058d40(Struct_02055f5c_2*, void*, Object3D*, int);
 extern "C" void* __clear(void*, unsigned);
 extern "C" void func_020ca528(const void*, Matrix3x3*);
 extern "C" void UpdateBeffParticle_02059720(Struct_02055f5c_2*);
@@ -135,7 +135,7 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
         particleScale.z = scaled;
         emitter->pObject_2c_->SetScale(&particleScale);
 
-        func_02058d40(particle, emitter->pBeffResource_30_, emitter->pObject_2c_, emitter->age_4_);
+        InitBeffParticle_02058d40(particle, emitter->pBeffResource_30_, emitter->pObject_2c_, emitter->age_4_);
         particle->isActive_2c_ = 1;
 
         emitter->keyframeIndex_3c_ = emitter->keyframeIndex_3c_ + 1;
@@ -319,7 +319,7 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
                 particle->isWrappedWithStarflight_2e_ = 1;
             }
 
-            func_02058d40(particle, emitter->pBeffResource_30_, emitter->pObject_2c_, emitter->age_4_);
+            InitBeffParticle_02058d40(particle, emitter->pBeffResource_30_, emitter->pObject_2c_, emitter->age_4_);
             particle->isActive_2c_ = 1;
 
             for (int k = 0; k < i; k++) {

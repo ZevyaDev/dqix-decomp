@@ -37,7 +37,7 @@ struct Struct_ov017_02193290_3 {
     unsigned char unknown_477_;
 };
 
-extern "C" int func_ov017_02192b48(Struct_ov017_02193290* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, Vector3i* arg6, int arg7, int arg8, int arg9, int* arg10, int arg11, int arg12, int arg13);
+extern "C" int CollideObjectWithTriangles_ov017_02192b48(Struct_ov017_02193290* packedTriangles, int searchBox, int triangleCount, int object, int storeWallAttributes, int previousPosition, Vector3i* position, int startHeight, int highestGroundHeight, int isWallCollisionEnabled, int* isOnGround, int storeAttributes, int blockIndex, int isSnappingToGround);
 
 static inline fix32_t inline_ov000_0216f3d4(fix32_t arg0) {
     return FIX32_MULTIPLY(arg0, arg0);
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov017_02193290(int arg0, int arg1, int arg2, Vector3i* a
         var6.unknown_908_ = var3->unknown_0_;
         var6.unknown_918_ = var3->unknown_c_;
         int var7 = 0;
-        var1 += func_ov017_02192b48(&var6, arg0, 8, arg1, 1, arg2, arg3, arg4, arg5, 1, &var7, 0, var2, arg6);
+        var1 += CollideObjectWithTriangles_ov017_02192b48(&var6, arg0, 8, arg1, 1, arg2, arg3, arg4, arg5, 1, &var7, 0, var2, arg6);
     }
     return var1;
 }

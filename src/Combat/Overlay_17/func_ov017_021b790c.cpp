@@ -216,7 +216,7 @@ extern "C" void func_020a2800(Struct_020a2800* arg0);
 extern "C" void func_020a2830(void* arg0);
 void SetMainBrightness(GameResources* res, int level, int b);
 extern "C" void func_ov017_021c98f4(int arg0, int arg1);
-extern "C" void func_ov017_021b6f9c(Struct_ov017_021b790c_4* arg0);
+extern "C" void TearDownBattle_ov017_021b6f9c(Struct_ov017_021b790c_4* battleManager);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void __clear(void* arg0, int arg1);
@@ -418,7 +418,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             }
         }
         func_ov017_021c98f4(*(unsigned short*)((char*)gameState->GetUnknownGameObject() + SCENE_COMBATANT_ID_021b790c), 0);
-        func_ov017_021b6f9c(battleManager);
+        TearDownBattle_ov017_021b6f9c(battleManager);
         battleManager->isFinished_1_ = 1;
     } else if (state == 2) {
         unsigned short var31 = battleManager->unknown_6b8_;
@@ -495,18 +495,18 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         if (*(unsigned char*)(gameResources + 0x4000 + SCENE_EVENT_FLAG_021b790c) != 0) {
             func_ov017_021b86f8(battleManager, battleManager->battleId_24_, 0, 0);
             func_02039758(object, 0);
-            func_ov017_021b6f9c(battleManager);
+            TearDownBattle_ov017_021b6f9c(battleManager);
             battleManager->isFinished_1_ = 1;
         }
     } else if (state == 3) {
         if (messageWindow->unknown_998_ == 0) return;
         EnablePlayerControl_020397c0(object);
         func_02039758(object, 0);
-        func_ov017_021b6f9c(battleManager);
+        TearDownBattle_ov017_021b6f9c(battleManager);
         battleManager->isFinished_1_ = 1;
     } else if (state == 1) {
         if (*(unsigned char*)(gameResources + 0x4000 + SCENE_EVENT_FLAG_021b790c) != 0) {
-            func_ov017_021b6f9c(battleManager);
+            TearDownBattle_ov017_021b6f9c(battleManager);
             battleManager->isFinished_1_ = 1;
         }
         int departedPlayerIndex = RemoveDepartedPlayer_ov017_02195658(gameResources);

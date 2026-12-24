@@ -8,16 +8,16 @@
 
 struct MenuGrid_ov004_02153e20 {
     char unknown_0_[0x5c];
-    short unknown_5c_;
-    short unknown_5e_;
+    short page_5c_;
+    short pageCount_5e_;
 };
 
 struct Struct_ov004_02166bd8 {
     char unknown_0_[0x3a];
-    unsigned char unknown_3a_;
+    unsigned char isShortenedUnderWindow_3a_;
     char unknown_3b_[9];
-    short unknown_44_;
-    short unknown_46_;
+    short oamCount_44_;
+    short oamCountUnderWindow_46_;
 };
 
 struct QuestManager_02065990_3 {
@@ -26,19 +26,19 @@ struct QuestManager_02065990_3 {
 };
 
 struct Struct_ov004_02166bd8_2 {
-    short unknown_0_;
-    unsigned short unknown_2_0_ : 2;
-    unsigned short unknown_2_2_ : 1;
+    short questNumber_0_;
+    unsigned short questState_2_0_ : 2;
+    unsigned short isExtraQuest_2_2_ : 1;
     unsigned short unknown_2_3_ : 1;
     unsigned short unknown_2_4_ : 1;
     unsigned short unknown_2_5_ : 11;
-    char unknown_4_[4];
-    Struct_ov004_02166bd8_2* unknown_8_;
+    char numberText_4_[4];
+    Struct_ov004_02166bd8_2* pNext_8_;
 };
 
 struct Struct_ov004_02166bd8_3 {
     int unknown_0_;
-    const char* unknown_4_;
+    const char* pTitle_4_;
 };
 
 struct QuestMessageList_0208bf78_5 {
@@ -47,8 +47,8 @@ struct QuestMessageList_0208bf78_5 {
 
 struct Struct_ov004_02166bd8_4 {
     char unknown_0_[8];
-    Struct_ov004_02166bd8_2* unknown_8_;
-    QuestMessageList_0208bf78_5 unknown_c_;
+    Struct_ov004_02166bd8_2* pFirstShownQuest_8_;
+    QuestMessageList_0208bf78_5 questMessages_c_;
 };
 
 struct Struct_ov004_0217101c_3 {
@@ -108,160 +108,160 @@ static inline Struct_ov004_0215de9c* inline_ov004_02166bd8(Struct_ov004_0215de9c
 }
 #endif
 
-// USA: func_ov004_02166bd8
-// JPN: func_ov004_02166bd8
-extern "C" ARM int func_ov004_02166bd8(void* arg0) {
+// USA: RefreshQuestList_ov004_02166bd8
+// JPN: RefreshQuestList_ov004_02166bd8
+extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
     func_0205ec34();
-    func_ov004_02166608(arg0);
-    short var0 = 0;
-    short var1 = 1;
-    MenuGrid_ov004_02153e20* var2 = func_ov023_021f6524(arg0, 0x5b);
-    if (var2) {
-        var0 = var2->unknown_5c_;
-        var1 = var2->unknown_5e_;
+    func_ov004_02166608(menu);
+    short page = 0;
+    short pageCount = 1;
+    MenuGrid_ov004_02153e20* grid = func_ov023_021f6524(menu, 0x5b);
+    if (grid) {
+        page = grid->page_5c_;
+        pageCount = grid->pageCount_5e_;
     }
-    Struct_ov004_02166bd8_2* var3;
+    Struct_ov004_02166bd8_2* quest;
 #if defined(jpn)
-    Struct_ov004_02166bd8_4* var8 = gQuestList_ov004_0217101c.unknown_4_;
+    Struct_ov004_02166bd8_4* questList = gQuestList_ov004_0217101c.unknown_4_;
 #endif
-    int var4 = 0xbe;
-    int var5 = 0xc8;
-    int var6 = 0xd2;
-    int var7 = 0xdc;
+    int rowTextId = 0xbe;
+    int hiddenObjectId = 0xc8;
+    int stateIconId = 0xd2;
+    int secondIconId = 0xdc;
 #if !defined(jpn)
-    Struct_ov004_02166bd8_4* var8 = gQuestList_ov004_0217101c.unknown_0_;
+    Struct_ov004_02166bd8_4* questList = gQuestList_ov004_0217101c.unknown_0_;
 #endif
-    var3 = var8->unknown_8_;
-    short var9 = var0 * 8;
-    while (var3 && var9) {
-        var9--;
-        var3 = var3->unknown_8_;
+    quest = questList->pFirstShownQuest_8_;
+    short skipCount = page * 8;
+    while (quest && skipCount) {
+        skipCount--;
+        quest = quest->pNext_8_;
     }
-    QuestManager_02065990_3* var10 = GetQuestManager_02094d6c();
+    QuestManager_02065990_3* questManager = GetQuestManager_02094d6c();
     GetMessageWindow_020421a0();
 #if !defined(jpn)
-    unsigned char* var11 = var10->unknown_a8_;
+    unsigned char* var11 = questManager->unknown_a8_;
 #endif
-    for (short var12 = 0; var12 < 8; var4++, var5++, var6++, var7++, var12++) {
-        int var13 = 0;
-        func_ov023_021f65d4(arg0, var4, 8);
-        func_ov023_021f65d4(arg0, var5, 8);
-        func_ov023_021f65d4(arg0, var6, 8);
-        func_ov023_021f65d4(arg0, var7, 8);
-        if (var3) {
-            Struct_ov004_02166bd8_3* var14 = FindQuestMessage_0208d994(&var8->unknown_c_, var3->unknown_0_);
-            if (var14) {
-                var13 = 1;
-                SetMenuGridCell_ov023_021f9b30(var2, var4, (unsigned short)var12, 0);
-                int var15 = 0;
-                if (!var3->unknown_2_4_) {
+    for (short row = 0; row < 8; rowTextId++, hiddenObjectId++, stateIconId++, secondIconId++, row++) {
+        int isRowFilled = 0;
+        func_ov023_021f65d4(menu, rowTextId, 8);
+        func_ov023_021f65d4(menu, hiddenObjectId, 8);
+        func_ov023_021f65d4(menu, stateIconId, 8);
+        func_ov023_021f65d4(menu, secondIconId, 8);
+        if (quest) {
+            Struct_ov004_02166bd8_3* questMessage = FindQuestMessage_0208d994(&questList->questMessages_c_, quest->questNumber_0_);
+            if (questMessage) {
+                isRowFilled = 1;
+                SetMenuGridCell_ov023_021f9b30(grid, rowTextId, (unsigned short)row, 0);
+                int isSecondIconShown = 0;
+                if (!quest->unknown_2_4_) {
 #if defined(jpn)
-                    Struct_ov004_0215de9c* var25 = inline_ov004_02166bd8(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), var7));
-                    Struct_ov004_0215de9c* var16 = (var25 == NULL) ? NULL : var25->inline_ov004_02166bd8_2(6);
-                    func_ov023_021fa62c(var16, 0x40004000);
-                    func_ov023_021fa634(var16, -1);
-                    if (var12 >= 1 && var12 <= 3)
-                        func_ov023_021fa634(var16, 0x4000);
+                    Struct_ov004_0215de9c* var25 = inline_ov004_02166bd8(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), secondIconId));
+                    Struct_ov004_0215de9c* secondIcon = (var25 == NULL) ? NULL : var25->inline_ov004_02166bd8_2(6);
+                    func_ov023_021fa62c(secondIcon, 0x40004000);
+                    func_ov023_021fa634(secondIcon, -1);
+                    if (row >= 1 && row <= 3)
+                        func_ov023_021fa634(secondIcon, 0x4000);
 #else
-                    Struct_ov004_02166bd8* var16 = func_ov004_02165ea4(arg0, var7, 6);
-                    var16->unknown_44_ = 4;
-                    var16->unknown_46_ = 0;
-                    var16->unknown_3a_ = (var12 != 0);
-                    if (var12 >= 1 && var12 <= 3) {
-                        int var17 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
-                        int var18 = 2;
-                        switch (var17) {
+                    Struct_ov004_02166bd8* secondIcon = func_ov004_02165ea4(menu, secondIconId, 6);
+                    secondIcon->oamCount_44_ = 4;
+                    secondIcon->oamCountUnderWindow_46_ = 0;
+                    secondIcon->isShortenedUnderWindow_3a_ = (row != 0);
+                    if (row >= 1 && row <= 3) {
+                        int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
+                        int oamCountUnderWindow = 2;
+                        switch (language) {
                         case 4:
-                            var18 = 3;
+                            oamCountUnderWindow = 3;
                             break;
                         case 3:
-                            var18 = 1;
+                            oamCountUnderWindow = 1;
                             break;
                         case 5:
-                            var18 = 3;
+                            oamCountUnderWindow = 3;
                             break;
                         }
-                        var16->unknown_46_ = var18;
+                        secondIcon->oamCountUnderWindow_46_ = oamCountUnderWindow;
                     }
 #endif
-                    var15 = 1;
+                    isSecondIconShown = 1;
                 }
 #if defined(jpn)
-                unsigned short var21 = 5;
+                unsigned short metatileIndex = 5;
                 unsigned short var24 = 0xf;
-                unsigned int var19 = GetQuestIdByNumber_020965ac(var10, (unsigned char)var3->unknown_0_);
-                int var20 = IsQuestBitSet_02096100((int)var10, var10->unknown_a8_ + 0x400, var19);
-                if (var3->unknown_2_2_ && !var20)
-                    var21 = 10;
-                const char* var22 = var14->unknown_4_;
-                switch (var3->unknown_2_0_) {
+                unsigned int questId = GetQuestIdByNumber_020965ac(questManager, (unsigned char)quest->questNumber_0_);
+                int isQuestAccepted = IsQuestBitSet_02096100((int)questManager, questManager->unknown_a8_ + 0x400, questId);
+                if (quest->isExtraQuest_2_2_ && !isQuestAccepted)
+                    metatileIndex = 10;
+                const char* title = questMessage->pTitle_4_;
+                switch (quest->questState_2_0_) {
                 case 0:
                 case 1:
-                    var21 = 5;
-                    if (!var20)
-                        var22 = data_ov004_02170e59;
+                    metatileIndex = 5;
+                    if (!isQuestAccepted)
+                        title = data_ov004_02170e59;
                     break;
                 case 2:
-                    var21 = 6;
+                    metatileIndex = 6;
                     var24 = 0xd;
                     break;
                 case 3:
-                    var21 = 7;
+                    metatileIndex = 7;
                     var24 = 9;
                     break;
                 }
 #else
-                unsigned int var19 = GetQuestIdByNumber_020965ac(var10, (unsigned char)var3->unknown_0_);
-                int var20 = IsQuestBitSet_02096100((int)var10, var11 + 0x400, var19);
-                int var21 = 10;
-                const char* var22 = var14->unknown_4_;
-                switch (var3->unknown_2_0_) {
+                unsigned int questId = GetQuestIdByNumber_020965ac(questManager, (unsigned char)quest->questNumber_0_);
+                int isQuestAccepted = IsQuestBitSet_02096100((int)questManager, var11 + 0x400, questId);
+                int metatileIndex = 10;
+                const char* title = questMessage->pTitle_4_;
+                switch (quest->questState_2_0_) {
                 case 0:
                 case 1:
-                    if (!var20)
-                        var22 = FindMenuObjectString_ov023_021f63ac(arg0, 3, 10);
+                    if (!isQuestAccepted)
+                        title = FindMenuObjectString_ov023_021f63ac(menu, 3, 10);
                     break;
                 case 2:
-                    var21 = 11;
+                    metatileIndex = 11;
                     break;
                 case 3:
-                    var21 = 12;
+                    metatileIndex = 12;
                     break;
                 }
 #endif
 #if defined(jpn)
-                char* var23 = gQuestList_ov004_0217101c.unknown_0_[var12];
+                char* rowText = gQuestList_ov004_0217101c.unknown_0_[row];
 #else
-                char* var23 = gQuestList_ov004_0217101c.unknown_4_[var12];
+                char* rowText = gQuestList_ov004_0217101c.unknown_4_[row];
 #endif
-                memset(var23, 0, 0x80);
+                memset(rowText, 0, 0x80);
 #if defined(jpn)
-                AppendText_02042058(var23, var3->unknown_4_);
-                AppendXPositionTag_02041a28(var23, 0x30);
+                AppendText_02042058(rowText, quest->numberText_4_);
+                AppendXPositionTag_02041a28(rowText, 0x30);
 #else
-                AppendXPositionTag_02041a28(var23, 0x1c);
-                AppendText_02042058(var23, var3->unknown_4_);
-                AppendXPositionTag_02041a28(var23, 0x2e);
+                AppendXPositionTag_02041a28(rowText, 0x1c);
+                AppendText_02042058(rowText, quest->numberText_4_);
+                AppendXPositionTag_02041a28(rowText, 0x2e);
 #endif
-                if (var22)
-                    AppendText_02042058(var23, var22);
-                func_ov023_021f63f8(arg0, var4, var23, 0xf);
+                if (title)
+                    AppendText_02042058(rowText, title);
+                func_ov023_021f63f8(menu, rowTextId, rowText, 0xf);
 #if defined(jpn)
-                SetMenuTextLabelStringId_ov023_021f645c(arg0, var6, var21, var24);
+                SetMenuTextLabelStringId_ov023_021f645c(menu, stateIconId, metatileIndex, var24);
 #else
-                func_ov004_02165ea4(arg0, var6, var21)->unknown_3a_ = 0;
+                func_ov004_02165ea4(menu, stateIconId, metatileIndex)->isShortenedUnderWindow_3a_ = 0;
 #endif
-                func_ov023_021f6600(arg0, var4, 8);
-                func_ov023_021f6600(arg0, var6, 8);
-                if (var15)
-                    func_ov023_021f6600(arg0, var7, 8);
+                func_ov023_021f6600(menu, rowTextId, 8);
+                func_ov023_021f6600(menu, stateIconId, 8);
+                if (isSecondIconShown)
+                    func_ov023_021f6600(menu, secondIconId, 8);
             }
-            var3 = var3->unknown_8_;
+            quest = quest->pNext_8_;
         }
-        if (!var13)
-            SetMenuGridCell_ov023_021f9b30(var2, 0, (unsigned short)var12, 0);
+        if (!isRowFilled)
+            SetMenuGridCell_ov023_021f9b30(grid, 0, (unsigned short)row, 0);
     }
-    func_ov023_021f9d14(var2, arg0);
-    SetMenuWindowPageNumbers_ov023_021f6630((int)arg0, 0x17, var0, var1);
+    func_ov023_021f9d14(grid, menu);
+    SetMenuWindowPageNumbers_ov023_021f6630((int)menu, 0x17, page, pageCount);
     return 0;
 }

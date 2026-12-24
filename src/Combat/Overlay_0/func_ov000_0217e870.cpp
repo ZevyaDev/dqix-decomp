@@ -54,7 +54,7 @@ extern "C" void func_ov000_02170db0(Struct_ov000_0217e870*);
 extern "C" int func_ov000_0217c5f4(void*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" void func_ov000_0217c638(Struct_ov004_021707e8*, int, int);
-extern "C" void func_ov000_02177038(Struct_ov004_021707e8*, Struct_ov000_0217e870*, int, int, int);
+extern "C" void UpdateBattleMenuWindowText_ov000_02177038(Struct_ov004_021707e8*, Struct_ov000_0217e870*, int, int, int);
 
 // USA: func_ov000_0217e870
 extern "C" ARM void func_ov000_0217e870(Struct_ov004_021707e8* arg0, int arg1, int arg2) {
@@ -107,5 +107,5 @@ extern "C" ARM void func_ov000_0217e870(Struct_ov004_021707e8* arg0, int arg1, i
         arg0->unknown_1d79_ = 0;
         RebuildBattleMenuWindowText_ov000_02176e3c(arg0, var10, 0x17, G02184294(1), G02184294(0), 0);
     }
-    func_ov000_02177038(arg0, var2, 0x19, arg1, arg2);
+    UpdateBattleMenuWindowText_ov000_02177038(arg0, var2, 0x19, arg1, arg2);
 }

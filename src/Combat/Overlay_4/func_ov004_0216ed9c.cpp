@@ -72,7 +72,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" Struct_ov004_0216ed9c_3* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
 extern "C" void func_ov023_021fb27c(void* arg0, unsigned short arg1);
-extern "C" void func_ov017_021b1e24(void* arg0, void* arg1);
+extern "C" void UpdateWirelessTask_ov017_021b1e24(void* wirelessTask, void* queue);
 extern "C" int func_ov017_021b1fd4(void* arg0);
 extern "C" void func_ov023_021fa078(void* arg0, void* arg1, unsigned short arg2, Struct_ov004_0216ed9c_2* arg3, int arg4, int arg5);
 extern "C" unsigned char func_ov017_021b2024(Struct_ov004_021583a8_4* arg0);
@@ -118,7 +118,7 @@ extern "C" ARM int func_ov004_0216ed9c(void* arg0) {
             var0 = 0;
         }
         func_ov023_021fb27c(var0, var8 + 8);
-        func_ov017_021b1e24(var4, var3);
+        UpdateWirelessTask_ov017_021b1e24(var4, var3);
         {
             int var9;
             Struct_ov004_0216ed9c_4* var10;

@@ -94,9 +94,9 @@ extern "C" void UpdateSceneBrightness_ov020_0218d644(void* scene);
 extern "C" void UpdateSceneTimer_ov020_0218d854(void* scene);
 extern "C" void func_ov020_0218c7bc(int, int, int, int, int);
 extern "C" void func_ov020_0218cd98(void* arg0);
-extern "C" void func_ov020_0218cf8c(void* arg0);
-extern "C" void func_ov020_0218d32c(void* arg0, int arg1);
-extern "C" void func_ov020_0218c98c(void* arg0);
+extern "C" void LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(void* scene);
+extern "C" void LoadCompanyLogo_ov020_0218d32c(void* scene, int isSquareEnixLogo);
+extern "C" void LoadBootMenuBackgrounds_ov020_0218c98c(void* scene);
 extern "C" void func_ov020_0218c7f0(char* arg0, int arg1, int arg2);
 extern "C" void func_ov020_0218c840(void* arg0);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
@@ -452,7 +452,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
     if (GetGameMode_0200fb9c((char*)gameState) == 6) {
         if (GetTitleState_0201201c(gameState) == 0) {
 #if defined(jpn)
-            func_ov020_0218cf8c(scene);
+            LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(scene);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
             scene->timerMs_4e4_ = 2000;
@@ -482,7 +482,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
             scene->timerMs_4e4_ = 1000;
             WAIT_TIMER(scene)
 
-            func_ov020_0218d32c(scene, 0);
+            LoadCompanyLogo_ov020_0218d32c(scene, 0);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
             SetSceneSubBrightnessWithDurationMs_ov020_0218d800((Struct_ov020_0218b710_2*)(scene), 0, 1500);
@@ -527,7 +527,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
             scene->timerMs_4e4_ = 1000;
             WAIT_TIMER(scene)
 
-            func_ov020_0218cf8c(scene);
+            LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(scene);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
             START_FADE(scene, 0, 1500);
@@ -550,7 +550,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
             scene->timerMs_4e4_ = 1000;
             WAIT_TIMER(scene)
 
-            func_ov020_0218d32c(scene, 0);
+            LoadCompanyLogo_ov020_0218d32c(scene, 0);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
             START_FADE(scene, 0, 1500);
@@ -578,7 +578,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         SetTitleIdleTimeoutEnabled_02012028(gameState, 1);
     } else {
         SetTitleState_02012010(gameState, 0);
-        func_ov020_0218c98c(scene);
+        LoadBootMenuBackgrounds_ov020_0218c98c(scene);
         TurnOnMainDisplay_020c38d4();
         *(volatile unsigned int*)0x4001000 |= 0x10000;
         ClearMessageGlyphs_02045cac((MessageWindow_02045cac*)messageWindow);

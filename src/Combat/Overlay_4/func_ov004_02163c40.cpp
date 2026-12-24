@@ -33,7 +33,7 @@ extern "C" Struct_ov004_02163c40_2* FindMenuObjectById_ov023_021f6880(void*, int
 extern "C" short func_ov023_021f6f10(void*);
 extern "C" void func_ov023_021f6680(void*, int);
 extern "C" void func_ov023_021f6600(void*, int, int);
-extern "C" void func_ov004_02164084(void*);
+extern "C" void RefreshTreasureMapList_ov004_02164084(void*);
 
 // USA: func_ov004_02163c40
 // JPN: 0x02164150.
@@ -139,6 +139,6 @@ extern "C" ARM int func_ov004_02163c40(void* arg0) {
     func_ov023_021f6680(arg0, 0x16);
     func_ov023_021f6600(arg0, 0x16, 8);
 #endif
-    func_ov004_02164084(arg0);
+    RefreshTreasureMapList_ov004_02164084(arg0);
     return 0;
 }

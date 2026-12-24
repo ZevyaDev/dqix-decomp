@@ -53,7 +53,7 @@ extern "C" {
 bool IsLocalWirelessHostDisconnected_ov017_021959b4();
 void func_ov003_02174550(Struct_ov003_021745fc_2* arg0);
 void func_ov003_021749f0(Struct_ov003_021745fc_2* arg0);
-void func_ov003_021760cc(Struct_ov003_021745fc_2* arg0);
+void UpdateShopMessage_ov003_021760cc(Struct_ov003_021745fc_2* shop);
 void UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 int UpdateMenuLayoutCursor_020800fc(Struct_ov003_021745fc* menuLayout, short* cursorTextId, short currentTextId, unsigned short key, unsigned char, bool);
 void OpenMenuLayoutWindow_020813ec(Struct_ov003_021745fc* menuLayout, short windowId);
@@ -83,7 +83,7 @@ extern "C" ARM bool func_ov003_021745fc(Struct_ov003_021745fc_2* arg0, int arg1)
 
     if (arg0->unknown_103e_ != 0) {
         if (arg0->unknown_1036_ >= 0) {
-            func_ov003_021760cc(arg0);
+            UpdateShopMessage_ov003_021760cc(arg0);
             return false;
         }
 #if defined(jpn)

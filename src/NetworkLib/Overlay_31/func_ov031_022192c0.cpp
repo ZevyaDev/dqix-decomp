@@ -9,57 +9,57 @@ typedef void (*Type_ov031_022192c0_2)(const char* tag, void* p, int flags);
 
 struct Struct_ov031_022192c0_2 {
     char unknown_0_[0x1004];
-    int unknown_1004_;
+    int errorCode_1004_;
     char unknown_1008_[0x1108 - 0x1008];
-    Type_ov031_022192c0 unknown_1108_;
-    Type_ov031_022192c0_2 unknown_110c_;
+    Type_ov031_022192c0 pAllocate_1108_;
+    Type_ov031_022192c0_2 pFree_110c_;
     char unknown_1110_[0x1114 - 0x1110];
-    char* unknown_1114_;
-    char* unknown_1118_;
+    char* pRedirectReply_1114_;
+    char* pHotSpotReply_1118_;
 };
 
 struct Struct_ov031_022192c0_3 {
     char unknown_0_[0x1020];
-    int unknown_1020_;
+    int status_1020_;
     char unknown_1024_[0x112c - 0x1024];
-    int unknown_112c_;
+    int serverAddress_112c_;
     char unknown_1130_[0x1a08 - 0x1130];
-    char* unknown_1a08_;
+    char* pResponseText_1a08_;
     char unknown_1a0c_[0x1b38 - 0x1a0c];
-    ProcessorContext unknown_1b38_;
+    ProcessorContext context_1b38_;
 };
 
 struct Struct_ov031_0224e624 {
-    const char* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    Type_ov031_022192c0 unknown_c_;
-    Type_ov031_022192c0_2 unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
+    const char* pURL_0_;
+    int isGetRequest_4_;
+    int responseBufferSize_8_;
+    Type_ov031_022192c0 pAllocate_c_;
+    Type_ov031_022192c0_2 pFree_10_;
+    int isNonReleaseServer_14_;
+    int timeout_18_;
 };
 
 struct Struct_ov031_0224e60c_3 {
-    Struct_ov031_022192c0_2* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    Struct_ov031_022192c0_2* pTestState_0_;
+    int isRedirected_4_;
+    int serverAddress_8_;
     int unknown_c_;
     int unknown_10_;
-    Struct_ov031_022192c0_3* unknown_14_;
-    Struct_ov031_0224e624 unknown_18_;
+    Struct_ov031_022192c0_3* pRequest_14_;
+    Struct_ov031_0224e624 requestSettings_18_;
 };
 
 struct Struct_ov031_0224e640 {
-    unsigned short unknown_0_;
+    unsigned short inGameName_0_;
     char unknown_2_[0x34 - 2];
-    unsigned char unknown_34_;
+    unsigned char gsbrcd_34_;
     char unknown_35_[0x40 - 0x35];
-    Type_ov031_022192c0 unknown_40_;
-    Type_ov031_022192c0_2 unknown_44_;
+    Type_ov031_022192c0 pAllocate_40_;
+    Type_ov031_022192c0_2 pFree_44_;
 };
 
 struct Struct_ov031_022192c0 {
-    unsigned long long unknown_0_;
+    unsigned long long userId_0_;
     int unknown_8_[3];
 };
 
@@ -119,135 +119,135 @@ extern char gWaitFreeDebugLabel_ov031_0224a1b8[];
 
 #define FAIL(code)                          \
     {                                       \
-        func_ov031_022183b4(G.unknown_14_);        \
+        func_ov031_022183b4(G.pRequest_14_);        \
         func_ov031_0221a1d4(code);          \
         goto done;                          \
     }
 
-// USA: func_ov031_022192c0
-extern "C" ARM void func_ov031_022192c0(void) {
-    int var0;
-    Type_ov031_022192c0 var1 = G.unknown_0_->unknown_1108_;
-    Type_ov031_022192c0_2 var2 = G.unknown_0_->unknown_110c_;
-    char* var3 = 0;
-    char* var4 = 0;
-    char* var5 = 0;
-    unsigned int var6 = 0;
-    char* var7;
-    int var8;
-    int var9;
-    unsigned int var10;
-    char* var11;
-    char* var12;
-    int var13;
-    int var14;
-    char* var15;
-    char* var16;
-    char* var17;
-    int var18[0x71];
-    char var19[0x94];
-    Struct_ov031_022192c0 var20;
-    char var21[4];
+// USA: RunConnectionTest_ov031_022192c0
+extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
+    int result;
+    Type_ov031_022192c0 allocate = G.pTestState_0_->pAllocate_1108_;
+    Type_ov031_022192c0_2 release = G.pTestState_0_->pFree_110c_;
+    char* url = 0;
+    char* postText = 0;
+    char* waitText = 0;
+    unsigned int noUserId = 0;
+    char* redirectReply;
+    int urlLength;
+    int postTextLength;
+    unsigned int waitTime;
+    char* redirectReplyCopy;
+    char* hotSpotReplyCopy;
+    int waitTextLength;
+    int returnCode;
+    char* savedHotSpotReply;
+    char* savedRedirectReply;
+    char* hotSpotReply;
+    int accountResult[0x71];
+    char loginInfo[0x94];
+    Struct_ov031_022192c0 credentials;
+    char returnCodeText[4];
 
     for (;;) {
-        G.unknown_18_.unknown_0_ = data_ov031_0224a010;
-        G.unknown_18_.unknown_4_ = 1;
-        G.unknown_18_.unknown_8_ = 0x1000;
-        G.unknown_18_.unknown_c_ = var1;
-        G.unknown_18_.unknown_10_ = var2;
-        G.unknown_18_.unknown_18_ = 20000;
-        G.unknown_0_->unknown_1004_ = -2;
-        if (func_ov031_02217c00(G.unknown_14_, &data_ov031_0224e624) != 0) FAIL(1);
-        if (func_ov031_02217d1c(G.unknown_14_) != 0) FAIL(1);
-        func_ov031_02217db4(G.unknown_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
-        if (G.unknown_14_->unknown_1b38_.uniqueID != 0) AwaitContextCompletion(&G.unknown_14_->unknown_1b38_);
-        switch (G.unknown_14_->unknown_1020_) {
+        G.requestSettings_18_.pURL_0_ = data_ov031_0224a010;
+        G.requestSettings_18_.isGetRequest_4_ = 1;
+        G.requestSettings_18_.responseBufferSize_8_ = 0x1000;
+        G.requestSettings_18_.pAllocate_c_ = allocate;
+        G.requestSettings_18_.pFree_10_ = release;
+        G.requestSettings_18_.timeout_18_ = 20000;
+        G.pTestState_0_->errorCode_1004_ = -2;
+        if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+        if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+        func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+        if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
+        switch (G.pRequest_14_->status_1020_) {
         case 2:
-            G.unknown_0_->unknown_1004_ = -1;
+            G.pTestState_0_->errorCode_1004_ = -1;
         default:
             FAIL(3);
         case 8:
             break;
         }
-        if (func_ov031_02218b8c(G.unknown_14_, 0) != 1) FAIL(2);
+        if (func_ov031_02218b8c(G.pRequest_14_, 0) != 1) FAIL(2);
 
-        var0 = ParseDecimal_02005a94(func_ov031_02218e2c(G.unknown_14_, gHTTPResultKey_ov031_0224a124));
+        result = ParseDecimal_02005a94(func_ov031_02218e2c(G.pRequest_14_, gHTTPResultKey_ov031_0224a124));
         if (gErrorNumber_020f3390 == 0x22) {
             func_ov031_0221a1d4(2);
             goto done;
         }
-        switch (var0) {
+        switch (result) {
         case 200:
-            G.unknown_8_ = G.unknown_14_->unknown_112c_;
+            G.serverAddress_8_ = G.pRequest_14_->serverAddress_112c_;
             break;
         case 302:
-            G.unknown_4_ = 1;
-            if (G.unknown_0_->unknown_1118_ != 0) {
-                G.unknown_0_->unknown_1004_ = -6;
-                func_ov031_022183b4(G.unknown_14_);
-                G.unknown_18_.unknown_0_ = data_ov031_02249b54;
-                G.unknown_18_.unknown_4_ = 0;
-                G.unknown_18_.unknown_8_ = 0x200;
-                G.unknown_18_.unknown_c_ = var1;
-                G.unknown_18_.unknown_10_ = var2;
-                G.unknown_18_.unknown_18_ = 20000;
-                if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.unknown_18_.unknown_14_ = 1;
-                if (func_ov031_02217c00(G.unknown_14_, &data_ov031_0224e624) != 0) FAIL(1);
-                if (func_ov031_022175dc(var19) == 0 || func_ov031_022178b4(G.unknown_14_, var19, 1) == 0) FAIL(8);
-                if (func_ov031_02218604(G.unknown_14_, gActionKey_ov031_0224a150, gMessageActionValue_ov031_0224a158, 7) != 0 ||
-                    (var15 = G.unknown_0_->unknown_1118_,
-                     func_ov031_02218604(G.unknown_14_, gHotSpotResponseKey_ov031_0224a160, var15, strlen(var15)) != 0)) FAIL(8);
-                var2(gHotSpotReplyFreeDebugLabel_ov031_0224a088, G.unknown_0_->unknown_1118_, 0);
-                G.unknown_0_->unknown_1118_ = 0;
-                if (func_ov031_02217d1c(G.unknown_14_) != 0) FAIL(1);
-                func_ov031_02217db4(G.unknown_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
-                if (G.unknown_14_->unknown_1b38_.uniqueID != 0) AwaitContextCompletion(&G.unknown_14_->unknown_1b38_);
-                switch (G.unknown_14_->unknown_1020_) {
+            G.isRedirected_4_ = 1;
+            if (G.pTestState_0_->pHotSpotReply_1118_ != 0) {
+                G.pTestState_0_->errorCode_1004_ = -6;
+                func_ov031_022183b4(G.pRequest_14_);
+                G.requestSettings_18_.pURL_0_ = data_ov031_02249b54;
+                G.requestSettings_18_.isGetRequest_4_ = 0;
+                G.requestSettings_18_.responseBufferSize_8_ = 0x200;
+                G.requestSettings_18_.pAllocate_c_ = allocate;
+                G.requestSettings_18_.pFree_10_ = release;
+                G.requestSettings_18_.timeout_18_ = 20000;
+                if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
+                if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+                if (func_ov031_022175dc(loginInfo) == 0 || func_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
+                if (func_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, gMessageActionValue_ov031_0224a158, 7) != 0 ||
+                    (savedHotSpotReply = G.pTestState_0_->pHotSpotReply_1118_,
+                     func_ov031_02218604(G.pRequest_14_, gHotSpotResponseKey_ov031_0224a160, savedHotSpotReply, strlen(savedHotSpotReply)) != 0)) FAIL(8);
+                release(gHotSpotReplyFreeDebugLabel_ov031_0224a088, G.pTestState_0_->pHotSpotReply_1118_, 0);
+                G.pTestState_0_->pHotSpotReply_1118_ = 0;
+                if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+                func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+                if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
+                switch (G.pRequest_14_->status_1020_) {
                 case 2:
-                    G.unknown_0_->unknown_1004_ = -1;
+                    G.pTestState_0_->errorCode_1004_ = -1;
                 default:
                     FAIL(3);
                 case 8:
                     FAIL(7);
                 }
             } else {
-                var7 = G.unknown_14_->unknown_1a08_;
-                if (var7 == 0) FAIL(2);
-                G.unknown_0_->unknown_1114_ = (char*)var1(gRedirectReplyAllocDebugLabel_ov031_0224a0bc, strlen(var7) + 1);
-                var11 = G.unknown_0_->unknown_1114_;
-                if (var11 == 0) FAIL(4);
-                strncpy(var11, var7, strlen(var7) + 1);
+                redirectReply = G.pRequest_14_->pResponseText_1a08_;
+                if (redirectReply == 0) FAIL(2);
+                G.pTestState_0_->pRedirectReply_1114_ = (char*)allocate(gRedirectReplyAllocDebugLabel_ov031_0224a0bc, strlen(redirectReply) + 1);
+                redirectReplyCopy = G.pTestState_0_->pRedirectReply_1114_;
+                if (redirectReplyCopy == 0) FAIL(4);
+                strncpy(redirectReplyCopy, redirectReply, strlen(redirectReply) + 1);
             }
             break;
         default:
             FAIL(10);
         }
 
-        func_ov031_022183b4(G.unknown_14_);
-        UnpackWifiCredentials_ov031_0221ae00(&var20);
-        if (var20.unknown_0_ == var6) {
-            G.unknown_0_->unknown_1004_ = -3;
-            data_ov031_0224e640.unknown_0_ = 0;
-            data_ov031_0224e640.unknown_34_ = 0;
-            data_ov031_0224e640.unknown_40_ = G.unknown_0_->unknown_1108_;
-            data_ov031_0224e640.unknown_44_ = G.unknown_0_->unknown_110c_;
-            if (func_ov031_022167c8(&data_ov031_0224e640, G.unknown_14_) != 0) {
+        func_ov031_022183b4(G.pRequest_14_);
+        UnpackWifiCredentials_ov031_0221ae00(&credentials);
+        if (credentials.userId_0_ == noUserId) {
+            G.pTestState_0_->errorCode_1004_ = -3;
+            data_ov031_0224e640.inGameName_0_ = 0;
+            data_ov031_0224e640.gsbrcd_34_ = 0;
+            data_ov031_0224e640.pAllocate_40_ = G.pTestState_0_->pAllocate_1108_;
+            data_ov031_0224e640.pFree_44_ = G.pTestState_0_->pFree_110c_;
+            if (func_ov031_022167c8(&data_ov031_0224e640, G.pRequest_14_) != 0) {
                 func_ov031_0221a1d4(5);
                 goto done;
             }
             func_ov031_02216a84();
             if (func_ov031_02216ab4() != 0x15) {
                 if (func_ov031_02216ab4() == 9) {
-                    G.unknown_0_->unknown_1004_ = -1;
+                    G.pTestState_0_->errorCode_1004_ = -1;
                 } else {
-                    func_ov031_02216b00(var18);
-                    if (G.unknown_c_ == 1 && (var18[0] == (int)0xffffa4fa || func_ov031_02216ab4() == 0xb)) {
-                        G.unknown_0_->unknown_1004_ = 0;
+                    func_ov031_02216b00(accountResult);
+                    if (G.unknown_c_ == 1 && (accountResult[0] == (int)0xffffa4fa || func_ov031_02216ab4() == 0xb)) {
+                        G.pTestState_0_->errorCode_1004_ = 0;
                         func_ov031_02216a2c();
                         func_ov031_0221a1d4(0xb);
                         goto done;
                     }
-                    G.unknown_0_->unknown_1004_ = var18[0];
+                    G.pTestState_0_->errorCode_1004_ = accountResult[0];
                 }
                 func_ov031_02216a2c();
                 func_ov031_0221a1d4(6);
@@ -255,55 +255,55 @@ extern "C" ARM void func_ov031_022192c0(void) {
             }
             func_ov031_02216a2c();
         }
-        if (var0 == 200) {
-            G.unknown_0_->unknown_1004_ = 0;
+        if (result == 200) {
+            G.pTestState_0_->errorCode_1004_ = 0;
             func_ov031_0221a1d4(0xb);
             goto done;
         }
 
-        G.unknown_0_->unknown_1004_ = -4;
-        G.unknown_18_.unknown_0_ = data_ov031_02249b54;
-        G.unknown_18_.unknown_4_ = 0;
-        G.unknown_18_.unknown_8_ = 0x1000;
-        G.unknown_18_.unknown_c_ = var1;
-        G.unknown_18_.unknown_10_ = var2;
-        G.unknown_18_.unknown_18_ = 40000;
-        if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.unknown_18_.unknown_14_ = 1;
-        if (func_ov031_02217c00(G.unknown_14_, &data_ov031_0224e624) != 0) FAIL(1);
-        if (func_ov031_022175dc(var19) == 0 || func_ov031_022178b4(G.unknown_14_, var19, 1) == 0) FAIL(8);
-        if (func_ov031_02218604(G.unknown_14_, gActionKey_ov031_0224a150, data_ov031_0224a170, 5) != 0 ||
-            (var16 = G.unknown_0_->unknown_1114_,
-             func_ov031_02218604(G.unknown_14_, gHTMLKey_ov031_0224a178, var16, strlen(var16)) != 0)) FAIL(8);
-        var2(gRedirectReplyFreeDebugLabel_ov031_0224a06c, G.unknown_0_->unknown_1114_, 0);
-        G.unknown_0_->unknown_1114_ = 0;
-        if (func_ov031_02217d1c(G.unknown_14_) != 0) FAIL(1);
-        func_ov031_02217db4(G.unknown_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
-        if (G.unknown_14_->unknown_1b38_.uniqueID != 0) AwaitContextCompletion(&G.unknown_14_->unknown_1b38_);
-        switch (G.unknown_14_->unknown_1020_) {
+        G.pTestState_0_->errorCode_1004_ = -4;
+        G.requestSettings_18_.pURL_0_ = data_ov031_02249b54;
+        G.requestSettings_18_.isGetRequest_4_ = 0;
+        G.requestSettings_18_.responseBufferSize_8_ = 0x1000;
+        G.requestSettings_18_.pAllocate_c_ = allocate;
+        G.requestSettings_18_.pFree_10_ = release;
+        G.requestSettings_18_.timeout_18_ = 40000;
+        if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
+        if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+        if (func_ov031_022175dc(loginInfo) == 0 || func_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
+        if (func_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, data_ov031_0224a170, 5) != 0 ||
+            (savedRedirectReply = G.pTestState_0_->pRedirectReply_1114_,
+             func_ov031_02218604(G.pRequest_14_, gHTMLKey_ov031_0224a178, savedRedirectReply, strlen(savedRedirectReply)) != 0)) FAIL(8);
+        release(gRedirectReplyFreeDebugLabel_ov031_0224a06c, G.pTestState_0_->pRedirectReply_1114_, 0);
+        G.pTestState_0_->pRedirectReply_1114_ = 0;
+        if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+        func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+        if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
+        switch (G.pRequest_14_->status_1020_) {
         case 3:
-            func_ov031_022183b4(G.unknown_14_);
+            func_ov031_022183b4(G.pRequest_14_);
             if (G.unknown_c_ == 1) {
-                G.unknown_0_->unknown_1004_ = 0;
+                G.pTestState_0_->errorCode_1004_ = 0;
                 func_ov031_0221a1d4(0xb);
             } else {
                 func_ov031_0221a1d4(3);
             }
             goto done;
         case 2:
-            G.unknown_0_->unknown_1004_ = -1;
+            G.pTestState_0_->errorCode_1004_ = -1;
         default:
             FAIL(3);
         case 8:
             break;
         }
-        if (func_ov031_02218b8c(G.unknown_14_, 0) != 1) FAIL(2);
+        if (func_ov031_02218b8c(G.pRequest_14_, 0) != 1) FAIL(2);
 
-        var0 = ParseDecimal_02005a94(func_ov031_02218e2c(G.unknown_14_, gHTTPResultKey_ov031_0224a124));
+        result = ParseDecimal_02005a94(func_ov031_02218e2c(G.pRequest_14_, gHTTPResultKey_ov031_0224a124));
         if (gErrorNumber_020f3390 == 0x22) FAIL(2);
-        if (var0 != 200) {
-            func_ov031_022183b4(G.unknown_14_);
-            if (G.unknown_c_ == 1 && var0 == 302) {
-                G.unknown_0_->unknown_1004_ = 0;
+        if (result != 200) {
+            func_ov031_022183b4(G.pRequest_14_);
+            if (G.unknown_c_ == 1 && result == 302) {
+                G.pTestState_0_->errorCode_1004_ = 0;
                 func_ov031_0221a1d4(0xb);
             } else {
                 func_ov031_0221a1d4(2);
@@ -311,81 +311,81 @@ extern "C" ARM void func_ov031_022192c0(void) {
             goto done;
         }
 
-        if (func_ov031_02218e84(G.unknown_14_, (int)gReturnCodeKey_ov031_0224a180, var21, 4) <= 0) FAIL(9);
-        var14 = ParseDecimal_02005a94(var21);
+        if (func_ov031_02218e84(G.pRequest_14_, (int)gReturnCodeKey_ov031_0224a180, returnCodeText, 4) <= 0) FAIL(9);
+        returnCode = ParseDecimal_02005a94(returnCodeText);
         if (gErrorNumber_020f3390 == 0x22) FAIL(9);
-        if (G.unknown_c_ == 1 && var14 == 0x72) {
-            G.unknown_0_->unknown_1004_ = 0;
+        if (G.unknown_c_ == 1 && returnCode == 0x72) {
+            G.pTestState_0_->errorCode_1004_ = 0;
             func_ov031_0221a1d4(0xb);
             goto done;
         }
-        if (var14 >= 100) FAIL(6);
+        if (returnCode >= 100) FAIL(6);
 
-        var8 = func_ov031_02218e84(G.unknown_14_, (int)gURLKey_ov031_0224a18c, 0, 0);
-        if (var8 <= 0) FAIL(9);
-        var9 = func_ov031_02218e84(G.unknown_14_, (int)gDataKey_ov031_0224a190, 0, 0);
-        if (var9 <= 0) FAIL(9);
-        var13 = func_ov031_02218e84(G.unknown_14_, (int)data_ov031_0224a198, 0, 0);
-        var3 = (char*)var1(gURLAllocDebugLabel_ov031_0224a0d8, var8 + 1);
-        if (var3 == 0) FAIL(4);
-        var4 = (char*)var1(gDataAllocDebugLabel_ov031_0224a0e4, var9 + 1);
-        if (var4 == 0) FAIL(4);
-        if (var13 > 0) {
-            var5 = (char*)var1(gWaitAllocDebugLabel_ov031_0224a0f4, var13 + 1);
-            if (var5 == 0) FAIL(4);
+        urlLength = func_ov031_02218e84(G.pRequest_14_, (int)gURLKey_ov031_0224a18c, 0, 0);
+        if (urlLength <= 0) FAIL(9);
+        postTextLength = func_ov031_02218e84(G.pRequest_14_, (int)gDataKey_ov031_0224a190, 0, 0);
+        if (postTextLength <= 0) FAIL(9);
+        waitTextLength = func_ov031_02218e84(G.pRequest_14_, (int)data_ov031_0224a198, 0, 0);
+        url = (char*)allocate(gURLAllocDebugLabel_ov031_0224a0d8, urlLength + 1);
+        if (url == 0) FAIL(4);
+        postText = (char*)allocate(gDataAllocDebugLabel_ov031_0224a0e4, postTextLength + 1);
+        if (postText == 0) FAIL(4);
+        if (waitTextLength > 0) {
+            waitText = (char*)allocate(gWaitAllocDebugLabel_ov031_0224a0f4, waitTextLength + 1);
+            if (waitText == 0) FAIL(4);
         }
-        var0 = func_ov031_02218e84(G.unknown_14_, (int)gURLKey_ov031_0224a18c, var3, var8 + 1);
-        if (var0 < 0) FAIL(9);
-        var3[var0] = 0;
-        var0 = func_ov031_02218e84(G.unknown_14_, (int)gDataKey_ov031_0224a190, var4, var9 + 1);
-        if (var0 < 0) FAIL(9);
-        var4[var0] = 0;
-        var10 = 0;
-        if (var13 > 0) {
-            var0 = func_ov031_02218e84(G.unknown_14_, (int)data_ov031_0224a198, var5, var13 + 1);
-            if (var0 < 0) FAIL(9);
-            var5[var0] = 0;
-            var0 = ParseDecimal_02005a94(var5);
+        result = func_ov031_02218e84(G.pRequest_14_, (int)gURLKey_ov031_0224a18c, url, urlLength + 1);
+        if (result < 0) FAIL(9);
+        url[result] = 0;
+        result = func_ov031_02218e84(G.pRequest_14_, (int)gDataKey_ov031_0224a190, postText, postTextLength + 1);
+        if (result < 0) FAIL(9);
+        postText[result] = 0;
+        waitTime = 0;
+        if (waitTextLength > 0) {
+            result = func_ov031_02218e84(G.pRequest_14_, (int)data_ov031_0224a198, waitText, waitTextLength + 1);
+            if (result < 0) FAIL(9);
+            waitText[result] = 0;
+            result = ParseDecimal_02005a94(waitText);
             if (gErrorNumber_020f3390 == 0x22) FAIL(9);
-            var10 = var0 * 1000;
-            if ((int)var10 > 180000) var10 = 180000;
+            waitTime = result * 1000;
+            if ((int)waitTime > 180000) waitTime = 180000;
         }
-        func_ov031_022183b4(G.unknown_14_);
+        func_ov031_022183b4(G.pRequest_14_);
 
-        G.unknown_0_->unknown_1004_ = -5;
-        G.unknown_18_.unknown_0_ = var3;
-        G.unknown_18_.unknown_4_ = 0;
-        G.unknown_18_.unknown_8_ = 0x1000;
-        G.unknown_18_.unknown_c_ = var1;
-        G.unknown_18_.unknown_10_ = var2;
-        G.unknown_18_.unknown_18_ = 120000;
-        if (func_ov031_02217c00(G.unknown_14_, &data_ov031_0224e624) != 0) FAIL(1);
-        if (func_ov031_02218710(G.unknown_14_, var4) != 0) FAIL(8);
-        if (func_ov031_02217d1c(G.unknown_14_) != 0) FAIL(1);
-        func_ov031_02217db4(G.unknown_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
-        if (G.unknown_14_->unknown_1b38_.uniqueID != 0) AwaitContextCompletion(&G.unknown_14_->unknown_1b38_);
-        switch (G.unknown_14_->unknown_1020_) {
+        G.pTestState_0_->errorCode_1004_ = -5;
+        G.requestSettings_18_.pURL_0_ = url;
+        G.requestSettings_18_.isGetRequest_4_ = 0;
+        G.requestSettings_18_.responseBufferSize_8_ = 0x1000;
+        G.requestSettings_18_.pAllocate_c_ = allocate;
+        G.requestSettings_18_.pFree_10_ = release;
+        G.requestSettings_18_.timeout_18_ = 120000;
+        if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+        if (func_ov031_02218710(G.pRequest_14_, postText) != 0) FAIL(8);
+        if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+        func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+        if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
+        switch (G.pRequest_14_->status_1020_) {
         case 2:
-            G.unknown_0_->unknown_1004_ = -1;
+            G.pTestState_0_->errorCode_1004_ = -1;
         default:
             FAIL(3);
         case 8:
             break;
         }
-        if (func_ov031_02218b8c(G.unknown_14_, 1) != 1) FAIL(2);
-        var17 = G.unknown_14_->unknown_1a08_;
-        if (var17 == 0) FAIL(2);
-        G.unknown_0_->unknown_1118_ = (char*)var1(gHotSpotReplyAllocDebugLabel_ov031_0224a104, strlen(var17) + 1);
-        var12 = G.unknown_0_->unknown_1118_;
-        if (var12 == 0) FAIL(4);
-        strncpy(var12, var17, strlen(var17) + 1);
-        func_ov031_022183b4(G.unknown_14_);
-        SleepCurrentContext(var10);
+        if (func_ov031_02218b8c(G.pRequest_14_, 1) != 1) FAIL(2);
+        hotSpotReply = G.pRequest_14_->pResponseText_1a08_;
+        if (hotSpotReply == 0) FAIL(2);
+        G.pTestState_0_->pHotSpotReply_1118_ = (char*)allocate(gHotSpotReplyAllocDebugLabel_ov031_0224a104, strlen(hotSpotReply) + 1);
+        hotSpotReplyCopy = G.pTestState_0_->pHotSpotReply_1118_;
+        if (hotSpotReplyCopy == 0) FAIL(4);
+        strncpy(hotSpotReplyCopy, hotSpotReply, strlen(hotSpotReply) + 1);
+        func_ov031_022183b4(G.pRequest_14_);
+        SleepCurrentContext(waitTime);
     }
 
 done:
-    if (var3 != 0) var2(gURLFreeDebugLabel_ov031_0224a1a0, var3, 0);
-    if (var4 != 0) var2(gDataFreeDebugLabel_ov031_0224a1ac, var4, 0);
-    if (var5 == 0) return;
-    var2(gWaitFreeDebugLabel_ov031_0224a1b8, var5, 0);
+    if (url != 0) release(gURLFreeDebugLabel_ov031_0224a1a0, url, 0);
+    if (postText != 0) release(gDataFreeDebugLabel_ov031_0224a1ac, postText, 0);
+    if (waitText == 0) return;
+    release(gWaitFreeDebugLabel_ov031_0224a1b8, waitText, 0);
 }

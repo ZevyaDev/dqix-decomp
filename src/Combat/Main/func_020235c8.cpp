@@ -29,10 +29,10 @@ extern "C" {
     void func_02025f28(void* arg0);
     void func_02024000(void* arg0);
     void func_0202427c(void* arg0);
-    void func_02024518(void* arg0);
+    void DrawScrollingMinimap_02024518(void* subScreenDisplay);
     void func_02024e78(void* arg0);
     void func_020251bc(void* arg0);
-    void func_0202555c(void* arg0);
+    void DrawVerticallyScrollingMinimap_0202555c(void* subScreenDisplay);
     void func_02025b0c(void* arg0);
     void func_020276dc(void* arg0);
     void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
@@ -76,7 +76,7 @@ extern "C" ARM void func_020235c8(struct Struct_0202343c_3* arg0) {
         func_02026ebc(arg0);
         switch (arg0->unknown_14_) {
         case 0:
-            func_02024518(arg0);
+            DrawScrollingMinimap_02024518(arg0);
             break;
         case 1:
             func_02024e78(arg0);
@@ -85,7 +85,7 @@ extern "C" ARM void func_020235c8(struct Struct_0202343c_3* arg0) {
             func_020251bc(arg0);
             break;
         case 3:
-            func_0202555c(arg0);
+            DrawVerticallyScrollingMinimap_0202555c(arg0);
             break;
         case 4:
             func_02025b0c(arg0);

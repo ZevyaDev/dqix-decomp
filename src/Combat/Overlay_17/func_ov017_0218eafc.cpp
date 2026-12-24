@@ -32,7 +32,7 @@ extern "C" int func_ov017_021922ac(void* arg0, unsigned int arg1);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
 extern "C" int func_02053cdc(int* arg0);
 extern "C" int func_02053cd4(unsigned char* arg0);
-extern "C" int func_02032fdc(void* arg0, int arg1, Vector3i* arg2);
+extern "C" int DrawGameObject_02032fdc(void* gameObject, int isClippingApplied, Vector3i* drawnPosition);
 extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11* partyMember);
 extern "C" unsigned char GetBoneIndexForSlot_02053eb4(void* object, int slot);
 extern "C" void func_02031234(int arg0);
@@ -84,7 +84,7 @@ extern "C" ARM void DrawPartyMember_ov017_0218eafc(Struct_ov017_0218eafc* gameRe
 
     member->obj3D_.EnableFlag(0x20000);
     Vector3i drawnPosition;
-    if (func_02032fdc(member, isClippingApplied, &drawnPosition)) {
+    if (DrawGameObject_02032fdc(member, isClippingApplied, &drawnPosition)) {
         int firstHeadPartIndex = memberIndex * 12 + 0x14;
         int secondHeadPartIndex = memberIndex * 12 + 0x15;
         int thirdHeadPartIndex = memberIndex * 12 + 0x1b;

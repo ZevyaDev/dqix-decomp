@@ -11,114 +11,114 @@ struct Struct_ov000_021554f4_5 {
     signed int unknown_0_0_ : 3;
     signed int unknown_0_3_ : 3;
     signed int unknown_0_6_ : 3;
-    signed int unknown_1_1_ : 3;
+    signed int charmBuff_1_1_ : 3;
     signed int unknown_1_4_ : 3;
     signed int unknown_1_7_ : 3;
     signed int unknown_2_2_ : 3;
 };
 
 struct Struct_ov000_021554f4_9 {
-    unsigned short unknown_0_0_ : 2;
-    unsigned short unknown_0_2_ : 4;
-    unsigned short unknown_0_6_ : 3;
-    unsigned short unknown_1_1_ : 3;
+    unsigned short poisonType_0_0_ : 2;
+    unsigned short inactiveCause_0_2_ : 4;
+    unsigned short dazzleType_0_6_ : 3;
+    unsigned short fourceType_1_1_ : 3;
 };
 
 struct Struct_ov000_021554f4_10 {
-    unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 4;
+    unsigned char stance_0_0_ : 4;
+    unsigned char tensionStage_0_4_ : 4;
 };
 
 struct Struct_ov000_021554f4_11 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
+    unsigned int statusFlags_0_;
+    unsigned int timedEffectFlags_4_;
 };
 
 struct Struct_ov000_021554f4_12 {
-    unsigned short unknown_0_;
+    unsigned short currHP_0_;
     char unknown_2_[0x14 - 0x2];
-    Struct_ov000_021554f4_11 unknown_14_;
+    Struct_ov000_021554f4_11 statusFlags_14_;
     char unknown_1c_[0x21 - 0x1c];
     unsigned char unknown_21_;
     Struct_ov000_021554f4_9 unknown_22_;
     unsigned char unknown_24_;
     char unknown_25_[0x2e - 0x25];
-    short unknown_2e_;
+    short rageTargetIndex_2e_;
     char unknown_30_[0x58 - 0x30];
-    Struct_ov000_021554f4_5 unknown_58_;
+    Struct_ov000_021554f4_5 buffStages_58_;
 
-    unsigned short inline_ov000_021554f4() { return unknown_22_.unknown_0_0_; }
-    unsigned short inline_ov000_021554f4_2() { return unknown_22_.unknown_0_2_; }
-    unsigned short inline_ov000_021554f4_3() { return unknown_22_.unknown_0_6_; }
-    unsigned short inline_ov000_021554f4_4() { return unknown_22_.unknown_1_1_; }
+    unsigned short inline_ov000_021554f4() { return unknown_22_.poisonType_0_0_; }
+    unsigned short inline_ov000_021554f4_2() { return unknown_22_.inactiveCause_0_2_; }
+    unsigned short inline_ov000_021554f4_3() { return unknown_22_.dazzleType_0_6_; }
+    unsigned short inline_ov000_021554f4_4() { return unknown_22_.fourceType_1_1_; }
     unsigned char inline_ov000_021554f4_5() { return unknown_21_; }
     unsigned char inline_ov000_021554f4_6() { return unknown_24_; }
 };
 
 struct Struct_ov000_021554f4 {
     char unknown_0_[8];
-    short unknown_8_;
+    short monsterId_8_;
 };
 
 struct Struct_ov000_021554f4_2 {
     char unknown_0_[0x138];
     Struct_ov000_021554f4_12* unknown_138_;
     char unknown_13c_[0x144 - 0x13c];
-    Struct_ov000_021554f4* unknown_144_;
+    Struct_ov000_021554f4* pMonsterData_144_;
     char unknown_148_[0x181 - 0x148];
-    unsigned char unknown_181_;
-    unsigned char unknown_182_;
+    unsigned char isRageMessagePending_181_;
+    unsigned char isEnragedByAction_182_;
 
     Struct_ov000_021554f4_12* inline_ov000_021554f4_7() { return unknown_138_; }
 };
 
 struct Struct_ov000_021554f4_3 {
-    Struct_ov000_021554f4_11 unknown_0_[2];
-    short unknown_10_;
-    short unknown_12_;
-    unsigned short unknown_14_;
-    short unknown_16_;
-    Struct_ov000_021554f4_9 unknown_18_[2];
-    Struct_ov000_021554f4_10 unknown_1c_[2];
-    unsigned char unknown_1e_;
-    unsigned char unknown_1f_;
-    float unknown_20_;
-    unsigned char unknown_24_;
-    unsigned char unknown_25_;
-    unsigned char unknown_26_;
-    Struct_ov000_021554f4_5 unknown_28_[2];
-    unsigned short unknown_30_[8];
+    Struct_ov000_021554f4_11 statusFlags_0_[2];
+    short monsterId_10_;
+    short attackerIndex_12_;
+    unsigned short actionId_14_;
+    short turnCount_16_;
+    Struct_ov000_021554f4_9 statusTypes_18_[2];
+    Struct_ov000_021554f4_10 stancesAndTension_1c_[2];
+    unsigned char defeatFlags_1e_;
+    unsigned char isCriticalHit_1f_;
+    float hpRatio_20_;
+    unsigned char weaponType_24_;
+    unsigned char isRegularMapBoss_25_;
+    unsigned char isLegacyMapBoss_26_;
+    Struct_ov000_021554f4_5 buffStages_28_[2];
+    unsigned short equippedItemIds_30_[8];
 };
 
 struct Struct_ov000_021554f4_4 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
-    unsigned char unknown_25_;
+    unsigned char isRegularMapBoss_24_;
+    unsigned char isLegacyMapBoss_25_;
 };
 
 struct Struct_ov000_021554f4_6 {
     char unknown_0_[0x5c60];
-    Struct_ov000_021554f4_3 unknown_5c60_[16];
+    Struct_ov000_021554f4_3 defeatRecords_5c60_[16];
     char unknown_6060_[0x8e04 - 0x6060];
-    short unknown_8e04_;
-    signed char unknown_8e06_;
-    unsigned char unknown_8e07_;
+    short lastDefeatedEnemyIndex_8e04_;
+    signed char lastDefeatRecordIndex_8e06_;
+    unsigned char defeatRecordCount_8e07_;
     char unknown_8e08_[0x8e18 - 0x8e08];
-    Struct_ov000_021554f4_4* unknown_8e18_;
+    Struct_ov000_021554f4_4* pBattleSetup_8e18_;
     char unknown_8e1c_[4];
-    int unknown_8e20_;
+    int turnCount_8e20_;
 };
 
 struct Struct_ov000_021554f4_7 {
     char unknown_0_[4];
-    unsigned int unknown_4_0_ : 12;
+    unsigned int id_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
 };
 
 struct Struct_ov000_021554f4_8 {
     char unknown_0_[8];
     unsigned int unknown_8_0_ : 4;
-    unsigned int unknown_8_4_ : 5;
+    unsigned int weaponType_8_4_ : 5;
 };
 
 struct Party_02048150;
@@ -145,85 +145,85 @@ extern const signed char gDefeatRecordEquipmentSlots_ov000_02182a7c[9];
 
 static inline int inline_ov000_021554f4_8(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
-// USA: func_ov000_021554f4
-extern "C" ARM void func_ov000_021554f4(Struct_ov000_021554f4_6* arg0, int arg1, int arg2, Struct_ov000_021554f4_7* arg3, unsigned char arg4, int arg5) {
-    GameState* var0 = GameState::GetInstance();
-    Party_02048150* var1 = (Party_02048150*)GetParty_02010828(GameState::GetInstance());
-    Struct_ov000_021554f4_2* var2 = GetEnemyByIndex_0200fea4(var0, arg1);
-    if (!var2) return;
-    if (var2->inline_ov000_021554f4_7()->unknown_0_ == 0 && arg5 == 8) {
-        int var3 = arg0->unknown_8e06_;
-        if (var3 < 0) return;
-        if (arg0->unknown_8e04_ == arg1) arg0->unknown_5c60_[var3].unknown_1e_ = arg5;
+// USA: RecordEnemyDefeat_ov000_021554f4
+extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* battle, int targetIndex, int attackerIndex, Struct_ov000_021554f4_7* action, unsigned char isCriticalHit, int defeatFlags) {
+    GameState* gameState = GameState::GetInstance();
+    Party_02048150* party = (Party_02048150*)GetParty_02010828(GameState::GetInstance());
+    Struct_ov000_021554f4_2* enemy = GetEnemyByIndex_0200fea4(gameState, targetIndex);
+    if (!enemy) return;
+    if (enemy->inline_ov000_021554f4_7()->currHP_0_ == 0 && defeatFlags == 8) {
+        int recordIndex = battle->lastDefeatRecordIndex_8e06_;
+        if (recordIndex < 0) return;
+        if (battle->lastDefeatedEnemyIndex_8e04_ == targetIndex) battle->defeatRecords_5c60_[recordIndex].defeatFlags_1e_ = defeatFlags;
         return;
     }
-    if (var2->unknown_144_ && var2->unknown_144_->unknown_8_ == 0xf5 && func_ov000_02155154((GameObject*)var2)
-        && IsInParty_02086ef0(var1, var2->inline_ov000_021554f4_7()->unknown_2e_)) {
-        if (!(func_ov000_02155154((GameObject*)var2) && var2->unknown_181_) && var2->unknown_182_
-            && IsInParty_02086ef0(var1, arg2)) {
-            Struct_ov000_021554f4_2* var4 = (Struct_ov000_021554f4_2*)GameState::GetInstance()->GetCombatantByIndex(arg2);
-            if (var4 && var4->inline_ov000_021554f4_7()->unknown_58_.unknown_1_1_ == 2) IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0, 8);
+    if (enemy->pMonsterData_144_ && enemy->pMonsterData_144_->monsterId_8_ == 0xf5 && func_ov000_02155154((GameObject*)enemy)
+        && IsInParty_02086ef0(party, enemy->inline_ov000_021554f4_7()->rageTargetIndex_2e_)) {
+        if (!(func_ov000_02155154((GameObject*)enemy) && enemy->isRageMessagePending_181_) && enemy->isEnragedByAction_182_
+            && IsInParty_02086ef0(party, attackerIndex)) {
+            Struct_ov000_021554f4_2* defeater = (Struct_ov000_021554f4_2*)GameState::GetInstance()->GetCombatantByIndex(attackerIndex);
+            if (defeater && defeater->inline_ov000_021554f4_7()->buffStages_58_.charmBuff_1_1_ == 2) IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)battle, 8);
         }
     }
-    arg0->unknown_8e04_ = -1;
-    arg0->unknown_8e06_ = -1;
-    if (arg0->unknown_8e07_ >= 16) return;
-    if (inline_ov000_021554f4_8(arg1)) return;
-    arg0->unknown_8e04_ = arg1;
-    arg0->unknown_8e06_ = arg0->unknown_8e07_;
-    Struct_ov000_021554f4_3* var5;
-    Struct_ov000_021554f4* var6 = var2->unknown_144_;
-    Struct_ov000_021554f4_2* var7 = (Struct_ov000_021554f4_2*)GameState::GetInstance()->GetCombatantByIndex(arg2);
-    var5 = &arg0->unknown_5c60_[arg0->unknown_8e07_++];
-    memset(var5, 0, sizeof(*var5));
-    unsigned int var8 = var2->inline_ov000_021554f4_7()->unknown_14_.unknown_4_;
-    if (var2->unknown_181_) var8 &= ~0x1000;
-    var5->unknown_0_[0].unknown_0_ = var2->inline_ov000_021554f4_7()->unknown_14_.unknown_0_;
-    var5->unknown_0_[0].unknown_4_ = var8;
-    var5->unknown_18_[0].unknown_0_0_ = var2->inline_ov000_021554f4_7()->inline_ov000_021554f4();
-    var5->unknown_18_[0].unknown_0_2_ = var2->inline_ov000_021554f4_7()->inline_ov000_021554f4_2();
-    var5->unknown_18_[0].unknown_0_6_ = var2->inline_ov000_021554f4_7()->inline_ov000_021554f4_3();
-    var5->unknown_1c_[0].unknown_0_0_ = var2->inline_ov000_021554f4_7()->inline_ov000_021554f4_5();
-    var5->unknown_1c_[0].unknown_0_4_ = var2->inline_ov000_021554f4_7()->inline_ov000_021554f4_6();
-    var5->unknown_18_[0].unknown_1_1_ = var2->inline_ov000_021554f4_7()->inline_ov000_021554f4_4();
-    var5->unknown_28_[0] = var2->inline_ov000_021554f4_7()->unknown_58_;
-    var5->unknown_0_[1].unknown_0_ = var7->inline_ov000_021554f4_7()->unknown_14_.unknown_0_;
-    var5->unknown_0_[1].unknown_4_ = var7->inline_ov000_021554f4_7()->unknown_14_.unknown_4_;
-    var5->unknown_18_[1].unknown_0_0_ = var7->inline_ov000_021554f4_7()->inline_ov000_021554f4();
-    var5->unknown_18_[1].unknown_0_2_ = var7->inline_ov000_021554f4_7()->inline_ov000_021554f4_2();
-    var5->unknown_18_[1].unknown_0_6_ = var7->inline_ov000_021554f4_7()->inline_ov000_021554f4_3();
-    var5->unknown_1c_[1].unknown_0_0_ = var7->inline_ov000_021554f4_7()->inline_ov000_021554f4_5();
-    var5->unknown_1c_[1].unknown_0_4_ = var7->inline_ov000_021554f4_7()->inline_ov000_021554f4_6();
-    var5->unknown_18_[1].unknown_1_1_ = var7->inline_ov000_021554f4_7()->inline_ov000_021554f4_4();
-    var5->unknown_28_[1] = var7->inline_ov000_021554f4_7()->unknown_58_;
-    var5->unknown_10_ = var6->unknown_8_;
-    var5->unknown_12_ = arg2;
-    var5->unknown_1e_ = arg5;
-    var5->unknown_1f_ = arg4;
-    var5->unknown_16_ = arg0->unknown_8e20_;
-    var5->unknown_20_ = func_ov000_02155a04((char*)var2);
-    var5->unknown_24_ = 0;
-    var5->unknown_25_ = arg0->unknown_8e18_->unknown_24_;
-    var5->unknown_26_ = arg0->unknown_8e18_->unknown_25_;
-    if (arg3) var5->unknown_14_ = arg3->unknown_4_0_;
-    if (inline_ov000_021554f4_8(arg2)) {
-        GameObject* var9 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg2);
-        if (!var9) return;
-        Struct_ov000_021554f4_8* var10 = GetEquippedWeaponItemData_02054000((PartyMember_02054000*)var9);
-        if (var10) var5->unknown_24_ = var10->unknown_8_4_;
-        for (int var11 = 0; gDefeatRecordEquipmentSlots_ov000_02182a7c[var11] != -1; var11++)
-            var5->unknown_30_[var11] = GetEquippedItem_02052df8((Struct_02052df8*)var9, gDefeatRecordEquipmentSlots_ov000_02182a7c[var11]);
+    battle->lastDefeatedEnemyIndex_8e04_ = -1;
+    battle->lastDefeatRecordIndex_8e06_ = -1;
+    if (battle->defeatRecordCount_8e07_ >= 16) return;
+    if (inline_ov000_021554f4_8(targetIndex)) return;
+    battle->lastDefeatedEnemyIndex_8e04_ = targetIndex;
+    battle->lastDefeatRecordIndex_8e06_ = battle->defeatRecordCount_8e07_;
+    Struct_ov000_021554f4_3* defeatRecord;
+    Struct_ov000_021554f4* monsterData = enemy->pMonsterData_144_;
+    Struct_ov000_021554f4_2* attacker = (Struct_ov000_021554f4_2*)GameState::GetInstance()->GetCombatantByIndex(attackerIndex);
+    defeatRecord = &battle->defeatRecords_5c60_[battle->defeatRecordCount_8e07_++];
+    memset(defeatRecord, 0, sizeof(*defeatRecord));
+    unsigned int timedEffectFlags = enemy->inline_ov000_021554f4_7()->statusFlags_14_.timedEffectFlags_4_;
+    if (enemy->isRageMessagePending_181_) timedEffectFlags &= ~0x1000;
+    defeatRecord->statusFlags_0_[0].statusFlags_0_ = enemy->inline_ov000_021554f4_7()->statusFlags_14_.statusFlags_0_;
+    defeatRecord->statusFlags_0_[0].timedEffectFlags_4_ = timedEffectFlags;
+    defeatRecord->statusTypes_18_[0].poisonType_0_0_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4();
+    defeatRecord->statusTypes_18_[0].inactiveCause_0_2_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_2();
+    defeatRecord->statusTypes_18_[0].dazzleType_0_6_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_3();
+    defeatRecord->stancesAndTension_1c_[0].stance_0_0_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_5();
+    defeatRecord->stancesAndTension_1c_[0].tensionStage_0_4_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_6();
+    defeatRecord->statusTypes_18_[0].fourceType_1_1_ = enemy->inline_ov000_021554f4_7()->inline_ov000_021554f4_4();
+    defeatRecord->buffStages_28_[0] = enemy->inline_ov000_021554f4_7()->buffStages_58_;
+    defeatRecord->statusFlags_0_[1].statusFlags_0_ = attacker->inline_ov000_021554f4_7()->statusFlags_14_.statusFlags_0_;
+    defeatRecord->statusFlags_0_[1].timedEffectFlags_4_ = attacker->inline_ov000_021554f4_7()->statusFlags_14_.timedEffectFlags_4_;
+    defeatRecord->statusTypes_18_[1].poisonType_0_0_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4();
+    defeatRecord->statusTypes_18_[1].inactiveCause_0_2_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4_2();
+    defeatRecord->statusTypes_18_[1].dazzleType_0_6_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4_3();
+    defeatRecord->stancesAndTension_1c_[1].stance_0_0_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4_5();
+    defeatRecord->stancesAndTension_1c_[1].tensionStage_0_4_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4_6();
+    defeatRecord->statusTypes_18_[1].fourceType_1_1_ = attacker->inline_ov000_021554f4_7()->inline_ov000_021554f4_4();
+    defeatRecord->buffStages_28_[1] = attacker->inline_ov000_021554f4_7()->buffStages_58_;
+    defeatRecord->monsterId_10_ = monsterData->monsterId_8_;
+    defeatRecord->attackerIndex_12_ = attackerIndex;
+    defeatRecord->defeatFlags_1e_ = defeatFlags;
+    defeatRecord->isCriticalHit_1f_ = isCriticalHit;
+    defeatRecord->turnCount_16_ = battle->turnCount_8e20_;
+    defeatRecord->hpRatio_20_ = func_ov000_02155a04((char*)enemy);
+    defeatRecord->weaponType_24_ = 0;
+    defeatRecord->isRegularMapBoss_25_ = battle->pBattleSetup_8e18_->isRegularMapBoss_24_;
+    defeatRecord->isLegacyMapBoss_26_ = battle->pBattleSetup_8e18_->isLegacyMapBoss_25_;
+    if (action) defeatRecord->actionId_14_ = action->id_4_0_;
+    if (inline_ov000_021554f4_8(attackerIndex)) {
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, attackerIndex);
+        if (!member) return;
+        Struct_ov000_021554f4_8* weaponItemData = GetEquippedWeaponItemData_02054000((PartyMember_02054000*)member);
+        if (weaponItemData) defeatRecord->weaponType_24_ = weaponItemData->weaponType_8_4_;
+        for (int i = 0; gDefeatRecordEquipmentSlots_ov000_02182a7c[i] != -1; i++)
+            defeatRecord->equippedItemIds_30_[i] = GetEquippedItem_02052df8((Struct_02052df8*)member, gDefeatRecordEquipmentSlots_ov000_02182a7c[i]);
     }
-    if (!IsInParty_02086ef0(var1, arg2)) return;
-    if (arg5 & 1) return;
-    if (arg5 & 2) return;
-    if (arg5 & 4) return;
-    if (arg5 & 0x10) return;
-    if (arg5 & 0x20) return;
-    BattleRecords_02061c04 var12;
-    GetBattleRecords_020ac4c0(&var12);
-    AddDefeatedMonsterCount_020a0840((Struct_020a0840*)&var12, 1);
-    func_020a02d0((Struct_020a02d0*)&var12.unknown_68_, 1);
-    if (arg2 == GetProtagonistObjectIndex_020100a8(var0)) func_020a0644((Struct_020a0644*)&var12, 1);
-    SetBattleRecords_020ac494(&var12);
+    if (!IsInParty_02086ef0(party, attackerIndex)) return;
+    if (defeatFlags & 1) return;
+    if (defeatFlags & 2) return;
+    if (defeatFlags & 4) return;
+    if (defeatFlags & 0x10) return;
+    if (defeatFlags & 0x20) return;
+    BattleRecords_02061c04 battleRecords;
+    GetBattleRecords_020ac4c0(&battleRecords);
+    AddDefeatedMonsterCount_020a0840((Struct_020a0840*)&battleRecords, 1);
+    func_020a02d0((Struct_020a02d0*)&battleRecords.unknown_68_, 1);
+    if (attackerIndex == GetProtagonistObjectIndex_020100a8(gameState)) func_020a0644((Struct_020a0644*)&battleRecords, 1);
+    SetBattleRecords_020ac494(&battleRecords);
 }

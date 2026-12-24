@@ -19,7 +19,7 @@ struct Struct_02039df4;
 extern "C" unsigned short FindNearestNodeGraphNodeIndex_02028460(void* graph, void* position);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" int func_ov017_021a2128(void* arg0, int arg1, int arg2, int arg3, void* arg4, int arg5, int arg6, int arg7);
+extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId, int monsterId, int encounterGroupId, void* spawnPosition, int angle, int nodeId, int monsterFlags);
 
 struct Struct_ov017_021d6bcc { unsigned int unknown_0_, unknown_4_, unknown_8_; };
 extern struct Struct_ov017_021d6bcc gInitialGrottoMonsterSpawnPosition_ov017_021d6bcc;
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov017_021b5648(char* arg0) {
         if (((unsigned char*)arg0)[0x11] == 1) var11 |= 2;
         else if (((unsigned char*)arg0)[0x11] == 2) var11 |= 4;
 
-        func_ov017_021a2128(var7, *(unsigned short*)(*(void**)(arg0 + 0x8)),
+        SpawnFieldMonster_ov017_021a2128(var7, *(unsigned short*)(*(void**)(arg0 + 0x8)),
                              *(unsigned short*)(arg0 + 0x12), -1, &var10, 0, 0, var11);
     }
 

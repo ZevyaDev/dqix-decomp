@@ -35,7 +35,7 @@ extern "C" char *func_0205ec34(void);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenMainMenuWindow_ov002_0215c0f8(void *menu);
 extern "C" void LoadPartyColorContrastColors_ov002_02161a8c(int arg0);
-extern "C" void func_ov017_021c05f4(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueBattleRecordsTask_ov017_021c05f4(int gameResources, int isOpenedFromField, int listId, int isSelectPressRequired);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(void *panel);
 extern "C" void GetZone3D_02012fe4(void);
 extern "C" void SaveBMDJEntryVisibility_02017c58(void);
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateMainMenuWindow_ov002_021622ec(char *arg0) {
                 case 4: {
                     char *var4 = func_0205ec34();
                     if (!func_0206dfb0((int) var4, (unsigned char *) var4 + 0x8c, 0x119a)) return;
-                    func_ov017_021c05f4(var3, 1, 0, 0);
+                    QueueBattleRecordsTask_ov017_021c05f4(var3, 1, 0, 0);
                     *(int *) (arg0 + 0x1000 + RG(0xbb8, 0xa80)) = RG(0x2b, 0x2e);
                     *(int *) (arg0 + 0x1000 + RG(0xbc0, 0xa88)) = 0;
                     break;

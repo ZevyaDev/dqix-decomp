@@ -27,7 +27,7 @@ extern Struct_ov000_02182c74 gInitialPartyCombatantIndices_ov000_02182c74;
 extern "C" void func_ov000_02155e94(Struct_ov000_0215767c_2* arg0);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void UpdateCombatantEffectWearOff_ov000_0215858c(Struct_ov000_0215767c_2* battle, int combatantId, Struct_ov000_0215767c_8* actor);
-extern "C" void func_ov000_021599f4(Struct_ov000_0215767c_2* arg0, int arg1);
+extern "C" void CountDownCombatantEffectTurns_ov000_021599f4(Struct_ov000_0215767c_2* battle, int combatantIndex);
 extern "C" Struct_ov000_0215767c_8* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
 
 // USA: func_ov000_02157d3c
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov000_02157d3c(Struct_ov000_0215767c_2* arg0, BattleAct
             Struct_ov000_0215767c_8* var2 = GetActionActor_ov000_02160094(arg1, var1);
             if (var2 != 0) {
                 UpdateCombatantEffectWearOff_ov000_0215858c(arg0, var2->unknown_20_, var2);
-                func_ov000_021599f4(arg0, var2->unknown_20_);
+                CountDownCombatantEffectTurns_ov000_021599f4(arg0, var2->unknown_20_);
             }
         }
     }

@@ -9,8 +9,8 @@ enum { Enum_ov025_021dc590_680 = 0x2a8, Enum_ov025_021dc590_16644 = 0x4104, Enum
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void func_ov025_021e9778(void* arg0);
 extern "C" int func_ov025_021e9528(char* arg0);
-extern "C" int func_ov025_021dc940(void* arg0);
-extern "C" void func_ov025_021e9558(void* arg0);
+extern "C" int TryFinishBattleActionPlayback_ov025_021dc940(void* battleScene);
+extern "C" void ReleaseBACTResources_ov025_021e9558(void* bactResources);
 extern "C" ARM void func_ov025_021def30(unsigned char* arg0);
 
 struct Struct_ov025_021dc590 {
@@ -43,10 +43,10 @@ extern "C" ARM void func_ov025_021dc590(void* arg0) {
     if (!func_ov025_021e9528((char*)arg0 + Enum_ov025_021dc590_680)) {
         return;
     }
-    if (!func_ov025_021dc940(arg0)) {
+    if (!TryFinishBattleActionPlayback_ov025_021dc940(arg0)) {
         return;
     }
-    func_ov025_021e9558((char*)arg0 + Enum_ov025_021dc590_680);
+    ReleaseBACTResources_ov025_021e9558((char*)arg0 + Enum_ov025_021dc590_680);
 
     struct Struct_ov025_021dc590* var1 = var0->unknown_10_;
     if (var1 != NULL) {

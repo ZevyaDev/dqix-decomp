@@ -3,7 +3,7 @@
 #include "Graphics/Vector.h"
 #include "GameState/GameState.h"
 
-extern "C" void func_020a2d14(void* arg0);
+extern "C" void UpdateKeyControlledCamera_020a2d14(void* camera);
 extern "C" void func_0204a4ac(void* arg0);
 extern "C" void SetCameraOrbitFromEye_0202eab8(void* camera);
 int fix32ReduceAngle0To2Pi(int angle);
@@ -55,7 +55,7 @@ extern "C" ARM void func_0204a170(struct Struct_0204a170_3* arg0) {
         }
     }
 
-    func_020a2d14(arg0);
+    UpdateKeyControlledCamera_020a2d14(arg0);
     if (GetKeyControlledCameraMode_020a3570((struct Struct_0204a170*)arg0) != 0) return;
     func_0204a4ac(arg0);
 

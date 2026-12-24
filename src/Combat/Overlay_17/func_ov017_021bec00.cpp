@@ -18,56 +18,56 @@ struct Struct_ov017_021bec00_3 {
 #else
     char unknown1_0_[0x23ec];
 #endif
-    ActiveGrottoClass unknown_23ec_;
+    ActiveGrottoClass activeGrotto_23ec_;
 };
-union Struct_ov017_021bec00_4 { struct { int unknown_0_, unknown_4_; }; long long unknown1_0_; };
+union Struct_ov017_021bec00_4 { struct { int x_0_, y_4_; }; long long xAndY_0_; };
 struct Struct_ov017_021bec00_5 {
 #if defined(jpn)
     char unknown_0_[0x7e8];
 #else
     char unknown1_0_[0x918];
 #endif
-    short unknown_918_;
+    short windowWidth_918_;
     char unknown_91a_[0x998-0x91a];
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[4];
-    int unknown_9a0_, unknown_9a4_;
+    int messageState_9a0_, lineCount_9a4_;
     char unknown_9a8_[0x1858-0x9a8];
-    Struct_ov017_021bec00_4 unknown_1858_;
+    Struct_ov017_021bec00_4 textPosition_1858_;
 #if defined(jpn)
     char unknown_1730_[0x17de - 0x1730];
 #else
     char unknown_1860_[0x19ae - 0x1860];
 #endif
-    unsigned char unknown_19ae_, unknown_19af_;
+    unsigned char nextPageMarkerCounter_19ae_, isNextPageMarkerVisible_19af_;
     char unknown_19b0_[8];
-    unsigned char unknown_19b8_;
+    unsigned char isTextCentered_19b8_;
 };
 struct Struct_ov017_021bec00 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     char unknown_2_[2];
     unsigned char unknown_4_;
     char unknown_5_[2];
-    unsigned char unknown_7_, unknown_8_, unknown_9_;
+    unsigned char hasPosition_7_, unknown_8_, unknown_9_;
     char unknown_a_;
     signed char unknown_b_;
-    unsigned char unknown_c_;
+    unsigned char hasEntrySound_c_;
     char unknown_d_[3];
-    int unknown_10_, unknown_14_, unknown_18_;
-    short unknown_1c_, unknown_1e_;
+    int positionX_10_, positionY_14_, positionZ_18_;
+    short rotationY_1c_, lastScriptedBattleId_1e_;
     int unknown_20_[4];
     char unknown_30_[0x6c-0x30];
     short unknown_6c_;
     char unknown_6e_[2];
 };
 struct Struct_ov017_021bec00_2 {
-    unsigned char unknown_0_, unknown_1_;
+    unsigned char unknown_0_, isFinished_1_;
     char unknown_2_[0x38-2];
-    int unknown_38_;
+    int step_38_;
     char unknown_3c_[4];
-    int unknown_40_;
-    SafeAllocator unknown_44_;
-    char unknown_58_[0xa4];
+    int loadTaskId_40_;
+    SafeAllocator allocator_44_;
+    char stringList_58_[0xa4];
 };
 extern "C" void func_0202ae18();
 extern "C" Struct_ov017_021bec00_3* GetZone3D_02012fe4();
@@ -98,105 +98,105 @@ extern char gGrottoRuleStringPath_ov017_jpn_021d86ac[], gPopupNamePadWaitFormat_
 #else
 extern char gGrottoRuleStringPath_ov017_021d7e98[], gPopupNamePadWaitFormat_ov017_021d7eb2[];
 #endif
-// USA: func_ov017_021bec00
-extern "C" ARM void func_ov017_021bec00(Struct_ov017_021bec00_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
+// USA: UpdateGrottoNamePopupTask_ov017_021bec00
+extern "C" ARM void UpdateGrottoNamePopupTask_ov017_021bec00(Struct_ov017_021bec00_2* task) {
+    GameState* gameState = GameState::GetInstance();
     func_0202ae18();
-    GameResources* var1 = GetGameResources();
-    Struct_ov017_021bec00_5* var2 = GetMessageWindow_020421a0();
-    BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-    ActiveGrottoClass* var4 = &GetZone3D_02012fe4()->unknown_23ec_;
-    var0->GetGrottoStruct();
-    char var5[0x100] = {};
-    var2->unknown_19ae_ = 0;
-    if (arg0->unknown_38_ == 0) {
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var0->GetUnknownGameObject(), 1);
-        SetFlags04(var1, 0xc0);
-        FontLoader_0208cb08* var6 = GetFontLoader_02094a00();
-        RequestSingleFontLoad_02094b30(var6, 0x203, 0);
-        if (UpdateFontLoad_02094b4c(var6)) {
-            arg0->unknown_38_ = 1;
-            arg0->unknown_44_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xc00), 0xc00);
+    GameResources* gameResources = GetGameResources();
+    Struct_ov017_021bec00_5* messageWindow = GetMessageWindow_020421a0();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    ActiveGrottoClass* activeGrotto = &GetZone3D_02012fe4()->activeGrotto_23ec_;
+    gameState->GetGrottoStruct();
+    char text[0x100] = {};
+    messageWindow->nextPageMarkerCounter_19ae_ = 0;
+    if (task->step_38_ == 0) {
+        DisablePlayerControl_020397cc((Struct_02018300_3*)gameState->GetUnknownGameObject(), 1);
+        SetFlags04(gameResources, 0xc0);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        RequestSingleFontLoad_02094b30(fontLoader, 0x203, 0);
+        if (UpdateFontLoad_02094b4c(fontLoader)) {
+            task->step_38_ = 1;
+            task->allocator_44_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xc00), 0xc00);
 #if defined(jpn)
-            arg0->unknown_40_ = var3->QueueLoadFile(gGrottoRuleStringPath_ov017_jpn_021d86ac, 0);
+            task->loadTaskId_40_ = loader->QueueLoadFile(gGrottoRuleStringPath_ov017_jpn_021d86ac, 0);
 #else
-            arg0->unknown_40_ = var3->QueueLoadFile(gGrottoRuleStringPath_ov017_021d7e98, 0);
+            task->loadTaskId_40_ = loader->QueueLoadFile(gGrottoRuleStringPath_ov017_021d7e98, 0);
 #endif
         }
-    } else if (arg0->unknown_38_ == 1) {
-        if (var3->GetTaskStatus(arg0->unknown_40_)) {
-            void* var7;
-            unsigned int var8;
-            var3->GetLoadedFileByID(arg0->unknown_40_, &var7, &var8);
-            arg0->unknown_44_.Reset();
-            ((StringList*)(&arg0->unknown_58_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_44_), (const void*)(var7), var8);
-            var3->RemoveTask(arg0->unknown_40_);
-            arg0->unknown_40_ = -1;
-            arg0->unknown_38_ = 2;
+    } else if (task->step_38_ == 1) {
+        if (loader->GetTaskStatus(task->loadTaskId_40_)) {
+            void* fileData;
+            unsigned int fileSize;
+            loader->GetLoadedFileByID(task->loadTaskId_40_, &fileData, &fileSize);
+            task->allocator_44_.Reset();
+            ((StringList*)(&task->stringList_58_))->LoadFromMemory((SafeAllocator*)(&task->allocator_44_), (const void*)(fileData), fileSize);
+            loader->RemoveTask(task->loadTaskId_40_);
+            task->loadTaskId_40_ = -1;
+            task->step_38_ = 2;
         }
-    } else if (arg0->unknown_38_ == 2) {
-        if (!IsBrightnessTransitionActive(var1)) {
-            if ((unsigned char&)var4->unknown_260_[2]) {
-                Struct_ov017_021bec00* var9 = GetZoneEntry_0200fd0c(var0);
-                VectorizedMemset(var9, 0, 0x70);
-                var9->unknown_4_ = 1;
-                var9->unknown_8_ = 1;
-                var9->unknown_9_ = 1;
-                var9->unknown_b_ = -1;
-                var9->unknown_20_[0] = -1;
-                var9->unknown_20_[1] = -1;
-                var9->unknown_20_[2] = -1;
-                var9->unknown_20_[3] = -1;
-                var9->unknown_1e_ = -1;
-                var9->unknown_c_ = 0;
-                var9->unknown_6c_ = -1;
-                var9->unknown_0_ = (unsigned short&)var4->unknown_274_;
-                Vector3fix var10 = *(Vector3fix*)&var4->unknown_264_[1];
-                var9->unknown_10_ = var10.x;
-                var9->unknown_14_ = var10.y;
-                var9->unknown_18_ = var10.z;
-                var9->unknown_1c_ = 0x3244;
-                var9->unknown_7_ = 1;
-                Queue_0201bdac_2* var11;
-                unsigned char* var12 = (unsigned char*)var1->unknown_ptr_array_36fc[4];
-                var11 = (Queue_0201bdac_2*)var1->unknown_ptr_array_36fc[0];
-                ResetZoneLoadTask_ov017_0219e310(var12, 0);
-                AppendToQueue_020469b4(var11, (QueueNode_0201bdac*)var12);
-                var4->unknown_260_[2] = 0;
-                func_ov017_021bef84(arg0);
-                arg0->unknown_1_ = 1;
+    } else if (task->step_38_ == 2) {
+        if (!IsBrightnessTransitionActive(gameResources)) {
+            if ((unsigned char&)activeGrotto->unknown_260_[2]) {
+                Struct_ov017_021bec00* zoneEntry = GetZoneEntry_0200fd0c(gameState);
+                VectorizedMemset(zoneEntry, 0, 0x70);
+                zoneEntry->unknown_4_ = 1;
+                zoneEntry->unknown_8_ = 1;
+                zoneEntry->unknown_9_ = 1;
+                zoneEntry->unknown_b_ = -1;
+                zoneEntry->unknown_20_[0] = -1;
+                zoneEntry->unknown_20_[1] = -1;
+                zoneEntry->unknown_20_[2] = -1;
+                zoneEntry->unknown_20_[3] = -1;
+                zoneEntry->lastScriptedBattleId_1e_ = -1;
+                zoneEntry->hasEntrySound_c_ = 0;
+                zoneEntry->unknown_6c_ = -1;
+                zoneEntry->zoneId_0_ = (unsigned short&)activeGrotto->unknown_274_;
+                Vector3fix position = *(Vector3fix*)&activeGrotto->unknown_264_[1];
+                zoneEntry->positionX_10_ = position.x;
+                zoneEntry->positionY_14_ = position.y;
+                zoneEntry->positionZ_18_ = position.z;
+                zoneEntry->rotationY_1c_ = 0x3244;
+                zoneEntry->hasPosition_7_ = 1;
+                Queue_0201bdac_2* queue;
+                unsigned char* zoneLoadTask = (unsigned char*)gameResources->unknown_ptr_array_36fc[4];
+                queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
+                ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
+                AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)zoneLoadTask);
+                activeGrotto->unknown_260_[2] = 0;
+                func_ov017_021bef84(task);
+                task->isFinished_1_ = 1;
             } else {
 #if defined(jpn)
-                sprintf(var5, gPopupNamePadWaitFormat_ov017_jpn_021d86c6, var4->GetPopupName());
-                StartMessage_0204500c(var2, var5, 0);
+                sprintf(text, gPopupNamePadWaitFormat_ov017_jpn_021d86c6, activeGrotto->GetPopupName());
+                StartMessage_0204500c(messageWindow, text, 0);
 #else
-                sprintf(var5, gPopupNamePadWaitFormat_ov017_021d7eb2, var4->GetPopupName());
-                StartMessage_0204500c(var2, var5, 0, 256);
+                sprintf(text, gPopupNamePadWaitFormat_ov017_021d7eb2, activeGrotto->GetPopupName());
+                StartMessage_0204500c(messageWindow, text, 0, 256);
 #endif
-                var2->unknown_19b8_ = 1;
-                var2->unknown_19af_ = 0;
+                messageWindow->isTextCentered_19b8_ = 1;
+                messageWindow->isNextPageMarkerVisible_19af_ = 0;
 #if defined(jpn)
-                SetMessageWindowRect_02042b98(var2, (256-var2->unknown_918_)/2, 64, var2->unknown_918_, 30);
+                SetMessageWindowRect_02042b98(messageWindow, (256-messageWindow->windowWidth_918_)/2, 64, messageWindow->windowWidth_918_, 30);
 #else
-                SetMessageWindowRect_02042b98(var2, (256-var2->unknown_918_)/2, 64, var2->unknown_918_, 30);
+                SetMessageWindowRect_02042b98(messageWindow, (256-messageWindow->windowWidth_918_)/2, 64, messageWindow->windowWidth_918_, 30);
 #endif
-                long long var13 = var2->unknown_1858_.unknown1_0_;
-                int var14 = (int)var13;
-                int var15 = (int)(var13 >> 32) + 3;
-                var2->unknown_1858_.unknown_0_ = var14;
-                var2->unknown_1858_.unknown_4_ = var15;
-                var2->unknown_9a4_ = 1;
-                var2->unknown_998_ = 1;
-                arg0->unknown_38_ = 3;
+                long long textPosition = messageWindow->textPosition_1858_.xAndY_0_;
+                int textX = (int)textPosition;
+                int textY = (int)(textPosition >> 32) + 3;
+                messageWindow->textPosition_1858_.x_0_ = textX;
+                messageWindow->textPosition_1858_.y_4_ = textY;
+                messageWindow->lineCount_9a4_ = 1;
+                messageWindow->isOpen_998_ = 1;
+                task->step_38_ = 3;
             }
         }
-    } else if (arg0->unknown_38_ == 3 && var2->unknown_9a0_ == 0) {
-        ResetMessageWindow_02043204((char*)var2);
-        EnablePlayerControl_020397c0(var0->GetUnknownGameObject());
-        FontLoader_0208cb08* var16 = GetFontLoader_02094a00();
-        ClearLoadedFontSet_02094b38(var16, 0x1f9);
-        CancelFontLoad_02094ab0(var16);
-        func_ov017_021bef84(arg0);
-        arg0->unknown_1_ = 1;
+    } else if (task->step_38_ == 3 && messageWindow->messageState_9a0_ == 0) {
+        ResetMessageWindow_02043204((char*)messageWindow);
+        EnablePlayerControl_020397c0(gameState->GetUnknownGameObject());
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSet_02094b38(fontLoader, 0x1f9);
+        CancelFontLoad_02094ab0(fontLoader);
+        func_ov017_021bef84(task);
+        task->isFinished_1_ = 1;
     }
 }

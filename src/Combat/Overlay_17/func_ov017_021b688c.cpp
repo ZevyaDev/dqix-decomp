@@ -59,7 +59,7 @@ extern "C" void func_020a1df8(int);
 extern "C" void func_ov003_0215f9c0(Struct_ov017_021b688c*, int);
 extern "C" void func_ov003_0215f8cc(Struct_ov017_021b688c*, SafeAllocator*);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char*);
-extern "C" int func_ov003_0215fce8(Struct_ov017_021b688c*, unsigned int);
+extern "C" int UpdatePattyPavoMenu_ov003_0215fce8(Struct_ov017_021b688c*, unsigned int);
 extern "C" void func_ov003_0215fb94(Struct_ov017_021b688c*);
 extern "C" void func_ov017_021b67d8(Struct_ov017_021b688c_2*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
         DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)var0));
         arg0->unknown_1d_++;
     } else if (arg0->unknown_1d_ == 1) {
-        if (!func_ov003_0215fce8(arg0->unknown_24_, var0->GetTickCount())) return;
+        if (!UpdatePattyPavoMenu_ov003_0215fce8(arg0->unknown_24_, var0->GetTickCount())) return;
         FontLoader_0208cb08* var4 = GetFontLoader_02094a00();
         ClearLoadedFontSets_02094b40(var4);
         CancelFontLoad_02094ab0(var4);

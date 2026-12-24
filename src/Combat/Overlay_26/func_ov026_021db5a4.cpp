@@ -92,7 +92,7 @@ struct BattleScene_ov000_02160da0 {
 };
 
 struct Struct_ov026_021db5a4 {
-    unsigned char unknown_0_[3];
+    unsigned char effectIds_0_[3];
 };
 
 struct Struct_ov026_021de6a0 {
@@ -101,7 +101,7 @@ struct Struct_ov026_021de6a0 {
 #else
     char unknown_0_[0xa];
 #endif
-    Struct_ov026_021db5a4 unknown_a_;
+    Struct_ov026_021db5a4 effectIds_a_;
 #if defined(jpn)
     char unknown_7_[0x5];
 #else
@@ -132,8 +132,8 @@ void func_ov000_02175808(void* arg0);
 void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0* battleScene, int selector, int isVisible);
 void func_ov000_02163894(BattleScene_ov000_02160da0* arg0);
 void func_ov000_02163928(BattleScene_ov000_02160da0* arg0);
-void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_02160da0* arg1, Struct_ov000_02161e30* arg2, Struct_ov000_0217e870_2* arg3, const char* arg4);
-int func_ov026_021dc040(SafeAllocator* arg0, BattleScene_ov000_02160da0* arg1, Struct_ov000_02161e30* arg2, Struct_ov000_0217e870_2* arg3);
+void LoadPartyLineupScene_ov026_021dc440(SafeAllocator* allocator, BattleScene_ov000_02160da0* battleScene, Struct_ov000_02161e30* battle, Struct_ov000_0217e870_2* battleSetup, const char* animationName);
+int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator* allocator, BattleScene_ov000_02160da0* battleScene, Struct_ov000_02161e30* battle, Struct_ov000_0217e870_2* battleSetup);
 }
 
 extern const char gCoOpDeGracePartyEffectPath_ov026_021dee0c[];
@@ -143,131 +143,131 @@ extern const char data_ov026_021dedec[];
 extern const Struct_ov026_021de6a0 data_ov026_021de6a0;
 extern char gSoundEffectManager_02108760[];
 
-// USA: func_ov026_021db5a4
-extern "C" ARM void func_ov026_021db5a4(BattleScene_ov000_02160da0* arg0) {
-    GameResources* var0 = GetGameResources();
+// USA: UpdateCoOpDeGraceIntro_ov026_021db5a4
+extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_02160da0* battleScene) {
+    GameResources* gameResources = GetGameResources();
 
-    if (arg0->unknown_7712_ == 0) {
-        if (func_ov000_021759f4(arg0->unknown_3760_)) {
-            arg0->unknown_774c_.Reset();
-            ((TextureArena*)(&arg0->unknown_7760_))->Reset();
-            arg0->loadTaskId_7714_ = arg0->loadTaskId_771e_ = arg0->loadTaskId_7720_ = -1;
-            SetBrightness(var0, -0x10, 0xf);
-            arg0->loadTaskId_7714_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGracePartyEffectPath_ov026_021dee0c, &arg0->unknown_774c_);
-            arg0->loadTaskId_771e_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGraceScreenEffectPath_ov026_021dee23, &arg0->unknown_774c_);
-            arg0->loadTaskId_7720_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGraceBannerPath_ov026_021dee3a, &arg0->unknown_774c_);
-            arg0->unknown_7712_ = 1;
-            arg0->unknown_7749_ = 1;
+    if (battleScene->unknown_7712_ == 0) {
+        if (func_ov000_021759f4(battleScene->unknown_3760_)) {
+            battleScene->unknown_774c_.Reset();
+            ((TextureArena*)(&battleScene->unknown_7760_))->Reset();
+            battleScene->loadTaskId_7714_ = battleScene->loadTaskId_771e_ = battleScene->loadTaskId_7720_ = -1;
+            SetBrightness(gameResources, -0x10, 0xf);
+            battleScene->loadTaskId_7714_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGracePartyEffectPath_ov026_021dee0c, &battleScene->unknown_774c_);
+            battleScene->loadTaskId_771e_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGraceScreenEffectPath_ov026_021dee23, &battleScene->unknown_774c_);
+            battleScene->loadTaskId_7720_ = BackgroundLoader::GetInstance()->QueueLoadFile(gCoOpDeGraceBannerPath_ov026_021dee3a, &battleScene->unknown_774c_);
+            battleScene->unknown_7712_ = 1;
+            battleScene->unknown_7749_ = 1;
         }
-    } else if (arg0->unknown_7712_ == 1) {
-        BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-        if (var1->GetTaskStatus(arg0->loadTaskId_771e_) && var1->GetTaskStatus(arg0->loadTaskId_7720_) &&
-            var1->GetTaskStatus(arg0->loadTaskId_7714_) && !IsBrightnessTransitionActive(var0)) {
-            short* var2;
-            unsigned char* var3;
-            int var4;
-            short var5[3] = {arg0->loadTaskId_7714_, arg0->loadTaskId_771e_, arg0->loadTaskId_7720_};
-            Struct_ov026_021db5a4 var6 = data_ov026_021de6a0.unknown_a_;
-            var3 = var6.unknown_0_;
-            var2 = var5;
-            for (var4 = 0; var4 < 3; var4++) {
-                void* var7;
-                unsigned int var8;
-                var1->GetLoadedFileByID(*var2, &var7, &var8);
-                AddEffectResource_02057e6c(GetEffectManager_02057924(), *var3, &arg0->unknown_774c_, var7, var8, &arg0->unknown_7760_);
-                var1->RemoveTask(*var2);
-                var3++;
-                var2++;
+    } else if (battleScene->unknown_7712_ == 1) {
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        if (backgroundLoader->GetTaskStatus(battleScene->loadTaskId_771e_) && backgroundLoader->GetTaskStatus(battleScene->loadTaskId_7720_) &&
+            backgroundLoader->GetTaskStatus(battleScene->loadTaskId_7714_) && !IsBrightnessTransitionActive(gameResources)) {
+            short* loadTaskIdEntry;
+            unsigned char* effectIdEntry;
+            int i;
+            short loadTaskIds[3] = {battleScene->loadTaskId_7714_, battleScene->loadTaskId_771e_, battleScene->loadTaskId_7720_};
+            Struct_ov026_021db5a4 effectIdList = data_ov026_021de6a0.effectIds_a_;
+            effectIdEntry = effectIdList.effectIds_0_;
+            loadTaskIdEntry = loadTaskIds;
+            for (i = 0; i < 3; i++) {
+                void* fileData;
+                unsigned int fileSize;
+                backgroundLoader->GetLoadedFileByID(*loadTaskIdEntry, &fileData, &fileSize);
+                AddEffectResource_02057e6c(GetEffectManager_02057924(), *effectIdEntry, &battleScene->unknown_774c_, fileData, fileSize, &battleScene->unknown_7760_);
+                backgroundLoader->RemoveTask(*loadTaskIdEntry);
+                effectIdEntry++;
+                loadTaskIdEntry++;
             }
-            arg0->loadTaskId_7714_ = arg0->loadTaskId_771e_ = arg0->loadTaskId_7720_ = -1;
-            SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x26, 1);
-            SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x27, 0);
-            func_ov000_02167e6c((unsigned char*)arg0);
-            arg0->unknown_7712_ = 2;
+            battleScene->loadTaskId_7714_ = battleScene->loadTaskId_771e_ = battleScene->loadTaskId_7720_ = -1;
+            SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 1);
+            SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x27, 0);
+            func_ov000_02167e6c((unsigned char*)battleScene);
+            battleScene->unknown_7712_ = 2;
         }
-    } else if (arg0->unknown_7712_ == 2) {
-        EffectParams_02078398_2 var9;
+    } else if (battleScene->unknown_7712_ == 2) {
+        EffectParams_02078398_2 params;
         LoadExtraSoundSet_0205eb54(gSoundEffectManager_02108760, 0x1b3, 0x1b3);
         PlayExtraSoundEffect_0205eb90(gSoundEffectManager_02108760, 1, 0);
-        arg0->isExtraSoundSetLoaded_7711_ = 1;
-        SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x26, 0);
-        SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x27, 0);
-        SetFlags04((GameResources*)var0, 0x100000);
-        InitEffectParams_02078484(&var9);
-        var9.isFixedView_11_0_ = 1;
-        var9.animationFlags_10_ = 1;
-        var9.unknown_44_.x = 0x800;
-        var9.unknown_44_.y = 0x800;
-        var9.unknown_44_.z = 0x800;
-        var9.unknown_2c_.x = 0;
-        var9.unknown_2c_.z = 0;
-        var9.unknown_2c_.y = -0xa000;
-        arg0->unknown_7722_ = PlayEffect_02057fb4(GetEffectManager_02057924(), 0x1d, &var9);
-        arg0->effectObjectIndex_7724_ = PlayEffect_02057fb4(GetEffectManager_02057924(), 0x1e, &var9);
-        arg0->unknown_7726_ = 0;
-        SetMainBrightness(var0, 0, 0xf);
-        arg0->unknown_7712_ = 3;
-    } else if (arg0->unknown_7712_ == 3) {
-        int var10 = 0;
-        GameObject* var11 = GameState::GetInstance()->GetGameObjectByIndex(arg0->unknown_7722_);
-        if (var11 != NULL) {
-            int var12 = var11->obj3D_.normalizedAnimationTime_ - var11->obj3D_.prevFrameNormalizedAnimationTime_;
-            if (var12 > 0) {
-                int var13 = fix32_Divide(var11->obj3D_.animationTime_ - var11->obj3D_.prevFrameAnimationTime_, var12);
-                int var14 = (int)(((long long)var13 * (0x1000 - var11->obj3D_.normalizedAnimationTime_) + 0x800) >> 12);
-                if (var14 <= 0x1e000) {
-                    var10 = 1;
+        battleScene->isExtraSoundSetLoaded_7711_ = 1;
+        SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 0);
+        SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x27, 0);
+        SetFlags04((GameResources*)gameResources, 0x100000);
+        InitEffectParams_02078484(&params);
+        params.isFixedView_11_0_ = 1;
+        params.animationFlags_10_ = 1;
+        params.unknown_44_.x = 0x800;
+        params.unknown_44_.y = 0x800;
+        params.unknown_44_.z = 0x800;
+        params.unknown_2c_.x = 0;
+        params.unknown_2c_.z = 0;
+        params.unknown_2c_.y = -0xa000;
+        battleScene->unknown_7722_ = PlayEffect_02057fb4(GetEffectManager_02057924(), 0x1d, &params);
+        battleScene->effectObjectIndex_7724_ = PlayEffect_02057fb4(GetEffectManager_02057924(), 0x1e, &params);
+        battleScene->unknown_7726_ = 0;
+        SetMainBrightness(gameResources, 0, 0xf);
+        battleScene->unknown_7712_ = 3;
+    } else if (battleScene->unknown_7712_ == 3) {
+        int isEffectEnding = 0;
+        GameObject* effectObject = GameState::GetInstance()->GetGameObjectByIndex(battleScene->unknown_7722_);
+        if (effectObject != NULL) {
+            int normalizedTimeStep = effectObject->obj3D_.normalizedAnimationTime_ - effectObject->obj3D_.prevFrameNormalizedAnimationTime_;
+            if (normalizedTimeStep > 0) {
+                int animationLength = fix32_Divide(effectObject->obj3D_.animationTime_ - effectObject->obj3D_.prevFrameAnimationTime_, normalizedTimeStep);
+                int remainingTime = (int)(((long long)animationLength * (0x1000 - effectObject->obj3D_.normalizedAnimationTime_) + 0x800) >> 12);
+                if (remainingTime <= 0x1e000) {
+                    isEffectEnding = 1;
                 }
             }
         }
-        if (var11 == NULL || var10) {
-            arg0->unknown_7726_ = 0;
-            SetMainBrightness(var0, -0x10, 0xf);
-            arg0->unknown_7712_ = 4;
+        if (effectObject == NULL || isEffectEnding) {
+            battleScene->unknown_7726_ = 0;
+            SetMainBrightness(gameResources, -0x10, 0xf);
+            battleScene->unknown_7712_ = 4;
         }
-    } else if (arg0->unknown_7712_ == 4) {
-        if (!IsBrightnessTransitionActive(var0)) {
-            SetMainBrightness(var0, -0x10, 0);
+    } else if (battleScene->unknown_7712_ == 4) {
+        if (!IsBrightnessTransitionActive(gameResources)) {
+            SetMainBrightness(gameResources, -0x10, 0);
             RemoveEffectResource_02057f00(GetEffectManager_02057924(), 0x1d);
             RemoveEffectResource_02057f00(GetEffectManager_02057924(), 0x1e);
-            arg0->unknown_7722_ = arg0->effectObjectIndex_7724_ = -1;
-            SetObjectsVisibleBySelector_ov000_021626a0(arg0, 0x26, 1);
-            ClearFlags04((GameResources*)var0, 0x100000);
-            arg0->unknown_7712_ = 5;
+            battleScene->unknown_7722_ = battleScene->effectObjectIndex_7724_ = -1;
+            SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 1);
+            ClearFlags04((GameResources*)gameResources, 0x100000);
+            battleScene->unknown_7712_ = 5;
         }
-    } else if (arg0->unknown_7712_ == 5) {
-        EffectParams_02078398_2 var15;
+    } else if (battleScene->unknown_7712_ == 5) {
+        EffectParams_02078398_2 params;
         UnloadExtraSoundSet_0205eb80(gSoundEffectManager_02108760);
-        arg0->isExtraSoundSetLoaded_7711_ = 0;
-        SetMainBrightness(var0, -0x10, 0);
-        GameState* var16 = GameState::GetInstance();
-        InitEffectParams_02078484(&var15);
-        for (int var17 = 0; var17 < 4; var17++) {
-            GameObject* var18 = var16->GetCombatantByIndex(var17);
-            if (var18 != NULL) {
-                FadeCombatantAlpha_02049f50((Combatant_02049f50*)var18, 0x1f, 0);
+        battleScene->isExtraSoundSetLoaded_7711_ = 0;
+        SetMainBrightness(gameResources, -0x10, 0);
+        GameState* gameState = GameState::GetInstance();
+        InitEffectParams_02078484(&params);
+        for (int i = 0; i < 4; i++) {
+            GameObject* combatant = gameState->GetCombatantByIndex(i);
+            if (combatant != NULL) {
+                FadeCombatantAlpha_02049f50((Combatant_02049f50*)combatant, 0x1f, 0);
             }
-            var15.parentObjectIndex_14_ = var17;
-            var15.animationFlags_10_ = 0;
-            arg0->unknown_7716_[var17] = PlayEffect_02057fb4(GetEffectManager_02057924(), 0x12, &var15);
+            params.parentObjectIndex_14_ = i;
+            params.animationFlags_10_ = 0;
+            battleScene->unknown_7716_[i] = PlayEffect_02057fb4(GetEffectManager_02057924(), 0x12, &params);
         }
-        func_ov000_02175808(arg0->unknown_3760_);
-        arg0->unknown_54d2_ |= 0x200;
-        func_ov000_021637c8(arg0);
-        func_ov026_021dc440(&arg0->unknown_774c_, arg0, arg0->pBattle_29c_, arg0->unknown_2a0_, data_ov026_021dedec);
-        func_ov000_02163894(arg0);
-        func_ov000_021636ac(arg0);
-        arg0->unknown_7712_ = 6;
+        func_ov000_02175808(battleScene->unknown_3760_);
+        battleScene->unknown_54d2_ |= 0x200;
+        func_ov000_021637c8(battleScene);
+        LoadPartyLineupScene_ov026_021dc440(&battleScene->unknown_774c_, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, data_ov026_021dedec);
+        func_ov000_02163894(battleScene);
+        func_ov000_021636ac(battleScene);
+        battleScene->unknown_7712_ = 6;
         LoadExtraSoundSet_0205eb54(gSoundEffectManager_02108760, 0x1b3, 0x1b3);
         PlayExtraSoundEffect_0205eb90(gSoundEffectManager_02108760, 2, 0);
-        arg0->isExtraSoundSetLoaded_7711_ = 1;
-    } else if (arg0->unknown_7712_ == 6) {
-        func_ov000_02163928(arg0);
-        if (func_ov026_021dc040(&arg0->unknown_30_, arg0, arg0->pBattle_29c_, arg0->unknown_2a0_)) {
-            func_ov000_02163710(arg0, 0);
-            arg0->unknown_7712_ = -1;
+        battleScene->isExtraSoundSetLoaded_7711_ = 1;
+    } else if (battleScene->unknown_7712_ == 6) {
+        func_ov000_02163928(battleScene);
+        if (UpdatePartyLineupScene_ov026_021dc040(&battleScene->unknown_30_, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_)) {
+            func_ov000_02163710(battleScene, 0);
+            battleScene->unknown_7712_ = -1;
         }
-    } else if (arg0->unknown_7712_ == -1) {
-        func_ov000_02163928(arg0);
+    } else if (battleScene->unknown_7712_ == -1) {
+        func_ov000_02163928(battleScene);
     }
 }

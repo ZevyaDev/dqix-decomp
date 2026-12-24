@@ -205,7 +205,7 @@ struct Struct_ov002_02157634_2 {
     char unknown_1bd8_[0x48];
     signed char holderIndex_1c20_;
     signed char targetIndex_1c21_;
-    char unknown_1c22_[4];
+    char itemId_1c22_[4];
     short unknown_1c26_;
     short messageId_1c28_;
     short secondMessageId_1c2a_;
@@ -250,7 +250,7 @@ struct Struct_ov002_02157634_4 {
     signed char targetIndices_4_[4];
     struct Struct_ov002_02157634_3 effectResults_8_[4];
     struct Struct_ov002_02157634_3 addedEffectResults_20_[4];
-    int unknown_38_;
+    int isClosingMenu_38_;
 };
 struct Struct_ov002_02157d40_20 {
     signed char slots_0_[11];

@@ -18,7 +18,7 @@ extern "C" int GetMessageWindow_020421a0();
 struct QuestDisplay_0208ba54;
 extern "C" void ReleaseQuestDisplay_0208ba54(struct QuestDisplay_0208ba54* display);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
-extern "C" void func_ov008_021845ac(void* arg0);
+extern "C" void DestroyBattleRecords_ov008_021845ac(void* battleRecords);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov017_021b8d80(unsigned char* arg0) {
     }
 
     if (arg0[0x128] != 0) {
-        func_ov008_021845ac(*(void**)(arg0 + 0x118));
+        DestroyBattleRecords_ov008_021845ac(*(void**)(arg0 + 0x118));
         SafeAllocator* var4 = (SafeAllocator*)(arg0 + 0x1c);
         void* var5 = var4->GetSignedAllocator();
         if (var5) {

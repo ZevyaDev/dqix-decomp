@@ -27,8 +27,8 @@ struct MenuGrid_ov004_02153e20 {
     unsigned short rowCount_24_;
     unsigned short columnCount_26_;
     char unknown_28_[0x34];
-    short unknown_5c_;
-    short unknown_5e_;
+    short page_5c_;
+    short pageCount_5e_;
 };
 
 struct Struct_ov004_0215534c_2 {
@@ -100,8 +100,8 @@ extern "C" ARM int func_ov004_0215534c(void* arg0) {
     var2 = (MenuGrid_ov004_02153e20*)FindMenuObjectById_ov023_021f6880(var0, 0x2c);
     if (!var2) return 0;
     if (func_ov023_021f6f10(var2) != 7) return 0;
-    var1 = var2->unknown_5c_;
-    var3 = var2->unknown_5e_;
+    var1 = var2->page_5c_;
+    var3 = var2->pageCount_5e_;
     var4 = (Struct_ov004_0215534c*)FindMenuObjectById_ov023_021f6880(var0, 0x39);
     if (!var4) return 0;
     if (func_ov023_021f6f10(var4) != 0x12) return 0;

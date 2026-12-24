@@ -64,7 +64,7 @@ extern "C" void VectorizedMemset(void*, int, int);
 extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int saveOptions, int isQuickSave);
 
-extern "C" void func_ov003_02170d88(void* arg0);
+extern "C" void StartTagMode_ov003_02170d88(void* tagMode);
 extern "C" int func_ov003_021727c8(char* arg0);
 extern "C" void func_ov003_02173d40(char* arg0);
 
@@ -318,7 +318,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(int*)(reception + 0x1000 + 0x298) = 0;
         ResetMessageWindow_02043204(var2);
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0, 0x12);
-        func_ov003_02170d88(reception + 0x368 + 0x400);
+        StartTagMode_ov003_02170d88(reception + 0x368 + 0x400);
         struct TreasureMapMetadata var14;
         GetCanvassMapAndChoosingFlag_020119f8((char*)var0, &var14);
         int var15 = var14.GetMapType();
@@ -829,7 +829,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(int*)(reception + 0x1000 + 0x408) = 0;
         ResetMessageWindow_02043204(messageWindow);
         SetMusicVolume_0209c2e0(&gMusicManager_02109bf4, 0, 0x12);
-        func_ov003_02170d88(reception + 0x7e0);
+        StartTagMode_ov003_02170d88(reception + 0x7e0);
         struct TreasureMapMetadata canvassMap;
         GetCanvassMapAndChoosingFlag_020119f8((char*)gameState, &canvassMap);
         int mapType = canvassMap.GetMapType();

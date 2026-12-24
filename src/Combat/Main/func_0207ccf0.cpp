@@ -23,7 +23,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, 
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
 extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int AddItemToBagThenHeldItems_0207cf30(void* itemContext, short itemId, int count, unsigned char isOverflowToHeldItems);
-extern "C" void func_0207cc18(void* arg0, struct ItemData_0201099c_9* arg1);
+extern "C" void RecordObtainedItem_0207cc18(void* itemContext, struct ItemData_0201099c_9* item);
 extern "C" int AddItemToEquipmentBag_0207d134(void* itemContext, short itemId, int count);
 extern "C" int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int arg2);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
@@ -75,7 +75,7 @@ extern "C" ARM int AddItemToPartyMember_0207ccf0(struct ItemContext_0207ccf0* it
                     heldItems[i] = itemId;
                     placedCount = (short)(placedCount + 1);
                     result = 0;
-                    func_0207cc18(itemContext, (struct ItemData_0201099c_9*)item);
+                    RecordObtainedItem_0207cc18(itemContext, (struct ItemData_0201099c_9*)item);
                     itemContext->pItemName_30_ = item->pName_4_;
                     itemContext->pRecipientStats_34_ = partyMemberBase->pBaseStats_134_;
                     if (placedCount == count) break;

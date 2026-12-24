@@ -35,9 +35,6 @@ extern "C" void func_ov017_021c8b78(unsigned short);
 extern "C" void func_020a367c(unsigned char*, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
-#if defined(jpn)
-#define func_ov000_02165490 func_ov000_02166bdc
-#endif
 extern "C" int func_020535e0(int*);
 extern "C" TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
@@ -51,7 +48,7 @@ extern "C" void func_ov000_02164280(void*);
 extern "C" void func_ov000_02166e5c(void*);
 extern "C" void SwitchFieldToBattle_ov000_021643d4(void*);
 extern "C" void LoadBattleResources_ov000_02164fac(void*);
-extern "C" void func_ov000_02165490(void*);
+extern "C" void LoadBattleMonsters_ov000_02165490(void*);
 extern "C" void func_ov000_02166880(unsigned char*);
 extern "C" void func_ov000_02166978(void*);
 extern "C" void LoadSoundEffectSet_0205ea20(void*, int);
@@ -134,7 +131,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
     UpdateLidSleep_02012de8();
     LoadBattleResources_ov000_02164fac(battleScene);
     UpdateLidSleep_02012de8();
-    func_ov000_02165490(battleScene);
+    LoadBattleMonsters_ov000_02165490(battleScene);
     UpdateLidSleep_02012de8();
     func_ov000_02166880((unsigned char*)battleScene);
     UpdateLidSleep_02012de8();

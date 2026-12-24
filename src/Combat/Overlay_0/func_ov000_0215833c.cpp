@@ -15,7 +15,7 @@ struct Struct_ov000_0215833c {
 struct Struct_ov000_0215767c_10 {
     unsigned short unknown_0_;
     char unknown_2_[7];
-    unsigned char unknown_9_;
+    unsigned char targetCount_9_;
     char unknown_a_;
     unsigned char unknown_b_0_ : 1;
     unsigned char unknown_b_1_ : 7;
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov000_0215833c(struct Random* arg0, int arg1, Struct_ov0
                 var0[0] = 0;
                 ClearParalysis_020882dc(var1->currentStats_);
                 arg2->unknown_0_ = 0x384;
-                arg2->unknown_9_ = 0;
+                arg2->targetCount_9_ = 0;
                 return 1;
             }
         }
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov000_0215833c(struct Random* arg0, int arg1, Struct_ov0
                 var0[1] = 0;
                 ClearSleep_02088390(var1->currentStats_);
                 arg2->unknown_0_ = 0x385;
-                arg2->unknown_9_ = 0;
+                arg2->targetCount_9_ = 0;
                 return 1;
             }
         }
@@ -81,7 +81,7 @@ extern "C" ARM int func_ov000_0215833c(struct Random* arg0, int arg1, Struct_ov0
             var0[2] = 0;
             ClearConfusion_020883fc(var1->currentStats_);
             arg2->unknown_0_ = 0x3aa;
-            arg2->unknown_9_ = 0;
+            arg2->targetCount_9_ = 0;
             return 1;
         }
     }

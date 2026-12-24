@@ -26,11 +26,11 @@ struct Struct_020133fc
 
 struct Struct_020236dc_3
 {
-    Vector3i unknown_0_;
-    int unknown_c_;
-    short unknown_10_;
-    unsigned short unknown_12_;
-    unsigned char unknown_14_;
+    Vector3i shipPosition_0_;
+    int shipRotation_c_;
+    short shipFeatureId_10_;
+    unsigned short shipZoneId_12_;
+    unsigned char isShipAtSea_14_;
 };
 
 extern "C"

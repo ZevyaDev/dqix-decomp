@@ -5,7 +5,7 @@
 #endif
 #include <globaldefs.h>
 
-extern "C" void func_ov004_02166bd8(void* arg0);
+extern "C" void RefreshQuestList_ov004_02166bd8(void* menu);
 extern "C" int func_ov004_021666bc(void* arg0, int* arg1);
 extern "C" void* func_ov004_02165e70(void* arg0, int arg1);
 struct Struct_0208becc;
@@ -14,7 +14,7 @@ extern "C" void func_0208becc(struct Struct_0208becc* arg0, int arg1, unsigned c
 // USA: func_ov004_021675fc
 extern "C" ARM int func_ov004_021675fc(void* arg0) {
     int var0;
-    func_ov004_02166bd8(arg0);
+    RefreshQuestList_ov004_02166bd8(arg0);
     int var1 = func_ov004_021666bc(arg0, &var0);
     unsigned char var2 = *(unsigned char*)&var0;
     void* var3 = func_ov004_02165e70(arg0, 7);

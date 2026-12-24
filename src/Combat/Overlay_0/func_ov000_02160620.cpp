@@ -56,7 +56,7 @@ extern "C" LocalWireless_0202b2f0* func_0202ae18();
 extern "C" void UpdateZone_02015438(void*);
 extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void*);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov000_021735d0(void*, unsigned int);
+extern "C" void UpdateBattleUI_ov000_021735d0(void*, unsigned int);
 extern "C" Struct_02039fec_2* GetBattleNumberPopups_02039e70();
 extern "C" void func_02039fec(Struct_02039fec_2*);
 extern "C" void func_ov000_021824d8(void*);
@@ -75,7 +75,7 @@ extern "C" int func_ov017_02195550(unsigned char*);
 extern "C" void func_ov000_021682ec(Struct_ov000_02160620_2*);
 extern "C" void SetUpBattleScene_ov000_02163db4(Struct_ov000_02160620_2*);
 extern "C" void func_ov000_021640dc(Struct_ov000_02160620_2*);
-extern "C" void func_ov000_0216873c(Struct_ov000_02160620_2*);
+extern "C" void UnloadBattleResources_ov000_0216873c(Struct_ov000_02160620_2*);
 extern "C" void RestoreFieldAfterBattle_ov000_021688dc(Struct_ov000_02160620_2*);
 extern "C" void UpdateBattleCommandState_ov026_021d8ba0(Struct_ov000_02160620_2*);
 extern "C" void ProcessBattleTurn_ov000_02169770(unsigned char*);
@@ -86,7 +86,7 @@ extern "C" void func_ov026_021db090(Struct_ov000_02160620_2*);
 extern "C" void UpdateTurnProcessingLoad_ov000_02160de4(void*);
 extern "C" void UpdateActionDisplayLoad_ov000_02160e94(void*);
 extern "C" void UpdateBattleEnemies_ov000_02160fe4(void*);
-extern "C" void func_ov025_021e9558(void*);
+extern "C" void ReleaseBACTResources_ov025_021e9558(void*);
 extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void PushSubOverlay_020a1ef0(int);
 extern "C" void UnloadExtraSoundSet_0205eb80(void*);
@@ -104,7 +104,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
             UpdateAccoladeDisplay_ov023_021eb43c(battleScene->pAccoladeDisplay_55cc_);
         if (battleScene->pAllocationWindows_5574_ == 0 && (battleScene->flags_55f4_ & 0x40000) == 0 && (battleScene->flags_55f4_ & 0x80000) != 0 &&
                 ((Struct_ov000_02160620*)GetMessageWindow_020421a0())->isOpen_998_ == 0)
-            func_ov000_021735d0(battleScene->battleUI_3760_, gameState->GetTickCount());
+            UpdateBattleUI_ov000_021735d0(battleScene->battleUI_3760_, gameState->GetTickCount());
         func_02039fec(GetBattleNumberPopups_02039e70());
         func_ov000_021824d8(battleScene->hitsBanner_6ffc_);
         if (battleScene->state_ea8_ == 8 && GetCurrentSubOverlay_020a1fa8() == 4)
@@ -130,7 +130,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
     switch (battleScene->state_ea8_) {
     case 0: SetUpBattleScene_ov000_02163db4(battleScene); break;
     case 1: func_ov000_021640dc(battleScene); break;
-    case 4: func_ov000_0216873c(battleScene); break;
+    case 4: UnloadBattleResources_ov000_0216873c(battleScene); break;
     case 6: RestoreFieldAfterBattle_ov000_021688dc(battleScene); break;
     case 7:
         if (GetCurrentSubOverlay_020a1fa8() == 3)
@@ -160,7 +160,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
     if ((battleScene->flags_55f4_ & 0x2000000) &&
             (battleScene->state_ea8_ == 8 || battleScene->state_ea8_ == 7 || battleScene->state_ea8_ == 1 || battleScene->state_ea8_ == 0 || battleScene->state_ea8_ == 9)) {
         if (battleScene->state_ea8_ == 8)
-            func_ov025_021e9558(battleScene->bactResources_2a8_);
+            ReleaseBACTResources_ov025_021e9558(battleScene->bactResources_2a8_);
         battleScene->flags_55f4_ &= ~0x2000000;
         battleScene->state_ea8_ = 4;
         battleScene->step_eac_ = 0;

@@ -44,78 +44,78 @@ extern int gAbbeyMenu_ov017_021d8478;
 
 struct Struct_ov017_021c1404 {
 	unsigned char unknown_0_;
-	unsigned char unknown_1_;
+	unsigned char isFinished_1_;
 	char unknown_2_[6];
-	SafeAllocator unknown_8_;
-	unsigned char unknown_1c_;
+	SafeAllocator allocator_8_;
+	unsigned char step_1c_;
 	unsigned char unknown_1d_;
-	unsigned char unknown_1e_;
+	unsigned char isVoiceOfVocation_1e_;
 };
 
-// USA: func_ov017_021c1404
-extern "C" ARM void func_ov017_021c1404(struct Struct_ov017_021c1404* arg0) {
-	GameState* var0 = GameState::GetInstance();
-	int* var1 = (int*)GetResources_0200fb8c((int*)var0);
-	GameObject* var2 = var0->GetUnknownGameObject();
-	int var3 = GetFollowCamera_020100f8((char*)var0);
-	SetFlags04((GameResources*)var1, 0xc0);
-	if (var2) {
-		DisablePlayerControl_020397cc((struct Struct_02018300_3*)var2, 1);
+// USA: UpdateAbbeyTask_ov017_021c1404
+extern "C" ARM void UpdateAbbeyTask_ov017_021c1404(struct Struct_ov017_021c1404* task) {
+	GameState* gameState = GameState::GetInstance();
+	int* gameResources = (int*)GetResources_0200fb8c((int*)gameState);
+	GameObject* currentLeader = gameState->GetUnknownGameObject();
+	int camera = GetFollowCamera_020100f8((char*)gameState);
+	SetFlags04((GameResources*)gameResources, 0xc0);
+	if (currentLeader) {
+		DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
 	}
-	SetCameraFlags_020a28a0((unsigned char*)var3, 3);
-	unsigned char var4 = arg0->unknown_1c_;
+	SetCameraFlags_020a28a0((unsigned char*)camera, 3);
+	unsigned char step = task->step_1c_;
 
-	if (var4 == 0) {
+	if (step == 0) {
 		ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021c1404_147456);
-		void* var5 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021c1404_147456);
-		if (!var5) {
+		void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, Enum_ov017_021c1404_147456);
+		if (!bufferStart) {
 			LoadFileTables_020a0c0c();
-			arg0->unknown_1_ = 1;
+			task->isFinished_1_ = 1;
 			return;
 		}
-		arg0->unknown_8_.CreateTypeA(var5, Enum_ov017_021c1404_147456);
-		arg0->unknown_8_.Reset();
-		void* var6 = arg0->unknown_8_.Allocate(Enum_ov017_021c1404_828);
-		gAbbeyMenu_ov017_021d8478 = (int)var6;
-		if (!var6) {
+		task->allocator_8_.CreateTypeA(bufferStart, Enum_ov017_021c1404_147456);
+		task->allocator_8_.Reset();
+		void* abbey = task->allocator_8_.Allocate(Enum_ov017_021c1404_828);
+		gAbbeyMenu_ov017_021d8478 = (int)abbey;
+		if (!abbey) {
 			LoadFileTables_020a0c0c();
-			arg0->unknown_1_ = 1;
+			task->isFinished_1_ = 1;
 			return;
 		}
 		func_020a1df8(3);
 		PushSubOverlay_020a1ef0(1);
-		func_ov003_02154720((void*)gAbbeyMenu_ov017_021d8478, arg0->unknown_1e_);
-		func_ov003_021544ec((void*)gAbbeyMenu_ov017_021d8478, &arg0->unknown_8_);
+		func_ov003_02154720((void*)gAbbeyMenu_ov017_021d8478, task->isVoiceOfVocation_1e_);
+		func_ov003_021544ec((void*)gAbbeyMenu_ov017_021d8478, &task->allocator_8_);
 		func_ov017_021c1264();
-		arg0->unknown_1c_ = arg0->unknown_1c_ + 1;
+		task->step_1c_ = task->step_1c_ + 1;
 		return;
 	}
-	if (var4 == 1) {
-		unsigned int var7 = var0->GetTickCount();
-		if (func_ov003_02154af4((void*)gAbbeyMenu_ov017_021d8478, var7) == 0) return;
-		FontLoader_0208cb08* var8 = GetFontLoader_02094a00();
-		ClearLoadedFontSets_02094b40(var8);
-		CancelFontLoad_02094ab0(var8);
-		RequestFontLoad_02094b34(var8, 0x6f, 0x1388, 1, 1);
-		arg0->unknown_1c_ = arg0->unknown_1c_ + 1;
+	if (step == 1) {
+		unsigned int tickCount = gameState->GetTickCount();
+		if (func_ov003_02154af4((void*)gAbbeyMenu_ov017_021d8478, tickCount) == 0) return;
+		FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+		ClearLoadedFontSets_02094b40(fontLoader);
+		CancelFontLoad_02094ab0(fontLoader);
+		RequestFontLoad_02094b34(fontLoader, 0x6f, 0x1388, 1, 1);
+		task->step_1c_ = task->step_1c_ + 1;
 		return;
 	}
-	if (var4 == 2) {
+	if (step == 2) {
 		if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return;
 		func_ov003_021549a8((void*)gAbbeyMenu_ov017_021d8478);
-		arg0->unknown_1c_ = arg0->unknown_1c_ + 1;
+		task->step_1c_ = task->step_1c_ + 1;
 		return;
 	}
-	if (var4 != 3) return;
+	if (step != 3) return;
 
-	int* var9 = (int*)0x4000000;
-	unsigned int var10 = *(unsigned int*)((char*)gAbbeyMenu_ov017_021d8478 + Enum_ov017_021c1404_372);
-	*var9 = (var10 << 8) | (*var9 & ~0x1f00);
-	ClearFlags04((GameResources*)var1, 0xc0);
-	EnablePlayerControl_020397c0(var2);
-	ClearCameraFlags_020a28b0((unsigned char*)var3, 3);
-	func_ov017_021c1394(arg0);
+	int* displayControl = (int*)0x4000000;
+	unsigned int savedMainScreenLayers = *(unsigned int*)((char*)gAbbeyMenu_ov017_021d8478 + Enum_ov017_021c1404_372);
+	*displayControl = (savedMainScreenLayers << 8) | (*displayControl & ~0x1f00);
+	ClearFlags04((GameResources*)gameResources, 0xc0);
+	EnablePlayerControl_020397c0(currentLeader);
+	ClearCameraFlags_020a28b0((unsigned char*)camera, 3);
+	func_ov017_021c1394(task);
 	LoadFileTables_020a0c0c();
-	arg0->unknown_1_ = 1;
+	task->isFinished_1_ = 1;
 	func_ov017_021c1264();
 }

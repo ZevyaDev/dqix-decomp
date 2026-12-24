@@ -31,13 +31,13 @@ struct Struct_ov015_0218e02c {
 
 struct Struct_02053634 {
     int unknown_0_;
-    void* unknown_4_;
-    unsigned int unknown_8_;
-    void* unknown_c_;
-    int unknown_10_;
+    void* pFileData_4_;
+    unsigned int fileSize_8_;
+    void* pAllocator_c_;
+    int isCopiedToAllocator_10_;
     int unknown_14_;
     int unknown_18_;
-    int unknown_1c_;
+    int packageID_1c_;
 };
 
 extern char gEffectCHRPathFormat_ov015_0219413f[];
@@ -113,10 +113,10 @@ extern "C" ARM int func_ov015_0218e02c(void* arg0, int* arg1) {
         void* var14 = &g_fileScratchSpace;
         unsigned int var15 = var6;
         int var16 = 1;
-        var12.unknown_c_ = var13;
-        var12.unknown_4_ = var14;
-        var12.unknown_8_ = var15;
-        var12.unknown_10_ = var16;
+        var12.pAllocator_c_ = var13;
+        var12.pFileData_4_ = var14;
+        var12.fileSize_8_ = var15;
+        var12.isCopiedToAllocator_10_ = var16;
         (*(Object3D**)((char*)arg0 + 0x24))->LoadFromCHRArchive((ObjectArchiveLoadInfo*)&var12);
 
         func_02055718(*(struct Struct_02055718**)((char*)arg0 + 0x28),

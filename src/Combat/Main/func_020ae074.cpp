@@ -12,7 +12,7 @@ struct Struct_020ae074 : Object3D {
     int unknown_180_;
 };
 struct Struct_02040774_2;
-extern "C" void func_02032fdc(Struct_020ae074*, int, int);
+extern "C" void DrawGameObject_02032fdc(Struct_020ae074*, int, int);
 extern "C" void SetObject3DRotation_0203db34(unsigned char*, int, int, int);
 extern "C" void func_020ae20c(void*, Struct_02040774_2*, int*, int);
 
@@ -22,7 +22,7 @@ extern "C" ARM void func_020ae074(Struct_020ae074* arg0) {
     Vector3fix var1 = arg0->position_;
     var1.y += arg0->swayOffset_150_;
     arg0->position_ = var1;
-    func_02032fdc(arg0, 1, 0);
+    DrawGameObject_02032fdc(arg0, 1, 0);
     GameObject* var2 = var0->GetGameObjectByIndex(0xcb);
     if (var2) {
         arg0->unknown_164_.y += arg0->swayOffset_150_;

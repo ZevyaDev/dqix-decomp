@@ -18,7 +18,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 struct EquipmentBag_020732cc;
 extern "C" int AddEquipmentToBag_0207c378(struct EquipmentBag_020732cc* bag, int itemId, int count, int category);
 
-extern "C" void func_0207cc18(void* arg0, struct ItemData_0201099c_9* arg1);
+extern "C" void RecordObtainedItem_0207cc18(void* itemContext, struct ItemData_0201099c_9* item);
 
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
@@ -50,7 +50,7 @@ extern "C" ARM int AddItemToEquipmentBag_0207d134(struct ItemContext_0207d134* i
         unsigned int category = ((struct ItemData_0207d134_2*)item)->category_8_0_;
         isAdded = AddEquipmentToBag_0207c378((struct EquipmentBag_020732cc*)equipmentBag, itemId, count, category);
         if (isAdded) {
-            func_0207cc18(itemContext, item);
+            RecordObtainedItem_0207cc18(itemContext, item);
             itemContext->pItemName_30_ = *(void**)((char*)item + 4);
         }
     }

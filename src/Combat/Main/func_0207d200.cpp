@@ -18,7 +18,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 struct ItemBag_0207cf30_4;
 extern "C" int AddItemToBag_020a095c(struct ItemBag_0207cf30_4* bag, int itemId, int count);
 
-extern "C" void func_0207cc18(void* arg0, struct ItemData_0201099c_9* arg1);
+extern "C" void RecordObtainedItem_0207cc18(void* itemContext, struct ItemData_0201099c_9* item);
 
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
@@ -44,7 +44,7 @@ extern "C" ARM int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int
         char* var4 = (char*)GetParty_02010828(var3) + 0xe04;
         var1 = AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)var4, arg1, arg2);
         if (var1) {
-            func_0207cc18(arg0, var2);
+            RecordObtainedItem_0207cc18(arg0, var2);
             arg0->pItemName_30_ = *(void**)((char*)var2 + 4);
         }
     }

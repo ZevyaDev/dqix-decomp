@@ -12,9 +12,9 @@ struct Struct_0202441c;
 struct Struct_02024d48;
 struct Struct_02024518 {
     int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int imageIndex_4_;
+    int x_8_;
+    int y_c_;
 };
 extern "C" void* GetBGVRAMManager_0203b628();
 extern "C" void* GetZone3D_02012fe4();
@@ -57,29 +57,29 @@ extern "C" ARM void func_02025b0c(Struct_02020554* arg0) {
     arg0->unknown_55c_ = 0;
     FillBGScreenBuffer_0203b718(var1, 1, 0, arg0->unknown_74_);
     for (int var11 = 0; var11 < arg0->unknown_30_; ++var11) {
-        Struct_02024518_3* var12 = func_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var11].unknown_4_);
+        Struct_02024518_3* var12 = func_02027878((Struct_02024518_2*)arg0, arg0->unknown_2c_[var11].imageIndex_4_);
         if (var12) {
-            int var13 = arg0->unknown_1c_ + arg0->unknown_2c_[var11].unknown_c_;
-            int var14 = arg0->unknown_18_ + arg0->unknown_2c_[var11].unknown_8_;
+            int var13 = arg0->unknown_1c_ + arg0->unknown_2c_[var11].y_c_;
+            int var14 = arg0->unknown_18_ + arg0->unknown_2c_[var11].x_8_;
             DrawBGImage_0203bcb8(reinterpret_cast<BGImage_02020fc4_3*>(reinterpret_cast<unsigned char*>(var12) + 8), var14 + 16, var10 + var13 + 16);
         }
     }
     func_0202441c((Struct_0202441c*)arg0);
     for (int var15 = 0; var15 < var5; ++var15) {
         Struct_020236dc* var16 = &var3[var15];
-        if (!func_020243b8(arg0, var16->unknown_14_)) {
+        if (!func_020243b8(arg0, var16->memberIndex_14_)) {
             continue;
         }
         fix32_t var17 = arg0->unknown_38_;
-        int var18 = (int)((float)FIX32_MULTIPLY(var16->unknown_0_.x, var17) / 4096.0f);
-        int var19 = -((int)((float)FIX32_MULTIPLY(var16->unknown_0_.y, var17) / 4096.0f) - arg0->unknown_48_);
-        if (var16->unknown_f_ >= 0) {
-            int var20 = var4[var16->unknown_10_] - 1;
-            var18 += gMinimapGroupMarkerOffsets_020e70f0[var20][var16->unknown_f_][0];
-            var19 -= data_020e70f4[var20][var16->unknown_f_][0];
+        int var18 = (int)((float)FIX32_MULTIPLY(var16->position_0_.x, var17) / 4096.0f);
+        int var19 = -((int)((float)FIX32_MULTIPLY(var16->position_0_.y, var17) / 4096.0f) - arg0->unknown_48_);
+        if (var16->indexInGroup_f_ >= 0) {
+            int var20 = var4[var16->zoneGroupNumber_10_] - 1;
+            var18 += gMinimapGroupMarkerOffsets_020e70f0[var20][var16->indexInGroup_f_][0];
+            var19 -= data_020e70f4[var20][var16->indexInGroup_f_][0];
         }
         if (arg0->unknown_5a4_ & 1) {
-            if (inline_02024518(var16->unknown_e_)) {
+            if (inline_02024518(var16->destinationObjIndex_e_)) {
                 continue;
             }
         }
@@ -87,7 +87,7 @@ extern "C" ARM void func_02025b0c(Struct_02020554* arg0) {
             continue;
         }
         DrawMetatileAt_0202756c(arg0, (var18 + 0x7c) << 12, (var19 + 0x5c) << 12,
-            var16->unknown_c_, var16->unknown_e_, 0, var16->unknown_d_, 0xff, 0x1000, 0x1000);
+            var16->metatileIndex_c_, var16->destinationObjIndex_e_, 0, var16->palette_d_, 0xff, 0x1000, 0x1000);
     }
     func_02023b5c(arg0, 0, arg0->unknown_48_, 0x7c, 0x5c, 1);
     func_02023d84(arg0, var3, var5, 0, arg0->unknown_48_, 0x7c, 0x5c, 1);

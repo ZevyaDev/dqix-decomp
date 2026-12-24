@@ -46,13 +46,13 @@ struct Struct_020974b0 {
 struct Struct_ov014_02186bc8 {
     char unknown_0_[0xa4];
     Struct_020974b0 unknown_a4_;
-    void* unknown_b4_;
+    void* pAllocators_b4_;
     Struct_ov014_02184f78* unknown_b8_;
     Struct_ov014_02184f78* unknown_bc_;
     void* unknown_c0_;
-    void* unknown_c4_;
-    Struct_ov006_02158478* unknown_c8_;
-    void* unknown_cc_;
+    void* pBGLayers_c4_;
+    Struct_ov006_02158478* pTextWindows_c8_;
+    void* pCharacterData_cc_;
     short* unknown_d0_;
     void* unknown_d4_;
     void* unknown_d8_;
@@ -67,17 +67,17 @@ struct Struct_ov014_02186bc8 {
     int unknown_160_;
     int unknown_164_;
     int unknown_168_;
-    int unknown_16c_;
+    int bgLoadTaskId_16c_;
     short unknown_170_;
     short unknown_172_;
     short unknown_174_;
     short unknown_176_;
     short unknown_178_;
-    unsigned char unknown_17a_;
+    unsigned char state_17a_;
     unsigned char unknown_17b_;
-    unsigned char unknown_17c_;
+    unsigned char bgLoadStep_17c_;
     signed char unknown_17d_;
-    unsigned char unknown_17e_;
+    unsigned char flags_17e_;
     bool unknown_17f_;
     short unknown_180_;
     short unknown_182_[8];
@@ -143,12 +143,12 @@ extern "C" ARM bool func_ov014_02187074(Struct_ov014_02186bc8* arg0)
             arg0->unknown_178_ = -1;
             var10 = NULL;
         }
-        if (arg0->unknown_17e_ & 8)
-            arg0->unknown_17e_ &= ~8;
+        if (arg0->flags_17e_ & 8)
+            arg0->flags_17e_ &= ~8;
         else
-            arg0->unknown_17e_ |= 8;
+            arg0->flags_17e_ |= 8;
         short var11 = 0;
-        arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->unknown_17e_ & 8) != 0, 0x10, &var11);
+        arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var11);
         func_ov014_02187228(arg0, var10);
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
         ClearMenuLayoutWindowHighlights_020804fc(arg0->unknown_c0_, 5);

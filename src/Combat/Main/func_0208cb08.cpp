@@ -15,9 +15,9 @@
 
 #define REG_SUB_BG_0208cb08 (*(volatile Struct_0208cb08_2*)0x04001000)
 struct Struct_0208cb08_2 {
-    unsigned int unknown_0_;
+    unsigned int displayControl_0_;
     unsigned int unknown_4_;
-    unsigned short unknown_8_[4];
+    unsigned short bgControls_8_[4];
 };
 struct QueueNode_02015438;
 struct BGControlSave_02074b64 { unsigned char unknown_0_[0x14]; };
@@ -28,35 +28,35 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct Struct_0208cb08_3 {
     unsigned char unknown_0_[0x1c];
-    unsigned char unknown_1c_;
+    unsigned char screenAndBGIndex_1c_;
     unsigned char unknown_1d_[3];
 };
 struct Struct_0208cb08_4 {
-    SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator stringListAllocator_0_;
+    SafeAllocator bgLayerAllocator_14_;
     unsigned char unknown_28_[0x14];
-    SafeAllocator unknown_3c_;
+    SafeAllocator spriteAllocator_3c_;
 };
 struct Struct_0208cb08_5 {
-    Struct_0208cb08_4* unknown_0_;
-    unsigned char unknown_4_[0x28];
-    BGControlSave_02074b64 unknown_2c_;
-    Struct_0208cb08_3 unknown_40_;
-    unsigned char unknown_60_[0x40];
-    void* unknown_a0_;
+    Struct_0208cb08_4* pAllocators_0_;
+    unsigned char stringList_4_[0x28];
+    BGControlSave_02074b64 bgControlSave_2c_;
+    Struct_0208cb08_3 bgLayer_40_;
+    unsigned char spriteSet_60_[0x40];
+    void* pMetatiles_a0_;
     unsigned char unknown_a4_[8];
-    unsigned short unknown_ac_;
+    unsigned short metatileCount_ac_;
     unsigned char unknown_ae_[2];
-    unsigned char unknown_b0_;
+    unsigned char isSubScreen_b0_;
     unsigned char unknown_b1_[3];
-    char* unknown_b4_;
+    char* pMetatiles_b4_;
     unsigned int unknown_b8_;
-    int unknown_bc_;
+    int loadTaskId_bc_;
     unsigned char unknown_c0_[0x12];
-    short unknown_d2_;
-    unsigned char unknown_d4_, unknown_d5_, unknown_d6_;
+    short questNumber_d2_;
+    unsigned char state_d4_, subStep_d5_, loadStep_d6_;
     unsigned char unknown_d7_[3];
-    unsigned short unknown_da_;
+    unsigned short displayFlags_da_;
 };
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" unsigned int* func_020d6c00();
@@ -74,112 +74,112 @@ extern char data_020f11a2[], data_020f11b3[], data_020f11c0[], data_020f11da[];
 extern char data_020f129e[], data_020f12b2[];
 #endif
 
-// USA: func_0208cb08
-extern "C" ARM void func_0208cb08(Struct_0208cb08_5* arg0) {
-    if (arg0->unknown_d2_ < 0) return;
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    GameResources* var1 = (GameResources*)GetResources_0200fb8c((int*)GameState::GetInstance());
-    if (arg0->unknown_d5_ == 0) {
-        SetFlags00(var1, 0x6000);
+// USA: UpdateQuestDisplayOpening_0208cb08
+extern "C" ARM void UpdateQuestDisplayOpening_0208cb08(Struct_0208cb08_5* display) {
+    if (display->questNumber_d2_ < 0) return;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)GameState::GetInstance());
+    if (display->subStep_d5_ == 0) {
+        SetFlags00(gameResources, 0x6000);
         SetGlobalFlags_020466e4(func_020d6c00(), 1);
-        FontLoader_0208cb08* var2 = GetFontLoader_02094a00();
-        int var3 = 0x67;
-        if (GetQueueHeadType_02046b24((QueueNode_02015438**)var1->unknown_ptr_array_36fc[0]) != 0x2d) {
-            if (arg0->unknown_d2_ < 0) var3 = 0x32;
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        int fontSetId = 0x67;
+        if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 0x2d) {
+            if (display->questNumber_d2_ < 0) fontSetId = 0x32;
             else {
-                int var4 = arg0->unknown_d2_ / 20;
-                if (var4 > 9) var4 = 9;
-                var3 = var4 + 0x32;
+                int fontSetIndex = display->questNumber_d2_ / 20;
+                if (fontSetIndex > 9) fontSetIndex = 9;
+                fontSetId = fontSetIndex + 0x32;
             }
         }
-        RequestSingleFontLoad_02094b30(var2, var3, 0);
-        ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 1) {
-        if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 2) {
-        SaveSubBGControl_02074b64(&arg0->unknown_2c_);
+        RequestSingleFontLoad_02094b30(fontLoader, fontSetId, 0);
+        ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 1) {
+        if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 2) {
+        SaveSubBGControl_02074b64(&display->bgControlSave_2c_);
         SuspendMapDisplay_020dc2bc();
-        if (!(arg0->unknown_da_ & 0x10)) SetSubBrightness(var1, -16, 8);
-        ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 3) {
-        if (IsSubBrightnessTransitionActive(var1)) return;
-        Struct_0208cb08_4* var5 = arg0->unknown_0_;
-        var5->unknown_14_.Reset();
-        ((BGLayer*)((unsigned char*)&arg0->unknown_40_))->ConfigureTextMode(0);
-        arg0->unknown_40_.unknown_1c_ = (arg0->unknown_40_.unknown_1c_ & ~0xf) | 1;
-        arg0->unknown_40_.unknown_1c_ &= ~0xf0;
-        ((BGLayer*)(&arg0->unknown_40_))->SetPriority(0);
-        ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_40_))->AllocateIndexBuffer((SafeAllocator*)(&var5->unknown_14_));
-        ((BGLayer*)((BGLayer_0204af38*)&arg0->unknown_40_))->AllocateSprites(1, (SafeAllocator*)(&var5->unknown_14_));
-        ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_40_))->SetOffset(0, 0);
+        if (!(display->displayFlags_da_ & 0x10)) SetSubBrightness(gameResources, -16, 8);
+        ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 3) {
+        if (IsSubBrightnessTransitionActive(gameResources)) return;
+        Struct_0208cb08_4* allocators = display->pAllocators_0_;
+        allocators->bgLayerAllocator_14_.Reset();
+        ((BGLayer*)((unsigned char*)&display->bgLayer_40_))->ConfigureTextMode(0);
+        display->bgLayer_40_.screenAndBGIndex_1c_ = (display->bgLayer_40_.screenAndBGIndex_1c_ & ~0xf) | 1;
+        display->bgLayer_40_.screenAndBGIndex_1c_ &= ~0xf0;
+        ((BGLayer*)(&display->bgLayer_40_))->SetPriority(0);
+        ((BGLayer*)((BGLayer_0204b12c*)&display->bgLayer_40_))->AllocateIndexBuffer((SafeAllocator*)(&allocators->bgLayerAllocator_14_));
+        ((BGLayer*)((BGLayer_0204af38*)&display->bgLayer_40_))->AllocateSprites(1, (SafeAllocator*)(&allocators->bgLayerAllocator_14_));
+        ((BGLayer*)((BGLayer_02020cb8_5*)&display->bgLayer_40_))->SetOffset(0, 0);
         SetBG0SubControl_0208c9cc(0, 0, 15, 0, 0);
-        arg0->unknown_b0_ = 1;
-        arg0->unknown_a0_ = arg0->unknown_b4_;
-        arg0->unknown_ac_ = 3;
+        display->isSubScreen_b0_ = 1;
+        display->pMetatiles_a0_ = display->pMetatiles_b4_;
+        display->metatileCount_ac_ = 3;
 #if defined(jpn)
-        arg0->unknown_bc_ = var0->QueueLoadFile(data_020f129e, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f129e, 0);
 #else
-        arg0->unknown_bc_ = var0->QueueLoadFileInGP2(data_020f11a2, data_020f11b3, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(data_020f11a2, data_020f11b3, 0);
 #endif
-        ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 4) {
-        if (!var0->GetTaskStatus(arg0->unknown_bc_)) return;
-        Struct_0208cb08_4* var6 = arg0->unknown_0_;
-        var6->unknown_3c_.Reset();
-        void* var7;
-        void* var8;
-        unsigned int var9;
-        var0->GetLoadedFileByID(arg0->unknown_bc_, &var8, &var9);
-        int var10 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var8));
-        int var11 = 0;
-        int var12;
-        for (; var11 < var10; ++var11) {
-            void* var13 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var8), var11, (const char**)(&var7), (unsigned int*)(&var12));
-            ((OBJSpriteSet*)(arg0->unknown_60_))->LoadFromNitroFile((void*)(var13), var12, (SafeAllocator*)((int)&var6->unknown_3c_));
+        ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 4) {
+        if (!backgroundLoader->GetTaskStatus(display->loadTaskId_bc_)) return;
+        Struct_0208cb08_4* allocators = display->pAllocators_0_;
+        allocators->spriteAllocator_3c_.Reset();
+        void* fileName;
+        void* pac;
+        unsigned int pacSize;
+        backgroundLoader->GetLoadedFileByID(display->loadTaskId_bc_, &pac, &pacSize);
+        int fileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
+        int i = 0;
+        int spriteFileSize;
+        for (; i < fileCount; ++i) {
+            void* spriteFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&fileName), (unsigned int*)(&spriteFileSize));
+            ((OBJSpriteSet*)(display->spriteSet_60_))->LoadFromNitroFile((void*)(spriteFile), spriteFileSize, (SafeAllocator*)((int)&allocators->spriteAllocator_3c_));
         }
-        ((OBJSpriteSet*)(arg0->unknown_60_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(arg0->unknown_b4_), 3, 0x40);
-        var0->RemoveTask(arg0->unknown_bc_);
-        arg0->unknown_bc_ = -1;
-        ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 5) {
+        ((OBJSpriteSet*)(display->spriteSet_60_))->AssignOBJIndices((OBJSpriteSet::Metatile*)(display->pMetatiles_b4_), 3, 0x40);
+        backgroundLoader->RemoveTask(display->loadTaskId_bc_);
+        display->loadTaskId_bc_ = -1;
+        ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 5) {
 #if defined(jpn)
-        arg0->unknown_bc_ = var0->QueueLoadFile(data_020f12b2, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f12b2, 0);
 #else
-        arg0->unknown_bc_ = var0->QueueLoadFileInGP2(data_020f11c0, data_020f11da, 0);
+        display->loadTaskId_bc_ = backgroundLoader->QueueLoadFileInGP2(data_020f11c0, data_020f11da, 0);
 #endif
-        ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 6) {
-        if (!var0->GetTaskStatus(arg0->unknown_bc_)) return;
-        Struct_0208cb08_4* var14 = arg0->unknown_0_;
-        void* var15;
-        unsigned int var16;
-        var0->GetLoadedFileByID(arg0->unknown_bc_, &var15, &var16);
-        if (var14) {
-            var14->unknown_0_.Reset();
-            ((StringList*)(arg0->unknown_4_))->LoadFromMemory((SafeAllocator*)(&var14->unknown_0_), (const void*)(var15), var16);
+        ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 6) {
+        if (!backgroundLoader->GetTaskStatus(display->loadTaskId_bc_)) return;
+        Struct_0208cb08_4* allocators = display->pAllocators_0_;
+        void* stringFileData;
+        unsigned int stringFileSize;
+        backgroundLoader->GetLoadedFileByID(display->loadTaskId_bc_, &stringFileData, &stringFileSize);
+        if (allocators) {
+            allocators->stringListAllocator_0_.Reset();
+            ((StringList*)(display->stringList_4_))->LoadFromMemory((SafeAllocator*)(&allocators->stringListAllocator_0_), (const void*)(stringFileData), stringFileSize);
         }
-        var0->RemoveTask(arg0->unknown_bc_);
-        arg0->unknown_bc_ = -1;
-        ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 7) {
-        LoadQuestDisplay_0208bf78(arg0);
-        ++arg0->unknown_d5_;
-    } else if (arg0->unknown_d5_ == 8) {
-        if (!arg0->unknown_d6_) {
-            REG_SUB_BG_0208cb08.unknown_8_[0] &= ~3;
-            REG_SUB_BG_0208cb08.unknown_8_[1] = (REG_SUB_BG_0208cb08.unknown_8_[1] & ~3) | 2;
-            REG_SUB_BG_0208cb08.unknown_8_[2] = (REG_SUB_BG_0208cb08.unknown_8_[2] & ~3) | 3;
-            REG_SUB_BG_0208cb08.unknown_8_[3] = (REG_SUB_BG_0208cb08.unknown_8_[3] & ~3) | 1;
-            REG_SUB_BG_0208cb08.unknown_0_ = (REG_SUB_BG_0208cb08.unknown_0_ & ~0x1f00) | 0x1900;
-            if (GetQueueHeadType_02046b24((QueueNode_02015438**)var1->unknown_ptr_array_36fc[0]) == 0x2d) {
-                if (!IsSubBrightnessTransitionActive(var1)) SetSubBrightness(var1, 0, 25);
-            } else if (!(arg0->unknown_da_ & 0x10)) SetSubBrightness(var1, 0, 8);
-            ++arg0->unknown_d5_;
-        } else LoadQuestDisplay_0208bf78(arg0);
-    } else if (arg0->unknown_d5_ == 9) {
-        if (!IsSubBrightnessTransitionActive(var1)) {
-            arg0->unknown_d4_ = 1;
-            arg0->unknown_d5_ = 0;
+        backgroundLoader->RemoveTask(display->loadTaskId_bc_);
+        display->loadTaskId_bc_ = -1;
+        ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 7) {
+        LoadQuestDisplay_0208bf78(display);
+        ++display->subStep_d5_;
+    } else if (display->subStep_d5_ == 8) {
+        if (!display->loadStep_d6_) {
+            REG_SUB_BG_0208cb08.bgControls_8_[0] &= ~3;
+            REG_SUB_BG_0208cb08.bgControls_8_[1] = (REG_SUB_BG_0208cb08.bgControls_8_[1] & ~3) | 2;
+            REG_SUB_BG_0208cb08.bgControls_8_[2] = (REG_SUB_BG_0208cb08.bgControls_8_[2] & ~3) | 3;
+            REG_SUB_BG_0208cb08.bgControls_8_[3] = (REG_SUB_BG_0208cb08.bgControls_8_[3] & ~3) | 1;
+            REG_SUB_BG_0208cb08.displayControl_0_ = (REG_SUB_BG_0208cb08.displayControl_0_ & ~0x1f00) | 0x1900;
+            if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) == 0x2d) {
+                if (!IsSubBrightnessTransitionActive(gameResources)) SetSubBrightness(gameResources, 0, 25);
+            } else if (!(display->displayFlags_da_ & 0x10)) SetSubBrightness(gameResources, 0, 8);
+            ++display->subStep_d5_;
+        } else LoadQuestDisplay_0208bf78(display);
+    } else if (display->subStep_d5_ == 9) {
+        if (!IsSubBrightnessTransitionActive(gameResources)) {
+            display->state_d4_ = 1;
+            display->subStep_d5_ = 0;
         }
     }
 }

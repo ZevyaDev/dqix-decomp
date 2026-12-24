@@ -13,7 +13,7 @@ extern "C" void func_0205416c(void* arg0);
 
 extern "C" {
     void _ZN8Object3D14AdvanceEffectsEv(void* arg0);
-    void func_02053634(void* arg0);
+    void UpdateGesture_02053634(void* gameObject);
     void func_020489e8(void* arg0);
     void func_02052bfc(void* arg0);
 }
@@ -32,7 +32,7 @@ extern "C" ARM void func_02052ae8(struct Struct_02037d88_11* arg0) {
     int var0 = arg0->unknown_17c_ > 0;
     if (var0) {
         _ZN8Object3D14AdvanceEffectsEv(arg0);
-        func_02053634(arg0);
+        UpdateGesture_02053634(arg0);
     } else {
         func_020489e8(arg0);
         func_02052bfc(arg0);

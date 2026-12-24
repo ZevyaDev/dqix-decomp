@@ -33,7 +33,7 @@ struct Struct_ov000_02161020_3 {
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" Struct_ov000_02161020_2* GetZone3D_02012fe4(void);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" int func_02032fdc(GameObject* arg0, int arg1, int arg2);
+extern "C" int DrawGameObject_02032fdc(GameObject* gameObject, int isClippingApplied, int drawnPosition);
 extern "C" void DrawAttachedEffects_02057ab8(void* effectManager, int objectIndex);
 extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, int alpha, int polygonId);
 extern "C" void func_020d76b8(Struct_020d76b8* arg0, int arg1);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov000_02161020(Struct_ov000_02161020* arg0) {
         }
         int var8 = 0;
         if (TestFlags04(var1, 0x200) == 0) {
-            var8 = func_02032fdc(var7, 1, var8);
+            var8 = DrawGameObject_02032fdc(var7, 1, var8);
         }
         if (var8 != 0) {
             DrawAttachedEffects_02057ab8(var2, var6 + 0xc0);

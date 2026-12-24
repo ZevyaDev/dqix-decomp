@@ -12,24 +12,24 @@
 #endif
 
 struct Struct_ov006_0215e69c_4 {
-    short unknown_0_;
+    short recipeId_0_;
     char unknown_2_[0x14 - 0x2];
-    short unknown_14_;
+    short alchemiracleRecipeId_14_;
 };
 
 struct Struct_ov006_0215e69c {
     char unknown_0_[0x14];
-    unsigned char unknown_14_;
+    unsigned char isPlaying_14_;
 };
 
 struct Struct_ov006_0215e69c_2 {
 #if defined(jpn)
     char unknown_0_[0x962];
-    unsigned short unknown_ae2_;
+    unsigned short flags_ae2_;
     char unknown_964_[0x109c - 0x964];
 #else
     char unknown1_0_[0xae2];
-    unsigned short unknown_ae2_;
+    unsigned short flags_ae2_;
     char unknown_ae4_[0x12a0 - 0xae4];
 #endif
     Struct_ov006_0215e69c unknown_12a0_;
@@ -39,58 +39,58 @@ struct Struct_ov006_0215e69c_2 {
 
 struct Struct_ov006_0215e69c_3 {
     char unknown_0_[0x4];
-    void** unknown_4_;
+    void** pRowNames_4_;
 #if defined(jpn)
-    Struct_ov006_0215e69c_2* unknown1_10_;
-    void* unknown_14_;
+    Struct_ov006_0215e69c_2* pKrakPotMainScreen_10_;
+    void* pMenuLayout_14_;
     char unknown_10_[0x2c - 0x10];
-    Struct_ov006_0215e69c_4* unknown_34_;
+    Struct_ov006_0215e69c_4* pRecipe_34_;
     char unknown_30_[0x34 - 0x30];
-    char unknown_3c_[0x6c - 0x34];
-    char unknown_74_[0x140 - 0x6c];
-    char unknown_14c_[0x164 - 0x140];
-    char unknown_164_[0x17c - 0x164];
+    char progress_3c_[0x6c - 0x34];
+    char recipeBook_74_[0x140 - 0x6c];
+    char recipeList_14c_[0x164 - 0x140];
+    char itemNames_164_[0x17c - 0x164];
 #else
     char unknown_8_[0x10 - 0x8];
-    Struct_ov006_0215e69c_2* unknown1_10_;
-    void* unknown_14_;
+    Struct_ov006_0215e69c_2* pKrakPotMainScreen_10_;
+    void* pMenuLayout_14_;
     char unknown_18_[0x34 - 0x18];
-    Struct_ov006_0215e69c_4* unknown_34_;
+    Struct_ov006_0215e69c_4* pRecipe_34_;
     char unknown_38_[0x3c - 0x38];
-    char unknown_3c_[0x74 - 0x3c];
-    char unknown_74_[0x14c - 0x74];
-    char unknown_14c_[0x170 - 0x14c];
-    char unknown_170_[0x17c - 0x170];
+    char progress_3c_[0x74 - 0x3c];
+    char recipeBook_74_[0x14c - 0x74];
+    char recipeList_14c_[0x170 - 0x14c];
+    char itemNames_170_[0x17c - 0x170];
 #endif
-    char unknown_17c_[0x1ec - 0x17c];
-    short unknown_1ec_;
+    char resultItem_17c_[0x1ec - 0x17c];
+    short nounId_1ec_;
     char unknown_1ee_[0x37e - 0x1ee];
-    short unknown_37e_;
+    short messageId_37e_;
     char unknown_380_[0x382 - 0x380];
-    short unknown_382_;
+    short recipeChance_382_;
     char unknown_384_[0x387 - 0x384];
-    unsigned char unknown_387_;
-    unsigned char unknown_388_;
-    unsigned char unknown_389_;
+    unsigned char batchCount_387_;
+    unsigned char page_388_;
+    unsigned char pageCount_389_;
     char unknown_38a_[0x38f - 0x38a];
-    unsigned char unknown_38f_;
-    unsigned char unknown_390_;
+    unsigned char state_38f_;
+    unsigned char step_390_;
     char unknown_391_;
-    unsigned char unknown_392_;
+    unsigned char messageStep_392_;
     char unknown_393_;
-    unsigned short unknown_394_;
-    unsigned char unknown_396_;
-    unsigned char unknown_397_;
+    unsigned short flags_394_;
+    unsigned char protagonistGender_396_;
+    unsigned char bgSpriteIndex_397_;
     char unknown_398_[0x3b4 - 0x398];
-    int unknown_3b4_;
+    int isResultShown_3b4_;
     char unknown_3b8_[0x428 - 0x3b8];
-    int unknown_428_;
-    unsigned char unknown_42c_;
-    unsigned char unknown_42d_;
-    unsigned char unknown_42e_;
-    unsigned char unknown_42f_;
+    int spriteLoadTaskId_428_;
+    unsigned char blinkTimer_42c_;
+    unsigned char waitCount_42d_;
+    unsigned char nextStep_42e_;
+    unsigned char isJinglePlaying_42f_;
 
-    int inline_ov006_0215e69c() { return (unknown_394_ & 0x40) != 0; }
+    int inline_ov006_0215e69c() { return (flags_394_ & 0x40) != 0; }
 };
 
 extern "C" int func_ov006_02153f24(void* arg0, int arg1);
@@ -142,319 +142,319 @@ extern "C" void func_ov006_0215e5f8(Struct_ov006_0215e5f8*, MenuLayout_0207fdcc_
 static inline short* inline_ov006_0215cc70_2(Struct_ov006_0215e69c_3* arg0) { return (short*)((char*)arg0 + 0x382); }
 static inline short* inline_ov006_0215cc70_3(Struct_ov006_0215e69c_3* arg0) { return (short*)arg0; }
 
-static inline int inline_01ff91ac_4(Struct_ov006_0215e69c* arg0) { return arg0 != 0 && arg0->unknown_14_ != 0; }
+static inline int inline_01ff91ac_4(Struct_ov006_0215e69c* arg0) { return arg0 != 0 && arg0->isPlaying_14_ != 0; }
 
 extern int gMusicManager_02109bf4;
 
-// USA: func_ov006_0215e69c
-extern "C" ARM void func_ov006_0215e69c(Struct_ov006_0215e69c_3* arg0) {
-    Struct_ov006_0215e69c_2* var0 = arg0->unknown1_10_;
+// USA: UpdateKrakPotRecipeAlchemise_ov006_0215e69c
+extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_0215e69c_3* menu) {
+    Struct_ov006_0215e69c_2* krakPotMainScreen = menu->pKrakPotMainScreen_10_;
     BackgroundLoader::GetInstance();
 
-    if (arg0->unknown_390_ == 0) {
-        arg0->unknown_3b4_ = 0;
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1);
-            SetMenuLayoutWindowPalette_02080c68(arg0->unknown_14_, 9, 0);
-            arg0->unknown_394_ &= ~0x40;
-            if (arg0->unknown_34_->unknown_14_ >= 0) {
-                arg0->unknown_382_ = func_ov006_02153f24(arg0->unknown_74_, arg0->unknown_34_->unknown_14_);
-                arg0->unknown_37e_ = 0xd;
-                arg0->unknown_392_ = 0;
-                arg0->unknown_394_ |= 0x20;
-                arg0->unknown_390_++;
-                if (NextRandomMax((Random*)GetBTRandom(), 10000) / 100 < arg0->unknown_382_) {
-                    arg0->unknown_394_ |= 0x40;
+    if (menu->step_390_ == 0) {
+        menu->isResultShown_3b4_ = 0;
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 1);
+            SetMenuLayoutWindowPalette_02080c68(menu->pMenuLayout_14_, 9, 0);
+            menu->flags_394_ &= ~0x40;
+            if (menu->pRecipe_34_->alchemiracleRecipeId_14_ >= 0) {
+                menu->recipeChance_382_ = func_ov006_02153f24(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_);
+                menu->messageId_37e_ = 0xd;
+                menu->messageStep_392_ = 0;
+                menu->flags_394_ |= 0x20;
+                menu->step_390_++;
+                if (NextRandomMax((Random*)GetBTRandom(), 10000) / 100 < menu->recipeChance_382_) {
+                    menu->flags_394_ |= 0x40;
                 }
-                func_ov006_0215a33c((Struct_ov006_0215a33c*)arg0, arg0->inline_ov006_0215e69c());
+                func_ov006_0215a33c((Struct_ov006_0215a33c*)menu, menu->inline_ov006_0215e69c());
             } else {
-                var0->unknown_ae2_ &= ~0x40;
-                arg0->unknown_42d_ = 0;
-                arg0->unknown_42e_ = 100;
-                arg0->unknown_390_ = 0x96;
-                func_ov006_0215e5f8((Struct_ov006_0215e5f8*)arg0, (MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0, &arg0->unknown_397_);
+                krakPotMainScreen->flags_ae2_ &= ~0x40;
+                menu->waitCount_42d_ = 0;
+                menu->nextStep_42e_ = 100;
+                menu->step_390_ = 0x96;
+                func_ov006_0215e5f8((Struct_ov006_0215e5f8*)menu, (MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0, &menu->bgSpriteIndex_397_);
             }
         }
-    } else if (arg0->unknown_390_ == 1) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0) && arg0->unknown_428_ == -1) {
-            if (func_ov006_0215a384(arg0, arg0->inline_ov006_0215e69c())) {
-                func_ov006_0215fe34(arg0, arg0->unknown_17c_);
+    } else if (menu->step_390_ == 1) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu) && menu->spriteLoadTaskId_428_ == -1) {
+            if (func_ov006_0215a384(menu, menu->inline_ov006_0215e69c())) {
+                func_ov006_0215fe34(menu, menu->resultItem_17c_);
             }
-        } else if (arg0->unknown_428_ != -1) {
-            if (func_ov006_0215fecc(arg0)) {
-                arg0->unknown_37e_ = arg0->unknown_396_ + 0xe;
-                arg0->unknown_392_ = 0;
-                arg0->unknown_390_++;
+        } else if (menu->spriteLoadTaskId_428_ != -1) {
+            if (func_ov006_0215fecc(menu)) {
+                menu->messageId_37e_ = menu->protagonistGender_396_ + 0xe;
+                menu->messageStep_392_ = 0;
+                menu->step_390_++;
             }
         }
-    } else if (arg0->unknown_390_ == 2) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            short var1 = 0x10;
-            if (arg0->unknown_382_ >= 3 && arg0->unknown_382_ < 10) {
-                var1 = 0x11;
-            } else if (*inline_ov006_0215cc70_2(arg0) >= 10 && *inline_ov006_0215cc70_2(arg0) <= 99) {
-                var1 = 0x12;
-            } else if (inline_ov006_0215cc70_3(arg0)[0x382 / 2] == 100) {
-                var1 = arg0->unknown_396_ + 0x16;
+    } else if (menu->step_390_ == 2) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            short messageId = 0x10;
+            if (menu->recipeChance_382_ >= 3 && menu->recipeChance_382_ < 10) {
+                messageId = 0x11;
+            } else if (*inline_ov006_0215cc70_2(menu) >= 10 && *inline_ov006_0215cc70_2(menu) <= 99) {
+                messageId = 0x12;
+            } else if (inline_ov006_0215cc70_3(menu)[0x382 / 2] == 100) {
+                messageId = menu->protagonistGender_396_ + 0x16;
             }
-            arg0->unknown_37e_ = var1;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_390_++;
+            menu->messageId_37e_ = messageId;
+            menu->messageStep_392_ = 0;
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 3) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            short var2 = 0x13;
-            arg0->unknown_390_++;
-            if (arg0->unknown_382_ == 100) {
-                arg0->unknown_390_ = 6;
-                var2 = 0x18;
+    } else if (menu->step_390_ == 3) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            short messageId = 0x13;
+            menu->step_390_++;
+            if (menu->recipeChance_382_ == 100) {
+                menu->step_390_ = 6;
+                messageId = 0x18;
             }
-            arg0->unknown_37e_ = var2;
-            arg0->unknown_392_ = 0;
+            menu->messageId_37e_ = messageId;
+            menu->messageStep_392_ = 0;
         }
-    } else if (arg0->unknown_390_ == 4) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            arg0->unknown_37e_ = 0x14;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_390_++;
+    } else if (menu->step_390_ == 4) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            menu->messageId_37e_ = 0x14;
+            menu->messageStep_392_ = 0;
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 5) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            arg0->unknown_37e_ = 0x15;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_390_++;
+    } else if (menu->step_390_ == 5) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            menu->messageId_37e_ = 0x15;
+            menu->messageStep_392_ = 0;
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 6) {
-        func_ov006_02159db0(arg0);
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 7) {
-        int var3 = func_ov006_02159e50(arg0);
-        if (var3 != -1) {
-            if (var3 == 1) {
-                unsigned char var4;
-                unsigned char var5;
-                if (arg0->inline_ov006_0215e69c()) {
-                    func_ov006_02153cbc(arg0->unknown_74_, arg0->unknown_34_->unknown_14_, arg0->unknown_34_->unknown_0_, arg0->unknown_14c_);
+    } else if (menu->step_390_ == 6) {
+        func_ov006_02159db0(menu);
+        menu->step_390_++;
+    } else if (menu->step_390_ == 7) {
+        int choice = func_ov006_02159e50(menu);
+        if (choice != -1) {
+            if (choice == 1) {
+                unsigned char page;
+                unsigned char pageCount;
+                if (menu->inline_ov006_0215e69c()) {
+                    func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->alchemiracleRecipeId_14_, menu->pRecipe_34_->recipeId_0_, menu->recipeList_14c_);
                 } else {
-                    func_ov006_02153cbc(arg0->unknown_74_, arg0->unknown_34_->unknown_0_, -1, arg0->unknown_14c_);
+                    func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
                 }
-                func_ov006_0215759c(arg0->unknown_17c_, arg0->unknown_34_, arg0->unknown_387_);
-                var4 = arg0->unknown_388_;
-                var5 = arg0->unknown_389_;
-                func_ov006_02158de0(arg0);
-                arg0->unknown_388_ = var4;
-                arg0->unknown_389_ = var5;
-                arg0->unknown_390_++;
+                func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
+                page = menu->page_388_;
+                pageCount = menu->pageCount_389_;
+                func_ov006_02158de0(menu);
+                menu->page_388_ = page;
+                menu->pageCount_389_ = pageCount;
+                menu->step_390_++;
             }
         } else {
-            arg0->unknown_37e_ = 0x19;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_394_ = (arg0->unknown_394_ | 0x20) & ~0x40;
-            arg0->unknown_390_ = 0x5a;
+            menu->messageId_37e_ = 0x19;
+            menu->messageStep_392_ = 0;
+            menu->flags_394_ = (menu->flags_394_ | 0x20) & ~0x40;
+            menu->step_390_ = 0x5a;
         }
-    } else if (arg0->unknown_390_ == 0x5a) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
-            arg0->unknown_37e_ = 1;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_394_ |= 0x20;
-            arg0->unknown_390_ = 0x79;
+    } else if (menu->step_390_ == 0x5a) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
+            menu->messageId_37e_ = 1;
+            menu->messageStep_392_ = 0;
+            menu->flags_394_ |= 0x20;
+            menu->step_390_ = 0x79;
         }
-    } else if (arg0->unknown_390_ == 8) {
+    } else if (menu->step_390_ == 8) {
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() <= 0) {
-            arg0->unknown_390_++;
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 9) {
-        arg0->unknown_37e_ = 0x36;
-        arg0->unknown_392_ = 0;
-        HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0xa) {
-        arg0->unknown_394_ |= 0x200;
+    } else if (menu->step_390_ == 9) {
+        menu->messageId_37e_ = 0x36;
+        menu->messageStep_392_ = 0;
+        HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0xa) {
+        menu->flags_394_ |= 0x200;
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() <= 0) {
             SetGlobalFlags_020466e4(func_020d6c00(), 0x80);
-            ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)arg0->unknown_3c_);
-            arg0->unknown_390_++;
+            ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)menu->progress_3c_);
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 0xb) {
-        int var6;
+    } else if (menu->step_390_ == 0xb) {
+        int saveOptions;
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
-        var6 = 8;
+        saveOptions = 8;
         if (IsLocalWirelessGuest_0202c540(func_0202ae18())) {
-            var6 = 0x14;
+            saveOptions = 0x14;
         }
-        if (UpdateSaveProgress_020aad1c(arg0->unknown_3c_, &g_fileScratchSpace, var6, 0) == 1) {
+        if (UpdateSaveProgress_020aad1c(menu->progress_3c_, &g_fileScratchSpace, saveOptions, 0) == 1) {
             ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
-            arg0->unknown_390_++;
-            arg0->unknown_394_ &= ~0x200;
+            menu->step_390_++;
+            menu->flags_394_ &= ~0x200;
         }
         BackgroundLoader::RemoveLockGlobal();
-    } else if (arg0->unknown_390_ == 0xc) {
-        arg0->unknown_37e_ = 0x37;
-        arg0->unknown_392_ = 0;
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0xd) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            arg0->unknown_37e_ = 0x1a;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_394_ |= 0x20;
-            arg0->unknown_390_++;
+    } else if (menu->step_390_ == 0xc) {
+        menu->messageId_37e_ = 0x37;
+        menu->messageStep_392_ = 0;
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0xd) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            menu->messageId_37e_ = 0x1a;
+            menu->messageStep_392_ = 0;
+            menu->flags_394_ |= 0x20;
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 0xe) {
-        arg0->unknown_42c_ = 0;
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            func_ov006_0215e5f8((Struct_ov006_0215e5f8*)arg0, (MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0, &arg0->unknown_397_);
-            var0->unknown_ae2_ &= ~0x40;
-            arg0->unknown_42d_ = 0;
-            arg0->unknown_42e_ = 0xf;
-            arg0->unknown_390_ = 0x96;
+    } else if (menu->step_390_ == 0xe) {
+        menu->blinkTimer_42c_ = 0;
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            func_ov006_0215e5f8((Struct_ov006_0215e5f8*)menu, (MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0, &menu->bgSpriteIndex_397_);
+            krakPotMainScreen->flags_ae2_ &= ~0x40;
+            menu->waitCount_42d_ = 0;
+            menu->nextStep_42e_ = 0xf;
+            menu->step_390_ = 0x96;
         }
-    } else if (arg0->unknown_390_ == 0xf) {
-        var0->unknown_ae2_ |= 0x100;
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0x10) {
-        var0->unknown_ae2_ |= 0x200;
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0x11) {
-        void** var7;
-        int var8;
-        arg0->unknown_3b4_ = 1;
+    } else if (menu->step_390_ == 0xf) {
+        krakPotMainScreen->flags_ae2_ |= 0x100;
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0x10) {
+        krakPotMainScreen->flags_ae2_ |= 0x200;
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0x11) {
+        void** noun;
+        int jingleIndex;
+        menu->isResultShown_3b4_ = 1;
 #if defined(jpn)
-        SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)arg0->unknown_14_, 0x7f,
-            ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_164_))->GetString(arg0->unknown_1ec_)));
+        SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f,
+            ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->nounId_1ec_)));
 #else
-        var7 = FindNounInTable_020e5294(arg0->unknown_170_, arg0->unknown_1ec_);
-        if (var7 != 0) {
-            memset(*arg0->unknown_4_, 0, 0x80);
-            ExpandInflectionTags_020e4864(*var7, *arg0->unknown_4_, 1, 0, 0, 0);
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)arg0->unknown_14_, 0x7f, (int)(*arg0->unknown_4_));
+        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->nounId_1ec_);
+        if (noun != 0) {
+            memset(*menu->pRowNames_4_, 0, 0x80);
+            ExpandInflectionTags_020e4864(*noun, *menu->pRowNames_4_, 1, 0, 0, 0);
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f, (int)(*menu->pRowNames_4_));
         }
-        CapitalizeMenuLayoutText_020805f4(arg0->unknown_14_, 0x7f);
+        CapitalizeMenuLayoutText_020805f4(menu->pMenuLayout_14_, 0x7f);
 #endif
-        OpenMenuLayoutWindow_020813ec(arg0->unknown_14_, 0x12);
-        var0->unknown_ae2_ |= 0x400;
-        arg0->unknown_42f_ = 1;
-        var8 = 0x3e;
-        if (arg0->inline_ov006_0215e69c()) {
-            var8 = 0x3f;
-            func_ov006_021571fc((char*)arg0->unknown1_10_);
+        OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 0x12);
+        krakPotMainScreen->flags_ae2_ |= 0x400;
+        menu->isJinglePlaying_42f_ = 1;
+        jingleIndex = 0x3e;
+        if (menu->inline_ov006_0215e69c()) {
+            jingleIndex = 0x3f;
+            func_ov006_021571fc((char*)menu->pKrakPotMainScreen_10_);
         }
-        QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, var8);
-        HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
-        arg0->unknown_37e_ = 0xc;
-        arg0->unknown_392_ = 0;
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0x12) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            if (arg0->inline_ov006_0215e69c()) {
-                func_ov006_0215728c(var0);
+        QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, jingleIndex);
+        HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
+        menu->messageId_37e_ = 0xc;
+        menu->messageStep_392_ = 0;
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0x12) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            if (menu->inline_ov006_0215e69c()) {
+                func_ov006_0215728c(krakPotMainScreen);
             }
-            arg0->unknown_37e_ = 0x38;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_390_++;
+            menu->messageId_37e_ = 0x38;
+            menu->messageStep_392_ = 0;
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 0x13) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            short var9;
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0x12);
-            arg0->unknown_3b4_ = 0;
-            var0->unknown_ae2_ &= ~0x800;
-            var9 = 0x1f;
-            if (arg0->inline_ov006_0215e69c()) {
-                var9 = arg0->unknown_396_ + 0x1b;
+    } else if (menu->step_390_ == 0x13) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            short messageId;
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0x12);
+            menu->isResultShown_3b4_ = 0;
+            krakPotMainScreen->flags_ae2_ &= ~0x800;
+            messageId = 0x1f;
+            if (menu->inline_ov006_0215e69c()) {
+                messageId = menu->protagonistGender_396_ + 0x1b;
             }
-            arg0->unknown_394_ |= 0x20;
-            arg0->unknown_37e_ = var9;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_390_++;
+            menu->flags_394_ |= 0x20;
+            menu->messageId_37e_ = messageId;
+            menu->messageStep_392_ = 0;
+            menu->step_390_++;
         }
-    } else if (arg0->unknown_390_ == 0x14) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            short var10 = 0x20;
-            if (arg0->inline_ov006_0215e69c()) {
-                var10 = arg0->unknown_396_ + 0x1d;
+    } else if (menu->step_390_ == 0x14) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            short messageId = 0x20;
+            if (menu->inline_ov006_0215e69c()) {
+                messageId = menu->protagonistGender_396_ + 0x1d;
             }
-            arg0->unknown_37e_ = var10;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_390_ = 0x78;
+            menu->messageId_37e_ = messageId;
+            menu->messageStep_392_ = 0;
+            menu->step_390_ = 0x78;
         }
-    } else if (arg0->unknown_390_ == 100) {
-        var0->unknown_ae2_ |= 0x100;
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0x65) {
-        var0->unknown_ae2_ |= 0x200;
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0x66) {
-        void** var11;
-        unsigned char var12;
-        unsigned char var13;
-        func_ov006_02153cbc(arg0->unknown_74_, arg0->unknown_34_->unknown_0_, -1, arg0->unknown_14c_);
-        func_ov006_0215759c(arg0->unknown_17c_, arg0->unknown_34_, arg0->unknown_387_);
-        var12 = arg0->unknown_388_;
-        var13 = arg0->unknown_389_;
-        func_ov006_02158de0(arg0);
-        arg0->unknown_388_ = var12;
-        arg0->unknown_389_ = var13;
-        arg0->unknown_3b4_ = 1;
+    } else if (menu->step_390_ == 100) {
+        krakPotMainScreen->flags_ae2_ |= 0x100;
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0x65) {
+        krakPotMainScreen->flags_ae2_ |= 0x200;
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0x66) {
+        void** noun;
+        unsigned char page;
+        unsigned char pageCount;
+        func_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
+        func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
+        page = menu->page_388_;
+        pageCount = menu->pageCount_389_;
+        func_ov006_02158de0(menu);
+        menu->page_388_ = page;
+        menu->pageCount_389_ = pageCount;
+        menu->isResultShown_3b4_ = 1;
 #if defined(jpn)
-        SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)arg0->unknown_14_, 0x7f,
-            ((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_164_))->GetString(arg0->unknown_1ec_)));
+        SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f,
+            ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->nounId_1ec_)));
 #else
-        var11 = FindNounInTable_020e5294(arg0->unknown_170_, arg0->unknown_1ec_);
-        if (var11 != 0) {
-            memset(*arg0->unknown_4_, 0, 0x80);
-            ExpandInflectionTags_020e4864(*var11, *arg0->unknown_4_, 1, 0, 0, 0);
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)arg0->unknown_14_, 0x7f, (int)(*arg0->unknown_4_));
+        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->nounId_1ec_);
+        if (noun != 0) {
+            memset(*menu->pRowNames_4_, 0, 0x80);
+            ExpandInflectionTags_020e4864(*noun, *menu->pRowNames_4_, 1, 0, 0, 0);
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f, (int)(*menu->pRowNames_4_));
         }
-        CapitalizeMenuLayoutText_020805f4(arg0->unknown_14_, 0x7f);
+        CapitalizeMenuLayoutText_020805f4(menu->pMenuLayout_14_, 0x7f);
 #endif
-        OpenMenuLayoutWindow_020813ec(arg0->unknown_14_, 0x12);
-        var0->unknown_ae2_ |= 0x400;
-        arg0->unknown_42f_ = 1;
+        OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 0x12);
+        krakPotMainScreen->flags_ae2_ |= 0x400;
+        menu->isJinglePlaying_42f_ = 1;
         QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x3e);
-        arg0->unknown_37e_ = 0xc;
-        arg0->unknown_392_ = 0;
-        arg0->unknown_390_++;
-    } else if (arg0->unknown_390_ == 0x67) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            arg0->unknown_37e_ = 0x38;
-            arg0->unknown_392_ = 0;
-            arg0->unknown_390_ = 0x78;
+        menu->messageId_37e_ = 0xc;
+        menu->messageStep_392_ = 0;
+        menu->step_390_++;
+    } else if (menu->step_390_ == 0x67) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            menu->messageId_37e_ = 0x38;
+            menu->messageStep_392_ = 0;
+            menu->step_390_ = 0x78;
         }
-    } else if (arg0->unknown_390_ == 0x78) {
-        if (arg0->unknown_42f_ != 0) {
-            arg0->unknown_42c_ = 0;
+    } else if (menu->step_390_ == 0x78) {
+        if (menu->isJinglePlaying_42f_ != 0) {
+            menu->blinkTimer_42c_ = 0;
         } else {
-            Struct_ov006_0215e69c* var14 = var0->inline_ov006_0215e69c_2();
-            if (!(var14 != 0 && var14->unknown_14_ != 0) && IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-                CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0x12);
-                arg0->unknown_3b4_ = 0;
-                var0->unknown_ae2_ &= ~0x800;
-                arg0->unknown_37e_ = 1;
-                arg0->unknown_392_ = 0;
-                arg0->unknown_394_ |= 0x20;
-                arg0->unknown_390_++;
+            Struct_ov006_0215e69c* effectLoader = krakPotMainScreen->inline_ov006_0215e69c_2();
+            if (!(effectLoader != 0 && effectLoader->isPlaying_14_ != 0) && IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+                CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0x12);
+                menu->isResultShown_3b4_ = 0;
+                krakPotMainScreen->flags_ae2_ &= ~0x800;
+                menu->messageId_37e_ = 1;
+                menu->messageStep_392_ = 0;
+                menu->flags_394_ |= 0x20;
+                menu->step_390_++;
             }
         }
-    } else if (arg0->unknown_390_ == 0x79) {
-        if (IsKrakPotAnyInputPressed_ov006_02158c70(arg0)) {
-            func_ov006_0215e5f8((Struct_ov006_0215e5f8*)arg0, (MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1, &arg0->unknown_397_);
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0);
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1);
-            arg0->unknown_38f_ = 0xa;
-            arg0->unknown_390_ = 0;
+    } else if (menu->step_390_ == 0x79) {
+        if (IsKrakPotAnyInputPressed_ov006_02158c70(menu)) {
+            func_ov006_0215e5f8((Struct_ov006_0215e5f8*)menu, (MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 1, &menu->bgSpriteIndex_397_);
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 1);
+            menu->state_38f_ = 0xa;
+            menu->step_390_ = 0;
         }
-    } else if (arg0->unknown_390_ == 0x96) {
-        unsigned short* var15 = &var0->unknown_ae2_;
-        var0->unknown_ae2_ |= 0x2000;
-        arg0->unknown_42d_++;
-        if (arg0->unknown_42d_ >= 10) {
-            arg0->unknown_42d_ = 0;
-            *var15 &= ~0x2000;
-            *var15 |= 0x80;
-            arg0->unknown_390_ = arg0->unknown_42e_;
+    } else if (menu->step_390_ == 0x96) {
+        unsigned short* krakPotMainScreenFlags = &krakPotMainScreen->flags_ae2_;
+        krakPotMainScreen->flags_ae2_ |= 0x2000;
+        menu->waitCount_42d_++;
+        if (menu->waitCount_42d_ >= 10) {
+            menu->waitCount_42d_ = 0;
+            *krakPotMainScreenFlags &= ~0x2000;
+            *krakPotMainScreenFlags |= 0x80;
+            menu->step_390_ = menu->nextStep_42e_;
         }
     }
 }

@@ -16,7 +16,7 @@ extern "C" void func_ov025_021e88d8(void* arg0);
 extern "C" void func_ov025_021e8a40(char* arg0, int arg1, int arg2);
 extern "C" void func_ov025_021e8a4c(char* arg0, int arg1);
 extern "C" void StartBACTEntry_ov025_021e8d20(void* bactResources, int entry);
-extern "C" void func_ov025_021db8d8(void* arg0);
+extern "C" void StageBattleAction_ov025_021db8d8(void* battleScene);
 extern "C" void* func_ov000_02169a58(char* arg0, int arg1);
 
 struct Struct_02013fb4;
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov025_021dc694(void* arg0) {
                 func_ov025_021e8a40(var0 + Enum_ov025_021dc694_680, (int)(var0 + 0x30), (int)(var0 + Enum_ov025_021dc694_332));
                 func_ov025_021e8a4c(var0 + Enum_ov025_021dc694_680, *(int*)(var0 + Enum_ov025_021dc694_668));
                 StartBACTEntry_ov025_021e8d20(var0 + Enum_ov025_021dc694_680, var10);
-                func_ov025_021db8d8(var0);
+                StageBattleAction_ov025_021db8d8(var0);
             }
         }
     }
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov025_021dc694(void* arg0) {
             func_ov025_021e8a40(var0 + Enum_ov025_021dc694_680, (int)(var0 + 0x30), (int)(var0 + Enum_ov025_021dc694_332));
             func_ov025_021e8a4c(var0 + Enum_ov025_021dc694_680, *(int*)(var0 + Enum_ov025_021dc694_668));
             StartBACTEntry_ov025_021e8d20(var0 + Enum_ov025_021dc694_680, var15);
-            func_ov025_021db8d8(var0);
+            StageBattleAction_ov025_021db8d8(var0);
         } else {
             *(int*)(var0 + Enum_ov025_021dc694_3756) = 5;
             *(int*)(_ZZ21inline_ov025_021dcf14vE1s + 0x10) = 0;

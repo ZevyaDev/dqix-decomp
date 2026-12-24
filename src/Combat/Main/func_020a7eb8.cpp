@@ -16,7 +16,7 @@ struct Struct_020a66a4 {
     int unknown_140_;
 };
 
-extern "C" void func_02032fdc(struct Struct_020a66a4* arg0, int arg1, int arg2);
+extern "C" void DrawGameObject_02032fdc(struct Struct_020a66a4* gameObject, int isClippingApplied, int drawnPosition);
 
 // USA: func_020a7eb8
 extern "C" ARM void func_020a7eb8(struct Struct_020a66a4* arg0) {
@@ -24,7 +24,7 @@ extern "C" ARM void func_020a7eb8(struct Struct_020a66a4* arg0) {
     struct Struct_020a7eb8 var0 = arg0->unknown_44_;
     var0.unknown_4_ += arg0->unknown_140_;
     *(Vector3i*)((int*)&arg0->unknown_44_) = *(Vector3i const*)((int*)&var0);
-    func_02032fdc(arg0, 1, 0);
+    DrawGameObject_02032fdc(arg0, 1, 0);
     *(Vector3i*)((int*)&var0) = *(Vector3i const*)((int*)&arg0->unknown_44_);
     var0.unknown_4_ -= arg0->unknown_140_;
     *(Vector3i*)((int*)&arg0->unknown_44_) = *(Vector3i const*)((int*)&var0);

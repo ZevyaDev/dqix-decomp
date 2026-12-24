@@ -16,7 +16,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_ov003_02170d88_2 { char unknown_0_[11]; };
+struct Struct_ov003_02170d88_2 { char characters_0_[11]; };
 struct Struct_ov003_02170d88_5 { unsigned char unknown_0_[6]; };
 struct Struct_ov003_02170d88_6 { short unknown_0_[14]; };
 union Struct_ov003_02170d88_8 {
@@ -27,8 +27,8 @@ union Struct_ov003_02170d88_8 {
         signed int unknown_6_3_ : 11;
         unsigned int unknown_7_6_ : 2;
         char unknown_8_[116];
-    } unknown_0_;
-    unsigned int unknown1_0_[31];
+    } fields_0_;
+    unsigned int words_0_[31];
 };
 union Struct_ov003_02170d88_14 {
     struct {
@@ -56,72 +56,72 @@ union Struct_ov003_02170d88_14 {
         unsigned char unknown_16_1_ : 4;
         unsigned char unknown_16_5_ : 3;
         unsigned char unknown_17_;
-    } unknown_0_;
-    unsigned int unknown1_0_[6];
+    } fields_0_;
+    unsigned int words_0_[6];
 };
 union Struct_ov003_02170d88 {
-    TreasureMapMetadata unknown_0_;
-    short unknown1_0_[14];
+    TreasureMapMetadata metadata_0_;
+    short halfwords_0_[14];
 };
 
 struct Struct_ov003_02170d88_3 {
-    Struct_ov003_02170d88_2 unknown_0_;
-    unsigned char unknown_b_;
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
-    Struct_ov003_02170d88_5 unknown_e_;
-    Struct_ov003_02170d88_8 unknown_14_;
-    Struct_ov003_02170d88_6 unknown_90_;
-    Struct_ov003_02170d88_14 unknown_ac_;
-    Struct_ov003_02170d88 unknown_c4_;
+    Struct_ov003_02170d88_2 name_0_;
+    unsigned char vocation_b_;
+    unsigned char level_c_;
+    unsigned char hasCanvassMap_d_;
+    Struct_ov003_02170d88_5 playerId_e_;
+    Struct_ov003_02170d88_8 profile_14_;
+    Struct_ov003_02170d88_6 appearance_90_;
+    Struct_ov003_02170d88_14 recordSummary_ac_;
+    Struct_ov003_02170d88 canvassMap_c4_;
 };
 struct Struct_ov003_02170d88_4 {
-    unsigned char unknown_0_;
+    unsigned char state_0_;
     char unknown_1_[3];
-    unsigned int unknown_4_;
+    unsigned int phaseTimeLeft_4_;
     unsigned char unknown_8_[50][8];
     unsigned char unknown_198_;
 #if defined(jpn)
     char unknown_199_[0x19c - 0x199];
-    Struct_ov003_02170d88_3 unknown_1c0_;
+    Struct_ov003_02170d88_3 guestRecord_1c0_;
     char unknown_27c_[0x614 - 0x27c];
 #else
     char unknown1_199_[0x1c0 - 0x199];
-    Struct_ov003_02170d88_3 unknown_1c0_;
+    Struct_ov003_02170d88_3 guestRecord_1c0_;
     char unknown_2a0_[0xe0];
-    Struct_ov003_02170d88_3 unknown_380_;
+    Struct_ov003_02170d88_3 japaneseGuestRecord_380_;
     char unknown_460_[0x718 - 0x460];
 #endif
-    unsigned char unknown_718_;
+    unsigned char guestCount_718_;
     char unknown_719_[3];
-    int unknown_71c_;
-    int unknown_720_;
-    int unknown_724_;
+    int isRecordReceived_71c_;
+    int isRecordSent_720_;
+    int hasReceivedData_724_;
     int unknown_728_;
-    int unknown_72c_;
-    unsigned char unknown_730_;
+    int exchangeTime_72c_;
+    unsigned char flags_730_;
     signed char unknown_731_;
     signed char unknown_732_;
     unsigned char unknown_733_;
     unsigned char unknown_734_;
     char unknown_735_[3];
-    int unknown_738_;
+    int suiteGuestBits_738_;
 };
 struct Struct_ov003_02170d88_7 {
     char unknown_0_[0x16c];
-    unsigned short unknown_16c_[13];
-    unsigned char unknown_186_[13];
+    unsigned short levels_16c_[13];
+    unsigned char revocationCounts_186_[13];
     char unknown_193_[0x49c - 0x193];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
     unsigned char unknown_49c_1_ : 7;
     char unknown_49d_[0x56a - 0x49d];
-    unsigned char unknown_56a_;
+    unsigned char color_56a_;
 #if defined(jpn)
     char unknown_56b_[0x8b8 - 0x56b];
 #else
     char unknown1_56b_[0x950 - 0x56b];
 #endif
-    unsigned int unknown_950_;
+    unsigned int vocation_950_;
 };
 struct Struct_ov003_02170d88_9 : GameObject {
 #if defined(jpn)
@@ -129,24 +129,24 @@ struct Struct_ov003_02170d88_9 : GameObject {
 #else
     char unknown1_13c_[0x150 - 0x13c];
 #endif
-    Struct_ov003_02170d88_7* unknown_150_;
+    Struct_ov003_02170d88_7* pPartyMemberData_150_;
 };
 struct Struct_ov003_02170d88_10 {
     char unknown_0_[0x3c];
-    BattleRecords_02061c04 unknown_3c_;
+    BattleRecords_02061c04 battleRecords_3c_;
 };
 struct Struct_ov003_02170d88_11 {
 #if defined(jpn)
     char unknown_0_[0x543c];
-    Struct_ov003_02170d88_8 unknown_569c_;
+    Struct_ov003_02170d88_8 profile_569c_;
     char unknown_54b8_[0x72be - 0x54b8];
 #else
     char unknown1_0_[0x569c];
-    Struct_ov003_02170d88_8 unknown_569c_;
+    Struct_ov003_02170d88_8 profile_569c_;
     char unknown_5718_[0x74fe - 0x5718];
 #endif
-    Struct_ov003_02170d88_5 unknown_74fe_;
-    Struct_ov003_02170d88_10 unknown_7504_;
+    Struct_ov003_02170d88_5 playerId_74fe_;
+    Struct_ov003_02170d88_10 records_7504_;
 };
 struct Struct_ov003_02170d88_12 {
 #if defined(jpn)
@@ -154,7 +154,7 @@ struct Struct_ov003_02170d88_12 {
 #else
     char unknown1_0_[0x4494];
 #endif
-    int unknown_4494_;
+    int isWirelessTaskBusy_4494_;
 };
 struct Struct_02052e2c;
 struct Struct_02000c9c_8;
@@ -182,146 +182,146 @@ extern const char* gLanguageNamesInJapanese_ov003_021805e4[5];
 extern const char* gGuestGreetingsInJapanese_ov003_021805d0[5];
 
 #if defined(jpn)
-static inline Struct_ov003_02170d88_8* inline_ov003_02170d88(Struct_ov003_02170d88_11* arg0) { return &arg0->unknown_569c_; }
+static inline Struct_ov003_02170d88_8* inline_ov003_02170d88(Struct_ov003_02170d88_11* arg0) { return &arg0->profile_569c_; }
 #endif
 
-// USA: func_ov003_02170d88
-// EUR: func_ov003_02170d88
-extern "C" ARM void func_ov003_02170d88(Struct_ov003_02170d88_4* arg0) {
-    Struct_ov003_02170d88_10* var0;
-    arg0->unknown_0_ = 8;
-    arg0->unknown_4_ = 0;
-    arg0->unknown_71c_ = 0;
-    arg0->unknown_720_ = 0;
-    arg0->unknown_724_ = 0;
-    Struct_0202aec0_2* var1 = static_cast<Struct_0202aec0_2*>(func_0202ae18());
-    ResetLocalWireless_0202aec0(var1);
-    void* var2 = func_0202ae24();
-    ResetLocalWirelessPacketQueue_0205e22c(var2);
-    GameState* var3 = GameState::GetInstance();
-    GameObject* var4 = var3->GetProtagonist();
-    Struct_ov003_02170d88_9* var5 = static_cast<Struct_ov003_02170d88_9*>(var4);
+// USA: StartTagMode_ov003_02170d88
+// EUR: StartTagMode_ov003_02170d88
+extern "C" ARM void StartTagMode_ov003_02170d88(Struct_ov003_02170d88_4* tagMode) {
+    Struct_ov003_02170d88_10* records;
+    tagMode->state_0_ = 8;
+    tagMode->phaseTimeLeft_4_ = 0;
+    tagMode->isRecordReceived_71c_ = 0;
+    tagMode->isRecordSent_720_ = 0;
+    tagMode->hasReceivedData_724_ = 0;
+    Struct_0202aec0_2* wireless = static_cast<Struct_0202aec0_2*>(func_0202ae18());
+    ResetLocalWireless_0202aec0(wireless);
+    void* packetQueue = func_0202ae24();
+    ResetLocalWirelessPacketQueue_0205e22c(packetQueue);
+    GameState* gameState = GameState::GetInstance();
+    GameObject* protagonist = gameState->GetProtagonist();
+    Struct_ov003_02170d88_9* partyMember = static_cast<Struct_ov003_02170d88_9*>(protagonist);
 #if defined(jpn)
-    strcpy(arg0->unknown_1c0_.unknown_0_.unknown_0_, (const char*)var5->baseStats_);
+    strcpy(tagMode->guestRecord_1c0_.name_0_.characters_0_, (const char*)partyMember->baseStats_);
 #else
-    strcpy(arg0->unknown_1c0_.unknown_0_.unknown_0_, (const char*)func_02052a10((char*)var5));
+    strcpy(tagMode->guestRecord_1c0_.name_0_.characters_0_, (const char*)func_02052a10((char*)partyMember));
 #endif
-    arg0->unknown_1c0_.unknown_b_ = var5->unknown_150_->unknown_950_;
-    arg0->unknown_1c0_.unknown_c_ = var5->unknown_150_->unknown_16c_[var5->unknown_150_->unknown_950_];
-    Struct_ov003_02170d88_11* var6 = (Struct_ov003_02170d88_11*)var3;
-    memcpy(&arg0->unknown_1c0_.unknown_14_, &var6->unknown_569c_, 0x7c);
-    memcpy(&arg0->unknown_1c0_.unknown_90_, GetAppearance_02052e2c((Struct_02052e2c*)var5), 0x1c);
-    VectorizedMemset(&arg0->unknown_1c0_.unknown_ac_, 0, 0x18);
-    Struct_ov003_02170d88_14* var7 = &arg0->unknown_1c0_.unknown_ac_;
-    var0 = &var6->unknown_7504_;
-    unsigned int var8 = 0;
-    GetAlchemyCount_020ac0b4(&var8);
-    unsigned int var9 = 0;
-    unsigned int var10 = 0;
-    GameObject* var11 = var3->GetProtagonist();
-    Struct_ov003_02170d88_9* var12 = static_cast<Struct_ov003_02170d88_9*>(var11);
-    if (var12 != 0) {
-        unsigned int var13 = var12->unknown_150_->unknown_950_;
-        var9 = var12->unknown_150_->unknown_49c_0_;
-        var10 = var12->unknown_150_->unknown_186_[var13];
+    tagMode->guestRecord_1c0_.vocation_b_ = partyMember->pPartyMemberData_150_->vocation_950_;
+    tagMode->guestRecord_1c0_.level_c_ = partyMember->pPartyMemberData_150_->levels_16c_[partyMember->pPartyMemberData_150_->vocation_950_];
+    Struct_ov003_02170d88_11* gameStateView = (Struct_ov003_02170d88_11*)gameState;
+    memcpy(&tagMode->guestRecord_1c0_.profile_14_, &gameStateView->profile_569c_, 0x7c);
+    memcpy(&tagMode->guestRecord_1c0_.appearance_90_, GetAppearance_02052e2c((Struct_02052e2c*)partyMember), 0x1c);
+    VectorizedMemset(&tagMode->guestRecord_1c0_.recordSummary_ac_, 0, 0x18);
+    Struct_ov003_02170d88_14* recordSummary = &tagMode->guestRecord_1c0_.recordSummary_ac_;
+    records = &gameStateView->records_7504_;
+    unsigned int alchemyCount = 0;
+    GetAlchemyCount_020ac0b4(&alchemyCount);
+    unsigned int gender = 0;
+    unsigned int revocationCount = 0;
+    GameObject* protagonistForRecords = gameState->GetProtagonist();
+    Struct_ov003_02170d88_9* partyMemberForRecords = static_cast<Struct_ov003_02170d88_9*>(protagonistForRecords);
+    if (partyMemberForRecords != 0) {
+        unsigned int vocation = partyMemberForRecords->pPartyMemberData_150_->vocation_950_;
+        gender = partyMemberForRecords->pPartyMemberData_150_->gender_49c_0_;
+        revocationCount = partyMemberForRecords->pPartyMemberData_150_->revocationCounts_186_[vocation];
     }
     AddElapsedPlayTime_020ac4f8(0);
 #if defined(jpn)
-    Struct_ov003_02170d88_8* var14 = inline_ov003_02170d88(var6);
+    Struct_ov003_02170d88_8* profile = inline_ov003_02170d88(gameStateView);
 #else
-    Struct_ov003_02170d88_8* var14 = &var6->unknown_569c_;
+    Struct_ov003_02170d88_8* profile = &gameStateView->profile_569c_;
 #endif
-    VectorizedMemset(var7, 0, 0x18);
-    var7->unknown_0_.unknown_0_0_ = var0->unknown_3c_.playTimes_0_.playTime_0_.hours_0_;
-    var7->unknown_0_.unknown_8_0_ = var0->unknown_3c_.playTimes_0_.playTime_0_.minutes_2_;
-    var7->unknown_0_.unknown_4_0_ = var0->unknown_3c_.playTimes_0_.multiplayerTime_4_.hours_0_;
-    var7->unknown_0_.unknown_8_7_ = var0->unknown_3c_.playTimes_0_.multiplayerTime_4_.minutes_2_;
-    var7->unknown_0_.unknown_5_6_ = var0->unknown_3c_.battleVictoryCount_8_0_;
-    var7->unknown_0_.unknown_1_6_ = var8;
-    var7->unknown_0_.unknown_c_0_ = var0->unknown_3c_.accoladeCount_10_0_;
-    var7->unknown_0_.unknown_10_0_ = var0->unknown_3c_.completedQuestCount_b_0_;
-    var7->unknown_0_.unknown_d_2_ = var0->unknown_3c_.completedGrottoCount_d_6_;
-    var7->unknown_0_.unknown_11_1_ = var0->unknown_3c_.canvassedGuestCount_11_1_;
-    var7->unknown_0_.unknown_9_6_ = (unsigned char)GetDefeatedMonsterListCompletion_020a0870(&var0->unknown_3c_);
-    var7->unknown_0_.unknown_a_5_ = (unsigned char)GetItemListCompletion_020a08a4(&var0->unknown_3c_);
-    var7->unknown_0_.unknown_f_0_ = (unsigned char)GetWardrobeCompletion_020a08d8(&var0->unknown_3c_);
-    var7->unknown_0_.unknown_12_7_ = (unsigned char)GetAlchenomiconCompletion_020a090c(&var0->unknown_3c_);
-    var7->unknown_0_.unknown_14_ = var14->unknown_0_.unknown_6_3_;
-    var7->unknown_0_.unknown_16_0_ = (unsigned char)var9;
-    var7->unknown_0_.unknown_16_1_ = (unsigned char)var10;
-    var7->unknown_0_.unknown_17_ = func_02053c6c((unsigned char*)var12)->unknown_56a_;
+    VectorizedMemset(recordSummary, 0, 0x18);
+    recordSummary->fields_0_.unknown_0_0_ = records->battleRecords_3c_.playTimes_0_.playTime_0_.hours_0_;
+    recordSummary->fields_0_.unknown_8_0_ = records->battleRecords_3c_.playTimes_0_.playTime_0_.minutes_2_;
+    recordSummary->fields_0_.unknown_4_0_ = records->battleRecords_3c_.playTimes_0_.multiplayerTime_4_.hours_0_;
+    recordSummary->fields_0_.unknown_8_7_ = records->battleRecords_3c_.playTimes_0_.multiplayerTime_4_.minutes_2_;
+    recordSummary->fields_0_.unknown_5_6_ = records->battleRecords_3c_.battleVictoryCount_8_0_;
+    recordSummary->fields_0_.unknown_1_6_ = alchemyCount;
+    recordSummary->fields_0_.unknown_c_0_ = records->battleRecords_3c_.accoladeCount_10_0_;
+    recordSummary->fields_0_.unknown_10_0_ = records->battleRecords_3c_.completedQuestCount_b_0_;
+    recordSummary->fields_0_.unknown_d_2_ = records->battleRecords_3c_.completedGrottoCount_d_6_;
+    recordSummary->fields_0_.unknown_11_1_ = records->battleRecords_3c_.canvassedGuestCount_11_1_;
+    recordSummary->fields_0_.unknown_9_6_ = (unsigned char)GetDefeatedMonsterListCompletion_020a0870(&records->battleRecords_3c_);
+    recordSummary->fields_0_.unknown_a_5_ = (unsigned char)GetItemListCompletion_020a08a4(&records->battleRecords_3c_);
+    recordSummary->fields_0_.unknown_f_0_ = (unsigned char)GetWardrobeCompletion_020a08d8(&records->battleRecords_3c_);
+    recordSummary->fields_0_.unknown_12_7_ = (unsigned char)GetAlchenomiconCompletion_020a090c(&records->battleRecords_3c_);
+    recordSummary->fields_0_.unknown_14_ = profile->fields_0_.unknown_6_3_;
+    recordSummary->fields_0_.unknown_16_0_ = (unsigned char)gender;
+    recordSummary->fields_0_.unknown_16_1_ = (unsigned char)revocationCount;
+    recordSummary->fields_0_.unknown_17_ = func_02053c6c((unsigned char*)partyMemberForRecords)->color_56a_;
 #if !defined(jpn)
-    var7->unknown_0_.unknown_3_7_ = 1;
+    recordSummary->fields_0_.unknown_3_7_ = 1;
 #endif
-    VectorizedMemset(&arg0->unknown_1c0_.unknown_c4_, 0, 0x1c);
-    Struct_ov003_02170d88_5 var15 = var6->unknown_74fe_;
-    arg0->unknown_1c0_.unknown_e_ = var15;
+    VectorizedMemset(&tagMode->guestRecord_1c0_.canvassMap_c4_, 0, 0x1c);
+    Struct_ov003_02170d88_5 playerId = gameStateView->playerId_74fe_;
+    tagMode->guestRecord_1c0_.playerId_e_ = playerId;
 #if !defined(jpn)
-    unsigned char var16 = func_0200fb08((Struct_02000c9c_8*)var3);
-    int var17 = 0;
-    switch (var16) {
-    case 2: var17 = 1; break;
-    case 3: var17 = 2; break;
-    case 4: var17 = 3; break;
-    case 5: var17 = 4; break;
+    unsigned char language = func_0200fb08((Struct_02000c9c_8*)gameState);
+    int languageIndex = 0;
+    switch (language) {
+    case 2: languageIndex = 1; break;
+    case 3: languageIndex = 2; break;
+    case 4: languageIndex = 3; break;
+    case 5: languageIndex = 4; break;
     }
-    arg0->unknown_380_.unknown_0_ = arg0->unknown_1c0_.unknown_0_;
-    arg0->unknown_380_.unknown_b_ = arg0->unknown_1c0_.unknown_b_;
-    arg0->unknown_380_.unknown_c_ = arg0->unknown_1c0_.unknown_c_;
-    arg0->unknown_380_.unknown_d_ = arg0->unknown_1c0_.unknown_d_;
-    arg0->unknown_380_.unknown_e_ = arg0->unknown_1c0_.unknown_e_;
-    arg0->unknown_380_.unknown_14_.unknown1_0_ = arg0->unknown_1c0_.unknown_14_.unknown1_0_;
-    arg0->unknown_380_.unknown_90_ = arg0->unknown_1c0_.unknown_90_;
-    arg0->unknown_380_.unknown_ac_.unknown1_0_ = arg0->unknown_1c0_.unknown_ac_.unknown1_0_;
-    arg0->unknown_380_.unknown_c4_.unknown1_0_ = arg0->unknown_1c0_.unknown_c4_.unknown1_0_;
-    memset(arg0->unknown_380_.unknown_0_.unknown_0_, 0, 0xb);
-    sprintf(arg0->unknown_380_.unknown_0_.unknown_0_, gLanguageNamesInJapanese_ov003_021805e4[var17]);
-    memset(arg0->unknown_380_.unknown_14_.unknown_0_.unknown_8_, 0, 0x74);
-    sprintf(arg0->unknown_380_.unknown_14_.unknown_0_.unknown_8_, gGuestGreetingsInJapanese_ov003_021805d0[var17]);
-    Struct_ov003_02170d88_14* var18 = &arg0->unknown_380_.unknown_ac_;
-    if (var14->unknown_0_.unknown_5_1_ >= 310) {
+    tagMode->japaneseGuestRecord_380_.name_0_ = tagMode->guestRecord_1c0_.name_0_;
+    tagMode->japaneseGuestRecord_380_.vocation_b_ = tagMode->guestRecord_1c0_.vocation_b_;
+    tagMode->japaneseGuestRecord_380_.level_c_ = tagMode->guestRecord_1c0_.level_c_;
+    tagMode->japaneseGuestRecord_380_.hasCanvassMap_d_ = tagMode->guestRecord_1c0_.hasCanvassMap_d_;
+    tagMode->japaneseGuestRecord_380_.playerId_e_ = tagMode->guestRecord_1c0_.playerId_e_;
+    tagMode->japaneseGuestRecord_380_.profile_14_.words_0_ = tagMode->guestRecord_1c0_.profile_14_.words_0_;
+    tagMode->japaneseGuestRecord_380_.appearance_90_ = tagMode->guestRecord_1c0_.appearance_90_;
+    tagMode->japaneseGuestRecord_380_.recordSummary_ac_.words_0_ = tagMode->guestRecord_1c0_.recordSummary_ac_.words_0_;
+    tagMode->japaneseGuestRecord_380_.canvassMap_c4_.halfwords_0_ = tagMode->guestRecord_1c0_.canvassMap_c4_.halfwords_0_;
+    memset(tagMode->japaneseGuestRecord_380_.name_0_.characters_0_, 0, 0xb);
+    sprintf(tagMode->japaneseGuestRecord_380_.name_0_.characters_0_, gLanguageNamesInJapanese_ov003_021805e4[languageIndex]);
+    memset(tagMode->japaneseGuestRecord_380_.profile_14_.fields_0_.unknown_8_, 0, 0x74);
+    sprintf(tagMode->japaneseGuestRecord_380_.profile_14_.fields_0_.unknown_8_, gGuestGreetingsInJapanese_ov003_021805d0[languageIndex]);
+    Struct_ov003_02170d88_14* japaneseRecordSummary = &tagMode->japaneseGuestRecord_380_.recordSummary_ac_;
+    if (profile->fields_0_.unknown_5_1_ >= 310) {
 #if defined(eur)
-        arg0->unknown_380_.unknown_14_.unknown_0_.unknown_5_1_ = 201;
+        tagMode->japaneseGuestRecord_380_.profile_14_.fields_0_.unknown_5_1_ = 201;
 #else
-        arg0->unknown_380_.unknown_14_.unknown_0_.unknown_5_1_ = 203;
+        tagMode->japaneseGuestRecord_380_.profile_14_.fields_0_.unknown_5_1_ = 203;
 #endif
     }
-    short var19;
-    int var20 = var14->unknown_0_.unknown_6_3_;
-    var19 = var20;
-    if (var20 >= 750 && var20 < 800) var19 -= 50;
-    else if (var20 >= 900) var19 -= 100;
-    arg0->unknown_380_.unknown_14_.unknown_0_.unknown_6_3_ = var19;
-    var18->unknown_0_.unknown_14_ = var19;
-    TreasureMapMetadata var21;
-    GetCanvassMapAndChoosingFlag_020119f8((char*)var3, &var21);
-    if (var21.GetMapType() != TreasureMapType_Invalid) {
-        arg0->unknown_380_.unknown_d_ = 1;
-        arg0->unknown_380_.unknown_c4_.unknown_0_.DiscoveryStateAndMapTypeAndUnknown = var21.DiscoveryStateAndMapTypeAndUnknown;
-        INLINE_MEMCPY(arg0->unknown_380_.unknown_c4_.unknown_0_.DiscoveredBy, var21.DiscoveredBy, 10);
-        INLINE_MEMCPY(arg0->unknown_380_.unknown_c4_.unknown_0_.ClearedBy, var21.ClearedBy, 10);
-        arg0->unknown_380_.unknown_c4_.unknown_0_.Location = var21.Location;
-        arg0->unknown_380_.unknown_c4_.unknown_0_.TreasureDiscoveryFlags = var21.TreasureDiscoveryFlags;
-        arg0->unknown_380_.unknown_c4_.unknown_0_.QualityOrLegacyBossID = var21.QualityOrLegacyBossID;
-        arg0->unknown_380_.unknown_c4_.unknown_0_.LegacyBossLevel = var21.LegacyBossLevel;
-        arg0->unknown_380_.unknown_c4_.unknown_0_.SeedOrMinTurns = var21.SeedOrMinTurns;
-        TreasureMapMetadata* var22 = &arg0->unknown_380_.unknown_c4_.unknown_0_;
-        memset(var22->DiscoveredBy, 0, 10);
-        memset(var22->ClearedBy, 0, 10);
-        char var23[11] = {0};
-        memset(var23, 0, 11);
-        memcpy(var23, gLanguageNamesInJapanese_ov003_021805e4[var17], 11);
-        memcpy(var22->DiscoveredBy, var23, 10);
-        memset(var23, 0, 11);
-        memcpy(var23, gLanguageNamesInJapanese_ov003_021805e4[var17], 11);
-        memcpy(var22->ClearedBy, var23, 10);
+    short adjustedTitleId;
+    int titleId = profile->fields_0_.unknown_6_3_;
+    adjustedTitleId = titleId;
+    if (titleId >= 750 && titleId < 800) adjustedTitleId -= 50;
+    else if (titleId >= 900) adjustedTitleId -= 100;
+    tagMode->japaneseGuestRecord_380_.profile_14_.fields_0_.unknown_6_3_ = adjustedTitleId;
+    japaneseRecordSummary->fields_0_.unknown_14_ = adjustedTitleId;
+    TreasureMapMetadata canvassMap;
+    GetCanvassMapAndChoosingFlag_020119f8((char*)gameState, &canvassMap);
+    if (canvassMap.GetMapType() != TreasureMapType_Invalid) {
+        tagMode->japaneseGuestRecord_380_.hasCanvassMap_d_ = 1;
+        tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.DiscoveryStateAndMapTypeAndUnknown = canvassMap.DiscoveryStateAndMapTypeAndUnknown;
+        INLINE_MEMCPY(tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.DiscoveredBy, canvassMap.DiscoveredBy, 10);
+        INLINE_MEMCPY(tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.ClearedBy, canvassMap.ClearedBy, 10);
+        tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.Location = canvassMap.Location;
+        tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.TreasureDiscoveryFlags = canvassMap.TreasureDiscoveryFlags;
+        tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.QualityOrLegacyBossID = canvassMap.QualityOrLegacyBossID;
+        tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.LegacyBossLevel = canvassMap.LegacyBossLevel;
+        tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_.SeedOrMinTurns = canvassMap.SeedOrMinTurns;
+        TreasureMapMetadata* japaneseCanvassMap = &tagMode->japaneseGuestRecord_380_.canvassMap_c4_.metadata_0_;
+        memset(japaneseCanvassMap->DiscoveredBy, 0, 10);
+        memset(japaneseCanvassMap->ClearedBy, 0, 10);
+        char languageName[11] = {0};
+        memset(languageName, 0, 11);
+        memcpy(languageName, gLanguageNamesInJapanese_ov003_021805e4[languageIndex], 11);
+        memcpy(japaneseCanvassMap->DiscoveredBy, languageName, 10);
+        memset(languageName, 0, 11);
+        memcpy(languageName, gLanguageNamesInJapanese_ov003_021805e4[languageIndex], 11);
+        memcpy(japaneseCanvassMap->ClearedBy, languageName, 10);
     }
 #endif
-    func_ov003_02171f80((Struct_ov003_02170d88_13*)arg0);
-    arg0->unknown_718_ = 0;
-    arg0->unknown_738_ = 0;
-    arg0->unknown_72c_ = 0;
-    arg0->unknown_730_ = 3;
-    ((Struct_ov003_02170d88_12*)GetGameResources())->unknown_4494_ = 1;
+    func_ov003_02171f80((Struct_ov003_02170d88_13*)tagMode);
+    tagMode->guestCount_718_ = 0;
+    tagMode->suiteGuestBits_738_ = 0;
+    tagMode->exchangeTime_72c_ = 0;
+    tagMode->flags_730_ = 3;
+    ((Struct_ov003_02170d88_12*)GetGameResources())->isWirelessTaskBusy_4494_ = 1;
     ResetWirelessTask_ov017_021b1d44(GetGameResources()->unknown_ptr_array_3afc[19], 0x20, 1);
 }

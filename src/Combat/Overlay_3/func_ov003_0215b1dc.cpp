@@ -22,8 +22,8 @@ enum { Enum_ov003_0215b1dc_6574 = 0x19ae };
 
 struct Struct_ov003_021594c4_2 {
     char unknown_0_[0x64];
-    char unknown_64_[0x580 - 0x64];
-    unsigned char unknown_580_;
+    char stringList_64_[0x580 - 0x64];
+    unsigned char step_580_;
 };
 
 struct Struct_ov003_0215af9c {
@@ -63,13 +63,13 @@ extern "C" ARM void func_ov003_0215b1dc(Struct_ov003_021594c4_2* arg0) {
         var0->unknown_19ae_ = 0;
     }
 
-    unsigned char var2 = arg0->unknown_580_;
+    unsigned char var2 = arg0->step_580_;
 
     if (var2 == 0) {
         if (var0->unknown_9a0_ != 3) return;
         StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0xb4);
         SetBrightness(var1, -16, 0xb4);
-        arg0->unknown_580_++;
+        arg0->step_580_++;
     }
 
     if (var2 == 1) {
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov003_0215b1dc(Struct_ov003_021594c4_2* arg0) {
         CloseMessageWindow_02043124(var0);
         ResetMessageWindow_02043204((char*)var0);
         SetMainBrightness(var1, 0, 0x3c);
-        arg0->unknown_580_++;
+        arg0->step_580_++;
     }
 
     if (var2 == 2) {
@@ -85,11 +85,11 @@ extern "C" ARM void func_ov003_0215b1dc(Struct_ov003_021594c4_2* arg0) {
         if (IsMainBrightnessTransitionActive(var1)) return;
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0) return;
         var0->unknown_998_ = 1;
-        StartChurchMessage_ov003_02159250(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(0x6e)));
+        StartChurchMessage_ov003_02159250(arg0, ((void*)((StringList*)((Struct_0201099c_3*)arg0->stringList_64_))->GetString(0x6e)));
         if (IsLocalWirelessOn_0202b7d8(func_0202ae18())) {
             EndLocalWirelessSession_ov017_021c37a4();
         }
-        arg0->unknown_580_++;
+        arg0->step_580_++;
     }
 
     if (var2 == 3) {

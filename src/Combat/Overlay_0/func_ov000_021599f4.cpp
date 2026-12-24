@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include <GameState/GameState.h>
 
-struct Struct_ov000_021599f4 { char unknown_0_[0x5c]; unsigned char unknown_5c_[35]; unsigned char unknown_7f_[35]; };
-struct Struct_ov000_02182efc { int unknown_0_; int unknown_4_; };
+struct Struct_ov000_021599f4 { char unknown_0_[0x5c]; unsigned char effectTurns_5c_[35]; unsigned char wearOffCounts_7f_[35]; };
+struct Struct_ov000_02182efc { int effectIndex_0_; int wearOffCount_4_; };
 struct ModifiableCombatStats_02088660;
 extern "C" int func_ov000_02156038(GameObject*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
@@ -36,65 +36,65 @@ extern "C" int HasTwocusPocus_ov000_021599dc(GameObject*);
 extern int gIncapacitatingEffectIndices_ov000_02182a94[3];
 extern Struct_ov000_02182efc gEffectWearOffCountTable_ov000_02182efc[26];
 
-// USA: func_ov000_021599f4
-extern "C" ARM void func_ov000_021599f4(void*, int arg1) {
-    GameObject* var0 = GameState::GetInstance()->GetCombatantByIndex(arg1);
-    if (!var0) return;
-    unsigned char* var1 = ((Struct_ov000_021599f4*)var0->currentStats_)->unknown_5c_;
-    unsigned char* var2 = ((Struct_ov000_021599f4*)var0->currentStats_)->unknown_7f_;
-    unsigned char var3[3];
-    var3[0] = func_ov000_02156038(var0);
-    var3[1] = IsAsleep_020882f8((unsigned char*)var0->currentStats_);
-    var3[2] = func_ov000_021543f4(var0);
-    unsigned char* var4 = var3;
-    int* var5 = gIncapacitatingEffectIndices_ov000_02182a94;
-    for (int var6 = 0; var6 < 3; var6++, var4++, var5++) {
-        if (*var4) {
-            if (var1[*var5]) {
-                var1[*var5]--;
-                if (!var1[*var5]) {
-                    var1[*var5] = 0;
-                    var2[*var5] = 4;
+// USA: CountDownCombatantEffectTurns_ov000_021599f4
+extern "C" ARM void CountDownCombatantEffectTurns_ov000_021599f4(void*, int combatantIndex) {
+    GameObject* combatant = GameState::GetInstance()->GetCombatantByIndex(combatantIndex);
+    if (!combatant) return;
+    unsigned char* effectTurns = ((Struct_ov000_021599f4*)combatant->currentStats_)->effectTurns_5c_;
+    unsigned char* wearOffCounts = ((Struct_ov000_021599f4*)combatant->currentStats_)->wearOffCounts_7f_;
+    unsigned char areAilmentsActive[3];
+    areAilmentsActive[0] = func_ov000_02156038(combatant);
+    areAilmentsActive[1] = IsAsleep_020882f8((unsigned char*)combatant->currentStats_);
+    areAilmentsActive[2] = func_ov000_021543f4(combatant);
+    unsigned char* isAilmentActive = areAilmentsActive;
+    int* ailmentIndex = gIncapacitatingEffectIndices_ov000_02182a94;
+    for (int i = 0; i < 3; i++, isAilmentActive++, ailmentIndex++) {
+        if (*isAilmentActive) {
+            if (effectTurns[*ailmentIndex]) {
+                effectTurns[*ailmentIndex]--;
+                if (!effectTurns[*ailmentIndex]) {
+                    effectTurns[*ailmentIndex] = 0;
+                    wearOffCounts[*ailmentIndex] = 4;
                 }
             }
             break;
         }
     }
-    unsigned char var7[26];
-    var7[0] = func_ov000_02156404(var0);
-    var7[1] = HasZeroMPCost_ov000_02153a8c(var0);
-    var7[2] = func_ov000_02156b20(var0);
-    var7[3] = func_ov000_0215985c(var0);
-    var7[4] = IsReflecting_ov000_02159874(var0);
-    var7[5] = HasVanish_ov000_0215516c(var0);
-    var7[6] = HasFeelTheBurn_ov000_0215988c(var0);
-    var7[7] = HasRotstopper_ov000_021598a4(var0);
-    var7[8] = HasReverseCycle_ov000_021598bc(var0);
-    var7[9] = HasAlmaMater_ov000_021598d4(var0);
-    var7[10] = func_ov000_02156c94(var0);
-    var7[11] = HasFource_02088660((ModifiableCombatStats_02088660*)var0->currentStats_);
-    var7[12] = func_ov000_02156cac(var0);
-    var7[13] = func_ov000_021598ec(var0);
-    var7[14] = func_ov000_02159904(var0);
-    var7[15] = HasAttackBuff_ov000_0215991c(var0);
-    var7[16] = HasDefenseBuff_ov000_02159934(var0);
-    var7[17] = HasAgilityBuff_ov000_0215994c(var0);
-    var7[18] = HasCharmBuff_ov000_02159964(var0);
-    var7[19] = HasMagicalMightBuff_ov000_0215997c(var0);
-    var7[20] = HasMagicalMendingBuff_ov000_02159994(var0);
-    var7[21] = HasSpellResistanceBuff_ov000_021599ac(var0);
-    var7[22] = HasBreathResistanceBuff_ov000_021599c4(var0);
-    var7[23] = HasBlockChanceBuff_ov000_02156258(var0);
-    var7[24] = HasEvasionBuff_ov000_021563ec(var0);
-    var7[25] = HasTwocusPocus_ov000_021599dc(var0);
-    unsigned char* var8 = var7;
-    Struct_ov000_02182efc* var9 = gEffectWearOffCountTable_ov000_02182efc;
-    for (int var10 = 0; var10 < 26; var10++, var8++, var9++) {
-        if (*var8 && var1[var9->unknown_0_]) {
-            var1[var9->unknown_0_]--;
-            if (!var1[var9->unknown_0_]) {
-                var1[var9->unknown_0_] = 0;
-                var2[var9->unknown_0_] = var9->unknown_4_;
+    unsigned char areEffectsActive[26];
+    areEffectsActive[0] = func_ov000_02156404(combatant);
+    areEffectsActive[1] = HasZeroMPCost_ov000_02153a8c(combatant);
+    areEffectsActive[2] = func_ov000_02156b20(combatant);
+    areEffectsActive[3] = func_ov000_0215985c(combatant);
+    areEffectsActive[4] = IsReflecting_ov000_02159874(combatant);
+    areEffectsActive[5] = HasVanish_ov000_0215516c(combatant);
+    areEffectsActive[6] = HasFeelTheBurn_ov000_0215988c(combatant);
+    areEffectsActive[7] = HasRotstopper_ov000_021598a4(combatant);
+    areEffectsActive[8] = HasReverseCycle_ov000_021598bc(combatant);
+    areEffectsActive[9] = HasAlmaMater_ov000_021598d4(combatant);
+    areEffectsActive[10] = func_ov000_02156c94(combatant);
+    areEffectsActive[11] = HasFource_02088660((ModifiableCombatStats_02088660*)combatant->currentStats_);
+    areEffectsActive[12] = func_ov000_02156cac(combatant);
+    areEffectsActive[13] = func_ov000_021598ec(combatant);
+    areEffectsActive[14] = func_ov000_02159904(combatant);
+    areEffectsActive[15] = HasAttackBuff_ov000_0215991c(combatant);
+    areEffectsActive[16] = HasDefenseBuff_ov000_02159934(combatant);
+    areEffectsActive[17] = HasAgilityBuff_ov000_0215994c(combatant);
+    areEffectsActive[18] = HasCharmBuff_ov000_02159964(combatant);
+    areEffectsActive[19] = HasMagicalMightBuff_ov000_0215997c(combatant);
+    areEffectsActive[20] = HasMagicalMendingBuff_ov000_02159994(combatant);
+    areEffectsActive[21] = HasSpellResistanceBuff_ov000_021599ac(combatant);
+    areEffectsActive[22] = HasBreathResistanceBuff_ov000_021599c4(combatant);
+    areEffectsActive[23] = HasBlockChanceBuff_ov000_02156258(combatant);
+    areEffectsActive[24] = HasEvasionBuff_ov000_021563ec(combatant);
+    areEffectsActive[25] = HasTwocusPocus_ov000_021599dc(combatant);
+    unsigned char* isEffectActive = areEffectsActive;
+    Struct_ov000_02182efc* timedEffect = gEffectWearOffCountTable_ov000_02182efc;
+    for (int i = 0; i < 26; i++, isEffectActive++, timedEffect++) {
+        if (*isEffectActive && effectTurns[timedEffect->effectIndex_0_]) {
+            effectTurns[timedEffect->effectIndex_0_]--;
+            if (!effectTurns[timedEffect->effectIndex_0_]) {
+                effectTurns[timedEffect->effectIndex_0_] = 0;
+                wearOffCounts[timedEffect->effectIndex_0_] = timedEffect->wearOffCount_4_;
             }
         }
     }

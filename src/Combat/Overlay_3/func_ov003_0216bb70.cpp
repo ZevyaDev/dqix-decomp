@@ -47,7 +47,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void func_ov003_0215c650(void* arg0);
 extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, SafeAllocator* allocator);
 extern "C" int UpdateInn_ov003_0215c924(void* inn, unsigned int ticks);
-extern "C" void func_ov003_0215c800(void* arg0);
+extern "C" void CloseInn_ov003_0215c800(void* inn);
 #if defined(jpn)
 extern "C" void func_ov003_0216d8d4(Struct_ov003_0216bb70* arg0, int arg1);
 #else
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov003_0216bb70(Struct_ov003_0216bb70* arg0)
     }
     if (arg0->unknown_6_ == 2) {
         unsigned char var2 = arg0->unknown_405_;
-        func_ov003_0215c800(arg0->unknown_14_);
+        CloseInn_ov003_0215c800(arg0->unknown_14_);
         SignedAllocatorHeader* var3 = arg0->unknown_12d4_.GetSignedAllocator();
         if (var3 != NULL) {
             arg0->unknown_12d4_.Destroy();

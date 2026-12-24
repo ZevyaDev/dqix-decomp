@@ -11,7 +11,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-// USA: func_ov001_021557e0
+// USA: UpdateEventSetupScriptState_ov001_021557e0
 
 extern "C" int func_ov001_02153994(void);
 extern "C" void* func_0202ae18(void);
@@ -54,18 +54,18 @@ struct Struct_ov001_021557e0 {
     char unknown_0_[0xc1];
     unsigned char unknown_c1_0_ : 2;
     char unknown_c2_[0x130 - 0xc2];
-    unsigned int* unknown_130_;
+    unsigned int* pStatus_130_;
     char unknown_134_[COMBATANT_FLAGS_021557e0 - 0x134];
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 
 struct Struct_ov001_021557e0_2 {
     char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short state_a_;
     char unknown_c_[0x12 - 0xc];
-    unsigned char unknown_12_;
+    unsigned char isSentToGuests_12_;
     char unknown_13_[0x50 - 0x13];
-    unsigned short unknown_50_;
+    unsigned short flags_50_;
 #if defined(jpn)
     char unknown_52_[0xf4 - 0x52];
 #else
@@ -74,114 +74,114 @@ struct Struct_ov001_021557e0_2 {
     unsigned int unknown_f8_0_ : 27;
     unsigned int unknown_fb_3_ : 5;
     char unknown_fc_[0x101 - 0xfc];
-    unsigned char unknown_101_;
+    unsigned char isMainScreenFaded_101_;
     char unknown_102_[0x103 - 0x102];
-    unsigned char unknown_103_;
+    unsigned char isMemberPositionSyncBlocked_103_;
     char unknown_104_[0x116 - 0x104];
-    signed char unknown_116_;
+    signed char starterMemberIndex_116_;
 };
 
-extern "C" ARM int func_ov001_021557e0(struct Struct_ov001_021557e0_2* arg0) {
-    GameResources* var0 = GetGameResources();
-    if (IsBrightnessOutsideValidRange((GameResources*)var0, false) != 0) {
-        arg0->unknown_101_ = 1;
+extern "C" ARM int UpdateEventSetupScriptState_ov001_021557e0(struct Struct_ov001_021557e0_2* eventTask) {
+    GameResources* gameResources = GetGameResources();
+    if (IsBrightnessOutsideValidRange((GameResources*)gameResources, false) != 0) {
+        eventTask->isMainScreenFaded_101_ = 1;
     }
     if (func_ov001_02153994() != 1) {
-        return arg0->unknown_a_;
+        return eventTask->state_a_;
     }
 
-    void* var1 = func_0202ae18();
-    GameState* var2 = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    GameState* gameState = GameState::GetInstance();
 
-    if (arg0->unknown_12_ != 0 && IsLocalWirelessGuest_0202c540(var1) != 0) {
-        arg0->unknown_103_ = 1;
-        if (arg0->unknown_f8_0_ & 0x10) {
-            GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var2, 0);
-            ((unsigned int*)((char*)var3 + COMBATANT_FLAGS_021557e0))[0] |= 2;
+    if (eventTask->isSentToGuests_12_ != 0 && IsLocalWirelessGuest_0202c540(wireless) != 0) {
+        eventTask->isMemberPositionSyncBlocked_103_ = 1;
+        if (eventTask->unknown_f8_0_ & 0x10) {
+            GameObject* firstPartyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
+            ((unsigned int*)((char*)firstPartyMember + COMBATANT_FLAGS_021557e0))[0] |= 2;
         }
     }
 
-    if (arg0->unknown_101_ != 0) {
-        for (int var4 = 0; var4 < 4; var4++) {
-            GameObject* var5 = var2->GetPartyMemberByIndex(var4);
-            if (var5 == 0) {
+    if (eventTask->isMainScreenFaded_101_ != 0) {
+        for (int i = 0; i < 4; i++) {
+            GameObject* partyMember = gameState->GetPartyMemberByIndex(i);
+            if (partyMember == 0) {
                 continue;
             }
-            PauseMovementUpdate_02033fcc((struct Struct_02033fcc*)var5);
-            if (IsOnLadder_02039d7c((char*)var5) == 0 || GetLadderAction_020399a8(var5)->phase_1_ != 2) {
-                var5->obj3D_.MaybeSetRegularAnimation(gStandAnimationName_ov001_02164bd1, 0x10);
+            PauseMovementUpdate_02033fcc((struct Struct_02033fcc*)partyMember);
+            if (IsOnLadder_02039d7c((char*)partyMember) == 0 || GetLadderAction_020399a8(partyMember)->phase_1_ != 2) {
+                partyMember->obj3D_.MaybeSetRegularAnimation(gStandAnimationName_ov001_02164bd1, 0x10);
             }
-            ResetFollowTrail_02039d24((unsigned char*)var5);
-            var5->obj3D_.EnableFlag(0x800000);
+            ResetFollowTrail_02039d24((unsigned char*)partyMember);
+            partyMember->obj3D_.EnableFlag(0x800000);
         }
 
-        int var6[4];
-        int var7;
-        GetOwnPartyMemberObjectIndices_02010834((struct GameState_02010834*)var2, GetProtagonistObjectIndex_020100a8(var2), var6, &var7);
-        for (int var8 = 0; var8 < var7; var8++) {
-            GameObject* var9 = var2->GetPartyMemberByIndex(var6[var8]);
-            if (var9 == 0) {
+        int memberObjectIndices[4];
+        int memberCount;
+        GetOwnPartyMemberObjectIndices_02010834((struct GameState_02010834*)gameState, GetProtagonistObjectIndex_020100a8(gameState), memberObjectIndices, &memberCount);
+        for (int i = 0; i < memberCount; i++) {
+            GameObject* ownPartyMember = gameState->GetPartyMemberByIndex(memberObjectIndices[i]);
+            if (ownPartyMember == 0) {
                 continue;
             }
-            var9->obj3D_.SetInheritedAlpha(0x1f);
-            ClearFadeInOnMove_02039d58((unsigned char*)var9);
+            ownPartyMember->obj3D_.SetInheritedAlpha(0x1f);
+            ClearFadeInOnMove_02039d58((unsigned char*)ownPartyMember);
         }
 
-        unsigned int* var10 = (unsigned int*)func_020d6c00();
-        void* var11 = GetParty_02010828(var2);
-        for (int var12 = 0; var12 < 4; var12++) {
-            struct Struct_ov001_021557e0* var13 = (struct Struct_ov001_021557e0*)GetPartyMemberBaseByIndex_0200ff1c(var2, var12);
-            if (var13 == 0) {
+        unsigned int* globalFlags = (unsigned int*)func_020d6c00();
+        void* party = GetParty_02010828(gameState);
+        for (int i = 0; i < 4; i++) {
+            struct Struct_ov001_021557e0* partyMemberBase = (struct Struct_ov001_021557e0*)GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+            if (partyMemberBase == 0) {
                 continue;
             }
-            if (IsInParty_02086ef0((struct Party_02048150*)var11, var12) != 0) {
-                func_0205420c((struct Struct_0205420c*)var13, 1, 0);
+            if (IsInParty_02086ef0((struct Party_02048150*)party, i) != 0) {
+                func_0205420c((struct Struct_0205420c*)partyMemberBase, 1, 0);
             }
-            func_ov017_02191f4c((int)var0, var12);
-            RestorePartyMemberPolygonIDs_ov017_02192400((int)var0, var12);
+            func_ov017_02191f4c((int)gameResources, i);
+            RestorePartyMemberPolygonIDs_ov017_02192400((int)gameResources, i);
         }
-        SetGlobalFlags_020466e4(var10, 0x20000);
+        SetGlobalFlags_020466e4(globalFlags, 0x20000);
     }
 
-    if (IsLocalWirelessOn_0202b7d8((int*)var1) != 0 && arg0->unknown_12_ != 0 && arg0->unknown_116_ < 0) {
-        if (arg0->unknown_101_ != 0) {
-            int var14 = GetOwnPartyLeaderObjectIndex_020100b0(var2);
-            for (int var15 = 0; var15 < 4; var15++) {
-                if (var15 == var14) {
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0 && eventTask->isSentToGuests_12_ != 0 && eventTask->starterMemberIndex_116_ < 0) {
+        if (eventTask->isMainScreenFaded_101_ != 0) {
+            int ownPartyLeaderObjectIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+            for (int i = 0; i < 4; i++) {
+                if (i == ownPartyLeaderObjectIndex) {
                     continue;
                 }
-                struct Struct_ov001_021557e0* var16 = (struct Struct_ov001_021557e0*)GetPartyMemberBaseByIndex_0200ff1c(var2, var15);
-                if (var16 == 0) {
+                struct Struct_ov001_021557e0* otherMemberBase = (struct Struct_ov001_021557e0*)GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+                if (otherMemberBase == 0) {
                     continue;
                 }
-                var16->unknown_c1_0_ |= 1;
-                var16->unknown_c1_0_ |= 2;
-                AttachPartyMemberWeapon_ov017_021917f0(var15, 0);
-                if (!(*var16->unknown_130_ & 1)) {
-                    var16->unknown_18c_ |= 2;
+                otherMemberBase->unknown_c1_0_ |= 1;
+                otherMemberBase->unknown_c1_0_ |= 2;
+                AttachPartyMemberWeapon_ov017_021917f0(i, 0);
+                if (!(*otherMemberBase->pStatus_130_ & 1)) {
+                    otherMemberBase->memberFlags_18c_ |= 2;
                 }
             }
         }
-    } else if (arg0->unknown_116_ >= 0) {
-        struct Struct_ov001_021557e0* var17 = (struct Struct_ov001_021557e0*)GetPartyMemberBaseByIndex_0200ff1c(var2, arg0->unknown_116_);
-        if (var17 != 0) {
-            var17->unknown_c1_0_ |= 1;
-            var17->unknown_c1_0_ |= 2;
-            var17->unknown_18c_ |= 2;
-            AttachPartyMemberWeapon_ov017_021917f0(arg0->unknown_116_, 0);
+    } else if (eventTask->starterMemberIndex_116_ >= 0) {
+        struct Struct_ov001_021557e0* starterMemberBase = (struct Struct_ov001_021557e0*)GetPartyMemberBaseByIndex_0200ff1c(gameState, eventTask->starterMemberIndex_116_);
+        if (starterMemberBase != 0) {
+            starterMemberBase->unknown_c1_0_ |= 1;
+            starterMemberBase->unknown_c1_0_ |= 2;
+            starterMemberBase->memberFlags_18c_ |= 2;
+            AttachPartyMemberWeapon_ov017_021917f0(eventTask->starterMemberIndex_116_, 0);
         }
     }
 
-    SetFlags04(var0, 0x1000);
+    SetFlags04(gameResources, 0x1000);
 
-    if (arg0->unknown_50_ & 0x200) {
-        volatile unsigned int* var18 = (volatile unsigned int*)0x4000000;
-        *var18 = (*var18 & ~0x1f00) | 0x1100;
+    if (eventTask->flags_50_ & 0x200) {
+        volatile unsigned int* mainDisplayControl = (volatile unsigned int*)0x4000000;
+        *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | 0x1100;
     }
 
-    if ((arg0->unknown_f8_0_ & 0x10) && IsNotLocalWirelessGuest_0202c508(var1) != 0) {
+    if ((eventTask->unknown_f8_0_ & 0x10) && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
         QueueWirelessLockRequest_020e3368((unsigned char*)GetWirelessLockTable_020e2ff8(), 1);
         return 0x12;
     }
-    return func_ov001_02154de4((struct Struct_ov001_02154de4*)arg0);
+    return func_ov001_02154de4((struct Struct_ov001_02154de4*)eventTask);
 }

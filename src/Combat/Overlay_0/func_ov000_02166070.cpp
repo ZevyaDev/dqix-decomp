@@ -30,33 +30,33 @@ struct ObjectArchiveLoadInfo_0203d028_11 {
 };
 struct TextureVRAMArea_0203d028;
 
-struct Struct_ov000_02166070_3 { int unknown_0_; const char* unknown_4_; };
+struct Struct_ov000_02166070_3 { int pName_0_; const char* pModelName_4_; };
 struct Struct_ov000_02166070_4 {
-    unsigned char unknown_0_[0x14]; unsigned int unknown_14_; unsigned char unknown_18_[0x14]; char unknown_2c_[1]; };
+    unsigned char unknown_0_[0x14]; unsigned int soundSets_14_; unsigned char unknown_18_[0x14]; char name_2c_[1]; };
 struct Struct_020484f8_2 { Struct_ov000_02166070_3* unknown_0_; Struct_ov000_02166070_4* unknown_4_; int unknown_8_; };
 
 struct Struct_ov000_02166070 {
     unsigned char unknown_0_[0x678];
-    Struct_0206ef48 unknown_678_;
-    Struct_02070b6c_3 unknown_684_;
+    Struct_0206ef48 monsterTable_678_;
+    Struct_02070b6c_3 monsterBattleDataTable_684_;
 };
 struct Struct_ov000_02166070_2 {
     unsigned char unknown_0_[0x44];
-    SafeAllocator unknown_44_;
+    SafeAllocator enemyAllocator_44_;
 #if defined(jpn)
     unsigned char unknown_58_[0x138 - 0x44 - sizeof(SafeAllocator)];
-    char unknown_14c_[0x70];
-    char unknown_1bc_[0x21c - 0x1a8];
-    Struct_ov000_02166070* unknown_2a0_;
+    char textureArena_14c_[0x70];
+    char enemyTextureArena_1bc_[0x21c - 0x1a8];
+    Struct_ov000_02166070* pBattleSetup_2a0_;
     unsigned char unknown_220_[0xe34 - 0x220];
 #else
     unsigned char unknown1_58_[0x14c - 0x44 - sizeof(SafeAllocator)];
-    char unknown_14c_[0x70];
-    char unknown_1bc_[0x2a0 - 0x1bc];
-    Struct_ov000_02166070* unknown_2a0_;
+    char textureArena_14c_[0x70];
+    char enemyTextureArena_1bc_[0x2a0 - 0x1bc];
+    Struct_ov000_02166070* pBattleSetup_2a0_;
     unsigned char unknown_2a4_[0xeb8 - 0x2a4];
 #endif
-    Object3D* unknown_eb8_[4];
+    Object3D* pEnemyModels_eb8_[4];
 };
 
 extern "C" Struct_ov000_02166070_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
@@ -68,84 +68,84 @@ extern "C" void func_020484f8(Object3D*, Struct_020484f8_2*);
 extern "C" void _ZN8Object3D10SetField78Et(Object3D*, unsigned int);
 extern "C" void _ZN8Object3D10SetField7aEt(Object3D*, unsigned int);
 
-// USA: func_ov000_02166070
-extern "C" ARM void func_ov000_02166070(Struct_ov000_02166070_2* arg0, GPCReadPair* arg1, int arg2, int arg3, int arg4, unsigned int arg5) {
-    Struct_ov000_02166070* var0 = arg0->unknown_2a0_;
-    Struct_0206f01c_2* var1 = &var0->unknown_678_.table_0_;
-    SafeAllocator* var2 = &arg0->unknown_44_;
-    Struct_02070b6c_3* var3 = &var0->unknown_684_;
-    char var4[0x10];
-    struct ObjectArchiveLoadInfo_0203d028_11 var5;
-    Struct_020484f8_2 var6;
-    unsigned int var7;
-    const void* var8;
-    unsigned int var9;
-    unsigned int var10;
-    unsigned int var11;
-    const void* var12;
-    unsigned int var13;
-    Struct_ov000_02166070_3* var14 = FindMonsterData_0206f4f0(var1, (short)arg3);
-    if (var14 == 0) return;
-    sprintf(var4, gMonsterFileNameFormat_ov000_02183a47, var14->unknown_4_);
-    if (!DecompressFileFromGPCByName(&arg1->pGPCFile, &arg1->machine, g_fileScratchSpace + arg5, &var7, 0x30000 - arg5, var4)) {
-        arg1->Reset();
-        if (arg4) BackgroundLoader::RemoveLockGlobal();
+// USA: LoadEnemyModel_ov000_02166070
+extern "C" ARM void LoadEnemyModel_ov000_02166070(Struct_ov000_02166070_2* battleScene, GPCReadPair* reader, int modelIndex, int monsterId, int isLockReleasedOnFailure, unsigned int bufferOffset) {
+    Struct_ov000_02166070* battleSetup = battleScene->pBattleSetup_2a0_;
+    Struct_0206f01c_2* monsterTable = &battleSetup->monsterTable_678_.table_0_;
+    SafeAllocator* enemyAllocator = &battleScene->enemyAllocator_44_;
+    Struct_02070b6c_3* monsterBattleDataTable = &battleSetup->monsterBattleDataTable_684_;
+    char filename[0x10];
+    struct ObjectArchiveLoadInfo_0203d028_11 loadInfo;
+    Struct_020484f8_2 enemyData;
+    unsigned int monsterFileSize;
+    const void* fileData;
+    unsigned int fileSize;
+    unsigned int cchrFileSize;
+    unsigned int cmotFileSize;
+    const void* modelBACTData;
+    unsigned int modelBACTSize;
+    Struct_ov000_02166070_3* monsterData = FindMonsterData_0206f4f0(monsterTable, (short)monsterId);
+    if (monsterData == 0) return;
+    sprintf(filename, gMonsterFileNameFormat_ov000_02183a47, monsterData->pModelName_4_);
+    if (!DecompressFileFromGPCByName(&reader->pGPCFile, &reader->machine, g_fileScratchSpace + bufferOffset, &monsterFileSize, 0x30000 - bufferOffset, filename)) {
+        reader->Reset();
+        if (isLockReleasedOnFailure) BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + arg5, gCCHRExtension_ov000_02183a4e, &var8, &var9, 1)) {
-        arg1->Reset();
-        if (arg4) BackgroundLoader::RemoveLockGlobal();
+    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + bufferOffset, gCCHRExtension_ov000_02183a4e, &fileData, &fileSize, 1)) {
+        reader->Reset();
+        if (isLockReleasedOnFailure) BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    void* var15 = DecompressLZ77FileIntoAllocatedSpace(&(*var2), var8, &var10);
-    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + arg5, gCMOTExtension_ov000_02183a54, &var8, &var9, 1)) {
-        arg1->Reset();
-        if (arg4) BackgroundLoader::RemoveLockGlobal();
+    void* cchrFileData = DecompressLZ77FileIntoAllocatedSpace(&(*enemyAllocator), fileData, &cchrFileSize);
+    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + bufferOffset, gCMOTExtension_ov000_02183a54, &fileData, &fileSize, 1)) {
+        reader->Reset();
+        if (isLockReleasedOnFailure) BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    void* var16 = DecompressLZ77FileIntoAllocatedSpace(&(*var2), var8, &var11);
-    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + arg5, data_ov000_021839e2, &var12, &var13, 1)) {
-        var12 = 0;
-        var13 = 0;
+    void* cmotFileData = DecompressLZ77FileIntoAllocatedSpace(&(*enemyAllocator), fileData, &cmotFileSize);
+    if (!FindFilesInNarcBySubstring(g_fileScratchSpace + bufferOffset, data_ov000_021839e2, &modelBACTData, &modelBACTSize, 1)) {
+        modelBACTData = 0;
+        modelBACTSize = 0;
     }
-    Object3D* var17 = (Object3D*)var2->Allocate(0xb8);
-    if (var17 == 0) {
-        arg1->Reset();
-        if (arg4) BackgroundLoader::RemoveLockGlobal();
+    Object3D* enemyModel = (Object3D*)enemyAllocator->Allocate(0xb8);
+    if (enemyModel == 0) {
+        reader->Reset();
+        if (isLockReleasedOnFailure) BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    func_020484d0(var17);
-    var17->unknown_2_ = arg3;
-    ((TextureArena*)(arg0->unknown_1bc_))->Restore();
-    ClearObjectArchiveLoadInfo_0203dafc(&var5);
-    var5.unknown_4_ = (int)var15;
-    var5.unknown_8_ = var10;
-    var5.unknown_c_ = var2;
-    var17->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&var5, 0);
-    ((TextureArena*)(arg0->unknown_1bc_))->Save();
-    ClearObjectArchiveLoadInfo_0203dafc(&var5);
-    var5.unknown_4_ = (int)var16;
-    var5.unknown_8_ = var11;
-    var5.unknown_c_ = var2;
-    var17->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&var5, 0);
-    var6.unknown_4_ = FindMonsterBattleData_02070fd0(var3, arg3);
-    var6.unknown_0_ = FindMonsterData_0206f4f0(var1, arg3 << 16 >> 16);
-    sprintf(var6.unknown_4_->unknown_2c_, gStringFormat_020ef078, var6.unknown_0_->unknown_0_);
-    if (var12 == 0) {
-        var6.unknown_8_ = 0;
+    func_020484d0(enemyModel);
+    enemyModel->unknown_2_ = monsterId;
+    ((TextureArena*)(battleScene->enemyTextureArena_1bc_))->Restore();
+    ClearObjectArchiveLoadInfo_0203dafc(&loadInfo);
+    loadInfo.unknown_4_ = (int)cchrFileData;
+    loadInfo.unknown_8_ = cchrFileSize;
+    loadInfo.unknown_c_ = enemyAllocator;
+    enemyModel->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, 0);
+    ((TextureArena*)(battleScene->enemyTextureArena_1bc_))->Save();
+    ClearObjectArchiveLoadInfo_0203dafc(&loadInfo);
+    loadInfo.unknown_4_ = (int)cmotFileData;
+    loadInfo.unknown_8_ = cmotFileSize;
+    loadInfo.unknown_c_ = enemyAllocator;
+    enemyModel->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, 0);
+    enemyData.unknown_4_ = FindMonsterBattleData_02070fd0(monsterBattleDataTable, monsterId);
+    enemyData.unknown_0_ = FindMonsterData_0206f4f0(monsterTable, monsterId << 16 >> 16);
+    sprintf(enemyData.unknown_4_->name_2c_, gStringFormat_020ef078, enemyData.unknown_0_->pName_0_);
+    if (modelBACTData == 0) {
+        enemyData.unknown_8_ = 0;
     } else {
-        func_ov000_0216d1c4((int)var2, (Struct_02013fb4*)var12, var13, &var6.unknown_8_);
+        func_ov000_0216d1c4((int)enemyAllocator, (Struct_02013fb4*)modelBACTData, modelBACTSize, &enemyData.unknown_8_);
     }
-    func_020484f8(var17, &var6);
-    unsigned int var18 = (unsigned short)var6.unknown_4_->unknown_14_;
-    unsigned int var19;
-    _ZN8Object3D10SetField78Et(var17, (var19 = var6.unknown_4_->unknown_14_ >> 16, var18));
-    _ZN8Object3D10SetField7aEt(var17, var19);
-    arg0->unknown_eb8_[arg2] = var17;
-    if (arg3 == 0x13f || arg3 == 0x13d || arg3 == 0x321) {
-        ((TextureArena*)((struct TextureVRAMArea_0203d028*)arg0->unknown_14c_))->Reset();
-        ((TextureArena*)(arg0->unknown_14c_))->Restore();
-        ((TextureArena*)(arg0->unknown_14c_))->Initialize(0x800, 0);
-        ((TextureArena*)(arg0->unknown_14c_))->Initialize(0xb800, 0x400);
+    func_020484f8(enemyModel, &enemyData);
+    unsigned int soundSetToLoad = (unsigned short)enemyData.unknown_4_->soundSets_14_;
+    unsigned int soundSet;
+    _ZN8Object3D10SetField78Et(enemyModel, (soundSet = enemyData.unknown_4_->soundSets_14_ >> 16, soundSetToLoad));
+    _ZN8Object3D10SetField7aEt(enemyModel, soundSet);
+    battleScene->pEnemyModels_eb8_[modelIndex] = enemyModel;
+    if (monsterId == 0x13f || monsterId == 0x13d || monsterId == 0x321) {
+        ((TextureArena*)((struct TextureVRAMArea_0203d028*)battleScene->textureArena_14c_))->Reset();
+        ((TextureArena*)(battleScene->textureArena_14c_))->Restore();
+        ((TextureArena*)(battleScene->textureArena_14c_))->Initialize(0x800, 0);
+        ((TextureArena*)(battleScene->textureArena_14c_))->Initialize(0xb800, 0x400);
     }
 }

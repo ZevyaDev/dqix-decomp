@@ -24,13 +24,13 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 struct Struct_ov017_0219ca88_2 {
     int unknown_0_;
-    Struct_02000c9c_56 unknown_4_;
+    Struct_02000c9c_56 corners_4_;
     int unknown_1c_;
     Vector3fix unknown_20_;
     Vector3fix unknown_2c_, unknown_38_, unknown_44_;
-    short unknown_50_, unknown_52_;
-    int unknown_54_;
-    Vector3fix unknown_58_;
+    short unknown_50_, angle_52_;
+    int maxDistanceSq_54_;
+    Vector3fix center_58_;
     unsigned char unknown_64_[8];
     int unknown_6c_;
 };
@@ -39,8 +39,8 @@ enum { Enum_ov017_0219ca88_396 = 0x180 };
 #else
 enum { Enum_ov017_0219ca88_396 = 0x18c };
 #endif
-struct Struct_ov017_0219ca88_3 { unsigned char unknown_0_, unknown_1_; unsigned short unknown_2_; unsigned char unknown_4_; Struct_ov017_0219ca88_2* unknown_8_; int unknown_c_; unsigned short unknown_10_, unknown_12_; };
-struct Struct_ov017_0219ca88 { unsigned int unknown_0_, unknown_4_, unknown_8_, unknown_c_; unsigned char unknown_10_[0x24]; };
+struct Struct_ov017_0219ca88_3 { unsigned char kind_0_, unknown_1_; unsigned short unknown_2_; unsigned char unknown_4_; Struct_ov017_0219ca88_2* pZoneExit_8_; int unknown_c_; unsigned short angleOffset_10_, unknown_12_; };
+struct Struct_ov017_0219ca88 { unsigned int unknown_0_, unknown_4_, unknown_8_, zoneId_c_; unsigned char unknown_10_[0x24]; };
 
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
@@ -64,73 +64,73 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void*);
 
-// USA: func_ov017_0219ca88
-extern "C" ARM void func_ov017_0219ca88(GameResources* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetUnknownGameObject();
-    Zone3D* var2 = GetZone3D_02012fe4();
-    unsigned char* var3 = static_cast<unsigned char*>(GetZoneEntry_0200fd0c(var0));
+// USA: UpdateZoneExits_ov017_0219ca88
+extern "C" ARM void UpdateZoneExits_ov017_0219ca88(GameResources* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    Zone3D* zone = GetZone3D_02012fe4();
+    unsigned char* zoneEntry = static_cast<unsigned char*>(GetZoneEntry_0200fd0c(gameState));
     BackgroundLoader::GetInstance();
-    Vector3fix* var4;
-    int var5 = 0;
-    void* var6 = func_0205ec34(func_020100bc(var0));
-    if (IsNodeInQueue_02046b38((Queue_02046b38*)arg0->unknown_ptr_array_36fc[0], (QueueNode_02046b38_2*)arg0->unknown_ptr_array_36fc[4])) return;
-    if (GetQueueHeadType_02046b24((QueueNode_02015438**)arg0->unknown_ptr_array_36fc[0]) == 4) return;
-    if (GetQueueHeadType_02046b24((QueueNode_02015438**)arg0->unknown_ptr_array_36fc[0]) == 10) return;
-    if (TestFlags08(arg0, 8)) {
-        if (static_cast<unsigned char*>(arg0->unknown_ptr_array_36fc[5])[3]) return;
-        if (IsMainBrightnessTransitionActive(arg0)) return;
-        ClearFlags08(arg0, 8);
+    Vector3fix* leaderPosition;
+    int isLeavingZone = 0;
+    void* flagManager = func_0205ec34(func_020100bc(gameState));
+    if (IsNodeInQueue_02046b38((Queue_02046b38*)gameResources->unknown_ptr_array_36fc[0], (QueueNode_02046b38_2*)gameResources->unknown_ptr_array_36fc[4])) return;
+    if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) == 4) return;
+    if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) == 10) return;
+    if (TestFlags08(gameResources, 8)) {
+        if (static_cast<unsigned char*>(gameResources->unknown_ptr_array_36fc[5])[3]) return;
+        if (IsMainBrightnessTransitionActive(gameResources)) return;
+        ClearFlags08(gameResources, 8);
     }
-    if (IsNodeInQueue_02046b38((Queue_02046b38*)arg0->unknown_ptr_array_36fc[0], (QueueNode_02046b38_2*)arg0->unknown_ptr_array_371c[0])) return;
-    if (IsQueueEmpty_02046b08((void**)arg0->unknown_ptr_array_36fc[0]) && !IsBrightnessTransitionActive(arg0) && ((unsigned char*)arg0->unknown_42e3_)[6]) {
-        if (var3[2]) var3[0xa] = 0;
+    if (IsNodeInQueue_02046b38((Queue_02046b38*)gameResources->unknown_ptr_array_36fc[0], (QueueNode_02046b38_2*)gameResources->unknown_ptr_array_371c[0])) return;
+    if (IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[0]) && !IsBrightnessTransitionActive(gameResources) && ((unsigned char*)gameResources->unknown_42e3_)[6]) {
+        if (zoneEntry[2]) zoneEntry[0xa] = 0;
         else func_ov017_0219bed0((void*)1);
-        arg0->unknown_42e3_[6] = 0;
+        gameResources->unknown_42e3_[6] = 0;
     }
-    int var7 = 1;
-    if (GetGameMode_0200fb9c((char*)var0) != 6 && GetTitleState_0201201c(var0) != 5) {
-        if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(var1) + Enum_ov017_0219ca88_396) & 1) var7 = 0;
-        else if (var3[2]) var7 = 0;
-        if (var7) {
-            var4 = (Vector3fix*)&var1->obj3D_.position_;
-            Vector3fix var8 = *var4;
-            for (int var9 = 0; var9 < ((Struct_020134e0*)var2->substruct_6c_)->exitCount_1c_; ++var9) {
-                GetProtagonistObjectIndex_020100a8(var0);
-                Struct_ov017_0219ca88_2* var10 = (Struct_ov017_0219ca88_2*)GetZoneExit_0201e548((Struct_020134e0*)(((Struct_020134e0*)var2->substruct_6c_)), var9);
-                if (IsPointInRotatedBoundingBox_020321e0(&var8, &var10->unknown_4_, var10->unknown_52_, &var10->unknown_58_, var10->unknown_54_)) {
-                    func_ov017_0219c6f4(var10);
-                    var5 = 1;
+    int isExitCheckEnabled = 1;
+    if (GetGameMode_0200fb9c((char*)gameState) != 6 && GetTitleState_0201201c(gameState) != 5) {
+        if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(currentLeader) + Enum_ov017_0219ca88_396) & 1) isExitCheckEnabled = 0;
+        else if (zoneEntry[2]) isExitCheckEnabled = 0;
+        if (isExitCheckEnabled) {
+            leaderPosition = (Vector3fix*)&currentLeader->obj3D_.position_;
+            Vector3fix position = *leaderPosition;
+            for (int i = 0; i < ((Struct_020134e0*)zone->substruct_6c_)->exitCount_1c_; ++i) {
+                GetProtagonistObjectIndex_020100a8(gameState);
+                Struct_ov017_0219ca88_2* zoneExit = (Struct_ov017_0219ca88_2*)GetZoneExit_0201e548((Struct_020134e0*)(((Struct_020134e0*)zone->substruct_6c_)), i);
+                if (IsPointInRotatedBoundingBox_020321e0(&position, &zoneExit->corners_4_, zoneExit->angle_52_, &zoneExit->center_58_, zoneExit->maxDistanceSq_54_)) {
+                    func_ov017_0219c6f4(zoneExit);
+                    isLeavingZone = 1;
                 }
-                if (var5 && var10->unknown_0_ == 1) {
-                    var5 = 0;
-                    if (!IsControllable_02039820(var1)) continue;
-                    Struct_ov017_0219ca88_3 var11;
-                    ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var11);
-                    var11.unknown_0_ = 8;
-                    var11.unknown_8_ = var10;
-                    var11.unknown_10_ = GetAbsoluteAngleToTarget_ov017_021a4754(var4, (short)var1->obj3D_.rotation_.y, &var10->unknown_58_);
-                    SubmitInteractionPrompt_ov017_0219b33c(arg0, &var11);
+                if (isLeavingZone && zoneExit->unknown_0_ == 1) {
+                    isLeavingZone = 0;
+                    if (!IsControllable_02039820(currentLeader)) continue;
+                    Struct_ov017_0219ca88_3 prompt;
+                    ResetInteractionPrompt_ov017_0219a674((unsigned char*)&prompt);
+                    prompt.kind_0_ = 8;
+                    prompt.pZoneExit_8_ = zoneExit;
+                    prompt.angleOffset_10_ = GetAbsoluteAngleToTarget_ov017_021a4754(leaderPosition, (short)currentLeader->obj3D_.rotation_.y, &zoneExit->center_58_);
+                    SubmitInteractionPrompt_ov017_0219b33c(gameResources, &prompt);
                 }
-                if (var5) {
-                    if (!static_cast<unsigned char*>(arg0->unknown_ptr_array_36fc[5])[3]) break;
-                    SetFlags08(arg0, 8);
+                if (isLeavingZone) {
+                    if (!static_cast<unsigned char*>(gameResources->unknown_ptr_array_36fc[5])[3]) break;
+                    SetFlags08(gameResources, 8);
                     return;
                 }
             }
         }
     }
-    if (var3[2]) {
-        var3[2] = 0;
-        var5 = 1;
+    if (zoneEntry[2]) {
+        zoneEntry[2] = 0;
+        isLeavingZone = 1;
     }
-    if (!var5) return;
-    SetZoneEntry_0200fcfc(var0, var3);
-    ResetZoneLoadTask_ov017_0219e310((unsigned char*)arg0->unknown_ptr_array_36fc[4], 0);
-    AppendToQueue_020469b4((Queue_0201bdac_2*)arg0->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)arg0->unknown_ptr_array_36fc[4]);
-    if (!var3[0xa]) {
-        Struct_ov017_0219ca88 var12;
-        var12.unknown_c_ = var2->currentZoneID_;
-        if (RunTrigger_020649b0(var6, 6, &var12)) RunDeferredTriggerActions_0206f81c(&var12);
+    if (!isLeavingZone) return;
+    SetZoneEntry_0200fcfc(gameState, zoneEntry);
+    ResetZoneLoadTask_ov017_0219e310((unsigned char*)gameResources->unknown_ptr_array_36fc[4], 0);
+    AppendToQueue_020469b4((Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)gameResources->unknown_ptr_array_36fc[4]);
+    if (!zoneEntry[0xa]) {
+        Struct_ov017_0219ca88 triggerResult;
+        triggerResult.zoneId_c_ = zone->currentZoneID_;
+        if (RunTrigger_020649b0(flagManager, 6, &triggerResult)) RunDeferredTriggerActions_0206f81c(&triggerResult);
     }
 }

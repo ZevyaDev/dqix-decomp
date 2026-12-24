@@ -70,12 +70,12 @@ extern "C" ARM void func_02023d84(void *arg0, Struct_020236dc *arg1, int arg2, i
         var2++;
         Struct_020236dc *var11 = arg1;
         for (int var12 = 0; var12 < arg2; var12++, var11++) {
-            if (var6 != var11->unknown_14_) continue;
+            if (var6 != var11->memberIndex_14_) continue;
             fix32_t var13 = var0->unknown_38_;
-            int var14         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var11->unknown_0_.x, var13)) / 4096.0f) - arg3;
-            int var15         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var11->unknown_0_.z, var13)) / 4096.0f) - arg4;
+            int var14         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var11->position_0_.x, var13)) / 4096.0f) - arg3;
+            int var15         = static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var11->position_0_.z, var13)) / 4096.0f) - arg4;
             if (arg7) {
-                var15 = -(static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var11->unknown_0_.y, var13)) / 4096.0f) - arg4);
+                var15 = -(static_cast<int>(static_cast<float>(FIX32_MULTIPLY(var11->position_0_.y, var13)) / 4096.0f) - arg4);
             }
             DrawMetatileAt_0202756c(arg0, (var14 + arg5 - 1) << 12, (var15 + arg6 - 1) << 12, 8,
                                      static_cast<unsigned char>(var6 + 0x54), 0, 0xff, 0xff, 0x1000, 0x1000);

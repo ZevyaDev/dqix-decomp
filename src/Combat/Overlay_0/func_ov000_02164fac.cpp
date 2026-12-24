@@ -38,7 +38,7 @@ extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleSt
 extern "C" void SetCombatantFirstBACTEntry_ov000_02165480(void*, int);
 struct Struct_ov000_02164fac;
 extern "C" Struct_ov000_02164fac* func_02053c6c(unsigned char* arg0);
-extern "C" void func_ov000_02166a94(void* arg0);
+extern "C" void LoadCommonBattleGraphics_ov000_02166a94(void* battleScene);
 #if defined(jpn)
 extern "C" void func_0207ab68(ActionTables_02108e10* arg0, SafeAllocator* arg1);
 #endif
@@ -266,7 +266,7 @@ extern "C" ARM void LoadBattleResources_ov000_02164fac(Struct_ov000_02164fac_3* 
 
     BackgroundLoader::RemoveLockGlobal();
     UpdateLidSleep_02012de8();
-    func_ov000_02166a94(battleScene);
+    LoadCommonBattleGraphics_ov000_02166a94(battleScene);
 #if defined(jpn)
     unsigned int bufferSize = battleAllocator->GetMaxPossibleAllocation();
 #else

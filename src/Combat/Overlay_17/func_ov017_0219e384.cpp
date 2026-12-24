@@ -369,7 +369,7 @@ struct Struct_020733c8;
 extern "C" void ResetFieldMonsterSpawnTimer_020733c8(Struct_020733c8*);
 extern "C" int FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
 extern "C" void func_ov017_021901ac(void* arg0);
-extern "C" void func_020a6aac(void* arg0, int arg1, int arg2);
+extern "C" void PlaceShipOnZoneEntry_020a6aac(void* gameResources, int zoneId, int previousZoneId);
 extern "C" void func_020acecc(void* arg0, int arg1, int arg2);
 extern "C" int func_ov017_021a01f4(void* arg0, int arg1, int arg2, void* arg3, int* arg4);
 extern "C" void func_ov017_0219fc88(void* arg0, int arg1);
@@ -869,7 +869,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		ClearFlags04((GameResources*)gameResources, 1);
 		ClearFlags00((GameResources*)gameResources, 0x10);
 		func_ov017_021901ac(gameResources);
-		func_020a6aac(gameResources, currentZoneId, previousZoneId);
+		PlaceShipOnZoneEntry_020a6aac(gameResources, currentZoneId, previousZoneId);
 		func_020acecc(gameResources, currentZoneId, previousZoneId);
 		if ((zoneEntry->loadFlags_6e_ & 2) == 0 && IsLocalWirelessGuest_0202c540(wireless) != 0 && currentLeader != 0) {
 			if (func_ov017_021a01f4(gameResources, currentZoneId, gameState->GetTimeOfDay(), currentLeader, (int*)&var17.newLeaderPosition_84_) != 0 && currentLeader != 0) {

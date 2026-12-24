@@ -22,7 +22,7 @@ struct Struct_ov008_021843f8_2 {
     unsigned int unknown_f_7_ : 1;
     unsigned int unknown_10_0_ : 9;
     unsigned int unknown_11_1_ : 14;
-    unsigned int unknown_12_7_ : 9;
+    unsigned int clearAccoladeId_12_7_ : 9;
     unsigned int unknown_14_;
 };
 
@@ -74,13 +74,13 @@ extern "C" void InitTextWindow_0204c684(void* textWindow);
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     char unknown_a0_[0x18];
     char* unknown_b8_;
     char unknown_bc_[0x14];
@@ -110,14 +110,14 @@ struct Struct_ov008_021842a0_2 {
     short unknown_b16_;
     int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
-    int unknown_b24_;
+    int loadTaskId_b20_;
+    int isSubScreenOnly_b24_;
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
     unsigned char unknown_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
-    void* unknown_b34_;
+    void* pRecordsSummary_b34_;
     void* unknown_b38_;
 #if !defined(jpn)
     void* unknown_b3c_;
@@ -132,13 +132,13 @@ extern "C" ARM void func_ov008_021843f8(Struct_ov008_021842a0_2* arg0)
 {
     SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0xf);
     arg0->unknown_0_.ResetAllocatorPointer();
-    arg0->unknown_14_.ResetAllocatorPointer();
+    arg0->subBGAllocator_14_.ResetAllocatorPointer();
     arg0->unknown_28_.ResetAllocatorPointer();
-    arg0->unknown_3c_.ResetAllocatorPointer();
-    arg0->unknown_50_.ResetAllocatorPointer();
+    arg0->spriteAllocator_3c_.ResetAllocatorPointer();
+    arg0->subSpriteAllocator_50_.ResetAllocatorPointer();
     arg0->unknown_64_.ResetAllocatorPointer();
-    arg0->unknown_78_.ResetAllocatorPointer();
-    arg0->unknown_8c_.ResetAllocatorPointer();
+    arg0->workAllocator_78_.ResetAllocatorPointer();
+    arg0->accoladeTableAllocator_8c_.ResetAllocatorPointer();
     ((StringList*)((StringTable_0201099c_14*)arg0->unknown_a0_))->Reset();
     arg0->unknown_b8_ = NULL;
     ClearAccoladeTable_020a13c4((Struct_020a13c4*)arg0->unknown_bc_);
@@ -168,14 +168,14 @@ extern "C" ARM void func_ov008_021843f8(Struct_ov008_021842a0_2* arg0)
     arg0->unknown_b16_ = -1;
     arg0->flags_b18_ = 0;
     arg0->unknown_b1c_ = 0;
-    arg0->unknown_b20_ = 0;
-    arg0->unknown_b24_ = 0;
+    arg0->loadTaskId_b20_ = 0;
+    arg0->isSubScreenOnly_b24_ = 0;
     arg0->unknown_b28_ = 0;
     arg0->unknown_b29_ = 0;
     arg0->unknown_b2a_ = 0;
     arg0->unknown_b2c_ = 0;
     arg0->unknown_b30_ = NULL;
-    arg0->unknown_b34_ = NULL;
+    arg0->pRecordsSummary_b34_ = NULL;
     arg0->unknown_b38_ = NULL;
 #if !defined(jpn)
     arg0->unknown_b3c_ = NULL;
@@ -185,7 +185,7 @@ extern "C" ARM void func_ov008_021843f8(Struct_ov008_021842a0_2* arg0)
     Struct_ov008_021843f8* var1 = inline_ov008_021843f8(GameState::GetInstance());
     if (var1->unknown_3c_.unknown_10_0_ != 0)
         arg0->flags_b18_ |= 0x2000;
-    if (var1->unknown_3c_.unknown_90_.unknown_12_7_ != 0)
+    if (var1->unknown_3c_.unknown_90_.clearAccoladeId_12_7_ != 0)
         arg0->flags_b18_ |= 4;
     BuildBattleRecordsMenuEntries_ov008_02186cec(arg0);
 }

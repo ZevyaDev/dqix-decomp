@@ -25,8 +25,8 @@ struct Struct_ov008_02187278 {
     unsigned int unknown_7_7_ : 1;
     unsigned int unknown_8_0_ : 7;
     unsigned int unknown_8_7_ : 7;
-    unsigned int unknown_9_6_ : 7;
-    unsigned int unknown_a_5_ : 7;
+    unsigned int defeatedMonsterListCompletion_9_6_ : 7;
+    unsigned int itemListCompletion_a_5_ : 7;
     unsigned int unknown_b_4_ : 4;
 };
 
@@ -52,13 +52,13 @@ struct Struct_ov009_02186e00_2 {
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     Struct_01ff8b48_13 unknown_a0_;
     char* unknown_b8_;
     char unknown_bc_[0x14];
@@ -87,8 +87,8 @@ struct Struct_ov008_021842a0_2 {
     short unknown_b16_;
     int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
-    int unknown_b24_;
+    int loadTaskId_b20_;
+    int isSubScreenOnly_b24_;
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
     unsigned char unknown_b2a_;
@@ -96,7 +96,7 @@ struct Struct_ov008_021842a0_2 {
     int unknown_b2c_;
 #endif
     const void* unknown_b30_;
-    Struct_ov008_02187278* unknown_b34_;
+    Struct_ov008_02187278* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* unknown_b3c_;
     PlayTime_020ac4f8 unknown_b40_[2];
@@ -133,13 +133,13 @@ extern "C" ARM void func_ov008_02187278(Struct_ov008_021842a0_2* arg0, char* arg
     ClearPlayTime_ov008_02184598(&var1);
     if (arg2 == 0)
     {
-        Struct_ov008_02187278* var2 = arg0->unknown_b34_;
+        Struct_ov008_02187278* var2 = arg0->pRecordsSummary_b34_;
         var0 = &arg0->unknown_b40_[0];
         if (var2 != NULL)
         {
             var0 = &var1;
             var1.hours_0_ = var2->unknown_0_0_;
-            var1.minutes_2_ = arg0->unknown_b34_->unknown_8_0_;
+            var1.minutes_2_ = arg0->pRecordsSummary_b34_->unknown_8_0_;
         }
         else if (arg3 != NULL)
         {
@@ -148,13 +148,13 @@ extern "C" ARM void func_ov008_02187278(Struct_ov008_021842a0_2* arg0, char* arg
     }
     else if (arg2 == 1)
     {
-        Struct_ov008_02187278* var3 = arg0->unknown_b34_;
+        Struct_ov008_02187278* var3 = arg0->pRecordsSummary_b34_;
         var0 = &arg0->unknown_b40_[1];
         if (var3 != NULL)
         {
             var0 = &var1;
             var1.hours_0_ = var3->unknown_4_0_;
-            var1.minutes_2_ = arg0->unknown_b34_->unknown_8_7_;
+            var1.minutes_2_ = arg0->pRecordsSummary_b34_->unknown_8_7_;
         }
         else if (arg3 != NULL)
         {

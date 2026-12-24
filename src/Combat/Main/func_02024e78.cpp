@@ -86,20 +86,20 @@ extern "C" ARM void func_02024e78(void *arg0) {
     func_0202441c(static_cast<Struct_0202441c *>(arg0));
     for (int var12 = 0; var12 < var6; var12++) {
         Struct_020236dc *var13 = &var4[var12];
-        if (!func_020243b8(arg0, var13->unknown_14_)) continue;
+        if (!func_020243b8(arg0, var13->memberIndex_14_)) continue;
         fix32_t var14 = var0->unknown_38_;
-        int var15         = (int) ((float) FIX32_MULTIPLY(var13->unknown_0_.x, var14) / 4096.0f) - (var0->unknown_18_ << 3);
-        int var16         = (int) ((float) FIX32_MULTIPLY(var13->unknown_0_.z, var14) / 4096.0f) - (var0->unknown_1c_ << 3);
-        if (var13->unknown_f_ >= 0) {
-            int var17 = var5[var13->unknown_10_] - 1;
-            var15 += gMinimapGroupMarkerOffsets_020e70f0[var17][var13->unknown_f_][0];
-            var16 += data_020e70f4[var17][var13->unknown_f_][0];
+        int var15         = (int) ((float) FIX32_MULTIPLY(var13->position_0_.x, var14) / 4096.0f) - (var0->unknown_18_ << 3);
+        int var16         = (int) ((float) FIX32_MULTIPLY(var13->position_0_.z, var14) / 4096.0f) - (var0->unknown_1c_ << 3);
+        if (var13->indexInGroup_f_ >= 0) {
+            int var17 = var5[var13->zoneGroupNumber_10_] - 1;
+            var15 += gMinimapGroupMarkerOffsets_020e70f0[var17][var13->indexInGroup_f_][0];
+            var16 += data_020e70f4[var17][var13->indexInGroup_f_][0];
         }
         if (var0->unknown_5a4_ & 1) {
-            if (inline_02024518(var13->unknown_e_)) continue;
+            if (inline_02024518(var13->destinationObjIndex_e_)) continue;
         }
         if (!func_02024d48(var13, var0->unknown_9c0_)) continue;
-        DrawMetatileAt_0202756c(arg0, (var15 - 4) << 12, (var16 - 4) << 12, var13->unknown_c_, var13->unknown_e_, 0, var13->unknown_d_,
+        DrawMetatileAt_0202756c(arg0, (var15 - 4) << 12, (var16 - 4) << 12, var13->metatileIndex_c_, var13->destinationObjIndex_e_, 0, var13->palette_d_,
                                  0xff, 0x1000, 0x1000);
     }
     func_02023b5c(arg0, var0->unknown_18_ << 3, var0->unknown_1c_ << 3, -4, -4, 0);
@@ -174,21 +174,21 @@ extern "C" ARM void func_020251bc(void *arg0) {
     func_0202441c(reinterpret_cast<Struct_0202441c *>(arg0));
     for (int var14 = 0; var14 < var6; var14++) {
         Struct_020236dc *var15 = &var4[var14];
-        if (!func_020243b8(arg0, var15->unknown_14_)) continue;
+        if (!func_020243b8(arg0, var15->memberIndex_14_)) continue;
         fix32_t var16 = var0->unknown_38_;
-        int var17               = (int) ((float) FIX32_MULTIPLY(var15->unknown_0_.x, var16) / 4096.0f) - var0->unknown_18_ * 8;
-        int var18               = (int) ((float) FIX32_MULTIPLY(var15->unknown_0_.z, var16) / 4096.0f) - var0->unknown_48_;
-        if (var15->unknown_f_ >= 0) {
-            int var19 = var5[var15->unknown_10_] - 1;
-            var17 += gMinimapGroupMarkerOffsets_020e70f0[var19][var15->unknown_f_][0];
-            var18 += data_020e70f4[var19][var15->unknown_f_][0];
+        int var17               = (int) ((float) FIX32_MULTIPLY(var15->position_0_.x, var16) / 4096.0f) - var0->unknown_18_ * 8;
+        int var18               = (int) ((float) FIX32_MULTIPLY(var15->position_0_.z, var16) / 4096.0f) - var0->unknown_48_;
+        if (var15->indexInGroup_f_ >= 0) {
+            int var19 = var5[var15->zoneGroupNumber_10_] - 1;
+            var17 += gMinimapGroupMarkerOffsets_020e70f0[var19][var15->indexInGroup_f_][0];
+            var18 += data_020e70f4[var19][var15->indexInGroup_f_][0];
         }
         if (var0->unknown_5a4_ & 1) {
-            if (inline_02024518(var15->unknown_e_)) continue;
+            if (inline_02024518(var15->destinationObjIndex_e_)) continue;
         }
         if (!func_02024d48(var15, var0->unknown_9c0_)) continue;
-        DrawMetatileAt_0202756c(arg0, (var17 - 4) * 0x1000, (var18 + 0x5c) * 0x1000, var15->unknown_c_, var15->unknown_e_, 0,
-                                 var15->unknown_d_, 0xff, 0x1000, 0x1000);
+        DrawMetatileAt_0202756c(arg0, (var17 - 4) * 0x1000, (var18 + 0x5c) * 0x1000, var15->metatileIndex_c_, var15->destinationObjIndex_e_, 0,
+                                 var15->palette_d_, 0xff, 0x1000, 0x1000);
     }
     func_02023b5c(arg0, var0->unknown_18_ * 8, var0->unknown_48_, -4, 0x5c, 0);
     func_02023d84(arg0, var4, var6, var0->unknown_18_ * 8, var0->unknown_48_, -4, 0x5c, 0);

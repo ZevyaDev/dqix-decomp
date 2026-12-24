@@ -41,7 +41,7 @@ extern "C" void func_0206f230(void* arg0, void* arg1, void* arg2, unsigned int a
 #endif
 
 extern "C" unsigned int func_ov000_02166008(void* arg0, GPCReadPair* arg1, int arg2);
-extern "C" void func_ov000_02166070(Struct_ov025_021e771c_3* arg0, GPCReadPair* arg1, int arg2, int arg3, int arg4, unsigned int arg5);
+extern "C" void LoadEnemyModel_ov000_02166070(Struct_ov025_021e771c_3* battleScene, GPCReadPair* reader, int modelIndex, int monsterId, int isLockReleasedOnFailure, unsigned int bufferOffset);
 extern "C" void func_ov000_0216638c(void* arg0, GPCReadPair* arg1, int arg2);
 
 #if defined(jpn)
@@ -94,7 +94,7 @@ extern "C" ARM int func_ov025_021e771c(short* arg0, int arg1, int arg2, int arg3
             (var10 - 1)->ZeroInitializeMachine();
             unsigned int var11 = func_ov000_02166008(var2, &var9, 0);
             for (int var12 = 0; var12 < arg1; var12++) {
-                func_ov000_02166070(var2, &var9, var12, arg0[var12], 0, var11);
+                LoadEnemyModel_ov000_02166070(var2, &var9, var12, arg0[var12], 0, var11);
             }
             func_ov000_0216638c(var2, &var9, 0);
             var9.Reset();

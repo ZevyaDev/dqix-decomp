@@ -30,10 +30,10 @@ extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 
-extern "C" void func_ov003_021594c4(void* arg0);
+extern "C" void UpdateChurchMenuLoad_ov003_021594c4(void* church);
 extern "C" void UpdateChurchGreeting_ov003_02159b20(void* church);
 extern "C" void UpdateChurchServiceSelection_ov003_02159c04(void* church);
-extern "C" void func_ov003_02159d0c(void* arg0, int arg1);
+extern "C" void UpdateChurchConfession_ov003_02159d0c(void* church, int tickCount);
 extern "C" void func_ov003_0215a5b4(void* arg0);
 extern "C" void UpdateChurchMemberService_ov003_0215a740(void* church, int unused, int firstStringIndex);
 extern "C" void func_ov003_0215af00(void* arg0);
@@ -86,7 +86,7 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
 
     switch (church->state_588_) {
     case 0:
-        func_ov003_021594c4(church);
+        UpdateChurchMenuLoad_ov003_021594c4(church);
         break;
     case 1:
         UpdateChurchGreeting_ov003_02159b20(church);
@@ -95,7 +95,7 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
         UpdateChurchServiceSelection_ov003_02159c04(church);
         break;
     case 3:
-        func_ov003_02159d0c(church, tickCount);
+        UpdateChurchConfession_ov003_02159d0c(church, tickCount);
         break;
     case 4:
         func_ov003_0215a5b4(church);

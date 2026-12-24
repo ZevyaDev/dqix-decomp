@@ -58,22 +58,22 @@ extern const char gPartyLineupCameraFileName_ov026_021dee77[];
 extern const char gCameraEyeBoneName_ov026_021dee84[];
 extern const char gCameraTargetBoneName_ov026_021dee88[];
 #if defined(jpn)
-struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[2]; unsigned char unknown_4_; unsigned char unknown_5_; };
+struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[2]; unsigned char firstAnimationDigit_4_; unsigned char terminator_5_; };
 #else
-struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[4]; unsigned char unknown_4_; unsigned char unknown_5_; };
+struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[4]; unsigned char firstAnimationDigit_4_; unsigned char terminator_5_; };
 #endif
 extern const Struct_ov026_021de6a0_3 data_ov026_021de6a0;
-struct Struct_ov026_021de6e8 { int unknown_0_[4]; };
-struct Struct_ov026_021dc440 { signed char unknown_0_[2]; };
+struct Struct_ov026_021de6e8 { int partySizeScales_0_[4]; };
+struct Struct_ov026_021dc440 { signed char animationName_0_[2]; };
 extern const Struct_ov026_021de6e8 data_ov026_021de6e8;
 extern const char gPartyLineupPositionFileName_ov026_021dee8f[];
 struct Struct_ov026_021d8ba0_3 {
     char unknown_0_[8][3];
     int loadTaskId_18_;
-    const char* unknown_1c_[8];
+    const char* boneNames_1c_[8];
 };
 #if defined(jpn)
-struct Struct_ov026_021dedac { const char* unknown_1c_[8]; };
+struct Struct_ov026_021dedac { const char* boneNames_1c_[8]; };
 #define _ZZ23inline_ov026_021d8ba0_2vE1s data_ov026_021dedac
 extern "C" Struct_ov026_021dedac _ZZ23inline_ov026_021d8ba0_2vE1s;
 #else
@@ -82,130 +82,130 @@ extern "C" Struct_ov026_021d8ba0_3 _ZZ23inline_ov026_021d8ba0_2vE1s;
 extern const char gCompanionStartAnimationPath_ov026_021dee9c[];
 extern const char gCharacterStartAnimationFileNameFormat_ov026_021deeb5[];
 
-// USA: func_ov026_021dc440
-extern "C" ARM void func_ov026_021dc440(SafeAllocator* arg0, BattleScene_ov000_02160da0* arg1, void* arg2, unsigned char* arg3, const char* arg4) {
-    GPCReadPair var0;
-    unsigned int var1;
-    char var2[0x50];
-    GameState* var3 = GameState::GetInstance();
-    GameResources* var4 = GetGameResources();
-    int var5 = arg1->unknown_7712_;
-    SetObjectsVisibleBySelector_ov000_021626a0(arg1, 0x26, 1);
-    SetObjectsVisibleBySelector_ov000_021626a0(arg1, 0x27, 0);
-    func_ov000_02167e6c(arg1);
-    if (var5 != 5) arg0->Reset();
+// USA: LoadPartyLineupScene_ov026_021dc440
+extern "C" ARM void LoadPartyLineupScene_ov026_021dc440(SafeAllocator* allocator, BattleScene_ov000_02160da0* battleScene, void* battle, unsigned char* battleSetup, const char* animationName) {
+    GPCReadPair reader;
+    unsigned int fileSize;
+    char path[0x50];
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    int sequenceStep = battleScene->unknown_7712_;
+    SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 1);
+    SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x27, 0);
+    func_ov000_02167e6c(battleScene);
+    if (sequenceStep != 5) allocator->Reset();
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
 
-    GPCReadPair* var6 = &var0;
-    unsigned char* var7 = g_fileScratchSpace;
-    unsigned int var8 = 0x30000;
-    ZeroInitGPCPointer(&var6->pGPCFile);
-    var6->ZeroInitializeMachine();
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var0.pGPCFile, &var0.machine, gCharacterAnimationArchivePath_ov026_021dee5c, var7, &var1, var8, false, 0)) {
-        var7 += var1;
-        var8 -= var1;
-        if (DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, gPartyLineupCameraFileName_ov026_021dee77)) {
-            Object3D* var9 = (Object3D*)arg0->Allocate(0xac);
-            if (var9) {
-                var9->Initialize();
-                ObjectArchiveLoadInfo var10;
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var10);
-                var10.unk_8 = var1;
-                var10.unk_10 = 1;
-                var10.allocator = arg0;
-                var10.fileData = var7;
-                var9->LoadFromCHRArchive(&var10);
-                char* var11 = (char*)arg0->Allocate(0x268);
-                if (var11) {
-                    InitBoneCamera_0204a120((BoneCamera_0204a120*)var11);
-                    SetBoneCameraObject_0204a3f0((BoneCamera_0204a3f0_2*)var11, (Struct_0204a3f0*)var9);
-                    SetBoneCameraEyeBone_0204a440(var11, gCameraEyeBoneName_ov026_021dee84);
-                    SetBoneCameraTargetBone_0204a464(var11, gCameraTargetBoneName_ov026_021dee88);
-                    SetCamera_020100c4(var3, (int)var11);
-                    Struct_ov026_021dc440 var12;
-                    var12.unknown_0_[0] = data_ov026_021de6a0.unknown_4_;
-                    var12.unknown_0_[1] = data_ov026_021de6a0.unknown_5_;
-                    if (!arg4) {
-                        var12.unknown_0_[0] += func_02032370(3);
-                        arg4 = (const char*)var12.unknown_0_;
+    GPCReadPair* pair = &reader;
+    unsigned char* outputBuffer = g_fileScratchSpace;
+    unsigned int outputCapacity = 0x30000;
+    ZeroInitGPCPointer(&pair->pGPCFile);
+    pair->ZeroInitializeMachine();
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&reader.pGPCFile, &reader.machine, gCharacterAnimationArchivePath_ov026_021dee5c, outputBuffer, &fileSize, outputCapacity, false, 0)) {
+        outputBuffer += fileSize;
+        outputCapacity -= fileSize;
+        if (DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, outputBuffer, &fileSize, outputCapacity, gPartyLineupCameraFileName_ov026_021dee77)) {
+            Object3D* cameraObject = (Object3D*)allocator->Allocate(0xac);
+            if (cameraObject) {
+                cameraObject->Initialize();
+                ObjectArchiveLoadInfo loadInfo;
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+                loadInfo.unk_8 = fileSize;
+                loadInfo.unk_10 = 1;
+                loadInfo.allocator = allocator;
+                loadInfo.fileData = outputBuffer;
+                cameraObject->LoadFromCHRArchive(&loadInfo);
+                char* camera = (char*)allocator->Allocate(0x268);
+                if (camera) {
+                    InitBoneCamera_0204a120((BoneCamera_0204a120*)camera);
+                    SetBoneCameraObject_0204a3f0((BoneCamera_0204a3f0_2*)camera, (Struct_0204a3f0*)cameraObject);
+                    SetBoneCameraEyeBone_0204a440(camera, gCameraEyeBoneName_ov026_021dee84);
+                    SetBoneCameraTargetBone_0204a464(camera, gCameraTargetBoneName_ov026_021dee88);
+                    SetCamera_020100c4(gameState, (int)camera);
+                    Struct_ov026_021dc440 randomAnimationName;
+                    randomAnimationName.animationName_0_[0] = data_ov026_021de6a0.firstAnimationDigit_4_;
+                    randomAnimationName.animationName_0_[1] = data_ov026_021de6a0.terminator_5_;
+                    if (!animationName) {
+                        randomAnimationName.animationName_0_[0] += func_02032370(3);
+                        animationName = (const char*)randomAnimationName.animationName_0_;
                     }
-                    var9->MaybeSetRegularAnimation(arg4, 1);
-                    Struct_ov026_021de6e8 var13 = data_ov026_021de6e8;
-                    int var14 = 0x10a;
-                    int var15 = var13.unknown_0_[CountPartyMembersInBattle_020a35f8(arg3) - 1];
-                    int var16 = FIX32_MULTIPLY(var14, var15);
-                    var9->SetScale(var16, var14, var16);
-                    int var17 = FIX32_MULTIPLY(var15, var15);
-                    int var18 = FIX32_MULTIPLY(var17, var15);
-                    SetObject3DPosition_020407b4((Struct_02040774_2*)var9, 0, 0xcc, -var18);
+                    cameraObject->MaybeSetRegularAnimation(animationName, 1);
+                    Struct_ov026_021de6e8 partySizeScales = data_ov026_021de6e8;
+                    int baseScale = 0x10a;
+                    int partySizeScale = partySizeScales.partySizeScales_0_[CountPartyMembersInBattle_020a35f8(battleSetup) - 1];
+                    int horizontalScale = FIX32_MULTIPLY(baseScale, partySizeScale);
+                    cameraObject->SetScale(horizontalScale, baseScale, horizontalScale);
+                    int partySizeScaleSquared = FIX32_MULTIPLY(partySizeScale, partySizeScale);
+                    int partySizeScaleCubed = FIX32_MULTIPLY(partySizeScaleSquared, partySizeScale);
+                    SetObject3DPosition_020407b4((Struct_02040774_2*)cameraObject, 0, 0xcc, -partySizeScaleCubed);
                 }
             }
         }
-        if (DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, gPartyLineupPositionFileName_ov026_021dee8f)) {
-            Object3D* var19 = (Object3D*)arg0->Allocate(0xac);
-            if (var19) {
-                var19->Initialize();
-                ObjectArchiveLoadInfo var20;
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var20);
-                var20.unk_8 = var1;
-                var20.unk_10 = 1;
-                var20.allocator = arg0;
-                var20.fileData = var7;
-                var19->LoadFromCHRArchive(&var20);
-                SetObject3DPosition_020407b4((Struct_02040774_2*)var19, 0, 0xcc, 0);
-                var19->SetScale(0x10a, 0x10a, 0x10a);
-                Model3D* var21 = var19->pModel_;
-                Object3D::TrackedBoneMatrix* var22 = (Object3D::TrackedBoneMatrix*)arg0->Allocate(0x1c0);
-                if (var22 && var21) {
-                    for (int var23 = 0; var23 < 8; ++var23) {
-                        int var24 = var21->GetBoneIndex(_ZZ23inline_ov026_021d8ba0_2vE1s.unknown_1c_[var23]);
-                        var22[var23].boneIndex = var24;
-                        var19->TrackBone(&var22[var23]);
+        if (DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, outputBuffer, &fileSize, outputCapacity, gPartyLineupPositionFileName_ov026_021dee8f)) {
+            Object3D* positionObject = (Object3D*)allocator->Allocate(0xac);
+            if (positionObject) {
+                positionObject->Initialize();
+                ObjectArchiveLoadInfo loadInfo;
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+                loadInfo.unk_8 = fileSize;
+                loadInfo.unk_10 = 1;
+                loadInfo.allocator = allocator;
+                loadInfo.fileData = outputBuffer;
+                positionObject->LoadFromCHRArchive(&loadInfo);
+                SetObject3DPosition_020407b4((Struct_02040774_2*)positionObject, 0, 0xcc, 0);
+                positionObject->SetScale(0x10a, 0x10a, 0x10a);
+                Model3D* model = positionObject->pModel_;
+                Object3D::TrackedBoneMatrix* trackedBones = (Object3D::TrackedBoneMatrix*)allocator->Allocate(0x1c0);
+                if (trackedBones && model) {
+                    for (int i = 0; i < 8; ++i) {
+                        int boneIndex = model->GetBoneIndex(_ZZ23inline_ov026_021d8ba0_2vE1s.boneNames_1c_[i]);
+                        trackedBones[i].boneIndex = boneIndex;
+                        positionObject->TrackBone(&trackedBones[i]);
                     }
                 }
-                var19->EnableBoneTracking();
-                SetGameObjectByIndex_0200fd38(var3, 0xcf, (GameObject*)var19);
+                positionObject->EnableBoneTracking();
+                SetGameObjectByIndex_0200fd38(gameState, 0xcf, (GameObject*)positionObject);
             }
         }
-        for (int var25 = 0; var25 < 4; ++var25) {
-            if (IsPartyMemberInBattle_020a35e0(arg3, var25)) {
-                GameObject* var26 = GetPartyMemberBaseByIndex_0200ff1c(var3, var25);
-                if (var26) {
-                    char var27[0x14];
-                    FormatPartyMemberAnimationName_02072c9c(var25, var27);
+        for (int i = 0; i < 4; ++i) {
+            if (IsPartyMemberInBattle_020a35e0(battleSetup, i)) {
+                GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+                if (partyMemberBase) {
+                    char memberAnimationName[0x14];
+                    FormatPartyMemberAnimationName_02072c9c(i, memberAnimationName);
 #if defined(jpn)
                     enum { Enum_ov026_021dc440_452 = 0x1b8 };
 #else
                     enum { Enum_ov026_021dc440_452 = 0x1c4 };
 #endif
-                    if (*(int*)((char*)var26 + Enum_ov026_021dc440_452)) {
-                        sprintf(var2, gCompanionStartAnimationPath_ov026_021dee9c);
-                        LoadFileIntoMemory(var2, g_fileScratchSpace, &var1);
-                        var7 = g_fileScratchSpace;
+                    if (*(int*)((char*)partyMemberBase + Enum_ov026_021dc440_452)) {
+                        sprintf(path, gCompanionStartAnimationPath_ov026_021dee9c);
+                        LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
+                        outputBuffer = g_fileScratchSpace;
                     } else {
-                        sprintf(var2, gCharacterStartAnimationFileNameFormat_ov026_021deeb5, var27);
-                        DecompressFileFromGPCByName(&var0.pGPCFile, &var0.machine, var7, &var1, var8, var2);
+                        sprintf(path, gCharacterStartAnimationFileNameFormat_ov026_021deeb5, memberAnimationName);
+                        DecompressFileFromGPCByName(&reader.pGPCFile, &reader.machine, outputBuffer, &fileSize, outputCapacity, path);
                     }
-                    if (var1) {
-                        ObjectArchiveLoadInfo var28;
-                        ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var28);
-                        var28.unk_10 = 1;
-                        var28.packageID = 3;
-                        var28.unk_8 = var1;
-                        var28.allocator = arg0;
-                        var28.fileData = var7;
-                        var26->obj3D_.LoadFromCCHROrCMOTArchive(&var28, 0);
-                        func_ov000_021637fc(arg1, var25);
+                    if (fileSize) {
+                        ObjectArchiveLoadInfo loadInfo;
+                        ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+                        loadInfo.unk_10 = 1;
+                        loadInfo.packageID = 3;
+                        loadInfo.unk_8 = fileSize;
+                        loadInfo.allocator = allocator;
+                        loadInfo.fileData = outputBuffer;
+                        partyMemberBase->obj3D_.LoadFromCCHROrCMOTArchive(&loadInfo, 0);
+                        func_ov000_021637fc(battleScene, i);
                     }
                 }
             }
         }
-        var0.Reset();
+        reader.Reset();
     }
     BackgroundLoader::RemoveLockGlobal();
-    if (var5 == 5) SetBrightness(var4, 0, 0xf);
-    else SetMainBrightness(var4, 0, 0xf);
-    var0.Reset();
-    ZeroDestroyGPCPointer(&var0.pGPCFile);
+    if (sequenceStep == 5) SetBrightness(gameResources, 0, 0xf);
+    else SetMainBrightness(gameResources, 0, 0xf);
+    reader.Reset();
+    ZeroDestroyGPCPointer(&reader.pGPCFile);
 }

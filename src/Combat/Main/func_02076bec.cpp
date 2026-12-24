@@ -16,7 +16,7 @@
 #define func_020100bc func_0200ff18
 #endif
 
-extern "C" int func_02032fdc(void* arg0, void* arg1, int arg2);
+extern "C" int DrawGameObject_02032fdc(void* gameObject, void* isClippingApplied, int drawnPosition);
 extern "C" void* func_0202ed74(void* arg0);
 extern "C" void func_020ca528(void* arg0, void* arg1);
 
@@ -30,7 +30,7 @@ extern "C" ARM int func_02076bec(GameObject* arg0, void* arg1) {
         return 0;
     }
 
-    int var1 = func_02032fdc(var0, arg1, 0);
+    int var1 = DrawGameObject_02032fdc(var0, arg1, 0);
     if (*(unsigned char*)(var0 + 0x17a) == 0) {
         return var1;
     }

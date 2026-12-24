@@ -9,22 +9,22 @@ struct Struct_0202656c;
 struct StringList_02072a68_2;
 
 struct Struct_ov004_021636b0 {
-    TreasureMapMetadata unknown_0_[99];
-    DetailedTreasureMapData unknown_ad4_[8];
+    TreasureMapMetadata maps_0_[99];
+    DetailedTreasureMapData pageMapDetails_ad4_[8];
 
     DetailedTreasureMapData::RegularMapData* inline_ov004_021636b0(int arg0) {
-        return &unknown_ad4_[arg0].regular_;
+        return &pageMapDetails_ad4_[arg0].regular_;
     }
 
     DetailedTreasureMapData::LegacyBossMapData* inline_ov004_021636b0_2(int arg0) {
-        return &unknown_ad4_[arg0].legacy_;
+        return &pageMapDetails_ad4_[arg0].legacy_;
     }
 };
 
 struct Struct_ov004_02171010 {
-    Struct_ov004_021636b0* unknown_0_;
-    char* unknown_4_;
-    void* unknown_8_;
+    Struct_ov004_021636b0* pScreen_0_;
+    char* pTreasureNameBuffer_4_;
+    void* pNounTable_8_;
 };
 
 extern struct Struct_ov004_02171010 gTreasureMapScreen_ov004_02171010;
@@ -58,118 +58,118 @@ extern "C" int func_ov004_0216ff54(unsigned short arg0, char* arg1);
 extern "C" void func_02041f50(const char* arg0, char* arg1);
 #endif
 
-// USA: func_ov004_021636b0
-extern "C" ARM void func_ov004_021636b0(void* arg0, const char* arg1) {
+// USA: ShowTreasureMapInfo_ov004_021636b0
+extern "C" ARM void ShowTreasureMapInfo_ov004_021636b0(void* menu, const char* mapImageName) {
 #if !defined(jpn)
     char var0[0x80];
 #endif
-    char var1[0x80];
+    char capitalizedName[0x80];
 
-    char* var2 = (char*)GetZone3D_02012fe4();
+    char* zone3D = (char*)GetZone3D_02012fe4();
 #if !defined(jpn)
-    DetailedTreasureMapData* var3;
+    DetailedTreasureMapData* mapDetails;
 #endif
-    void* var4;
-    char* var5;
-    struct StringList_02072a68_2* var6;
-    unsigned char* var7;
-    GameResources* var8 = GetGameResources();
-    var7 = (unsigned char*)var8->unknown_ptr_36d0;
-    strcpy(var2 + 0x26, arg1);
+    void* objectList;
+    char* treasureName;
+    struct StringList_02072a68_2* stringList;
+    unsigned char* subScreenDisplay;
+    GameResources* gameResources = GetGameResources();
+    subScreenDisplay = (unsigned char*)gameResources->unknown_ptr_36d0;
+    strcpy(zone3D + 0x26, mapImageName);
     func_020dc3d4();
-    SetTreasureMapInfoVisible_02026418(var7, 1);
-    *(int*)(var7 + 0x14) = 1;
+    SetTreasureMapInfoVisible_02026418(subScreenDisplay, 1);
+    *(int*)(subScreenDisplay + 0x14) = 1;
 
-    void* var9 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xa);
-    if (var9 == NULL) return;
-    if (func_ov023_021f6f10(var9) != 7) return;
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xa);
+    if (grid == NULL) return;
+    if (func_ov023_021f6f10(grid) != 7) return;
 
-    int var10 = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)var9);
+    int cursorRow = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)grid);
 #if !defined(jpn)
-    var3 = &gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10];
+    mapDetails = &gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow];
 #endif
 
 #if defined(jpn)
-    if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].mapType_ == 1) {
-        SetSubScreenMapName_02026428(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->inline_ov004_021636b0(var10)->nameNoLevel_);
-        SetSubScreenMapLevel_02026470(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].regular_.level_);
-    } else if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].mapType_ == 2) {
-        SetSubScreenMapName_02026428(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->inline_ov004_021636b0_2(var10)->mapNameNoLevel_);
-        SetSubScreenMapLevel_02026470(var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].legacy_.level_);
+    if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].mapType_ == 1) {
+        SetSubScreenMapName_02026428(subScreenDisplay, gTreasureMapScreen_ov004_02171010.pScreen_0_->inline_ov004_021636b0(cursorRow)->nameNoLevel_);
+        SetSubScreenMapLevel_02026470(subScreenDisplay, gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].regular_.level_);
+    } else if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].mapType_ == 2) {
+        SetSubScreenMapName_02026428(subScreenDisplay, gTreasureMapScreen_ov004_02171010.pScreen_0_->inline_ov004_021636b0_2(cursorRow)->mapNameNoLevel_);
+        SetSubScreenMapLevel_02026470(subScreenDisplay, gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].legacy_.level_);
     }
-    SetTreasureMapInfoDiscoveredBy_020264e4((char*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].discoveredBy_);
-    SetTreasureMapInfoClearedBy_02026528((char*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].clearedBy_);
-    if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].mapType_ == 2) {
-        SetTreasureMapInfoMinTurns_0202656c((struct Struct_0202656c*)var7, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].legacy_.minTurns_);
+    SetTreasureMapInfoDiscoveredBy_020264e4((char*)subScreenDisplay, gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].discoveredBy_);
+    SetTreasureMapInfoClearedBy_02026528((char*)subScreenDisplay, gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].clearedBy_);
+    if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].mapType_ == 2) {
+        SetTreasureMapInfoMinTurns_0202656c((struct Struct_0202656c*)subScreenDisplay, gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].legacy_.minTurns_);
     }
 
 #else
-    if (var3->mapType_ == 1) {
-        SetSubScreenMapName_02026428(var7, var3->regular_.nameNoLevel_);
-        SetSubScreenMapLevel_02026470(var7, var3->regular_.level_);
-    } else if (var3->mapType_ == 2) {
-        SetSubScreenMapName_02026428(var7, var3->legacy_.mapNameNoLevel_);
-        SetSubScreenMapLevel_02026470(var7, var3->legacy_.level_);
+    if (mapDetails->mapType_ == 1) {
+        SetSubScreenMapName_02026428(subScreenDisplay, mapDetails->regular_.nameNoLevel_);
+        SetSubScreenMapLevel_02026470(subScreenDisplay, mapDetails->regular_.level_);
+    } else if (mapDetails->mapType_ == 2) {
+        SetSubScreenMapName_02026428(subScreenDisplay, mapDetails->legacy_.mapNameNoLevel_);
+        SetSubScreenMapLevel_02026470(subScreenDisplay, mapDetails->legacy_.level_);
     }
-    SetTreasureMapInfoDiscoveredBy_020264e4((char*)var7, var3->discoveredBy_);
-    SetTreasureMapInfoClearedBy_02026528((char*)var7, var3->clearedBy_);
-    if (var3->mapType_ == 2) {
-        SetTreasureMapInfoMinTurns_0202656c((struct Struct_0202656c*)var7, var3->legacy_.minTurns_);
+    SetTreasureMapInfoDiscoveredBy_020264e4((char*)subScreenDisplay, mapDetails->discoveredBy_);
+    SetTreasureMapInfoClearedBy_02026528((char*)subScreenDisplay, mapDetails->clearedBy_);
+    if (mapDetails->mapType_ == 2) {
+        SetTreasureMapInfoMinTurns_0202656c((struct Struct_0202656c*)subScreenDisplay, mapDetails->legacy_.minTurns_);
     }
 
 #endif
 
-    var4 = GetMenuObjectList_ov011_021849c8(arg0);
+    objectList = GetMenuObjectList_ov011_021849c8(menu);
 #if defined(jpn)
-    void* var11 = FindMenuObjectById_ov023_021f6880(var4, 0x258);
+    void* var11 = FindMenuObjectById_ov023_021f6880(objectList, 0x258);
     if (var11 == NULL) return;
     if (func_ov023_021f6f10(var11) != 4) return;
-    var6 = GetMenuObjectStringList_ov023_021fa598(var11);
+    stringList = GetMenuObjectStringList_ov023_021fa598(var11);
     for (int var12 = 0; var12 < 3; var12++) {
-        __clear(var1, sizeof(var1));
-        if (gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].discoveredTreasures_[var12] == 0) {
-            SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var12, NULL, gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureDropRates_[var12]);
+        __clear(capitalizedName, sizeof(capitalizedName));
+        if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].discoveredTreasures_[var12] == 0) {
+            SetTreasureMapInfoTreasure_020265a8((char*)subScreenDisplay, (unsigned char)var12, NULL, gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].treasureDropRates_[var12]);
             continue;
         }
-        if (!func_ov004_0216ff54(gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureItemIDs_[var12], var1)) {
-            const char* var13 = (const char*)FindStringInList_02072a68(var6, (short)gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureItemIDs_[var12]);
+        if (!func_ov004_0216ff54(gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].treasureItemIDs_[var12], capitalizedName)) {
+            const char* var13 = (const char*)FindStringInList_02072a68(stringList, (short)gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].treasureItemIDs_[var12]);
             if (var13 != NULL) {
-                func_02041f50(var13, var1);
+                func_02041f50(var13, capitalizedName);
             }
         }
-        unsigned char var14 = gTreasureMapScreen_ov004_02171010.unknown_0_->unknown_ad4_[var10].treasureDropRates_[var12];
-        SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var12, var1, var14);
+        unsigned char var14 = gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[cursorRow].treasureDropRates_[var12];
+        SetTreasureMapInfoTreasure_020265a8((char*)subScreenDisplay, (unsigned char)var12, capitalizedName, var14);
     }
 #else
-    memset(gTreasureMapScreen_ov004_02171010.unknown_4_, 0, 0x333);
+    memset(gTreasureMapScreen_ov004_02171010.pTreasureNameBuffer_4_, 0, 0x333);
 
-    for (int var15 = 0; var15 < 3; var15++) {
+    for (int i = 0; i < 3; i++) {
         __clear(var0, 0x80);
-        __clear(var1, 0x80);
-        int var16 = GetMessageWindow_020421a0();
-        if (var3->discoveredTreasures_[var15] == 0) {
-            SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var15, NULL, var3->treasureDropRates_[var15]);
+        __clear(capitalizedName, 0x80);
+        int messageWindow = GetMessageWindow_020421a0();
+        if (mapDetails->discoveredTreasures_[i] == 0) {
+            SetTreasureMapInfoTreasure_020265a8((char*)subScreenDisplay, (unsigned char)i, NULL, mapDetails->treasureDropRates_[i]);
             continue;
         }
 
-        var5 = gTreasureMapScreen_ov004_02171010.unknown_4_ + var15 * 0x80;
-        memset(var5, 0, 0x80);
-        int var17 = func_ov004_0216f8c0(var3->treasureItemIDs_[var15]);
-        if (var17 != 0) {
-            void* var18 = FindMenuObjectById_ov023_021f6880(var4, 0x32);
-            if (var18 == NULL) return;
-            if (func_ov023_021f6f10(var18) != 4) return;
-            struct StringList_02072a68_2* var19 = GetMenuObjectStringList_ov023_021fa598(var18);
-            CopyCapitalizedText_0206819c((const char*)FindStringInList_02072a68(var19, (short)var17), var1, 0);
-            func_02046608(var16, 0, var1, var5, 0x60, 0, 0);
+        treasureName = gTreasureMapScreen_ov004_02171010.pTreasureNameBuffer_4_ + i * 0x80;
+        memset(treasureName, 0, 0x80);
+        int treasureStringId = func_ov004_0216f8c0(mapDetails->treasureItemIDs_[i]);
+        if (treasureStringId != 0) {
+            void* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x32);
+            if (stringListObject == NULL) return;
+            if (func_ov023_021f6f10(stringListObject) != 4) return;
+            struct StringList_02072a68_2* stringList = GetMenuObjectStringList_ov023_021fa598(stringListObject);
+            CopyCapitalizedText_0206819c((const char*)FindStringInList_02072a68(stringList, (short)treasureStringId), capitalizedName, 0);
+            func_02046608(messageWindow, 0, capitalizedName, treasureName, 0x60, 0, 0);
         } else {
-            char** var20 = (char**)FindNounInTable_020e5294(gTreasureMapScreen_ov004_02171010.unknown_8_, (short)var3->treasureItemIDs_[var15]);
-            CopyCapitalizedText_0206819c(*var20, var1, 0);
-            func_02046608(var16, 0, var1, var5, 0x60, 0, 0);
+            char** noun = (char**)FindNounInTable_020e5294(gTreasureMapScreen_ov004_02171010.pNounTable_8_, (short)mapDetails->treasureItemIDs_[i]);
+            CopyCapitalizedText_0206819c(*noun, capitalizedName, 0);
+            func_02046608(messageWindow, 0, capitalizedName, treasureName, 0x60, 0, 0);
         }
-        SetTreasureMapInfoTreasure_020265a8((char*)var7, (unsigned char)var15, var5, var3->treasureDropRates_[var15]);
+        SetTreasureMapInfoTreasure_020265a8((char*)subScreenDisplay, (unsigned char)i, treasureName, mapDetails->treasureDropRates_[i]);
     }
 
 #endif
-    SetTreasureMapInfoRedrawPending_020263c8(var7, 1);
+    SetTreasureMapInfoRedrawPending_020263c8(subScreenDisplay, 1);
 }

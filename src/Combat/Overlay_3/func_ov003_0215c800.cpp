@@ -42,49 +42,49 @@ extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void* __clear(void* arg0, int arg1);
 
-// USA: func_ov003_0215c800
-extern "C" ARM void func_ov003_0215c800(char* arg0) {
+// USA: CloseInn_ov003_0215c800
+extern "C" ARM void CloseInn_ov003_0215c800(char* inn) {
     GetFontLoader_02094a00();
     CancelFontLoad_02094ab0();
 
-    int* var0 = (int*)0x4000000;
-    *var0 = (*var0 & ~0x1f00) | 0x100;
-    *(short*)((char*)var0 + 0x50) = 0;
-    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(arg0 + Enum_ov003_0215c800_128));
+    int* mainDisplayControl = (int*)0x4000000;
+    *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | 0x100;
+    *(short*)((char*)mainDisplayControl + 0x50) = 0;
+    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(inn + Enum_ov003_0215c800_128));
 
-    ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)(arg0 + Enum_ov003_0215c800_152));
-    FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(arg0 + Enum_ov003_0215c800_152));
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)(arg0 + Enum_ov003_0215c800_152));
-    ResetTextWindowManager_0205d048(arg0 + Enum_ov003_0215c800_152);
+    ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)(inn + Enum_ov003_0215c800_152));
+    FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(inn + Enum_ov003_0215c800_152));
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)(inn + Enum_ov003_0215c800_152));
+    ResetTextWindowManager_0205d048(inn + Enum_ov003_0215c800_152);
 
-    memset(*(void**)(arg0 + Enum_ov003_0215c800_124), 0, 0x20);
-    CleanInvalidateCacheRange((const void*)(*(void**)(arg0 + Enum_ov003_0215c800_124)), 0x20);
-    LoadToMainBG1CharacterData((int)*(void**)(arg0 + Enum_ov003_0215c800_124), 0, 0x20);
+    memset(*(void**)(inn + Enum_ov003_0215c800_124), 0, 0x20);
+    CleanInvalidateCacheRange((const void*)(*(void**)(inn + Enum_ov003_0215c800_124)), 0x20);
+    LoadToMainBG1CharacterData((int)*(void**)(inn + Enum_ov003_0215c800_124), 0, 0x20);
 
-    void* var1 = (void*)GetMessageWindow_020421a0();
-    CloseMessageWindow_02043124(var1);
-    ResetMessageWindow_02043204((char*)var1);
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    CloseMessageWindow_02043124(messageWindow);
+    ResetMessageWindow_02043204((char*)messageWindow);
 
-    if (*(unsigned char*)(arg0 + Enum_ov003_0215c800_1009) == 0) {
-        *(int*)((char*)var1 + Enum_ov003_0215c800_728) = 0;
-        *(int*)((char*)var1 + Enum_ov003_0215c800_732) = 0;
-        *(int*)((char*)var1 + Enum_ov003_0215c800_736) = 0;
+    if (*(unsigned char*)(inn + Enum_ov003_0215c800_1009) == 0) {
+        *(int*)((char*)messageWindow + Enum_ov003_0215c800_728) = 0;
+        *(int*)((char*)messageWindow + Enum_ov003_0215c800_732) = 0;
+        *(int*)((char*)messageWindow + Enum_ov003_0215c800_736) = 0;
     }
 
-    SafeAllocator* var2[6];
-    __clear(var2, sizeof(var2));
-    var2[0] = (SafeAllocator*)(arg0 + 0x50);
-    var2[1] = (SafeAllocator*)(arg0 + 0x3c);
-    var2[2] = (SafeAllocator*)(arg0 + 0x28);
-    var2[3] = (SafeAllocator*)(arg0 + 0x14);
-    var2[4] = (SafeAllocator*)arg0;
+    SafeAllocator* allocators[6];
+    __clear(allocators, sizeof(allocators));
+    allocators[0] = (SafeAllocator*)(inn + 0x50);
+    allocators[1] = (SafeAllocator*)(inn + 0x3c);
+    allocators[2] = (SafeAllocator*)(inn + 0x28);
+    allocators[3] = (SafeAllocator*)(inn + 0x14);
+    allocators[4] = (SafeAllocator*)inn;
 
-    for (int var3 = 0; var2[var3] != NULL; var3++) {
-        if (var2[var3]->GetSignedAllocator() != NULL) {
-            var2[var3]->Destroy();
+    for (int i = 0; allocators[i] != NULL; i++) {
+        if (allocators[i]->GetSignedAllocator() != NULL) {
+            allocators[i]->Destroy();
         }
     }
 
-    *(int*)(arg0 + Enum_ov003_0215c800_948) = 0;
-    *(int*)(arg0 + Enum_ov003_0215c800_852) = 0;
+    *(int*)(inn + Enum_ov003_0215c800_948) = 0;
+    *(int*)(inn + Enum_ov003_0215c800_852) = 0;
 }

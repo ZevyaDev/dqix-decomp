@@ -28,7 +28,7 @@ extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMemb
 extern "C" struct PartyMemberData_0207cf30* func_02053c6c(unsigned char* gameObject);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 
-extern "C" void func_0207cc18(void* arg0, struct ItemData_0201099c_9* arg1);
+extern "C" void RecordObtainedItem_0207cc18(void* itemContext, struct ItemData_0201099c_9* item);
 
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 
@@ -70,7 +70,7 @@ extern "C" ARM int AddItemToBagThenHeldItems_0207cf30(struct ItemContext_0207cf3
         result = AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)bag, itemId, (signed char)countToBag);
         placedCount += countToBag;
         if (result) {
-            func_0207cc18(itemContext, item);
+            RecordObtainedItem_0207cc18(itemContext, item);
             itemContext->pItemName_30_ = *(void**)((char*)item + 4);
             itemContext->pRecipientStats_34_ = gameState->GetProtagonist()->baseStats_;
         }
@@ -89,7 +89,7 @@ extern "C" ARM int AddItemToBagThenHeldItems_0207cf30(struct ItemContext_0207cf3
                     if (memberData->heldItems_454_[j] > 0)
                         continue;
                     memberData->heldItems_454_[j] = itemId;
-                    func_0207cc18(itemContext, item);
+                    RecordObtainedItem_0207cc18(itemContext, item);
                     placedCount++;
                     if (placedCount == count)
                         break;

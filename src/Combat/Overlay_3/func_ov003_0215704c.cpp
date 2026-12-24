@@ -37,7 +37,7 @@ void *GetMessageWindow_020421a0(void);
 void ResetMessageWindow_02043204(void *);
 void func_ov003_02158a50(void *);
 void QueueJingle_0209c830(void *, int);
-void func_ov003_0215582c(void *);
+void ApplyVocationChange_ov003_0215582c(void *);
 int GetQueueHeadType_02046b24(void *);
 int _ZNK8Object3D19HasAnimationStoppedEv(void *);
 int func_0202ae18(void);
@@ -50,7 +50,7 @@ void func_ov017_021cc730(int, int, int, int);
 void CalculatePartyMemberStats_02083e28(void *, int);
 void func_ov003_02155740(void *);
 void *GetQuestManager_02094d6c(void);
-int func_ov003_02158754(void *);
+int UpdateAbbeyEffectLoad_ov003_02158754(void *);
 }
 
 #if defined(jpn)
@@ -246,7 +246,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
     } else if (step == 7) {
         abbey->elapsedTicks_1d4_ = abbey->elapsedTicks_1d4_ + abbey->numTicks_1dc_;
         if (abbey->elapsedTicks_1d4_ > 0x8c) {
-            func_ov003_0215582c(abbey);
+            ApplyVocationChange_ov003_0215582c(abbey);
             abbey->step_1f9_ = abbey->step_1f9_ + 1;
         }
     } else if (step == 8) {
@@ -288,7 +288,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
         abbey->state_1f8_ = 7;
     }
     if (abbey->step_1f9_ == 0x32) {
-        if (func_ov003_02158754(abbey) != 0) {
+        if (UpdateAbbeyEffectLoad_ov003_02158754(abbey) != 0) {
             abbey->step_1f9_ = 6;
         }
     }

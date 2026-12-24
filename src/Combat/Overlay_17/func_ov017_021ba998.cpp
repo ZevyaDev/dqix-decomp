@@ -34,7 +34,7 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov003_02159240(void*);
 extern "C" int UpdateChurch_ov003_02158e94(Struct_ov017_021ba998*, int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void*, int, int, int, int);
-extern "C" void func_ov003_02158d4c(Struct_ov017_021ba998*);
+extern "C" void CloseChurch_ov003_02158d4c(Struct_ov017_021ba998*);
 extern "C" int GetChurchSavedScreenLayers_ov003_0215916c(void*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_ov017_021ba94c(Struct_ov017_021ba998_2*);
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov017_021ba998(Struct_ov017_021ba998_2* arg0) {
         if (UpdateChurch_ov003_02158e94(arg0->pChurch_1c_, var4)) ++arg0->unknown_22_;
     } else if (arg0->unknown_22_ == 2) {
         RebuildFieldPartyOrder_ov017_02191108(GetGameResources(), 1, 1, 1, 1);
-        func_ov003_02158d4c(arg0->pChurch_1c_);
+        CloseChurch_ov003_02158d4c(arg0->pChurch_1c_);
         ++arg0->unknown_22_;
     } else if (arg0->unknown_22_ == 3) {
         int var7 = GetChurchSavedScreenLayers_ov003_0215916c(arg0->pChurch_1c_);

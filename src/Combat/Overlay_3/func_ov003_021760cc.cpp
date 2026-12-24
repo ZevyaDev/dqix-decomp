@@ -10,59 +10,59 @@ struct Struct_0201099c_3;
 
 struct Struct_ov003_021760cc {
     char unknown_0_[0x1a];
-    unsigned short unknown_1a_;
+    unsigned short sellPrice_1a_;
 };
 struct Struct_ov003_021760cc_3 {
-    void *unknown_0_;
-    void *unknown_4_;
+    void *pSingularText_0_;
+    void *pPluralText_4_;
     int unknown_8_;
 };
 struct Struct_ov003_021760cc_4 {
 #if defined(jpn)
     char unknown_0_[0x2c];
-    char *unknown_2c_;
-    char *unknown_30_;
+    char *pAppendedText_2c_;
+    char *pMessageText_30_;
     char unknown_34_[0x868 - 0x34];
-    int unknown_868_;
-    int unknown_86c_;
-    int unknown_870_;
+    int isOpen_868_;
+    int textSoundType_86c_;
+    int messageState_870_;
 #else
     char unknown1_0_[0x10];
-    void *unknown_10_;
+    void *pTargetNoun_10_;
     char unknown_14_[4];
-    void *unknown_18_;
+    void *pItemNoun_18_;
     char unknown_1c_[0x60 - 0x1c];
-    char *unknown_60_;
-    char *unknown_64_;
+    char *pAppendedText_60_;
+    char *pMessageText_64_;
     char unknown_68_[0x998 - 0x68];
-    int unknown_998_;
-    int unknown_99c_;
-    int unknown_9a0_;
+    int isOpen_998_;
+    int textSoundType_99c_;
+    int messageState_9a0_;
 #endif
 };
 struct Struct_ov003_021760cc_5 {
     char unknown_0_[0xc];
-    char unknown_c_[0x74 - 0xc];
+    char stringList_c_[0x74 - 0xc];
     char unknown_74_[0x800];
     char unknown_874_[0xfec - 0x874];
-    int unknown_fec_;
-    int unknown_ff0_;
+    int loadTaskId_fec_;
+    int textSoundType_ff0_;
     char unknown_ff4_[0x1004 - 0xff4];
-    short unknown_1004_;
+    short mainMenuCursorTextId_1004_;
     char unknown_1006_[0x1036 - 0x1006];
-    short unknown_1036_;
-    short unknown_1038_;
-    short unknown_103a_;
-    unsigned char unknown_103c_;
+    short messageId_1036_;
+    short nextMessageId_1038_;
+    short itemId_103a_;
+    unsigned char quantity_103c_;
     char unknown_103d_;
-    unsigned char unknown_103e_;
-    unsigned char unknown_103f_;
-    unsigned char unknown_1040_;
+    unsigned char state_103e_;
+    unsigned char step_103f_;
+    unsigned char messageStep_1040_;
     char unknown_1041_[2];
-    signed char unknown_1043_;
+    signed char memberIndex_1043_;
     char unknown_1044_[2];
-    unsigned short unknown_1046_;
-    short unknown_1048_;
+    unsigned short flags_1046_;
+    short equippedItemId_1048_;
 };
 
 extern "C" int AppendText_02042058(char *, const char *);
@@ -91,28 +91,28 @@ extern const char gItemNameFileName_ov003_02180bb5[];
 #if defined(jpn)
 struct Struct_ov003_021760cc_2 {
     char unknown_0_[0xc];
-    char unknown_c_[0x7ec - 0xc];
+    char stringList_c_[0x7ec - 0xc];
     unsigned char unknown_7ec_;
     char unknown_7ed_[3];
-    char unknown_7f0_[0xf68 - 0x7f0];
-    int unknown_f68_;
-    int unknown_f6c_;
+    char itemTable_7f0_[0xf68 - 0x7f0];
+    int loadTaskId_f68_;
+    int textSoundType_f6c_;
     char unknown_f70_[0xf80 - 0xf70];
-    short unknown_f80_;
+    short mainMenuCursorTextId_f80_;
     char unknown_f82_[0xfb2 - 0xf82];
-    short unknown_fb2_;
-    short unknown_fb4_;
-    short unknown_fb6_;
-    unsigned char unknown_fb8_;
+    short messageId_fb2_;
+    short nextMessageId_fb4_;
+    short itemId_fb6_;
+    unsigned char quantity_fb8_;
     char unknown_fb9_;
-    unsigned char unknown_fba_;
-    unsigned char unknown_fbb_;
-    unsigned char unknown_fbc_;
+    unsigned char state_fba_;
+    unsigned char step_fbb_;
+    unsigned char messageStep_fbc_;
     char unknown_fbd_[2];
-    signed char unknown_fbf_;
+    signed char memberIndex_fbf_;
     char unknown_fc0_[2];
-    unsigned short unknown_fc2_;
-    short unknown_fc4_;
+    unsigned short flags_fc2_;
+    short equippedItemId_fc4_;
 };
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2 *, int, char *);
@@ -120,195 +120,195 @@ extern const char data_ov003_0217eddd[];
 extern const unsigned char data_ov003_0217e326[];
 extern const unsigned char data_ov003_0217e320[];
 
-// USA: func_ov003_021760cc
-extern "C" ARM void func_ov003_021760cc(Struct_ov003_021760cc_2 *arg0) {
+// USA: UpdateShopMessage_ov003_021760cc
+extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_2 *shop) {
     BackgroundLoader *var0 = BackgroundLoader::GetInstance();
     Struct_ov003_021760cc_4 *var1   = GetMessageWindow_020421a0();
-    if (arg0->unknown_fbc_ == 0) {
-        if (arg0->unknown_f68_ > 0) {
-            var0->RemoveTask(arg0->unknown_f68_);
-            arg0->unknown_f68_ = -1;
+    if (shop->messageStep_fbc_ == 0) {
+        if (shop->loadTaskId_f68_ > 0) {
+            var0->RemoveTask(shop->loadTaskId_f68_);
+            shop->loadTaskId_f68_ = -1;
         }
-        arg0->unknown_f68_ = var0->QueueLoadFile(data_ov003_0217eddd, 0);
-        arg0->unknown_fbc_++;
-    } else if (arg0->unknown_fbc_ == 1) {
-        if (var0->GetTaskStatus(arg0->unknown_f68_)) {
+        shop->loadTaskId_f68_ = var0->QueueLoadFile(data_ov003_0217eddd, 0);
+        shop->messageStep_fbc_++;
+    } else if (shop->messageStep_fbc_ == 1) {
+        if (var0->GetTaskStatus(shop->loadTaskId_f68_)) {
             char var2[0x40];
             __clear(var2, 0x40);
             void *var3;
             unsigned int var4;
-            var0->GetLoadedFileByID(arg0->unknown_f68_, &var3, &var4);
+            var0->GetLoadedFileByID(shop->loadTaskId_f68_, &var3, &var4);
             if (var3) {
-                if (arg0->unknown_fb2_ == 0x1e && arg0->unknown_fc4_ != -1) {
-                    GetStringFromNAT((char*)(var2), (void*)(var3), var4, arg0->unknown_fc4_);
+                if (shop->messageId_fb2_ == 0x1e && shop->equippedItemId_fc4_ != -1) {
+                    GetStringFromNAT((char*)(var2), (void*)(var3), var4, shop->equippedItemId_fc4_);
                 } else {
-                    GetStringFromNAT((char*)(var2), (void*)(var3), var4, arg0->unknown_fb6_);
+                    GetStringFromNAT((char*)(var2), (void*)(var3), var4, shop->itemId_fb6_);
                 }
             }
-            var0->RemoveTask(arg0->unknown_f68_);
-            short var5 = arg0->unknown_fb2_;
+            var0->RemoveTask(shop->loadTaskId_f68_);
+            short var5 = shop->messageId_fb2_;
             ClearMessageParams_02046380(var1);
-            GameObject *var6 = GameState::GetInstance()->GetPartyMemberByIndex(arg0->unknown_fbf_);
+            GameObject *var6 = GameState::GetInstance()->GetPartyMemberByIndex(shop->memberIndex_fbf_);
             if (var6) {
                 SetMessageString_02046574((Struct_02046574_2 *) var1, 0, (char *) var6->baseStats_);
             }
-            Struct_ov003_021760cc *var7 = FindItemData_020dedd0((ItemTable_0201099c_10 *) arg0->unknown_7f0_, arg0->unknown_fb6_);
+            Struct_ov003_021760cc *var7 = FindItemData_020dedd0((ItemTable_0201099c_10 *) shop->itemTable_7f0_, shop->itemId_fb6_);
             if (var7) {
                 int var8;
-                if (arg0->unknown_f80_ == 4) {
-                    var8 = func_ov003_02175898((char *) arg0, var7);
+                if (shop->mainMenuCursorTextId_f80_ == 4) {
+                    var8 = func_ov003_02175898((char *) shop, var7);
                 } else {
-                    var8 = var7->unknown_1a_;
+                    var8 = var7->sellPrice_1a_;
                 }
-                var8 *= arg0->unknown_fb8_;
+                var8 *= shop->quantity_fb8_;
                 SetMessageString_02046574((Struct_02046574_2 *) var1, 1, var2);
                 SetMessageNumber_020465c0((MessageWindow_020465c0 *) var1, 0, var8);
-                SetMessageNumber_020465c0((MessageWindow_020465c0 *) var1, 1, arg0->unknown_fb8_);
+                SetMessageNumber_020465c0((MessageWindow_020465c0 *) var1, 1, shop->quantity_fb8_);
             }
-            unsigned char var9 = arg0->unknown_7ec_;
-            char *var10  = (char *) ((StringList*)((Struct_0201099c_3 *) arg0->unknown_c_))->GetString((short) (data_ov003_0217e326[var9] + 0x25));
-            char *var11 = (char *) ((StringList*)((Struct_0201099c_3 *) arg0->unknown_c_))->GetString((short) (data_ov003_0217e320[var9] + 0x25));
+            unsigned char var9 = shop->unknown_7ec_;
+            char *var10  = (char *) ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString((short) (data_ov003_0217e326[var9] + 0x25));
+            char *var11 = (char *) ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString((short) (data_ov003_0217e320[var9] + 0x25));
             SetMessageString_02046574((Struct_02046574_2 *) var1, 2, var10);
             SetMessageString_02046574((Struct_02046574_2 *) var1, 3, var11);
-            if (arg0->unknown_fc2_ & 0x200) {
-                char *var12 = var1->unknown_2c_;
-                AppendText_02042058(var12, ((StringList*)((Struct_0201099c_3 *) arg0->unknown_c_))->GetString(var5));
-                char *var13 = var1->unknown_30_;
+            if (shop->flags_fc2_ & 0x200) {
+                char *var12 = var1->pAppendedText_2c_;
+                AppendText_02042058(var12, ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString(var5));
+                char *var13 = var1->pMessageText_30_;
                 memset(var13, 0, 0x800);
                 memcpy(var13, var12, 0x800);
                 StartMessage_0204500c(var1, var13, 0);
-                arg0->unknown_fc2_ &= ~0x200;
+                shop->flags_fc2_ &= ~0x200;
             } else {
-                StartMessage_0204500c(var1, ((StringList*)((Struct_0201099c_3 *) arg0->unknown_c_))->GetString(var5), 0);
+                StartMessage_0204500c(var1, ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString(var5), 0);
             }
-            var1->unknown_86c_ = arg0->unknown_f6c_;
-            var1->unknown_868_     = 1;
-            arg0->unknown_fbc_++;
+            var1->textSoundType_86c_ = shop->textSoundType_f6c_;
+            var1->isOpen_868_     = 1;
+            shop->messageStep_fbc_++;
         }
-    } else if (arg0->unknown_fbc_ == 2) {
-        if (!(arg0->unknown_fc2_ & 0x40)) {
-            if (var1->unknown_868_ == 0) {
-                arg0->unknown_fb2_       = arg0->unknown_fb4_;
-                arg0->unknown_fb4_      = -1;
-                arg0->unknown_fba_ = 9;
-                arg0->unknown_fbb_ = 0;
-                if (arg0->unknown_fc2_ & 0x2000) {
-                    func_ov003_021749c0((char *) arg0);
-                    arg0->unknown_fc2_ &= ~0x2000;
+    } else if (shop->messageStep_fbc_ == 2) {
+        if (!(shop->flags_fc2_ & 0x40)) {
+            if (var1->isOpen_868_ == 0) {
+                shop->messageId_fb2_       = shop->nextMessageId_fb4_;
+                shop->nextMessageId_fb4_      = -1;
+                shop->state_fba_ = 9;
+                shop->step_fbb_ = 0;
+                if (shop->flags_fc2_ & 0x2000) {
+                    func_ov003_021749c0((char *) shop);
+                    shop->flags_fc2_ &= ~0x2000;
                 }
-            } else if (var1->unknown_870_ == 3) {
+            } else if (var1->messageState_870_ == 3) {
                 *(unsigned char *) ((char *) GetMessageWindow_020421a0() + 0x17de) = 0;
-                arg0->unknown_fb2_  = arg0->unknown_fb4_;
-                arg0->unknown_fb4_ = -1;
-                if (arg0->unknown_fb2_ < 0) {
-                    if (arg0->unknown_fc2_ & 0x20) {
+                shop->messageId_fb2_  = shop->nextMessageId_fb4_;
+                shop->nextMessageId_fb4_ = -1;
+                if (shop->messageId_fb2_ < 0) {
+                    if (shop->flags_fc2_ & 0x20) {
                         ResetMessageWindow_02043204((char *) var1);
                         CloseMessageWindow_02043124(var1);
-                        arg0->unknown_fc2_ &= ~0x20;
+                        shop->flags_fc2_ &= ~0x20;
                     }
-                    if (arg0->unknown_fc2_ & 0x2000) {
-                        func_ov003_021749c0((char *) arg0);
-                        arg0->unknown_fc2_ &= ~0x2000;
+                    if (shop->flags_fc2_ & 0x2000) {
+                        func_ov003_021749c0((char *) shop);
+                        shop->flags_fc2_ &= ~0x2000;
                     }
                 }
-                arg0->unknown_fbc_ = 0;
+                shop->messageStep_fbc_ = 0;
             }
         }
     }
 }
 #else
-// USA: func_ov003_021760cc
-extern "C" ARM void func_ov003_021760cc(Struct_ov003_021760cc_5 *arg0) {
-    BackgroundLoader *var14 = BackgroundLoader::GetInstance();
-    Struct_ov003_021760cc_4 *var15   = GetMessageWindow_020421a0();
-    if (arg0->unknown_1040_ == 0) {
-        if (arg0->unknown_fec_ >= 0) {
-            var14->RemoveTask(arg0->unknown_fec_);
-            arg0->unknown_fec_ = -1;
+// USA: UpdateShopMessage_ov003_021760cc
+extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_5 *shop) {
+    BackgroundLoader *backgroundLoader = BackgroundLoader::GetInstance();
+    Struct_ov003_021760cc_4 *messageWindow   = GetMessageWindow_020421a0();
+    if (shop->messageStep_1040_ == 0) {
+        if (shop->loadTaskId_fec_ >= 0) {
+            backgroundLoader->RemoveTask(shop->loadTaskId_fec_);
+            shop->loadTaskId_fec_ = -1;
         }
-        arg0->unknown_fec_ = var14->QueueLoadFileInGP2(gItemNamePath_ov003_02180b9f, gItemNameFileName_ov003_02180bb5, 0);
-        arg0->unknown_1040_++;
-    } else if (arg0->unknown_1040_ == 1) {
-        if (var14->GetTaskStatus(arg0->unknown_fec_)) {
-            char var16[0x48];
-            char var17[0x48];
-            Struct_ov003_021760cc_3 var18;
-            __clear(var16, 0x48);
-            __clear(var17, 0x48);
-            InitNoun_020e46c4(&var18);
-            var18.unknown_0_ = var16;
-            var18.unknown_4_ = var17;
-            char var19[12];
-            void *var20;
-            unsigned int var21;
-            var14->GetLoadedFileByID(arg0->unknown_fec_, &var20, &var21);
-            if (var20) {
-                if (arg0->unknown_1036_ == 0x1e && arg0->unknown_1048_ != -1) {
-                    func_020e5334(&var18, var20, var21, arg0->unknown_1048_);
+        shop->loadTaskId_fec_ = backgroundLoader->QueueLoadFileInGP2(gItemNamePath_ov003_02180b9f, gItemNameFileName_ov003_02180bb5, 0);
+        shop->messageStep_1040_++;
+    } else if (shop->messageStep_1040_ == 1) {
+        if (backgroundLoader->GetTaskStatus(shop->loadTaskId_fec_)) {
+            char singularText[0x48];
+            char pluralText[0x48];
+            Struct_ov003_021760cc_3 itemNoun;
+            __clear(singularText, 0x48);
+            __clear(pluralText, 0x48);
+            InitNoun_020e46c4(&itemNoun);
+            itemNoun.pSingularText_0_ = singularText;
+            itemNoun.pPluralText_4_ = pluralText;
+            char memberNoun[12];
+            void *itemNameFile;
+            unsigned int itemNameFileSize;
+            backgroundLoader->GetLoadedFileByID(shop->loadTaskId_fec_, &itemNameFile, &itemNameFileSize);
+            if (itemNameFile) {
+                if (shop->messageId_1036_ == 0x1e && shop->equippedItemId_1048_ != -1) {
+                    func_020e5334(&itemNoun, itemNameFile, itemNameFileSize, shop->equippedItemId_1048_);
                 } else {
-                    func_020e5334(&var18, var20, var21, arg0->unknown_103a_);
+                    func_020e5334(&itemNoun, itemNameFile, itemNameFileSize, shop->itemId_103a_);
                 }
             }
-            var14->RemoveTask(arg0->unknown_fec_);
-            arg0->unknown_fec_ = -1;
-            short var22  = arg0->unknown_1036_;
-            ClearMessageParams_02046380(var15);
-            InitPartyMemberNoun_020e4bf4(var19, arg0->unknown_1043_);
-            var15->unknown_10_             = var19;
-            Struct_ov003_021760cc *var23 = FindItemData_020dedd0(
-                (ItemTable_0201099c_10 *) (arg0->unknown_74_ + 0x800), arg0->unknown_103a_);
-            if (var23) {
-                int var24 = (arg0->unknown_1004_ == 4 ? func_ov003_02175898((char *) arg0, var23) : var23->unknown_1a_);
-                var24 *= arg0->unknown_103c_;
-                SetMessageNumber_020465c0((MessageWindow_020465c0 *) var15, 0, var24);
-                SetMessageNumber_020465c0((MessageWindow_020465c0 *) var15, 1, arg0->unknown_103c_);
+            backgroundLoader->RemoveTask(shop->loadTaskId_fec_);
+            shop->loadTaskId_fec_ = -1;
+            short messageId  = shop->messageId_1036_;
+            ClearMessageParams_02046380(messageWindow);
+            InitPartyMemberNoun_020e4bf4(memberNoun, shop->memberIndex_1043_);
+            messageWindow->pTargetNoun_10_             = memberNoun;
+            Struct_ov003_021760cc *item = FindItemData_020dedd0(
+                (ItemTable_0201099c_10 *) (shop->unknown_74_ + 0x800), shop->itemId_103a_);
+            if (item) {
+                int totalPrice = (shop->mainMenuCursorTextId_1004_ == 4 ? func_ov003_02175898((char *) shop, item) : item->sellPrice_1a_);
+                totalPrice *= shop->quantity_103c_;
+                SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 0, totalPrice);
+                SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 1, shop->quantity_103c_);
             }
-            var15->unknown_18_ = &var18;
-            if (arg0->unknown_1046_ & 0x200) {
-                char *var25 = var15->unknown_60_;
+            messageWindow->pItemNoun_18_ = &itemNoun;
+            if (shop->flags_1046_ & 0x200) {
+                char *appendedText = messageWindow->pAppendedText_60_;
                 AppendText_02042058(
-                    var25, ((StringList*)((Struct_0201099c_3 *) (arg0->unknown_c_)))->GetString(var22));
-                char *var26 = var15->unknown_64_;
-                memset(var26, 0, 0x960);
-                memcpy(var26, var25, 0x960);
-                StartMessage_0204500c(var15, var26, 0, 0xe3);
-                arg0->unknown_1046_ &= ~0x200;
+                    appendedText, ((StringList*)((Struct_0201099c_3 *) (shop->stringList_c_)))->GetString(messageId));
+                char *messageText = messageWindow->pMessageText_64_;
+                memset(messageText, 0, 0x960);
+                memcpy(messageText, appendedText, 0x960);
+                StartMessage_0204500c(messageWindow, messageText, 0, 0xe3);
+                shop->flags_1046_ &= ~0x200;
             } else {
-                StartMessage_0204500c(var15,
-                              ((StringList*)((Struct_0201099c_3 *) (arg0->unknown_c_)))->GetString(var22), 0,
+                StartMessage_0204500c(messageWindow,
+                              ((StringList*)((Struct_0201099c_3 *) (shop->stringList_c_)))->GetString(messageId), 0,
                               0xe3);
             }
-            var15->unknown_99c_ = arg0->unknown_ff0_;
-            var15->unknown_998_     = 1;
-            arg0->unknown_1040_++;
+            messageWindow->textSoundType_99c_ = shop->textSoundType_ff0_;
+            messageWindow->isOpen_998_     = 1;
+            shop->messageStep_1040_++;
         }
-    } else if (arg0->unknown_1040_ == 2) {
-        if (!(arg0->unknown_1046_ & 0x40)) {
-            if (var15->unknown_998_ == 0) {
-                arg0->unknown_1036_       = arg0->unknown_1038_;
-                arg0->unknown_1038_      = -1;
-                arg0->unknown_103e_ = 9;
-                arg0->unknown_103f_ = 0;
-                if (arg0->unknown_1046_ & 0x2000) {
-                    func_ov003_021749c0((char *) arg0);
-                    arg0->unknown_1046_ &= ~0x2000;
+    } else if (shop->messageStep_1040_ == 2) {
+        if (!(shop->flags_1046_ & 0x40)) {
+            if (messageWindow->isOpen_998_ == 0) {
+                shop->messageId_1036_       = shop->nextMessageId_1038_;
+                shop->nextMessageId_1038_      = -1;
+                shop->state_103e_ = 9;
+                shop->step_103f_ = 0;
+                if (shop->flags_1046_ & 0x2000) {
+                    func_ov003_021749c0((char *) shop);
+                    shop->flags_1046_ &= ~0x2000;
                 }
-            } else if (var15->unknown_9a0_ == 3) {
+            } else if (messageWindow->messageState_9a0_ == 3) {
                 *(unsigned char *) ((char *) GetMessageWindow_020421a0() + 0x19ae) = 0;
-                arg0->unknown_1036_                                                                = arg0->unknown_1038_;
-                arg0->unknown_1038_                                                               = -1;
-                if (arg0->unknown_1036_ < 0) {
-                    if (arg0->unknown_1046_ & 0x20) {
-                        ResetMessageWindow_02043204((char *) var15);
-                        CloseMessageWindow_02043124(var15);
-                        arg0->unknown_1046_ &= ~0x20;
+                shop->messageId_1036_                                                                = shop->nextMessageId_1038_;
+                shop->nextMessageId_1038_                                                               = -1;
+                if (shop->messageId_1036_ < 0) {
+                    if (shop->flags_1046_ & 0x20) {
+                        ResetMessageWindow_02043204((char *) messageWindow);
+                        CloseMessageWindow_02043124(messageWindow);
+                        shop->flags_1046_ &= ~0x20;
                     }
-                    if (arg0->unknown_1046_ & 0x2000) {
-                        func_ov003_021749c0((char *) arg0);
-                        arg0->unknown_1046_ &= ~0x2000;
+                    if (shop->flags_1046_ & 0x2000) {
+                        func_ov003_021749c0((char *) shop);
+                        shop->flags_1046_ &= ~0x2000;
                     }
                 }
-                arg0->unknown_1040_ = 0;
+                shop->messageStep_1040_ = 0;
             }
         }
     }

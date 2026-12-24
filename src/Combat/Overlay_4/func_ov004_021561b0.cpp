@@ -64,9 +64,9 @@ struct Struct_ov004_021561b0 {
 };
 struct MenuGrid_ov004_02153e20 {
     char unknown_0_[0x5c];
-    short unknown_5c_, unknown_5e_;
+    short page_5c_, pageCount_5e_;
     unsigned char unknown_60_;
-    unsigned char unknown_61_;
+    unsigned char isConfirmSoundEnabled_61_;
 };
 struct Struct_ov004_021561b0_2 { char unknown_0_[0x100]; };
 struct Struct_ov004_021561b0_3 {
@@ -105,8 +105,8 @@ extern "C" ARM int func_ov004_021561b0(void* arg0) {
     MenuGrid_ov004_02153e20* var2 = (MenuGrid_ov004_02153e20*)FindMenuObjectById_ov023_021f6880(var0, 3);
     if (!var2) return 0;
     if (func_ov023_021f6f10(var2) != 7) return 0;
-    var1 = var2->unknown_5c_;
-    short var3 = var2->unknown_5e_;
+    var1 = var2->page_5c_;
+    short var3 = var2->pageCount_5e_;
     void* var4 = FindMenuObjectById_ov023_021f6880(var0, 11);
     if (!var4) return 0;
     if (func_ov023_021f6f10(var4) != 4) return 0;
@@ -152,7 +152,7 @@ extern "C" ARM int func_ov004_021561b0(void* arg0) {
     }
     if (var7 == 0) SetMenuGridCell_ov023_021f9b30(var2, 0x6e, 0, 0);
     func_ov023_021f9d14(var2, arg0);
-    var2->unknown_61_ = 0;
+    var2->isConfirmSoundEnabled_61_ = 0;
     Struct_ov004_021561b0* var20 = (Struct_ov004_021561b0*)FindMenuObjectById_ov023_021f6880(var0, 0x33);
     if (!var20) return 0;
     if (func_ov023_021f6f10(var20) != 6) return 0;

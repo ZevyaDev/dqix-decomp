@@ -34,7 +34,7 @@ extern "C" void func_ov003_0215c650(void* arg0);
 extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, void* allocator);
 extern "C" void func_ov003_0215caa4(void* arg0);
 extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
-extern "C" void func_ov003_0215c800(void* arg0);
+extern "C" void CloseInn_ov003_0215c800(void* inn);
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern AllocatorUnion gMainHeap_02114e20;
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov017_021bacd8(Struct_ov017_021bacd8* arg0) {
         return;
     }
     if (var5 == 2) {
-        func_ov003_0215c800(arg0->pInn_20_);
+        CloseInn_ov003_0215c800(arg0->pInn_20_);
         arg0->unknown_8_ += 1;
         return;
     }

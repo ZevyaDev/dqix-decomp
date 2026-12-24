@@ -9,13 +9,13 @@
 #endif
 
 struct Struct_02052e2c;
-struct Struct_ov017_021b38c8_2 { char unknown_0_[0x70]; };
-struct Struct_ov017_021b38c8_3 { Struct_ov017_021b38c8_2 unknown_0_[0x15]; Struct_ov017_021b38c8_2 unknown_930_; };
+struct Struct_ov017_021b38c8_2 { char textureArena_0_[0x70]; };
+struct Struct_ov017_021b38c8_3 { Struct_ov017_021b38c8_2 textureArenas_0_[0x15]; Struct_ov017_021b38c8_2 nonPartyTextureArena_930_; };
 struct ItemData_0206f81c_8 { char unknown_0_[0x18]; short itemId_18_; char unknown_1a_[6]; };
 struct PartyMemberData_0206f81c { char unknown_0_[0x194]; ItemData_0206f81c_8 equipment_194_[11]; };
 struct Struct_ov017_021b38c8_4 {
-    unsigned short unknown_0_, unknown_2_; SafeAllocator unknown_4_[11];
-    char unknown_e0_[0x52c - 0xe0]; SafeAllocator unknown_52c_, unknown_540_;
+    unsigned short unknown_0_, slotIndex_2_; SafeAllocator allocators_4_[11];
+    char unknown_e0_[0x52c - 0xe0]; SafeAllocator animationAllocator_52c_, extraAnimationAllocator_540_;
 };
 struct Struct_ov017_021b38c8_5 {
 #if defined(jpn)
@@ -26,11 +26,11 @@ struct Struct_ov017_021b38c8_5 {
     Struct_ov017_021b38c8_4* unknown_154_;
     Struct_ov017_021b38c8_4* inline_ov017_021b38c8_2() { return unknown_154_; }
 };
-struct Struct_ov017_021b38c8_6 { char unknown_0_[8]; short unknown_8_; char unknown_a_[0x18-0xa]; short unknown_18_, unknown_1a_; };
+struct Struct_ov017_021b38c8_6 { char unknown_0_[8]; short headgearItemId_8_; char unknown_a_[0x18-0xa]; short widthScale_18_, heightScale_1a_; };
 struct Struct_ov017_021b38c8 {
-    char unknown_0_[8]; short unknown_8_; char unknown_a_;
-    unsigned char unknown_b_;
-    char unknown_c_[4]; int unknown_10_[11]; int unknown_3c_; int unknown_40_; int unknown_44_;
+    char unknown_0_[8]; short memberIndex_8_; char unknown_a_;
+    unsigned char loadFlags_b_;
+    char unknown_c_[4]; int loadTaskIds_10_[11]; int animationLoadTaskId_3c_; int unknown_40_; int extraAnimationLoadTaskId_44_;
 };
 extern "C" PartyMemberData_0206f81c* func_02053c6c(unsigned char*);
 extern "C" Struct_ov017_021b38c8_6* GetAppearance_02052e2c(Struct_02052e2c*);
@@ -46,124 +46,124 @@ extern const char* data_ov017_021d7a38[2];
 extern char gCharacterAnimationVariantFileNameFormat_ov017_021d7ace[], gCharacterAnimationFileNameFormat_ov017_021d7ad6[];
 static inline int inline_ov017_021b38c8(int arg0, int arg1) { return (int)(((long long)arg0 * arg1 + 0x800) >> 12); }
 
-// USA: func_ov017_021b38c8
-extern "C" ARM int func_ov017_021b38c8(Struct_ov017_021b38c8* arg0) {
-    SafeAllocator* var0;
-    ItemData_0206f81c_8* var1;
-    GameState* var2 = GameState::GetInstance();
-    BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-    GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var2, arg0->unknown_8_);
-    if (!var4) return 0;
-    Struct_ov017_021b38c8_4* var5 = ((Struct_ov017_021b38c8_5*)var4)->inline_ov017_021b38c8_2();
-    if (!var5) return 0;
-    PartyMemberData_0206f81c* var6 = func_02053c6c((unsigned char*)var4);
-    if (!var6) return 0;
-    Struct_ov017_021b38c8_6* var7 = GetAppearance_02052e2c((Struct_02052e2c*)var4);
-    if (!var7) return 0;
-    if (!var4->obj3D_.pModel_) {
-        GameResources* var8 = GetGameResources();
-        int var9 = 0;
-        if (arg0->unknown_8_ >= 0 && arg0->unknown_8_ <= 3) var9 = 1;
-        char* var10;
-        if (!var9) {
-            Struct_ov017_021b38c8_3* var11 = (Struct_ov017_021b38c8_3*)var8->unknown_2cc_;
-            var10 = var11->unknown_930_.unknown_0_;
+// USA: QueuePartyMemberModelFiles_ov017_021b38c8
+extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38c8* task) {
+    SafeAllocator* allocators;
+    ItemData_0206f81c_8* equipment;
+    GameState* gameState = GameState::GetInstance();
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, task->memberIndex_8_);
+    if (!partyMemberBase) return 0;
+    Struct_ov017_021b38c8_4* modelMemory = ((Struct_ov017_021b38c8_5*)partyMemberBase)->inline_ov017_021b38c8_2();
+    if (!modelMemory) return 0;
+    PartyMemberData_0206f81c* memberData = func_02053c6c((unsigned char*)partyMemberBase);
+    if (!memberData) return 0;
+    Struct_ov017_021b38c8_6* appearance = GetAppearance_02052e2c((Struct_02052e2c*)partyMemberBase);
+    if (!appearance) return 0;
+    if (!partyMemberBase->obj3D_.pModel_) {
+        GameResources* gameResources = GetGameResources();
+        int isPartySlot = 0;
+        if (task->memberIndex_8_ >= 0 && task->memberIndex_8_ <= 3) isPartySlot = 1;
+        char* textureArena;
+        if (!isPartySlot) {
+            Struct_ov017_021b38c8_3* textureArenas = (Struct_ov017_021b38c8_3*)gameResources->unknown_2cc_;
+            textureArena = textureArenas->nonPartyTextureArena_930_.textureArena_0_;
         } else {
-            Struct_ov017_021b38c8_3* var12 = (Struct_ov017_021b38c8_3*)var8->unknown_2cc_;
-            var10 = var12->unknown_0_[var5->unknown_2_ + 1].unknown_0_;
+            Struct_ov017_021b38c8_3* textureArenas = (Struct_ov017_021b38c8_3*)gameResources->unknown_2cc_;
+            textureArena = textureArenas->textureArenas_0_[modelMemory->slotIndex_2_ + 1].textureArena_0_;
         }
-        func_020543ec((char*)var5, var10);
+        func_020543ec((char*)modelMemory, textureArena);
     }
-    int var13[11];
-    short var14[12];
-    GetPartyMemberModelParts_02072afc(arg0->unknown_8_, var13, var14);
-    GameObject* var15 = var2->GetGameObjectByIndex(var13[7]);
-    if (var15 && var14[7] != var15->obj3D_.unknown_2_) {
-        GameObject* var16 = var2->GetGameObjectByIndex(var13[3]);
-        GameObject* var17 = var2->GetGameObjectByIndex(var13[4]);
-        if (var16) var16->obj3D_.unknown_2_ = -1;
-        if (var17) var17->obj3D_.unknown_2_ = -1;
+    int partObjectIndices[11];
+    short partModelIds[12];
+    GetPartyMemberModelParts_02072afc(task->memberIndex_8_, partObjectIndices, partModelIds);
+    GameObject* part = gameState->GetGameObjectByIndex(partObjectIndices[7]);
+    if (part && partModelIds[7] != part->obj3D_.unknown_2_) {
+        GameObject* texturedPart = gameState->GetGameObjectByIndex(partObjectIndices[3]);
+        GameObject* textureSourcePart = gameState->GetGameObjectByIndex(partObjectIndices[4]);
+        if (texturedPart) texturedPart->obj3D_.unknown_2_ = -1;
+        if (textureSourcePart) textureSourcePart->obj3D_.unknown_2_ = -1;
     }
-    var15 = var2->GetGameObjectByIndex(var13[1]);
-    if (var15 && var14[1] != var15->obj3D_.unknown_2_) {
-        var15 = var2->GetGameObjectByIndex(var13[0]);
-        if (var15) var15->obj3D_.unknown_2_ = -1;
+    part = gameState->GetGameObjectByIndex(partObjectIndices[1]);
+    if (part && partModelIds[1] != part->obj3D_.unknown_2_) {
+        part = gameState->GetGameObjectByIndex(partObjectIndices[0]);
+        if (part) part->obj3D_.unknown_2_ = -1;
     }
-    if (var14[0] != var4->obj3D_.unknown_2_ && var7->unknown_8_ < 0) {
-        var15 = var2->GetGameObjectByIndex(var13[5]);
-        if (var15) var15->obj3D_.unknown_2_ = -1;
+    if (partModelIds[0] != partyMemberBase->obj3D_.unknown_2_ && appearance->headgearItemId_8_ < 0) {
+        part = gameState->GetGameObjectByIndex(partObjectIndices[5]);
+        if (part) part->obj3D_.unknown_2_ = -1;
     }
-    int var18 = arg0->unknown_b_ & 2;
-    var15 = var2->GetGameObjectByIndex(var13[8]);
-    if (var15 && var14[8] != var15->obj3D_.unknown_2_) var18 = 1;
-    int var19;
-    int var20 = arg0->unknown_b_ & 1;
-    arg0->unknown_b_ &= ~1;
-    int var21 = 0;
-    var19 = 1;
-    FindEquippedItem_02083554(var6, var14[7]);
-    var1 = var6->equipment_194_;
-    var0 = var5->unknown_4_;
-    for (int var22 = 0; var22 < 11; var22++) {
-        GameObject* var23 = var2->GetGameObjectByIndex(var13[var22]);
-        if (!var23) continue;
-        if (!var20) {
-            int var24 = var14[var22];
-            int var25 = var23->obj3D_.unknown_2_;
-            if (var24 == var25) continue;
+    int isAnimationReloadNeeded = task->loadFlags_b_ & 2;
+    part = gameState->GetGameObjectByIndex(partObjectIndices[8]);
+    if (part && partModelIds[8] != part->obj3D_.unknown_2_) isAnimationReloadNeeded = 1;
+    int isFenceNeeded;
+    int isFullReload = task->loadFlags_b_ & 1;
+    task->loadFlags_b_ &= ~1;
+    int hasQueuedLoad = 0;
+    isFenceNeeded = 1;
+    FindEquippedItem_02083554(memberData, partModelIds[7]);
+    equipment = memberData->equipment_194_;
+    allocators = modelMemory->allocators_4_;
+    for (int i = 0; i < 11; i++) {
+        GameObject* part = gameState->GetGameObjectByIndex(partObjectIndices[i]);
+        if (!part) continue;
+        if (!isFullReload) {
+            int partModelId = partModelIds[i];
+            int loadedModelId = part->obj3D_.unknown_2_;
+            if (partModelId == loadedModelId) continue;
         }
-        var23->obj3D_.unknown_2_ = var14[var22];
-        if (var14[var22] < 0) continue;
-        ItemData_0206f81c_8* var26 = FindEquippedItem_02083554(var6, var14[var22]);
-        if (!var26) continue;
-        char var27[0x80];
-        if (!func_02072e94(var27, arg0->unknown_8_, var22, var26, var1)) {
-            var23->obj3D_.Initialize();
-            var23->obj3D_.unknown_2_ = var14[var22];
+        part->obj3D_.unknown_2_ = partModelIds[i];
+        if (partModelIds[i] < 0) continue;
+        ItemData_0206f81c_8* equippedItem = FindEquippedItem_02083554(memberData, partModelIds[i]);
+        if (!equippedItem) continue;
+        char fileName[0x80];
+        if (!func_02072e94(fileName, task->memberIndex_8_, i, equippedItem, equipment)) {
+            part->obj3D_.Initialize();
+            part->obj3D_.unknown_2_ = partModelIds[i];
             continue;
         }
-        var23->obj3D_.Destroy();
-        var0[var22].Reset();
-        if (var19) { var3->AddFence(); var19 = 0; }
-        arg0->unknown_10_[var22] = var3->QueueLoadFileInGP2(data_ov017_021d7a38[0], var27, &var0[var22]);
-        if ((unsigned int)var22 <= 1) {
-            int var28 = var7->unknown_1a_;
-            short var29 = 0.065f * (float)inline_ov017_021b38c8(var28, var7->unknown_18_);
-            short var30 = 0.065f * (float)var28;
-            var23->obj3D_.SetScale(var29, var30, var29);
-            var18 = 1;
-        } else if (var22 == 2 || var22 == 3 || (unsigned int)(var22 - 7) <= 2) {
-            int var31 = fix32_Divide(0x1000, inline_ov017_021b38c8(var7->unknown_1a_, var7->unknown_18_));
-            int var32 = fix32_Divide(0x1000, var7->unknown_1a_);
-            int var33 = var31;
-            if (var22 == 2 || var22 == 3 || var22 == 7) {
-                int var34 = var7->unknown_1a_ - ((var7->unknown_1a_ - 0x1000) >> 1);
-                var31 = inline_ov017_021b38c8(var31, var34);
-                var32 = inline_ov017_021b38c8(var32, var34);
-                var33 = inline_ov017_021b38c8(var33, var34);
+        part->obj3D_.Destroy();
+        allocators[i].Reset();
+        if (isFenceNeeded) { loader->AddFence(); isFenceNeeded = 0; }
+        task->loadTaskIds_10_[i] = loader->QueueLoadFileInGP2(data_ov017_021d7a38[0], fileName, &allocators[i]);
+        if ((unsigned int)i <= 1) {
+            int heightScale = appearance->heightScale_1a_;
+            short horizontalScale = 0.065f * (float)inline_ov017_021b38c8(heightScale, appearance->widthScale_18_);
+            short verticalScale = 0.065f * (float)heightScale;
+            part->obj3D_.SetScale(horizontalScale, verticalScale, horizontalScale);
+            isAnimationReloadNeeded = 1;
+        } else if (i == 2 || i == 3 || (unsigned int)(i - 7) <= 2) {
+            int scaleX = fix32_Divide(0x1000, inline_ov017_021b38c8(appearance->heightScale_1a_, appearance->widthScale_18_));
+            int scaleY = fix32_Divide(0x1000, appearance->heightScale_1a_);
+            int scaleZ = scaleX;
+            if (i == 2 || i == 3 || i == 7) {
+                int halvedHeightScale = appearance->heightScale_1a_ - ((appearance->heightScale_1a_ - 0x1000) >> 1);
+                scaleX = inline_ov017_021b38c8(scaleX, halvedHeightScale);
+                scaleY = inline_ov017_021b38c8(scaleY, halvedHeightScale);
+                scaleZ = inline_ov017_021b38c8(scaleZ, halvedHeightScale);
             }
-            var23->obj3D_.SetScale(var31, var32, var33);
+            part->obj3D_.SetScale(scaleX, scaleY, scaleZ);
         }
-        if (var22 == 8 || var22 == 1) var18 = 1;
-        var21 = 1;
+        if (i == 8 || i == 1) isAnimationReloadNeeded = 1;
+        hasQueuedLoad = 1;
     }
-    if (var18) {
-        char var35[0x28];
-        char var36[0x28];
-        char var37[0x50];
-        func_02072d58(arg0->unknown_8_, var35, var36);
-        if (arg0->unknown_b_ & 4) {
-            var35[0] = 'm';
-            sprintf(var37, gCharacterAnimationVariantFileNameFormat_ov017_021d7ace, var35);
-            arg0->unknown_b_ &= ~4;
-        } else sprintf(var37, gCharacterAnimationFileNameFormat_ov017_021d7ad6, var35);
-        var4->obj3D_.RemoveAllAnimationPackages();
-        var5->unknown_52c_.Reset();
-        var5->unknown_540_.Reset();
-        arg0->unknown_3c_ = var3->QueueLoadFileInGP2(data_ov017_021d7a38[1], var37, &var5->unknown_52c_);
-        sprintf(var37, gCharacterAnimationFileNameFormat_ov017_021d7ad6, var36);
-        arg0->unknown_44_ = var3->QueueLoadFileInGP2(data_ov017_021d7a38[1], var37, 0);
-        var21 = 1;
+    if (isAnimationReloadNeeded) {
+        char animationName[0x28];
+        char extraAnimationName[0x28];
+        char animationFileName[0x50];
+        func_02072d58(task->memberIndex_8_, animationName, extraAnimationName);
+        if (task->loadFlags_b_ & 4) {
+            animationName[0] = 'm';
+            sprintf(animationFileName, gCharacterAnimationVariantFileNameFormat_ov017_021d7ace, animationName);
+            task->loadFlags_b_ &= ~4;
+        } else sprintf(animationFileName, gCharacterAnimationFileNameFormat_ov017_021d7ad6, animationName);
+        partyMemberBase->obj3D_.RemoveAllAnimationPackages();
+        modelMemory->animationAllocator_52c_.Reset();
+        modelMemory->extraAnimationAllocator_540_.Reset();
+        task->animationLoadTaskId_3c_ = loader->QueueLoadFileInGP2(data_ov017_021d7a38[1], animationFileName, &modelMemory->animationAllocator_52c_);
+        sprintf(animationFileName, gCharacterAnimationFileNameFormat_ov017_021d7ad6, extraAnimationName);
+        task->extraAnimationLoadTaskId_44_ = loader->QueueLoadFileInGP2(data_ov017_021d7a38[1], animationFileName, 0);
+        hasQueuedLoad = 1;
     }
-    return var21;
+    return hasQueuedLoad;
 }

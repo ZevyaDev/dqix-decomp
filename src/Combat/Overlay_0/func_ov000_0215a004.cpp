@@ -14,7 +14,7 @@ struct Struct_ov000_0215a004 {
     struct Struct_02000c9c_31 unknown_68_;
 };
 
-extern "C" void func_ov000_021554f4(void* arg0, int arg1, void* arg2, int arg3, unsigned char arg4, int arg5);
+extern "C" void RecordEnemyDefeat_ov000_021554f4(void* battle, int targetIndex, void* attackerIndex, int action, unsigned char isCriticalHit, int defeatFlags);
 extern "C" void func_ov000_02155184(void* arg0, int arg1, int arg2);
 extern "C" void func_02088e80(Struct_02088e80*, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -36,7 +36,7 @@ extern "C" ARM short ApplyDamage_ov000_0215a004(void* battle, void* attackerInde
         remainingHP = 0;
         *resultFlags = 0;
         *resultFlags |= 4;
-        func_ov000_021554f4(battle, targetIndex, attackerIndex, action, isCriticalHit, defeatFlags);
+        RecordEnemyDefeat_ov000_021554f4(battle, targetIndex, attackerIndex, action, isCriticalHit, defeatFlags);
         func_02088e80((Struct_02088e80*)target->currentStats_, (signed char)target->obj3D_.unknown_4_);
         func_ov000_02155184(battle, targetIndex, defeatFlags);
         if (targetIndex == GetProtagonistObjectIndex_020100a8(GameState::GetInstance())) {

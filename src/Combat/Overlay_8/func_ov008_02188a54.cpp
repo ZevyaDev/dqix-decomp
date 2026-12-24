@@ -39,7 +39,7 @@ struct Struct_ov006_02158478 {
 };
 struct Struct_ov008_021842a0_2 {
     char unknown_0_[0x14];
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     char unknown_28_[0xa0 - 0x28];
     Struct_0201099c_3 unknown_a0_;
     char unknown_a8_[0xf0 - 0xa8];
@@ -51,7 +51,7 @@ struct Struct_ov008_021842a0_2 {
     char unknown_730_[0xb12 - 0x730];
     unsigned char unknown_b12_;
     char unknown_b13_[0xb20 - 0xb13];
-    int unknown_b20_;
+    int loadTaskId_b20_;
 };
 
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1) 
         int var3 = 1;
         if (arg1) var3 = 2;
         const char* var4 = ((StringList*)(&arg0->unknown_a0_))->GetString(var3);
-        arg0->unknown_b20_ = var1->QueueLoadFile(var4, 0);
+        arg0->loadTaskId_b20_ = var1->QueueLoadFile(var4, 0);
 #else
         int var5 = 1;
         int var6 = 2;
@@ -78,7 +78,7 @@ extern "C" ARM int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1) 
         }
         const char* var7 = ((StringList*)(&arg0->unknown_a0_))->GetString(var6);
         const char* var8 = ((StringList*)(&arg0->unknown_a0_))->GetString(var5);
-        arg0->unknown_b20_ = var1->QueueLoadFileInGP2(var8, var7, 0);
+        arg0->loadTaskId_b20_ = var1->QueueLoadFileInGP2(var8, var7, 0);
 #endif
         ++arg0->unknown_b12_;
     }
@@ -88,38 +88,38 @@ extern "C" ARM int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1) 
         ++arg0->unknown_b12_;
     }
     if (var2 == 2) {
-        if (var1->GetTaskStatus(arg0->unknown_b20_)) {
-            arg0->unknown_14_.Reset();
+        if (var1->GetTaskStatus(arg0->loadTaskId_b20_)) {
+            arg0->subBGAllocator_14_.Reset();
             ((BGLayer*)(&arg0->unknown_f0_))->Reset();
             ((BGLayer*)((unsigned char*)&arg0->unknown_f0_))->ConfigureTextMode(0);
             arg0->unknown_f0_.isSubScreen_1c_0_ = 1;
             arg0->unknown_f0_.bgIndex_1c_4_ = 0;
             ((BGLayer*)(&arg0->unknown_f0_))->SetPriority(1);
             ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_f0_))->SetOffset(0, 0);
-            ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_f0_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_14_));
-            ((BGLayer*)((BGLayer_0204af38*)&arg0->unknown_f0_))->AllocateSprites(1, (SafeAllocator*)(&arg0->unknown_14_));
+            ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_f0_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->subBGAllocator_14_));
+            ((BGLayer*)((BGLayer_0204af38*)&arg0->unknown_f0_))->AllocateSprites(1, (SafeAllocator*)(&arg0->subBGAllocator_14_));
             ((BGLayer*)(&arg0->unknown_110_))->Reset();
             ((BGLayer*)((unsigned char*)&arg0->unknown_110_))->ConfigureTextMode(0);
             arg0->unknown_110_.isSubScreen_1c_0_ = 1;
             arg0->unknown_110_.bgIndex_1c_4_ = 1;
             ((BGLayer*)(&arg0->unknown_110_))->SetPriority(0);
             ((BGLayer*)((BGLayer_02020cb8_5*)&arg0->unknown_110_))->SetOffset(0, 0);
-            ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_110_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_14_));
+            ((BGLayer*)((BGLayer_0204b12c*)&arg0->unknown_110_))->AllocateIndexBuffer((SafeAllocator*)(&arg0->subBGAllocator_14_));
             void* var9;
             void* var10;
             unsigned int var11;
-            var1->GetLoadedFileByID(arg0->unknown_b20_, &var10, &var11);
+            var1->GetLoadedFileByID(arg0->loadTaskId_b20_, &var10, &var11);
             int var12 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var10));
             int var13;
             for (int var14 = 0; var14 < var12; ++var14) {
                 void* var15 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var10), var14, (const char**)(&var9), (unsigned int*)(&var13));
                 if (var15) {
-                    if (var14 == var12 - 1) ((BGLayer*)(&arg0->unknown_110_))->ProcessGraphicsFile((const void*)var15, (SafeAllocator*)(&arg0->unknown_14_), var13);
-                    else ((BGLayer*)(&arg0->unknown_f0_))->ProcessGraphicsFile((const void*)var15, (SafeAllocator*)(&arg0->unknown_14_), var13);
+                    if (var14 == var12 - 1) ((BGLayer*)(&arg0->unknown_110_))->ProcessGraphicsFile((const void*)var15, (SafeAllocator*)(&arg0->subBGAllocator_14_), var13);
+                    else ((BGLayer*)(&arg0->unknown_f0_))->ProcessGraphicsFile((const void*)var15, (SafeAllocator*)(&arg0->subBGAllocator_14_), var13);
                 }
             }
-            var1->RemoveTask(arg0->unknown_b20_);
-            arg0->unknown_b20_ = -1;
+            var1->RemoveTask(arg0->loadTaskId_b20_);
+            arg0->loadTaskId_b20_ = -1;
             ((BGLayer*)((BGLayer_0204b8d0*)&arg0->unknown_f0_))->BlitSpriteByIndex(0, 0, 0, 0, 0, 32, 24, 0xffff);
             ((BGLayer*)((BGLayer_02020cb8_2*)&arg0->unknown_f0_))->CleanCacheAndUploadIndexBuffer((const void*)(0));
             ((BGLayer*)(&arg0->unknown_110_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
@@ -127,7 +127,7 @@ extern "C" ARM int func_ov008_02188a54(Struct_ov008_021842a0_2* arg0, int arg1) 
             Struct_ov006_02158478* var16;
             for (int var17 = 0; var17 < 6; ++var17) {
                 var16 = &arg0->unknown_1ec_[var17];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var16, &arg0->unknown_14_, arg0->unknown_72c_, 512);
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var16, &arg0->subBGAllocator_14_, arg0->unknown_72c_, 512);
                 var16->pBGLayer_4_ = &arg0->unknown_110_;
             }
             arg0->unknown_130_.unknown_98_ = &arg0->unknown_110_;

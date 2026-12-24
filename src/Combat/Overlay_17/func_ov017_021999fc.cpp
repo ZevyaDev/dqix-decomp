@@ -45,144 +45,144 @@ extern const Struct_ov017_021d643c data_ov017_021d643c[2];
 
 struct Struct_ov017_021999fc_2 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
 
 struct Struct_ov017_021999fc_3 {
     void* unknown_0_;
-    Struct_ov017_021999fc_2* unknown_4_;
+    Struct_ov017_021999fc_2* pBGLayer_4_;
     char unknown_8_[0xe0 - 8];
 };
 
 struct Struct_ov017_021999fc_4 {
     char unknown_0_[0x98];
-    Struct_ov017_021999fc_2* unknown_98_;
+    Struct_ov017_021999fc_2* pBGLayers_98_;
     char unknown_9c_[0xb2 - 0x9c];
-    unsigned char unknown_b2_;
+    unsigned char bgLayerCount_b2_;
 };
 
 struct Struct_ov017_021999fc {
     char unknown_0_[0x178];
-    SafeAllocator unknown_178_;
+    SafeAllocator gestureMenuAllocator_178_;
     char unknown_18c_[Enum_ov017_021999fc_15536 - 0x18c];
-    Struct_ov017_021999fc_4* unknown_3cb0_;
-    Struct_ov017_021999fc_2 unknown_3cb4_[2];
-    Struct_ov017_021999fc_3 unknown_3cf4_[4];
-    void* unknown_4074_;
-    int unknown_4078_;
-    int unknown_407c_;
-    int unknown_4080_;
-    StringTable_0201099c_14* unknown_4084_;
+    Struct_ov017_021999fc_4* pGestureMenuWindowManager_3cb0_;
+    Struct_ov017_021999fc_2 gestureMenuBGLayers_3cb4_[2];
+    Struct_ov017_021999fc_3 gestureMenuTextWindows_3cf4_[4];
+    void* pGestureMenuCharacterData_4074_;
+    int gestureMenuLoadStep_4078_;
+    int gestureMenuLoadTaskId_407c_;
+    int isGestureMenuActive_4080_;
+    StringTable_0201099c_14* pGestureMenuStringList_4084_;
 };
 
-// USA: func_ov017_021999fc
+// USA: UpdateGestureMenuLoad_ov017_021999fc
 // JPN: func_ov017_0219a5ac
-extern "C" ARM void func_ov017_021999fc(Struct_ov017_021999fc* arg0) {
-    if (arg0->unknown_4074_ != 0)
+extern "C" ARM void UpdateGestureMenuLoad_ov017_021999fc(Struct_ov017_021999fc* gameResources) {
+    if (gameResources->pGestureMenuCharacterData_4074_ != 0)
         return;
-    if (arg0->unknown_4080_ == 0)
+    if (gameResources->isGestureMenuActive_4080_ == 0)
         return;
-    if (arg0->unknown_4078_ == 0)
+    if (gameResources->gestureMenuLoadStep_4078_ == 0)
     {
-        arg0->unknown_178_.Reset();
-        arg0->unknown_4084_ = (StringTable_0201099c_14*)arg0->unknown_178_.Allocate(0x18);
-        ((StringList*)(arg0->unknown_4084_))->Reset();
+        gameResources->gestureMenuAllocator_178_.Reset();
+        gameResources->pGestureMenuStringList_4084_ = (StringTable_0201099c_14*)gameResources->gestureMenuAllocator_178_.Allocate(0x18);
+        ((StringList*)(gameResources->pGestureMenuStringList_4084_))->Reset();
 #if defined(jpn)
-        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(gGestureStringPath_ov017_021d73f8, NULL);
+        gameResources->gestureMenuLoadTaskId_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(gGestureStringPath_ov017_021d73f8, NULL);
 #else
-        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gGestureStringPath_ov017_021d73f8, gGestureStringFileName_ov017_021d7412, NULL);
+        gameResources->gestureMenuLoadTaskId_407c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gGestureStringPath_ov017_021d73f8, gGestureStringFileName_ov017_021d7412, NULL);
 #endif
-        arg0->unknown_4078_++;
+        gameResources->gestureMenuLoadStep_4078_++;
     }
-    else if (arg0->unknown_4078_ == 1)
+    else if (gameResources->gestureMenuLoadStep_4078_ == 1)
     {
-        BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-        if (var0->GetTaskStatus(arg0->unknown_407c_))
+        BackgroundLoader* loader = BackgroundLoader::GetInstance();
+        if (loader->GetTaskStatus(gameResources->gestureMenuLoadTaskId_407c_))
         {
-            void* var1;
-            unsigned int var2;
-            var0->GetLoadedFileByID(arg0->unknown_407c_, &var1, &var2);
-            ((StringList*)(arg0->unknown_4084_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_178_), (const void*)(var1), var2);
-            var0->RemoveTask(arg0->unknown_407c_);
-            arg0->unknown_407c_ = -1;
-            arg0->unknown_4078_++;
+            void* fileData;
+            unsigned int fileSize;
+            loader->GetLoadedFileByID(gameResources->gestureMenuLoadTaskId_407c_, &fileData, &fileSize);
+            ((StringList*)(gameResources->pGestureMenuStringList_4084_))->LoadFromMemory((SafeAllocator*)(&gameResources->gestureMenuAllocator_178_), (const void*)(fileData), fileSize);
+            loader->RemoveTask(gameResources->gestureMenuLoadTaskId_407c_);
+            gameResources->gestureMenuLoadTaskId_407c_ = -1;
+            gameResources->gestureMenuLoadStep_4078_++;
         }
     }
-    if (arg0->unknown_4078_ == 2)
+    if (gameResources->gestureMenuLoadStep_4078_ == 2)
     {
-        Struct_ov017_021d643c var3 = data_ov017_021d643c[0];
-        Struct_ov017_021d643c var4 = data_ov017_021d643c[1];
-        Struct_ov017_021999fc_2* var5;
-        for (int var6 = 0; var6 < 2; var6++)
+        Struct_ov017_021d643c bgIndices = data_ov017_021d643c[0];
+        Struct_ov017_021d643c priorities = data_ov017_021d643c[1];
+        Struct_ov017_021999fc_2* bgLayer;
+        for (int i = 0; i < 2; i++)
         {
-            var5 = &arg0->unknown_3cb4_[var6];
-            ((BGLayer*)((unsigned char*)var5))->ConfigureTextMode(0);
-            var5->unknown_1c_0_ = 0;
-            var5->unknown_1c_4_ = var3.unknown_0_[var6];
-            ((BGLayer*)(var5))->SetPriority(var4.unknown_0_[var6]);
-            ((BGLayer*)((BGLayer_02020cb8_5*)var5))->SetOffset(0, 0);
+            bgLayer = &gameResources->gestureMenuBGLayers_3cb4_[i];
+            ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
+            bgLayer->isSubScreen_1c_0_ = 0;
+            bgLayer->bgIndex_1c_4_ = bgIndices.unknown_0_[i];
+            ((BGLayer*)(bgLayer))->SetPriority(priorities.unknown_0_[i]);
+            ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
         }
         DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
         func_ov017_02199964(0, 0, 0x1d, 0, 0);
         func_ov017_021999b4(0, 0, 0x1e, 0);
         ColorEffect_ConfigureAlphaBlend(0x04000050, 2, 1, 0xa, 6);
-        arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(gTopMenuBGPath_ov017_021d7423, NULL);
-        arg0->unknown_4078_++;
+        gameResources->gestureMenuLoadTaskId_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(gTopMenuBGPath_ov017_021d7423, NULL);
+        gameResources->gestureMenuLoadStep_4078_++;
     }
-    else if (arg0->unknown_4078_ == 3)
+    else if (gameResources->gestureMenuLoadStep_4078_ == 3)
     {
-        BackgroundLoader* var7 = BackgroundLoader::GetInstance();
-        if (var7->GetTaskStatus(arg0->unknown_407c_))
+        BackgroundLoader* loader = BackgroundLoader::GetInstance();
+        if (loader->GetTaskStatus(gameResources->gestureMenuLoadTaskId_407c_))
         {
-            void* var8;
-            void* var9;
-            void* var10[2];
-            unsigned int var11;
-            unsigned int var12[2];
-            var7->GetLoadedFileByID(arg0->unknown_407c_, &var9, &var11);
-            int var13 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var9));
-            for (int var14 = 0; var14 < var13; var14++)
+            void* innerName;
+            void* fileData;
+            void* innerFiles[2];
+            unsigned int fileSize;
+            unsigned int innerLengths[2];
+            loader->GetLoadedFileByID(gameResources->gestureMenuLoadTaskId_407c_, &fileData, &fileSize);
+            int fileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)fileData));
+            for (int i = 0; i < fileCount; i++)
             {
-                var10[var14] = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var9), var14, (const char**)(&var8), (unsigned int*)((int*)&var12[var14]));
+                innerFiles[i] = GetFileInPACByIndex((void*)((PacEntry_02020aec*)fileData), i, (const char**)(&innerName), (unsigned int*)((int*)&innerLengths[i]));
             }
-            for (int var15 = 0; var15 < var13; var15++)
+            for (int i = 0; i < fileCount; i++)
             {
-                if (var10[var15] != NULL)
-                    ((BGLayer*)(&arg0->unknown_3cb4_[1]))->ProcessGraphicsFile((const void*)var10[var15], (SafeAllocator*)(&arg0->unknown_178_), var12[var15]);
+                if (innerFiles[i] != NULL)
+                    ((BGLayer*)(&gameResources->gestureMenuBGLayers_3cb4_[1]))->ProcessGraphicsFile((const void*)innerFiles[i], (SafeAllocator*)(&gameResources->gestureMenuAllocator_178_), innerLengths[i]);
             }
-            var7->RemoveTask(arg0->unknown_407c_);
-            arg0->unknown_407c_ = -1;
-            func_ov017_02199684((Struct_ov017_02199684*)arg0->unknown_3cb4_, 2, 0x800);
-            Struct_ov017_021999fc_2* var16;
-            for (int var17 = 0; var17 < 2; var17++)
+            loader->RemoveTask(gameResources->gestureMenuLoadTaskId_407c_);
+            gameResources->gestureMenuLoadTaskId_407c_ = -1;
+            func_ov017_02199684((Struct_ov017_02199684*)gameResources->gestureMenuBGLayers_3cb4_, 2, 0x800);
+            Struct_ov017_021999fc_2* bgLayer;
+            for (int i = 0; i < 2; i++)
             {
-                var16 = &arg0->unknown_3cb4_[var17];
-                ((BGLayer*)(var16))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-                ((BGLayer*)((BGLayer_02020cb8_2*)var16))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
+                bgLayer = &gameResources->gestureMenuBGLayers_3cb4_[i];
+                ((BGLayer*)(bgLayer))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+                ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
             }
-            func_ov017_021996bc((Struct_ov017_02199684*)arg0->unknown_3cb4_, 2);
-            arg0->unknown_4074_ = arg0->unknown_178_.Allocate(0x400);
-            Struct_ov017_021999fc_3* var18;
-            for (int var19 = 0; var19 < 4; var19++)
+            func_ov017_021996bc((Struct_ov017_02199684*)gameResources->gestureMenuBGLayers_3cb4_, 2);
+            gameResources->pGestureMenuCharacterData_4074_ = gameResources->gestureMenuAllocator_178_.Allocate(0x400);
+            Struct_ov017_021999fc_3* textWindow;
+            for (int i = 0; i < 4; i++)
             {
-                var18 = &arg0->unknown_3cf4_[var19];
-                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var18, &arg0->unknown_178_, (int)arg0->unknown_4074_, 0x40);
-                var18->unknown_4_ = &arg0->unknown_3cb4_[1];
+                textWindow = &gameResources->gestureMenuTextWindows_3cf4_[i];
+                SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)textWindow, &gameResources->gestureMenuAllocator_178_, (int)gameResources->pGestureMenuCharacterData_4074_, 0x40);
+                textWindow->pBGLayer_4_ = &gameResources->gestureMenuBGLayers_3cb4_[1];
             }
-            Struct_ov017_021999fc_4* var20 = arg0->unknown_3cb0_;
-            var20->unknown_98_ = &arg0->unknown_3cb4_[0];
-            var20->unknown_b2_ = 2;
-            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)arg0->unknown_3cb0_, (TextWindow_0205cf78_2*)arg0->unknown_3cf4_, 4);
+            Struct_ov017_021999fc_4* windowManager = gameResources->pGestureMenuWindowManager_3cb0_;
+            windowManager->pBGLayers_98_ = &gameResources->gestureMenuBGLayers_3cb4_[0];
+            windowManager->bgLayerCount_b2_ = 2;
+            SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)gameResources->pGestureMenuWindowManager_3cb0_, (TextWindow_0205cf78_2*)gameResources->gestureMenuTextWindows_3cf4_, 4);
             BG0CNT = (BG0CNT & ~3) | 2;
             BG1CNT = (BG1CNT & ~3) | 1;
             BG2CNT = BG2CNT & ~3;
             BG3CNT = (BG3CNT & ~3) | 3;
             DISPCNT = (DISPCNT & ~0x1f00) | 0x1700;
-            func_ov017_0219a388(arg0);
-            arg0->unknown_4078_++;
+            func_ov017_0219a388(gameResources);
+            gameResources->gestureMenuLoadStep_4078_++;
         }
     }
 }

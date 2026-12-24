@@ -11,7 +11,7 @@ struct Struct_01ffd34c {
 struct Mutex;
 void ZeroInitializeMutex(Mutex*);
 bool IsContextInactive(ProcessorContext* context);
-extern "C" void func_ov031_02218098(void);
+extern "C" void RunHTTPRequest_ov031_02218098(void);
 
 extern int data_ov031_0224e608;
 
@@ -30,6 +30,6 @@ extern "C" ARM void func_ov031_02217db4(void* arg0, unsigned int arg1) {
 			return;
 		}
 	}
-	PopulateContext((ProcessorContext*)((char*)arg0 + 0x1b38), (unsigned int)func_ov031_02218098, (unsigned int)arg0, (unsigned int)((char*)arg0 + 0x1000), 0x1000, arg1);
+	PopulateContext((ProcessorContext*)((char*)arg0 + 0x1b38), (unsigned int)RunHTTPRequest_ov031_02218098, (unsigned int)arg0, (unsigned int)((char*)arg0 + 0x1000), 0x1000, arg1);
 	MarkContextReadyAndSwitch((ProcessorContext*)((char*)((int)arg0 + 0x338) + 0x1800));
 }

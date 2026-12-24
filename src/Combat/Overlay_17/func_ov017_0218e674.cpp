@@ -26,7 +26,7 @@ extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void UpdateFieldPartyMember_02037d88(GameObject* partyMember);
-extern "C" void func_ov017_0218e210(int arg0, int arg1);
+extern "C" void MoveFieldPartyMember_ov017_0218e210(int objectIndex, int isCollisionEnabled);
 extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov017_0218e674(unsigned char* arg0) {
         int var7 = var1->unknown_f78_[var6];
         var5++;
         var2[var7] = 1;
-        func_ov017_0218e210(var7, var3);
+        MoveFieldPartyMember_ov017_0218e210(var7, var3);
     }
 
     for (int var8 = 0; var8 < 4; var8++) {
@@ -97,5 +97,5 @@ extern "C" ARM void func_ov017_0218e674(unsigned char* arg0) {
 
     if (var0->GetPartyMemberByIndex(0xce) == NULL) return;
     if (var5 != 0 && var4 != 0) SleepOrCycleCurrentContext_020d9834(1);
-    func_ov017_0218e210(0xce, var3);
+    MoveFieldPartyMember_ov017_0218e210(0xce, var3);
 }

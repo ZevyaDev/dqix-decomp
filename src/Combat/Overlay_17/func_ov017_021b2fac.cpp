@@ -46,7 +46,7 @@ struct Struct_ov017_021b2fac_4 {
 
 extern "C" void func_ov017_021b33d8(void* arg0);
 extern "C" int func_ov017_021b3444(struct Struct_ov017_021b2fac* arg0);
-extern "C" int func_ov017_021b38c8(struct Struct_ov017_021b2fac* arg0);
+extern "C" int QueuePartyMemberModelFiles_ov017_021b38c8(struct Struct_ov017_021b2fac* task);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" int func_ov017_021b3560(struct Struct_ov017_021b2fac* arg0);
 extern "C" void func_ov017_021b3678(struct Struct_ov017_021b2fac* arg0);
@@ -131,7 +131,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
             task->step_a_ = 4;
         } else if (func_ov017_021b3444(task) != 0) {
             task->step_a_ = 1;
-        } else if (func_ov017_021b38c8(task) != 0) {
+        } else if (QueuePartyMemberModelFiles_ov017_021b38c8(task) != 0) {
             CalculatePartyMemberStats_02083e28(partyMemberBase->pPartyMemberData_150_, 0);
             task->step_a_ = 3;
         } else {
@@ -150,7 +150,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
     }
     if (task->step_a_ == 2) {
         if (func_ov017_021b3780(task) != 0) {
-            func_ov017_021b38c8(task);
+            QueuePartyMemberModelFiles_ov017_021b38c8(task);
             task->step_a_ = 3;
         }
         return;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" void func_ov004_0215f0c0(void* arg0);
+extern "C" void UpdateAttributesHeader_ov004_0215f0c0(void* menu);
 extern "C" void func_ov004_0215e5fc(void* arg0, void* arg1);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 struct PartyMember_0205faf4_11;
@@ -15,9 +15,9 @@ extern Struct_ov004_021707e8_7 data_ov004_021707e8;
 extern "C" ARM int func_ov004_02162b84(void* arg0) {
 #if defined(jpn)
     func_ov004_0215e5fc(arg0, data_ov004_021707e8.memberIndex_1c_);
-    func_ov004_0215f0c0(arg0);
+    UpdateAttributesHeader_ov004_0215f0c0(arg0);
 #else
-    func_ov004_0215f0c0(arg0);
+    UpdateAttributesHeader_ov004_0215f0c0(arg0);
     func_ov004_0215e5fc(arg0, data_ov004_021707e8.memberIndex_1c_);
 #endif
 

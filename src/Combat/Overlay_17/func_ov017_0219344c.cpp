@@ -63,7 +63,7 @@ extern "C" int GetCollidedWallTriangle_02033f44(Struct_02033f44* object);
 extern "C" int func_02039dcc(unsigned char* arg0);
 extern "C" int func_ov017_02193290(Struct_ov017_0219344c_4* arg0, Struct_ov017_0219344c_2* arg1, Vector3i* arg2, Vector3i* arg3, int* arg4, int* arg5, int arg6);
 extern "C" int GetCollisionTriangles_02017d90(Struct_ov017_0219344c_3* zone, int blockIndex, Struct_ov017_0219344c_5* packedTriangles, Struct_ov017_0219344c_4 searchBox, Struct_ov017_0219344c_2* object);
-extern "C" int func_ov017_02192b48(Struct_ov017_0219344c_5* arg0, Struct_ov017_0219344c_4* arg1, int arg2, Struct_ov017_0219344c_2* arg3, int arg4, Vector3i* arg5, Vector3i* arg6, int* arg7, int* arg8, int arg9, int* arg10, int arg11, int arg12, int arg13);
+extern "C" int CollideObjectWithTriangles_ov017_02192b48(Struct_ov017_0219344c_5* packedTriangles, Struct_ov017_0219344c_4* searchBox, int triangleCount, Struct_ov017_0219344c_2* object, int storeWallAttributes, Vector3i* previousPosition, Vector3i* position, int* startHeight, int* highestGroundHeight, int isWallCollisionEnabled, int* isOnGround, int storeAttributes, int blockIndex, int isSnappingToGround);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int SetMotion_02033b88(Struct_02010604* object, int motion);
@@ -225,7 +225,7 @@ extern "C" ARM int UpdateGameObjectCollision_ov017_0219344c(Struct_ov017_0219344
             int triangleCount = GetCollisionTriangles_02017d90(zone, j, &packedTriangles, searchBox, object);
             if (triangleCount > 0) {
                 totalTriangleCount += triangleCount;
-                wallHitCount += func_ov017_02192b48(&packedTriangles, &searchBox, triangleCount, object, isWallAttributeUpdateEnabled, stepFallbackPosition, &position, &startPositionY, &highestGroundY, isWallCollisionEnabled, &isGrounded, isAttributeUpdateEnabled, j, isGroundSnapRequested);
+                wallHitCount += CollideObjectWithTriangles_ov017_02192b48(&packedTriangles, &searchBox, triangleCount, object, isWallAttributeUpdateEnabled, stepFallbackPosition, &position, &startPositionY, &highestGroundY, isWallCollisionEnabled, &isGrounded, isAttributeUpdateEnabled, j, isGroundSnapRequested);
             }
         }
         if (stepFallbackPosition != NULL && wallHitCount != 0) {

@@ -45,7 +45,7 @@ extern "C" void ReleaseFileTablesForSpace_020a0cc4(int);
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_ov002_0215505c(char*);
 extern "C" void AllocateFieldMenuBuffers_ov002_02154d40(char*, SafeAllocator*);
-extern "C" int func_ov002_02155960(char*, int);
+extern "C" int UpdateFieldMenu_ov002_02155960(char*, int);
 extern "C" void DestroyFieldMenu_ov002_021556fc(char*);
 extern "C" void func_ov017_021a55b0(Struct_ov017_021a5600_2*);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
@@ -107,7 +107,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
             ++fieldMenuTask->step_8_;
         }
     } else if (fieldMenuTask->step_8_ == 1) {
-        if (func_ov002_02155960(gFieldMenu_ov017_021d83ac, tickCount)) ++fieldMenuTask->step_8_;
+        if (UpdateFieldMenu_ov002_02155960(gFieldMenu_ov017_021d83ac, tickCount)) ++fieldMenuTask->step_8_;
     } else if (fieldMenuTask->step_8_ == 2) {
         DestroyFieldMenu_ov002_021556fc(gFieldMenu_ov017_021d83ac);
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();

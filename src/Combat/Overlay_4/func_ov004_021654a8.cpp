@@ -21,7 +21,7 @@ struct Struct_ov004_02164670;
 extern char* gTreasureMapScreen_ov004_02171010;
 struct Struct_ov004_0216351c;
 extern "C" void GetMenuGridPage_ov004_0216351c(struct Struct_ov004_0216351c* grid, short* outPage, short* outPageCount);
-extern "C" void func_ov004_02164084(void* arg0);
+extern "C" void RefreshTreasureMapList_ov004_02164084(void* menu);
 
 // USA: func_ov004_021654a8
 extern "C" ARM int func_ov004_021654a8(void* arg0) {
@@ -53,7 +53,7 @@ swappath: {
     short* var8 = (short*)(var6 + 0xf8 + Enum_ov004_021654a8_6144);
 #endif
     GetMenuGridPage_ov004_0216351c((struct Struct_ov004_0216351c*)var1, var7, var8);
-    func_ov004_02164084(arg0);
+    RefreshTreasureMapList_ov004_02164084(arg0);
     return 0;
 }
 }

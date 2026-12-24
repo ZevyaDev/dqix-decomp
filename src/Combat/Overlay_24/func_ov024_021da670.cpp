@@ -6,7 +6,7 @@ struct Struct_ov024_021da670_3;
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*,void*,int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,int,unsigned long long,int);
-extern "C" void func_ov000_021554f4(void*,int,int,Struct_ov024_021da670_3*,int,int);
+extern "C" void RecordEnemyDefeat_ov000_021554f4(void*,int,int,Struct_ov024_021da670_3*,int,int);
 struct Struct_02088f68;
 extern "C" void func_02088f68(Struct_02088f68*);
 extern "C" void SetInactive_02088474(void*,int,int);
@@ -46,7 +46,7 @@ extern "C" ARM void* func_ov024_021da670(Struct_ov024_021da670* arg0,int arg1,in
     if(var1==0xe1 || var1==0x395){
         GameObject* var5=GetCombatantByID((int)arg0->unknown_10_,arg1);
         if(var5){
-            func_ov000_021554f4(arg0->unknown_10_,arg1,arg1,arg3,0,2);
+            RecordEnemyDefeat_ov000_021554f4(arg0->unknown_10_,arg1,arg1,arg3,0,2);
             var5->currentStats_->primaryStats.currHP=0;
             func_02088f68((Struct_02088f68*)var5->currentStats_);
         }

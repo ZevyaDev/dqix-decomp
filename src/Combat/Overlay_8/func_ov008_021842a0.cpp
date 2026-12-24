@@ -18,13 +18,13 @@ extern "C" Struct_ov008_021842a0* GetMessageWindow_020421a0();
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     char unknown_a0_[0x18];
     char* unknown_b8_;
     char unknown_bc_[0x72c - 0xbc];
@@ -33,7 +33,7 @@ struct Struct_ov008_021842a0_2 {
     void* unknown_734_;
     void* unknown_738_;
     char unknown_73c_[0xb24 - 0x73c];
-    int unknown_b24_;
+    int isSubScreenOnly_b24_;
 };
 
 // USA: func_ov008_021842a0
@@ -41,16 +41,16 @@ extern "C" ARM void func_ov008_021842a0(Struct_ov008_021842a0_2* arg0, SafeAlloc
 {
     if (arg1 == NULL)
         return;
-    arg0->unknown_14_.CreateTypeA(arg1->Allocate(0x2400), 0x2400);
+    arg0->subBGAllocator_14_.CreateTypeA(arg1->Allocate(0x2400), 0x2400);
     arg0->unknown_28_.CreateTypeA(arg1->Allocate(0x800), 0x800);
-    if (arg0->unknown_b24_ == 0)
+    if (arg0->isSubScreenOnly_b24_ == 0)
     {
         arg0->unknown_0_.CreateTypeA(arg1->Allocate(0x1000), 0x1000);
-        arg0->unknown_3c_.CreateTypeA(arg1->Allocate(0x200), 0x200);
-        arg0->unknown_50_.CreateTypeA(arg1->Allocate(0x400), 0x400);
+        arg0->spriteAllocator_3c_.CreateTypeA(arg1->Allocate(0x200), 0x200);
+        arg0->subSpriteAllocator_50_.CreateTypeA(arg1->Allocate(0x400), 0x400);
         arg0->unknown_64_.CreateTypeA(arg1->Allocate(0x8800), 0x8800);
-        arg0->unknown_78_.CreateTypeA(arg1->Allocate(R(0xa000,0x8000)), R(0xa000,0x8000));
-        arg0->unknown_8c_.CreateTypeA(arg1->Allocate(R(0x6000,0x8000)), R(0x6000,0x8000));
+        arg0->workAllocator_78_.CreateTypeA(arg1->Allocate(R(0xa000,0x8000)), R(0xa000,0x8000));
+        arg0->accoladeTableAllocator_8c_.CreateTypeA(arg1->Allocate(R(0x6000,0x8000)), R(0x6000,0x8000));
         arg0->unknown_730_ = arg1->Allocate(0x54);
         arg0->unknown_734_ = arg1->Allocate(0x2d0);
         arg0->unknown_738_ = arg1->Allocate(8);
@@ -60,5 +60,5 @@ extern "C" ARM void func_ov008_021842a0(Struct_ov008_021842a0_2* arg0, SafeAlloc
     {
         arg0->unknown_b8_ = (char*)arg1->Allocate(R(0x800,0x960));
     }
-    arg0->unknown_72c_ = arg0->unknown_14_.Allocate(0x1c00);
+    arg0->unknown_72c_ = arg0->subBGAllocator_14_.Allocate(0x1c00);
 }

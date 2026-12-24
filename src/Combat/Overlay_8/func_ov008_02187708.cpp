@@ -20,7 +20,7 @@ struct Struct_ov008_021842a0_2 {
     char unknown_b8_[0xb2c - 0xb8];
     const void* unknown_b2c_;
     Struct_ov008_02187278* unknown_b30_;
-    void* unknown_b34_;
+    void* pRecordsSummary_b34_;
     void* unknown_b38_;
 };
 
@@ -140,9 +140,9 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
         }
         else
         {
-            if (arg0->unknown_b34_ != NULL)
+            if (arg0->pRecordsSummary_b34_ != NULL)
             {
-                var15 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_b34_, (short)(var3 + 20000));
+                var15 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->pRecordsSummary_b34_, (short)(var3 + 20000));
             }
             else
             {
@@ -184,16 +184,16 @@ struct Struct_ov008_02187278 {
     unsigned int unknown_7_7_ : 1;
     unsigned int unknown_8_0_ : 7;
     unsigned int unknown_8_7_ : 7;
-    unsigned int unknown_9_6_ : 7;
-    unsigned int unknown_a_5_ : 7;
+    unsigned int defeatedMonsterListCompletion_9_6_ : 7;
+    unsigned int itemListCompletion_a_5_ : 7;
     unsigned int unknown_b_4_ : 4;
     unsigned int unknown_c_0_ : 10;
     unsigned int unknown_d_2_ : 14;
-    unsigned int unknown_f_0_ : 7;
+    unsigned int wardrobeCompletion_f_0_ : 7;
     unsigned int unknown_f_7_ : 1;
     unsigned int unknown_10_0_ : 9;
     unsigned int unknown_11_1_ : 14;
-    unsigned int unknown_12_7_ : 7;
+    unsigned int alchenomiconCompletion_12_7_ : 7;
     unsigned int unknown_13_6_ : 2;
     short unknown_14_;
     unsigned char gender_16_0_ : 1;
@@ -228,13 +228,13 @@ struct Struct_ov009_02186e00_2 {
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     Struct_01ff8b48_13 unknown_a0_;
     char* unknown_b8_;
     char unknown_bc_[0x14];
@@ -263,14 +263,14 @@ struct Struct_ov008_021842a0_2 {
     short unknown_b16_;
     int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
-    int unknown_b24_;
+    int loadTaskId_b20_;
+    int isSubScreenOnly_b24_;
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
     unsigned char unknown_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
-    Struct_ov008_02187278* unknown_b34_;
+    Struct_ov008_02187278* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* unknown_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
@@ -388,7 +388,7 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
     }
     else
     {
-        Struct_ov008_02187278* var13 = arg0->unknown_b34_;
+        Struct_ov008_02187278* var13 = arg0->pRecordsSummary_b34_;
         if (var13 != NULL)
             var3 = var13->unknown_14_;
         var5 = var13->gender_16_0_;

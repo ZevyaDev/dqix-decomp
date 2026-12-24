@@ -68,166 +68,166 @@ extern char gSoundEffectManager_02108760;
 extern char gStorySoFarMenuFileName_ov017_021d76dc;
 
 struct Struct_ov017_021d6a80 {
-    short unknown_0_[5];
+    short leftEdges_0_[5];
 };
 
 extern Struct_ov017_021d6a80 data_ov017_021d6a80;
 
 struct Struct_ov017_021a51a4 {
     char unknown_0_[0xac];
-    short unknown_ac_;
+    short fallSpeed_ac_;
     char unknown_ae_[0xb2 - 0xae];
-    short unknown_b2_;
+    short moveSpeed_b2_;
     char unknown_b4_[Enum_ov017_021a51a4_396 - 0xb4];
-    int unknown_18c_;
+    int memberFlags_18c_;
 };
 
 struct Struct_ov017_021a51a4_2 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char isSaved_24_;
     char unknown_25_[0x28 - 0x25];
-    int unknown_28_;
-    int unknown_2c_;
+    int mainCursorIndex_28_;
+    int miscCursorIndex_2c_;
 };
 
 struct Struct_ov017_021a51a4_3 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_0_ : 4;
+    unsigned char mapType_c_0_ : 4;
 };
 
 struct Struct_ov017_021a51a4_4 {
     char unknown_0_[Enum_ov017_021a51a4_14032];
-    Struct_020213fc* unknown_36d0_;
+    Struct_020213fc* pSubScreenDisplay_36d0_;
     char unknown_36d4_[Enum_ov017_021a51a4_14076 - Enum_ov017_021a51a4_14036];
-    Queue_0201bdac_2* unknown_36fc_;
+    Queue_0201bdac_2* pTaskQueue_36fc_;
     char unknown_3700_[Enum_ov017_021a51a4_14108 - Enum_ov017_021a51a4_14080];
-    Struct_ov017_021a51a4_2* unknown_371c_;
+    Struct_ov017_021a51a4_2* pFieldMenuTask_371c_;
     char unknown_3720_[Enum_ov017_021a51a4_15180 - Enum_ov017_021a51a4_14112];
-    unsigned char* unknown_3b4c_;
+    unsigned char* pMenuTask_3b4c_;
     char unknown_3b50_[Enum_ov017_021a51a4_15216 - Enum_ov017_021a51a4_15184];
-    Struct_ov017_021befe4* unknown_3b70_;
+    Struct_ov017_021befe4* pStopFollowingTreasureMapTask_3b70_;
     char unknown_3b74_[Enum_ov017_021a51a4_16832 - Enum_ov017_021a51a4_15220];
-    int unknown_41c0_;
+    int isPutMapAwayButtonActive_41c0_;
     char unknown_41c4_[Enum_ov017_021a51a4_17124 - Enum_ov017_021a51a4_16836];
-    unsigned char unknown_42e4_;
+    unsigned char isFieldMenuRequested_42e4_;
 };
 
-// USA: func_ov017_021a51a4
-extern "C" ARM void func_ov017_021a51a4(Struct_ov017_021a51a4_4* arg0) {
-    GameState* var0;
-    Struct_ov017_021a51a4* var1;
-    unsigned char* var2;
-    LocalWireless_0202b2f0* var3;
-    GlobalFlags_02012de8* var4;
-    unsigned char* var5;
-    int var6;
-    int var7;
-    int var8;
-    unsigned char* var9;
-    int var10;
-    Struct_ov017_021a51a4_3* var11;
-    var0 = GameState::GetInstance();
-    var1 = (Struct_ov017_021a51a4*)var0->GetUnknownGameObject();
+// USA: UpdateFieldMenuButtons_ov017_021a51a4
+extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_4* gameResources) {
+    GameState* gameState;
+    Struct_ov017_021a51a4* currentLeader;
+    unsigned char* menuTask;
+    LocalWireless_0202b2f0* wireless;
+    GlobalFlags_02012de8* globalFlags;
+    unsigned char* zoneEntry;
+    int isFieldMenuRequested;
+    int touchX;
+    int touchY;
+    unsigned char* grotto;
+    int language;
+    Struct_ov017_021a51a4_3* currentMap;
+    gameState = GameState::GetInstance();
+    currentLeader = (Struct_ov017_021a51a4*)gameState->GetUnknownGameObject();
     GetMessageWindow_020421a0();
-    var3 = func_0202ae18();
-    var11 = *(Struct_ov017_021a51a4_3**)((char*)GetZone3D_02012fe4() + 8);
-    var4 = func_020d6c00();
-    var5 = GetZoneEntry_0200fd0c(var0);
-    if (!IsQueueEmpty_02046b08((void**)arg0->unknown_36fc_)) {
+    wireless = func_0202ae18();
+    currentMap = *(Struct_ov017_021a51a4_3**)((char*)GetZone3D_02012fe4() + 8);
+    globalFlags = func_020d6c00();
+    zoneEntry = GetZoneEntry_0200fd0c(gameState);
+    if (!IsQueueEmpty_02046b08((void**)gameResources->pTaskQueue_36fc_)) {
         return;
     }
-    if (!IsControllable_02039820(var1)) {
+    if (!IsControllable_02039820(currentLeader)) {
         return;
     }
-    if (IsPerformingGesture_020535c8((signed char*)var1)) {
+    if (IsPerformingGesture_020535c8((signed char*)currentLeader)) {
         return;
     }
-    if (var1->unknown_18c_ & 1) {
+    if (currentLeader->memberFlags_18c_ & 1) {
         return;
     }
-    if (var1->unknown_ac_ > 0) {
+    if (currentLeader->fallSpeed_ac_ > 0) {
         return;
     }
-    if (var5[2] != 0) {
+    if (zoneEntry[2] != 0) {
         return;
     }
-    var6 = 0;
-    if (!func_02046708(var4, 0x800)) {
-        if ((g_keyManager.TestKeysPressed(0x400) || arg0->unknown_42e4_ == 1) && var1->unknown_ac_ == 0) {
-            if (!func_0203402c((Struct_0203402c*)var1)) {
-                var6 = 1;
+    isFieldMenuRequested = 0;
+    if (!func_02046708(globalFlags, 0x800)) {
+        if ((g_keyManager.TestKeysPressed(0x400) || gameResources->isFieldMenuRequested_42e4_ == 1) && currentLeader->fallSpeed_ac_ == 0) {
+            if (!func_0203402c((Struct_0203402c*)currentLeader)) {
+                isFieldMenuRequested = 1;
             }
         }
     } else {
-        arg0->unknown_42e4_ = var6;
+        gameResources->isFieldMenuRequested_42e4_ = isFieldMenuRequested;
     }
-    var7 = g_touchInput.pressX_;
-    var8 = g_touchInput.pressY_;
+    touchX = g_touchInput.pressX_;
+    touchY = g_touchInput.pressY_;
     if (ReadBrightnessRegister_020c39c8((volatile unsigned short*)0x400006c) != 0) {
         return;
     }
-    var9 = (unsigned char*)var0->GetGrottoStruct();
+    grotto = (unsigned char*)gameState->GetGrottoStruct();
 #if !defined(jpn)
-    Struct_ov017_021d6a80 var12 = data_ov017_021d6a80;
-    var10 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
+    Struct_ov017_021d6a80 buttonLeftEdges = data_ov017_021d6a80;
+    language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
 #endif
-    int var13;
+    int isPutMapAwayTouched;
     if (g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld &&
 #if defined(jpn)
-        0xb0 <= var7
+        0xb0 <= touchX
 #else
-        var12.unknown_0_[var10 - 1] <= var7
+        buttonLeftEdges.leftEdges_0_[language - 1] <= touchX
 #endif
-         && var7 <= 0xf8 && var8 >= 0xa2 && var8 <= 0xb2) {
-        var13 = 1;
+         && touchX <= 0xf8 && touchY >= 0xa2 && touchY <= 0xb2) {
+        isPutMapAwayTouched = 1;
     } else {
-        var13 = 0;
+        isPutMapAwayTouched = 0;
     }
-    if (IsNotLocalWirelessGuest_0202c508(var3) && var9[0] != 0 && var11->unknown_c_0_ == 0
-        && (g_keyManager.TestKeysPressed(0x800) || var13)) {
-        func_ov017_021befe4(arg0->unknown_3b70_);
-        AppendToQueue_020469b4(arg0->unknown_36fc_, (QueueNode_0201bdac*)arg0->unknown_3b70_);
+    if (IsNotLocalWirelessGuest_0202c508(wireless) && grotto[0] != 0 && currentMap->mapType_c_0_ == 0
+        && (g_keyManager.TestKeysPressed(0x800) || isPutMapAwayTouched)) {
+        func_ov017_021befe4(gameResources->pStopFollowingTreasureMapTask_3b70_);
+        AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pStopFollowingTreasureMapTask_3b70_);
         return;
     }
-    if (var6) {
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var1, 1);
-        var1->unknown_b2_ = 0;
-        arg0->unknown_42e4_ = 0;
+    if (isFieldMenuRequested) {
+        DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+        currentLeader->moveSpeed_b2_ = 0;
+        gameResources->isFieldMenuRequested_42e4_ = 0;
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        ResetFieldMenuTask_ov017_021a5568(arg0->unknown_371c_);
-        Struct_ov017_021a51a4_2* var14 = arg0->unknown_371c_;
-        var14->unknown_24_ = 0;
-        var14->unknown_28_ = 0;
-        var14->unknown_2c_ = -1;
-        AppendToQueue_020469b4(arg0->unknown_36fc_, (QueueNode_0201bdac*)arg0->unknown_371c_);
+        ResetFieldMenuTask_ov017_021a5568(gameResources->pFieldMenuTask_371c_);
+        Struct_ov017_021a51a4_2* fieldMenuTask = gameResources->pFieldMenuTask_371c_;
+        fieldMenuTask->isSaved_24_ = 0;
+        fieldMenuTask->mainCursorIndex_28_ = 0;
+        fieldMenuTask->miscCursorIndex_2c_ = -1;
+        AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pFieldMenuTask_371c_);
         return;
     }
-    if (var9[0] != 0 && IsLocalWirelessGuest_0202c540(var3) == 0 && var11->unknown_c_0_ == 0) {
+    if (grotto[0] != 0 && IsLocalWirelessGuest_0202c540(wireless) == 0 && currentMap->mapType_c_0_ == 0) {
         return;
     }
-    if (arg0->unknown_41c0_ != 0) {
+    if (gameResources->isPutMapAwayButtonActive_41c0_ != 0) {
         return;
     }
     if (!g_keyManager.TestKeysPressed(0x800)) {
         return;
     }
-    if (arg0->unknown_42e4_ != 0 || var1->unknown_ac_ != 0) {
+    if (gameResources->isFieldMenuRequested_42e4_ != 0 || currentLeader->fallSpeed_ac_ != 0) {
         return;
     }
-    if (func_0203402c((Struct_0203402c*)var1)) {
+    if (func_0203402c((Struct_0203402c*)currentLeader)) {
         return;
     }
-    if (IsOnLadder_02039d7c((char*)var1)) {
+    if (IsOnLadder_02039d7c((char*)currentLeader)) {
         return;
     }
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var1, 1);
-    var1->unknown_b2_ = 0;
-    var2 = arg0->unknown_3b4c_;
-    ResetMenuTask_ov017_021b2174(var2);
-    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var2, &gStorySoFarMenuFileName_ov017_021d76dc);
-    SetMenuTaskSetupFunction_ov017_021b2bd0(var2, (int)SetupStorySoFarMenu_ov004_0216ae2c, OVERLAY_ID(4));
-    AppendToQueue_020469b4(arg0->unknown_36fc_, (QueueNode_0201bdac*)var2);
+    DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+    currentLeader->moveSpeed_b2_ = 0;
+    menuTask = gameResources->pMenuTask_3b4c_;
+    ResetMenuTask_ov017_021b2174(menuTask);
+    SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gStorySoFarMenuFileName_ov017_021d76dc);
+    SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupStorySoFarMenu_ov004_0216ae2c, OVERLAY_ID(4));
+    AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)menuTask);
     RestartMapDisplay_020dc2d0(3);
-    SetSubScreenFadeInHeld_020213fc(arg0->unknown_36d0_, 1);
-    func_02027bac((Struct_02027bac*)arg0->unknown_36d0_, 1);
+    SetSubScreenFadeInHeld_020213fc(gameResources->pSubScreenDisplay_36d0_, 1);
+    func_02027bac((Struct_02027bac*)gameResources->pSubScreenDisplay_36d0_, 1);
 }

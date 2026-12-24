@@ -10,7 +10,7 @@ struct Struct_ov003_02173f70 {
     YesNoWindow_020e2490* unknown_0_;
     SafeAllocator* unknown_4_;
     unsigned char unknown_8_[0x38 - 8];
-    int unknown_38_;
+    int savedMainScreenLayers_38_;
 #if defined(jpn)
     unsigned char unknown_3c_[0x790 - 0x3c];
 #else

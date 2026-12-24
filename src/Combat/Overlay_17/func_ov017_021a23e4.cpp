@@ -73,7 +73,7 @@ extern "C" int FindFreeFieldMonsterObjectIndex_ov017_021a20c0(int unused, int sl
 extern "C" int func_020795cc(unsigned char* arg0);
 extern "C" int func_02032370(int arg0);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
-extern "C" int func_ov017_021a2128(void* arg0, int arg1, int arg2, int arg3, const Vector3fix* arg4, int arg5, int arg6, int arg7);
+extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId, int monsterId, int encounterGroupId, const Vector3fix* spawnPosition, int angle, int nodeId, int monsterFlags);
 
 // USA: func_ov017_021a23e4
 extern "C" ARM int func_ov017_021a23e4(GameResources* arg0, int arg1, int arg2, int arg3) {
@@ -119,7 +119,7 @@ extern "C" ARM int func_ov017_021a23e4(GameResources* arg0, int arg1, int arg2, 
             var17->obj3D_.MakeHidden();
         }
     }
-    int var18 = func_ov017_021a2128(arg0, var2, arg3, *(unsigned short*)var5, &var9, var11, 0, (unsigned char)((arg1 << 4) | 8));
+    int var18 = SpawnFieldMonster_ov017_021a2128(arg0, var2, arg3, *(unsigned short*)var5, &var9, var11, 0, (unsigned char)((arg1 << 4) | 8));
     if (!var18) return 0;
     GameObject* var19 = var0->GetMaybeFieldMonsterByIndex(var18);
     if (!var19) return 0;

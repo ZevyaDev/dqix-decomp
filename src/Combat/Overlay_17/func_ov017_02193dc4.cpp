@@ -23,17 +23,17 @@ struct Struct_ov017_02192b48_5 {
 struct Struct_ov017_02192b48_6 {
     Struct_ov017_02192b48_5* unknown_0_;
     unsigned char unknown_4_[0x10];
-    Struct_02033f6c* unknown_14_;
+    Struct_02033f6c* pTriangleAttributes_14_;
 };
 
 struct Struct_ov017_02192b48_7 {
     int unknown_0_;
-    Struct_ov017_02192b48_6* unknown_4_;
+    Struct_ov017_02192b48_6* pCollision_4_;
 };
 
 struct Struct_ov017_02192b48_8 {
     unsigned char unknown_0_[0x24];
-    Struct_ov017_02192b48_7* unknown_24_;
+    Struct_ov017_02192b48_7* pResource_24_;
 };
 
 struct Struct_ov017_02193dc4_3 {
@@ -133,9 +133,9 @@ extern "C" ARM int func_ov017_02193dc4(Struct_ov017_02193dc4_2* arg0) {
                 Struct_ov017_02192b48_8* var18 = var2->unknown_824_[var4];
                 Struct_ov017_02192b48_7* var19;
                 Struct_ov017_02192b48_6* var20;
-                if (var18 != NULL && (var19 = var18->unknown_24_) != NULL && (var20 = var19->unknown_4_) != NULL) {
+                if (var18 != NULL && (var19 = var18->pResource_24_) != NULL && (var20 = var19->pCollision_4_) != NULL) {
                     if (var20->unknown_0_->unknown_0_ == 3) {
-                        Struct_02033f6c var21 = var20->unknown_14_[var0.unknown_920_[var17]];
+                        Struct_02033f6c var21 = var20->pTriangleAttributes_14_[var0.unknown_920_[var17]];
                         func_02033f6c(arg0, &var21);
                     }
                 }

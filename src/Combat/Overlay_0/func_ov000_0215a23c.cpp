@@ -9,32 +9,32 @@ struct Random;
 struct Struct_02088514;
 
 struct Struct_ov000_02182b44 {
-    short unknown_0_[8];
+    short combatantIndices_0_[8];
 };
 
 struct Struct_ov000_0215a23c {
     char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short maxHP_4_;
 };
 
 struct Struct_ov000_0215a23c_2 {
     char unknown_0_[0x29c];
     unsigned int unknown_29c_0_ : 4;
-    unsigned int unknown_29c_4_ : 5;
+    unsigned int weaponType_29c_4_ : 5;
     unsigned int unknown_29d_1_ : 23;
     char unknown_2a0_[0x2ac - 0x2a0];
-    short unknown_2ac_;
+    short weaponItemId_2ac_;
 };
 
 struct Struct_ov000_0215a23c_3 {
     char unknown_0_[0x138];
-    Struct_ov000_0215a23c* unknown_138_;
+    Struct_ov000_0215a23c* pCurrentStats_138_;
 #if defined(jpn)
     char unknown_13c_[0x144 - 0x13c];
 #else
     char unknown1_13c_[0x150 - 0x13c];
 #endif
-    unsigned char* unknown_150_;
+    unsigned char* pMemberData_150_;
 };
 
 extern "C" {
@@ -72,153 +72,153 @@ static inline Struct_ov000_0215a23c_3* inline_ov000_0215a23c(int arg0) {
     return GetEnemyByIndex_0200fea4(var0, arg0);
 }
 
-// USA: func_ov000_0215a23c
-extern "C" ARM void func_ov000_0215a23c(void* arg0) {
-    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
+// USA: ApplyRoundEndRecoveryAndPoison_ov000_0215a23c
+extern "C" ARM void ApplyRoundEndRecoveryAndPoison_ov000_0215a23c(void* battle) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
         return;
     }
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov000_02182b44 var1 = gInitialAffectedCombatantIndices_ov000_02182b44;
-    short var2[8];
-    short var3[8];
-    unsigned long long var4[8];
-    __clear(var2, sizeof(var2));
-    __clear(var3, sizeof(var3));
-    __clear(var4, sizeof(var4));
-    short* var5 = var2;
-    short* var6 = var1.unknown_0_;
-    short* var7 = var3;
-    unsigned long long* var8 = var4;
-    short var9 = 0;
-    Struct_ov000_02182b44 var10 = gInitialSideCombatantIndices_ov000_02182b54;
-    short* var11 = var10.unknown_0_;
-    int var12 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var11, 8, 1);
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov000_02182b44 affectedIndices = gInitialAffectedCombatantIndices_ov000_02182b44;
+    short newValues[8];
+    short amounts[8];
+    unsigned long long resultFlags[8];
+    __clear(newValues, sizeof(newValues));
+    __clear(amounts, sizeof(amounts));
+    __clear(resultFlags, sizeof(resultFlags));
+    short* shownNewValues = newValues;
+    short* changedIndices = affectedIndices.combatantIndices_0_;
+    short* shownAmounts = amounts;
+    unsigned long long* shownResultFlags = resultFlags;
+    short changeCount = 0;
+    Struct_ov000_02182b44 collectedIndices = gInitialSideCombatantIndices_ov000_02182b54;
+    short* combatantIndices = collectedIndices.combatantIndices_0_;
+    int combatantCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, combatantIndices, 8, 1);
 
-    for (int var13 = 0; var13 < var12; var13++) {
-        Struct_ov000_0215a23c_3* var14 = (Struct_ov000_0215a23c_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, var11[var13]);
-        if (var14 != 0) {
-            int var15 = 0;
-            if (func_02085230(var14->unknown_150_)) {
-                var15 += 0x19;
+    for (int i = 0; i < combatantCount; i++) {
+        Struct_ov000_0215a23c_3* member = (Struct_ov000_0215a23c_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, combatantIndices[i]);
+        if (member != 0) {
+            int healAmount = 0;
+            if (func_02085230(member->pMemberData_150_)) {
+                healAmount += 0x19;
             }
-            if (func_ov000_02158324((GameObject*)var14)) {
-                int var16 = 10;
-                int var17 = GetLevel_0202053c(var14) >> 1;
-                if (var17 > 10) {
-                    var16 = var17;
+            if (func_ov000_02158324((GameObject*)member)) {
+                int statusHealAmount = 10;
+                int halfLevel = GetLevel_0202053c(member) >> 1;
+                if (halfLevel > 10) {
+                    statusHealAmount = halfLevel;
                 }
-                var15 += var16;
+                healAmount += statusHealAmount;
             }
-            if (var15 > 0) {
-                var5[var9] = HealCombatant_ov000_0215a16c(arg0, var11[var13], var15, &var3[var9]);
-                var6[var9] = var11[var13];
-                var4[var9] = 0;
-                var4[var9] |= 0x4000000000ULL;
-                if (var3[var9] > 0) {
-                    var9++;
+            if (healAmount > 0) {
+                shownNewValues[changeCount] = HealCombatant_ov000_0215a16c(battle, combatantIndices[i], healAmount, &amounts[changeCount]);
+                changedIndices[changeCount] = combatantIndices[i];
+                resultFlags[changeCount] = 0;
+                resultFlags[changeCount] |= 0x4000000000ULL;
+                if (amounts[changeCount] > 0) {
+                    changeCount++;
                 }
             }
         }
     }
-    if (var9 > 0) {
-        func_ov000_0215c758(arg0, var6, var9, 0, var5, var7, var8);
+    if (changeCount > 0) {
+        func_ov000_0215c758(battle, changedIndices, changeCount, 0, shownNewValues, shownAmounts, shownResultFlags);
     }
 
-    var9 = 0;
-    for (int var18 = 0; var18 < var12; var18++) {
-        Struct_ov000_0215a23c_3* var19 = (Struct_ov000_0215a23c_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, var11[var18]);
-        if (var19 == 0) {
+    changeCount = 0;
+    for (int i = 0; i < combatantCount; i++) {
+        Struct_ov000_0215a23c_3* member = (Struct_ov000_0215a23c_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, combatantIndices[i]);
+        if (member == 0) {
             continue;
         }
-        Struct_ov000_0215a23c_2* var20 = func_02053c6c(var19);
-        if (var20 == 0) {
+        Struct_ov000_0215a23c_2* memberData = func_02053c6c(member);
+        if (memberData == 0) {
             continue;
         }
-        int var21 = 0;
-        if (func_ov000_0215830c((GameObject*)var19)) {
-            var21 = GetLevel_0202053c(var19) / 10;
-            if (var21 < 3) {
-                var21 = 3;
+        int restoreAmount = 0;
+        if (func_ov000_0215830c((GameObject*)member)) {
+            restoreAmount = GetLevel_0202053c(member) / 10;
+            if (restoreAmount < 3) {
+                restoreAmount = 3;
             }
         }
-        if (HasLearnedSkillEntry_02083b00(var19->unknown_150_, 0x3f) && var20->unknown_2ac_ > 0 && var20->unknown_29c_4_ == 3) {
-            float var22 = (float)(unsigned int)GetLevel_0202053c(var19) / 10.0f;
-            var21 += (int)(1.0f + NextRandomFloatBetween((Random*)arg0, 0.0f, var22));
+        if (HasLearnedSkillEntry_02083b00(member->pMemberData_150_, 0x3f) && memberData->weaponItemId_2ac_ > 0 && memberData->weaponType_29c_4_ == 3) {
+            float maxSkillBonus = (float)(unsigned int)GetLevel_0202053c(member) / 10.0f;
+            restoreAmount += (int)(1.0f + NextRandomFloatBetween((Random*)battle, 0.0f, maxSkillBonus));
         }
-        if (var21 > 0) {
-            var5[var9] = RestoreCombatantMP_ov000_0215a1d4(arg0, var11[var18], var21, &var3[var9]);
-            var6[var9] = var11[var18];
-            var4[var9] |= 0x800000000ULL;
-            if (var3[var9] > 0) {
-                var9++;
-            }
-        }
-    }
-    if (var9 > 0) {
-        func_ov000_0215c758(arg0, var6, var9, 1, var5, var7, var8);
-    }
-
-    var9 = 0;
-    for (int var23 = 0; var23 < var12; var23++) {
-        Struct_ov000_0215a23c_3* var24 = inline_ov000_021537b8_2(var11[var23]);
-        if (var24 != 0 && IsEnvenomated_02088514((Struct_02088514*)var24->unknown_138_)) {
-            int var25 = var24->unknown_138_->unknown_4_ >> 4;
-            if (var25 > 999) {
-                var25 = 999;
-            }
-            if (var25 <= 0) {
-                var25 = 1;
-            }
-            if (var25 > 0) {
-                var4[var9] |= 2;
-                var5[var9] = ApplyDamage_ov000_0215a004(arg0, var11[var23], var11[var23], var25, &var4[var9], 0, 0, 1);
-                var3[var9] = var25;
-                var6[var9] = var11[var23];
-                var9++;
+        if (restoreAmount > 0) {
+            shownNewValues[changeCount] = RestoreCombatantMP_ov000_0215a1d4(battle, combatantIndices[i], restoreAmount, &amounts[changeCount]);
+            changedIndices[changeCount] = combatantIndices[i];
+            resultFlags[changeCount] |= 0x800000000ULL;
+            if (amounts[changeCount] > 0) {
+                changeCount++;
             }
         }
     }
-    if (var9 > 0) {
-        func_ov000_0215c758(arg0, var6, var9, 2, var5, var7, var8);
+    if (changeCount > 0) {
+        func_ov000_0215c758(battle, changedIndices, changeCount, 1, shownNewValues, shownAmounts, shownResultFlags);
     }
 
-    var12 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0, var10.unknown_0_, 0x10, 1);
-    for (int var26 = 0; var26 < var12; var26++) {
-        Struct_ov000_0215a23c_3* var27 = inline_ov000_0215a23c(var11[var26]);
-        if (var27 != 0) {
-            int var28 = 0;
-            short var29 = 0;
-            if (func_ov000_0215830c((GameObject*)var27)) {
-                var28 = GetEnemyLevel_ov000_02159dbc(arg0, var11[var26]);
-                if (var28 < 3) {
-                    var28 = 3;
+    changeCount = 0;
+    for (int i = 0; i < combatantCount; i++) {
+        Struct_ov000_0215a23c_3* member = inline_ov000_021537b8_2(combatantIndices[i]);
+        if (member != 0 && IsEnvenomated_02088514((Struct_02088514*)member->pCurrentStats_138_)) {
+            int poisonDamage = member->pCurrentStats_138_->maxHP_4_ >> 4;
+            if (poisonDamage > 999) {
+                poisonDamage = 999;
+            }
+            if (poisonDamage <= 0) {
+                poisonDamage = 1;
+            }
+            if (poisonDamage > 0) {
+                resultFlags[changeCount] |= 2;
+                shownNewValues[changeCount] = ApplyDamage_ov000_0215a004(battle, combatantIndices[i], combatantIndices[i], poisonDamage, &resultFlags[changeCount], 0, 0, 1);
+                amounts[changeCount] = poisonDamage;
+                changedIndices[changeCount] = combatantIndices[i];
+                changeCount++;
+            }
+        }
+    }
+    if (changeCount > 0) {
+        func_ov000_0215c758(battle, changedIndices, changeCount, 2, shownNewValues, shownAmounts, shownResultFlags);
+    }
+
+    combatantCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, collectedIndices.combatantIndices_0_, 0x10, 1);
+    for (int i = 0; i < combatantCount; i++) {
+        Struct_ov000_0215a23c_3* enemy = inline_ov000_0215a23c(combatantIndices[i]);
+        if (enemy != 0) {
+            int restoreAmount = 0;
+            short restoredAmount = 0;
+            if (func_ov000_0215830c((GameObject*)enemy)) {
+                restoreAmount = GetEnemyLevel_ov000_02159dbc(battle, combatantIndices[i]);
+                if (restoreAmount < 3) {
+                    restoreAmount = 3;
                 }
             }
-            RestoreCombatantMP_ov000_0215a1d4(arg0, var11[var26], var28, &var29);
+            RestoreCombatantMP_ov000_0215a1d4(battle, combatantIndices[i], restoreAmount, &restoredAmount);
         }
     }
 
-    var9 = 0;
-    for (int var30 = 0; var30 < var12; var30++) {
-        Struct_ov000_0215a23c_3* var31 = inline_ov000_021537b8_2(var11[var30]);
-        if (var31 != 0 && IsEnvenomated_02088514((Struct_02088514*)var31->unknown_138_)) {
-            int var32 = var31->unknown_138_->unknown_4_ >> 4;
-            if (var32 > 999) {
-                var32 = 999;
+    changeCount = 0;
+    for (int i = 0; i < combatantCount; i++) {
+        Struct_ov000_0215a23c_3* enemy = inline_ov000_021537b8_2(combatantIndices[i]);
+        if (enemy != 0 && IsEnvenomated_02088514((Struct_02088514*)enemy->pCurrentStats_138_)) {
+            int poisonDamage = enemy->pCurrentStats_138_->maxHP_4_ >> 4;
+            if (poisonDamage > 999) {
+                poisonDamage = 999;
             }
-            if (var32 <= 0) {
-                var32 = 1;
+            if (poisonDamage <= 0) {
+                poisonDamage = 1;
             }
-            if (var32 > 0) {
-                var4[var9] |= 2;
-                var5[var9] = ApplyDamage_ov000_0215a004(arg0, var11[var30], var11[var30], var32, &var4[var9], 0, 0, 1);
-                var3[var9] = var32;
-                var6[var9] = var11[var30];
-                var9++;
+            if (poisonDamage > 0) {
+                resultFlags[changeCount] |= 2;
+                shownNewValues[changeCount] = ApplyDamage_ov000_0215a004(battle, combatantIndices[i], combatantIndices[i], poisonDamage, &resultFlags[changeCount], 0, 0, 1);
+                amounts[changeCount] = poisonDamage;
+                changedIndices[changeCount] = combatantIndices[i];
+                changeCount++;
             }
         }
     }
-    if (var9 > 0) {
-        func_ov000_0215c758(arg0, var6, var9, 2, var5, var7, var8);
+    if (changeCount > 0) {
+        func_ov000_0215c758(battle, changedIndices, changeCount, 2, shownNewValues, shownAmounts, shownResultFlags);
     }
 }

@@ -16,7 +16,6 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 #endif
 
 #if defined(jpn)
-#define func_ov000_02165490 func_ov000_02166bdc
 #define func_020a93d0 func_020ab154
 #define data_ov000_02183070 data_ov000_0218411c
 #define data_ov000_02183010 data_ov000_021840c8
@@ -28,110 +27,110 @@ struct Struct_02001a40 {
 };
 
 struct Struct_ov000_02165490_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short maxHP_0_;
+    unsigned short maxMP_2_;
+    unsigned short attack_4_;
+    unsigned short defense_6_;
+    unsigned short agility_8_;
     char unknown_a_[6];
     char unknown_10_[0x18];
 };
 
 struct Struct_ov000_02165490_11 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char dropRateIndex_2_;
+    unsigned char dropRateIndex_3_;
     char unknown_4_[4];
-    int unknown_8_;
-    short unknown_c_;
+    int rewardExp_8_;
+    short rewardGold_c_;
     char unknown_e_[2];
     unsigned int unknown_10_0_ : 3;
-    unsigned int unknown_10_3_ : 2;
-    unsigned int unknown_10_5_ : 3;
-    unsigned int unknown_11_0_ : 3;
+    unsigned int decisionLevel_10_3_ : 2;
+    unsigned int actionSelectorIndex_10_5_ : 3;
+    unsigned int extraActionPattern_11_0_ : 3;
     unsigned int unknown_11_3_ : 2;
-    unsigned int unknown_11_5_ : 3;
-    unsigned int unknown_12_0_ : 3;
+    unsigned int evasionClass_11_5_ : 3;
+    unsigned int blockClass_12_0_ : 3;
     unsigned int unknown_12_3_ : 1;
-    unsigned int unknown_12_4_ : 6;
+    unsigned int limitedActionMask_12_4_ : 6;
     char unknown_14_[4];
-    short unknown_18_[6];
+    short actionIds_18_[6];
     char unknown_24_[6];
-    unsigned short unknown_2a_;
+    unsigned short modelSizeKB_2a_;
     char unknown_2c_[0x30];
-    Struct_ov000_02165490_2 unknown_5c_;
+    Struct_ov000_02165490_2 stats_5c_;
 };
 
 struct Struct_ov000_02165490_13 {
     char unknown_0_[0x18];
     unsigned int unknown_18_0_ : 5;
-    unsigned int unknown_18_5_ : 7;
+    unsigned int effect_18_5_ : 7;
     char unknown_1a_[0x14];
-    short unknown_2e_;
+    short transformMonsterId_2e_;
 };
 
 struct Struct_ov000_02165490 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned int unknown_c_0_ : 3;
-    unsigned int unknown_c_3_ : 6;
-    unsigned int unknown_d_1_ : 3;
+    unsigned short monsterId_0_;
+    unsigned short maxHP_2_;
+    unsigned short maxMP_4_;
+    unsigned short agility_6_;
+    unsigned short attack_8_;
+    unsigned short defense_a_;
+    unsigned int actionSelectorIndex_c_0_ : 3;
+    unsigned int limitedActionMask_c_3_ : 6;
+    unsigned int extraActionPattern_d_1_ : 3;
     unsigned int unknown_d_4_ : 2;
-    unsigned int unknown_d_6_ : 3;
-    unsigned int unknown_e_1_ : 3;
-    unsigned int unknown_e_4_ : 2;
+    unsigned int evasionClass_d_6_ : 3;
+    unsigned int blockClass_e_1_ : 3;
+    unsigned int decisionLevel_e_4_ : 2;
     char unknown_f_[0x18];
-    int unknown_28_;
-    int unknown_2c_;
-    unsigned char unknown_30_;
-    unsigned char unknown_31_;
-    short unknown_32_[6];
+    int rewardExp_28_;
+    int rewardGold_2c_;
+    unsigned char dropRateIndex_30_;
+    unsigned char dropRateIndex_31_;
+    short actionIds_32_[6];
 };
 
 struct Struct_ov000_02165490_3 {
-    unsigned short unknown_0_;
+    unsigned short monsterId_0_;
     char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
-    unsigned char unknown_a_4_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
+    unsigned char aliveEnemyCount_a_4_ : 4;
     char unknown_b_[13];
 };
 
 struct Struct_ov000_02165490_4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    int unknown_4_;
+    unsigned char nextNameSuffix_0_;
+    unsigned char enemyCount_1_;
+    unsigned short monsterId_2_;
+    int usedNameSuffixes_4_;
 };
 
 struct Struct_ov000_02165490_5 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
-    unsigned char unknown_1_6_ : 2;
-    unsigned short unknown_2_;
-    Struct_ov000_02165490_3 unknown_4_[3];
-    Struct_ov000_02165490_4 unknown_4c_[4];
+    unsigned char enemyCount_0_;
+    unsigned char aliveEnemyCount_1_0_ : 4;
+    unsigned char enemyGroupCount_1_4_ : 2;
+    unsigned char monsterKindCount_1_6_ : 2;
+    unsigned short leadMonsterId_2_;
+    Struct_ov000_02165490_3 enemyGroups_4_[3];
+    Struct_ov000_02165490_4 monsterKinds_4c_[4];
 };
 
 struct Struct_ov000_02165490_6 {
     char unknown_0_[0x400];
-    Struct_02001a40 unknown_400_;
+    Struct_02001a40 table_400_;
 };
 
 struct Struct_ov000_02165490_8 {
-    int unknown_0_[2];
+    int monsterIds_0_[2];
 };
 
 struct Struct_ov000_02165490_9 {
     char unknown_0_[0x2a];
-    signed char unknown_2a_;
+    signed char ownerObjectIndex_2a_;
     char unknown_2b_[0x678 - 0x2b];
     Struct_02001a40 unknown_678_;
-    Struct_02001a40 unknown_684_;
+    Struct_02001a40 monsterBattleDataTable_684_;
 };
 
 struct Struct_ov000_02165490_14 {
@@ -141,14 +140,14 @@ struct Struct_ov000_02165490_14 {
 
 struct Struct_ov000_02165490_10 {
     char unknown_0_[0x44];
-    SafeAllocator unknown_44_;
+    SafeAllocator enemyAllocator_44_;
 #if defined(jpn)
     char unknown_58_[0x1d4 - sizeof(SafeAllocator)];
 #else
     char unknown_58_[0x258 - sizeof(SafeAllocator)];
 #endif
-    Struct_ov000_02165490_14* unknown_29c_;
-    Struct_ov000_02165490_9* unknown_2a0_;
+    Struct_ov000_02165490_14* pBattle_29c_;
+    Struct_ov000_02165490_9* pBattleSetup_2a0_;
 };
 
 
@@ -184,7 +183,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void func_ov017_021cdf80(Struct_ov000_02165490_14*, int);
 extern "C" void InitGPCReadPair_02079a3c(void*);
 extern "C" unsigned int func_ov000_02166008(void*, void*, int);
-extern "C" void func_ov000_02166070(void*, void*, int, int, int, unsigned int);
+extern "C" void LoadEnemyModel_ov000_02166070(void*, void*, int, int, int, unsigned int);
 
 static inline char* inline_ov000_02165490(Struct_ov000_02165490_2* arg0) {
     SDK_NULL_ASSERT(arg0);
@@ -217,96 +216,96 @@ extern const int data_ov000_02183010[1] = {1};
 extern const unsigned char data_ov000_02183014[4] = {0, 1, 2, 3};
 extern const short data_ov000_02183018[4] = {0x129, 0x126, 0x127, 0x128};
 
-// USA: func_ov000_02165490
-extern "C" ARM void func_ov000_02165490(Struct_ov000_02165490_10* arg0) {
-    GPCReadPair var0;
-    int var1[18];
-    short var2[8];
-    Struct_ov000_02165490_3 var3;
-    unsigned int var4;
-    short var5[4];
-    Struct_ov000_02165490_8 var6;
-    short var7[4];
-    int var8;
-    int var9;
+// USA: LoadBattleMonsters_ov000_02165490
+extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* battleScene) {
+    GPCReadPair reader;
+    int actionIds[18];
+    short monsterIds[8];
+    Struct_ov000_02165490_3 savedGroup;
+    unsigned int fileSize;
+    short modelMonsterIds[4];
+    Struct_ov000_02165490_8 calledMonsterIds;
+    short encounterMonsterIds[4];
+    int monsterCount;
+    int modelMonsterCount;
 
-    char* var10;
-    Struct_ov000_02165490_6* var11;
-    GameState* var12;
-    int* var13;
-    Struct_ov000_02165490_6* var14;
-    Struct_ov000_02165490_9* var15;
+    char* battleSetupBytes;
+    Struct_ov000_02165490_6* monsterTableView;
+    GameState* gameState;
+    int* wireless;
+    Struct_ov000_02165490_6* battleDataTableView;
+    Struct_ov000_02165490_9* battleSetup;
 
-    var12 = GameState::GetInstance();
-    var13 = func_0202ae18(GetGameResources());
-    var15 = arg0->unknown_2a0_;
-    var11 = (Struct_ov000_02165490_6*)((char*)var15 + 0x278);
-    var14 = (Struct_ov000_02165490_6*)((char*)var15 + 0x284);
+    gameState = GameState::GetInstance();
+    wireless = func_0202ae18(GetGameResources());
+    battleSetup = battleScene->pBattleSetup_2a0_;
+    monsterTableView = (Struct_ov000_02165490_6*)((char*)battleSetup + 0x278);
+    battleDataTableView = (Struct_ov000_02165490_6*)((char*)battleSetup + 0x284);
 
-    var8 = func_ov000_0215ed34(arg0->unknown_29c_, var2, 3);
+    monsterCount = func_ov000_0215ed34(battleScene->pBattle_29c_, monsterIds, 3);
     BackgroundLoader::AddLockGlobal();
-    if (LoadFileIntoMemory(gMonsterBattleDataPath_ov000_021839ee, g_fileScratchSpace, &var4)) {
-        ClearMonsterBattleDataTable_020709d8(&var14->unknown_400_);
-        func_02070b6c(&var14->unknown_400_, &arg0->unknown_44_, g_fileScratchSpace, var4, var2, var8);
+    if (LoadFileIntoMemory(gMonsterBattleDataPath_ov000_021839ee, g_fileScratchSpace, &fileSize)) {
+        ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
+        func_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);
 
         {
-            Struct_ov000_02165490_14* var16 = arg0->unknown_29c_;
-            var9 = 0;
-            var10 = (char*)arg0->unknown_2a0_;
-            int var17 = 0;
-            int var18 = func_ov000_0215ed34(var16, var7, 3);
-            int var19;
-            for (int var20 = 0; var20 < var18; var20++) {
-                for (var19 = 0; var19 < var9; var19++) {
-                    if (var7[var20] == var5[var19]) break;
+            Struct_ov000_02165490_14* battle = battleScene->pBattle_29c_;
+            modelMonsterCount = 0;
+            battleSetupBytes = (char*)battleScene->pBattleSetup_2a0_;
+            int calledMonsterCount = 0;
+            int encounterMonsterCount = func_ov000_0215ed34(battle, encounterMonsterIds, 3);
+            int modelIndex;
+            for (int i = 0; i < encounterMonsterCount; i++) {
+                for (modelIndex = 0; modelIndex < modelMonsterCount; modelIndex++) {
+                    if (encounterMonsterIds[i] == modelMonsterIds[modelIndex]) break;
                 }
-                if (var19 == var9) {
-                    var5[var9++] = var7[var20];
+                if (modelIndex == modelMonsterCount) {
+                    modelMonsterIds[modelMonsterCount++] = encounterMonsterIds[i];
                 }
             }
 
-            int var21 = 0;
-            for (int var22 = 0; var22 < var9; var22++) {
-                int var23 = var5[var22];
-                Struct_ov000_02165490_11* var24 = FindMonsterBattleData_02070fd0(&((Struct_ov000_02165490_9*)var10)->unknown_684_, var23);
-                if (var24 != 0) {
-                    int var25;
-                    for (int var26 = 0; var26 < 6; var26++) {
-                        for (var25 = 0; var25 < var21; var25++) {
-                            if ((unsigned short)var24->unknown_18_[var26] == var1[var25]) break;
+            int actionIdCount = 0;
+            for (int i = 0; i < modelMonsterCount; i++) {
+                int monsterOrActionId = modelMonsterIds[i];
+                Struct_ov000_02165490_11* battleData = FindMonsterBattleData_02070fd0(&((Struct_ov000_02165490_9*)battleSetupBytes)->monsterBattleDataTable_684_, monsterOrActionId);
+                if (battleData != 0) {
+                    int knownActionIndex;
+                    for (int j = 0; j < 6; j++) {
+                        for (knownActionIndex = 0; knownActionIndex < actionIdCount; knownActionIndex++) {
+                            if ((unsigned short)battleData->actionIds_18_[j] == actionIds[knownActionIndex]) break;
                         }
-                        if (var25 == var21) {
-                            var23 = (unsigned short)var24->unknown_18_[var26];
-                            int* var27 = &var1[var21];
-                            var21++;
-                            *var27 = var23;
+                        if (knownActionIndex == actionIdCount) {
+                            monsterOrActionId = (unsigned short)battleData->actionIds_18_[j];
+                            int* actionIdSlot = &actionIds[actionIdCount];
+                            actionIdCount++;
+                            *actionIdSlot = monsterOrActionId;
                         }
                     }
                 }
             }
 
-            char* var28 = GetActionTables_020797dc();
-            for (int var29 = 0; var29 < var21; var29++) {
-                Struct_ov000_02165490_13* var30 = FindActionData_02079e2c(var28, (short)var1[var29]);
-                if (var30 != 0 && var30->unknown_18_5_ == 0xc) {
+            char* actionTables = GetActionTables_020797dc();
+            for (int i = 0; i < actionIdCount; i++) {
+                Struct_ov000_02165490_13* actionData = FindActionData_02079e2c(actionTables, (short)actionIds[i]);
+                if (actionData != 0 && actionData->effect_18_5_ == 0xc) {
                     static const Struct_ov000_02165490_8 def = {-1, 0};
-                    var6 = def;
-                    int var31 = func_ov000_0215fb54(var16, var1[var29], var6.unknown_0_);
-                    int var32;
-                    int* var33;
-                    int var34;
-                    int var35;
-                    for (var35 = 0; var35 < var31; var35++) {
-                        var33 = var6.unknown_0_;
-                        var32 = var33[var35];
-                        if (var32 > -1) {
-                            for (var34 = 0; var34 < var9; var34++) {
-                                short var36 = var5[var34];
-                                if (var36 == var32) break;
+                    calledMonsterIds = def;
+                    int calledMonsterIdCount = func_ov000_0215fb54(battle, actionIds[i], calledMonsterIds.monsterIds_0_);
+                    int calledMonsterId;
+                    int* calledMonsterIdList;
+                    int knownMonsterIndex;
+                    int j;
+                    for (j = 0; j < calledMonsterIdCount; j++) {
+                        calledMonsterIdList = calledMonsterIds.monsterIds_0_;
+                        calledMonsterId = calledMonsterIdList[j];
+                        if (calledMonsterId > -1) {
+                            for (knownMonsterIndex = 0; knownMonsterIndex < modelMonsterCount; knownMonsterIndex++) {
+                                short knownMonsterId = modelMonsterIds[knownMonsterIndex];
+                                if (knownMonsterId == calledMonsterId) break;
                             }
-                            if (var34 == var9) {
-                                var5[var9++] = var33[var35];
-                                var17++;
+                            if (knownMonsterIndex == modelMonsterCount) {
+                                modelMonsterIds[modelMonsterCount++] = calledMonsterIdList[j];
+                                calledMonsterCount++;
                             }
                         }
                     }
@@ -314,23 +313,23 @@ extern "C" ARM void func_ov000_02165490(Struct_ov000_02165490_10* arg0) {
             }
 
             {
-                int* var37;
-                int (*var38)[4];
-                short* var39;
-                int var40;
-                int var41;
-                short var42;
-                int var43;
-                var38 = data_ov000_02183070;
-                var39 = var5;
-                for (var43 = 0; var43 < var9; var43++) {
-                    var42 = var39[var43];
-                    for (var41 = 0; var41 < 4; var41++) {
-                        if (var42 == var38[var41][0]) {
-                            var37 = var38[var41];
-                            for (var40 = 0; var40 < var37[1]; var40++) {
-                                var39[var9] = var37[var40 + 2];
-                                var9++;
+                int* extraMonsterRow;
+                int (*extraMonsterRows)[4];
+                short* modelMonsterIdList;
+                int k;
+                int j;
+                short monsterId;
+                int i;
+                extraMonsterRows = data_ov000_02183070;
+                modelMonsterIdList = modelMonsterIds;
+                for (i = 0; i < modelMonsterCount; i++) {
+                    monsterId = modelMonsterIdList[i];
+                    for (j = 0; j < 4; j++) {
+                        if (monsterId == extraMonsterRows[j][0]) {
+                            extraMonsterRow = extraMonsterRows[j];
+                            for (k = 0; k < extraMonsterRow[1]; k++) {
+                                modelMonsterIdList[modelMonsterCount] = extraMonsterRow[k + 2];
+                                modelMonsterCount++;
                             }
                         }
                     }
@@ -339,199 +338,199 @@ extern "C" ARM void func_ov000_02165490(Struct_ov000_02165490_10* arg0) {
         }
 
         {
-            unsigned short var44 = inline_ov000_02165490_3(arg0->unknown_29c_)->unknown_2_;
-            if (!IsScriptedBattle_020a3694(arg0->unknown_2a0_)) {
-                for (int var45 = 0; var45 < var9; var45++) {
-                    if (var44 == var5[var45]) {
-                        var5[var45] = var5[0];
-                        var5[0] = var44;
-                        Struct_ov000_02165490_5* var46;
-                        int var47 = -1;
-                        var46 = inline_ov000_02165490_3(arg0->unknown_29c_);
-                        int var48 = -1;
-                        for (int var49 = 0; var49 < 3; var49++) {
-                            if (var44 == var46->unknown_4_[var49].unknown_0_ && var47 == -1) var47 = var49;
-                            if (var46->unknown_4_[var49].unknown_0_ == var5[var45] && var48 == -1) var48 = var49;
+            unsigned short leadMonsterId = inline_ov000_02165490_3(battleScene->pBattle_29c_)->leadMonsterId_2_;
+            if (!IsScriptedBattle_020a3694(battleScene->pBattleSetup_2a0_)) {
+                for (int i = 0; i < modelMonsterCount; i++) {
+                    if (leadMonsterId == modelMonsterIds[i]) {
+                        modelMonsterIds[i] = modelMonsterIds[0];
+                        modelMonsterIds[0] = leadMonsterId;
+                        Struct_ov000_02165490_5* encounter;
+                        int leadGroupIndex = -1;
+                        encounter = inline_ov000_02165490_3(battleScene->pBattle_29c_);
+                        int displacedGroupIndex = -1;
+                        for (int j = 0; j < 3; j++) {
+                            if (leadMonsterId == encounter->enemyGroups_4_[j].monsterId_0_ && leadGroupIndex == -1) leadGroupIndex = j;
+                            if (encounter->enemyGroups_4_[j].monsterId_0_ == modelMonsterIds[i] && displacedGroupIndex == -1) displacedGroupIndex = j;
                         }
-                        func_ov000_02165f90(&var3, &var46->unknown_4_[var47]);
-                        func_ov000_02165f90(&var46->unknown_4_[var47], &var46->unknown_4_[var48]);
-                        func_ov000_02165f90(&var46->unknown_4_[var48], &var3);
+                        func_ov000_02165f90(&savedGroup, &encounter->enemyGroups_4_[leadGroupIndex]);
+                        func_ov000_02165f90(&encounter->enemyGroups_4_[leadGroupIndex], &encounter->enemyGroups_4_[displacedGroupIndex]);
+                        func_ov000_02165f90(&encounter->enemyGroups_4_[displacedGroupIndex], &savedGroup);
                         break;
                     }
                 }
             }
         }
 
-        arg0->unknown_44_.Reset();
-        ClearMonsterBattleDataTable_020709d8(&var14->unknown_400_);
-        func_02070b6c(&var14->unknown_400_, &arg0->unknown_44_, g_fileScratchSpace, var4, var5, var9);
-        memcpy(var2, var5, var9 * 2);
+        battleScene->enemyAllocator_44_.Reset();
+        ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
+        func_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, modelMonsterIds, modelMonsterCount);
+        memcpy(monsterIds, modelMonsterIds, modelMonsterCount * 2);
 
         {
-            var8 = var9;
-            var10 = (char*)arg0->unknown_2a0_ + 0x284;
-            unsigned int var50 = var4;
-            Struct_ov000_02165490_11* var51;
-            int var52;
-            char* var53 = GetActionTables_020797dc();
-            int var54;
-            for (int var55 = 0; var55 < var8; var55++) {
-                var52 = 0;
-                var51 = FindMonsterBattleData_02070fd0(&((Struct_ov000_02165490_6*)var10)->unknown_400_, var2[var55]);
-                for (var54 = 0; var54 < 6; var54++) {
-                    Struct_ov000_02165490_13* var56 = FindActionData_02079e2c(var53, var51->unknown_18_[var54]);
-                    if (var56 != 0 && var56->unknown_18_5_ == 0x22 && var56->unknown_2e_ > 0 &&
-                        FindMonsterBattleData_02070fd0(&((Struct_ov000_02165490_6*)var10)->unknown_400_, var56->unknown_2e_) == 0) {
-                        var2[var8++] = var56->unknown_2e_;
-                        var52 = 1;
+            monsterCount = modelMonsterCount;
+            battleSetupBytes = (char*)battleScene->pBattleSetup_2a0_ + 0x284;
+            unsigned int battleDataFileSize = fileSize;
+            Struct_ov000_02165490_11* battleData;
+            int hasAddedMonster;
+            char* actionTables = GetActionTables_020797dc();
+            int j;
+            for (int i = 0; i < monsterCount; i++) {
+                hasAddedMonster = 0;
+                battleData = FindMonsterBattleData_02070fd0(&((Struct_ov000_02165490_6*)battleSetupBytes)->table_400_, monsterIds[i]);
+                for (j = 0; j < 6; j++) {
+                    Struct_ov000_02165490_13* actionData = FindActionData_02079e2c(actionTables, battleData->actionIds_18_[j]);
+                    if (actionData != 0 && actionData->effect_18_5_ == 0x22 && actionData->transformMonsterId_2e_ > 0 &&
+                        FindMonsterBattleData_02070fd0(&((Struct_ov000_02165490_6*)battleSetupBytes)->table_400_, actionData->transformMonsterId_2e_) == 0) {
+                        monsterIds[monsterCount++] = actionData->transformMonsterId_2e_;
+                        hasAddedMonster = 1;
                     }
                 }
-                if (var52) {
-                    arg0->unknown_44_.Reset();
-                    ClearMonsterBattleDataTable_020709d8(&((Struct_ov000_02165490_6*)var10)->unknown_400_);
-                    func_02070b6c(&((Struct_ov000_02165490_6*)var10)->unknown_400_, &arg0->unknown_44_, g_fileScratchSpace, var50, var2, var8);
+                if (hasAddedMonster) {
+                    battleScene->enemyAllocator_44_.Reset();
+                    ClearMonsterBattleDataTable_020709d8(&((Struct_ov000_02165490_6*)battleSetupBytes)->table_400_);
+                    func_02070b6c(&((Struct_ov000_02165490_6*)battleSetupBytes)->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, battleDataFileSize, monsterIds, monsterCount);
                 }
             }
         }
 
-        var8 = func_ov000_02167484(var2, var8);
-        arg0->unknown_44_.Reset();
-        ClearMonsterBattleDataTable_020709d8(&var14->unknown_400_);
-        func_02070b6c(&var14->unknown_400_, &arg0->unknown_44_, g_fileScratchSpace, var4, var2, var8);
+        monsterCount = func_ov000_02167484(monsterIds, monsterCount);
+        battleScene->enemyAllocator_44_.Reset();
+        ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
+        func_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);
     }
 
-    Zone3D* var57 = GetZone3D_02012fe4();
-    char* var58 = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), var57->currentZoneID_);
-    if (var58 != 0) {
+    Zone3D* zone = GetZone3D_02012fe4();
+    char* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zone->currentZoneID_);
+    if (activeZone != 0) {
 #if defined(jpn)
-        for (int var59 = 0; var59 < func_020a93d0(var58 + 0x308); var59++) {
-            Struct_ov000_02165490* var60 = func_020a939c(var58 + 0x308, var59);
+        for (int i = 0; i < func_020a93d0(activeZone + 0x308); i++) {
+            Struct_ov000_02165490* battleDataOverride = func_020a939c(activeZone + 0x308, i);
 #else
-        for (int var59 = 0; var59 < func_020a93d0(var58 + 0x30c); var59++) {
-            Struct_ov000_02165490* var60 = func_020a939c(var58 + 0x30c, var59);
+        for (int i = 0; i < func_020a93d0(activeZone + 0x30c); i++) {
+            Struct_ov000_02165490* battleDataOverride = func_020a939c(activeZone + 0x30c, i);
 #endif
-            if (var60 != 0) {
-                Struct_ov000_02165490_11* var61 = FindMonsterBattleData_02070fd0(&var14->unknown_400_, var60->unknown_0_);
-                if (var61 != 0) {
-                    var61->unknown_5c_.unknown_0_ = var60->unknown_2_;
-                    var61->unknown_5c_.unknown_2_ = var60->unknown_4_;
-                    var61->unknown_5c_.unknown_8_ = var60->unknown_6_;
-                    var61->unknown_5c_.unknown_4_ = var60->unknown_8_;
-                    var61->unknown_5c_.unknown_6_ = var60->unknown_a_;
-                    var61->unknown_10_3_ = var60->unknown_e_4_;
-                    var61->unknown_10_5_ = var60->unknown_c_0_;
-                    memcpy(var61->unknown_18_, var60->unknown_32_, 0xc);
-                    var61->unknown_12_4_ = var60->unknown_c_3_;
-                    var61->unknown_11_0_ = var60->unknown_d_1_;
-                    var61->unknown_11_3_ = var60->unknown_d_4_;
-                    var61->unknown_11_5_ = var60->unknown_d_6_;
-                    var61->unknown_12_0_ = var60->unknown_e_1_;
-                    memcpy(inline_ov000_02165490(&var61->unknown_5c_), inline_ov000_02165490_2(var60), 0x18);
-                    var61->unknown_8_ = var60->unknown_28_;
-                    var61->unknown_c_ = var60->unknown_2c_;
-                    var61->unknown_2_ = var60->unknown_30_;
-                    var61->unknown_3_ = var60->unknown_31_;
+            if (battleDataOverride != 0) {
+                Struct_ov000_02165490_11* battleData = FindMonsterBattleData_02070fd0(&battleDataTableView->table_400_, battleDataOverride->monsterId_0_);
+                if (battleData != 0) {
+                    battleData->stats_5c_.maxHP_0_ = battleDataOverride->maxHP_2_;
+                    battleData->stats_5c_.maxMP_2_ = battleDataOverride->maxMP_4_;
+                    battleData->stats_5c_.agility_8_ = battleDataOverride->agility_6_;
+                    battleData->stats_5c_.attack_4_ = battleDataOverride->attack_8_;
+                    battleData->stats_5c_.defense_6_ = battleDataOverride->defense_a_;
+                    battleData->decisionLevel_10_3_ = battleDataOverride->decisionLevel_e_4_;
+                    battleData->actionSelectorIndex_10_5_ = battleDataOverride->actionSelectorIndex_c_0_;
+                    memcpy(battleData->actionIds_18_, battleDataOverride->actionIds_32_, 0xc);
+                    battleData->limitedActionMask_12_4_ = battleDataOverride->limitedActionMask_c_3_;
+                    battleData->extraActionPattern_11_0_ = battleDataOverride->extraActionPattern_d_1_;
+                    battleData->unknown_11_3_ = battleDataOverride->unknown_d_4_;
+                    battleData->evasionClass_11_5_ = battleDataOverride->evasionClass_d_6_;
+                    battleData->blockClass_12_0_ = battleDataOverride->blockClass_e_1_;
+                    memcpy(inline_ov000_02165490(&battleData->stats_5c_), inline_ov000_02165490_2(battleDataOverride), 0x18);
+                    battleData->rewardExp_8_ = battleDataOverride->rewardExp_28_;
+                    battleData->rewardGold_c_ = battleDataOverride->rewardGold_2c_;
+                    battleData->dropRateIndex_2_ = battleDataOverride->dropRateIndex_30_;
+                    battleData->dropRateIndex_3_ = battleDataOverride->dropRateIndex_31_;
                 }
             }
         }
     }
 
 #if defined(jpn)
-    if (LoadFileIntoMemory(gMonsterDataPath_ov000_jpn_02184b4a, g_fileScratchSpace, &var4)) {
-        ClearMonsterTable_0206efc4(&var11->unknown_400_);
-        func_0206f230(&var11->unknown_400_, &arg0->unknown_44_, g_fileScratchSpace, var4, var2, var8);
+    if (LoadFileIntoMemory(gMonsterDataPath_ov000_jpn_02184b4a, g_fileScratchSpace, &fileSize)) {
+        ClearMonsterTable_0206efc4(&monsterTableView->table_400_);
+        func_0206f230(&monsterTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);
 #else
-    void* var62 = ExtractFileFromGP2((const char*)(gMonsterDataPath_ov000_02183a07), (const char*)(gMonsterDataFileName_ov000_02183a1d), (unsigned int*)(&var4));
-    if (var62 != 0) {
-        ClearMonsterTable_0206efc4(&var11->unknown_400_);
-        func_0206f230(&var11->unknown_400_, &arg0->unknown_44_, var62, var4, var2, var8, 0, 0);
+    void* monsterTableFile = ExtractFileFromGP2((const char*)(gMonsterDataPath_ov000_02183a07), (const char*)(gMonsterDataFileName_ov000_02183a1d), (unsigned int*)(&fileSize));
+    if (monsterTableFile != 0) {
+        ClearMonsterTable_0206efc4(&monsterTableView->table_400_);
+        func_0206f230(&monsterTableView->table_400_, &battleScene->enemyAllocator_44_, monsterTableFile, fileSize, monsterIds, monsterCount, 0, 0);
 #endif
-        unsigned int var63 = arg0->unknown_44_.GetMaxPossibleAllocation();
-        int var64 = var9;
-        for (int var65 = 0; var65 < var9; var65++) {
-            Struct_ov000_02165490_11* var66 = FindMonsterBattleData_02070fd0(&var14->unknown_400_, var5[var65]);
-            if (var66 != 0) {
-                if (var63 < (var66->unknown_2a_ << 10)) {
-                    var64 = var65;
+        unsigned int freeSize = battleScene->enemyAllocator_44_.GetMaxPossibleAllocation();
+        int fittingMonsterCount = modelMonsterCount;
+        for (int i = 0; i < modelMonsterCount; i++) {
+            Struct_ov000_02165490_11* battleData = FindMonsterBattleData_02070fd0(&battleDataTableView->table_400_, modelMonsterIds[i]);
+            if (battleData != 0) {
+                if (freeSize < (battleData->modelSizeKB_2a_ << 10)) {
+                    fittingMonsterCount = i;
                     break;
                 }
-                var63 -= var66->unknown_2a_ << 10;
-                Zone3D* var67 = GetZone3D_02012fe4();
-                if (func_0201b5d8(var67->currentZoneID_)) {
-                    DetailedTreasureMapData* var68 = var67->grotto_.GetDetailedData();
-                    if (var68->mapType_ == 2) {
-                        if (IsMonsterIDLegacyBoss(var5[var65])) {
-                            const DetailedTreasureMapData::LegacyBossMapData* var69 = &var68->legacy_;
-                            const LegacyBossStats* var70 = &var69->stats_;
-                            var66->unknown_5c_.unknown_0_ = var70->maxHP;
-                            var66->unknown_5c_.unknown_2_ = var70->maxMP;
-                            var66->unknown_5c_.unknown_8_ = var70->agility;
-                            var66->unknown_5c_.unknown_4_ = var70->attack;
-                            var66->unknown_5c_.unknown_6_ = var70->defense;
-                            var66->unknown_8_ = var70->rewardExp;
-                            var66->unknown_c_ = var70->rewardGold;
+                freeSize -= battleData->modelSizeKB_2a_ << 10;
+                Zone3D* currentZone = GetZone3D_02012fe4();
+                if (func_0201b5d8(currentZone->currentZoneID_)) {
+                    DetailedTreasureMapData* detailedMapData = currentZone->grotto_.GetDetailedData();
+                    if (detailedMapData->mapType_ == 2) {
+                        if (IsMonsterIDLegacyBoss(modelMonsterIds[i])) {
+                            const DetailedTreasureMapData::LegacyBossMapData* legacyBossMap = &detailedMapData->legacy_;
+                            const LegacyBossStats* legacyBossStats = &legacyBossMap->stats_;
+                            battleData->stats_5c_.maxHP_0_ = legacyBossStats->maxHP;
+                            battleData->stats_5c_.maxMP_2_ = legacyBossStats->maxMP;
+                            battleData->stats_5c_.agility_8_ = legacyBossStats->agility;
+                            battleData->stats_5c_.attack_4_ = legacyBossStats->attack;
+                            battleData->stats_5c_.defense_6_ = legacyBossStats->defense;
+                            battleData->rewardExp_8_ = legacyBossStats->rewardExp;
+                            battleData->rewardGold_c_ = legacyBossStats->rewardGold;
                         }
                     }
                 }
             }
         }
 
-        if (var64 < var9) {
-            Struct_ov000_02165490_5* var71 = inline_ov000_02165490_3(arg0->unknown_29c_);
-            for (int var72 = var64; var72 < var9; var72++) {
-                short var73 = var5[var72];
-                for (int var74 = 0; var74 < var71->unknown_1_4_; var74++) {
-                    if (var73 == var71->unknown_4_[var74].unknown_0_) {
-                        memset(&var71->unknown_4_[var74], 0, 0x18);
+        if (fittingMonsterCount < modelMonsterCount) {
+            Struct_ov000_02165490_5* encounter = inline_ov000_02165490_3(battleScene->pBattle_29c_);
+            for (int i = fittingMonsterCount; i < modelMonsterCount; i++) {
+                short droppedMonsterId = modelMonsterIds[i];
+                for (int j = 0; j < encounter->enemyGroupCount_1_4_; j++) {
+                    if (droppedMonsterId == encounter->enemyGroups_4_[j].monsterId_0_) {
+                        memset(&encounter->enemyGroups_4_[j], 0, 0x18);
                     }
                 }
-                for (int var75 = 0; var75 < var71->unknown_1_6_; var75++) {
-                    if (var73 == var71->unknown_4c_[var75].unknown_2_) {
-                        var71->unknown_4c_[var75].unknown_2_ = 0;
-                        var71->unknown_4c_[var75].unknown_0_ = 0;
-                        var71->unknown_4c_[var75].unknown_1_ = 0;
-                        var71->unknown_4c_[var75].unknown_4_ = 0;
+                for (int j = 0; j < encounter->monsterKindCount_1_6_; j++) {
+                    if (droppedMonsterId == encounter->monsterKinds_4c_[j].monsterId_2_) {
+                        encounter->monsterKinds_4c_[j].monsterId_2_ = 0;
+                        encounter->monsterKinds_4c_[j].nextNameSuffix_0_ = 0;
+                        encounter->monsterKinds_4c_[j].enemyCount_1_ = 0;
+                        encounter->monsterKinds_4c_[j].usedNameSuffixes_4_ = 0;
                     }
                 }
             }
-            var71->unknown_0_ = 0;
-            var71->unknown_1_0_ = 0;
-            var71->unknown_1_4_ = 0;
-            var71->unknown_1_6_ = 0;
-            for (int var76 = 0; var76 < 3; var76++) {
-                if (var71->unknown_4_[var76].unknown_0_ != 0) {
-                    var71->unknown_1_4_++;
-                    var71->unknown_0_ += var71->unknown_4_[var76].unknown_a_0_;
-                    var71->unknown_1_0_ += var71->unknown_4_[var76].unknown_a_4_;
+            encounter->enemyCount_0_ = 0;
+            encounter->aliveEnemyCount_1_0_ = 0;
+            encounter->enemyGroupCount_1_4_ = 0;
+            encounter->monsterKindCount_1_6_ = 0;
+            for (int i = 0; i < 3; i++) {
+                if (encounter->enemyGroups_4_[i].monsterId_0_ != 0) {
+                    encounter->enemyGroupCount_1_4_++;
+                    encounter->enemyCount_0_ += encounter->enemyGroups_4_[i].enemyCount_a_0_;
+                    encounter->aliveEnemyCount_1_0_ += encounter->enemyGroups_4_[i].aliveEnemyCount_a_4_;
                 }
             }
-            for (int var77 = 0; var77 < 4; var77++) {
-                if (var71->unknown_4c_[var77].unknown_2_ != 0) {
-                    var71->unknown_1_6_++;
+            for (int i = 0; i < 4; i++) {
+                if (encounter->monsterKinds_4c_[i].monsterId_2_ != 0) {
+                    encounter->monsterKindCount_1_6_++;
                 }
             }
-            var9 = var64;
+            modelMonsterCount = fittingMonsterCount;
         }
 
-        if (arg0->unknown_2a0_->unknown_2a_ == GetProtagonistObjectIndex_020100a8(var12)) {
-            func_ov000_0215ed8c(arg0->unknown_29c_);
-            SetBattleSceneFlags_ov000_02160fa8(arg0, 4);
-            if (IsLocalWirelessOn_0202b7d8(var13)) {
-                func_ov017_021cdf80(arg0->unknown_29c_, 0);
+        if (battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_ == GetProtagonistObjectIndex_020100a8(gameState)) {
+            func_ov000_0215ed8c(battleScene->pBattle_29c_);
+            SetBattleSceneFlags_ov000_02160fa8(battleScene, 4);
+            if (IsLocalWirelessOn_0202b7d8(wireless)) {
+                func_ov017_021cdf80(battleScene->pBattle_29c_, 0);
             }
         }
     }
 
-    InitGPCReadPair_02079a3c(&var0);
-    unsigned int var78 = func_ov000_02166008(arg0, &var0, 0);
-    for (int var79 = 0; var79 < var9; var79++) {
-        func_ov000_02166070(arg0, &var0, var79, var5[var79], 0, var78);
+    InitGPCReadPair_02079a3c(&reader);
+    unsigned int bufferOffset = func_ov000_02166008(battleScene, &reader, 0);
+    for (int i = 0; i < modelMonsterCount; i++) {
+        LoadEnemyModel_ov000_02166070(battleScene, &reader, i, modelMonsterIds[i], 0, bufferOffset);
     }
-    var0.Reset();
+    reader.Reset();
     BackgroundLoader::RemoveLockGlobal();
     BackgroundLoader::RemoveLockGlobal();
-    var0.Reset();
-    ZeroDestroyGPCPointer(&var0.pGPCFile);
+    reader.Reset();
+    ZeroDestroyGPCPointer(&reader.pGPCFile);
 }
 
 void force_data_into_file_section(void)

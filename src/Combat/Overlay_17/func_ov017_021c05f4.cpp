@@ -54,37 +54,37 @@ extern "C" void InsertAfterQueueHead_02046a3c(Queue_02046a3c_2*, QueueNode_02046
 
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov017_021c05f4
-extern "C" ARM void func_ov017_021c05f4(void* arg0, unsigned char arg1, unsigned char arg2, int arg3) {
-    void* var0 = GetMessageWindow_020421a0();
-    if (arg3 != 0) {
-        GameObject* var1 = GameState::GetInstance()->GetUnknownGameObject();
-        void* var2 = func_020d6c00();
-        void* var3 = func_0205ec34();
-        if (func_0206dfb0((int)var3, (unsigned char*)var3 + 0x8c, 0x119a) == 0) return;
-        if (IsQueueEmpty_02046b08((void**)*(void**)((char*)arg0 + 0x3000 + Enum_ov017_021c05f4_1788)) == 0) return;
-        if (IsControllable_02039820(var1) == 0) return;
-        if (IsPerformingGesture_020535c8((signed char*)var1) != 0) return;
-        if (*(int*)((char*)var1 + Enum_ov017_021c05f4_396) & 1) return;
-        if (func_0203402c((Struct_0203402c*)var1) != 0 ||
-            *(short*)((char*)var1 + 0xac) != 0 ||
-            *(int*)((char*)var0 + Enum_ov017_021c05f4_2456) != 0) return;
-        if (func_02046708((GlobalFlags_02012de8*)var2, 0x800) != 0) return;
-        if (IsOnLadder_02039d7c((char*)var1) != 0) return;
+// USA: QueueBattleRecordsTask_ov017_021c05f4
+extern "C" ARM void QueueBattleRecordsTask_ov017_021c05f4(void* gameResources, unsigned char isOpenedFromField, unsigned char listId, int isSelectPressRequired) {
+    void* messageWindow = GetMessageWindow_020421a0();
+    if (isSelectPressRequired != 0) {
+        GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+        void* globalFlags = func_020d6c00();
+        void* flagManager = func_0205ec34();
+        if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x119a) == 0) return;
+        if (IsQueueEmpty_02046b08((void**)*(void**)((char*)gameResources + 0x3000 + Enum_ov017_021c05f4_1788)) == 0) return;
+        if (IsControllable_02039820(currentLeader) == 0) return;
+        if (IsPerformingGesture_020535c8((signed char*)currentLeader) != 0) return;
+        if (*(int*)((char*)currentLeader + Enum_ov017_021c05f4_396) & 1) return;
+        if (func_0203402c((Struct_0203402c*)currentLeader) != 0 ||
+            *(short*)((char*)currentLeader + 0xac) != 0 ||
+            *(int*)((char*)messageWindow + Enum_ov017_021c05f4_2456) != 0) return;
+        if (func_02046708((GlobalFlags_02012de8*)globalFlags, 0x800) != 0) return;
+        if (IsOnLadder_02039d7c((char*)currentLeader) != 0) return;
         if (ReadBrightnessRegister_020c39c8((volatile unsigned short*)0x400006c) != 0) return;
         if (g_keyManager.TestKeysPressed(4) == 0) return;
-        *(unsigned short*)((char*)var1 + 0xb2) = 0;
+        *(unsigned short*)((char*)currentLeader + 0xb2) = 0;
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     } else {
-        if (*(int*)((char*)var0 + Enum_ov017_021c05f4_2456) != 0) ResetMessageWindow_02043204((char*)var0);
+        if (*(int*)((char*)messageWindow + Enum_ov017_021c05f4_2456) != 0) ResetMessageWindow_02043204((char*)messageWindow);
     }
 
-    void* var4 = GetTimedMessageQueue_020d7a50();
-    ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)var4);
+    void* timedMessageQueue = GetTimedMessageQueue_020d7a50();
+    ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
     SaveBMDJEntryVisibility_02017c58(GetZone3D_02012fe4());
 
-    func_ov017_021c0760((unsigned char*)*(void**)((char*)arg0 + 0x3000 + Enum_ov017_021c05f4_2876), arg1);
-    char* var5 = (char*)arg0 + 0x3000;
-    *((unsigned char*)*(void**)(var5 + Enum_ov017_021c05f4_2876) + 0x24) = arg2;
-    InsertAfterQueueHead_02046a3c((Queue_02046a3c_2*)(*(void**)(var5 + Enum_ov017_021c05f4_1788)), (QueueNode_02046a3c*)(*(void**)(var5 + Enum_ov017_021c05f4_2876)));
+    func_ov017_021c0760((unsigned char*)*(void**)((char*)gameResources + 0x3000 + Enum_ov017_021c05f4_2876), isOpenedFromField);
+    char* taskPointerBase = (char*)gameResources + 0x3000;
+    *((unsigned char*)*(void**)(taskPointerBase + Enum_ov017_021c05f4_2876) + 0x24) = listId;
+    InsertAfterQueueHead_02046a3c((Queue_02046a3c_2*)(*(void**)(taskPointerBase + Enum_ov017_021c05f4_1788)), (QueueNode_02046a3c*)(*(void**)(taskPointerBase + Enum_ov017_021c05f4_2876)));
 }

@@ -4,7 +4,7 @@ struct Struct_ov000_0215767c_9 {
     char unknown_0_[0xe];
     short unknown_e_[3];
     unsigned char unknown_14_[3];
-    unsigned char unknown_17_;
+    unsigned char indexCount_17_;
     char unknown_18_[0x20 - 0x18];
     Struct_ov000_0215767c_9* unknown_20_;
 };
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov000_02181b4c(void* arg0, Struct_ov000_02182b04* arg1, 
     Struct_ov000_0215767c_9* var1;
     for (var1 = arg1->unknown_14_; var1 != NULL; var1 = var1->unknown_20_) {
         int var2;
-        for (var2 = 0; var2 < var1->unknown_17_; var2++) {
+        for (var2 = 0; var2 < var1->indexCount_17_; var2++) {
             if (var2 > 0) {
                 unsigned char var3 = var1->unknown_14_[var2];
                 if (var3 != 8 && var3 != 6 && var3 != 7)

@@ -714,7 +714,7 @@ extern "C" Struct_ov006_02158478_2* GetCursorTextWindow_0205d8c4(TextWindowManag
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" int UpdateTextWindowManager_0205d0e0(Struct_02081870_2* windowManager, unsigned int ticks);
-extern "C" void func_ov023_021e5020(void* arg0);
+extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* model);
 extern "C" void func_ov009_021893c4(Struct_ov009_021842a0_9* arg0, unsigned int arg1);
 extern "C" void func_ov009_02189214(Struct_ov009_021842a0_8* arg0);
 extern "C" void func_ov009_021885b8(Struct_ov009_02184a18* arg0);
@@ -1146,9 +1146,9 @@ extern "C" ARM int func_ov009_02184a18(Struct_ov009_021842a0_3* arg0)
         arg0->unknown_cd8_.AdvanceEffects();
     }
     if (arg0->unknown_7f8_ != NULL)
-        func_ov023_021e5020(arg0->unknown_7f8_);
+        UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_7f8_);
     if (arg0->unknown_7fc_ != NULL)
-        func_ov023_021e5020(arg0->unknown_7fc_);
+        UpdateCharacterModelLoad_ov023_021e5020(arg0->unknown_7fc_);
     func_ov009_021893c4((Struct_ov009_021842a0_9*)arg0, var0);
     func_ov009_02189214((Struct_ov009_021842a0_8*)arg0);
     func_ov009_021885b8((Struct_ov009_02184a18*)arg0);

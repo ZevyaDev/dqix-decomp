@@ -4,10 +4,10 @@ struct Struct_0204a170;
 struct Camera_0202e6a8;
 struct Camera_0202e71c;
 
-extern "C" void func_020a2d14(void* arg0);
+extern "C" void UpdateKeyControlledCamera_020a2d14(void* camera);
 extern "C" int GetKeyControlledCameraMode_020a3570(struct Struct_0204a170* camera);
 extern "C" void func_ov000_0216f3d4(void* arg0);
-extern "C" void func_ov000_0216ea38(void* arg0);
+extern "C" void UpdateActorTargetCamera_ov000_0216ea38(void* camera);
 extern "C" void func_ov000_0216f0d0(void* arg0);
 extern "C" int GetCameraYaw_0202e7f0(void* camera);
 int fix32ReduceAngle0To2Pi(int angle);
@@ -24,12 +24,12 @@ struct Struct_ov000_0216d464 {
 
 // USA: func_ov000_0216d464
 extern "C" ARM void func_ov000_0216d464(struct Struct_ov000_0216d464* arg0) {
-    func_020a2d14(arg0);
+    UpdateKeyControlledCamera_020a2d14(arg0);
     if (GetKeyControlledCameraMode_020a3570((struct Struct_0204a170*)arg0) != 0) {
         func_ov000_0216f3d4(arg0);
         return;
     }
-    func_ov000_0216ea38(arg0);
+    UpdateActorTargetCamera_ov000_0216ea38(arg0);
     func_ov000_0216f0d0(arg0);
     if (arg0->unknown_238_ != 0) {
         int var0 = GetCameraYaw_0202e7f0(arg0);

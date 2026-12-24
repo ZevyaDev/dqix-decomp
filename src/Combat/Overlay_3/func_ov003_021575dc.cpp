@@ -163,7 +163,7 @@ extern "C" void func_ov003_02155580(void* arg0, int arg1);
 extern "C" int func_ov003_02155618(void* arg0);
 extern "C" void func_ov003_02155e38(void* arg0);
 extern "C" void func_ov003_021580d8(void* arg0, void* arg1);
-extern "C" int func_ov003_02158754(void* arg0);
+extern "C" int UpdateAbbeyEffectLoad_ov003_02158754(void* abbey);
 extern "C" int AwardAccolades_ov023_021ed724(void* table, void* accoladeIds, int idCount);
 extern "C" void InitAccoladeDisplay_ov023_021eb138(void* display, int kind);
 extern "C" void AllocateAccoladeDisplayBuffers_ov023_021eb080(void* display, void* allocator);
@@ -512,7 +512,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
 
 tail:
     if (abbeyView->step_1f9_ == 0x32) {
-        if (func_ov003_02158754(abbey) != 0) {
+        if (UpdateAbbeyEffectLoad_ov003_02158754(abbey) != 0) {
             abbeyView->step_1f9_ = 9;
         }
     }

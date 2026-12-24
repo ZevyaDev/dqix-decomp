@@ -37,102 +37,102 @@ extern char gMainHeap_02114e20;
 
 struct Struct_ov017_021a9768 {
     char unknown_0_[0x14];
-    int unknown_14_;
+    int savedMainScreenLayers_14_;
 };
 
 struct Struct_ov017_021a9768_2 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[8 - 2];
-    unsigned char unknown_8_;
+    unsigned char step_8_;
     char unknown_9_[0xc - 9];
-    SafeAllocator unknown_c_;
-    Struct_ov017_021a9768* unknown_20_;
-    signed char unknown_24_;
+    SafeAllocator allocator_c_;
+    Struct_ov017_021a9768* pBattleRecordsDialog_20_;
+    signed char protagonistObjectIndex_24_;
     char unknown_25_[0x54 - 0x25];
-    int unknown_54_;
+    int pGuest_54_;
 };
 
 extern "C" void func_ov017_021a9714(Struct_ov017_021a9768_2* arg0);
 
-// USA: func_ov017_021a9768
-extern "C" ARM void func_ov017_021a9768(Struct_ov017_021a9768_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    GameObject* var2 = var0->GetUnknownGameObject();
-    LocalWireless_0202b2f0* var3 = func_0202ae18();
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var2, 1);
-    SetFlags04((GameResources*)var1, 0xc0);
-    if (arg0->unknown_8_ == 0) {
+// USA: UpdateBattleRecordsDialogTask_ov017_021a9768
+extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_021a9768_2* task) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    LocalWireless_0202b2f0* wireless = func_0202ae18();
+    DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+    SetFlags04((GameResources*)gameResources, 0xc0);
+    if (task->step_8_ == 0) {
 #if defined(jpn)
         ReleaseFileTablesForSpace_020a0cc4(0x1c704);
-        void* var4 = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x1c704);
+        void* block = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x1c704);
 #else
         ReleaseFileTablesForSpace_020a0cc4(0x1c70c);
-        void* var4 = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x1c70c);
+        void* block = AllocateRoundedSize_02012d88((AllocatorUnion*)&gMainHeap_02114e20, 0x1c70c);
 #endif
-        if (var4 == NULL) {
+        if (block == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
         ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
 #if defined(jpn)
-        arg0->unknown_c_.CreateTypeA(var4, 0x1c704);
+        task->allocator_c_.CreateTypeA(block, 0x1c704);
 #else
-        arg0->unknown_c_.CreateTypeA(var4, 0x1c70c);
+        task->allocator_c_.CreateTypeA(block, 0x1c70c);
 #endif
-        arg0->unknown_c_.Reset();
+        task->allocator_c_.Reset();
         PushSubOverlay_020a1ef0(1);
         LoadOverlay_020a1940(OVERLAY_ID(8));
 #if defined(jpn)
-        arg0->unknown_20_ = (Struct_ov017_021a9768*)arg0->unknown_c_.Allocate(0xec4);
+        task->pBattleRecordsDialog_20_ = (Struct_ov017_021a9768*)task->allocator_c_.Allocate(0xec4);
 #else
-        arg0->unknown_20_ = (Struct_ov017_021a9768*)arg0->unknown_c_.Allocate(0xecc);
+        task->pBattleRecordsDialog_20_ = (Struct_ov017_021a9768*)task->allocator_c_.Allocate(0xecc);
 #endif
-        if (arg0->unknown_54_ == 0) {
-            func_ov008_02188f5c(arg0->unknown_20_, arg0->unknown_24_, 0);
+        if (task->pGuest_54_ == 0) {
+            func_ov008_02188f5c(task->pBattleRecordsDialog_20_, task->protagonistObjectIndex_24_, 0);
         } else {
-            func_ov008_02188f5c(arg0->unknown_20_, -1, arg0->unknown_54_);
+            func_ov008_02188f5c(task->pBattleRecordsDialog_20_, -1, task->pGuest_54_);
         }
-        func_ov008_02189284((Struct_ov008_02189284*)arg0->unknown_20_, &arg0->unknown_c_);
-        arg0->unknown_8_++;
+        func_ov008_02189284((Struct_ov008_02189284*)task->pBattleRecordsDialog_20_, &task->allocator_c_);
+        task->step_8_++;
         return;
     }
-    if (arg0->unknown_8_ == 1) {
-        if (func_ov008_0218936c((Struct_ov008_0218936c*)arg0->unknown_20_, var0->GetTickCount())) {
-            arg0->unknown_8_++;
+    if (task->step_8_ == 1) {
+        if (func_ov008_0218936c((Struct_ov008_0218936c*)task->pBattleRecordsDialog_20_, gameState->GetTickCount())) {
+            task->step_8_++;
         }
-        if (IsLocalWirelessPlayerDisconnected_0202c578(var3, 0)) {
-            func_ov008_0218b240(arg0->unknown_20_);
+        if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0)) {
+            func_ov008_0218b240(task->pBattleRecordsDialog_20_);
         }
-        int var5 = 0;
-        if (arg0->unknown_24_ >= 0 && arg0->unknown_24_ <= 3) {
-            var5 = 1;
+        int isPlayerIndex = 0;
+        if (task->protagonistObjectIndex_24_ >= 0 && task->protagonistObjectIndex_24_ <= 3) {
+            isPlayerIndex = 1;
         }
-        if (!var5) {
+        if (!isPlayerIndex) {
             return;
         }
-        if (var0->GetGameObjectByIndex(arg0->unknown_24_) != NULL && !IsLocalWirelessPlayerDisconnected_0202c578(var3, arg0->unknown_24_)) {
+        if (gameState->GetGameObjectByIndex(task->protagonistObjectIndex_24_) != NULL && !IsLocalWirelessPlayerDisconnected_0202c578(wireless, task->protagonistObjectIndex_24_)) {
             return;
         }
-        func_ov008_0218b240(arg0->unknown_20_);
+        func_ov008_0218b240(task->pBattleRecordsDialog_20_);
         return;
     }
-    if (arg0->unknown_8_ == 2) {
-        func_ov008_021894b8(arg0->unknown_20_);
-        arg0->unknown_8_++;
+    if (task->step_8_ == 2) {
+        func_ov008_021894b8(task->pBattleRecordsDialog_20_);
+        task->step_8_++;
         return;
     }
-    if (arg0->unknown_8_ != 3) {
+    if (task->step_8_ != 3) {
         return;
     }
     EnablePlayerControl_020397c0(GameState::GetInstance()->GetUnknownGameObject());
-    *(volatile unsigned int*)0x4000000 = (arg0->unknown_20_->unknown_14_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
-    arg0->unknown_20_ = NULL;
+    *(volatile unsigned int*)0x4000000 = (task->pBattleRecordsDialog_20_->savedMainScreenLayers_14_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
+    task->pBattleRecordsDialog_20_ = NULL;
     PopSubOverlay_020a1f4c(1);
-    func_ov017_021a9714(arg0);
+    func_ov017_021a9714(task);
     LoadFileTables_020a0c0c();
-    ClearFlags04((GameResources*)var1, 0x80);
-    arg0->unknown_1_ = 1;
+    ClearFlags04((GameResources*)gameResources, 0x80);
+    task->isFinished_1_ = 1;
 }

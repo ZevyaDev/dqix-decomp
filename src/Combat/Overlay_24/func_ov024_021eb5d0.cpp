@@ -319,7 +319,7 @@ extern "C" int func_ov024_021ea584(struct Struct_ov024_021ea4d0* arg0, int arg1,
 extern "C" void func_ov000_0215cd80(void* arg0);
 extern "C" int func_ov000_02156f98(void* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
 extern "C" int func_ov000_02156e30(void* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3);
-extern "C" int func_ov000_02156648(void* arg0, int arg1, int arg2, struct Struct_ov024_021eb5d0_5* arg3, struct Struct_ov024_021eaa50_2* arg4, struct Struct_ov024_021eb5d0_9* arg5, int arg6);
+extern "C" int RollActionHit_ov000_02156648(void* battle, int attackerIndex, int targetIndex, struct Struct_ov024_021eb5d0_5* target, struct Struct_ov024_021eaa50_2* actionData, struct Struct_ov024_021eb5d0_9* action, int isHitGuaranteed);
 int GetAttackBaseDamage(int*, int, int, int*, int*);
 extern "C" void func_ov024_021da550(int* arg0);
 extern "C" int func_ov024_021da55c(int* arg0, void* arg1, unsigned short arg2, unsigned short arg3, int arg4, struct Struct_ov024_021eaa50_2* arg5, int arg6);
@@ -704,7 +704,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
         }
         unsigned char var53 = 0;
         if (var46->unknown_4_.unknown_0_0_ == 0x79 && arg0->unknown_18_ == (var22 - 1)) var53 = 1;
-        if (func_ov000_02156648(arg0->unknown_10_, var3, var4, arg0->unknown_c_, var46, arg0->unknown_4_, var52) != 0) {
+        if (RollActionHit_ov000_02156648(arg0->unknown_10_, var3, var4, arg0->unknown_c_, var46, arg0->unknown_4_, var52) != 0) {
             int var54 = GetAttackBaseDamage((int*)arg0, var3, var4, (int*)var46, (int*)var21);
             func_ov024_021da550(&var0.unknown_0_);
             var45 = func_ov024_021da55c(&var0.unknown_0_, arg1, var3, var4, var22, var46, var54);

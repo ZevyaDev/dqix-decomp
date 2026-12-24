@@ -5,22 +5,22 @@
 #include <globaldefs.h>
 
 struct Struct_020236dc {
-    Vector3i unknown_0_;
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
-    unsigned char unknown_e_;
-    signed char unknown_f_;
-    unsigned char unknown_10_;
+    Vector3i position_0_;
+    unsigned char metatileIndex_c_;
+    unsigned char palette_d_;
+    unsigned char destinationObjIndex_e_;
+    signed char indexInGroup_f_;
+    unsigned char zoneGroupNumber_10_;
     unsigned char unknown_11_;
     unsigned char unknown_12_;
-    unsigned char unknown_13_;
-    unsigned char unknown_14_;
+    unsigned char followLineIndex_13_;
+    unsigned char memberIndex_14_;
     unsigned char unknown_15_[3];
 
     inline Struct_020236dc() {
         VectorizedMemset(this, 0, sizeof(Struct_020236dc));
-        unknown_f_     = -1;
-        unknown_14_ = 0xff;
+        indexInGroup_f_     = -1;
+        memberIndex_14_ = 0xff;
     }
 };
 

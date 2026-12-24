@@ -43,7 +43,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void func_ov000_0215fab0(struct Struct_ov000_0215fab0* arg0, unsigned char arg1);
-extern "C" void func_ov017_021b6f9c(struct Struct_ov017_021b88d0_3* arg0);
+extern "C" void TearDownBattle_ov017_021b6f9c(struct Struct_ov017_021b88d0_3* battleManager);
 
 // USA: func_ov017_021b88d0
 extern "C" ARM void func_ov017_021b88d0(struct Struct_ov017_021b88d0_3* arg0, int arg1, int arg2) {
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov017_021b88d0(struct Struct_ov017_021b88d0_3* arg0, in
             }
         }
     } else if (arg0->unknown_20_ == 0) {
-        func_ov017_021b6f9c(arg0);
+        TearDownBattle_ov017_021b6f9c(arg0);
         arg0->unknown_1_ = 1;
     }
 }

@@ -80,12 +80,12 @@ struct Struct_ov008_021843f8_2
     char unknown_0_[0x10];
     unsigned int unknown_10_0_ : 9;
     unsigned int unknown_11_1_ : 14;
-    unsigned int unknown_12_7_ : 9;
+    unsigned int clearAccoladeId_12_7_ : 9;
 };
 
 struct Struct_ov008_02187f6c
 {
-    unsigned char unknown_0_0_ : 1;
+    unsigned char gender_0_0_ : 1;
 };
 
 struct Struct_ov008_02187f6c_2
@@ -97,7 +97,7 @@ struct Struct_ov008_02187f6c_2
 struct Struct_ov008_02187f6c_3
 {
     char unknown_0_[LOW_REGION(0x144,0x150)];
-    Struct_ov008_02187f6c_2* unknown_150_;
+    Struct_ov008_02187f6c_2* pPartyMemberData_150_;
 };
 
 struct Struct_ov008_021842a0_2
@@ -109,7 +109,7 @@ struct Struct_ov008_021842a0_2
     Struct_02081870_2 unknown_130_;
 };
 
-extern "C" void func_ov008_02188408(Struct_ov008_021842a0_2* arg0, char* arg1, int arg2, Struct_ov008_021843f8_2* arg3);
+extern "C" void AppendListCompletionText_ov008_02188408(Struct_ov008_021842a0_2* battleRecords, char* buffer, int column, Struct_ov008_021843f8_2* clearRecords);
 
 // USA: func_ov008_02187f6c
 extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov008_021843f8_2* arg1)
@@ -138,7 +138,7 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
     #if defined(jpn)
             Struct_ov008_02187f6c_3* var1 = (Struct_ov008_02187f6c_3*)GameState::GetInstance()->GetProtagonist();
             char* var2 = arg0->unknown_b8_ + 0x780;
-            GetStringFromNAT(var2, gProfileTitlePathFormat_ov008_jpn_0218c0d5, arg1->unknown_12_7_, var1->unknown_150_->unknown_49c_.unknown_0_0_, 1);
+            GetStringFromNAT(var2, gProfileTitlePathFormat_ov008_jpn_0218c0d5, arg1->clearAccoladeId_12_7_, var1->pPartyMemberData_150_->unknown_49c_.gender_0_0_, 1);
             char var3[0x80];
             __clear(var3, sizeof(var3));
             func_02041f50(var2, var3);
@@ -158,11 +158,11 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
                 char var11[0x40];
                 __clear(var11, sizeof(var11));
                 __clear(var10, sizeof(var10));
-                sprintf(var11, gProfileTitlePathFormat_ov008_0218b465, var7->unknown_150_->unknown_49c_.unknown_0_0_);
-                sprintf(var10, gProfileTitleFileNameFormat_ov008_0218b47c, var7->unknown_150_->unknown_49c_.unknown_0_0_);
+                sprintf(var11, gProfileTitlePathFormat_ov008_0218b465, var7->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
+                sprintf(var10, gProfileTitleFileNameFormat_ov008_0218b47c, var7->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
                 void* var12 = ExtractFileFromGP2((const char*)(var11), (const char*)(var10), (unsigned int*)(&var9));
                 if (var12 != NULL)
-                    GetStringFromNAT((char*)(var8), (void*)(var12), var9, (short)arg1->unknown_12_7_);
+                    GetStringFromNAT((char*)(var8), (void*)(var12), var9, (short)arg1->clearAccoladeId_12_7_);
                 BackgroundLoader::RemoveLockGlobal();
                 int var13 = (0xa0 - func_020420e8(var8, 1)) / 2;
                 if (var13 < 0)
@@ -215,7 +215,7 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
 #if defined(jpn)
             Struct_ov008_02187f6c_3* var18 = (Struct_ov008_02187f6c_3*)GameState::GetInstance()->GetProtagonist();
             char* var19 = arg0->unknown_b8_ + 0x780;
-            GetStringFromNAT(var19, gProfileTitlePathFormat_ov008_jpn_0218c0d5, arg1->unknown_12_7_, var18->unknown_150_->unknown_49c_.unknown_0_0_, 1);
+            GetStringFromNAT(var19, gProfileTitlePathFormat_ov008_jpn_0218c0d5, arg1->clearAccoladeId_12_7_, var18->pPartyMemberData_150_->unknown_49c_.gender_0_0_, 1);
             char var20[0x80];
             __clear(var20, sizeof(var20));
             func_02041f50(var19, var20);
@@ -235,11 +235,11 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
             char var28[0x40];
             __clear(var28, sizeof(var28));
             __clear(var27, sizeof(var27));
-            sprintf(var28, gProfileTitlePathFormat_ov008_0218b465, var24->unknown_150_->unknown_49c_.unknown_0_0_);
-            sprintf(var27, gProfileTitleFileNameFormat_ov008_0218b47c, var24->unknown_150_->unknown_49c_.unknown_0_0_);
+            sprintf(var28, gProfileTitlePathFormat_ov008_0218b465, var24->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
+            sprintf(var27, gProfileTitleFileNameFormat_ov008_0218b47c, var24->pPartyMemberData_150_->unknown_49c_.gender_0_0_);
             void* var29 = ExtractFileFromGP2((const char*)(var28), (const char*)(var27), (unsigned int*)(&var26));
             if (var29 != NULL)
-                GetStringFromNAT((char*)(var25), (void*)(var29), var26, (short)arg1->unknown_12_7_);
+                GetStringFromNAT((char*)(var25), (void*)(var29), var26, (short)arg1->clearAccoladeId_12_7_);
             BackgroundLoader::RemoveLockGlobal();
             int var30 = (0xa0 - func_020420e8(var25, 1)) / 2;
             if (var30 < 0)
@@ -281,7 +281,7 @@ extern "C" ARM void func_ov008_02187f6c(Struct_ov008_021842a0_2* arg0, Struct_ov
     arg0->unknown_130_.unknown_b5_ = 1;
     arg0->unknown_130_.unknown_b6_ = 1;
     memset(arg0->unknown_b8_, 0, LOW_REGION(0x800,0x960));
-    func_ov008_02188408(arg0, arg0->unknown_b8_, 1, arg1);
+    AppendListCompletionText_ov008_02188408(arg0, arg0->unknown_b8_, 1, arg1);
     #if defined(jpn)
     OpenTextWindow_0205d304(&arg0->unknown_130_, arg0->unknown_b8_, 0, 0, 0, 0, 0);
 #else

@@ -22,41 +22,41 @@ struct Party_02048150;
 struct Struct_ov017_02192700_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
 };
 
 struct Struct_ov017_02192700_3 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 2;
+    unsigned short slotIndex_2_0_ : 2;
 };
 
 struct Struct_ov017_02192700_4 {
-    unsigned int unknown_0_;
+    unsigned int flags00_0_;
 #if defined(jpn)
     char unknown_4_[0x34e8 - 0x4];
-    Struct_ov017_02192700_3* unknown_36f8_;
+    Struct_ov017_02192700_3* pActiveZone_36f8_;
     char unknown_34ec_[0x3994 - 0x34ec];
 #else
     char unknown1_4_[0x36f8 - 0x4];
-    Struct_ov017_02192700_3* unknown_36f8_;
+    Struct_ov017_02192700_3* pActiveZone_36f8_;
     char unknown_36fc_[0x3bb4 - 0x36fc];
 #endif
-    Struct_ov017_02192700_2* unknown_3bb4_;
+    Struct_ov017_02192700_2* pDeadMemberMessageTask_3bb4_;
 };
 
 struct Struct_ov017_02192700_5 {
-    Object3D unknown_0_;
-    short unknown_ac_;
+    Object3D obj3D_0_;
+    short fallSpeed_ac_;
     char unknown_ae_[0xb2 - 0xae];
-    unsigned short unknown_b2_;
+    unsigned short moveSpeed_b2_;
     char unknown_b4_[0xc2 - 0xb4];
-    unsigned char unknown_c2_0_ : 4;
+    unsigned char touchingMemberMask_c2_0_ : 4;
 #if defined(jpn)
     char unknown1_c3_[0x180 - 0xc3];
 #else
     char unknown_c3_[0x18c - 0xc3];
 #endif
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
@@ -75,7 +75,7 @@ struct Struct_01ff91ac_18 {
 
 struct Struct_ov017_02192700 {
     char unknown_0_[0x8c];
-    unsigned char unknown_8c_[1];
+    unsigned char flags_8c_[1];
 };
 
 extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
@@ -112,114 +112,114 @@ static inline void inline_ov017_02192700_2(Struct_01ff91ac_18* arg0) {
 static inline void inline_ov017_02192700_3(Struct_ov017_02192700_4* arg0, Struct_ov017_02192700_5* arg1) {
     Struct_01ff91ac_18 var0;
     inline_ov017_02192700_2(&var0);
-    var0.unknown_2_ = arg1->unknown_0_.unknown_4_;
+    var0.unknown_2_ = arg1->obj3D_0_.unknown_4_;
     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var0);
 }
 
-// USA: func_ov017_02192700
-extern "C" ARM void func_ov017_02192700(Struct_ov017_02192700_4* arg0) {
-    if ((TestFlags00((GameResources*)(&arg0->unknown_0_), 0x20) != 0 && g_keyManager.TestKeysHeld(1) != 0) ||
-        TestFlags00((GameResources*)(&arg0->unknown_0_), 0x2000) != 0) {
+// USA: UpdateMemberContactsAndMonsterCollision_ov017_02192700
+extern "C" ARM void UpdateMemberContactsAndMonsterCollision_ov017_02192700(Struct_ov017_02192700_4* gameResources) {
+    if ((TestFlags00((GameResources*)(&gameResources->flags00_0_), 0x20) != 0 && g_keyManager.TestKeysHeld(1) != 0) ||
+        TestFlags00((GameResources*)(&gameResources->flags00_0_), 0x2000) != 0) {
         return;
     }
-    GameState* var0 = GameState::GetInstance();
-    LocalWireless_0202c1a4* var1 = func_0202ae18();
-    Struct_ov017_02192700* var2 = func_0205ec34();
-    Struct_ov017_02192700_5* var3 = (Struct_ov017_02192700_5*)var0->GetUnknownGameObject();
-    if (var3 == NULL) {
+    GameState* gameState = GameState::GetInstance();
+    LocalWireless_0202c1a4* wireless = func_0202ae18();
+    Struct_ov017_02192700* flagManager = func_0205ec34();
+    Struct_ov017_02192700_5* currentLeader = (Struct_ov017_02192700_5*)gameState->GetUnknownGameObject();
+    if (currentLeader == NULL) {
         return;
     }
-    unsigned short var4 = var3->unknown_0_.GetField06();
+    unsigned short zoneId = currentLeader->obj3D_0_.GetField06();
     GetActiveZones_02027ca4();
-    Struct_ov017_02192700_3* var5 = arg0->unknown_36f8_;
-    if (IsLocalWirelessOn_0202b7d8((int*)var1)) {
-        for (int var6 = 0; var6 <= 3; var6++) {
-            Struct_ov017_02192700_5* var7 = (Struct_ov017_02192700_5*)var0->GetPartyMemberByIndex(var6);
-            if (var7 == NULL || var7 == var3) {
+    Struct_ov017_02192700_3* activeZone = gameResources->pActiveZone_36f8_;
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
+        for (int i = 0; i <= 3; i++) {
+            Struct_ov017_02192700_5* member = (Struct_ov017_02192700_5*)gameState->GetPartyMemberByIndex(i);
+            if (member == NULL || member == currentLeader) {
                 continue;
             }
-            if (var4 != var7->unknown_0_.GetField06()) {
+            if (zoneId != member->obj3D_0_.GetField06()) {
                 continue;
             }
-            if ((var7->unknown_18c_ & 1) && var7->unknown_0_.GetInheritedAlpha() > 0) {
-                if (!func_ov017_02194140(var3, var7)) {
+            if ((member->memberFlags_18c_ & 1) && member->obj3D_0_.GetInheritedAlpha() > 0) {
+                if (!func_ov017_02194140(currentLeader, member)) {
                     continue;
                 }
-                GameState* var8 = GameState::GetInstance();
-                Struct_ov017_02192700_5* var9 = (Struct_ov017_02192700_5*)var8->GetPartyMemberByIndex(var7->unknown_0_.unknown_4_);
-                if (var9->unknown_0_.GetField06() != var7->unknown_0_.GetField06()) {
+                GameState* memberCheckGameState = GameState::GetInstance();
+                Struct_ov017_02192700_5* fetchedMember = (Struct_ov017_02192700_5*)memberCheckGameState->GetPartyMemberByIndex(member->obj3D_0_.unknown_4_);
+                if (fetchedMember->obj3D_0_.GetField06() != member->obj3D_0_.GetField06()) {
                     continue;
                 }
-                if (var9->unknown_0_.GetInheritedAlpha() <= 0) {
+                if (fetchedMember->obj3D_0_.GetInheritedAlpha() <= 0) {
                     continue;
                 }
-                if (var9->unknown_0_.GetAlphaScaleFactor() <= 0) {
+                if (fetchedMember->obj3D_0_.GetAlphaScaleFactor() <= 0) {
                     continue;
                 }
-                if (!var9->unknown_0_.IsVisible()) {
+                if (!fetchedMember->obj3D_0_.IsVisible()) {
                     continue;
                 }
-                if (IsFadeInOnMove_02039d68((unsigned char*)var9)) {
+                if (IsFadeInOnMove_02039d68((unsigned char*)fetchedMember)) {
                     continue;
                 }
-                Party_02048150* var10 = (Party_02048150*)GetParty_02010828(var8);
-                if (var10 == NULL) {
+                Party_02048150* party = (Party_02048150*)GetParty_02010828(memberCheckGameState);
+                if (party == NULL) {
                     continue;
                 }
-                if (IsInParty_02086ef0(var10, var7->unknown_0_.unknown_4_)) {
+                if (IsInParty_02086ef0(party, member->obj3D_0_.unknown_4_)) {
                     continue;
                 }
-                Struct_ov017_02192700_4* var11 = inline_ov017_02192700();
-                if (var11->unknown_3bb4_->unknown_2_ == 0) {
-                    func_ov017_021c316c(var11->unknown_3bb4_, var7->unknown_0_.unknown_4_ & 0xff);
+                Struct_ov017_02192700_4* gameResources = inline_ov017_02192700();
+                if (gameResources->pDeadMemberMessageTask_3bb4_->isQueued_2_ == 0) {
+                    func_ov017_021c316c(gameResources->pDeadMemberMessageTask_3bb4_, member->obj3D_0_.unknown_4_ & 0xff);
                 }
                 continue;
             }
-            if (func_ov017_0218d4ec(arg0, var7->unknown_0_.unknown_4_) &&
-                func_0206dfb0((int)var2, var2->unknown_8c_, 0x799) &&
-                func_ov017_02194140(var3, var7)) {
-                inline_ov017_02192700_3((Struct_ov017_02192700_4*)GetGameResources(), var7);
+            if (func_ov017_0218d4ec(gameResources, member->obj3D_0_.unknown_4_) &&
+                func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x799) &&
+                func_ov017_02194140(currentLeader, member)) {
+                inline_ov017_02192700_3((Struct_ov017_02192700_4*)GetGameResources(), member);
             }
-            if (GetFollowedObjectIndex_02039860(var7) >= 0) {
+            if (GetFollowedObjectIndex_02039860(member) >= 0) {
                 continue;
             }
-            if (!var7->unknown_0_.IsVisible()) {
+            if (!member->obj3D_0_.IsVisible()) {
                 continue;
             }
-            int var12 = var7->unknown_0_.unknown_4_;
-            if (func_ov017_02194140(var3, var7)) {
-                if (!(var3->unknown_c2_0_ & (1 << var12))) {
-                    var3->unknown_c2_0_ |= 1 << var12;
-                    var3->unknown_b2_ = 0;
+            int objectIndex = member->obj3D_0_.unknown_4_;
+            if (func_ov017_02194140(currentLeader, member)) {
+                if (!(currentLeader->touchingMemberMask_c2_0_ & (1 << objectIndex))) {
+                    currentLeader->touchingMemberMask_c2_0_ |= 1 << objectIndex;
+                    currentLeader->moveSpeed_b2_ = 0;
                 }
             } else {
-                var3->unknown_c2_0_ &= ~(1 << var12);
+                currentLeader->touchingMemberMask_c2_0_ &= ~(1 << objectIndex);
             }
         }
     }
-    if (!IsLocalWirelessOn_0202b7d8((int*)var1) || !GetOwnProtagonistObjectIndex_0202c1a4(var1)) {
-        for (int var13 = 0x70; var13 <= 0x9f; var13++) {
-            Struct_ov017_02192700_5* var14 = (Struct_ov017_02192700_5*)GameState::GetInstance()->GetMaybeFieldMonsterByIndex(var13);
-            if (var14 == NULL || var14->unknown_0_.unknown_2_ < 0) {
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || !GetOwnProtagonistObjectIndex_0202c1a4(wireless)) {
+        for (int monsterIndex = 0x70; monsterIndex <= 0x9f; monsterIndex++) {
+            Struct_ov017_02192700_5* monster = (Struct_ov017_02192700_5*)GameState::GetInstance()->GetMaybeFieldMonsterByIndex(monsterIndex);
+            if (monster == NULL || monster->obj3D_0_.unknown_2_ < 0) {
                 continue;
             }
-            Vector3i var15 = var14->unknown_0_.position_;
-            var15.y -= var14->unknown_ac_;
-            if (var15.y < -0x1e000) {
-                var15.y = 0x1e000;
+            Vector3i position = monster->obj3D_0_.position_;
+            position.y -= monster->fallSpeed_ac_;
+            if (position.y < -0x1e000) {
+                position.y = 0x1e000;
             }
-            var14->unknown_0_.position_ = var15;
-            if (var14->unknown_0_.GetField06() == var3->unknown_0_.GetField06()) {
-                UpdateGameObjectCollision_ov017_0219344c(var14, 0, 0, 0, 0, 0);
+            monster->obj3D_0_.position_ = position;
+            if (monster->obj3D_0_.GetField06() == currentLeader->obj3D_0_.GetField06()) {
+                UpdateGameObjectCollision_ov017_0219344c(monster, 0, 0, 0, 0, 0);
             }
         }
-    } else if (var5 != NULL) {
-        for (int var16 = 0; var16 <= 12; var16++) {
-            Struct_ov017_02192700_5* var17 = (Struct_ov017_02192700_5*)GameState::GetInstance()->GetMaybeFieldMonsterByIndex(var16 + (var5->unknown_2_0_ * 12 + 0x70));
-            if (var17 == NULL || var17->unknown_0_.unknown_2_ < 0) {
+    } else if (activeZone != NULL) {
+        for (int i = 0; i <= 12; i++) {
+            Struct_ov017_02192700_5* monster = (Struct_ov017_02192700_5*)GameState::GetInstance()->GetMaybeFieldMonsterByIndex(i + (activeZone->slotIndex_2_0_ * 12 + 0x70));
+            if (monster == NULL || monster->obj3D_0_.unknown_2_ < 0) {
                 continue;
             }
-            UpdateGameObjectCollision_ov017_0219344c(var17, 0, 0, 0, 0, 0);
+            UpdateGameObjectCollision_ov017_0219344c(monster, 0, 0, 0, 0, 0);
         }
     }
 }

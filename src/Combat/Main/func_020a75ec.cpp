@@ -48,7 +48,7 @@ struct Struct_02010604;
 struct Struct_02015ef4;
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void func_020332ac(Struct_020a75ec*);
-extern "C" void func_020a78dc(Struct_020a75ec*);
+extern "C" void UpdateShipMovementFromInput_020a78dc(Struct_020a75ec*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void* GetParty_02010828(GameState*);
 extern "C" void* func_020100bc(GameState*);
@@ -72,7 +72,7 @@ extern "C" ARM void func_020a75ec(Struct_020a75ec* arg0) {
     short var2 = arg0->unknown_b4_;
     func_020332ac(arg0);
     arg0->unknown_b4_ = var2;
-    func_020a78dc(arg0);
+    UpdateShipMovementFromInput_020a78dc(arg0);
     arg0->swayAngle_13c_ += var0->GetTickCount() * 364;
     arg0->swayOffset_140_ = g_fixSinCosTable[((arg0->swayAngle_13c_ >> 4) * 2 + 1)] >> 4;
     if (var1->currentZoneID_ != 10000) return;

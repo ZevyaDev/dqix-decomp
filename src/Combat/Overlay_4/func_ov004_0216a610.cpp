@@ -11,8 +11,8 @@ struct MenuGrid_ov004_02153e20 {
     unsigned short rowCount_24_;
     unsigned short columnCount_26_;
     char unknown_28_[0x34];
-    short unknown_5c_;
-    short unknown_5e_;
+    short page_5c_;
+    short pageCount_5e_;
 };
 
 class Struct_ov004_0216a610_4 {
@@ -79,8 +79,8 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
         return 0;
     }
     struct MenuGrid_ov004_02153e20* var1 = func_ov023_021f6524(arg0, 0x64);
-    short var2 = var1->unknown_5c_;
-    short var3 = var1->unknown_5e_;
+    short var2 = var1->page_5c_;
+    short var3 = var1->pageCount_5e_;
     int var4;
     for (var4 = 0; var4 < 8; var4++) {
         Struct_ov004_0216a610_4* var5 = func_ov004_02168a6c(arg0, var4 + 0xc8);

@@ -6,14 +6,14 @@ extern "C" {
     void UpdateZoneLoadTask_ov017_0219e384(void*, void*);
     void func_ov017_021bb1a4(void*, void*);
     void UpdateTalkTask_ov017_021b8e8c(void*, void*);
-    void func_ov017_021ab280(void*, void*);
+    void UpdateDoorZoneChangeTask_ov017_021ab280(void*, void*);
     void UpdateBattleManager_ov017_021b790c(void*, void*);
     void UpdateFieldMenuTask_ov017_021a5600(void*, void*);
     void func_ov017_021bf534(void*, void*);
     void func_ov017_021bacd8(void*, void*);
     void func_ov017_021ba998(void*, void*);
     void func_ov003_0217e3b8(void*, void*);
-    void func_ov017_021b2ce8(void*, void*);
+    void UpdateShopTask_ov017_021b2ce8(void*, void*);
     void UpdatePartyMemberModelLoadTask_ov017_021b2fac(void*, void*);
     void func_ov017_021b58b8(void*, void*);
     void UpdateBattleTransitionTask_ov017_021b6290(void*, void*);
@@ -32,20 +32,20 @@ extern "C" {
     void UpdateBattleRecordsTask_ov017_021c0850(void*, void*);
     void UpdateInnReceptionTask_ov003_0217ef58(void*, void*);
     void UpdateKrakPotTask_ov017_021b1564(void*, void*);
-    void func_ov017_021b1e24(void*, void*);
+    void UpdateWirelessTask_ov017_021b1e24(void*, void*);
     void UpdateMenuTask_ov017_021b228c(void*, void*);
-    void func_ov017_021c1404(void*, void*);
+    void UpdateAbbeyTask_ov017_021c1404(void*, void*);
     void func_ov017_021c17fc(void*, void*);
     void func_ov017_021c16cc(void*, void*);
     void func_ov017_021bdc34(void*, void*);
     void UpdateGrottoDiscoveryTask_ov017_021be0c4(void*, void*);
-    void func_ov017_021bec00(void*, void*);
+    void UpdateGrottoNamePopupTask_ov017_021bec00(void*, void*);
     void UpdateStopFollowingTreasureMapTask_ov017_021bf014(void*, void*);
     void UpdateGrottoBossIntroTask_ov004_0216fa3c(void*, void*);
     void func_ov017_021c1af0(void*, void*);
     void UpdateStarflightStopMenuTask_ov017_021a86d0(void*, void*);
     void func_ov017_021a9454(void*, void*);
-    void func_ov017_021a9768(void*, void*);
+    void UpdateBattleRecordsDialogTask_ov017_021a9768(void*, void*);
     void func_ov017_021a9bf8(void*, void*);
     void func_ov017_021aa1ac(void*, void*);
     void UpdateArrivalEffectTask_ov017_021a6648(void*, void*);
@@ -120,7 +120,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021bb1a4(task, queue);
         break;
     case 18:
-        func_ov017_021b2ce8(task, queue);
+        UpdateShopTask_ov017_021b2ce8(task, queue);
         break;
     case 19:
         UpdatePartyMemberModelLoadTask_ov017_021b2fac(task, queue);
@@ -147,7 +147,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021aa59c(task, queue);
         break;
     case 6:
-        func_ov017_021ab280(task, queue);
+        UpdateDoorZoneChangeTask_ov017_021ab280(task, queue);
         break;
     case 28:
         UpdateEvacTask_ov017_021abba8(task, queue);
@@ -189,13 +189,13 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateKrakPotTask_ov017_021b1564(task, queue);
         break;
     case 44:
-        func_ov017_021b1e24(task, queue);
+        UpdateWirelessTask_ov017_021b1e24(task, queue);
         break;
     case 45:
         UpdateMenuTask_ov017_021b228c(task, queue);
         break;
     case 46:
-        func_ov017_021c1404(task, queue);
+        UpdateAbbeyTask_ov017_021c1404(task, queue);
         break;
     case 47:
         func_ov017_021c17fc(task, queue);
@@ -213,7 +213,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021a9bf8(task, queue);
         break;
     case 52:
-        func_ov017_021bec00(task, queue);
+        UpdateGrottoNamePopupTask_ov017_021bec00(task, queue);
         break;
     case 53:
         UpdateStopFollowingTreasureMapTask_ov017_021bf014(task, queue);
@@ -231,7 +231,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021a9454(task, queue);
         break;
     case 58:
-        func_ov017_021a9768(task, queue);
+        UpdateBattleRecordsDialogTask_ov017_021a9768(task, queue);
         break;
     case 60:
         func_ov017_021aa1ac(task, queue);

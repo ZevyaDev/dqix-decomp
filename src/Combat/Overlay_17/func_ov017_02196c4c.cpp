@@ -54,102 +54,102 @@ struct Struct_ov017_02196c4c {
 #else
     unsigned char unknown1_0_[0x36f8];
 #endif
-    unsigned short* unknown_36f8_;
-    void* unknown_36fc_;
+    unsigned short* pActiveZone_36f8_;
+    void* pTaskQueue_36fc_;
     unsigned char unknown_3700_[0x3718 - 0x3700];
-    void* unknown_3718_;
+    void* pBattleManager_3718_;
 };
 
 struct Struct_ov017_02196c4c_2 {
     unsigned char unknown_0_[3];
-    unsigned char unknown_3_;
+    unsigned char isRunning_3_;
 };
 
 struct Struct_ov017_02196c4c_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned char protagonistObjectIndex_1_;
+    unsigned short monsterIndex_2_;
+    unsigned short battleId_4_;
     unsigned char unknown_6_[2];
     int unknown_8_;
     unsigned char unknown_c_;
     unsigned char unknown_d_;
-    unsigned char unknown_e_;
-    unsigned char unknown_f_;
-    unsigned short unknown_10_;
-    unsigned char unknown_12_;
+    unsigned char isShipEncounter_e_;
+    unsigned char surpriseSide_f_;
+    unsigned short encounterGroupId_10_;
+    unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
     int unknown_14_;
 };
 
-// USA: func_ov017_02196c4c
-extern "C" ARM int func_ov017_02196c4c(Struct_ov017_02196c4c* arg0) {
+// USA: TryStartShipEncounter_ov017_02196c4c
+extern "C" ARM int TryStartShipEncounter_ov017_02196c4c(Struct_ov017_02196c4c* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_02196c4c_396=0x180, Enum_ov017_02196c4c_10132=0x27d4};
 #else
  enum {Enum_ov017_02196c4c_396=0x18c, Enum_ov017_02196c4c_10132=0x2794};
 #endif
-    GameState* var0 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
     func_0202ae18();
-    unsigned char* var1 = GetZone3D_02012fe4();
-    unsigned short* var2 = arg0->unknown_36f8_;
-    GameObject* var3 = var0->GetUnknownGameObject();
-    void* var4 = func_0200ffc0((struct Struct_0200ffc0*)var0);
-    LightingManager* var5;
-    Struct_ov017_02196c4c_2* var6 = (Struct_ov017_02196c4c_2*)GetGameResources()->unknown_ptr_array_371c[6];
-    unsigned char* var7 = func_0205ec34();
-    var5 = LightingManager::GetInstance();
+    unsigned char* zone = GetZone3D_02012fe4();
+    unsigned short* activeZone = gameResources->pActiveZone_36f8_;
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    void* ship = func_0200ffc0((struct Struct_0200ffc0*)gameState);
+    LightingManager* lightingManager;
+    Struct_ov017_02196c4c_2* eventTask = (Struct_ov017_02196c4c_2*)GetGameResources()->unknown_ptr_array_371c[6];
+    unsigned char* flagManager = func_0205ec34();
+    lightingManager = LightingManager::GetInstance();
 
-    if (IsQueueEmpty_02046b08((void**)arg0->unknown_36fc_) == 0) {
-        return GetQueueHeadType_02046b24((struct QueueNode_02015438**)arg0->unknown_36fc_) == 0x45 ? 0 : 2;
+    if (IsQueueEmpty_02046b08((void**)gameResources->pTaskQueue_36fc_) == 0) {
+        return GetQueueHeadType_02046b24((struct QueueNode_02015438**)gameResources->pTaskQueue_36fc_) == 0x45 ? 0 : 2;
     }
-    if (var2 == NULL) {
+    if (activeZone == NULL) {
         return 2;
     }
-    if (func_02053cdc((int*)var3)) {
+    if (func_02053cdc((int*)currentLeader)) {
         return 2;
     }
-    if (*(unsigned int*)((unsigned char*)var3 + Enum_ov017_02196c4c_396) & 1) {
+    if (*(unsigned int*)((unsigned char*)currentLeader + Enum_ov017_02196c4c_396) & 1) {
         return 2;
     }
-    if (TestFlags04((GameResources*)arg0, 0x10)) {
+    if (TestFlags04((GameResources*)gameResources, 0x10)) {
         return 2;
     }
-    if (var6->unknown_3_ != 0) {
+    if (eventTask->isRunning_3_ != 0) {
         return 2;
     }
-    if (func_02039760(var3) != 0) {
+    if (func_02039760(currentLeader) != 0) {
         return 0;
     }
-    if (*var2 != 10000) {
+    if (*activeZone != 10000) {
         return 0;
     }
-    if (!func_0206dfb0((int)var7, var7 + 0x8c, 0x2b)) {
-        return 0;
-    }
-
-    int var8 = 0;
-    if (*(int*)(var1 + Enum_ov017_02196c4c_10132) <= 0) {
-        var8 = 1;
-        *(int*)(var1 + Enum_ov017_02196c4c_10132) = NextRandomBetween(GetBTRandom(), 0x1e, 0x64);
-    }
-    if (var8 == 0) {
+    if (!func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x2b)) {
         return 0;
     }
 
-    ResetBattleManager_ov017_021b6f18(arg0->unknown_3718_);
-    Struct_ov017_02196c4c_3 var9;
-    func_ov017_02196c08((unsigned char*)&var9);
-    var9.unknown_0_ = 1;
-    var9.unknown_1_ = GetProtagonistObjectIndex_020100a8(var0);
-    var9.unknown_4_ = func_ov017_021a1a20();
-    var9.unknown_2_ = 0xffff;
-    var9.unknown_e_ = 1;
-    var9.unknown_10_ = func_0204be3c((struct Struct_0204be3c*)func_02033fa0(var4));
-    var9.unknown_f_ = RollSurpriseSide_ov017_021970a0(0);
-    SetTreasureMapBossFlags_ov017_021b6e70(&var9, var9.unknown_2_);
-    var9.unknown_12_ = var5->timeOfDayIndex_;
-    ApplyBattleRequest_ov017_021b7104(arg0->unknown_3718_, &var9);
-    AppendToQueue_020469b4((struct Queue_0201bdac_2*)arg0->unknown_36fc_, (struct QueueNode_0201bdac*)arg0->unknown_3718_);
+    int isEncounterDue = 0;
+    if (*(int*)(zone + Enum_ov017_02196c4c_10132) <= 0) {
+        isEncounterDue = 1;
+        *(int*)(zone + Enum_ov017_02196c4c_10132) = NextRandomBetween(GetBTRandom(), 0x1e, 0x64);
+    }
+    if (isEncounterDue == 0) {
+        return 0;
+    }
+
+    ResetBattleManager_ov017_021b6f18(gameResources->pBattleManager_3718_);
+    Struct_ov017_02196c4c_3 request;
+    func_ov017_02196c08((unsigned char*)&request);
+    request.unknown_0_ = 1;
+    request.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(gameState);
+    request.battleId_4_ = func_ov017_021a1a20();
+    request.monsterIndex_2_ = 0xffff;
+    request.isShipEncounter_e_ = 1;
+    request.encounterGroupId_10_ = func_0204be3c((struct Struct_0204be3c*)func_02033fa0(ship));
+    request.surpriseSide_f_ = RollSurpriseSide_ov017_021970a0(0);
+    SetTreasureMapBossFlags_ov017_021b6e70(&request, request.monsterIndex_2_);
+    request.timeOfDayIndex_12_ = lightingManager->timeOfDayIndex_;
+    ApplyBattleRequest_ov017_021b7104(gameResources->pBattleManager_3718_, &request);
+    AppendToQueue_020469b4((struct Queue_0201bdac_2*)gameResources->pTaskQueue_36fc_, (struct QueueNode_0201bdac*)gameResources->pBattleManager_3718_);
     return 1;
 }

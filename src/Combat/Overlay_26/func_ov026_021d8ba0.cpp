@@ -249,7 +249,7 @@ void func_ov000_0216258c( BattleScene_ov000_02160da0*);
 void func_ov026_021db3d8( BattleScene_ov000_02160da0*);
 int IsNotLocalWirelessGuest_0202c508(int*);
 void func_ov000_02175be4(void*);
-void func_ov026_021db5a4( BattleScene_ov000_02160da0*);
+void UpdateCoOpDeGraceIntro_ov026_021db5a4( BattleScene_ov000_02160da0*);
 void func_ov026_021dbba8( BattleScene_ov000_02160da0*);
 void func_ov000_0217457c(void*, int);
 unsigned char func_ov026_021dd3dc(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*);
@@ -262,8 +262,8 @@ void RemoveEffectResource_02057f00(void*, int);
 void func_ov000_02168144( BattleScene_ov000_02160da0*);
 void func_ov000_0215d588(Struct_ov000_02161e30*);
 void QueueTurnProcessingLoad_ov000_02160da0( BattleScene_ov000_02160da0*);
-void func_ov026_021dc440(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, int);
-int func_ov026_021dc040(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
+void LoadPartyLineupScene_ov026_021dc440(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, int);
+int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
 void func_ov000_02163894( BattleScene_ov000_02160da0*);
 void func_ov000_02163928( BattleScene_ov000_02160da0*);
 }
@@ -1122,7 +1122,7 @@ state1:
                 battleScene->unknown_774a_ = 1;
                 isCommandInputDone = 0;
             }
-            func_ov026_021db5a4(battleScene);
+            UpdateCoOpDeGraceIntro_ov026_021db5a4(battleScene);
             if ((battleScene->unknown_54d2_ & 0x200) || battleScene->unknown_7712_ > 0) {
                 isCommandInputDone = 0;
             }
@@ -1343,13 +1343,13 @@ state1:
             return;
         }
         func_ov000_021637c8(battleScene);
-        func_ov026_021dc440((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, 0);
-        func_ov026_021dc040((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_);
+        LoadPartyLineupScene_ov026_021dc440((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, 0);
+        UpdatePartyLineupScene_ov026_021dc040((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_);
         func_ov000_02163894(battleScene);
         battleScene->step_eac_ = 7;
     } else if (battleScene->step_eac_ == 7) {
         func_ov000_02163928(battleScene);
-        if (func_ov026_021dc040((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_) != 0) {
+        if (UpdatePartyLineupScene_ov026_021dc040((SafeAllocator*)(battleScene->unknown_30_), battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_) != 0) {
             battleScene->step_eac_ = 0;
         }
     }

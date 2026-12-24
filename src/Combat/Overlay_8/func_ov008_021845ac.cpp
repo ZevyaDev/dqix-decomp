@@ -11,7 +11,6 @@
 #define data_ov015_02194160 data_ov015_02194ca0
 #define data_ov015_02194167 data_ov015_02194ca7
 #define func_ov008_0218aee4 func_ov008_0218bb50
-#define func_ov014_021886f8 func_ov014_021895c8
 #else
 #define R(j,u) (u)
 #endif
@@ -58,13 +57,13 @@ struct Struct_ov009_02186e00_2 {
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     Struct_01ff8b48_13 unknown_a0_;
     char* unknown_b8_;
     char unknown_bc_[0x14];
@@ -93,14 +92,14 @@ struct Struct_ov008_021842a0_2 {
     short unknown_b16_;
     int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
-    int unknown_b24_;
+    int loadTaskId_b20_;
+    int isSubScreenOnly_b24_;
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
     unsigned char unknown_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
-    void* unknown_b34_;
+    void* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* unknown_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
@@ -108,9 +107,9 @@ struct Struct_ov008_021842a0_2 {
 
 struct MessageWindow_02021b84 {
     char unknown_0_[R(0x228, 0x2d8)];
-    void* unknown_2d8_;
-    void* unknown_2dc_;
-    void* unknown_2e0_;
+    void* pSpriteSet_2d8_;
+    void* pSprites_2dc_;
+    void* pAnimationList_2e0_;
 };
 
 struct MessageWindow_02045cac;
@@ -134,50 +133,50 @@ void ResetTextWindowManager_0205d048(Struct_02081870_2* windowManager);
 void* GetZone3D_02012fe4();
 }
 
-// USA: func_ov008_021845ac
-extern "C" ARM void func_ov008_021845ac(Struct_ov008_021842a0_2* arg0)
+// USA: DestroyBattleRecords_ov008_021845ac
+extern "C" ARM void DestroyBattleRecords_ov008_021845ac(Struct_ov008_021842a0_2* battleRecords)
 {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_b20_ >= 0)
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (battleRecords->loadTaskId_b20_ >= 0)
     {
-        var0->RemoveTask(arg0->unknown_b20_);
-        arg0->unknown_b20_ = -1;
+        backgroundLoader->RemoveTask(battleRecords->loadTaskId_b20_);
+        battleRecords->loadTaskId_b20_ = -1;
     }
-    if (arg0->unknown_730_ != NULL)
-        ((OBJSpriteSet*)(arg0->unknown_730_))->Destroy();
-    if (arg0->unknown_73c_ != NULL)
-        ((OBJSpriteSet*)(arg0->unknown_73c_))->Destroy();
-    if (arg0->pAccoladeDisplay_b08_ != NULL)
-        DestroyAccoladeDisplay_ov023_021eb26c(arg0->pAccoladeDisplay_b08_);
-    MessageWindow_02021b84* var1 = GetMessageWindow_020421a0();
-    ClearMessageGlyphs_02045cac((MessageWindow_02045cac*)var1);
-    ResetMessageWindow_02043204((char*)var1);
-    CloseMessageWindow_02043124(var1);
-    var1->unknown_2d8_ = NULL;
-    var1->unknown_2dc_ = NULL;
-    var1->unknown_2e0_ = NULL;
-    Struct_ov003_021594c4* var2[3] = {&arg0->unknown_d0_[0], &arg0->unknown_d0_[1], &arg0->unknown_d0_[2]};
-    for (int var3 = 0; var3 < 3; var3++)
+    if (battleRecords->unknown_730_ != NULL)
+        ((OBJSpriteSet*)(battleRecords->unknown_730_))->Destroy();
+    if (battleRecords->unknown_73c_ != NULL)
+        ((OBJSpriteSet*)(battleRecords->unknown_73c_))->Destroy();
+    if (battleRecords->pAccoladeDisplay_b08_ != NULL)
+        DestroyAccoladeDisplay_ov023_021eb26c(battleRecords->pAccoladeDisplay_b08_);
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    ClearMessageGlyphs_02045cac((MessageWindow_02045cac*)messageWindow);
+    ResetMessageWindow_02043204((char*)messageWindow);
+    CloseMessageWindow_02043124(messageWindow);
+    messageWindow->pSpriteSet_2d8_ = NULL;
+    messageWindow->pSprites_2dc_ = NULL;
+    messageWindow->pAnimationList_2e0_ = NULL;
+    Struct_ov003_021594c4* bgLayers[3] = {&battleRecords->unknown_d0_[0], &battleRecords->unknown_d0_[1], &battleRecords->unknown_d0_[2]};
+    for (int i = 0; i < 3; i++)
     {
-        Struct_ov003_021594c4* var4 = var2[var3];
-        ((BGLayer*)((BGLayer_0204b010*)var4))->PrepareIndexBuffer((void*)(0));
-        ((BGLayer*)(var4))->CleanIndexBufferCache((const void*)(0));
-        ((BGLayer*)(var4))->UploadIndexBuffer((const void*)(0));
-        ((BGLayer*)((BGLayer_02020cb8_3*)var4))->MaybeDestroy();
+        Struct_ov003_021594c4* bgLayer = bgLayers[i];
+        ((BGLayer*)((BGLayer_0204b010*)bgLayer))->PrepareIndexBuffer((void*)(0));
+        ((BGLayer*)(bgLayer))->CleanIndexBufferCache((const void*)(0));
+        ((BGLayer*)(bgLayer))->UploadIndexBuffer((const void*)(0));
+        ((BGLayer*)((BGLayer_02020cb8_3*)bgLayer))->MaybeDestroy();
     }
     func_020ca458(0, (void*)0x06000000, GetMainBGAssignedVRAMSize());
-    ResetTextWindowManager_0205d048(&arg0->unknown_130_);
-    arg0->obj3D_790_.Destroy();
-    arg0->unknown_b8_ = NULL;
-    arg0->unknown_72c_ = NULL;
-    SafeAllocator* var5[8] = {&arg0->unknown_0_,      &arg0->unknown_14_, &arg0->unknown_28_,
-                                    &arg0->unknown_3c_, &arg0->unknown_50_,       &arg0->unknown_64_,
-                                    &arg0->unknown_78_,  &arg0->unknown_8c_};
-    for (int var6 = 0; var6 < 7; var6++)
-        var5[var6]->Destroy();
-    if (arg0->unknown_b13_ == 0)
+    ResetTextWindowManager_0205d048(&battleRecords->unknown_130_);
+    battleRecords->obj3D_790_.Destroy();
+    battleRecords->unknown_b8_ = NULL;
+    battleRecords->unknown_72c_ = NULL;
+    SafeAllocator* allocators[8] = {&battleRecords->unknown_0_,      &battleRecords->subBGAllocator_14_, &battleRecords->unknown_28_,
+                                    &battleRecords->spriteAllocator_3c_, &battleRecords->subSpriteAllocator_50_,       &battleRecords->unknown_64_,
+                                    &battleRecords->workAllocator_78_,  &battleRecords->accoladeTableAllocator_8c_};
+    for (int i = 0; i < 7; i++)
+        allocators[i]->Destroy();
+    if (battleRecords->unknown_b13_ == 0)
     {
-        if (arg0->unknown_b24_ == 0)
+        if (battleRecords->isSubScreenOnly_b24_ == 0)
         {
             func_02017d68(GetZone3D_02012fe4());
         }

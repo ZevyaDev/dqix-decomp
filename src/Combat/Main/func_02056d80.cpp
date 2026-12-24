@@ -21,8 +21,8 @@ struct Struct_020546c8 {
     SignedAllocatorList unknown_74_;
     SignedAllocatorList unknown_80_[3];
     SignedAllocatorList unknown_a4_;
-    SignedAllocatorList unknown_b0_[4];
-    unsigned char unknown_e0_[12];
+    SignedAllocatorList colorKeyLists_b0_[4];
+    unsigned char angleKeyList_e0_[12];
     SignedAllocatorList unknown_ec_[4];
     SignedAllocatorList keyframes_11c_;
 };
@@ -113,28 +113,28 @@ extern "C" ARM void func_02056d80(Struct_02056d80_4* arg0) {
     arg0->unknown_118_[0] = var1->unknown_0_->unknown_4_;
     if (var0->unknown_10_[0] > 1) {
         arg0->unknown_5c_[0] = 1;
-        var2 = (Struct_020557a4*)arg0->unknown_30_->unknown_b0_[0].GetNthElement(1);
+        var2 = (Struct_020557a4*)arg0->unknown_30_->colorKeyLists_b0_[0].GetNthElement(1);
         if (var2) arg0->unknown_4c_[0] = func_020578e8(var1, var2);
     }
     var1 = (Struct_020557a4*)arg0->unknown_30_->unknown_ec_[1].ElementAfter(0);
     arg0->unknown_118_[1] = var1->unknown_0_->unknown_4_;
     if (var0->unknown_10_[1] > 1) {
         arg0->unknown_5c_[1] = 1;
-        var2 = (Struct_020557a4*)arg0->unknown_30_->unknown_b0_[1].GetNthElement(1);
+        var2 = (Struct_020557a4*)arg0->unknown_30_->colorKeyLists_b0_[1].GetNthElement(1);
         if (var2) arg0->unknown_4c_[1] = func_020578e8(var1, var2);
     }
     var1 = (Struct_020557a4*)arg0->unknown_30_->unknown_ec_[2].ElementAfter(0);
     arg0->unknown_118_[2] = var1->unknown_0_->unknown_4_;
     if (var0->unknown_10_[2] > 1) {
         arg0->unknown_5c_[2] = 1;
-        var2 = (Struct_020557a4*)arg0->unknown_30_->unknown_b0_[2].GetNthElement(1);
+        var2 = (Struct_020557a4*)arg0->unknown_30_->colorKeyLists_b0_[2].GetNthElement(1);
         if (var2) arg0->unknown_4c_[2] = func_020578e8(var1, var2);
     }
     var1 = (Struct_020557a4*)arg0->unknown_30_->unknown_ec_[3].ElementAfter(0);
     arg0->unknown_118_[3] = var1->unknown_0_->unknown_4_;
     if (var0->unknown_10_[3] > 1) {
         arg0->unknown_5c_[3] = 1;
-        var2 = (Struct_020557a4*)arg0->unknown_30_->unknown_b0_[3].GetNthElement(1);
+        var2 = (Struct_020557a4*)arg0->unknown_30_->colorKeyLists_b0_[3].GetNthElement(1);
         if (var2) arg0->unknown_4c_[3] = func_020578e8(var1, var2);
     }
     Struct_02056d80_7* var3 = (Struct_02056d80_7*)func_020550a8(arg0->unknown_30_);

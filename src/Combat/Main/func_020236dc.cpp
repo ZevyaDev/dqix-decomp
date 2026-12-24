@@ -100,36 +100,36 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
             if (var12) continue;
         }
         Struct_020236dc* var13 = &var7.unknown_0_[var7.unknown_4_];
-        var13->unknown_14_ = var8;
+        var13->memberIndex_14_ = var8;
         ++var7.unknown_4_;
         var13->unknown_11_ = var9->unknown_1b2_ && !func_02046708(var5, 0x80000) ? 1 : 0;
         var13->unknown_12_ = var2 ? var2->obj3D_.GetField06() == var9->obj3D_.GetField06() : 0;
         if (var9->memberFlags_18c_ & 0x10) {
-            GetPartyMemberMinimapMarkerPosition_02053f58((Struct_020236dc_7*)var9, &var13->unknown_0_.x, &var13->unknown_0_.z);
-            var13->unknown_10_ = GetPartyMemberMinimapZoneGroupNumber_02053f74(var9);
-            var13->unknown_f_ = arg1[var13->unknown_10_];
-            ++arg1[var13->unknown_10_];
+            GetPartyMemberMinimapMarkerPosition_02053f58((Struct_020236dc_7*)var9, &var13->position_0_.x, &var13->position_0_.z);
+            var13->zoneGroupNumber_10_ = GetPartyMemberMinimapZoneGroupNumber_02053f74(var9);
+            var13->indexInGroup_f_ = arg1[var13->zoneGroupNumber_10_];
+            ++arg1[var13->zoneGroupNumber_10_];
             if (var8 == GetProtagonistObjectIndex_020100a8(var0)) {
-                arg2->x = var13->unknown_0_.x;
-                arg2->z = var13->unknown_0_.z;
+                arg2->x = var13->position_0_.x;
+                arg2->z = var13->position_0_.z;
             }
         } else {
             Vector3i var14 = var9->obj3D_.position_;
-            var13->unknown_0_.x = var14.x;
-            var13->unknown_0_.y = var14.y;
-            var13->unknown_0_.z = var14.z;
-            var13->unknown_f_ = -1;
+            var13->position_0_.x = var14.x;
+            var13->position_0_.y = var14.y;
+            var13->position_0_.z = var14.z;
+            var13->indexInGroup_f_ = -1;
         }
-        var13->unknown_c_ = 5;
-        var13->unknown_d_ = var9->obj3D_.unknown_4_ + 4;
+        var13->metatileIndex_c_ = 5;
+        var13->palette_d_ = var9->obj3D_.unknown_4_ + 4;
         GameObject* var15 = var0->GetPartyMemberByIndex(var8);
         GameObject* var16 = GetCompanionByIndex_0200ff58(var0, var8);
-        if (var15 && (var9->obj3D_.unknown_4_ == 0 || var16)) var13->unknown_e_ = GetFollowLineIndex_02039874(var15) + 0x58;
-        else var13->unknown_e_ = var9->obj3D_.unknown_4_ + 0x5b;
-        if (var15) var13->unknown_13_ = GetFollowLineIndex_02039874(var15);
+        if (var15 && (var9->obj3D_.unknown_4_ == 0 || var16)) var13->destinationObjIndex_e_ = GetFollowLineIndex_02039874(var15) + 0x58;
+        else var13->destinationObjIndex_e_ = var9->obj3D_.unknown_4_ + 0x5b;
+        if (var15) var13->followLineIndex_13_ = GetFollowLineIndex_02039874(var15);
         if (var9->unknown_ac_.unknown_84_->unknown_0_ & 1) {
-            var13->unknown_c_ = 6;
-            var13->unknown_d_ = 6;
+            var13->metatileIndex_c_ = 6;
+            var13->palette_d_ = 6;
         }
     }
     int var17 = 0;
@@ -138,7 +138,7 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
         for (Struct_02021f88* var19 = var18->unknown_754_; var19; var19 = var19->pNext_10_) {
             for (int var20 = 0; var20 < var19->zoneCount_2_; ++var20) {
                 int var21 = (unsigned short)var19->pZoneIds_4_[var20];
-                int var22 = (*(Struct_020236dc_3*)(var3->unk_276c + 8)).unknown_12_;
+                int var22 = (*(Struct_020236dc_3*)(var3->unk_276c + 8)).shipZoneId_12_;
                 if (var21 == var22) {
                     var17 = 1;
                     break;
@@ -149,17 +149,17 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
     if (var17 && func_0206dfb0((int)var4, var4->unknown_8c_, 0x2b)) {
         short var23 = 0;
         short var24 = 0;
-        if (func_02021394(var6, (*(Struct_020236dc_3*)(var3->unk_276c + 8)).unknown_12_, (unsigned char)(*(Struct_020236dc_3*)(var3->unk_276c + 8)).unknown_10_, &var23, &var24)) {
+        if (func_02021394(var6, (*(Struct_020236dc_3*)(var3->unk_276c + 8)).shipZoneId_12_, (unsigned char)(*(Struct_020236dc_3*)(var3->unk_276c + 8)).shipFeatureId_10_, &var23, &var24)) {
             Struct_020236dc* var25 = &var7.unknown_0_[var7.unknown_4_];
             ++var7.unknown_4_;
             VectorizedMemset(var25, 0, sizeof(*var25));
-            var25->unknown_f_ = -1;
-            var25->unknown_14_ = 0xff;
-            var25->unknown_0_.x = var23 << 12;
-            var25->unknown_0_.z = var24 << 12;
-            var25->unknown_c_ = 0x1b;
-            var25->unknown_d_ = 7;
-            var25->unknown_e_ = 0x74;
+            var25->indexInGroup_f_ = -1;
+            var25->memberIndex_14_ = 0xff;
+            var25->position_0_.x = var23 << 12;
+            var25->position_0_.z = var24 << 12;
+            var25->metatileIndex_c_ = 0x1b;
+            var25->palette_d_ = 7;
+            var25->destinationObjIndex_e_ = 0x74;
         }
     }
     return var7.unknown_4_;

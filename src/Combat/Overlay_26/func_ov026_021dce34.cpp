@@ -129,7 +129,7 @@ extern "C" {
 int* func_0202ae18();
 int func_ov000_0215fad4(Struct_ov000_02161e30*);
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_02161e30*, short*, int, int);
-void func_ov000_02174738(void*, int);
+void AddPartyMemberPanel_ov000_02174738(void*, int);
 void* memset(void*, int, unsigned int);
 void SetCombatantBattleState_02049c88(void*, void*);
 void func_ov026_021dc8fc(BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
@@ -166,7 +166,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
     CollectPartyCombatantIndices_ov000_0215e9fc(arg2, var1, 4, 0);
     while (var6 >= 0) {
         AddPartyMemberToBattle_020a35cc((unsigned char*)arg3, var6);
-        func_ov000_02174738(arg4, var6);
+        AddPartyMemberPanel_ov000_02174738(arg4, var6);
         Struct_ov026_021d8ba0_6* var7 = FindPartyMemberPanel_ov026_021dae60((Struct_ov026_021d8ba0_4*)arg4, var6);
         if (var7) {
             GameObject* var8 = var3->GetPartyMemberByIndex(var6);

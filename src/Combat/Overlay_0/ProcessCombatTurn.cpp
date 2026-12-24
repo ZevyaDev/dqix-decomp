@@ -31,14 +31,14 @@ struct Struct_ov000_0215767c_8 {
     short unknown_1e_;
     unsigned short unknown_20_;
     char unknown_22_[0x30 - 0x22];
-    int unknown_30_;
+    int next_30_;
 };
 
 struct Struct_ov000_0215767c_9 {
     char unknown_0_[0xe];
     short unknown_e_;
     char unknown_10_[0x17 - 0x10];
-    unsigned char unknown_17_;
+    unsigned char indexCount_17_;
     char unknown_18_[0x24 - 0x18];
 };
 
@@ -46,9 +46,9 @@ struct Struct_ov000_0215767c_10 {
     unsigned short unknown_0_;
     char unknown_2_[6];
     unsigned char unknown_8_;
-    unsigned char unknown_9_;
+    unsigned char targetCount_9_;
     char unknown_a_[6];
-    Struct_ov000_0215767c_8* unknown_10_;
+    Struct_ov000_0215767c_8* pFirstActor_10_;
     char unknown_14_[0x28 - 0x14];
 };
 
@@ -59,7 +59,7 @@ struct Struct_ov000_0215767c {
     unsigned int unknown_10_;
     char unknown_14_[0x18 - 0x14];
     unsigned int unknown_18_0_ : 5;
-    unsigned int unknown_18_5_ : 7;
+    unsigned int effectType_18_5_ : 7;
     char unknown_1a_[0x30 - 0x1c];
     short unknown_2e_;
 };
@@ -85,11 +85,11 @@ struct Struct_ov000_0215767c_2 {
     unsigned char unknown_8e49_;
     char unknown_8e4a_[0x8e70 - 0x8e4a];
     Struct_ov000_0215767c_8* unknown_8e70_;
-    Struct_ov000_0215767c_9* unknown_8e74_;
+    Struct_ov000_0215767c_9* pPlannedTargets_8e74_;
     Struct_ov000_0215767c_10* unknown_8e78_;
     int unknown_8e7c_;
     unsigned char unknown_8e80_;
-    unsigned char unknown_8e81_;
+    unsigned char plannedTargetCount_8e81_;
 };
 
 struct Struct_ov000_02182c74 { short unknown_0_[16]; };
@@ -153,7 +153,7 @@ struct BattleAction_ov000_0215440c;
 extern "C" Struct_ov000_0215767c_9* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 struct BattleAction_ov000_0215440c_2;
 extern "C" Struct_ov000_0215767c_8* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
-extern "C" void func_ov000_0215767c(void* arg0, Struct_ov000_0215767c_10* arg1, Struct_ov000_0215767c_10* arg2);
+extern "C" void ResolveTurnAction_ov000_0215767c(void* battle, Struct_ov000_0215767c_10* plannedAction, Struct_ov000_0215767c_10* action);
 extern "C" void func_ov024_021eb510(void*);
 extern "C" void func_ov024_021eb5d0(Struct_ov000_0215d63c_3* arg0, void* arg1, Struct_ov000_0215767c_10* arg2, Struct_ov000_0215767c_10* arg3, int arg4);
 extern "C" void func_ov000_02157d3c(void* arg0, Struct_ov000_0215767c_10* arg1, int arg2);
@@ -258,8 +258,8 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
 
     arg0->unknown_8e70_ = (Struct_ov000_0215767c_8*)arg1->Allocate(0x48 * sizeof(Struct_ov000_0215767c_8));
     arg0->unknown_8e80_ = 0;
-    arg0->unknown_8e74_ = (Struct_ov000_0215767c_9*)arg1->Allocate(0x88 * sizeof(Struct_ov000_0215767c_9));
-    arg0->unknown_8e81_ = 0;
+    arg0->pPlannedTargets_8e74_ = (Struct_ov000_0215767c_9*)arg1->Allocate(0x88 * sizeof(Struct_ov000_0215767c_9));
+    arg0->plannedTargetCount_8e81_ = 0;
     arg0->unknown_8e78_ = (Struct_ov000_0215767c_10*)arg1->Allocate(0x48 * sizeof(Struct_ov000_0215767c_10));
     arg0->unknown_8e7c_ = 0;
 
@@ -294,9 +294,9 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         Struct_ov000_0215767c_10* var27 = &arg0->unknown_8e78_[arg0->unknown_8e7c_];
         InitBattleAction_ov000_02160030(var27);
         var27->unknown_8_ = 1;
-        var27->unknown_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
-        InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var27->unknown_10_);
-        var27->unknown_10_->unknown_20_ = var3.unknown_0_[var26];
+        var27->pFirstActor_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
+        InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var27->pFirstActor_10_);
+        var27->pFirstActor_10_->unknown_20_ = var3.unknown_0_[var26];
 
         Struct_ov000_02182b04 var28 = data_ov000_02182ba4;
         int var29 = 0;
@@ -347,16 +347,16 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     }
                 }
             } else {
-                int var39 = func_ov000_02159d94(arg0, (short)var27->unknown_10_->unknown_20_);
-                int var40 = (short)var27->unknown_10_->unknown_20_;
+                int var39 = func_ov000_02159d94(arg0, (short)var27->pFirstActor_10_->unknown_20_);
+                int var40 = (short)var27->pFirstActor_10_->unknown_20_;
                 Struct_ov000_0215ab88* var41 = inline_ov000_0215d63c(var40);
                 if (var39 != 2) {
                     int var42;
                     func_0208a910(&var42);
-                    var27->unknown_0_ = func_0208a91c(&var42, arg0, (unsigned short)var27->unknown_10_->unknown_20_, &var29, var28.unknown_0_);
+                    var27->unknown_0_ = func_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
                     Struct_ov000_0215767c* var43 = FindActionData_02079e2c((char*)var2, (short)var27->unknown_0_);
                     if (var43 != 0) {
-                        while (var43->unknown_18_5_ == 0x22) {
+                        while (var43->effectType_18_5_ == 0x22) {
                             void* var44 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var43->unknown_2e_);
                             if (var44 != 0) {
                                 func_0204887c((Struct_0204887c*)var41, (char*)var44);
@@ -364,7 +364,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                             }
                             memset(var28.unknown_0_, -1, sizeof(var28));
                             var29 = 0;
-                            var27->unknown_0_ = func_0208a91c(&var42, arg0, (unsigned short)var27->unknown_10_->unknown_20_, &var29, var28.unknown_0_);
+                            var27->unknown_0_ = func_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
                             var43 = FindActionData_02079e2c((char*)var2, (short)var27->unknown_0_);
                             if (var43 == 0) {
                                 break;
@@ -382,14 +382,14 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             }
         }
 
-        var27->unknown_9_ = 0;
+        var27->targetCount_9_ = 0;
         for (int var46 = 0; var46 < var29; var46++) {
-            Struct_ov000_0215767c_9* var47 = &arg0->unknown_8e74_[arg0->unknown_8e81_];
+            Struct_ov000_0215767c_9* var47 = &arg0->pPlannedTargets_8e74_[arg0->plannedTargetCount_8e81_];
             InitActionTarget_ov000_02157cdc(var47);
             var47->unknown_e_ = var28.unknown_0_[var46];
-            var47->unknown_17_ = 1;
+            var47->indexCount_17_ = 1;
             AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var27, (ActionTarget_ov000_0215767c_4*)var47);
-            arg0->unknown_8e81_++;
+            arg0->plannedTargetCount_8e81_++;
         }
         arg0->unknown_8e7c_++;
         arg0->unknown_8e80_++;
@@ -399,9 +399,9 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             Struct_ov000_0215767c_10* var50 = &arg0->unknown_8e78_[arg0->unknown_8e7c_];
             InitBattleAction_ov000_02160030(var50);
             var50->unknown_8_ = 1;
-            var50->unknown_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
-            InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var50->unknown_10_);
-            var50->unknown_10_->unknown_20_ = var3.unknown_0_[var26];
+            var50->pFirstActor_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
+            InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var50->pFirstActor_10_);
+            var50->pFirstActor_10_->unknown_20_ = var3.unknown_0_[var26];
 
             Struct_ov000_02182b04 var51 = data_ov000_02182b04;
             int var52 = 0;
@@ -409,15 +409,15 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 var50->unknown_0_ = 0x1f7;
             } else {
                 var50->unknown_0_ = 2;
-                int var53 = func_ov000_02159d94(arg0, (short)var50->unknown_10_->unknown_20_);
-                Struct_ov000_0215ab88* var54 = GetEnemyByIndex_0200fea4((GameState*)var1, var50->unknown_10_->unknown_20_);
+                int var53 = func_ov000_02159d94(arg0, (short)var50->pFirstActor_10_->unknown_20_);
+                Struct_ov000_0215ab88* var54 = GetEnemyByIndex_0200fea4((GameState*)var1, var50->pFirstActor_10_->unknown_20_);
                 if (var53 != 2) {
                     int var55;
                     func_0208a910(&var55);
-                    var50->unknown_0_ = func_0208a91c(&var55, arg0, (unsigned short)var50->unknown_10_->unknown_20_, &var52, var51.unknown_0_);
+                    var50->unknown_0_ = func_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
                     Struct_ov000_0215767c* var56 = FindActionData_02079e2c((char*)var2, (short)var50->unknown_0_);
                     if (var56 != 0) {
-                        while (var56->unknown_18_5_ == 0x22) {
+                        while (var56->effectType_18_5_ == 0x22) {
                             void* var57 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var56->unknown_2e_);
                             if (var57 != 0) {
                                 func_0204887c((Struct_0204887c*)var54, (char*)var57);
@@ -425,7 +425,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                             }
                             memset(var51.unknown_0_, -1, sizeof(var51));
                             var52 = 0;
-                            var50->unknown_0_ = func_0208a91c(&var55, arg0, (unsigned short)var50->unknown_10_->unknown_20_, &var52, var51.unknown_0_);
+                            var50->unknown_0_ = func_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
                             var56 = FindActionData_02079e2c((char*)var2, (short)var50->unknown_0_);
                             if (var56 == 0) {
                                 break;
@@ -436,20 +436,20 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var50->unknown_0_ == 0x92 || var50->unknown_0_ == 0x3a1) {
                     Struct_ov000_0215ab88* var58 = inline_ov000_02153aa4(var51.unknown_0_[0]);
                     if (var58 != 0) {
-                        var58->pCurrentStats_138_->unknown_2c_ = var50->unknown_10_->unknown_20_;
+                        var58->pCurrentStats_138_->unknown_2c_ = var50->pFirstActor_10_->unknown_20_;
                     }
                     var54->pCurrentStats_138_->unknown_2a_ = var51.unknown_0_[0];
                 }
             }
 
-            var50->unknown_9_ = 0;
+            var50->targetCount_9_ = 0;
             for (int var59 = 0; var59 < var52; var59++) {
-                Struct_ov000_0215767c_9* var60 = &arg0->unknown_8e74_[arg0->unknown_8e81_];
+                Struct_ov000_0215767c_9* var60 = &arg0->pPlannedTargets_8e74_[arg0->plannedTargetCount_8e81_];
                 InitActionTarget_ov000_02157cdc(var60);
                 var60->unknown_e_ = var51.unknown_0_[var59];
-                var60->unknown_17_ = 1;
+                var60->indexCount_17_ = 1;
                 AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var50, (ActionTarget_ov000_0215767c_4*)var60);
-                arg0->unknown_8e81_++;
+                arg0->plannedTargetCount_8e81_++;
             }
             arg0->unknown_8e7c_++;
             arg0->unknown_8e80_++;
@@ -461,7 +461,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
 
     for (var0 = 0; var0 < arg0->unknown_8e7c_; var0++) {
         Struct_ov000_0215767c_10* var61 = &arg0->unknown_8e78_[var0];
-        int var62 = (short)var61->unknown_10_->unknown_20_;
+        int var62 = (short)var61->pFirstActor_10_->unknown_20_;
         Struct_ov000_0215ab88* var63 = inline_ov000_02153aa4(var62);
         if (var63 == 0) {
             continue;
@@ -478,9 +478,9 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         if (var63->pCurrentStats_138_->unknown_3b_0_) {
             continue;
         }
-        int var64 = (var61->unknown_10_->unknown_20_ >= 0 && var61->unknown_10_->unknown_20_ <= 3) ? 1 : 0;
+        int var64 = (var61->pFirstActor_10_->unknown_20_ >= 0 && var61->pFirstActor_10_->unknown_20_ <= 3) ? 1 : 0;
         if (!var64) {
-            Struct_ov000_0215ab88* var65 = inline_ov000_0215d63c((short)var61->unknown_10_->unknown_20_);
+            Struct_ov000_0215ab88* var65 = inline_ov000_0215d63c((short)var61->pFirstActor_10_->unknown_20_);
             if (var65 != 0 && var65->unknown_184_ != 0) {
                 continue;
             }
@@ -492,7 +492,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             break;
         }
         InitBattleAction_ov000_02160030(var67);
-        func_ov000_0215767c(arg0, var61, var67);
+        ResolveTurnAction_ov000_0215767c(arg0, var61, var67);
         Struct_ov000_0215d63c_3 var68;
         func_ov024_021eb510(&var68);
         func_ov024_021eb510(&var68);
@@ -535,7 +535,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 InitBattleAction_ov000_02160030(var72);
                 InitBattleAction_ov000_02160030(var71);
                 var72->unknown_0_ = var71->unknown_0_ = var67->unknown_0_;
-                for (int var73 = 0; var73 < var67->unknown_9_; var73++) {
+                for (int var73 = 0; var73 < var67->targetCount_9_; var73++) {
                     Struct_ov000_0215767c_9* var74 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var67, var73);
                     int var75 = var74->unknown_e_;
                     Struct_ov000_0215ab88* var76 = inline_ov000_02153aa4(var75);
@@ -548,12 +548,12 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     if (HasLeftBattle_ov000_02153c0c((GameObject*)var76) != 0) {
                         break;
                     }
-                    Struct_ov000_0215767c_9* var77 = &arg0->unknown_8e74_[arg0->unknown_8e81_];
+                    Struct_ov000_0215767c_9* var77 = &arg0->pPlannedTargets_8e74_[arg0->plannedTargetCount_8e81_];
                     InitActionTarget_ov000_02157cdc(var77);
                     var77->unknown_e_ = var74->unknown_e_;
-                    var77->unknown_17_ = 1;
+                    var77->indexCount_17_ = 1;
                     AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var71, (ActionTarget_ov000_0215767c_4*)var77);
-                    arg0->unknown_8e81_++;
+                    arg0->plannedTargetCount_8e81_++;
                 }
                 for (int var78 = 0; var78 < var67->unknown_8_; var78++) {
                     Struct_ov000_0215767c_8* var79 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var67, var78);
@@ -574,19 +574,19 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     }
                     memset(var82, 0, 0x30);
                     var82->unknown_1c_ = -1;
-                    var82->unknown_30_ = 0;
+                    var82->next_30_ = 0;
                     var82->unknown_20_ = var79->unknown_20_;
                     AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var72, (ActionActor_ov000_0215767c_6*)var82);
                     arg0->unknown_8e00_++;
                     var82 = &arg0->unknown_8e70_[arg0->unknown_8e80_];
                     memset(var82, 0, 0x30);
                     var82->unknown_1c_ = -1;
-                    var82->unknown_30_ = 0;
+                    var82->next_30_ = 0;
                     var82->unknown_20_ = var79->unknown_20_;
                     AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var71, (ActionActor_ov000_0215767c_6*)var82);
                     arg0->unknown_8e80_++;
                 }
-                if (var71->unknown_9_ != 0 && var67->unknown_8_ == var72->unknown_8_) {
+                if (var71->targetCount_9_ != 0 && var67->unknown_8_ == var72->unknown_8_) {
                     var70 = 0;
                     Struct_ov000_0215d63c_3 var83;
                     func_ov024_021eb510(&var83);
@@ -624,12 +624,12 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
     }
 
     arg1->Free(arg0->unknown_8e78_);
-    arg1->Free(arg0->unknown_8e74_);
+    arg1->Free(arg0->pPlannedTargets_8e74_);
     arg1->Free(arg0->unknown_8e70_);
     arg0->unknown_8e70_ = 0;
     arg0->unknown_8e80_ = 0;
-    arg0->unknown_8e74_ = 0;
-    arg0->unknown_8e81_ = 0;
+    arg0->pPlannedTargets_8e74_ = 0;
+    arg0->plannedTargetCount_8e81_ = 0;
     arg0->unknown_8e78_ = 0;
     arg0->unknown_8e7c_ = 0;
 }

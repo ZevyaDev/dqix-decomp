@@ -17,14 +17,14 @@ struct Struct_ov000_0215767c_8 {
     unsigned short unknown_22_;
     unsigned short unknown_24_;
     char unknown_26_[0x30 - 0x26];
-    int unknown_30_;
+    int next_30_;
 };
 
 struct Struct_ov000_0215767c_9 {
     char unknown_0_[0xe];
     short unknown_e_;
     char unknown_10_[0x17 - 0x10];
-    unsigned char unknown_17_;
+    unsigned char indexCount_17_;
 };
 
 struct Struct_ov000_0215767c_10 {
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov000_0215cac8(Struct_ov000_0215767c_2* arg0, short* ar
     InitBattleAction_ov000_02160030(var0);
     memset(var1, 0, 0x30);
     var1->unknown_1c_ = -1;
-    var1->unknown_30_ = 0;
+    var1->next_30_ = 0;
     var0->unknown_0_ = arg3;
     Struct_ov000_0215767c* var2 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)var0->unknown_0_);
     if (var2 != 0) {
@@ -107,7 +107,7 @@ extern "C" ARM void func_ov000_0215cac8(Struct_ov000_0215767c_2* arg0, short* ar
         }
         SetActionResult_ov000_0215ccbc((int)arg0, var7, var6, 0, inline_ov000_021584e8(var6), inline_ov000_021584e8_2(var6), 0, 0);
         var5->unknown_e_ = arg1[var4];
-        var5->unknown_17_ = 1;
+        var5->indexCount_17_ = 1;
         AppendTargetResult_ov000_0215ffc4(var5, var7, 0);
         for (int var8 = 0; var8 < arg5[var4]; var8++) {
             AddActionResultMessage_ov000_0215a88c(arg0, var7, *arg4++);

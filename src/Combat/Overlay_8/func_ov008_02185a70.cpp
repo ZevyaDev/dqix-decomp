@@ -49,13 +49,13 @@ struct Struct_ov008_02185a70 {
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     Struct_01ff8b48_13 unknown_a0_;
     char* unknown_b8_;
     char unknown_bc_[0x14];
@@ -84,14 +84,14 @@ struct Struct_ov008_021842a0_2 {
     short unknown_b16_;
     int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
-    int unknown_b24_;
+    int loadTaskId_b20_;
+    int isSubScreenOnly_b24_;
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
     unsigned char unknown_b2a_;
     int unknown_b2c_;
     const void* unknown_b30_;
-    void* unknown_b34_;
+    void* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* unknown_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
@@ -148,9 +148,9 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
         arg0->unknown_b11_++;
     if (var3 == 2)
     {
-        arg0->pAccoladeDisplay_b08_ = (Struct_ov008_02185a70*)arg0->unknown_78_.Allocate(sizeof(Struct_ov008_02185a70));
+        arg0->pAccoladeDisplay_b08_ = (Struct_ov008_02185a70*)arg0->workAllocator_78_.Allocate(sizeof(Struct_ov008_02185a70));
         InitAccoladeDisplay_ov023_021eb138(arg0->pAccoladeDisplay_b08_, 0);
-        AllocateAccoladeDisplayBuffers_ov023_021eb080(arg0->pAccoladeDisplay_b08_, &arg0->unknown_78_);
+        AllocateAccoladeDisplayBuffers_ov023_021eb080(arg0->pAccoladeDisplay_b08_, &arg0->workAllocator_78_);
         SetAccoladeDisplayEntries_ov023_021eb564(arg0->pAccoladeDisplay_b08_, arg0->unknown_b0c_, 1);
         {
             int var4 = arg0->inline_ov008_02185a70(0x8000);
@@ -175,7 +175,7 @@ extern "C" ARM void func_ov008_02185a70(Struct_ov008_021842a0_2* arg0, unsigned 
     if (var3 == 4)
     {
         DestroyAccoladeDisplay_ov023_021eb26c(arg0->pAccoladeDisplay_b08_);
-        arg0->unknown_78_.Reset();
+        arg0->workAllocator_78_.Reset();
         arg0->pAccoladeDisplay_b08_ = NULL;
         arg0->unknown_b0c_ = NULL;
         arg0->flags_b18_ &= ~0x200000;

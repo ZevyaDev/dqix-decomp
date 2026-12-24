@@ -57,7 +57,7 @@ extern "C" void* func_020e08f0(int arg0, unsigned int* arg1);
 #endif
 extern "C" int func_020def44(int, int, int, short);
 extern "C" void ResetItemContext_0207cbe8(char*);
-extern "C" void func_0207cc18(void*, void*);
+extern "C" void RecordObtainedItem_0207cc18(void*, void*);
 extern "C" void* GetParty_02010828(GameState*);
 struct ItemBag_0207cf30_4;
 extern "C" void AddItemToBag_020a095c(ItemBag_0207cf30_4*, int, int);
@@ -277,7 +277,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         InitItemTable_020de824(itemContext.itemTable_14_);
         ResetItemContext_0207cbe8((char*)&itemContext);
         ResetItemContext_0207cbe8((char*)&itemContext);
-        func_0207cc18(&itemContext, &item);
+        RecordObtainedItem_0207cc18(&itemContext, &item);
         AddItemToBag_020a095c((ItemBag_0207cf30_4*)GetParty_02010828(gameState), 0x5612, 1);
     } else if (joinTask->joinRole_9_ == 0) {
         func_020dbc5c((char*)gameResources, joinTask->joiningPlayerIndex_c_);

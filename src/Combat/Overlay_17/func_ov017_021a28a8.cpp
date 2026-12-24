@@ -12,20 +12,20 @@ struct Struct_ov017_021a28a8 {
 #else
     char unknown1_0_[0x44];
 #endif
-    char unknown_44_[0x2b4];
-    char unknown_2f8_[0xc];
-    char unknown_304_[0xc];
+    char monsterIds_44_[0x2b4];
+    char monsterTable_2f8_[0xc];
+    char fieldMonsterList_304_[0xc];
 };
-struct Struct_ov017_021a28a8_2 { int unknown_0_; int unknown_4_; };
-struct Struct_ov017_021a28a8_3 { Object3D unknown_0_; int unknown_ac_; };
+struct Struct_ov017_021a28a8_2 { int unknown_0_; int pModelName_4_; };
+struct Struct_ov017_021a28a8_3 { Object3D obj3D_0_; int unknown_ac_; };
 struct Struct_ov017_021a28a8_4 {
 #if defined(jpn)
     char unknown_0_[0xf2c];
 #else
     char unknown1_0_[0x113c];
 #endif
-    SafeAllocator unknown_113c_;
-    char unknown_1150_[0x20];
+    SafeAllocator monsterModelAllocator_113c_;
+    char monsterTextureArena_1150_[0x20];
 };
 
 extern "C" void ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(void*);
@@ -42,69 +42,69 @@ extern char gEnemyModelArchivePath_ov017_021d7668[];
 extern char gFieldMonsterFileNameFormat_ov017_021d7680[];
 extern char gCCHRExtension_ov017_021d7689[];
 
-// USA: func_ov017_021a28a8
+// USA: LoadZoneMonsterModelTemplates_ov017_021a28a8
 // JPN: func_ov017_021a3338
-extern "C" ARM void func_ov017_021a28a8(Struct_ov017_021a28a8_4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    SafeAllocator* var1 = &arg0->unknown_113c_;
-    char* var2 = arg0->unknown_1150_;
-    ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(arg0);
-    Struct_ov017_021a28a8* var3 = FindCurrentActiveZone_02027cb0();
-    if (!var3) return;
-    Struct_ov017_021a28a8_3* var4 = (Struct_ov017_021a28a8_3*)var1->Allocate(GetZoneMonsterIdCount_0209c0ec(var3->unknown_44_) * 0xb0);
-    if (!var4) return;
-    ((TextureArena*)(var2))->Restore();
+extern "C" ARM void LoadZoneMonsterModelTemplates_ov017_021a28a8(Struct_ov017_021a28a8_4* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    SafeAllocator* allocator = &gameResources->monsterModelAllocator_113c_;
+    char* textureArena = gameResources->monsterTextureArena_1150_;
+    ClearEffectResourcesAndMonsterModelTemplates_ov017_021a27e8(gameResources);
+    Struct_ov017_021a28a8* activeZone = FindCurrentActiveZone_02027cb0();
+    if (!activeZone) return;
+    Struct_ov017_021a28a8_3* modelTemplates = (Struct_ov017_021a28a8_3*)allocator->Allocate(GetZoneMonsterIdCount_0209c0ec(activeZone->monsterIds_44_) * 0xb0);
+    if (!modelTemplates) return;
+    ((TextureArena*)(textureArena))->Restore();
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
-    GPCReadPair var5;
-    GPCReadPair* var6 = &var5;
-    ZeroInitGPCPointer(&var5.pGPCFile);
-    var6->ZeroInitializeMachine();
-    unsigned int var7;
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var5.pGPCFile, &var5.machine, gEnemyModelArchivePath_ov017_021d7668, g_fileScratchSpace, &var7, 0x30000, false, 0)) {
-        unsigned int var8 = var7;
-        unsigned int var9 = 0x30000 - var8;
-        for (int var10 = 0; var10 < GetZoneMonsterIdCount_0209c0ec(var3->unknown_44_); ++var10) {
-            int var11 = GetZoneMonsterId_0209c0a8(var3->unknown_44_, var10);
-            Struct_ov017_021a28a8_2* var12 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)var3->unknown_2f8_, (short)var11);
-            void* var13 = FindFieldMonsterData_0206ef18(var3->unknown_304_, (short)var11);
-            if (var12 && var13) {
-                char var14[16];
-                sprintf(var14, gFieldMonsterFileNameFormat_ov017_021d7680, var12->unknown_4_);
-                unsigned int var15 = 0;
-                if (DecompressFileFromGPCByName(&var5.pGPCFile, &var5.machine, g_fileScratchSpace + var8, &var15, var9, var14)) {
-                    const void* var16;
-                    unsigned int var17;
-                    if (FindFilesInNarcBySubstring(g_fileScratchSpace + var8, gCCHRExtension_ov017_021d7689, &var16, &var17, 1)) {
-                        unsigned int var18;
-                        void* var19 = DecompressLZ77FileIntoAllocatedSpace(var1, var16, &var18);
-                        if (!var19) {
+    GPCReadPair gpcReadPair;
+    GPCReadPair* pair = &gpcReadPair;
+    ZeroInitGPCPointer(&gpcReadPair.pGPCFile);
+    pair->ZeroInitializeMachine();
+    unsigned int headerDecompressedLength;
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&gpcReadPair.pGPCFile, &gpcReadPair.machine, gEnemyModelArchivePath_ov017_021d7668, g_fileScratchSpace, &headerDecompressedLength, 0x30000, false, 0)) {
+        unsigned int outputOffset = headerDecompressedLength;
+        unsigned int outputCapacity = 0x30000 - outputOffset;
+        for (int i = 0; i < GetZoneMonsterIdCount_0209c0ec(activeZone->monsterIds_44_); ++i) {
+            int monsterId = GetZoneMonsterId_0209c0a8(activeZone->monsterIds_44_, i);
+            Struct_ov017_021a28a8_2* monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)activeZone->monsterTable_2f8_, (short)monsterId);
+            void* fieldMonsterData = FindFieldMonsterData_0206ef18(activeZone->fieldMonsterList_304_, (short)monsterId);
+            if (monsterData && fieldMonsterData) {
+                char filename[16];
+                sprintf(filename, gFieldMonsterFileNameFormat_ov017_021d7680, monsterData->pModelName_4_);
+                unsigned int decompressedLength = 0;
+                if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, g_fileScratchSpace + outputOffset, &decompressedLength, outputCapacity, filename)) {
+                    const void* fileData;
+                    unsigned int fileSize;
+                    if (FindFilesInNarcBySubstring(g_fileScratchSpace + outputOffset, gCCHRExtension_ov017_021d7689, &fileData, &fileSize, 1)) {
+                        unsigned int decompressedSize;
+                        void* cchrData = DecompressLZ77FileIntoAllocatedSpace(allocator, fileData, &decompressedSize);
+                        if (!cchrData) {
                             func_0209953c(3);
                         } else {
-                            func_02072ac4(&var4[var10]);
-                            var4[var10].unknown_0_.unknown_2_ = var11;
-                            ObjectArchiveLoadInfo var20;
-                            var20.fileData = var19;
-                            var20.unk_8 = var18;
-                            var20.unk_0 = 0;
-                            var20.unk_10 = 0;
-                            var20.unk_14 = 0;
-                            var20.unk_18 = 0;
-                            var20.packageID = 0;
-                            var20.allocator = var1;
-                            if (var4[var10].unknown_0_.LoadFromCCHROrCMOTArchive(&var20, 0)) {
-                                SetGameObjectByIndex_0200fd38(var0, var10 + 7, (GameObject*)&var4[var10]);
+                            func_02072ac4(&modelTemplates[i]);
+                            modelTemplates[i].obj3D_0_.unknown_2_ = monsterId;
+                            ObjectArchiveLoadInfo loadInfo;
+                            loadInfo.fileData = cchrData;
+                            loadInfo.unk_8 = decompressedSize;
+                            loadInfo.unk_0 = 0;
+                            loadInfo.unk_10 = 0;
+                            loadInfo.unk_14 = 0;
+                            loadInfo.unk_18 = 0;
+                            loadInfo.packageID = 0;
+                            loadInfo.allocator = allocator;
+                            if (modelTemplates[i].obj3D_0_.LoadFromCCHROrCMOTArchive(&loadInfo, 0)) {
+                                SetGameObjectByIndex_0200fd38(gameState, i + 7, (GameObject*)&modelTemplates[i]);
                             } else func_0209953c(3);
                         }
                     }
                 }
             }
         }
-        var5.Reset();
+        gpcReadPair.Reset();
     }
     BackgroundLoader::RemoveLockGlobal();
-    ((TextureArena*)(var2))->Save();
-    func_ov017_021a2b1c(arg0);
-    var5.Reset();
-    ZeroDestroyGPCPointer(&var5.pGPCFile);
+    ((TextureArena*)(textureArena))->Save();
+    func_ov017_021a2b1c(gameResources);
+    gpcReadPair.Reset();
+    ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
 }

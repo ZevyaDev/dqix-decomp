@@ -18,7 +18,7 @@ struct Struct_ov000_02174738_3 {
     char unknown_0_[0x24];
     unsigned char unknown_24_;
     char unknown_25_[0x4c - 0x25];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -28,14 +28,14 @@ struct Struct_ov000_02174738_3 {
 
 struct Struct_ov000_02174738_4 {
     char unknown_0_[0x20];
-    void* unknown_20_;
+    void* pCharacterData_20_;
     char unknown_24_[0x800 - 0x24];
-    struct Struct_ov000_02174738_3 unknown_800_[4];
+    struct Struct_ov000_02174738_3 panels_800_[4];
 };
 
 struct Struct_ov000_02174738_5 {
     char unknown_0_[0x6c];
-    signed char unknown_6c_[4];
+    signed char panelOrder_6c_[4];
     char unknown_70_[0x158 - 0x70];
     struct Struct_ov000_02174738_4 unknown_158_;
 };
@@ -47,11 +47,11 @@ struct Struct_ov000_02174738_6 {
 };
 
 struct Struct_ov000_02174738_7 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
+    int characterOffset_0_;
+    short x_4_;
+    short y_6_;
+    short width_8_;
+    short height_a_;
 };
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -72,46 +72,46 @@ extern char gDecimalFormat_ov000_0218405b;
 extern int data_ov000_02183ff0;
 
 #if defined(jpn)
-// JPN: func_ov000_02174738
-extern "C" ARM void func_ov000_02174738(struct Struct_ov000_02174738_5* arg0, int arg1) {
-    int var0;
-    if (arg1 >= 0) {
-        if (arg1 <= 3) {
-            var0 = 1;
+// JPN: AddPartyMemberPanel_ov000_02174738
+extern "C" ARM void AddPartyMemberPanel_ov000_02174738(struct Struct_ov000_02174738_5* battleUI, int memberIndex) {
+    int isPartyMemberIndex;
+    if (memberIndex >= 0) {
+        if (memberIndex <= 3) {
+            isPartyMemberIndex = 1;
             goto checkvalid;
         }
     }
-    var0 = 0;
+    isPartyMemberIndex = 0;
 checkvalid:
-    if (!var0) {
+    if (!isPartyMemberIndex) {
         return;
     }
 
-    for (int var1 = 0; var1 < 4; var1++) {
-        signed char* var2 = (signed char*)((int)arg0 + 0x6c);
-        signed char* var3 = var2;
-        struct Struct_ov000_02174738_3* var4 = &arg0->unknown_158_.unknown_800_[var3[var1]];
-        if (arg1 == var4->unknown_4c_) {
-            func_ov000_02171138(var4);
-            PositionPartyMemberPanels_ov000_02174b14(arg0);
+    for (int i = 0; i < 4; i++) {
+        signed char* panelOrderStart = (signed char*)((int)battleUI + 0x6c);
+        signed char* panelOrder = panelOrderStart;
+        struct Struct_ov000_02174738_3* panel = &battleUI->unknown_158_.panels_800_[panelOrder[i]];
+        if (memberIndex == panel->memberIndex_4c_) {
+            func_ov000_02171138(panel);
+            PositionPartyMemberPanels_ov000_02174b14(battleUI);
             return;
         }
     }
 
-    GameState* var5 = GameState::GetInstance();
-    for (int var6 = 0; var6 < 4; var6++) {
-        struct Struct_ov000_02174738_3* var7 = &arg0->unknown_158_.unknown_800_[arg0->unknown_6c_[var6]];
-        if (arg0->unknown_6c_[var6] != arg1) {
+    GameState* gameState = GameState::GetInstance();
+    for (int i = 0; i < 4; i++) {
+        struct Struct_ov000_02174738_3* panel = &battleUI->unknown_158_.panels_800_[battleUI->panelOrder_6c_[i]];
+        if (battleUI->panelOrder_6c_[i] != memberIndex) {
             continue;
         }
-        if (var7->unknown_4c_ >= 0) {
+        if (panel->memberIndex_4c_ >= 0) {
             continue;
         }
-        func_ov000_021710ac(var7, arg1, arg1 == GetProtagonistObjectIndex_020100a8(var5));
-        func_ov000_02174a38(var7, arg1 == GetProtagonistObjectIndex_020100a8(var5));
-        func_ov000_02171138(var7);
+        func_ov000_021710ac(panel, memberIndex, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
+        func_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
+        func_ov000_02171138(panel);
         data_ov000_02183ff0 = data_ov000_02183ff0 + 1;
-        PositionPartyMemberPanels_ov000_02174b14(arg0);
+        PositionPartyMemberPanels_ov000_02174b14(battleUI);
         if (data_ov000_02183ff0 > 4) {
             data_ov000_02183ff0 = 4;
         }
@@ -119,107 +119,107 @@ checkvalid:
     }
 }
 #else
-// USA: func_ov000_02174738
-extern "C" ARM void func_ov000_02174738(struct Struct_ov000_02174738_5* arg0, int arg1) {
-    int var8;
-    if (arg1 >= 0) {
-        if (arg1 <= 3) {
-            var8 = 1;
+// USA: AddPartyMemberPanel_ov000_02174738
+extern "C" ARM void AddPartyMemberPanel_ov000_02174738(struct Struct_ov000_02174738_5* battleUI, int memberIndex) {
+    int isPartyMemberIndex;
+    if (memberIndex >= 0) {
+        if (memberIndex <= 3) {
+            isPartyMemberIndex = 1;
             goto checkvalid;
         }
     }
-    var8 = 0;
+    isPartyMemberIndex = 0;
 checkvalid:
-    if (!var8) {
+    if (!isPartyMemberIndex) {
         return;
     }
 
-    for (int var9 = 0; var9 < 4; var9++) {
-        signed char* var10 = (signed char*)((int)arg0 + 0x6c);
-        signed char* var11 = var10;
-        struct Struct_ov000_02174738_3* var12 = &arg0->unknown_158_.unknown_800_[var11[var9]];
-        if (arg1 == var12->unknown_4c_) {
-            func_ov000_02171138(var12);
-            PositionPartyMemberPanels_ov000_02174b14(arg0);
+    for (int i = 0; i < 4; i++) {
+        signed char* panelOrderStart = (signed char*)((int)battleUI + 0x6c);
+        signed char* panelOrder = panelOrderStart;
+        struct Struct_ov000_02174738_3* panel = &battleUI->unknown_158_.panels_800_[panelOrder[i]];
+        if (memberIndex == panel->memberIndex_4c_) {
+            func_ov000_02171138(panel);
+            PositionPartyMemberPanels_ov000_02174b14(battleUI);
             return;
         }
     }
 
-    void* var13 = arg0->unknown_158_.unknown_20_;
-    char* var14;
-    char* var15;
-    GameObject* var16 = GameState::GetInstance()->GetPartyMemberByIndex(arg1);
-    if (var16 != NULL) {
-        char* var17 = func_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)arg0 + 0x11c),
-                                                (unsigned short)(arg1 + 0x20));
-        if (var17 != NULL) {
-          var14 = *(char**)(var17 + 8);
-          if (var14 != NULL) {
-            int var18 = *(int*)(*(char**)((char*)var16 + 0x150) + 0x950);
-            unsigned char var19 = (unsigned char)(var18 * 4 + 0x28);
+    void* characterData = battleUI->unknown_158_.pCharacterData_20_;
+    char* vocationOAMEntry;
+    char* levelOAMEntry;
+    GameObject* partyMember = GameState::GetInstance()->GetPartyMemberByIndex(memberIndex);
+    if (partyMember != NULL) {
+        char* vocationMetatile = func_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)battleUI + 0x11c),
+                                                (unsigned short)(memberIndex + 0x20));
+        if (vocationMetatile != NULL) {
+          vocationOAMEntry = *(char**)(vocationMetatile + 8);
+          if (vocationOAMEntry != NULL) {
+            int vocation = *(int*)(*(char**)((char*)partyMember + 0x150) + 0x950);
+            unsigned char tileIndex = (unsigned char)(vocation * 4 + 0x28);
             GetGameResources();
             if (GetHaloObject_ov017_021bdbcc() != 0) {
-                var19 = 0x28;
+                tileIndex = 0x28;
             }
-            memcpy(var13, GetWindowTile_020421b0(var19), 0x80);
+            memcpy(characterData, GetWindowTile_020421b0(tileIndex), 0x80);
 
-            unsigned short var20 = *(unsigned short*)(var14 + 4) & 0x3ff;
-            unsigned int var21 = var20 << 7;
-            CleanInvalidateCacheRange((const void*)(var13), 0x80);
-            LoadToSubObjVRAM(var13, var21, 0x80);
-            CleanCacheRange(var13, 0x80);
+            unsigned short tileNumber = *(unsigned short*)(vocationOAMEntry + 4) & 0x3ff;
+            unsigned int vramOffset = tileNumber << 7;
+            CleanInvalidateCacheRange((const void*)(characterData), 0x80);
+            LoadToSubObjVRAM(characterData, vramOffset, 0x80);
+            CleanCacheRange(characterData, 0x80);
           }
         }
         {
-            char* var22 = func_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)arg0 + 0x11c),
-                                                     (unsigned short)(arg1 + 0x24));
-            if (var22 != NULL) {
-              var15 = *(char**)(var22 + 8);
-              if (var15 != NULL) {
-                memset(var13, 0, 0x80);
-                struct Struct_ov000_02174738_6 var23;
-                struct Struct_ov000_02174738_7 var24;
-                var24.unknown_0_ = 0;
-                var24.unknown_4_ = 0;
-                var24.unknown_6_ = 0;
-                var24.unknown_8_ = 0x10;
-                var24.unknown_a_ = 0x10;
-                InitCanvas_0205b20c(&var23);
-                SetCanvasCharacterData_0205b220(&var23, (int)var13);
-                SetCanvasRects_0205b228(&var23, (int)&var24, 1);
-                char* var25 = *(char**)((char*)var16 + 0x150);
-                int var26 = *(int*)(var25 + 0x950);
-                char* var27 = var25 + var26 * 2 + 0x100;
-                unsigned short var28 = *(unsigned short*)(var27 + 0x6c);
-                char var29[8];
-                sprintf(var29, &gDecimalFormat_ov000_0218405b, var28);
-                short var30 = (short)(0x10 - func_020420e8(var29, 0));
-                DrawCanvasText_0205b234(&var23, var30, 0, var29, 0xf, 0);
+            char* levelMetatile = func_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)battleUI + 0x11c),
+                                                     (unsigned short)(memberIndex + 0x24));
+            if (levelMetatile != NULL) {
+              levelOAMEntry = *(char**)(levelMetatile + 8);
+              if (levelOAMEntry != NULL) {
+                memset(characterData, 0, 0x80);
+                struct Struct_ov000_02174738_6 canvas;
+                struct Struct_ov000_02174738_7 canvasRect;
+                canvasRect.characterOffset_0_ = 0;
+                canvasRect.x_4_ = 0;
+                canvasRect.y_6_ = 0;
+                canvasRect.width_8_ = 0x10;
+                canvasRect.height_a_ = 0x10;
+                InitCanvas_0205b20c(&canvas);
+                SetCanvasCharacterData_0205b220(&canvas, (int)characterData);
+                SetCanvasRects_0205b228(&canvas, (int)&canvasRect, 1);
+                char* memberData = *(char**)((char*)partyMember + 0x150);
+                int vocation = *(int*)(memberData + 0x950);
+                char* vocationLevelBase = memberData + vocation * 2 + 0x100;
+                unsigned short level = *(unsigned short*)(vocationLevelBase + 0x6c);
+                char levelText[8];
+                sprintf(levelText, &gDecimalFormat_ov000_0218405b, level);
+                short x = (short)(0x10 - func_020420e8(levelText, 0));
+                DrawCanvasText_0205b234(&canvas, x, 0, levelText, 0xf, 0);
 
-                unsigned short var31 = *(unsigned short*)(var15 + 4) & 0x3ff;
-                unsigned int var32 = var31 << 7;
-                CleanInvalidateCacheRange((const void*)(var13), 0x80);
-                LoadToSubObjVRAM(var13, var32, 0x80);
-                CleanCacheRange(var13, 0x80);
+                unsigned short tileNumber = *(unsigned short*)(levelOAMEntry + 4) & 0x3ff;
+                unsigned int vramOffset = tileNumber << 7;
+                CleanInvalidateCacheRange((const void*)(characterData), 0x80);
+                LoadToSubObjVRAM(characterData, vramOffset, 0x80);
+                CleanCacheRange(characterData, 0x80);
               }
             }
         }
     }
 
-    GameState* var33 = GameState::GetInstance();
-    for (int var34 = 0; var34 < 4; var34++) {
-        struct Struct_ov000_02174738_3* var35 = &arg0->unknown_158_.unknown_800_[arg0->unknown_6c_[var34]];
-        if (arg0->unknown_6c_[var34] != arg1) {
+    GameState* gameState = GameState::GetInstance();
+    for (int i = 0; i < 4; i++) {
+        struct Struct_ov000_02174738_3* panel = &battleUI->unknown_158_.panels_800_[battleUI->panelOrder_6c_[i]];
+        if (battleUI->panelOrder_6c_[i] != memberIndex) {
             continue;
         }
-        if (var35->unknown_4c_ >= 0) {
+        if (panel->memberIndex_4c_ >= 0) {
             continue;
         }
-        func_ov000_021710ac(var35, arg1, arg1 == GetProtagonistObjectIndex_020100a8(var33));
-        func_ov000_02174a38(var35, arg1 == GetProtagonistObjectIndex_020100a8(var33));
-        func_ov000_02171138(var35);
+        func_ov000_021710ac(panel, memberIndex, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
+        func_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
+        func_ov000_02171138(panel);
         data_ov000_02183ff0 = data_ov000_02183ff0 + 1;
-        PositionPartyMemberPanels_ov000_02174b14(arg0);
+        PositionPartyMemberPanels_ov000_02174b14(battleUI);
         if (data_ov000_02183ff0 > 4) {
             data_ov000_02183ff0 = 4;
         }

@@ -31,11 +31,11 @@ struct Struct_ov017_021a2fa0_3 {
 extern "C" Struct_ov017_021a2fa0_2* GetZone3D_02012fe4(void);
 extern "C" void UnloadFieldObjects_ov017_021a316c(unsigned char* gameResources);
 extern "C" void LoadZoneNPCs_ov017_021a2c14(unsigned char* gameResources, int mapListEntry, void* arg2);
-extern "C" void func_020a6728(unsigned char* arg0, unsigned short arg1);
-extern "C" void func_020aca88(unsigned char* arg0, unsigned short arg1);
+extern "C" void LoadShip_020a6728(unsigned char* gameResources, unsigned short zoneId);
+extern "C" void LoadStarflight_020aca88(unsigned char* gameResources, unsigned short zoneId);
 extern "C" int func_0208f588(Struct_ov017_021a2fa0* arg0, void* arg1, char* arg2);
 extern "C" int ShowGrottoEntrance_0208f748(Struct_ov017_021a2fa0* grottoEntrance, int arg1);
-extern "C" void func_ov017_021a28a8(unsigned char* arg0);
+extern "C" void LoadZoneMonsterModelTemplates_ov017_021a28a8(unsigned char* gameResources);
 extern "C" void func_ov017_021913d0(unsigned char* arg0, int arg1);
 extern "C" void func_ov017_021ce494(void);
 
@@ -50,8 +50,8 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
     Struct_ov017_021a2fa0_2* zone = GetZone3D_02012fe4();
     UnloadFieldObjects_ov017_021a316c(gameResources);
     LoadZoneNPCs_ov017_021a2c14(gameResources, zone->pMapRecord_8_, zone->unknown_c_);
-    func_020a6728(gameResources, zone->currentZoneID_0_);
-    func_020aca88(gameResources, zone->currentZoneID_0_);
+    LoadShip_020a6728(gameResources, zone->currentZoneID_0_);
+    LoadStarflight_020aca88(gameResources, zone->currentZoneID_0_);
 
     unsigned int freeSize = ((SafeAllocator*)(gameResources + 0xc4))->GetMaxPossibleAllocation();
     void* block = ((SafeAllocator*)(gameResources + 0xc4))->Allocate(freeSize);
@@ -76,7 +76,7 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
     block = ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4676))->Allocate(freeSize);
     ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4412))->CreateTypeA(block, freeSize);
     ((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4696)))->CreateDescendant((TextureArena*)((struct TextureVRAMArea_02015ef4_5*)(gameResources + Enum_ov017_021a2fa0_4432)));
-    func_ov017_021a28a8(gameResources);
+    LoadZoneMonsterModelTemplates_ov017_021a28a8(gameResources);
 
     freeSize = ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4412))->GetMaxPossibleAllocation();
     block = ((SafeAllocator*)(gameResources + Enum_ov017_021a2fa0_4412))->Allocate(freeSize);

@@ -12,11 +12,11 @@ struct Struct_ov000_021682ec_5 {
     char unknown_6c_[0x79-0x6c];unsigned char unknown_79_;
     char unknown_7a_[2];SafeAllocator unknown_7c_;char unknown_90_[0xb3-0x90];unsigned char unknown_b3_;
     char unknown_b4_[0x17c-0xb4];int unknown_17c_;
-    char unknown_180_[8];char unknown_188_[0x956-0x188];unsigned char unknown_956_;
+    char unknown_180_[8];char windowManager_188_[0x956-0x188];unsigned char unknown_956_;
     char unknown_957_[Enum_ov000_0217ce24_6904-0x957];SafeAllocator unknown_1af8_;
-    char unknown_1b0c_[Enum_ov000_0217ce24_7520-Enum_ov000_0217ce24_6904-0x14];signed char unknown_1d60_[8];signed char unknown_1d68_;
+    char unknown_1b0c_[Enum_ov000_0217ce24_7520-Enum_ov000_0217ce24_6904-0x14];signed char windowStack_1d60_[8];signed char windowStackTop_1d68_;
     char unknown_1d69_;signed char unknown_1d6a_;unsigned char unknown_1d6b_;
-    char unknown_1d6c_[2];unsigned char unknown_1d6e_;char unknown_1d6f_[3];unsigned short unknown_1d72_;
+    char unknown_1d6c_[2];unsigned char unknown_1d6e_;char unknown_1d6f_[3];unsigned short flags_1d72_;
     char unknown_1d74_[4];bool unknown_1d78_;
 };
 struct Struct_ov000_02182a74 {char unknown_0_[0xf78];signed char unknown_f78_[4];unsigned char memberCount_f7c_;};
@@ -40,7 +40,7 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" {
 void GetZone3D_02012fe4();int IsBattleMenuConfirmPressed_ov000_0217c594(void*,int);
 void* FindPartyMemberPanel_ov000_02161318(void*,int);int func_ov000_0217f5dc(void*);
-void func_ov000_02177038(void*,int,int,int,int);
+void UpdateBattleMenuWindowText_ov000_02177038(void*,int,int,int,int);
 void OpenPanelMenu_ov000_02176634(void*,void*,int,int,int);
 int func_020dd3cc(int);int func_ov000_0217c514(int,int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*,int,int,int,int,int);
@@ -51,8 +51,8 @@ void func_ov000_0217c638(void*,int,int);
 extern "C" ARM void func_ov000_0217ce24(Struct_ov000_021682ec_5* arg0,int arg1,int arg2)
 {
     GetZone3D_02012fe4();
-    arg0->unknown_1d72_|=0x100;
-    int var0=GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_188_);
+    arg0->flags_1d72_|=0x100;
+    int var0=GetCursorIndex_0205d794((Struct_0205c570*)arg0->windowManager_188_);
     if(var0<0)var0=0;
     arg0->unknown_1d6a_=var0;
     if(IsBattleMenuConfirmPressed_ov000_0217c594(arg0,5)){
@@ -75,42 +75,42 @@ extern "C" ARM void func_ov000_0217ce24(Struct_ov000_021682ec_5* arg0,int arg1,i
         if(arg0->unknown_79_<var3)var3=arg0->unknown_79_;
         switch(arg0->unknown_1d6a_){
         case 0:
-            func_ov000_02177038(arg0,0,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);
+            UpdateBattleMenuWindowText_ov000_02177038(arg0,0,arg0->windowStack_1d60_[arg0->windowStackTop_1d68_],arg1,arg2);
             if(var2->memberCount_f7c_==1||var4||arg0->unknown_1d78_||var3==1){
-                arg0->unknown_1d6b_=0;arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=12;
+                arg0->unknown_1d6b_=0;arg0->windowStackTop_1d68_++;arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=12;
                 OpenPanelMenu_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),12,arg1,arg2);
             }else{
-                arg0->unknown_1d6b_=0;arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=3;
+                arg0->unknown_1d6b_=0;arg0->windowStackTop_1d68_++;arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=3;
                 OpenPanelMenu_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),3,arg1,arg2);
             }
             break;
         case 1:
-            func_ov000_02177038(arg0,0,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);
-            arg0->unknown_1d6e_=0;arg0->unknown_1d6b_=0;arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=5;
+            UpdateBattleMenuWindowText_ov000_02177038(arg0,0,arg0->windowStack_1d60_[arg0->windowStackTop_1d68_],arg1,arg2);
+            arg0->unknown_1d6e_=0;arg0->unknown_1d6b_=0;arg0->windowStackTop_1d68_++;arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=5;
             if(var2->memberCount_f7c_==1||var4||var3==1){
                 int var11=(signed char)GetProtagonistObjectIndex_020100a8(var1);
                 arg0->unknown_68_=func_020dd3cc(var11);
                 arg0->unknown_68_=func_ov000_0217c514(var11,arg0->unknown_68_);
-                arg0->unknown_1d60_[arg0->unknown_1d68_]=6;
+                arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=6;
                 if(arg0->unknown_68_==0){
-                    arg0->unknown_1d60_[arg0->unknown_1d68_]=43;
+                    arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=43;
                     OpenPanelMenu_ov000_02176634(arg0,FindPartyMemberPanel_ov000_02161318(arg0,var11),43,arg1,arg2);
                     break;
                 }
             }
             {Struct_ov000_021735d0_2* var12=GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0);
-            OpenPanelMenu_ov000_02176634(arg0,var12,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);}
-            func_ov000_0217a9d0(6,func_ov000_0218155c(arg0),4,(TextWindowManager_0205d81c*)arg0->unknown_188_);
+            OpenPanelMenu_ov000_02176634(arg0,var12,arg0->windowStack_1d60_[arg0->windowStackTop_1d68_],arg1,arg2);}
+            func_ov000_0217a9d0(6,func_ov000_0218155c(arg0),4,(TextWindowManager_0205d81c*)arg0->windowManager_188_);
             break;
         case 2:
             arg0->unknown_79_=var3;
-            func_ov000_02177038(arg0,0,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2);
-            arg0->unknown_1d6b_=0;arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=8;
+            UpdateBattleMenuWindowText_ov000_02177038(arg0,0,arg0->windowStack_1d60_[arg0->windowStackTop_1d68_],arg1,arg2);
+            arg0->unknown_1d6b_=0;arg0->windowStackTop_1d68_++;arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=8;
             OpenPanelMenu_ov000_02176634(arg0,GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0),8,arg1,arg2);
             break;
         case 3:
-            RebuildBattleMenuWindowText_ov000_02176e3c(arg0,0,arg0->unknown_1d60_[arg0->unknown_1d68_],arg1,arg2,1);
-            arg0->unknown_1d68_++;arg0->unknown_1d60_[arg0->unknown_1d68_]=9;
+            RebuildBattleMenuWindowText_ov000_02176e3c(arg0,0,arg0->windowStack_1d60_[arg0->windowStackTop_1d68_],arg1,arg2,1);
+            arg0->windowStackTop_1d68_++;arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=9;
             arg0->unknown_1af8_.Reset();
             ResetCallToArms_02092aa4((CallToArms_02092aa4*)&arg0->unknown_7c_, (signed char)arg0->unknown_17c_);
             func_02092a74(&arg0->unknown_7c_,&arg0->unknown_1af8_);
@@ -119,8 +119,8 @@ extern "C" ARM void func_ov000_0217ce24(Struct_ov000_021682ec_5* arg0,int arg1,i
         }
     }else if(func_ov000_0217c5f4(arg0)){
         arg0->unknown_956_=0;
-        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_188_,0);
-        arg0->unknown_1d60_[arg0->unknown_1d68_]=0;arg0->unknown_1d68_--;
+        CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->windowManager_188_,0);
+        arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]=0;arg0->windowStackTop_1d68_--;
         func_ov000_0217c638(arg0,arg1,arg2);
     }
 }

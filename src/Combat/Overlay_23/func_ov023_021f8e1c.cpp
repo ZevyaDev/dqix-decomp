@@ -6,9 +6,9 @@
 
 
 struct Struct_ov023_021f8e1c {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    int x_0_;
+    int y_4_;
+    int z_8_;
 };
 
 static inline const Struct_ov023_021f8e1c* inline_ov023_021f8e1c_35(const Struct_ov023_021f8e1c& arg0) { return &arg0; }
@@ -42,44 +42,44 @@ public:
     virtual int inline_ov023_021f8e1c_34();
 
     char unknown_4_[0x2c];
-    short unknown_30_;
-    short unknown_32_;
+    short touchOffsetX_30_;
+    short touchOffsetY_32_;
 };
 
 struct Struct_ov023_021f8e1c_2 {
     char unknown_0_[6];
-    unsigned short unknown_6_;
+    unsigned short id_6_;
     char unknown_8_[4];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x13];
-    unsigned short* unknown_20_;
-    unsigned short unknown_24_;
-    unsigned short unknown_26_;
-    unsigned short unknown_28_;
-    unsigned short unknown_2a_;
+    unsigned short* pCells_20_;
+    unsigned short rowCount_24_;
+    unsigned short columnCount_26_;
+    unsigned short cursorRow_28_;
+    unsigned short cursorColumn_2a_;
     Struct_ov023_021f8e1c unknown_2c_;
-    int unknown_38_;
-    unsigned short unknown_3c_;
-    unsigned short unknown_3e_;
-    unsigned short unknown_40_;
-    unsigned short unknown_42_;
-    unsigned short unknown_44_;
-    unsigned short unknown_46_;
-    unsigned short unknown_48_;
-    unsigned short unknown_4a_;
-    unsigned short unknown_4c_;
-    unsigned short unknown_4e_;
-    unsigned short unknown_50_;
-    unsigned short unknown_52_;
-    unsigned short unknown_54_;
-    unsigned short unknown_56_;
-    unsigned short unknown_58_;
-    unsigned short unknown_5a_;
-    short unknown_5c_;
-    short unknown_5e_;
-    unsigned char unknown_60_;
-    unsigned char unknown_61_;
-    unsigned char unknown_62_;
+    int isCursorUpdatePending_38_;
+    unsigned short xScriptEntryId_3c_;
+    unsigned short yScriptEntryId_3e_;
+    unsigned short confirmCallbackIndex_40_;
+    unsigned short confirmScriptEntryId_42_;
+    unsigned short cancelScriptEntryId_44_;
+    unsigned short cancelCallbackIndex_46_;
+    unsigned short pageChangeCallbackIndex_48_;
+    unsigned short selectCallbackIndex_4a_;
+    unsigned short upCallbackIndex_4c_;
+    unsigned short downCallbackIndex_4e_;
+    unsigned short yCallbackIndex_50_;
+    unsigned short xCallbackIndex_52_;
+    unsigned short rightCallbackIndex_54_;
+    unsigned short leftCallbackIndex_56_;
+    unsigned short lCallbackIndex_58_;
+    unsigned short rCallbackIndex_5a_;
+    short page_5c_;
+    short pageCount_5e_;
+    unsigned char isCursorWrapped_60_;
+    unsigned char hasConfirmSound_61_;
+    unsigned char isXConfirm_62_;
 };
 
 struct Struct_ov011_02184a00;
@@ -120,253 +120,253 @@ extern const unsigned short data_ov023_021fd922[];
 static inline int inline_ov023_021f8e1c_41() { return ReadBrightnessRegister_020c39c8((volatile unsigned short*)0x400006c); }
 static inline int inline_ov023_021f8e1c_42() { return ReadBrightnessRegister_020c39c8((volatile unsigned short*)0x400106c); }
 
-// USA: func_ov023_021f8e1c
-extern "C" ARM void func_ov023_021f8e1c(Struct_ov023_021f8e1c_2* arg0, void* arg1) {
-    if (arg0->unknown_6_ != GetActiveMenuGrid_ov011_02184a00((struct Struct_ov011_02184a00*)arg1)) {
+// USA: UpdateMenuGrid_ov023_021f8e1c
+extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid, void* menu) {
+    if (grid->id_6_ != GetActiveMenuGrid_ov011_02184a00((struct Struct_ov011_02184a00*)menu)) {
         return;
     }
-    if (arg0->unknown_c_ & 0x10) {
+    if (grid->flags_c_ & 0x10) {
         return;
     }
-    GetMenuGridCursorIndex_ov023_021f9bc8(arg0);
+    GetMenuGridCursorIndex_ov023_021f9bc8(grid);
 
-    int var0;
-    int var1;
-    int var2;
-    int var3 = 0;
+    int cursorRow;
+    int pageChange;
+    int cellIndex;
+    int isScreenFaded = 0;
     if (inline_ov023_021f8e1c_41() != 0 && inline_ov023_021f8e1c_42() != 0) {
-        var3 = 1;
+        isScreenFaded = 1;
     }
 
-    void* var4 = GetMenuObjectList_ov011_021849c8(arg1);
-    int var5 = 0;
-    var0 = arg0->unknown_28_;
-    int var6 = arg0->unknown_2a_;
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    int isConfirmed = 0;
+    cursorRow = grid->cursorRow_28_;
+    int cursorColumn = grid->cursorColumn_2a_;
 
-    unsigned short var7[5];
-    __clear(var7, sizeof(var7));
-    var7[1] = arg0->unknown_3e_;
-    var7[2] = arg0->unknown_3c_;
-    unsigned short var8[5];
-    var8[0] = arg0->unknown_4a_;
-    var8[1] = arg0->unknown_50_;
-    var8[2] = arg0->unknown_52_;
-    var8[3] = arg0->unknown_58_;
-    var8[4] = arg0->unknown_5a_;
+    unsigned short keyScriptEntryIds[5];
+    __clear(keyScriptEntryIds, sizeof(keyScriptEntryIds));
+    keyScriptEntryIds[1] = grid->yScriptEntryId_3e_;
+    keyScriptEntryIds[2] = grid->xScriptEntryId_3c_;
+    unsigned short keyCallbackIndices[5];
+    keyCallbackIndices[0] = grid->selectCallbackIndex_4a_;
+    keyCallbackIndices[1] = grid->yCallbackIndex_50_;
+    keyCallbackIndices[2] = grid->xCallbackIndex_52_;
+    keyCallbackIndices[3] = grid->lCallbackIndex_58_;
+    keyCallbackIndices[4] = grid->rCallbackIndex_5a_;
 
-    if (!var3) {
-        for (int var9 = 0; var9 < 5; var9++) {
-            if (g_keyManager.TestKeysPressed(data_ov023_021fd922[var9])) {
-                int var10 = 0;
-                if (var7[var9] != 0) {
-                    QueueMenuScriptEntry_ov011_021848a0(arg1, var7[var9]);
-                    var10 = 1;
+    if (!isScreenFaded) {
+        for (int i = 0; i < 5; i++) {
+            if (g_keyManager.TestKeysPressed(data_ov023_021fd922[i])) {
+                int hasAction = 0;
+                if (keyScriptEntryIds[i] != 0) {
+                    QueueMenuScriptEntry_ov011_021848a0(menu, keyScriptEntryIds[i]);
+                    hasAction = 1;
                 }
-                if (var8[var9] != 0) {
-                    StartMenuCallback_ov011_02184a40(arg1, var8[var9]);
-                    var10 = 1;
+                if (keyCallbackIndices[i] != 0) {
+                    StartMenuCallback_ov011_02184a40(menu, keyCallbackIndices[i]);
+                    hasAction = 1;
                 }
-                if (var10) {
+                if (hasAction) {
                     return;
                 }
             }
         }
     }
 
-    int var11 = 0;
-    if (arg0->unknown_62_ != 0) {
+    int isXConfirmPressed = 0;
+    if (grid->isXConfirm_62_ != 0) {
         if (g_keyManager.TestKeysPressed(0x400)) {
-            var11 = 1;
+            isXConfirmPressed = 1;
         }
     }
-    if (g_keyManager.TestKeysPressed(1) || var11) {
-        var5 = 1;
+    if (g_keyManager.TestKeysPressed(1) || isXConfirmPressed) {
+        isConfirmed = 1;
     }
-    int var12 = g_keyManager.TestKeysPressed(0x40);
-    int var13 = g_keyManager.TestKeysPressed(0x80);
-    int var14 = g_keyManager.TestKeysPressed(0x20);
-    int var15 = g_keyManager.TestKeysPressed(0x10);
+    int isUpPressed = g_keyManager.TestKeysPressed(0x40);
+    int isDownPressed = g_keyManager.TestKeysPressed(0x80);
+    int isLeftPressed = g_keyManager.TestKeysPressed(0x20);
+    int isRightPressed = g_keyManager.TestKeysPressed(0x10);
 
-    if (var5 == 0) {
-        unsigned int var16 = GameState::GetInstance()->GetEffectiveDeltaTime();
+    if (isConfirmed == 0) {
+        unsigned int deltaTime = GameState::GetInstance()->GetEffectiveDeltaTime();
         if (g_keyManager.TestKeysHeld(0x40)) {
-            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
-                var12 = 1;
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < deltaTime) {
+                isUpPressed = 1;
             } else {
-                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= deltaTime;
             }
         } else if (g_keyManager.TestKeysHeld(0x80)) {
-            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
-                var13 = 1;
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < deltaTime) {
+                isDownPressed = 1;
             } else {
-                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= deltaTime;
             }
         } else if (g_keyManager.TestKeysHeld(0x20)) {
-            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
-                var14 = 1;
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < deltaTime) {
+                isLeftPressed = 1;
             } else {
-                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= deltaTime;
             }
         } else if (g_keyManager.TestKeysHeld(0x10)) {
-            if (gMenuDirectionRepeatTimer_ov023_021fff24 < var16) {
-                var15 = 1;
+            if (gMenuDirectionRepeatTimer_ov023_021fff24 < deltaTime) {
+                isRightPressed = 1;
             } else {
-                gMenuDirectionRepeatTimer_ov023_021fff24 -= var16;
+                gMenuDirectionRepeatTimer_ov023_021fff24 -= deltaTime;
             }
         } else {
             gMenuDirectionRepeatTimer_ov023_021fff24 = 500;
         }
     }
 
-    int var17 = 0;
-    if (var12) {
-        var0--;
-        if (arg0->unknown_4c_ != 0) {
-            StartMenuCallback_ov011_02184a40(arg1, arg0->unknown_4c_);
+    int hasCursorMoved = 0;
+    if (isUpPressed) {
+        cursorRow--;
+        if (grid->upCallbackIndex_4c_ != 0) {
+            StartMenuCallback_ov011_02184a40(menu, grid->upCallbackIndex_4c_);
             return;
         }
-    } else if (var13) {
-        var0++;
-        if (arg0->unknown_4e_ != 0) {
-            StartMenuCallback_ov011_02184a40(arg1, arg0->unknown_4e_);
+    } else if (isDownPressed) {
+        cursorRow++;
+        if (grid->downCallbackIndex_4e_ != 0) {
+            StartMenuCallback_ov011_02184a40(menu, grid->downCallbackIndex_4e_);
             return;
         }
-    } else if (var14) {
-        var6--;
-        if (arg0->unknown_56_ != 0) {
-            StartMenuCallback_ov011_02184a40(arg1, arg0->unknown_56_);
+    } else if (isLeftPressed) {
+        cursorColumn--;
+        if (grid->leftCallbackIndex_56_ != 0) {
+            StartMenuCallback_ov011_02184a40(menu, grid->leftCallbackIndex_56_);
             return;
         }
-    } else if (var15) {
-        var6++;
-        if (arg0->unknown_54_ != 0) {
-            StartMenuCallback_ov011_02184a40(arg1, arg0->unknown_54_);
+    } else if (isRightPressed) {
+        cursorColumn++;
+        if (grid->rightCallbackIndex_54_ != 0) {
+            StartMenuCallback_ov011_02184a40(menu, grid->rightCallbackIndex_54_);
             return;
         }
     }
 
-    var1 = 0;
-    if (arg0->unknown_60_ != 0) {
-        int var18;
-        for (var18 = 0; var18 < arg0->unknown_24_; var18++) {
-            if (arg0->unknown_20_[var18 * arg0->unknown_26_ + arg0->unknown_2a_] != 0) {
+    pageChange = 0;
+    if (grid->isCursorWrapped_60_ != 0) {
+        int firstRow;
+        for (firstRow = 0; firstRow < grid->rowCount_24_; firstRow++) {
+            if (grid->pCells_20_[firstRow * grid->columnCount_26_ + grid->cursorColumn_2a_] != 0) {
                 break;
             }
         }
-        int var19;
-        for (var19 = arg0->unknown_24_ - 1; var19 >= 0; var19--) {
-            if (arg0->unknown_20_[var19 * arg0->unknown_26_ + arg0->unknown_2a_] != 0) {
+        int lastRow;
+        for (lastRow = grid->rowCount_24_ - 1; lastRow >= 0; lastRow--) {
+            if (grid->pCells_20_[lastRow * grid->columnCount_26_ + grid->cursorColumn_2a_] != 0) {
                 break;
             }
         }
-        int var20;
-        for (var20 = 0; var20 < arg0->unknown_26_; var20++) {
-            if (arg0->unknown_20_[arg0->unknown_28_ * arg0->unknown_26_ + var20] != 0) {
+        int firstColumn;
+        for (firstColumn = 0; firstColumn < grid->columnCount_26_; firstColumn++) {
+            if (grid->pCells_20_[grid->cursorRow_28_ * grid->columnCount_26_ + firstColumn] != 0) {
                 break;
             }
         }
-        int var21;
-        for (var21 = arg0->unknown_26_ - 1; var21 >= 0; var21--) {
-            if (arg0->unknown_20_[arg0->unknown_28_ * arg0->unknown_26_ + var21] != 0) {
+        int lastColumn;
+        for (lastColumn = grid->columnCount_26_ - 1; lastColumn >= 0; lastColumn--) {
+            if (grid->pCells_20_[grid->cursorRow_28_ * grid->columnCount_26_ + lastColumn] != 0) {
                 break;
             }
         }
-        if (var0 < var18) {
-            var0 = var19;
-        } else if (var19 < var0) {
-            var0 = var18;
-        } else if (var6 < var20) {
-            var6 = var20;
-            var1 = -1;
-            if (arg0->unknown_5e_ == 1) {
-                var6 = var21;
+        if (cursorRow < firstRow) {
+            cursorRow = lastRow;
+        } else if (lastRow < cursorRow) {
+            cursorRow = firstRow;
+        } else if (cursorColumn < firstColumn) {
+            cursorColumn = firstColumn;
+            pageChange = -1;
+            if (grid->pageCount_5e_ == 1) {
+                cursorColumn = lastColumn;
             }
-        } else if (var21 < var6) {
-            var6 = var21;
-            var1 = 1;
-            if (arg0->unknown_5e_ == 1) {
-                var6 = var20;
+        } else if (lastColumn < cursorColumn) {
+            cursorColumn = lastColumn;
+            pageChange = 1;
+            if (grid->pageCount_5e_ == 1) {
+                cursorColumn = firstColumn;
             }
         }
     } else {
-        if (var0 < 0) {
-            var0 = 0;
-        } else if (arg0->unknown_24_ <= var0) {
-            var0 = arg0->unknown_24_ - 1;
-        } else if (var6 < 0) {
-            var6 = 0;
-            var1 = -1;
-        } else if (arg0->unknown_26_ <= var6) {
-            var6 = arg0->unknown_26_ - 1;
-            var1 = 1;
+        if (cursorRow < 0) {
+            cursorRow = 0;
+        } else if (grid->rowCount_24_ <= cursorRow) {
+            cursorRow = grid->rowCount_24_ - 1;
+        } else if (cursorColumn < 0) {
+            cursorColumn = 0;
+            pageChange = -1;
+        } else if (grid->columnCount_26_ <= cursorColumn) {
+            cursorColumn = grid->columnCount_26_ - 1;
+            pageChange = 1;
         }
     }
 
-    int var22 = var0 * arg0->unknown_26_ + var6;
-    if (arg0->unknown_5e_ == 1) {
-        var1 = 0;
+    int cursorIndex = cursorRow * grid->columnCount_26_ + cursorColumn;
+    if (grid->pageCount_5e_ == 1) {
+        pageChange = 0;
     }
-    if (arg0->unknown_20_[var22] == 0) {
-        var0 = arg0->unknown_28_;
-        var6 = arg0->unknown_2a_;
+    if (grid->pCells_20_[cursorIndex] == 0) {
+        cursorRow = grid->cursorRow_28_;
+        cursorColumn = grid->cursorColumn_2a_;
     }
-    if (var0 != arg0->unknown_28_ || var6 != arg0->unknown_2a_) {
-        var17 = 1;
-        Struct_ov023_021f8e1c_3* var23 = FindMenuObjectById_ov023_021f6880(var4, arg0->unknown_20_[GetMenuGridCursorIndex_ov023_021f9bc8(arg0)]);
-        void* var24 = FindMenuWindowForText_ov023_021f9cb8(arg0, arg1, var23);
-        if (var24 != 0) {
-            func_ov023_021f88b8(var24, arg1, 0x8000);
+    if (cursorRow != grid->cursorRow_28_ || cursorColumn != grid->cursorColumn_2a_) {
+        hasCursorMoved = 1;
+        Struct_ov023_021f8e1c_3* object = FindMenuObjectById_ov023_021f6880(objectList, grid->pCells_20_[GetMenuGridCursorIndex_ov023_021f9bc8(grid)]);
+        void* window = FindMenuWindowForText_ov023_021f9cb8(grid, menu, object);
+        if (window != 0) {
+            func_ov023_021f88b8(window, menu, 0x8000);
         }
     }
 
-    if (var17 == 0 && g_touchInput.pressed_ != 0) {
-        int var25;
-        int var26;
-        g_touchInput.GetTouchPoint(&var25, &var26);
-        var1 = func_ov023_021f9da8(arg0, arg1, var25, var26);
-        if (var1 == 0) {
-            int var27;
-            int var28;
-            int var29;
-            int var30;
-            int var31 = arg0->unknown_26_ * arg0->unknown_24_;
-            for (var2 = 0; var2 < var31; var2++) {
-                var27 = var28 = var29 = var30 = 0;
-                if (arg0->unknown_20_[var2] == 0) {
+    if (hasCursorMoved == 0 && g_touchInput.pressed_ != 0) {
+        int touchX;
+        int touchY;
+        g_touchInput.GetTouchPoint(&touchX, &touchY);
+        pageChange = func_ov023_021f9da8(grid, menu, touchX, touchY);
+        if (pageChange == 0) {
+            int x;
+            int y;
+            int width;
+            int height;
+            int cellCount = grid->columnCount_26_ * grid->rowCount_24_;
+            for (cellIndex = 0; cellIndex < cellCount; cellIndex++) {
+                x = y = width = height = 0;
+                if (grid->pCells_20_[cellIndex] == 0) {
                     continue;
                 }
-                Struct_ov023_021f8e1c_3* var32 = FindMenuObjectById_ov023_021f6880(var4, arg0->unknown_20_[var2]);
-                if (var32 == 0) {
+                Struct_ov023_021f8e1c_3* object = FindMenuObjectById_ov023_021f6880(objectList, grid->pCells_20_[cellIndex]);
+                if (object == 0) {
                     continue;
                 }
-                Struct_ov023_021f8e1c var33 = var32->inline_ov023_021f8e1c_46();
-                if (func_ov023_021f6f10(var32) == 0) {
-                    var27 = (int)(var33.unknown_0_ / 4096.0f);
-                    var28 = (int)(var33.unknown_4_ / 4096.0f);
-                    void* var34 = GetMenuObjectSprite_ov023_021f7318(var32);
-                    var29 = ((SPRSprite*)((struct Struct_02047a5c*)var34))->GetTextureWidth(0);
-                    var30 = ((int)((SPRSprite*)((struct Struct_02047a3c*)var34))->GetTextureHeight(0));
-                } else if (func_ov023_021f6f10(var32) == 8) {
-                    const Struct_ov023_021f8e1c* var35 = inline_ov023_021f8e1c_35(func_ov023_021f8b78(var32, arg1));
-                    var33.unknown_0_ = var35->unknown_0_;
-                    var33.unknown_4_ = var35->unknown_4_;
-                    var33.unknown_8_ = var35->unknown_8_;
-                    var27 = (int)(var33.unknown_0_ / 4096.0f) + var32->unknown_30_;
-                    var28 = (int)(var33.unknown_4_ / 4096.0f) + var32->unknown_32_;
-                    var29 = func_ov023_021f8c50((unsigned char*)var32);
-                    var30 = func_ov023_021f8c60((unsigned char*)var32);
+                Struct_ov023_021f8e1c position = object->inline_ov023_021f8e1c_46();
+                if (func_ov023_021f6f10(object) == 0) {
+                    x = (int)(position.x_0_ / 4096.0f);
+                    y = (int)(position.y_4_ / 4096.0f);
+                    void* sprite = GetMenuObjectSprite_ov023_021f7318(object);
+                    width = ((SPRSprite*)((struct Struct_02047a5c*)sprite))->GetTextureWidth(0);
+                    height = ((int)((SPRSprite*)((struct Struct_02047a3c*)sprite))->GetTextureHeight(0));
+                } else if (func_ov023_021f6f10(object) == 8) {
+                    const Struct_ov023_021f8e1c* textPosition = inline_ov023_021f8e1c_35(func_ov023_021f8b78(object, menu));
+                    position.x_0_ = textPosition->x_0_;
+                    position.y_4_ = textPosition->y_4_;
+                    position.z_8_ = textPosition->z_8_;
+                    x = (int)(position.x_0_ / 4096.0f) + object->touchOffsetX_30_;
+                    y = (int)(position.y_4_ / 4096.0f) + object->touchOffsetY_32_;
+                    width = func_ov023_021f8c50((unsigned char*)object);
+                    height = func_ov023_021f8c60((unsigned char*)object);
                 }
-                if (var27 < var25 && var25 <= var27 + var29 && var28 < var26 && var26 <= var28 + var30) {
-                    var6 = var2 % arg0->unknown_26_;
-                    var0 = var2 / arg0->unknown_26_;
-                    var32 = FindMenuObjectById_ov023_021f6880(var4, arg0->unknown_20_[var0 * arg0->unknown_26_ + var6]);
-                    if (var32 != 0 && func_ov023_021f6f10(var32) == 8 && var32->inline_ov023_021f8e1c_34() == 0) {
-                        void* var36 = FindMenuWindowForText_ov023_021f9cb8(arg0, arg1, var32);
-                        if (var36 != 0) {
-                            func_ov023_021f88b8(var36, arg1, (unsigned short)GetMenuObjectId_ov023_021f6f08((struct MenuObject_ov004_02153978*)var32));
+                if (x < touchX && touchX <= x + width && y < touchY && touchY <= y + height) {
+                    cursorColumn = cellIndex % grid->columnCount_26_;
+                    cursorRow = cellIndex / grid->columnCount_26_;
+                    object = FindMenuObjectById_ov023_021f6880(objectList, grid->pCells_20_[cursorRow * grid->columnCount_26_ + cursorColumn]);
+                    if (object != 0 && func_ov023_021f6f10(object) == 8 && object->inline_ov023_021f8e1c_34() == 0) {
+                        void* window = FindMenuWindowForText_ov023_021f9cb8(grid, menu, object);
+                        if (window != 0) {
+                            func_ov023_021f88b8(window, menu, (unsigned short)GetMenuObjectId_ov023_021f6f08((struct MenuObject_ov004_02153978*)object));
                         }
-                    } else if (var0 == arg0->unknown_28_ && var6 == arg0->unknown_2a_) {
-                        var5 = 1;
+                    } else if (cursorRow == grid->cursorRow_28_ && cursorColumn == grid->cursorColumn_2a_) {
+                        isConfirmed = 1;
                     }
                     break;
                 }
@@ -374,93 +374,93 @@ extern "C" ARM void func_ov023_021f8e1c(Struct_ov023_021f8e1c_2* arg0, void* arg
         }
     }
 
-    if (var0 != arg0->unknown_28_ || var6 != arg0->unknown_2a_) {
-        arg0->unknown_28_ = var0;
-        arg0->unknown_2a_ = var6;
-        arg0->unknown_38_ = 1;
+    if (cursorRow != grid->cursorRow_28_ || cursorColumn != grid->cursorColumn_2a_) {
+        grid->cursorRow_28_ = cursorRow;
+        grid->cursorColumn_2a_ = cursorColumn;
+        grid->isCursorUpdatePending_38_ = 1;
     }
-    if (IsMenuGridRefreshPending_ov011_02184bd8((struct Menu_ov011_02184bd8*)arg1)) {
-        arg0->unknown_38_ = 1;
-        ClearMenuGridRefreshPending_ov011_02184bcc((struct Menu_ov011_02184bcc*)arg1);
+    if (IsMenuGridRefreshPending_ov011_02184bd8((struct Menu_ov011_02184bd8*)menu)) {
+        grid->isCursorUpdatePending_38_ = 1;
+        ClearMenuGridRefreshPending_ov011_02184bcc((struct Menu_ov011_02184bcc*)menu);
     }
-    if (arg0->unknown_38_) {
-        func_ov023_021f98e0(arg0, arg1);
+    if (grid->isCursorUpdatePending_38_) {
+        func_ov023_021f98e0(grid, menu);
     }
 
-    if (var1 != 0) {
-        arg0->unknown_5c_ += var1;
-        if (arg0->unknown_5e_ <= arg0->unknown_5c_) {
-            arg0->unknown_5c_ = 0;
-        } else if (arg0->unknown_5c_ < 0) {
-            arg0->unknown_5c_ = arg0->unknown_5e_ - 1;
+    if (pageChange != 0) {
+        grid->page_5c_ += pageChange;
+        if (grid->pageCount_5e_ <= grid->page_5c_) {
+            grid->page_5c_ = 0;
+        } else if (grid->page_5c_ < 0) {
+            grid->page_5c_ = grid->pageCount_5e_ - 1;
         }
-        if (arg0->unknown_48_ != 0) {
-            StartMenuCallback_ov011_02184a40(arg1, arg0->unknown_48_);
+        if (grid->pageChangeCallbackIndex_48_ != 0) {
+            StartMenuCallback_ov011_02184a40(menu, grid->pageChangeCallbackIndex_48_);
         }
         return;
     }
 
-    if (var12 || var13 || var14 || var15) {
+    if (isUpPressed || isDownPressed || isLeftPressed || isRightPressed) {
         return;
     }
 
-    if (var5 != 0) {
-        if (var3) {
+    if (isConfirmed != 0) {
+        if (isScreenFaded) {
             return;
         }
-        var6 = arg0->unknown_2a_;
-        var0 = arg0->unknown_28_;
-        Struct_ov023_021f8e1c_3* var37 = FindMenuObjectById_ov023_021f6880(var4, arg0->unknown_20_[var0 * arg0->unknown_26_ + var6]);
-        int var38 = 0;
-        if (var37 != 0) {
-            int var39 = var37->inline_ov023_021f8e1c_54();
-            if (var39 > 0) {
-                QueueMenuScriptEntry_ov011_021848a0(arg1, var39);
-                var38 = 1;
+        cursorColumn = grid->cursorColumn_2a_;
+        cursorRow = grid->cursorRow_28_;
+        Struct_ov023_021f8e1c_3* object = FindMenuObjectById_ov023_021f6880(objectList, grid->pCells_20_[cursorRow * grid->columnCount_26_ + cursorColumn]);
+        int hasAction = 0;
+        if (object != 0) {
+            int entryOrCallbackId = object->inline_ov023_021f8e1c_54();
+            if (entryOrCallbackId > 0) {
+                QueueMenuScriptEntry_ov011_021848a0(menu, entryOrCallbackId);
+                hasAction = 1;
             }
-            var39 = var37->inline_ov023_021f8e1c_56();
-            if (var39 > 0) {
-                StartMenuCallback_ov011_02184a40(arg1, var39);
-                var38 = 1;
+            entryOrCallbackId = object->inline_ov023_021f8e1c_56();
+            if (entryOrCallbackId > 0) {
+                StartMenuCallback_ov011_02184a40(menu, entryOrCallbackId);
+                hasAction = 1;
             }
         }
-        if (arg0->unknown_42_ != 0) {
-            QueueMenuScriptEntry_ov011_021848a0(arg1, arg0->unknown_42_);
+        if (grid->confirmScriptEntryId_42_ != 0) {
+            QueueMenuScriptEntry_ov011_021848a0(menu, grid->confirmScriptEntryId_42_);
         }
-        if (arg0->unknown_40_ != 0) {
-            StartMenuCallback_ov011_02184a40(arg1, arg0->unknown_40_);
+        if (grid->confirmCallbackIndex_40_ != 0) {
+            StartMenuCallback_ov011_02184a40(menu, grid->confirmCallbackIndex_40_);
         }
-        if (var38 && arg0->unknown_61_ != 0) {
+        if (hasAction && grid->hasConfirmSound_61_ != 0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         }
     }
 
     if (g_keyManager.TestKeysPressed(2)) {
-        if (var3) {
+        if (isScreenFaded) {
             return;
         }
-        if (arg0->unknown_44_ != 0) {
-            QueueMenuScriptEntry_ov011_021848a0(arg1, arg0->unknown_44_);
+        if (grid->cancelScriptEntryId_44_ != 0) {
+            QueueMenuScriptEntry_ov011_021848a0(menu, grid->cancelScriptEntryId_44_);
         }
-        if (arg0->unknown_46_ != 0) {
-            StartMenuCallback_ov011_02184a40(arg1, arg0->unknown_46_);
+        if (grid->cancelCallbackIndex_46_ != 0) {
+            StartMenuCallback_ov011_02184a40(menu, grid->cancelCallbackIndex_46_);
         }
     }
 
     if (g_keyManager.TestKeysPressed(0x400)) {
-        if (arg0->unknown_62_ == 0 && !var3) {
-            var6 = arg0->unknown_2a_;
-            var0 = arg0->unknown_28_;
-            Struct_ov023_021f8e1c_3* var40 = FindMenuObjectById_ov023_021f6880(var4, arg0->unknown_20_[var0 * arg0->unknown_26_ + var6]);
-            int var41 = 0;
-            if (var40 != 0) {
-                int var42 = var40->inline_ov023_021f8e1c_4();
-                if (var42 > 0) {
-                    StartMenuCallback_ov011_02184a40(arg1, var42);
-                    var41 = 1;
+        if (grid->isXConfirm_62_ == 0 && !isScreenFaded) {
+            cursorColumn = grid->cursorColumn_2a_;
+            cursorRow = grid->cursorRow_28_;
+            Struct_ov023_021f8e1c_3* object = FindMenuObjectById_ov023_021f6880(objectList, grid->pCells_20_[cursorRow * grid->columnCount_26_ + cursorColumn]);
+            int hasAction = 0;
+            if (object != 0) {
+                int callbackIndex = object->inline_ov023_021f8e1c_4();
+                if (callbackIndex > 0) {
+                    StartMenuCallback_ov011_02184a40(menu, callbackIndex);
+                    hasAction = 1;
                 }
             }
-            if (var41 && arg0->unknown_61_ != 0) {
+            if (hasAction && grid->hasConfirmSound_61_ != 0) {
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             }
         }

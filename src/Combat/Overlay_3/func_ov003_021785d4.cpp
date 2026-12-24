@@ -16,7 +16,7 @@ enum { Enum_ov003_021785d4_4088 = 0xff8 };
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void func_ov003_02178548(void* arg0);
 extern "C" void func_ov003_021767ec(void* arg0);
-extern "C" void func_ov003_021769ec(void* arg0);
+extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
 extern "C" void func_ov003_02176ed4(void* arg0);
 extern "C" void func_ov003_02176f94(void* arg0);
 
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov003_021785d4(char* arg0) {
         *(short*)(*(void**)(arg0 + Enum_ov003_021785d4_4088)) = var3;
         func_ov003_02178548(arg0);
         func_ov003_021767ec(arg0);
-        func_ov003_021769ec(arg0);
+        ShowShopEquipComparison_ov003_021769ec(arg0);
         func_ov003_02176ed4(arg0);
         func_ov003_02176f94(arg0);
     }
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov003_021785d4(char* arg0) {
         return;
     }
     func_ov003_021767ec(arg0);
-    func_ov003_021769ec(arg0);
+    ShowShopEquipComparison_ov003_021769ec(arg0);
     func_ov003_02176ed4(arg0);
     func_ov003_02176f94(arg0);
 }

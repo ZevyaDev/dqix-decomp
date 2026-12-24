@@ -15,7 +15,7 @@ extern unsigned char g_fileScratchSpace[0x30000];
 
 
 struct Struct_02013fb4;
-struct Struct_ov004_02162dd8 { int unknown_0_; SafeAllocator unknown_4_; };
+struct Struct_ov004_02162dd8 { int unknown_0_; SafeAllocator allocator_4_; };
 
 struct Struct_ov004_02162dd8_2 {
     Struct_02082064 unknown_0_[4];
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov004_02162dd8(void* arg0) {
     unsigned char var1[4];
     int var2 = GetPartyOrder_020114ec((char*)var0, var1);
     data_ov004_021707e8.unknown_14_ = 0;
-    data_ov004_021707e8.unknown_14_ = (Struct_ov004_02162dd8_2*)func_ov011_021845f8(arg0, 4)->unknown_4_.Allocate(0x480);
+    data_ov004_021707e8.unknown_14_ = (Struct_ov004_02162dd8_2*)func_ov011_021845f8(arg0, 4)->allocator_4_.Allocate(0x480);
     if (data_ov004_021707e8.unknown_14_ != 0) {
         memset(data_ov004_021707e8.unknown_14_, 0, 0x480);
         BackgroundLoader::AddLockGlobal();

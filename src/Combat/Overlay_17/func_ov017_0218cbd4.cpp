@@ -63,12 +63,12 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void func_ov017_021a205c(GameResources*);
 extern "C" int func_ov017_02196430(GameResources*);
-extern "C" int func_ov017_02196c4c(GameResources*);
+extern "C" int TryStartShipEncounter_ov017_02196c4c(GameResources*);
 extern "C" void func_ov017_021c25ac(GameResources*);
 extern "C" void func_ov017_021a476c(GameResources*);
 extern "C" void func_ov017_0219755c(unsigned char*);
-extern "C" void func_ov017_021a51a4(GameResources*);
-extern "C" void func_ov017_021c05f4(GameResources*, int, int, int);
+extern "C" void UpdateFieldMenuButtons_ov017_021a51a4(GameResources*);
+extern "C" void QueueBattleRecordsTask_ov017_021c05f4(GameResources*, int, int, int);
 extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void func_0208ec78(void*);
 extern "C" void func_0208f4e4(unsigned char*);
@@ -78,15 +78,15 @@ extern "C" void func_0203dd20(Struct_0203dd20_2*);
 extern "C" void func_ov017_0218d06c(GameResources*);
 extern "C" void func_020da2fc(Struct_ov017_021d82fc_6*);
 extern "C" void UpdateEffects_020579b4(EffectManager_020579b4*, int);
-extern "C" void func_ov017_02192700(GameResources*);
+extern "C" void UpdateMemberContactsAndMonsterCollision_ov017_02192700(GameResources*);
 extern "C" void func_020d7b04(Struct_0214e34c*);
 extern "C" void func_ov028_021d9734();
-extern "C" void func_ov017_0219ca88(GameResources*);
+extern "C" void UpdateZoneExits_ov017_0219ca88(GameResources*);
 extern "C" void func_ov017_02191bdc(unsigned char*, int);
-extern "C" void func_ov017_02199f08(GameResources*);
+extern "C" void UpdateGestureMenu_ov017_02199f08(GameResources*);
 extern "C" void func_ov017_0219aa7c(GameResources*);
 extern "C" int* GetNoticeQueue_020936f8();
-extern "C" void func_02093b90(int*, unsigned int);
+extern "C" void UpdateNoticeQueue_02093b90(int*, unsigned int);
 extern "C" void DecrementInputCooldown_ov017_021a4e48(unsigned char*);
 void UpdateBrightnessTransitions(GameResources*);
 extern "C" void func_020e30f0(void*);
@@ -148,7 +148,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
             func_ov017_021a205c(gameResources);
     }
     int fieldBattleResult = func_ov017_02196430(gameResources);
-    int countdownBattleResult = func_ov017_02196c4c(gameResources);
+    int countdownBattleResult = TryStartShipEncounter_ov017_02196c4c(gameResources);
     if (fieldBattleResult == 2 || countdownBattleResult == 2) gameResources->unknown_42e3_[5] = 0;
     if (!isTitleScreen) {
         func_ov017_021c25ac(gameResources);
@@ -156,8 +156,8 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
             GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 2 && !gameResources->unknown_3658_[0]) {
             func_ov017_021a476c(gameResources);
             func_ov017_0219755c((unsigned char*)gameResources);
-            func_ov017_021a51a4(gameResources);
-            func_ov017_021c05f4(gameResources, 1, 0, 1);
+            UpdateFieldMenuButtons_ov017_021a51a4(gameResources);
+            QueueBattleRecordsTask_ov017_021c05f4(gameResources, 1, 0, 1);
         }
         if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 3) {
             func_0208ec78(GetFieldItemSpotMarkers_0208e9e8());
@@ -170,7 +170,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
         if (data_ov017_021d82fc.effectKind_e_) func_020da2fc(&data_ov017_021d82fc);
         UpdateEffects_020579b4(effectManager, ticks);
-        if (!zone->unknown_424_) func_ov017_02192700(gameResources);
+        if (!zone->unknown_424_) UpdateMemberContactsAndMonsterCollision_ov017_02192700(gameResources);
         if (!TestFlags00(gameResources, 16))
             UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[1]);
         if (!TestFlags00(gameResources, 128))
@@ -179,14 +179,14 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (TestFlags00(gameResources, 0x1000)) func_ov028_021d9734();
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(1);
     }
-    func_ov017_0219ca88(gameResources);
+    UpdateZoneExits_ov017_0219ca88(gameResources);
     func_ov017_02191bdc((unsigned char*)gameResources, 0);
     if (!isTitleScreen) {
-        func_ov017_02199f08(gameResources);
+        UpdateGestureMenu_ov017_02199f08(gameResources);
         func_ov017_0219aa7c(gameResources);
     }
     int* noticeQueue = GetNoticeQueue_020936f8();
-    func_02093b90(noticeQueue, gameState->GetTickCount());
+    UpdateNoticeQueue_02093b90(noticeQueue, gameState->GetTickCount());
     DecrementInputCooldown_ov017_021a4e48((unsigned char*)gameResources);
     UpdateBrightnessTransitions(gameResources);
     if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);

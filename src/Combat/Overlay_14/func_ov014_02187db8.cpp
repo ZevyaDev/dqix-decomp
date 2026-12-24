@@ -34,13 +34,13 @@ struct Struct_020974b0 {
 struct Struct_ov014_02186bc8 {
     char unknown_0_[0xa4];
     Struct_020974b0 unknown_a4_;
-    void* unknown_b4_;
+    void* pAllocators_b4_;
     Struct_ov014_02184f78* unknown_b8_;
     Struct_ov014_02184f78* unknown_bc_;
     Struct_ov000_0217ab8c* unknown_c0_;
-    void* unknown_c4_;
-    void* unknown_c8_;
-    void* unknown_cc_;
+    void* pBGLayers_c4_;
+    void* pTextWindows_c8_;
+    void* pCharacterData_cc_;
     short* unknown_d0_;
     void* unknown_d4_;
     void* unknown_d8_;
@@ -55,17 +55,17 @@ struct Struct_ov014_02186bc8 {
     int unknown_160_;
     int unknown_164_;
     int unknown_168_;
-    int unknown_16c_;
+    int bgLoadTaskId_16c_;
     short unknown_170_;
     short unknown_172_;
     short unknown_174_;
     short unknown_176_;
     short unknown_178_;
-    unsigned char unknown_17a_;
+    unsigned char state_17a_;
     unsigned char unknown_17b_;
-    unsigned char unknown_17c_;
+    unsigned char bgLoadStep_17c_;
     signed char unknown_17d_;
-    unsigned char unknown_17e_;
+    unsigned char flags_17e_;
     bool unknown_17f_;
     short unknown_180_;
     short unknown_182_[8];
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
 {
     if (arg0->unknown_17b_ == 0)
     {
-        if (!(arg0->unknown_17e_ & 0x10))
+        if (!(arg0->flags_17e_ & 0x10))
         {
             arg0->unknown_170_ = 2;
             if (arg0->unknown_174_ < 0)
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
             OpenMenuLayoutWindow_020813ec(arg0->unknown_c0_, arg0->unknown_170_);
             arg0->unknown_17d_ = arg0->unknown_174_ - 0xb;
             short var0 = 0;
-            arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->unknown_17e_ & 8) != 0, 0x10, &var0);
+            arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var0);
             arg0->unknown_bc_ = arg0->unknown_b8_;
             func_ov014_02188330(arg0);
             arg0->unknown_17b_++;
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
         if (arg0->unknown_160_ != 0 || arg0->unknown_178_ != *arg0->unknown_d0_)
         {
             short var1 = 0;
-            arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->unknown_17e_ & 8) != 0, 0x10, &var1);
+            arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var1);
             arg0->unknown_bc_ = arg0->unknown_b8_;
             func_ov014_02188330(arg0);
         }
@@ -130,9 +130,9 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
             {
                 CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_c0_, arg0->unknown_170_);
                 arg0->unknown_d0_ = NULL;
-                arg0->unknown_17a_ = 4;
+                arg0->state_17a_ = 4;
                 arg0->unknown_17b_ = 0;
-                arg0->unknown_17e_ |= 0x10;
+                arg0->flags_17e_ |= 0x10;
             }
         }
         else if (func_ov014_02186ff0((char*)arg0))
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_c0_, arg0->unknown_170_);
             arg0->unknown_174_ = -1;
             arg0->unknown_17d_ = -1;
-            arg0->unknown_17a_ = 2;
+            arg0->state_17a_ = 2;
             arg0->unknown_17b_ = 0;
         }
         else if (g_keyManager.TestKeysPressed(0x800))
@@ -148,7 +148,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_c0_, arg0->unknown_170_);
             arg0->unknown_174_ = -1;
             arg0->unknown_17d_ = -1;
-            arg0->unknown_17a_ = 5;
+            arg0->state_17a_ = 5;
             arg0->unknown_17b_ = 0;
         }
     }

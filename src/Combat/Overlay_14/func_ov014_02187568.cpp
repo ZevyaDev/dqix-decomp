@@ -62,13 +62,13 @@ struct Struct_ov008_02188d74 {
 struct Struct_ov014_02186bc8 {
     char unknown_0_[0xa4];
     Struct_020974b0 unknown_a4_;
-    SafeAllocator* unknown_b4_;
+    SafeAllocator* pAllocators_b4_;
     Struct_ov014_02184f78* unknown_b8_;
     Struct_ov014_02184f78* unknown_bc_;
     MenuLayout_0207f7f0* unknown_c0_;
-    BGLayer_02020cb8* unknown_c4_;
-    TextWindow_0207f7f0_2* unknown_c8_;
-    void* unknown_cc_;
+    BGLayer_02020cb8* pBGLayers_c4_;
+    TextWindow_0207f7f0_2* pTextWindows_c8_;
+    void* pCharacterData_cc_;
     short* unknown_d0_;
     void* unknown_d4_;
     void* unknown_d8_;
@@ -83,17 +83,17 @@ struct Struct_ov014_02186bc8 {
     int unknown_160_;
     int unknown_164_;
     int unknown_168_;
-    int unknown_16c_;
+    int bgLoadTaskId_16c_;
     short unknown_170_;
     short unknown_172_;
     short unknown_174_;
     short unknown_176_;
     short unknown_178_;
-    unsigned char unknown_17a_;
+    unsigned char state_17a_;
     unsigned char unknown_17b_;
-    unsigned char unknown_17c_;
+    unsigned char bgLoadStep_17c_;
     signed char unknown_17d_;
-    unsigned char unknown_17e_;
+    unsigned char flags_17e_;
     bool unknown_17f_;
     short unknown_180_;
     short unknown_182_[8];
@@ -186,8 +186,8 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
             var1->GetLoadedFileByID(arg0->unknown_168_, &var3, &var4);
             if (var3 != NULL)
             {
-                arg0->unknown_b4_[0].Reset();
-                func_020972e0(&arg0->unknown_a4_, &arg0->unknown_b4_[0], var3, var4);
+                arg0->pAllocators_b4_[0].Reset();
+                func_020972e0(&arg0->unknown_a4_, &arg0->pAllocators_b4_[0], var3, var4);
             }
             var1->RemoveTask(arg0->unknown_168_);
             arg0->unknown_168_ = -1;
@@ -209,14 +209,14 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
         BG0CNTSUB = (BG0CNTSUB & (3 | 0x40)) | (0x1d << 8);
         BG1CNTSUB = (BG1CNTSUB & (3 | 0x40)) | (0x1e << 8);
         BG2CNTSUB = (BG2CNTSUB & (3 | 0x40)) | (0x1f << 8) | (2 << 2);
-        arg0->unknown_17e_ |= 0x10;
+        arg0->flags_17e_ |= 0x10;
         arg0->unknown_17b_++;
     }
     else if (arg0->unknown_17b_ == 5)
     {
-        if (!(arg0->unknown_17e_ & 0x10))
+        if (!(arg0->flags_17e_ & 0x10))
         {
-            SafeAllocator* var9 = arg0->unknown_b4_;
+            SafeAllocator* var9 = arg0->pAllocators_b4_;
             var9[2].Reset();
 #if defined(jpn)
             func_02080654((Struct_0207f914*)arg0->unknown_c0_, (int)&var9[2], (int)data_ov014_0218a534);
@@ -232,7 +232,7 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
         if (var10 == 0)
             arg0->unknown_17b_++;
         if (var10 < 0)
-            arg0->unknown_17a_ = 6;
+            arg0->state_17a_ = 6;
     }
     else if (arg0->unknown_17b_ == 7)
     {
@@ -260,7 +260,7 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
             int var16;
             var1->GetLoadedFileByID(arg0->unknown_168_, &var12, &var13);
             var16 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var12));
-            var15 = arg0->unknown_b4_;
+            var15 = arg0->pAllocators_b4_;
             var15[3].Reset();
             for (int var17 = 0; var17 < var16; var17++)
             {
@@ -292,7 +292,7 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
             var1->GetLoadedFileByID(arg0->unknown_168_, &var19, &var20);
             if (var19 != NULL)
             {
-                SafeAllocator* var21 = arg0->unknown_b4_;
+                SafeAllocator* var21 = arg0->pAllocators_b4_;
                 var21[4].Reset();
                 ((StringList*)(&arg0->unknown_e0_))->LoadFromMemory((SafeAllocator*)(&var21[4]), (const void*)(var19), var20);
             }
@@ -317,15 +317,15 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
         DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (0x17 << 8);
         ColorEffect_ConfigureAlphaBlend(0x04001050, BLEND_TARGET_BG1, 4, 10, 6);
         MenuLayout_0207f7f0* var22 = arg0->unknown_c0_;
-        var22->pBGLayers_2c_ = arg0->unknown_c4_;
+        var22->pBGLayers_2c_ = arg0->pBGLayers_c4_;
         var22->bgLayerCount_38_ = 2;
-        SetMenuLayoutWindowArray_0207f7f0(arg0->unknown_c0_, arg0->unknown_c8_, 4);
+        SetMenuLayoutWindowArray_0207f7f0(arg0->unknown_c0_, arg0->pTextWindows_c8_, 4);
         arg0->unknown_c0_->windowBGIndex_3a_ = 0;
         func_020974b0(&arg0->unknown_a4_, -1, -1, false, 0, &arg0->unknown_180_);
         short var23 = 0;
-        arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->unknown_17e_ & 8) != 0, 0x10, &var23);
+        arg0->unknown_b8_ = func_020974b0(&arg0->unknown_a4_, arg0->unknown_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var23);
         arg0->unknown_bc_ = arg0->unknown_b8_;
-        arg0->unknown_17a_ = 1;
+        arg0->state_17a_ = 1;
         arg0->unknown_17b_ = 0;
     }
 }

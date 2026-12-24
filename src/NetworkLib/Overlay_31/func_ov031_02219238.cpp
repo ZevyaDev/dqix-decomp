@@ -2,7 +2,7 @@
 #include "NitroSDK/ProcessorContext.h"
 
 extern void* gConnectionTest_ov031_0224e60c;
-extern "C" void func_ov031_022192c0(void);
+extern "C" void RunConnectionTest_ov031_022192c0(void);
 bool IsContextInactive(ProcessorContext* context);
 
 // USA: func_ov031_02219238
@@ -15,7 +15,7 @@ extern "C" ARM void func_ov031_02219238(void) {
 
 	void* var0 = gConnectionTest_ov031_0224e60c;
 	ProcessorContext* var1 = (ProcessorContext*)((char*)var0 + 0x111c);
-	PopulateContext(var1, (unsigned int)func_ov031_022192c0, (unsigned int)var0, (unsigned int)var0 + 0x1000, 0x1000, 0x10);
+	PopulateContext(var1, (unsigned int)RunConnectionTest_ov031_022192c0, (unsigned int)var0, (unsigned int)var0 + 0x1000, 0x1000, 0x10);
 
 	MarkContextReadyAndSwitch((ProcessorContext*)((char*)gConnectionTest_ov031_0224e60c + 0x111c));
 }

@@ -37,7 +37,7 @@ extern "C" int func_020db2d4(void* arg0);
 
 extern "C" void func_ov017_021a5bac(unsigned char* arg0);
 extern "C" void func_ov017_021a5b48(unsigned char* arg0);
-extern "C" void func_ov017_021a5cbc(GameResources* arg0);
+extern "C" void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResources);
 
 typedef union {
     unsigned short unknown_0_;
@@ -95,6 +95,6 @@ extern "C" ARM void func_ov017_021a624c(GameResources* arg0) {
         func_ov017_021a5b48((unsigned char*)arg0);
         *(int*)(arg0->unknown_4094 + 0x12c) = 1;
     } else {
-        func_ov017_021a5cbc(arg0);
+        LoadPutMapAwayButton_ov017_021a5cbc(arg0);
     }
 }

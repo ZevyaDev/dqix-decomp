@@ -41,7 +41,7 @@ struct Struct_ov008_021843f8_2 {
     unsigned int unknown_f_7_ : 1;
     unsigned int unknown_10_0_ : 9;
     unsigned int unknown_11_1_ : 14;
-    unsigned int unknown_12_7_ : 9;
+    unsigned int clearAccoladeId_12_7_ : 9;
     unsigned int unknown_14_0_ : 8;
     unsigned int unknown_15_0_ : 14;
     unsigned int unknown_16_6_ : 10;
@@ -79,16 +79,16 @@ struct Struct_ov008_02187278 {
     unsigned int unknown_7_7_ : 1;
     unsigned int unknown_8_0_ : 7;
     unsigned int unknown_8_7_ : 7;
-    unsigned int unknown_9_6_ : 7;
-    unsigned int unknown_a_5_ : 7;
+    unsigned int defeatedMonsterListCompletion_9_6_ : 7;
+    unsigned int itemListCompletion_a_5_ : 7;
     unsigned int unknown_b_4_ : 4;
     unsigned int unknown_c_0_ : 10;
     unsigned int unknown_d_2_ : 14;
-    unsigned int unknown_f_0_ : 7;
+    unsigned int wardrobeCompletion_f_0_ : 7;
     unsigned int unknown_f_7_ : 1;
     unsigned int unknown_10_0_ : 9;
     unsigned int unknown_11_1_ : 14;
-    unsigned int unknown_12_7_ : 7;
+    unsigned int alchenomiconCompletion_12_7_ : 7;
     unsigned int unknown_13_6_ : 2;
     short unknown_14_;
     unsigned char gender_16_0_ : 1;
@@ -119,13 +119,13 @@ struct Struct_ov009_02186e00_2 {
 
 struct Struct_ov008_021842a0_2 {
     SafeAllocator unknown_0_;
-    SafeAllocator unknown_14_;
+    SafeAllocator subBGAllocator_14_;
     SafeAllocator unknown_28_;
-    SafeAllocator unknown_3c_;
-    SafeAllocator unknown_50_;
+    SafeAllocator spriteAllocator_3c_;
+    SafeAllocator subSpriteAllocator_50_;
     SafeAllocator unknown_64_;
-    SafeAllocator unknown_78_;
-    SafeAllocator unknown_8c_;
+    SafeAllocator workAllocator_78_;
+    SafeAllocator accoladeTableAllocator_8c_;
     Struct_01ff8b48_13 unknown_a0_;
     char* unknown_b8_;
     char unknown_bc_[0x14];
@@ -154,8 +154,8 @@ struct Struct_ov008_021842a0_2 {
     short unknown_b16_;
     int flags_b18_;
     int unknown_b1c_;
-    int unknown_b20_;
-    int unknown_b24_;
+    int loadTaskId_b20_;
+    int isSubScreenOnly_b24_;
     unsigned char unknown_b28_;
     unsigned char unknown_b29_;
     unsigned char unknown_b2a_;
@@ -163,7 +163,7 @@ struct Struct_ov008_021842a0_2 {
     int unknown_b2c_;
 #endif
     const void* unknown_b30_;
-    Struct_ov008_02187278* unknown_b34_;
+    Struct_ov008_02187278* pRecordsSummary_b34_;
     void* unknown_b38_;
     void* unknown_b3c_;
     Struct_01ff8b48_26 unknown_b40_[2];
@@ -206,7 +206,7 @@ extern "C" ARM void func_ov008_02187b20(Struct_ov008_021842a0_2* arg0, char* arg
     var4 = 0;
     var0 = (Struct_ov008_021843f8*)((char*)GameState::GetInstance() + LOW_REGION(0x2c4 + 0x7000, 0x104 + 0x7400));
     int var6;
-    Struct_ov008_02187278* var7 = arg0->unknown_b34_;
+    Struct_ov008_02187278* var7 = arg0->pRecordsSummary_b34_;
     int var8;
     int var9;
     int var10;
@@ -214,10 +214,10 @@ extern "C" ARM void func_ov008_02187b20(Struct_ov008_021842a0_2* arg0, char* arg
     {
         var3 = var7->unknown_5_6_;
         var4 = var7->unknown_1_6_;
-        var6 = arg0->unknown_b34_->unknown_c_0_;
-        var8 = arg0->unknown_b34_->unknown_10_0_;
-        var9 = arg0->unknown_b34_->unknown_d_2_;
-        var10 = arg0->unknown_b34_->unknown_11_1_;
+        var6 = arg0->pRecordsSummary_b34_->unknown_c_0_;
+        var8 = arg0->pRecordsSummary_b34_->unknown_10_0_;
+        var9 = arg0->pRecordsSummary_b34_->unknown_d_2_;
+        var10 = arg0->pRecordsSummary_b34_->unknown_11_1_;
     }
     else if (arg2 != NULL)
     {

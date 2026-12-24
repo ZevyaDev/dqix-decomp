@@ -29,7 +29,7 @@ extern "C" int func_ov002_0215b7d0(char* arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215b814(char *arg0);
 extern "C" int func_ov002_0215b720(char *arg0, int arg1);
-extern "C" void func_ov002_02157634(char *arg0);
+extern "C" void UseFieldItem_ov002_02157634(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -106,7 +106,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
                     *(unsigned char *) (arg0 + RG(0x1000 + 0xc85, 0x1b49)) &= ~1;
                     *(unsigned char *) (arg0 + RG(0x1000 + 0xc84, 0x1b48)) = 0;
                     func_ov002_021575d4(arg0);
-                    func_ov002_02157634(arg0);
+                    UseFieldItem_ov002_02157634(arg0);
                     return;
                 case 1:
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
@@ -154,7 +154,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
             *(unsigned char *) (arg0 + RG(0x1000 + 0xc85, 0x1b49)) &= ~1;
             *(unsigned char *) (arg0 + RG(0x1000 + 0xc84, 0x1b48)) = 0;
             func_ov002_021575d4(arg0);
-            func_ov002_02157634(arg0);
+            UseFieldItem_ov002_02157634(arg0);
         } else if (var11 < 0) {
             *(short *) (arg0 + RG(0x1c00 + 0x28, 0x1af0))          = 0x7918;
             *(short *) (arg0 + RG(0x1c00 + 0x2a, 0x1af2))          = -1;

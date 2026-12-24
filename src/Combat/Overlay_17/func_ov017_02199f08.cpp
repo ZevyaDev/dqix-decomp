@@ -25,7 +25,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" void func_ov017_021a5bac(unsigned char* arg0);
 extern "C" void func_ov017_021996fc(unsigned char* arg0);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
-extern "C" void func_ov017_021999fc(unsigned char* arg0);
+extern "C" void UpdateGestureMenuLoad_ov017_021999fc(unsigned char* gameResources);
 
 struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int unknown_14_; unsigned char unknown_18_[0x20 - 0x18]; };
 extern "C" void func_ov017_02199684(Struct_ov017_02199684* arg0, int arg1, int arg2);
@@ -44,8 +44,8 @@ struct Struct_ov017_02199780 {
     unsigned short unknown_1_6_ : 2;
 };
 
-// USA: func_ov017_02199f08
-extern "C" ARM void func_ov017_02199f08(unsigned char* arg0) {
+// USA: UpdateGestureMenu_ov017_02199f08
+extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResources) {
 #if defined(jpn)
     enum {Enum_ov017_02199f08_16512 = 0x3e60, Enum_ov017_02199f08_15956 = 0x3e54, Enum_ov017_02199f08_15960 = 0x3e58, Enum_ov017_02199f08_180 = 0x294, Enum_ov017_02199f08_15360 = 0x3800, Enum_ov017_02199f08_2704 = 0xa90, Enum_ov017_02199f08_1788 = 0x4ec, Enum_ov017_02199f08_396 = 0x180, Enum_ov017_02199f08_3240 = 0xa88, Enum_ov017_02199f08_3244 = 0xa8c};
 #else
@@ -53,85 +53,85 @@ extern "C" ARM void func_ov017_02199f08(unsigned char* arg0) {
 #endif
 
     struct QueueNode_02015438;
-    if (IsQueueEmpty_02046b08((void**)*(struct QueueNode_02015438***)(arg0 + 0x3000 + Enum_ov017_02199f08_1788)) == 0) {
-        func_ov017_02199e98(arg0);
+    if (IsQueueEmpty_02046b08((void**)*(struct QueueNode_02015438***)(gameResources + 0x3000 + Enum_ov017_02199f08_1788)) == 0) {
+        func_ov017_02199e98(gameResources);
         return;
     }
 
-    GameState* var0 = GameState::GetInstance();
-    var0->GetProtagonist();
-    GameObject* var1 = var0->GetUnknownGameObject();
-    unsigned char* var2 = (unsigned char*)GetParty_02010828(var0);
-    int var3 = func_02039750(var1);
+    GameState* gameState = GameState::GetInstance();
+    gameState->GetProtagonist();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    int gestureDirection = func_02039750(currentLeader);
 
-    if (var3 == -1) {
-        if (func_0203402c((Struct_0203402c*)var1) == 0 &&
-            *(int*)(arg0 + Enum_ov017_02199f08_16512) == 0) {
+    if (gestureDirection == -1) {
+        if (func_0203402c((Struct_0203402c*)currentLeader) == 0 &&
+            *(int*)(gameResources + Enum_ov017_02199f08_16512) == 0) {
             if (g_keyManager.TestKeysPressed(2) &&
-                IsControllable_02039820(var1) &&
-                (*(int*)((char*)var1 + Enum_ov017_02199f08_396) & 1) == 0 &&
-                IsPerformingGesture_020535c8((signed char*)var1) == 0 &&
-                *(short*)((char*)var1 + 0xac) == 0) {
-                DisablePlayerControl_020397cc((Struct_02018300_3*)var1, 1);
-                *(unsigned short*)((char*)var1 + 0xb2) = 0;
+                IsControllable_02039820(currentLeader) &&
+                (*(int*)((char*)currentLeader + Enum_ov017_02199f08_396) & 1) == 0 &&
+                IsPerformingGesture_020535c8((signed char*)currentLeader) == 0 &&
+                *(short*)((char*)currentLeader + 0xac) == 0) {
+                DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
+                *(unsigned short*)((char*)currentLeader + 0xb2) = 0;
                 SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x400);
-                func_ov017_021a5bac(arg0);
+                func_ov017_021a5bac(gameResources);
 
-                volatile unsigned short* var4 = (volatile unsigned short*)0x400000a;
-                volatile short var5, var6;
+                volatile unsigned short* bgControl = (volatile unsigned short*)0x400000a;
+                volatile short bg1ControlCopy, bg2ControlCopy;
                 {
-                    unsigned short var7 = var4[0];
-                    *(volatile unsigned short*)(*(Struct_ov017_02199780**)(arg0 + 0x3000 + Enum_ov017_02199f08_3240)) = var7;
-                    var5 = var7;
-                    var5;
+                    unsigned short bg1Control = bgControl[0];
+                    *(volatile unsigned short*)(*(Struct_ov017_02199780**)(gameResources + 0x3000 + Enum_ov017_02199f08_3240)) = bg1Control;
+                    bg1ControlCopy = bg1Control;
+                    bg1ControlCopy;
                 }
                 {
-                    unsigned short var8 = var4[1];
-                    var6 = var8;
-                    var6;
-                    *(volatile unsigned short*)(*(Struct_ov017_02199780**)(arg0 + 0x3000 + Enum_ov017_02199f08_3244)) = var8;
-                    var6;
+                    unsigned short bg2Control = bgControl[1];
+                    bg2ControlCopy = bg2Control;
+                    bg2ControlCopy;
+                    *(volatile unsigned short*)(*(Struct_ov017_02199780**)(gameResources + 0x3000 + Enum_ov017_02199f08_3244)) = bg2Control;
+                    bg2ControlCopy;
                 }
-                func_ov017_021996fc(arg0);
-                *(int*)(arg0 + Enum_ov017_02199f08_16512) = 1;
+                func_ov017_021996fc(gameResources);
+                *(int*)(gameResources + Enum_ov017_02199f08_16512) = 1;
             }
             return;
         }
     }
 
     if (g_keyManager.TestKeysReleased(2) != 0 ||
-        *(short*)((char*)var1 + 0xac) != 0 ||
-        func_0203402c((Struct_0203402c*)var1) != 0) {
-        func_ov017_02199e98(arg0);
+        *(short*)((char*)currentLeader + 0xac) != 0 ||
+        func_0203402c((Struct_0203402c*)currentLeader) != 0) {
+        func_ov017_02199e98(gameResources);
         return;
     }
 
-    if (var3 != -1) {
-        int var9 = 0;
-        while (var9 < *(unsigned char*)(var2 + 0xf7c)) {
-            unsigned char* var10 = var2 + var9;
-            GameObject* var11 = var0->GetPartyMemberByIndex(var10[0xf78]);
-            *(unsigned short*)((char*)var11 + 0xac) = 0;
-            var9++;
+    if (gestureDirection != -1) {
+        int i = 0;
+        while (i < *(unsigned char*)(party + 0xf7c)) {
+            unsigned char* partyEntry = party + i;
+            GameObject* partyMember = gameState->GetPartyMemberByIndex(partyEntry[0xf78]);
+            *(unsigned short*)((char*)partyMember + 0xac) = 0;
+            i++;
         }
     }
 
     if (func_02046708((GlobalFlags_02012de8*)func_020d6c00(), 4) != 0) {
-        func_ov017_02199e98(arg0);
+        func_ov017_02199e98(gameResources);
         return;
     }
 
-    func_ov017_021999fc(arg0);
+    UpdateGestureMenuLoad_ov017_021999fc(gameResources);
 
-    Struct_ov017_02199684* var12;
-    int var13;
-    if (g_keyManager.TestKeysHeld(2) != 0 && var3 != -1) {
-        func_ov017_02199684((Struct_ov017_02199684*)(arg0 + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2, 0x800);
-        for (var13 = 0; var13 < 2; var13++) {
-            var12 = (Struct_ov017_02199684*)(arg0 + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360) + var13;
-            ((BGLayer*)((BGLayer_0204bc74*)var12))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-            ((BGLayer*)((BGLayer_02020cb8_2*)var12))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+    Struct_ov017_02199684* bgLayer;
+    int i;
+    if (g_keyManager.TestKeysHeld(2) != 0 && gestureDirection != -1) {
+        func_ov017_02199684((Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2, 0x800);
+        for (i = 0; i < 2; i++) {
+            bgLayer = (Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360) + i;
+            ((BGLayer*)((BGLayer_0204bc74*)bgLayer))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+            ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
         }
-        func_ov017_021996bc((Struct_ov017_02199684*)(arg0 + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2);
+        func_ov017_021996bc((Struct_ov017_02199684*)(gameResources + Enum_ov017_02199f08_180 + Enum_ov017_02199f08_15360), 2);
     }
 }

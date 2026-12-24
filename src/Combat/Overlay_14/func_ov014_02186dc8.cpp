@@ -6,7 +6,6 @@
 #define data_ov015_02193cfc data_ov015_0219482c
 #define data_ov015_02194078 data_ov015_02194bb8
 #define func_ov008_02188730 func_ov008_02189444
-#define func_ov014_02185c90 func_ov014_02186d00
 #else
 #define R(j,u) (u)
 #endif
@@ -14,12 +13,12 @@
 
 struct MenuLayout_0207fd88;
 extern "C" unsigned int CopyMenuLayoutBGScreenDataToVRAM_0207fd88(MenuLayout_0207fd88*);
-extern "C" void func_ov014_02185c90(char*);
+extern "C" void DrawDefeatedMonsterPage_ov014_02185c90(char*);
 
 // USA: func_ov014_02186dc8
 extern "C" ARM void func_ov014_02186dc8(char* arg0) {
     if (*(unsigned char*)(arg0 + 0x17a) != 0) {
         CopyMenuLayoutBGScreenDataToVRAM_0207fd88((MenuLayout_0207fd88*)(*(unsigned int*)(arg0 + 0xc0)));
     }
-    func_ov014_02185c90(arg0);
+    DrawDefeatedMonsterPage_ov014_02185c90(arg0);
 }

@@ -58,7 +58,7 @@ extern "C" int func_02073d58(int arg0, void* arg1, int arg2);
 extern "C" int func_02073dfc(unsigned char* arg0, Vector3i* arg1);
 extern "C" void* func_02073ec4(int arg0, void* arg1);
 extern "C" int func_02073fdc(void* arg0);
-extern "C" int func_ov017_021a2128(void* arg0, int arg1, int arg2, int arg3, Vector3i* arg4, int arg5, int arg6, int arg7);
+extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId, int monsterId, int encounterGroupId, Vector3i* spawnPosition, int angle, int nodeId, int monsterFlags);
 
 extern "C" int rand(void);
 
@@ -525,7 +525,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
         rotationY = fix32_Atan2(directionToPartyMember.x, directionToPartyMember.z);
     }
 
-    if (func_ov017_021a2128(gameResources, zoneId, monsterId, *(unsigned short*)encounterGroup, &spawnPosition, rotationY,
+    if (SpawnFieldMonster_ov017_021a2128(gameResources, zoneId, monsterId, *(unsigned short*)encounterGroup, &spawnPosition, rotationY,
                             (unsigned short)spawnNodeId, 0) != 0) {
         *(int*)(activeZone + 8) = 0;
     }

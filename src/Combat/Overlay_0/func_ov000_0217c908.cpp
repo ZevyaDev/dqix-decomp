@@ -21,7 +21,7 @@ extern "C" void func_ov000_0217ce24(struct Struct_ov000_0217c908* arg0, int arg1
 extern "C" void func_ov000_0217d324(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217d438(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217d674(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
-extern "C" void func_ov000_0217d87c(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
+extern "C" void UpdateBattleWeaponTypeMenu_ov000_0217d87c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_0217db4c(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217dcf0(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217de64(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
@@ -30,7 +30,7 @@ extern "C" void func_ov000_0217e46c(struct Struct_ov000_0217c908* arg0, int arg1
 extern "C" void func_ov000_0217e558(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217e870(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217eb28(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
-extern "C" void func_ov000_02177038(struct Struct_ov000_0217c908* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void UpdateBattleMenuWindowText_ov000_02177038(struct Struct_ov000_0217c908* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount);
 
 struct Struct_ov000_0217c908 {
     char unknown_0_[0x118];
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov000_0217c908(struct Struct_ov000_0217c908* arg0, int 
         func_ov000_0217d674(arg0, arg1, arg2);
         break;
     case 6:
-        func_ov000_0217d87c(arg0, arg1, arg2);
+        UpdateBattleWeaponTypeMenu_ov000_0217d87c(arg0, arg1, arg2);
         break;
     case 7:
         func_ov000_0217db4c(arg0, arg1, arg2);
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov000_0217c908(struct Struct_ov000_0217c908* arg0, int 
     if (func_ov000_0217f3e4(arg0) != 0) {
         arg0->unknown_118_ = 1;
     }
-    func_ov000_02177038(arg0, 0, arg0->unknown_1d60_[arg0->windowStackTop_1d68_], arg1, arg2);
+    UpdateBattleMenuWindowText_ov000_02177038(arg0, 0, arg0->unknown_1d60_[arg0->windowStackTop_1d68_], arg1, arg2);
 #if defined(jpn)
     if (g_keyManager.TestKeysPressed(0x2000) && arg0->unknown_1d60_[arg0->windowStackTop_1d68_] != 1) {
         memset(arg0->unknown_1d60_, 0, 8);

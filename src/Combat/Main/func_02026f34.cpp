@@ -66,7 +66,7 @@ extern Struct_020fdcb0_5 gPartyStatsCache_020fdcb0[4];
 extern "C" void ShowPartyMemberPanel_0201fbac(struct Struct_0201fbac* panel);
 extern "C" void ShowPartyMemberPanelForTime_0201fc40(struct Struct_0201fc40* panel, int showTime);
 extern "C" void UpdatePartyMemberPanelSlide_0201fa2c(Struct_020fdc60_4* panel, unsigned int deltaTime);
-extern "C" void func_020200c0(int arg0, void* arg1);
+extern "C" void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, void* metatile);
 
 typedef void (*Type_02026f34)(Struct_020fdc60_4* obj, unsigned int arg, unsigned char id);
 
@@ -102,7 +102,7 @@ extern "C" ARM void func_02026f34(void* arg0) {
         if (var7->hasStatsChanged_1c_) var10 = 0x7d0;
 
         if (var7->hasLabelChanged_1d_ || (var0[0x55e] & var8)) {
-            func_020200c0((signed char)var5, (char*)var0 + 0xe8 + var5 * 0x28);
+            DrawPartyMemberPanelText_020200c0((signed char)var5, (char*)var0 + 0xe8 + var5 * 0x28);
             var0[0x55e] &= ~var8;
         }
 

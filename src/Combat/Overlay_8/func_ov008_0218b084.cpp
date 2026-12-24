@@ -15,7 +15,7 @@ struct SafeAllocator;
 
 extern "C" void func_ov008_02184a3c(char* arg0, unsigned char arg1);
 extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
-extern "C" void func_ov008_021845ac(void* arg0);
+extern "C" void DestroyBattleRecords_ov008_021845ac(void* battleRecords);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov008_0218b084(Struct_ov008_0218b084* arg0) {
         if (arg0->unknown_db8_ != 0xe) {
             return;
         }
-        func_ov008_021845ac(arg0->unknown_2a8_);
+        DestroyBattleRecords_ov008_021845ac(arg0->unknown_2a8_);
         arg0->unknown_e9c_ = arg0->unknown_e9c_ + 1;
         return;
     }

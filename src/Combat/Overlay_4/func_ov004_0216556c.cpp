@@ -22,7 +22,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 struct MenuGrid_ov004_021549e4_2;
 extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov004_021549e4_2* grid);
-extern "C" void func_ov004_021636b0(void* arg0, void* arg1);
+extern "C" void ShowTreasureMapInfo_ov004_021636b0(void* menu, void* mapImageName);
 
 // USA: func_ov004_0216556c
 extern "C" ARM int func_ov004_0216556c(void* arg0) {
@@ -45,6 +45,6 @@ extern "C" ARM int func_ov004_0216556c(void* arg0) {
 
     unsigned int var4 = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)var3);
     void* var5 = (void*)(var4 * Enum_ov004_0216556c_452 + (gTreasureMapScreen_ov004_02171010 + 1 + 0xb00));
-    func_ov004_021636b0(arg0, var5);
+    ShowTreasureMapInfo_ov004_021636b0(arg0, var5);
     return 0;
 }

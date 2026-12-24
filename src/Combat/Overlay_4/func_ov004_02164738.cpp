@@ -42,59 +42,59 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern char* gTreasureMapScreen_ov004_02171010;
 
 struct Struct_ov004_02164738 {
-    unsigned char unknown_0_;
-    TreasureMapMetadata unknown_2_[99];
+    unsigned char mapCount_0_;
+    TreasureMapMetadata maps_2_[99];
 };
 
-// USA: func_ov004_02164738
-extern "C" ARM int func_ov004_02164738(void* arg0) {
-    char var0[0x34];
-    Struct_ov004_02164738 var1;
-    int var2;
+// USA: CloseTreasureMapScreen_ov004_02164738
+extern "C" ARM int CloseTreasureMapScreen_ov004_02164738(void* menu) {
+    char triggerResult[0x34];
+    Struct_ov004_02164738 treasureMaps;
+    int i;
 
-    var1.unknown_0_ = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2292);
-    for (var2 = 0; var2 < 99; var2++) {
-        VectorizedInvertedMemcpy(gTreasureMapScreen_ov004_02171010 + var2 * sizeof(TreasureMapMetadata), &var1.unknown_2_[var2], sizeof(TreasureMapMetadata));
+    treasureMaps.mapCount_0_ = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2292);
+    for (i = 0; i < 99; i++) {
+        VectorizedInvertedMemcpy(gTreasureMapScreen_ov004_02171010 + i * sizeof(TreasureMapMetadata), &treasureMaps.maps_2_[i], sizeof(TreasureMapMetadata));
     }
-    SetTreasureMaps_020ac734(&var1);
+    SetTreasureMaps_020ac734(&treasureMaps);
 
-    GameState* var3 = GameState::GetInstance();
-    char* var4 = (char*)GetZone3D_02012fe4();
-    GameResources* var5 = GetGameResources();
-    unsigned char* var6 = (unsigned char*)var5->unknown_ptr_36d0;
-    var5->unknown_41c8[0x42e0 - 0x41c8] = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2299);
-    FreeTreasureMapInfoCharacterData_020263e4((Struct_020263e4*)var6);
-    SetTreasureMapInfoVisible_02026418(var6, 0);
-    *(int*)(var6 + 0x14) = *(int*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2320);
-    strcpy(var4 + 0x26, gTreasureMapScreen_ov004_02171010 + Enum_ov004_02164738_6399);
-    var5->allocator_array_38[12].Reset();
+    GameState* gameState = GameState::GetInstance();
+    char* zone3D = (char*)GetZone3D_02012fe4();
+    GameResources* gameResources = GetGameResources();
+    unsigned char* subScreenDisplay = (unsigned char*)gameResources->unknown_ptr_36d0;
+    gameResources->unknown_41c8[0x42e0 - 0x41c8] = *(unsigned char*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2299);
+    FreeTreasureMapInfoCharacterData_020263e4((Struct_020263e4*)subScreenDisplay);
+    SetTreasureMapInfoVisible_02026418(subScreenDisplay, 0);
+    *(int*)(subScreenDisplay + 0x14) = *(int*)(gTreasureMapScreen_ov004_02171010 + 0x1000 + Enum_ov004_02164738_2320);
+    strcpy(zone3D + 0x26, gTreasureMapScreen_ov004_02171010 + Enum_ov004_02164738_6399);
+    gameResources->allocator_array_38[12].Reset();
     RestartMapDisplay_020dc2d0(0);
 
-    for (var2 = 0; var2 < 8; var2++) {
-        ((DetailedTreasureMapData*)(gTreasureMapScreen_ov004_02171010 + 0xad4 + var2 * Enum_ov004_02164738_452))->BlankFunction();
+    for (i = 0; i < 8; i++) {
+        ((DetailedTreasureMapData*)(gTreasureMapScreen_ov004_02171010 + 0xad4 + i * Enum_ov004_02164738_452))->BlankFunction();
     }
 
-    char* var7 = (char*)func_ov011_021845f8(arg0, 0);
-    if (var7 != NULL && gTreasureMapScreen_ov004_02171010 != NULL) {
-        ((SafeAllocator*)(var7 + 4))->Free(gTreasureMapScreen_ov004_02171010);
+    char* heap = (char*)func_ov011_021845f8(menu, 0);
+    if (heap != NULL && gTreasureMapScreen_ov004_02171010 != NULL) {
+        ((SafeAllocator*)(heap + 4))->Free(gTreasureMapScreen_ov004_02171010);
         gTreasureMapScreen_ov004_02171010 = NULL;
-        func_020a39d8((SafeAllocator*)(var7 + 4));
+        func_020a39d8((SafeAllocator*)(heap + 4));
     }
 
-    if (func_02011930(var3, NULL, NULL, NULL) != 0) {
-        if (*((unsigned char*)var3 + 0x6000 + Enum_ov004_02164738_1246) != 0) {
-            if (RunTrigger_020649b0(func_0205ec34(), 0x1b, var0)) {
-                RunDeferredTriggerActions_0206f81c(var0);
+    if (func_02011930(gameState, NULL, NULL, NULL) != 0) {
+        if (*((unsigned char*)gameState + 0x6000 + Enum_ov004_02164738_1246) != 0) {
+            if (RunTrigger_020649b0(func_0205ec34(), 0x1b, triggerResult)) {
+                RunDeferredTriggerActions_0206f81c(triggerResult);
             }
         }
-        if (func_0201b5d8(*(unsigned short*)var4)) {
+        if (func_0201b5d8(*(unsigned short*)zone3D)) {
             DisableInputForDuration_020e1154((void*)0x7d0);
         }
     }
 
-    func_020118fc(var3);
-    func_020119e8(var3);
-    func_02011ad4((char*)var3);
+    func_020118fc(gameState);
+    func_020119e8(gameState);
+    func_02011ad4((char*)gameState);
     *(unsigned char*)(GetMessageWindow_020421a0() + 0x1000 + Enum_ov004_02164738_2402) = 0;
     return 0;
 }

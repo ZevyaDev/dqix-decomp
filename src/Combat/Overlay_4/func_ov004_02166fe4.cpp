@@ -13,7 +13,7 @@ extern "C" void func_ov004_02166608(void* arg0);
 extern "C" void func_ov004_021660f4(void);
 extern "C" void func_ov004_02165f2c(void);
 extern "C" void func_ov004_02166730(void* arg0, int arg1);
-extern "C" void func_ov004_02166bd8(void* arg0);
+extern "C" void RefreshQuestList_ov004_02166bd8(void* menu);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov004_02166fe4(void* arg0) {
     func_ov004_021660f4();
     func_ov004_02165f2c();
     func_ov004_02166730(arg0, var1);
-    func_ov004_02166bd8(arg0);
+    RefreshQuestList_ov004_02166bd8(arg0);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     return 0;
 }

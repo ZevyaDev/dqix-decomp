@@ -37,7 +37,7 @@ struct Struct_ov003_02160cf8_2 {
 
 extern "C" void func_ov003_021672e4(struct Struct_ov003_02160cf8_2* arg0, int arg1, int arg2);
 extern "C" void func_ov003_0216724c(struct Struct_ov003_02160cf8_2* arg0, SafeAllocator* arg1);
-extern "C" int func_ov003_0216759c(struct Struct_ov003_02160cf8_2* arg0);
+extern "C" int UpdateMemberInfoPanelLoad_ov003_0216759c(struct Struct_ov003_02160cf8_2* memberInfoPanel);
 
 struct Struct_ov003_02160cf8 {
 	char unknown_0_[Enum_ov003_02160cf8_572];
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov003_02160cf8(struct Struct_ov003_02160cf8* arg0) {
 			arg0->unknown_4a8_++;
 		}
 	} else if (arg0->unknown_4a8_ == 2) {
-		if (func_ov003_0216759c(arg0->unknown_318_) != 0) {
+		if (UpdateMemberInfoPanelLoad_ov003_0216759c(arg0->unknown_318_) != 0) {
 			func_ov003_02161438(arg0);
 			arg0->unknown_4a8_++;
 		}
