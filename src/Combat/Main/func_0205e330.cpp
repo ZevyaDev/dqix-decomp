@@ -33,9 +33,9 @@ struct Struct_0205e18c_2 {
     struct Struct_0205e18c_2* unknown_18_;
 };
 struct Struct_0205e18c {
-    struct Struct_0205e18c_2* unknown_0_;
-    struct Struct_0205e18c_2* unknown_4_;
-    int unknown_8_;
+    struct Struct_0205e18c_2* pHead_0_;
+    struct Struct_0205e18c_2* pTail_4_;
+    int nodeCount_8_;
 };
 extern "C" void AppendPacketNode_0205e18c(struct Struct_0205e18c* list, struct Struct_0205e18c_2* node);
 

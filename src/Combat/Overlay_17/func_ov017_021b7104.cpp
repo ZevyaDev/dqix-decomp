@@ -20,8 +20,8 @@ struct BattleRequest_ov017_021b7104 {
     unsigned char isRegularMapBoss_c_;
     unsigned char isLegacyMapBoss_d_;
     unsigned char unknown_e_;
-    unsigned char unknown_f_;
-    short unknown_10_;
+    unsigned char surpriseSide_f_;
+    short encounterGroupId_10_;
     unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_[1];
     unsigned int unknown_14_;
@@ -33,19 +33,19 @@ struct BattleManager_ov017_021b7104_2 {
     unsigned char timeOfDayIndex_21_;
     unsigned short unknown_22_;
     unsigned short battleId_24_;
-    unsigned short unknown_26_;
+    unsigned short monsterIndex_26_;
     unsigned int scriptedBattleId_28_;
     unsigned char unknown_2c_[0x40 - 0x2c];
     unsigned char isRegularMapBoss_40_;
     unsigned char isLegacyMapBoss_41_;
     unsigned char unknown_42_;
     unsigned char unknown_43_[1];
-    unsigned short unknown_44_;
+    unsigned short encounterGroupId_44_;
     unsigned char ownerObjectIndex_46_;
     unsigned char unknown_47_[1];
     unsigned int unknown_48_;
     unsigned char unknown_4c_[0x51 - 0x4c];
-    unsigned char unknown_51_;
+    unsigned char surpriseSide_51_;
 };
 
 // USA: ApplyBattleRequest_ov017_021b7104
@@ -55,7 +55,7 @@ extern "C" ARM void ApplyBattleRequest_ov017_021b7104(BattleManager_ov017_021b71
 
     battleManager->unknown_22_ = request->unknown_1_;
     battleManager->battleId_24_ = request->battleId_4_;
-    battleManager->unknown_26_ = request->monsterIndex_2_;
+    battleManager->monsterIndex_26_ = request->monsterIndex_2_;
     battleManager->unknown_20_ = request->unknown_0_;
     int protagonistIndex;
     if (request->unknown_0_ == 0) {
@@ -68,8 +68,8 @@ extern "C" ARM void ApplyBattleRequest_ov017_021b7104(BattleManager_ov017_021b71
     battleManager->isLegacyMapBoss_41_ = request->isLegacyMapBoss_d_;
     battleManager->isRegularMapBoss_40_ = request->isRegularMapBoss_c_;
     battleManager->unknown_42_ = request->unknown_e_;
-    battleManager->unknown_44_ = (unsigned short)request->unknown_10_;
-    battleManager->unknown_51_ = request->unknown_f_;
+    battleManager->encounterGroupId_44_ = (unsigned short)request->encounterGroupId_10_;
+    battleManager->surpriseSide_51_ = request->surpriseSide_f_;
     battleManager->unknown_48_ = request->unknown_14_;
     battleManager->timeOfDayIndex_21_ = request->timeOfDayIndex_12_;
 

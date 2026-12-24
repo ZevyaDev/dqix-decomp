@@ -31,8 +31,8 @@ struct MenuLayout_020800fc_2 {
 #else
     char unknown1_14_[0x3b - 0x14];
 #endif
-    signed char unknown_3b_;
-    signed char unknown_3c_;
+    signed char pageArrowWidth_3b_;
+    signed char pageArrowHeight_3c_;
 };
 
 struct MenuLayoutTextEntry_020800fc_3 {
@@ -79,12 +79,12 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
             if (hasPages != 0) {
                 short rightColumn = (short)(windowEntry->tileX_a_ + windowEntry->width_e_);
                 short bottomRow = (short)(windowEntry->tileY_c_ + windowEntry->height_10_);
-                if ((short)(bottomRow << 3) - menuLayout->unknown_3c_ <= touchY && touchY < (short)(bottomRow << 3)) {
+                if ((short)(bottomRow << 3) - menuLayout->pageArrowHeight_3c_ <= touchY && touchY < (short)(bottomRow << 3)) {
                     short leftX = (short)(windowEntry->tileX_a_ << 3);
-                    if (leftX <= touchX && touchX < leftX + menuLayout->unknown_3b_) {
+                    if (leftX <= touchX && touchX < leftX + menuLayout->pageArrowWidth_3b_) {
                         result.unknown_0_ |= 0x20;
                     }
-                    if ((short)(rightColumn << 3) - menuLayout->unknown_3b_ <= touchX && touchX < (short)(rightColumn << 3)) {
+                    if ((short)(rightColumn << 3) - menuLayout->pageArrowWidth_3b_ <= touchX && touchX < (short)(rightColumn << 3)) {
                         result.unknown_0_ |= 0x10;
                     }
                 }

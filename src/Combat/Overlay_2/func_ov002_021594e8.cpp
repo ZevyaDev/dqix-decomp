@@ -43,9 +43,9 @@ struct Struct_01ff91ac_26 {
     unsigned char unknown_5_;
 };
 struct Struct_ov002_021594e8 {
-    short unknown_0_;
-    signed char unknown_2_;
-    unsigned char unknown_3_;
+    short actionId_0_;
+    signed char casterIndex_2_;
+    unsigned char targetCount_3_;
     signed char unknown_4_[4];
     struct Struct_01ff91ac_26 unknown_8_[4];
     struct Struct_01ff91ac_26 unknown_20_[4];
@@ -95,9 +95,9 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
                 __clear(partyOrder, 4);
                 int memberCount = GetPartyOrder_020114ec((char *) gameState, partyOrder);
                 if (partyActionData->unknown_9_2_ & 1) {
-                    partyRequest.unknown_0_    = menu->unknown_1c26_;
-                    partyRequest.unknown_2_ = casterIndex;
-                    partyRequest.unknown_3_ = memberCount;
+                    partyRequest.actionId_0_    = menu->unknown_1c26_;
+                    partyRequest.casterIndex_2_ = casterIndex;
+                    partyRequest.targetCount_3_ = memberCount;
                     for (int i = 0; i < memberCount; i++) {
                         partyRequest.unknown_4_[i] = partyOrder[i];
                     }
@@ -112,9 +112,9 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
                 func_ov016_0218b5c0(castResult, -1);
                 func_ov002_02157ce0((char *) &targetRequest);
                 func_ov002_02157ce0((char *) &targetRequest);
-                targetRequest.unknown_0_     = menu->unknown_1c26_;
-                targetRequest.unknown_2_  = casterIndex;
-                targetRequest.unknown_3_  = 1;
+                targetRequest.actionId_0_     = menu->unknown_1c26_;
+                targetRequest.casterIndex_2_  = casterIndex;
+                targetRequest.targetCount_3_  = 1;
                 targetRequest.unknown_4_[0] = targetIndex;
                 func_ov002_021536e0(&targetActionContext);
                 targetActionContext = actionTables;

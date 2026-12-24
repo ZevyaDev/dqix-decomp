@@ -8,15 +8,15 @@ struct Struct_0202aec0 {
     int unknown_0_;
     int unknown_4_;
     int unknown_8_;
-    unsigned char unknown_c_;
-    unsigned char unknown_d_;
-    unsigned char unknown_e_;
-    unsigned char unknown_f_;
+    unsigned char joinedConsoleMask_c_;
+    unsigned char playerCount_d_;
+    unsigned char disconnectedConsoleMask_e_;
+    unsigned char outOfPartyConsoleMask_f_;
     unsigned char unknown_10_;
     unsigned char unknown_11_;
     unsigned char unknown_12_[2];
     unsigned char unknown_14_[0x14];
-    unsigned char unknown_28_;
+    unsigned char playerNameLength_28_;
     unsigned char unknown_29_;
     unsigned char unknown_2a_[10];
     int unknown_34_;
@@ -68,15 +68,15 @@ extern "C" ARM void ResetLocalWireless_0202aec0(Struct_0202aec0_2* wireless) {
     memset(wireless->unknown_fc4_, 0, 0x40);
 
     GetUserSettings_020c99c8(&userSettings);
-    wireless->unknown_1000_.unknown_28_ = userSettings.unknown_1a_;
-    func_020328bc(wireless->unknown_1000_.unknown_14_, userSettings.unknown_4_, wireless->unknown_1000_.unknown_28_);
+    wireless->unknown_1000_.playerNameLength_28_ = userSettings.unknown_1a_;
+    func_020328bc(wireless->unknown_1000_.unknown_14_, userSettings.unknown_4_, wireless->unknown_1000_.playerNameLength_28_);
 
     wireless->unknown_1000_.unknown_29_ = wireless->unknown_1000_.unknown_29_ & ~8;
     wireless->unknown_1000_.unknown_34_ = 0;
-    wireless->unknown_1000_.unknown_c_ = 1;
-    wireless->unknown_1000_.unknown_d_ = 1;
-    wireless->unknown_1000_.unknown_e_ = 0;
-    wireless->unknown_1000_.unknown_f_ = 0;
+    wireless->unknown_1000_.joinedConsoleMask_c_ = 1;
+    wireless->unknown_1000_.playerCount_d_ = 1;
+    wireless->unknown_1000_.disconnectedConsoleMask_e_ = 0;
+    wireless->unknown_1000_.outOfPartyConsoleMask_f_ = 0;
     wireless->unknown_1000_.unknown_10_ = 0;
     (&_ZZ15inline_0202c04cvE1s)[1] = 0;
     memset(wireless->unknown_1000_.unknown_38_, 0, 0x10);

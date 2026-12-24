@@ -14,9 +14,9 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 struct Appearance_ov017_021c4418 {
     char unknown_0_[0x14];
     unsigned char gender_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_;
     short widthScale_18_;
@@ -27,9 +27,9 @@ struct BodyAppearancePacket_ov017_021c4418_2 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
     unsigned char memberIndex_4_;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char hairColor_5_;
+    unsigned char eyeColor_6_;
+    unsigned char skinColor_7_;
     unsigned char gender_8_;
     unsigned char unknown_9_;
     short unknown_a_;
@@ -50,9 +50,9 @@ extern "C" ARM void SendPartyMemberBodyAppearance_ov017_021c4418(int memberIndex
     struct BodyAppearancePacket_ov017_021c4418_2 packet;
     packet.kind_0_ = 1;
     packet.memberIndex_4_ = memberIndex;
-    packet.unknown_5_ = appearance->unknown_15_0_;
-    packet.unknown_6_ = appearance->unknown_14_4_;
-    packet.unknown_7_ = appearance->unknown_14_1_;
+    packet.hairColor_5_ = appearance->hairColor_15_0_;
+    packet.eyeColor_6_ = appearance->eyeColor_14_4_;
+    packet.skinColor_7_ = appearance->skinColor_14_1_;
     packet.gender_8_ = appearance->gender_14_0_;
     packet.unknown_a_ = appearance->unknown_16_;
     packet.widthScale_c_ = appearance->widthScale_18_;

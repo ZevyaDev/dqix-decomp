@@ -5,9 +5,9 @@ struct Struct_0205e18c_2 {
     struct Struct_0205e18c_2* unknown_18_;
 };
 struct Struct_0205e18c {
-    struct Struct_0205e18c_2* unknown_0_;
-    struct Struct_0205e18c_2* unknown_4_;
-    int unknown_8_;
+    struct Struct_0205e18c_2* pHead_0_;
+    struct Struct_0205e18c_2* pTail_4_;
+    int nodeCount_8_;
 };
 
 extern "C" void SaveAndDisableVCounterInterrupt_020d8654(void);
@@ -16,15 +16,15 @@ extern "C" void RestoreVCounterInterrupt_020d8694(void);
 // USA: AppendPacketNode_0205e18c
 extern "C" ARM void AppendPacketNode_0205e18c(struct Struct_0205e18c* list, struct Struct_0205e18c_2* node) {
     SaveAndDisableVCounterInterrupt_020d8654();
-    if (list->unknown_0_ != NULL) {
-        list->unknown_4_->unknown_18_ = node;
-        list->unknown_4_ = node;
+    if (list->pHead_0_ != NULL) {
+        list->pTail_4_->unknown_18_ = node;
+        list->pTail_4_ = node;
     } else {
-        list->unknown_0_ = node;
-        list->unknown_4_ = node;
-        list->unknown_0_->unknown_18_ = NULL;
+        list->pHead_0_ = node;
+        list->pTail_4_ = node;
+        list->pHead_0_->unknown_18_ = NULL;
     }
-    list->unknown_8_++;
-    list->unknown_4_->unknown_18_ = NULL;
+    list->nodeCount_8_++;
+    list->pTail_4_->unknown_18_ = NULL;
     RestoreVCounterInterrupt_020d8694();
 }

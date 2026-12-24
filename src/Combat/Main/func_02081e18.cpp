@@ -25,18 +25,18 @@ struct Struct_020813ec {
 #else
     char unknown1_0_[0x2c];
 #endif
-    int unknown_2c_;
-    Struct_02081e18_2* unknown_30_;
+    int pBGLayers_2c_;
+    Struct_02081e18_2* pWindows_30_;
     char unknown_34_[5];
-    unsigned char unknown_39_;
+    unsigned char windowCount_39_;
 };
 
 extern "C" ARM unsigned int FindNextCharacterDataOffset_02081e18(Struct_020813ec* menuLayout, int bgIndex) {
-    if (menuLayout->unknown_2c_ == 0 || menuLayout->unknown_30_ == 0) return 0;
+    if (menuLayout->pBGLayers_2c_ == 0 || menuLayout->pWindows_30_ == 0) return 0;
     Struct_02081e18_2* window;
     int i;
-    for (i = (int)menuLayout->unknown_39_ - 1; i >= 0; i--) {
-        window = &menuLayout->unknown_30_[i];
+    for (i = (int)menuLayout->windowCount_39_ - 1; i >= 0; i--) {
+        window = &menuLayout->pWindows_30_[i];
         if (IsTextWindowOpen_0204c7e0(reinterpret_cast<unsigned char*>(window)) && window->pBGLayer_4_) {
             Struct_02081e18* bgLayer = window->pBGLayer_4_;
             if (bgIndex == bgLayer->bgIndex_1c_4_) {
@@ -44,5 +44,5 @@ extern "C" ARM unsigned int FindNextCharacterDataOffset_02081e18(Struct_020813ec
             }
         }
     }
-    return ((BGLayer::CharacterData*)(reinterpret_cast<Struct_0204aa28*>(menuLayout->unknown_30_->pBGLayer_4_)))->GetEndVRAMOffset();
+    return ((BGLayer::CharacterData*)(reinterpret_cast<Struct_0204aa28*>(menuLayout->pWindows_30_->pBGLayer_4_)))->GetEndVRAMOffset();
 }

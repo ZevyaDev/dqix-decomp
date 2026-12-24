@@ -18,10 +18,10 @@ struct ItemInfoPanel_ov023_021dbfd0 {
 
 struct Struct_ov023_021dbfd0_2 {
     unsigned char unknown_0_[0x38];
-    int unknown_38_;
-    int unknown_3c_;
+    int vramStart_38_;
+    int paletteIndex_3c_;
     unsigned char unknown_40_[0x5e - 0x40];
-    unsigned char unknown_5e_;
+    unsigned char isSubScreen_5e_;
 };
 
 // USA: AllocateItemInfoPanelBuffers_ov023_021dbfd0
@@ -47,11 +47,11 @@ extern "C" ARM void AllocateItemInfoPanelBuffers_ov023_021dbfd0(ItemInfoPanel_ov
     func_02075cdc(panel->pItemSprite_c4_);
     func_02075cdc(panel->pNextItemSprite_c8_);
 
-    ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->unknown_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
-    ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->unknown_3c_ = 0;
-    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->unknown_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
-    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->unknown_38_ = 0x120;
-    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->unknown_3c_ = 1;
+    ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->isSubScreen_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
+    ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->paletteIndex_3c_ = 0;
+    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->isSubScreen_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
+    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->vramStart_38_ = 0x120;
+    ((Struct_ov023_021dbfd0_2*)panel->pNextItemSprite_c8_)->paletteIndex_3c_ = 1;
 
     panel->pItemSpriteAllocator_3c_->CreateTypeA(allocator->Allocate(0x280), 0x280);
     panel->pNextItemSpriteAllocator_40_->CreateTypeA(allocator->Allocate(0x280), 0x280);

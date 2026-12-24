@@ -14,9 +14,9 @@ extern "C" void func_ov024_021e8bf0(void* arg0, void* arg1, unsigned short* arg2
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021ddaa0_2 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
+    unsigned int secondMessageId_1_2_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 
@@ -33,10 +33,10 @@ struct Struct_ov024_021ddaa0_4 {
 
 struct Struct_ov024_021ddaa0 {
     char unknown_0_[0x20];
-    struct Struct_ov024_021ddaa0_2 unknown_20_;
-    struct Struct_ov024_021ddaa0_2 unknown_24_;
+    struct Struct_ov024_021ddaa0_2 messageIds_20_;
+    struct Struct_ov024_021ddaa0_2 resultMessageIds_24_;
     char unknown_28_[0x30 - 0x28];
-    short unknown_30_;
+    short stages_30_;
 };
 
 // USA: ApplyBreathResistanceBuffEffect_ov024_021ddaa0
@@ -46,7 +46,7 @@ extern "C" ARM void* ApplyBreathResistanceBuffEffect_ov024_021ddaa0(struct Struc
     int var1 = 0;
     int var2 = 0;
     if (arg6) {
-        int var3 = arg3->unknown_30_;
+        int var3 = arg3->stages_30_;
         if (var3 < -2) var3 = -2;
         if (var3 > 2) var3 = 2;
         int var4 = 0;
@@ -58,7 +58,7 @@ extern "C" ARM void* ApplyBreathResistanceBuffEffect_ov024_021ddaa0(struct Struc
     }
     unsigned short var5 = 0;
     if (var1) {
-        if (arg3->unknown_30_ > 0) {
+        if (arg3->stages_30_ > 0) {
             switch (var2) {
                 case 2: var5 = 0x1b0; break;
                 case 0: var5 = 0x1af; break;
@@ -71,9 +71,9 @@ extern "C" ARM void* ApplyBreathResistanceBuffEffect_ov024_021ddaa0(struct Struc
             }
         }
     } else {
-        var5 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+        var5 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
     }
-    int var6 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
+    int var6 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
     void* var7 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if (!var7) return 0;
     if (var6) {

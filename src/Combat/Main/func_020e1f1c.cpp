@@ -11,11 +11,11 @@ struct Struct_020200c0_3 {
 
 struct Struct_020e1f1c {
     int unknown_0_;
-    int unknown_4_;
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    int characterOffset_4_;
+    unsigned char x_8_;
+    unsigned char y_9_;
+    unsigned char width_a_;
+    unsigned char height_b_;
 };
 
 struct Struct_020e1f1c_2 {
@@ -58,11 +58,11 @@ extern "C" ARM void* BeginCanvasStaging_020e1f1c(Struct_020e1f1c_3* canvasWindow
             Struct_020200c0_3* rect = &canvasWindow->pLayout_4_->pRects_0_[i];
             Struct_020e1f1c* rectDefinition = &canvasWindow->pLayout_4_->pRectDefinitions_8_[i];
             func_02020520(rect);
-            rect->unknown_0_ = rectDefinition->unknown_4_;
-            rect->unknown_4_ = rectDefinition->unknown_8_;
-            rect->unknown_6_ = rectDefinition->unknown_9_;
-            rect->unknown_8_ = rectDefinition->unknown_a_;
-            rect->unknown_a_ = rectDefinition->unknown_b_;
+            rect->unknown_0_ = rectDefinition->characterOffset_4_;
+            rect->unknown_4_ = rectDefinition->x_8_;
+            rect->unknown_6_ = rectDefinition->y_9_;
+            rect->unknown_8_ = rectDefinition->width_a_;
+            rect->unknown_a_ = rectDefinition->height_b_;
         }
         void* canvas = canvasWindow->pLayout_4_->pCanvas_4_;
         InitCanvas_0205b20c((Canvas_020200c0_4*)canvas);

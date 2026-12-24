@@ -4,16 +4,16 @@
 
 struct Struct_ov025_021e41a0_4 {
     unsigned char unknown_0_[8];
-    const char* unknown_8_;
-    unsigned char unknown_c_;
-    signed char unknown_d_;
-    unsigned short unknown_e_;
-    unsigned char unknown_10_;
+    const char* pAnimationName_8_;
+    unsigned char animationFlags_c_;
+    signed char slotIndex_d_;
+    unsigned short effectId_e_;
+    unsigned char placementFlags_10_;
     unsigned char unknown_11_;
-    short unknown_12_;
-    short unknown_14_;
-    short unknown_16_;
-    short unknown_18_;
+    short offsetX_12_;
+    short offsetY_14_;
+    short offsetZ_16_;
+    short progressThreshold_18_;
     unsigned char unknown_1a_;
 };
 struct EffectParams_02078398_2 {
@@ -72,12 +72,12 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
     int var3 = var2->unknown_20_;
     GameObject* var4 = var0->GetGameObjectByIndex(var3);
     int var5 = var4->obj3D_.normalizedAnimationTime_;
-    if (command->unknown_18_ > 0 && var5 < command->unknown_18_) return 0;
+    if (command->progressThreshold_18_ > 0 && var5 < command->progressThreshold_18_) return 0;
     EffectParams_02078398_2 var6;
     InitEffectParams_02078484(&var6);
     var6.isClipped_11_2_ = 0;
     int var7 = 1;
-    if (command->unknown_10_ & 1) {
+    if (command->placementFlags_10_ & 1) {
         Vector3i var8 = {};
         for (int var9 = 0; var9 < action->targetCount_9_; var9++) {
             Struct_ov025_021e41a0_3* var10 = GetActionTarget_ov000_021600f8(action, var9);
@@ -95,7 +95,7 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
             Vector3fixMultiplyScalar(&var8, var13, &var8);
         }
         Struct_ov025_021e41a0_3* var14 = GetActionTarget_ov000_021600f8(action, 0);
-        Vector3i var15 = {command->unknown_12_, command->unknown_14_, command->unknown_16_};
+        Vector3i var15 = {command->offsetX_12_, command->offsetY_14_, command->offsetZ_16_};
         int var16 = 0;
         int var17 = var14->unknown_e_;
         if (var17 >= 0 && var17 <= 3) var16 = 1;
@@ -109,8 +109,8 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
         var7 = 0;
     }
     if (var7) var6.parentObjectIndex_14_ = var3;
-    if (command->unknown_8_) strcpy(var6.unknown_0_, command->unknown_8_);
-    var6.animationFlags_10_ = command->unknown_c_;
+    if (command->pAnimationName_8_) strcpy(var6.unknown_0_, command->pAnimationName_8_);
+    var6.animationFlags_10_ = command->animationFlags_c_;
     var6.isFixedView_11_0_ = command->unknown_1a_;
     if (var6.isFixedView_11_0_) {
         var6.parentObjectIndex_14_ = -1;
@@ -119,9 +119,9 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
         var6.unknown_44_.z = 0x800;
     }
     Struct_ov025_021e41a0* var20 = GetBattleScene_ov000_02160130();
-    var20->unknown_6f02_ = command->unknown_e_;
-    void* var21 = PlayEffect_02057fb4(var1, command->unknown_e_, &var6);
-    void** var22 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, command->unknown_d_);
+    var20->unknown_6f02_ = command->effectId_e_;
+    void* var21 = PlayEffect_02057fb4(var1, command->effectId_e_, &var6);
+    void** var22 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, command->slotIndex_d_);
     if (var22) *var22 = var21;
     return 1;
 }

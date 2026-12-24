@@ -18,10 +18,10 @@ struct WirelessSearchSettings_02101680 {
 };
 
 struct WirelessSearchRequest_020d5340 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    int unknown_4_;
-    unsigned short unknown_8_;
+    unsigned short command_0_;
+    unsigned short channelMask_2_;
+    int pResultBuffer_4_;
+    unsigned short resultBufferSize_8_;
     unsigned short unknown_a_;
     unsigned char unknown_c_[6];
     unsigned short unknown_12_;
@@ -60,10 +60,10 @@ extern "C" ARM int StartWirelessSearch_020d5340(int callback, struct WirelessSea
     }
     SetWirelessCommandCallback_020d404c(0x26, callback);
     struct WirelessSearchRequest_020d5340 request;
-    request.unknown_0_ = 0x26;
-    request.unknown_2_ = searchSettings->unknown_6_;
-    request.unknown_4_ = searchSettings->unknown_0_;
-    request.unknown_8_ = searchSettings->unknown_4_;
+    request.command_0_ = 0x26;
+    request.channelMask_2_ = searchSettings->unknown_6_;
+    request.pResultBuffer_4_ = searchSettings->unknown_0_;
+    request.resultBufferSize_8_ = searchSettings->unknown_4_;
     request.unknown_a_ = searchSettings->unknown_8_;
     VectorizedInvertedMemcpy(searchSettings->unknown_a_, request.unknown_c_, 6);
     request.unknown_12_ = searchSettings->unknown_10_;

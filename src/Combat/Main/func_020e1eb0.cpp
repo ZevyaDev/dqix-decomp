@@ -7,10 +7,10 @@ struct Struct_020e1eb0_2 {
 };
 
 struct Struct_020e1eb0 {
-    short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
-    short unknown_6_;
+    short left_0_;
+    short top_2_;
+    short right_4_;
+    short bottom_6_;
 };
 
 struct Struct_020e1e4c {
@@ -26,10 +26,10 @@ extern "C" ARM int FindCanvasEntryAtPoint_020e1eb0(struct Struct_020e1e4c* canva
     int i;
     for (i = 0; i < canvasWindow->unknown_8_; i++) {
         struct Struct_020e1eb0_2* var1 = canvasWindow->unknown_4_;
-        int left = var1->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_0_;
-        int top = var1->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_2_;
-        int right = var1->unknown_38_ + canvasWindow->entryBounds_a_[i].unknown_4_;
-        int bottom = var1->unknown_39_ + canvasWindow->entryBounds_a_[i].unknown_6_;
+        int left = var1->unknown_38_ + canvasWindow->entryBounds_a_[i].left_0_;
+        int top = var1->unknown_39_ + canvasWindow->entryBounds_a_[i].top_2_;
+        int right = var1->unknown_38_ + canvasWindow->entryBounds_a_[i].right_4_;
+        int bottom = var1->unknown_39_ + canvasWindow->entryBounds_a_[i].bottom_6_;
         if (left <= x && x <= right && top <= y && y <= bottom) {
             return i;
         }

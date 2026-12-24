@@ -21,10 +21,10 @@ struct Struct_ov000_02160c84 {
     int unknown_ea8_;
     char unknown_e28_[0x371c - 0xe28];
     char unknown_3760_[0x5768 - 0x371c];
-    void* unknown_5574_;
+    void* pAllocationWindows_5574_;
     void* unknown_576c_;
     char unknown_5770_[0x5778 - 0x5770];
-    struct Struct_ov023_021d8c60* unknown_5588_;
+    struct Struct_ov023_021d8c60* pResultsPanel_5588_;
     char unknown_577c_[0x57bc - 0x577c];
     void* pAccoladeDisplay_55cc_;
     char unknown_57c0_[0x57e4 - 0x57c0];
@@ -35,10 +35,10 @@ struct Struct_ov000_02160c84 {
     int unknown_ea8_;
     char unknown_eac_[0x3760 - 0xeac];
     char unknown_3760_[0x5574 - 0x3760];
-    void* unknown_5574_;
-    void* unknown_5578_;
+    void* pAllocationWindows_5574_;
+    void* pSkillEntriesPanel_5578_;
     char unknown_557c_[0x5588 - 0x557c];
-    struct Struct_ov023_021d8c60* unknown_5588_;
+    struct Struct_ov023_021d8c60* pResultsPanel_5588_;
     char unknown_558c_[0x55cc - 0x558c];
     void* pAccoladeDisplay_55cc_;
     char unknown_55d0_[0x55f4 - 0x55d0];
@@ -68,17 +68,17 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
         if (battleScene->pAccoladeDisplay_55cc_) {
             DrawAccoladeDisplay_ov023_021eb4b8(battleScene->pAccoladeDisplay_55cc_);
         }
-        if (battleScene->unknown_5574_) {
+        if (battleScene->pAllocationWindows_5574_) {
             func_ov000_02175480(battleScene->unknown_3760_);
-            DrawSkillPointAllocationWindows_ov013_02184a58(battleScene->unknown_5574_);
+            DrawSkillPointAllocationWindows_ov013_02184a58(battleScene->pAllocationWindows_5574_);
 #if !defined(jpn)
-            if (battleScene->unknown_5578_) {
-                DrawSkillEntriesPanelSkillIcons_ov013_02187784(battleScene->unknown_5578_);
+            if (battleScene->pSkillEntriesPanel_5578_) {
+                DrawSkillEntriesPanelSkillIcons_ov013_02187784(battleScene->pSkillEntriesPanel_5578_);
             }
 #endif
-        } else if (battleScene->unknown_5588_) {
+        } else if (battleScene->pResultsPanel_5588_) {
             func_ov000_02175480(battleScene->unknown_3760_);
-            RedrawTextWindows_ov023_021d8c60(battleScene->unknown_5588_);
+            RedrawTextWindows_ov023_021d8c60(battleScene->pResultsPanel_5588_);
         } else if (!(battleScene->flags_55f4_ & 0x40000)) {
             func_ov000_02173954(battleScene->unknown_3760_);
         }

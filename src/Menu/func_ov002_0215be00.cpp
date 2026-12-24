@@ -7,9 +7,9 @@ enum { Enum_ov002_0215be00_3784 = 0xec8, Enum_ov002_0215be00_7096 = 0x1bb8, Enum
 #endif
 
 struct TextWindowEntry_ov002_0216cb48 {
-    unsigned char windowId_0_, unknown_1_, unknown_2_;
+    unsigned char windowId_0_, unknown_1_, textY_2_;
     signed char width_3_, height_4_;
-    unsigned char unknown_5_, unknown_6_;
+    unsigned char unknown_5_, lineHeight_6_;
 };
 struct TextWindowManager_ov002_0215be00 {
     unsigned char unknown_0_[0xa0];
@@ -39,9 +39,9 @@ extern "C" ARM void SetNextTextWindow_ov002_0215be00(Struct_ov002_0215be00_2* me
         windowManager->nextWindowId_b1_ = windowEntry->windowId_0_;
         windowManager->nextX_a4_ = x;
         windowManager->nextY_a6_ = y;
-        windowManager->inline_ov002_0215be00(windowEntry->unknown_1_, windowEntry->unknown_2_);
+        windowManager->inline_ov002_0215be00(windowEntry->unknown_1_, windowEntry->textY_2_);
         windowManager->inline_ov002_0215be00_2(windowEntry->width_3_, windowEntry->height_4_);
-        windowManager->inline_ov002_0215be00_3(windowEntry->unknown_5_, windowEntry->unknown_6_);
+        windowManager->inline_ov002_0215be00_3(windowEntry->unknown_5_, windowEntry->lineHeight_6_);
         windowManager->unknown_b5_ = 1;
         if (windowEntry->windowId_0_ == Enum_ov002_0215be00_21) {
             short menuEntries[9], menuEntryCount;
@@ -50,7 +50,7 @@ extern "C" ARM void SetNextTextWindow_ov002_0215be00(Struct_ov002_0215be00_2* me
             if (menuEntryCount < 8) {
                 heightReduction = (8 - menuEntryCount) * 2;
             } else {
-                windowManager->inline_ov002_0215be00(windowEntry->unknown_1_, windowEntry->unknown_2_ + 1);
+                windowManager->inline_ov002_0215be00(windowEntry->unknown_1_, windowEntry->textY_2_ + 1);
             }
             if (heightReduction < 0) heightReduction = 0;
             windowManager->inline_ov002_0215be00_2(windowEntry->width_3_, windowEntry->height_4_ - heightReduction);

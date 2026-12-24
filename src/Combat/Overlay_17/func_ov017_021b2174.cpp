@@ -19,7 +19,7 @@ extern "C" ARM void ResetMenuTask_ov017_021b2174(unsigned char* node) {
         unsigned int unknown_0_0_ : 1;
         unsigned int unknown_0_1_ : 1;
         unsigned int unknown_0_2_ : 1;
-        unsigned int unknown_0_3_ : 1;
+        unsigned int isScreenReset_0_3_ : 1;
         unsigned int unknown_0_4_ : 1;
         unsigned int unknown_0_5_ : 1;
     };
@@ -29,7 +29,7 @@ extern "C" ARM void ResetMenuTask_ov017_021b2174(unsigned char* node) {
     flags->unknown_0_2_ = 0;
     node[0x24] = 0;
     *(int*)(node + 0x30) = 0;
-    flags->unknown_0_3_ = 1;
+    flags->isScreenReset_0_3_ = 1;
     flags->unknown_0_4_ = 0;
     flags->unknown_0_5_ = 0;
 

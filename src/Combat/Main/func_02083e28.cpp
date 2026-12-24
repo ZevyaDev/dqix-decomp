@@ -16,9 +16,9 @@ struct Struct_02083e28_4 {
 };
 
 struct Struct_02083e28_7 {
-    int unknown_0_0_ : 10;
-    int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    int attack_0_0_ : 10;
+    int defense_1_2_ : 10;
+    unsigned int mpAbsorption_2_4_ : 10;
     unsigned int : 2;
 };
 
@@ -103,10 +103,10 @@ struct Struct_02083e28_5 {
     struct ItemData_0208358c_2* pCandidateItem_0_;
     short* pAttack_4_;
     short* pDefense_8_;
-    float* unknown_c_;
+    float* pMPAbsorption_c_;
     float* pBlockChance_10_;
-    float* unknown_14_;
-    float* unknown_18_;
+    float* pEvasionChance_14_;
+    float* pCritRate_18_;
     short* pDeftness_1c_;
     short* pAgility_20_;
     short* pMagicalMight_24_;
@@ -212,7 +212,7 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
             magicalMending += equipData->magicalMendingMaxHPAndMaxMP_14_.unknown_0_0_;
             maxHP += equipData->magicalMendingMaxHPAndMaxMP_14_.unknown_1_2_;
             maxMP += equipData->magicalMendingMaxHPAndMaxMP_14_.unknown_2_4_;
-            var9 += equipData->attackDefenseAndMPAbsorption_8_.unknown_2_4_ / 10.0f;
+            var9 += equipData->attackDefenseAndMPAbsorption_8_.mpAbsorption_2_4_ / 10.0f;
             blockChance += equipData->chances_c_.unknown_0_0_ / 10.0f;
             var11 += equipData->chances_c_.unknown_1_2_ / 10.0f;
             var12 += equipData->chances_c_.unknown_2_4_ / 10.0f;
@@ -275,8 +275,8 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         for (int i = 0; i < 11; i++) {
             struct ItemData_0208358c_2* item = &memberData->equipment_194_[i];
             if (item != NULL && item->itemId_18_ > 0 && item->unknown_0_ != NULL) {
-                attack += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_0_0_;
-                defense += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_1_2_;
+                attack += item->unknown_0_->attackDefenseAndMPAbsorption_8_.attack_0_0_;
+                defense += item->unknown_0_->attackDefenseAndMPAbsorption_8_.defense_1_2_;
             }
         }
         attack += GetSkillWeaponAttackBonus_02085cd0((unsigned char*)memberData, -1);
@@ -335,9 +335,9 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         inline_02083e28(memberData->unknown_7c_, var39);
         inline_02083e28(memberData->unknown_21_, var39);
     } else {
-        *outStats->unknown_c_ = var9;
-        *outStats->unknown_14_ = var11;
-        *outStats->unknown_18_ = var12;
+        *outStats->pMPAbsorption_c_ = var9;
+        *outStats->pEvasionChance_14_ = var11;
+        *outStats->pCritRate_18_ = var12;
         *outStats->pDeftness_1c_ = deftness;
         *outStats->pAgility_20_ = agility;
         *outStats->pMagicalMight_24_ = magicalMight;
@@ -348,8 +348,8 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         for (int i = 0; i < 11; i++) {
             struct ItemData_0208358c_2* item = items[i];
             if (item != NULL && item->itemId_18_ > 0 && item->unknown_0_ != NULL) {
-                attack += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_0_0_;
-                defense += item->unknown_0_->attackDefenseAndMPAbsorption_8_.unknown_1_2_;
+                attack += item->unknown_0_->attackDefenseAndMPAbsorption_8_.attack_0_0_;
+                defense += item->unknown_0_->attackDefenseAndMPAbsorption_8_.defense_1_2_;
             }
         }
         unsigned char weaponType = 0x21;
