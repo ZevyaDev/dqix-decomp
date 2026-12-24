@@ -29,7 +29,7 @@ struct Struct_ov024_021db7c0_2 {
     char unknown_14_[0x73 - 0x14];
     unsigned char unknown_73_;
     char unknown_74_;
-    unsigned char unknown_75_;
+    unsigned char isEffectApplied_75_;
 };
 
 struct Struct_ov024_021db7c0_3 {
@@ -60,10 +60,10 @@ extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_0
             UpdateCombatantDefense((int)arg0->pBattle_10_, arg2);
             var2 = 1;
         } else {
-            arg0->unknown_75_ = 0;
+            arg0->isEffectApplied_75_ = 0;
         }
     } else {
-        arg0->unknown_75_ = 0;
+        arg0->isEffectApplied_75_ = 0;
     }
     void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;

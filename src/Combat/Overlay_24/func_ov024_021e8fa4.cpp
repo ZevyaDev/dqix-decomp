@@ -4,7 +4,7 @@ extern "C" int HasEnemyTrait_ov000_02156068(void* battle, int combatantIndex, in
 
 struct Struct_ov024_021e2bd0_2 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pBattle_10_;
 };
 
 struct Struct_ov024_021fe820 {
@@ -18,7 +18,7 @@ extern struct Struct_ov024_021fe820 data_ov024_021fe822[];
 // USA: func_ov024_021e8fa4
 extern "C" ARM int func_ov024_021e8fa4(struct Struct_ov024_021e2bd0_2* arg0, int arg1, int arg2) {
     if (arg2 == 2) {
-        int var0 = HasEnemyTrait_ov000_02156068(arg0->unknown_10_, arg1, 0, 2);
+        int var0 = HasEnemyTrait_ov000_02156068(arg0->pBattle_10_, arg1, 0, 2);
         if (var0 != 0) {
             return 0;
         }

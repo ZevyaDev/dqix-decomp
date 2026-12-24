@@ -22,7 +22,7 @@ struct Struct_ov012_02185cf8
     char unknown_1372_[2];
     char* unknown_1374_;
     char unknown_1378_[LOW_REGION(0x1360, 0x1398) - LOW_REGION(0x1348, 0x1378)];
-    int unknown_1398_;
+    int cursorChange_1398_;
 };
 
 struct Struct_ov012_02185cf8_2
@@ -54,11 +54,11 @@ static inline char* inline_ov012_02185cf8_2(Struct_ov012_02185cf8* arg0)
 // USA: func_ov012_02185cf8
 extern "C" ARM void func_ov012_02185cf8(Struct_ov012_02185cf8* arg0)
 {
-    if (arg0->unknown_1398_ == 0)
+    if (arg0->cursorChange_1398_ == 0)
         return;
 
     int var0 = 0;
-    if (arg0->unknown_1398_ == 2)
+    if (arg0->cursorChange_1398_ == 2)
     {
         if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0 &&
             inline_ov012_02185cf8(inline_ov012_02185cf8_2(arg0))->unknown_30_ < 0)

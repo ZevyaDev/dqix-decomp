@@ -25,9 +25,9 @@ struct Struct_ov024_021e556c_3 {
     char unknown_0_[8];
     struct Struct_ov024_021e556c unknown_8_;
     char unknown_c_[4];
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
     char unknown_14_[4];
-    struct Struct_ov024_021e556c_2 unknown_18_;
+    struct Struct_ov024_021e556c_2 effectFields_18_;
 };
 
 struct Struct_ov024_021e556c_4 {
@@ -50,17 +50,17 @@ struct Struct_ov024_021e556c_5 {
 extern "C" ARM void func_ov024_021e556c(struct Struct_ov024_021e556c_4* arg0, int arg1, int arg2, struct Struct_ov024_021e556c_3* arg3, int arg4) {
     GameState* var0 = GameState::GetInstance();
     if (GetCombatantByID((int)arg0->pBattle_10_, arg2) == 0) return;
-    if (!(arg3->unknown_10_ & 1)) return;
+    if (!(arg3->flags_10_ & 1)) return;
     if (arg3->unknown_8_.unknown_1_0_ != 1) return;
     int var1 = (arg2 >= 0 && arg2 <= 3) ? 1 : 0;
     if (!var1) return;
     int var2 = (arg1 >= 0 && arg1 <= 3) ? 1 : 0;
     if (var2) return;
     if (arg3->unknown_8_.unknown_0_0_ == 0) return;
-    if (arg3->unknown_18_.unknown_0_5_ == 1) {
+    if (arg3->effectFields_18_.unknown_0_5_ == 1) {
         if (arg4 <= 0) return;
     }
-    if (arg3->unknown_18_.unknown_1_4_ != 2) return;
+    if (arg3->effectFields_18_.unknown_1_4_ != 2) return;
     if (arg0->unknown_75_ == 0) return;
     struct Struct_ov024_021e556c_5* var3 = (struct Struct_ov024_021e556c_5*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg2);
     if (var3 == 0) return;

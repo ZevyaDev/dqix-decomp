@@ -24,7 +24,7 @@ struct Struct_ov024_021df284_3 {
     char unknown_0_[0xc];
     struct Struct_ov024_021df284_2* pTarget_c_;
     void* pBattle_10_;
-    int unknown_14_;
+    int successCount_14_;
 };
 
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021df284_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021df284* action, int amount);
@@ -52,7 +52,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
             UpdateCombatantMagicalMight((int)arg0->pBattle_10_, arg2);
             var1 = true;
             var4 = func_ov024_021e9904(arg0, arg2, arg3, var2, (signed char)var6);
-            arg0->unknown_14_++;
+            arg0->successCount_14_++;
         }
     }
     if (!var1 && var3 == 0) {

@@ -7,7 +7,7 @@ struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
-struct Struct_ov024_021e9018 { char unknown_0_[0x10]; void* unknown_10_; };
+struct Struct_ov024_021e9018 { char unknown_0_[0x10]; void* pBattle_10_; };
 struct Struct_ov024_021e9018_2 { unsigned short unknown_0_0_ : 2; unsigned short unknown_0_2_ : 4; unsigned short unknown_0_6_ : 10; };
 
 struct Struct_ov024_021fe7c4 { short unknown_0_; unsigned short unknown_2_; };
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov024_021e9018(struct Struct_ov024_021e9018* arg0, int a
             var0++;
         }
     } else {
-        GameObject* var1 = GetCombatantByID((int)arg0->unknown_10_, arg1);
+        GameObject* var1 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
         if (!var1) return 0;
         if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var1) &&
             (arg2 == 3 || arg2 == 4 || arg2 == 5 || arg2 == 8)) {

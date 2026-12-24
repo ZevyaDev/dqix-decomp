@@ -8,12 +8,12 @@ extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatant
 
 struct Struct_ov024_021dbaf4_4 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int pBattle_10_;
 };
 
 // USA: func_ov024_021e939c
 extern "C" ARM int func_ov024_021e939c(struct Struct_ov024_021dbaf4_4* arg0, int arg1, int arg2, int arg3) {
-    GameObject* var0 = GetCombatantByID(arg0->unknown_10_, arg1);
+    GameObject* var0 = GetCombatantByID(arg0->pBattle_10_, arg1);
     if (var0 == NULL) {
         return 0;
     }

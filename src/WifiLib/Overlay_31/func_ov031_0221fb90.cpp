@@ -3,7 +3,7 @@
 #include "NitroSDK/ProcessorContext.h"
 
 struct Struct_ov031_0221fb90 { unsigned char unknown_0_[0xc0]; };
-struct Struct_ov031_0224f670_14 { unsigned char unknown_0_[0x10]; int unknown_10_; unsigned char unknown_14_[4]; int unknown_18_; unsigned char unknown_1c_[4]; int unknown_20_; int unknown_24_; unsigned char unknown_28_[0x34]; Struct_ov031_0221fb90* unknown_5c_; };
+struct Struct_ov031_0224f670_14 { unsigned char unknown_0_[0x10]; int unknown_10_; unsigned char unknown_14_[4]; int accessPointIndex_18_; unsigned char unknown_1c_[4]; int unknown_20_; int unknown_24_; unsigned char unknown_28_[0x34]; Struct_ov031_0221fb90* pAccessPoints_5c_; };
 struct Struct_ov031_0224b114 { unsigned char unknown_0_[0xc]; unsigned int unknown_c_; };
 extern Struct_ov031_0224f670_14 gSimpleStartState_ov031_0224f670;
 extern Struct_ov031_0224b114 gSimpleStartParameters_ov031_0224b114;
@@ -18,7 +18,7 @@ extern "C" int StartIPStack_ov031_0220764c(void*);
 extern "C" THUMB int func_ov031_0221fb90() {
     int var0 = 1;
     int var1 = -2;
-    Struct_ov031_0221fb90* var2 = gSimpleStartState_ov031_0224f670.unknown_5c_ + gSimpleStartState_ov031_0224f670.unknown_18_;
+    Struct_ov031_0221fb90* var2 = gSimpleStartState_ov031_0224f670.pAccessPoints_5c_ + gSimpleStartState_ov031_0224f670.accessPointIndex_18_;
     Alarm var3;
     if (var2 == NULL) return 0;
     if (func_ov031_0221f854(var2, 0, 0x30000) == 0) return -2;

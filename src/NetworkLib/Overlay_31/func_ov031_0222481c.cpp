@@ -4,9 +4,9 @@ struct Struct_ov031_022489c4_3 { unsigned short unknown_0_, unknown_2_; };
 struct Struct_ov031_022493b8_3 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
 struct Struct_ov031_0222481c {
     char unknown_0_[0x11c];
-    unsigned char unknown_11c_;
+    unsigned char keyCode_11c_;
     char unknown_11d_;
-    signed char unknown_11e_;
+    signed char touchedKeyIndex_11e_;
     char unknown_11f_[3];
     unsigned char unknown_122_;
     unsigned char unknown_123_;
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_0222481c() {
         do {
             MakeTouchRect_ov031_0223cb34(var2, &data_ov031_022489c8, &var0);
             if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                if (gKeyboard_ov031_02250bfc->unknown_11e_ != var1) goto clear;
+                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != var1) goto clear;
                 func_ov031_02224a20(var1);
                 goto reset;
             }
@@ -49,17 +49,17 @@ extern "C" ARM void func_ov031_0222481c() {
         do {
             MakeTouchRect_ov031_0223cb34(var4, var3, &var0);
             if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                if (gKeyboard_ov031_02250bfc->unknown_11e_ != var5 + 47) goto clear;
+                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != var5 + 47) goto clear;
                 func_ov031_02224a20(var5 + 47);
                 if (var5 != 3) return;
                 gKeyboard_ov031_02250bfc->unknown_122_++;
                 if (gKeyboard_ov031_02250bfc->unknown_122_ < 40) return;
                 if (!gKeyboard_ov031_02250bfc->unknown_123_) {
                     PlayWifiSetupSoundEffect_ov031_02236878(9);
-                    gKeyboard_ov031_02250bfc->unknown_11e_ = -1;
+                    gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ = -1;
                     return;
                 }
-                gKeyboard_ov031_02250bfc->unknown_11c_ = 0x80;
+                gKeyboard_ov031_02250bfc->keyCode_11c_ = 0x80;
                 gKeyboard_ov031_02250bfc->unknown_122_ -= 7;
                 return;
             }
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov031_0222481c() {
         do {
             MakeTouchRect_ov031_0223cb34(var6, &data_ov031_022489c4, &var0);
             if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
-                if (gKeyboard_ov031_02250bfc->unknown_11e_ != var7 + 51) goto clear;
+                if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != var7 + 51) goto clear;
                 func_ov031_02224a20(var7 + 51);
                 goto reset;
             }

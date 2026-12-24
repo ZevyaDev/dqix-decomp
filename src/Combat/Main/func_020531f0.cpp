@@ -27,7 +27,7 @@ struct Struct_020531f0 {
 struct Struct_020531f0_2 {
     Object3D unknown_0_;
     char unknown_ac_[0xb2 - 0xac];
-    unsigned short unknown_b2_;
+    unsigned short moveSpeed_b2_;
     char unknown_b4_[0xc1 - 0xb4];
     struct Struct_020531f0 unknown_c1_;
 #if defined(jpn)
@@ -40,7 +40,7 @@ struct Struct_020531f0_2 {
     signed char unknown_17d_;
     signed char unknown_17e_;
     signed char unknown_17f_;
-    int unknown_180_;
+    int animationLoadTaskId_180_;
     signed char unknown_184_;
     signed char unknown_185_;
     signed char unknown_186_;
@@ -63,9 +63,9 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
     int objectIndex;
 
     backgroundLoader = BackgroundLoader::GetInstance();
-    if (gameObject->unknown_180_ > -1) {
-        backgroundLoader->RemoveTask(gameObject->unknown_180_);
-        gameObject->unknown_180_ = -1;
+    if (gameObject->animationLoadTaskId_180_ > -1) {
+        backgroundLoader->RemoveTask(gameObject->animationLoadTaskId_180_);
+        gameObject->animationLoadTaskId_180_ = -1;
     }
 
     if (GetCurrentGestureId_02053604((signed char*)gameObject) == 0x19) {
@@ -75,7 +75,7 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
     memset(gameObject->unknown_178_, 0, 4);
     gameObject->unknown_17c_ = 0;
     gameObject->unknown_17d_ = 0;
-    gameObject->unknown_180_ = -1;
+    gameObject->animationLoadTaskId_180_ = -1;
     gameObject->unknown_17e_ = 0;
     gameObject->unknown_17f_ = 0;
     gameObject->unknown_184_ = 0;
@@ -98,7 +98,7 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
 
     gameObject->unknown_c1_.unknown_0_0_ &= ~2;
     gameObject->unknown_0_.RemoveAnimationPackageByID(2);
-    gameObject->unknown_b2_ = 0;
+    gameObject->moveSpeed_b2_ = 0;
     SetMotion_02033b88((struct Struct_02010604*)gameObject, 0);
 
     gameState = GameState::GetInstance();

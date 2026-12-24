@@ -8,8 +8,8 @@ extern "C" int GetEnemyTargetGroupIndex_ov000_021761c8(char*,int);
 extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char*,int);
 extern "C" void func_ov017_021c6a9c(unsigned short, int, int, unsigned char, unsigned char, signed char);
 struct Struct_ov000_02175be4 {
-    char unknown_0_[0x1d]; signed char unknown_1d_; char unknown_1e_[8]; unsigned short unknown_26_;
-    char unknown_28_[6]; signed char unknown_2e_;
+    char unknown_0_[0x1d]; signed char enemyTargetSlot_1d_; char unknown_1e_[8]; unsigned short actionId_26_;
+    char unknown_28_[6]; signed char targetMemberIndex_2e_;
 };
 struct Struct_ov000_02175be4_2 {
     unsigned short unknown_0_[4]; signed char unknown_8_[4],unknown_c_[4];
@@ -24,7 +24,7 @@ int rand();
 extern const Struct_ov000_021833a8 gInitialPanelTargetIndices_ov000_021833a8;
 }
 
-static inline short inline_ov000_02175be4(Struct_ov000_02175be4* arg0) { return (short)arg0->unknown_26_; }
+static inline short inline_ov000_02175be4(Struct_ov000_02175be4* arg0) { return (short)arg0->actionId_26_; }
 
 // USA: func_ov000_02175be4
 extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
@@ -40,8 +40,8 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
         if (!GetCompanionByIndex_0200ff58(var0,var5)) {
             Struct_ov000_02175be4* var6 = FindPartyMemberPanel_ov000_02161318(arg0,var5);
             if (var6) {
-                var3[var2] = var6->unknown_26_;
-                var4.unknown_0_[var2] = var6->unknown_1d_;
+                var3[var2] = var6->actionId_26_;
+                var4.unknown_0_[var2] = var6->enemyTargetSlot_1d_;
                 var2++;
             }
         }
@@ -94,9 +94,9 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
         for (unsigned char var25=0;var25<4;var25++) {
             Struct_ov000_02175be4* var26=FindPartyMemberPanel_ov000_02161318(arg0,var25);
             if (var26) {
-                var26->unknown_26_=arg0->unknown_0_[var25];
-                var26->unknown_1d_=arg0->unknown_8_[var25];
-                var26->unknown_2e_=arg0->unknown_c_[var25];
+                var26->actionId_26_=arg0->unknown_0_[var25];
+                var26->enemyTargetSlot_1d_=arg0->unknown_8_[var25];
+                var26->targetMemberIndex_2e_=arg0->unknown_c_[var25];
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(var26);
             }
         }
@@ -104,9 +104,9 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
         for (unsigned char var27=0;var27<4;var27++) {
             Struct_ov000_02175be4* var28=FindPartyMemberPanel_ov000_02161318(arg0,var27);
             if (var28) {
-                var28->unknown_26_=(unsigned short)var17;
-                var28->unknown_1d_=(signed char)var21;
-                var28->unknown_2e_=-1;
+                var28->actionId_26_=(unsigned short)var17;
+                var28->enemyTargetSlot_1d_=(signed char)var21;
+                var28->targetMemberIndex_2e_=-1;
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(var28);
             }
         }
@@ -114,9 +114,9 @@ extern "C" ARM void func_ov000_02175be4(Struct_ov000_02175be4_2* arg0) {
     for (signed char var29=0;var29<4;var29++) {
         Struct_ov000_02175be4* var30=FindPartyMemberPanel_ov000_02161318(arg0,var29);
         if (var30) {
-            unsigned char var31=GetEnemyTargetGroupIndex_ov000_021761c8((char*)arg0,var30->unknown_1d_);
-            unsigned char var32=GetEnemyTargetCombatantIndex_ov000_021761ec((char*)arg0,var30->unknown_1d_);
-            func_ov017_021c6a9c(arg0->unknown_24_, var29, (unsigned short)inline_ov000_02175be4(var30), var31, var32, var30->unknown_2e_);
+            unsigned char var31=GetEnemyTargetGroupIndex_ov000_021761c8((char*)arg0,var30->enemyTargetSlot_1d_);
+            unsigned char var32=GetEnemyTargetCombatantIndex_ov000_021761ec((char*)arg0,var30->enemyTargetSlot_1d_);
+            func_ov017_021c6a9c(arg0->unknown_24_, var29, (unsigned short)inline_ov000_02175be4(var30), var31, var32, var30->targetMemberIndex_2e_);
         }
     }
 }

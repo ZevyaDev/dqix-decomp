@@ -5,8 +5,8 @@
 struct Struct_ov031_0224f620_3 {
     int unknown_0_, unknown_4_, unknown_8_, unknown_c_;
     unsigned char* unknown_10_;
-    unsigned char* unknown_14_;
-    int unknown_18_;
+    unsigned char* pSSID_14_;
+    int state_18_;
 };
 
 extern Struct_ov031_0224f620_3 gAOSSWirelessState_ov031_0224f620;
@@ -40,20 +40,20 @@ extern "C" THUMB int func_ov031_0221f02c(const unsigned char* arg0, const unsign
         for (; var1 < 0x20; var1++) {
             data_ov031_0224f650[var1] = 0;
         }
-        gAOSSWirelessState_ov031_0224f620.unknown_14_ = data_ov031_0224f650;
+        gAOSSWirelessState_ov031_0224f620.pSSID_14_ = data_ov031_0224f650;
     } else {
         VectorizedMemset(data_ov031_0224f650, 0xff, 0x20);
-        gAOSSWirelessState_ov031_0224f620.unknown_14_ = data_ov031_02245fb8;
+        gAOSSWirelessState_ov031_0224f620.pSSID_14_ = data_ov031_02245fb8;
     }
-    if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 3) {
-        if (StartOrStopAccessPointSearch_ov031_0220cdd4((int)gAOSSWirelessState_ov031_0224f620.unknown_10_, (int)gAOSSWirelessState_ov031_0224f620.unknown_14_,
+    if (gAOSSWirelessState_ov031_0224f620.state_18_ == 3) {
+        if (StartOrStopAccessPointSearch_ov031_0220cdd4((int)gAOSSWirelessState_ov031_0224f620.unknown_10_, (int)gAOSSWirelessState_ov031_0224f620.pSSID_14_,
                                         gAOSSWirelessState_ov031_0224f620.unknown_4_) == 3) {
-            gAOSSWirelessState_ov031_0224f620.unknown_18_ = 6;
+            gAOSSWirelessState_ov031_0224f620.state_18_ = 6;
             SetIRQInterruptState(var0);
             return 1;
         }
     } else if (func_ov031_0221ef80() == 1) {
-        gAOSSWirelessState_ov031_0224f620.unknown_18_ = 6;
+        gAOSSWirelessState_ov031_0224f620.state_18_ = 6;
         SetIRQInterruptState(var0);
         return 1;
     }

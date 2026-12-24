@@ -2,7 +2,7 @@
 
 struct Struct_ov031_02224f20 {
     unsigned char unknown_0_[0x11d];
-    unsigned char unknown_11d_;
+    unsigned char characterSet_11d_;
 };
 struct Struct_ov031_02248a0c {
     unsigned short unknown_0_;
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_02224f20(int arg0) {
     int var2 = 0;
     var0 = 0;
     int var3 = 0;
-    gKeyboard_ov031_02250bfc->unknown_11d_ = arg0;
+    gKeyboard_ov031_02250bfc->characterSet_11d_ = arg0;
     do {
         SetKeyboardRowY_ov031_02224ca4(arg0, var0, inline_ov031_02224f20(var3)->unknown_2_);
         ++var0;

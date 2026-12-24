@@ -18,7 +18,7 @@ struct EffectParams_02078398_2 {
 };
 struct Struct_020da31c {
     Object3D unknown_0_;
-    short unknown_ac_, unknown_ae_, unknown_b0_, unknown_b2_;
+    short unknown_ac_, unknown_ae_, unknown_b0_, moveSpeed_b2_;
 };
 struct Struct_020da31c_2 {
     unsigned char unknown_0_[0xe8];
@@ -61,7 +61,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
             var3.unknown_44_.z = 0x1000;
             PlayEffect_02057fb4(var0, 0x14, &var3);
         }
-        int var5 = ((Struct_020da31c*)var2)->unknown_b2_;
+        int var5 = ((Struct_020da31c*)var2)->moveSpeed_b2_;
         int var6 = fix32SignedAngleDistance(var2->obj3D_.rotation_.y, ((Struct_020da31c*)var2)->unknown_ae_);
         if (var5 > 0x3d || var6 != 0) ++arg0->unknown_f_;
         if (arg0->unknown_f_ < 3) return;

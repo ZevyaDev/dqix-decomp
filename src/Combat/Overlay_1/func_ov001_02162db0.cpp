@@ -18,7 +18,7 @@ struct Struct_ov001_02162db0_2 {
 #else
     char unknown1_0_[0x150];
 #endif
-    Struct_ov001_02162db0* unknown_150_;
+    Struct_ov001_02162db0* pPartyMemberData_150_;
 };
 
 struct Struct_ov001_02162db0_3 {
@@ -94,7 +94,7 @@ extern "C" ARM int func_ov001_02162db0(void* arg0, int arg1) {
         data_ov001_02165880.unknown_18_ |= 1;
     }
 
-    if (&var1->unknown_150_->unknown_194_[(unsigned char)data_ov001_02164a30[var6]] == NULL) {
+    if (&var1->pPartyMemberData_150_->unknown_194_[(unsigned char)data_ov001_02164a30[var6]] == NULL) {
         return 0;
     }
     var7 = GetAppearance_02052e2c((Struct_02052e2c*)var1);

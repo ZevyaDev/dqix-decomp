@@ -20,7 +20,7 @@ struct Struct_ov024_021db5ec_3 {
     char unknown_14_[0x72 - 0x14];
     unsigned char unknown_72_;
     char unknown_73_[2];
-    unsigned char unknown_75_;
+    unsigned char isEffectApplied_75_;
 };
 
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021db5ec_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021db5ec* action, int amount);
@@ -48,10 +48,10 @@ extern "C" ARM void* ApplyAttackBuffEffect_ov024_021db5ec(struct Struct_ov024_02
             UpdateCombatantAttack((int)arg0->pBattle_10_, arg2);
             var2 = true;
         } else {
-            arg0->unknown_75_ = 0;
+            arg0->isEffectApplied_75_ = 0;
         }
     } else {
-        arg0->unknown_75_ = 0;
+        arg0->isEffectApplied_75_ = 0;
     }
     void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var6) return 0;

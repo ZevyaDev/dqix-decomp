@@ -25,7 +25,7 @@ struct Struct_ov000_02156e30_2 {
     unsigned int unknown_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
     char unknown_8_[0x10 - 8];
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
 };
 
 extern "C" Struct_ov000_02156e30* func_02053c6c(unsigned char* arg0);
@@ -45,7 +45,7 @@ static inline int inline_ov000_02156cc4_2(int arg0) {
 // USA: func_ov000_02156e30
 extern "C" ARM int func_ov000_02156e30(struct Random* arg0, int arg1, int arg2, Struct_ov000_02156e30_2* arg3) {
     GameState* var0 = GameState::GetInstance();
-    if (!(arg3->unknown_10_ & 0x40)) {
+    if (!(arg3->flags_10_ & 0x40)) {
         return 0;
     }
     if (IsCombatantIncapacitated_ov000_02155f9c(arg0, arg2, 0) != 0) {
@@ -53,7 +53,7 @@ extern "C" ARM int func_ov000_02156e30(struct Random* arg0, int arg1, int arg2, 
     }
     if (inline_ov000_02156cc4_2(arg1)) {
         GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-        if (var1 != NULL && (arg3->unknown_10_ & 0x80000)) {
+        if (var1 != NULL && (arg3->flags_10_ & 0x80000)) {
             if (func_02085154(inline_ov000_02156cc4(var1))) {
                 return 0;
             }

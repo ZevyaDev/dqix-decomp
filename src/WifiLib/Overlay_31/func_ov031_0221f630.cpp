@@ -2,7 +2,7 @@
 
 struct Struct_ov031_0224f670_2 {
     char unknown_0_[8];
-    int unknown_8_;
+    int pStartSettings_8_;
     char unknown_c_[0x20];
     unsigned int unknown_2c_;
 };
@@ -22,7 +22,7 @@ extern "C" THUMB int func_ov031_0221f630() {
         if (DisconnectFromAccessPoint_ov031_0220d214() != 3) return 0;
         break;
     case 1:
-        if (StartAccessPointWireless_ov031_0220cae0(gSimpleStartState_ov031_0224f670.unknown_8_, func_ov031_0221f324) != 3) return 0;
+        if (StartAccessPointWireless_ov031_0220cae0(gSimpleStartState_ov031_0224f670.pStartSettings_8_, func_ov031_0221f324) != 3) return 0;
         break;
     default:
     case 0:

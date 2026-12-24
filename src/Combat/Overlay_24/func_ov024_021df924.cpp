@@ -36,15 +36,15 @@ struct Struct_ov024_021df924_11 : GameObject {
     char unknown_13c_[8];
 #if defined(jpn)
     union {
-        Struct_ov024_021df924_8* unknown_144_;
-        Struct_ov024_021df924_10* unknown_150_;
+        Struct_ov024_021df924_8* pMonsterData_144_;
+        Struct_ov024_021df924_10* pPartyMemberData_150_;
     };
-    Struct_ov024_021df924_9* unknown_148_;
+    Struct_ov024_021df924_9* pMonsterBattleData_148_;
 #else
-    Struct_ov024_021df924_8* unknown_144_;
-    Struct_ov024_021df924_9* unknown_148_;
+    Struct_ov024_021df924_8* pMonsterData_144_;
+    Struct_ov024_021df924_9* pMonsterBattleData_148_;
     char unknown_14c_[4];
-    Struct_ov024_021df924_10* unknown_150_;
+    Struct_ov024_021df924_10* pPartyMemberData_150_;
 #endif
 };
 struct Struct_ov024_021df924_12 {
@@ -126,14 +126,14 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
     if (!var0) return 0;
     Struct_ov024_021df924_11* var1 = (Struct_ov024_021df924_11*)GetEnemyByID_ov000_021536f8((int)arg0->unknown_10_, arg2);
     if (!var1) return 0;
-    Struct_ov024_021df924_9* var2 = var1->unknown_148_;
+    Struct_ov024_021df924_9* var2 = var1->pMonsterBattleData_148_;
     if (!var2) return 0;
     int var3 = 0;
     unsigned char* var4;
     unsigned short* var5;
     var4 = var2->unknown_2_;
     var5 = var2->unknown_4_;
-    short var6 = (unsigned short)var0->unknown_150_->unknown_4_0_;
+    short var6 = (unsigned short)var0->pPartyMemberData_150_->unknown_4_0_;
     Random* var7 = (Random*)arg0->unknown_10_;
     float var8[2];
     var8[0] = NextRandomFloatBetween(var7, 0.0f, 100.0f);
@@ -191,8 +191,8 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
                 var13.unknown_1_2_ = 0;
                 var13.unknown_1_3_ = 0;
                 var13.unknown_2_2_ = 0;
-                if (var1->unknown_144_) {
-                    short var23 = var1->unknown_144_->unknown_10_;
+                if (var1->pMonsterData_144_) {
+                    short var23 = var1->pMonsterData_144_->unknown_10_;
                     if (GetDefeatedMonsterListEntries_020ac020(0, &var23, (int*)&var13, 1)) {
                         if (var15 == 0) {
                             unsigned int var24 = var13.unknown_1_3_ + 1;

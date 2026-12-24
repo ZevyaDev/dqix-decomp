@@ -12,11 +12,11 @@ extern "C" void func_ov031_022247ec(void);
 
 struct Struct_ov031_022244d4 {
     unsigned char unknown_0_[0x11c];
-    unsigned char unknown_11c_;
-    unsigned char unknown_11d_;
-    signed char unknown_11e_;
+    unsigned char keyCode_11c_;
+    unsigned char characterSet_11d_;
+    signed char touchedKeyIndex_11e_;
     unsigned char unknown_11f_[0x121 - 0x11f];
-    signed char unknown_121_;
+    signed char cursorKeyIndex_121_;
 };
 extern Struct_ov031_022244d4* gKeyboard_ov031_02250bfc;
 
@@ -37,7 +37,7 @@ extern Struct_ov031_022489c4_2 data_ov031_022489f8;
 
 // USA: func_ov031_022244d4
 extern "C" ARM void func_ov031_022244d4(void) {
-    gKeyboard_ov031_02250bfc->unknown_11c_ = 0;
+    gKeyboard_ov031_02250bfc->keyCode_11c_ = 0;
     if (!func_ov031_0223d5ac(&gFullScreenTouchRect_ov031_022493b8)) return;
     Struct_ov031_022493b8_2 var0;
     int var1;
@@ -45,12 +45,12 @@ extern "C" ARM void func_ov031_022244d4(void) {
         MakeTouchRect_ov031_0223cb34(&gKeyboardKeyPositions_ov031_02248a0c[var1], &data_ov031_022489c8, &var0);
         if (func_ov031_0223d5ac(&var0)) {
             Struct_ov031_022244d4* var2 = gKeyboard_ov031_02250bfc;
-            if (var2->unknown_11e_ != var1) return;
-            var2->unknown_11c_ = data_ov031_0224b424[var2->unknown_11d_][var1];
-            if (gKeyboard_ov031_02250bfc->unknown_11d_ == 1) {
+            if (var2->touchedKeyIndex_11e_ != var1) return;
+            var2->keyCode_11c_ = data_ov031_0224b424[var2->characterSet_11d_][var1];
+            if (gKeyboard_ov031_02250bfc->characterSet_11d_ == 1) {
                 func_ov031_02224f20(0);
             }
-            gKeyboard_ov031_02250bfc->unknown_121_ = var1;
+            gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = var1;
             func_ov031_0222506c();
             return;
         }
@@ -61,12 +61,12 @@ extern "C" ARM void func_ov031_022244d4(void) {
         MakeTouchRect_ov031_0223cb34(var4, var3, &var0);
         if (func_ov031_0223d5ac(&var0)) {
             Struct_ov031_022244d4* var5 = gKeyboard_ov031_02250bfc;
-            if (var5->unknown_11e_ != var1 + 47) return;
-            var5->unknown_11c_ = data_ov031_02248a04[var1];
-            if (gKeyboard_ov031_02250bfc->unknown_11d_ == 1) {
+            if (var5->touchedKeyIndex_11e_ != var1 + 47) return;
+            var5->keyCode_11c_ = data_ov031_02248a04[var1];
+            if (gKeyboard_ov031_02250bfc->characterSet_11d_ == 1) {
                 func_ov031_02224f20(0);
             }
-            gKeyboard_ov031_02250bfc->unknown_121_ = var1 + 47;
+            gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = var1 + 47;
             func_ov031_0222506c();
             return;
         }
@@ -75,25 +75,25 @@ extern "C" ARM void func_ov031_022244d4(void) {
         MakeTouchRect_ov031_0223cb34(&gKeyboardButtonPositions_ov031_022489dc[var1], &data_ov031_022489c4, &var0);
         if (func_ov031_0223d5ac(&var0)) {
             Struct_ov031_022244d4* var6 = gKeyboard_ov031_02250bfc;
-            if (var6->unknown_11e_ != var1 + 51) return;
-            var6->unknown_11c_ = data_ov031_022489b8[var1];
-            gKeyboard_ov031_02250bfc->unknown_121_ = var1 + 51;
+            if (var6->touchedKeyIndex_11e_ != var1 + 51) return;
+            var6->keyCode_11c_ = data_ov031_022489b8[var1];
+            gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = var1 + 51;
             func_ov031_0222506c();
             return;
         }
     }
     MakeTouchRect_ov031_0223cb34(&gKeyboardSpecialKeyPositions_ov031_022489e4, &data_ov031_022489f4, &var0);
     if (func_ov031_0223d5ac(&var0)) {
-        if (gKeyboard_ov031_02250bfc->unknown_11e_ != 47) return;
+        if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != 47) return;
         func_ov031_022247bc();
-        gKeyboard_ov031_02250bfc->unknown_121_ = 47;
+        gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = 47;
         func_ov031_0222506c();
         return;
     }
     MakeTouchRect_ov031_0223cb34(&data_ov031_022489e8, &data_ov031_022489f8, &var0);
     if (!func_ov031_0223d5ac(&var0)) return;
-    if (gKeyboard_ov031_02250bfc->unknown_11e_ != 48) return;
+    if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != 48) return;
     func_ov031_022247ec();
-    gKeyboard_ov031_02250bfc->unknown_121_ = 48;
+    gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = 48;
     func_ov031_0222506c();
 }

@@ -30,7 +30,7 @@ struct Struct_ov024_021dc0b8_4 {
 };
 
 struct Struct_ov024_021dc0b8 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
-struct Struct_ov024_021dc0b8_2 { char unknown_0_[0xc]; char* pTarget_c_; void* pBattle_10_; int unknown_14_; };
+struct Struct_ov024_021dc0b8_2 { char unknown_0_[0xc]; char* pTarget_c_; void* pBattle_10_; int successCount_14_; };
 
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021dc0b8_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021dc0b8_4* action, int amount);
 extern "C" unsigned short func_ov024_021e9018(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, int arg3);
@@ -52,7 +52,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 			if (var3 && IsInParty_02086ef0((Party_02048150*)var5, arg1) && arg3->unknown_4_0_ == 0xa9) {
 				IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0->pBattle_10_, 5);
 			}
-			arg0->unknown_14_++;
+			arg0->successCount_14_++;
 			var4 = 1;
 		}
 	}

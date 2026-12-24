@@ -15,7 +15,7 @@ struct Struct_ov031_0224e720 {
 struct Struct_ov031_0224e6e0_6 {
     unsigned char unknown_0_[0x34];
     unsigned int peerIPAddress_34_;
-    unsigned int unknown_38_;
+    unsigned int subnetMask_38_;
 };
 extern Struct_ov031_0224e6e0_6 gAOSSSession_ov031_0224e6e0;
 extern "C" unsigned short SwapBytes16_ov031_0221e638(unsigned short);
@@ -50,7 +50,7 @@ extern "C" THUMB int func_ov031_0221d82c(unsigned char* arg0, Struct_ov031_0224e
             gAOSSSession_ov031_0224e6e0.peerIPAddress_34_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
             break;
         case 6:
-            gAOSSSession_ov031_0224e6e0.unknown_38_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
+            gAOSSSession_ov031_0224e6e0.subnetMask_38_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
             break;
         default:
             return -1;

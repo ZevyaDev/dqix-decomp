@@ -21,17 +21,17 @@ struct Struct_ov000_0217e558_4 { int unknown_0_; unsigned int unknown_4_0_ : 12;
 struct Struct_ov000_0217e558_5 {
     unsigned char unknown_0_[0x10];
     signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     unsigned char unknown_19_[4];
-    signed char unknown_1d_;
+    signed char enemyTargetSlot_1d_;
     unsigned char unknown_1e_[8];
-    unsigned short unknown_26_;
+    unsigned short actionId_26_;
     unsigned char unknown_28_[6];
-    signed char unknown_2e_;
-    signed char inline_ov000_0217e558() const { return unknown_1d_; }
-    signed char inline_ov000_0217e558_2() const { return unknown_2e_; }
-    int inline_ov000_0217e558_3(int arg0) { return unknown_1d_ = arg0; }
-    int inline_ov000_0217e558_4(int arg0) { return unknown_2e_ = arg0; }
+    signed char targetMemberIndex_2e_;
+    signed char inline_ov000_0217e558() const { return enemyTargetSlot_1d_; }
+    signed char inline_ov000_0217e558_2() const { return targetMemberIndex_2e_; }
+    int inline_ov000_0217e558_3(int arg0) { return enemyTargetSlot_1d_ = arg0; }
+    int inline_ov000_0217e558_4(int arg0) { return targetMemberIndex_2e_ = arg0; }
 };
 struct Struct_ov000_0217e558 {
     unsigned char unknown_0_[0x10];
@@ -103,9 +103,9 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
             Struct_ov000_0217e558_5* var5 = FindPartyMemberPanel_ov000_02161318(arg0, var2->unknown_f78_[var4]);
             if (var5) {
                 var5->inline_ov000_0217e558_3(var5->inline_ov000_0217e558());
-                var5->unknown_26_ = 0;
+                var5->actionId_26_ = 0;
                 var5->inline_ov000_0217e558_4(var5->inline_ov000_0217e558_2());
-                var5->unknown_10_[var5->unknown_18_] = 100;
+                var5->unknown_10_[var5->windowStackTop_18_] = 100;
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(var5);
             }
         }
@@ -127,16 +127,16 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
         signed char var11 = -1;
         int var12 = var11;
         unsigned int var13 = (var7->unknown_8_ << 22) >> 30;
-        if (var13 == 1) var11 = var10->unknown_1d_;
-        if (var13 == 2) var12 = var10->unknown_2e_;
+        if (var13 == 1) var11 = var10->enemyTargetSlot_1d_;
+        if (var13 == 2) var12 = var10->targetMemberIndex_2e_;
         unsigned char var14 = var9->unknown_f7c_;
         for (unsigned char var15 = 0; var15 < var14; var15++) {
             Struct_ov000_0217e558_5* var16 = FindPartyMemberPanel_ov000_02161318(arg0, var9->unknown_f78_[var15]);
             if (var16) {
-                var16->unknown_1d_ = var11;
-                var16->unknown_26_ = var7->unknown_4_0_;
-                var16->unknown_2e_ = var12;
-                var16->unknown_10_[var16->unknown_18_] = arg0->unknown_1d60_[arg0->unknown_1d68_];
+                var16->enemyTargetSlot_1d_ = var11;
+                var16->actionId_26_ = var7->unknown_4_0_;
+                var16->targetMemberIndex_2e_ = var12;
+                var16->unknown_10_[var16->windowStackTop_18_] = arg0->unknown_1d60_[arg0->unknown_1d68_];
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(var16);
             }
         }

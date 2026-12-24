@@ -41,7 +41,7 @@ struct Struct_ov024_021e99d8_5 {
 
 struct Struct_ov024_021e99d8_6 {
     char unknown_0_[0x14];
-    int unknown_14_;
+    int successCount_14_;
 };
 
 struct Struct_ov024_021e99d8_7 {
@@ -65,7 +65,7 @@ static inline int inline_ov000_02169850(int arg0) {
 extern "C" ARM int func_ov024_021e99d8(struct Struct_ov024_021e99d8_6* arg0, struct Struct_ov024_021e99d8_5* arg1,
                                        struct Struct_ov024_021e99d8_3* arg2) {
     int var0 = arg1->pFirstActor_10_->unknown_20_;
-    if ((arg2->flags_10_ & 0x2000000) && arg0->unknown_14_ <= 0) {
+    if ((arg2->flags_10_ & 0x2000000) && arg0->successCount_14_ <= 0) {
         if (inline_ov000_02169850(var0)) {
             arg1->unknown_b_1_ = 1;
             return 0x1ef;

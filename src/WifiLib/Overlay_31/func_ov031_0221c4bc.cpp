@@ -14,7 +14,7 @@ struct Struct_ov031_0221c4bc {
 };
 struct Struct_ov031_0224e6e0_2 {
     unsigned char unknown_0_[0x14];
-    void* unknown_14_;
+    void* pPacketBuffer_14_;
 };
 typedef void (*Type_ov031_0221c49c)(int);
 typedef void (*Type_ov031_0221c49c_2)(int);
@@ -53,15 +53,15 @@ extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
         func_ov031_0221cfdc();
         return -1;
     }
-    gAOSSSession_ov031_0224e6e0.unknown_14_ = inline_ov031_0221c4bc(0x5f8);
-    if (gAOSSSession_ov031_0224e6e0.unknown_14_ == 0) {
+    gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_ = inline_ov031_0221c4bc(0x5f8);
+    if (gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_ == 0) {
         arg0->unknown_116_ = 15;
         func_ov031_0221cfdc();
         return -1;
     }
     func_ov031_0221d384(-1);
     int var1 = RunAOSSSession_ov031_0221c5ac(arg0);
-    FreeAOSSMemory_ov031_0221c4ac((int)gAOSSSession_ov031_0224e6e0.unknown_14_);
+    FreeAOSSMemory_ov031_0221c4ac((int)gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_);
     func_ov031_0221cfdc();
     if (data_ov031_0224b070 != -1)
         func_ov031_0221e5c8((void*)data_ov031_0224b070);

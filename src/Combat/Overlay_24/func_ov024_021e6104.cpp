@@ -28,10 +28,10 @@ struct Struct_ov024_021e6104_2 {
  char unknown1_0_[0x150];
 #endif
  unsigned char* unknown_150_; };
-struct Struct_ov024_021e6104_3 { char unknown_0_[0x10]; int unknown_10_; };
+struct Struct_ov024_021e6104_3 { char unknown_0_[0x10]; int flags_10_; };
 struct Struct_ov024_021e6104_4 {
     char unknown_0_[4];
-    struct BattleAction_ov000_0215440c* unknown_4_;
+    struct BattleAction_ov000_0215440c* pCurrentAction_4_;
     void* unknown_8_;
     char unknown_c_[4];
     void* pBattle_10_;
@@ -51,10 +51,10 @@ static inline int inline_ov024_021ddf5c(int arg0) {
 extern "C" ARM int func_ov024_021e6104(struct Struct_ov024_021e6104_4* arg0, int arg1, struct Struct_ov024_021e6104_3* arg2) {
     GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
     if (!var0) return 0;
-    if ((arg2->unknown_10_ & 0x400000) && inline_ov024_021ddf5c(arg1) && func_020850fc(((struct Struct_ov024_021e6104_2*)var0)->unknown_150_)) {
+    if ((arg2->flags_10_ & 0x400000) && inline_ov024_021ddf5c(arg1) && func_020850fc(((struct Struct_ov024_021e6104_2*)var0)->unknown_150_)) {
         int var1 = 0;
-        for (int var2 = 0; var2 < arg0->unknown_4_->targetCount_9_; var2++) {
-            struct ActionTarget_ov000_021600f8* var3 = GetActionTarget_ov000_021600f8(arg0->unknown_4_, var2);
+        for (int var2 = 0; var2 < arg0->pCurrentAction_4_->targetCount_9_; var2++) {
+            struct ActionTarget_ov000_021600f8* var3 = GetActionTarget_ov000_021600f8(arg0->pCurrentAction_4_, var2);
             if (!var3) continue;
             for (int var4 = 0; var4 < var3->unknown_18_; var4++) {
                 struct Struct_ov024_021e6104* var5 = (struct Struct_ov024_021e6104*)GetTargetResult_ov000_0215fff4(var3, var4, 0);

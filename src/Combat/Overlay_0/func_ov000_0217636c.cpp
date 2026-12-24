@@ -40,16 +40,16 @@ struct Struct_ov000_0217636c {
     char unknown_c_[0x54 - 0xc];
     struct Struct_ov000_0217636c_3 unknown_54_;
     char unknown_5c_[0xa0 - 0x5c];
-    short unknown_a0_;
-    short unknown_a2_;
-    short unknown_a4_;
-    short unknown_a6_;
-    short unknown_a8_;
+    short nextWidth_a0_;
+    short nextHeight_a2_;
+    short nextX_a4_;
+    short nextY_a6_;
+    short nextTextX_a8_;
     short nextTextY_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short nextCharacterAdvance_ac_;
+    short nextLineHeight_ae_;
     char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
 };
 
 struct Struct_ov000_0215ab88 {
@@ -78,15 +78,15 @@ extern "C" ARM void func_ov000_0217636c(struct Struct_ov000_0215ab88* arg0, int 
         SetMenuCursorIndex_0205bb04(&var0->unknown_54_, 0);
         var0->unknown_4_.unknown_4_ = 1;
         var0->unknown_54_.unknown_4_ = 1;
-        var0->unknown_a0_ = 2;
-        var0->unknown_a2_ = 1;
-        var0->unknown_a4_ = (var1 >> 3) + 9;
-        var0->unknown_a6_ = (var2 >> 3) + 1;
-        var0->unknown_a8_ = 0xc;
+        var0->nextWidth_a0_ = 2;
+        var0->nextHeight_a2_ = 1;
+        var0->nextX_a4_ = (var1 >> 3) + 9;
+        var0->nextY_a6_ = (var2 >> 3) + 1;
+        var0->nextTextX_a8_ = 0xc;
         var0->nextTextY_aa_ = 0xe;
-        var0->unknown_ac_ = 0xa;
-        var0->unknown_ae_ = 0xe;
-        var0->unknown_b1_ = 0xd;
+        var0->nextCharacterAdvance_ac_ = 0xa;
+        var0->nextLineHeight_ae_ = 0xe;
+        var0->nextWindowId_b1_ = 0xd;
         void* var3 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
         memset(var3, 0, 0x800);

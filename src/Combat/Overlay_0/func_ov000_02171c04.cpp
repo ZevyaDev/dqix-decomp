@@ -26,7 +26,7 @@ struct Struct_ov000_02171c04_2 {
 };
 struct Struct_ov000_02171c04_3 {
     unsigned char unknown_0_[0x4c];
-    int unknown_4c_;
+    int memberIndex_4c_;
     unsigned char unknown_50_[Enum_ov000_02171c04_134 - 0x50];
     signed char unknown_86_;
     unsigned char unknown_87_[Enum_ov000_02171c04_1008 - Enum_ov000_02171c04_135];
@@ -41,7 +41,7 @@ extern "C" {
 // USA: func_ov000_02171c04
 extern "C" ARM void func_ov000_02171c04(Struct_ov000_02171c04_3* arg0)
 {
-    signed char var0 = arg0->unknown_4c_;
+    signed char var0 = arg0->memberIndex_4c_;
     int var1 = var0 >= 0 && var0 <= 3;
     if (var1) {
         char* var2 = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var0);

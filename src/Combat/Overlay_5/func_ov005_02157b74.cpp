@@ -50,7 +50,7 @@ struct Struct_ov005_02157b74_8 {
     char unknown_0_[4];
     short unknown_4_;
     char unknown_6_[LOW_REGION(0x144 - 6, 0x150 - 6)];
-    void* unknown_150_;
+    void* pPartyMemberData_150_;
 };
 
 struct Struct_ov005_02157b74_9 {
@@ -184,7 +184,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
                 }
             }
         }
-        CalculatePartyMemberStats_02083e28(var5->unknown_150_, 0);
+        CalculatePartyMemberStats_02083e28(var5->pPartyMemberData_150_, 0);
         QueuePartyMemberStatusPacket_ov017_021c9e00(var5->unknown_4_, 0, 0, 1);
         var2->unknown_634_ |= 4;
         if (arg2 == 0) {

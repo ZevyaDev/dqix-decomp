@@ -36,25 +36,25 @@ struct Struct_ov000_02170538_2 {
     signed char unknown_10_[8];
     signed char unknown_18_;
     char unknown_19_[0x1c - 0x19];
-    signed char unknown_1c_;
-    signed char unknown_1d_;
+    signed char commandType_1c_;
+    signed char enemyTargetSlot_1d_;
     char unknown_1e_[0x24 - 0x1e];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_;
-    unsigned short unknown_26_;
-    int unknown_28_;
-    short unknown_2c_;
-    signed char unknown_2e_;
+    unsigned short actionId_26_;
+    int statusFlags_28_;
+    short itemId_2c_;
+    signed char targetMemberIndex_2e_;
     char unknown_2f_[0x3c - 0x2f];
     int unknown_3c_;
     char unknown_40_[0x44 - 0x40];
     int unknown_44_;
     int unknown_48_;
     int memberIndex_4c_;
-    struct Struct_0203c1c8 unknown_50_;
+    struct Struct_0203c1c8 commandText_50_;
     struct Struct_0203c1c8 unknown_68_;
     char unknown_80_[RG(0x87 - 0x80, 0xc7 - 0xc0)];
-    unsigned char unknown_87_;
+    unsigned char isInParty_87_;
     char unknown_88_[RG(0x443 - 0x88, 0x483 - 0xc8)];
     signed char unknown_443_;
 };
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
     if (arg0->memberIndex_4c_ < 0) return;
     if (!IsPanelShown_ov000_0217f5dc(arg0)) return;
     int var0 = GetHPLevel_ov000_02170c7c(arg0);
-    if (arg0->unknown_24_ & 4) {
+    if (arg0->flags_24_ & 4) {
         int var1[2] = { arg0->unknown_44_ + 0x25, arg0->unknown_44_ + 0x26 };
         int var2[2] = { arg0->unknown_48_ + 0xb, arg0->unknown_48_ + 0xb };
         struct Struct_ov000_02170538 var3 = data_ov000_021832f4.unknown_7c_;
@@ -100,40 +100,40 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
     int var8[2][2] = { { arg0->unknown_48_ + 0xf + arg2, arg0->unknown_48_ + 0xf + arg2 }, { arg0->unknown_48_ + 8 + arg2, arg0->unknown_48_ + 8 + arg2 } };
     int var9 = 1;
     unsigned int var10 = arg0->unknown_3c_ & 0x80019;
-    unsigned int var11 = arg0->unknown_28_ & 0x80019;
+    unsigned int var11 = arg0->statusFlags_28_ & 0x80019;
     if (IsPanelMemberIncapacitated_ov000_021719f8((int*)arg0)) {
         if (var10 != var11) {
 #if defined(jpn)
             char* var12 = (char*)((int)((StringList*)(*(struct Struct_0201099c_3**)((char*)arg0 + 4)))->GetString(PickIncapacitatedPanelStatusText_ov000_02171a74(arg0)));
             if (var12 != NULL) {
-                SetSpriteText_0203c108((struct Struct_0203c108_3*)&arg0->unknown_50_, var12);
+                SetSpriteText_0203c108((struct Struct_0203c108_3*)&arg0->commandText_50_, var12);
             }
 #else
             char var13[0x80];
             __clear(var13, sizeof(var13));
             if (PickIncapacitatedPanelStatusText_ov000_02171a74(arg0, var13) >= 0) {
-                SetSpriteText_0203c108((struct Struct_0203c108_3*)&arg0->unknown_50_, var13);
+                SetSpriteText_0203c108((struct Struct_0203c108_3*)&arg0->commandText_50_, var13);
             }
 #endif
-            arg0->unknown_3c_ = arg0->unknown_28_;
+            arg0->unknown_3c_ = arg0->statusFlags_28_;
         }
-        func_ov000_021704d8(&arg0->unknown_50_, var7, var8[0], var6.unknown_0_);
+        func_ov000_021704d8(&arg0->commandText_50_, var7, var8[0], var6.unknown_0_);
         return;
     }
     if (var10 != var11 && (arg0->unknown_3c_ & 0x80019)) {
-        ClearSpriteText_0203c198((char*)&arg0->unknown_50_);
-        arg0->unknown_3c_ = arg0->unknown_28_;
-        arg0->unknown_1d_ = -1;
-        arg0->unknown_2c_ = -1;
-        arg0->unknown_2e_ = -1;
-        arg0->unknown_26_ = 0;
+        ClearSpriteText_0203c198((char*)&arg0->commandText_50_);
+        arg0->unknown_3c_ = arg0->statusFlags_28_;
+        arg0->enemyTargetSlot_1d_ = -1;
+        arg0->itemId_2c_ = -1;
+        arg0->targetMemberIndex_2e_ = -1;
+        arg0->actionId_26_ = 0;
     }
     int var14 = 3;
     if (arg0->unknown_10_[arg0->unknown_18_] != 0x66) var14 = 0;
-    if (arg0->unknown_26_ == 3) var9 = 0;
-    if (arg0->unknown_1c_ == 6) var9 = 0;
+    if (arg0->actionId_26_ == 3) var9 = 0;
+    if (arg0->commandType_1c_ == 6) var9 = 0;
     if (arg0->unknown_10_[arg0->unknown_18_] < 0x64) {
-        if (arg0->unknown_87_) {
+        if (arg0->isInParty_87_) {
             var9 = 0;
         } else {
             return;
@@ -142,5 +142,5 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
     var6.unknown_0_[0] = var14;
     if (arg3 == 2) return;
     if (arg0->unknown_443_ != 5) var9 = 0;
-    func_ov000_021704d8(&arg0->unknown_50_, var7, var8[var9], var6.unknown_0_);
+    func_ov000_021704d8(&arg0->commandText_50_, var7, var8[var9], var6.unknown_0_);
 }

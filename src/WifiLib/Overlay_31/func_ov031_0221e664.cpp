@@ -7,7 +7,7 @@ struct Struct_ov031_0224e6e0_10 {
     char unknown_0_[8];
     int unknown_8_;
     char unknown_c_[12];
-    unsigned int unknown_18_;
+    unsigned int randomState_18_;
     unsigned int unknown_1c_;
     unsigned int unknown_20_;
 };
@@ -25,11 +25,11 @@ extern "C" THUMB unsigned short func_ov031_0221e664() {
             var0 += var1[1] << 3;
             var0 += var1[2];
         }
-        gAOSSSession_ov031_0224e6e0.unknown_18_ = var0;
+        gAOSSSession_ov031_0224e6e0.randomState_18_ = var0;
         gAOSSSession_ov031_0224e6e0.unknown_1c_ = 0x5d588b65;
         gAOSSSession_ov031_0224e6e0.unknown_20_ = 0x269ec3;
         gAOSSSession_ov031_0224e6e0.unknown_8_ = 1;
     }
-    gAOSSSession_ov031_0224e6e0.unknown_18_ = gAOSSSession_ov031_0224e6e0.unknown_1c_ * gAOSSSession_ov031_0224e6e0.unknown_18_ + gAOSSSession_ov031_0224e6e0.unknown_20_;
-    return ((gAOSSSession_ov031_0224e6e0.unknown_18_ >> 16) * 0x7fff) >> 16;
+    gAOSSSession_ov031_0224e6e0.randomState_18_ = gAOSSSession_ov031_0224e6e0.unknown_1c_ * gAOSSSession_ov031_0224e6e0.randomState_18_ + gAOSSSession_ov031_0224e6e0.unknown_20_;
+    return ((gAOSSSession_ov031_0224e6e0.randomState_18_ >> 16) * 0x7fff) >> 16;
 }

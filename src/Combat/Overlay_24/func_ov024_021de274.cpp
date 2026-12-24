@@ -19,7 +19,7 @@ struct Struct_ov024_021de274_3 { unsigned char unknown_0_0_ : 7; unsigned char u
 
 struct Struct_ov024_021de274_4 {char unknown_0_[0x20]; short unknown_20_;};
 struct Struct_ov024_021de274_5 {char unknown_0_[0x10];Struct_ov024_021de274_4* unknown_10_;};
-struct Struct_ov024_021de274_6 {char unknown_0_[4];Struct_ov024_021de274_5* unknown_4_;void* unknown_8_;void* pTarget_c_;void* pBattle_10_;char unknown_14_[0x61];unsigned char unknown_75_;};
+struct Struct_ov024_021de274_6 {char unknown_0_[4];Struct_ov024_021de274_5* unknown_4_;void* unknown_8_;void* pTarget_c_;void* pBattle_10_;char unknown_14_[0x61];unsigned char isEffectApplied_75_;};
 
 struct ActionResult_ov000_021584e8;
 
@@ -66,7 +66,7 @@ extern "C" ARM ActionResult_ov000_021584e8* func_ov024_021de274(Struct_ov024_021
   else var7=SelectPartyOrEnemyMessage_ov024_021da644(arg2,0x26d,0x1b);
 #endif
   arg4=0;
-  arg0->unknown_75_=0;
+  arg0->isEffectApplied_75_=0;
  }
  short var8=var1->currentStats_->primaryStats.currMP;
  int var9=1;

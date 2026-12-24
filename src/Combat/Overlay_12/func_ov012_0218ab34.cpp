@@ -37,10 +37,10 @@ struct Struct_ov012_0218ab34_2 {
     char unknown_0_[8];
     void* pCharacterData_8_;
     char unknown_c_[0xa0 - 0xc];
-    int unknown_a0_;
+    int characterDataOffset_a0_;
     char unknown_a4_[0xac - 0xa4];
-    short unknown_ac_;
-    short unknown_ae_;
+    short tileX_ac_;
+    short tileY_ae_;
 };
 
 struct TextWindowManager_0205d81c;
@@ -77,8 +77,8 @@ extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
     if (var0 == NULL)
         return;
 
-    short var1 = var0->unknown_ac_ * 8;
-    short var2 = var0->unknown_ae_ * 8;
+    short var1 = var0->tileX_ac_ * 8;
+    short var2 = var0->tileY_ae_ * 8;
     const char* var3 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->unknown_133c_, 0xe);
     int var4 = (0xf0 - func_020420e8(var3, 1)) >> 1;
 
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
 
     if (var0->pCharacterData_8_ != NULL)
         memset(var0->pCharacterData_8_, 0, 0x7800);
-    SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)var0, var0->unknown_a0_, 0xe);
+    SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)var0, var0->characterDataOffset_a0_, 0xe);
     DrawTextWindowFrame_0204ecb4(var0, 0, 0, 0x1e, 0x12, 0);
     func_0204f41c(var0, var4, 6, var3, 0xc, 0xf, &var13, &var14, var12);
     DrawTextWindowHorizontalLine_0204f3bc(var0, 0x18);

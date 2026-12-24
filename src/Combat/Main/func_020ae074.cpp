@@ -9,7 +9,7 @@ struct Struct_020ae074 : Object3D {
     Vector3fix unknown_164_;
     int unknown_170_;
     Vector3fix unknown_174_;
-    int unknown_180_;
+    int rearFacing_180_;
 };
 struct Struct_02040774_2;
 extern "C" void DrawGameObject_02032fdc(Struct_020ae074*, int, int);
@@ -32,7 +32,7 @@ extern "C" ARM void func_020ae074(Struct_020ae074* arg0) {
         arg0->unknown_164_.y -= arg0->swayOffset_150_;
         arg0->unknown_174_.y += arg0->swayOffset_150_;
         var2->obj3D_.position_ = arg0->unknown_174_;
-        SetObject3DRotation_0203db34((unsigned char*)var2, 0, arg0->unknown_180_, 0);
+        SetObject3DRotation_0203db34((unsigned char*)var2, 0, arg0->rearFacing_180_, 0);
         var2->obj3D_.Draw(true);
         arg0->unknown_174_.y -= arg0->swayOffset_150_;
     }
@@ -41,7 +41,7 @@ extern "C" ARM void func_020ae074(Struct_020ae074* arg0) {
     func_020ae20c(arg0, (Struct_02040774_2*)var3, &var4.x, arg0->unknown_ae_);
     GameObject* var5 = var0->GetGameObjectByIndex(0xcd);
     func_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->unknown_164_.x, arg0->unknown_170_);
-    func_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->unknown_174_.x, arg0->unknown_180_);
+    func_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->unknown_174_.x, arg0->rearFacing_180_);
     var1 = arg0->position_;
     var1.y -= arg0->swayOffset_150_;
     arg0->position_ = var1;

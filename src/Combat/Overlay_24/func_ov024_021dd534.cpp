@@ -33,7 +33,7 @@ struct Struct_ov024_021dd534_6 {
     void* pTarget_c_;
     void* pBattle_10_;
     char unknown_14_[0x61];
-    unsigned char unknown_75_;
+    unsigned char isEffectApplied_75_;
 };
 
 extern "C" int func_02088840(unsigned char* arg0);
@@ -69,7 +69,7 @@ extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd5
         if (var1 == 0) {
             var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
         }
-        arg0->unknown_75_ = 0;
+        arg0->isEffectApplied_75_ = 0;
     }
     void* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var4) return 0;
