@@ -20,7 +20,7 @@ struct Struct_020732cc_2 {
     unsigned int unknown_8_4_ : 28;
 };
 
-extern signed short data_020e8854[];
+extern signed short gUnequippedAppearanceSlots_020e8854[];
 extern signed short data_020e8864[];
 
 #if defined(jpn)
@@ -40,7 +40,7 @@ extern "C" ARM void func_020732cc(int arg0) {
         short* var5;
         struct Struct_020732cc_2* var6;
         for (var4 = 0; var4 < 8; var4++) {
-            signed short var7 = data_020e8854[var4];
+            signed short var7 = gUnequippedAppearanceSlots_020e8854[var4];
             char* var8 = *(char**)((char*)var3 + Enum_020732cc_336) + 0x194;
             var6 = (struct Struct_020732cc_2*)(var8 + (unsigned char)data_020e8864[var7] * 0x20);
             var5 = GetAppearance_02052e2c(

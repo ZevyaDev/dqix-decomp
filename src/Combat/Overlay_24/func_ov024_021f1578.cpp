@@ -10,7 +10,7 @@ extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* in
 
 struct Struct_ov024_021f1578 { int unknown_0_; };
 struct Struct_ov024_021fef5c { short unknown_0_[8]; };
-extern struct Struct_ov024_021fef5c data_ov024_021fef5c;
+extern struct Struct_ov024_021fef5c gInitialEnemyCombatantIndices_ov024_021fef5c;
 
 struct Struct_ov024_021f1578_2 {
     signed int unknown_0_0_ : 3;
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov024_021f1578(struct Struct_ov024_021f1578* arg0, short
 	if (!var0) return 0;
 	if (!func_ov024_021f1440((struct Struct_ov024_021f1330*)var0)) return 0;
 
-	struct Struct_ov024_021fef5c var1 = data_ov024_021fef5c;
+	struct Struct_ov024_021fef5c var1 = gInitialEnemyCombatantIndices_ov024_021fef5c;
 	int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var1.unknown_0_, 8, 1);
 	if (var2 <= 0) return 0;
 

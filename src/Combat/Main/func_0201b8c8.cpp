@@ -8,7 +8,7 @@ struct BMDJEntry_02013380;
 extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, int bmdjId, int isVisible);
 
 struct Struct_020e6e53 { unsigned char unknown_0_; unsigned char unknown_1_[3]; };
-extern struct Struct_020e6e53 data_020e6e53[];
+extern struct Struct_020e6e53 gBMDJEntryVisibilityTable_020e6e53[];
 extern struct Struct_020e6e53 data_020e6e54[];
 extern struct Struct_020e6e53 data_020e6e55[];
 extern struct Struct_020e6e53 data_020e6e56[];
@@ -34,7 +34,7 @@ extern "C" ARM void func_0201b8c8(struct Struct_02017a94* arg0, int arg1, int ar
         else var1 = 3;
     }
     var0 = FindFirstBMDJEntry_0201b600(arg0, 0, 2);
-    if (var0 != NULL) SetBMDJEntryVisible_02013380((struct BMDJEntry_02013380*)var0, 0, data_020e6e53[var1].unknown_0_);
+    if (var0 != NULL) SetBMDJEntryVisible_02013380((struct BMDJEntry_02013380*)var0, 0, gBMDJEntryVisibilityTable_020e6e53[var1].unknown_0_);
     var0 = FindFirstBMDJEntry_0201b600(arg0, 0, 0xc);
     if (var0 != NULL) SetBMDJEntryVisible_02013380((struct BMDJEntry_02013380*)var0, 0, data_020e6e54[var1].unknown_0_);
     var0 = FindFirstBMDJEntry_0201b600(arg0, 0, 3);

@@ -5,7 +5,7 @@
 extern "C" void* GetZone3D_02012fe4(void* arg0);
 struct Vector3i;
 
-extern int data_020e8d3c;
+extern int gGrottoObjectScale_020e8d3c;
 
 struct Struct_0208f68c { int unknown_0_, unknown_4_, unknown_8_; };
 
@@ -16,7 +16,7 @@ extern "C" ARM void func_0208f68c(unsigned char* arg0) {
         void* var1 = GetZone3D_02012fe4(var0);
         unsigned short var2 = *(unsigned short*)var1;
         GrottoStruct* var3 = var0->GetGrottoStruct();
-        Struct_0208f68c var4 = *(Struct_0208f68c*)&data_020e8d3c;
+        Struct_0208f68c var4 = *(Struct_0208f68c*)&gGrottoObjectScale_020e8d3c;
         Struct_0208f68c var5 = *(Struct_0208f68c*)((char*)var3 + 0x10);
         int var6 = *(int*)((char*)var3 + 0xc);
         if (var6 != 0 && var3->unknown_0[0] != 0) {

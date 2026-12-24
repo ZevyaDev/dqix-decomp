@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int fix32_Divide(unsigned int arg0, unsigned int arg1);
-extern short data_020ed554[];
+extern short gArctanAngleTable_020ed554[];
 
 // USA: func_020c3544
 extern "C" ARM int func_020c3544(int arg0, int arg1) {
@@ -72,10 +72,10 @@ extern "C" ARM int func_020c3544(int arg0, int arg1) {
         return 0;
     }
     if (var3) {
-        int var7 = data_020ed554[fix32_Divide(var0, var1) >> 5];
+        int var7 = gArctanAngleTable_020ed554[fix32_Divide(var0, var1) >> 5];
         return (unsigned short)(var2 + var7);
     } else {
-        int var8 = data_020ed554[fix32_Divide(var0, var1) >> 5];
+        int var8 = gArctanAngleTable_020ed554[fix32_Divide(var0, var1) >> 5];
         return (unsigned short)(var2 - var8);
     }
 }

@@ -2,21 +2,21 @@
 
 extern "C" double func_02008f3c(double arg0);
 
-static const double data_020e6cc4[] = {
+static const double gArctanBreakpointAngleLowParts_020e6cc4[] = {
     2.26987774529616870924e-17,
     3.06161699786838301793e-17,
     1.39033110312309984516e-17,
     6.12323399573676603587e-17,
 };
 
-static const double data_020e6ce4[] = {
+static const double gArctanBreakpointAngleHighParts_020e6ce4[] = {
     4.63647609000806093515e-01,
     7.85398163397448278999e-01,
     9.82793723247329054082e-01,
     1.57079632679489655800e+00,
 };
 
-extern const double data_020e6d04[];
+extern const double gArctanPolynomialCoefficients_020e6d04[];
 
 // USA: func_02008848
 extern "C" ARM double func_02008848(double arg0) {
@@ -29,9 +29,9 @@ extern "C" ARM double func_02008848(double arg0) {
         if (var4 > 0x7ff00000 || (var4 == 0x7ff00000 && (((int*)&arg0)[0] != 0)))
             return arg0 + arg0;
         if (var5 > 0)
-            return data_020e6ce4[3] + data_020e6cc4[3];
+            return gArctanBreakpointAngleHighParts_020e6ce4[3] + gArctanBreakpointAngleLowParts_020e6cc4[3];
         else
-            return -data_020e6ce4[3] - data_020e6cc4[3];
+            return -gArctanBreakpointAngleHighParts_020e6ce4[3] - gArctanBreakpointAngleLowParts_020e6cc4[3];
     }
     if (var4 < 0x3fdc0000) {
         if (var4 < 0x3e200000) {
@@ -61,12 +61,12 @@ extern "C" ARM double func_02008848(double arg0) {
     }
     var3 = arg0 * arg0;
     var0 = var3 * var3;
-    var1 = var3 * (data_020e6d04[0] + var0 * (data_020e6d04[2] + var0 * (data_020e6d04[4] + var0 * (data_020e6d04[6] + var0 * (data_020e6d04[8] + var0 * data_020e6d04[10])))));
-    var2 = var0 * (data_020e6d04[1] + var0 * (data_020e6d04[3] + var0 * (data_020e6d04[5] + var0 * (data_020e6d04[7] + var0 * data_020e6d04[9]))));
+    var1 = var3 * (gArctanPolynomialCoefficients_020e6d04[0] + var0 * (gArctanPolynomialCoefficients_020e6d04[2] + var0 * (gArctanPolynomialCoefficients_020e6d04[4] + var0 * (gArctanPolynomialCoefficients_020e6d04[6] + var0 * (gArctanPolynomialCoefficients_020e6d04[8] + var0 * gArctanPolynomialCoefficients_020e6d04[10])))));
+    var2 = var0 * (gArctanPolynomialCoefficients_020e6d04[1] + var0 * (gArctanPolynomialCoefficients_020e6d04[3] + var0 * (gArctanPolynomialCoefficients_020e6d04[5] + var0 * (gArctanPolynomialCoefficients_020e6d04[7] + var0 * gArctanPolynomialCoefficients_020e6d04[9]))));
     if (var6 < 0)
         return arg0 - arg0 * (var1 + var2);
     else {
-        var3 = data_020e6ce4[var6] - ((arg0 * (var1 + var2) - data_020e6cc4[var6]) - arg0);
+        var3 = gArctanBreakpointAngleHighParts_020e6ce4[var6] - ((arg0 * (var1 + var2) - gArctanBreakpointAngleLowParts_020e6cc4[var6]) - arg0);
         return (var5 < 0) ? -var3 : var3;
     }
 }

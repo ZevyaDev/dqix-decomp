@@ -10,12 +10,12 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned 
 extern "C" int IsConfused_ov024_021de25c(struct Struct_ov024_021de124* combatant);
 extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 
-extern unsigned short data_ov024_021febcc;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021febcc;
 
 // USA: func_ov024_021f063c
 extern "C" ARM int func_ov024_021f063c(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
     unsigned short var0[4];
-    unsigned short* var1 = &data_ov024_021febcc;
+    unsigned short* var1 = &gInitialPartyCombatantIndices_ov024_021febcc;
     unsigned short* var2 = var0;
     int var3 = 4;
     do {

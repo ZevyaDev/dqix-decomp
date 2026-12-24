@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 #include "Util/Random.h"
 
-extern signed char data_ov000_02182a85[12];
+extern signed char gInitialTargetPickCounts_ov000_02182a85[12];
 
 // USA: func_ov000_0215fbe0
 extern "C" ARM signed char func_ov000_0215fbe0(struct Random* arg0, int arg1) {
     signed char var0[12];
     unsigned char* var1 = (unsigned char*)var0;
-    unsigned char* var2 = (unsigned char*)data_ov000_02182a85;
+    unsigned char* var2 = (unsigned char*)gInitialTargetPickCounts_ov000_02182a85;
     int var3 = 12;
     do {
         *var1 = *var2;

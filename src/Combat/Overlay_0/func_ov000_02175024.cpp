@@ -26,8 +26,8 @@ struct Struct_ov000_02175024 {
 extern "C" void func_ov000_02170460(struct Struct_ov000_02170460* arg0, int arg1);
 extern "C" void func_ov000_02174e50(struct Struct_ov000_02175024* arg0, int arg1);
 
-extern const int data_ov000_021833f8[];
-extern const int data_ov000_02183408[];
+extern const int gPartyMemberPanelShakeXOffsets_ov000_021833f8[];
+extern const int gPartyMemberPanelShakeYOffsets_ov000_02183408[];
 
 // USA: func_ov000_02175024
 extern "C" ARM void func_ov000_02175024(struct Struct_ov000_02175024* arg0, int arg1) {
@@ -47,6 +47,6 @@ extern "C" ARM void func_ov000_02175024(struct Struct_ov000_02175024* arg0, int 
     arg0->unknown_93c_ += arg1;
     arg0->unknown_93c_ &= 0xf;
     int var4 = arg0->unknown_93c_ >> 2;
-    arg0->unknown_940_ = data_ov000_021833f8[var4];
-    arg0->unknown_944_ = data_ov000_02183408[var4];
+    arg0->unknown_940_ = gPartyMemberPanelShakeXOffsets_ov000_021833f8[var4];
+    arg0->unknown_944_ = gPartyMemberPanelShakeYOffsets_ov000_02183408[var4];
 }

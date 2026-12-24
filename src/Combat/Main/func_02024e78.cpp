@@ -92,7 +92,7 @@ extern "C" ARM void func_02024e78(void *arg0) {
         int var16         = (int) ((float) FIX32_MULTIPLY(var13->unknown_0_.z, var14) / 4096.0f) - (var0->unknown_1c_ << 3);
         if (var13->unknown_f_ >= 0) {
             int var17 = var5[var13->unknown_10_] - 1;
-            var15 += data_020e70f0[var17][var13->unknown_f_][0];
+            var15 += gMinimapGroupMarkerOffsets_020e70f0[var17][var13->unknown_f_][0];
             var16 += data_020e70f4[var17][var13->unknown_f_][0];
         }
         if (var0->unknown_5a4_ & 1) {
@@ -180,7 +180,7 @@ extern "C" ARM void func_020251bc(void *arg0) {
         int var18               = (int) ((float) FIX32_MULTIPLY(var15->unknown_0_.z, var16) / 4096.0f) - var0->unknown_48_;
         if (var15->unknown_f_ >= 0) {
             int var19 = var5[var15->unknown_10_] - 1;
-            var17 += data_020e70f0[var19][var15->unknown_f_][0];
+            var17 += gMinimapGroupMarkerOffsets_020e70f0[var19][var15->unknown_f_][0];
             var18 += data_020e70f4[var19][var15->unknown_f_][0];
         }
         if (var0->unknown_5a4_ & 1) {

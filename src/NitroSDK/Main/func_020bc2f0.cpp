@@ -65,11 +65,11 @@ extern "C" void StopSoundSlotNow_020bc6fc(Struct_020bc2f0_2* slot);
 extern "C" void func_020d1e30(int arg0);
 
 extern "C" SignedAllocatorList gActiveSoundList_0210f3d8;
-extern "C" const short data_020ed82c[];
+extern "C" const short gVolumeToDecibelTenthsTable_020ed82c[];
 
 static inline short inline_020bc2f0(int arg0)
 {
-    return data_020ed82c[arg0];
+    return gVolumeToDecibelTenthsTable_020ed82c[arg0];
 }
 
 static inline Struct_020bc2f0_4* inline_020bc2f0_2(Struct_020bc2f0_4* arg0)

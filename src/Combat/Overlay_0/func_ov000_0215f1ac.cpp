@@ -14,8 +14,8 @@ extern "C" int func_02085180(unsigned char*);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" Struct_ov000_0215f1ac_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" void func_ov000_0215f500(Struct_ov000_0215f1ac_3*, Struct_ov000_0215f1ac_3*);
-extern const int data_ov000_02182aac[3];
-extern int data_ov000_02182a58[2];
+extern const int gEarlyTurnOrderClasses_ov000_02182aac[3];
+extern int gLateTurnOrderClasses_ov000_02182a58[2];
 #if defined(jpn)
 struct Struct_ov000_0215f1ac { char unknown_0_[0x144]; unsigned char* unknown_150_; };
 #else
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov000_0215f1ac(Struct_ov000_0215f1ac_4* arg0) {
         for (int var12 = arg0->unknown_8e7c_ - 1; var12 >= var11; var12--) {
             Struct_ov000_0215f1ac_3* var13 = arg0->unknown_8e78_;
             Struct_ov000_0215f1ac_5* var14 = FindActionData_02079e2c((char*)var1, var13[var12].unknown_0_);
-            if (!var14 || var14->unknown_2d_6_ != data_ov000_02182aac[var10]) continue;
+            if (!var14 || var14->unknown_2d_6_ != gEarlyTurnOrderClasses_ov000_02182aac[var10]) continue;
             Struct_ov000_0215f1ac_3 var15;
             memcpy(&var15, &var13[var12], 0x28);
             memmove(arg0->unknown_8e78_ + 1, arg0->unknown_8e78_, var12 * 0x28);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov000_0215f1ac(Struct_ov000_0215f1ac_4* arg0) {
             memcpy(arg0->unknown_8e78_, &var15, 0x28);
         }
     }
-    int var16[1] = { data_ov000_02182a58[1] };
+    int var16[1] = { gLateTurnOrderClasses_ov000_02182a58[1] };
     for (int var17 = 0; var17 < 1; var17++) {
         int var18;
         int var19 = arg0->unknown_8e7c_;

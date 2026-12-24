@@ -17,7 +17,7 @@ extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, in
 
 struct Struct_ov024_021f2ab4 { char unknown_0_[0x2e]; short unknown_2e_; };
 
-extern unsigned short data_ov024_021feb5c;
+extern unsigned short gInitialCandidateCombatantIndices_ov024_021feb5c;
 
 // USA: func_ov024_021f2ab4
 extern "C" ARM int func_ov024_021f2ab4(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov024_021f2ab4(int* arg0, int arg1, int arg2, int* arg3,
 
 	short var2[4];
 	short* var3 = var2;
-	unsigned short* var4 = &data_ov024_021feb5c;
+	unsigned short* var4 = &gInitialCandidateCombatantIndices_ov024_021feb5c;
 	int var5 = 4;
 	do {
 		short* var6 = var3++;

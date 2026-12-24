@@ -37,7 +37,7 @@ enum { Enum_ov000_0216873c_5 = 5 };
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void* battleScene, int flags);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
-extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
+extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" void func_02013750(void* arg0, int arg1);
 extern "C" void func_ov000_02172720(void* arg0);
 
@@ -55,12 +55,12 @@ extern "C" void* func_0205ec34(void);
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 struct Struct_02095924_2;
 struct Struct_02099950;
-extern "C" struct Struct_02095924_2* func_02011584(void* gameState);
+extern "C" struct Struct_02095924_2* func_02011584(void* arg0);
 extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0, int arg1);
 extern "C" void LoadZoneTriggers_0206461c(void* flagManager, struct Struct_02099950* currentMap);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
 
-extern int data_ov000_0218321c[];
+extern int gBattleEffectResourceIds_ov000_0218321c[];
 
 struct Struct_ov000_0216873c {
     int unknown_0_;
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov000_0216873c(struct Struct_ov000_0216873c* arg0) {
         arg0->unknown_ea4_ = 0;
     }
     void* var2 = GetEffectManager_02057924();
-    for (int* var3 = data_ov000_0218321c; *var3 >= 0; var3++) {
+    for (int* var3 = gBattleEffectResourceIds_ov000_0218321c; *var3 >= 0; var3++) {
         RemoveEffectResource_02057f00(var2, *var3);
     }
     arg0->unknown_774c_.Destroy();

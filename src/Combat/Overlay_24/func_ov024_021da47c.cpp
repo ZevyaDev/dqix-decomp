@@ -3,7 +3,7 @@
 #include "Util/Random.h"
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned short* indices, int maxCount, int filterFlags);
-extern unsigned short data_ov024_021fe6c8;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021fe6c8;
 
 // USA: func_ov024_021da47c
 extern "C" ARM int func_ov024_021da47c(int* arg0, unsigned short arg1, int arg2, int arg3, int arg4, int arg5) {
@@ -16,7 +16,7 @@ extern "C" ARM int func_ov024_021da47c(int* arg0, unsigned short arg1, int arg2,
 
 	int var2 = 0;
 	unsigned short var3[4];
-	unsigned short* var4 = &data_ov024_021fe6c8;
+	unsigned short* var4 = &gInitialPartyCombatantIndices_ov024_021fe6c8;
 	unsigned short* var5 = var3;
 	int var6 = 4;
 	do {

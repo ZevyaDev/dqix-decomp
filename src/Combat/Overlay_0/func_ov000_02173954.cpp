@@ -50,11 +50,11 @@ extern "C" void func_ov000_021811f4(void*, int, short, short);
 #endif
 
 extern const int data_ov000_021833cc[][2];
-extern const int data_ov000_021833c8[][2];
-extern const int data_ov000_02183390[];
-extern const int data_ov000_02183398[];
+extern const int gSelectedPartyMemberPanelGaugePositions_ov000_021833c8[][2];
+extern const int gPartyMemberPanelGaugeMetatileIndices_ov000_02183390[];
+extern const int gPartyMemberPanelGaugeOBJIndexBases_ov000_02183398[];
 extern const int data_ov000_021833dc[][2];
-extern const int data_ov000_021833d8[][2];
+extern const int gPartyMemberPanelGaugePositions_ov000_021833d8[][2];
 
 struct Struct_ov000_02173954_2 {
     char unknown_0_[8];
@@ -196,14 +196,14 @@ extern "C" ARM void func_ov000_02173954(char* arg0) {
             for (; var25 < 2; var25++) {
                 if (var24[var25] > 0) {
                     int var27 = var11 + data_ov000_021833cc[var25][0];
-                    unsigned char var28 = data_ov000_02183390[var25];
-                    unsigned char var29 = var13 + data_ov000_02183398[var25];
+                    unsigned char var28 = gPartyMemberPanelGaugeMetatileIndices_ov000_02183390[var25];
+                    unsigned char var29 = var13 + gPartyMemberPanelGaugeOBJIndexBases_ov000_02183398[var25];
 #if defined(jpn)
                     unsigned char var30 = (var13 * 2 + 1) - (-var25);
 #else
                     unsigned char var30 = var26 + var25;
 #endif
-                    func_ov000_021741e0(arg0, var23[var25], 1.52f, var10 + data_ov000_021833c8[var25][0], var27, var28, var29, var30, 1, 0);
+                    func_ov000_021741e0(arg0, var23[var25], 1.52f, var10 + gSelectedPartyMemberPanelGaugePositions_ov000_021833c8[var25][0], var27, var28, var29, var30, 1, 0);
                 }
             }
             ((BGLayer*)((struct BGLayer_0204b8d0*)(arg0 + 0x8c4)))->BlitSpriteByIndex(1, 0, 0, var1, var2, 0x20, 0x19, var14 + 2);
@@ -257,14 +257,14 @@ extern "C" ARM void func_ov000_02173954(char* arg0) {
             for (; var41 < 2; var41++) {
                 if (var40[var41] > 0) {
                     int var43 = var11 + data_ov000_021833dc[var41][0];
-                    unsigned char var44 = data_ov000_02183390[var41];
-                    unsigned char var45 = var13 + data_ov000_02183398[var41];
+                    unsigned char var44 = gPartyMemberPanelGaugeMetatileIndices_ov000_02183390[var41];
+                    unsigned char var45 = var13 + gPartyMemberPanelGaugeOBJIndexBases_ov000_02183398[var41];
 #if defined(jpn)
                     unsigned char var46 = (var13 * 2 + 1) - (-var41);
 #else
                     unsigned char var46 = var42 + var41;
 #endif
-                    func_ov000_021741e0(arg0, var39[var41], 1.28f, var10 + data_ov000_021833d8[var41][0], var43, var44, var45, var46, 1, 1);
+                    func_ov000_021741e0(arg0, var39[var41], 1.28f, var10 + gPartyMemberPanelGaugePositions_ov000_021833d8[var41][0], var43, var44, var45, var46, 1, 1);
                 }
             }
             char* var47 = arg0 + 0x8c4;

@@ -19,7 +19,7 @@ extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,int,int,int,int);
 struct Struct_ov024_021fe6d0 {int unknown_0_[2];};
-extern Struct_ov024_021fe6d0 data_ov024_021fe6d0;
+extern Struct_ov024_021fe6d0 gInitialSummonedMonsterIds_ov024_021fe6d0;
 struct Struct_ov024_021dc2a0 {unsigned int unknown_0_0_:12;unsigned int unknown_1_4_:20;};
 struct Struct_ov024_021dc2a0_2 {unsigned int unknown_0_0_:5;unsigned int unknown_0_5_:7;unsigned int unknown_1_4_:20;};
 struct Struct_ov024_021dc2a0_3 {unsigned int unknown_0_0_:10;unsigned int unknown_1_2_:10;unsigned int unknown_2_4_:10;unsigned int unknown_3_6_:2;};
@@ -33,7 +33,7 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
     if(!var0)return 0;
     void* var1=GetBattleScene_ov000_02160130();
     int var2=1;
-    Struct_ov024_021fe6d0 var3=data_ov024_021fe6d0;
+    Struct_ov024_021fe6d0 var3=gInitialSummonedMonsterIds_ov024_021fe6d0;
     var3.unknown_0_[0]=var0->obj3D_.unknown_2_;
     if(arg3->unknown_18_.unknown_0_5_==12){
         var2=func_ov000_0215fb54((int)arg0->unknown_10_, arg3->unknown_4_.unknown_0_0_, (Struct_ov024_021fea1c*)&var3);

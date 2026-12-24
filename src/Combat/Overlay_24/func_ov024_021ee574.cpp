@@ -11,13 +11,13 @@ struct Struct_ov024_021da670_7 { char unknown_0_[0x138]; struct Struct_ov024_021
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
 extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 
-extern unsigned short data_ov024_021feb3c;
+extern unsigned short gInitialCandidateCombatantIndices_ov024_021feb3c;
 
 // USA: func_ov024_021ee574
 extern "C" ARM int func_ov024_021ee574(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	short var0[4];
 	short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021feb3c;
+	unsigned short* var2 = &gInitialCandidateCombatantIndices_ov024_021feb3c;
 	int var3 = 4;
 	do {
 		short* var4 = var1++;

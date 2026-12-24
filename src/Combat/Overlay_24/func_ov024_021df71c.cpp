@@ -24,7 +24,7 @@ struct Struct_ov024_021fe9b8 {
     unsigned char unknown_c_;
     unsigned char unknown_d_;
 };
-extern Struct_ov024_021fe9b8 data_ov024_021fe9b8[];
+extern Struct_ov024_021fe9b8 gQuestStealItemTable_ov024_021fe9b8[];
 extern "C" int* GetQuestManager_02094d6c();
 extern "C" int CountOwnedItem_02086aec(Party_02053f7c*, int);
 extern "C" int IsAsleep_020882f8(unsigned char*);
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov024_021df71c(Struct_ov000_0215ab88* arg0, unsigned int
         if (var4[var3].unknown_1_7_) continue;
         if (var4[var3].unknown_1_6_) continue;
         for (int var5 = 0; var5 < 7; ++var5) {
-            Struct_ov024_021fe9b8* var6 = &data_ov024_021fe9b8[var5];
+            Struct_ov024_021fe9b8* var6 = &gQuestStealItemTable_ov024_021fe9b8[var5];
             if (var6->unknown_0_ != var4[var3].unknown_0_0_ || var2 != var6->unknown_2_) continue;
             if (arg2 != 0 && var6->unknown_c_ == 0) continue;
             if (arg2 == 0 && var6->unknown_c_ != 0) continue;

@@ -6,7 +6,7 @@ extern "C" void* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned in
 struct PartyMember_02054000;
 extern "C" void* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
 
-extern short data_020e8a34[];
+extern short gWeaponTypeItemIdBases_020e8a34[];
 
 // USA: func_0207c984
 extern "C" ARM int func_0207c984(unsigned char* arg0, int arg1, int arg2, short* arg3, short* arg4) {
@@ -26,7 +26,7 @@ extern "C" ARM int func_0207c984(unsigned char* arg0, int arg1, int arg2, short*
     }
 
     short var5 = 0;
-    short var6 = data_020e8a34[arg2];
+    short var6 = gWeaponTypeItemIdBases_020e8a34[arg2];
     if (var2 > 0) {
         if ((short)(var2 - var2 % 100) == var6) {
             arg3[var5++] = var2;

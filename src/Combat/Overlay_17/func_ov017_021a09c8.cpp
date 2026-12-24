@@ -18,10 +18,10 @@ struct Struct_ov017_021d689c { int unknown_0_; int unknown_4_; };
 struct Struct_ov017_021d6758 { int unknown_0_; int unknown_4_; int unknown_8_; };
 extern Struct_ov017_021d689c data_ov017_021d689c[];
 extern Struct_ov017_021d689c data_ov017_021d68a0[];
-extern Struct_ov017_021d6758 data_ov017_021d6758[];
+extern Struct_ov017_021d6758 gLayoutTextureArenaSizes_ov017_021d6758[];
 extern Struct_ov017_021d6758 data_ov017_021d6760[];
 extern Struct_ov017_021d6758 data_ov017_021d675c[];
-extern Struct_ov017_021d6758 data_ov017_021d6850[];
+extern Struct_ov017_021d6758 gLayoutTextureArenaSizes_ov017_021d6850[];
 extern Struct_ov017_021d6758 data_ov017_021d6858[];
 extern Struct_ov017_021d6758 data_ov017_021d6854[];
 
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021a09c8(char* arg0) {
     {
         int var4;
         for (int var5 = 0; (var4 = data_ov017_021d675c[var5].unknown_0_) != 0; var5++) {
-            ((TextureArena*)((arg0 + Enum_ov017_021a09c8_716) + data_ov017_021d6758[var5].unknown_0_ * 0x70))->Initialize(var4, data_ov017_021d6760[var5].unknown_0_);
+            ((TextureArena*)((arg0 + Enum_ov017_021a09c8_716) + gLayoutTextureArenaSizes_ov017_021d6758[var5].unknown_0_ * 0x70))->Initialize(var4, data_ov017_021d6760[var5].unknown_0_);
         }
     }
 
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov017_021a09c8(char* arg0) {
     {
         int var6;
         for (int var7 = 0; (var6 = data_ov017_021d6854[var7].unknown_0_) != 0; var7++) {
-            ((TextureArena*)((arg0 + Enum_ov017_021a09c8_716) + data_ov017_021d6850[var7].unknown_0_ * 0x70))->Initialize(var6, data_ov017_021d6858[var7].unknown_0_);
+            ((TextureArena*)((arg0 + Enum_ov017_021a09c8_716) + gLayoutTextureArenaSizes_ov017_021d6850[var7].unknown_0_ * 0x70))->Initialize(var6, data_ov017_021d6858[var7].unknown_0_);
         }
     }
 

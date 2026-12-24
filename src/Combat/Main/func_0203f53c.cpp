@@ -84,9 +84,9 @@ extern "C" void func_02031278(void*);
 extern "C" void func_02031234(int);
 extern "C" void func_0203f98c(Struct_0203f53c*, Struct_0203f53c_4*, int, unsigned int,
     unsigned short, unsigned short, unsigned short);
-extern Matrix3x3 data_020e79e8;
-extern Vector3i data_020e79c0;
-extern Struct_020e79cc data_020e79cc;
+extern Matrix3x3 gNPCSpriteRotationMatrix_020e79e8;
+extern Vector3i gNPCSpriteScale_020e79c0;
+extern Struct_020e79cc gInitialNPCSpriteBoxTestParameters_020e79cc;
 
 static inline int inline_0203f53c(int arg0, int arg1) { return FIX32_MULTIPLY(arg0, arg1); }
 
@@ -111,13 +111,13 @@ extern "C" ARM int func_0203f53c(Struct_0203f53c* arg0, void* arg1, int arg2) {
     var8.y = arg0->unknown_4_.y + var7;
     var8.z = arg0->unknown_4_.z;
     Nitro3DRenderConfig::SetObjectPosition(&var8);
-    Matrix3x3 var9 = data_020e79e8;
+    Matrix3x3 var9 = gNPCSpriteRotationMatrix_020e79e8;
     func_020ca528(&var9, &g_nitro3DRenderConfig.objectRotationPosition);
     g_nitro3DRenderConfig.flags &= ~0xa4;
-    Vector3i var10 = data_020e79c0;
+    Vector3i var10 = gNPCSpriteScale_020e79c0;
     Nitro3DRenderConfig::SetObjectScale(&var10);
     Nitro3DRenderConfig::SubmitToFifo();
-    Struct_020e79cc var11 = data_020e79cc;
+    Struct_020e79cc var11 = gInitialNPCSpriteBoxTestParameters_020e79cc;
     var11.unknown_0_.unknown_2_ = -var7;
     var11.unknown_0_.unknown_8_ = var7;
     REG_BOX_0203f53c = var11.unknown1_0_[0];

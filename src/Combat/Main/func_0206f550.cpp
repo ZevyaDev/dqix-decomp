@@ -5,10 +5,10 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int ParseDecimal_02005a94(void* string);
 
-extern char* data_020f0afc[];
+extern char* gFacilityTagStrings_020f0afc[];
 
 struct Struct_0206f550 {
     unsigned char unknown_0_[4];
@@ -34,7 +34,7 @@ extern "C" ARM int func_0206f550(struct Struct_0206f550* arg0, char* arg1, char*
             var1 = 0;
             if (arg0->unknown_4_ < 4) {
                 var4 = 1;
-                var6 = data_020f0afc;
+                var6 = gFacilityTagStrings_020f0afc;
                 while (var4 < 13) {
                     var2 = var6[var4];
                     var3 = func_020d2ff0(var2);

@@ -6,7 +6,7 @@ GameObject* GetCombatantByID(int unused, int id);
 struct Struct_ov024_021e4604;
 extern "C" int func_ov024_021e47dc(struct Struct_ov024_021e4604* arg0);
 
-extern short data_ov024_021fe6e0[];
+extern short gAlmaMaterTriggerActionIds_ov024_021fe6e0[];
 
 struct Struct_ov024_021dd028_7 {
     char unknown_0_[0x10];
@@ -30,7 +30,7 @@ body:
     if (var2 == (int)((unsigned int)(arg2->unknown_4_ << 20) >> 20)) return 1;
     var1++;
 test:
-    var2 = data_ov024_021fe6e0[var1];
+    var2 = gAlmaMaterTriggerActionIds_ov024_021fe6e0[var1];
     if (var2 != -1) goto body;
     return 0;
 }

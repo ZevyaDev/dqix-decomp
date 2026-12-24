@@ -14,7 +14,7 @@ struct Combatant_02049b54_2;
 extern "C" struct Struct_ov000_0216e250 GetCombatantLineupPosition_02049b54(struct Combatant_02049b54_2* combatant);
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
-extern int data_ov000_0218323c[];
+extern int gBattleCameraYawSpeedTable_ov000_0218323c[];
 extern int data_ov000_02183244[];
 extern int data_ov000_0218324c[];
 extern int data_ov000_02183254[];
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov000_0216e250(struct Struct_ov000_0216e250_2* arg0, in
     } else {
         int var9 = NextRandomMax(arg0->unknown_21c_, 2);
         var6 = data_ov000_02183254[var9];
-        var7 = data_ov000_0218323c[var9];
+        var7 = gBattleCameraYawSpeedTable_ov000_0218323c[var9];
     }
     int var10[3];
     var10[0] = var6;

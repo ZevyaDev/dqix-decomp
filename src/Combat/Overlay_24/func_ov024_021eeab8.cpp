@@ -9,11 +9,11 @@ extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
 struct Struct_ov024_021eeab8 { int unknown_0_; };
 struct Struct_ov024_021feecc { short unknown_0_[8]; };
-extern struct Struct_ov024_021feecc data_ov024_021feecc;
+extern struct Struct_ov024_021feecc gInitialEnemyCombatantIndices_ov024_021feecc;
 
 // USA: func_ov024_021eeab8
 extern "C" ARM int func_ov024_021eeab8(struct Struct_ov024_021eeab8* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-    struct Struct_ov024_021feecc var0 = data_ov024_021feecc;
+    struct Struct_ov024_021feecc var0 = gInitialEnemyCombatantIndices_ov024_021feecc;
 
     int var1 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var0.unknown_0_, 8, 1);
     if (var1 <= 0) return 0;

@@ -13,7 +13,7 @@ extern void* gScreenBitmap_020fe9a4;
 #else
 #include "Graphics/GlyphBitmapContext.h"
 #endif
-extern unsigned char data_020e7380;
+extern unsigned char gScreenBitmapTextColorIndices_020e7380;
 
 struct Struct_02029140 {
     char unknown_0_[0x8];
@@ -55,7 +55,7 @@ extern "C" ARM void func_02029140(int arg0, int arg1, void* arg2) {
 #else
     int var3 = glyphBitmapContext.unknown_4_;
 #endif
-    unsigned char var4 = (&data_020e7380)[var3];
+    unsigned char var4 = (&gScreenBitmapTextColorIndices_020e7380)[var3];
 
     short var5;
     short var6;

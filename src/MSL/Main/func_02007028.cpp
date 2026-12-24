@@ -3,8 +3,8 @@
 extern "C" double func_02008f3c(double arg0);
 extern "C" int func_02007a10(double*, double*, int, int, int, const int*);
 
-extern const int data_020e6aec[];
-extern const int data_020e6b6c[];
+extern const int gHalfPiMultipleHighWords_020e6aec[];
+extern const int gTwoOverPiDigits_020e6b6c[];
 
 static const double zero = 0.00000000000000000000e+00;
 static const double half = 5.00000000000000000000e-01;
@@ -61,7 +61,7 @@ extern "C" ARM int func_02007028(double arg0, double* arg1) {
         var4 = (double)var10;
         var3 = var2 - var4 * pio2_1;
         var1 = var4 * pio2_1t;
-        if (var10 < 32 && var11 != data_020e6aec[var10 - 1]) {
+        if (var10 < 32 && var11 != gHalfPiMultipleHighWords_020e6aec[var10 - 1]) {
             arg1[0] = var3 - var1;
         } else {
             var8 = var11 >> 20;
@@ -108,7 +108,7 @@ extern "C" ARM int func_02007028(double arg0, double* arg1) {
     while (var5[var9 - 1] == zero) {
         var9--;
     }
-    var10 = func_02007a10(var5, arg1, var6, var9, 2, data_020e6b6c);
+    var10 = func_02007a10(var5, arg1, var6, var9, 2, gTwoOverPiDigits_020e6b6c);
     if (var12 < 0) {
         arg1[0] = -arg1[0];
         arg1[1] = -arg1[1];

@@ -7,7 +7,7 @@ struct Struct_ov000_0215f67c {
     int* unknown_8e18_;
 };
 
-extern unsigned short data_ov000_02182bb4[8];
+extern unsigned short gInitialSideCombatantIndices_ov000_02182bb4[8];
 
 extern "C" int IsScriptedBattle_020a3694(int* battleSetup);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Struct_ov000_0215f67c* battle, unsigned short* indices, int maxCount, int filterFlags);
@@ -19,7 +19,7 @@ extern "C" ARM unsigned short func_ov000_0215f67c(struct Struct_ov000_0215f67c* 
     unsigned short var1[8];
     int var2 = 8;
     unsigned short* var3 = var1;
-    unsigned short* var4 = data_ov000_02182bb4;
+    unsigned short* var4 = gInitialSideCombatantIndices_ov000_02182bb4;
     do {
         *var3 = *var4;
         var3++;

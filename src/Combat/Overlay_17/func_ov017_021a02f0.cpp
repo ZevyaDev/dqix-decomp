@@ -13,14 +13,14 @@ struct Struct_ov017_021d6984 {
     int unknown_0_;
     unsigned int unknown_4_;
 };
-extern Struct_ov017_021d6984 data_ov017_021d6984[];
+extern Struct_ov017_021d6984 gGameResourcesAllocatorSizes_ov017_021d6984[];
 
 struct Struct_ov017_021d6924 {
     int unknown_0_;
     int unknown_4_;
     int unknown_8_;
 };
-extern Struct_ov017_021d6924 data_ov017_021d6924[];
+extern Struct_ov017_021d6924 gGameResourcesTextureArenaSizes_ov017_021d6924[];
 
 struct Struct_02000c9c_57 {
     char unknown_0_[0x70];
@@ -59,9 +59,9 @@ extern "C" ARM void func_ov017_021a02f0(Struct_ov017_021a02f0_3* arg0) {
     int var0;
     unsigned int var1;
 
-    for (var0 = 0; (var1 = data_ov017_021d6984[var0].unknown_4_) != 0; var0++) {
+    for (var0 = 0; (var1 = gGameResourcesAllocatorSizes_ov017_021d6984[var0].unknown_4_) != 0; var0++) {
         void* var2 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var1);
-        arg0->unknown_38_[data_ov017_021d6984[var0].unknown_0_].CreateTypeA(var2, var1);
+        arg0->unknown_38_[gGameResourcesAllocatorSizes_ov017_021d6984[var0].unknown_0_].CreateTypeA(var2, var1);
     }
 
     SaveTextureImageAllocationState((unsigned int*)(arg0->unknown_2a78_[0].unknown_0_));
@@ -69,8 +69,8 @@ extern "C" ARM void func_ov017_021a02f0(Struct_ov017_021a02f0_3* arg0) {
     FrameAllocateTextureImageVRAM(0x20000, 0, 0);
     FrameAllocateTextureImageVRAM(0x20000, 0, 0);
 
-    for (var0 = 0; data_ov017_021d6924[var0].unknown_4_ != 0; var0++) {
-        ((TextureArena*)(&arg0->unknown_2cc_[data_ov017_021d6924[var0].unknown_0_]))->Initialize(data_ov017_021d6924[var0].unknown_4_, data_ov017_021d6924[var0].unknown_8_);
+    for (var0 = 0; gGameResourcesTextureArenaSizes_ov017_021d6924[var0].unknown_4_ != 0; var0++) {
+        ((TextureArena*)(&arg0->unknown_2cc_[gGameResourcesTextureArenaSizes_ov017_021d6924[var0].unknown_0_]))->Initialize(gGameResourcesTextureArenaSizes_ov017_021d6924[var0].unknown_4_, gGameResourcesTextureArenaSizes_ov017_021d6924[var0].unknown_8_);
         if (var0 == 1) {
             SaveTextureImageAllocationState((unsigned int*)(arg0->unknown_2a78_[2].unknown_0_));
             SaveTexturePaletteAllocationState((unsigned int*)(arg0->unknown_2a78_[2].unknown_28_));

@@ -5,14 +5,14 @@ extern "C" void ResetBattleCamera_ov000_0216d370(char* camera, int resetRoll, in
 extern "C" void SetBattleCameraAnchor_ov000_0216d530(void*, int);
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
-extern Vector3i data_ov000_02183280;
+extern Vector3i gInitialBattleCameraTarget_ov000_02183280;
 
 // USA: func_ov000_0216dbf0
 extern "C" ARM void func_ov000_0216dbf0(char* arg0, int* arg1, int arg2, short arg3) {
     ResetBattleCamera_ov000_0216d370(arg0, 1, 1, 1);
     *(unsigned char*)(arg0 + 0x220) = 3;
 
-    Vector3i var0 = data_ov000_02183280;
+    Vector3i var0 = gInitialBattleCameraTarget_ov000_02183280;
     Vector3i var1;
     var1.x = 0x5e38;
 

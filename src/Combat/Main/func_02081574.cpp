@@ -42,7 +42,7 @@ struct Struct_02081574_3 {
 };
 
 typedef void (Struct_02081574_3::*Type_0204cd60)(void*, Struct_02081574*);
-extern Type_0204cd60 data_020e8a54[];
+extern Type_0204cd60 gMenuLayoutTextEntryDrawMethods_020e8a54[];
 
 // USA: func_02081574
 extern "C" ARM void func_02081574(void* arg0, void* arg1, void* arg2) {
@@ -72,7 +72,7 @@ extern "C" ARM void func_02081574(void* arg0, void* arg1, void* arg2) {
                 DrawTextWindowCursorMark_0204fa0c(arg1, var6, var5);
             }
             if (!(var2->unknown_2a_ & 1)) {
-                (var0->*data_020e8a54[var2->unknown_12_])(arg1, var2);
+                (var0->*gMenuLayoutTextEntryDrawMethods_020e8a54[var2->unknown_12_])(arg1, var2);
             }
         }
     }

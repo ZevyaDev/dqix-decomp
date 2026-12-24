@@ -48,14 +48,14 @@ extern "C" int func_ov000_02155154(GameObject* arg0);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 extern "C" int HasVanish_ov000_0215516c(GameObject* combatant);
 
-extern struct Struct_ov000_02182ca4 data_ov000_02182ca4;
-extern struct Struct_ov000_02182c94 data_ov000_02182c94;
+extern struct Struct_ov000_02182ca4 gInitialTargetWeights_ov000_02182ca4;
+extern struct Struct_ov000_02182c94 gInitialCandidateCombatantIndices_ov000_02182c94;
 
 // USA: func_ov000_02154f30
 extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2, short* arg3) {
     struct Struct_ov000_02154f30_4* var0 = (struct Struct_ov000_02154f30_4*)GetEnemyByIndex_0200fea4(GameState::GetInstance(), arg1);
     struct Struct_ov000_02154f30_3* var1 = var0->unknown_148_;
-    struct Struct_ov000_02182ca4 var2 = data_ov000_02182ca4;
+    struct Struct_ov000_02182ca4 var2 = gInitialTargetWeights_ov000_02182ca4;
     int var3 = 0;
     if (func_ov000_02155154((GameObject*)var0)) {
         short var4 = var0->unknown_138_->unknown_2e_;
@@ -65,7 +65,7 @@ extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2
             return var0->unknown_138_->unknown_2e_;
         }
     }
-    struct Struct_ov000_02182c94 var7 = data_ov000_02182c94;
+    struct Struct_ov000_02182c94 var7 = gInitialCandidateCombatantIndices_ov000_02182c94;
     unsigned char var8 = 0;
     for (int var9 = 0; var9 < arg2; var9++) {
         short var10 = arg3[var9];

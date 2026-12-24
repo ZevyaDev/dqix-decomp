@@ -11,7 +11,7 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 
 
-extern char data_020ef418;
+extern char gBMDJScriptOpcodes_020ef418;
 
 struct Struct_020fdc40_7 {
     int unknown_0_;
@@ -38,7 +38,7 @@ extern "C" ARM void func_0201f040(void* arg0, void* arg1, struct Struct_02013fb4
         data_020fdc40.unknown_4_ = arg1;
         data_020fdc40.unknown_8_ = arg0;
         ((Script*)((struct Struct_0201f040*)var3))->Initialize();
-        ((Script*)var3)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020ef418);
+        ((Script*)var3)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gBMDJScriptOpcodes_020ef418);
         ((Script*)((struct Struct_0201f040_2*)var3))->Load(var2, var0);
         ((Script*)((struct Struct_0201f040_3*)var3))->Execute();
         data_020fdc40.unknown_8_ = 0;

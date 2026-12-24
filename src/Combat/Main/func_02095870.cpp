@@ -17,7 +17,7 @@ struct Struct_02109404_7 {
 };
 extern struct Struct_02109404_7 data_02109404;
 extern short data_020f13d8;
-extern char data_020f13fc[];
+extern char gQuestScriptOpcodes_020f13fc[];
 
 // USA: func_02095870
 extern "C" ARM int func_02095870(void* arg0, struct Struct_02013fb4* arg1, int arg2, int arg3, unsigned char* arg4) {
@@ -33,7 +33,7 @@ extern "C" ARM int func_02095870(void* arg0, struct Struct_02013fb4* arg1, int a
     }
 
     ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f13fc);
+    ((Script*)var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)gQuestScriptOpcodes_020f13fc);
     ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg1, arg2);
     ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
 

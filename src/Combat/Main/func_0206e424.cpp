@@ -38,7 +38,7 @@ struct Struct_0206e424_4 {
     unsigned int unknown_17_5_ : 3;
     unsigned char unknown_18_[0xb0 - 0x18];
 };
-extern Struct_020e87b4 data_020e87b4;
+extern Struct_020e87b4 gWardrobeEquipmentSlots_020e87b4;
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
@@ -60,7 +60,7 @@ extern "C" ARM void func_0206e424(Struct_0206e424_3* arg0, int arg1) {
     if (!var1) return;
     Struct_0206e424_2* var2 = (Struct_0206e424_2*)func_02053c6c((unsigned char*)var1);
     if (!var2) return;
-    Struct_020e87b4 var3 = data_020e87b4;
+    Struct_020e87b4 var3 = gWardrobeEquipmentSlots_020e87b4;
     Struct_0206e424* var4 = var2->unknown_194_;
     unsigned char var5 = 0;
     unsigned char var6 = 0;

@@ -28,7 +28,7 @@ static inline int inline_02024518(unsigned char arg0) {
     return arg0 >= 0x74;
 }
 
-extern int data_020e70f0[][4][2];
+extern int gMinimapGroupMarkerOffsets_020e70f0[][4][2];
 extern int data_020e70f4[][4][2];
 
 extern "C" {

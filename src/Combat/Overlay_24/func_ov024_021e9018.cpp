@@ -13,9 +13,9 @@ struct Struct_ov024_021e9018_2 { unsigned short unknown_0_0_ : 2; unsigned short
 struct Struct_ov024_021fe7c4 { short unknown_0_; unsigned short unknown_2_; };
 struct Struct_ov024_021fe7c6 { unsigned short unknown_0_; unsigned short unknown_2_; };
 
-extern struct Struct_ov024_021fe7c4 data_ov024_021fe840[];
+extern struct Struct_ov024_021fe7c4 gInactiveTurnMessageTable_ov024_021fe840[];
 extern struct Struct_ov024_021fe7c6 data_ov024_021fe842[];
-extern struct Struct_ov024_021fe7c4 data_ov024_021fe7c4[];
+extern struct Struct_ov024_021fe7c4 gAlreadyInactiveMessageTable_ov024_021fe7c4[];
 extern struct Struct_ov024_021fe7c6 data_ov024_021fe7c6[];
 
 // USA: func_ov024_021e9018
@@ -25,8 +25,8 @@ extern "C" ARM int func_ov024_021e9018(struct Struct_ov024_021e9018* arg0, int a
             return SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x63, 0x62);
         }
         int var0 = 0;
-        while (data_ov024_021fe840[var0].unknown_0_ != -1) {
-            if (arg2 == data_ov024_021fe840[var0].unknown_0_) {
+        while (gInactiveTurnMessageTable_ov024_021fe840[var0].unknown_0_ != -1) {
+            if (arg2 == gInactiveTurnMessageTable_ov024_021fe840[var0].unknown_0_) {
                 return data_ov024_021fe842[var0].unknown_0_;
             }
             var0++;
@@ -58,8 +58,8 @@ extern "C" ARM int func_ov024_021e9018(struct Struct_ov024_021e9018* arg0, int a
             return SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x61, 0x60);
         }
         int var4 = 0;
-        while (data_ov024_021fe7c4[var4].unknown_0_ != -1) {
-            if (var3 == data_ov024_021fe7c4[var4].unknown_0_) {
+        while (gAlreadyInactiveMessageTable_ov024_021fe7c4[var4].unknown_0_ != -1) {
+            if (var3 == gAlreadyInactiveMessageTable_ov024_021fe7c4[var4].unknown_0_) {
                 return data_ov024_021fe7c6[var4].unknown_0_;
             }
             var4++;

@@ -8,11 +8,11 @@ extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, i
 extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 
 struct Struct_ov024_021fed4c { short unknown_0_[8]; };
-extern struct Struct_ov024_021fed4c data_ov024_021fed4c;
+extern struct Struct_ov024_021fed4c gInitialEnemyCombatantIndices_ov024_021fed4c;
 
 // USA: func_ov024_021ef8b8
 extern "C" ARM int func_ov024_021ef8b8(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-	struct Struct_ov024_021fed4c var0 = data_ov024_021fed4c;
+	struct Struct_ov024_021fed4c var0 = gInitialEnemyCombatantIndices_ov024_021fed4c;
 
 	int var1 = CollectEnemyCombatantIndices_ov000_0215eb1c(*arg0, var0.unknown_0_, 8, 1);
 	if (var1 <= 0) return 0;

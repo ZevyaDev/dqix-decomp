@@ -22,7 +22,7 @@ struct Struct_ov024_021f166c_2 {
     signed int unknown_2_5_ : 3;
 };
 
-extern unsigned short data_ov024_021fef6c;
+extern unsigned short gInitialEnemyCombatantIndices_ov024_021fef6c;
 
 // USA: func_ov024_021f166c
 extern "C" ARM int func_ov024_021f166c(struct Struct_ov024_021f166c* arg0, short arg1, int arg2, int* arg3, void* arg4) {
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov024_021f166c(struct Struct_ov024_021f166c* arg0, short
 
     unsigned short var1[8];
     unsigned short* var2 = var1;
-    unsigned short* var3 = &data_ov024_021fef6c;
+    unsigned short* var3 = &gInitialEnemyCombatantIndices_ov024_021fef6c;
     int var4 = 8;
     do {
         unsigned short* var5 = var2++;

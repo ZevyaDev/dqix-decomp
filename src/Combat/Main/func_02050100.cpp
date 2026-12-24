@@ -30,7 +30,7 @@ struct Struct_02050100_2 {
 };
 struct Struct_02050100_3 { int unknown_0_; signed char unknown_4_; };
 extern "C" Struct_02050100_3* FindFontGlyph_0204254c(int, int);
-extern char data_020e7bda[];
+extern char gPageNumberSeparatorText_020e7bda[];
 extern "C" char* GetTextWindowCharacterBase_02050064(Struct_02050100_2*);
 extern "C" void func_0204f41c(Struct_02050100_2*, short, short, char*, int, int, short*, short*, int);
 extern "C" void FillTextWindowRect_0204f914(Struct_02050100_2*, int, short, short, short, short);
@@ -92,10 +92,10 @@ extern "C" ARM void func_02050100(Struct_02050100_2* arg0, int arg1) {
     var18 = 1;
     if (arg0->unknown_c5_ & 4) var18 = 0;
     var19 = 0;
-    Struct_02050100_3* var22 = FindFontGlyph_0204254c((int)data_020e7bda, var19);
+    Struct_02050100_3* var22 = FindFontGlyph_0204254c((int)gPageNumberSeparatorText_020e7bda, var19);
     if (var22) var19 = var22->unknown_4_;
     short var23 = var14 - (var19 >> 1);
-    func_0204f41c(arg0, var23, var13, data_020e7bda, 8, 15, &var15, &var16, 0);
+    func_0204f41c(arg0, var23, var13, gPageNumberSeparatorText_020e7bda, 8, 15, &var15, &var16, 0);
     var17 = var14 - var19;
     int var24 = var13 + 9;
     FillTextWindowRect_0204f914(arg0, var18, var17 - 14, var13, var17, var24);

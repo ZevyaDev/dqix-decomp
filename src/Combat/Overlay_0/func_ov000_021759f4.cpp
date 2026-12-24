@@ -73,13 +73,13 @@ struct Struct_ov000_021759f4 {
     unsigned char unknown_eb4_;
 };
 
-extern "C" struct BattleSetup_020a36a8* func_ov017_021b8478(void* battleManager);
+extern "C" struct BattleSetup_020a36a8* func_ov017_021b8478(void* arg0);
 extern "C" int IsProtagonistBattleOwner_020a36a8(struct BattleSetup_020a36a8* battleSetup);
-extern "C" struct Struct_ov000_021759f4* func_ov017_021b8468(void* battleManager);
+extern "C" struct Struct_ov000_021759f4* func_ov017_021b8468(void* arg0);
 extern "C" struct Struct_ov000_021643d4_8* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 extern "C" void func_ov017_021c9cd8(unsigned char arg0);
-extern unsigned short data_ov000_02183444[];
+extern unsigned short gVocationCoupDeGraceActionIds_ov000_02183444[];
 
 // USA: func_ov000_021759f4
 extern "C" ARM int func_ov000_021759f4(struct Struct_ov000_021759f4_5* arg0) {
@@ -119,7 +119,7 @@ extern "C" ARM int func_ov000_021759f4(struct Struct_ov000_021759f4_5* arg0) {
             break;
         }
         int var9 = ((struct Struct_ov000_021759f4_4*)var8)->unknown_150_->unknown_950_;
-        unsigned short var10 = data_ov000_02183444[var9];
+        unsigned short var10 = gVocationCoupDeGraceActionIds_ov000_02183444[var9];
         if (var10 != var7->unknown_26_) {
             break;
         }

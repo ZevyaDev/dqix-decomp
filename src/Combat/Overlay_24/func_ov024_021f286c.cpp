@@ -9,7 +9,7 @@ extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* in
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
 struct Struct_ov024_021fecfc { short unknown_0_[8]; };
-extern struct Struct_ov024_021fecfc data_ov024_021fecfc;
+extern struct Struct_ov024_021fecfc gInitialEnemyCombatantIndices_ov024_021fecfc;
 
 struct Struct_ov024_021f286c { char unknown_0_[0x2c]; short unknown_2c_; };
 struct Struct_ov024_021f286c_2 { int unknown_0_; };
@@ -20,7 +20,7 @@ extern "C" ARM int func_ov024_021f286c(Struct_ov024_021f286c_2* arg0, int arg1, 
 	if (!var0) return 0;
 	if (GetHPRatio_ov024_021db358(var0) < 0.5f) return 0;
 
-	struct Struct_ov024_021fecfc var1 = data_ov024_021fecfc;
+	struct Struct_ov024_021fecfc var1 = gInitialEnemyCombatantIndices_ov024_021fecfc;
 	int var2 = CollectEnemyCombatantIndices_ov000_0215eb1c(arg0->unknown_0_, var1.unknown_0_, 8, 1);
 	if (var2 <= 0) return 0;
 

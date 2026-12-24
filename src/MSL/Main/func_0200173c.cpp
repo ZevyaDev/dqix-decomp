@@ -15,13 +15,13 @@ struct Struct_020eebe0 {
     unsigned char unknown_8_[0x44];
 };
 
-extern Struct_020eebe0 data_020eebe0[];
+extern Struct_020eebe0 gStreamTable_020eebe0[];
 extern "C" int func_02001878(Struct_020eebe0* arg0);
 
 // USA: func_0200173c
 extern "C" ARM int func_0200173c(void) {
     int var0 = 0;
-    Struct_020eebe0* var1 = &data_020eebe0[0];
+    Struct_020eebe0* var1 = &gStreamTable_020eebe0[0];
     int var2 = 1;
 
     do {
@@ -31,7 +31,7 @@ extern "C" ARM int func_0200173c(void) {
             }
         }
         if (var2 < 3) {
-            var1 = &data_020eebe0[var2++];
+            var1 = &gStreamTable_020eebe0[var2++];
         } else {
             var1 = 0;
         }

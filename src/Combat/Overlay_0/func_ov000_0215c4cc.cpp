@@ -28,7 +28,7 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void*, void*, int);
 extern "C" void AppendActionActor_ov000_02160068(BattleAction_ov000_0215767c_7*, ActionActor_ov000_0215767c_6*);
 extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*, ActionTarget_ov000_0215767c_4*);
-extern short data_ov000_02182c24[8];
+extern short gInitialEnemyCombatantIndices_ov000_02182c24[8];
 static inline short inline_ov000_0215a908(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return ((Struct_ov000_0215a908_2*)arg0->currentStats_)->unknown_2e_; }
 static inline short inline_ov000_0215a908_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currHP; }
 static inline short inline_ov000_0215a908_3(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currMP; }
@@ -37,7 +37,7 @@ static inline short inline_ov000_0215c4cc(short* arg0, int arg1) { SDK_NULL_ASSE
 // USA: func_ov000_0215c4cc
 extern "C" ARM void func_ov000_0215c4cc(Struct_ov000_0215a908* arg0) {
     short var0[8];
-    unsigned short* var1 = (unsigned short*)data_ov000_02182c24;
+    unsigned short* var1 = (unsigned short*)gInitialEnemyCombatantIndices_ov000_02182c24;
     int var2 = 8;
     unsigned short* var3 = (unsigned short*)var0;
     do { *var3 = *var1++; var3++; } while (--var2);

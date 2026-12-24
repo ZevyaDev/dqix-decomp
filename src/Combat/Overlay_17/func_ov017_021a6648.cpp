@@ -53,11 +53,11 @@ extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void RemoveFromQueue_02046a8c(Queue_02038598_5*, void*);
 extern "C" void func_ov017_021a6b30(Struct_ov017_021a6648_2*);
-extern const char* data_ov017_021d771c[3];
+extern const char* gArrivalEffectPaths_ov017_021d771c[3];
 extern AllocatorUnion gMainHeap_02114e20;
-extern unsigned char data_ov017_021d6aa8[9];
+extern unsigned char gArrivalEffectTimings_ov017_021d6aa8[9];
 extern Vector3i data_ov017_021d6ab4;
-extern char data_ov017_021d7778[], data_ov017_021d777a[];
+extern char gArrivalEffectAnimationName_ov017_021d7778[], data_ov017_021d777a[];
 extern char gSoundEffectManager_02108760;
 extern unsigned char data_ov017_021d6aa9[9], data_ov017_021d6aaa[9];
 
@@ -76,7 +76,7 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         SetFlags00(gameResources, 0x10);
         SetGlobalFlags_020466e4(globalFlags, 1);
         ReleaseFileTablesForSpace_020a0cc4(0x7000);
-        task->loadTaskId_e_ = loader->QueueLoadFile(data_ov017_021d771c[task->arrivalKind_c_], 0);
+        task->loadTaskId_e_ = loader->QueueLoadFile(gArrivalEffectPaths_ov017_021d771c[task->arrivalKind_c_], 0);
         task->step_8_++;
     } else if (task->step_8_ == 1) {
         if (!loader->GetTaskStatus(task->loadTaskId_e_)) return;
@@ -101,7 +101,7 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         task->step_8_++;
     } else if (task->step_8_ == 3) {
         task->elapsedTicks_9_ += gameState->GetTickCount();
-        if (task->elapsedTicks_9_ <= data_ov017_021d6aa8[task->arrivalKind_c_ * 3]) return;
+        if (task->elapsedTicks_9_ <= gArrivalEffectTimings_ov017_021d6aa8[task->arrivalKind_c_ * 3]) return;
         loader->RemoveTask(task->loadTaskId_e_);
         task->loadTaskId_e_ = -1;
         Vector3i effectScale = data_ov017_021d6ab4;
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
         params.scale_44_.x = 0x1000; params.scale_44_.y = 0x1000; params.scale_44_.z = 0x1000;
         params.isFixedView_11_0_ = 0; params.isViewRelative_11_1_ = 0; params.isClipped_11_2_ = 1; params.unknown_11_3_ = 0;
         params.unknown_11_4_ = 0; params.unknown_11_5_ = 0; params.unknown_11_6_ = 0; params.unknown_11_7_ = 0;
-        if (task->arrivalKind_c_ == 2) sprintf(params.animName_0_, data_ov017_021d7778);
+        if (task->arrivalKind_c_ == 2) sprintf(params.animName_0_, gArrivalEffectAnimationName_ov017_021d7778);
         else sprintf(params.animName_0_, data_ov017_021d777a);
         params.position_2c_ = currentLeader->obj3D_.position_;
         params.scale_44_ = effectScale;

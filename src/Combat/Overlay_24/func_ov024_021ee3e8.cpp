@@ -3,13 +3,13 @@
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned short* indices, int maxCount, int filterFlags);
 
-extern unsigned short data_ov024_021feafc;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021feafc;
 
 // USA: func_ov024_021ee3e8
 extern "C" ARM int func_ov024_021ee3e8(int* arg0, int arg1, int arg2, int* arg3, void* arg4) {
 	unsigned short var0[4];
 	unsigned short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021feafc;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021feafc;
 	int var3 = 4;
 	do {
 		unsigned short* var4 = var1++;

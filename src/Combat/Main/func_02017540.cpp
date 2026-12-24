@@ -8,8 +8,8 @@
 #define func_02016d8c func_02016b2c
 #endif
 
-extern Vector3i data_020e6e2c;
-extern Vector3i data_020e6e38;
+extern Vector3i gChestModelScale_020e6e2c;
+extern Vector3i gChestLidOffset_020e6e38;
 extern "C" void func_02016d8c(void* arg0);
 
 // USA: func_02017540
@@ -21,7 +21,7 @@ extern "C" ARM void func_02017540(Zone3D* arg0) {
     Nitro3DTextureSet* var1[3] = {};
     var1[0] = arg0->models_498_[0].GetTEX0();
     var1[1] = arg0->models_498_[1].GetTEX0();
-    Vector3i var2 = data_020e6e2c;
+    Vector3i var2 = gChestModelScale_020e6e2c;
     Nitro3DRenderConfig::SetObjectScale(&var2);
     int* var3 = ((int*)arg0->unk_5f0);
     for (int var4 = 0; var4 < 2; var4++) {
@@ -52,7 +52,7 @@ extern "C" ARM void func_02017540(Zone3D* arg0) {
                 func_02016d8c(&var15);
                 Nitro3DRenderConfig::SubmitToFifo();
                 arg0->models_498_[0].DrawMeshWithMaterial(true, 0, 0, 1);
-                Vector3i var18 = data_020e6e38;
+                Vector3i var18 = gChestLidOffset_020e6e38;
                 Mat3x3_ApplyToVector(&var18, &var15, &var18);
                 Vector3fix_Add(&var12, &var18, &var12);
                 Nitro3DRenderConfig::SetObjectPosition(&var12);

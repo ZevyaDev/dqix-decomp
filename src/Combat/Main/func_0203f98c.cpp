@@ -2,7 +2,7 @@
 
 extern "C" void func_0203fc28(int arg0, int arg1);
 
-extern unsigned short data_020e79d8[];
+extern unsigned short gSpriteTextureSizes_020e79d8[];
 
 struct Struct_0203f98c {
     unsigned short unknown_0_;
@@ -38,8 +38,8 @@ extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_
     inline_0203f98c_3(arg3, arg4);
     inline_0203f98c_4(0, 0, 0xc0, arg0->unknown_2e_, arg0->unknown_2c_, 0x8000);
 
-    unsigned int var0 = data_020e79d8[arg1->inline_0203f98c()] << 12;
-    unsigned int var1 = data_020e79d8[arg1->inline_0203f98c_2()] << 12;
+    unsigned int var0 = gSpriteTextureSizes_020e79d8[arg1->inline_0203f98c()] << 12;
+    unsigned int var1 = gSpriteTextureSizes_020e79d8[arg1->inline_0203f98c_2()] << 12;
     unsigned int var2 = arg1->unknown_0_ << 12;
     unsigned int var3 = arg1->unknown_2_ << 12;
 

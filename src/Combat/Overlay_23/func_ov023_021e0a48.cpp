@@ -14,7 +14,7 @@ extern int data_020f2a1c;
 #if defined(jpn)
 extern int data_020f2cac;
 #else
-extern int data_020f2a10;
+extern int gAreaNamesFileName_020f2a10;
 #endif
 
 
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov023_021e0a48(void* arg0) {
 #if defined(jpn)
     *(int*)((char*)arg0 + Enum_ov023_021e0a48_1732) = ((BackgroundLoader*)(var0))->QueueLoadFileInGP2((const char*)(data_020f2cb0), (const char*)(data_020f2cac), (SafeAllocator*)(0));
 #else
-    *(int*)((char*)arg0 + Enum_ov023_021e0a48_1864) = ((BackgroundLoader*)(var0))->QueueLoadFileInGP2((const char*)(data_020f2a1c), (const char*)(data_020f2a10), (SafeAllocator*)(0));
+    *(int*)((char*)arg0 + Enum_ov023_021e0a48_1864) = ((BackgroundLoader*)(var0))->QueueLoadFileInGP2((const char*)(data_020f2a1c), (const char*)(gAreaNamesFileName_020f2a10), (SafeAllocator*)(0));
 #endif
 
     return 0xc;

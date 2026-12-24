@@ -96,8 +96,8 @@ public:
     unsigned char unknown_e0_;
 };
 
-extern int data_ov017_021d62d8[8];
-extern int data_ov017_021d62f8[8];
+extern int gGroundProbeXOffsets_ov017_021d62d8[8];
+extern int gGroundProbeZOffsets_ov017_021d62f8[8];
 
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void UnpackCollisionTriangle_02031188(Struct_020312bc* triangle, short* packedTriangle);
@@ -194,8 +194,8 @@ extern "C" ARM int func_ov017_02192b48(PackedTriangles_02017d90* arg0, Struct_ov
                 } else {
                     int var20 = 1;
                     for (int var21 = 0; var21 < 8 && var20; var21++) {
-                        int var22 = data_ov017_021d62d8[var21];
-                        int var23 = data_ov017_021d62f8[var21];
+                        int var22 = gGroundProbeXOffsets_ov017_021d62d8[var21];
+                        int var23 = gGroundProbeZOffsets_ov017_021d62f8[var21];
                         Vector3i var24 = var8;
                         var24.x += var22;
                         var24.z += var23;

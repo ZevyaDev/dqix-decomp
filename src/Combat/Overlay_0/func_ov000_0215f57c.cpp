@@ -28,7 +28,7 @@ struct Struct_ov000_02182a6c {
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" void func_020891b0(struct Struct_020891b0* arg0);
 
-extern struct Struct_ov000_02182a6c data_ov000_02182a6c;
+extern struct Struct_ov000_02182a6c gInitialEnemyExtraActionCounts_ov000_02182a6c;
 
 static inline int inline_ov000_0215f57c(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov000_0215f57c(struct Random* arg0, int arg1) {
     struct Struct_ov000_0215f57c* var1 = var0->unknown_148_;
     int var2 = var0->unknown_138_->unknown_3c_0_ ? 1 : 0;
     int var3 = NextRandomMax(arg0, 2);
-    struct Struct_ov000_02182a6c var4 = data_ov000_02182a6c;
+    struct Struct_ov000_02182a6c var4 = gInitialEnemyExtraActionCounts_ov000_02182a6c;
     var4.unknown_0_[1] = var3 != 0;
     var4.unknown_0_[4] = var2 != 0 ? 1 : 0;
     var4.unknown_0_[5] = var2 == 0 ? 0 : 2;
