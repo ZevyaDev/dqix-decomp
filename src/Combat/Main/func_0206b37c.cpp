@@ -8,7 +8,7 @@ struct Struct_0206b37c {
 
 struct FontGlyph_0204254c {
     int unknown_0_;
-    signed char unknown_4_;
+    signed char width_4_;
     signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 2;
     char unknown_6_[2];
@@ -64,7 +64,7 @@ extern "C" ARM int GetMessageLineWidth_0206b37c(Struct_0206b37c* window, char* t
                 previousGlyphIndex = glyphIndex;
                 glyphIndex = 0xff;
                 codeLength = glyph->codeLength_5_0_;
-                glyphWidth = glyph->unknown_4_;
+                glyphWidth = glyph->width_4_;
             }
             width += glyphWidth + 1;
             text += codeLength;

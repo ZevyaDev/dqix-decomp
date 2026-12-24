@@ -91,7 +91,7 @@ extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void func_ov017_021bd704(void* arg0);
 void SetMainBrightness(GameResources*, int, int);
 extern "C" void func_ov017_021cdd70(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, unsigned char arg6);
-extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int arg2);
+extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int selectedMemberId);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" int func_ov017_0219bddc(unsigned char* arg0);

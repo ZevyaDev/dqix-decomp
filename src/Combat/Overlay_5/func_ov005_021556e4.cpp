@@ -68,14 +68,14 @@ struct Struct_ov005_02153954 {
     char unknown_3db6_;
     unsigned char unknown_3db7_;
     char unknown_3db8_[0x3dcc - 0x3db8];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
 };
 
 extern "C" void func_ov005_021553b4(Struct_ov005_02153954* arg0, int arg1, int* arg2, int* arg3);
 
 // USA: func_ov005_021556e4
 extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
-    if (arg0->unknown_3dcc_ & 0x80) {
+    if (arg0->flags_3dcc_ & 0x80) {
         if (arg0->unknown_3dab_ == 0) {
             memset(arg0->unknown_3d8c_, 0, 0x200);
             Struct_ov005_02153ba4* var0 = &arg0->unknown_2d90_[arg0->unknown_3d78_];
@@ -95,9 +95,9 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                 arg0->unknown_3dab_++;
                 arg0->unknown_3db7_++;
             }
-            arg0->unknown_3dcc_ &= ~0x80;
+            arg0->flags_3dcc_ &= ~0x80;
         }
-    } else if (arg0->unknown_3dcc_ & 0x10) {
+    } else if (arg0->flags_3dcc_ & 0x10) {
         if (arg0->unknown_3da8_ == 0) {
             memset(arg0->unknown_3d94_, 0, 0x200);
             Struct_ov005_02153ba4* var6 = &arg0->unknown_2d90_[arg0->unknown_3dac_];
@@ -113,9 +113,9 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                 arg0->unknown_3da8_++;
                 arg0->unknown_3db7_++;
             }
-            arg0->unknown_3dcc_ &= ~0x10;
+            arg0->flags_3dcc_ &= ~0x10;
         }
-    } else if (arg0->unknown_3dcc_ & 0x20) {
+    } else if (arg0->flags_3dcc_ & 0x20) {
         if (arg0->unknown_3da9_ == 0) {
             for (int var10 = 0; var10 < 8; var10++) {
                 ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)&arg0->unknown_2d90_[var10]);
@@ -150,10 +150,10 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
             }
             if (arg0->unknown_3dae_ == arg0->unknown_3db0_) {
                 arg0->unknown_3da9_++;
-                arg0->unknown_3dcc_ &= ~0x20;
+                arg0->flags_3dcc_ &= ~0x20;
             }
         }
-    } else if (arg0->unknown_3dcc_ & 0x40) {
+    } else if (arg0->flags_3dcc_ & 0x40) {
         if (arg0->unknown_3daa_ == 0) {
             for (int var19 = 8; var19 < 24; var19++) {
                 Struct_ov005_02153ba4* var20 = &arg0->unknown_2d90_[var19];
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                 for (int var29 = 8; var29 < 24; var29++)
                     arg0->unknown_2d90_[var29].unknown_3_ = 0;
                 arg0->unknown_3daa_ = 4;
-                arg0->unknown_3dcc_ &= ~0x40;
+                arg0->flags_3dcc_ &= ~0x40;
             }
         }
     }

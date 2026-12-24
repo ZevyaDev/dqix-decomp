@@ -27,7 +27,7 @@ extern "C" {
     int func_0201b5b0(int);
     int func_0201b5d8(int);
     void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
-    void SetZoneModelsDiffuseColor_02018f30(unsigned char*);
+    void SetChestModelsDiffuseColor_02018f30(unsigned char*);
     void func_020181fc(void*);
     int GetFollowCamera_020100f8(char const*);
 }
@@ -88,7 +88,7 @@ extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
     else
         ClearFlags04(gameResources, 0x800);
 
-    SetZoneModelsDiffuseColor_02018f30((unsigned char*)zone);
+    SetChestModelsDiffuseColor_02018f30((unsigned char*)zone);
     func_020181fc(zone);
     (void)GetFollowCamera_020100f8((char const*)GameState::GetInstance());
 

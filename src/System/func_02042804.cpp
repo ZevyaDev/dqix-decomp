@@ -9,7 +9,7 @@ extern const char gFontBitmapPathFormat_020f0061[24];
 
 struct FontGlyph_0204254c {
     int unknown_0_;
-    char unknown_4_;
+    char width_4_;
     signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 2;
     char unknown_6_[2];

@@ -17,8 +17,8 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void SendFlagManagerChange_ov017_021d0924(int, int, unsigned short, int);
 extern unsigned short data_ov017_021d6638[18];
 
-// USA: SetVisitedZoneFlag_ov017_0219e290
-extern "C" ARM void SetVisitedZoneFlag_ov017_0219e290(void* gameResources, unsigned short zoneId) {
+// USA: SetDQLocationVisitedFlag_ov017_0219e290
+extern "C" ARM void SetDQLocationVisitedFlag_ov017_0219e290(void* gameResources, unsigned short zoneId) {
     int flagManager = func_0205ec34((int)gameResources);
     int index = -1;
     for (unsigned int i = 0; i < 0x12; i++) {

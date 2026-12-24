@@ -78,7 +78,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3dbf_;
     signed char unknown_3dc0_;
     char unknown_3dc1_[0x3dcc - 0x3dc1];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3dfc - 0x3dd0];
     unsigned char unknown_3dfc_[8];
 };
@@ -193,7 +193,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
                     arg0->unknown_3dbb_ = 8;
                     SetEquipMenuMode_ov005_0215792c(arg0, 4);
                     PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
-                    arg0->unknown_3dcc_ |= 0x100;
+                    arg0->flags_3dcc_ |= 0x100;
                     FillEquipMenuItemGrid_ov005_021555c0(arg0);
                     return;
                 }
@@ -209,7 +209,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     if (arg0->unknown_3dbc_ != var6) {
         var34 = 1;
         func_ov005_02158560(arg0, var6, 1);
-        arg0->unknown_3dcc_ |= 0x100;
+        arg0->flags_3dcc_ |= 0x100;
     }
     short* var35 = GetEquipmentBagItemIds_0207c5f8((unsigned char*)GetParty_02010828(var0) + 0x1d4, data_ov005_0215cd50[arg0->unknown_3dbc_]);
     int var36 = -1;
@@ -234,7 +234,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     }
     if (var34) {
         FillEquipMenuItemGrid_ov005_021555c0(arg0);
-        arg0->unknown_3dcc_ |= 0x40;
+        arg0->flags_3dcc_ |= 0x40;
         arg0->unknown_3daa_ = 0;
     }
     SetEquipMenuMode_ov005_0215792c(arg0, 3);
@@ -242,10 +242,10 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     arg0->unknown_3dbb_ = arg0->unknown_3d78_;
     SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3d78_);
     arg0->unknown_3dc0_ = 1;
-    arg0->unknown_3dcc_ |= 0x80;
+    arg0->flags_3dcc_ |= 0x80;
     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
     var3->unknown_634_ &= ~1;
     var3->unknown_634_ &= ~0x80;
-    arg0->unknown_3dcc_ &= ~4;
-    arg0->unknown_3dcc_ &= ~8;
+    arg0->flags_3dcc_ &= ~4;
+    arg0->flags_3dcc_ &= ~8;
 }

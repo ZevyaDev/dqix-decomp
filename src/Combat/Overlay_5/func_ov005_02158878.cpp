@@ -31,7 +31,7 @@ struct Struct_ov005_02153954 {
     char unknown_e14_[LOW_REGION(0xee0, 0xee4) - 0xe14];
     Struct_ov005_02158ed0 unknown_ee4_;
     char unknown_f98_[LOW_REGION(0x3d44, 0x3dcc) - LOW_REGION(0xf94, 0xf98)];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     unsigned char unknown_3dd0_;
     unsigned char unknown_3dd1_;
     unsigned char unknown_3dd2_;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov005_02158878(Struct_ov005_02153954* arg0) {
     if (arg0->unknown_3dd0_ == 1) {
         if (IsTextWindowReady_0204c7cc((unsigned char*)(FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->unknown_ee4_, 0)))) {
             if (arg0->unknown_3dd1_ == 0xc || arg0->unknown_3dd1_ == 0xd)
-                arg0->unknown_3dcc_ |= 0x10000;
+                arg0->flags_3dcc_ |= 0x10000;
         }
         arg0->unknown_3dd0_++;
         return;

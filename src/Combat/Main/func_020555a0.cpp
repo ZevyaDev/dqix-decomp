@@ -11,8 +11,8 @@ struct Struct_020555a0 {
     int fileSize_10_;
 };
 
-// USA: ReloadEffectResource_020555a0
-extern "C" ARM void ReloadEffectResource_020555a0(struct Struct_020555a0* effect) {
+// USA: LoadPendingEffectResource_020555a0
+extern "C" ARM void LoadPendingEffectResource_020555a0(struct Struct_020555a0* effect) {
     if (effect->pAllocator_4_ != 0 && effect->pFileData_c_ != 0 && effect->fileSize_10_ != 0 && effect->pTextureArena_8_ != 0) {
         ((TextureArena*)(effect->pTextureArena_8_))->Restore();
         LoadEffectResourceArchive_020553ec(effect, effect->id_0_, effect->pAllocator_4_, effect->pFileData_c_, effect->fileSize_10_);

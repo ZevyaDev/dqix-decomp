@@ -60,10 +60,10 @@ extern "C" ARM void BuildPartyMemberWeaponListText_ov000_02177d04(char* battleUI
 #if defined(jpn)
             AppendText_02042058(buffer, weaponItemData->pName_4_);
 #else
-            char textBuffer[0x100];
-            __clear(textBuffer, 0x100);
-            CopyCapitalizedText_0206819c(weaponItemData->pName_4_, textBuffer, 0);
-            AppendText_02042058(buffer, textBuffer);
+            char capitalizedName[0x100];
+            __clear(capitalizedName, 0x100);
+            CopyCapitalizedText_0206819c(weaponItemData->pName_4_, capitalizedName, 0);
+            AppendText_02042058(buffer, capitalizedName);
 #endif
         }
         if (i != memberCount - 1) {

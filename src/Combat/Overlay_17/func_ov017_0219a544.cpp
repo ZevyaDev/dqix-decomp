@@ -11,7 +11,7 @@ enum { Enum_ov017_0219a544_16516 = 0x4084, Enum_ov017_0219a544_0 = 0 };
 extern "C" int func_02041f70(char* arg0, int arg1, int arg2);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 struct Struct_0201099c_3;
-extern "C" int GetPartyTrickSlot_02039730(void* arg0, int slotIndex);
+extern "C" int GetPartyTrickSlot_02039730(void* protagonist, int slotIndex);
 extern "C" int func_02042084(char* arg0, char* arg1, int arg2, int arg3);
 
 struct Struct_ov017_021d6470 { int unknown_0_[5]; };

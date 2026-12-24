@@ -4,7 +4,7 @@
 
 
 struct Struct_02039f04 {
-    const char* innerFilePath_0_;
+    const char* pInnerFilePath_0_;
     void* pSprite_4_;
 };
 
@@ -37,7 +37,7 @@ extern "C" ARM void LoadBattleNumberPopupSprites_02039f04(char* popups, int allo
         unsigned int fileSize = 0;
         const void* fileData = 0;
         void* sprite;
-        GetFileInNarc(narcBuffer, spriteTable.entries_0_[i].innerFilePath_0_, &fileData, &fileSize, 0);
+        GetFileInNarc(narcBuffer, spriteTable.entries_0_[i].pInnerFilePath_0_, &fileData, &fileSize, 0);
         sprite = spriteTable.entries_0_[i].pSprite_4_;
         ((SPRSprite*)(sprite))->LoadFromSPR((const void*)(fileData), (SafeAllocator*)(allocator));
         *(int*)sprite = 0x3e;

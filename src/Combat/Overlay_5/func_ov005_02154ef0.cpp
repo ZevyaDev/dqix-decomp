@@ -32,7 +32,7 @@ struct Struct_ov005_02153954 {
     char unknown_1a34_[0x3db8 - 0x1a34];
     unsigned char unknown_3db8_;
     char unknown_3db9_[0x3dcc - 0x3db9];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3df0 - 0x3dd0];
     signed char unknown_3df0_;
     signed char unknown_3df1_;
@@ -44,7 +44,7 @@ struct Struct_ov005_02153954 {
 
 extern "C" void DrawSelectionFrame_ov005_021537bc(void* frame, int cornerKind, int tint);
 extern "C" void func_ov005_0215a37c(Struct_ov005_02153954* arg0);
-extern "C" void DrawEquipMenuCategoryTabs_ov005_0215a720(Struct_ov005_02153954* equipMenuUI);
+extern "C" void DrawEquipMenuItemPanel_ov005_0215a720(Struct_ov005_02153954* equipMenuUI);
 extern "C" void func_ov005_0215a2c8(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215a3bc(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215aa44(Struct_ov005_02153954* arg0);
@@ -71,11 +71,11 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
             if (arg0->unknown_3df0_ > 0) {
                 arg0->unknown_3df1_ -= var0;
                 if (arg0->unknown_3df1_ <= 0) {
-                    if (!(arg0->unknown_3dcc_ & 0x1000)) {
-                        arg0->unknown_3dcc_ |= 0x1000;
+                    if (!(arg0->flags_3dcc_ & 0x1000)) {
+                        arg0->flags_3dcc_ |= 0x1000;
                         arg0->unknown_3df1_ += 30;
                     } else {
-                        arg0->unknown_3dcc_ &= ~0x1000;
+                        arg0->flags_3dcc_ &= ~0x1000;
                         arg0->unknown_3df1_ += 30;
                         arg0->unknown_3df0_--;
                     }
@@ -83,20 +83,20 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
             }
             arg0->unknown_3df2_ -= var0;
             if (arg0->unknown_3df2_ <= 0) {
-                if (!(arg0->unknown_3dcc_ & 0x2000)) {
-                    arg0->unknown_3dcc_ |= 0x2000;
+                if (!(arg0->flags_3dcc_ & 0x2000)) {
+                    arg0->flags_3dcc_ |= 0x2000;
                     arg0->unknown_3df2_ += 30;
                 } else {
-                    arg0->unknown_3dcc_ &= ~0x2000;
+                    arg0->flags_3dcc_ &= ~0x2000;
                     arg0->unknown_3df2_ += 30;
                 }
             }
         }
-        if (!(arg0->unknown_3dcc_ & 0x1000))
+        if (!(arg0->flags_3dcc_ & 0x1000))
             DrawSelectionFrame_ov005_021537bc(arg0->unknown_1a34_, 0, 0x7fff);
-        if (!(arg0->unknown_3dcc_ & 0x2000))
+        if (!(arg0->flags_3dcc_ & 0x2000))
             func_ov005_0215a37c(arg0);
-        DrawEquipMenuCategoryTabs_ov005_0215a720(arg0);
+        DrawEquipMenuItemPanel_ov005_0215a720(arg0);
         func_ov005_0215a2c8(arg0);
         func_ov005_0215a3bc(arg0);
         func_ov005_0215aa44(arg0);
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
         DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)arg0->unknown_e64_, (void*)arg0->unknown_e68_);
     func_ov005_0215a7ec(arg0);
     func_ov005_0215a418(arg0);
-    if (!(arg0->unknown_3dcc_ & 0x200) && arg0->unknown_3e04_ <= 0) {
+    if (!(arg0->flags_3dcc_ & 0x200) && arg0->unknown_3e04_ <= 0) {
         func_ov005_0215b0a0(arg0);
         return;
     }

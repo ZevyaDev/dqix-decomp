@@ -169,7 +169,7 @@ extern "C" void StopGesture_020531f0(void* gameObject);
 extern "C" void func_0203409c(unsigned char* arg0);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
-extern "C" void SetVisitedZoneFlag_ov017_0219e290(void*, unsigned short);
+extern "C" void SetDQLocationVisitedFlag_ov017_0219e290(void*, unsigned short);
 extern "C" void ClearMapTalkCounts_0206ebc8(void* talkCounts);
 extern "C" void ClearZoneTalkCounts_0206ebdc(unsigned char*);
 extern "C" void UnloadFieldObjects_ov017_021a316c(Struct_ov017_0219d250_5* gameResources);
@@ -371,7 +371,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     } else {
         isMapPrefixChanged = previousZoneMap->firstPrefixCharacter_5_ != zoneMap->firstPrefixCharacter_5_ || previousZoneMap->secondPrefixCharacter_6_ != zoneMap->secondPrefixCharacter_6_ || previousZoneMap->thirdPrefixCharacter_7_ != zoneMap->thirdPrefixCharacter_7_;
     }
-    SetVisitedZoneFlag_ov017_0219e290(gameResources, zoneEntry->zoneId_0_);
+    SetDQLocationVisitedFlag_ov017_0219e290(gameResources, zoneEntry->zoneId_0_);
     if (zoneEntry->isSetupSkipped_a_ == 0) {
         if (isMapPrefixChanged) {
             ClearMapTalkCounts_0206ebc8(gameResources->pTalkCounts_44c4_);

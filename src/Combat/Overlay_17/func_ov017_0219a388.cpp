@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern "C" int GetPartyTrickSlot_02039730(void* arg0, int slotIndex);
+extern "C" int GetPartyTrickSlot_02039730(void* protagonist, int slotIndex);
 extern "C" void func_ov017_0219a544(unsigned char* arg0, char* arg1, int arg2, int arg3);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);

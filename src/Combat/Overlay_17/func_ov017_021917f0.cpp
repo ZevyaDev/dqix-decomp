@@ -25,7 +25,7 @@ struct WeaponPlacement_ov017_021917f0 {
 };
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" PartyMemberData_ov017_021917f0_2* func_02053c6c(unsigned char* arg0);
+extern "C" PartyMemberData_ov017_021917f0_2* func_02053c6c(unsigned char* gameObject);
 extern "C" WeaponPlacement_ov017_021917f0* GetWeaponPlacements_02099f60(void);
 extern "C" int GetBoneIndexForSlot_02053eb4(void*, int);
 extern "C" void SetWeaponBoneIndex_02053ec0(unsigned char*, int);

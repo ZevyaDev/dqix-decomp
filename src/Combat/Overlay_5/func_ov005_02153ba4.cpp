@@ -118,7 +118,7 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3dc4_;
     char unknown_3dc5_[3];
     int unknown_3dc8_;
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     unsigned char unknown_3dd0_;
     unsigned char unknown_3dd1_;
     unsigned char unknown_3dd2_;
@@ -259,7 +259,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     arg0->unknown_3dbf_ = 0;
     arg0->unknown_3dc4_ = 0;
     arg0->unknown_3dc8_ = 0;
-    memset(&arg0->unknown_3dcc_, 0, sizeof(arg0->unknown_3dcc_));
+    memset(&arg0->flags_3dcc_, 0, sizeof(arg0->flags_3dcc_));
     arg0->unknown_3dc0_ = -1;
     InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)arg0->unknown_19f4_);
     arg0->unknown_19f4_[0x3d] = 0;

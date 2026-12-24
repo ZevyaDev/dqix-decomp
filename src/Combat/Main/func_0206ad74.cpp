@@ -85,7 +85,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
 }
 #else
 
-struct FontGlyph_0204254c { int unknown_0_; signed char unknown_4_; signed char codeLength_5_0_ : 6; signed char unknown_5_6_ : 2; unsigned char unknown_6_[2]; };
+struct FontGlyph_0204254c { int unknown_0_; signed char width_4_; signed char codeLength_5_0_ : 6; signed char unknown_5_6_ : 2; unsigned char unknown_6_[2]; };
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
 struct Struct_0204500c_4;
@@ -165,7 +165,7 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
                 FontGlyph_0204254c* var15 = FindFontGlyph_0204254c((int)var7, arg0->unknown_19dc_);
                 if (var15) {
                     arg0->unknown_1942_++;
-                    int var16 = var15->unknown_4_;
+                    int var16 = var15->width_4_;
                     int var17 = var15->codeLength_5_0_;
                     arg0->unknown_1944_ += var16 + 1;
                     var7 += var17;

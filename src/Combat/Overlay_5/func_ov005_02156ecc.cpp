@@ -60,7 +60,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3dbf_;
     signed char unknown_3dc0_;
     char unknown_3dc1_[0x3dcc - 0x3dc1];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3de0 - 0x3dd0];
     short unknown_3de0_;
 };
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
             var6[var4] = var9;
             var7[var4] = var10;
             FillEquipMenuItemGrid_ov005_021555c0(arg0);
-            arg0->unknown_3dcc_ |= 0x40;
+            arg0->flags_3dcc_ |= 0x40;
             arg0->unknown_3daa_ = 0;
             arg0->unknown_3de0_ = -1;
             arg0->unknown_3dbb_ = var3;
@@ -124,5 +124,5 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
     PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
     SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
     var0->unknown_634_ |= 0x1 | 0x80;
-    arg0->unknown_3dcc_ |= 0x4 | 0x8;
+    arg0->flags_3dcc_ |= 0x4 | 0x8;
 }

@@ -7,7 +7,7 @@
 #endif
 
 extern "C" void DestroyScriptAllocators_ov001_0215aa5c(void);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern int gMainHeap_02114e20;
 
 // USA: func_ov017_021bb108

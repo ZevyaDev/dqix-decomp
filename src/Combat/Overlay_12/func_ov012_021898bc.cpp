@@ -16,8 +16,8 @@ extern "C" void func_ov012_02189934(void*, void*, int);
 // USA: OpenProfileLocationCategoryWindow_ov012_021898bc
 extern "C" ARM void OpenProfileLocationCategoryWindow_ov012_021898bc(char* profileMenu) {
     SetNextTextWindow_ov012_021893b4(profileMenu, *(unsigned char*)(profileMenu + Enum_ov012_021898bc_4977), 20, 1);
-    void* text = *(void**)(profileMenu + Enum_ov012_021898bc_4980);
-    memset(text, 0, Enum_ov012_021898bc_2400);
+    void* textBuffer = *(void**)(profileMenu + Enum_ov012_021898bc_4980);
+    memset(textBuffer, 0, Enum_ov012_021898bc_2400);
     func_ov012_02189934(profileMenu, *(void**)(profileMenu + Enum_ov012_021898bc_4980), 0);
 #if defined(jpn)
     OpenTextWindow_0205d304(profileMenu + Enum_ov012_021898bc_144, *(void**)(profileMenu + Enum_ov012_021898bc_4980), 0, 1, 0, 1, 0);

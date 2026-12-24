@@ -12,8 +12,8 @@ extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern int gMainHeap_02114e20;
 
-// USA: FreeMonsterListTaskMemory_ov017_021c0364
-extern "C" ARM void FreeMonsterListTaskMemory_ov017_021c0364(char* task) {
+// USA: FreeDefeatedMonsterListTaskMemory_ov017_021c0364
+extern "C" ARM void FreeDefeatedMonsterListTaskMemory_ov017_021c0364(char* task) {
 	VRAMBankSwitch_020979c0* vramBankSwitch = *(VRAMBankSwitch_020979c0**)(task + 0x1c);
 	if (vramBankSwitch != NULL) {
 		ResetVRAMBankSwitch_020979f4(vramBankSwitch);

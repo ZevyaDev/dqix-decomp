@@ -51,7 +51,7 @@ extern "C" char* func_0203bd08();
 extern "C" char* GetBGVRAMManager_0203b628();
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc*, int);
 extern "C" void func_02021428(void*, int);
-extern "C" void SetUpSubScreenBackgrounds_020209d0(void* arg0);
+extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
 extern "C" void func_0203b66c(char*);
 extern "C" void ResetOAMManager_0203bd24(char*);
 extern "C" void* GetSpriteTextManager_0203bd14();

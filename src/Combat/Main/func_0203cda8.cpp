@@ -3,7 +3,7 @@
 struct Struct_0203cda8 {
     char unknown_0_[0x60];
     int angle_60_;
-    int targetAngle_64_;
+    int targetFacing_64_;
 };
 
 // USA: SetSpriteFacingInstantly_0203cda8
@@ -14,5 +14,5 @@ extern "C" ARM void SetSpriteFacingInstantly_0203cda8(struct Struct_0203cda8* sp
     } else {
         sprite->angle_60_ = angle & ~0xff;
     }
-    sprite->targetAngle_64_ = sprite->angle_60_;
+    sprite->targetFacing_64_ = sprite->angle_60_;
 }

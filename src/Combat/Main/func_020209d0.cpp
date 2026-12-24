@@ -9,7 +9,7 @@ extern "C" void SetBG0SubControl_02020968(int screenSize, int colorMode, int scr
 extern "C" void SetBG1SubControl_0202099c(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 
 // USA: SetUpSubScreenBackgrounds_020209d0
-extern "C" ARM void SetUpSubScreenBackgrounds_020209d0(void* arg0) {
+extern "C" ARM void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay) {
     volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
 
     DisableSubObjVRAMBanks();

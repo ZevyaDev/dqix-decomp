@@ -12,7 +12,7 @@ struct Struct_ov017_021d2d00 {
     unsigned short recoveryAmounts_8_;
     unsigned short recoveryAmounts_a_;
     unsigned short recoveryAmounts_c_;
-    signed char senderObjectIndex_e_;
+    signed char senderIndex_e_;
 };
 
 // USA: func_ov017_021d2d00
@@ -28,5 +28,5 @@ extern "C" ARM void func_ov017_021d2d00(Struct_ov017_021d2d00* arg0, Struct_ov01
     arg0->recoveryAmounts_8_ = arg1->recoveryAmounts_8_;
     arg0->recoveryAmounts_a_ = arg1->recoveryAmounts_a_;
     arg0->recoveryAmounts_c_ = arg1->recoveryAmounts_c_;
-    arg0->senderObjectIndex_e_ = arg1->senderObjectIndex_e_;
+    arg0->senderIndex_e_ = arg1->senderIndex_e_;
 }

@@ -11,7 +11,7 @@ struct Struct_ov005_02153954 {
     char unknown_ee4_[R(0x3d33 - 0xee0, 0x3dbb - 0xee4)];
     signed char unknown_3dbb_;
     char unknown_3dbc_[0x3dcc - 0x3dbc];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3ddc - 0x3dd0];
     unsigned char unknown_3ddc_;
     unsigned char unknown_3ddd_;
@@ -49,5 +49,5 @@ extern "C" ARM void func_ov005_02159850(Struct_ov005_02153954* arg0) {
     arg0->unknown_3ddf_ = 0;
     Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c(((Struct_ov005_02159850*)GetGameResources())->unknown_3708_);
     var0->unknown_634_ |= 0x81;
-    arg0->unknown_3dcc_ |= 0xc;
+    arg0->flags_3dcc_ |= 0xc;
 }

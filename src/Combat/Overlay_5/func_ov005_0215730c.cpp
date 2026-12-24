@@ -29,7 +29,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3dbf_;
     signed char unknown_3dc0_;
     char unknown_3dc1_[0x3dcc - 0x3dc1];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
 };
 
 extern int gSoundEffectManager_02108760;
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov005_0215730c(Struct_ov005_02153954* arg0) {
     if (g_keyManager.TestKeysPressed(4)) {
         if (arg0->unknown_3db8_ == 2 || arg0->unknown_3db8_ == 3 || arg0->unknown_3db8_ == 4) {
             SetEquipMenuMode_ov005_0215792c(arg0, 7);
-            arg0->unknown_3dcc_ |= 0x80000;
+            arg0->flags_3dcc_ |= 0x80000;
             return;
         }
     }

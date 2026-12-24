@@ -17,9 +17,9 @@ static const int kList=0x6fc, kNode=0xb8c;
 // USA: QueueArrivalEffectTask_ov017_021a65c4
 extern "C" ARM void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept) {
 	GameResources* resources = GetGameResources();
-	char* gameResourcesBytes = (char*)resources + 0x3000;
-	Queue_0201bdac_2* queue = *(Queue_0201bdac_2**)(gameResourcesBytes + kList);
-	Struct_ov017_021a65c4* task = *(Struct_ov017_021a65c4**)(gameResourcesBytes + kNode);
+	char* resourcesBase = (char*)resources + 0x3000;
+	Queue_0201bdac_2* queue = *(Queue_0201bdac_2**)(resourcesBase + kList);
+	Struct_ov017_021a65c4* task = *(Struct_ov017_021a65c4**)(resourcesBase + kNode);
 	func_ov017_021a6608(task);
 	*((unsigned char*)task + 0xc) = arrivalKind;
 	if (isBattleManagerKept != 0) {

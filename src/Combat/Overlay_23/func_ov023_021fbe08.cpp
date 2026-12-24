@@ -6,7 +6,7 @@
 #endif
 
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void*);
-extern "C" void func_020de848(void* arg0);
+extern "C" void func_020de848(void* itemTable);
 
 // USA: InitMenuItemTable_ov023_021fbe08
 extern "C" ARM int InitMenuItemTable_ov023_021fbe08(void* menuItemTable, void* menu, short id, short heapId, void* flags) {

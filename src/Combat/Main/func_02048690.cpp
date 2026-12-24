@@ -12,7 +12,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern unsigned char gSoundEffectManager_02108760;
 
 struct Struct_02048690 {
-    unsigned char animationName_0_;
+    unsigned char animName_0_;
     unsigned char unknown_1_[0xf];
     unsigned char animationFlags_10_;
     unsigned char unknown_11_0_ : 1;
@@ -68,7 +68,7 @@ extern "C" ARM void func_02048690(void* arg0) {
     var3 = (int)(((long long)var3 * 0x10a + 0x800) >> 12);
 
     struct Struct_02048690 var4;
-    var4.animationName_0_ = 0;
+    var4.animName_0_ = 0;
     var4.animationFlags_10_ = 1;
     var4.startDelay_12_ = 0;
     var4.parentObjectIndex_14_ = -1;

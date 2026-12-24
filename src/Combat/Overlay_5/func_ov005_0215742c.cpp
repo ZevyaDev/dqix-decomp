@@ -31,7 +31,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3dbf_;
     signed char unknown_3dc0_;
     char unknown_3dc1_[0x3dcc - 0x3dc1];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
 };
 
 extern int gSoundEffectManager_02108760;
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov005_0215742c(Struct_ov005_02153954* arg0) {
     }
     if (!func_ov005_02158560(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_), 0))
         return;
-    arg0->unknown_3dcc_ |= 0x100;
+    arg0->flags_3dcc_ |= 0x100;
     PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbc_);
     FillEquipMenuItemGrid_ov005_021555c0(arg0);
 }

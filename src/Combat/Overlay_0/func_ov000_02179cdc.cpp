@@ -20,7 +20,7 @@ struct Struct_ov000_02179cdc {
     short unknown_a6_;
     short unknown_a8_;
     short nextTextY_aa_;
-    short nextGlyphWidth_ac_;
+    short nextCharacterAdvance_ac_;
     short unknown_ae_;
     char unknown_b0_;
     unsigned char unknown_b1_;
@@ -187,7 +187,7 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
 #else
     var10->nextTextY_aa_ = 6;
 #endif
-    var10->nextGlyphWidth_ac_ = 0xa;
+    var10->nextCharacterAdvance_ac_ = 0xa;
     var10->unknown_ae_ = 0xe;
     var10->unknown_b1_ = 0x16;
 #if defined(jpn)

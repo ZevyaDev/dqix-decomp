@@ -32,13 +32,13 @@ struct Struct_ov013_021846a0_2 {
 #endif
     char stringList_620_[0x18];
     unsigned char unknown_638_[4];
-    unsigned char unknown_63c_;
+    unsigned char state_63c_;
     unsigned char unknown_63d_;
     unsigned char unknown_63e_;
     bool unknown_63f_;
     bool unknown_640_;
     unsigned int unknown_644_;
-    int unknown_648_;
+    int cursorChange_648_;
 #if !defined(jpn)
     int unknown_64c_;
 #endif
@@ -46,7 +46,7 @@ struct Struct_ov013_021846a0_2 {
     void* unknown_654_;
     char* unknown_658_;
     int unknown_65c_;
-    int unknown_660_;
+    int yesNoCursorIndex_660_;
     unsigned char unknown_664_;
     unsigned char unknown_665_;
     char unknown_666_[2];
@@ -67,13 +67,13 @@ extern "C" ARM void func_ov013_0218678c(Struct_ov013_021846a0_2* arg0) {
     arg0->cursorSpriteFlags_6bc_ &= ~1;
     arg0->unknown_638_[2] = 0;
 
-    if (arg0->unknown_63d_ != arg0->unknown_63c_) return;
+    if (arg0->unknown_63d_ != arg0->state_63c_) return;
 
     if (!g_keyManager.TestKeysPressed(0x613) && !g_touchInput.IsPressed()) {
         return;
     }
 
-    arg0->unknown_63c_ = 1;
+    arg0->state_63c_ = 1;
     g_keyManager.CancelCurrentKeyRepeat();
     SetCursorTextWindow_0205dee8((struct TextWindowManager_0205dee8*)arg0->unknown_38_, 2);
     CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_38_, 0);

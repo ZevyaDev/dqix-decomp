@@ -50,7 +50,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3dbf_;
     signed char unknown_3dc0_;
     char unknown_3dc1_[0x3dcc - 0x3dc1];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3e05 - 0x3dd0];
     signed char unknown_3e05_;
     signed char unknown_3e06_;
@@ -83,15 +83,15 @@ extern "C" ARM void func_ov005_021562b8(Struct_ov005_02153954* arg0) {
         if (var0 == 0 || var1 == 0)
             return;
         Struct_ov005_02153ba4_2* var3 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-        if (!(arg0->unknown_3dcc_ & 0x400) && (var3->unknown_634_ & 0x800)) {
+        if (!(arg0->flags_3dcc_ & 0x400) && (var3->unknown_634_ & 0x800)) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x1b, 0);
             SetEquipMenuMode_ov005_0215792c(arg0, 1);
             return;
         }
         func_ov005_02156658(arg0, var0, var1);
-        if (!(arg0->unknown_3dcc_ & 0x400) && var0 >= 0x80 && var1 >= 0xb0) {
+        if (!(arg0->flags_3dcc_ & 0x400) && var0 >= 0x80 && var1 >= 0xb0) {
             SetEquipMenuMode_ov005_0215792c(arg0, 7);
-            arg0->unknown_3dcc_ |= 0x80000;
+            arg0->flags_3dcc_ |= 0x80000;
             return;
         }
         if (arg0->unknown_3dc0_ != -1)

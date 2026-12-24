@@ -49,7 +49,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3dbf_;
     signed char unknown_3dc0_;
     char unknown_3dc1_[0x3dcc - 0x3dc1];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3de0 - 0x3dd0];
     short unknown_3de0_;
 };
@@ -83,12 +83,12 @@ extern "C" ARM void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, i
         SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
         arg0->unknown_3de0_ = (arg0->unknown_3dbb_ - 8) + arg0->unknown_3dbd_ * 16;
         arg0->unknown_3dc0_ = 0;
-        arg0->unknown_3dcc_ |= 0x80;
+        arg0->flags_3dcc_ |= 0x80;
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
         var0->unknown_634_ &= ~1;
         var0->unknown_634_ &= ~0x80;
-        arg0->unknown_3dcc_ &= ~4;
-        arg0->unknown_3dcc_ &= ~8;
+        arg0->flags_3dcc_ &= ~4;
+        arg0->flags_3dcc_ &= ~8;
         return;
     }
     arg0->unknown_3d78_ = -1;

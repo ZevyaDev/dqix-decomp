@@ -7,7 +7,7 @@
 
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" void RemoveLoadTask_02022b90(void* arg0, int* taskId);
+extern "C" void RemoveLoadTask_02022b90(void* subScreenDisplay, int* taskId);
 
 struct Struct_020dc3d4 {
     unsigned char unknown_0_[IS_JPN ? 0x919 : 0x9c5];

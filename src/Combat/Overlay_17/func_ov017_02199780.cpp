@@ -19,7 +19,7 @@ struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWindowManager_0205d2bc*);
 extern "C" void ResetTextWindowManager_0205d048(void* windowManager);
 
-extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* resourcesBase);
+extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 
 extern "C" int LoadToMainBG1CharacterData(int arg0, int arg1, unsigned int arg2);
 

@@ -2,7 +2,7 @@
 
 #pragma define_section initcode ".init" RX
 
-extern "C" void ConstructSoundEffectManager_0205ec2c(void* arg0);
+extern "C" void ConstructSoundEffectManager_0205ec2c(void* manager);
 extern "C" void func_0205ec30(void* arg0);
 extern "C" void __register_global_object(int arg0, int arg1, void* arg2);
 

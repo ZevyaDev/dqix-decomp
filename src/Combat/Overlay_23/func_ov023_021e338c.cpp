@@ -14,7 +14,7 @@ struct Struct_ov023_021e3030 {
     signed char previousState_4e7_;
     unsigned char unknown_4e8_[Enum_ov023_021e338c_1588 - Enum_ov023_021e338c_1252 - 4];
     unsigned short flags_634_;
-    unsigned char unknown_636_;
+    unsigned char isCloseStarted_636_;
 };
 
 // USA: func_ov023_021e338c

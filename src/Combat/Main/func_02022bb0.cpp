@@ -5,7 +5,7 @@
 #define func_02022bb0 func_02022644
 #endif
 
-extern "C" void RemoveLoadTask_02022b90(void *arg0, int *taskId);
+extern "C" void RemoveLoadTask_02022b90(void *subScreenDisplay, int *taskId);
 
 struct Struct_02022bb0 {
 #if defined(jpn)

@@ -76,7 +76,7 @@ struct GameState;
 extern "C" int GetTreasureMapCount_02011804(GameState*);
 extern "C" void SetCanvassChoosingFlag_020119d8(void*);
 extern "C" void func_ov017_021a9ff0(int arg0);
-extern "C" void QueueProfileSettingsTask_ov017_021c1798(GameResources* gameResources, unsigned char arg1);
+extern "C" void QueueProfileSettingsTask_ov017_021c1798(GameResources* gameResources, unsigned char isOpenedFromField);
 int IsBrightnessTransitionActive(void* word);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);

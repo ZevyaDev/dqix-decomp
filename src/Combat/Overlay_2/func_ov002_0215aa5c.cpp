@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int GetPartyTrickSlot_02039730(void* arg0, int slotIndex);
+extern "C" int GetPartyTrickSlot_02039730(void* protagonist, int slotIndex);
 
 // USA: LoadPartyTrickSlots_ov002_0215aa5c
 extern "C" ARM void LoadPartyTrickSlots_ov002_0215aa5c(char* menu) {

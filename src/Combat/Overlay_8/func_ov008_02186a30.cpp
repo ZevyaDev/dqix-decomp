@@ -11,12 +11,12 @@ extern "C" int UpdateKeyMenuCursor_0205bf58(void*, void*);
 extern "C" ARM int UpdateBattleRecordsMenuInput_ov008_02186a30(void* battleRecords, void* ticks) {
     int isTouchUsed = 0;
     int entryIndex = -1;
-    int x, y;
-    g_touchInput.GetTouchPoint(&x, &y);
+    int touchX, touchY;
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
 
     if (g_touchInput.pressed_ != 0) {
         isTouchUsed = 1;
-        entryIndex = func_ov008_02186b18(battleRecords, x, y);
+        entryIndex = func_ov008_02186b18(battleRecords, touchX, touchY);
         if (entryIndex != -1) {
             SetMenuCursorIndex_0205bb04((struct MenuCursor_0205bb04*)((char*)battleRecords + 0x750), entryIndex);
         }

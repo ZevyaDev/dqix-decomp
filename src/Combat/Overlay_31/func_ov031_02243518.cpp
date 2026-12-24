@@ -20,7 +20,7 @@ struct Struct_ov031_02243518 {
     char unknown_310_[0x64];
     unsigned char modeFlags_374_;
     char unknown_375_[7];
-    int unknown_37c_, unknown_380_, unknown_384_, unknown_388_, apInfoFileSize_38c_;
+    int unknown_37c_, unknown_380_, unknown_384_, unknown_388_, accessPointInfoFileSize_38c_;
     unsigned char unknown_390_, unknown_391_;
     char unknown_392_[2];
     int errorCode_394_;
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov031_02243518(Struct_ov031_02243518* arg0, int arg1) {
     arg0->unknown_380_ = 0;
     arg0->unknown_384_ = 0;
     arg0->unknown_388_ = 0;
-    arg0->apInfoFileSize_38c_ = 0;
+    arg0->accessPointInfoFileSize_38c_ = 0;
     arg0->unknown_390_ = 0;
     arg0->unknown_391_ = 0;
     arg0->errorCode_394_ = 0;

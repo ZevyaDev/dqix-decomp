@@ -26,10 +26,10 @@ struct Struct_ov003_021672e4 {
     int loadTaskId_64_;
     int scrollX_68_;
     int scrollY_6c_;
-    int handlerIndex_70_;
+    int drawMethodIndex_70_;
     unsigned char unknown_74_;
     unsigned char unknown_75_;
-    unsigned char memberId_76_;
+    unsigned char pattyMemberId_76_;
 };
 
 // USA: func_ov003_021672e4
@@ -47,8 +47,8 @@ extern "C" ARM void func_ov003_021672e4(struct Struct_ov003_021672e4* arg0, int 
     arg0->savedSubScreenLayers_60_ = (*(volatile unsigned int*)0x4001000 & 0x1f00) >> 8;
     arg0->loadTaskId_64_ = -1;
     arg0->scrollX_68_ = arg0->scrollY_6c_ = 0;
-    arg0->handlerIndex_70_ = arg1;
+    arg0->drawMethodIndex_70_ = arg1;
     arg0->unknown_74_ = 0;
     arg0->unknown_75_ = 0;
-    arg0->memberId_76_ = (unsigned char)arg2;
+    arg0->pattyMemberId_76_ = (unsigned char)arg2;
 }

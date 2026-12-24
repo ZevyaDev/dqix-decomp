@@ -22,11 +22,11 @@ extern "C" ARM void FreeFieldAllocatorsForBattle_ov017_021a050c(GameResources* g
 
     for (int i = 0; data_ov017_021d669c[i] >= 0; i++) {
         int allocatorIndex = data_ov017_021d669c[i];
-        void* memory = gameResources->allocator_array_38[allocatorIndex].GetSignedAllocator();
+        void* block = gameResources->allocator_array_38[allocatorIndex].GetSignedAllocator();
         gameResources->allocator_array_38[allocatorIndex].Destroy();
         gameResources->allocator_array_38[allocatorIndex].ResetAllocatorPointer();
-        if (memory != NULL) {
-            func_02012da4(&gMainHeap_02114e20, memory);
+        if (block != NULL) {
+            func_02012da4(&gMainHeap_02114e20, block);
         }
     }
 

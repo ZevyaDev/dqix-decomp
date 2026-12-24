@@ -1253,7 +1253,7 @@ extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
 extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
-extern "C" void InvalidateCharacterModelPart_ov023_021e6158(Struct_ov009_021863d0* model, int part);
+extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(Struct_ov009_021863d0* model, int part);
 #if defined(jpn)
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char*, int);
 #else
@@ -1302,15 +1302,15 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
             if (var3->unknown_c12_ == 0)
             {
 #if defined(jpn)
-                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 0);
-                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 2);
-                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 3);
-                InvalidateCharacterModelPart_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 4);
+                ClearCharacterModelPartItemId_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 0);
+                ClearCharacterModelPartItemId_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 2);
+                ClearCharacterModelPartItemId_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 3);
+                ClearCharacterModelPartItemId_ov023_021e6158((Struct_ov009_021863d0*)arg0->pNextModel_7fc_, 4);
 #else
-                InvalidateCharacterModelPart_ov023_021e6158(var3, 0);
-                InvalidateCharacterModelPart_ov023_021e6158(var3, 2);
-                InvalidateCharacterModelPart_ov023_021e6158(var3, 3);
-                InvalidateCharacterModelPart_ov023_021e6158(var3, 4);
+                ClearCharacterModelPartItemId_ov023_021e6158(var3, 0);
+                ClearCharacterModelPartItemId_ov023_021e6158(var3, 2);
+                ClearCharacterModelPartItemId_ov023_021e6158(var3, 3);
+                ClearCharacterModelPartItemId_ov023_021e6158(var3, 4);
 #endif
             }
         }

@@ -15,7 +15,7 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3dbe_;
     signed char unknown_3dbf_;
     char unknown_3dc0_[0x3dcc - 0x3dc0];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3df4 - 0x3dd0];
     unsigned char unknown_3df4_[8];
 };
@@ -41,13 +41,13 @@ extern "C" ARM int func_ov005_021585fc(Struct_ov005_02153954* arg0, int arg1) {
     if (var3) {
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
         if (arg1 < 0)
-            arg0->unknown_3dcc_ |= 0x20000;
+            arg0->flags_3dcc_ |= 0x20000;
         else
-            arg0->unknown_3dcc_ |= 0x40000;
+            arg0->flags_3dcc_ |= 0x40000;
         arg0->unknown_3dbe_ = arg0->unknown_3dbc_;
         arg0->unknown_3dbf_ = arg0->unknown_3dbd_;
         arg0->unknown_3dbd_ = var2;
-        arg0->unknown_3dcc_ |= 0x40;
+        arg0->flags_3dcc_ |= 0x40;
         arg0->unknown_3daa_ = 0;
     }
     return var3;

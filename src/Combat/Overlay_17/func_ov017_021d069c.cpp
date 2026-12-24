@@ -13,7 +13,7 @@ struct Struct_ov017_021d069c {
     unsigned char storyChapter_4_;
     unsigned char storyStep_5_;
     unsigned char storySubStep_6_;
-    unsigned char requesterObjectIndex_7_0_ : 2;
+    unsigned char recipientIndex_7_0_ : 2;
     unsigned char unknown_7_2_ : 1;
     unsigned char hostSyncType_7_3_ : 2;
     unsigned char unknown_7_5_ : 1;
@@ -21,7 +21,7 @@ struct Struct_ov017_021d069c {
     unsigned short hostZoneId_8_;
     unsigned short alternateZoneId_a_;
     unsigned short eventOrBattleId_c_;
-    unsigned short doneFlagOffset_e_;
+    unsigned short doneFlagOffsetOrBattleZoneId_e_;
     unsigned short eventZoneId_10_;
     unsigned short hostSyncEventId_12_;
 };
@@ -36,7 +36,7 @@ struct Struct_ov017_021d069c_2 {
     unsigned char unknown_8_;
     unsigned char unknown_9_;
     unsigned short eventOrBattleId_a_;
-    unsigned short doneFlagOffset_c_;
+    unsigned short doneFlagOffsetOrBattleZoneId_c_;
     unsigned short eventZoneId_e_;
     unsigned short hostSyncEventId_10_;
 };
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov017_021d069c(int arg0, struct Struct_ov017_021d069c* 
     if (arg0 != 0) {
         return;
     }
-    if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) != arg1->requesterObjectIndex_7_0_) {
+    if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) != arg1->recipientIndex_7_0_) {
         return;
     }
 
@@ -75,10 +75,10 @@ extern "C" ARM void func_ov017_021d069c(int arg0, struct Struct_ov017_021d069c* 
     var2 = var2 & 0xff;
     if (var2 == 0) {
         var1.eventOrBattleId_a_ = (unsigned short)*(short*)((char*)arg1 + 0xc);
-        var1.doneFlagOffset_c_ = arg1->doneFlagOffset_e_;
+        var1.doneFlagOffsetOrBattleZoneId_c_ = arg1->doneFlagOffsetOrBattleZoneId_e_;
     } else if (var2 == 1) {
         var1.eventOrBattleId_a_ = arg1->eventOrBattleId_c_;
-        var1.doneFlagOffset_c_ = arg1->doneFlagOffset_e_;
+        var1.doneFlagOffsetOrBattleZoneId_c_ = arg1->doneFlagOffsetOrBattleZoneId_e_;
         var1.eventZoneId_e_ = arg1->eventZoneId_10_;
         var1.hostSyncEventId_10_ = arg1->hostSyncEventId_12_;
     }

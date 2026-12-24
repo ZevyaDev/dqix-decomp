@@ -13,13 +13,13 @@ struct Struct_ov013_021846a0_2 {
 #endif
     char stringList_620_[0x18];
     unsigned char unknown_638_[4];
-    unsigned char unknown_63c_;
+    unsigned char state_63c_;
     unsigned char unknown_63d_;
     unsigned char unknown_63e_;
     bool unknown_63f_;
     bool unknown_640_;
     unsigned int unknown_644_;
-    int unknown_648_;
+    int cursorChange_648_;
 #if !defined(jpn)
     int unknown_64c_;
 #endif
@@ -27,7 +27,7 @@ struct Struct_ov013_021846a0_2 {
     void* unknown_654_;
     char* unknown_658_;
     int unknown_65c_;
-    int unknown_660_;
+    int yesNoCursorIndex_660_;
     unsigned char unknown_664_;
     unsigned char unknown_665_;
     char unknown_666_[2];
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
     if (allocationWindows->unknown_65c_ < 0) allocationWindows->unknown_65c_ = 5;
     if (allocationWindows->unknown_65c_ >= 6) allocationWindows->unknown_65c_ = 0;
     int var4 = g_touchInput.TestPressInRectangle(0x1e, 0x5a, 0x2a, 0xa);
-    if (allocationWindows->unknown_648_ == 2) {
+    if (allocationWindows->cursorChange_648_ == 2) {
         allocationWindows->unknown_65c_ = (signed char)GetCursorIndex_0205d794((Struct_0205c570*)allocationWindows->unknown_34_);
         var2 = true;
     }
@@ -118,7 +118,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
                 if (g_keyManager.TestKeyRepeat(0x611) ||
                     (g_touchInput.repeatFired_ && g_touchInput.TestHoldInRectangle(0x8c, allocationWindows->unknown_65c_ * 0xd + 0x14, 0xe, 0xb))) {
                     allocationWindows->cursorSpriteFlags_6bc_ &= ~1;
-                    allocationWindows->unknown_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_2;
+                    allocationWindows->state_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_2;
                     var3 = true;
                     var2 = true;
                     if (allocationWindows->unknown_640_) OpenSkillPointAllocationMessageWindow_ov013_02185828((unsigned char*)allocationWindows);
@@ -142,7 +142,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
                     var5 = false;
                     if (allocationWindows->unknown_670_ != 0x64) {
                         allocationWindows->cursorSpriteFlags_6bc_ &= ~1;
-                        allocationWindows->unknown_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_2;
+                        allocationWindows->state_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_2;
                         var3 = true;
                         var2 = true;
                         if (allocationWindows->unknown_640_) OpenSkillPointAllocationMessageWindow_ov013_02185828((unsigned char*)allocationWindows);
@@ -158,7 +158,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
         }
     }
     Struct_ov013_021846a0_2::Enum_ov013_02186160 var6 = Struct_ov013_021846a0_2::Enum_ov013_02186160_m1;
-    if (g_keyManager.TestKeysPressed(0x601) && allocationWindows->unknown_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2) {
+    if (g_keyManager.TestKeysPressed(0x601) && allocationWindows->state_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2) {
         if (allocationWindows->unknown_65c_ != 5 && allocationWindows->unknown_66c_ == 0) {
             allocationWindows->unknown_65c_ = 5;
             var2 = true;
@@ -173,22 +173,22 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
             allocationWindows->unknown_65c_ != 5 && allocationWindows->unknown_66c_ == 0) {
             allocationWindows->unknown_65c_ = 5;
             var2 = true;
-        } else if (g_keyManager.TestKeysPressed(2) && allocationWindows->unknown_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2) {
+        } else if (g_keyManager.TestKeysPressed(2) && allocationWindows->state_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2) {
             if (var0[allocationWindows->unknown_65c_] == 0 || allocationWindows->unknown_65c_ == 5 || allocationWindows->unknown_65c_ == 6)
                 var6 = Struct_ov013_021846a0_2::Enum_ov013_02186160_4;
-        } else if (allocationWindows->unknown_65c_ == 5 && allocationWindows->unknown_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2 && g_touchInput.released_ &&
+        } else if (allocationWindows->unknown_65c_ == 5 && allocationWindows->state_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2 && g_touchInput.released_ &&
                    (unsigned int)g_touchInput.prevTimeHeld_ < 0x14 && allocationWindows->unknown_665_ == 1) {
             if (var4) {
                 allocationWindows->unknown_665_ = 0;
                 var6 = Struct_ov013_021846a0_2::Enum_ov013_02186160_3;
             }
-        } else if (HitTestCursorWindowTouch_0205d97c((TextWindowManager_0205d81c*)allocationWindows->unknown_34_) == 2 && allocationWindows->unknown_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2) {
+        } else if (HitTestCursorWindowTouch_0205d97c((TextWindowManager_0205d81c*)allocationWindows->unknown_34_) == 2 && allocationWindows->state_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2) {
             var6 = Struct_ov013_021846a0_2::Enum_ov013_02186160_4;
         }
     }
     if (var6 == Struct_ov013_021846a0_2::Enum_ov013_02186160_3 || var6 == Struct_ov013_021846a0_2::Enum_ov013_02186160_4) {
-        if (var6 == Struct_ov013_021846a0_2::Enum_ov013_02186160_3) allocationWindows->unknown_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_3;
-        else allocationWindows->unknown_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_4;
+        if (var6 == Struct_ov013_021846a0_2::Enum_ov013_02186160_3) allocationWindows->state_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_3;
+        else allocationWindows->state_63c_ = Struct_ov013_021846a0_2::Enum_ov013_02186160_4;
         allocationWindows->cursorSpriteFlags_6bc_ &= ~1;
         var3 = true;
         var2 = true;
@@ -256,7 +256,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
         }
     }
 
-    int cursorChange = allocationWindows->unknown_648_;
+    int cursorChange = allocationWindows->cursorChange_648_;
     if (cursorChange == 0) {
         if (allocationWindows->unknown_66c_ >= 0 && allocationWindows->unknown_65c_ < 5) {
             if (g_keyManager.TestKeyRepeat(0x20) != 0 ||
@@ -304,7 +304,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
 
     if (nextState >= 0) {
         allocationWindows->unknown_64c_ = 0;
-        allocationWindows->unknown_63c_ = (unsigned char)nextState;
+        allocationWindows->state_63c_ = (unsigned char)nextState;
         allocationWindows->unknown_665_ = 0;
         allocationWindows->cursorSpriteFlags_6bc_ &= ~1;
         isQuestionStarted = 1;

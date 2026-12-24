@@ -8,8 +8,8 @@ struct Struct_020a03f8 {
 };
 
 // USA: AddCanvassedGuestCount_020a03f8
-extern "C" ARM void AddCanvassedGuestCount_020a03f8(struct Struct_020a03f8* records, unsigned int guestCount) {
-    unsigned int newCount = records->canvassedGuestCount_11_1_ + guestCount;
+extern "C" ARM void AddCanvassedGuestCount_020a03f8(struct Struct_020a03f8* records, unsigned int count) {
+    unsigned int newCount = records->canvassedGuestCount_11_1_ + count;
     if (newCount > 0x270f) {
         newCount = 0x270f;
     }

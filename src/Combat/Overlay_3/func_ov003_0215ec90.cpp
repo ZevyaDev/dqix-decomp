@@ -10,7 +10,7 @@ struct Struct_ov003_0215ec90_2 {
 
 struct FontGlyph_0204254c {
     char unknown_0_[4];
-    signed char unknown_4_;
+    signed char width_4_;
 };
 
 struct Struct_ov003_0215ec90 {
@@ -90,7 +90,7 @@ extern "C" ARM int func_ov003_0215ec90(struct Struct_ov003_0215ec90* arg0) {
                     var6 = func_020420e8(var9, 0);
                     var5 = FindFontGlyph_0204254c(var3, 0);
                     if (var5 != 0) {
-                        var6 += var5->unknown_4_ + 1;
+                        var6 += var5->width_4_ + 1;
                     }
                     if (var10 < var6) {
                         break;

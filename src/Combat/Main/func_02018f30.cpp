@@ -8,8 +8,8 @@ enum { Enum_02018f30_1260 = 0x50c, Enum_02018f30_54 = 0x56 };
 enum { Enum_02018f30_1260 = 0x4ec, Enum_02018f30_54 = 0x36 };
 #endif
 
-// USA: SetZoneModelsDiffuseColor_02018f30
-extern "C" ARM void SetZoneModelsDiffuseColor_02018f30(unsigned char* zone) {
+// USA: SetChestModelsDiffuseColor_02018f30
+extern "C" ARM void SetChestModelsDiffuseColor_02018f30(unsigned char* zone) {
     int i;
     for (i = 0; i < 2; i++) {
         void* model = *(void**)(zone + i * 0xac + Enum_02018f30_1260);

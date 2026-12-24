@@ -2,7 +2,7 @@
 #include "NitroSDK/Matrix.h"
 
 struct Struct_ov001_021592bc { int unknown_0_; int unknown_4_; int unknown_8_; };
-struct Struct_0203cdd8 { char unknown_0_[0x64]; int targetAngle_64_; };
+struct Struct_0203cdd8 { char unknown_0_[0x64]; int targetFacing_64_; };
 
 ARM void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 extern "C" void SetSpriteFacing_0203cdd8(struct Struct_0203cdd8* sprite, int angle);

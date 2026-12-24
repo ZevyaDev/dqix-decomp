@@ -8,7 +8,7 @@ enum { Enum_ov003_02170b74_1120 = 0x460 };
 struct Appearance_020827c4;
 
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void VectorizedMemset(void* dst, int val, unsigned int len);
 extern "C" void InitAppearance_020827c4(struct Appearance_020827c4* appearance);
 
 struct Struct_ov003_02170b74_2 {

@@ -53,7 +53,7 @@ struct Struct_ov005_02153954 {
     SafeAllocator unknown_c8_[16];
     SafeAllocator unknown_208_;
     char unknown_21c_[0xd84 - 0x21c];
-    Struct_ov005_02155d6c unknown_d84_;
+    Struct_ov005_02155d6c draggedItemTextureArena_d84_;
     char unknown_df4_[LOW_REGION(0x2d08 - 0xdf4, 0x2d90 - 0xdf4)];
     Struct_ov005_02153ba4 unknown_2d90_[24];
     Struct_ov005_02155d6c_2 unknown_3030_[24];
@@ -77,7 +77,7 @@ struct Struct_ov005_02153954 {
     char unknown_3db6_;
     unsigned char unknown_3db7_;
     char unknown_3db8_[0x3dcc - 0x3db8];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
 };
 
 // USA: func_ov005_02155d6c
@@ -88,11 +88,11 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
             Struct_ov005_02153ba4* var1 = &arg0->unknown_2d90_[arg0->unknown_3d78_];
             if (var1->unknown_14_ == 0) {
                 ((SPRSprite*)((Struct_02012fa4*)&arg0->unknown_3cf0_))->Release();
-                ((TextureArena*)((TextureVRAMArea_0203d028*)&arg0->unknown_d84_))->Reset();
-                ((TextureArena*)((char*)&arg0->unknown_d84_))->Restore();
+                ((TextureArena*)((TextureVRAMArea_0203d028*)&arg0->draggedItemTextureArena_d84_))->Reset();
+                ((TextureArena*)((char*)&arg0->draggedItemTextureArena_d84_))->Restore();
                 arg0->unknown_208_.Reset();
                 ((SPRSprite*)(&arg0->unknown_3cf0_))->LoadFromSPR((const void*)(arg0->unknown_3d8c_), (SafeAllocator*)(&arg0->unknown_208_));
-                ((TextureArena*)((char*)&arg0->unknown_d84_))->Save();
+                ((TextureArena*)((char*)&arg0->draggedItemTextureArena_d84_))->Save();
             }
             var1->unknown_14_ = -1;
             var1->unknown_3_ = 0;
@@ -195,8 +195,8 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
             arg0->unknown_3db7_ = var0 - 1;
             arg0->unknown_3daa_ = 0;
         }
-        arg0->unknown_3dcc_ |= 2;
+        arg0->flags_3dcc_ |= 2;
         return;
     }
-    arg0->unknown_3dcc_ &= ~2;
+    arg0->flags_3dcc_ &= ~2;
 }

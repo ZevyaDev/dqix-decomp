@@ -17,7 +17,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3dbf_;
     signed char unknown_3dc0_;
     char unknown_3dc1_[0x3dcc - 0x3dc1];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3df0 - 0x3dd0];
     signed char unknown_3df0_;
     signed char unknown_3df1_;
@@ -33,19 +33,19 @@ extern "C" ARM void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equip
     equipMenuUI->unknown_3dba_ = 0;
     if (equipMenuUI->unknown_3db8_ == 0) {
         equipMenuUI->unknown_3dbe_ = equipMenuUI->unknown_3dbc_;
-        equipMenuUI->unknown_3dcc_ |= 0x400;
+        equipMenuUI->flags_3dcc_ |= 0x400;
     } else {
-        equipMenuUI->unknown_3dcc_ &= ~0x400;
+        equipMenuUI->flags_3dcc_ &= ~0x400;
     }
     if (equipMenuUI->unknown_3db8_ == 0 && equipMenuUI->unknown_3db9_ == 1) {
         equipMenuUI->unknown_3df0_ = 3;
         equipMenuUI->unknown_3df1_ = 30;
         equipMenuUI->unknown_3df2_ = 30;
-        equipMenuUI->unknown_3dcc_ &= ~0x1000;
-        equipMenuUI->unknown_3dcc_ &= ~0x2000;
+        equipMenuUI->flags_3dcc_ &= ~0x1000;
+        equipMenuUI->flags_3dcc_ &= ~0x2000;
     } else if (equipMenuUI->unknown_3db9_ == 3) {
         equipMenuUI->unknown_3df0_ = 0;
-        equipMenuUI->unknown_3dcc_ &= ~0x1000;
+        equipMenuUI->flags_3dcc_ &= ~0x1000;
     }
     if (equipMenuUI->unknown_3db8_ != 5 && equipMenuUI->unknown_3db8_ != 1 && equipMenuUI->unknown_3db8_ != 7)
         func_ov005_021571d0(equipMenuUI);

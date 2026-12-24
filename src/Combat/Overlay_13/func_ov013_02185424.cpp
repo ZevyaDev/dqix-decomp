@@ -14,13 +14,13 @@ struct Struct_ov013_021846a0_2 {
 #endif
     char stringList_620_[0x18];
     unsigned char unknown_638_[4];
-    unsigned char unknown_63c_;
+    unsigned char state_63c_;
     unsigned char unknown_63d_;
     unsigned char unknown_63e_;
     bool unknown_63f_;
     bool unknown_640_;
     unsigned int unknown_644_;
-    int unknown_648_;
+    int cursorChange_648_;
 #if !defined(jpn)
     int unknown_64c_;
 #endif
@@ -28,7 +28,7 @@ struct Struct_ov013_021846a0_2 {
     void* unknown_654_;
     char* unknown_658_;
     int unknown_65c_;
-    int unknown_660_;
+    int yesNoCursorIndex_660_;
     unsigned char unknown_664_[4];
     int unknown_668_;
     int unknown_66c_;
@@ -74,7 +74,7 @@ extern "C" ARM void BuildSkillPointAllocationWindowText_ov013_02185424(Struct_ov
 
 #endif
 
-    if (allocationWindows->unknown_648_ == 2) {
+    if (allocationWindows->cursorChange_648_ == 2) {
         AppendFrameTag_02041c08(buffer, allocationWindows->unknown_65c_, 8, 3, 6, 2);
     }
     AppendCursorTag_02041ea4(buffer, allocationWindows->unknown_65c_);

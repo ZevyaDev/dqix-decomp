@@ -15,7 +15,7 @@
 struct TextWindowManager_0205de24_2;
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 
-extern "C" void BuildSkillPointAllocationMessageWindowText_ov013_02185900(void* allocationWindows, void* text);
+extern "C" void BuildSkillPointAllocationMessageWindowText_ov013_02185900(void* allocationWindows, void* buffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

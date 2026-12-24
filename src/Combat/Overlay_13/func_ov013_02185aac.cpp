@@ -20,7 +20,7 @@ struct MenuCursor_0205bcdc;
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc* cursor, int index);
 
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
-extern "C" void BuildSkillPointAllocationYesNoWindowText_ov013_02185be0(void* allocationWindows, void* text);
+extern "C" void BuildSkillPointAllocationYesNoWindowText_ov013_02185be0(void* allocationWindows, void* buffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

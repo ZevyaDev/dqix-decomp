@@ -6,8 +6,8 @@
 struct Struct_020534ac;
 
 
-// USA: CopyProfileSentenceFile_ov012_02185ea8
-extern "C" ARM void CopyProfileSentenceFile_ov012_02185ea8(char *profileMenu) {
+// USA: CopyProfileScript_ov012_02185ea8
+extern "C" ARM void CopyProfileScript_ov012_02185ea8(char *profileMenu) {
 	int backgroundLoader = (int)BackgroundLoader::GetInstance();
 	int taskId = *(int *)(profileMenu + 0x1384);
 	int fileData;

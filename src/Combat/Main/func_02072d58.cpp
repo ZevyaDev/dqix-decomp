@@ -19,8 +19,8 @@ extern char data_020f0cff[];
 extern "C" ARM void FormatPartyMemberAnimationNames_02072d58(int memberIndex, char* animationName, char* extraAnimationName) {
     FormatPartyMemberAnimationName_02072c9c(memberIndex, animationName);
 
-    int gameResourcesAddress = ((int)GetGameResources());
-    struct QueueNode_02015438** queue = *(struct QueueNode_02015438***)((char*)gameResourcesAddress + Enum_02072d58_14076);
+    int gameResources = ((int)GetGameResources());
+    struct QueueNode_02015438** queue = *(struct QueueNode_02015438***)((char*)gameResources + Enum_02072d58_14076);
     int var2 = 0;
 
     if (GetQueueHeadType_02046b24(queue) == 0xa) {

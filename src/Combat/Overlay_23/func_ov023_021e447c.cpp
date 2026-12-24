@@ -4,7 +4,7 @@ struct Struct_ov009_02188454 { unsigned int unknown_0_, unknown_4_, unknown_8_; 
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* model, unsigned int angle);
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void* model, Struct_ov009_02188454* rotation);
 extern "C" void GetCharacterModelRotation_ov023_021e613c(Struct_ov009_02188454* rotation, char* model);
-extern "C" void InvalidateCharacterModelPart_ov023_021e6158(void* model, int part);
+extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void* model, int part);
 
 struct Struct_ov023_021e447c {
 #if defined(jpn)
@@ -37,13 +37,13 @@ extern "C" ARM void SwapInNextEquipMenuModel_ov023_021e447c(Struct_ov023_021e447
     void* shownModel = equipMenu->pShownModel_128_;
     equipMenu->pShownModel_128_ = equipMenu->pNextModel_12c_;
     equipMenu->pNextModel_12c_ = shownModel;
-    InvalidateCharacterModelPart_ov023_021e6158(equipMenu->pNextModel_12c_, 0);
-    InvalidateCharacterModelPart_ov023_021e6158(equipMenu->pNextModel_12c_, 1);
-    InvalidateCharacterModelPart_ov023_021e6158(equipMenu->pNextModel_12c_, 5);
-    InvalidateCharacterModelPart_ov023_021e6158(equipMenu->pNextModel_12c_, 6);
-    InvalidateCharacterModelPart_ov023_021e6158(equipMenu->pNextModel_12c_, 2);
-    InvalidateCharacterModelPart_ov023_021e6158(equipMenu->pNextModel_12c_, 3);
-    InvalidateCharacterModelPart_ov023_021e6158(equipMenu->pNextModel_12c_, 4);
+    ClearCharacterModelPartItemId_ov023_021e6158(equipMenu->pNextModel_12c_, 0);
+    ClearCharacterModelPartItemId_ov023_021e6158(equipMenu->pNextModel_12c_, 1);
+    ClearCharacterModelPartItemId_ov023_021e6158(equipMenu->pNextModel_12c_, 5);
+    ClearCharacterModelPartItemId_ov023_021e6158(equipMenu->pNextModel_12c_, 6);
+    ClearCharacterModelPartItemId_ov023_021e6158(equipMenu->pNextModel_12c_, 2);
+    ClearCharacterModelPartItemId_ov023_021e6158(equipMenu->pNextModel_12c_, 3);
+    ClearCharacterModelPartItemId_ov023_021e6158(equipMenu->pNextModel_12c_, 4);
     equipMenu->flags_634_ &= ~0x8;
     equipMenu->flags_634_ &= ~0x40;
 }

@@ -77,14 +77,14 @@ struct Struct_ov017_021d0490_5 {
     unsigned char storyChapter_0_;
     unsigned char storyStep_1_;
     unsigned char storySubStep_2_;
-    unsigned char requesterObjectIndex_3_0_ : 2;
+    unsigned char recipientIndex_3_0_ : 2;
     unsigned char : 1;
     unsigned char hostSyncType_3_3_ : 2;
     unsigned char unknown_3_5_ : 1;
     unsigned short hostZoneId_4_;
     unsigned short alternateZoneId_6_;
     unsigned short eventOrBattleId_8_;
-    unsigned short doneFlagOffset_a_;
+    unsigned short doneFlagOffsetOrBattleZoneId_a_;
     unsigned short eventZoneId_c_;
     unsigned short hostSyncEventId_e_;
 };
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov017_021d0490(int arg0) {
     Struct_ov017_021d0490_5* var9 = &var8.unknown_4_;
 
     if (IsNotLocalWirelessGuest_0202c508(var1) != 0) {
-        var9->requesterObjectIndex_3_0_ = arg0;
+        var9->recipientIndex_3_0_ = arg0;
         var9->storyChapter_0_ = GetStoryChapter_0201079c((char*)var0);
         var9->storyStep_1_ = GetStoryStep_020107d0((char*)var0);
         var9->storySubStep_2_ = GetStorySubStep_02010804((char*)var0);
@@ -124,7 +124,7 @@ extern "C" ARM void func_ov017_021d0490(int arg0) {
         if (func_ov017_021bd3a4((Struct_ov017_0218e674*)var4) && var4->unknown_16_ != 0 && var4->unknown_9c_ == 0) {
             var9->hostSyncType_3_3_ = 1;
             var9->eventOrBattleId_8_ = var4->unknown_16_;
-            var9->doneFlagOffset_a_ = var4->unknown_52_;
+            var9->doneFlagOffsetOrBattleZoneId_a_ = var4->unknown_52_;
             var9->eventZoneId_c_ = var4->unknown_1a_;
             var9->hostSyncEventId_e_ = var4->unknown_18_;
             var9->alternateZoneId_6_ = var4->unknown_1c_;
@@ -134,11 +134,11 @@ extern "C" ARM void func_ov017_021d0490(int arg0) {
             Struct_ov017_021d0490_2* var11 = (Struct_ov017_021d0490_2*)func_ov017_021b8478(var5);
             var9->hostSyncType_3_3_ = 0;
             var9->eventOrBattleId_8_ = var11->unknown_c_;
-            var9->doneFlagOffset_a_ = var11->unknown_2_;
+            var9->doneFlagOffsetOrBattleZoneId_a_ = var11->unknown_2_;
         } else if (var5->unknown_3_ != 0 && var10->unknown_8e18_->unknown_c_ == 0x13) {
             var9->hostSyncType_3_3_ = 1;
             var9->eventOrBattleId_8_ = 0x71e8;
-            var9->doneFlagOffset_a_ = 0xffff;
+            var9->doneFlagOffsetOrBattleZoneId_a_ = 0xffff;
             var9->eventZoneId_c_ = 0x199;
             var9->hostSyncEventId_e_ = 0x71e8;
             var9->unknown_3_5_ = 1;

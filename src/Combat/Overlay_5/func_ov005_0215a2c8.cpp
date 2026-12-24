@@ -15,7 +15,7 @@ struct Struct_ov005_02153954 {
     char unknown_0_[LOW_REGION(0x3d34, 0x3dbc)];
     unsigned char unknown_3dbc_;
     char unknown_3dbd_[0x3dcc - 0x3dbd];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3df4 - 0x3dd0];
     unsigned char unknown_3df4_[8];
 };
@@ -34,17 +34,17 @@ extern "C" ARM void func_ov005_0215a2c8(Struct_ov005_02153954* arg0) {
         return;
     short var0 = 0x8e;
     short var1 = 0xa0;
-    if (arg0->unknown_3dcc_ & 0x20000) {
+    if (arg0->flags_3dcc_ & 0x20000) {
         var0--;
         var1++;
-        arg0->unknown_3dcc_ &= ~0x20000;
+        arg0->flags_3dcc_ &= ~0x20000;
     }
     short var2 = 0xeb;
     short var3 = 0xa0;
-    if (arg0->unknown_3dcc_ & 0x40000) {
+    if (arg0->flags_3dcc_ & 0x40000) {
         var2++;
         var3++;
-        arg0->unknown_3dcc_ &= ~0x40000;
+        arg0->flags_3dcc_ &= ~0x40000;
     }
     func_ov023_021e31e4(GetEquipMenu_ov017_021a193c(((Struct_ov005_02159850*)GetGameResources())->unknown_3708_), var0, var1, var2, var3);
 }

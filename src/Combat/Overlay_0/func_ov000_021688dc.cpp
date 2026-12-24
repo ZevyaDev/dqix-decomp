@@ -118,7 +118,7 @@ extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleSt
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
 extern "C" void InitFieldMonster_02076a8c(void* monster);
 extern "C" int func_ov000_02163c80(void* arg0, int arg1);
-extern "C" void RemovePartyMemberChrLoadTasks_ov000_02168284(void* battleScene);
+extern "C" void RemovePartyMemberAnimationLoadTasks_ov000_02168284(void* battleScene);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
@@ -583,7 +583,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
         func_ov017_021c8c04(*(unsigned short*)(*(unsigned char**)(battleScene + Enum_ov000_021688dc_672) + 8), isFieldMonsterKept, *zone);
     }
 
-    RemovePartyMemberChrLoadTasks_ov000_02168284(battleScene);
+    RemovePartyMemberAnimationLoadTasks_ov000_02168284(battleScene);
 
     LightingManager* lightingManager = LightingManager::GetInstance();
     lightingManager->SetZone((Zone3D*)zone);

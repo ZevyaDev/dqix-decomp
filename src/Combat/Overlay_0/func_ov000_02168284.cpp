@@ -10,17 +10,17 @@
 
 #include "Filesystem/BackgroundLoader.h"
 
-struct Struct_ov000_02168284 { short unknown_0_; short fChrTaskId_2_; short bChrTaskId_4_; };
+struct Struct_ov000_02168284 { short unknown_0_; short standRunAnimationLoadTaskId_2_; short battleAnimationLoadTaskId_4_; };
 
-// USA: RemovePartyMemberChrLoadTasks_ov000_02168284
-extern "C" ARM void RemovePartyMemberChrLoadTasks_ov000_02168284(void* battleScene) {
+// USA: RemovePartyMemberAnimationLoadTasks_ov000_02168284
+extern "C" ARM void RemovePartyMemberAnimationLoadTasks_ov000_02168284(void* battleScene) {
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     int i = 0;
     while (i < ((unsigned char*)battleScene)[REGION_OFFSET_0]) {
         struct Struct_ov000_02168284* loadEntries = (struct Struct_ov000_02168284*)((unsigned char*)battleScene + REGION_OFFSET_1);
         struct Struct_ov000_02168284* loadEntry = &loadEntries[i];
-        if (loadEntry->fChrTaskId_2_ >= 0) backgroundLoader->RemoveTask(loadEntry->fChrTaskId_2_);
-        if (loadEntry->bChrTaskId_4_ >= 0) backgroundLoader->RemoveTask(loadEntry->bChrTaskId_4_);
+        if (loadEntry->standRunAnimationLoadTaskId_2_ >= 0) backgroundLoader->RemoveTask(loadEntry->standRunAnimationLoadTaskId_2_);
+        if (loadEntry->battleAnimationLoadTaskId_4_ >= 0) backgroundLoader->RemoveTask(loadEntry->battleAnimationLoadTaskId_4_);
         i++;
     }
 }

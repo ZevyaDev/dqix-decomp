@@ -12,13 +12,13 @@ struct Struct_ov023_021dd59c { char unknown_0_[
 #else
 0x77c
 #endif
-]; signed char unknown_77c_; };
+]; signed char isSubScreen_77c_; };
 
 // USA: IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8
 extern "C" ARM int IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8(Struct_ov023_021dd59c* panel) {
     int* gameResources = (int*)GetResources_0200fb8c((int*)GameState::GetInstance());
     int isActive;
-    if (panel->unknown_77c_ == 1) {
+    if (panel->isSubScreen_77c_ == 1) {
         isActive = IsSubBrightnessTransitionActive((GameResources*)gameResources);
     } else {
         isActive = IsMainBrightnessTransitionActive((GameResources*)gameResources);

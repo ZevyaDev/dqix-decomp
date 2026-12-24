@@ -8,7 +8,7 @@
 #define data_ov000_021830d8 data_ov000_02184184
 #endif
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
-extern "C" void SetVector3fixComponents_ov000_02167b54(int* vector, int x, int y, int z);
+extern "C" void SetVector3fixComponents_ov000_02167b54(int* vec, int x, int y, int z);
 extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
 extern "C" void SetCombatantCell_02049390(unsigned char* combatant, unsigned char cell);
 extern "C" void SetCombatantCellPosition_02049bd4(unsigned char* combatant, int* cellPosition);

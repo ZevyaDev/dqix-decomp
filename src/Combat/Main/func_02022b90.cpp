@@ -3,7 +3,7 @@
 
 
 // USA: RemoveLoadTask_02022b90
-extern "C" ARM void RemoveLoadTask_02022b90(void* arg0, int* taskId) {
+extern "C" ARM void RemoveLoadTask_02022b90(void* subScreenDisplay, int* taskId) {
     ((BackgroundLoader*)((int)BackgroundLoader::GetInstance()))->RemoveTask((int)(*taskId));
     *taskId = -1;
 }

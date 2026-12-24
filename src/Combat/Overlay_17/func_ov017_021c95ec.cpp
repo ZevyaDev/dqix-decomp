@@ -22,7 +22,7 @@ struct Struct_ov017_021c95ec_2 {
     unsigned char unknown_6_7_ : 1;
     unsigned char slotIndex_7_0_ : 4;
     signed char targetObjectIndex_7_4_ : 4;
-    short facing_8_;
+    short targetFacing_8_;
     short positionY_a_;
     int positionX_c_;
     int positionZ_10_;
@@ -43,6 +43,6 @@ extern "C" ARM void func_ov017_021c95ec(int arg0, int arg1, int arg2, int arg3, 
     var1.kind_0_ = 0x87;
     var1.positionY_a_ = arg5.unknown_4_ >> 4;
     var1.positionZ_10_ = arg5.unknown_8_;
-    var1.facing_8_ = arg6;
+    var1.targetFacing_8_ = arg6;
     QueueOutgoingPacket_0205e330(var0, &var1, 0);
 }

@@ -17,7 +17,7 @@ struct Struct_ov003_02154720_2 {
  void* pAllocators_0_;void* unknown_4_;void* pCursorTextId_8_;void* pCharacterData_c_;void* pBGLayers_10_;void* pWindows_14_;void* pMenuLayout_18_;void* unknown_1c_;void* pVocations_20_;void* pMetatiles_24_;void* pCursorAnimationList_28_;
  char unknown_2c_[0x54];char unknown_80_[0xc];char unknown_8c_[4];char unknown_90_[0x54];char unknown_e4_[0x18];char unknown_fc_[0x18];char unknown_114_[Enum_ov003_02154720_76];
  char unknown_160_[0x10];unsigned char unknown_170_,unknown_171_;char unknown_172_[2];unsigned int savedMainScreenLayers_174_;
- char unknown_178_[0x18];Struct_02000c9c_81 lastMemberStats_190_[4];int unknown_1d0_,unknown_1d4_,unknown_1d8_;unsigned int ticks_1dc_;
+ char unknown_178_[0x18];Struct_02000c9c_81 lastMemberStats_190_[4];int unknown_1d0_,unknown_1d4_,unknown_1d8_;unsigned int numTicks_1dc_;
  short unknown_1e0_,unknown_1e2_,unknown_1e4_,unknown_1e6_,unknown_1e8_,unknown_1ea_,unknown_1ec_,unknown_1ee_,itemId_1f0_;
  unsigned char unknown_1f2_[4],unknown_1f6_,unknown_1f7_,unknown_1f8_,unknown_1f9_,unknown_1fa_,unknown_1fb_;unsigned int menuFlags_1fc_;int unknown_200_,pAccoladeDisplay_204_;
  char unknown_208_[0x330-0x208];int unknown_330_,mpRatio_334_;unsigned char unknown_338_,unknown_339_,unknown_33a_;
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov003_02154720(void* arg0,unsigned char arg1) {
  ((StringList*)((StringTable_0201099c_14*)var1->unknown_fc_))->Reset();
  ResetLayout_ov023_021e20c0(var1->unknown_114_);
  func_020de848(var1->unknown_178_);
- var1->unknown_1d0_=-1;var1->unknown_1d4_=0;var1->unknown_1d8_=0;var1->ticks_1dc_=0;
+ var1->unknown_1d0_=-1;var1->unknown_1d4_=0;var1->unknown_1d8_=0;var1->numTicks_1dc_=0;
  var1->unknown_1e0_=-1;var1->unknown_1e2_=-1;var1->unknown_1e4_=-1;var1->unknown_1e6_=-1;var1->unknown_1e8_=-1;var1->unknown_1ea_=-1;var1->unknown_1ee_=-1;var1->unknown_1ec_=var1->unknown_1ee_;var1->itemId_1f0_=-1;
  var1->unknown_1f7_=GetProtagonistObjectIndex_020100a8(var5);
  var1->unknown_1f8_=0;var1->unknown_1f9_=0;var1->unknown_1fa_=0;var1->unknown_1fb_=0;var1->menuFlags_1fc_=0;var1->unknown_200_=0;var1->pAccoladeDisplay_204_=0;

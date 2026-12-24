@@ -30,7 +30,7 @@ extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void* func_020d6c00(void);
 
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 
 struct Struct_02093f68 {
     char unknown_0_[(IS_JPN ? 0x139 : 0x3c9)];

@@ -38,7 +38,7 @@ struct Struct_ov003_0215df1c {
     short nextY_13e_;
     short nextTextX_140_;
     short nextTextY_142_;
-    short nextGlyphWidth_144_;
+    short nextCharacterAdvance_144_;
     short nextLineHeight_146_;
     char unknown_148_;
     unsigned char nextWindowId_149_;
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov003_0215df1c(struct Struct_ov003_0215df1c* arg0) {
     arg0->nextY_13e_ = 2;
     arg0->nextTextX_140_ = 0xc;
     arg0->nextTextY_142_ = 8;
-    arg0->nextGlyphWidth_144_ = 0xa;
+    arg0->nextCharacterAdvance_144_ = 0xa;
     arg0->nextLineHeight_146_ = 0xe;
     arg0->fontSize_14f_ = 0xa;
     arg0->nextWindowId_149_ = 1;

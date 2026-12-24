@@ -6,7 +6,7 @@ extern "C" void _ZN8Object3D14ShallowCloneToEPS_(void* arg0);
 struct Struct_02048588 {
     unsigned char unknown_0_[0x10];
     unsigned int unknown_10_0_ : 27;
-    unsigned int unknown_13_3_ : 1;
+    unsigned int isHiddenOnDefeat_13_3_ : 1;
     unsigned int unknown_13_4_ : 4;
 };
 
@@ -24,8 +24,8 @@ extern "C" ARM void CloneEnemyObject_02048588(unsigned char* sourceObject, unsig
         ((Object3D*)clone)->EnableFlag(0x20000000);
     }
     Struct_02048588* battleData = *(Struct_02048588**)(sourceObject + 0xb0);
-    unsigned int var2 = battleData->unknown_13_3_;
-    if (var2) {
+    unsigned int isHiddenOnDefeat = battleData->isHiddenOnDefeat_13_3_;
+    if (isHiddenOnDefeat) {
         *(clone + 0xc2) &= ~0x10;
     } else {
         *(clone + 0xc2) |= 0x10;

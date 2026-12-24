@@ -11,13 +11,13 @@ struct Struct_ov013_021846a0_2 {
 #endif
     char stringList_620_[0x18];
     unsigned char unknown_638_[4];
-    unsigned char unknown_63c_;
+    unsigned char state_63c_;
     unsigned char unknown_63d_;
     unsigned char unknown_63e_;
     bool unknown_63f_;
     bool unknown_640_;
     unsigned int unknown_644_;
-    int unknown_648_;
+    int cursorChange_648_;
 #if !defined(jpn)
     int unknown_64c_;
 #endif
@@ -25,7 +25,7 @@ struct Struct_ov013_021846a0_2 {
     void* unknown_654_;
     char* unknown_658_;
     int unknown_65c_;
-    int unknown_660_;
+    int yesNoCursorIndex_660_;
     unsigned char unknown_664_[4];
     int unknown_668_;
     int unknown_66c_;
@@ -46,22 +46,22 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 
 // USA: BuildSkillPointAllocationYesNoWindowText_ov013_02185be0
-extern "C" ARM void BuildSkillPointAllocationYesNoWindowText_ov013_02185be0(Struct_ov013_021846a0_2* allocationWindows, char* text) {
+extern "C" ARM void BuildSkillPointAllocationYesNoWindowText_ov013_02185be0(Struct_ov013_021846a0_2* allocationWindows, char* buffer) {
     char entryText[0x20];
     int i;
 
-    if (allocationWindows->unknown_648_ == 2) {
-        AppendFrameTag_02041c08(text, allocationWindows->unknown_660_, 9, 3, 6, 2);
+    if (allocationWindows->cursorChange_648_ == 2) {
+        AppendFrameTag_02041c08(buffer, allocationWindows->yesNoCursorIndex_660_, 9, 3, 6, 2);
     }
-    AppendCursorTag_02041ea4(text, allocationWindows->unknown_660_);
+    AppendCursorTag_02041ea4(buffer, allocationWindows->yesNoCursorIndex_660_);
 
     for (i = 0; i < 2; i++) {
         __clear(entryText, 0x20);
         AppendFontSizeTag_02041d9c(entryText, 0xc);
         AppendText_02042058(entryText, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString((short)(i + 0xa))));
-        AppendMenuEntry_02041b70(text, i, entryText);
+        AppendMenuEntry_02041b70(buffer, i, entryText);
         if (i < 1) {
-            AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0)));
+            AppendText_02042058(buffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0)));
         }
     }
 }

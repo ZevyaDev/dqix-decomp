@@ -42,9 +42,9 @@ extern "C" ARM void ShowIncapacitatedPanelStatusText_ov000_021814bc(char* battle
         panel->savedStatusFlags_3c_ = panel->statusFlags_28_;
         if (!IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) continue;
 #if defined(jpn)
-        int stringId = func_ov000_02171a74(panel);
-        if (stringId < 0) continue;
-        char* text = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(stringId));
+        int statusStringIndex = func_ov000_02171a74(panel);
+        if (statusStringIndex < 0) continue;
+        char* text = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(statusStringIndex));
 #else
         __clear(text, 0x80);
         if (func_ov000_02171a74(panel, text) < 0) continue;

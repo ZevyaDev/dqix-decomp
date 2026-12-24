@@ -14,7 +14,7 @@ struct Struct_ov023_021e3030 {
     signed char previousState_4e7_;
     unsigned char unknown_4e8_[Enum_ov023_021e3030_1588 - Enum_ov023_021e3030_1252 - 4];
     unsigned short flags_634_;
-    unsigned char unknown_636_;
+    unsigned char isCloseStarted_636_;
 };
 
 extern "C" Struct_ov023_021e3030* StartRequestedEquipMenuClose_ov023_021e4e3c(Struct_ov023_021e3030* equipMenu);

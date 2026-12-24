@@ -3,7 +3,7 @@
 
 extern "C" void GetMenuWindowRect_ov002_02157030(void *menu, int windowId, short *x, short *y, short *width, short *height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
-extern "C" void BuildYesNoWindowText_ov002_021610c4(void *menu, void *text, int hasFrame);
+extern "C" void BuildYesNoWindowText_ov002_021610c4(void *menu, void *buffer, int hasFrame);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else

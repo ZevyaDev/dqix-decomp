@@ -23,7 +23,7 @@ struct Struct_ov003_0217ab34 {
 
 struct Struct_ov003_0217ab34_2 {
     char unknown_0_[8];
-    struct Struct_ov003_02179e18* pItemData_8_;
+    struct Struct_ov003_02179e18* pSelectedItem_8_;
     char unknown_c_[0x30];
 #if defined(jpn)
     char unknown_3c_[0x7f0 - 0x3c];
@@ -36,11 +36,11 @@ struct Struct_ov003_0217ab34_2 {
     char unknown_8a0_[0xff8 - 0x8a0];
     short* pCursorTextId_ff8_;
     short unknown_ffc_;
-    short cursorWindowId_ffe_;
+    short windowId_ffe_;
     char unknown_1000_[0xe];
     short itemCursorTextId_100e_;
     char unknown_1010_[4];
-    short pageIndex_1014_;
+    short page_1014_;
     char unknown_1016_[0x1036 - 0x1016];
     short messageId_1036_;
     char unknown_1038_[2];
@@ -101,18 +101,18 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
         if (var2 > 8) {
             arg0->flags_1046_ |= 0x400;
         }
-        arg0->cursorWindowId_ffe_ = 0x16;
+        arg0->windowId_ffe_ = 0x16;
         if (arg0->itemCursorTextId_100e_ < 0) {
-            arg0->itemCursorTextId_100e_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var1, arg0->cursorWindowId_ffe_);
+            arg0->itemCursorTextId_100e_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var1, arg0->windowId_ffe_);
         }
-        short var3 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var1, arg0->cursorWindowId_ffe_);
+        short var3 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var1, arg0->windowId_ffe_);
         short var4 = (short)(arg0->itemCursorTextId_100e_ - var3);
         struct Struct_ov003_0217ab34* var5 = (struct Struct_ov003_0217ab34*)var0;
-        arg0->itemId_103a_ = var5->unknown_c_[(short)(arg0->pageIndex_1014_ * 8 + var4)];
+        arg0->itemId_103a_ = var5->unknown_c_[(short)(arg0->page_1014_ * 8 + var4)];
         arg0->quantity_103c_ = 1;
         func_ov003_02177dd4(arg0);
-        SetMenuLayoutWindowCursorMark_02081ea4(var1, arg0->cursorWindowId_ffe_, 0);
-        SetMenuLayoutWindowPalette_02080c68(var1, arg0->cursorWindowId_ffe_, 0);
+        SetMenuLayoutWindowCursorMark_02081ea4(var1, arg0->windowId_ffe_, 0);
+        SetMenuLayoutWindowPalette_02080c68(var1, arg0->windowId_ffe_, 0);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
         arg0->pCursorTextId_ff8_ = 0;
         arg0->step_103f_ = 1;
@@ -129,14 +129,14 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
             arg0->pCursorTextId_ff8_ = 0;
-            arg0->pItemData_8_ = FindItemData_020dedd0((struct ItemTable_0201099c_10*)arg0->unknown_874_, arg0->itemId_103a_);
-            if (arg0->pItemData_8_ == 0) {
+            arg0->pSelectedItem_8_ = FindItemData_020dedd0((struct ItemTable_0201099c_10*)arg0->unknown_874_, arg0->itemId_103a_);
+            if (arg0->pSelectedItem_8_ == 0) {
                 return;
             }
-            arg0->unknown_ffc_ = arg0->cursorWindowId_ffe_;
-            SetMenuLayoutWindowPalette_02080c68(var1, arg0->cursorWindowId_ffe_, 1);
+            arg0->unknown_ffc_ = arg0->windowId_ffe_;
+            SetMenuLayoutWindowPalette_02080c68(var1, arg0->windowId_ffe_, 1);
             arg0->step_103f_ = 2;
-            if (arg0->pItemData_8_->unknown_9_4_ == 0) {
+            if (arg0->pSelectedItem_8_->unknown_9_4_ == 0) {
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
                 arg0->messageId_1036_ = 0x12;
                 arg0->step_103f_ = 0;
@@ -146,13 +146,13 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
 #endif
                 return;
             }
-            switch (func_ov003_02179da8(arg0->pItemData_8_, 1)) {
+            switch (func_ov003_02179da8(arg0->pSelectedItem_8_, 1)) {
             case 1:
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
                 arg0->messageId_1036_ = 0xd;
                 arg0->step_103f_ = 6;
                 arg0->flags_1046_ |= 0x2000;
-                if (arg0->pItemData_8_->unknown_9_4_ == 2) {
+                if (arg0->pSelectedItem_8_->unknown_9_4_ == 2) {
                     arg0->messageId_1036_ = 0x11;
                     arg0->step_103f_ = 4;
                 }
@@ -214,7 +214,7 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
         if (var7 != 0) {
             int var10 = arg0->quantity_103c_ + var7;
             int var11 = CountItemInBags_02086bf4(var0, arg0->itemId_103a_);
-            int var12 = func_ov003_02179e18(arg0->pItemData_8_);
+            int var12 = func_ov003_02179e18(arg0->pSelectedItem_8_);
             if (var12 < var11) {
                 var11 = var12;
             }
@@ -241,7 +241,7 @@ extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
             arg0->step_103f_ = 6;
             arg0->flags_1046_ |= 0x2000;
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
-            if (arg0->pItemData_8_->unknown_9_4_ == 2) {
+            if (arg0->pSelectedItem_8_->unknown_9_4_ == 2) {
                 arg0->messageId_1036_ = 0x11;
                 arg0->step_103f_ = 4;
             }

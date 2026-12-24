@@ -5,7 +5,7 @@
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
 extern "C" int GetEnemyLineupWidthScale_ov000_021681f8(int monsterId, int enemyCount);
 extern "C" int GetEnemyLineupGap_ov000_02167b5c(int lineupWidth, int enemyCount);
-extern "C" void SetVector3fixComponents_ov000_02167b54(int* vector, int x, int y, int z);
+extern "C" void SetVector3fixComponents_ov000_02167b54(int* vec, int x, int y, int z);
 extern "C" void SetCombatantLineupPosition_02049b20(unsigned char* combatant, int* position);
 extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int* rotation);
 extern "C" void SetCameraEnemyLineupWidth_ov000_0216f718(void* camera, int lineupWidth);

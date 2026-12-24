@@ -5,7 +5,7 @@ extern int data_0210782c[];
 
 struct FontGlyph_0204254c {
     int unknown_0_;
-    char unknown_4_;
+    char width_4_;
     signed char codeLength_5_0_ : 6;
     signed char unknown_5_6_ : 2;
     char unknown_6_[2];

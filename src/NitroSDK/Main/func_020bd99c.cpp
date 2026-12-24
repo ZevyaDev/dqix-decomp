@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory/HMRFAllocator.h"
 
 extern "C" void func_020bdc60();
-extern "C" int AddSoundHeapSection_020bdc24(void* heap);
+extern "C" int AddSoundHeapAllocationList_020bdc24(void* heap);
 
 struct Struct_020bd99c {
     HMRFAllocator* unknown_0_;
@@ -37,5 +37,5 @@ extern "C" ARM int func_020bd99c(struct Struct_020bd99c* arg0) {
     if (var1) {
         func_020bdc60();
     }
-    return AddSoundHeapSection_020bdc24(arg0);
+    return AddSoundHeapAllocationList_020bdc24(arg0);
 }
