@@ -25,7 +25,7 @@ extern "C" {
     void UpdateBookshelfTask_ov017_021ac3b0(void*, void*);
     void func_ov017_021c01a4(void*, void*);
     void func_ov017_021adcb0(void*, void*);
-    void func_ov017_021ae85c(void*, void*);
+    void UpdateFieldItemSpotPickupTask_ov017_021ae85c(void*, void*);
     void func_ov017_021af66c(void*, void*);
     void func_ov017_021b11d8(void*, void*);
     void func_ov017_021c03a4(void*, void*);
@@ -165,7 +165,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021adcb0(task, queue);
         break;
     case 35:
-        func_ov017_021ae85c(task, queue);
+        UpdateFieldItemSpotPickupTask_ov017_021ae85c(task, queue);
         break;
     case 37:
         func_ov017_021aef0c((Struct_ov017_021a3544_3*)task, queue);

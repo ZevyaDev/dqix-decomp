@@ -29,43 +29,43 @@ struct Struct_0201099c_12 {
 };
 
 struct Struct_0201099c_19 {
-    short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    short itemIds_0_[10];
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 struct PattyMember_0201099c_20 {
-    signed char unknown_0_0_ : 6;
+    signed char id_0_0_ : 6;
     unsigned char unknown_0_6_ : 1;
-    unsigned char unknown_0_7_ : 1;
-    unsigned char unknown_1_0_ : 4;
+    unsigned char isJoiningParty_0_7_ : 1;
+    unsigned char color_1_0_ : 4;
     unsigned char unknown_1_4_ : 1;
     unsigned char unknown_1_5_ : 3;
-    unsigned char unknown_2_[13];
+    unsigned char levels_2_[13];
     unsigned char unknown_f_[13];
-    int unknown_1c_[13];
+    int experience_1c_[13];
     int unknown_50_;
     unsigned short unknown_54_;
     char unknown_56_[2];
     Struct_0201099c_12 unknown_58_[13][3];
-    unsigned short unknown_f4_;
+    unsigned short remainingSkillPoints_f4_;
     unsigned char unknown_f6_[27];
     unsigned char unknown_111_[9];
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
     unsigned char unknown_13f_0_ : 3;
     unsigned char unknown_13f_3_ : 5;
-    unsigned char unknown_140_[12];
-    Struct_0201099c_12 unknown_14c_[4];
-    unsigned int unknown_15c_0_ : 10;
-    unsigned int unknown_15d_2_ : 10;
+    unsigned char name_140_[12];
+    Struct_0201099c_12 stats_14c_[4];
+    unsigned int defense_15c_0_ : 10;
+    unsigned int style_15d_2_ : 10;
     unsigned int unknown_15e_4_ : 12;
-    Struct_0201099c_19 unknown_160_;
+    Struct_0201099c_19 appearance_160_;
     unsigned char unknown_17c_[0xc0];
 };
 
@@ -75,20 +75,20 @@ struct Struct_0201099c_4 {
 #else
     unsigned char unknown1_0_[0x3984];
 #endif
-    PattyMember_0201099c_20 unknown_3984_[13];
-    unsigned char unknown_5690_;
+    PattyMember_0201099c_20 pattyMembers_3984_[13];
+    unsigned char pattyMemberCount_5690_;
 };
 
 struct Struct_0201099c_5 {
     unsigned char unknown_0_[8];
-    unsigned char unknown_8_;
+    unsigned char gender_8_;
     unsigned char unknown_9_;
     short unknown_a_;
     unsigned char unknown_c_[0x10];
-    short unknown_1c_[10];
-    unsigned char unknown_30_[13];
-    unsigned char unknown_3d_;
-    unsigned char unknown_3e_;
+    short equipmentItemIds_1c_[10];
+    unsigned char levels_30_[13];
+    unsigned char vocation_3d_;
+    unsigned char color_3e_;
 };
 
 struct Struct_0201099c_6 {
@@ -113,13 +113,13 @@ struct Struct_0201099c_6 {
 };
 
 struct Struct_0201099c_7 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short spellId_0_;
+    unsigned short requiredLevel_2_;
 };
 
 struct Struct_0201099c_8 {
     unsigned char unknown_0_[0x10c];
-    Struct_0201099c_7 unknown_10c_[13][20];
+    Struct_0201099c_7 listEntries_10c_[13][20];
     unsigned char unknown_51c_[0x34];
 };
 
@@ -144,11 +144,11 @@ struct Struct_0201099c_11 {
 };
 
 struct Struct_0201099c_13 {
-    Struct_0201099c_12 unknown_0_[4];
+    Struct_0201099c_12 stats_0_[4];
     unsigned char unknown_10_[0x2c];
     Struct_0201099c_11 unknown_3c_;
     unsigned char unknown_74_[0x120];
-    ItemData_0201099c_9 unknown_194_[8];
+    ItemData_0201099c_9 equipment_194_[8];
 #if defined(jpn)
     unsigned char unknown_294_[0x638];
 #else
@@ -157,17 +157,17 @@ struct Struct_0201099c_13 {
 };
 
 struct Struct_020e6d98 {
-    short unknown_0_;
-    short unknown_2_;
+    short widthScale_0_;
+    short heightScale_2_;
 };
 
 struct Struct_020e6d64 {
-    short unknown_0_[2];
+    short stringIds_0_[2];
 };
 
 struct Struct_020e6d74 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char appearanceSlot_0_;
+    unsigned char equipmentSlot_1_;
 };
 
 struct Struct_0201099c_3;
@@ -183,15 +183,15 @@ extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void ClearPresetTable_02089db4(Struct_0201099c_6* table);
 extern "C" void ResetPresetTable_02089ddc(Struct_0201099c_6* table);
 extern "C" void LoadPresetTable_02089de8(void* table, void* allocator, const char* path);
-extern "C" void* func_0208a018(unsigned char* arg0, int arg1);
+extern "C" void* GetPresetEntryByIndex_0208a018(unsigned char* table, int index);
 extern "C" void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMember);
-extern "C" void func_02086598(Struct_0201099c_15* arg0, int arg1);
+extern "C" void SetPattyMemberVocation_02086598(Struct_0201099c_15* pattyMember, int vocation);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" int func_020426bc(void* arg0, void* arg1, int arg2);
 extern "C" void ClearSpellTable_0209a804(int* table);
 extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18* table, void* block);
 extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16* pattyMember);
-extern "C" void func_020865b8(Struct_0201099c_17* arg0, int arg1);
+extern "C" void LearnPattyMemberSpell_020865b8(Struct_0201099c_17* pattyMember, int spellId);
 extern "C" void InitItemTable_020de824(void* itemTable);
 extern "C" void func_020de848(void* arg0);
 extern "C" int LoadItemTableByCategories_020dea64(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, const void* categories, short categoryCount);
@@ -244,249 +244,249 @@ static inline unsigned short inline_0201099c_5(const Struct_0201099c_11* arg0) {
 
 static inline unsigned short inline_0201099c_6(const Struct_0201099c_11* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_36_; }
 
-// USA: func_0201099c
-extern "C" ARM void func_0201099c(Struct_0201099c_4* arg0) {
-    Struct_0201099c_8 var0;
-    LevelEntries_0201099c_2 var1;
-    Random* var2 = GetBTRandom();
-    Struct_0201099c_5* var3;
-    PattyMember_0201099c_20* var4;
-    long var5;
-    int var6;
-    unsigned char var7[3];
-    var7[0] = NextRandomMax(var2, 4);
-    var7[1] = NextRandomMax(var2, 2) + 4;
-    unsigned char var8 = var7[0] % 2 + var7[1] % 2;
-    if (var8 == 0) {
-        var7[2] = 7;
-    } else if (var8 == 2) {
-        var7[2] = 6;
+// USA: CreateStartingPattyMembers_0201099c
+extern "C" ARM void CreateStartingPattyMembers_0201099c(Struct_0201099c_4* gameState) {
+    Struct_0201099c_8 block;
+    LevelEntries_0201099c_2 levelEntries;
+    Random* random = GetBTRandom();
+    Struct_0201099c_5* presetEntry;
+    PattyMember_0201099c_20* pattyMember;
+    long i;
+    int id;
+    unsigned char indices[3];
+    indices[0] = NextRandomMax(random, 4);
+    indices[1] = NextRandomMax(random, 2) + 4;
+    unsigned char femaleCount = indices[0] % 2 + indices[1] % 2;
+    if (femaleCount == 0) {
+        indices[2] = 7;
+    } else if (femaleCount == 2) {
+        indices[2] = 6;
     } else {
-        var7[2] = NextRandomMax(var2, 2) + 6;
+        indices[2] = NextRandomMax(random, 2) + 6;
     }
 
 #if !defined(jpn)
-    SafeAllocator var9;
-    var9.ResetAllocatorPointer();
-    var9.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x5000), 0x5000);
-    StringList var10;
-    var10.Reset();
+    SafeAllocator stringAllocator;
+    stringAllocator.ResetAllocatorPointer();
+    stringAllocator.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x5000), 0x5000);
+    StringList stringList;
+    stringList.Reset();
     BackgroundLoader::AddLockGlobal();
-    unsigned int var11 = 0;
-    void* var12 = ExtractFileFromGP2((const char*)(data_020ef08c), (const char*)(data_020ef0a5), (unsigned int*)(&var11));
-    if (var12 != NULL) {
-        var10.LoadFromMemory((SafeAllocator*)(&var9), (const void*)(var12), var11);
+    unsigned int stringFileSize = 0;
+    void* stringFileData = ExtractFileFromGP2((const char*)(data_020ef08c), (const char*)(data_020ef0a5), (unsigned int*)(&stringFileSize));
+    if (stringFileData != NULL) {
+        stringList.LoadFromMemory((SafeAllocator*)(&stringAllocator), (const void*)(stringFileData), stringFileSize);
     }
     BackgroundLoader::RemoveLockGlobal();
 
-    Struct_020e6d64 var13 = data_020e6d64;
+    Struct_020e6d64 usedStringIds = data_020e6d64;
 #endif
-    Struct_0201099c_6 var14;
-    SafeAllocator var15;
+    Struct_0201099c_6 presetTable;
+    SafeAllocator presetAllocator;
 #if defined(jpn)
-    var15.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1400), 0x1400);
+    presetAllocator.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1400), 0x1400);
 #else
-    var15.ResetAllocatorPointer();
-    var15.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x800), 0x800);
+    presetAllocator.ResetAllocatorPointer();
+    presetAllocator.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x800), 0x800);
 #endif
-    ClearPresetTable_02089db4(&var14);
-    LoadPresetTable_02089de8(&var14, &var15, NULL);
-    int var16 = var14.count_4_;
+    ClearPresetTable_02089db4(&presetTable);
+    LoadPresetTable_02089de8(&presetTable, &presetAllocator, NULL);
+    int presetCount = presetTable.count_4_;
 
-    for (var5 = 0; var5 < 3; var5++) {
-        var3 = (Struct_0201099c_5*)func_0208a018((unsigned char*)&var14, var7[var5]);
-        if (var3 == NULL) {
+    for (i = 0; i < 3; i++) {
+        presetEntry = (Struct_0201099c_5*)GetPresetEntryByIndex_0208a018((unsigned char*)&presetTable, indices[i]);
+        if (presetEntry == NULL) {
             break;
         }
-        var6 = -1;
-        if (var3->unknown_3d_ == 1) {
-            var6 = 0;
-        } else if (var3->unknown_3d_ == 4) {
-            var6 = 0;
-        } else if (var3->unknown_3d_ == 2) {
-            var6 = 1;
-        } else if (var3->unknown_3d_ == 3) {
-            var6 = 2;
+        id = -1;
+        if (presetEntry->vocation_3d_ == 1) {
+            id = 0;
+        } else if (presetEntry->vocation_3d_ == 4) {
+            id = 0;
+        } else if (presetEntry->vocation_3d_ == 2) {
+            id = 1;
+        } else if (presetEntry->vocation_3d_ == 3) {
+            id = 2;
         }
-        if (var6 < 0) {
+        if (id < 0) {
             continue;
         }
-        var4 = &arg0->unknown_3984_[var6];
-        InitPattyMember_02086404(var4);
-        var4->unknown_0_0_ = var6;
-        var4->unknown_0_6_ = 0;
-        var4->unknown_0_7_ = 0;
-        var4->unknown_1_0_ = var3->unknown_3e_;
-        Struct_0201099c_19* var17 = &var4->unknown_160_;
-        var17->unknown_16_ = var3->unknown_a_;
-        var17->unknown_14_1_ = NextRandomMax(var2, 8);
-        var17->unknown_14_4_ = NextRandomMax(var2, 8);
-        var17->unknown_15_0_ = NextRandomMax(var2, 10);
-        var17->unknown_14_0_ = var3->unknown_8_;
-        int var18 = var17->unknown_14_0_ * 5 + NextRandomMax(var2, 5);
-        var17->unknown_18_ = inline_0201099c(var18)->unknown_0_;
-        var17->unknown_1a_ = inline_0201099c(var18)->unknown_2_;
-        func_02086598((Struct_0201099c_15*)var4, var3->unknown_3d_);
-        for (int var19 = 0; var19 < 13; var19++) {
-            var4->unknown_2_[var19] = var3->unknown_30_[var19];
+        pattyMember = &gameState->pattyMembers_3984_[id];
+        InitPattyMember_02086404(pattyMember);
+        pattyMember->id_0_0_ = id;
+        pattyMember->unknown_0_6_ = 0;
+        pattyMember->isJoiningParty_0_7_ = 0;
+        pattyMember->color_1_0_ = presetEntry->color_3e_;
+        Struct_0201099c_19* appearance = &pattyMember->appearance_160_;
+        appearance->unknown_16_ = presetEntry->unknown_a_;
+        appearance->skinColor_14_1_ = NextRandomMax(random, 8);
+        appearance->eyeColor_14_4_ = NextRandomMax(random, 8);
+        appearance->hairColor_15_0_ = NextRandomMax(random, 10);
+        appearance->gender_14_0_ = presetEntry->gender_8_;
+        int scaleIndex = appearance->gender_14_0_ * 5 + NextRandomMax(random, 5);
+        appearance->widthScale_18_ = inline_0201099c(scaleIndex)->widthScale_0_;
+        appearance->heightScale_1a_ = inline_0201099c(scaleIndex)->heightScale_2_;
+        SetPattyMemberVocation_02086598((Struct_0201099c_15*)pattyMember, presetEntry->vocation_3d_);
+        for (int j = 0; j < 13; j++) {
+            pattyMember->levels_2_[j] = presetEntry->levels_30_[j];
         }
 #if defined(jpn)
-        const char** var20 = var17->unknown_14_0_ == 0 ? var14.unknown_c_ : var14.unknown_14_;
-        unsigned char var21 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var4);
+        const char** var20 = appearance->gender_14_0_ == 0 ? presetTable.unknown_c_ : presetTable.unknown_14_;
+        unsigned char var21 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember);
         if (var21 == 1) {
-            var20 += NextRandomMax(var2, 5);
+            var20 += NextRandomMax(random, 5);
         } else if (var21 == 4) {
-            var20 += NextRandomMax(var2, 5) + 5;
+            var20 += NextRandomMax(random, 5) + 5;
         } else if (var21 == 2) {
-            var20 += NextRandomMax(var2, 5) + 10;
+            var20 += NextRandomMax(random, 5) + 10;
         } else if (var21 == 3) {
-            var20 += NextRandomMax(var2, 5) + 15;
+            var20 += NextRandomMax(random, 5) + 15;
         } else {
-            var20 += NextRandomMax(var2, 5);
+            var20 += NextRandomMax(random, 5);
         }
-        memcpy(var4->unknown_140_, *var20, func_020d2ff0(*var20));
+        memcpy(pattyMember->name_140_, *var20, func_020d2ff0(*var20));
 #else
-        short var22 = 20000;
-        if (var17->unknown_14_0_ == 1) {
-            var22 += 1000;
+        short firstStringId = 20000;
+        if (appearance->gender_14_0_ == 1) {
+            firstStringId += 1000;
         }
-        short var23;
-        int var24;
+        short stringId;
+        int isDuplicate;
         do {
-            var24 = 0;
-            var23 = var22 + NextRandomMax(var2, 101);
-            for (int var25 = var5 - 1; var25 >= 0; var25--) {
-                if (var23 == var13.unknown_0_[var25]) {
-                    var24 = 1;
+            isDuplicate = 0;
+            stringId = firstStringId + NextRandomMax(random, 101);
+            for (int j = i - 1; j >= 0; j--) {
+                if (stringId == usedStringIds.stringIds_0_[j]) {
+                    isDuplicate = 1;
                 }
             }
-        } while (var24);
-        var13.unknown_0_[var5] = var23;
-        char* var26 = ((char*)var10.GetString(var23));
-        unsigned char var27[12];
-        __clear(var27, sizeof(var27));
-        func_020426bc(var26, var27, 1);
-        memcpy(var4->unknown_140_, var27, sizeof(var27));
+        } while (isDuplicate);
+        usedStringIds.stringIds_0_[i] = stringId;
+        char* name = ((char*)stringList.GetString(stringId));
+        unsigned char nameGlyphs[12];
+        __clear(nameGlyphs, sizeof(nameGlyphs));
+        func_020426bc(name, nameGlyphs, 1);
+        memcpy(pattyMember->name_140_, nameGlyphs, sizeof(nameGlyphs));
 #endif
-        short* var28 = var4->unknown_160_.unknown_0_;
-        for (int var29 = 0; var29 < 10; var29++) {
-            if (var29 == 2) {
-                var28[var29] = NextRandomMax(var2, 10) + 0x233c;
-            } else if (var29 == 3) {
-                var28[var29] = NextRandomMax(var2, 10) + 0x2328;
+        short* itemIds = pattyMember->appearance_160_.itemIds_0_;
+        for (int j = 0; j < 10; j++) {
+            if (j == 2) {
+                itemIds[j] = NextRandomMax(random, 10) + 0x233c;
+            } else if (j == 3) {
+                itemIds[j] = NextRandomMax(random, 10) + 0x2328;
             } else {
-                var28[var29] = var3->unknown_1c_[var29];
+                itemIds[j] = presetEntry->equipmentItemIds_1c_[j];
             }
         }
-        arg0->unknown_5690_++;
+        gameState->pattyMemberCount_5690_++;
     }
 
-    ResetPresetTable_02089ddc(&var14);
-    SignedAllocatorHeader* var30 = var15.GetSignedAllocator();
-    var15.Destroy();
-    func_02012da4(&gMainHeap_02114e20, var30);
+    ResetPresetTable_02089ddc(&presetTable);
+    SignedAllocatorHeader* presetAllocatorHeader = presetAllocator.GetSignedAllocator();
+    presetAllocator.Destroy();
+    func_02012da4(&gMainHeap_02114e20, presetAllocatorHeader);
 #if !defined(jpn)
-    var10.Destroy();
-    SignedAllocatorHeader* var31 = var9.GetSignedAllocator();
-    if (var31 != NULL) {
-        var9.Destroy();
-        func_02012da4(&gMainHeap_02114e20, var31);
+    stringList.Destroy();
+    SignedAllocatorHeader* stringAllocatorHeader = stringAllocator.GetSignedAllocator();
+    if (stringAllocatorHeader != NULL) {
+        stringAllocator.Destroy();
+        func_02012da4(&gMainHeap_02114e20, stringAllocatorHeader);
     }
 
 #endif
 
-    if (var16 > 0) {
-        Struct_0201099c_13 var32;
-        SpellTable_0201099c_18 var33;
-        ClearSpellTable_0209a804(&var33.unknown_0_);
-        LoadSpellTable_0209a810(&var33, &var0);
-        for (int var34 = 0; var34 < arg0->unknown_5690_; var34++) {
-            var4 = &arg0->unknown_3984_[var34];
-            unsigned char var35 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var4);
-            unsigned char var36 = var4->unknown_2_[var35];
-            Struct_0201099c_7* var37 = var0.unknown_10c_[var35];
-            for (int var38 = 0; var38 < 20; var38++) {
-                if (var36 >= var37[var38].unknown_2_ && var37[var38].unknown_2_ != 0) {
-                    func_020865b8((Struct_0201099c_17*)var4, var37[var38].unknown_0_);
+    if (presetCount > 0) {
+        Struct_0201099c_13 memberData;
+        SpellTable_0201099c_18 spellTable;
+        ClearSpellTable_0209a804(&spellTable.unknown_0_);
+        LoadSpellTable_0209a810(&spellTable, &block);
+        for (int i = 0; i < gameState->pattyMemberCount_5690_; i++) {
+            pattyMember = &gameState->pattyMembers_3984_[i];
+            unsigned char vocation = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember);
+            unsigned char level = pattyMember->levels_2_[vocation];
+            Struct_0201099c_7* vocationSpells = block.listEntries_10c_[vocation];
+            for (int j = 0; j < 20; j++) {
+                if (level >= vocationSpells[j].requiredLevel_2_ && vocationSpells[j].requiredLevel_2_ != 0) {
+                    LearnPattyMemberSpell_020865b8((Struct_0201099c_17*)pattyMember, vocationSpells[j].spellId_0_);
                 }
             }
         }
 
-        SafeAllocator var39;
-        var39.ResetAllocatorPointer();
+        SafeAllocator itemAllocator;
+        itemAllocator.ResetAllocatorPointer();
 #if defined(jpn)
-        var39.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x12c00), 0x12c00);
+        itemAllocator.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x12c00), 0x12c00);
 #else
-        var39.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x13800), 0x13800);
+        itemAllocator.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x13800), 0x13800);
 #endif
-        var39.Reset();
-        ItemTable_0201099c_10 var40;
-        InitItemTable_020de824(&var40);
-        func_020de848(&var40);
+        itemAllocator.Reset();
+        ItemTable_0201099c_10 itemTable;
+        InitItemTable_020de824(&itemTable);
+        func_020de848(&itemTable);
 #if defined(jpn)
-        func_020e052c(&var40, &var39, gItemDataPath_020f2a38, data_020e7610, 8, 1);
+        func_020e052c(&itemTable, &itemAllocator, gItemDataPath_020f2a38, data_020e7610, 8, 1);
 #else
         BackgroundLoader::AddLockGlobal();
-        unsigned int var41 = 0;
-        void* var42 = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&var41));
-        if (var42 != NULL) {
-            LoadItemTableByCategories_020dea64(&var40, &var39, var42, var41, data_020e6d6c, 8);
+        unsigned int fileSize = 0;
+        void* fileData = ExtractFileFromGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (unsigned int*)(&fileSize));
+        if (fileData != NULL) {
+            LoadItemTableByCategories_020dea64(&itemTable, &itemAllocator, fileData, fileSize, data_020e6d6c, 8);
         }
         BackgroundLoader::RemoveLockGlobal();
 #endif
         BackgroundLoader::AddLockGlobal();
-        Struct_0201099c_13* var43;
-        for (int var44 = 0; var44 < 13; var44++) {
-            char var45[0x19];
-            unsigned int var46;
+        Struct_0201099c_13* matchedMemberData;
+        for (int i = 0; i < 13; i++) {
+            char path[0x19];
+            unsigned int scriptSize;
 #if defined(jpn)
-            sprintf(var45, data_020eeff3, var44);
+            sprintf(path, data_020eeff3, i);
 #else
-            sprintf(var45, data_020ef0b5, var44);
+            sprintf(path, data_020ef0b5, i);
 #endif
-            if (LoadFileIntoMemory(var45, g_fileScratchSpace, &var46) != NULL) {
-                LevelEntries_0201099c_2* var47 = &var1;
-                for (int var48 = 0; var48 < arg0->unknown_5690_; var48++) {
-                    var4 = &arg0->unknown_3984_[var48];
-                    ClearLevelEntries_0208247c(var47);
-                    ReadLevelEntries_02082490(var47, g_fileScratchSpace, var46, var4->unknown_2_[var44], 0);
-                    var4->unknown_1c_[var44] = var47->requestedLevelEntry_0_.requiredExperience_0_0_;
-                    var4->unknown_f4_ += var47->requestedLevelEntry_0_.unknown_4_7_;
-                    if (var44 == GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var4)) {
-                        var43 = &var32;
-                        Struct_0201099c_11* var49 = &var43->unknown_3c_;
-                        InitPartyMemberData_02082828(var43);
-                        SetLevelStats_02083cbc(var43, &var1, var1.unknown_3c_);
-                        short* var50 = var4->unknown_160_.unknown_0_;
-                        for (int var51 = 0; var51 < 8; var51++) {
-                            ItemData_0201099c_9* var52 = FindItemData_020dedd0(&var40, var50[inline_0201099c_2(var51)->unknown_0_]);
-                            if (var52 != NULL) {
-                                memcpy(&var32.unknown_194_[inline_0201099c_2(var51)->unknown_1_], var52, sizeof(ItemData_0201099c_9));
+            if (LoadFileIntoMemory(path, g_fileScratchSpace, &scriptSize) != NULL) {
+                LevelEntries_0201099c_2* memberLevelEntries = &levelEntries;
+                for (int j = 0; j < gameState->pattyMemberCount_5690_; j++) {
+                    pattyMember = &gameState->pattyMembers_3984_[j];
+                    ClearLevelEntries_0208247c(memberLevelEntries);
+                    ReadLevelEntries_02082490(memberLevelEntries, g_fileScratchSpace, scriptSize, pattyMember->levels_2_[i], 0);
+                    pattyMember->experience_1c_[i] = memberLevelEntries->requestedLevelEntry_0_.requiredExperience_0_0_;
+                    pattyMember->remainingSkillPoints_f4_ += memberLevelEntries->requestedLevelEntry_0_.skillPoints_4_7_;
+                    if (i == GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember)) {
+                        matchedMemberData = &memberData;
+                        Struct_0201099c_11* calculatedStats = &matchedMemberData->unknown_3c_;
+                        InitPartyMemberData_02082828(matchedMemberData);
+                        SetLevelStats_02083cbc(matchedMemberData, &levelEntries, levelEntries.unknown_3c_);
+                        short* itemIds = pattyMember->appearance_160_.itemIds_0_;
+                        for (int k = 0; k < 8; k++) {
+                            ItemData_0201099c_9* itemData = FindItemData_020dedd0(&itemTable, itemIds[inline_0201099c_2(k)->appearanceSlot_0_]);
+                            if (itemData != NULL) {
+                                memcpy(&memberData.equipment_194_[inline_0201099c_2(k)->equipmentSlot_1_], itemData, sizeof(ItemData_0201099c_9));
                             }
                         }
-                        CalculatePartyMemberStats_02083e28(&var32, 0);
-                        var4->unknown_14c_[0].unknown_0_0_ = var43->unknown_0_[0].unknown_0_0_;
-                        var4->unknown_14c_[0].unknown_1_2_ = var43->unknown_0_[0].unknown_1_2_;
-                        var4->unknown_14c_[0].unknown_2_4_ = var43->unknown_0_[0].unknown_2_4_;
-                        var4->unknown_14c_[1].unknown_0_0_ = var43->unknown_0_[1].unknown_0_0_;
-                        var4->unknown_14c_[1].unknown_1_2_ = var43->unknown_0_[1].unknown_1_2_;
-                        var4->unknown_14c_[1].unknown_2_4_ = var43->unknown_0_[1].unknown_2_4_;
-                        var4->unknown_14c_[2].unknown_0_0_ = var43->unknown_0_[2].unknown_0_0_;
-                        var4->unknown_14c_[2].unknown_1_2_ = inline_0201099c_3(var49);
-                        var4->unknown_14c_[2].unknown_2_4_ = inline_0201099c_4(var49);
-                        Struct_0201099c_12* var53 = &var4->unknown_14c_[3];
-                        var53->unknown_0_0_ = inline_0201099c_3(var49);
-                        var53->unknown_1_2_ = inline_0201099c_4(var49);
-                        var53->unknown_2_4_ = inline_0201099c_5(var49);
-                        var4->unknown_15c_0_ = inline_0201099c_6(var49);
-                        var4->unknown_15d_2_ = var43->unknown_0_[3].unknown_0_0_;
+                        CalculatePartyMemberStats_02083e28(&memberData, 0);
+                        pattyMember->stats_14c_[0].unknown_0_0_ = matchedMemberData->stats_0_[0].unknown_0_0_;
+                        pattyMember->stats_14c_[0].unknown_1_2_ = matchedMemberData->stats_0_[0].unknown_1_2_;
+                        pattyMember->stats_14c_[0].unknown_2_4_ = matchedMemberData->stats_0_[0].unknown_2_4_;
+                        pattyMember->stats_14c_[1].unknown_0_0_ = matchedMemberData->stats_0_[1].unknown_0_0_;
+                        pattyMember->stats_14c_[1].unknown_1_2_ = matchedMemberData->stats_0_[1].unknown_1_2_;
+                        pattyMember->stats_14c_[1].unknown_2_4_ = matchedMemberData->stats_0_[1].unknown_2_4_;
+                        pattyMember->stats_14c_[2].unknown_0_0_ = matchedMemberData->stats_0_[2].unknown_0_0_;
+                        pattyMember->stats_14c_[2].unknown_1_2_ = inline_0201099c_3(calculatedStats);
+                        pattyMember->stats_14c_[2].unknown_2_4_ = inline_0201099c_4(calculatedStats);
+                        Struct_0201099c_12* statsEntry = &pattyMember->stats_14c_[3];
+                        statsEntry->unknown_0_0_ = inline_0201099c_3(calculatedStats);
+                        statsEntry->unknown_1_2_ = inline_0201099c_4(calculatedStats);
+                        statsEntry->unknown_2_4_ = inline_0201099c_5(calculatedStats);
+                        pattyMember->defense_15c_0_ = inline_0201099c_6(calculatedStats);
+                        pattyMember->style_15d_2_ = matchedMemberData->stats_0_[3].unknown_0_0_;
                     }
                 }
             }
         }
         BackgroundLoader::RemoveLockGlobal();
-        SignedAllocatorHeader* var54 = var39.GetSignedAllocator();
-        var39.Destroy();
-        func_02012da4(&gMainHeap_02114e20, var54);
+        SignedAllocatorHeader* itemAllocatorHeader = itemAllocator.GetSignedAllocator();
+        itemAllocator.Destroy();
+        func_02012da4(&gMainHeap_02114e20, itemAllocatorHeader);
     }
 }

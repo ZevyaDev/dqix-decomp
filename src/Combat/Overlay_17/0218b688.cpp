@@ -207,7 +207,7 @@ extern "C" int GetOwnPartyOrder_02011494(char*, void*);
 extern "C" int func_020dcd40();
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void func_020897b4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
-extern "C" void func_0201099c(void* arg0);
+extern "C" void CreateStartingPattyMembers_0201099c(void* gameState);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void SetStoryChapter_02010774(char*, int);
 extern "C" void SetStoryStep_020107a8(char*, int);
@@ -710,7 +710,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
             CreatePartyMemberObject_ov017_0218f064(gameResources, 0, 0x200, 1, 0);
             if (isLoadedGame == 0) {
                 func_020897b4(0, 1, 6, 1, 1, 0, 0, 0, 0);
-                func_0201099c(gameState);
+                CreateStartingPattyMembers_0201099c(gameState);
                 g_keyManager.RefreshKeys();
                 if (GetGameMode_0200fb9c((char*)gameState) == 0) {
                     InitZoneEntry_02070378((char*)zoneEntry);

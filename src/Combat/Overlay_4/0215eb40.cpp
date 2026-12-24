@@ -75,7 +75,7 @@ public:
 };
 
 struct Struct_ov004_0215eb40_3 { unsigned char unknown_0_[0x454]; short unknown_454_[8]; };
-struct Struct_0209a678_2 { unsigned char unknown_0_[0x464]; unsigned char unknown_464_[0x20]; };
+struct Struct_0209a678_2 { unsigned char unknown_0_[0x464]; unsigned char skillPoints_464_[0x20]; };
 
 extern struct Struct_ov004_02170b90 data_ov004_02170b90[] __attribute__((aligned(4)));
 extern unsigned char data_ov004_021707e8;
@@ -181,7 +181,7 @@ afterSlots:
             continue;
         }
         unsigned char var21 = var12->unknown_4_5_;
-        unsigned char var22 = ((struct Struct_0209a678_2*)var3)->unknown_464_[var17];
+        unsigned char var22 = ((struct Struct_0209a678_2*)var3)->skillPoints_464_[var17];
         int var23 = -1;
         if ((int)var12->unknown_2_ > 0) {
             var23 = 0;

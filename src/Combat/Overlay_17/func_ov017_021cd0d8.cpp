@@ -8,38 +8,38 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021cd0d8 {
-    unsigned char unknown_0_;
+    unsigned char packetType_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_0_ : 3;
-    unsigned char unknown_4_3_ : 3;
+    unsigned char memberIndex_4_0_ : 3;
+    unsigned char count_4_3_ : 3;
     unsigned char unknown_4_6_ : 2;
     unsigned char unknown_5_;
-    short unknown_6_[7];
+    short skillEntryIds_6_[7];
 };
 
-// USA: func_ov017_021cd0d8
-extern "C" ARM void func_ov017_021cd0d8(int arg0, unsigned short* arg1, int arg2) {
-    void* var0 = func_0202ae24();
-    int var1;
-    int var2;
+// USA: QueueLearnedSkillEntriesPacket_ov017_021cd0d8
+extern "C" ARM void QueueLearnedSkillEntriesPacket_ov017_021cd0d8(int memberIndex, unsigned short* learnedSkillEntryIds, int learnedSkillEntryCount) {
+    void* packetQueue = func_0202ae24();
+    int sentCount;
+    int packetIndex;
 
-    struct Struct_ov017_021cd0d8 var3;
-    var3.unknown_0_ = 0x10;
-    var3.unknown_4_0_ = (unsigned char)arg0;
+    struct Struct_ov017_021cd0d8 packet;
+    packet.packetType_0_ = 0x10;
+    packet.memberIndex_4_0_ = (unsigned char)memberIndex;
 
-    var1 = 0;
-    var2 = 0;
-    while (var1 < arg2) {
-        int var4 = 0;
-        for (; var4 < 7; var4++) {
-            if (arg2 <= var1 + var4) {
+    sentCount = 0;
+    packetIndex = 0;
+    while (sentCount < learnedSkillEntryCount) {
+        int i = 0;
+        for (; i < 7; i++) {
+            if (learnedSkillEntryCount <= sentCount + i) {
                 break;
             }
-            var3.unknown_6_[var4] = arg1[var2 * 7 + var4];
+            packet.skillEntryIds_6_[i] = learnedSkillEntryIds[packetIndex * 7 + i];
         }
-        var3.unknown_4_3_ = var4;
-        QueueOutgoingPacket_0205e330(var0, &var3, 0);
-        var1 += var3.unknown_4_3_;
-        var2++;
+        packet.count_4_3_ = i;
+        QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
+        sentCount += packet.count_4_3_;
+        packetIndex++;
     }
 }
