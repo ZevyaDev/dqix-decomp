@@ -273,7 +273,7 @@ extern "C" struct Struct_ov024_021fe8f0 data_ov024_021fe8f0;
 extern "C" struct Struct_ov024_021eaa50_2* FindActionData_02079e2c(char*, int);
 extern "C" void* FindActionDamageData_02079ee0(void* actionTables, int damageId);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" int func_ov000_021540c8(void*, void*, int);
+extern "C" int CollectPartyActionTargets_ov000_021540c8(void*, void*, int);
 extern "C" int func_ov000_0215440c(void* arg0, void* arg1, void* arg2);
 extern "C" int func_ov024_021eaa50(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eaa50* arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);
 extern "C" short func_ov000_0215cda0(void* arg0);
@@ -446,7 +446,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
     void* var21 = FindActionDamageData_02079ee0(var14, var15->unknown_8_.unknown_1_6_);
     var7 = data_ov024_021fe8f0;
     unsigned char var22;
-    if (IN_RANGE_021eb5d0(var18)) var22 = func_ov000_021540c8(arg0->unknown_10_, arg3, (int)var7.unknown_0_);
+    if (IN_RANGE_021eb5d0(var18)) var22 = CollectPartyActionTargets_ov000_021540c8(arg0->unknown_10_, arg3, (int)var7.unknown_0_);
     else var22 = func_ov000_0215440c(arg0->unknown_10_, arg3, var7.unknown_0_);
     if (var15->unknown_4_.unknown_0_0_ == 0xa8 || var15->unknown_4_.unknown_0_0_ == 0x14a) {
         if (var18 == var7.unknown_0_[0]) {

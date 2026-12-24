@@ -78,7 +78,7 @@ extern "C" const char* FindMenuObjectString_ov023_021f63ac(void*, int, int);
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" void AppendXPositionTag_02041a28(char*, int);
 extern "C" void AppendText_02042058(char*, const char*);
-extern "C" void func_ov023_021f63f8(void*, int, char*, int);
+extern "C" void SetMenuTextLabelText_ov023_021f63f8(void*, int, char*, int);
 extern "C" void func_ov023_021f6600(void*, int, int);
 extern "C" void func_ov023_021f9d14(MenuGrid_ov004_02153e20*, void*);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
@@ -245,7 +245,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
 #endif
                 if (title)
                     AppendText_02042058(rowText, title);
-                func_ov023_021f63f8(menu, rowTextId, rowText, 0xf);
+                SetMenuTextLabelText_ov023_021f63f8(menu, rowTextId, rowText, 0xf);
 #if defined(jpn)
                 SetMenuTextLabelStringId_ov023_021f645c(menu, stateIconId, metatileIndex, var24);
 #else

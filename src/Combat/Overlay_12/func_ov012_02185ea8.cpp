@@ -6,13 +6,13 @@
 struct Struct_020534ac;
 
 
-// USA: func_ov012_02185ea8
-extern "C" ARM void func_ov012_02185ea8(char *arg0) {
-	int var0 = (int)BackgroundLoader::GetInstance();
-	int var1 = *(int *)(arg0 + 0x1384);
-	int var2;
-	((BackgroundLoader*)((Struct_020534ac *)var0))->GetLoadedFileByID((int)(var1), (void**)(&var2), (unsigned int*)((int*)(arg0 + 0x13b8)));
-	memcpy(*(void**)(arg0 + 0x13b4), (void*)var2, *(int*)(arg0 + 0x13b8));
-	((BackgroundLoader*)(var0))->RemoveTask((int)(*(int *)(arg0 + 0x1384)));
-	*(int *)(arg0 + 0x1384) = -1;
+// USA: CopyProfileSentenceFile_ov012_02185ea8
+extern "C" ARM void CopyProfileSentenceFile_ov012_02185ea8(char *profileMenu) {
+	int backgroundLoader = (int)BackgroundLoader::GetInstance();
+	int taskId = *(int *)(profileMenu + 0x1384);
+	int fileData;
+	((BackgroundLoader*)((Struct_020534ac *)backgroundLoader))->GetLoadedFileByID((int)(taskId), (void**)(&fileData), (unsigned int*)((int*)(profileMenu + 0x13b8)));
+	memcpy(*(void**)(profileMenu + 0x13b4), (void*)fileData, *(int*)(profileMenu + 0x13b8));
+	((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(int *)(profileMenu + 0x1384)));
+	*(int *)(profileMenu + 0x1384) = -1;
 }

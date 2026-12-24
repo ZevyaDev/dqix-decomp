@@ -49,7 +49,7 @@ struct Struct_ov003_0217c7a0_2
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
-extern "C" void func_020a2744(char* arg0);
+extern "C" void RestoreSavedFollowCameraAngle_020a2744(char* camera);
 extern "C" int func_ov003_0217c2a0(int arg0);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov003_0217c7a0(Struct_ov003_0217c7a0_2* arg0)
         var4->unknown_10_ = arg0->unknown_144_;
         SetCameraOrbitFromArray_0202e694(var4, arg0->unknown_150_);
         EnableCameraFollow_020a2794(var4);
-        func_020a2744((char*)var4);
+        RestoreSavedFollowCameraAngle_020a2744((char*)var4);
         func_ov003_0217c2a0(0);
         ClearGameObjectByIndex_0200fd48(var1, 0xa0);
         arg0->unknown_143_ = 1;

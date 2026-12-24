@@ -22,13 +22,13 @@ extern "C" int func_ov003_0215f56c(Struct_ov003_0215f56c_3*);
 extern "C" int ShowMenuLayoutText_02080b40(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextColor_02080cc0(struct MenuLayout_02080cc0* menuLayout, int textId, int color);
 extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c*, int, int);
-extern "C" void func_02080fe0(void*, int, int);
+extern "C" void SetMenuLayoutTextStringById_02080fe0(void*, int, int);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8*, int, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
 extern "C" void func_020808c8(void*, int, short*, short*);
 extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
-extern "C" void func_ov003_0215f5e8(void* arg0, int arg1, int arg2);
+extern "C" void ShowPartyPlanningPageNumber_ov003_0215f5e8(void* menuLayout, int pageIndex, int itemCount);
 extern "C" void func_ov003_02160c58(void* arg0, short* arg1, short* arg2);
 extern "C" void SetMenuLayoutWindowTransparent_02081198(struct MenuLayout_02081198* menuLayout, int windowId, int isTransparent);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
@@ -179,7 +179,7 @@ extern "C" ARM void func_ov003_02165c9c(Struct_ov003_02165c9c_4* arg0) {
         if (GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var3) != 0) {
             var6 = (short)(GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var3) + 0x11);
         }
-        func_02080fe0(var0, (short)(var12 + 4), var6);
+        SetMenuLayoutTextStringById_02080fe0(var0, (short)(var12 + 4), var6);
         SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, (short)(var12 + 8),
                                    var3->unknown_2_[GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var3)]);
         var14 = func_ov003_0215f56c((Struct_ov003_0215f56c_3*)var3);
@@ -237,7 +237,7 @@ extern "C" ARM void func_ov003_02165c9c(Struct_ov003_02165c9c_4* arg0) {
 #endif
     }
 
-    func_ov003_0215f5e8(var0, arg0->unknown_49f_, var9);
+    ShowPartyPlanningPageNumber_ov003_0215f5e8(var0, arg0->unknown_49f_, var9);
     func_ov003_02160c58(arg0, &var25, &var26);
     var1 = inline_ov003_02165c9c();
     var26 = var26 - (var1->unknown_f7c_ - 1);

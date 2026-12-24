@@ -5,7 +5,7 @@ extern "C" void func_ov031_02239108(unsigned short arg0);
 #if defined(jpn)
 extern "C" void func_ov027_021dcd5c(void* arg0);
 #else
-extern "C" void func_ov025_021dcd5c(void* arg0);
+extern "C" void ResetBattleSceneDeferredCalls_ov025_021dcd5c(void* battleScene);
 #endif
 extern "C" int func_ov027_021d8b40(int arg0, int arg1);
 extern unsigned short* gDownloadPlayState_ov031_02290d14;
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_02238ca8(void) {
 #if defined(jpn)
 				func_ov027_021dcd5c((void*)var0);
 #else
-				func_ov025_021dcd5c((void*)var0);
+				ResetBattleSceneDeferredCalls_ov025_021dcd5c((void*)var0);
 #endif
 			}
 		}

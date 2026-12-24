@@ -19,7 +19,7 @@ extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 struct BGLayer_0204b12c;
 
 struct Struct_ov023_021f745c;
-extern "C" ARM void func_ov023_021f7a08(struct Struct_ov023_021f745c* arg0, void* arg1);
+extern "C" ARM void LoadBackgroundMenuObjectFile_ov023_021f7a08(struct Struct_ov023_021f745c* object, void* menu);
 
 // USA: InitBackgroundMenuObject_ov023_021f745c
 extern "C" ARM int InitBackgroundMenuObject_ov023_021f745c(char* object, void* menu, int id, int heapId, REGIONAL_PARAMETER int fileName, int isSubScreen, int bgIndex, int priority) {
@@ -56,7 +56,7 @@ extern "C" ARM int InitBackgroundMenuObject_ov023_021f745c(char* object, void* m
     if (heap == 0) return 0;
 
     ((BGLayer*)((struct BGLayer_0204b12c*)(object + Enum_ov023_021f745c_40)))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)((char*)heap + 4)));
-    func_ov023_021f7a08((struct Struct_ov023_021f745c*)object, menu);
+    LoadBackgroundMenuObjectFile_ov023_021f7a08((struct Struct_ov023_021f745c*)object, menu);
     *(short*)(object + Enum_ov023_021f745c_80) = 0;
     *(short*)(object + Enum_ov023_021f745c_82) = 0;
     return 1;

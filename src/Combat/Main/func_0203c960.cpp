@@ -14,31 +14,31 @@ extern "C" double _dflt(int);
 
 struct Struct_0203c818 {
     char unknown_0_[4];
-    Vector3i unknown_4_;
+    Vector3i position_4_;
     char unknown_10_[0x4c];
-    int unknown_5c_;
+    int flags_5c_;
     char unknown_60_[0x18];
-    Vector3i unknown_78_;
+    Vector3i targetPosition_78_;
     char unknown_84_[8];
-    int unknown_8c_;
+    int moveSpeed_8c_;
 };
 
-// USA: func_0203c960
-extern "C" ARM void func_0203c960(struct Struct_0203c818* arg0) {
-    Vector3i var0;
-    Vector3fix_Subtract(&arg0->unknown_78_, &arg0->unknown_4_, &var0);
-    int var1 = Vector3fix_Length(&var0);
-    if (arg0->unknown_8c_ < var1) {
-        int var2 = fix32_Divide(arg0->unknown_8c_, var1);
-        Vector3fixMultiplyScalar(&var0, var2, &var0);
-        Vector3i var3;
-        Vector3fix_Add(&arg0->unknown_4_, &var0, &var3);
-        arg0->unknown_4_ = var3;
-        double var4 = _dflt(arg0->unknown_8c_);
-        float var5 = (float)(var4 / 0.03 / 4096.0);
-        SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)arg0, var5);
+// USA: MoveNPCSpriteTowardTarget_0203c960
+extern "C" ARM void MoveNPCSpriteTowardTarget_0203c960(struct Struct_0203c818* sprite) {
+    Vector3i toTarget;
+    Vector3fix_Subtract(&sprite->targetPosition_78_, &sprite->position_4_, &toTarget);
+    int distance = Vector3fix_Length(&toTarget);
+    if (sprite->moveSpeed_8c_ < distance) {
+        int scale = fix32_Divide(sprite->moveSpeed_8c_, distance);
+        Vector3fixMultiplyScalar(&toTarget, scale, &toTarget);
+        Vector3i newPosition;
+        Vector3fix_Add(&sprite->position_4_, &toTarget, &newPosition);
+        sprite->position_4_ = newPosition;
+        double moveSpeed = _dflt(sprite->moveSpeed_8c_);
+        float animationSpeed = (float)(moveSpeed / 0.03 / 4096.0);
+        SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)sprite, animationSpeed);
         return;
     }
-    arg0->unknown_4_ = arg0->unknown_78_;
-    arg0->unknown_5c_ &= ~1;
+    sprite->position_4_ = sprite->targetPosition_78_;
+    sprite->flags_5c_ &= ~1;
 }

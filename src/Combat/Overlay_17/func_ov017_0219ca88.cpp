@@ -54,7 +54,7 @@ extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" int GetTitleState_0201201c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsPointInRotatedBoundingBox_020321e0(const Vector3fix*, Struct_02000c9c_56*, int, const Vector3fix*, int);
-extern "C" void* func_ov017_0219c6f4(void*);
+extern "C" void* SetZoneEntryFromExit_ov017_0219c6f4(void*);
 extern "C" unsigned char IsControllable_02039820(void*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
@@ -99,7 +99,7 @@ extern "C" ARM void UpdateZoneExits_ov017_0219ca88(GameResources* gameResources)
                 GetProtagonistObjectIndex_020100a8(gameState);
                 Struct_ov017_0219ca88_2* zoneExit = (Struct_ov017_0219ca88_2*)GetZoneExit_0201e548((Struct_020134e0*)(((Struct_020134e0*)zone->substruct_6c_)), i);
                 if (IsPointInRotatedBoundingBox_020321e0(&position, &zoneExit->corners_4_, zoneExit->angle_52_, &zoneExit->center_58_, zoneExit->maxDistanceSq_54_)) {
-                    func_ov017_0219c6f4(zoneExit);
+                    SetZoneEntryFromExit_ov017_0219c6f4(zoneExit);
                     isLeavingZone = 1;
                 }
                 if (isLeavingZone && zoneExit->unknown_0_ == 1) {

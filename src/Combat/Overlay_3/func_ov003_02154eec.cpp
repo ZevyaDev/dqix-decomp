@@ -20,7 +20,7 @@ extern "C" unsigned int DrawAccoladeDisplay_ov023_021eb4b8(void*);
 struct MenuLayout_0207fd00;
 extern "C" unsigned int DrawMenuLayoutWindows_0207fd00(MenuLayout_0207fd00*);
 extern "C" unsigned int FillBGUnderMenuLayoutWindows_0207fe80(unsigned int, unsigned int, unsigned int, unsigned int);
-extern "C" unsigned int func_ov003_0215501c(unsigned int);
+extern "C" unsigned int DrawAbbeyMenuCursorSprite_ov003_0215501c(unsigned int);
 
 // USA: func_ov003_02154eec
 extern "C" ARM void func_ov003_02154eec(unsigned int arg0) {
@@ -40,5 +40,5 @@ extern "C" ARM void func_ov003_02154eec(unsigned int arg0) {
         DrawYesNoWindow_020e2794((YesNoWindow_020e2794_2*)(*(unsigned int*)((char*)arg0 + 0x1c)), (void*)(arg0 + 0x2c));
         return;
     }
-    func_ov003_0215501c(arg0);
+    DrawAbbeyMenuCursorSprite_ov003_0215501c(arg0);
 }

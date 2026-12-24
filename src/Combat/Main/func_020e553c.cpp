@@ -6,23 +6,23 @@ typedef int (*Type_020e0574)(char*, const char*, int);
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
 
-// USA: func_020e553c
-extern "C" ARM int func_020e553c(void* arg0, int* arg1, int arg2, int arg3) {
-    char var0[0x40];
-    if (arg0 == 0) {
+// USA: GetNAT_020e553c
+extern "C" ARM int GetNAT_020e553c(void* natFilename, int* fileSize, int number, int gp2Path) {
+    char path[0x40];
+    if (natFilename == 0) {
         return 0;
     }
-    *arg1 = 0;
-    ((Type_020e0574)func_020e55c0)(var0, (char*)arg0, arg2);
-    if (arg3 == 0) {
-        LoadFileIntoMemory(var0, g_fileScratchSpace, (unsigned int*)arg1);
-        if (*arg1 != 0) {
+    *fileSize = 0;
+    ((Type_020e0574)func_020e55c0)(path, (char*)natFilename, number);
+    if (gp2Path == 0) {
+        LoadFileIntoMemory(path, g_fileScratchSpace, (unsigned int*)fileSize);
+        if (*fileSize != 0) {
             return (int)g_fileScratchSpace;
         }
     } else {
-        void* var1 = ExtractFileFromGP2((const char*)((const char*)arg3), (const char*)(var0), (unsigned int*)((unsigned int*)arg1));
-        if (var1 != 0) {
-            return (int)var1;
+        void* fileData = ExtractFileFromGP2((const char*)((const char*)gp2Path), (const char*)(path), (unsigned int*)((unsigned int*)fileSize));
+        if (fileData != 0) {
+            return (int)fileData;
         }
     }
     return 0;

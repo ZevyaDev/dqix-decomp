@@ -42,7 +42,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
 extern "C" void func_ov017_021cfabc();
 extern "C" void func_ov017_021cf730(int, int);
 extern "C" void func_ov017_021d3ec8();
-extern "C" void func_020d8080(Struct_020d8080*);
+extern "C" void ResetTreasureMapTask_020d8080(Struct_020d8080*);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 
 // JPN: 0x02164fe8; USA/EUR: 0x02164928.
@@ -130,7 +130,7 @@ extern "C" ARM int SetOutForTreasureMap_ov004_02164928(void* menu) {
         Queue_0201bdac_2* queue;
         Struct_020d8080* node = static_cast<Struct_020d8080*>(gameResources->unknown_ptr_array_3afc[42]);
         queue = static_cast<Queue_0201bdac_2*>(gameResources->unknown_ptr_array_36fc[0]);
-        func_020d8080(node);
+        ResetTreasureMapTask_020d8080(node);
         AppendToQueue_020469b4(queue, ((QueueNode_0201bdac*)(node)));
     }
     return 0;

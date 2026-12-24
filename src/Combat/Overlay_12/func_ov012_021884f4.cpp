@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define func_ov012_02184384 func_ov012_021853f8
-#define func_ov012_0218930c func_ov012_02189be8
 enum {
     Enum_ov012_021884f4_4976 = 0x1340,
     Enum_ov012_021884f4_4977 = 0x1341,
@@ -41,7 +40,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 struct ProfileMenu_ov012_02186a7c;
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(struct ProfileMenu_ov012_02186a7c* menu);
-extern "C" void func_ov012_0218930c(void* arg0, int arg1);
+extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
 extern int gSoundEffectManager_02108760;
 
 // USA: func_ov012_021884f4
@@ -94,7 +93,7 @@ extern "C" ARM void func_ov012_021884f4(char* arg0) {
         }
     } else {
         if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)arg0) != 0) {
-            func_ov012_0218930c(arg0, 1);
+            CloseProfileChoiceWindows_ov012_0218930c(arg0, 1);
         }
     }
 }

@@ -23,7 +23,7 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void func_ov017_021a5bac(unsigned char* arg0);
-extern "C" void func_ov017_021996fc(unsigned char* arg0);
+extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void UpdateGestureMenuLoad_ov017_021999fc(unsigned char* gameResources);
 
@@ -92,7 +92,7 @@ extern "C" ARM void UpdateGestureMenu_ov017_02199f08(unsigned char* gameResource
                     *(volatile unsigned short*)(*(Struct_ov017_02199780**)(gameResources + 0x3000 + Enum_ov017_02199f08_3244)) = bg2Control;
                     bg2ControlCopy;
                 }
-                func_ov017_021996fc(gameResources);
+                ResetGestureMenu_ov017_021996fc(gameResources);
                 *(int*)(gameResources + Enum_ov017_02199f08_16512) = 1;
             }
             return;

@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define func_ov012_0218adac func_ov012_0218bba0
-#define func_ov012_0218930c func_ov012_02189be8
 enum {
     Enum_ov012_02188aec_22172 = 0x543c,
     Enum_ov012_02188aec_4976 = 0x1340,
@@ -49,7 +48,7 @@ extern "C" void func_ov012_0218adac(char*, int, int);
 #else
 extern "C" void func_ov012_0218adac(char*, int, int, int);
 #endif
-extern "C" void func_ov012_0218930c(char*, int);
+extern "C" void CloseProfileChoiceWindows_ov012_0218930c(char*, int);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 static inline Struct_ov012_02188aec* inline_ov012_02188aec(GameState* arg0) {
@@ -109,6 +108,6 @@ extern "C" ARM void func_ov012_02188aec(char* arg0) {
     } else if ((*(unsigned char*)(arg0 + Enum_ov012_02188aec_4976)) == 5) {
         (*(unsigned char*)(arg0 + Enum_ov012_02188aec_4977)) = 1;
         (*(unsigned char*)(arg0 + Enum_ov012_02188aec_4976)) = 1;
-        func_ov012_0218930c(arg0, 1);
+        CloseProfileChoiceWindows_ov012_0218930c(arg0, 1);
     }
 }

@@ -212,10 +212,10 @@ extern "C" Struct_0205859c* GetEffectManager_02057924(void);
 extern "C" void func_0205859c(Struct_0205859c* arg0);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void func_020a27cc(Struct_020a27cc* arg0);
-extern "C" void func_020a2800(Struct_020a2800* arg0);
+extern "C" void SetDefaultFollowCameraView_020a2800(Struct_020a2800* camera);
 extern "C" void func_020a2830(void* arg0);
 void SetMainBrightness(GameResources* res, int level, int b);
-extern "C" void func_ov017_021c98f4(int arg0, int arg1);
+extern "C" void ClearPartyBattleId_ov017_021c98f4(int battleId, int isForced);
 extern "C" void TearDownBattle_ov017_021b6f9c(Struct_ov017_021b790c_4* battleManager);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearMessageParams_02046380(void* window);
@@ -396,13 +396,13 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             func_020a27cc((Struct_020a27cc*)followCamera);
             break;
         case 1:
-            func_020a2800((Struct_020a2800*)followCamera);
+            SetDefaultFollowCameraView_020a2800((Struct_020a2800*)followCamera);
             break;
         case 2:
             func_020a2830((void*)followCamera);
             break;
         default:
-            func_020a2800((Struct_020a2800*)followCamera);
+            SetDefaultFollowCameraView_020a2800((Struct_020a2800*)followCamera);
             break;
         }
         char* lightingManager = (char*)LightingManager::GetInstance();
@@ -417,7 +417,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                 SetMainBrightness((GameResources*)gameResources, 0, 0x1e);
             }
         }
-        func_ov017_021c98f4(*(unsigned short*)((char*)gameState->GetUnknownGameObject() + SCENE_COMBATANT_ID_021b790c), 0);
+        ClearPartyBattleId_ov017_021c98f4(*(unsigned short*)((char*)gameState->GetUnknownGameObject() + SCENE_COMBATANT_ID_021b790c), 0);
         TearDownBattle_ov017_021b6f9c(battleManager);
         battleManager->isFinished_1_ = 1;
     } else if (state == 2) {

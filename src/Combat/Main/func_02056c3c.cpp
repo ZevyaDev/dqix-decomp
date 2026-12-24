@@ -5,35 +5,35 @@
 extern "C" int _fls(int arg0, int arg1);
 extern "C" int _fgr(int arg0, int arg1);
 
-// USA: func_02056c3c
-extern "C" ARM void func_02056c3c(void* arg0, struct Struct_02056c3c* arg1, const int arg2, const int arg3) {
-    int var0 = arg2;
-    int var1 = arg3;
-    int var2 = arg1[var0].unknown1_4_;
+// USA: SortParticlesByDistance_02056c3c
+extern "C" ARM void SortParticlesByDistance_02056c3c(void* emitter, struct Struct_02056c3c* distanceEntries, const int first, const int last) {
+    int left = first;
+    int right = last;
+    int pivotDistance = distanceEntries[left].distanceBits_4_;
     for (;;) {
-        while (_fls(arg1[var0].unknown1_4_, var2)) {
-            var0++;
+        while (_fls(distanceEntries[left].distanceBits_4_, pivotDistance)) {
+            left++;
         }
-        while (_fgr(arg1[var1].unknown1_4_, var2)) {
-            var1--;
+        while (_fgr(distanceEntries[right].distanceBits_4_, pivotDistance)) {
+            right--;
         }
-        if (var0 >= var1) {
+        if (left >= right) {
             break;
         }
-        int var3 = arg1[var0].unknown1_4_;
-        void* var4 = arg1[var0].pParticle_0_;
-        arg1[var0].unknown1_4_ = arg1[var1].unknown1_4_;
-        arg1[var0].pParticle_0_ = arg1[var1].pParticle_0_;
-        arg1[var1].unknown1_4_ = var3;
-        arg1[var1].pParticle_0_ = var4;
-        var0++;
-        var1--;
+        int leftDistance = distanceEntries[left].distanceBits_4_;
+        void* leftParticle = distanceEntries[left].pParticle_0_;
+        distanceEntries[left].distanceBits_4_ = distanceEntries[right].distanceBits_4_;
+        distanceEntries[left].pParticle_0_ = distanceEntries[right].pParticle_0_;
+        distanceEntries[right].distanceBits_4_ = leftDistance;
+        distanceEntries[right].pParticle_0_ = leftParticle;
+        left++;
+        right--;
     }
-    if (arg2 < var0 - 1) {
-        func_02056c3c(arg0, arg1, arg2, var0 - 1);
+    if (first < left - 1) {
+        SortParticlesByDistance_02056c3c(emitter, distanceEntries, first, left - 1);
     }
-    if (var1 + 1 >= arg3) {
+    if (right + 1 >= last) {
         return;
     }
-    func_02056c3c(arg0, arg1, var1 + 1, arg3);
+    SortParticlesByDistance_02056c3c(emitter, distanceEntries, right + 1, last);
 }

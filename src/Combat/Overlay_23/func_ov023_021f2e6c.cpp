@@ -81,7 +81,7 @@ extern "C" void func_020de868(void* arg0);
 extern "C" int LoadItemTableByCategories_020dea64(void* itemTable, void* allocator, void* fileData, int fileSize, void* categories, int categoryCount);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" void func_0209e3dc(char*, int);
+extern "C" void ResetQuestBattleScript_0209e3dc(char*, int);
 extern "C" void LoadQuestBattleScript_0209fd64(Struct_ov023_021f2e6c_6* script, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void func_0209e46c(char*);
 struct Struct_0209fe10;
@@ -368,7 +368,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             memcpy(scriptData, scriptFile, scriptSize);
             backgroundLoader->RemoveTask(phaseState[1]);
             phaseState[1] = -1;
-            func_0209e3dc((char*)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904)), (int)(*(void**)(battleScene + Enum_ov023_021f2e6c_668)));
+            ResetQuestBattleScript_0209e3dc((char*)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904)), (int)(*(void**)(battleScene + Enum_ov023_021f2e6c_668)));
             LoadQuestBattleScript_0209fd64(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904), *(SafeAllocator**)(battleScene + Enum_ov023_021f2e6c_21952), scriptData, scriptSize);
             func_0209e46c((char*)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904)));
             QueueQuestBattleScriptEntry_0209fe10((Struct_0209fe10*)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904)), acceptedQuests[*(short*)(battleScene + Enum_ov023_021f2e6c_21900)].idAndFlags_0_.questId_0_0_);

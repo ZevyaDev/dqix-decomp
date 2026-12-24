@@ -87,7 +87,7 @@ extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2* manager, int musicIndex);
 extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0* oamManager);
-extern "C" void func_ov020_0218d8d8(Struct_ov020_0218b710_3* arg0);
+extern "C" void DestroyBootScene_ov020_0218d8d8(Struct_ov020_0218b710_3* scene);
 
 extern "C" int IsSceneBrightnessFading_ov020_0218d898(void* scene);
 extern "C" void UpdateSceneBrightness_ov020_0218d644(void* scene);
@@ -682,7 +682,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         }
     }
 
-    func_ov020_0218d8d8((Struct_ov020_0218b710_3*)scene);
+    DestroyBootScene_ov020_0218d8d8((Struct_ov020_0218b710_3*)scene);
     ((TextureArena*)((TextureVRAMArea_0203d028*)scene->textureArena_244_))->Reset();
     WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);

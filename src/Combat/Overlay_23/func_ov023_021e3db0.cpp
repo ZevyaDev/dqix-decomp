@@ -14,7 +14,7 @@ int IsBrightnessTransitionActive(GameResources*);
 extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* model);
 extern "C" void func_ov023_021e4c18(void* arg0);
 extern "C" void func_ov023_021e463c(void* arg0, int arg1);
-extern "C" void func_ov023_021e447c(void* arg0);
+extern "C" void SwapInNextEquipMenuModel_ov023_021e447c(void* equipMenu);
 extern "C" void func_ov023_021e456c(void* arg0);
 extern "C" void func_ov023_021e3e98(void* arg0);
 extern "C" void func_ov005_02154de8(void* arg0);
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov023_021e3db0(struct Struct_ov023_021e3db0* arg0) {
         func_ov023_021e4c18(arg0);
         int var1 = GameState::GetInstance()->GetTickCount();
         func_ov023_021e463c(arg0, var1);
-        func_ov023_021e447c(arg0);
+        SwapInNextEquipMenuModel_ov023_021e447c(arg0);
         func_ov023_021e456c(arg0);
         func_ov023_021e3e98(arg0);
     }

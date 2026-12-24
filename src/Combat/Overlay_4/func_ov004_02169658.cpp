@@ -70,8 +70,8 @@ struct Struct_ov004_02169658_2 {
 
 extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" Struct_ov004_02169658_3* func_ov023_021f6524(void* arg0, int arg1);
-extern "C" Struct_ov004_02169658_3* func_ov004_02168a6c(void* arg0, int arg1);
-extern "C" Struct_ov004_02169658_3* func_ov004_02168a38(void* arg0, int arg1);
+extern "C" Struct_ov004_02169658_3* FindMenuTextLabel_ov004_02168a6c(void* menu, int id);
+extern "C" Struct_ov004_02169658_3* FindMenuNumber_ov004_02168a38(void* menu, int id);
 extern "C" Struct_ov004_02169658_3* func_ov004_02168ad4(void* arg0, int arg1);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20* grid, unsigned short objectId, unsigned int row, unsigned int column);
 #if defined(jpn)
@@ -97,10 +97,10 @@ extern "C" ARM int func_ov004_02169658(struct Struct_ov004_02169658_2* arg0) {
     Struct_ov004_02169658_3* var1 = func_ov023_021f6524(arg0, 0x64);
     int var2;
     for (var2 = 0; var2 < 8; var2++) {
-        Struct_ov004_02169658_3* var3 = func_ov004_02168a6c(arg0, var2 + 0xc8);
-        Struct_ov004_02169658_3* var4 = func_ov004_02168a6c(arg0, var2 + 0xd8);
-        Struct_ov004_02169658_3* var5 = func_ov004_02168a38(arg0, var2 + 0xd0);
-        Struct_ov004_02169658_3* var6 = func_ov004_02168a38(arg0, var2 + 0xe0);
+        Struct_ov004_02169658_3* var3 = FindMenuTextLabel_ov004_02168a6c(arg0, var2 + 0xc8);
+        Struct_ov004_02169658_3* var4 = FindMenuTextLabel_ov004_02168a6c(arg0, var2 + 0xd8);
+        Struct_ov004_02169658_3* var5 = FindMenuNumber_ov004_02168a38(arg0, var2 + 0xd0);
+        Struct_ov004_02169658_3* var6 = FindMenuNumber_ov004_02168a38(arg0, var2 + 0xe0);
         if (var2 == 0) {
             var3->unknown_20_ = var0;
             var3->unknown_c_ &= ~8;
@@ -125,7 +125,7 @@ extern "C" ARM int func_ov004_02169658(struct Struct_ov004_02169658_2* arg0) {
     func_ov023_021f6680(arg0, 0x14);
 #endif
     var1->inline_ov004_02169658(0);
-    Struct_ov004_02169658_3* var8 = func_ov004_02168a6c(arg0, 0xc8);
+    Struct_ov004_02169658_3* var8 = FindMenuTextLabel_ov004_02168a6c(arg0, 0xc8);
     var8->inline_ov004_02169658_29(0);
     var8->inline_ov004_02169658_11(0);
     Struct_ov004_02169658_3* var9 = func_ov004_02168ad4(arg0, 2);

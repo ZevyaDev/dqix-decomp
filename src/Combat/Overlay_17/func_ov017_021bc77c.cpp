@@ -53,7 +53,7 @@ extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char*);
 extern "C" int func_0201bfc0(unsigned char*, int);
 extern "C" void DisableInputForDuration_020e1154(void*);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
-extern "C" void func_020a2744(char*);
+extern "C" void RestoreSavedFollowCameraAngle_020a2744(char*);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void LoadFieldIcons_ov017_0219b624(void* gameResources);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
@@ -91,7 +91,7 @@ extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 extern "C" void func_ov017_021bd704(void* arg0);
 void SetMainBrightness(GameResources*, int, int);
 extern "C" void func_ov017_021cdd70(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, unsigned char arg6);
-extern "C" void func_ov017_021b6728(void* arg0, int arg1, int arg2);
+extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int arg2);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_02039830(void*);
 extern "C" int func_ov017_0219bddc(unsigned char* arg0);
@@ -102,7 +102,7 @@ extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void func_02017d68(void* arg0);
 extern "C" int GetCurrentOverlay_020a1eb0();
 #if defined(jpn)
-extern "C" void func_ov001_02156b20(void*);
+extern "C" void ClearBattleStateAfterEvent_ov001_02156b20(void*);
 #else
 extern "C" void func_ov000_02156b20(GameObject*);
 #endif
@@ -276,7 +276,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         }
     }
     EnableCameraFollow_020a2794(camera);
-    func_020a2744((char*)camera);
+    RestoreSavedFollowCameraAngle_020a2744((char*)camera);
     if (eventTask->eventEntry_c_.doneFlagOffset_46_ > Enum_ov017_021bc77c_m1) {
         SetFlag_0206df6c(flagManager, flagManager + 0x8c, eventTask->eventEntry_c_.doneFlagOffset_46_ + 0x38e, 1);
     }
@@ -397,7 +397,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         }
     } else if (eventTask->unknown_cc_) {
         if (eventTask->unknown_cc_ == 1) {
-            func_ov017_021b6728(gameResources, eventTask->unknown_cf_, -1);
+            QueuePattyMenuAfterEvent_ov017_021b6728(gameResources, eventTask->unknown_cf_, -1);
         }
         if (eventTask->unknown_cf_ == 2) {
             EnablePlayerControl_020397c0(currentLeader);
@@ -492,7 +492,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     } else {
         if (GetCurrentOverlay_020a1eb0() == 1) {
 #if defined(jpn)
-            func_ov001_02156b20(eventTask);
+            ClearBattleStateAfterEvent_ov001_02156b20(eventTask);
 #else
             func_ov000_02156b20((GameObject*)eventTask);
 #endif

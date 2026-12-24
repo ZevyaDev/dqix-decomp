@@ -13,7 +13,7 @@ enum { Enum_ov020_0218d8d8_1136 = 0x470 };
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
 
 struct MusicManager_02109bf4_4;
@@ -31,16 +31,16 @@ extern char gSoundEffectManager_02108760;
 
 struct Struct_ov020_0218b710_3 {
     char unknown_0_[Enum_ov020_0218d8d8_1136];
-    SafeAllocator unknown_470_;
+    SafeAllocator allocator_470_;
 };
 
-// USA: func_ov020_0218d8d8
-extern "C" ARM void func_ov020_0218d8d8(struct Struct_ov020_0218b710_3* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    SignedAllocatorHeader* var1 = arg0->unknown_470_.GetSignedAllocator();
-    arg0->unknown_470_.Destroy();
-    func_02012da4(&gMainHeap_02114e20, var1);
-    if (GetGameMode_0200fb9c((char*)var0) == 2) {
+// USA: DestroyBootScene_ov020_0218d8d8
+extern "C" ARM void DestroyBootScene_ov020_0218d8d8(struct Struct_ov020_0218b710_3* scene) {
+    GameState* gameState = GameState::GetInstance();
+    SignedAllocatorHeader* block = scene->allocator_470_.GetSignedAllocator();
+    scene->allocator_470_.Destroy();
+    func_02012da4(&gMainHeap_02114e20, block);
+    if (GetGameMode_0200fb9c((char*)gameState) == 2) {
         return;
     }
     StopMusic_0209c678((struct MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);

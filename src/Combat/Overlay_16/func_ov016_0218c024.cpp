@@ -11,8 +11,8 @@
 
 extern "C" unsigned int GetFreeMemoryStart_020c8534(int regionIndex);
 extern "C" unsigned int GetFreeMemoryEnd_020c8520(int regionIndex);
-extern "C" unsigned int func_ov016_0218fc78(void);
-extern "C" unsigned int func_ov016_0218fc84(void);
+extern "C" unsigned int GetMovieITCMSize_ov016_0218fc78(void);
+extern "C" unsigned int GetMovieDTCMSize_ov016_0218fc84(void);
 extern "C" void func_ov016_0218fc8c(void*, unsigned int);
 extern "C" void func_ov016_0218fcac(void*, int);
 struct NitroVM;
@@ -20,7 +20,7 @@ void NitroVM_Initialize(NitroVM*);
 int NitroVM_PrepareReadFileByPath(NitroVM*, char const*);
 void NitroVM_FinishRead(NitroVM*);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
-extern "C" unsigned int func_ov016_0218e690(void* arg0);
+extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
 extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
 extern "C" unsigned int func_ov016_0218e678(void* arg0);
 extern "C" void* func_ov016_0218e660(void* arg0);
@@ -149,13 +149,13 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 	var4 = false;
 	var16 = GetFreeMemoryStart_020c8534(3);
 	var14 = GetFreeMemoryEnd_020c8520(3) - var16;
-	if (var14 >= func_ov016_0218fc78()) {
-		var14 = func_ov016_0218fc78();
+	if (var14 >= GetMovieITCMSize_ov016_0218fc78()) {
+		var14 = GetMovieITCMSize_ov016_0218fc78();
 	}
 	var17 = GetFreeMemoryStart_020c8534(4);
 	var15 = GetFreeMemoryEnd_020c8520(4) - var17;
-	if (var15 >= func_ov016_0218fc84()) {
-		var15 = func_ov016_0218fc84();
+	if (var15 >= GetMovieDTCMSize_ov016_0218fc84()) {
+		var15 = GetMovieDTCMSize_ov016_0218fc84();
 	}
 	func_ov016_0218fc8c((void*)GetFreeMemoryStart_020c8534(3), var14);
 	func_ov016_0218fcac((void*)GetFreeMemoryStart_020c8534(4), var15);
@@ -167,7 +167,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 		var18 = 0;
 
 		var5 = 0;
-		var6 = func_ov016_0218e690(var11);
+		var6 = GetMovieFrameCount_ov016_0218e690(var11);
 		var13 = func_ov016_0218e6a8(var11);
 		var7 = (int)(((unsigned long long)(unsigned int)func_ov016_0218e660(var11) << 24) /
 			((unsigned long long)var13 * func_ov016_0218e678(var11)));

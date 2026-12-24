@@ -22,7 +22,7 @@ extern "C" void func_ov023_021f9da0(void* arg0, unsigned char arg1);
 extern "C" int func_ov004_0215513c(void* arg0, short* arg1, short* arg2, short* arg3);
 extern "C" int func_ov004_02155090(void);
 extern "C" int func_ov004_02155104(void);
-extern "C" int func_ov023_021f6378(void* arg0, int arg1);
+extern "C" int GetMenuTextLabelStringId_ov023_021f6378(void* menu, int id);
 extern "C" void* FindMenuObjectString_ov023_021f63ac(void* menu, int objectId, int stringId);
 extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
 extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, unsigned short value, int colorIndex);
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov004_02155d54(void* arg0) {
 #if !defined(jpn)
     Struct_ov004_02155d54_3* var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x14);
     if (var5) {
-        char* var6 = (char*)FindMenuObjectString_ov023_021f63ac(arg0, 4, func_ov023_021f6378(arg0, 0x19));
+        char* var6 = (char*)FindMenuObjectString_ov023_021f63ac(arg0, 4, GetMenuTextLabelStringId_ov023_021f6378(arg0, 0x19));
         if (var6 == 0 || *var6 == 0) {
             Struct_ov004_02155d54_3* var7 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x19);
             if (var7) {

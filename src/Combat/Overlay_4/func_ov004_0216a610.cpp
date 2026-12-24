@@ -64,8 +64,8 @@ struct Struct_ov004_0216a610_3 {
 };
 
 extern "C" struct MenuGrid_ov004_02153e20* func_ov023_021f6524(void* arg0, int arg1);
-extern "C" Struct_ov004_0216a610_4* func_ov004_02168a6c(void* arg0, int arg1);
-extern "C" Struct_ov004_0216a610_4* func_ov004_02168a38(void* arg0, int arg1);
+extern "C" Struct_ov004_0216a610_4* FindMenuTextLabel_ov004_02168a6c(void* menu, int id);
+extern "C" Struct_ov004_0216a610_4* FindMenuNumber_ov004_02168a38(void* menu, int id);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20* grid, unsigned short objectId, unsigned int row, unsigned int column);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int menu, int id, short page, short pageCount);
@@ -83,10 +83,10 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
     short var3 = var1->pageCount_5e_;
     int var4;
     for (var4 = 0; var4 < 8; var4++) {
-        Struct_ov004_0216a610_4* var5 = func_ov004_02168a6c(arg0, var4 + 0xc8);
-        Struct_ov004_0216a610_4* var6 = func_ov004_02168a6c(arg0, var4 + 0xd8);
-        Struct_ov004_0216a610_4* var7 = func_ov004_02168a38(arg0, var4 + 0xd0);
-        Struct_ov004_0216a610_4* var8 = func_ov004_02168a38(arg0, var4 + 0xe0);
+        Struct_ov004_0216a610_4* var5 = FindMenuTextLabel_ov004_02168a6c(arg0, var4 + 0xc8);
+        Struct_ov004_0216a610_4* var6 = FindMenuTextLabel_ov004_02168a6c(arg0, var4 + 0xd8);
+        Struct_ov004_0216a610_4* var7 = FindMenuNumber_ov004_02168a38(arg0, var4 + 0xd0);
+        Struct_ov004_0216a610_4* var8 = FindMenuNumber_ov004_02168a38(arg0, var4 + 0xe0);
         struct Struct_ov004_0216a610* var9 = &var0->unknown_4_[var4 + var2 * 8];
         if (var9->unknown_13_6_) {
 #if defined(jpn)

@@ -33,7 +33,7 @@ extern "C" int func_ov002_0215b720(char *arg0, int arg1);
 extern "C" void UseFieldAction_ov002_02157d40(char *menu);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
-extern "C" int func_ov002_0215b7d0(char* arg0);
+extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
 
 extern "C" char gSoundEffectManager_02108760;
 
@@ -116,7 +116,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     if (var0 != 2) {
         return;
     }
-    int var7 = func_ov002_0215b7d0(arg0);
+    int var7 = PollWirelessLock_ov002_0215b7d0(arg0);
     if (var7 > 0) {
         *(unsigned char *) (arg0 + 0xed8) = *(int *) (arg0 + 0x1a80);
         *(unsigned int *) (arg0 + 0x22ac) &= ~4;
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateActionListWindow_ov002_02165764(char *arg0) {
     if (var8 != 2) {
         return;
     }
-    int var15 = func_ov002_0215b7d0(arg0);
+    int var15 = PollWirelessLock_ov002_0215b7d0(arg0);
     if (var15 > 0) {
         *(unsigned char *) (arg0 + 0xf80) = *(int *) (arg0 + 0x1bb8);
         *(unsigned int *) (arg0 + 0x247c) &= ~4;

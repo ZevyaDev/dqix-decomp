@@ -149,7 +149,7 @@ struct BattleJoinRecord_0207d7f4 {
 extern "C" Struct_ov017_021b7284_4* GetZone3D_02012fe4(void);
 extern "C" Struct_ov017_021b7284_6* FindCurrentActiveZone_02027cb0(void);
 extern "C" Struct_ov017_021b7284_7* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
-extern "C" int func_ov017_021b8a34(Struct_0209afd4_5* arg0, int arg1, int arg2);
+extern "C" int RollScriptedBattleId_ov017_021b8a34(Struct_0209afd4_5* battleEncounterGroups, int groupId, int monsterId);
 extern "C" int func_ov017_021b8abc(int arg0, Struct_ov017_021b7284* arg1);
 extern "C" void func_ov017_021b8b34(Struct_ov017_021b7284_2* arg0);
 extern "C" void func_0209b448(Struct_0209afd4_5* arg0, int arg1, Struct_ov017_021b7284_2* arg2, Struct_ov017_021b7284_6* arg3);
@@ -238,7 +238,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             }
             Struct_ov017_021b7284_7* monster = FindFieldMonsterById_ov017_021a278c(gameResources, battleId);
             if (monster != NULL) {
-                encounterScriptedBattleId = func_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, encounterGroupId, monster->monsterId_2_);
+                encounterScriptedBattleId = RollScriptedBattleId_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, encounterGroupId, monster->monsterId_2_);
             }
             if (func_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
                 goto done;
@@ -269,7 +269,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             } else {
                 groupId = monster->encounterGroupId_168_;
             }
-            encounterScriptedBattleId = func_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, monster->encounterGroupId_168_, monsterId);
+            encounterScriptedBattleId = RollScriptedBattleId_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, monster->encounterGroupId_168_, monsterId);
             if (func_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
                 goto done;
             }

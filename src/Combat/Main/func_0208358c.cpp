@@ -19,7 +19,7 @@ struct PartyMemberData_0208358c_3 { char unknown_0_[0x194]; ItemData_0208358c_2 
 struct ItemData_02083508_2;
 extern "C" void InitItemData_020de1d4(ItemData_02083508_2*);
 extern "C" void CopyItemData_020836e4(ItemData_0208358c_2*, ItemData_0208358c_2*);
-extern "C" unsigned char* func_0208349c(unsigned char*, int);
+extern "C" unsigned char* GetEquipmentNameBuffer_0208349c(unsigned char*, int);
 // USA: SetEquipment_0208358c
 extern "C" ARM void SetEquipment_0208358c(PartyMemberData_0208358c_3* memberData, ItemData_0208358c_2* item, int explicitRecordIndex) {
     if (!item) return;
@@ -55,6 +55,6 @@ extern "C" ARM void SetEquipment_0208358c(PartyMemberData_0208358c_3* memberData
 #if defined(jpn)
     equippedItem->unknown_4_ = (char*)memberData + 0x56f + recordIndex * 0x15;
 #else
-    equippedItem->unknown_4_ = (char*)func_0208349c((unsigned char*)memberData, recordIndex);
+    equippedItem->unknown_4_ = (char*)GetEquipmentNameBuffer_0208349c((unsigned char*)memberData, recordIndex);
 #endif
 }

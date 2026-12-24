@@ -3,7 +3,7 @@
 
 extern "C" void GetMenuWindowRect_ov002_02157030(void *menu, int windowId, short *x, short *y, short *width, short *height);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);
-extern "C" void func_ov002_021610c4(void *arg0, void *arg1, int arg2);
+extern "C" void BuildYesNoWindowText_ov002_021610c4(void *menu, void *text, int hasFrame);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void *windowManager, void *text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov002_02160fb4(char *arg0) {
     SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, 1, 1);
 
     memset(((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0x800);
-    func_ov002_021610c4(arg0, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0);
+    BuildYesNoWindowText_ov002_021610c4(arg0, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0);
 
     OpenTextWindow_0205d304(arg0 + 0xe20, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0);
 
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov002_02160fb4(char *arg0) {
     SetNextTextWindow_ov002_0215be00(arg0, ((struct Struct_ov002_02160fb4_2 *) (arg0 + 0x1000))->unknown_bb8_ & 0xff, 1, 1);
 
     memset(((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0, 0x960);
-    func_ov002_021610c4(arg0, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0);
+    BuildYesNoWindowText_ov002_021610c4(arg0, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0);
 
     OpenTextWindow_0205d304(arg0 + 0xec8, ((struct Struct_ov002_02160fb4 *) (arg0 + 0x1000))->unknown_bd0_, 0, 1, 0, 1, 0, 0);
 

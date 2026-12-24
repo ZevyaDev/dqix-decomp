@@ -4,14 +4,14 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" unsigned short func_ov023_021f6f10(void*);
 
-// USA: func_ov004_02153944
-extern "C" ARM void* func_ov004_02153944(void* arg0, int arg1) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
-    void* var1 = FindMenuObjectById_ov023_021f6880(var0, arg1);
-    if (!var1) return NULL;
-    int var2 = func_ov023_021f6f10(var1);
-    void* var3;
-    if (var2 != 6) var3 = NULL;
-    else var3 = var1;
-    return var3;
+// USA: FindMenuWindowById_ov004_02153944
+extern "C" ARM void* FindMenuWindowById_ov004_02153944(void* menu, int id) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* object = FindMenuObjectById_ov023_021f6880(objectList, id);
+    if (!object) return NULL;
+    int type = func_ov023_021f6f10(object);
+    void* window;
+    if (type != 6) window = NULL;
+    else window = object;
+    return window;
 }

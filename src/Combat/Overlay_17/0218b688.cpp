@@ -118,8 +118,8 @@ struct Struct_020e3004;
 extern "C" void func_020e3004(Struct_020e3004*);
 extern "C" void* GetEventSyncTable_020e3808();
 struct EventSyncEntry_020e3814;
-extern "C" void func_020e3814(EventSyncEntry_020e3814*);
-extern "C" void* func_020e3580();
+extern "C" void ResetEventSyncTable_020e3814(EventSyncEntry_020e3814*);
+extern "C" void* GetJoinLock_020e3580();
 struct Struct_020e358c;
 extern "C" void func_020e358c(Struct_020e358c*);
 extern "C" char* func_0205ec34();
@@ -193,7 +193,7 @@ extern "C" void* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);
 extern "C" char* func_02053c6c(unsigned char*);
 extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
-extern "C" int func_020ac864(int arg0);
+extern "C" int LoadWifiSaveBlock_020ac864(int isSecondCopy);
 extern "C" int GetSaveHeaderStatus_020ab9c0(int isSecondCopy);
 extern "C" int func_020abca8();
 struct Struct_02011544;
@@ -293,7 +293,7 @@ extern "C" int func_02011628(void* arg0);
 extern "C" void func_02011634(void* arg0);
 extern "C" void func_020bc028(int arg0);
 extern "C" void func_020d84e0();
-extern "C" void StopLocalWireless_0202aff4(void* arg0);
+extern "C" void StopLocalWireless_0202aff4(void* wireless);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(void* window);
 extern "C" void UpdateGameFrame_ov017_0218cbd4(void* gameResources);
 extern "C" void func_ov017_02191cc0(void* arg0);
@@ -516,8 +516,8 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     LootableContainerManager::GetMainInstance()->Reset();
     ClearFieldItemSpots_0208e4bc((char*)GetFieldItemSpots_0208e0a8());
     func_020e3004((Struct_020e3004*)GetWirelessLockTable_020e2ff8());
-    func_020e3814((EventSyncEntry_020e3814*)GetEventSyncTable_020e3808());
-    func_020e358c((Struct_020e358c*)func_020e3580());
+    ResetEventSyncTable_020e3814((EventSyncEntry_020e3814*)GetEventSyncTable_020e3808());
+    func_020e358c((Struct_020e358c*)GetJoinLock_020e3580());
     char* flagManager = func_0205ec34();
     char* questManager = GetQuestManager_02094d6c();
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState) == 0) {
@@ -645,7 +645,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 if (GetTitleState_0201201c(gameState) == 6) {
                     isLoadSucceeded = 0;
                     if (LoadSaveData_020aaf84(var2, 0, isQuickSave, 0) != 0) {
-                        if (func_020ac864(isStartingInPartyZone == 0) != 0) {
+                        if (LoadWifiSaveBlock_020ac864(isStartingInPartyZone == 0) != 0) {
                             isLoadSucceeded = 1;
                             if (isQuickSave != 0 && GetSaveHeaderStatus_020ab9c0(0) == 0 &&
                                 func_020abca8() == 0) {

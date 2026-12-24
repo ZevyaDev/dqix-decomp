@@ -47,7 +47,7 @@ struct TimedMessageQueue_020d7aa0_2;
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* queue);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* SaveBMDJEntryVisibility_02017c58(void* zone);
-extern "C" void func_ov017_021c0760(unsigned char* arg0, unsigned char arg1);
+extern "C" void InitBattleRecordsTask_ov017_021c0760(unsigned char* task, unsigned char isOpenedFromField);
 struct Queue_02046a3c_2;
 struct QueueNode_02046a3c;
 extern "C" void InsertAfterQueueHead_02046a3c(Queue_02046a3c_2*, QueueNode_02046a3c*);
@@ -83,7 +83,7 @@ extern "C" ARM void QueueBattleRecordsTask_ov017_021c05f4(void* gameResources, u
     ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
     SaveBMDJEntryVisibility_02017c58(GetZone3D_02012fe4());
 
-    func_ov017_021c0760((unsigned char*)*(void**)((char*)gameResources + 0x3000 + Enum_ov017_021c05f4_2876), isOpenedFromField);
+    InitBattleRecordsTask_ov017_021c0760((unsigned char*)*(void**)((char*)gameResources + 0x3000 + Enum_ov017_021c05f4_2876), isOpenedFromField);
     char* taskPointerBase = (char*)gameResources + 0x3000;
     *((unsigned char*)*(void**)(taskPointerBase + Enum_ov017_021c05f4_2876) + 0x24) = listId;
     InsertAfterQueueHead_02046a3c((Queue_02046a3c_2*)(*(void**)(taskPointerBase + Enum_ov017_021c05f4_1788)), (QueueNode_02046a3c*)(*(void**)(taskPointerBase + Enum_ov017_021c05f4_2876)));

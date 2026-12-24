@@ -19,7 +19,7 @@ struct Struct_ov023_021fa760_2 {
 };
 
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
-extern "C" void func_ov023_021faa60(void* arg0, int arg1);
+extern "C" void LoadSpriteSetMenuObjectFile_ov023_021faa60(void* object, int menu);
 
 // USA: func_ov023_021fa760
 #if defined(jpn)
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov023_021fa760(struct Struct_ov023_021fa760* arg0, int a
     ((OBJSpriteSet*)((char*)arg0 + 0x20))->Reset();
     memset(arg0->unknown_74_, 0, 0x10);
     arg0->unknown_70_ = arg5;
-    func_ov023_021faa60(arg0, arg1);
+    LoadSpriteSetMenuObjectFile_ov023_021faa60(arg0, arg1);
     return 1;
 }
 #else
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov023_021fa760(struct Struct_ov023_021fa760_2* arg0, int
     ((OBJSpriteSet*)((char*)arg0 + 0x24))->Reset();
     memset(arg0->unknown_78_, 0, 0x10);
     arg0->unknown_74_ = arg6;
-    func_ov023_021faa60(arg0, arg1);
+    LoadSpriteSetMenuObjectFile_ov023_021faa60(arg0, arg1);
     return 1;
 }
 #endif

@@ -75,7 +75,7 @@ struct KeyRepeat_02081f20_2;
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2*);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
-extern "C" int func_ov014_02186ff0(char*);
+extern "C" int IsDefeatedMonsterListCancelPressed_ov014_02186ff0(char*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 
 extern "C" {
@@ -130,7 +130,7 @@ extern "C" ARM void func_ov014_02187c04(Struct_ov014_02186bc8* arg0)
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_c0_, arg0->unknown_170_);
             arg0->unknown_d0_ = NULL;
         }
-        else if (func_ov014_02186ff0((char*)arg0) || g_keyManager.TestKeysPressed(0x800))
+        else if (IsDefeatedMonsterListCancelPressed_ov014_02186ff0((char*)arg0) || g_keyManager.TestKeysPressed(0x800))
         {
             arg0->state_17a_ = 5;
             arg0->unknown_17b_ = 0;

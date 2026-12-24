@@ -4,7 +4,7 @@
 #include "Grotto/Main/ActiveGrottoClass.h"
 
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" void* func_ov000_02153758(void* arg0, int arg1);
+extern "C" void* GetEnemyMonsterData_ov000_02153758(void* battle, int combatantIndex);
 extern "C" char* GetZone3D_02012fe4(void);
 
 struct Struct_ov000_02159dbc {
@@ -25,7 +25,7 @@ extern "C" ARM int GetEnemyLevel_ov000_02159dbc(char* battle, int combatantIndex
         return 1;
     }
     struct Struct_ov000_02159dbc* species =
-        (struct Struct_ov000_02159dbc*)func_ov000_02153758(battle, combatantIndex);
+        (struct Struct_ov000_02159dbc*)GetEnemyMonsterData_ov000_02153758(battle, combatantIndex);
     if (species == 0) {
         return 1;
     }

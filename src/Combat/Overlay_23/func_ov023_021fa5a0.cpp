@@ -9,35 +9,35 @@ extern "C" void func_ov023_021fa644(void* arg0, void* arg1, char* arg2, int arg3
 
 struct Struct_ov023_021fa5a0 {
     char unknown_0_[0x10];
-    char* unknown_10_;
+    char* pFileName_10_;
 };
 
-// USA: func_ov023_021fa5a0
-extern "C" ARM void func_ov023_021fa5a0(struct Struct_ov023_021fa5a0* arg0, void* arg1) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    int var1 = GetMenuArchiveLoadTaskId_ov011_021849d8(arg1);
-    if (var1 < 0) {
+// USA: LoadStringListMenuObjectFile_ov023_021fa5a0
+extern "C" ARM void LoadStringListMenuObjectFile_ov023_021fa5a0(struct Struct_ov023_021fa5a0* object, void* menu) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    int loadTaskId = GetMenuArchiveLoadTaskId_ov011_021849d8(menu);
+    if (loadTaskId < 0) {
         return;
     }
-    if (!var0->GetTaskStatus(var1)) {
+    if (!loader->GetTaskStatus(loadTaskId)) {
         return;
     }
-    if (var0->GetDetailedTaskStatus(var1) != BackgroundLoader::TaskStatus_Complete) {
-        return;
-    }
-
-    void* var2;
-    unsigned int var3;
-    var0->GetLoadedFileByID(var1, &var2, &var3);
-    if (var2 == NULL || var3 == 0) {
+    if (loader->GetDetailedTaskStatus(loadTaskId) != BackgroundLoader::TaskStatus_Complete) {
         return;
     }
 
-    unsigned int var4;
-    char* var5 = (char*)(GetFileInPAC((void*)(var2), (const char*)(arg0->unknown_10_), (unsigned int*)(&var4)));
-    if (var5 == NULL) {
+    void* archive;
+    unsigned int archiveSize;
+    loader->GetLoadedFileByID(loadTaskId, &archive, &archiveSize);
+    if (archive == NULL || archiveSize == 0) {
         return;
     }
 
-    func_ov023_021fa644(arg0, arg1, var5, var4);
+    unsigned int fileSize;
+    char* file = (char*)(GetFileInPAC((void*)(archive), (const char*)(object->pFileName_10_), (unsigned int*)(&fileSize)));
+    if (file == NULL) {
+        return;
+    }
+
+    func_ov023_021fa644(object, menu, file, fileSize);
 }

@@ -23,15 +23,15 @@ public:
     virtual void inline_ov023_021f63f8_20(); virtual void inline_ov023_021f63f8_21();
     virtual void inline_ov023_021f63f8_22(int arg0);
     char unknown_4_[0x1c];
-    void* unknown_20_;
+    void* pText_20_;
 };
 extern "C" Struct_ov023_021f63f8* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov023_021f63f8
-extern "C" ARM void func_ov023_021f63f8(void* arg0, int arg1, void* arg2, int arg3) {
-    Struct_ov023_021f63f8* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (var0 == 0) return;
-    if (func_ov023_021f6f10(var0) != 8) return;
-    var0->unknown_20_ = arg2;
-    var0->inline_ov023_021f63f8_22(arg3);
+// USA: SetMenuTextLabelText_ov023_021f63f8
+extern "C" ARM void SetMenuTextLabelText_ov023_021f63f8(void* menu, int id, void* text, int colorIndex) {
+    Struct_ov023_021f63f8* label = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), id);
+    if (label == 0) return;
+    if (func_ov023_021f6f10(label) != 8) return;
+    label->pText_20_ = text;
+    label->inline_ov023_021f63f8_22(colorIndex);
 }

@@ -3,17 +3,17 @@
 
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 
-// USA: func_ov000_02175754
-extern "C" ARM void func_ov000_02175754(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1;
-    for (var1 = 0; var1 < 4; var1++) {
-        void* var2 = FindPartyMemberPanel_ov000_02161318(arg0, var1);
-        if (var2) {
-            int var3 = *(int*)((char*)var2 + 0x4c);
-            GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, var3);
-            if (var4) {
-                *(int*)((char*)var2 + 0x28) = *(int*)((char*)var4->currentStats_ + 0x14);
+// USA: SyncPartyMemberPanelStatusFlags_ov000_02175754
+extern "C" ARM void SyncPartyMemberPanelStatusFlags_ov000_02175754(void* battleUI) {
+    GameState* gameState = GameState::GetInstance();
+    int i;
+    for (i = 0; i < 4; i++) {
+        void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, i);
+        if (panel) {
+            int memberIndex = *(int*)((char*)panel + 0x4c);
+            GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+            if (member) {
+                *(int*)((char*)panel + 0x28) = *(int*)((char*)member->currentStats_ + 0x14);
             }
         }
     }

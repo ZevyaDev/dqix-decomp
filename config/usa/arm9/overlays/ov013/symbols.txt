@@ -11,12 +11,12 @@ CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0 kind:function(arm,siz
 LoadSkillPointAllocationWindows_ov013_02184d80 kind:function(arm,size=0x590) addr:0x02184d80
 OpenSkillPointAllocationWindow_ov013_02185310 kind:function(arm,size=0x114) addr:0x02185310
 BuildSkillPointAllocationWindowText_ov013_02185424 kind:function(arm,size=0x350) addr:0x02185424
-func_ov013_02185774 kind:function(arm,size=0xb4) addr:0x02185774
-func_ov013_02185828 kind:function(arm,size=0xd8) addr:0x02185828
-func_ov013_02185900 kind:function(arm,size=0x90) addr:0x02185900
+StartSkillPointAllocationMessage_ov013_02185774 kind:function(arm,size=0xb4) addr:0x02185774
+OpenSkillPointAllocationMessageWindow_ov013_02185828 kind:function(arm,size=0xd8) addr:0x02185828
+BuildSkillPointAllocationMessageWindowText_ov013_02185900 kind:function(arm,size=0x90) addr:0x02185900
 OpenSkillPointAllocationChoiceList_ov013_02185990 kind:function(arm,size=0x11c) addr:0x02185990
 func_ov013_02185aac kind:function(arm,size=0x134) addr:0x02185aac
-func_ov013_02185be0 kind:function(arm,size=0xe0) addr:0x02185be0
+BuildSkillPointAllocationYesNoWindowText_ov013_02185be0 kind:function(arm,size=0xe0) addr:0x02185be0
 OpenSkillPointAllocationStatusWindow_ov013_02185cc0 kind:function(arm,size=0x180) addr:0x02185cc0
 BuildSkillPointAllocationStatusWindowText_ov013_02185e40 kind:function(arm,size=0x320) addr:0x02185e40
 UpdateSkillPointAllocationRows_ov013_02186160 kind:function(arm,size=0x390) addr:0x02186160

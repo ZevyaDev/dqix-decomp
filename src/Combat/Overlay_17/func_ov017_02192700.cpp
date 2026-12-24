@@ -20,7 +20,7 @@ struct LocalWireless_0202c1a4;
 struct Party_02048150;
 
 struct Struct_ov017_02192700_2 {
-    unsigned char unknown_0_;
+    unsigned char type_0_;
     unsigned char unknown_1_;
     unsigned char isQueued_2_;
 };
@@ -88,7 +88,7 @@ extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02192700_4* gameResources, Struct_01ff91ac_18* candidate);
-extern "C" void func_ov017_021c316c(Struct_ov017_02192700_2* arg0, int arg1);
+extern "C" void ResetPartyMemberMessageTask_ov017_021c316c(Struct_ov017_02192700_2* task, int partyMemberIndex);
 extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateMemberContactsAndMonsterCollision_ov017_02192700(Struc
                 }
                 Struct_ov017_02192700_4* gameResources = inline_ov017_02192700();
                 if (gameResources->pDeadMemberMessageTask_3bb4_->isQueued_2_ == 0) {
-                    func_ov017_021c316c(gameResources->pDeadMemberMessageTask_3bb4_, member->obj3D_0_.unknown_4_ & 0xff);
+                    ResetPartyMemberMessageTask_ov017_021c316c(gameResources->pDeadMemberMessageTask_3bb4_, member->obj3D_0_.unknown_4_ & 0xff);
                 }
                 continue;
             }

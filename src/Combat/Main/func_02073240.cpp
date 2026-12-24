@@ -8,21 +8,21 @@ extern "C" int TintPartyMemberPalettes_ov017_0218fcf8(int gameResources, int mem
 
 extern short data_020e8846[];
 
-// USA: func_02073240
-extern "C" ARM void func_02073240(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetGameObjectByIndex(arg0);
-    if (!var1) return;
+// USA: RefreshPartyMemberColors_02073240
+extern "C" ARM void RefreshPartyMemberColors_02073240(int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = gameState->GetGameObjectByIndex(memberIndex);
+    if (!partyMember) return;
 
-    short var2;
-    int var3 = 0;
-    while ((var2 = data_020e8846[var3]) >= 0) {
-        func_020730e0(arg0, var2);
-        var3++;
+    short partIndex;
+    int i = 0;
+    while ((partIndex = data_020e8846[i]) >= 0) {
+        func_020730e0(memberIndex, partIndex);
+        i++;
     }
 
-    if (*(unsigned short*)((char*)var1 + 0x9c) == 0) return;
+    if (*(unsigned short*)((char*)partyMember + 0x9c) == 0) return;
 
-    int var4 = (int)GetGameResources();
-    TintPartyMemberPalettes_ov017_0218fcf8(var4, arg0, *(unsigned short*)((char*)var1 + 0x9c));
+    int gameResources = (int)GetGameResources();
+    TintPartyMemberPalettes_ov017_0218fcf8(gameResources, memberIndex, *(unsigned short*)((char*)partyMember + 0x9c));
 }

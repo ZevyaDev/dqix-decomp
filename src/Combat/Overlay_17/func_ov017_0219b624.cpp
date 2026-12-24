@@ -31,7 +31,7 @@ extern "C" {
 Zone3D* GetZone3D_02012fe4();
 void func_02018d28(Zone3D*, SafeAllocator*, void*, unsigned int);
 void GetEffectManager_02057924();
-void func_0208f36c(void*, Object3D*);
+void SetItemSpotMarkerObject_0208f36c(void*, Object3D*);
 void func_02013d24(Zone3D*);
 int sprintf(char*, const char*, ...);
 }
@@ -111,7 +111,7 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
             loadInfo.allocator = allocator;
             loadInfo.unk_10 = 1;
             object->LoadFromCHRArchive(&loadInfo);
-            func_0208f36c(GetFieldItemSpotMarkers_0208e9e8(), object);
+            SetItemSpotMarkerObject_0208f36c(GetFieldItemSpotMarkers_0208e9e8(), object);
         }
     }
     BackgroundLoader::RemoveLockGlobal();

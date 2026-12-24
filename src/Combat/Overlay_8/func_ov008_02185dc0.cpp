@@ -153,7 +153,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, i
 
 extern "C" {
 void func_ov008_02186964(Struct_ov008_021842a0_2* arg0);
-int func_ov008_02186a30(Struct_ov008_021842a0_2* arg0, int arg1);
+int UpdateBattleRecordsMenuInput_ov008_02186a30(Struct_ov008_021842a0_2* battleRecords, int ticks);
 void* func_0202ae18();
 int IsLocalWirelessGuest_0202c540(void* wireless);
 }
@@ -302,7 +302,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
     }
     if (var3 == 3)
     {
-        int var18 = func_ov008_02186a30(arg0, arg1);
+        int var18 = UpdateBattleRecordsMenuInput_ov008_02186a30(arg0, arg1);
         int var19 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&arg0->unknown_750_);
 #if defined(jpn)
         int var20 = 5;

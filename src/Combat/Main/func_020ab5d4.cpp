@@ -33,7 +33,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
-extern "C" int func_020ac864(int arg0);
+extern "C" int LoadWifiSaveBlock_020ac864(int isSecondCopy);
 
 struct Struct_020ab5d4_5 {
     char unknown_0_[0x30];
@@ -106,7 +106,7 @@ extern "C" ARM int func_020ab5d4(void* arg0, int arg1, int arg2, void* arg3) {
     var3.unknown_47_ = func_0206dfb0((int)var10, (unsigned char*)var10 + 0x8c, 0x1142) != 0;
     memcpy((char*)var1 + 0x7c40, &var3, 0x48);
     memcpy(arg3, (char*)(((struct Struct_020ab5d4_2*)(var0 + 0x1d8)) + 1) + 0x3c, 4);
-    if (func_020ac864(0) == 0) {
+    if (LoadWifiSaveBlock_020ac864(0) == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return 0;
     }
@@ -153,7 +153,7 @@ extern "C" ARM int func_020ab5d4(void* arg0, int arg1, int arg2, void* arg3) {
     var16.unknown_d7_ = func_0206dfb0((int)var23, (unsigned char*)var23 + 0x8c, 0x1142) != 0;
     memcpy((char*)var13 + 0x7e80, &var16, 0xd8);
     memcpy(arg3, (char*)(((struct Struct_020ab5d4_2*)(var12 + 0x1d8)) + 1) + 0x3c, 4);
-    if (func_020ac864(0) == 0) {
+    if (LoadWifiSaveBlock_020ac864(0) == 0) {
         BackgroundLoader::RemoveLockGlobal();
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var11, 0x2000000);
         return 0;

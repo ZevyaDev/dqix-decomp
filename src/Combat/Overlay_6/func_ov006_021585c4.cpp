@@ -131,26 +131,26 @@ struct KrakPotMenu_ov006_02157a60 {
     unsigned char hasHostDisconnected_434_;
 };
 
-// USA: func_ov006_021585c4
-extern "C" ARM void func_ov006_021585c4(KrakPotMenu_ov006_02157a60* arg0)
+// USA: DrawKrakPotMenuCursorSprite_ov006_021585c4
+extern "C" ARM void DrawKrakPotMenuCursorSprite_ov006_021585c4(KrakPotMenu_ov006_02157a60* menu)
 {
-    if (arg0->state_38f_ == 0 || arg0->pCursorTextId_44_ == 0)
+    if (menu->state_38f_ == 0 || menu->pCursorTextId_44_ == 0)
         return;
-    if (arg0->activeWindowId_36e_ < 0)
+    if (menu->activeWindowId_36e_ < 0)
         return;
-    Struct_ov006_02158478* var0 = FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)arg0->unknown_14_, arg0->activeWindowId_36e_);
-    if (var0 == 0)
+    Struct_ov006_02158478* window = FindMenuLayoutWindow_02081da8((MenuLayout_0207fdcc_2*)menu->unknown_14_, menu->activeWindowId_36e_);
+    if (window == 0)
         return;
-    if (!IsTextWindowOpen_0204c7e0((unsigned char*)var0) || arg0->unknown_18_ == 0)
+    if (!IsTextWindowOpen_0204c7e0((unsigned char*)window) || menu->unknown_18_ == 0)
         return;
-    if (IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)arg0->unknown_18_))
+    if (IsYesNoWindowOpen_020e28dc((YesNoWindow_020e28dc*)menu->unknown_18_))
         return;
-    short var1;
-    short var2;
-    GetMenuLayoutTextPosition_020809c4(arg0->unknown_14_, arg0->activeWindowId_36e_, *arg0->pCursorTextId_44_, &var1, &var2);
-    UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)arg0->unknown_18_, arg0->unknown_34c_);
-    var1 -= 0x10;
-    var2 -= 3;
-    SetYesNoWindowCursorPosition_020e28f0((YesNoWindow_020e28f0*)arg0->unknown_18_, var1, var2);
-    ((OBJSpriteSet*)(arg0->spriteSet_ac_))->DrawAll();
+    short x;
+    short y;
+    GetMenuLayoutTextPosition_020809c4(menu->unknown_14_, menu->activeWindowId_36e_, *menu->pCursorTextId_44_, &x, &y);
+    UpdateYesNoWindow_020e263c((YesNoWindow_020e263c_2*)menu->unknown_18_, menu->unknown_34c_);
+    x -= 0x10;
+    y -= 3;
+    SetYesNoWindowCursorPosition_020e28f0((YesNoWindow_020e28f0*)menu->unknown_18_, x, y);
+    ((OBJSpriteSet*)(menu->spriteSet_ac_))->DrawAll();
 }

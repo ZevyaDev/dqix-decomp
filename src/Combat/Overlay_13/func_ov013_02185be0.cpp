@@ -2,9 +2,6 @@
 #include "Resource/StringList.h"
 
 
-#if defined(jpn)
-#define func_ov013_02185be0 func_ov013_02186db0
-#endif
 
 struct Struct_ov013_021846a0_2 {
 #if defined(jpn)
@@ -48,23 +45,23 @@ extern "C" int AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 
-// USA: func_ov013_02185be0
-extern "C" ARM void func_ov013_02185be0(Struct_ov013_021846a0_2* arg0, char* arg1) {
-    char var0[0x20];
-    int var1;
+// USA: BuildSkillPointAllocationYesNoWindowText_ov013_02185be0
+extern "C" ARM void BuildSkillPointAllocationYesNoWindowText_ov013_02185be0(Struct_ov013_021846a0_2* allocationWindows, char* text) {
+    char entryText[0x20];
+    int i;
 
-    if (arg0->unknown_648_ == 2) {
-        AppendFrameTag_02041c08(arg1, arg0->unknown_660_, 9, 3, 6, 2);
+    if (allocationWindows->unknown_648_ == 2) {
+        AppendFrameTag_02041c08(text, allocationWindows->unknown_660_, 9, 3, 6, 2);
     }
-    AppendCursorTag_02041ea4(arg1, arg0->unknown_660_);
+    AppendCursorTag_02041ea4(text, allocationWindows->unknown_660_);
 
-    for (var1 = 0; var1 < 2; var1++) {
-        __clear(var0, 0x20);
-        AppendFontSizeTag_02041d9c(var0, 0xc);
-        AppendText_02042058(var0, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString((short)(var1 + 0xa))));
-        AppendMenuEntry_02041b70(arg1, var1, var0);
-        if (var1 < 1) {
-            AppendText_02042058(arg1, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->stringList_620_))->GetString(0)));
+    for (i = 0; i < 2; i++) {
+        __clear(entryText, 0x20);
+        AppendFontSizeTag_02041d9c(entryText, 0xc);
+        AppendText_02042058(entryText, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString((short)(i + 0xa))));
+        AppendMenuEntry_02041b70(text, i, entryText);
+        if (i < 1) {
+            AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0)));
         }
     }
 }

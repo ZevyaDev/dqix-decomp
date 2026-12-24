@@ -51,7 +51,7 @@ extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" int GetMusicState_0209ca68(char* manager);
 extern "C" void EndBattleMusic_0209c530(void* manager);
 extern "C" void func_ov017_021c9c64(unsigned short arg0, int arg1);
-extern "C" void func_ov017_021c98f4(int arg0, int arg1);
+extern "C" void ClearPartyBattleId_ov017_021c98f4(int battleId, int isForced);
 
 // USA: func_ov017_021b86f8
 extern "C" ARM void func_ov017_021b86f8(Struct_ov017_021b86f8* arg0, int arg1, int arg2, int arg3) {
@@ -101,5 +101,5 @@ extern "C" ARM void func_ov017_021b86f8(Struct_ov017_021b86f8* arg0, int arg1, i
     arg0->unknown_6b6_ |= 0x2000;
     arg0->state_6b4_ = 3;
     func_ov017_021c9c64(arg1, arg3);
-    func_ov017_021c98f4(arg1, 1);
+    ClearPartyBattleId_ov017_021c98f4(arg1, 1);
 }

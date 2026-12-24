@@ -4,14 +4,12 @@
 #define data_ov013_02187d94 data_ov013_02188cd0
 #define func_ov008_02187b20 func_ov008_021888fc
 #define func_ov012_0218adac func_ov012_0218bba0
-#define func_ov013_02185900 func_ov013_02186aec
 #else
 #define R(j,u) (u)
 #endif
 #include <globaldefs.h>
 #if defined(jpn)
 #define func_ov012_0218432c func_ov012_021853a0
-#define func_ov012_0218930c func_ov012_02189be8
 #endif
 #include "std_library_functions.h"
 #include "GameState/GameState.h"
@@ -27,7 +25,7 @@ extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2);
 #else
 extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2, int arg3);
 #endif
-extern "C" void func_ov012_0218930c(void* arg0, int arg1);
+extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
 extern "C" void func_ov012_02189d68(char* arg0);
 
 struct TextWindowManager_0205de24_2;
@@ -84,10 +82,10 @@ extern "C" ARM void func_ov012_02187158(char* arg0) {
 #else
         func_ov012_0218adac(arg0, 0, -1, 0);
 #endif
-        func_ov012_0218930c(arg0, 0);
+        CloseProfileChoiceWindows_ov012_0218930c(arg0, 0);
         return;
     }
     if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)arg0)) {
-        func_ov012_0218930c(arg0, 1);
+        CloseProfileChoiceWindows_ov012_0218930c(arg0, 1);
     }
 }

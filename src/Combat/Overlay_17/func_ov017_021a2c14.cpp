@@ -32,7 +32,7 @@ extern "C" void InitNPCSpriteCache_020401fc(NPCSpriteCache_0203d028_6*, unsigned
 extern "C" void* GetNPCPlacementList_0203cffc(void*);
 extern "C" void* func_0203cff4(void*);
 extern "C" void ClearNPCPlacementList_0206da74(int*);
-extern "C" void func_02064e20(int*);
+extern "C" void ClearNPCDataList_02064e20(int*);
 extern "C" void ParseNPCPlacementFile_0206da80(void*, int, int, int, int, SafeAllocator*, const void*, int);
 extern "C" void func_02064e2c(int, int, int, Struct_02013fb4*, int);
 extern "C" void func_02064e88(void*, void*, SafeAllocator*);
@@ -100,7 +100,7 @@ extern "C" ARM int LoadZoneNPCs_ov017_021a2c14(GameResources* gameResources, Zon
         ++placeFileIndex;
     }
     void* npcDataList = func_0203cff4(npcManager);
-    func_02064e20((int*)npcDataList);
+    ClearNPCDataList_02064e20((int*)npcDataList);
     npcFileIndex = 0;
     while (PrepareReadFileInNARCByID(&machine, &narc, npcFileIndex)) {
         NitroVM_WriteOutFilePath(&machine, npcFilePath, 0x50);

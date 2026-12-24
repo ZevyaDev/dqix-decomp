@@ -34,12 +34,12 @@ extern "C" void SetSubBGMode_020c3984(unsigned int bgMode);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" unsigned int GetFreeMemoryStart_020c8534(int regionIndex);
 extern "C" unsigned int GetFreeMemoryEnd_020c8520(int regionIndex);
-extern "C" unsigned int func_ov016_0218fc78(void);
-extern "C" unsigned int func_ov016_0218fc84(void);
+extern "C" unsigned int GetMovieITCMSize_ov016_0218fc78(void);
+extern "C" unsigned int GetMovieDTCMSize_ov016_0218fc84(void);
 extern "C" void func_ov016_0218fc8c(unsigned int arg0, unsigned int arg1);
 extern "C" void func_ov016_0218fcac(unsigned int arg0, unsigned int arg1);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
-extern "C" unsigned int func_ov016_0218e690(void* arg0);
+extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
 extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
 extern "C" unsigned int func_ov016_0218e678(void* arg0);
 extern "C" unsigned int func_ov016_0218e660(void* arg0);
@@ -351,13 +351,13 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 	isSkipped = 0;
 	freeITCMSize = GetFreeMemoryStart_020c8534(3);
 	freeITCMSize = GetFreeMemoryEnd_020c8520(3) - freeITCMSize;
-	if (freeITCMSize >= func_ov016_0218fc78()) {
-		freeITCMSize = func_ov016_0218fc78();
+	if (freeITCMSize >= GetMovieITCMSize_ov016_0218fc78()) {
+		freeITCMSize = GetMovieITCMSize_ov016_0218fc78();
 	}
 	freeDTCMSize = GetFreeMemoryStart_020c8534(4);
 	freeDTCMSize = GetFreeMemoryEnd_020c8520(4) - freeDTCMSize;
-	if (freeDTCMSize >= func_ov016_0218fc84()) {
-		freeDTCMSize = func_ov016_0218fc84();
+	if (freeDTCMSize >= GetMovieDTCMSize_ov016_0218fc84()) {
+		freeDTCMSize = GetMovieDTCMSize_ov016_0218fc84();
 	}
 	func_ov016_0218fc8c(GetFreeMemoryStart_020c8534(3), freeITCMSize);
 	func_ov016_0218fcac(GetFreeMemoryStart_020c8534(4), freeDTCMSize);
@@ -372,7 +372,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 		frameNumber = 0;
 
 		passCount = 0;
-		frameCount = func_ov016_0218e690(topScreenDecoder);
+		frameCount = GetMovieFrameCount_ov016_0218e690(topScreenDecoder);
 		blockSampleCount = func_ov016_0218e6a8(topScreenDecoder);
 		blocksPerFrame = (int)(((unsigned long long)func_ov016_0218e660(topScreenDecoder) << 24) /
 			((unsigned long long)blockSampleCount * func_ov016_0218e678(topScreenDecoder)));

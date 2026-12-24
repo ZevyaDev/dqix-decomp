@@ -7,7 +7,6 @@
 #define func_ov005_0215a3bc func_ov005_0215b910
 #define func_ov005_0215a418 func_ov005_0215b96c
 #define func_ov005_0215a620 func_ov005_0215bb74
-#define func_ov005_0215a720 func_ov005_0215bc6c
 #define func_ov005_0215aa44 func_ov005_0215bf64
 #define func_ov005_0215ae7c func_ov005_0215c33c
 #define func_ov005_0215b0a0 func_ov005_0215c4b4
@@ -50,7 +49,7 @@ extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" void* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
-extern "C" void func_ov023_021e3304(void* arg0, short arg1, short arg2);
+extern "C" void DrawEquipMenuCursor_ov023_021e3304(void* equipMenu, short x, short y);
 
 // USA: func_ov005_0215a7ec
 extern "C" ARM void func_ov005_0215a7ec(Struct_ov005_02153954* arg0) {
@@ -70,12 +69,12 @@ extern "C" ARM void func_ov005_0215a7ec(Struct_ov005_02153954* arg0) {
                 else if (var4 == 1)
                     var3 = 0x65;
             }
-            func_ov023_021e3304(GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]), var2 - 8, var3 - 2);
+            DrawEquipMenuCursor_ov023_021e3304(GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]), var2 - 8, var3 - 2);
         }
     }
     if (arg0->unknown_3db8_ == 0) {
         short var5 = arg0->unknown_3dbc_ * 0x18 + 4;
         void* var6 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-        func_ov023_021e3304(var6, 0x74, var5);
+        DrawEquipMenuCursor_ov023_021e3304(var6, 0x74, var5);
     }
 }

@@ -11,42 +11,42 @@ extern "C" void func_ov023_021fab48(void* arg0, void* arg1, const void* arg2, in
 
 struct Struct_ov023_021faa60 {
     char unknown_0_[0x10];
-    char* unknown_10_;
+    char* pFileName_10_;
     char unknown_14_[0x1c - 0x14];
-    int unknown_1c_;
+    int state_1c_;
 };
 
-// USA: func_ov023_021faa60
-extern "C" ARM void func_ov023_021faa60(struct Struct_ov023_021faa60* arg0, void* arg1) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    int var1 = GetMenuArchiveLoadTaskId_ov011_021849d8(arg1);
-    if (var1 < 0) {
+// USA: LoadSpriteSetMenuObjectFile_ov023_021faa60
+extern "C" ARM void LoadSpriteSetMenuObjectFile_ov023_021faa60(struct Struct_ov023_021faa60* object, void* menu) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    int loadTaskId = GetMenuArchiveLoadTaskId_ov011_021849d8(menu);
+    if (loadTaskId < 0) {
         return;
     }
-    if (!var0->GetTaskStatus(var1)) {
+    if (!loader->GetTaskStatus(loadTaskId)) {
         return;
     }
-    if (var0->GetDetailedTaskStatus(var1) != BackgroundLoader::TaskStatus_Complete) {
-        return;
-    }
-
-    void* var2;
-    unsigned int var3;
-    var0->GetLoadedFileByID(var1, &var2, &var3);
-
-    const void* var4;
-    unsigned int var5;
-    if (GetFileInNarc(var2, arg0->unknown_10_, &var4, &var5, 0)) {
-        func_ov023_021fab48(arg0, arg1, var2, var3);
-        arg0->unknown_1c_ = 2;
+    if (loader->GetDetailedTaskStatus(loadTaskId) != BackgroundLoader::TaskStatus_Complete) {
         return;
     }
 
-    var4 = GetFileInPAC((void*)(var2), (const char*)(arg0->unknown_10_), (unsigned int*)(&var5));
-    if (var4 == NULL) {
+    void* archive;
+    unsigned int archiveSize;
+    loader->GetLoadedFileByID(loadTaskId, &archive, &archiveSize);
+
+    const void* file;
+    unsigned int fileSize;
+    if (GetFileInNarc(archive, object->pFileName_10_, &file, &fileSize, 0)) {
+        func_ov023_021fab48(object, menu, archive, archiveSize);
+        object->state_1c_ = 2;
         return;
     }
 
-    func_ov023_021fab48(arg0, arg1, var2, var3);
-    arg0->unknown_1c_ = 2;
+    file = GetFileInPAC((void*)(archive), (const char*)(object->pFileName_10_), (unsigned int*)(&fileSize));
+    if (file == NULL) {
+        return;
+    }
+
+    func_ov023_021fab48(object, menu, archive, archiveSize);
+    object->state_1c_ = 2;
 }

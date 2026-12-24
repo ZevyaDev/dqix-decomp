@@ -101,7 +101,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void LoadZoneTriggers_0206461c(void* flagManager, int currentMap);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 
-extern "C" void func_ov017_021c16a8(unsigned char* arg0);
+extern "C" void ResetFieldObjectReloadTask_ov017_021c16a8(unsigned char* task);
 
 extern "C" void func_ov017_021b65e0(void* arg0, int arg1);
 
@@ -573,7 +573,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
         if (var3 != 0) {
             unsigned char* var85 = *(unsigned char**)((char*)gameResources + 0x3000 + REGION_VALUE(0x938, 0xb58));
             if (var85[2] == 0) {
-                func_ov017_021c16a8(var85);
+                ResetFieldObjectReloadTask_ov017_021c16a8(var85);
                 AppendToQueue_020469b4(queue, (struct QueueNode_0201bdac*)var85);
             }
         }
