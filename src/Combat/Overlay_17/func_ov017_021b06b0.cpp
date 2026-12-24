@@ -29,7 +29,7 @@ extern "C" void func_ov017_021cfc74(unsigned char);
 extern "C" void func_ov017_021d2184(unsigned char);
 extern "C" Struct_ov017_021b06b0_2* func_020120a0(char*, unsigned int);
 extern "C" void func_ov017_021d360c(int, unsigned char, unsigned short, Vector3fix16);
-extern "C" void func_ov017_021d1a18(int, int, int, int);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(int, int, int, int);
 extern "C" int func_0205e488(void*);
 extern "C" void func_ov017_021cdc24(unsigned char, unsigned int);
 extern "C" void func_ov017_021d22d4(unsigned char, unsigned short, void*);
@@ -55,8 +55,8 @@ extern "C" ARM unsigned char func_ov017_021b06b0(Struct_ov017_021b06b0_3* arg0) 
             Struct_ov017_021b06b0_2* var5 = func_020120a0((char*)var0, var4);
             if (var5) func_ov017_021d360c(0, var4, var5->unknown_0_, var5->unknown_2_);
         }
-        if (var1->unknown_2788_) func_ov017_021d1a18(1, -1, 1, 0);
-        else func_ov017_021d1a18(var1->unknown_2786_, var1->unknown_2784_, 0, 0);
+        if (var1->unknown_2788_) QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
+        else QueueShipPositionPacket_ov017_021d1a18(var1->unknown_2786_, var1->unknown_2784_, 0, 0);
         arg0->unknown_25_ = 1;
     } else if (arg0->unknown_25_ == 1) {
         if (func_0205e488(var3)) {

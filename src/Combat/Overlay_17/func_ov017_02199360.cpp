@@ -19,7 +19,7 @@ struct Struct_0200ffc0;
 extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
 struct Vector3i;
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
-extern "C" void func_ov017_021d1a18(int arg0, int arg1, int arg2, int arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipBoarded, int arg3);
 
 // USA: func_ov017_02199360
 extern "C" ARM void func_ov017_02199360(void* arg0) {
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_02199360(void* arg0) {
         *(Vector3i*)((int*)((char*)var4 + 0x10)) = *(Vector3i const*)((int*)((char*)var5 + 0x44));
         *(short*)((char*)var4 + 0x1c) = *(int*)((char*)var5 + 0x54);
         ((char*)var2)[Enum_ov017_02199360_10120] = 1;
-        func_ov017_021d1a18(1, -1, 1, 0);
+        QueueShipPositionPacket_ov017_021d1a18(1, -1, 1, 0);
     } else {
         InitZoneEntry_02070378((char*)var4);
         *(short*)((char*)var4 + 0x0) = 0x170c;

@@ -20,52 +20,52 @@ extern "C" int GetMenuCursorIndex_0205bb84(struct MenuCursor_0205bb84 *cursor);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc *cursor, int index);
 extern "C" void SetMenuCursorIndex_0205bb04(void *cursor, int index);
 
-// USA: func_ov002_02161b98
-extern "C" ARM int func_ov002_02161b98(char *arg0) {
-    int var0;
-    int var1;
-    short var2;
-    short var3;
-    char *var4;
-    struct TextWindow_0205d0e0 *var5;
+// USA: UpdatePageArrowTouch_ov002_02161b98
+extern "C" ARM int UpdatePageArrowTouch_ov002_02161b98(char *menu) {
+    int touchX;
+    int touchY;
+    short tileX;
+    short rightTileX;
+    char *windowManager;
+    struct TextWindow_0205d0e0 *textWindow;
     if (g_touchInput.pressed_ == 0) {
         goto ret0;
     }
-    g_touchInput.GetTouchPoint(&var0, &var1);
-    var5 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + RG(0x2c8 + 0xc00, 0xe20)),
-                                   *(int *) (arg0 + 0x1000 + RG(0xbb8, 0xa80)) & 0xff);
-    if (var5 == 0) {
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
+    textWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (menu + RG(0x2c8 + 0xc00, 0xe20)),
+                                   *(int *) (menu + 0x1000 + RG(0xbb8, 0xa80)) & 0xff);
+    if (textWindow == 0) {
         goto ret0;
     }
-    short var6 = *(short *) ((char *) var5 + 0xae);
-    short var7 = *(short *) ((char *) var5 + 0xaa);
-    var2 = *(short *) ((char *) var5 + 0xac);
-    short var8 = *(short *) ((char *) var5 + 0xa8);
-    short var9 = var6;
-    var3 = var2;
-    var3 += var8;
-    var9 += var7;
-    int var10 = var1;
-    int var11 = (short) (var9 * 8);
-    if (var11 - 16 <= var10 && var10 < var11) {
-        var4 = arg0 + RG(0x2c8 + 0xc00, 0xe20);
-        if (GetCursorPageCount_0205c6e4((unsigned char *) var4) == 1) {
+    short tileY = *(short *) ((char *) textWindow + 0xae);
+    short height = *(short *) ((char *) textWindow + 0xaa);
+    tileX = *(short *) ((char *) textWindow + 0xac);
+    short width = *(short *) ((char *) textWindow + 0xa8);
+    short bottomTileY = tileY;
+    rightTileX = tileX;
+    rightTileX += width;
+    bottomTileY += height;
+    int arrowRowTouchY = touchY;
+    int bottomY = (short) (bottomTileY * 8);
+    if (bottomY - 16 <= arrowRowTouchY && arrowRowTouchY < bottomY) {
+        windowManager = menu + RG(0x2c8 + 0xc00, 0xe20);
+        if (GetCursorPageCount_0205c6e4((unsigned char *) windowManager) == 1) {
             return 0;
         }
-        int var12 = (short) (var2 * 8);
-        if (var12 <= var0 && var0 < var12 + 16) {
-            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8 *) (var4 + 0x54), -1);
-            *(int *) (arg0 + 0x1000 + RG(0xbc8, 0xa90)) = 1;
+        int leftArrowX = (short) (tileX * 8);
+        if (leftArrowX <= touchX && touchX < leftArrowX + 16) {
+            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8 *) (windowManager + 0x54), -1);
+            *(int *) (menu + 0x1000 + RG(0xbc8, 0xa90)) = 1;
         }
-        int var13 = var0;
-        int var14 = (short) (var3 * 8);
-        if (var14 - 16 <= var13 && var13 < var14) {
-            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8 *) (var4 + 0x54), 1);
-            *(int *) (arg0 + 0x1000 + RG(0xbc8, 0xa90)) = 1;
+        int rightArrowTouchX = touchX;
+        int rightArrowX = (short) (rightTileX * 8);
+        if (rightArrowX - 16 <= rightArrowTouchX && rightArrowTouchX < rightArrowX) {
+            ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8 *) (windowManager + 0x54), 1);
+            *(int *) (menu + 0x1000 + RG(0xbc8, 0xa90)) = 1;
         }
-        int var15 = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84 *) (var4 + 0x54));
-        SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc *) (var4 + 4), var15);
-        SetMenuCursorIndex_0205bb04(var4 + 0x54, var15);
+        int index = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84 *) (windowManager + 0x54));
+        SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc *) (windowManager + 4), index);
+        SetMenuCursorIndex_0205bb04(windowManager + 0x54, index);
     }
     return 1;
 ret0:

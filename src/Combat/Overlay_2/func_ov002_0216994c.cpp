@@ -28,7 +28,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_1
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenPartyTrickListWindow_ov002_021609d4(char *menu);
-extern "C" void func_ov002_02161b98(char *arg0);
+extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" int GetCursorIndex_0205d794(struct Struct_ov002_0215624c_15 *windowManager);
 extern "C" void func_ov002_0215bba8(char *arg0);
 struct Struct_ov002_02164748;
@@ -82,7 +82,7 @@ extern "C" ARM void UpdatePartyTrickListWindow_ov002_0216994c(char *menu) {
     SetTextWindowVisible_0205def8((struct Struct_ov002_02155960_3 *) OBJ, 0, 0x23);
 #endif
     *(unsigned int *) (menu + RG(0x247c, 0x22ac)) |= 4;
-    func_ov002_02161b98(menu);
+    UpdatePageArrowTouch_ov002_02161b98(menu);
     *(short *) (menu + RG(0x1c0c, 0x1ad4)) =
         GetCursorIndex_0205d794((struct Struct_ov002_0215624c_15 *) OBJ);
     struct Struct_ov002_0216994c *windowManager = (struct Struct_ov002_0216994c *) OBJ + 1;

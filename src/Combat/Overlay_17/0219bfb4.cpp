@@ -63,7 +63,7 @@ extern "C" void func_020a8170(Struct_020a8170* arg0);
 extern "C" void func_020a818c(void* arg0, SafeAllocator* arg1);
 extern "C" void func_020a8304(void* arg0);
 extern "C" Struct_020a83fc_2* func_020a83fc(Struct_020a83fc* arg0, int arg1);
-extern "C" void func_ov017_021d1a18(short arg0, short arg1, int arg2, int arg3);
+extern "C" void QueueShipPositionPacket_ov017_021d1a18(short shipZoneId, short shipFeatureId, int isShipAtSea, int arg3);
 extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
@@ -142,7 +142,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
                 shipPosition.x = zoomDestination->shipX_20_;
                 shipPosition.z = zoomDestination->shipZ_24_;
                 *(Vector3i*)((int*)(zone + Enum_ov017_0219bfb4_10100)) = *(Vector3i const*)((int*)&shipPosition);
-                func_ov017_021d1a18(zoomDestination->shipZoneId_1a_, zoomDestination->shipFeatureId_1c_, 0, 1);
+                QueueShipPositionPacket_ov017_021d1a18(zoomDestination->shipZoneId_1a_, zoomDestination->shipFeatureId_1c_, 0, 1);
             }
             allocator.Destroy();
         }
