@@ -120,7 +120,7 @@ extern "C" ARM int func_ov001_021561e0(Struct_ov001_021561e0_4* arg0) {
             if (var9) func_02028c64(var9, var8);
             var7->unknown_2c_.unknown1_0_.unknown_2_4_ &= ~0x200;
         }
-        var7 = var7->unknown_70_;
+        var7 = var7->pNext_70_;
     }
     if (arg0->unknown_8_ == 0x730a) {
         Struct_ov001_021561e0_3* var10 = func_0205ec34();

@@ -65,13 +65,13 @@ extern "C" ARM void func_ov017_021bdc34(Struct_ov017_021bdc34_3* arg0) {
     TextureVRAMArea_0203d028* var6[4] = {&var4->unknown_cc_, &var4->unknown_cc_, &var4->unknown_1ac_, &var4->unknown_cc_};
     if (arg0->unknown_10_ == 0) {
         if (arg0->unknown_11_ == 1 && var1->unknown_4334_ != 0 && var1->unknown_4338_ != 0) {
-            if (var3->unknown_18c_ & 0x40) { arg0->unknown_1_ = 1; return; }
+            if (var3->memberFlags_18c_ & 0x40) { arg0->unknown_1_ = 1; return; }
         }
         if (arg0->unknown_11_ == 2 && var1->unknown_4334_ != 0 && var1->unknown_4338_ != 0) {
-            if (!(var3->unknown_18c_ & 0x40)) { arg0->unknown_1_ = 1; return; }
+            if (!(var3->memberFlags_18c_ & 0x40)) { arg0->unknown_1_ = 1; return; }
         }
         if (arg0->unknown_11_ == 0 && var1->unknown_4334_ == 0 && var1->unknown_4338_ == 0) {
-            if (!(var3->unknown_18c_ & 0x40)) { arg0->unknown_1_ = 1; return; }
+            if (!(var3->memberFlags_18c_ & 0x40)) { arg0->unknown_1_ = 1; return; }
         }
         if (arg0->unknown_11_ == 1 || arg0->unknown_11_ == 2) {
             if (var1->unknown_4334_ == 0) {
@@ -93,8 +93,8 @@ extern "C" ARM void func_ov017_021bdc34(Struct_ov017_021bdc34_3* arg0) {
             } else {
                 for (int var8 = 0; var8 < 4; var8++) arg0->unknown_8_[var8] = -1;
             }
-            if (arg0->unknown_11_ == 1) var3->unknown_18c_ |= 0x40;
-            else var3->unknown_18c_ &= ~0x40;
+            if (arg0->unknown_11_ == 1) var3->memberFlags_18c_ |= 0x40;
+            else var3->memberFlags_18c_ &= ~0x40;
             QueuePartyMemberModelLoad_ov017_0218f5a4(var1, 0, 1, 0, 0);
             arg0->unknown_10_ = 1;
         } else {
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov017_021bdc34(Struct_ov017_021bdc34_3* arg0) {
             var1->unknown_4338_ = 0;
             var1->unknown_433c_ = 0;
             var1->unknown_4340_ = 0;
-            if (var3 != 0) var3->unknown_18c_ &= ~0x40;
+            if (var3 != 0) var3->memberFlags_18c_ &= ~0x40;
             QueuePartyMemberModelLoad_ov017_0218f5a4(var1, 0, 1, 0, 0);
             arg0->unknown_10_ = 2;
         }

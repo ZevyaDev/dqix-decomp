@@ -49,7 +49,7 @@ extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 extern "C" Struct_ov000_0217e870* FindPartyMemberPanel_ov000_02161318(Struct_ov004_021707e8*, int);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov004_021707e8*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_ov000_02176e3c(Struct_ov004_021707e8*, Struct_ov000_0217e870*, int, int, int, int);
+extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov004_021707e8*, Struct_ov000_0217e870*, int, int, int, int);
 extern "C" void func_ov000_02170db0(Struct_ov000_0217e870*);
 extern "C" int func_ov000_0217c5f4(void*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov000_0217e870(Struct_ov004_021707e8* arg0, int arg1, i
     if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 0)) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         if (!var2) return;
-        func_ov000_02176e3c(arg0, var2, arg0->unknown_1d60_[arg0->unknown_1d68_], G02184294(1), G02184294(0), 1);
+        RebuildBattleMenuWindowText_ov000_02176e3c(arg0, var2, arg0->unknown_1d60_[arg0->unknown_1d68_], G02184294(1), G02184294(0), 1);
         arg0->unknown_1d72_ &= ~0x100;
         arg0->unknown_1d68_++;
         arg0->unknown_1d60_[arg0->unknown_1d68_] = 0x64;
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov000_0217e870(Struct_ov004_021707e8* arg0, int arg1, i
             }
         }
         arg0->unknown_1d79_ = 0;
-        func_ov000_02176e3c(arg0, var10, 0x17, G02184294(1), G02184294(0), 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(arg0, var10, 0x17, G02184294(1), G02184294(0), 0);
     }
     func_ov000_02177038(arg0, var2, 0x19, arg1, arg2);
 }

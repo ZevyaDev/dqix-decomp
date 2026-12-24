@@ -74,8 +74,8 @@ struct Struct_ov026_021dd8a8 {
 struct Struct_ov023_021f4c04 {
     char unknown_0_[0x20];
     Struct_ov026_021db090_3* unknown_20_[4];
-    unsigned char unknown_30_;
-    unsigned char unknown_31_;
+    unsigned char battleMemberCount_30_;
+    unsigned char livingMemberCount_31_;
     char unknown_32_[0x5c - 0x32];
     char* pTextBuffer_5c_;
     char unknown_60_[0x998 - 0x60];
@@ -229,8 +229,8 @@ extern "C" ARM void func_ov026_021dd8a8(Struct_ov000_02161e30* arg0, Struct_ov00
             var16++;
         }
     }
-    var8->unknown_30_ = var19;
-    var8->unknown_31_ = var16;
+    var8->battleMemberCount_30_ = var19;
+    var8->livingMemberCount_31_ = var16;
 
     switch (var9) {
     case 1:

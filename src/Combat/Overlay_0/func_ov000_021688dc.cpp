@@ -212,7 +212,7 @@ extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" void func_ov017_02195530(unsigned char* arg0);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" void LinkPartyFollowers_ov017_021907dc(int gameResources, int leaderIndex, int resumeFollowing, int updatePlayerControl, int clearFollowTrails);
 
 extern "C" void* func_020e3580(void);
@@ -648,7 +648,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     ClearFlags08((GameResources*)gameResources, 4);
     ClearGlobalFlags_020466f4(globalFlags, 0x40000);
 
-    if (func_ov000_0215fc60((char*)battle)) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle)) {
         GameObject* firstMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
         if (firstMemberBase != NULL && *(unsigned short*)(*(unsigned char**)((char*)firstMemberBase + 0x130) + 4) == 0) {
             RevivePartyMember_02048150(firstMemberBase, 1, 1);

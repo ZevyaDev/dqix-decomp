@@ -61,7 +61,7 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
         }
         if ((var3->obj3D_.unknown_0_ & 0x1000) != 0) {
             if (var4->currentZoneID_ == 10000 || var4->currentZoneID_ == 10100) {
-                var3->unknown_18c_ &= ~8;
+                var3->memberFlags_18c_ &= ~8;
                 continue;
             }
         }
@@ -83,11 +83,11 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
                         var9 = var9 / 100 * 100;
                     }
                     if (var9 == var7) {
-                        var3->unknown_18c_ |= 8;
+                        var3->memberFlags_18c_ |= 8;
                         if (var5->hasMapPosition_0_ == 0) {
-                            var3->unknown_18c_ &= ~0x10;
+                            var3->memberFlags_18c_ &= ~0x10;
                         } else {
-                            var3->unknown_18c_ |= 0x10;
+                            var3->memberFlags_18c_ |= 0x10;
                             SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
                             SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->groupNumber_1_);
                         }
@@ -101,8 +101,8 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
             if (var10 != 0) {
                 int var11 = var10->obj3D_.GetField06();
                 if (var11 == var7) {
-                    var3->unknown_18c_ |= 8;
-                    var3->unknown_18c_ &= ~0x10;
+                    var3->memberFlags_18c_ |= 8;
+                    var3->memberFlags_18c_ &= ~0x10;
                     var6 = 1;
                 }
             }
@@ -110,11 +110,11 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
             while (var5 != 0 && var6 == 0) {
                 for (int var12 = 0; var12 < var5->zoneCount_2_ && var6 == 0; var12++) {
                     if (var7 == static_cast<unsigned short>(var5->pZoneIds_4_[var12])) {
-                        var3->unknown_18c_ |= 8;
+                        var3->memberFlags_18c_ |= 8;
                         if (var5->hasMapPosition_0_ == 0) {
-                            var3->unknown_18c_ &= ~0x10;
+                            var3->memberFlags_18c_ &= ~0x10;
                         } else {
-                            var3->unknown_18c_ |= 0x10;
+                            var3->memberFlags_18c_ |= 0x10;
                             SetPartyMemberMinimapMarkerPosition_02053f4c(var3, var5->unknown_8_, var5->unknown_c_);
                             SetPartyMemberMinimapZoneGroupNumber_02053f6c(var3, var5->groupNumber_1_);
                         }
@@ -125,7 +125,7 @@ extern "C" ARM void func_02026bdc(void *arg0, int arg1) {
             }
         }
         if (var6 == 0) {
-            var3->unknown_18c_ &= ~8;
+            var3->memberFlags_18c_ &= ~8;
         }
     }
 }

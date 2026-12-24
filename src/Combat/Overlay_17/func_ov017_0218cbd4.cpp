@@ -40,7 +40,7 @@ extern "C" void func_ov017_0218d8cc(GameResources*);
 extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" int GetTitleState_0201201c(void*);
 void Stub(GameResources*);
-extern "C" void func_ov017_021941fc(GameResources*);
+extern "C" void UpdateLocalWirelessPlayers_ov017_021941fc(GameResources*);
 extern "C" void func_02039830(void*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" void UpdateZone_02015438(void*);
@@ -113,7 +113,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     int hasExtraSleeps = 0;
     if (TestFlags00(gameResources, 0x4000)) hasExtraSleeps = 1;
     Stub(gameResources);
-    func_ov017_021941fc(gameResources);
+    UpdateLocalWirelessPlayers_ov017_021941fc(gameResources);
     if (!isTitleScreen) {
         func_02039830(currentLeader);
         (*(Vector3i*)(gameResources->unknown_432c + 0x1c)) = currentLeader->obj3D_.position_;

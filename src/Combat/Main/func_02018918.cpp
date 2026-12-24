@@ -26,7 +26,7 @@ extern "C" ARM void func_02018918(Zone3D* arg0, Struct_020134e0::Struct_02018300
             }
         }
         if (arg1->unknown_2c_.unknown1_0_.unknown_2_4_ & 0x20) {
-            short var3 = fix32ReduceAngle0To2Pi((short)(arg1->unknown_20_ + 0x1922));
+            short var3 = fix32ReduceAngle0To2Pi((short)(arg1->facing_20_ + 0x1922));
             int var4 = fix32cos(var3);
             Vector3fix var5;
             var5.x = fix32sin(var3);

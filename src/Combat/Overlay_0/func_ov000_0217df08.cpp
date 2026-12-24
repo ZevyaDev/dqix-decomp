@@ -83,7 +83,7 @@ extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void func_ov000_0217c638(Struct_ov000_0217df08_9* arg0, int arg1, int arg2);
 #endif
 #if !defined(jpn)
-extern "C" void func_ov000_02176e3c(Struct_ov000_0217df08_9* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217df08_9* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 #endif
 
 extern const char data_ov000_02184070[];
@@ -129,7 +129,7 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" void func_020474a8(Struct_ov000_0217df08_4*, int, char*, char*);
 extern "C" void StartMessage_0204500c(Struct_ov000_0217df08_4*, char*, int);
 extern "C" void func_ov000_0217c638(Struct_ov000_0217df08_5* arg0, int arg1, int arg2);
-extern "C" void func_ov000_02176e3c(Struct_ov000_0217df08_5* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217df08_5* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 extern const char data_ov000_021851cc[];
 
 // USA: func_ov000_0217df08
@@ -241,7 +241,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_5* arg0, int arg1,
             arg0->unknown_1fa0_ = arg0->unknown_1fa0_ - 1;
             func_ov000_0217c638(arg0, arg1, arg2);
             arg0->unknown_1faa_ |= 0x100;
-            func_ov000_02176e3c(arg0, 0, 1, arg1, arg2, 0);
+            RebuildBattleMenuWindowText_ov000_02176e3c(arg0, 0, 1, arg1, arg2, 0);
         }
     }
 }
@@ -382,7 +382,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
             arg0->unknown_1d68_ = arg0->unknown_1d68_ - 1;
             func_ov000_0217c638(arg0, arg1, arg2);
             arg0->unknown_1d72_ |= 0x100;
-            func_ov000_02176e3c(arg0, 0, 1, arg1, arg2, 0);
+            RebuildBattleMenuWindowText_ov000_02176e3c(arg0, 0, 1, arg1, arg2, 0);
         }
     }
 }

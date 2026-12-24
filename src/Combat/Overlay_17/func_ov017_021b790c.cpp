@@ -169,7 +169,7 @@ extern "C" unsigned int* func_020d6c00(void);
 extern "C" void func_020a1df8(int arg0);
 extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void func_ov017_021b71d8(Struct_ov017_021b790c_4* arg0);
-extern "C" void func_ov017_021b7284(Struct_ov017_021b790c_4* arg0);
+extern "C" void SetUpBattle_ov017_021b7284(Struct_ov017_021b790c_4* battleManager);
 extern "C" int GetMusicState_0209ca68(char* manager);
 extern "C" void func_ov017_021b621c(void* arg0, void* arg1, void* arg2);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
@@ -264,7 +264,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         ClearSubOverlayStack_020a1edc();
         battleManager->battleFlags_6b6_ |= 0x800;
         func_ov017_021b71d8(battleManager);
-        func_ov017_021b7284(battleManager);
+        SetUpBattle_ov017_021b7284(battleManager);
     }
 
     unsigned short state = battleManager->state_6b4_;

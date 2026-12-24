@@ -53,7 +53,7 @@ extern "C" int func_ov025_021ea46c(void*);
 extern "C" int func_ov000_0216f0bc(void*);
 extern "C" Struct_ov025_021dc324_5* FindActionData_02079e2c(char*, int);
 extern "C" int IsAttackAction_ov000_02163690(int);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void func_ov025_021df5e4(void*, int, int);
 extern "C" int func_ov025_021df9f4(GameObject*);
 extern "C" int func_0204936c(unsigned char*);
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov025_021dc324(Struct_ov025_021dc324_9* arg0) {
             int var9 = var3->unknown_10_->unknown_20_;
             int var10 = var3->unknown_14_->unknown_e_;
             var8 = 1;
-            if (func_ov000_0215fc60(var1)) {
+            if (GetUnwinnableBattleKind_ov000_0215fc60(var1)) {
                 if (var9 == 0) var8 = 0;
             }
             if (!var2->unknown_e60_) var8 = 0;

@@ -36,7 +36,7 @@ struct Struct_ov003_02154af4_3 {
     Struct_ov003_0216201c *unknown_324_;
     char unknown_328_[0x464 - 0x328];
 #endif
-    unsigned int unknown_464_;
+    unsigned int flags_464_;
     char unknown_468_[0x470 - 0x468];
     short *unknown_470_;
     short unknown_474_;
@@ -48,8 +48,8 @@ struct Struct_ov003_02154af4_3 {
     char unknown_48c_[0x49f - 0x48c];
     signed char unknown_49f_;
     char unknown_4a0_[0x4a3 - 0x4a0];
-    unsigned char unknown_4a3_;
-    unsigned char unknown_4a4_;
+    unsigned char state_4a3_;
+    unsigned char step_4a4_;
     char unknown_4a5_[0x4a9 - 0x4a5];
     unsigned char unknown_4a9_[4];
     unsigned char unknown_4ad_;
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov003_0216201c(Struct_ov003_02154af4_3 *arg0) {
     unsigned char *var1    = (unsigned char *)GetParty_02010828(var0);
     unsigned char *var2  = (unsigned char *) func_0205ec34();
     unsigned char *var3 = func_02053c6c((unsigned char *) var0->GetPartyMemberByIndex(0));
-    unsigned char var4  = arg0->unknown_4a4_;
+    unsigned char var4  = arg0->step_4a4_;
     Struct_ov003_0216201c *var5     = arg0->unknown_324_;
 
     if (var4 == 0) {
@@ -100,8 +100,8 @@ extern "C" ARM void func_ov003_0216201c(Struct_ov003_02154af4_3 *arg0) {
         OpenMenuLayoutWindow_020813ec(var5, arg0->unknown_488_);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_308_);
         arg0->unknown_470_  = 0;
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
-        arg0->unknown_464_ &= ~0x300;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
+        arg0->flags_464_ &= ~0x300;
     } else if (var4 == 1) {
         arg0->unknown_470_ = &arg0->unknown_48a_;
         SetMenuLayoutWindowPalette_02080c68(var5, arg0->unknown_488_, 0);
@@ -119,13 +119,13 @@ extern "C" ARM void func_ov003_0216201c(Struct_ov003_02154af4_3 *arg0) {
                         arg0->unknown_486_ = 2;
                     } else if (*((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0x2000 + 0xc8c) == 0) {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var5);
-                        arg0->unknown_4a3_  = 2;
-                        arg0->unknown_4a4_ = 0;
+                        arg0->state_4a3_  = 2;
+                        arg0->step_4a4_ = 0;
                     } else {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var5);
                         arg0->unknown_484_  = 0x4c;
-                        arg0->unknown_4a3_  = 2;
-                        arg0->unknown_4a4_ = 4;
+                        arg0->state_4a3_  = 2;
+                        arg0->step_4a4_ = 4;
                     }
                     break;
                 case 0xb8: {
@@ -154,8 +154,8 @@ extern "C" ARM void func_ov003_0216201c(Struct_ov003_02154af4_3 *arg0) {
                     } else {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var5);
                         arg0->unknown_484_  = 0xa;
-                        arg0->unknown_4a3_  = 3;
-                        arg0->unknown_4a4_ = 0;
+                        arg0->state_4a3_  = 3;
+                        arg0->step_4a4_ = 0;
                     }
                     break;
                 }
@@ -167,10 +167,10 @@ extern "C" ARM void func_ov003_0216201c(Struct_ov003_02154af4_3 *arg0) {
                     var14 = var14 - (var1[0xf7c] - 1);
                     if (var14 > 0) {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var5);
-                        arg0->unknown_4a3_ = 4;
+                        arg0->state_4a3_ = 4;
                         arg0->unknown_484_ = 0x13;
-                        arg0->unknown_464_ |= 2;
-                        arg0->unknown_4a4_ = 0;
+                        arg0->flags_464_ |= 2;
+                        arg0->step_4a4_ = 0;
                     } else {
                         arg0->unknown_484_ = 0x17;
                         arg0->unknown_486_ = 2;
@@ -181,11 +181,11 @@ extern "C" ARM void func_ov003_0216201c(Struct_ov003_02154af4_3 *arg0) {
                 case 0xb9:
                     if (*((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0x2000 + 0xc8c) != 0) {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var5);
-                        arg0->unknown_4a3_ = 5;
+                        arg0->state_4a3_ = 5;
                         arg0->unknown_49f_ = 0;
                         SetFlag_0206df6c(var2, var2 + 0x8c, 0x785, 1);
                         arg0->unknown_484_  = 0x1d;
-                        arg0->unknown_4a4_ = 0x64;
+                        arg0->step_4a4_ = 0x64;
                     } else {
                         arg0->unknown_484_ = 0x1b;
                         arg0->unknown_486_ = 2;

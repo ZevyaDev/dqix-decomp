@@ -76,26 +76,26 @@ extern "C" ARM void func_0201647c(Zone3D* arg0) {
         if (var5->containerType == 0 || var5->containerType == 4) {
             Struct_020133fc* var8 = &((Struct_020133fc*)arg0->unknown_47c_)[arg0->numChests_];
             func_020133fc((Struct_020133fc*)((int)(var8)));
-            var8->unknown_0_ = var5->position;
-            var8->unknown_c_ = var5->unk_6;
-            var8->unknown_10_ = 0;
-            var8->unknown_1a_ = arg0->numChests_;
-            var8->unknown_1c_ = var5->uniqueID;
-            var8->unknown_17_ = 0;
-            if (var5->containerType == 4) var8->unknown_17_ = 1;
+            var8->position_0_ = var5->position;
+            var8->rotationY_c_ = var5->unk_6;
+            var8->stateTimer_10_ = 0;
+            var8->index_1a_ = arg0->numChests_;
+            var8->containerId_1c_ = var5->uniqueID;
+            var8->chestType_17_ = 0;
+            if (var5->containerType == 4) var8->chestType_17_ = 1;
             if ((var5->containerType == 0 &&
                  func_0206dfb0((int)var2, var2 + 0x8c, var5->uniqueID + 0x212)) ||
                 (var5->containerType == 4 &&
                  func_0206dfb0((int)var2, var2 + 0x8c, var5->uniqueID + 0x79e))) {
-                var8->unknown_16_ = 8;
-                var8->unknown_e_ = 0x4000;
+                var8->state_16_ = 8;
+                var8->lidAngle_e_ = 0x4000;
                 var5->lootType = 0;
             } else {
-                var8->unknown_16_ = 1;
-                var8->unknown_e_ = 0x647a;
+                var8->state_16_ = 1;
+                var8->lidAngle_e_ = 0x647a;
             }
             if (IsLocalWirelessOn_0202b7d8(var3) && var5->containerType == 4)
-                var8->unknown_18_ = 1;
+                var8->isClosedAfterOpening_18_ = 1;
             arg0->numChests_++;
         } else if (var5->containerType == 3) {
             Struct_020130b0* var9 = func_0201e844(((Struct_020134e0*)arg0->substruct_6c_), 5, (unsigned short)var5->unk_6);

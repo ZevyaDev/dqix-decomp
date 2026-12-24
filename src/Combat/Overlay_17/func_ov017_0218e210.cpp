@@ -6,7 +6,7 @@ struct Struct_02033834_2;
 struct Struct_02033f44;
 struct Struct_ov017_0218e210 { char unknown_0_[0x24]; Vector3fix unknown_24_; };
 struct Struct_ov017_0218e210_2 { char unknown_0_[0xae]; short unknown_ae_; };
-extern "C" void func_02037d88(GameObject*);
+extern "C" void UpdateFieldPartyMember_02037d88(GameObject*);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" int func_ov017_0218df50(void*, void*);
 extern "C" int func_ov017_0218dfd8(GameObject*);
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov017_0218e210(int arg0, int arg1) {
     GameObject* var1 = var0->GetGameObjectByIndex(arg0);
     if (!var1 || var1->obj3D_.GetFlag(0x200)) return;
     Vector3fix var2 = var1->obj3D_.position_;
-    func_02037d88(var1);
+    UpdateFieldPartyMember_02037d88(var1);
     if (!arg1) return;
     Vector3fix var3 = var1->obj3D_.position_;
     int var4 = Vector3fix_Distance(&var2, &var3);

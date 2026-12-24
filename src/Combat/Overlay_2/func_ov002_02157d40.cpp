@@ -131,7 +131,7 @@ extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 extern "C" int func_ov017_0219ff58(int arg0, int arg1, int arg2, int arg3);
-extern "C" int func_ov017_021ab860(signed char arg0);
+extern "C" int StartEvac_ov017_021ab860(signed char userObjectIndex);
 extern "C" void func_ov017_021c12fc(void* arg0, int arg1, int arg2);
 static inline short* inline_ov002_02157d40(char* arg0) {
     int* var0 = *(int**)(arg0 + 0x3000 + RG(0x71c, 0x50c));
@@ -357,7 +357,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
         } else if (menu->unknown_1c26_ == 0xcd) {
             inline_ov002_02157d40_2(menu)->secondMessageId_2a_ = -1;
             menu->hasPendingMessage_248a_ = 1;
-            int evacResult = func_ov017_021ab860(menu->holderIndex_1c20_);
+            int evacResult = StartEvac_ov017_021ab860(menu->holderIndex_1c20_);
             if (evacResult == 0) {
                 menu->pendingMessageId_2488_ = 0x232b;
             } else if (evacResult == 1) {

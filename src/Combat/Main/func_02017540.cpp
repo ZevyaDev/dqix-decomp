@@ -40,10 +40,10 @@ extern "C" ARM void func_02017540(Zone3D* arg0) {
         }
         Struct_020133fc* var10 = (Struct_020133fc*)(arg0->unknown_47c_);
         for (int var11 = 0; var11 < arg0->numChests_; var10++, var11++) {
-            if (var10->unknown_16_ != 0 && ((var4 == 0 && var10->unknown_17_ == 0) || (var4 == 1 && var10->unknown_17_ != 0))) {
-                Vector3i var12 = var10->unknown_0_;
-                short var13 = var10->unknown_c_;
-                short var14 = var10->unknown_e_;
+            if (var10->state_16_ != 0 && ((var4 == 0 && var10->chestType_17_ == 0) || (var4 == 1 && var10->chestType_17_ != 0))) {
+                Vector3i var12 = var10->position_0_;
+                short var13 = var10->rotationY_c_;
+                short var14 = var10->lidAngle_e_;
                 Nitro3DRenderConfig::SetObjectPosition(&var12);
                 Matrix3x3 var15;
                 fix32_t var16 = fix32cos(var13);

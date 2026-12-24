@@ -24,7 +24,7 @@ extern "C" void func_ov017_021d2400(void);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" void func_ov017_021cedf4(int arg0, int arg1, int arg2);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
-extern "C" void func_ov017_0219bfb4(int arg0, int arg1);
+extern "C" void SendPartyToReturnZone_ov017_0219bfb4(int visitType, int zoneId);
 
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
@@ -78,7 +78,7 @@ extern "C" ARM void func_02010604(GameState* arg0, int arg1, int arg2, int arg3)
         *var5 = *var5 >> 1;
     }
 
-    func_ov017_0219bfb4(2, arg3);
+    SendPartyToReturnZone_ov017_0219bfb4(2, arg3);
 
     if (*(int*)((char*)arg0 + 0x5000 + Enum_02010604_3248) == 0x10 && *(int*)((char*)arg0 + 0x5000 + Enum_02010604_3252) == 2 &&
         *(int*)((char*)arg0 + 0x5000 + Enum_02010604_3256) == 1) {

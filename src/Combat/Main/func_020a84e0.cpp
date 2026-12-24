@@ -66,7 +66,7 @@ extern "C" ARM void func_020a84e0() {
         if (!var8) {
             break;
         }
-        if (var8->unknown_4_ != 0xc) {
+        if (var8->type_4_ != 0xc) {
             continue;
         }
         unsigned char* var9 = (unsigned char*)&var8->unknown_2c_.unknown7_0_;

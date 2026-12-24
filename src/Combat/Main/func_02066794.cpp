@@ -197,7 +197,7 @@ struct Struct_02066cf0_2 {
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
-    signed char unknown_18_[2];
+    signed char pGlyph_18_[2];
     char unknown_1a_[2];
 };
 
@@ -213,9 +213,9 @@ struct Struct_02066cf0_3 {
     int unknown_20_;
     int unknown_24_;
     char unknown_28_[0x10];
-    int unknown_38_;
+    int pCanvasWindow_38_;
     char unknown_3c_[4];
-    unsigned int unknown_40_;
+    unsigned int drawnCodeCount_40_;
     unsigned int unknown_44_;
     char unknown_48_[0x868 - 0x48];
     int unknown_868_;
@@ -1485,59 +1485,59 @@ extern "C" ARM void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* fr
     }
 }
 
-extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
-    const int var36 = 0x74;
+extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window, int isTextWindowPass) {
+    const int glyphSlot = 0x74;
     unsigned short var0;
     int var1;
     int var2;
     int var3;
     unsigned int var4;
 
-    if (arg0->unknown_17fd_) return;
+    if (window->unknown_17fd_) return;
 
     int var5, var6;
-    func_0206b804((char*)arg0, &var5, &var6);
+    func_0206b804((char*)window, &var5, &var6);
 
-    if ((arg0->unknown_868_ && arg0->unknown_17e1_) || arg0->unknown_17fc_) {
-        if (arg0->unknown_17fc_) {
-            if (func_0205ce28((Struct_0205ce28_2*)arg0->unknown_1804_)) {
-                OpenWindowFrame_0202f6a4((Struct_0202f6a4*)arg0->unknown_1804_);
-                UpdateWindowFrame_0202f380(arg0->unknown_1804_, 1);
+    if ((window->unknown_868_ && window->unknown_17e1_) || window->unknown_17fc_) {
+        if (window->unknown_17fc_) {
+            if (func_0205ce28((Struct_0205ce28_2*)window->unknown_1804_)) {
+                OpenWindowFrame_0202f6a4((Struct_0202f6a4*)window->unknown_1804_);
+                UpdateWindowFrame_0202f380(window->unknown_1804_, 1);
             }
         }
 
-        if (arg0->unknown_868_ && arg0->unknown_17e1_) {
-            func_02066a6c((Struct_02066a6c_5*)arg0, arg1);
+        if (window->unknown_868_ && window->unknown_17e1_) {
+            func_02066a6c((Struct_02066a6c_5*)window, isTextWindowPass);
         }
 
         short var7, var8;
-        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)arg0->unknown_1804_, &var7, &var8);
-        SetWindowFramePosition_02042c24((Struct_02042b98_3*)arg0->unknown_1804_, (short)(var7 + var5), (short)(var8 + var6));
+        GetWindowFramePosition_02066cc0((Struct_02066a6c_2*)window->unknown_1804_, &var7, &var8);
+        SetWindowFramePosition_02042c24((Struct_02042b98_3*)window->unknown_1804_, (short)(var7 + var5), (short)(var8 + var6));
 
-        if (arg1 == 0) {
-            if (arg0->unknown_4_) {
-                DrawCanvasFrame_020e2110(arg0->unknown_4_);
+        if (isTextWindowPass == 0) {
+            if (window->unknown_4_) {
+                DrawCanvasFrame_020e2110(window->unknown_4_);
             } else {
-                DrawWindowFrame_0202f404(arg0->unknown_1804_, 1, 1);
+                DrawWindowFrame_0202f404(window->unknown_1804_, 1, 1);
             }
         }
 
-        SetWindowFramePosition_02042c24((Struct_02042b98_3*)arg0->unknown_1804_, var7, var8);
+        SetWindowFramePosition_02042c24((Struct_02042b98_3*)window->unknown_1804_, var7, var8);
     }
 
-    if (!arg0->unknown_868_) return;
-    func_020675fc((Struct_020675fc_2*)arg0);
+    if (!window->unknown_868_) return;
+    func_020675fc((Struct_020675fc_2*)window);
 
     void* var9 = 0;
     Struct_02066cf0_2* var10;
-    if (arg0->unknown_17e9_ == 1) {
-        var9 = arg0->unknown_1718_;
+    if (window->unknown_17e9_ == 1) {
+        var9 = window->unknown_1718_;
     }
 
-    if (!arg0->unknown_20_ | !arg0->unknown_24_) return;
-    if (!arg0->unknown_38_) return;
+    if (!window->unknown_20_ | !window->unknown_24_) return;
+    if (!window->pCanvasWindow_38_) return;
 
-    func_02044530((char*)arg0, arg1);
+    func_02044530((char*)window, isTextWindowPass);
 
     int var11[16];
     int var12[16];
@@ -1548,9 +1548,9 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
     int var13 = 0x1f;
     int var14 = 0;
     int var15 = 0x1f;
-    if (arg0->unknown_1789_ & 4) {
-        var15 = arg0->unknown_880_ >> 16;
-        if (arg1 != 0) {
+    if (window->unknown_1789_ & 4) {
+        var15 = window->unknown_880_ >> 16;
+        if (isTextWindowPass != 0) {
             var15 &= 0x1f;
             if (var15 != 0) {
                 var13 = 0xf - (var15 >> 1);
@@ -1559,132 +1559,132 @@ extern "C" ARM void func_02066cf0(Struct_02066cf0_3* arg0, int arg1) {
         }
     }
 
-    if (arg0->unknown_17f6_) {
-        if (!func_02069408(arg0, arg0->unknown_18_[arg0->unknown_44_])) return;
+    if (window->unknown_17f6_) {
+        if (!func_02069408(window, window->unknown_18_[window->unknown_44_])) return;
     }
 
-    if (arg0->unknown_1789_ & 0x40) {
-        func_0206cf44((unsigned char*)arg0);
+    if (window->unknown_1789_ & 0x40) {
+        func_0206cf44((unsigned char*)window);
     }
 
-    if (arg0->unknown_17e8_) {
-        func_02044f5c(arg0, var11, var12);
+    if (window->unknown_17e8_) {
+        func_02044f5c(window, var11, var12);
         for (int var16 = 0; var16 < 0x10; var16++) {
-            var12[var16] = arg0->unknown_172c_;
+            var12[var16] = window->unknown_172c_;
         }
     } else {
-        if (arg0->unknown_1774_ < 0) var14 = 10;
+        if (window->unknown_1774_ < 0) var14 = 10;
         for (int var17 = 0; var17 < 0x10; var17++) {
-            var11[var17] = arg0->unknown_1728_;
-            var12[var17] = arg0->unknown_172c_;
+            var11[var17] = window->unknown_1728_;
+            var12[var17] = window->unknown_172c_;
         }
     }
 
-    unsigned int var18 = arg0->unknown_44_;
-    var4 = arg0->unknown_40_;
-    if (arg0->unknown_17f4_ && arg0->unknown_1774_ >= 0 && var4 < arg0->unknown_1772_) var4 = arg0->unknown_1774_;
+    unsigned int var18 = window->unknown_44_;
+    var4 = window->drawnCodeCount_40_;
+    if (window->unknown_17f4_ && window->unknown_1774_ >= 0 && var4 < window->unknown_1772_) var4 = window->unknown_1774_;
 
     unsigned char var19 = 1;
     int var20, var21;
     unsigned short* var22 = 0;
     unsigned short* var23 = 0;
-    var3 = var12[0] - arg0->unknown_1738_;
+    var3 = var12[0] - window->unknown_1738_;
     var2 = var11[0];
 
     for (; var4 < var18; var4++) {
-        var0 = arg0->unknown_18_[var4];
+        var0 = window->unknown_18_[var4];
 
-        if (func_02069430(arg0, var0)) {
-            if (func_02069408(arg0, var0)) {
+        if (func_02069430(window, var0)) {
+            if (func_02069408(window, var0)) {
                 break;
             }
             if (var0 == 0xff18) {
                 var1++;
                 var2 = var11[var1];
-                var3 += arg0->unknown_1734_;
+                var3 += window->unknown_1734_;
                 var19 = 1;
             } else if (var0 == 0xff1a) {
-                if (var19) var2 += arg0->unknown_1730_;
-                else var2 += arg0->unknown_8_;
+                if (var19) var2 += window->unknown_1730_;
+                else var2 += window->unknown_8_;
             } else if (var0 == 0xff1b) {
-                var2 += arg0->unknown_1730_ >> 1;
+                var2 += window->unknown_1730_ >> 1;
             } else if (var0 == 0xff1c || var0 == 0xff1f || var0 == 0xff20 || var0 == 0xff21) {
             } else if (var0 == 0xff36) {
                 var21 = var3;
                 var20 = var2 + var14;
-                var22 = &arg0->unknown_18_[var4];
+                var22 = &window->unknown_18_[var4];
             } else if (var0 == 0xff37) {
-                var23 = &arg0->unknown_18_[var4];
+                var23 = &window->unknown_18_[var4];
             } else if (var0 == 0xff19) {
-                var2 += arg0->unknown_1730_;
+                var2 += window->unknown_1730_;
             } else if (var0 == 0xff22) {
                 var4++;
-                var2 = var11[var1] + arg0->unknown_18_[var4];
+                var2 = var11[var1] + window->unknown_18_[var4];
             } else if (var0 == 0xff23) {
                 var4++;
-                var3 = var12[var1] + arg0->unknown_18_[var4];
+                var3 = var12[var1] + window->unknown_18_[var4];
             } else if (var0 == 0xff24) {
-                var2 = var11[var1] + arg0->unknown_18_[var4 + 1];
+                var2 = var11[var1] + window->unknown_18_[var4 + 1];
                 var4 += 2;
-                var3 = var12[var1] + arg0->unknown_18_[var4];
+                var3 = var12[var1] + window->unknown_18_[var4];
             } else if (var0 == 0xff25) {
                 var4++;
-                var2 += arg0->unknown_18_[var4];
+                var2 += window->unknown_18_[var4];
             } else if (var0 == 0xff26) {
                 var4++;
-                var3 += arg0->unknown_18_[var4];
+                var3 += window->unknown_18_[var4];
             } else if (var0 == 0xff27) {
-                var2 += arg0->unknown_18_[var4 + 1];
+                var2 += window->unknown_18_[var4 + 1];
                 var4 += 2;
-                var3 += arg0->unknown_18_[var4];
+                var3 += window->unknown_18_[var4];
             }
             continue;
         }
 
-        var10 = &arg0->unknown_888_[var0];
+        var10 = &window->unknown_888_[var0];
         var19 = 0;
         if (var22 && var23) {
-            var4 += func_02067ea0((Struct_02067ea0*)arg0, var20, var21, var22, var23, var15, arg1);
+            var4 += func_02067ea0((Struct_02067ea0*)window, var20, var21, var22, var23, var15, isTextWindowPass);
             var22 = 0;
             var23 = 0;
             continue;
         }
 
         int var24 = var2 + var14;
-        if (arg1 != 0) {
-            if (arg0->unknown_c_ <= var4) {
-                func_02066934((unsigned char*)arg0, arg0->unknown_0_, var10, (short)var24, (short)(var3 + 2), 0xf);
+        if (isTextWindowPass != 0) {
+            if (window->unknown_c_ <= var4) {
+                func_02066934((unsigned char*)window, window->unknown_0_, var10, (short)var24, (short)(var3 + 2), 0xf);
             }
-        } else if (arg0->unknown_17ff_0_) {
-            if (arg0->unknown_10_ != arg0->unknown_44_) {
+        } else if (window->unknown_17ff_0_) {
+            if (window->unknown_10_ != window->unknown_44_) {
                 void* var25 = AllocateVRAMStagingMemory(0x3000);
                 if (var25 != 0) {
-                    int var26 = (int)(((unsigned int)*(int*)((char*)arg0->unknown_1c4c_ + 0x50) << 16) >> 13);
-                    func_02066794(var25, 0x100, 0x60, (char*)var10, (short)var24, (short)(var3 - var36), 0xf);
+                    int var26 = (int)(((unsigned int)*(int*)((char*)window->unknown_1c4c_ + 0x50) << 16) >> 13);
+                    func_02066794(var25, 0x100, 0x60, (char*)var10, (short)var24, (short)(var3 - glyphSlot), 0xf);
                     StageMemoryToVRAM(VRAMSubregion_TextureImage, var25, var26 + 0x700, 0x3000, true, false);
                     FreeVRAMStagingMemory(var25);
                 }
             }
-        } else if (arg0->unknown_4_) {
+        } else if (window->unknown_4_) {
             char var27[3] = {0};
-            var27[0] = var10->unknown_18_[0];
-            var27[1] = var10->unknown_18_[1];
-            func_020e2310((char*)arg0->unknown_4_, 0, var24, var3 - var36, var27, 0xc, 0xf);
+            var27[0] = var10->pGlyph_18_[0];
+            var27[1] = var10->pGlyph_18_[1];
+            func_020e2310((char*)window->unknown_4_, 0, var24, var3 - glyphSlot, var27, 0xc, 0xf);
         } else {
             var10->unknown_c_ = var24;
             var10->unknown_10_ = var3;
             var10->unknown_14_ = 0;
-            func_020417b0(var10, arg0->unknown_174c_, var9, var15);
+            func_020417b0(var10, window->unknown_174c_, var9, var15);
         }
 
-        var2 += arg0->unknown_1730_;
+        var2 += window->unknown_1730_;
     }
 
-    func_0204459c(arg0, arg1);
-    arg0->unknown_c_ = var18;
+    func_0204459c(window, isTextWindowPass);
+    window->unknown_c_ = var18;
 
-    if (!arg0->unknown_17ff_0_) return;
-    void* var28 = arg0->unknown_1c4c_;
+    if (!window->unknown_17ff_0_) return;
+    void* var28 = window->unknown_1c4c_;
     if (!var28) return;
 
     unsigned int var29 = (unsigned int)(*(int*)((char*)var28 + 0x50) << 16) >> 13;

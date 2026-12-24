@@ -30,7 +30,7 @@ struct Struct_ov017_021a2fa0_3 {
 
 extern "C" Struct_ov017_021a2fa0_2* GetZone3D_02012fe4(void);
 extern "C" void UnloadFieldObjects_ov017_021a316c(unsigned char* gameResources);
-extern "C" void func_ov017_021a2c14(unsigned char* arg0, int arg1, void* arg2);
+extern "C" void LoadZoneNPCs_ov017_021a2c14(unsigned char* gameResources, int mapListEntry, void* arg2);
 extern "C" void func_020a6728(unsigned char* arg0, unsigned short arg1);
 extern "C" void func_020aca88(unsigned char* arg0, unsigned short arg1);
 extern "C" int func_0208f588(Struct_ov017_021a2fa0* arg0, void* arg1, char* arg2);
@@ -49,7 +49,7 @@ extern "C" ARM void ReloadFieldObjects_ov017_021a2fa0(unsigned char* gameResourc
     GameState* gameState = GameState::GetInstance();
     Struct_ov017_021a2fa0_2* zone = GetZone3D_02012fe4();
     UnloadFieldObjects_ov017_021a316c(gameResources);
-    func_ov017_021a2c14(gameResources, zone->unknown_8_, zone->unknown_c_);
+    LoadZoneNPCs_ov017_021a2c14(gameResources, zone->unknown_8_, zone->unknown_c_);
     func_020a6728(gameResources, zone->unknown_0_);
     func_020aca88(gameResources, zone->unknown_0_);
 

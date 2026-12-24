@@ -3,7 +3,7 @@
 struct Struct_020a83fc_2 {
     unsigned char unknown_0_[0x18];
     unsigned short unknown_18_;   // 0x18
-    unsigned char unknown_1a_[0x2c - 0x1a];
+    unsigned char shipZoneId_1a_[0x2c - 0x1a];
 };
 
 struct Struct_020a83fc {

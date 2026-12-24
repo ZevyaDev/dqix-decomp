@@ -15,7 +15,7 @@
 #define RG(u, j) (u)
 #endif
 
-struct Struct_020a94f8_2 { int unknown_0_; char unknown_4_[4]; char unknown_8_[12]; };
+struct Struct_020a94f8_2 { int unknown_0_; char unknown_4_[4]; char formatVersion_8_[12]; };
 struct Struct_020ab314_4 {
     int unknown_0_;
     char unknown_4_[0x2ca8];
@@ -108,7 +108,7 @@ extern "C" ARM int func_020ab314(int* arg0, int arg1, int arg2) {
     VectorizedInvertedMemcpy(var1->unknown_6380_, var4->unknown_24_, 0x54);
     if (!ReadSaveMemory_02075910(var3, &var4->unknown_84_, 0x6f60, 0)) var2 = 0;
     Struct_020ab314_4* var6 = &var4->unknown_84_;
-    if (!strcmp(var5.unknown_8_, data_020f1bf0) && var2) {
+    if (!strcmp(var5.formatVersion_8_, data_020f1bf0) && var2) {
         if (ComputeCRC32_01ff85b8(var6->unknown_4_, 0x6f5c) != var6->unknown_0_) {
             var1->unknown_5cc8_ = arg2 ? 3 : 2;
             var2 = 0;

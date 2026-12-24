@@ -26,7 +26,7 @@ extern "C" int func_ov000_0217ab48(void* arg0);
 extern "C" void func_ov000_021718a4(void* arg0);
 extern "C" void func_ov000_0217629c(void* arg0);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_02176e3c(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 
 struct Struct_ov000_0217bdf4_4 {
     char unknown_0_[0x188];
@@ -127,7 +127,7 @@ extern "C" ARM int func_ov000_0217bdf4(Struct_ov000_0217bdf4_3* arg0, int arg1, 
         arg0->unknown_1d_ = -1;
         arg0->unknown_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        func_ov000_02176e3c(data_ov000_02184294.unknown_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.unknown_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_, 0);
     }
     return -1;
 }

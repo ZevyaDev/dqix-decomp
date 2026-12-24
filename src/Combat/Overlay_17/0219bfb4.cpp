@@ -42,11 +42,11 @@ struct Struct_ov017_0219bfb4;
 
 struct Struct_020a83fc_2 {
     char unknown_0_[0x1a];
-    unsigned short unknown_1a_;
-    unsigned short unknown_1c_;
+    unsigned short shipZoneId_1a_;
+    unsigned short shipFeatureId_1c_;
     char unknown_1e_[2];
-    int unknown_20_;
-    int unknown_24_;
+    int shipX_20_;
+    int shipZ_24_;
 };
 
 extern "C" void* func_0202ae18(void);
@@ -96,171 +96,171 @@ static inline unsigned char inline_ov017_0219bfb4(int arg0, int arg1) {
     return arg0 * 4 + arg1;
 }
 
-// USA: func_ov017_0219bfb4
-extern "C" ARM void func_ov017_0219bfb4(int arg0, unsigned short arg1) {
-    GameResources* var0 = GetGameResources();
-    GameState* var1 = GameState::GetInstance();
-    char* var2 = (char*)GetParty_02010828(var1);
-    char* var3 = (char*)GetZoneEntry_0200fd0c(var1);
-    void* var4 = func_0202ae18();
-    char* var5 = (char*)GetZone3D_02012fe4();
-    unsigned char* var6 = (unsigned char*)func_0205ec34();
-    char* var7 = var5 + Enum_ov017_0219bfb4_9196;
-    Queue_0201bdac_2* var8 = (Queue_0201bdac_2*)var0->unknown_ptr_array_36fc[0];
-    unsigned char* var9 = (unsigned char*)var0->unknown_ptr_array_36fc[4];
-    unsigned char* var10 = (unsigned char*)var0->unknown_ptr_array_371c[4];
+// USA: SendPartyToReturnZone_ov017_0219bfb4
+extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned short zoneId) {
+    GameResources* gameResources = GetGameResources();
+    GameState* gameState = GameState::GetInstance();
+    char* party = (char*)GetParty_02010828(gameState);
+    char* zoneEntry = (char*)GetZoneEntry_0200fd0c(gameState);
+    void* wireless = func_0202ae18();
+    char* zone = (char*)GetZone3D_02012fe4();
+    unsigned char* flagManager = (unsigned char*)func_0205ec34();
+    char* activeGrotto = zone + Enum_ov017_0219bfb4_9196;
+    Queue_0201bdac_2* queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
+    unsigned char* zoneLoadTask = (unsigned char*)gameResources->unknown_ptr_array_36fc[4];
+    unsigned char* churchTask = (unsigned char*)gameResources->unknown_ptr_array_371c[4];
     BackgroundLoader::GetInstance()->MaybeFreeAllocations();
 
-    unsigned short var11 = arg1;
-    if (arg1 == 0) {
-        var11 = *(int*)(var2 + 0x2c94);
+    unsigned short returnZoneId = zoneId;
+    if (zoneId == 0) {
+        returnZoneId = *(int*)(party + 0x2c94);
     }
 
-    if (IsLocalWirelessGuest_0202c540(var4)) {
-        func_0206e558(var6);
+    if (IsLocalWirelessGuest_0202c540(wireless)) {
+        func_0206e558(flagManager);
     }
-    if (arg0 == 2) {
-        var7[Enum_ov017_0219bfb4_610] = 0;
+    if (visitType == 2) {
+        activeGrotto[Enum_ov017_0219bfb4_610] = 0;
     }
-    if (arg0 == 2 && IsNotLocalWirelessGuest_0202c508(var4)) {
-        if (func_0206dfb0((int)var6, var6 + 0x8c, 0x2b)) {
-            char var12[0x533];
-            __clear(var12, 0x533);
-            SafeAllocator var13;
-            var13.ResetAllocatorPointer();
-            var13.CreateTypeA(var12, 0x533);
-            char var14[0x10];
-            func_020a8170((Struct_020a8170*)var14);
-            func_020a818c(var14, &var13);
-            func_020a8304(var14);
-            Struct_020a83fc_2* var15 = func_020a83fc((Struct_020a83fc*)var14, var11);
-            if (var15) {
-                *(unsigned short*)(var5 + Enum_ov017_0219bfb4_10118) = var15->unknown_1a_;
-                *(unsigned short*)(var5 + Enum_ov017_0219bfb4_10116) = var15->unknown_1c_;
-                var5[Enum_ov017_0219bfb4_10120] = 0;
-                Vector3i var16 = *(Vector3i*)(var5 + Enum_ov017_0219bfb4_10100);
-                var16.x = var15->unknown_20_;
-                var16.z = var15->unknown_24_;
-                *(Vector3i*)((int*)(var5 + Enum_ov017_0219bfb4_10100)) = *(Vector3i const*)((int*)&var16);
-                func_ov017_021d1a18(var15->unknown_1a_, var15->unknown_1c_, 0, 1);
+    if (visitType == 2 && IsNotLocalWirelessGuest_0202c508(wireless)) {
+        if (func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x2b)) {
+            char buffer[0x533];
+            __clear(buffer, 0x533);
+            SafeAllocator allocator;
+            allocator.ResetAllocatorPointer();
+            allocator.CreateTypeA(buffer, 0x533);
+            char zoomDestinations[0x10];
+            func_020a8170((Struct_020a8170*)zoomDestinations);
+            func_020a818c(zoomDestinations, &allocator);
+            func_020a8304(zoomDestinations);
+            Struct_020a83fc_2* zoomDestination = func_020a83fc((Struct_020a83fc*)zoomDestinations, returnZoneId);
+            if (zoomDestination) {
+                *(unsigned short*)(zone + Enum_ov017_0219bfb4_10118) = zoomDestination->shipZoneId_1a_;
+                *(unsigned short*)(zone + Enum_ov017_0219bfb4_10116) = zoomDestination->shipFeatureId_1c_;
+                zone[Enum_ov017_0219bfb4_10120] = 0;
+                Vector3i shipPosition = *(Vector3i*)(zone + Enum_ov017_0219bfb4_10100);
+                shipPosition.x = zoomDestination->shipX_20_;
+                shipPosition.z = zoomDestination->shipZ_24_;
+                *(Vector3i*)((int*)(zone + Enum_ov017_0219bfb4_10100)) = *(Vector3i const*)((int*)&shipPosition);
+                func_ov017_021d1a18(zoomDestination->shipZoneId_1a_, zoomDestination->shipFeatureId_1c_, 0, 1);
             }
-            var13.Destroy();
+            allocator.Destroy();
         }
-        if (var11 == 0x119a) {
-            *(unsigned short*)(var5 + Enum_ov017_0219bfb4_10164) = 1;
-            *(unsigned short*)(var5 + Enum_ov017_0219bfb4_10166) = 0;
+        if (returnZoneId == 0x119a) {
+            *(unsigned short*)(zone + Enum_ov017_0219bfb4_10164) = 1;
+            *(unsigned short*)(zone + Enum_ov017_0219bfb4_10166) = 0;
             func_ov017_021d1c2c(1, 0);
         }
     }
 
-    if (var9[2] == 0) {
-        InitZoneEntry_02070378(var3);
-        *(unsigned short*)var3 = var11;
-        var3[0xc] = 0;
-        ResetZoneLoadTask_ov017_0219e310(var9, 0);
-        AppendToQueue_020469b4(var8, (QueueNode_0201bdac*)var9);
-    } else if (var9[3] == 0) {
-        InitZoneEntry_02070378(var3);
-        *(unsigned short*)var3 = var11;
-        var3[0xc] = 0;
+    if (zoneLoadTask[2] == 0) {
+        InitZoneEntry_02070378(zoneEntry);
+        *(unsigned short*)zoneEntry = returnZoneId;
+        zoneEntry[0xc] = 0;
+        ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
+        AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)zoneLoadTask);
+    } else if (zoneLoadTask[3] == 0) {
+        InitZoneEntry_02070378(zoneEntry);
+        *(unsigned short*)zoneEntry = returnZoneId;
+        zoneEntry[0xc] = 0;
     }
 
-    func_02017d7c(var5);
-    ((unsigned char*)var3)[0x6e] |= 0x20;
-    for (int var17 = 0; var17 < *(unsigned char*)(var2 + 0xf7c); var17++) {
-        GameObject* var18 = var1->GetPartyMemberByIndex(*(unsigned char*)(var2 + var17 + 0xf78));
-        if (var18) {
-            if (var17 == 0) {
-                ClearFadeInOnMove_02039d58((unsigned char*)var18);
-                var18->obj3D_.SetInheritedAlpha(0x1f);
+    func_02017d7c(zone);
+    ((unsigned char*)zoneEntry)[0x6e] |= 0x20;
+    for (int i = 0; i < *(unsigned char*)(party + 0xf7c); i++) {
+        GameObject* member = gameState->GetPartyMemberByIndex(*(unsigned char*)(party + i + 0xf78));
+        if (member) {
+            if (i == 0) {
+                ClearFadeInOnMove_02039d58((unsigned char*)member);
+                member->obj3D_.SetInheritedAlpha(0x1f);
             } else {
-                SetFadeInOnMove_02039d48((unsigned char*)var18);
-                var18->obj3D_.SetInheritedAlpha(0);
+                SetFadeInOnMove_02039d48((unsigned char*)member);
+                member->obj3D_.SetInheritedAlpha(0);
             }
         }
     }
 
-    if (var10[2] != 0) {
+    if (churchTask[2] != 0) {
         return;
     }
 
-    char* var19 = (char*)GetMessageWindow_020421a0();
-    memset(*(void**)(var19 + Enum_ov017_0219bfb4_92), 0, Enum_ov017_0219bfb4_2400);
-    ResetMessageWindow_02043204(var19);
-    if (func_ov017_0219ff58(var0, 0, 0, 1)) {
-        unsigned char* var20 = (unsigned char*)var0->unknown_ptr_array_3afc[0x14];
-        ResetMenuTask_ov017_021b2174(var20);
-        SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)var20, &data_ov017_021d75d0);
-        SetMenuTaskSetupFunction_ov017_021b2bd0(var20, (int)func_ov004_021689d8, OVERLAY_ID(4));
-        func_ov017_021b2bf4((Struct_0206f81c_3*)var20, 1);
-        func_ov017_021b2c0c((Struct_0206f81c_4*)var20, 1);
-        SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)var20, 0);
-        AppendToQueue_020469b4(var8, (QueueNode_0201bdac*)var20);
+    char* messageWindow = (char*)GetMessageWindow_020421a0();
+    memset(*(void**)(messageWindow + Enum_ov017_0219bfb4_92), 0, Enum_ov017_0219bfb4_2400);
+    ResetMessageWindow_02043204(messageWindow);
+    if (func_ov017_0219ff58(gameResources, 0, 0, 1)) {
+        unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
+        ResetMenuTask_ov017_021b2174(menuTask);
+        SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_ov017_021d75d0);
+        SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
+        func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
+        func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
+        SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
+        AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)menuTask);
         return;
     }
 
     BackgroundLoader::AddLockGlobal();
-    unsigned int var21 = 0;
-    LoadFileIntoMemory(&data_ov017_021d75dc, &g_fileScratchSpace, &var21);
-    if (var21 == 0) {
+    unsigned int fileSize = 0;
+    LoadFileIntoMemory(&data_ov017_021d75dc, &g_fileScratchSpace, &fileSize);
+    if (fileSize == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
 
-    char var22[8];
-    ResetStringList_020727d8((StringList_020727d8*)var22);
-    char var23[8];
-    __clear(var23, 8);
-    short var24 = *(int*)(var2 + 0x2c94);
-    if (arg1 != 0) {
-        var24 = arg1;
+    char stringList[8];
+    ResetStringList_020727d8((StringList_020727d8*)stringList);
+    char messageNumberText[8];
+    __clear(messageNumberText, 8);
+    short stringId = *(int*)(party + 0x2c94);
+    if (zoneId != 0) {
+        stringId = zoneId;
     }
-    int var25 = GetStoryChapter_0201079c((char*)var1);
-    for (int var26 = 0; var26 < 3; var26++) {
-        unsigned char var27 = inline_ov017_0219bfb4(var26, 0);
-        unsigned char var28 = inline_ov017_0219bfb4(var26, 1);
-        char var29[8];
-        __clear(var29, 8);
-        char var30[8];
-        __clear(var30, 8);
-        LoadStringById_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var29, var27);
-        LoadStringById_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var30, var28);
-        int var31 = 0;
-        int var32 = 0;
-        if (CompareStrings_020d3018(var29, &data_ov017_021d75fa)) {
-            var31 = ParseDecimal_02005a94((signed char*)var29);
+    int storyChapter = GetStoryChapter_0201079c((char*)gameState);
+    for (int i = 0; i < 3; i++) {
+        unsigned char firstChapterTextIndex = inline_ov017_0219bfb4(i, 0);
+        unsigned char lastChapterTextIndex = inline_ov017_0219bfb4(i, 1);
+        char firstChapterText[8];
+        __clear(firstChapterText, 8);
+        char lastChapterText[8];
+        __clear(lastChapterText, 8);
+        LoadStringById_02072928(stringList, (Struct_02013fb4*)&g_fileScratchSpace, fileSize, stringId, firstChapterText, firstChapterTextIndex);
+        LoadStringById_02072928(stringList, (Struct_02013fb4*)&g_fileScratchSpace, fileSize, stringId, lastChapterText, lastChapterTextIndex);
+        int firstChapter = 0;
+        int lastChapter = 0;
+        if (CompareStrings_020d3018(firstChapterText, &data_ov017_021d75fa)) {
+            firstChapter = ParseDecimal_02005a94((signed char*)firstChapterText);
         }
-        if (CompareStrings_020d3018(var30, &data_ov017_021d75fa)) {
-            var32 = ParseDecimal_02005a94((signed char*)var30);
+        if (CompareStrings_020d3018(lastChapterText, &data_ov017_021d75fa)) {
+            lastChapter = ParseDecimal_02005a94((signed char*)lastChapterText);
         }
-        int var33 = 0;
-        if (var31 == 0 && var32 == 0) {
-            var33 = 1;
-        } else if (var25 >= var31 && var25 <= var32) {
-            var33 = 1;
+        int isChapterMatched = 0;
+        if (firstChapter == 0 && lastChapter == 0) {
+            isChapterMatched = 1;
+        } else if (storyChapter >= firstChapter && storyChapter <= lastChapter) {
+            isChapterMatched = 1;
         }
-        if (var33) {
-            unsigned char var34;
-            if (var1->IsMorningDayOrEvening()) {
-                var34 = (unsigned int)var26 * 4 + 2;
+        if (isChapterMatched) {
+            unsigned char messageTextIndex;
+            if (gameState->IsMorningDayOrEvening()) {
+                messageTextIndex = (unsigned int)i * 4 + 2;
             } else {
-                var34 = (unsigned int)var26 * 4 + 3;
+                messageTextIndex = (unsigned int)i * 4 + 3;
             }
-            LoadStringById_02072928(var22, (Struct_02013fb4*)&g_fileScratchSpace, var21, var24, var23, var34);
+            LoadStringById_02072928(stringList, (Struct_02013fb4*)&g_fileScratchSpace, fileSize, stringId, messageNumberText, messageTextIndex);
             break;
         }
     }
     BackgroundLoader::RemoveLockGlobal();
 
-    signed char var35 = 1;
-    if (CompareStrings_020d3018(var23, &data_ov017_021d75fa)) {
-        var35 = ParseDecimal_02005a94((signed char*)var23);
+    signed char messageNumber = 1;
+    if (CompareStrings_020d3018(messageNumberText, &data_ov017_021d75fa)) {
+        messageNumber = ParseDecimal_02005a94((signed char*)messageNumberText);
     }
-    if (var35 != 3) {
-        func_ov017_021ba90c((Struct_ov017_0219bfb4*)var10);
-        var10[0x20] = arg0;
-        var10[0x21] = var35;
-        AppendToQueue_020469b4(var8, (QueueNode_0201bdac*)var10);
+    if (messageNumber != 3) {
+        func_ov017_021ba90c((Struct_ov017_0219bfb4*)churchTask);
+        churchTask[0x20] = visitType;
+        churchTask[0x21] = messageNumber;
+        AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)churchTask);
     }
 }
 

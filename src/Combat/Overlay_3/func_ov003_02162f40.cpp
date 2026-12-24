@@ -52,7 +52,7 @@ struct Struct_ov003_02154af4_3 {
     Struct_ov003_0216201c *unknown_324_;
     char unknown_328_[0x464 - 0x328];
 #endif
-    unsigned int unknown_464_;
+    unsigned int flags_464_;
     char unknown_468_[0x470 - 0x468];
     short *unknown_470_;
     short unknown_474_;
@@ -69,8 +69,8 @@ struct Struct_ov003_02154af4_3 {
     unsigned char unknown_49e_;
     signed char unknown_49f_;
     char unknown_4a0_[0x4a3 - 0x4a0];
-    unsigned char unknown_4a3_;
-    unsigned char unknown_4a4_;
+    unsigned char state_4a3_;
+    unsigned char step_4a4_;
 };
 
 static inline Struct_ov003_02162f40 *inline_ov003_02162f40() {
@@ -107,7 +107,7 @@ extern int gSoundEffectManager_02108760;
 
 // USA: func_ov003_02162f40
 extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
-    unsigned char var0 = arg0->unknown_4a4_;
+    unsigned char var0 = arg0->step_4a4_;
     Struct_ov003_0216201c *var1    = arg0->unknown_324_;
 
     if (var0 == 0) {
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
         var1->unknown_36_ = arg0->unknown_490_;
         OpenMenuLayoutWindow_020813ec(var1, arg0->unknown_488_);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) arg0->unknown_308_);
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
     } else if (var0 == 1) {
         arg0->unknown_470_ = &arg0->unknown_490_;
         SetMenuLayoutWindowPalette_02080c68(var1, arg0->unknown_488_, 0);
@@ -131,8 +131,8 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
             Struct_ov003_02162f40_3 *var3  = (Struct_ov003_02162f40_3 *) GetGameResources();
             QueueCompanionCreationTask_ov003_0217e5dc(var3, var2);
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var1);
-            arg0->unknown_4a3_  = 0x10;
-            arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+            arg0->state_4a3_  = 0x10;
+            arg0->step_4a4_ = arg0->step_4a4_ + 1;
         } else {
             if (func_ov003_02160a68(arg0) == 0) {
                 return;
@@ -141,8 +141,8 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
             arg0->unknown_470_ = 0;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var1);
             arg0->unknown_484_  = 2;
-            arg0->unknown_4a3_  = 1;
-            arg0->unknown_4a4_ = 0;
+            arg0->state_4a3_  = 1;
+            arg0->step_4a4_ = 0;
         }
     } else if (var0 == 2) {
         arg0->unknown_488_  = 6;
@@ -167,12 +167,12 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
         OpenMenuLayoutWindow_020813ec(var1, 5);
         func_ov003_02165c9c(arg0);
         func_ov003_02166f80(arg0, arg0->unknown_488_, 1);
-        arg0->unknown_464_ |= 0x780000;
-        if (arg0->unknown_464_ & 1) {
+        arg0->flags_464_ |= 0x780000;
+        if (arg0->flags_464_ & 1) {
             ((Struct_ov003_02162f40_2 *) arg0)->unknown_64_.unknown_400_ |= 0x800000;
         }
-        arg0->unknown_464_ |= 8;
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+        arg0->flags_464_ |= 8;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) arg0->unknown_308_);
         arg0->unknown_470_ = 0;
     } else if (var0 == 3) {
@@ -185,29 +185,29 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
         int var9 = 4;
 #endif
         arg0->unknown_484_  = 0x16;
-        arg0->unknown_4a4_ = 4;
+        arg0->step_4a4_ = 4;
         int var10       = inline_ov003_02162f40()->unknown_f7c_;
         int var11       = func_ov003_02160b84(arg0);
         if (var10 + var11 >= var9) {
             return;
         }
         arg0->unknown_484_  = 0x15;
-        arg0->unknown_4a4_ = 5;
+        arg0->step_4a4_ = 5;
     } else if (var0 == 4) {
         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var1);
-        arg0->unknown_464_ |= 0x80000;
+        arg0->flags_464_ |= 0x80000;
         arg0->unknown_484_  = 2;
-        arg0->unknown_4a3_  = 1;
-        arg0->unknown_4a4_ = 0;
+        arg0->state_4a3_  = 1;
+        arg0->step_4a4_ = 0;
     } else if (var0 == 5) {
         func_ov003_021612c0(arg0);
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
     } else if (var0 == 6) {
         int var12 = func_ov003_02161344(arg0);
         if (var12 != -1) {
             if (var12 == 1) {
                 CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var1);
-                arg0->unknown_464_ |= 0x80000;
+                arg0->flags_464_ |= 0x80000;
 #if defined(jpn)
                 int var13 = 4;
                 if (arg0->unknown_49e_ == 1) {
@@ -219,28 +219,28 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
                 int var14 = inline_ov003_02162f40()->unknown_f7c_;
                 int var15 = func_ov003_02160b84(arg0);
                 if (var14 + var15 < var13) {
-                    arg0->unknown_464_ |= 0xa;
+                    arg0->flags_464_ |= 0xa;
                     arg0->unknown_484_  = 8;
-                    arg0->unknown_4a4_ = 10;
+                    arg0->step_4a4_ = 10;
                 } else {
                     arg0->unknown_484_  = 5;
                     arg0->unknown_486_  = 2;
-                    arg0->unknown_4a3_  = 1;
-                    arg0->unknown_4a4_ = 0;
+                    arg0->state_4a3_  = 1;
+                    arg0->step_4a4_ = 0;
                 }
             }
         } else {
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) var1);
-            arg0->unknown_464_ |= 0x80000;
-            arg0->unknown_464_ |= 8;
+            arg0->flags_464_ |= 0x80000;
+            arg0->flags_464_ |= 8;
             arg0->unknown_484_  = 0x5a;
             arg0->unknown_486_  = 2;
-            arg0->unknown_4a3_  = 1;
-            arg0->unknown_4a4_ = 0;
+            arg0->state_4a3_  = 1;
+            arg0->step_4a4_ = 0;
         }
     } else if (var0 == 7) {
-        arg0->unknown_4a3_  = 7;
-        arg0->unknown_4a4_ = 0;
+        arg0->state_4a3_  = 7;
+        arg0->step_4a4_ = 0;
         RemovePattyMember_02086a04((Party_02086a04 *) inline_ov003_02162f40(), (signed char) arg0->unknown_480_);
     } else if (var0 == 10) {
         if (func_ov003_02166a90(arg0, arg0->unknown_480_) == 0) {
@@ -250,23 +250,23 @@ extern "C" ARM void func_ov003_02162f40(Struct_ov003_02154af4_3 *arg0) {
         if (var16 != NULL) {
             DisablePlayerControl_020397cc((Struct_02018300_3 *) var16, 1);
         }
-        arg0->unknown_4a4_ = 7;
+        arg0->step_4a4_ = 7;
     } else if (var0 == 100) {
         func_ov003_021612c0(arg0);
-        arg0->unknown_4a4_ = 101;
+        arg0->step_4a4_ = 101;
     } else if (var0 == 101) {
         int var17 = func_ov003_02161344(arg0);
         if (var17 != -1) {
             if (var17 == 1) {
                 arg0->unknown_484_  = 0x13;
-                arg0->unknown_464_ |= 2;
-                arg0->unknown_4a4_ = 0;
+                arg0->flags_464_ |= 2;
+                arg0->step_4a4_ = 0;
             }
         } else {
             arg0->unknown_484_  = 0x12;
             arg0->unknown_486_  = 2;
-            arg0->unknown_4a3_  = 1;
-            arg0->unknown_4a4_ = 0;
+            arg0->state_4a3_  = 1;
+            arg0->step_4a4_ = 0;
         }
     }
 }

@@ -86,7 +86,7 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
     var7.unknown_4_ = 0;
     for (int var8 = 0; var8 < 4; ++var8) {
         Struct_020236dc_5* var9 = (Struct_020236dc_5*)GetPartyMemberBaseByIndex_0200ff1c(var0, var8);
-        if (!var9 || !(var9->unknown_18c_ & 8)) continue;
+        if (!var9 || !(var9->memberFlags_18c_ & 8)) continue;
         if (GetCompanionByIndex_0200ff58(var0, var8)) {
             unsigned char var10 = 0;
             unsigned short var11 = var3->unknown_4_;
@@ -104,7 +104,7 @@ extern "C" ARM int func_020236dc(Struct_020236dc* arg0, unsigned char* arg1, Vec
         ++var7.unknown_4_;
         var13->unknown_11_ = var9->unknown_1b2_ && !func_02046708(var5, 0x80000) ? 1 : 0;
         var13->unknown_12_ = var2 ? var2->obj3D_.GetField06() == var9->obj3D_.GetField06() : 0;
-        if (var9->unknown_18c_ & 0x10) {
+        if (var9->memberFlags_18c_ & 0x10) {
             GetPartyMemberMinimapMarkerPosition_02053f58((Struct_020236dc_7*)var9, &var13->unknown_0_.x, &var13->unknown_0_.z);
             var13->unknown_10_ = GetPartyMemberMinimapZoneGroupNumber_02053f74(var9);
             var13->unknown_f_ = arg1[var13->unknown_10_];

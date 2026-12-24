@@ -5,7 +5,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" float GetEquipmentEvasionChance_02084f58(void* memberData);
 extern "C" int GetSkillWeaponEvasionBonus_02085c08(unsigned char* memberData);
@@ -32,7 +32,7 @@ struct Struct_ov000_02156270 {
 // USA: GetCombatantEvasionChance_ov000_02156270
 extern "C" ARM float GetCombatantEvasionChance_ov000_02156270(struct Struct_ov000_02156270* battle, int combatantIndex) {
     float evasionChance;
-    if (func_ov000_0215fc60((char*)battle) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
         return 0.0f;
     }
     GameState* gameState = GameState::GetInstance();

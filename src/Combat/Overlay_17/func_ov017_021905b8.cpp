@@ -24,7 +24,7 @@ struct Struct_0207958c;
 
 extern "C" LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" void func_0207dba8(void* arg0);
-extern "C" void func_ov017_02190264(void* arg0, int arg1);
+extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
 extern "C" void func_ov000_0215fb04(void* arg0, int arg1);
 extern "C" void func_ov017_02192654(int arg0, int arg1, int arg2);
 extern "C" void* func_ov017_021b8468(void* battleManager);
@@ -50,25 +50,25 @@ extern "C" unsigned short func_ov017_021b8480(void* arg0);
 
 struct Struct_ov017_021905b8 {
     char unknown_0_[6];
-    signed char unknown_6_;
-    unsigned char unknown_7_;
-    unsigned char unknown_8_;
-    signed char unknown_9_;
+    signed char senderId_6_;
+    unsigned char isReceiving_7_;
+    unsigned char byteOffset_8_;
+    signed char recordIndex_9_;
 };
 
 struct Struct_ov017_021905b8_2 {
     char unknown_0_[0x16a];
-    unsigned short unknown_16a_;
+    unsigned short id_16a_;
 };
 
 struct Struct_ov017_021905b8_3 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
 };
 
 struct Struct_ov017_021905b8_4 {
     char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short battleId_8_;
 };
 
 struct Struct_ov017_021905b8_5 {
@@ -77,79 +77,79 @@ struct Struct_ov017_021905b8_5 {
 #else
     char unknown1_0_[0xea8];
 #endif
-    int unknown_ea8_;
+    int state_ea8_;
 };
 
-// USA: func_ov017_021905b8
-extern "C" ARM void func_ov017_021905b8(GameResources* arg0, int arg1, int arg2) {
-    GameState* var0 = GameState::GetInstance();
-    LocalWireless_0202b2f0* var1 = func_0202ae18();
-    if (arg1 <= 0) {
+// USA: RemovePlayerFromSession_ov017_021905b8
+extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameResources, int playerIndex, int isJoinCleared) {
+    GameState* gameState = GameState::GetInstance();
+    LocalWireless_0202b2f0* wireless = func_0202ae18();
+    if (playerIndex <= 0) {
         return;
     }
-    if (arg1 == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var1) || arg1 == GetOwnPartyLeaderObjectIndex_020100b0(var0) ||
-        arg1 == GetProtagonistObjectIndex_020100a8(var0)) {
-        func_0202c600(var1, arg1);
-        func_0202c718(var1, arg1);
+    if (playerIndex == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) || playerIndex == GetOwnPartyLeaderObjectIndex_020100b0(gameState) ||
+        playerIndex == GetProtagonistObjectIndex_020100a8(gameState)) {
+        func_0202c600(wireless, playerIndex);
+        func_0202c718(wireless, playerIndex);
         return;
     }
 
-    Struct_0207da94* var2 = GetBattleJoinTable_0207d78c();
-    func_0207dba8(var2);
-    func_ov017_0218d500(arg0);
-    func_0202c600(var1, arg1);
-    func_0202c718(var1, arg1);
-    if (arg2) {
-        RemoveLocalWirelessPlayer_0202c21c(var1, arg1);
+    Struct_0207da94* battleJoinTable = GetBattleJoinTable_0207d78c();
+    func_0207dba8(battleJoinTable);
+    func_ov017_0218d500(gameResources);
+    func_0202c600(wireless, playerIndex);
+    func_0202c718(wireless, playerIndex);
+    if (isJoinCleared) {
+        RemoveLocalWirelessPlayer_0202c21c(wireless, playerIndex);
     }
-    func_ov017_02190264(arg0, arg1);
-    func_0207da94(var2, (unsigned char)arg1);
+    RemovePartyMember_ov017_02190264(gameResources, playerIndex);
+    func_0207da94(battleJoinTable, (unsigned char)playerIndex);
 
 #if defined(jpn)
-    Struct_ov017_021905b8* var3 = (Struct_ov017_021905b8*)((char*)var0 + 0x7280);
+    Struct_ov017_021905b8* receiveSlot = (Struct_ov017_021905b8*)((char*)gameState + 0x7280);
 #else
-    Struct_ov017_021905b8* var3 = (Struct_ov017_021905b8*)((char*)var0 + 0x74c0);
+    Struct_ov017_021905b8* receiveSlot = (Struct_ov017_021905b8*)((char*)gameState + 0x74c0);
 #endif
-    for (int var4 = 0; var4 < 3; var4++, var3++) {
-        if (var3->unknown_6_ == arg1) {
-            VectorizedMemset(var3, 0, 6);
-            var3->unknown_6_ = -1;
-            var3->unknown_7_ = 0;
-            var3->unknown_8_ = 0;
-            var3->unknown_9_ = -1;
+    for (int i = 0; i < 3; i++, receiveSlot++) {
+        if (receiveSlot->senderId_6_ == playerIndex) {
+            VectorizedMemset(receiveSlot, 0, 6);
+            receiveSlot->senderId_6_ = -1;
+            receiveSlot->isReceiving_7_ = 0;
+            receiveSlot->byteOffset_8_ = 0;
+            receiveSlot->recordIndex_9_ = -1;
             break;
         }
     }
 
-    func_020e3544(GetWirelessLockTable_020e2ff8(), arg1);
+    func_020e3544(GetWirelessLockTable_020e2ff8(), playerIndex);
 
-    Struct_ov017_021905b8_3* var5 = (Struct_ov017_021905b8_3*)arg0->unknown_ptr_3718;
-    if (var5->unknown_2_ != 0) {
-        void* var6 = GetBattle_ov017_021b8470(var5);
-        if (var6 != NULL) {
-            func_ov000_0215fb04(var6, arg1);
+    Struct_ov017_021905b8_3* battleManager = (Struct_ov017_021905b8_3*)gameResources->unknown_ptr_3718;
+    if (battleManager->isQueued_2_ != 0) {
+        void* battle = GetBattle_ov017_021b8470(battleManager);
+        if (battle != NULL) {
+            func_ov000_0215fb04(battle, playerIndex);
         }
     }
 
-    for (int var7 = 0; var7 < 0x30; var7++) {
-        Struct_ov017_021905b8_2* var8 = (Struct_ov017_021905b8_2*)var0->GetMaybeFieldMonsterByIndex(var7 + 0x70);
-        if (var8 != NULL && func_0207959c((Struct_0207959c*)var8, arg1)) {
-            int var9;
-            Struct_ov017_021905b8_3* var10 = (Struct_ov017_021905b8_3*)arg0->unknown_ptr_3718;
-            var9 = 1;
-            if (var10->unknown_2_ != 0 && func_ov017_021b8480(var10) == 0) {
-                Struct_ov017_021905b8_4* var11 = (Struct_ov017_021905b8_4*)func_ov017_021b8478(var10);
-                if (var11 != NULL && var11->unknown_8_ == var8->unknown_16a_) {
-                    Struct_ov017_021905b8_5* var12 = (Struct_ov017_021905b8_5*)func_ov017_021b8468(var10);
-                    if (var12 != NULL && var12->unknown_ea8_ == 7) {
-                        var9 = 0;
+    for (int i = 0; i < 0x30; i++) {
+        Struct_ov017_021905b8_2* fieldMonster = (Struct_ov017_021905b8_2*)gameState->GetMaybeFieldMonsterByIndex(i + 0x70);
+        if (fieldMonster != NULL && func_0207959c((Struct_0207959c*)fieldMonster, playerIndex)) {
+            int isDespawnAllowed;
+            Struct_ov017_021905b8_3* currentBattleManager = (Struct_ov017_021905b8_3*)gameResources->unknown_ptr_3718;
+            isDespawnAllowed = 1;
+            if (currentBattleManager->isQueued_2_ != 0 && func_ov017_021b8480(currentBattleManager) == 0) {
+                Struct_ov017_021905b8_4* battleSetup = (Struct_ov017_021905b8_4*)func_ov017_021b8478(currentBattleManager);
+                if (battleSetup != NULL && battleSetup->battleId_8_ == fieldMonster->id_16a_) {
+                    Struct_ov017_021905b8_5* battleScene = (Struct_ov017_021905b8_5*)func_ov017_021b8468(currentBattleManager);
+                    if (battleScene != NULL && battleScene->state_ea8_ == 7) {
+                        isDespawnAllowed = 0;
                     }
                 }
             }
-            func_ov017_02192654(GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var1), var8->unknown_16a_, var9);
-            func_0207958c((Struct_0207958c*)var8);
+            func_ov017_02192654(GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless), fieldMonster->id_16a_, isDespawnAllowed);
+            func_0207958c((Struct_0207958c*)fieldMonster);
         }
     }
 
-    func_020e3b08(GetEventSyncTable_020e3808(), arg1);
+    func_020e3b08(GetEventSyncTable_020e3808(), playerIndex);
 }

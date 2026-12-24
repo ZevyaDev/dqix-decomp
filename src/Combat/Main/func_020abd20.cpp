@@ -13,7 +13,7 @@
 
 
 extern "C" void* GetZone3D_02012fe4();
-extern "C" int func_020aaf84(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" void* func_0205ec34();
 extern "C" void func_020a9a50(void* arg0, char* arg1, int arg2);
 extern "C" void func_020a9ba4(void* arg0);
@@ -35,7 +35,7 @@ extern "C" ARM int func_020abd20() {
 #endif
     var0->unknown_5cc8_ = 0;
     char var2[8];
-    if (func_020aaf84(var2, 0, 0, 1) == 0) {
+    if (LoadSaveData_020aaf84(var2, 0, 0, 1) == 0) {
         RequestErrorScreen_02011544((struct Struct_02011544*)var0);
         return 0;
     }

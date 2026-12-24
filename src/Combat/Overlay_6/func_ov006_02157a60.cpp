@@ -37,7 +37,7 @@ extern "C" void func_ov006_02157c78(Struct_ov006_02157a60_2*);
 
 struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 };
 
 class GameObject {
@@ -233,7 +233,7 @@ extern "C" ARM void func_ov006_02157a60(KrakPotMenu_ov006_02157a60* arg0)
     arg0->unknown_394_ = 0;
     arg0->protagonistGender_396_ = 0;
     arg0->bgSpriteIndex_397_ = 0;
-    arg0->protagonistGender_396_ = GameState::GetInstance()->GetProtagonist()->unknown_150_->unknown_49c_0_;
+    arg0->protagonistGender_396_ = GameState::GetInstance()->GetProtagonist()->unknown_150_->gender_49c_0_;
     arg0->textSoundType_39c_ = 0;
     arg0->hasTextSound_3a4_ = 1;
     arg0->textSoundTimer_3a8_ = 0;

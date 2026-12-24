@@ -15,7 +15,7 @@ struct LocalWireless_0202b2f0;
 extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
-extern "C" void func_ov017_021905b8(void* arg0, int arg1, int arg2);
+extern "C" void RemovePlayerFromSession_ov017_021905b8(void* gameResources, int playerIndex, int isJoinCleared);
 
 // USA: RemoveDepartedPlayer_ov017_02195658
 extern "C" ARM int RemoveDepartedPlayer_ov017_02195658(unsigned char* gameResources) {
@@ -34,7 +34,7 @@ extern "C" ARM int RemoveDepartedPlayer_ov017_02195658(unsigned char* gameResour
         }
         if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, i) != 0) isRemoving = 1;
         if (isRemoving != 0) {
-            func_ov017_021905b8(gameResources, i, isJoinCleared);
+            RemovePlayerFromSession_ov017_021905b8(gameResources, i, isJoinCleared);
             if (isJoinCleared != 0) {
                 unsigned char* clearedJoinRecord = *(unsigned char**)(gameResources + 0x4000 + Enum_ov017_02195658_1052);
                 if (clearedJoinRecord[0] != 0 && clearedJoinRecord[2] == i) {

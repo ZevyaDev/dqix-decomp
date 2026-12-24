@@ -2,9 +2,9 @@
 
 struct Struct_02074060 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_[3];
-    unsigned short unknown_8_[3];
-    unsigned short unknown_e_;
+    unsigned short monsterIds_2_[3];
+    unsigned short monsterCounts_8_[3];
+    unsigned short battleMusicIndex_e_;
     unsigned short unknown_10_;
     unsigned short unknown_12_;
 };

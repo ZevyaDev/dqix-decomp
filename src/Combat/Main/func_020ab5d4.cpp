@@ -18,7 +18,7 @@
 
 
 
-extern "C" int func_020aaf84(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" void func_020a93e0(char* arg0);
 extern "C" void* func_0205ec34(void);
 extern "C" int func_020a9a50(void* arg0, char* arg1, int arg2);
@@ -74,7 +74,7 @@ struct Struct_020ab5d4_4 {
 };
 
 extern "C" ARM int func_020ab5d4(void* arg0, int arg1, int arg2, void* arg3) {
-    if (func_020aaf84(arg0, 0, 0, 1) == 0) {
+    if (LoadSaveData_020aaf84(arg0, 0, 0, 1) == 0) {
         return 0;
     }
     BackgroundLoader::AddLockGlobal();
@@ -115,7 +115,7 @@ extern "C" ARM int func_020ab5d4(void* arg0, int arg1, int arg2, void* arg3) {
 }
 #else
 extern "C" ARM int func_020ab5d4(void* arg0, int arg1, int arg2, void* arg3) {
-    if (func_020aaf84(arg0, 0, 0, 1) == 0) {
+    if (LoadSaveData_020aaf84(arg0, 0, 0, 1) == 0) {
         return 0;
     }
     BackgroundLoader::AddLockGlobal();

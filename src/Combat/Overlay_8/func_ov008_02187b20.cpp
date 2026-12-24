@@ -91,7 +91,7 @@ struct Struct_ov008_02187278 {
     unsigned int unknown_12_7_ : 7;
     unsigned int unknown_13_6_ : 2;
     short unknown_14_;
-    unsigned char unknown_16_0_ : 1;
+    unsigned char gender_16_0_ : 1;
     unsigned char unknown_16_1_ : 4;
     unsigned char unknown_16_5_ : 3;
     unsigned char unknown_17_;

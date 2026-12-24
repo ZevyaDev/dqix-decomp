@@ -75,7 +75,7 @@ enum { Enum_02037d88_0 = 0, Enum_02037d88_0_2 = 0, Enum_02037d88_0_3 = 0,
 
 struct Struct_02037d88_5 {
     char unknown_0_[0x9b1 - Enum_02037d88_0_3];
-    unsigned char unknown_9b1_;
+    unsigned char isFrameVisible_9b1_;
 };
 struct Struct_02037d88_6 {
     char unknown_0_[0x1000];
@@ -84,148 +84,148 @@ struct Struct_02037d88_6 {
 
 struct Struct_02037d88_7 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0x44 - 6];
-    int unknown_44_[3];
+    int position_44_[3];
     char unknown_50_[0x54 - 0x50];
-    int unknown_54_;
+    int rotationY_54_;
     char unknown_58_[0xb2 - 0x58];
-    short unknown_b2_;
-    short unknown_b4_;
+    short moveSpeed_b2_;
+    short maxMoveSpeed_b4_;
     char unknown_b6_[0xc2 - 0xb6];
     unsigned char unknown_c2_0_ : 5;
-    unsigned char unknown_c2_5_ : 1;
+    unsigned char isInBattle_c2_5_ : 1;
     unsigned char unknown_c2_6_ : 2;
     char unknown_c3_[0x130 - 0xc3];
-    void* unknown_130_;
+    void* pStatus_130_;
     char unknown_134_[0x1ce - Enum_02037d88_0 - 0x134];
-    unsigned char unknown_1ce_;
+    unsigned char flags_1ce_;
     char unknown_1cf_[0x260 - 0x1cf];
-    int unknown_260_;
+    int gestureDirection_260_;
 };
 
-// USA: func_02037d88
-extern "C" ARM void func_02037d88(struct Struct_02037d88_7* arg0) {
-    void* var0 = GameState::GetInstance();
+// USA: UpdateFieldPartyMember_02037d88
+extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* partyMember) {
+    void* gameState = GameState::GetInstance();
     func_0202ae18();
-    unsigned char* var1 = (unsigned char*)((int)GetGameResources());
+    unsigned char* gameResources = (unsigned char*)((int)GetGameResources());
 
-    int var2 = (arg0->unknown_1ce_ & 4) != 0;
-    if (var2) {
-        if (arg0->unknown_b2_ > 0) {
-            arg0->unknown_1ce_ &= ~4;
-            ((Object3D*)((struct Struct_02037d88_8*)arg0))->SetInheritedAlpha(0);
-            ((Object3D*)((struct Struct_02037d88_9*)arg0))->TransitionInheritedAlpha(0x1f, 0x64);
+    int isFadeInOnMove = (partyMember->flags_1ce_ & 4) != 0;
+    if (isFadeInOnMove) {
+        if (partyMember->moveSpeed_b2_ > 0) {
+            partyMember->flags_1ce_ &= ~4;
+            ((Object3D*)((struct Struct_02037d88_8*)partyMember))->SetInheritedAlpha(0);
+            ((Object3D*)((struct Struct_02037d88_9*)partyMember))->TransitionInheritedAlpha(0x1f, 0x64);
         }
     }
-    func_02039df4((struct Struct_02037d88_10*)arg0);
+    func_02039df4((struct Struct_02037d88_10*)partyMember);
 
-    if (arg0->unknown_4_ == 0xce) {
-        *(int*)((char*)var0 + 0x7f5c - Enum_02037d88_0_2) = arg0->unknown_54_;
-        *(Vector3i*)((int*)((char*)var0 + 0x7f60 - Enum_02037d88_0_2)) = *(Vector3i const*)arg0->unknown_44_;
+    if (partyMember->objectIndex_4_ == 0xce) {
+        *(int*)((char*)gameState + 0x7f5c - Enum_02037d88_0_2) = partyMember->rotationY_54_;
+        *(Vector3i*)((int*)((char*)gameState + 0x7f60 - Enum_02037d88_0_2)) = *(Vector3i const*)partyMember->position_44_;
     }
 
     {
-        char* var3 = (char*)arg0 + 0x100;
-        signed char var4 = ((signed char*)var3)[0xc9 - Enum_02037d88_0];
-        if (var4 != 0) {
-            func_02052ae8((struct Struct_02037d88_11*)arg0);
-            func_020391ac(arg0);
+        char* partyMemberBytes = (char*)partyMember + 0x100;
+        signed char followLineIndex = ((signed char*)partyMemberBytes)[0xc9 - Enum_02037d88_0];
+        if (followLineIndex != 0) {
+            func_02052ae8((struct Struct_02037d88_11*)partyMember);
+            func_020391ac(partyMember);
             return;
         }
     }
 
     {
-        void* var5 = GameState::GetInstance();
-        void* var6 = func_020100bc((GameState*)var5);
-        void* var7 = GetZone3D_02012fe4();
-        int* var8 = (int*)arg0->unknown_130_;
+        void* gameState = GameState::GetInstance();
+        void* camera = func_020100bc((GameState*)gameState);
+        void* zone = GetZone3D_02012fe4();
+        int* status = (int*)partyMember->pStatus_130_;
 
-        if ((*var8 & 1) != 0
-            || IsPerformingGesture_020535c8((signed char*)arg0) != 0
-            || *(int*)((char*)var7 + Enum_02037d88_1060) != 0
-            || var6 == 0
-            || arg0->unknown_c2_5_) {
-            func_02052ae8((struct Struct_02037d88_11*)arg0);
+        if ((*status & 1) != 0
+            || IsPerformingGesture_020535c8((signed char*)partyMember) != 0
+            || *(int*)((char*)zone + Enum_02037d88_1060) != 0
+            || camera == 0
+            || partyMember->isInBattle_c2_5_) {
+            func_02052ae8((struct Struct_02037d88_11*)partyMember);
             return;
         }
 
         {
-            short var9 = arg0->unknown_b4_;
-            func_02052ae8((struct Struct_02037d88_11*)arg0);
-            arg0->unknown_b4_ = var9;
+            short maxMoveSpeed = partyMember->maxMoveSpeed_b4_;
+            func_02052ae8((struct Struct_02037d88_11*)partyMember);
+            partyMember->maxMoveSpeed_b4_ = maxMoveSpeed;
         }
 
-        unsigned int* var10 = (unsigned int*)(var1 + Enum_02037d88_16384);
-        int var11 = *(int*)((char*)var10 + Enum_02037d88_128);
-        unsigned int* var12 = (unsigned int*)(var1 + 0x3000);
-        void* var13 = *(void**)((char*)var12 + Enum_02037d88_1788);
+        unsigned int* gestureMenuResourceWords = (unsigned int*)(gameResources + Enum_02037d88_16384);
+        int isGestureMenuActive = *(int*)((char*)gestureMenuResourceWords + Enum_02037d88_128);
+        unsigned int* queueResourceWords = (unsigned int*)(gameResources + 0x3000);
+        void* queue = *(void**)((char*)queueResourceWords + Enum_02037d88_1788);
 
-        if (var11 != 0
-            && func_ov017_0219a370(var1) != 0
-            && IsQueueEmpty_02046b08((void**)var13) != 0
+        if (isGestureMenuActive != 0
+            && func_ov017_0219a370(gameResources) != 0
+            && IsQueueEmpty_02046b08((void**)queue) != 0
             && g_keyManager.TestKeysHeld(2) != 0
-            && func_0203402c((struct Struct_0203402c*)arg0) == 0
-            && ((struct Struct_02037d88_6*)GetMessageWindow_020421a0())->unknown_1000_.unknown_9b1_ == 0) {
+            && func_0203402c((struct Struct_0203402c*)partyMember) == 0
+            && ((struct Struct_02037d88_6*)GetMessageWindow_020421a0())->unknown_1000_.isFrameVisible_9b1_ == 0) {
 
-            unsigned char* var14 = (unsigned char*)GetParty_02010828((GameState*)var5);
+            unsigned char* party = (unsigned char*)GetParty_02010828((GameState*)gameState);
 
-            void* var15 = GameState::GetInstance();
-            short var16 = arg0->unknown_4_;
-            unsigned char var17 = GetOwnPartyLeaderObjectIndex_020100b0((GameState*)var15);
-            if (var17 == var16) {
-                int var18 = GetFollowCamera_020100f8((char*)var15);
-                if (var18 != 0) {
-                    if (func_ov017_0219a370(var1) != 0) {
-                        if (StartFollowCameraZoomIn_020a2c70((struct FollowCamera_02037d88_12*)var18) != 0) {
-                            SetFlags04((GameResources*)var1, 0x80);
+            void* gameState = GameState::GetInstance();
+            short objectIndex = partyMember->objectIndex_4_;
+            unsigned char ownPartyLeaderObjectIndex = GetOwnPartyLeaderObjectIndex_020100b0((GameState*)gameState);
+            if (ownPartyLeaderObjectIndex == objectIndex) {
+                int camera = GetFollowCamera_020100f8((char*)gameState);
+                if (camera != 0) {
+                    if (func_ov017_0219a370(gameResources) != 0) {
+                        if (StartFollowCameraZoomIn_020a2c70((struct FollowCamera_02037d88_12*)camera) != 0) {
+                            SetFlags04((GameResources*)gameResources, 0x80);
                         }
                     }
                 }
             }
 
-            int var19 = 0;
+            int isGestureStarted = 0;
             if (g_keyManager.TestKeysPressed(0x40)) {
-                signed char var20 = var14[0x2c8d];
-                var19 = func_02052e44((struct Struct_02037d88*)arg0, var20);
-                arg0->unknown_260_ = 0;
+                signed char gestureId = party[0x2c8d];
+                isGestureStarted = func_02052e44((struct Struct_02037d88*)partyMember, gestureId);
+                partyMember->gestureDirection_260_ = 0;
             } else if (g_keyManager.TestKeysPressed(0x10)) {
-                signed char var21 = var14[0x2c8f];
-                var19 = func_02052e44((struct Struct_02037d88*)arg0, var21);
-                arg0->unknown_260_ = 2;
+                signed char gestureId = party[0x2c8f];
+                isGestureStarted = func_02052e44((struct Struct_02037d88*)partyMember, gestureId);
+                partyMember->gestureDirection_260_ = 2;
             } else if (g_keyManager.TestKeysPressed(0x20)) {
-                signed char var22 = var14[0x2c8e];
-                var19 = func_02052e44((struct Struct_02037d88*)arg0, var22);
-                arg0->unknown_260_ = 1;
+                signed char gestureId = party[0x2c8e];
+                isGestureStarted = func_02052e44((struct Struct_02037d88*)partyMember, gestureId);
+                partyMember->gestureDirection_260_ = 1;
             } else if (g_keyManager.TestKeysPressed(0x80)) {
-                var19 = func_02052f44((struct Struct_02037d88_2*)arg0, (signed char*)(var14 + 0x2c90), 4);
-                arg0->unknown_260_ = 3;
+                isGestureStarted = func_02052f44((struct Struct_02037d88_2*)partyMember, (signed char*)(party + 0x2c90), 4);
+                partyMember->gestureDirection_260_ = 3;
             }
 
-            if (var19 != 0) {
-                char var23[0xb0];
-                GetBattleRecords_020ac4c0(var23);
-                func_020a06b0((struct Struct_02037d88_3*)var23, 1);
-                func_020a0140((struct Struct_02037d88_4*)(var23 + 0x68), 1);
-                SetBattleRecords_020ac494(var23);
+            if (isGestureStarted != 0) {
+                char records[0xb0];
+                GetBattleRecords_020ac4c0(records);
+                func_020a06b0((struct Struct_02037d88_3*)records, 1);
+                func_020a0140((struct Struct_02037d88_4*)(records + 0x68), 1);
+                SetBattleRecords_020ac494(records);
                 return;
             }
         } else {
-            void* var24 = GameState::GetInstance();
-            short var25 = arg0->unknown_4_;
-            unsigned char var26 = GetOwnPartyLeaderObjectIndex_020100b0((GameState*)var24);
-            if (var26 == var25) {
-                int var27 = GetFollowCamera_020100f8((char*)var24);
-                if (var27 != 0) {
-                    unsigned char* var28 = (unsigned char*)var27 + 0x2c4;
-                    if (var28 != 0) {
-                        unsigned char var29 = var28[0];
-                        if (var29 == 1) {
-                            StartFollowCameraZoomOut_020a2c8c((unsigned char*)var27);
-                        } else if (var29 == 2) {
-                            short var30 = *(short*)(var28 + 2);
-                            if (var30 < 0x199) {
-                                ClearFlags04((GameResources*)var1, 0x80);
+            void* gameState = GameState::GetInstance();
+            short objectIndex = partyMember->objectIndex_4_;
+            unsigned char ownPartyLeaderObjectIndex = GetOwnPartyLeaderObjectIndex_020100b0((GameState*)gameState);
+            if (ownPartyLeaderObjectIndex == objectIndex) {
+                int camera = GetFollowCamera_020100f8((char*)gameState);
+                if (camera != 0) {
+                    unsigned char* zoom = (unsigned char*)camera + 0x2c4;
+                    if (zoom != 0) {
+                        unsigned char zoomState = zoom[0];
+                        if (zoomState == 1) {
+                            StartFollowCameraZoomOut_020a2c8c((unsigned char*)camera);
+                        } else if (zoomState == 2) {
+                            short zoomAmount = *(short*)(zoom + 2);
+                            if (zoomAmount < 0x199) {
+                                ClearFlags04((GameResources*)gameResources, 0x80);
                             }
                         }
                     }
@@ -233,11 +233,11 @@ extern "C" ARM void func_02037d88(struct Struct_02037d88_7* arg0) {
             }
         }
 
-        arg0->unknown_260_ = -1;
-        if (((Object3D*)arg0)->GetFlag(0x1000000) == 0) {
-            func_02038138(arg0);
+        partyMember->gestureDirection_260_ = -1;
+        if (((Object3D*)partyMember)->GetFlag(0x1000000) == 0) {
+            func_02038138(partyMember);
         }
-        func_02038598(arg0);
+        func_02038598(partyMember);
     }
 }
 

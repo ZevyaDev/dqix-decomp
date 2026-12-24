@@ -51,7 +51,7 @@ Struct_ov000_0215a23c_3* GetEnemyByIndex_0200fea4(GameState* gameState, int inde
 Struct_ov000_0215a23c_2* func_02053c6c(Struct_ov000_0215a23c_3* gameObject);
 }
 
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int func_02085230(unsigned char* arg0);
 extern "C" int func_ov000_02158324(GameObject* arg0);
 extern "C" int func_ov000_0215830c(GameObject* arg0);
@@ -74,7 +74,7 @@ static inline Struct_ov000_0215a23c_3* inline_ov000_0215a23c(int arg0) {
 
 // USA: func_ov000_0215a23c
 extern "C" ARM void func_ov000_0215a23c(void* arg0) {
-    if (func_ov000_0215fc60((char*)arg0) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
         return;
     }
     GameState* var0 = GameState::GetInstance();

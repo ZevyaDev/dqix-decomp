@@ -86,7 +86,7 @@ extern "C" void func_ov017_02191fec(GameResources*, int);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void RestartMapDisplay_020dc2d0(int);
-extern "C" void func_ov017_02190264(GameResources*, int);
+extern "C" void RemovePartyMember_ov017_02190264(GameResources*, int);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources*, int, int, int, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void EnableCameraTurning_020a27ac(void*);
@@ -187,7 +187,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     }
     eventTask->unknown_ff_ = 1;
     for (int i = 0; i < 4; i++) {
-        if (eventTask->unknown_174_ & (1 << i)) func_ov017_02190264(gameResources, i);
+        if (eventTask->unknown_174_ & (1 << i)) RemovePartyMember_ov017_02190264(gameResources, i);
         if (eventTask->unknown_175_ & (1 << i)) QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, i, 0, 0, 1);
     }
     if (currentLeader) EnablePlayerControl_020397c0(currentLeader);

@@ -134,7 +134,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" void func_020a818c(void* arg0, void* arg1);
 extern "C" void func_020a8304(void* arg0);
-extern "C" int func_ov017_021ab860(signed char arg0, int arg1);
+extern "C" int StartEvac_ov017_021ab860(signed char userObjectIndex, int isWholeParty);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void func_ov002_021536e0(void* arg0);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
@@ -231,7 +231,7 @@ extern "C" ARM void func_ov002_02157634(struct Struct_ov002_02157634_2* arg0) {
             arg0->activeWindowId_1bb8_ = Enum_ov002_02157634_38;
             arg0->nextWindowId_1bbc_ = 5;
             {
-                unsigned int var11 = func_ov017_021ab860(arg0->holderIndex_1c20_, 1);
+                unsigned int var11 = StartEvac_ov017_021ab860(arg0->holderIndex_1c20_, 1);
                 if (var11 <= 1) {
                     arg0->messageId_1c28_ = 0x7936;
                     arg0->hasPendingMessage_248a_ = 1;

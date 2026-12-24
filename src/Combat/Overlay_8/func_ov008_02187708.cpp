@@ -11,7 +11,7 @@ extern unsigned char g_fileScratchSpace[0x30000];
 struct Struct_ov008_02187278 {
     char unknown_0_[0x14];
     short unknown_14_;
-    unsigned char unknown_16_0_ : 1;
+    unsigned char gender_16_0_ : 1;
 };
 
 struct Struct_ov008_021842a0_2 {
@@ -26,7 +26,7 @@ struct Struct_ov008_021842a0_2 {
 
 struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
     char unknown_49d_[0x8b8 - 0x49d];
     int unknown_8b8_;
 };
@@ -85,7 +85,7 @@ static inline bool inline_ov008_02187708_2(const Struct_ov008_021842a0_2* arg0)
 
 static inline unsigned int inline_ov008_02187708_3(const Struct_ov008_021842a0_2* arg0)
 {
-    return arg0->unknown_b30_->unknown_16_0_;
+    return arg0->unknown_b30_->gender_16_0_;
 }
 
 // JPN: func_ov008_02187708
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
         {
             if (var3 <= 0)
                 var3 = 700 + var10->unknown_144_->unknown_8b8_;
-            var5 = var10->unknown_144_->unknown_49c_0_;
+            var5 = var10->unknown_144_->gender_49c_0_;
             SetMessageString_02046574(var1, 1, var10->unknown_134_);
         }
     }
@@ -196,7 +196,7 @@ struct Struct_ov008_02187278 {
     unsigned int unknown_12_7_ : 7;
     unsigned int unknown_13_6_ : 2;
     short unknown_14_;
-    unsigned char unknown_16_0_ : 1;
+    unsigned char gender_16_0_ : 1;
     unsigned char unknown_16_1_ : 4;
     unsigned char unknown_16_5_ : 3;
     unsigned char unknown_17_;
@@ -278,7 +278,7 @@ struct Struct_ov008_021842a0_2 {
 
 struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
     char unknown_49d_[0x950 - 0x49d];
     int unknown_950_;
 };
@@ -376,11 +376,11 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
             {
                 Struct_ov005_0215840c_2* var11 = var10->unknown_150_;
                 int var12 = 0x50dc;
-                if (var11->unknown_49c_0_ == 1)
+                if (var11->gender_49c_0_ == 1)
                     var12 = 0x510e;
                 var3 = var12 - 20000 + var11->unknown_950_;
             }
-            var5 = var10->unknown_150_->unknown_49c_0_;
+            var5 = var10->unknown_150_->gender_49c_0_;
             InitNoun_020e46c4(&var6);
             InitMemberNoun_020e4c74(&var6, var10);
             var1->unknown_10_ = &var6;
@@ -391,7 +391,7 @@ extern "C" ARM void func_ov008_02187708(Struct_ov008_021842a0_2* arg0, char* arg
         Struct_ov008_02187278* var13 = arg0->unknown_b34_;
         if (var13 != NULL)
             var3 = var13->unknown_14_;
-        var5 = var13->unknown_16_0_;
+        var5 = var13->gender_16_0_;
         func_02042764(var8, var2, 1);
         InitNoun_020e46c4(&var7);
         SetNoun_020e4b34(&var7, var2, var2, 0, 0, 0, 0, var5, 0, 1, 0, 1);

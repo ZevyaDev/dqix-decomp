@@ -36,11 +36,11 @@ extern "C" ARM Vector3fix func_02034104(void* arg0) {
                         Struct_0202b2f0_2* var5 = GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)var1, var2);
                         Vector3fix16 var6;
 #if defined(jpn)
-                        var6.x = var5->unknown_8_;
-                        var6.y = var5->unknown_a_;
-                        var6.z = var5->unknown_c_;
+                        var6.x = var5->positionX_8_;
+                        var6.y = var5->positionY_a_;
+                        var6.z = var5->positionZ_c_;
 #else
-                        Vector3fix16Copy(&var6, (const Vector3fix16*)&var5->unknown_8_);
+                        Vector3fix16Copy(&var6, (const Vector3fix16*)&var5->positionX_8_);
 #endif
                         Vector3fix var7;
                         var7.x = var6.x << 7;

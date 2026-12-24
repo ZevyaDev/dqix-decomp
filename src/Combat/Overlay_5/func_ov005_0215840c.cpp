@@ -28,7 +28,7 @@ struct Struct_ov005_021556e4 {
 
 struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
     unsigned char unknown_49c_1_ : 7;
 };
 
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov005_0215840c(Struct_ov005_02153954* arg0, int arg1) {
     if (var1 == NULL)
         return 0;
     int var2 = 0;
-    unsigned int var3 = var1->pPartyMemberData_150_->unknown_49c_0_;
+    unsigned int var3 = var1->pPartyMemberData_150_->gender_49c_0_;
     for (int var4 = 0; var4 < 7; var4++) {
         unsigned char var5 = data_ov005_0215cc0c[var4];
         int var6 = GetEquippedItem_02052df8(var1, var5);

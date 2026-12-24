@@ -110,7 +110,7 @@ extern "C" void func_ov024_021f67f8(void);
 extern "C" void __clear(void* arg0, int arg1);
 struct Random;
 int NextRandomMax(Random*, int);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 float NextRandomFloatBetween(Random*, float, float);
 extern "C" void QuickSortByKey_020749ac(void* entries, int first, int last, int isDescending);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
@@ -233,7 +233,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 }
             }
         }
-        if (func_ov000_0215fc60((char*)arg0) != 0) {
+        if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
             int var14 = var3.unknown_0_[var9];
             int var15 = 0;
             if (!(var14 < 0 || var14 > 3)) {

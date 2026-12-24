@@ -9,15 +9,15 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021cbc48 {
-	unsigned short unknown_0_;
-	unsigned short unknown_2_;
+	unsigned short fieldMonsterId_0_;
+	unsigned short battleZoneId_2_;
 	int unknown_4_;
-	unsigned char unknown_8_;
-	signed char unknown_9_;
-	unsigned char unknown_a_;
-	unsigned char unknown_b_;
-	unsigned char unknown_c_;
-	short unknown_e_;
+	unsigned char battleMemberMask_8_;
+	signed char ownerObjectIndex_9_;
+	unsigned char activeMemberMask_a_;
+	unsigned char livingEnemyMask_b_;
+	unsigned char surpriseSide_c_;
+	short scriptedBattleId_e_;
 };
 
 struct Struct_ov017_021cbc48_2 {
@@ -42,14 +42,14 @@ extern "C" ARM void func_ov017_021cbc48(Struct_ov017_021cbc48* arg0) {
 
 	Struct_ov017_021cbc48_2 var1;
 	var1.unknown_0_ = 0x64;
-	var1.unknown_4_ = arg0->unknown_0_;
-	var1.unknown_6_ = arg0->unknown_2_;
+	var1.unknown_4_ = arg0->fieldMonsterId_0_;
+	var1.unknown_6_ = arg0->battleZoneId_2_;
 	var1.unknown_8_ = arg0->unknown_4_;
-	var1.unknown_c_ = arg0->unknown_8_;
-	var1.unknown_d_ = arg0->unknown_9_;
-	var1.unknown_e_ = arg0->unknown_a_;
-	var1.unknown_f_ = arg0->unknown_b_;
-	var1.unknown_10_ = arg0->unknown_c_;
-	var1.unknown_12_ = arg0->unknown_e_;
+	var1.unknown_c_ = arg0->battleMemberMask_8_;
+	var1.unknown_d_ = arg0->ownerObjectIndex_9_;
+	var1.unknown_e_ = arg0->activeMemberMask_a_;
+	var1.unknown_f_ = arg0->livingEnemyMask_b_;
+	var1.unknown_10_ = arg0->surpriseSide_c_;
+	var1.unknown_12_ = arg0->scriptedBattleId_e_;
 	QueueOutgoingPacket_0205e330(var0, &var1, 0);
 }

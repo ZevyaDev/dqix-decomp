@@ -45,21 +45,21 @@ struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
 struct Struct_ov017_021ab860_2 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short zoneGroupId_4_;
     char unknown_6_[2];
-    int unknown_8_;
+    int pMapListEntry_8_;
 };
 
 struct Struct_ov017_021d83b0_2 {
-    int unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    int pMapListEntry_0_;
+    unsigned short zoneGroupId_4_;
+    unsigned short zoneId_6_;
+    unsigned short exitZoneId_8_;
     char unknown_a_[2];
-    Vector3i unknown_c_;
-    short unknown_18_;
+    Vector3i exitPosition_c_;
+    short exitRotationY_18_;
 };
 extern Struct_ov017_021d83b0_2 data_ov017_021d83b0;
 extern Vector3i data_ov017_021d83bc;
@@ -68,132 +68,132 @@ extern Script::OpcodeLookupEntry data_ov017_021d78a4[];
 
 struct Struct_ov017_021ab860_3 {
     char unknown_0_[0xc];
-    int unknown_c_;
-    Vector3i unknown_10_;
+    int entranceZoneId_c_;
+    Vector3i entrancePosition_10_;
 };
 
 struct Struct_ov017_021ab860_4 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     char unknown_2_[2];
     unsigned char unknown_4_;
     char unknown_5_[2];
-    unsigned char unknown_7_;
+    unsigned char hasPosition_7_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
     char unknown_a_;
     signed char unknown_b_;
-    unsigned char unknown_c_;
+    unsigned char hasEntrySound_c_;
     char unknown_d_[3];
-    Vector3i unknown_10_;
-    short unknown_1c_;
-    short unknown_1e_;
-    int unknown_20_, unknown_24_, unknown_28_, unknown_2c_;
+    Vector3i position_10_;
+    short rotationY_1c_;
+    short lastScriptedBattleId_1e_;
+    int eventId_20_, arrivalEventId_24_, scriptedBattleId_28_, battleZoneId_2c_;
     char unknown_30_[0x6c - 0x30];
     short unknown_6c_;
     char unknown_6e_[2];
 };
 
-// USA: func_ov017_021ab860
-extern "C" ARM int func_ov017_021ab860(int arg0, unsigned char arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GetResources_0200fb8c((int*)var0);
-    data_ov017_021d83b0.unknown_0_ = ((Struct_ov017_021ab860_2*)GetZone3D_02012fe4())->unknown_8_;
-    data_ov017_021d83b0.unknown_4_ = 0;
-    data_ov017_021d83b0.unknown_6_ = 0;
-    data_ov017_021d83b0.unknown_8_ = 0;
+// USA: StartEvac_ov017_021ab860
+extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char isWholeParty) {
+    GameState* gameState = GameState::GetInstance();
+    GetResources_0200fb8c((int*)gameState);
+    data_ov017_021d83b0.pMapListEntry_0_ = ((Struct_ov017_021ab860_2*)GetZone3D_02012fe4())->pMapListEntry_8_;
+    data_ov017_021d83b0.zoneGroupId_4_ = 0;
+    data_ov017_021d83b0.zoneId_6_ = 0;
+    data_ov017_021d83b0.exitZoneId_8_ = 0;
     memset(&data_ov017_021d83bc, 0, sizeof(Vector3i));
-    data_ov017_021d83b0.unknown_18_ = 0;
-    unsigned char* var1 = func_0205ec34();
-    if (func_0206dfb0((int)var1, var1 + 0x8c, 0x113a) != 0) {
+    data_ov017_021d83b0.exitRotationY_18_ = 0;
+    unsigned char* flagManager = func_0205ec34();
+    if (func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x113a) != 0) {
         return 1;
     }
-    if (IsInGrotto_020117f0(var0) != 0) {
-        int var2;
-        GameState* var3 = GameState::GetInstance();
-        Struct_ov017_021ab860_2* var4 = (Struct_ov017_021ab860_2*)GetZone3D_02012fe4();
-        Struct_ov017_021ab860_3* var5 = (Struct_ov017_021ab860_3*)var3->GetGrottoStruct();
-        if (var5 == NULL) {
-            var2 = 0;
+    if (IsInGrotto_020117f0(gameState) != 0) {
+        int grottoExitResult;
+        GameState* gameState = GameState::GetInstance();
+        Struct_ov017_021ab860_2* zone = (Struct_ov017_021ab860_2*)GetZone3D_02012fe4();
+        Struct_ov017_021ab860_3* grotto = (Struct_ov017_021ab860_3*)gameState->GetGrottoStruct();
+        if (grotto == NULL) {
+            grottoExitResult = 0;
         } else {
-            data_ov017_021d83b0.unknown_4_ = var4->unknown_4_;
-            data_ov017_021d83b0.unknown_6_ = var4->unknown_0_;
-            data_ov017_021d83b0.unknown_8_ = var5->unknown_c_;
-            data_ov017_021d83b0.unknown_18_ = 0;
-            data_ov017_021d83bc = var5->unknown_10_;
-            data_ov017_021d83b0.unknown_c_.z += 0x2000;
-            var2 = 4;
+            data_ov017_021d83b0.zoneGroupId_4_ = zone->zoneGroupId_4_;
+            data_ov017_021d83b0.zoneId_6_ = zone->currentZoneID_0_;
+            data_ov017_021d83b0.exitZoneId_8_ = grotto->entranceZoneId_c_;
+            data_ov017_021d83b0.exitRotationY_18_ = 0;
+            data_ov017_021d83bc = grotto->entrancePosition_10_;
+            data_ov017_021d83b0.exitPosition_c_.z += 0x2000;
+            grottoExitResult = 4;
         }
-        if (var2 == 0) {
+        if (grottoExitResult == 0) {
             return 0;
         }
     } else {
-        int var6;
-        int var7;
-        BackgroundLoader* var8 = BackgroundLoader::GetInstance();
-        var8->MaybeFreeAllocations();
-        var7 = var8->QueueLoadFile(data_ov017_021d78c4, NULL);
-        if (var7 < 0) {
-            var6 = 0;
+        int scriptResult;
+        int loadTaskId;
+        BackgroundLoader* loader = BackgroundLoader::GetInstance();
+        loader->MaybeFreeAllocations();
+        loadTaskId = loader->QueueLoadFile(data_ov017_021d78c4, NULL);
+        if (loadTaskId < 0) {
+            scriptResult = 0;
         } else {
-            while (var8->GetTaskStatus(var7) == 0) {
-                var8->RemoveAllLocks();
+            while (loader->GetTaskStatus(loadTaskId) == 0) {
+                loader->RemoveAllLocks();
             }
-            if (var8->GetDetailedTaskStatus(var7) != 2) {
-                var8->RemoveTask(var7);
-                var6 = 0;
+            if (loader->GetDetailedTaskStatus(loadTaskId) != 2) {
+                loader->RemoveTask(loadTaskId);
+                scriptResult = 0;
             } else {
-                unsigned int var9;
-                void* var10;
-                var8->GetLoadedFileByID(var7, &var10, &var9);
-                Script var11;
-                var11.Initialize();
-                var11.SetOpcodeLookup(data_ov017_021d78a4);
-                var11.Load(var10, var9);
-                var11.Execute();
-                var8->RemoveTask(var7);
-                var6 = 4;
+                unsigned int scriptSize;
+                void* scriptData;
+                loader->GetLoadedFileByID(loadTaskId, &scriptData, &scriptSize);
+                Script runner;
+                runner.Initialize();
+                runner.SetOpcodeLookup(data_ov017_021d78a4);
+                runner.Load(scriptData, scriptSize);
+                runner.Execute();
+                loader->RemoveTask(loadTaskId);
+                scriptResult = 4;
             }
         }
-        if (var6 == 0) {
+        if (scriptResult == 0) {
             return 0;
         }
     }
-    if (data_ov017_021d83b0.unknown_8_ != 0) {
-        GameResources* var12 = GetGameResources();
-        func_ov017_021abb68((struct Struct_ov017_021ab860*)var12->unknown_ptr_array_3afc[6], arg1);
-        InsertAfterQueueHead_02046a3c((struct Queue_02046a3c_2*)var12->unknown_ptr_array_36fc[0],
-                            (struct QueueNode_02046a3c*)var12->unknown_ptr_array_3afc[6]);
-        int var13 = func_ov017_0219ff58(var12, 1, 0, 0);
-        if (var13 != 0) {
+    if (data_ov017_021d83b0.exitZoneId_8_ != 0) {
+        GameResources* gameResources = GetGameResources();
+        func_ov017_021abb68((struct Struct_ov017_021ab860*)gameResources->unknown_ptr_array_3afc[6], isWholeParty);
+        InsertAfterQueueHead_02046a3c((struct Queue_02046a3c_2*)gameResources->unknown_ptr_array_36fc[0],
+                            (struct QueueNode_02046a3c*)gameResources->unknown_ptr_array_3afc[6]);
+        int isSentToTemple = func_ov017_0219ff58(gameResources, 1, 0, 0);
+        if (isSentToTemple != 0) {
             return 3;
         }
-        if (var13 == 0) {
-            Struct_ov017_021ab860_4* var14 = (Struct_ov017_021ab860_4*)GetZoneEntry_0200fd0c(var0);
-            VectorizedMemset(var14, 0, sizeof(Struct_ov017_021ab860_4));
-            var14->unknown_4_ = 1;
-            var14->unknown_8_ = 1;
-            var14->unknown_9_ = 1;
-            var14->unknown_b_ = -1;
-            var14->unknown_20_ = -1;
-            var14->unknown_24_ = -1;
-            var14->unknown_28_ = -1;
-            var14->unknown_2c_ = -1;
-            var14->unknown_1e_ = -1;
-            var14->unknown_c_ = 0;
-            var14->unknown_6c_ = -1;
-            var14->unknown_0_ = data_ov017_021d83b0.unknown_8_;
-            var14->unknown_10_ = data_ov017_021d83bc;
-            var14->unknown_1c_ = data_ov017_021d83b0.unknown_18_;
-            var14->unknown_7_ = 1;
-            SetZoneEntry_0200fcfc(var0, var14);
+        if (isSentToTemple == 0) {
+            Struct_ov017_021ab860_4* zoneEntry = (Struct_ov017_021ab860_4*)GetZoneEntry_0200fd0c(gameState);
+            VectorizedMemset(zoneEntry, 0, sizeof(Struct_ov017_021ab860_4));
+            zoneEntry->unknown_4_ = 1;
+            zoneEntry->unknown_8_ = 1;
+            zoneEntry->unknown_9_ = 1;
+            zoneEntry->unknown_b_ = -1;
+            zoneEntry->eventId_20_ = -1;
+            zoneEntry->arrivalEventId_24_ = -1;
+            zoneEntry->scriptedBattleId_28_ = -1;
+            zoneEntry->battleZoneId_2c_ = -1;
+            zoneEntry->lastScriptedBattleId_1e_ = -1;
+            zoneEntry->hasEntrySound_c_ = 0;
+            zoneEntry->unknown_6c_ = -1;
+            zoneEntry->zoneId_0_ = data_ov017_021d83b0.exitZoneId_8_;
+            zoneEntry->position_10_ = data_ov017_021d83bc;
+            zoneEntry->rotationY_1c_ = data_ov017_021d83b0.exitRotationY_18_;
+            zoneEntry->hasPosition_7_ = 1;
+            SetZoneEntry_0200fcfc(gameState, zoneEntry);
         }
-        struct Queue_0201bdac_2* var15;
-        unsigned char* var16 = (unsigned char*)var12->unknown_ptr_array_36fc[4];
-        var15 = (struct Queue_0201bdac_2*)var12->unknown_ptr_array_36fc[0];
-        ResetZoneLoadTask_ov017_0219e310(var16, 0);
-        AppendToQueue_020469b4(var15, (struct QueueNode_0201bdac*)var16);
-        *(short*)((unsigned char*)var12 + Enum_ov017_021ab860_17582) = 0;
-        *(short*)((unsigned char*)var12 + Enum_ov017_021ab860_17584) = 0;
+        struct Queue_0201bdac_2* queue;
+        unsigned char* zoneLoadTask = (unsigned char*)gameResources->unknown_ptr_array_36fc[4];
+        queue = (struct Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
+        ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
+        AppendToQueue_020469b4(queue, (struct QueueNode_0201bdac*)zoneLoadTask);
+        *(short*)((unsigned char*)gameResources + Enum_ov017_021ab860_17582) = 0;
+        *(short*)((unsigned char*)gameResources + Enum_ov017_021ab860_17584) = 0;
         return 3;
     }
     return 0;

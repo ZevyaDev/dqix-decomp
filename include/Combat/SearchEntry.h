@@ -17,16 +17,16 @@ struct Struct_0202b2f0_2 {
     unsigned short unknown_2_7_ : 2;
     unsigned short unknown_3_1_ : 2;
     unsigned short unknown_3_3_ : 1;
-    unsigned short unknown_3_4_ : 1;
+    unsigned short hasPosition_3_4_ : 1;
     unsigned short unknown_3_5_ : 1;
     unsigned short unknown_3_6_ : 1;
-    unsigned short unknown_3_7_ : 1;
+    unsigned short isLeaderPosition_3_7_ : 1;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
+    short positionX_8_;
+    short positionY_a_;
+    short positionZ_c_;
+    short facing_e_;
 };
 
 extern "C" Struct_0202b2f0_2* GetLocalWirelessPlayerRecord_0202c178(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);

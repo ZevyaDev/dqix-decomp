@@ -36,7 +36,7 @@ extern "C" struct Struct_ov025_021e2f54* FindActionData_02079e2c(char* actionTab
 extern "C" void* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void func_ov025_021ecc54(void* arg0, struct Struct_ov025_021e2f54_2* arg1);
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 
 static inline int inline_ov025_021e2f54(void* arg0) {
     return GetLatestTargetCombatantIndex_ov000_0215ffa0(arg0) >= 0xc0 && GetLatestTargetCombatantIndex_ov000_0215ffa0(arg0) <= 0xc7;
@@ -59,7 +59,7 @@ extern "C" ARM void QueueResultDisplays_ov025_021e2f54(struct Struct_ov025_021e2
     } else {
         func_ov025_021ecc54(state->resultDisplays_22c_, settings);
     }
-    if (func_ov000_0215fc60(battle) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60(battle) != 0) {
         data_ov025_021ef988.pBACTState_c_->flags_1c4_ |= 0x10;
     }
 }

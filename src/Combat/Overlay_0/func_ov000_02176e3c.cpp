@@ -9,7 +9,7 @@ struct TextWindow_0205d0e0 {
 
 struct Struct_ov000_02176e3c {
     char unknown_0_[0x118];
-    int unknown_118_;
+    int cursorChange_118_;
     char unknown_11c_[0x188 - 0x11c];
     char unknown_188_[1];
 };
@@ -34,80 +34,80 @@ extern "C" void func_ov000_02179c6c(void*, int);
 extern "C" void func_ov000_0217a0a4(Struct_ov000_02176e3c* arg0, int arg1);
 extern "C" void func_ov000_0217a628(void*, int, int);
 
-// USA: func_ov000_02176e3c
-extern "C" ARM void func_ov000_02176e3c(Struct_ov000_02176e3c* arg0, int arg1, int arg2, int arg3, int arg4, unsigned char arg5) {
-    TextWindow_0205d0e0* var0 = FindTextWindow_0205d81c(
-        (TextWindowManager_0205d81c*)arg0->unknown_188_, (unsigned char)arg2);
-    if (var0 == 0) {
+// USA: RebuildBattleMenuWindowText_ov000_02176e3c
+extern "C" ARM void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_02176e3c* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, unsigned char hasCursorMark) {
+    TextWindow_0205d0e0* window = FindTextWindow_0205d81c(
+        (TextWindowManager_0205d81c*)battleUI->unknown_188_, (unsigned char)windowId);
+    if (window == 0) {
         return;
     }
-    int var1 = arg0->unknown_118_;
-    int var2 = (var0->unknown_c5_ & 2) ? 1 : 0;
-    arg0->unknown_118_ = 1;
-    if (var2) {
-        arg0->unknown_118_ = 2;
+    int savedCursorChange = battleUI->cursorChange_118_;
+    int hasFrame = (window->unknown_c5_ & 2) ? 1 : 0;
+    battleUI->cursorChange_118_ = 1;
+    if (hasFrame) {
+        battleUI->cursorChange_118_ = 2;
     }
-    if (arg5) {
-        var0->unknown_c5_ |= 0x40;
+    if (hasCursorMark) {
+        window->unknown_c5_ |= 0x40;
     } else {
-        var0->unknown_c5_ &= ~0x40;
+        window->unknown_c5_ &= ~0x40;
     }
-    switch (arg2) {
+    switch (windowId) {
     case 1:
-        func_ov000_02177330(arg0);
+        func_ov000_02177330(battleUI);
         break;
     case 2:
-        func_ov000_02177558(arg0);
+        func_ov000_02177558(battleUI);
         break;
     case 3:
-        func_ov000_02177798(arg0);
+        func_ov000_02177798(battleUI);
         break;
     case 4:
-        func_ov000_02177a7c(arg0);
+        func_ov000_02177a7c(battleUI);
         break;
     case 5:
-        func_ov000_02177cb8(arg0);
+        func_ov000_02177cb8(battleUI);
         break;
     case 6:
-        func_ov000_02177f28(arg0);
+        func_ov000_02177f28(battleUI);
         break;
     case 7:
-        func_ov000_0217819c(arg0);
+        func_ov000_0217819c(battleUI);
         break;
     case 8:
-        func_ov000_021785fc(arg0);
+        func_ov000_021785fc(battleUI);
         break;
     case 13:
-        if (arg1 != 0) {
-            func_ov000_02176498((void*)arg1, func_ov000_0217542c(arg0));
+        if (panel != 0) {
+            func_ov000_02176498((void*)panel, func_ov000_0217542c(battleUI));
         }
         break;
     case 14:
-        func_ov000_021788d8(arg0, arg1, arg4);
+        func_ov000_021788d8(battleUI, panel, enemyTargetCount);
         break;
     case 15:
-        func_ov000_02178cbc(arg0, arg3, arg4);
+        func_ov000_02178cbc(battleUI, panelCount, enemyTargetCount);
         break;
     case 16:
-        func_ov000_02179128(arg0, arg3, arg4);
+        func_ov000_02179128(battleUI, panelCount, enemyTargetCount);
         break;
     case 17:
-        func_ov000_021795e0(arg0, arg3, arg4);
+        func_ov000_021795e0(battleUI, panelCount, enemyTargetCount);
         break;
     case 18:
     case 19:
     case 20:
-        func_ov000_02179a14(arg0, arg1, arg3);
+        func_ov000_02179a14(battleUI, panel, panelCount);
         break;
     case 21:
-        func_ov000_02179c6c(arg0, arg1);
+        func_ov000_02179c6c(battleUI, panel);
         break;
     case 23:
-        func_ov000_0217a0a4(arg0, arg1);
+        func_ov000_0217a0a4(battleUI, panel);
         break;
     case 25:
-        func_ov000_0217a628(arg0, arg1, arg4);
+        func_ov000_0217a628(battleUI, panel, enemyTargetCount);
         break;
     }
-    arg0->unknown_118_ = var1;
+    battleUI->cursorChange_118_ = savedCursorChange;
 }

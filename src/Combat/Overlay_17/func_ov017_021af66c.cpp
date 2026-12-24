@@ -28,59 +28,59 @@ struct Struct_ov017_021af66c_4;
 typedef unsigned char (*Type_01ff91ac)(Struct_ov017_021af66c_4* obj);
 
 struct Struct_ov017_021d6aec {
-    Type_01ff91ac unknown_0_[13];
+    Type_01ff91ac stepHandlers_0_[13];
 };
 
 struct Struct_ov017_021af66c_4 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[6];
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
-    unsigned char unknown_c_;
+    unsigned char isEndRequested_8_;
+    unsigned char joinRole_9_;
+    unsigned char step_a_;
+    unsigned char isJoining_b_;
+    unsigned char joiningPlayerIndex_c_;
     unsigned char unknown_d_;
-    unsigned char unknown_e_[0x1b - 0xe];
-    unsigned char unknown_1b_[0x38 - 0x1b];
-    unsigned int unknown_38_;
-    int unknown_3c_;
-    unsigned short unknown_40_;
-    unsigned char unknown_42_;
+    unsigned char joiningPlayerName_e_[0x1b - 0xe];
+    unsigned char playerStates_1b_[0x38 - 0x1b];
+    unsigned int savedDisplayFlags_38_;
+    int savedBrightness_3c_;
+    unsigned short savedClearColor_40_;
+    unsigned char isDisplaySaved_42_;
     unsigned char unknown_43_[5];
 #if defined(jpn)
-    unsigned char unknown_48_[0x210 - 0x48];
+    unsigned char choiceList_48_[0x210 - 0x48];
 #else
-    unsigned char unknown_48_[0x280 - 0x48];
+    unsigned char choiceList_48_[0x280 - 0x48];
 #endif
-    int unknown_280_;
+    int savedPlaneMask_280_;
     int unknown_284_;
-    void* unknown_288_;
+    void* pWorldState_288_;
 };
 
 struct Struct_ov017_021af66c {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
 #if defined(jpn)
     unsigned char unknown_3_[0xc8 - 3];
 #else
     unsigned char unknown1_3_[0xcc - 3];
 #endif
     unsigned char unknown_cc_;
-    unsigned char unknown_cd_;
-    unsigned char unknown_ce_;
+    unsigned char objectIndex_cd_;
+    unsigned char gender_ce_;
     unsigned char unknown_cf_;
 };
 
 struct Struct_ov017_021af66c_2 {
     unsigned char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 };
 
 struct Struct_ov017_021af66c_3 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
     unsigned char unknown_2_[6];
-    int unknown_8_;
+    int pMapRecord_8_;
 };
 
 struct LocalWireless_0202b2f0;
@@ -149,37 +149,37 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
     DisablePlayerControl_020397cc((Struct_02018300_3*)var3, 0);
     var3->unknown_b2_ = 0;
     Struct_ov017_021d6aec var7 = data_ov017_021d6aec;
-    if (var7.unknown_0_[arg0->unknown_a_] != 0) {
+    if (var7.stepHandlers_0_[arg0->step_a_] != 0) {
         int var8 = var0->GetTickCount();
         if (var8 == 0) {
             var8 = 1;
         }
-        UpdateChoiceList_0205c904(arg0->unknown_48_, var8);
-        arg0->unknown_a_ = var7.unknown_0_[arg0->unknown_a_](arg0);
+        UpdateChoiceList_0205c904(arg0->choiceList_48_, var8);
+        arg0->step_a_ = var7.stepHandlers_0_[arg0->step_a_](arg0);
     }
-    if (arg0->unknown_8_ != 0) {
-        arg0->unknown_1_ = 1;
+    if (arg0->isEndRequested_8_ != 0) {
+        arg0->isFinished_1_ = 1;
     }
-    if (arg0->unknown_9_ != 2 && *reinterpret_cast<int*>(reinterpret_cast<char*>(var2) + 0xfc0) == 0) {
-        if (IsLocalWirelessPlayerConnected_0202bd34(var2, arg0->unknown_c_) == 0) {
-            arg0->unknown_1_ = 1;
+    if (arg0->joinRole_9_ != 2 && *reinterpret_cast<int*>(reinterpret_cast<char*>(var2) + 0xfc0) == 0) {
+        if (IsLocalWirelessPlayerConnected_0202bd34(var2, arg0->joiningPlayerIndex_c_) == 0) {
+            arg0->isFinished_1_ = 1;
         }
     }
     if (var1->unknown_42e2_ != 0) {
-        if (arg0->unknown_9_ == 2) {
+        if (arg0->joinRole_9_ == 2) {
             EndLocalWirelessSession_ov017_021c37a4();
             var1->unknown_42e3_[0] = 1;
             Struct_ov017_021af66c_3* var9 = GetZone3D_02012fe4();
-            if (var9->unknown_0_ == 1) {
+            if (var9->currentZoneID_0_ == 1) {
                 SetBrightness(var1, 0, 30);
                 UnlockAndSetBrightness(var1, 0, 30);
             }
             Struct_ov017_021af66c* var10 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_array_371c[6]);
-            if (var10->unknown_2_ == 0) {
+            if (var10->isQueued_2_ == 0) {
                 ResetEventTask_ov017_021baedc(var10, 1);
-                func_ov017_021bbae4(var10, var9->unknown_8_, 2);
-                var10->unknown_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-                var10->unknown_ce_ = var3->unknown_150_->unknown_49c_0_;
+                func_ov017_021bbae4(var10, var9->pMapRecord_8_, 2);
+                var10->objectIndex_cd_ = GetOwnPartyLeaderObjectIndex_020100b0(var0);
+                var10->gender_ce_ = var3->unknown_150_->gender_49c_0_;
                 var10->unknown_cc_ = 1;
                 var10->unknown_cf_ = 3;
                 AppendToQueue_020469b4((Queue_0201bdac_2*)arg1, (QueueNode_0201bdac*)var10);
@@ -188,44 +188,44 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
         } else {
             func_ov017_0219577c(0, 0, 0);
             Struct_ov017_021af66c* var11 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_array_371c[6]);
-            if (var11->unknown_2_ != 0 && var11->unknown_cf_ == 2) {
+            if (var11->isQueued_2_ != 0 && var11->unknown_cf_ == 2) {
                 ClearNoticeQueue_02093a14(var5);
                 RestartMapDisplay_020dc2d0(0);
             }
         }
-        arg0->unknown_1_ = 1;
+        arg0->isFinished_1_ = 1;
     }
     int var12 = RemoveDepartedPlayer_ov017_02195658(var1);
     if (var12 > 0) {
-        arg0->unknown_1b_[var12] = 0;
-        if (var6->unknown_2_ != 0) {
+        arg0->playerStates_1b_[var12] = 0;
+        if (var6->isQueued_2_ != 0) {
             void* var13 = func_ov017_021b8468(var6);
             if (var13 != 0) {
                 func_ov000_02163b14(var13, (void*)var12);
-                func_ov017_021afb8c(arg0, arg0->unknown_e_);
+                func_ov017_021afb8c(arg0, arg0->joiningPlayerName_e_);
             }
         }
     }
-    if (var6->unknown_2_ != 0) {
+    if (var6->isQueued_2_ != 0) {
         void* var14 = func_ov017_021b8468(var6);
         if (var14 != 0) {
             func_ov000_02163b40(var14);
         }
     }
-    if (arg0->unknown_1_ == 0) {
+    if (arg0->isFinished_1_ == 0) {
         return;
     }
-    if (arg0->unknown_42_ != 0) {
-        SetMainBrightness(var1, arg0->unknown_3c_, 0);
-        Set3DClearColorAndDepth_020c5588(arg0->unknown_40_, 0, 0x7fff, 0, 0);
+    if (arg0->isDisplaySaved_42_ != 0) {
+        SetMainBrightness(var1, arg0->savedBrightness_3c_, 0);
+        Set3DClearColorAndDepth_020c5588(arg0->savedClearColor_40_, 0, 0x7fff, 0, 0);
         ClearFlags04(var1, 0xffffffff);
-        SetFlags04(var1, arg0->unknown_38_);
+        SetFlags04(var1, arg0->savedDisplayFlags_38_);
     }
-    arg0->unknown_b_ = 0;
+    arg0->isJoining_b_ = 0;
     func_02046968((Struct_02046968*)arg1);
     Struct_ov017_021af66c* var15 = static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_array_371c[6]);
     int var16 = 1;
-    if (var15->unknown_2_ != 0 && var15->unknown_cf_ == 2) {
+    if (var15->isQueued_2_ != 0 && var15->unknown_cf_ == 2) {
         var16 = 0;
     }
     if (var16) {
@@ -235,15 +235,15 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
             func_02039830(var17);
         }
     }
-    func_0205ce94(arg0->unknown_48_);
+    func_0205ce94(arg0->choiceList_48_);
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x800000);
     func_ov017_0218b5c0(1, -1);
     SetLoadingIndicator_020daf9c(0, 1, 0, 1);
-    DISPCNT = (DISPCNT & ~0x1f00) | (arg0->unknown_280_ << 8);
+    DISPCNT = (DISPCNT & ~0x1f00) | (arg0->savedPlaneMask_280_ << 8);
     ClearFlags04(var1, 0x40);
-    if (arg0->unknown_288_ != 0) {
-        func_02012da4(&gMainHeap_02114e20, arg0->unknown_288_);
-        arg0->unknown_288_ = 0;
+    if (arg0->pWorldState_288_ != 0) {
+        func_02012da4(&gMainHeap_02114e20, arg0->pWorldState_288_);
+        arg0->pWorldState_288_ = 0;
     }
     MessageWindow_02021b84* var18 = GetMessageWindow_020421a0();
 #if defined(jpn)
@@ -251,7 +251,7 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
 #else
     var18->unknown_19d0_ = 0;
 #endif
-    if (static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_3718)->unknown_2_ == 0) {
+    if (static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_3718)->isQueued_2_ == 0) {
         ClearGlobalFlags_020466f4(var4, 0x40000);
     }
 }

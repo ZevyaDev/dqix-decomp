@@ -34,7 +34,7 @@ extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void func_020488ac(unsigned char*, int);
 extern "C" void SetEnemyRageSubsided_020488cc(unsigned char*, int);
 extern "C" void func_0208979c(unsigned char*);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int CollectCombatantIndices_ov000_02153e40(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov000_0215767c_2* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void func_ov000_0215a23c(Struct_ov000_0215767c_2* arg0);
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
             arg0->unknown_8e14_ = 1;
         }
     }
-    if (func_ov000_0215fc60((char*)arg0) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
         arg0->unknown_8e14_ = 0;
     }
     arg0->unknown_8e20_++;

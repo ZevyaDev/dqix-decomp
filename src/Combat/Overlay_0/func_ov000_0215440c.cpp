@@ -7,7 +7,7 @@ class GameState {public: static GameState* GetInstance();GameObject* GetCombatan
 struct Struct_02010088;extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*,int);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 struct Struct_ov000_021537b8_4 {char unknown_0_[8];unsigned int unknown_8_0_:8,unknown_9_0_:2,unknown_9_2_:22;char unknown_c_[8];unsigned int unknown_14_0_:28,unknown_17_4_:4;unsigned int unknown_18_0_:5,unknown_18_5_:7,unknown_19_4_:20;unsigned int unknown_1c_0_:14,unknown_1d_6_:5,unknown_1e_3_:13;};
 extern "C" Struct_ov000_021537b8_4* FindActionData_02079e2c(char*,int);extern "C" int func_ov000_02159d94(void*, int);
 struct Random;extern "C" int func_ov000_0215fbe0(Random*,int);int NextRandomMax(Random*,int);
@@ -28,7 +28,7 @@ inline GameObject* inline_ov000_021537b8_2(int arg0){return GameState::GetInstan
 // USA: func_ov000_0215440c
 extern "C" ARM int func_ov000_0215440c(Random* arg0,Struct_ov000_0215440c_3* arg1,short* arg2){
  ActionTables_02108e10* var0 = GetActionTables_020797dc();
- if(func_ov000_0215fc60((char*)arg0)){
+ if(GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0)){
   Struct_ov000_0215440c_4* var1=GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1,0);
   if(var1){int var2=(var1->unknown_20_>=0xc0&&var1->unknown_20_<=0xc7)?1:0;if(var2){arg2[0]=0;return 1;}}
  }

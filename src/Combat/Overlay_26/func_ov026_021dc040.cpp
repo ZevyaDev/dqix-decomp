@@ -30,7 +30,7 @@ struct Struct_ov026_021dc040 {
     unsigned short inline_ov026_021dc040() { return unknown_3f_6_; }
 };
 extern "C" Object3D* GetBoneCameraObject_0204a438(Struct_0204a438*);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
@@ -64,7 +64,7 @@ extern "C" ARM int func_ov026_021dc040(SafeAllocator* arg0, BattleScene_ov000_02
     if (var4) {
         short var5[4];
         int var6 = CollectPartyCombatantIndices_ov000_0215e9fc(arg2, var5, 4, 0);
-        if (func_ov000_0215fc60((char*)arg2)) var6 = 1;
+        if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg2)) var6 = 1;
         if (var6 > 0) {
             Vector3fix var7 = {};
             int var8[2] = {};

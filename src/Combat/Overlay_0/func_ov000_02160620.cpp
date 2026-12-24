@@ -73,13 +73,13 @@ extern "C" void QueueNotice_02094030(void*, int, int, int);
 extern "C" void func_ov000_0215fb04(void*, int);
 extern "C" int func_ov017_02195550(unsigned char*);
 extern "C" void func_ov000_021682ec(Struct_ov000_02160620_2*);
-extern "C" void func_ov000_02163db4(Struct_ov000_02160620_2*);
+extern "C" void SetUpBattleScene_ov000_02163db4(Struct_ov000_02160620_2*);
 extern "C" void func_ov000_021640dc(Struct_ov000_02160620_2*);
 extern "C" void func_ov000_0216873c(Struct_ov000_02160620_2*);
 extern "C" void RestoreFieldAfterBattle_ov000_021688dc(Struct_ov000_02160620_2*);
 extern "C" void UpdateBattleCommandState_ov026_021d8ba0(Struct_ov000_02160620_2*);
 extern "C" void func_ov000_02169770(unsigned char*);
-extern "C" void func_ov025_021db038(Struct_ov000_02160620_2*);
+extern "C" void UpdateBattleActionState_ov025_021db038(Struct_ov000_02160620_2*);
 extern "C" void func_ov023_021ed9f8(Struct_ov000_02160620_2*);
 extern "C" void func_ov023_021f4c04(Struct_ov000_02160620_2*);
 extern "C" void func_ov026_021db090(Struct_ov000_02160620_2*);
@@ -128,7 +128,7 @@ extern "C" ARM void func_ov000_02160620(Struct_ov000_02160620_2* arg0) {
     if (func_ov017_02195550(var2) == 0)
         func_ov000_021682ec(arg0);
     switch (arg0->unknown_ea8_) {
-    case 0: func_ov000_02163db4(arg0); break;
+    case 0: SetUpBattleScene_ov000_02163db4(arg0); break;
     case 1: func_ov000_021640dc(arg0); break;
     case 4: func_ov000_0216873c(arg0); break;
     case 6: RestoreFieldAfterBattle_ov000_021688dc(arg0); break;
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov000_02160620(Struct_ov000_02160620_2* arg0) {
             UpdateBattleCommandState_ov026_021d8ba0(arg0);
         break;
     case 17: func_ov000_02169770((unsigned char*)arg0); break;
-    case 8: func_ov025_021db038(arg0); break;
+    case 8: UpdateBattleActionState_ov025_021db038(arg0); break;
     case 9:
         if (GetCurrentSubOverlay_020a1fa8() == 1) {
             func_ov023_021ed9f8(arg0);

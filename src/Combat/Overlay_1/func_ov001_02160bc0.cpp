@@ -20,7 +20,7 @@ extern "C" ARM int func_ov001_02160bc0(void* arg0, int arg1) {
             var3->unknown_2c_.unknown1_0_.unknown_2_4_ &= ~0x200;
             func_02018918(var2, var3);
         }
-        var3 = var3->unknown_70_;
+        var3 = var3->pNext_70_;
     }
     return 1;
 }

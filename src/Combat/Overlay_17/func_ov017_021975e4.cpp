@@ -52,8 +52,8 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
         ResetLadderAction_02038508(&var10);
         if (IsInsideZoneFeature_02094b9c(var9, &var4)) {
             Vector3i var11;
-            int var12 = fix32cos(var9->unknown_20_);
-            var11.x = fix32sin(var9->unknown_20_);
+            int var12 = fix32cos(var9->facing_20_);
+            var11.x = fix32sin(var9->facing_20_);
             var11.y = 0;
             var11.z = var12;
             Vector3fix_Normalize(&var11, &var11);
@@ -74,12 +74,12 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
 
             if (var9->unknown_2c_.unknown5_0_.unknown_5_ & 1) {
                 if (var16 >= 0) {
-                    var9 = var9->unknown_70_;
+                    var9 = var9->pNext_70_;
                     continue;
                 }
             } else {
                 if (var16 <= 0) {
-                    var9 = var9->unknown_70_;
+                    var9 = var9->pNext_70_;
                     continue;
                 }
             }
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
                 var19 = 1;
             }
             if (!var19) {
-                var9 = var9->unknown_70_;
+                var9 = var9->pNext_70_;
                 continue;
             }
 
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
             if (!var20) return;
 
             var10.isOnLadder_0_ = 1;
-            var10.facing_6_ = var9->unknown_20_;
+            var10.facing_6_ = var9->facing_20_;
             if (var9->unknown_2c_.unknown5_0_.unknown_5_ & 1) {
                 var10.unknown_5c_ = var9;
                 var10.unknown_58_ = var20;
@@ -112,8 +112,8 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
                 var10.unknown_18_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
                 var10.unknown_30_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
                 var10.unknown_3c_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
-                var10.unknown_8_ = var20->unknown_20_;
-                var10.unknown_a_ = var9->unknown_20_;
+                var10.unknown_8_ = var20->facing_20_;
+                var10.unknown_a_ = var9->facing_20_;
                 var10.unknown_3_ = 1;
                 var10.unknown_3c_.unknown1_0_.x += var11.x;
                 var10.unknown_3c_.unknown1_0_.z += var11.z;
@@ -129,8 +129,8 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
                 var10.unknown_18_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
                 var10.unknown_30_.unknown1_0_ = var9->unknown_8_.unknown1_0_;
                 var10.unknown_3c_.unknown1_0_ = var20->unknown_8_.unknown1_0_;
-                var10.unknown_8_ = var9->unknown_20_;
-                var10.unknown_a_ = var20->unknown_20_;
+                var10.unknown_8_ = var9->facing_20_;
+                var10.unknown_a_ = var20->facing_20_;
                 var10.unknown_3_ = 0;
                 var10.unknown_3c_.unknown1_0_.x += var11.x;
                 var10.unknown_3c_.unknown1_0_.z += var11.z;
@@ -143,6 +143,6 @@ extern "C" ARM void func_ov017_021975e4(GameResources* arg0) {
             func_020398b4(var3, &var10);
             SetGlobalFlags_020466e4(var2, 0x400);
         }
-        var9 = var9->unknown_70_;
+        var9 = var9->pNext_70_;
     }
 }

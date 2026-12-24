@@ -42,11 +42,11 @@ struct Struct_ov015_02190e88
 
 struct Struct_02029988_2
 {
-    char unknown_0_[0x5c];
-    short unknown_5c_;
-    short unknown_5e_;
-    short unknown_60_;
-    char unknown_62_[0x80 - 0x62];
+    char entryType_0_[0x5c];
+    short firstSelectableIndex_5c_;
+    short lastSelectableIndex_5e_;
+    short cursorIndex_60_;
+    char visibleRowCount_62_[0x80 - 0x62];
 };
 
 struct Struct_ov015_02190acc
@@ -199,21 +199,21 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
     {
         if (g_keyManager.TestKeyRepeat(0x20))
         {
-            short var7 = arg0->unknown_2c4_.unknown_5c_;
-            int var8 = arg0->unknown_2c4_.unknown_60_ - 8;
+            short var7 = arg0->unknown_2c4_.firstSelectableIndex_5c_;
+            int var8 = arg0->unknown_2c4_.cursorIndex_60_ - 8;
             if (var8 < var7)
                 var8 = var7;
-            arg0->unknown_2c4_.unknown_60_ = var8;
+            arg0->unknown_2c4_.cursorIndex_60_ = var8;
             arg0->unknown_350_ = 1;
             return;
         }
         if (g_keyManager.TestKeyRepeat(0x10))
         {
-            short var9 = arg0->unknown_2c4_.unknown_5e_;
-            int var10 = arg0->unknown_2c4_.unknown_60_ + 8;
+            short var9 = arg0->unknown_2c4_.lastSelectableIndex_5e_;
+            int var10 = arg0->unknown_2c4_.cursorIndex_60_ + 8;
             if (var10 > var9)
                 var10 = var9;
-            arg0->unknown_2c4_.unknown_60_ = var10;
+            arg0->unknown_2c4_.cursorIndex_60_ = var10;
             arg0->unknown_350_ = 1;
             return;
         }

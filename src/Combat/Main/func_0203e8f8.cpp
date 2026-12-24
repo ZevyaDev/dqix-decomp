@@ -109,7 +109,7 @@ extern "C" Vector3i GetNPCPosition_020406f8(Struct_0203e8f8* outPosition);
 extern "C" Vector3i func_020407c4(Struct_0203e8f8* arg0);
 extern "C" void ResetGeometryEngine_020c52e8(void);
 extern "C" void ResetMatrixStacks_020c5414(void);
-extern "C" void func_ov017_0218eafc(GameResources* arg0, int arg1);
+extern "C" void DrawPartyMember_ov017_0218eafc(GameResources* gameResources, int memberIndex);
 extern "C" int func_0203e7b4(Struct_0203e624* arg0, void* arg1, unsigned char* arg2, void* arg3, unsigned int arg4, int arg5, int arg6, int arg7, int arg8);
 extern "C" unsigned int FindNPCSpriteDataAnimation_02040184(void* spriteData, const char* animationName);
 extern "C" unsigned int func_020d8524(void* arg0, const void* arg1, unsigned int arg2);
@@ -224,7 +224,7 @@ extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocato
         var17->position_.z = 0;
     }
     SetFlags04(var8, 0x1000);
-    func_ov017_0218eafc(var8, arg1->unknown_1c_->unknown_4_);
+    DrawPartyMember_ov017_0218eafc(var8, arg1->unknown_1c_->unknown_4_);
     ClearFlags04(var8, 0x1000);
     arg1->unknown_1c_->position_ = data_020e7968;
     arg1->unknown_1c_->rotation_ = data_020e7968;
@@ -254,7 +254,7 @@ extern "C" ARM int func_0203e8f8(void* arg0, Struct_0203e8f8* arg1, SafeAllocato
             Mat4x3_WriteViewMatrix(&var3, &data_020e7974, &data_020e7968, &g_nitro3DRenderConfig.viewMatrix);
             g_nitro3DRenderConfig.flags &= ~0xe8;
             Nitro3DRenderConfig::SubmitToFifo();
-            func_ov017_0218eafc(var8, arg1->unknown_1c_->unknown_4_);
+            DrawPartyMember_ov017_0218eafc(var8, arg1->unknown_1c_->unknown_4_);
         }
     }
     Nitro3D_FlushFifoQueue();

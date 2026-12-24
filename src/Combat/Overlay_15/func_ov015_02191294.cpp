@@ -32,11 +32,11 @@ struct Struct_ov015_02190e88
 
 struct Struct_02029988_2
 {
-    char unknown_0_[0x5c];
-    short unknown_5c_;
-    short unknown_5e_;
-    short unknown_60_;
-    char unknown_62_[0x80 - 0x62];
+    char entryType_0_[0x5c];
+    short firstSelectableIndex_5c_;
+    short lastSelectableIndex_5e_;
+    short cursorIndex_60_;
+    char visibleRowCount_62_[0x80 - 0x62];
 };
 
 struct Struct_ov015_02190acc
@@ -153,11 +153,11 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
         }
         else
         {
-            short var6 = arg0->unknown_2c4_.unknown_5c_;
-            int var7 = arg0->unknown_2c4_.unknown_60_ - 8;
+            short var6 = arg0->unknown_2c4_.firstSelectableIndex_5c_;
+            int var7 = arg0->unknown_2c4_.cursorIndex_60_ - 8;
             if (var7 < var6)
                 var7 = var6;
-            arg0->unknown_2c4_.unknown_60_ = var7;
+            arg0->unknown_2c4_.cursorIndex_60_ = var7;
         }
         arg0->unknown_350_ = 1;
         return;
@@ -170,11 +170,11 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
         }
         else
         {
-            short var8 = arg0->unknown_2c4_.unknown_5e_;
-            int var9 = arg0->unknown_2c4_.unknown_60_ + 8;
+            short var8 = arg0->unknown_2c4_.lastSelectableIndex_5e_;
+            int var9 = arg0->unknown_2c4_.cursorIndex_60_ + 8;
             if (var9 > var8)
                 var9 = var8;
-            arg0->unknown_2c4_.unknown_60_ = var9;
+            arg0->unknown_2c4_.cursorIndex_60_ = var9;
         }
         arg0->unknown_350_ = 1;
         return;

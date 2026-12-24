@@ -81,9 +81,9 @@ enum { Enum_020227dc_0 = 0, Enum_020227dc_0_2 = 0 };
 
 struct Struct_020fdc4c_7 {
     char unknown_0_[0x8 - Enum_020227dc_0_2];
-    void* unknown_8_;
+    void* pAllocator_8_;
     char unknown_c_[0x10 - 0xc];
-    void* unknown_10_;
+    void* pSubScreenDisplay_10_;
 };
 extern struct Struct_020fdc4c_7 data_020fdc4c;
 
@@ -166,8 +166,8 @@ extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
     var0->GetLoadedFileByID(arg0->unknown_a28_, &var8, &var9);
 
     struct Struct_0201f040 var10;
-    data_020fdc4c.unknown_10_ = arg0;
-    data_020fdc4c.unknown_8_ = var6;
+    data_020fdc4c.pSubScreenDisplay_10_ = arg0;
+    data_020fdc4c.pAllocator_8_ = var6;
     ((Script*)&var10)->Initialize();
     ((Script*)&var10)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020ef498);
     ((Script*)((struct Struct_0201f040_2*)&var10))->Load((struct Struct_02013fb4*)var8, (int)var9);

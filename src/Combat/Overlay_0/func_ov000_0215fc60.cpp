@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-struct Struct_ov000_0215fc60 { char unknown_0_[0xfe]; unsigned short unknown_fe_; };
+struct Struct_ov000_0215fc60 { char unknown_0_[0xfe]; unsigned short monsterId_fe_; };
 
-// USA: func_ov000_0215fc60
-extern "C" ARM int func_ov000_0215fc60(char* arg0) {
-    unsigned short var0 = ((struct Struct_ov000_0215fc60*)(arg0 + 0x8100))->unknown_fe_;
-    if (var0 == 0x320) return 1;
-    if (var0 == 0x321) return 2;
+// USA: GetUnwinnableBattleKind_ov000_0215fc60
+extern "C" ARM int GetUnwinnableBattleKind_ov000_0215fc60(char* battle) {
+    unsigned short monsterId = ((struct Struct_ov000_0215fc60*)(battle + 0x8100))->monsterId_fe_;
+    if (monsterId == 0x320) return 1;
+    if (monsterId == 0x321) return 2;
     return 0;
 }

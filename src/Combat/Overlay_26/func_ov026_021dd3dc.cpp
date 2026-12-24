@@ -44,7 +44,7 @@ extern "C" const Struct_ov026_021de6cc data_ov026_021de6cc;
 extern "C" const Struct_ov026_021de6cc data_ov026_021de6d4;
 
 extern "C" LocalWireless_0202b2f0* func_0202ae18();
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov026_021dd3dc(Struct_ov000_02161e30* arg0, Struct_ov000
     int var7;
     int var8;
     int var9 = 0;
-    if (func_ov000_0215fc60((char*)arg0) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
         return 1;
     }
     if (IsLocalWirelessOn_0202b7d8((int*)var6) == 0 || IsPartyMemberInBattle_020a35e0((unsigned char*)arg1, var9)) {

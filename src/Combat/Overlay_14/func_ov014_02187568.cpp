@@ -43,13 +43,13 @@ struct Struct_01ff8b48_13 {
 
 struct Struct_ov008_02188d74 {
     char unknown_0_[0x3c];
-    void* unknown_3c_;
+    void* pSpriteList_3c_;
     void* unknown_40_;
     char unknown_44_[4];
     unsigned int unknown_48_;
     short unknown_4c_;
     unsigned short unknown_4e_;
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
     char unknown_51_[3];
 
     void inline_ov008_02188d74(void* arg0, short arg1)
@@ -239,9 +239,9 @@ extern "C" ARM void func_ov014_02187568(Struct_ov014_02186bc8* arg0)
 #if !defined(jpn)
         SetMenuLayoutTextAlignment_02080798(arg0->unknown_c0_, 6, 1);
 #endif
-        arg0->unknown_f8_.unknown_50_ = 1;
+        arg0->unknown_f8_.isSubScreen_50_ = 1;
         arg0->unknown_f8_.inline_ov008_02188d74(arg0->unknown_d4_, 8);
-        arg0->unknown_f8_.unknown_3c_ = arg0->unknown_d8_;
+        arg0->unknown_f8_.pSpriteList_3c_ = arg0->unknown_d8_;
 #if defined(jpn)
         arg0->unknown_168_ = var1->QueueLoadFile(data_ov014_0218a551, NULL);
 #else

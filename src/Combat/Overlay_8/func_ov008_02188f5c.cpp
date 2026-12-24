@@ -84,23 +84,23 @@ struct Struct_ov008_02188f5c_3
     unsigned char unknown_10_;
     unsigned char unknown_11_;
     unsigned int unknown_14_;
-    char unknown_18_[0xbc];
-    char unknown_d4_[2][0x20];
-    char unknown_114_[0xe0];
-    void* unknown_1f4_;
-    void* unknown_1f8_;
-    void* unknown_1fc_;
-    SafeAllocator unknown_200_;
-    SafeAllocator unknown_214_;
+    char windowManager_18_[0xbc];
+    char bgLayers_d4_[2][0x20];
+    char textWindow_114_[0xe0];
+    void* pSpriteSet_1f4_;
+    void* pMetatiles_1f8_;
+    void* pSpriteList_1fc_;
+    SafeAllocator bgAllocator_200_;
+    SafeAllocator stringAllocator_214_;
     SafeAllocator unknown_228_;
-    SafeAllocator unknown_23c_;
+    SafeAllocator spriteAllocator_23c_;
     SafeAllocator unknown_250_;
-    SafeAllocator unknown_264_;
-    char unknown_278_[8];
+    SafeAllocator accoladeNameAllocator_264_;
+    char stringList_278_[8];
     char unknown_280_[8];
-    char unknown_288_[0x18];
-    char* unknown_2a0_;
-    void* unknown_2a4_;
+    char accoladeNames_288_[0x18];
+    char* pTextBuffer_2a0_;
+    void* pCharacterData_2a4_;
 #if defined(jpn)
     char unknown_2a8_[0xb44];
 #else
@@ -109,28 +109,28 @@ struct Struct_ov008_02188f5c_3
     Struct_ov008_02188f5c_4 unknown_df0_;
     Struct_ov008_02188f5c unknown_e1c_;
     unsigned char unknown_e98_;
-    signed char unknown_e99_;
-    signed char unknown_e9a_;
+    signed char state_e99_;
+    signed char step_e9a_;
     signed char unknown_e9b_;
     signed char unknown_e9c_;
 #if defined(jpn)
     int unknown1_e9c_[5];
 #else
-    int unknown_ea0_;
-    int unknown_ea4_;
-    int unknown_ea8_;
-    int unknown_eac_;
-    int unknown_eb0_;
-    int unknown_eb4_;
+    int stringLoadTaskId_ea0_;
+    int bgLoadTaskId_ea4_;
+    int spriteLoadTaskId_ea8_;
+    int profileStringsLoadTaskId_eac_;
+    int profileScriptLoadTaskId_eb0_;
+    int accoladeNamesLoadTaskId_eb4_;
 #endif
     unsigned char unknown_eb8_;
-    signed char unknown_eb9_;
+    signed char protagonistObjectIndex_eb9_;
     unsigned char unknown_eba_;
     unsigned char unknown_ebb_;
-    Struct_ov008_02188f5c_2* unknown_ebc_;
+    Struct_ov008_02188f5c_2* pGuest_ebc_;
     unsigned char unknown_ec0_0_ : 1;
     unsigned char unknown_ec0_1_ : 1;
-    unsigned char unknown_ec0_2_ : 1;
+    unsigned char hasLoadedAccoladeNames_ec0_2_ : 1;
     unsigned char unknown_ec0_3_ : 1;
     unsigned char unknown_ec0_4_ : 4;
     void* unknown_ec4_;
@@ -147,24 +147,24 @@ extern "C" ARM void func_ov008_02188f5c(Struct_ov008_02188f5c_3* arg0, signed ch
     SaveMainBGControl_02074af4(arg0);
     arg0->unknown_14_ = (REG_DISPCNT & 0x1f00) >> 8;
     REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | 0x100;
-    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)&arg0->unknown_18_);
-    ((BGLayer*)((BGLayer_02020cb8*)&arg0->unknown_d4_[0]))->Reset();
-    ((BGLayer*)((BGLayer_02020cb8*)&arg0->unknown_d4_[1]))->Reset();
-    InitTextWindow_0204c684(&arg0->unknown_114_);
-    ResetStringList_020727d8((StringList_020727d8*)&arg0->unknown_278_);
+    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)&arg0->windowManager_18_);
+    ((BGLayer*)((BGLayer_02020cb8*)&arg0->bgLayers_d4_[0]))->Reset();
+    ((BGLayer*)((BGLayer_02020cb8*)&arg0->bgLayers_d4_[1]))->Reset();
+    InitTextWindow_0204c684(&arg0->textWindow_114_);
+    ResetStringList_020727d8((StringList_020727d8*)&arg0->stringList_278_);
     ResetStringList_020727d8((StringList_020727d8*)&arg0->unknown_280_);
-    ((StringList*)((StringTable_0201099c_14*)&arg0->unknown_288_))->Reset();
-    arg0->unknown_1f4_ = NULL;
-    arg0->unknown_1f8_ = NULL;
-    arg0->unknown_1fc_ = NULL;
-    arg0->unknown_200_.ResetAllocatorPointer();
-    arg0->unknown_214_.ResetAllocatorPointer();
+    ((StringList*)((StringTable_0201099c_14*)&arg0->accoladeNames_288_))->Reset();
+    arg0->pSpriteSet_1f4_ = NULL;
+    arg0->pMetatiles_1f8_ = NULL;
+    arg0->pSpriteList_1fc_ = NULL;
+    arg0->bgAllocator_200_.ResetAllocatorPointer();
+    arg0->stringAllocator_214_.ResetAllocatorPointer();
     arg0->unknown_228_.ResetAllocatorPointer();
-    arg0->unknown_23c_.ResetAllocatorPointer();
+    arg0->spriteAllocator_23c_.ResetAllocatorPointer();
     arg0->unknown_250_.ResetAllocatorPointer();
-    arg0->unknown_264_.ResetAllocatorPointer();
-    arg0->unknown_2a0_ = NULL;
-    arg0->unknown_2a4_ = NULL;
+    arg0->accoladeNameAllocator_264_.ResetAllocatorPointer();
+    arg0->pTextBuffer_2a0_ = NULL;
+    arg0->pCharacterData_2a4_ = NULL;
     func_ov008_021843f8(&arg0->unknown_2a8_);
     func_ov008_02189228(&arg0->unknown_df0_);
     arg0->unknown_e1c_.unknown_0_0_ = 2000;
@@ -184,8 +184,8 @@ extern "C" ARM void func_ov008_02188f5c(Struct_ov008_02188f5c_3* arg0, signed ch
     arg0->unknown_e1c_.unknown_6_3_ = 706;
     arg0->unknown_e1c_.unknown_8_[0] = 0;
     arg0->unknown_e98_ = 0;
-    arg0->unknown_e99_ = 0;
-    arg0->unknown_e9a_ = 0;
+    arg0->state_e99_ = 0;
+    arg0->step_e9a_ = 0;
     arg0->unknown_e9b_ = 0;
     arg0->unknown_e9c_ = 0;
 #if defined(jpn)
@@ -195,25 +195,25 @@ extern "C" ARM void func_ov008_02188f5c(Struct_ov008_02188f5c_3* arg0, signed ch
     arg0->unknown1_e9c_[3] = -1;
     arg0->unknown1_e9c_[4] = -1;
 #else
-    arg0->unknown_ea0_ = -1;
-    arg0->unknown_ea4_ = -1;
-    arg0->unknown_ea8_ = -1;
-    arg0->unknown_eac_ = -1;
-    arg0->unknown_eb0_ = -1;
-    arg0->unknown_eb4_ = -1;
+    arg0->stringLoadTaskId_ea0_ = -1;
+    arg0->bgLoadTaskId_ea4_ = -1;
+    arg0->spriteLoadTaskId_ea8_ = -1;
+    arg0->profileStringsLoadTaskId_eac_ = -1;
+    arg0->profileScriptLoadTaskId_eb0_ = -1;
+    arg0->accoladeNamesLoadTaskId_eb4_ = -1;
 #endif
     arg0->unknown_ec4_ = NULL;
     arg0->unknown_ec8_ = 0;
     arg0->unknown_eb8_ = 0;
     arg0->unknown_eba_ = 0;
     arg0->unknown_ebb_ = 0;
-    arg0->unknown_ebc_ = arg2;
+    arg0->pGuest_ebc_ = arg2;
     arg0->unknown_ec0_0_ = 1;
     arg0->unknown_ec0_1_ = 0;
-    arg0->unknown_ec0_2_ = 0;
+    arg0->hasLoadedAccoladeNames_ec0_2_ = 0;
     arg0->unknown_ec0_3_ = 0;
-    arg0->unknown_eb9_ = arg1;
-    if (arg0->unknown_ebc_ == NULL)
+    arg0->protagonistObjectIndex_eb9_ = arg1;
+    if (arg0->pGuest_ebc_ == NULL)
     {
         GameObject* var1 = var0->GetPartyMemberByIndex(arg1);
         if (var1 != NULL)
@@ -242,6 +242,6 @@ extern "C" ARM void func_ov008_02188f5c(Struct_ov008_02188f5c_3* arg0, signed ch
     else
     {
         arg0->unknown_e98_ = 0xff;
-        memcpy(&arg0->unknown_e1c_, &arg0->unknown_ebc_->unknown_6c_, sizeof(Struct_ov008_02188f5c));
+        memcpy(&arg0->unknown_e1c_, &arg0->pGuest_ebc_->unknown_6c_, sizeof(Struct_ov008_02188f5c));
     }
 }

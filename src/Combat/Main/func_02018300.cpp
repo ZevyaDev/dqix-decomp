@@ -56,7 +56,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     if (!isOpenedHere) {
         void* flagManager = func_0205ec34();
         Struct_02018300_5 triggerResult;
-        triggerResult.unknown_28_ = door->unknown_20_;
+        triggerResult.unknown_28_ = door->facing_20_;
         triggerResult.unknown_1e_ = door->unknown_2c_.unknown1_0_.unknown_1_;
         triggerResult.unknown_1c_ = door->unknown_2c_.unknown1_0_.unknown_0_;
         triggerResult.unknown_c_ = zone->currentZoneID_;
@@ -69,7 +69,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         }
     }
     if (door->unknown_2c_.unknown1_0_.unknown_2_4_ & 32) {
-        short slideAngle = fix32ReduceAngle0To2Pi((short)(door->unknown_20_ + 0x1922));
+        short slideAngle = fix32ReduceAngle0To2Pi((short)(door->facing_20_ + 0x1922));
         int slideCos = fix32cos(slideAngle);
         Vector3i slideOffset;
         slideOffset.x = fix32sin(slideAngle);
@@ -120,7 +120,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     while (matchingDoor) {
         if (matchingDoor->unknown_2c_.unknown1_0_.unknown_0_ == door->unknown_2c_.unknown1_0_.unknown_0_ && matchingDoor->unknown_2c_.unknown1_0_.unknown_1_ == door->unknown_2c_.unknown1_0_.unknown_1_)
             matchingDoor->unknown_2c_.unknown1_0_.unknown_2_4_ = (unsigned short)(matchingDoor->unknown_2c_.unknown1_0_.unknown_2_4_ | 1);
-        matchingDoor = matchingDoor->unknown_70_;
+        matchingDoor = matchingDoor->pNext_70_;
     }
     if (isSoundPlayed) {
         Struct_020e6e74 doorSounds = data_020e6e74;

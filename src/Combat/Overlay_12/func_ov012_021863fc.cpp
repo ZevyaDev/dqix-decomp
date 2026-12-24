@@ -25,15 +25,15 @@
 struct Struct_ov012_021863fc_3
 {
     char unknown_0_[0x5c];
-    void* unknown_5c_;
+    void* pTextBuffer_5c_;
     char unknown_60_[0x998 - 0x60];
-    int unknown_998_;
+    int isOpen_998_;
 };
 
 struct Struct_ov012_021863fc_9
 {
     short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
+    unsigned char gender_14_0_ : 1;
     unsigned char unknown_14_1_ : 3;
     unsigned char unknown_14_4_ : 4;
 };
@@ -41,13 +41,13 @@ struct Struct_ov012_021863fc_9
 struct Struct_ov012_021863fc_11
 {
     char unknown_0_[0x488];
-    Struct_ov012_021863fc_9 unknown_488_;
+    Struct_ov012_021863fc_9 appearance_488_;
 };
 
 struct Struct_ov012_021863fc_12
 {
     char unknown_0_[0x150];
-    Struct_ov012_021863fc_11* unknown_150_;
+    Struct_ov012_021863fc_11* pPartyMemberData_150_;
 };
 
 struct Struct_ov012_021863fc_13
@@ -66,7 +66,7 @@ struct Struct_ov012_021863fc_13
     unsigned int unknown_4_0_ : 9;
     int unknown_5_1_ : 10;
     int unknown_6_3_ : 11;
-    int unknown_7_6_ : 1;
+    int hasSeenIntroduction_7_6_ : 1;
     unsigned int unknown_7_7_ : 1;
 };
 
@@ -85,43 +85,43 @@ struct Struct_01ff8b48_7
 struct Struct_ov012_021863fc
 {
     char unknown_0_[0x5f4];
-    void* unknown_5f4_;
-    void* unknown_5f8_;
-    char* unknown_5fc_;
+    void* pProfileStrings_5f4_;
+    void* pAccoladeNames_5f8_;
+    char* pProfileText_5fc_;
     char unknown_600_[4];
-    void* unknown_604_;
-    void* unknown_608_;
+    void* pSpriteSet_604_;
+    void* pMetatiles_608_;
     char unknown_60c_[0x614 - 0x60c];
 };
 
 struct Struct_ov012_021863fc_2
 {
     char unknown_0_[0x20];
-    SafeAllocator unknown_20_[7];
+    SafeAllocator allocators_20_[7];
     char unknown_ac_[0xd28 - 0xac];
-    Struct_ov012_021863fc unknown_d28_;
-    char unknown_133c_[8];
-    char unknown_1344_[0x18];
+    Struct_ov012_021863fc playerInfoPanel_d28_;
+    char stringList_133c_[8];
+    char accoladeNames_1344_[0x18];
     void* unknown_135c_;
     void* unknown_1360_;
     void* unknown_1364_;
-    void* unknown_1368_;
-    void* unknown_136c_;
-    unsigned char unknown_1370_;
-    unsigned char unknown_1371_;
+    void* pSubScreenSpriteSet_1368_;
+    void* pSubScreenMetatiles_136c_;
+    unsigned char step_1370_;
+    unsigned char activeWindowId_1371_;
     char unknown_1372_[2];
-    char* unknown_1374_;
+    char* pTextBuffer_1374_;
     const char* unknown_1378_;
-    void* unknown_137c_;
-    int unknown_1380_[6];
+    void* pCharacterData_137c_;
+    int loadTaskIds_1380_[6];
     char unknown_1398_[0x13bc - 0x1398];
-    char* unknown_13bc_;
-    signed char* unknown_13c0_;
-    unsigned short unknown_13c4_0_ : 5;
-    unsigned short unknown_13c4_5_ : 11;
+    char* pProfileText_13bc_;
+    signed char* pDQLocationIds_13c0_;
+    unsigned short dqLocationCount_13c4_0_ : 5;
+    unsigned short accoladeCount_13c4_5_ : 11;
     char unknown_13c6_[2];
-    unsigned short* unknown_13c8_;
-    unsigned int* unknown_13cc_;
+    unsigned short* pAccoladeIds_13c8_;
+    unsigned int* pEarnedAccoladeBits_13cc_;
 };
 
 struct StringList_02072a68_2;
@@ -256,72 +256,72 @@ extern "C" const char data_ov012_0218bf81[];
 extern "C" const char data_ov012_0218bf9a[];
 extern "C" const char data_ov012_0218bfad[];
 
-// USA: func_ov012_021863fc
-extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_10* arg0)
+// USA: UpdateProfileMenuLoad_ov012_021863fc
+extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_10* profileMenu)
 {
     GameState* var0 = GameState::GetInstance();
     GameResources* var1 = (GameResources*)GetResources_0200fb8c((int*)var0);
     BackgroundLoader* var2 = BackgroundLoader::GetInstance();
     GetFontLoader_02094a00();
-    if (arg0->unknown_1340_ == 0)
+    if (profileMenu->unknown_1340_ == 0)
     {
         if (IsQueueEmpty_02046b08(*(void***)((char*)var1 + 0x34f0)))
         {
             SetFlags00(var1, 0x10);
             SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0xf);
-            arg0->unknown_1344_ = (char*)((Struct_ov012_021863fc_4*)GetMessageWindow_020421a0())->unknown_28_;
+            profileMenu->unknown_1344_ = (char*)((Struct_ov012_021863fc_4*)GetMessageWindow_020421a0())->unknown_28_;
             unsigned int var3 = 0;
             Struct_ov012_021863fc_6* var4 = (Struct_ov012_021863fc_6*)var0->GetProtagonist();
             if (var4 != 0)
-                var3 = var4->unknown_144_->unknown_488_.unknown_14_0_;
+                var3 = var4->unknown_144_->unknown_488_.gender_14_0_;
             char var5[0x40];
             sprintf(var5, data_ov012_0218bf66, var3);
-            arg0->unknown_1350_[0] = var2->QueueLoadFile(data_ov012_0218bf81, 0);
-            arg0->unknown_1350_[1] = var2->QueueLoadFile(var5, 0);
-            arg0->unknown_1350_[2] = var2->QueueLoadFile(data_ov012_0218bf9a, 0);
-            arg0->unknown_1350_[3] = var2->QueueLoadFile(data_ov012_0218bfad, 0);
+            profileMenu->unknown_1350_[0] = var2->QueueLoadFile(data_ov012_0218bf81, 0);
+            profileMenu->unknown_1350_[1] = var2->QueueLoadFile(var5, 0);
+            profileMenu->unknown_1350_[2] = var2->QueueLoadFile(data_ov012_0218bf9a, 0);
+            profileMenu->unknown_1350_[3] = var2->QueueLoadFile(data_ov012_0218bfad, 0);
             SuspendMapDisplay_020dc2bc();
-            arg0->unknown_1340_++;
+            profileMenu->unknown_1340_++;
         }
         return;
     }
-    else if (arg0->unknown_1340_ == 1)
+    else if (profileMenu->unknown_1340_ == 1)
     {
         int var6;
         int var7 = 0;
         for (var6 = 0; var6 < 4; var6++)
         {
-            if (arg0->unknown_1350_[var6] == -1)
+            if (profileMenu->unknown_1350_[var6] == -1)
             {
                 var7++;
             }
-            else if (var2->GetTaskStatus(arg0->unknown_1350_[var6]))
+            else if (var2->GetTaskStatus(profileMenu->unknown_1350_[var6]))
             {
                 switch (var6)
                 {
                     case 0:
-                        func_ov012_02185e18((Struct_ov012_021863fc_2*)arg0);
+                        func_ov012_02185e18((Struct_ov012_021863fc_2*)profileMenu);
                         break;
                     case 1:
-                        func_ov012_02185f04((char*)arg0);
+                        func_ov012_02185f04((char*)profileMenu);
                         break;
                     case 2:
-                        func_ov012_02185f74((Struct_ov012_021863fc_2*)arg0);
+                        func_ov012_02185f74((Struct_ov012_021863fc_2*)profileMenu);
                         break;
                     case 3:
-                        func_ov012_021861e0((Struct_ov012_021863fc_2*)arg0);
+                        func_ov012_021861e0((Struct_ov012_021863fc_2*)profileMenu);
                         break;
                 }
                 break;
             }
         }
         if (var7 == 4)
-            arg0->unknown_1340_++;
+            profileMenu->unknown_1340_++;
         return;
     }
-    else if (arg0->unknown_1340_ == 2)
+    else if (profileMenu->unknown_1340_ == 2)
     {
-        func_ov012_02184654((Struct_ov012_021863fc_2*)arg0);
+        func_ov012_02184654((Struct_ov012_021863fc_2*)profileMenu);
         BG0CNT = (BG0CNT & ~3) | 3;
         BG1CNT = (BG1CNT & ~3) | 2;
         BG2CNT = (BG2CNT & ~3) | 1;
@@ -331,254 +331,254 @@ extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_10* arg0)
         CancelFontLoad_02094ab0(var8);
         RequestFontLoad_02094b34(var8, 0x6e, 0x1ff, 0, 0);
         SetSubBrightness(var1, -16, 15);
-        arg0->unknown_1340_++;
+        profileMenu->unknown_1340_++;
         return;
     }
-    else if (arg0->unknown_1340_ == 3)
+    else if (profileMenu->unknown_1340_ == 3)
     {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) && !IsSubBrightnessTransitionActive(var1))
         {
             SuspendMapDisplay_020dc2bc();
-            arg0->unknown_18_[2].Reset();
-            func_ov023_021e7220(&arg0->unknown_d0c_, 2);
-            func_ov023_021e71b4(&arg0->unknown_d0c_, &arg0->unknown_18_[2]);
-            arg0->unknown_d0c_.unknown_5f4_ = &arg0->unknown_1314_;
-            arg0->unknown_d0c_.unknown_5f8_ = &arg0->unknown_131c_;
-            arg0->unknown_d0c_.unknown_5fc_ = arg0->unknown_1414_;
-            func_ov012_021856c8(&arg0->unknown_14d8_);
-            func_ov012_02185690(&arg0->unknown_14d8_);
-            arg0->unknown_14d8_.unknown_1c_ = &arg0->unknown_18_[0];
-            arg0->unknown_14d8_.unknown_12_ = 1;
-            func_ov012_02186f3c(&arg0->unknown_14d8_);
-            arg0->unknown_1340_++;
+            profileMenu->unknown_18_[2].Reset();
+            func_ov023_021e7220(&profileMenu->unknown_d0c_, 2);
+            func_ov023_021e71b4(&profileMenu->unknown_d0c_, &profileMenu->unknown_18_[2]);
+            profileMenu->unknown_d0c_.unknown_5f4_ = &profileMenu->unknown_1314_;
+            profileMenu->unknown_d0c_.unknown_5f8_ = &profileMenu->unknown_131c_;
+            profileMenu->unknown_d0c_.unknown_5fc_ = profileMenu->unknown_1414_;
+            func_ov012_021856c8(&profileMenu->unknown_14d8_);
+            func_ov012_02185690(&profileMenu->unknown_14d8_);
+            profileMenu->unknown_14d8_.unknown_1c_ = &profileMenu->unknown_18_[0];
+            profileMenu->unknown_14d8_.unknown_12_ = 1;
+            func_ov012_02186f3c(&profileMenu->unknown_14d8_);
+            profileMenu->unknown_1340_++;
             return;
         }
     }
-    else if (arg0->unknown_1340_ == 4)
+    else if (profileMenu->unknown_1340_ == 4)
     {
-        if (func_ov012_02186f3c(&arg0->unknown_14d8_) && func_ov023_021e76c4(&arg0->unknown_d0c_))
+        if (func_ov012_02186f3c(&profileMenu->unknown_14d8_) && func_ov023_021e76c4(&profileMenu->unknown_d0c_))
         {
-            func_ov023_021e7b34(&arg0->unknown_d0c_, GetProtagonistObjectIndex_020100a8(var0));
-            func_ov012_0218bba0(arg0, 1, -1);
+            func_ov023_021e7b34(&profileMenu->unknown_d0c_, GetProtagonistObjectIndex_020100a8(var0));
+            func_ov012_0218bba0(profileMenu, 1, -1);
             SetSubBrightness(var1, 0, 15);
             void* var9 = func_0205ec34();
             for (int var10 = 0; var10 < 0x12; var10++)
             {
                 if (func_0206dfb0((int)var9, (unsigned char*)var9 + 0x8c, var10 + 0x200))
                 {
-                    arg0->unknown_1418_[arg0->unknown_141c_0_] = var10;
-                    arg0->unknown_141c_0_++;
+                    profileMenu->unknown_1418_[profileMenu->unknown_141c_0_] = var10;
+                    profileMenu->unknown_141c_0_++;
                 }
             }
             for (int var11 = 0; var11 < 0x1e0; var11++)
             {
-                if (arg0->unknown_1424_[var11 / 32] & (1 << (var11 % 32)))
+                if (profileMenu->unknown_1424_[var11 / 32] & (1 << (var11 % 32)))
                 {
-                    arg0->unknown_1420_[arg0->unknown_141c_5_] = var11;
-                    arg0->unknown_141c_5_++;
+                    profileMenu->unknown_1420_[profileMenu->unknown_141c_5_] = var11;
+                    profileMenu->unknown_141c_5_++;
                 }
             }
             Struct_ov012_021863fc_13* var12 = inline_ov012_021863fc_2(var0);
-            if (var12->unknown_7_6_ == 0)
+            if (var12->hasSeenIntroduction_7_6_ == 0)
             {
-                arg0->unknown_1340_++;
+                profileMenu->unknown_1340_++;
                 return;
             }
-            arg0->unknown_1341_ = 1;
-            arg0->unknown_1340_ = 0;
+            profileMenu->unknown_1341_ = 1;
+            profileMenu->unknown_1340_ = 0;
             return;
         }
     }
-    else if (arg0->unknown_1340_ == 5)
+    else if (profileMenu->unknown_1340_ == 5)
     {
         Struct_ov012_021863fc_4* var13 = (Struct_ov012_021863fc_4*)GetMessageWindow_020421a0();
-        StartMessage_0204500c(var13, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 500), 0);
+        StartMessage_0204500c(var13, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 500), 0);
         var13->unknown_868_ = 1;
-        arg0->unknown_1340_++;
+        profileMenu->unknown_1340_++;
         return;
     }
-    else if (arg0->unknown_1340_ == 6)
+    else if (profileMenu->unknown_1340_ == 6)
     {
         if (((Struct_ov012_021863fc_4*)GetMessageWindow_020421a0())->unknown_868_ == 0)
         {
             Struct_ov012_021863fc_13* var14 = inline_ov012_021863fc_2(var0);
-            var14->unknown_7_6_ = 1;
-            arg0->unknown_1341_ = 1;
-            arg0->unknown_1340_ = 0;
+            var14->hasSeenIntroduction_7_6_ = 1;
+            profileMenu->unknown_1341_ = 1;
+            profileMenu->unknown_1340_ = 0;
         }
     }
 }
 #else
-// USA: func_ov012_021863fc
-extern "C" ARM void func_ov012_021863fc(Struct_ov012_021863fc_2* arg0)
+// USA: UpdateProfileMenuLoad_ov012_021863fc
+extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_2* profileMenu)
 {
-    GameState* var15 = GameState::GetInstance();
-    GameResources* var16 = (GameResources*)GetResources_0200fb8c((int*)var15);
-    BackgroundLoader* var17 = BackgroundLoader::GetInstance();
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     GetFontLoader_02094a00();
-    if (arg0->unknown_1370_ == 0)
+    if (profileMenu->step_1370_ == 0)
     {
-        if (IsQueueEmpty_02046b08(*(void***)((char*)var16 + 0x3700)))
+        if (IsQueueEmpty_02046b08(*(void***)((char*)gameResources + 0x3700)))
         {
-            SetFlags00(var16, 0x10);
+            SetFlags00(gameResources, 0x10);
             SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0xf);
-            arg0->unknown_1374_ = (char*)GetMessageWindow_020421a0()->unknown_5c_;
-            unsigned int var18 = 0;
-            Struct_ov012_021863fc_12* var19 = (Struct_ov012_021863fc_12*)var15->GetProtagonist();
-            if (var19 != 0)
-                var18 = var19->unknown_150_->unknown_488_.unknown_14_0_;
-            char var20[0x40];
-            char var21[0x20];
-            sprintf(var20, data_ov012_0218b224, var18);
-            sprintf(var21, data_ov012_0218b23b, var18);
-            arg0->unknown_1380_[0] = var17->QueueLoadFileInGP2(data_ov012_0218b24e, data_ov012_0218b263, 0);
-            arg0->unknown_1380_[1] = var17->QueueLoadFileInGP2(data_ov012_0218b274, data_ov012_0218b289, 0);
-            arg0->unknown_1380_[2] = var17->QueueLoadFileInGP2(var20, var21, 0);
-            arg0->unknown_1380_[3] = var17->QueueLoadFile(data_ov012_0218b29a, 0);
-            arg0->unknown_1380_[4] = var17->QueueLoadFileInGP2(data_ov012_0218b2ad, data_ov012_0218b2c2, 0);
-            arg0->unknown_1380_[5] = var17->QueueLoadFile(data_ov012_0218b2d3, 0);
+            profileMenu->pTextBuffer_1374_ = (char*)GetMessageWindow_020421a0()->pTextBuffer_5c_;
+            unsigned int gender = 0;
+            Struct_ov012_021863fc_12* protagonist = (Struct_ov012_021863fc_12*)gameState->GetProtagonist();
+            if (protagonist != 0)
+                gender = protagonist->pPartyMemberData_150_->appearance_488_.gender_14_0_;
+            char accoladeArchiveName[0x40];
+            char accoladeFileName[0x20];
+            sprintf(accoladeArchiveName, data_ov012_0218b224, gender);
+            sprintf(accoladeFileName, data_ov012_0218b23b, gender);
+            profileMenu->loadTaskIds_1380_[0] = backgroundLoader->QueueLoadFileInGP2(data_ov012_0218b24e, data_ov012_0218b263, 0);
+            profileMenu->loadTaskIds_1380_[1] = backgroundLoader->QueueLoadFileInGP2(data_ov012_0218b274, data_ov012_0218b289, 0);
+            profileMenu->loadTaskIds_1380_[2] = backgroundLoader->QueueLoadFileInGP2(accoladeArchiveName, accoladeFileName, 0);
+            profileMenu->loadTaskIds_1380_[3] = backgroundLoader->QueueLoadFile(data_ov012_0218b29a, 0);
+            profileMenu->loadTaskIds_1380_[4] = backgroundLoader->QueueLoadFileInGP2(data_ov012_0218b2ad, data_ov012_0218b2c2, 0);
+            profileMenu->loadTaskIds_1380_[5] = backgroundLoader->QueueLoadFile(data_ov012_0218b2d3, 0);
             SuspendMapDisplay_020dc2bc();
-            arg0->unknown_1370_++;
+            profileMenu->step_1370_++;
         }
         return;
     }
-    else if (arg0->unknown_1370_ == 1)
+    else if (profileMenu->step_1370_ == 1)
     {
-        int var22;
-        int var23 = 0;
-        for (var22 = 0; var22 < 6; var22++)
+        int i;
+        int finishedCount = 0;
+        for (i = 0; i < 6; i++)
         {
-            if (arg0->unknown_1380_[var22] == -1)
+            if (profileMenu->loadTaskIds_1380_[i] == -1)
             {
-                var23++;
+                finishedCount++;
             }
-            else if (var17->GetTaskStatus(arg0->unknown_1380_[var22]))
+            else if (backgroundLoader->GetTaskStatus(profileMenu->loadTaskIds_1380_[i]))
             {
-                switch (var22)
+                switch (i)
                 {
                     case 0:
-                        func_ov012_02185e18(arg0);
+                        func_ov012_02185e18(profileMenu);
                         break;
                     case 1:
-                        func_ov012_02185ea8((char*)arg0);
+                        func_ov012_02185ea8((char*)profileMenu);
                         break;
                     case 2:
-                        func_ov012_02185f04((char*)arg0);
+                        func_ov012_02185f04((char*)profileMenu);
                         break;
                     case 3:
-                        func_ov012_02185f74(arg0);
+                        func_ov012_02185f74(profileMenu);
                         break;
                     case 4:
-                        func_ov012_021861e0(arg0);
+                        func_ov012_021861e0(profileMenu);
                         break;
                     case 5:
-                        func_ov012_021862fc(arg0);
+                        func_ov012_021862fc(profileMenu);
                         break;
                 }
                 break;
             }
         }
-        if (var23 == 6)
-            arg0->unknown_1370_++;
+        if (finishedCount == 6)
+            profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 2)
+    else if (profileMenu->step_1370_ == 2)
     {
-        func_ov012_02184654(arg0);
+        func_ov012_02184654(profileMenu);
         BG0CNT = (BG0CNT & ~3) | 3;
         BG1CNT = (BG1CNT & ~3) | 2;
         BG2CNT = (BG2CNT & ~3) | 1;
         BG3CNT = (BG3CNT & ~3) | 0;
         DISPCNT = (DISPCNT & ~0x1f00) | 0x1f00;
-        FontLoader_0208cb08* var24 = GetFontLoader_02094a00();
-        CancelFontLoad_02094ab0(var24);
-        RequestFontLoad_02094b34(var24, 0x6e, 0x1ff, 0, 0);
-        SetSubBrightness(var16, -16, 15);
-        arg0->unknown_1370_++;
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        CancelFontLoad_02094ab0(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x6e, 0x1ff, 0, 0);
+        SetSubBrightness(gameResources, -16, 15);
+        profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 3)
+    else if (profileMenu->step_1370_ == 3)
     {
-        if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) && !IsSubBrightnessTransitionActive(var16))
+        if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) && !IsSubBrightnessTransitionActive(gameResources))
         {
             SuspendMapDisplay_020dc2bc();
-            arg0->unknown_20_[2].Reset();
-            func_ov023_021e7220(&arg0->unknown_d28_, 2);
-            func_ov023_021e71b4(&arg0->unknown_d28_, &arg0->unknown_20_[2]);
-            arg0->unknown_d28_.unknown_5f4_ = &arg0->unknown_133c_;
-            arg0->unknown_d28_.unknown_5f8_ = &arg0->unknown_1344_;
-            arg0->unknown_d28_.unknown_5fc_ = arg0->unknown_13bc_;
-            arg0->unknown_d28_.unknown_604_ = arg0->unknown_1368_;
-            arg0->unknown_d28_.unknown_608_ = arg0->unknown_136c_;
-            arg0->unknown_1370_++;
+            profileMenu->allocators_20_[2].Reset();
+            func_ov023_021e7220(&profileMenu->playerInfoPanel_d28_, 2);
+            func_ov023_021e71b4(&profileMenu->playerInfoPanel_d28_, &profileMenu->allocators_20_[2]);
+            profileMenu->playerInfoPanel_d28_.pProfileStrings_5f4_ = &profileMenu->stringList_133c_;
+            profileMenu->playerInfoPanel_d28_.pAccoladeNames_5f8_ = &profileMenu->accoladeNames_1344_;
+            profileMenu->playerInfoPanel_d28_.pProfileText_5fc_ = profileMenu->pProfileText_13bc_;
+            profileMenu->playerInfoPanel_d28_.pSpriteSet_604_ = profileMenu->pSubScreenSpriteSet_1368_;
+            profileMenu->playerInfoPanel_d28_.pMetatiles_608_ = profileMenu->pSubScreenMetatiles_136c_;
+            profileMenu->step_1370_++;
             return;
         }
     }
-    else if (arg0->unknown_1370_ == 4)
+    else if (profileMenu->step_1370_ == 4)
     {
-        if (func_ov023_021e76c4(&arg0->unknown_d28_))
+        if (func_ov023_021e76c4(&profileMenu->playerInfoPanel_d28_))
         {
-            func_ov023_021e7b34(&arg0->unknown_d28_, GetProtagonistObjectIndex_020100a8(var15));
-            func_ov012_0218adac(arg0, 1, -1, 0);
-            SetSubBrightness(var16, 0, 15);
-            void* var25 = func_0205ec34();
-            for (int var26 = 0; var26 < 0x12; var26++)
+            func_ov023_021e7b34(&profileMenu->playerInfoPanel_d28_, GetProtagonistObjectIndex_020100a8(gameState));
+            func_ov012_0218adac(profileMenu, 1, -1, 0);
+            SetSubBrightness(gameResources, 0, 15);
+            void* flagManager = func_0205ec34();
+            for (int i = 0; i < 0x12; i++)
             {
-                if (func_0206dfb0((int)var25, (unsigned char*)var25 + 0x8c, var26 + 0x200))
+                if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, i + 0x200))
                 {
-                    arg0->unknown_13c0_[arg0->unknown_13c4_0_] = var26;
-                    arg0->unknown_13c4_0_++;
+                    profileMenu->pDQLocationIds_13c0_[profileMenu->dqLocationCount_13c4_0_] = i;
+                    profileMenu->dqLocationCount_13c4_0_++;
                 }
             }
-            for (int var27 = 0; var27 < 0x1e0; var27++)
+            for (int i = 0; i < 0x1e0; i++)
             {
-                if (arg0->unknown_13cc_[var27 / 32] & (1 << (var27 % 32)))
+                if (profileMenu->pEarnedAccoladeBits_13cc_[i / 32] & (1 << (i % 32)))
                 {
-                    arg0->unknown_13c8_[arg0->unknown_13c4_5_] = var27;
-                    arg0->unknown_13c4_5_++;
+                    profileMenu->pAccoladeIds_13c8_[profileMenu->accoladeCount_13c4_5_] = i;
+                    profileMenu->accoladeCount_13c4_5_++;
                 }
             }
-            Struct_ov012_021863fc_13* var28 = inline_ov012_021863fc(var15);
-            if (var28->unknown_7_6_ == 0)
+            Struct_ov012_021863fc_13* profile = inline_ov012_021863fc(gameState);
+            if (profile->hasSeenIntroduction_7_6_ == 0)
             {
-                arg0->unknown_1370_++;
+                profileMenu->step_1370_++;
             }
             else
             {
-                arg0->unknown_1371_ = 1;
-                arg0->unknown_1370_ = 0;
+                profileMenu->activeWindowId_1371_ = 1;
+                profileMenu->step_1370_ = 0;
             }
-            unsigned short var29 = 0x294a;
-            void* var30 = arg0->unknown_137c_;
-            memcpy(var30, &var29, sizeof(var29));
-            CleanInvalidateCacheRange((const void*)(var30), sizeof(var29));
-            LoadToMainBGStandardPalette(var30, 4, sizeof(var29));
-            CleanCacheRange(var30, sizeof(var29));
-            unsigned short var31 = 0x1ce7;
-            void* var32 = arg0->unknown_137c_;
-            memcpy(var32, &var31, sizeof(var31));
-            CleanInvalidateCacheRange((const void*)(var32), sizeof(var31));
-            LoadToMainBGStandardPalette(var32, 8, sizeof(var31));
-            CleanCacheRange(var32, sizeof(var31));
+            unsigned short dimColor = 0x294a;
+            void* paletteBuffer = profileMenu->pCharacterData_137c_;
+            memcpy(paletteBuffer, &dimColor, sizeof(dimColor));
+            CleanInvalidateCacheRange((const void*)(paletteBuffer), sizeof(dimColor));
+            LoadToMainBGStandardPalette(paletteBuffer, 4, sizeof(dimColor));
+            CleanCacheRange(paletteBuffer, sizeof(dimColor));
+            unsigned short darkColor = 0x1ce7;
+            void* darkPaletteBuffer = profileMenu->pCharacterData_137c_;
+            memcpy(darkPaletteBuffer, &darkColor, sizeof(darkColor));
+            CleanInvalidateCacheRange((const void*)(darkPaletteBuffer), sizeof(darkColor));
+            LoadToMainBGStandardPalette(darkPaletteBuffer, 8, sizeof(darkColor));
+            CleanCacheRange(darkPaletteBuffer, sizeof(darkColor));
             return;
         }
     }
-    else if (arg0->unknown_1370_ == 5)
+    else if (profileMenu->step_1370_ == 5)
     {
-        Struct_ov012_021863fc_3* var33 = GetMessageWindow_020421a0();
-        StartMessage_0204500c(var33, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, 500), 0, 0xe3);
-        var33->unknown_998_ = 1;
-        arg0->unknown_1370_++;
+        Struct_ov012_021863fc_3* messageWindow = GetMessageWindow_020421a0();
+        StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->stringList_133c_, 500), 0, 0xe3);
+        messageWindow->isOpen_998_ = 1;
+        profileMenu->step_1370_++;
         return;
     }
-    else if (arg0->unknown_1370_ == 6)
+    else if (profileMenu->step_1370_ == 6)
     {
-        if (GetMessageWindow_020421a0()->unknown_998_ == 0)
+        if (GetMessageWindow_020421a0()->isOpen_998_ == 0)
         {
-            Struct_ov012_021863fc_13* var34 = inline_ov012_021863fc(var15);
-            var34->unknown_7_6_ = 1;
-            arg0->unknown_1371_ = 1;
-            arg0->unknown_1370_ = 0;
+            Struct_ov012_021863fc_13* profile = inline_ov012_021863fc(gameState);
+            profile->hasSeenIntroduction_7_6_ = 1;
+            profileMenu->activeWindowId_1371_ = 1;
+            profileMenu->step_1370_ = 0;
         }
     }
 }

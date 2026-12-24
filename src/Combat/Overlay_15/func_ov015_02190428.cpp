@@ -9,7 +9,7 @@
 extern "C" int func_ov015_02190c98(void* arg0);
 extern "C" void func_02029060();
 extern "C" void func_02028d58(int arg0);
-extern "C" void func_02029988(void* arg0, int arg1);
+extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
 extern "C" void func_0202920c(int arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" void func_02029088();
 extern "C" void func_020bbcb4();
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov015_02190428(struct Struct_ov015_02190428* arg0) {
     func_02029060();
     if (arg0->unknown_330_ != 2) arg0->unknown_350_ = 0;
     func_02028d58(arg0->unknown_354_);
-    func_02029988((char*)arg0 + 0x2c4, 1);
+    UpdateTextMenu_02029988((char*)arg0 + 0x2c4, 1);
     arg0->unknown_334_ = 0;
     func_02028d58(0);
     func_0202920c(0xf, 0x81, 0x17, 6, 0x9e);

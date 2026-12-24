@@ -357,7 +357,7 @@ extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*
 extern "C" int func_ov024_021eb1ec(void*, int);
 extern "C" int func_ov024_021eb2b4(struct Struct_ov024_021ea4d0* arg0);
 extern "C" int func_ov024_021eb344(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void func_ov024_021eb3e0(struct Struct_ov024_021ea4d0* arg0, int arg1);
 extern "C" void func_ov000_0215af54(void* arg0, int arg1, int arg2);
 struct Struct_0208978c;
@@ -906,7 +906,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
                 if (var83 >= 4) var83 = 3;
                 float var84 = data_ov024_021fe738[var83];
                 int var85 = (int)(var84 * (float)(unsigned int)(func_ov024_021eb344(arg0, var4, var81) + var15->unknown_2c_.unknown_2_4_));
-                if (func_ov000_0215fc60((char*)arg0->unknown_10_) != 0) var85 = 0;
+                if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) != 0) var85 = 0;
                 if (var82 < var85) {
                     var80->unknown_138_->unknown_3b_.unknown_0_3_ = 1;
                     func_ov024_021eb3e0(arg0, var4);
@@ -957,7 +957,7 @@ extern "C" ARM void func_ov024_021eb5d0(struct Struct_ov024_021ea4d0* arg0, stru
             int var95 = func_02085038((char*)var91->unknown_150_);
             int var96 = func_ov000_02159d24(arg0->unknown_10_, var18) + var15->unknown_2c_.unknown_2_4_;
             int var97 = (int)(var94 * (float)(unsigned int)(var96 + var95));
-            if (func_ov000_0215fc60((char*)arg0->unknown_10_) != 0) var97 = 0;
+            if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) != 0) var97 = 0;
             if (var92 < var97) {
                 var91->unknown_138_->unknown_3b_.unknown_0_3_ = 1;
                 func_ov024_021eb3e0(arg0, var18);

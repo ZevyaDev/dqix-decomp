@@ -38,7 +38,7 @@ int* func_0202ae18(); void LoadPartyMemberColors_020dc7e8(int,int); int UpdateTe
 void func_ov000_02175fc8(void*);void func_ov000_02174d08(void*);void func_ov000_02175024(void*,int);
 void* FindPartyMemberPanel_ov000_02161318(void*,int);
 void func_ov000_0217f304(void*,int,int,void*);void func_ov000_0217c908(void*,int,int);
-void func_ov000_02176e3c(void*,void*,int,int,int,int);
+void RebuildBattleMenuWindowText_ov000_02176e3c(void*,void*,int,int,int,int);
 int func_ov000_0217fd60(void*,int);void func_ov000_021751ac(void*);
 void func_ov000_0217f00c(void*,int,int);void ExpandSelectedMemberPanel_ov000_02175258(void*);
 void func_ov000_0218099c(void*,int);void func_ov000_02180a64(void*);
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov000_021735d0(Struct_ov000_021682ec_5* arg0,int arg1)
         int var7=arg0->unknown_1d60_[arg0->unknown_1d68_]==100;
         if(var7 & IsLocalWirelessOn_0202b7d8(func_0202ae18())){
             if(arg0->unknown_1d81_==1){
-                for(int var8=0;var8<2;var8++)func_ov000_02176e3c(arg0,var6,23,data_ov000_02183ff0,data_ov000_02184288[1],0);
+                for(int var8=0;var8<2;var8++)RebuildBattleMenuWindowText_ov000_02176e3c(arg0,var6,23,data_ov000_02183ff0,data_ov000_02184288[1],0);
                 arg0->unknown_1d81_=2;
             }else if(arg0->unknown_1d81_==0)arg0->unknown_1d81_=1;
         }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_020aaf84(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 struct Struct_02000c9c_11;
 extern "C" void ClearErrorScreenRequest_0201155c(struct Struct_02000c9c_11* gameState);
 extern "C" unsigned char GetMusicVolumeLevel_0209ca98(char* manager);
@@ -28,10 +28,10 @@ extern "C" ARM int func_ov004_0216e490(void* arg0) {
     GameState* var0 = GameState::GetInstance();
 #if defined(jpn)
     data_ov004_02171034[3] = 0;
-    int var1 = func_020aaf84(*(void**)&data_ov004_02171034[0xc], 0, 1, 0);
+    int var1 = LoadSaveData_020aaf84(*(void**)&data_ov004_02171034[0xc], 0, 1, 0);
 #else
     data_ov004_02171034[5] = 0;
-    int var1 = func_020aaf84(*(void**)&data_ov004_02171034[0x10], 0, 1, 0);
+    int var1 = LoadSaveData_020aaf84(*(void**)&data_ov004_02171034[0x10], 0, 1, 0);
 #endif
     if (var1 == 0) {
         ClearErrorScreenRequest_0201155c((struct Struct_02000c9c_11*)var0);

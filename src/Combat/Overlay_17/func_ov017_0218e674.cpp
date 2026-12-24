@@ -25,7 +25,7 @@ struct Struct_ov017_0218e674_2 {
 extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_02037d88(GameObject* arg0);
+extern "C" void UpdateFieldPartyMember_02037d88(GameObject* partyMember);
 extern "C" void func_ov017_0218e210(int arg0, int arg1);
 extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
@@ -83,10 +83,10 @@ extern "C" ARM void func_ov017_0218e674(unsigned char* arg0) {
              (var9->obj3D_.unknown_4_ == 0 && (*(unsigned int*)((char*)var9 + Enum_ov017_0218e674_396) & 1) != 0)) &&
             GetFollowedObjectIndex_02039860(var9) >= 0) {
             var2[var8] = 1;
-            func_02037d88(var9);
+            UpdateFieldPartyMember_02037d88(var9);
             func_ov017_02193428(var9, NULL);
         } else if (GetFollowLineIndex_02039874(var9) != 0) {
-            func_02037d88(var9);
+            UpdateFieldPartyMember_02037d88(var9);
         } else {
             func_02052ae8((struct Struct_02037d88_11*)var9);
         }

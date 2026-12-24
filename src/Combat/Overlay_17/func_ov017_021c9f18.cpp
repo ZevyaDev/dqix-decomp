@@ -71,8 +71,8 @@ extern "C" ARM void func_ov017_021c9f18(void* arg0, const Struct_ov017_021c9f18*
     if (var10->unknown_2_ != 0 && func_ov017_021b8480(var10) == 0) var3 = 0;
     if (arg1->unknown_4_3_ != 0) {
         if (var3 != 0) {
-            if (arg1->unknown_6_ == 0) var1->unknown_18c_ |= 1;
-            else var1->unknown_18c_ &= ~1;
+            if (arg1->unknown_6_ == 0) var1->memberFlags_18c_ |= 1;
+            else var1->memberFlags_18c_ &= ~1;
         } else {
             if (arg1->unknown_6_ == 0) func_02054224(var1);
             else func_02054234(var1);

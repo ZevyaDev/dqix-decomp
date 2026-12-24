@@ -13,7 +13,7 @@
 
 extern "C" int func_02092bcc(void* arg0, int arg1);
 extern "C" int func_02092b34(void* arg0);
-extern "C" void func_ov000_02176e3c(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
 
 // USA: func_ov000_0217de64
@@ -28,6 +28,6 @@ extern "C" ARM void func_ov000_0217de64(char* arg0, int arg1, int arg2) {
     signed char var2 = *(signed char*)(arg0 + REGION_OFFSET_1);
     *(unsigned char*)(arg0 + var2 + REGION_OFFSET_2) = 0;
     *(signed char*)(arg0 + REGION_OFFSET_1) = *(signed char*)(arg0 + REGION_OFFSET_1) - 1;
-    func_ov000_02176e3c(arg0, 0, *(signed char*)(arg0 + *(signed char*)(arg0 + REGION_OFFSET_1) + REGION_OFFSET_2), arg1, arg2, 0);
+    RebuildBattleMenuWindowText_ov000_02176e3c(arg0, 0, *(signed char*)(arg0 + *(signed char*)(arg0 + REGION_OFFSET_1) + REGION_OFFSET_2), arg1, arg2, 0);
     func_ov000_0217c638(arg0, arg1, arg2);
 }

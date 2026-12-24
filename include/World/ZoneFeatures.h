@@ -71,14 +71,14 @@ public:
     // Used by opcodes 6a, 6b, 73, 74
     struct Struct_02018300
     {
-        unsigned short unknown_0_;
-        int unknown_4_;
+        unsigned short id_0_;
+        int type_4_;
         Struct_02014900 unknown_8_;
-        Struct_02014900 unknown_14_;
-        short unknown_20_;
-        short unknown_22_;
-        int unknown_24_;
-        int unknown_28_;
+        Struct_02014900 size_14_;
+        short facing_20_;
+        short angle_22_;
+        int maxDistanceSq_24_;
+        int triggerFlags_28_;
         union
         {
             struct {
@@ -175,7 +175,7 @@ public:
                 };
             } unknown7_0_;
         } unknown_2c_;
-        Struct_02018300* unknown_70_;
+        Struct_02018300* pNext_70_;
 
         void func_0201d424();
     };

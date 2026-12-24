@@ -21,7 +21,7 @@ struct Struct_ov003_02154af4_3 {
     char unknown_308_[0x20c - 0x1f0];
     Struct_ov003_0216201c *unknown_324_;
     char unknown_210_[0x28c - 0x210];
-    unsigned int unknown_464_;
+    unsigned int flags_464_;
     char unknown_290_[0x298 - 0x290];
 #else
 struct Struct_ov003_0216201c {
@@ -34,7 +34,7 @@ struct Struct_ov003_02154af4_3 {
     char unknown_308_[0x324 - 0x308];
     Struct_ov003_0216201c *unknown_324_;
     char unknown_328_[0x464 - 0x328];
-    unsigned int unknown_464_;
+    unsigned int flags_464_;
     char unknown_468_[0x470 - 0x468];
 #endif
     short *unknown_470_;
@@ -50,8 +50,8 @@ struct Struct_ov003_02154af4_3 {
     char unknown_48e_[0x49f - 0x48e];
     signed char unknown_49f_;
     char unknown_4a0_[0x4a3 - 0x4a0];
-    unsigned char unknown_4a3_;
-    unsigned char unknown_4a4_;
+    unsigned char state_4a3_;
+    unsigned char step_4a4_;
 };
 
 struct Struct_ov003_0216253c {
@@ -96,7 +96,7 @@ extern "C" int func_ov003_021669f0(Struct_ov003_02154af4_3 *);
 extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
     Struct_ov003_0216201c *var0    = arg0->unknown_324_;
     unsigned int *var1  = func_020d6c00();
-    unsigned char var2 = arg0->unknown_4a4_;
+    unsigned char var2 = arg0->step_4a4_;
 
     if (var2 == 0) {
         arg0->unknown_480_   = -1;
@@ -111,15 +111,15 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
         func_ov003_02165c9c(arg0);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_308_);
         arg0->unknown_470_ = 0;
-        arg0->unknown_464_ |= 0x780000;
-        if (arg0->unknown_464_ & 1) {
-            arg0->unknown_464_ |= 0x800000;
+        arg0->flags_464_ |= 0x780000;
+        if (arg0->flags_464_ & 1) {
+            arg0->flags_464_ |= 0x800000;
         }
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
     } else if (var2 == 1) {
         arg0->unknown_484_ = 0x48;
-        arg0->unknown_464_ |= 2;
-        arg0->unknown_4a4_ = 4;
+        arg0->flags_464_ |= 2;
+        arg0->step_4a4_ = 4;
     } else if (var2 == 4) {
         arg0->unknown_480_   = -1;
         arg0->unknown_49f_   = 0;
@@ -131,23 +131,23 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
         SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 0x15, 1);
         OpenMenuLayoutWindow_020813ec(var0, 0x15);
         func_ov003_02165c9c(arg0);
-        arg0->unknown_464_ |= 0x780000;
-        if (arg0->unknown_464_ & 1) {
-            arg0->unknown_464_ |= 0x800000;
+        arg0->flags_464_ |= 0x780000;
+        if (arg0->flags_464_ & 1) {
+            arg0->flags_464_ |= 0x800000;
         }
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_308_);
         arg0->unknown_470_  = 0;
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
         SetGlobalFlags_020466e4(var1, 0x40);
-        arg0->unknown_464_ |= 0x400;
+        arg0->flags_464_ |= 0x400;
     } else if (var2 == 5) {
         arg0->unknown_470_ = &arg0->unknown_48c_;
-        arg0->unknown_464_ |= 1;
+        arg0->flags_464_ |= 1;
         func_ov003_02165bd8(arg0);
-        if (arg0->unknown_464_ & 0x1000000) {
-            arg0->unknown_464_ |= 0x780000;
-            if (arg0->unknown_464_ & 1) {
-                arg0->unknown_464_ |= 0x800000;
+        if (arg0->flags_464_ & 0x1000000) {
+            arg0->flags_464_ |= 0x780000;
+            if (arg0->flags_464_ & 1) {
+                arg0->flags_464_ |= 0x800000;
             }
         }
         int var3 = arg0->unknown_48c_ - 0x15 + arg0->unknown_49f_ * 4;
@@ -161,10 +161,10 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
                 ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_308_);
                 arg0->unknown_470_ = 0;
                 CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var0);
-                arg0->unknown_464_ |= 0x80000;
+                arg0->flags_464_ |= 0x80000;
                 arg0->unknown_484_  = 0x4d;
-                arg0->unknown_4a4_ = 100;
-                arg0->unknown_464_ |= 0x800;
+                arg0->step_4a4_ = 100;
+                arg0->flags_464_ |= 0x800;
             }
             Struct_ov003_0216253c *var4 = func_ov003_02160bd0(arg0, var3);
             if (var4 == NULL) {
@@ -179,8 +179,8 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_308_);
             arg0->unknown_470_ = 0;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var0);
-            arg0->unknown_464_ |= 0x80000;
-            arg0->unknown_464_ |= 8;
+            arg0->flags_464_ |= 0x80000;
+            arg0->flags_464_ |= 8;
             unsigned char *var6 = (unsigned char *) GetGameResources();
             int *var7           = func_0202ae18();
             if (IsLocalWirelessOn_0202b7d8(var7) != 0 && IsNotLocalWirelessGuest_0202c508(var7) != 0) {
@@ -190,95 +190,95 @@ extern "C" ARM void func_ov003_0216253c(Struct_ov003_02154af4_3 *arg0) {
             int var9 = func_ov003_02160b84(arg0);
             if (var8 + var9 == 4) {
                 CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var0);
-                arg0->unknown_464_ |= 0x80000;
+                arg0->flags_464_ |= 0x80000;
                 arg0->unknown_484_  = 6;
                 arg0->unknown_486_  = 2;
-                arg0->unknown_4a3_  = 1;
-                arg0->unknown_4a4_ = 0;
+                arg0->state_4a3_  = 1;
+                arg0->step_4a4_ = 0;
             } else {
                 int var10 = var4->unknown_13f_0_;
                 if (var10 == 2 || var10 == 4) {
                     arg0->unknown_484_  = 0x52;
-                    arg0->unknown_4a4_ = 9;
-                    arg0->unknown_464_ |= 2;
-                    arg0->unknown_464_ |= 0x8000;
+                    arg0->step_4a4_ = 9;
+                    arg0->flags_464_ |= 2;
+                    arg0->flags_464_ |= 0x8000;
                 } else if (var10 == 3) {
                     arg0->unknown_484_  = 0x53;
-                    arg0->unknown_4a4_ = 9;
-                    arg0->unknown_464_ |= 2;
-                    arg0->unknown_464_ |= 0x8000;
+                    arg0->step_4a4_ = 9;
+                    arg0->flags_464_ |= 2;
+                    arg0->flags_464_ |= 0x8000;
                 } else {
                     arg0->unknown_484_  = 0x3d;
-                    arg0->unknown_4a4_ = 8;
-                    arg0->unknown_464_ |= 2;
-                    arg0->unknown_464_ |= 0x8000;
+                    arg0->step_4a4_ = 8;
+                    arg0->flags_464_ |= 2;
+                    arg0->flags_464_ |= 0x8000;
                 }
             }
-            arg0->unknown_464_ |= 0x800;
+            arg0->flags_464_ |= 0x800;
         } else {
             if (func_ov003_02160a68(arg0) == 0) {
                 return;
             }
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var0);
-            arg0->unknown_464_ |= 0x80000;
+            arg0->flags_464_ |= 0x80000;
             arg0->unknown_484_  = 2;
-            arg0->unknown_4a3_  = 1;
-            arg0->unknown_4a4_ = 0;
-            arg0->unknown_464_ |= 0x800;
+            arg0->state_4a3_  = 1;
+            arg0->step_4a4_ = 0;
+            arg0->flags_464_ |= 0x800;
         }
     } else if (var2 == 6) {
         func_ov003_021612c0(arg0);
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
     } else if (var2 == 7) {
         int var11 = func_ov003_02161344(arg0);
         if (var11 != -1) {
             if (var11 == 1) {
                 arg0->unknown_484_  = 7;
-                arg0->unknown_4a3_  = 3;
-                arg0->unknown_4a4_ = 0;
-                arg0->unknown_464_ |= 0x100;
+                arg0->state_4a3_  = 3;
+                arg0->step_4a4_ = 0;
+                arg0->flags_464_ |= 0x100;
             }
         } else {
             arg0->unknown_480_  = -1;
             arg0->unknown_484_  = 4;
-            arg0->unknown_4a4_ = 4;
-            arg0->unknown_464_ &= ~8;
+            arg0->step_4a4_ = 4;
+            arg0->flags_464_ &= ~8;
         }
     } else if (var2 == 8) {
         func_ov003_02161480(arg0);
-        arg0->unknown_4a4_ = 10;
+        arg0->step_4a4_ = 10;
     } else if (var2 == 9) {
         func_ov003_02161480(arg0);
-        arg0->unknown_4a4_ = 11;
+        arg0->step_4a4_ = 11;
     } else if (var2 == 10) {
         if (func_ov003_021669f0(arg0) != 0) {
-            arg0->unknown_4a3_  = 7;
-            arg0->unknown_4a4_ = 0;
+            arg0->state_4a3_  = 7;
+            arg0->step_4a4_ = 0;
         }
     } else if (var2 == 11) {
         if (func_ov003_021669f0(arg0) != 0) {
-            arg0->unknown_4a3_  = 1;
+            arg0->state_4a3_  = 1;
             arg0->unknown_484_  = 2;
-            arg0->unknown_4a4_ = 0;
+            arg0->step_4a4_ = 0;
         }
     } else if (var2 == 100) {
         func_ov003_021612c0(arg0);
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
     } else if (var2 == 101) {
         int var12 = func_ov003_02161344(arg0);
         if (var12 != -1) {
             if (var12 == 1) {
                 arg0->unknown_484_  = 0x4e;
-                arg0->unknown_4a3_  = 4;
-                arg0->unknown_4a4_ = 0;
-                arg0->unknown_464_ |= 2;
+                arg0->state_4a3_  = 4;
+                arg0->step_4a4_ = 0;
+                arg0->flags_464_ |= 2;
             }
         } else {
             if (*((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0x2000 + 0xc8c) == 0) {
-                arg0->unknown_4a4_ = 0;
+                arg0->step_4a4_ = 0;
             } else {
                 arg0->unknown_484_  = 4;
-                arg0->unknown_4a4_ = 4;
+                arg0->step_4a4_ = 4;
             }
         }
     }

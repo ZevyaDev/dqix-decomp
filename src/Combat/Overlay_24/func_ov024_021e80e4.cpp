@@ -105,7 +105,7 @@ struct Struct_ov024_021fe800 {
 
 extern "C" struct Struct_ov024_021fe800 data_ov024_021fe800;
 
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov024_021e80e4_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 struct BattleAction_ov000_0215440c;
@@ -121,7 +121,7 @@ extern "C" unsigned short func_ov024_021e9b24(struct Struct_ov024_021e80e4_4* ar
 extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, struct Struct_ov024_021e80e4_3* arg1, struct Struct_ov024_021e80e4_9* arg2, int arg3, unsigned char arg4, struct Struct_ov024_021e80e4_9* arg5) {
     struct Struct_ov024_021fe800 var0;
 
-    if (func_ov000_0215fc60((char*)arg0->unknown_10_) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) != 0) {
         struct Struct_ov024_021e80e4_2* var1 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, 0);
         if (var1 != 0) {
             if (var1->unknown_20_ == 0) {

@@ -95,7 +95,7 @@ extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 extern "C" void func_ov024_021f8938(void*, float*, float*, int, void*, void*);
-extern "C" void func_ov024_021fa7ec(void*, float*, float*, float*, int*, float, float, void*, void*, int);
+extern "C" void EstimateActionDamage_ov024_021fa7ec(void*, float*, float*, float*, int*, float, float, void*, void*, int);
 extern "C" void func_ov024_021f8d80(void*, int*, void*, void*, int, float*, float*, int, void*);
 extern "C" void func_ov024_021f6a4c(void*, void*);
 extern "C" void func_ov024_021fd858(void*);
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov024_021fb490(Struct_ov024_021fb490_5* arg0) {
         float* var16 = &var2[var13];
         Struct_ov024_021fb490_3* var17 = var8[var13];
         if (!var17->unknown_144_ || !var17->unknown_144_->unknown_b_4_ || (var3->unknown_10_ & 0x1000000)) {
-            func_ov024_021fa7ec(arg0, var14, var15, var16, &var12, var10, var11, var6, var17, var13);
+            EstimateActionDamage_ov024_021fa7ec(arg0, var14, var15, var16, &var12, var10, var11, var6, var17, var13);
         }
     }
     int var18 = var3->unknown_17_4_;

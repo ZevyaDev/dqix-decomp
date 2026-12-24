@@ -192,7 +192,7 @@ extern "C" int func_02011ff0(void* arg0, int arg1);
 extern "C" void* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);
 extern "C" char* func_02053c6c(unsigned char*);
-extern "C" int func_020aaf84(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" int func_020ac864(int arg0);
 extern "C" int GetSaveHeaderStatus_020ab9c0(int isSecondCopy);
 extern "C" int func_020abca8();
@@ -253,7 +253,7 @@ extern "C" void* GetBattleJoinTable_0207d78c();
 struct Struct_0207d798;
 extern "C" void func_0207d798(Struct_0207d798*);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
-extern "C" void func_ov017_0219bfb4(int arg0, int arg1);
+extern "C" void SendPartyToReturnZone_ov017_0219bfb4(int visitType, int zoneId);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
@@ -328,7 +328,7 @@ struct Struct_02109bf4_3;
 extern "C" void ResetMusic_0209c20c(Struct_02109bf4_3*);
 struct SoundEffectManager_0205e8ec;
 extern "C" void ResetSoundEffects_0205e8ec(SoundEffectManager_0205e8ec*);
-extern "C" void func_ov017_021a3ef0(void* arg0);
+extern "C" void EndQueuedTasks_ov017_021a3ef0(void* queue);
 struct NPCManager_0203cfb4;
 extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
 extern "C" void UnloadFieldObjects_ov017_021a316c(void* gameResources);
@@ -644,7 +644,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 isStartingInPartyZone = !isQuickSave;
                 if (GetTitleState_0201201c(gameState) == 6) {
                     isLoadSucceeded = 0;
-                    if (func_020aaf84(var2, 0, isQuickSave, 0) != 0) {
+                    if (LoadSaveData_020aaf84(var2, 0, isQuickSave, 0) != 0) {
                         if (func_020ac864(isStartingInPartyZone == 0) != 0) {
                             isLoadSucceeded = 1;
                             if (isQuickSave != 0 && GetSaveHeaderStatus_020ab9c0(0) == 0 &&
@@ -825,7 +825,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
             isStartingInPartyZone = 0;
         }
         if (isStartingInPartyZone == 1) {
-            func_ov017_0219bfb4(1, 0);
+            SendPartyToReturnZone_ov017_0219bfb4(1, 0);
         } else {
             ResetZoneLoadTask_ov017_0219e310((unsigned char*)gameResources->pZoneLoadTask_370c_, 0);
             AppendToQueue_020469b4((Queue_0201bdac_2*)gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pZoneLoadTask_370c_);
@@ -1006,7 +1006,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         UpdateSound_020bbd9c();
     }
     gMusicManager_02109bf4.unknown_c8_ &= ~4;
-    func_ov017_021a3ef0(gameResources->pTaskQueue_36fc_);
+    EndQueuedTasks_ov017_021a3ef0(gameResources->pTaskQueue_36fc_);
     ResetNPCManager_0203cfb4((NPCManager_0203cfb4*)npcManager);
     UnloadFieldObjects_ov017_021a316c(gameResources);
     for (int i = 0; i < 0x12; i++) {

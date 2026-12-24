@@ -27,7 +27,7 @@ struct Struct_ov003_02154af4_3 {
  char unknown_1f0_[8]; unsigned char unknown_1f8_, unknown_1f9_; char unknown_1fa_[2]; unsigned int unknown_1fc_; int unknown_200_; int unknown_204_;
  char unknown_208_[0x334-0x204]; unsigned char unknown_338_, unknown_339_, unknown_33a_;
 };
-struct Struct_ov000_02182a74 { char unknown_0_[0xf78]; unsigned char unknown_f78_[4]; unsigned char unknown_f7c_; };
+struct Struct_ov000_02182a74 { char unknown_0_[0xf78]; unsigned char unknown_f78_[4]; unsigned char memberCount_f7c_; };
 struct Struct_020e6d5c_13 { unsigned int unknown_0_, unknown_4_; };
 struct Struct_ov003_0217f340 { Struct_020e6d5c_13 unknown_0_[8]; };
 extern short data_ov003_0217f2a8[3];
@@ -76,7 +76,7 @@ extern "C" ARM int func_ov003_02154af4(Struct_ov003_02154af4_3* arg0,unsigned in
   var4=false;
   var7=GameState::GetInstance();
   var6=(Struct_ov000_02182a74*)GetParty_02010828(var7);
-  int var8=var6->unknown_f7c_;
+  int var8=var6->memberCount_f7c_;
   for(var1=0;var1<var8;var1++) {
    var5=var6->unknown_f78_[var1];
    var3=(Struct_ov000_0217c638*)var7->GetPartyMemberByIndex(var5);

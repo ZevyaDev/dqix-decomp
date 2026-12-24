@@ -72,7 +72,7 @@ extern "C" Struct_ov025_021dbe10_2* GetActionActor_ov000_02160094(BattleAction_o
 extern "C" void func_ov025_021dc0d8(void*);
 extern "C" void* func_02048ab4(void*, int);
 extern "C" void* func_ov025_021dfa9c(Struct_ov025_021dbe10_4*, char*);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void* func_ov000_02169a58(void*, int);
 extern "C" void func_ov025_021e88d8(void*);
 extern "C" void func_ov025_021e8a40(char*, int, int);
@@ -125,7 +125,7 @@ extern "C" ARM void func_ov025_021dbe10(Struct_ov025_021dbe10_4* arg0) {
         void* var9 = func_02048ab4(var7, var8);
         void* var10 = func_ov025_021dfa9c(arg0, arg0->unknown_29c_);
         if (var10) var9 = var10;
-        if (func_ov000_0215fc60(var2) && var4->unknown_20_ == 0)
+        if (GetUnwinnableBattleKind_ov000_0215fc60(var2) && var4->unknown_20_ == 0)
             var9 = func_ov000_02169a58(arg0->unknown_5724_, 0xdd);
         if (var9) {
             func_ov025_021e88d8(arg0->unknown_2a8_);

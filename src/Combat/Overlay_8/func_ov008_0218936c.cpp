@@ -10,7 +10,6 @@
 #define data_ov015_0219415c data_ov015_02194c9c
 #define data_ov015_02194160 data_ov015_02194ca0
 #define data_ov015_02194167 data_ov015_02194ca7
-#define func_ov008_021895a8 func_ov008_0218a2b0
 #define func_ov008_0218aee4 func_ov008_0218bb50
 #define func_ov014_021886f8 func_ov014_021895c8
 #else
@@ -19,7 +18,7 @@
 #include <globaldefs.h>
 
 extern "C" void UpdateTextWindowManager_0205d0e0(void* windowManager);
-extern "C" void func_ov008_021895a8(void* arg0);
+extern "C" void UpdateBattleRecordsDialogLoad_ov008_021895a8(void* battleRecordsScreen);
 extern "C" void UpdateBattleRecordsDialog_ov008_02189c70(void* battleRecordsScreen);
 extern "C" void func_ov008_0218af80(void* arg0);
 extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
@@ -39,7 +38,7 @@ extern "C" ARM unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, un
     UpdateTextWindowManager_0205d0e0((char*)arg0 + 0x18);
     switch (arg0->unknown_e99_) {
     case 0:
-        func_ov008_021895a8(arg0);
+        UpdateBattleRecordsDialogLoad_ov008_021895a8(arg0);
         break;
     case 1:
         UpdateBattleRecordsDialog_ov008_02189c70(arg0);

@@ -11,7 +11,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_ov017_021be0c4 { unsigned char unknown_0_, unknown_1_; char unknown_2_[6]; int unknown_8_, unknown_c_; };
+struct Struct_ov017_021be0c4 { unsigned char unknown_0_, isFinished_1_; char unknown_2_[6]; int step_8_, elapsedTicks_c_; };
 struct Struct_02046574_2 {
 #if defined(jpn)
     char unknown_0_[0x28];
@@ -42,7 +42,7 @@ struct Struct_ov017_021be0c4_2 {
 #else
     char unknown1_0_[0x2664];
 #endif
-    char unknown_2664_[4];
+    char grottoEntrance_2664_[4];
 };
 struct Struct_02018300_3;
 extern "C" Struct_ov017_021be0c4_2* GetZone3D_02012fe4();
@@ -72,80 +72,80 @@ extern "C" void func_ov017_021d3ec8();
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 
-// USA: func_ov017_021be0c4
+// USA: UpdateGrottoDiscoveryTask_ov017_021be0c4
 // JPN: func_ov017_021be6bc
-extern "C" ARM void func_ov017_021be0c4(Struct_ov017_021be0c4* arg0) {
-    GameState* var0 = GameState::GetInstance();
+extern "C" ARM void UpdateGrottoDiscoveryTask_ov017_021be0c4(Struct_ov017_021be0c4* task) {
+    GameState* gameState = GameState::GetInstance();
     func_0202ae18();
-    GameResources* var1 = GetGameResources();
-    Struct_02046574_2* var2 = GetMessageWindow_020421a0();
+    GameResources* gameResources = GetGameResources();
+    Struct_02046574_2* messageWindow = GetMessageWindow_020421a0();
     GetZone3D_02012fe4();
-    GrottoStruct* var3 = var0->GetGrottoStruct();
-    if (arg0->unknown_8_ == 0) {
-        DisablePlayerControl_020397cc((Struct_02018300_3*)var0->GetUnknownGameObject(), 1);
-        FontLoader_0208cb08* var4 = GetFontLoader_02094a00();
-        RequestSingleFontLoad_02094b30(var4, 0x203, 0);
-        if (UpdateFontLoad_02094b4c(var4)) arg0->unknown_8_ = 1;
-    } else if (arg0->unknown_8_ == 1) {
-        SetMainBrightness(var1, 0x10, 0xf);
+    GrottoStruct* grotto = gameState->GetGrottoStruct();
+    if (task->step_8_ == 0) {
+        DisablePlayerControl_020397cc((Struct_02018300_3*)gameState->GetUnknownGameObject(), 1);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        RequestSingleFontLoad_02094b30(fontLoader, 0x203, 0);
+        if (UpdateFontLoad_02094b4c(fontLoader)) task->step_8_ = 1;
+    } else if (task->step_8_ == 1) {
+        SetMainBrightness(gameResources, 0x10, 0xf);
         LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760, 0x83, 0x83);
         PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 0, 0);
-        arg0->unknown_8_ = 2;
-    } else if (arg0->unknown_8_ == 2) {
-        if (!IsMainBrightnessTransitionActive(var1)) {
-            if (ShowGrottoEntrance_0208f748(GetZone3D_02012fe4()->unknown_2664_, &var3->entranceX)) {
-                var3->activeMapData.SetDiscoveryState(DiscoveryState_Discovered);
-                if (var3->activeMapData.DiscoveredBy[0] == 0) {
+        task->step_8_ = 2;
+    } else if (task->step_8_ == 2) {
+        if (!IsMainBrightnessTransitionActive(gameResources)) {
+            if (ShowGrottoEntrance_0208f748(GetZone3D_02012fe4()->grottoEntrance_2664_, &grotto->entranceX)) {
+                grotto->activeMapData.SetDiscoveryState(DiscoveryState_Discovered);
+                if (grotto->activeMapData.DiscoveredBy[0] == 0) {
 #if defined(jpn)
-                    VectorizedInvertedMemcpy(var0->GetProtagonist()->baseStats_, var3->activeMapData.DiscoveredBy, 10);
+                    VectorizedInvertedMemcpy(gameState->GetProtagonist()->baseStats_, grotto->activeMapData.DiscoveredBy, 10);
 #else
-                    char var5[10];
-                    __clear(var5, 10);
-                    func_020426bc(var0->GetProtagonist()->baseStats_, var5, 1);
-                    VectorizedInvertedMemcpy(var5, var3->activeMapData.DiscoveredBy, 10);
+                    char discovererName[10];
+                    __clear(discovererName, 10);
+                    func_020426bc(gameState->GetProtagonist()->baseStats_, discovererName, 1);
+                    VectorizedInvertedMemcpy(discovererName, grotto->activeMapData.DiscoveredBy, 10);
 #endif
                 }
-                func_02011744(var0);
-                arg0->unknown_8_ = 3;
-            } else arg0->unknown_8_ = 5;
+                func_02011744(gameState);
+                task->step_8_ = 3;
+            } else task->step_8_ = 5;
         }
-    } else if (arg0->unknown_8_ == 3) {
-        SetMainBrightness(var1, 0, 0xf);
-        arg0->unknown_c_ = 0;
-        arg0->unknown_8_ = 4;
-    } else if (arg0->unknown_8_ == 4) {
-        arg0->unknown_c_ += var0->GetTickCount();
-        if (!IsMainBrightnessTransitionActive(var1) && arg0->unknown_c_ > 30) {
-            char* var6 = var2->unknown_5c_;
+    } else if (task->step_8_ == 3) {
+        SetMainBrightness(gameResources, 0, 0xf);
+        task->elapsedTicks_c_ = 0;
+        task->step_8_ = 4;
+    } else if (task->step_8_ == 4) {
+        task->elapsedTicks_c_ += gameState->GetTickCount();
+        if (!IsMainBrightnessTransitionActive(gameResources) && task->elapsedTicks_c_ > 30) {
+            char* text = messageWindow->unknown_5c_;
 #if defined(jpn)
-            sprintf(var6, data_ov017_021d8658, var0->GetUnknownGameObject()->baseStats_->unk);
-            StartMessage_0204500c((MessageWindow_02021b84*)var2, var6, 0);
+            sprintf(text, data_ov017_021d8658, gameState->GetUnknownGameObject()->baseStats_->unk);
+            StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, text, 0);
 #else
-            sprintf(var6, GetGameString((eGameString)(0x3f)));
-            SetMessageString_02046574(var2, 0, (char*)var0->GetUnknownGameObject()->baseStats_);
-            StartMessage_0204500c((MessageWindow_02021b84*)var2, var6, 0, 0xe3);
+            sprintf(text, GetGameString((eGameString)(0x3f)));
+            SetMessageString_02046574(messageWindow, 0, (char*)gameState->GetUnknownGameObject()->baseStats_);
+            StartMessage_0204500c((MessageWindow_02021b84*)messageWindow, text, 0, 0xe3);
 #endif
-            var2->unknown_19b2_ = 0;
-            var2->unknown_998_ = 1;
-            int* var7 = func_0202ae18();
-            if (IsLocalWirelessOn_0202b7d8(var7) && IsNotLocalWirelessGuest_0202c508(var7)) {
+            messageWindow->unknown_19b2_ = 0;
+            messageWindow->unknown_998_ = 1;
+            int* wireless = func_0202ae18();
+            if (IsLocalWirelessOn_0202b7d8(wireless) && IsNotLocalWirelessGuest_0202c508(wireless)) {
                 func_ov017_021cf730(-1, 0);
-                SendNotice_ov017_021d1810(0x2713, -1, GetProtagonistObjectIndex_020100a8(var0));
+                SendNotice_ov017_021d1810(0x2713, -1, GetProtagonistObjectIndex_020100a8(gameState));
             }
-            func_02011408(var0);
+            func_02011408(gameState);
             func_ov017_021d3ec8();
-            arg0->unknown_8_ = 5;
+            task->step_8_ = 5;
         }
-    } else if (arg0->unknown_8_ == 5) {
-        var2->unknown_19ae_ = 0;
-        if (!var2->unknown_9a0_) {
-            ResetMessageWindow_02043204((char*)var2);
-            EnablePlayerControl_020397c0(var0->GetUnknownGameObject());
-            FontLoader_0208cb08* var8 = GetFontLoader_02094a00();
-            ClearLoadedFontSet_02094b38(var8, 0x203);
-            CancelFontLoad_02094ab0(var8);
+    } else if (task->step_8_ == 5) {
+        messageWindow->unknown_19ae_ = 0;
+        if (!messageWindow->unknown_9a0_) {
+            ResetMessageWindow_02043204((char*)messageWindow);
+            EnablePlayerControl_020397c0(gameState->GetUnknownGameObject());
+            FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+            ClearLoadedFontSet_02094b38(fontLoader, 0x203);
+            CancelFontLoad_02094ab0(fontLoader);
             UnloadExtraSoundSet_0205ebec(gSoundEffectManager_02108760);
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
         }
     }
 }

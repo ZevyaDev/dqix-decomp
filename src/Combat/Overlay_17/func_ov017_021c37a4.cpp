@@ -154,7 +154,7 @@ extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" void StopLadderAction_02039d84(Struct_02039d84* object);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
-extern "C" void func_ov017_02190264(void* arg0, int arg1);
+extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
 extern "C" void func_ov017_021c32b0(Struct_ov017_021c37a4_2* arg0, int arg1);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
@@ -262,7 +262,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
             if (companion && GetLeaderObjectIndex_020546a8(companion) == GetProtagonistObjectIndex_020100a8(gameState)) {
                 continue;
             }
-            func_ov017_02190264(gameResources, i);
+            RemovePartyMember_ov017_02190264(gameResources, i);
         }
     }
 

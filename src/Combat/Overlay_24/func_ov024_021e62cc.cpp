@@ -35,7 +35,7 @@ struct Struct_ov024_021e62cc_6 {
 struct Struct_ov024_021e62cc_7 { int unknown_0_; int unknown_4_; };
 
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(struct Struct_ov024_021e62cc* entry);
 extern "C" struct Struct_ov024_021e62cc* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" struct Struct_ov024_021e62cc_2* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
@@ -59,7 +59,7 @@ static inline short inline_ov024_021e57e0(ModifiableCombatStats* arg0) {
 // USA: func_ov024_021e62cc
 extern "C" ARM void func_ov024_021e62cc(struct Struct_ov024_021e62cc_6* arg0, int arg1, struct Struct_ov024_021e62cc_5* arg2) {
     GameState* var0 = GameState::GetInstance();
-    if (func_ov000_0215fc60((char*)arg0->unknown_10_) != 0) return;
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) != 0) return;
     if (!(arg2->unknown_10_ & 0x80)) return;
     GameObject* var1 = GetCombatantByID((int)arg0->unknown_10_, arg1);
     if (!var1) return;

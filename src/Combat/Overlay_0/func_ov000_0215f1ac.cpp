@@ -11,7 +11,7 @@ struct BattleAction_ov000_0215440c_2;
 
 extern "C" Struct_ov000_0215f1ac_5* FindActionData_02079e2c(char*, int);
 extern "C" int func_02085180(unsigned char*);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" Struct_ov000_0215f1ac_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" void func_ov000_0215f500(Struct_ov000_0215f1ac_3*, Struct_ov000_0215f1ac_3*);
 extern const int data_ov000_02182aac[3];
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov000_0215f1ac(Struct_ov000_0215f1ac_4* arg0) {
             memcpy(&arg0->unknown_8e78_[arg0->unknown_8e7c_ - 1], &var23, 0x28);
         }
     }
-    if (func_ov000_0215fc60((char*)arg0)) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0)) {
         Struct_ov000_0215f1ac_3* var25 = arg0->unknown_8e78_;
         Struct_ov000_0215f1ac_3* var26 = var25 + 1;
         Struct_ov000_0215f1ac_2* var27 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var25, 0);

@@ -70,7 +70,7 @@ struct Struct_ov024_021da9e0_2 {
 };
 
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" struct Struct_ov024_021da9e0_10* GetNextActionResult_ov000_0215e958(void* battle);
@@ -109,15 +109,15 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
     float var1 = GetHPRatio_ov024_021db358(var0);
     unsigned short var2 = arg3->unknown_4_.unknown_0_0_;
     if (var2 == 0x150) arg4 = 0;
-    if (func_ov000_0215fc60((char*)arg0->unknown_10_) != 0 && var2 == 1 && arg2 == 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) != 0 && var2 == 1 && arg2 == 0) {
         GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), 0);
         if (var3) {
-            if (func_ov000_0215fc60((char*)arg0->unknown_10_) == 1) {
+            if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) == 1) {
                 unsigned short var4 = var0->currentStats_->primaryStats.currHP;
                 arg4 = (int)(0.9f * (float)var4);
                 if (var4 <= arg4) arg4 = var4 - 1;
                 if (arg4 <= 0) arg4 = 1;
-            } else if (func_ov000_0215fc60((char*)arg0->unknown_10_) == 2) {
+            } else if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0->unknown_10_) == 2) {
                 arg4 = var3->currentStats_->primaryStats.currHP;
             }
         }

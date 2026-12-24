@@ -46,30 +46,30 @@ struct Struct_ov017_02195bbc {
     unsigned int unknown_0_[2];
 #if defined(jpn)
     char unknown_8_[0x34c0 - 0x8];
-    void* unknown_36d0_;
+    void* pSubScreenDisplay_36d0_;
     char unknown_34c4_[0x34ec - 0x34c4];
     int unknown_36fc_;
     char unknown_34f0_[0x3508 - 0x34f0];
-    unsigned char* unknown_3718_;
+    unsigned char* pBattleManager_3718_;
     char unknown_350c_[0x3930 - 0x350c];
     unsigned char* unknown_3b50_;
     char unknown_3934_[0x393c - 0x3934];
-    unsigned char* unknown_3b5c_;
+    unsigned char* pBattleTransitionTask_3b5c_;
     char unknown_3940_[0x41d8 - 0x3940];
 #else
     char unknown1_8_[0x36d0 - 0x8];
-    void* unknown_36d0_;
+    void* pSubScreenDisplay_36d0_;
     char unknown_36d4_[0x36fc - 0x36d4];
     int unknown_36fc_;
     char unknown_3700_[0x3718 - 0x3700];
-    unsigned char* unknown_3718_;
+    unsigned char* pBattleManager_3718_;
     char unknown_371c_[0x3b50 - 0x371c];
     unsigned char* unknown_3b50_;
     char unknown_3b54_[0x3b5c - 0x3b54];
-    unsigned char* unknown_3b5c_;
+    unsigned char* pBattleTransitionTask_3b5c_;
     char unknown_3b60_[0x4488 - 0x3b60];
 #endif
-    unsigned char unknown_4488_;
+    unsigned char isEffectDrawnFirst_4488_;
 };
 
 // USA: func_ov017_02195bbc
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
         }
     }
     if (GetGameMode_0200fb9c((char*)var3) != 6 && GetTitleState_0201201c(var3) != 5) {
-        DrawSubScreenDisplay_0202343c(arg0->unknown_36d0_);
+        DrawSubScreenDisplay_0202343c(arg0->pSubScreenDisplay_36d0_);
     }
     if (IsBrightnessOutsideValidRange((GameResources*)arg0, false) != 0) {
         return;
@@ -141,7 +141,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
         }
     }
 
-    if (arg0->unknown_4488_ != 0 && TestFlags04((GameResources*)(arg0->unknown_0_), 0x20) == 0) {
+    if (arg0->isEffectDrawnFirst_4488_ != 0 && TestFlags04((GameResources*)(arg0->unknown_0_), 0x20) == 0) {
         DrawWorldEffects_02057a10(var2);
     }
     func_ov017_02196398(arg0->unknown_0_);
@@ -151,17 +151,17 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
     if (TestFlags04((GameResources*)(arg0->unknown_0_), 0x40000) == 0) {
         func_020aca30((Struct_020aca30*)arg0);
     }
-    if (arg0->unknown_4488_ == 0 && TestFlags04((GameResources*)(arg0->unknown_0_), 0x20) == 0) {
+    if (arg0->isEffectDrawnFirst_4488_ == 0 && TestFlags04((GameResources*)(arg0->unknown_0_), 0x20) == 0) {
         DrawWorldEffects_02057a10(var2);
     }
-    if (arg0->unknown_3718_[3] != 0) {
-        func_ov017_021b8420(arg0->unknown_3718_);
+    if (arg0->pBattleManager_3718_[3] != 0) {
+        func_ov017_021b8420(arg0->pBattleManager_3718_);
     }
     if (arg0->unknown_3b50_[3] != 0) {
         func_ov017_021c164c(arg0->unknown_3b50_);
     }
-    if (arg0->unknown_3b5c_[3] != 0) {
-        func_ov017_021b65d8(arg0->unknown_3b5c_);
+    if (arg0->pBattleTransitionTask_3b5c_[3] != 0) {
+        func_ov017_021b65d8(arg0->pBattleTransitionTask_3b5c_);
     }
     if (TestFlags04((GameResources*)(arg0->unknown_0_), 2) == 0) {
         func_0208f820((Struct_0208f820*)var1->unk_2664);

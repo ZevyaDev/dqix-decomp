@@ -112,9 +112,9 @@ extern "C" Struct_ov024_021f9030_7* FindActionData_02079e2c(char* actionTables, 
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(Struct_ov024_021f9030_5* battle, int combatantIndex, int isConfusionCounted);
 extern "C" void func_ov024_021f7478(Struct_ov024_021f9030_2* arg0);
 extern "C" int func_ov024_021f8874(Struct_ov024_021f9030_2* arg0, Struct_ov024_021f9030_7* arg1, GameObject* arg2, int* arg3);
-extern "C" void func_ov024_021fa7ec(Struct_ov024_021f9030_2* arg0, float* arg1, float* arg2, float* arg3,
-                                    int* arg4, float arg5, float arg6, int arg7,
-                                    GameObject* arg8, int arg9);
+extern "C" void EstimateActionDamage_ov024_021fa7ec(Struct_ov024_021f9030_2* tacticAI, float* outAverageDamage, float* outMinimumDamage, float* outWeightedDamage,
+                                    int* outChainEnemyIndex, float givenAverageDamage, float givenMinimumDamage, int actionDamageData,
+                                    GameObject* enemy, int enemyIndex);
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 
 extern Struct_ov024_021fefc2 data_ov024_021fefc2;
@@ -229,7 +229,7 @@ skipRevive:
         var28 = 0;
         var29 = 0;
         var30 = -1;
-        func_ov024_021fa7ec(arg0, &var27, &var28, &var29, &var30, 0, 0, 0, var26, 0);
+        EstimateActionDamage_ov024_021fa7ec(arg0, &var27, &var28, &var29, &var30, 0, 0, 0, var26, 0);
         if (var28 > var26->unknown_138_->unknown_0_) {
             Struct_ov024_021f9030_4* var31 = GetBattleCommand_02053dc0((Struct_02053dc0*)var1);
             var31->unknown_0_ = 0x45;

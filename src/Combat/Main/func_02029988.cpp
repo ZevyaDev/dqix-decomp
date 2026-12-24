@@ -3,50 +3,50 @@
 #include "Input/Input.h"
 
 struct Struct_02029988_3 {
-    int unknown_0_;
-    char unknown_4_[0x30];
-    Struct_02029988_3* unknown_34_;
+    int entryType_0_;
+    char text_4_[0x30];
+    Struct_02029988_3* pNext_34_;
     int unknown_38_;
     char unknown_3c_[4];
-    int unknown_40_;
+    int value_40_;
     char unknown_44_[8];
-    unsigned short unknown_4c_;
+    unsigned short flags_4c_;
 };
 
 struct Struct_02029988_2 {
-    int unknown_0_;
-    char unknown_4_[0x40];
+    int entryType_0_;
+    char title_4_[0x40];
     Struct_02029988_3* unknown_44_;
     char unknown_48_[8];
-    short unknown_50_;
-    short unknown_52_;
-    short unknown_54_;
-    short unknown_56_;
-    short unknown_58_;
-    unsigned short unknown_5a_;
-    short unknown_5c_;
-    short unknown_5e_;
-    short unknown_60_;
-    unsigned short unknown_62_;
-    unsigned short unknown_64_;
-    unsigned short unknown_66_;
+    short x_50_;
+    short y_52_;
+    short width_54_;
+    short height_56_;
+    short transitionHeight_58_;
+    unsigned short entryCount_5a_;
+    short firstSelectableIndex_5c_;
+    short lastSelectableIndex_5e_;
+    short cursorIndex_60_;
+    unsigned short visibleRowCount_62_;
+    unsigned short firstVisibleIndex_64_;
+    unsigned short lastVisibleIndex_66_;
     char unknown_68_[4];
-    unsigned char unknown_6c_;
-    unsigned char unknown_6d_;
-    unsigned char unknown_6e_;
+    unsigned char state_6c_;
+    unsigned char flags_6d_;
+    unsigned char isConfirmed_6e_;
     unsigned char unknown_6f_;
     unsigned char unknown_70_;
-    unsigned char unknown_71_;
-    unsigned char unknown_72_;
-    unsigned char unknown_73_;
-    unsigned char unknown_74_;
+    unsigned char isTouching_71_;
+    unsigned char isTouchEnabled_72_;
+    unsigned char isTouchingList_73_;
+    unsigned char isTouchingScrollBar_74_;
 };
 
 struct Struct_020ef74c_2 {
     int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int lineHeight_4_;
+    int charWidth_8_;
+    int mode_c_;
 };
 
 #if defined(jpn)
@@ -64,7 +64,7 @@ struct Struct_020fe9a4 {
 #if !defined(jpn)
     void* unknown_0_;
 #endif
-    int unknown_4_;
+    int textColorIndex_4_;
 };
 
 struct Struct_02029634;
@@ -102,310 +102,310 @@ static inline Struct_02029988_3* inline_02029988(Struct_02029988_2* arg0, int ar
     return GetTextMenuEntry_0202a9ac((Struct_02029634*)arg0, arg1);
 }
 
-// USA: func_02029988
-extern "C" ARM void func_02029988(Struct_02029988_2* arg0, int arg1) {
-    int var0;
-    float var1;
-    int var2;
-    Struct_02029988_2* var3;
-    int var4;
+// USA: UpdateTextMenu_02029988
+extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) {
+    int scrollBarHeight;
+    float pixelsPerEntry;
+    int scrollBarX;
+    Struct_02029988_2* selectedEntry;
+    int scrollBarY;
 
-    func_02029634(arg0, arg1);
-    if (arg0->unknown_6d_ & 8) return;
-    var0 = 0;
-    var2 = 0;
-    var4 = 0;
+    func_02029634(menu, ticks);
+    if (menu->flags_6d_ & 8) return;
+    scrollBarHeight = 0;
+    scrollBarX = 0;
+    scrollBarY = 0;
 
-    if (arg0->unknown_6c_ == 0) {
-        var3 = (Struct_02029988_2*)inline_02029988(arg0, arg0->unknown_60_);
-        int var5;
-        int var6;
-        Struct_02029988_3* var7;
-        int var8 = arg0->unknown_5c_;
-        int var9 = arg0->unknown_5e_ - var8;
-        int var10 = arg0->unknown_62_ - (arg0->unknown_5a_ - (arg0->unknown_5e_ - var8));
-        var1 = (float)arg0->unknown_56_ / (float)var9;
-        var0 = var1 * var10;
-        var2 = arg0->unknown_50_ + arg0->unknown_54_ - 9;
-        var4 = arg0->unknown_52_ + var1 * (arg0->unknown_64_ - var8);
+    if (menu->state_6c_ == 0) {
+        selectedEntry = (Struct_02029988_2*)inline_02029988(menu, menu->cursorIndex_60_);
+        int i;
+        int textLength;
+        Struct_02029988_3* entry;
+        int firstSelectableIndex = menu->firstSelectableIndex_5c_;
+        int selectableSpan = menu->lastSelectableIndex_5e_ - firstSelectableIndex;
+        int visibleSpan = menu->visibleRowCount_62_ - (menu->entryCount_5a_ - (menu->lastSelectableIndex_5e_ - firstSelectableIndex));
+        pixelsPerEntry = (float)menu->height_56_ / (float)selectableSpan;
+        scrollBarHeight = pixelsPerEntry * visibleSpan;
+        scrollBarX = menu->x_50_ + menu->width_54_ - 9;
+        scrollBarY = menu->y_52_ + pixelsPerEntry * (menu->firstVisibleIndex_64_ - firstSelectableIndex);
 
-        if (arg0->unknown_72_) {
+        if (menu->isTouchEnabled_72_) {
             if (g_touchInput.pressed_) {
-                int var11, var12;
-                arg0->unknown_71_ = 1;
-                g_touchInput.GetTouchPoint(&var11, &var12);
-                if (arg0->unknown_50_ < var11 && var11 < arg0->unknown_50_ + arg0->unknown_54_ - 12 &&
-                    arg0->unknown_52_ < var12 && var12 < arg0->unknown_52_ + arg0->unknown_56_) {
-                    arg0->unknown_73_ = 1;
-                } else if (arg0->unknown_50_ + arg0->unknown_54_ - 12 < var11 && var11 < arg0->unknown_50_ + arg0->unknown_54_ + 4 &&
-                           arg0->unknown_52_ < var12 && var12 < arg0->unknown_52_ + arg0->unknown_56_) {
-                    arg0->unknown_74_ = 1;
+                int touchX, touchY;
+                menu->isTouching_71_ = 1;
+                g_touchInput.GetTouchPoint(&touchX, &touchY);
+                if (menu->x_50_ < touchX && touchX < menu->x_50_ + menu->width_54_ - 12 &&
+                    menu->y_52_ < touchY && touchY < menu->y_52_ + menu->height_56_) {
+                    menu->isTouchingList_73_ = 1;
+                } else if (menu->x_50_ + menu->width_54_ - 12 < touchX && touchX < menu->x_50_ + menu->width_54_ + 4 &&
+                           menu->y_52_ < touchY && touchY < menu->y_52_ + menu->height_56_) {
+                    menu->isTouchingScrollBar_74_ = 1;
                 }
-            } else if (arg0->unknown_71_ && arg0->unknown_73_ && g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld) {
-                int var13, var14;
-                g_touchInput.GetTouchPoint(&var13, &var14);
-                if (arg0->unknown_50_ < var13 && var13 < arg0->unknown_50_ + arg0->unknown_54_ - 12 &&
-                    arg0->unknown_52_ < var14 && var14 < arg0->unknown_52_ + arg0->unknown_56_) {
-                    int var15 = (var14 - arg0->unknown_52_) / data_020ef74c.unknown_4_ - 1;
-                    if (var8 <= var15 && var15 <= var8 + var10) {
-                        int var16 = arg0->unknown_64_ + (var15 - var8);
-                        if (arg0->unknown_5c_ <= var16 && var16 <= arg0->unknown_5e_) {
-                            arg0->unknown_60_ = var16;
+            } else if (menu->isTouching_71_ && menu->isTouchingList_73_ && g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld) {
+                int touchX, touchY;
+                g_touchInput.GetTouchPoint(&touchX, &touchY);
+                if (menu->x_50_ < touchX && touchX < menu->x_50_ + menu->width_54_ - 12 &&
+                    menu->y_52_ < touchY && touchY < menu->y_52_ + menu->height_56_) {
+                    int touchedRow = (touchY - menu->y_52_) / data_020ef74c.lineHeight_4_ - 1;
+                    if (firstSelectableIndex <= touchedRow && touchedRow <= firstSelectableIndex + visibleSpan) {
+                        int touchedIndex = menu->firstVisibleIndex_64_ + (touchedRow - firstSelectableIndex);
+                        if (menu->firstSelectableIndex_5c_ <= touchedIndex && touchedIndex <= menu->lastSelectableIndex_5e_) {
+                            menu->cursorIndex_60_ = touchedIndex;
                         }
                     }
                 }
-            } else if (arg0->unknown_71_ && arg0->unknown_74_ && g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld) {
-                int var17, var18;
-                g_touchInput.GetTouchPoint(&var17, &var18);
-                var4 = var18 - var0 / 2;
-                if (var4 < arg0->unknown_52_) {
-                    var4 = arg0->unknown_52_;
-                } else if (arg0->unknown_52_ + arg0->unknown_54_ < var4 + var0) {
-                    var4 = arg0->unknown_52_ + arg0->unknown_56_ - var0;
+            } else if (menu->isTouching_71_ && menu->isTouchingScrollBar_74_ && g_touchInput.isRepeatValid_ && g_touchInput.currentReading_.isHeld) {
+                int touchX, touchY;
+                g_touchInput.GetTouchPoint(&touchX, &touchY);
+                scrollBarY = touchY - scrollBarHeight / 2;
+                if (scrollBarY < menu->y_52_) {
+                    scrollBarY = menu->y_52_;
+                } else if (menu->y_52_ + menu->width_54_ < scrollBarY + scrollBarHeight) {
+                    scrollBarY = menu->y_52_ + menu->height_56_ - scrollBarHeight;
                 }
-                arg0->unknown_64_ = var8 + (var4 - arg0->unknown_52_) / var1;
-                arg0->unknown_66_ = arg0->unknown_64_ + var10;
-                if (arg0->unknown_60_ < arg0->unknown_64_) arg0->unknown_60_ = arg0->unknown_64_;
-                if (arg0->unknown_66_ < arg0->unknown_60_) arg0->unknown_60_ = arg0->unknown_66_;
-            } else if (arg0->unknown_71_ && g_touchInput.released_) {
-                int var19 = g_touchInput.prevX_;
-                int var20 = g_touchInput.prevY_;
-                if (arg0->unknown_73_ &&
-                    arg0->unknown_50_ < var19 && var19 < arg0->unknown_50_ + arg0->unknown_54_ - 12 &&
-                    arg0->unknown_52_ < var20 && var20 < arg0->unknown_52_ + arg0->unknown_56_) {
-                    int var21 = (var20 - arg0->unknown_52_) / data_020ef74c.unknown_4_ - 1;
-                    if (var8 <= var21 && var21 <= var8 + var10) {
-                        int var22 = arg0->unknown_64_ + (var21 - var8);
-                        if (arg0->unknown_5c_ <= var22 && var22 <= arg0->unknown_5e_) {
-                            arg0->unknown_60_ = var22;
-                            if (arg0->unknown_60_ < 0 || var3->unknown_0_ != 1) {
-                                if (arg0->unknown_6d_ & 2) return;
-                                func_0202a91c((Struct_02029634_3*)arg0);
-                                arg0->unknown_6e_ = 1;
+                menu->firstVisibleIndex_64_ = firstSelectableIndex + (scrollBarY - menu->y_52_) / pixelsPerEntry;
+                menu->lastVisibleIndex_66_ = menu->firstVisibleIndex_64_ + visibleSpan;
+                if (menu->cursorIndex_60_ < menu->firstVisibleIndex_64_) menu->cursorIndex_60_ = menu->firstVisibleIndex_64_;
+                if (menu->lastVisibleIndex_66_ < menu->cursorIndex_60_) menu->cursorIndex_60_ = menu->lastVisibleIndex_66_;
+            } else if (menu->isTouching_71_ && g_touchInput.released_) {
+                int releaseX = g_touchInput.prevX_;
+                int releaseY = g_touchInput.prevY_;
+                if (menu->isTouchingList_73_ &&
+                    menu->x_50_ < releaseX && releaseX < menu->x_50_ + menu->width_54_ - 12 &&
+                    menu->y_52_ < releaseY && releaseY < menu->y_52_ + menu->height_56_) {
+                    int releasedRow = (releaseY - menu->y_52_) / data_020ef74c.lineHeight_4_ - 1;
+                    if (firstSelectableIndex <= releasedRow && releasedRow <= firstSelectableIndex + visibleSpan) {
+                        int releasedIndex = menu->firstVisibleIndex_64_ + (releasedRow - firstSelectableIndex);
+                        if (menu->firstSelectableIndex_5c_ <= releasedIndex && releasedIndex <= menu->lastSelectableIndex_5e_) {
+                            menu->cursorIndex_60_ = releasedIndex;
+                            if (menu->cursorIndex_60_ < 0 || selectedEntry->entryType_0_ != 1) {
+                                if (menu->flags_6d_ & 2) return;
+                                func_0202a91c((Struct_02029634_3*)menu);
+                                menu->isConfirmed_6e_ = 1;
                                 return;
                             }
-                            if (var3->unknown_0_ != 1) return;
-                            func_0202a8cc((char*)var3, 1);
-                            arg0->unknown_6c_ = 4;
+                            if (selectedEntry->entryType_0_ != 1) return;
+                            func_0202a8cc((char*)selectedEntry, 1);
+                            menu->state_6c_ = 4;
                             return;
                         }
                     }
                 }
-                arg0->unknown_71_ = 0;
-                arg0->unknown_73_ = 0;
-                arg0->unknown_74_ = 0;
+                menu->isTouching_71_ = 0;
+                menu->isTouchingList_73_ = 0;
+                menu->isTouchingScrollBar_74_ = 0;
             }
         }
 
-        if (arg0->unknown_66_ < arg0->unknown_60_) {
-            arg0->unknown_64_ = arg0->unknown_60_ - var10;
-            arg0->unknown_66_ = arg0->unknown_60_;
-        } else if (arg0->unknown_60_ < arg0->unknown_64_) {
-            arg0->unknown_64_ = arg0->unknown_60_;
-            arg0->unknown_66_ = arg0->unknown_60_ + var10;
+        if (menu->lastVisibleIndex_66_ < menu->cursorIndex_60_) {
+            menu->firstVisibleIndex_64_ = menu->cursorIndex_60_ - visibleSpan;
+            menu->lastVisibleIndex_66_ = menu->cursorIndex_60_;
+        } else if (menu->cursorIndex_60_ < menu->firstVisibleIndex_64_) {
+            menu->firstVisibleIndex_64_ = menu->cursorIndex_60_;
+            menu->lastVisibleIndex_66_ = menu->cursorIndex_60_ + visibleSpan;
         }
 
-        if (data_020ef74c.unknown_c_ == 0) {
-            func_0202ad98(arg0->unknown_50_ / 8 + 1, arg0->unknown_52_ / 8 + 1, 7, arg0->unknown_4_);
-        } else if (data_020ef74c.unknown_c_ >= 3 && data_020ef74c.unknown_c_ <= 6) {
-            gScreenBitmap_020fe9a4.unknown_4_ = 0;
-            func_020290e8(arg0->unknown_50_ + data_020ef74c.unknown_8_, arg0->unknown_52_ + data_020ef74c.unknown_4_, arg0->unknown_4_);
+        if (data_020ef74c.mode_c_ == 0) {
+            func_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 1, 7, menu->title_4_);
+        } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
+            gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
+            func_020290e8(menu->x_50_ + data_020ef74c.charWidth_8_, menu->y_52_ + data_020ef74c.lineHeight_4_, menu->title_4_);
         }
 
         {
-            char var23[0x80];
-            var7 = inline_02029988(arg0, 0);
-            for (var5 = 0; var5 < var8; var5++) {
-                if (var7 == NULL) break;
-                sprintf(var23, data_020ef75c, var7->unknown_4_);
-                gScreenBitmap_020fe9a4.unknown_4_ = 0;
-                if (var7->unknown_38_) gScreenBitmap_020fe9a4.unknown_4_ = 1;
-                if (data_020ef74c.unknown_c_ == 0) {
-                    func_0202ad98(arg0->unknown_50_ / 8 + 1, arg0->unknown_52_ / 8 + 2 + var5, 7, var23);
-                } else if (data_020ef74c.unknown_c_ >= 3 && data_020ef74c.unknown_c_ <= 6) {
-                    int var24 = arg0->unknown_50_ + data_020ef74c.unknown_8_;
-                    int var25 = data_020ef74c.unknown_4_ * (var5 + 2);
-                    func_020290e8(var24, var25 + arg0->unknown_52_, var23);
+            char lineText[0x80];
+            entry = inline_02029988(menu, 0);
+            for (i = 0; i < firstSelectableIndex; i++) {
+                if (entry == NULL) break;
+                sprintf(lineText, data_020ef75c, entry->text_4_);
+                gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
+                if (entry->unknown_38_) gScreenBitmap_020fe9a4.textColorIndex_4_ = 1;
+                if (data_020ef74c.mode_c_ == 0) {
+                    func_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 2 + i, 7, lineText);
+                } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
+                    int textX = menu->x_50_ + data_020ef74c.charWidth_8_;
+                    int lineOffsetY = data_020ef74c.lineHeight_4_ * (i + 2);
+                    func_020290e8(textX, lineOffsetY + menu->y_52_, lineText);
                 }
-                var7 = var7->unknown_34_;
+                entry = entry->pNext_34_;
             }
         }
 
         {
-            char var26[0x80];
-            var7 = inline_02029988(arg0, arg0->unknown_5e_ + 1);
-            for (var5 = arg0->unknown_5e_ + 1; var5 < arg0->unknown_5a_; var5++) {
-                if (var7 == NULL) break;
-                sprintf(var26, data_020ef75c, var7->unknown_4_);
-                gScreenBitmap_020fe9a4.unknown_4_ = 0;
-                if (var7->unknown_38_) gScreenBitmap_020fe9a4.unknown_4_ = 1;
-                if (data_020ef74c.unknown_c_ == 0) {
-                    func_0202ad98(arg0->unknown_50_ / 8 + 1, arg0->unknown_52_ / 8 + 2 + var5, 7, var26);
-                } else if (data_020ef74c.unknown_c_ >= 3 && data_020ef74c.unknown_c_ <= 6) {
-                    int var27 = arg0->unknown_50_ + data_020ef74c.unknown_8_;
-                    int var28 = data_020ef74c.unknown_4_ * (var5 + 2);
-                    func_020290e8(var27, var28 + arg0->unknown_52_, var26);
+            char lineText[0x80];
+            entry = inline_02029988(menu, menu->lastSelectableIndex_5e_ + 1);
+            for (i = menu->lastSelectableIndex_5e_ + 1; i < menu->entryCount_5a_; i++) {
+                if (entry == NULL) break;
+                sprintf(lineText, data_020ef75c, entry->text_4_);
+                gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
+                if (entry->unknown_38_) gScreenBitmap_020fe9a4.textColorIndex_4_ = 1;
+                if (data_020ef74c.mode_c_ == 0) {
+                    func_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 2 + i, 7, lineText);
+                } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
+                    int textX = menu->x_50_ + data_020ef74c.charWidth_8_;
+                    int lineOffsetY = data_020ef74c.lineHeight_4_ * (i + 2);
+                    func_020290e8(textX, lineOffsetY + menu->y_52_, lineText);
                 }
-                var7 = var7->unknown_34_;
+                entry = entry->pNext_34_;
             }
         }
 
         {
-            char var29[0x80];
-            char var30[0x10];
-            var7 = inline_02029988(arg0, arg0->unknown_64_);
-            for (var5 = arg0->unknown_64_; var5 <= arg0->unknown_66_; var5++) {
-                if (var7 == NULL) break;
-                gScreenBitmap_020fe9a4.unknown_4_ = 0;
-                var6 = 0;
-                if (var7->unknown_38_) gScreenBitmap_020fe9a4.unknown_4_ = 1;
-                if (arg0->unknown_5c_ <= var5 && var5 <= arg0->unknown_5e_) {
-                    if (arg0->unknown_60_ == var5) {
-                        sprintf(var29, data_020ef75f);
+            char lineText[0x80];
+            char valueText[0x10];
+            entry = inline_02029988(menu, menu->firstVisibleIndex_64_);
+            for (i = menu->firstVisibleIndex_64_; i <= menu->lastVisibleIndex_66_; i++) {
+                if (entry == NULL) break;
+                gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
+                textLength = 0;
+                if (entry->unknown_38_) gScreenBitmap_020fe9a4.textColorIndex_4_ = 1;
+                if (menu->firstSelectableIndex_5c_ <= i && i <= menu->lastSelectableIndex_5e_) {
+                    if (menu->cursorIndex_60_ == i) {
+                        sprintf(lineText, data_020ef75f);
                     } else {
-                        sprintf(var29, data_020ef763);
+                        sprintf(lineText, data_020ef763);
                     }
 #if defined(jpn)
                     enum { Enum_02029988_3 = 1 };
 #else
                     enum { Enum_02029988_3 = 3 };
 #endif
-                    var6 += Enum_02029988_3;
+                    textLength += Enum_02029988_3;
                 }
                 {
-                    int var31;
-                    if (var7->unknown_0_ == 2) {
-                        if (arg0->unknown_60_ == var5 && var7->unknown_38_ == 0 &&
+                    int valuePlacement;
+                    if (entry->entryType_0_ == 2) {
+                        if (menu->cursorIndex_60_ == i && entry->unknown_38_ == 0 &&
                             g_keyManager.TestKeysPressed(0x30)) {
-                            var7->unknown_40_ = var7->unknown_40_ == 0;
+                            entry->value_40_ = entry->value_40_ == 0;
                         }
-                        if (var7->unknown_40_) {
-                            sprintf(var29 + var6, data_020ef767);
+                        if (entry->value_40_) {
+                            sprintf(lineText + textLength, data_020ef767);
                         } else {
-                            sprintf(var29 + var6, data_020ef76b);
+                            sprintf(lineText + textLength, data_020ef76b);
                         }
-                        var6 += 3;
+                        textLength += 3;
                     }
-                    __clear(var30, sizeof(var30));
-                    var31 = 0;
-                    if (var7->unknown_0_ == 3) {
-                        var7->unknown_4c_ &= ~2;
-                        var7->unknown_4c_ &= ~0xc;
-                        if (arg0->unknown_60_ == var5 && var7->unknown_38_ == 0) {
-                            int var32 = 0;
-                            int var33;
-                            int var34;
-                            int var35 = var7->unknown_40_;
-                            int var36 = 1;
-                            if (g_keyManager.TestKeysHeld(8)) var36 = 100;
+                    __clear(valueText, sizeof(valueText));
+                    valuePlacement = 0;
+                    if (entry->entryType_0_ == 3) {
+                        entry->flags_4c_ &= ~2;
+                        entry->flags_4c_ &= ~0xc;
+                        if (menu->cursorIndex_60_ == i && entry->unknown_38_ == 0) {
+                            int isValueChanged = 0;
+                            int savedFirstVisibleIndex;
+                            int savedLastVisibleIndex;
+                            int previousValue = entry->value_40_;
+                            int step = 1;
+                            if (g_keyManager.TestKeysHeld(8)) step = 100;
                             if (g_keyManager.TestKeyRepeat(0x10)) {
-                                func_0202a678((Struct_02029988*)var7, var36);
-                                var32 = 1;
+                                func_0202a678((Struct_02029988*)entry, step);
+                                isValueChanged = 1;
                             }
                             if (g_keyManager.TestKeyRepeat(0x20)) {
-                                func_0202a678((Struct_02029988*)var7, -var36);
-                                var32 = 1;
+                                func_0202a678((Struct_02029988*)entry, -step);
+                                isValueChanged = 1;
                             }
                             if (g_keyManager.TestKeyRepeat(0x100)) {
-                                func_0202a678((Struct_02029988*)var7, var36 * 10);
-                                var32 = 1;
+                                func_0202a678((Struct_02029988*)entry, step * 10);
+                                isValueChanged = 1;
                             }
                             if (g_keyManager.TestKeyRepeat(0x200)) {
-                                func_0202a678((Struct_02029988*)var7, var36 * -10);
-                                var32 = 1;
+                                func_0202a678((Struct_02029988*)entry, step * -10);
+                                isValueChanged = 1;
                             }
-                            if (var32) {
-                                var33 = arg0->unknown_64_;
-                                var34 = arg0->unknown_66_;
-                                func_0202a6c4(arg0);
-                                arg0->unknown_64_ = var33;
-                                arg0->unknown_66_ = var34;
-                                var7->unknown_4c_ |= 2;
-                                if (var35 < var7->unknown_40_) var7->unknown_4c_ |= 4;
-                                if (var35 > var7->unknown_40_) var7->unknown_4c_ |= 8;
+                            if (isValueChanged) {
+                                savedFirstVisibleIndex = menu->firstVisibleIndex_64_;
+                                savedLastVisibleIndex = menu->lastVisibleIndex_66_;
+                                func_0202a6c4(menu);
+                                menu->firstVisibleIndex_64_ = savedFirstVisibleIndex;
+                                menu->lastVisibleIndex_66_ = savedLastVisibleIndex;
+                                entry->flags_4c_ |= 2;
+                                if (previousValue < entry->value_40_) entry->flags_4c_ |= 4;
+                                if (previousValue > entry->value_40_) entry->flags_4c_ |= 8;
                             }
                         }
-                        if (!(var7->unknown_4c_ & 0x40)) {
-                            if (var7->unknown_4c_ & 0x20) {
-                                if (var7->unknown_4c_ & 1) {
-                                    sprintf(var30, data_020ef76f, var7->unknown_40_);
-                                } else if (var7->unknown_4c_ & 0x80) {
-                                    sprintf(var30, data_020ef772, var7->unknown_40_ + 0x40);
+                        if (!(entry->flags_4c_ & 0x40)) {
+                            if (entry->flags_4c_ & 0x20) {
+                                if (entry->flags_4c_ & 1) {
+                                    sprintf(valueText, data_020ef76f, entry->value_40_);
+                                } else if (entry->flags_4c_ & 0x80) {
+                                    sprintf(valueText, data_020ef772, entry->value_40_ + 0x40);
                                 } else {
-                                    sprintf(var30, data_020ef775, var7->unknown_40_);
+                                    sprintf(valueText, data_020ef775, entry->value_40_);
                                 }
                             } else {
-                                if (var7->unknown_4c_ & 1) {
-                                    sprintf(var30, data_020ef778, var7->unknown_40_);
-                                } else if (var7->unknown_4c_ & 0x80) {
-                                    sprintf(var30, data_020ef77d, var7->unknown_40_ + 0x40);
+                                if (entry->flags_4c_ & 1) {
+                                    sprintf(valueText, data_020ef778, entry->value_40_);
+                                } else if (entry->flags_4c_ & 0x80) {
+                                    sprintf(valueText, data_020ef77d, entry->value_40_ + 0x40);
                                 } else {
-                                    sprintf(var30, data_020ef782, var7->unknown_40_);
+                                    sprintf(valueText, data_020ef782, entry->value_40_);
                                 }
                             }
-                            var31 = 1;
-                            if (var7->unknown_4c_ & 0x10) var31 = 2;
+                            valuePlacement = 1;
+                            if (entry->flags_4c_ & 0x10) valuePlacement = 2;
                         }
                     }
-                    if (var31 == 1) {
-                        sprintf(var29 + var6, data_020ef75c, var30);
-                        var6 += strlen(var30);
+                    if (valuePlacement == 1) {
+                        sprintf(lineText + textLength, data_020ef75c, valueText);
+                        textLength += strlen(valueText);
                     }
-                    sprintf(var29 + var6, data_020ef75c, var7->unknown_4_);
-                    var6 += strlen(var7->unknown_4_);
-                    if (var31 == 2) {
-                        sprintf(var29 + var6, data_020ef75c, var30);
-                        var6 += strlen(var30);
+                    sprintf(lineText + textLength, data_020ef75c, entry->text_4_);
+                    textLength += strlen(entry->text_4_);
+                    if (valuePlacement == 2) {
+                        sprintf(lineText + textLength, data_020ef75c, valueText);
+                        textLength += strlen(valueText);
                     }
-                    if (data_020ef74c.unknown_c_ == 0) {
-                        func_0202ad98(arg0->unknown_50_ / 8 + 1, arg0->unknown_52_ / 8 + 2 + (var8 + (var5 - arg0->unknown_64_)), 7, var29);
-                    } else if (data_020ef74c.unknown_c_ >= 3 && data_020ef74c.unknown_c_ <= 6) {
-                        int var37 = arg0->unknown_50_ + data_020ef74c.unknown_8_;
-                        int var38 = data_020ef74c.unknown_4_ * (var8 + (var5 - arg0->unknown_64_) + 2);
-                        func_020290e8(var37, var38 + arg0->unknown_52_, var29);
+                    if (data_020ef74c.mode_c_ == 0) {
+                        func_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 2 + (firstSelectableIndex + (i - menu->firstVisibleIndex_64_)), 7, lineText);
+                    } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
+                        int textX = menu->x_50_ + data_020ef74c.charWidth_8_;
+                        int lineOffsetY = data_020ef74c.lineHeight_4_ * (firstSelectableIndex + (i - menu->firstVisibleIndex_64_) + 2);
+                        func_020290e8(textX, lineOffsetY + menu->y_52_, lineText);
                     }
                 }
-                var7 = var7->unknown_34_;
+                entry = entry->pNext_34_;
             }
         }
     }
 
-    if (arg0->unknown_6c_ == 4) {
-        var3 = (Struct_02029988_2*)inline_02029988(arg0, arg0->unknown_60_);
-        if (var3 != NULL && var3->unknown_0_ == 1) {
-            func_02029988(var3, arg1);
-            if (var3->unknown_6c_ == 1 ? 1 : 0) {
-                func_0202a8cc((char*)arg0, 0);
+    if (menu->state_6c_ == 4) {
+        selectedEntry = (Struct_02029988_2*)inline_02029988(menu, menu->cursorIndex_60_);
+        if (selectedEntry != NULL && selectedEntry->entryType_0_ == 1) {
+            UpdateTextMenu_02029988(selectedEntry, ticks);
+            if (selectedEntry->state_6c_ == 1 ? 1 : 0) {
+                func_0202a8cc((char*)menu, 0);
             }
         }
     }
 
-    switch (arg0->unknown_6c_) {
+    switch (menu->state_6c_) {
     case 0:
-        if (func_02029384(arg0->unknown_50_, arg0->unknown_52_, arg0->unknown_54_, arg0->unknown_56_)) {
-            if (arg0->unknown_66_ - arg0->unknown_64_ + 1 < arg0->unknown_5a_) {
+        if (func_02029384(menu->x_50_, menu->y_52_, menu->width_54_, menu->height_56_)) {
+            if (menu->lastVisibleIndex_66_ - menu->firstVisibleIndex_64_ + 1 < menu->entryCount_5a_) {
                 func_02029470(0, 1, 3, 0, 0, 0);
-                func_020292ec(arg0->unknown_50_ + arg0->unknown_54_ - 9, arg0->unknown_52_ + 1, 8, arg0->unknown_56_ - 2, 0x7fff);
+                func_020292ec(menu->x_50_ + menu->width_54_ - 9, menu->y_52_ + 1, 8, menu->height_56_ - 2, 0x7fff);
                 func_02029470(0, 1, 3, 0, 0x1f, 0);
-                if (var0 < 0 || var0 >= 0x100) {
-                    var4 = arg0->unknown_52_ + 1;
-                    var0 = arg0->unknown_56_ - 2;
+                if (scrollBarHeight < 0 || scrollBarHeight >= 0x100) {
+                    scrollBarY = menu->y_52_ + 1;
+                    scrollBarHeight = menu->height_56_ - 2;
                 }
-                func_020292ec(var2, var4, 8, var0, 0x7fff);
+                func_020292ec(scrollBarX, scrollBarY, 8, scrollBarHeight, 0x7fff);
             }
         }
         break;
     case 1:
         break;
     case 2:
-        arg0->unknown_58_ = arg0->unknown_56_;
-        arg0->unknown_6c_ = 0;
-        func_02029384(arg0->unknown_50_, arg0->unknown_52_, arg0->unknown_54_, arg0->unknown_58_);
+        menu->transitionHeight_58_ = menu->height_56_;
+        menu->state_6c_ = 0;
+        func_02029384(menu->x_50_, menu->y_52_, menu->width_54_, menu->transitionHeight_58_);
         break;
     case 3:
-        arg0->unknown_58_ = 0;
-        arg0->unknown_6c_ = 1;
-        func_02029384(arg0->unknown_50_, arg0->unknown_52_, arg0->unknown_54_, arg0->unknown_58_);
+        menu->transitionHeight_58_ = 0;
+        menu->state_6c_ = 1;
+        func_02029384(menu->x_50_, menu->y_52_, menu->width_54_, menu->transitionHeight_58_);
         break;
     }
 }

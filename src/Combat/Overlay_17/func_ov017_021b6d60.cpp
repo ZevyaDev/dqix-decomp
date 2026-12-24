@@ -29,7 +29,7 @@ extern "C" void BuildPattyMember_020830cc(void* memberData, void* pattyMember);
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void InitPartyMemberData_02082828(void* memberData);
 extern "C" void func_020545ac(short* arg0);
-extern "C" void func_ov017_02190264(int arg0, int arg1);
+extern "C" void RemovePartyMember_ov017_02190264(int gameResources, int memberIndex);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int, int, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(int gameResources);
 extern "C" void* func_0202ae18(void);
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov017_021b6d60(int arg0, void* arg1) {
     if (var5 != NULL) {
         func_020545ac(var5);
     }
-    func_ov017_02190264(var4, arg0);
+    RemovePartyMember_ov017_02190264(var4, arg0);
     RebuildFieldPartyOrder_ov017_02191108(var4, 1, 1, 1, 1);
     RebuildPartyOrders_ov017_02191234(var4);
     struct Struct_ov017_021b6d60* var6 = (struct Struct_ov017_021b6d60*)(((char*)var4 + Enum_ov017_021b6d60_860) + 0x4000);

@@ -28,37 +28,37 @@ struct Struct_01ff91ac_23 {
 
 struct Struct_ov017_021b7284_9 {
     unsigned char unknown_0_[0x8];
-    SafeAllocator unknown_8_;
+    SafeAllocator allocator_8_;
     unsigned char unknown_1c_[0x1c - 0x8 - sizeof(SafeAllocator)];
-    Struct_01ff91ac_23 unknown1_1c_;
+    Struct_01ff91ac_23 battleSetup_1c_;
     unsigned char unknown_20_;
-    unsigned char unknown_21_;
+    unsigned char timeOfDayIndex_21_;
     unsigned short unknown_22_;
-    unsigned short unknown_24_;
+    unsigned short battleId_24_;
     unsigned char unknown_26_[2];
-    int unknown_28_;
-    Struct_02074060 unknown_2c_;
+    int scriptedBattleId_28_;
+    Struct_02074060 scriptedBattle_2c_;
     unsigned char unknown_40_[2];
-    unsigned char unknown_42_;
+    unsigned char isShipEncounter_42_;
     unsigned char unknown_43_;
-    short unknown_44_;
+    short encounterGroupId_44_;
     unsigned char unknown_46_[2];
     int unknown_48_;
     int unknown_4c_;
     unsigned char unknown_50_;
     unsigned char unknown_51_;
     unsigned char unknown_52_[0x6ac - 0x52];
-    void* unknown_6ac_;
-    Struct_01ff91ac_22* unknown_6b0_;
-    unsigned short unknown_6b4_;
-    unsigned short unknown_6b6_;
+    void* pBattleScene_6ac_;
+    Struct_01ff91ac_22* pBattle_6b0_;
+    unsigned short state_6b4_;
+    unsigned short battleFlags_6b6_;
 };
 
 union Struct_ov017_021b7284 {
     struct {
         unsigned short unknown_0_[3];
         unsigned short unknown_6_;
-        unsigned char unknown_8_[3];
+        unsigned char monsterCounts_8_[3];
     };
     unsigned short unknown1_0_[6];
 };
@@ -69,10 +69,10 @@ struct Struct_ov017_021b7284_2 {
 };
 
 struct Struct_ov017_021b7284_3 {
-    Struct_01ff91ac_23* unknown_0_;
-    unsigned short unknown_4_[3];
-    unsigned short unknown_a_;
-    unsigned char unknown_c_[3];
+    Struct_01ff91ac_23* pBattleSetup_0_;
+    unsigned short monsterIds_4_[3];
+    unsigned short leadMonsterId_a_;
+    unsigned char monsterCounts_c_[3];
 };
 
 struct Struct_ov000_021605d0 {
@@ -97,25 +97,25 @@ struct Struct_02099a68;
 struct Struct_0205859c;
 
 struct Struct_ov017_021b7284_5 {
-    unsigned short unknown_0_;
+    unsigned short groupId_0_;
 };
 
 struct Struct_ov017_021b7284_6 {
 #if defined(jpn)
     unsigned char unknown_0_[0x5c];
-    unsigned char unknown_60_[0x120 - 0x5c];
+    unsigned char fieldEncounterGroups_60_[0x120 - 0x5c];
 #else
     unsigned char unknown1_0_[0x60];
-    unsigned char unknown_60_[0x124 - 0x60];
+    unsigned char fieldEncounterGroups_60_[0x124 - 0x60];
 #endif
-    unsigned char unknown_124_[4];
+    unsigned char battleEncounterGroups_124_[4];
 };
 
 struct Struct_ov017_021b7284_7 {
     unsigned char unknown_0_[2];
-    short unknown_2_;
+    short monsterId_2_;
     unsigned char unknown_4_[0x168 - 0x4];
-    unsigned short unknown_168_;
+    unsigned short encounterGroupId_168_;
 };
 
 struct Struct_02018300_3 {
@@ -127,8 +127,8 @@ struct PartyMember_02053f7c_3;
 
 struct Struct_ov017_021b7284_8 {
     unsigned char unknown_0_[0xf78];
-    unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberObjectIndices_f78_[4];
+    unsigned char memberCount_f7c_;
 };
 
 struct LocalWireless_0202c1a4 {
@@ -183,201 +183,201 @@ extern "C" BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(BattleJoinRe
 extern "C" void func_ov017_021ca2a0(int arg0, int arg1);
 
 struct Struct_ov017_021b7284_10 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short battleId_0_;
+    unsigned short battleZoneId_2_;
     unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    short unknown_6_;
+    unsigned char isShipEncounter_5_;
+    short encounterGroupId_6_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
-    unsigned short unknown_a_;
-    unsigned char unknown_c_;
+    unsigned short scriptedBattleId_a_;
+    unsigned char timeOfDayIndex_c_;
 };
 
 extern "C" void func_ov017_021c5284(Struct_ov017_021b7284_10* arg0);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 
-// USA: func_ov017_021b7284
+// USA: SetUpBattle_ov017_021b7284
 // JPN: func_ov017_021b7834
-extern "C" ARM void func_ov017_021b7284(Struct_ov017_021b7284_9* arg0) {
-    int var0;
-    int var1;
-    int var2;
-    GameState* var3 = GameState::GetInstance();
-    Struct_ov017_021b7284_4* var4 = GetZone3D_02012fe4();
-    Struct_ov017_021b7284_3 var5;
-    Struct_ov000_021605d0 var6;
-    Struct_ov017_021b7284_10 var7;
-    Struct_ov017_021b7284 var8;
-    Struct_ov017_021b7284_2 var9;
-    Struct_ov017_021b7284_2 var10;
-    Struct_ov017_021b7284 var11;
-    signed char var12[4];
-    var5.unknown_0_ = &arg0->unknown1_1c_;
-    int var13 = arg0->unknown_28_;
-    var2 = arg0->unknown_44_;
-    unsigned char var14 = arg0->unknown_42_;
-    unsigned short var15 = arg0->unknown_24_;
-    GameState* var16 = GameState::GetInstance();
-    GameResources* var17 = GetGameResources();
-    memset(&var11, 0, sizeof(var11));
+extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleManager) {
+    int i;
+    int encounterScriptedBattleId;
+    int encounterGroupId;
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov017_021b7284_4* zone = GetZone3D_02012fe4();
+    Struct_ov017_021b7284_3 enemySetup;
+    Struct_ov000_021605d0 sceneParams;
+    Struct_ov017_021b7284_10 startNotice;
+    Struct_ov017_021b7284 chosenEncounter;
+    Struct_ov017_021b7284_2 pickedMonsters;
+    Struct_ov017_021b7284_2 drawnMonsters;
+    Struct_ov017_021b7284 encounter;
+    signed char joinedMembers[4];
+    enemySetup.pBattleSetup_0_ = &battleManager->battleSetup_1c_;
+    int scriptedBattleId = battleManager->scriptedBattleId_28_;
+    encounterGroupId = battleManager->encounterGroupId_44_;
+    unsigned char isShipEncounter = battleManager->isShipEncounter_42_;
+    unsigned short battleId = battleManager->battleId_24_;
+    GameState* encounterGameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    memset(&encounter, 0, sizeof(encounter));
 
-    if (var13 >= 0) {
-        func_02074114(&arg0->unknown_2c_, var13);
-        Struct_02074060* var18 = &arg0->unknown_2c_;
-        for (var0 = 0; var0 < 3; var0++) {
-            var11.unknown_0_[var0] = var18->unknown_2_[var0];
-            var11.unknown_8_[var0] = var18->unknown_8_[var0];
+    if (scriptedBattleId >= 0) {
+        func_02074114(&battleManager->scriptedBattle_2c_, scriptedBattleId);
+        Struct_02074060* scriptedBattle = &battleManager->scriptedBattle_2c_;
+        for (i = 0; i < 3; i++) {
+            encounter.unknown_0_[i] = scriptedBattle->monsterIds_2_[i];
+            encounter.monsterCounts_8_[i] = scriptedBattle->monsterCounts_8_[i];
         }
     } else {
-        var1 = -1;
-        if (var14 != 0) {
-            Struct_ov017_021b7284_6* var19 = FindCurrentActiveZone_02027cb0();
-            if (var19 == NULL) {
+        encounterScriptedBattleId = -1;
+        if (isShipEncounter != 0) {
+            Struct_ov017_021b7284_6* activeZone = FindCurrentActiveZone_02027cb0();
+            if (activeZone == NULL) {
                 goto done;
             }
-            Struct_ov017_021b7284_7* var20 = FindFieldMonsterById_ov017_021a278c(var17, var15);
-            if (var20 != NULL) {
-                var1 = func_ov017_021b8a34((Struct_0209afd4_5*)var19->unknown_124_, var2, var20->unknown_2_);
+            Struct_ov017_021b7284_7* monster = FindFieldMonsterById_ov017_021a278c(gameResources, battleId);
+            if (monster != NULL) {
+                encounterScriptedBattleId = func_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, encounterGroupId, monster->monsterId_2_);
             }
-            if (func_ov017_021b8abc(var1, &var11) != 0) {
+            if (func_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
                 goto done;
             }
-            func_ov017_021b8b34(&var10);
-            func_ov017_021b8b34(&var10);
-            func_0209b448((Struct_0209afd4_5*)var19->unknown_124_, (short)var2, &var10, var19);
-            for (int var21 = 0; var21 < 3; var21++) {
-                var11.unknown_0_[var21] = var10.unknown_0_[var21];
-                var11.unknown_8_[var21] = var10.unknown_6_[var21];
+            func_ov017_021b8b34(&drawnMonsters);
+            func_ov017_021b8b34(&drawnMonsters);
+            func_0209b448((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)encounterGroupId, &drawnMonsters, activeZone);
+            for (int i = 0; i < 3; i++) {
+                encounter.unknown_0_[i] = drawnMonsters.unknown_0_[i];
+                encounter.monsterCounts_8_[i] = drawnMonsters.unknown_6_[i];
             }
         } else {
-            Struct_ov017_021b7284_7* var22;
-            LightingManager* var23 = LightingManager::GetInstance();
-            Struct_ov017_021b7284_6* var24 = FindCurrentActiveZone_02027cb0();
-            var22 = FindFieldMonsterById_ov017_021a278c(var17, var15);
-            void* var25 = var16->GetUnknownGameObject();
-            if (var24 == NULL || var22 == NULL) {
+            Struct_ov017_021b7284_7* monster;
+            LightingManager* lightingManager = LightingManager::GetInstance();
+            Struct_ov017_021b7284_6* activeZone = FindCurrentActiveZone_02027cb0();
+            monster = FindFieldMonsterById_ov017_021a278c(gameResources, battleId);
+            void* currentLeader = encounterGameState->GetUnknownGameObject();
+            if (activeZone == NULL || monster == NULL) {
                 goto done;
             }
-            int var26 = var22->unknown_2_;
-            unsigned short var27 = GetBattleZoneId_0204bd7c(func_02033fa0(var25));
-            int var28 = func_02099a68(func_02011584(var16), var27);
-            Struct_ov017_021b7284_5* var29 = func_0209bdc8((Struct_0209bdc8*)var24->unknown_60_, var23->timeOfDayIndex_, var28);
-            unsigned short var30;
-            if (var29 != NULL) {
-                var30 = var29->unknown_0_;
+            int monsterId = monster->monsterId_2_;
+            unsigned short battleZoneId = GetBattleZoneId_0204bd7c(func_02033fa0(currentLeader));
+            int encounterMask = func_02099a68(func_02011584(encounterGameState), battleZoneId);
+            Struct_ov017_021b7284_5* fieldEncounterGroup = func_0209bdc8((Struct_0209bdc8*)activeZone->fieldEncounterGroups_60_, lightingManager->timeOfDayIndex_, encounterMask);
+            unsigned short groupId;
+            if (fieldEncounterGroup != NULL) {
+                groupId = fieldEncounterGroup->groupId_0_;
             } else {
-                var30 = var22->unknown_168_;
+                groupId = monster->encounterGroupId_168_;
             }
-            var1 = func_ov017_021b8a34((Struct_0209afd4_5*)var24->unknown_124_, var22->unknown_168_, var26);
-            if (func_ov017_021b8abc(var1, &var11) != 0) {
+            encounterScriptedBattleId = func_ov017_021b8a34((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, monster->encounterGroupId_168_, monsterId);
+            if (func_ov017_021b8abc(encounterScriptedBattleId, &encounter) != 0) {
                 goto done;
             }
-            func_ov017_021b8b34(&var9);
-            func_ov017_021b8b34(&var9);
-            PickBattleEncounterMonsters_0209afd4((Struct_0209afd4_5*)var24->unknown_124_, (short)var26, (short)var30, (short)var22->unknown_168_, &var9, var24);
-            for (int var31 = 0; var31 < 3; var31++) {
-                var11.unknown_0_[var31] = var9.unknown_0_[var31];
-                var11.unknown_8_[var31] = var9.unknown_6_[var31];
-                var11.unknown_6_ = var26;
+            func_ov017_021b8b34(&pickedMonsters);
+            func_ov017_021b8b34(&pickedMonsters);
+            PickBattleEncounterMonsters_0209afd4((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)monsterId, (short)groupId, (short)monster->encounterGroupId_168_, &pickedMonsters, activeZone);
+            for (int i = 0; i < 3; i++) {
+                encounter.unknown_0_[i] = pickedMonsters.unknown_0_[i];
+                encounter.monsterCounts_8_[i] = pickedMonsters.unknown_6_[i];
+                encounter.unknown_6_ = monsterId;
             }
         }
     }
 done:
-    var8 = var11;
-    var5.unknown_4_[0] = var8.unknown_0_[0];
-    var5.unknown_4_[1] = var8.unknown_0_[1];
-    var5.unknown_4_[2] = var8.unknown_0_[2];
-    var5.unknown_a_ = var8.unknown_6_;
-    var5.unknown_c_[0] = var8.unknown_8_[0];
-    var5.unknown_c_[1] = var8.unknown_8_[1];
-    var5.unknown_c_[2] = var8.unknown_8_[2];
-    func_ov000_0215d414(arg0->unknown_6b0_, &var5);
+    chosenEncounter = encounter;
+    enemySetup.monsterIds_4_[0] = chosenEncounter.unknown_0_[0];
+    enemySetup.monsterIds_4_[1] = chosenEncounter.unknown_0_[1];
+    enemySetup.monsterIds_4_[2] = chosenEncounter.unknown_0_[2];
+    enemySetup.leadMonsterId_a_ = chosenEncounter.unknown_6_;
+    enemySetup.monsterCounts_c_[0] = chosenEncounter.monsterCounts_8_[0];
+    enemySetup.monsterCounts_c_[1] = chosenEncounter.monsterCounts_8_[1];
+    enemySetup.monsterCounts_c_[2] = chosenEncounter.monsterCounts_8_[2];
+    func_ov000_0215d414(battleManager->pBattle_6b0_, &enemySetup);
 #if defined(jpn)
-    arg0->unknown_6ac_ = arg0->unknown_8_.Allocate(0x79fc);
+    battleManager->pBattleScene_6ac_ = battleManager->allocator_8_.Allocate(0x79fc);
 #else
-    arg0->unknown_6ac_ = arg0->unknown_8_.Allocate(0x780c);
+    battleManager->pBattleScene_6ac_ = battleManager->allocator_8_.Allocate(0x780c);
 #endif
-    func_ov000_02160140(arg0->unknown_6ac_);
+    func_ov000_02160140(battleManager->pBattleScene_6ac_);
     func_ov017_02195540((unsigned char*)GetGameResources());
-    var6.unknown_0_ = arg0->unknown_6b0_;
-    var6.unknown_8_ = &arg0->unknown_8_;
-    var6.unknown_4_ = &arg0->unknown1_1c_;
-    func_ov000_021605d0((unsigned char*)arg0->unknown_6ac_, &var6);
-    var4->unknown_105_ |= 1;
+    sceneParams.unknown_0_ = battleManager->pBattle_6b0_;
+    sceneParams.unknown_8_ = &battleManager->allocator_8_;
+    sceneParams.unknown_4_ = &battleManager->battleSetup_1c_;
+    func_ov000_021605d0((unsigned char*)battleManager->pBattleScene_6ac_, &sceneParams);
+    zone->unknown_105_ |= 1;
     func_0205859c(GetEffectManager_02057924());
-    LocalWireless_0202c1a4* var32 = func_0202ae18();
+    LocalWireless_0202c1a4* wireless = func_0202ae18();
 
-    if (arg0->unknown_20_ != 0) {
-        Struct_02018300_3* var33 = (Struct_02018300_3*)var3->GetUnknownGameObject();
-        void* var34 = func_0200ffc0((Struct_0200ffc0*)var3);
-        Struct_ov017_021b7284_8* var35 = (Struct_ov017_021b7284_8*)GetParty_02010828(var3);
-        DisablePlayerControl_020397cc(var33, 1);
-        var33->moveSpeed_b2_ = 0;
-        GroundAttributes_0204bd7c* var36;
-        if (arg0->unknown_42_ != 0 && var34 != NULL) {
-            var36 = func_02033fa0(var34);
+    if (battleManager->unknown_20_ != 0) {
+        Struct_02018300_3* currentLeader = (Struct_02018300_3*)gameState->GetUnknownGameObject();
+        void* ship = func_0200ffc0((Struct_0200ffc0*)gameState);
+        Struct_ov017_021b7284_8* party = (Struct_ov017_021b7284_8*)GetParty_02010828(gameState);
+        DisablePlayerControl_020397cc(currentLeader, 1);
+        currentLeader->moveSpeed_b2_ = 0;
+        GroundAttributes_0204bd7c* groundAttributes;
+        if (battleManager->isShipEncounter_42_ != 0 && ship != NULL) {
+            groundAttributes = func_02033fa0(ship);
         } else {
-            var36 = func_02033fa0(var33);
+            groundAttributes = func_02033fa0(currentLeader);
         }
-        for (int var37 = 0; var37 < var35->unknown_f7c_; var37++) {
-            SetPartyMemberBattleId_02053f7c((PartyMember_02053f7c_3*)var3->GetPartyMemberByIndex(var35->unknown_f78_[var37]), arg0->unknown_24_, 1);
+        for (int i = 0; i < party->memberCount_f7c_; i++) {
+            SetPartyMemberBattleId_02053f7c((PartyMember_02053f7c_3*)gameState->GetPartyMemberByIndex(party->memberObjectIndices_f78_[i]), battleManager->battleId_24_, 1);
         }
-        if (IsLocalWirelessOn_0202b7d8(&var32->unknown_0_) == 0) {
-            __clear(var12, sizeof(var12));
-            for (int var38 = 0; var38 < var35->unknown_f7c_; var38++) {
-                var12[var35->unknown_f78_[var38]] = 1;
+        if (IsLocalWirelessOn_0202b7d8(&wireless->unknown_0_) == 0) {
+            __clear(joinedMembers, sizeof(joinedMembers));
+            for (int i = 0; i < party->memberCount_f7c_; i++) {
+                joinedMembers[party->memberObjectIndices_f78_[i]] = 1;
             }
-            int var39 = GetProtagonistObjectIndex_020100a8(var3);
-            func_ov017_021b848c(arg0, var12, var39, 0, GetBattleZoneId_0204bd7c(var36), arg0->unknown_51_, 1, arg0->unknown_28_);
+            int protagonistIndex = GetProtagonistObjectIndex_020100a8(gameState);
+            func_ov017_021b848c(battleManager, joinedMembers, protagonistIndex, 0, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->unknown_51_, 1, battleManager->scriptedBattleId_28_);
         } else {
-            BattleJoinRecord_0207d7f4* var40 = GetBattleJoinTable_0207d78c();
-            int var41 = IsBattleJoinRecordComplete_0207d978(var40, arg0->unknown_24_) != 0 ? 1 : 0;
-            if (func_0207da30((unsigned char*)var40, arg0->unknown_24_, GetProtagonistObjectIndex_020100a8(var3))) {
-                var41 = 0;
+            BattleJoinRecord_0207d7f4* battleJoinTable = GetBattleJoinTable_0207d78c();
+            int isJoiningLate = IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleManager->battleId_24_) != 0 ? 1 : 0;
+            if (func_0207da30((unsigned char*)battleJoinTable, battleManager->battleId_24_, GetProtagonistObjectIndex_020100a8(gameState))) {
+                isJoiningLate = 0;
             }
-            if (GetOwnProtagonistObjectIndex_0202c1a4(var32) == 0) {
-                int var42 = GetProtagonistObjectIndex_020100a8(var3);
-                int var43 = GetProtagonistObjectIndex_020100a8(var3);
-                func_0207d7f4(var40, arg0->unknown_24_, var42, 1, var43, GetBattleZoneId_0204bd7c(var36), arg0->unknown_51_);
-                if (IsBattleJoinRecordComplete_0207d978(var40, arg0->unknown_24_)) {
-                    BattleJoinRecord_0207d7f4* var44 = FindBattleJoinRecord_0207d9bc(var40, arg0->unknown_24_);
-                    if (var44 != NULL) {
-                        func_ov017_021b848c(arg0, var44->unknown_8_, var44->unknown_4_, var41, var44->battleZoneId_2_, var44->unknown_5_, var41 == 0, arg0->unknown_28_);
+            if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0) {
+                int memberIndex = GetProtagonistObjectIndex_020100a8(gameState);
+                int ownerObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
+                func_0207d7f4(battleJoinTable, battleManager->battleId_24_, memberIndex, 1, ownerObjectIndex, GetBattleZoneId_0204bd7c(groundAttributes), battleManager->unknown_51_);
+                if (IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleManager->battleId_24_)) {
+                    BattleJoinRecord_0207d7f4* record = FindBattleJoinRecord_0207d9bc(battleJoinTable, battleManager->battleId_24_);
+                    if (record != NULL) {
+                        func_ov017_021b848c(battleManager, record->unknown_8_, record->unknown_4_, isJoiningLate, record->battleZoneId_2_, record->unknown_5_, isJoiningLate == 0, battleManager->scriptedBattleId_28_);
                     }
                 }
             }
-            int var45 = var32->unknown_100d_;
-            if (var45 > 1) {
-                if (GetOwnProtagonistObjectIndex_0202c1a4(var32) == 0 && var41 != 0) {
-                    func_ov017_021ca2a0(0, arg0->unknown_24_);
-                    arg0->unknown_4c_ = 1;
-                    arg0->unknown_6b4_ = 2;
+            int playerCount = wireless->unknown_100d_;
+            if (playerCount > 1) {
+                if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0 && isJoiningLate != 0) {
+                    func_ov017_021ca2a0(0, battleManager->battleId_24_);
+                    battleManager->unknown_4c_ = 1;
+                    battleManager->state_6b4_ = 2;
                 } else {
-                    var7.unknown_4_ = arg0->unknown_22_;
-                    var7.unknown_0_ = arg0->unknown_24_;
-                    var7.unknown_2_ = GetBattleZoneId_0204bd7c(var36);
-                    var7.unknown_5_ = arg0->unknown_42_;
-                    var7.unknown_6_ = arg0->unknown_44_;
-                    var7.unknown_8_ = arg0->unknown_51_;
-                    var7.unknown_9_ = arg0->unknown_48_ != 0;
-                    var7.unknown_a_ = arg0->unknown_28_;
-                    var7.unknown_c_ = arg0->unknown_21_;
-                    func_ov017_021c5284(&var7);
-                    if (arg0->unknown_48_ != 0) {
-                        arg0->unknown_4c_ = 1;
-                        arg0->unknown_6b4_ = 2;
+                    startNotice.unknown_4_ = battleManager->unknown_22_;
+                    startNotice.battleId_0_ = battleManager->battleId_24_;
+                    startNotice.battleZoneId_2_ = GetBattleZoneId_0204bd7c(groundAttributes);
+                    startNotice.isShipEncounter_5_ = battleManager->isShipEncounter_42_;
+                    startNotice.encounterGroupId_6_ = battleManager->encounterGroupId_44_;
+                    startNotice.unknown_8_ = battleManager->unknown_51_;
+                    startNotice.unknown_9_ = battleManager->unknown_48_ != 0;
+                    startNotice.scriptedBattleId_a_ = battleManager->scriptedBattleId_28_;
+                    startNotice.timeOfDayIndex_c_ = battleManager->timeOfDayIndex_21_;
+                    func_ov017_021c5284(&startNotice);
+                    if (battleManager->unknown_48_ != 0) {
+                        battleManager->unknown_4c_ = 1;
+                        battleManager->state_6b4_ = 2;
                     }
                 }
             }
         }
     }
 
-    if (IsLocalWirelessOn_0202b7d8(&var32->unknown_0_)) {
-        Struct_ov017_021b7284_8* var46 = (Struct_ov017_021b7284_8*)GetParty_02010828(var3);
-        for (int var47 = 0; var47 < var46->unknown_f7c_; var47++) {
-            SendPartyMemberHeldItems_ov017_021cff8c(var46->unknown_f78_[var47], 0);
+    if (IsLocalWirelessOn_0202b7d8(&wireless->unknown_0_)) {
+        Struct_ov017_021b7284_8* party = (Struct_ov017_021b7284_8*)GetParty_02010828(gameState);
+        for (int i = 0; i < party->memberCount_f7c_; i++) {
+            SendPartyMemberHeldItems_ov017_021cff8c(party->memberObjectIndices_f78_[i], 0);
         }
     }
-    arg0->unknown_6b6_ |= 0x100;
+    battleManager->battleFlags_6b6_ |= 0x100;
 }

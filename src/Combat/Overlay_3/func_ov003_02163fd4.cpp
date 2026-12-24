@@ -22,7 +22,7 @@ struct Struct_ov003_02154af4_3 {
     Struct_ov003_0216201c *unknown_324_;
     char unknown_328_[0x464 - 0x328];
 #endif
-    unsigned int unknown_464_;
+    unsigned int flags_464_;
     char unknown_468_[0x470 - 0x468];
     short *unknown_470_;
     short unknown_474_;
@@ -34,8 +34,8 @@ struct Struct_ov003_02154af4_3 {
     char unknown_48c_[0x49e - 0x48c];
     unsigned char unknown_49e_;
     char unknown_49f_[0x4a3 - 0x49f];
-    unsigned char unknown_4a3_;
-    unsigned char unknown_4a4_;
+    unsigned char state_4a3_;
+    unsigned char step_4a4_;
 };
 
 #if defined(jpn)
@@ -63,7 +63,7 @@ extern "C" void func_ov003_02166f80(void*, int, int);
 
 // USA: func_ov003_02163fd4
 extern "C" ARM void func_ov003_02163fd4(Struct_ov003_02154af4_3 *arg0) {
-    unsigned char var0 = arg0->unknown_4a4_;
+    unsigned char var0 = arg0->step_4a4_;
     Struct_ov003_0216201c *var1    = arg0->unknown_324_;
 
     if (var0 == 0) {
@@ -87,8 +87,8 @@ extern "C" ARM void func_ov003_02163fd4(Struct_ov003_02154af4_3 *arg0) {
         var1->unknown_36_ = arg0->unknown_48a_;
         OpenMenuLayoutWindow_020813ec(var1, arg0->unknown_488_);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_308_);
-        arg0->unknown_4a4_ = arg0->unknown_4a4_ + 1;
-        arg0->unknown_464_ &= ~0x300;
+        arg0->step_4a4_ = arg0->step_4a4_ + 1;
+        arg0->flags_464_ &= ~0x300;
         *(unsigned char *) (GetResources_0200fb8c((int*)GameState::GetInstance()) + 0x4000 + REGION_OFF_354) = 0xa;
     } else if (var0 == 1) {
         arg0->unknown_470_ = &arg0->unknown_48a_;
@@ -103,13 +103,13 @@ extern "C" ARM void func_ov003_02163fd4(Struct_ov003_02154af4_3 *arg0) {
                     if ((int) *((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0xf7c) > 1) {
                         var3[0]        = 3;
                         var3[1]        = 4;
-                        arg0->unknown_4a3_  = 0xb;
-                        arg0->unknown_4a4_ = 0;
+                        arg0->state_4a3_  = 0xb;
+                        arg0->step_4a4_ = 0;
                     } else {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var1);
                         var3[0]        = 3;
-                        arg0->unknown_4a3_  = 0xb;
-                        arg0->unknown_4a4_ = 2;
+                        arg0->state_4a3_  = 0xb;
+                        arg0->step_4a4_ = 2;
                     }
                     break;
                 case 0xa7:
@@ -118,49 +118,49 @@ extern "C" ARM void func_ov003_02163fd4(Struct_ov003_02154af4_3 *arg0) {
                         var3[1] = 1;
                     } else {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)var1);
-                        arg0->unknown_4a3_  = 0xd;
-                        arg0->unknown_4a4_ = 0xb;
+                        arg0->state_4a3_  = 0xd;
+                        arg0->step_4a4_ = 0xb;
                     }
                     break;
                 case 0xa9:
                     func_ov003_02166f80(arg0, arg0->unknown_488_, 1);
                     if (func_ov003_02160b84(arg0) == 0) {
-                        arg0->unknown_4a3_  = 0xe;
-                        arg0->unknown_4a4_ = 0;
+                        arg0->state_4a3_  = 0xe;
+                        arg0->step_4a4_ = 0;
                     } else {
                         var3[0]        = 0x1f;
                         var3[1]        = 1;
-                        arg0->unknown_4a4_ = 2;
+                        arg0->step_4a4_ = 2;
                     }
                     break;
                 case 0xaa:
                     func_ov003_02166f80(arg0, arg0->unknown_488_, 1);
                     var3[0]        = 0x11;
-                    arg0->unknown_4a3_  = 0xc;
-                    arg0->unknown_4a4_ = 0;
+                    arg0->state_4a3_  = 0xc;
+                    arg0->step_4a4_ = 0;
                     break;
                 case 0xc0:
                 case 0xc2:
-                    arg0->unknown_464_ |= 0x2000;
+                    arg0->flags_464_ |= 0x2000;
                     func_ov003_02166f80(arg0, arg0->unknown_488_, 1);
                     var3[0] = 0x31;
                     var3[1] = 1;
                     break;
                 case 0xc1:
                 case 0xc3:
-                    arg0->unknown_464_ |= 0x2000;
+                    arg0->flags_464_ |= 0x2000;
                     func_ov003_02166f80(arg0, arg0->unknown_488_, 1);
                     var3[0] = 0x32;
                     var3[1] = 1;
                     break;
                 case 0xa8:
-                    arg0->unknown_464_ |= 0x2000;
+                    arg0->flags_464_ |= 0x2000;
                     func_ov003_02166f80(arg0, arg0->unknown_488_, 1);
                     var3[0] = 0x10;
                     var3[1] = 1;
                     break;
                 case 0xab:
-                    arg0->unknown_464_ |= 0x2000;
+                    arg0->flags_464_ |= 0x2000;
                     func_ov003_02166f80(arg0, arg0->unknown_488_, 1);
                     var3[0] = 0x1e;
                     var3[1] = 1;
@@ -179,6 +179,6 @@ extern "C" ARM void func_ov003_02163fd4(Struct_ov003_02154af4_3 *arg0) {
         }
     } else if (var0 == 2) {
         func_ov003_02166f80(arg0, arg0->unknown_488_, 0);
-        arg0->unknown_4a4_ = 1;
+        arg0->step_4a4_ = 1;
     }
 }

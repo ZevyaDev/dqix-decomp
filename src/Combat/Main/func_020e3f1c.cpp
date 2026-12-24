@@ -118,7 +118,7 @@ extern "C" void UpdateFieldMonster_02076b58(struct FieldMonster_02076a8c_2* mons
 extern "C" void* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void SetMotion_02033b88(struct Struct_02010604* object, int motion);
-extern "C" void func_02037d88(GameObject* arg0);
+extern "C" void UpdateFieldPartyMember_02037d88(GameObject* partyMember);
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 extern "C" void StopGesture_020531f0(GameObject* gameObject);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateGrottoBossIntro_020e3f1c(struct Struct_020e3f1c_4* tas
             } else {
                 SetMotion_02033b88((struct Struct_02010604*)object, 0);
             }
-            func_02037d88(object);
+            UpdateFieldPartyMember_02037d88(object);
         }
     }
 

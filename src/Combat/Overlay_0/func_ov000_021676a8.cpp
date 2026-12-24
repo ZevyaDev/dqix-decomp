@@ -18,7 +18,7 @@ struct Struct_ov000_021676a8_2 {
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
 extern "C" void SetCombatantCell_02049390(unsigned char* combatant, unsigned char cell);
 extern "C" void SetCombatantCellPosition_02049bd4(unsigned char* combatant, int* cellPosition);
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov000_021676a8(Struct_ov000_021676a8_2* arg0) {
     Struct_ov000_021676a8* var1 = arg0->unknown_29c_;
     short var2[4];
     int var3 = CollectPartyCombatantIndices_ov000_0215e9fc(var1, var2, 4, 0);
-    if (func_ov000_0215fc60((char*)var1) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)var1) != 0) {
         var3 = 1;
     }
     int var4;

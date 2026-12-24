@@ -19,11 +19,11 @@ extern "C" ARM void func_020ae730(int arg0) {
         return;
     }
     if (arg0 != 0) {
-        var1->unknown_28_ &= ~8;
-        var2->unknown_28_ &= ~8;
+        var1->triggerFlags_28_ &= ~8;
+        var2->triggerFlags_28_ &= ~8;
     } else {
-        var1->unknown_28_ |= 8;
-        var2->unknown_28_ |= 8;
+        var1->triggerFlags_28_ |= 8;
+        var2->triggerFlags_28_ |= 8;
     }
     func_020ae694(arg0, 0, 0x10);
     func_020ae4ec(6, arg0 != 0);

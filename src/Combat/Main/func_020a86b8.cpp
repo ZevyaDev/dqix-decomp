@@ -13,7 +13,7 @@ extern "C" ARM void* func_020a86b8(int arg0, int arg1, unsigned char arg2, unsig
         Struct_020134e0::Struct_02018300* var2 = GetZoneFeature_0201e664((Struct_020134e0*)(&var0->substruct_6c_), var1);
         var1++;
         if (!var2) return var2;
-        if (var2->unknown_4_ != 0xc) continue;
+        if (var2->type_4_ != 0xc) continue;
         unsigned char* var3 = (unsigned char*)&var2->unknown_2c_.unknown7_0_;
         if (!var3) return var3;
         if (arg1 != 0) {

@@ -30,7 +30,7 @@ extern "C" ARM int func_ov001_0215fa40(char* arg0, int arg1) {
             BMDJEntry_02016874_2* var7 = FindDoorEntry_02018b34(var5, var6);
             var7->flags_2_ |= 0x40;
         }
-        var6 = var6->unknown_70_;
+        var6 = var6->pNext_70_;
     }
     return 1;
 }

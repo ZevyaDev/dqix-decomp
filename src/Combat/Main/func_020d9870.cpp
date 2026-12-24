@@ -32,7 +32,7 @@ extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int arg3);
 #endif
 extern "C" int GetMessageChoice_020457e0(void* window);
-extern "C" void func_ov017_021ab860(short arg0, int arg1);
+extern "C" void StartEvac_ov017_021ab860(short userObjectIndex, int isWholeParty);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -98,7 +98,7 @@ extern "C" ARM void func_020d9870(struct Struct_020d9870* arg0) {
     } else if (arg0->unknown_8_ == 4) {
         if (*(int*)((char*)var2 + Enum_020d9870_2456) == 0) {
             if (GetMessageChoice_020457e0(var2) == 0) {
-                func_ov017_021ab860(*(short*)((char*)var1 + 4), 1);
+                StartEvac_ov017_021ab860(*(short*)((char*)var1 + 4), 1);
                 DisableInputForDuration_020e1154((void*)0xbb8);
             }
             ResetMessageWindow_02043204((char*)var2);

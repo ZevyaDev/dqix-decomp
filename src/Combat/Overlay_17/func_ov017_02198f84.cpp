@@ -72,7 +72,7 @@ extern "C" ARM void func_ov017_02198f84(Struct_ov017_02198f84_3* arg0) {
         int var3 = 0;
         void* var4 = func_0205ec34();
         Struct_ov017_02198f84_2 var5;
-        var5.unknown_28_ = var2->unknown_20_;
+        var5.unknown_28_ = var2->facing_20_;
         var5.unknown_1e_ = var2->unknown_2c_.unknown1_0_.unknown_1_;
         var5.unknown_1c_ = var2->unknown_2c_.unknown1_0_.unknown_0_;
         if (RunTrigger_020649b0(var4, 0x11, &var5)) {

@@ -41,19 +41,19 @@ struct Struct_ov000_0217e870_2 {
 
 struct Struct_ov023_021f4c04 {
     char unknown_0_[0x30];
-    unsigned char unknown_30_;
-    unsigned char unknown_31_;
+    unsigned char battleMemberCount_30_;
+    unsigned char livingMemberCount_31_;
     char unknown_32_[REGION_LAYOUT(0x836, 0x966)];
     int unknown_998_;
 };
 
 struct Struct_ov023_021f4c04_2 {
-    unsigned int unknown_0_;
+    unsigned int statusFlags_0_;
 };
 
 struct Struct_ov023_021f4c04_3 {
     char unknown_0_[0x130];
-    Struct_ov023_021f4c04_2* unknown_130_;
+    Struct_ov023_021f4c04_2* pStatus_130_;
 };
 
 struct BattleScene_ov000_02160da0 {
@@ -229,7 +229,7 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
         for (int var11 = 0; var11 < 4; var11++) {
             GameObject* var12 = var3->GetPartyMemberByIndex(var11);
             if (var12 == NULL) continue;
-            if (((Struct_ov023_021f4c04_3*)var12)->unknown_130_->unknown_0_ & 1) continue;
+            if (((Struct_ov023_021f4c04_3*)var12)->pStatus_130_->statusFlags_0_ & 1) continue;
             if (IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var11)) continue;
             SetPartyWipedOut_0201075c((char*)var3, 0);
         }
@@ -279,10 +279,10 @@ extern "C" ARM void func_ov023_021f4c04(BattleScene_ov000_02160da0* arg0) {
             if (var20 == NULL) continue;
             if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var2[var19])) continue;
             var17++;
-            if ((((Struct_ov023_021f4c04_3*)var20)->unknown_130_->unknown_0_ & 1) == 0) var18++;
+            if ((((Struct_ov023_021f4c04_3*)var20)->pStatus_130_->statusFlags_0_ & 1) == 0) var18++;
         }
-        var4->unknown_30_ = var17;
-        var4->unknown_31_ = var18;
+        var4->battleMemberCount_30_ = var17;
+        var4->livingMemberCount_31_ = var18;
 #endif
         ResetBattleCamera_ov000_0216d370(arg0->unknown_c18_, 0, 0, 1);
 #if defined(jpn)

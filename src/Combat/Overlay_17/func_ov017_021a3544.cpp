@@ -8,7 +8,7 @@ extern "C" {
     void UpdateTalkTask_ov017_021b8e8c(void*, void*);
     void func_ov017_021ab280(void*, void*);
     void UpdateBattleManager_ov017_021b790c(void*, void*);
-    void func_ov017_021a5600(void*, void*);
+    void UpdateFieldMenuTask_ov017_021a5600(void*, void*);
     void func_ov017_021bf534(void*, void*);
     void func_ov017_021bacd8(void*, void*);
     void func_ov017_021ba998(void*, void*);
@@ -16,12 +16,12 @@ extern "C" {
     void func_ov017_021b2ce8(void*, void*);
     void UpdatePartyMemberModelLoadTask_ov017_021b2fac(void*, void*);
     void func_ov017_021b58b8(void*, void*);
-    void func_ov017_021b6290(void*, void*);
+    void UpdateBattleTransitionTask_ov017_021b6290(void*, void*);
     void func_ov017_021b688c(void*, void*);
     void UpdateCompanionCreationTask_ov003_0217e6b0(void*, void*);
     void func_ov017_021aa41c(void*, void*);
     void func_ov017_021aa59c(void*, void*);
-    void func_ov017_021abba8(void*, void*);
+    void UpdateEvacTask_ov017_021abba8(void*, void*);
     void UpdateBookshelfTask_ov017_021ac3b0(void*, void*);
     void func_ov017_021c01a4(void*, void*);
     void func_ov017_021adcb0(void*, void*);
@@ -38,9 +38,9 @@ extern "C" {
     void func_ov017_021c17fc(void*, void*);
     void func_ov017_021c16cc(void*, void*);
     void func_ov017_021bdc34(void*, void*);
-    void func_ov017_021be0c4(void*, void*);
+    void UpdateGrottoDiscoveryTask_ov017_021be0c4(void*, void*);
     void func_ov017_021bec00(void*, void*);
-    void func_ov017_021bf014(void*, void*);
+    void UpdateStopFollowingTreasureMapTask_ov017_021bf014(void*, void*);
     void UpdateGrottoBossIntroTask_ov004_0216fa3c(void*, void*);
     void func_ov017_021c1af0(void*, void*);
     void UpdateStarflightStopMenuTask_ov017_021a86d0(void*, void*);
@@ -48,11 +48,11 @@ extern "C" {
     void func_ov017_021a9768(void*, void*);
     void func_ov017_021a9bf8(void*, void*);
     void func_ov017_021aa1ac(void*, void*);
-    void func_ov017_021a6648(void*, void*);
-    void func_ov017_021a6c2c(void*, void*);
+    void UpdateArrivalEffectTask_ov017_021a6648(void*, void*);
+    void UpdateStarflightBoardingTask_ov017_021a6c2c(void*, void*);
     void func_ov017_021a7378(void*, void*);
     void UpdateItemTransferReceiveTask_ov017_021a7e14(void*, void*);
-    void func_ov017_021c1e6c(void*, void*);
+    void UpdateNPCCompanionLoadTask_ov017_021c1e6c(void*, void*);
     void func_020d80b0(void*, void*);
     void func_ov017_021c26ac(void*, void*);
     void func_ov017_021c2784(void*, void*);
@@ -99,7 +99,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateBattleManager_ov017_021b790c(task, queue);
         break;
     case 12:
-        func_ov017_021a5600(task, queue);
+        UpdateFieldMenuTask_ov017_021a5600(task, queue);
         break;
     case 13:
         func_ov017_021bf534(task, queue);
@@ -132,7 +132,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021b58b8(task, queue);
         break;
     case 22:
-        func_ov017_021b6290(task, queue);
+        UpdateBattleTransitionTask_ov017_021b6290(task, queue);
         break;
     case 23:
         func_ov017_021b688c(task, queue);
@@ -150,7 +150,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021ab280(task, queue);
         break;
     case 28:
-        func_ov017_021abba8(task, queue);
+        UpdateEvacTask_ov017_021abba8(task, queue);
         break;
     case 30:
         UpdateBookshelfTask_ov017_021ac3b0(task, queue);
@@ -207,7 +207,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021bdc34(task, queue);
         break;
     case 51:
-        func_ov017_021be0c4(task, queue);
+        UpdateGrottoDiscoveryTask_ov017_021be0c4(task, queue);
         break;
     case 59:
         func_ov017_021a9bf8(task, queue);
@@ -216,7 +216,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021bec00(task, queue);
         break;
     case 53:
-        func_ov017_021bf014(task, queue);
+        UpdateStopFollowingTreasureMapTask_ov017_021bf014(task, queue);
         break;
     case 54:
         UpdateGrottoBossIntroTask_ov004_0216fa3c(task, queue);
@@ -237,10 +237,10 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_ov017_021aa1ac(task, queue);
         break;
     case 61:
-        func_ov017_021a6648(task, queue);
+        UpdateArrivalEffectTask_ov017_021a6648(task, queue);
         break;
     case 62:
-        func_ov017_021a6c2c(task, queue);
+        UpdateStarflightBoardingTask_ov017_021a6c2c(task, queue);
         break;
     case 63:
         func_ov017_021a7378(task, queue);
@@ -252,7 +252,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateItemTransferReceiveTask_ov017_021a7e14(task, queue);
         break;
     case 66:
-        func_ov017_021c1e6c(task, queue);
+        UpdateNPCCompanionLoadTask_ov017_021c1e6c(task, queue);
         break;
     case 67:
         func_020d80b0(task, queue);

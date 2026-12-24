@@ -36,8 +36,8 @@ enum { Enum_020399b0_0 = 0 };
     var2.unknown_18_.unknown1_0_ = secondNode->unknown_8_.unknown1_0_; \
     var2.unknown_30_.unknown1_0_ = firstNode->unknown_8_.unknown1_0_; \
     var2.unknown_3c_.unknown1_0_ = secondNode->unknown_8_.unknown1_0_; \
-    var2.unknown_8_ = firstNode->unknown_20_; \
-    var2.unknown_a_ = secondNode->unknown_20_; \
+    var2.unknown_8_ = firstNode->facing_20_; \
+    var2.unknown_a_ = secondNode->facing_20_; \
     var2.unknown_8_ -= 0x3243; \
     var2.unknown_3_ = reverseValue; \
     var2.unknown_3c_.unknown1_0_.x = var5.x + var2.unknown_3c_.unknown1_0_.x; \
@@ -78,9 +78,9 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     ResetLadderAction_02038508(&var2);
     Struct_020134e0::Struct_02018300* var3 = func_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), *reinterpret_cast<short*>(var0 + 0x6c));
     if (!var3) return;
-    int var4 = fix32cos(var3->unknown_20_);
+    int var4 = fix32cos(var3->facing_20_);
     Vector3i var5;
-    var5.x = fix32sin(var3->unknown_20_);
+    var5.x = fix32sin(var3->facing_20_);
     var5.y = 0;
     var5.z = var4;
     Vector3fix_Normalize(&var5, &var5);
@@ -93,7 +93,7 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     }
     var2.phase_1_ = 2;
     var2.isOnLadder_0_ = 1;
-    var2.facing_6_ = var3->unknown_20_;
+    var2.facing_6_ = var3->facing_20_;
     func_020398b4(arg0, &var2);
     int var7 = var2.unknown_18_.unknown1_0_.y - var2.unknown_c_.unknown1_0_.y;
     int var8 = var2.unknown_c_.unknown1_0_.y + FIX32_MULTIPLY(var7, *reinterpret_cast<short*>(var0 + 0x6a));
@@ -101,7 +101,7 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     var9 = arg0->obj3D_.position_;
     var9.y = var8;
     arg0->obj3D_.position_ = var9;
-    SetFacingInstantly_02033874(reinterpret_cast<Struct_02033834*>(arg0), var3->unknown_20_);
+    SetFacingInstantly_02033874(reinterpret_cast<Struct_02033834*>(arg0), var3->facing_20_);
     arg0->obj3D_.MaybeSetRegularAnimation(data_020efb4e, 0);
     arg0->obj3D_.EnableFlag(0x180);
     ((Struct_02038598*)((char*)arg0 + 0xe0))->unknown_0_0_ = 1;

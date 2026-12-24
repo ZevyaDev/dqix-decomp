@@ -61,7 +61,7 @@ extern "C" ARM void func_ov017_02197e2c(GameResources* arg0) {
         if (!var8) continue;
         Vector3i var12;
         Vector3i var13 = *var3;
-        Vector3i var14 = var8->unknown_0_;
+        Vector3i var14 = var8->position_0_;
         if (fix32abs(var13.y - var14.y) > 0x1000) continue;
         var13.y = 0;
         var14.y = 0;
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov017_02197e2c(GameResources* arg0) {
         Vector3i var16 = *var3;
         var16.y = 0;
         Vector3fix_Subtract(&var16, &var14, &var16);
-        int var17 = -(var8->unknown_c_ - 0x6487);
+        int var17 = -(var8->rotationY_c_ - 0x6487);
         int var18 = (int)(4096.0f * (ConvertInt64ToFloat_0200c700(ComputeFixedPointCosine_020c32f8(var17)) / 4294967296.0f));
         int var19 = (int)(4096.0f * (ConvertInt64ToFloat_0200c700(ComputeFixedPointSine_020c3260(var17)) / 4294967296.0f));
         Matrix3x3 var20;
@@ -87,15 +87,15 @@ extern "C" ARM void func_ov017_02197e2c(GameResources* arg0) {
     }
     if (var5 || var10 < 0 || !var8 || !var9) return;
     if (var2->unknown_be_ != 0 && var2->unknown_be_ != 1) return;
-    if ((var9->unknown_17_ == 1 || var9->unknown_17_ == 2) && var9->unknown_16_ != 1) return;
+    if ((var9->chestType_17_ == 1 || var9->chestType_17_ == 2) && var9->state_16_ != 1) return;
     Struct_ov017_02197e2c_2* var22 = GetTimedMessageQueue_020d7a50();
-    int var23 = var9->unknown_16_ == 1 ? 1 : 0;
+    int var23 = var9->state_16_ == 1 ? 1 : 0;
     if (!var23) return;
     if (var22->unknown_150_0_ > 1) return;
     Struct_ov017_02197e2c_3 var24;
     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var24);
     var24.unknown_0_ = 2;
-    var24.unknown_10_ = func_ov017_021a4754(&var2->unknown_0_.position_, (short)var2->unknown_0_.rotation_.y, &var9->unknown_0_);
+    var24.unknown_10_ = func_ov017_021a4754(&var2->unknown_0_.position_, (short)var2->unknown_0_.rotation_.y, &var9->position_0_);
     var24.unknown_8_ = var9;
     var24.unknown_2_ = var10;
     var24.unknown_12_ = var4;

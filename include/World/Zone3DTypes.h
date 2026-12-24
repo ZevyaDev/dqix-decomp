@@ -7,19 +7,19 @@
 
 struct Struct_020133fc
 {
-    Vector3i unknown_0_;
-    short unknown_c_;
-    short unknown_e_;
-    unsigned short unknown_10_;
+    Vector3i position_0_;
+    short rotationY_c_;
+    short lidAngle_e_;
+    unsigned short stateTimer_10_;
     short unknown_12_;
     signed char unknown_14_;
     unsigned char unknown_15_;
-    unsigned char unknown_16_;
-    unsigned char unknown_17_;
-    unsigned char unknown_18_;
+    unsigned char state_16_;
+    unsigned char chestType_17_;
+    unsigned char isClosedAfterOpening_18_;
     unsigned char unknown_19_;
-    short unknown_1a_;
-    unsigned short unknown_1c_;
+    short index_1a_;
+    unsigned short containerId_1c_;
     unsigned char unknown_1e_[2];
     Struct_02012fa4* unknown_20_;
 };

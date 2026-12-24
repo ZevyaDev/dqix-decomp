@@ -20,7 +20,7 @@ struct Struct_020236dc_2 : GameObject {
 #else
     unsigned char unknown1_13c_[0x18c - 0x13c];
 #endif
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 
 extern "C" void RevivePartyMember_02048150(GameObject* gameObject, int hp, int isPartyOrderRebuildAllowed);

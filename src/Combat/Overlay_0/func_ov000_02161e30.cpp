@@ -19,7 +19,7 @@ struct Struct_ov000_02161e30_3 {
 };
 struct Struct_ov000_02161e30_4 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
     char unknown_3_[7];
     unsigned char unknown_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov000_02161e30(Struct_ov000_02161e30* arg0, int arg1, i
     var2->unknown_4_[var7].unknown_a_4_ = 1;
     var2->unknown_4_[var7].unknown_a_0_ = 1;
     var2->unknown_4_[var7].unknown_0_ = arg2;
-    var2->unknown_4_[var7].unknown_2_ = arg1 - 0xc0;
+    var2->unknown_4_[var7].isQueued_2_ = arg1 - 0xc0;
     int var8 = 0;
     int var9 = 0;
     for (int var10 = 0; var10 < var2->unknown_1_6_; var10++) {

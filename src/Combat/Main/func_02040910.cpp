@@ -20,7 +20,7 @@ struct Struct_02040910 {
     unsigned char unknown_d4_0_ : 1;
 };
 
-extern "C" void func_ov017_0218eafc(int arg0, int arg1);
+extern "C" void DrawPartyMember_ov017_0218eafc(int gameResources, int memberIndex);
 extern "C" int func_0203cd64(char* arg0, int arg1);
 
 // USA: func_02040910
@@ -45,7 +45,7 @@ extern "C" ARM int func_02040910(struct Struct_0203de84_4* arg0, int arg1) {
         }
         signed short var2 = *(signed short*)((char*)var1 + 4);
         int var3 = (int)GetGameResources();
-        func_ov017_0218eafc(var3, var2);
+        DrawPartyMember_ov017_0218eafc(var3, var2);
         return 1;
     }
     return 0;

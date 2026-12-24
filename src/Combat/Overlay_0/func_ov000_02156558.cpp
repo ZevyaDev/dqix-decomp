@@ -7,7 +7,7 @@ enum { Enum_ov000_02156558_336 = 0x150, Enum_ov000_02156558_2384 = 0x950 };
 #include "GameState/GameState.h"
 #include "Util/Random.h"
 
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int func_ov000_02156404(GameObject* arg0);
@@ -18,7 +18,7 @@ extern unsigned char data_ov000_02182ab8[];
 
 // USA: func_ov000_02156558
 extern "C" ARM int func_ov000_02156558(struct Random* arg0, int arg1) {
-    if (func_ov000_0215fc60((char*)arg0) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
         return 0;
     }
 

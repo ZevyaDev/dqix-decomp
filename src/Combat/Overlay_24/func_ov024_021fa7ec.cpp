@@ -6,27 +6,27 @@
 
 struct Struct_ov024_021fa7ec_4 {
     char unknown_0_[0x21];
-    unsigned char unknown_21_;
+    unsigned char stance_21_;
     char unknown_22_[0x24 - 0x22];
-    signed char unknown_24_;
+    signed char tensionStage_24_;
     char unknown_25_[0x3e - 0x25];
-    unsigned char unknown_3e_;
-    unsigned char unknown_3f_;
-    unsigned char unknown_40_;
-    unsigned char unknown_41_;
-    unsigned char unknown_42_;
-    unsigned char unknown_43_;
-    unsigned char unknown_44_;
+    unsigned char fireSusceptibility_3e_;
+    unsigned char frostSusceptibility_3f_;
+    unsigned char wooshSusceptibility_40_;
+    unsigned char bangSusceptibility_41_;
+    unsigned char earthSusceptibility_42_;
+    unsigned char zamSusceptibility_43_;
+    unsigned char lifeSusceptibility_44_;
     char unknown_45_[0x58 - 0x45];
     int unknown_58_0_ : 18;
-    int unknown_5a_2_ : 3;
-    int unknown_5a_5_ : 3;
+    int spellResistanceBuff_5a_2_ : 3;
+    int breathResistanceBuff_5a_5_ : 3;
     int unknown_5b_0_ : 8;
 };
 
 struct Struct_ov024_021fa7ec_9 {
     char unknown_0_[0x34];
-    unsigned short unknown_34_;
+    unsigned short attack_34_;
 };
 
 struct Struct_ov024_021fa7ec_10 {
@@ -37,80 +37,80 @@ struct Struct_ov024_021fa7ec_10 {
 
 struct Struct_ov024_021fa7ec_11 {
     char unknown_0_[4];
-    short unknown_4_;
+    short objectIndex_4_;
     char unknown_6_[0x134 - 6];
-    struct Struct_ov024_021fa7ec_9* unknown_134_;
-    struct Struct_ov024_021fa7ec_4* unknown_138_;
+    struct Struct_ov024_021fa7ec_9* pBaseStats_134_;
+    struct Struct_ov024_021fa7ec_4* pCurrentStats_138_;
     char unknown_13c_[0x144 - 0x13c];
 #if defined(jpn)
     union {
-        struct Struct_ov024_021fa7ec_10* unknown_144_;
-        unsigned char* unknown_150_;
+        struct Struct_ov024_021fa7ec_10* pMonsterData_144_;
+        unsigned char* pPartyMemberData_150_;
     };
 #else
-    struct Struct_ov024_021fa7ec_10* unknown_144_;
+    struct Struct_ov024_021fa7ec_10* pMonsterData_144_;
     char unknown_148_[0x150 - 0x148];
-    unsigned char* unknown_150_;
+    unsigned char* pPartyMemberData_150_;
 #endif
 };
 
 struct Struct_ov024_021fa7ec {
     unsigned int unknown_0_;
-    unsigned int unknown_4_0_ : 12;
+    unsigned int id_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
     unsigned int unknown_8_0_ : 8;
     unsigned int unknown_9_0_ : 2;
     unsigned int unknown_9_2_ : 12;
-    unsigned int unknown_a_6_ : 5;
+    unsigned int attribute_a_6_ : 5;
     unsigned int unknown_b_3_ : 5;
     unsigned int unknown_c_;
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
     unsigned int unknown_14_;
     unsigned int unknown_18_0_ : 5;
-    unsigned int unknown_18_5_ : 7;
+    unsigned int effect_18_5_ : 7;
     unsigned int unknown_19_4_ : 20;
-    unsigned int unknown_1c_0_ : 14;
+    unsigned int maxDamage_1c_0_ : 14;
     unsigned int unknown_1d_6_ : 18;
     unsigned int unknown_20_[3];
     unsigned int unknown_2c_0_ : 27;
-    unsigned int unknown_2f_3_ : 1;
+    unsigned int isChainable_2f_3_ : 1;
     unsigned int unknown_2f_4_ : 4;
 };
 
 struct Struct_ov024_021fa7ec_2 {
     char unknown_0_[0x8e50];
-    short unknown_8e50_;
-    short unknown_8e52_;
+    short chainTargetIndex_8e50_;
+    short chainActionId_8e52_;
     char unknown_8e54_[0x8e82 - 0x8e54];
-    signed char unknown_8e82_;
-    signed char unknown_8e83_;
+    signed char chainSide_8e82_;
+    signed char chainCount_8e83_;
 };
 
 struct Struct_ov024_021fa7ec_3 {
-    struct Struct_ov024_021fa7ec_2* unknown_0_;
+    struct Struct_ov024_021fa7ec_2* pBattle_0_;
     char unknown_4_[4];
-    struct Struct_ov024_021fa7ec_11* unknown_8_;
+    struct Struct_ov024_021fa7ec_11* pMember_8_;
     char unknown_c_[0x9c - 0xc];
-    int unknown_9c_;
+    int enemyCount_9c_;
     char unknown_a0_[0xe4 - 0xa0];
-    float unknown_e4_[(0x170 - 0xe4) / 4];
-    float unknown_170_;
+    float attackDamages_e4_[(0x170 - 0xe4) / 4];
+    float averageWeight_170_;
     char unknown_174_[0x64c - 0x174];
-    struct Struct_ov024_021fa7ec* unknown_64c_;
+    struct Struct_ov024_021fa7ec* pAction_64c_;
     char unknown_650_[4];
-    unsigned char unknown_654_;
+    unsigned char weaponAttribute_654_;
 };
 
 struct Struct_ov024_021f736c {
     struct Struct_ov024_021fa7ec_11* unknown_0_;
-    struct Struct_ov024_021fa7ec_11* unknown_4_;
-    struct Struct_ov024_021fa7ec_10* unknown_8_;
-    short unknown_c_;
-    struct Struct_ov024_021fa7ec* unknown_10_;
-    float unknown_14_;
-    float unknown_18_;
-    float unknown_1c_;
-    float unknown_20_;
+    struct Struct_ov024_021fa7ec_11* pEnemy_4_;
+    struct Struct_ov024_021fa7ec_10* pMonsterData_8_;
+    short enemyCount_c_;
+    struct Struct_ov024_021fa7ec* pAction_10_;
+    float averageBaseDamage_14_;
+    float minimumBaseDamage_18_;
+    float averageDamage_1c_;
+    float minimumDamage_20_;
     float unknown_24_;
 };
 
@@ -169,279 +169,279 @@ extern "C" int func_ov024_021e67b0(GameObject*);
 extern "C" int func_020851d8(unsigned char* arg0);
 extern "C" int func_02085128(unsigned char* arg0);
 
-struct Struct_ov024_021fefa0 { float unknown_0_[4]; };
+struct Struct_ov024_021fefa0 { float chainMultipliers_0_[4]; };
 extern struct Struct_ov024_021fefa0 data_ov024_021fefa0;
 
-// USA: func_ov024_021fa7ec
-extern "C" ARM void func_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* arg0, float* arg1, float* arg2, float* arg3,
-                                        int* arg4, float arg5, float arg6, int arg7,
-                                        struct Struct_ov024_021fa7ec_11* arg8, int arg9) {
-    struct Struct_ov024_021fa7ec* var0;
-    int var1;
-    float var2;
-    float var3;
-    float var4;
-    float var5;
-    float var6;
-    float var7;
-    float var8;
-    struct Struct_ov024_021fa7ec_11* var9;
-    var9 = arg0->unknown_8_;
-    func_02053c6c((unsigned char*)var9);
-    var0 = arg0->unknown_64c_;
-    float var10 = arg0->unknown_170_;
-    var1 = arg0->unknown_9c_;
+// USA: EstimateActionDamage_ov024_021fa7ec
+extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021fa7ec_3* tacticAI, float* outAverageDamage, float* outMinimumDamage, float* outWeightedDamage,
+                                        int* outChainEnemyIndex, float givenAverageDamage, float givenMinimumDamage, int actionDamageData,
+                                        struct Struct_ov024_021fa7ec_11* enemy, int enemyIndex) {
+    struct Struct_ov024_021fa7ec* action;
+    int enemyCount;
+    float averageBaseDamage;
+    float minimumBaseDamage;
+    float averageDamage;
+    float minimumDamage;
+    float minimumCriticalDamage;
+    float damageMultiplier;
+    float fourceMultiplier;
+    struct Struct_ov024_021fa7ec_11* member;
+    member = tacticAI->pMember_8_;
+    func_02053c6c((unsigned char*)member);
+    action = tacticAI->pAction_64c_;
+    float averageWeight = tacticAI->averageWeight_170_;
+    enemyCount = tacticAI->enemyCount_9c_;
 
-    if (arg7) {
-        var2 = arg5;
-        var3 = arg6;
+    if (actionDamageData) {
+        averageBaseDamage = givenAverageDamage;
+        minimumBaseDamage = givenMinimumDamage;
     } else {
-        var2 = arg0->unknown_e4_[arg9];
-        var3 = 0.9375f * var2;
+        averageBaseDamage = tacticAI->attackDamages_e4_[enemyIndex];
+        minimumBaseDamage = 0.9375f * averageBaseDamage;
     }
 
-    struct Struct_ov024_021f736c var11;
-    var11.unknown_0_ = var9;
-    var11.unknown_4_ = arg8;
-    var11.unknown_8_ = func_ov000_02153758(arg0->unknown_0_, arg8->unknown_4_);
-    var11.unknown_c_ = var1;
-    var11.unknown_10_ = var0;
-    var11.unknown_14_ = var2;
-    var11.unknown_18_ = var3;
-    var11.unknown_1c_ = var2;
-    var11.unknown_20_ = var3;
-    var11.unknown_24_ = 1.0f;
-    func_ov024_021f736c(&var11);
+    struct Struct_ov024_021f736c damageEstimate;
+    damageEstimate.unknown_0_ = member;
+    damageEstimate.pEnemy_4_ = enemy;
+    damageEstimate.pMonsterData_8_ = func_ov000_02153758(tacticAI->pBattle_0_, enemy->objectIndex_4_);
+    damageEstimate.enemyCount_c_ = enemyCount;
+    damageEstimate.pAction_10_ = action;
+    damageEstimate.averageBaseDamage_14_ = averageBaseDamage;
+    damageEstimate.minimumBaseDamage_18_ = minimumBaseDamage;
+    damageEstimate.averageDamage_1c_ = averageBaseDamage;
+    damageEstimate.minimumDamage_20_ = minimumBaseDamage;
+    damageEstimate.unknown_24_ = 1.0f;
+    func_ov024_021f736c(&damageEstimate);
 
-    var4 = var11.unknown_1c_;
-    var5 = var11.unknown_20_;
-    unsigned char var12 = 0;
+    averageDamage = damageEstimate.averageDamage_1c_;
+    minimumDamage = damageEstimate.minimumDamage_20_;
+    unsigned char isCriticalClaim = 0;
 
-    if ((var0->unknown_10_ & 0x2000) &&
-        (HasTension_ov024_021da998((Struct_ov024_021da670_6*)var9) ||
-         HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var9))) {
-        float var13 = GetTensionMultiplier_02074738(var9->unknown_138_->unknown_24_, 0);
-        var4 = var4 * var13;
-        var5 = var5 * var13;
-        if (arg8->unknown_144_ == 0 || !arg8->unknown_144_->unknown_b_4_) {
-            signed char var14 = GetLevel_0202053c(var9);
-            CalculateTensionBonus(var9->unknown_138_->unknown_24_, var14);
-            var4 = var4 + var14;
-            var5 = var5 + var14;
-        }
-    }
-
-    if (var0->unknown_4_0_ == 0x1f9) {
-        unsigned short var15 = var9->unknown_134_->unknown_34_;
-        float var16 = var15;
-        var4 = 1.2f * var4;
-        if (var16 < var4) {
-            var16 = var4;
-        }
-        var4 = var16;
-        var6 = 0.95f * var15;
-        var5 = 1.2f * var5;
-        if (var6 < var5) {
-            var6 = var5;
-        }
-        var5 = var6;
-        var12 = 1;
-    }
-
-    var7 = func_ov024_021f875c(arg0, arg8, var0, 0);
-    int var17 = arg8->unknown_4_;
-
-    if (var9 && (var0->unknown_10_ & 0x40000)) {
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 1, 0)) {
-            var7 = var7 * func_02085968((char*)var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 2, 0)) {
-            var7 = var7 * func_02085818(var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 3, 0)) {
-            var7 = var7 * func_02085a10((char*)var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 4, 0)) {
-            var7 = var7 * func_02085a48((Struct_02085a48*)var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 5, 0)) {
-            var7 = var7 * func_020859d8((char*)var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 6, 0)) {
-            var7 = var7 * func_020859a0((char*)var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 7, 0)) {
-            var7 = var7 * func_02085930((char*)var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 8, 0)) {
-            var7 = var7 * func_02085850(var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 9, 0)) {
-            var7 = var7 * func_020858f8(var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 10, 0)) {
-            var7 = var7 * func_02085a80((Struct_02085a80*)var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 11, 0)) {
-            var7 = var7 * func_020858c0(var9->unknown_150_);
-        }
-        if (HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var17, 12, 0)) {
-            var7 = var7 * func_02085888(var9->unknown_150_);
+    if ((action->flags_10_ & 0x2000) &&
+        (HasTension_ov024_021da998((Struct_ov024_021da670_6*)member) ||
+         HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)member))) {
+        float tensionMultiplier = GetTensionMultiplier_02074738(member->pCurrentStats_138_->tensionStage_24_, 0);
+        averageDamage = averageDamage * tensionMultiplier;
+        minimumDamage = minimumDamage * tensionMultiplier;
+        if (enemy->pMonsterData_144_ == 0 || !enemy->pMonsterData_144_->unknown_b_4_) {
+            signed char memberLevel = GetLevel_0202053c(member);
+            CalculateTensionBonus(member->pCurrentStats_138_->tensionStage_24_, memberLevel);
+            averageDamage = averageDamage + memberLevel;
+            minimumDamage = minimumDamage + memberLevel;
         }
     }
 
-    unsigned char var18 = 0;
-    var8 = 0;
-    float var19 = 0;
-    int var20 = 0;
-    struct Struct_ov024_021fa7ec_11* var21 = arg0->unknown_8_;
-    if (var21->unknown_4_ >= 0 && var21->unknown_4_ <= 3) {
-        var20 = 1;
-    }
-    if (var20 && var21 && (var0->unknown_10_ & 0x40000) &&
-        arg0->unknown_654_ >= 1 && arg0->unknown_654_ <= 7) {
-        var19 = GetAttributeSusceptibility_ov000_02156b38(arg0->unknown_0_, arg8->unknown_4_, arg0->unknown_654_);
-        var18 = 1;
+    if (action->id_4_0_ == 0x1f9) {
+        unsigned short attack = member->pBaseStats_134_->attack_34_;
+        float criticalDamage = attack;
+        averageDamage = 1.2f * averageDamage;
+        if (criticalDamage < averageDamage) {
+            criticalDamage = averageDamage;
+        }
+        averageDamage = criticalDamage;
+        minimumCriticalDamage = 0.95f * attack;
+        minimumDamage = 1.2f * minimumDamage;
+        if (minimumCriticalDamage < minimumDamage) {
+            minimumCriticalDamage = minimumDamage;
+        }
+        minimumDamage = minimumCriticalDamage;
+        isCriticalClaim = 1;
     }
 
-    if (arg8 && var0->unknown_a_6_ == 8) {
-        if (HasFireFource_020886b0((Struct_020886b0*)var9->unknown_138_)) {
-            var8 = 1.1f * (arg8->unknown_138_->unknown_3e_ / 100.0f);
-        } else if (HasFrostFource_020886f8((Struct_020886f8*)var9->unknown_138_)) {
-            var8 = 1.1f * (arg8->unknown_138_->unknown_3f_ / 100.0f);
-        } else if (HasGaleFource_02088740((Struct_02088740*)var9->unknown_138_)) {
-            struct Struct_ov024_021fa7ec_4* var22 = arg8->unknown_138_;
-            float var23 = 1.1f * (var22->unknown_41_ / 100.0f);
-            float var24 = 1.1f * (var22->unknown_40_ / 100.0f);
-            var8 = var24;
-            if (var24 < var23) {
-                var8 = var23;
+    damageMultiplier = func_ov024_021f875c(tacticAI, enemy, action, 0);
+    int combatantIndex = enemy->objectIndex_4_;
+
+    if (member && (action->flags_10_ & 0x40000)) {
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 1, 0)) {
+            damageMultiplier = damageMultiplier * func_02085968((char*)member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 2, 0)) {
+            damageMultiplier = damageMultiplier * func_02085818(member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 3, 0)) {
+            damageMultiplier = damageMultiplier * func_02085a10((char*)member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 4, 0)) {
+            damageMultiplier = damageMultiplier * func_02085a48((Struct_02085a48*)member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 5, 0)) {
+            damageMultiplier = damageMultiplier * func_020859d8((char*)member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 6, 0)) {
+            damageMultiplier = damageMultiplier * func_020859a0((char*)member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 7, 0)) {
+            damageMultiplier = damageMultiplier * func_02085930((char*)member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 8, 0)) {
+            damageMultiplier = damageMultiplier * func_02085850(member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 9, 0)) {
+            damageMultiplier = damageMultiplier * func_020858f8(member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 10, 0)) {
+            damageMultiplier = damageMultiplier * func_02085a80((Struct_02085a80*)member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 11, 0)) {
+            damageMultiplier = damageMultiplier * func_020858c0(member->pPartyMemberData_150_);
+        }
+        if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 12, 0)) {
+            damageMultiplier = damageMultiplier * func_02085888(member->pPartyMemberData_150_);
+        }
+    }
+
+    unsigned char hasAttributeDamage = 0;
+    fourceMultiplier = 0;
+    float weaponAttributeMultiplier = 0;
+    int isPartyMember = 0;
+    struct Struct_ov024_021fa7ec_11* attacker = tacticAI->pMember_8_;
+    if (attacker->objectIndex_4_ >= 0 && attacker->objectIndex_4_ <= 3) {
+        isPartyMember = 1;
+    }
+    if (isPartyMember && attacker && (action->flags_10_ & 0x40000) &&
+        tacticAI->weaponAttribute_654_ >= 1 && tacticAI->weaponAttribute_654_ <= 7) {
+        weaponAttributeMultiplier = GetAttributeSusceptibility_ov000_02156b38(tacticAI->pBattle_0_, enemy->objectIndex_4_, tacticAI->weaponAttribute_654_);
+        hasAttributeDamage = 1;
+    }
+
+    if (enemy && action->attribute_a_6_ == 8) {
+        if (HasFireFource_020886b0((Struct_020886b0*)member->pCurrentStats_138_)) {
+            fourceMultiplier = 1.1f * (enemy->pCurrentStats_138_->fireSusceptibility_3e_ / 100.0f);
+        } else if (HasFrostFource_020886f8((Struct_020886f8*)member->pCurrentStats_138_)) {
+            fourceMultiplier = 1.1f * (enemy->pCurrentStats_138_->frostSusceptibility_3f_ / 100.0f);
+        } else if (HasGaleFource_02088740((Struct_02088740*)member->pCurrentStats_138_)) {
+            struct Struct_ov024_021fa7ec_4* enemyStats = enemy->pCurrentStats_138_;
+            float secondAttributeMultiplier = 1.1f * (enemyStats->bangSusceptibility_41_ / 100.0f);
+            float firstAttributeMultiplier = 1.1f * (enemyStats->wooshSusceptibility_40_ / 100.0f);
+            fourceMultiplier = firstAttributeMultiplier;
+            if (firstAttributeMultiplier < secondAttributeMultiplier) {
+                fourceMultiplier = secondAttributeMultiplier;
             }
-        } else if (HasFunerealFource_02088788((Struct_02088788*)var9->unknown_138_)) {
-            struct Struct_ov024_021fa7ec_4* var25 = arg8->unknown_138_;
-            float var26 = 1.1f * (var25->unknown_43_ / 100.0f);
-            float var27 = 1.1f * (var25->unknown_42_ / 100.0f);
-            var8 = var27;
-            if (var27 < var26) {
-                var8 = var26;
+        } else if (HasFunerealFource_02088788((Struct_02088788*)member->pCurrentStats_138_)) {
+            struct Struct_ov024_021fa7ec_4* enemyStats = enemy->pCurrentStats_138_;
+            float secondAttributeMultiplier = 1.1f * (enemyStats->zamSusceptibility_43_ / 100.0f);
+            float firstAttributeMultiplier = 1.1f * (enemyStats->earthSusceptibility_42_ / 100.0f);
+            fourceMultiplier = firstAttributeMultiplier;
+            if (firstAttributeMultiplier < secondAttributeMultiplier) {
+                fourceMultiplier = secondAttributeMultiplier;
             }
-        } else if (HasLifeFource_020887d0((Struct_020887d0*)var9->unknown_138_)) {
-            var8 = 1.1f * (arg8->unknown_138_->unknown_44_ / 100.0f);
+        } else if (HasLifeFource_020887d0((Struct_020887d0*)member->pCurrentStats_138_)) {
+            fourceMultiplier = 1.1f * (enemy->pCurrentStats_138_->lifeSusceptibility_44_ / 100.0f);
         }
-        if (HasFource_02088660((ModifiableCombatStats_02088660*)var9->unknown_138_)) {
-            var18 = 1;
+        if (HasFource_02088660((ModifiableCombatStats_02088660*)member->pCurrentStats_138_)) {
+            hasAttributeDamage = 1;
         }
     }
 
-    if (var18) {
-        if (var19 <= var8) {
-            var7 = var7 * var8;
+    if (hasAttributeDamage) {
+        if (weaponAttributeMultiplier <= fourceMultiplier) {
+            damageMultiplier = damageMultiplier * fourceMultiplier;
         } else {
-            var7 = var7 * var19;
+            damageMultiplier = damageMultiplier * weaponAttributeMultiplier;
         }
     }
 
-    if (func_ov024_021fb430((Struct_ov024_021fa7ec_5*)arg8) && var0->unknown_a_6_ == 1) {
-        var7 = 0.75f * var7;
+    if (func_ov024_021fb430((Struct_ov024_021fa7ec_5*)enemy) && action->attribute_a_6_ == 1) {
+        damageMultiplier = 0.75f * damageMultiplier;
     }
-    if (func_ov024_021fb448((Struct_ov024_021fa7ec_6*)arg8) && var0->unknown_a_6_ == 2) {
-        var7 = 0.75f * var7;
+    if (func_ov024_021fb448((Struct_ov024_021fa7ec_6*)enemy) && action->attribute_a_6_ == 2) {
+        damageMultiplier = 0.75f * damageMultiplier;
     }
-    if (var0->unknown_10_ & 1) {
-        if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)arg8) && var0->unknown_18_5_ != 2) {
-            var7 = var7 * func_020748d0((signed char)arg8->unknown_138_->unknown_5a_2_);
+    if (action->flags_10_ & 1) {
+        if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && action->effect_18_5_ != 2) {
+            damageMultiplier = damageMultiplier * func_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
         }
     }
-    if ((var0->unknown_10_ & 4) && func_ov024_021fb478((Struct_ov024_021fa7ec_8*)arg8)) {
-        var7 = var7 * func_020748a8((signed char)arg8->unknown_138_->unknown_5a_5_);
+    if ((action->flags_10_ & 4) && func_ov024_021fb478((Struct_ov024_021fa7ec_8*)enemy)) {
+        damageMultiplier = damageMultiplier * func_020748a8((signed char)enemy->pCurrentStats_138_->breathResistanceBuff_5a_5_);
     }
-    if (var0->unknown_10_ & 0x10) {
-        if (arg8->unknown_138_->unknown_21_ <= 3) {
-            var7 = var7 * GetStanceDamageMultiplier_02074938((signed char)arg8->unknown_138_->unknown_21_);
-        } else if (func_ov024_021e67b0((GameObject*)arg8)) {
-            var7 = var7 * GetStanceDamageMultiplier_02074938(1);
+    if (action->flags_10_ & 0x10) {
+        if (enemy->pCurrentStats_138_->stance_21_ <= 3) {
+            damageMultiplier = damageMultiplier * GetStanceDamageMultiplier_02074938((signed char)enemy->pCurrentStats_138_->stance_21_);
+        } else if (func_ov024_021e67b0((GameObject*)enemy)) {
+            damageMultiplier = damageMultiplier * GetStanceDamageMultiplier_02074938(1);
         }
     }
-    if (HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)arg8) && var0->unknown_18_5_ == 1) {
-        var7 = 0.5f * var7;
+    if (HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)enemy) && action->effect_18_5_ == 1) {
+        damageMultiplier = 0.5f * damageMultiplier;
     }
 
-    var4 = var4 * var7;
-    var5 = var5 * var7;
+    averageDamage = averageDamage * damageMultiplier;
+    minimumDamage = minimumDamage * damageMultiplier;
 
-    if (var0->unknown_2f_3_) {
-        struct Struct_ov024_021fa7ec_2* var28 = arg0->unknown_0_;
-        if (var28->unknown_8e52_ == var0->unknown_4_0_ && var28->unknown_8e82_ == 1 && var28->unknown_8e50_ == arg8->unknown_4_) {
-            int var29 = var28->unknown_8e83_ + 1;
-            if (var29 > 3) {
-                var29 = 3;
+    if (action->isChainable_2f_3_) {
+        struct Struct_ov024_021fa7ec_2* battle = tacticAI->pBattle_0_;
+        if (battle->chainActionId_8e52_ == action->id_4_0_ && battle->chainSide_8e82_ == 1 && battle->chainTargetIndex_8e50_ == enemy->objectIndex_4_) {
+            int chainLevel = battle->chainCount_8e83_ + 1;
+            if (chainLevel > 3) {
+                chainLevel = 3;
             }
-            struct Struct_ov024_021fefa0 var30 = data_ov024_021fefa0;
-            var4 = var4 * var30.unknown_0_[var29];
-            var5 = var5 * var30.unknown_0_[var29];
-            *arg4 = arg9;
+            struct Struct_ov024_021fefa0 chainMultipliers = data_ov024_021fefa0;
+            averageDamage = averageDamage * chainMultipliers.chainMultipliers_0_[chainLevel];
+            minimumDamage = minimumDamage * chainMultipliers.chainMultipliers_0_[chainLevel];
+            *outChainEnemyIndex = enemyIndex;
         }
     }
 
-    if (arg0->unknown_64c_->unknown_4_0_ == 0x79) {
-        if (arg9 == 0) {
-            int var31 = arg0->unknown_9c_;
-            var4 = var4 * (0.8f + 0.125f * var31);
-            var5 = var5 * (0.8f + 0.125f * var31);
+    if (tacticAI->pAction_64c_->id_4_0_ == 0x79) {
+        if (enemyIndex == 0) {
+            int enemyCount = tacticAI->enemyCount_9c_;
+            averageDamage = averageDamage * (0.8f + 0.125f * enemyCount);
+            minimumDamage = minimumDamage * (0.8f + 0.125f * enemyCount);
         } else {
-            var4 *= 0.8f;
-            var5 *= 0.8f;
+            averageDamage *= 0.8f;
+            minimumDamage *= 0.8f;
         }
     }
 
-    if ((var0->unknown_10_ & 0x40000) && func_020851d8(arg0->unknown_8_->unknown_150_)) {
-        var4 = 1.0f;
-        var5 = var4;
+    if ((action->flags_10_ & 0x40000) && func_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+        averageDamage = 1.0f;
+        minimumDamage = averageDamage;
     }
 
-    if (var0->unknown_4_0_ == 1) {
-        if (var4 < 1.0f) {
-            var4 = 1.0f;
+    if (action->id_4_0_ == 1) {
+        if (averageDamage < 1.0f) {
+            averageDamage = 1.0f;
         }
-        if (var5 < 0.4f) {
-            var5 = 0.4f;
+        if (minimumDamage < 0.4f) {
+            minimumDamage = 0.4f;
         }
     }
 
-    struct Struct_ov024_021fa7ec_10* var32 = func_ov000_02153758(arg0->unknown_0_, arg8->unknown_4_);
-    if (var32 && var32->unknown_b_4_ && !var12) {
-        if (var0->unknown_4_0_ != 0x40 && var0->unknown_4_0_ != 0x7e && var0->unknown_4_0_ != 0x82) {
-            var4 = 1.0f;
-            var5 = 0.4f;
-            if ((var0->unknown_10_ & 0x40000) && func_020851d8(arg0->unknown_8_->unknown_150_)) {
-                var5 = 1.0f;
+    struct Struct_ov024_021fa7ec_10* monsterData = func_ov000_02153758(tacticAI->pBattle_0_, enemy->objectIndex_4_);
+    if (monsterData && monsterData->unknown_b_4_ && !isCriticalClaim) {
+        if (action->id_4_0_ != 0x40 && action->id_4_0_ != 0x7e && action->id_4_0_ != 0x82) {
+            averageDamage = 1.0f;
+            minimumDamage = 0.4f;
+            if ((action->flags_10_ & 0x40000) && func_020851d8(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+                minimumDamage = 1.0f;
             }
-            if ((var0->unknown_10_ & 0x40000) && func_02085128(arg0->unknown_8_->unknown_150_)) {
-                var4 += 1.0f;
-                var5 += 1.0f;
+            if ((action->flags_10_ & 0x40000) && func_02085128(tacticAI->pMember_8_->pPartyMemberData_150_)) {
+                averageDamage += 1.0f;
+                minimumDamage += 1.0f;
             }
-            if ((var0->unknown_10_ & 0x2000) &&
-                (HasTension_ov024_021da998((Struct_ov024_021da670_6*)var9) ||
-                 HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var9))) {
-                float var33 = GetTensionMultiplier_02074738(var9->unknown_138_->unknown_24_, 0);
-                var4 = var4 * var33;
-                var5 = var5 * var33;
+            if ((action->flags_10_ & 0x2000) &&
+                (HasTension_ov024_021da998((Struct_ov024_021da670_6*)member) ||
+                 HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)member))) {
+                float tensionMultiplier = GetTensionMultiplier_02074738(member->pCurrentStats_138_->tensionStage_24_, 0);
+                averageDamage = averageDamage * tensionMultiplier;
+                minimumDamage = minimumDamage * tensionMultiplier;
             }
         }
-        if (!(var0->unknown_10_ & 0x1000000)) {
-            var4 = 0;
+        if (!(action->flags_10_ & 0x1000000)) {
+            averageDamage = 0;
         }
     }
 
-    unsigned int var34 = var0->unknown_1c_0_;
-    if (var34 != 0 && var34 < var4) {
-        var4 = var34;
+    unsigned int maxDamage = action->maxDamage_1c_0_;
+    if (maxDamage != 0 && maxDamage < averageDamage) {
+        averageDamage = maxDamage;
     }
-    if (var34 != 0 && var34 < var5) {
-        var5 = var34;
+    if (maxDamage != 0 && maxDamage < minimumDamage) {
+        minimumDamage = maxDamage;
     }
 
-    *arg1 = var4;
-    *arg2 = var5;
-    *arg3 = *arg1 * var10 + *arg2 * (1.0f - var10);
+    *outAverageDamage = averageDamage;
+    *outMinimumDamage = minimumDamage;
+    *outWeightedDamage = *outAverageDamage * averageWeight + *outMinimumDamage * (1.0f - averageWeight);
 }

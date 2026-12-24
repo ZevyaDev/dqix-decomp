@@ -25,7 +25,7 @@ struct GameObject {
 struct Struct_ov000_02182a74 {
     char unknown_0_[0xf78];
     unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberCount_f7c_;
 };
 
 struct KrakPotMenu_ov006_02157a60 {
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov006_02158de0(KrakPotMenu_ov006_02157a60* arg0) {
     Struct_ov000_02182a74* var4 = GetParty_02010828(var3);
     for (unsigned short var5 = 0; var5 < 0x98; var5++)
         func_ov006_02158fd8(arg0, 8, *(short*)((char*)var4 + 0xc + var5 * 2), *((char*)var4 + 0x13c + var5));
-    for (unsigned char var6 = 0; var6 < var4->unknown_f7c_; var6++) {
+    for (unsigned char var6 = 0; var6 < var4->memberCount_f7c_; var6++) {
         GameObject* var7 = (GameObject*)GetPartyMemberBaseByIndex_0200ff1c(var3, var4->unknown_f78_[var6]);
         if (var7 != 0) {
             unsigned short* var8 = var7->unknown_150_->unknown_454_;

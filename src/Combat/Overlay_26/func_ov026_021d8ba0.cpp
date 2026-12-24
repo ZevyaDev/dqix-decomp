@@ -129,7 +129,7 @@ extern "C" Struct_ov023_021f4c04* GetMessageWindow_020421a0();
 extern "C" void* func_0202ae24();
 extern "C" void* func_020d6c00();
 extern "C" unsigned char* func_020e3580();
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void*, int);
@@ -537,13 +537,13 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
     if (battle == 0 || protagonistPanel == 0) {
         return;
     }
-    if (func_ov000_0215fc60((char*)battle) != 0 && battle->turnCount_8e20_ == 2) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0 && battle->turnCount_8e20_ == 2) {
         SetBattleSceneState_ov000_02160d80(battleScene, 4);
         return;
     }
     {
         int var50 = battle->turnCount_8e20_;
-        func_ov026_021d8aac(battleScene, var50, func_ov000_0215fc60((char*)battle));
+        func_ov026_021d8aac(battleScene, var50, GetUnwinnableBattleKind_ov000_0215fc60((char*)battle));
     }
     if (gameResources->unknown_42e2_ != 0 && backgroundLoader->GetNumQueuedTasks() == 0) {
         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
@@ -805,7 +805,7 @@ state1:
         func_ov000_02174c14(battleScene->unknown_3760_);
         func_ov000_021814bc(battleScene->unknown_3760_);
         battleScene->unknown_54d2_ &= ~0x600;
-        if (func_ov000_0215fc60((char*)battle) != 0) {
+        if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
             battleScene->unknown_54d8_ = 1;
         }
         {
@@ -837,7 +837,7 @@ state1:
             func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
             battleScene->unknown_772f_ = 0;
         }
-        if (func_ov000_0215fc60((char*)battle) != 0) {
+        if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
             if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
                 func_ov000_02181364(battleScene->unknown_3760_);
                 func_ov000_0217fcc4(battleScene->unknown_3760_, -1);

@@ -27,7 +27,7 @@ struct Struct_ov000_02161e30 {
 
 struct Struct_ov000_0217e870_2 {
     char unknown_0_[0x2];
-    unsigned short unknown_2_;
+    unsigned short battleZoneId_2_;
     char unknown_4_[0x4];
     unsigned short fieldMonsterId_8_;
     char unknown_a_[0x2];
@@ -35,7 +35,7 @@ struct Struct_ov000_0217e870_2 {
     char unknown_10_[0x1a];
     signed char unknown_2a_;
     char unknown_2b_[0xa];
-    unsigned char unknown_35_;
+    unsigned char surpriseSide_35_;
 };
 
 struct Struct_ov026_021d8ba0_6 {
@@ -46,11 +46,11 @@ struct Struct_ov026_021d8ba0_6 {
     unsigned char unknown_24_0_ : 1;
     unsigned char unknown_24_1_ : 7;
     char unknown_25_[0x3];
-    int unknown_28_;
+    int statusFlags_28_;
 };
 
 struct Struct_ov026_021dce34_2 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
     char unknown_2_[0x6];
     int unknown_8_;
 };
@@ -65,15 +65,15 @@ struct Struct_ov000_021643d4_8 {
 };
 
 struct Struct_ov017_021cbc48 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short fieldMonsterId_0_;
+    unsigned short battleZoneId_2_;
     int unknown_4_;
-    unsigned char unknown_8_;
-    signed char unknown_9_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
-    unsigned char unknown_c_;
-    short unknown_e_;
+    unsigned char battleMemberMask_8_;
+    signed char ownerObjectIndex_9_;
+    unsigned char activeMemberMask_a_;
+    unsigned char livingEnemyMask_b_;
+    unsigned char surpriseSide_c_;
+    short scriptedBattleId_e_;
 };
 
 struct Struct_ov026_021dce34 {
@@ -83,11 +83,11 @@ struct Struct_ov026_021dce34 {
 
 struct Struct_ov023_021f2a48_2 {
     char unknown_0_[0xbe];
-    unsigned char unknown_be_;
+    unsigned char motion_be_;
     char unknown_bf_[0x2];
     Struct_ov026_021dce34 unknown_c1_;
     unsigned char unknown_c2_0_ : 5;
-    unsigned char unknown_c2_5_ : 1;
+    unsigned char isInBattle_c2_5_ : 1;
     unsigned char unknown_c2_6_ : 2;
     char unknown_c3_[0x6d];
     unsigned int* unknown_130_;
@@ -119,7 +119,7 @@ extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void func_ov017_021cbc48(Struct_ov017_021cbc48*);
 extern "C" void func_ov017_021cdf80(char*, unsigned char);
-extern "C" int func_ov000_0215fc60(char*);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void func_ov000_02181364(void*);
 extern "C" void func_ov000_021816e8(void*, int);
 extern "C" void func_ov000_02181694(void*, int);
@@ -171,7 +171,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
         if (var7) {
             GameObject* var8 = var3->GetPartyMemberByIndex(var6);
             if (var8) {
-                var7->unknown_28_ = *((Struct_ov023_021f2a48_2*)var8)->unknown_130_;
+                var7->statusFlags_28_ = *((Struct_ov023_021f2a48_2*)var8)->unknown_130_;
             }
         }
         if (arg0 >= 0) {
@@ -181,7 +181,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
                 var9->unknown_24_0_ = 0;
             }
         }
-        unsigned short var10 = arg5->unknown_0_;
+        unsigned short var10 = arg5->currentZoneID_0_;
         GameObject* var11 = var3->GetPartyMemberByIndex(var6);
         if (var11) {
             var11->obj3D_.MakeHidden();
@@ -194,7 +194,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             StopGesture_020531f0(var11);
             StopLadderAction_02039d84((Struct_02039d84*)var11);
             ((Struct_ov023_021f2a48_2*)var11)->unknown_c1_.unknown_0_0_ |= 3;
-            ((Struct_ov023_021f2a48_2*)var11)->unknown_c2_5_ = 1;
+            ((Struct_ov023_021f2a48_2*)var11)->isInBattle_c2_5_ = 1;
             ResumeMovementUpdate_02033fdc((Struct_02033fdc*)var11);
             SetMotion_02033b88((Struct_02010604*)var11, 0);
             func_0203409c((unsigned char*)var11);
@@ -240,7 +240,7 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
             int var15;
             for (var15 = 0; var15 < var14; var15++) {
                 GameObject* var16 = var3->GetCombatantByIndex(var2[var15]);
-                if (var16 && ((Struct_ov023_021f2a48_2*)var16)->unknown_be_ != 4 && ((Struct_ov023_021f2a48_2*)var16)->unknown_be_ != 6) {
+                if (var16 && ((Struct_ov023_021f2a48_2*)var16)->motion_be_ != 4 && ((Struct_ov023_021f2a48_2*)var16)->motion_be_ != 6) {
                     var12 |= 1 << var15;
                 }
             }
@@ -251,30 +251,30 @@ extern "C" ARM void func_ov026_021dce34(int arg0, BattleScene_ov000_02160da0* ar
                     var13 |= 1 << var15;
                 }
             }
-            var0.unknown_0_ = arg3->fieldMonsterId_8_;
-            var0.unknown_b_ = var13;
-            var0.unknown_a_ = var12;
+            var0.fieldMonsterId_0_ = arg3->fieldMonsterId_8_;
+            var0.livingEnemyMask_b_ = var13;
+            var0.activeMemberMask_a_ = var12;
             var0.unknown_4_ = arg0;
-            var0.unknown_c_ = arg3->unknown_35_;
-            var0.unknown_e_ = arg3->unknown_c_;
+            var0.surpriseSide_c_ = arg3->surpriseSide_35_;
+            var0.scriptedBattleId_e_ = arg3->unknown_c_;
             for (int var18 = 0; var18 < 4; var18++) {
                 if (IsPartyMemberInBattle_020a35e0((unsigned char*)arg3, var18)) {
-                    var0.unknown_8_ |= 1 << var18;
+                    var0.battleMemberMask_8_ |= 1 << var18;
                 } else {
-                    var0.unknown_8_ &= ~(1 << var18);
+                    var0.battleMemberMask_8_ &= ~(1 << var18);
                 }
             }
-            var0.unknown_9_ = arg3->unknown_2a_;
-            var0.unknown_2_ = arg3->unknown_2_;
+            var0.ownerObjectIndex_9_ = arg3->unknown_2a_;
+            var0.battleZoneId_2_ = arg3->battleZoneId_2_;
             func_ov017_021cbc48(&var0);
             func_ov017_021cdf80((char*)arg2, 1);
             SendPartyTacticsAndPositions_ov017_021c847c();
-            if (arg3->unknown_35_ == 2) {
+            if (arg3->surpriseSide_35_ == 2) {
                 func_ov000_0217fcc4(arg4, -1);
             }
         }
     }
-    if (func_ov000_0215fc60((char*)arg2) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg2) != 0) {
         if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
             func_ov000_02181364(arg4);
             func_ov000_0217fcc4(arg4, -1);

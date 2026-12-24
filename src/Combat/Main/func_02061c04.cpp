@@ -88,11 +88,11 @@ int NextRandomMax(Random*, int);
 extern short data_020e7de8[14];
 extern "C" void *memmove(void *arg0, const void *arg1, unsigned int arg2);
 struct Struct_02061c04_10 {
-    short unknown_0_, unknown_2_, unknown_4_, unknown_6_;
+    short zoneId_0_, eventId_2_, syncEventId_4_, doneFlagOffset_6_;
     unsigned char unknown_8_;
-    short unknown_a_;
-    signed char unknown_c_;
-    float unknown_10_;
+    short alternateZoneId_a_;
+    signed char targetPlayerIndex_c_;
+    float dayTimer_10_;
 };
 extern "C" void func_ov017_021cd6d8(Struct_02061c04_10 *arg0);
 extern "C" void ShakeCamera_0202ea10(unsigned char*, int, int);
@@ -370,10 +370,10 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             if (!(var35->unknown_2c_.unknown1_0_.unknown_2_4_ & 1) &&
                 var35->unknown_2c_.unknown1_0_.unknown_0_ == action->unknown_4_ &&
                 var35->unknown_2c_.unknown1_0_.unknown_1_ == action->unknown_6_ &&
-                var35->unknown_20_ == (short)action->unknown_2_) {
+                var35->facing_20_ == (short)action->unknown_2_) {
                 OpenDoor_02018300(var34, var35, 1, 1, 1);
             }
-            var35 = var35->unknown_70_;
+            var35 = var35->pNext_70_;
         }
         return 1;
     }
@@ -384,11 +384,11 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             if (!(var37->unknown_2c_.unknown1_0_.unknown_2_4_ & 1) &&
                 var37->unknown_2c_.unknown1_0_.unknown_0_ == action->unknown_4_ &&
                 var37->unknown_2c_.unknown1_0_.unknown_1_ == action->unknown_6_ &&
-                var37->unknown_20_ == (short)action->unknown_2_) {
+                var37->facing_20_ == (short)action->unknown_2_) {
                 var37->unknown_2c_.unknown1_0_.unknown_2_4_ |= 0x100;
                 OpenDoor_02018300(var36, var37, 0, 1, 1);
             }
-            var37 = var37->unknown_70_;
+            var37 = var37->pNext_70_;
         }
         return 1;
     }
@@ -821,20 +821,20 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         GameState *var92 = GameState::GetInstance();
         void *var93 = GetZone3D_02012fe4();
         func_0202ae18();
-        var9.unknown_0_ = 0;
-        var9.unknown_2_ = 0;
-        var9.unknown_4_ = 0;
-        var9.unknown_6_ = 0;
+        var9.zoneId_0_ = 0;
+        var9.eventId_2_ = 0;
+        var9.syncEventId_4_ = 0;
+        var9.doneFlagOffset_6_ = 0;
         var9.unknown_8_ = 0;
-        var9.unknown_a_ = 0;
-        var9.unknown_10_ = 0;
-        var9.unknown_c_ = -1;
-        var9.unknown_0_ = *(unsigned short *)var93;
-        var9.unknown_2_ = action->unknown_2_;
-        var9.unknown_4_ = 0;
+        var9.alternateZoneId_a_ = 0;
+        var9.dayTimer_10_ = 0;
+        var9.targetPlayerIndex_c_ = -1;
+        var9.zoneId_0_ = *(unsigned short *)var93;
+        var9.eventId_2_ = action->unknown_2_;
+        var9.syncEventId_4_ = 0;
         var9.unknown_8_ = 1;
-        var9.unknown_6_ = -1;
-        var9.unknown_10_ = var92->GetDayTimer();
+        var9.doneFlagOffset_6_ = -1;
+        var9.dayTimer_10_ = var92->GetDayTimer();
         func_ov017_021cd6d8(&var9);
         return 1;
     }

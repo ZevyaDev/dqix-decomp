@@ -28,13 +28,13 @@ struct Struct_ov006_021580b8
 struct Struct_ov008_02188d74
 {
     char unknown_0_[0x3c];
-    void* unknown_3c_;
+    void* pSpriteList_3c_;
     Struct_ov006_021580b8* unknown_40_;
     char unknown_44_[4];
     unsigned int unknown_48_;
     short unknown_4c_;
     unsigned short unknown_4e_;
-    unsigned char unknown_50_;
+    unsigned char isSubScreen_50_;
     char unknown_51_[3];
 
     void inline_ov008_02188d74(Struct_ov006_021580b8* arg0, short arg1)
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov008_02188d74(Struct_ov008_021842a0_2* arg0)
         arg0->unknown_73c_ = (Struct_ov008_02188d74*)arg0->unknown_50_.Allocate(sizeof(Struct_ov008_02188d74));
         arg0->unknown_740_ = (Struct_ov006_021580b8*)arg0->unknown_50_.Allocate(sizeof(Struct_ov006_021580b8));
         ((OBJSpriteSet*)((char*)arg0->unknown_73c_))->Reset();
-        arg0->unknown_73c_->unknown_50_ = 1;
+        arg0->unknown_73c_->isSubScreen_50_ = 1;
         Struct_ov008_02188d74* var2 = arg0->unknown_73c_;
         var2->inline_ov008_02188d74(arg0->unknown_740_, 1);
         for (int var3 = 0; var3 < 1; var3++)

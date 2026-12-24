@@ -33,7 +33,7 @@ extern "C" struct Struct_ov000_021626a0* GetEnemyByIndex_0200fea4(GameState* gam
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
 extern "C" void func_020d76b8(struct Struct_020d76b8* arg0, int arg1);
 extern "C" void func_020d76d8(unsigned char* arg0, int arg1);
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 
 // USA: SetObjectsVisibleBySelector_ov000_021626a0
@@ -82,7 +82,7 @@ extern "C" ARM void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000
             func_020d76d8((unsigned char*)combatantSlots, indices[i]);
         }
     }
-    if (func_ov000_0215fc60(battle) == 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60(battle) == 0) {
         return;
     }
     for (memberIndex = 1; memberIndex < 4; memberIndex++) {

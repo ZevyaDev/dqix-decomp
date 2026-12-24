@@ -17,6 +17,6 @@ extern "C" ARM void func_02018ab8(Zone3D* arg0) {
             var1->flags_2_ |= 0x8;
             if (var2) var1->flags_2_ |= 0x10;
         }
-        var0 = var0->unknown_70_;
+        var0 = var0->pNext_70_;
     }
 }

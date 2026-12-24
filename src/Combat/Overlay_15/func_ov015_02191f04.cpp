@@ -13,11 +13,11 @@ struct Struct_02029634;
 
 struct Struct_02029988_2
 {
-    char unknown_0_[0x5c];
-    short unknown_5c_;
-    short unknown_5e_;
-    short unknown_60_;
-    char unknown_62_[0x80 - 0x62];
+    char entryType_0_[0x5c];
+    short firstSelectableIndex_5c_;
+    short lastSelectableIndex_5e_;
+    short cursorIndex_60_;
+    char visibleRowCount_62_[0x80 - 0x62];
 };
 
 struct Struct_ov015_02190acc
@@ -56,7 +56,7 @@ extern char data_ov015_02194ec3[];
 extern "C" ARM void func_ov015_02191f04(Struct_ov015_02190acc* arg0)
 {
     int var0 = func_ov015_02191284(&arg0->unknown_2c4_);
-    void* var1 = GetTextMenuEntry_0202a9ac((Struct_02029634*)&arg0->unknown_2c4_, arg0->unknown_2c4_.unknown_60_);
+    void* var1 = GetTextMenuEntry_0202a9ac((Struct_02029634*)&arg0->unknown_2c4_, arg0->unknown_2c4_.cursorIndex_60_);
     switch (var0)
     {
     case 0:

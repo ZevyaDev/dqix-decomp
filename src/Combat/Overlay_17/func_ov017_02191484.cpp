@@ -4,7 +4,7 @@
 
 struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
-extern "C" void func_ov017_02190264(void* arg0, int arg1);
+extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" void* GetParty_02010828(GameState* gameState);
 
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov017_02191484(unsigned char* arg0) {
         GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
         if (var3) {
             if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)var3)) {
-                func_ov017_02190264((void*)var1, var2);
+                RemovePartyMember_ov017_02190264((void*)var1, var2);
             }
         }
     }

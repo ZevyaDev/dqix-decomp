@@ -21,8 +21,8 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
 
-extern "C" void func_ov017_02190264(unsigned char* arg0, int arg1);
-extern "C" void func_ov017_021905b8(unsigned char* arg0, int arg1, int arg2);
+extern "C" void RemovePartyMember_ov017_02190264(unsigned char* gameResources, int memberIndex);
+extern "C" void RemovePlayerFromSession_ov017_021905b8(unsigned char* gameResources, int playerIndex, int isJoinCleared);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(unsigned char* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
 
 extern "C" void func_ov017_021cc4b8(unsigned char arg0, int arg1, int arg2);
@@ -46,9 +46,9 @@ extern "C" ARM void func_ov017_021cc388(int arg0, Struct_ov017_021cc388* arg1, G
 		int var7 = var6;
 		int var8 = arg1->unknown_9_[var5];
 		if (GetCompanionByIndex_0200ff58(arg2, var7)) {
-			func_ov017_02190264(arg3, var7);
+			RemovePartyMember_ov017_02190264(arg3, var7);
 		} else if (GetPlayerByIndex_0200fee0(arg2, var7)) {
-			func_ov017_021905b8(arg3, var7, 1);
+			RemovePlayerFromSession_ov017_021905b8(arg3, var7, 1);
 		}
 		if (var8 == 0) {
 			var3 = 0x200;

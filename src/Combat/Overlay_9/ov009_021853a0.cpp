@@ -467,33 +467,33 @@ struct Struct_ov009_0218742c_7 {
 struct Struct_01ff8b48_28 { char unknown_0_[32]; };
 
 struct Struct_ov009_0218742c_9 {
-    Struct_ov009_0218742c_7 unknown_0_[4];
+    Struct_ov009_0218742c_7 stats_0_[4];
     char unknown_10_[0x5c];
-    unsigned short unknown_6c_;
-    unsigned short unknown_6e_;
-    unsigned short unknown_70_;
-    unsigned short unknown_72_;
+    unsigned short maxHP_6c_;
+    unsigned short maxMP_6e_;
+    unsigned short attack_70_;
+    unsigned short defense_72_;
     char unknown_74_[0xc4];
-    int unknown_138_[13];
-    unsigned short unknown_16c_[20];
-    Struct_01ff8b48_28 unknown_194_[7];
+    int experience_138_[13];
+    unsigned short levels_16c_[20];
+    Struct_01ff8b48_28 equipment_194_[7];
     char unknown_274_[0x214];
-    short unknown_488_[0x71];
-    unsigned char unknown_56a_;
+    short equippedItems_488_[0x71];
+    unsigned char color_56a_;
     char unknown_56b_[0x34d];
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov009_0218742c { char unknown_0_[0x14c]; Struct_ov009_0218742c_7 unknown_14c_[5]; char unknown_160_[0xdc]; };
 
 struct Struct_ov009_0218742c_2 { char unknown_0_[0x3c]; char unknown_3c_[0x18]; };
 
-struct Struct_ov009_0218742c_3 { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_ov009_0218742c_3 { unsigned short spellId_0_; unsigned short level_2_; };
 
-struct Struct_ov009_0218742c_4 { char unknown_0_[0x10c]; Struct_ov009_0218742c_3 unknown_10c_[13][20]; char unknown_51c_[0x34]; };
+struct Struct_ov009_0218742c_4 { char unknown_0_[0x10c]; Struct_ov009_0218742c_3 spellsByVocation_10c_[13][20]; char unknown_51c_[0x34]; };
 
 struct Struct_ov009_0218742c_5 {
-    void* unknown_0_;
+    void* pSelectedKey_0_;
     char unknown_4_[0x1a];
     unsigned char unknown_1e_;
     char unknown_1f_;
@@ -505,20 +505,20 @@ struct Struct_ov009_0218742c_5 {
 struct Struct_ov009_0218742c_6 {
     char unknown_0_[0xa0]; Struct_ov009_0218742c_5* unknown_a0_;
     char unknown_a4_[4]; char unknown_a8_[0xd4];
-    char unknown_1b8_[0xfc]; char unknown_2b4_[0x9a5];
-    unsigned char unknown_c59_;
+    char subScreenBGLayer_1b8_[0xfc]; char subWindowManager_2b4_[0x9a5];
+    unsigned char subStep_c59_;
     char unknown_c1e_[0x12a];
-    signed char unknown_d84_;
-    char unknown_d85_[3]; Struct_ov009_0218742c_9* unknown_d88_;
-    char unknown_d8c_[9]; unsigned char unknown_d95_;
-    char unknown_d96_[6]; unsigned int unknown_d9c_;
-    char unknown_da0_[2]; unsigned char unknown_da2_; unsigned char unknown_da3_;
-    char unknown_da4_[4]; unsigned char unknown_da8_[1];
+    signed char choiceIndex_d84_;
+    char unknown_d85_[3]; Struct_ov009_0218742c_9* pMemberData_d88_;
+    char unknown_d8c_[9]; unsigned char isCompanion_d95_;
+    char unknown_d96_[6]; unsigned int flags_d9c_;
+    char unknown_da0_[2]; unsigned char vocation_da2_; unsigned char gender_da3_;
+    char unknown_da4_[4]; unsigned char eyeColors_da8_[1];
 };
 
-struct Struct_ov009_0218742c_8 { char unknown_0_[0x6174]; unsigned char unknown_63d4_; };
+struct Struct_ov009_0218742c_8 { char unknown_0_[0x6174]; unsigned char isHeroCreated_63d4_; };
 
-struct Struct_ov009_0218aac8 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_[5]; };
+struct Struct_ov009_0218aac8 { unsigned char itemSlot_0_; unsigned char equipmentSlot_1_; unsigned char unknown_2_[5]; };
 
 struct Struct_ov009_02187b34 {
     short unknown_0_[10];
@@ -863,7 +863,7 @@ extern "C" void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov009_02186e00(CompanionCreationMenu_ov009_021842a0* arg0);
-extern "C" void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0);
+extern "C" void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu);
 extern "C" void func_ov009_02187b34(Struct_ov009_021842a0_7* arg0);
 extern "C" void func_ov009_021883cc(unsigned char* arg0);
 static const Vector3fix data_ov009_0218b9e0 = {0x9000, 0x12800, 0x0};
@@ -877,7 +877,7 @@ static const unsigned short data_ov009_0218b990[4] = {0x200, 0x80, 0x80, 0x80};
 static const unsigned char data_ov009_0218b978[4] = {0, 0, 0, 1};
 static const signed char data_ov009_0218b968[4] = {3, 1, 0, 0};
 static const short data_ov009_0218bab0[41] __attribute__((aligned(4))) = {994, 1000, 8001, 8010, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 20004, 20403, 20600, 20100, 13005, 16213, 14005, 13007, 13008, 16215, 17120, 14007, 14008, 17406, 20500, 20700, 19050};
-static void (*const data_ov009_0218bb04[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())func_ov009_02186e00, 0, (void (*)())func_ov009_0218742c, 0, (void (*)())func_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
+static void (*const data_ov009_0218bb04[26])() = {(void (*)())LoadCompanionCreation_ov009_02185634, 0, (void (*)())func_ov009_021863d0, 0, (void (*)())func_ov009_021865dc, 0, (void (*)())func_ov009_021868c4, 0, (void (*)())func_ov009_021869d8, 0, (void (*)())func_ov009_021866f0, 0, (void (*)())func_ov009_02186aec, 0, (void (*)())func_ov009_02186c00, 0, (void (*)())func_ov009_02186e00, 0, (void (*)())UpdateCompanionCreationConfirmation_ov009_0218742c, 0, (void (*)())func_ov009_02187b34, 0, (void (*)())func_ov009_021883cc, 0, 0, 0};
 static const Struct_ov009_0218aa40 data_ov009_0218ba1c = {{-1, -1, 0, 0, -1, -1, -1, -1, -1, -1}};
 static const signed char data_ov009_0218b998[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 static const unsigned char data_ov009_0218b95c[4] = {1, 2, 3, 2};
@@ -2308,127 +2308,127 @@ extern "C" ARM void func_ov009_02186e00(CompanionCreationMenu_ov009_021842a0* ar
 
 inline Struct_ov009_0218742c_7* inline_ov009_0218742c_4(Struct_ov009_0218742c* arg0) { return arg0->unknown_14c_; }
 
-extern "C" ARM void func_ov009_0218742c(Struct_ov009_0218742c_6* arg0) {
-    GameState* var0 = GameState::GetInstance();
+extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov009_0218742c_6* menu) {
+    GameState* gameState = GameState::GetInstance();
     func_020d6c00();
-    unsigned int var1 = arg0->unknown_c59_;
-    if (var1 == 0) {
-        func_ov023_021d9f88(arg0);
-        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 3, 2);
+    unsigned int subStep = menu->subStep_c59_;
+    if (subStep == 0) {
+        func_ov023_021d9f88(menu);
+        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 2);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
-        ++arg0->unknown_c59_;
-    } else if (var1 == 1) {
-        arg0->unknown_d9c_ |= 0x2000;
+        ++menu->subStep_c59_;
+    } else if (subStep == 1) {
+        menu->flags_d9c_ |= 0x2000;
         ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, -8);
-        arg0->unknown_d9c_ &= ~0x1000000;
-        ++arg0->unknown_c59_;
-    } else if (var1 == 2) {
-        arg0->unknown_d84_ = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_2b4_);
-        int var2 = 0;
-        int var3 = IsEntryTouchedAgain_0205da38((TextWindowManager_0205da38*)arg0->unknown_2b4_, 0x14);
-        int var4 = g_keyManager.TestKeysPressed(1);
-        int var5 = g_keyManager.TestKeysPressed(0x400);
-        if (var3 | (var4 | var5)) {
+        menu->flags_d9c_ &= ~0x1000000;
+        ++menu->subStep_c59_;
+    } else if (subStep == 2) {
+        menu->choiceIndex_d84_ = GetCursorIndex_0205d794((Struct_0205c570*)menu->subWindowManager_2b4_);
+        int isCancelled = 0;
+        int isEntryTouchedAgain = IsEntryTouchedAgain_0205da38((TextWindowManager_0205da38*)menu->subWindowManager_2b4_, 0x14);
+        int isAPressed = g_keyManager.TestKeysPressed(1);
+        int isXPressed = g_keyManager.TestKeysPressed(0x400);
+        if (isEntryTouchedAgain | (isAPressed | isXPressed)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            switch (arg0->unknown_d84_) {
-            case 0: ++arg0->unknown_c59_; break;
-            case 1: var2 = 1; break;
+            switch (menu->choiceIndex_d84_) {
+            case 0: ++menu->subStep_c59_; break;
+            case 1: isCancelled = 1; break;
             }
-        } else if (g_keyManager.TestKeysPressed(2)) var2 = 1;
-        if (arg0->unknown_c59_ == 3) {
-            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_2b4_, 0);
-            SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 3, 2);
-            arg0->unknown_d9c_ &= ~0x20;
-            arg0->unknown_d9c_ &= ~0x40;
-        } else if (var2) {
-            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_2b4_, 0);
-            arg0->unknown_d9c_ &= ~0x20;
-            arg0->unknown_d9c_ &= ~0x40;
-            arg0->unknown_c59_ = 255;
+        } else if (g_keyManager.TestKeysPressed(2)) isCancelled = 1;
+        if (menu->subStep_c59_ == 3) {
+            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)menu->subWindowManager_2b4_, 0);
+            SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 2);
+            menu->flags_d9c_ &= ~0x20;
+            menu->flags_d9c_ &= ~0x40;
+        } else if (isCancelled) {
+            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)menu->subWindowManager_2b4_, 0);
+            menu->flags_d9c_ &= ~0x20;
+            menu->flags_d9c_ &= ~0x40;
+            menu->subStep_c59_ = 255;
         }
-    } else if (var1 == 3) {
-        ((BGLayer*)((BGLayer_0204b010*)arg0->unknown_1b8_))->PrepareIndexBuffer((void*)(0));
-        ((BGLayer*)(arg0->unknown_1b8_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
-        ((BGLayer*)(arg0->unknown_1b8_))->CleanIndexBufferCache((const void*)(0));
-        ((BGLayer*)(arg0->unknown_1b8_))->UploadIndexBuffer((const void*)(0));
-        if (arg0->unknown_d95_ == 0) {
-            Struct_ov009_0218742c_9* var6 = arg0->unknown_d88_;
-            var6->unknown_56a_ = data_ov009_0218a9b4[arg0->unknown_da8_[arg0->unknown_da3_]];
-            ((Struct_ov009_0218742c_8*)var0)->unknown_63d4_ = 1;
+    } else if (subStep == 3) {
+        ((BGLayer*)((BGLayer_0204b010*)menu->subScreenBGLayer_1b8_))->PrepareIndexBuffer((void*)(0));
+        ((BGLayer*)(menu->subScreenBGLayer_1b8_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
+        ((BGLayer*)(menu->subScreenBGLayer_1b8_))->CleanIndexBufferCache((const void*)(0));
+        ((BGLayer*)(menu->subScreenBGLayer_1b8_))->UploadIndexBuffer((const void*)(0));
+        if (menu->isCompanion_d95_ == 0) {
+            Struct_ov009_0218742c_9* heroData = menu->pMemberData_d88_;
+            heroData->color_56a_ = data_ov009_0218a9b4[menu->eyeColors_da8_[menu->gender_da3_]];
+            ((Struct_ov009_0218742c_8*)gameState)->isHeroCreated_63d4_ = 1;
             ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, 0);
-            SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 3, 0);
-            ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)arg0->unknown_2b4_);
-            DrawTextWindows_0205d228((TextWindowManager_0205d228*)arg0->unknown_2b4_);
-            FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)arg0->unknown_2b4_);
-            CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)arg0->unknown_2b4_);
-            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 10);
-        } else if (arg0->unknown_d95_ == 1) {
-            void* var7 = GetParty_02010828(var0);
+            SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 0);
+            ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)menu->subWindowManager_2b4_);
+            DrawTextWindows_0205d228((TextWindowManager_0205d228*)menu->subWindowManager_2b4_);
+            FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)menu->subWindowManager_2b4_);
+            CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)menu->subWindowManager_2b4_);
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 10);
+        } else if (menu->isCompanion_d95_ == 1) {
+            void* var7 = GetParty_02010828(gameState);
             Struct_ov009_0218742c var8;
             InitPattyMember_02086404(&var8);
-            SetVocation_02083ca0((unsigned char*)arg0->unknown_d88_, arg0->unknown_da2_);
-            arg0->unknown_d88_->unknown_138_[arg0->unknown_da2_] = 0;
-            arg0->unknown_d88_->unknown_16c_[arg0->unknown_da2_] = 1;
-            arg0->unknown_d88_->unknown_56a_ = NextRandomMax(GetBTRandom(), 16);
+            SetVocation_02083ca0((unsigned char*)menu->pMemberData_d88_, menu->vocation_da2_);
+            menu->pMemberData_d88_->experience_138_[menu->vocation_da2_] = 0;
+            menu->pMemberData_d88_->levels_16c_[menu->vocation_da2_] = 1;
+            menu->pMemberData_d88_->color_56a_ = NextRandomMax(GetBTRandom(), 16);
             char var9[32];
-            int var10 = arg0->unknown_d88_->unknown_950_;
+            int var10 = menu->pMemberData_d88_->vocation_950_;
             sprintf(var9, data_ov009_0218ad2c, var10);
             Struct_ov009_0218742c_2 var11;
             ClearLevelEntries_0208247c(&var11);
             BackgroundLoader::AddLockGlobal();
             unsigned int var12;
             void* var13 = LoadFileIntoMemory(var9, g_fileScratchSpace, &var12);
-            if (var13) ReadLevelEntries_02082490(&var11, var13, var12, arg0->unknown_d88_->unknown_16c_[arg0->unknown_da2_], 0);
-            SetLevelStats_02083cbc(arg0->unknown_d88_, &var11, var11.unknown_3c_);
+            if (var13) ReadLevelEntries_02082490(&var11, var13, var12, menu->pMemberData_d88_->levels_16c_[menu->vocation_da2_], 0);
+            SetLevelStats_02083cbc(menu->pMemberData_d88_, &var11, var11.unknown_3c_);
             BackgroundLoader::RemoveLockGlobal();
-            short* var14 = arg0->unknown_d88_->unknown_488_;
+            short* var14 = menu->pMemberData_d88_->equippedItems_488_;
             for (int var15 = 0; var15 < 7; ++var15) {
-                void* var16 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_a8_, var14[data_ov009_0218aac8[var15].unknown_0_]);
-                if (var16) memcpy(&arg0->unknown_d88_->unknown_194_[data_ov009_0218aac8[var15].unknown_1_], var16, 32);
+                void* var16 = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->unknown_a8_, var14[data_ov009_0218aac8[var15].itemSlot_0_]);
+                if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[data_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
             }
-            CalculatePartyMemberStats_02083e28(arg0->unknown_d88_, 0);
-            func_020863c4((unsigned char*)arg0->unknown_d88_);
+            CalculatePartyMemberStats_02083e28(menu->pMemberData_d88_, 0);
+            func_020863c4((unsigned char*)menu->pMemberData_d88_);
             Struct_ov009_0218742c_7* var17 = inline_ov009_0218742c_4(&var8);
-            Struct_ov009_0218742c_9* var18 = arg0->unknown_d88_;
-            var17[0].unknown_0_0_ = var18->unknown_0_[0].unknown_0_0_;
-            var17[0].unknown_1_2_ = var18->unknown_0_[0].unknown_1_2_;
-            var17[0].unknown_2_4_ = var18->unknown_0_[0].unknown_2_4_;
-            var17[1].unknown_0_0_ = var18->unknown_0_[1].unknown_0_0_;
-            var17[1].unknown_1_2_ = var18->unknown_0_[1].unknown_1_2_;
-            var17[1].unknown_2_4_ = var18->unknown_0_[1].unknown_2_4_;
-            var17[2].unknown_0_0_ = var18->unknown_0_[2].unknown_0_0_;
-            var17[2].unknown_1_2_ = var18->unknown_6c_;
-            var17[2].unknown_2_4_ = var18->unknown_6e_;
-            var17[3].inline_ov009_0218742c_3(var18->unknown_6c_);
-            var17[3].unknown_1_2_ = var18->unknown_6e_;
-            var17[3].unknown_2_4_ = var18->unknown_70_;
-            var17[4].unknown_0_0_ = var18->unknown_72_;
-            var17[4].unknown_1_2_ = var18->unknown_0_[3].unknown_0_0_;
+            Struct_ov009_0218742c_9* var18 = menu->pMemberData_d88_;
+            var17[0].unknown_0_0_ = var18->stats_0_[0].unknown_0_0_;
+            var17[0].unknown_1_2_ = var18->stats_0_[0].unknown_1_2_;
+            var17[0].unknown_2_4_ = var18->stats_0_[0].unknown_2_4_;
+            var17[1].unknown_0_0_ = var18->stats_0_[1].unknown_0_0_;
+            var17[1].unknown_1_2_ = var18->stats_0_[1].unknown_1_2_;
+            var17[1].unknown_2_4_ = var18->stats_0_[1].unknown_2_4_;
+            var17[2].unknown_0_0_ = var18->stats_0_[2].unknown_0_0_;
+            var17[2].unknown_1_2_ = var18->maxHP_6c_;
+            var17[2].unknown_2_4_ = var18->maxMP_6e_;
+            var17[3].inline_ov009_0218742c_3(var18->maxHP_6c_);
+            var17[3].unknown_1_2_ = var18->maxMP_6e_;
+            var17[3].unknown_2_4_ = var18->attack_70_;
+            var17[4].unknown_0_0_ = var18->defense_72_;
+            var17[4].unknown_1_2_ = var18->stats_0_[3].unknown_0_0_;
             int var19;
             ClearSpellTable_0209a804(&var19);
             Struct_ov009_0218742c_4 var20;
             LoadSpellTable_0209a810((SpellTable_0201099c_18*)&var19, &var20);
-            unsigned char var21 = arg0->unknown_d88_->unknown_950_;
-            unsigned char var22 = arg0->unknown_d88_->unknown_16c_[arg0->unknown_d88_->unknown_950_];
-            Struct_ov009_0218742c_3* var23 = var20.unknown_10c_[var21];
+            unsigned char var21 = menu->pMemberData_d88_->vocation_950_;
+            unsigned char var22 = menu->pMemberData_d88_->levels_16c_[menu->pMemberData_d88_->vocation_950_];
+            Struct_ov009_0218742c_3* var23 = var20.spellsByVocation_10c_[var21];
             for (int var24 = 0; var24 < 20; ++var24) {
-                if (var22 >= var23[var24].unknown_2_ && var23[var24].unknown_2_ != 0)
-                    LearnSpell_02083b60((unsigned char*)arg0->unknown_d88_, var23[var24].unknown_0_);
+                if (var22 >= var23[var24].level_2_ && var23[var24].level_2_ != 0)
+                    LearnSpell_02083b60((unsigned char*)menu->pMemberData_d88_, var23[var24].spellId_0_);
             }
-            BuildPattyMember_020830cc(arg0->unknown_d88_, &var8);
+            BuildPattyMember_020830cc(menu->pMemberData_d88_, &var8);
             AddPattyMember_02086778(var7, &var8, 0, 0);
-            arg0->unknown_d9c_ |= 0x400;
-            SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 11);
+            menu->flags_d9c_ |= 0x400;
+            SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 11);
         }
-    } else if (var1 == 255) {
-        ((BGLayer*)((BGLayer_0204b010*)arg0->unknown_1b8_))->PrepareIndexBuffer((void*)(0));
-        ((BGLayer*)(arg0->unknown_1b8_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
-        ((BGLayer*)(arg0->unknown_1b8_))->CleanIndexBufferCache((const void*)(0));
-        ((BGLayer*)(arg0->unknown_1b8_))->UploadIndexBuffer((const void*)(0));
+    } else if (subStep == 255) {
+        ((BGLayer*)((BGLayer_0204b010*)menu->subScreenBGLayer_1b8_))->PrepareIndexBuffer((void*)(0));
+        ((BGLayer*)(menu->subScreenBGLayer_1b8_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
+        ((BGLayer*)(menu->subScreenBGLayer_1b8_))->CleanIndexBufferCache((const void*)(0));
+        ((BGLayer*)(menu->subScreenBGLayer_1b8_))->UploadIndexBuffer((const void*)(0));
         ColorEffect_ConfigureBrightnessAdjust(0x04001050, 1, 0);
-        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 3, 0);
-        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_2b4_, 2, 0);
-        SetCompanionCreationStep_ov009_021855dc((unsigned char*)arg0, 8);
+        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 3, 0);
+        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)menu->subWindowManager_2b4_, 2, 0);
+        SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 8);
     }
 }
 

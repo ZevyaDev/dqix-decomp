@@ -97,7 +97,7 @@ extern "C" void UpdateInput_02012efc();
 extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void func_02029060();
-extern "C" void func_02029988(void* arg0, int arg1);
+extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
 extern "C" void func_02029088();
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void func_020bbcb4();
@@ -234,7 +234,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
             break;
         }
         func_02029060();
-        func_02029988(&allocator->movieMenu_14_, 1);
+        UpdateTextMenu_02029988(&allocator->movieMenu_14_, 1);
         func_02029088();
         Swap3DBuffers_020d86d0(0, 1);
         WaitForVBlank_020c9820();

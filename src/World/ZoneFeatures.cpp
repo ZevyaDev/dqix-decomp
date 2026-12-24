@@ -144,11 +144,11 @@ extern "C" int func_0201d044(Script::Parameter* arg0, int arg1)
     Struct_020134e0::Struct_02018300 var1;
     var1.func_0201d424();
     int var2 = (arg0++)->ToInt();
-    var1.unknown_4_ = var2;
+    var1.type_4_ = var2;
     bool var3 = false;
-    if (var1.unknown_4_ >= 10)
+    if (var1.type_4_ >= 10)
     {
-        var1.unknown_4_ -= 10;
+        var1.type_4_ -= 10;
         var3 = true;
     }
 
@@ -156,33 +156,33 @@ extern "C" int func_0201d044(Script::Parameter* arg0, int arg1)
     arg0 = arg0->ToVec3fix(&var4);
     var1.unknown_8_.unknown1_0_ = var4;
     arg0 = arg0->ToVec3fix(&var4);
-    var1.unknown_14_.unknown1_0_ = var4;
+    var1.size_14_.unknown1_0_ = var4;
 
     if (var3)
     {
         fix32_t var5 = 4096.0f * (arg0++)->ToFloat();
-        var1.unknown_22_ = _Z22fix32ReduceAngle0To2Pii(var5);
+        var1.angle_22_ = _Z22fix32ReduceAngle0To2Pii(var5);
     }
-    var1.unknown_20_ = 4096.0f * (arg0++)->ToFloat();
+    var1.facing_20_ = 4096.0f * (arg0++)->ToFloat();
 
-    fix32_t var6 = var1.unknown_14_.unknown1_0_.x / 2;
-    fix32_t var7 = var1.unknown_14_.unknown1_0_.z / 2;
+    fix32_t var6 = var1.size_14_.unknown1_0_.x / 2;
+    fix32_t var7 = var1.size_14_.unknown1_0_.z / 2;
     fix32_t var8 = FIX32_MULTIPLY(var6, var6);
     fix32_t var9 = FIX32_MULTIPLY(var7, var7);
-    var1.unknown_24_ = var9;
-    var1.unknown_24_ = var8 + var9;
+    var1.maxDistanceSq_24_ = var9;
+    var1.maxDistanceSq_24_ = var8 + var9;
 
-    if (var1.unknown_4_ == 2)
+    if (var1.type_4_ == 2)
     {
         var1.unknown_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
         var1.unknown_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
         var1.unknown_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
     }
-    else if (var1.unknown_4_ == 3)
+    else if (var1.type_4_ == 3)
     {
         var1.unknown_2c_.unknown2_0_.unknown_0_ = (arg0++)->ToInt();
     }
-    else if (var1.unknown_4_ == 4)
+    else if (var1.type_4_ == 4)
     {
         int var10 = (arg0++)->ToInt();
         var1.unknown_2c_.unknown3_0_.unknown_1_ = -1;
@@ -240,7 +240,7 @@ extern "C" int func_0201d044(Script::Parameter* arg0, int arg1)
             var1.unknown_2c_.unknown3_0_.unknown_30_ = var4;
         }
     }
-    else if (var1.unknown_4_ == 5)
+    else if (var1.type_4_ == 5)
     {
         var1.unknown_2c_.unknown4_0_.unknown_0_ = (arg0++)->ToInt();
         var1.unknown_2c_.unknown4_0_.unknown_2_ = (arg0++)->ToInt();
@@ -248,7 +248,7 @@ extern "C" int func_0201d044(Script::Parameter* arg0, int arg1)
     }
 
     Struct_020134e0* var17 = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
-    var1.unknown_70_ = NULL;
+    var1.pNext_70_ = NULL;
     var17->func_0201e710(var1);
     return 1;
 }
@@ -256,19 +256,19 @@ extern "C" int func_0201d044(Script::Parameter* arg0, int arg1)
 void Struct_020134e0::Struct_02018300::func_0201d424()
 {
     VectorizedMemset(this, 0, sizeof(Struct_02018300));
-    unknown_0_ = 0;
-    unknown_4_ = 0;
-    unknown_20_ = 0;
-    unknown_22_ = 0;
-    unknown_24_ = 0;
+    id_0_ = 0;
+    type_4_ = 0;
+    facing_20_ = 0;
+    angle_22_ = 0;
+    maxDistanceSq_24_ = 0;
     unknown_8_.unknown1_0_.x = 0;
     unknown_8_.unknown1_0_.y = 0;
     unknown_8_.unknown1_0_.z = 0;
-    unknown_14_.unknown1_0_.x = 0;
-    unknown_14_.unknown1_0_.y = 0;
-    unknown_14_.unknown1_0_.z = 0;
-    unknown_28_ = 0;
-    unknown_70_ = NULL;
+    size_14_.unknown1_0_.x = 0;
+    size_14_.unknown1_0_.y = 0;
+    size_14_.unknown1_0_.z = 0;
+    triggerFlags_28_ = 0;
+    pNext_70_ = NULL;
 }
 
 Struct_0201d044 &Struct_0201d044::func_0201d474(const Struct_0201d044 &arg0)
@@ -304,22 +304,22 @@ extern "C" int func_0201d530(Script::Parameter* arg0, int arg1)
 {
     Struct_020134e0::Struct_02018300 var0;
     var0.func_0201d424();
-    var0.unknown_4_ = (arg0++)->ToInt();
+    var0.type_4_ = (arg0++)->ToInt();
     Vector3fix var1;
     arg0 = arg0->ToVec3fix(&var1);
     var0.unknown_8_.unknown1_0_ = var1;
     arg0 = arg0->ToVec3fix(&var1);
-    var0.unknown_14_.unknown1_0_ = var1;
+    var0.size_14_.unknown1_0_ = var1;
 
-    var0.unknown_22_ = _Z22fix32ReduceAngle0To2Pii(4096.0f * (arg0++)->ToFloat());
-    var0.unknown_20_ = 4096.0f * (arg0++)->ToFloat();
+    var0.angle_22_ = _Z22fix32ReduceAngle0To2Pii(4096.0f * (arg0++)->ToFloat());
+    var0.facing_20_ = 4096.0f * (arg0++)->ToFloat();
 
-    fix32_t var2 = var0.unknown_14_.unknown1_0_.x / 2;
-    fix32_t var3 = var0.unknown_14_.unknown1_0_.z / 2;
+    fix32_t var2 = var0.size_14_.unknown1_0_.x / 2;
+    fix32_t var3 = var0.size_14_.unknown1_0_.z / 2;
     fix32_t var4 = FIX32_MULTIPLY(var2, var2);
     fix32_t var5 = FIX32_MULTIPLY(var3, var3);
-    var0.unknown_24_ = var5;
-    var0.unknown_24_ = var4 + var5;
+    var0.maxDistanceSq_24_ = var5;
+    var0.maxDistanceSq_24_ = var4 + var5;
 
     gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e710(var0);
     return 1;
@@ -330,22 +330,22 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
     if (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_ == NULL)
         return 0;
     void* var0 = func_02011584(GameState::GetInstance());
-    switch (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_4_)
+    switch (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->type_4_)
     {
     case 0:
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown_0_.unknown_0_ = 0;
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = arg0->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->id_0_ = arg0->ToInt();
         break;
     case 6:
-        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_4_ = 0;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->type_4_ = 0;
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown_0_.unknown_0_ = 1;
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = arg0->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->id_0_ = arg0->ToInt();
         break;
     case 1:
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = arg0->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->id_0_ = arg0->ToInt();
         break;
     case 2:
         if (arg1 == 3)
@@ -459,11 +459,11 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown4_0_.unknown_0_ = (arg0++)->ToInt();
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown4_0_.unknown_2_ = (arg0++)->ToInt();
         if (arg1 > 2)
-            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->id_0_ = (arg0++)->ToInt();
         break;
     case 8:
         if (arg1 != 0)
-            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_0_ = (arg0++)->ToInt();
+            gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->id_0_ = (arg0++)->ToInt();
         break;
     case 9:
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->unknown_2c_.unknown5_0_.unknown_0_ = (arg0++)->ToInt();

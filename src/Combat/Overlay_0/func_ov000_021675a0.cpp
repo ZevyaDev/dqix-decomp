@@ -31,7 +31,7 @@ struct Struct_ov000_021675a0_2 {
 };
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(char* battle, short* indices, int maxCount, int filterFlags);
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" void SetCombatantLineupPosition_02049b20(unsigned char* combatant, int* position);
 extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int* rotation);
 extern "C" void func_ov000_0216f708(void* arg0, int arg1);
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov000_021675a0(struct Struct_ov000_021675a0_2* arg0) {
 #endif
     var1 = arg0->unknown_18_.unknown_c00_;
     var2 = CollectPartyCombatantIndices_ov000_0215e9fc(var0, var7, 4, 0);
-    if (func_ov000_0215fc60(var0)) var2 = 1;
+    if (GetUnwinnableBattleKind_ov000_0215fc60(var0)) var2 = 1;
 
     var5 = (var2 - 1) * 0x1800;
     var3 = var5 / 2;

@@ -8,7 +8,7 @@
 
 extern "C" void func_0206b804(char* arg0, int* arg1, int* arg2);
 extern "C" void InitMessageTextWindow_02044c74(void* messageWindow, void* textWindow);
-extern "C" void func_02066cf0(void* arg0, int arg1);
+extern "C" void DrawMessageWindowContents_02066cf0(void* window, int isTextWindowPass);
 #if defined(jpn)
 #define func_02044074 func_0204483c
 #endif
@@ -100,7 +100,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             textWindow->pCharacterData_8_ = characterData;
 
             messageWindow->unknown_19cc_ = 0;
-            func_02066cf0(window, 1);
+            DrawMessageWindowContents_02066cf0(window, 1);
             messageWindow->unknown_19cc_ = 1;
             if (messageWindow->unknown_19c0_ != 0) {
                 messageWindow->unknown_40_ = 0;

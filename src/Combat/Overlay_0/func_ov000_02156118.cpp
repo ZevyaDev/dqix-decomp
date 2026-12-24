@@ -18,7 +18,7 @@ struct Struct_ov017_021d82e0 {
     char* unknown_8e18_;
 };
 
-extern "C" int func_ov000_0215fc60(char* arg0);
+extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" GameObject* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
@@ -30,7 +30,7 @@ extern "C" int HasBlockChanceBuff_ov000_02156258(GameObject* combatant);
 
 // USA: GetCombatantBlockChance_ov000_02156118
 extern "C" ARM float GetCombatantBlockChance_ov000_02156118(Struct_ov017_021d82e0* battle, int combatantIndex) {
-    if (func_ov000_0215fc60((char*)battle) != 0) {
+    if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
         return 0;
     }
     GameState* gameState = GameState::GetInstance();
