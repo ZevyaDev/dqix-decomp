@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int len);
-extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int len);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 
 struct Struct_ov027_021da314 {
     unsigned int startAddress_0_;

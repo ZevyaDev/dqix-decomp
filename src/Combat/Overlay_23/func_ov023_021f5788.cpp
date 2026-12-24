@@ -4,7 +4,7 @@
 #include "Resource/Script.h"
 
 struct Struct_02000c9c_8;
-extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
+extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
 
 struct Struct_ov023_021fff08_4 { char unknown_0_[0x10]; const char* pMessageText_10_; };
 extern struct Struct_ov023_021fff08_4 data_ov023_021fff08;
