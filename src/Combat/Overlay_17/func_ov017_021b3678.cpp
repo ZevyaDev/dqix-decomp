@@ -14,7 +14,7 @@ enum { Enum_ov017_021b3678_336 = 0x150 };
 
 struct Struct_ov017_021b3444;
 extern "C" unsigned char func_ov017_021b354c(Struct_ov017_021b3444* arg0);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 extern int gItemBattleParamPath_ov017_021d7ab6;
 extern short data_ov017_021d6b56;

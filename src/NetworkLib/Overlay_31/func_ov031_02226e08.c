@@ -11,8 +11,8 @@
 
 
 void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
-void func_020ca390(int val, void* dst, unsigned int size);
-void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int length);
+void func_020ca390(int arg0, void* arg1, unsigned int arg2);
+void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 void GetMACAddress_020c99ac(void* macAddress);
 int func_ov031_0221e7d0(int (*arg0)(int), int (*arg1)(void*));
 void func_020c9be0(void);

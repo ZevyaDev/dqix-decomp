@@ -27,7 +27,7 @@ struct Struct_ov025_021e771c_3 {
     SafeAllocator* inline_ov025_021e771c(int arg0) { return &unknown_30_[arg0]; }
 };
 
-extern "C" Struct_ov025_021e771c_2* func_ov017_021b8478(void* battleManager);
+extern "C" Struct_ov025_021e771c_2* func_ov017_021b8478(void* arg0);
 extern "C" Struct_ov025_021e771c_3* GetBattleScene_ov000_02160130(void);
 extern "C" void func_ov000_02166804(Struct_ov025_021e771c_3* arg0);
 void* LoadFileIntoMemory(const char* path, void* dst, unsigned int* outSize);

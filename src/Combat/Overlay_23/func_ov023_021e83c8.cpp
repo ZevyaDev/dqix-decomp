@@ -42,7 +42,7 @@ extern "C" ARM void func_02046608(void* arg0, int arg1, void* arg2, void* arg3, 
 #endif
 
 struct Struct_02000c9c_8;
-extern "C" ARM unsigned char func_0200fb08(Struct_02000c9c_8* gameState);
+extern "C" ARM unsigned char func_0200fb08(Struct_02000c9c_8* arg0);
 
 #if defined(jpn)
 #define data_ov023_021fd75c data_ov023_021fd760

@@ -19,7 +19,7 @@
 #endif
 
 extern "C" Zone3D* GetZone3D_02012fe4(void);
-extern "C" void* func_02011584(void* gameState);
+extern "C" void* func_02011584(void* arg0);
 extern "C" int func_0201b5b0(int arg0);
 extern "C" void ClearZoneMonsterIds_0209bffc(void* monsterIds);
 extern "C" void ClearFieldEncounterGroups_0209bc84(void* groups);

@@ -27,7 +27,7 @@ struct ActiveZone_02028bac {
 extern "C" struct ActiveZone_02028bac* GetActiveZoneByIndex_02028bac(struct ActiveZone_02028bac* zones, int index);
 struct ActiveZone_020288e0;
 extern "C" void ResetActiveZone_020289c4(struct ActiveZone_020288e0* activeZone);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void ClearMonsterBattleDataOverrides_020a8e88(void* overrides);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);

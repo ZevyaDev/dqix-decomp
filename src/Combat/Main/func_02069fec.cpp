@@ -11,7 +11,7 @@ extern "C" int ParseDecimal_02005a94(char* string);
 extern "C" char* func_020424ac(char* arg0);
 extern "C" int StringStartsWith_020d857c(signed char* string, signed char* prefix);
 extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_020e7f84 {
     const char* unknown_0_;

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* VectorizedMemset(void* dst, int val, int n);
+extern "C" void* VectorizedMemset(void* arg0, int arg1, int arg2);
 
 struct Struct_ov031_022183b4;
 extern "C" void func_ov031_02218f18(void* arg0, Struct_ov031_022183b4* arg1, int arg2);

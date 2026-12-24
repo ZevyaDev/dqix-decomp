@@ -5,7 +5,7 @@
 #endif
 
 extern char gDownMarkBelowTagFormat_020effbd;
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
 // USA: func_02041f24

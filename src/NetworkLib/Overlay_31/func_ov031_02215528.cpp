@@ -17,7 +17,7 @@ struct Struct_ov031_02215528 {
 	unsigned int unknown_4_;
 };
 
-extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int length);
+extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 extern "C" ARM unsigned int func_ov031_022135ac(unsigned int arg0);
 extern "C" ARM unsigned int func_ov031_022155e8(unsigned char* arg0);
 extern "C" ARM unsigned int func_ov031_0221563c(int arg0);

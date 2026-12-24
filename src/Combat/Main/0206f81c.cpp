@@ -73,7 +73,7 @@ extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* req
 
 struct GameState;
 extern "C" void* InitItemTable_020de824(void* itemTable);
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern char* gItemDataPath_020f2a38;
 extern char* data_020f2a30;
 extern "C" int LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
@@ -83,7 +83,7 @@ extern "C" void AddItem_0207d300(void* itemContext, short itemId, int count, int
 extern "C" int RemoveItemFromBagsOrHeldItems_02086d88(unsigned char* party, int itemId);
 extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 struct Struct_0203d028_3;
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 struct PartyMemberData_0206f81c;
 extern "C" void* FindEquippedItem_02083554(struct PartyMemberData_0206f81c* memberData, int itemId);
 extern "C" void UnequipCategory_02083738(void* memberData, int category);

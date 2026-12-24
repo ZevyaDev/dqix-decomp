@@ -30,7 +30,7 @@ extern "C" void StartJoinedBattle_0207dcf0(unsigned short monsterId);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 struct Struct_ov017_021c530c;
-extern "C" Struct_ov017_021c530c* func_ov017_021b8478(void* battleManager);
+extern "C" Struct_ov017_021c530c* func_ov017_021b8478(void* arg0);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 struct Struct_ov017_021c530c_2 { unsigned short battleId_0_; unsigned short battleZoneId_2_; unsigned char isJoined_4_; unsigned char isScriptedBattle_5_; unsigned char isShipEncounter_6_; };
 extern "C" void func_ov017_021c5f00(Struct_ov017_021c530c_2* arg0);

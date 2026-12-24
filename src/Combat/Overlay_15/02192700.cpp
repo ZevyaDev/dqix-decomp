@@ -87,7 +87,7 @@ struct Struct_ov015_02192700_8 {
 };
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 struct Struct_02029634_3;
 extern "C" void func_0202a91c(Struct_02029634_3*);

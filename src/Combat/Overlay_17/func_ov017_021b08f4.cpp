@@ -12,7 +12,7 @@ enum { Enum_ov017_021b08f4_1816 = 0x508, Enum_ov017_021b08f4_1792 = 0x4f0 };
 enum { Enum_ov017_021b08f4_1816 = 0x718, Enum_ov017_021b08f4_1792 = 0x700 };
 #endif
 
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void func_ov000_021682ec(void* arg0);
 extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
 extern "C" void FinishLocalWirelessJoin_ov017_021b0bc0(void* joinTask);

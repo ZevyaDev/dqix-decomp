@@ -30,7 +30,7 @@ extern "C" int DrawCanvasText_0205b234(void* canvas, int x, int y, char* text, i
 
 #if defined(jpn)
 extern short data_020e790a[6], data_020e7916[6], data_020e78f2[6], data_020e78fe[6];
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 extern "C" ARM void func_02023218(Struct_02020554* arg0, char* arg1, int arg2, unsigned int arg3) {
     Struct_020200c0_3 var0[6];
