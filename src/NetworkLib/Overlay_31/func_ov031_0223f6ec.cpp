@@ -6,7 +6,7 @@ extern "C" int func_ov031_0223fb8c(const char*, int);
 
 struct Struct_ov031_0223f6ec {
     unsigned char unknown_0_[0x10];
-    int* unknown_10_;
+    int* pEntryCount_10_;
 };
 
 // USA: func_ov031_0223f6ec
@@ -14,8 +14,8 @@ extern "C" ARM int func_ov031_0223f6ec(Struct_ov031_0223ea84* arg0, Struct_ov031
     int var0;
     int var1 = func_ov031_022412e8(arg0, &var0);
     if (var1 >= 0) {
-        *arg1->unknown_10_ = func_ov031_0223fb8c((const char*)var0, var1);
-        return *arg1->unknown_10_ >= 0;
+        *arg1->pEntryCount_10_ = func_ov031_0223fb8c((const char*)var0, var1);
+        return *arg1->pEntryCount_10_ >= 0;
     }
     return 0;
 }

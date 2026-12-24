@@ -15,20 +15,20 @@ struct Struct_0202a6c4 {
 struct Struct_0202a6c4_2 {
     int unknown_0_;
     char unknown_4_[0x40];
-    Struct_0202a6c4* unknown_44_;
+    Struct_0202a6c4* pFirstEntry_44_;
     char unknown_48_[8];
-    short unknown_50_;
+    short x_50_;
     short unknown_52_;
-    short unknown_54_;
-    short unknown_56_;
+    short width_54_;
+    short height_56_;
     short unknown_58_;
-    unsigned short unknown_5a_;
-    short unknown_5c_;
-    short unknown_5e_;
+    unsigned short entryCount_5a_;
+    short firstSelectableIndex_5c_;
+    short lastSelectableIndex_5e_;
     short unknown_60_;
-    unsigned short unknown_62_;
-    short unknown_64_;
-    short unknown_66_;
+    unsigned short visibleRowCount_62_;
+    short firstVisibleIndex_64_;
+    short lastVisibleIndex_66_;
 };
 
 extern char gCharacterFormat_020ef772[];
@@ -57,7 +57,7 @@ extern "C" ARM void func_0202a6c4(Struct_0202a6c4_2* arg0) {
         var2 /= data_020ef74c.charWidth_8_;
         var1 = var2;
     }
-    Struct_0202a6c4* var4 = arg0->unknown_44_;
+    Struct_0202a6c4* var4 = arg0->pFirstEntry_44_;
     int var5 = 0;
     while (var4 != NULL) {
         int var6;
@@ -71,8 +71,8 @@ extern "C" ARM void func_0202a6c4(Struct_0202a6c4_2* arg0) {
 #endif
             var7 /= data_020ef74c.charWidth_8_;
             var6 = var7;
-            if (arg0->unknown_5c_ >= 0 && arg0->unknown_5c_ <= arg0->unknown_5e_ &&
-                arg0->unknown_5c_ <= var5 && var5 <= arg0->unknown_5e_)
+            if (arg0->firstSelectableIndex_5c_ >= 0 && arg0->firstSelectableIndex_5c_ <= arg0->lastSelectableIndex_5e_ &&
+                arg0->firstSelectableIndex_5c_ <= var5 && var5 <= arg0->lastSelectableIndex_5e_)
                 var6 += 2;
             if (var4->unknown_0_ == 2) var6 += 6;
             if (var4->unknown_0_ == 3) {
@@ -85,8 +85,8 @@ extern "C" ARM void func_0202a6c4(Struct_0202a6c4_2* arg0) {
             }
         } else {
             var6 = strlen(var4->unknown_4_);
-            if (arg0->unknown_5c_ >= 0 && arg0->unknown_5c_ <= arg0->unknown_5e_ &&
-                arg0->unknown_5c_ <= var5 && var5 <= arg0->unknown_5e_)
+            if (arg0->firstSelectableIndex_5c_ >= 0 && arg0->firstSelectableIndex_5c_ <= arg0->lastSelectableIndex_5e_ &&
+                arg0->firstSelectableIndex_5c_ <= var5 && var5 <= arg0->lastSelectableIndex_5e_)
                 var6++;
             if (var4->unknown_0_ == 2) var6 += 3;
         }
@@ -94,13 +94,13 @@ extern "C" ARM void func_0202a6c4(Struct_0202a6c4_2* arg0) {
         var4 = var4->unknown_34_;
         ++var5;
     }
-    arg0->unknown_54_ = (var1 + 3) * data_020ef74c.charWidth_8_;
-    arg0->unknown_56_ = (arg0->unknown_5a_ + 3) * data_020ef74c.lineHeight_4_;
-    if (arg0->unknown_50_ + arg0->unknown_56_ > 192)
-        arg0->unknown_56_ = 192 - arg0->unknown_50_ - data_020ef74c.lineHeight_4_;
-    arg0->unknown_62_ = arg0->unknown_56_ / data_020ef74c.lineHeight_4_ - 2;
-    short var9 = arg0->unknown_5c_;
-    int var10 = inline_0202a6c4(arg0->unknown_5e_, var9, arg0->unknown_5a_, arg0->unknown_62_);
-    arg0->unknown_64_ = var9;
-    arg0->unknown_66_ = var9 + var10;
+    arg0->width_54_ = (var1 + 3) * data_020ef74c.charWidth_8_;
+    arg0->height_56_ = (arg0->entryCount_5a_ + 3) * data_020ef74c.lineHeight_4_;
+    if (arg0->x_50_ + arg0->height_56_ > 192)
+        arg0->height_56_ = 192 - arg0->x_50_ - data_020ef74c.lineHeight_4_;
+    arg0->visibleRowCount_62_ = arg0->height_56_ / data_020ef74c.lineHeight_4_ - 2;
+    short var9 = arg0->firstSelectableIndex_5c_;
+    int var10 = inline_0202a6c4(arg0->lastSelectableIndex_5e_, var9, arg0->entryCount_5a_, arg0->visibleRowCount_62_);
+    arg0->firstVisibleIndex_64_ = var9;
+    arg0->lastVisibleIndex_66_ = var9 + var10;
 }

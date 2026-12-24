@@ -45,7 +45,7 @@ struct Struct_ov023_021fff08_12
     unsigned char unknown_3_;
     void* unknown_4_;
     char* unknown_8_;
-    Struct_ov023_021f5e70_4* unknown_c_;
+    Struct_ov023_021f5e70_4* pDqvcBlock_c_;
     const char* unknown_10_;
 };
 
@@ -90,7 +90,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
     Struct_ov023_021f5e70_4* var5 = &((Struct_ov023_021f5e70*)GameState::GetInstance())->unknown_5e6c_;
     data_ov023_021fff08.unknown_2_ = 0;
     data_ov023_021fff08.unknown_3_ = 0;
-    data_ov023_021fff08.unknown_c_ = var5;
+    data_ov023_021fff08.pDqvcBlock_c_ = var5;
     var0.Initialize();
     var0.SetOpcodeLookup(gDownloadScriptOpcodes_ov023_021fe34c);
     int var6 = arg1 - 4;
@@ -122,7 +122,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
     }
     data_ov023_021fff08.unknown_2_ = 1;
     data_ov023_021fff08.unknown_3_ = 0;
-    data_ov023_021fff08.unknown_c_ = var5;
+    data_ov023_021fff08.pDqvcBlock_c_ = var5;
     var1.Initialize();
     var1.SetOpcodeLookup(gDownloadScriptOpcodes_ov023_021fe34c);
     var1.Load(arg0, var6);

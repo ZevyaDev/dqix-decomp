@@ -9,20 +9,20 @@ struct Struct_ov031_02243144 { int unknown_0_; unsigned char unknown_4_[6]; };
 struct Struct_ov031_02291e04 {
     unsigned char unknown_0_; unsigned char unknown_6_; unsigned char unknown_2_; unsigned char unknown_3_;
     unsigned char unknown_4_; unsigned char unknown1_7_; unsigned char unknown1_4_; char unknown_7_[9];
-    void* unknown_34_; char unknown_14_[4]; Struct_ov031_02243144* unknown_18_;
+    void* pHostName_34_; char unknown_14_[4]; Struct_ov031_02243144* unknown_18_;
 };
 #else
 struct Struct_ov031_02291e04 {
     unsigned char unknown_0_[3]; unsigned char unknown_3_; unsigned char unknown1_4_; unsigned char unknown_5_;
     unsigned char unknown_6_; unsigned char unknown1_7_; char unknown_8_[0x10]; Struct_ov031_02243144* unknown_18_;
-    char unknown_1c_[0x18]; void* unknown_34_;
+    char unknown_1c_[0x18]; void* pHostName_34_;
 };
 #endif
 extern Struct_ov031_02291e04 data_ov031_02291e04;
 
 // USA: func_ov031_02243144
 extern "C" ARM int func_ov031_02243144(Script::Parameter* arg0) {
-    if(!data_ov031_02291e04.unknown_34_) return 1;
+    if(!data_ov031_02291e04.pHostName_34_) return 1;
     if(data_ov031_02291e04.unknown_3_) return 1;
     arg0++->ToInt();
     unsigned char var0[6];

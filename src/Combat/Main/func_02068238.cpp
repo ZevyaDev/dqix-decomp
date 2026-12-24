@@ -10,7 +10,7 @@ extern char gDecimalFormat_020f08f1;
 
 struct Struct_02068238 {
     char unknown_0_[0x8b0];
-    int unknown_8b0_[0x10];
+    int numbers_8b0_[0x10];
     unsigned char unknown_8f0_;
     unsigned char unknown_8f1_[0x10];
     unsigned char unknown_901_;
@@ -20,7 +20,7 @@ struct Struct_02068238 {
 // USA: ApplyValueTag_02068238
 extern "C" ARM void ApplyValueTag_02068238(signed char* arg0, char** arg1, struct Struct_02068238* arg2) {
     int var0 = ParseFirstNumber_02068200(arg0) - 1;
-    int var1 = arg2->unknown_8b0_[var0];
+    int var1 = arg2->numbers_8b0_[var0];
     unsigned char var2 = arg2->unknown_902_[var0];
     unsigned char var3 = arg2->unknown_8f1_[var0];
     if (var2 != 0) {

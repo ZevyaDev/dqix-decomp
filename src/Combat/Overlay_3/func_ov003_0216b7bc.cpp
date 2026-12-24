@@ -11,13 +11,13 @@
 
 struct Struct_ov003_0216b7bc {
     char unknown_0_[REGION_LAYOUT(0x28, 0x5c)];
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
     char unknown_60_[REGION_LAYOUT(0x868, 0x998) - REGION_LAYOUT(0x2c, 0x60)];
-    int unknown_998_;
-    int unknown_99c_;
-    int unknown_9a0_;
+    int isOpen_998_;
+    int textSoundType_99c_;
+    int messageState_9a0_;
     char unknown_9a4_[REGION_LAYOUT(0x17e2, 0x19b2) - REGION_LAYOUT(0x874, 0x9a4)];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
 
 struct Struct_ov003_0216b7bc_2 {
@@ -66,10 +66,10 @@ extern "C" ARM void func_ov003_0216b7bc(struct Struct_ov003_0216b7bc_3* arg0) {
 #if defined(jpn)
         char* var2;
         struct Struct_ov003_0216b7bc_2* var1 = (struct Struct_ov003_0216b7bc_2*)((char*)GetZone3D_02012fe4() + REGION_LAYOUT(0x860, 0x840));
-        var2 = var0->unknown_5c_;
+        var2 = var0->pTextBuffer_5c_;
 #else
         struct Struct_ov003_0216b7bc_2* var1 = (struct Struct_ov003_0216b7bc_2*)((char*)GetZone3D_02012fe4() + REGION_LAYOUT(0x860, 0x840));
-        char* var2 = var0->unknown_5c_;
+        char* var2 = var0->pTextBuffer_5c_;
 #endif
         memset(var2, 0, REGION_LAYOUT(0x800, 0x960));
         AppendText_02042058(var2, ((StringList*)((struct Struct_0201099c_3*)arg0->unknown_1324_))->GetString(0));
@@ -119,12 +119,12 @@ extern "C" ARM void func_ov003_0216b7bc(struct Struct_ov003_0216b7bc_3* arg0) {
         ClearMessageParams_02046380(var0);
         StartMessage_0204500c(var0, var2, 0, 0xe3);
 #endif
-        var0->unknown_19b2_ = 1;
-        var0->unknown_99c_ = 2;
-        var0->unknown_998_ = 1;
+        var0->hasTextSound_19b2_ = 1;
+        var0->textSoundType_99c_ = 2;
+        var0->isOpen_998_ = 1;
         arg0->unknown_6_ = 1;
     } else if (arg0->unknown_6_ == 1) {
-        if (var0->unknown_9a0_ == 3) {
+        if (var0->messageState_9a0_ == 3) {
 #if defined(jpn)
             func_ov003_0216d8d4(arg0, 0x29);
 #else
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov003_0216b7bc(struct Struct_ov003_0216b7bc_3* arg0) {
 #endif
             arg0->unknown_6_ = 2;
         }
-    } else if (arg0->unknown_6_ == 2 && var0->unknown_9a0_ == 3) {
+    } else if (arg0->unknown_6_ == 2 && var0->messageState_9a0_ == 3) {
         arg0->unknown_4_ = 2;
         arg0->unknown_6_ = 0;
     }

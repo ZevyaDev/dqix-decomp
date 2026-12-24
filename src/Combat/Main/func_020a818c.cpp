@@ -33,7 +33,7 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 #else
 #endif
 
-struct Struct_02109fe0_3 { void* unknown_0_; void* unknown_4_; };
+struct Struct_02109fe0_3 { void* pAllocator_0_; void* pDestinationList_4_; };
 extern struct Struct_02109fe0_3 data_02109fe0;
 
 extern int data_020f1b97;
@@ -51,8 +51,8 @@ extern "C" ARM void func_020a818c(void* arg0, void* arg1) {
 #endif
     if (var1 != 0) {
         struct Struct_0201f040 var2;
-        data_02109fe0.unknown_0_ = arg1;
-        data_02109fe0.unknown_4_ = arg0;
+        data_02109fe0.pAllocator_0_ = arg1;
+        data_02109fe0.pDestinationList_4_ = arg0;
         ((Script*)&var2)->Initialize();
         ((Script*)&var2)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1b6c);
         ((Script*)((struct Struct_0201f040_2*)&var2))->Load((struct Struct_02013fb4*)var1, var0);

@@ -11,7 +11,7 @@ struct Struct_020fdc4c {
     const char* pMapName_4_;
 #endif
     SafeAllocator* unknown_8_;
-    unsigned int unknown_c_;
+    unsigned int blinkTimer_c_;
     char* pSubScreenDisplay_10_;
 };
 

@@ -16,13 +16,13 @@ struct AccoladeTable_020a15bc;
 struct Struct_ov002_021688f8 {
     unsigned int unknown_0_;
     void* pText_4_;
-    unsigned int unknown_8_;
+    unsigned int pNext_8_;
     char name_c_[0x38];
     char textBuffer_44_[REGION_VALUE(0x118, 0x200)];
 };
 struct Struct_ov002_021688f8_2 {
     unsigned char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 };
 extern "C" int IsSelectionScriptIdle_ov002_02168c00(unsigned char *script);
 extern "C" void ClearAccoladeTable_020a13c4(struct Struct_020a13c4 *table);
@@ -67,7 +67,7 @@ extern "C" ARM void AwardScriptAccolades_ov002_021688f8(char *menu) {
         StringList accoladeNames;
         accoladeNames.Reset();
 #if defined(jpn)
-        accoladeNames.LoadSubsetFromFile((SafeAllocator*)(menu + 0x78c), data_ov002_0216dab4, accoladeIds, (unsigned short)accoladeCount, (*(struct Struct_ov002_021688f8_2**)(protagonist + 0x144))->unknown_49c_0_, true);
+        accoladeNames.LoadSubsetFromFile((SafeAllocator*)(menu + 0x78c), data_ov002_0216dab4, accoladeIds, (unsigned short)accoladeCount, (*(struct Struct_ov002_021688f8_2**)(protagonist + 0x144))->gender_49c_0_, true);
 #else
         char archivePath[0x40];
         char fileName[0x20];
@@ -76,8 +76,8 @@ extern "C" ARM void AwardScriptAccolades_ov002_021688f8(char *menu) {
         fileSize = 0;
         __clear(archivePath, 0x40);
         __clear(fileName, 0x20);
-        sprintf(archivePath, gProfileTitlePathFormat_ov002_0216d326, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->unknown_49c_0_);
-        sprintf(fileName, gProfileTitleFileNameFormat_ov002_0216d33d, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->unknown_49c_0_);
+        sprintf(archivePath, gProfileTitlePathFormat_ov002_0216d326, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->gender_49c_0_);
+        sprintf(fileName, gProfileTitleFileNameFormat_ov002_0216d33d, (*(struct Struct_ov002_021688f8_2 **) (protagonist + 0x150))->gender_49c_0_);
         void *file = ExtractFileFromGP2((const char*)(archivePath), (const char*)(fileName), (unsigned int*)(&fileSize));
         if (file != NULL) {
             accoladeNames.LoadSubsetFromMemory((SafeAllocator*)(menu + REGION_VALUE(0x38c, 0x28) + REGION_VALUE(0x400, 0x800)), (void*)(file), fileSize, (const short*)(accoladeIds), accoladeCount);

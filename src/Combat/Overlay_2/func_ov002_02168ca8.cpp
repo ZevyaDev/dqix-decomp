@@ -8,11 +8,11 @@
 extern "C" int func_020d2ff0(const char* arg0);
 extern char gStringFormat_ov002_0216d2fc[];
 
-struct Struct_ov002_02168ca8 { int unknown_0_; char* pText_4_; int unknown_8_; };
+struct Struct_ov002_02168ca8 { int unknown_0_; char* pText_4_; int pNext_8_; };
 struct Struct_ov002_02168ca8_2 {
     int unknown_0_;
     char* pText_4_;
-    int unknown_8_;
+    int pNext_8_;
     char unknown_c_[0x38];
 #if defined(jpn)
     char textBuffer_44_[0x118];
@@ -26,7 +26,7 @@ extern "C" ARM void CopyAccoladeEntry_ov002_02168ca8(Struct_ov002_02168ca8_2* en
     if (source == 0) return;
     entry->unknown_0_ = source->unknown_0_;
     entry->pText_4_ = source->pText_4_;
-    entry->unknown_8_ = source->unknown_8_;
+    entry->pNext_8_ = source->pNext_8_;
     entry->pText_4_ = entry->textBuffer_44_;
     const char* text = source->pText_4_;
     if (text == 0) return;

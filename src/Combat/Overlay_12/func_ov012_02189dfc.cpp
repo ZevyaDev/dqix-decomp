@@ -85,7 +85,7 @@ struct StringList_02072a68_2;
 struct Struct_ov012_02189dfc
 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     int unknown_8_[6];
 };
 
@@ -101,9 +101,9 @@ struct Struct_01ff91ac_15
 struct Struct_ov012_02189dfc_2
 {
     char unknown_0_[0xac];
-    Struct_01ff91ac_15 unknown_ac_;
+    Struct_01ff91ac_15 windowManager_ac_;
     char unknown_133c_[0x1378 - 0x133c];
-    const char* unknown_1378_;
+    const char* pNewline_1378_;
     char unknown_137c_[0x13c0 - 0x137c];
     signed char* unknown_13c0_;
     unsigned short unknown_13c4_0_ : 5;
@@ -111,7 +111,7 @@ struct Struct_ov012_02189dfc_2
     char unknown_13c6_[0x13d8 - 0x13c6];
     int unknown_13d8_[6];
 
-    Struct_01ff91ac_15* inline_ov012_02189dfc_2() { return &unknown_ac_; }
+    Struct_01ff91ac_15* inline_ov012_02189dfc_2() { return &windowManager_ac_; }
 };
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -140,14 +140,14 @@ extern "C" ARM void func_ov012_02189dfc(Struct_ov012_02189dfc_2* arg0, char* arg
     int var10;
     Struct_ov012_02189dfc* var11 = arg0->inline_ov012_02189dfc_2()->inline_ov012_02189dfc();
     int var12 = var11->unknown_8_[3];
-    int var13 = var11->unknown_4_;
+    int var13 = var11->pageCount_4_;
     int var14;
     int var15;
     GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var11, &var14, &var15);
     for (var10 = var14; var10 < var15; var10++)
     {
         if (var10 != var14)
-            AppendText_02042058(arg1, arg0->unknown_1378_);
+            AppendText_02042058(arg1, arg0->pNewline_1378_);
         AppendMenuEntry_02041b70(arg1, var10 % 9, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, (short)(arg0->unknown_13c0_[var10] + 10000)));
     }
     if (arg0->unknown_13c4_0_ > 9)

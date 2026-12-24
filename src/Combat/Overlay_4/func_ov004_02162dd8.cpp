@@ -91,16 +91,16 @@ extern "C" ARM int func_ov004_02162dd8(void* arg0) {
                             if (var9 != 0) {
                                 func_0208274c(&var7, (Struct_02013fb4*)&g_fileScratchSpace, var6, *(unsigned short*)(var9 + data_ov004_02170854[var4] * 2 + 0x16c));
                                 Struct_ov004_02162dd8_2* var10 = inline_ov000_0217fa60_2(data_ov004_02170854[var4], data_ov004_021707e8.unknown_14_, var1[var3]);
-                                var10->unknown_0_[0].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.unknown_8_);
-                                var10->unknown_0_[0].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.unknown_8_) & 0x3ff;
-                                var10->unknown_0_[0].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.unknown_8_) & 0x3ff;
-                                var10->unknown_0_[1].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.unknown_c_);
-                                var10->unknown_0_[1].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.unknown_c_) & 0x3ff;
-                                var10->unknown_0_[1].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.unknown_c_) & 0x3ff;
-                                var10->unknown_0_[2].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.unknown_10_);
-                                var10->unknown_0_[2].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.unknown_10_) & 0x3ff;
-                                var10->unknown_0_[2].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.unknown_10_) & 0x3ff;
-                                var10->unknown_0_[3].unknown_0_0_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.unknown_c_);
+                                var10->unknown_0_[0].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_);
+                                var10->unknown_0_[0].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_) & 0x3ff;
+                                var10->unknown_0_[0].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.strengthAgilityAndResilience_8_) & 0x3ff;
+                                var10->unknown_0_[1].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.deftnessCharmAndMagicalMending_c_);
+                                var10->unknown_0_[1].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.deftnessCharmAndMagicalMending_c_) & 0x3ff;
+                                var10->unknown_0_[1].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.deftnessCharmAndMagicalMending_c_) & 0x3ff;
+                                var10->unknown_0_[2].unknown_0_0_ = inline_ov004_02162dd8(&var7.requestedLevelEntry_0_.magicalMightMaxHPAndMaxMP_10_);
+                                var10->unknown_0_[2].unknown_1_2_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.magicalMightMaxHPAndMaxMP_10_) & 0x3ff;
+                                var10->unknown_0_[2].unknown_2_4_ = inline_ov004_02162dd8_3(&var7.requestedLevelEntry_0_.magicalMightMaxHPAndMaxMP_10_) & 0x3ff;
+                                var10->unknown_0_[3].unknown_0_0_ = inline_ov004_02162dd8_2(&var7.requestedLevelEntry_0_.deftnessCharmAndMagicalMending_c_);
                             }
                         }
                     }

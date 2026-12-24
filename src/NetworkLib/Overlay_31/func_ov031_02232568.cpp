@@ -20,7 +20,7 @@ extern unsigned char gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_
 extern unsigned char gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224bcc0[1];
 extern unsigned char gConnectionListMainBGScreenDataFileName_ov031_0224bcd8[1];
 
-struct Struct_ov031_02290cc0_2 { void* unknown_0_; void* unknown_4_; };
+struct Struct_ov031_02290cc0_2 { void* unknown_0_; void* pWork_4_; };
 extern Struct_ov031_02290cc0_2 gConnectionListPage_ov031_02290cc0;
 
 // USA: func_ov031_02232568
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov031_02232568(void) {
 	int var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
 
 	int var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
-	*(int*)gConnectionListPage_ov031_02290cc0.unknown_4_ = var2;
+	*(int*)gConnectionListPage_ov031_02290cc0.pWork_4_ = var2;
 	ShowScreenLayers_ov031_0223cb68(1, 0x10);
 
 	unsigned short* var3 = (unsigned short*)0x4001008;

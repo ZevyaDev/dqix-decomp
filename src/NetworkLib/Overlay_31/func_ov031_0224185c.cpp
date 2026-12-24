@@ -47,7 +47,7 @@ struct Struct_ov031_0224185c_6 {
     char* unknown_24_;
     int unknown_28_;
     void* unknown_2c_;
-    Struct_ov031_0224185c_3* unknown_30_;
+    Struct_ov031_0224185c_3* pResponse_30_;
     Struct_ov031_0224185c_4* unknown_34_;
     Struct_ov031_0224185c_5* unknown_38_;
     void (*unknown_3c_)(int, Struct_ov031_0224185c_3*, void*);
@@ -59,8 +59,8 @@ struct Struct_ov031_0224185c {
     void* unknown_0_;
     void* unknown_4_;
     int unknown_8_;
-    Struct_ov031_0224185c_6* unknown_c_;
-    int unknown_10_;
+    Struct_ov031_0224185c_6* pRequest_c_;
+    int socket_10_;
 };
 
 struct Struct_ov031_0224185c_2 {
@@ -195,7 +195,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             var21 = -1;
         } else {
             var21 = var7->unknown_8_;
-            var20 = var7->unknown_c_;
+            var20 = var7->pRequest_c_;
             data_ov031_02290fcc = var7;
         }
         func_ov031_02240324();
@@ -203,7 +203,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             func_ov031_022403d8();
             continue;
         }
-        var22 = var20->unknown_30_;
+        var22 = var20->pResponse_30_;
         if (var20->unknown_4_ != 0) goto done;
         var8 = func_ov031_02240fc8(var20);
         if (var8 == 0) {
@@ -244,7 +244,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 var20->unknown_20_ = 0;
             }
             func_ov031_02240310();
-            data_ov031_02290fcc->unknown_10_ = var17;
+            data_ov031_02290fcc->socket_10_ = var17;
             func_ov031_02240324();
             if (var20->unknown_4_ != 0) goto done;
             if (func_ov031_02241404(var20, var17, var8, var20->unknown_28_) >= 0) {
@@ -259,7 +259,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             }
             func_ov031_02241318();
             func_ov031_02240310();
-            data_ov031_02290fcc->unknown_10_ = var17;
+            data_ov031_02290fcc->socket_10_ = var17;
             func_ov031_02240324();
         }
         if (var20->unknown_4_ != 0) goto done;

@@ -29,9 +29,9 @@ struct Struct_ov003_0217dfb4_2 {
     unsigned char unknown_18_[0x30 - 0x18];
     unsigned char unknown_30_;
     char unknown_31_;
-    unsigned char unknown_32_;
+    unsigned char pageCount_32_;
     char unknown_33_[0x90 - 0x33];
-    struct Struct_ov003_0217dfb4* unknown_90_;
+    struct Struct_ov003_0217dfb4* pTextWindows_90_;
     char unknown_94_[0xcc - 0x94];
     char unknown_cc_[4];
 };
@@ -61,13 +61,13 @@ extern "C" ARM void func_ov003_0217dfb4(struct Struct_ov003_0217dfb4_2* arg0) {
     __clear(var0, 0x400);
     int var2;
     int var3;
-    int var4 = arg0->unknown_90_->unknown_68_;
+    int var4 = arg0->pTextWindows_90_->unknown_68_;
     var2 = (var4 + 1) * 6;
     if (var2 > arg0->unknown_30_) {
         var2 = arg0->unknown_30_;
     }
     if (arg0->unknown_14_ == 2) {
-        AppendFrameTag_02041c08(var0, GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_90_) % 6, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(var0, GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->pTextWindows_90_) % 6, 8, 5, 5, 5);
     }
     for (var3 = var4 * 6; var3 < var2; var3++) {
         const char* var5 = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_cc_))->GetString((short)(arg0->unknown_18_[var3] + 100)));
@@ -76,11 +76,11 @@ extern "C" ARM void func_ov003_0217dfb4(struct Struct_ov003_0217dfb4_2* arg0) {
             AppendText_02042058(var0, gMenuEntrySeparatorText_ov003_02180c7f);
         }
     }
-    if (arg0->unknown_32_ > 1) {
+    if (arg0->pageCount_32_ > 1) {
 #if defined(jpn)
         ClearMessageParams_02046380((void*)var1);
         SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var4 + 1);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, arg0->unknown_32_);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, arg0->pageCount_32_);
         SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 2);
         SetMessageNumberWidth_020465f0((unsigned char*)var1, 1, 2);
         SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
@@ -88,17 +88,17 @@ extern "C" ARM void func_ov003_0217dfb4(struct Struct_ov003_0217dfb4_2* arg0) {
         AppendFontSizeTag_02041d9c(var0, 8);
         AppendText_02042058(var0, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_cc_))->GetString(0xc8)));
 #else
-        unsigned char* var6 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->unknown_90_, 0);
+        unsigned char* var6 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->pTextWindows_90_, 0);
         if (var6 != NULL) {
             SetTextWindowPageNumberShown_02050400(var6, 1);
             SetTextWindowPage_0205042c(var6, var4);
-            SetTextWindowPageCount_02050440(var6, arg0->unknown_32_);
+            SetTextWindowPageCount_02050440(var6, arg0->pageCount_32_);
         }
 #endif
     }
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)arg0->unknown_90_, 0, (int)var0, 1);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)arg0->pTextWindows_90_, 0, (int)var0, 1);
 #else
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)arg0->unknown_90_, 0, (int)var0, 1, 0);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)arg0->pTextWindows_90_, 0, (int)var0, 1, 0);
 #endif
 }

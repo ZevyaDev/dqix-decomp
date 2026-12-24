@@ -13,20 +13,20 @@ struct Struct_02000c9c_8;
 
 struct Struct_ov002_0215d214 {
     int unknown_0_;
-    unsigned int unknown_4_0_ : 12;
+    unsigned int actionId_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
 };
 
 struct Struct_ov002_0215d214_2 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int strength_0_0_ : 10;
+    unsigned int agility_1_2_ : 10;
+    unsigned int resilience_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
-    unsigned int unknown_4_0_ : 10;
-    unsigned int unknown_5_2_ : 10;
-    unsigned int unknown_6_4_ : 10;
+    unsigned int deftness_4_0_ : 10;
+    unsigned int charm_5_2_ : 10;
+    unsigned int magicalMending_6_4_ : 10;
     unsigned int unknown_7_6_ : 2;
-    unsigned int unknown_8_0_ : 10;
+    unsigned int magicalMight_8_0_ : 10;
     unsigned int unknown_9_2_ : 22;
 };
 
@@ -34,7 +34,7 @@ struct Struct_ov002_0215d214_3 {
     int unknown_0_;
     int unknown_4_;
     unsigned int unknown_8_0_ : 24;
-    unsigned int unknown_b_0_ : 2;
+    unsigned int gender_b_0_ : 2;
     unsigned int unknown_b_2_ : 6;
 };
 
@@ -67,7 +67,7 @@ extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *a
     unsigned char *var4         = (unsigned char *) (arg0 + 0x68 + 0x1c00);
     short var5                    = *(short *) (arg0 + 0x1bfa);
     if (var5 >= 0 && var5 < 0x20) {
-        *(short *) (arg0 + 0x1c26) = (*(Struct_ov002_0215d214 **) (arg0 + var5 * 4 + 0x24a0))->unknown_4_0_;
+        *(short *) (arg0 + 0x1c26) = (*(Struct_ov002_0215d214 **) (arg0 + var5 * 4 + 0x24a0))->actionId_4_0_;
     }
     if (*(short *) (arg0 + 0x1c26) < 0) {
         if (*(unsigned char *) (arg0 + 0x1c84) == 7) {
@@ -107,31 +107,31 @@ extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *a
                 var11 = 0x4bb;
                 break;
             case 0x561f:
-                var14 = var8->unknown_0_0_;
+                var14 = var8->strength_0_0_;
                 var11 = 0x1103;
                 break;
             case 0x5622:
-                var14 = var8->unknown_2_4_;
+                var14 = var8->resilience_2_4_;
                 var11 = 0x1104;
                 break;
             case 0x5621:
-                var14 = var8->unknown_1_2_;
+                var14 = var8->agility_1_2_;
                 var11 = 0x1105;
                 break;
             case 0x5619:
-                var14 = var8->unknown_5_2_;
+                var14 = var8->charm_5_2_;
                 var11 = 0x1106;
                 break;
             case 0x5620:
-                var14 = var8->unknown_4_0_;
+                var14 = var8->deftness_4_0_;
                 var11 = 0x1107;
                 break;
             case 0x5623:
-                var14 = var8->unknown_8_0_;
+                var14 = var8->magicalMight_8_0_;
                 var11 = 0x1108;
                 break;
             case 0x5624:
-                var14 = var8->unknown_6_4_;
+                var14 = var8->magicalMending_6_4_;
                 var11 = 0x1109;
                 break;
             case 0x5625:
@@ -167,7 +167,7 @@ extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *a
             int var22 = func_0200fb08((Struct_02000c9c_8 *) GameState::GetInstance());
             for (int var23 = 0; var23 < 5; var23++) {
                 if (var22 == data_ov002_0216cac4[var23 * 7]) {
-                    var19 = (data_ov002_0216cac5 + var23 * 7 + var1.unknown_b_0_)[var20 * 2];
+                    var19 = (data_ov002_0216cac5 + var23 * 7 + var1.gender_b_0_)[var20 * 2];
                     break;
                 }
             }

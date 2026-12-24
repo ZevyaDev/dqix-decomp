@@ -39,13 +39,13 @@ struct Struct_ov000_02180a64_2 {
     int unknown_924_;
     int unknown_928_;
     char unknown_92c_[0x958 - 0x92c];
-    Struct_ov000_02180a64_3 unknown_958_[4];
+    Struct_ov000_02180a64_3 panels_958_[4];
 #if defined(jpn)
     char unknown_1b78_[0x1faa - 0x1b78];
 #else
     char unknown_1a78_[0x1d72 - 0x1a78];
 #endif
-    Struct_ov000_02180a64 unknown_1d72_;
+    Struct_ov000_02180a64 flags_1d72_;
 };
 
 // USA: func_ov000_02180a64
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov000_02180a64(Struct_ov000_02180a64_2* arg0) {
     var0 = 0;
     var1 = 0;
     for (var3 = 0; var3 < 4; var3++) {
-        var2 = &arg0->unknown_958_[arg0->unknown_6c_[var3]];
+        var2 = &arg0->panels_958_[arg0->unknown_6c_[var3]];
         if (var2->unknown_4c_ < 0) continue;
         if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var2)) continue;
         var0++;
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov000_02180a64(Struct_ov000_02180a64_2* arg0) {
     arg0->unknown_914_ = 0;
     arg0->unknown_918_ = 0;
     arg0->unknown_91c_ = 0;
-    arg0->unknown_1d72_.unknown_0_3_ = 0;
-    arg0->unknown_1d72_.unknown_0_4_ = 0;
-    arg0->unknown_1d72_.unknown_0_5_ = 1;
+    arg0->flags_1d72_.unknown_0_3_ = 0;
+    arg0->flags_1d72_.unknown_0_4_ = 0;
+    arg0->flags_1d72_.unknown_0_5_ = 1;
 }

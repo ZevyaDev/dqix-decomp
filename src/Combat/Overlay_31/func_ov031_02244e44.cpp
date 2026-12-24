@@ -47,14 +47,14 @@ struct Struct_ov031_02291e04_4 {
     unsigned short unknown_8_;
 #if defined(jpn)
     unsigned char unknown_a_[6];
-    Struct_ov031_022075a4* unknown_34_;
+    Struct_ov031_022075a4* pHostName_34_;
     unsigned char unknown_14_[4];
     Struct_ov031_02244e44* unknown_18_;
 #else
     unsigned char unknown1_a_[0xe];
     Struct_ov031_02244e44* unknown_18_;
     unsigned char unknown_1c_[0x18];
-    Struct_ov031_022075a4* unknown_34_;
+    Struct_ov031_022075a4* pHostName_34_;
 #endif
 };
 struct Struct_ov031_02244e44_2 {
@@ -134,7 +134,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
             gIsHostLookupMutexUninitialized_ov031_0224c8a4 = 0;
         }
         LockMutex(&data_ov031_02291e50);
-        Struct_ov031_02244e44* var5 = func_ov031_02207440(data_ov031_02291e04.unknown_34_);
+        Struct_ov031_02244e44* var5 = func_ov031_02207440(data_ov031_02291e04.pHostName_34_);
         UnlockMutex(&data_ov031_02291e50);
         if (!var5) { arg0->sessionStep_35_ = 5; break; }
         Struct_ov031_02207230 var6;

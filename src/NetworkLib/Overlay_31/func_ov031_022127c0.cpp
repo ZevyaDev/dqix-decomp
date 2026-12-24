@@ -6,7 +6,7 @@
 
 
 typedef void (*Type_0201282c_2)(void*, int, int);
-struct Struct_ov031_022127c0 { Type_0201282c_2 unknown_0_; };
+struct Struct_ov031_022127c0 { Type_0201282c_2 pCallback_0_; };
 extern Struct_ov031_022127c0* data_ov031_0224e5c0;
 
 extern "C" void func_020c9be0(void);
@@ -15,7 +15,7 @@ extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 // USA: func_ov031_022127c0
 extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
 	if (arg1 == 0) {
-		data_ov031_0224e5c0->unknown_0_(arg0, arg1, arg2);
+		data_ov031_0224e5c0->pCallback_0_(arg0, arg1, arg2);
 		return;
 	}
 	switch (arg1) {
@@ -46,5 +46,5 @@ extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
 		func_020c9be0();
 		break;
 	}
-	data_ov031_0224e5c0->unknown_0_(arg0, arg1, arg2);
+	data_ov031_0224e5c0->pCallback_0_(arg0, arg1, arg2);
 }

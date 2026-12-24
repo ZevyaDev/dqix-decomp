@@ -14,9 +14,9 @@ struct Struct_0201099c {
     unsigned short level_4_0_ : 7;
     unsigned short skillPoints_4_7_ : 9;
     unsigned short unknown_6_;
-    Struct_02082064 unknown_8_;
-    Struct_02082064 unknown_c_;
-    Struct_02082064 unknown_10_;
+    Struct_02082064 strengthAgilityAndResilience_8_;
+    Struct_02082064 deftnessCharmAndMagicalMending_c_;
+    Struct_02082064 magicalMightMaxHPAndMaxMP_10_;
 };
 
 struct LevelEntries_0201099c_2 {

@@ -17,7 +17,7 @@ struct Struct_ov027_021dd118 {
 
 struct Struct_ov027_021dd118_2 {
     unsigned char unknown_0_[0x30];
-    Struct_ov027_021dd118 unknown_30_[4];
+    Struct_ov027_021dd118 cachedRanges_30_[4];
 };
 
 // USA: func_ov027_021dd118
@@ -25,8 +25,8 @@ extern "C" ARM void func_ov027_021dd118(Struct_ov027_021dd118_2* arg0, void* arg
     Struct_ov027_021dd118* var0;
     int var1;
     var1 = DisableIRQInterrupts();
-    Struct_ov027_021dd118* var2 = arg0->unknown_30_;
-    var0 = arg0->unknown_30_ + 4;
+    Struct_ov027_021dd118* var2 = arg0->cachedRanges_30_;
+    var0 = arg0->cachedRanges_30_ + 4;
     for (;;) {
         if (var2 >= var0) {
             func_020c9be0();

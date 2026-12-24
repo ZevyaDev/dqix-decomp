@@ -5,9 +5,9 @@ struct Struct_ov031_02248d8c {
 };
 
 struct Struct_ov031_02290c50_2 {
-    unsigned char unknown_0_;
+    unsigned char cursorIndex_0_;
     unsigned char unknown_1_[3];
-    int unknown_4_;
+    int pChosenButtonPalette_4_;
 };
 
 extern const Struct_ov031_02248d8c gWifiSetupMenuChosenButtonPaletteNumbers_ov031_02248d8c;
@@ -17,6 +17,6 @@ extern "C" void QueueMainBGPaletteCopy_ov031_02234ff8(int, int, int);
 // USA: func_ov031_0222855c
 extern "C" ARM void func_ov031_0222855c() {
     Struct_ov031_02248d8c var0 = gWifiSetupMenuChosenButtonPaletteNumbers_ov031_02248d8c;
-    unsigned char var1 = var0.unknown_0_[data_ov031_02290c50.unknown_0_];
-    QueueMainBGPaletteCopy_ov031_02234ff8(data_ov031_02290c50.unknown_4_, var1, var1);
+    unsigned char var1 = var0.unknown_0_[data_ov031_02290c50.cursorIndex_0_];
+    QueueMainBGPaletteCopy_ov031_02234ff8(data_ov031_02290c50.pChosenButtonPalette_4_, var1, var1);
 }

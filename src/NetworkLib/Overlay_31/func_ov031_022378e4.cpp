@@ -13,7 +13,7 @@ struct Struct_ov031_022378e4 {
 struct Struct_ov031_022378e4_2 {
     unsigned char unknown_0_[0xf00];
     unsigned char unknown_f00_[0x400];
-    Struct_ov031_022378e4 unknown_1300_[16];
+    Struct_ov031_022378e4 connectors_1300_[16];
     Type_ov031_022378e4 unknown_1370_;
     unsigned char unknown_1374_[0x821];
     unsigned char unknown_1b95_;
@@ -66,12 +66,12 @@ extern "C" ARM void func_ov031_022378e4(Struct_ov031_022378e4_4* arg0) {
     do {
         var3 = arg0->unknown_10_[var4];
         if (memcmp(var3->unknown_c_, gUSBConnectorSSID_ov031_02249288, 8) == 0 && (var3->unknown_15_ & 1) != 0) {
-            var6 = var7->unknown_1300_;
+            var6 = var7->connectors_1300_;
             var5 = 0;
             do {
                 if (memcmp(var3->unknown_4_, var6->unknown_0_, 6) == 0) {
                     Type_ov031_022378e4 var9;
-                    if (var7->unknown_1300_[var5].unknown_6_ != 0) {
+                    if (var7->connectors_1300_[var5].unknown_6_ != 0) {
                         break;
                     }
                     var9 = var7->unknown_1370_;

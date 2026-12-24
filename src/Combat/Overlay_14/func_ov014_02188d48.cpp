@@ -35,8 +35,8 @@ struct Struct_ov014_02188d48_3 {
     unsigned short unknown_6_;
     unsigned int unknown_8_0_ : 31;
     unsigned int unknown_b_7_ : 1;
-    Struct_ov014_02188d48* unknown_c_;
-    char* unknown_10_;
+    Struct_ov014_02188d48* pData_c_;
+    char* pStringData_10_;
 };
 
 struct Struct_ov014_02188bfc : public Struct_ov014_02188d48_3 {
@@ -76,17 +76,17 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
             var0 = func_ov014_0218934c(arg0);
             var1 = arg0->unknown_8_0_;
             if (var0 != 0)
-                arg0->unknown_c_ = (Struct_ov014_02188d48*)arg1->Allocate(var0);
+                arg0->pData_c_ = (Struct_ov014_02188d48*)arg1->Allocate(var0);
             else
-                arg0->unknown_c_ = NULL;
+                arg0->pData_c_ = NULL;
             if (var1 != 0)
-                arg0->unknown_10_ = (char*)arg1->Allocate(var1);
+                arg0->pStringData_10_ = (char*)arg1->Allocate(var1);
             else
-                arg0->unknown_10_ = NULL;
-            if (arg0->unknown_c_ != NULL)
-                memcpy(arg0->unknown_c_, (char*)arg2 + 0xc, var0);
-            if (arg0->unknown_10_ != NULL)
-                memcpy(arg0->unknown_10_, (char*)arg2 + (func_ov014_0218934c(arg0) + 0xc), var1);
+                arg0->pStringData_10_ = NULL;
+            if (arg0->pData_c_ != NULL)
+                memcpy(arg0->pData_c_, (char*)arg2 + 0xc, var0);
+            if (arg0->pStringData_10_ != NULL)
+                memcpy(arg0->pStringData_10_, (char*)arg2 + (func_ov014_0218934c(arg0) + 0xc), var1);
             arg0->unknown_b_7_ = true;
         }
         func_ov014_02188b20(arg0, false);
@@ -116,9 +116,9 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
             var6 = func_0206dfb0((int)var5, (unsigned char*)(var5 + 0x8c), 0x79d) != false;
             var7 = GetZone3D_02012fe4();
 
-            var8 = (Struct_ov014_02188d48_2*)(var2.unknown_c_ + var2.unknown_0_);
+            var8 = (Struct_ov014_02188d48_2*)(var2.pData_c_ + var2.unknown_0_);
             var9 = (unsigned short*)(var8 + var2.unknown_2_);
-            var10 = (char**)((char*)var2.unknown_c_ + (((char*)(var9 + var2.unknown_4_) - (char*)var2.unknown_c_ + 3) & ~3));
+            var10 = (char**)((char*)var2.pData_c_ + (((char*)(var9 + var2.unknown_4_) - (char*)var2.pData_c_ + 3) & ~3));
             var11 = var4->unknown_3_4_;
             var13 = var8 + var4->unknown_2_0_;
             var12 = 0;
@@ -132,8 +132,8 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
             var15.unknown_6_ = var11;
             var15.unknown_8_0_ = 0;
             var16 = (char*)arg1->Allocate(func_ov014_0218934c(&var15));
-            var15.unknown_c_ = (Struct_ov014_02188d48*)var16;
-            var15.unknown_10_ = NULL;
+            var15.pData_c_ = (Struct_ov014_02188d48*)var16;
+            var15.pStringData_10_ = NULL;
             if (var16 != NULL) {
                 Struct_ov014_02188d48_2* var18;
                 unsigned short* var19;

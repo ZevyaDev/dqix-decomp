@@ -48,7 +48,7 @@ struct Struct_ov003_021612c0 {
     char unknown_308_[Enum_ov003_021612c0_804 - Enum_ov003_021612c0_776];
     struct MenuLayout_0207fdcc_2* unknown_324_;
     char unknown_328_[Enum_ov003_021612c0_912 - Enum_ov003_021612c0_808];
-    struct YesNoWindow_020e280c* unknown_390_;
+    struct YesNoWindow_020e280c* pYesNoWindow_390_;
     char unknown_394_[Enum_ov003_021612c0_1136 - Enum_ov003_021612c0_916];
     int unknown_470_;
     short unknown_474_;
@@ -67,9 +67,9 @@ extern "C" ARM void func_ov003_021612c0(struct Struct_ov003_021612c0* arg0) {
     ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_308_);
     arg0->unknown_470_ = 0;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
-    if (arg0->unknown_390_ == NULL) {
+    if (arg0->pYesNoWindow_390_ == NULL) {
         return;
     }
     HideMenuLayoutWindow_02080c04(arg0->unknown_324_, arg0->unknown_488_);
-    OpenYesNoWindow_020e280c(arg0->unknown_390_, (void*)-1);
+    OpenYesNoWindow_020e280c(arg0->pYesNoWindow_390_, (void*)-1);
 }

@@ -16,7 +16,7 @@ struct Struct_ov031_0221de00 {
 struct Struct_ov031_0224e6e0_9 {
     int unknown_0_;
     unsigned char unknown_4_[0x10];
-    unsigned char* unknown_14_;
+    unsigned char* pPacketBuffer_14_;
     unsigned char unknown_18_[0x14];
     unsigned int unknown_2c_;
 };
@@ -40,7 +40,7 @@ extern "C" THUMB int func_ov031_0221de00(int arg0, const void* arg1, int arg2) {
     var2.unknown_0_ = 0;
     var2.unknown_4_ = 0;
     var2.unknown_2_ = 0;
-    unsigned char* var3 = gAOSSSession_ov031_0224e6e0.unknown_14_;
+    unsigned char* var3 = gAOSSSession_ov031_0224e6e0.pPacketBuffer_14_;
     Memset_ov031_0221e52c(&var1, 0, 8);
     Memset_ov031_0221e52c(var3, 0, 1500);
     var1.unknown_0_ = 2;

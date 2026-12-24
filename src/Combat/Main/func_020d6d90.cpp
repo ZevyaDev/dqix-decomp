@@ -11,7 +11,7 @@ extern "C" int LoadEffectResourceArchive_020553ec(void* effect, int effectId, vo
 
 struct Struct_020d6d90 {
     unsigned char unknown_0_[0x1ec];
-    struct Struct_020d6d90* unknown_1ec_;
+    struct Struct_020d6d90* pNext_1ec_;
 };
 
 struct Struct_020d6d90_2 { char unknown_0_[12]; };
@@ -59,7 +59,7 @@ extern "C" ARM int func_020d6d90(Struct_020d6d90_3* arg0, const void* arg1, Safe
                 ResetEffectResource_020553ac((struct EffectResource_020553ac*)var7);
                 if (LoadEffectResourceArchive_020553ec(var7, *var3, arg2, var8, var5) != 0) {
                     if (var4 != NULL) {
-                        var4->unknown_1ec_ = var7;
+                        var4->pNext_1ec_ = var7;
                     } else {
                         arg0->unknown_a20_ = var7;
                     }
