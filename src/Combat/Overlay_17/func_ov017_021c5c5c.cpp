@@ -67,7 +67,7 @@ struct Struct_ov017_021c5c5c_6 {
     unsigned int memberFlags_18c_;
 };
 
-extern "C" Struct_ov017_021c5c5c* func_ov017_021b8478(Struct_ov017_021c5c5c_2* battleManager);
+extern "C" Struct_ov017_021c5c5c* func_ov017_021b8478(Struct_ov017_021c5c5c_2* arg0);
 extern "C" Struct_ov017_021c5c5c_6* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);

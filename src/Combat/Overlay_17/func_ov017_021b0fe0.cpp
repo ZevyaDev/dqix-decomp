@@ -32,7 +32,7 @@ extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isF
 extern "C" void func_ov017_021d0e00(int arg0);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void func_ov017_021d25f4(int arg0);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(void* panel);
 
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);

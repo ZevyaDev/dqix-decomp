@@ -72,7 +72,7 @@ static inline Struct_ov023_021e868c* inline_ov003_02172e84(GameState* arg0)
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
-extern "C" Struct_ov023_021e868c_2* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov023_021e868c_2* func_02053c6c(unsigned char* arg0);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
 #if defined(jpn)

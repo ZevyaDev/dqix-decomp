@@ -9,7 +9,7 @@
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" void* GetMessageWindow_020421a0(void);
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" int IsQueueEmpty_02046b08(void** queue);

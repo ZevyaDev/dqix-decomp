@@ -9,7 +9,7 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void SendCombatantCellsOrRequest_ov017_021c812c(int recipientIndex, int isRequest);
 extern "C" void SetCombatantCell_02049390(unsigned char* combatant, unsigned char cell);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
 struct Struct_ov017_021c82bc {

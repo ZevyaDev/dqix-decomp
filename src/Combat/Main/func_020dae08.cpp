@@ -10,8 +10,8 @@
 #endif
 
 extern "C" void DestroyRoomSelectMenu_ov003_0217db88(void);
-extern "C" int func_020a1e54(int isPreviousReloaded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" int func_020a1e54(int arg0);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern int gMainHeap_02114e20;
 extern "C" void LoadFileTables_020a0c0c(void);
 

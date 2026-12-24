@@ -32,7 +32,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_020a1df8(int overlayEntry);
+extern "C" void func_020a1df8(int arg0);
 extern "C" void func_020daeb0(void* arg0);
 
 struct Struct_02018300_3;
