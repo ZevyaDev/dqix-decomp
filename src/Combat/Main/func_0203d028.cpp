@@ -20,7 +20,6 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 
 #if defined(jpn)
 #define func_020daf90 func_020dc998
-#define func_0203e8f8 func_0203edf4
 #define data_020efdc4 data_020efcdc
 #define data_020efdda data_020efcf2
 #define data_020efde9 data_020efd01
@@ -170,7 +169,7 @@ extern "C" void func_0203f02c(struct Struct_0203d028_14* arg0, int arg1, int arg
 
 extern "C" void SetNPCSpriteAnimation_0203f138(void* sprite, int animationIndex);
 
-extern "C" void func_0203e8f8(void* arg0, void* arg1, void* arg2);
+extern "C" void RenderGameObjectToNPCSprite_0203e8f8(void* unused, void* npc, void* allocator);
 
 struct TextureVRAMArea_0203d028;
 
@@ -471,7 +470,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
 
                     SafeAllocator* renderAllocator = &inline_02021578(gameResources, 8);
                     renderAllocator->Reset();
-                    func_0203e8f8(npcManager, npc, renderAllocator);
+                    RenderGameObjectToNPCSprite_0203e8f8(npcManager, npc, renderAllocator);
 
                     npc->pGameObject_1c_ = 0;
                     SafeAllocator* memberSourceAllocator = &inline_02021578(gameResources, 3);
