@@ -103,7 +103,7 @@ struct Struct_ov024_021fefc2 {
 };
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int func_ov024_021e6798(GameObject* arg0);

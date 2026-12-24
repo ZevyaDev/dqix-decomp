@@ -57,7 +57,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int func_0206e558(void* arg0);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" void func_020a8170(Struct_020a8170* arg0);
 extern "C" void func_020a818c(void* arg0, SafeAllocator* arg1);

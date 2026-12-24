@@ -27,8 +27,8 @@ extern "C" void func_0207dba8(void* arg0);
 extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
 extern "C" void func_ov000_0215fb04(void* arg0, int arg1);
 extern "C" void func_ov017_02192654(int arg0, int arg1, int arg2);
-extern "C" void* func_ov017_021b8468(void* battleManager);
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" void* func_ov017_021b8468(void* arg0);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);

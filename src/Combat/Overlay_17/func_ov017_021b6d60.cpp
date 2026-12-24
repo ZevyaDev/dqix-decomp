@@ -23,7 +23,7 @@ struct Struct_ov017_021b6d60 {
 };
 
 extern "C" void InitPattyMember_02086404(void* pattyMember);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" short* GetAppearance_02052e2c(struct Struct_02052e2c* gameObject);
 extern "C" void BuildPattyMember_020830cc(void* memberData, void* pattyMember);
 extern "C" int GetResources_0200fb8c(int* gameState);

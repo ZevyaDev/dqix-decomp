@@ -48,7 +48,7 @@ void func_ov000_0215c758(void* arg0, short* arg1, int arg2, int arg3, short* arg
 short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, unsigned long long* resultFlags, int action, int isCriticalHit, int defeatFlags);
 int GetEnemyLevel_ov000_02159dbc(void* battle, int combatantIndex);
 Struct_ov000_0215a23c_3* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-Struct_ov000_0215a23c_2* func_02053c6c(Struct_ov000_0215a23c_3* gameObject);
+Struct_ov000_0215a23c_2* func_02053c6c(Struct_ov000_0215a23c_3* arg0);
 }
 
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);

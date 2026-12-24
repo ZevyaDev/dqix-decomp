@@ -68,14 +68,14 @@ extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" void* func_0202ae18();
 extern "C" void SaveMainBGControl_02074af4(void* save);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" void func_020426bc(const char* text, char* outGlyphIndices, int);
+extern "C" void func_020426bc(const char* arg0, char* arg1, int);
 extern "C" void func_ov008_021843f8(void* arg0);
 extern "C" void func_ov017_021d1014(signed char arg0, int, int);
 extern "C" void SendBattleRecords_ov017_021d1118(signed char recipientIndex, int, int, int);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" void func_ov008_02189228(void* arg0);
-extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov005_0215840c_2* func_02053c6c(unsigned char* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 
 struct Struct_ov008_02188f5c_3
