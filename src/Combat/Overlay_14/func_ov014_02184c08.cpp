@@ -7,28 +7,28 @@ extern "C" struct Struct_02097054_6* func_02097224(struct Struct_02097054_5* arg
 
 struct Vector3i;
 
-// USA: func_ov014_02184c08
-extern "C" ARM void func_ov014_02184c08(unsigned char* arg0) {
-    void* var0 = *(void**)(arg0 + 0x48);
-    if (var0 == NULL) return;
-    struct Struct_02097054_6* var1 = func_02097224((struct Struct_02097054_5*)(arg0 + 0xc), *(short*)((char*)var0 + 0xc));
-    if (var1 == NULL) return;
+// USA: PlaceMonsterModel_ov014_02184c08
+extern "C" ARM void PlaceMonsterModel_ov014_02184c08(unsigned char* monsterPage) {
+    void* monsterListItem = *(void**)(monsterPage + 0x48);
+    if (monsterListItem == NULL) return;
+    struct Struct_02097054_6* monsterInfo = func_02097224((struct Struct_02097054_5*)(monsterPage + 0xc), *(short*)((char*)monsterListItem + 0xc));
+    if (monsterInfo == NULL) return;
 
-    int var2[3];
-    int var3[3];
-    int var4[3];
+    int position[3];
+    int rotation[3];
+    int scale[3];
 
-    var2[0] = (int)(4096.0f * *(float*)((char*)var1 + 0x10));
-    var2[1] = (int)(4096.0f * *(float*)((char*)var1 + 0x14));
-    var2[2] = (int)(4096.0f * *(float*)((char*)var1 + 0x18));
-    var3[0] = 0;
-    var3[1] = (int)(4096.0f * *(float*)((char*)var1 + 0x1c));
-    var3[2] = 0;
-    var4[0] = (int)(4096.0f * *(float*)((char*)var1 + 0x20));
-    var4[1] = (int)(4096.0f * *(float*)((char*)var1 + 0x24));
-    var4[2] = (int)(4096.0f * *(float*)((char*)var1 + 0x28));
+    position[0] = (int)(4096.0f * *(float*)((char*)monsterInfo + 0x10));
+    position[1] = (int)(4096.0f * *(float*)((char*)monsterInfo + 0x14));
+    position[2] = (int)(4096.0f * *(float*)((char*)monsterInfo + 0x18));
+    rotation[0] = 0;
+    rotation[1] = (int)(4096.0f * *(float*)((char*)monsterInfo + 0x1c));
+    rotation[2] = 0;
+    scale[0] = (int)(4096.0f * *(float*)((char*)monsterInfo + 0x20));
+    scale[1] = (int)(4096.0f * *(float*)((char*)monsterInfo + 0x24));
+    scale[2] = (int)(4096.0f * *(float*)((char*)monsterInfo + 0x28));
 
-    *(Vector3i*)((int*)(*(char**)(arg0 + 0x40) + 0x44)) = *(Vector3i const*)var2;
-    *(Vector3i*)((int*)(*(char**)(arg0 + 0x40) + 0x50)) = *(Vector3i const*)var3;
-    ((Object3D*)(*(unsigned char**)(arg0 + 0x40)))->SetScale((Vector3i const*)var4);
+    *(Vector3i*)((int*)(*(char**)(monsterPage + 0x40) + 0x44)) = *(Vector3i const*)position;
+    *(Vector3i*)((int*)(*(char**)(monsterPage + 0x40) + 0x50)) = *(Vector3i const*)rotation;
+    ((Object3D*)(*(unsigned char**)(monsterPage + 0x40)))->SetScale((Vector3i const*)scale);
 }

@@ -2,7 +2,7 @@
 #include "Filesystem/BackgroundLoader.h"
 
 struct Struct_ov014_021845ec;
-extern "C" void func_ov014_02188d10(Struct_ov014_021845ec* arg0);
+extern "C" void ResetMonsterHauntsLoad_ov014_02188d10(Struct_ov014_021845ec* monsterHaunts);
 
 // USA: func_ov014_02184d08
 extern "C" ARM void func_ov014_02184d08(char* arg0) {
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov014_02184d08(char* arg0) {
                 ((short*)(arg0 + 0x86))[var3] = -1;
             }
         }
-        func_ov014_02188d10((Struct_ov014_021845ec*)(arg0 + 0x1c));
+        ResetMonsterHauntsLoad_ov014_02188d10((Struct_ov014_021845ec*)(arg0 + 0x1c));
         *(unsigned char*)(arg0 + 0x7f) = 0;
     }
     unsigned char var5 = *(unsigned char*)(arg0 + 0x81);

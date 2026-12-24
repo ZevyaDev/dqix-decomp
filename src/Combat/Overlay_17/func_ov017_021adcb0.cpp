@@ -97,7 +97,7 @@ extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
 extern "C" void SetFacing_02033834(Struct_02033834_2* object, int angle);
 extern "C" int* func_0202ae18(void);
-extern "C" unsigned char* func_020177a8(unsigned char* arg0, int arg1);
+extern "C" unsigned char* GetChest_020177a8(unsigned char* zone, int index);
 extern "C" Container* func_02094d5c(Struct_02015ef4_3* arg0, int arg1);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -178,7 +178,7 @@ extern "C" ARM void func_ov017_021adcb0(Struct_ov017_021adcb0_4* arg0) {
         *(unsigned short*)((char*)var6 + 0xb2) = 0;
         SetFacing_02033834((Struct_02033834_2*)var6, arg0->unknown_10_);
         int* var11 = func_0202ae18();
-        Struct_ov017_021adcb0_2* var12 = (Struct_ov017_021adcb0_2*)func_020177a8(var2, arg0->unknown_a_);
+        Struct_ov017_021adcb0_2* var12 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
         Container* var13 = NULL;
         if (var12) {
             if (arg0->unknown_20_) {
@@ -292,7 +292,7 @@ extern "C" ARM void func_ov017_021adcb0(Struct_ov017_021adcb0_4* arg0) {
         }
     } else if (arg0->unknown_9_ == 1) {
         if (var6->obj3D_.normalizedAnimationTime_ >= 0x666) {
-            Struct_ov017_021adcb0_2* var31 = (Struct_ov017_021adcb0_2*)func_020177a8(var2, arg0->unknown_a_);
+            Struct_ov017_021adcb0_2* var31 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
             if (var31) {
                 if (var31->unknown_17_ == 2 || var31->unknown_17_ == 1) {
                     func_02015a98((Struct_02015a98*)var31, var6->obj3D_.unknown_4_, 1, 1);
@@ -325,7 +325,7 @@ extern "C" ARM void func_ov017_021adcb0(Struct_ov017_021adcb0_4* arg0) {
         }
     } else if (arg0->unknown_9_ == 4) {
         var2 = GetZone3D_02012fe4();
-        Struct_ov017_021adcb0_2* var34 = (Struct_ov017_021adcb0_2*)func_020177a8(var2, arg0->unknown_a_);
+        Struct_ov017_021adcb0_2* var34 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
         if (var34) {
             char* var35 = *(char**)((char*)var1 + Enum_ov017_021adcb0_96);
             memset(var35, 0, Enum_ov017_021adcb0_2400);
@@ -376,7 +376,7 @@ extern "C" ARM void func_ov017_021adcb0(Struct_ov017_021adcb0_4* arg0) {
 #endif
             }
         }
-        Struct_ov017_021adcb0_2* var42 = (Struct_ov017_021adcb0_2*)func_020177a8(var2, arg0->unknown_a_);
+        Struct_ov017_021adcb0_2* var42 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
         if (var42) {
             LootableContainerManager* var43 = LootableContainerManager::GetMainInstance();
             unsigned short var44 = 0;
@@ -436,7 +436,7 @@ extern "C" ARM void func_ov017_021adcb0(Struct_ov017_021adcb0_4* arg0) {
     } else if (arg0->unknown_9_ == 6) {
         Struct_ov017_021adcb0_3* var51 = (Struct_ov017_021adcb0_3*)var7->unknown_ptr_array_3afc[0x2c];
         if (var51->unknown_2_ == 0) {
-            Struct_ov017_021adcb0_2* var52 = (Struct_ov017_021adcb0_2*)func_020177a8(var2, arg0->unknown_a_);
+            Struct_ov017_021adcb0_2* var52 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
             if (var52) {
                 var52->unknown_16_ = 0;
             }

@@ -81,7 +81,7 @@ struct Struct_ov025_021db8d8_6 {
 
 extern "C" struct Struct_ov025_021db8d8_3* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" void* func_ov000_02160f60(void*);
-extern "C" unsigned int func_02049444(unsigned char*);
+extern "C" unsigned int GetCombatantPathCellCount_02049444(unsigned char*);
 extern "C" int GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov025_021db8d8(struct Struct_ov025_021db8d8_6* arg0) {
         var17 = var15->unknown_14_->unknown_e_;
     }
     int var18 = 0;
-    if (var16 && func_02049444((unsigned char*)var16)) {
+    if (var16 && GetCombatantPathCellCount_02049444((unsigned char*)var16)) {
         var18 = 1;
     }
     int var19 = 0;
@@ -194,7 +194,7 @@ extern "C" ARM void func_ov025_021db8d8(struct Struct_ov025_021db8d8_6* arg0) {
             int var29;
             for (int var30 = 0; var30 < var28; var30++) {
                 GameObject* var31 = var8->GetCombatantByIndex(var27[var30]);
-                if (var31 && func_02049444((unsigned char*)var31) >= 5) {
+                if (var31 && GetCombatantPathCellCount_02049444((unsigned char*)var31) >= 5) {
                     var29 = 1;
                     goto checked;
                 }

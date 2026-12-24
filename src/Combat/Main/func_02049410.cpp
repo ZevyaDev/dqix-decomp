@@ -3,13 +3,13 @@
 
 struct Struct_02049410 {
     char unknown_0_[0x13c];
-    char* unknown_13c_;
+    char* pBattleState_13c_;
 };
 
-// USA: func_02049410
-extern "C" ARM void func_02049410(struct Struct_02049410* arg0, void* arg1, int arg2) {
-    if (arg0->unknown_13c_ == NULL) return;
-    if ((unsigned int)arg2 >= 0x10) return;
-    memcpy(arg0->unknown_13c_ + 0x24, arg1, arg2);
-    arg0->unknown_13c_[0x34] = (char)arg2;
+// USA: SetCombatantPath_02049410
+extern "C" ARM void SetCombatantPath_02049410(struct Struct_02049410* combatant, void* path, int pathCellCount) {
+    if (combatant->pBattleState_13c_ == NULL) return;
+    if ((unsigned int)pathCellCount >= 0x10) return;
+    memcpy(combatant->pBattleState_13c_ + 0x24, path, pathCellCount);
+    combatant->pBattleState_13c_[0x34] = (char)pathCellCount;
 }

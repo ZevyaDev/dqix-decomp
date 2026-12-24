@@ -81,7 +81,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void StopJingle_0209c7fc(void* manager);
 extern "C" void StopJingleAndResumeMusic_0209c73c(Struct_02109bf4_5* manager);
-extern "C" void func_02048994(void);
+extern "C" void ClearActionLine_02048994(void);
 
 extern int gMusicManager_02109bf4;
 
@@ -192,7 +192,7 @@ extern "C" ARM int func_ov025_021dc940(Struct_ov025_021dc940_5* arg0) {
     } else {
         StopJingleAndResumeMusic_0209c73c((Struct_02109bf4_5*)&gMusicManager_02109bf4);
     }
-    func_02048994();
+    ClearActionLine_02048994();
     return 1;
 }
 

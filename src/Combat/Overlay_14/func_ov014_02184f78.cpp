@@ -3,16 +3,16 @@
 
 struct Struct_ov014_02184f78 {
     Struct_ov014_02184f78* unknown_0_;
-    const char* unknown_4_;
+    const char* pModelName_4_;
     const char* unknown_8_;
-    short unknown_c_;
+    short monsterId_c_;
     char unknown_e_[4];
     signed char unknown_12_;
     unsigned char unknown_13_0_ : 1;
-    unsigned char unknown_13_1_ : 1;
+    unsigned char isDefeated_13_1_ : 1;
     unsigned char unknown_13_2_ : 6;
     char unknown_14_[6];
-    short unknown_1a_;
+    short monsterListId_1a_;
     char unknown_1c_[4];
 };
 
@@ -30,39 +30,39 @@ struct Struct_ov014_021845ec {
 
 struct Struct_ov014_02184dcc {
     char unknown_0_[0x1c];
-    Struct_ov014_021845ec unknown_1c_;
+    Struct_ov014_021845ec monsterHaunts_1c_;
     char unknown_3c_[0x48 - 0x3c];
     Struct_ov014_02184f78* unknown_48_;
     Struct_ov014_02184f78* unknown_4c_;
-    Struct_020a95a4_5* unknown_50_;
+    Struct_020a95a4_5* pMonsterListEntry_50_;
     Struct_020a95a4_5* unknown_54_;
     void* unknown_58_;
     void* unknown_5c_;
-    char* unknown_60_[2];
-    char* unknown_68_;
+    char* pDropItemNames_60_[2];
+    char* pText_68_;
     int unknown_6c_;
     int unknown_70_;
-    int unknown_74_;
+    int animationIndex_74_;
     int unknown_78_;
     unsigned char unknown_7c_;
     unsigned char unknown_7d_;
     unsigned char unknown_7e_;
-    unsigned char unknown_7f_;
-    unsigned char unknown_80_;
-    unsigned char unknown_81_;
+    unsigned char step_7f_;
+    unsigned char textPage_80_;
+    unsigned char flags_81_;
     unsigned char unknown_82_0_ : 1;
     unsigned char unknown_82_1_ : 1;
-    unsigned char unknown_82_2_ : 1;
-    unsigned char unknown_82_3_ : 1;
+    unsigned char isNewMonster_82_2_ : 1;
+    unsigned char isFirstLoad_82_3_ : 1;
     unsigned char unknown_82_4_ : 4;
     short unknown_84_;
-    short unknown_86_[5];
+    short loadTaskIds_86_[5];
     unsigned char unknown_90_[3];
-    unsigned char unknown_93_;
-    unsigned char unknown_94_;
+    unsigned char isButtonIconPending_93_;
+    unsigned char isButtonIconShown_94_;
 };
 
-extern "C" bool func_ov014_02188d10(Struct_ov014_021845ec* arg0);
+extern "C" bool ResetMonsterHauntsLoad_ov014_02188d10(Struct_ov014_021845ec* monsterHaunts);
 
 // USA: func_ov014_02184f78
 extern "C" ARM void func_ov014_02184f78(Struct_ov014_02184dcc* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2, bool arg3) {
@@ -79,36 +79,36 @@ extern "C" ARM void func_ov014_02184f78(Struct_ov014_02184dcc* arg0, Struct_ov01
         arg0->unknown_6c_ = -1;
     }
     for (int var1 = 0; var1 < 5; var1++) {
-        short var2 = arg0->unknown_86_[var1];
+        short var2 = arg0->loadTaskIds_86_[var1];
         if (var2 >= 0) {
             BackgroundLoader::GetInstance()->RemoveTask(var2);
-            arg0->unknown_86_[var1] = -1;
+            arg0->loadTaskIds_86_[var1] = -1;
         }
     }
-    func_ov014_02188d10(&arg0->unknown_1c_);
-    arg0->unknown_7f_ = 0;
-    arg0->unknown_80_ = 0;
+    ResetMonsterHauntsLoad_ov014_02188d10(&arg0->monsterHaunts_1c_);
+    arg0->step_7f_ = 0;
+    arg0->textPage_80_ = 0;
     arg0->unknown_48_ = arg1;
-    arg0->unknown_50_ = arg2;
-    arg0->unknown_60_[0][0] = '\0';
-    arg0->unknown_60_[1][0] = '\0';
-    arg0->unknown_68_[0] = '\0';
-    arg0->unknown_81_ |= 1;
-    arg0->unknown_81_ &= ~8;
-    arg0->unknown_82_2_ = arg3;
-    if (!arg0->unknown_48_->unknown_13_1_) {
-        arg0->unknown_81_ &= ~1;
-        arg0->unknown_81_ |= 0x10;
-        arg0->unknown_81_ &= ~4;
-        arg0->unknown_93_ = false;
+    arg0->pMonsterListEntry_50_ = arg2;
+    arg0->pDropItemNames_60_[0][0] = '\0';
+    arg0->pDropItemNames_60_[1][0] = '\0';
+    arg0->pText_68_[0] = '\0';
+    arg0->flags_81_ |= 1;
+    arg0->flags_81_ &= ~8;
+    arg0->isNewMonster_82_2_ = arg3;
+    if (!arg0->unknown_48_->isDefeated_13_1_) {
+        arg0->flags_81_ &= ~1;
+        arg0->flags_81_ |= 0x10;
+        arg0->flags_81_ &= ~4;
+        arg0->isButtonIconPending_93_ = false;
         return;
     }
 
-    arg0->unknown_81_ &= ~0x10;
+    arg0->flags_81_ &= ~0x10;
     if (arg0->unknown_70_ >= 0) {
         var0->RemoveTask(arg0->unknown_70_);
         arg0->unknown_70_ = -1;
     }
     arg0->unknown_7e_ = 0;
-    arg0->unknown_93_ = true;
+    arg0->isButtonIconPending_93_ = true;
 }
