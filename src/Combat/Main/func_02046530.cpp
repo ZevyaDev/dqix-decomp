@@ -76,7 +76,7 @@ extern "C" ARM int func_02046530(MessageWindow_02021b84* arg0, const char* arg1,
                             var14 = true;
                         }
                     }
-                    if ((arg0->unknown_195b_ & 0x80) || var14) {
+                    if ((arg0->messageFlags_195b_ & 0x80) || var14) {
                         if (var14) {
                             for (unsigned char var15 = 0; var15 < 9; var15++) {
                                 func_02046458(data_020e8406[var15], data_020e8418[var15], data_020e83e9[var15], var8,
@@ -89,7 +89,7 @@ extern "C" ARM int func_02046530(MessageWindow_02021b84* arg0, const char* arg1,
                                               var13, var2, var9, 16, 16);
                             }
                         }
-                    } else if (arg0->unknown_195b_ & 2) {
+                    } else if (arg0->messageFlags_195b_ & 2) {
                         var11 = true;
                         func_02046458(1, 1, 1, var8, var13, var2, var9, 16, 16);
                         func_02046458(0, 0, 0xf, var8, var13, var2, var9, 16, 16);

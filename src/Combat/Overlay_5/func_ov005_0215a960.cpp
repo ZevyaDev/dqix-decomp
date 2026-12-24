@@ -24,7 +24,7 @@ extern "C" void UpdateMessageWindowGraphics_020439b0(MessageWindow_02021b84* win
 extern "C" ARM void func_ov005_0215a960(Struct_ov005_02153954* arg0) {
     MessageWindow_02021b84* var0 = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
 #if !defined(jpn)
-    var0->unknown_195b_ &= ~0x80;
+    var0->messageFlags_195b_ &= ~0x80;
 #endif
     for (int var1 = 0; var1 < 20; var1++) {
         for (int var2 = 0; var2 < 3; var2++)
@@ -51,11 +51,11 @@ extern "C" ARM void func_ov005_0215a960(Struct_ov005_02153954* arg0) {
         if (var4 == 9) {
             UpdateMessageWindowGraphics_020439b0(var0, 0);
 #if !defined(jpn)
-            var0->unknown_195b_ |= 0x80;
+            var0->messageFlags_195b_ |= 0x80;
 #endif
         }
     }
 #if !defined(jpn)
-    var0->unknown_195b_ &= ~0x80;
+    var0->messageFlags_195b_ &= ~0x80;
 #endif
 }

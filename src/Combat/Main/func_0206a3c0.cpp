@@ -22,7 +22,7 @@ extern const unsigned short data_020e884a[];
 struct NPCManager_0203dce4_2;
 struct NPC_0203de84_2;
 struct SoundEffectManager_02108760;
-struct Struct_0203de84 { int unknown_0_[3]; };
+struct Struct_0203de84 { int coordinates_0_[3]; };
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c();
 extern "C" NPC_0203dce4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
@@ -105,7 +105,7 @@ extern "C" ARM const char* func_0206a3c0(Struct_0206a3c0_2* arg0, const char* ar
         var3 = *(Struct_0203de84*)&var1->obj3D_.position_;
         GetNPCPosition_020406f8(&var5, (NPC_0203de84_2*)var2);
         var4 = var5;
-        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.unknown_0_[0] - var4.unknown_0_[0], var3.unknown_0_[2] - var4.unknown_0_[2]));
+        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.coordinates_0_[0] - var4.coordinates_0_[0], var3.coordinates_0_[2] - var4.coordinates_0_[2]));
         arg0->unknown_1000_.unknown_9b6_ = 1;
     }
     arg0->unknown_1000_.unknown_959_ = 0;

@@ -23,7 +23,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
         return;
     }
     ReleaseMessageTextGlyphs_0206b104(arg0);
-    memset(var0->unknown_4c_, 0, 0x140);
+    memset(var0->pGlyphCodes_4c_, 0, 0x140);
     memset(var0->unknown_1c_, 0, 0x140);
     var0->unknown_24_ = var2;
     var0->unknown_20_ = var2;

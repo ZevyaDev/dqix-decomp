@@ -16,7 +16,7 @@ struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
 
 struct Struct_0203de84 {
-    unsigned int unknown_0_[3];
+    unsigned int coordinates_0_[3];
 };
 
 struct Struct_020406f8 {
@@ -62,9 +62,9 @@ extern "C" ARM int func_0203e524(struct NPCManager_0203dce4_2* arg0, struct Posi
             struct Struct_0203de84 var6;
             var1 = *(unsigned char*)var4;
             GetNPCPosition_020406f8(&var6, (struct NPC_0203de84_2*)var3);
-            arg2->unknown_0_ = (short)((int)var6.unknown_0_[0] >> 4);
-            arg2->unknown_2_ = (short)((int)var6.unknown_0_[1] >> 4);
-            arg2->unknown_4_ = (short)((int)var6.unknown_0_[2] >> 4);
+            arg2->unknown_0_ = (short)((int)var6.coordinates_0_[0] >> 4);
+            arg2->unknown_2_ = (short)((int)var6.coordinates_0_[1] >> 4);
+            arg2->unknown_4_ = (short)((int)var6.coordinates_0_[2] >> 4);
         }
     }
     return var1;

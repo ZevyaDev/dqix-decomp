@@ -47,13 +47,13 @@ extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* arg0, unsign
                 bool var8 = false;
                 if (arg0->unknown_19cc_ == 0) {
                     memset(var5, 0, 0x80);
-                    if (arg0->unknown_195b_ & 0x80) {
+                    if (arg0->messageFlags_195b_ & 0x80) {
                         var8 = true;
                         for (unsigned char var9 = 0; var9 < 5; var9++) {
                             DrawGlyphToBuffer_02045864(data_020e7aa6[var9], data_020e7ab0[var9], arg2, var5, 16, 16,
                                           data_020e7a8c[var9], arg3);
                         }
-                    } else if (arg0->unknown_195b_ & 2) {
+                    } else if (arg0->messageFlags_195b_ & 2) {
                         var7 = true;
                         DrawGlyphToBuffer_02045864(2, 2, arg2, var5, 16, 16, 1, arg3);
                         DrawGlyphToBuffer_02045864(1, 1, arg2, var5, 16, 16, 0xf, arg3);

@@ -22,13 +22,13 @@ extern "C" ARM void func_0206c570(void* arg0, const char* arg1) {
         var0->unknown_24_ = var2;
         var0->unknown_20_ = var2;
     }
-    memset(var0->unknown_4c_, 0, 0x140);
+    memset(var0->pGlyphCodes_4c_, 0, 0x140);
     memset(var0->unknown_1c_, 0, 0x140);
     func_0206aa28(arg0);
 }
 #else
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 extern "C" void func_0206aa28(void* arg0);
 extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
