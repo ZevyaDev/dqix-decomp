@@ -97,7 +97,7 @@ extern float data_ov024_021fe860[];
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" int func_ov000_0215fd24(int arg0, int arg1);
+extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int unused, int index);
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 static inline int inline_ov024_021df924() { return *GetZone3D_02012fe4(); }
 extern "C" int func_ov024_021df71c(Struct_ov024_021df924_11* arg0, unsigned short arg1, int arg2, unsigned short* arg3, unsigned short* arg4, unsigned short* arg5);
@@ -151,7 +151,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
         var12 = 0;
         int var16 = 0;
         void* var17 = func_0202ae18();
-        if (arg0->unknown_10_->unknown_8e4a_ == 0 && IsNotLocalWirelessGuest_0202c508(var17) && func_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
+        if (arg0->unknown_10_->unknown_8e4a_ == 0 && IsNotLocalWirelessGuest_0202c508(var17) && IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
             var16 = func_ov024_021df71c(var1, inline_ov024_021df924(), var15 != 0, &var10, &var12, &var11);
         }
         if (((Struct_ov024_021df924_7*)var1->currentStats_)->unknown_3d_ != 0 && !var16) continue;
@@ -172,7 +172,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
         arg0->unknown_4_->unknown_4_ = *var5;
         var3 = 1;
         ((Struct_ov024_021df924_7*)var1->currentStats_)->unknown_3d_ = var15 + 1;
-        if (func_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
+        if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)arg0->unknown_10_, arg1)) {
             char* var20 = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
             char* var21 = var20 + 0xd0;
             char* var22 = var20 + 0xe8;
