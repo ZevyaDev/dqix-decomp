@@ -109,11 +109,11 @@ extern "C" void func_ov017_021d360c(int arg0, unsigned char arg1, int arg2, stru
 struct Struct_ov010_02184354_2 {
     unsigned short currentZoneID_0_;
     unsigned char unknown_2_[6];
-    struct Struct_ov010_02184354_3* pCurrentMap_8_;
+    struct Struct_ov010_02184354_3* pMapRecord_8_;
 };
 struct Struct_ov010_02184354_3 {
     unsigned char unknown_0_[0xc];
-    unsigned char mapType_c_0_ : 4;
+    unsigned char zoneType_c_0_ : 4;
     unsigned char unknown_c_4_ : 4;
     unsigned char unknown_d_;
     unsigned char unknown_e_0_ : 6;
@@ -229,7 +229,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
             EndPitfallTask_ov010_021842d8((struct Struct_ov010_021842d8*)taskData);
             return 1;
         }
-        struct Struct_ov010_02184354_3* currentMap = zone->pCurrentMap_8_;
+        struct Struct_ov010_02184354_3* currentMap = zone->pMapRecord_8_;
         if (currentMap == NULL) {
             EndPitfallTask_ov010_021842d8((struct Struct_ov010_021842d8*)taskData);
             return 1;
@@ -237,7 +237,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
 
         unsigned char isDiggingAllowed = 1;
         taskData->isDiggingAllowed_1_ = isDiggingAllowed;
-        if (currentMap->mapType_c_0_ == 0) {
+        if (currentMap->zoneType_c_0_ == 0) {
             void* groundAttributes = func_02033fa0(member);
             if (groundAttributes != NULL) {
                 struct Struct_02095924_2* mapList = (struct Struct_02095924_2*)func_02011584(gameState);
@@ -248,7 +248,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
                 }
             }
         } else {
-            struct Struct_ov010_02184354_3* currentMap = zone->pCurrentMap_8_;
+            struct Struct_ov010_02184354_3* currentMap = zone->pMapRecord_8_;
             if (currentMap != NULL) {
                 if (currentMap->isPitfallAllowed_e_6_ == 0) isDiggingAllowed = 0;
                 taskData->isDiggingAllowed_1_ = isDiggingAllowed;

@@ -49,7 +49,7 @@ struct Struct_ov003_02166a90_6 {
 };
 struct Struct_ov003_02166a90_7 {
     unsigned char unknown_0_[0x568];
-    short ownerIndex_568_;
+    short objectIndex_568_;
 };
 struct Struct_ov003_02166a90 {
     Object3D unknown_0_;
@@ -123,7 +123,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
     }
     GameState* gameState = GameState::GetInstance();
     GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);
-    unsigned short* zone3D = (unsigned short*)GetZone3D_02012fe4();
+    unsigned short* zone = (unsigned short*)GetZone3D_02012fe4();
     if (menu->step_4bc_ == 0) {
         int freeIndex = -1;
         for (int i = 3; i >= 0; i--) {
@@ -149,7 +149,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
         if (memberData == 0) {
             memberData = (Struct_ov003_02166a90_7*)FindFreePartyMemberData_02010954((char*)gameState);
         }
-        memberData->ownerIndex_568_ = menu->memberIndex_4a2_;
+        memberData->objectIndex_568_ = menu->memberIndex_4a2_;
         func_02086380((unsigned char*)memberData);
         BuildPartyMemberData_02082d6c((PartyMemberData_02082d6c*)memberData, (PattyMember_02082d6c_2*)pattyMember);
         CreatePartyMemberObject_ov017_0218f064(gameResources, menu->memberIndex_4a2_, 0x1000, 1, 0);
@@ -157,7 +157,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
         if (companion == 0) {
             return 0;
         }
-        companion->obj3D_.SetField06(*zone3D);
+        companion->obj3D_.SetField06(*zone);
         gameState->GetProtagonist();
         companion->obj3D_.position_ = gPartyMemberSpawnPositions_ov003_0217f4b8[menu->memberIndex_4a2_ - 1];
         SetFacingInstantly_02033874((Struct_02033834*)companion, 0x323d);

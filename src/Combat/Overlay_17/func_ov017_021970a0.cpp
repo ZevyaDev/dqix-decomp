@@ -12,7 +12,7 @@
 
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" void* func_02053c6c(unsigned char* arg0);
+extern "C" void* func_02053c6c(unsigned char* gameObject);
 extern "C" int func_02032370(int arg0);
 
 struct Struct_ov017_021970a0 {
@@ -22,7 +22,7 @@ struct Struct_ov017_021970a0 {
 };
 
 struct Struct_ov017_021970a0_2 {
-    unsigned int unknown_0_0_ : 10;
+    unsigned int deftness_0_0_ : 10;
     unsigned int unknown_1_2_ : 22;
 };
 
@@ -32,7 +32,7 @@ extern "C" ARM int RollSurpriseSide_ov017_021970a0(int surpriseSide) {
     GetBTRandom();
     struct Struct_ov017_021970a0* party = (struct Struct_ov017_021970a0*)GetParty_02010828(gameState);
 
-    int var2 = 0;
+    int highestDeftness = 0;
     for (int i = 0; i < party->memberCount_f7c_; i++) {
         GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, party->memberObjectIndices_f78_[i]);
         if (partyMember == NULL) continue;
@@ -40,13 +40,13 @@ extern "C" ARM int RollSurpriseSide_ov017_021970a0(int surpriseSide) {
         if (*status & 1) continue;
         void* memberData = func_02053c6c((unsigned char*)partyMember);
         if (memberData == NULL) continue;
-        unsigned int var7 = ((struct Struct_ov017_021970a0_2*)((char*)memberData + 4))->unknown_0_0_;
-        if (var2 < var7) var2 = var7;
+        unsigned int deftness = ((struct Struct_ov017_021970a0_2*)((char*)memberData + 4))->deftness_0_0_;
+        if (highestDeftness < deftness) highestDeftness = deftness;
     }
 
     if (surpriseSide != 2) {
         float partyBonus = (surpriseSide == 1) ? 10.0f : 0.0f;
-        float partyChance = 2.0f + 0.05f * (float)var2 + partyBonus;
+        float partyChance = 2.0f + 0.05f * (float)highestDeftness + partyBonus;
         int partyThreshold = (int)partyChance;
         if (func_02032370(100) < partyThreshold) return 1;
     }

@@ -117,40 +117,40 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->unknown_174c_ = 0x7fff;
         window->unknown_9a4_ = 3;
         SetMessageWindowRect_02042b98(window, 2, 0x80, 0xfc, 0x3e);
-        window->unknown_19b8_ = 0;
+        window->isTextCentered_19b8_ = 0;
         window->isFrameVisible_19b1_ = 1;
         window->unknown_860_ = 0x80;
         window->scrollOffset_1868_ = 0;
         window->unknown_912_ = 0;
         window->unknown_994_ = -1;
-        window->bgScrollOffsets_94c_[0] = 0;
-        window->bgScrollOffsets_94c_[1] = 0;
-        window->bgScrollOffsets_94c_[2] = 0;
-        window->bgScrollOffsets_94c_[3] = 0;
+        window->scrollAndChoiceState_94c_[0] = 0;
+        window->scrollAndChoiceState_94c_[1] = 0;
+        window->scrollAndChoiceState_94c_[2] = 0;
+        window->scrollAndChoiceState_94c_[3] = 0;
         window->waitIndex_19ac_ = 0;
         window->unknown_17dd_ = 0;
         window->pauseTicks_1960_ = 0;
 
         for (int var5 = 0; var5 < 4; var5++) window->scrollOffset_1868_ = 0;
         window->unknown_17f2_ = 0;
-        window->unknown_19c0_ = 0;
+        window->isShaking_19c0_ = 0;
         window->timerTicksLeft_195d_ = 0x1e;
         window->unknown_19c1_ = 0;
-        window->unknown_19c6_ = 0;
-        window->unknown_19c7_ = 0;
-        window->unknown_19c8_ = 0;
+        window->isRevivalSkipped_19c6_ = 0;
+        window->isAilmentCureSkipped_19c7_ = 0;
+        window->hasSpeakerlessTextSound_19c8_ = 0;
         window->isWaitingForJingle_19c9_ = 0;
         window->unknown_174e_ = 0;
-        window->unknown_19cc_ = 0;
+        window->isDrawnOnBG_19cc_ = 0;
         window->unknown_17ff_.unknown_0_0_ = 0;
         window->isCharacterDataClearPending_19cd_ = 0;
         if (arg2 == 1) {
-            window->unknown_19cc_ = 1;
+            window->isDrawnOnBG_19cc_ = 1;
         } else if (arg2 == 1) {
 
             window->unknown_17ff_.unknown_0_0_ = 1;
         }
-        if (window->unknown_19cc_ != 0) {
+        if (window->isDrawnOnBG_19cc_ != 0) {
             window->isCharacterDataClearPending_19cd_ = 1;
             window->unknown_40_ = 0;
             func_02044d0c();
@@ -194,7 +194,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         window->unknown_19b5_ = 0;
         window->isFastText_19c5_ = 0;
         window->hasNextPageMarker_19ca_ = 1;
-        window->unknown_19b4_ = 0;
+        window->isScrolling_19b4_ = 0;
         for (int var7 = 0; var7 < 2; var7++) {
             SetDisplayWindowEnabled_020e2cc4(&window->unknown_1964_[var7].unknown_0_, 0);
         }
@@ -284,38 +284,38 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->unknown_9a4_ = 3;
         SetMessageWindowRect_02042b98(window, 2, 0x80, 0xfc, 0x3e);
         InitFrameRect_02042fcc(&window->unknown_930_);
-        window->unknown_19b8_ = 0;
+        window->isTextCentered_19b8_ = 0;
         window->isFrameVisible_19b1_ = 1;
         window->unknown_990_ = 0x80;
         window->scrollOffset_1868_ = 0;
         window->unknown_912_ = 0;
         window->unknown_994_ = -1;
-        window->bgScrollOffsets_94c_[0] = 0;
-        window->bgScrollOffsets_94c_[1] = 0;
-        window->bgScrollOffsets_94c_[2] = 0;
-        window->bgScrollOffsets_94c_[3] = 0;
+        window->scrollAndChoiceState_94c_[0] = 0;
+        window->scrollAndChoiceState_94c_[1] = 0;
+        window->scrollAndChoiceState_94c_[2] = 0;
+        window->scrollAndChoiceState_94c_[3] = 0;
         window->waitIndex_19ac_ = 0;
         window->unknown_19ad_ = 0;
         window->pauseTicks_1960_ = 0;
         func_02045824((struct Struct_02042c68_2*)window, 0, -1);
-        window->unknown_19c0_ = 0;
+        window->isShaking_19c0_ = 0;
         window->timerTicksLeft_195d_ = 0x1e;
         window->unknown_19c1_ = 0;
-        window->unknown_19c6_ = 0;
-        window->unknown_19c7_ = 0;
-        window->unknown_19c8_ = 0;
+        window->isRevivalSkipped_19c6_ = 0;
+        window->isAilmentCureSkipped_19c7_ = 0;
+        window->hasSpeakerlessTextSound_19c8_ = 0;
         window->isWaitingForJingle_19c9_ = 0;
         window->unknown_187e_ = 0;
-        window->unknown_19cc_ = 0;
+        window->isDrawnOnBG_19cc_ = 0;
         window->unknown_19ce_ = 0;
         window->isCharacterDataClearPending_19cd_ = 0;
         if (arg2 == 1) {
-            window->unknown_19cc_ = 1;
+            window->isDrawnOnBG_19cc_ = 1;
         } else if (arg2 == 1) {
 
             window->unknown_19ce_ = 1;
         }
-        if (window->unknown_19cc_ != 0) {
+        if (window->isDrawnOnBG_19cc_ != 0) {
             window->isCharacterDataClearPending_19cd_ = 1;
             window->unknown_40_ = 0;
             func_02044d0c();
@@ -365,7 +365,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         window->unknown_19b5_ = 0;
         window->isFastText_19c5_ = 0;
         window->hasNextPageMarker_19ca_ = 1;
-        window->unknown_19b4_ = 0;
+        window->isScrolling_19b4_ = 0;
         for (int var24 = 0; var24 < 2; var24++) {
             SetDisplayWindowEnabled_020e2cc4(&window->unknown_1964_[var24], 0);
         }

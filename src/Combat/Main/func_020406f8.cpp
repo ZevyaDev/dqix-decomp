@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0203de84 {
-    unsigned int coordinates_0_[3];
+    unsigned int unknown_0_[3];
 };
 
 struct Struct_020406f8 {
@@ -37,9 +37,9 @@ extern "C" ARM void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition,
     }
     {
         struct Struct_0203de84 origin;
-        origin.coordinates_0_[0] = 0;
-        origin.coordinates_0_[1] = 0;
-        origin.coordinates_0_[2] = 0;
+        origin.unknown_0_[0] = 0;
+        origin.unknown_0_[1] = 0;
+        origin.unknown_0_[2] = 0;
         *outPosition = origin;
     }
 }

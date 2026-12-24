@@ -9,7 +9,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_ov023_021eeaac_2 { int unknown_0_; };
+struct Struct_ov023_021eeaac_2 { int state_0_; };
 struct LocalWireless_0202c1a4;
 struct Combatant_02049b54_2;
 struct Struct_02046574_2;
@@ -82,12 +82,12 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
     char var5[0x300];
     __clear(var5, sizeof(var5));
     int var6[3];
-    if (var1->unknown_0_ == 0) {
+    if (var1->state_0_ == 0) {
         if (!IsLocalWirelessOn_0202b7d8((int*)var3) || arg0->unknown_2a0_->unknown_2a_ == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var3)) {
             func_ov000_02163b60(arg0);
-            var1->unknown_0_ = 1;
+            var1->state_0_ = 1;
         } else { ResetBattleEndPhaseState_ov023_021eefac(var1); return 5; }
-    } else if (var1->unknown_0_ == 1) {
+    } else if (var1->state_0_ == 1) {
         int var7 = 1;
         if (var4->legacy_.bossID_ == 9) var7 = 3;
         for (int var8 = 0; var8 < var7; ++var8) {
@@ -108,11 +108,11 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             StartMessage_0204500c(var2, var5, 1, 0xe3);
             var2->unknown_19b2_ = 0;
             var2->isOpen_998_ = 1;
-            var1->unknown_0_ = 2;
-        } else var1->unknown_0_ = 3;
-    } else if (var1->unknown_0_ == 2) {
-        if (!IsJinglePlaying_0209ca2c(gMusicManager_02109bf4) && IsMessageDismissed_ov023_021f4fc8()) var1->unknown_0_ = 3;
-    } else if (var1->unknown_0_ == 3) {
+            var1->state_0_ = 2;
+        } else var1->state_0_ = 3;
+    } else if (var1->state_0_ == 2) {
+        if (!IsJinglePlaying_0209ca2c(gMusicManager_02109bf4) && IsMessageDismissed_ov023_021f4fc8()) var1->state_0_ = 3;
+    } else if (var1->state_0_ == 3) {
         ResetBattleCamera_ov000_0216d370(&arg0->unknown_c18_, 1, 1, 1);
         int var11 = 0x3000;
         if (var4->legacy_.bossID_ == 9) var11 = 0x2333;
@@ -156,8 +156,8 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
         StartMessage_0204500c(var2, var5, 1, 0xe3);
         var2->unknown_19b2_ = 0;
         var2->isOpen_998_ = 1;
-        var1->unknown_0_ = 4;
-    } else if (var1->unknown_0_ == 4) {
+        var1->state_0_ = 4;
+    } else if (var1->state_0_ == 4) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
             if (var4->legacy_.level_ >= 99) {
                 sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1d));
@@ -168,7 +168,7 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
                 StartMessage_0204500c(var2, var5, 1, 0xe3);
                 var2->unknown_19b2_ = 0;
                 var2->isOpen_998_ = 1;
-                var1->unknown_0_ = 8;
+                var1->state_0_ = 8;
             } else {
                 sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1c), var4->legacy_.bossName_);
                 Struct_ov000_0217964c_2* var23 = GetEnemyByIndex_0200fea4(var0, arg0->unknown_6e30_[0]);
@@ -178,10 +178,10 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
                 StartMessage_0204500c(var2, var5, 1, 0xe3);
                 var2->unknown_19b2_ = 0;
                 var2->isOpen_998_ = 1;
-                var1->unknown_0_ = 5;
+                var1->state_0_ = 5;
             }
         }
-    } else if (var1->unknown_0_ == 5) {
+    } else if (var1->state_0_ == 5) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
             GetPartyMemberBaseByIndex_0200ff1c(var0, GetProtagonistObjectIndex_020100a8(var0));
             sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1e));
@@ -194,12 +194,12 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             var2->unknown_19b2_ = 0;
             var2->isOpen_998_ = 1;
             var2->unknown_2c8_ = 1;
-            var1->unknown_0_ = 6;
+            var1->state_0_ = 6;
         }
-    } else if (var1->unknown_0_ == 6) {
+    } else if (var1->state_0_ == 6) {
         if (var2->messageState_9a0_ != 3) return arg0->unknown_eac_;
-        if (!GetMessageChoice_020457e0(var2)) var1->unknown_0_ = 7; else var1->unknown_0_ = 8;
-    } else if (var1->unknown_0_ == 7) {
+        if (!GetMessageChoice_020457e0(var2)) var1->state_0_ = 7; else var1->state_0_ = 8;
+    } else if (var1->state_0_ == 7) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
             arg0->unknown_576c_ = 1;
             sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5904_, 0x1f));
@@ -215,16 +215,16 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
             var4->UpdateFollowingCompletion(true, 0);
             func_020117cc((char*)var0, var4);
             func_02011744(var0);
-            if (var4->legacy_.GetLearnedMove(var4->legacy_.level_, -1)) var1->unknown_0_ = 9;
-            else var1->unknown_0_ = 11;
+            if (var4->legacy_.GetLearnedMove(var4->legacy_.level_, -1)) var1->state_0_ = 9;
+            else var1->state_0_ = 11;
         }
-    } else if (var1->unknown_0_ == 8) {
+    } else if (var1->state_0_ == 8) {
         func_ov023_021ed988((char*)arg0, 1500);
         var4->UpdateFollowingCompletion(false, arg0->unknown_58cc_);
         func_020117cc((char*)var0, var4);
         func_02011744(var0);
-        var1->unknown_0_ = 10;
-    } else if (var1->unknown_0_ == 9) {
+        var1->state_0_ = 10;
+    } else if (var1->state_0_ == 9) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
             int var26 = var4->legacy_.GetLearnedMove(var4->legacy_.level_, 1);
             if (var26) {
@@ -239,11 +239,11 @@ extern "C" ARM int func_ov023_021ef6f4(Struct_ov023_021ef6f4_3* arg0) {
                 var2->unknown_19b2_ = 0;
                 var2->isOpen_998_ = 1;
             }
-            var1->unknown_0_ = 11;
+            var1->state_0_ = 11;
         }
-    } else if (var1->unknown_0_ == 10) {
-        if (!GetEnemyByIndex_0200fea4(var0, arg0->unknown_6e30_[0])->GetInheritedAlpha() || !arg0->unknown_6e2e_) var1->unknown_0_ = 11;
-    } else if (var1->unknown_0_ == 11) {
+    } else if (var1->state_0_ == 10) {
+        if (!GetEnemyByIndex_0200fea4(var0, arg0->unknown_6e30_[0])->GetInheritedAlpha() || !arg0->unknown_6e2e_) var1->state_0_ = 11;
+    } else if (var1->state_0_ == 11) {
         if (IsMessageDismissed_ov023_021f4fc8()) { ResetBattleEndPhaseState_ov023_021eefac(var1); return 5; }
     }
     return arg0->unknown_eac_;

@@ -23,7 +23,7 @@ struct LevelEntries_0201099c_2 {
     Struct_0201099c requestedLevelEntry_0_;
     Struct_0201099c reachedLevelEntry_14_;
     Struct_0201099c levelUpGains_28_;
-    unsigned char unknown_3c_[0x16];
+    unsigned char attributeSusceptibilities_3c_[0x16];
 };
 
 extern Script::OpcodeLookupEntry data_020f0ff8[];

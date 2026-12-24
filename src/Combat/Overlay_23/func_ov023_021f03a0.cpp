@@ -17,7 +17,7 @@ struct TextWindowManager_0205d6a0 { char unknown_0_[4]; };
 struct Struct_ov023_021d9988;
 struct StringList_02072a68_2 { char unknown_0_[4]; };
 struct Struct_ov023_021eeaac_2 {
-    int unknown_0_, loadTaskId_4_; char unknown_8_[9]; signed char levelEntriesMemberIndex_11_;
+    int state_0_, loadTaskId_4_; char unknown_8_[9]; signed char levelEntriesMemberIndex_11_;
     unsigned char hasLevelUp_12_[4]; char unknown_16_[2]; int memberIndex_18_;
 #if defined(jpn)
     char unknown_1c_[0x118-0x1c]; char memberRecords_118_[0x2498-0x118]; unsigned char memberRecordCount_2788_;
@@ -28,7 +28,7 @@ struct Struct_ov023_021eeaac_2 {
     char partyOrder_2789_[4]; unsigned char partyOrderCount_278d_;
 };
 struct Struct_ov023_021f03a0 { unsigned char unknown_0_, vocation_1_, level_2_, isDead_3_; int experience_4_; };
-struct Struct_ov003_02162f40 { char unknown_0_[0x25]; unsigned char unknown_25_; };
+struct Struct_ov003_02162f40 { char unknown_0_[0x25]; unsigned char isLegacyMapBoss_25_; };
 struct Struct_ov023_021f03a0_2 { char unknown_0_[0x11b]; unsigned char setupState_11b_; char unknown_11c_[2]; unsigned char memberRecordCount_11e_; char unknown_11f_; void* pMemberRecords_120_; };
 struct Struct_ov023_021f0a5c_3 { char unknown_0_[0x54]; };
 struct BattleScene_ov000_02160da0 {
@@ -154,7 +154,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
     GameResources* gameResources = GetGameResources();
     BackgroundLoader* loader = BackgroundLoader::GetInstance();
     IsInParty_02086ef0((Party_02048150*)GetParty_02010828(gameState), phaseState->memberIndex_18_);
-    if (phaseState->unknown_0_ == 0) {
+    if (phaseState->state_0_ == 0) {
         if (battleScene->isExperienceGiven_576c_) func_ov023_021ed988((char*)battleScene, 0);
         SetBattlingPartyMembersVisible_ov000_02163b90(battleScene, 1);
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
@@ -202,8 +202,8 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
         resultPanel->pMemberRecords_120_ = recordPhaseState->memberRecords_118_;
         resultPanel->memberRecordCount_11e_ = memberRecordCount;
         SetResultPanelPartyOrder_ov023_021d9988((Struct_ov023_021d9988*)battleScene->pResultPanel_5588_, _ZZ21inline_ov023_021f4c04vE1s->partyOrder_2789_, _ZZ21inline_ov023_021f4c04vE1s->partyOrderCount_278d_);
-        phaseState->unknown_0_++;
-    } else if (phaseState->unknown_0_ == 1) {
+        phaseState->state_0_++;
+    } else if (phaseState->state_0_ == 1) {
         if (battleScene->pResultPanel_5588_->setupState_11b_ != 0xff) goto done;
 #if defined(jpn)
 
@@ -213,7 +213,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
 
         func_ov023_021d8ddc(battleScene->pResultPanel_5588_, battleScene->experienceGains_5758_);
         BaseCombatStats* baseStats = 0;
-        if (battleScene->unknown_2a0_->unknown_25_) {
+        if (battleScene->unknown_2a0_->isLegacyMapBoss_25_) {
             for (int i = 0; i < 4 && !baseStats; i++) {
                 int partyMemberIndex = GetPartyOrderEntry_02011518(gameState, (unsigned char)i);
                 if (battleScene->experienceGains_5758_[partyMemberIndex]) {
@@ -287,18 +287,18 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
 
         messageWindow->hasTextSound_19b2_ = 0;
         messageWindow->isOpen_998_ = 1;
-        phaseState->unknown_0_++;
-    } else if (phaseState->unknown_0_ == 2) {
+        phaseState->state_0_++;
+    } else if (phaseState->state_0_ == 2) {
         Struct_ov023_021f03a0* record = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, phaseState->levelEntriesMemberIndex_11_);
         if (!record) {
             phaseState->levelEntriesMemberIndex_11_++;
-            if (phaseState->levelEntriesMemberIndex_11_ >= 4) phaseState->unknown_0_ = 4;
+            if (phaseState->levelEntriesMemberIndex_11_ >= 4) phaseState->state_0_ = 4;
             return battleScene->step_eac_;
         }
         sprintf(filename, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0), record->vocation_1_);
         phaseState->loadTaskId_4_ = loader->QueueLoadFile(filename, 0);
-        phaseState->unknown_0_++;
-    } else if (phaseState->unknown_0_ == 3) {
+        phaseState->state_0_++;
+    } else if (phaseState->state_0_ == 3) {
         if (!loader->GetTaskStatus(phaseState->loadTaskId_4_)) return battleScene->step_eac_;
         unsigned int fileSize;
         void* fileData;
@@ -311,11 +311,11 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
         }
         phaseState->levelEntriesMemberIndex_11_++;
         if (phaseState->levelEntriesMemberIndex_11_ < 4) {
-            phaseState->unknown_0_ = 2;
+            phaseState->state_0_ = 2;
             return battleScene->step_eac_;
         }
-        phaseState->unknown_0_++;
-    } else if (phaseState->unknown_0_ == 4) {
+        phaseState->state_0_++;
+    } else if (phaseState->state_0_ == 4) {
         int hasAnyLevelUp = 0;
         for (int i = 0; i < 4; i++) if (phaseState->hasLevelUp_12_[i]) { hasAnyLevelUp = 1; break; }
         int hasLoot = func_ov023_021f4438(battleScene);

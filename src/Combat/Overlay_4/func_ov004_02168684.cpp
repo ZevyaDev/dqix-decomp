@@ -10,7 +10,7 @@ extern "C" void SetMenuCallbacks_ov011_02184a24(void* menu, void* callbacks, int
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* FindNPCById_0203df78(void* npcManager, int id);
 
-struct Struct_0203de84 { unsigned int coordinates_0_[3]; };
+struct Struct_0203de84 { unsigned int unknown_0_[3]; };
 struct NPC_0203de84_2;
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc);
 

@@ -20,7 +20,7 @@ struct Struct_02012fa4
     SPRSpriteNames_0204719c unknown_14_;
     unsigned int unknown_1c_[25];
     unsigned short unknown_80_;
-    unsigned short unknown_82_;
+    unsigned short alpha_82_;
     unsigned char unknown_84_0_ : 1;
     unsigned char unknown_84_1_ : 1;
     unsigned char unknown_84_2_ : 1;

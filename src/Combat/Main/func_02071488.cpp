@@ -30,7 +30,7 @@ extern struct Struct_02108d70_4 data_02108d70;
 struct Struct_02071488 {
     char unknown_0_[7];
     unsigned char unknown_7_;
-    unsigned char unknown_8_;
+    unsigned char isQuestEvent_8_;
     char unknown_9_[0x46 - 0x9];
     short unknown_46_;
 };
@@ -50,14 +50,14 @@ extern "C" ARM int func_02071488(struct Struct_02013fb4* arg0, int arg1, int arg
     ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
 
     arg3->unknown_7_ = 0;
-    arg3->unknown_8_ = 0;
+    arg3->isQuestEvent_8_ = 0;
     if (arg2 >= 0x5208 && arg2 < 0x9c40) {
         arg3->unknown_7_ = 1;
         if (arg3->unknown_46_ >= 0) {
             arg3->unknown_46_ = arg3->unknown_46_ + data_02108d70.unknown_2_;
         }
     } else if (arg2 >= 0x9c40) {
-        arg3->unknown_8_ = 1;
+        arg3->isQuestEvent_8_ = 1;
         if (arg3->unknown_46_ >= 0) {
             arg3->unknown_46_ = arg3->unknown_46_ + data_02108d70.unknown_6_;
         }

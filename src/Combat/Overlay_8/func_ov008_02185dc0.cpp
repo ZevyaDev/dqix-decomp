@@ -258,7 +258,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
                     StartMessage_0204500c(var2, var12, 0, 0xe3);
 #endif
                     var2->hasTextSound_19b2_ = 1;
-                    var2->unknown_19c8_ = 1;
+                    var2->hasSpeakerlessTextSound_19c8_ = 1;
                     var2->textSoundType_99c_ = 2;
                     if (arg0->unknown_b0c_ != NULL)
                     {
@@ -283,7 +283,7 @@ extern "C" ARM void func_ov008_02185dc0(Struct_ov008_021842a0_2* arg0, unsigned 
                     StartMessage_0204500c(var2, ((StringList*)((Struct_0201099c_3*)&arg0->unknown_a0_))->GetString(10000), 0, 0xe3);
 #endif
                     var2->hasTextSound_19b2_ = 1;
-                    var2->unknown_19c8_ = 1;
+                    var2->hasSpeakerlessTextSound_19c8_ = 1;
                     var2->textSoundType_99c_ = 2;
                 }
             }

@@ -34,7 +34,7 @@ struct Struct_ov000_0217964c_3 {
 #else
     char unknown_9a4_[0x19ae - 0x9a4];
 #endif
-    unsigned char unknown_19ae_;
+    unsigned char nextPageMarkerCounter_19ae_;
     char unknown_19af_[0x19b2 - 0x19af];
     unsigned char hasTextSound_19b2_;
 };
@@ -47,21 +47,21 @@ struct Struct_ov017_021a7378_4 {
 #endif
     Vector3i starflightPosition_27b8_;
     char unknown_27c4_[0x27d0 - 0x27c4];
-    unsigned char departureCount_27d0_;
+    unsigned char starflightDepartureCount_27d0_;
 };
 
 struct Struct_ov001_02158ae4_3 {
     char unknown_0_[0x44];
-    Vector3i unknown_44_;
+    Vector3i position_44_;
     char unknown_50_[0x13c - 0x50];
-    int unknown_13c_;
+    int flightPhase_13c_;
 };
 
 struct Struct_ov017_021a7378 {
     unsigned short zoneId_0_;
-    unsigned char isLoadRequested_2_;
+    unsigned char isZoneChangeRequested_2_;
     unsigned char unknown_3_[2];
-    unsigned char isDestinationSet_5_;
+    unsigned char isDestinationKept_5_;
     unsigned char unknown_6_;
     unsigned char hasPosition_7_;
     unsigned char unknown_8_[0x10 - 0x8];
@@ -78,7 +78,7 @@ struct QueueNode_0201bdac;
 
 struct Struct_ov017_021a7378_2 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short messageNumbers_4_;
 };
 
 struct Struct_0201099c_3;
@@ -96,7 +96,7 @@ struct Struct_ov017_021a7378_3 {
     int descentCount_10_;
     int unknown_14_;
     int stopId_18_;
-    unsigned int savedScreenLayers_1c_;
+    unsigned int savedMainScreenLayers_1c_;
     int loadTaskId_20_;
 #if defined(jpn)
     unsigned char choiceList_24_[0x1ec - 0x24];
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
 
     if (arg0->step_8_ == 0) {
         ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)GetTimedMessageQueue_020d7a50());
-        arg0->savedScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
+        arg0->savedMainScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
         DISPCNT = (DISPCNT & ~0x1f00) | 0x1100;
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021a7378_5120);
         DisableStarflightControl_020ae38c((unsigned char*)func_0200ffd0((Struct_0200ffd0*)var0));
@@ -208,9 +208,9 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
             if (GetMessageChoice_020457e0(var2) == 0) {
                 Struct_ov017_021a7378* var9 = GetZoneEntry_0200fd0c(var0);
                 InitZoneEntry_02070378((char*)var9);
-                var9->isLoadRequested_2_ = 1;
+                var9->isZoneChangeRequested_2_ = 1;
                 var9->hasPosition_7_ = 1;
-                var9->isDestinationSet_5_ = 1;
+                var9->isDestinationKept_5_ = 1;
                 var9->zoneId_0_ = 0x1901;
                 var9->rotationY_1c_ = 0x25c2;
                 var9->positionX_10_ = 0x3800;
@@ -231,7 +231,7 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
                 if (var10 != NULL && CanDisembark_0204bedc((unsigned short*)var10)) {
                     arg0->stopId_18_ = 0;
                     arg0->step_8_ = 0x62;
-                    var4->unknown_13c_ = 1;
+                    var4->flightPhase_13c_ = 1;
                     func_ov017_021a7378(arg0, arg1);
                 } else {
                     var2->isOpen_998_ = 1;
@@ -259,7 +259,7 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
             ClearCameraFlags_020a28b0(var1, 2);
             if (GetMessageChoice_020457e0(var2) == 0) {
                 arg0->stopId_18_ = 3;
-                var4->unknown_13c_ = 2;
+                var4->flightPhase_13c_ = 2;
                 arg0->step_8_ = 0x63;
             } else {
                 arg0->step_8_ = 0x64;
@@ -287,7 +287,7 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
             var12->positionX_10_ = 0x100000;
             var12->positionY_14_ = 0;
             var12->positionZ_18_ = 0x100000;
-            var3->starflightPosition_27b8_ = var4->unknown_44_;
+            var3->starflightPosition_27b8_ = var4->position_44_;
             SetZoneEntry_0200fcfc(var0, var12);
             QueueNode_0201bdac* var16 = (QueueNode_0201bdac*)var11->unknown_ptr_array_36fc[4];
             ResetZoneLoadTask_ov017_0219e310((unsigned char*)var16, 0);
@@ -296,7 +296,7 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
             break;
         }
         case 3:
-            var4->unknown_13c_ = 2;
+            var4->flightPhase_13c_ = 2;
             ResetEventTask_ov017_021baedc(var14, 1);
             *(unsigned short*)((char*)var14 + 8) = 0x7346;
             AppendToQueue_020469b4(var13, var14);
@@ -307,21 +307,21 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
             func_ov017_021d1c2c(3, 0);
             func_ov017_021d1dc0(3, 0, (int*)&var17, 0x7346, 0);
         } else {
-            var17 = var4->unknown_44_;
+            var17 = var4->position_44_;
             func_ov017_021d1c2c(0, 0);
             func_ov017_021d1dc0(0, var12->zoneId_0_, (int*)&var17, 0, 0);
         }
-        if (var3->departureCount_27d0_ < 0xff) {
-            var3->departureCount_27d0_++;
+        if (var3->starflightDepartureCount_27d0_ < 0xff) {
+            var3->starflightDepartureCount_27d0_++;
         }
         Struct_ov017_021a7378_2* var18 = FindAcceptedQuest_02096134((QuestManager_0205faf4_7*)GetQuestManager_02094d6c(), 0xbc);
-        if (var18 != NULL && var18->unknown_4_ < 10) {
-            var18->unknown_4_++;
+        if (var18 != NULL && var18->messageNumbers_4_ < 10) {
+            var18->messageNumbers_4_++;
         }
         arg0->step_8_ = 0x64;
         ResetMessageWindow_02043204((char*)var2);
     } else if (arg0->step_8_ == 0x64) {
-        var2->unknown_19ae_ = 0;
+        var2->nextPageMarkerCounter_19ae_ = 0;
         if (var2->messageState_9a0_ == 0) {
             ResetMessageWindow_02043204((char*)var2);
             func_0205ce50(arg0->choiceList_24_);

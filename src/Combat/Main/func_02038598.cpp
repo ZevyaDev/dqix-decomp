@@ -51,7 +51,7 @@ struct Struct_02038598_2 {
     char unknown_2_[2];
     unsigned char unknown_4_;
     char unknown_5_[2];
-    unsigned char unknown_7_;
+    unsigned char hasPosition_7_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
     char unknown_a_;
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
     if (phase == 0) {
         Struct_020134e0::Struct_02018300* entryFeature = (ladderAction->isEnteredAtTop_3_ == 0) ? ladderAction->pBottomFeature_58_ : ladderAction->pTopFeature_5c_;
         Vector3fix direction;
-        Vector3fix_Subtract(&entryFeature->unknown_8_.unknown1_0_, &object->gameObject_0_.obj3D_.position_, &direction);
+        Vector3fix_Subtract(&entryFeature->center_8_.unknown1_0_, &object->gameObject_0_.obj3D_.position_, &direction);
         Vector3fix_Normalize(&direction, &direction);
         int angle = fix32ReduceAngle0To2Pi(fix32_Atan2(direction.x, direction.z));
         SetFacing_02033834((struct Struct_02033834_2*)object, angle);
@@ -143,7 +143,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         objectView->stateFlags_34_.isOnLadder_0_0_ = 1;
         object->gameObject_0_.obj3D_.EnableFlag(0x180);
         SetMotion_02033b88((struct Struct_02010604*)object, 0);
-        ladderAction->shadowY_4c_ = ladderAction->pBottomFeature_58_->unknown_8_.unknown1_0_.y;
+        ladderAction->shadowY_4c_ = ladderAction->pBottomFeature_58_->center_8_.unknown1_0_.y;
         ladderAction->shadowAlpha_50_ = zone->substruct_c_.unknown_30_;
         if (fix32abs(objectView->targetFacing_2_) - angle >= 0x333) goto Exit;
         func_ov017_021d3f00(ladderAction, 0, 0);
@@ -334,7 +334,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             ladderAction->fromPosition_24_.unknown1_0_ = ladderAction->bottomExitPoint_30_.unknown1_0_;
             func_02033e18(object, ladderAction->bottomExitPoint_30_.unknown_0_, objectView->maxMoveSpeed_8_);
             SetMotion_02033b88((struct Struct_02010604*)object, 1);
-            SetFacing_02033834((struct Struct_02033834_2*)object, ladderAction->unknown_8_);
+            SetFacing_02033834((struct Struct_02033834_2*)object, ladderAction->bottomExitFacing_8_);
             func_ov017_021d3f00(ladderAction, 0, 0);
             goto Exit;
         }
@@ -443,7 +443,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         if (zoneEntry->ladderFeatureId_6c_ == -1) {
             zoneEntry->ladderFeatureId_6c_ = 9999;
         }
-        zoneEntry->unknown_7_ = 1;
+        zoneEntry->hasPosition_7_ = 1;
         SetZoneEntry_0200fcfc(gameState, zoneEntry);
 
         ResetZoneLoadTask_ov017_0219e310((unsigned char*)gameResources->unknown_ptr_array_36fc[4], 0);

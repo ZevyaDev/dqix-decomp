@@ -221,7 +221,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
         }
         if (var20 >= -24 && var20 < 256 && var21 >= -24 && var21 < 192) {
             int var23 = *reinterpret_cast<int*>((arg0->unk_5f0 + 0x10) + 0x220);
-            var1->unknown_20_->unknown_82_ = var23;
+            var1->unknown_20_->alpha_82_ = var23;
             int var24 = var20;
             int var25 = var21 - var1->unknown_19_;
             Struct_02012fa4* var26 = var1->unknown_20_;

@@ -101,42 +101,42 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
     allocator = inline_02021578(gameResources, 12);
 
     if (step == 0) {
-        subScreenDisplay->unknown_9c7_ = 0;
+        subScreenDisplay->isMapLoadFailed_9c7_ = 0;
         func_02021428(subScreenDisplay, 0x19);
 #if !defined(jpn)
         loader->AddFence();
-        subScreenDisplay->unknown_9f8_ = loader->QueueLoadFileInGP2(
+        subScreenDisplay->mapNameLoadTaskId_9f8_ = loader->QueueLoadFileInGP2(
             data_020ef460[1],
             data_020ef460[0], (SafeAllocator*)0);
 #endif
         loader->AddFence();
         subScreenDisplay->unknown_9d0_ = QueueMinimapScript_02020b98(subScreenDisplay);
-        subScreenDisplay->unknown_a30_ = loader->QueueLoadFileInGP2(
+        subScreenDisplay->shipMapPositionsLoadTaskId_a30_ = loader->QueueLoadFileInGP2(
             data_020ef460[REGION_VALUE(1, 2)],
             &data_020ef598, (SafeAllocator*)0);
-        subScreenDisplay->unknown_9cc_ = loader->QueueLoadFile(&data_020ef5a5, (SafeAllocator*)0);
+        subScreenDisplay->minimapSpriteLoadTaskId_9cc_ = loader->QueueLoadFile(&data_020ef5a5, (SafeAllocator*)0);
         subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
 #if !defined(jpn)
     } else if (step == 1) {
-        if (loader->GetTaskStatus(subScreenDisplay->unknown_9f8_) == 0) return;
-        VectorizedMemset(subScreenDisplay->unknown_ba2_, 0, 0x40);
+        if (loader->GetTaskStatus(subScreenDisplay->mapNameLoadTaskId_9f8_) == 0) return;
+        VectorizedMemset(subScreenDisplay->mapName_ba2_, 0, 0x40);
         data_020fdc4c.pMapName_4_ = 0;
-        subScreenDisplay->unknown_be4_ = 0;
-        subScreenDisplay->unknown_be8_ = 0;
-        subScreenDisplay->unknown_bec_ = 0;
-        subScreenDisplay->unknown_bee_ = 0;
-        loader->GetLoadedFileByID(subScreenDisplay->unknown_9f8_, &fileData, &length);
+        subScreenDisplay->mapNameWidth_be4_ = 0;
+        subScreenDisplay->mapNameScrollOffset_be8_ = 0;
+        subScreenDisplay->mapNameScrollState_bec_ = 0;
+        subScreenDisplay->mapNameScrollWaitCount_bee_ = 0;
+        loader->GetLoadedFileByID(subScreenDisplay->mapNameLoadTaskId_9f8_, &fileData, &length);
         runner.Initialize();
         runner.SetOpcodeLookup(data_020ef4e8);
         runner.Load(fileData, length);
         runner.Execute();
         const char* mapName = data_020fdc4c.pMapName_4_;
         if (mapName != 0) {
-            memcpy(subScreenDisplay->unknown_ba2_, mapName, strlen(mapName));
-            subScreenDisplay->unknown_be4_ = func_020420e8(subScreenDisplay->unknown_ba2_, 0);
+            memcpy(subScreenDisplay->mapName_ba2_, mapName, strlen(mapName));
+            subScreenDisplay->mapNameWidth_be4_ = func_020420e8(subScreenDisplay->mapName_ba2_, 0);
         }
-        BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_9f8_);
-        subScreenDisplay->unknown_9f8_ = -1;
+        BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->mapNameLoadTaskId_9f8_);
+        subScreenDisplay->mapNameLoadTaskId_9f8_ = -1;
         subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
 #endif
     } else if (step == REGION_VALUE(1, 2)) {
@@ -181,11 +181,11 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
             subScreenDisplay->unknown_9c2_ = 0x64;
             BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_9d0_);
             subScreenDisplay->unknown_9d0_ = -1;
-            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_a30_);
-            subScreenDisplay->unknown_a30_ = -1;
-            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->unknown_9cc_);
-            subScreenDisplay->unknown_9cc_ = -1;
-            subScreenDisplay->unknown_9c7_ = 1;
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->shipMapPositionsLoadTaskId_a30_);
+            subScreenDisplay->shipMapPositionsLoadTaskId_a30_ = -1;
+            BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->minimapSpriteLoadTaskId_9cc_);
+            subScreenDisplay->minimapSpriteLoadTaskId_9cc_ = -1;
+            subScreenDisplay->isMapLoadFailed_9c7_ = 1;
             return;
         }
 #if defined(jpn)
@@ -193,9 +193,9 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
 #else
         RunMinimapScript_02020c18(subScreenDisplay, &subScreenDisplay->unknown_9d0_, allocator);
 #endif
-        if (subScreenDisplay->unknown_779_ != 0) {
-            subScreenDisplay->unknown_9b8_ = 1;
-            subScreenDisplay->unknown_9b9_ = 0;
+        if (subScreenDisplay->hasLoadedTreasureMarkers_779_ != 0) {
+            subScreenDisplay->isTreasureMarkerLoadPending_9b8_ = 1;
+            subScreenDisplay->treasureMarkerLoadStep_9b9_ = 0;
             ClearTreasureMarkers_02026644((char*)subScreenDisplay);
         }
         loader->AddFence();
@@ -212,26 +212,26 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
     }
 
     if (subScreenDisplay->unknown_9c2_ == REGION_VALUE(3, 4)) {
-        if (loader->GetTaskStatus(subScreenDisplay->unknown_a30_) == 0) return;
+        if (loader->GetTaskStatus(subScreenDisplay->shipMapPositionsLoadTaskId_a30_) == 0) return;
 #if defined(jpn)
-        func_020211b0((char*)subScreenDisplay, subScreenDisplay->unknown_a30_);
+        func_020211b0((char*)subScreenDisplay, subScreenDisplay->shipMapPositionsLoadTaskId_a30_);
 #else
-        func_020211b0((char*)subScreenDisplay, &subScreenDisplay->unknown_a30_);
+        func_020211b0((char*)subScreenDisplay, &subScreenDisplay->shipMapPositionsLoadTaskId_a30_);
 #endif
         subScreenDisplay->unknown_9c2_ = subScreenDisplay->unknown_9c2_ + 1;
     }
     if (subScreenDisplay->unknown_9c2_ == REGION_VALUE(4, 5)) {
-        if (loader->GetTaskStatus(subScreenDisplay->unknown_9cc_) == 0) return;
+        if (loader->GetTaskStatus(subScreenDisplay->minimapSpriteLoadTaskId_9cc_) == 0) return;
 #if defined(jpn)
-        LoadMinimapSprites_02020aec(subScreenDisplay, subScreenDisplay->unknown_9cc_, allocator);
+        LoadMinimapSprites_02020aec(subScreenDisplay, subScreenDisplay->minimapSpriteLoadTaskId_9cc_, allocator);
 #else
-        LoadMinimapSprites_02020aec(subScreenDisplay, &subScreenDisplay->unknown_9cc_, allocator);
+        LoadMinimapSprites_02020aec(subScreenDisplay, &subScreenDisplay->minimapSpriteLoadTaskId_9cc_, allocator);
 #endif
 #if defined(jpn)
         func_02022da0(subScreenDisplay);
 #else
         char* subObjVRAM = (char*)0x6600000;
-        memcpy(subScreenDisplay->unknown_bf0_, subObjVRAM + 0x2c20, 0x40);
+        memcpy(subScreenDisplay->mapNameBackgroundTile_bf0_, subObjVRAM + 0x2c20, 0x40);
         UploadMapNamePlate_02023330(subScreenDisplay, 1);
 #endif
         func_02020aa0(subScreenDisplay);

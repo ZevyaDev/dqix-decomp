@@ -249,7 +249,7 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
 #if defined(jpn)
     var18->unknown_17ff_.unknown_0_2_ = 0;
 #else
-    var18->unknown_19d0_ = 0;
+    var18->isMessageHeld_19d0_ = 0;
 #endif
     if (static_cast<Struct_ov017_021af66c*>(var1->unknown_ptr_3718)->isQueued_2_ == 0) {
         ClearGlobalFlags_020466f4(var4, 0x40000);

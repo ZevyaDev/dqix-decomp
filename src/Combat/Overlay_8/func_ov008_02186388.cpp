@@ -296,7 +296,7 @@ extern "C" ARM void func_ov008_02186388(Struct_ov008_021842a0_2* arg0)
             StartMessage_0204500c(var3, var14, 0, 0xe3);
 #endif
             var3->hasTextSound_19b2_ = 1;
-            var3->unknown_19c8_ = 1;
+            var3->hasSpeakerlessTextSound_19c8_ = 1;
             var3->textSoundType_99c_ = 2;
             if (REGION_FLAG(arg0, 0x40000))
             {

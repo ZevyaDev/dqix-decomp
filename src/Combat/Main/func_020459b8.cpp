@@ -45,7 +45,7 @@ extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* arg0, unsign
                 Struct_0204166c* var6 = &var2[var4];
                 bool var7 = false;
                 bool var8 = false;
-                if (arg0->unknown_19cc_ == 0) {
+                if (arg0->isDrawnOnBG_19cc_ == 0) {
                     memset(var5, 0, 0x80);
                     if (arg0->messageFlags_195b_ & 0x80) {
                         var8 = true;

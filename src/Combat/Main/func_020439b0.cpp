@@ -90,7 +90,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
     int offsetX, offsetY;
     Struct_020439b0_8 frameRect, var4, var5;
 
-    if (messageWindow->unknown_19cc_ != 0) {
+    if (messageWindow->isDrawnOnBG_19cc_ != 0) {
         func_0206b804(window, &offsetX, &offsetY);
         InitMessageTextWindow_02044c74(window, (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)));
 
@@ -99,10 +99,10 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
         if (characterData != 0) {
             textWindow->pCharacterData_8_ = characterData;
 
-            messageWindow->unknown_19cc_ = 0;
+            messageWindow->isDrawnOnBG_19cc_ = 0;
             DrawMessageWindowContents_02066cf0(window, 1);
-            messageWindow->unknown_19cc_ = 1;
-            if (messageWindow->unknown_19c0_ != 0) {
+            messageWindow->isDrawnOnBG_19cc_ = 1;
+            if (messageWindow->isShaking_19c0_ != 0) {
                 messageWindow->unknown_40_ = 0;
             }
 
@@ -175,11 +175,11 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                 }
             }
 
-            int previousOffsetX = messageWindow->bgScrollOffsets_94c_[0];
-            int previousOffsetY = messageWindow->bgScrollOffsets_94c_[1];
+            int previousOffsetX = messageWindow->scrollAndChoiceState_94c_[0];
+            int previousOffsetY = messageWindow->scrollAndChoiceState_94c_[1];
             REG_BG_SCROLL_020439b0 = ((-previousOffsetX) & 0x1ff) | (((-previousOffsetY) << 16) & 0x1ff0000);
-            messageWindow->bgScrollOffsets_94c_[0] = offsetX;
-            messageWindow->bgScrollOffsets_94c_[1] = offsetY;
+            messageWindow->scrollAndChoiceState_94c_[0] = offsetX;
+            messageWindow->scrollAndChoiceState_94c_[1] = offsetY;
 
             if (messageWindow->messageState_9a0_ != 1 && messageWindow->messageState_9a0_ != 0) {
                 memset(TILE_MAP_BUFFER, 0, 0x800);
@@ -253,7 +253,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                 if (messageWindow->unknown_17b8_[i] != 0) {
                     glyphEntry = &messageWindow->unknown_9b8_[i];
                     if (glyphEntry->unknown_16_0_) {
-                        if (messageWindow->unknown_19cc_ != 0 || (
+                        if (messageWindow->isDrawnOnBG_19cc_ != 0 || (
 #if defined(jpn)
             messageWindow->unknown_17ff_.unknown_0_0_
 #else

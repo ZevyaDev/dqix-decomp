@@ -14,7 +14,7 @@ struct Struct_02018300_3; struct Queue_02038598_5; struct TextureVRAMArea_0203d0
 struct Struct_ov017_021be468_5 {
     unsigned char unknown_0_,isFinished_1_; char unknown_2_[6]; int step_8_,updateCount_c_; Vector3i arrivalPosition_10_; int entranceZoneId_1c_,loadTaskId_20_;
     SafeAllocator allocator_24_; unsigned char memberObjectMask_38_,hasPendingGrotto_39_; unsigned short pendingEntranceZoneId_3a_; unsigned char pendingDiscoveryStateAndMapTypeAndUnknown_3c_; unsigned char isFollowingMapPending_3d_0_:1,unknown_3d_1_:7; unsigned char pendingQualityOrLegacyBossID_3e_,pendingLegacyBossLevel_3f_; unsigned short pendingSeedOrMinTurns_40_;
-    short pendingEntranceX_42_,pendingEntranceY_44_,pendingEntranceZ_46_; unsigned char unknown_48_; unsigned char pendingStartingMonsterRank_49_0_:4,pendingEnviron_49_4_:4;
+    short pendingEntranceX_42_,pendingEntranceY_44_,pendingEntranceZ_46_; unsigned char pendingFloorZoneSetIndex_48_; unsigned char pendingStartingMonsterRank_49_0_:4,pendingEnviron_49_4_:4;
 };
 struct TextureVRAMArea_0203d028 { unsigned int unknown_0_[10],savedImageState_28_[10],unknown_50_,unknown_54_,basePaletteState_58_[2],savedPaletteState_60_[2]; };
 struct Struct_ov017_021be468_6 { char unknown_0_[0x568]; TextureVRAMArea_0203d028 textureVRAMArea_568_; };
@@ -24,16 +24,16 @@ struct Struct_ov017_021be468_7 {
 #else
     char unknown_0_[0x154];
 #endif
-    Struct_ov017_021be468_6* unknown_154_;
+    Struct_ov017_021be468_6* pModelMemory_154_;
 };
-struct Struct_ov017_021be468 { unsigned char isFixedView_0_0_:1,isViewRelative_0_1_:1,isClipped_0_2_:1,unknown_0_3_:1,unknown_0_4_:1,unknown_0_5_:1,unknown_0_6_:1,unknown_0_7_:1; };
+struct Struct_ov017_021be468 { unsigned char isFixedView_0_0_:1,isViewRelative_0_1_:1,isClipped_0_2_:1,isLoopDisabled_0_3_:1,isLifetimeOverridden_0_4_:1,isKeptAlive_0_5_:1,isWrappedWithShip_0_6_:1,isWrappedWithStarflight_0_7_:1; };
 struct Struct_ov017_021be468_2 {
     unsigned char animName_0_; char unknown_1_[15]; unsigned char animationFlags_10_; Struct_ov017_021be468 flags_11_; unsigned short startDelay_12_;
     short parentObjectIndex_14_,parentBoneIndex_16_,lifetime_18_,soundEffectIndex_1a_,soundEffectTime_1c_; char unknown_1e_[2]; int velocityX_20_,velocityY_24_,velocityZ_28_; Vector3i position_2c_,rotation_38_,scale_44_;
 };
-struct Struct_ov017_021be468_3 { unsigned short zoneId_0_; char unknown_2_[2]; unsigned char unknown_4_; char unknown_5_[2]; unsigned char unknown_7_,unknown_8_,unknown_9_,unknown_a_; signed char unknown_b_; unsigned char hasEntrySound_c_; char unknown_d_[3]; Vector3i position_10_; unsigned short rotationY_1c_; short lastScriptedBattleId_1e_; int eventId_20_,arrivalEventId_24_,scriptedBattleId_28_,battleZoneId_2c_; char unknown_30_[0x6c-0x30]; short unknown_6c_; char unknown_6e_[2]; };
+struct Struct_ov017_021be468_3 { unsigned short zoneId_0_; char unknown_2_[2]; unsigned char unknown_4_; char unknown_5_[2]; unsigned char hasPosition_7_,unknown_8_,unknown_9_,unknown_a_; signed char unknown_b_; unsigned char hasEntrySound_c_; char unknown_d_[3]; Vector3i position_10_; unsigned short rotationY_1c_; short lastScriptedBattleId_1e_; int eventId_20_,arrivalEventId_24_,scriptedBattleId_28_,battleZoneId_2c_; char unknown_30_[0x6c-0x30]; short unknown_6c_; char unknown_6e_[2]; };
 struct Struct_ov017_021be468_4 {
-    unsigned char isFollowingMap_0_,unknown_1_; char unknown_2_[3]; unsigned char activeEnviron_5_,activeStartingMonsterRank_6_,unknown_7_,unknown_8_;
+    unsigned char isFollowingMap_0_,isTreasureMapShown_1_; char unknown_2_[3]; unsigned char activeEnviron_5_,activeStartingMonsterRank_6_,unknown_7_,floorZoneSetIndex_8_;
     char unknown_9_[3]; int entranceZoneId_c_; Vector3i entrancePosition_10_;
 #if defined(jpn)
     char unknown_1c_[0x4c-0x1c];
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
             {
                 unsigned int fileSize; void* loadedFileData; loader->GetLoadedFileByID(task->loadTaskId_20_,&loadedFileData,&fileSize);
                 task->allocator_24_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20,0x2800),0x2800); task->allocator_24_.Reset();
-                TextureVRAMArea_0203d028* textureVRAMArea=&((Struct_ov017_021be468_7*)gameState->GetUnknownGameObject())->unknown_154_->textureVRAMArea_568_;
+                TextureVRAMArea_0203d028* textureVRAMArea=&((Struct_ov017_021be468_7*)gameState->GetUnknownGameObject())->pModelMemory_154_->textureVRAMArea_568_;
                 ((TextureArena*)(textureVRAMArea))->Reset();
                 void* fileData=task->allocator_24_.Allocate(fileSize); memcpy(fileData,loadedFileData,fileSize);
                 AddEffectResource_02057e6c(effectManager,5,&task->allocator_24_,fileData,fileSize,textureVRAMArea); loader->RemoveTask(task->loadTaskId_20_); task->step_8_++;
@@ -103,7 +103,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
                 effectParams[i].position_2c_.x=0; effectParams[i].position_2c_.y=0; effectParams[i].position_2c_.z=0;
                 effectParams[i].rotation_38_.x=0; effectParams[i].rotation_38_.y=0; effectParams[i].rotation_38_.z=0;
                 effectParams[i].scale_44_.x=0x1000; effectParams[i].scale_44_.y=0x1000; effectParams[i].scale_44_.z=0x1000;
-                Struct_ov017_021be468_2* params=&effectParams[i]; params->flags_11_.isFixedView_0_0_=0; params->flags_11_.isViewRelative_0_1_=0; params->flags_11_.isClipped_0_2_=1; params->flags_11_.unknown_0_3_=0; params->flags_11_.unknown_0_4_=0; params->flags_11_.unknown_0_5_=0; params->flags_11_.unknown_0_6_=0; params->flags_11_.unknown_0_7_=0;
+                Struct_ov017_021be468_2* params=&effectParams[i]; params->flags_11_.isFixedView_0_0_=0; params->flags_11_.isViewRelative_0_1_=0; params->flags_11_.isClipped_0_2_=1; params->flags_11_.isLoopDisabled_0_3_=0; params->flags_11_.isLifetimeOverridden_0_4_=0; params->flags_11_.isKeptAlive_0_5_=0; params->flags_11_.isWrappedWithShip_0_6_=0; params->flags_11_.isWrappedWithStarflight_0_7_=0;
                 params->position_2c_=partyMember->obj3D_.position_; params->scale_44_=partyMember->obj3D_.GetScale();
                 PlayEffect_02057fb4(effectManager,5,params);
             }
@@ -126,7 +126,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
             Struct_ov017_021be468_3* zoneEntry=GetZoneEntry_0200fd0c(gameState); VectorizedMemset(zoneEntry,0,0x70);
             zoneEntry->unknown_4_=1; zoneEntry->unknown_8_=1; zoneEntry->unknown_9_=1; zoneEntry->unknown_b_=-1;
             zoneEntry->eventId_20_=-1; zoneEntry->arrivalEventId_24_=-1; zoneEntry->scriptedBattleId_28_=-1; zoneEntry->battleZoneId_2c_=-1; zoneEntry->lastScriptedBattleId_1e_=-1; zoneEntry->hasEntrySound_c_=0; zoneEntry->unknown_6c_=-1;
-            zoneEntry->zoneId_0_=task->entranceZoneId_1c_; zoneEntry->unknown_7_=1; zoneEntry->rotationY_1c_=0x3244; zoneEntry->position_10_=task->arrivalPosition_10_;
+            zoneEntry->zoneId_0_=task->entranceZoneId_1c_; zoneEntry->hasPosition_7_=1; zoneEntry->rotationY_1c_=0x3244; zoneEntry->position_10_=task->arrivalPosition_10_;
             Queue_0201bdac_2* taskQueue=(Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0]; unsigned char* zoneLoadTask=(unsigned char*)gameResources->unknown_ptr_array_36fc[4];
             ResetZoneLoadTask_ov017_0219e310(zoneLoadTask,0); AppendToQueue_020469b4(taskQueue,(QueueNode_0201bdac*)zoneLoadTask);
             if(task->hasPendingGrotto_39_) {
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
                 int isFollowingMap; if(task->isFollowingMapPending_3d_0_) isFollowingMap=1; else isFollowingMap=0; grotto->isFollowingMap_0_=isFollowingMap;
                 grotto->entrancePosition_10_.x=task->pendingEntranceX_42_<<7; grotto->entrancePosition_10_.y=task->pendingEntranceY_44_<<7; grotto->entrancePosition_10_.z=task->pendingEntranceZ_46_<<7;
                 grotto->qualityOrLegacyBossID_83_=task->pendingQualityOrLegacyBossID_3e_; grotto->legacyBossLevel_84_=task->pendingLegacyBossLevel_3f_; grotto->seedOrMinTurns_86_=task->pendingSeedOrMinTurns_40_;
-                grotto->activeStartingMonsterRank_6_=task->pendingStartingMonsterRank_49_0_; grotto->activeEnviron_5_=task->pendingEnviron_49_4_; grotto->unknown_8_=task->unknown_48_; grotto->unknown_1_=0; task->hasPendingGrotto_39_=0;
+                grotto->activeStartingMonsterRank_6_=task->pendingStartingMonsterRank_49_0_; grotto->activeEnviron_5_=task->pendingEnviron_49_4_; grotto->floorZoneSetIndex_8_=task->pendingFloorZoneSetIndex_48_; grotto->isTreasureMapShown_1_=0; task->hasPendingGrotto_39_=0;
             }
             task->isFinished_1_=1; EnablePlayerControl_020397c0(currentLeader); func_ov017_021beb48(task);
             UnloadExtraSoundSet_0205ebec(gSoundEffectManager_02108760);

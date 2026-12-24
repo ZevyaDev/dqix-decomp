@@ -70,12 +70,12 @@ struct Struct_0201c1c8;
 extern "C" ARM int func_02082410(Struct_0201c1c8 *arg0) {
     int var0;
     for (var0 = 0; var0 < 0x11; var0++) {
-        data_02108ef4->unknown_3c_[var0] = (unsigned char) ((Script::Parameter *) arg0)->ToInt();
+        data_02108ef4->attributeSusceptibilities_3c_[var0] = (unsigned char) ((Script::Parameter *) arg0)->ToInt();
         arg0 = (Struct_0201c1c8 *) ((char *) arg0 + sizeof(Script::Parameter));
     }
     int var1;
     for (var1 = 0x11; var1 < 0x16; var1++) {
-        data_02108ef4->unknown_3c_[var1] = 0x64;
+        data_02108ef4->attributeSusceptibilities_3c_[var1] = 0x64;
     }
     return 1;
 }

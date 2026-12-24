@@ -61,26 +61,26 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_765_ = 1;
     arg0->unknown_5a8_ = 0;
     arg0->unknown_12_  = 0;
-    arg0->unknown_9c7_ = 0;
+    arg0->isMapLoadFailed_9c7_ = 0;
     arg0->unknown_778_ = 0;
     arg0->unknown_9c5_ = 0;
     arg0->unknown_76c_ = 0;
     arg0->unknown_770_ = 0;
     arg0->unknown_774_ = 0;
-    arg0->unknown_779_ = 0;
+    arg0->hasLoadedTreasureMarkers_779_ = 0;
     arg0->unknown_9ba_ = 0;
     arg0->unknown_77c_ = 0;
     arg0->unknown_780_ = 0;
     ClearTreasureMarkers_02026644((char *) arg0);
 
-    arg0->unknown_9b8_  = 0;
-    arg0->unknown_9b9_  = 0;
+    arg0->isTreasureMarkerLoadPending_9b8_  = 0;
+    arg0->treasureMarkerLoadStep_9b9_  = 0;
     arg0->unknown_9c8_  = 0;
     arg0->unknown_55d_   = 0xf;
     arg0->unknown_55e_  = 0;
-    arg0->unknown_9cc_ = -1;
+    arg0->minimapSpriteLoadTaskId_9cc_ = -1;
 #if !defined(jpn)
-    arg0->unknown_9f8_ = -1;
+    arg0->mapNameLoadTaskId_9f8_ = -1;
 #endif
     arg0->unknown_9d0_ = -1;
     arg0->unknown_9d4_ = -1;
@@ -97,7 +97,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_a24_ = -1;
     arg0->unknown_a28_ = -1;
     arg0->unknown_a2c_ = -1;
-    arg0->unknown_a30_ = -1;
+    arg0->shipMapPositionsLoadTaskId_a30_ = -1;
     for (int var1 = 0; var1 < 8; var1++) {
         arg0->unknown_9d8_[var1] = -1;
     }
@@ -108,10 +108,10 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->unknown_a95_ = 0;
     arg0->unknown_a97_ = 0;
 #if !defined(jpn)
-    VectorizedMemset(arg0->unknown_ba2_, 0, 0x40);
-    arg0->unknown_be4_ = 0;
-    arg0->unknown_be8_ = 0;
-    arg0->unknown_bec_ = 0;
-    arg0->unknown_bee_ = 0;
+    VectorizedMemset(arg0->mapName_ba2_, 0, 0x40);
+    arg0->mapNameWidth_be4_ = 0;
+    arg0->mapNameScrollOffset_be8_ = 0;
+    arg0->mapNameScrollState_bec_ = 0;
+    arg0->mapNameScrollWaitCount_bee_ = 0;
 #endif
 }

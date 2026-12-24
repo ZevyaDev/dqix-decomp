@@ -88,7 +88,7 @@ struct Struct_020657c8_2 {
 struct Struct_02065920 { unsigned char unknown_0_0_:2; unsigned char unknown_0_2_:1; };
 
 struct Struct_0203de84 {
-    int coordinates_0_[3];
+    int unknown_0_[3];
 };
 
 struct Struct_02065990_4 {
@@ -105,22 +105,22 @@ struct Struct_02065990_5 {
 };
 
 struct Struct_02065990_6 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned char unknown_4_;
+    unsigned char hasRevival_0_;
+    unsigned char hasAilmentCure_1_;
+    unsigned short recoveryAmount_2_;
+    unsigned char isWholeParty_4_;
     unsigned char unknown_5_;
 };
 
 union Struct_02065990_7 {
-    unsigned int packed_0_;
+    unsigned int packedTimestamp_0_;
     struct {
         unsigned int unknown_0_0_ : 7;
         unsigned int unknown_0_7_ : 4;
         unsigned int unknown_1_3_ : 5;
         unsigned int unknown_2_0_ : 5;
         unsigned int unknown_2_5_ : 6;
-    } fields_0_;
+    } timestampFields_0_;
 };
 
 struct Struct_02067ea0_2 {
@@ -931,7 +931,7 @@ extern "C" ARM void func_02065920(unsigned char* arg0, unsigned int arg1) {
 
 extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window, int tickCount) {
     unsigned char* windowView = (unsigned char*)window;
-    unsigned short controlCode;
+    unsigned short glyphCode;
     struct Struct_02065990_6 var2;
     union Struct_02065990_7 timestamp;
     struct Struct_0203de84 leaderPosition;
@@ -979,12 +979,12 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 
     if ((window->unknown_17ff_.unknown_0_0_) != 0) window->unknown_44_ = *(int*)(windowView + 0x44);
 
-    if (window->unknown_19b4_ != 0) {
+    if (window->isScrolling_19b4_ != 0) {
         window->scrollOffset_1868_ = window->scrollOffset_1868_ + numTicks;
         if (window->scrollOffset_1868_ < window->lineHeight_1864_) return;
         window->scrollOffset_1868_ = 0;
         func_0206b61c((Struct_02065990*)windowView);
-        window->unknown_19b4_ = 0;
+        window->isScrolling_19b4_ = 0;
         window->messageState_9a0_ = 5;
         window->unknown_19b5_ = 0;
         return;
@@ -1025,7 +1025,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
         }
     }
 
-    if (*(short*)(windowView + 0x1774) < 0 && window->unknown_19c8_ == 0) {
+    if (*(short*)(windowView + 0x1774) < 0 && window->hasSpeakerlessTextSound_19c8_ == 0) {
         *(signed char*)(windowView + 0x7e2) = 0;
         window->func_02045688();
     }
@@ -1045,31 +1045,31 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 
     while (numGlyphs != 0) {
         if (window->glyphCodeCount_6c_ <= window->typingPosition_78_) return;
-        controlCode = ((unsigned short*)window->pGlyphCodes_4c_)[window->typingPosition_78_];
-        if (func_02069430(windowView, controlCode) != 0) {
-            int paramCount = func_02069444(windowView, controlCode);
+        glyphCode = ((unsigned short*)window->pGlyphCodes_4c_)[window->typingPosition_78_];
+        if (func_02069430(windowView, glyphCode) != 0) {
+            int paramCount = func_02069444(windowView, glyphCode);
             if (paramCount != 0) {
                 *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + paramCount + 1;
                 continue;
             }
-            if (controlCode == 0xff01) {
+            if (glyphCode == 0xff01) {
                 if ((window->messageFlags_195b_ & 4) != 0) {
                     window->messageFlags_195b_ = window->messageFlags_195b_ | 8;
                 }
                 window->messageState_9a0_ = 0;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff02) {
+            } else if (glyphCode == 0xff02) {
                 window->messageState_9a0_ = 0;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff03) {
+            } else if (glyphCode == 0xff03) {
                 window->messageState_9a0_ = 0;
                 window->func_02045688();
                 ResetMessageWindow_02043204((char*)windowView);
                 CloseMessageWindow_02043124(windowView);
                 return;
-            } else if (controlCode == 0xff0b) {
+            } else if (glyphCode == 0xff0b) {
                 window->messageState_9a0_ = 4;
                 window->func_02045688();
                 (windowView + 0x1000)[0x78d] = (windowView + 0x1000)[0x78c];
@@ -1079,33 +1079,33 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                     *(short*)(windowView + 0x1800) = -1;
                 }
                 return;
-            } else if (controlCode == 0xff0c) {
+            } else if (glyphCode == 0xff0c) {
                 window->pauseTicksLeft_1961_ = window->pauseTicks_1960_;
                 window->messageState_9a0_ = 1;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff0d) {
+            } else if (glyphCode == 0xff0d) {
                 window->messageState_9a0_ = 1;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff0a) {
+            } else if (glyphCode == 0xff0a) {
                 window->messageState_9a0_ = 3;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff1d) {
-                var2.unknown_0_ = 0;
-                var2.unknown_1_ = 0;
-                var2.unknown_2_ = 0;
-                var2.unknown_4_ = 0;
+            } else if (glyphCode == 0xff1d) {
+                var2.hasRevival_0_ = 0;
+                var2.hasAilmentCure_1_ = 0;
+                var2.recoveryAmount_2_ = 0;
+                var2.isWholeParty_4_ = 0;
                 var2.unknown_5_ = 0;
-                var2.unknown_0_ = window->unknown_19c6_ == 0;
-                var2.unknown_1_ = window->unknown_19c7_ == 0;
-                var2.unknown_2_ = *(unsigned short*)(windowView + 0x174e);
-                var2.unknown_4_ = 1;
+                var2.hasRevival_0_ = window->isRevivalSkipped_19c6_ == 0;
+                var2.hasAilmentCure_1_ = window->isAilmentCureSkipped_19c7_ == 0;
+                var2.recoveryAmount_2_ = *(unsigned short*)(windowView + 0x174e);
+                var2.isWholeParty_4_ = 1;
                 func_ov017_0218d7b0(((unsigned char*)GetGameResources()), (char*)&var2);
                 *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 return;
-            } else if (controlCode == 0xff1e) {
+            } else if (glyphCode == 0xff1e) {
                 int entryIndex = *(signed char*)(windowView + 0x1785);
                 if (entryIndex >= 0 && entryIndex < *(signed char*)(windowView + 0x1784)) {
                     int memberIndex;
@@ -1141,7 +1141,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 window->entryIndex_1957_ = *(signed char*)(windowView + 0x1785) + 1;
                 *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 return;
-            } else if (controlCode == 0xff1c) {
+            } else if (glyphCode == 0xff1c) {
                 if ((window->unknown_17ff_.unknown_0_2_) != 0) return;
                 window->func_02045688();
                 ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] =
@@ -1153,11 +1153,11 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 window->waitIndex_19ac_ = *(signed char*)(windowView + 0x17dc) & 3;
                 *(signed char*)(windowView + 0x7e2) = 0;
                 return;
-            } else if (controlCode == 0xff1f) {
+            } else if (glyphCode == 0xff1f) {
                 window->messageState_9a0_ = 2;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff20) {
+            } else if (glyphCode == 0xff20) {
                 window->func_02045688();
                 ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] =
                     ((int*)(windowView + 0x173c))[*(signed char*)(windowView + 0x17dc)] - 1;
@@ -1173,47 +1173,47 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 window->waitIndex_19ac_ = *(signed char*)(windowView + 0x17dc) & 3;
                 *(signed char*)(windowView + 0x7e2) = 0;
                 return;
-            } else if (controlCode == 0xff21) {
+            } else if (glyphCode == 0xff21) {
                 window->hasNextPageMarker_19ca_ = 0;
                 window->messageState_9a0_ = 2;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff28) {
+            } else if (glyphCode == 0xff28) {
                 window->isFrameVisible_19b1_ = 1;
                 window->isCharacterDataClearPending_19cd_ = 1;
-            } else if (controlCode == 0xff29) {
+            } else if (glyphCode == 0xff29) {
                 window->isFrameVisible_19b1_ = 0;
                 window->isCharacterDataClearPending_19cd_ = 1;
-            } else if (controlCode == 0xff2a) {
-                window->unknown_19b8_ = 1;
-            } else if (controlCode == 0xff2b) {
-                window->unknown_19b8_ = 0;
-            } else if (controlCode == 0xff2c) {
+            } else if (glyphCode == 0xff2a) {
+                window->isTextCentered_19b8_ = 1;
+            } else if (glyphCode == 0xff2b) {
+                window->isTextCentered_19b8_ = 0;
+            } else if (glyphCode == 0xff2c) {
                 window->npcTargetFacing_1844_ = *(int*)(windowView + 0x1710);
                 window->isTurningNPC_19b6_ = 1;
                 *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff2e) {
+            } else if (glyphCode == 0xff2e) {
                 window->npcTargetFacing_1844_ = window->savedNPCFacing_183c_;
                 window->isTurningNPC_19b6_ = 1;
                 *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 window->func_02045688();
                 return;
-            } else if (controlCode == 0xff2f) {
+            } else if (glyphCode == 0xff2f) {
                 unsigned char* currentLeader = (unsigned char*)GameState::GetInstance()->GetUnknownGameObject();
                 void* npc = GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), window->npcIndex_1838_);
                 if (currentLeader != 0 && npc != 0) {
                     leaderPosition = *(struct Struct_0203de84*)(currentLeader + 0x44);
                     GetNPCPosition_020406f8(&outPosition, (NPC_0203de84_2*)npc);
                     npcPosition = outPosition;
-                    window->npcTargetFacing_1844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(leaderPosition.coordinates_0_[0] - npcPosition.coordinates_0_[0], leaderPosition.coordinates_0_[2] - npcPosition.coordinates_0_[2]));
+                    window->npcTargetFacing_1844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(leaderPosition.unknown_0_[0] - npcPosition.unknown_0_[0], leaderPosition.unknown_0_[2] - npcPosition.unknown_0_[2]));
                     window->isTurningNPC_19b6_ = 1;
                     window->func_02045688();
                 }
                 *(int*)(windowView + 0x44) = *(int*)(windowView + 0x44) + 1;
                 return;
-            } else if (controlCode == 0xff30) {
+            } else if (glyphCode == 0xff30) {
                 window->func_02045688();
                 (windowView + 0x1000)[0x787] = 0x3c;
                 (windowView + 0x1000)[0x7e7] = 1;
@@ -1222,7 +1222,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 *(signed char*)(windowView + 0x7e2) = 0;
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 6, 0);
                 return;
-            } else if (controlCode == 0xff31) {
+            } else if (glyphCode == 0xff31) {
                 window->func_02045688();
                 (windowView + 0x1000)[0x787] = 0x3c;
                 (windowView + 0x1000)[0x7e7] = 1;
@@ -1231,32 +1231,32 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 *(signed char*)(windowView + 0x7e2) = 0;
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x1c, 0);
                 return;
-            } else if (controlCode == 0xff04 || controlCode == 0xff05 || controlCode == 0xff06 || controlCode == 0xff07) {
-                func_02065418(window->unknown_19cc_);
+            } else if (glyphCode == 0xff04 || glyphCode == 0xff05 || glyphCode == 0xff06 || glyphCode == 0xff07) {
+                func_02065418(window->isDrawnOnBG_19cc_);
                 int defaultCursorIndex = 0;
-                if (*(int*)(windowView + 0x218) == 1 || controlCode == 0xff05) defaultCursorIndex = 1;
+                if (*(int*)(windowView + 0x218) == 1 || glyphCode == 0xff05) defaultCursorIndex = 1;
                 *(int*)(windowView + 0x218) = 0;
                 func_020665bc((char*)(windowView + 0x50), defaultCursorIndex, data_020f07b4, data_020f07b9);
-                window->bgScrollOffsets_94c_[2] = defaultCursorIndex;
+                window->scrollAndChoiceState_94c_[2] = defaultCursorIndex;
                 (windowView + 0x1000)[0x7ea] = 1;
                 *(int*)(windowView + 0x85c) = 0;
                 window->messageState_9a0_ = 6;
                 window->func_02045688();
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
-                int isFirstSaveCopyNotFailed = 1;
+                int isInputCooldownNeeded = 1;
                 unsigned char* gameState = (unsigned char*)GameState::GetInstance();
                 unsigned char* gameResources = GetResources_0200fb8c((int*)gameState);
-                if ((gameState + 0x5000)[0xa68] == 2) isFirstSaveCopyNotFailed = 0;
-                if (gameResources != 0 && isFirstSaveCopyNotFailed != 0) (gameResources + 0x4000)[0x134] = 0xa;
+                if ((gameState + 0x5000)[0xa68] == 2) isInputCooldownNeeded = 0;
+                if (gameResources != 0 && isInputCooldownNeeded != 0) (gameResources + 0x4000)[0x134] = 0xa;
                 return;
-            } else if (controlCode == 0xff08) {
+            } else if (glyphCode == 0xff08) {
                 volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;
                 unsigned int layerBits = (*displayControl & 0x1f00) >> 8;
                 unsigned int otherBits = *displayControl & ~0x1f00;
                 *displayControl = otherBits | ((layerBits | 0x10) << 8);
-                func_02065418(window->unknown_19cc_);
+                func_02065418(window->isDrawnOnBG_19cc_);
                 func_020665bc((char*)(windowView + 0x50), 0, data_020f07c0, data_020f07c7);
-                window->bgScrollOffsets_94c_[2] = 0;
+                window->scrollAndChoiceState_94c_[2] = 0;
                 (windowView + 0x1000)[0x7ea] = 1;
                 *(int*)(windowView + 0x85c) = 1;
                 window->messageState_9a0_ = 6;
@@ -1265,7 +1265,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                 unsigned char* gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
                 if (gameResources != 0) (gameResources + 0x4000)[0x134] = 0xa;
                 return;
-            } else if (controlCode == 0xff0f) {
+            } else if (glyphCode == 0xff0f) {
                 unsigned char* questDisplay = window->pQuestDisplay_8c_;
                 {
                     *(unsigned short*)(questDisplay + 0xda) = *(unsigned short*)(questDisplay + 0xda) | 0x40;
@@ -1275,29 +1275,29 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                     int questId = GetQuestIdByNumber_020965ac((QuestManager_02065990_3*)questManager, (unsigned char)*(short*)(windowView + 0x1776));
                     GetCurrentDate_020cf0fc((int)&currentDate);
                     GetCurrentTime_020cf1a8((int)&currentTime);
-                    timestamp.fields_0_.unknown_0_0_ = currentDate.year_0_;
-                    timestamp.fields_0_.unknown_0_7_ = currentDate.month_4_;
-                    timestamp.fields_0_.unknown_1_3_ = currentDate.day_8_;
-                    timestamp.fields_0_.unknown_2_0_ = currentTime.hour_0_;
-                    timestamp.fields_0_.unknown_2_5_ = currentTime.minute_4_;
-                    *(unsigned int*)(questManager + questId * 4 + 0x178) = timestamp.packed_0_;
+                    timestamp.timestampFields_0_.unknown_0_0_ = currentDate.year_0_;
+                    timestamp.timestampFields_0_.unknown_0_7_ = currentDate.month_4_;
+                    timestamp.timestampFields_0_.unknown_1_3_ = currentDate.day_8_;
+                    timestamp.timestampFields_0_.unknown_2_0_ = currentTime.hour_0_;
+                    timestamp.timestampFields_0_.unknown_2_5_ = currentTime.minute_4_;
+                    *(unsigned int*)(questManager + questId * 4 + 0x178) = timestamp.packedTimestamp_0_;
                     QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x32);
                 }
-            } else if (controlCode > 0xff39 && controlCode < 0xff4e) {
+            } else if (glyphCode > 0xff39 && glyphCode < 0xff4e) {
                 window->func_02045688();
-                QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, controlCode - 0xff08);
+                QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, glyphCode - 0xff08);
                 window->isWaitingForJingle_19c9_ = 1;
                 return;
-            } else if (controlCode >= 0xff4f && controlCode <= 0xff51) {
+            } else if (glyphCode >= 0xff4f && glyphCode <= 0xff51) {
                 int soundEffectIndex = -1;
-                if (controlCode == 0xff50) soundEffectIndex = 0xe;
+                if (glyphCode == 0xff50) soundEffectIndex = 0xe;
                 if (soundEffectIndex >= 0) {
                     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0xe, 0);
                 }
-            } else if (controlCode == 0xff10) {
+            } else if (glyphCode == 0xff10) {
                 unsigned char* questDisplay = window->pQuestDisplay_8c_;
                 if (questDisplay != 0) *(short*)(questDisplay + 0xd2) = *(short*)(windowView + 0x1776);
-            } else if (controlCode == 0xff11) {
+            } else if (glyphCode == 0xff11) {
                 unsigned char* questDisplay = window->pQuestDisplay_8c_;
                 if (questDisplay != 0) {
                     *(unsigned short*)(questDisplay + 0xda) = *(unsigned short*)(questDisplay + 0xda) | 0x200;
@@ -1305,7 +1305,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                     *&window->messageFlags_195b_ |= 1;
                     QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x33);
                 }
-            } else if (controlCode == 0xff13) {
+            } else if (glyphCode == 0xff13) {
                 unsigned char* questDisplay = window->pQuestDisplay_8c_;
                 if (questDisplay != 0) {
                     *(unsigned short*)(questDisplay + 0xda) = *(unsigned short*)(questDisplay + 0xda) | 0x300;
@@ -1313,21 +1313,21 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
                     *&window->messageFlags_195b_ |= 1;
                     QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x44);
                 }
-            } else if (controlCode == 0xff12) {
+            } else if (glyphCode == 0xff12) {
                 if (window->pQuestDisplay_8c_ != 0) {
                     func_0208beb4((unsigned char*)(window->pQuestDisplay_8c_));
                 }
-            } else if (controlCode == 0xff37) {
+            } else if (glyphCode == 0xff37) {
                 var12 = true;
-            } else if (controlCode == 0xff38) {
+            } else if (glyphCode == 0xff38) {
                 var12 = false;
-            } else if (controlCode >= 0xff52 && controlCode <= 0xff55) {
-                int volumeSetting = *(signed char*)(windowView + 0x1778 + (controlCode - 0xff52));
+            } else if (glyphCode >= 0xff52 && glyphCode <= 0xff55) {
+                int volumeSetting = *(signed char*)(windowView + 0x1778 + (glyphCode - 0xff52));
                 SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, ((volumeSetting * 0x21dd) >> 10) & 0x7f);
-            } else if (controlCode == 0xff0e) {
-                window->unknown_19c0_ = 1;
+            } else if (glyphCode == 0xff0e) {
+                window->isShaking_19c0_ = 1;
                 window->timerTicksLeft_195d_ = 0x1e;
-            } else if ((unsigned short)(controlCode + 0xe6) <= 1) {
+            } else if ((unsigned short)(glyphCode + 0xe6) <= 1) {
                 numGlyphs++;
             }
         }
@@ -1843,7 +1843,7 @@ extern "C" ARM void func_0206917c(MessageWindow_02021b84* arg0, int arg1) {
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         }
     case -2:
-        arg0->bgScrollOffsets_94c_[2] = 1;
+        arg0->scrollAndChoiceState_94c_[2] = 1;
         ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
         func_0206cbe8(arg0, 0xff15, arg0->unknown_24_);
         func_0205c840(arg0->unknown_50_);
@@ -1868,7 +1868,7 @@ extern "C" ARM void func_02069294(MessageWindow_02021b84* arg0, int arg1) {
     case 1:
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
     case -2:
-        arg0->bgScrollOffsets_94c_[2] = 1;
+        arg0->scrollAndChoiceState_94c_[2] = 1;
         ReleaseMessageTextGlyphs_0206b104((MessageWindow_0206b104*)arg0);
         func_0206cbe8(arg0, 0xff17, arg0->unknown_24_);
         func_0205c840(arg0->unknown_50_);
@@ -3047,7 +3047,7 @@ extern "C" ARM const char* func_0206bed8(Struct_0206a3c0_2* arg0, const char* ar
         var3 = *(Struct_0203de84*)&var1->obj3D_.position_;
         GetNPCPosition_020406f8(&var5, (NPC_0203de84_2*)var2);
         var4 = var5;
-        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.coordinates_0_[0] - var4.coordinates_0_[0], var3.coordinates_0_[2] - var4.coordinates_0_[2]));
+        arg0->unknown_1000_.unknown_844_ = fix32ReduceAngle0To2Pi(fix32_Atan2(var3.unknown_0_[0] - var4.unknown_0_[0], var3.unknown_0_[2] - var4.unknown_0_[2]));
         arg0->unknown_1000_.unknown_9b6_ = 1;
     }
     arg0->unknown_1000_.unknown_959_ = 0;

@@ -33,7 +33,7 @@ struct Struct_ov023_021f1234_4 {
     char unknown1_0_[0x998];
 #endif
 
-    int unknown_998_;
+    int isOpen_998_;
     char unknown_99c_[4];
     int messageState_9a0_;
 #if defined(jpn)
@@ -49,7 +49,7 @@ struct Struct_ov023_021f1234_4 {
     char unknown_19b0_[0x19b2 - 0x19b0];
 #endif
 
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
 
 struct Struct_ov023_021f1234_5 {
@@ -232,8 +232,8 @@ extern "C" ARM int UpdateBattleEndSkillPointAllocationPhase_ov023_021f1234(Struc
                     StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x24), 1, 0xe3);
 #endif
 
-                    messageWindow->unknown_19b2_ = 0;
-                    messageWindow->unknown_998_ = 1;
+                    messageWindow->hasTextSound_19b2_ = 0;
+                    messageWindow->isOpen_998_ = 1;
                 }
                 phaseState->state_0_ = 100;
             }

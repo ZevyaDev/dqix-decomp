@@ -55,7 +55,7 @@ extern "C" ARM void func_020679d4(char* arg0, int arg1) {
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
     case -2:
 #if defined(jpn)
-        arg0->bgScrollOffsets_94c_[2] = 1;
+        arg0->scrollAndChoiceState_94c_[2] = 1;
 #else
         *(int*)(arg0 + Enum_020679d4_2388) = 1;
 #endif

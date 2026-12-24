@@ -62,7 +62,7 @@ extern "C" ARM void func_020230fc(Struct_02020554* arg0, char* arg1, int arg2) {
 #if defined(jpn)
     if (var10->substruct_c_.jpbuffer[0] != 0) {
 #else
-    if (arg0->unknown_ba2_[0] != 0) {
+    if (arg0->mapName_ba2_[0] != 0) {
 #endif
         arg0->unknown_5a8_ = 1;
         func_02023064(var4, 0x12, var0, var1, var2, var3);
@@ -72,10 +72,10 @@ extern "C" ARM void func_020230fc(Struct_02020554* arg0, char* arg1, int arg2) {
         var7 = var11 * 8 - func_020d2ff0(var10->substruct_c_.jpbuffer) / 2 * 10;
         var7 /= 2;
 #else
-        var8 = arg0->unknown_be4_;
+        var8 = arg0->mapNameWidth_be4_;
         var9 = (var8 + 7) & ~7;
         if (var8 > 0x90) {
-            var7 = -arg0->unknown_be8_;
+            var7 = -arg0->mapNameScrollOffset_be8_;
         } else {
             var7 = (var9 - var8) >> 1;
         }
@@ -88,7 +88,7 @@ extern "C" ARM void func_020230fc(Struct_02020554* arg0, char* arg1, int arg2) {
 #if defined(jpn)
         DrawCanvasText_0205b234(&var5, (short)var7, 3, var10->substruct_c_.jpbuffer, 10, 15);
 #else
-        DrawCanvasText_0205b234(&var5, (short)var7, 3, arg0->unknown_ba2_, 0xf, 0);
+        DrawCanvasText_0205b234(&var5, (short)var7, 3, arg0->mapName_ba2_, 0xf, 0);
 #endif
     }
 }

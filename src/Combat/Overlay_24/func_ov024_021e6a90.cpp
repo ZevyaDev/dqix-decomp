@@ -10,13 +10,13 @@ struct Struct_ov024_021e6a90_9 {
     char unknown_22_[0x24 - 0x22];
     signed char tensionStage_24_;
     char unknown_25_[0x3e - 0x25];
-    unsigned char fireResistance_3e_;
-    unsigned char frostResistance_3f_;
-    unsigned char wooshResistance_40_;
-    unsigned char bangResistance_41_;
-    unsigned char earthResistance_42_;
-    unsigned char zamResistance_43_;
-    unsigned char lifeResistance_44_;
+    unsigned char fireSusceptibility_3e_;
+    unsigned char frostSusceptibility_3f_;
+    unsigned char wooshSusceptibility_40_;
+    unsigned char bangSusceptibility_41_;
+    unsigned char earthSusceptibility_42_;
+    unsigned char zamSusceptibility_43_;
+    unsigned char lifeSusceptibility_44_;
     char unknown_45_[0x58 - 0x45];
     int unknown_58_0_ : 18;
     int spellResistanceBuff_5a_2_ : 3;
@@ -310,16 +310,16 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     if (target && action->attribute_a_6_ == 8 && action->id_4_0_ != 0x1f9 && action->id_4_0_ != 0x205) {
         if (HasFireFource_020886b0((Struct_020886b0*)attacker->pCurrentStats_138_)) {
             fourceDamage = 1.1f * damage;
-            fourceDamage = fourceDamage * (target->pCurrentStats_138_->fireResistance_3e_ / 100.0f);
+            fourceDamage = fourceDamage * (target->pCurrentStats_138_->fireSusceptibility_3e_ / 100.0f);
         } else if (HasFrostFource_020886f8((Struct_020886f8*)attacker->pCurrentStats_138_)) {
             fourceDamage = 1.1f * damage;
-            fourceDamage = fourceDamage * (target->pCurrentStats_138_->frostResistance_3f_ / 100.0f);
+            fourceDamage = fourceDamage * (target->pCurrentStats_138_->frostSusceptibility_3f_ / 100.0f);
         } else if (HasGaleFource_02088740((Struct_02088740*)attacker->pCurrentStats_138_)) {
             struct Struct_ov024_021e6a90_9* stats = target->pCurrentStats_138_;
             float secondAttributeDamage = 1.1f * damage;
-            secondAttributeDamage = secondAttributeDamage * (stats->bangResistance_41_ / 100.0f);
+            secondAttributeDamage = secondAttributeDamage * (stats->bangSusceptibility_41_ / 100.0f);
             float firstAttributeDamage = 1.1f * damage;
-            firstAttributeDamage = firstAttributeDamage * (stats->wooshResistance_40_ / 100.0f);
+            firstAttributeDamage = firstAttributeDamage * (stats->wooshSusceptibility_40_ / 100.0f);
             fourceDamage = firstAttributeDamage;
             if (firstAttributeDamage < secondAttributeDamage) {
                 fourceDamage = secondAttributeDamage;
@@ -327,16 +327,16 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
         } else if (HasFunerealFource_02088788((Struct_02088788*)attacker->pCurrentStats_138_)) {
             struct Struct_ov024_021e6a90_9* stats = target->pCurrentStats_138_;
             float secondAttributeDamage = 1.1f * damage;
-            secondAttributeDamage = secondAttributeDamage * (stats->zamResistance_43_ / 100.0f);
+            secondAttributeDamage = secondAttributeDamage * (stats->zamSusceptibility_43_ / 100.0f);
             float firstAttributeDamage = 1.1f * damage;
-            firstAttributeDamage = firstAttributeDamage * (stats->earthResistance_42_ / 100.0f);
+            firstAttributeDamage = firstAttributeDamage * (stats->earthSusceptibility_42_ / 100.0f);
             fourceDamage = firstAttributeDamage;
             if (firstAttributeDamage < secondAttributeDamage) {
                 fourceDamage = secondAttributeDamage;
             }
         } else if (HasLifeFource_020887d0((Struct_020887d0*)attacker->pCurrentStats_138_)) {
             fourceDamage = 1.1f * damage;
-            fourceDamage = fourceDamage * (target->pCurrentStats_138_->lifeResistance_44_ / 100.0f);
+            fourceDamage = fourceDamage * (target->pCurrentStats_138_->lifeSusceptibility_44_ / 100.0f);
         }
         if (HasFource_02088660((ModifiableCombatStats_02088660*)attacker->pCurrentStats_138_)) {
             hasAttributeDamage = 1;

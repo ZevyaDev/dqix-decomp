@@ -92,7 +92,7 @@ extern "C" ARM void func_020897b4(unsigned char arg0, unsigned char arg1, int ar
     var9->unknown_16c_[arg2] = arg1;
     var9->unknown_138_[arg2] = var8->requestedLevelEntry_0_.requiredExperience_0_0_;
     var9->unknown_564_ = var8->requestedLevelEntry_0_.skillPoints_4_7_;
-    SetLevelStats_02083cbc(var9, var8, var1.unknown_3c_);
+    SetLevelStats_02083cbc(var9, var8, var1.attributeSusceptibilities_3c_);
 
     if (arg4 != 0) {
         CalculatePartyMemberStats_02083e28(var9, 0);

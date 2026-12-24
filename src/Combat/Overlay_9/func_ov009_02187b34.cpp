@@ -59,7 +59,7 @@ extern "C" Object3D* GetCharacterModelObject_ov023_021e6194(void* model);
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
 extern "C" unsigned int* func_020d6c00();
 extern "C" void UpdateFade_ov023_021dac40(void* menu, unsigned int tickCount);
-extern "C" int CountDownWaitTicks_ov009_0218a930(void* menu, unsigned int tickCount);
+extern "C" int CountDownWaitTime_ov009_0218a930(void* menu, unsigned int tickCount);
 extern "C" void EaseCameraEyeTo_0202ee38(char* camera, int destination, int stepDivisor);
 extern "C" void EaseCameraTargetTo_0202ee58(char* camera, int destination, int stepDivisor);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
@@ -139,7 +139,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
     if (tickCount == 0)
         tickCount = 1;
     UpdateFade_ov023_021dac40(menu, tickCount);
-    if (CountDownWaitTicks_ov009_0218a930(menu, tickCount) > 0)
+    if (CountDownWaitTime_ov009_0218a930(menu, tickCount) > 0)
         return;
 
     switch (menu->unknown_c59_)

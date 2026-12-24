@@ -58,7 +58,7 @@ extern "C" ARM int func_02046530(MessageWindow_02021b84* arg0, const char* arg1,
                 Struct_0204166c* var10 = &var5[var7];
                 bool var11 = false;
                 bool var12 = false;
-                if (arg0->unknown_19cc_ == 0) {
+                if (arg0->isDrawnOnBG_19cc_ == 0) {
                     short var13 = var1 << 1;
                     memset(var9, 0, 0x80);
                     bool var16;

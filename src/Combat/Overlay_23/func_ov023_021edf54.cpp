@@ -25,7 +25,7 @@ struct Struct_020a0300;
 
 struct Struct_ov023_021ed7e0 {
     unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 1;
+    unsigned int isFullyRecorded_1_2_ : 1;
     unsigned int unknown_1_3_ : 7;
     unsigned int unknown_2_2_ : 7;
     unsigned int unknown_3_1_ : 7;
@@ -62,32 +62,32 @@ struct Struct_ov023_021edf54_7 {
     Struct_ov023_021edf54_17 unknown_0_;
     Struct_ov023_021edf54_18 unknown_18_;
     Struct_ov023_021edf54_22 unknown_3c_;
-    Struct_ov023_021edf54_23 unknown_94_;
+    Struct_ov023_021edf54_23 currentStats_94_;
     Struct_ov023_021edf54_24 experience_138_;
     Struct_ov023_021edf54_27 levels_16c_;
     Struct_ov023_021edf54_31 revocationCounts_186_;
     Struct_ov023_021edf54_25 equipment_194_;
-    Struct_ov023_021edf54_25 unknown_2f4_;
+    Struct_ov023_021edf54_25 battleParams_2f4_;
     Struct_ov023_021edf54_28 heldItems_454_;
     Struct_ov023_021edf54_32 skillPoints_464_;
-    unsigned long long unknown_480_;
+    unsigned long long hiddenStartTimestamp_480_;
     Struct_ov023_021edf54_29 appearance_488_;
     Struct_ov023_021edf54_30 vocationEquipment_4a4_;
     unsigned short remainingSkillPoints_564_;
     unsigned short unknown_566_;
-    short unknown_568_;
+    short objectIndex_568_;
     unsigned char color_56a_;
     unsigned char unknown_56b_;
-    unsigned char unknown_56c_;
-    unsigned char unknown_56d_;
-    unsigned char unknown_56e_;
+    unsigned char isHiddenFromMonsters_56c_;
+    unsigned char isHiddenByHolyWater_56d_;
+    unsigned char isReloadPending_56e_;
 #if defined(jpn)
     Struct_ov023_021edf54_6 unknown_56f_;
 #else
-    unsigned char unknown1_56f_;
-    Struct_ov023_021edf54_2 unknown_570_;
+    unsigned char sharedNameBuffer_56f_;
+    Struct_ov023_021edf54_2 equipmentNames_570_;
 #endif
-    Struct_ov023_021edf54_25 unknown_6f0_;
+    Struct_ov023_021edf54_25 equipData_6f0_;
     Struct_ov023_021edf54_26 seedBonuses_850_;
     Struct_ov023_021edf54_3 learnedSkillEntries_8ec_;
     Struct_ov023_021edf54_4 learnedSpells_910_;
@@ -110,7 +110,7 @@ struct Struct_ov023_021edf54_8 {
     unsigned char memberIndex_0_;
     unsigned char vocation_1_;
     unsigned char level_2_;
-    unsigned char unknown_3_;
+    unsigned char isDead_3_;
     int experience_4_;
     char name_8_[Enum_ov023_021edf54_48];
     Struct_ov023_021edf54_7 memberData_38_;
@@ -118,7 +118,7 @@ struct Struct_ov023_021edf54_8 {
 
 struct Struct_ov023_021edf54_9 {
     char unknown_0_[0x10];
-    unsigned char unknown_10_;
+    unsigned char isNothingGained_10_;
     char unknown_11_[0xf4 - 0x11];
     char experienceAdjustTable_f4_[0x24];
     Struct_ov023_021edf54_8 snapshots_118_[4];
@@ -144,7 +144,7 @@ struct Struct_ov023_021edf54_12 {
     unsigned short unknown_1_6_ : 2;
     unsigned short monsterId_2_;
     short monsterListId_4_;
-    unsigned char unknown_6_;
+    unsigned char isFullyRecorded_6_;
     char unknown_7_[3];
 };
 
@@ -185,7 +185,7 @@ struct Struct_ov023_021edf54_15 {
     char unknown_a_[2];
     int scriptedBattleId_c_;
     char unknown_10_[0x25 - 0x10];
-    unsigned char unknown_25_;
+    unsigned char isLegacyMapBoss_25_;
     char unknown_26_[0x2a - 0x26];
     signed char ownerObjectIndex_2a_;
 };
@@ -197,8 +197,8 @@ struct Struct_ov023_021edf54_16 {
     char unknown_2a4_[0xeac - 0x2a4];
     int step_eac_;
     char unknown_eb0_[0x5758 - 0xeb0 + Enum_ov023_021edf54_0_3 - Enum_ov023_021edf54_0_2];
-    int gainedExperience_5758_[4];
-    int gainedGold_5768_;
+    int experienceGains_5758_[4];
+    int goldEarned_5768_;
     char unknown_576c_[0x58c0 - 0x576c];
     int totalExperience_58c0_;
     int totalGold_58c4_;
@@ -211,18 +211,18 @@ struct Struct_ov023_021edf54_16 {
     unsigned char dropCount_5900_;
     signed char dropRecipientMask_5901_;
     char unknown_5902_[0x6e24 - 0x5902];
-    int unknown_6e24_;
+    int isTreasureMapDropped_6e24_;
     unsigned short treasureMapItemId_6e28_;
 };
 
 struct Struct_ov023_021edf54_19 {
     char unknown_0_[0x42e2 + Enum_ov023_021edf54_0_4];
-    unsigned char unknown_42e2_;
+    unsigned char isHostLost_42e2_;
 };
 
 struct Struct_ov023_021edf54_20 {
     char unknown_0_[0x19b2 + Enum_ov023_021edf54_0_5];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
 
 struct Struct_ov023_021edf54_21 {
@@ -260,13 +260,13 @@ extern "C" void func_020a0858(Struct_020a0858* arg0, unsigned int arg1);
 extern "C" void func_020a0300(Struct_020a0300* arg0, unsigned int arg1);
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
-extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
+extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0* arg0);
 extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 extern "C" int IsDead_02010088(Struct_02010088* object);
 extern "C" int func_ov023_021eea98(Struct_ov023_021edf54* arg0);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" EventSyncEntry_020e385c* GetEventSyncTable_020e3808();
 extern "C" void AddEventSyncPlayer_020e39d4(EventSyncEntry_020e385c* entry, int protagonistObjectIndex, int type, int eventId);
@@ -333,7 +333,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
         int experienceOverride = 0;
         for (int i = 0; i < 4; i++) {
             if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->pBattleSetup_2a0_, i))
-                battleScene->gainedExperience_5758_[i] = func_ov023_021f4098(battleScene, i, experienceOverride);
+                battleScene->experienceGains_5758_[i] = func_ov023_021f4098(battleScene, i, experienceOverride);
         }
 
         Struct_ov023_021edf54_14* battle = battleScene->pBattle_29c_;
@@ -346,23 +346,23 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
         if (entryCount == 0) {
             Struct_ov023_021edf54_13* encounter = &battle->encounter_81b0_;
             unsigned char instantDefeatCount = battle->inline_ov023_021edf54();
-            int var30 = 0;
+            int isEncounterInstantlyDefeated = 0;
             if (encounter->enemyCount_0_ <= instantDefeatCount)
-                var30 = 1;
+                isEncounterInstantlyDefeated = 1;
             if (encounter->kindCount_1_6_ > 1) {
-                if (var30 == 0)
+                if (isEncounterInstantlyDefeated == 0)
                     battleScene->resultMessageKind_58c9_ = 5;
                 else
                     battleScene->resultMessageKind_58c9_ = 8;
                 battleScene->resultMonsterId_58ca_ = 0;
             } else if (encounter->enemyCount_0_ > 1) {
-                if (var30 == 0)
+                if (isEncounterInstantlyDefeated == 0)
                     battleScene->resultMessageKind_58c9_ = 4;
                 else
                     battleScene->resultMessageKind_58c9_ = 7;
                 battleScene->resultMonsterId_58ca_ = encounter->firstMonsterId_4e_;
             } else {
-                if (var30 == 0)
+                if (isEncounterInstantlyDefeated == 0)
                     battleScene->resultMessageKind_58c9_ = 3;
                 else
                     battleScene->resultMessageKind_58c9_ = 6;
@@ -394,10 +394,10 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
 
         func_ov023_021f454c(battleScene);
         func_ov017_021cd218(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->totalGold_58c4_, battleScene->turnCount_58cc_, battleScene->livingMemberMask_58c8_, battleScene->resultMessageKind_58c9_, battleScene->resultMonsterId_58ca_);
-        if (battleScene->pBattleSetup_2a0_->unknown_25_ == 0) {
-            func_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->gainedExperience_5758_, 0, 0);
+        if (battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ == 0) {
+            func_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, 0, 0);
             func_ov017_021cd35c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->drops_58d0_, battleScene->dropCount_5900_, battleScene->dropRecipientMask_5901_);
-            if (battleScene->unknown_6e24_ != 0)
+            if (battleScene->isTreasureMapDropped_6e24_ != 0)
                 func_ov017_021cd4c8(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->treasureMapItemId_6e28_, battleScene->dropRecipientMask_5901_);
             if (battleScene->pBattle_29c_->metalExperience_8e34_ != 0) {
                 unsigned int metalExperience = inline_ov023_021edf54_4(battleScene->pBattle_29c_->experienceMultiplier_8e3c_, battleScene->pBattle_29c_->metalExperience_8e34_);
@@ -416,10 +416,10 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
             }
         }
     } else {
-        if (gameResources->unknown_42e2_ != 0)
+        if (gameResources->isHostLost_42e2_ != 0)
             SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
-        if (IsLocalWirelessGuest_0202c540(wireless) && battleScene->pBattleSetup_2a0_->unknown_25_ != 0)
-            messageWindow->unknown_19b2_ = 0;
+        if (IsLocalWirelessGuest_0202c540(wireless) && battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ != 0)
+            messageWindow->hasTextSound_19b2_ = 0;
         if (!func_ov000_02160fd4(battleScene, 0x2000))
             return battleScene->step_eac_;
         if (!func_ov000_02160fd4(battleScene, 0x4000))
@@ -445,8 +445,8 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
             if (totalDefeatCount > 999)
                 totalDefeatCount = 999;
             entry.unknown_0_0_ = totalDefeatCount;
-            if (defeatedMonster->unknown_6_ != 0)
-                entry.unknown_1_2_ = defeatedMonster->unknown_6_;
+            if (defeatedMonster->isFullyRecorded_6_ != 0)
+                entry.isFullyRecorded_1_2_ = defeatedMonster->isFullyRecorded_6_;
             func_020abe84(0, &monsterListId, &entry, 1);
         }
     }
@@ -459,38 +459,38 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
                 snapshot->memberIndex_0_ = i;
                 snapshot->vocation_1_ = member->pPartyMemberData_150_->vocation_950_;
                 snapshot->level_2_ = GetLevel_0202053c(member);
-                snapshot->unknown_3_ = IsDead_02010088((Struct_02010088*)member);
-                snapshot->experience_4_ = battleScene->gainedExperience_5758_[i] + func_ov023_021eea98((Struct_ov023_021edf54*)member);
+                snapshot->isDead_3_ = IsDead_02010088((Struct_02010088*)member);
+                snapshot->experience_4_ = battleScene->experienceGains_5758_[i] + func_ov023_021eea98((Struct_ov023_021edf54*)member);
                 Struct_ov023_021edf54_7* memberData = (Struct_ov023_021edf54_7*)func_02053c6c((unsigned char*)member);
                 snapshot->memberData_38_.unknown_0_ = memberData->unknown_0_;
                 snapshot->memberData_38_.unknown_18_ = memberData->unknown_18_;
                 snapshot->memberData_38_.unknown_3c_ = memberData->unknown_3c_;
-                snapshot->memberData_38_.unknown_94_ = memberData->unknown_94_;
+                snapshot->memberData_38_.currentStats_94_ = memberData->currentStats_94_;
                 snapshot->memberData_38_.experience_138_ = memberData->experience_138_;
                 snapshot->memberData_38_.levels_16c_ = memberData->levels_16c_;
                 snapshot->memberData_38_.revocationCounts_186_ = memberData->revocationCounts_186_;
                 snapshot->memberData_38_.equipment_194_ = memberData->equipment_194_;
-                snapshot->memberData_38_.unknown_2f4_ = memberData->unknown_2f4_;
+                snapshot->memberData_38_.battleParams_2f4_ = memberData->battleParams_2f4_;
                 snapshot->memberData_38_.heldItems_454_ = memberData->heldItems_454_;
                 snapshot->memberData_38_.skillPoints_464_ = memberData->skillPoints_464_;
-                snapshot->memberData_38_.unknown_480_ = memberData->unknown_480_;
+                snapshot->memberData_38_.hiddenStartTimestamp_480_ = memberData->hiddenStartTimestamp_480_;
                 snapshot->memberData_38_.appearance_488_ = memberData->appearance_488_;
                 snapshot->memberData_38_.vocationEquipment_4a4_ = memberData->vocationEquipment_4a4_;
                 snapshot->memberData_38_.remainingSkillPoints_564_ = memberData->remainingSkillPoints_564_;
                 snapshot->memberData_38_.unknown_566_ = memberData->unknown_566_;
-                snapshot->memberData_38_.unknown_568_ = memberData->unknown_568_;
+                snapshot->memberData_38_.objectIndex_568_ = memberData->objectIndex_568_;
                 snapshot->memberData_38_.color_56a_ = memberData->color_56a_;
                 snapshot->memberData_38_.unknown_56b_ = memberData->unknown_56b_;
-                snapshot->memberData_38_.unknown_56c_ = memberData->unknown_56c_;
-                snapshot->memberData_38_.unknown_56d_ = memberData->unknown_56d_;
-                snapshot->memberData_38_.unknown_56e_ = memberData->unknown_56e_;
+                snapshot->memberData_38_.isHiddenFromMonsters_56c_ = memberData->isHiddenFromMonsters_56c_;
+                snapshot->memberData_38_.isHiddenByHolyWater_56d_ = memberData->isHiddenByHolyWater_56d_;
+                snapshot->memberData_38_.isReloadPending_56e_ = memberData->isReloadPending_56e_;
 #if defined(jpn)
                 snapshot->memberData_38_.unknown_56f_ = memberData->unknown_56f_;
 #else
-                snapshot->memberData_38_.unknown1_56f_ = memberData->unknown1_56f_;
-                snapshot->memberData_38_.unknown_570_ = memberData->unknown_570_;
+                snapshot->memberData_38_.sharedNameBuffer_56f_ = memberData->sharedNameBuffer_56f_;
+                snapshot->memberData_38_.equipmentNames_570_ = memberData->equipmentNames_570_;
 #endif
-                snapshot->memberData_38_.unknown_6f0_ = memberData->unknown_6f0_;
+                snapshot->memberData_38_.equipData_6f0_ = memberData->equipData_6f0_;
                 snapshot->memberData_38_.seedBonuses_850_ = memberData->seedBonuses_850_;
                 snapshot->memberData_38_.learnedSkillEntries_8ec_ = memberData->learnedSkillEntries_8ec_;
                 snapshot->memberData_38_.learnedSpells_910_ = memberData->learnedSpells_910_;
@@ -514,8 +514,8 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
     }
     _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->partyOrderCount_279d_ = GetPartyOrder_020114ec((char*)gameState, _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->partyOrder_2799_);
 
-    if (battleScene->pBattleSetup_2a0_->unknown_25_ == 0)
-        _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->unknown_10_ = func_ov023_021f5150(battleScene, battleScene->pBattleSetup_2a0_, battleScene->gainedExperience_5758_, &battleScene->gainedGold_5768_, 0) ? 1 : 0;
+    if (battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_ == 0)
+        _ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->isNothingGained_10_ = func_ov023_021f5150(battleScene, battleScene->pBattleSetup_2a0_, battleScene->experienceGains_5758_, &battleScene->goldEarned_5768_, 0) ? 1 : 0;
 
     if (IsLocalWirelessGuest_0202c540(wireless) && battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ == 0x13)
         AddEventSyncPlayer_020e39d4(GetEventSyncTable_020e3808(), 0, 1, 0x71e8);

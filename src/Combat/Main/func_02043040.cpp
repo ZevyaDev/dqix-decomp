@@ -22,5 +22,5 @@ extern "C" ARM void func_02043040(MessageWindow_02021b84* arg0) {
     arg0->scrollOffset_1868_ = 0;
     arg0->messageState_9a0_ = 0;
     arg0->hasTextSound_19b2_ = 0;
-    arg0->unknown_19b4_ = 0;
+    arg0->isScrolling_19b4_ = 0;
 }

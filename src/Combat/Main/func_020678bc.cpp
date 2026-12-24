@@ -67,7 +67,7 @@ extern "C" ARM void func_020678bc(char* arg0, int arg1) {
         }
     case -2:
 #if defined(jpn)
-        arg0->bgScrollOffsets_94c_[2] = 1;
+        arg0->scrollAndChoiceState_94c_[2] = 1;
 #else
         *(int*)(arg0 + Enum_020678bc_2388) = 1;
 #endif

@@ -178,10 +178,10 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
     } else if (var10 == 3) {
         if (var4->GetTaskStatus(arg0->unknown_a04_) == 0) return;
  #if !defined(jpn)
-        arg0->unknown_be4_ = 0;
-        arg0->unknown_be8_ = 0;
-        arg0->unknown_bec_ = 0;
-        arg0->unknown_bee_ = 0;
+        arg0->mapNameWidth_be4_ = 0;
+        arg0->mapNameScrollOffset_be8_ = 0;
+        arg0->mapNameScrollState_bec_ = 0;
+        arg0->mapNameScrollWaitCount_bee_ = 0;
 #endif
         SetSubScreenMapName_02026428(arg0, var9->activeMapNameNoLevel);
         SetSubScreenMapLevel_02026470(arg0, var9->activeMapLevel);
@@ -218,7 +218,7 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
         LoadToSubObjVRAM(var14, 0x2bc0, 0x540);
 #else
         char* var16 = (char*)0x06600000;
-        memcpy(arg0->unknown_bf0_, var16 + 0x2c00, 0x40);
+        memcpy(arg0->mapNameBackgroundTile_bf0_, var16 + 0x2c00, 0x40);
         func_020233b8(arg0, 1);
 #endif
         func_0203bd08();

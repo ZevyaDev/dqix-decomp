@@ -117,7 +117,7 @@ extern "C" ARM void func_02022dc8(Struct_02020554* arg0) {
 #endif
     } else {
         if (arg0->unknown_9c5_ && arg0->unknown_764_) func_020e0688(arg0);
-        if (arg0->unknown_9b8_) func_02026694(arg0);
+        if (arg0->isTreasureMarkerLoadPending_9b8_) func_02026694(arg0);
         if (arg0->unknown_9c3_) UpdateMapDisplayLoad_020214f0((Struct_020214f0*)arg0);
         else func_02026bdc(arg0, 1);
     }

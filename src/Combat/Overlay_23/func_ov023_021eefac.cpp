@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov023_021eeaac_2 {
-	int unknown_0_;
+	int state_0_;
 	int loadTaskId_4_;
 	int unknown_8_;
 	char unknown_c_[0x70 - 0xc];
@@ -14,7 +14,7 @@ struct Struct_ov023_021eeaac_2 {
 
 // USA: ResetBattleEndPhaseState_ov023_021eefac
 extern "C" ARM void ResetBattleEndPhaseState_ov023_021eefac(struct Struct_ov023_021eeaac_2* phaseState) {
-	phaseState->unknown_0_ = 0;
+	phaseState->state_0_ = 0;
 	phaseState->loadTaskId_4_ = -1;
 	phaseState->unknown_8_ = -1;
 	phaseState->unknown_70_ = 0;

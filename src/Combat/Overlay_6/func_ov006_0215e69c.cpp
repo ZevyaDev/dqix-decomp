@@ -107,7 +107,7 @@ unsigned int NextRandomMax(Random*, int);
 struct MenuLayout_0207fdcc_2;
 extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2*, int);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
-extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215e69c_3* unused);
+extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215e69c_3* arg0);
 extern "C" void func_ov006_02153cbc(void* arg0, int arg1, int arg2, void* arg3);
 extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215e69c_4* arg1, int arg2);
 extern "C" void func_ov006_02158de0(Struct_ov006_0215e69c_3* arg0);

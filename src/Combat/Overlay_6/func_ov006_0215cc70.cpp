@@ -75,11 +75,11 @@ struct Struct_ov006_0215cc70_3 {
     char unknown_3b8_[0x428 - 0x3b8];
     int spriteLoadTaskId_428_;
     unsigned char blinkTimer_42c_;
-    unsigned char elapsedTicks_42d_;
+    unsigned char waitCount_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     char unknown_430_[0x432 - 0x430];
-    unsigned char isKrakPotMainScreenUpdatePending_432_;
+    unsigned char isItemInfoPanelHideRequested_432_;
 
     int inline_ov006_0215cc70() { return (flags_394_ & 0x40) != 0; }
 };
@@ -104,7 +104,7 @@ unsigned int NextRandomMax(Random*, int);
 struct MenuLayout_0207fdcc_2;
 extern "C" void HideMenuLayoutWindow_02080c04(MenuLayout_0207fdcc_2*, int);
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
-extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215cc70_3* unused);
+extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215cc70_3* arg0);
 extern "C" void func_ov006_02153cbc(void* arg0, int arg1, int arg2, void* arg3);
 extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215cc70* arg1, int arg2);
 extern "C" void func_ov006_02158de0(Struct_ov006_0215cc70_3* arg0);
@@ -203,11 +203,11 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
     } else if (menu->step_390_ == 5) {
         if (func_ov006_021570b4((char*)krakPotMainScreen) == 0) {
             menu->flags_394_ &= ~0x40;
-            bool var4 = false;
+            bool hasAlchemiracleRecipe = false;
             if (menu->pRecipe_34_ != 0 && menu->pRecipe_34_->alchemiracleRecipeId_14_ > 0) {
-                var4 = true;
+                hasAlchemiracleRecipe = true;
             }
-            if (var4) {
+            if (hasAlchemiracleRecipe) {
                 menu->recipeChance_382_ = func_ov006_02153f24(menu->recipeBook_74_, inline_ov006_0215cc70_4(menu)->alchemiracleRecipeId_14_);
                 menu->messageId_37e_ = 0xd;
                 menu->messageStep_392_ = 0;
@@ -223,8 +223,8 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
                 HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 1);
                 HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
                 menu->pKrakPotMainScreen_10_->flags_ae2_ |= 0x10;
-                menu->isKrakPotMainScreenUpdatePending_432_ = 1;
-                menu->elapsedTicks_42d_ = 0;
+                menu->isItemInfoPanelHideRequested_432_ = 1;
+                menu->waitCount_42d_ = 0;
                 menu->nextStep_42e_ = 100;
                 menu->step_390_ = 0x96;
             }
@@ -369,8 +369,8 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 1);
             HideMenuLayoutWindow_02080c04((MenuLayout_0207fdcc_2*)menu->pMenuLayout_14_, 0);
             menu->pKrakPotMainScreen_10_->flags_ae2_ |= 0x10;
-            menu->isKrakPotMainScreenUpdatePending_432_ = 1;
-            menu->elapsedTicks_42d_ = 0;
+            menu->isItemInfoPanelHideRequested_432_ = 1;
+            menu->waitCount_42d_ = 0;
             menu->nextStep_42e_ = 0x13;
             menu->step_390_ = 0x96;
         }
@@ -508,9 +508,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
     } else if (menu->step_390_ == 0x96) {
         unsigned short* krakPotMainScreenFlags = &krakPotMainScreen->flags_ae2_;
         krakPotMainScreen->flags_ae2_ |= 0x2000;
-        menu->elapsedTicks_42d_++;
-        if (menu->elapsedTicks_42d_ >= 10) {
-            menu->elapsedTicks_42d_ = 0;
+        menu->waitCount_42d_++;
+        if (menu->waitCount_42d_ >= 10) {
+            menu->waitCount_42d_ = 0;
             *krakPotMainScreenFlags &= ~0x2000;
             *krakPotMainScreenFlags |= 0x80;
             menu->step_390_ = menu->nextStep_42e_;

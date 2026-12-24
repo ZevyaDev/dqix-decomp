@@ -34,7 +34,7 @@ struct Struct_0201099c_19 {
     unsigned char skinColor_14_1_ : 3;
     unsigned char eyeColor_14_4_ : 4;
     unsigned char hairColor_15_0_ : 4;
-    short unknown_16_;
+    short armModelId_16_;
     short widthScale_18_;
     short heightScale_1a_;
 };
@@ -83,7 +83,7 @@ struct Struct_0201099c_5 {
     unsigned char unknown_0_[8];
     unsigned char gender_8_;
     unsigned char unknown_9_;
-    short unknown_a_;
+    short armModelId_a_;
     unsigned char unknown_c_[0x10];
     short equipmentItemIds_1c_[10];
     unsigned char levels_30_[13];
@@ -318,7 +318,7 @@ extern "C" ARM void CreateStartingPattyMembers_0201099c(Struct_0201099c_4* gameS
         pattyMember->isJoiningParty_0_7_ = 0;
         pattyMember->color_1_0_ = presetEntry->color_3e_;
         Struct_0201099c_19* appearance = &pattyMember->appearance_160_;
-        appearance->unknown_16_ = presetEntry->unknown_a_;
+        appearance->armModelId_16_ = presetEntry->armModelId_a_;
         appearance->skinColor_14_1_ = NextRandomMax(random, 8);
         appearance->eyeColor_14_4_ = NextRandomMax(random, 8);
         appearance->hairColor_15_0_ = NextRandomMax(random, 10);
@@ -456,7 +456,7 @@ extern "C" ARM void CreateStartingPattyMembers_0201099c(Struct_0201099c_4* gameS
                         matchedMemberData = &memberData;
                         Struct_0201099c_11* calculatedStats = &matchedMemberData->unknown_3c_;
                         InitPartyMemberData_02082828(matchedMemberData);
-                        SetLevelStats_02083cbc(matchedMemberData, &levelEntries, levelEntries.unknown_3c_);
+                        SetLevelStats_02083cbc(matchedMemberData, &levelEntries, levelEntries.attributeSusceptibilities_3c_);
                         short* itemIds = pattyMember->appearance_160_.itemIds_0_;
                         for (int k = 0; k < 8; k++) {
                             ItemData_0201099c_9* itemData = FindItemData_020dedd0(&itemTable, itemIds[inline_0201099c_2(k)->appearanceSlot_0_]);

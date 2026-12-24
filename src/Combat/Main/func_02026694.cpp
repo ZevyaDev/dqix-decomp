@@ -9,17 +9,17 @@ extern const char data_020ef6d7[];
 
 // USA: func_02026694
 extern "C" ARM void func_02026694(Struct_02020554* arg0) {
-    if (arg0->unknown_9b8_ == 0) return;
+    if (arg0->isTreasureMarkerLoadPending_9b8_ == 0) return;
 
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_9b9_ == 0) {
+    if (arg0->treasureMarkerLoadStep_9b9_ == 0) {
         var0->RemoveTask(arg0->unknown_a2c_);
         var0->AddFence();
         arg0->unknown_a2c_ = var0->QueueLoadFile(data_020ef6d7, NULL);
-        arg0->unknown_9b9_++;
+        arg0->treasureMarkerLoadStep_9b9_++;
         return;
     }
-    if (arg0->unknown_9b9_ != 1) return;
+    if (arg0->treasureMarkerLoadStep_9b9_ != 1) return;
     if (var0->GetTaskStatus(arg0->unknown_a2c_) == 0) return;
 
     void* var1 = NULL;
@@ -28,11 +28,11 @@ extern "C" ARM void func_02026694(Struct_02020554* arg0) {
     if (func_02026780(arg0, var1, var2) == 0) {
         arg0->unknown_9ba_ = 1;
     } else {
-        arg0->unknown_779_ = 1;
+        arg0->hasLoadedTreasureMarkers_779_ = 1;
         arg0->unknown_9ba_ = 1;
     }
     var0->RemoveTask(arg0->unknown_a2c_);
     arg0->unknown_a2c_ = -1;
-    arg0->unknown_9b8_ = 0;
-    arg0->unknown_9b9_++;
+    arg0->isTreasureMarkerLoadPending_9b8_ = 0;
+    arg0->treasureMarkerLoadStep_9b9_++;
 }

@@ -16,7 +16,7 @@ struct LadderAction_02037d10 {
     unsigned char isEnteredAtTop_3_;
     unsigned short ticksSinceSend_4_;
     short facing_6_;
-    short unknown_8_;
+    short bottomExitFacing_8_;
     short topExitFacing_a_;
     Struct_02014900 bottomCenter_c_;
     Struct_02014900 loweredTopCenter_18_;

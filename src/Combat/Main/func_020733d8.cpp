@@ -171,7 +171,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
             int candidateIndex;
             int nearbyMonsterCounts[4];
             int k;
-            int var38;
+            int isTried;
             int leaderObjectIndex;
             GameObject* partyMember;
             int j;
@@ -212,14 +212,14 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
                         leaderObjectIndex = GetPartyLeaderObjectIndex_02039888(partyMember);
                     }
 
-                    var38 = 0;
+                    isTried = 0;
                     for (k = 0; k < 4; k++) {
                         if (leaderObjectIndex == triedObjectIndices[k]) {
-                            var38 = 1;
+                            isTried = 1;
                             break;
                         }
                     }
-                    if (var38) {
+                    if (isTried) {
                         continue;
                     }
                     if (leaderObjectIndex != -1) {

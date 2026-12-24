@@ -41,7 +41,7 @@ struct Struct_ov017_021ae85c_5 {
 #else
     char unknown1_0_[0x600];
 #endif
-    Struct_02012fa4 unknown_600_[6];
+    Struct_02012fa4 sprites_600_[6];
 #if defined(jpn)
     char unknown_950_[0x2794 - 0x950];
 #else
@@ -133,7 +133,7 @@ extern "C" ARM void UpdateFieldItemSpotPickupTask_ov017_021ae85c(Struct_ov017_02
         Struct_ov017_021ae85c_5* zone = GetZone3D_02012fe4();
         ItemData_02015ef4_4* item = FindItemData_020dedd0(&zone->itemTable_2754_, task->itemId_c_);
         if (item) {
-            task->pSprite_28_ = &zone->unknown_600_[GetProtagonistObjectIndex_020100a8(gameState)];
+            task->pSprite_28_ = &zone->sprites_600_[GetProtagonistObjectIndex_020100a8(gameState)];
             ((SPRSprite*)(task->pSprite_28_))->Release();
             char path[0x80];
             sprintf(path, data_ov017_021d79a8, (signed char)item->unknown_12_4_, GetItemGraphicNumber_020de234(item, 0));
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateFieldItemSpotPickupTask_ov017_021ae85c(Struct_ov017_02
             SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)task->pSprite_28_, (screenX - 12) << 12, (screenY - 40) << 12, 0);
             ((SPRSprite*)((SPRSprite_02015ef4_2*)task->pSprite_28_))->DrawAnimatedNoRotation(1);
             task->fadeTimer_24_ -= tickCount;
-            task->pSprite_28_->unknown_82_ = task->fadeTimer_24_ > 31 ? 31 : task->fadeTimer_24_;
+            task->pSprite_28_->alpha_82_ = task->fadeTimer_24_ > 31 ? 31 : task->fadeTimer_24_;
             if (task->fadeTimer_24_ < 0) task->fadeTimer_24_ = 0;
         }
         if (!task->stepTimer_a_) { GetMessageWindow_020421a0(); task->step_8_ = 7; }

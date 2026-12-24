@@ -9,7 +9,7 @@ extern "C" ARM void ResetLadderAction_02038508(struct LadderAction_02037d10* lad
     ladderAction->isEnteredAtTop_3_ = 0;
     ladderAction->ticksSinceSend_4_ = 0;
     ladderAction->facing_6_ = 0;
-    ladderAction->unknown_8_ = 0;
+    ladderAction->bottomExitFacing_8_ = 0;
     ladderAction->topExitFacing_a_ = 0;
     ladderAction->pausedAnimationTime_48_ = 0;
     ladderAction->shadowY_4c_ = 0;

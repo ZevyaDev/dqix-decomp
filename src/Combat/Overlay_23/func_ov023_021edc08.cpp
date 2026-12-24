@@ -23,7 +23,7 @@ struct BattleNumberPopups_0203a54c;
 struct EventSyncEntry_020e385c;
 struct Struct_ov003_02162f40 {
     char unknown_0_[8]; unsigned short unknown_8_; char unknown_a_[2]; int unknown_c_;
-    char unknown_10_[0x25 - 0x10]; unsigned char unknown_25_; char unknown_26_[0x678 - 0x26];
+    char unknown_10_[0x25 - 0x10]; unsigned char isLegacyMapBoss_25_; char unknown_26_[0x678 - 0x26];
     Struct_0206f01c_2 unknown_678_;
 };
 struct Struct_ov023_021edc08_6 {
@@ -169,7 +169,7 @@ extern "C" ARM int func_ov023_021edc08(Struct_ov023_021edc08_6* arg0) {
     ClearMonsterTable_0206efc4(&var8->unknown_10c_);
     PushSubOverlay_020a1ef0(1);
     func_ov023_021f52f8(_ZZ21inline_ov023_021f4c04vE1s.unknown_0_->unknown_f4_, var7);
-    if (IsLocalWirelessGuest_0202c540(var2) && arg0->unknown_2a0_->unknown_25_) {
+    if (IsLocalWirelessGuest_0202c540(var2) && arg0->unknown_2a0_->isLegacyMapBoss_25_) {
 #if defined(jpn)
         GameObject* var10 = var0->GetPartyMemberByIndex(0);
         DetailedTreasureMapData* var11 = GetZone3D_02012fe4()->unknown_240c_.GetDetailedData();

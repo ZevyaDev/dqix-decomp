@@ -25,7 +25,7 @@ extern "C" void func_0206b224(MessageWindow_02021b84*);
 ARM int MessageWindow_02021b84::func_020440cc() {
     if (!isOpen_998_) return 1;
     if (!unknown_19c1_) {
-        if (unknown_19c0_) return 0;
+        if (isShaking_19c0_) return 0;
     }
     unsigned short var0 = 0x403;
     int var1 = 0;

@@ -7,7 +7,7 @@ struct ActionTarget_ov000_021600f8 {
 };
 struct BattleAction_ov000_0215440c {
     char unknown_0_[6];
-    short unknown_6_;
+    short messageCombatantIndex_6_;
     unsigned char unknown_8_;
     unsigned char targetCount_9_;
     char unknown_a_[2];
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov025_021ea958(Struct_ov025_021ea604_3* arg0, int arg1,
         }
     }
     int var8 = inline_ov025_021dfce0_2(arg3) ? var0->unknown_1a_ : var0->unknown_1c_;
-    if ((var8 == 0xf1 || var8 == 0xf2) && var0->unknown_6_ != arg3) return;
+    if ((var8 == 0xf1 || var8 == 0xf2) && var0->messageCombatantIndex_6_ != arg3) return;
     int var9 = 0;
     if (var4) var9 = 5;
     func_ov025_021ed380(arg0->unknown_5e8_, var8, arg3, var9, 0, -1, 0);

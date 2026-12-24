@@ -48,7 +48,7 @@ struct Struct_0208bf78_6 {
 struct QuestManager_02065990_3 {
     unsigned char unknown_0_[0x178];
     Struct_0208bf78_6 timestamps_178_[204];
-    unsigned char acceptedBits_4a8_[0x20];
+    unsigned char acceptedQuestBits_4a8_[0x20];
 };
 
 struct Struct_0208bf78_7 {
@@ -88,7 +88,7 @@ struct Struct_0208bf78_2 {
 
 struct Struct_0208bf78_3 {
     unsigned char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
     unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_[3];
 };
@@ -113,10 +113,10 @@ struct Struct_0208bf78_4 {
     unsigned char loadStep_d6_;
     unsigned char unknown_d7_[3];
     unsigned short displayFlags_da_;
-    unsigned char unknown_dc_;
+    unsigned char isExtraQuestCheckNeeded_dc_;
     unsigned char isExtraQuest_dd_;
     unsigned char unknown_de_;
-    unsigned char unknown_df_;
+    unsigned char isQuestList_df_;
 };
 
 extern "C" void ResetQuestMessages_0208d854(Struct_0208b9a0*);
@@ -210,7 +210,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
         backgroundLoader->RemoveTask(display->loadTaskId_bc_);
         display->loadTaskId_bc_ = -1;
         display->loadStep_d6_++;
-        if (!display->unknown_dc_) display->loadStep_d6_ = 4;
+        if (!display->isExtraQuestCheckNeeded_dc_) display->loadStep_d6_ = 4;
     } else if (display->loadStep_d6_ == 2) {
         display->loadTaskId_bc_ = backgroundLoader->QueueLoadFile(data_020f114d, 0);
         display->loadStep_d6_++;
@@ -276,7 +276,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             int text = GetQuestMessageTitle_0208d9e8((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
             bool isTitleHidden = 0;
             if (display->isExtraQuest_dd_ && !IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) {
-                if (!IsQuestBitSet_02096100((int)questManager, questManager->acceptedBits_4a8_, inline_0208bf78_2(questManager, questNumber))) isTitleHidden = 1;
+                if (!IsQuestBitSet_02096100((int)questManager, questManager->acceptedQuestBits_4a8_, inline_0208bf78_2(questManager, questNumber))) isTitleHidden = 1;
             }
             if (isTitleHidden) text = ((int)((StringList*)(&display->stringList_4_))->GetString(3));
 #if defined(jpn)
@@ -295,7 +295,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
                 display->displayFlags_da_ |= 8;
                 text = func_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
                 idx = 2;
-            } else if (display->unknown_df_ && IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) {
+            } else if (display->isQuestList_df_ && IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) {
                 display->displayFlags_da_ |= 8;
                 text = func_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
                 idx = 2;
@@ -388,7 +388,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
         Struct_0208bf78_3 bgLayer;
         ((BGLayer*)((BGLayer_02020cb8*)&bgLayer))->Reset();
         ((BGLayer*)((unsigned char*)&bgLayer))->ConfigureTextMode(0);
-        bgLayer.unknown_1c_0_ = 1;
+        bgLayer.isSubScreen_1c_0_ = 1;
         bgLayer.bgIndex_1c_4_ = 0;
         ((BGLayer*)(&bgLayer))->SetPriority(0);
         ((BGLayer*)((BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);

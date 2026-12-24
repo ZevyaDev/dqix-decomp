@@ -32,7 +32,7 @@ struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" int func_02053cdc(int* arg0);
 extern "C" int func_02039760(void* arg0);
-extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
+extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 int NextRandomBetween(struct Random* rng, int lo, int hi);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void func_ov017_02196c08(unsigned char* arg0);

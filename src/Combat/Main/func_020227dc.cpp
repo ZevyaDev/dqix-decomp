@@ -175,7 +175,7 @@ extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
 
     if (*var1 == 10000 || *var1 == 10100) {
         arg0->unknown_12_ = 1;
-        arg0->unknown_779_ = 0;
+        arg0->hasLoadedTreasureMarkers_779_ = 0;
         arg0->unknown_9ba_ = 0;
         strcpy(arg0->unknown_2_, &data_020ef6b5);
     }

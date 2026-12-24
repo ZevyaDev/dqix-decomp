@@ -26,7 +26,7 @@ extern "C" void func_02072e34(int arg0, struct Struct_02072e34* arg1);
 struct TextureVRAMArea_0203d028;
 extern "C" void func_020730e0(int arg0, int arg1);
 extern "C" int GetBattle_ov017_021b8470(void* battleManager);
-extern "C" unsigned char* func_ov017_021b8478(void* arg0);
+extern "C" unsigned char* func_ov017_021b8478(void* battleManager);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 
 struct ObjectArchiveLoadInfo_0203d028_11;
@@ -49,7 +49,7 @@ extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" int func_0202be08(struct LocalWireless_0202b2f0* arg0, int arg1);
 struct PartyMember_02054000;
 extern "C" void* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int SetStatusFlags_020483f0(unsigned char* gameObject, unsigned short statusFlags);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 void ApplyCombatantBuffs(int world, int id);
@@ -119,7 +119,7 @@ struct Struct_ov017_021b3e14_3 {
 struct Struct_ov017_021b3e14_4 {
     char unknown_0_[8];
     unsigned int unknown_8_0_ : 18;
-    unsigned int unknown_a_2_ : 1;
+    unsigned int isCursed_a_2_ : 1;
     char unknown_b_[0x18 - 0xc];
     short itemId_18_;
 };
@@ -326,7 +326,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
                 struct Struct_ov017_021b3e14_3* member = (struct Struct_ov017_021b3e14_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, task->memberIndex_8_);
                 if (member != NULL) {
                     struct Struct_ov017_021b3e14_4* weaponItemData = (struct Struct_ov017_021b3e14_4*)GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)member);
-                    if (weaponItemData != NULL && weaponItemData->itemId_18_ > 0 && weaponItemData->unknown_a_2_) {
+                    if (weaponItemData != NULL && weaponItemData->itemId_18_ > 0 && weaponItemData->isCursed_a_2_) {
                         int* memberData = (int*)func_02053c6c((unsigned char*)member);
                         if (memberData != NULL) {
                             SetStatusFlags_020483f0((unsigned char*)member, 4);

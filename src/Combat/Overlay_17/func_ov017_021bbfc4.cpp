@@ -33,11 +33,11 @@ struct Struct_02013fb4;
 struct Struct_020213fc;
 struct GroundAttributes_0204bd7c;
 struct Struct_02071488 {
-    unsigned char unknown_0_, unknown_1_;
+    unsigned char unknown_0_, storyStep_1_;
     char unknown_2_[2];
-    unsigned char unknown_4_, unknown_5_, unknown_6_, unknown_7_, unknown_8_;
+    unsigned char unknown_4_, unknown_5_, isSentToGuests_6_, unknown_7_, isQuestEvent_8_;
     char unknown_9_[3];
-    unsigned short unknown_c_, unknown_e_;
+    unsigned short syncEventId_c_, zoneId_e_;
     char unknown_10_[0x34];
 };
 struct Struct_ov017_021bbfc4_4 { char unknown_0_[0x1c]; Vector3i position_1c_; short facing_28_; unsigned short eventZoneId_2a_; };
@@ -58,7 +58,7 @@ struct Struct_ov017_021bbfc4_5 {
     char unknown1_78_[0x1c];
 #endif
     int savedMusicVolume_94_;
-    unsigned char isReplayRequested_98_;
+    unsigned char isRestartForced_98_;
     char unknown_99_[3];
     unsigned char isZoneEntryEvent_9c_;
     char unknown_9d_[3];
@@ -72,26 +72,26 @@ struct Struct_ov017_021bbfc4_5 {
     char unknown_107_[0xf];
     signed char starterMemberIndex_116_;
     char unknown_117_;
-    unsigned short guestEventId_118_;
+    unsigned short syncEventId_118_;
     char unknown_11a_[0x5e];
-    unsigned char hasSyncedStory_178_0_ : 1;
+    unsigned char isStoryReceived_178_0_ : 1;
     unsigned char unknown_178_1_ : 7;
-    unsigned char syncedChapter_179_, syncedStep_17a_, syncedSubStep_17b_;
-    float syncedDayTimer_17c_;
+    unsigned char storyChapter_179_, storyStep_17a_, storySubStep_17b_;
+    float dayTimer_17c_;
 };
 struct Struct_ov017_021bbfc4 { char unknown_0_[0x8c]; unsigned char flags_8c_[0x2a6]; unsigned char storyRecordIndex_332_; };
 struct Struct_ov017_021bbfc4_2 {
     unsigned short zoneId_0_;
     unsigned char isZoneChangeRequested_2_;
     char unknown_3_[4];
-    unsigned char unknown_7_;
+    unsigned char hasPosition_7_;
     char unknown_8_[8];
     Vector3i position_10_;
     short rotationY_1c_;
     char unknown_1e_[2];
     int eventId_20_;
     char unknown_24_[0x3c];
-    unsigned char unknown_60_;
+    unsigned char isUnloadCheckSkipped_60_;
     char unknown_61_[0xd];
     unsigned char loadFlags_6e_;
 };
@@ -201,13 +201,13 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
     }
     backgroundLoader->RemoveTask(eventTask->loadTaskId_74_);
     if (eventTask->flags_50_ & 0x100) SetGlobalFlags_020466e4(func_020d6c00(), 1);
-    eventTask->guestEventId_118_ = eventTask->eventEntry_c_.unknown_c_;
+    eventTask->syncEventId_118_ = eventTask->eventEntry_c_.syncEventId_c_;
     int isZoneEntryNeeded;
-    int var16;
+    int isUnloadCheckSkipped;
     int isPositionKept;
     int isEventDone;
     Struct_ov017_021bbfc4* flagManager = (Struct_ov017_021bbfc4*)func_0205ec34();
-    if (eventTask->isReplayRequested_98_) SetFlag_0206df6c(flagManager, flagManager->flags_8c_, eventTask->doneFlagOffset_52_ + 0x38e, 0);
+    if (eventTask->isRestartForced_98_) SetFlag_0206df6c(flagManager, flagManager->flags_8c_, eventTask->doneFlagOffset_52_ + 0x38e, 0);
     isEventDone = 0;
     if (func_0206dfb0((int)flagManager, flagManager->flags_8c_, eventTask->doneFlagOffset_52_ + 0x38e)) isEventDone = 1;
     if (isEventDone) {
@@ -219,36 +219,36 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
         return eventTask->state_a_;
     }
     isZoneEntryNeeded = 0;
-    var16 = 0;
+    isUnloadCheckSkipped = 0;
     isPositionKept = 0;
-    if (eventTask->isReplayRequested_98_) isZoneEntryNeeded = 1;
-    if (eventTask->flags_50_ & 0x80) eventTask->eventEntry_c_.unknown_e_ = GetBattleZoneId_0204bd7c(func_02033fa0(currentLeader));
-    if (eventTask->eventEntry_c_.unknown_e_ != zone->currentZoneID_) isZoneEntryNeeded = 1;
-    if (IsLocalWirelessGuest_0202c540(wireless) && eventTask->hasSyncedStory_178_0_) {
-        if (eventTask->syncedChapter_179_ != GetStoryChapter_0201079c((char*)gameState) || eventTask->syncedStep_17a_ != GetStoryStep_020107d0((char*)gameState) || eventTask->syncedSubStep_17b_ != GetStorySubStep_02010804((char*)gameState) || ConvertToTimeOfDay(eventTask->syncedDayTimer_17c_) != gameState->GetTimeOfDay()) {
-            SetStoryChapter_02010774((char*)gameState, eventTask->syncedChapter_179_);
-            SetStoryStep_020107a8((char*)gameState, eventTask->syncedStep_17a_);
-            SetStorySubStep_020107dc((char*)gameState, eventTask->syncedSubStep_17b_);
-            gameState->SetDayTimer(eventTask->syncedDayTimer_17c_);
+    if (eventTask->isRestartForced_98_) isZoneEntryNeeded = 1;
+    if (eventTask->flags_50_ & 0x80) eventTask->eventEntry_c_.zoneId_e_ = GetBattleZoneId_0204bd7c(func_02033fa0(currentLeader));
+    if (eventTask->eventEntry_c_.zoneId_e_ != zone->currentZoneID_) isZoneEntryNeeded = 1;
+    if (IsLocalWirelessGuest_0202c540(wireless) && eventTask->isStoryReceived_178_0_) {
+        if (eventTask->storyChapter_179_ != GetStoryChapter_0201079c((char*)gameState) || eventTask->storyStep_17a_ != GetStoryStep_020107d0((char*)gameState) || eventTask->storySubStep_17b_ != GetStorySubStep_02010804((char*)gameState) || ConvertToTimeOfDay(eventTask->dayTimer_17c_) != gameState->GetTimeOfDay()) {
+            SetStoryChapter_02010774((char*)gameState, eventTask->storyChapter_179_);
+            SetStoryStep_020107a8((char*)gameState, eventTask->storyStep_17a_);
+            SetStorySubStep_020107dc((char*)gameState, eventTask->storySubStep_17b_);
+            gameState->SetDayTimer(eventTask->dayTimer_17c_);
             LightingManager* lightingManager = LightingManager::GetInstance();
             lightingManager->dayNightTimer_ = gameState->GetDayTimer();
             lightingManager->timeOfDayIndex_ = gameState->GetTimeOfDay();
             if (!isZoneEntryNeeded) isPositionKept = 1;
             isZoneEntryNeeded = 1;
-            var16 = 1;
+            isUnloadCheckSkipped = 1;
         }
     }
     int storyStep = GetStoryStep_020107d0((char*)gameState);
     int storyChapter = GetStoryChapter_0201079c((char*)gameState);
     int storyProgress = storyChapter * 1000 + storyStep;
     unsigned int chapter = eventTask->eventEntry_c_.unknown_0_;
-    unsigned int entryStep = eventTask->eventEntry_c_.unknown_1_;
+    unsigned int entryStep = eventTask->eventEntry_c_.storyStep_1_;
     int entryProgress = chapter * 1000 + entryStep;
-    if (!isZoneEntryNeeded && !eventTask->eventEntry_c_.unknown_8_ && chapter <= 19 && (chapter && entryStep) && storyProgress < entryProgress) {
+    if (!isZoneEntryNeeded && !eventTask->eventEntry_c_.isQuestEvent_8_ && chapter <= 19 && (chapter && entryStep) && storyProgress < entryProgress) {
         SetStoryChapter_02010774((char*)gameState, chapter);
-        SetStoryStep_020107a8((char*)gameState, eventTask->eventEntry_c_.unknown_1_);
+        SetStoryStep_020107a8((char*)gameState, eventTask->eventEntry_c_.storyStep_1_);
         if (IsLocalWirelessOn_0202b7d8(wireless)) {
-            if (IsLocalWirelessGuest_0202c540(wireless)) { isPositionKept = var16 = 1; }
+            if (IsLocalWirelessGuest_0202c540(wireless)) { isPositionKept = isUnloadCheckSkipped = 1; }
         }
         if (IsNotLocalWirelessGuest_0202c508(wireless)) {
             int newChapter = GetStoryChapter_0201079c((char*)gameState);
@@ -258,27 +258,27 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
         }
         isZoneEntryNeeded = 1;
     }
-    if (eventTask->isChainedEvent_fd_ || ((Struct_ov017_021bbfc4_3*)gameState)->unknown_5cac_) var16 = 1;
+    if (eventTask->isChainedEvent_fd_ || ((Struct_ov017_021bbfc4_3*)gameState)->unknown_5cac_) isUnloadCheckSkipped = 1;
     if (isZoneEntryNeeded) {
         Struct_ov017_021bbfc4_2* zoneEntry = GetZoneEntry_0200fd0c(gameState);
         InitZoneEntry_02070378((char*)zoneEntry);
-        zoneEntry->zoneId_0_ = eventTask->eventEntry_c_.unknown_e_;
+        zoneEntry->zoneId_0_ = eventTask->eventEntry_c_.zoneId_e_;
         zoneEntry->eventId_20_ = eventTask->eventId_8_;
         zoneEntry->isZoneChangeRequested_2_ = 1;
         if (isPositionKept) {
             GameObject* currentLeader = gameState->GetUnknownGameObject();
             zoneEntry->position_10_ = currentLeader->obj3D_.position_;
             zoneEntry->rotationY_1c_ = currentLeader->obj3D_.rotation_.y;
-            zoneEntry->unknown_7_ = 1;
+            zoneEntry->hasPosition_7_ = 1;
         }
         if (TestFlags00(gameResources, 0x1000)) zoneEntry->loadFlags_6e_ |= 9;
-        zoneEntry->unknown_60_ = var16;
+        zoneEntry->isUnloadCheckSkipped_60_ = isUnloadCheckSkipped;
         SetSubScreenFadeInHeld_020213fc((Struct_020213fc*)gameResources->unknown_ptr_36d0, 1);
         EndEventTask_ov017_021bb27c(eventTask);
         eventTask->isFinished_1_ = 1;
         return eventTask->state_a_;
     }
-    if (IsLocalWirelessOn_0202b7d8(wireless) && eventTask->eventEntry_c_.unknown_6_ && eventTask->starterMemberIndex_116_ < 0 && IsNotLocalWirelessGuest_0202c508(wireless)) func_ov017_021bc6e0(eventTask, -1, eventTask->flags_50_);
+    if (IsLocalWirelessOn_0202b7d8(wireless) && eventTask->eventEntry_c_.isSentToGuests_6_ && eventTask->starterMemberIndex_116_ < 0 && IsNotLocalWirelessGuest_0202c508(wireless)) func_ov017_021bc6e0(eventTask, -1, eventTask->flags_50_);
     eventTask->savedMusicVolume_94_ = GetMusicVolume_0209c3ac(gMusicManager_02109bf4);
     if (eventTask->eventEntry_c_.unknown_4_ == 3) SetMusicVolume_0209c2e0(gMusicManager_02109bf4, 0, 0);
     if (((eventTask->flags_50_ & 1) || (eventTask->flags_50_ & 4)) && !eventTask->isChainedEvent_fd_) {

@@ -109,15 +109,15 @@ struct Struct_02020554 {
     int unknown_770_;
     int unknown_774_;
     unsigned char unknown_778_;
-    unsigned char unknown_779_;
+    unsigned char hasLoadedTreasureMarkers_779_;
     unsigned char unknown_77a_;
     unsigned char unknown_77b_;
     int unknown_77c_;
     unsigned char unknown_780_;
     unsigned char unknown_781_[0x9b4 - 0x781];
     int unknown_9b4_;
-    unsigned char unknown_9b8_;
-    unsigned char unknown_9b9_;
+    unsigned char isTreasureMarkerLoadPending_9b8_;
+    unsigned char treasureMarkerLoadStep_9b9_;
     unsigned char unknown_9ba_;
     unsigned char unknown_9bb_;
     int unknown_9bc_;
@@ -128,14 +128,14 @@ struct Struct_02020554 {
     unsigned char unknown_9c4_;
     unsigned char unknown_9c5_;
     unsigned char unknown_9c6_;
-    unsigned char unknown_9c7_;
+    unsigned char isMapLoadFailed_9c7_;
     unsigned char unknown_9c8_;
     unsigned char unknown_9c9_[3];
-    int unknown_9cc_;
+    int minimapSpriteLoadTaskId_9cc_;
     int unknown_9d0_;
     int unknown_9d4_;
     int unknown_9d8_[8];
-    int unknown_9f8_;
+    int mapNameLoadTaskId_9f8_;
     int unknown_9fc_;
     int unknown_a00_;
     int unknown_a04_;
@@ -149,7 +149,7 @@ struct Struct_02020554 {
     int unknown_a24_;
     int unknown_a28_;
     int unknown_a2c_;
-    int unknown_a30_;
+    int shipMapPositionsLoadTaskId_a30_;
     unsigned char unknown_a34_;
     unsigned char unknown_a35_[0x10];
     unsigned char unknown_a45_[0x10];
@@ -165,13 +165,13 @@ struct Struct_02020554 {
     short unknown_aa0_;
     unsigned char unknown_aa2_[0x100];
 #if !defined(jpn)
-    char unknown_ba2_[0x40];
+    char mapName_ba2_[0x40];
     unsigned char unknown_be2_[2];
-    int unknown_be4_;
-    int unknown_be8_;
-    short unknown_bec_;
-    short unknown_bee_;
-    unsigned char unknown_bf0_[0x40];
+    int mapNameWidth_be4_;
+    int mapNameScrollOffset_be8_;
+    short mapNameScrollState_bec_;
+    short mapNameScrollWaitCount_bee_;
+    unsigned char mapNameBackgroundTile_bf0_[0x40];
 #endif
 };
 

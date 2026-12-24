@@ -12,7 +12,7 @@
 extern "C" void* func_020d6c00(void);
 
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
 
 extern "C" int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWaitingForVBlank);
 extern "C" int func_020233b8(void* arg0, int arg1);

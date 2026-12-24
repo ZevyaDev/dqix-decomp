@@ -17,7 +17,7 @@ extern "C" ARM int func_0201d044(Script::Parameter* arg0, int arg1)
 
     Vector3fix var3;
     arg0 = arg0->ToVec3fix(&var3);
-    var0.unknown_8_.unknown1_0_ = var3;
+    var0.center_8_.unknown1_0_ = var3;
     arg0 = arg0->ToVec3fix(&var3);
     var0.size_14_.unknown1_0_ = var3;
 

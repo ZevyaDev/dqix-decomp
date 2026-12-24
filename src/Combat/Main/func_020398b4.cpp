@@ -15,7 +15,7 @@ extern "C" ARM void func_020398b4(GameObject* arg0, LadderAction_02037d10* arg1)
     ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->isEnteredAtTop_3_ = arg1->isEnteredAtTop_3_;
     ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->ticksSinceSend_4_ = arg1->ticksSinceSend_4_;
     ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->facing_6_ = arg1->facing_6_;
-    ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->unknown_8_ = arg1->unknown_8_;
+    ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->bottomExitFacing_8_ = arg1->bottomExitFacing_8_;
     ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->topExitFacing_a_ = arg1->topExitFacing_a_;
     ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->bottomCenter_c_ = arg1->bottomCenter_c_;
     ((LadderAction_02037d10*)((char*)arg0 + Enum_020398b4_620))->loweredTopCenter_18_ = arg1->loweredTopCenter_18_;

@@ -17,7 +17,7 @@ struct BattleAction_ov000_0215440c {
     unsigned short unknown_0_;
     short unknown_2_;
     char unknown_4_[2];
-    short unknown_6_;
+    short messageCombatantIndex_6_;
     char unknown_8_;
     unsigned char targetCount_9_;
 };
@@ -28,11 +28,11 @@ struct Struct_ov000_0215440c_5 {
     char unknown_10_[8];
     unsigned char resultCount_18_;
     char unknown_19_[4];
-    unsigned char unknown_1d_0_ : 1;
+    unsigned char isCounterattack_1d_0_ : 1;
 };
 struct Struct_ov000_0215440c_4 {
     char unknown_0_[0x18];
-    float unknown_18_;
+    float experienceMultiplier_18_;
     char unknown_1c_[4];
     unsigned short combatantIndex_20_;
 };
@@ -44,7 +44,7 @@ struct Struct_ov025_021ebb90 {
 struct Struct_ov025_021ed634_5 { char unknown_0_[0xc]; short currHP_c_; };
 struct Struct_ov025_021ed634_6 { char unknown_0_[0x2c]; short itemId_2c_; };
 struct Struct_ov025_021ed634_7 { char unknown_0_[0x18]; short itemId_18_; };
-struct Struct_ov025_021ed634_8 { char unknown_0_[0x138]; unsigned char* currentStats_138_; char unknown_13c_[0xc]; char* pMonsterBattleData_148_; char unknown_14c_[0x41]; unsigned char nameSuffixIndex_18d_; };
+struct Struct_ov025_021ed634_8 { char unknown_0_[0x138]; unsigned char* pCurrentStats_138_; char unknown_13c_[0xc]; char* pMonsterBattleData_148_; char unknown_14c_[0x41]; unsigned char nameSuffixIndex_18d_; };
 
 struct Struct_ov025_021e9fc4 {
     unsigned short messageIds_0_[16];
@@ -58,7 +58,7 @@ struct Struct_ov025_021e9fc4 {
     char unknown_130_[0x24];
     short currentSerial_154_;
     char unknown_156_[2];
-    int currentResult_158_;
+    int pCurrentResult_158_;
     char unknown_15c_[2];
     unsigned short isMessageShown_15e_;
     unsigned short remainingWaitTime_160_;
@@ -70,15 +70,15 @@ struct Struct_ov025_021e9fc4 {
 };
 
 struct Struct_ov025_021ed634_2 {
-    int actorNoun_0_;
+    int pActorNoun_0_;
     int unknown_4_;
-    int actionNoun_8_;
+    int pActionNoun_8_;
     int unknown_c_;
-    int targetNoun_10_;
+    int pTargetNoun_10_;
     int unknown_14_;
-    int itemOrActionNoun_18_;
+    int pItemOrActionNoun_18_;
     int unknown_1c_;
-    int enemyTargetNoun_20_;
+    int pEnemyTargetNoun_20_;
 };
 struct Struct_ov025_021ed634_3 { void* pSingularText_0_; void* pPluralText_4_; int unknown_8_; };
 struct Struct_ov025_021ef020 { short combatantIndices_0_[16]; };
@@ -234,7 +234,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
         if (messageQueue->pAction_164_->unknown_0_ == 0x61) {
             Struct_ov000_0215440c_5* target = GetActionTarget_ov000_021600f8(messageQueue->pAction_164_, 0);
             if (target != 0) {
-                if (target->unknown_1d_0_ == 0) isQueuedResultUsed = 1;
+                if (target->isCounterattack_1d_0_ == 0) isQueuedResultUsed = 1;
             }
         }
         if (isQueuedResultUsed != 0 || messageQueue->pAction_164_->unknown_0_ == 0x1b) {
@@ -353,10 +353,10 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
                 GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, targetIndex);
                 if (enemy != 0) {
                     InitEnemyNoun_020e4ce8(targetNoun, enemy, 1);
-                    ((Struct_ov025_021ed634_2*)messageWindow)->enemyTargetNoun_20_ = (int)targetNoun;
+                    ((Struct_ov025_021ed634_2*)messageWindow)->pEnemyTargetNoun_20_ = (int)targetNoun;
                 }
             }
-            ((Struct_ov025_021ed634_2*)messageWindow)->targetNoun_10_ = (int)targetNoun;
+            ((Struct_ov025_021ed634_2*)messageWindow)->pTargetNoun_10_ = (int)targetNoun;
         }
 
 #endif
@@ -380,12 +380,12 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
             int isPartyActor = inline_ov025_021ed634(actorIndex) ? 1 : 0;
             if (isPartyActor != 0) {
                 InitPartyMemberNoun_020e4bf4(actorNoun, actorIndex);
-                ((Struct_ov025_021ed634_2*)messageWindow)->actorNoun_0_ = (int)actorNoun;
+                ((Struct_ov025_021ed634_2*)messageWindow)->pActorNoun_0_ = (int)actorNoun;
             } else {
                 GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, actorIndex);
                 if (enemy != 0) {
                     InitEnemyNoun_020e4ce8(actorNoun, enemy, 1);
-                    ((Struct_ov025_021ed634_2*)messageWindow)->actorNoun_0_ = (int)actorNoun;
+                    ((Struct_ov025_021ed634_2*)messageWindow)->pActorNoun_0_ = (int)actorNoun;
                 }
             }
         }
@@ -394,26 +394,26 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
             int isPartyActor = inline_ov025_021ed634(actorIndex) ? 1 : 0;
             if (isPartyActor != 0) {
                 InitPartyMemberNoun_020e4bf4(actorNoun, actorIndex);
-                ((Struct_ov025_021ed634_2*)messageWindow)->actorNoun_0_ = (int)actorNoun;
+                ((Struct_ov025_021ed634_2*)messageWindow)->pActorNoun_0_ = (int)actorNoun;
             } else {
                 GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, actorIndex);
                 if (enemy != 0) {
                     InitEnemyNoun_020e4ce8(actorNoun, enemy, 1);
-                    ((Struct_ov025_021ed634_2*)messageWindow)->actorNoun_0_ = (int)actorNoun;
+                    ((Struct_ov025_021ed634_2*)messageWindow)->pActorNoun_0_ = (int)actorNoun;
                 }
             }
         }
 
 #endif
         if ((unsigned int)(messageId - 0xf1) <= 1) {
-            int actionTargetIndex = messageQueue->pAction_164_->unknown_6_;
+            int actionTargetIndex = messageQueue->pAction_164_->messageCombatantIndex_6_;
             if (actionTargetIndex >= 0) targetIndex = actionTargetIndex;
         }
         COPY_FIELD(messageWindow, emptyText);
         if (func_ov000_0215fb9c((int)GetBattle_ov017_021b8470(GetGameResources()->unknown_ptr_3718), messageQueue->pAction_164_->unknown_0_) != 0) {
             Struct_ov025_021ed634_8* enemy = (Struct_ov025_021ed634_8*)GetEnemyByIndex_0200fea4(gameState, targetIndex);
             if (enemy != 0) {
-                enemy->currentStats_138_[0x25] = enemy->nameSuffixIndex_18d_;
+                enemy->pCurrentStats_138_[0x25] = enemy->nameSuffixIndex_18d_;
                 BuildEnemyName_020488ec((char*)enemy);
                 COPY_FIELD(messageWindow, (char*)enemy + 0x14c);
             }
@@ -421,7 +421,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 
 #else
             InitEnemyNoun_020e4ce8(targetNoun, enemy, 1);
-            ((Struct_ov025_021ed634_2*)messageWindow)->targetNoun_10_ = (int)targetNoun;
+            ((Struct_ov025_021ed634_2*)messageWindow)->pTargetNoun_10_ = (int)targetNoun;
 #endif
         } else {
 #if defined(jpn)
@@ -435,8 +435,8 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
                 GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, targetIndex);
                 InitEnemyNoun_020e4ce8(targetNoun, enemy, 1);
             }
-            if (actorIndex == targetIndex) ((Struct_ov025_021ed634_2*)messageWindow)->targetNoun_10_ = (int)actorNoun;
-            else ((Struct_ov025_021ed634_2*)messageWindow)->targetNoun_10_ = (int)targetNoun;
+            if (actorIndex == targetIndex) ((Struct_ov025_021ed634_2*)messageWindow)->pTargetNoun_10_ = (int)actorNoun;
+            else ((Struct_ov025_021ed634_2*)messageWindow)->pTargetNoun_10_ = (int)targetNoun;
         }
 
 #endif
@@ -462,8 +462,8 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
             func_0204653c(messageWindow, *(char**)actionData);
 #else
             func_020e4e38(actionNoun, (Struct_020e4e38*)actionData);
-            ((Struct_ov025_021ed634_2*)messageWindow)->actionNoun_8_ = (int)actionNoun;
-            ((Struct_ov025_021ed634_2*)messageWindow)->itemOrActionNoun_18_ = (int)actionNoun;
+            ((Struct_ov025_021ed634_2*)messageWindow)->pActionNoun_8_ = (int)actionNoun;
+            ((Struct_ov025_021ed634_2*)messageWindow)->pItemOrActionNoun_18_ = (int)actionNoun;
 #endif
         }
 #if defined(jpn)
@@ -519,7 +519,7 @@ found_entry:
                     itemNoun.pSingularText_0_ = itemSingularText;
                     itemNoun.pPluralText_4_ = itemPluralText;
                     func_020dcf7c(itemId, &itemNoun);
-                    ((Struct_ov025_021ed634_2*)messageWindow)->itemOrActionNoun_18_ = (int)&itemNoun;
+                    ((Struct_ov025_021ed634_2*)messageWindow)->pItemOrActionNoun_18_ = (int)&itemNoun;
                 }
             }
         }
@@ -568,12 +568,12 @@ found_entry:
             __clear(formattedText, 0x100);
             void* battle = GetBattle_ov017_021b8470(GetGameResources()->unknown_ptr_3718);
             if (messageId == 0x205) {
-                sprintf(formattedText, text, (double)actor->unknown_18_);
+                sprintf(formattedText, text, (double)actor->experienceMultiplier_18_);
             } else if (battle != 0) {
                 sprintf(formattedText, text, (double)*(float*)((char*)battle + 0x8e3c));
             }
             if (messageId == 0x1bf || messageId == 0x224 || messageId == 0x1c0 || messageId == 0x225 || (unsigned int)(messageId - 0x264) <= 7) {
-                Struct_ov025_021ed634_8* enemy = (Struct_ov025_021ed634_8*)GetEnemyByIndex_0200fea4(gameState, messageQueue->pAction_164_->unknown_6_);
+                Struct_ov025_021ed634_8* enemy = (Struct_ov025_021ed634_8*)GetEnemyByIndex_0200fea4(gameState, messageQueue->pAction_164_->messageCombatantIndex_6_);
                 if (enemy != 0 && enemy->pMonsterBattleData_148_ != 0) COPY_FIELD(messageWindow, enemy->pMonsterBattleData_148_ + 0x2c);
             }
 #if defined(jpn)
@@ -608,7 +608,7 @@ found_entry:
 #endif
         messageQueue->remainingWaitTime_160_ = messageQueue->defaultWaitTime_162_;
         if (waitTime != 0) messageQueue->remainingWaitTime_160_ = waitTime;
-        messageQueue->currentResult_158_ = (int)queuedResult;
+        messageQueue->pCurrentResult_158_ = (int)queuedResult;
         messageQueue->currentSerial_154_ = serial;
         messageQueue->isMessageShown_15e_ = 1;
     } else if (messageQueue->isMessageShown_15e_ == 1 && *(int*)(messageWindow + STATE_OFFSET) == 0) {
@@ -619,7 +619,7 @@ found_entry:
         } else {
             messageQueue->remainingWaitTime_160_ = 0;
             messageQueue->isMessageShown_15e_ = 0;
-            messageQueue->currentResult_158_ = 0;
+            messageQueue->pCurrentResult_158_ = 0;
             messageQueue->currentSerial_154_ = 0;
         }
     }

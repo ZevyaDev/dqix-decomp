@@ -124,9 +124,9 @@ extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int ar
         var8.facing_20_ = 0;
         var8.angle_22_ = 0;
         var8.maxDistanceSq_24_ = 0;
-        var8.unknown_8_.unknown1_0_.x = 0;
-        var8.unknown_8_.unknown1_0_.y = 0;
-        var8.unknown_8_.unknown1_0_.z = 0;
+        var8.center_8_.unknown1_0_.x = 0;
+        var8.center_8_.unknown1_0_.y = 0;
+        var8.center_8_.unknown1_0_.z = 0;
         var8.triggerFlags_28_ = 0;
         var8.pNext_70_ = NULL;
 
@@ -138,7 +138,7 @@ extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int ar
 
         var9 = inline_0201afd0(var4, var3);
         var11 = GenerateGrottoObjectPositionOrientation(
-            arg0, (unsigned char)(var9.x), (unsigned char)(var9.y), &var8.unknown_8_.unknown1_0_.x, &var8.unknown_8_.unknown1_0_.z, NULL, false);
+            arg0, (unsigned char)(var9.x), (unsigned char)(var9.y), &var8.center_8_.unknown1_0_.x, &var8.center_8_.unknown1_0_.z, NULL, false);
         var10 = inline_0201afd0_3(var4, (unsigned char)(var9.x), (unsigned char)(var9.y));
         var12 = 0;
         if (var2->GetActiveGrottoEnviron() == 2) {
@@ -149,7 +149,7 @@ extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int ar
                 }
             }
             if (!var12) {
-                var8.unknown_8_.unknown1_0_.y = -0x4cc;
+                var8.center_8_.unknown1_0_.y = -0x4cc;
             }
         }
 
@@ -222,7 +222,7 @@ extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int ar
                 Struct_0201afd0 var33;
 
                 func_020133fc((Struct_020133fc*)((int)(var32)));
-                var32->position_0_ = var30->unknown_8_.unknown1_0_;
+                var32->position_0_ = var30->center_8_.unknown1_0_;
                 var32->rotationY_c_ = var30->facing_20_;
                 var32->stateTimer_10_ = 0;
                 var32->index_1a_ = var29;
@@ -247,7 +247,7 @@ extern "C" ARM int func_0201afd0(Zone3D* arg0, const void* arg1, unsigned int ar
                 var33.unknown_4_0_ = 0;
                 var33.lootType_4_2_ = var31->lootType;
                 var33.containerType_4_4_ = 4;
-                var33.position_8_ = var30->unknown_8_.unknown1_0_;
+                var33.position_8_ = var30->center_8_.unknown1_0_;
                 func_02094d14((Struct_0201afd0_6*)(var6), (Struct_0201afd0_7*)(&var33), var32->containerId_1c_);
             }
         }

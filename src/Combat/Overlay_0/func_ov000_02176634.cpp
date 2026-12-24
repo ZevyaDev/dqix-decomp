@@ -38,9 +38,9 @@ struct Struct_ov000_02176634_10 {
     short nextHeight_a2_;
     short nextX_a4_;
     short nextY_a6_;
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
+    short nextTextX_a8_;
+    short nextTextY_aa_;
+    short nextCharacterAdvance_ac_;
     short nextLineHeight_ae_;
     unsigned char unknown_b0_;
     unsigned char nextWindowId_b1_;
@@ -587,9 +587,9 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     windowManager->nextHeight_a2_ = 7;
     windowManager->nextX_a4_ = tileX;
     windowManager->nextY_a6_ = tileY;
-    windowManager->unknown_a8_ = 10;
-    windowManager->unknown_aa_ = 4;
-    windowManager->unknown_ac_ = 10;
+    windowManager->nextTextX_a8_ = 10;
+    windowManager->nextTextY_aa_ = 4;
+    windowManager->nextCharacterAdvance_ac_ = 10;
     windowManager->nextLineHeight_ae_ = 0x11;
     windowManager->nextWindowId_b1_ = nextWindowId;
 #if defined(jpn)

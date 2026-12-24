@@ -37,7 +37,7 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d0
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void SetCombatantFirstBACTEntry_ov000_02165480(void*, int);
 struct Struct_ov000_02164fac;
-extern "C" Struct_ov000_02164fac* func_02053c6c(unsigned char* arg0);
+extern "C" Struct_ov000_02164fac* func_02053c6c(unsigned char* gameObject);
 extern "C" void func_ov000_02166a94(void* arg0);
 #if defined(jpn)
 extern "C" void func_0207ab68(ActionTables_02108e10* arg0, SafeAllocator* arg1);
