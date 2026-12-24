@@ -44,13 +44,13 @@ struct Struct_ov000_0217bb2c {
 
 struct Struct_ov000_02184294_7 {
 #if defined(jpn)
-    Struct_ov000_0217bb2c* unknown_8_;
+    Struct_ov000_0217bb2c* pBattleUI_8_;
     int unknown_0_;
-    int unknown_4_;
+    int panelCount_4_;
 #else
     int unknown_0_;
-    int unknown_4_;
-    Struct_ov000_0217bb2c* unknown_8_;
+    int panelCount_4_;
+    Struct_ov000_0217bb2c* pBattleUI_8_;
 #endif
 };
 
@@ -86,7 +86,7 @@ extern char gSoundEffectManager_02108760;
 
 // USA: func_ov000_0217bb2c
 extern "C" ARM int func_ov000_0217bb2c(Struct_ov000_0217bb2c_2* arg0, int arg1, int arg2) {
-    data_ov000_02184294.unknown_8_->unknown_1d72_ |= 0x100;
+    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ |= 0x100;
     arg0->unknown_21_ = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_38_);
     arg0->unknown_2e_ = -1;
     if (arg0->unknown_441_ != arg1) {
@@ -102,13 +102,13 @@ extern "C" ARM int func_ov000_0217bb2c(Struct_ov000_0217bb2c_2* arg0, int arg1, 
         int var0 = -1;
         switch (arg0->unknown_10_[arg0->unknown_18_]) {
         case 0xf:
-            var0 = func_ov000_0217b518(arg0, data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_);
+            var0 = func_ov000_0217b518(arg0, data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_);
             break;
         case 0x10:
-            var0 = func_ov000_0217b6d0(arg0, data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_);
+            var0 = func_ov000_0217b6d0(arg0, data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_);
             break;
         case 0x11:
-            var0 = func_ov000_0217b8a4(arg0, data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_);
+            var0 = func_ov000_0217b8a4(arg0, data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_);
             break;
         }
         return var0;
@@ -146,7 +146,7 @@ extern "C" ARM int func_ov000_0217bb2c(Struct_ov000_0217bb2c_2* arg0, int arg1, 
         arg0->unknown_21_ = -1;
         arg0->unknown_2e_ = -1;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.unknown_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_, 0);
     }
     return -1;
 }

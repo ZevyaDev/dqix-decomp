@@ -31,7 +31,7 @@ struct Struct_ov003_02165278 {
 
 struct Struct_ov003_02165278_2 {
     char unknown_0_[RG(0x324, 0x20c)];
-    struct MenuLayout_0207fe44* unknown_324_;
+    struct MenuLayout_0207fe44* pMenuLayout_324_;
     char unknown_328_[RG(0x38c - 0x328, 0x274 - 0x210)];
     struct SpriteAnimationList_0205a254* unknown_38c_;
     char unknown_390_[RG(0x464 - 0x390, 0x28c - 0x278)];
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
     void* var0 = func_020d6c00();
     Struct_ov003_02165278* var1 = GetNoticeQueue_020936f8();
     unsigned char var2 = arg0->unknown_4a4_;
-    struct MenuLayout_0207fe44* var3 = arg0->unknown_324_;
+    struct MenuLayout_0207fe44* var3 = arg0->pMenuLayout_324_;
 
     if (var2 == 0xb) {
         arg0->unknown_484_ = 0x19;

@@ -10,8 +10,8 @@ extern const char* data_ov031_02249704[];
 
 struct Struct_ov031_02207f10 {
     char unknown_0_[0x458];
-    int unknown_458_;
-    int unknown_45c_;
+    int signatureAlgorithm_458_;
+    int publicKeyAlgorithm_45c_;
     int unknown_460_;
     int unknown_464_;
     char unknown_468_[0x484 - 0x468];
@@ -20,11 +20,11 @@ struct Struct_ov031_02207f10 {
     int unknown_48c_;
     unsigned char* unknown_490_;
     char unknown_494_[0x100];
-    int unknown_594_;
+    int modulusLength_594_;
     char unknown_598_[8];
-    int unknown_5a0_;
-    unsigned char* unknown_5a4_;
-    int unknown_5a8_;
+    int exponentLength_5a0_;
+    unsigned char* pSignature_5a4_;
+    int signatureLength_5a8_;
     unsigned char unknown_5ac_;
     unsigned char unknown_5ad_;
     unsigned char unknown_5ae_;
@@ -32,7 +32,7 @@ struct Struct_ov031_02207f10 {
     char unknown_5b0_[0x100];
     char unknown_6b0_[0x100];
     char unknown_7b0_[0x5c];
-    unsigned int unknown_80c_;
+    unsigned int currentDate_80c_;
 };
 
 // USA: func_ov031_02207f10
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov031_02207f10(Struct_ov031_02207f10* arg0, unsigned cha
                 case 0:
                     if (var3 <= 0x100) {
                         VectorizedInvertedMemcpy(var1, arg0->unknown_494_, var3);
-                        arg0->unknown_594_ = var3;
+                        arg0->modulusLength_594_ = var3;
                     }
                     break;
                 case 2:
@@ -77,7 +77,7 @@ extern "C" ARM int func_ov031_02207f10(Struct_ov031_02207f10* arg0, unsigned cha
                 case 0:
                     if (var3 <= 8) {
                         VectorizedInvertedMemcpy(var1, arg0->unknown_598_, var3);
-                        arg0->unknown_5a0_ = var3;
+                        arg0->exponentLength_5a0_ = var3;
                     }
                     break;
                 case 2:
@@ -91,8 +91,8 @@ extern "C" ARM int func_ov031_02207f10(Struct_ov031_02207f10* arg0, unsigned cha
         break;
     case 3:
         if (arg2 == 1 && arg4 != 2) {
-            arg0->unknown_5a4_ = var1 + 1;
-            arg0->unknown_5a8_ = var3 - 1;
+            arg0->pSignature_5a4_ = var1 + 1;
+            arg0->signatureLength_5a8_ = var3 - 1;
         }
         if (arg0->unknown_5ad_) {
             var1++;
@@ -115,14 +115,14 @@ extern "C" ARM int func_ov031_02207f10(Struct_ov031_02207f10* arg0, unsigned cha
                 case 1:
                 case 2:
                     if (arg4 == 0) {
-                        arg0->unknown_45c_ = var4;
+                        arg0->publicKeyAlgorithm_45c_ = var4;
                     }
                     arg0->unknown_5ad_ = var4;
                     break;
                 case 3:
                 case 4:
                     if (arg4 != 2) {
-                        arg0->unknown_458_ = var4;
+                        arg0->signatureAlgorithm_458_ = var4;
                     }
                     break;
                 case 5:
@@ -161,11 +161,11 @@ extern "C" ARM int func_ov031_02207f10(Struct_ov031_02207f10* arg0, unsigned cha
         if (arg4 != 2) {
             unsigned int var7 = func_ov031_02207e90(var1, var2 & 0x1f);
             if (arg3 == 0) {
-                if (arg0->unknown_80c_ >= var7) {
+                if (arg0->currentDate_80c_ >= var7) {
                     arg0->unknown_5af_ = 1;
                 }
             } else {
-                if (arg0->unknown_80c_ > var7) {
+                if (arg0->currentDate_80c_ > var7) {
                     arg0->unknown_5af_ = 0;
                 }
             }

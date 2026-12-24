@@ -16,7 +16,7 @@ extern "C" {
 
 struct Struct_ov023_021ff9e0_14 {
     unsigned char unknown_0_[0x14];
-    struct Struct_0201099c_3* unknown_14_;
+    struct Struct_0201099c_3* pStringList_14_;
 };
 extern struct Struct_ov023_021ff9e0_14 data_ov023_021ff9e0;
 
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov023_021e0690(void* arg0) {
 #if defined(jpn)
             strcpy(var0 + Enum_ov023_021e0690_1584, data_ov023_021fcf09);
 #else
-            char* var3 = (char*)((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x29));
+            char* var3 = (char*)((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x29));
             strcpy(var0 + Enum_ov023_021e0690_1584, var3);
 #endif
 

@@ -15,7 +15,7 @@ extern "C" ARM int func_ov001_0215c900(void* arg0) {
     var1.unknown_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
     int var2 = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
     var1.unknown_4_ = 0xa000;
-    var1.unknown_8_ = var2;
+    var1.z_8_ = var2;
     var1.unknown_4_ = GetGroundHeight_02018fbc(GetZone3D_02012fe4(), &var1);
     void* var3 = GetEventActorState_ov001_0215ab20(var0);
     if (var3 != NULL) {

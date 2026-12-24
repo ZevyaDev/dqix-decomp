@@ -69,7 +69,7 @@ struct Struct_0204c030 {
 };
 
 struct Struct_0204c030_2 {
-    Vector3s unknown_0_[96][4];
+    Vector3s triangles_0_[96][4];
     int unknown_900_;
     int unknown_904_;
     Vector3i unknown_908_;
@@ -155,10 +155,10 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
                 if (var13 == 192) break;
                 Struct_0204c030_3 var21 = var20->inline_0204c030_6();
                 if (AreBoundingBoxesOverlapping_0203109c(&var21, &arg2)) {
-                    Vector3fix16Copy(&arg1->unknown_0_[var14][0], &var20->unknown_0_[0]);
-                    Vector3fix16Copy(&arg1->unknown_0_[var14][1], &var20->unknown_0_[1]);
-                    Vector3fix16Copy(&arg1->unknown_0_[var14][2], &var20->unknown_0_[2]);
-                    Vector3fix16Copy(&arg1->unknown_0_[var14][3], &var20->unknown_0_[3]);
+                    Vector3fix16Copy(&arg1->triangles_0_[var14][0], &var20->unknown_0_[0]);
+                    Vector3fix16Copy(&arg1->triangles_0_[var14][1], &var20->unknown_0_[1]);
+                    Vector3fix16Copy(&arg1->triangles_0_[var14][2], &var20->unknown_0_[2]);
+                    Vector3fix16Copy(&arg1->triangles_0_[var14][3], &var20->unknown_0_[3]);
                     if (arg0->unknown_0_->unknown_0_ == 3) arg1->unknown_920_[var14] = var20->unknown_1b_1_;
                     var14++;
                     arg1->unknown_900_ = var14;

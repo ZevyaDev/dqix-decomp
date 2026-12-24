@@ -36,12 +36,12 @@ struct Struct_ov003_02167b34 {
 struct Struct_ov003_02167b34_2;
 struct Struct_ov003_02167b34_3 {
     unsigned char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pMenuLayout_10_;
     unsigned char unknown_14_[Enum_ov003_02167b34_118 - 0x14];
     signed char unknown_76_;
 };
 
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void func_ov003_02167e28(Struct_ov003_02167b34_3* arg0, BaseCombatStats* arg1, int arg2, unsigned char arg3, int arg4, int arg5, int arg6);
 extern "C" void func_ov003_02167fa4(Struct_ov003_02167b34_3* arg0, int arg1, unsigned char* arg2);
@@ -72,5 +72,5 @@ extern "C" ARM void func_ov003_02167b34(Struct_ov003_02167b34_3* arg0) {
     var2[10] = var0->baseStats_->primaryStats.defense;
     var2[11] = var1->unknown_c_0_;
     func_ov003_02168088((struct Struct_ov003_02167b34_2*)arg0, var2);
-    OpenMenuLayoutWindow_020813ec(arg0->unknown_10_, 0);
+    OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_10_, 0);
 }

@@ -7,11 +7,11 @@ struct Struct_ov031_02206150_2 {
 };
 struct Struct_ov031_02206150 {
     unsigned char unknown_0_[0x68];
-    Struct_ov031_02206150_2* unknown_68_;
+    Struct_ov031_02206150_2* pSendWorker_68_;
     unsigned char unknown_6c_[4];
     volatile short unknown_70_;
     signed char unknown_72_;
-    signed char unknown_73_;
+    signed char socketType_73_;
 };
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" int func_ov031_02206264(Struct_ov031_02206150* arg0, const unsigned char* arg1, int arg2, unsigned short arg3, unsigned long arg4, long arg5);
@@ -30,13 +30,13 @@ extern "C" ARM int func_ov031_02206150(Struct_ov031_02206150* arg0, const unsign
     }
     {
         int var4 = 1;
-        signed char var5 = arg0->unknown_73_;
+        signed char var5 = arg0->socketType_73_;
         if (var5 != 0 && var5 != 4) var4 = 0;
         if (var4) {
             if (!(arg0->unknown_70_ & 4) || (arg0->unknown_70_ & 8)) return -56;
         }
     }
-    var0 = arg0->unknown_68_;
+    var0 = arg0->pSendWorker_68_;
     if ((arg5 & 4) || arg0->unknown_72_ == 0) {
         if (!TryLockMutex(&var0->unknown_e0_)) return -6;
         var2 = 0;

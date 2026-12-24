@@ -34,13 +34,13 @@ struct Struct_ov000_0217b8a4_4 {
 };
 struct Struct_ov000_02184294_6 {
 #if defined(jpn)
-    Struct_ov000_0217b8a4_4* unknown_8_;
+    Struct_ov000_0217b8a4_4* pBattleUI_8_;
     int unknown_0_;
-    int unknown_4_;
+    int panelCount_4_;
 #else
     int unknown_0_;
-    int unknown_4_;
-    Struct_ov000_0217b8a4_4* unknown_8_;
+    int panelCount_4_;
+    Struct_ov000_0217b8a4_4* pBattleUI_8_;
 #endif
 };
 struct Struct_ov000_0217b8a4 {
@@ -76,7 +76,7 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 // USA: func_ov000_0217b8a4
 extern "C" ARM int func_ov000_0217b8a4(Struct_ov000_0217b8a4_3* arg0, int arg1, int arg2) {
     signed char var0;
-    data_ov000_02184294.unknown_8_->unknown_1d72_ |= 0x100;
+    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ |= 0x100;
     Struct_ov000_0217b8a4* var1 = arg0->unknown_38_;
     signed char var2 = arg0->unknown_22_;
     signed char var3 = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_38_);
@@ -98,7 +98,7 @@ extern "C" ARM int func_ov000_0217b8a4(Struct_ov000_0217b8a4_3* arg0, int arg1, 
     }
     arg0->unknown_22_ = var3;
     arg0->unknown_2c_ = -1;
-    Struct_ov000_0217b8a4_4* var7 = data_ov000_02184294.unknown_8_;
+    Struct_ov000_0217b8a4_4* var7 = data_ov000_02184294.pBattleUI_8_;
     SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)var7->unknown_188_, 1, 0x24);
     if (var2 != var3) return -1;
     int var8 = g_keyManager.TestKeysPressed(0x601);
@@ -125,7 +125,7 @@ extern "C" ARM int func_ov000_0217b8a4(Struct_ov000_0217b8a4_3* arg0, int arg1, 
         arg0->unknown_18_--;
         arg0->unknown_22_ = -1;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.unknown_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_, 0);
     }
     return -1;
 }

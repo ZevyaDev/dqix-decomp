@@ -5,9 +5,9 @@ typedef void (*Type_ov031_022128fc_2)(void*);
 struct Struct_ov031_02290da0_2 {
     int unknown_0_;
     int unknown_4_;
-    void* unknown_8_;
+    void* pToken_8_;
     Type_ov031_022128fc unknown_c_;
-    void* unknown_10_;
+    void* pURL_10_;
     int unknown_14_;
     void* unknown_18_;
     int unknown_1c_;
@@ -39,12 +39,12 @@ extern "C" ARM int func_ov031_0223e6c0(Type_ov031_022128fc arg0, Type_ov031_0221
     data_ov031_02290da0.unknown_30_ = 0;
     data_ov031_02290da0.unknown_4_ = 0;
     data_ov031_02290da0.unknown_24_ = -1;
-    data_ov031_02290da0.unknown_8_ = 0;
-    data_ov031_02290da0.unknown_10_ = 0;
+    data_ov031_02290da0.pToken_8_ = 0;
+    data_ov031_02290da0.pURL_10_ = 0;
     func_ov031_0223fae8(data_ov031_02290de0);
     func_ov031_0223ea60(data_ov031_02290e28);
-    if ((data_ov031_02290da0.unknown_10_ = func_ov031_0223e674(arg2)) &&
-        (data_ov031_02290da0.unknown_8_ = func_ov031_0223e674(arg3))) {
+    if ((data_ov031_02290da0.pURL_10_ = func_ov031_0223e674(arg2)) &&
+        (data_ov031_02290da0.pToken_8_ = func_ov031_0223e674(arg3))) {
         int var0 = func_ov031_0223e454(data_ov031_02290dd4, arg4, 4);
         data_ov031_02290dd4[var0] = 0;
         var0 = func_ov031_0223e454(data_ov031_02290e0c, arg5, 16);
@@ -57,13 +57,13 @@ extern "C" ARM int func_ov031_0223e6c0(Type_ov031_022128fc arg0, Type_ov031_0221
             }
             func_ov031_0223fa08();
         }
-        data_ov031_02290da0.unknown_20_(data_ov031_02290da0.unknown_8_);
-        data_ov031_02290da0.unknown_20_(data_ov031_02290da0.unknown_10_);
+        data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pToken_8_);
+        data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pURL_10_);
         data_ov031_02290da0.unknown_1c_ = 8;
         return 0;
     }
-    if (data_ov031_02290da0.unknown_8_) data_ov031_02290da0.unknown_20_(data_ov031_02290da0.unknown_8_);
-    if (data_ov031_02290da0.unknown_10_) data_ov031_02290da0.unknown_20_(data_ov031_02290da0.unknown_10_);
+    if (data_ov031_02290da0.pToken_8_) data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pToken_8_);
+    if (data_ov031_02290da0.pURL_10_) data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pURL_10_);
     data_ov031_02290da0.unknown_1c_ = 1;
     return 0;
 }

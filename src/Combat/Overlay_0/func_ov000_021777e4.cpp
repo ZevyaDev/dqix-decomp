@@ -18,7 +18,7 @@ struct Struct_ov000_021777e4 {
     char unknown_0_[0x24];
     unsigned char unknown_24_;
     char unknown_25_[0x4c - 0x25];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x88 - 0x50];
     char unknown_68_[0x488 - 0x88];
@@ -55,7 +55,7 @@ struct Struct_ov000_021777e4_3 {
 extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
-extern "C" Struct_ov000_021777e4_2* func_02053c6c(unsigned char* gameObject);
+extern "C" Struct_ov000_021777e4_2* func_02053c6c(unsigned char* arg0);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetHPLevel_ov000_02170c7c(Struct_ov000_021777e4* panel);
 extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
@@ -108,7 +108,7 @@ extern "C" ARM void func_ov000_021777e4(Struct_ov000_021777e4_3* arg0, char* arg
     var4 = (Struct_ov000_021777e4_4*)GetParty_02010828(var1);
     for (var5 = 0; var5 < var4->unknown_f7c_; var5++) {
         var0 = &arg0->unknown_958_[arg0->unknown_6c_[var5]];
-        var10 = var0->unknown_4c_;
+        var10 = var0->memberIndex_4c_;
         if (!inline_ov000_02156cc4_2(var10)) continue;
         if (var0->unknown_24_ & 2) continue;
 

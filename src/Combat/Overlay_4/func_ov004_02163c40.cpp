@@ -7,9 +7,9 @@
 #include "std_library_functions.h"
 
 struct Struct_ov004_02163c40 {
-    TreasureMapMetadata unknown_0_[99];
+    TreasureMapMetadata maps_0_[99];
     DetailedTreasureMapData unknown_ad4_[8];
-    unsigned char unknown_18f4_;
+    unsigned char mapCount_18f4_;
     char unknown_18f5_[5];
     unsigned char unknown_18fa_;
     char unknown_18fb_[3];
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov004_02163c40(void* arg0) {
     unsigned short var10;
     int var11 = IsBrightnessTransitionActive(GetGameResources());
     if (var11 && !gTreasureMapScreen_ov004_02171010->unknown_18fe_) return 0;
-    if (!gTreasureMapScreen_ov004_02171010->unknown_18f4_) return 0;
+    if (!gTreasureMapScreen_ov004_02171010->mapCount_18f4_) return 0;
     if (GetMessageWindow_020421a0()->isOpen_998_) return 0;
     if (!gTreasureMapScreen_ov004_02171010->unknown_18fe_) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
@@ -65,12 +65,12 @@ extern "C" ARM int func_ov004_02163c40(void* arg0) {
     VectorizedInvertedMemcpy(gTreasureMapScreen_ov004_02171010, var0, sizeof(var0));
     for (int var12 = 0; var12 < 99; var12++) var1[var12] = var12;
     for (unsigned int var13 = 0; var13 < 99; var13++) {
-        if (static_cast<int>(var13) >= gTreasureMapScreen_ov004_02171010->unknown_18f4_) {
+        if (static_cast<int>(var13) >= gTreasureMapScreen_ov004_02171010->mapCount_18f4_) {
             var2[var13] = 0xffff;
         } else {
             var2[var13] = 0;
             var3.Clear();
-            ExportDetailedTreasureMapData(&gTreasureMapScreen_ov004_02171010->unknown_0_[var13], &var3, false, 0);
+            ExportDetailedTreasureMapData(&gTreasureMapScreen_ov004_02171010->maps_0_[var13], &var3, false, 0);
             if (gTreasureMapScreen_ov004_02171010->unknown_18fa_ == 0) {
                 var2[var13] += var3.discoveryState_ * 1000;
                 if (var3.mapType_ == 1) var2[var13] += var3.regular_.level_ * 10;
@@ -124,7 +124,7 @@ extern "C" ARM int func_ov004_02163c40(void* arg0) {
         var9 = var7;
     }
     for (int var22 = 0; var22 < 99; var22++) {
-        VectorizedInvertedMemcpy(&var0[var1[var22]], &gTreasureMapScreen_ov004_02171010->unknown_0_[var22], sizeof(TreasureMapMetadata));
+        VectorizedInvertedMemcpy(&var0[var1[var22]], &gTreasureMapScreen_ov004_02171010->maps_0_[var22], sizeof(TreasureMapMetadata));
     }
     func_ov004_02163478(gTreasureMapScreen_ov004_02171010);
     Struct_ov004_02163c40_2* var23 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x35);

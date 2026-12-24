@@ -7,13 +7,13 @@ extern "C" int func_ov000_0217538c(void* arg0);
 
 struct Struct_ov000_02184294_10 {
 #if defined(jpn)
-    void* unknown1_8_;
+    void* pBattleUI_8_;
     int unknown_0_;
     int unknown_8_;
 #else
     int unknown_0_;
     int unknown_4_;
-    void* unknown1_8_;
+    void* pBattleUI_8_;
 #endif
 };
 extern Struct_ov000_02184294_10 data_ov000_02184294;
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov000_0217c2a0(void* arg0) {
                     var1 = 1;
                 } else {
                     if (var7->unknown_0_0_) {
-                        if (func_ov000_0217538c(data_ov000_02184294.unknown1_8_) == 1) {
+                        if (func_ov000_0217538c(data_ov000_02184294.pBattleUI_8_) == 1) {
                             var1 = 1;
                         }
                     }

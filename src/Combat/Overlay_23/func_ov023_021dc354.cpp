@@ -13,14 +13,14 @@ struct Struct_02075cdc;
 extern "C" void func_02075d58(struct Struct_02075cdc* arg0);
 extern "C" void RestoreSavedBGControlAndLayers_ov023_021dcd18(void* panel);
 extern "C" void InitItemInfoPanel_ov023_021dc134(void* panel, int itemId, int isEmbedded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
 #if defined(jpn)
-struct Struct_ov023_021ff9e0_4 { unsigned int unknown_0_[5]; void* unknown_4_; };
+struct Struct_ov023_021ff9e0_4 { unsigned int unknown_0_[5]; void* pCharacterData_4_; };
 #else
-struct Struct_ov023_021ff9e0_4 { unsigned int unknown_0_; void* unknown_4_; };
+struct Struct_ov023_021ff9e0_4 { unsigned int unknown_0_; void* pCharacterData_4_; };
 #endif
 
 extern struct Struct_ov023_021ff9e0_4 data_ov023_021ff9e0;
@@ -93,11 +93,11 @@ extern "C" ARM void ReleaseItemInfoPanel_ov023_021dc354(struct ItemInfoPanel_ov0
     panel->stringAllocator_14_.Destroy();
     panel->layoutAllocator_0_.Destroy();
 
-    if (data_ov023_021ff9e0.unknown_4_) {
+    if (data_ov023_021ff9e0.pCharacterData_4_) {
         if (!panel->hasExternalBuffer_79b_0_) {
-            func_02012da4(&gMainHeap_02114e20, data_ov023_021ff9e0.unknown_4_);
+            func_02012da4(&gMainHeap_02114e20, data_ov023_021ff9e0.pCharacterData_4_);
         }
-        data_ov023_021ff9e0.unknown_4_ = 0;
+        data_ov023_021ff9e0.pCharacterData_4_ = 0;
     }
 
     InitItemInfoPanel_ov023_021dc134(panel, -1, panel->isEmbedded_77b_);

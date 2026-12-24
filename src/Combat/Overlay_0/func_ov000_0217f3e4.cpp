@@ -31,10 +31,10 @@ struct Struct_0205bacc_2 {
 
 struct Struct_ov000_0217f3e4_3 {
     char unknown_0_[0x188];
-    Struct_0205bacc_2 unknown_188_;
+    Struct_0205bacc_2 windowManager_188_;
     char unknown_22c_[REGION_OFFSET_0 - 0x22c];
     signed char unknown_1d60_[8];
-    signed char unknown_1d68_;
+    signed char menuStackIndex_1d68_;
     char unknown_1d69_[REGION_OFFSET_1 - REGION_OFFSET_2];
     unsigned char unknown_1d6e_;
     unsigned char unknown_1d6f_;
@@ -48,7 +48,7 @@ struct Struct_ov000_0217f3e4 {
 
 // USA: func_ov000_0217f3e4
 extern "C" ARM int func_ov000_0217f3e4(struct Struct_ov000_0217f3e4_3* arg0) {
-    int var0 = func_0205dd08((struct Struct_0205dd08*)&arg0->unknown_188_);
+    int var0 = func_0205dd08((struct Struct_0205dd08*)&arg0->windowManager_188_);
     if (var0 == 0) {
         return 0;
     }
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov000_0217f3e4(struct Struct_ov000_0217f3e4_3* arg0) {
     ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)var1, var0);
     int var3 = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)var1);
     SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)var2, var3);
-    switch (arg0->unknown_1d60_[arg0->unknown_1d68_]) {
+    switch (arg0->unknown_1d60_[arg0->menuStackIndex_1d68_]) {
     case 6:
         arg0->unknown_1d6e_ = var3;
         break;

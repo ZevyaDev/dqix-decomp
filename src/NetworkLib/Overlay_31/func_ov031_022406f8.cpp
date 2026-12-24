@@ -5,7 +5,7 @@ struct Struct_ov031_022406f8_2 {
     unsigned char unknown_4_[512];
 };
 struct Struct_ov031_022406f8 {
-    int unknown_0_;
+    int headerLength_0_;
     unsigned char unknown_4_[24];
     Struct_ov031_022406f8_2* unknown_1c_;
     unsigned char unknown_20_[1024];
@@ -14,7 +14,7 @@ extern "C" void func_ov031_022415c8(void* arg0, const void* arg1, unsigned int a
 
 // USA: func_ov031_022406f8
 extern "C" ARM int func_ov031_022406f8(Struct_ov031_022406f8* arg0, unsigned char* arg1, int arg2, int arg3) {
-    if (arg2 + arg3 <= arg0->unknown_0_) {
+    if (arg2 + arg3 <= arg0->headerLength_0_) {
         if (arg3 != 0) {
             if (arg2 < 1024) {
                 int var0 = 1024 - arg2;

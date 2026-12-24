@@ -50,7 +50,7 @@ struct Struct_ov000_02170538_2 {
     char unknown_40_[0x44 - 0x40];
     int unknown_44_;
     int unknown_48_;
-    int unknown_4c_;
+    int memberIndex_4c_;
     struct Struct_0203c1c8 unknown_50_;
     struct Struct_0203c1c8 unknown_68_;
     char unknown_80_[RG(0x87 - 0x80, 0xc7 - 0xc0)];
@@ -79,7 +79,7 @@ extern const struct Struct_ov000_021832f4 {
 
 // USA: func_ov000_02170538
 extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, int arg1, int arg2, int arg3) {
-    if (arg0->unknown_4c_ < 0) return;
+    if (arg0->memberIndex_4c_ < 0) return;
     if (!func_ov000_0217f5dc(arg0)) return;
     int var0 = GetHPLevel_ov000_02170c7c(arg0);
     if (arg0->unknown_24_ & 4) {

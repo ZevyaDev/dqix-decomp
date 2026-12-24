@@ -46,8 +46,8 @@ struct Struct_ov000_02164d74_5 {
 #else
     char unknown1_0_[0x29c];
 #endif
-    int unknown_29c_;
-    struct Struct_ov000_02164d74_2* unknown_2a0_;
+    int pBattle_29c_;
+    struct Struct_ov000_02164d74_2* pBattleSetup_2a0_;
     char unknown_2a4_[0xec8 - 0x2a4];
     unsigned short unknown_ec8_;
 #if defined(jpn)
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov000_02164d74(struct Struct_ov000_02164d74_5* arg0) {
     }
     REG_POWCNT1 |= 0x8000;
     for (var3 = 0; var3 < 4; var3++) {
-        if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var3)) {
+        if (!IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->pBattleSetup_2a0_, var3)) {
             RemovePartyMemberPanel_ov000_02174a50(arg0->unknown_3760_, var3);
             continue;
         }
@@ -110,9 +110,9 @@ extern "C" ARM void func_ov000_02164d74(struct Struct_ov000_02164d74_5* arg0) {
         var4->unknown_c1_0_ |= 3;
         SetMotion_02033b88((Struct_02010604*)var4, 0);
         var4->unknown_0_.SetField06(arg0->unknown_ec8_);
-        if (arg0->unknown_2a0_->unknown_30_ != 0) {
+        if (arg0->pBattleSetup_2a0_->unknown_30_ != 0) {
             func_02089560((char*)var4->unknown_138_, var4->unknown_130_, var4->unknown_134_);
-            ApplyCombatantBuffs(arg0->unknown_29c_, (short)var3);
+            ApplyCombatantBuffs(arg0->pBattle_29c_, (short)var3);
         } else {
             func_0208936c((char*)var4->unknown_138_, var4->unknown_130_, var4->unknown_134_);
         }
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov000_02164d74(struct Struct_ov000_02164d74_5* arg0) {
     func_ov000_021676a8(arg0);
     func_ov017_021901ac(var1);
     ClearFlags04(var1, 4);
-    if (arg0->unknown_2a0_->unknown_2c_ != 0) {
+    if (arg0->pBattleSetup_2a0_->unknown_2c_ != 0) {
         unsigned char var5 = arg0->unknown_77d4_;
         for (var3 = 0; var3 < 8; var3++) {
             struct Struct_ov000_02164d74_4* var6 = GetEnemyByIndex_0200fea4(var0, var3 + 0xc0);

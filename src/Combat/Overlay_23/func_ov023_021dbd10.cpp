@@ -19,7 +19,7 @@ struct Struct_ov023_021ff9e0_2 {
 #if !defined(jpn)
     unsigned char unknown_0_[0x14];
 #endif
-    struct Struct_0201099c_3* unknown_14_;
+    struct Struct_0201099c_3* pStringList_14_;
 };
 extern struct Struct_ov023_021ff9e0_2 data_ov023_021ff9e0;
 
@@ -58,10 +58,10 @@ extern "C" ARM void func_ov023_021dbd10(void* arg0, struct Struct_ov023_021dbd10
     var0 = (struct Struct_ov023_021dbd10*)FindLayoutGroup_ov023_021db4e4(arg0, 0xe);
     if (var0) var0->unknown_16_ &= ~1;
 
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x19, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x24)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x17, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x23)), 0x8, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x1a, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x25)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x18, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x23)), 0x8, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x15, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x26)), 0xa, 0xf);
-    SetLayoutGroupText_ov023_021e23d0(arg0, 0x16, ((int)((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x27)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 0x19, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x24)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 0x17, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 0x1a, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x25)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 0x18, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x23)), 0x8, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 0x15, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x26)), 0xa, 0xf);
+    SetLayoutGroupText_ov023_021e23d0(arg0, 0x16, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x27)), 0xa, 0xf);
 }

@@ -42,7 +42,7 @@ struct Struct_ov031_0220871c_2 {
     unsigned char* unknown_c4_;
     Struct_0205faf4_23 unknown_c8_;
     unsigned char unknown_1cc_[8];
-    unsigned char* unknown_1d4_;
+    unsigned char* pReadMACSecret_1d4_;
     unsigned char* unknown_1d8_;
     unsigned char* unknown_1dc_;
     Struct_0205faf4_23 unknown_1e0_;
@@ -55,17 +55,17 @@ struct Struct_ov031_0220871c_2 {
     unsigned char unknown_455_;
     unsigned char unknown_456_;
     unsigned char unknown_457_;
-    int unknown_458_;
-    int unknown_45c_;
+    int signatureAlgorithm_458_;
+    int publicKeyAlgorithm_45c_;
     unsigned char* unknown_460_;
     unsigned char* unknown_464_;
     unsigned char unknown_468_[20];
     int unknown_47c_;
     Struct_0205faf4_22 unknown_480_;
     unsigned char unknown_494_[256];
-    unsigned long unknown_594_;
+    unsigned long modulusLength_594_;
     unsigned char unknown_598_[8];
-    int unknown_5a0_;
+    int exponentLength_5a0_;
     unsigned char* unknown_5a4_;
     int unknown_5a8_;
     unsigned char unknown_5ac_;
@@ -78,7 +78,7 @@ struct Struct_ov031_0220871c_2 {
     char* unknown_800_;
     unsigned char* unknown_804_;
     int unknown_808_;
-    unsigned long unknown_80c_;
+    unsigned long currentDate_80c_;
     int (*unknown_810_)(int, Struct_ov031_0220871c_2*, int);
     Struct_0205faf4_22** unknown_814_;
     int unknown_818_;
@@ -111,19 +111,19 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
     int var5;
     var4 = arg1[2] + (((arg1[0] << 8) + arg1[1]) << 8);
     arg1 += 3;
-    arg0->unknown_45c_ = -1;
+    arg0->publicKeyAlgorithm_45c_ = -1;
     GetCurrentDate_020cf0fc((int)&var0);
-    arg0->unknown_80c_ = ((var0.unknown_0_ + 2000) << 16) + (var0.unknown_4_ << 8) + var0.unknown_8_;
+    arg0->currentDate_80c_ = ((var0.unknown_0_ + 2000) << 16) + (var0.unknown_4_ << 8) + var0.unknown_8_;
     var1 = 0;
     arg0->unknown_6b0_[0] = 0;
-    arg0->unknown_5a0_ = 0;
-    arg0->unknown_594_ = 0;
+    arg0->exponentLength_5a0_ = 0;
+    arg0->modulusLength_594_ = 0;
     var5 = 0;
     do {
         var3 = arg1[2] + (((arg1[0] << 8) + arg1[1]) << 8);
         arg1 += 3;
         var4 -= var3 + 3;
-        arg0->unknown_458_ = -1;
+        arg0->signatureAlgorithm_458_ = -1;
         arg0->unknown_5ad_ = 0;
         arg0->unknown_5ac_ = 0;
         arg0->unknown_5af_ = 0;
@@ -133,7 +133,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
         arg0->unknown_804_ = arg1;
         arg0->unknown_808_ = var3;
         int var6 = func_ov031_02207f10(arg0, &arg1, 0, 0, var1);
-        if (var6 || arg0->unknown_594_ < 51 || !arg0->unknown_5a0_) {
+        if (var6 || arg0->modulusLength_594_ < 51 || !arg0->exponentLength_5a0_) {
             arg0->unknown_455_ = 9;
             return;
         }

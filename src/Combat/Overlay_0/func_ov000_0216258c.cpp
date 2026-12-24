@@ -20,7 +20,7 @@ struct Struct_ov000_0216258c_2 {
 #else
     char unknown1_0_[0x2a0];
 #endif
-    unsigned char* unknown_2a0_;
+    unsigned char* pBattleSetup_2a0_;
 #if defined(jpn)
     char unknown_220_[0x371c - 0x220];
 #else
@@ -39,7 +39,7 @@ extern "C" void SetPartyMemberPanelMP_ov000_02176150(Struct_ov000_0216258c_3* pa
 extern "C" ARM void func_ov000_0216258c(Struct_ov000_0216258c_2* arg0) {
     GameState* var0 = GameState::GetInstance();
     for (int var1 = 0; var1 < 4; var1++) {
-        if (!IsPartyMemberInBattle_020a35e0(arg0->unknown_2a0_, var1 & 0xff)) continue;
+        if (!IsPartyMemberInBattle_020a35e0(arg0->pBattleSetup_2a0_, var1 & 0xff)) continue;
         GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, var1);
         if (!var2) continue;
         Struct_ov000_0216258c_3* var3 = FindPartyMemberPanel_ov000_02161318(arg0->unknown_3760_, var1);

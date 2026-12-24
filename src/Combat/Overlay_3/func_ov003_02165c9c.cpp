@@ -81,7 +81,7 @@ struct Struct_ov003_02165c9c_4 {
     char unknown_0_[0x1c4];
     Struct_0201099c_3 unknown_2dc_;
     char unknown_1cc_[0x20c - 0x1cc];
-    struct MenuLayout_02080cc0* unknown_324_;
+    struct MenuLayout_02080cc0* pMenuLayout_324_;
     char unknown_210_[0x290 - 0x210];
     unsigned char unknown_468_[4];
     char unknown_294_[0x2a8 - 0x294];
@@ -94,7 +94,7 @@ struct Struct_ov003_02165c9c_4 {
     char unknown1_0_[0x2dc];
     Struct_0201099c_3 unknown_2dc_;
     char unknown_2e4_[0x324 - 0x2e4];
-    struct MenuLayout_02080cc0* unknown_324_;
+    struct MenuLayout_02080cc0* pMenuLayout_324_;
     char unknown_328_[0x39c - 0x328];
     char unknown_39c_[4][0x30];
     char unknown_45c_[0x468 - 0x45c];
@@ -119,7 +119,7 @@ struct Struct_ov003_02165c9c_6 {
 
 // USA: func_ov003_02165c9c
 extern "C" ARM void func_ov003_02165c9c(Struct_ov003_02165c9c_4* arg0) {
-    struct MenuLayout_02080cc0* var0 = arg0->unknown_324_;
+    struct MenuLayout_02080cc0* var0 = arg0->pMenuLayout_324_;
     Struct_ov003_02165c9c_2* var1;
     int var2;
     Struct_ov003_02165c9c* var3;

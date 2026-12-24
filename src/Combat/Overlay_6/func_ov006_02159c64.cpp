@@ -19,7 +19,7 @@ struct Struct_ov006_02158cfc_2 {
     char unknown_0_[Enum_ov006_02159c64_20];
     void* unknown_14_;
     char unknown_18_[0x14];
-    Struct_ov006_02158cfc* unknown_2c_;
+    Struct_ov006_02158cfc* pFirstRecipe_2c_;
     Struct_ov006_02158cfc* unknown_30_;
     char unknown_34_[Enum_ov006_02159c64_332 - Enum_ov006_02159c64_20 - 0x20];
     Struct_02071ffc_4 unknown_14c_;
@@ -30,7 +30,7 @@ struct Struct_ov006_02158cfc_2 {
     char unknown_36c_[0x18];
     signed char unknown_384_;
     signed char unknown_385_;
-    unsigned char unknown_386_;
+    unsigned char sortOrder_386_;
     char unknown_387_;
     unsigned char unknown_388_;
 };
@@ -54,10 +54,10 @@ extern "C" ARM void func_ov006_02159c64(Struct_ov006_02158cfc_2* arg0) {
         arg0->unknown_35e_ = -1;
         var0 = 0;
     }
-    arg0->unknown_386_ = !arg0->unknown_386_;
+    arg0->sortOrder_386_ = !arg0->sortOrder_386_;
     short var1 = 0;
-    func_02071ffc(&arg0->unknown_14c_, arg0->unknown_384_, arg0->unknown_385_, arg0->unknown_386_, 16, &var1);
-    arg0->unknown_30_ = arg0->unknown_2c_ = arg0->unknown_14c_.unknown_0_;
+    func_02071ffc(&arg0->unknown_14c_, arg0->unknown_384_, arg0->unknown_385_, arg0->sortOrder_386_, 16, &var1);
+    arg0->unknown_30_ = arg0->pFirstRecipe_2c_ = arg0->unknown_14c_.unknown_0_;
     if (!var0) var0 = arg0->unknown_30_;
     func_ov006_02158cac(arg0);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

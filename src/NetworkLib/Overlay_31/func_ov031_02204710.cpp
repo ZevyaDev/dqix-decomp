@@ -9,7 +9,7 @@ extern "C" int func_ov031_02204368(int arg0, int arg1);
 
 struct Struct_ov031_0224c980_16 {
 	unsigned char unknown_0_[0x20];
-	unsigned int unknown_20_;
+	unsigned int dhcpServerIPAddress_20_;
 	unsigned char unknown_24_[0x38 - 0x24];
 	unsigned int unknown_38_;
 	unsigned char unknown_3c_[0x4c - 0x3c];
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov031_02204710(int* arg0, int arg1) {
 	func_ov031_02203190();
 
 	if (arg1 == 1) {
-		func_ov031_022031bc(0x44, 0x43, gIPStack_ov031_0224c980.unknown_20_);
+		func_ov031_022031bc(0x44, 0x43, gIPStack_ov031_0224c980.dhcpServerIPAddress_20_);
 	} else {
 		func_ov031_022031bc(0x44, 0x43, 0x43 - 0x44);
 	}

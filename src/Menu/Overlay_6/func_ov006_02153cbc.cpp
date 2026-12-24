@@ -3,7 +3,7 @@
 #include "Filesystem/FileIO.h"
 
 struct Struct_ov006_02153cbc {
-    short unknown_0_;
+    short recipeId_0_;
     unsigned short unknown_2_0_ : 1;
     unsigned short unknown_2_1_ : 1;
     unsigned short unknown_2_2_ : 14;
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov006_02153cbc(void* arg0, short arg1, short arg2, void
     if (arg2 > 0) {
         func_ov006_02153e54(&var0);
         if (GetAlchemyRecipeStates_020ac2d4(0, &arg2, &var0, 1)) {
-            var0.unknown_0_ = arg2;
+            var0.recipeId_0_ = arg2;
             var0.unknown_2_1_ = 1;
             SetAlchemyRecipeStates_020ac104(g_fileScratchSpace, &var0, 1);
             func_ov006_02153e8c(arg0, &var0);

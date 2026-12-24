@@ -37,7 +37,7 @@ struct Struct_ov002_0215b458_2 {
 };
 struct Struct_ov002_0215b458_3 {
     short *unknown_0_;
-    signed char *unknown_4_;
+    signed char *pCounts_4_;
 };
 
 // USA: func_ov002_0215b458
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov002_0215b458(char *arg0, int arg1) {
     var4 = (struct Struct_ov002_0215b458_3 *) GetParty_02010828(var0);
     var2   = GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1b00 + 0xe8), *(signed char *) (arg0 + 0x1c00 + 0x20));
     var3  = var4->unknown_0_;
-    var6  = var4->unknown_4_;
+    var6  = var4->pCounts_4_;
     var5 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) var4);
     if (var5 == 0) return;
 

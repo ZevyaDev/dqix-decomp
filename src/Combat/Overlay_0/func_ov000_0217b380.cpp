@@ -13,13 +13,13 @@ struct Struct_ov000_0217b380_2 {
 
 struct Struct_ov000_02184294_3 {
 #if defined(jpn)
-    struct Struct_ov000_0217b380_2* unknown_8_;
+    struct Struct_ov000_0217b380_2* pBattleUI_8_;
     int unknown_0_;
-    int unknown_4_;
+    int panelCount_4_;
 #else
     int unknown_0_;
-    int unknown_4_;
-    struct Struct_ov000_0217b380_2* unknown_8_;
+    int panelCount_4_;
+    struct Struct_ov000_0217b380_2* pBattleUI_8_;
 #endif
 };
 extern struct Struct_ov000_02184294_3 data_ov000_02184294;
@@ -52,15 +52,15 @@ struct Struct_ov000_0217b380 {
 
 // USA: func_ov000_0217b380
 extern "C" ARM int func_ov000_0217b380(struct Struct_ov000_0217b380* arg0, int arg1, int arg2) {
-    data_ov000_02184294.unknown_8_->unknown_1d72_ |= 0x100;
+    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ |= 0x100;
     int var0 = GetCursorIndex_0205d794(arg0->unknown_38_);
     arg0->unknown_1d_ = var0;
     int var1 = g_keyManager.TestKeysPressed(0x601);
     int var2 = (var1 | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)arg0->unknown_38_, 0x14)) != 0;
     if (var2) {
         if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)arg0->unknown_38_, 0x14)) {
-            int var3 = GetEnemyTargetGroupIndex_ov000_021761c8((char*)data_ov000_02184294.unknown_8_, var0);
-            int var4 = func_ov000_02175348(data_ov000_02184294.unknown_8_, var3);
+            int var3 = GetEnemyTargetGroupIndex_ov000_021761c8((char*)data_ov000_02184294.pBattleUI_8_, var0);
+            int var4 = func_ov000_02175348(data_ov000_02184294.pBattleUI_8_, var3);
             arg0->unknown_1d_ = NextRandomMax(GetBTRandom(), var4 * 100) / 100 + (signed char)var0;
         }
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
@@ -73,8 +73,8 @@ extern "C" ARM int func_ov000_0217b380(struct Struct_ov000_0217b380* arg0, int a
         arg0->unknown_18_--;
         arg0->unknown_1d_ = -1;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.unknown_8_, arg0, arg0->unknown_10_[arg0->unknown_18_],
-                            data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, arg0, arg0->unknown_10_[arg0->unknown_18_],
+                            data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_, 0);
     }
     return -1;
 }

@@ -2,7 +2,7 @@
 
 struct Struct_021117ec_2 {
     unsigned char unknown_0_[0x1c];
-    int unknown_1c_;
+    int isBusy_1c_;
 };
 extern struct Struct_021117ec_2 gPowerControl_021117ec;
 extern int data_02111808;
@@ -13,7 +13,7 @@ void HandleCommandReceivedFromArm7(void);
 extern "C" ARM void func_020ce148(void) {
     struct Struct_021117ec_2* var0 = &gPowerControl_021117ec;
     int* var1 = &data_02111808;
-    if (var0->unknown_1c_ == 0) {
+    if (var0->isBusy_1c_ == 0) {
         return;
     }
     do {

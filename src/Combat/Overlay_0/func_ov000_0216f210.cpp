@@ -3,12 +3,12 @@
 
 struct Struct_ov000_0216f210 {
     int unknown_0_;
-    Vector3fix unknown_4_;
+    Vector3fix eye_4_;
 };
 
 // USA: func_ov000_0216f210
 extern "C" ARM fix32_t func_ov000_0216f210(Struct_ov000_0216f210* arg0, fix32_t* arg1) {
-    Vector3fix var0 = arg0->unknown_4_;
+    Vector3fix var0 = arg0->eye_4_;
     var0.y = 0;
     fix32_t var1 = Vector3fix_Length(&var0);
     *arg1 = var1;

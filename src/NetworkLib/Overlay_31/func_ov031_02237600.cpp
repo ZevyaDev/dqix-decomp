@@ -11,7 +11,7 @@ struct Struct_ov031_02237600 {
 	unsigned char unknown_0_[0x13b8];
 	unsigned short unknown_13b8_;
 	unsigned char unknown_13ba_[0x1b90 - 0x13ba];
-	void* unknown_1b90_;
+	void* pTask_1b90_;
 	volatile unsigned char unknown_1b94_;
 };
 
@@ -38,8 +38,8 @@ extern "C" ARM int func_ov031_02237600(void) {
 		return 0;
 	}
 
-	if (gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_ != 0) {
-		RemoveTask_ov031_0223e2e0(0, gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_);
+	if (gUSBConnectorSearch_ov031_02290d0c->pTask_1b90_ != 0) {
+		RemoveTask_ov031_0223e2e0(0, gUSBConnectorSearch_ov031_02290d0c->pTask_1b90_);
 	}
 
 	Struct_ov031_02237600* var0 = gUSBConnectorSearch_ov031_02290d0c;

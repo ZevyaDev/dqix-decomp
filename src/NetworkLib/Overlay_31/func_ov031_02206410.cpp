@@ -14,9 +14,9 @@ struct Struct_ov031_02206410 {
     unsigned char unknown_0_[0xa];
     unsigned short unknown_a_;
     unsigned char unknown_c_[0x5c];
-    Struct_ov031_02206410_3* unknown_68_;
+    Struct_ov031_02206410_3* pSendWorker_68_;
     unsigned char unknown_6c_[7];
-    signed char unknown_73_;
+    signed char socketType_73_;
     unsigned short unknown_74_;
     unsigned short unknown_76_;
     void* unknown_78_;
@@ -42,10 +42,10 @@ extern "C" void func_ov031_02206584();
 
 // USA: func_ov031_02206410
 extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsigned char* arg1, int arg2, int arg3, unsigned short arg4, void* arg5, int arg6) {
-    Struct_ov031_02206410_3* var0 = arg0->unknown_68_;
+    Struct_ov031_02206410_3* var0 = arg0->pSendWorker_68_;
     Struct_ov031_02206410_2* var1 = (Struct_ov031_02206410_2*)func_ov031_02205134((void*)func_ov031_02206584, var0->unknown_10c_, arg6);
     if (!var1) return -33;
-    if ((arg6 & 1) && arg0->unknown_73_ != 1) var1->unknown_d_ = 3;
+    if ((arg6 & 1) && arg0->socketType_73_ != 1) var1->unknown_d_ = 3;
     else var1->unknown_d_ = 0;
     unsigned char* var2 = var0->unknown_fc_;
     int var3 = var0->unknown_f8_;
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsign
     unsigned short var5 = var0->unknown_100_;
     var1->unknown_20_ = arg3;
     var0->unknown_100_ = var1->unknown_20_;
-    if (arg0->unknown_73_ == 1) {
+    if (arg0->socketType_73_ == 1) {
         if (arg0->unknown_74_ == 0) {
             arg0->unknown_74_ = func_ov031_02203078();
             arg0->unknown_a_ = arg0->unknown_74_;

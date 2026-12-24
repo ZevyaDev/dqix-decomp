@@ -28,7 +28,7 @@ struct Struct_ov005_0215c530_6
 {
     Struct_ov005_0215c530_4* unknown_0_;
     int unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     char unknown_c_[0x18 - 0xc];
     short unknown_18_;
@@ -106,7 +106,7 @@ struct Struct_ov005_0215c530_3
     char unknown_19e4_[8];
     Struct_01ff8b48_22 unknown_19ec_;
     char unknown_19f4_[0x2d90 - 0x19f4];
-    Struct_ov005_0215c530_2 unknown_2d90_[24];
+    Struct_ov005_0215c530_2 itemSlots_2d90_[24];
     char unknown_3030_[0x3d98 - 0x3030];
     short unknown_3d98_[8];
     char unknown_3da8_[2];
@@ -114,8 +114,8 @@ struct Struct_ov005_0215c530_3
     char unknown_3dab_[0x3db9 - 0x3dab];
     unsigned char unknown_3db9_;
     char unknown_3dba_[0x3dbb - 0x3dba];
-    signed char unknown_3dbb_;
-    unsigned char unknown_3dbc_;
+    signed char selectionIndex_3dbb_;
+    unsigned char categoryIndex_3dbc_;
     signed char unknown_3dbd_;
     char unknown_3dbe_;
     signed char unknown_3dbf_;
@@ -169,26 +169,26 @@ extern char gSoundEffectManager_02108760[];
 extern "C" ARM void func_ov005_0215c530(Struct_ov005_0215c530_3* arg0)
 {
     unsigned char* var0 = (unsigned char*)GetParty_02010828(GameState::GetInstance());
-    int var1 = arg0->unknown_3d98_[arg0->unknown_3dbc_];
-    short* var2 = GetEquipmentBagItemIds_0207c5f8(var0 + 0x1d4, data_ov005_0215cd08[arg0->unknown_3dbc_]);
-    signed char* var3 = GetEquipmentBagCounts_0207c60c(var0 + 0x1d4, data_ov005_0215cd08[arg0->unknown_3dbc_]);
-    func_0207c51c(var0 + 0x1d4, data_ov005_0215cd00[arg0->unknown_3dbc_]);
+    int var1 = arg0->unknown_3d98_[arg0->categoryIndex_3dbc_];
+    short* var2 = GetEquipmentBagItemIds_0207c5f8(var0 + 0x1d4, data_ov005_0215cd08[arg0->categoryIndex_3dbc_]);
+    signed char* var3 = GetEquipmentBagCounts_0207c60c(var0 + 0x1d4, data_ov005_0215cd08[arg0->categoryIndex_3dbc_]);
+    func_0207c51c(var0 + 0x1d4, data_ov005_0215cd00[arg0->categoryIndex_3dbc_]);
 
     int var4 = 0;
     int var5 = 0;
-    if (arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 0 || arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 1)
+    if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 0 || arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 1)
     {
         ResetItemSortOrder_ov023_021e1518(&arg0->unknown_19e0_);
-        func_ov023_021e1b5c(&arg0->unknown_19e0_, -1, data_ov005_0215cd00[arg0->unknown_3dbc_], -1);
+        func_ov023_021e1b5c(&arg0->unknown_19e0_, -1, data_ov005_0215cd00[arg0->categoryIndex_3dbc_], -1);
         var4 = 1;
     }
-    else if (arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 3)
+    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 3)
     {
         ResetItemSortOrder_ov023_021e1518(&arg0->unknown_19e0_);
-        func_ov023_021e1b0c(&arg0->unknown_19e0_, -1, data_ov005_0215cd00[arg0->unknown_3dbc_], -1);
+        func_ov023_021e1b0c(&arg0->unknown_19e0_, -1, data_ov005_0215cd00[arg0->categoryIndex_3dbc_], -1);
         var4 = 1;
     }
-    else if (arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 2)
+    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 2)
     {
         var5 = 1;
         var4 = 1;
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov005_0215c530(Struct_ov005_0215c530_3* arg0)
 
     if (var4)
     {
-        int var6 = arg0->unknown_2d90_[arg0->unknown_3dbb_].unknown_0_;
+        int var6 = arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].unknown_0_;
         short var7[0x110];
         unsigned char var8[0x110];
         for (int var9 = 0; var9 < 0x110; var9++)
@@ -248,7 +248,7 @@ extern "C" ARM void func_ov005_0215c530(Struct_ov005_0215c530_3* arg0)
                     if (var20)
                     {
                         var14.unknown_18_ = var20->unknown_0_;
-                        var14.unknown_8_0_ = var20->unknown_2_0_;
+                        var14.category_8_0_ = var20->unknown_2_0_;
                         var15.unknown_0_0_ = var20->unknown_4_0_;
                         var15.unknown_0_7_ = var20->unknown_4_7_;
                         var15.unknown_4_0_ = var20->unknown_5_3_;
@@ -272,14 +272,14 @@ extern "C" ARM void func_ov005_0215c530(Struct_ov005_0215c530_3* arg0)
                     }
                 }
             }
-            func_0207c51c(var0 + 0x1d4, data_ov005_0215cd00[arg0->unknown_3dbc_]);
+            func_0207c51c(var0 + 0x1d4, data_ov005_0215cd00[arg0->categoryIndex_3dbc_]);
             memcpy(var7 + var16, var2, var17 * 2);
             memcpy(var8 + var16, var3, var17);
         }
         memcpy(var2, var7, var1 * 2);
         memcpy(var3, var8, var1);
 
-        int var21 = arg0->unknown_3dbb_;
+        int var21 = arg0->selectionIndex_3dbb_;
         if (var21 >= 8 && var21 < 0x18)
         {
             int var22 = -1;
@@ -295,35 +295,35 @@ extern "C" ARM void func_ov005_0215c530(Struct_ov005_0215c530_3* arg0)
             {
                 arg0->unknown_3dbf_ = arg0->unknown_3dbd_;
                 arg0->unknown_3dbd_ = var22 / 16;
-                int var24 = arg0->unknown_3dbb_;
-                arg0->unknown_3dbb_ = var22 % 16 + 8;
-                if (var24 != arg0->unknown_3dbb_)
+                int var24 = arg0->selectionIndex_3dbb_;
+                arg0->selectionIndex_3dbb_ = var22 % 16 + 8;
+                if (var24 != arg0->selectionIndex_3dbb_)
                 {
-                    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, 4, (unsigned char)arg0->unknown_3dbb_);
-                    SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
+                    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, 4, (unsigned char)arg0->selectionIndex_3dbb_);
+                    SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
                 }
             }
         }
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
     }
 
-    if (arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 0 || arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 1)
+    if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 0 || arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 1)
     {
-        arg0->unknown_3dd4_[arg0->unknown_3dbc_] = 3;
+        arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] = 3;
         arg0->unknown_3dcc_ |= 0x800;
     }
-    else if (arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 3)
+    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 3)
     {
-        arg0->unknown_3dd4_[arg0->unknown_3dbc_] = 2;
+        arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] = 2;
         arg0->unknown_3dcc_ |= 0x800;
     }
-    else if (arg0->unknown_3dd4_[arg0->unknown_3dbc_] == 2)
+    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 2)
     {
-        arg0->unknown_3dd4_[arg0->unknown_3dbc_] = 1;
+        arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] = 1;
         arg0->unknown_3dcc_ |= 0x800;
     }
     FillEquipMenuItemGrid_ov005_021555c0(arg0);
-    Enum_ov005_0215c530 var25 = (Enum_ov005_0215c530)arg0->unknown_2d90_[arg0->unknown_3dbb_].unknown_0_;
+    Enum_ov005_0215c530 var25 = (Enum_ov005_0215c530)arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].unknown_0_;
     SetItemInfoPanelItem_ov023_021dcae0(&arg0->unknown_1244_, var25);
     arg0->unknown_3dcc_ |= 0x40;
     arg0->unknown_3daa_ = 0;

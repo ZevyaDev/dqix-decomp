@@ -22,17 +22,17 @@ struct Struct_0206c6f4 {
 };
 struct Struct_02108cec_4 {
     unsigned char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short placementCount_a_;
     unsigned int unknown_c_;
-    void* unknown_10_;
+    void* pPlacementList_10_;
 };
 extern Struct_02108cec_4 gNPCPlacementParseState_02108cec;
 // USA: func_0206c6f4
 extern "C" ARM int func_0206c6f4(Script::Parameter* arg0) {
-    Struct_0206c6f4* var0 = (Struct_0206c6f4*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.unknown_10_, arg0->ToInt());
+    Struct_0206c6f4* var0 = (Struct_0206c6f4*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, arg0->ToInt());
     if (!var0) return 0;
     while (var0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.unknown_a_) break;
+        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) break;
         var0 = var0->unknown_70_;
     }
     if (!var0) return 0;

@@ -11,11 +11,11 @@ struct Struct_ov031_02205b48_2 {
 
 struct Struct_ov031_02205b48 {
 	unsigned char unknown_0_[0x64];
-	struct Struct_ov031_02205b48_2* unknown_64_;
+	struct Struct_ov031_02205b48_2* pReceiveWorker_64_;
 	unsigned char unknown_68_[8];
 	short unknown_70_;
 	unsigned char unknown_72_;
-	signed char unknown_73_;
+	signed char socketType_73_;
 	unsigned short unknown_74_;
 };
 
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov031_02205b48(struct Struct_ov031_02205b48* arg0, void*
 		if (var7 == 0) {
 			var4 = -6;
 		} else {
-			signed char var8 = arg0->unknown_73_;
+			signed char var8 = arg0->socketType_73_;
 			int var9 = 1;
 			if (arg2 > var7) {
 				arg2 = var7;
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov031_02205b48(struct Struct_ov031_02205b48* arg0, void*
 				var7 = arg2;
 			}
 			VectorizedInvertedMemcpy(var6, arg1, arg2);
-			struct Struct_ov031_02205b48_2* var10 = arg0->unknown_64_;
+			struct Struct_ov031_02205b48_2* var10 = arg0->pReceiveWorker_64_;
 			if (var10->unknown_fe_ == 0) {
 				var10->unknown_f8_ = var10->unknown_f8_ + var7;
 			}

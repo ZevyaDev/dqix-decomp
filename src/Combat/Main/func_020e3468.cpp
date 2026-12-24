@@ -22,7 +22,7 @@ struct LocalWireless_0202c1a4 {
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 
 struct Struct_020e3004_2 {
-    unsigned char unknown_0_;
+    unsigned char ownerObjectIndex_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;

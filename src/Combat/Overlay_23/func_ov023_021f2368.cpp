@@ -48,11 +48,11 @@ extern "C" void func_ov017_021ccea4(int arg0, unsigned char* arg1, int arg2);
 struct Struct_ov023_021f2368 { unsigned char unknown_0_[0x14]; };
 
 struct Struct_ov023_021f2368_2 {
-    int unknown_0_;
+    int state_0_;
     char unknown_4_[0x12 - 0x4];
     unsigned char unknown_12_[4];
     char unknown_16_[0x18 - 0x16];
-    int unknown_18_;
+    int memberIndex_18_;
     struct Struct_ov023_021f2368 unknown_1c_[4];
     unsigned char unknown_6c_[4];
     int unknown_70_;
@@ -76,10 +76,10 @@ extern "C" ARM int func_ov023_021f2368(unsigned char* arg0) {
     int var2 = GetMessageWindow_020421a0();
     unsigned char* var3 = (unsigned char*)var2;
     (int)BackgroundLoader::GetInstance();
-    int var4 = var1->unknown_18_;
+    int var4 = var1->memberIndex_18_;
     int var5 = IsInParty_02086ef0((struct Party_02048150*)GetParty_02010828(var0), var4);
 
-    if (var1->unknown_0_ == 0) {
+    if (var1->state_0_ == 0) {
         struct SpellEntry_0209a9dc_3* var6 = FindSpellEntry_0209a9dc((struct SpellTable_0209a9dc_2*)((char*)var1 + 0xf0),
             var1->unknown_1c_[var4].unknown_0_[var1->unknown_70_]);
         if (var6 != NULL) {
@@ -142,7 +142,7 @@ extern "C" ARM int func_ov023_021f2368(unsigned char* arg0) {
                 var1->unknown_e5_ = 7;
                 int var25 = 0;
                 int var26;
-                for (var26 = var1->unknown_18_ + 1; var26 < 4; var26++) {
+                for (var26 = var1->memberIndex_18_ + 1; var26 < 4; var26++) {
                     if (var1->unknown_12_[var26] != 0) {
                         var25 = 1;
                         break;
@@ -158,8 +158,8 @@ extern "C" ARM int func_ov023_021f2368(unsigned char* arg0) {
         } else {
             var1->unknown_e5_ = -1;
         }
-        var1->unknown_0_ = var1->unknown_0_ + 1;
-    } else if (var1->unknown_0_ == 1) {
+        var1->state_0_ = var1->state_0_ + 1;
+    } else if (var1->state_0_ == 1) {
         if (IsMessageDismissed_ov023_021f4fc8() != 0) {
             signed char var28 = var1->unknown_e5_;
             if (var28 >= 0) {
@@ -167,7 +167,7 @@ extern "C" ARM int func_ov023_021f2368(unsigned char* arg0) {
                 func_ov017_021ccea4(var4, (unsigned char*)&var1->unknown_1c_[var4], var1->unknown_6c_[var4]);
                 return var28;
             } else {
-                var1->unknown_0_ = 0;
+                var1->state_0_ = 0;
             }
         }
     }

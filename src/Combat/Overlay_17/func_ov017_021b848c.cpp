@@ -23,7 +23,7 @@ struct Struct_ov017_021b848c_2 {
     unsigned char unknown_1c_[2];
     unsigned short unknown_1e_;
     unsigned char unknown_20_[4];
-    unsigned short unknown_24_;
+    unsigned short battleId_24_;
     unsigned char unknown_26_[2];
     int unknown_28_;
     unsigned char unknown_2c_[0x46 - 0x2c];
@@ -33,8 +33,8 @@ struct Struct_ov017_021b848c_2 {
     unsigned char unknown_4c_[0x51 - 0x4c];
     unsigned char unknown_51_;
     unsigned char unknown_52_[0x6b0 - 0x52];
-    Struct_ov017_021b848c* unknown_6b0_;
-    unsigned short unknown_6b4_;
+    Struct_ov017_021b848c* pBattle_6b0_;
+    unsigned short state_6b4_;
     unsigned char unknown_6b6_[2];
     int unknown_6b8_;
     unsigned char unknown_6bc_[0x6c6 - 0x6bc];
@@ -59,15 +59,15 @@ extern "C" ARM void func_ov017_021b848c(Struct_ov017_021b848c_2* arg0, signed ch
                                          unsigned short arg4, signed char arg5, int arg6, int arg7) {
     GameState* var0 = GameState::GetInstance();
     GetMessageWindow_020421a0();
-    unsigned short var1 = arg0->unknown_6b4_;
+    unsigned short var1 = arg0->state_6b4_;
     if (var1 == 4 || var1 == 6 || var1 == 0) return;
     if (arg1[GetProtagonistObjectIndex_020100a8(var0)] == 0) return;
 
     int var2 = arg2 >= 0 && arg2 <= 3;
     if (!var2 || arg1[arg2] == 0 || var0->GetGameObjectByIndex(arg2) == NULL) {
-        func_ov017_021c9c64(arg0->unknown_24_, 0);
-        func_ov017_021c8b78(arg0->unknown_24_);
-        arg0->unknown_6b4_ = 5;
+        func_ov017_021c9c64(arg0->battleId_24_, 0);
+        func_ov017_021c8b78(arg0->battleId_24_);
+        arg0->state_6b4_ = 5;
         return;
     }
 
@@ -99,14 +99,14 @@ extern "C" ARM void func_ov017_021b848c(Struct_ov017_021b848c_2* arg0, signed ch
     if (arg7 >= 0) arg0->unknown_28_ = arg7;
     if (arg5 > -1) {
         arg0->unknown_51_ = arg5;
-        if (arg0->unknown_6b0_ != NULL) arg0->unknown_6b0_->unknown_8e49_ = arg5;
+        if (arg0->pBattle_6b0_ != NULL) arg0->pBattle_6b0_->unknown_8e49_ = arg5;
     }
-    func_ov017_021c3f70(arg0->unknown_24_);
+    func_ov017_021c3f70(arg0->battleId_24_);
     if (arg2 != GetProtagonistObjectIndex_020100a8(var0)) {
         if (arg6 != 0) arg0->unknown_6c6_ = 1;
         arg0->unknown_6b8_ = 0;
-        arg0->unknown_6b4_ = 4;
+        arg0->state_6b4_ = 4;
     } else {
-        arg0->unknown_6b4_ = 6;
+        arg0->state_6b4_ = 6;
     }
 }

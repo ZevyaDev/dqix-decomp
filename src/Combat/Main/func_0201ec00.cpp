@@ -31,7 +31,7 @@ extern "C" struct Struct_0201f170* func_0201f170(struct Struct_0201ec00*, int);
 
 struct Struct_020fdc40_2 {
     struct Struct_0201f170* unknown_0_;
-    SafeAllocator* unknown_4_;
+    SafeAllocator* pAllocator_4_;
     struct Struct_0201f0f0* unknown_8_;
     char unknown_c_[16];
 };
@@ -46,7 +46,7 @@ extern "C" ARM int func_0201ec00(Script::Parameter* arg0, int arg1) {
     if (var1 == NULL) {
         return 0;
     }
-    var0.unknown_4_ = (char*)data_020fdc40.unknown_4_->Allocate(strlen(var1) + 1);
+    var0.unknown_4_ = (char*)data_020fdc40.pAllocator_4_->Allocate(strlen(var1) + 1);
     strcpy(var0.unknown_4_, var1);
     var0.unknown_2_ = 0;
     if (arg1 >= 3) {

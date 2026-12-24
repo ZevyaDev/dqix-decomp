@@ -20,8 +20,8 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov000_02177454 {
     char unknown_0_[0x44];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
 };
 
 // USA: func_ov000_02177454
@@ -30,8 +30,8 @@ extern "C" ARM void func_ov000_02177454(void* arg0, struct Struct_ov000_02177454
     if (arg1 == 0) {
         return;
     }
-    int var1 = arg1->unknown_44_;
-    int var2 = arg1->unknown_48_;
+    int var1 = arg1->x_44_;
+    int var2 = arg1->y_48_;
     func_ov000_0217c638(var0, arg2, arg3);
     char* var3 = var0 + 0x188;
     *(short*)(var3 + 0xa0) = 0xa;

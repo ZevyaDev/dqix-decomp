@@ -7,11 +7,11 @@ struct BattleAction_ov000_0215440c_2 { void* unknown_0_; void* unknown_4_; unsig
 struct Struct_ov000_0215bf5c_2 {
     void* unknown_0_; void* unknown_4_; void* unknown_8_; void* unknown_c_; void* unknown_10_;
     char unknown_14_[8]; short unknown_1c_; char unknown_1e_[2]; unsigned short unknown_20_; unsigned short unknown_22_,unknown_24_,unknown_26_;
-    unsigned char unknown_28_,unknown_29_,unknown_2a_; char unknown_2b_[5]; int unknown_30_;
+    unsigned char unknown_28_,unknown_29_,unknown_2a_; char unknown_2b_[5]; int pNext_30_;
 };
 struct Struct_ov000_0215bf5c_3 { unsigned long long unknown_0_; };
 struct Struct_ov000_0215bf5c_4 { unsigned short unknown_0_; char unknown_2_[9]; unsigned char unknown_b_; };
-struct Struct_ov000_0215bf5c_5 { char unknown_0_[0xe]; unsigned short unknown_e_; char unknown_10_[7]; unsigned char unknown_17_; };
+struct Struct_ov000_0215bf5c_5 { char unknown_0_[0xe]; unsigned short combatantIndex_e_; char unknown_10_[7]; unsigned char combatantCount_17_; };
 struct Struct_ov000_0215bf5c_6 { char unknown_0_[0x20]; int unknown_20_; };
 extern "C" Struct_ov000_0215bf5c_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*,int);
 extern "C" Struct_ov000_0215bf5c_3* GetActorResult_ov000_0215feb4(char*,int,int);
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov000_0215bf5c(Struct_ov000_0215bf5c* arg0,BattleAction
         InitBattleAction_ov000_02160030(var5);
         Struct_ov000_0215bf5c_2* var12=(Struct_ov000_0215bf5c_2*)GetNextActionActor_ov000_0215e918(arg0);
         if (!var12) continue;
-        memset(var12,0,0x30);var12->unknown_1c_=-1;var12->unknown_30_=0;
+        memset(var12,0,0x30);var12->unknown_1c_=-1;var12->pNext_30_=0;
         var6=(Struct_ov000_0215bf5c_5*)GetNextActionTarget_ov000_0215e938(arg0);
         if (!var6) continue;
         InitActionTarget_ov000_02157cdc(var6);
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov000_0215bf5c(Struct_ov000_0215bf5c* arg0,BattleAction
         int var14=var10->inline_ov000_0215bf5c_2();
         int var15=var10->inline_ov000_0215bf5c();
         SetActionResult_ov000_0215ccbc(arg0,var7,var10,0,var15,var14,0,0);
-        var6->unknown_e_=var1->unknown_20_;var6->unknown_17_=1;
+        var6->combatantIndex_e_=var1->unknown_20_;var6->combatantCount_17_=1;
         AppendTargetResult_ov000_0215ffc4(var6,var7,0);
         var5->unknown_b_|=4;
         AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var5,(ActionActor_ov000_0215767c_6*)var12);

@@ -4,9 +4,9 @@
 #endif
 
 struct CanvasRect_0205b1ac { int characterOffset_0_; short x_4_, y_6_, width_8_, height_a_; };
-struct Struct_0205b36c { const char* unknown_0_; signed char unknown_4_; unsigned char unknown_5_; short unknown_6_; };
+struct Struct_0205b36c { const char* unknown_0_; signed char width_4_; unsigned char unknown_5_; short unknown_6_; };
 struct Struct_0205b36c_2 { int unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; int unknown_8_; unsigned char* unknown_c_; };
-struct Struct_0205b36c_3 { unsigned char* unknown_0_; CanvasRect_0205b1ac* unknown_4_; unsigned char unknown_8_; };
+struct Struct_0205b36c_3 { unsigned char* pCharacterData_0_; CanvasRect_0205b1ac* pRects_4_; unsigned char rectCount_8_; };
 extern "C" int func_02042638(int);
 extern "C" CanvasRect_0205b1ac* FindCanvasRect_0205b1ac(CanvasRect_0205b1ac*, unsigned int, int, int);
 
@@ -21,8 +21,8 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, const unsigned char* 
     short var2 = 0;
     short var3 = var0->unknown_2_;
     short var4 = var0->unknown_3_;
-    unsigned int var5 = arg0->unknown_8_;
-    CanvasRect_0205b1ac* var6 = arg0->unknown_4_;
+    unsigned int var5 = arg0->rectCount_8_;
+    CanvasRect_0205b1ac* var6 = arg0->pRects_4_;
     unsigned char var7 = arg5 << 4;
     unsigned char var8 = arg5 & 15;
     for (; var2 < var4; ++var2) {
@@ -32,7 +32,7 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, const unsigned char* 
                 short var11 = arg2 + var10;
                 CanvasRect_0205b1ac* var12 = FindCanvasRect_0205b1ac(var6, var5, var11, var9);
                 if (var12) {
-                    unsigned char* var13 = arg0->unknown_0_ + var12->characterOffset_0_;
+                    unsigned char* var13 = arg0->pCharacterData_0_ + var12->characterOffset_0_;
                     short var14 = var11 - var12->x_4_;
                     short var15 = var9 - var12->y_6_;
                     short var16 = var14 >> 3;
@@ -66,18 +66,18 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, Struct_0205b36c* arg1
     unsigned char var27 = arg4 & 15;
     int var28 = var24->unknown_4_ >> 3;
     signed char var29 = 7 - (arg1->unknown_6_ & 7);
-    unsigned int var30 = arg0->unknown_8_;
-    CanvasRect_0205b1ac* var31 = arg0->unknown_4_;
+    unsigned int var30 = arg0->rectCount_8_;
+    CanvasRect_0205b1ac* var31 = arg0->pRects_4_;
     for (int var32 = 0; var32 < 12; ++var32) {
         short var33 = arg3 + var32;
         signed char var34 = var29;
         unsigned char* var35 = var24->unknown_c_ + var28 * var32 + (var25 >> 3);
-        for (int var36 = 0; var36 < arg1->unknown_4_; ++var36) {
+        for (int var36 = 0; var36 < arg1->width_4_; ++var36) {
             if (*var35 & (1 << var34)) {
                 short var37 = arg2 + var36;
                 CanvasRect_0205b1ac* var38 = FindCanvasRect_0205b1ac(var31, var30, var37, var33);
                 if (var38) {
-                    unsigned char* var39 = arg0->unknown_0_ + var38->characterOffset_0_;
+                    unsigned char* var39 = arg0->pCharacterData_0_ + var38->characterOffset_0_;
                     short var40 = var37 - var38->x_4_;
                     short var41 = var33 - var38->y_6_;
                     short var42 = var40 >> 3;

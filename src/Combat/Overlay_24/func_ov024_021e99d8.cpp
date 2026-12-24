@@ -18,7 +18,7 @@ struct Struct_ov024_021e99d8_3 {
     unsigned int unknown_4_0_ : 12;
     unsigned int unknown_5_4_ : 20;
     char unknown_8_[0x10 - 0x8];
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
     char unknown_14_[0x20 - 0x14];
     struct Struct_ov024_021e99d8 unknown_20_;
 };
@@ -36,7 +36,7 @@ struct Struct_ov024_021e99d8_5 {
     unsigned char unknown_b_1_ : 1;
     unsigned char unknown_b_2_ : 6;
     char unknown_c_[0x10 - 0xc];
-    struct Struct_ov024_021e99d8_4* unknown_10_;
+    struct Struct_ov024_021e99d8_4* pFirstActor_10_;
 };
 
 struct Struct_ov024_021e99d8_6 {
@@ -64,8 +64,8 @@ static inline int inline_ov000_02169850(int arg0) {
 // USA: func_ov024_021e99d8
 extern "C" ARM int func_ov024_021e99d8(struct Struct_ov024_021e99d8_6* arg0, struct Struct_ov024_021e99d8_5* arg1,
                                        struct Struct_ov024_021e99d8_3* arg2) {
-    int var0 = arg1->unknown_10_->unknown_20_;
-    if ((arg2->unknown_10_ & 0x2000000) && arg0->unknown_14_ <= 0) {
+    int var0 = arg1->pFirstActor_10_->unknown_20_;
+    if ((arg2->flags_10_ & 0x2000000) && arg0->unknown_14_ <= 0) {
         if (inline_ov000_02169850(var0)) {
             arg1->unknown_b_1_ = 1;
             return 0x1ef;
@@ -86,7 +86,7 @@ extern "C" ARM int func_ov024_021e99d8(struct Struct_ov024_021e99d8_6* arg0, str
     if (var2 == 1 && inline_ov000_02169850(var0)) {
         struct Struct_ov024_021e99d8_7* var3 =
             (struct Struct_ov024_021e99d8_7*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var0);
-        if (var3 && (arg2->unknown_10_ & 0x100000)) {
+        if (var3 && (arg2->flags_10_ & 0x100000)) {
             if (IsDoubleAttackWeaponEquipped_020850d0(var3->unknown_150_)) {
                 return 0x10;
             }

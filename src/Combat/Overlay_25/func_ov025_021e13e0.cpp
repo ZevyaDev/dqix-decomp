@@ -13,9 +13,9 @@ struct Struct_ov025_021e13e0 {
 
 struct Struct_ov025_021e13e0_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char cellMark_1_;
     char unknown_2_[6];
-    Struct_ov025_021e13e0* unknown_8_;
+    Struct_ov025_021e13e0* pCombatant_8_;
 };
 
 extern "C" unsigned int GetCombatantCell_020493a4(unsigned char*);
@@ -30,18 +30,18 @@ static inline void inline_ov025_021e13e0(unsigned char* arg0, unsigned int arg1,
 
 // USA: func_ov025_021e13e0
 extern "C" ARM void func_ov025_021e13e0(unsigned char* arg0, Struct_ov025_021e13e0_2* arg1) {
-    if (arg1 == 0 || arg1->unknown_8_ == 0) {
+    if (arg1 == 0 || arg1->pCombatant_8_ == 0) {
         return;
     }
-    unsigned int var0 = GetCombatantCell_020493a4((unsigned char*)arg1->unknown_8_);
+    unsigned int var0 = GetCombatantCell_020493a4((unsigned char*)arg1->pCombatant_8_);
     if (var0 < 0x51) {
-        inline_ov025_021e13e0(arg0, var0, arg1->unknown_1_);
+        inline_ov025_021e13e0(arg0, var0, arg1->cellMark_1_);
     }
-    var0 = GetCombatantReservedCell_020493ec((unsigned char*)arg1->unknown_8_);
+    var0 = GetCombatantReservedCell_020493ec((unsigned char*)arg1->pCombatant_8_);
     if (var0 < 0x51) {
-        inline_ov025_021e13e0(arg0, var0, arg1->unknown_1_);
+        inline_ov025_021e13e0(arg0, var0, arg1->cellMark_1_);
     }
-    Struct_ov025_021e13e0* var1 = arg1->unknown_8_;
+    Struct_ov025_021e13e0* var1 = arg1->pCombatant_8_;
     if (!(var1->unknown_0_ & 0x400) || var1->unknown_148_ == 0) {
         return;
     }
@@ -49,5 +49,5 @@ extern "C" ARM void func_ov025_021e13e0(unsigned char* arg0, Struct_ov025_021e13
     if (var2 == 0) {
         return;
     }
-    func_ov025_021e12f8(arg0, var0, arg1->unknown_1_, var2, 0, 0);
+    func_ov025_021e12f8(arg0, var0, arg1->cellMark_1_, var2, 0, 0);
 }

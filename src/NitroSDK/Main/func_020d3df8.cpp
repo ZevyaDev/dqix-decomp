@@ -81,7 +81,7 @@ struct ValueQueue_ov031_0224e204 {
 struct Struct_021142e0 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    Struct_020d3df8_3* unknown_4_;
+    Struct_020d3df8_3* pDriver_4_;
     ValueQueue_ov031_0224e204 unknown_8_;
     void* unknown_28_[10];
 };
@@ -127,18 +127,18 @@ extern "C" ARM Enum_020d3df8 func_020d3df8(void* arg0, unsigned short arg1, unsi
     }
     InvalidateDataCacheRange(arg0, arg2);
     DMAMemsetSynchronous(arg1, (unsigned int)arg0, 0, arg2);
-    gWirelessIPC_021142e0.unknown_4_ = (Struct_020d3df8_3*)arg0;
-    gWirelessIPC_021142e0.unknown_4_->unknown_0_ = &((Struct_020d3df8_4*)arg0)->unknown_200_;
-    gWirelessIPC_021142e0.unknown_4_->unknown_4_ = (Struct_020d3df8*)(gWirelessIPC_021142e0.unknown_4_->unknown_0_ + 1);
-    gWirelessIPC_021142e0.unknown_4_->unknown_c_ = (unsigned long*)(gWirelessIPC_021142e0.unknown_4_->unknown_4_ + 1);
-    gWirelessIPC_021142e0.unknown_4_->unknown_10_ = gWirelessIPC_021142e0.unknown_4_->unknown_c_ + Enum_020d3df8_64;
+    gWirelessIPC_021142e0.pDriver_4_ = (Struct_020d3df8_3*)arg0;
+    gWirelessIPC_021142e0.pDriver_4_->unknown_0_ = &((Struct_020d3df8_4*)arg0)->unknown_200_;
+    gWirelessIPC_021142e0.pDriver_4_->unknown_4_ = (Struct_020d3df8*)(gWirelessIPC_021142e0.pDriver_4_->unknown_0_ + 1);
+    gWirelessIPC_021142e0.pDriver_4_->unknown_c_ = (unsigned long*)(gWirelessIPC_021142e0.pDriver_4_->unknown_4_ + 1);
+    gWirelessIPC_021142e0.pDriver_4_->unknown_10_ = gWirelessIPC_021142e0.pDriver_4_->unknown_c_ + Enum_020d3df8_64;
     func_020d468c();
-    gWirelessIPC_021142e0.unknown_4_->unknown_14_ = arg1;
-    gWirelessIPC_021142e0.unknown_4_->unknown_14c_ = 0;
-    gWirelessIPC_021142e0.unknown_4_->unknown_150_ = 0;
+    gWirelessIPC_021142e0.pDriver_4_->unknown_14_ = arg1;
+    gWirelessIPC_021142e0.pDriver_4_->unknown_14c_ = 0;
+    gWirelessIPC_021142e0.pDriver_4_->unknown_150_ = 0;
     for (int var1 = 0; var1 < 16; var1++) {
-        gWirelessIPC_021142e0.unknown_4_->unknown_cc_[var1] = NULL;
-        gWirelessIPC_021142e0.unknown_4_->unknown_10c_[var1] = NULL;
+        gWirelessIPC_021142e0.pDriver_4_->unknown_cc_[var1] = NULL;
+        gWirelessIPC_021142e0.pDriver_4_->unknown_10c_[var1] = NULL;
     }
     InitValueQueue_020c7de4(&gWirelessIPC_021142e0.unknown_8_, (int)gWirelessIPC_021142e0.unknown_28_, 10);
     for (int var2 = 0; var2 < 10; var2++) {

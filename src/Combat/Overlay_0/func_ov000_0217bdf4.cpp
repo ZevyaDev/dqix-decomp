@@ -40,13 +40,13 @@ struct Struct_ov000_0217bdf4_4 {
 
 struct Struct_ov000_02184294_8 {
 #if defined(jpn)
-    Struct_ov000_0217bdf4_4* unknown_8_;
+    Struct_ov000_0217bdf4_4* pBattleUI_8_;
     int unknown_0_;
-    int unknown_4_;
+    int panelCount_4_;
 #else
     int unknown_0_;
-    int unknown_4_;
-    Struct_ov000_0217bdf4_4* unknown_8_;
+    int panelCount_4_;
+    Struct_ov000_0217bdf4_4* pBattleUI_8_;
 #endif
 };
 
@@ -92,9 +92,9 @@ extern short data_ov000_02183658[];
 
 // USA: func_ov000_0217bdf4
 extern "C" ARM int func_ov000_0217bdf4(Struct_ov000_0217bdf4_3* arg0, int arg1, int arg2) {
-    data_ov000_02184294.unknown_8_->unknown_1d72_ |= 0x100;
+    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ |= 0x100;
     arg0->unknown_23_ = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_38_);
-    Struct_ov000_0217bdf4_4* var0 = data_ov000_02184294.unknown_8_;
+    Struct_ov000_0217bdf4_4* var0 = data_ov000_02184294.pBattleUI_8_;
     SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var0->unknown_188_, 1, 0x16);
     int var1 = g_keyManager.TestKeysPressed(0x601);
     int var2 = (var1 | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)arg0->unknown_38_, 0x14)) != 0;
@@ -127,7 +127,7 @@ extern "C" ARM int func_ov000_0217bdf4(Struct_ov000_0217bdf4_3* arg0, int arg1, 
         arg0->unknown_1d_ = -1;
         arg0->unknown_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.unknown_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.unknown_4_, data_ov000_02184294.unknown_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_, 0);
     }
     return -1;
 }

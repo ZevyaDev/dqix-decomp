@@ -13,7 +13,7 @@ struct Struct_020a212c {
 
 struct Struct_020a212c_2 {
     char unknown_0_[0x10];
-    Vector3i unknown_10_;
+    Vector3i target_10_;
     char unknown_1c_[0x70 - 0x1c];
     Vector3i unknown_70_;
     char unknown_7c_[0x21c - 0x7c];
@@ -185,14 +185,14 @@ extern "C" ARM void func_020a212c(Struct_020a212c_2* arg0, int arg1) {
         return;
     }
     if (var12) {
-        Vector3i var16 = arg0->unknown_10_;
+        Vector3i var16 = arg0->target_10_;
         var16.y = var11.y + inline_02061c04_5(var16.y - var11.y, 0x1000 - arg0->unknown_2c6_);
         SetCameraOrbitTarget_0202ec5c((char*)arg0, (int*)&var16);
         SetCameraOrbitFromEye_0202eab8(arg0);
         var14 = arg0->unknown_70_;
     }
     if (arg0->unknown_2c6_ != 0) {
-        Vector3i var17 = arg0->unknown_10_;
+        Vector3i var17 = arg0->target_10_;
         Vector3i var18 = var1->obj3D_.position_;
         var18.y += var1->obj3D_.GetHeight() / 2;
         Vector3i var19;

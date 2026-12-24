@@ -4,7 +4,7 @@
 
 struct Struct_ov000_0216f2b8 {
     unsigned char unknown_0_[4];
-    Vector3fix unknown_4_;
+    Vector3fix eye_4_;
     unsigned char unknown_10_[0x220 - 0x10];
     unsigned char unknown_220_;
     unsigned char unknown_221_[0x258 - 0x221];
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov000_0216f2b8(struct Struct_ov000_0216f2b8* arg0) {
     if (arg0->unknown_220_ == 3) {
         return;
     }
-    Vector3fix var0 = arg0->unknown_4_;
+    Vector3fix var0 = arg0->eye_4_;
     fix32_t var1;
     bool var2 = false;
     fix32_t var3 = func_ov000_0216f210(arg0, &var1);
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov000_0216f2b8(struct Struct_ov000_0216f2b8* arg0) {
         var2 = true;
     }
     if (var2) {
-        arg0->unknown_4_ = var0;
+        arg0->eye_4_ = var0;
         SetCameraOrbitFromEye_0202eab8(arg0);
     }
 }

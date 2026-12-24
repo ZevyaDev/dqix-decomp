@@ -9,7 +9,7 @@ struct Struct_0200fd14_2 {
     unsigned char unknown_4_;
     unsigned char unknown_5_[1];
 };
-struct Struct_ov031_0220a87c { unsigned char unknown_0_[0x8]; unsigned char unknown_8_, unknown_9_; unsigned char unknown_a_[2]; void* unknown_c_; };
+struct Struct_ov031_0220a87c { unsigned char unknown_0_[0x8]; unsigned char unknown_8_, unknown_9_; unsigned char unknown_a_[2]; void* pSSLConnection_c_; };
 
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
@@ -49,5 +49,5 @@ static inline int inline_ov031_0220a87c(const unsigned char* arg0, unsigned int 
 
 // USA: func_ov031_0220a87c
 extern "C" ARM int func_ov031_0220a87c(const unsigned char* arg0, unsigned int arg1, const unsigned char* arg2, unsigned int arg3, Struct_ov031_0220a87c* arg4) {
-    return inline_ov031_0220a87c(arg0, arg1, arg2, arg3, arg4, arg4->unknown_c_);
+    return inline_ov031_0220a87c(arg0, arg1, arg2, arg3, arg4, arg4->pSSLConnection_c_);
 }

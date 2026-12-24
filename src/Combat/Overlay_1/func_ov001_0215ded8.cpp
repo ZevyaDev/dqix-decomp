@@ -32,7 +32,7 @@ extern "C" ARM int func_ov001_0215ded8(void* arg0, int arg1) {
         var3.unknown_4_ += (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(var5));
     }
     if (arg1 >= 4) {
-        var3.unknown_8_ += (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
+        var3.z_8_ += (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
     }
     void* var6 = data_ov001_02165880.unknown_24_;
     func_ov001_02158f30(var6, var3);

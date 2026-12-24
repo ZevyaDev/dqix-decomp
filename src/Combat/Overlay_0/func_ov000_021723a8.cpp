@@ -25,7 +25,7 @@ struct Struct_0203c0cc { char unknown_0_[0x18]; };
 enum { Enum_ov000_021723a8_1096 = 0x448, Enum_ov000_021723a8_9 = 9 };
 #endif
 
-extern "C" void func_020de848(void* itemTable);
+extern "C" void func_020de848(void* arg0);
 extern "C" void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitKeyMenuCursor_0205bef8(struct KeyMenuCursor_0205bef8* cursor);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
@@ -99,7 +99,7 @@ struct Struct_ov000_021723a8 {
     unsigned char unknown_955_;
     unsigned char unknown_956_;
     char unknown_957_;
-    struct Struct_ov000_021723a8_2 unknown_958_[4];
+    struct Struct_ov000_021723a8_2 panels_958_[4];
     SafeAllocator unknown_1a78_;
     SafeAllocator unknown_1a8c_;
     SafeAllocator unknown_1aa0_;
@@ -249,7 +249,7 @@ extern "C" ARM void func_ov000_021723a8(struct Struct_ov000_021723a8* arg0, int 
     }
     struct Struct_ov000_021723a8_2* var11;
     for (int var12 = 0; var12 < 4; var12++) {
-        var11 = &arg0->unknown_958_[arg0->unknown_6c_[var12]];
+        var11 = &arg0->panels_958_[arg0->unknown_6c_[var12]];
         func_ov000_0216ff28(var11);
         var11->unknown_44_ = 0;
         var11->unknown_48_ = 0;

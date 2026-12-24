@@ -26,7 +26,7 @@ struct Struct_ov023_021db634_2 {
 
 struct Struct_ov023_021db634_3 {
     int unknown_0_;
-    Struct_ov023_021db634* unknown_4_;
+    Struct_ov023_021db634* pTextWindow_4_;
     char unknown_8_[0x12 - 8];
     short unknown_12_;
 };
@@ -65,12 +65,12 @@ struct Struct_ov023_021db45c;
 
 struct Struct_ov023_021ff9e0 {
 #if defined(jpn)
-    struct Struct_0201099c_3* unknown_14_;
+    struct Struct_0201099c_3* pStringList_14_;
     void* unknown_4_;
     int unknown_8_;
     int unknown_c_;
     int unknown_10_;
-    void* unknown1_4_;
+    void* pCharacterData_4_;
     int unknown_18_;
     void* unknown_1c_;
     Struct_ov023_021db634_6* unknown_24_;
@@ -79,11 +79,11 @@ struct Struct_ov023_021ff9e0 {
 
 #else
     void* unknown_0_;
-    void* unknown1_4_;
+    void* pCharacterData_4_;
     struct Struct_0201099c_3* unknown1_8_;
     int unknown1_c_;
     int unknown1_10_;
-    struct Struct_0201099c_3* unknown_14_;
+    struct Struct_0201099c_3* pStringList_14_;
     int unknown1_18_;
     int unknown1_1c_;
     void* unknown_20_;
@@ -147,13 +147,13 @@ extern "C" ARM void func_ov023_021db634(Struct_ov023_021db634_3* arg0, Struct_ov
     int var12;
     unsigned char var13;
     int var14;
-    var0 = ((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x1f);
-    var1 = ((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x1e);
+    var0 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1f);
+    var1 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x1e);
 #if defined(jpn)
     var2 = data_ov023_021fcdef;
     var3 = data_ov023_021fcdfe;
 #else
-    var2 = ((StringList*)(data_ov023_021ff9e0.unknown_14_))->GetString(0x2a);
+    var2 = ((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x2a);
     var3 = GetGameString((eGameString)(0x56));
 #endif
 
@@ -273,9 +273,9 @@ extern "C" ARM void func_ov023_021db634(Struct_ov023_021db634_3* arg0, Struct_ov
     short var28;
     short var29;
     MoveTextWindowToLayoutGroup_ov023_021db45c(arg0, (Struct_ov023_021db45c*)arg1, 0xf, &var28, &var29);
-    if (data_ov023_021ff9e0.unknown1_4_ != NULL)
+    if (data_ov023_021ff9e0.pCharacterData_4_ != NULL)
     {
-        arg0->unknown_4_ = arg1;
+        arg0->pTextWindow_4_ = arg1;
         arg0->unknown_12_ = 1;
         DrawLayoutElements_ov023_021e257c(arg0);
     }

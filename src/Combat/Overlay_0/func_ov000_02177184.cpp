@@ -41,7 +41,7 @@ struct Struct_ov000_02177184 {
 
 struct Struct_ov000_02177184_2 {
     char unknown_0_[0x188];
-    struct Struct_ov000_02177184 unknown_188_;
+    struct Struct_ov000_02177184 windowManager_188_;
 #if defined(jpn)
     char unknown_23c_[0x1fa1 - 0x188 - sizeof(struct Struct_ov000_02177184)];
 #else
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov000_02177184(struct Struct_ov000_02177184_2* arg0, in
     if (!arg1) {
         return;
     }
-    struct Struct_ov000_02177184* var0 = &arg0->unknown_188_;
+    struct Struct_ov000_02177184* var0 = &arg0->windowManager_188_;
     unsigned char* var1 = var0->unknown_9c_;
     if (IsTextWindowOpen_0204c7e0(var1)) {
         func_0204c964((struct Struct_0204c87c*)var1);

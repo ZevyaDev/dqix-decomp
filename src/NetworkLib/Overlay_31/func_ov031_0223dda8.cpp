@@ -24,12 +24,12 @@ struct Struct_ov031_02290d68 {
 	int unknown_10_;
 	int unknown_14_;
 	int unknown_18_;
-	int unknown_1c_;
+	int subBGVRAMBanks_1c_;
 	int unknown_20_;
 	int unknown_24_;
 	int unknown_28_;
 	int unknown_2c_;
-	int unknown_30_;
+	int lcdcVRAMBanks_30_;
 };
 extern Struct_ov031_02290d68 data_ov031_02290d68;
 
@@ -42,12 +42,12 @@ extern "C" ARM void func_ov031_0223dda8(void) {
 	data_ov031_02290d68.unknown_10_ = DisableTextureImageVRAMBanks();
 	data_ov031_02290d68.unknown_14_ = DisableTexturePaletteVRAMBanks();
 	data_ov031_02290d68.unknown_18_ = DisableClearTextureVRAMBanks();
-	data_ov031_02290d68.unknown_1c_ = DisableSubBGVRAMBanks();
+	data_ov031_02290d68.subBGVRAMBanks_1c_ = DisableSubBGVRAMBanks();
 	data_ov031_02290d68.unknown_20_ = DisableSubObjVRAMBanks();
 	data_ov031_02290d68.unknown_24_ = DisableSubBGExtendedPaletteVRAMBanks();
 	data_ov031_02290d68.unknown_28_ = DisableSubObjExtendedPaletteVRAMBanks();
 	data_ov031_02290d68.unknown_2c_ = DisableArm7WorkVRAMBanks();
-	data_ov031_02290d68.unknown_30_ = DisableLCDCMappedVRAMBanks();
+	data_ov031_02290d68.lcdcVRAMBanks_30_ = DisableLCDCMappedVRAMBanks();
 
 	MapVRAMBanksToArm7WorkRAM(data_ov031_02290d68.unknown_2c_);
 	func_ov031_0223df4c();

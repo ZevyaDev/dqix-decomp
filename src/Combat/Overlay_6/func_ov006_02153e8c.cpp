@@ -8,11 +8,11 @@ struct Struct_ov006_02153e8c_3 {
     unsigned short unknown_24_;
 };
 
-struct Struct_ov006_02153e8c { short unknown_0_; short unknown_2_; };
+struct Struct_ov006_02153e8c { short recipeId_0_; short unknown_2_; };
 
 // USA: func_ov006_02153e8c
 extern "C" ARM void func_ov006_02153e8c(struct Struct_ov006_02153e8c_3* arg0, struct Struct_ov006_02153e8c* arg1) {
-    short var0 = arg1->unknown_0_;
+    short var0 = arg1->recipeId_0_;
     unsigned short var1 = arg0->unknown_24_;
     unsigned short var2;
     for (var2 = 0; var2 < var1; var2++) {

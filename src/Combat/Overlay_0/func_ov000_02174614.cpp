@@ -6,7 +6,7 @@ struct Struct_ov000_02174614 {
     char unknown_0_[0x38];
     int unknown_38_;
     char unknown_3c_[0x4c - 0x3c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0xc7 - 0x50];
 #else
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov000_02174614(Struct_ov000_02174614_2* arg0, int arg1)
         arg0->unknown_1d60_[arg0->unknown_1d68_] = 1;
         for (var1 = 0; var1 < 4; var1++) {
             var0 = &arg0->unknown_958_[arg0->unknown_6c_[var1]];
-            if (var0->unknown_4c_ >= 0 && var0->unknown_87_ != 0 && !IsPanelMemberIncapacitated_ov000_021719f8((int*)var0)) {
+            if (var0->memberIndex_4c_ >= 0 && var0->unknown_87_ != 0 && !IsPanelMemberIncapacitated_ov000_021719f8((int*)var0)) {
                 ClearPanelCommand_ov000_0217f518(var0);
                 if (var0->unknown_38_ != 0) {
                     func_ov000_0217636c(var0, 0);
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov000_02174614(Struct_ov000_02174614_2* arg0, int arg1)
     int var2;
     for (var2 = 0; var2 < 4; var2++) {
         var0 = &arg0->unknown_958_[arg0->unknown_6c_[var2]];
-        if (arg1 == var0->unknown_4c_) {
+        if (arg1 == var0->memberIndex_4c_) {
             ClearPanelCommand_ov000_0217f518(var0);
             if (var0->unknown_38_ != 0) {
                 func_ov000_0217636c(var0, 0);

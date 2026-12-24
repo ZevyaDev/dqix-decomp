@@ -32,7 +32,7 @@ struct Struct_ov003_02167ca8_3 {
 
 struct Struct_ov003_02167ca8 {
     void* unknown_0_[4];
-    void* unknown_10_;
+    void* pMenuLayout_10_;
     char unknown_14_[0x2e - 0x14];
     char unknown_2e_[0x30];
     char unknown_5e_[0x76 - 0x5e];
@@ -135,6 +135,6 @@ extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8* arg0) {
     int var37 = var19->unknown_15c_.unknown_1_2_;
     var21[11] = var37;
     func_ov003_02168088((Struct_ov003_02167b34_2*)arg0, var21);
-    OpenMenuLayoutWindow_020813ec(arg0->unknown_10_, 0);
+    OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_10_, 0);
 }
 #endif

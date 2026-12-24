@@ -19,7 +19,7 @@ extern "C" ARM int func_ov001_0215c994(void* arg0, int arg1) {
     // 4096.0f * x -> _fmul(0x45800000, x) then _ffix : the float->fx32 idiom. The constant must be
     // the LEFT operand or the argument registers swap.
     var2.unknown_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 8));
-    var2.unknown_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
+    var2.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
     var2.unknown_4_ = 0xa000;
     int var3 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x18);
     var0 = 0;

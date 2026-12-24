@@ -15,7 +15,7 @@ struct Struct_020e30a4 { unsigned char unknown_0_; unsigned char unknown_1_; uns
 extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208ab34_2* locks, int lockId);
 extern "C" Struct_020e30a4* func_020e30a4(Struct_020e30a4* arg0);
 
-struct Struct_020e3004_2 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; };
+struct Struct_020e3004_2 { unsigned char ownerObjectIndex_0_; unsigned char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; };
 extern "C" void func_020e303c(Struct_020e3004_2* arg0);
 
 extern "C" void func_ov017_021ceae4(unsigned char arg0, unsigned char arg1, unsigned char arg2);

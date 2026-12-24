@@ -15,8 +15,8 @@ enum { Enum_ov017_021ca1a4_14104 = 0x3718, Enum_ov017_021ca1a4_21748 = 0x54f4 };
 #endif
 
 extern "C" int GetCurrentOverlay_020a1eb0(void);
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 
 struct BattleSetup_020a36a8;
 extern "C" int IsProtagonistBattleOwner_020a36a8(struct BattleSetup_020a36a8* battleSetup);
@@ -30,8 +30,8 @@ struct Struct_ov017_021c6814 {
     unsigned char unknown_3_;
     signed char unknown_4_;
     unsigned char unknown_5_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short itemId_6_;
+    unsigned short actionId_8_;
 };
 extern "C" void func_ov017_021c6814(unsigned short arg0, unsigned short arg1, struct Struct_ov017_021c6814* arg2, unsigned char arg3, signed char arg4, unsigned char arg5);
 

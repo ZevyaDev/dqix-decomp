@@ -29,7 +29,7 @@ struct Struct_020d6610_2 {
 };
 
 struct Struct_020d5fd0 {
-    struct Struct_020d6610 unknown_0_[4];
+    struct Struct_020d6610 buffers_0_[4];
     struct Struct_020d6610_2 unknown_800_;
 };
 
@@ -39,19 +39,19 @@ extern "C" ARM void func_020d6610(struct Struct_020d5fd0* arg0, int arg1, int ar
     unsigned short var1 = arg0->unknown_800_.unknown_e_;
     if (!(var1 & var0)) return;
     int var2 = arg0->unknown_800_.unknown_8_;
-    if (!(arg0->unknown_0_[var2].unknown_0_ & var0)) {
+    if (!(arg0->buffers_0_[var2].unknown_0_ & var0)) {
         if (arg0->unknown_800_.unknown_18_ != 1) return;
         var2 = (var2 + 1) & 3;
-        if (!(arg0->unknown_0_[var2].unknown_0_ & var0)) return;
+        if (!(arg0->buffers_0_[var2].unknown_0_ & var0)) return;
     }
-    int var3 = func_020d6884(arg0, var1, (int)&arg0->unknown_0_[var2] + 4, arg1);
+    int var3 = func_020d6884(arg0, var1, (int)&arg0->buffers_0_[var2] + 4, arg1);
     if (arg2 != 0) {
         Memcpy16Bit_020ca3b8(arg2, var3, arg0->unknown_800_.unknown_10_);
     } else {
         func_020ca390(0, (void*)var3, arg0->unknown_800_.unknown_10_);
     }
     unsigned int var4 = DisableIRQInterrupts();
-    arg0->unknown_0_[var2].unknown_0_ &= ~var0;
-    arg0->unknown_0_[var2].unknown_2_ |= var0;
+    arg0->buffers_0_[var2].unknown_0_ &= ~var0;
+    arg0->buffers_0_[var2].unknown_2_ |= var0;
     SetIRQInterruptState(var4);
 }

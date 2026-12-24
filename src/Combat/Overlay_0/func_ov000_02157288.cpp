@@ -11,7 +11,7 @@ extern "C" void ClearConfusion_020883fc(void* stats);
 
 struct Struct_ov000_02157288 {
     char unknown_0_[0x10];
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
 };
 
 struct Struct_ov000_02157288_2 {
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov000_02157288(struct Random* arg0, int arg1, struct Str
     int var3;
     GameObject* var4;
 
-    if (!(arg2->unknown_10_ & 0x800)) {
+    if (!(arg2->flags_10_ & 0x800)) {
         return 0;
     }
 

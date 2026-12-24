@@ -21,11 +21,11 @@ struct Struct_ov031_02205c50 {
 	int unknown_f8_;
 };
 
-struct Struct_ov031_02205c50_3 { unsigned char unknown_0_[0x64]; struct Struct_ov031_02205c50* unknown_64_; };
+struct Struct_ov031_02205c50_3 { unsigned char unknown_0_[0x64]; struct Struct_ov031_02205c50* pReceiveWorker_64_; };
 
 // USA: func_ov031_02205c50
 extern "C" ARM int func_ov031_02205c50(struct Struct_ov031_02205c50_3* arg0, int* arg1, unsigned short* arg2, unsigned short* arg3, int* arg4) {
-	struct Struct_ov031_02205c50* var0 = arg0->unknown_64_;
+	struct Struct_ov031_02205c50* var0 = arg0->pReceiveWorker_64_;
 	struct Struct_ov031_02205c50_2* var1 = var0->unknown_c4_;
 	int var2 = var0->unknown_f8_;
 	int var3 = var1->unknown_44_ - var2;

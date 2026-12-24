@@ -59,11 +59,11 @@ struct Struct_ov005_0215c058_4
     char unknown_1a38_[0x3daa - 0x1a38];
     unsigned char unknown_3daa_;
     char unknown_3dab_[0x3db8 - 0x3dab];
-    unsigned char unknown_3db8_;
+    unsigned char mode_3db8_;
     char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
-    unsigned char unknown_3dbc_;
+    signed char selectionIndex_3dbb_;
+    unsigned char categoryIndex_3dbc_;
     signed char unknown_3dbd_;
     char unknown_3dbe_[0x3dcc - 0x3dbe];
     struct { unsigned int unknown_0_0_ : 2; unsigned int unknown_0_2_ : 1; unsigned int unknown_0_3_ : 1; unsigned int unknown_0_4_ : 2; unsigned int unknown_0_6_ : 1; unsigned int unknown_0_7_ : 25; } unknown_3dcc_;
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
 {
     if (arg0->unknown_3dba_ == 0)
     {
-        arg0->unknown_3de0_ = arg0->unknown_3dbb_ - 8 + arg0->unknown_3dbd_ * 16;
+        arg0->unknown_3de0_ = arg0->selectionIndex_3dbb_ - 8 + arg0->unknown_3dbd_ * 16;
 #if defined(jpn)
         arg0->unknown_1a34_ = (char*)arg0 + 0x29d8;
 #else
@@ -133,10 +133,10 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
             int var6 = func_ov005_02155670(arg0, var4, var5);
             if (var6 >= 8 && var6 < 0x18)
             {
-                arg0->unknown_3dbb_ = var6;
+                arg0->selectionIndex_3dbb_ = var6;
                 var3 = 1;
-                SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
-                PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
+                SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
+                PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->mode_3db8_, arg0->selectionIndex_3dbb_);
             }
         }
         else if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0)
@@ -155,7 +155,7 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
                 var7 = 1;
             UpdateKeyMenuCursor_0205bf58(arg0->unknown_19f4_, var7);
             int var8 = 0;
-            int var9 = (arg0->unknown_3dbb_ - 8) % 4;
+            int var9 = (arg0->selectionIndex_3dbb_ - 8) % 4;
             if (var9 == 0)
             {
                 if (g_keyManager.TestKeysPressed(0x20))
@@ -200,20 +200,20 @@ extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
         }
 
         int var17 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_) + 8;
-        if (var17 != arg0->unknown_3dbb_)
+        if (var17 != arg0->selectionIndex_3dbb_)
         {
-            arg0->unknown_3dbb_ = var17;
+            arg0->selectionIndex_3dbb_ = var17;
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 2, 0);
-            PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
+            PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->mode_3db8_, arg0->selectionIndex_3dbb_);
         }
-        else if (var17 == arg0->unknown_3dbb_)
+        else if (var17 == arg0->selectionIndex_3dbb_)
         {
         if (func_ov005_02157190(arg0) != 0 || var3)
         {
-            short var18 = arg0->unknown_3dbb_ - 8 + arg0->unknown_3dbd_ * 16;
+            short var18 = arg0->selectionIndex_3dbb_ - 8 + arg0->unknown_3dbd_ * 16;
             unsigned char* var19 = GetParty_02010828(var1);
-            short* var20 = GetEquipmentBagItemIds_0207c5f8(var19 + 0x1d4, data_ov005_0215cd10[arg0->unknown_3dbc_]);
-            signed char* var21 = GetEquipmentBagCounts_0207c60c(var19 + 0x1d4, data_ov005_0215cd10[arg0->unknown_3dbc_]);
+            short* var20 = GetEquipmentBagItemIds_0207c5f8(var19 + 0x1d4, data_ov005_0215cd10[arg0->categoryIndex_3dbc_]);
+            signed char* var21 = GetEquipmentBagCounts_0207c60c(var19 + 0x1d4, data_ov005_0215cd10[arg0->categoryIndex_3dbc_]);
             short var22 = var20[arg0->unknown_3de0_];
             signed char var23 = var21[arg0->unknown_3de0_];
             var20[arg0->unknown_3de0_] = var20[var18];

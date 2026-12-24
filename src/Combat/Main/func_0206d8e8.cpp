@@ -11,10 +11,10 @@ struct Struct_0206d8e8;
 
 struct Struct_02108cec {
     unsigned char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short placementCount_a_;
     unsigned char unknown_c_[0x10 - 0xc];
-    void* unknown_10_;
-    void* unknown_14_;
+    void* pPlacementList_10_;
+    void* pAllocator_14_;
 };
 extern struct Struct_02108cec gNPCPlacementParseState_02108cec;
 
@@ -38,12 +38,12 @@ struct Struct_0206d8e8 {
 extern "C" ARM int func_0206d8e8(void* arg0) {
     struct Struct_0206d8e8* var0;
     int var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var0 = (Struct_0206d8e8*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.unknown_10_, var1);
+    var0 = (Struct_0206d8e8*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, var1);
     if (var0 == 0) {
         return 0;
     }
     while (var0 != 0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.unknown_a_) {
+        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
         var0 = var0->unknown_70_;
@@ -51,7 +51,7 @@ extern "C" ARM int func_0206d8e8(void* arg0) {
     if (var0 == 0) {
         return 0;
     }
-    var0->unknown_5c_ = (struct Struct_0206d8e8_2*)((SafeAllocator*)gNPCPlacementParseState_02108cec.unknown_14_)->Allocate(0x10);
+    var0->unknown_5c_ = (struct Struct_0206d8e8_2*)((SafeAllocator*)gNPCPlacementParseState_02108cec.pAllocator_14_)->Allocate(0x10);
     if (var0->unknown_5c_ != 0) {
         var0->unknown_5c_->unknown_c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
         var0->unknown_5c_->unknown_0_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());

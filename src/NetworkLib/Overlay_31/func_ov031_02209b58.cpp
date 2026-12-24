@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02209b58_3 { unsigned char unknown_0_[0x454]; unsigned char unknown_454_; unsigned char unknown_455_; };
-struct Struct_ov031_02209b58 { unsigned char unknown_0_[0xc]; Struct_ov031_02209b58_3* unknown_c_; };
+struct Struct_ov031_02209b58 { unsigned char unknown_0_[0xc]; Struct_ov031_02209b58_3* pSSLConnection_c_; };
 struct Struct_ov031_02209b58_2 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; unsigned char unknown_4_; };
 
 extern "C" int func_ov031_02203500(unsigned int*, void*);
@@ -15,7 +15,7 @@ extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
 // USA: func_ov031_02209b58
 extern "C" ARM int func_ov031_02209b58(Struct_ov031_02209b58* arg0) {
-    Struct_ov031_02209b58_3* var0 = arg0->unknown_c_;
+    Struct_ov031_02209b58_3* var0 = arg0->pSSLConnection_c_;
     unsigned int var1;
     Struct_ov031_02209b58_2* var2;
     while (1) {

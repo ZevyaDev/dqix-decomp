@@ -12,7 +12,7 @@ struct Struct_020de2a4 {
 struct Struct_020730e0_2 {
     struct Struct_020de2a4* unknown_0_;   /* 0x0 */
     unsigned int unknown_4_;          /* 0x4 */
-    unsigned int unknown_8_0_ : 4;       /* 0x8 low nibble */
+    unsigned int category_8_0_ : 4;       /* 0x8 low nibble */
     unsigned int unknown_8_4_ : 28;
 };
 
@@ -22,7 +22,7 @@ extern "C" ARM int func_020de2a4(struct Struct_020730e0_2* arg0, int arg1, int a
     int var1;
     struct Struct_020de2a4* var2;
 
-    var0 = arg0->unknown_8_0_;
+    var0 = arg0->category_8_0_;
     var1 = var0 <= 7;
     if (!var1 && var0 != 0xB) return 0;
     var2 = arg0->unknown_0_;

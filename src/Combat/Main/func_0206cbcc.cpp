@@ -22,11 +22,11 @@ struct Struct_02108cec {
     short unknown_4_;
     short unknown_6_;
     short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short placementCount_a_;
     unsigned short unknown_c_;
     unsigned short unknown_e_;
-    void* unknown_10_;
-    SafeAllocator* unknown_14_;
+    void* pPlacementList_10_;
+    SafeAllocator* pAllocator_14_;
 };
 extern Struct_02108cec gNPCPlacementParseState_02108cec;
 static inline int inline_0206cbcc(FlagManager_0205faf4_3* arg0, int arg1, int arg2) {
@@ -35,7 +35,7 @@ static inline int inline_0206cbcc(FlagManager_0205faf4_3* arg0, int arg1, int ar
 
 // USA: func_0206cbcc
 extern "C" ARM int func_0206cbcc(Script::Parameter* arg0, int arg1) {
-    gNPCPlacementParseState_02108cec.unknown_a_++;
+    gNPCPlacementParseState_02108cec.placementCount_a_++;
     FlagManager_0205faf4_3* var0;
     int var1 = arg0[0].ToInt();
     int var2 = arg0[1].ToInt();
@@ -66,10 +66,10 @@ extern "C" ARM int func_0206cbcc(Script::Parameter* arg0, int arg1) {
     if (var3 == 1) { if (var6->IsMorningDayOrEvening()) return 1; }
     else if (var3 == 0) { if (!var6->IsMorningDayOrEvening()) return 1; }
     if (var4 != gNPCPlacementParseState_02108cec.unknown_c_) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.unknown_10_, var5);
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var5);
         return 1;
     }
-    NPCPlacement_0206bf2c* var7 = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.unknown_14_->Allocate(0x78);
+    NPCPlacement_0206bf2c* var7 = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.pAllocator_14_->Allocate(0x78);
     if (!var7) return 0;
     InitNPCPlacement_0206bf2c(var7);
     var7->unknown_46_ = var1;
@@ -77,15 +77,15 @@ extern "C" ARM int func_0206cbcc(Script::Parameter* arg0, int arg1) {
     var7->unknown_2_ = var4;
     var7->npcId_0_ = var5;
     if (arg1 < 6) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.unknown_10_, var5);
+        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var5);
         gNPCPlacementParseState_02108cec.unknown_8_ = var1;
         return 1;
     }
     Script::Parameter* var8 = arg0[5].ToVec3fix((Vector3fix*)var7->unknown1_10_);
     var7->unknown_1c_ = (int)(4096.0f * var8->ToFloat());
     if (arg1 > 9) var7->unknown_1e_ = var8[1].ToInt();
-    var7->unknown_44_ = gNPCPlacementParseState_02108cec.unknown_a_;
-    func_0206db48(gNPCPlacementParseState_02108cec.unknown_10_, var7);
+    var7->unknown_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
+    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
     gNPCPlacementParseState_02108cec.unknown_8_ = var1;
     return 1;
 }

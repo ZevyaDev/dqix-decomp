@@ -19,7 +19,7 @@ struct Struct_020d63f0 {
 };
 
 struct Struct_020d5fd0_2 {
-    Struct_020d63f0_3 unknown_0_[4];
+    Struct_020d63f0_3 buffers_0_[4];
     Struct_020d63f0 unknown_800_;
 };
 
@@ -60,10 +60,10 @@ extern "C" ARM void func_020d63f0(Struct_020d63f0_2* arg0) {
             int var3 = DisableIRQInterrupts();
             unsigned short var4 = var0->unknown_800_.unknown_8_;
             var2 = ~var2;
-            var0->unknown_0_[var4].unknown_0_ &= var2;
+            var0->buffers_0_[var4].unknown_0_ &= var2;
             if (var0->unknown_800_.unknown_18_ == 1) {
                 unsigned short var5 = (var4 + 1) & 3;
-                var0->unknown_0_[var5].unknown_0_ &= var2;
+                var0->buffers_0_[var5].unknown_0_ &= var2;
             }
             SetIRQInterruptState(var3);
             func_020d66dc(var0, 0);

@@ -49,7 +49,7 @@ struct Struct_ov000_02180ca8_5  {
     char unknown_2f_[0x44 - 0x2f];
     int unknown_44_;
     int unknown_48_;
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0xc7 - 0x50];
 #else
@@ -72,7 +72,7 @@ struct Struct_ov000_02180ca8  {
 };
 struct Struct_ov000_02180ca8_2  {
     char unknown_0_[0x138];
-    Struct_ov000_02180ca8* unknown_138_;
+    Struct_ov000_02180ca8* pCurrentStats_138_;
 };
 struct BGLayer_0204af14;
 struct Struct_0204b878;
@@ -133,18 +133,18 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
     int var4;
     int var5;
     int var6;
-    int var7 = arg1->unknown_4c_;
+    int var7 = arg1->memberIndex_4c_;
     var4 = var2 >> 3;
     var5 = var3 >> 3;
     GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var7);
-    if (func_ov000_0217fe30(arg0) && var8 && arg1->unknown_c_ && ((Struct_ov000_02180ca8_2*)var8)->unknown_138_->unknown_3b_3_)  {
+    if (func_ov000_0217fe30(arg0) && var8 && arg1->unknown_c_ && ((Struct_ov000_02180ca8_2*)var8)->pCurrentStats_138_->unknown_3b_3_)  {
         Struct_ov000_02180ca8_4* var9 = &arg0->unknown_170_[30];
         var9->unknown_14_ = 0;
         var9->unknown_18_ = (var3 + 7) << 12;
 #if defined(jpn)
-        var9->unknown_22_ = arg1->unknown_4c_ + 0x40;
+        var9->unknown_22_ = arg1->memberIndex_4c_ + 0x40;
 #else
-        var9->unknown_22_ = arg1->unknown_4c_ + 0x44;
+        var9->unknown_22_ = arg1->memberIndex_4c_ + 0x44;
 #endif
         var9->unknown_26_ = 0;
         ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var9));
@@ -159,9 +159,9 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
             var11->unknown_14_ = 0xe0000;
             var11->unknown_18_ = (var3 + 7) << 12;
 #if defined(jpn)
-            var11->unknown_22_ = arg1->unknown_4c_ + 0x78;
+            var11->unknown_22_ = arg1->memberIndex_4c_ + 0x78;
 #else
-            var11->unknown_22_ = arg1->unknown_4c_;
+            var11->unknown_22_ = arg1->memberIndex_4c_;
 #endif
             var11->unknown_26_ = 1;
             ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var11));

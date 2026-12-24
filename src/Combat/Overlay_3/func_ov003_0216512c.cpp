@@ -34,7 +34,7 @@ struct MenuLayout_0207fe44 {
 
 struct Struct_ov003_0216512c {
     char unknown_0_[Enum_ov003_0216512c_804];
-    struct MenuLayout_0207fe44* unknown_324_;
+    struct MenuLayout_0207fe44* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_0216512c_1124 - Enum_ov003_0216512c_808];
     unsigned int unknown_464_;
     char unknown_468_[Enum_ov003_0216512c_1140 - Enum_ov003_0216512c_1128];
@@ -54,7 +54,7 @@ extern "C" void func_ov003_021612c0(struct Struct_ov003_0216512c* arg0);
 extern "C" int func_ov003_02161344(struct Struct_ov003_0216512c* arg0);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
 extern "C" void func_ov017_021cea8c(void);
-extern "C" void VectorizedMemset(void* dst, int val, int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 extern "C" void func_ov003_02166f80(void* arg0, int arg1, int arg2);
 
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov003_0216512c(struct Struct_ov003_0216512c* arg0) {
             if (var1 != 1) {
                 return;
             }
-            CloseMenuLayoutWindows_0207fe44(arg0->unknown_324_);
+            CloseMenuLayoutWindows_0207fe44(arg0->pMenuLayout_324_);
             arg0->unknown_484_ = 0x13;
             arg0->unknown_4a4_++;
             arg0->unknown_464_ |= 0xc000000;
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov003_0216512c(struct Struct_ov003_0216512c* arg0) {
         }
         arg0->unknown_488_ = 0x1b;
         arg0->unknown_474_ = arg0->unknown_48a_ = 0xaa;
-        arg0->unknown_324_->unknown_36_ = arg0->unknown_48a_;
+        arg0->pMenuLayout_324_->unknown_36_ = arg0->unknown_48a_;
         arg0->unknown_484_ = 0x12;
         arg0->unknown_486_ = 1;
         arg0->unknown_4a4_ = 3;

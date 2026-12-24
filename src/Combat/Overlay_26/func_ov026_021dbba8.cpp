@@ -15,7 +15,7 @@ struct Struct_02010604;
 struct Struct_020a212c_2 {
     char unknown_0_[0x4];
     Vector3i unknown_4_;
-    Vector3i unknown_10_;
+    Vector3i target_10_;
     char unknown_1c_[0x54];
     Vector3i unknown_70_;
 };
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov026_021dbba8(BattleScene_ov000_02160da0* arg0) {
     Struct_020a212c_2* var5 = GetBattleCamera_ov000_02160f14(arg0);
     Vector3i var6 = var4->unknown_70_;
     ResetBattleCamera_ov000_0216d370(var5, 1, 1, 1);
-    var5->unknown_10_ = var4->unknown_10_;
+    var5->target_10_ = var4->target_10_;
     SetCameraOrbitFromArray_0202e694(var5, &var6.x);
     var5->unknown_4_ = var4->unknown_4_;
     SetCamera_020100c4(var0, (int)GetBattleCamera_ov000_02160f14(arg0));
