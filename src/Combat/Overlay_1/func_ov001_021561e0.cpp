@@ -17,7 +17,6 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-
 #if defined(jpn)
 #define RG(u, j) (j)
 #else
@@ -55,7 +54,7 @@ struct Struct_02018300_2;
 extern "C" int func_ov001_02153994();
 extern "C" int* func_0202ae18();
 extern "C" void func_ov001_0215aac8();
-extern "C" void func_ov027_021d8c20(void*);
+extern "C" void CloseStaffRoll_ov028_021d8c20(void*);
 extern "C" void func_ov001_0215aaa8(int, int);
 extern "C" void func_ov001_02154974(void*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
@@ -83,7 +82,7 @@ extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0
     if (eventTask->isEndedByHostLoss_15c_) ((Struct_ov001_021561e0*)gameState)->unknown_5cac_ = 0;
     func_ov001_0215aac8();
     if (eventTask->pStaffRollPlayer_160_) {
-        func_ov027_021d8c20(eventTask->pStaffRollPlayer_160_);
+        CloseStaffRoll_ov028_021d8c20(eventTask->pStaffRollPlayer_160_);
         eventTask->pStaffRollPlayer_160_ = 0;
     }
     if (eventTask->flags_50_ & 4) func_ov001_0215aaa8(1, 0);
