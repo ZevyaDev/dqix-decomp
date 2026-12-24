@@ -29,14 +29,14 @@ enum { Enum_ov017_021c05f4_1788 = 0x6fc, Enum_ov017_021c05f4_396 = 0x18c, Enum_o
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void* func_020d6c00(void);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int IsControllable_02039820(void* object);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 struct Struct_0203402c;
 extern "C" int func_0203402c(Struct_0203402c* arg0);
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" int ReadBrightnessRegister_020c39c8(volatile unsigned short* reg);
 struct SoundEffectManager_02108760;

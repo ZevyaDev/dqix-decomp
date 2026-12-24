@@ -23,8 +23,8 @@ enum { Enum_ov017_021b6f9c_17408 = 0x4400, Enum_ov017_021b6f9c_174 = 0xae, Enum_
 #endif
 
 extern "C" void func_ov000_021604f0(void);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
-extern "C" void func_020a1e54(int isPreviousReloaded);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_020a1e54(int arg0);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 struct PartyMember_02053f7c_3;

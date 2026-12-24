@@ -41,7 +41,7 @@ extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwn
 
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void VectorizedMemset(void* dst, int val, int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 struct Vector3i;
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 struct Queue_0201bdac_2;

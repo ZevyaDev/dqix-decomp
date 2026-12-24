@@ -13,7 +13,7 @@
 
 struct GlobalFlags_02012de8;
 extern "C" void *func_020d6c00();
-extern "C" int func_02046708(GlobalFlags_02012de8 *globalFlags, unsigned int mask);
+extern "C" int func_02046708(GlobalFlags_02012de8 *arg0, unsigned int arg1);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
                               unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
 

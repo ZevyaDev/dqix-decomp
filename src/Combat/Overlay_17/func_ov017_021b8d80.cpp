@@ -17,7 +17,7 @@ enum { Enum_ov017_021b8d80_140 = 0x8c };
 extern "C" int GetMessageWindow_020421a0();
 struct QuestDisplay_0208ba54;
 extern "C" void ReleaseQuestDisplay_0208ba54(struct QuestDisplay_0208ba54* display);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void DestroyBattleRecords_ov008_021845ac(void* battleRecords);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 struct GameResources;
