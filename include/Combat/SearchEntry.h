@@ -12,7 +12,7 @@ struct Struct_0202b2f0_2 {
         };
     } unknown_0_;
     unsigned short unknown_2_0_ : 1;
-    unsigned short unknown_2_1_ : 4;
+    unsigned short memberObjectMask_2_1_ : 4;
     unsigned short unknown_2_5_ : 2;
     unsigned short unknown_2_7_ : 2;
     unsigned short unknown_3_1_ : 2;

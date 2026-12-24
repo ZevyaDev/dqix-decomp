@@ -27,111 +27,111 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern char gSafePassageEffectPath_ov017_021d7f6c[];
 
 struct Struct_ov017_021c2b6c_2 {
-    unsigned char unknown_0_;
+    unsigned char animName_0_;
     unsigned char unknown_1_[0xf];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
-    unsigned char unknown_11_2_ : 1;
-    unsigned char unknown_11_3_ : 1;
-    unsigned char unknown_11_4_ : 1;
-    unsigned char unknown_11_5_ : 1;
-    unsigned char unknown_11_6_ : 1;
-    unsigned char unknown_11_7_ : 1;
-    unsigned short unknown_12_;
-    short unknown_14_, unknown_16_, unknown_18_, unknown_1a_, unknown_1c_;
+    unsigned char animationFlags_10_;
+    unsigned char isFixedView_11_0_ : 1;
+    unsigned char isViewRelative_11_1_ : 1;
+    unsigned char isClipped_11_2_ : 1;
+    unsigned char isLoopDisabled_11_3_ : 1;
+    unsigned char isLifetimeOverridden_11_4_ : 1;
+    unsigned char isKeptAlive_11_5_ : 1;
+    unsigned char isWrappedWithShip_11_6_ : 1;
+    unsigned char isWrappedWithStarflight_11_7_ : 1;
+    unsigned short startDelay_12_;
+    short parentObjectIndex_14_, parentBoneIndex_16_, lifetime_18_, soundEffectIndex_1a_, soundEffectTime_1c_;
     short unknown_1e_;
-    int unknown_20_[3];
-    Vector3fix unknown_2c_;
-    int unknown_38_[3];
-    Vector3fix unknown_44_;
+    int velocity_20_[3];
+    Vector3fix position_2c_;
+    int rotation_38_[3];
+    Vector3fix scale_44_;
 };
 
 struct Struct_ov017_021c2b6c {
     unsigned char unknown_0_[8];
-    SafeAllocator unknown_8_;
-    unsigned char unknown_1c_[0x70];
-    unsigned char unknown_8c_;
-    unsigned char unknown_8d_;
+    SafeAllocator allocator_8_;
+    unsigned char textureVRAMArea_1c_[0x70];
+    unsigned char state_8c_;
+    unsigned char loadStep_8d_;
     unsigned char unknown_8e_[2];
-    int unknown_90_;
+    int isEffectPlayed_90_;
     unsigned char unknown_94_;
-    unsigned char unknown_95_;
-    unsigned char unknown_96_;
+    unsigned char casterIndex_95_;
+    unsigned char areFileTablesReleased_96_;
 };
 
-// USA: func_ov017_021c2b6c
-extern "C" ARM void func_ov017_021c2b6c(Struct_ov017_021c2b6c* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    void* var2 = GetEffectManager_02057924();
-    Struct_ov017_021c2b6c_2 var3[4];
-    unsigned int var4;
-    if (arg0->unknown_8d_ == 0) {
+// USA: PlaySafePassageEffect_ov017_021c2b6c
+extern "C" ARM void PlaySafePassageEffect_ov017_021c2b6c(Struct_ov017_021c2b6c* task) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    void* effectManager = GetEffectManager_02057924();
+    Struct_ov017_021c2b6c_2 params[4];
+    unsigned int fileSize;
+    if (task->loadStep_8d_ == 0) {
         if (GetMaxPossibleAllocation_02012dd0((AllocatorTypeB_02114e20*)&gMainHeap_02114e20) < 0x8000) {
             ReleaseFileTablesForSpace_020a0cc4(0x8000);
-            arg0->unknown_96_ = 1;
+            task->areFileTablesReleased_96_ = 1;
         }
-        void* var5 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x8000);
-        arg0->unknown_8_.CreateTypeA(var5, 0x8000);
-        arg0->unknown_8_.Reset();
-        char* var6 = var1->unknown_2cc_;
-        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)(var6 + 0xc40)))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)arg0->unknown_1c_));
-        var4 = 0;
-        void* var7 = LoadFileIntoNewAllocation(gSafePassageEffectPath_ov017_021d7f6c, &arg0->unknown_8_, &var4);
-        if (var7 == 0) {
-            arg0->unknown_8c_ = 3;
+        void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x8000);
+        task->allocator_8_.CreateTypeA(bufferStart, 0x8000);
+        task->allocator_8_.Reset();
+        char* textureVRAMAreas = gameResources->unknown_2cc_;
+        ((TextureArena*)((TextureVRAMArea_02015ef4_5*)(textureVRAMAreas + 0xc40)))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)task->textureVRAMArea_1c_));
+        fileSize = 0;
+        void* fileData = LoadFileIntoNewAllocation(gSafePassageEffectPath_ov017_021d7f6c, &task->allocator_8_, &fileSize);
+        if (fileData == 0) {
+            task->state_8c_ = 3;
             return;
         }
-        AddEffectResource_02057e6c(var2, 0x11, &arg0->unknown_8_, (int)var7, var4, (TextureVRAMArea_02015ef4_5*)arg0->unknown_1c_);
-        arg0->unknown_8d_++;
-    } else if (arg0->unknown_8d_ == 1) {
-        GameObject* var8 = var0->GetPartyMemberByIndex(arg0->unknown_95_);
-        if (var8 == 0) {
-            arg0->unknown_8c_ = 3;
+        AddEffectResource_02057e6c(effectManager, 0x11, &task->allocator_8_, (int)fileData, fileSize, (TextureVRAMArea_02015ef4_5*)task->textureVRAMArea_1c_);
+        task->loadStep_8d_++;
+    } else if (task->loadStep_8d_ == 1) {
+        GameObject* caster = gameState->GetPartyMemberByIndex(task->casterIndex_95_);
+        if (caster == 0) {
+            task->state_8c_ = 3;
             return;
         }
-        for (int var9 = 0; var9 < 4; var9++) {
-            GameObject* var10 = var0->GetPartyMemberByIndex(var9);
-            if (var10 == 0) continue;
-            if (var10->obj3D_.GetInheritedAlpha() == 0) continue;
-            if (var8->obj3D_.GetField06() != var10->obj3D_.GetField06()) continue;
-            if (*(unsigned short*)((char*)var10 + Enum_ov017_021c2b6c_434) != 0) continue;
-            if (**(unsigned int**)((char*)var10 + 0x130) & 1) continue;
-            var3[var9].unknown_0_ = 0;
-            var3[var9].unknown_10_ = 1;
-            var3[var9].unknown_12_ = 0;
-            var3[var9].unknown_14_ = -1;
-            var3[var9].unknown_16_ = -1;
-            var3[var9].unknown_18_ = -1;
-            var3[var9].unknown_1a_ = -1;
-            var3[var9].unknown_1c_ = -0x1000;
-            var3[var9].unknown_20_[0] = 0;
-            var3[var9].unknown_20_[1] = 0;
-            var3[var9].unknown_20_[2] = 0;
-            var3[var9].unknown_2c_.x = 0;
-            var3[var9].unknown_2c_.y = 0;
-            var3[var9].unknown_2c_.z = 0;
-            var3[var9].unknown_38_[0] = 0;
-            var3[var9].unknown_38_[1] = 0;
-            var3[var9].unknown_38_[2] = 0;
-            var3[var9].unknown_44_.x = 0x1000;
-            var3[var9].unknown_44_.y = 0x1000;
-            var3[var9].unknown_44_.z = 0x1000;
-            Struct_ov017_021c2b6c_2* var11 = &var3[var9];
-            var11->unknown_11_0_ = 0;
-            var11->unknown_11_1_ = 0;
-            var11->unknown_11_2_ = 1;
-            var11->unknown_11_3_ = 0;
-            var11->unknown_11_4_ = 0;
-            var11->unknown_11_5_ = 0;
-            var11->unknown_11_6_ = 0;
-            var11->unknown_11_7_ = 0;
-            var11->unknown_2c_ = var10->obj3D_.position_;
-            var11->unknown_44_ = var10->obj3D_.GetScale();
-            PlayEffect_02057fb4(var2, 0x11, var11);
+        for (int i = 0; i < 4; i++) {
+            GameObject* member = gameState->GetPartyMemberByIndex(i);
+            if (member == 0) continue;
+            if (member->obj3D_.GetInheritedAlpha() == 0) continue;
+            if (caster->obj3D_.GetField06() != member->obj3D_.GetField06()) continue;
+            if (*(unsigned short*)((char*)member + Enum_ov017_021c2b6c_434) != 0) continue;
+            if (**(unsigned int**)((char*)member + 0x130) & 1) continue;
+            params[i].animName_0_ = 0;
+            params[i].animationFlags_10_ = 1;
+            params[i].startDelay_12_ = 0;
+            params[i].parentObjectIndex_14_ = -1;
+            params[i].parentBoneIndex_16_ = -1;
+            params[i].lifetime_18_ = -1;
+            params[i].soundEffectIndex_1a_ = -1;
+            params[i].soundEffectTime_1c_ = -0x1000;
+            params[i].velocity_20_[0] = 0;
+            params[i].velocity_20_[1] = 0;
+            params[i].velocity_20_[2] = 0;
+            params[i].position_2c_.x = 0;
+            params[i].position_2c_.y = 0;
+            params[i].position_2c_.z = 0;
+            params[i].rotation_38_[0] = 0;
+            params[i].rotation_38_[1] = 0;
+            params[i].rotation_38_[2] = 0;
+            params[i].scale_44_.x = 0x1000;
+            params[i].scale_44_.y = 0x1000;
+            params[i].scale_44_.z = 0x1000;
+            Struct_ov017_021c2b6c_2* memberParams = &params[i];
+            memberParams->isFixedView_11_0_ = 0;
+            memberParams->isViewRelative_11_1_ = 0;
+            memberParams->isClipped_11_2_ = 1;
+            memberParams->isLoopDisabled_11_3_ = 0;
+            memberParams->isLifetimeOverridden_11_4_ = 0;
+            memberParams->isKeptAlive_11_5_ = 0;
+            memberParams->isWrappedWithShip_11_6_ = 0;
+            memberParams->isWrappedWithStarflight_11_7_ = 0;
+            memberParams->position_2c_ = member->obj3D_.position_;
+            memberParams->scale_44_ = member->obj3D_.GetScale();
+            PlayEffect_02057fb4(effectManager, 0x11, memberParams);
         }
-        arg0->unknown_90_ = 1;
-        func_ov017_021d24a8(arg0->unknown_95_);
+        task->isEffectPlayed_90_ = 1;
+        func_ov017_021d24a8(task->casterIndex_95_);
     }
 }

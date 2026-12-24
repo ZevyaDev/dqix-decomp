@@ -3,14 +3,14 @@
 #include "Resource/StringList.h"
 
 struct Struct_0201099c_3;
-struct Struct_ov000_02178938_3 { char* unknown_0_; char* unknown_4_; unsigned int unknown_8_; };
-struct MessageWindow_020465c0 { char unknown_0_[0x20]; Struct_ov000_02178938_3* unknown_20_; };
+struct Struct_ov000_02178938_3 { char* pSingularText_0_; char* pPluralText_4_; unsigned int grammar_8_; };
+struct MessageWindow_020465c0 { char unknown_0_[0x20]; Struct_ov000_02178938_3* pEnemyTargetNoun_20_; };
 #if defined(jpn)
-struct Struct_ov000_02178938 { char unknown_0_[0xb8]; char unknown_b8_[0x20]; char unknown_d8_[0x1d94 - 0xd8]; char unknown_1d94_[8][0x38]; int unknown_1d1c_[8]; int unknown_1f74_[8]; };
+struct Struct_ov000_02178938 { char unknown_0_[0xb8]; char stringList_b8_[0x20]; char unknown_d8_[0x1d94 - 0xd8]; char enemyNameTexts_1d94_[8][0x38]; int enemyTargetGroupIndices_1d1c_[8]; int unknown_1f74_[8]; };
 #else
-struct Struct_ov000_02178938 { char unknown_0_[0xb8]; char unknown_b8_[0x20]; char unknown_d8_[0x1c44]; int unknown_1d1c_[8]; int unknown_1d3c_[8]; };
+struct Struct_ov000_02178938 { char unknown_0_[0xb8]; char stringList_b8_[0x20]; char unknown_d8_[0x1c44]; int enemyTargetGroupIndices_1d1c_[8]; int enemyCombatantIndices_1d3c_[8]; };
 #endif
-struct Struct_ov000_02178938_2 { char unknown_0_[0x1d]; signed char unknown_1d_; };
+struct Struct_ov000_02178938_2 { char unknown_0_[0x1d]; signed char enemyTargetSlot_1d_; };
 extern "C" int func_ov000_02175348(void*, int);
 extern "C" int func_ov000_0217542c(void*);
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
@@ -35,105 +35,105 @@ extern "C" void SetMessageString_02046574(MessageWindow_020465c0*, int, char*);
 extern "C" void func_020474a8(MessageWindow_020465c0*, int, const char*, char*);
 #endif
 
-// USA: func_ov000_02178938
-extern "C" ARM void func_ov000_02178938(Struct_ov000_02178938* arg0, Struct_ov000_02178938_2* arg1, int arg2, char* arg3) {
-    if (!arg3) return;
-    int var0 = -1;
+// USA: BuildPanelEnemyTargetListText_ov000_02178938
+extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02178938* battleUI, Struct_ov000_02178938_2* panel, int enemyTargetCount, char* text) {
+    if (!text) return;
+    int previousGroupIndex = -1;
 #if defined(jpn)
-    int var1;
-    int var2;
-    var2 = 0;
-    var1 = 0;
+    int cursorEntryIndex;
+    int hasListedGroup;
+    hasListedGroup = 0;
+    cursorEntryIndex = 0;
 #else
-    int var1 = 0;
-    int var2 = 0;
+    int cursorEntryIndex = 0;
+    int hasListedGroup = 0;
 #endif
-    int var3 = arg1->unknown_1d_;
-    for (int var4 = 0; var4 < arg2; var4++) {
-        int var5 = arg0->unknown_1d1c_[var4];
-        if (var0 != var5) {
-            var0 = var5;
-            int var6 = func_ov000_02175348(arg0, var5);
-            if (var4 <= var3 && var3 < var4 + var6) var1 = var4;
+    int enemyTargetSlot = panel->enemyTargetSlot_1d_;
+    for (int i = 0; i < enemyTargetCount; i++) {
+        int groupIndex = battleUI->enemyTargetGroupIndices_1d1c_[i];
+        if (previousGroupIndex != groupIndex) {
+            previousGroupIndex = groupIndex;
+            int enemyCount = func_ov000_02175348(battleUI, groupIndex);
+            if (i <= enemyTargetSlot && enemyTargetSlot < i + enemyCount) cursorEntryIndex = i;
         }
     }
-    int var7 = func_ov000_0217542c(arg0);
-    MessageWindow_020465c0* var8 = GetMessageWindow_020421a0();
+    int hasFrame = func_ov000_0217542c(battleUI);
+    MessageWindow_020465c0* messageWindow = GetMessageWindow_020421a0();
 #if !defined(jpn)
-    GameState* var9 = GameState::GetInstance();
-    const char* var10 = (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0));
-    const char* var11 = (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0x754f));
+    GameState* gameState = GameState::GetInstance();
+    const char* separatorText = (const char*)((int)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0));
+    const char* entryFormat = (const char*)((int)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x754f));
 #endif
-    var0 = -1;
-    if (var7) {
-        AppendFrameTag_02041c08(arg3, var1, 8, 5, 5, 5);
+    previousGroupIndex = -1;
+    if (hasFrame) {
+        AppendFrameTag_02041c08(text, cursorEntryIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg3, var1);
-    for (int var12 = 0; var12 < arg2; var12++) {
-        int var13 = arg0->unknown_1d1c_[var12];
-        if (var0 != var13) {
-            var0 = var13;
-            int var14 = func_ov000_02175348(arg0, var13);
-            if (var14) {
+    AppendCursorTag_02041ea4(text, cursorEntryIndex);
+    for (int i = 0; i < enemyTargetCount; i++) {
+        int groupIndex = battleUI->enemyTargetGroupIndices_1d1c_[i];
+        if (previousGroupIndex != groupIndex) {
+            previousGroupIndex = groupIndex;
+            int enemyCount = func_ov000_02175348(battleUI, groupIndex);
+            if (enemyCount) {
 #if defined(jpn)
-                if (var2) AppendText_02042058(arg3, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0)));
+                if (hasListedGroup) AppendText_02042058(text, (const char*)((int)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
 #else
-                if (var2) AppendText_02042058(arg3, var10);
+                if (hasListedGroup) AppendText_02042058(text, separatorText);
 #endif
 #if defined(jpn)
-                char var15[0x20];
-                __clear(var15, sizeof(var15));
-                char var16[0x40];
-                __clear(var16, sizeof(var16));
+                char enemyName[0x20];
+                __clear(enemyName, sizeof(enemyName));
+                char entryText[0x40];
+                __clear(entryText, sizeof(entryText));
 #else
-                char var16[128];
-                __clear(var16, 128);
+                char entryText[128];
+                __clear(entryText, 128);
 #endif
-                int var17 = var12;
-                if (var12 <= var3 && var3 < var12 + var14) var17 = var3;
+                int namedTargetSlot = i;
+                if (i <= enemyTargetSlot && enemyTargetSlot < i + enemyCount) namedTargetSlot = enemyTargetSlot;
 #if defined(jpn)
-                func_0203bdf4(arg0->unknown_1d94_[var17], var15);
-                if (var7 && var1 == var12) {
-                    char var18[0x20];
-                    __clear(var18, sizeof(var18));
-                    memcpy(var18, var15, sizeof(var18));
-                    memset(var15, 0, sizeof(var15));
-                    func_ov000_0217aa08(var18, var15);
+                func_0203bdf4(battleUI->enemyNameTexts_1d94_[namedTargetSlot], enemyName);
+                if (hasFrame && cursorEntryIndex == i) {
+                    char suffixedName[0x20];
+                    __clear(suffixedName, sizeof(suffixedName));
+                    memcpy(suffixedName, enemyName, sizeof(suffixedName));
+                    memset(enemyName, 0, sizeof(enemyName));
+                    func_ov000_0217aa08(suffixedName, enemyName);
                 }
-                ClearMessageParams_02046380(var8);
-                SetMessageString_02046574(var8, 0, var15);
-                SetMessageNumber_020465c0(var8, 0, var14);
-                func_020474a8(var8, 10, (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0x754f)), var16);
+                ClearMessageParams_02046380(messageWindow);
+                SetMessageString_02046574(messageWindow, 0, enemyName);
+                SetMessageNumber_020465c0(messageWindow, 0, enemyCount);
+                func_020474a8(messageWindow, 10, (const char*)((int)((StringList*)((Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0x754f)), entryText);
 #else
-                ClearMessageParams_02046380(var8);
-                Struct_ov000_02178938_3 var19;
-                InitNoun_020e46c4(&var19);
-                GameObject* var20 = GetEnemyByIndex_0200fea4(var9, arg0->unknown_1d3c_[var17]);
-                char var21[128];
-                char var22[128];
-                __clear(var21, 128);
-                __clear(var22, 128);
-                if (var20) {
-                    InitEnemyNoun_020e4ce8(&var19, var20, 1);
-                    Struct_ov000_02178938_3 var23;
-                    InitEnemyNoun_020e4ce8(&var23, var20, 0);
-                    func_ov000_0217aa08(var19.unknown_0_, var21);
-                    func_ov000_0217aa08(var19.unknown_4_, var22);
-                    var19.unknown_0_ = var21;
-                    var19.unknown_4_ = var22;
-                    CopyNoun_020e4f18(&var23, &var19, 2);
-                    var19.unknown_8_ &= ~0x80000000;
+                ClearMessageParams_02046380(messageWindow);
+                Struct_ov000_02178938_3 enemyNoun;
+                InitNoun_020e46c4(&enemyNoun);
+                GameObject* enemy = GetEnemyByIndex_0200fea4(gameState, battleUI->enemyCombatantIndices_1d3c_[namedTargetSlot]);
+                char singularText[128];
+                char pluralText[128];
+                __clear(singularText, 128);
+                __clear(pluralText, 128);
+                if (enemy) {
+                    InitEnemyNoun_020e4ce8(&enemyNoun, enemy, 1);
+                    Struct_ov000_02178938_3 sourceNoun;
+                    InitEnemyNoun_020e4ce8(&sourceNoun, enemy, 0);
+                    func_ov000_0217aa08(enemyNoun.pSingularText_0_, singularText);
+                    func_ov000_0217aa08(enemyNoun.pPluralText_4_, pluralText);
+                    enemyNoun.pSingularText_0_ = singularText;
+                    enemyNoun.pPluralText_4_ = pluralText;
+                    CopyNoun_020e4f18(&sourceNoun, &enemyNoun, 2);
+                    enemyNoun.grammar_8_ &= ~0x80000000;
                 }
-                var8->unknown_20_ = &var19;
-                SetMessageNumber_020465c0(var8, 0, var14);
-                func_02046608(var8, 10, var11, var16, 256, 0, 0);
+                messageWindow->pEnemyTargetNoun_20_ = &enemyNoun;
+                SetMessageNumber_020465c0(messageWindow, 0, enemyCount);
+                func_02046608(messageWindow, 10, entryFormat, entryText, 256, 0, 0);
 #endif
-                AppendMenuEntry_02041b70(arg3, var12, var16);
-                var2 = 1;
+                AppendMenuEntry_02041b70(text, i, entryText);
+                hasListedGroup = 1;
             }
         }
     }
 #if !defined(jpn)
-    AppendText_02042058(arg3, gListEndXPositionTag_ov000_02184060);
+    AppendText_02042058(text, gListEndXPositionTag_ov000_02184060);
 #endif
 }

@@ -4,7 +4,7 @@
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void func_ov017_021cf730(int arg0, int arg1);
-extern "C" void func_ov017_021c4fa0(int arg0, int arg1);
+extern "C" void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex, int zoneId);
 struct Struct_02039df4;
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
 
@@ -38,5 +38,5 @@ extern "C" ARM void func_ov017_021cd9e8(int arg0, struct Struct_ov017_021cd9e8* 
     }
 
     if (!(arg1->unknown_8_ & 0x4)) return;
-    func_ov017_021c4fa0(arg1->unknown_4_4_, var1);
+    SendZoneEntryReply_ov017_021c4fa0(arg1->unknown_4_4_, var1);
 }

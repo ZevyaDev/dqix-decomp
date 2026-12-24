@@ -35,7 +35,7 @@ extern "C" void func_ov015_02192064(Struct_ov015_02190d7c*, int);
 extern "C" Struct_ov000_02179cdc_2* func_ov015_02193160(Struct_ov015_02190d7c*, int, int*);
 extern "C" void func_ov015_021931b4(Struct_ov015_02190d7c*, int);
 extern "C" int func_ov015_021931cc(Struct_ov015_02190d7c_2*);
-extern "C" void func_ov015_02192700(Struct_ov015_02190d7c*, int);
+extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190d7c*, int);
 
 // USA: func_ov015_02191668
 extern "C" ARM void func_ov015_02191668(Struct_ov015_02190d7c* arg0) {
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov015_02191668(Struct_ov015_02190d7c* arg0) {
             if (var2->unknown_b_) {
                 func_ov015_021931b4(arg0, arg0->unknown_1a4_);
                 arg0->unknown_1a4_ = var2->unknown_b_;
-                func_ov015_02192700(arg0, 0);
+                BuildViewerMenu_ov015_02192700(arg0, 0);
             }
             break;
         }
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov015_02191668(Struct_ov015_02190d7c* arg0) {
         if (arg0->unknown_1a4_ > 0x23) {
             arg0->unknown_268_[arg0->unknown_1a4_] = func_ov015_02191284(&arg0->unknown_2c4_);
             arg0->unknown_1a4_ = func_ov015_021931cc(arg0);
-            func_ov015_02192700(arg0, 0);
+            BuildViewerMenu_ov015_02192700(arg0, 0);
         } else {
             int var3 = arg0->unknown_194_;
             arg0->unknown_194_ = arg0->unknown_198_;
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov015_02191668(Struct_ov015_02190d7c* arg0) {
                 if (arg0->unknown_194_ == 1) arg0->unknown_194_ = 0;
             }
             arg0->unknown_1a4_ = var4;
-            func_ov015_02192700(arg0, 0);
+            BuildViewerMenu_ov015_02192700(arg0, 0);
             arg0->unknown_34_ = 0;
         }
     }

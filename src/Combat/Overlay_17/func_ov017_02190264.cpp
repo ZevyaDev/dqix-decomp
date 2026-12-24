@@ -22,7 +22,7 @@ struct Struct_ov017_02190264 {
     char unknown_158_[0x17a];
     unsigned char followOrder_2d2_;
 };
-struct Struct_ov000_02161e30_4 { char unknown_0_[2]; unsigned char isQueued_2_; };
+struct Struct_ov000_02161e30_4 { char monsterId_0_[2]; unsigned char isQueued_2_; };
 struct Struct_ov017_021d622c { int objectIndices_0_[13]; };
 struct Struct_ov017_02190264_2 { int unknown_0_[4]; };
 struct GameState_02000c9c_12;

@@ -11,12 +11,12 @@ struct Struct_ov015_0218e498 {
     unsigned char unknown_3a_;
 };
 
-extern "C" void func_ov015_0218cc24(struct Struct_ov015_0218e498* arg0);
+extern "C" void LoadViewerPCModel_ov015_0218cc24(struct Struct_ov015_0218e498* model);
 
 // USA: func_ov015_0218e498
 extern "C" ARM void func_ov015_0218e498(struct Struct_ov015_0218e498* arg0) {
     if (arg0->unknown_2c_ != 0) {
-        func_ov015_0218cc24(arg0);
+        LoadViewerPCModel_ov015_0218cc24(arg0);
     }
 
     unsigned char var0 = arg0->unknown_3a_;

@@ -14,38 +14,38 @@ struct Struct_ov001_0215e1cc;
 extern const char gDataPathFormat_ov001_02165745[];
 extern SafeAllocator* data_ov001_021658b8[8];
 
-// USA: func_ov001_0215ef54
-extern "C" ARM int func_ov001_0215ef54(char* arg0, int arg1) {
-    void* var0 = arg0;
-    arg0 += 0x8;
-    void* var1 = GetScriptValueAsString_ov017_021d612c(var0);
-    GameState* var2 = GameState::GetInstance();
-    if (var2 == 0) return 0;
+// USA: RunApplyModelTexturesScriptCommand_ov001_0215ef54
+extern "C" ARM int RunApplyModelTexturesScriptCommand_ov001_0215ef54(char* args, int argCount) {
+    void* filenameArg = args;
+    args += 0x8;
+    void* filename = GetScriptValueAsString_ov017_021d612c(filenameArg);
+    GameState* gameState = GameState::GetInstance();
+    if (gameState == 0) return 0;
 
-    char var3[0x20];
-    sprintf(var3, gDataPathFormat_ov001_02165745, var1);
+    char path[0x20];
+    sprintf(path, gDataPathFormat_ov001_02165745, filename);
 
-    SafeAllocator* var4 = data_ov001_021658b8[0];
-    void* var5 = var4->Allocate(0xac);
-    if (var5 == 0) return 0;
-    ((Model3D*)((unsigned char*)var5))->Clear();
+    SafeAllocator* allocator = data_ov001_021658b8[0];
+    void* textureModel = allocator->Allocate(0xac);
+    if (textureModel == 0) return 0;
+    ((Model3D*)((unsigned char*)textureModel))->Clear();
 
-    int var6;
-    int var7;
-    ((BackgroundLoader*)((Struct_ov001_0215e1cc*)(int)BackgroundLoader::GetInstance()))->GetLoadedFileByName((const char*)(var3), (void**)(&var6), (unsigned int*)(&var7));
-    if (var6 != 0) {
-        ((Model3D*)var5)->CopyAndProcessRawFile(&var4->allocUnion, (void*)var6, var7, Model3D::TextureStagingMode_Normal);
+    int fileData;
+    int fileSize;
+    ((BackgroundLoader*)((Struct_ov001_0215e1cc*)(int)BackgroundLoader::GetInstance()))->GetLoadedFileByName((const char*)(path), (void**)(&fileData), (unsigned int*)(&fileSize));
+    if (fileData != 0) {
+        ((Model3D*)textureModel)->CopyAndProcessRawFile(&allocator->allocUnion, (void*)fileData, fileSize, Model3D::TextureStagingMode_Normal);
     } else {
-        ((Model3D*)var5)->LoadFromFile(var3, &var4->allocUnion, Model3D::TextureStagingMode_Normal);
+        ((Model3D*)textureModel)->LoadFromFile(path, &allocator->allocUnion, Model3D::TextureStagingMode_Normal);
     }
 
-    for (int var8 = 1; var8 < arg1; var8++) {
-        int var9 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-        arg0 += 0x8;
-        int var10 = ResolveEventObjectIndex_ov001_0215ad2c(var9);
-        GameObject* var11 = var2->GetGameObjectByIndex(var10);
-        if (var11 != 0 && var11->obj3D_.pModel_ != 0) {
-            ((Model3D*)(var11->obj3D_.pModel_))->ApplyTexturesFromModel((Model3D*)var5);
+    for (int i = 1; i < argCount; i++) {
+        int scriptObjectId = GetScriptValueAsInt_ov017_021d60f4(args);
+        args += 0x8;
+        int eventObjectIndex = ResolveEventObjectIndex_ov001_0215ad2c(scriptObjectId);
+        GameObject* object = gameState->GetGameObjectByIndex(eventObjectIndex);
+        if (object != 0 && object->obj3D_.pModel_ != 0) {
+            ((Model3D*)(object->obj3D_.pModel_))->ApplyTexturesFromModel((Model3D*)textureModel);
         }
     }
     return 1;

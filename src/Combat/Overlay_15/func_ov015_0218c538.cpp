@@ -26,120 +26,120 @@ extern char gViewerGestureAnimationPathFormat_ov015_02194064[20];
 extern char data_ov015_02194078[22];
 extern char gStandAnimationName_ov015_0219408e[6];
 
-// USA: func_ov015_0218c538
-extern "C" ARM void func_ov015_0218c538(Struct_ov015_0218bcb0* arg0, char* arg1) {
-    arg0->unknown_24_[0].RemoveAllAnimationPackages();
-    arg0->unknown_24_[1].RemoveAllAnimationPackages();
+// USA: LoadViewerPCAnimations_ov015_0218c538
+extern "C" ARM void LoadViewerPCAnimations_ov015_0218c538(Struct_ov015_0218bcb0* model, char* motionFileName) {
+    model->pModelObjects_24_[0].RemoveAllAnimationPackages();
+    model->pModelObjects_24_[1].RemoveAllAnimationPackages();
 
-    SafeAllocator var0;
-    var0.CreateTypeA(arg0->unknown_14_, arg0->unknown_18_);
-    var0.Reset();
+    SafeAllocator animationAllocator;
+    animationAllocator.CreateTypeA(model->pAnimationBuffer_14_, model->animationBufferSize_18_);
+    animationAllocator.Reset();
 
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
 
-    char var1[0x80];
-    char var2[0x80];
-    __clear(var1, 0x80);
-    __clear(var2, 0x80);
+    char animationBaseName[0x80];
+    char filePath[0x80];
+    __clear(animationBaseName, 0x80);
+    __clear(filePath, 0x80);
 
-    unsigned int var3 = 0;
-    unsigned char* var4 = g_fileScratchSpace;
-    unsigned int var5 = 0x30000;
-    GPCReadPair var6;
-    InitGPCReadPair_02079a3c(&var6);
+    unsigned int fileSize = 0;
+    unsigned char* outputBuffer = g_fileScratchSpace;
+    unsigned int outputCapacity = 0x30000;
+    GPCReadPair gpcReadPair;
+    InitGPCReadPair_02079a3c(&gpcReadPair);
 
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var6.pGPCFile, &var6.machine, gCharacterAnimationArchivePath_ov015_02194020, var4, &var3, var5, false, 0)) {
-        var4 += var3;
-        var5 -= var3;
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&gpcReadPair.pGPCFile, &gpcReadPair.machine, gCharacterAnimationArchivePath_ov015_02194020, outputBuffer, &fileSize, outputCapacity, false, 0)) {
+        outputBuffer += fileSize;
+        outputCapacity -= fileSize;
 
-        func_ov015_0218c274(arg0, var1, 0);
-        sprintf(var2, gCharacterAnimationFileNameFormat_ov015_0219403b, var1);
-        if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
-            ObjectArchiveLoadInfo var7;
-            ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var7);
-            var7.allocator = &var0;
-            var7.unk_8 = var3;
-            var7.fileData = var4;
-            var7.unk_10 = 1;
-            arg0->unknown_24_[0].LoadFromCCHROrCMOTArchive(&var7, 0);
-            var4 += var3;
-            var5 -= var3;
+        func_ov015_0218c274(model, animationBaseName, 0);
+        sprintf(filePath, gCharacterAnimationFileNameFormat_ov015_0219403b, animationBaseName);
+        if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer, &fileSize, outputCapacity, filePath)) {
+            ObjectArchiveLoadInfo loadInfo;
+            ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+            loadInfo.allocator = &animationAllocator;
+            loadInfo.unk_8 = fileSize;
+            loadInfo.fileData = outputBuffer;
+            loadInfo.unk_10 = 1;
+            model->pModelObjects_24_[0].LoadFromCCHROrCMOTArchive(&loadInfo, 0);
+            outputBuffer += fileSize;
+            outputCapacity -= fileSize;
         }
 
-        if (arg0->unknown_48_ == 1) {
-            sprintf(var2, gViewerAttackAnimationFileNameFormat_ov015_02194042, var1);
-            if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
-                ObjectArchiveLoadInfo var8;
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var8);
-var8.allocator = &var0;
-            var8.unk_8 = var3;
-            var8.fileData = var4;
-            var8.unk_10 = 1;
-                arg0->unknown_24_[0].LoadFromCCHROrCMOTArchive(&var8, 0);
-                var4 += var3;
-                var5 -= var3;
+        if (model->isBattleMotionSet_48_ == 1) {
+            sprintf(filePath, gViewerAttackAnimationFileNameFormat_ov015_02194042, animationBaseName);
+            if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer, &fileSize, outputCapacity, filePath)) {
+                ObjectArchiveLoadInfo attackLoadInfo;
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&attackLoadInfo);
+attackLoadInfo.allocator = &animationAllocator;
+            attackLoadInfo.unk_8 = fileSize;
+            attackLoadInfo.fileData = outputBuffer;
+            attackLoadInfo.unk_10 = 1;
+                model->pModelObjects_24_[0].LoadFromCCHROrCMOTArchive(&attackLoadInfo, 0);
+                outputBuffer += fileSize;
+                outputCapacity -= fileSize;
             }
-            sprintf(var2, gViewerMagicAnimationFileNameFormat_ov015_0219404a, var1);
-            if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
-                ObjectArchiveLoadInfo var9;
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var9);
-var9.allocator = &var0;
-            var9.unk_8 = var3;
-            var9.fileData = var4;
-            var9.unk_10 = 1;
-                arg0->unknown_24_[0].LoadFromCCHROrCMOTArchive(&var9, 0);
-                var4 += var3;
-                var5 -= var3;
+            sprintf(filePath, gViewerMagicAnimationFileNameFormat_ov015_0219404a, animationBaseName);
+            if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer, &fileSize, outputCapacity, filePath)) {
+                ObjectArchiveLoadInfo magicLoadInfo;
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&magicLoadInfo);
+magicLoadInfo.allocator = &animationAllocator;
+            magicLoadInfo.unk_8 = fileSize;
+            magicLoadInfo.fileData = outputBuffer;
+            magicLoadInfo.unk_10 = 1;
+                model->pModelObjects_24_[0].LoadFromCCHROrCMOTArchive(&magicLoadInfo, 0);
+                outputBuffer += fileSize;
+                outputCapacity -= fileSize;
             }
         }
 
-        func_ov015_0218c274(arg0, var1, 1);
-        if (arg0->unknown_48_ == 0) {
-            sprintf(var2, gViewerAttackAnimationFileNameFormat_ov015_02194042, var1);
+        func_ov015_0218c274(model, animationBaseName, 1);
+        if (model->isBattleMotionSet_48_ == 0) {
+            sprintf(filePath, gViewerAttackAnimationFileNameFormat_ov015_02194042, animationBaseName);
         } else {
-            sprintf(var2, gCharacterAnimationFileNameFormat_ov015_0219403b, var1);
+            sprintf(filePath, gCharacterAnimationFileNameFormat_ov015_0219403b, animationBaseName);
         }
-        if (DecompressFileFromGPCByName(&var6.pGPCFile, &var6.machine, var4, &var3, var5, var2)) {
-            ObjectArchiveLoadInfo var10;
-            ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var10);
-            var10.allocator = &var0;
-            var10.unk_8 = var3;
-            var10.fileData = var4;
-            var10.unk_10 = 1;
-            arg0->unknown_24_[0].LoadFromCCHROrCMOTArchive(&var10, 0);
+        if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer, &fileSize, outputCapacity, filePath)) {
+            ObjectArchiveLoadInfo extraLoadInfo;
+            ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&extraLoadInfo);
+            extraLoadInfo.allocator = &animationAllocator;
+            extraLoadInfo.unk_8 = fileSize;
+            extraLoadInfo.fileData = outputBuffer;
+            extraLoadInfo.unk_10 = 1;
+            model->pModelObjects_24_[0].LoadFromCCHROrCMOTArchive(&extraLoadInfo, 0);
         }
 
-        var6.Reset();
+        gpcReadPair.Reset();
     }
 
-    if (arg1 != 0) {
-        char var11 = 'w';
-        if (arg0->unknown_3b_ == 0)
-            var11 = 'm';
-        if (*(int*)((char*)arg0->unknown_0_ + 0x1a4) == 0x1f) {
-            sprintf(var2, data_ov015_02194052, arg1);
-        } else if (*(int*)((char*)arg0->unknown_0_ + 0x1a4) == 0x20) {
-            sprintf(var2, gViewerGestureAnimationPathFormat_ov015_02194064, arg1, var11);
+    if (motionFileName != 0) {
+        char genderLetter = 'w';
+        if (model->gender_3b_ == 0)
+            genderLetter = 'm';
+        if (*(int*)((char*)model->pScene_0_ + 0x1a4) == 0x1f) {
+            sprintf(filePath, data_ov015_02194052, motionFileName);
+        } else if (*(int*)((char*)model->pScene_0_ + 0x1a4) == 0x20) {
+            sprintf(filePath, gViewerGestureAnimationPathFormat_ov015_02194064, motionFileName, genderLetter);
         } else {
-            sprintf(var2, data_ov015_02194078, arg1);
+            sprintf(filePath, data_ov015_02194078, motionFileName);
         }
-        if (LoadFileIntoMemory(var2, g_fileScratchSpace, &var3)) {
-            ObjectArchiveLoadInfo var12;
-            ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var12);
-            var12.allocator = &var0;
-            var12.fileData = g_fileScratchSpace;
-            var12.unk_8 = var3;
-            var12.unk_10 = 1;
-            var12.packageID = 4;
-            arg0->unknown_24_[0].LoadFromCCHROrCMOTArchive(&var12, 0);
+        if (LoadFileIntoMemory(filePath, g_fileScratchSpace, &fileSize)) {
+            ObjectArchiveLoadInfo motionLoadInfo;
+            ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&motionLoadInfo);
+            motionLoadInfo.allocator = &animationAllocator;
+            motionLoadInfo.fileData = g_fileScratchSpace;
+            motionLoadInfo.unk_8 = fileSize;
+            motionLoadInfo.unk_10 = 1;
+            motionLoadInfo.packageID = 4;
+            model->pModelObjects_24_[0].LoadFromCCHROrCMOTArchive(&motionLoadInfo, 0);
         }
     }
 
-    var0.Destroy();
+    animationAllocator.Destroy();
     BackgroundLoader::RemoveLockGlobal();
-    arg0->unknown_24_[0].StopCurrentAnimation();
-    arg0->unknown_24_[0].MaybeSetRegularAnimation(gStandAnimationName_ov015_0219408e, 0);
-    var6.Reset();
-    ZeroDestroyGPCPointer(&var6.pGPCFile);
+    model->pModelObjects_24_[0].StopCurrentAnimation();
+    model->pModelObjects_24_[0].MaybeSetRegularAnimation(gStandAnimationName_ov015_0219408e, 0);
+    gpcReadPair.Reset();
+    ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
 }

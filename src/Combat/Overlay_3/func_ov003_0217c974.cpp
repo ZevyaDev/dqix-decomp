@@ -23,46 +23,46 @@ extern char data_ov003_02180c23;
 struct Struct_ov003_0217fb8c { unsigned int unknown_0_[3]; };
 extern struct Struct_ov003_0217fb8c data_ov003_0217fb8c;
 
-// USA: func_ov003_0217c974
-extern "C" ARM void func_ov003_0217c974(char* arg0) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    int var1, var2;
-    ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(*(int*)(arg0 + 0x130)), (void**)(&var1), (unsigned int*)(&var2));
+// USA: LoadEnemyAppearanceModel_ov003_0217c974
+extern "C" ARM void LoadEnemyAppearanceModel_ov003_0217c974(char* legacyBossMapGift) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    int archiveData, archiveSize;
+    ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(*(int*)(legacyBossMapGift + 0x130)), (void**)(&archiveData), (unsigned int*)(&archiveSize));
 
-    void* var3 = GetGameResources();
-    ((TextureArena*)((struct TextureVRAMArea_0203d028*)((char*)var3 + Enum_ov003_0217c974_716)))->Reset();
-    ((TextureArena*)((char*)var3 + Enum_ov003_0217c974_716))->Restore();
+    void* gameResources = GetGameResources();
+    ((TextureArena*)((struct TextureVRAMArea_0203d028*)((char*)gameResources + Enum_ov003_0217c974_716)))->Reset();
+    ((TextureArena*)((char*)gameResources + Enum_ov003_0217c974_716))->Restore();
 
-    unsigned int var4;
-    const void* var5;
-    if (FindFilesInNarcBySubstring((const void*)var1, &gCCHRExtension_ov003_02180c1d, &var5, &var4, 1) == 0) {
+    unsigned int innerLength;
+    const void* innerFile;
+    if (FindFilesInNarcBySubstring((const void*)archiveData, &gCCHRExtension_ov003_02180c1d, &innerFile, &innerLength, 1) == 0) {
         return;
     }
 
-    unsigned int var6;
-    void* var7 = DecompressLZ77FileIntoAllocatedSpace(&(*(SafeAllocator*)(arg0 + 4)), var5, &var6);
-    if (var7 == 0) {
+    unsigned int decompressedSize;
+    void* cchrData = DecompressLZ77FileIntoAllocatedSpace(&(*(SafeAllocator*)(legacyBossMapGift + 4)), innerFile, &decompressedSize);
+    if (cchrData == 0) {
         return;
     }
 
-    ObjectArchiveLoadInfo var8;
-    var8.unk_0 = 0;
-    var8.fileData = var7;
-    var8.unk_14 = 0;
-    var8.unk_18 = 0;
-    var8.packageID = 0;
-    var8.allocator = (SafeAllocator*)(arg0 + 4);
-    var8.unk_8 = var6;
-    var8.unk_10 = 1;
-    ((Object3D*)(arg0 + 0x80))->LoadFromCCHROrCMOTArchive(&var8, 0);
+    ObjectArchiveLoadInfo loadInfo;
+    loadInfo.unk_0 = 0;
+    loadInfo.fileData = cchrData;
+    loadInfo.unk_14 = 0;
+    loadInfo.unk_18 = 0;
+    loadInfo.packageID = 0;
+    loadInfo.allocator = (SafeAllocator*)(legacyBossMapGift + 4);
+    loadInfo.unk_8 = decompressedSize;
+    loadInfo.unk_10 = 1;
+    ((Object3D*)(legacyBossMapGift + 0x80))->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
 
-    ((TextureArena*)((char*)var3 + Enum_ov003_0217c974_716))->Save();
+    ((TextureArena*)((char*)gameResources + Enum_ov003_0217c974_716))->Save();
 
-    struct Struct_ov003_0217fb8c var9 = data_ov003_0217fb8c;
-    *(int*)(arg0 + 0xc4) = 0;
-    *(int*)(arg0 + 0xc8) = 0xfae;
-    *(int*)(arg0 + 0xcc) = 0;
-    ((Object3D*)((unsigned char*)(arg0 + 0x80)))->SetScale((Vector3i const*)&var9);
+    struct Struct_ov003_0217fb8c scale = data_ov003_0217fb8c;
+    *(int*)(legacyBossMapGift + 0xc4) = 0;
+    *(int*)(legacyBossMapGift + 0xc8) = 0xfae;
+    *(int*)(legacyBossMapGift + 0xcc) = 0;
+    ((Object3D*)((unsigned char*)(legacyBossMapGift + 0x80)))->SetScale((Vector3i const*)&scale);
 
-    ((Object3D*)(arg0 + 0x80))->MaybeSetRegularAnimation((char const*)&data_ov003_02180c23, 0);
+    ((Object3D*)(legacyBossMapGift + 0x80))->MaybeSetRegularAnimation((char const*)&data_ov003_02180c23, 0);
 }

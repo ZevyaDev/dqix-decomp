@@ -20,44 +20,44 @@ extern "C" int LoadToMainBG1CharacterData(int arg0, int arg1, unsigned int arg2)
 extern "C" void func_ov028_021d98d4(void* arg0);
 extern "C" void func_ov028_021d8b90(void* arg0);
 
-// USA: func_ov028_021d8c20
-extern "C" ARM void func_ov028_021d8c20(char* arg0) {
-    void* var0 = GameState::GetInstance();
-    void* var1 = GetResources_0200fb8c((int*)var0);
-    SetBrightness((GameResources*)var1, -16, 0);
+// USA: CloseStaffRoll_ov028_021d8c20
+extern "C" ARM void CloseStaffRoll_ov028_021d8c20(char* staffRollPlayer) {
+    void* gameState = GameState::GetInstance();
+    void* gameResources = GetResources_0200fb8c((int*)gameState);
+    SetBrightness((GameResources*)gameResources, -16, 0);
 
     *(int*)0x4000014 = 0;
     *(int*)0x4001014 = 0;
 
-    if (((SafeAllocator*)(arg0 + 0x44))->GetSignedAllocator() != 0) {
-        ((SafeAllocator*)(arg0 + 0x44))->Destroy();
+    if (((SafeAllocator*)(staffRollPlayer + 0x44))->GetSignedAllocator() != 0) {
+        ((SafeAllocator*)(staffRollPlayer + 0x44))->Destroy();
     }
-    RestoreVRAMBanks_02097b34((struct Struct_02097b34*)(arg0 + 0x20));
-    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(arg0 + 0xc));
+    RestoreVRAMBanks_02097b34((struct Struct_02097b34*)(staffRollPlayer + 0x20));
+    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(staffRollPlayer + 0xc));
 
-    void* var2 = *(void**)(arg0 + 0x40);
-    if (var2 != 0) {
-        memset(var2, 0, 0x20);
-        var2 = *(void**)(arg0 + 0x40);
-        CleanInvalidateCacheRange((const void*)(var2), 0x20);
-        var2 = *(void**)(arg0 + 0x40);
-        LoadToMainBG1CharacterData((int)var2, 0, 0x20);
+    void* characterData = *(void**)(staffRollPlayer + 0x40);
+    if (characterData != 0) {
+        memset(characterData, 0, 0x20);
+        characterData = *(void**)(staffRollPlayer + 0x40);
+        CleanInvalidateCacheRange((const void*)(characterData), 0x20);
+        characterData = *(void**)(staffRollPlayer + 0x40);
+        LoadToMainBG1CharacterData((int)characterData, 0, 0x20);
     }
 
-    func_ov028_021d98d4(arg0);
+    func_ov028_021d98d4(staffRollPlayer);
 
-    unsigned int* var3 = (unsigned int*)var1;
-    ClearFlags00((GameResources*)var3, ~0u);
-    ClearFlags04((GameResources*)var3, ~0u);
-    ClearFlags08((GameResources*)var3, ~0u);
-    SetFlags00((GameResources*)var3, *(unsigned int*)(arg0 + 0x74));
-    SetFlags04((GameResources*)var3, *(unsigned int*)(arg0 + 0x78));
-    SetFlags08((GameResources*)var3, *(unsigned int*)(arg0 + 0x7c));
+    unsigned int* resourceFlags = (unsigned int*)gameResources;
+    ClearFlags00((GameResources*)resourceFlags, ~0u);
+    ClearFlags04((GameResources*)resourceFlags, ~0u);
+    ClearFlags08((GameResources*)resourceFlags, ~0u);
+    SetFlags00((GameResources*)resourceFlags, *(unsigned int*)(staffRollPlayer + 0x74));
+    SetFlags04((GameResources*)resourceFlags, *(unsigned int*)(staffRollPlayer + 0x78));
+    SetFlags08((GameResources*)resourceFlags, *(unsigned int*)(staffRollPlayer + 0x7c));
 
-    unsigned int* var4 = (unsigned int*)0x4000000;
-    *var4 = (*var4 & ~0x1f00) | (*(unsigned int*)(arg0 + 0x58) << 8);
-    unsigned int* var5 = (unsigned int*)0x4001000;
-    *var5 = (*var5 & ~0x1f00) | (*(unsigned int*)(arg0 + 0x5c) << 8);
+    unsigned int* mainDisplayControl = (unsigned int*)0x4000000;
+    *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | (*(unsigned int*)(staffRollPlayer + 0x58) << 8);
+    unsigned int* subDisplayControl = (unsigned int*)0x4001000;
+    *subDisplayControl = (*subDisplayControl & ~0x1f00) | (*(unsigned int*)(staffRollPlayer + 0x5c) << 8);
 
-    func_ov028_021d8b90(arg0);
+    func_ov028_021d8b90(staffRollPlayer);
 }

@@ -37,15 +37,15 @@ struct Struct_ov025_021ef9a8 { int unknown_0_; int unknown_4_; int unknown_8_; i
 
 struct Struct_ov025_021ef988_11 {
     char unknown_0_[0x20];
-    int unknown_20_;
-    int unknown_24_;
+    int commandStep_20_;
+    int effectObjectIndex_24_;
 };
 
 struct Struct_ov025_021e4624 {
     char unknown_0_[8];
-    const char* unknown_8_;
-    unsigned short unknown_c_;
-    short unknown_e_;
+    const char* pAnimationName_8_;
+    unsigned short effectId_c_;
+    short speed_e_;
 };
 
 extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);
@@ -59,60 +59,60 @@ extern "C" void* GetEffectManager_02057924(void);
 extern struct Struct_ov025_021ef9a8 data_ov025_021ef9a8;
 extern struct Struct_ov025_021ef988_11 data_ov025_021ef988;
 
-// USA: func_ov025_021e4624
-extern "C" ARM int func_ov025_021e4624(struct Struct_ov025_021e4624* arg0, void* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetEffectManager_02057924();
-    Struct_ov000_0215440c_4* var2 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, 0);
-    Struct_ov000_0215440c_5* var3 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, 0);
-    int var4 = var2->combatantIndex_20_;
-    int var5 = var3->combatantIndex_e_;
-    GameObject* var6 = var0->GetGameObjectByIndex(var4);
-    GameObject* var7 = var0->GetGameObjectByIndex(var5);
-    if (var6 == NULL || var7 == NULL) {
+// USA: RunBACTShootEffectCommand_ov025_021e4624
+extern "C" ARM int RunBACTShootEffectCommand_ov025_021e4624(struct Struct_ov025_021e4624* command, void* action) {
+    GameState* gameState = GameState::GetInstance();
+    void* effectManager = GetEffectManager_02057924();
+    Struct_ov000_0215440c_4* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
+    Struct_ov000_0215440c_5* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, 0);
+    int actorIndex = actor->combatantIndex_20_;
+    int targetIndex = target->combatantIndex_e_;
+    GameObject* actorObject = gameState->GetGameObjectByIndex(actorIndex);
+    GameObject* targetObject = gameState->GetGameObjectByIndex(targetIndex);
+    if (actorObject == NULL || targetObject == NULL) {
         ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
         return 1;
     }
 
-    if (data_ov025_021ef988.unknown_20_ == 0) {
-        struct EffectParams_02078398_2 var8;
-        InitEffectParams_02078484(&var8);
-        Vector3fix var9 = var6->obj3D_.position_;
-        Vector3fix var10 = var7->obj3D_.position_;
-        Vector3fix var11;
-        Vector3fix_Subtract(&var10, &var9, &var11);
-        var11.y = 0;
-        Vector3fix_Normalize(&var11, &var11);
-        Vector3fixMultiplyScalar(&var11, arg0->unknown_e_, &var8.unknown_20_);
-        var8.unknown_2c_ = var6->obj3D_.position_;
-        var8.unknown_38_ = var6->obj3D_.rotation_;
-        var8.unknown_44_ = var6->obj3D_.GetScale();
-        var8.unknown_2c_.y += var6->obj3D_.GetHeight() / 2;
-        if (arg0->unknown_8_ != NULL) {
-            strcpy(var8.unknown_0_, arg0->unknown_8_);
+    if (data_ov025_021ef988.commandStep_20_ == 0) {
+        struct EffectParams_02078398_2 effectParams;
+        InitEffectParams_02078484(&effectParams);
+        Vector3fix actorPosition = actorObject->obj3D_.position_;
+        Vector3fix targetPosition = targetObject->obj3D_.position_;
+        Vector3fix direction;
+        Vector3fix_Subtract(&targetPosition, &actorPosition, &direction);
+        direction.y = 0;
+        Vector3fix_Normalize(&direction, &direction);
+        Vector3fixMultiplyScalar(&direction, command->speed_e_, &effectParams.unknown_20_);
+        effectParams.unknown_2c_ = actorObject->obj3D_.position_;
+        effectParams.unknown_38_ = actorObject->obj3D_.rotation_;
+        effectParams.unknown_44_ = actorObject->obj3D_.GetScale();
+        effectParams.unknown_2c_.y += actorObject->obj3D_.GetHeight() / 2;
+        if (command->pAnimationName_8_ != NULL) {
+            strcpy(effectParams.unknown_0_, command->pAnimationName_8_);
         }
-        data_ov025_021ef988.unknown_24_ = PlayEffect_02057fb4(var1, arg0->unknown_c_, &var8);
-        data_ov025_021ef988.unknown_20_++;
+        data_ov025_021ef988.effectObjectIndex_24_ = PlayEffect_02057fb4(effectManager, command->effectId_c_, &effectParams);
+        data_ov025_021ef988.commandStep_20_++;
         return 0;
     }
 
-    if (data_ov025_021ef988.unknown_20_ == 1) {
-        GameObject* var12 = var0->GetGameObjectByIndex(data_ov025_021ef988.unknown_24_);
-        if (var12 == NULL) {
+    if (data_ov025_021ef988.commandStep_20_ == 1) {
+        GameObject* effectObject = gameState->GetGameObjectByIndex(data_ov025_021ef988.effectObjectIndex_24_);
+        if (effectObject == NULL) {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;
         }
-        Vector3fix var13 = var7->obj3D_.position_;
-        Vector3fix var14 = var12->obj3D_.position_;
-        fix32_t var15 = Vector3fix_Distance(&var13, &var14);
-        fix32_t var16 = (var6->obj3D_.GetHeight() + var7->obj3D_.GetHeight()) / 2;
-        if (var16 < arg0->unknown_e_ * 2) {
-            var16 = arg0->unknown_e_ * 2;
+        Vector3fix currentTargetPosition = targetObject->obj3D_.position_;
+        Vector3fix effectPosition = effectObject->obj3D_.position_;
+        fix32_t distance = Vector3fix_Distance(&currentTargetPosition, &effectPosition);
+        fix32_t hitDistance = (actorObject->obj3D_.GetHeight() + targetObject->obj3D_.GetHeight()) / 2;
+        if (hitDistance < command->speed_e_ * 2) {
+            hitDistance = command->speed_e_ * 2;
         }
-        if (var15 >= var16) {
+        if (distance >= hitDistance) {
             return 0;
         }
-        func_02057db8(var1, data_ov025_021ef988.unknown_24_);
+        func_02057db8(effectManager, data_ov025_021ef988.effectObjectIndex_24_);
         ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
         return 1;
     }

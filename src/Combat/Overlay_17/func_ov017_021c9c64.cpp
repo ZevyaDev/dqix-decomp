@@ -6,7 +6,7 @@
 
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
-extern "C" void func_ov017_021c9954(int arg0, int arg1, int arg2, void* arg3);
+extern "C" void EndBattle_ov017_021c9954(int battleId, int arg1, int isFieldMonsterKept, void* memberIndex);
 
 // USA: func_ov017_021c9c64
 extern "C" ARM void func_ov017_021c9c64(unsigned short arg0, unsigned char arg1) {
@@ -16,5 +16,5 @@ extern "C" ARM void func_ov017_021c9c64(unsigned short arg0, unsigned char arg1)
     *(unsigned short*)(var1 + 4) = arg0;
     var1[6] = arg1;
     QueueOutgoingPacket_0205e330(var0, var1, 0);
-    func_ov017_021c9954(arg0, 1, arg1, (void*)-1);
+    EndBattle_ov017_021c9954(arg0, 1, arg1, (void*)-1);
 }

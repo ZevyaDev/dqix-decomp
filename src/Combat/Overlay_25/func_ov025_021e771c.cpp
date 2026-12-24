@@ -17,8 +17,8 @@ struct Struct_ov025_021e771c {
 
 struct Struct_ov025_021e771c_2 {
     char unknown_0_[0x678];
-    Struct_ov025_021e771c unknown_678_;
-    Struct_ov025_021e771c unknown_684_;
+    Struct_ov025_021e771c monsterTable_678_;
+    Struct_ov025_021e771c monsterBattleDataTable_684_;
 };
 
 struct Struct_ov025_021e771c_3 {
@@ -52,53 +52,53 @@ extern char gMonsterBattleDataPath_ov025_021ef83e[];
 extern char gMonsterDataPath_ov025_021ef857[];
 extern char gMonsterDataFileName_ov025_021ef86d[];
 
-// USA: func_ov025_021e771c
-extern "C" ARM int func_ov025_021e771c(short* arg0, int arg1, int arg2, int arg3) {
-    GameResources* var0 = GetGameResources();
+// USA: ReloadBattleMonsters_ov025_021e771c
+extern "C" ARM int ReloadBattleMonsters_ov025_021e771c(short* modelMonsterIds, int modelMonsterCount, int monsterIds, int monsterIdCount) {
+    GameResources* gameResources = GetGameResources();
     GameState::GetInstance();
-    Struct_ov025_021e771c_2* var1 = func_ov017_021b8478(var0->unknown_ptr_3718);
-    Struct_ov025_021e771c_3* var2 = GetBattleScene_ov000_02160130();
-    func_ov000_02166804(var2);
-    Struct_ov025_021e771c* var3 = &var1->unknown_678_;
-    Struct_ov025_021e771c* var4 = &var1->unknown_684_;
-    SafeAllocator* var5 = var2->inline_ov025_021e771c(1);
+    Struct_ov025_021e771c_2* battleSetup = func_ov017_021b8478(gameResources->unknown_ptr_3718);
+    Struct_ov025_021e771c_3* battleScene = GetBattleScene_ov000_02160130();
+    func_ov000_02166804(battleScene);
+    Struct_ov025_021e771c* monsterTable = &battleSetup->monsterTable_678_;
+    Struct_ov025_021e771c* monsterBattleDataTable = &battleSetup->monsterBattleDataTable_684_;
+    SafeAllocator* enemyAllocator = battleScene->inline_ov025_021e771c(1);
     BackgroundLoader::AddLockGlobal();
-    unsigned int var6;
+    unsigned int fileSize;
 #if defined(jpn)
-    void* var7 = LoadFileIntoMemory(gMonsterBattleDataPath_ov025_jpn_021efb1e, g_fileScratchSpace, &var6);
+    void* battleDataFile = LoadFileIntoMemory(gMonsterBattleDataPath_ov025_jpn_021efb1e, g_fileScratchSpace, &fileSize);
 #else
-    void* var7 = LoadFileIntoMemory(gMonsterBattleDataPath_ov025_021ef83e, g_fileScratchSpace, &var6);
+    void* battleDataFile = LoadFileIntoMemory(gMonsterBattleDataPath_ov025_021ef83e, g_fileScratchSpace, &fileSize);
 #endif
 
-    if (var7 != 0) {
-        ClearMonsterBattleDataTable_020709d8(var4);
-        func_02070b6c(var4, var5, var7, var6, arg2, arg3);
+    if (battleDataFile != 0) {
+        ClearMonsterBattleDataTable_020709d8(monsterBattleDataTable);
+        func_02070b6c(monsterBattleDataTable, enemyAllocator, battleDataFile, fileSize, monsterIds, monsterIdCount);
 #if defined(jpn)
-        void* var8 = LoadFileIntoMemory(gMonsterDataPath_ov025_jpn_021efb3a, g_fileScratchSpace, &var6);
+        void* monsterTableFile = LoadFileIntoMemory(gMonsterDataPath_ov025_jpn_021efb3a, g_fileScratchSpace, &fileSize);
 #else
-        void* var8 = ExtractFileFromGP2((const char*)(gMonsterDataPath_ov025_021ef857), (const char*)(gMonsterDataFileName_ov025_021ef86d), (unsigned int*)(&var6));
+        void* monsterTableFile = ExtractFileFromGP2((const char*)(gMonsterDataPath_ov025_021ef857), (const char*)(gMonsterDataFileName_ov025_021ef86d), (unsigned int*)(&fileSize));
 #endif
 
-        if (var8 != 0) {
-            ClearMonsterTable_0206efc4(var3);
+        if (monsterTableFile != 0) {
+            ClearMonsterTable_0206efc4(monsterTable);
 #if defined(jpn)
-            func_0206f230(var3, var5, var8, var6, arg2, arg3);
+            func_0206f230(monsterTable, enemyAllocator, monsterTableFile, fileSize, monsterIds, monsterIdCount);
 #else
-            func_0206f230(var3, var5, var8, var6, arg2, arg3, 0, 0);
+            func_0206f230(monsterTable, enemyAllocator, monsterTableFile, fileSize, monsterIds, monsterIdCount, 0, 0);
 #endif
 
-            GPCReadPair var9;
-            GPCReadPair* var10 = &var9;
-            var10++;
-            ZeroInitGPCPointer(&(var10 - 1)->pGPCFile);
-            (var10 - 1)->ZeroInitializeMachine();
-            unsigned int var11 = func_ov000_02166008(var2, &var9, 0);
-            for (int var12 = 0; var12 < arg1; var12++) {
-                LoadEnemyModel_ov000_02166070(var2, &var9, var12, arg0[var12], 0, var11);
+            GPCReadPair reader;
+            GPCReadPair* readerEnd = &reader;
+            readerEnd++;
+            ZeroInitGPCPointer(&(readerEnd - 1)->pGPCFile);
+            (readerEnd - 1)->ZeroInitializeMachine();
+            unsigned int bufferOffset = func_ov000_02166008(battleScene, &reader, 0);
+            for (int i = 0; i < modelMonsterCount; i++) {
+                LoadEnemyModel_ov000_02166070(battleScene, &reader, i, modelMonsterIds[i], 0, bufferOffset);
             }
-            func_ov000_0216638c(var2, &var9, 0);
-            var9.Reset();
-            ZeroDestroyGPCPointer(&var9.pGPCFile);
+            func_ov000_0216638c(battleScene, &reader, 0);
+            reader.Reset();
+            ZeroDestroyGPCPointer(&reader.pGPCFile);
         }
     }
     BackgroundLoader::RemoveLockGlobal();

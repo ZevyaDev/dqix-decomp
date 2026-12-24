@@ -22,7 +22,7 @@ int StageMemoryToVRAM(VRAMSubregion subregion, const void* data, unsigned int of
     unsigned int length, bool highPriority, bool allocateStagingSpace);
 
 struct Struct_0203d028_14 {
-    struct NPCSpriteCache_02040468* unknown_0_;
+    struct NPCSpriteCache_02040468* pSpriteCache_0_;
     char unknown_4_[0x24];
     short unknown_28_;
     char unknown_2a_[0x22];
@@ -37,13 +37,13 @@ extern "C" ARM void func_0203f02c(struct Struct_0203d028_14* arg0, int arg1, int
 
     int var0;
     if (arg4) {
-        var0 = func_0204027c(arg0->unknown_0_, arg1, arg2, arg4, arg5);
+        var0 = func_0204027c(arg0->pSpriteCache_0_, arg1, arg2, arg4, arg5);
     } else {
-        var0 = func_0204027c(arg0->unknown_0_, arg1, arg2, 0, 0);
+        var0 = func_0204027c(arg0->pSpriteCache_0_, arg1, arg2, 0, 0);
     }
     arg0->unknown_28_ = var0;
 
-    struct Struct_0203f02c* var1 = GetNPCSpriteSlot_02040468(arg0->unknown_0_, arg0->unknown_28_);
+    struct Struct_0203f02c* var1 = GetNPCSpriteSlot_02040468(arg0->pSpriteCache_0_, arg0->unknown_28_);
     if (var1 != NULL) {
         int var2 = ((int)FrameAllocateTextureImageVRAM(var1->unknown_34_, 0, 0));
         arg0->unknown_4c_ = ((unsigned int)var2 << 16) >> 13;

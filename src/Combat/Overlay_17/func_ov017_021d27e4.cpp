@@ -4,7 +4,7 @@
 #include "Filesystem/BackgroundLoader.h"
 #include "Resource/GameResources.h"
 
-extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
+extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" int AddEquipmentToBag_0207c378(void* bag, int itemId, int count, int category);
 extern "C" void SetEquippedItem_02052d7c(void* gameObject, int slot, short itemId);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov017_021d27e4(void* arg0, Struct_ov017_021d27e4_2* arg
         if ((*reinterpret_cast<int*>(static_cast<char*>(GetMessageWindow_020421a0()) + Enum_ov017_021d27e4_2456)) != 0) var9 = 0;
         if (IsPerformingGesture_020535c8((signed char*)arg2->GetUnknownGameObject()) != 0) var9 = 0;
         if (IsQueueEmpty_02046b08(static_cast<void**>(arg3->unknown_ptr_array_36fc[0])) == 0) var9 = 0;
-        if (func_020dc920((unsigned char)var1, 1, 1, 0) == 0) var9 = 0;
+        if (IsPartyMemberReachable_020dc920((unsigned char)var1, 1, 1, 0) == 0) var9 = 0;
         if (var9) {
             int var10 = 0;
             GameObject* var11 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var2);

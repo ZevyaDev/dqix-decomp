@@ -65,59 +65,59 @@ extern unsigned char data_ov003_0217f548[];
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 struct Struct_ov003_02169674 {
-    short unknown_0_;
-    short unknown_2_;
-    signed char unknown_4_;
+    short originX_0_;
+    short originY_2_;
+    signed char entryCount_4_;
     char unknown_5_;
-    short* unknown_8_;
-    short* unknown_c_;
-    short* unknown_10_;
-    short* unknown_14_;
+    short* pEntryXs_8_;
+    short* pEntryYs_c_;
+    short* pEntryWidths_10_;
+    short* pEntryHeights_14_;
 };
 
 struct Struct_ov003_02169eec {
     char unknown_0_[Enum_ov003_02169eec_228];
-    char unknown_e4_[0x179 - 0xe4];
-    unsigned char unknown_179_;
+    char windowManager_e4_[0x179 - 0xe4];
+    unsigned char isKeyMenuCursorEnabled_179_;
     char unknown_17a_[0x4e9 - 0x17a];
-    unsigned char unknown_4e9_;
-    unsigned char unknown_4ea_;
+    unsigned char inputStep_4e9_;
+    unsigned char cursorChange_4ea_;
     char unknown_4eb_[3];
-    signed char unknown_4ee_;
-    signed char unknown_4ef_[4];
-    signed char unknown_4f3_[4];
+    signed char digitCursorIndex_4ee_;
+    signed char digits_4ef_[4];
+    signed char maxDigits_4f3_[4];
     char unknown_4f7_;
-    unsigned int unknown_4f8_;
-    char unknown_4fc_[0x53c - 0x4fc];
-    char unknown_53c_[4];
-    int unknown_540_;
+    unsigned int maxGoldAmount_4f8_;
+    char digitKeyCursor_4fc_[0x53c - 0x4fc];
+    char arrowTouchCursor_53c_[4];
+    int arrowPageCount_540_;
     char unknown_544_[0x574 - 0x544];
-    short unknown_574_;
-    short unknown_576_;
+    short arrowCursorOriginX_574_;
+    short arrowCursorOriginY_576_;
     char unknown_578_[0x588 - 0x578];
-    unsigned char unknown_588_;
+    unsigned char isArrowTouchedAgain_588_;
     char unknown_589_[3];
-    short unknown_58c_[8];
-    signed char unknown_59c_;
-    unsigned char unknown_59d_;
-    signed char unknown_59e_;
+    short arrowRects_58c_[8];
+    signed char digitStep_59c_;
+    unsigned char isArrowHeld_59d_;
+    signed char repeatTimer_59e_;
     char unknown_59f_;
-    unsigned int unknown_5a0_;
+    unsigned int goldAmount_5a0_;
     char unknown_5a4_[2];
-    unsigned char unknown_5a6_;
-    unsigned char unknown_5a7_;
-    Struct_ov003_02169674 unknown_5a8_;
-    Struct_ov003_02169674 unknown_5c0_;
+    unsigned char isUpArrowPressed_5a6_;
+    unsigned char isDownArrowPressed_5a7_;
+    Struct_ov003_02169674 arrowTouchArea_5a8_;
+    Struct_ov003_02169674 digitTouchArea_5c0_;
 };
 
 static inline short inline_ov003_02169eec(Struct_ov003_02169eec* arg0) {
-    return arg0->unknown_5c0_.unknown_0_;
+    return arg0->digitTouchArea_5c0_.originX_0_;
 }
 static inline short inline_ov003_02169eec_2(Struct_ov003_02169eec* arg0) {
-    return arg0->unknown_5c0_.unknown_2_;
+    return arg0->digitTouchArea_5c0_.originY_2_;
 }
 static inline short* inline_02000c9c_11(Struct_ov003_02169eec* arg0) {
-    return arg0->unknown_5c0_.unknown_c_;
+    return arg0->digitTouchArea_5c0_.pEntryYs_c_;
 }
 
 static inline short inline_ov003_02169eec_3(unsigned char* arg0) {
@@ -127,156 +127,156 @@ static inline short inline_ov003_02169eec_4(unsigned char* arg0) {
     return *(short*)(arg0 + 0xae);
 }
 
-// USA: func_ov003_02169eec
-extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int arg1) {
-    int var0;
-    int var1;
-    int var2;
-    int var3;
+// USA: RunBankAmountEntry_ov003_02169eec
+extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank, unsigned int ticks) {
+    int touchX;
+    int touchY;
+    int buttonTouchX;
+    int buttonTouchY;
 
-    if (arg0->unknown_4e9_ == 0) {
-        func_ov003_02169594(arg0);
-        EnableTouchMenuCursor_0205cef8(arg0->unknown_e4_);
-        EnableKeyMenuCursor_0205cf04(arg0->unknown_e4_);
-        func_ov003_021696f4(arg0, arg0->unknown_4ee_);
-        InitTouchMenuCursor_0205bbcc((Struct_0205bbcc*)arg0->unknown_53c_);
-        SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)arg0->unknown_53c_, 1, 2, 0);
-        arg0->unknown_540_ = 1;
-        SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)arg0->unknown_53c_, 2);
-        SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)arg0->unknown_53c_, 0);
-        arg0->unknown_58c_[0] = 0;
-        arg0->unknown_58c_[1] = 0;
-        arg0->unknown_58c_[2] = 0;
-        arg0->unknown_58c_[3] = 0x10;
-        arg0->unknown_58c_[4] = Enum_ov003_02169eec_8;
-        arg0->unknown_58c_[5] = Enum_ov003_02169eec_8;
-        arg0->unknown_58c_[6] = 0x10;
-        arg0->unknown_58c_[7] = 0x10;
-        func_0205bd58((Struct_0205bd58*)arg0->unknown_53c_, 2, (int)&arg0->unknown_58c_[0], (int)&arg0->unknown_58c_[2],
-                          (int)&arg0->unknown_58c_[4], (int)&arg0->unknown_58c_[6]);
-        func_ov003_0216a85c((Struct_ov003_02169eec_2*)&arg0->unknown_5a8_);
-        arg0->unknown_5a8_.unknown_4_ = 2;
-        arg0->unknown_5a8_.unknown_8_ = &arg0->unknown_58c_[Enum_ov003_02169eec_0];
-        arg0->unknown_5a8_.unknown_c_ = &arg0->unknown_58c_[2];
-        arg0->unknown_5a8_.unknown_10_ = &arg0->unknown_58c_[4];
-        arg0->unknown_5a8_.unknown_14_ = &arg0->unknown_58c_[6];
-        func_ov003_0216a85c((Struct_ov003_02169eec_2*)&arg0->unknown_5c0_);
-        unsigned char* var4 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)arg0->unknown_e4_);
-        short var5 = inline_ov003_02169eec_3(var4);
-        short var6 = inline_ov003_02169eec_4(var4);
-        arg0->unknown_5c0_.unknown_0_ = var5 << 3;
-        arg0->unknown_5c0_.unknown_2_ = var6 << 3;
-        arg0->unknown_5c0_.unknown_4_ = 4;
-        GetTextWindowEntryRectArrays_0204f138(var4, (unsigned char**)&arg0->unknown_5c0_.unknown_8_, (unsigned char**)&arg0->unknown_5c0_.unknown_c_,
-                                 (unsigned char**)&arg0->unknown_5c0_.unknown_10_, (unsigned char**)&arg0->unknown_5c0_.unknown_14_);
-        arg0->unknown_4e9_++;
-    } else if (arg0->unknown_4e9_ == 1) {
-        signed char var7;
-        signed char* var8 = arg0->unknown_4ef_;
-        var7 = arg0->unknown_4ee_;
+    if (bank->inputStep_4e9_ == 0) {
+        func_ov003_02169594(bank);
+        EnableTouchMenuCursor_0205cef8(bank->windowManager_e4_);
+        EnableKeyMenuCursor_0205cf04(bank->windowManager_e4_);
+        func_ov003_021696f4(bank, bank->digitCursorIndex_4ee_);
+        InitTouchMenuCursor_0205bbcc((Struct_0205bbcc*)bank->arrowTouchCursor_53c_);
+        SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)bank->arrowTouchCursor_53c_, 1, 2, 0);
+        bank->arrowPageCount_540_ = 1;
+        SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)bank->arrowTouchCursor_53c_, 2);
+        SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)bank->arrowTouchCursor_53c_, 0);
+        bank->arrowRects_58c_[0] = 0;
+        bank->arrowRects_58c_[1] = 0;
+        bank->arrowRects_58c_[2] = 0;
+        bank->arrowRects_58c_[3] = 0x10;
+        bank->arrowRects_58c_[4] = Enum_ov003_02169eec_8;
+        bank->arrowRects_58c_[5] = Enum_ov003_02169eec_8;
+        bank->arrowRects_58c_[6] = 0x10;
+        bank->arrowRects_58c_[7] = 0x10;
+        func_0205bd58((Struct_0205bd58*)bank->arrowTouchCursor_53c_, 2, (int)&bank->arrowRects_58c_[0], (int)&bank->arrowRects_58c_[2],
+                          (int)&bank->arrowRects_58c_[4], (int)&bank->arrowRects_58c_[6]);
+        func_ov003_0216a85c((Struct_ov003_02169eec_2*)&bank->arrowTouchArea_5a8_);
+        bank->arrowTouchArea_5a8_.entryCount_4_ = 2;
+        bank->arrowTouchArea_5a8_.pEntryXs_8_ = &bank->arrowRects_58c_[Enum_ov003_02169eec_0];
+        bank->arrowTouchArea_5a8_.pEntryYs_c_ = &bank->arrowRects_58c_[2];
+        bank->arrowTouchArea_5a8_.pEntryWidths_10_ = &bank->arrowRects_58c_[4];
+        bank->arrowTouchArea_5a8_.pEntryHeights_14_ = &bank->arrowRects_58c_[6];
+        func_ov003_0216a85c((Struct_ov003_02169eec_2*)&bank->digitTouchArea_5c0_);
+        unsigned char* cursorWindow = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)bank->windowManager_e4_);
+        short tileX = inline_ov003_02169eec_3(cursorWindow);
+        short tileY = inline_ov003_02169eec_4(cursorWindow);
+        bank->digitTouchArea_5c0_.originX_0_ = tileX << 3;
+        bank->digitTouchArea_5c0_.originY_2_ = tileY << 3;
+        bank->digitTouchArea_5c0_.entryCount_4_ = 4;
+        GetTextWindowEntryRectArrays_0204f138(cursorWindow, (unsigned char**)&bank->digitTouchArea_5c0_.pEntryXs_8_, (unsigned char**)&bank->digitTouchArea_5c0_.pEntryYs_c_,
+                                 (unsigned char**)&bank->digitTouchArea_5c0_.pEntryWidths_10_, (unsigned char**)&bank->digitTouchArea_5c0_.pEntryHeights_14_);
+        bank->inputStep_4e9_++;
+    } else if (bank->inputStep_4e9_ == 1) {
+        signed char digitCursorIndex;
+        signed char* digits = bank->digits_4ef_;
+        digitCursorIndex = bank->digitCursorIndex_4ee_;
         if (g_touchInput.pressed_ != 0 || (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) ||
             g_touchInput.released_ != 0) {
-            g_touchInput.GetTouchPoint(&var0, &var1);
-            int var9 = (GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)arg0->unknown_e4_)[0xc5] & 2) != 0;
-            unsigned char var10 = 0;
+            g_touchInput.GetTouchPoint(&touchX, &touchY);
+            int hasFrame = (GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)bank->windowManager_e4_)[0xc5] & 2) != 0;
+            unsigned char isArrowTouched = 0;
             if (g_touchInput.pressed_ != 0) {
-                short var11 = inline_ov003_02169eec(arg0);
-                short var12 = inline_ov003_02169eec_2(arg0);
-                int var13 = arg0->unknown_4ee_;
+                short digitsX = inline_ov003_02169eec(bank);
+                short digitsY = inline_ov003_02169eec_2(bank);
+                int digitColumn = bank->digitCursorIndex_4ee_;
 #if defined(jpn)
-                short var14 = (short)(var11 + arg0->unknown_5c0_.unknown_8_[var13]);
-                short var15 = (short)(var12 + arg0->unknown_5c0_.unknown_c_[var13]);
-                if (var9 == 0) {
-                    var14 = (short)(var14 - 1);
-                    var15 = (short)(var15 - 10);
+                short arrowsX = (short)(digitsX + bank->digitTouchArea_5c0_.pEntryXs_8_[digitColumn]);
+                short arrowsY = (short)(digitsY + bank->digitTouchArea_5c0_.pEntryYs_c_[digitColumn]);
+                if (hasFrame == 0) {
+                    arrowsX = (short)(arrowsX - 1);
+                    arrowsY = (short)(arrowsY - 10);
                 }
 #else
-                short var14 = (short)(var11 + (var13 * 8 + 0x24));
-                short var15 = (short)(var12 + arg0->unknown_5c0_.unknown_c_[var13]);
-                if (var9 == 0) {
-                    var15 = (short)(var15 - 10);
+                short arrowsX = (short)(digitsX + (digitColumn * 8 + 0x24));
+                short arrowsY = (short)(digitsY + bank->digitTouchArea_5c0_.pEntryYs_c_[digitColumn]);
+                if (hasFrame == 0) {
+                    arrowsY = (short)(arrowsY - 10);
                 }
 #endif
-                arg0->unknown_574_ = var14;
-                arg0->unknown_576_ = var15;
-                arg0->unknown_5a8_.unknown_0_ = var14;
-                arg0->unknown_5a8_.unknown_2_ = var15;
-                SetMenuCursorTouchedIndex_0205bc24(arg0->unknown_53c_, func_ov003_02169674(arg0, var0, var1, &arg0->unknown_5a8_));
-                if (func_ov003_02169674(arg0, var0, var1, &arg0->unknown_5a8_) >= 0) {
-                    var10 = 1;
-                    if (UpdateTouchMenuCursor_0205bc2c((Struct_0205bc2c*)arg0->unknown_53c_, arg1) != 0) {
-                        arg0->unknown_59d_ = var10;
-                        arg0->unknown_4ea_ = 2;
-                        arg0->unknown_59e_ = 0x14;
-                        int var16 = GetTouchedMenuCursorIndex_0205bd04((MenuCursor_0205bd04*)arg0->unknown_53c_);
-                        int var17 = (signed char)GetMenuCursorItemCount_0205bafc(arg0->unknown_4fc_);
-                        if (var16 == 0) {
-                            var8[var7]++;
-                            signed char var18 = var8[var7];
-                            if (var18 == var17) {
-                                var8[var7] = 0;
+                bank->arrowCursorOriginX_574_ = arrowsX;
+                bank->arrowCursorOriginY_576_ = arrowsY;
+                bank->arrowTouchArea_5a8_.originX_0_ = arrowsX;
+                bank->arrowTouchArea_5a8_.originY_2_ = arrowsY;
+                SetMenuCursorTouchedIndex_0205bc24(bank->arrowTouchCursor_53c_, func_ov003_02169674(bank, touchX, touchY, &bank->arrowTouchArea_5a8_));
+                if (func_ov003_02169674(bank, touchX, touchY, &bank->arrowTouchArea_5a8_) >= 0) {
+                    isArrowTouched = 1;
+                    if (UpdateTouchMenuCursor_0205bc2c((Struct_0205bc2c*)bank->arrowTouchCursor_53c_, ticks) != 0) {
+                        bank->isArrowHeld_59d_ = isArrowTouched;
+                        bank->cursorChange_4ea_ = 2;
+                        bank->repeatTimer_59e_ = 0x14;
+                        int touchedArrowIndex = GetTouchedMenuCursorIndex_0205bd04((MenuCursor_0205bd04*)bank->arrowTouchCursor_53c_);
+                        int digitValueCount = (signed char)GetMenuCursorItemCount_0205bafc(bank->digitKeyCursor_4fc_);
+                        if (touchedArrowIndex == 0) {
+                            digits[digitCursorIndex]++;
+                            signed char raisedDigit = digits[digitCursorIndex];
+                            if (raisedDigit == digitValueCount) {
+                                digits[digitCursorIndex] = 0;
                             }
-                            arg0->unknown_59c_ = 1;
-                            arg0->unknown_5a6_ = 1;
-                            arg0->unknown_5a7_ = 0;
-                        } else if (var16 == 1) {
-                            var8[var7]--;
-                            if (var8[var7] == -1) {
-                                var8[var7] = var17 - 1;
+                            bank->digitStep_59c_ = 1;
+                            bank->isUpArrowPressed_5a6_ = 1;
+                            bank->isDownArrowPressed_5a7_ = 0;
+                        } else if (touchedArrowIndex == 1) {
+                            digits[digitCursorIndex]--;
+                            if (digits[digitCursorIndex] == -1) {
+                                digits[digitCursorIndex] = digitValueCount - 1;
                             }
-                            arg0->unknown_59c_ = -1;
-                            arg0->unknown_5a6_ = 0;
-                            arg0->unknown_5a7_ = 1;
+                            bank->digitStep_59c_ = -1;
+                            bank->isUpArrowPressed_5a6_ = 0;
+                            bank->isDownArrowPressed_5a7_ = 1;
                         }
                     }
                 }
             } else {
-                int var19 = (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0);
-                unsigned char var20 = g_touchInput.isRepeatValid_;
-                if (!(var19 == 0 && g_touchInput.released_ == 0)) {
-                    if (arg0->unknown_59d_ != 0) {
-                        var10 = 1;
-                        if (var20 != 0 && g_touchInput.currentReading_.isHeld != 0) {
-                            if (arg1 < (unsigned int)arg0->unknown_59e_) {
-                                arg0->unknown_59e_ -= arg1;
+                int isTouchHeld = (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0);
+                unsigned char isRepeatValid = g_touchInput.isRepeatValid_;
+                if (!(isTouchHeld == 0 && g_touchInput.released_ == 0)) {
+                    if (bank->isArrowHeld_59d_ != 0) {
+                        isArrowTouched = 1;
+                        if (isRepeatValid != 0 && g_touchInput.currentReading_.isHeld != 0) {
+                            if (ticks < (unsigned int)bank->repeatTimer_59e_) {
+                                bank->repeatTimer_59e_ -= ticks;
                             } else {
-                                arg0->unknown_59e_ = 10;
-                                var8[var7] += arg0->unknown_59c_;
-                                signed char var21 = GetMenuCursorItemCount_0205bafc(arg0->unknown_4fc_);
-                                if (var8[var7] > var21 - 1) {
-                                    var8[var7] = var21 - 1;
+                                bank->repeatTimer_59e_ = 10;
+                                digits[digitCursorIndex] += bank->digitStep_59c_;
+                                signed char repeatValueCount = GetMenuCursorItemCount_0205bafc(bank->digitKeyCursor_4fc_);
+                                if (digits[digitCursorIndex] > repeatValueCount - 1) {
+                                    digits[digitCursorIndex] = repeatValueCount - 1;
                                 }
-                                if (var8[var7] < 0) {
-                                    var8[var7] = 0;
+                                if (digits[digitCursorIndex] < 0) {
+                                    digits[digitCursorIndex] = 0;
                                 }
-                                arg0->unknown_4ea_ = 2;
+                                bank->cursorChange_4ea_ = 2;
                             }
                         }
                         if (g_touchInput.released_ != 0) {
-                            if (arg0->unknown_588_ != 0) {
-                                arg0->unknown_4ea_ = 4;
+                            if (bank->isArrowTouchedAgain_588_ != 0) {
+                                bank->cursorChange_4ea_ = 4;
                             } else {
-                                arg0->unknown_4ea_ = 3;
+                                bank->cursorChange_4ea_ = 3;
                             }
-                            func_ov003_02169658(arg0);
-                            ResetTouchMenuCursorInput_0205bc10((Struct_0205bc10*)arg0->unknown_53c_);
+                            func_ov003_02169658(bank);
+                            ResetTouchMenuCursorInput_0205bc10((Struct_0205bc10*)bank->arrowTouchCursor_53c_);
                         }
                     }
                 }
             }
-            if (var10 == 0) {
-                int var22 = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_e4_);
-                arg0->unknown_179_ = 0;
-                func_ov003_021694b8(arg0, arg1);
-                arg0->unknown_179_ = 1;
-                int var23 = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_e4_);
-                if (var22 != var23) {
-                    func_ov003_021696f4(arg0, var23);
+            if (isArrowTouched == 0) {
+                int previousTouchCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
+                bank->isKeyMenuCursorEnabled_179_ = 0;
+                func_ov003_021694b8(bank, ticks);
+                bank->isKeyMenuCursorEnabled_179_ = 1;
+                int touchCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
+                if (previousTouchCursorIndex != touchCursorIndex) {
+                    func_ov003_021696f4(bank, touchCursorIndex);
                 }
             }
-            if (var9 != 0 && g_touchInput.released_ != 0) {
-                if (func_ov003_02169674(arg0, var0, var1, &arg0->unknown_5c0_) < 0) {
-                    arg0->unknown_4ea_ = 3;
+            if (hasFrame != 0 && g_touchInput.released_ != 0) {
+                if (func_ov003_02169674(bank, touchX, touchY, &bank->digitTouchArea_5c0_) < 0) {
+                    bank->cursorChange_4ea_ = 3;
                 }
             }
         } else {
@@ -284,107 +284,107 @@ extern "C" ARM int func_ov003_02169eec(Struct_ov003_02169eec* arg0, unsigned int
                 g_keyManager.TestKeysReleased(0x40) || g_keyManager.TestKeysHeld(0x80) ||
                 g_keyManager.TestKeysPressed(0x80) ||
                 g_keyManager.TestKeysReleased(0x80)) {
-                ResetKeyMenuCursorInput_0205bf3c((KeyMenuCursor_0205bf3c*)((char*)arg0 + Enum_ov003_02169eec_312));
-                int var24 = var8[var7];
-                int var25 = GetMenuCursorItemCount_0205bafc(arg0->unknown_4fc_);
-                SetMenuCursorIndex_0205bb04(arg0->unknown_4fc_, var25 - 1 - var8[var7]);
-                if (UpdateKeyMenuCursor_0205bf58(arg0->unknown_4fc_, arg1) != 0) {
-                    var8[var7] = var25 - 1 - GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_4fc_);
-                    if (var24 != var8[var7]) {
-                        arg0->unknown_4ea_ = 1;
+                ResetKeyMenuCursorInput_0205bf3c((KeyMenuCursor_0205bf3c*)((char*)bank + Enum_ov003_02169eec_312));
+                int previousDigit = digits[digitCursorIndex];
+                int keyValueCount = GetMenuCursorItemCount_0205bafc(bank->digitKeyCursor_4fc_);
+                SetMenuCursorIndex_0205bb04(bank->digitKeyCursor_4fc_, keyValueCount - 1 - digits[digitCursorIndex]);
+                if (UpdateKeyMenuCursor_0205bf58(bank->digitKeyCursor_4fc_, ticks) != 0) {
+                    digits[digitCursorIndex] = keyValueCount - 1 - GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)bank->digitKeyCursor_4fc_);
+                    if (previousDigit != digits[digitCursorIndex]) {
+                        bank->cursorChange_4ea_ = 1;
                     }
                 }
             } else {
-                int var26 = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_e4_);
-                func_ov003_021694b8(arg0, arg1);
-                int var27 = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_e4_);
-                if (var26 != var27) {
-                    func_ov003_021696f4(arg0, var27);
+                int previousKeyCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
+                func_ov003_021694b8(bank, ticks);
+                int keyCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
+                if (previousKeyCursorIndex != keyCursorIndex) {
+                    func_ov003_021696f4(bank, keyCursorIndex);
                 }
-                if (g_keyManager.TestKeysPressed(0x10) && arg0->unknown_4ee_ == 3) {
-                    for (int var28 = 0; var28 < 4; var28++) {
-                        arg0->unknown_4ef_[var28] = 0;
+                if (g_keyManager.TestKeysPressed(0x10) && bank->digitCursorIndex_4ee_ == 3) {
+                    for (int i = 0; i < 4; i++) {
+                        bank->digits_4ef_[i] = 0;
                     }
-                    arg0->unknown_4ea_ = 1;
-                } else if (g_keyManager.TestKeysPressed(0x20) && arg0->unknown_4ee_ == 0) {
-                    for (int var29 = 0; var29 < 4; var29++) {
-                        arg0->unknown_4ef_[var29] = arg0->unknown_4f3_[var29];
+                    bank->cursorChange_4ea_ = 1;
+                } else if (g_keyManager.TestKeysPressed(0x20) && bank->digitCursorIndex_4ee_ == 0) {
+                    for (int i = 0; i < 4; i++) {
+                        bank->digits_4ef_[i] = bank->maxDigits_4f3_[i];
                     }
-                    arg0->unknown_4ea_ = 1;
+                    bank->cursorChange_4ea_ = 1;
                 }
             }
         }
 
-        arg0->unknown_4ee_ = GetCursorIndex_0205d794((Struct_0205c570*)arg0->unknown_e4_);
-        unsigned int var30 = 0;
-        unsigned int var31 = 1000;
-        for (int var32 = 3; var32 >= 0; var32--) {
-            var30 += var31 * arg0->unknown_4ef_[var32];
-            var31 *= 10;
+        bank->digitCursorIndex_4ee_ = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
+        unsigned int enteredAmount = 0;
+        unsigned int placeValue = 1000;
+        for (int i = 3; i >= 0; i--) {
+            enteredAmount += placeValue * bank->digits_4ef_[i];
+            placeValue *= 10;
         }
-        if (var30 > arg0->unknown_4f8_) {
-            for (int var33 = 0; var33 < 4; var33++) {
-                arg0->unknown_4ef_[var33] = arg0->unknown_4f3_[var33];
+        if (enteredAmount > bank->maxGoldAmount_4f8_) {
+            for (int i = 0; i < 4; i++) {
+                bank->digits_4ef_[i] = bank->maxDigits_4f3_[i];
             }
         }
 
-        int var34 = 0;
-        int var35 = 0;
+        int isConfirmed = 0;
+        int isCancelled = 0;
         if (g_touchInput.pressed_ != 0) {
-            g_touchInput.GetTouchPoint(&var2, &var3);
-            if (var3 >= 0x60 && var3 < 0x6b) {
+            g_touchInput.GetTouchPoint(&buttonTouchX, &buttonTouchY);
+            if (buttonTouchY >= 0x60 && buttonTouchY < 0x6b) {
 #if defined(jpn)
-                short var37 = 0x8f;
-                short var38 = 0xbb;
-                short var39 = 0xc8;
-                short var40 = 0xec;
+                short confirmLeft = 0x8f;
+                short confirmRight = 0xbb;
+                short cancelLeft = 0xc8;
+                short cancelRight = 0xec;
 #else
-                int var36 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
-                short var37 = 0x8f;
-                short var38 = 0xba;
-                short var39 = 0xc5;
-                short var40 = 0xed;
-                for (int var41 = 0; var41 < 5; var41++) {
-                    if (var36 == gConfirmCancelTouchSpansByLanguage_ov003_0217f544[var41 * 5]) {
-                        var37 = data_ov003_0217f545[var41 * 5] - 1;
-                        var38 = data_ov003_0217f546[var41 * 5] + var37 + 2;
-                        var39 = data_ov003_0217f547[var41 * 5] - 1;
-                        var40 = data_ov003_0217f548[var41 * 5] + var39 + 2;
+                int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
+                short confirmLeft = 0x8f;
+                short confirmRight = 0xba;
+                short cancelLeft = 0xc5;
+                short cancelRight = 0xed;
+                for (int i = 0; i < 5; i++) {
+                    if (language == gConfirmCancelTouchSpansByLanguage_ov003_0217f544[i * 5]) {
+                        confirmLeft = data_ov003_0217f545[i * 5] - 1;
+                        confirmRight = data_ov003_0217f546[i * 5] + confirmLeft + 2;
+                        cancelLeft = data_ov003_0217f547[i * 5] - 1;
+                        cancelRight = data_ov003_0217f548[i * 5] + cancelLeft + 2;
                         break;
                     }
                 }
 #endif
-                if (var2 >= var37 && var2 < var38) {
-                    var34 = 1;
-                } else if (var2 >= var39 && var2 < var40) {
-                    var35 = 1;
-                    PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, var35, 0);
+                if (buttonTouchX >= confirmLeft && buttonTouchX < confirmRight) {
+                    isConfirmed = 1;
+                } else if (buttonTouchX >= cancelLeft && buttonTouchX < cancelRight) {
+                    isCancelled = 1;
+                    PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, isCancelled, 0);
                 }
             }
         }
-        int var42 = g_keyManager.TestKeysPressed(1);
-        int var43 = g_keyManager.TestKeysPressed(0x400);
-        if ((var42 | var43) != 0) {
-            var34 = 1;
+        int isAPressed = g_keyManager.TestKeysPressed(1);
+        int isXPressed = g_keyManager.TestKeysPressed(0x400);
+        if ((isAPressed | isXPressed) != 0) {
+            isConfirmed = 1;
         } else if (g_keyManager.TestKeysPressed(2) != 0) {
-            var35 = 1;
+            isCancelled = 1;
         }
-        if (var34 != 0) {
+        if (isConfirmed != 0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            unsigned int var44 = 1000;
-            for (int var45 = 3; var45 >= 0; var45--) {
-                arg0->unknown_5a0_ += var44 * arg0->unknown_4ef_[var45];
-                var44 *= 10;
+            unsigned int confirmedPlaceValue = 1000;
+            for (int i = 3; i >= 0; i--) {
+                bank->goldAmount_5a0_ += confirmedPlaceValue * bank->digits_4ef_[i];
+                confirmedPlaceValue *= 10;
             }
-            DisableTouchMenuCursor_0205cf10(arg0->unknown_e4_);
-            DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)arg0->unknown_e4_);
-            arg0->unknown_4e9_ = 0;
-            return arg0->unknown_5a0_ == 0 ? -2 : 0;
+            DisableTouchMenuCursor_0205cf10(bank->windowManager_e4_);
+            DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)bank->windowManager_e4_);
+            bank->inputStep_4e9_ = 0;
+            return bank->goldAmount_5a0_ == 0 ? -2 : 0;
         }
-        if (var35 != 0) {
-            DisableTouchMenuCursor_0205cf10(arg0->unknown_e4_);
-            DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)arg0->unknown_e4_);
-            arg0->unknown_4e9_ = 0;
+        if (isCancelled != 0) {
+            DisableTouchMenuCursor_0205cf10(bank->windowManager_e4_);
+            DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)bank->windowManager_e4_);
+            bank->inputStep_4e9_ = 0;
             return -2;
         }
     }

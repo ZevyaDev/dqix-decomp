@@ -41,7 +41,7 @@ struct TextWindow_0205d0e0;
 struct TextWindowManager_0205d81c;
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 
-extern "C" void func_ov003_02169d10(void* arg0, void* arg1, int arg2);
+extern "C" void BuildBankAmountText_ov003_02169d10(void* bank, void* buffer, int hasFrame);
 #if !defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov003_02169c3c(char* arg0) {
     arg0[Enum_ov003_02169c3c_1262] = 3;
 
     memset(*(void**)(arg0 + 0x7c), 0, Enum_ov003_02169c3c_2400);
-    func_ov003_02169d10(arg0, *(void**)(arg0 + 0x7c), 0);
+    BuildBankAmountText_ov003_02169d10(arg0, *(void**)(arg0 + 0x7c), 0);
 #if defined(jpn)
     OpenTextWindow_0205d304(arg0 + Enum_ov003_02169c3c_228, *(void**)(arg0 + 0x7c), 0, 0, 0, 1, 0);
 #else

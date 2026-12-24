@@ -56,7 +56,7 @@ extern "C" int UpdateSaveProgress_020aad1c(void* progress, void* scratchBuffer, 
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void func_020939dc(void* arg0);
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
-extern "C" void func_ov017_021c35ac(void);
+extern "C" void StartLocalWirelessHosting_ov017_021c35ac(void);
 
 // USA: func_ov003_02165278
 extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         }
         BackgroundLoader::RemoveLockGlobal();
     } else if (var2 == 0x10) {
-        func_ov017_021c35ac();
+        StartLocalWirelessHosting_ov017_021c35ac();
         func_020939dc(var1);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var0, 0x20);
         arg0->unknown_484_ = 0x1b;

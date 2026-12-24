@@ -7,7 +7,7 @@
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" void func_ov017_021c812c(int arg0, int arg1);
+extern "C" void SendCombatantCellsOrRequest_ov017_021c812c(int recipientIndex, int isRequest);
 extern "C" void SetCombatantCell_02049390(unsigned char* combatant, unsigned char cell);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021c82bc(int arg0, struct Struct_ov017_021c82bc* 
     signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
     if (arg1->unknown_4_0_ != var0) return;
     if (arg1->unknown_4_4_) {
-        func_ov017_021c812c((unsigned char)arg0, 0);
+        SendCombatantCellsOrRequest_ov017_021c812c((unsigned char)arg0, 0);
         return;
     }
 

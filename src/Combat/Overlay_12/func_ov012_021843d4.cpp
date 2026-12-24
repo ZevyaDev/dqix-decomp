@@ -11,7 +11,7 @@ struct TextWindowManager_0205cfd4;
 struct BGLayer_02020cb8;
 
 extern "C" void SaveMainBGControl_02074af4(void* save);
-extern "C" void func_ov023_021e7220(void* arg0, int arg1);
+extern "C" void InitPlayerInfoPanel_ov023_021e7220(void* panel, int page);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
     arg0->allocators_20_[5].ResetAllocatorPointer();
     arg0->allocators_20_[6].ResetAllocatorPointer();
 #endif
-    func_ov023_021e7220(arg0->unknown_d28_, 2);
+    InitPlayerInfoPanel_ov023_021e7220(arg0->unknown_d28_, 2);
     ResetStringList_020727d8((StringList_020727d8*)arg0->unknown_133c_);
     ((StringList*)((StringTable_0201099c_14*)arg0->unknown_1344_))->Reset();
     arg0->pSpriteSet_135c_ = 0;

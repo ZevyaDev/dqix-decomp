@@ -18,7 +18,7 @@ struct BGLayer_02020cb8_3;
 struct Struct_ov003_0217c7a0
 {
     char unknown_0_[0x10];
-    Vector3i unknown_10_;
+    Vector3i target_10_;
 };
 
 struct Struct_02000c9c_89
@@ -28,22 +28,22 @@ struct Struct_02000c9c_89
 
 struct Struct_ov003_0217c7a0_2
 {
-    SafeAllocator* unknown_0_;
-    SafeAllocator unknown_4_;
-    SafeAllocator unknown_18_;
-    SafeAllocator unknown_2c_;
-    Struct_02000c9c_89 unknown_40_;
-    Struct_02000c9c_89 unknown_60_;
+    SafeAllocator* pParentAllocator_0_;
+    SafeAllocator modelAllocator_4_;
+    SafeAllocator subBGAllocator_18_;
+    SafeAllocator mainBGAllocator_2c_;
+    Struct_02000c9c_89 subBGLayer_40_;
+    Struct_02000c9c_89 mainBGLayer_60_;
     char unknown_80_[0x130 - 0x80];
-    int unknown_130_;
-    int unknown_134_;
-    int unknown_138_;
+    int modelLoadTaskId_130_;
+    int enemyAppearanceBGLoadTaskId_134_;
+    int scriptBGLoadTaskId_138_;
     char unknown_13c_[0x141 - 0x13c];
-    signed char unknown_141_;
+    signed char step_141_;
     char unknown_142_;
-    unsigned char unknown_143_;
-    Vector3i unknown_144_;
-    int unknown_150_[3];
+    unsigned char isFinished_143_;
+    Vector3i savedCameraTarget_144_;
+    int savedCameraOrbit_150_[3];
 };
 
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
@@ -53,68 +53,68 @@ extern "C" void RestoreSavedFollowCameraAngle_020a2744(char* camera);
 extern "C" int func_ov003_0217c2a0(int arg0);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
-// USA: func_ov003_0217c7a0
-extern "C" ARM void func_ov003_0217c7a0(Struct_ov003_0217c7a0_2* arg0)
+// USA: EndEnemyAppearance_ov003_0217c7a0
+extern "C" ARM void EndEnemyAppearance_ov003_0217c7a0(Struct_ov003_0217c7a0_2* legacyBossMapGift)
 {
-    GameResources* var0 = GetGameResources();
-    if (arg0->unknown_141_ == 0)
+    GameResources* gameResources = GetGameResources();
+    if (legacyBossMapGift->step_141_ == 0)
     {
-        SetBrightness(var0, -16, 0x3c);
-        arg0->unknown_141_++;
+        SetBrightness(gameResources, -16, 0x3c);
+        legacyBossMapGift->step_141_++;
     }
-    else if (arg0->unknown_141_ == 1)
+    else if (legacyBossMapGift->step_141_ == 1)
     {
-        if (IsBrightnessTransitionActive(var0))
+        if (IsBrightnessTransitionActive(gameResources))
             return;
 
-        GameState* var1 = GameState::GetInstance();
-        void* var2;
+        GameState* gameState = GameState::GetInstance();
+        void* block;
 
-        var2 = arg0->unknown_4_.GetSignedAllocator();
-        if (var2)
+        block = legacyBossMapGift->modelAllocator_4_.GetSignedAllocator();
+        if (block)
         {
-            arg0->unknown_4_.Destroy();
-            arg0->unknown_0_->Free(var2);
+            legacyBossMapGift->modelAllocator_4_.Destroy();
+            legacyBossMapGift->pParentAllocator_0_->Free(block);
         }
-        var2 = arg0->unknown_18_.GetSignedAllocator();
-        if (var2)
+        block = legacyBossMapGift->subBGAllocator_18_.GetSignedAllocator();
+        if (block)
         {
-            arg0->unknown_18_.Destroy();
-            arg0->unknown_0_->Free(var2);
+            legacyBossMapGift->subBGAllocator_18_.Destroy();
+            legacyBossMapGift->pParentAllocator_0_->Free(block);
         }
-        var2 = arg0->unknown_2c_.GetSignedAllocator();
-        if (var2)
+        block = legacyBossMapGift->mainBGAllocator_2c_.GetSignedAllocator();
+        if (block)
         {
-            arg0->unknown_2c_.Destroy();
-            arg0->unknown_0_->Free(var2);
+            legacyBossMapGift->mainBGAllocator_2c_.Destroy();
+            legacyBossMapGift->pParentAllocator_0_->Free(block);
         }
 
-        BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-        var3->RemoveTask(arg0->unknown_130_);
-        arg0->unknown_130_ = -1;
-        var3->RemoveTask(arg0->unknown_134_);
-        arg0->unknown_134_ = -1;
-        var3->RemoveTask(arg0->unknown_138_);
-        arg0->unknown_138_ = -1;
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        backgroundLoader->RemoveTask(legacyBossMapGift->modelLoadTaskId_130_);
+        legacyBossMapGift->modelLoadTaskId_130_ = -1;
+        backgroundLoader->RemoveTask(legacyBossMapGift->enemyAppearanceBGLoadTaskId_134_);
+        legacyBossMapGift->enemyAppearanceBGLoadTaskId_134_ = -1;
+        backgroundLoader->RemoveTask(legacyBossMapGift->scriptBGLoadTaskId_138_);
+        legacyBossMapGift->scriptBGLoadTaskId_138_ = -1;
 
-        ((BGLayer*)((BGLayer_0204b010*)&arg0->unknown_40_))->PrepareIndexBuffer((void*)(0));
-        ((BGLayer*)(&arg0->unknown_40_))->CleanIndexBufferCache((const void*)(0));
-        ((BGLayer*)(&arg0->unknown_40_))->UploadIndexBuffer((const void*)(0));
-        ((BGLayer*)((BGLayer_02020cb8_3*)&arg0->unknown_40_))->MaybeDestroy();
-        ((BGLayer*)((BGLayer_0204b010*)&arg0->unknown_60_))->PrepareIndexBuffer((void*)(0));
-        ((BGLayer*)(&arg0->unknown_60_))->CleanIndexBufferCache((const void*)(0));
-        ((BGLayer*)(&arg0->unknown_60_))->UploadIndexBuffer((const void*)(0));
-        ((BGLayer*)((BGLayer_02020cb8_3*)&arg0->unknown_60_))->MaybeDestroy();
+        ((BGLayer*)((BGLayer_0204b010*)&legacyBossMapGift->subBGLayer_40_))->PrepareIndexBuffer((void*)(0));
+        ((BGLayer*)(&legacyBossMapGift->subBGLayer_40_))->CleanIndexBufferCache((const void*)(0));
+        ((BGLayer*)(&legacyBossMapGift->subBGLayer_40_))->UploadIndexBuffer((const void*)(0));
+        ((BGLayer*)((BGLayer_02020cb8_3*)&legacyBossMapGift->subBGLayer_40_))->MaybeDestroy();
+        ((BGLayer*)((BGLayer_0204b010*)&legacyBossMapGift->mainBGLayer_60_))->PrepareIndexBuffer((void*)(0));
+        ((BGLayer*)(&legacyBossMapGift->mainBGLayer_60_))->CleanIndexBufferCache((const void*)(0));
+        ((BGLayer*)(&legacyBossMapGift->mainBGLayer_60_))->UploadIndexBuffer((const void*)(0));
+        ((BGLayer*)((BGLayer_02020cb8_3*)&legacyBossMapGift->mainBGLayer_60_))->MaybeDestroy();
 
         Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
-        Struct_ov003_0217c7a0* var4 = (Struct_ov003_0217c7a0*)func_020100bc(var1);
-        var4->unknown_10_ = arg0->unknown_144_;
-        SetCameraOrbitFromArray_0202e694(var4, arg0->unknown_150_);
-        EnableCameraFollow_020a2794(var4);
-        RestoreSavedFollowCameraAngle_020a2744((char*)var4);
+        Struct_ov003_0217c7a0* camera = (Struct_ov003_0217c7a0*)func_020100bc(gameState);
+        camera->target_10_ = legacyBossMapGift->savedCameraTarget_144_;
+        SetCameraOrbitFromArray_0202e694(camera, legacyBossMapGift->savedCameraOrbit_150_);
+        EnableCameraFollow_020a2794(camera);
+        RestoreSavedFollowCameraAngle_020a2744((char*)camera);
         func_ov003_0217c2a0(0);
-        ClearGameObjectByIndex_0200fd48(var1, 0xa0);
-        arg0->unknown_143_ = 1;
+        ClearGameObjectByIndex_0200fd48(gameState, 0xa0);
+        legacyBossMapGift->isFinished_143_ = 1;
     }
 }
 

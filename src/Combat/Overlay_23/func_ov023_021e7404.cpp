@@ -12,93 +12,93 @@ extern "C" void func_ov023_021e71a0(struct Struct_ov023_021e71a0* arg0);
 class Struct_ov012_0218adac;
 extern "C" void func_ov023_021e7c58(Struct_ov012_0218adac* arg0, unsigned int arg1, int arg2);
 
-// USA: func_ov023_021e7404
-extern "C" ARM void func_ov023_021e7404(char* arg0, int arg1) {
+// USA: UpdatePlayerInfoPanel_ov023_021e7404
+extern "C" ARM void UpdatePlayerInfoPanel_ov023_021e7404(char* panel, int ticks) {
 #if defined(jpn)
  enum {Enum_ov023_021e7404_260=0x2c4, Enum_ov023_021e7404_29696=0x7000, Enum_ov023_021e7404_1552=0x606, Enum_ov023_021e7404_1550=0x604, Enum_ov023_021e7404_1553=0x607};
 #else
  enum {Enum_ov023_021e7404_260=0x104, Enum_ov023_021e7404_29696=0x7400, Enum_ov023_021e7404_1552=0x610, Enum_ov023_021e7404_1550=0x60e, Enum_ov023_021e7404_1553=0x611};
 #endif
-    int var0 = arg1;
-    if (var0 == 0) var0 = 1;
+    int elapsedTicks = ticks;
+    if (elapsedTicks == 0) elapsedTicks = 1;
 
-    if (*(int*)(arg0 + 0x5dc) == 0) {
+    if (*(int*)(panel + 0x5dc) == 0) {
         return;
     }
 
-    UpdateTextWindowManager_0205d0e0(arg0 + 0x78, var0);
+    UpdateTextWindowManager_0205d0e0(panel + 0x78, elapsedTicks);
     *(int*)0x4001010 = 0;
 
-    if (*(int*)(arg0 + 0x3c) == 0) {
-        void* var1 = GameState::GetInstance();
-        char* var2 = (char*)var1 + Enum_ov023_021e7404_260 + Enum_ov023_021e7404_29696;
-        int var3 = 0;
-        unsigned char var4 = *(unsigned char*)(arg0 + Enum_ov023_021e7404_1552);
+    if (*(int*)(panel + 0x3c) == 0) {
+        void* gameState = GameState::GetInstance();
+        char* recordsBase = (char*)gameState + Enum_ov023_021e7404_260 + Enum_ov023_021e7404_29696;
+        int isPlayTimeUnset = 0;
+        unsigned char previousMinutes = *(unsigned char*)(panel + Enum_ov023_021e7404_1552);
 
-        unsigned short var5;
-        unsigned char var6;
-        unsigned char var7;
-        var5 = 0;
-        var7 = 0;
-        var6 = 0;
+        unsigned short elapsedHours;
+        unsigned char elapsedSeconds;
+        unsigned char elapsedMinutes;
+        elapsedHours = 0;
+        elapsedMinutes = 0;
+        elapsedSeconds = 0;
 
-        if (*(unsigned short*)(arg0 + Enum_ov023_021e7404_1550) == 0 && *(unsigned char*)(arg0 + Enum_ov023_021e7404_1552) == 0) {
-            var3 = 1;
+        if (*(unsigned short*)(panel + Enum_ov023_021e7404_1550) == 0 && *(unsigned char*)(panel + Enum_ov023_021e7404_1552) == 0) {
+            isPlayTimeUnset = 1;
         }
 
-        var1 = GameState::GetInstance();
-        GetElapsedPlayTime_020103f0((struct GameState_020103f0*)var1, &var5, &var7, &var6);
+        gameState = GameState::GetInstance();
+        GetElapsedPlayTime_020103f0((struct GameState_020103f0*)gameState, &elapsedHours, &elapsedMinutes, &elapsedSeconds);
 
-        func_ov023_021e71a0((struct Struct_ov023_021e71a0*)(arg0 + Enum_ov023_021e7404_1550));
+        func_ov023_021e71a0((struct Struct_ov023_021e71a0*)(panel + Enum_ov023_021e7404_1550));
 
-        unsigned short var8 = *(unsigned short*)(var2 + 0x3c);
-        AddPlayTimeHours_020ac614((struct PlayTime_020ac4f8*)(arg0 + Enum_ov023_021e7404_1550), (unsigned short)(var8 + var5));
+        unsigned short savedHours = *(unsigned short*)(recordsBase + 0x3c);
+        AddPlayTimeHours_020ac614((struct PlayTime_020ac4f8*)(panel + Enum_ov023_021e7404_1550), (unsigned short)(savedHours + elapsedHours));
 
-        unsigned char var9 = *(unsigned char*)(var2 + 0x3e);
-        AddPlayTimeMinutes_020ac644((struct PlayTime_020ac4f8*)(arg0 + Enum_ov023_021e7404_1550), (unsigned char)(var9 + var7));
+        unsigned char savedMinutes = *(unsigned char*)(recordsBase + 0x3e);
+        AddPlayTimeMinutes_020ac644((struct PlayTime_020ac4f8*)(panel + Enum_ov023_021e7404_1550), (unsigned char)(savedMinutes + elapsedMinutes));
 
-        unsigned char var10 = *(unsigned char*)(var2 + 0x3f);
-        *(unsigned char*)(arg0 + Enum_ov023_021e7404_1553) = *(unsigned char*)(arg0 + Enum_ov023_021e7404_1553) + (unsigned char)(var10 + var6);
+        unsigned char savedSeconds = *(unsigned char*)(recordsBase + 0x3f);
+        *(unsigned char*)(panel + Enum_ov023_021e7404_1553) = *(unsigned char*)(panel + Enum_ov023_021e7404_1553) + (unsigned char)(savedSeconds + elapsedSeconds);
 
-        if (*(unsigned char*)(arg0 + Enum_ov023_021e7404_1553) > 0x3b) {
-            unsigned char var11 = *(unsigned char*)(arg0 + Enum_ov023_021e7404_1553) / 60;
+        if (*(unsigned char*)(panel + Enum_ov023_021e7404_1553) > 0x3b) {
+            unsigned char carriedMinutes = *(unsigned char*)(panel + Enum_ov023_021e7404_1553) / 60;
 
-            if (*(unsigned short*)(arg0 + Enum_ov023_021e7404_1550) == 0x270f) {
-                int var12 = *(unsigned char*)(arg0 + Enum_ov023_021e7404_1552) + var11;
-                if (var12 > 0x3b) {
-                    *(short*)(arg0 + Enum_ov023_021e7404_1550) = 0x270f;
-                    *(unsigned char*)(arg0 + Enum_ov023_021e7404_1552) = 0x3b;
-                    *(unsigned char*)(arg0 + Enum_ov023_021e7404_1553) = 0x3b;
+            if (*(unsigned short*)(panel + Enum_ov023_021e7404_1550) == 0x270f) {
+                int totalMinutes = *(unsigned char*)(panel + Enum_ov023_021e7404_1552) + carriedMinutes;
+                if (totalMinutes > 0x3b) {
+                    *(short*)(panel + Enum_ov023_021e7404_1550) = 0x270f;
+                    *(unsigned char*)(panel + Enum_ov023_021e7404_1552) = 0x3b;
+                    *(unsigned char*)(panel + Enum_ov023_021e7404_1553) = 0x3b;
                     goto afterMinuteCarry;
                 }
             }
 
-            AddPlayTimeMinutes_020ac644((struct PlayTime_020ac4f8*)(arg0 + Enum_ov023_021e7404_1550), var11);
-            *(unsigned char*)(arg0 + Enum_ov023_021e7404_1553) = *(unsigned char*)(arg0 + Enum_ov023_021e7404_1553) % 60;
+            AddPlayTimeMinutes_020ac644((struct PlayTime_020ac4f8*)(panel + Enum_ov023_021e7404_1550), carriedMinutes);
+            *(unsigned char*)(panel + Enum_ov023_021e7404_1553) = *(unsigned char*)(panel + Enum_ov023_021e7404_1553) % 60;
         }
 afterMinuteCarry:
 
-        int var13;
-        if (var3 != 0) {
-            var13 = 1;
+        int isRefreshNeeded;
+        if (isPlayTimeUnset != 0) {
+            isRefreshNeeded = 1;
         } else {
-            var13 = (var4 != *(unsigned char*)(arg0 + Enum_ov023_021e7404_1552)) ? 1 : 0;
+            isRefreshNeeded = (previousMinutes != *(unsigned char*)(panel + Enum_ov023_021e7404_1552)) ? 1 : 0;
         }
-        if (var13 != 0) {
-            func_ov023_021e7c58((Struct_ov012_0218adac*)arg0, 0, 0);
+        if (isRefreshNeeded != 0) {
+            func_ov023_021e7c58((Struct_ov012_0218adac*)panel, 0, 0);
         }
     }
 
-    *(int*)(arg0 + 0x5e8) = *(int*)(arg0 + 0x5e8) - (var0 << 11);
-    *(int*)(arg0 + 0x5ec) = *(int*)(arg0 + 0x5ec) + (var0 << 11);
+    *(int*)(panel + 0x5e8) = *(int*)(panel + 0x5e8) - (elapsedTicks << 11);
+    *(int*)(panel + 0x5ec) = *(int*)(panel + 0x5ec) + (elapsedTicks << 11);
 
-    if (*(int*)(arg0 + 0x5e8) < -0x100000) {
-        *(int*)(arg0 + 0x5e8) += 0x100000;
+    if (*(int*)(panel + 0x5e8) < -0x100000) {
+        *(int*)(panel + 0x5e8) += 0x100000;
     }
-    if (*(int*)(arg0 + 0x5ec) > 0x100000) {
-        *(int*)(arg0 + 0x5ec) = *(int*)(arg0 + 0x5ec) - 0x100000;
+    if (*(int*)(panel + 0x5ec) > 0x100000) {
+        *(int*)(panel + 0x5ec) = *(int*)(panel + 0x5ec) - 0x100000;
     }
 
-    int var14 = *(int*)(arg0 + 0x5ec) >> 12;
-    *(int*)0x4001014 = ((*(int*)(arg0 + 0x5e8) >> 12) & 0x1ff) | ((0x1ff << 16) & (var14 << 16));
+    int scrollY = *(int*)(panel + 0x5ec) >> 12;
+    *(int*)0x4001014 = ((*(int*)(panel + 0x5e8) >> 12) & 0x1ff) | ((0x1ff << 16) & (scrollY << 16));
 }

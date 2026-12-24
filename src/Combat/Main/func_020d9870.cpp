@@ -36,81 +36,81 @@ extern "C" void StartEvac_ov017_021ab860(short userObjectIndex, int isWholeParty
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_020d9ab0(void* arg0);
+extern "C" void EndEvacOfferTask_020d9ab0(void* task);
 extern "C" int func_0201b5d8(int arg0);
 
 struct Struct_020d9870 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_[0x8 - 0x2];
-    unsigned char unknown_8_;
+    unsigned char step_8_;
 };
 
-// USA: func_020d9870
-extern "C" ARM void func_020d9870(struct Struct_020d9870* arg0) {
+// USA: UpdateEvacOfferTask_020d9870
+extern "C" ARM void UpdateEvacOfferTask_020d9870(struct Struct_020d9870* task) {
 #if defined(jpn)
     enum { Enum_020d9870_6578 = 0x17e2, Enum_020d9870_2456 = 0x868 };
 #else
     enum { Enum_020d9870_6578 = 0x19b2, Enum_020d9870_2456 = 0x998 };
 #endif
-    GameState* var0 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
     GetGameResources();
-    void* var1 = var0->GetUnknownGameObject();
-    void* var2 = GetMessageWindow_020421a0();
-    FontLoader_0208cb08* var3 = GetFontLoader_02094a00();
-    void* var4 = func_0202ae18();
-    char* var5 = GetFollowCamera_020100f8((char*)var0);
-    unsigned short* var6 = GetZone3D_02012fe4();
+    void* currentLeader = gameState->GetUnknownGameObject();
+    void* messageWindow = GetMessageWindow_020421a0();
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    void* wireless = func_0202ae18();
+    char* camera = GetFollowCamera_020100f8((char*)gameState);
+    unsigned short* zone = GetZone3D_02012fe4();
 
     if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-        func_020d9a58(arg0);
+        func_020d9a58(task);
         return;
     }
 
-    if (arg0->unknown_8_ == 0) {
-        if (IsLocalWirelessOn_0202b7d8((int*)var4) != 0 && IsNotLocalWirelessGuest_0202c508(var4) != 0) {
+    if (task->step_8_ == 0) {
+        if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0 && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
             func_ov017_021cf730(-1, 0);
         }
-        DisableCameraTurning_020a27b8((unsigned char*)var5);
-        arg0->unknown_8_ = 1;
-    } else if (arg0->unknown_8_ == 1) {
-        RequestSingleFontLoad_02094b30(var3, 0x20e, 0);
-        arg0->unknown_8_ = 2;
-    } else if (arg0->unknown_8_ == 2) {
-        if (UpdateFontLoad_02094b4c(var3) != 0) {
-            arg0->unknown_8_ = 3;
+        DisableCameraTurning_020a27b8((unsigned char*)camera);
+        task->step_8_ = 1;
+    } else if (task->step_8_ == 1) {
+        RequestSingleFontLoad_02094b30(fontLoader, 0x20e, 0);
+        task->step_8_ = 2;
+    } else if (task->step_8_ == 2) {
+        if (UpdateFontLoad_02094b4c(fontLoader) != 0) {
+            task->step_8_ = 3;
         }
-    } else if (arg0->unknown_8_ == 3) {
-        if (var1 != NULL) {
-            StopGesture_020531f0(var1);
-            DisablePlayerControl_020397cc((Struct_02018300_3*)var1, 1);
+    } else if (task->step_8_ == 3) {
+        if (currentLeader != NULL) {
+            StopGesture_020531f0(currentLeader);
+            DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         }
         func_020e11a4();
-        ClearMessageParams_02046380(var2);
+        ClearMessageParams_02046380(messageWindow);
 #if defined(jpn)
-        StartMessage_0204500c(var2, &data_020f29cc, 0);
+        StartMessage_0204500c(messageWindow, &data_020f29cc, 0);
 #else
-        StartMessage_0204500c(var2, (void*)((int)GetGameString((eGameString)(0x3e))), 0, 0xe3);
+        StartMessage_0204500c(messageWindow, (void*)((int)GetGameString((eGameString)(0x3e))), 0, 0xe3);
 #endif
-        *(unsigned char*)((char*)var2 + Enum_020d9870_6578) = 0;
-        *(int*)((char*)var2 + Enum_020d9870_2456) = 1;
-        arg0->unknown_8_ = 4;
-    } else if (arg0->unknown_8_ == 4) {
-        if (*(int*)((char*)var2 + Enum_020d9870_2456) == 0) {
-            if (GetMessageChoice_020457e0(var2) == 0) {
-                StartEvac_ov017_021ab860(*(short*)((char*)var1 + 4), 1);
+        *(unsigned char*)((char*)messageWindow + Enum_020d9870_6578) = 0;
+        *(int*)((char*)messageWindow + Enum_020d9870_2456) = 1;
+        task->step_8_ = 4;
+    } else if (task->step_8_ == 4) {
+        if (*(int*)((char*)messageWindow + Enum_020d9870_2456) == 0) {
+            if (GetMessageChoice_020457e0(messageWindow) == 0) {
+                StartEvac_ov017_021ab860(*(short*)((char*)currentLeader + 4), 1);
                 DisableInputForDuration_020e1154((void*)0xbb8);
             }
-            ResetMessageWindow_02043204((char*)var2);
-            arg0->unknown_8_ = 5;
+            ResetMessageWindow_02043204((char*)messageWindow);
+            task->step_8_ = 5;
         }
-    } else if (arg0->unknown_8_ == 5) {
-        EnablePlayerControl_020397c0(var1);
-        func_020d9ab0(arg0);
+    } else if (task->step_8_ == 5) {
+        EnablePlayerControl_020397c0(currentLeader);
+        EndEvacOfferTask_020d9ab0(task);
     }
 
-    if (func_0201b5d8(*var6) != 0) {
+    if (func_0201b5d8(*zone) != 0) {
         return;
     }
-    func_020d9ab0(arg0);
+    EndEvacOfferTask_020d9ab0(task);
 }

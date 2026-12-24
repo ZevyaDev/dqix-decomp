@@ -24,7 +24,7 @@ struct Struct_0203dd10;
 
 struct Struct_ov001_02155dd0 {
     char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short state_a_;
 };
 
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
@@ -67,127 +67,127 @@ extern char gMusicManager_02109bf4[];
 
 #define REG_DISPSTAT_304 (*(volatile unsigned short*)0x04000304)
 
-// USA: func_ov001_02155dd0
-extern "C" ARM unsigned short func_ov001_02155dd0(Struct_ov001_02155dd0* arg0) {
-    GameResources* var0 = GetGameResources();
-    if (IsBrightnessTransitionActive(var0)) {
-        return arg0->unknown_a_;
+// USA: UpdateEventHostLostState_ov001_02155dd0
+extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov001_02155dd0* eventTask) {
+    GameResources* gameResources = GetGameResources();
+    if (IsBrightnessTransitionActive(gameResources)) {
+        return eventTask->state_a_;
     }
 
-        BackgroundLoader* var1;
-        char* var2;
-        GameObject* var3;
-        int var4;
-        int* var5;
-        GameResources* var6;
-        Zone3D* var7;
-        int var8;
-        int var9;
-        char* var10;
-        GameState* var11;
+        BackgroundLoader* backgroundLoader;
+        char* messageWindow;
+        GameObject* object;
+        int i;
+        int* zoneAndSavedCamera;
+        GameResources* resources;
+        Zone3D* zone;
+        int npcIndex;
+        int eventObjectOffset;
+        char* camera;
+        GameState* gameState;
 
-    var11 = GameState::GetInstance();
-    var10 = GetFollowCamera_020100f8((char*)var11);
-    var6 = GetGameResources();
-    var7 = (Zone3D*)GetZone3D_02012fe4();
-    var2 = GetMessageWindow_020421a0();
-    var1 = BackgroundLoader::GetInstance();
-    var5 = (int*)GetZoneAndSavedCamera_02010768(var11);
+    gameState = GameState::GetInstance();
+    camera = GetFollowCamera_020100f8((char*)gameState);
+    resources = GetGameResources();
+    zone = (Zone3D*)GetZone3D_02012fe4();
+    messageWindow = GetMessageWindow_020421a0();
+    backgroundLoader = BackgroundLoader::GetInstance();
+    zoneAndSavedCamera = (int*)GetZoneAndSavedCamera_02010768(gameState);
 
-    for (var4 = 0; var4 < 4; var4++) {
-        var3 = var11->GetMaybeWanderingMonsterByIndex(var4);
-        if (var3 != 0) {
-            var3->obj3D_.RemoveAnimationPackageByID(3);
-            unsigned short var12 = var7->currentZoneID_;
-            if (var12 == var3->obj3D_.GetField06()) {
-                var3->obj3D_.MakeVisible();
+    for (i = 0; i < 4; i++) {
+        object = gameState->GetMaybeWanderingMonsterByIndex(i);
+        if (object != 0) {
+            object->obj3D_.RemoveAnimationPackageByID(3);
+            unsigned short currentZoneId = zone->currentZoneID_;
+            if (currentZoneId == object->obj3D_.GetField06()) {
+                object->obj3D_.MakeVisible();
             }
-            SetMotion_02033b88((Struct_02010604*)var3, 0);
+            SetMotion_02033b88((Struct_02010604*)object, 0);
         }
     }
 
-    for (var9 = 0; var9 < 0x20; var9++) {
-        var3 = var11->GetGameObjectByIndex(var9 + 0xa0);
-        if (var3 != 0) {
-            var3->obj3D_.Destroy();
-            ClearGameObjectByIndex_0200fd48(var11, var9 + 0xa0);
+    for (eventObjectOffset = 0; eventObjectOffset < 0x20; eventObjectOffset++) {
+        object = gameState->GetGameObjectByIndex(eventObjectOffset + 0xa0);
+        if (object != 0) {
+            object->obj3D_.Destroy();
+            ClearGameObjectByIndex_0200fd48(gameState, eventObjectOffset + 0xa0);
         }
     }
 
-    if (var5[1] != 0) {
-        if (GetFollowCamera_020100f8((char*)var11) == 0) {
-            SetCamera_020100c4(var11, var5[1]);
-            var10 = GetFollowCamera_020100f8((char*)var11);
+    if (zoneAndSavedCamera[1] != 0) {
+        if (GetFollowCamera_020100f8((char*)gameState) == 0) {
+            SetCamera_020100c4(gameState, zoneAndSavedCamera[1]);
+            camera = GetFollowCamera_020100f8((char*)gameState);
         }
     }
 
-    void* var13 = GetNPCManager_0203cf4c();
-    char var14[16];
-    const char* var15;
-    char* var16;
+    void* npcManager = GetNPCManager_0203cf4c();
+    char spriteFileNameBuffer[16];
+    const char* spriteFileNameFormat;
+    char* spriteFileName;
 
-    var8 = 0;
-    var16 = var14;
-    var15 = data_ov001_02164c4a;
-    for (; var8 < 0x20; var8++) {
-        int* var17 = (int*)GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)var13, var8);
-        if (var17 != 0) {
-            unsigned char* var18 = (unsigned char*)GetNPCData_02040528(var17);
-            if (var18[2] == 3) {
-                Struct_0204039c* var19 = (Struct_0204039c*)func_0203d004(var13);
+    npcIndex = 0;
+    spriteFileName = spriteFileNameBuffer;
+    spriteFileNameFormat = data_ov001_02164c4a;
+    for (; npcIndex < 0x20; npcIndex++) {
+        int* npc = (int*)GetNPCByIndex_0203dce4((NPCManager_0203dce4_2*)npcManager, npcIndex);
+        if (npc != 0) {
+            unsigned char* npcData = (unsigned char*)GetNPCData_02040528(npc);
+            if (npcData[2] == 3) {
+                Struct_0204039c* spriteCache = (Struct_0204039c*)func_0203d004(npcManager);
 #if defined(jpn)
-                sprintf(var16, var15, var18 + 0x10);
+                sprintf(spriteFileName, spriteFileNameFormat, npcData + 0x10);
 #else
-                sprintf(var16, var15, var18 + 4);
+                sprintf(spriteFileName, spriteFileNameFormat, npcData + 4);
 #endif
-                int var20 = FindNPCSpriteSlotByName_02040404((NPCSpriteCache_0204027c_2*)var19, var16);
-                func_0204039c(var19, var20);
-                func_02040504(var17);
-                SetNPCByIndex_0203dd10((Struct_0203dd10*)var13, var8, 0);
+                int spriteSlotIndex = FindNPCSpriteSlotByName_02040404((NPCSpriteCache_0204027c_2*)spriteCache, spriteFileName);
+                func_0204039c(spriteCache, spriteSlotIndex);
+                func_02040504(npc);
+                SetNPCByIndex_0203dd10((Struct_0203dd10*)npcManager, npcIndex, 0);
             }
         }
     }
 
-    ResetMessageWindow_02043204(var2);
-    CloseMessageWindow_02043124(var2);
-    ClearFlags04(var6, 8);
+    ResetMessageWindow_02043204(messageWindow);
+    CloseMessageWindow_02043124(messageWindow);
+    ClearFlags04(resources, 8);
     if (func_0203adfc(gSoundEffectManager_02108760, 0) != 0) {
         StopStream_0203ad88(gMusicManager_02109bf4, 0, 0);
     }
-    ClearFlags04(var6, 0x2000);
-    SetCameraRoll_0202e874((unsigned char*)var10, 0);
-    func_0202f0c4(var10, 0xf000, 0);
+    ClearFlags04(resources, 0x2000);
+    SetCameraRoll_0202e874((unsigned char*)camera, 0);
+    func_0202f0c4(camera, 0xf000, 0);
     StartColorFadeToClear_020708c8((Struct_020708c8*)GetColorFade_020704fc(), 0);
-    var1->MaybeReset();
+    backgroundLoader->MaybeReset();
 
     REG_DISPSTAT_304 &= ~0x8000;
-    if (TestFlags00(var6, 0x1000) != 0) {
+    if (TestFlags00(resources, 0x1000) != 0) {
 #if !defined(jpn)
         func_0209c278(gMusicManager_02109bf4);
         OpenMusicArchive_0209c290(gMusicManager_02109bf4);
         LoadSoundEffectSet_0205ea20(gSoundEffectManager_02108760, 0x64);
 #endif
-        ClearFlags00((GameResources*)var6, 0x1000);
+        ClearFlags00((GameResources*)resources, 0x1000);
         func_ov028_021d9714();
         PopSubOverlay_020a1f4c(1);
     }
 
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
 
-    void* var21 = func_0205ec34();
-    BMDJStruct_02013454* var22 = GetBMDJStructByIndex_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
-    BMDJEntry_02016874_2* var23;
-    int var24 = var22->unknown_4_.entryCount_10_;
-    if (var22 != 0) {
-        for (int var25 = 0; var25 < var24; var25++) {
-            var23 = &var22->pEntries_44_[var25];
-            if (func_0206dfb0((int)var21, (unsigned char*)((char*)var21 + 0x45b), var25 & 0xff) != 0) {
-                if (var23 != 0) {
-                    var23->flags_2_ &= ~4;
+    void* flagManager = func_0205ec34();
+    BMDJStruct_02013454* bmdj = GetBMDJStructByIndex_020196fc((Zone3D*)GetZone3D_02012fe4(), 0);
+    BMDJEntry_02016874_2* entry;
+    int entryCount = bmdj->unknown_4_.entryCount_10_;
+    if (bmdj != 0) {
+        for (int j = 0; j < entryCount; j++) {
+            entry = &bmdj->pEntries_44_[j];
+            if (func_0206dfb0((int)flagManager, (unsigned char*)((char*)flagManager + 0x45b), j & 0xff) != 0) {
+                if (entry != 0) {
+                    entry->flags_2_ &= ~4;
                 }
             } else {
-                if (var23 != 0) {
-                    var23->flags_2_ |= 4;
+                if (entry != 0) {
+                    entry->flags_2_ |= 4;
                 }
             }
         }

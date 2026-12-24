@@ -14,8 +14,8 @@ enum { Enum_0201bdac_1788 = 0x6fc, Enum_0201bdac_1860 = 0x744, Enum_0201bdac_292
 #define func_0202ae18 func_0202a9d0
 #endif
 
-extern "C" void func_ov017_021a9bc4(void* arg0, int arg1);
-extern "C" void func_ov017_021a9a9c(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void* task, int triggerConditionValue);
+extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void* task, int mapType, int qualityOrLegacyBossID, int seedOrLegacyBossLevel, int mapLocation);
 extern "C" void func_ov017_021aa4cc(void* arg0, int arg1);
 extern "C" void* func_0202ae18(void);
 extern "C" void ApplyEventFlagsToMap_020ae53c(int isSendAllowed);
@@ -52,12 +52,12 @@ extern "C" ARM void RunPendingZoneRequests_0201bdac(unsigned char* zone) {
         struct GrottoStruct* grotto = gameState->GetGrottoStruct();
         grotto->unknown_9 = 2;
         QueueNode_0201bdac* treasureMapTask = *(QueueNode_0201bdac**)(gameResources + 0x3000 + Enum_0201bdac_2920);
-        func_ov017_021a9bc4(treasureMapTask, 0);
+        ResetTreasureMapRewardTask_ov017_021a9bc4(treasureMapTask, 0);
         int mapLocation = 0;
         int mapType = *(zone + 0x2000 + Enum_0201bdac_1861);
         int qualityOrLegacyBossID = *(zone + 0x2000 + Enum_0201bdac_1862);
         int seedOrLegacyBossLevel = *(unsigned short*)(zone + 0x2700 + Enum_0201bdac_72);
-        func_ov017_021a9a9c(treasureMapTask, mapType, qualityOrLegacyBossID, seedOrLegacyBossLevel, mapLocation);
+        GenerateTreasureMapReward_ov017_021a9a9c(treasureMapTask, mapType, qualityOrLegacyBossID, seedOrLegacyBossLevel, mapLocation);
         AppendToQueue_020469b4(queue, treasureMapTask);
         *(zone + 0x2000 + Enum_0201bdac_1860) &= ~1;
         return;

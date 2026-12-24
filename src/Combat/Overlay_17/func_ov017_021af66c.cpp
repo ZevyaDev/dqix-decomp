@@ -99,7 +99,7 @@ extern "C" void func_ov017_021bbae4(Struct_ov017_021af66c* arg0, int arg1, int a
 extern "C" void func_ov017_0219577c(int arg0, int arg1, int arg2);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
 extern "C" void* func_ov017_021b8468(Struct_ov017_021af66c* arg0);
-extern "C" void func_ov017_021afb8c(Struct_ov017_021af66c_4* arg0, unsigned char* arg1);
+extern "C" void OpenPlayerConnectingWindow_ov017_021afb8c(Struct_ov017_021af66c_4* joinTask, unsigned char* joiningPlayerName);
 extern "C" void func_ov017_0218b5c0(int arg0, int arg1);
 
 extern "C" void* func_020d6c00();
@@ -202,7 +202,7 @@ extern "C" ARM void UpdatePlayerJoinTask_ov017_021af66c(Struct_ov017_021af66c_4*
             void* battleScene = func_ov017_021b8468(battleManager);
             if (battleScene != 0) {
                 func_ov000_02163b14(battleScene, (void*)departedPlayerIndex);
-                func_ov017_021afb8c(task, task->joiningPlayerName_e_);
+                OpenPlayerConnectingWindow_ov017_021afb8c(task, task->joiningPlayerName_e_);
             }
         }
     }

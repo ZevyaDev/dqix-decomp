@@ -58,7 +58,7 @@ struct Struct_ov017_021986fc;
 extern "C" void func_ov017_021ae800(Struct_ov017_021986fc*);
 struct Struct_ov003_02164400;
 extern "C" void func_ov017_021aeedc(Struct_ov003_02164400*);
-extern "C" void func_ov017_021af59c(void* arg0);
+extern "C" void ResetPlayerJoinTask_ov017_021af59c(void* task);
 struct Struct_ov003_021638e4_2;
 extern "C" void func_ov017_021b11b0(Struct_ov003_021638e4_2*);
 struct Struct_ov017_021c0334;
@@ -76,7 +76,7 @@ struct Struct_ov017_021b61e4;
 extern "C" void func_ov017_021b61e4(Struct_ov017_021b61e4*);
 extern "C" void ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
 extern "C" void ResetGrottoDiscoveryTask_ov017_021be0a0(unsigned char*);
-extern "C" void func_ov017_021a9bc4(void* arg0, int arg1);
+extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void* task, int triggerConditionValue);
 extern "C" void ResetGrottoPopupTask_ov017_021beba4(char*);
 struct Struct_ov017_021befe4;
 extern "C" void func_ov017_021befe4(Struct_ov017_021befe4*);
@@ -264,7 +264,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_ov017_021adc58((unsigned char*)(*(void**)(resourcesBase + R(0x3904, (0x3000 + 0xb24)))));
     func_ov017_021ae800((Struct_ov017_021986fc*)(*(void**)(resourcesBase + R(0x3908, (0x3000 + 0xb28)))));
     func_ov017_021aeedc((Struct_ov003_02164400*)(*(void**)(resourcesBase + R(0x390c, (0x3000 + 0xb2c)))));
-    func_ov017_021af59c(*(void**)(resourcesBase + R(0x3910, (0x3000 + 0xb30))));
+    ResetPlayerJoinTask_ov017_021af59c(*(void**)(resourcesBase + R(0x3910, (0x3000 + 0xb30))));
     func_ov017_021b11b0((Struct_ov003_021638e4_2*)(*(void**)(resourcesBase + R(0x3914, (0x3000 + 0xb34)))));
     func_ov017_021c0334((Struct_ov017_021c0334*)(*(void**)(resourcesBase + R(0x3918, (0x3000 + 0xb38)))));
     InitBattleRecordsTask_ov017_021c0760((unsigned char*)(*(void**)(resourcesBase + R(0x391c, (0x3000 + 0xb3c)))), 1);
@@ -288,7 +288,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_ov017_021b61e4((Struct_ov017_021b61e4*)(*(void**)(resourcesBase + R(0x393c, (0x3000 + 0xb5c)))));
     ResetWingsAndHaloTask_ov017_021bdbf0((unsigned char*)(*(void**)(resourcesBase + R(0x3940, (0x3000 + 0xb60)))));
     ResetGrottoDiscoveryTask_ov017_021be0a0((unsigned char*)(*(void**)(resourcesBase + R(0x3944, (0x3000 + 0xb64)))));
-    func_ov017_021a9bc4(*(void**)(resourcesBase + R(0x3948, (0x3000 + 0xb68))), 0);
+    ResetTreasureMapRewardTask_ov017_021a9bc4(*(void**)(resourcesBase + R(0x3948, (0x3000 + 0xb68))), 0);
     ResetGrottoPopupTask_ov017_021beba4((char*)(*(void**)(resourcesBase + R(0x394c, (0x3000 + 0xb6c)))));
     func_ov017_021befe4((Struct_ov017_021befe4*)(*(void**)(resourcesBase + R(0x3950, (0x3000 + 0xb70)))));
 

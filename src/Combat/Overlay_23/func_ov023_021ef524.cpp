@@ -20,11 +20,11 @@ struct StringList_02072a68_2 {
 };
 struct Struct_ov000_0217964c_2 : Object3D {
     char unknown_ac_[0x138 - sizeof(Object3D)];
-    void* unknown_138_;
+    void* pCurrentStats_138_;
 };
 struct Struct_ov003_02162f40 {
     char unknown_0_[0x2a];
-    signed char unknown_2a_;
+    signed char ownerObjectIndex_2a_;
 };
 struct Struct_0202ea4c {
     int unknown_0_;
@@ -53,7 +53,7 @@ struct Struct_ov023_021ef524_3 {
 };
 struct MessageWindow_020465c0 {
     char unknown_0_[0x20];
-    void* unknown_20_;
+    void* pEnemyTargetNoun_20_;
     char unknown_24_[0x218 - 0x24];
     int unknown_218_;
     char unknown_21c_[0x868 - 0x21c];
@@ -120,7 +120,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
     char var5[0x100];
     __clear(var5, sizeof(var5));
     if (var1->state_0_ == 0) {
-        if (!IsLocalWirelessOn_0202b7d8((int*)var3) || arg0->unknown_21c_->unknown_2a_ == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var3)) {
+        if (!IsLocalWirelessOn_0202b7d8((int*)var3) || arg0->unknown_21c_->ownerObjectIndex_2a_ == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var3)) {
             func_ov000_02163b60(arg0);
             var1->state_0_ = 1;
         } else { ResetBattleEndPhaseState_ov023_021eefac(var1); return 5; }
@@ -145,7 +145,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
         }
         for (int var8 = 0; var8 < var7; ++var8) {
             Struct_ov000_0217964c_2* var9 = GetEnemyByIndex_0200fea4(var0, var8 + 0xc0);
-            if (var9 && var9->unknown_138_) {
+            if (var9 && var9->pCurrentStats_138_) {
                 arg0->unknown_7020_[arg0->unknown_701e_] = var9->unknown_4_;
                 ++arg0->unknown_701e_;
             }

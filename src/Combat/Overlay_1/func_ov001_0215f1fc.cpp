@@ -13,42 +13,42 @@ extern "C" void InitEventScriptVM_ov001_021538d4(int scriptData, void* arg1, Saf
 extern const char gDataPathFormat_ov001_02165745[];
 extern SafeAllocator* data_ov001_021658b8[8];
 
-// USA: func_ov001_0215f1fc
-extern "C" ARM int func_ov001_0215f1fc(void* arg0) {
-    char var0[0x20];
-    int var1;
-    int var2;
-    SafeAllocator* var3;
-    int var4;
+// USA: RunSwitchScriptFileScriptCommand_ov001_0215f1fc
+extern "C" ARM int RunSwitchScriptFileScriptCommand_ov001_0215f1fc(void* args) {
+    char path[0x20];
+    int fileData;
+    int fileSize;
+    SafeAllocator* allocator;
+    int isLoaderLocked;
 
-    void* var5 = GetScriptValueAsString_ov017_021d612c(arg0);
+    void* filename = GetScriptValueAsString_ov017_021d612c(args);
     if (GameState::GetInstance() == NULL) {
         return 0;
     }
-    sprintf(var0, gDataPathFormat_ov001_02165745, var5);
-    var3 = data_ov001_021658b8[0];
-    var4 = 0;
-    ((BackgroundLoader*)((Struct_ov001_0215e1cc*)(int)BackgroundLoader::GetInstance()))->GetLoadedFileByName((const char*)(var0), (void**)(&var1), (unsigned int*)(&var2));
-    if (var1 == 0) {
+    sprintf(path, gDataPathFormat_ov001_02165745, filename);
+    allocator = data_ov001_021658b8[0];
+    isLoaderLocked = 0;
+    ((BackgroundLoader*)((Struct_ov001_0215e1cc*)(int)BackgroundLoader::GetInstance()))->GetLoadedFileByName((const char*)(path), (void**)(&fileData), (unsigned int*)(&fileSize));
+    if (fileData == 0) {
         BackgroundLoader::AddLockGlobal();
-        var4 = 1;
-        if (LoadFileToScratchSpace_ov001_0215a750(var0, (void**)&var1) == 0) {
+        isLoaderLocked = 1;
+        if (LoadFileToScratchSpace_ov001_0215a750(path, (void**)&fileData) == 0) {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }
     }
-    void* var6 = var3->Allocate(var2);
-    if (var6 == NULL) {
-        if (var4 != 0) {
+    void* scriptData = allocator->Allocate(fileSize);
+    if (scriptData == NULL) {
+        if (isLoaderLocked != 0) {
             BackgroundLoader::RemoveLockGlobal();
         }
         return 0;
     }
-    memcpy(var6, (void*)var1, var2);
-    if (var4 != 0) {
+    memcpy(scriptData, (void*)fileData, fileSize);
+    if (isLoaderLocked != 0) {
         BackgroundLoader::RemoveLockGlobal();
     }
     func_ov001_021538c8();
-    InitEventScriptVM_ov001_021538d4((int)var6, NULL, var3);
+    InitEventScriptVM_ov001_021538d4((int)scriptData, NULL, allocator);
     return 1;
 }

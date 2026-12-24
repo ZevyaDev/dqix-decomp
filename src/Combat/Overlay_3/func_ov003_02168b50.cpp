@@ -24,19 +24,19 @@ enum { Enum_ov003_02168b50_2400 = 0x960 };
 
 struct Struct_ov003_02168b50 {
     char unknown_0_[Enum_ov003_02168b50_2456];
-    int unknown_998_;
-    int unknown_99c_;
-    int unknown_9a0_;
+    int isOpen_998_;
+    int textSoundType_99c_;
+    int messageState_9a0_;
 };
 
 struct Struct_ov003_02168b50_2 {
     char unknown_0_[0x10];
-    char unknown_10_[0x20];
+    char talkText_10_[0x20];
 };
 
 struct Struct_ov003_02168b50_3 {
     char unknown_0_[0xf68];
-    int unknown_f68_;
+    int depositedGold_f68_;
 };
 
 struct Struct_0201099c_3;
@@ -46,15 +46,15 @@ struct TextWindowManager_0205d81c;
 
 struct Struct_ov003_02168b50_4 {
     char unknown_0_[0x64];
-    char unknown_64_[0x7c - 0x64];
-    char* unknown_7c_;
+    char stringList_64_[0x7c - 0x64];
+    char* pTextBuffer_7c_;
     char unknown_80_[Enum_ov003_02168b50_228 - 0x80];
-    char unknown_e4_[Enum_ov003_02168b50_1256 - Enum_ov003_02168b50_228];
-    unsigned char unknown_4e8_;
+    char windowManager_e4_[Enum_ov003_02168b50_1256 - Enum_ov003_02168b50_228];
+    unsigned char step_4e8_;
     char unknown_4e9_[Enum_ov003_02168b50_1260 - Enum_ov003_02168b50_1257];
-    unsigned char unknown_4ec_;
+    unsigned char state_4ec_;
     char unknown_4ed_[Enum_ov003_02168b50_1444 - Enum_ov003_02168b50_1261];
-    unsigned char unknown_5a4_;
+    unsigned char isFontLoading_5a4_;
 };
 
 extern "C" struct Struct_ov003_02168b50* GetMessageWindow_020421a0();
@@ -72,45 +72,45 @@ extern "C" void StartMessage_0204500c(void*, char*, int);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int arg3);
 #endif
-extern "C" void func_ov003_0216982c(struct Struct_ov003_02168b50_4* arg0);
+extern "C" void OpenBankGoldWindow_ov003_0216982c(struct Struct_ov003_02168b50_4* bank);
 extern "C" void func_ov003_0216997c(struct Struct_ov003_02168b50_4* arg0);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 
-// USA: func_ov003_02168b50
-extern "C" ARM void func_ov003_02168b50(struct Struct_ov003_02168b50_4* arg0) {
-    struct Struct_ov003_02168b50* var0 = GetMessageWindow_020421a0();
-    struct Struct_0201099c_3* var1 = (struct Struct_0201099c_3*)arg0->unknown_64_;
-    if (arg0->unknown_4e8_ == 0) {
-        memset(arg0->unknown_7c_, 0, Enum_ov003_02168b50_2400);
-        struct Struct_ov003_02168b50_2* var2 = GetFacilityTags_0206f504();
-        if (var2->unknown_10_[0] != 0) {
-            func_02041fe8(arg0->unknown_7c_, (int)var2->unknown_10_);
+// USA: UpdateBankGreeting_ov003_02168b50
+extern "C" ARM void UpdateBankGreeting_ov003_02168b50(struct Struct_ov003_02168b50_4* bank) {
+    struct Struct_ov003_02168b50* messageWindow = GetMessageWindow_020421a0();
+    struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)bank->stringList_64_;
+    if (bank->step_4e8_ == 0) {
+        memset(bank->pTextBuffer_7c_, 0, Enum_ov003_02168b50_2400);
+        struct Struct_ov003_02168b50_2* facilityTags = GetFacilityTags_0206f504();
+        if (facilityTags->talkText_10_[0] != 0) {
+            func_02041fe8(bank->pTextBuffer_7c_, (int)facilityTags->talkText_10_);
         }
-        AppendText_02042058(arg0->unknown_7c_, (const char*)((int)((StringList*)(var1))->GetString(0x3e8)));
-        GameState* var3 = GameState::GetInstance();
-        struct Struct_ov003_02168b50_3* var4 = (struct Struct_ov003_02168b50_3*)GetParty_02010828(var3);
-        ClearMessageParams_02046380(var0);
-        SetMessageString_02046574((struct Struct_02046574_2*)var0, 0, (char*)var3->GetProtagonist()->baseStats_);
-        if (var4->unknown_f68_ != 0) {
-            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var0, 0, var4->unknown_f68_);
-            SetMessageNumberWidth_020465f0((unsigned char*)var0, 0, 0);
-            AppendText_02042058(arg0->unknown_7c_, (const char*)((int)((StringList*)(var1))->GetString(0x3ea)));
+        AppendText_02042058(bank->pTextBuffer_7c_, (const char*)((int)((StringList*)(stringList))->GetString(0x3e8)));
+        GameState* gameState = GameState::GetInstance();
+        struct Struct_ov003_02168b50_3* party = (struct Struct_ov003_02168b50_3*)GetParty_02010828(gameState);
+        ClearMessageParams_02046380(messageWindow);
+        SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 0, (char*)gameState->GetProtagonist()->baseStats_);
+        if (party->depositedGold_f68_ != 0) {
+            SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, party->depositedGold_f68_);
+            SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 0);
+            AppendText_02042058(bank->pTextBuffer_7c_, (const char*)((int)((StringList*)(stringList))->GetString(0x3ea)));
         } else {
-            AppendText_02042058(arg0->unknown_7c_, (const char*)((int)((StringList*)(var1))->GetString(0x3e9)));
+            AppendText_02042058(bank->pTextBuffer_7c_, (const char*)((int)((StringList*)(stringList))->GetString(0x3e9)));
         }
-        var0->unknown_998_ = 1;
+        messageWindow->isOpen_998_ = 1;
 #if defined(jpn)
-        StartMessage_0204500c(var0, arg0->unknown_7c_, 0);
+        StartMessage_0204500c(messageWindow, bank->pTextBuffer_7c_, 0);
 #else
-        StartMessage_0204500c(var0, arg0->unknown_7c_, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, bank->pTextBuffer_7c_, 0, 0xe3);
 #endif
-        var0->unknown_99c_ = 2;
-        arg0->unknown_4e8_++;
-    } else if (arg0->unknown_4e8_ == 1 && arg0->unknown_5a4_ == 0 && var0->unknown_9a0_ == 3) {
-        func_ov003_0216982c(arg0);
-        func_ov003_0216997c(arg0);
-        SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)arg0->unknown_e4_, 0, 0);
-        arg0->unknown_4ec_ = 2;
-        arg0->unknown_4e8_ = 0;
+        messageWindow->textSoundType_99c_ = 2;
+        bank->step_4e8_++;
+    } else if (bank->step_4e8_ == 1 && bank->isFontLoading_5a4_ == 0 && messageWindow->messageState_9a0_ == 3) {
+        OpenBankGoldWindow_ov003_0216982c(bank);
+        func_ov003_0216997c(bank);
+        SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)bank->windowManager_e4_, 0, 0);
+        bank->state_4ec_ = 2;
+        bank->step_4e8_ = 0;
     }
 }

@@ -52,7 +52,7 @@ extern "C" void LoadBattleMonsters_ov000_02165490(void*);
 extern "C" void LoadBattleZone_ov000_02166880(unsigned char*);
 extern "C" void LoadBattleSceneUI_ov000_02166978(void*);
 extern "C" void LoadSoundEffectSet_0205ea20(void*, int);
-extern "C" void func_ov017_021c812c(int, int);
+extern "C" void SendCombatantCellsOrRequest_ov017_021c812c(int, int);
 extern "C" void func_ov017_021c8398(int, int);
 extern "C" void func_ov017_021c839c(int, int);
 extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
@@ -141,7 +141,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
     REG_DISPLAY_CONTROL = (REG_DISPLAY_CONTROL & ~0x1f00) | 0x1100;
     REG_BLEND_CONTROL = 0;
     if (battleScene->pBattleSetup_2a0_->unknown_2c_) {
-        func_ov017_021c812c((unsigned char)battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_, 1);
+        SendCombatantCellsOrRequest_ov017_021c812c((unsigned char)battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_, 1);
         func_ov017_021c8398((unsigned char)battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_, 1);
         func_ov017_021c839c((unsigned char)battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_, 1);
     } else {

@@ -26,38 +26,38 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo
 
 extern char data_ov015_02194078;
 
-// USA: func_ov015_0218cb2c
-extern "C" ARM void func_ov015_0218cb2c(void* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    ((Object3D*)((struct Struct_ov001_0215bcc0*)*(void**)(var0 + 0x24)))->RemoveAnimationPackageByID(3);
-    if (arg1 != 0) {
-        SafeAllocator var1;
-        var1.CreateTypeA(*(void**)(var0 + 0x14), *(unsigned int*)(var0 + 0x18));
-        var1.Reset();
+// USA: LoadViewerExtraMotion_ov015_0218cb2c
+extern "C" ARM void LoadViewerExtraMotion_ov015_0218cb2c(void* model, int motionFileName) {
+    unsigned char* viewerModel = (unsigned char*)model;
+    ((Object3D*)((struct Struct_ov001_0215bcc0*)*(void**)(viewerModel + 0x24)))->RemoveAnimationPackageByID(3);
+    if (motionFileName != 0) {
+        SafeAllocator animationAllocator;
+        animationAllocator.CreateTypeA(*(void**)(viewerModel + 0x14), *(unsigned int*)(viewerModel + 0x18));
+        animationAllocator.Reset();
 
-        char var2[0x80];
-        __clear(var2, 0x80);
+        char chrPath[0x80];
+        __clear(chrPath, 0x80);
 
         BackgroundLoader::AddLockGlobal();
 
-        unsigned int var3 = 0;
-        sprintf(var2, &data_ov015_02194078, arg1);
-        void* var4 = LoadFileIntoMemory(var2, &g_fileScratchSpace, &var3);
+        unsigned int chrFileSize = 0;
+        sprintf(chrPath, &data_ov015_02194078, motionFileName);
+        void* chrFileData = LoadFileIntoMemory(chrPath, &g_fileScratchSpace, &chrFileSize);
 
-        if (var4 != 0) {
-            ObjectArchiveLoadInfo var5;
-            ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&var5);
-            var5.allocator = &var1;
-            var5.fileData = &g_fileScratchSpace;
-            var5.unk_8 = var3;
-            var5.unk_10 = 1;
-            var5.packageID = 3;
-            ((Object3D*)(*(void**)(var0 + 0x24)))->LoadFromCCHROrCMOTArchive(&var5, 0);
+        if (chrFileData != 0) {
+            ObjectArchiveLoadInfo loadInfo;
+            ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+            loadInfo.allocator = &animationAllocator;
+            loadInfo.fileData = &g_fileScratchSpace;
+            loadInfo.unk_8 = chrFileSize;
+            loadInfo.unk_10 = 1;
+            loadInfo.packageID = 3;
+            ((Object3D*)(*(void**)(viewerModel + 0x24)))->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
         }
 
         BackgroundLoader::RemoveLockGlobal();
-        var1.Destroy();
+        animationAllocator.Destroy();
     }
-    ((Object3D*)(*(unsigned char**)(var0 + 0x24)))->StopCurrentAnimation();
-    ((Object3D*)(*(void**)(var0 + 0x24)))->MaybeSetBCFGAnimation(0, *(int*)(var0 + 0x44));
+    ((Object3D*)(*(unsigned char**)(viewerModel + 0x24)))->StopCurrentAnimation();
+    ((Object3D*)(*(void**)(viewerModel + 0x24)))->MaybeSetBCFGAnimation(0, *(int*)(viewerModel + 0x44));
 }

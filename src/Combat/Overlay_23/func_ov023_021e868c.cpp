@@ -18,36 +18,36 @@ struct LocalWireless_0202c1a4;
 struct Struct_0201099c_3;
 
 struct Struct_ov023_021e868c {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 4;
+    unsigned int birthYear_0_0_ : 12;
+    unsigned int birthMonth_1_4_ : 4;
+    unsigned int birthDay_2_0_ : 5;
+    unsigned int speechStyle_2_5_ : 4;
     unsigned int unknown_3_1_ : 1;
     unsigned int unknown_3_2_ : 1;
-    unsigned int unknown_3_3_ : 1;
-    unsigned int unknown_3_4_ : 1;
+    unsigned int isSpeechStyleSet_3_3_ : 1;
+    unsigned int isBirthDateSet_3_4_ : 1;
     unsigned int unknown_3_5_ : 1;
     unsigned int unknown_3_6_ : 1;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int isAgeShown_3_7_ : 1;
     unsigned int unknown_4_0_ : 9;
-    int unknown_5_1_ : 10;
-    int unknown_6_3_ : 11;
+    int locationId_5_1_ : 10;
+    int titleId_6_3_ : 11;
     int unknown_7_6_ : 1;
     unsigned int unknown_7_7_ : 1;
 };
 
 struct Struct_ov023_021e868c_2 {
     char unknown_0_[0x3c];
-    char unknown_3c_[1];
+    char name_3c_[1];
 };
 
 struct Struct_ov023_021e868c_3 {
     char unknown_0_[0x5d8];
-    char* unknown_5d8_;
+    char* pText_5d8_;
     char unknown_5dc_[0x5f4 - 0x5dc];
-    StringList_02072a68_2* unknown_5f4_;
+    StringList_02072a68_2* pProfileStrings_5f4_;
 #if defined(jpn)
-    Struct_0201099c_3* unknown_5f8_;
+    Struct_0201099c_3* pAccoladeNames_5f8_;
 #endif
 };
 
@@ -107,173 +107,173 @@ void func_02046608(MessageWindow_02021b84* arg0, int arg1, const char* arg2, cha
 #if defined(jpn)
 #endif
 
-// USA: func_ov023_021e868c
+// USA: BuildPlayerInfoPanelProfileText_ov023_021e868c
 // JPN: func_ov023_021e85e0
-extern "C" ARM void func_ov023_021e868c(Struct_ov023_021e868c_3* arg0)
+extern "C" ARM void BuildPlayerInfoPanelProfileText_ov023_021e868c(Struct_ov023_021e868c_3* panel)
 {
-    GameState* var0 = GameState::GetInstance();
-    MessageWindow_02021b84* var1 = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
-    void* var2 = func_0202ae18();
-    Struct_ov023_021e868c_2* var3 = NULL;
-    if (IsLocalWirelessOn_0202b7d8((int*)var2) == 0)
+    GameState* gameState = GameState::GetInstance();
+    MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
+    void* wireless = func_0202ae18();
+    Struct_ov023_021e868c_2* memberData = NULL;
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0)
     {
-        void* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, 0);
-        if (var4 != NULL)
-            var3 = func_02053c6c((unsigned char*)var4);
+        void* firstMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
+        if (firstMember != NULL)
+            memberData = func_02053c6c((unsigned char*)firstMember);
     }
     else
     {
-        void* var5 = GetPartyMemberBaseByIndex_0200ff1c(var0, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var2));
-        if (var5 != NULL)
-            var3 = func_02053c6c((unsigned char*)var5);
+        void* ownProtagonist = GetPartyMemberBaseByIndex_0200ff1c(gameState, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless));
+        if (ownProtagonist != NULL)
+            memberData = func_02053c6c((unsigned char*)ownProtagonist);
     }
-    if (var3 == NULL)
+    if (memberData == NULL)
         return;
-    Struct_ov023_021e868c* var6 = inline_ov003_02172e84(var0);
-    char* var7 = arg0->unknown_5d8_;
-    char var8[0x20] = {};
+    Struct_ov023_021e868c* profile = inline_ov003_02172e84(gameState);
+    char* text = panel->pText_5d8_;
+    char formattedText[0x20] = {};
 #if defined(jpn)
-    AppendXPositionTag_02041a28(var7, (0xd0 - (strlen(var3->unknown_3c_) * 10 / 2)) / 2);
+    AppendXPositionTag_02041a28(text, (0xd0 - (strlen(memberData->name_3c_) * 10 / 2)) / 2);
 #else
-    AppendXPositionTag_02041a28(var7, (0xd0 - func_020420e8(var3->unknown_3c_, 0)) >> 1);
+    AppendXPositionTag_02041a28(text, (0xd0 - func_020420e8(memberData->name_3c_, 0)) >> 1);
 #endif
-    func_02041fac(var7, (int)var3->unknown_3c_, 0x10);
-    const char* var9 = FindStringInList_02072a68(arg0->unknown_5f4_, (short)(var6->unknown_5_1_ + 10000));
-    AppendMenuEntry_02041b70(var7, 0, FindStringInList_02072a68(arg0->unknown_5f4_, 2));
-    AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6c));
+    func_02041fac(text, (int)memberData->name_3c_, 0x10);
+    const char* locationName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, (short)(profile->locationId_5_1_ + 10000));
+    AppendMenuEntry_02041b70(text, 0, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 2));
+    AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6c));
 #if defined(jpn)
-    int var10 = (0x6e - strlen(var9) * 10 / 2) / 2 + 0x56;
-    AppendXPositionTag_02041a28(var7, var10);
+    int locationX = (0x6e - strlen(locationName) * 10 / 2) / 2 + 0x56;
+    AppendXPositionTag_02041a28(text, locationX);
 #else
-    AppendXPositionTag_02041a28(var7, ((0x6e - func_020420e8(var9, 0)) >> 1) + 0x56);
+    AppendXPositionTag_02041a28(text, ((0x6e - func_020420e8(locationName, 0)) >> 1) + 0x56);
 #endif
-    AppendText_02042058(var7, var9);
-    AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0));
-    AppendMenuEntry_02041b70(var7, 1, FindStringInList_02072a68(arg0->unknown_5f4_, 3));
-    AppendXPositionTag_02041a28(var7, 0x4c);
-    AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6c));
-    if (var6->unknown_3_7_)
+    AppendText_02042058(text, locationName);
+    AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0));
+    AppendMenuEntry_02041b70(text, 1, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 3));
+    AppendXPositionTag_02041a28(text, 0x4c);
+    AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6c));
+    if (profile->isAgeShown_3_7_)
     {
-        AppendXPositionTag_02041a28(var7, 0x5a);
+        AppendXPositionTag_02041a28(text, 0x5a);
     }
     else
     {
-        AppendPositionTag_02041a90(var7, 0x6e, 0x34);
+        AppendPositionTag_02041a90(text, 0x6e, 0x34);
 #if defined(jpn)
-        func_020474a8(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x78), var8);
+        func_020474a8(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x78), formattedText);
 #else
-        func_02046608(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x78), var8, 0x100, 0, 0);
+        func_02046608(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x78), formattedText, 0x100, 0, 0);
 #endif
-        AppendText_02042058(var7, var8);
-        AppendPositionTag_02041a90(var7, 0x5a, 0x28);
+        AppendText_02042058(text, formattedText);
+        AppendPositionTag_02041a90(text, 0x5a, 0x28);
     }
-    if (var6->unknown_3_4_)
+    if (profile->isBirthDateSet_3_4_)
     {
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var6->unknown_0_0_);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 4);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, profile->birthYear_0_0_);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 4);
 #if defined(jpn)
-        const char* var11 = FindStringInList_02072a68(arg0->unknown_5f4_, 0x64);
-        func_020474a8(var1, 10, var11, var8);
+        const char* yearFormat = FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x64);
+        func_020474a8(messageWindow, 10, yearFormat, formattedText);
 #else
-        func_02046608(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x64), var8, 0x100, 0, 0);
+        func_02046608(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x64), formattedText, 0x100, 0, 0);
 #endif
-        AppendText_02042058(var7, var8);
-        memset(var8, 0, sizeof(var8));
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var6->unknown_1_4_);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 2);
+        AppendText_02042058(text, formattedText);
+        memset(formattedText, 0, sizeof(formattedText));
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, profile->birthMonth_1_4_);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 2);
 #if defined(jpn)
-        const char* var12 = FindStringInList_02072a68(arg0->unknown_5f4_, 0x65);
-        func_020474a8(var1, 10, var12, var8);
+        const char* monthFormat = FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x65);
+        func_020474a8(messageWindow, 10, monthFormat, formattedText);
 #else
-        func_02046608(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x65), var8, 0x100, 0, 0);
+        func_02046608(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x65), formattedText, 0x100, 0, 0);
 #endif
-        AppendText_02042058(var7, var8);
-        memset(var8, 0, sizeof(var8));
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var6->unknown_2_0_);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
-        SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 2);
+        AppendText_02042058(text, formattedText);
+        memset(formattedText, 0, sizeof(formattedText));
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, profile->birthDay_2_0_);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 2);
 #if defined(jpn)
-        const char* var13 = FindStringInList_02072a68(arg0->unknown_5f4_, 0x66);
-        func_020474a8(var1, 10, var13, var8);
+        const char* dayFormat = FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x66);
+        func_020474a8(messageWindow, 10, dayFormat, formattedText);
 #else
-        func_02046608(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x66), var8, 0x100, 0, 0);
+        func_02046608(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x66), formattedText, 0x100, 0, 0);
 #endif
-        AppendText_02042058(var7, var8);
-        AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0));
+        AppendText_02042058(text, formattedText);
+        AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0));
     }
     else
     {
 #if defined(jpn)
-        func_020474a8(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6e), var8);
+        func_020474a8(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6e), formattedText);
 #else
-        func_02046608(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6e), var8, 0x100, 0, 0);
+        func_02046608(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6e), formattedText, 0x100, 0, 0);
 #endif
-        AppendText_02042058(var7, var8);
-        memset(var8, 0, sizeof(var8));
+        AppendText_02042058(text, formattedText);
+        memset(formattedText, 0, sizeof(formattedText));
 #if defined(jpn)
-        func_020474a8(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6f), var8);
+        func_020474a8(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6f), formattedText);
 #else
-        func_02046608(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6f), var8, 0x100, 0, 0);
+        func_02046608(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6f), formattedText, 0x100, 0, 0);
 #endif
-        AppendText_02042058(var7, var8);
-        memset(var8, 0, sizeof(var8));
+        AppendText_02042058(text, formattedText);
+        memset(formattedText, 0, sizeof(formattedText));
 #if defined(jpn)
-        func_020474a8(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x70), var8);
+        func_020474a8(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x70), formattedText);
 #else
-        func_02046608(var1, 10, FindStringInList_02072a68(arg0->unknown_5f4_, 0x70), var8, 0x100, 0, 0);
+        func_02046608(messageWindow, 10, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x70), formattedText, 0x100, 0, 0);
 #endif
-        AppendText_02042058(var7, var8);
-        AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0));
+        AppendText_02042058(text, formattedText);
+        AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0));
     }
-    int var14 = var6->unknown_6_3_;
+    int titleId = profile->titleId_6_3_;
 #if defined(jpn)
-    const char* var16;
-    if (var14 < 700)
-        var16 = (const char*)((int)((StringList*)(arg0->unknown_5f8_))->GetString((short)var14));
+    const char* titleName;
+    if (titleId < 700)
+        titleName = (const char*)((int)((StringList*)(panel->pAccoladeNames_5f8_))->GetString((short)titleId));
     else
-        var16 = FindStringInList_02072a68(arg0->unknown_5f4_, (short)(var14 + 20000));
+        titleName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, (short)(titleId + 20000));
 #else
-    short var15 = var14 + 20000;
-    if (var14 < 700)
-        var15 = var14;
-    const char* var16 = FindStringInList_02072a68(arg0->unknown_5f4_, var15);
+    short titleStringId = titleId + 20000;
+    if (titleId < 700)
+        titleStringId = titleId;
+    const char* titleName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, titleStringId);
 #endif
-    func_02041a5c(var7, 0x42);
-    AppendMenuEntry_02041b70(var7, 2, FindStringInList_02072a68(arg0->unknown_5f4_, 4));
-    AppendXPositionTag_02041a28(var7, 0x4c);
-    AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6c));
+    func_02041a5c(text, 0x42);
+    AppendMenuEntry_02041b70(text, 2, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 4));
+    AppendXPositionTag_02041a28(text, 0x4c);
+    AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6c));
 #if defined(jpn)
-    int var17 = (0x6e - strlen(var16) * 10 / 2) / 2 + 0x56;
-    AppendXPositionTag_02041a28(var7, var17);
+    int titleX = (0x6e - strlen(titleName) * 10 / 2) / 2 + 0x56;
+    AppendXPositionTag_02041a28(text, titleX);
 #else
-    AppendXPositionTag_02041a28(var7, ((0x6e - func_020420e8(var16, 0)) >> 1) + 0x56);
+    AppendXPositionTag_02041a28(text, ((0x6e - func_020420e8(titleName, 0)) >> 1) + 0x56);
 #endif
-    AppendText_02042058(var7, var16);
-    AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0));
+    AppendText_02042058(text, titleName);
+    AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0));
 #if defined(jpn)
-    const char* var19;
-    if (var6->unknown_3_3_)
-        var19 = FindStringInList_02072a68(arg0->unknown_5f4_, (short)(var6->unknown_2_5_ + 30000));
+    const char* speechStyleName;
+    if (profile->isSpeechStyleSet_3_3_)
+        speechStyleName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, (short)(profile->speechStyle_2_5_ + 30000));
     else
-        var19 = FindStringInList_02072a68(arg0->unknown_5f4_, 0x6d);
+        speechStyleName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6d);
 #else
-    short var18 = 0x6d;
-    if (var6->unknown_3_3_)
-        var18 = var6->unknown_2_5_ + 30000;
-    const char* var19 = FindStringInList_02072a68(arg0->unknown_5f4_, var18);
+    short speechStyleStringId = 0x6d;
+    if (profile->isSpeechStyleSet_3_3_)
+        speechStyleStringId = profile->speechStyle_2_5_ + 30000;
+    const char* speechStyleName = FindStringInList_02072a68(panel->pProfileStrings_5f4_, speechStyleStringId);
 #endif
-    AppendMenuEntry_02041b70(var7, 3, FindStringInList_02072a68(arg0->unknown_5f4_, 5));
-    AppendXPositionTag_02041a28(var7, 0x4c);
-    AppendText_02042058(var7, FindStringInList_02072a68(arg0->unknown_5f4_, 0x6c));
+    AppendMenuEntry_02041b70(text, 3, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 5));
+    AppendXPositionTag_02041a28(text, 0x4c);
+    AppendText_02042058(text, FindStringInList_02072a68(panel->pProfileStrings_5f4_, 0x6c));
 #if defined(jpn)
-    int var20 = (0x6e - strlen(var19) * 10 / 2) / 2 + 0x56;
-    AppendXPositionTag_02041a28(var7, var20);
+    int speechStyleX = (0x6e - strlen(speechStyleName) * 10 / 2) / 2 + 0x56;
+    AppendXPositionTag_02041a28(text, speechStyleX);
 #else
-    AppendXPositionTag_02041a28(var7, ((0x6e - func_020420e8(var19, 0)) >> 1) + 0x56);
+    AppendXPositionTag_02041a28(text, ((0x6e - func_020420e8(speechStyleName, 0)) >> 1) + 0x56);
 #endif
-    AppendText_02042058(var7, var19);
+    AppendText_02042058(text, speechStyleName);
 }
 
 #if defined(jpn)

@@ -34,8 +34,8 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void OpenPartyMemberCardWindows_ov002_0215e44c(void *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern "C" short func_020dc428();
-extern "C" void func_ov023_021e7220(void *arg0, int arg1);
-extern "C" int func_ov023_021e76c4(void *arg0);
+extern "C" void InitPlayerInfoPanel_ov023_021e7220(void *panel, int page);
+extern "C" int UpdatePlayerInfoPanelLoad_ov023_021e76c4(void *panel);
 extern "C" void func_ov023_021e7b34(void *arg0, int arg1);
 extern "C" void func_ov023_021e7340(void *arg0);
 extern "C" unsigned char gWholePartyHiddenWindowIds_ov002_0216cc88[];
@@ -59,7 +59,7 @@ extern "C" ARM void UpdateWholePartyWindow_ov002_021650d4(char *menu) {
             SetSubBrightness(resources, -16, 0xf);
             *(unsigned char *) (menu + 0x1000 + RG(0xcc3, 0xb87)) = 1;
             ((SafeAllocator *) (menu + RG(0x64, 0x3c8) + RG(0x800, 0x400)))->Reset();
-            func_ov023_021e7220(menu + RG(0xb4, 0x18) + 0x800, 0);
+            InitPlayerInfoPanel_ov023_021e7220(menu + RG(0xb4, 0x18) + 0x800, 0);
             func_ov023_021e71b4(menu + RG(0xb4, 0x18) + 0x800, (SafeAllocator *) (menu + RG(0x64, 0x3c8) + RG(0x800, 0x400)));
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) += 1;
         } else if (step == 6) {
@@ -78,7 +78,7 @@ extern "C" ARM void UpdateWholePartyWindow_ov002_021650d4(char *menu) {
             SuspendMapDisplay_020dc2bc();
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) += 1;
         } else if (step == 2) {
-            if (!func_ov023_021e76c4(menu + RG(0xb4, 0x18) + 0x800)) return;
+            if (!UpdatePlayerInfoPanelLoad_ov023_021e76c4(menu + RG(0xb4, 0x18) + 0x800)) return;
             func_ov023_021e7b34(menu + RG(0xb4, 0x18) + 0x800, GetProtagonistObjectIndex_020100a8(gameState));
             func_ov023_021e7bc4((struct Struct_ov002_021650d4 *) (menu + RG(0xb4, 0x18) + 0x800), 0,
                                                                  GetProtagonistObjectIndex_020100a8(gameState));

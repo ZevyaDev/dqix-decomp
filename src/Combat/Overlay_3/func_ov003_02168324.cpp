@@ -36,44 +36,44 @@ extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void* __clear(void* arg0, int arg1);
 
-// USA: func_ov003_02168324
-extern "C" ARM void func_ov003_02168324(char* arg0) {
+// USA: CloseBank_ov003_02168324
+extern "C" ARM void CloseBank_ov003_02168324(char* bank) {
     GetFontLoader_02094a00();
     CancelFontLoad_02094ab0();
 
-    int* var0 = (int*)0x4000000;
-    *var0 = (*var0 & ~0x1f00) | 0x100;
-    *(short*)((char*)var0 + 0x50) = 0;
-    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(arg0 + Enum_ov003_02168324_204));
+    int* displayControl = (int*)0x4000000;
+    *displayControl = (*displayControl & ~0x1f00) | 0x100;
+    *(short*)((char*)displayControl + 0x50) = 0;
+    RestoreMainBGControl_02074bd0((struct BGControlSave_02074bd0*)(bank + Enum_ov003_02168324_204));
 
-    ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)(arg0 + Enum_ov003_02168324_228));
-    FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(arg0 + Enum_ov003_02168324_228));
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)(arg0 + Enum_ov003_02168324_228));
-    ResetTextWindowManager_0205d048(arg0 + Enum_ov003_02168324_228);
+    ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)(bank + Enum_ov003_02168324_228));
+    FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)(bank + Enum_ov003_02168324_228));
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)(bank + Enum_ov003_02168324_228));
+    ResetTextWindowManager_0205d048(bank + Enum_ov003_02168324_228);
 
-    memset(*(void**)(arg0 + 0x7c), 0, 0x20);
-    CleanInvalidateCacheRange((const void*)(*(void**)(arg0 + 0x7c)), 0x20);
-    LoadToMainBG1CharacterData((int)*(void**)(arg0 + 0x7c), 0, 0x20);
+    memset(*(void**)(bank + 0x7c), 0, 0x20);
+    CleanInvalidateCacheRange((const void*)(*(void**)(bank + 0x7c)), 0x20);
+    LoadToMainBG1CharacterData((int)*(void**)(bank + 0x7c), 0, 0x20);
 
-    void* var1 = (void*)GetMessageWindow_020421a0();
-    CloseMessageWindow_02043124(var1);
-    ResetMessageWindow_02043204((char*)var1);
-    *(int*)((char*)var1 + Enum_ov003_02168324_728) = 0;
-    *(int*)((char*)var1 + Enum_ov003_02168324_732) = 0;
-    *(int*)((char*)var1 + Enum_ov003_02168324_736) = 0;
-    *(int*)(arg0 + Enum_ov003_02168324_1252) = 0;
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    CloseMessageWindow_02043124(messageWindow);
+    ResetMessageWindow_02043204((char*)messageWindow);
+    *(int*)((char*)messageWindow + Enum_ov003_02168324_728) = 0;
+    *(int*)((char*)messageWindow + Enum_ov003_02168324_732) = 0;
+    *(int*)((char*)messageWindow + Enum_ov003_02168324_736) = 0;
+    *(int*)(bank + Enum_ov003_02168324_1252) = 0;
 
-    SafeAllocator* var2[6];
-    __clear(var2, sizeof(var2));
-    var2[0] = (SafeAllocator*)(arg0 + 0x50);
-    var2[1] = (SafeAllocator*)(arg0 + 0x3c);
-    var2[2] = (SafeAllocator*)(arg0 + 0x28);
-    var2[3] = (SafeAllocator*)(arg0 + 0x14);
-    var2[4] = (SafeAllocator*)arg0;
+    SafeAllocator* allocators[6];
+    __clear(allocators, sizeof(allocators));
+    allocators[0] = (SafeAllocator*)(bank + 0x50);
+    allocators[1] = (SafeAllocator*)(bank + 0x3c);
+    allocators[2] = (SafeAllocator*)(bank + 0x28);
+    allocators[3] = (SafeAllocator*)(bank + 0x14);
+    allocators[4] = (SafeAllocator*)bank;
 
-    for (int var3 = 0; var2[var3] != NULL; var3++) {
-        if (var2[var3]->GetSignedAllocator() != NULL) {
-            var2[var3]->Destroy();
+    for (int i = 0; allocators[i] != NULL; i++) {
+        if (allocators[i]->GetSignedAllocator() != NULL) {
+            allocators[i]->Destroy();
         }
     }
 }

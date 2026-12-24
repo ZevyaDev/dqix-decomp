@@ -2,7 +2,7 @@
 #include "World/Object3D.h"
 #include "Input/Input.h"
 
-extern "C" void func_ov015_0218d50c(void* arg0);
+extern "C" void LoadViewerDollModel_ov015_0218d50c(void* model);
 
 struct Struct_ov015_0218e4f8 {
     char unknown_0_[0x24];
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov015_0218e4f8(struct Struct_ov015_0218e4f8* arg0) {
     unsigned char var0;
     unsigned char var1 = arg0->unknown_2c_;
     if (var1 != 0) {
-        func_ov015_0218d50c(arg0);
+        LoadViewerDollModel_ov015_0218d50c(arg0);
     }
     var0 = arg0->unknown_3a_;
     char* var2;

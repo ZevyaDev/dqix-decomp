@@ -79,7 +79,7 @@ struct Struct_ov002_02155960 {
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov002_02155024(unsigned char*);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov023_021e7404(void*, int);
+extern "C" void UpdatePlayerInfoPanel_ov023_021e7404(void*, int);
 extern "C" void UpdateMenuItemInfoPanel_ov002_02156178(unsigned char*);
 extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void*);
 extern "C" int func_ov002_02154c30(void*);
@@ -116,7 +116,7 @@ extern "C" ARM int UpdateFieldMenu_ov002_02155960(Struct_ov002_02155960_7* menu,
     Struct_ov002_02155960_5* messageWindow = (Struct_ov002_02155960_5*)GetMessageWindow_020421a0();
     menu->ticks_1ba0_ = ticks;
     if (menu->isWholePartyViewActive_1cc3_ != 0)
-        func_ov023_021e7404(menu->wholePartyView_8b4_, menu->ticks_1ba0_);
+        UpdatePlayerInfoPanel_ov023_021e7404(menu->wholePartyView_8b4_, menu->ticks_1ba0_);
     UpdateMenuItemInfoPanel_ov002_02156178((unsigned char*)menu);
     if (menu->pAccoladeDisplay_2468_ != 0)
         UpdateAccoladeDisplay_ov023_021eb43c(menu->pAccoladeDisplay_2468_);

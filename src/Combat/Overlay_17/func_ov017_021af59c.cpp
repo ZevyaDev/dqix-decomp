@@ -13,36 +13,36 @@ extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 extern "C" void InitChoiceList_0205c790(char* choiceList);
 extern "C" unsigned char IsControllable_02039820(void* object);
 
-// USA: func_ov017_021af59c
-extern "C" ARM void func_ov017_021af59c(char* arg0) {
-    ResetQueueNode_0204693c((struct QueueNode_0204693c*)arg0);
-    arg0[0] = 0x26;
-    arg0[0x9] = 0;
-    arg0[0xa] = 0;
-    arg0[0xb] = 0;
-    memset(arg0 + 0x1b, 0, 4);
-    arg0[0x1f] = 0;
-    arg0[0x20] = 0;
-    *(int*)(arg0 + 0x28) = 0;
-    *(int*)(arg0 + 0x30) = 0;
-    arg0[0x25] = 0;
-    arg0[0x26] = 0;
-    *(int*)(arg0 + 0x34) = 0;
-    arg0[0x27] = 0;
-    arg0[0x2c] = 0;
-    memset(arg0 + 0x43, 0, 5);
-    *(int*)(arg0 + 0x3c) = 0;
-    *(int*)(arg0 + 0x38) = 0;
-    *(short*)(arg0 + 0x40) = 0;
-    arg0[0x42] = 0;
-    InitChoiceList_0205c790(arg0 + 0x48);
-    *(int*)(arg0 + Enum_ov017_021af59c_640) = (*(unsigned int*)0x4000000 & 0x1f00) >> 8;
-    GameObject* var0 = GameState::GetInstance()->GetUnknownGameObject();
-    if (var0 != 0) {
-        arg0[Enum_ov017_021af59c_644] = IsControllable_02039820(var0) != 0 ? 1 : 0;
+// USA: ResetPlayerJoinTask_ov017_021af59c
+extern "C" ARM void ResetPlayerJoinTask_ov017_021af59c(char* task) {
+    ResetQueueNode_0204693c((struct QueueNode_0204693c*)task);
+    task[0] = 0x26;
+    task[0x9] = 0;
+    task[0xa] = 0;
+    task[0xb] = 0;
+    memset(task + 0x1b, 0, 4);
+    task[0x1f] = 0;
+    task[0x20] = 0;
+    *(int*)(task + 0x28) = 0;
+    *(int*)(task + 0x30) = 0;
+    task[0x25] = 0;
+    task[0x26] = 0;
+    *(int*)(task + 0x34) = 0;
+    task[0x27] = 0;
+    task[0x2c] = 0;
+    memset(task + 0x43, 0, 5);
+    *(int*)(task + 0x3c) = 0;
+    *(int*)(task + 0x38) = 0;
+    *(short*)(task + 0x40) = 0;
+    task[0x42] = 0;
+    InitChoiceList_0205c790(task + 0x48);
+    *(int*)(task + Enum_ov017_021af59c_640) = (*(unsigned int*)0x4000000 & 0x1f00) >> 8;
+    GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
+    if (currentLeader != 0) {
+        task[Enum_ov017_021af59c_644] = IsControllable_02039820(currentLeader) != 0 ? 1 : 0;
     } else {
-        arg0[Enum_ov017_021af59c_644] = 1;
+        task[Enum_ov017_021af59c_644] = 1;
     }
-    *(int*)(arg0 + Enum_ov017_021af59c_648) = 0;
-    arg0[0x8] = 0;
+    *(int*)(task + Enum_ov017_021af59c_648) = 0;
+    task[0x8] = 0;
 }

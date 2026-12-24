@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 #include "Combat/CombatantRecovery.h"
 
-extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
+extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" int func_ov017_0218b628(signed char arg0);
 extern int gPartyStatsCache_020fdcb0[][8];
 
@@ -32,7 +32,7 @@ extern "C" ARM int GetPartyMemberTextColor_ov002_02159774(char *menu, int member
     if (isTargetWindow) {
         int isBenediction = 0;
         if (*(short *) (menu + Enum_ov002_02159774_7206) == 0xd1) isBenediction = 1;
-        if (func_020dc920(memberIndex & 0xff, arg3, arg4, isBenediction) == 0) return 3;
+        if (IsPartyMemberReachable_020dc920(memberIndex & 0xff, arg3, arg4, isBenediction) == 0) return 3;
     }
     int *stats = gPartyStatsCache_020fdcb0[member->obj3D_.unknown_4_];
     currHP    = (float) stats[0];

@@ -14,37 +14,37 @@ struct TimedMessageQueue_020d7aa0_2;
 
 struct Struct_ov017_021a9454 {
     char unknown_0_[Enum_ov017_021a9454_92];
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
     char unknown_60_[Enum_ov017_021a9454_2456 - Enum_ov017_021a9454_92 - sizeof(char*)];
-    int unknown_998_;
+    int isOpen_998_;
     int unknown_99c_;
-    int unknown_9a0_;
+    int messageState_9a0_;
     char unknown_9a4_[0x1000 + Enum_ov017_021a9454_2482 - Enum_ov017_021a9454_2464 - sizeof(int)];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
 
 struct Struct_ov017_021a9454_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[6];
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    int step_8_;
+    int destinationZoneId_c_;
+    int isInsideBoatPrompt_10_;
 };
 
 struct Struct_ov017_021a9454_3 {
     short zoneId_0_;
-    unsigned char unknown_2_;
+    unsigned char isZoneChangeRequested_2_;
     unsigned char unknown_3_;
     unsigned char unknown_4_;
     unsigned char unknown_5_;
     unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char hasPosition_7_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
     unsigned char unknown_a_;
     signed char unknown_b_;
-    unsigned char unknown_c_;
+    unsigned char hasEntrySound_c_;
     char unknown_d_[3];
     Vector3i position_10_;
     short rotationY_1c_;
@@ -81,88 +81,88 @@ extern "C" void VectorizedMemset(void*, int, int);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void func_020a7f34(unsigned char* arg0);
 
-// USA: func_ov017_021a9454
-extern "C" ARM void func_ov017_021a9454(Struct_ov017_021a9454_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov017_021a9454* var1 = GetMessageWindow_020421a0();
+// USA: UpdateShipPromptTask_ov017_021a9454
+extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2* task) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov017_021a9454* messageWindow = GetMessageWindow_020421a0();
     GetZone3D_02012fe4();
-    int var2 = GetFollowCamera_020100f8((char*)var0);
-    int var3 = arg0->unknown_8_;
+    int followCamera = GetFollowCamera_020100f8((char*)gameState);
+    int step = task->step_8_;
 
-    if (var3 == 0) {
-        struct Struct_0214e34c* var4 = GetTimedMessageQueue_020d7a50();
-        ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)var4);
-        void* var5 = func_0200ffc0((struct Struct_0200ffc0*)var0);
-        func_020a7f40((unsigned char*)var5);
+    if (step == 0) {
+        struct Struct_0214e34c* timedMessageQueue = GetTimedMessageQueue_020d7a50();
+        ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
+        void* stoppedShip = func_0200ffc0((struct Struct_0200ffc0*)gameState);
+        func_020a7f40((unsigned char*)stoppedShip);
 
-        int var6 = arg0->unknown_10_;
-        char* var7 = var1->unknown_5c_;
-        if (var6 == 0) {
+        int isInsideBoatPrompt = task->isInsideBoatPrompt_10_;
+        char* textBuffer = messageWindow->pTextBuffer_5c_;
+        if (isInsideBoatPrompt == 0) {
 #if defined(jpn)
-            sprintf(var7, &data_ov017_021d7c28);
+            sprintf(textBuffer, &data_ov017_021d7c28);
 #else
-            sprintf(var7, (const char*)((int)GetGameString((eGameString)(0x3a))));
+            sprintf(textBuffer, (const char*)((int)GetGameString((eGameString)(0x3a))));
 #endif
         } else {
 #if defined(jpn)
-            sprintf(var7, &data_ov017_021d7c49);
+            sprintf(textBuffer, &data_ov017_021d7c49);
 #else
-            sprintf(var7, (const char*)((int)GetGameString((eGameString)(0x3b))));
+            sprintf(textBuffer, (const char*)((int)GetGameString((eGameString)(0x3b))));
 #endif
-            arg0->unknown_c_ = 0x170c;
+            task->destinationZoneId_c_ = 0x170c;
         }
 #if defined(jpn)
-        StartMessage_0204500c(var1, var7, 0);
+        StartMessage_0204500c(messageWindow, textBuffer, 0);
 #else
-        StartMessage_0204500c(var1, var7, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, textBuffer, 0, 0xe3);
 #endif
-        var1->unknown_19b2_ = 0;
-        var1->unknown_998_ = 1;
-        SetCameraFlags_020a28a0((unsigned char*)var2, 2);
-        arg0->unknown_8_ = 1;
+        messageWindow->hasTextSound_19b2_ = 0;
+        messageWindow->isOpen_998_ = 1;
+        SetCameraFlags_020a28a0((unsigned char*)followCamera, 2);
+        task->step_8_ = 1;
         return;
     }
 
-    if (var3 != 1 || var1->unknown_9a0_ != 0) return;
+    if (step != 1 || messageWindow->messageState_9a0_ != 0) return;
 
-    ClearCameraFlags_020a28b0((unsigned char*)var2, 2);
-    if (GetMessageChoice_020457e0(var1) == 0) {
-        func_0200ffc0((struct Struct_0200ffc0*)var0);
-        Struct_ov017_021a9454_3* var8 = (Struct_ov017_021a9454_3*)GetZoneEntry_0200fd0c(var0);
-        VectorizedMemset(var8, 0, sizeof(*var8));
-        var8->unknown_4_ = 1;
-        var8->unknown_8_ = 1;
-        var8->unknown_9_ = 1;
-        var8->unknown_b_ = -1;
-        var8->eventId_20_ = -1;
-        var8->arrivalEventId_24_ = -1;
-        var8->scriptedBattleId_28_ = -1;
-        var8->battleZoneId_2c_ = -1;
-        var8->lastScriptedBattleId_1e_ = -1;
-        var8->unknown_c_ = 0;
-        var8->unknown_6c_ = -1;
-        var8->zoneId_0_ = (short)arg0->unknown_c_;
-        var8->unknown_2_ = 1;
-        var8->unknown_7_ = 1;
+    ClearCameraFlags_020a28b0((unsigned char*)followCamera, 2);
+    if (GetMessageChoice_020457e0(messageWindow) == 0) {
+        func_0200ffc0((struct Struct_0200ffc0*)gameState);
+        Struct_ov017_021a9454_3* zoneEntry = (Struct_ov017_021a9454_3*)GetZoneEntry_0200fd0c(gameState);
+        VectorizedMemset(zoneEntry, 0, sizeof(*zoneEntry));
+        zoneEntry->unknown_4_ = 1;
+        zoneEntry->unknown_8_ = 1;
+        zoneEntry->unknown_9_ = 1;
+        zoneEntry->unknown_b_ = -1;
+        zoneEntry->eventId_20_ = -1;
+        zoneEntry->arrivalEventId_24_ = -1;
+        zoneEntry->scriptedBattleId_28_ = -1;
+        zoneEntry->battleZoneId_2c_ = -1;
+        zoneEntry->lastScriptedBattleId_1e_ = -1;
+        zoneEntry->hasEntrySound_c_ = 0;
+        zoneEntry->unknown_6c_ = -1;
+        zoneEntry->zoneId_0_ = (short)task->destinationZoneId_c_;
+        zoneEntry->isZoneChangeRequested_2_ = 1;
+        zoneEntry->hasPosition_7_ = 1;
 
-        if (arg0->unknown_10_ == 0) {
-            var8->position_10_.x = 0x100000;
-            var8->position_10_.y = 0;
-            var8->position_10_.z = 0x100000;
-            var8->rotationY_1c_ = 0;
+        if (task->isInsideBoatPrompt_10_ == 0) {
+            zoneEntry->position_10_.x = 0x100000;
+            zoneEntry->position_10_.y = 0;
+            zoneEntry->position_10_.z = 0x100000;
+            zoneEntry->rotationY_1c_ = 0;
         } else {
-            var8->position_10_.x = 0x5f0a;
-            var8->position_10_.y = 0x3614;
-            var8->position_10_.z = 0x570;
-            var8->rotationY_1c_ = 0x4b66;
+            zoneEntry->position_10_.x = 0x5f0a;
+            zoneEntry->position_10_.y = 0x3614;
+            zoneEntry->position_10_.z = 0x570;
+            zoneEntry->rotationY_1c_ = 0x4b66;
         }
-        ResetMessageWindow_02043204((char*)var1);
-        arg0->unknown_1_ = 1;
+        ResetMessageWindow_02043204((char*)messageWindow);
+        task->isFinished_1_ = 1;
         return;
     }
 
-    ResetMessageWindow_02043204((char*)var1);
-    void* var9 = func_0200ffc0((struct Struct_0200ffc0*)var0);
-    func_020a7f34((unsigned char*)var9);
-    arg0->unknown_1_ = 1;
+    ResetMessageWindow_02043204((char*)messageWindow);
+    void* ship = func_0200ffc0((struct Struct_0200ffc0*)gameState);
+    func_020a7f34((unsigned char*)ship);
+    task->isFinished_1_ = 1;
 }

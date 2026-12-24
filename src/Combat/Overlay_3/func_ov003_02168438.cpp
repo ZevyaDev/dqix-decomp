@@ -12,10 +12,10 @@ struct Struct_ov003_02168438 { char unknown_0_[Enum_ov003_02168438_1244]; void* 
 extern "C" ARM void func_ov003_021694b8(void* arg0, int arg1);
 extern "C" ARM void func_ov003_021685dc(void* arg0);
 extern "C" ARM void func_ov003_0216adbc(void* arg0);
-extern "C" void func_ov003_02168654(void* arg0);
-extern "C" void func_ov003_02168b50(void* arg0);
+extern "C" void UpdateBankLoad_ov003_02168654(void* bank);
+extern "C" void UpdateBankGreeting_ov003_02168b50(void* bank);
 extern "C" ARM void func_ov003_02168cc8(void* arg0);
-extern "C" void func_ov003_02168d3c(void* arg0, void* arg1, int arg2);
+extern "C" void UpdateBankTransaction_ov003_02168d3c(void* bank, void* ticks, int promptMessageId);
 extern "C" ARM void func_ov003_02169430(void* arg0);
 extern "C" void func_ov003_0216aa28(void* arg0);
 
@@ -38,11 +38,11 @@ extern "C" ARM int func_ov003_02168438(struct Struct_ov003_02168438* arg0, void*
         return arg0->unknown_4ec_ == 6;
     }
     switch (arg0->unknown_4ec_) {
-        case 0: func_ov003_02168654(arg0); break;
-        case 1: func_ov003_02168b50(arg0); break;
+        case 0: UpdateBankLoad_ov003_02168654(arg0); break;
+        case 1: UpdateBankGreeting_ov003_02168b50(arg0); break;
         case 2: func_ov003_02168cc8(arg0); break;
-        case 3: func_ov003_02168d3c(arg0, arg1, 0x3f2); break;
-        case 4: func_ov003_02168d3c(arg0, arg1, 0x3fc); break;
+        case 3: UpdateBankTransaction_ov003_02168d3c(arg0, arg1, 0x3f2); break;
+        case 4: UpdateBankTransaction_ov003_02168d3c(arg0, arg1, 0x3fc); break;
         case 5: func_ov003_02169430(arg0); break;
         case 6: return 1;
         default: break;

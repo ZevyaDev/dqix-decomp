@@ -14,66 +14,66 @@ extern const char data_ov017_021d7c8c[];
 extern const char data_ov017_021d7c8d[];
 #endif
 
-// USA: func_ov017_021a9a9c
-extern "C" ARM void func_ov017_021a9a9c(void* arg0, unsigned char arg1, unsigned int arg2, int arg3, unsigned char arg4) {
+// USA: GenerateTreasureMapReward_ov017_021a9a9c
+extern "C" ARM void GenerateTreasureMapReward_ov017_021a9a9c(void* task, unsigned char mapType, unsigned int qualityOrLegacyBossID, int seedOrLegacyBossLevel, unsigned char mapLocation) {
 #if defined(jpn)
  enum {Enum_ov017_021a9a9c_621=0x30d, Enum_ov017_021a9a9c_622=0x30e, Enum_ov017_021a9a9c_624=0x310};
 #else
  enum {Enum_ov017_021a9a9c_621=0x26d, Enum_ov017_021a9a9c_622=0x26e, Enum_ov017_021a9a9c_624=0x270};
 #endif
-    unsigned char* var0 = (unsigned char*)arg0;
-    TreasureMapMetadata* var1 = (TreasureMapMetadata*)(var0 + 0xa);
-    DetailedTreasureMapData* var2 = (DetailedTreasureMapData*)(var0 + 0x28);
+    unsigned char* taskBytes = (unsigned char*)task;
+    TreasureMapMetadata* mapMetadata = (TreasureMapMetadata*)(taskBytes + 0xa);
+    DetailedTreasureMapData* mapDetails = (DetailedTreasureMapData*)(taskBytes + 0x28);
 
-    var0[Enum_ov017_021a9a9c_621] = arg1;
-    VectorizedMemset(var1, 0, 0x1c);
-    var2->Clear();
+    taskBytes[Enum_ov017_021a9a9c_621] = mapType;
+    VectorizedMemset(mapMetadata, 0, 0x1c);
+    mapDetails->Clear();
     srand(GetMain16BitTimerCounter());
 
-    if (var0[Enum_ov017_021a9a9c_621] == 1) {
-        var1->InitialiseAsNonLegacyMap(arg2, arg3);
-        var0[Enum_ov017_021a9a9c_622] = var1->QualityOrLegacyBossID;
-        *(unsigned short*)(var0 + Enum_ov017_021a9a9c_624) = var1->SeedOrMinTurns;
-    } else if (var0[Enum_ov017_021a9a9c_621] == 2) {
-        var1->InitialiseAsLegacyBossMap(arg2, (unsigned char)arg3);
-        var0[Enum_ov017_021a9a9c_622] = var1->QualityOrLegacyBossID;
-        *(unsigned short*)(var0 + Enum_ov017_021a9a9c_624) = var1->LegacyBossLevel;
+    if (taskBytes[Enum_ov017_021a9a9c_621] == 1) {
+        mapMetadata->InitialiseAsNonLegacyMap(qualityOrLegacyBossID, seedOrLegacyBossLevel);
+        taskBytes[Enum_ov017_021a9a9c_622] = mapMetadata->QualityOrLegacyBossID;
+        *(unsigned short*)(taskBytes + Enum_ov017_021a9a9c_624) = mapMetadata->SeedOrMinTurns;
+    } else if (taskBytes[Enum_ov017_021a9a9c_621] == 2) {
+        mapMetadata->InitialiseAsLegacyBossMap(qualityOrLegacyBossID, (unsigned char)seedOrLegacyBossLevel);
+        taskBytes[Enum_ov017_021a9a9c_622] = mapMetadata->QualityOrLegacyBossID;
+        *(unsigned short*)(taskBytes + Enum_ov017_021a9a9c_624) = mapMetadata->LegacyBossLevel;
     } else {
-        var1->InitialiseAsNonLegacyMap(arg2, arg3);
-        var0[Enum_ov017_021a9a9c_622] = var1->QualityOrLegacyBossID;
-        *(unsigned short*)(var0 + Enum_ov017_021a9a9c_624) = var1->SeedOrMinTurns;
+        mapMetadata->InitialiseAsNonLegacyMap(qualityOrLegacyBossID, seedOrLegacyBossLevel);
+        taskBytes[Enum_ov017_021a9a9c_622] = mapMetadata->QualityOrLegacyBossID;
+        *(unsigned short*)(taskBytes + Enum_ov017_021a9a9c_624) = mapMetadata->SeedOrMinTurns;
     }
 
-    if (arg4 != 0) {
-        var1->Location = arg4;
+    if (mapLocation != 0) {
+        mapMetadata->Location = mapLocation;
     }
 
     func_020a3720();
-    ExportDetailedTreasureMapData(var1, var2, false, NULL);
+    ExportDetailedTreasureMapData(mapMetadata, mapDetails, false, NULL);
     func_020a395c();
 
 #if defined(jpn)
-    if (var0[Enum_ov017_021a9a9c_621] == 1) {
-        strcpy((char*)(var0 + 0x20c), (char*)(var0 + 0xaf));
-        strcpy((char*)(var0 + 0x22c), (char*)(var0 + 0xcf));
-        strcpy((char*)(var0 + 0x24c), data_ov017_021d7c80);
-        strcpy((char*)(var0 + 0x26c), (char*)(var0 + 0x10f));
-    } else if (var0[Enum_ov017_021a9a9c_621] == 2) {
-        strcpy((char*)(var0 + 0x20c), (char*)(var0 + 0x104));
-        strcpy((char*)(var0 + 0x22c), (char*)(var0 + 0x124));
-        strcpy((char*)(var0 + 0x24c), data_ov017_021d7c8c);
-        strcpy((char*)(var0 + 0x26c), (char*)(var0 + 0x144));
+    if (taskBytes[Enum_ov017_021a9a9c_621] == 1) {
+        strcpy((char*)(taskBytes + 0x20c), (char*)(taskBytes + 0xaf));
+        strcpy((char*)(taskBytes + 0x22c), (char*)(taskBytes + 0xcf));
+        strcpy((char*)(taskBytes + 0x24c), data_ov017_021d7c80);
+        strcpy((char*)(taskBytes + 0x26c), (char*)(taskBytes + 0x10f));
+    } else if (taskBytes[Enum_ov017_021a9a9c_621] == 2) {
+        strcpy((char*)(taskBytes + 0x20c), (char*)(taskBytes + 0x104));
+        strcpy((char*)(taskBytes + 0x22c), (char*)(taskBytes + 0x124));
+        strcpy((char*)(taskBytes + 0x24c), data_ov017_021d7c8c);
+        strcpy((char*)(taskBytes + 0x26c), (char*)(taskBytes + 0x144));
     }
-    sprintf((char*)(var0 + 0x28c), data_ov017_021d7c8d, (char*)(var0 + 0x20c), (char*)(var0 + 0x22c), (char*)(var0 + 0x24c), (char*)(var0 + 0x26c));
+    sprintf((char*)(taskBytes + 0x28c), data_ov017_021d7c8d, (char*)(taskBytes + 0x20c), (char*)(taskBytes + 0x22c), (char*)(taskBytes + 0x24c), (char*)(taskBytes + 0x26c));
 
 #else
-    if (var0[Enum_ov017_021a9a9c_621] == 1) {
-        strcpy((char*)(var0 + 0x1ec), (char*)(var0 + 0xd7));
-    } else if (var0[Enum_ov017_021a9a9c_621] == 2) {
-        strcpy((char*)(var0 + 0x1ec), (char*)(var0 + 0x16c));
+    if (taskBytes[Enum_ov017_021a9a9c_621] == 1) {
+        strcpy((char*)(taskBytes + 0x1ec), (char*)(taskBytes + 0xd7));
+    } else if (taskBytes[Enum_ov017_021a9a9c_621] == 2) {
+        strcpy((char*)(taskBytes + 0x1ec), (char*)(taskBytes + 0x16c));
     }
 
-    sprintf((char*)(var0 + 0x22c), &gStringFormat_ov017_021d781c, (char*)(var0 + 0x1ec));
+    sprintf((char*)(taskBytes + 0x22c), &gStringFormat_ov017_021d781c, (char*)(taskBytes + 0x1ec));
 
 #endif
 }

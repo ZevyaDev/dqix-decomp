@@ -4,7 +4,7 @@
 
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void ResetTeleportTask_ov017_021acd7c(void* task);
-extern "C" void func_ov017_021adb50(char* arg0);
+extern "C" void OpenCommunicationErrorWindow_ov017_021adb50(char* task);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov017_0219577c(unsigned char arg0, int arg1, int arg2) 
     var3->unknown_281_ = arg1 == 0;
     var3->unknown_282_ = arg2 == 0;
     if (arg0 == 0 && arg2 != 0) {
-        func_ov017_021adb50((char*)var3);
+        OpenCommunicationErrorWindow_ov017_021adb50((char*)var3);
     }
     AppendToQueue_020469b4((struct Queue_0201bdac_2*)var2, (struct QueueNode_0201bdac*)var3);
 

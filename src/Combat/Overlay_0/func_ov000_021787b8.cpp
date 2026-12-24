@@ -44,7 +44,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int func_ov000_0217538c(void* arg0);
 extern "C" int func_ov000_021753d8(void* arg0, int arg1);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_02178938(void* arg0, void* arg1, int arg2, void* arg3);
+extern "C" void BuildPanelEnemyTargetListText_ov000_02178938(void* battleUI, void* panel, int enemyTargetCount, void* text);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov000_021787b8(Struct_ov000_021787b8_4* arg0, struct St
 #else
     memset(var5, 0, 0x960);
 #endif
-    func_ov000_02178938(arg0, arg1, arg3, var5);
+    BuildPanelEnemyTargetListText_ov000_02178938(arg0, arg1, arg3, var5);
 #if defined(jpn)
     OpenTextWindow_0205d304(var4, var5, 0, 1, 0, 1, 0);
 #else

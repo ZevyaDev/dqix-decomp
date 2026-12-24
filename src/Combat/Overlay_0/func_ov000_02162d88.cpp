@@ -7,15 +7,15 @@
 #endif
 
 
-struct Struct_ov000_02162d88 { char unknown_0_[2]; short unknown_2_; };
+struct Struct_ov000_02162d88 { char unknown_0_[2]; short monsterId_2_; };
 
-// USA: func_ov000_02162d88
-extern "C" ARM void* func_ov000_02162d88(void* arg0, short arg1) {
-    int var0;
-    for (var0 = 0; var0 < 4; var0++) {
-        struct Struct_ov000_02162d88* var1 = *(struct Struct_ov000_02162d88**)((char*)arg0 + var0 * 4 + REGION_OFFSET_0);
-        if (var1 == 0) continue;
-        if (arg1 == var1->unknown_2_) return var1;
+// USA: FindEnemyModel_ov000_02162d88
+extern "C" ARM void* FindEnemyModel_ov000_02162d88(void* battleScene, short monsterId) {
+    int i;
+    for (i = 0; i < 4; i++) {
+        struct Struct_ov000_02162d88* enemyModel = *(struct Struct_ov000_02162d88**)((char*)battleScene + i * 4 + REGION_OFFSET_0);
+        if (enemyModel == 0) continue;
+        if (monsterId == enemyModel->monsterId_2_) return enemyModel;
     }
     return 0;
 }

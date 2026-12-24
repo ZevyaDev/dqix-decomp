@@ -63,7 +63,7 @@ struct Struct_ov015_02190acc
 extern "C" Struct_ov015_0218b828_3* func_ov015_02193160(Struct_ov015_02190acc* arg0, int arg1, int* arg2);
 extern "C" void func_ov015_0218ffa8(Struct_ov015_0218ffa8* arg0, int arg1);
 extern "C" void func_ov015_0218f308(Struct_ov015_0218c03c_2* arg0, const char* arg1);
-extern "C" void func_ov015_02192700(Struct_ov015_02190acc* arg0, int arg1);
+extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int textColor);
 extern "C" void func_ov015_021900dc(Struct_ov015_021900dc* arg0);
 extern "C" void func_ov015_0218ffd0(Struct_ov015_0218ffd0* arg0, int arg1);
 extern "C" void func_ov015_0218fff8(Struct_ov015_0218fff8* arg0, int arg1);
@@ -141,7 +141,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
     case 32:
         func_ov015_0218f308(arg0->unknown_30_, var3->unknown_4_);
         arg0->unknown_194_ = 1;
-        func_ov015_02192700(arg0, 0);
+        BuildViewerMenu_ov015_02192700(arg0, 0);
         arg0->unknown_30_->unknown_38_ = 0;
         func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
         break;

@@ -50,7 +50,7 @@ extern "C" int func_ov016_0218e708(void* arg0, void* arg1, int arg2, int arg3);
 extern "C" int func_ov016_0218e72c(void* arg0);
 extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
 extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
-extern "C" void func_ov016_0218e240(unsigned short* arg0, char* arg1, unsigned short arg2, int arg3, int arg4, unsigned char arg5, int arg6, int arg7);
+extern "C" void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer, char* text, unsigned short color, int x, int y, unsigned char isCentered, int isOutlined, int visibleCharacterCount);
 extern "C" void HandleVBlankInterrupt_02012bd8(void);
 extern "C" void func_020d1f0c(int arg0, int arg1, int arg2, int arg3);
 extern "C" void func_020d1fd0(int arg0, int arg1);
@@ -207,7 +207,7 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
         func_ov016_0218e708(arg0, var4, 0x100, 0);
 #if !defined(jpn)
         if (var3 != 0 && var3->isSubScreen_4_ == 0) {
-            func_ov016_0218e240(var4, (char*)var3->text_10_, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
+            DrawMovieSubtitle_ov016_0218e240(var4, (char*)var3->text_10_, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
             var3->visibleCharacterCount_0_ += 4;
         }
 #endif
@@ -219,7 +219,7 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
         func_ov016_0218e708(arg1, var4, 0x100, 0);
 #if !defined(jpn)
         if (var3 != 0 && var3->isSubScreen_4_ == 1) {
-            func_ov016_0218e240(var4, (char*)var3->text_10_, 0xffff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
+            DrawMovieSubtitle_ov016_0218e240(var4, (char*)var3->text_10_, 0xffff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
             var3->visibleCharacterCount_0_ += 4;
         }
 #endif

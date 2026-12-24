@@ -9,7 +9,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_ov003_0217db88(void);
+extern "C" void DestroyRoomSelectMenu_ov003_0217db88(void);
 extern "C" int func_020a1e54(int isPreviousReloaded);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern int gMainHeap_02114e20;
@@ -27,7 +27,7 @@ struct Struct_020dae08 {
 // USA: func_020dae08
 extern "C" ARM void func_020dae08(struct Struct_020dae08* arg0) {
     if (arg0->unknown_c_ != 0) {
-        func_ov003_0217db88();
+        DestroyRoomSelectMenu_ov003_0217db88();
         arg0->unknown_c_ = 0;
         func_020a1e54(1);
     }

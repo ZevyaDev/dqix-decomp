@@ -46,8 +46,8 @@ extern "C" ARM int func_ov015_0218bcb0(void* arg0)
             func_ov015_0218f0c4(var0);
             return 0;
         }
-        var0->unknown_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(Object3D));
-        if (var0->unknown_24_ == NULL)
+        var0->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(Object3D));
+        if (var0->pModelObjects_24_ == NULL)
         {
             func_ov015_0218f0c4(var0);
             return 0;
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov015_0218bcb0(void* arg0)
                 return 0;
             var0->unknown_8_[var2].CreateTypeA(var3, var1.unknown_0_[var2][var0->unknown_1c_]);
             var0->unknown_8_[var2].Reset();
-            var0->unknown_24_[var2].Initialize();
+            var0->pModelObjects_24_[var2].Initialize();
         }
         var0->unknown_20_ = (int*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(int));
         if (var0->unknown_20_ == NULL)
@@ -77,18 +77,18 @@ extern "C" ARM int func_ov015_0218bcb0(void* arg0)
         var0->unknown_20_[5] = 0x36b7;
         var0->unknown_20_[6] = 0x42e0;
         if (var0->unknown_1c_ == 0)
-            var0->unknown_4_ = func_ov015_021931f8(var0->unknown_0_);
+            var0->unknown_4_ = func_ov015_021931f8(var0->pScene_0_);
         else
-            var0->unknown_4_ = func_ov015_0219322c(var0->unknown_0_);
+            var0->unknown_4_ = func_ov015_0219322c(var0->pScene_0_);
         if (var0->unknown_4_ == NULL)
         {
             func_ov015_0218f0c4(var0);
             return 0;
         }
         var0->unknown_4_->unknown_4_ = 1;
-        var0->unknown_18_ = var1.unknown_0_[10][var0->unknown_1c_];
-        var0->unknown_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0->unknown_18_);
-        if (var0->unknown_14_ == NULL)
+        var0->animationBufferSize_18_ = var1.unknown_0_[10][var0->unknown_1c_];
+        var0->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0->animationBufferSize_18_);
+        if (var0->pAnimationBuffer_14_ == NULL)
         {
             func_ov015_0218f0c4(var0);
             return 0;
@@ -109,7 +109,7 @@ extern "C" ARM int func_ov015_0218bcb0(void* arg0)
             return 0;
         var0->unknown_8_->CreateTypeA(var5, var4.unknown_0_[var0->unknown_1c_]);
         var0->unknown_8_->Reset();
-        var0->unknown_4_ = func_ov015_02193260(var0->unknown_0_);
+        var0->unknown_4_ = func_ov015_02193260(var0->pScene_0_);
         if (var0->unknown_4_ == NULL)
         {
             func_ov015_0218f0c4(var0);
@@ -118,21 +118,21 @@ extern "C" ARM int func_ov015_0218bcb0(void* arg0)
         var0->unknown_4_->unknown_4_ = 1;
         if (var0->unknown_1c_ == 2 || var0->unknown_1c_ == 3)
         {
-            var0->unknown_18_ = 0xc000;
-            var0->unknown_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0->unknown_18_);
-            if (var0->unknown_14_ == NULL)
+            var0->animationBufferSize_18_ = 0xc000;
+            var0->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0->animationBufferSize_18_);
+            if (var0->pAnimationBuffer_14_ == NULL)
             {
                 func_ov015_0218f0c4(var0);
                 return 0;
             }
         }
-        var0->unknown_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(Object3D));
-        if (var0->unknown_24_ == NULL)
+        var0->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(Object3D));
+        if (var0->pModelObjects_24_ == NULL)
         {
             func_ov015_0218f0c4(var0);
             return 0;
         }
-        var0->unknown_24_->Initialize();
+        var0->pModelObjects_24_->Initialize();
         if (var0->unknown_1c_ == 4)
         {
             var0->unknown_28_ = (Struct_0205563c*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1c);

@@ -13,7 +13,7 @@ enum { Enum_ov003_0216adbc_1256 = 0x4e8 };
 
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" void func_ov003_02168324(void* arg0);
+extern "C" void CloseBank_ov003_02168324(void* bank);
 
 // USA: func_ov003_0216adbc
 extern "C" ARM void func_ov003_0216adbc(void* arg0) {
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov003_0216adbc(void* arg0) {
 	((BackgroundLoader*)(var0))->MaybeFreeAllocations();
 	((BackgroundLoader*)(var0))->RemoveTask((int)(*(int*)((char*)arg0 + Enum_ov003_0216adbc_1248)));
 	*(int*)((char*)arg0 + Enum_ov003_0216adbc_1248) = -1;
-	func_ov003_02168324(arg0);
+	CloseBank_ov003_02168324(arg0);
 	*(unsigned char*)((char*)arg0 + Enum_ov003_0216adbc_1260) = 6;
 	*(unsigned char*)((char*)arg0 + Enum_ov003_0216adbc_1256) = 0;
 }

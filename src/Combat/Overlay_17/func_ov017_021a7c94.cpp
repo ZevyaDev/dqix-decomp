@@ -18,7 +18,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov017_021a7d78(struct Struct_ov017_021a7c94* arg0);
-extern "C" int func_020dc920(int, int, int, int);
+extern "C" int IsPartyMemberReachable_020dc920(int, int, int, int);
 
 // USA: func_ov017_021a7c94
 extern "C" ARM void func_ov017_021a7c94(unsigned char* arg0, int arg1, int arg2) {
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov017_021a7c94(unsigned char* arg0, int arg1, int arg2)
     if (*(int*)(var1 + Enum_ov017_021a7c94_2456) != 0) var3 = 0;
     if (IsPerformingGesture_020535c8((signed char*)var2) != 0) var3 = 0;
     if (IsQueueEmpty_02046b08((void**)*(struct Queue_0201bdac_2**)(arg0 + 0x3000 + Enum_ov017_021a7c94_1788)) == 0) var3 = 0;
-    if (func_020dc920(arg1 & 0xff, 1, 1, 0) == 0) var3 = 0;
+    if (IsPartyMemberReachable_020dc920(arg1 & 0xff, 1, 1, 0) == 0) var3 = 0;
     int var4 = GetProtagonistObjectIndex_020100a8(var0);
     if (var3) {
         func_ov017_021a7d78(*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972));

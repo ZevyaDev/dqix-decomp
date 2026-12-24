@@ -25,37 +25,37 @@ extern "C" void QueueNotice_02094030(int*, short, short, signed char);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 
-// USA: func_ov017_021aef80
-extern "C" ARM unsigned char func_ov017_021aef80(void* arg0) {
-    GameResources* var0 = GetGameResources();
-    void* var1 = func_0202ae18();
-    int var2 = func_0202b900(var1, (char*)arg0 + 9);
-    int var3;
-    for (var3 = 0; var3 < 6; var3++);
+// USA: ConnectToSelectedHost_ov017_021aef80
+extern "C" ARM unsigned char ConnectToSelectedHost_ov017_021aef80(void* task) {
+    GameResources* gameResources = GetGameResources();
+    void* wireless = func_0202ae18();
+    int selectedHostIndex = func_0202b900(wireless, (char*)task + 9);
+    int i;
+    for (i = 0; i < 6; i++);
 
-    if (var2 >= 0) {
-        int var4 = GetFoundHostCount_0202bae4(var1);
-        int var5;
-        for (var5 = 0; var5 < var4; var5++) {
-            struct FoundHost_0202bad4* var6 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var1, var5);
-            if (var6 != NULL) {
-                int var7;
-                for (var7 = 0; var7 < 6; var7++);
-                memcmp((char*)var6 + 4, (char*)arg0 + 9, 6);
+    if (selectedHostIndex >= 0) {
+        int foundHostCount = GetFoundHostCount_0202bae4(wireless);
+        int hostIndex;
+        for (hostIndex = 0; hostIndex < foundHostCount; hostIndex++) {
+            struct FoundHost_0202bad4* foundHost = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)wireless, hostIndex);
+            if (foundHost != NULL) {
+                int j;
+                for (j = 0; j < 6; j++);
+                memcmp((char*)foundHost + 4, (char*)task + 9, 6);
             }
         }
     }
 
-    if (var2 < 0) {
+    if (selectedHostIndex < 0) {
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x8020);
-        int* var8 = GetNoticeQueue_020936f8();
-        func_020939dc(var8);
-        QueueNotice_02094030(var8, 4, -1, 0);
+        int* noticeQueue = GetNoticeQueue_020936f8();
+        func_020939dc(noticeQueue);
+        QueueNotice_02094030(noticeQueue, 4, -1, 0);
         return 3;
     }
 
-    SetFlags00(var0, 0x40);
-    *(short*)((char*)arg0 + 0x12) = 0;
+    SetFlags00(gameResources, 0x40);
+    *(short*)((char*)task + 0x12) = 0;
     SetLoadingIndicator_020daf9c(1, 1, 0, 1);
     SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x800000);
     return 1;

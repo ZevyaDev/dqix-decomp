@@ -48,20 +48,20 @@ typedef LootableContainerManager::Container Container;
 
 struct Struct_ov017_021adcb0_2 {
     char unknown_0_[0x16];
-    unsigned char unknown_16_;
-    unsigned char unknown_17_;
+    unsigned char state_16_;
+    unsigned char chestType_17_;
     char unknown_18_[4];
-    unsigned short unknown_1c_;
+    unsigned short containerId_1c_;
 };
 
 struct Struct_ov017_021adcb0_3 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
     char unknown_3_[0xe];
-    unsigned char unknown_11_;
+    unsigned char isWhistleSkipped_11_;
     char unknown_12_[2];
-    int unknown_14_;
-    int unknown_18_;
+    int partyMemberIndex_14_;
+    int monsterId_18_;
 };
 
 struct Struct_ov017_021a7e14_4 {
@@ -71,26 +71,26 @@ struct Struct_ov017_021a7e14_4 {
 
 struct Struct_ov017_021adcb0_4 {
     char unknown_0_[8];
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
-    signed char unknown_c_;
+    unsigned char partyMemberIndex_8_;
+    unsigned char step_9_;
+    unsigned char chestIndex_a_;
+    unsigned char isMiniMedal_b_;
+    signed char openDelay_c_;
     char unknown_d_;
-    unsigned short unknown_e_;
-    short unknown_10_;
+    unsigned short lockedMessageTime_e_;
+    short facing_10_;
     char unknown_12_[0xe];
-    unsigned char unknown_20_;
-    unsigned char unknown_21_;
-    unsigned short unknown_22_;
+    unsigned char isGrottoChest_20_;
+    unsigned char isAmbush_21_;
+    unsigned short ambushMonsterId_22_;
     char unknown_24_[8];
-    SafeAllocator unknown_2c_;
+    SafeAllocator effectAllocator_2c_;
 };
 
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" unsigned char* GetZone3D_02012fe4(void);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
-extern "C" void func_ov017_021ae760(Struct_ov017_021adcb0_4* arg0);
+extern "C" void EndChestOpeningTask_ov017_021ae760(Struct_ov017_021adcb0_4* task);
 extern "C" void func_ov017_0218d5ac(void* arg0);
 extern "C" void* GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
@@ -120,8 +120,8 @@ extern "C" void func_ov017_021cfd5c(unsigned char arg0, unsigned short arg1, uns
 extern "C" int func_ov017_0218d618(Struct_ov017_0218d618_2* arg0);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_ov017_021a9bc4(void* arg0, int arg1);
-extern "C" void func_ov017_021a9a9c(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void* task, int triggerConditionValue);
+extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void* task, int mapType, int qualityOrLegacyBossID, int seedOrLegacyBossLevel, int mapLocation);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void* InitItemTable_020de824(void*);
 extern "C" void ResetItemContext_0207cbe8(char*);
@@ -145,332 +145,332 @@ extern char gSoundEffectManager_02108760;
 extern short data_ov017_021d6ac4[];
 extern unsigned char data_ov017_021d6ac0[];
 
-// USA: func_ov017_021adcb0
+// USA: UpdateChestOpeningTask_ov017_021adcb0
 // JPN: func_ov017_021ae4b8
-extern "C" ARM void func_ov017_021adcb0(Struct_ov017_021adcb0_4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetMessageWindow_020421a0();
-    unsigned char* var2 = GetZone3D_02012fe4();
-    LootableContainerManager* var3 = LootableContainerManager::GetMainInstance();
-    Struct_02015ef4_3* var4 = (Struct_02015ef4_3*)(var2 + Enum_ov017_021adcb0_10020);
-    void* var5 = GetTimedMessageQueue_020d7a50();
-    GameObject* var6 = var0->GetPartyMemberByIndex(arg0->unknown_8_);
-    GameResources* var7 = GetGameResources();
-    Queue_0201bdac_2* var8 = (Queue_0201bdac_2*)var7->unknown_ptr_array_36fc[0];
+extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_4* task) {
+    GameState* gameState = GameState::GetInstance();
+    void* messageWindow = GetMessageWindow_020421a0();
+    unsigned char* zone = GetZone3D_02012fe4();
+    LootableContainerManager* containerManager = LootableContainerManager::GetMainInstance();
+    Struct_02015ef4_3* grottoContainers = (Struct_02015ef4_3*)(zone + Enum_ov017_021adcb0_10020);
+    void* timedMessageQueue = GetTimedMessageQueue_020d7a50();
+    GameObject* member = gameState->GetPartyMemberByIndex(task->partyMemberIndex_8_);
+    GameResources* gameResources = GetGameResources();
+    Queue_0201bdac_2* queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];
 
-    if (var6 == NULL) {
-        func_ov017_021ae760(arg0);
+    if (member == NULL) {
+        EndChestOpeningTask_ov017_021ae760(task);
         return;
     }
-    if (var7) {
-        func_ov017_0218d5ac(var7);
+    if (gameResources) {
+        func_ov017_0218d5ac(gameResources);
     }
 
-    if (arg0->unknown_9_ == 0) {
-        GameState* var9 = GameState::GetInstance();
-        void* var10 = GetFollowCamera_020100f8((char*)var9);
-        if (var10) {
-            DisableCameraFollow_020a27a0(var10);
+    if (task->step_9_ == 0) {
+        GameState* currentGameState = GameState::GetInstance();
+        void* camera = GetFollowCamera_020100f8((char*)currentGameState);
+        if (camera) {
+            DisableCameraFollow_020a27a0(camera);
         }
-        if (var7) {
-            SetFlags04(var7, 0x80);
+        if (gameResources) {
+            SetFlags04(gameResources, 0x80);
         }
-        *(unsigned short*)((char*)var6 + 0xb2) = 0;
-        SetFacing_02033834((Struct_02033834_2*)var6, arg0->unknown_10_);
-        int* var11 = func_0202ae18();
-        Struct_ov017_021adcb0_2* var12 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
-        Container* var13 = NULL;
-        if (var12) {
-            if (arg0->unknown_20_) {
-                var13 = func_02094d5c(var4, var12->unknown_1c_);
+        *(unsigned short*)((char*)member + 0xb2) = 0;
+        SetFacing_02033834((Struct_02033834_2*)member, task->facing_10_);
+        int* wireless = func_0202ae18();
+        Struct_ov017_021adcb0_2* chest = (Struct_ov017_021adcb0_2*)GetChest_020177a8(zone, task->chestIndex_a_);
+        Container* container = NULL;
+        if (chest) {
+            if (task->isGrottoChest_20_) {
+                container = func_02094d5c(grottoContainers, chest->containerId_1c_);
             } else {
-                var13 = var3->GetContainerByID(var12->unknown_1c_, NULL);
+                container = containerManager->GetContainerByID(chest->containerId_1c_, NULL);
             }
         }
-        Party_02053f7c* var14 = (Party_02053f7c*)GetParty_02010828(var9);
-        if (IsLocalWirelessOn_0202b7d8(var11) && IsLocalWirelessGuest_0202c540(var11) && var13 && var13->containerType == 0) {
+        Party_02053f7c* party = (Party_02053f7c*)GetParty_02010828(currentGameState);
+        if (IsLocalWirelessOn_0202b7d8(wireless) && IsLocalWirelessGuest_0202c540(wireless) && container && container->containerType == 0) {
 #if !defined(jpn)
-            char var15[0xc];
+            char noun[0xc];
 #endif
-            char var16[0x50];
+            char messageText[0x50];
 #if defined(jpn)
-            sprintf(var16, data_ov017_021d7f9c[2], var6->baseStats_->unk);
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), var16, 0, 0, 1);
+            sprintf(messageText, data_ov017_021d7f9c[2], member->baseStats_->unk);
+            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
-            InitPartyMemberNoun_020e4bf4(var15, arg0->unknown_8_);
-            *(char**)var1 = var15;
-            func_02046608(var1, 0xc, ((int)GetGameString((eGameString)(0x28))), var16, 0xe3, 0, 1);
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), var16, 0, 0, 1, 1);
+            InitPartyMemberNoun_020e4bf4(noun, task->partyMemberIndex_8_);
+            *(char**)messageWindow = noun;
+            func_02046608(messageWindow, 0xc, ((int)GetGameString((eGameString)(0x28))), messageText, 0xe3, 0, 1);
+            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
-            func_ov017_021ae760(arg0);
-        } else if (var13 && var13->unk_4_0 != 0) {
-            DisablePlayerControl_020397cc((Struct_02018300_3*)var6, 1);
-            void* var17 = GetTimedMessageQueue_020d7a50();
-            if (func_020d805c((Struct_020d805c*)var17)) {
-                ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)var17);
+            EndChestOpeningTask_ov017_021ae760(task);
+        } else if (container && container->unk_4_0 != 0) {
+            DisablePlayerControl_020397cc((Struct_02018300_3*)member, 1);
+            void* currentMessageQueue = GetTimedMessageQueue_020d7a50();
+            if (func_020d805c((Struct_020d805c*)currentMessageQueue)) {
+                ClearTimedMessageQueue_020d7aa0((TimedMessageQueue_020d7aa0_2*)currentMessageQueue);
             }
-            int var18 = 0;
-            int var19 = CountOwnedItem_02086aec(var14, 0x561c);
-            int var20 = CountOwnedItem_02086aec(var14, 0x561a);
-            int var21 = CountOwnedItem_02086aec(var14, 0x561b);
-            if (var19 > 0) {
-                var18 = 1;
-            } else if (var13->unk_4_0 == 1 && (var20 > 0 || var21 > 0)) {
-                var18 = 1;
-            } else if (var13->unk_4_0 == 2 && var21 > 0) {
-                var18 = 1;
+            int hasMatchingKey = 0;
+            int ultimateKeyCount = CountOwnedItem_02086aec(party, 0x561c);
+            int thiefsKeyCount = CountOwnedItem_02086aec(party, 0x561a);
+            int magicKeyCount = CountOwnedItem_02086aec(party, 0x561b);
+            if (ultimateKeyCount > 0) {
+                hasMatchingKey = 1;
+            } else if (container->unk_4_0 == 1 && (thiefsKeyCount > 0 || magicKeyCount > 0)) {
+                hasMatchingKey = 1;
+            } else if (container->unk_4_0 == 2 && magicKeyCount > 0) {
+                hasMatchingKey = 1;
             }
-            if (var18) {
+            if (hasMatchingKey) {
 #if defined(jpn)
-                char var22[0x78];
-                sprintf(var22, data_ov017_021d8068, data_ov017_021d7f9c[1], var6->baseStats_->unk);
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), var22, 0, 0, 1);
+                char messageText[0x78];
+                sprintf(messageText, data_ov017_021d8068, data_ov017_021d7f9c[1], member->baseStats_->unk);
+                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
-                char var23[0x100];
-                char var24[0xc];
-                char var25[0x100];
-                int var26 = ((int)GetGameString((eGameString)(0x29)));
-                sprintf(var25, data_ov017_021d799c, var26, ((int)GetGameString((eGameString)(0x2b))));
-                InitPartyMemberNoun_020e4bf4(var24, arg0->unknown_8_);
-                *(char**)var1 = var24;
-                func_02046608(var1, 0xc, (int)var25, var23, 0xe3, 0, 1);
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), var23, 0, 0, 1, 1);
+                char messageText[0x100];
+                char noun[0xc];
+                char unformattedText[0x100];
+                int chestLockedText = ((int)GetGameString((eGameString)(0x29)));
+                sprintf(unformattedText, data_ov017_021d799c, chestLockedText, ((int)GetGameString((eGameString)(0x2b))));
+                InitPartyMemberNoun_020e4bf4(noun, task->partyMemberIndex_8_);
+                *(char**)messageWindow = noun;
+                func_02046608(messageWindow, 0xc, (int)unformattedText, messageText, 0xe3, 0, 1);
+                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
-                arg0->unknown_c_ = 0xf;
-                arg0->unknown_9_ = 9;
+                task->openDelay_c_ = 0xf;
+                task->step_9_ = 9;
             } else {
 #if defined(jpn)
-                char var27[0x78];
-                if (var20 > 0 || var21 > 0) {
-                    sprintf(var27, data_ov017_021d8082, data_ov017_021d7f9c[1]);
+                char messageText[0x78];
+                if (thiefsKeyCount > 0 || magicKeyCount > 0) {
+                    sprintf(messageText, data_ov017_021d8082, data_ov017_021d7f9c[1]);
                 } else {
-                    sprintf(var27, data_ov017_021d80ac, data_ov017_021d7f9c[1]);
+                    sprintf(messageText, data_ov017_021d80ac, data_ov017_021d7f9c[1]);
                 }
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), var27, 0, 0, 1);
+                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
-                char var28[0x100];
-                if (var20 > 0 || var21 > 0) {
-                    int var29 = ((int)GetGameString((eGameString)(0x29)));
-                    sprintf(var28, data_ov017_021d799c, var29, ((int)GetGameString((eGameString)(0x2c))));
+                char messageText[0x100];
+                if (thiefsKeyCount > 0 || magicKeyCount > 0) {
+                    int chestLockedText = ((int)GetGameString((eGameString)(0x29)));
+                    sprintf(messageText, data_ov017_021d799c, chestLockedText, ((int)GetGameString((eGameString)(0x2c))));
                 } else {
-                    sprintf(var28, data_ov017_021d79a2, ((int)GetGameString((eGameString)(0x29))));
+                    sprintf(messageText, data_ov017_021d79a2, ((int)GetGameString((eGameString)(0x29))));
                 }
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), var28, 0, 0, 1, 1);
+                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
-                arg0->unknown_e_ = 0;
-                arg0->unknown_9_ = 8;
+                task->lockedMessageTime_e_ = 0;
+                task->step_9_ = 8;
             }
         } else {
-            DisablePlayerControl_020397cc((Struct_02018300_3*)var6, 1);
-            if (arg0->unknown_20_) {
-                func_020113a8(var9, *(unsigned short*)var2 % 20, arg0->unknown_a_);
+            DisablePlayerControl_020397cc((Struct_02018300_3*)member, 1);
+            if (task->isGrottoChest_20_) {
+                func_020113a8(currentGameState, *(unsigned short*)zone % 20, task->chestIndex_a_);
             }
-            SetMotionIfDifferent_02033b68((Struct_02033b68*)var6, 7);
-            arg0->unknown_9_ = 1;
+            SetMotionIfDifferent_02033b68((Struct_02033b68*)member, 7);
+            task->step_9_ = 1;
         }
-        if ((arg0->unknown_9_ == 1 || arg0->unknown_9_ == 9) && var13 && var13->itemIDOrRank == 0x5617) {
-            arg0->unknown_b_ = 1;
-            arg0->unknown_2c_.ResetAllocatorPointer();
-            arg0->unknown_2c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x4000), 0x4000);
-            arg0->unknown_2c_.Reset();
-            func_ov017_0218d510(GetGameResources(), &arg0->unknown_2c_);
+        if ((task->step_9_ == 1 || task->step_9_ == 9) && container && container->itemIDOrRank == 0x5617) {
+            task->isMiniMedal_b_ = 1;
+            task->effectAllocator_2c_.ResetAllocatorPointer();
+            task->effectAllocator_2c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x4000), 0x4000);
+            task->effectAllocator_2c_.Reset();
+            func_ov017_0218d510(GetGameResources(), &task->effectAllocator_2c_);
         }
-    } else if (arg0->unknown_9_ == 8) {
-        arg0->unknown_e_ += var0->GetEffectiveDeltaTime();
-        if (arg0->unknown_e_ > 0x2ee) {
-            GameObject* var30 = var0->GetUnknownGameObject();
-            if (var30) {
-                EnablePlayerControl_020397c0(var30);
+    } else if (task->step_9_ == 8) {
+        task->lockedMessageTime_e_ += gameState->GetEffectiveDeltaTime();
+        if (task->lockedMessageTime_e_ > 0x2ee) {
+            GameObject* currentLeader = gameState->GetUnknownGameObject();
+            if (currentLeader) {
+                EnablePlayerControl_020397c0(currentLeader);
             }
-            func_ov017_021ae760(arg0);
+            EndChestOpeningTask_ov017_021ae760(task);
         }
-    } else if (arg0->unknown_9_ == 9) {
-        arg0->unknown_c_--;
-        if (arg0->unknown_c_ <= 0) {
-            SetMotionIfDifferent_02033b68((Struct_02033b68*)var6, 7);
-            arg0->unknown_9_ = 1;
+    } else if (task->step_9_ == 9) {
+        task->openDelay_c_--;
+        if (task->openDelay_c_ <= 0) {
+            SetMotionIfDifferent_02033b68((Struct_02033b68*)member, 7);
+            task->step_9_ = 1;
         }
-    } else if (arg0->unknown_9_ == 1) {
-        if (var6->obj3D_.normalizedAnimationTime_ >= 0x666) {
-            Struct_ov017_021adcb0_2* var31 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
-            if (var31) {
-                if (var31->unknown_17_ == 2 || var31->unknown_17_ == 1) {
-                    func_02015a98((Struct_02015a98*)var31, var6->obj3D_.unknown_4_, 1, 1);
+    } else if (task->step_9_ == 1) {
+        if (member->obj3D_.normalizedAnimationTime_ >= 0x666) {
+            Struct_ov017_021adcb0_2* chest = (Struct_ov017_021adcb0_2*)GetChest_020177a8(zone, task->chestIndex_a_);
+            if (chest) {
+                if (chest->chestType_17_ == 2 || chest->chestType_17_ == 1) {
+                    func_02015a98((Struct_02015a98*)chest, member->obj3D_.unknown_4_, 1, 1);
                 } else {
-                    func_02015a98((Struct_02015a98*)var31, var6->obj3D_.unknown_4_, 1, 0);
+                    func_02015a98((Struct_02015a98*)chest, member->obj3D_.unknown_4_, 1, 0);
                 }
             }
-            func_ov017_021cfd5c(var6->obj3D_.unknown_4_, *(unsigned short*)var2, arg0->unknown_a_);
-            arg0->unknown_9_ = 2;
+            func_ov017_021cfd5c(member->obj3D_.unknown_4_, *(unsigned short*)zone, task->chestIndex_a_);
+            task->step_9_ = 2;
         }
-    } else if (arg0->unknown_9_ == 2) {
-        if (var6->obj3D_.normalizedAnimationTime_ >= 0xb33) {
-            if (arg0->unknown_b_ && !func_ov017_0218d618((Struct_ov017_0218d618_2*)GetGameResources())) {
+    } else if (task->step_9_ == 2) {
+        if (member->obj3D_.normalizedAnimationTime_ >= 0xb33) {
+            if (task->isMiniMedal_b_ && !func_ov017_0218d618((Struct_ov017_0218d618_2*)GetGameResources())) {
                 return;
             }
-            if (!arg0->unknown_21_ && !arg0->unknown_b_) {
-                GameObject* var32 = var0->GetUnknownGameObject();
-                if (var32) {
-                    EnablePlayerControl_020397c0(var32);
+            if (!task->isAmbush_21_ && !task->isMiniMedal_b_) {
+                GameObject* currentLeader = gameState->GetUnknownGameObject();
+                if (currentLeader) {
+                    EnablePlayerControl_020397c0(currentLeader);
                 }
-                void* var33 = GetFollowCamera_020100f8((char*)GameState::GetInstance());
-                if (var33) {
-                    EnableCameraFollow_020a2794(var33);
+                void* camera = GetFollowCamera_020100f8((char*)GameState::GetInstance());
+                if (camera) {
+                    EnableCameraFollow_020a2794(camera);
                 }
-                if (var7) {
-                    ClearFlags04(var7, 0x80);
+                if (gameResources) {
+                    ClearFlags04(gameResources, 0x80);
                 }
             }
-            arg0->unknown_9_ = 4;
+            task->step_9_ = 4;
         }
-    } else if (arg0->unknown_9_ == 4) {
-        var2 = GetZone3D_02012fe4();
-        Struct_ov017_021adcb0_2* var34 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
-        if (var34) {
-            char* var35 = *(char**)((char*)var1 + Enum_ov017_021adcb0_96);
-            memset(var35, 0, Enum_ov017_021adcb0_2400);
-            int var36 = 0;
-            if (var34) {
+    } else if (task->step_9_ == 4) {
+        zone = GetZone3D_02012fe4();
+        Struct_ov017_021adcb0_2* chest = (Struct_ov017_021adcb0_2*)GetChest_020177a8(zone, task->chestIndex_a_);
+        if (chest) {
+            char* messageText = *(char**)((char*)messageWindow + Enum_ov017_021adcb0_96);
+            memset(messageText, 0, Enum_ov017_021adcb0_2400);
+            int hasLoot = 0;
+            if (chest) {
                 func_0205ec34();
-                unsigned short var37 = 0;
-                Container* var38;
-                if (arg0->unknown_20_) {
-                    var38 = func_02094d5c(var4, var34->unknown_1c_);
+                unsigned short listPosition = 0;
+                Container* container;
+                if (task->isGrottoChest_20_) {
+                    container = func_02094d5c(grottoContainers, chest->containerId_1c_);
                 } else {
-                    var38 = var3->GetContainerByID(var34->unknown_1c_, &var37);
+                    container = containerManager->GetContainerByID(chest->containerId_1c_, &listPosition);
                 }
-                if (var38) {
-                    if (var38->lootType == 4) {
-                        void* var39 = var7->unknown_ptr_array_3afc[0x1b];
-                        func_ov017_021a9bc4(var39, 0);
-                        func_ov017_021a9a9c(var39, 1, 0, 0, 0);
-                        AppendToQueue_020469b4(var8, (QueueNode_0201bdac*)var39);
-                        var36 = 1;
-                    } else if (var38->lootType == 3) {
-                        var36 = 1;
-                        arg0->unknown_21_ = var36;
-                        arg0->unknown_22_ = var38->itemIDOrRank;
+                if (container) {
+                    if (container->lootType == 4) {
+                        void* treasureMapTask = gameResources->unknown_ptr_array_3afc[0x1b];
+                        ResetTreasureMapRewardTask_ov017_021a9bc4(treasureMapTask, 0);
+                        GenerateTreasureMapReward_ov017_021a9a9c(treasureMapTask, 1, 0, 0, 0);
+                        AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)treasureMapTask);
+                        hasLoot = 1;
+                    } else if (container->lootType == 3) {
+                        hasLoot = 1;
+                        task->isAmbush_21_ = hasLoot;
+                        task->ambushMonsterId_22_ = container->itemIDOrRank;
                     } else {
-                        Struct_ov017_021a7e14_4 var40;
-                        InitItemTable_020de824(var40.itemTable_14_);
-                        ResetItemContext_0207cbe8((char*)&var40);
-                        char var41[0x80] = {};
-                        ResetItemContext_0207cbe8((char*)&var40);
-                        var40.pItemTable_2c_ = (ItemTable_0201099c_10*)(var2 + Enum_ov017_021adcb0_10068);
-                        if (func_0207d538(&var40, var38->lootType, var38->itemIDOrRank, var41, 1)) {
+                        Struct_ov017_021a7e14_4 itemContext;
+                        InitItemTable_020de824(itemContext.itemTable_14_);
+                        ResetItemContext_0207cbe8((char*)&itemContext);
+                        char lootMessage[0x80] = {};
+                        ResetItemContext_0207cbe8((char*)&itemContext);
+                        itemContext.pItemTable_2c_ = (ItemTable_0201099c_10*)(zone + Enum_ov017_021adcb0_10068);
+                        if (func_0207d538(&itemContext, container->lootType, container->itemIDOrRank, lootMessage, 1)) {
 #if defined(jpn)
-                            sprintf(var35, data_ov017_021d80b0, var41);
+                            sprintf(messageText, data_ov017_021d80b0, lootMessage);
 #else
-                            sprintf(var35, data_ov017_021d79a2, var41);
+                            sprintf(messageText, data_ov017_021d79a2, lootMessage);
 #endif
-                            var36 = 1;
+                            hasLoot = 1;
                         }
                     }
                 }
             }
-            if (!var36) {
+            if (!hasLoot) {
 #if defined(jpn)
-                sprintf(var35, data_ov017_021d80b3);
+                sprintf(messageText, data_ov017_021d80b3);
 #else
-                sprintf(var35, (char*)((int)GetGameString((eGameString)(0x2d))));
+                sprintf(messageText, (char*)((int)GetGameString((eGameString)(0x2d))));
 #endif
             }
         }
-        Struct_ov017_021adcb0_2* var42 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
-        if (var42) {
-            LootableContainerManager* var43 = LootableContainerManager::GetMainInstance();
-            unsigned short var44 = 0;
-            Container* var45;
-            if (arg0->unknown_20_) {
-                var45 = func_02094d5c(var4, var42->unknown_1c_);
+        Struct_ov017_021adcb0_2* openedChest = (Struct_ov017_021adcb0_2*)GetChest_020177a8(zone, task->chestIndex_a_);
+        if (openedChest) {
+            LootableContainerManager* mainContainerManager = LootableContainerManager::GetMainInstance();
+            unsigned short listPosition = 0;
+            Container* container;
+            if (task->isGrottoChest_20_) {
+                container = func_02094d5c(grottoContainers, openedChest->containerId_1c_);
             } else {
-                var45 = var43->GetContainerByID(var42->unknown_1c_, &var44);
+                container = mainContainerManager->GetContainerByID(openedChest->containerId_1c_, &listPosition);
             }
-            if (var45) {
-                GameResources* var46 = GetGameResources();
-                if (arg0->unknown_b_) {
-                    func_ov017_0218d644(var46, &var45->position, 0);
+            if (container) {
+                GameResources* resources = GetGameResources();
+                if (task->isMiniMedal_b_) {
+                    func_ov017_0218d644(resources, &container->position, 0);
                 }
-                int var47 = var45->lootType;
-                if (var47 != 4) {
+                int lootType = container->lootType;
+                if (lootType != 4) {
 #if defined(jpn)
-                    func_020d7e10(var5, *(char**)((char*)var1 + Enum_ov017_021adcb0_96), var47 == 2, var45->lootType == 2, 0);
+                    func_020d7e10(timedMessageQueue, *(char**)((char*)messageWindow + Enum_ov017_021adcb0_96), lootType == 2, container->lootType == 2, 0);
 #else
-                    func_020d7e10(var5, *(char**)((char*)var1 + Enum_ov017_021adcb0_96), var47 == 2, var45->lootType == 2, 0, 0);
+                    func_020d7e10(timedMessageQueue, *(char**)((char*)messageWindow + Enum_ov017_021adcb0_96), lootType == 2, container->lootType == 2, 0, 0);
 #endif
-                    if (arg0->unknown_21_) {
+                    if (task->isAmbush_21_) {
                         UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);
                         LoadExtraSoundSet_0205eb54(&gSoundEffectManager_02108760, 0x15e, 0x15e);
                         PlayExtraSoundEffect_0205eb90(&gSoundEffectManager_02108760, 0, 0);
-                    } else if (var45->lootType != 0 && var45->itemIDOrRank != 0x5617) {
+                    } else if (container->lootType != 0 && container->itemIDOrRank != 0x5617) {
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0xe, 0);
                     }
                 }
-                int var48 = var45->uniqueID;
-                unsigned char* var49 = (unsigned char*)func_0205ec34();
-                if (var45->containerType == 0) {
-                    SetFlag_0206df6c(var49, var49 + 0x8c, var48 + 0x212, 1);
-                    func_ov017_021cdb00(1, var48, 1, -1);
-                } else if (!arg0->unknown_20_) {
-                    SetFlag_0206df6c(var49, var49 + 0x8c, var48 + 0x79e, 1);
+                int containerId = container->uniqueID;
+                unsigned char* flagManager = (unsigned char*)func_0205ec34();
+                if (container->containerType == 0) {
+                    SetFlag_0206df6c(flagManager, flagManager + 0x8c, containerId + 0x212, 1);
+                    func_ov017_021cdb00(1, containerId, 1, -1);
+                } else if (!task->isGrottoChest_20_) {
+                    SetFlag_0206df6c(flagManager, flagManager + 0x8c, containerId + 0x79e, 1);
                 }
-                var45->unk_4_0 = 0;
-                var45->lootType = 0;
+                container->unk_4_0 = 0;
+                container->lootType = 0;
             }
         }
-        arg0->unknown_9_ = 5;
-    } else if (arg0->unknown_9_ == 5) {
-        if (arg0->unknown_b_) {
+        task->step_9_ = 5;
+    } else if (task->step_9_ == 5) {
+        if (task->isMiniMedal_b_) {
             if (!func_ov017_0218d75c(GetGameResources())) {
-                GameObject* var50 = var0->GetUnknownGameObject();
-                if (var50) {
-                    EnablePlayerControl_020397c0(var50);
+                GameObject* currentLeader = gameState->GetUnknownGameObject();
+                if (currentLeader) {
+                    EnablePlayerControl_020397c0(currentLeader);
                 }
-                func_ov017_021ae760(arg0);
+                EndChestOpeningTask_ov017_021ae760(task);
             }
-        } else if (arg0->unknown_21_) {
-            arg0->unknown_9_ = 6;
+        } else if (task->isAmbush_21_) {
+            task->step_9_ = 6;
         } else {
-            func_ov017_021ae760(arg0);
+            EndChestOpeningTask_ov017_021ae760(task);
         }
-    } else if (arg0->unknown_9_ == 6) {
-        Struct_ov017_021adcb0_3* var51 = (Struct_ov017_021adcb0_3*)var7->unknown_ptr_array_3afc[0x2c];
-        if (var51->unknown_2_ == 0) {
-            Struct_ov017_021adcb0_2* var52 = (Struct_ov017_021adcb0_2*)GetChest_020177a8(var2, arg0->unknown_a_);
-            if (var52) {
-                var52->unknown_16_ = 0;
+    } else if (task->step_9_ == 6) {
+        Struct_ov017_021adcb0_3* monsterSummonTask = (Struct_ov017_021adcb0_3*)gameResources->unknown_ptr_array_3afc[0x2c];
+        if (monsterSummonTask->isQueued_2_ == 0) {
+            Struct_ov017_021adcb0_2* chest = (Struct_ov017_021adcb0_2*)GetChest_020177a8(zone, task->chestIndex_a_);
+            if (chest) {
+                chest->state_16_ = 0;
             }
-            char var53[0x78];
-            var53[0] = 0;
+            char messageText[0x78];
+            messageText[0] = 0;
 #if defined(jpn)
-            const char** var54 = data_ov017_021d7fb4;
-            const unsigned char* var56 = data_ov017_021d6ec0;
+            const char** monsterNames = data_ov017_021d7fb4;
+            const unsigned char* monsterIds = data_ov017_021d6ec0;
 #else
-            const short* var55 = data_ov017_021d6ac4;
-            const unsigned char* var56 = data_ov017_021d6ac0;
+            const short* monsterNameStringIds = data_ov017_021d6ac4;
+            const unsigned char* monsterIds = data_ov017_021d6ac0;
 #endif
-            for (int var57 = 0; var57 < 3; var57++) {
-                unsigned char var58 = var56[var57];
-                if (var58 == arg0->unknown_22_) {
+            for (int i = 0; i < 3; i++) {
+                unsigned char monsterId = monsterIds[i];
+                if (monsterId == task->ambushMonsterId_22_) {
 #if defined(jpn)
-                    sprintf(var53, data_ov017_021d7f9c[0], var54[var57]);
+                    sprintf(messageText, data_ov017_021d7f9c[0], monsterNames[i]);
 #else
-                    SetMessageString_02046574((Struct_02046574_2*)var1, 0, (char*)((int)GetGameString((eGameString)(var55[var57]))));
-                    func_02046608(var1, 0xc, ((int)GetGameString((eGameString)(0x2a))), var53, 0xe3, 0, 1);
+                    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)((int)GetGameString((eGameString)(monsterNameStringIds[i]))));
+                    func_02046608(messageWindow, 0xc, ((int)GetGameString((eGameString)(0x2a))), messageText, 0xe3, 0, 1);
 #endif
                 }
             }
 #if defined(jpn)
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), var53, 0, 0, 1);
+            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), var53, 0, 0, 1, 1);
+            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
-            func_ov017_021c2744((Struct_ov017_021adcb0*)var51);
-            var51->unknown_14_ = var6->obj3D_.unknown_4_;
-            var51->unknown_11_ = 1;
-            var51->unknown_18_ = arg0->unknown_22_;
-            InsertAfterQueueHead_02046a3c((Queue_02046a3c_2*)var8, (QueueNode_02046a3c*)var51);
+            func_ov017_021c2744((Struct_ov017_021adcb0*)monsterSummonTask);
+            monsterSummonTask->partyMemberIndex_14_ = member->obj3D_.unknown_4_;
+            monsterSummonTask->isWhistleSkipped_11_ = 1;
+            monsterSummonTask->monsterId_18_ = task->ambushMonsterId_22_;
+            InsertAfterQueueHead_02046a3c((Queue_02046a3c_2*)queue, (QueueNode_02046a3c*)monsterSummonTask);
         }
-        func_ov017_021ae760(arg0);
+        EndChestOpeningTask_ov017_021ae760(task);
     }
 }

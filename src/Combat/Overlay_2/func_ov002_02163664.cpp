@@ -28,7 +28,7 @@ extern "C" int func_020dcbbc(unsigned char *arg0, int arg1, int arg2, int arg3, 
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void ReturnToMenuWindow_ov002_02156ff0(unsigned char *menu, int windowId);
 extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
-extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
+extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" void func_ov002_0215b814(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenTargetListWindow_ov002_0215ce94(char *arg0);
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
         int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
         int isEntryTouchedAgain = IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)(menu + 0xe20), 0x14);
         if ((isConfirmKeyPressed | isEntryTouchedAgain) ? 1 : 0) {
-            if (!func_020dc920(memberList[*(short *) (menu + 0x1ab4)], 1, 1, isBenediction)) return;
+            if (!IsPartyMemberReachable_020dc920(memberList[*(short *) (menu + 0x1ab4)], 1, 1, isBenediction)) return;
             func_ov002_0215b814(menu);
             *(unsigned char *) (menu + 0xed8)          = *(int *) (menu + 0x1a80);
             *(unsigned char *) (menu + 0x1ae9) = memberList[*(short *) (menu + 0x1ab4)];
@@ -223,7 +223,7 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
         int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
         int isEntryTouchedAgain = IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)(menu + 0x2c8 + 0xc00), 0x14);
         if ((isConfirmKeyPressed | isEntryTouchedAgain) ? 1 : 0) {
-            if (!func_020dc920(memberList[*(short *) (menu + 0x1b00 + 0xec)], 1, 1, isBenediction)) return;
+            if (!IsPartyMemberReachable_020dc920(memberList[*(short *) (menu + 0x1b00 + 0xec)], 1, 1, isBenediction)) return;
             func_ov002_0215b814(menu);
             *(unsigned char *) (menu + 0xf80)          = *(int *) (menu + 0x1000 + 0xbb8);
             *(unsigned char *) (menu + 0x1000 + 0xc21) = memberList[*(short *) (menu + 0x1b00 + 0xec)];

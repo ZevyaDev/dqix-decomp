@@ -15,8 +15,8 @@ struct Struct_ov015_02191c70_2 {
     unsigned char unknown_7_;
     Struct_ov015_02191c70_2* unknown_8_;
 };
-struct Struct_ov015_0218bb14 { int unknown_0_; Struct_ov015_02191c70_2* unknown_4_; };
-struct Struct_ov015_0218bb14_2 { void* unknown_0_; Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int unknown_c_; };
+struct Struct_ov015_0218bb14 { int pName_0_; Struct_ov015_02191c70_2* unknown_4_; };
+struct Struct_ov015_0218bb14_2 { void* unknown_0_; Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int presetCount_c_; };
 struct Struct_ov015_02191c70_3 {
     char unknown_0_[0x2c];
     Struct_ov015_02191c70* pFirstModelNode_2c_;

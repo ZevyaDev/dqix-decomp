@@ -43,78 +43,78 @@ extern "C" void* func_0205e854(Struct_0205e854* arg0);
 
 struct Struct_ov017_021af2f8 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[6];
-    unsigned char unknown_8_;
+    unsigned char step_8_;
     unsigned char unknown_9_[6];
-    signed char unknown_f_;
-    signed char unknown_10_;
+    signed char joinResult_f_;
+    signed char ownProtagonistObjectIndex_10_;
 };
 
-// USA: func_ov017_021af2f8
-extern "C" ARM unsigned char func_ov017_021af2f8(Struct_ov017_021af2f8* arg0) {
+// USA: WaitForJoinReply_ov017_021af2f8
+extern "C" ARM unsigned char WaitForJoinReply_ov017_021af2f8(Struct_ov017_021af2f8* task) {
     GameState::GetInstance();
-    unsigned int* var0 = (unsigned int*)GetGameResources();
-    LocalWireless_0202b2f0* var1 = func_0202ae18();
-    GetLocalWirelessPlayerRecord_0202c178(var1, 0);
-    Struct_0205e854* var2 = (Struct_0205e854*)func_0202ae24();
+    unsigned int* gameResources = (unsigned int*)GetGameResources();
+    LocalWireless_0202b2f0* wireless = func_0202ae18();
+    GetLocalWirelessPlayerRecord_0202c178(wireless, 0);
+    Struct_0205e854* packetQueue = (Struct_0205e854*)func_0202ae24();
 
-    if (IsLocalWirelessPlayerDisconnected_0202c578(var1, 0) != 0 || GetLocalWirelessLinkState_0202d6a8() == 8) {
+    if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0) != 0 || GetLocalWirelessLinkState_0202d6a8() == 8) {
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x8020);
-        int* var3 = GetNoticeQueue_020936f8();
-        func_020939dc(var3);
-        QueueNotice_02094030(var3, 4, -1, 0);
+        int* noticeQueue = GetNoticeQueue_020936f8();
+        func_020939dc(noticeQueue);
+        QueueNotice_02094030(noticeQueue, 4, -1, 0);
         return 3;
     }
 
-    int var4 = 0;
-    if (GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var1) == 0) {
-        var4 = 1;
+    int isWaiting = 0;
+    if (GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) == 0) {
+        isWaiting = 1;
     } else {
-        for (int var5 = 0; var5 < 4; var5++) {
-            if (var5 == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var1)) {
+        for (int i = 0; i < 4; i++) {
+            if (i == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
                 continue;
             }
-            if (IsLocalWirelessPlayerConnected_0202bd34(var1, var5) == 0) {
+            if (IsLocalWirelessPlayerConnected_0202bd34(wireless, i) == 0) {
                 continue;
             }
-            Struct_0202b2f0_2* var6 = GetLocalWirelessPlayerRecord_0202c178(var1, var5);
-            if (var6 == 0) {
+            Struct_0202b2f0_2* playerRecord = GetLocalWirelessPlayerRecord_0202c178(wireless, i);
+            if (playerRecord == 0) {
                 continue;
             }
-            if (var6->unknown_2_0_ == 0) {
-                var4 = 1;
+            if (playerRecord->unknown_2_0_ == 0) {
+                isWaiting = 1;
                 break;
             }
         }
-        if (arg0->unknown_10_ != GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var1)) {
-            arg0->unknown_f_ = 0;
+        if (task->ownProtagonistObjectIndex_10_ != GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
+            task->joinResult_f_ = 0;
         }
     }
 
-    if (arg0->unknown_f_ == -1 || var4) {
+    if (task->joinResult_f_ == -1 || isWaiting) {
         if (g_keyManager.TestKeysPressed(2)) {
-            arg0->unknown_f_ = -1;
-            SetFlags00((GameResources*)var0, 2);
-            StopLocalWireless_0202b0f4(var1);
-            func_ov017_02195748((unsigned char*)var0);
-            func_ov017_02192594((unsigned char*)var0);
-            func_0205e854(var2);
-            ClearFlags00((GameResources*)var0, 0x40);
-            arg0->unknown_1_ = 1;
+            task->joinResult_f_ = -1;
+            SetFlags00((GameResources*)gameResources, 2);
+            StopLocalWireless_0202b0f4(wireless);
+            func_ov017_02195748((unsigned char*)gameResources);
+            func_ov017_02192594((unsigned char*)gameResources);
+            func_0205e854(packetQueue);
+            ClearFlags00((GameResources*)gameResources, 0x40);
+            task->isFinished_1_ = 1;
         }
-    } else if (arg0->unknown_f_ == 1) {
-        if (var1->unknown_fc0_ == 0) {
-            arg0->unknown_1_ = 1;
+    } else if (task->joinResult_f_ == 1) {
+        if (wireless->unknown_fc0_ == 0) {
+            task->isFinished_1_ = 1;
         }
     } else {
-        SetFlags00((GameResources*)var0, 2);
-        StopLocalWireless_0202b0f4(var1);
-        func_ov017_02195748((unsigned char*)var0);
-        func_ov017_02192594((unsigned char*)var0);
-        func_0205e854(var2);
-        ClearFlags00((GameResources*)var0, 0x40);
-        arg0->unknown_1_ = 1;
+        SetFlags00((GameResources*)gameResources, 2);
+        StopLocalWireless_0202b0f4(wireless);
+        func_ov017_02195748((unsigned char*)gameResources);
+        func_ov017_02192594((unsigned char*)gameResources);
+        func_0205e854(packetQueue);
+        ClearFlags00((GameResources*)gameResources, 0x40);
+        task->isFinished_1_ = 1;
     }
-    return arg0->unknown_8_;
+    return task->step_8_;
 }

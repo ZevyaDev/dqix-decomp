@@ -18,17 +18,17 @@ struct Struct_020d9e44 {
     int loadTaskIds_c_[1];
 };
 
-// USA: func_020d9fc8
-extern "C" ARM void func_020d9fc8(struct Struct_020d9e44* arg0) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    int var1;
-    for (var1 = 0; var1 < 1; var1++) {
-        if (arg0->loadTaskIds_c_[var1] != -1) {
-            ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskIds_c_[var1]));
-            arg0->loadTaskIds_c_[var1] = -1;
+// USA: EndQuestCancelTask_020d9fc8
+extern "C" ARM void EndQuestCancelTask_020d9fc8(struct Struct_020d9e44* task) {
+    int loader = (int)BackgroundLoader::GetInstance();
+    int i;
+    for (i = 0; i < 1; i++) {
+        if (task->loadTaskIds_c_[i] != -1) {
+            ((BackgroundLoader*)(loader))->RemoveTask((int)(task->loadTaskIds_c_[i]));
+            task->loadTaskIds_c_[i] = -1;
         }
     }
     EnablePlayerControl_020397c0(GameState::GetInstance()->GetUnknownGameObject());
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x1e);
-    *((unsigned char*)arg0 + 1) = 1;
+    *((unsigned char*)task + 1) = 1;
 }

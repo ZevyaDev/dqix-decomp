@@ -22,7 +22,7 @@ extern "C" int func_ov001_02154de4(struct Struct_ov001_02154de4* arg0);
 
 struct Struct_ov001_02155ca8 {
     char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short state_a_;
     #if defined(jpn)
     char unknown_c_[0xf4 - 0xc];
 #else
@@ -32,27 +32,27 @@ struct Struct_ov001_02155ca8 {
     unsigned int unknown_fb_3_ : 5;
 };
 
-// USA: func_ov001_02155ca8
-extern "C" ARM int func_ov001_02155ca8(struct Struct_ov001_02155ca8* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    if (arg0->unknown_f8_0_ & 0x10) {
-        if (IsNotLocalWirelessGuest_0202c508(var1) != 0) {
-            void* var2 = GetWirelessLockTable_020e2ff8();
-            int var3 = GetWirelessLockStatus_020e34bc((struct WirelessLockTable_0208ab34*)var2, 1);
-            if (var3 == 1) {
+// USA: UpdateEventWirelessLockState_ov001_02155ca8
+extern "C" ARM int UpdateEventWirelessLockState_ov001_02155ca8(struct Struct_ov001_02155ca8* eventTask) {
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    if (eventTask->unknown_f8_0_ & 0x10) {
+        if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
+            void* lockTable = GetWirelessLockTable_020e2ff8();
+            int lockStatus = GetWirelessLockStatus_020e34bc((struct WirelessLockTable_0208ab34*)lockTable, 1);
+            if (lockStatus == 1) {
                 func_ov017_021bd5d0();
-                DisablePlayerControl_020397cc((struct Struct_02018300_3*)var0->GetUnknownGameObject(), 1);
-                ReleaseWirelessLock_020e3428(var2, 1);
+                DisablePlayerControl_020397cc((struct Struct_02018300_3*)gameState->GetUnknownGameObject(), 1);
+                ReleaseWirelessLock_020e3428(lockTable, 1);
             } else {
-                if ((unsigned int)(var3 - 3) > 2) {
-                    return arg0->unknown_a_;
+                if ((unsigned int)(lockStatus - 3) > 2) {
+                    return eventTask->state_a_;
                 }
-                func_020e3468((struct WirelessLock_0208ab34_2*)var2, 1);
-                QueueWirelessLockRequest_020e3368((unsigned char*)var2, 1);
-                return arg0->unknown_a_;
+                func_020e3468((struct WirelessLock_0208ab34_2*)lockTable, 1);
+                QueueWirelessLockRequest_020e3368((unsigned char*)lockTable, 1);
+                return eventTask->state_a_;
             }
         }
     }
-    return func_ov001_02154de4((struct Struct_ov001_02154de4*)arg0);
+    return func_ov001_02154de4((struct Struct_ov001_02154de4*)eventTask);
 }

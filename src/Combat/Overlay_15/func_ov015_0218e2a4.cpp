@@ -41,73 +41,73 @@ extern char data_ov015_02194160[];
 extern char data_ov015_02194167[];
 extern Vector3i data_ov015_02193d20;
 #if defined(jpn)
-struct Struct_ov015_02193fe0 { unsigned char unknown_2_; unsigned char unknown_1_; unsigned char unknown_0_; };
+struct Struct_ov015_02193fe0 { unsigned char targetBoneIndex_2_; unsigned char eyeBoneIndex_1_; unsigned char positionBoneIndex_0_; };
 #else
-struct Struct_ov015_02193fe0 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_; };
+struct Struct_ov015_02193fe0 { unsigned char positionBoneIndex_0_; unsigned char eyeBoneIndex_1_; unsigned char targetBoneIndex_2_; };
 #endif
 extern Struct_ov015_02193fe0 data_ov015_02193fe0;
-struct Struct_ov015_0218e2a4 { TextureVRAMArea_0203d028* unknown_0_; };
+struct Struct_ov015_0218e2a4 { TextureVRAMArea_0203d028* pTextureArenas_0_; };
 struct Struct_ov015_0218e2a4_2 {
     int unknown_0_;
-    Struct_ov015_0218e2a4* unknown_4_;
-    SafeAllocator* unknown_8_;
-    int unknown_c_;
+    Struct_ov015_0218e2a4* pTextureArenaSlot_4_;
+    SafeAllocator* pModelAllocators_8_;
+    int pName_c_;
     char unknown_10_[0xc];
-    unsigned char unknown_1c_;
+    unsigned char modelType_1c_;
     char unknown_1d_[7];
-    Object3D* unknown_24_;
+    Object3D* pModelObjects_24_;
     char unknown_28_[0x1c];
-    int unknown_44_;
+    int animationFlags_44_;
 };
-struct Struct_ov015_0218e2a4_3 { int unknown_0_; int unknown_4_; };
+struct Struct_ov015_0218e2a4_3 { int pLabel_0_; int pFileName_4_; };
 
-// USA: func_ov015_0218e2a4
-extern "C" ARM int func_ov015_0218e2a4(Struct_ov015_0218e2a4_2* arg0, Struct_ov015_0218e2a4_3* arg1) {
-    if (!arg1->unknown_4_) return 0;
-    char var0[0x20];
-    __clear(var0, 0x20);
-    arg0->unknown_8_->Reset();
-    int var1 = 1;
-    TextureVRAMArea_0203d028* var2 = arg0->unknown_4_->unknown_0_;
-    ((TextureArena*)(var2))->Reset();
-    ((TextureArena*)((char*)var2))->Restore();
-    if (arg0->unknown_1c_ == 5) sprintf(var0, data_ov015_02194078, arg1->unknown_4_);
-    else sprintf(var0, data_ov015_02194052, arg1->unknown_4_);
+// USA: LoadViewerCameraModel_ov015_0218e2a4
+extern "C" ARM int LoadViewerCameraModel_ov015_0218e2a4(Struct_ov015_0218e2a4_2* model, Struct_ov015_0218e2a4_3* menuEntry) {
+    if (!menuEntry->pFileName_4_) return 0;
+    char chrPath[0x20];
+    __clear(chrPath, 0x20);
+    model->pModelAllocators_8_->Reset();
+    int isLoaded = 1;
+    TextureVRAMArea_0203d028* textureArena = model->pTextureArenaSlot_4_->pTextureArenas_0_;
+    ((TextureArena*)(textureArena))->Reset();
+    ((TextureArena*)((char*)textureArena))->Restore();
+    if (model->modelType_1c_ == 5) sprintf(chrPath, data_ov015_02194078, menuEntry->pFileName_4_);
+    else sprintf(chrPath, data_ov015_02194052, menuEntry->pFileName_4_);
     BackgroundLoader::AddLockGlobal();
-    unsigned int var3 = 0;
-    if (!LoadFileIntoMemory(var0, g_fileScratchSpace, &var3)) var1 = 0;
+    unsigned int chrFileSize = 0;
+    if (!LoadFileIntoMemory(chrPath, g_fileScratchSpace, &chrFileSize)) isLoaded = 0;
     else {
-        ObjectArchiveLoadInfo var4;
-        ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var4);
-        SafeAllocator* var5 = arg0->unknown_8_;
-        const void* var7 = g_fileScratchSpace;
-        unsigned int var6 = var3;
-        int var8 = 1;
-        var4.allocator = var5;
-        var4.fileData = var7;
-        var4.unk_8 = var6;
-        var4.unk_10 = var8;
-        arg0->unknown_24_->LoadFromCHRArchive(&var4);
-        Model3D* var9 = arg0->unknown_24_->pModel_;
-        data_ov015_02193fe0.unknown_1_ = var9->GetBoneIndex(data_ov015_0219415c);
-        data_ov015_02193fe0.unknown_2_ = var9->GetBoneIndex(data_ov015_02194160);
-        data_ov015_02193fe0.unknown_0_ = var9->GetBoneIndex(data_ov015_02194167);
-        Nitro3DRenderContext* var10 = GetModel3DContext(var9);
-        Nitro3D_SetRenderHook(var10, func_ov015_0218bb3c, 0, 6, 3);
-        var10->flags |= 4;
-        Vector3i var11 = data_ov015_02193d20;
-        arg0->unknown_24_->SetScale(&var11);
-        arg0->unknown_24_->MaybeSetBCFGAnimation(0, arg0->unknown_44_);
+        ObjectArchiveLoadInfo loadInfo;
+        ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+        SafeAllocator* modelAllocator = model->pModelAllocators_8_;
+        const void* chrFileData = g_fileScratchSpace;
+        unsigned int fileSize = chrFileSize;
+        int isCopiedToAllocator = 1;
+        loadInfo.allocator = modelAllocator;
+        loadInfo.fileData = chrFileData;
+        loadInfo.unk_8 = fileSize;
+        loadInfo.unk_10 = isCopiedToAllocator;
+        model->pModelObjects_24_->LoadFromCHRArchive(&loadInfo);
+        Model3D* cameraModel = model->pModelObjects_24_->pModel_;
+        data_ov015_02193fe0.eyeBoneIndex_1_ = cameraModel->GetBoneIndex(data_ov015_0219415c);
+        data_ov015_02193fe0.targetBoneIndex_2_ = cameraModel->GetBoneIndex(data_ov015_02194160);
+        data_ov015_02193fe0.positionBoneIndex_0_ = cameraModel->GetBoneIndex(data_ov015_02194167);
+        Nitro3DRenderContext* renderContext = GetModel3DContext(cameraModel);
+        Nitro3D_SetRenderHook(renderContext, func_ov015_0218bb3c, 0, 6, 3);
+        renderContext->flags |= 4;
+        Vector3i scale = data_ov015_02193d20;
+        model->pModelObjects_24_->SetScale(&scale);
+        model->pModelObjects_24_->MaybeSetBCFGAnimation(0, model->animationFlags_44_);
     }
     BackgroundLoader::RemoveLockGlobal();
-    ((TextureArena*)((char*)var2))->Save();
-    if (!var1) return 0;
-    GameState* var12 = GameState::GetInstance();
-    if (!var12) return 0;
-    Struct_0204a120_2* var13 = func_020100cc((char*)var12);
-    if (!var13) return 0;
-    InitKeyControlledCamera_020a2cf0(var13);
-    SetKeyControlledCameraMode_020a3568((KeyControlledCamera_020a3568*)var13, 0);
-    arg0->unknown_c_ = arg1->unknown_0_;
+    ((TextureArena*)((char*)textureArena))->Save();
+    if (!isLoaded) return 0;
+    GameState* gameState = GameState::GetInstance();
+    if (!gameState) return 0;
+    Struct_0204a120_2* camera = func_020100cc((char*)gameState);
+    if (!camera) return 0;
+    InitKeyControlledCamera_020a2cf0(camera);
+    SetKeyControlledCameraMode_020a3568((KeyControlledCamera_020a3568*)camera, 0);
+    model->pName_c_ = menuEntry->pLabel_0_;
     return 1;
 }

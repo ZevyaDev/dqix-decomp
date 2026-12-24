@@ -76,7 +76,7 @@ extern "C" void func_ov015_02191c70(Struct_ov015_02190acc* arg0, int arg1);
 extern "C" Struct_ov015_0218b828_3* func_ov015_02193160(Struct_ov015_02190acc* arg0, int arg1, int* arg2);
 extern "C" void func_ov015_021931b4(Struct_ov015_02190d7c* arg0, int arg1);
 extern "C" int func_ov015_021931cc(Struct_ov015_02190d7c_2* arg0);
-extern "C" void func_ov015_02192700(Struct_ov015_02190acc* arg0, int arg1);
+extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int textColor);
 extern "C" int func_ov015_02190c2c(Struct_ov015_02190acc* arg0);
 extern "C" void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1);
 extern "C" void func_ov015_0218f308(Struct_ov015_0218c03c_2* arg0, const char* arg1);
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
             {
                 func_ov015_021931b4((Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
                 arg0->unknown_1a4_ = var2->unknown_b_;
-                func_ov015_02192700(arg0, 0);
+                BuildViewerMenu_ov015_02192700(arg0, 0);
                 return;
             }
             if (func_ov015_02190c2c(arg0))
@@ -133,7 +133,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
             {
                 func_ov015_0218f308(arg0->unknown_30_, var2->unknown_4_);
                 arg0->unknown_194_ = 1;
-                func_ov015_02192700(arg0, 0);
+                BuildViewerMenu_ov015_02192700(arg0, 0);
                 arg0->unknown_30_->unknown_38_ = 0;
                 func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
                 return;
@@ -161,16 +161,16 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
                 case 1:
                     func_ov015_021931b4((Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
                     arg0->unknown_1a4_ = 0x22;
-                    func_ov015_02192700(arg0, 0);
+                    BuildViewerMenu_ov015_02192700(arg0, 0);
                     return;
                 case 2:
                     func_ov015_021931b4((Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
                     arg0->unknown_1a4_ = 0x21;
-                    func_ov015_02192700(arg0, 0);
+                    BuildViewerMenu_ov015_02192700(arg0, 0);
                     return;
                 default:
                     arg0->unknown_194_ = 1;
-                    func_ov015_02192700(arg0, 0);
+                    BuildViewerMenu_ov015_02192700(arg0, 0);
                     arg0->unknown_30_->unknown_38_ = 0;
                     func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
                     return;
@@ -191,7 +191,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
             if (var6 >= 0)
             {
                 arg0->unknown_1a4_ = var6;
-                func_ov015_02192700(arg0, 0);
+                BuildViewerMenu_ov015_02192700(arg0, 0);
             }
         }
     }

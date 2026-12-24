@@ -13,12 +13,12 @@ struct Struct_ov003_02179e18;
 struct Struct_ov003_02179e18 {
     char unknown_0_[8];
     unsigned int unknown_8_0_ : 12;
-    unsigned int unknown_9_4_ : 2;
+    unsigned int sellability_9_4_ : 2;
 };
 
 struct Struct_ov003_0217ab34 {
     char unknown_0_[0xc];
-    short unknown_c_[1];
+    short itemIds_c_[1];
 };
 
 struct Struct_ov003_0217ab34_2 {
@@ -26,16 +26,16 @@ struct Struct_ov003_0217ab34_2 {
     struct Struct_ov003_02179e18* pSelectedItem_8_;
     char unknown_c_[0x30];
 #if defined(jpn)
-    char unknown_3c_[0x7f0 - 0x3c];
+    char itemInfoPanel_3c_[0x7f0 - 0x3c];
 #else
-    char unknown_3c_[0x874 - 0x3c];
+    char itemInfoPanel_3c_[0x874 - 0x3c];
 #endif
-    char unknown_874_[0x88c - 0x874];
-    char unknown_88c_[0x89c - 0x88c];
+    char itemTable_874_[0x88c - 0x874];
+    char keyRepeat_88c_[0x89c - 0x88c];
     struct MenuLayout_0207fdcc_2* pMenuLayout_89c_;
     char unknown_8a0_[0xff8 - 0x8a0];
     short* pCursorTextId_ff8_;
-    short unknown_ffc_;
+    short cursorMarkWindowId_ffc_;
     short windowId_ffe_;
     char unknown_1000_[0xe];
     short itemCursorTextId_100e_;
@@ -71,7 +71,7 @@ extern "C" int CountItemInBags_02086bf4(char* party, int itemId);
 extern "C" int func_ov003_02179e18(struct Struct_ov003_02179e18* arg0);
 extern "C" void func_ov003_02175d78(char* arg0);
 
-extern "C" int func_ov003_02179f34(void* arg0);
+extern "C" int CountShopSellListItems_ov003_02179f34(void* shop);
 extern "C" void func_ov003_02177dd4(void* arg0);
 extern "C" void func_ov003_021748c4(void* arg0);
 extern "C" void func_ov003_0217a14c(void* arg0);
@@ -90,215 +90,215 @@ extern "C" void func_ov003_02175df4(void* arg0);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov003_0217ab34
-extern "C" ARM void func_ov003_0217ab34(struct Struct_ov003_0217ab34_2* arg0) {
-    char* var0 = (char*)GetParty_02010828(GameState::GetInstance());
-    struct MenuLayout_0207fdcc_2* var1 = arg0->pMenuLayout_89c_;
+// USA: UpdateShopSellBagItem_ov003_0217ab34
+extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_0217ab34_2* shop) {
+    char* party = (char*)GetParty_02010828(GameState::GetInstance());
+    struct MenuLayout_0207fdcc_2* menuLayout = shop->pMenuLayout_89c_;
 
-    if (arg0->step_103f_ == 0) {
-        int var2 = func_ov003_02179f34(arg0);
-        arg0->flags_1046_ &= ~0x400;
-        if (var2 > 8) {
-            arg0->flags_1046_ |= 0x400;
+    if (shop->step_103f_ == 0) {
+        int itemCount = CountShopSellListItems_ov003_02179f34(shop);
+        shop->flags_1046_ &= ~0x400;
+        if (itemCount > 8) {
+            shop->flags_1046_ |= 0x400;
         }
-        arg0->windowId_ffe_ = 0x16;
-        if (arg0->itemCursorTextId_100e_ < 0) {
-            arg0->itemCursorTextId_100e_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var1, arg0->windowId_ffe_);
+        shop->windowId_ffe_ = 0x16;
+        if (shop->itemCursorTextId_100e_ < 0) {
+            shop->itemCursorTextId_100e_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, shop->windowId_ffe_);
         }
-        short var3 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var1, arg0->windowId_ffe_);
-        short var4 = (short)(arg0->itemCursorTextId_100e_ - var3);
-        struct Struct_ov003_0217ab34* var5 = (struct Struct_ov003_0217ab34*)var0;
-        arg0->itemId_103a_ = var5->unknown_c_[(short)(arg0->page_1014_ * 8 + var4)];
-        arg0->quantity_103c_ = 1;
-        func_ov003_02177dd4(arg0);
-        SetMenuLayoutWindowCursorMark_02081ea4(var1, arg0->windowId_ffe_, 0);
-        SetMenuLayoutWindowPalette_02080c68(var1, arg0->windowId_ffe_, 0);
-        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
-        arg0->pCursorTextId_ff8_ = 0;
-        arg0->step_103f_ = 1;
-        func_ov003_021748c4(arg0);
+        short firstSelectableTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, shop->windowId_ffe_);
+        short rowIndex = (short)(shop->itemCursorTextId_100e_ - firstSelectableTextId);
+        struct Struct_ov003_0217ab34* bag = (struct Struct_ov003_0217ab34*)party;
+        shop->itemId_103a_ = bag->itemIds_c_[(short)(shop->page_1014_ * 8 + rowIndex)];
+        shop->quantity_103c_ = 1;
+        func_ov003_02177dd4(shop);
+        SetMenuLayoutWindowCursorMark_02081ea4(menuLayout, shop->windowId_ffe_, 0);
+        SetMenuLayoutWindowPalette_02080c68(menuLayout, shop->windowId_ffe_, 0);
+        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
+        shop->pCursorTextId_ff8_ = 0;
+        shop->step_103f_ = 1;
+        func_ov003_021748c4(shop);
         return;
     }
 
-    if (arg0->step_103f_ == 1) {
-        short var6 = arg0->itemId_103a_;
-        arg0->pCursorTextId_ff8_ = &arg0->itemCursorTextId_100e_;
-        func_ov003_0217a14c(arg0);
-        SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910*)arg0->unknown_3c_, arg0->itemId_103a_);
-        if (func_ov003_021765b4(arg0) && var6 == arg0->itemId_103a_) {
+    if (shop->step_103f_ == 1) {
+        short previousItemId = shop->itemId_103a_;
+        shop->pCursorTextId_ff8_ = &shop->itemCursorTextId_100e_;
+        func_ov003_0217a14c(shop);
+        SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910*)shop->itemInfoPanel_3c_, shop->itemId_103a_);
+        if (func_ov003_021765b4(shop) && previousItemId == shop->itemId_103a_) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
-            arg0->pCursorTextId_ff8_ = 0;
-            arg0->pSelectedItem_8_ = FindItemData_020dedd0((struct ItemTable_0201099c_10*)arg0->unknown_874_, arg0->itemId_103a_);
-            if (arg0->pSelectedItem_8_ == 0) {
+            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
+            shop->pCursorTextId_ff8_ = 0;
+            shop->pSelectedItem_8_ = FindItemData_020dedd0((struct ItemTable_0201099c_10*)shop->itemTable_874_, shop->itemId_103a_);
+            if (shop->pSelectedItem_8_ == 0) {
                 return;
             }
-            arg0->unknown_ffc_ = arg0->windowId_ffe_;
-            SetMenuLayoutWindowPalette_02080c68(var1, arg0->windowId_ffe_, 1);
-            arg0->step_103f_ = 2;
-            if (arg0->pSelectedItem_8_->unknown_9_4_ == 0) {
-                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
-                arg0->messageId_1036_ = 0x12;
-                arg0->step_103f_ = 0;
-                arg0->flags_1046_ |= 0x20;
+            shop->cursorMarkWindowId_ffc_ = shop->windowId_ffe_;
+            SetMenuLayoutWindowPalette_02080c68(menuLayout, shop->windowId_ffe_, 1);
+            shop->step_103f_ = 2;
+            if (shop->pSelectedItem_8_->sellability_9_4_ == 0) {
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
+                shop->messageId_1036_ = 0x12;
+                shop->step_103f_ = 0;
+                shop->flags_1046_ |= 0x20;
 #if !defined(jpn)
-                arg0->flags_1046_ &= ~0x2000;
+                shop->flags_1046_ &= ~0x2000;
 #endif
                 return;
             }
-            switch (func_ov003_02179da8(arg0->pSelectedItem_8_, 1)) {
+            switch (func_ov003_02179da8(shop->pSelectedItem_8_, 1)) {
             case 1:
-                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
-                arg0->messageId_1036_ = 0xd;
-                arg0->step_103f_ = 6;
-                arg0->flags_1046_ |= 0x2000;
-                if (arg0->pSelectedItem_8_->unknown_9_4_ == 2) {
-                    arg0->messageId_1036_ = 0x11;
-                    arg0->step_103f_ = 4;
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
+                shop->messageId_1036_ = 0xd;
+                shop->step_103f_ = 6;
+                shop->flags_1046_ |= 0x2000;
+                if (shop->pSelectedItem_8_->sellability_9_4_ == 2) {
+                    shop->messageId_1036_ = 0x11;
+                    shop->step_103f_ = 4;
                 }
                 break;
             case 2:
-                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
-                arg0->messageId_1036_ = 0x1c;
-                arg0->state_103e_ = 1;
-                arg0->step_103f_ = 0;
-                arg0->flags_1046_ |= 0x2000;
+                CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
+                shop->messageId_1036_ = 0x1c;
+                shop->state_103e_ = 1;
+                shop->step_103f_ = 0;
+                shop->flags_1046_ |= 0x2000;
                 break;
             }
             return;
         }
-        if (func_ov003_021766e8(arg0) == 0) {
+        if (func_ov003_021766e8(shop) == 0) {
             return;
         }
-        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
-        arg0->pCursorTextId_ff8_ = 0;
-        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
-        arg0->state_103e_ = 4;
-        arg0->step_103f_ = 1;
-        arg0->flags_1046_ |= 0x2000;
+        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
+        shop->pCursorTextId_ff8_ = 0;
+        CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
+        shop->state_103e_ = 4;
+        shop->step_103f_ = 1;
+        shop->flags_1046_ |= 0x2000;
         return;
     }
 
-    if (arg0->step_103f_ == 2) {
-        func_ov003_02177208(arg0);
-        func_ov003_0217726c(arg0);
-        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
-        arg0->step_103f_ = 3;
-        arg0->touchRepeatTimer_104a_ = 0;
+    if (shop->step_103f_ == 2) {
+        func_ov003_02177208(shop);
+        func_ov003_0217726c(shop);
+        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
+        shop->step_103f_ = 3;
+        shop->touchRepeatTimer_104a_ = 0;
         return;
     }
 
-    if (arg0->step_103f_ == 3) {
-        int var7 = 0;
-        if (arg0->touchRepeatTimer_104a_ < 5) {
-            arg0->touchRepeatTimer_104a_++;
+    if (shop->step_103f_ == 3) {
+        int quantityDelta = 0;
+        if (shop->touchRepeatTimer_104a_ < 5) {
+            shop->touchRepeatTimer_104a_++;
         } else {
-            var7 = func_ov003_02178218(arg0);
-            if (var7 != 0) {
-                arg0->touchRepeatTimer_104a_ = 0;
+            quantityDelta = func_ov003_02178218(shop);
+            if (quantityDelta != 0) {
+                shop->touchRepeatTimer_104a_ = 0;
             }
         }
-        int var8 = UpdateKeyRepeat_02081f20(arg0->unknown_88c_, GameState::GetInstance()->GetTickCount());
-        if ((unsigned short)(var8 + 0xffff) <= 1) {
-            unsigned short var9 = func_ov003_0217b200((void**)arg0->unknown_88c_);
-            if (var9 == 0x40) {
-                var7 = 1;
-            } else if (var9 == 0x80) {
-                var7 = -1;
-            } else if (var9 == 0x20) {
-                var7 = 0x83;
-            } else if (var9 == 0x10) {
-                var7 = -0x83;
+        int keyEvent = UpdateKeyRepeat_02081f20(shop->keyRepeat_88c_, GameState::GetInstance()->GetTickCount());
+        if ((unsigned short)(keyEvent + 0xffff) <= 1) {
+            unsigned short repeatedKey = func_ov003_0217b200((void**)shop->keyRepeat_88c_);
+            if (repeatedKey == 0x40) {
+                quantityDelta = 1;
+            } else if (repeatedKey == 0x80) {
+                quantityDelta = -1;
+            } else if (repeatedKey == 0x20) {
+                quantityDelta = 0x83;
+            } else if (repeatedKey == 0x10) {
+                quantityDelta = -0x83;
             }
         }
-        if (var7 != 0) {
-            int var10 = arg0->quantity_103c_ + var7;
-            int var11 = CountItemInBags_02086bf4(var0, arg0->itemId_103a_);
-            int var12 = func_ov003_02179e18(arg0->pSelectedItem_8_);
-            if (var12 < var11) {
-                var11 = var12;
+        if (quantityDelta != 0) {
+            int newQuantity = shop->quantity_103c_ + quantityDelta;
+            int maxQuantity = CountItemInBags_02086bf4(party, shop->itemId_103a_);
+            int sellableCount = func_ov003_02179e18(shop->pSelectedItem_8_);
+            if (sellableCount < maxQuantity) {
+                maxQuantity = sellableCount;
             }
-            if (var11 < var10) {
-                var10 = var11;
+            if (maxQuantity < newQuantity) {
+                newQuantity = maxQuantity;
             }
-            if (var10 <= 1) {
-                var10 = 1;
+            if (newQuantity <= 1) {
+                newQuantity = 1;
             }
-            arg0->isQuantityRaised_104b_ = arg0->quantity_103c_ < var10;
-            arg0->isQuantityLowered_104c_ = var10 < arg0->quantity_103c_;
-            arg0->quantity_103c_ = var10;
-            func_ov003_02177208(arg0);
-            func_ov003_0217726c(arg0);
+            shop->isQuantityRaised_104b_ = shop->quantity_103c_ < newQuantity;
+            shop->isQuantityLowered_104c_ = newQuantity < shop->quantity_103c_;
+            shop->quantity_103c_ = newQuantity;
+            func_ov003_02177208(shop);
+            func_ov003_0217726c(shop);
         }
-        int var13 = func_ov003_021782a0(arg0);
-        if (g_keyManager.TestKeysPressed(0x401) != 0 || var13 == 1) {
+        int touchChoice = func_ov003_021782a0(shop);
+        if (g_keyManager.TestKeysPressed(0x401) != 0 || touchChoice == 1) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)var1, 0);
-            arg0->messageId_1036_ = 0xd;
-            if (arg0->quantity_103c_ > 1) {
-                arg0->messageId_1036_ = 0x20;
+            CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
+            shop->messageId_1036_ = 0xd;
+            if (shop->quantity_103c_ > 1) {
+                shop->messageId_1036_ = 0x20;
             }
-            arg0->step_103f_ = 6;
-            arg0->flags_1046_ |= 0x2000;
-            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
-            if (arg0->pSelectedItem_8_->unknown_9_4_ == 2) {
-                arg0->messageId_1036_ = 0x11;
-                arg0->step_103f_ = 4;
+            shop->step_103f_ = 6;
+            shop->flags_1046_ |= 0x2000;
+            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
+            if (shop->pSelectedItem_8_->sellability_9_4_ == 2) {
+                shop->messageId_1036_ = 0x11;
+                shop->step_103f_ = 4;
             }
-        } else if (g_keyManager.TestKeysPressed(2) != 0 || var13 == -1) {
-            CloseMenuLayoutWindow_0207fdcc(var1, 9);
-            CloseMenuLayoutWindow_0207fdcc(var1, 10);
-            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
-            arg0->step_103f_ = 0;
+        } else if (g_keyManager.TestKeysPressed(2) != 0 || touchChoice == -1) {
+            CloseMenuLayoutWindow_0207fdcc(menuLayout, 9);
+            CloseMenuLayoutWindow_0207fdcc(menuLayout, 10);
+            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
+            shop->step_103f_ = 0;
         }
         return;
     }
 
-    if (arg0->step_103f_ == 4) {
-        func_ov003_02176468(arg0);
-        arg0->step_103f_ = 5;
+    if (shop->step_103f_ == 4) {
+        func_ov003_02176468(shop);
+        shop->step_103f_ = 5;
         return;
     }
 
-    if (arg0->step_103f_ == 5) {
-        int var14 = func_ov003_021764f4(arg0);
-        if (var14 != -1) {
-            if (var14 != 1) {
+    if (shop->step_103f_ == 5) {
+        int choice = func_ov003_021764f4(shop);
+        if (choice != -1) {
+            if (choice != 1) {
                 return;
             }
-            arg0->messageId_1036_ = 0x10;
-            arg0->step_103f_ = 6;
+            shop->messageId_1036_ = 0x10;
+            shop->step_103f_ = 6;
         } else {
-            arg0->messageId_1036_ = 0x30;
-            arg0->step_103f_ = 0;
-            arg0->flags_1046_ |= 0x20;
+            shop->messageId_1036_ = 0x30;
+            shop->step_103f_ = 0;
+            shop->flags_1046_ |= 0x20;
         }
         return;
     }
 
-    if (arg0->step_103f_ == 6) {
-        func_ov003_02176468(arg0);
-        arg0->step_103f_ = 7;
+    if (shop->step_103f_ == 6) {
+        func_ov003_02176468(shop);
+        shop->step_103f_ = 7;
         return;
     }
 
-    if (arg0->step_103f_ == 7) {
-        int var15 = func_ov003_021764f4(arg0);
-        if (var15 != -1) {
-            if (var15 != 1) {
+    if (shop->step_103f_ == 7) {
+        int choice = func_ov003_021764f4(shop);
+        if (choice != -1) {
+            if (choice != 1) {
                 return;
             }
-            func_ov003_02175d78((char*)arg0);
-            func_ov003_02175df4(arg0);
-            arg0->messageId_1036_ = 0xe;
-            arg0->state_103e_ = 4;
-            arg0->step_103f_ = 1;
-            arg0->flags_1046_ |= 0x20;
+            func_ov003_02175d78((char*)shop);
+            func_ov003_02175df4(shop);
+            shop->messageId_1036_ = 0xe;
+            shop->state_103e_ = 4;
+            shop->step_103f_ = 1;
+            shop->flags_1046_ |= 0x20;
         } else {
-            arg0->messageId_1036_ = 0x30;
-            arg0->state_103e_ = 6;
-            arg0->step_103f_ = 0;
-            arg0->flags_1046_ |= 0x20;
+            shop->messageId_1036_ = 0x30;
+            shop->state_103e_ = 6;
+            shop->step_103f_ = 0;
+            shop->flags_1046_ |= 0x20;
         }
     }
 }

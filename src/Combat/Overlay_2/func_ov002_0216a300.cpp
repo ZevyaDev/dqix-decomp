@@ -41,7 +41,7 @@ extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, 
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0 *windowManager, int isAll);
 extern "C" void func_ov017_0219577c(int arg0, int arg1, int arg2);
-extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
+extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" void func_ov002_0216bfd4(char *arg0, int arg1);
 extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
 extern "C" int func_ov002_0215753c(unsigned char *arg0);
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateMenuYesNoWindow_ov002_0216a300(char *menu) {
                                 char *target = (char *)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), *(signed char *) (menu + RG(0x1c00 + 0x21, 0x1a00 + 0xe9)));
                                 int isTargetValid  = 1;
                                 if (target != NULL && *(unsigned short *) (*(char **) (target + 0x130) + 4) == 0) isTargetValid = 0;
-                                if (!func_020dc920(*(unsigned char *) (menu + 0x1000 + RG(0xc21, 0xae9)), 1, 0, 0)) isTargetValid = 0;
+                                if (!IsPartyMemberReachable_020dc920(*(unsigned char *) (menu + 0x1000 + RG(0xc21, 0xae9)), 1, 0, 0)) isTargetValid = 0;
                                 if (isTargetValid) {
                                     func_ov002_0216bfd4(menu, 1);
                                     func_ov017_021d0198(1, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1a00 + 0xe8)),

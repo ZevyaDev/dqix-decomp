@@ -7,28 +7,28 @@ struct Struct_0205563c;
 
 struct Struct_ov015_0218bcb0
 {
-    char* unknown_0_;
+    char* pScene_0_;
     Struct_ov015_0218bcb0_2* unknown_4_;
     SafeAllocator* unknown_8_;
     const char* unknown_c_;
     void* unknown_10_;
-    void* unknown_14_;
-    unsigned int unknown_18_;
+    void* pAnimationBuffer_14_;
+    unsigned int animationBufferSize_18_;
     unsigned char unknown_1c_;
     char unknown_1d_[3];
     int* unknown_20_;
-    Object3D* unknown_24_;
+    Object3D* pModelObjects_24_;
     Struct_0205563c* unknown_28_;
     char unknown_2c_[0xc];
     short unknown_38_;
     unsigned char unknown_3a_;
-    unsigned char unknown_3b_;
+    unsigned char gender_3b_;
     char unknown_3c_[0xc];
-    int unknown_48_;
+    int isBattleMotionSet_48_;
     char unknown_4c_[0x10];
 };
 
 extern "C" int func_ov015_0218bcb0(void*);
 extern "C" void func_ov015_0218f0c4(void*);
 extern "C" void func_ov015_0218c274(Struct_ov015_0218bcb0*, char*, int);
-extern "C" void func_ov015_0218c920(void*, int);
+extern "C" void LoadViewerDollAnimations_ov015_0218c920(void*, int);

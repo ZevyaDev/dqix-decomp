@@ -112,7 +112,7 @@ struct Struct_ov012_0218b188
 struct TextWindowManager_0205def8;
 struct TextWindowManager_0205d6a0;
 
-extern "C" void func_ov023_021e7404(void* arg0, int arg1);
+extern "C" void UpdatePlayerInfoPanel_ov023_021e7404(void* panel, int ticks);
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
 extern "C" void func_ov012_02185cf8(Struct_ov012_02184acc* arg0);
 extern "C" Struct_ov012_02184acc_2* GetMessageWindow_020421a0();
@@ -141,7 +141,7 @@ static inline Struct_ov012_02184acc_3* inline_ov012_02184acc(GameState* arg0)
 extern "C" ARM int UpdateProfileMenu_ov012_02184acc(Struct_ov012_02184acc* profileMenu, int ticks)
 {
     profileMenu->ticks_13a4_ = ticks;
-    func_ov023_021e7404(profileMenu->playerInfoPanel_d28_, ticks);
+    UpdatePlayerInfoPanel_ov023_021e7404(profileMenu->playerInfoPanel_d28_, ticks);
     profileMenu->cursorChange_1398_ = UpdateTextWindowManager_0205d0e0(profileMenu->windowManager_ac_, ticks);
     Struct_ov012_0218b188 windowHandlers = data_ov012_0218b188;
     windowHandlers.windowHandlers_0_[16] = gNullMemberFunctionPointer_020e6d5c;

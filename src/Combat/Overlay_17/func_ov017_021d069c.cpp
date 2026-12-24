@@ -3,7 +3,7 @@
 extern "C" int GetZone3D_02012fe4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void func_ov017_021d0490(int arg0);
-extern "C" void func_ov017_021c3e18(int arg0);
+extern "C" void SendPartyPositions_ov017_021c3e18(int isMoveInstant);
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void func_ov017_021bd2f0(void* arg0, void* arg1);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov017_021d069c(int arg0, struct Struct_ov017_021d069c* 
     unsigned char* var0 = *(unsigned char**)((char*)arg3 + 0x3000 + Enum_ov017_021d069c_1844);
     if (IsNotLocalWirelessGuest_0202c508(arg4)) {
         func_ov017_021d0490(arg0);
-        func_ov017_021c3e18(1);
+        SendPartyPositions_ov017_021c3e18(1);
         return;
     }
     if (arg0 != 0) {

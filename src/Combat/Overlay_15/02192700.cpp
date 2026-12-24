@@ -18,72 +18,72 @@ struct Struct_ov015_02192700 { char unknown_0_[0x40]; };
 
 struct Struct_ov015_02192700_2 {
     char unknown_0_[0x62];
-    unsigned short unknown_62_;
+    unsigned short visibleRowCount_62_;
     char unknown_64_[0x6d - 0x64];
-    unsigned char unknown_6d_;
+    unsigned char flags_6d_;
 };
 
 struct Struct_ov015_02192700_3 {
     char unknown_0_[0xc];
-    char* unknown_c_;
+    char* pName_c_;
 };
 
 struct Struct_ov015_02192700_4 {
-    struct Struct_ov015_02192700_3* unknown_0_;
-    struct Struct_ov015_02192700_4* unknown_4_;
+    struct Struct_ov015_02192700_3* pModel_0_;
+    struct Struct_ov015_02192700_4* pNext_4_;
 };
 
-struct Struct_ov015_0218bb14 { char* unknown_0_; int unknown_4_; };
-struct Struct_ov015_0218bb14_2 { void* unknown_0_; struct Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int unknown_c_; };
+struct Struct_ov015_0218bb14 { char* pName_0_; int unknown_4_; };
+struct Struct_ov015_0218bb14_2 { void* unknown_0_; struct Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int presetCount_c_; };
 
 struct Struct_ov015_02192700_5 {
-    char* unknown_0_;
+    char* pLabel_0_;
     int unknown_4_;
-    short unknown_8_;
+    short entryId_8_;
 };
 
 struct Struct_ov015_02192700_6 {
-    int unknown_0_;
-    int unknown_4_;
+    int pName_0_;
+    int pModelName_4_;
 };
 
 struct Struct_ov002_0215a658 {
     int unknown_0_;
-    char* unknown_4_;
+    char* pName_4_;
 };
 
 struct BCFG;
 
 struct Struct_ov015_02192700_7 {
     int unknown_0_;
-    char unknown_4_[0x24];
-    struct Struct_ov015_02192700_7* unknown_28_;
+    char bcfgData_4_[0x24];
+    struct Struct_ov015_02192700_7* pNext_28_;
 };
 
 struct Struct_ov015_02192700_8 {
     char unknown_0_[0x2c];
-    struct Struct_ov015_02192700_4* unknown_2c_;
-    void* unknown_30_;
-    struct Struct_ov015_02192700_3* unknown_34_;
+    struct Struct_ov015_02192700_4* pFirstModelNode_2c_;
+    void* pCurrentModel_30_;
+    struct Struct_ov015_02192700_3* pSelectedModel_34_;
     char unknown_38_[0x3c - 0x38];
-    struct Struct_ov015_0218bb14_2 unknown_3c_;
-    char unknown_4c_[0x64 - 0x4c];
-    char unknown_64_[0x194 - 0x64];
-    int unknown_194_;
+    struct Struct_ov015_0218bb14_2 menuTables_3c_;
+    char itemTable_4c_[0x64 - 0x4c];
+    char monsterTable_64_[0x194 - 0x64];
+    int menuMode_194_;
     char unknown_198_[0x19c - 0x198];
-    unsigned char unknown_19c_[5];
+    unsigned char infoToggles_19c_[5];
     char unknown_1a1_[0x1a4 - 0x1a1];
-    int unknown_1a4_;
+    int menuPage_1a4_;
     char unknown_1a8_[0x268 - 0x1a8];
-    short unknown_268_[(0x2c4 - 0x268) / 2];
-    struct Struct_ov015_02192700_2 unknown_2c4_;
+    short pageCursorRows_268_[(0x2c4 - 0x268) / 2];
+    struct Struct_ov015_02192700_2 textMenu_2c4_;
     char unknown_332_[0x344 - 0x332];
-    struct Struct_ov015_02192700* unknown_344_;
-    int unknown_348_;
-    float unknown_34c_;
-    unsigned char unknown_350_;
+    struct Struct_ov015_02192700* pMenuEntries_344_;
+    int scrollBarHeight_348_;
+    float scrollBarStep_34c_;
+    unsigned char isRedrawNeeded_350_;
     char unknown_351_[0x354 - 0x351];
-    int unknown_354_;
+    int textColor_354_;
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -157,322 +157,322 @@ extern const char gUncheckedMenuItemPrefix_ov015_0219451b[];
 extern const char gMotionMenuLabel_ov015_0219451f[];
 
 static inline const char* inline_ov015_02192700(struct Struct_ov015_02192700_3* arg0) {
-    return arg0->unknown_c_;
+    return arg0->pName_c_;
 }
 
-// USA: func_ov015_02192700
-extern "C" ARM void func_ov015_02192700(struct Struct_ov015_02192700_8* arg0, int arg1) {
-    char var0[0x80];
-    char var1[0x100];
-    char var2[0x80];
-    int var3;
-    int var4;
+// USA: BuildViewerMenu_ov015_02192700
+extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_8* scene, int textColor) {
+    char title[0x80];
+    char monsterText[0x100];
+    char infoText[0x80];
+    int entryIndex;
+    int i;
 
-    if (arg0->unknown_344_ != 0) {
-        func_02012da4(&gMainHeap_02114e20, arg0->unknown_344_);
-        arg0->unknown_344_ = 0;
+    if (scene->pMenuEntries_344_ != 0) {
+        func_02012da4(&gMainHeap_02114e20, scene->pMenuEntries_344_);
+        scene->pMenuEntries_344_ = 0;
     }
-    arg0->unknown_354_ = arg1;
-    __clear(var0, 0x80);
-    func_0202a91c((Struct_02029634_3*)&arg0->unknown_2c4_);
-    InitTextMenu_02029568(&arg0->unknown_2c4_);
-    arg0->unknown_2c4_.unknown_6d_ |= 6;
+    scene->textColor_354_ = textColor;
+    __clear(title, 0x80);
+    func_0202a91c((Struct_02029634_3*)&scene->textMenu_2c4_);
+    InitTextMenu_02029568(&scene->textMenu_2c4_);
+    scene->textMenu_2c4_.flags_6d_ |= 6;
 
-    if (arg0->unknown_194_ == 0 || arg0->unknown_194_ == 2) {
-        switch (arg0->unknown_1a4_) {
+    if (scene->menuMode_194_ == 0 || scene->menuMode_194_ == 2) {
+        switch (scene->menuPage_1a4_) {
         case 0:
-            func_020294cc(&arg0->unknown_2c4_, gTopMenuTitleLabel_ov015_021943a5);
+            func_020294cc(&scene->textMenu_2c4_, gTopMenuTitleLabel_ov015_021943a5);
             break;
         case 1:
-            func_020294cc(&arg0->unknown_2c4_, gModelLoadMenuLabel_ov015_021943b0);
+            func_020294cc(&scene->textMenu_2c4_, gModelLoadMenuLabel_ov015_021943b0);
             break;
         case 2:
-            func_020294cc(&arg0->unknown_2c4_, gModelDeleteMenuLabel_ov015_021943b7);
+            func_020294cc(&scene->textMenu_2c4_, gModelDeleteMenuLabel_ov015_021943b7);
             break;
         case 3:
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021942a2);
+            func_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
             break;
         case 4:
-            func_020294cc(&arg0->unknown_2c4_, gPlayerMenuLabel_ov015_021943bd);
+            func_020294cc(&scene->textMenu_2c4_, gPlayerMenuLabel_ov015_021943bd);
             break;
         case 6:
-            func_020294cc(&arg0->unknown_2c4_, gMonsterMenuLabel_ov015_021943c6);
+            func_020294cc(&scene->textMenu_2c4_, gMonsterMenuLabel_ov015_021943c6);
             break;
         case 7:
-            func_020294cc(&arg0->unknown_2c4_, gEffectMenuLabel_ov015_021943d0);
+            func_020294cc(&scene->textMenu_2c4_, gEffectMenuLabel_ov015_021943d0);
             break;
         case 5:
-            func_020294cc(&arg0->unknown_2c4_, gNPCMenuLabel_ov015_021943d9);
+            func_020294cc(&scene->textMenu_2c4_, gNPCMenuLabel_ov015_021943d9);
             break;
         case 8:
-            func_020294cc(&arg0->unknown_2c4_, gMotionCameraMenuLabel_ov015_021943df);
+            func_020294cc(&scene->textMenu_2c4_, gMotionCameraMenuLabel_ov015_021943df);
             break;
         case 15:
-            func_020294cc(&arg0->unknown_2c4_, gGenderMenuLabel_ov015_021943ef);
+            func_020294cc(&scene->textMenu_2c4_, gGenderMenuLabel_ov015_021943ef);
             break;
         case 17:
-            func_020294cc(&arg0->unknown_2c4_, gFaceMenuLabel_ov015_021943f8);
+            func_020294cc(&scene->textMenu_2c4_, gFaceMenuLabel_ov015_021943f8);
             break;
         case 18:
-            func_020294cc(&arg0->unknown_2c4_, gEyeColorMenuLabel_ov015_021943ff);
+            func_020294cc(&scene->textMenu_2c4_, gEyeColorMenuLabel_ov015_021943ff);
             break;
         case 19:
-            func_020294cc(&arg0->unknown_2c4_, gSkinColorMenuLabel_ov015_0219440c);
+            func_020294cc(&scene->textMenu_2c4_, gSkinColorMenuLabel_ov015_0219440c);
             break;
         case 20:
-            func_020294cc(&arg0->unknown_2c4_, gHairstyleMenuLabel_ov015_0219441a);
+            func_020294cc(&scene->textMenu_2c4_, gHairstyleMenuLabel_ov015_0219441a);
             break;
         case 21:
-            func_020294cc(&arg0->unknown_2c4_, gHairColorMenuLabel_ov015_02194426);
+            func_020294cc(&scene->textMenu_2c4_, gHairColorMenuLabel_ov015_02194426);
             break;
         case 23:
-            func_020294cc(&arg0->unknown_2c4_, gArmorMenuLabel_ov015_02194434);
+            func_020294cc(&scene->textMenu_2c4_, gArmorMenuLabel_ov015_02194434);
             break;
         case 24:
-            func_020294cc(&arg0->unknown_2c4_, gArmMenuLabel_ov015_0219443d);
+            func_020294cc(&scene->textMenu_2c4_, gArmMenuLabel_ov015_0219443d);
             break;
         case 25:
-            func_020294cc(&arg0->unknown_2c4_, gTrousersMenuLabel_ov015_02194442);
+            func_020294cc(&scene->textMenu_2c4_, gTrousersMenuLabel_ov015_02194442);
             break;
         case 26:
-            func_020294cc(&arg0->unknown_2c4_, gShoesMenuLabel_ov015_0219444b);
+            func_020294cc(&scene->textMenu_2c4_, gShoesMenuLabel_ov015_0219444b);
             break;
         case 27:
-            func_020294cc(&arg0->unknown_2c4_, gWeaponMenuLabel_ov015_02194452);
+            func_020294cc(&scene->textMenu_2c4_, gWeaponMenuLabel_ov015_02194452);
             break;
         case 28:
-            func_020294cc(&arg0->unknown_2c4_, gShieldMenuLabel_ov015_02194459);
+            func_020294cc(&scene->textMenu_2c4_, gShieldMenuLabel_ov015_02194459);
             break;
         case 22:
-            func_020294cc(&arg0->unknown_2c4_, gHelmetMenuLabel_ov015_0219445e);
+            func_020294cc(&scene->textMenu_2c4_, gHelmetMenuLabel_ov015_0219445e);
             break;
         case 29:
-            func_020294cc(&arg0->unknown_2c4_, gExtendedMotionMenuLabel_ov015_02194463);
+            func_020294cc(&scene->textMenu_2c4_, gExtendedMotionMenuLabel_ov015_02194463);
             break;
         case 30:
-            func_020294cc(&arg0->unknown_2c4_, gEventMotionMenuLabel_ov015_02194470);
+            func_020294cc(&scene->textMenu_2c4_, gEventMotionMenuLabel_ov015_02194470);
             break;
         case 31:
-            func_020294cc(&arg0->unknown_2c4_, gSkillMotionMenuLabel_ov015_0219447f);
+            func_020294cc(&scene->textMenu_2c4_, gSkillMotionMenuLabel_ov015_0219447f);
             break;
         case 16:
-            func_020294cc(&arg0->unknown_2c4_, gBuildMenuLabel_ov015_0219448e);
+            func_020294cc(&scene->textMenu_2c4_, gBuildMenuLabel_ov015_0219448e);
             break;
         case 11:
-            func_020294cc(&arg0->unknown_2c4_, gEventMenuLabel_ov015_02194496);
+            func_020294cc(&scene->textMenu_2c4_, gEventMenuLabel_ov015_02194496);
             break;
         case 12:
-            func_020294cc(&arg0->unknown_2c4_, gVillagerMenuLabel_ov015_0219449e);
+            func_020294cc(&scene->textMenu_2c4_, gVillagerMenuLabel_ov015_0219449e);
             break;
         case 33:
-            func_020294cc(&arg0->unknown_2c4_, gNPCMotionMenuLabel_ov015_021944a9);
+            func_020294cc(&scene->textMenu_2c4_, gNPCMotionMenuLabel_ov015_021944a9);
             break;
         case 32:
-            func_020294cc(&arg0->unknown_2c4_, gGestureMotionMenuLabel_ov015_021944b6);
+            func_020294cc(&scene->textMenu_2c4_, gGestureMotionMenuLabel_ov015_021944b6);
             break;
         case 13:
-            func_020294cc(&arg0->unknown_2c4_, gEventCameraMenuLabel_ov015_021944c5);
+            func_020294cc(&scene->textMenu_2c4_, gEventCameraMenuLabel_ov015_021944c5);
             break;
         case 14:
-            func_020294cc(&arg0->unknown_2c4_, gSkillCameraMenuLabel_ov015_021944d4);
+            func_020294cc(&scene->textMenu_2c4_, gSkillCameraMenuLabel_ov015_021944d4);
             break;
         case 34:
 #if defined(jpn)
-            func_020294cc(&arg0->unknown_2c4_, gPlayerOperationMenuLabel_ov015_jpn_021950a5);
+            func_020294cc(&scene->textMenu_2c4_, gPlayerOperationMenuLabel_ov015_jpn_021950a5);
 #else
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021942a2);
+            func_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
 #endif
             break;
         case 35:
-            func_020294cc(&arg0->unknown_2c4_, gOptionMenuLabel_ov015_021944e3);
+            func_020294cc(&scene->textMenu_2c4_, gOptionMenuLabel_ov015_021944e3);
             break;
         case 36:
 #if defined(jpn)
-            func_020294cc(&arg0->unknown_2c4_, gCharacterOperationMenuLabel_ov015_jpn_021950c3);
+            func_020294cc(&scene->textMenu_2c4_, gCharacterOperationMenuLabel_ov015_jpn_021950c3);
 #else
-            func_020294cc(&arg0->unknown_2c4_, data_ov015_021942a2);
+            func_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
 #endif
             break;
         case 38:
-            func_020294cc(&arg0->unknown_2c4_, gInfoMenuLabel_ov015_021944ec);
+            func_020294cc(&scene->textMenu_2c4_, gInfoMenuLabel_ov015_021944ec);
             break;
         case 39:
-            func_020294cc(&arg0->unknown_2c4_, gMoveMenuLabel_ov015_021944f3);
+            func_020294cc(&scene->textMenu_2c4_, gMoveMenuLabel_ov015_021944f3);
             break;
         case 40:
-            func_020294cc(&arg0->unknown_2c4_, gPresetMenuLabel_ov015_021944fa);
+            func_020294cc(&scene->textMenu_2c4_, gPresetMenuLabel_ov015_021944fa);
             break;
         case 37:
-            if (arg0->unknown_34_ != 0) {
-                sprintf(var0, gBracketedMenuTitleFormat_ov015_02194503, arg0->unknown_34_->unknown_c_);
+            if (scene->pSelectedModel_34_ != 0) {
+                sprintf(title, gBracketedMenuTitleFormat_ov015_02194503, scene->pSelectedModel_34_->pName_c_);
             }
-            func_020294cc(&arg0->unknown_2c4_, var0);
+            func_020294cc(&scene->textMenu_2c4_, title);
             break;
         }
 
-        var4 = 0;
-        if (arg0->unknown_1a4_ == 2 || arg0->unknown_1a4_ == 3 || arg0->unknown_1a4_ == 36) {
-            struct Struct_ov015_02192700_4* var5;
-            for (var5 = arg0->unknown_2c_; var5 != 0; var5 = var5->unknown_4_) {
-                var4++;
+        i = 0;
+        if (scene->menuPage_1a4_ == 2 || scene->menuPage_1a4_ == 3 || scene->menuPage_1a4_ == 36) {
+            struct Struct_ov015_02192700_4* countedNode;
+            for (countedNode = scene->pFirstModelNode_2c_; countedNode != 0; countedNode = countedNode->pNext_4_) {
+                i++;
             }
-            if (var4 == 0) {
-                arg0->unknown_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(struct Struct_ov015_02192700));
+            if (i == 0) {
+                scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(struct Struct_ov015_02192700));
             } else {
-                arg0->unknown_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var4 * sizeof(struct Struct_ov015_02192700));
+                scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, i * sizeof(struct Struct_ov015_02192700));
             }
-            if (var4 == 0) {
-                InitTextMenuEntry_0202949c((char*)arg0->unknown_344_);
+            if (i == 0) {
+                InitTextMenuEntry_0202949c((char*)scene->pMenuEntries_344_);
 #if defined(jpn)
-                func_020294cc(arg0->unknown_344_, gNoEntriesText_ov015_jpn_021950f0);
+                func_020294cc(scene->pMenuEntries_344_, gNoEntriesText_ov015_jpn_021950f0);
 #else
-                func_020294cc(arg0->unknown_344_, GetGameString((eGameString)(1000)));
+                func_020294cc(scene->pMenuEntries_344_, GetGameString((eGameString)(1000)));
 #endif
-                func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)arg0->unknown_344_);
-                var4 = 1;
+                func_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)scene->pMenuEntries_344_);
+                i = 1;
             } else {
-                struct Struct_ov015_02192700_4* var6 = arg0->unknown_2c_;
-                for (var4 = 0; var6 != 0; var4++) {
-                    InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var4]);
-                    func_020294cc(&arg0->unknown_344_[var4], inline_ov015_02192700(var6->unknown_0_));
-                    func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)&arg0->unknown_344_[var4]);
-                    var6 = var6->unknown_4_;
+                struct Struct_ov015_02192700_4* modelNode = scene->pFirstModelNode_2c_;
+                for (i = 0; modelNode != 0; i++) {
+                    InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[i]);
+                    func_020294cc(&scene->pMenuEntries_344_[i], inline_ov015_02192700(modelNode->pModel_0_));
+                    func_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);
+                    modelNode = modelNode->pNext_4_;
                 }
             }
-        } else if (arg0->unknown_1a4_ == 40) {
-            arg0->unknown_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, arg0->unknown_3c_.unknown_c_ * sizeof(struct Struct_ov015_02192700));
-            for (; var4 < arg0->unknown_3c_.unknown_c_; var4++) {
-                struct Struct_ov015_0218bb14* var7 = func_ov015_0218bb14(&arg0->unknown_3c_, var4);
-                InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var4]);
-                func_020294cc(&arg0->unknown_344_[var4], var7->unknown_0_);
-                func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)&arg0->unknown_344_[var4]);
+        } else if (scene->menuPage_1a4_ == 40) {
+            scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, scene->menuTables_3c_.presetCount_c_ * sizeof(struct Struct_ov015_02192700));
+            for (; i < scene->menuTables_3c_.presetCount_c_; i++) {
+                struct Struct_ov015_0218bb14* preset = func_ov015_0218bb14(&scene->menuTables_3c_, i);
+                InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[i]);
+                func_020294cc(&scene->pMenuEntries_344_[i], preset->pName_0_);
+                func_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);
             }
         } else {
-            struct Struct_ov015_02192700_5* var8;
+            struct Struct_ov015_02192700_5* menuEntry;
 
-            var3 = 0;
-            var8 = func_ov015_02193160(arg0, arg0->unknown_1a4_, &var3);
-            while (var8 != 0) {
-                var3++;
-                var4++;
-                var8 = func_ov015_02193160(arg0, arg0->unknown_1a4_, &var3);
+            entryIndex = 0;
+            menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
+            while (menuEntry != 0) {
+                entryIndex++;
+                i++;
+                menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
             }
-            arg0->unknown_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var4 * sizeof(struct Struct_ov015_02192700));
-            var4 = 0;
-            var3 = 0;
-            var8 = func_ov015_02193160(arg0, arg0->unknown_1a4_, &var3);
-            while (var8 != 0) {
-                InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var4]);
-                if (arg0->unknown_1a4_ == 6) {
-                    struct Struct_ov015_02192700_6* var9 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)arg0->unknown_64_, var8->unknown_8_);
-                    if (var9 != 0) {
-                        __clear(var1, 0x100);
-                        sprintf(var1, gMonsterEntryFormat_ov015_02194508, var9->unknown_4_ + 1, var9->unknown_0_);
-                        func_020294cc(&arg0->unknown_344_[var4], var1);
-                    } else if ((unsigned short)var8->unknown_8_ == 0) {
-                        func_020294cc(&arg0->unknown_344_[var4], var8->unknown_0_);
+            scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, i * sizeof(struct Struct_ov015_02192700));
+            i = 0;
+            entryIndex = 0;
+            menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
+            while (menuEntry != 0) {
+                InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[i]);
+                if (scene->menuPage_1a4_ == 6) {
+                    struct Struct_ov015_02192700_6* monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)scene->monsterTable_64_, menuEntry->entryId_8_);
+                    if (monsterData != 0) {
+                        __clear(monsterText, 0x100);
+                        sprintf(monsterText, gMonsterEntryFormat_ov015_02194508, monsterData->pModelName_4_ + 1, monsterData->pName_0_);
+                        func_020294cc(&scene->pMenuEntries_344_[i], monsterText);
+                    } else if ((unsigned short)menuEntry->entryId_8_ == 0) {
+                        func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                     } else {
-                        func_020294cc(&arg0->unknown_344_[var4], gNoDataText_ov015_0219450f);
+                        func_020294cc(&scene->pMenuEntries_344_[i], gNoDataText_ov015_0219450f);
                     }
-                } else if (func_ov015_02190d08(arg0) != 0) {
-                    struct Struct_ov002_0215a658* var10 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->unknown_4c_, var8->unknown_8_);
-                    if (var10 != 0) {
-                        if (var10->unknown_4_ != 0) {
-                            func_020294cc(&arg0->unknown_344_[var4], var10->unknown_4_);
+                } else if (func_ov015_02190d08(scene) != 0) {
+                    struct Struct_ov002_0215a658* item = FindItemData_020dedd0((ItemTable_0201099c_10*)scene->itemTable_4c_, menuEntry->entryId_8_);
+                    if (item != 0) {
+                        if (item->pName_4_ != 0) {
+                            func_020294cc(&scene->pMenuEntries_344_[i], item->pName_4_);
                         } else {
-                            func_020294cc(&arg0->unknown_344_[var4], var8->unknown_0_);
+                            func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                         }
                     } else {
-                        func_020294cc(&arg0->unknown_344_[var4], var8->unknown_0_);
+                        func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                     }
-                } else if (arg0->unknown_1a4_ == 38) {
-                    unsigned char var11;
+                } else if (scene->menuPage_1a4_ == 38) {
+                    unsigned char isChecked;
 
-                    __clear(var2, 0x80);
-                    var11 = 0;
-                    switch (var4) {
+                    __clear(infoText, 0x80);
+                    isChecked = 0;
+                    switch (i) {
                     case 0:
-                        var11 = arg0->unknown_19c_[0];
+                        isChecked = scene->infoToggles_19c_[0];
                         break;
                     case 1:
-                        var11 = arg0->unknown_19c_[1];
+                        isChecked = scene->infoToggles_19c_[1];
                         break;
                     case 2:
-                        var11 = arg0->unknown_19c_[2];
+                        isChecked = scene->infoToggles_19c_[2];
                         break;
                     case 3:
-                        var11 = arg0->unknown_19c_[3];
+                        isChecked = scene->infoToggles_19c_[3];
                         break;
                     case 4:
-                        var11 = arg0->unknown_19c_[4];
+                        isChecked = scene->infoToggles_19c_[4];
                         break;
                     }
-                    if (var11 != 0) {
-                        sprintf(var2, gCheckedMenuItemPrefix_ov015_02194517);
+                    if (isChecked != 0) {
+                        sprintf(infoText, gCheckedMenuItemPrefix_ov015_02194517);
                     } else {
-                        sprintf(var2, gUncheckedMenuItemPrefix_ov015_0219451b);
+                        sprintf(infoText, gUncheckedMenuItemPrefix_ov015_0219451b);
                     }
-                    strcat(var2, var8->unknown_0_);
-                    func_020294cc(&arg0->unknown_344_[var4], var2);
+                    strcat(infoText, menuEntry->pLabel_0_);
+                    func_020294cc(&scene->pMenuEntries_344_[i], infoText);
                 } else {
-                    func_020294cc(&arg0->unknown_344_[var4], var8->unknown_0_);
+                    func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                 }
-                func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)&arg0->unknown_344_[var4]);
-                var4++;
-                var3++;
-                var8 = func_ov015_02193160(arg0, arg0->unknown_1a4_, &var3);
+                func_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);
+                i++;
+                entryIndex++;
+                menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
             }
         }
-        func_ov015_0219313c((Struct_ov015_02192700_9*)&arg0->unknown_2c4_, 0, var4 - 1);
-        func_ov015_02193150((Struct_ov015_02192700_10*)&arg0->unknown_2c4_, arg0->unknown_268_[arg0->unknown_1a4_]);
-        func_0202a6c4(&arg0->unknown_2c4_);
-        func_0202a8cc((char*)&arg0->unknown_2c4_, 1);
+        func_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
+        func_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, scene->pageCursorRows_268_[scene->menuPage_1a4_]);
+        func_0202a6c4(&scene->textMenu_2c4_);
+        func_0202a8cc((char*)&scene->textMenu_2c4_, 1);
     } else {
-        struct Struct_ov015_02192700_7* var12;
-        struct Struct_ov015_02192700_7* var13;
+        struct Struct_ov015_02192700_7* countedPackage;
+        struct Struct_ov015_02192700_7* animationPackage;
 
-        func_020294cc(&arg0->unknown_2c4_, gMotionMenuLabel_ov015_0219451f);
-        var4 = 0;
-        for (var12 = func_ov015_0218f344(arg0->unknown_30_); var12 != 0; var12 = var12->unknown_28_) {
-            struct BCFG* var14 = (struct BCFG*)var12->unknown_4_;
-            if (var14 != 0) {
-                var4 += var14->GetNumAnimations();
+        func_020294cc(&scene->textMenu_2c4_, gMotionMenuLabel_ov015_0219451f);
+        i = 0;
+        for (countedPackage = func_ov015_0218f344(scene->pCurrentModel_30_); countedPackage != 0; countedPackage = countedPackage->pNext_28_) {
+            struct BCFG* countedBCFG = (struct BCFG*)countedPackage->bcfgData_4_;
+            if (countedBCFG != 0) {
+                i += countedBCFG->GetNumAnimations();
             }
         }
-        arg0->unknown_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var4 * sizeof(struct Struct_ov015_02192700));
-        var13 = func_ov015_0218f344(arg0->unknown_30_);
-        var3 = 0;
-        for (; var13 != 0; var13 = var13->unknown_28_) {
-            struct BCFG* var15 = (struct BCFG*)var13->unknown_4_;
-            if (var15 != 0) {
-                int var16 = var15->GetNumAnimations();
-                for (int var17 = 0; var17 < var16; var17++) {
-                    const char* var18 = (const char*)var15->GetAnimationRecord(var17);
-                    if (var18 != 0) {
-                        InitTextMenuEntry_0202949c((char*)&arg0->unknown_344_[var3]);
-                        func_020294cc(&arg0->unknown_344_[var3], var18);
-                        func_0202a944((Struct_0202a944_2*)&arg0->unknown_2c4_, (Struct_0202a944*)&arg0->unknown_344_[var3++]);
+        scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, i * sizeof(struct Struct_ov015_02192700));
+        animationPackage = func_ov015_0218f344(scene->pCurrentModel_30_);
+        entryIndex = 0;
+        for (; animationPackage != 0; animationPackage = animationPackage->pNext_28_) {
+            struct BCFG* bcfg = (struct BCFG*)animationPackage->bcfgData_4_;
+            if (bcfg != 0) {
+                int animationCount = bcfg->GetNumAnimations();
+                for (int j = 0; j < animationCount; j++) {
+                    const char* animationName = (const char*)bcfg->GetAnimationRecord(j);
+                    if (animationName != 0) {
+                        InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[entryIndex]);
+                        func_020294cc(&scene->pMenuEntries_344_[entryIndex], animationName);
+                        func_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[entryIndex++]);
                     }
                 }
             }
         }
-        func_ov015_0219313c((Struct_ov015_02192700_9*)&arg0->unknown_2c4_, 0, var4 - 1);
-        func_ov015_02193150((Struct_ov015_02192700_10*)&arg0->unknown_2c4_, 0);
-        func_0202a6c4(&arg0->unknown_2c4_);
-        func_0202a8cc((char*)&arg0->unknown_2c4_, 1);
+        func_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);
+        func_ov015_02193150((Struct_ov015_02192700_10*)&scene->textMenu_2c4_, 0);
+        func_0202a6c4(&scene->textMenu_2c4_);
+        func_0202a8cc((char*)&scene->textMenu_2c4_, 1);
     }
 
-    int var19 = arg0->unknown_2c4_.unknown_62_;
-    float var20 = (float)var19 / (float)var4;
-    if (var20 > 1.0f) {
-        var20 = 1.0f;
+    int visibleRowCount = scene->textMenu_2c4_.visibleRowCount_62_;
+    float visibleFraction = (float)visibleRowCount / (float)i;
+    if (visibleFraction > 1.0f) {
+        visibleFraction = 1.0f;
     }
-    arg0->unknown_348_ = (int)(156.0f * var20);
-    int var21 = var4 - var19;
-    arg0->unknown_34c_ = (float)(156 - arg0->unknown_348_) / (float)var21;
-    if (arg0->unknown_348_ < 4) {
-        arg0->unknown_34c_ -= (float)(4 - arg0->unknown_348_) / (float)var21;
-        arg0->unknown_348_ = 4;
+    scene->scrollBarHeight_348_ = (int)(156.0f * visibleFraction);
+    int hiddenRowCount = i - visibleRowCount;
+    scene->scrollBarStep_34c_ = (float)(156 - scene->scrollBarHeight_348_) / (float)hiddenRowCount;
+    if (scene->scrollBarHeight_348_ < 4) {
+        scene->scrollBarStep_34c_ -= (float)(4 - scene->scrollBarHeight_348_) / (float)hiddenRowCount;
+        scene->scrollBarHeight_348_ = 4;
     }
-    arg0->unknown_350_ = 1;
+    scene->isRedrawNeeded_350_ = 1;
 }

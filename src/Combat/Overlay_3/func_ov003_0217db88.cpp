@@ -32,33 +32,33 @@ extern "C" void ResetTextWindow_0204c754(struct TextWindow_0204c754* textWindow)
 struct Struct_0205a244;
 struct StringTable_0201099c_14;
 
-// USA: func_ov003_0217db88
-extern "C" ARM void func_ov003_0217db88(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: DestroyRoomSelectMenu_ov003_0217db88
+extern "C" ARM void DestroyRoomSelectMenu_ov003_0217db88(void* roomSelectMenu) {
+    unsigned char* roomSelectMenuBytes = (unsigned char*)roomSelectMenu;
 
-    ResetTextWindowManager_0205d048(*(void**)(var0 + Enum_ov003_0217db88_144));
+    ResetTextWindowManager_0205d048(*(void**)(roomSelectMenuBytes + Enum_ov003_0217db88_144));
 
-    int var1;
-    for (var1 = 0; var1 < 2; var1++) {
-        ((BGLayer*)((struct BGLayer_02020cb8_3*)(*(char**)(var0 + Enum_ov003_0217db88_148) + var1 * 0x20)))->MaybeDestroy();
+    int bgLayerIndex;
+    for (bgLayerIndex = 0; bgLayerIndex < 2; bgLayerIndex++) {
+        ((BGLayer*)((struct BGLayer_02020cb8_3*)(*(char**)(roomSelectMenuBytes + Enum_ov003_0217db88_148) + bgLayerIndex * 0x20)))->MaybeDestroy();
     }
 
-    int var2;
-    for (var2 = 0; var2 < 1; var2++) {
-        ResetTextWindow_0204c754((struct TextWindow_0204c754*)(*(char**)(var0 + Enum_ov003_0217db88_152) + var2 * 0xe0));
+    int textWindowIndex;
+    for (textWindowIndex = 0; textWindowIndex < 1; textWindowIndex++) {
+        ResetTextWindow_0204c754((struct TextWindow_0204c754*)(*(char**)(roomSelectMenuBytes + Enum_ov003_0217db88_152) + textWindowIndex * 0xe0));
     }
 
-    ((OBJSpriteSet::List*)((struct Struct_0205a244*)(*(void**)(var0 + Enum_ov003_0217db88_56))))->Destroy();
+    ((OBJSpriteSet::List*)((struct Struct_0205a244*)(*(void**)(roomSelectMenuBytes + Enum_ov003_0217db88_56))))->Destroy();
 
-    if (((SafeAllocator*)(var0 + Enum_ov003_0217db88_164))->GetSignedAllocator() != NULL) {
-        ((SafeAllocator*)(var0 + Enum_ov003_0217db88_164))->Destroy();
+    if (((SafeAllocator*)(roomSelectMenuBytes + Enum_ov003_0217db88_164))->GetSignedAllocator() != NULL) {
+        ((SafeAllocator*)(roomSelectMenuBytes + Enum_ov003_0217db88_164))->Destroy();
     }
-    if (((SafeAllocator*)(var0 + Enum_ov003_0217db88_184))->GetSignedAllocator() != NULL) {
-        ((SafeAllocator*)(var0 + Enum_ov003_0217db88_184))->Destroy();
+    if (((SafeAllocator*)(roomSelectMenuBytes + Enum_ov003_0217db88_184))->GetSignedAllocator() != NULL) {
+        ((SafeAllocator*)(roomSelectMenuBytes + Enum_ov003_0217db88_184))->Destroy();
     }
-    ((OBJSpriteSet*)(var0 + Enum_ov003_0217db88_60))->Destroy();
-    ((StringList*)((struct StringTable_0201099c_14*)(var0 + Enum_ov003_0217db88_204)))->Destroy();
+    ((OBJSpriteSet*)(roomSelectMenuBytes + Enum_ov003_0217db88_60))->Destroy();
+    ((StringList*)((struct StringTable_0201099c_14*)(roomSelectMenuBytes + Enum_ov003_0217db88_204)))->Destroy();
 
-    volatile unsigned int* var3 = (volatile unsigned int*)0x4000000;
-    *var3 = (*var3 & ~0x1f00) | ((unsigned int)*(int*)var0 << 8);
+    volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;
+    *displayControl = (*displayControl & ~0x1f00) | ((unsigned int)*(int*)roomSelectMenuBytes << 8);
 }

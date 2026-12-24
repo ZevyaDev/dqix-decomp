@@ -17,7 +17,7 @@ struct TextWindowManager_0205d5d0;
 #if defined(jpn)
 #endif
 extern "C" void func_ov003_02169a84(char* arg0, char* arg1, int arg2);
-extern "C" void func_ov003_02169d10(void* arg0, void* arg1, int arg2);
+extern "C" void BuildBankAmountText_ov003_02169d10(void* bank, void* buffer, int hasFrame);
 
 // USA: func_ov003_0216a974
 extern "C" ARM void func_ov003_0216a974(unsigned char* arg0, int arg1, int arg2) {
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov003_0216a974(unsigned char* arg0, int arg1, int arg2)
 
     switch (arg1) {
     case 1: func_ov003_02169a84((char*)arg0, *(char**)(arg0 + 0x7c), arg2); break;
-    case 2: func_ov003_02169d10(arg0, *(void**)(arg0 + 0x7c), arg2); break;
+    case 2: BuildBankAmountText_ov003_02169d10(arg0, *(void**)(arg0 + 0x7c), arg2); break;
     }
 #if defined(jpn)
     SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(arg0 + Enum_ov003_0216a974_228), arg1, *(int*)(arg0 + 0x7c), 1);

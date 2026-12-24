@@ -211,7 +211,7 @@ extern "C" void func_ov017_02195494(void* arg0, int arg1, int arg2);
 extern "C" int func_0202bd68(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void func_ov003_02167240(void* arg0);
 extern "C" int abs(int arg0);
-extern "C" void func_ov017_021af59c(void* arg0);
+extern "C" void ResetPlayerJoinTask_ov017_021af59c(void* task);
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void RemovePlayerFromSession_ov017_021905b8(unsigned char* gameResources, int playerIndex, int isJoinCleared);
@@ -431,7 +431,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
                 if (((BackgroundLoader*)backgroundLoader)->GetNumQueuedTasks() > 0) isJoinTaskReady = 0;
                 if (isJoinTaskReady != 0) {
                     unsigned char* joinTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2864);
-                    func_ov017_021af59c(joinTask);
+                    ResetPlayerJoinTask_ov017_021af59c(joinTask);
                     joinTask[9] = (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[1];
                     func_ov017_02195214((Struct_ov017_021941fc *) (joinTask + 0xc),
                         (Struct_ov017_021941fc *) (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052) + 2));

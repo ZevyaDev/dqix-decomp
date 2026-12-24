@@ -40,69 +40,69 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 
 struct Struct_020dac94 {
     char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[0xa];
-    void* unknown_c_;
-    int unknown_10_;
-    SafeAllocator unknown_14_;
+    void* pRoomSelectMenu_c_;
+    int step_10_;
+    SafeAllocator allocator_14_;
 };
 
-// USA: func_020dac94
-extern "C" ARM void func_020dac94(void* arg0, void*) {
-    struct Struct_020dac94* var0 = (struct Struct_020dac94*)arg0;
-    GameState* var1 = GameState::GetInstance();
-    int var2 = var0->unknown_10_;
-    if (var2 == 0) {
+// USA: UpdateRoomSelectTask_020dac94
+extern "C" ARM void UpdateRoomSelectTask_020dac94(void* task, void*) {
+    struct Struct_020dac94* roomSelectTask = (struct Struct_020dac94*)task;
+    GameState* gameState = GameState::GetInstance();
+    int step = roomSelectTask->step_10_;
+    if (step == 0) {
         SetFlags04(GetGameResources(), 0xc0);
-        unsigned int var3 = GetMaxPossibleAllocation_02012dd0((struct AllocatorTypeB_02114e20*)&gMainHeap_02114e20);
-        if (var3 < 0x6000) {
+        unsigned int maxAllocation = GetMaxPossibleAllocation_02012dd0((struct AllocatorTypeB_02114e20*)&gMainHeap_02114e20);
+        if (maxAllocation < 0x6000) {
             ReleaseFileTablesForSpace_020a0cc4(0x6000);
         }
-        void* var4 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x6000);
-        if (var4 == NULL) {
+        void* allocatorBlock = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x6000);
+        if (allocatorBlock == NULL) {
             LoadFileTables_020a0c0c();
-            var0->unknown_1_ = 1;
+            roomSelectTask->isFinished_1_ = 1;
             return;
         }
-        var0->unknown_14_.CreateTypeA(var4, 0x6000);
-        var0->unknown_14_.Reset();
-        void* var5 = var0->unknown_14_.Allocate(Enum_020dac94_228);
-        var0->unknown_c_ = var5;
-        if (var5 == NULL) {
+        roomSelectTask->allocator_14_.CreateTypeA(allocatorBlock, 0x6000);
+        roomSelectTask->allocator_14_.Reset();
+        void* roomSelectMenu = roomSelectTask->allocator_14_.Allocate(Enum_020dac94_228);
+        roomSelectTask->pRoomSelectMenu_c_ = roomSelectMenu;
+        if (roomSelectMenu == NULL) {
             LoadFileTables_020a0c0c();
-            var0->unknown_1_ = 1;
+            roomSelectTask->isFinished_1_ = 1;
             return;
         }
         func_020a1df8(3);
-        func_ov003_0217daf0(var0->unknown_c_);
-        func_ov003_0217cd24(var0->unknown_c_, &var0->unknown_14_);
-        GameObject* var6 = var1->GetUnknownGameObject();
-        DisablePlayerControl_020397cc((struct Struct_02018300_3*)var6, 1);
-        int var7 = GetFollowCamera_020100f8((char*)var1);
-        DisableCameraTurning_020a27b8((unsigned char*)var7);
-        var0->unknown_10_ = 1;
+        func_ov003_0217daf0(roomSelectTask->pRoomSelectMenu_c_);
+        func_ov003_0217cd24(roomSelectTask->pRoomSelectMenu_c_, &roomSelectTask->allocator_14_);
+        GameObject* currentLeader = gameState->GetUnknownGameObject();
+        DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
+        int camera = GetFollowCamera_020100f8((char*)gameState);
+        DisableCameraTurning_020a27b8((unsigned char*)camera);
+        roomSelectTask->step_10_ = 1;
         return;
     }
-    if (var2 == 1) {
-        void* var8 = var0->unknown_c_;
-        if (func_ov003_0217ce3c(var8) == 0) {
-            var0->unknown_10_ = 2;
+    if (step == 1) {
+        void* roomSelectMenu = roomSelectTask->pRoomSelectMenu_c_;
+        if (func_ov003_0217ce3c(roomSelectMenu) == 0) {
+            roomSelectTask->step_10_ = 2;
         }
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-            func_020daeb0(arg0);
-            var0->unknown_10_ = 3;
+            func_020daeb0(task);
+            roomSelectTask->step_10_ = 3;
         }
         return;
     }
-    if (var2 != 2) {
+    if (step != 2) {
         return;
     }
-    func_020dae08(arg0);
-    GameObject* var9 = var1->GetUnknownGameObject();
-    EnablePlayerControl_020397c0(var9);
-    int var10 = GetFollowCamera_020100f8((char*)var1);
-    EnableCameraTurning_020a27ac((void*)var10);
-    ClearCameraFlags_020a28b0((unsigned char*)var10, 2);
+    func_020dae08(task);
+    GameObject* leader = gameState->GetUnknownGameObject();
+    EnablePlayerControl_020397c0(leader);
+    int followCamera = GetFollowCamera_020100f8((char*)gameState);
+    EnableCameraTurning_020a27ac((void*)followCamera);
+    ClearCameraFlags_020a28b0((unsigned char*)followCamera, 2);
     ClearFlags04(GetGameResources(), 0xc0);
-    var0->unknown_10_ = -1;
+    roomSelectTask->step_10_ = -1;
 }

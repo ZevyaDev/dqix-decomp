@@ -22,7 +22,7 @@ struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
     Struct_ov000_0215d63c_2* pCurrentStats_138_;
     char unknown_13c_[0x184 - 0x13c];
-    unsigned char unknown_184_;
+    unsigned char isNextMonsterPending_184_;
 };
 
 struct Struct_ov000_0215767c_8 {
@@ -481,7 +481,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         int var64 = (var61->pFirstActor_10_->unknown_20_ >= 0 && var61->pFirstActor_10_->unknown_20_ <= 3) ? 1 : 0;
         if (!var64) {
             Struct_ov000_0215ab88* var65 = inline_ov000_0215d63c((short)var61->pFirstActor_10_->unknown_20_);
-            if (var65 != 0 && var65->unknown_184_ != 0) {
+            if (var65 != 0 && var65->isNextMonsterPending_184_ != 0) {
                 continue;
             }
         }

@@ -13,7 +13,7 @@ struct Struct_ov025_021e7ec0 {
 
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" GameObject* func_ov000_02162d88(void* arg0, unsigned short arg1);
+extern "C" GameObject* FindEnemyModel_ov000_02162d88(void* battleScene, unsigned short monsterId);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov025_021e7ec0(struct Struct_ov025_021e7ec0* arg0, int a
     int var1[8];
     int var2 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->unknown_8_, (int)&var1[0]);
     void* var3 = GetBattleScene_ov000_02160130();
-    GameObject* var4 = func_ov000_02162d88(var3, arg0->unknown_a_);
+    GameObject* var4 = FindEnemyModel_ov000_02162d88(var3, arg0->unknown_a_);
     if (var4 == NULL) return 1;
     if (var4->obj3D_.pModel_ == NULL) return 1;
     Nitro3DTextureSet* var5 = var4->obj3D_.pModel_->GetTEX0();

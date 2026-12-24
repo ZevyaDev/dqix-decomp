@@ -26,7 +26,7 @@ extern "C" int LoadBeffResource_02055180(void* beffResource, void* allocator, vo
 
 struct Struct_ov015_0218e02c {
     unsigned int unknown_0_[3];
-    void* unknown_c_;
+    void* pBeffResource_c_;
 };
 
 struct Struct_02053634 {
@@ -45,96 +45,96 @@ extern char gArchiveMountName_ov015_02194152[];
 extern char gBeffExtension_ov015_02194156[];
 extern Vector3i data_ov015_02193d08;
 
-// USA: func_ov015_0218e02c
-extern "C" ARM int func_ov015_0218e02c(void* arg0, int* arg1) {
-    if (arg1[1] == 0) {
+// USA: LoadViewerEffectModel_ov015_0218e02c
+extern "C" ARM int LoadViewerEffectModel_ov015_0218e02c(void* model, int* menuEntry) {
+    if (menuEntry[1] == 0) {
         return 0;
     }
 
-    NarcHandle var0;
-    NitroVM var1;
-    char var2[0x50];
-    char var3[0x20];
+    NarcHandle narc;
+    NitroVM machine;
+    char filePath[0x50];
+    char chrPath[0x20];
 
-    __clear(var3, 0x20);
+    __clear(chrPath, 0x20);
 
-    (*(SafeAllocator**)((char*)arg0 + 8))->Reset();
+    (*(SafeAllocator**)((char*)model + 8))->Reset();
 
-    int var4 = 1;
-    struct TextureVRAMArea_0203d028* var5 = *(struct TextureVRAMArea_0203d028**)*(void**)((char*)arg0 + 4);
-    ((TextureArena*)(var5))->Reset();
-    ((TextureArena*)((char*)var5))->Restore();
+    int isLoaded = 1;
+    struct TextureVRAMArea_0203d028* textureArena = *(struct TextureVRAMArea_0203d028**)*(void**)((char*)model + 4);
+    ((TextureArena*)(textureArena))->Reset();
+    ((TextureArena*)((char*)textureArena))->Restore();
 
-    sprintf(var3, gEffectCHRPathFormat_ov015_0219413f, arg1[1]);
+    sprintf(chrPath, gEffectCHRPathFormat_ov015_0219413f, menuEntry[1]);
 
     BackgroundLoader::AddLockGlobal();
 
-    unsigned int var6 = 0;
-    if (LoadFileIntoMemory(var3, g_fileScratchSpace, &var6) != 0) {
-        if (var0.Initialize(gArchiveMountName_ov015_02194152, g_fileScratchSpace)) {
-            NitroVM_Initialize(&var1);
-            for (unsigned int var7 = 0; PrepareReadFileInNARCByID(&var1, &var0, var7); ++var7) {
-                __clear(var2, 0x50);
-                NitroVM_WriteOutFilePath(&var1, var2, 0x50);
-                if (strstr(var2, gBeffExtension_ov015_02194156) != 0) {
-                    const void* var8 = var0.GetFileByIndex(var7);
-                    unsigned int var9 = var1.fileInfo.endOffset - var1.fileInfo.startOffset;
-                    unsigned int var10 = var6;
-                    if (var10 & 3) {
-                        var10 += 4 - (var10 & 3);
+    unsigned int chrFileSize = 0;
+    if (LoadFileIntoMemory(chrPath, g_fileScratchSpace, &chrFileSize) != 0) {
+        if (narc.Initialize(gArchiveMountName_ov015_02194152, g_fileScratchSpace)) {
+            NitroVM_Initialize(&machine);
+            for (unsigned int i = 0; PrepareReadFileInNARCByID(&machine, &narc, i); ++i) {
+                __clear(filePath, 0x50);
+                NitroVM_WriteOutFilePath(&machine, filePath, 0x50);
+                if (strstr(filePath, gBeffExtension_ov015_02194156) != 0) {
+                    const void* archivedBeffFile = narc.GetFileByIndex(i);
+                    unsigned int beffFileSize = machine.fileInfo.endOffset - machine.fileInfo.startOffset;
+                    unsigned int bufferSize = chrFileSize;
+                    if (bufferSize & 3) {
+                        bufferSize += 4 - (bufferSize & 3);
                     }
-                    void* var11 = (*(SafeAllocator**)((char*)arg0 + 8))->Allocate(var10);
-                    if (var11 == 0) {
-                        NitroVM_FinishRead(&var1);
-                        var0.Destroy();
-                        var4 = 0;
+                    void* beffFile = (*(SafeAllocator**)((char*)model + 8))->Allocate(bufferSize);
+                    if (beffFile == 0) {
+                        NitroVM_FinishRead(&machine);
+                        narc.Destroy();
+                        isLoaded = 0;
                     } else {
-                        memcpy(var11, var8, var10);
-                        (*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_ =
-                            (*(SafeAllocator**)((char*)arg0 + 8))->Allocate(0x128);
-                        InitBeffResource_02054f80((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_);
-                        if (LoadBeffResource_02055180((*(struct Struct_ov015_0218e02c**)((char*)arg0 + 0x28))->unknown_c_,
-                                          (*(SafeAllocator**)((char*)arg0 + 8)),
-                                          var11, (void*)var9) == 0) {
-                            var4 = 0;
+                        memcpy(beffFile, archivedBeffFile, bufferSize);
+                        (*(struct Struct_ov015_0218e02c**)((char*)model + 0x28))->pBeffResource_c_ =
+                            (*(SafeAllocator**)((char*)model + 8))->Allocate(0x128);
+                        InitBeffResource_02054f80((*(struct Struct_ov015_0218e02c**)((char*)model + 0x28))->pBeffResource_c_);
+                        if (LoadBeffResource_02055180((*(struct Struct_ov015_0218e02c**)((char*)model + 0x28))->pBeffResource_c_,
+                                          (*(SafeAllocator**)((char*)model + 8)),
+                                          beffFile, (void*)beffFileSize) == 0) {
+                            isLoaded = 0;
                         }
                     }
-                    NitroVM_FinishRead(&var1);
+                    NitroVM_FinishRead(&machine);
                     break;
                 }
-                NitroVM_FinishRead(&var1);
+                NitroVM_FinishRead(&machine);
             }
         }
-        var0.Destroy();
+        narc.Destroy();
 
-        Struct_02053634 var12;
-        ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&var12);
-        void* var13 = *(void**)((char*)arg0 + 8);
-        void* var14 = &g_fileScratchSpace;
-        unsigned int var15 = var6;
-        int var16 = 1;
-        var12.pAllocator_c_ = var13;
-        var12.pFileData_4_ = var14;
-        var12.fileSize_8_ = var15;
-        var12.isCopiedToAllocator_10_ = var16;
-        (*(Object3D**)((char*)arg0 + 0x24))->LoadFromCHRArchive((ObjectArchiveLoadInfo*)&var12);
+        Struct_02053634 loadInfo;
+        ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+        void* modelAllocator = *(void**)((char*)model + 8);
+        void* chrFileData = &g_fileScratchSpace;
+        unsigned int fileSize = chrFileSize;
+        int isCopiedToAllocator = 1;
+        loadInfo.pAllocator_c_ = modelAllocator;
+        loadInfo.pFileData_4_ = chrFileData;
+        loadInfo.fileSize_8_ = fileSize;
+        loadInfo.isCopiedToAllocator_10_ = isCopiedToAllocator;
+        (*(Object3D**)((char*)model + 0x24))->LoadFromCHRArchive((ObjectArchiveLoadInfo*)&loadInfo);
 
-        func_02055718(*(struct Struct_02055718**)((char*)arg0 + 0x28),
-                                    *(int*)((char*)arg0 + 0x24), *(int*)((char*)arg0 + 8));
+        func_02055718(*(struct Struct_02055718**)((char*)model + 0x28),
+                                    *(int*)((char*)model + 0x24), *(int*)((char*)model + 8));
 
-        Vector3i var17 = data_ov015_02193d08;
-        (*(Object3D**)((char*)arg0 + 0x24))->SetScale(&var17);
-        (*(Object3D**)((char*)arg0 + 0x24))->MaybeSetBCFGAnimation(0, *(int*)((char*)arg0 + 0x44));
+        Vector3i scale = data_ov015_02193d08;
+        (*(Object3D**)((char*)model + 0x24))->SetScale(&scale);
+        (*(Object3D**)((char*)model + 0x24))->MaybeSetBCFGAnimation(0, *(int*)((char*)model + 0x44));
     } else {
-        var4 = 0;
+        isLoaded = 0;
     }
 
     BackgroundLoader::RemoveLockGlobal();
-    ((TextureArena*)((char*)var5))->Save();
+    ((TextureArena*)((char*)textureArena))->Save();
 
-    if (var4 == 0) {
+    if (isLoaded == 0) {
         return 0;
     }
-    *(int*)((char*)arg0 + 0xc) = arg1[0];
+    *(int*)((char*)model + 0xc) = menuEntry[0];
     return 1;
 }

@@ -6,7 +6,7 @@ struct Struct_ov024_021fea1c { int unknown_0_[2]; };
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" int func_ov000_0215fb54(int arg0, int arg1, struct Struct_ov024_021fea1c* arg2);
-extern "C" void* func_ov000_02162d88(void* arg0, int arg1);
+extern "C" void* FindEnemyModel_ov000_02162d88(void* battleScene, int monsterId);
 
 struct Struct_ov024_021f45c8 {
 	unsigned char unknown_0_;
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov024_021f45c8(struct Struct_ov024_021f45c8_2* arg0, int
 		var5.unknown_0_[0] = data_ov024_021fea1c[63].unknown_0_[0];
 		var2 = func_ov000_0215fb54(arg0->unknown_0_, arg2->unknown_4_0_, &var5);
 		for (var3 = 0; var3 < var2; var3++) {
-			if (!func_ov000_02162d88(var1, var5.unknown_0_[var3])) return 0;
+			if (!FindEnemyModel_ov000_02162d88(var1, var5.unknown_0_[var3])) return 0;
 			if (((struct Struct_ov024_021f45c8_3*)var4)->enemyGroupCount_1_4_ >= 3) {
 				int var6 = 0;
 				int var7;

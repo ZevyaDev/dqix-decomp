@@ -109,7 +109,7 @@ extern "C" Struct_0209494c* GetNoticeQueue_020936f8(void);
 extern "C" int func_0209494c(Struct_0209494c* arg0);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void LoadFileTables_020a0c0c(void);
-extern "C" void func_ov017_021adb50(char* arg0);
+extern "C" void OpenCommunicationErrorWindow_ov017_021adb50(char* task);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
@@ -199,7 +199,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
         }
         ReleaseFileTablesForSpace_020a0cc4(0x7000);
         if (task->unknown_282_) {
-            func_ov017_021adb50((char*)task);
+            OpenCommunicationErrorWindow_ov017_021adb50((char*)task);
         }
         if (task->unknown_281_) {
             unsigned char* zoneEntry = GetZoneEntry_0200fd0c(gameState);

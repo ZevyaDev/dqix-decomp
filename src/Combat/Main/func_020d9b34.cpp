@@ -49,78 +49,78 @@ extern "C" void func_020d9d60(struct Struct_020d9b34* arg0);
 
 struct Struct_020d9b34_2 {
     unsigned char unknown_0_[0x1];
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[0x8 - 0x2];
-    signed char unknown_8_;
-    unsigned char unknown_9_;
+    signed char stringIndex_8_;
+    unsigned char step_9_;
     unsigned char unknown_a_[0xc - 0xa];
-    int unknown_c_;
-    char unknown_10_[REGION_VALUE(0x1c, 0x40) - 0x10];
-    char unknown_40_[REGION_VALUE(0x24 - 0x1c, 0x58 - 0x40)];
-    SafeAllocator unknown_58_;
+    int loadTaskId_c_;
+    char worldOwnerName_10_[REGION_VALUE(0x1c, 0x40) - 0x10];
+    char stringList_40_[REGION_VALUE(0x24 - 0x1c, 0x58 - 0x40)];
+    SafeAllocator allocator_58_;
 };
 
-// USA: func_020d9b34
-extern "C" ARM void func_020d9b34(struct Struct_020d9b34_2* arg0) {
-    if (arg0->unknown_9_ == 0) {
+// USA: UpdateQuestMessageTask_020d9b34
+extern "C" ARM void UpdateQuestMessageTask_020d9b34(struct Struct_020d9b34_2* task) {
+    if (task->step_9_ == 0) {
         if (GetMaxPossibleAllocation_02012dd0((AllocatorTypeB_02114e20*)&gMainHeap_02114e20) < 0x400) {
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)GameState::GetInstance()->GetUnknownGameObject(), 1);
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0xe);
-        arg0->unknown_58_.ResetAllocatorPointer();
-        arg0->unknown_58_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x400), 0x400);
-        arg0->unknown_58_.Reset();
+        task->allocator_58_.ResetAllocatorPointer();
+        task->allocator_58_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x400), 0x400);
+        task->allocator_58_.Reset();
 #if defined(jpn)
-        arg0->unknown_c_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_020f2a18, NULL);
+        task->loadTaskId_c_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_020f2a18, NULL);
 #else
-        arg0->unknown_c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gQuestTutorialStringPath_020f2810, gQuestTutorialStringFileName_020f2826, NULL);
+        task->loadTaskId_c_ = BackgroundLoader::GetInstance()->QueueLoadFileInGP2(gQuestTutorialStringPath_020f2810, gQuestTutorialStringFileName_020f2826, NULL);
 #endif
-        arg0->unknown_9_++;
-    } else if (arg0->unknown_9_ == 1) {
-        BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-        if (var0->GetTaskStatus(arg0->unknown_c_) == 0) return;
-        if (var0->GetDetailedTaskStatus(arg0->unknown_c_) != 2) {
-            var0->RemoveTask(arg0->unknown_c_);
-            arg0->unknown_c_ = -1;
-            func_020d9d60((struct Struct_020d9b34*)arg0);
-            arg0->unknown_1_ = 1;
+        task->step_9_++;
+    } else if (task->step_9_ == 1) {
+        BackgroundLoader* loader = BackgroundLoader::GetInstance();
+        if (loader->GetTaskStatus(task->loadTaskId_c_) == 0) return;
+        if (loader->GetDetailedTaskStatus(task->loadTaskId_c_) != 2) {
+            loader->RemoveTask(task->loadTaskId_c_);
+            task->loadTaskId_c_ = -1;
+            func_020d9d60((struct Struct_020d9b34*)task);
+            task->isFinished_1_ = 1;
         } else {
-            void* var1;
-            unsigned int var2;
-            var0->GetLoadedFileByID(arg0->unknown_c_, &var1, &var2);
+            void* fileData;
+            unsigned int fileSize;
+            loader->GetLoadedFileByID(task->loadTaskId_c_, &fileData, &fileSize);
 #if defined(jpn)
-            LoadStringList_020728ac((int)&arg0->unknown_40_, (int)&arg0->unknown_58_, var1, var2, 0, 0, 0);
+            LoadStringList_020728ac((int)&task->stringList_40_, (int)&task->allocator_58_, fileData, fileSize, 0, 0, 0);
 #else
-            ((StringList*)(&arg0->unknown_40_))->LoadFromMemory((SafeAllocator*)(&arg0->unknown_58_), (const void*)(var1), var2);
+            ((StringList*)(&task->stringList_40_))->LoadFromMemory((SafeAllocator*)(&task->allocator_58_), (const void*)(fileData), fileSize);
 #endif
-            var0->RemoveTask(arg0->unknown_c_);
-            arg0->unknown_c_ = -1;
-            arg0->unknown_9_++;
+            loader->RemoveTask(task->loadTaskId_c_);
+            task->loadTaskId_c_ = -1;
+            task->step_9_++;
         }
-    } else if (arg0->unknown_9_ == 2) {
-        FontLoader_0208cb08* var3 = GetFontLoader_02094a00();
-        ClearLoadedFontSets_02094b40(var3);
-        CancelFontLoad_02094ab0(var3);
-        RequestSingleFontLoad_02094b30(var3, 0x207, 0);
-        arg0->unknown_9_++;
-    } else if (arg0->unknown_9_ == 3) {
+    } else if (task->step_9_ == 2) {
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSets_02094b40(fontLoader);
+        CancelFontLoad_02094ab0(fontLoader);
+        RequestSingleFontLoad_02094b30(fontLoader, 0x207, 0);
+        task->step_9_++;
+    } else if (task->step_9_ == 3) {
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) == 0) return;
-        void* var4 = (void*)GetMessageWindow_020421a0();
-        ClearMessageParams_02046380(var4);
-        SetMessageString_02046574((struct Struct_02046574_2*)var4, 0, arg0->unknown_10_);
+        void* messageWindow = (void*)GetMessageWindow_020421a0();
+        ClearMessageParams_02046380(messageWindow);
+        SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 0, task->worldOwnerName_10_);
 #if defined(jpn)
-        StartMessage_0204500c(var4, FindStringInList_02072a68((StringList_02072a68_2*)&arg0->unknown_40_, arg0->unknown_8_), 0);
+        StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)&task->stringList_40_, task->stringIndex_8_), 0);
 #else
-        StartMessage_0204500c(var4, (void*)((int)((StringList*)((struct Struct_0201099c_3*)&arg0->unknown_40_))->GetString(arg0->unknown_8_)), 0, 0xe3);
+        StartMessage_0204500c(messageWindow, (void*)((int)((StringList*)((struct Struct_0201099c_3*)&task->stringList_40_))->GetString(task->stringIndex_8_)), 0, 0xe3);
 #endif
-        *(int*)((char*)var4 + REGION_VALUE(0x868, 0x998)) = 1;
-        arg0->unknown_9_++;
-    } else if (arg0->unknown_9_ == 4) {
+        *(int*)((char*)messageWindow + REGION_VALUE(0x868, 0x998)) = 1;
+        task->step_9_++;
+    } else if (task->step_9_ == 4) {
         if (*(int*)((char*)GetMessageWindow_020421a0() + REGION_VALUE(0x868, 0x998)) == 0) {
-            func_020d9d60((struct Struct_020d9b34*)arg0);
-            arg0->unknown_1_ = 1;
+            func_020d9d60((struct Struct_020d9b34*)task);
+            task->isFinished_1_ = 1;
         }
     }
 }

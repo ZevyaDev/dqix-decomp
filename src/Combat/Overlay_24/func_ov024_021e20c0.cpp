@@ -7,7 +7,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
-extern "C" void func_ov000_021620f0(void* arg0, int arg1, int arg2);
+extern "C" void ReplaceEnemiesWithFormation_ov000_021620f0(void* battleScene, int formationIndex, int arg2);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
@@ -68,7 +68,7 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
     }
     if (var11 >= 4) var11 = 3;
     int var12 = CollectEnemyCombatantIndices_ov000_0215eb1c((int)arg0->unknown_10_, var2.unknown_0_, 8, 1);
-    func_ov000_021620f0(var1, var11, 1);
+    ReplaceEnemiesWithFormation_ov000_021620f0(var1, var11, 1);
     if (var12 > 0) {
         if (var12 > 1) {
             arg0->unknown_4_->unknown_1a_ = 0x221;

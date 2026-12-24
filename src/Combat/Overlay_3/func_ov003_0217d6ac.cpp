@@ -57,136 +57,136 @@ struct Struct_ov003_0217d6ac_3 {
     unsigned char unknown_0_[0x8];
     unsigned short eventId_8_;
     unsigned char unknown_a_[RG(0x10b, 0x107) - 0xa];
-    unsigned char unknown_10b_;
+    unsigned char isFadeInSkipped_10b_;
 };
 
 struct Struct_ov003_0217d6ac_4 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned char unknown_2_[0x7 - 0x2];
-    unsigned char unknown_7_;
+    unsigned char hasPosition_7_;
     unsigned char unknown_8_[0xc - 0x8];
-    unsigned char unknown_c_;
+    unsigned char hasEntrySound_c_;
     unsigned char unknown_d_[0x14 - 0xd];
-    int unknown_14_;
-    int unknown_18_;
+    int positionY_14_;
+    int positionZ_18_;
 };
 
 struct Struct_ov003_0217d6ac_2 {
     unsigned char unknown_0_[0x4];
-    unsigned char unknown_4_;
-    signed char unknown_5_;
+    unsigned char state_4_;
+    signed char step_5_;
     unsigned char unknown_6_[RG(0x14, 0x10) - 0x6];
-    int unknown_14_;
-    unsigned char unknown_18_[0x32 - 0x18];
-    unsigned char unknown_32_;
+    int cursorChange_14_;
+    unsigned char roomNumbers_18_[0x32 - 0x18];
+    unsigned char pageCount_32_;
     unsigned char unknown_33_[0x90 - 0x33];
-    void *unknown_90_;
+    void *pWindowManager_90_;
 };
 
-// USA: func_ov003_0217d6ac
-extern "C" ARM void func_ov003_0217d6ac(Struct_ov003_0217d6ac_2 *arg0) {
-    GameState *var0;
-    char *var1;
-    char *var2;
-    int var3;
-    int var4;
-    struct Queue_0201bdac_2 *var5;
+// USA: UpdateRoomSelectChoice_ov003_0217d6ac
+extern "C" ARM void UpdateRoomSelectChoice_ov003_0217d6ac(Struct_ov003_0217d6ac_2 *roomSelectMenu) {
+    GameState *gameState;
+    char *gameResources;
+    char *messageWindow;
+    int isTouchPressed;
+    int choice;
+    struct Queue_0201bdac_2 *taskQueue;
 #if defined(jpn)
-    struct Struct_ov003_0217d53c_4 *var6;
+    struct Struct_ov003_0217d53c_4 *questersRest;
 #else
-    struct Struct_ov003_0217d6ac *var7;
+    struct Struct_ov003_0217d6ac *zone;
 #endif
-    var1     = (char *) GetGameResources();
-    var5    = *(struct Queue_0201bdac_2 **) (var1 + RG(0x36fc, 0x34ec));
+    gameResources     = (char *) GetGameResources();
+    taskQueue    = *(struct Queue_0201bdac_2 **) (gameResources + RG(0x36fc, 0x34ec));
 #if defined(jpn)
-    var6 = inline_ov003_0216e714_2(GetZone3D_02012fe4());
+    questersRest = inline_ov003_0216e714_2(GetZone3D_02012fe4());
 #else
-    var7 = GetZone3D_02012fe4();
+    zone = GetZone3D_02012fe4();
 #endif
-    if (arg0->unknown_5_ == 0) {
-        SetCursorIndex_0205d7a0(arg0->unknown_90_, 0);
-        func_ov003_0217dd60(arg0);
+    if (roomSelectMenu->step_5_ == 0) {
+        SetCursorIndex_0205d7a0(roomSelectMenu->pWindowManager_90_, 0);
+        func_ov003_0217dd60(roomSelectMenu);
         ColorEffect_ConfigureAlphaBlend((unsigned int *) 0x04000050, 4, 1, 10, 6);
-        arg0->unknown_5_ = 1;
+        roomSelectMenu->step_5_ = 1;
         return;
     }
-    if (arg0->unknown_5_ != 1) return;
+    if (roomSelectMenu->step_5_ != 1) return;
 
-    var0                                = GameState::GetInstance();
-    var2                            = GetMessageWindow_020421a0();
-    struct SpriteAnimationList_0205a330 *var8 = *(struct SpriteAnimationList_0205a330 **) (var2 + RG(0x2e0, 0x230));
-    ((OBJSpriteSet::List*)(var8))->UpdateAll(var0->GetTickCount());
-    var2[RG(0x19ae, 0x17de)] = 0;
-    GetCursorIndex_0205d794((struct Struct_0205c570 *) arg0->unknown_90_);
-    var3 = 0;
-    if (arg0->unknown_32_ > 1) {
-        var3 = func_ov003_0217e1e4(arg0);
+    gameState                                = GameState::GetInstance();
+    messageWindow                            = GetMessageWindow_020421a0();
+    struct SpriteAnimationList_0205a330 *spriteList = *(struct SpriteAnimationList_0205a330 **) (messageWindow + RG(0x2e0, 0x230));
+    ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount());
+    messageWindow[RG(0x19ae, 0x17de)] = 0;
+    GetCursorIndex_0205d794((struct Struct_0205c570 *) roomSelectMenu->pWindowManager_90_);
+    isTouchPressed = 0;
+    if (roomSelectMenu->pageCount_32_ > 1) {
+        isTouchPressed = func_ov003_0217e1e4(roomSelectMenu);
     }
-    var4 = -1;
-    if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)arg0->unknown_90_, 0x14) == 1) {
-        var4 = GetCursorIndex_0205d794((struct Struct_0205c570 *) arg0->unknown_90_);
+    choice = -1;
+    if (IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)roomSelectMenu->pWindowManager_90_, 0x14) == 1) {
+        choice = GetCursorIndex_0205d794((struct Struct_0205c570 *) roomSelectMenu->pWindowManager_90_);
     } else if (g_keyManager.TestKeysPressed(0x601) != 0) {
-        var4 = GetCursorIndex_0205d794((struct Struct_0205c570 *) arg0->unknown_90_);
+        choice = GetCursorIndex_0205d794((struct Struct_0205c570 *) roomSelectMenu->pWindowManager_90_);
     } else if (g_keyManager.TestKeysPressed(2) != 0) {
-        var4 = -2;
-    } else if (HitTestCursorWindowTouch_0205d97c(arg0->unknown_90_) == 2) {
-        var4 = -2;
+        choice = -2;
+    } else if (HitTestCursorWindowTouch_0205d97c(roomSelectMenu->pWindowManager_90_) == 2) {
+        choice = -2;
     }
-    if (arg0->unknown_14_ != 0 || var3 != 0) {
-        func_ov003_0217dfb4(arg0);
+    if (roomSelectMenu->cursorChange_14_ != 0 || isTouchPressed != 0) {
+        func_ov003_0217dfb4(roomSelectMenu);
     }
-    if (var4 == -2) {
-        arg0->unknown_4_ = 4;
-        arg0->unknown_5_  = 0;
-        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0 *) arg0->unknown_90_, 0);
-        ResetMessageWindow_02043204(var2);
+    if (choice == -2) {
+        roomSelectMenu->state_4_ = 4;
+        roomSelectMenu->step_5_  = 0;
+        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0 *) roomSelectMenu->pWindowManager_90_, 0);
+        ResetMessageWindow_02043204(messageWindow);
         return;
     }
-    if (var4 == -1) return;
+    if (choice == -1) return;
 
-    arg0->unknown_4_ = 4;
-    arg0->unknown_5_  = 0;
+    roomSelectMenu->state_4_ = 4;
+    roomSelectMenu->step_5_  = 0;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0 *) arg0->unknown_90_, 0);
-    ResetMessageWindow_02043204(var2);
-    Struct_ov003_0217d6ac_3 *var9 = *(Struct_ov003_0217d6ac_3 **) (var1 + RG(0x3734, 0x3524));
-    ResetEventTask_ov017_021baedc(var9, 1);
-    var9->unknown_10b_ = 1;
+    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0 *) roomSelectMenu->pWindowManager_90_, 0);
+    ResetMessageWindow_02043204(messageWindow);
+    Struct_ov003_0217d6ac_3 *eventTask = *(Struct_ov003_0217d6ac_3 **) (gameResources + RG(0x3734, 0x3524));
+    ResetEventTask_ov017_021baedc(eventTask, 1);
+    eventTask->isFadeInSkipped_10b_ = 1;
 #if defined(jpn)
-    switch (inline_ov003_0217d6ac(var6)) {
+    switch (inline_ov003_0217d6ac(questersRest)) {
 #else
-    switch (inline_ov003_0217d6ac(inline_ov003_0216e714_2(var7))) {
+    switch (inline_ov003_0217d6ac(inline_ov003_0216e714_2(zone))) {
 #endif
         case 0:
         case 1:
-        case 2: var9->eventId_8_ = 0xd067; break;
+        case 2: eventTask->eventId_8_ = 0xd067; break;
         case 3:
-        case 4: var9->eventId_8_ = 0xd068; break;
-        case 5: var9->eventId_8_ = 0xd069; break;
-        case 6: var9->eventId_8_ = 0xd06a; break;
+        case 4: eventTask->eventId_8_ = 0xd068; break;
+        case 5: eventTask->eventId_8_ = 0xd069; break;
+        case 6: eventTask->eventId_8_ = 0xd06a; break;
     }
-    AppendToQueue_020469b4(var5, (struct QueueNode_0201bdac *) var9);
-    if (var4 != 0) {
-        unsigned char *var10 = *(unsigned char **) (var1 + RG(0x370c, 0x34fc));
-        ResetZoneLoadTask_ov017_0219e310(var10, 0);
-        Struct_ov003_0217d6ac_4 *var11 = (Struct_ov003_0217d6ac_4 *) GetZoneEntry_0200fd0c(var0);
-        InitZoneEntry_02070378((char *) var11);
-        var11->unknown_0_         = arg0->unknown_18_[var4] + 0xc544;
-        var11->unknown_7_  = 1;
-        var11->unknown_14_ = 0x2b8;
-        var11->unknown_18_ = -0x7b33;
-        var11->unknown_c_  = 1;
-        AppendToQueue_020469b4(var5, (struct QueueNode_0201bdac *) var10);
+    AppendToQueue_020469b4(taskQueue, (struct QueueNode_0201bdac *) eventTask);
+    if (choice != 0) {
+        unsigned char *zoneLoadTask = *(unsigned char **) (gameResources + RG(0x370c, 0x34fc));
+        ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
+        Struct_ov003_0217d6ac_4 *zoneEntry = (Struct_ov003_0217d6ac_4 *) GetZoneEntry_0200fd0c(gameState);
+        InitZoneEntry_02070378((char *) zoneEntry);
+        zoneEntry->zoneId_0_         = roomSelectMenu->roomNumbers_18_[choice] + 0xc544;
+        zoneEntry->hasPosition_7_  = 1;
+        zoneEntry->positionY_14_ = 0x2b8;
+        zoneEntry->positionZ_18_ = -0x7b33;
+        zoneEntry->hasEntrySound_c_  = 1;
+        AppendToQueue_020469b4(taskQueue, (struct QueueNode_0201bdac *) zoneLoadTask);
     } else {
-        unsigned char *var12 = *(unsigned char **) (var1 + RG(0x370c, 0x34fc));
-        ResetZoneLoadTask_ov017_0219e310(var12, 0);
-        Struct_ov003_0217d6ac_4 *var13 = (Struct_ov003_0217d6ac_4 *) GetZoneEntry_0200fd0c(var0);
-        InitZoneEntry_02070378((char *) var13);
-        var13->unknown_0_         = 0xc3bc;
-        var13->unknown_7_  = 1;
-        var13->unknown_14_ = 0x266;
-        var13->unknown_18_ = -0x7b33;
-        var13->unknown_c_  = 1;
-        AppendToQueue_020469b4(var5, (struct QueueNode_0201bdac *) var12);
+        unsigned char *zoneLoadTask = *(unsigned char **) (gameResources + RG(0x370c, 0x34fc));
+        ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
+        Struct_ov003_0217d6ac_4 *zoneEntry = (Struct_ov003_0217d6ac_4 *) GetZoneEntry_0200fd0c(gameState);
+        InitZoneEntry_02070378((char *) zoneEntry);
+        zoneEntry->zoneId_0_         = 0xc3bc;
+        zoneEntry->hasPosition_7_  = 1;
+        zoneEntry->positionY_14_ = 0x266;
+        zoneEntry->positionZ_18_ = -0x7b33;
+        zoneEntry->hasEntrySound_c_  = 1;
+        AppendToQueue_020469b4(taskQueue, (struct QueueNode_0201bdac *) zoneLoadTask);
     }
 }

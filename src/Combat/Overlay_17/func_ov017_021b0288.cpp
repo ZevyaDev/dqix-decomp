@@ -15,21 +15,21 @@ struct LocalWireless_0202c1a4;
 struct Struct_0205e854;
 
 struct Struct_ov017_021b0288 {
-    unsigned char unknown_0_;
+    unsigned char fromObjectIndex_0_;
     unsigned char toObjectIndex_1_;
 };
 
 struct Struct_ov017_021b0288_2 {
     char unknown_0_[0x4];
-    signed char* unknown_4_;
+    signed char* pNext_4_;
     char unknown_8_[0x1];
-    unsigned char unknown_9_;
-    unsigned char unknown_a_;
+    unsigned char joinRole_9_;
+    unsigned char step_a_;
     char unknown_b_[0x10];
-    unsigned char unknown_1b_[4];
+    unsigned char playerStates_1b_[4];
     char unknown_1f_[0x24];
-    unsigned char unknown_43_[4];
-    unsigned char unknown_47_;
+    unsigned char movedObjectIndices_43_[4];
+    unsigned char movedObjectCount_47_;
 };
 
 extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
@@ -44,56 +44,56 @@ extern "C" void func_ov017_021d0b30(int arg0, int arg1, int arg2);
 extern "C" void* func_0202ae24(void);
 extern "C" void* func_0205e854(struct Struct_0205e854* arg0);
 
-// USA: func_ov017_021b0288
-extern "C" ARM int func_ov017_021b0288(Struct_ov017_021b0288_2* arg0) {
-    if (arg0->unknown_1b_[0] != 0) {
-        if (arg0->unknown_9_ == 2) {
-            GameObject* var0;
-            int var1;
-            int var2;
-            int var3;
-            GameResources* var4;
-            LocalWireless_0202c1a4* var5;
-            GameState* var6;
-            unsigned char var7[4];
-            Struct_ov017_021b0288 var8[4];
-            var6 = GameState::GetInstance();
-            var5 = func_0202ae18();
-            var4 = GetGameResources();
-            var3 = 0;
-            var8[var3].unknown_0_ = 0;
-            var8[var3].toObjectIndex_1_ = GetOwnProtagonistObjectIndex_0202c1a4(var5);
-            var3++;
-            memcpy(var7, arg0->unknown_1b_, 4);
-            for (var2 = 3; var2 >= 1; var2--) {
-                var0 = GetCompanionByIndex_0200ff58(var6, var2);
-                if (var0 == 0) continue;
-                for (var1 = 3; var1 >= 1; var1--) {
-                    if (var7[var1] == 3) {
-                        var8[var3].unknown_0_ = var2;
-                        var8[var3].toObjectIndex_1_ = var1;
-                        SetLeaderObjectIndex_020546a0(var0, GetOwnProtagonistObjectIndex_0202c1a4(var5));
-                        var7[var1] = 0;
-                        var3++;
+// USA: ApplyJoinPlayerStates_ov017_021b0288
+extern "C" ARM int ApplyJoinPlayerStates_ov017_021b0288(Struct_ov017_021b0288_2* joinTask) {
+    if (joinTask->playerStates_1b_[0] != 0) {
+        if (joinTask->joinRole_9_ == 2) {
+            GameObject* companion;
+            int playerIndex;
+            int companionIndex;
+            int moveCount;
+            GameResources* gameResources;
+            LocalWireless_0202c1a4* wireless;
+            GameState* gameState;
+            unsigned char remainingStates[4];
+            Struct_ov017_021b0288 objectMoves[4];
+            gameState = GameState::GetInstance();
+            wireless = func_0202ae18();
+            gameResources = GetGameResources();
+            moveCount = 0;
+            objectMoves[moveCount].fromObjectIndex_0_ = 0;
+            objectMoves[moveCount].toObjectIndex_1_ = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+            moveCount++;
+            memcpy(remainingStates, joinTask->playerStates_1b_, 4);
+            for (companionIndex = 3; companionIndex >= 1; companionIndex--) {
+                companion = GetCompanionByIndex_0200ff58(gameState, companionIndex);
+                if (companion == 0) continue;
+                for (playerIndex = 3; playerIndex >= 1; playerIndex--) {
+                    if (remainingStates[playerIndex] == 3) {
+                        objectMoves[moveCount].fromObjectIndex_0_ = companionIndex;
+                        objectMoves[moveCount].toObjectIndex_1_ = playerIndex;
+                        SetLeaderObjectIndex_020546a0(companion, GetOwnProtagonistObjectIndex_0202c1a4(wireless));
+                        remainingStates[playerIndex] = 0;
+                        moveCount++;
                         break;
                     }
                 }
             }
-            func_ov017_021c32b0(var8, var3);
-            arg0->unknown_47_ = var3;
-            for (int var9 = 0; var9 < var3; var9++) {
-                arg0->unknown_43_[var9] = var8[var9].toObjectIndex_1_;
+            func_ov017_021c32b0(objectMoves, moveCount);
+            joinTask->movedObjectCount_47_ = moveCount;
+            for (int i = 0; i < moveCount; i++) {
+                joinTask->movedObjectIndices_43_[i] = objectMoves[i].toObjectIndex_1_;
             }
-            SetProtagonistObjectIndex_020100a0(var6, GetOwnProtagonistObjectIndex_0202c1a4(var5));
-            int var10 = 1;
-            if (arg0->unknown_4_ != 0 && *arg0->unknown_4_ == 10) var10 = 0;
-            RebuildFieldPartyOrder_ov017_02191108(var4, 1, var10, 1, 1);
+            SetProtagonistObjectIndex_020100a0(gameState, GetOwnProtagonistObjectIndex_0202c1a4(wireless));
+            int isUpdatePlayerControl = 1;
+            if (joinTask->pNext_4_ != 0 && *joinTask->pNext_4_ == 10) isUpdatePlayerControl = 0;
+            RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, isUpdatePlayerControl, 1, 1);
         }
-        func_ov017_021b0a7c(arg0);
+        func_ov017_021b0a7c(joinTask);
         func_ov017_021d0b30(2, 0, 0);
-        if (arg0->unknown_9_ != 2) return 0xb;
+        if (joinTask->joinRole_9_ != 2) return 0xb;
         func_0205e854((Struct_0205e854*)func_0202ae24());
         return 6;
     }
-    return arg0->unknown_a_;
+    return joinTask->step_a_;
 }

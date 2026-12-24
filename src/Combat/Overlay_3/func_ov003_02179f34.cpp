@@ -23,34 +23,34 @@ extern "C" int CountHeldItems_02083960(struct PartyMemberData_0207d300* memberDa
 struct ItemBag_020a0b8c;
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c* bag);
 
-// USA: func_ov003_02179f34
-extern "C" ARM int func_ov003_02179f34(char* arg0) {
-    int var0 = 0;
-    GameState* var1 = GameState::GetInstance();
-    void* var2 = GetParty_02010828(var1);
-    short var3 = *(short*)(arg0 + Enum_ov003_02179f34_4096 + 0xc);
-    void* var4 = *(void**)(arg0 + Enum_ov003_02179f34_2204);
+// USA: CountShopSellListItems_ov003_02179f34
+extern "C" ARM int CountShopSellListItems_ov003_02179f34(char* shop) {
+    int itemCount = 0;
+    GameState* gameState = GameState::GetInstance();
+    void* party = GetParty_02010828(gameState);
+    short sellKindTextId = *(short*)(shop + Enum_ov003_02179f34_4096 + 0xc);
+    void* menuLayout = *(void**)(shop + Enum_ov003_02179f34_2204);
 
-    if (var3 == 0x77) {
-        short var5 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var4, 0x1d);
-        short var6 = (short)(*(short*)(arg0 + Enum_ov003_02179f34_4096 + 0x12) - var5);
-        unsigned char var7 = func_0207ca94(var6);
-        var0 = CountUsedEquipmentBagSlots_0207c638((char*)var2 + 0x1d4, var7);
+    if (sellKindTextId == 0x77) {
+        short firstSelectableTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 0x1d);
+        short categoryIndex = (short)(*(short*)(shop + Enum_ov003_02179f34_4096 + 0x12) - firstSelectableTextId);
+        unsigned char category = func_0207ca94(categoryIndex);
+        itemCount = CountUsedEquipmentBagSlots_0207c638((char*)party + 0x1d4, category);
     } else {
-        signed char var8 = *(signed char*)(arg0 + Enum_ov003_02179f34_4096 + 0x43);
-        int var9 = var0;
-        if (var8 >= 0) {
-            var9 = (var8 <= 3) ? 1 : 0;
+        signed char memberIndex = *(signed char*)(shop + Enum_ov003_02179f34_4096 + 0x43);
+        int isMemberChosen = itemCount;
+        if (memberIndex >= 0) {
+            isMemberChosen = (memberIndex <= 3) ? 1 : 0;
         }
-        if (var9) {
-            GameObject* var10 = var1->GetPartyMemberByIndex(var8);
-            if (var10 != 0) {
-                int var11 = func_02053c6c((unsigned char*)var10);
-                var0 = (short)CountHeldItems_02083960((struct PartyMemberData_0207d300*)var11);
+        if (isMemberChosen) {
+            GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
+            if (member != 0) {
+                int memberData = func_02053c6c((unsigned char*)member);
+                itemCount = (short)CountHeldItems_02083960((struct PartyMemberData_0207d300*)memberData);
             }
         } else {
-            var0 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)var2);
+            itemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)party);
         }
     }
-    return var0;
+    return itemCount;
 }

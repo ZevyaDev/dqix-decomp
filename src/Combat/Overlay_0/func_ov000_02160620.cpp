@@ -72,7 +72,7 @@ extern "C" void ClearNoticeQueue_02093a14(char*);
 extern "C" void QueueNotice_02094030(void*, int, int, int);
 extern "C" void func_ov000_0215fb04(void*, int);
 extern "C" int func_ov017_02195550(unsigned char*);
-extern "C" void func_ov000_021682ec(Struct_ov000_02160620_2*);
+extern "C" void UpdatePartyMemberAnimationLoads_ov000_021682ec(Struct_ov000_02160620_2*);
 extern "C" void SetUpBattleScene_ov000_02163db4(Struct_ov000_02160620_2*);
 extern "C" void FinishBattleSetup_ov000_021640dc(Struct_ov000_02160620_2*);
 extern "C" void UnloadBattleResources_ov000_0216873c(Struct_ov000_02160620_2*);
@@ -126,7 +126,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
             func_ov000_0215fb04(battleScene->pBattle_29c_, i);
     }
     if (func_ov017_02195550(gameResources) == 0)
-        func_ov000_021682ec(battleScene);
+        UpdatePartyMemberAnimationLoads_ov000_021682ec(battleScene);
     switch (battleScene->state_ea8_) {
     case 0: SetUpBattleScene_ov000_02163db4(battleScene); break;
     case 1: FinishBattleSetup_ov000_021640dc(battleScene); break;

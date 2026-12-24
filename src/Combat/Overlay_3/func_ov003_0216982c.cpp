@@ -55,46 +55,46 @@ extern "C" void SetMessageNumberAlignment_020465d8(unsigned char* window, int in
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov003_0216982c
-extern "C" ARM void func_ov003_0216982c(unsigned char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = GetMessageWindow_020421a0();
-    void* var2 = GetParty_02010828(var0);
+// USA: OpenBankGoldWindow_ov003_0216982c
+extern "C" ARM void OpenBankGoldWindow_ov003_0216982c(unsigned char* bank) {
+    GameState* gameState = GameState::GetInstance();
+    int messageWindow = GetMessageWindow_020421a0();
+    void* party = GetParty_02010828(gameState);
 
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + Enum_ov003_0216982c_228), 0, 2);
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(bank + Enum_ov003_0216982c_228), 0, 2);
 
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_132) = 0xb;
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_134) = 2;
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_136) = 0x14;
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_138) = 0;
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_140) = 0x10;
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_142) = Enum_ov003_0216982c_2;
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_144) = 0xa;
-    *(short*)(arg0 + 0x100 + Enum_ov003_0216982c_146) = 0xe;
-    arg0[Enum_ov003_0216982c_405] = 0;
-    arg0[Enum_ov003_0216982c_409] = 1;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_132) = 0xb;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_134) = 2;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_136) = 0x14;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_138) = 0;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_140) = 0x10;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_142) = Enum_ov003_0216982c_2;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_144) = 0xa;
+    *(short*)(bank + 0x100 + Enum_ov003_0216982c_146) = 0xe;
+    bank[Enum_ov003_0216982c_405] = 0;
+    bank[Enum_ov003_0216982c_409] = 1;
 
-    memset(*(void**)(arg0 + 0x7c), 0, Enum_ov003_0216982c_2400);
+    memset(*(void**)(bank + 0x7c), 0, Enum_ov003_0216982c_2400);
 
 #if defined(jpn)
-    AppendFontSizeTag_02041d9c(*(void**)(arg0 + 0x7c), 8);
-    int var3 = ((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0x64)))->GetString(0x65));
-    AppendText_02042058((char*)*(void**)(arg0 + 0x7c), (const char*)var3);
+    AppendFontSizeTag_02041d9c(*(void**)(bank + 0x7c), 8);
+    int bankGoldText = ((int)((StringList*)((Struct_0201099c_3*)(bank + 0x64)))->GetString(0x65));
+    AppendText_02042058((char*)*(void**)(bank + 0x7c), (const char*)bankGoldText);
 #else
-    int var4 = ((int)GetGameString((eGameString)(0x3f1)));
-    AppendText_02042058((char*)*(void**)(arg0 + 0x7c), (const char*)var4);
+    int goldText = ((int)GetGameString((eGameString)(0x3f1)));
+    AppendText_02042058((char*)*(void**)(bank + 0x7c), (const char*)goldText);
 #endif
 
-    ClearMessageParams_02046380((void*)var1);
+    ClearMessageParams_02046380((void*)messageWindow);
 
-    int var5 = *(int*)((char*)var2 + 0xf6c);
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, 0, var5);
-    SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 7);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
+    int gold = *(int*)((char*)party + 0xf6c);
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)messageWindow, 0, gold);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 7);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
 
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + Enum_ov003_0216982c_228, *(void**)(arg0 + 0x7c), 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(bank + Enum_ov003_0216982c_228, *(void**)(bank + 0x7c), 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + Enum_ov003_0216982c_228, *(void**)(arg0 + 0x7c), 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(bank + Enum_ov003_0216982c_228, *(void**)(bank + 0x7c), 0, 0, 0, 1, 0, 0);
 #endif
 }

@@ -49,7 +49,7 @@ extern "C" int GetBagItemCount_020a0b3c(struct ItemBag_0207cf30_3 *bag, int item
 extern "C" int RemoveItemFromBag_020a0a08(ItemBag_02061c04_23*, int, int);
 extern "C" int AddItemToBag_020a095c(struct ItemBag_0207cf30_4 *bag, int itemId, signed char count);
 extern "C" int GetHeldItemCount_02083994(struct PartyMemberData_02083994 *memberData, int itemId);
-extern "C" int func_020dc920(int arg0, int arg1, int arg2, int arg3);
+extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" int *func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
@@ -195,7 +195,7 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
                 *(int *) (menu + 0x1000 + REGIONAL_OFFSET(0xa84, 0xbbc))           = 5;
                 *(int *) (menu + 0x1000 + REGIONAL_OFFSET(0xa88, 0xbc0))           = 0;
                 *(unsigned char *) (menu + 0x2000 + REGIONAL_OFFSET(0x2a8, 0x478)) = 1;
-            } else if (func_020dc920(*(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe9, 0x1c00 + 0x21)) & 0xff, 0, 0, 0)) {
+            } else if (IsPartyMemberReachable_020dc920(*(signed char *) (menu + REGIONAL_OFFSET(0x1a00 + 0xe9, 0x1c00 + 0x21)) & 0xff, 0, 0, 0)) {
                 PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
                 *(unsigned int *) (menu + 0x2000 + REGIONAL_OFFSET(0x2ac, 0x47c)) &= ~4;
                 RebuildMenuWindowText_ov002_0215b9a4(menu, *(int *) (menu + 0x1000 + REGIONAL_OFFSET(0xa80, 0xbb8)), 1);

@@ -37,35 +37,35 @@ extern "C" int func_ov003_02169554(void* arg0);
 
 extern int gSoundEffectManager_02108760;
 
-// USA: func_ov003_02169b30
-extern "C" ARM int func_ov003_02169b30(void* arg0) {
-    char* var0 = (char*)arg0;
-    unsigned char var1 = *(unsigned char*)(var0 + Enum_ov003_02169b30_1257);
-    if (var1 == 0) {
-        func_ov003_02169594(var0);
-        EnableTouchMenuCursor_0205cef8(var0 + Enum_ov003_02169b30_228);
-        EnableKeyMenuCursor_0205cf04(var0 + Enum_ov003_02169b30_228);
-        *(unsigned char*)(var0 + Enum_ov003_02169b30_1257) = *(unsigned char*)(var0 + Enum_ov003_02169b30_1257) + 1;
-    } else if (var1 == 1) {
-        *(unsigned char*)(var0 + Enum_ov003_02169b30_1439) |= 1;
-        int var2 = GetCursorIndex_0205d794((struct Struct_0205c570*)(var0 + Enum_ov003_02169b30_228));
-        *(unsigned char*)(var0 + Enum_ov003_02169b30_1261) = (unsigned char)var2;
-        if (func_ov003_0216950c(var0) != 0) {
-            func_ov003_0216a974(var0, 1, 1);
-            *(unsigned char*)(var0 + Enum_ov003_02169b30_1439) &= ~1;
-            func_ov003_0216aa28(var0);
-            *(unsigned char*)(var0 + Enum_ov003_02169b30_1258) = 0;
+// USA: RunBankMenu_ov003_02169b30
+extern "C" ARM int RunBankMenu_ov003_02169b30(void* bank) {
+    char* bankBytes = (char*)bank;
+    unsigned char step = *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257);
+    if (step == 0) {
+        func_ov003_02169594(bankBytes);
+        EnableTouchMenuCursor_0205cef8(bankBytes + Enum_ov003_02169b30_228);
+        EnableKeyMenuCursor_0205cf04(bankBytes + Enum_ov003_02169b30_228);
+        *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257) = *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257) + 1;
+    } else if (step == 1) {
+        *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1439) |= 1;
+        int cursorIndex = GetCursorIndex_0205d794((struct Struct_0205c570*)(bankBytes + Enum_ov003_02169b30_228));
+        *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1261) = (unsigned char)cursorIndex;
+        if (func_ov003_0216950c(bankBytes) != 0) {
+            func_ov003_0216a974(bankBytes, 1, 1);
+            *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1439) &= ~1;
+            func_ov003_0216aa28(bankBytes);
+            *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1258) = 0;
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-            DisableTouchMenuCursor_0205cf10(var0 + Enum_ov003_02169b30_228);
-            DisableKeyMenuCursor_0205cf1c((struct TextWindowManager_0205cf1c*)(var0 + Enum_ov003_02169b30_228));
-            *(unsigned char*)(var0 + Enum_ov003_02169b30_1257) = 0;
-            return *(signed char*)(var0 + Enum_ov003_02169b30_1261);
+            DisableTouchMenuCursor_0205cf10(bankBytes + Enum_ov003_02169b30_228);
+            DisableKeyMenuCursor_0205cf1c((struct TextWindowManager_0205cf1c*)(bankBytes + Enum_ov003_02169b30_228));
+            *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257) = 0;
+            return *(signed char*)(bankBytes + Enum_ov003_02169b30_1261);
         } else {
-            if (func_ov003_02169554(var0) != 0) {
-                *(unsigned char*)(var0 + Enum_ov003_02169b30_1439) &= ~1;
-                DisableTouchMenuCursor_0205cf10(var0 + Enum_ov003_02169b30_228);
-                DisableKeyMenuCursor_0205cf1c((struct TextWindowManager_0205cf1c*)(var0 + Enum_ov003_02169b30_228));
-                *(unsigned char*)(var0 + Enum_ov003_02169b30_1257) = 0;
+            if (func_ov003_02169554(bankBytes) != 0) {
+                *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1439) &= ~1;
+                DisableTouchMenuCursor_0205cf10(bankBytes + Enum_ov003_02169b30_228);
+                DisableKeyMenuCursor_0205cf1c((struct TextWindowManager_0205cf1c*)(bankBytes + Enum_ov003_02169b30_228));
+                *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257) = 0;
                 return -2;
             }
         }

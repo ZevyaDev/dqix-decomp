@@ -22,114 +22,114 @@ extern char gLeftWeaponBoneName_ov023_021fdd08;
 extern char gChestBoneName_ov023_021fdd10;
 
 struct Struct_ov023_021e5628 {
-    Object3D unknown_0_;
-    Object3D unknown_ac_;
-    Object3D unknown_158_;
-    Object3D unknown_204_;
+    Object3D bodyObject_0_;
+    Object3D legsObject_ac_;
+    Object3D faceObject_158_;
+    Object3D hairObject_204_;
     Object3D unknown_2b0_;
-    Object3D unknown_35c_;
-    Object3D unknown_408_;
-    Object3D unknown_4b4_;
-    Object3D unknown_560_;
-    Object3D unknown_60c_;
+    Object3D armsObject_35c_;
+    Object3D feetObject_408_;
+    Object3D headgearObject_4b4_;
+    Object3D weaponObject_560_;
+    Object3D shieldObject_60c_;
     unsigned char unknown_6b8_[0xc10 - 0x6b8];
-    unsigned char unknown_c10_;
+    unsigned char isWeaponOnBothArms_c10_;
     unsigned char unknown_c11_[0xc12 - 0xc11];
-    unsigned char unknown_c12_;
+    unsigned char isLoading_c12_;
     unsigned char unknown_c13_[0xc14 - 0xc13];
-    unsigned char unknown_c14_;
+    unsigned char isVisible_c14_;
 };
 
 struct Struct_ov023_021e5628_2 {
-    Object3D* unknown_0_;
-    Object3D* unknown_4_;
+    Object3D* pWingsObject_0_;
+    Object3D* pHaloObject_4_;
 };
 
-// USA: func_ov023_021e5628
-extern "C" ARM void func_ov023_021e5628(Struct_ov023_021e5628* arg0, Struct_ov023_021e5628_2* arg1) {
-    if (arg0->unknown_c12_ != 0) return;
-    if (arg0->unknown_c14_ == 0) return;
+// USA: DrawCharacterModel_ov023_021e5628
+extern "C" ARM void DrawCharacterModel_ov023_021e5628(Struct_ov023_021e5628* characterModel, Struct_ov023_021e5628_2* wingsAndHalo) {
+    if (characterModel->isLoading_c12_ != 0) return;
+    if (characterModel->isVisible_c14_ == 0) return;
 
-    unsigned short (*var0)[2] = GetCharacterPalettes_02099cac();
-    if (var0 == 0) return;
+    unsigned short (*characterPalettes)[2] = GetCharacterPalettes_02099cac();
+    if (characterPalettes == 0) return;
 
-    unsigned short var1 = *(unsigned short*)((char*)var0 + 0x128);
-    unsigned short var2[8] = {var1, var1, var1, var1, var1, var1, var1, var1};
-    func_020c555c((int)var2);
+    unsigned short edgeColor = *(unsigned short*)((char*)characterPalettes + 0x128);
+    unsigned short edgeColors[8] = {edgeColor, edgeColor, edgeColor, edgeColor, edgeColor, edgeColor, edgeColor, edgeColor};
+    func_020c555c((int)edgeColors);
 
-    if (arg0->unknown_0_.unknown_2_ >= 0) {
-        arg0->unknown_0_.AdvanceEffects();
-        fix32_t var3 = arg0->unknown_0_.animationTime_;
-        arg0->unknown_408_.SetCurrentAnimationTime(var3);
-        arg0->unknown_ac_.SetCurrentAnimationTime(var3);
-        arg0->unknown_35c_.SetCurrentAnimationTime(var3);
+    if (characterModel->bodyObject_0_.unknown_2_ >= 0) {
+        characterModel->bodyObject_0_.AdvanceEffects();
+        fix32_t animationTime = characterModel->bodyObject_0_.animationTime_;
+        characterModel->feetObject_408_.SetCurrentAnimationTime(animationTime);
+        characterModel->legsObject_ac_.SetCurrentAnimationTime(animationTime);
+        characterModel->armsObject_35c_.SetCurrentAnimationTime(animationTime);
     }
-    if (arg0->unknown_0_.unknown_2_ <= -1) return;
+    if (characterModel->bodyObject_0_.unknown_2_ <= -1) return;
 
-    arg0->unknown_0_.Draw(true);
+    characterModel->bodyObject_0_.Draw(true);
 
-    Model3D* var4;
-    Model3D* var5 = *(Model3D**)((char*)arg0 + 8);
-    if (var5 == 0) goto skipMessages;
-    if (!var5->unknown_flags_a8_0_) var5 = 0;
-    if (var5 == 0) goto skipMessages;
+    Model3D* bodyModel;
+    Model3D* renderModel = *(Model3D**)((char*)characterModel + 8);
+    if (renderModel == 0) goto skipMessages;
+    if (!renderModel->unknown_flags_a8_0_) renderModel = 0;
+    if (renderModel == 0) goto skipMessages;
 
     {
-        var4 = arg0->unknown_0_.pModel_;
-        if (var4 == 0) return;
+        bodyModel = characterModel->bodyObject_0_.pModel_;
+        if (bodyModel == 0) return;
 
-        int var6 = var4->GetBoneIndex(&gHeadBoneName_ov023_021fdcef);
-        if (var6 > -1) {
-            Nitro3D_GetBonePosDirMatrices(&var5->renderContext_, 0, 0, var6);
-            if (arg1 != 0 && arg1->unknown_4_ != 0) {
-                arg1->unknown_4_->DrawSimple2(false);
+        int boneIndex = bodyModel->GetBoneIndex(&gHeadBoneName_ov023_021fdcef);
+        if (boneIndex > -1) {
+            Nitro3D_GetBonePosDirMatrices(&renderModel->renderContext_, 0, 0, boneIndex);
+            if (wingsAndHalo != 0 && wingsAndHalo->pHaloObject_4_ != 0) {
+                wingsAndHalo->pHaloObject_4_->DrawSimple2(false);
             }
-            arg0->unknown_158_.SendTransformToFifo();
-            arg0->unknown_158_.DrawSimple2(false);
-            arg0->unknown_204_.DrawSimple2(false);
-            arg0->unknown_4b4_.DrawSimple2(false);
+            characterModel->faceObject_158_.SendTransformToFifo();
+            characterModel->faceObject_158_.DrawSimple2(false);
+            characterModel->hairObject_204_.DrawSimple2(false);
+            characterModel->headgearObject_4b4_.DrawSimple2(false);
 
-            if (arg0->unknown_c10_ != 0) {
-                var6 = var4->GetBoneIndex(&gRightArmBoneName_ov023_021fdcf4);
-                if (var6 > -1 && arg0->unknown_560_.unknown_2_ > -1) {
-                    Nitro3D_GetBonePosDirMatrices(&var5->renderContext_, 0, 0, var6);
-                    arg0->unknown_560_.DrawSimple2(false);
+            if (characterModel->isWeaponOnBothArms_c10_ != 0) {
+                boneIndex = bodyModel->GetBoneIndex(&gRightArmBoneName_ov023_021fdcf4);
+                if (boneIndex > -1 && characterModel->weaponObject_560_.unknown_2_ > -1) {
+                    Nitro3D_GetBonePosDirMatrices(&renderModel->renderContext_, 0, 0, boneIndex);
+                    characterModel->weaponObject_560_.DrawSimple2(false);
                 }
-                var6 = var4->GetBoneIndex(&gLeftArmBoneName_ov023_021fdcfa);
-                if (var6 > -1 && arg0->unknown_560_.unknown_2_ > -1) {
-                    Nitro3D_GetBonePosDirMatrices(&var5->renderContext_, 0, 0, var6);
+                boneIndex = bodyModel->GetBoneIndex(&gLeftArmBoneName_ov023_021fdcfa);
+                if (boneIndex > -1 && characterModel->weaponObject_560_.unknown_2_ > -1) {
+                    Nitro3D_GetBonePosDirMatrices(&renderModel->renderContext_, 0, 0, boneIndex);
                     func_02031234(0x3244);
-                    arg0->unknown_560_.DrawSimple2(false);
+                    characterModel->weaponObject_560_.DrawSimple2(false);
                 }
             } else {
-                var6 = var4->GetBoneIndex(&gRightWeaponBoneName_ov023_021fdd00);
-                if (var6 > -1 && arg0->unknown_560_.unknown_2_ > -1) {
-                    Nitro3D_GetBonePosDirMatrices(&var5->renderContext_, 0, 0, var6);
-                    arg0->unknown_560_.DrawSimple2(false);
+                boneIndex = bodyModel->GetBoneIndex(&gRightWeaponBoneName_ov023_021fdd00);
+                if (boneIndex > -1 && characterModel->weaponObject_560_.unknown_2_ > -1) {
+                    Nitro3D_GetBonePosDirMatrices(&renderModel->renderContext_, 0, 0, boneIndex);
+                    characterModel->weaponObject_560_.DrawSimple2(false);
                 }
             }
 
-            var6 = var4->GetBoneIndex(&gLeftWeaponBoneName_ov023_021fdd08);
-            if (var6 > -1 && arg0->unknown_60c_.unknown_2_ > -1) {
-                Nitro3D_GetBonePosDirMatrices(&var5->renderContext_, 0, 0, var6);
-                arg0->unknown_60c_.DrawSimple2(false);
+            boneIndex = bodyModel->GetBoneIndex(&gLeftWeaponBoneName_ov023_021fdd08);
+            if (boneIndex > -1 && characterModel->shieldObject_60c_.unknown_2_ > -1) {
+                Nitro3D_GetBonePosDirMatrices(&renderModel->renderContext_, 0, 0, boneIndex);
+                characterModel->shieldObject_60c_.DrawSimple2(false);
             }
 
-            if (arg1 != 0 && arg1->unknown_0_ != 0) {
-                var6 = var4->GetBoneIndex(&gChestBoneName_ov023_021fdd10);
-                if (var6 > -1) {
-                    Nitro3D_GetBonePosDirMatrices(&var5->renderContext_, 0, 0, var6);
-                    arg1->unknown_0_->DrawSimple2(false);
+            if (wingsAndHalo != 0 && wingsAndHalo->pWingsObject_0_ != 0) {
+                boneIndex = bodyModel->GetBoneIndex(&gChestBoneName_ov023_021fdd10);
+                if (boneIndex > -1) {
+                    Nitro3D_GetBonePosDirMatrices(&renderModel->renderContext_, 0, 0, boneIndex);
+                    wingsAndHalo->pWingsObject_0_->DrawSimple2(false);
                 }
             }
         }
     }
 
 skipMessages:
-    arg0->unknown_0_.ApplyAnimations(&arg0->unknown_408_);
-    arg0->unknown_408_.Draw(true);
-    arg0->unknown_0_.ApplyAnimations(&arg0->unknown_ac_);
-    arg0->unknown_ac_.Draw(true);
-    arg0->unknown_0_.ApplyAnimations(&arg0->unknown_35c_);
-    arg0->unknown_35c_.Draw(true);
+    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->feetObject_408_);
+    characterModel->feetObject_408_.Draw(true);
+    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->legsObject_ac_);
+    characterModel->legsObject_ac_.Draw(true);
+    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->armsObject_35c_);
+    characterModel->armsObject_35c_.Draw(true);
 }

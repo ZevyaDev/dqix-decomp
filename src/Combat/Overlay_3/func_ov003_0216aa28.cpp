@@ -56,7 +56,7 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 #define APPLY_MENU(a,b,c,d,e) SetTextWindowText_0205d5d0(a,b,c,d,e)
 #endif
 extern "C" void func_ov003_02169a84(struct Struct_ov003_0216aa28_2* arg0, char* arg1, int arg2);
-extern "C" void func_ov003_02169d10(struct Struct_ov003_0216aa28_2* arg0, char* arg1, int arg2);
+extern "C" void BuildBankAmountText_ov003_02169d10(struct Struct_ov003_0216aa28_2* bank, char* buffer, int hasFrame);
 extern "C" struct MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(struct MessageWindow_020465c0* window);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window, int index, int number);
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov003_0216aa28(struct Struct_ov003_0216aa28_2* arg0) {
             func_ov003_02169a84(arg0, arg0->unknown_7c_, var1);
             break;
         case 2:
-            func_ov003_02169d10(arg0, arg0->unknown_7c_, var1);
+            BuildBankAmountText_ov003_02169d10(arg0, arg0->unknown_7c_, var1);
             break;
         }
 #if defined(jpn)

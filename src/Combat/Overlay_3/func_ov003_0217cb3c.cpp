@@ -23,67 +23,67 @@ struct Struct_ov003_0217cb3c {
 
 struct Struct_ov003_0217cb3c_2 {
     char unknown_0_[0x18];
-    SafeAllocator unknown_18_;
-    SafeAllocator unknown_2c_;
-    Struct_ov003_0217cb3c unknown_40_;
-    Struct_ov003_0217cb3c unknown_60_;
+    SafeAllocator subBGAllocator_18_;
+    SafeAllocator mainBGAllocator_2c_;
+    Struct_ov003_0217cb3c subBGLayer_40_;
+    Struct_ov003_0217cb3c mainBGLayer_60_;
     char unknown_80_[0xb4];
-    int unknown_134_[2];
+    int bgLoadTaskIds_134_[2];
 };
 
-// USA: func_ov003_0217cb3c
-extern "C" ARM void func_ov003_0217cb3c(Struct_ov003_0217cb3c_2* arg0, int arg1, int arg2) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    Struct_ov003_0217cb3c* var1;
-    SafeAllocator* var2;
+// USA: SetUpEnemyAppearanceBG_ov003_0217cb3c
+extern "C" ARM void SetUpEnemyAppearanceBG_ov003_0217cb3c(Struct_ov003_0217cb3c_2* legacyBossMapGift, int isMainScreen, int isScriptBG) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    Struct_ov003_0217cb3c* bgLayer;
+    SafeAllocator* bgAllocator;
 
-    if (arg1 != 0) {
+    if (isMainScreen != 0) {
         BG1CNT = (BG1CNT & 0x43) | 0xf00;
-        var1 = &arg0->unknown_60_;
+        bgLayer = &legacyBossMapGift->mainBGLayer_60_;
         DISPCNT = (DISPCNT & ~0x1f00) | 0x300;
-        var2 = &arg0->unknown_2c_;
-        ((BGLayer*)((BGLayer_02020cb8*)var1))->Reset();
-        var1->isSubScreen_1c_0_ = 0;
-        var1->bgIndex_1c_4_ = 1;
-        ((BGLayer*)(var1))->SetPriority(1);
+        bgAllocator = &legacyBossMapGift->mainBGAllocator_2c_;
+        ((BGLayer*)((BGLayer_02020cb8*)bgLayer))->Reset();
+        bgLayer->isSubScreen_1c_0_ = 0;
+        bgLayer->bgIndex_1c_4_ = 1;
+        ((BGLayer*)(bgLayer))->SetPriority(1);
     } else {
         BG0CNTSUB = (BG0CNTSUB & 0x43) | 0xf00;
-        var1 = &arg0->unknown_40_;
+        bgLayer = &legacyBossMapGift->subBGLayer_40_;
         DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | 0x100;
-        var2 = &arg0->unknown_18_;
-        ((BGLayer*)((BGLayer_02020cb8*)var1))->Reset();
-        var1->isSubScreen_1c_0_ = 1;
-        var1->bgIndex_1c_4_ = 0;
-        ((BGLayer*)(var1))->SetPriority(0);
+        bgAllocator = &legacyBossMapGift->subBGAllocator_18_;
+        ((BGLayer*)((BGLayer_02020cb8*)bgLayer))->Reset();
+        bgLayer->isSubScreen_1c_0_ = 1;
+        bgLayer->bgIndex_1c_4_ = 0;
+        ((BGLayer*)(bgLayer))->SetPriority(0);
     }
 
-    var2->Reset();
+    bgAllocator->Reset();
 
-    int var3;
-    if (arg2 != 0) {
-        var3 = arg0->unknown_134_[1];
+    int loadTaskId;
+    if (isScriptBG != 0) {
+        loadTaskId = legacyBossMapGift->bgLoadTaskIds_134_[1];
     } else {
-        var3 = arg0->unknown_134_[0];
+        loadTaskId = legacyBossMapGift->bgLoadTaskIds_134_[0];
     }
 
-    ((BGLayer*)((unsigned char*)var1))->ConfigureTextMode(0);
-    ((BGLayer*)((BGLayer_02020cb8_5*)var1))->SetOffset(0, 0);
-    ((BGLayer*)((BGLayer_0204b12c*)var1))->AllocateIndexBuffer((SafeAllocator*)(var2));
-    ((BGLayer*)((BGLayer_0204af38*)var1))->AllocateSprites(1, (SafeAllocator*)(var2));
+    ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
+    ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
+    ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(bgAllocator));
+    ((BGLayer*)((BGLayer_0204af38*)bgLayer))->AllocateSprites(1, (SafeAllocator*)(bgAllocator));
 
-    void* var4;
-    void* var5;
-    unsigned int var6;
-    var0->GetLoadedFileByID(var3, &var5, &var6);
-    int var7 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var5));
-    for (int var8 = 0; var8 < var7; var8++) {
-        unsigned int var9;
-        void* var10 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var5), var8, (const char**)(&var4), (unsigned int*)((int*)&var9));
-        if (var10 != NULL) {
-            ((BGLayer*)var1)->ProcessGraphicsFile((const void*)var10, (SafeAllocator*)var2, var9);
+    void* innerName;
+    void* fileData;
+    unsigned int fileSize;
+    backgroundLoader->GetLoadedFileByID(loadTaskId, &fileData, &fileSize);
+    int numFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)fileData));
+    for (int i = 0; i < numFiles; i++) {
+        unsigned int innerLength;
+        void* innerFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)fileData), i, (const char**)(&innerName), (unsigned int*)((int*)&innerLength));
+        if (innerFile != NULL) {
+            ((BGLayer*)bgLayer)->ProcessGraphicsFile((const void*)innerFile, (SafeAllocator*)bgAllocator, innerLength);
         }
     }
 
-    ((BGLayer*)((BGLayer_0204b8d0*)var1))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
-    ((BGLayer*)((BGLayer_02020cb8_2*)var1))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
+    ((BGLayer*)((BGLayer_0204b8d0*)bgLayer))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+    ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
 }

@@ -23,36 +23,36 @@ extern "C" void _ZN8Object3D10SetField7aEt(Object3D*, unsigned int);
 extern "C" void LoadExtraSoundSet_0205ebc0(void*, int, int);
 
 struct Struct_ov015_0218dbec_4 {
-    int unknown_0_;
-    int unknown_4_;
+    int pName_0_;
+    int pModelName_4_;
     char unknown_8_[0x14 - 8];
-    unsigned int unknown_14_;
+    unsigned int soundSets_14_;
 };
 
 struct Struct_ov015_0218dbec {
     char unknown_0_[8];
-    short unknown_8_;
+    short monsterId_8_;
 };
 
 struct Struct_ov015_0218dbec_2 {
     char unknown_0_[0x64];
-    char unknown_64_[0xc];
-    char unknown_70_[0x1a1 - 0x70];
-    unsigned char unknown_1a1_;
+    char monsterTable_64_[0xc];
+    char monsterBattleDataTable_70_[0x1a1 - 0x70];
+    unsigned char isFieldMonster_1a1_;
 };
 
 struct Struct_ov015_02193cf0 { unsigned int unknown_0_[3]; };
 
 struct Struct_ov015_0218dbec_3 {
-    Struct_ov015_0218dbec_2* unknown_0_;
-    char** unknown_4_;
-    SafeAllocator* unknown_8_;
-    int unknown_c_;
-    Struct_ov015_0218dbec_4* unknown_10_;
+    Struct_ov015_0218dbec_2* pScene_0_;
+    char** pTextureArenaSlot_4_;
+    SafeAllocator* pModelAllocators_8_;
+    int pName_c_;
+    Struct_ov015_0218dbec_4* pMonsterData_10_;
     char unknown_14_[0x24 - 0x14];
-    Object3D* unknown_24_;
+    Object3D* pModelObjects_24_;
     char unknown_28_[0x44 - 0x28];
-    int unknown_44_;
+    int animationFlags_44_;
 };
 
 extern char gFieldMonsterFileNameFormat_ov015_021940f5;
@@ -63,98 +63,98 @@ extern char gCMOTExtension_ov015_02194123;
 extern struct Struct_ov015_02193cf0 data_ov015_02193cf0;
 extern int gSoundEffectManager_02108760;
 
-// USA: func_ov015_0218dbec
-extern "C" ARM int func_ov015_0218dbec(Struct_ov015_0218dbec_3* arg0, Struct_ov015_0218dbec* arg1) {
-    arg0->unknown_10_ = (Struct_ov015_0218dbec_4*)FindMonsterData_0206f4f0((Struct_0206f01c_2*)(arg0->unknown_0_->unknown_64_), arg1->unknown_8_);
-    if (arg0->unknown_10_ == 0) {
+// USA: LoadViewerMonsterModel_ov015_0218dbec
+extern "C" ARM int LoadViewerMonsterModel_ov015_0218dbec(Struct_ov015_0218dbec_3* model, Struct_ov015_0218dbec* menuEntry) {
+    model->pMonsterData_10_ = (Struct_ov015_0218dbec_4*)FindMonsterData_0206f4f0((Struct_0206f01c_2*)(model->pScene_0_->monsterTable_64_), menuEntry->monsterId_8_);
+    if (model->pMonsterData_10_ == 0) {
         return 0;
     }
 
-    char var0[0x10];
-    __clear(var0, 0x10);
-    arg0->unknown_8_->Reset();
+    char filename[0x10];
+    __clear(filename, 0x10);
+    model->pModelAllocators_8_->Reset();
 
-    int var1 = 1;
-    char* var2 = *arg0->unknown_4_;
-    ((TextureArena*)((TextureVRAMArea_0203d028*)var2))->Reset();
-    ((TextureArena*)(var2))->Restore();
+    int isLoaded = 1;
+    char* textureArena = *model->pTextureArenaSlot_4_;
+    ((TextureArena*)((TextureVRAMArea_0203d028*)textureArena))->Reset();
+    ((TextureArena*)(textureArena))->Restore();
 
-    if (arg0->unknown_0_->unknown_1a1_ != 0) {
-        sprintf(var0, &gFieldMonsterFileNameFormat_ov015_021940f5, arg0->unknown_10_->unknown_4_);
+    if (model->pScene_0_->isFieldMonster_1a1_ != 0) {
+        sprintf(filename, &gFieldMonsterFileNameFormat_ov015_021940f5, model->pMonsterData_10_->pModelName_4_);
     } else {
-        sprintf(var0, &gMonsterFileNameFormat_ov015_021940fe, arg0->unknown_10_->unknown_4_);
+        sprintf(filename, &gMonsterFileNameFormat_ov015_021940fe, model->pMonsterData_10_->pModelName_4_);
     }
 
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
 
-    GPCReadPair var3;
-    InitGPCReadPair_02079a3c(&var3);
-    unsigned int var4;
-    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&var3.pGPCFile, &var3.machine, &gEnemyModelArchivePath_ov015_02194105, g_fileScratchSpace, &var4, 0x30000, false, 0)) {
-        unsigned int var5;
-        char* var6 = (char*)g_fileScratchSpace + var4;
-        if (DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var6, &var5, 0x30000 - var4, var0)) {
-            const void* var7 = 0;
-            unsigned int var8 = 0;
-            unsigned int var9 = 0;
-            unsigned int var10 = 0;
-            void* var11 = 0;
-            void* var12 = 0;
-            if (FindFilesInNarcBySubstring(var6, &gCCHRExtension_ov015_0219411d, &var7, &var8, 1)) {
-                var11 = DecompressLZ77FileIntoAllocatedSpace(&(*arg0->unknown_8_), var7, &var9);
+    GPCReadPair gpcReadPair;
+    InitGPCReadPair_02079a3c(&gpcReadPair);
+    unsigned int headerDecompressedLength;
+    if (LoadAndDecompressGPCHeaderAndInnerFileInfo(&gpcReadPair.pGPCFile, &gpcReadPair.machine, &gEnemyModelArchivePath_ov015_02194105, g_fileScratchSpace, &headerDecompressedLength, 0x30000, false, 0)) {
+        unsigned int decompressedLength;
+        char* outputBuffer = (char*)g_fileScratchSpace + headerDecompressedLength;
+        if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer, &decompressedLength, 0x30000 - headerDecompressedLength, filename)) {
+            const void* fileData = 0;
+            unsigned int fileSize = 0;
+            unsigned int cchrFileSize = 0;
+            unsigned int cmotFileSize = 0;
+            void* cchrFileData = 0;
+            void* cmotFileData = 0;
+            if (FindFilesInNarcBySubstring(outputBuffer, &gCCHRExtension_ov015_0219411d, &fileData, &fileSize, 1)) {
+                cchrFileData = DecompressLZ77FileIntoAllocatedSpace(&(*model->pModelAllocators_8_), fileData, &cchrFileSize);
             }
-            if (FindFilesInNarcBySubstring(var6, &gCMOTExtension_ov015_02194123, &var7, &var8, 1)) {
-                var12 = DecompressLZ77FileIntoAllocatedSpace(&(*arg0->unknown_8_), var7, &var10);
+            if (FindFilesInNarcBySubstring(outputBuffer, &gCMOTExtension_ov015_02194123, &fileData, &fileSize, 1)) {
+                cmotFileData = DecompressLZ77FileIntoAllocatedSpace(&(*model->pModelAllocators_8_), fileData, &cmotFileSize);
             }
-            ObjectArchiveLoadInfo var13;
-            if (var11 != 0) {
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var13);
-                var13.allocator = arg0->unknown_8_;
-                var13.unk_8 = var9;
-                var13.fileData = var11;
-                var13.unk_10 = 1;
-                arg0->unknown_24_->LoadFromCCHROrCMOTArchive(&var13, 0);
+            ObjectArchiveLoadInfo loadInfo;
+            if (cchrFileData != 0) {
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+                loadInfo.allocator = model->pModelAllocators_8_;
+                loadInfo.unk_8 = cchrFileSize;
+                loadInfo.fileData = cchrFileData;
+                loadInfo.unk_10 = 1;
+                model->pModelObjects_24_->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
             }
-            if (var12 != 0) {
-                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&var13);
-                var13.allocator = arg0->unknown_8_;
-                var13.unk_8 = var10;
-                var13.fileData = var12;
-                var13.unk_10 = 1;
-                arg0->unknown_24_->LoadFromCCHROrCMOTArchive(&var13, 0);
+            if (cmotFileData != 0) {
+                ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+                loadInfo.allocator = model->pModelAllocators_8_;
+                loadInfo.unk_8 = cmotFileSize;
+                loadInfo.fileData = cmotFileData;
+                loadInfo.unk_10 = 1;
+                model->pModelObjects_24_->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
             }
-            Struct_ov015_02193cf0 var14 = data_ov015_02193cf0;
-            arg0->unknown_24_->SetScale((const Vector3fix*)&var14);
-            arg0->unknown_24_->MaybeSetBCFGAnimation(0, arg0->unknown_44_);
+            Struct_ov015_02193cf0 scale = data_ov015_02193cf0;
+            model->pModelObjects_24_->SetScale((const Vector3fix*)&scale);
+            model->pModelObjects_24_->MaybeSetBCFGAnimation(0, model->animationFlags_44_);
         } else {
-            var1 = 0;
+            isLoaded = 0;
         }
-        var3.Reset();
+        gpcReadPair.Reset();
     } else {
-        var1 = 0;
+        isLoaded = 0;
     }
 
     BackgroundLoader::RemoveLockGlobal();
-    ((TextureArena*)(var2))->Save();
+    ((TextureArena*)(textureArena))->Save();
 
-    int var15;
-    if (var1 == 0) {
-        var15 = 0;
-        var3.Reset();
-        ZeroDestroyGPCPointer(&var3.pGPCFile);
-        return var15;
+    int isSuccess;
+    if (isLoaded == 0) {
+        isSuccess = 0;
+        gpcReadPair.Reset();
+        ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
+        return isSuccess;
     } else {
-        Struct_ov015_0218dbec_4* var16 = (Struct_ov015_0218dbec_4*)FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_0_->unknown_70_), (unsigned short)arg1->unknown_8_);
-        if (var16 != 0) {
-            arg0->unknown_24_->SetField78(var16->unknown_14_ & 0xffff);
-            _ZN8Object3D10SetField7aEt(arg0->unknown_24_, var16->unknown_14_ >> 16);
-            LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, var16->unknown_14_ & 0xffff, var16->unknown_14_ >> 16);
+        Struct_ov015_0218dbec_4* monsterBattleData = (Struct_ov015_0218dbec_4*)FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(model->pScene_0_->monsterBattleDataTable_70_), (unsigned short)menuEntry->monsterId_8_);
+        if (monsterBattleData != 0) {
+            model->pModelObjects_24_->SetField78(monsterBattleData->soundSets_14_ & 0xffff);
+            _ZN8Object3D10SetField7aEt(model->pModelObjects_24_, monsterBattleData->soundSets_14_ >> 16);
+            LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, monsterBattleData->soundSets_14_ & 0xffff, monsterBattleData->soundSets_14_ >> 16);
         }
-        arg0->unknown_c_ = arg0->unknown_10_->unknown_0_;
-        var15 = 1;
-        var3.Reset();
-        ZeroDestroyGPCPointer(&var3.pGPCFile);
-        return var15;
+        model->pName_c_ = model->pMonsterData_10_->pName_0_;
+        isSuccess = 1;
+        gpcReadPair.Reset();
+        ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
+        return isSuccess;
     }
 }

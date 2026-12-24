@@ -68,7 +68,7 @@ extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState *);
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" void func_ov017_021af59c(Struct_ov000_0215b278 *);
+extern "C" void ResetPlayerJoinTask_ov017_021af59c(Struct_ov000_0215b278 *);
 struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(Queue_020469f8*, QueueNode_020469f8_2*);
@@ -161,7 +161,7 @@ extern "C" ARM void UpdateRapportalTravel_ov003_021638e4(Struct_ov003_02154af4_3
                     SetFacingInstantly_02033874((Struct_02033834*)protagonist, 0);
                 }
                 Struct_ov000_0215b278 *joinTask = *(Struct_ov000_0215b278 **) (gameResources + 0x3000 + RES_NODE_A_021638e4);
-                func_ov017_021af59c(joinTask);
+                ResetPlayerJoinTask_ov017_021af59c(joinTask);
                 joinTask->unknown_9_ = 2;
                 PrependToQueue_020469f8((Queue_020469f8*)taskQueue, (QueueNode_020469f8_2*)joinTask);
             } else {

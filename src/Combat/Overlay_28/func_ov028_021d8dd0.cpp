@@ -38,103 +38,103 @@ int IsBrightnessTransitionActive(GameResources*);
 
 extern int data_ov028_021d9aa0;
 
-// USA: func_ov028_021d8dd0
-extern "C" ARM void func_ov028_021d8dd0(unsigned char* arg0) {
-    FontLoader_0208cb08* var0 = GetFontLoader_02094a00();
-    void* var1 = BackgroundLoader::GetInstance();
-    void* var2 = GameState::GetInstance();
-    void* var3 = GetResources_0200fb8c((int*)var2);
-    unsigned char var4 = arg0[0x81];
+// USA: UpdateStaffRollLoad_ov028_021d8dd0
+extern "C" ARM void UpdateStaffRollLoad_ov028_021d8dd0(unsigned char* staffRollPlayer) {
+    FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+    void* backgroundLoader = BackgroundLoader::GetInstance();
+    void* gameState = GameState::GetInstance();
+    void* gameResources = GetResources_0200fb8c((int*)gameState);
+    unsigned char step = staffRollPlayer[0x81];
 
-    if (var4 == 0) {
-        CancelFontLoad_02094ab0(var0);
-        RequestFontLoad_02094b34(var0, 0x7a, 0x20b, 0, 0);
-        arg0[0x81] = arg0[0x81] + 1;
-    } else if (var4 == 1) {
-        if (UpdateFontLoad_02094b4c(var0) != 0) {
-            arg0[0x81] = arg0[0x81] + 1;
+    if (step == 0) {
+        CancelFontLoad_02094ab0(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x7a, 0x20b, 0, 0);
+        staffRollPlayer[0x81] = staffRollPlayer[0x81] + 1;
+    } else if (step == 1) {
+        if (UpdateFontLoad_02094b4c(fontLoader) != 0) {
+            staffRollPlayer[0x81] = staffRollPlayer[0x81] + 1;
         }
-    } else if (var4 == 2) {
+    } else if (step == 2) {
         SuspendMapDisplay_020dc2bc();
-        SaveMainBGControl_02074af4(arg0 + 0xc);
-        *(unsigned int*)(arg0 + 0x74) = GetFlags00((GameResources*)var3);
-        *(unsigned int*)(arg0 + 0x78) = GetFlags04((GameResources*)var3);
-        *(unsigned int*)(arg0 + 0x7c) = GetFlags08((GameResources*)var3);
-        SetFlags04((GameResources*)var3, 0x90);
-        void* var5 = *(void**)(arg0 + 0x40);
-        DisableAndSaveVRAMBanks_02097bc4((struct Struct_020978fc*)(arg0 + 0x20), 2);
-        SwitchVRAMBanks_02097c18(arg0 + 0x20, 2, 0, 0, 0, 0, 0x180, 0);
+        SaveMainBGControl_02074af4(staffRollPlayer + 0xc);
+        *(unsigned int*)(staffRollPlayer + 0x74) = GetFlags00((GameResources*)gameResources);
+        *(unsigned int*)(staffRollPlayer + 0x78) = GetFlags04((GameResources*)gameResources);
+        *(unsigned int*)(staffRollPlayer + 0x7c) = GetFlags08((GameResources*)gameResources);
+        SetFlags04((GameResources*)gameResources, 0x90);
+        void* transferBuffer = *(void**)(staffRollPlayer + 0x40);
+        DisableAndSaveVRAMBanks_02097bc4((struct Struct_020978fc*)(staffRollPlayer + 0x20), 2);
+        SwitchVRAMBanks_02097c18(staffRollPlayer + 0x20, 2, 0, 0, 0, 0, 0x180, 0);
 
-        unsigned short* var6 = (unsigned short*)0x400100a;
-        *var6 = (*var6 & 0x43) | 0x1000;
+        unsigned short* subBG1Control = (unsigned short*)0x400100a;
+        *subBG1Control = (*subBG1Control & 0x43) | 0x1000;
 
-        unsigned char var7[0x20];
-        ((BGLayer*)((BGLayer_02020cb8*)var7))->Reset();
-        unsigned char var8 = var7[0x1c];
-        var8 = (var8 & ~0xf) | 1;
-        var8 = var8 & 0xff;
-        var8 = (var8 & ~0xf0) | 0x10;
-        var7[0x1c] = var8;
-        ((BGLayer*)((unsigned char*)var7))->ConfigureTextMode(0);
-        ((BGLayer*)((BGLayer_02020cb8_5*)var7))->SetOffset(0, 0);
-        int var9 = *(int*)((char*)var3 + 0x2c);
-        ((BGLayer*)(var7))->ProcessGraphicsFileMetadata((const void*)((char*)var9));
-        ((BGLayer*)((BGLayer_02020cb8_6*)var7))->StageGraphicsFileBuffer((const void*)((char*)var9));
+        unsigned char subBGLayer[0x20];
+        ((BGLayer*)((BGLayer_02020cb8*)subBGLayer))->Reset();
+        unsigned char screenAndBGIndex = subBGLayer[0x1c];
+        screenAndBGIndex = (screenAndBGIndex & ~0xf) | 1;
+        screenAndBGIndex = screenAndBGIndex & 0xff;
+        screenAndBGIndex = (screenAndBGIndex & ~0xf0) | 0x10;
+        subBGLayer[0x1c] = screenAndBGIndex;
+        ((BGLayer*)((unsigned char*)subBGLayer))->ConfigureTextMode(0);
+        ((BGLayer*)((BGLayer_02020cb8_5*)subBGLayer))->SetOffset(0, 0);
+        int fileData = *(int*)((char*)gameResources + 0x2c);
+        ((BGLayer*)(subBGLayer))->ProcessGraphicsFileMetadata((const void*)((char*)fileData));
+        ((BGLayer*)((BGLayer_02020cb8_6*)subBGLayer))->StageGraphicsFileBuffer((const void*)((char*)fileData));
 
-        unsigned short var10 = 0x67f5;
-        memcpy(var5, &var10, 2);
-        CleanInvalidateCacheRange((const void*)(var5), 2);
-        LoadToSubBGStandardPalette((const void*)((int)var5), 0xa, 2);
+        unsigned short paletteColor = 0x67f5;
+        memcpy(transferBuffer, &paletteColor, 2);
+        CleanInvalidateCacheRange((const void*)(transferBuffer), 2);
+        LoadToSubBGStandardPalette((const void*)((int)transferBuffer), 0xa, 2);
 
-        unsigned short* var11 = (unsigned short*)var5;
-        for (unsigned short var12 = 0; var12 < 0x400; var12++) {
-            var11[var12] = var12;
+        unsigned short* screenData = (unsigned short*)transferBuffer;
+        for (unsigned short i = 0; i < 0x400; i++) {
+            screenData[i] = i;
         }
 
-        CleanInvalidateCacheRange((const void*)(var5), 0x800);
-        LoadToSubBG1ScreenData((const void*)((int)var5), 0, 0x800);
-        memset(var5, 0x11111111, 0x8000);
-        CleanInvalidateCacheRange((const void*)(var5), 0x8000);
-        LoadToSubBG1CharacterData((const void*)((int)var5), 0, 0x8000);
-        void* var13 = *(void**)(arg0 + 0x40);
-        memset(var13, 0x11111111, 0x8000);
-        var13 = *(void**)(arg0 + 0x40);
-        CleanInvalidateCacheRange((const void*)(var13), 0x8000);
+        CleanInvalidateCacheRange((const void*)(transferBuffer), 0x800);
+        LoadToSubBG1ScreenData((const void*)((int)transferBuffer), 0, 0x800);
+        memset(transferBuffer, 0x11111111, 0x8000);
+        CleanInvalidateCacheRange((const void*)(transferBuffer), 0x8000);
+        LoadToSubBG1CharacterData((const void*)((int)transferBuffer), 0, 0x8000);
+        void* characterData = *(void**)(staffRollPlayer + 0x40);
+        memset(characterData, 0x11111111, 0x8000);
+        characterData = *(void**)(staffRollPlayer + 0x40);
+        CleanInvalidateCacheRange((const void*)(characterData), 0x8000);
 
-        unsigned short* var14 = (unsigned short*)0x4001008;
-        var14[0] = (var14[0] & ~3) | 1;
-        var14[1] = var14[1] & ~3;
-        var14[2] = (var14[2] & ~3) | 2;
-        var14[3] = (var14[3] & ~3) | 3;
-        unsigned int* var15 = (unsigned int*)0x4000000;
-        *var15 = (*var15 & ~0x1f00) | 0x1100;
-        unsigned int* var16 = (unsigned int*)0x4001000;
-        *var16 = (*var16 & ~0x1f00) | 0x200;
+        unsigned short* subBGControl = (unsigned short*)0x4001008;
+        subBGControl[0] = (subBGControl[0] & ~3) | 1;
+        subBGControl[1] = subBGControl[1] & ~3;
+        subBGControl[2] = (subBGControl[2] & ~3) | 2;
+        subBGControl[3] = (subBGControl[3] & ~3) | 3;
+        unsigned int* mainDisplayControl = (unsigned int*)0x4000000;
+        *mainDisplayControl = (*mainDisplayControl & ~0x1f00) | 0x1100;
+        unsigned int* subDisplayControl = (unsigned int*)0x4001000;
+        *subDisplayControl = (*subDisplayControl & ~0x1f00) | 0x200;
 
-        arg0[0x81] = arg0[0x81] + 1;
-    } else if (var4 == 3) {
-        int var17 = ((BackgroundLoader*)((int)var1))->QueueLoadFile((const char*)((int)&data_ov028_021d9aa0), (SafeAllocator*)(0));
-        *(int*)(arg0 + 0x70) = var17;
-        arg0[0x81] = arg0[0x81] + 1;
-    } else if (var4 == 4) {
-        if (((BackgroundLoader*)(var1))->GetTaskStatus((int)(*(int*)(arg0 + 0x70))) != 0) {
-            int var18, var19;
-            ((BackgroundLoader*)(var1))->GetLoadedFileByID((int)(*(int*)(arg0 + 0x70)), (void**)(&var18), (unsigned int*)(&var19));
-            if (var18 != 0 && var19 != 0) {
-                ((SafeAllocator*)(arg0 + 0x44))->Reset();
-                func_ov028_021d98e0(arg0, arg0 + 0x44, var18, var19);
+        staffRollPlayer[0x81] = staffRollPlayer[0x81] + 1;
+    } else if (step == 3) {
+        int loadTaskId = ((BackgroundLoader*)((int)backgroundLoader))->QueueLoadFile((const char*)((int)&data_ov028_021d9aa0), (SafeAllocator*)(0));
+        *(int*)(staffRollPlayer + 0x70) = loadTaskId;
+        staffRollPlayer[0x81] = staffRollPlayer[0x81] + 1;
+    } else if (step == 4) {
+        if (((BackgroundLoader*)(backgroundLoader))->GetTaskStatus((int)(*(int*)(staffRollPlayer + 0x70))) != 0) {
+            int scriptFile, fileSize;
+            ((BackgroundLoader*)(backgroundLoader))->GetLoadedFileByID((int)(*(int*)(staffRollPlayer + 0x70)), (void**)(&scriptFile), (unsigned int*)(&fileSize));
+            if (scriptFile != 0 && fileSize != 0) {
+                ((SafeAllocator*)(staffRollPlayer + 0x44))->Reset();
+                func_ov028_021d98e0(staffRollPlayer, staffRollPlayer + 0x44, scriptFile, fileSize);
             }
-            ((BackgroundLoader*)(var1))->RemoveTask((int)(*(int*)(arg0 + 0x70)));
-            *(int*)(arg0 + 0x70) = -1;
-            arg0[0x81] = arg0[0x81] + 1;
+            ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(int*)(staffRollPlayer + 0x70)));
+            *(int*)(staffRollPlayer + 0x70) = -1;
+            staffRollPlayer[0x81] = staffRollPlayer[0x81] + 1;
         }
-    } else if (var4 == 5) {
-        arg0[0x81] = var4 + 1;
-        SetBrightness((GameResources*)var3, 0, 0x1e);
-    } else if (var4 == 6) {
-        if (IsBrightnessTransitionActive((GameResources*)var3) == 0) {
-            arg0[0x80] = 1;
-            arg0[0x81] = 0;
+    } else if (step == 5) {
+        staffRollPlayer[0x81] = step + 1;
+        SetBrightness((GameResources*)gameResources, 0, 0x1e);
+    } else if (step == 6) {
+        if (IsBrightnessTransitionActive((GameResources*)gameResources) == 0) {
+            staffRollPlayer[0x80] = 1;
+            staffRollPlayer[0x81] = 0;
         }
     }
 }

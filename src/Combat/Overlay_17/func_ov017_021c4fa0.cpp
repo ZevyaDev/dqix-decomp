@@ -39,131 +39,131 @@ extern "C" int func_ov017_021b8b94(void* arg0);
 
 struct Struct_ov017_021c4fa0_6 {
     char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short eventId_8_;
     char unknown_a_[8];
-    unsigned char unknown_12_;
+    unsigned char isSentToGuests_12_;
     char unknown_13_[5];
-    unsigned short unknown_18_;
-    unsigned short unknown_1a_;
-    unsigned short unknown_1c_;
+    unsigned short syncEventId_18_;
+    unsigned short zoneId_1a_;
+    unsigned short alternateZoneId_1c_;
     char unknown_1e_[0x32];
-    unsigned short unknown_50_;
-    short unknown_52_;
+    unsigned short flags_50_;
+    short doneFlagOffset_52_;
 #if defined(jpn)
     char unknown_54_[0xae];
 #else
     char unknown1_54_[0xb2];
 #endif
-    unsigned char unknown_106_;
+    unsigned char isScriptFinished_106_;
 };
 
 struct Struct_ov017_021c4fa0 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isQueued_2_;
 };
 
 struct Struct_ov017_021c4fa0_2 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int scriptedBattleId_c_;
 };
 
 struct Struct_ov017_021c4fa0_3 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short zoneId_0_;
+    unsigned short brokenPotOrBarrelMask_2_;
 };
 
 struct Struct_ov017_021c4fa0_4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    short unknown_4_;
-    float unknown_8_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
+    unsigned char recipientIndex_0_;
+    unsigned char arrivalSyncType_1_;
+    unsigned short eventOrBattleId_2_;
+    short doneFlagOffsetOrBattleZoneId_4_;
+    float dayTimer_8_;
+    unsigned short brokenPotOrBarrelMask_c_;
+    unsigned short openDoorMask_e_;
 };
 
 struct Struct_ov017_021c4fa0_5 {
-    unsigned char unknown_0_;
-    struct Struct_ov017_021c4fa0_4 unknown_4_;
+    unsigned char kind_0_;
+    struct Struct_ov017_021c4fa0_4 body_4_;
 };
 
-// USA: func_ov017_021c4fa0
-extern "C" ARM void func_ov017_021c4fa0(int arg0, int arg1) {
-    GameState* var0;
-    unsigned short* var1;
-    void* var2;
-    char* var3;
-    GameResources* var4;
-    Struct_ov017_021c4fa0_4* var5;
-    Struct_ov017_021c4fa0_2* var6;
-    Struct_ov017_021c4fa0_6* var7;
-    void* var8;
-    Struct_ov017_021c4fa0* var9;
-    int var10;
-    ActiveZone_020fdd44* var11;
-    Struct_ov017_021c4fa0_3* var12;
-    Struct_ov017_021c4fa0_5 var13;
+// USA: SendZoneEntryReply_ov017_021c4fa0
+extern "C" ARM void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex, int zoneId) {
+    GameState* gameState;
+    unsigned short* zone;
+    void* packetQueue;
+    char* battle;
+    GameResources* gameResources;
+    Struct_ov017_021c4fa0_4* body;
+    Struct_ov017_021c4fa0_2* battleSetup;
+    Struct_ov017_021c4fa0_6* eventTask;
+    void* wireless;
+    Struct_ov017_021c4fa0* battleManager;
+    int isEventZone;
+    ActiveZone_020fdd44* activeZone;
+    Struct_ov017_021c4fa0_3* brokenMaskRecord;
+    Struct_ov017_021c4fa0_5 packet;
 
-    var0 = GameState::GetInstance();
-    var8 = func_0202ae18();
-    var1 = GetZone3D_02012fe4();
-    var4 = GetGameResources();
-    var7 = (Struct_ov017_021c4fa0_6*)var4->unknown_ptr_array_371c[6];
+    gameState = GameState::GetInstance();
+    wireless = func_0202ae18();
+    zone = GetZone3D_02012fe4();
+    gameResources = GetGameResources();
+    eventTask = (Struct_ov017_021c4fa0_6*)gameResources->unknown_ptr_array_371c[6];
     GetActiveZones_02027ca4();
-    var2 = func_0202ae24();
+    packetQueue = func_0202ae24();
 
-    var13.unknown_0_ = 0x8f;
-    var5 = &var13.unknown_4_;
-    memset(var5, 0, sizeof(*var5));
-    var5->unknown_1_ = 0;
-    var5->unknown_0_ = arg0;
-    var5->unknown_8_ = -1.0f;
+    packet.kind_0_ = 0x8f;
+    body = &packet.body_4_;
+    memset(body, 0, sizeof(*body));
+    body->arrivalSyncType_1_ = 0;
+    body->recipientIndex_0_ = protagonistObjectIndex;
+    body->dayTimer_8_ = -1.0f;
 
-    var9 = (Struct_ov017_021c4fa0*)var4->unknown_ptr_3718;
-    var3 = (char*)GetBattle_ov017_021b8470(var9);
-    var6 = (Struct_ov017_021c4fa0_2*)func_ov017_021b8478(var9);
+    battleManager = (Struct_ov017_021c4fa0*)gameResources->unknown_ptr_3718;
+    battle = (char*)GetBattle_ov017_021b8470(battleManager);
+    battleSetup = (Struct_ov017_021c4fa0_2*)func_ov017_021b8478(battleManager);
 
-    if (IsNotLocalWirelessGuest_0202c508(var8)) {
-        var10 = 1;
-        if (var7->unknown_1a_ != arg1 || (var7->unknown_50_ & 0x800)) {
-            if (var7->unknown_1c_ != arg1) {
-                var10 = 0;
+    if (IsNotLocalWirelessGuest_0202c508(wireless)) {
+        isEventZone = 1;
+        if (eventTask->zoneId_1a_ != zoneId || (eventTask->flags_50_ & 0x800)) {
+            if (eventTask->alternateZoneId_1c_ != zoneId) {
+                isEventZone = 0;
             }
         }
-        if (func_ov017_021bd3a4((Struct_ov017_0218e674*)var7) && var7->unknown_12_ != 0 && var7->unknown_106_ == 0 && var10) {
-            var5->unknown_1_ = 1;
-            if (var7->unknown_18_ == 0) {
-                var5->unknown_2_ = var7->unknown_8_;
-                var5->unknown_4_ = var7->unknown_52_;
+        if (func_ov017_021bd3a4((Struct_ov017_0218e674*)eventTask) && eventTask->isSentToGuests_12_ != 0 && eventTask->isScriptFinished_106_ == 0 && isEventZone) {
+            body->arrivalSyncType_1_ = 1;
+            if (eventTask->syncEventId_18_ == 0) {
+                body->eventOrBattleId_2_ = eventTask->eventId_8_;
+                body->doneFlagOffsetOrBattleZoneId_4_ = eventTask->doneFlagOffset_52_;
             } else {
-                var5->unknown_2_ = var7->unknown_18_;
-                var5->unknown_4_ = var7->unknown_52_;
+                body->eventOrBattleId_2_ = eventTask->syncEventId_18_;
+                body->doneFlagOffsetOrBattleZoneId_4_ = eventTask->doneFlagOffset_52_;
             }
-        } else if (var9->unknown_2_ != 0 && !(var3 != NULL && var3[0x8e14] != 0) && var6 != NULL &&
-                   !IsPartyMemberInBattle_020a35e0((unsigned char*)var6, arg0 & 0xff) && !func_ov017_021b8b94(var9) && var6->unknown_c_ >= 0) {
-            var5->unknown_1_ = 2;
-            var5->unknown_2_ = var6->unknown_c_;
-            var5->unknown_4_ = *var1;
+        } else if (battleManager->isQueued_2_ != 0 && !(battle != NULL && battle[0x8e14] != 0) && battleSetup != NULL &&
+                   !IsPartyMemberInBattle_020a35e0((unsigned char*)battleSetup, protagonistObjectIndex & 0xff) && !func_ov017_021b8b94(battleManager) && battleSetup->scriptedBattleId_c_ >= 0) {
+            body->arrivalSyncType_1_ = 2;
+            body->eventOrBattleId_2_ = battleSetup->scriptedBattleId_c_;
+            body->doneFlagOffsetOrBattleZoneId_4_ = *zone;
         }
 
-        var5->unknown_8_ = var0->GetDayTimer();
-        var11 = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), arg1);
-        if (var11 != NULL) {
-            var5->unknown_c_ = var11->unknown_2_4_;
-            var5->unknown_e_ = var11->openDoorMask_4_;
+        body->dayTimer_8_ = gameState->GetDayTimer();
+        activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zoneId);
+        if (activeZone != NULL) {
+            body->brokenPotOrBarrelMask_c_ = activeZone->unknown_2_4_;
+            body->openDoorMask_e_ = activeZone->openDoorMask_4_;
         } else {
 #if defined(jpn)
-            var12 = (Struct_ov017_021c4fa0_3*)((char*)var4 + 0x4204);
+            brokenMaskRecord = (Struct_ov017_021c4fa0_3*)((char*)gameResources + 0x4204);
 #else
-            var12 = (Struct_ov017_021c4fa0_3*)((char*)var4 + 0x44b4);
+            brokenMaskRecord = (Struct_ov017_021c4fa0_3*)((char*)gameResources + 0x44b4);
 #endif
-            if (var12->unknown_0_ == arg1) {
-                var5->unknown_c_ = var12->unknown_2_;
+            if (brokenMaskRecord->zoneId_0_ == zoneId) {
+                body->brokenPotOrBarrelMask_c_ = brokenMaskRecord->brokenPotOrBarrelMask_2_;
             } else {
-                var5->unknown_c_ = 0;
+                body->brokenPotOrBarrelMask_c_ = 0;
             }
-            var5->unknown_e_ = 0;
+            body->openDoorMask_e_ = 0;
         }
     }
-    QueueOutgoingPacket_0205e330(var2, &var13, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

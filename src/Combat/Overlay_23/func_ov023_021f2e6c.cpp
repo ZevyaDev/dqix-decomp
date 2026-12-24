@@ -94,7 +94,7 @@ struct Struct_ov023_021f2e6c_2;
 extern "C" int IsQuestBattleScriptIdle_ov023_021f3a8c(Struct_ov023_021f2e6c_2*);
 struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
-extern "C" unsigned char* func_ov000_02162d88(void* arg0, unsigned short arg1);
+extern "C" unsigned char* FindEnemyModel_ov000_02162d88(void* battleScene, unsigned short monsterId);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(unsigned char* combatant, int battleState);
 struct Struct_02048850;
@@ -412,7 +412,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                 *(int*)(messageWindow + Enum_ov023_021f2e6c_2456) = 1;
                 int monsterId = (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->monsterId_84_;
                 if (monsterId > 0) {
-                    unsigned char* sourceObject = func_ov000_02162d88(battleScene, monsterId);
+                    unsigned char* sourceObject = FindEnemyModel_ov000_02162d88(battleScene, monsterId);
                     if (sourceObject != 0) {
                         GameState* gameState = GameState::GetInstance();
                         int objectIndex = 0xc0;

@@ -10,7 +10,7 @@ struct Struct_ov023_021e7fe4 {
     void* unknown_5d8_;
 };
 
-extern "C" void func_ov023_021e868c(void*);
+extern "C" void BuildPlayerInfoPanelProfileText_ov023_021e868c(void*);
 
 // USA: func_ov023_021e7fe4
 // JPN: func_ov023_021e81bc
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov023_021e7fe4(void* arg0) {
     const int var1 = 0x960;
 #endif
     memset(var0->unknown_5d8_, 0, var1);
-    func_ov023_021e868c(arg0);
+    BuildPlayerInfoPanelProfileText_ov023_021e868c(arg0);
     SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->unknown_78_)), 0xb, ((int)(var0->unknown_5d8_)), 1
 #if !defined(jpn)
                               , 0

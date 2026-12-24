@@ -133,7 +133,7 @@ extern "C" void ComputeCameraOrbit_0202ea4c(struct Struct_0202ea4c* camera);
 extern "C" void UpdateCamera_0202e0a4(struct Struct_020e3f1c_2* camera);
 extern "C" struct TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
-extern "C" void func_ov017_021c3e18(int arg0);
+extern "C" void SendPartyPositions_ov017_021c3e18(int isMoveInstant);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
@@ -279,7 +279,7 @@ extern "C" ARM void UpdateGrottoBossIntro_020e3f1c(struct Struct_020e3f1c_4* tas
         UpdateCamera_0202e0a4(camera);
         ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
         RequestFontLoad_02094b34(fontLoader, 0x74, 0x20e, 0, 0);
-        func_ov017_021c3e18(0);
+        SendPartyPositions_ov017_021c3e18(0);
         task->step_a_ = 2;
     } else if (task->step_a_ == 2) {
         SetMainBrightness(resources, 0, 0x3c);

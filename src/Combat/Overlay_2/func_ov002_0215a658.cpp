@@ -7,7 +7,7 @@
 
 struct Struct_ov002_0215a658 {
     int unknown_0_;
-    int unknown_4_;
+    int pName_4_;
     unsigned int unknown_8_0_ : 20;
     unsigned int unknown_a_4_ : 1;
     unsigned int unknown_a_5_ : 11;

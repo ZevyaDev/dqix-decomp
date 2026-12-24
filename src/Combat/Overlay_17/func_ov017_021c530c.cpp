@@ -24,7 +24,7 @@ extern "C" int func_ov017_021c5a1c(int arg0);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 extern "C" int func_0207d7f4(void* arg0, unsigned short arg1, int arg2, int arg3,
                              signed char arg4, unsigned short arg5, unsigned char arg6);
-extern "C" int func_ov017_021c5c5c(int arg0, int arg1, int arg2);
+extern "C" int TryJoinFieldBattle_ov017_021c5c5c(int protagonistObjectIndex, int battleId, int requestProtagonistObjectIndex);
 extern "C" void func_ov017_021c5b44(unsigned char arg0, int arg1, unsigned int arg2, unsigned char arg3, unsigned char arg4);
 extern "C" void StartJoinedBattle_0207dcf0(unsigned short monsterId);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
@@ -214,7 +214,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                     } else {
                         battleJoinTable = GetBattleJoinTable_0207d78c();
                         func_0207d7f4(battleJoinTable, packet->battleId_4_, protagonistObjectIndex, 1, protagonistObjectIndex, packet->battleZoneId_6_, packet->surpriseSide_c_);
-                        isHostJoined = func_ov017_021c5c5c(protagonistObjectIndex, packet->battleId_4_, protagonistObjectIndex) != 0;
+                        isHostJoined = TryJoinFieldBattle_ov017_021c5c5c(protagonistObjectIndex, packet->battleId_4_, protagonistObjectIndex) != 0;
                         func_0207d7f4(battleJoinTable, packet->battleId_4_, 0, isHostJoined, protagonistObjectIndex, packet->battleZoneId_6_, packet->surpriseSide_c_);
                     }
                     if (isHostJoined) {
@@ -328,7 +328,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
         } else if (func_ov017_021c5a1c(battleId)) {
             if (!func_ov017_0219735c(gameResources, packet->battleId_4_)) {
                 func_ov017_021972f8(gameResources, packet->battleId_4_);
-                isFieldBattleJoined = func_ov017_021c5c5c(protagonistObjectIndex, packet->battleId_4_, packet->protagonistObjectIndex_8_);
+                isFieldBattleJoined = TryJoinFieldBattle_ov017_021c5c5c(protagonistObjectIndex, packet->battleId_4_, packet->protagonistObjectIndex_8_);
                 Struct_ov017_021c530c_2 reply;
                 reply.battleId_0_ = packet->battleId_4_;
                 reply.battleZoneId_2_ = packet->battleZoneId_6_;

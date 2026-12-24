@@ -49,7 +49,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void func_ov003_0217f194(Struct_ov003_0217ef58_2* arg0);
-extern "C" void func_ov003_0217f118(Struct_ov003_0217ef58_2* arg0);
+extern "C" void FreeInnReceptionTask_ov003_0217f118(Struct_ov003_0217ef58_2* task);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateInnReceptionTask_ov003_0217ef58(Struct_ov003_0217ef58_
             task->state_10_ = 3;
         }
     } else if (task->state_10_ == 2) {
-        func_ov003_0217f118(task);
+        FreeInnReceptionTask_ov003_0217f118(task);
         EnablePlayerControl_020397c0(gameState->GetUnknownGameObject());
         int camera = GetFollowCamera_020100f8((char*)gameState);
         EnableCameraTurning_020a27ac((void*)camera);

@@ -35,7 +35,7 @@ extern "C" void StopLadderAction_02039d84(Struct_02039d84*);
 extern "C" void SendStopLadderAction_ov017_021d440c(int);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void ResetFollowTrail_02039d24(unsigned char*);
-extern "C" void func_ov017_021c3e18(int);
+extern "C" void SendPartyPositions_ov017_021c3e18(int);
 
 // USA: PlacePartyAfterEvent_ov017_021bd704
 extern "C" ARM void PlacePartyAfterEvent_ov017_021bd704(Struct_ov017_021bd704* eventEntry) {
@@ -94,5 +94,5 @@ extern "C" ARM void PlacePartyAfterEvent_ov017_021bd704(Struct_ov017_021bd704* e
             ResetFollowTrail_02039d24((unsigned char*)member);
         }
     }
-    if (IsNotLocalWirelessGuest_0202c508(wireless)) func_ov017_021c3e18(0);
+    if (IsNotLocalWirelessGuest_0202c508(wireless)) SendPartyPositions_ov017_021c3e18(0);
 }

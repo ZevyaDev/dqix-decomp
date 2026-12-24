@@ -3,7 +3,7 @@
 
 extern "C" int func_ov017_021bdbe4(unsigned char* arg0);
 extern "C" int func_ov017_021bdbd8(unsigned char* arg0);
-extern "C" void func_ov023_021e5628(void* arg0, void* arg1);
+extern "C" void DrawCharacterModel_ov023_021e5628(void* characterModel, void* wingsAndHalo);
 
 struct Struct_ov023_021fcd70 { int unknown_0_; int unknown_4_; };
 struct Struct_ov023_021fcd70_2 { unsigned char unknown_0_0_ : 1; unsigned char unknown_0_1_ : 7; };
@@ -22,5 +22,5 @@ extern "C" ARM void func_ov023_021fcd70(void* arg0) {
     Struct_ov023_021fcd70_2* var2 = (Struct_ov023_021fcd70_2*)((char*)arg0 + 0x1864);
     unsigned int var3 = var2->unknown_0_0_;
     void* var4 = (char*)arg0 + 0x20 + var3 * 0xc20;
-    func_ov023_021e5628(var4, &var1);
+    DrawCharacterModel_ov023_021e5628(var4, &var1);
 }

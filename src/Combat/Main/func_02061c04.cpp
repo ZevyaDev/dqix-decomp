@@ -216,8 +216,8 @@ extern "C" void func_0206ea8c(void *arg0, unsigned char arg1, short arg2, int ar
 struct BMDJEntry_02013380;
 extern "C" void SetBMDJEntryVisible_02013380(BMDJEntry_02013380*, int, int);
 extern "C" void DisableInputForDuration_020e1154(void *durationMs);
-extern "C" void func_ov017_021a9bc4(void *arg0, unsigned char arg1);
-extern "C" void func_ov017_021a9a9c(void *arg0, unsigned char arg1, unsigned char arg2, unsigned short arg3, unsigned char arg4);
+extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void *task, unsigned char triggerConditionValue);
+extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void *task, unsigned char mapType, unsigned char qualityOrLegacyBossID, unsigned short seedOrLegacyBossLevel, unsigned char mapLocation);
 extern "C" void func_ov017_021a8614(void *arg0, short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5);
 extern "C" void func_ov017_021ce110(int arg0, unsigned short arg1, unsigned short arg2, unsigned char arg3);
 extern "C" void func_0206e748(void *arg0, int arg1, int arg2, int arg3, int arg4);
@@ -904,8 +904,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var105 = *(void **)((char *)var104 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
         void *var106 = *(void **)((char *)var104 + 0x3000 + REGION_VALUE(0x948, 0xb68));
         DisableInputForDuration_020e1154((void *)0xbb8);
-        func_ov017_021a9bc4(var106, ((unsigned char *)action)[2]);
-        func_ov017_021a9a9c(var106, ((unsigned char *)action)[4], ((unsigned char *)action)[5], action->unknown_6_,
+        ResetTreasureMapRewardTask_ov017_021a9bc4(var106, ((unsigned char *)action)[2]);
+        GenerateTreasureMapReward_ov017_021a9a9c(var106, ((unsigned char *)action)[4], ((unsigned char *)action)[5], action->unknown_6_,
                             ((unsigned char *)action)[8]);
         AppendToQueue_020469b4((Queue_0201bdac_2 *)var105, (QueueNode_0201bdac *)var106);
         return 1;

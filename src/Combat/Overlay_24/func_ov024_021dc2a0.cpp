@@ -4,8 +4,8 @@ extern "C" GameObject* GetEnemyByID_ov000_021536f8(int,int);
 extern "C" void* GetBattleScene_ov000_02160130();
 struct Struct_ov024_021fea1c;
 extern "C" int func_ov000_0215fb54(int, int, Struct_ov024_021fea1c*);
-extern "C" void* func_ov000_02162d88(void*,int);
-extern "C" int func_ov000_02161380(void*,int,int,int);
+extern "C" void* FindEnemyModel_ov000_02162d88(void*,int);
+extern "C" int SummonEnemy_ov000_02161380(void*,int,int,int);
 struct Struct_ov024_021dc2a0_8 {char unknown_0_[0xe];short unknown_e_;short unknown_10_;short unknown_12_;short unknown_14_;char unknown_16_;unsigned char unknown_17_;char unknown_18_[8];int unknown_20_;};
 extern "C" Struct_ov024_021dc2a0_8* GetNextActionTarget_ov000_0215e938(void*);
 struct Struct_ov000_0215fef0;
@@ -38,7 +38,7 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
     if(arg3->unknown_18_.unknown_0_5_==12){
         var2=func_ov000_0215fb54((int)arg0->unknown_10_, arg3->unknown_4_.unknown_0_0_, (Struct_ov024_021fea1c*)&var3);
         for(int var4=0;var4<var2;var4++){
-            if(!func_ov000_02162d88(var1,var3.unknown_0_[var4])){var2=0;break;}
+            if(!FindEnemyModel_ov000_02162d88(var1,var3.unknown_0_[var4])){var2=0;break;}
         }
     }
     int var5=-1;
@@ -47,7 +47,7 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
     if(arg6){
         for(int var7=0;var7<var2;var7++){
             for(int var8=0;var8<1;var8++){
-                int var9=func_ov000_02161380(var1,var3.unknown_0_[var7],var5,1);
+                int var9=SummonEnemy_ov000_02161380(var1,var3.unknown_0_[var7],var5,1);
                 if(var9>=0xc0){
                     Struct_ov024_021dc2a0_8* var10=GetNextActionTarget_ov000_0215e938(arg0->unknown_10_);
                     if(var10){

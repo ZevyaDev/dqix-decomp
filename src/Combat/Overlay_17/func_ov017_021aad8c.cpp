@@ -24,72 +24,72 @@ struct SpriteAnimationList_0205a254;
 
 struct Struct_ov017_021aad8c_3 {
     char unknown_0_[4];
-    short unknown_4_;
-    short unknown_6_;
+    short x_4_;
+    short y_6_;
     char unknown_8_[0x15 - 8];
-    unsigned char unknown_15_;
+    unsigned char flags_15_;
 };
 
 struct Struct_ov017_021aad8c {
     char unknown_0_[Enum_ov017_021aad8c_728];
-    void* unknown_2d8_;
+    void* pSpriteSet_2d8_;
     char unknown_2dc_[4];
-    void* unknown_2e0_;
-    unsigned short unknown_2e4_;
+    void* pAnimationList_2e0_;
+    unsigned short cursorSpriteId_2e4_;
 };
 
 struct Struct_ov017_021aad8c_2 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    void* unknown_18_;
+    int step_14_;
+    void* pMenuLayout_18_;
     char unknown_1c_[0x28];
-    short* unknown_44_;
-    short unknown_48_;
+    short* pCursorTextId_44_;
+    short windowId_48_;
 };
 
-// USA: func_ov017_021aad8c
-extern "C" ARM void func_ov017_021aad8c(struct Struct_ov017_021aad8c_2* arg0) {
-    if (arg0->unknown_14_ != 5) return;
+// USA: DrawDeadPartyMenuTask2D_ov017_021aad8c
+extern "C" ARM void DrawDeadPartyMenuTask2D_ov017_021aad8c(struct Struct_ov017_021aad8c_2* task) {
+    if (task->step_14_ != 5) return;
 
-    if (arg0->unknown_18_ != NULL) {
-        void* var0 = arg0->unknown_18_;
-        ClearMenuLayoutBGScreenData_0207fcb8((struct MenuLayout_0207fcb8*)var0);
-        DrawMenuLayoutWindows_0207fd00((struct MenuLayout_0207fd00*)var0);
-        FillBGUnderMenuLayoutWindows_0207fe80(var0, 2, 1, 1);
-        FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)var0);
+    if (task->pMenuLayout_18_ != NULL) {
+        void* menuLayout = task->pMenuLayout_18_;
+        ClearMenuLayoutBGScreenData_0207fcb8((struct MenuLayout_0207fcb8*)menuLayout);
+        DrawMenuLayoutWindows_0207fd00((struct MenuLayout_0207fd00*)menuLayout);
+        FillBGUnderMenuLayoutWindows_0207fe80(menuLayout, 2, 1, 1);
+        FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)menuLayout);
     }
 
-    if (arg0->unknown_44_ == NULL) return;
-    if (arg0->unknown_48_ < 0) return;
-    if (FindMenuLayoutWindow_02081da8((struct MenuLayout_0207fdcc_2*)arg0->unknown_18_, arg0->unknown_48_) == NULL) return;
+    if (task->pCursorTextId_44_ == NULL) return;
+    if (task->windowId_48_ < 0) return;
+    if (FindMenuLayoutWindow_02081da8((struct MenuLayout_0207fdcc_2*)task->pMenuLayout_18_, task->windowId_48_) == NULL) return;
 
-    short var1, var2;
-    GetMenuLayoutTextPosition_020809c4(arg0->unknown_18_, arg0->unknown_48_, *arg0->unknown_44_, &var1, &var2);
-    var1 -= 0x10;
-    var2 -= 3;
+    short cursorX, cursorY;
+    GetMenuLayoutTextPosition_020809c4(task->pMenuLayout_18_, task->windowId_48_, *task->pCursorTextId_44_, &cursorX, &cursorY);
+    cursorX -= 0x10;
+    cursorY -= 3;
 
-    struct Struct_ov017_021aad8c* var3 = (struct Struct_ov017_021aad8c*)GetMessageWindow_020421a0();
-    void* var4 = var3->unknown_2e0_;
-    unsigned int var5 = var3->unknown_2e4_;
-    void* var6 = var3->unknown_2d8_;
-    if (var6 != NULL && var4 != NULL) {
-        GameState* var7 = GameState::GetInstance();
-        unsigned int var8 = var7->GetTickCount();
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)var4))->UpdateAll(var8);
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)var4))->PlaySpriteAnimation(var5);
+    struct Struct_ov017_021aad8c* messageWindow = (struct Struct_ov017_021aad8c*)GetMessageWindow_020421a0();
+    void* animationList = messageWindow->pAnimationList_2e0_;
+    unsigned int cursorSpriteId = messageWindow->cursorSpriteId_2e4_;
+    void* spriteSet = messageWindow->pSpriteSet_2d8_;
+    if (spriteSet != NULL && animationList != NULL) {
+        GameState* gameState = GameState::GetInstance();
+        unsigned int tickCount = gameState->GetTickCount();
+        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)animationList))->UpdateAll(tickCount);
+        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)animationList))->PlaySpriteAnimation(cursorSpriteId);
 
-        struct Struct_ov017_021aad8c_3* var9 = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)var4))->GetSprite(var5));
-        if (var9 != NULL) var9->unknown_15_ |= 8;
+        struct Struct_ov017_021aad8c_3* cursorSprite = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)animationList))->GetSprite(cursorSpriteId));
+        if (cursorSprite != NULL) cursorSprite->flags_15_ |= 8;
 
-        short var10;
-        short var11 = var2;
-        var10 = var1;
-        struct Struct_ov017_021aad8c_3* var12 = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)var4))->GetSprite(var5));
-        if (var12 != NULL) {
-            var12->unknown_4_ = var10;
-            var12->unknown_6_ = var11;
+        short spriteX;
+        short spriteY = cursorY;
+        spriteX = cursorX;
+        struct Struct_ov017_021aad8c_3* positionedSprite = (struct Struct_ov017_021aad8c_3*)((void*)((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a254*)animationList))->GetSprite(cursorSpriteId));
+        if (positionedSprite != NULL) {
+            positionedSprite->x_4_ = spriteX;
+            positionedSprite->y_6_ = spriteY;
         }
 
-        ((OBJSpriteSet*)(var6))->DrawAll();
+        ((OBJSpriteSet*)(spriteSet))->DrawAll();
     }
 }

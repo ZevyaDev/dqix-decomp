@@ -38,8 +38,8 @@ struct Struct_ov025_021ef988_11 {
     char* unknown_c_;
     char unknown_10_[0x10];
 #endif
-    int unknown_20_;
-    int unknown_24_;
+    int commandStep_20_;
+    int effectObjectIndex_24_;
     int unknown_28_;
 };
 
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
     GameState* var0 = GameState::GetInstance();
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
 
-    if (data_ov025_021ef988.unknown_20_ == 0) {
+    if (data_ov025_021ef988.commandStep_20_ == 0) {
         GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1->unknown_10_->unknown_20_);
         if (var2 == NULL) {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
@@ -87,11 +87,11 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;
         }
-        data_ov025_021ef988.unknown_20_++;
+        data_ov025_021ef988.commandStep_20_++;
         return 0;
     }
 
-    if (data_ov025_021ef988.unknown_20_ == 1) {
+    if (data_ov025_021ef988.commandStep_20_ == 1) {
         int var4 = data_ov025_021ef988.unknown_28_;
         if (var1->GetTaskStatus(var4) == 0) {
             return 0;

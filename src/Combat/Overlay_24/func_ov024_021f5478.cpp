@@ -3,7 +3,7 @@
 struct Struct_ov024_021fea1c { int unknown_0_; int unknown_4_; };
 extern "C" int func_ov000_0215fb54(int arg0, int arg1, Struct_ov024_021fea1c* arg2);
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" void* func_ov000_02162d88(void* arg0, int arg1);
+extern "C" void* FindEnemyModel_ov000_02162d88(void* battleScene, int monsterId);
 
 struct Struct_ov024_021f5478 { char unknown_0_; unsigned char unknown_1_0_ : 4; unsigned char unknown_1_4_ : 4; };
 struct Struct_ov024_021f5478_2 { int unknown_0_; };
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov024_021f5478(struct Struct_ov024_021f5478_2* arg0, int
         var2.unknown_0_ = data_ov024_021fea1c[37].unknown_0_;
         int var3 = func_ov000_0215fb54(arg0->unknown_0_, arg2->unknown_4_0_, &var2);
         for (int var4 = 0; var4 < var3; var4++) {
-            if (!func_ov000_02162d88(var0, (&var2.unknown_0_)[var4])) return 0;
+            if (!FindEnemyModel_ov000_02162d88(var0, (&var2.unknown_0_)[var4])) return 0;
         }
     }
     if (var1->unknown_1_0_ >= 4) return 0;

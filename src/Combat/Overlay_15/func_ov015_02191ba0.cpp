@@ -17,7 +17,7 @@ struct Struct_ov015_021900dc {
 };
 extern "C" ARM void func_ov015_021900dc(struct Struct_ov015_021900dc* arg0);
 
-extern "C" void func_ov015_02192700(void* arg0, int arg1);
+extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 
 // USA: func_ov015_02191ba0
 extern "C" ARM void func_ov015_02191ba0(void* arg0, int arg1) {
@@ -39,16 +39,16 @@ extern "C" ARM void func_ov015_02191ba0(void* arg0, int arg1) {
     case 1:
         func_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, *(int*)((char*)arg0 + 0x1a4));
         *(int*)((char*)arg0 + 0x1a4) = 0x22;
-        func_ov015_02192700(arg0, 0);
+        BuildViewerMenu_ov015_02192700(arg0, 0);
         return;
     case 2:
         func_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, *(int*)((char*)arg0 + 0x1a4));
         *(int*)((char*)arg0 + 0x1a4) = 0x21;
-        func_ov015_02192700(arg0, 0);
+        BuildViewerMenu_ov015_02192700(arg0, 0);
         return;
     default:
         *(int*)((char*)arg0 + 0x194) = 1;
-        func_ov015_02192700(arg0, 0);
+        BuildViewerMenu_ov015_02192700(arg0, 0);
         *(unsigned short*)((char*)*(void**)((char*)arg0 + 0x30) + 0x38) = 0;
         func_ov015_021900dc((struct Struct_ov015_021900dc*)*(void**)((char*)arg0 + 0x30));
         return;

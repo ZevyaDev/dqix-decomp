@@ -24,9 +24,9 @@ struct Canvas_020200c0_4 {
 };
 
 struct Struct_020200c0_5 {
-    char* unknown_0_;
-    char* unknown_4_;
-    unsigned int unknown_8_;
+    char* pSingularText_0_;
+    char* pPluralText_4_;
+    unsigned int grammar_8_;
 };
 
 struct Struct_020200c0_6 {

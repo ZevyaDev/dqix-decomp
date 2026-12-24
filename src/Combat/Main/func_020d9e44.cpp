@@ -12,7 +12,7 @@
 #endif
 
 struct Struct_020d9e44;
-extern "C" void func_020d9fc8(struct Struct_020d9e44* arg0);
+extern "C" void EndQuestCancelTask_020d9fc8(struct Struct_020d9e44* task);
 
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
@@ -24,46 +24,46 @@ extern const char data_020f2838[];
 
 struct Struct_020d9e44_2 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
-    unsigned char unknown_a_;
+    unsigned short pendingFileMask_8_;
+    unsigned char step_a_;
     unsigned char unknown_b_;
     int loadTaskIds_c_[1];
 };
 
 typedef void (Struct_020d9e44_2::*Type_02000c9c_13)();
-struct Struct_020ee678 { Type_02000c9c_13 unknown_0_[2]; };
+struct Struct_020ee678 { Type_02000c9c_13 fileHandlers_0_[2]; };
 extern Struct_020ee678 data_020ee678;
 extern Type_02000c9c_13 gNullMemberFunctionPointer_020e6d5c;
 
-// USA: func_020d9e44
-extern "C" ARM void func_020d9e44(Struct_020d9e44_2* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_a_ == 0) {
-        if (arg0->unknown_8_ == 0) {
-            func_020d9fc8((struct Struct_020d9e44*)arg0);
+// USA: UpdateQuestCancelTask_020d9e44
+extern "C" ARM void UpdateQuestCancelTask_020d9e44(Struct_020d9e44_2* task) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    if (task->step_a_ == 0) {
+        if (task->pendingFileMask_8_ == 0) {
+            EndQuestCancelTask_020d9fc8((struct Struct_020d9e44*)task);
             return;
         }
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)GameState::GetInstance()->GetUnknownGameObject(), 1);
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x1e);
-        if (arg0->unknown_8_ & 1) {
-            arg0->loadTaskIds_c_[0] = var0->QueueLoadFile(data_020f2838, NULL);
+        if (task->pendingFileMask_8_ & 1) {
+            task->loadTaskIds_c_[0] = loader->QueueLoadFile(data_020f2838, NULL);
         }
-        arg0->unknown_a_++;
-    } else if (arg0->unknown_a_ == 1) {
-        int var1;
-        int var2 = 0;
-        for (var1 = 0; var1 < 1; var1++) {
-            if (arg0->loadTaskIds_c_[var1] == -1) { var2++; continue; }
-            if (var0->GetTaskStatus(arg0->loadTaskIds_c_[var1]) == 0) continue;
-            if (var0->GetDetailedTaskStatus(arg0->loadTaskIds_c_[var1]) == 2) break;
-            var0->RemoveTask(arg0->loadTaskIds_c_[var1]);
-            arg0->loadTaskIds_c_[var1] = -1;
+        task->step_a_++;
+    } else if (task->step_a_ == 1) {
+        int i;
+        int idleFileCount = 0;
+        for (i = 0; i < 1; i++) {
+            if (task->loadTaskIds_c_[i] == -1) { idleFileCount++; continue; }
+            if (loader->GetTaskStatus(task->loadTaskIds_c_[i]) == 0) continue;
+            if (loader->GetDetailedTaskStatus(task->loadTaskIds_c_[i]) == 2) break;
+            loader->RemoveTask(task->loadTaskIds_c_[i]);
+            task->loadTaskIds_c_[i] = -1;
         }
-        if (var2 == 1) { arg0->unknown_a_ = 0; return; }
-        if (var1 == 1) return;
-        Struct_020ee678 var3;
-        var3 = data_020ee678;
-        var3.unknown_0_[1] = gNullMemberFunctionPointer_020e6d5c;
-        (arg0->*var3.unknown_0_[var1])();
+        if (idleFileCount == 1) { task->step_a_ = 0; return; }
+        if (i == 1) return;
+        Struct_020ee678 handlerTable;
+        handlerTable = data_020ee678;
+        handlerTable.fileHandlers_0_[1] = gNullMemberFunctionPointer_020e6d5c;
+        (task->*handlerTable.fileHandlers_0_[i])();
     }
 }

@@ -9,7 +9,7 @@ struct LocalWireless_0202b2f0;
 
 struct Struct_020dc920 {
     unsigned char unknown_0_0_ : 5;
-    unsigned char unknown_0_5_ : 1;
+    unsigned char isInBattle_0_5_ : 1;
     unsigned char unknown_0_6_ : 2;
 };
 
@@ -22,59 +22,59 @@ extern "C" int func_0202bed8(struct LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" char* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 
-// USA: func_020dc920
-extern "C" ARM int func_020dc920(int arg0, int arg1, int arg2, int arg3) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetProtagonist();
-    struct LocalWireless_0202b2f0* var2 = (struct LocalWireless_0202b2f0*)func_0202ae18();
-    if (var1 != NULL) {
-        GameObject* var3 = var0->GetPartyMemberByIndex(arg0);
-        if (var3 != NULL) {
-            if (IsLocalWirelessOn_0202b7d8((int*)var2) && arg3) {
-                int var4 = arg0;
-                if (var3->obj3D_.unknown_0_ & 0x1000)
-                    var4 = 0;
-                if (var4 != GetProtagonistObjectIndex_020100a8(var0)) {
-                    if (!func_0202be70(var2, var4))
+// USA: IsPartyMemberReachable_020dc920
+extern "C" ARM int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* protagonist = gameState->GetProtagonist();
+    struct LocalWireless_0202b2f0* wireless = (struct LocalWireless_0202b2f0*)func_0202ae18();
+    if (protagonist != NULL) {
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+        if (partyMember != NULL) {
+            if (IsLocalWirelessOn_0202b7d8((int*)wireless) && isBenediction) {
+                int playerObjectIndex = memberIndex;
+                if (partyMember->obj3D_.unknown_0_ & 0x1000)
+                    playerObjectIndex = 0;
+                if (playerObjectIndex != GetProtagonistObjectIndex_020100a8(gameState)) {
+                    if (!func_0202be70(wireless, playerObjectIndex))
                         return 0;
                 }
             }
-            if (arg1 != 0 && arg0 != GetProtagonistObjectIndex_020100a8(var0)) {
-                if (func_0202be08(var2, arg0))
+            if (isWirelessStatusChecked != 0 && memberIndex != GetProtagonistObjectIndex_020100a8(gameState)) {
+                if (func_0202be08(wireless, memberIndex))
                     return 0;
-                char* var5 = GetCompanionByIndex_0200ff58(var0, arg0);
-                if (var5 != NULL) {
-                    int var6 = GetLeaderObjectIndex_020546a8(var5);
-                    if (func_0202be08(var2, var6)) {
-                        if (var6 != GetProtagonistObjectIndex_020100a8(var0))
+                char* companion = GetCompanionByIndex_0200ff58(gameState, memberIndex);
+                if (companion != NULL) {
+                    int leaderObjectIndex = GetLeaderObjectIndex_020546a8(companion);
+                    if (func_0202be08(wireless, leaderObjectIndex)) {
+                        if (leaderObjectIndex != GetProtagonistObjectIndex_020100a8(gameState))
                             return 0;
                     }
                 }
-                if (func_0202bed8(var2, arg0))
+                if (func_0202bed8(wireless, memberIndex))
                     return 0;
-                var5 = GetCompanionByIndex_0200ff58(var0, arg0);
-                if (var5 != NULL) {
-                    int var7 = GetLeaderObjectIndex_020546a8(var5);
-                    if (func_0202bed8(var2, var7)) {
-                        if (var7 != GetProtagonistObjectIndex_020100a8(var0))
+                companion = GetCompanionByIndex_0200ff58(gameState, memberIndex);
+                if (companion != NULL) {
+                    int leaderObjectIndex = GetLeaderObjectIndex_020546a8(companion);
+                    if (func_0202bed8(wireless, leaderObjectIndex)) {
+                        if (leaderObjectIndex != GetProtagonistObjectIndex_020100a8(gameState))
                             return 0;
                     }
                 }
             }
-            int var8 = 0;
-            if (var1->obj3D_.GetField06() == var3->obj3D_.GetField06()) {
-                var8 = 1;
-            } else if (arg2 != 0 && ((var1->obj3D_.GetField06() == 10000 && var3->obj3D_.GetField06() == 5900) ||
-                                  (var1->obj3D_.GetField06() == 5900 && var3->obj3D_.GetField06() == 10000))) {
-                var8 = 1;
-            } else if (arg2 != 0 && ((var1->obj3D_.GetField06() == 10100 && var3->obj3D_.GetField06() == 6401) ||
-                                  (var1->obj3D_.GetField06() == 6401 && var3->obj3D_.GetField06() == 10100))) {
-                var8 = 1;
+            int isSameZone = 0;
+            if (protagonist->obj3D_.GetField06() == partyMember->obj3D_.GetField06()) {
+                isSameZone = 1;
+            } else if (isPairedZoneAllowed != 0 && ((protagonist->obj3D_.GetField06() == 10000 && partyMember->obj3D_.GetField06() == 5900) ||
+                                  (protagonist->obj3D_.GetField06() == 5900 && partyMember->obj3D_.GetField06() == 10000))) {
+                isSameZone = 1;
+            } else if (isPairedZoneAllowed != 0 && ((protagonist->obj3D_.GetField06() == 10100 && partyMember->obj3D_.GetField06() == 6401) ||
+                                  (protagonist->obj3D_.GetField06() == 6401 && partyMember->obj3D_.GetField06() == 10100))) {
+                isSameZone = 1;
             }
-            if (var8 != 0) {
-                if (((struct Struct_020dc920*)((unsigned char*)var1 + 0xc2))->unknown_0_5_)
-                    return ((struct Struct_020dc920*)((unsigned char*)var3 + 0xc2))->unknown_0_5_ != 0;
-                return ((struct Struct_020dc920*)((unsigned char*)var3 + 0xc2))->unknown_0_5_ == 0;
+            if (isSameZone != 0) {
+                if (((struct Struct_020dc920*)((unsigned char*)protagonist + 0xc2))->isInBattle_0_5_)
+                    return ((struct Struct_020dc920*)((unsigned char*)partyMember + 0xc2))->isInBattle_0_5_ != 0;
+                return ((struct Struct_020dc920*)((unsigned char*)partyMember + 0xc2))->isInBattle_0_5_ == 0;
             }
         }
     }

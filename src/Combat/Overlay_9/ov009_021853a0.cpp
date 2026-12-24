@@ -726,7 +726,7 @@ extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_02
 extern "C" void func_ov023_021da274(void*);
 extern "C" void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0);
-extern "C" void func_ov023_021e5628(void*, void*);
+extern "C" void DrawCharacterModel_ov023_021e5628(void*, void*);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
 extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_02184e58_2* menu);
 extern "C" void func_ov023_021d9a6c(char*);
@@ -1266,7 +1266,7 @@ extern "C" ARM void func_ov009_02184c30(void* arg0) {
     if (var0->step_c58_ == 0 || var0->step_c58_ == 12)
         return;
     *(volatile unsigned int*)0x04000444 = 0;
-    func_ov023_021e5628(var0->pShownModel_7f8_, 0);
+    DrawCharacterModel_ov023_021e5628(var0->pShownModel_7f8_, 0);
     if (var0->flags_d9c_ & 0x200) {
         var0->unknown_878_.Draw(true);
         var0->unknown_cd8_.Draw(true);

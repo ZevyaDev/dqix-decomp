@@ -23,55 +23,55 @@ extern struct CallToArms_02092aa4* gCallToArms_ov017_021d8474;
 
 struct Struct_ov017_021c01a4 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[6];
-    SafeAllocator unknown_8_;
-    int unknown_1c_;
-    signed char unknown_20_;
+    SafeAllocator allocator_8_;
+    int step_1c_;
+    signed char callerIndex_20_;
 };
 
 extern "C" void func_ov017_021c0160(struct Struct_ov017_021c01a4* arg0);
 
-// USA: func_ov017_021c01a4
-extern "C" ARM void func_ov017_021c01a4(struct Struct_ov017_021c01a4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetUnknownGameObject();
-    DisablePlayerControl_020397cc((struct Struct_02018300_3*)var1, 1);
-    unsigned char* var2 = GetFollowCamera_020100f8((char*)var0);
-    SetCameraFlags_020a28a0(var2, 1);
+// USA: UpdateCallToArmsTask_ov017_021c01a4
+extern "C" ARM void UpdateCallToArmsTask_ov017_021c01a4(struct Struct_ov017_021c01a4* task) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
+    unsigned char* camera = GetFollowCamera_020100f8((char*)gameState);
+    SetCameraFlags_020a28a0(camera, 1);
 
-    if (arg0->unknown_1c_ == 0) {
+    if (task->step_1c_ == 0) {
         ReleaseFileTablesForSpace_020a0cc4(0xc3c);
-        void* var3 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xc3c);
-        if (var3 == NULL) {
+        void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xc3c);
+        if (bufferStart == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        arg0->unknown_8_.CreateTypeA(var3, 0xc3c);
-        arg0->unknown_8_.Reset();
-        gCallToArms_ov017_021d8474 = (struct CallToArms_02092aa4*)arg0->unknown_8_.Allocate(0x3c);
+        task->allocator_8_.CreateTypeA(bufferStart, 0xc3c);
+        task->allocator_8_.Reset();
+        gCallToArms_ov017_021d8474 = (struct CallToArms_02092aa4*)task->allocator_8_.Allocate(0x3c);
         if (gCallToArms_ov017_021d8474 == NULL) {
             LoadFileTables_020a0c0c();
-            arg0->unknown_1_ = 1;
+            task->isFinished_1_ = 1;
             return;
         }
-        ResetCallToArms_02092aa4(gCallToArms_ov017_021d8474, arg0->unknown_20_);
-        func_02092a74((SafeAllocator*)gCallToArms_ov017_021d8474, &arg0->unknown_8_);
-        arg0->unknown_1c_++;
-    } else if (arg0->unknown_1c_ == 1) {
+        ResetCallToArms_02092aa4(gCallToArms_ov017_021d8474, task->callerIndex_20_);
+        func_02092a74((SafeAllocator*)gCallToArms_ov017_021d8474, &task->allocator_8_);
+        task->step_1c_++;
+    } else if (task->step_1c_ == 1) {
         if (func_02092bcc(gCallToArms_ov017_021d8474, GameState::GetInstance()->GetTickCount())) {
-            arg0->unknown_1c_++;
+            task->step_1c_++;
         }
-    } else if (arg0->unknown_1c_ == 2) {
+    } else if (task->step_1c_ == 2) {
         func_02092b34(gCallToArms_ov017_021d8474);
-        arg0->unknown_1c_++;
-    } else if (arg0->unknown_1c_ == 3) {
-        func_ov017_021c0160(arg0);
-        ClearCameraFlags_020a28b0(var2, 1);
-        EnablePlayerControl_020397c0(var1);
-        arg0->unknown_1c_++;
-        arg0->unknown_1_ = 1;
+        task->step_1c_++;
+    } else if (task->step_1c_ == 3) {
+        func_ov017_021c0160(task);
+        ClearCameraFlags_020a28b0(camera, 1);
+        EnablePlayerControl_020397c0(currentLeader);
+        task->step_1c_++;
+        task->isFinished_1_ = 1;
         LoadFileTables_020a0c0c();
     }
 }

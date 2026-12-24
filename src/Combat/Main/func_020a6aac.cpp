@@ -61,7 +61,7 @@ extern "C" struct BMDJEntry_0201b600* FindFirstBMDJEntry_0201b600(Struct_02017a9
 extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, int bmdjId, int isVisible);
 extern "C" void func_0201b8c8(struct Struct_02017a94* arg0, int arg1, int arg2, int arg3);
 
-extern "C" void func_020da244(void* arg0);
+extern "C" void UnloadVehicleEffects_020da244(void* vehicleEffects);
 
 extern "C" void func_020a6aa4(Vector3i* arg0, int arg1, int arg2, int arg3);
 
@@ -334,7 +334,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
             QueueShipPositionPacket_ov017_021d1a18(shipZoneId, shipFeatureId, isShipAtSea, 1);
             unsigned char effectKind = data_ov017_021d82fc.effectKind_e_;
             if (!(effectKind != 1 && effectKind != 2)) {
-                func_020da244(&data_ov017_021d82fc);
+                UnloadVehicleEffects_020da244(&data_ov017_021d82fc);
             }
         }
     }

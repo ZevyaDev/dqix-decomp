@@ -63,7 +63,7 @@ extern "C" void* GetTextMenuEntry_0202a9ac(Struct_02029634* menu, int index);
 extern "C" const char* func_02029560(void* arg0);
 extern "C" void func_ov015_0218f364(Struct_ov015_0218c03c_2* arg0, const char* arg1);
 extern "C" void func_ov015_021900dc(Struct_ov015_021900dc* arg0);
-extern "C" void func_ov015_02192700(Struct_ov015_02190acc* arg0, int arg1);
+extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int textColor);
 extern "C" void func_ov015_0219015c(Struct_ov015_0219015c_2* arg0, int arg1);
 
 // USA: func_ov015_02191294
@@ -136,7 +136,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
         arg0->unknown_30_->unknown_44_ = 0;
         arg0->unknown_30_->unknown_4c_ = 0;
         arg0->unknown_194_ = 0;
-        func_ov015_02192700(arg0, 0);
+        BuildViewerMenu_ov015_02192700(arg0, 0);
         return;
     }
     if (g_keyManager.TestKeysPressed(0x100))

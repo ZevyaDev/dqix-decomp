@@ -22,7 +22,7 @@ struct Struct_020acecc_7;
 extern "C" void func_020ad1f0(struct Struct_020acecc_7* arg0, int arg1, int arg2, int arg3);
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
-extern "C" void func_020da244(void* arg0);
+extern "C" void UnloadVehicleEffects_020da244(void* vehicleEffects);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int GetGroundHeight_02018fbc(void* zone, Vector3i* position);
@@ -152,7 +152,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
         SetFlags04((GameResources*)gameResources, 0x40000);
     } else if (zoneId != 0x2774 && previousZoneId == 0x2774) {
         if (data_ov017_021d82fc.effectKind_e_ == 3) {
-            func_020da244(&data_ov017_021d82fc);
+            UnloadVehicleEffects_020da244(&data_ov017_021d82fc);
         }
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
         func_ov017_021d1c2c(zone->starflightState_27b4_.starflightStop_0_, (unsigned char)zone->starflightState_27b4_.unknown_2_);

@@ -15,65 +15,65 @@ extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c812c {
-    unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 1;
+    unsigned char recipientIndex_0_0_ : 4;
+    unsigned char isRequest_0_4_ : 1;
     unsigned char unknown_0_5_ : 3;
-    unsigned char unknown_1_[4];
-    unsigned char unknown_5_[8];
+    unsigned char partyCells_1_[4];
+    unsigned char enemyCells_5_[8];
     unsigned char unknown_d_[3];
 };
 
 struct Struct_ov017_021c812c_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021c812c unknown_4_;
+    Struct_ov017_021c812c body_4_;
 };
 
-// USA: func_ov017_021c812c
-extern "C" ARM void func_ov017_021c812c(unsigned char arg0, int arg1) {
+// USA: SendCombatantCellsOrRequest_ov017_021c812c
+extern "C" ARM void SendCombatantCellsOrRequest_ov017_021c812c(unsigned char recipientIndex, int isRequest) {
 #if defined(jpn)
  enum { Enum_ov017_021c812c_1816=0x508 };
 #else
  enum { Enum_ov017_021c812c_1816=0x718 };
 #endif
-    GameState* var0 = GameState::GetInstance();
-    char* var1 = (char*)GetGameResources();
-    void* var2 = func_0202ae24();
+    GameState* gameState = GameState::GetInstance();
+    char* gameResources = (char*)GetGameResources();
+    void* packetQueue = func_0202ae24();
 
-    Struct_ov017_021c812c_2 var3;
-    memset(&var3, 0, sizeof(var3));
-    var3.unknown_0_ = 0x74;
-    var3.unknown_4_.unknown_0_0_ = arg0;
-    var3.unknown_4_.unknown_0_4_ = arg1;
-    Struct_ov017_021c812c* var4 = &var3.unknown_4_;
+    Struct_ov017_021c812c_2 packet;
+    memset(&packet, 0, sizeof(packet));
+    packet.kind_0_ = 0x74;
+    packet.body_4_.recipientIndex_0_0_ = recipientIndex;
+    packet.body_4_.isRequest_0_4_ = isRequest;
+    Struct_ov017_021c812c* body = &packet.body_4_;
 
-    if (arg1 == 0) {
-        for (int var5 = 0; var5 < 4; var5++) {
-            var4->unknown_1_[var5] = 0xff;
+    if (isRequest == 0) {
+        for (int i = 0; i < 4; i++) {
+            body->partyCells_1_[i] = 0xff;
         }
-        for (int var6 = 0; var6 < 8; var6++) {
-            var4->unknown_5_[var6] = 0xff;
+        for (int i = 0; i < 8; i++) {
+            body->enemyCells_5_[i] = 0xff;
         }
-        void* var7 = GetBattle_ov017_021b8470(*(void**)(var1 + 0x3000 + Enum_ov017_021c812c_1816));
-        if (var7 != NULL) {
-            short var8[8];
-            int var9 = CollectPartyCombatantIndices_ov000_0215e9fc(var7, var8, 8, 0x10);
-            for (int var10 = 0; var10 < var9; var10++) {
-                GameObject* var11 = var0->GetCombatantByIndex(var8[var10]);
-                if (var11 != NULL) {
-                    int var12 = var11->obj3D_.unknown_4_;
-                    var4->unknown_1_[var12] = GetCombatantCell_020493a4((unsigned char*)var11);
+        void* battle = GetBattle_ov017_021b8470(*(void**)(gameResources + 0x3000 + Enum_ov017_021c812c_1816));
+        if (battle != NULL) {
+            short combatantIndices[8];
+            int combatantCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, combatantIndices, 8, 0x10);
+            for (int i = 0; i < combatantCount; i++) {
+                GameObject* partyCombatant = gameState->GetCombatantByIndex(combatantIndices[i]);
+                if (partyCombatant != NULL) {
+                    int partySlot = partyCombatant->obj3D_.unknown_4_;
+                    body->partyCells_1_[partySlot] = GetCombatantCell_020493a4((unsigned char*)partyCombatant);
                 }
             }
-            var9 = CollectEnemyCombatantIndices_ov000_0215eb1c(var7, var8, 8, 0x10);
-            for (int var13 = 0; var13 < var9; var13++) {
-                GameObject* var14 = var0->GetCombatantByIndex(var8[var13]);
-                if (var14 != NULL) {
-                    int var15 = var14->obj3D_.unknown_4_ - 0xc0;
-                    var4->unknown_5_[var15] = GetCombatantCell_020493a4((unsigned char*)var14);
+            combatantCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, combatantIndices, 8, 0x10);
+            for (int i = 0; i < combatantCount; i++) {
+                GameObject* enemyCombatant = gameState->GetCombatantByIndex(combatantIndices[i]);
+                if (enemyCombatant != NULL) {
+                    int enemySlot = enemyCombatant->obj3D_.unknown_4_ - 0xc0;
+                    body->enemyCells_5_[enemySlot] = GetCombatantCell_020493a4((unsigned char*)enemyCombatant);
                 }
             }
         }
     }
-    QueueOutgoingPacket_0205e330(var2, &var3, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

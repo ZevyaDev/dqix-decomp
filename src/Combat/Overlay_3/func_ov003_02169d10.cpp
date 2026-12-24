@@ -14,12 +14,12 @@ struct Struct_0201099c_3;
 struct Struct_ov003_02169d10
 {
     char unknown_0_[0x64];
-    char unknown_64_[0x4ee - PANEL_SHIFT - 0x64];
-    signed char unknown_4ee_;
-    signed char unknown_4ef_[7];
+    char stringList_64_[0x4ee - PANEL_SHIFT - 0x64];
+    signed char digitCursorIndex_4ee_;
+    signed char digits_4ef_[7];
     char unknown_4f6_[0x5a6 - 0x4f6];
-    unsigned char unknown_5a6_;
-    unsigned char unknown_5a7_;
+    unsigned char isUpArrowPressed_5a6_;
+    unsigned char isDownArrowPressed_5a7_;
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -38,49 +38,49 @@ extern "C" const char gDownTriangleTag_ov003_02180145[];
 extern "C" const char gDecimalFormat_ov003_02180156[];
 extern "C" const char data_ov003_02180159[];
 
-// USA: func_ov003_02169d10
-extern "C" ARM void func_ov003_02169d10(Struct_ov003_02169d10* arg0, char* arg1, int arg2)
+// USA: BuildBankAmountText_ov003_02169d10
+extern "C" ARM void BuildBankAmountText_ov003_02169d10(Struct_ov003_02169d10* bank, char* buffer, int hasFrame)
 {
-    if (arg1 == 0)
+    if (buffer == 0)
         return;
 
-    char var0[2];
-    __clear(var0, 2);
-    int var1 = arg0->unknown_4ee_;
+    char digitText[2];
+    __clear(digitText, 2);
+    int digitCursorIndex = bank->digitCursorIndex_4ee_;
 #if !defined(jpn)
-    AppendPositionTag_02041a90(arg1, var1 * 8 + 0x23, 5);
-    if (arg0->unknown_5a6_)
-        AppendTextColorTag_02041e70(arg1, 0xd);
+    AppendPositionTag_02041a90(buffer, digitCursorIndex * 8 + 0x23, 5);
+    if (bank->isUpArrowPressed_5a6_)
+        AppendTextColorTag_02041e70(buffer, 0xd);
     else
-        AppendTextColorTag_02041e70(arg1, 0xf);
-    AppendText_02042058(arg1, gUpTriangleTag_ov003_02180137);
-    AppendPositionTag_02041a90(arg1, var1 * 8 + 0x23, 0x1b);
-    if (arg0->unknown_5a7_)
-        AppendTextColorTag_02041e70(arg1, 0xd);
+        AppendTextColorTag_02041e70(buffer, 0xf);
+    AppendText_02042058(buffer, gUpTriangleTag_ov003_02180137);
+    AppendPositionTag_02041a90(buffer, digitCursorIndex * 8 + 0x23, 0x1b);
+    if (bank->isDownArrowPressed_5a7_)
+        AppendTextColorTag_02041e70(buffer, 0xd);
     else
-        AppendTextColorTag_02041e70(arg1, 0xf);
-    AppendText_02042058(arg1, gDownTriangleTag_ov003_02180145);
-    AppendTextColorTag_02041e70(arg1, 0xf);
+        AppendTextColorTag_02041e70(buffer, 0xf);
+    AppendText_02042058(buffer, gDownTriangleTag_ov003_02180145);
+    AppendTextColorTag_02041e70(buffer, 0xf);
  #endif
-    if (arg2)
-        AppendFrameTag_02041c08(arg1, var1, 3, 0xb, 3, 0xa);
-    func_02041ed8(arg1, var1, arg0->unknown_5a6_, 2);
-    func_02041f24(arg1, var1, arg0->unknown_5a7_, 2);
-    AppendFontSizeTag_02041d9c(arg1, 0xc);
-    for (int var2 = 0; var2 < 7; var2++)
+    if (hasFrame)
+        AppendFrameTag_02041c08(buffer, digitCursorIndex, 3, 0xb, 3, 0xa);
+    func_02041ed8(buffer, digitCursorIndex, bank->isUpArrowPressed_5a6_, 2);
+    func_02041f24(buffer, digitCursorIndex, bank->isDownArrowPressed_5a7_, 2);
+    AppendFontSizeTag_02041d9c(buffer, 0xc);
+    for (int i = 0; i < 7; i++)
     {
-        memset(var0, 0, 2);
-        sprintf(var0, gDecimalFormat_ov003_02180156, arg0->unknown_4ef_[var2]);
+        memset(digitText, 0, 2);
+        sprintf(digitText, gDecimalFormat_ov003_02180156, bank->digits_4ef_[i]);
 #if !defined(jpn)
-        AppendPositionTag_02041a90(arg1, var2 * 8 + 0x24, 0x10);
+        AppendPositionTag_02041a90(buffer, i * 8 + 0x24, 0x10);
 #endif
-        if (var2 < 4)
-            AppendMenuEntry_02041b70(arg1, var2, var0);
+        if (i < 4)
+            AppendMenuEntry_02041b70(buffer, i, digitText);
         else
-            AppendText_02042058(arg1, data_ov003_02180159);
+            AppendText_02042058(buffer, data_ov003_02180159);
     }
 #if !defined(jpn)
-    AppendXPositionTag_02041a28(arg1, 0x5c);
+    AppendXPositionTag_02041a28(buffer, 0x5c);
 #endif
-    AppendText_02042058(arg1, ((StringList*)((Struct_0201099c_3*)arg0->unknown_64_))->GetString(0x66));
+    AppendText_02042058(buffer, ((StringList*)((Struct_0201099c_3*)bank->stringList_64_))->GetString(0x66));
 }

@@ -25,40 +25,40 @@ extern "C" int LoadToMainBG2ScreenData(int arg0, int arg1, unsigned int arg2);
 
 extern int gMainHeap_02114e20;
 
-// USA: func_ov017_021aaf08
-extern "C" ARM void func_ov017_021aaf08(char* arg0) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (*(int*)(arg0 + 0x50) >= 0) {
-        ((BackgroundLoader*)(var0))->RemoveTask((int)(*(int*)(arg0 + 0x50)));
-        *(int*)(arg0 + 0x50) = -1;
+// USA: ReleaseDeadPartyMenuTask_ov017_021aaf08
+extern "C" ARM void ReleaseDeadPartyMenuTask_ov017_021aaf08(char* task) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (*(int*)(task + 0x50) >= 0) {
+        ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(*(int*)(task + 0x50)));
+        *(int*)(task + 0x50) = -1;
     }
 
-    if (*(void**)(arg0 + 0x18) != 0) {
-        CancelMenuLayout_0207f8bc(*(MenuLayout_0207f7f0**)(arg0 + 0x18));
-        *(void**)(arg0 + 0x18) = 0;
+    if (*(void**)(task + 0x18) != 0) {
+        CancelMenuLayout_0207f8bc(*(MenuLayout_0207f7f0**)(task + 0x18));
+        *(void**)(task + 0x18) = 0;
     }
 
-    int var1 = (int)GetGameResources();
-    void* var2 = func_020d6c00();
-    ClearFlags04((GameResources*)var1, 0x80);
-    ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var2, 0x200);
+    int gameResources = (int)GetGameResources();
+    void* globalFlags = func_020d6c00();
+    ClearFlags04((GameResources*)gameResources, 0x80);
+    ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x200);
 
-    SafeAllocator* var3 = (SafeAllocator*)(arg0 + 0x24);
-    void* var4 = var3->GetSignedAllocator();
-    var3->Destroy();
-    if (var4) {
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var4);
+    SafeAllocator* allocator = (SafeAllocator*)(task + 0x24);
+    void* block = allocator->GetSignedAllocator();
+    allocator->Destroy();
+    if (block) {
+        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
     }
 
-    int var5 = *(int*)(arg0 + 0x8);
-    if (var5 != 0) {
-        memset((void*)var5, 0, 0x800);
-        CleanInvalidateCacheRange((const void*)(*(void**)(arg0 + 0x8)), 0x800);
-        LoadToMainBG1CharacterData(*(int*)(arg0 + 0x8), 0, 0x20);
-        LoadToMainBG2CharacterData(*(int*)(arg0 + 0x8), 0, 0x20);
-        LoadToMainBG1ScreenData(*(void**)(arg0 + 0x8), 0, 0x800);
-        LoadToMainBG2ScreenData(*(int*)(arg0 + 0x8), 0, 0x800);
-        *(int*)(arg0 + 0x8) = 0;
+    int characterData = *(int*)(task + 0x8);
+    if (characterData != 0) {
+        memset((void*)characterData, 0, 0x800);
+        CleanInvalidateCacheRange((const void*)(*(void**)(task + 0x8)), 0x800);
+        LoadToMainBG1CharacterData(*(int*)(task + 0x8), 0, 0x20);
+        LoadToMainBG2CharacterData(*(int*)(task + 0x8), 0, 0x20);
+        LoadToMainBG1ScreenData(*(void**)(task + 0x8), 0, 0x800);
+        LoadToMainBG2ScreenData(*(int*)(task + 0x8), 0, 0x800);
+        *(int*)(task + 0x8) = 0;
     }
-    *(int*)(arg0 + 0x64) = 0;
+    *(int*)(task + 0x64) = 0;
 }

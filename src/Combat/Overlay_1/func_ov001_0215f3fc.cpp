@@ -19,7 +19,7 @@ struct Struct_ov001_0215f3fc_3
 };
 struct Struct_0203d028_14
 {
-    void* unknown_0_;
+    void* pSpriteCache_0_;
     char unknown_4_[0x4c];
     unsigned int unknown_50_;
 };
@@ -29,22 +29,22 @@ struct Struct_ov001_0215f3fc_4
     void* unknown_8_;
     NPCPlacement_0206bf2c* unknown_c_;
     char unknown_10_[4];
-    Struct_0203d028_14* unknown_14_;
+    Struct_0203d028_14* pSprite_14_;
     char unknown_18_[8];
 };
 struct Struct_ov001_0215f3fc_5
 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned char npcType_2_;
     unsigned char unknown_3_;
 #if defined(jpn)
     char unknown1_4_[0xc];
 #endif
-    char unknown_4_[16];
+    char resourceName_4_[16];
 };
 struct Struct_ov001_0215f3fc
 {
-    char unknown_0_[0x70];
+    char textureArena_0_[0x70];
 };
 struct Struct_ov001_0215f3fc_2
 {
@@ -53,7 +53,7 @@ struct Struct_ov001_0215f3fc_2
 #else
     char unknown1_0_[0x2cc];
 #endif
-    Struct_ov001_0215f3fc unknown_2cc_[33];
+    Struct_ov001_0215f3fc textureArenas_2cc_[33];
 };
 extern "C" void* GetNPCManager_0203cf4c();
 extern "C" int GetResources_0200fb8c(int*);
@@ -78,148 +78,148 @@ extern SafeAllocator* data_ov001_021658b8[];
 extern const char data_ov001_021657ce[];
 extern const char gStringFormat_ov001_021657d1[];
 
-// USA: func_ov001_0215f3fc
-extern "C" ARM int func_ov001_0215f3fc(Struct_ov001_0215f3fc_3* arg0, int arg1)
+// USA: RunCreateSpriteNPCScriptCommand_ov001_0215f3fc
+extern "C" ARM int RunCreateSpriteNPCScriptCommand_ov001_0215f3fc(Struct_ov001_0215f3fc_3* args, int argCount)
 {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetNPCManager_0203cf4c();
-    Struct_ov001_0215f3fc_2* var2 = (Struct_ov001_0215f3fc_2*)GetResources_0200fb8c((int*)var0);
-    BackgroundLoader* var3 = BackgroundLoader::GetInstance();
-    if (!var2)
+    GameState* gameState = GameState::GetInstance();
+    void* npcManager = GetNPCManager_0203cf4c();
+    Struct_ov001_0215f3fc_2* gameResources = (Struct_ov001_0215f3fc_2*)GetResources_0200fb8c((int*)gameState);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (!gameResources)
     {
         return 0;
     }
-    const char* var4 = GetScriptValueAsString_ov017_021d612c(arg0++);
-    int var5 = FindFreeNPCSlot_0203e03c((Struct_0203e03c*)var1);
-    if (var5 == -1)
+    const char* spriteName = GetScriptValueAsString_ov017_021d612c(args++);
+    int npcIndex = FindFreeNPCSlot_0203e03c((Struct_0203e03c*)npcManager);
+    if (npcIndex == -1)
     {
         return 0;
     }
-    SetScriptRefInt_ov017_021d6134(arg0++, var5);
-    if (var5 >= 32)
+    SetScriptRefInt_ov017_021d6134(args++, npcIndex);
+    if (npcIndex >= 32)
     {
         return 0;
     }
-    char var6[80];
-    if (strstr(var4, gSPRExtension_ov001_021657ad))
+    char path[80];
+    if (strstr(spriteName, gSPRExtension_ov001_021657ad))
     {
-        sprintf(var6, gNPCSpritePathFormat_ov001_021657b2, var4);
+        sprintf(path, gNPCSpritePathFormat_ov001_021657b2, spriteName);
     }
     else
     {
-        sprintf(var6, gNPCSpriteBaseNamePathFormat_ov001_021657be, var4);
+        sprintf(path, gNPCSpriteBaseNamePathFormat_ov001_021657be, spriteName);
     }
-    void* var7;
-    unsigned int var8;
-    int var9 = 0;
-    var3->GetLoadedFileByName(var6, &var7, &var8);
-    if (!var7)
+    void* fileData;
+    unsigned int fileSize;
+    int isLoaderLocked = 0;
+    backgroundLoader->GetLoadedFileByName(path, &fileData, &fileSize);
+    if (!fileData)
     {
         BackgroundLoader::AddLockGlobal();
-        var9 = 1;
-        if (!LoadFileToScratchSpace_ov001_0215a750(var6, &var7))
+        isLoaderLocked = 1;
+        if (!LoadFileToScratchSpace_ov001_0215a750(path, &fileData))
         {
             BackgroundLoader::RemoveLockGlobal();
             return 0;
         }
     }
-    int var10 = 0;
-    if (arg1 >= 3)
+    int allocatorIndex = 0;
+    if (argCount >= 3)
     {
-        var10 = GetScriptValueAsInt_ov017_021d60f4(arg0++);
+        allocatorIndex = GetScriptValueAsInt_ov017_021d60f4(args++);
     }
-    SafeAllocator* var11 = data_ov001_021658b8[var10];
-    int var12 = 27;
-    if (arg1 >= 4)
+    SafeAllocator* allocator = data_ov001_021658b8[allocatorIndex];
+    int textureArenaIndex = 27;
+    if (argCount >= 4)
     {
-        var12 = GetScriptValueAsInt_ov017_021d60f4(arg0);
+        textureArenaIndex = GetScriptValueAsInt_ov017_021d60f4(args);
     }
-    Struct_ov001_0215f3fc_4* var13 = (Struct_ov001_0215f3fc_4*)var11->Allocate(0x20);
-    if (!var13)
+    Struct_ov001_0215f3fc_4* npc = (Struct_ov001_0215f3fc_4*)allocator->Allocate(0x20);
+    if (!npc)
     {
-        if (var9)
+        if (isLoaderLocked)
         {
             BackgroundLoader::RemoveLockGlobal();
         }
         return 0;
     }
-    InitNPC_020404c0((int*)var13);
-    NPCPlacement_0206bf2c* var14 = (NPCPlacement_0206bf2c*)var11->Allocate(0x78);
-    if (!var14)
+    InitNPC_020404c0((int*)npc);
+    NPCPlacement_0206bf2c* placement = (NPCPlacement_0206bf2c*)allocator->Allocate(0x78);
+    if (!placement)
     {
-        if (var9)
+        if (isLoaderLocked)
         {
             BackgroundLoader::RemoveLockGlobal();
         }
         return 0;
     }
-    InitNPCPlacement_0206bf2c(var14);
+    InitNPCPlacement_0206bf2c(placement);
 #if defined(jpn)
     enum { Enum_ov001_0215f3fc_20 = 0x20 };
 #else
     enum { Enum_ov001_0215f3fc_20 = 0x14 };
 #endif
-    Struct_ov001_0215f3fc_5* var15 = (Struct_ov001_0215f3fc_5*)var11->Allocate(Enum_ov001_0215f3fc_20);
-    if (!var15)
+    Struct_ov001_0215f3fc_5* npcData = (Struct_ov001_0215f3fc_5*)allocator->Allocate(Enum_ov001_0215f3fc_20);
+    if (!npcData)
     {
-        if (var9)
+        if (isLoaderLocked)
         {
             BackgroundLoader::RemoveLockGlobal();
         }
         return 0;
     }
-    memset(var15, 0, Enum_ov001_0215f3fc_20);
-    var13->unknown_14_ = (Struct_0203d028_14*)var11->Allocate(0x9c);
-    if (!var13->unknown_14_)
+    memset(npcData, 0, Enum_ov001_0215f3fc_20);
+    npc->pSprite_14_ = (Struct_0203d028_14*)allocator->Allocate(0x9c);
+    if (!npc->pSprite_14_)
     {
-        if (var9)
+        if (isLoaderLocked)
         {
             BackgroundLoader::RemoveLockGlobal();
         }
         return 0;
     }
-    func_0203c794(var13->unknown_14_);
-    void* var16 = func_0203d004(var1);
-    if (var13->unknown_14_)
+    func_0203c794(npc->pSprite_14_);
+    void* spriteCache = func_0203d004(npcManager);
+    if (npc->pSprite_14_)
     {
-        var13->unknown_14_->unknown_0_ = var16;
+        npc->pSprite_14_->pSpriteCache_0_ = spriteCache;
     }
-    var15->unknown_2_ = 3;
-    if (strstr(var4, gSPRExtension_ov001_021657ad))
+    npcData->npcType_2_ = 3;
+    if (strstr(spriteName, gSPRExtension_ov001_021657ad))
     {
-        int var17 = 5;
-        if (strstr(var4, data_ov001_021657ce))
+        int nameLength = 5;
+        if (strstr(spriteName, data_ov001_021657ce))
         {
-            var17 = 7;
-            var13->unknown_14_->unknown_50_ |= 8;
+            nameLength = 7;
+            npc->pSprite_14_->unknown_50_ |= 8;
         }
-        memcpy(var15->unknown_4_, var4, var17);
-        var15->unknown_4_[var17] = 0;
+        memcpy(npcData->resourceName_4_, spriteName, nameLength);
+        npcData->resourceName_4_[nameLength] = 0;
     }
     else
     {
-        sprintf(var15->unknown_4_, gStringFormat_ov001_021657d1, var4);
+        sprintf(npcData->resourceName_4_, gStringFormat_ov001_021657d1, spriteName);
     }
-    SetNPCPlacement_02040530((int*)var13, (int)var14);
-    SetNPCData_02040520((int*)var13, (int)var15);
-    Struct_ov001_0215f3fc* var18 = var2->unknown_2cc_;
-    char* var19 = var18[var12].unknown_0_;
-    unsigned int var20 = var8;
-    void* var21 = var7;
-    if (var13->unknown_14_)
+    SetNPCPlacement_02040530((int*)npc, (int)placement);
+    SetNPCData_02040520((int*)npc, (int)npcData);
+    Struct_ov001_0215f3fc* textureArenas = gameResources->textureArenas_2cc_;
+    char* textureArena = textureArenas[textureArenaIndex].textureArena_0_;
+    unsigned int spriteFileSize = fileSize;
+    void* spriteFileData = fileData;
+    if (npc->pSprite_14_)
     {
-        func_0203f02c(var13->unknown_14_, (int)(var6 + 9), (int)var11,
-            var19, (int)var21, var20);
+        func_0203f02c(npc->pSprite_14_, (int)(path + 9), (int)allocator,
+            textureArena, (int)spriteFileData, spriteFileSize);
     }
-    if (var13->unknown_14_)
+    if (npc->pSprite_14_)
     {
-        SetNPCSpriteAnimation_0203f138(var13->unknown_14_, 1);
+        SetNPCSpriteAnimation_0203f138(npc->pSprite_14_, 1);
     }
-    if (var9)
+    if (isLoaderLocked)
     {
         BackgroundLoader::RemoveLockGlobal();
     }
-    func_020408c8((Struct_0203d028_19*)var13, 0x8f, 0x8f, 0x8f);
-    SetNPCByIndex_0203dd10((Struct_0203dd10*)var1, var5, (int)var13);
+    func_020408c8((Struct_0203d028_19*)npc, 0x8f, 0x8f, 0x8f);
+    SetNPCByIndex_0203dd10((Struct_0203dd10*)npcManager, npcIndex, (int)npc);
     return 1;
 }

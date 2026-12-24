@@ -49,146 +49,146 @@ extern int gSoundEffectManager_02108760;
 
 struct Struct_ov017_021c2784 {
     unsigned char unknown_0_[0x1];
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     unsigned char unknown_2_[0x6];
-    unsigned short unknown_8_;
+    unsigned short waitTime_8_;
     unsigned char unknown_a_[0x2];
-    int unknown_c_;
-    unsigned char unknown_10_;
-    unsigned char unknown_11_;
-    unsigned short unknown_12_;
-    int unknown_14_;
-    int unknown_18_;
+    int monsterObjectIndex_c_;
+    unsigned char step_10_;
+    unsigned char isWhistleSkipped_11_;
+    unsigned short spawnedMonsterId_12_;
+    int partyMemberIndex_14_;
+    int monsterId_18_;
 };
 
-// USA: func_ov017_021c2784
-extern "C" ARM void func_ov017_021c2784(Struct_ov017_021c2784* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = GetGameResources();
-    struct LocalWireless_0202b2f0* var2 = func_0202ae18();
-    void* var3 = GetTimedMessageQueue_020d7a50();
+// USA: UpdateMonsterSummonTask_ov017_021c2784
+extern "C" ARM void UpdateMonsterSummonTask_ov017_021c2784(Struct_ov017_021c2784* task) {
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = GetGameResources();
+    struct LocalWireless_0202b2f0* wireless = func_0202ae18();
+    void* timedMessageQueue = GetTimedMessageQueue_020d7a50();
 
-    GameObject* var4 = var0->GetPartyMemberByIndex(arg0->unknown_14_);
-    int var5 = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-    GameObject* var6 = var0->GetPartyMemberByIndex(var5);
-    if (!var4 || !var6) {
-        arg0->unknown_1_ = 1;
+    GameObject* summoner = gameState->GetPartyMemberByIndex(task->partyMemberIndex_14_);
+    int leaderIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+    GameObject* leader = gameState->GetPartyMemberByIndex(leaderIndex);
+    if (!summoner || !leader) {
+        task->isFinished_1_ = 1;
     }
     if (IsLocalWirelessHostDisconnected_ov017_021959b4()) {
-        arg0->unknown_1_ = 1;
+        task->isFinished_1_ = 1;
         return;
     }
 
-    if (arg0->unknown_10_ == 0) {
-        *(unsigned char*)((char*)var1 + Enum_ov017_021c2784_17128) = 1;
-        DisablePlayerControl_020397cc((struct Struct_02018300_3*)var6, 1);
-        *(unsigned short*)((char*)var6 + 0xb2) = 0;
-        if (arg0->unknown_11_ != 0) {
-            arg0->unknown_8_ = 0;
+    if (task->step_10_ == 0) {
+        *(unsigned char*)((char*)gameResources + Enum_ov017_021c2784_17128) = 1;
+        DisablePlayerControl_020397cc((struct Struct_02018300_3*)leader, 1);
+        *(unsigned short*)((char*)leader + 0xb2) = 0;
+        if (task->isWhistleSkipped_11_ != 0) {
+            task->waitTime_8_ = 0;
         } else {
 #if defined(jpn)
-            char var7[0x50];
-            sprintf(var7, data_ov017_021d70e0, *(char**)((char*)var4 + 0x134));
-            func_020d7e10(var3, var7, 0, 0, 1);
+            char messageText[0x50];
+            sprintf(messageText, data_ov017_021d70e0, *(char**)((char*)summoner + 0x134));
+            func_020d7e10(timedMessageQueue, messageText, 0, 0, 1);
 #else
-            void* var8 = GetMessageWindow_020421a0();
-            char var9[0xc];
-            char var10[0x50];
-            InitPartyMemberNoun_020e4bf4(var9, arg0->unknown_14_);
-            *(void**)var8 = var9;
-            int var11 = ((int)GetGameString((eGameString)(0x26)));
-            func_02046608(var8, 0xc, var11, var10, 0xe3, 0, 1);
-            func_020d7e10(var3, var10, 0, 0, 1, 1);
+            void* messageWindow = GetMessageWindow_020421a0();
+            char noun[0xc];
+            char messageText[0x50];
+            InitPartyMemberNoun_020e4bf4(noun, task->partyMemberIndex_14_);
+            *(void**)messageWindow = noun;
+            int messageFormat = ((int)GetGameString((eGameString)(0x26)));
+            func_02046608(messageWindow, 0xc, messageFormat, messageText, 0xe3, 0, 1);
+            func_020d7e10(timedMessageQueue, messageText, 0, 0, 1, 1);
 #endif
             LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0x79, 0x79);
             PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 0, 0);
-            arg0->unknown_8_ = 0x3e8;
+            task->waitTime_8_ = 0x3e8;
         }
-        arg0->unknown_10_ = 1;
+        task->step_10_ = 1;
         return;
-    } else if (arg0->unknown_10_ == 1) {
-        unsigned int var12 = (unsigned int)var0->GetEffectiveDeltaTime();
-        if (var12 < arg0->unknown_8_) {
-            arg0->unknown_8_ -= var12;
+    } else if (task->step_10_ == 1) {
+        unsigned int deltaTime = (unsigned int)gameState->GetEffectiveDeltaTime();
+        if (deltaTime < task->waitTime_8_) {
+            task->waitTime_8_ -= deltaTime;
             return;
         }
-        arg0->unknown_8_ = (arg0->unknown_11_ != 0) ? 0x64 : 0x384;
+        task->waitTime_8_ = (task->isWhistleSkipped_11_ != 0) ? 0x64 : 0x384;
 
-        unsigned short* var13 = GetZone3D_02012fe4();
-        if (*var13 == 0x2710) {
-            *(int*)((char*)var13 + Enum_ov017_021c2784_10132) = 0;
+        unsigned short* zone = GetZone3D_02012fe4();
+        if (*zone == 0x2710) {
+            *(int*)((char*)zone + Enum_ov017_021c2784_10132) = 0;
             DisableInputForDuration_020e1154((void*)0x7d0);
-            arg0->unknown_10_ = 5;
+            task->step_10_ = 5;
             return;
         }
-        if (IsNotLocalWirelessGuest_0202c508(var2)) {
-            int var14 = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-            int var15 = func_ov017_021a23e4((char*)var1, var14, 0, arg0->unknown_18_);
-            arg0->unknown_12_ = (unsigned short)var15;
-            if (arg0->unknown_12_ != 0) {
-                arg0->unknown_10_ = 5;
+        if (IsNotLocalWirelessGuest_0202c508(wireless)) {
+            int targetMemberIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+            int spawnedMonsterId = func_ov017_021a23e4((char*)gameResources, targetMemberIndex, 0, task->monsterId_18_);
+            task->spawnedMonsterId_12_ = (unsigned short)spawnedMonsterId;
+            if (task->spawnedMonsterId_12_ != 0) {
+                task->step_10_ = 5;
                 return;
             }
-            arg0->unknown_10_ = 2;
+            task->step_10_ = 2;
             return;
         }
-        int var16 = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-        int var17 = func_ov017_021a26e8(var1, var16);
-        func_ov017_021d09cc(0, 0, var17, arg0->unknown_18_);
-        arg0->unknown_10_ = 4;
+        int ownLeaderIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+        int encounterMask = func_ov017_021a26e8(gameResources, ownLeaderIndex);
+        func_ov017_021d09cc(0, 0, encounterMask, task->monsterId_18_);
+        task->step_10_ = 4;
         return;
-    } else if (arg0->unknown_10_ == 2) {
-        int var18;
-        if (arg0->unknown_11_ != 0) {
-            var18 = 0;
+    } else if (task->step_10_ == 2) {
+        int waitTime;
+        if (task->isWhistleSkipped_11_ != 0) {
+            waitTime = 0;
         } else {
-            ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)var3);
+            ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
 #if defined(jpn)
-            func_020d7e10(var3, data_ov017_021d7108, 0, 0, 1);
+            func_020d7e10(timedMessageQueue, data_ov017_021d7108, 0, 0, 1);
 #else
-            int var19 = ((int)GetGameString((eGameString)(0x27)));
-            func_020d7e10(var3, (void*)var19, 0, 0, 1, 1);
+            int text = ((int)GetGameString((eGameString)(0x27)));
+            func_020d7e10(timedMessageQueue, (void*)text, 0, 0, 1, 1);
 #endif
-            var18 = 0xbb8;
+            waitTime = 0xbb8;
         }
-        arg0->unknown_8_ = var18;
-        arg0->unknown_10_ = 3;
+        task->waitTime_8_ = waitTime;
+        task->step_10_ = 3;
         return;
-    } else if (arg0->unknown_10_ == 3) {
-        unsigned int var20 = (unsigned int)var0->GetEffectiveDeltaTime();
-        if (var20 < arg0->unknown_8_) {
-            arg0->unknown_8_ -= var20;
+    } else if (task->step_10_ == 3) {
+        unsigned int deltaTime = (unsigned int)gameState->GetEffectiveDeltaTime();
+        if (deltaTime < task->waitTime_8_) {
+            task->waitTime_8_ -= deltaTime;
             return;
         }
-        GameObject* var21 = var0->GetMaybeFieldMonsterByIndex(arg0->unknown_c_);
-        if (arg0->unknown_c_ > 0 && var21 != NULL) {
-            if (((Object3D*)((struct Struct_02059cfc_4*)var21))->HasAnimationStopped() == 0) {
-                if (((Object3D*)((struct Struct_ov008_021870e4*)var21))->HasAnimationReachedEnd() == 0) {
+        GameObject* monster = gameState->GetMaybeFieldMonsterByIndex(task->monsterObjectIndex_c_);
+        if (task->monsterObjectIndex_c_ > 0 && monster != NULL) {
+            if (((Object3D*)((struct Struct_02059cfc_4*)monster))->HasAnimationStopped() == 0) {
+                if (((Object3D*)((struct Struct_ov008_021870e4*)monster))->HasAnimationReachedEnd() == 0) {
                     return;
                 }
             }
         }
         UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
-        EnablePlayerControl_020397c0(var6);
-        arg0->unknown_1_ = 1;
+        EnablePlayerControl_020397c0(leader);
+        task->isFinished_1_ = 1;
         return;
-    } else if (arg0->unknown_10_ == 4) {
-        unsigned int var22 = (unsigned int)var0->GetEffectiveDeltaTime();
-        if (var22 < arg0->unknown_8_) {
-            arg0->unknown_8_ -= var22;
+    } else if (task->step_10_ == 4) {
+        unsigned int deltaTime = (unsigned int)gameState->GetEffectiveDeltaTime();
+        if (deltaTime < task->waitTime_8_) {
+            task->waitTime_8_ -= deltaTime;
             return;
         }
-        arg0->unknown_8_ = 0;
+        task->waitTime_8_ = 0;
         return;
-    } else if (arg0->unknown_10_ == 5) {
-        GameObject* var23 = func_0200ffe0(var0, arg0->unknown_12_);
-        if (arg0->unknown_12_ != 0) {
-            if (var23 == NULL) {
+    } else if (task->step_10_ == 5) {
+        GameObject* monster = func_0200ffe0(gameState, task->spawnedMonsterId_12_);
+        if (task->spawnedMonsterId_12_ != 0) {
+            if (monster == NULL) {
                 return;
             }
-            arg0->unknown_c_ = var23->obj3D_.unknown_4_;
+            task->monsterObjectIndex_c_ = monster->obj3D_.unknown_4_;
         }
-        *(unsigned char*)((char*)var6 + 0xc3) = 0;
-        arg0->unknown_10_ = 3;
+        *(unsigned char*)((char*)leader + 0xc3) = 0;
+        task->step_10_ = 3;
     }
 }

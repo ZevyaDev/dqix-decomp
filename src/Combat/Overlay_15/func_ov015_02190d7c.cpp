@@ -18,7 +18,7 @@ struct Struct_ov015_02190d7c;
 extern "C" void func_ov015_021931b4(struct Struct_ov015_02190d7c* arg0, int arg1);
 struct Struct_ov015_02190d7c_2;
 extern "C" int func_ov015_021931cc(struct Struct_ov015_02190d7c_2* arg0);
-extern "C" void func_ov015_02192700(void* arg0, int arg1);
+extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 struct Struct_ov015_0218f1c4;
 extern "C" ARM void func_ov015_0218f1c4(struct Struct_ov015_0218f1c4* arg0);
 
@@ -101,5 +101,5 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
 
     arg0->unknown_1a4_ = var4;
 cleanup:
-    func_ov015_02192700(arg0, 0);
+    BuildViewerMenu_ov015_02192700(arg0, 0);
 }

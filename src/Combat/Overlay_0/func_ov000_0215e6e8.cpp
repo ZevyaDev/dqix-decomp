@@ -10,7 +10,7 @@ struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
     Struct_ov000_0215d63c_2* pCurrentStats_138_;
     char unknown_13c_[0x184 - 0x13c];
-    unsigned char unknown_184_;
+    unsigned char isNextMonsterPending_184_;
 };
 
 struct Struct_ov000_0215767c_2 {
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov000_0215e6e8(Struct_ov000_0215767c_2* arg0) {
                 if (var6 == 0) {
                     Struct_ov000_0215ab88* var8 = GetEnemyByIndex_0200fea4((GameState*)GameState::GetInstance(), var7);
                     if (var8 != NULL) {
-                        var8->unknown_184_ = 0;
+                        var8->isNextMonsterPending_184_ = 0;
                         func_020488ac((unsigned char*)var8, 0);
                         SetEnemyRageSubsided_020488cc((unsigned char*)var8, 0);
                     }

@@ -57,7 +57,7 @@ extern "C" int func_ov016_0218e72c(void* arg0);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_02046608(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" void func_ov016_0218e240(unsigned short* arg0, char* arg1, unsigned short arg2, int arg3, int arg4, unsigned char arg5, int arg6, int arg7);
+extern "C" void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer, char* text, unsigned short color, int x, int y, unsigned char isCentered, int isOutlined, int visibleCharacterCount);
 
 // USA: func_ov016_0218bec4
 extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
         if (var3 != 0 && var3->isSubScreen_4_ == 0) {
             __clear(var1, 0x200);
             func_02046608((void*)GetMessageWindow_020421a0(), 0xc, var3->text_10_, (int)var1, 0xe3, 0, 1);
-            func_ov016_0218e240((unsigned short*)GetMovieBackBuffer_ov016_0218be5c(), var1, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
+            DrawMovieSubtitle_ov016_0218e240((unsigned short*)GetMovieBackBuffer_ov016_0218be5c(), var1, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
             var3->visibleCharacterCount_0_ += 4;
         }
         data_ov016_0219d0c0.unknown_14_ = 0;

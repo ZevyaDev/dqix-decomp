@@ -20,7 +20,7 @@ extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, i
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov000_0217a688(void* arg0, void* arg1, int arg2, void* arg3);
+extern "C" void BuildPartyEnemyTargetListText_ov000_0217a688(void* battleUI, void* panel, int enemyTargetCount, void* text);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov000_0217a514(char* arg0, char* arg1, int arg2, int ar
     int var3 = GetMessageWindow_020421a0();
     void* var4 = *(void**)((char*)var3 + REGION_OFFSET_0);
     memset(var4, 0, REGION_OFFSET_1);
-    func_ov000_0217a688(arg0, arg1, arg3, var4);
+    BuildPartyEnemyTargetListText_ov000_0217a688(arg0, arg1, arg3, var4);
 #if defined(jpn)
     OpenTextWindow_0205d304(var2, var4, 0, 1, 0, 1, 0);
 #else

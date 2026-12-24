@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov017_021bff8c(int arg0, int arg1);
+extern "C" void StartCallToArms_ov017_021bff8c(int gameResources, int callerIndex);
 
 struct Struct_ov017_021cf448 {
     char unknown_0_[4];
@@ -29,6 +29,6 @@ extern "C" ARM void func_ov017_021cf448(int arg0, Struct_ov017_021cf448* arg1, u
     arg2[Enum_ov017_021cf448_32628] = arg1->unknown_12_.unknown_0_0_;
     arg2[Enum_ov017_021cf448_32629] = arg1->unknown_12_.unknown_0_1_;
     if (arg2[Enum_ov017_021cf448_32628] != 0) {
-        func_ov017_021bff8c(arg3, arg1->unknown_13_);
+        StartCallToArms_ov017_021bff8c(arg3, arg1->unknown_13_);
     }
 }
