@@ -11,7 +11,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" void* GetScriptValueAsString_ov017_021d612c(void* value);
 extern "C" void* GetZoneAndSavedCamera_02010768(void* gameState);
-extern "C" void* func_02011584(void* gameState);
+extern "C" void* func_02011584(void* arg0);
 struct MapList_0201cb60_2;
 struct MapListEntry_0201cb60;
 extern "C" MapListEntry_0201cb60* FindMapListEntryByShortName_0209998c(MapList_0201cb60_2* mapList, const char* mapShortName);

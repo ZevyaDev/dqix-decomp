@@ -28,7 +28,7 @@ struct Struct_ov003_0215ec90 {
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
-extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
+extern "C" int func_020426bc(void* arg0, void* arg1, int arg2);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" struct FontGlyph_0204254c* FindFontGlyph_0204254c(int text, int font);

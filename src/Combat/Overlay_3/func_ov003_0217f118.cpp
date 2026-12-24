@@ -15,12 +15,12 @@
 #endif
 
 extern "C" void DestroyInnReceptionGraphics_ov003_0216d77c(void* reception);
-extern "C" void func_020a1e54(int isPreviousReloaded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_020a1e54(int arg0);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 struct BGControlSave_02074bd0;
 extern "C" void RestoreMainBGControl_02074bd0(struct BGControlSave_02074bd0* save);
 extern "C" int GetMainBGAssignedVRAMSize(void);
-extern "C" void func_020ca458(int a, int b, int c);
+extern "C" void func_020ca458(int arg0, int arg1, int arg2);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern AllocatorUnion gMainHeap_02114e20;
 

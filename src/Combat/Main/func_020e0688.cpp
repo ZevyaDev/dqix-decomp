@@ -27,7 +27,7 @@ struct Struct_020e0688_2 {
 };
 
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void* func_020d6c00(void);
 extern "C" void RemoveLoadTask_02022b90(void* subScreenDisplay, int* taskId);
 extern "C" void WaitForVBlank_020c9820(void);
