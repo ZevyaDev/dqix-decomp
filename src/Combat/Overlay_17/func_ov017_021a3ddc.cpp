@@ -20,7 +20,7 @@ extern "C" void func_ov017_021c1208(void* arg0);
 struct Struct_ov003_0217f230;
 extern "C" void DrawInnReceptionTask3D_ov003_0217f230(Struct_ov003_0217f230* task);
 
-extern "C" void func_ov017_021b1ce4(void*);
+extern "C" void DrawKrakPotTask3D_ov017_021b1ce4(void*);
 extern "C" void func_ov017_021b1fa4(void*);
 extern "C" void DrawMenuTask3D_ov017_021b2328(void*);
 
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov017_021a3ddc(void* arg0, void* arg1) {
 		DrawInnReceptionTask3D_ov003_0217f230((Struct_ov003_0217f230*)arg1);
 		break;
 	case 0x2b:
-		func_ov017_021b1ce4(arg1);
+		DrawKrakPotTask3D_ov017_021b1ce4(arg1);
 		break;
 	case 0x2c:
 		func_ov017_021b1fa4(arg1);

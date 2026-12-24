@@ -10,7 +10,7 @@ unsigned char* unknown_150_;
 };
 class GameState {public:static GameState* GetInstance();GameObject* GetCombatantByIndex(int);};
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
-extern "C" int func_ov000_02156af0(GameObject*);extern "C" int func_ov000_02156b08(GameObject*);extern "C" int func_ov000_02156b20(GameObject*);
+extern "C" int func_ov000_02156af0(GameObject*);extern "C" int func_ov000_02156b08(GameObject*);extern "C" int IsDazzled_ov000_02156b20(GameObject*);
 extern "C" void ClearSchizofanic_02088aa8(unsigned char*);extern "C" void ClearMistMe_02088af0(unsigned char*);
 extern "C" int func_020851d8(unsigned char*);extern "C" int func_02085204(unsigned char*);
 struct Random {char unknown_0_[0x8e95];unsigned char unknown_8e95_;};int NextRandomMax(Random*,int);float NextRandomFloatBetween(Random*,float,float);
@@ -57,6 +57,6 @@ extern "C" ARM int func_ov000_02156648(Random* arg0,int arg1,int arg2,Struct_ov0
   if(var16>0.0f){if(arg5->unknown_a_&1)return 1;if(var16<1.0f)inline_ov000_02156648(arg0,1);if(var2<100.0f)inline_ov000_02156648(arg0,1);}
   var2=0.5f+var2*var16;
  }
- if(arg4->unknown_10_&8){GameObject* var17=GameState::GetInstance()->GetCombatantByIndex(arg1);if(func_ov000_02156b20(var17)){if(NextRandomMax(arg0,8)<5)return 0;}}
+ if(arg4->unknown_10_&8){GameObject* var17=GameState::GetInstance()->GetCombatantByIndex(arg1);if(IsDazzled_ov000_02156b20(var17)){if(NextRandomMax(arg0,8)<5)return 0;}}
  return var3<(int)var2;
 }

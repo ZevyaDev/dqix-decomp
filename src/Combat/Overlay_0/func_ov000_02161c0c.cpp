@@ -15,7 +15,7 @@ extern "C" struct Struct_02048850_2* FindMonsterData_0206f4f0(struct Struct_0206
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(unsigned char* combatant, int battleState);
 extern "C" void func_02048850(struct Struct_02048850* arg0, struct Struct_02048850_2* arg1);
-extern "C" void func_02048588(unsigned char* arg0, unsigned char* arg1);
+extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
 extern "C" void SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" void func_ov000_02161dfc(unsigned char* arg0, unsigned char* arg1);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov000_02161c0c(unsigned char* arg0, int arg1) {
     SetCombatantBattleState_02049c88(var1, var12);
     *(unsigned char**)(var1 + 0x148) = var13;
     func_02048850((struct Struct_02048850*)var1, var14);
-    func_02048588((unsigned char*)var5, var1);
+    CloneEnemyObject_02048588((unsigned char*)var5, var1);
     ((Object3D*)var1)->SetField06(*(unsigned short*)(arg0 + Enum_ov000_02161c0c_3784));
     var1[0x17c] = var10;
     SetMotion_02033b88((struct Struct_02010604*)var1, 0);

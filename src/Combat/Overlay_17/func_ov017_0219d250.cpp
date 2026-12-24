@@ -169,9 +169,9 @@ extern "C" void StopGesture_020531f0(void* gameObject);
 extern "C" void func_0203409c(unsigned char* arg0);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
-extern "C" void func_ov017_0219e290(void*, unsigned short);
-extern "C" void func_0206ebc8(void* arg0);
-extern "C" void func_0206ebdc(unsigned char*);
+extern "C" void SetVisitedZoneFlag_ov017_0219e290(void*, unsigned short);
+extern "C" void ClearMapTalkCounts_0206ebc8(void* talkCounts);
+extern "C" void ClearZoneTalkCounts_0206ebdc(unsigned char*);
 extern "C" void UnloadFieldObjects_ov017_021a316c(Struct_ov017_0219d250_5* gameResources);
 extern "C" void func_ov017_0219de70(Struct_ov017_0219d250_5* arg0, Struct_ov017_0219d250_6* arg1, Struct_ov017_0219d250_6* arg2);
 extern "C" void func_02012040(void*);
@@ -181,9 +181,9 @@ extern "C" void func_0208fa8c(void* arg0);
 struct ActiveZone_020fdd44;
 extern "C" void* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 struct Struct_ov017_0219d250_8;
-extern "C" void func_ov017_0219e014(unsigned char*, Struct_ov017_0219d250_8*);
-extern "C" void func_020288e0(void* arg0);
-extern "C" void func_ov017_0219e0ec(void* arg0);
+extern "C" void UnloadZoneMonsters_ov017_0219e014(unsigned char*, Struct_ov017_0219d250_8*);
+extern "C" void ResetUnoccupiedActiveZones_020288e0(void* activeZones);
+extern "C" void ResetUnusedZoneMonsters_ov017_0219e0ec(void* arg0);
 struct NPCManager_0203cfb4;
 extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
 struct Struct_0205859c;
@@ -371,13 +371,13 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     } else {
         isMapPrefixChanged = previousZoneMap->firstPrefixCharacter_5_ != zoneMap->firstPrefixCharacter_5_ || previousZoneMap->secondPrefixCharacter_6_ != zoneMap->secondPrefixCharacter_6_ || previousZoneMap->thirdPrefixCharacter_7_ != zoneMap->thirdPrefixCharacter_7_;
     }
-    func_ov017_0219e290(gameResources, zoneEntry->zoneId_0_);
+    SetVisitedZoneFlag_ov017_0219e290(gameResources, zoneEntry->zoneId_0_);
     if (zoneEntry->isSetupSkipped_a_ == 0) {
         if (isMapPrefixChanged) {
-            func_0206ebc8(gameResources->pTalkCounts_44c4_);
+            ClearMapTalkCounts_0206ebc8(gameResources->pTalkCounts_44c4_);
         }
         if (zoneId != previousZoneId) {
-            func_0206ebdc((unsigned char*)gameResources->pTalkCounts_44c4_);
+            ClearZoneTalkCounts_0206ebdc((unsigned char*)gameResources->pTalkCounts_44c4_);
         }
     }
     if (zoneId != previousZoneId) {
@@ -399,9 +399,9 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         zoneEntry->isModelReloadPending_3_ = 0;
     }
     func_0208fa8c(activeGrotto);
-    func_ov017_0219e014((unsigned char*)gameResources, (Struct_ov017_0219d250_8*)(FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, previousZoneId)));
-    func_020288e0(zones);
-    func_ov017_0219e0ec(gameResources);
+    UnloadZoneMonsters_ov017_0219e014((unsigned char*)gameResources, (Struct_ov017_0219d250_8*)(FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, previousZoneId)));
+    ResetUnoccupiedActiveZones_020288e0(zones);
+    ResetUnusedZoneMonsters_ov017_0219e0ec(gameResources);
     ResetNPCManager_0203cfb4((NPCManager_0203cfb4*)npcManager);
     func_0205859c((Struct_0205859c*)effectManager);
     func_ov017_0219e234(gameResources, zoneEntry, previousZoneMap, zoneMap);

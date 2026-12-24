@@ -31,7 +31,7 @@ extern "C" int func_ov000_02156038(GameObject* arg0);
 extern "C" void ClearParalysis_020882dc(void* stats);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 extern "C" void ClearSleep_02088390(void* stats);
-extern "C" int func_ov000_021543f4(GameObject* arg0);
+extern "C" int IsConfused_ov000_021543f4(GameObject* combatant);
 extern "C" void ClearConfusion_020883fc(void* stats);
 
 // USA: func_ov000_0215833c
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov000_0215833c(struct Random* arg0, int arg1, Struct_ov0
                 return 1;
             }
         }
-    } else if (func_ov000_021543f4(var1) && var0[2] != 0) {
+    } else if (IsConfused_ov000_021543f4(var1) && var0[2] != 0) {
         int var7 = var0[2] - 1;
         float var8 = data_ov000_02182ad4[var7 & 0xff];
         var0[2] = var7;

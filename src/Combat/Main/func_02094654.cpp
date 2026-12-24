@@ -18,16 +18,16 @@ extern "C" int GetWirelessSignalStrength_020d4ac8(void);
 extern "C" Struct_02094654_2* func_02093704(int);
 extern "C" void func_020946f8(Struct_02094654_2*, int, int, int, int, int, int, int, int, int, int, int);
 
-// USA: func_02094654
-extern "C" ARM void func_02094654(Struct_02094654* arg0) {
-    int var0 = GetOBJCharBoundaryShift_0209378c(arg0->unknown_3c8_7_);
-    unsigned int var1 = GetOBJVRAMSize_020937f0(arg0->unknown_3c8_7_);
-    if (var1) {
-        unsigned int var2 = (var1 - 0xa00) >> var0;
-        int var3 = 0x80 >> var0;
-        int var4 = GetWirelessSignalStrength_020d4ac8();
-        Struct_02094654_2* var5 = func_02093704(arg0->unknown_3c8_7_);
-        var2 += var4 * var3;
-        func_020946f8(var5, 0, 0, 0, 0, 0, 0, 0x40000000, 0, var2, 15, 0);
+// USA: DrawWirelessSignalIcon_02094654
+extern "C" ARM void DrawWirelessSignalIcon_02094654(Struct_02094654* noticeQueue) {
+    int boundaryShift = GetOBJCharBoundaryShift_0209378c(noticeQueue->unknown_3c8_7_);
+    unsigned int vramSize = GetOBJVRAMSize_020937f0(noticeQueue->unknown_3c8_7_);
+    if (vramSize) {
+        unsigned int tileIndex = (vramSize - 0xa00) >> boundaryShift;
+        int tilesPerFrame = 0x80 >> boundaryShift;
+        int signalStrength = GetWirelessSignalStrength_020d4ac8();
+        Struct_02094654_2* oamEntry = func_02093704(noticeQueue->unknown_3c8_7_);
+        tileIndex += signalStrength * tilesPerFrame;
+        func_020946f8(oamEntry, 0, 0, 0, 0, 0, 0, 0x40000000, 0, tileIndex, 15, 0);
     }
 }

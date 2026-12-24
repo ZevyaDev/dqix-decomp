@@ -23,7 +23,7 @@ struct Struct_ov024_021e303c {
 union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; };
 
 extern "C" int func_0208830c(unsigned char*);
-extern "C" int func_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
+extern "C" int SelectSleepMessage_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int, int, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, Struct_ov024_021e2bd0_6*, int);
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
@@ -49,7 +49,7 @@ extern "C" ARM unsigned long long func_ov024_021e33a4(Struct_ov024_021e2bd0_3* a
         var2 *= (float)((Struct_ov024_021e2bd0_4*)var0->currentStats_)->unknown_47_ / 100.0f;
     }
     if ((float)var1 >= var2) return 0;
-    int var4 = func_ov024_021e929c((Struct_ov024_021dbd84_6*)arg0, arg2, 1);
+    int var4 = SelectSleepMessage_ov024_021e929c((Struct_ov024_021dbd84_6*)arg0, arg2, 1);
     Struct_ov024_021e2bd0_6 var5;
     var5.unknown_0_ = 0;
     var5.unknown_4_ = 0;

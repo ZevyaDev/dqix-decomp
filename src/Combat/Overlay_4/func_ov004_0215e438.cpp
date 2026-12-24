@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
-// USA: func_ov004_0215e438
-extern "C" ARM void* func_ov004_0215e438(void* arg0, int arg1) {
-    void* var0 = *(void**)((char*)arg0 + 0x40);
-    void* var1 = NULL;
-    if (var0 != NULL) {
-        unsigned short var2 = *(unsigned short*)((char*)arg0 + 0x4e);
-        if ((unsigned int)arg1 < var2) {
-            var1 = (char*)var0 + arg1 * 0x28;
+// USA: GetSpriteSetMetatile_ov004_0215e438
+extern "C" ARM void* GetSpriteSetMetatile_ov004_0215e438(void* spriteSet, int metatileIndex) {
+    void* metatiles = *(void**)((char*)spriteSet + 0x40);
+    void* metatile = NULL;
+    if (metatiles != NULL) {
+        unsigned short metatileCount = *(unsigned short*)((char*)spriteSet + 0x4e);
+        if ((unsigned int)metatileIndex < metatileCount) {
+            metatile = (char*)metatiles + metatileIndex * 0x28;
         }
     }
-    return var1;
+    return metatile;
 }

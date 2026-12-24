@@ -83,7 +83,7 @@ extern "C" Struct_ov017_021ac3b0_4* func_0205ec34();
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void AppendText_02042058(char*, const char*);
 extern "C" char* GetFacilityTags_0206f504();
-extern "C" void func_0206f510(char*);
+extern "C" void ClearFacilityTags_0206f510(char*);
 extern "C" void func_0206f550(char*, char*, char*);
 extern "C" int GetAlchemyRecipeStates_020ac2d4(int, void*, Struct_ov017_021ac3b0*, int);
 extern "C" void SetAlchemyRecipeStates_020ac104(int, Struct_ov017_021ac3b0*, int);
@@ -190,7 +190,7 @@ extern "C" ARM void UpdateBookshelfTask_ov017_021ac3b0(Struct_ov017_021ac3b0_2* 
 #endif
         if (strlen(workBuffer) >= Enum_ov017_021ac3b0_2400) workBuffer[Enum_ov017_021ac3b0_2400 - 1] = 0;
         char* facilityTags = GetFacilityTags_0206f504();
-        func_0206f510(facilityTags); func_0206f550(facilityTags, workBuffer, textBuffer);
+        ClearFacilityTags_0206f510(facilityTags); func_0206f550(facilityTags, workBuffer, textBuffer);
 #if defined(jpn)
         StartMessage_0204500c(messageWindow, textBuffer, 0);
 #else

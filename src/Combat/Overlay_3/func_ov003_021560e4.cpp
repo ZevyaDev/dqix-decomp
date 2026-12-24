@@ -37,7 +37,7 @@ extern "C" {
 void ColorEffect_ConfigureAlphaBlend(int, int, int, int, int);
 int GetProtagonistObjectIndex_020100a8(void*);
 int func_0206dfb0(void*, void*, int);
-void func_ov023_021e20c0(void*);
+void ResetLayout_ov023_021e20c0(void*);
 void SetTextWindowBuffers_0204c7a8(void*, void*, int, int);
 void ClearMenuLayoutBGScreenData_0207fcb8(void*);
 void SetMenuLayoutWindowPosition_020807fc(void*, int, int, int);
@@ -337,7 +337,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
             if (fileData) {
                 char* allocators = (char*)abbey->pAllocators_0_;
                 _ZN13SafeAllocator5ResetEv(allocators + 0x50);
-                func_ov023_021e20c0(abbey->layout_114_);
+                ResetLayout_ov023_021e20c0(abbey->layout_114_);
                 LoadLayout_ov023_021e20f0(abbey->layout_114_, allocators + 0x50, fileData, fileSize);
             }
             backgroundLoader->RemoveTask(abbey->taskID_1d0_);

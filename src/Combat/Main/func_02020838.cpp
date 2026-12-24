@@ -9,8 +9,8 @@ extern "C" int DisableSubBGVRAMBanks(void);
 extern "C" void SetSubBGMode_020c3984(unsigned int bgMode);
 extern "C" void MapVRAMBanksToSubObj(unsigned short value);
 extern "C" void MapVRAMBanksToSubBG(int);
-extern "C" void func_02020968(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_0202099c(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetBG0SubControl_02020968(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
+extern "C" void SetBG1SubControl_0202099c(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 
 // USA: func_02020838
 extern "C" ARM void func_02020838(Struct_02020554* arg0) {
@@ -24,12 +24,12 @@ extern "C" ARM void func_02020838(Struct_02020554* arg0) {
 
     if (var1->unknown_c_low_ == 0) {
         *var0 = (*var0 & ~0x1f00) | 0x1100;
-        func_02020968(0, 0, 0xf, 0, 0);
-        func_0202099c(0, 0, 0x10, 0, 0);
+        SetBG0SubControl_02020968(0, 0, 0xf, 0, 0);
+        SetBG1SubControl_0202099c(0, 0, 0x10, 0, 0);
     } else {
         *var0 = (*var0 & ~0x1f00) | 0x1300;
-        func_02020968(1, 0, 0xe, 0, 0);
-        func_0202099c(0, 0, 0xd, 0, 0);
+        SetBG0SubControl_02020968(1, 0, 0xe, 0, 0);
+        SetBG1SubControl_0202099c(0, 0, 0xd, 0, 0);
     }
 
     MapVRAMBanksToSubObj(0x100);

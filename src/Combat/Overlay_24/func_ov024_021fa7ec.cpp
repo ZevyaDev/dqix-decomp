@@ -141,10 +141,10 @@ struct ModifiableCombatStats_02088660;
 extern "C" int HasFource_02088660(ModifiableCombatStats_02088660*);
 extern "C" float func_02085968(char*);
 extern "C" float func_02085818(unsigned char* arg0);
-extern "C" float func_02085a10(char*);
+extern "C" float GetWeaponBugDamageMultiplier_02085a10(char*);
 struct Struct_02085a48;
 extern "C" float func_02085a48(Struct_02085a48*);
-extern "C" float func_020859d8(char*);
+extern "C" float GetWeaponPlantDamageMultiplier_020859d8(char*);
 extern "C" float func_020859a0(char*);
 extern "C" float func_02085930(char*);
 extern "C" float func_02085850(unsigned char* arg0);
@@ -259,13 +259,13 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
             damageMultiplier = damageMultiplier * func_02085818(member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 3, 0)) {
-            damageMultiplier = damageMultiplier * func_02085a10((char*)member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponBugDamageMultiplier_02085a10((char*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 4, 0)) {
             damageMultiplier = damageMultiplier * func_02085a48((Struct_02085a48*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 5, 0)) {
-            damageMultiplier = damageMultiplier * func_020859d8((char*)member->pPartyMemberData_150_);
+            damageMultiplier = damageMultiplier * GetWeaponPlantDamageMultiplier_020859d8((char*)member->pPartyMemberData_150_);
         }
         if (HasEnemyTrait_ov000_02156068(tacticAI->pBattle_0_, combatantIndex, 6, 0)) {
             damageMultiplier = damageMultiplier * func_020859a0((char*)member->pPartyMemberData_150_);

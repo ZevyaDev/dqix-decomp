@@ -15,7 +15,7 @@ struct BGImage_02020fc4_3;
 extern "C" void func_0203bb1c(struct Struct_02020fc4* arg0);
 extern "C" void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4);
 extern "C" void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y);
-extern "C" int func_0203b784(int* arg0, int arg1, int arg2, int arg3, unsigned int arg4, unsigned int arg5);
+extern "C" int AppendBGCharacterData_0203b784(int* bgVRAMManager, int isSubScreen, int bgIndex, int characterData, unsigned int size, unsigned int tileCount);
 extern "C" void* GetBGVRAMManager_0203b628(void);
 
 struct Struct_02020fc4_4 {
@@ -60,7 +60,7 @@ extern "C" ARM void func_02020fc4(struct Struct_02020fc4_4* arg0, Type_02020fc4 
         int var6[8];
         arg0->unknown_74_ = arg0->unknown_78_ * arg0->unknown_79_ + arg0->unknown_8c_;
         memset(var6, 0, 0x20);
-        func_0203b784(var1, 1, 0, (int)var6, 0x20, 1);
+        AppendBGCharacterData_0203b784(var1, 1, 0, (int)var6, 0x20, 1);
     }
 
     BackgroundLoader::GetInstance()->RemoveTask(IS_JPN ? (int)arg1 : *(int*)arg1);

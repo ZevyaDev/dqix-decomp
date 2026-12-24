@@ -285,7 +285,7 @@ extern "C" int func_020d2ff0(const char*);
 extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" struct Struct_ov004_0215f0c0_10* FindMenuObject_ov004_0215e47c(void* menu, int id);
 extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
-extern "C" struct Struct_ov004_0215f0c0_8* func_ov004_0215e438(void* arg0, int arg1);
+extern "C" struct Struct_ov004_0215f0c0_8* GetSpriteSetMetatile_ov004_0215e438(void* spriteSet, int metatileIndex);
 extern "C" int GetHaloObject_ov017_021bdbcc(void* gameResources);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
@@ -333,7 +333,7 @@ extern "C" ARM void func_ov004_0215f0c0(void* arg0) {
             if (var9 >= 0) {
                 struct Struct_ov004_0215f0c0_4* var10 = (struct Struct_ov004_0215f0c0_4*)GameState::GetInstance()->GetPartyMemberByIndex(var9);
                 if (var8 != 0 && var10 != 0) {
-                    struct Struct_ov004_0215f0c0_8* var11 = func_ov004_0215e438(var8, 0);
+                    struct Struct_ov004_0215f0c0_8* var11 = GetSpriteSetMetatile_ov004_0215e438(var8, 0);
                     struct Struct_ov004_0215f0c0_7* var12;
                     if (var11 != 0 && (var12 = var11->unknown_8_) != 0) {
                         var7 = var10->unknown_150_->unknown_950_;
@@ -814,7 +814,7 @@ extern "C" ARM int func_ov004_0215f770(void* arg0) {
         void* var30 = FindMenuObjectById_ov023_021f6880(var29, 0x1f4);
         if (var28 != 0 && var30 != 0) {
             var28->unknown_24_ = 0x7e;
-            unsigned short* var31 = (unsigned short*)func_ov004_0215e438(GetMenuObjectSpriteSet_ov023_021fad18(var30), var28->unknown_22_);
+            unsigned short* var31 = (unsigned short*)GetSpriteSetMetatile_ov004_0215e438(GetMenuObjectSpriteSet_ov023_021fad18(var30), var28->unknown_22_);
             ReserveOBJIndices_ov023_021f6bec(var29, 0, var28->unknown_24_, *var31);
         }
     }

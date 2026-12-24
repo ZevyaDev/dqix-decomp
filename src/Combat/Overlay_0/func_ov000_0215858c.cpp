@@ -75,7 +75,7 @@ void UpdateCombatantAgility(int random, int combatantId);
 void UpdateCombatantCharm(int random, int combatantId);
 void UpdateCombatantMagicalMight(int random, int combatantId);
 void UpdateCombatantMagicalMending(int random, int combatantId);
-extern "C" int func_ov000_02156b20(GameObject* arg0);
+extern "C" int IsDazzled_ov000_02156b20(GameObject* combatant);
 extern "C" void ClearDazzle_02088874(unsigned char* arg0);
 extern "C" int func_ov000_0215985c(GameObject* arg0);
 extern "C" void ClearSpellcastingBlock_020888c4(unsigned char* stats);
@@ -191,7 +191,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_02156b20(combatant) != 0 && stats->dazzleWearOffCount_82_ != 0) {
+    if (IsDazzled_ov000_02156b20(combatant) != 0 && stats->dazzleWearOffCount_82_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;

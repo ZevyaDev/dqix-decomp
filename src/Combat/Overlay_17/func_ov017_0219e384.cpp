@@ -351,7 +351,7 @@ struct Struct_0201bdac_4;
 extern "C" int func_02086b98(Struct_0201bdac_4*);
 struct Struct_0209caa0;
 extern "C" void SetMusicVolumeHalved_0209caa0(Struct_0209caa0*, int);
-extern "C" void func_02064b98(unsigned char*, int);
+extern "C" void RestoreStoryProgressForZone_02064b98(unsigned char*, int);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 struct Struct_0208f3a8;
@@ -405,7 +405,7 @@ extern "C" void func_020ae53c(int arg0);
 extern "C" void func_020a8740(void);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char*);
 extern "C" void func_ov017_021a3338(void* arg0);
-extern "C" void func_ov017_021a65c4(void* arg0, unsigned char arg1, int arg2);
+extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void func_ov017_021d2ad0(short, int, int, int, unsigned char);
@@ -830,7 +830,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			}
 		}
 		SetMusicVolumeHalved_0209caa0((Struct_0209caa0*)&gMusicManager_02109bf4, ((unsigned int)currentMap[0xd] << 24) >> 31);
-		func_02064b98((unsigned char*)flagManager, *(unsigned short*)currentMap);
+		RestoreStoryProgressForZone_02064b98((unsigned char*)flagManager, *(unsigned short*)currentMap);
 		ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x200000);
 		if (zoneEntry->isSetupSkipped_a_ == 0) {
 			func_0208f3a8((Struct_0208f3a8*)itemSpotMarkers);
@@ -996,7 +996,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		int i;
 
 		if (zoneEntry->unknown_69_ != 0 && IsTypeInQueue_02046b60((Queue_02038598_5*)queue, 0x3d) == 0) {
-			func_ov017_021a65c4(gameResources, 1, 0);
+			QueueArrivalEffectTask_ov017_021a65c4(gameResources, 1, 0);
 		}
 		isMainScreenFadedIn = 1;
 		isPlayerControlEnabled = 1;

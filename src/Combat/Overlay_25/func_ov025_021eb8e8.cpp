@@ -31,7 +31,7 @@ extern "C" void func_ov000_02162dc4(void* arg0, GameObject* arg1, GameObject* ar
                                     int arg4, int arg5, unsigned long long arg6, int arg7);
 extern "C" Struct_ov025_021eb8e8* func_ov025_021dafd0(char* arg0, int arg1);
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(Struct_ov025_021eb8e8* panel);
-extern "C" void func_ov000_0216ff20(char*, unsigned char);
+extern "C" void SetPartyMemberPanelInactiveCause_ov000_0216ff20(char*, unsigned char);
 extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
 extern "C" int func_0204a0f8(unsigned char* arg0);
 extern "C" void func_0204a0e0(unsigned char* arg0);
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov025_021eb8e8(Struct_ov025_021eb8e8_2* arg0) {
             if (var10 != 0) {
                 var10->unknown_28_ = var9;
                 SendPartyMemberPanelStats_ov000_0217616c(var10);
-                func_ov000_0216ff20((char*)var10, var8->unknown_1d_);
+                SetPartyMemberPanelInactiveCause_ov000_0216ff20((char*)var10, var8->unknown_1d_);
                 var10->unknown_2f_ = var8->unknown_1e_;
             }
             func_0204a00c((unsigned char*)var7, 0);

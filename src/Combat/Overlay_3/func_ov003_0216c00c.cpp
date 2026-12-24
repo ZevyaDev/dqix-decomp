@@ -55,7 +55,7 @@ extern "C" int GetMessageChoice_020457e0(char* window);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
-extern "C" void func_ov003_02170d38(char*);
+extern "C" void StopCanvassingWireless_ov003_02170d38(char*);
 class Struct_ov003_0216c00c;
 extern "C" int func_ov003_021714a0(Struct_ov003_0216c00c* arg0);
 extern "C" void func_ov003_02173c40(char* arg0);
@@ -371,7 +371,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(unsigned char*)(reception + 0x1000 + 0x27e) = *(unsigned char*)(reception + 0xe70);
         int var20 = *(unsigned char*)(reception + 0xd97);
         *(unsigned char*)(reception + 0x1000 + 0x27d) = *(unsigned char*)(reception + 0xe62);
-        func_ov003_02170d38(reception + 0x368 + 0x400);
+        StopCanvassingWireless_ov003_02170d38(reception + 0x368 + 0x400);
         func_ov003_02173d40(reception + 0xda0);
         void* var21 = ((SafeAllocator*)(reception + 0x164 + 0x1000))->GetSignedAllocator();
         if (var21 != 0) {
@@ -882,7 +882,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         *(unsigned char*)(reception + 0x1000 + 0x3ee) = *(unsigned char*)(reception + 0xff0);
         int hasLegacyBossMap = *(unsigned char*)(reception + 0xf13);
         *(unsigned char*)(reception + 0x1000 + 0x3ed) = *(unsigned char*)(reception + 0xfe0);
-        func_ov003_02170d38(reception + 0x7e0);
+        StopCanvassingWireless_ov003_02170d38(reception + 0x7e0);
         func_ov003_02173d40(reception + 0x31c + 0xc00);
         void* block = ((SafeAllocator*)(reception + 0x2d4 + 0x1000))->GetSignedAllocator();
         if (block != 0) {

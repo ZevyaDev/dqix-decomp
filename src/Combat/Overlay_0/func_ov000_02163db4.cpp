@@ -53,7 +53,7 @@ extern "C" void SwitchFieldToBattle_ov000_021643d4(void*);
 extern "C" void func_ov000_02164fac(void*);
 extern "C" void func_ov000_02165490(void*);
 extern "C" void func_ov000_02166880(unsigned char*);
-extern "C" void func_ov000_02166978(void*);
+extern "C" void LoadBattleSceneUI_ov000_02166978(void*);
 extern "C" void LoadSoundEffectSet_0205ea20(void*, int);
 extern "C" void func_ov017_021c812c(int, int);
 extern "C" void func_ov017_021c8398(int, int);
@@ -138,7 +138,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
     UpdateLidSleep_02012de8();
     func_ov000_02166880((unsigned char*)battleScene);
     UpdateLidSleep_02012de8();
-    func_ov000_02166978(battleScene);
+    LoadBattleSceneUI_ov000_02166978(battleScene);
     UpdateLidSleep_02012de8();
     LoadSoundEffectSet_0205ea20(&gSoundEffectManager_02108760, 0x65);
     REG_DISPLAY_CONTROL = (REG_DISPLAY_CONTROL & ~0x1f00) | 0x1100;

@@ -103,7 +103,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 
 extern "C" void func_ov017_021c16a8(unsigned char* arg0);
 
-extern "C" void func_ov017_021b65e0(void* arg0, int arg1);
+extern "C" void QueuePattyMenuTask_ov017_021b65e0(void* gameResources, int isPavo);
 
 struct MenuTask_0206f81c_2;
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
@@ -513,7 +513,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                 struct Queue_020469f8* var76 = *(struct Queue_020469f8**)((char*)var74 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
                 switch (var75) {
                 case 2:
-                    func_ov017_021b65e0(var74, 1);
+                    QueuePattyMenuTask_ov017_021b65e0(var74, 1);
                     break;
                 case 6:
                     ((struct Struct_0206f81c_10*)((char*)gameState + REGION_VALUE(0xc, 0x26c)))->unknown_5d0c_.unknown_0_0_ |= 0x20;

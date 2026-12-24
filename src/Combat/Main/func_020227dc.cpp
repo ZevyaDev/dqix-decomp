@@ -17,12 +17,12 @@ extern "C" char* func_0203bd08(void);
 extern "C" ARM void* GetBGVRAMManager_0203b628(void);
 
 extern "C" void func_02021428(void* arg0, int arg1);
-extern "C" void func_020209d0(void* arg0);
+extern "C" void SetUpSubScreenBackgrounds_020209d0(void* arg0);
 extern "C" void func_0203b66c(char* arg0);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 
-extern "C" int func_0203b784(int* arg0, int arg1, int arg2, int arg3, unsigned int arg4, unsigned int arg5);
+extern "C" int AppendBGCharacterData_0203b784(int* bgVRAMManager, int isSubScreen, int bgIndex, int characterData, unsigned int size, unsigned int tileCount);
 extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 
@@ -118,7 +118,7 @@ extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
     if (IsBrightnessWithinValidRange((GameResources*)var2, true) != 0) return;
 
     ResetSubScreenDisplay_02020720(arg0);
-    func_020209d0(arg0);
+    SetUpSubScreenBackgrounds_020209d0(arg0);
     func_0203b66c((char*)var4);
     var6->Reset();
     func_0203bd78(var3);
@@ -126,7 +126,7 @@ extern "C" ARM void func_020227dc(Struct_02020554* arg0) {
 
     char var7[0x20];
     memset(var7, 0, 0x20);
-    func_0203b784((int*)var4, 1, 1, (int)var7, 0x20, 1);
+    AppendBGCharacterData_0203b784((int*)var4, 1, 1, (int)var7, 0x20, 1);
     FillBGScreenBuffer_0203b718(var4, 1, 0, 0);
     FillBGScreenBuffer_0203b718(var4, 1, 1, 0);
     UploadBGScreenBuffers_0203ba74(var4);

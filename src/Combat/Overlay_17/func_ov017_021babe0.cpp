@@ -2,8 +2,8 @@
 
 extern "C" void CopyChurchWindowsToVRAM_ov003_02159100(void*);
 
-// USA: func_ov017_021babe0
-extern "C" ARM void func_ov017_021babe0(void* arg0) {
-    void* var0 = *(void**)((char*)arg0 + 0x1c);
-    if (var0) CopyChurchWindowsToVRAM_ov003_02159100(var0);
+// USA: CopyChurchTaskToVRAM_ov017_021babe0
+extern "C" ARM void CopyChurchTaskToVRAM_ov017_021babe0(void* task) {
+    void* church = *(void**)((char*)task + 0x1c);
+    if (church) CopyChurchWindowsToVRAM_ov003_02159100(church);
 }

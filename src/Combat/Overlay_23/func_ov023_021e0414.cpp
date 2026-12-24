@@ -10,7 +10,7 @@ struct Struct_ov023_021e0414 {
 };
 extern "C" Struct_ov023_021e0414* FindItemData_020dedd0(struct ItemTable_0201099c_10*, int);
 
-extern "C" void func_ov023_021e20c0(void*);
+extern "C" void ResetLayout_ov023_021e20c0(void*);
 
 
 extern int data_ov023_021fdc4c;
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov023_021e0414(struct Struct_ov023_021e0414_2* arg0) {
         signed char var4 = (var3 != 0);
         signed char var5 = arg0->unknown_79a_;
         if (var5 != var4) {
-            func_ov023_021e20c0((char*)arg0 + 0xcc);
+            ResetLayout_ov023_021e20c0((char*)arg0 + 0xcc);
             var1 = arg0->unknown_4c_;
             unsigned int var6 = var1->unknown_8_0_;
             int var7 = (var6 <= 7);

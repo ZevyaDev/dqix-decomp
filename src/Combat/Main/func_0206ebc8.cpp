@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_0206ebc8
-extern "C" ARM void* func_0206ebc8(void* arg0) {
-    return memset(arg0, 0, 0x80);
+// USA: ClearMapTalkCounts_0206ebc8
+extern "C" ARM void* ClearMapTalkCounts_0206ebc8(void* talkCounts) {
+    return memset(talkCounts, 0, 0x80);
 }

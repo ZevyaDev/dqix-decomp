@@ -26,7 +26,7 @@ extern "C" unsigned char* func_0208a9b4(void);
 extern "C" void func_0208b4c0(unsigned char* arg0);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
 extern "C" void func_ov000_021750e4(void* arg0);
-extern "C" void func_ov000_021760d4(void* arg0);
+extern "C" void RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(void* battleUI);
 
 struct Struct_ov000_021640dc {
     unsigned char unknown_0_;
@@ -129,6 +129,6 @@ extern "C" ARM void func_ov000_021640dc(struct Struct_ov000_021640dc_4* arg0) {
     arg0->unknown_3760_.unknown_20_ = arg0->unknown_2a0_->unknown_c_;
     arg0->unknown_3760_.unknown_1b_ = arg0->unknown_2a0_->unknown_2a_;
     func_ov000_021750e4(&arg0->unknown_3760_);
-    func_ov000_021760d4(&arg0->unknown_3760_);
+    RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(&arg0->unknown_3760_);
     ClearFlags00(var1, 0x10);
 }

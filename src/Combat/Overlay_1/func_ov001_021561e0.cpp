@@ -59,7 +59,7 @@ extern "C" void func_ov027_021d8c20(void*);
 extern "C" void func_ov001_0215aaa8(int, int);
 extern "C" void func_ov001_02154974(void*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
-extern "C" void func_ov001_0215aa5c();
+extern "C" void DestroyScriptAllocators_ov001_0215aa5c();
 extern "C" void* GetZone3D_02012fe4();
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char*, unsigned int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
@@ -109,7 +109,7 @@ extern "C" ARM int func_ov001_021561e0(Struct_ov001_021561e0_4* arg0) {
             arg0->unknown_7c_.Destroy();
             func_02012da4(&gMainHeap_02114e20, var5);
         }
-        func_ov001_0215aa5c();
+        DestroyScriptAllocators_ov001_0215aa5c();
     }
     Zone3D* var6 = (Zone3D*)GetZone3D_02012fe4();
     Struct_020134e0::Struct_02018300* var7 = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&var6->substruct_6c_, 2);

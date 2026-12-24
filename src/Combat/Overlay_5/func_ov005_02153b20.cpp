@@ -15,14 +15,14 @@ struct Struct_ov005_02153954 {
     Struct_ov005_02155d6c unknown_d84_;
 };
 
-// USA: func_ov005_02153b20
-extern "C" ARM void func_ov005_02153b20(Struct_ov005_02153954* arg0) {
-    for (int var0 = 0; var0 < 24; var0++) {
-        ((TextureArena*)(&arg0->unknown_304_[var0]))->Initialize(0x120, 0x20);
-        ((TextureArena*)((struct TextureVRAMArea_0203d028*)&arg0->unknown_304_[var0]))->Reset();
+// USA: InitEquipMenuUITextureArenas_ov005_02153b20
+extern "C" ARM void InitEquipMenuUITextureArenas_ov005_02153b20(Struct_ov005_02153954* equipMenuUI) {
+    for (int i = 0; i < 24; i++) {
+        ((TextureArena*)(&equipMenuUI->unknown_304_[i]))->Initialize(0x120, 0x20);
+        ((TextureArena*)((struct TextureVRAMArea_0203d028*)&equipMenuUI->unknown_304_[i]))->Reset();
     }
-    ((TextureArena*)(&arg0->unknown_d84_))->Initialize(0x120, 0x20);
-    ((TextureArena*)((struct TextureVRAMArea_0203d028*)&arg0->unknown_d84_))->Reset();
-    ((TextureArena*)(&arg0->unknown_294_))->Initialize(0x3000, 0x400);
-    ((TextureArena*)((struct TextureVRAMArea_0203d028*)&arg0->unknown_294_))->Reset();
+    ((TextureArena*)(&equipMenuUI->unknown_d84_))->Initialize(0x120, 0x20);
+    ((TextureArena*)((struct TextureVRAMArea_0203d028*)&equipMenuUI->unknown_d84_))->Reset();
+    ((TextureArena*)(&equipMenuUI->unknown_294_))->Initialize(0x3000, 0x400);
+    ((TextureArena*)((struct TextureVRAMArea_0203d028*)&equipMenuUI->unknown_294_))->Reset();
 }

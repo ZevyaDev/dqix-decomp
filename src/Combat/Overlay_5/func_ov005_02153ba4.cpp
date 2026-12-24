@@ -156,7 +156,7 @@ extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" void SaveMainBGControl_02074af4(void* save);
 extern "C" char* GetZone3D_02012fe4();
 extern "C" short GetZoneClearColor_0201e830(ZoneFeatures_0201e830* zoneFeatures);
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void InitItemInfoPanel_ov023_021dc134(void* panel, int itemId, int isEmbedded);
@@ -197,7 +197,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     arg0->unknown_df4_ = NULL;
     ((StringList*)((StringTable_0201099c_14*)arg0->unknown_df8_))->Reset();
     arg0->unknown_e10_ = NULL;
-    func_ov023_021e20c0(arg0->unknown_e18_);
+    ResetLayout_ov023_021e20c0(arg0->unknown_e18_);
     arg0->unknown_e64_ = NULL;
     arg0->unknown_e68_ = 0;
     ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_e84_[0]))->Reset();

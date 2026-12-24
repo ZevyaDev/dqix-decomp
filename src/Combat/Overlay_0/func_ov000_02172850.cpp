@@ -9,8 +9,8 @@
 #include "Memory/SafeAllocator.h"
 
 extern "C" void MapVRAMBanksToSubBG(int);
-extern "C" void func_ov000_02172944(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov000_02172978(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetBG0SubControl_ov000_02172944(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
+extern "C" void SetBG1SubControl_ov000_02172978(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 extern "C" void MapVRAMBanksToSubObj(unsigned short value);
 
 struct Struct_ov000_02172850 {
@@ -33,8 +33,8 @@ extern "C" ARM void func_ov000_02172850(char* arg0) {
 
     struct Struct_ov000_02172850* var2 = (struct Struct_ov000_02172850*)(arg0 + 0x180);
     struct Struct_ov000_02172850* var3 = (struct Struct_ov000_02172850*)(arg0 + 0x182);
-    func_ov000_02172944(var2->unknown_1_6_, var2->unknown_0_7_, var2->unknown_1_0_, var2->unknown_0_2_, var3->unknown_1_5_);
-    func_ov000_02172978(var3->unknown_1_6_, var3->unknown_0_7_, var3->unknown_1_0_, var3->unknown_0_2_, var3->unknown_1_5_);
+    SetBG0SubControl_ov000_02172944(var2->unknown_1_6_, var2->unknown_0_7_, var2->unknown_1_0_, var2->unknown_0_2_, var3->unknown_1_5_);
+    SetBG1SubControl_ov000_02172978(var3->unknown_1_6_, var3->unknown_0_7_, var3->unknown_1_0_, var3->unknown_0_2_, var3->unknown_1_5_);
 
     unsigned short* var4 = (unsigned short*)0x4001008;
     var4[0] = (var4[0] & ~3) | var2->unknown_0_0_;

@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02039830
-extern "C" ARM void func_02039830(void* arg0) {
+// USA: ApplyPlayerControlRequest_02039830
+extern "C" ARM void ApplyPlayerControlRequest_02039830(void* object) {
 #if defined(jpn)
-    *(unsigned char*)((char*)arg0 + 0x246) = *(unsigned char*)((char*)arg0 + 0x247);
+    *(unsigned char*)((char*)object + 0x246) = *(unsigned char*)((char*)object + 0x247);
 #else
-    *(unsigned char*)((char*)arg0 + 0x252) = *(unsigned char*)((char*)arg0 + 0x253);
+    *(unsigned char*)((char*)object + 0x252) = *(unsigned char*)((char*)object + 0x253);
 #endif
 }

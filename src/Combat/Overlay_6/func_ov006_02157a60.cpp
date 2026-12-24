@@ -31,7 +31,7 @@ extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" void func_ov006_021536e0(Struct_ov006_021536e0*);
 extern "C" void InitKeyRepeat_02081ee4(KeyRepeat_02081ee4*, RepeatedKey_02081ee4_2*);
-extern "C" void func_ov023_021e20c0(void*);
+extern "C" void ResetLayout_ov023_021e20c0(void*);
 extern "C" void ResetAlchemyRecipeList_02071be8(Struct_02071be8*);
 extern "C" void func_ov006_02157c78(Struct_ov006_02157a60_2*);
 
@@ -186,7 +186,7 @@ extern "C" ARM void func_ov006_02157a60(KrakPotMenu_ov006_02157a60* arg0)
     func_ov006_021536e0((Struct_ov006_021536e0*)arg0->unknown_74_);
     InitKeyRepeat_02081ee4((KeyRepeat_02081ee4*)arg0->unknown_9c_, (RepeatedKey_02081ee4_2*)&arg0->repeatedKey_a8_);
     ((OBJSpriteSet*)((char*)arg0->spriteSet_ac_))->Reset();
-    func_ov023_021e20c0(arg0->unknown_100_);
+    ResetLayout_ov023_021e20c0(arg0->unknown_100_);
     ResetAlchemyRecipeList_02071be8((Struct_02071be8*)arg0->unknown_14c_);
     ((StringList*)((StringTable_0201099c_14*)arg0->stringList_158_))->Reset();
     for (unsigned char var1 = 0; var1 < 4; var1++)

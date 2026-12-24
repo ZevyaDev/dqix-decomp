@@ -67,7 +67,7 @@ struct BGLayer_02020cb8_2;
 extern "C" void InitTextWindow_0204c684(void*);
 struct TextWindow_0204c7a8;
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8*, SafeAllocator*, int, unsigned int);
-extern "C" void func_ov023_021e20c0(void*);
+extern "C" void ResetLayout_ov023_021e20c0(void*);
 extern "C" void LoadLayout_ov023_021e20f0(void*, void*, void*, unsigned int);
 extern "C" void* FindLayoutGroup_ov006_02157368(void*, int);
 extern "C" void InitNounTable_020e526c(void*);
@@ -86,8 +86,8 @@ extern "C" void func_ov006_02153744(void*, void*, void*, int);
 struct Struct_02071ffc_4;
 extern "C" void func_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
 extern "C" void func_ov006_02158cac(void*);
-extern "C" void func_ov006_02153c60(void*, int, unsigned short);
-extern "C" void func_ov006_0215373c(void*, void*);
+extern "C" void SetKrakPotRecipeStates_ov006_02153c60(void*, int, unsigned short);
+extern "C" void SetKrakPotRecipeList_ov006_0215373c(void*, void*);
 struct MenuLayout_02081164;
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164*, int, int);
 extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
@@ -318,7 +318,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
             if (scratch.pLayoutFileData_20_ != 0) {
                 void* allocators = krakPotMenu->unknown_c_;
                 ((SafeAllocator*)((char*)allocators + 0x78))->Reset();
-                func_ov023_021e20c0((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100));
+                ResetLayout_ov023_021e20c0((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100));
                 LoadLayout_ov023_021e20f0((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100), (char*)allocators + 0x78, scratch.pLayoutFileData_20_, scratch.layoutFileSize_1c_);
                 unsigned char* group = (unsigned char*)FindLayoutGroup_ov006_02157368((char*)krakPotMenu + REGIONAL_OFFSET(0xf8, 0x100), 1);
                 if (group != 0) {
@@ -444,8 +444,8 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* krak
         krakPotMenu->pFirstRecipe_2c_ = firstRecipe;
         krakPotMenu->pPageFirstRecipe_30_ = firstRecipe;
         func_ov006_02158cac(krakPotMenu);
-        func_ov006_02153c60((char*)krakPotMenu + REGIONAL_OFFSET(0x6c, 0x74), krakPotMenu->pRecipeStates_38_, 0x1d7);
-        func_ov006_0215373c((char*)krakPotMenu + REGIONAL_OFFSET(0x6c, 0x74), (char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c));
+        SetKrakPotRecipeStates_ov006_02153c60((char*)krakPotMenu + REGIONAL_OFFSET(0x6c, 0x74), krakPotMenu->pRecipeStates_38_, 0x1d7);
+        SetKrakPotRecipeList_ov006_0215373c((char*)krakPotMenu + REGIONAL_OFFSET(0x6c, 0x74), (char*)krakPotMenu + REGIONAL_OFFSET(0x140, 0x14c));
         if ((krakPotMenu->flags_394_ & 2) == 0) {
             SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)krakPotMenu->pMenuLayout_14_, 0, 1);
             SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)krakPotMenu->pMenuLayout_14_, 1, 1);

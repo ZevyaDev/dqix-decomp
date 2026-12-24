@@ -74,7 +74,7 @@ extern "C" void SetFollowerIndex_020546b4(void*, int);
 extern "C" void SetObject3DPositionFromVector_02059f38(Struct_02059cfc_2*, Struct_02059cfc_3*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void func_ov017_02191508(int, Struct_ov017_021c1e6c_7*);
-extern "C" void func_02039830(void*);
+extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(GameResources*);
 extern "C" int IsLocalWirelessGuest_0202c540(void*);
@@ -177,7 +177,7 @@ configureCombatant:
             }
             if (companionRecord->isPartyMember_10_3_) func_ov017_02191508(companionIndex, companionRecord);
             GameObject* currentLeader = gameState->GetUnknownGameObject();
-            if (currentLeader) func_02039830(currentLeader);
+            if (currentLeader) ApplyPlayerControlRequest_02039830(currentLeader);
             RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
             RebuildPartyOrders_ov017_02191234(gameResources);
             if (IsLocalWirelessGuest_0202c540(func_0202ae18())) LinkPartyFollowers_ov017_021907dc((int)gameResources, 0, 1, 1, 1);

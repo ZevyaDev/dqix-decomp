@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_020e3580(void);
+extern "C" void* GetJoinLock_020e3580(void);
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
@@ -17,7 +17,7 @@ struct Struct_ov017_021ced84 {
 
 // USA: func_ov017_021ced84
 extern "C" ARM void func_ov017_021ced84(int arg0, Struct_ov017_021ced84* arg1, int arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
-	unsigned char* var0 = (unsigned char*)func_020e3580();
+	unsigned char* var0 = (unsigned char*)GetJoinLock_020e3580();
 	signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
 	if (arg1->unknown_5_ != var1) {
 		return;

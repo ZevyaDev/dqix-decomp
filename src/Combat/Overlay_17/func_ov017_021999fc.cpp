@@ -10,8 +10,8 @@
 
 struct StringTable_0201099c_14;
 struct BGLayer_02020cb8_5;
-extern "C" int func_ov017_02199964(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" int func_ov017_021999b4(int arg0, int arg1, int arg2, int arg3);
+extern "C" int SetBG1Control_ov017_02199964(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
+extern "C" int SetBG2Control_ov017_021999b4(int screenSize, int colorMode, int screenBase, int characterBase);
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct Struct_ov017_02199684;
@@ -128,8 +128,8 @@ extern "C" ARM void func_ov017_021999fc(Struct_ov017_021999fc* arg0) {
             ((BGLayer*)((BGLayer_02020cb8_5*)var5))->SetOffset(0, 0);
         }
         DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
-        func_ov017_02199964(0, 0, 0x1d, 0, 0);
-        func_ov017_021999b4(0, 0, 0x1e, 0);
+        SetBG1Control_ov017_02199964(0, 0, 0x1d, 0, 0);
+        SetBG2Control_ov017_021999b4(0, 0, 0x1e, 0);
         ColorEffect_ConfigureAlphaBlend(0x04000050, 2, 1, 0xa, 6);
         arg0->unknown_407c_ = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov017_021d7423, NULL);
         arg0->unknown_4078_++;

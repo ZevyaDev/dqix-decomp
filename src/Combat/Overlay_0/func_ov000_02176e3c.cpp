@@ -26,7 +26,7 @@ extern "C" void func_ov000_021785fc(void*);
 extern "C" int func_ov000_0217542c(void*);
 extern "C" void func_ov000_02176498(void* arg0, int arg1);
 extern "C" void func_ov000_021788d8(void*, int, int);
-extern "C" void func_ov000_02178cbc(void* arg0, int arg1, int arg2);
+extern "C" void RefreshSpellListText_ov000_02178cbc(void* battleUI, int arg1, int arg2);
 extern "C" void func_ov000_02179128(void* arg0, int arg1, int arg2);
 extern "C" void func_ov000_021795e0(void* arg0, int arg1, int arg2);
 extern "C" void func_ov000_02179a14(void*, int, int);
@@ -86,7 +86,7 @@ extern "C" ARM void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov000_0217
         func_ov000_021788d8(battleUI, panel, enemyTargetCount);
         break;
     case 15:
-        func_ov000_02178cbc(battleUI, panelCount, enemyTargetCount);
+        RefreshSpellListText_ov000_02178cbc(battleUI, panelCount, enemyTargetCount);
         break;
     case 16:
         func_ov000_02179128(battleUI, panelCount, enemyTargetCount);

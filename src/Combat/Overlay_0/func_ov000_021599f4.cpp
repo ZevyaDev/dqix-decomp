@@ -6,10 +6,10 @@ struct Struct_ov000_02182efc { int unknown_0_; int unknown_4_; };
 struct ModifiableCombatStats_02088660;
 extern "C" int func_ov000_02156038(GameObject*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
-extern "C" int func_ov000_021543f4(GameObject*);
+extern "C" int IsConfused_ov000_021543f4(GameObject*);
 extern "C" int func_ov000_02156404(GameObject*);
 extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject*);
-extern "C" int func_ov000_02156b20(GameObject*);
+extern "C" int IsDazzled_ov000_02156b20(GameObject*);
 extern "C" int func_ov000_0215985c(GameObject*);
 extern "C" int IsReflecting_ov000_02159874(GameObject*);
 extern "C" int HasVanish_ov000_0215516c(GameObject*);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov000_021599f4(void*, int arg1) {
     unsigned char var3[3];
     var3[0] = func_ov000_02156038(var0);
     var3[1] = IsAsleep_020882f8((unsigned char*)var0->currentStats_);
-    var3[2] = func_ov000_021543f4(var0);
+    var3[2] = IsConfused_ov000_021543f4(var0);
     unsigned char* var4 = var3;
     int* var5 = data_ov000_02182a94;
     for (int var6 = 0; var6 < 3; var6++, var4++, var5++) {
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov000_021599f4(void*, int arg1) {
     unsigned char var7[26];
     var7[0] = func_ov000_02156404(var0);
     var7[1] = HasZeroMPCost_ov000_02153a8c(var0);
-    var7[2] = func_ov000_02156b20(var0);
+    var7[2] = IsDazzled_ov000_02156b20(var0);
     var7[3] = func_ov000_0215985c(var0);
     var7[4] = IsReflecting_ov000_02159874(var0);
     var7[5] = HasVanish_ov000_0215516c(var0);

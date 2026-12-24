@@ -38,7 +38,7 @@ extern "C" void func_020543ec(char*, char*);
 extern "C" void GetPartyMemberModelParts_02072afc(int, int*, short*);
 extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f81c*, int);
 extern "C" int func_02072e94(char*, int, int, ItemData_0206f81c_8*, ItemData_0206f81c_8*);
-extern "C" void func_02072d58(int, char*, char*);
+extern "C" void FormatPartyMemberAnimationNames_02072d58(int, char*, char*);
 #if defined(jpn)
 #define data_ov017_021d7a38 data_ov017_021d8188
 #define data_ov017_021d7ace data_ov017_021d8210
@@ -153,7 +153,7 @@ extern "C" ARM int func_ov017_021b38c8(Struct_ov017_021b38c8* arg0) {
         char var35[0x28];
         char var36[0x28];
         char var37[0x50];
-        func_02072d58(arg0->unknown_8_, var35, var36);
+        FormatPartyMemberAnimationNames_02072d58(arg0->unknown_8_, var35, var36);
         if (arg0->unknown_b_ & 4) {
             var35[0] = 'm';
             sprintf(var37, data_ov017_021d7ace, var35);

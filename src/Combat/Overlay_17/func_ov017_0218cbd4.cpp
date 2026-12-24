@@ -32,7 +32,7 @@ extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" EffectManager_020579b4* GetEffectManager_02057924();
 extern "C" void* GetBattleNumberPopups_02039e70();
 extern "C" void* GetNPCManager_0203cf4c();
-extern "C" void* func_02010768(void*);
+extern "C" void* GetZoneAndSavedCamera_02010768(void*);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" Struct_0214e34c* GetTimedMessageQueue_020d7a50();
 extern "C" void* GetWirelessLockTable_020e2ff8();
@@ -41,7 +41,7 @@ extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" int GetTitleState_0201201c(void*);
 void Stub(GameResources*);
 extern "C" void UpdateLocalWirelessPlayers_ov017_021941fc(GameResources*);
-extern "C" void func_02039830(void*);
+extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" void UpdateZone_02015438(void*);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int);
@@ -103,7 +103,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     unsigned int ticks = gameState->GetTickCount();
     Struct_0203dd20_2* npcManager = (Struct_0203dd20_2*)GetNPCManager_0203cf4c();
-    void** zoneAndSavedCamera = (void**)func_02010768(gameState);
+    void** zoneAndSavedCamera = (void**)GetZoneAndSavedCamera_02010768(gameState);
     MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
     Struct_0214e34c* timedMessageQueue = GetTimedMessageQueue_020d7a50();
     void* lockTable = GetWirelessLockTable_020e2ff8();
@@ -115,7 +115,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     Stub(gameResources);
     UpdateLocalWirelessPlayers_ov017_021941fc(gameResources);
     if (!isTitleScreen) {
-        func_02039830(currentLeader);
+        ApplyPlayerControlRequest_02039830(currentLeader);
         (*(Vector3i*)(gameResources->unknown_432c + 0x1c)) = currentLeader->obj3D_.position_;
     }
     ResetInteractionPrompt_ov017_0219a674(gameResources->unknown_36b4_);

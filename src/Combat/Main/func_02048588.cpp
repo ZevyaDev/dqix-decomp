@@ -10,26 +10,26 @@ struct Struct_02048588 {
     unsigned int unknown_13_4_ : 4;
 };
 
-// USA: func_02048588
-extern "C" ARM void func_02048588(unsigned char* arg0, unsigned char* arg1) {
-    _ZN8Object3D14ShallowCloneToEPS_(arg0);
-    *(int*)(arg1 + 0x148) = *(int*)(arg0 + 0xb0);
-    *(int*)(arg1 + 0x144) = *(int*)(arg0 + 0xac);
-    int* var0 = *(int**)(arg1 + 0x13c);
-    if (var0 != 0) {
-        *var0 = *(int*)(arg0 + 0xb4);
+// USA: CloneEnemyObject_02048588
+extern "C" ARM void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone) {
+    _ZN8Object3D14ShallowCloneToEPS_(sourceObject);
+    *(int*)(clone + 0x148) = *(int*)(sourceObject + 0xb0);
+    *(int*)(clone + 0x144) = *(int*)(sourceObject + 0xac);
+    int* battleState = *(int**)(clone + 0x13c);
+    if (battleState != 0) {
+        *battleState = *(int*)(sourceObject + 0xb4);
     }
-    *(int*)(arg1 + 0x134) = *(int*)(arg0 + 0xb0) + 0x2c;
-    if (((Object3D*)arg0)->GetFlags() & 0x20000000) {
-        ((Object3D*)arg1)->EnableFlag(0x20000000);
+    *(int*)(clone + 0x134) = *(int*)(sourceObject + 0xb0) + 0x2c;
+    if (((Object3D*)sourceObject)->GetFlags() & 0x20000000) {
+        ((Object3D*)clone)->EnableFlag(0x20000000);
     }
-    Struct_02048588* var1 = *(Struct_02048588**)(arg0 + 0xb0);
-    unsigned int var2 = var1->unknown_13_3_;
+    Struct_02048588* battleData = *(Struct_02048588**)(sourceObject + 0xb0);
+    unsigned int var2 = battleData->unknown_13_3_;
     if (var2) {
-        *(arg1 + 0xc2) &= ~0x10;
+        *(clone + 0xc2) &= ~0x10;
     } else {
-        *(arg1 + 0xc2) |= 0x10;
+        *(clone + 0xc2) |= 0x10;
     }
-    void* var3 = *(void**)(arg0 + 0xac);
-    *(short*)(arg1 + 0x18e) = *(short*)((char*)var3 + 0x12);
+    void* monsterData = *(void**)(sourceObject + 0xac);
+    *(short*)(clone + 0x18e) = *(short*)((char*)monsterData + 0x12);
 }

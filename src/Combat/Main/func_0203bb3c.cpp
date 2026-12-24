@@ -5,7 +5,7 @@
 
 extern "C" void LoadToMainBGStandardPalette(int src, int dstOffset, unsigned int size);
 extern "C" void LoadToSubBGStandardPalette(int src, int dstOffset, unsigned int size);
-extern "C" int func_0203b784(int* arg0, int arg1, int arg2, int arg3, unsigned int arg4, unsigned int arg5);
+extern "C" int AppendBGCharacterData_0203b784(int* bgVRAMManager, int isSubScreen, int bgIndex, int characterData, unsigned int size, unsigned int tileCount);
 
 extern int data_02105254;
 
@@ -37,7 +37,7 @@ extern "C" ARM void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, Sa
         case 1: LoadToSubBGStandardPalette((int)arg1, 0, 0x20); break;
         }
         arg1 += 0x20;
-        arg0->unknown_14_ = (short)func_0203b784(var0, arg3, arg4, (int)arg1, arg0->unknown_4_ << 5, arg0->unknown_4_);
+        arg0->unknown_14_ = (short)AppendBGCharacterData_0203b784(var0, arg3, arg4, (int)arg1, arg0->unknown_4_ << 5, arg0->unknown_4_);
         arg1 += arg0->unknown_4_ << 5;
     } else if (arg0->unknown_2_ == 1) {
         CleanInvalidateCacheRange((const void*)(arg1), 0x200);
@@ -46,7 +46,7 @@ extern "C" ARM void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, Sa
         case 1: LoadToSubBGStandardPalette((int)arg1, 0, 0x200); break;
         }
         arg1 += 0x200;
-        arg0->unknown_14_ = (short)func_0203b784(var0, arg3, arg4, (int)arg1, arg0->unknown_4_ << 6, arg0->unknown_4_);
+        arg0->unknown_14_ = (short)AppendBGCharacterData_0203b784(var0, arg3, arg4, (int)arg1, arg0->unknown_4_ << 6, arg0->unknown_4_);
         arg1 += arg0->unknown_4_ << 6;
     }
 

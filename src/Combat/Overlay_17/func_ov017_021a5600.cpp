@@ -64,7 +64,7 @@ extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_0202ac74();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
 extern "C" void func_ov017_021a01bc(unsigned char*);
-extern "C" void func_02039830(void*);
+extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" void func_ov017_021a5974(char*);
 extern AllocatorUnion gMainHeap_02114e20;
 extern char* gFieldMenu_ov017_021d83ac;
@@ -138,7 +138,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
         }
         func_ov017_021a01bc((unsigned char*)gameResources);
         EnablePlayerControl_020397c0(currentLeader);
-        func_02039830(currentLeader);
+        ApplyPlayerControlRequest_02039830(currentLeader);
         fieldMenuTask->isFinished_1_ = 1;
         func_ov017_021a5974((char*)fieldMenuTask);
     }

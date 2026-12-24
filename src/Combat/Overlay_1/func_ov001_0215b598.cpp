@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_ov001_0215b598
-extern "C" ARM void func_ov001_0215b598(int arg0) {
-	volatile unsigned short* var0 = (volatile unsigned short*)0x4000304;
-	*var0 = (*var0 & ~0x8000) | (arg0 << 15);
+// USA: SetMainScreenOnTop_ov001_0215b598
+extern "C" ARM void SetMainScreenOnTop_ov001_0215b598(int isOnTop) {
+	volatile unsigned short* powerControlRegister = (volatile unsigned short*)0x4000304;
+	*powerControlRegister = (*powerControlRegister & ~0x8000) | (isOnTop << 15);
 }

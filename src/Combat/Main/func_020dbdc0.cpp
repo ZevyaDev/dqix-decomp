@@ -31,34 +31,34 @@ struct EffectLoader_020dbd9c {
     unsigned char isPlaying_14_;
 };
 
-// USA: func_020dbdc0
-extern "C" ARM void func_020dbdc0(EffectLoader_020dbd9c* arg0) {
-    if (arg0->loadTaskId_c_ >= 0) {
-        BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-        if (var0->GetTaskStatus(arg0->loadTaskId_c_) != 0) {
-            EffectManager_02057de0_2* var1 = (EffectManager_02057de0_2*)GetEffectManager_02057924();
-            void* var2 = NULL;
-            unsigned int var3 = 0;
-            var0->GetLoadedFileByID(arg0->loadTaskId_c_, &var2, &var3);
-            void* var4 = arg0->unknown_0_->Allocate(var3);
-            if (var4 == NULL) {
-                func_020dbf70((struct Struct_020dbdc0*)arg0);
+// USA: UpdateEffectLoader_020dbdc0
+extern "C" ARM void UpdateEffectLoader_020dbdc0(EffectLoader_020dbd9c* effectLoader) {
+    if (effectLoader->loadTaskId_c_ >= 0) {
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        if (backgroundLoader->GetTaskStatus(effectLoader->loadTaskId_c_) != 0) {
+            EffectManager_02057de0_2* effectManager = (EffectManager_02057de0_2*)GetEffectManager_02057924();
+            void* loadedFileData = NULL;
+            unsigned int fileSize = 0;
+            backgroundLoader->GetLoadedFileByID(effectLoader->loadTaskId_c_, &loadedFileData, &fileSize);
+            void* fileData = effectLoader->unknown_0_->Allocate(fileSize);
+            if (fileData == NULL) {
+                func_020dbf70((struct Struct_020dbdc0*)effectLoader);
                 return;
             }
-            memcpy(var4, var2, var3);
-            ((TextureArena*)(arg0->unknown_4_))->Restore();
-            LoadEffectResource_02057de0(var1, arg0->effectId_8_, arg0->unknown_0_, (int)var4, (int)var3);
-            ((TextureArena*)(arg0->unknown_4_))->Save();
-            func_020dbf70((struct Struct_020dbdc0*)arg0);
-            arg0->loadState_10_ = 2;
+            memcpy(fileData, loadedFileData, fileSize);
+            ((TextureArena*)(effectLoader->unknown_4_))->Restore();
+            LoadEffectResource_02057de0(effectManager, effectLoader->effectId_8_, effectLoader->unknown_0_, (int)fileData, (int)fileSize);
+            ((TextureArena*)(effectLoader->unknown_4_))->Save();
+            func_020dbf70((struct Struct_020dbdc0*)effectLoader);
+            effectLoader->loadState_10_ = 2;
         }
     }
-    if (arg0->isPlaying_14_ != 0) {
-        char* var5 = (char*)GetEffectManager_02057924();
-        if (var5 != NULL) {
-            int var6 = CollectEffectSlotsByEffectId_02058680(var5, arg0->effectId_8_, NULL, 0);
-            if (var6 <= 0) {
-                arg0->isPlaying_14_ = 0;
+    if (effectLoader->isPlaying_14_ != 0) {
+        char* effectManager = (char*)GetEffectManager_02057924();
+        if (effectManager != NULL) {
+            int slotCount = CollectEffectSlotsByEffectId_02058680(effectManager, effectLoader->effectId_8_, NULL, 0);
+            if (slotCount <= 0) {
+                effectLoader->isPlaying_14_ = 0;
             }
         }
     }

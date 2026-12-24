@@ -25,9 +25,9 @@ extern "C" void func_020474a8(void* arg0, int arg1, char* arg2, char* arg3);
 extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
 #endif
 #if defined(jpn)
-extern "C" struct StringList_02072a68_2* func_ov004_02169040(void* arg0, int arg1);
+extern "C" struct StringList_02072a68_2* FindMenuStringList_ov004_02168b08(void* arg0, int arg1);
 #else
-extern "C" struct StringList_02072a68_2* func_ov004_02168b08(void* arg0, int arg1);
+extern "C" struct StringList_02072a68_2* FindMenuStringList_ov004_02168b08(void* menu, int id);
 #endif
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void* func_02053c6c(unsigned char* arg0);
@@ -151,27 +151,27 @@ extern "C" ARM int func_ov004_02169b4c(void* arg0) {
     struct Struct_ov004_02169b4c_5* var1 = static_cast<Struct_ov004_02169b4c_5*>(func_ov023_021f6524(arg0, 0x64));
 #endif
 #if defined(jpn)
-    struct StringList_02072a68_2* var2 = func_ov004_02169040(arg0, 3);
+    struct StringList_02072a68_2* var2 = FindMenuStringList_ov004_02168b08(arg0, 3);
 #else
-    struct StringList_02072a68_2* var2 = func_ov004_02168b08(arg0, 3);
+    struct StringList_02072a68_2* var2 = FindMenuStringList_ov004_02168b08(arg0, 3);
 #endif
     void* var3 = (void*)GetMessageWindow_020421a0();
     unsigned char* var4 = (unsigned char*)func_02053c6c((unsigned char*)GameState::GetInstance()->GetProtagonist());
     unsigned char* var5 = (unsigned char*)func_0205ec34(var4);
 #if defined(jpn)
-    struct StringList_02072a68_2* var6 = func_ov004_02169040(arg0, 9);
+    struct StringList_02072a68_2* var6 = FindMenuStringList_ov004_02168b08(arg0, 9);
 #else
-    struct StringList_02072a68_2* var6 = func_ov004_02168b08(arg0, 9);
+    struct StringList_02072a68_2* var6 = FindMenuStringList_ov004_02168b08(arg0, 9);
 #endif
 #if defined(jpn)
-    struct StringList_02072a68_2* var7 = func_ov004_02169040(arg0, 6);
+    struct StringList_02072a68_2* var7 = FindMenuStringList_ov004_02168b08(arg0, 6);
 #else
-    struct StringList_02072a68_2* var7 = func_ov004_02168b08(arg0, 6);
+    struct StringList_02072a68_2* var7 = FindMenuStringList_ov004_02168b08(arg0, 6);
 #endif
 #if defined(jpn)
-    struct StringList_02072a68_2* var8 = func_ov004_02169040(arg0, 7);
+    struct StringList_02072a68_2* var8 = FindMenuStringList_ov004_02168b08(arg0, 7);
 #else
-    struct StringList_02072a68_2* var8 = func_ov004_02168b08(arg0, 7);
+    struct StringList_02072a68_2* var8 = FindMenuStringList_ov004_02168b08(arg0, 7);
 #endif
     short var9 = var1->unknown_5c_;
     int var10 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var1);

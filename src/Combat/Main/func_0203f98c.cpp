@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_0203fc28(int arg0, int arg1);
+extern "C" void WriteTexCoords_0203fc28(int x, int y);
 
 extern unsigned short data_020e79d8[];
 
@@ -61,40 +61,40 @@ extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_
 
     if (arg0->unknown_50_ & 2) {
         if (arg0->unknown_50_ & 4) {
-            func_0203fc28(var0, 0);
+            WriteTexCoords_0203fc28(var0, 0);
             *(volatile unsigned int*)0x04000494 = 0x10000000;
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0x10001000;
-            func_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, var1);
             *(volatile unsigned int*)0x04000494 = 0x1000;
-            func_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(var0, var1);
             *(volatile unsigned int*)0x04000494 = 0;
         } else {
-            func_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(var0, var1);
             *(volatile unsigned int*)0x04000494 = 0x10000000;
-            func_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, var1);
             *(volatile unsigned int*)0x04000494 = 0x10001000;
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0x1000;
-            func_0203fc28(var0, 0);
+            WriteTexCoords_0203fc28(var0, 0);
             *(volatile unsigned int*)0x04000494 = 0;
         }
     } else {
         if (arg0->unknown_50_ & 4) {
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0x10000000;
-            func_0203fc28(var0, 0);
+            WriteTexCoords_0203fc28(var0, 0);
             *(volatile unsigned int*)0x04000494 = 0x10001000;
-            func_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(var0, var1);
             *(volatile unsigned int*)0x04000494 = 0x1000;
-            func_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, var1);
             *(volatile unsigned int*)0x04000494 = 0;
         } else {
-            func_0203fc28(0, var1);
+            WriteTexCoords_0203fc28(0, var1);
             *(volatile unsigned int*)0x04000494 = 0x10000000;
-            func_0203fc28(var0, var1);
+            WriteTexCoords_0203fc28(var0, var1);
             *(volatile unsigned int*)0x04000494 = 0x10001000;
-            func_0203fc28(var0, 0);
+            WriteTexCoords_0203fc28(var0, 0);
             *(volatile unsigned int*)0x04000494 = 0x1000;
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0;

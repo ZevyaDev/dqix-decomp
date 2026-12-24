@@ -190,14 +190,14 @@ extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleActio
 extern "C" struct ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char* actor, int index, int listIndex);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
-extern "C" void func_ov000_02182498(void* arg0, int arg1);
+extern "C" void HideChainDisplay_ov000_02182498(void* chainDisplay, int isDelayed);
 extern "C" int strcmp(const char* arg0, const char* arg1);
 extern "C" void func_ov025_021eaf48(unsigned char* arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov025_021ea604(unsigned char* arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov000_02162dc4(unsigned char* arg0, GameObject* arg1, GameObject* arg2, unsigned int arg3,
                                     int arg4, int arg5, unsigned long long arg6, int arg7);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
-extern "C" void func_ov000_0216f1e4(void* arg0, int* arg1, int arg2, int arg3);
+extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
 extern "C" void func_ov000_02163440(void* arg0, short arg1, unsigned short arg2, unsigned short arg3);
 extern "C" void func_0205ec20(void* arg0, void* arg1, int arg2);
@@ -219,7 +219,7 @@ extern "C" void SendPartyMemberPanelStats_ov000_0217616c(void* panel);
 extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
 extern "C" void func_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, int, int);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char* combatant);
-extern "C" void func_02048588(unsigned char* arg0, unsigned char* arg1);
+extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
 extern "C" void func_ov000_02166784(struct Struct_ov000_02161c0c_3* arg0, unsigned char* arg1, unsigned char* arg2);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
@@ -232,12 +232,12 @@ extern "C" void func_02054028(void* arg0, int arg1);
 extern "C" int GetResources_0200fb8c(int* gameState);
 void SetMainBrightness(GameResources* resources, int brightness, int duration);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
-extern "C" void func_ov000_021823dc(unsigned char* arg0, int arg1);
+extern "C" void SetChainDisplay_ov000_021823dc(unsigned char* chainDisplay, int chainLevel);
 extern "C" int func_ov000_02163c0c(void* arg0, int arg1);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void func_ov000_02176134(struct Struct_ov000_02176134* arg0, short arg1);
 extern "C" void SetPartyMemberPanelMP_ov000_02176150(struct Struct_ov000_021537b8_6* panel, short mp);
-extern "C" void func_ov000_0216ff20(char* arg0, unsigned char arg1);
+extern "C" void SetPartyMemberPanelInactiveCause_ov000_0216ff20(char* panel, unsigned char inactiveCause);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SendPartyMemberStatusValues_ov017_021c9d2c(int memberIndex, int currHP, int maxHP, int currMP, int maxMP, int statusFlags, int keptTension, int updateDeathState, int recalculateStats);
 
@@ -422,7 +422,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         }
     }
     if (action->isChainEnded_b_3_) {
-        func_ov000_02182498(battleScene + Enum_ov025_021d8c30_28668, 1);
+        HideChainDisplay_ov000_02182498(battleScene + Enum_ov025_021d8c30_28668, 1);
     }
 
     GameObject* combatant = gameState->GetCombatantByIndex(combatantIndex);
@@ -495,7 +495,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                 fix32_t ratio = fix32_Divide(0x6000, orbit.z);
                 orbit.y = FIX32_MULTIPLY(orbit.y, ratio);
                 orbit.z = 0x7000;
-                func_ov000_0216f1e4(battleScene + Enum_ov025_021d8c30_3096, &orbit.x, 0xb33, 0);
+                SetCameraOrbitEasing_ov000_0216f1e4(battleScene + Enum_ov025_021d8c30_3096, &orbit.x, 0xb33, 0);
                 ShakeCamera_0202ea10(battleScene + Enum_ov025_021d8c30_3096, 0xcc, 0x3e8);
                 if (entryKind != 2) {
                     func_ov000_02163440(battleScene, 0x199, 0x258, 0x32);
@@ -791,7 +791,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             }
             if (matchingMonsterTemplate) {
                 if (combatant->obj3D_.pModel_ == 0) {
-                    func_02048588(matchingMonsterTemplate, (unsigned char*)combatant);
+                    CloneEnemyObject_02048588(matchingMonsterTemplate, (unsigned char*)combatant);
                 }
                 func_ov000_02166784((struct Struct_ov000_02161c0c_3*)battleScene, matchingMonsterTemplate, (unsigned char*)combatant);
                 ArrangeEnemyLineup_ov000_021677fc(battleScene);
@@ -830,7 +830,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             LightingManager::GetInstance()->BeginFade(0x800, 0x12c);
             Vector3fix orbit = *(Vector3fix*)(battleScene + Enum_ov025_021d8c30_3208);
             orbit.z = FIX32_MULTIPLY(orbit.z, 0xe66);
-            func_ov000_0216f1e4(battleScene + Enum_ov025_021d8c30_3096, &orbit.x, 0xccc, 0);
+            SetCameraOrbitEasing_ov000_0216f1e4(battleScene + Enum_ov025_021d8c30_3096, &orbit.x, 0xccc, 0);
             ShakeCamera_0202ea10(battleScene + Enum_ov025_021d8c30_3096, 0xcc, 0x3e8);
         }
         if (!((unsigned char*)func_020100bc(gameState) == battleScene + Enum_ov025_021d8c30_3096 && battleScene[Enum_ov025_021d8c30_3640] == 2) &&
@@ -969,7 +969,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         if (HasActionResultFlag_ov000_0215fd90(result, 0x2a)) isMPDamagePopup = 1;
         func_0203a48c(numberPopups, amount, (Struct_0203a48c_2*)&popupPosition, isMPDamagePopup, inline_ov025_021d8c30(resultIndex), inline_ov025_021d8c30_2(resultIndex));
         if (!action->unknown_b_4_ && battleScene[Enum_ov025_021d8c30_28238] != 4) {
-            func_ov000_021823dc(battleScene + Enum_ov025_021d8c30_28668, action->chainLevel_b_5_);
+            SetChainDisplay_ov000_021823dc(battleScene + Enum_ov025_021d8c30_28668, action->chainLevel_b_5_);
             action->unknown_b_4_ = 1;
         }
         isEffectPending = 1;
@@ -1118,7 +1118,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             *(short*)(resultPanel + 0xa) = result->maxMP_14_;
             *(unsigned int*)(resultPanel + 0x28) = result->statusFlags_18_;
             SendPartyMemberPanelStats_ov000_0217616c(resultPanel);
-            func_ov000_0216ff20((char*)resultPanel, result->inactiveCause_1d_);
+            SetPartyMemberPanelInactiveCause_ov000_0216ff20((char*)resultPanel, result->inactiveCause_1d_);
             resultPanel[0x2f] = result->poisonType_1e_;
         }
     }

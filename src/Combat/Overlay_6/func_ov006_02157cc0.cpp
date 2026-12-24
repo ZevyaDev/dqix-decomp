@@ -63,32 +63,32 @@ struct KrakPotMenu_ov006_02157a60 {
     int unknown_358_;
 };
 
-// USA: func_ov006_02157cc0
-extern "C" ARM void func_ov006_02157cc0(KrakPotMenu_ov006_02157a60* arg0)
+// USA: ReleaseKrakPotMenu_ov006_02157cc0
+extern "C" ARM void ReleaseKrakPotMenu_ov006_02157cc0(KrakPotMenu_ov006_02157a60* krakPotMenu)
 {
-    if (arg0->unknown_10_ != 0)
+    if (krakPotMenu->unknown_10_ != 0)
     {
-        func_ov006_021547c8(arg0->unknown_10_);
-        arg0->unknown_10_ = 0;
+        func_ov006_021547c8(krakPotMenu->unknown_10_);
+        krakPotMenu->unknown_10_ = 0;
     }
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->loadTaskId_354_ >= 0)
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (krakPotMenu->loadTaskId_354_ >= 0)
     {
-        var0->RemoveTask(arg0->loadTaskId_354_);
-        arg0->loadTaskId_354_ = -1;
+        backgroundLoader->RemoveTask(krakPotMenu->loadTaskId_354_);
+        krakPotMenu->loadTaskId_354_ = -1;
     }
-    if (arg0->unknown_358_ >= 0)
+    if (krakPotMenu->unknown_358_ >= 0)
     {
-        var0->RemoveTask(arg0->unknown_358_);
-        arg0->unknown_358_ = -1;
+        backgroundLoader->RemoveTask(krakPotMenu->unknown_358_);
+        krakPotMenu->unknown_358_ = -1;
     }
-    func_ov006_02153730((Struct_ov006_021536e0*)arg0->unknown_74_);
+    func_ov006_02153730((Struct_ov006_021536e0*)krakPotMenu->unknown_74_);
     *(int*)(GetMessageWindow_020421a0() + R(0x228, 0x2d8)) = 0;
-    if (arg0->pAllocators_c_ == 0)
+    if (krakPotMenu->pAllocators_c_ == 0)
         return;
-    for (unsigned char var1 = 0; var1 < 10; var1++)
+    for (unsigned char i = 0; i < 10; i++)
     {
-        if (arg0->pAllocators_c_[var1].GetSignedAllocator() != 0)
-            arg0->pAllocators_c_[var1].Destroy();
+        if (krakPotMenu->pAllocators_c_[i].GetSignedAllocator() != 0)
+            krakPotMenu->pAllocators_c_[i].Destroy();
     }
 }

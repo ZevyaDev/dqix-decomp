@@ -123,7 +123,7 @@ extern "C" void func_ov017_021ce014(int arg0, unsigned short arg1, unsigned shor
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 void SetBrightness(GameResources* resources, int brightness, int duration);
-extern "C" void func_ov017_021a65c4(void* arg0, unsigned char arg1, int arg2);
+extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void func_0200fb40(void* arg0);
@@ -362,9 +362,9 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
             }
             if (!task->unknown_27c_) {
                 if (task->isReturningHome_280_) {
-                    func_ov017_021a65c4(gameResources, 2, task->unknown_27d_);
+                    QueueArrivalEffectTask_ov017_021a65c4(gameResources, 2, task->unknown_27d_);
                 } else {
-                    func_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
+                    QueueArrivalEffectTask_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
                 }
                 if (task->isReturningHome_280_ && !task->isWatchersWingsUsed_27f_) {
                     inline_ov017_021acdf4_2(gameResources)->inline_ov017_021acdf4(1);
@@ -399,7 +399,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
                 ResetZoneLoadTask_ov017_0219e310((unsigned char*)var28->unknown_ptr_array_36fc[4], 0);
                 AppendToQueue_020469b4((Queue_0201bdac_2*)var28->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)var28->unknown_ptr_array_36fc[4]);
                 func_0200fb40(gameState);
-                func_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
+                QueueArrivalEffectTask_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
             } else if (func_02011b50(gameState, 1)) {
                 Queue_0201bdac_2* queue;
                 unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];

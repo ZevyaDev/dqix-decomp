@@ -28,7 +28,7 @@ struct RepeatedKey_02081ee4_2;
 extern "C" void InitKeyRepeat_02081ee4(KeyRepeat_02081ee4*, RepeatedKey_02081ee4_2*);
 extern "C" void ClearLevelEntries_0208247c(void*);
 struct StringTable_0201099c_14;
-extern "C" void func_ov023_021e20c0(void*);
+extern "C" void ResetLayout_ov023_021e20c0(void*);
 extern "C" void func_020de848(void*);
 extern "C" unsigned int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void* memset(void*,int,unsigned int);
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov003_02154720(void* arg0,unsigned char arg1) {
  ClearLevelEntries_0208247c(var1->unknown_90_);
  ((StringList*)((StringTable_0201099c_14*)var1->unknown_e4_))->Reset();
  ((StringList*)((StringTable_0201099c_14*)var1->unknown_fc_))->Reset();
- func_ov023_021e20c0(var1->unknown_114_);
+ ResetLayout_ov023_021e20c0(var1->unknown_114_);
  func_020de848(var1->unknown_178_);
  var1->unknown_1d0_=-1;var1->unknown_1d4_=0;var1->unknown_1d8_=0;var1->unknown_1dc_=0;
  var1->unknown_1e0_=-1;var1->unknown_1e2_=-1;var1->unknown_1e4_=-1;var1->unknown_1e6_=-1;var1->unknown_1e8_=-1;var1->unknown_1ea_=-1;var1->unknown_1ee_=-1;var1->unknown_1ec_=var1->unknown_1ee_;var1->unknown_1f0_=-1;

@@ -11,7 +11,7 @@ extern "C" int func_ov000_021785fc(void* arg0);
 extern "C" int func_ov000_0217542c(void* arg0);
 extern "C" void func_ov000_02176498(void* arg0, int arg1);
 extern "C" void func_ov000_021788d8(void* arg0, int arg1, int arg2);
-extern "C" int func_ov000_02178cbc(void* arg0, int arg1, int arg2);
+extern "C" int RefreshSpellListText_ov000_02178cbc(void* battleUI, int arg1, int arg2);
 extern "C" int func_ov000_02179128(void* arg0, int arg1, int arg2);
 extern "C" int func_ov000_021795e0(void* arg0, int arg1, int arg2);
 extern "C" void func_ov000_02179a14(void* arg0, int arg1, int arg2);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov000_02177038(void* arg0, int arg1, int arg2, int arg3
         func_ov000_021788d8(arg0, arg1, arg4);
         break;
     case 15:
-        func_ov000_02178cbc(arg0, arg3, arg4);
+        RefreshSpellListText_ov000_02178cbc(arg0, arg3, arg4);
         break;
     case 16:
         func_ov000_02179128(arg0, arg3, arg4);

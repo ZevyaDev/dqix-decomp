@@ -7,7 +7,7 @@
 
 
 extern "C" void* func_0205ec34(void* arg0);
-extern "C" void func_02064b98(unsigned char* arg0, int arg1);
+extern "C" void RestoreStoryProgressForZone_02064b98(unsigned char* flagManager, int zoneId);
 
 // USA: func_ov017_021cdccc
 extern "C" ARM void func_ov017_021cdccc(void* arg0, int arg1, void* arg2) {
@@ -26,5 +26,5 @@ extern "C" ARM void func_ov017_021cdccc(void* arg0, int arg1, void* arg2) {
     void* var4 = memcpy(var0 + arg1, arg2, var2);
     if (!var3) return;
 
-    func_02064b98((unsigned char*)func_0205ec34(var4), 0xc3b5);
+    RestoreStoryProgressForZone_02064b98((unsigned char*)func_0205ec34(var4), 0xc3b5);
 }

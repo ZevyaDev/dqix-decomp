@@ -30,7 +30,7 @@ extern "C" void* func_0203bd08(void);
 extern "C" void* GetBGVRAMManager_0203b628(void);
 extern "C" void func_02021428(void* arg0, int arg1);
 
-extern "C" void func_020209d0(void* arg0);
+extern "C" void SetUpSubScreenBackgrounds_020209d0(void* arg0);
 extern "C" void func_0203b66c(char* arg0);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
@@ -138,7 +138,7 @@ extern "C" ARM void func_02021b84(Struct_02020554* arg0) {
         if (var4->GetTaskStatus(arg0->unknown_9fc_) == 0) return;
         if (var4->GetTaskStatus(arg0->unknown_a00_) == 0) return;
         ResetSubScreenDisplay_02020720(arg0);
-        func_020209d0(arg0);
+        SetUpSubScreenBackgrounds_020209d0(arg0);
         var8->Reset();
         func_0203b66c(var7);
         func_0203bd78(var6);

@@ -78,7 +78,7 @@ struct Struct_ov006_02155e28_2 {
     unsigned char unknown_c_[8];
     unsigned short groupCount_14_;
 };
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" void LoadLayout_ov023_021e20f0(void* layout, void* allocator, void* fileData, unsigned int fileSize);
 
 struct Struct_ov003_0217d53c_4 {
@@ -99,7 +99,7 @@ extern "C" void SetObject3DPosition_020407b4(struct Struct_02040774_2* object, i
 struct Struct_02059cfc_2;
 struct Struct_02059cfc_3;
 extern "C" void SetObject3DPositionFromVector_02059f38(struct Struct_02059cfc_2* object, struct Struct_02059cfc_3* position);
-extern "C" void func_ov006_021542f4(void* arg0);
+extern "C" void InitKrakPotCamera_ov006_021542f4(void* camera);
 struct Struct_ov006_0215426c;
 extern "C" void func_ov006_0215426c(struct Struct_ov006_0215426c* arg0);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* reg, int planeA, int planeB, int evA, int evB);
@@ -291,7 +291,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         if (fileData != NULL) {
             SafeAllocator* allocators = krakPotMainScreen->pAllocators_180_;
             allocators[1].Reset();
-            func_ov023_021e20c0(krakPotMainScreen->pLayout_1c8_);
+            ResetLayout_ov023_021e20c0(krakPotMainScreen->pLayout_1c8_);
             LoadLayout_ov023_021e20f0(krakPotMainScreen->pLayout_1c8_, &allocators[1], fileData, fileSize);
             struct Struct_ov006_02155e28* group;
             struct Struct_ov006_02155e28* groups = krakPotMainScreen->pLayout_1c8_->pGroups_8_;
@@ -495,7 +495,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->objects_238_[2].MaybeSetBCFGAnimation(0, 0);
         GameState* gameState = GameState::GetInstance();
         krakPotMainScreen->pSavedCamera_1a0_ = GetFollowCamera_020100f8((char*)gameState);
-        func_ov006_021542f4(krakPotMainScreen->camera_5cc_);
+        InitKrakPotCamera_ov006_021542f4(krakPotMainScreen->camera_5cc_);
         SetCamera_020100c4(gameState, (int)krakPotMainScreen->camera_5cc_);
         struct MenuLayout_0207f7f0* menuLayout = krakPotMainScreen->pMenuLayout_1d4_;
         menuLayout->pBGLayers_2c_ = krakPotMainScreen->pBGLayers_1cc_;

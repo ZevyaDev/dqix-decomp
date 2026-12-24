@@ -134,7 +134,7 @@ extern "C" Struct_ov002_021665b0_10* FindActionData_02079e2c(char*, int);
 struct Struct_02048448_2;
 extern "C" int func_02048448(Struct_02048448_2*, int);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_ov002_021536e0(char** arg0);
+extern "C" void ResetActionContext_ov002_021536e0(char** actionContext);
 extern "C" void* FindActionDamageData_02079ee0(void*, int);
 extern "C" short func_ov002_021538e4(char** arg0, Struct_ov002_021665b0_10* arg1, void* arg2, int arg3);
 extern "C" void CastHealAllSpell_ov002_021594e8(Struct_ov002_021665b0_2* menu, int actionId, int casterIndex, int targetIndex);
@@ -414,7 +414,7 @@ extern "C" ARM void func_ov002_021665b0(Struct_ov002_021665b0_2* arg0) {
             return;
         }
         char* var45;
-        func_ov002_021536e0(&var45);
+        ResetActionContext_ov002_021536e0(&var45);
         var45 = (char*)var4;
         int var46;
         int var47;

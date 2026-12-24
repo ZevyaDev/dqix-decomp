@@ -15,7 +15,7 @@ extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int a
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" GameObject* func_ov000_02162d88(void* arg0, unsigned short arg1);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" void func_02048588(unsigned char* arg0, unsigned char* arg1);
+extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 
 // USA: func_ov025_021e7ec0
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov025_021e7ec0(struct Struct_ov025_021e7ec0* arg0, int a
     for (int var6 = 0; var6 < var2; var6++) {
         GameObject* var7 = GetEnemyByIndex_0200fea4(var0, var1[var6]);
         if (var7) {
-            func_02048588((unsigned char*)var4, (unsigned char*)var7);
+            CloneEnemyObject_02048588((unsigned char*)var4, (unsigned char*)var7);
             unsigned int var8 = var7->obj3D_.GetTexturePaletteOffset();
             CleanInvalidateCacheRange((const void*)((char*)var5 + var5->block4Offset), var5->block4NumEightBytes << 3);
             Nitro3D_StoreTexturePaletteVRAMOffsets((Nitro3DTextureSet*)(var5), var8);

@@ -88,7 +88,7 @@ extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, in
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" int func_ov024_021eb08c(struct Struct_ov024_021da9e0_2* arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov000_0215a908(void* arg0, int arg1);
-extern "C" unsigned short func_ov024_021e9b24(struct Struct_ov024_021da9e0_2* arg0, int arg1, struct Struct_ov024_021da9e0_8* arg2, int arg3);
+extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021da9e0_2* actionRunner, int targetIndex, struct Struct_ov024_021da9e0_8* action, int isIneffective);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void SetActionResult_ov000_0215ccbc(void* battle, void* result, GameObject* combatant, short amount, short currHP, short currMP, unsigned long long flags, unsigned char isCriticalHit);
 
@@ -223,7 +223,7 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
         if (arg0->unknown_18_ > 0) AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var16, 0x1f0);
         unsigned short var23;
         if (arg4 > 0) {
-            var23 = func_ov024_021e9b24(arg0, arg2, arg3, 0);
+            var23 = SelectActionOutcomeMessage_ov024_021e9b24(arg0, arg2, arg3, 0);
         } else {
             struct Struct_ov024_021da9e0* var24 = arg0->unknown_c_;
             if (var24 && (var24->unknown_1c_.unknown_0_1_ || var24->unknown_1c_.unknown_0_2_ || var24->unknown_1c_.unknown_0_3_ || var24->unknown_1c_.unknown_0_4_ || var24->unknown_1c_.unknown_0_5_ || var24->unknown_1c_.unknown_0_6_))

@@ -11,23 +11,23 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 struct ItemBag_0207cf30_4;
 extern "C" int AddItemToBag_020a095c(struct ItemBag_0207cf30_4* bag, int itemId, int count);
 
-// USA: func_ov017_021b6bb8
-extern "C" ARM void func_ov017_021b6bb8(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetParty_02010828(var0);
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (var2 == NULL) {
+// USA: AddPartyMemberHeldItemsToBag_ov017_021b6bb8
+extern "C" ARM void AddPartyMemberHeldItemsToBag_ov017_021b6bb8(int partyMemberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    void* party = GetParty_02010828(gameState);
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyMemberIndex);
+    if (partyMember == NULL) {
         return;
     }
 
-    char* var3 = (char*)func_02053c6c((unsigned char*)var2);
-    unsigned char var4 = 0;
-    while (var4 < 8) {
-        char* var5 = var3 + var4 * 2 + 0x400;
-        short var6 = *(short*)(var5 + 0x54);
-        if (var6 > 0) {
-            AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)var1, var6, 1);
+    char* memberData = (char*)func_02053c6c((unsigned char*)partyMember);
+    unsigned char i = 0;
+    while (i < 8) {
+        char* itemSlot = memberData + i * 2 + 0x400;
+        short itemId = *(short*)(itemSlot + 0x54);
+        if (itemId > 0) {
+            AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)party, itemId, 1);
         }
-        var4 = (var4 + 1) & 0xff;
+        i = (i + 1) & 0xff;
     }
 }

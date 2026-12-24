@@ -81,7 +81,7 @@ extern "C" void PauseMovementUpdate_02033fcc(Struct_02033fcc*);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 struct Struct_ov017_021baedc;
 extern "C" void func_ov017_021bb088(Struct_ov017_021baedc*);
-extern "C" int* func_02010768(void* arg0);
+extern "C" int* GetZoneAndSavedCamera_02010768(void* gameState);
 struct SafeAllocator;
 extern "C" void ResetScriptAllocators_ov001_0215aa14(SafeAllocator*);
 extern "C" void* GetZone3D_02012fe4(void);
@@ -165,7 +165,7 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
         ResetFollowTrail_02039d24((unsigned char*)npcCompanion);
     }
     func_ov017_021bb088((Struct_ov017_021baedc*)eventTask->unknown_d0_);
-    int* var15 = func_02010768(gameState);
+    int* var15 = GetZoneAndSavedCamera_02010768(gameState);
     var15[0] = 0;
     var15[1] = 0;
     loader->AddFence();

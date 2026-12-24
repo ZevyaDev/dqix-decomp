@@ -98,7 +98,7 @@ extern "C" void SetMessageString_02046574(struct Struct_ov002_02157d40_6* window
 extern "C" int func_02026a28(struct Struct_ov002_02157d40_11* arg0);
 extern "C" int func_02026abc(struct Struct_ov002_02157d40_12* arg0);
 extern "C" void func_ov017_021c2688(unsigned char* arg0);
-extern "C" void func_02026678(char* arg0);
+extern "C" void StartTreasureMarkerLoad_02026678(char* subScreenDisplay);
 extern "C" int func_0201bc94(struct Struct_ov002_02157d40_4* arg0);
 extern "C" void func_ov017_021d27a0(int, int, int);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -125,14 +125,14 @@ extern "C" void AddEquipmentToBag_0207c378(void* bag, short itemId, int count, u
 
 extern "C" void func_020a818c(void* arg0, void* arg1);
 extern "C" void func_020a8304(void* arg0);
-extern "C" void func_ov002_021536e0(void* arg0);
+extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
 extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 extern "C" int func_ov017_0219ff58(int arg0, int arg1, int arg2, int arg3);
 extern "C" int StartEvac_ov017_021ab860(signed char userObjectIndex);
-extern "C" void func_ov017_021c12fc(void* arg0, int arg1, int arg2);
+extern "C" void QueueAbbeyTask_ov017_021c12fc(void* gameResources, int isOpenedByPartyMember, int isPacketSkipped);
 static inline short* inline_ov002_02157d40(char* arg0) {
     int* var0 = *(int**)(arg0 + 0x3000 + RG(0x71c, 0x50c));
     return (short*)((char*)var0 + 0x22);
@@ -336,7 +336,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             isClosingMenu = 1;
             char* gameResources = (char*)GetGameResources();
             *inline_ov002_02157d40(gameResources) = menu->holderIndex_1c20_;
-            func_ov017_021c12fc(gameResources, 1, 0);
+            QueueAbbeyTask_ov017_021c12fc(gameResources, 1, 0);
         } else if (menu->unknown_1c26_ == 0xd9) {
             isCastDone = 1;
             if (func_0201bc94((struct Struct_ov002_02157d40_4*)GetZone3D_02012fe4()) != 0) {
@@ -389,7 +389,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     for (int i = 0; i < memberCount; i++) {
                         scratch.request_c8_.targetIndices_4_[i] = scratch.partyOrder_18_[i];
                     }
-                    func_ov002_021536e0(&scratch.actionContext_14_);
+                    ResetActionContext_ov002_021536e0(&scratch.actionContext_14_);
                     scratch.actionContext_14_ = actionTablesOrBuffer;
                     castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_14_, &scratch.request_c8_, 0);
                 }
@@ -623,7 +623,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             } else if (func_0202663c(subScreenDisplay) == 0) {
                 func_ov016_0218b5c0(0, -1);
                 menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
-                func_02026678((char*)subScreenDisplay);
+                StartTreasureMarkerLoad_02026678((char*)subScreenDisplay);
             } else {
                 menu->hasPendingMessage_248a_ = 1;
                 menu->pendingMessageId_2488_ = 0x232b;
@@ -705,7 +705,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 scratch.request_64_.casterIndex_2_ = menu->holderIndex_1c20_;
                 scratch.request_64_.targetCount_3_ = 1;
                 scratch.request_64_.targetIndices_4_[0] = menu->targetIndex_1c21_;
-                func_ov002_021536e0(&scratch.actionContext_4_);
+                ResetActionContext_ov002_021536e0(&scratch.actionContext_4_);
                 scratch.actionContext_4_ = actionTablesOrBuffer;
                 castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_4_, &scratch.request_64_, castResult);
             }
@@ -768,7 +768,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
         struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
         if (actionData != 0 && (actionData->unknown_9_2_ & 1)) {
             func_ov016_0218b5c0(0, -1);
-            func_ov002_021536e0(&scratch.actionContext_0_);
+            ResetActionContext_ov002_021536e0(&scratch.actionContext_0_);
             scratch.actionContext_0_ = actionTablesOrBuffer;
             castResult = ApplyFieldActionEffects_ov002_021536ec(&scratch.actionContext_0_, &scratch.request_28_, 0);
         }

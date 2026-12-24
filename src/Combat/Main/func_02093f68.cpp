@@ -19,7 +19,7 @@
 #endif
 
 extern "C" void* func_0202ae18(void);
-extern "C" void func_02094654(void* arg0);
+extern "C" void DrawWirelessSignalIcon_02094654(void* noticeQueue);
 extern "C" void func_020947f0(void* arg0);
 
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -50,7 +50,7 @@ extern "C" ARM void func_02093f68(char* arg0) {
     if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18())
         || *(int*)(var2 + (IS_JPN ? 0x41e4 : 0x4494))
         || IsTypeInQueue_02046b60((struct Queue_02038598_5*)var1, 0x26)) {
-        func_02094654(arg0);
+        DrawWirelessSignalIcon_02094654(arg0);
     }
 
     if (func_02046708((struct GlobalFlags_02012de8*)func_020d6c00(), 0x8020)) return;

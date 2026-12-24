@@ -19,7 +19,7 @@ extern "C" unsigned int GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" void SetCombatantDestinationCell_020493b8(unsigned char*, unsigned char);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
-extern "C" int func_ov025_021e1540(int);
+extern "C" int FindNearestCell_ov025_021e1540(int);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e16c8_7*, const int*);
 extern "C" void func_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char*, Struct_ov025_021e16c8_2*, Struct_ov025_021e16c8_2*, void*, void*);
 extern "C" void func_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov025_021e16c8(Struct_ov025_021e16c8_3* arg0, Struct_ov
         if (var9 == 255) var9 = GetCombatantDestinationCell_020493c8((unsigned char*)arg1->unknown_8_);
         if (var9 == 255) var9 = GetCombatantCell_020493a4((unsigned char*)arg1->unknown_8_);
     } else {
-        int var10 = func_ov025_021e1540(arg1->unknown_0_);
+        int var10 = FindNearestCell_ov025_021e1540(arg1->unknown_0_);
         GetAdjacentCells_ov000_0216f82c(&var6, &var10);
         var4 = var6;
         func_ov025_021e1ff4(&var4, 6, arg2, arg0->unknown_8_, arg1->unknown_8_, arg5, arg6);

@@ -73,7 +73,7 @@ extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void *func_ov017_021b8478(void *arg0);
 extern "C" int IsScriptedBattle_020a3694(int*);
 struct Struct_02061c04_8;
-extern "C" void func_ov017_021aa16c(Struct_02061c04_8*);
+extern "C" void ResetPartyHPToOneTask_ov017_021aa16c(Struct_02061c04_8*);
 struct Queue_020469f8;
 struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(Queue_020469f8*, QueueNode_020469f8_2*);
@@ -947,7 +947,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var114 = GetGameResources();
         void *var115 = *(void **)((char *)var114 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
         void *var116 = *(void **)((char *)var114 + 0x3000 + REGION_VALUE(0x968, 0xb88));
-        func_ov017_021aa16c((Struct_02061c04_8*)var116);
+        ResetPartyHPToOneTask_ov017_021aa16c((Struct_02061c04_8*)var116);
         PrependToQueue_020469f8((Queue_020469f8*)var115, (QueueNode_020469f8_2*)var116);
         return 1;
     }

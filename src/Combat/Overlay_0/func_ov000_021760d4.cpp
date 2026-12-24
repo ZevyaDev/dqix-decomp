@@ -3,19 +3,19 @@
 
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void*, int);
 
-// USA: func_ov000_021760d4
-extern "C" ARM void func_ov000_021760d4(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1;
-    for (var1 = 0; var1 < 4; var1++) {
-        void* var2 = FindPartyMemberPanel_ov000_02161318(arg0, var1);
-        if (var2 != NULL) {
-            GameObject* var3 = var0->GetCombatantByIndex(var1);
-            if (var3 != NULL) {
-                void* var4 = var3->currentStats_;
-                unsigned short var5 = *(unsigned short*)((char*)var4 + 0x22);
-                int var6 = var5 << 30;
-                *(unsigned char*)((char*)var2 + 0x2f) = (unsigned char)((unsigned int)var6 >> 30);
+// USA: RefreshPartyMemberPanelPoisonTypes_ov000_021760d4
+extern "C" ARM void RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(void* battleUI) {
+    GameState* gameState = GameState::GetInstance();
+    int i;
+    for (i = 0; i < 4; i++) {
+        void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, i);
+        if (panel != NULL) {
+            GameObject* combatant = gameState->GetCombatantByIndex(i);
+            if (combatant != NULL) {
+                void* stats = combatant->currentStats_;
+                unsigned short poisonTypeWord = *(unsigned short*)((char*)stats + 0x22);
+                int shiftedPoisonType = poisonTypeWord << 30;
+                *(unsigned char*)((char*)panel + 0x2f) = (unsigned char)((unsigned int)shiftedPoisonType >> 30);
             }
         }
     }

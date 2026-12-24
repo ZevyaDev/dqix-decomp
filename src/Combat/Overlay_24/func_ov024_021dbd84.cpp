@@ -5,7 +5,7 @@
 extern "C" int func_0208830c(unsigned char* arg0);
 extern "C" void SetSleep_02088338(unsigned char* stats);
 struct Struct_ov024_021dbd84_6;
-extern "C" int func_ov024_021e929c(struct Struct_ov024_021dbd84_6* arg0, int arg1, int arg2);
+extern "C" int SelectSleepMessage_ov024_021e929c(struct Struct_ov024_021dbd84_6* actionRunner, int targetIndex, int isApplied);
 struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(struct Struct_ov024_021da670_6* combatant);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
@@ -51,7 +51,7 @@ extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd8
     if (var3 && arg6) var1 = 1;
     var2.unknown_0_ = 0;
     var2.unknown_4_ = 0;
-    unsigned short var4 = func_ov024_021e929c((struct Struct_ov024_021dbd84_6*)arg0, arg2, var1);
+    unsigned short var4 = SelectSleepMessage_ov024_021e929c((struct Struct_ov024_021dbd84_6*)arg0, arg2, var1);
     int var5 = HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)var0);
     if (var1) {
         if (arg3->unknown_4_.unknown_0_0_ == 0x233) var4 = arg3->unknown_20_.unknown_2_4_;

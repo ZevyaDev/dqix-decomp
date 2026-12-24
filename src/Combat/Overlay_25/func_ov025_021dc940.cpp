@@ -76,7 +76,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" Struct_ov025_021dc940_4* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void func_ov000_021754e0(int, int);
 extern "C" void func_ov000_0218142c(void* arg0, int arg1);
-extern "C" void func_ov000_0216f1e4(void* arg0, int* arg1, int arg2, int arg3);
+extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void StopJingle_0209c7fc(void* manager);
@@ -183,7 +183,7 @@ extern "C" ARM int func_ov025_021dc940(Struct_ov025_021dc940_5* arg0) {
             func_ov000_0218142c(arg0->unknown_3760_, var15);
         }
     }
-    func_ov000_0216f1e4(arg0->unknown_c18_, arg0->unknown_c88_, 0, 0);
+    SetCameraOrbitEasing_ov000_0216f1e4(arg0->unknown_c18_, arg0->unknown_c88_, 0, 0);
     CloseMessageWindow_02043124(GetMessageWindow_020421a0());
 
     Struct_ov025_021dc940* var16 = arg0->unknown_29c_;

@@ -1,4 +1,4 @@
-func_ov002_021536e0 kind:function(arm,size=0xc) addr:0x021536e0
+ResetActionContext_ov002_021536e0 kind:function(arm,size=0xc) addr:0x021536e0
 ApplyFieldActionEffects_ov002_021536ec kind:function(arm,size=0x1f8) addr:0x021536ec
 func_ov002_021538e4 kind:function(arm,size=0x2fc) addr:0x021538e4
 func_ov002_02153be0 kind:function(arm,size=0xec) addr:0x02153be0
