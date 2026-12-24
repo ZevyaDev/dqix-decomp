@@ -30,7 +30,7 @@ struct Struct_ov017_021982ac_2 {
     char unknown_2d_[3];
     unsigned char unknown_30_[0x2c];
     unsigned char unknown_5c_[0x14];
-    struct Struct_ov017_021982ac_2* unknown_70_;
+    struct Struct_ov017_021982ac_2* pNext_70_;
 };
 
 struct Struct_ov017_021982ac {
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov017_021982ac(void) {
             }
             break;
         }
-        var4 = var4->unknown_70_;
+        var4 = var4->pNext_70_;
     }
 
     if (var4 == 0) {

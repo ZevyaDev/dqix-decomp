@@ -19,7 +19,7 @@ extern "C" void func_ov023_021f7b98(struct Struct_ov023_021f7688* arg0, void* ar
 
 struct Struct_ov023_021f7688_2 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x10 - 0xd];
     int unknown_10_;
     char unknown_14_[0x1c - 0x14];
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov023_021f7688(struct Struct_ov023_021f7688_2* arg0, voi
             int var4, var5;
             ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(var2), (void**)(&var4), (unsigned int*)(&var5));
             if (var4 != 0 && var5 != 0) {
-                if (arg0->unknown_c_ & 0x2) {
+                if (arg0->flags_c_ & 0x2) {
                     func_ov023_021f7b98((struct Struct_ov023_021f7688*)arg0, arg1, 1, (struct PacEntry_02020aec*)var4, var5);
                 } else {
                     func_ov023_021f7aac((struct Struct_ov023_021f7688*)arg0, arg1, (struct PacEntry_02020aec*)var4, var5);

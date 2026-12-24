@@ -2,7 +2,7 @@
 
 struct Struct_020d4c7c
 {
-    unsigned char unknown_0_;
+    unsigned char elementCount_0_;
     unsigned char unknown_1_[3];
     struct
     {
@@ -15,7 +15,7 @@ struct Struct_020d4c7c
 
 struct Struct_020d4c7c_2
 {
-    unsigned short unknown_0_;
+    unsigned short halfwordCount_0_;
     char unknown_2_[0x3c - 0x2];
     unsigned short unknown_3c_;
     unsigned short unknown_3e_;
@@ -32,18 +32,18 @@ extern "C" ARM Struct_020d4c7c func_020d4c7c(const Struct_020d4c7c_2* arg0)
     unsigned char var4;
     if (arg0->unknown_3c_ != 0)
     {
-        var0.unknown_0_ = 0;
+        var0.elementCount_0_ = 0;
         return var0;
     }
-    var0.unknown_0_ = arg0->unknown_3e_;
-    if (var0.unknown_0_ == 0)
+    var0.elementCount_0_ = arg0->unknown_3e_;
+    if (var0.elementCount_0_ == 0)
         return var0;
-    if (var0.unknown_0_ > 16)
-        var0.unknown_0_ = 16;
+    if (var0.elementCount_0_ > 16)
+        var0.elementCount_0_ = 16;
     var1 = arg0->unknown_40_;
-    var4 = arg0->unknown_0_ * 2 - 64;
+    var4 = arg0->halfwordCount_0_ * 2 - 64;
     var3 = 0;
-    for (var2 = 0; var2 < var0.unknown_0_; var2++)
+    for (var2 = 0; var2 < var0.elementCount_0_; var2++)
     {
         unsigned char var5;
         var0.unknown_4_[var2].unknown_0_ = var1[0];
@@ -53,7 +53,7 @@ extern "C" ARM Struct_020d4c7c func_020d4c7c(const Struct_020d4c7c_2* arg0)
         var3 += var5;
         if (var3 > var4)
         {
-            var0.unknown_0_ = 0;
+            var0.elementCount_0_ = 0;
             return var0;
         }
         var1 += var5;

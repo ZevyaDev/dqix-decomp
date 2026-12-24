@@ -14,11 +14,11 @@ struct Struct_ov004_02167434_2 {
 
 struct Struct_ov004_02167434 {
     char unknown_0_[8];
-    struct Struct_ov004_02167434_2* unknown_8_;
+    struct Struct_ov004_02167434_2* pFirstShownQuest_8_;
     char unknown_c_[0x3c];
-    short unknown_48_;
-    short unknown_4a_;
-    short unknown_4c_;
+    short questCount_48_;
+    short extraQuestCount_4a_;
+    short shownQuestCount_4c_;
     char unknown_4e_[3];
     unsigned char unknown_51_[1];
 };
@@ -79,8 +79,8 @@ extern "C" ARM int func_ov004_02167434(void* arg0) {
     func_ov004_02165f2c();
 
     struct Struct_ov004_02167434* var11 = inline_ov004_02167434();
-    struct Struct_ov004_02167434_2* var12 = var11->unknown_8_;
-    if (var11->unknown_4c_ != 0 && var12 != 0) {
+    struct Struct_ov004_02167434_2* var12 = var11->pFirstShownQuest_8_;
+    if (var11->shownQuestCount_4c_ != 0 && var12 != 0) {
         func_ov004_02165ef4(arg0);
         short var13 = 0;
         while (var12 != 0 && var0 != var13) {
@@ -106,7 +106,7 @@ extern "C" ARM int func_ov004_02167434(void* arg0) {
             ReloadQuestDisplay_0208bf28((struct QuestDisplay_02065990_2*)((char*)var17 + 0x34), 9999, var16);
         }
         func_ov004_02166bd8(arg0);
-        if (var11->unknown_48_ == 0 && var11->unknown_4a_ == 0) {
+        if (var11->questCount_48_ == 0 && var11->extraQuestCount_4a_ == 0) {
             QueueMenuScriptEntry_ov011_021848a0(arg0, 0x6b);
         } else {
             QueueMenuScriptEntry_ov011_021848a0(arg0, 0x12c);

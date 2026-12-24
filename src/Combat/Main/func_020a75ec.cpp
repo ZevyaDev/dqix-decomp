@@ -26,16 +26,16 @@
 struct Struct_020a75ec {
     Object3D unknown_0_;
     short unknown_ac_;
-    short unknown_ae_;
+    short targetFacing_ae_;
     char unknown_b0_[4];
     short unknown_b4_;
     char unknown_b6_[0x7a];
-    unsigned int unknown_130_;
+    unsigned int wrapFlags_130_;
     char unknown_134_[8];
-    unsigned short unknown_13c_;
+    unsigned short swayAngle_13c_;
     short unknown_13e_;
-    int unknown_140_;
-    Vector3i unknown_144_;
+    int swayOffset_140_;
+    Vector3i previousPosition_144_;
     unsigned char unknown_150_;
     char unknown_151_[3];
     unsigned char unknown_154_;
@@ -73,34 +73,34 @@ extern "C" ARM void func_020a75ec(Struct_020a75ec* arg0) {
     func_020332ac(arg0);
     arg0->unknown_b4_ = var2;
     func_020a78dc(arg0);
-    arg0->unknown_13c_ += var0->GetTickCount() * 364;
-    arg0->unknown_140_ = g_fixSinCosTable[((arg0->unknown_13c_ >> 4) * 2 + 1)] >> 4;
+    arg0->swayAngle_13c_ += var0->GetTickCount() * 364;
+    arg0->swayOffset_140_ = g_fixSinCosTable[((arg0->swayAngle_13c_ >> 4) * 2 + 1)] >> 4;
     if (var1->currentZoneID_ != 10000) return;
     Vector3i var3;
     int var4 = 0;
     var3 = arg0->unknown_0_.position_;
-    arg0->unknown_130_ = 0;
+    arg0->wrapFlags_130_ = 0;
     if (var3.x >= 0x90000) {
         var3.x -= 0x120000;
-        arg0->unknown_130_ |= 1;
+        arg0->wrapFlags_130_ |= 1;
         var4 = 1;
     } else if (var3.x < -0x90000) {
         var3.x += 0x120000;
-        arg0->unknown_130_ |= 2;
+        arg0->wrapFlags_130_ |= 2;
         var4 = 1;
     }
     if (var3.z >= 0x70000) {
         var3.z -= 0xe0000;
-        arg0->unknown_130_ |= 4;
+        arg0->wrapFlags_130_ |= 4;
         var4 = 1;
     } else if (var3.z < -0x70000) {
         var3.z += 0xe0000;
-        arg0->unknown_130_ |= 8;
+        arg0->wrapFlags_130_ |= 8;
         var4 = 1;
     }
     if (var4) {
         arg0->unknown_0_.position_ = var3;
-        arg0->unknown_144_ = var3;
+        arg0->previousPosition_144_ = var3;
     }
     GameResources* var5 = GetGameResources();
     void* var6 = var5->unknown_ptr_array_36fc[0];
@@ -114,7 +114,7 @@ extern "C" ARM void func_020a75ec(Struct_020a75ec* arg0) {
             }
         }
         *(Vector3i*)((char*)var1 + Enum_020a75ec_10100) = arg0->unknown_0_.position_;
-        *(int*)((char*)var1 + Enum_020a75ec_10112) = arg0->unknown_ae_;
+        *(int*)((char*)var1 + Enum_020a75ec_10112) = arg0->targetFacing_ae_;
     }
     int var10;
     int var11;

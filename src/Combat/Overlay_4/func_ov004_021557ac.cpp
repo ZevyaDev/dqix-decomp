@@ -12,7 +12,7 @@
 
 struct Struct_ov004_021557ac_2 { unsigned int unknown_0_; SafeAllocator unknown_4_; };
 struct Struct_ov004_021557ac_3 { short unknown_0_; short unknown_2_; unsigned char unknown_4_; unsigned char unknown_5_; };
-struct Struct_ov004_021557ac_4 { Struct_ov004_021557ac_3 unknown_0_[2]; unsigned short unknown_c_; unsigned short unknown_e_; unsigned char unknown_10_; };
+struct Struct_ov004_021557ac_4 { Struct_ov004_021557ac_3 unknown_0_[2]; unsigned short unknown_c_; unsigned short collectedCount_e_; unsigned char sortOrder_10_; };
 struct ItemTable_0201099c_10;
 struct Struct_ov002_0215b2c8;
 struct Struct_ov004_021557ac_5 { unsigned char unknown_0_[0x8c]; unsigned char unknown_8c_[1]; };
@@ -64,8 +64,8 @@ extern "C" ARM int func_ov004_021557ac(void* arg0) {
         var1->unknown_0_[var2].unknown_5_ = 0;
     }
     var1->unknown_c_ = 0;
-    var1->unknown_e_ = 0;
-    var1->unknown_10_ = 0;
+    var1->collectedCount_e_ = 0;
+    var1->sortOrder_10_ = 0;
     unsigned char var3 = 0;
     short var4 = 8;
     short var5;
@@ -96,7 +96,7 @@ extern "C" ARM int func_ov004_021557ac(void* arg0) {
     for (unsigned char var14 = 0; var14 < 2; var14++) {
         Struct_ov004_021557ac_3* var15 = &var13->unknown_0_[var14];
         var13->unknown_c_ += var15->unknown_4_;
-        var13->unknown_e_ += var15->unknown_5_;
+        var13->collectedCount_e_ += var15->unknown_5_;
     }
     Struct_ov004_021557ac* var16 = (Struct_ov004_021557ac*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x2d);
     Struct_ov004_021557ac* var17 = (Struct_ov004_021557ac*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);

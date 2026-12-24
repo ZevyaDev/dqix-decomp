@@ -31,10 +31,10 @@ struct Struct_ov015_02190d7c_4 {
     char unknown_0_[0x2c];
     struct Struct_ov015_02190d7c_3* unknown_2c_;
     char unknown_30_[0x38 - 0x2c - 4];
-    signed char unknown_38_;
+    signed char removedModelType_38_;
     char unknown_39_[0x194 - 0x38 - 1];
-    int unknown_194_;
-    int unknown_198_;
+    int menuMode_194_;
+    int otherMenuMode_198_;
     char unknown_19c_[0x1a4 - 0x198 - 4];
     int unknown_1a4_;
 };
@@ -60,12 +60,12 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
         return;
     }
 
-    int var3 = arg0->unknown_194_;
-    arg0->unknown_194_ = arg0->unknown_198_;
-    arg0->unknown_198_ = var3;
+    int var3 = arg0->menuMode_194_;
+    arg0->menuMode_194_ = arg0->otherMenuMode_198_;
+    arg0->otherMenuMode_198_ = var3;
 
     int var4;
-    if (arg0->unknown_194_ == 2) {
+    if (arg0->menuMode_194_ == 2) {
         func_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
         arg0->unknown_1a4_ = 0x23;
         goto cleanup;
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
         var4 = func_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
     } while (var4 >= 0x23);
 
-    signed char var5 = arg0->unknown_38_;
+    signed char var5 = arg0->removedModelType_38_;
     if (var5 >= 0) {
         switch (var5) {
         case 0:
@@ -91,9 +91,9 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
             goto reset;
         default:
         reset:
-            arg0->unknown_38_ = -1;
-            if (arg0->unknown_194_ == 1) {
-                arg0->unknown_194_ = 0;
+            arg0->removedModelType_38_ = -1;
+            if (arg0->menuMode_194_ == 1) {
+                arg0->menuMode_194_ = 0;
             }
             break;
         }

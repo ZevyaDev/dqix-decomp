@@ -19,9 +19,9 @@ struct Struct_ov015_0218bb14 { int unknown_0_; Struct_ov015_02191c70_2* unknown_
 struct Struct_ov015_0218bb14_2 { void* unknown_0_; Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int unknown_c_; };
 struct Struct_ov015_02191c70_3 {
     char unknown_0_[0x2c];
-    Struct_ov015_02191c70* unknown_2c_;
+    Struct_ov015_02191c70* pFirstModelNode_2c_;
     char unknown_30_[0xc];
-    Struct_ov015_0218bb14_2 unknown_3c_;
+    Struct_ov015_0218bb14_2 menuTables_3c_;
     char unknown_4c_[0x1a4-0x4c];
     int unknown_1a4_;
 };
@@ -45,10 +45,10 @@ extern "C" int func_ov015_0218f27c(Struct_ov015_0218f02c*, Struct_ov015_02191c70
 
 // USA: func_ov015_02191c70
 extern "C" ARM void func_ov015_02191c70(Struct_ov015_02191c70_3* arg0, int arg1) {
-    Struct_ov015_0218bb14* var0 = func_ov015_0218bb14(&arg0->unknown_3c_, arg1);
+    Struct_ov015_0218bb14* var0 = func_ov015_0218bb14(&arg0->menuTables_3c_, arg1);
     if (!var0) return;
     if (g_keyManager.TestKeysHeld(0x100)) {
-        Struct_ov015_02191c70* var1 = arg0->unknown_2c_;
+        Struct_ov015_02191c70* var1 = arg0->pFirstModelNode_2c_;
         while (var1) {
             func_ov015_0218f0c4(var1->unknown_0_);
             func_02012da4(&gMainHeap_02114e20, var1->unknown_0_);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov015_02191c70(Struct_ov015_02191c70_3* arg0, int arg1)
             var1 = var1->unknown_4_;
             func_02012da4(&gMainHeap_02114e20, var2);
         }
-        arg0->unknown_2c_ = 0;
+        arg0->pFirstModelNode_2c_ = 0;
     }
     Struct_ov015_02191c70_2* var3 = var0->unknown_4_;
     int var4;
@@ -107,7 +107,7 @@ extern "C" ARM void func_ov015_02191c70(Struct_ov015_02191c70_3* arg0, int arg1)
                 func_02012da4(&gMainHeap_02114e20, var5);
                 return;
             }
-            Struct_ov015_02191c70** var8 = &arg0->unknown_2c_;
+            Struct_ov015_02191c70** var8 = &arg0->pFirstModelNode_2c_;
             while (*var8) var8 = &(*var8)->unknown_4_;
             *var8 = var5;
         }

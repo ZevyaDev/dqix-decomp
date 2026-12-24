@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 
 struct Struct_020cfc00 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int year_0_;
+    unsigned int month_4_;
+    unsigned int day_8_;
     int unknown_c_;
 };
 
 // USA: func_020cfc00  (NitroSDK: RTC_GetDayOfWeek)
 extern "C" ARM int func_020cfc00(struct Struct_020cfc00* arg0) {
     int var0;
-    int var1 = (int)(2000 + arg0->unknown_0_);
-    int var2 = (int)arg0->unknown_4_;
-    int var3 = (int)arg0->unknown_8_;
+    int var1 = (int)(2000 + arg0->year_0_);
+    int var2 = (int)arg0->month_4_;
+    int var3 = (int)arg0->day_8_;
 
     var2 -= 2;
 

@@ -8,12 +8,12 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
 struct Struct_ov004_02166b40 {
     char unknown_0_[0x48];
-    short unknown_48_;
-    short unknown_4a_;
+    short questCount_48_;
+    short extraQuestCount_4a_;
     char unknown_4c_[4];
     unsigned char unknown_50_0_ : 6;
-    unsigned char unknown_50_6_ : 1;
-    unsigned char unknown_50_7_ : 1;
+    unsigned char isExtraQuestList_50_6_ : 1;
+    unsigned char isSortedByStatus_50_7_ : 1;
 };
 #if defined(jpn)
 struct Struct_ov004_0217101c { unsigned int unknown_0_; struct Struct_ov004_02166b40* unknown_4_; };
@@ -31,13 +31,13 @@ extern "C" ARM int func_ov004_02166b40(void* arg0) {
     int var1 = GetMenuGridCursorCell_ov023_021f6558(arg0, 0x5a);
     short var2;
     if (var1 != 0xb4 && var1 == 0xb5) {
-        var0->unknown_50_6_ = 1;
-        var0->unknown_50_7_ = 1;
-        var2 = var0->unknown_4a_;
+        var0->isExtraQuestList_50_6_ = 1;
+        var0->isSortedByStatus_50_7_ = 1;
+        var2 = var0->extraQuestCount_4a_;
     } else {
-        var0->unknown_50_6_ = 0;
-        var0->unknown_50_7_ = 1;
-        var2 = var0->unknown_48_;
+        var0->isExtraQuestList_50_6_ = 0;
+        var0->isSortedByStatus_50_7_ = 1;
+        var2 = var0->questCount_48_;
     }
 
     if (var2 != 0) {

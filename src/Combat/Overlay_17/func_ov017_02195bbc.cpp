@@ -48,7 +48,7 @@ struct Struct_ov017_02195bbc {
     char unknown_8_[0x34c0 - 0x8];
     void* pSubScreenDisplay_36d0_;
     char unknown_34c4_[0x34ec - 0x34c4];
-    int unknown_36fc_;
+    int pTaskQueue_36fc_;
     char unknown_34f0_[0x3508 - 0x34f0];
     unsigned char* pBattleManager_3718_;
     char unknown_350c_[0x3930 - 0x350c];
@@ -60,7 +60,7 @@ struct Struct_ov017_02195bbc {
     char unknown1_8_[0x36d0 - 0x8];
     void* pSubScreenDisplay_36d0_;
     char unknown_36d4_[0x36fc - 0x36d4];
-    int unknown_36fc_;
+    int pTaskQueue_36fc_;
     char unknown_3700_[0x3718 - 0x3700];
     unsigned char* pBattleManager_3718_;
     char unknown_371c_[0x3b50 - 0x371c];
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
     var4 = (Zone3D**)func_02010768(var3);
 
     if (IsBrightnessWithinValidRange((GameResources*)arg0, false)) {
-        DrawTaskQueue3D_ov017_021a3dcc(arg0->unknown_36fc_);
+        DrawTaskQueue3D_ov017_021a3dcc(arg0->pTaskQueue_36fc_);
         if (TestFlags04((GameResources*)(arg0->unknown_0_), 2) == 0) {
             DrawZone_02016874(var1);
         }

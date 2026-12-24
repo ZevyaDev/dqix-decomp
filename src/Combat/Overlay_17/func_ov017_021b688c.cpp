@@ -22,22 +22,22 @@ struct Struct_ov017_021b688c {
 #else
     char unknown1_0_[0x330];
 #endif
-    unsigned int unknown_330_;
+    unsigned int savedMainScreenLayers_330_;
 #if defined(jpn)
     char unknown_21c_[0x2a8 - 0x21c];
 #else
     char unknown_334_[0x480 - 0x334];
 #endif
-    short unknown_480_;
+    short selectedMemberId_480_;
     char unknown_482_[0x4a1 - 0x482];
-    unsigned char unknown_4a1_;
+    unsigned char entryMode_4a1_;
     char unknown_4a2_[0x22];
 };
 struct Struct_ov017_021b688c_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     char unknown_2_[6];
-    SafeAllocator unknown_8_;
+    SafeAllocator allocator_8_;
     unsigned char unknown_1c_;
     unsigned char unknown_1d_;
     unsigned char unknown_1e_;
@@ -87,9 +87,9 @@ extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
             arg0->unknown_1_ = 1;
             return;
         }
-        arg0->unknown_8_.CreateTypeA(var3, 0x1b800);
-        arg0->unknown_8_.Reset();
-        arg0->unknown_24_ = (Struct_ov017_021b688c*)arg0->unknown_8_.Allocate(sizeof(Struct_ov017_021b688c));
+        arg0->allocator_8_.CreateTypeA(var3, 0x1b800);
+        arg0->allocator_8_.Reset();
+        arg0->unknown_24_ = (Struct_ov017_021b688c*)arg0->allocator_8_.Allocate(sizeof(Struct_ov017_021b688c));
         if (!arg0->unknown_24_) {
             LoadFileTables_020a0c0c();
             arg0->unknown_1_ = 1;
@@ -97,9 +97,9 @@ extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
         }
         func_020a1df8(3);
         func_ov003_0215f9c0(arg0->unknown_24_, arg0->unknown_1c_);
-        arg0->unknown_24_->unknown_4a1_ = arg0->unknown_1f_;
-        arg0->unknown_24_->unknown_480_ = arg0->unknown_20_;
-        func_ov003_0215f8cc(arg0->unknown_24_, &arg0->unknown_8_);
+        arg0->unknown_24_->entryMode_4a1_ = arg0->unknown_1f_;
+        arg0->unknown_24_->selectedMemberId_480_ = arg0->unknown_20_;
+        func_ov003_0215f8cc(arg0->unknown_24_, &arg0->allocator_8_);
         DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)var0));
         arg0->unknown_1d_++;
     } else if (arg0->unknown_1d_ == 1) {
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov017_021b688c(Struct_ov017_021b688c_2* arg0) {
         func_ov003_0215fb94(arg0->unknown_24_);
         arg0->unknown_1d_++;
     } else if (arg0->unknown_1d_ == 3) {
-        DISPCNT = (arg0->unknown_24_->unknown_330_ << 8) | (DISPCNT & ~0x1f00);
+        DISPCNT = (arg0->unknown_24_->savedMainScreenLayers_330_ << 8) | (DISPCNT & ~0x1f00);
         arg0->unknown_1d_++;
         func_ov017_021b67d8(arg0);
         arg0->unknown_1_ = 1;

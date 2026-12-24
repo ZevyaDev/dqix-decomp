@@ -44,8 +44,8 @@ struct Struct_ov017_021bacd8 {
     unsigned char unknown_1_;
     char unknown_2_[6];
     int unknown_8_;
-    SafeAllocator unknown_c_;
-    void* unknown_20_;
+    SafeAllocator allocator_c_;
+    void* pInn_20_;
 };
 
 // USA: func_ov017_021bacd8
@@ -70,32 +70,32 @@ extern "C" ARM void func_ov017_021bacd8(Struct_ov017_021bacd8* arg0) {
             arg0->unknown_1_ = 1;
             return;
         }
-        arg0->unknown_c_.CreateTypeA(var6, Enum_ov017_021bacd8_62524);
-        arg0->unknown_c_.Reset();
-        void* var7 = arg0->unknown_c_.Allocate(Enum_ov017_021bacd8_1020);
-        arg0->unknown_20_ = var7;
+        arg0->allocator_c_.CreateTypeA(var6, Enum_ov017_021bacd8_62524);
+        arg0->allocator_c_.Reset();
+        void* var7 = arg0->allocator_c_.Allocate(Enum_ov017_021bacd8_1020);
+        arg0->pInn_20_ = var7;
         if (var7 == NULL) {
             LoadFileTables_020a0c0c();
             arg0->unknown_1_ = 1;
             return;
         }
         func_020a1df8(3);
-        func_ov003_0215c650(arg0->unknown_20_);
-        CreateInnAllocators_ov003_0215c568(arg0->unknown_20_, &arg0->unknown_c_);
+        func_ov003_0215c650(arg0->pInn_20_);
+        CreateInnAllocators_ov003_0215c568(arg0->pInn_20_, &arg0->allocator_c_);
         arg0->unknown_8_ += 1;
         return;
     }
     if (var5 == 1) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-            func_ov003_0215caa4(arg0->unknown_20_);
+            func_ov003_0215caa4(arg0->pInn_20_);
         }
-        if (UpdateInn_ov003_0215c924(arg0->unknown_20_, var4) != 0) {
+        if (UpdateInn_ov003_0215c924(arg0->pInn_20_, var4) != 0) {
             arg0->unknown_8_ += 1;
         }
         return;
     }
     if (var5 == 2) {
-        func_ov003_0215c800(arg0->unknown_20_);
+        func_ov003_0215c800(arg0->pInn_20_);
         arg0->unknown_8_ += 1;
         return;
     }

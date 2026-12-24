@@ -17,7 +17,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-struct Struct_ov004_02155bbc_3 { char unknown_0_[0x10]; unsigned char unknown_10_; };
+struct Struct_ov004_02155bbc_3 { char unknown_0_[0x10]; unsigned char sortOrder_10_; };
 extern struct Struct_ov004_02155bbc_3* gItemListCompletion_ov004_021707c4;
 
 class Struct_ov004_02155bbc {
@@ -57,8 +57,8 @@ extern "C" ARM int func_ov004_02155bbc(void* arg0) {
     void* var0 = (void*)func_ov004_021551a8(arg0);
     if (!var0) return 0;
 
-    gItemListCompletion_ov004_021707c4->unknown_10_++;
-    gItemListCompletion_ov004_021707c4->unknown_10_ &= 1;
+    gItemListCompletion_ov004_021707c4->sortOrder_10_++;
+    gItemListCompletion_ov004_021707c4->sortOrder_10_ &= 1;
 
     func_ov004_02155b6c(arg0);
 

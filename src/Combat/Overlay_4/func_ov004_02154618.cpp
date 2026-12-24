@@ -5,7 +5,7 @@ extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsi
 extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, int value, int colorIndex);
 extern "C" void func_ov004_021536e0(void* arg0, int arg1, int arg2);
 
-struct Struct_ov004_021546c0 { short unknown_0_; short unknown_2_; unsigned char unknown_4_; unsigned char unknown_5_; };
+struct Struct_ov004_021546c0 { short category_0_; short subcategory_2_; unsigned char unknown_4_; unsigned char collectedCount_5_; };
 extern Struct_ov004_021546c0* gWardrobeCompletion_ov004_021707c0;
 extern "C" void func_ov004_021546c0(Struct_ov004_021546c0* arg0, int arg1, int arg2, unsigned char* arg3, unsigned char* arg4);
 

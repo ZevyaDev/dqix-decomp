@@ -5,7 +5,7 @@
 
 typedef struct Struct_020d4c7c
 {
-    unsigned char unknown_0_;
+    unsigned char elementCount_0_;
     unsigned char unknown_1_[3];
     struct
     {
@@ -18,7 +18,7 @@ typedef struct Struct_020d4c7c
 
 typedef struct Struct_020d4c7c_2
 {
-    unsigned short unknown_0_;
+    unsigned short halfwordCount_0_;
     unsigned short unknown_2_;
     unsigned char unknown_4_[6];
     unsigned short unknown_a_;
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov031_02235a44(Struct_ov031_02235a44_2* arg0) {
         }
         var5->unknown_28_ = 1;
         func_020d4c7c(&var6, var0);
-        var4 = var6.unknown_0_;
+        var4 = var6.elementCount_0_;
         for (var3 = 0; var3 < var4; var3++) {
             if (var6.unknown_4_[var3].unknown_0_ == 0x30) {
                 var5->unknown_28_ = 2;

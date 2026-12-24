@@ -2,17 +2,17 @@
 
 struct Struct_020a8304_3 { unsigned char unknown_0_; unsigned char unknown_1_; char unknown_2_[0x2c - 2]; };
 struct Struct_020a8304 {
-    struct Struct_020a8304_3* unknown_0_;
+    struct Struct_020a8304_3* pEntries_0_;
     char unknown_4_[2];
-    unsigned short unknown_6_;
+    unsigned short entryCount_6_;
 };
 
 extern "C" struct Struct_020a8304_3* func_020a8458(struct Struct_020a8304* arg0);
 
 struct Struct_020a8304_2 {
-    struct Struct_020a8304_3* unknown_0_;
+    struct Struct_020a8304_3* pEntries_0_;
     char unknown_4_[2];
-    unsigned short unknown_6_;
+    unsigned short entryCount_6_;
     struct Struct_020a8304_3* unknown_8_;
     unsigned short unknown_c_;
 };
@@ -20,8 +20,8 @@ struct Struct_020a8304_2 {
 // USA: func_020a8304
 extern "C" ARM void func_020a8304(struct Struct_020a8304_2* arg0) {
     int var0;
-    for (var0 = 0; var0 < arg0->unknown_6_; var0++) {
-        struct Struct_020a8304_3* var1 = (struct Struct_020a8304_3*)((char*)arg0->unknown_0_ + var0 * 0x2c);
+    for (var0 = 0; var0 < arg0->entryCount_6_; var0++) {
+        struct Struct_020a8304_3* var1 = (struct Struct_020a8304_3*)((char*)arg0->pEntries_0_ + var0 * 0x2c);
         var1->unknown_1_ = 0xff;
     }
     arg0->unknown_8_ = 0;

@@ -6,8 +6,8 @@
 #include "std_library_functions.h"
 
 struct Struct_020f1758 {
-    int unknown_0_;
-    int unknown_4_;
+    int native_0_;
+    int nativeIndex_4_;
 };
 
 extern int data_02109cc4[49];
@@ -20,14 +20,14 @@ extern "C" ARM void SetQuestBattleScriptNatives_0209dc4c(void* scriptVM) {
     memset(data_02109cc4, 0, sizeof(data_02109cc4));
 
     for (struct Struct_020f1758* var0 = &data_020f1758; var0 != NULL; var0++) {
-        if (var0->unknown_0_ == 0) {
+        if (var0->native_0_ == 0) {
             break;
         }
-        if (var0->unknown_4_ >= 0 && var0->unknown_4_ < 49) {
-            if (data_02109cc4[var0->unknown_4_] != 0) {
+        if (var0->nativeIndex_4_ >= 0 && var0->nativeIndex_4_ < 49) {
+            if (data_02109cc4[var0->nativeIndex_4_] != 0) {
                 for (;;) {}
             } else {
-                data_02109cc4[var0->unknown_4_] = var0->unknown_0_;
+                data_02109cc4[var0->nativeIndex_4_] = var0->native_0_;
             }
         }
     }

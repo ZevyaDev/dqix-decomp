@@ -11,24 +11,24 @@ extern int data_020f2a30;
 
 struct Struct_ov017_021b3444_2 {
     unsigned char unknown_0_[8];
-    short unknown_8_;
+    short memberIndex_8_;
     unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned char loadFlags_b_;
     unsigned char unknown_c_[4];
-    int unknown_10_;
+    int loadTaskId_10_;
 };
 
 // USA: func_ov017_021b3444
 extern "C" ARM int func_ov017_021b3444(struct Struct_ov017_021b3444_2* arg0) {
     GameState* var0 = GameState::GetInstance();
     int var1 = (int)BackgroundLoader::GetInstance();
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_8_);
+    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->memberIndex_8_);
     if (var2 != 0) {
         if (func_ov017_021b354c((Struct_ov017_021b3444*)var2) != 0) {
 #if defined(jpn)
-            arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
+            arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
 #else
-            arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
+            arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
 #endif
             return 1;
         }
@@ -36,8 +36,8 @@ extern "C" ARM int func_ov017_021b3444(struct Struct_ov017_021b3444_2* arg0) {
 
     int var3[11];
     short var4[11];
-    GetPartyMemberModelParts_02072afc(arg0->unknown_8_, var3, var4);
-    int var5 = arg0->unknown_b_ & 1;
+    GetPartyMemberModelParts_02072afc(arg0->memberIndex_8_, var3, var4);
+    int var5 = arg0->loadFlags_b_ & 1;
 
     int var6;
     for (var6 = 0; var6 < 0xb; var6++) {
@@ -55,9 +55,9 @@ extern "C" ARM int func_ov017_021b3444(struct Struct_ov017_021b3444_2* arg0) {
             continue;
         }
 #if defined(jpn)
-        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
+        arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
 #else
-        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
+        arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadFileInGP2((const char*)(gItemDataPath_020f2a38), (const char*)(data_020f2a30), (SafeAllocator*)(0));
 #endif
         return 1;
     }

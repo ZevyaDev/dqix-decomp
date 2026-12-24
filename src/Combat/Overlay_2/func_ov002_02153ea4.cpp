@@ -14,7 +14,7 @@ extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIn
 extern "C" int func_ov002_02154b94(void *arg0, int arg1);
 
 struct Struct_ov002_02153ea4 {
-    unsigned char unknown_0_;
+    unsigned char result_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
     unsigned char unknown_4_;
@@ -52,21 +52,21 @@ extern "C" ARM int func_ov002_02153ea4(void *arg0, Struct_ov002_02153ea4_2 *arg1
         int var7           = arg1->unknown_4_[var5];
         if (!IsInParty_02086ef0(var0, var7)) var6->unknown_4_ = 1;
         if (!func_ov002_02154a6c(arg0, var7, arg1->unknown_2_)) {
-            var6->unknown_0_ = 1;
+            var6->result_0_ = 1;
             continue;
         }
         if (func_ov002_02154b94(arg0, var7)) {
-            var6->unknown_0_ = 2;
+            var6->result_0_ = 2;
             continue;
         }
         if (!HasPartyMemberHP_ov002_02154a34(arg0, var7)) continue;
         if (var6->unknown_4_) {
             var6->unknown_2_ = 1;
-            var6->unknown_0_ = 3;
+            var6->result_0_ = 3;
         } else {
             var6->unknown_2_ = func_ov002_021549c8(arg0, var7, 2, var6);
         }
-        if (var6->unknown_0_ == 0) continue;
+        if (var6->result_0_ == 0) continue;
         if (IsLocalWirelessOn_0202b7d8(var1) && IsInParty_02086ef0(var0, var7)) {
             QueuePartyMemberStatusPacket_ov017_021c9e00(var7, 0, 0, 1);
         }

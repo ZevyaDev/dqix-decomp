@@ -4,9 +4,9 @@ extern int data_02114e50;
 
 struct Struct_02076080 {
     char unknown_0_[0x20];
-    int* unknown_20_;           // 0x20
+    int* pFrameDurations_20_;           // 0x20
     char unknown_24_[0x30];    // 0x24..0x53
-    int unknown_54_;            // 0x54
+    int animationCount_54_;            // 0x54
     char unknown_58_[0x7];     // 0x58..0x5e
     unsigned char unknown_5f_;  // 0x5f
     int unknown_60_;            // 0x60
@@ -19,11 +19,11 @@ struct Struct_02076080 {
 extern "C" ARM void func_02076928(struct Struct_02076080* arg0, int arg1) {
     int* var0;
     if (arg0->unknown_5f_ == 0) return;
-    if (arg0->unknown_54_ <= 0) return;
+    if (arg0->animationCount_54_ <= 0) return;
     if (arg0->unknown_64_ == arg1 || arg1 == 0) return;
     arg0->unknown_60_ = 0;
     arg0->unknown_64_ = arg1;
     arg0->unknown_68_ = data_02114e50;
-    var0 = arg0->unknown_20_;
+    var0 = arg0->pFrameDurations_20_;
     arg0->unknown_6c_ = ((int*)var0[arg0->unknown_64_])[arg0->unknown_60_];
 }

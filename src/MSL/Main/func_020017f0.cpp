@@ -15,7 +15,7 @@ struct Struct_020017f0_2 {
     int unknown_18_;
     int unknown_1c_;
     char unknown_20_[0x4];
-    int unknown_24_;
+    int pBufferPosition_24_;
     int unknown_28_;
     char unknown_2c_[0x14];
     void* unknown_40_;
@@ -27,7 +27,7 @@ typedef int (*Type_020017f0)(int, int, int*, int);
 
 // USA: func_020017f0
 extern "C" ARM int func_020017f0(Struct_020017f0_2* arg0, int* arg1) {
-    int var0 = arg0->unknown_24_ - arg0->unknown_1c_;
+    int var0 = arg0->pBufferPosition_24_ - arg0->unknown_1c_;
     if (var0 != 0) {
         arg0->unknown_28_ = var0;
         if (!((Struct_020017f0*)&arg0->unknown_4_)->unknown_1_4_) {

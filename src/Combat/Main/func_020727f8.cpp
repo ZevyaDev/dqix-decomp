@@ -15,13 +15,13 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 extern int data_020f0cc8;
 
 struct Struct_02108db0_3 {
-    unsigned char unknown_0_;
+    unsigned char skippedStringCount_0_;
     char unknown_1_;
-    unsigned short unknown_2_;
-    void* unknown_4_;
-    void* unknown_8_;
-    int unknown_c_;
-    void* unknown_10_;
+    unsigned short idFilterCount_2_;
+    void* pDestination_4_;
+    void* pIdFilter_8_;
+    int allocator_c_;
+    void* pStringList_10_;
 };
 extern struct Struct_02108db0_3 data_02108db0;
 
@@ -34,12 +34,12 @@ extern "C" ARM void func_020727f8(void* arg0, const char* arg1, int arg2, void* 
 
     struct Struct_02013fb4* var2 = (struct Struct_02013fb4*)LoadFileIntoMemory(arg1, g_fileScratchSpace, &var0);
     if (var2 != 0) {
-        data_02108db0.unknown_10_ = arg0;
-        data_02108db0.unknown_c_ = 0;
-        data_02108db0.unknown_8_ = &arg2;
-        data_02108db0.unknown_2_ = 1;
-        data_02108db0.unknown_4_ = arg3;
-        data_02108db0.unknown_0_ = arg4;
+        data_02108db0.pStringList_10_ = arg0;
+        data_02108db0.allocator_c_ = 0;
+        data_02108db0.pIdFilter_8_ = &arg2;
+        data_02108db0.idFilterCount_2_ = 1;
+        data_02108db0.pDestination_4_ = arg3;
+        data_02108db0.skippedStringCount_0_ = arg4;
 
         ((Script*)((struct Struct_0201f040*)var1))->Initialize();
         ((Script*)var1)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0cc8);

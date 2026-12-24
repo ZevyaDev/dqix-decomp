@@ -25,21 +25,21 @@ enum { Enum_020ad61c_10168 = 0x27b8, Enum_020ad61c_10180 = 0x27c4 };
 struct Struct_020ad61c_3 {
     Object3D unknown_0_;
     short unknown_ac_;
-    short unknown_ae_;
+    short targetFacing_ae_;
     unsigned char unknown_b0_[0x80];
-    int unknown_130_;
+    int wrapFlags_130_;
     unsigned char unknown_134_[8];
     int unknown_13c_;
     int unknown_140_;
-    int unknown_144_;
+    int moveSpeed_144_;
     int unknown_148_;
     unsigned short unknown_14c_;
     unsigned short unknown_14e_;
     int unknown_150_;
     unsigned char unknown_154_[16];
-    Vector3i unknown_164_;
+    Vector3i middlePosition_164_;
     int unknown_170_;
-    Vector3i unknown_174_;
+    Vector3i rearPosition_174_;
     int unknown_180_;
 };
 struct QueueNode_02015438;
@@ -73,7 +73,7 @@ extern "C" ARM void func_020ad61c(Struct_020ad61c_3* arg0) {
     int var2;
     GameState* var3 = GameState::GetInstance();
     var0 = GetZone3D_02012fe4();
-    int var4 = arg0->unknown_144_;
+    int var4 = arg0->moveSpeed_144_;
     int var5 = arg0->unknown_148_;
     func_020332ac(arg0);
     func_020adda4(arg0);
@@ -81,7 +81,7 @@ extern "C" ARM void func_020ad61c(Struct_020ad61c_3* arg0) {
     case 0:
         func_020adaac(arg0);
         *(Vector3i*)((char*)var0 + Enum_020ad61c_10168) = arg0->unknown_0_.position_;
-        *(int*)((char*)var0 + Enum_020ad61c_10180) = arg0->unknown_ae_;
+        *(int*)((char*)var0 + Enum_020ad61c_10180) = arg0->targetFacing_ae_;
         arg0->unknown_140_ = 0;
         break;
     case 1:
@@ -91,35 +91,35 @@ extern "C" ARM void func_020ad61c(Struct_020ad61c_3* arg0) {
         func_020ae3f4((Struct_020ad61c_2*)arg0);
         break;
     }
-    arg0->unknown_144_ = var4;
+    arg0->moveSpeed_144_ = var4;
     arg0->unknown_148_ = var5;
     arg0->unknown_14c_ += var3->GetTickCount() * 364;
     arg0->unknown_150_ = g_fixSinCosTable[(arg0->unknown_14c_ >> 4) * 2 + 1] >> 4;
     if (var0->currentZoneID_ != 10100) return;
     Vector3i var6;
     var6 = arg0->unknown_0_.position_;
-    arg0->unknown_130_ = 0;
+    arg0->wrapFlags_130_ = 0;
     if (var6.x >= 0x90000) {
-        arg0->unknown_130_ |= 1;
+        arg0->wrapFlags_130_ |= 1;
         var6.x -= 0x120000;
-        arg0->unknown_164_.x -= 0x120000;
-        arg0->unknown_174_.x -= 0x120000;
+        arg0->middlePosition_164_.x -= 0x120000;
+        arg0->rearPosition_174_.x -= 0x120000;
     } else if (var6.x < -0x90000) {
-        arg0->unknown_130_ |= 2;
+        arg0->wrapFlags_130_ |= 2;
         var6.x += 0x120000;
-        arg0->unknown_164_.x += 0x120000;
-        arg0->unknown_174_.x += 0x120000;
+        arg0->middlePosition_164_.x += 0x120000;
+        arg0->rearPosition_174_.x += 0x120000;
     }
     if (var6.z >= 0x70000) {
-        arg0->unknown_130_ |= 4;
+        arg0->wrapFlags_130_ |= 4;
         var6.z -= 0xe0000;
-        arg0->unknown_164_.z -= 0xe0000;
-        arg0->unknown_174_.z -= 0xe0000;
+        arg0->middlePosition_164_.z -= 0xe0000;
+        arg0->rearPosition_174_.z -= 0xe0000;
     } else if (var6.z < -0x70000) {
-        arg0->unknown_130_ |= 8;
+        arg0->wrapFlags_130_ |= 8;
         var6.z += 0xe0000;
-        arg0->unknown_164_.z += 0xe0000;
-        arg0->unknown_174_.z += 0xe0000;
+        arg0->middlePosition_164_.z += 0xe0000;
+        arg0->rearPosition_174_.z += 0xe0000;
     }
     arg0->unknown_0_.position_ = var6;
     GameResources* var7 = GetGameResources();
@@ -138,8 +138,8 @@ extern "C" ARM void func_020ad61c(Struct_020ad61c_3* arg0) {
     int var14[3];
     Struct_02015ef4 var15[3] = {};
     var15[0] = *(Struct_02015ef4*)&arg0->unknown_0_.position_;
-    var15[1] = *(Struct_02015ef4*)&arg0->unknown_164_;
-    var15[2] = *(Struct_02015ef4*)&arg0->unknown_174_;
+    var15[1] = *(Struct_02015ef4*)&arg0->middlePosition_164_;
+    var15[2] = *(Struct_02015ef4*)&arg0->rearPosition_174_;
     for (int var16 = 0; var16 < 3; var16++) func_0202ec84(var8, &var15[var16], &var13[var16], &var14[var16]);
     if (g_touchInput.released_ && (unsigned int)g_touchInput.prevTimeHeld_ < 10) {
         var1 = g_touchInput.prevX_;

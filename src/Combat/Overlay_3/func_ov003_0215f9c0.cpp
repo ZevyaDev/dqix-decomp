@@ -17,7 +17,7 @@ struct StringTable_0201099c_14 {
 struct BGControlSave_02074af4 {
     unsigned short unknown_0_[8];
     unsigned char isMainSaved_10_;
-    unsigned char unknown_11_;
+    unsigned char isSubSaved_11_;
     char unknown_12_[2];
 };
 struct KeyRepeat_02081ee4 {
@@ -56,7 +56,7 @@ struct Struct_ov003_0215f9c0 {
     int unknown_324_;
     int unknown_328_;
     int unknown_32c_;
-    int unknown_330_;
+    int savedMainScreenLayers_330_;
     char unknown_334_[0x388 - 0x334];
     int unknown_388_;
     char unknown_38c_[4];
@@ -78,7 +78,7 @@ struct Struct_ov003_0215f9c0 {
     short unknown_47a_;
     short unknown_47c_;
     short unknown_47e_;
-    short unknown_480_;
+    short selectedMemberId_480_;
     short unknown_482_;
     short unknown_484_;
     short unknown_486_;
@@ -96,7 +96,7 @@ struct Struct_ov003_0215f9c0 {
     char unknown_49e_;
     unsigned char unknown_49f_;
     unsigned char unknown_4a0_;
-    unsigned char unknown_4a1_;
+    unsigned char entryMode_4a1_;
     signed char unknown_4a2_;
     unsigned char unknown_4a3_;
     unsigned char unknown_4a4_;
@@ -126,9 +126,9 @@ extern "C" ARM void func_ov003_0215f9c0(struct Struct_ov003_0215f9c0* arg0, int 
     arg0->unknown_2a0_.ResetAllocatorPointer();
     arg0->unknown_2b4_.ResetAllocatorPointer();
     arg0->unknown_2f4_.isMainSaved_10_ = 0;
-    arg0->unknown_2f4_.unknown_11_ = 0;
+    arg0->unknown_2f4_.isSubSaved_11_ = 0;
     SaveMainBGControl_02074af4(&arg0->unknown_2f4_);
-    arg0->unknown_330_ = (DISPCNT & 0x1f00) >> 8;
+    arg0->savedMainScreenLayers_330_ = (DISPCNT & 0x1f00) >> 8;
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
     ((OBJSpriteSet*)(arg0->unknown_334_))->Reset();
     arg0->unknown_388_ = 0;
@@ -155,7 +155,7 @@ extern "C" ARM void func_ov003_0215f9c0(struct Struct_ov003_0215f9c0* arg0, int 
     arg0->unknown_47a_ = 0;
     arg0->unknown_47c_ = -1;
     arg0->unknown_47e_ = -1;
-    arg0->unknown_480_ = -1;
+    arg0->selectedMemberId_480_ = -1;
     arg0->unknown_482_ = -1;
     arg0->unknown_484_ = arg0->unknown_486_ = -1;
     arg0->unknown_48a_ = -1;
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov003_0215f9c0(struct Struct_ov003_0215f9c0* arg0, int 
     arg0->unknown_488_ = -1;
     arg0->unknown_49f_ = 0;
     arg0->unknown_4a0_ = 0;
-    arg0->unknown_4a1_ = 0;
+    arg0->entryMode_4a1_ = 0;
     arg0->unknown_4a2_ = -1;
     arg0->unknown_4a3_ = 0;
     arg0->unknown_4a4_ = 0;

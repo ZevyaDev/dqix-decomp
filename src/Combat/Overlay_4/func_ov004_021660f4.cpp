@@ -6,11 +6,11 @@ struct Struct_ov004_021660f4 {
 };
 
 struct Struct_ov004_021660f4_2 {
-    struct Struct_ov004_021660f4* unknown_0_[2];
-    int unknown_8_;
+    struct Struct_ov004_021660f4* pQuestLists_0_[2];
+    int pFirstShownQuest_8_;
     char unknown_c_[0x48 - 0xc];
-    short unknown_48_[2];
-    short unknown_4c_;
+    short questCounts_48_[2];
+    short shownQuestCount_4c_;
 };
 #if defined(jpn)
 struct Struct_ov004_0217101c { unsigned int unknown_0_; struct Struct_ov004_021660f4_2* unknown_4_; };
@@ -29,10 +29,10 @@ extern "C" ARM void func_ov004_021660f4(void) {
     short var3 = 0;
 #endif
     struct Struct_ov004_021660f4_2* var2 = CONTEXT_VALUE;
-    var0[0] = var2->unknown_0_[0];
-    var0[1] = var2->unknown_0_[1];
-    var1[0] = var2->unknown_48_[0];
-    var1[1] = var2->unknown_48_[1];
+    var0[0] = var2->pQuestLists_0_[0];
+    var0[1] = var2->pQuestLists_0_[1];
+    var1[0] = var2->questCounts_48_[0];
+    var1[1] = var2->questCounts_48_[1];
 
 #if defined(jpn)
     for (; var3 < 2; var3++) {
@@ -48,6 +48,6 @@ extern "C" ARM void func_ov004_021660f4(void) {
             var4 = (struct Struct_ov004_021660f4*)((char*)var4 + 0xc);
         }
     }
-    var2->unknown_8_ = 0;
-    var2->unknown_4c_ = 0;
+    var2->pFirstShownQuest_8_ = 0;
+    var2->shownQuestCount_4c_ = 0;
 }

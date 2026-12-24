@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "NitroSDK/Cache.h"
 struct Struct_0203e624 { unsigned short* unknown_0_; unsigned short unknown_4_, unknown_6_, unknown_8_, unknown_a_; };
-struct Struct_0203e6c8 { unsigned short* unknown_0_; unsigned short unknown_4_, unknown_6_, unknown_8_, unknown_a_; };
-struct Struct_0203e63c { unsigned short* unknown_0_; unsigned short unknown_4_, unknown_6_, unknown_8_, unknown_a_; };
+struct Struct_0203e6c8 { unsigned short* pColors_0_; unsigned short unknown_4_, colorCount_6_, searchSpan_8_, colorMask_a_; };
+struct Struct_0203e63c { unsigned short* pColors_0_; unsigned short unknown_4_, colorCount_6_, searchSpan_8_, colorMask_a_; };
 extern "C" void func_0203e624(Struct_0203e624*);
 extern "C" int func_0203e6c8(Struct_0203e6c8*, unsigned int);
 extern "C" unsigned char func_0203e63c(Struct_0203e63c*, unsigned int);

@@ -13,9 +13,9 @@ struct Struct_ov017_0218dd18 {
 };
 
 struct Struct_ov017_0218dd18_2 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     char unknown_4_[0x14];
-    Object3D* unknown_18_;
+    Object3D* pModelObject_18_;
 };
 
 extern "C" Vector3fix GetNPCPosition_020406f8(Struct_ov017_0218dd18_2* outPosition);
@@ -34,8 +34,8 @@ extern "C" ARM int func_ov017_0218dd18(Object3D* arg0, Struct_ov017_0218dd18_2* 
     }
     int var2 = arg0->GetRadius() * 0.5f;
     int var3 = 0x800;
-    if (arg1->unknown_18_ != NULL) {
-        var3 = arg1->unknown_18_->GetRadius() / 2;
+    if (arg1->pModelObject_18_ != NULL) {
+        var3 = arg1->pModelObject_18_->GetRadius() / 2;
     }
     Struct_ov017_0218dd18_3* var4 = GetNPCPlacement_02040538((NPC_0203e0a0*)arg1)->unknown_5c_;
     if (var4 != NULL) {
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov017_0218dd18(Object3D* arg0, Struct_ov017_0218dd18_2* 
     if (var5 < var6) {
         return 0;
     }
-    if (arg1->unknown_0_ & 0x40000) {
+    if (arg1->flags_0_ & 0x40000) {
         return 0;
     }
     if (!func_02039dcc((unsigned char*)arg0)) {

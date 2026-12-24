@@ -10,8 +10,8 @@ struct Struct_02000c9c_75 {
 
 class Struct_ov023_021fc518 {
 public:
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short type_4_;
+    unsigned short id_6_;
     unsigned short unknown_8_;
     unsigned short unknown_a_;
     unsigned char unknown_c_;
@@ -126,8 +126,8 @@ extern "C" void DisableCameraFollow_020a27a0(void* camera);
 // USA: func_ov023_021fc518
 extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5) {
     InitMenuObjectBase_ov023_021f6ed8((MenuObject_ov023_021f6ed8*)arg0);
-    arg0->unknown_4_ = 5;
-    arg0->unknown_6_ = arg2;
+    arg0->type_4_ = 5;
+    arg0->id_6_ = arg2;
     arg0->unknown_8_ = arg3;
     arg0->unknown_a_ = 0;
     arg0->unknown_10_ = NULL;

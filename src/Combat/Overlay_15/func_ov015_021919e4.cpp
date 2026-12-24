@@ -7,7 +7,7 @@
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov015_0218eef0;
 extern "C" void func_ov015_0218eef0(struct Struct_ov015_0218eef0* arg0);
@@ -24,7 +24,7 @@ struct Struct_ov015_021919e4 { void* unknown_0_; struct Struct_ov015_021919e4* u
 
 struct Struct_ov015_021919e4_2 {
     char unknown_0_[0x2c];
-    struct Struct_ov015_021919e4* unknown_2c_;
+    struct Struct_ov015_021919e4* pFirstModelNode_2c_;
 };
 
 // USA: func_ov015_021919e4
@@ -59,7 +59,7 @@ extern "C" ARM void* func_ov015_021919e4(struct Struct_ov015_021919e4_2* arg0, v
         return 0;
     }
 
-    struct Struct_ov015_021919e4** var3 = &arg0->unknown_2c_;
+    struct Struct_ov015_021919e4** var3 = &arg0->pFirstModelNode_2c_;
     while (*var3 != 0) {
         var3 = &(*var3)->unknown_4_;
     }

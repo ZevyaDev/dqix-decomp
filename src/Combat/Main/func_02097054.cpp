@@ -28,7 +28,7 @@ struct Struct_02097054_3 {
     unsigned int unknown_4_0_ : 31;
     unsigned int unknown_7_7_ : 1;
     Struct_02097054* unknown_8_;
-    unsigned int* unknown_c_;
+    unsigned int* pStrings_c_;
 };
 struct Struct_02097054_4 {
     unsigned short unknown_0_;
@@ -56,7 +56,7 @@ extern "C" ARM void func_02097054(Struct_02097054_4* arg0, SafeAllocator* arg1, 
     if (arg2 != 0) {
         memcpy(&var0, arg2, 8);
         var0.unknown_8_ = arg2->unknown_8_;
-        var0.unknown_c_ = (unsigned int*)((char*)arg2 + (8 + func_02096fd8((Struct_02096fd8*)&var0)));
+        var0.pStrings_c_ = (unsigned int*)((char*)arg2 + (8 + func_02096fd8((Struct_02096fd8*)&var0)));
         if (var0.unknown_7_7_ == 0) {
             func_02097000((Struct_02097000_2*)&var0, 0);
             var0.unknown_7_7_ = 1;

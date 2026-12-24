@@ -17,7 +17,7 @@ extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, i
 
 struct Struct_02019568_2 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short flags_2_;
 };
 
 // USA: func_02019568
@@ -37,10 +37,10 @@ extern "C" ARM void func_02019568(void* arg0, int arg1) {
             struct Struct_02019568* var6 = func_0201f2a4((struct Struct_020177d4*)((char*)var2 + 4), var5);
             struct Struct_02019568_2* var7 = (struct Struct_02019568_2*)((char*)(*(void**)((char*)var2 + 0x44)) + var5 * 0x70);
 
-            if (var7->unknown_2_ & 4) {
-                var7->unknown_2_ &= ~0x20;
+            if (var7->flags_2_ & 4) {
+                var7->flags_2_ &= ~0x20;
             } else {
-                var7->unknown_2_ |= 0x20;
+                var7->flags_2_ |= 0x20;
             }
 
             if (*(unsigned short*)((char*)var6 + 6) & 0x10) {
@@ -61,7 +61,7 @@ extern "C" ARM void func_02019568(void* arg0, int arg1) {
                 }
             }
 
-            var7->unknown_2_ &= ~0x40;
+            var7->flags_2_ &= ~0x40;
         }
         var2 = *(void**)((char*)var2 + 0x54);
     }

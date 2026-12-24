@@ -7,7 +7,7 @@ struct Struct_ov023_021f9eb4;
 extern "C" void func_ov023_021f9eb4(struct Struct_ov023_021f9eb4* arg0);
 
 struct Struct_ov023_021fa108 {
-    unsigned short unknown_0_;
+    unsigned short objectId_0_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     int unknown_4_;
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov023_021fa108(void* arg0, void* arg1, struct Struct_ov
     }
 
     void* var12 = GetMenuObjectList_ov011_021849c8(arg1);
-    Struct_ov023_021fa108_2* var13 = FindMenuObjectById_ov023_021f6880(var12, arg2->unknown_0_);
+    Struct_ov023_021fa108_2* var13 = FindMenuObjectById_ov023_021f6880(var12, arg2->objectId_0_);
     if (var13 != NULL) {
         var13->inline_ov023_021fa108_8(&arg2->unknown_10_);
     }

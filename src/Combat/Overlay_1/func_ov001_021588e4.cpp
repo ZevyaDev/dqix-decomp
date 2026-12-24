@@ -18,8 +18,8 @@ struct Struct_ov001_02158828 {
 extern "C" ARM void func_ov001_02158828(struct Struct_ov001_02158828* arg0);
 
 struct Struct_ov001_021588e4 {
-    Struct_ov001_02158828* unknown_0_;
-    int unknown_4_;
+    Struct_ov001_02158828* pCommands_0_;
+    int commandCount_4_;
     int unknown_8_;
     int unknown_c_;
     int unknown_10_;
@@ -123,10 +123,10 @@ extern "C" ARM void func_ov001_021588e4(Struct_ov001_021588e4* arg0) {
     arg0->unknown_28_ = 0;
     arg0->unknown_2c_ = 0;
     arg0->unknown_a20_ = NULL;
-    if (arg0->unknown_0_ == NULL || arg0->unknown_4_ <= 0) {
+    if (arg0->pCommands_0_ == NULL || arg0->commandCount_4_ <= 0) {
         return;
     }
-    for (int var0 = 0; var0 < arg0->unknown_4_; var0++) {
-        func_ov001_02158828(&arg0->unknown_0_[var0]);
+    for (int var0 = 0; var0 < arg0->commandCount_4_; var0++) {
+        func_ov001_02158828(&arg0->pCommands_0_[var0]);
     }
 }

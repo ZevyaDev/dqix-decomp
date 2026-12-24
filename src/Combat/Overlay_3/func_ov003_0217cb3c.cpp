@@ -16,8 +16,8 @@ struct BGLayer_02020cb8_2;
 
 struct Struct_ov003_0217cb3c {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     char unknown_1d_[3];
 };
 
@@ -43,8 +43,8 @@ extern "C" ARM void func_ov003_0217cb3c(Struct_ov003_0217cb3c_2* arg0, int arg1,
         DISPCNT = (DISPCNT & ~0x1f00) | 0x300;
         var2 = &arg0->unknown_2c_;
         ((BGLayer*)((BGLayer_02020cb8*)var1))->Reset();
-        var1->unknown_1c_0_ = 0;
-        var1->unknown_1c_4_ = 1;
+        var1->isSubScreen_1c_0_ = 0;
+        var1->bgIndex_1c_4_ = 1;
         ((BGLayer*)(var1))->SetPriority(1);
     } else {
         BG0CNTSUB = (BG0CNTSUB & 0x43) | 0xf00;
@@ -52,8 +52,8 @@ extern "C" ARM void func_ov003_0217cb3c(Struct_ov003_0217cb3c_2* arg0, int arg1,
         DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | 0x100;
         var2 = &arg0->unknown_18_;
         ((BGLayer*)((BGLayer_02020cb8*)var1))->Reset();
-        var1->unknown_1c_0_ = 1;
-        var1->unknown_1c_4_ = 0;
+        var1->isSubScreen_1c_0_ = 1;
+        var1->bgIndex_1c_4_ = 0;
         ((BGLayer*)(var1))->SetPriority(0);
     }
 

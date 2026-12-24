@@ -15,7 +15,7 @@ struct Struct_ov000_02156118 {
 
 struct Struct_ov017_021d82e0 {
     char unknown_0_[0x8e18];
-    char* unknown_8e18_;
+    char* pBattleSetup_8e18_;
 };
 
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
@@ -61,7 +61,7 @@ extern "C" ARM float GetCombatantBlockChance_ov000_02156118(Struct_ov017_021d82e
         if (monster == 0) {
             return 0;
         }
-        Struct_ov000_02156118* battleData = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(battle->unknown_8e18_ + 0x684), monster->obj3D_.unknown_2_);
+        Struct_ov000_02156118* battleData = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(battle->pBattleSetup_8e18_ + 0x684), monster->obj3D_.unknown_2_);
         signed char blockClass = battleData->blockClass_12_0_;
         blockChance = GetMonsterChanceRate_02074988(blockClass);
     }

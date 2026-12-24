@@ -18,7 +18,7 @@ struct BGControlSave_02074af4 {
     unsigned short bg3Control_c_;
     char unknown_e_[2];
     unsigned char isMainSaved_10_;
-    unsigned char unknown_11_;
+    unsigned char isSubSaved_11_;
 };
 
 struct StringTable_0201099c_14 {
@@ -94,7 +94,7 @@ extern "C" void InitTextWindow_0204c684(struct Struct_02000c9c_83* textWindow);
 // USA: func_ov003_0215c650
 extern "C" ARM void func_ov003_0215c650(struct Struct_ov003_0215c650* arg0) {
     arg0->unknown_80_.isMainSaved_10_ = 0;
-    arg0->unknown_80_.unknown_11_ = 0;
+    arg0->unknown_80_.isSubSaved_11_ = 0;
     SaveMainBGControl_02074af4(&arg0->unknown_80_);
     arg0->unknown_94_ = (DISPCNT & 0x1f00) >> 8;
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;

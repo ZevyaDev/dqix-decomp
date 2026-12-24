@@ -8,7 +8,7 @@ struct Struct_ov031_02204c84 {
 
 struct Struct_ov031_0224c980 {
     char unknown_0_[0x68];
-    Struct_ov031_02204c84 unknown_68_;
+    Struct_ov031_02204c84 random_68_;
     char unknown_80_[0x4e8 - 0x80];
 };
 
@@ -30,8 +30,8 @@ extern "C" ARM unsigned int func_ov031_02204c84(const unsigned char* arg0) {
     unsigned char var0[2];
     unsigned int var1;
     unsigned short var2[2];
-    var2[0] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.unknown_68_, 0x10000);
-    var2[1] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.unknown_68_, 0x10000);
+    var2[0] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.random_68_, 0x10000);
+    var2[1] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.random_68_, 0x10000);
     if (func_ov031_02204b84(arg0, &var1))
         return var1;
     var0[0] = 1;

@@ -9,11 +9,11 @@
 
 struct Struct_0201c3a4 { int unknown_0_; void* unknown_4_; };
 struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 
 struct Struct_ov015_0218b6e4 { int unknown_0_; int unknown_4_; };
-struct Struct_ov015_0218ba1c { void* unknown_0_; Struct_ov015_0218b6e4* unknown_4_; void* unknown_8_; int unknown_c_; };
+struct Struct_ov015_0218ba1c { void* unknown_0_; Struct_ov015_0218b6e4* pPresets_4_; void* unknown_8_; int presetCount_c_; };
 extern "C" void func_ov015_0218ba1c(struct Struct_ov015_0218ba1c* arg0, struct Struct_ov015_0218b6e4* arg1);
 
 struct Struct_ov015_0218b6e4_2 {

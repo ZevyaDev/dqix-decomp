@@ -20,8 +20,8 @@ enum {Enum_ov017_021b67d8_1788=0x6fc, Enum_ov017_021b67d8_1844=0x734, Enum_ov017
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_020a1e54(int isPreviousReloaded);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_020a1e54(int arg0);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void LoadFileTables_020a0c0c(void);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
@@ -31,7 +31,7 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021b67d8 {
     unsigned char unknown_0_[0x8];
-    SafeAllocator unknown_8_;
+    SafeAllocator allocator_8_;
     unsigned char unknown_1c_[0x24 - 0x8 - sizeof(SafeAllocator)];
     void* unknown_24_;
 };
@@ -50,9 +50,9 @@ extern "C" ARM void func_ov017_021b67d8(struct Struct_ov017_021b67d8* arg0) {
         func_020a1e54(1);
     }
 
-    void* var0 = arg0->unknown_8_.GetSignedAllocator();
+    void* var0 = arg0->allocator_8_.GetSignedAllocator();
     if (var0 != NULL) {
-        arg0->unknown_8_.Destroy();
+        arg0->allocator_8_.Destroy();
         func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
     }
 

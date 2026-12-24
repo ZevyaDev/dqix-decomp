@@ -44,7 +44,7 @@ struct Struct_ov000_02172720 {
 
 struct Struct_ov000_02184288 {
     int unknown_0_;
-    int unknown_4_;
+    int listedEnemyCount_4_;
     int unknown_8_;
 };
 extern struct Struct_ov000_02184288 data_ov000_02184288;

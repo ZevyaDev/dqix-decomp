@@ -16,7 +16,7 @@ struct Struct_0201c3a4 {
     void* unknown_4_;
 };
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_02071044 {
     struct Struct_0201c1c8 unknown_0_;
@@ -41,7 +41,7 @@ struct Struct_02108d70_2 {
     char unknown_1_[7];
     struct Struct_02071044_2* unknown_8_;
     char unknown_c_[4];
-    int unknown_10_;
+    int matchingEntryCount_10_;
     char unknown_14_[8];
     int unknown_1c_;
     char unknown_20_[4];
@@ -57,7 +57,7 @@ extern "C" ARM int func_02071044(struct Struct_02071044* arg0) {
     void* var3;
     int var4;
 
-    if (data_02108d70.unknown_10_ <= data_02108d70.unknown_24_) {
+    if (data_02108d70.matchingEntryCount_10_ <= data_02108d70.unknown_24_) {
         return 0;
     }
 

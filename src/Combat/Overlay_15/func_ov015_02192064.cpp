@@ -14,7 +14,7 @@ struct Struct_ov015_02190d7c;
 extern "C" void func_ov015_021931b4(struct Struct_ov015_02190d7c* arg0, int arg1);
 extern "C" void func_ov015_02192700(void* arg0, int arg1);
 extern "C" void func_ov015_0218f0c4(void* arg0);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov015_02190d7c_2;
 extern "C" int func_ov015_021931cc(struct Struct_ov015_02190d7c_2* arg0);
@@ -27,8 +27,8 @@ struct Struct_ov015_02192064_2 {
     char unknown_0_[0x2c];
     struct Struct_ov015_02192064* unknown_2c_;
     void* unknown_30_;
-    int unknown_34_;
-    unsigned char unknown_38_;
+    int pSelectedModel_34_;
+    unsigned char removedModelType_38_;
     char unknown_39_[0x1a4 - 0x39];
     int unknown_1a4_;
     char unknown_1a8_[0x2b0 - 0x1a4 - 4];
@@ -37,7 +37,7 @@ struct Struct_ov015_02192064_2 {
 
 // USA: func_ov015_02192064
 extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, int arg1) {
-    int var0 = arg0->unknown_34_;
+    int var0 = arg0->pSelectedModel_34_;
     if (var0 == 0) {
         return;
     }
@@ -69,11 +69,11 @@ extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, in
             } else {
                 arg0->unknown_2c_ = var3;
             }
-            if (arg0->unknown_34_ == (int)arg0->unknown_30_) {
-                arg0->unknown_38_ = *((unsigned char*)arg0->unknown_30_ + 0x1c);
+            if (arg0->pSelectedModel_34_ == (int)arg0->unknown_30_) {
+                arg0->removedModelType_38_ = *((unsigned char*)arg0->unknown_30_ + 0x1c);
                 arg0->unknown_30_ = 0;
             }
-            arg0->unknown_34_ = 0;
+            arg0->pSelectedModel_34_ = 0;
         }
 
         arg0->unknown_2b0_ = 0;

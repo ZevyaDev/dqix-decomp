@@ -15,9 +15,9 @@ extern "C" int func_ov002_02154b94(void *arg0, int arg1);
 extern "C" void *FindActionDamageData_02079ee0(void *actionTables, int damageId);
 
 struct Struct_ov002_02153ccc {
-    unsigned char unknown_0_;
+    unsigned char result_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short amount_2_;
     unsigned char unknown_4_;
     unsigned char unknown_5_;
 };
@@ -34,7 +34,7 @@ struct Struct_ov002_02153ccc_2 {
 struct Struct_ov002_02153ccc_3 {
     unsigned char unknown_0_[8];
     unsigned int unknown_8_0_ : 14;
-    unsigned int unknown_9_6_ : 8;
+    unsigned int damageId_9_6_ : 8;
     unsigned int unknown_a_6_ : 10;
 };
 
@@ -62,28 +62,28 @@ extern "C" ARM int func_ov002_02153ccc(void **arg0, Struct_ov002_02153ccc_2 *arg
         int var8;
         if (!IsInParty_02086ef0(var0, var7)) var6->unknown_4_ = 1;
         if (!func_ov002_02154a6c(arg0, var7, arg1->unknown_2_)) {
-            var6->unknown_0_ = 1;
+            var6->result_0_ = 1;
             continue;
         }
         if (func_ov002_02154b94(arg0, var7)) {
-            var6->unknown_0_ = 2;
+            var6->result_0_ = 2;
             continue;
         }
         if (!HasPartyMemberHP_ov002_02154a34(arg0, var7)) continue;
         if (arg1->unknown_0_ == 0x21) {
             var8 = 999;
         } else {
-            void *var9 = FindActionDamageData_02079ee0(*arg0, arg2->unknown_9_6_);
+            void *var9 = FindActionDamageData_02079ee0(*arg0, arg2->damageId_9_6_);
             if (var9 == 0) continue;
             var8 = func_ov002_021538e4(arg0, arg2, var9, arg1->unknown_2_);
         }
         if (var6->unknown_4_) {
-            var6->unknown_2_ = var8;
-            var6->unknown_0_ = 3;
+            var6->amount_2_ = var8;
+            var6->result_0_ = 3;
         } else {
-            var6->unknown_2_ = RestorePartyMemberHP_ov002_021548c4(arg0, var7, var8, var6);
+            var6->amount_2_ = RestorePartyMemberHP_ov002_021548c4(arg0, var7, var8, var6);
         }
-        if (var6->unknown_0_ == 0) continue;
+        if (var6->result_0_ == 0) continue;
         if (IsLocalWirelessOn_0202b7d8(var1) && IsInParty_02086ef0(var0, var7)) {
             QueuePartyMemberStatusPacket_ov017_021c9e00(var7, 0, 0, 1);
         }

@@ -29,9 +29,9 @@ struct Struct_ov017_021a1d98_3 : GameObject {
 };
 
 struct Struct_ov017_021a1d98_4 {
-    int unknown_0_;
+    int distance_0_;
     unsigned char unknown_4_;
-    Struct_ov017_021a1d98_4() : unknown_0_(0x0270f000), unknown_4_(0) {}
+    Struct_ov017_021a1d98_4() : distance_0_(0x0270f000), unknown_4_(0) {}
 };
 
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov017_021a1d98(unsigned int* arg0, int arg1) {
         Struct_ov017_021a1d98_3* var13 = (Struct_ov017_021a1d98_3*)var0->GetMaybeFieldMonsterByIndex(var1->unknown_2_0_ * 12 + 0x70 + var12);
         if (var13 && var13->obj3D_.IsVisible()) {
             Vector3fix var14 = var13->obj3D_.position_;
-            var11[var12].unknown_0_ = Vector3fix_Distance(&var10, &var14);
+            var11[var12].distance_0_ = Vector3fix_Distance(&var10, &var14);
         }
     }
     int var15, var16, var17;
@@ -72,8 +72,8 @@ extern "C" ARM void func_ov017_021a1d98(unsigned int* arg0, int arg1) {
         var17 = -1;
         var15 = 0x0270f000;
         for (int var18 = 0; var18 < 12; var18++) {
-            if (!var11[var18].unknown_4_ && var11[var18].unknown_0_ <= var15) {
-                var15 = var11[var18].unknown_0_;
+            if (!var11[var18].unknown_4_ && var11[var18].distance_0_ <= var15) {
+                var15 = var11[var18].distance_0_;
                 var17 = var18;
             }
         }

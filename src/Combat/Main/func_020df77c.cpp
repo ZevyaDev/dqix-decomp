@@ -6,9 +6,9 @@ struct Struct_020df77c_2 {
 };
 
 struct Struct_020df77c_3 {
-    unsigned short unknown_0_;
+    unsigned short groupCount_0_;
     unsigned char unknown_2_[6];
-    Struct_020df77c_2 *unknown_8_;
+    Struct_020df77c_2 *pGroups_8_;
     int unknown_c_;
 };
 
@@ -25,7 +25,7 @@ extern "C" ARM int func_020df77c(Struct_020df77c_3 *arg0, Struct_020df77c *arg1)
         arg1->unknown_4_ = 0;
     } else {
         int var1;
-        Struct_020df77c_2 *var2 = arg0->unknown_8_ + arg0->unknown_0_ + var0;
+        Struct_020df77c_2 *var2 = arg0->pGroups_8_ + arg0->groupCount_0_ + var0;
         arg1->unknown_4_ = (int)var2;
         var1 = arg1->unknown_2_;
         for (int var3 = 0; var3 < var1; var3++) {

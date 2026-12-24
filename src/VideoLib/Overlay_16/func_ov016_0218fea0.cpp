@@ -6,13 +6,13 @@ struct Struct_ov016_0218fea0_2 {
 };
 
 struct Struct_ov016_0218fea0 {
-    int unknown_0_;
-    int unknown_4_;
+    int currentSample_0_;
+    int stepTableIndex_4_;
 };
 
 // USA: func_ov016_0218fea0
 extern "C" ARM Struct_ov016_0218fea0* func_ov016_0218fea0(Struct_ov016_0218fea0* arg0, const Struct_ov016_0218fea0_2* arg1) {
-    arg0->unknown_4_ = arg1->unknown_0_;
-    arg0->unknown_0_ = arg1->unknown_2_;
+    arg0->stepTableIndex_4_ = arg1->unknown_0_;
+    arg0->currentSample_0_ = arg1->unknown_2_;
     return arg0;
 }

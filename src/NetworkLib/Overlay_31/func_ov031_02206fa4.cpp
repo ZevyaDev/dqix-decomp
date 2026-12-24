@@ -13,7 +13,7 @@ struct Struct_ov031_02206fa4_2 {
     char unknown_9_[0x70 - 9];
     volatile short unknown_70_;
     char unknown_72_;
-    signed char unknown_73_;
+    signed char socketType_73_;
 };
 
 // USA: func_ov031_02206fa4
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov031_02206fa4(Struct_ov031_02206fa4_2* arg0) {
     }
 
     if (arg0->unknown_70_ & 0x40) var0 |= 0x20;
-    signed char var1 = arg0->unknown_73_;
+    signed char var1 = arg0->socketType_73_;
     if (var1 == 1 || (arg0->unknown_70_ & 4)) {
         unsigned int var2 = DisableIRQInterrupts();
         if (func_ov031_02207074((Struct_ov031_02206fa4*)arg0) > 0) var0 |= 1;
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov031_02206fa4(Struct_ov031_02206fa4_2* arg0) {
     }
 
     {
-        signed char var3 = arg0->unknown_73_;
+        signed char var3 = arg0->socketType_73_;
         int var4 = 1;
         if (var3 != 0 && var3 != 4) var4 = 0;
         if (!var4) goto end;

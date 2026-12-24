@@ -55,7 +55,7 @@ struct Struct_ov003_0215fb94 {
     unsigned char unknown_2f4_[0x30];
     MenuLayout_0207f7f0* unknown_324_;
     unsigned char unknown_328_[0x8];
-    int unknown_330_;
+    int savedMainScreenLayers_330_;
     unsigned char unknown_334_[0x64];
     void* unknown_398_;
     unsigned char unknown_39c_[Enum_ov003_0215fb94_208];
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov003_0215fb94(Struct_ov003_0215fb94* arg0) {
 
     GameResources* var1 = GetGameResources();
     volatile unsigned int* var2 = (volatile unsigned int*)0x4000000;
-    *var2 = (*var2 & ~0x1f00) | (arg0->unknown_330_ << 8);
+    *var2 = (*var2 & ~0x1f00) | (arg0->savedMainScreenLayers_330_ << 8);
     ClearFlags04(var1, 0xc0);
     *var2 = (*var2 & ~0x1f00) | 0x100;
     *(volatile unsigned short*)0x4000050 = 0;

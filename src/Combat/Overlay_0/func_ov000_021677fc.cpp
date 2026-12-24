@@ -14,12 +14,12 @@ extern "C" void SetCameraEnemyLineupHeight_ov000_0216f720(void* camera, int line
 struct Struct_ov000_021677fc_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     char unknown_2_[2];
     unsigned short unknown_4_;
     unsigned char unknown_6_[8];
-    unsigned char unknown_e_0_ : 4;
+    unsigned char enemyCount_e_0_ : 4;
     unsigned char unknown_e_4_ : 4;
     char unknown_f_[0x18 - 0xf];
 };
@@ -70,9 +70,9 @@ extern "C" ARM void ArrangeEnemyLineup_ov000_021677fc(Struct_ov000_021677fc* bat
     camera = battleScene->unknown_18_ + 0xc00;
 #endif
     groups = &battle->unknown_81b0_;
-    for (i = 0; i < groups->unknown_0_[0].unknown_1_4_; i++) {
+    for (i = 0; i < groups->unknown_0_[0].enemyGroupCount_1_4_; i++) {
         group = &groups->unknown_0_[i];
-        for (int j = 0; j < group->unknown_e_0_; j++) {
+        for (int j = 0; j < group->enemyCount_e_0_; j++) {
             int combatantIndex = group->unknown_6_[j] + 0xc0;
             GameObject* enemy = gameState->GetCombatantByIndex(combatantIndex);
             if (enemy != 0 && IsCombatantOnBattlefield_02049ee8((unsigned char*)enemy) != 0) {
