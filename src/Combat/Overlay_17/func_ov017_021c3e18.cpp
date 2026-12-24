@@ -37,7 +37,7 @@ extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae18(void);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void func_ov017_021c3f68(struct Struct_ov017_021c3e18* arg0, int arg1, int arg2, int arg3);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void* func_ov000_021677d8(void* arg0, int arg1);
 extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short, int, int, int, unsigned char);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);

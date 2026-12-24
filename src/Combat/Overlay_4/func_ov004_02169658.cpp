@@ -68,7 +68,7 @@ struct Struct_ov004_02169658_2 {
     short unknown_1be_;
 };
 
-extern "C" unsigned char* func_02053c6c(unsigned char* gameObject);
+extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" Struct_ov004_02169658_3* func_ov023_021f6524(void* arg0, int arg1);
 extern "C" Struct_ov004_02169658_3* FindMenuTextLabel_ov004_02168a6c(void* menu, int id);
 extern "C" Struct_ov004_02169658_3* FindMenuNumber_ov004_02168a38(void* menu, int id);

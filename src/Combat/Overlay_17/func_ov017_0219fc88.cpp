@@ -28,7 +28,7 @@ struct Struct_02071488 {
 extern "C" struct Struct_02071488* func_02071574(unsigned int arg0, struct Struct_02071488* arg1);
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 

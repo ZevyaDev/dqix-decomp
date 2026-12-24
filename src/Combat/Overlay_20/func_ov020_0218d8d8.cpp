@@ -13,7 +13,7 @@ enum { Enum_ov020_0218d8d8_1136 = 0x470 };
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
 
 struct MusicManager_02109bf4_4;

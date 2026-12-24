@@ -90,7 +90,7 @@ extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02192700_4* gameResources, Struct_01ff91ac_18* candidate);
 extern "C" void ResetPartyMemberMessageTask_ov017_021c316c(Struct_ov017_02192700_2* task, int partyMemberIndex);
 extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" void func_ov017_0219344c(Struct_ov017_02192700_5* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
 
