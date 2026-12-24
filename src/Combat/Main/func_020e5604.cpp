@@ -3,7 +3,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_020e53bc_3;
-extern "C" unsigned int func_020e544c(Struct_020e53bc_3* arg0);
+extern "C" unsigned int GetNounTableEntriesSize_020e544c(Struct_020e53bc_3* nounTable);
 
 struct Struct_020e53bc;
 struct Struct_020e545c;
@@ -30,7 +30,7 @@ extern "C" ARM int LoadNounTable_020e5604(struct NounTable_020e5604* nounTable, 
         return 0;
     }
     memcpy(nounTable, fileData, 4);
-    entriesSize = func_020e544c((Struct_020e53bc_3*)nounTable);
+    entriesSize = GetNounTableEntriesSize_020e544c((Struct_020e53bc_3*)nounTable);
     textSize = (nounTable->header_0_ << 1) >> 13;
     if (entriesSize)
         nounTable->pEntries_4_ = allocator->Allocate(entriesSize);
@@ -41,7 +41,7 @@ extern "C" ARM int LoadNounTable_020e5604(struct NounTable_020e5604* nounTable, 
         memcpy(nounTable->pEntries_4_, fileData + 4, entriesSize);
     }
     if (nounTable->pText_8_) {
-        memcpy(nounTable->pText_8_, fileData + (func_020e544c((Struct_020e53bc_3*)nounTable) + 4), textSize);
+        memcpy(nounTable->pText_8_, fileData + (GetNounTableEntriesSize_020e544c((Struct_020e53bc_3*)nounTable) + 4), textSize);
     }
     if ((void*)func_020e5204 != 0) {
         func_020e545c((Struct_020e53bc*)nounTable,

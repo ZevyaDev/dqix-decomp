@@ -15,8 +15,8 @@ struct Struct_0208dc84_2;
 extern "C" void AppendSkillEntry_0208df94(struct Struct_0208dc84* skillEntries, SafeAllocator* allocator, struct Struct_0208dc84_2* entry);
 
 struct Struct_02108fd4 {
-    unsigned short* unknown_0_;
-    unsigned short* unknown_4_;
+    unsigned short* pSkillCount_0_;
+    unsigned short* pSkills_4_;
     void* pSkillEntries_8_;
     void* pAllocator_c_;
 };
@@ -69,7 +69,7 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
     entry.unknown_c_ = 0;
 #endif
 
-    if (data_02108fd4.unknown_4_ != 0) {
+    if (data_02108fd4.pSkills_4_ != 0) {
         unsigned short i;
         entry.id_0_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
         name = (char*)(void*)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 8)))->ToString();
@@ -84,8 +84,8 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
 #else
         entry.unknown_2_.hasSkillIcon_1_7_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x28)))->ToInt();
 #endif
-        for (i = 0; i < *data_02108fd4.unknown_0_; i++) {
-            if (data_02108fd4.unknown_4_[i] == entry.unknown_2_.skill_1_1_) {
+        for (i = 0; i < *data_02108fd4.pSkillCount_0_; i++) {
+            if (data_02108fd4.pSkills_4_[i] == entry.unknown_2_.skill_1_1_) {
                 if (name != 0) {
                     stringCopy = ((SafeAllocator*)data_02108fd4.pAllocator_c_)->Allocate((unsigned int)(func_020d2ff0(name) + 1));
                     entry.pName_4_ = (int)stringCopy;

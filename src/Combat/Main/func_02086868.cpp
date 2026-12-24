@@ -33,27 +33,27 @@ struct Struct_02086868_10 {
     Struct_02086868_9 vocationEquipment_17c_;
 };
 
-// USA: func_02086868
-extern "C" ARM void* func_02086868(void* arg0, void* arg1) {
-    Struct_02086868_10* var0 = (Struct_02086868_10*)arg0;
-    Struct_02086868_10* var1 = (Struct_02086868_10*)arg1;
-    var0->idAndFlags_0_ = var1->idAndFlags_0_;
-    var0->colorAndCompanionKind_1_ = var1->colorAndCompanionKind_1_;
-    var0->levels_2_ = var1->levels_2_;
-    var0->revocationCounts_f_ = var1->revocationCounts_f_;
-    var0->experience_1c_ = var1->experience_1c_;
-    var0->vocation_50_ = var1->vocation_50_;
-    var0->takenVocations_54_ = var1->takenVocations_54_;
-    var0->seedBonuses_58_ = var1->seedBonuses_58_;
-    var0->remainingSkillPoints_f4_ = var1->remainingSkillPoints_f4_;
-    var0->skillPoints_f6_ = var1->skillPoints_f6_;
-    var0->learnedSpells_111_ = var1->learnedSpells_111_;
-    var0->learnedSkillEntries_11a_ = var1->learnedSkillEntries_11a_;
-    var0->flags_13e_ = var1->flags_13e_;
-    var0->packedTactic_13f_ = var1->packedTactic_13f_;
-    var0->name_140_ = var1->name_140_;
-    var0->packedStats_14c_ = var1->packedStats_14c_;
-    var0->appearance_160_ = var1->appearance_160_;
-    var0->vocationEquipment_17c_ = var1->vocationEquipment_17c_;
-    return arg0;
+// USA: CopyPattyMember_02086868
+extern "C" ARM void* CopyPattyMember_02086868(void* destination, void* source) {
+    Struct_02086868_10* destinationMember = (Struct_02086868_10*)destination;
+    Struct_02086868_10* sourceMember = (Struct_02086868_10*)source;
+    destinationMember->idAndFlags_0_ = sourceMember->idAndFlags_0_;
+    destinationMember->colorAndCompanionKind_1_ = sourceMember->colorAndCompanionKind_1_;
+    destinationMember->levels_2_ = sourceMember->levels_2_;
+    destinationMember->revocationCounts_f_ = sourceMember->revocationCounts_f_;
+    destinationMember->experience_1c_ = sourceMember->experience_1c_;
+    destinationMember->vocation_50_ = sourceMember->vocation_50_;
+    destinationMember->takenVocations_54_ = sourceMember->takenVocations_54_;
+    destinationMember->seedBonuses_58_ = sourceMember->seedBonuses_58_;
+    destinationMember->remainingSkillPoints_f4_ = sourceMember->remainingSkillPoints_f4_;
+    destinationMember->skillPoints_f6_ = sourceMember->skillPoints_f6_;
+    destinationMember->learnedSpells_111_ = sourceMember->learnedSpells_111_;
+    destinationMember->learnedSkillEntries_11a_ = sourceMember->learnedSkillEntries_11a_;
+    destinationMember->flags_13e_ = sourceMember->flags_13e_;
+    destinationMember->packedTactic_13f_ = sourceMember->packedTactic_13f_;
+    destinationMember->name_140_ = sourceMember->name_140_;
+    destinationMember->packedStats_14c_ = sourceMember->packedStats_14c_;
+    destinationMember->appearance_160_ = sourceMember->appearance_160_;
+    destinationMember->vocationEquipment_17c_ = sourceMember->vocationEquipment_17c_;
+    return destination;
 }

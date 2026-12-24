@@ -11,7 +11,7 @@
 #define LOW_REGION(j, u) (u)
 #endif
 
-extern "C" void func_ov013_02185aac(unsigned char* arg0);
+extern "C" void OpenSkillPointAllocationYesNoWindow_ov013_02185aac(unsigned char* allocationWindows);
 struct TextWindowManager_0205dee8;
 extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8* windowManager, int windowId);
 struct Struct_0205c570;
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov013_0218683c(void* arg0) {
     if (var0[LOW_REGION(0x5ca, 0x63e)] == 0) {
         if (var0[LOW_REGION(0x5c8, 0x63c)] == 4) *(int*)(var0 + LOW_REGION(0x5e8, 0x660)) = 1;
         else *(int*)(var0 + LOW_REGION(0x5e8, 0x660)) = var1;
-        func_ov013_02185aac(var0);
+        OpenSkillPointAllocationYesNoWindow_ov013_02185aac(var0);
         var0[LOW_REGION(0x5ca, 0x63e)] = var0[LOW_REGION(0x5ca, 0x63e)] + 1;
         return;
     }

@@ -15,7 +15,7 @@ enum {Enum_ov023_021f3fbc_3756=0xeac, Enum_ov023_021f3fbc_21896=0x5588};
 #endif
 
 extern "C" int IsJinglePlaying_0209ca2c(void* manager);
-extern "C" void func_ov023_021d8af8(void* arg0);
+extern "C" void CloseResultPanel_ov023_021d8af8(void* resultPanel);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void* GetParty_02010828(GameState*);
@@ -40,7 +40,7 @@ extern "C" ARM int UpdateBattleEndFinishPhase_ov023_021f3fbc(char* battleScene) 
     }
 
     if (*(void**)(battleScene + Enum_ov023_021f3fbc_21896) != 0) {
-        func_ov023_021d8af8(*(void**)(battleScene + Enum_ov023_021f3fbc_21896));
+        CloseResultPanel_ov023_021d8af8(*(void**)(battleScene + Enum_ov023_021f3fbc_21896));
         *(void**)(battleScene + Enum_ov023_021f3fbc_21896) = 0;
     }
 

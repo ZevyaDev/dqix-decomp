@@ -65,7 +65,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int
 struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
-extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
+extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void GetPattyMemberLimit_ov003_02160c58(Struct_ov003_02154af4_3 *, short *, short *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
@@ -209,7 +209,7 @@ extern "C" ARM void UpdatePartyPlanningMenu_ov003_0216201c(Struct_ov003_02154af4
                     break;
             }
             SetMenuLayoutWindowPalette_02080c68(menuLayout, pattyMenu->activeWindowId_488_, 1);
-        } else if (func_ov003_02160a68(pattyMenu) != 0) {
+        } else if (IsPattyPavoMenuCancelPressed_ov003_02160a68(pattyMenu) != 0) {
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
             if (func_0206dfb0((int) flagManager, flagManager + 0x8c, 0x784) != 0 && firstMemberData != 0 &&
                 HasLearnedSkillEntry_02083b00(firstMemberData, 0x11e) == 0)

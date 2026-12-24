@@ -56,7 +56,7 @@ struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" int func_ov003_02160b50(void *);
-extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
+extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
 extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void*, int, int);
@@ -173,7 +173,7 @@ extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *
                     break;
             }
             SetMenuLayoutWindowPalette_02080c68(menuLayout, pattyMenu->activeWindowId_488_, 1);
-        } else if (func_ov003_02160a68(pattyMenu) != 0) {
+        } else if (IsPattyPavoMenuCancelPressed_ov003_02160a68(pattyMenu) != 0) {
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
             messageIds[0] = 0x2d;
         }

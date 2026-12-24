@@ -16,7 +16,7 @@ int Vector3fix_Length(const Vector3i*);
 int fix32_Divide(int,int);
 void Vector3fix_Add(const Vector3i*, const Vector3i*, Vector3i*);
 void ResetBattleCamera_ov000_0216d370(void*,int,int,int);
-int func_ov000_0216f210(void*,int*);
+int ComputeBattleCameraMinEyeHeight_ov000_0216f210(void*,int*);
 extern int data_ov000_02183fc8;
 struct Struct_ov000_02184270 { unsigned short viewChoice_0_,reachDelay_2_; int maxRollStep_4_,tallTargetCameraHeight_8_,tallTargetYawOffset_c_,maxTargetStep_10_,maxYawStep_14_; };
 extern Struct_ov000_02184270 data_ov000_02184270;
@@ -85,7 +85,7 @@ extern "C" ARM void StartActorTargetCamera_ov000_0216e678(Struct_ov000_0216e678*
         camera->shotsSinceRandomOrbit_25c_ = 0;
         data_ov000_02184270.reachDelay_2_ = 5;
         int eyeGroundDistance;
-        camera->minEyeHeight_258_ = func_ov000_0216f210(camera, &eyeGroundDistance);
+        camera->minEyeHeight_258_ = ComputeBattleCameraMinEyeHeight_ov000_0216f210(camera, &eyeGroundDistance);
     } else camera->shotsSinceRandomOrbit_25c_++;
 }
 

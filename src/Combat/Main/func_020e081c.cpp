@@ -52,7 +52,7 @@ extern "C" char* GetBGVRAMManager_0203b628();
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc*, int);
 extern "C" void func_02021428(void*, int);
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
-extern "C" void func_0203b66c(char*);
+extern "C" void ResetBGVRAMManager_0203b66c(char*);
 extern "C" void ResetOAMManager_0203bd24(char*);
 extern "C" void* GetSpriteTextManager_0203bd14();
 extern "C" void* func_0203be4c(char*);
@@ -86,7 +86,7 @@ extern "C" ARM void LoadTreasureMapInfoDisplay_020e081c(char* subScreenDisplay) 
         func_02021428(subScreenDisplay, 0x19);
         SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
         allocator->Reset();
-        func_0203b66c(bgVRAMManager);
+        ResetBGVRAMManager_0203b66c(bgVRAMManager);
         ResetOAMManager_0203bd24(oamManager);
         for (int i = 0; i < 28; ++i)
             ((OBJSpriteSet::Metatile*)(&((Sprite_02043368_2*)(subScreenDisplay + 0xe8))[i]))->Reset();

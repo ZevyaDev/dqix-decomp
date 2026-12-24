@@ -28,7 +28,7 @@ extern "C" void SetCameraFieldOfView_0202e9a4(Struct_0202df68*, int);
 extern "C" void func_ov000_0216d368(Struct_ov000_0216d368*, int, int, int);
 extern "C" Struct_ov000_0216d600* GetBattleScene_ov000_02160130();
 extern "C" void SetCameraOrbitFromEye_0202eab8(Struct_0202df68*);
-extern "C" int func_ov000_0216f210(Struct_0202df68*, int*);
+extern "C" int ComputeBattleCameraMinEyeHeight_ov000_0216f210(Struct_0202df68*, int*);
 
 static inline int inline_ov000_0216d600(int arg0, int arg1) { return (int)(((long long)arg0 * arg1 + 0x800) >> 12); }
 
@@ -88,5 +88,5 @@ extern "C" ARM void AimBattleCameraAtLineup_ov000_0216d600(Struct_0202df68* came
     SetCameraOrbitFromEye_0202eab8(camera);
     camera->lineupEye_240_ = eye;
     camera->lineupTarget_24c_ = target;
-    camera->minEyeHeight_258_ = func_ov000_0216f210(camera, &eyeGroundDistance);
+    camera->minEyeHeight_258_ = ComputeBattleCameraMinEyeHeight_ov000_0216f210(camera, &eyeGroundDistance);
 }

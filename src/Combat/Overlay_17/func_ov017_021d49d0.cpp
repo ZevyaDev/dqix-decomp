@@ -22,18 +22,18 @@ struct Struct_ov001_02165828 {
 	int unknown_40_;
 };
 
-// USA: func_ov017_021d49d0
-extern "C" ARM Struct_ov001_02165828* func_ov017_021d49d0(Struct_ov001_02165828* arg0) {
-	arg0->pValueStackTop_14_ = arg0->pValueStack_10_;
-	arg0->pValueStackEnd_18_ = arg0->pValueStack_10_;
-	arg0->pCallStackTop_28_ = arg0->pCallStack_24_;
-	arg0->pCallStackEnd_2c_ = arg0->pCallStack_24_;
-	arg0->pInstruction_38_ = 0;
-	arg0->nativeCount_4_ = 0;
-	arg0->valueStackCapacity_c_ = 0;
-	arg0->callStackCapacity_20_ = 0;
-	arg0->unknown_40_ = 0;
-	arg0->unknown_0_ = 1;
-	func_ov017_021d4a24((Struct_ov001_021538d4*)arg0);
-	return arg0;
+// USA: ResetScriptVM_ov017_021d49d0
+extern "C" ARM Struct_ov001_02165828* ResetScriptVM_ov017_021d49d0(Struct_ov001_02165828* scriptVM) {
+	scriptVM->pValueStackTop_14_ = scriptVM->pValueStack_10_;
+	scriptVM->pValueStackEnd_18_ = scriptVM->pValueStack_10_;
+	scriptVM->pCallStackTop_28_ = scriptVM->pCallStack_24_;
+	scriptVM->pCallStackEnd_2c_ = scriptVM->pCallStack_24_;
+	scriptVM->pInstruction_38_ = 0;
+	scriptVM->nativeCount_4_ = 0;
+	scriptVM->valueStackCapacity_c_ = 0;
+	scriptVM->callStackCapacity_20_ = 0;
+	scriptVM->unknown_40_ = 0;
+	scriptVM->unknown_0_ = 1;
+	func_ov017_021d4a24((Struct_ov001_021538d4*)scriptVM);
+	return scriptVM;
 }

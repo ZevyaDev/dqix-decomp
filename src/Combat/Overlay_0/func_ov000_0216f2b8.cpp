@@ -13,7 +13,7 @@ struct Struct_ov000_0216f2b8 {
     unsigned char unknown_260_;
 };
 
-extern "C" fix32_t func_ov000_0216f210(struct Struct_ov000_0216f2b8* arg0, fix32_t* arg1);
+extern "C" fix32_t ComputeBattleCameraMinEyeHeight_ov000_0216f210(struct Struct_ov000_0216f2b8* camera, fix32_t* outDistance);
 extern "C" void SetCameraOrbitFromEye_0202eab8(struct Struct_ov000_0216f2b8* camera);
 
 // USA: func_ov000_0216f2b8
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov000_0216f2b8(struct Struct_ov000_0216f2b8* arg0) {
     Vector3fix var0 = arg0->eye_4_;
     fix32_t var1;
     bool var2 = false;
-    fix32_t var3 = func_ov000_0216f210(arg0, &var1);
+    fix32_t var3 = ComputeBattleCameraMinEyeHeight_ov000_0216f210(arg0, &var1);
     if (var1 > 0x11000) {
         Vector3fix var4 = var0;
         var4.y = 0;

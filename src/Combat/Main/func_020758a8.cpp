@@ -14,7 +14,7 @@ extern "C" int func_020d06fc(void* arg0);
 extern "C" void UnlockSaveMemoryAccess_020d0050(int lockOwnerID);
 
 struct Struct_02108dfc {
-    unsigned char unknown_0_;
+    unsigned char isAccessFinished_0_;
     unsigned char unknown_1_;
     unsigned short lockOwnerID_2_;
 };
@@ -22,19 +22,19 @@ struct Struct_02108dfc {
 extern struct Struct_02108dfc gSaveMemoryState_02108dfc;
 extern unsigned char data_020f0dc8;
 
-// USA: func_020758a8
-extern "C" ARM void func_020758a8(void) {
-    int var0;
+// USA: InitSaveMemory_020758a8
+extern "C" ARM void InitSaveMemory_020758a8(void) {
+    int lockOwnerID;
 
     InitializeCardReading();
     SetReadContextPriority(8);
 
-    var0 = GenerateLockOwnerID();
-    if (var0 == -3) {
+    lockOwnerID = GenerateLockOwnerID();
+    if (lockOwnerID == -3) {
         func_020c9be0();
     }
 
-    gSaveMemoryState_02108dfc.lockOwnerID_2_ = (unsigned short)var0;
+    gSaveMemoryState_02108dfc.lockOwnerID_2_ = (unsigned short)lockOwnerID;
     LockSaveMemoryAccess_020d0040((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
     func_020d06fc((void*)0x1001);
     UnlockSaveMemoryAccess_020d0050((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);

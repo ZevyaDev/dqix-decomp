@@ -6,7 +6,7 @@ extern float data_ov001_02164ba0[4];
 extern float data_ov001_0216580c[7];
 
 struct Struct_ov001_02165828;
-extern "C" Struct_ov001_02165828* func_ov017_021d49d0(Struct_ov001_02165828* arg0);
+extern "C" Struct_ov001_02165828* ResetScriptVM_ov017_021d49d0(Struct_ov001_02165828* scriptVM);
 extern Struct_ov001_02165828 data_ov001_02165828;
 
 // USA: func_ov001_02164a58
@@ -23,5 +23,5 @@ extern "C" __declspec(initcode) ARM void __sinit_ov001_02164a58(void) {
     data_ov001_0216580c[3] = var5;
     float var7 = var5 + var6;
     data_ov001_0216580c[2] = var7;
-    func_ov017_021d49d0(&data_ov001_02165828);
+    ResetScriptVM_ov017_021d49d0(&data_ov001_02165828);
 }

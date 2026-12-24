@@ -116,7 +116,7 @@ Struct_ov014_02184f78* func_ov014_021873a0(Struct_ov014_02186bc8* arg0);
 void func_ov014_02184f78(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2, bool arg3);
 bool func_ov014_02187074(Struct_ov014_02186bc8* arg0);
 void func_ov014_021872dc(Struct_ov014_02186bc8* arg0, int arg1);
-bool func_ov014_02186f10(Struct_ov014_02186bc8* arg0);
+bool IsDefeatedMonsterListConfirmPressed_ov014_02186f10(Struct_ov014_02186bc8* defeatedMonsterList);
 void func_ov014_02184dcc(Struct_ov014_02186bc8* arg0);
 void func_ov014_02184d08(Struct_ov014_02186bc8* arg0);
 }
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
             Struct_ov014_02184f78* newMonsterListItem = func_ov014_021873a0(defeatedMonsterList);
             inline_ov014_02188010_2(defeatedMonsterList, newMonsterListItem, inline_ov014_02188010(defeatedMonsterList, newMonsterListItem));
         }
-        if (func_ov014_02186f10(defeatedMonsterList))
+        if (IsDefeatedMonsterListConfirmPressed_ov014_02186f10(defeatedMonsterList))
         {
             if (defeatedMonsterList->flags_17e_ & 0x40)
             {

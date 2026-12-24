@@ -6,7 +6,7 @@ extern "C" int func_020cf88c(void);
 
 struct Struct_02111818 {
     unsigned char unknown_0_[0xc];
-    unsigned int unknown_c_;
+    unsigned int isRequestPending_c_;
     unsigned int pCallback_10_;
     unsigned int pDestination_14_;
     unsigned char unknown_18_[4];
@@ -17,19 +17,19 @@ struct Struct_02111818 {
 
 extern struct Struct_02111818 gClockState_02111818;
 
-// USA: func_020cf08c
-extern "C" ARM int func_020cf08c(int arg0, int arg1, int arg2) {
-    unsigned int var0 = DisableIRQInterrupts();
-    if (gClockState_02111818.unknown_c_ != 0) {
-        SetIRQInterruptState(var0);
+// USA: RequestCurrentDate_020cf08c
+extern "C" ARM int RequestCurrentDate_020cf08c(int date, int callback, int callbackArgument) {
+    unsigned int priorState = DisableIRQInterrupts();
+    if (gClockState_02111818.isRequestPending_c_ != 0) {
+        SetIRQInterruptState(priorState);
         return 1;
     }
-    gClockState_02111818.unknown_c_ = 1;
-    SetIRQInterruptState(var0);
+    gClockState_02111818.isRequestPending_c_ = 1;
+    SetIRQInterruptState(priorState);
     gClockState_02111818.requestType_20_ = 0;
     gClockState_02111818.unknown_24_ = 0;
-    gClockState_02111818.pDestination_14_ = arg0;
-    gClockState_02111818.pCallback_10_ = arg1;
-    gClockState_02111818.callbackArgument_1c_ = arg2;
+    gClockState_02111818.pDestination_14_ = date;
+    gClockState_02111818.pCallback_10_ = callback;
+    gClockState_02111818.callbackArgument_1c_ = callbackArgument;
     return func_020cf88c() ? 0 : 3;
 }

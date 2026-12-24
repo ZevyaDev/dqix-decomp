@@ -66,8 +66,8 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
-extern "C" Struct_ov003_0216253c * func_ov003_02160bd0(void*, int);
-extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
+extern "C" Struct_ov003_0216253c * GetPattyMemberByIndex_ov003_02160bd0(void*, int);
+extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
@@ -114,7 +114,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
         if (func_ov003_02160854(pattyMenu) != 0) {
             int pattyMemberIndex = pattyMenu->partWithCursorTextId_494_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, pattyMenu->activeWindowId_488_);
             pattyMemberIndex += pattyMenu->pageIndex_49f_ * 4;
-            Struct_ov003_0216253c *pattyMember = func_ov003_02160bd0(pattyMenu, pattyMemberIndex);
+            Struct_ov003_0216253c *pattyMember = GetPattyMemberByIndex_ov003_02160bd0(pattyMenu, pattyMemberIndex);
             if (pattyMember == 0) {
                 return;
             }
@@ -140,7 +140,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
                 pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
                 pattyMenu->flags_464_ |= 0x20;
             }
-        } else if (func_ov003_02160a68(pattyMenu) != 0) {
+        } else if (IsPattyPavoMenuCancelPressed_ov003_02160a68(pattyMenu) != 0) {
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)pattyMenu->keyRepeat_308_);
             pattyMenu->pCursorTextId_470_ = 0;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);

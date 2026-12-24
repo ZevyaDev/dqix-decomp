@@ -26,7 +26,7 @@ struct TextureVRAMArea_02015ef4_5;
 extern "C" void* func_0202ae18(void);
 extern "C" void UpdateLidSleep_02012de8(void);
 
-extern "C" void func_ov000_0216d1c4(int, Struct_02013fb4*, int, int*);
+extern "C" void ParseBACTData_ov000_0216d1c4(int, Struct_02013fb4*, int, int*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void func_020d84f4(void);
 extern "C" void* InitGPCReadPair_02079a3c(void* readPair);
@@ -159,7 +159,7 @@ extern "C" ARM void LoadBattleResources_ov000_02164fac(Struct_ov000_02164fac_3* 
         GetFileInNarc(g_fileScratchSpace, data_ov000_02183976, &defaultBACTData, &defaultBACTSize, 0);
         if (defaultBACTData != NULL) {
             UpdateLidSleep_02012de8();
-            func_ov000_0216d1c4(battleScene->pBattleManagerAllocator_4_, (Struct_02013fb4*)defaultBACTData, defaultBACTSize, &battleScene->pFirstBACTEntry_5724_);
+            ParseBACTData_ov000_0216d1c4(battleScene->pBattleManagerAllocator_4_, (Struct_02013fb4*)defaultBACTData, defaultBACTSize, &battleScene->pFirstBACTEntry_5724_);
         }
     }
     if (IsLocalWirelessOn_0202b7d8(wireless)) {
@@ -245,7 +245,7 @@ extern "C" ARM void LoadBattleResources_ov000_02164fac(Struct_ov000_02164fac_3* 
                 extraLoadInfo.fileData = outputBuffer;
                 partyMemberBase->obj3D_0_.LoadFromCCHROrCMOTArchive(&extraLoadInfo, NULL);
                 if (FindFilesInNarcBySubstring(outputBuffer, data_ov000_021839e2, &modelBACTData, &modelBACTSize, 1)) {
-                    func_ov000_0216d1c4((int)(modelMemory + 0x540), (Struct_02013fb4*)modelBACTData, modelBACTSize, &firstBACTEntry);
+                    ParseBACTData_ov000_0216d1c4((int)(modelMemory + 0x540), (Struct_02013fb4*)modelBACTData, modelBACTSize, &firstBACTEntry);
                     SetCombatantFirstBACTEntry_ov000_02165480(partyMemberBase, firstBACTEntry);
                 }
             }

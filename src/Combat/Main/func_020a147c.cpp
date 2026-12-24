@@ -34,18 +34,18 @@ extern struct Struct_02109d94_3 data_02109d94;
 
 extern int data_020f18ec;
 
-// USA: func_020a147c
-extern "C" ARM void func_020a147c(void* arg0, void* arg1, struct Struct_02013fb4* arg2, int arg3, int arg4, unsigned short arg5, unsigned char arg6) {
-    if (arg1 != 0 && arg2 != 0 && arg3 != 0) {
-        struct Struct_0201f040 var0;
-        data_02109d94.pTable_4_ = arg0;
-        data_02109d94.pAllocator_8_ = arg1;
-        data_02109d94.pIdFilter_c_ = arg4;
-        data_02109d94.idFilterCount_2_ = arg5;
-        data_02109d94.categoryMask_0_ = arg6;
-        ((Script*)&var0)->Initialize();
-        ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f18ec);
-        ((Script*)((struct Struct_0201f040_2*)&var0))->Load(arg2, arg3);
-        ((Script*)((struct Struct_0201f040_3*)&var0))->Execute();
+// USA: RunAccoladeTableScript_020a147c
+extern "C" ARM void RunAccoladeTableScript_020a147c(void* table, void* allocator, struct Struct_02013fb4* scriptData, int scriptSize, int idFilter, unsigned short idFilterCount, unsigned char categoryMask) {
+    if (allocator != 0 && scriptData != 0 && scriptSize != 0) {
+        struct Struct_0201f040 script;
+        data_02109d94.pTable_4_ = table;
+        data_02109d94.pAllocator_8_ = allocator;
+        data_02109d94.pIdFilter_c_ = idFilter;
+        data_02109d94.idFilterCount_2_ = idFilterCount;
+        data_02109d94.categoryMask_0_ = categoryMask;
+        ((Script*)&script)->Initialize();
+        ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f18ec);
+        ((Script*)((struct Struct_0201f040_2*)&script))->Load(scriptData, scriptSize);
+        ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
     }
 }

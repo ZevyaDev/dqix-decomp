@@ -32,7 +32,7 @@ struct Struct_ov000_0216258c_2 {
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" Struct_ov000_0216258c_3* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" void ClearPanelCommand_ov000_0217f518(Struct_ov000_0216258c_3* panel);
-extern "C" void func_ov000_02176134(Struct_ov000_0216258c_3* arg0, unsigned short arg1);
+extern "C" void SetPartyMemberPanelHP_ov000_02176134(Struct_ov000_0216258c_3* panel, unsigned short hp);
 extern "C" void SetPartyMemberPanelMP_ov000_02176150(Struct_ov000_0216258c_3* panel, unsigned short mp);
 
 // USA: func_ov000_0216258c
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov000_0216258c(Struct_ov000_0216258c_2* arg0) {
             ClearPanelCommand_ov000_0217f518(var3);
         }
         unsigned short var4 = var2->currentStats_->primaryStats.currHP;
-        func_ov000_02176134(var3, var4);
+        SetPartyMemberPanelHP_ov000_02176134(var3, var4);
         var3->unknown_c_ = var4;
         unsigned short var5 = var2->currentStats_->primaryStats.currMP;
         SetPartyMemberPanelMP_ov000_02176150(var3, var5);

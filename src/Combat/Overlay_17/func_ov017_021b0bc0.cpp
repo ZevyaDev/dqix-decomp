@@ -43,7 +43,7 @@ extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3*, unsigne
 extern "C" void* func_0205ec34(void);
 extern "C" void ClearFlagRange_0206dfe8(void*, int, int);
 extern "C" void func_0206e70c(char*);
-extern "C" void func_0206df14(unsigned char*);
+extern "C" void ApplyStoryRecord_0206df14(unsigned char*);
 extern "C" float func_020103e8(GameState*);
 extern "C" void func_ov017_0219bcac(unsigned char);
 extern "C" unsigned char* GetZoneEntry_0200fd0c(GameState*);
@@ -250,7 +250,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         ClearFlagRange_0206dfe8(flagManager, 0x38e, 0x3e8);
         ClearFlagRange_0206dfe8(flagManager, 0x79e, 0x2bc);
         func_0206e70c((char*)flagManager);
-        func_0206df14((unsigned char*)flagManager);
+        ApplyStoryRecord_0206df14((unsigned char*)flagManager);
         gameState->SetDayTimer(func_020103e8(gameState));
         LightingManager* lightingManager = LightingManager::GetInstance();
         lightingManager->dayNightTimer_ = gameState->GetDayTimer();

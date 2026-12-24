@@ -24,7 +24,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 void SetBrightness(struct GameResources* res, int a, int b);
 extern "C" void RequestErrorScreen_02011544(struct Struct_02011544* gameState);
 extern "C" int func_02075ca0();
-extern "C" void func_02075cb8();
+extern "C" void FinishSaveMemoryAccess_02075cb8();
 
 struct SaveProgress_020aad1c {
     unsigned char step_0_;
@@ -75,7 +75,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
         if (func_02075ca0() == 0) {
             return 0;
         }
-        func_02075cb8();
+        FinishSaveMemoryAccess_02075cb8();
         data_02108e00 = progress->saveBuffer_4_;
         if (WriteSaveData_020a9eb8(progress, scratchBuffer, saveOptions, isQuickSave) == 0) {
 #if !defined(jpn)
@@ -93,7 +93,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
         if (func_02075ca0() == 0) {
             return 0;
         }
-        func_02075cb8();
+        FinishSaveMemoryAccess_02075cb8();
         if (isQuickSave != 0) {
 #if !defined(jpn)
             ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x2000000);
@@ -109,7 +109,7 @@ extern "C" ARM int UpdateSaveProgress_020aad1c(struct SaveProgress_020aad1c* pro
         if (func_02075ca0() == 0) {
             return 0;
         }
-        func_02075cb8();
+        FinishSaveMemoryAccess_02075cb8();
 #if !defined(jpn)
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x2000000);
         ClearFlags00(GetGameResources(), 0x10);

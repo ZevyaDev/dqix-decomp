@@ -8,7 +8,7 @@ extern "C" void* func_ov011_021845f8(unsigned char* arg0, unsigned int arg1);
 struct Struct_020a13c4;
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4* table);
 struct Struct_02013fb4;
-extern "C" void func_020a147c(void*, void*, Struct_02013fb4*, int, int, unsigned short, unsigned char);
+extern "C" void RunAccoladeTableScript_020a147c(void*, void*, Struct_02013fb4*, int, int, unsigned short, unsigned char);
 extern "C" int GetEarnedAccoladeBits_020ac460(void* earnedBits);
 extern "C" void __clear(void* arg0, int arg1);
 struct AccoladeTable_020a15bc;
@@ -52,10 +52,10 @@ extern "C" ARM int LoadEarnedAccolades_ov004_021567f8(void* menu) {
     if (scriptData != 0) {
 #if defined(jpn)
         ClearAccoladeTable_020a13c4(*(Struct_020a13c4**)((char*)&data_ov004_021707c8 + 8));
-        func_020a147c(*(void**)((char*)&data_ov004_021707c8 + 8), allocator, (Struct_02013fb4*)scriptData, scriptSize, 0, 0, 0xf);
+        RunAccoladeTableScript_020a147c(*(void**)((char*)&data_ov004_021707c8 + 8), allocator, (Struct_02013fb4*)scriptData, scriptSize, 0, 0, 0xf);
 #else
         ClearAccoladeTable_020a13c4(*(Struct_020a13c4**)((char*)&data_ov004_021707c8 + 12));
-        func_020a147c(*(void**)((char*)&data_ov004_021707c8 + 12), allocator, (Struct_02013fb4*)scriptData, scriptSize, 0, 0, 0xf);
+        RunAccoladeTableScript_020a147c(*(void**)((char*)&data_ov004_021707c8 + 12), allocator, (Struct_02013fb4*)scriptData, scriptSize, 0, 0, 0xf);
 #endif
     }
 #if defined(jpn)

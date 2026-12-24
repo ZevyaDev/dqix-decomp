@@ -75,7 +75,7 @@ extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void* func_0202ae18(void);
 extern "C" int GetLevel_0202053c(void* gameObject);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char* window, int index, unsigned char width);
-extern "C" void func_ov017_021c2b28(void* arg0, unsigned char arg1, unsigned char arg2);
+extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char partyMemberIndex);
 extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
 extern "C" int func_0201b588(int arg0);
 extern "C" int func_0201b5b0(int arg0);
@@ -686,7 +686,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             unsigned char* node = *(unsigned char**)(gameResources + RG(0x3bb0, 0x3990));
             queue = *(unsigned char**)(gameResources + RG(0x36fc, 0x34ec));
             if (node[2] == 0) {
-                func_ov017_021c2b28(node, 0, member->objectIndex_4_);
+                ResetSafePassageTask_ov017_021c2b28(node, 0, member->objectIndex_4_);
                 InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)queue, (struct Struct_ov002_02157d40_10*)node);
             }
             menu->messageId_1c28_ = 0x233c;

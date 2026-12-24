@@ -28,7 +28,7 @@ extern "C" void ResetGeometryEngine_020c52e8();
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void DrawWithFixedView_ov017_02195ecc(unsigned char* resources, int drawFlags);
 extern "C" void UpdateGameStateCamera_ov017_021959ec(void* arg0);
-extern "C" void func_020c3a0c(int arg0);
+extern "C" void SetGraphicsDMAChannel_020c3a0c(int dmaChannel);
 extern "C" void DrawField3D_ov017_02195bbc(unsigned char* gameResources);
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
@@ -66,11 +66,11 @@ extern "C" ARM void DrawGameFrame_ov017_02195a20(unsigned char* gameResources) {
 
     int isWirelessJoinActive = func_02046708(globalFlags, 0x800000);
     if (isWirelessJoinActive) {
-        func_020c3a0c(-1);
+        SetGraphicsDMAChannel_020c3a0c(-1);
     }
     DrawField3D_ov017_02195bbc(gameResources);
     if (isWirelessJoinActive) {
-        func_020c3a0c(0);
+        SetGraphicsDMAChannel_020c3a0c(0);
     }
     if (GetQueueHeadType_02046b24(*(QueueNode_02015438***)(gameResources + Enum_ov017_02195a20_14076)) == 0x16) {
         DrawWithFixedView_ov017_02195ecc(gameResources, 2);

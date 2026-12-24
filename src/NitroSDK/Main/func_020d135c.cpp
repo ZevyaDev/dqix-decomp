@@ -38,7 +38,7 @@ struct Struct_020d135c_3 {
 
 extern Struct_02112148 data_02112148;
 
-extern "C" void func_020d14e4(unsigned short arg0, Struct_020d135c_3* arg1);
+extern "C" void AcquireGBABusWithIRQDisabled_020d14e4(unsigned short owner, Struct_020d135c_3* lockState);
 extern "C" void func_020d1468(int* arg0);
 extern "C" void func_020d14b0(int* arg0);
 extern "C" unsigned int func_020d1540(int arg0, Struct_020d135c_3* arg1);
@@ -57,7 +57,7 @@ extern "C" ARM int func_020d135c() {
         return false;
     }
 
-    func_020d14e4(data_02112148.unknown_6_, &var1);
+    AcquireGBABusWithIRQDisabled_020d14e4(data_02112148.unknown_6_, &var1);
     {
         int var4[2];
         unsigned char var5;

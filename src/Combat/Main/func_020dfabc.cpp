@@ -7,7 +7,7 @@ typedef int (*Type_020df850)(struct Struct_020df850 *, struct Struct_020dfa68 *)
 extern "C" int func_020dfa68(struct Struct_020df850 *, Type_020df850);
 
 struct Struct_020df850_4;
-extern "C" int func_020dfbc0(struct Struct_020df850_4 *);
+extern "C" int GetGroupAndEntryDataSize_020dfbc0(struct Struct_020df850_4 *);
 
 struct Struct_020df850_3 {
     unsigned short groupCount_0_;
@@ -25,7 +25,7 @@ extern "C" ARM int func_020dfabc(struct Struct_020df850_3 *arg0, struct Struct_0
     if (arg1 == NULL) return 0;
     memcpy(arg0, arg1, 8);
     arg0->pGroups_8_ = (void *)((char *)arg1 + 8);
-    arg0->unknown_c_ = (unsigned int)((func_020dfbc0((struct Struct_020df850_4 *)arg0) + 8) + (char *)arg1);
+    arg0->unknown_c_ = (unsigned int)((GetGroupAndEntryDataSize_020dfbc0((struct Struct_020df850_4 *)arg0) + 8) + (char *)arg1);
     if (arg0->unknown_5_7_) {
         *arg2 = 1;
         return 1;

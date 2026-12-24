@@ -147,7 +147,7 @@ extern "C" ARM void UpdateInnSleep_ov003_0215d4fc(Struct_ov003_02154af4_3 *inn) 
         inn->goldMode_3bb_ = 2;
         void *npc = FindNPCById_0203df78(npcManager, (*(Struct_ov003_0215d4fc **) ((char *) GetGameResources() + 0x3000 + Enum_ov003_0215d4fc_1808))->npcId_12c_);
         if (npc != 0) {
-            inn->angle_3f8_ = func_02040a20((NPC_0203dce4*)npc);
+            inn->angle_3f8_ = GetNPCFacing_02040a20((NPC_0203dce4*)npc);
         }
         inn->step_3b8_ = inn->step_3b8_ + 1;
     }

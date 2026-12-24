@@ -131,7 +131,7 @@ extern "C" void SetAccoladeDisplayFirstAwardFlag_ov023_021f2348(void* display, i
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
 void func_ov023_021f1818(void* arg0, int arg1);
-void func_ov023_021d8af8(void* arg0);
+void CloseResultPanel_ov023_021d8af8(void* resultPanel);
 int AwardAccolades_ov023_021ed724(void* table, short* accoladeIds, int idCount);
 void CopyAccoladeEntry_ov023_021f229c(Struct_ov023_021f3aac_9* entry, void* source);
 void InitAccoladeDisplay_ov023_021eb138(Struct_ov023_021f3aac* display, int kind);
@@ -153,7 +153,7 @@ extern "C" ARM int UpdateBattleEndAccoladePhase_ov023_021f3aac(Struct_ov023_021f
         {
             func_ov023_021f1818(battleScene->battleUI_3760_, 1);
             CloseAndRedrawTextWindows_ov023_021d8b6c(battleScene->pResultPanel_5588_);
-            func_ov023_021d8af8(battleScene->pResultPanel_5588_);
+            CloseResultPanel_ov023_021d8af8(battleScene->pResultPanel_5588_);
             battleScene->pResultPanel_5588_ = NULL;
         }
         battleScene->isDisconnectHeld_77d1_ = 1;

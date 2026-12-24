@@ -87,7 +87,7 @@ extern "C" void func_ov017_021c1e40(Struct_ov017_021913d0*);
 extern "C" void func_ov017_021c2688(unsigned char*);
 struct Struct_ov017_021adcb0;
 extern "C" void func_ov017_021c2744(Struct_ov017_021adcb0*);
-extern "C" void func_ov017_021c2b28(void* arg0, unsigned char arg1, unsigned char arg2);
+extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char partyMemberIndex);
 struct Struct_ov017_02192700_2;
 extern "C" void ResetPartyMemberMessageTask_ov017_021c316c(Struct_ov017_02192700_2*, int);
 extern "C" void ResetBattleRecordsTask_ov017_021a967c(void* node, int protagonistObjectIndex);
@@ -304,7 +304,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     func_ov017_021c1e40((Struct_ov017_021913d0*)(*(void**)(resourcesBase + R(0x3980, (0x3000 + 0xba0)))));
     func_ov017_021c2688((unsigned char*)(*(void**)(resourcesBase + R(0x3988, (0x3000 + 0xba8)))));
     func_ov017_021c2744((Struct_ov017_021adcb0*)(*(void**)(resourcesBase + R(0x398c, (0x3000 + 0xbac)))));
-    func_ov017_021c2b28(*(void**)(resourcesBase + R(0x3990, (0x3000 + 0xbb0))), 0, 0);
+    ResetSafePassageTask_ov017_021c2b28(*(void**)(resourcesBase + R(0x3990, (0x3000 + 0xbb0))), 0, 0);
     ResetPartyMemberMessageTask_ov017_021c316c((Struct_ov017_02192700_2*)(*(void**)(resourcesBase + R(0x3994, (0x3000 + 0xbb4)))), 0);
     ResetBattleRecordsTask_ov017_021a967c(*(void**)(resourcesBase + R(0x3964, (0x3000 + 0xb84))), 0);
     func_020d9dec((Struct_02061c04_15*)(*(void**)(resourcesBase + R(0x399c, (0x3000 + 0xbbc)))), 1);

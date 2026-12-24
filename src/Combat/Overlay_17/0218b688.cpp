@@ -96,7 +96,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void InitSkillBonusTable_0201133c(char*);
 extern "C" void* GetPartyMemberColorPalettes_020a6084();
 extern "C" void ClearPartyMemberColorPalettes_020a6180(void* palettes);
-extern "C" void func_020a6194(void* arg0);
+extern "C" void LoadPartyMemberColorPalettes_020a6194(void* arg0);
 extern "C" void* GetBGVRAMManager_0203b628();
 extern "C" void ResetBGVRAMManager_0203b634(char*);
 extern "C" void* func_0203bd08();
@@ -170,13 +170,13 @@ extern "C" void func_ov017_021a02f0(void* arg0);
 extern "C" void ClearActionTables_02079870(char*);
 extern "C" void ClearActionTables_020798b8(char*);
 struct Struct_020995c0;
-extern "C" void func_020998c4(Struct_020995c0*);
+extern "C" void LoadMapList_020998c4(Struct_020995c0*);
 extern "C" void* GetZoneMusicOverrides_0209cb68();
 struct Struct_0209cbb8;
 extern "C" void ResetZoneMusicOverrides_0209cbb8(Struct_0209cbb8*);
 extern "C" void LoadZoneMusicOverrides_0209cbcc(void* overrides);
 extern "C" void* GetWeaponPlacements_02099f60();
-extern "C" void func_02099f6c(char*);
+extern "C" void LoadWeaponPlacements_02099f6c(char*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void InitZone_02013718(char* zone, int allocator, int textureArena);
 extern "C" void InitCamera_0202df68(void* camera);
@@ -271,7 +271,7 @@ extern "C" void WaitForVBlank_020c9820();
 extern "C" void TurnOnMainDisplay_020c38d4();
 struct GameState_0200f3a4_9;
 extern "C" void ResetGameSpeedAndDeltaTime_02010124(GameState_0200f3a4_9*);
-extern "C" void func_020c3a0c(int arg0);
+extern "C" void SetGraphicsDMAChannel_020c3a0c(int dmaChannel);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void RecordEquippedWardrobeItems_0206e424(void* flagManager, int memberIndex);
@@ -287,7 +287,7 @@ extern "C" int func_020115d0(Struct_020115d0*);
 extern "C" int func_020115e8(void* arg0);
 extern "C" void func_02011600(void* arg0);
 struct Struct_02071488;
-extern "C" int func_02071574(unsigned int, Struct_02071488*);
+extern "C" int LoadEventRecord_02071574(unsigned int, Struct_02071488*);
 extern "C" int func_02011610(void* arg0);
 extern "C" int func_02011628(void* arg0);
 extern "C" void func_02011634(void* arg0);
@@ -497,7 +497,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     InitSkillBonusTable_0201133c((char*)gameState);
     void* palettes = GetPartyMemberColorPalettes_020a6084();
     ClearPartyMemberColorPalettes_020a6180(palettes);
-    func_020a6194(palettes);
+    LoadPartyMemberColorPalettes_020a6194(palettes);
     void* bgVRAMManager = GetBGVRAMManager_0203b628();
     ResetBGVRAMManager_0203b634((char*)bgVRAMManager);
     void* oamManager = func_0203bd08();
@@ -594,11 +594,11 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     ClearActionTables_02079870((char*)actionTables);
     LoadActionTables_02079900(actionTables, (SafeAllocator*)gameResources->unknown_150_);
-    func_020998c4((Struct_020995c0*)mapList);
+    LoadMapList_020998c4((Struct_020995c0*)mapList);
     void* overrides = GetZoneMusicOverrides_0209cb68();
     ResetZoneMusicOverrides_0209cbb8((Struct_0209cbb8*)overrides);
     LoadZoneMusicOverrides_0209cbcc(overrides);
-    func_02099f6c((char*)GetWeaponPlacements_02099f60());
+    LoadWeaponPlacements_02099f6c((char*)GetWeaponPlacements_02099f60());
     ((SPRSprite*)(&gameResources->sprites_2b90_[11]))->Reset();
     int isAllocatorCreated = 0;
 #if !defined(jpn)
@@ -854,7 +854,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     TurnOnMainDisplay_020c38d4();
     *(volatile unsigned int*)0x4001000 |= 0x10000;
     ResetGameSpeedAndDeltaTime_02010124((GameState_0200f3a4_9*)gameState);
-    func_020c3a0c(0);
+    SetGraphicsDMAChannel_020c3a0c(0);
     unsigned long long previousTimestamp = GetCurrentTimestamp();
     void* modelLoadQueue = gameResources->pModelLoadQueue_3700_;
     while (GetQueueHeadType_02046b24((QueueNode_02015438**)modelLoadQueue) == 0x13) {
@@ -906,7 +906,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
             if (func_020115d0((Struct_020115d0*)gameState) != 0) {
                 zoneEntry->eventId_20_ = func_020115e8(gameState);
                 func_02011600(gameState);
-                if (func_02071574((unsigned short)zoneEntry->eventId_20_, (Struct_02071488*)eventRecord) != 0) {
+                if (LoadEventRecord_02071574((unsigned short)zoneEntry->eventId_20_, (Struct_02071488*)eventRecord) != 0) {
                     zoneEntry->zoneId_0_ = *(unsigned short*)(eventRecord + 0xe);
                     zoneEntry->unknown_7_ = 0;
                 }

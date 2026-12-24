@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 struct Struct_020e53bc_3;
-extern "C" unsigned int func_020e544c(Struct_020e53bc_3* arg0);
+extern "C" unsigned int GetNounTableEntriesSize_020e544c(Struct_020e53bc_3* nounTable);
 
 struct Struct_020e53bc;
 struct Struct_020e545c;
@@ -21,7 +21,7 @@ extern "C" ARM int func_020e53bc(struct Struct_020e53bc_2* arg0, struct Struct_0
     if (arg1 == 0) return 0;
     memcpy(arg0, arg1, 4);
     arg0->pEntries_4_ = (char*)arg1 + 4;
-    arg0->unknown_8_ = (char*)arg1 + (func_020e544c((Struct_020e53bc_3*)arg0) + 4);
+    arg0->unknown_8_ = (char*)arg1 + (GetNounTableEntriesSize_020e544c((Struct_020e53bc_3*)arg0) + 4);
     if ((unsigned int)arg0->header_0_ >> 31) {
         *arg2 = 1;
         return 1;

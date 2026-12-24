@@ -22,27 +22,27 @@ struct Struct_ov017_021c1a24 {
 	unsigned char step_1c_;
 	unsigned char unknown_1d_;
 	unsigned char unknown_1e_[2];
-	int unknown_20_;
+	int pProfileMenu_20_;
 };
 
-// USA: func_ov017_021c1a24
-extern "C" ARM void func_ov017_021c1a24(struct Struct_ov017_021c1a24* arg0) {
-	if (arg0->unknown_20_ != 0) {
-		arg0->unknown_20_ = 0;
+// USA: FreeProfileSettingsTaskMemory_ov017_021c1a24
+extern "C" ARM void FreeProfileSettingsTaskMemory_ov017_021c1a24(struct Struct_ov017_021c1a24* task) {
+	if (task->pProfileMenu_20_ != 0) {
+		task->pProfileMenu_20_ = 0;
 		#if !defined(jpn)
-		if (arg0->unknown_1d_ != 0) {
+		if (task->unknown_1d_ != 0) {
 			func_020a1e54(1);
 		}
 		#endif
 		PopSubOverlay_020a1f4c(1);
 	}
 
-	void* var0 = arg0->allocator_8_.GetSignedAllocator();
-	if (var0 != NULL) {
-		arg0->allocator_8_.Destroy();
-		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+	void* block = task->allocator_8_.GetSignedAllocator();
+	if (block != NULL) {
+		task->allocator_8_.Destroy();
+		func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
 	}
 
-	arg0->allocator_8_.ResetAllocatorPointer();
-	arg0->step_1c_ = 0;
+	task->allocator_8_.ResetAllocatorPointer();
+	task->step_1c_ = 0;
 }

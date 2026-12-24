@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_02086868(void*, void*);
+extern "C" void* CopyPattyMember_02086868(void*, void*);
 
 struct PattyMember_02086a04_2 {
     signed char id_0_0_ : 6;
@@ -34,7 +34,7 @@ extern "C" ARM int RemovePattyMember_02086a04(struct Party_02086a04* party, int 
             if (freedMember->id_0_0_ < 0) {
                 int nextIndex = i + 1;
                 struct PattyMember_02086a04_2* nextMember = &party->pattyMembers_f80_[nextIndex];
-                func_02086868(freedMember, nextMember);
+                CopyPattyMember_02086868(freedMember, nextMember);
                 nextMember->id_0_0_ = -1;
             }
         }

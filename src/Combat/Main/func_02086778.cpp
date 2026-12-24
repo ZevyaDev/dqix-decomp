@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_02086868(void*, void*);
+extern "C" void* CopyPattyMember_02086868(void*, void*);
 
 struct PattyMember_02086778_2 {
     signed char id_0_0_ : 6;
@@ -41,7 +41,7 @@ extern "C" ARM int AddPattyMember_02086778(void* party, struct PattyMember_02086
     pattyMember->id_0_0_ = freeId;
     pattyMember->unknown_0_6_ = arg2;
     pattyMember->unknown_0_7_ = arg3;
-    func_02086868(&roster->pattyMembers_f80_[roster->pattyMemberCount_2c8c_], pattyMember);
+    CopyPattyMember_02086868(&roster->pattyMembers_f80_[roster->pattyMemberCount_2c8c_], pattyMember);
     roster->pattyMemberCount_2c8c_++;
     return 1;
 }

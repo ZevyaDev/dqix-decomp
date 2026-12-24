@@ -32,32 +32,32 @@ extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0
 struct SpriteAnimationList_0205a330;
 
 
-// USA: func_ov003_0216dcf0
-extern "C" ARM void func_ov003_0216dcf0(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct TextWindow_0205d0e0* var1 = GetCursorTextWindow_0205d8c4(*(struct TextWindowManager_0205d81c**)(arg0 + 0x1000 + Enum_ov003_0216dcf0_704));
-    if (var1 != 0 && IsTextWindowOpen_0204c7e0((unsigned char*)var1) != 0) {
-        short var2 = var1->tileY_ae_ << 3;
-        short var3 = var1->tileX_ac_;
-        short var4 = GetCursorIndex_0205d794(*(struct Struct_0205c570**)(arg0 + 0x1000 + Enum_ov003_0216dcf0_704));
-        short var5 = var2 + var4 * 12;
-        struct SpriteAnimationList_0205a254* var6 = *(struct SpriteAnimationList_0205a254**)(arg0 + 0x1000 + Enum_ov003_0216dcf0_680);
-        if (var6 == 0) return;
-        ((OBJSpriteSet::List*)(var6))->PlaySpriteAnimation(0);
-        struct SpriteAnimation_0205a254_2* var7 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var6))->GetSprite(0));
-        if (var7 != 0) {
-            *(unsigned char*)((char*)var7 + 0x15) |= 8;
+// USA: DrawInnReceptionCursorSprite_ov003_0216dcf0
+extern "C" ARM void DrawInnReceptionCursorSprite_ov003_0216dcf0(char* reception) {
+    GameState* gameState = GameState::GetInstance();
+    struct TextWindow_0205d0e0* cursorWindow = GetCursorTextWindow_0205d8c4(*(struct TextWindowManager_0205d81c**)(reception + 0x1000 + Enum_ov003_0216dcf0_704));
+    if (cursorWindow != 0 && IsTextWindowOpen_0204c7e0((unsigned char*)cursorWindow) != 0) {
+        short windowY = cursorWindow->tileY_ae_ << 3;
+        short windowTileX = cursorWindow->tileX_ac_;
+        short cursorIndex = GetCursorIndex_0205d794(*(struct Struct_0205c570**)(reception + 0x1000 + Enum_ov003_0216dcf0_704));
+        short cursorY = windowY + cursorIndex * 12;
+        struct SpriteAnimationList_0205a254* spriteList = *(struct SpriteAnimationList_0205a254**)(reception + 0x1000 + Enum_ov003_0216dcf0_680);
+        if (spriteList == 0) return;
+        ((OBJSpriteSet::List*)(spriteList))->PlaySpriteAnimation(0);
+        struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+        if (sprite != 0) {
+            *(unsigned char*)((char*)sprite + 0x15) |= 8;
         }
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)var6))->UpdateAll(var0->GetTickCount());
-        SetSpriteAnimationPosition_020e27ec(var6, 0, (short)(var3 * 8) - 4, var5 + 2);
-        ((OBJSpriteSet*)(arg0 + Enum_ov003_0216dcf0_4716))->DrawAll();
+        ((OBJSpriteSet::List*)((struct SpriteAnimationList_0205a330*)spriteList))->UpdateAll(gameState->GetTickCount());
+        SetSpriteAnimationPosition_020e27ec(spriteList, 0, (short)(windowTileX * 8) - 4, cursorY + 2);
+        ((OBJSpriteSet*)(reception + Enum_ov003_0216dcf0_4716))->DrawAll();
         return;
     }
 
-    struct SpriteAnimationList_0205a254* var8 = *(struct SpriteAnimationList_0205a254**)(arg0 + 0x1000 + Enum_ov003_0216dcf0_680);
-    if (var8 == 0) return;
-    struct SpriteAnimation_0205a254_2* var9 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(var8))->GetSprite(0));
-    if (var9 != 0) {
-        *(unsigned char*)((char*)var9 + 0x15) &= ~8;
+    struct SpriteAnimationList_0205a254* spriteList = *(struct SpriteAnimationList_0205a254**)(reception + 0x1000 + Enum_ov003_0216dcf0_680);
+    if (spriteList == 0) return;
+    struct SpriteAnimation_0205a254_2* sprite = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(spriteList))->GetSprite(0));
+    if (sprite != 0) {
+        *(unsigned char*)((char*)sprite + 0x15) &= ~8;
     }
 }

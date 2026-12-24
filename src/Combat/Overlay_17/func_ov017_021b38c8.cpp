@@ -34,7 +34,7 @@ struct Struct_ov017_021b38c8 {
 };
 extern "C" PartyMemberData_0206f81c* func_02053c6c(unsigned char*);
 extern "C" Struct_ov017_021b38c8_6* GetAppearance_02052e2c(Struct_02052e2c*);
-extern "C" void func_020543ec(char*, char*);
+extern "C" void InitPartyMemberSlotTextureArenas_020543ec(char*, char*);
 extern "C" void GetPartyMemberModelParts_02072afc(int, int*, short*);
 extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f81c*, int);
 extern "C" int FormatPartyMemberPartFileName_02072e94(char*, int, int, ItemData_0206f81c_8*, ItemData_0206f81c_8*);
@@ -72,7 +72,7 @@ extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38
             Struct_ov017_021b38c8_3* textureArenas = (Struct_ov017_021b38c8_3*)gameResources->unknown_2cc_;
             textureArena = textureArenas->textureArenas_0_[modelMemory->slotIndex_2_ + 1].textureArena_0_;
         }
-        func_020543ec((char*)modelMemory, textureArena);
+        InitPartyMemberSlotTextureArenas_020543ec((char*)modelMemory, textureArena);
     }
     int partObjectIndices[11];
     short partModelIds[12];

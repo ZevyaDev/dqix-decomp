@@ -36,7 +36,7 @@ extern "C" Struct_ov025_021e9edc* GetCurrentBattleAction_ov000_02160f20(void* ba
 extern "C" int func_ov025_021def24(void* arg0);
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" Struct_ov025_021e9edc_2* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
-extern "C" void func_ov000_02176134(Struct_ov000_02176134* arg0, unsigned short arg1);
+extern "C" void SetPartyMemberPanelHP_ov000_02176134(Struct_ov000_02176134* panel, unsigned short hp);
 
 static inline int inline_ov000_02169850(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov025_021e9edc(void* arg0) {
             var8 = (Struct_ov025_021e9edc_4*)var2->GetCombatantByIndex(var5);
         }
         if (var7 != 0 && var8 != 0) {
-            func_ov000_02176134((Struct_ov000_02176134*)var7, var6);
+            SetPartyMemberPanelHP_ov000_02176134((Struct_ov000_02176134*)var7, var6);
             var7->currHP_c_ = var6;
             var8->unknown_130_->unknown_4_ = var6;
         }

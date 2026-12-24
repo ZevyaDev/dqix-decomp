@@ -3,7 +3,7 @@
 extern "C" void* GetWirelessDriver_020d41d8(void);
 extern "C" int CheckWirelessState_020d424c(int stateCount, int arg1, int arg2, int arg3);
 extern "C" void SetWirelessCommandCallback_020d404c(int command, int callback);
-extern "C" int func_020d4168(void* arg0, unsigned int arg1);
+extern "C" int SendWirelessRequest_020d4168(void* request, unsigned int requestSize);
 
 struct Struct_020d5254 {
     int unknown_0_;
@@ -48,6 +48,6 @@ extern "C" ARM int func_020d5254(int arg0, struct Struct_020d5254* arg1) {
     var1.unknown_d_ = arg1->unknown_b_;
     var1.unknown_e_ = arg1->unknown_c_;
     var1.unknown_f_ = arg1->unknown_d_;
-    var0 = func_020d4168(&var1, 0x10);
+    var0 = SendWirelessRequest_020d4168(&var1, 0x10);
     return (var0 == 0) ? 2 : var0;
 }

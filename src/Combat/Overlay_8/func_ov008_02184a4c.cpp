@@ -212,7 +212,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 struct StringList_020727d8;
 extern "C" void ResetStringList_020727d8(StringList_020727d8*);
-extern "C" void func_020727f8(void* arg0, const char* arg1, int arg2, void* arg3, unsigned char arg4);
+extern "C" void LoadStringById_020727f8(void* stringList, const char* path, int stringId, void* destination, unsigned char skippedStringCount);
 extern "C" void ResetSelectionScript_0209fe9c(char*);
 struct SelectionScript_0209fee4;
 extern "C" void LoadSelectionScript_0209fee4(SelectionScript_0209fee4*, SafeAllocator*, int, int);
@@ -331,7 +331,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 __clear(filename, 0x80);
                 Struct_ov008_02184a4c stringList;
                 ResetStringList_020727d8((StringList_020727d8*)&stringList);
-                func_020727f8(&stringList, data_ov008_0218b400, 1000, filename, REGION_VALUE(1, 2));
+                LoadStringById_020727f8(&stringList, data_ov008_0218b400, 1000, filename, REGION_VALUE(1, 2));
                 battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(filename, NULL);
                 battleRecords->flags_b18_ |= 0x400;
             }
@@ -596,7 +596,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 memset(battleRecords->pTextBuffer_b8_, 0, REGION_VALUE(0x800, 0x960));
                 Struct_ov008_02184a4c stringList;
                 ResetStringList_020727d8((StringList_020727d8*)&stringList);
-                func_020727f8(&stringList, data_ov008_0218b400, (short)commentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
+                LoadStringById_020727f8(&stringList, data_ov008_0218b400, (short)commentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
                 if (CompareStrings_020d3018(battleRecords->pTextBuffer_b8_, data_ov008_0218b48f) == 0) {
                     battleRecords->step_b11_ = 0xff;
                 } else {
@@ -652,7 +652,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             memset(battleRecords->pTextBuffer_b8_, 0, REGION_VALUE(0x800, 0x960));
             Struct_ov008_02184a4c stringList;
             ResetStringList_020727d8((StringList_020727d8*)&stringList);
-            func_020727f8(&stringList, data_ov008_0218b400, fallbackCommentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
+            LoadStringById_020727f8(&stringList, data_ov008_0218b400, fallbackCommentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
             battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(battleRecords->pTextBuffer_b8_, NULL);
             battleRecords->step_b11_ = 10;
             battleRecords->flags_b18_ |= 0x100;

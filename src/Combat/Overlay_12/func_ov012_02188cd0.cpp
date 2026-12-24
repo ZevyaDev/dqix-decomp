@@ -87,7 +87,7 @@ struct Struct_ov012_02188cd0
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void func_02042764(const void* arg0, char* arg1, int arg2);
 extern "C" void func_ov003_0215e6d8(Struct_ov003_0215e6d8* arg0);
-extern "C" void func_ov003_0215e6f8(void* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
+extern "C" void LoadKeyList_ov003_0215e6f8(void* keyList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void func_ov003_0215efb8(Struct_ov003_0215efb8* arg0);
 extern "C" int func_ov012_0218ae74(Struct_ov012_02188cd0* arg0, Struct_ov012_02188cd0_3* arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
@@ -148,7 +148,7 @@ extern "C" ARM void UpdateProfileGreetingInput_ov012_02188cd0(Struct_ov012_02188
             {
                 ((SafeAllocator*)profileMenu->allocators_20_[4])->Reset();
                 func_ov003_0215e6d8((Struct_ov003_0215e6d8*)profileMenu->pKeyList_4_);
-                func_ov003_0215e6f8(profileMenu->pKeyList_4_, (SafeAllocator*)profileMenu->allocators_20_[4], fileData, fileSize);
+                LoadKeyList_ov003_0215e6f8(profileMenu->pKeyList_4_, (SafeAllocator*)profileMenu->allocators_20_[4], fileData, fileSize);
                 func_ov003_0215efb8((Struct_ov003_0215efb8*)profileMenu->pKeyboard_0_);
                 ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->pKeyList_4_ = profileMenu->pKeyList_4_;
                 ((Struct_ov012_02188cd0_2*)profileMenu->pKeyboard_0_)->pSelectedKey_0_ = 0;

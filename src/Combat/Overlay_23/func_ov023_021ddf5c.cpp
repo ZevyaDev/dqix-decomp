@@ -13,7 +13,7 @@ extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct 
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_ov023_021dbb34(void* arg0, struct Struct_ov023_021dbb34* arg1);
-extern "C" void func_ov023_021dbc58(void*, Struct_ov023_021dbc58_2*, int);
+extern "C" void GetEquipStatValues_ov023_021dbc58(void*, Struct_ov023_021dbc58_2*, int);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, int arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
@@ -262,7 +262,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         __clear(currentStats, 0x30);
         __clear(itemStats, 0x30);
         __clear(shownStatIndices, 6);
-        func_ov023_021dbc58((void*)memberIndex, (Struct_ov023_021dbc58_2*)currentStats, (int)0);
+        GetEquipStatValues_ov023_021dbc58((void*)memberIndex, (Struct_ov023_021dbc58_2*)currentStats, (int)0);
         func_ov023_021dbb34(itemData, (struct Struct_ov023_021dbb34*)itemStats);
         statCount = 0;
         __clear(shownValues, 0x18);
@@ -375,9 +375,9 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         float candidateStats[12];
         float currentStats[12];
         __clear(currentStats, 0x30);
-        func_ov023_021dbc58((void*)memberIndex, (Struct_ov023_021dbc58_2*)currentStats, (int)0);
+        GetEquipStatValues_ov023_021dbc58((void*)memberIndex, (Struct_ov023_021dbc58_2*)currentStats, (int)0);
         __clear(candidateStats, 0x30);
-        func_ov023_021dbc58((void*)memberIndex, (Struct_ov023_021dbc58_2*)candidateStats, (int)itemData);
+        GetEquipStatValues_ov023_021dbc58((void*)memberIndex, (Struct_ov023_021dbc58_2*)candidateStats, (int)itemData);
         struct Struct_ov023_021ddf5c* equipData = 0;
         __clear(isStatShown, 0xc);
         if (itemData && itemData->itemId_16_ > 0) equipData = itemData->pEquipData_0_;

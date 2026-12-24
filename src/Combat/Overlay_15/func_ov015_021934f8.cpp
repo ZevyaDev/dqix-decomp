@@ -112,7 +112,7 @@ extern "C" void LoadSoundEffectSet_0205ea20(void*, int);
 extern "C" void WaitForVBlank_020c9820();
 extern "C" void TurnOnMainDisplay_020c38d4();
 extern "C" void ResetGameSpeedAndDeltaTime_02010124(GameState_0200f3a4_9*);
-extern "C" void func_020c3a0c(int);
+extern "C" void SetGraphicsDMAChannel_020c3a0c(int);
 unsigned long long GetCurrentTimestamp();
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void SetMessageWindowTextureArena_02042b30(void*, void*);
@@ -269,7 +269,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
     TurnOnMainDisplay_020c38d4();
     DISPCNTSUB |= 0x10000;
     ResetGameSpeedAndDeltaTime_02010124((GameState_0200f3a4_9*)gameState);
-    func_020c3a0c(0);
+    SetGraphicsDMAChannel_020c3a0c(0);
     GetCurrentTimestamp();
     Struct_ov015_021934f8_2* messageWindow = (Struct_ov015_021934f8_2*)GetMessageWindow_020421a0();
     SetMessageWindowTextureArena_02042b30(messageWindow, scene->textureArena_124_);

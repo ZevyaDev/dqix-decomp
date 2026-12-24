@@ -8,7 +8,7 @@ extern unsigned char g_fileScratchSpace[0x30000];
 struct Struct_02000c9c_11;
 extern "C" void ClearErrorScreenRequest_0201155c(struct Struct_02000c9c_11* gameState);
 extern "C" int func_02075ca0();
-extern "C" void func_02075cb8();
+extern "C" void FinishSaveMemoryAccess_02075cb8();
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
 extern "C" int WriteSaveMemory_02075acc(int offset, void* source, unsigned int length, int isAsync);
@@ -74,7 +74,7 @@ extern "C" ARM int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCo
         if (func_02075ca0() == 0) {
             return 0;
         }
-        func_02075cb8();
+        FinishSaveMemoryAccess_02075cb8();
         if (ReadSaveMemory_02075910(0, &testByteAfterRead, 1, 0) == 0) {
             return 2;
         }
@@ -102,7 +102,7 @@ extern "C" ARM int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCo
         if (func_02075ca0() == 0) {
             return 4;
         }
-        func_02075cb8();
+        FinishSaveMemoryAccess_02075cb8();
         if (isSecondCopySource) {
             if (func_020a94f8(&header, 1) != 0) {
                 header.unknown_4_[0] = 0;

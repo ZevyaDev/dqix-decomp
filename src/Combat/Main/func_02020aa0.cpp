@@ -3,12 +3,12 @@
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 extern "C" void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, void* metatile);
 
-// USA: func_02020aa0
-extern "C" ARM void func_02020aa0(void* arg0) {
-    char var0;
+// USA: DrawAllPartyMemberPanelTexts_02020aa0
+extern "C" ARM void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay) {
+    char i;
     LoadPartyMemberColors_020dc7e8(6, -1);
     LoadPartyMemberColors_020dc7e8(7, -1);
-    for (var0 = 0; var0 < 4; var0++) {
-        DrawPartyMemberPanelText_020200c0(var0, (char*)arg0 + 0xe8);
+    for (i = 0; i < 4; i++) {
+        DrawPartyMemberPanelText_020200c0(i, (char*)subScreenDisplay + 0xe8);
     }
 }

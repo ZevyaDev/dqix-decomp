@@ -15,39 +15,39 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 
 struct Struct_ov012_02189934 {
-    unsigned short unknown_0_0_ : 5;
+    unsigned short dqLocationCount_0_0_ : 5;
 };
 
-// USA: func_ov012_02189934
-extern "C" ARM void func_ov012_02189934(char* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
+// USA: BuildProfileLocationCategoryWindowText_ov012_02189934
+extern "C" ARM void BuildProfileLocationCategoryWindowText_ov012_02189934(char* profileMenu, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
 
-    int var0 = *(int*)(arg0 + R(0x1430, 0x13d8));
-    if (arg2 != 0) {
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
+    int cursorIndex = *(int*)(profileMenu + R(0x1430, 0x13d8));
+    if (hasFrame != 0) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var0);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    AppendMenuEntry_02041b70(arg1, 0, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + R(0x1314, 0x133c)), 7));
-    AppendText_02042058(arg1, *(char**)(arg0 + R(0x1348, 0x1378)));
+    AppendMenuEntry_02041b70(buffer, 0, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + R(0x1314, 0x133c)), 7));
+    AppendText_02042058(buffer, *(char**)(profileMenu + R(0x1348, 0x1378)));
 
-    AppendMenuEntry_02041b70(arg1, 1, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + R(0x1314, 0x133c)), 8));
-    AppendText_02042058(arg1, *(char**)(arg0 + R(0x1348, 0x1378)));
+    AppendMenuEntry_02041b70(buffer, 1, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + R(0x1314, 0x133c)), 8));
+    AppendText_02042058(buffer, *(char**)(profileMenu + R(0x1348, 0x1378)));
 
-    if (((struct Struct_ov012_02189934*)(arg0 + R(0x141c, 0x13c4)))->unknown_0_0_ == 0) {
-        AppendTextColorTag_02041e70(arg1, 3);
+    if (((struct Struct_ov012_02189934*)(profileMenu + R(0x141c, 0x13c4)))->dqLocationCount_0_0_ == 0) {
+        AppendTextColorTag_02041e70(buffer, 3);
     }
 
-    AppendMenuEntry_02041b70(arg1, 2, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + R(0x1314, 0x133c)), 9));
-    AppendText_02042058(arg1, *(char**)(arg0 + R(0x1348, 0x1378)));
+    AppendMenuEntry_02041b70(buffer, 2, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + R(0x1314, 0x133c)), 9));
+    AppendText_02042058(buffer, *(char**)(profileMenu + R(0x1348, 0x1378)));
 
-    if (((struct Struct_ov012_02189934*)(arg0 + R(0x141c, 0x13c4)))->unknown_0_0_ == 0) {
+    if (((struct Struct_ov012_02189934*)(profileMenu + R(0x141c, 0x13c4)))->dqLocationCount_0_0_ == 0) {
 #if defined(jpn)
-        AppendText_02042058(arg1, data_ov012_0218bfd7);
+        AppendText_02042058(buffer, data_ov012_0218bfd7);
 #else
-        AppendTextColorTag_02041e70(arg1, 0xf);
+        AppendTextColorTag_02041e70(buffer, 0xf);
 #endif
     }
 
-    AppendMenuEntry_02041b70(arg1, 3, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + R(0x1314, 0x133c)), 0x6d));
+    AppendMenuEntry_02041b70(buffer, 3, (const char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + R(0x1314, 0x133c)), 0x6d));
 }

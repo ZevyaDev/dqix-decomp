@@ -6,7 +6,7 @@
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
-extern "C" void func_0202f310(char*, void*, void*);
+extern "C" void LoadMessageWindowSprites_0202f310(char*, void*, void*);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gIconArchivePath_020ef7ac[];
@@ -35,7 +35,7 @@ extern "C" ARM void func_0202f24c(struct Struct_0202f24c* arg0) {
     if (var2 != 0) {
         NarcHandle var3;
         if (var3.Initialize(gArchiveMountName_020ef7c0, (const unsigned char*)var2)) {
-            func_0202f310((char*)arg0, arg0->unknown_444_, var2);
+            LoadMessageWindowSprites_0202f310((char*)arg0, arg0->unknown_444_, var2);
             var3.Destroy();
         }
     }

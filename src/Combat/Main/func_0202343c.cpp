@@ -6,7 +6,6 @@
 #endif
 #if defined(jpn)
 #define func_020e0f74 func_020e2b6c
-#define func_02026f34 func_02026898
 #endif
 
 #include "Resource/Brightness.h"
@@ -34,7 +33,7 @@ extern "C" void MoveQueuedNoticesToHeld_02093a58(char *noticeQueueBytes);
 extern "C" void MoveHeldNoticesToQueue_02093a98(char *noticeQueueBytes);
 extern "C" int DrawTreasureMapInfo_020e0a78(void *display);
 extern "C" void func_020e0f74(void *arg0);
-extern "C" void func_02026f34(void *arg0);
+extern "C" void UpdatePartyMemberPanels_02026f34(void *display);
 extern "C" void DrawMapDisplay_020235c8(Struct_0202343c_3 *subScreenDisplay);
 extern "C" void func_02027438(Struct_0202343c_4 *arg0);
 
@@ -76,7 +75,7 @@ extern "C" ARM void DrawSubScreenDisplay_0202343c(void *display) {
         }
         func_020e0f74(display);
     } else {
-        func_02026f34(display);
+        UpdatePartyMemberPanels_02026f34(display);
         DrawMapDisplay_020235c8(static_cast<Struct_0202343c_3 *>(display));
     }
     if (func_0209497c(reinterpret_cast<NoticeQueue_0202343c *>(noticeQueue), 4)) {

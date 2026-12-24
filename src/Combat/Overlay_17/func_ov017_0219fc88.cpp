@@ -25,7 +25,7 @@ struct Struct_02071488 {
     short doneFlagOffset_46_;
     char unknown_48_[0x68 - 0x48];
 };
-extern "C" struct Struct_02071488* func_02071574(unsigned int arg0, struct Struct_02071488* arg1);
+extern "C" struct Struct_02071488* LoadEventRecord_02071574(unsigned int eventId, struct Struct_02071488* eventRecord);
 
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
@@ -73,7 +73,7 @@ extern "C" ARM int StartZoneEntryEvent_ov017_0219fc88(void* task, int eventId) {
     struct Struct_02071488 eventEntry;
     isEventStarted = 0;
 
-    if (func_02071574((unsigned short)eventId, &eventEntry) != NULL) {
+    if (LoadEventRecord_02071574((unsigned short)eventId, &eventEntry) != NULL) {
         void* flagManager = func_0205ec34();
         if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, eventEntry.doneFlagOffset_46_ + 0x38e) == 0) {
             struct Struct_ov017_0219fc88* eventTask = *(struct Struct_ov017_0219fc88**)((char*)gameResources + 0x3000 + Enum_ov017_0219fc88_1844);

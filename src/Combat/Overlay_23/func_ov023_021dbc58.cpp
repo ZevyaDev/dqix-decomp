@@ -29,36 +29,36 @@ struct Struct_ov023_021dbc58 {
 };
 
 struct Struct_ov023_021dbc58_2 {
-    float unknown_0_;
-    float unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    float unknown_18_;
-    float unknown_1c_;
-    float unknown_20_;
-    float unknown_24_;
-    float unknown_28_;
-    float unknown_2c_;
+    float attack_0_;
+    float defense_4_;
+    int mpAbsorptionRate_8_;
+    int blockChance_c_;
+    int evasionChance_10_;
+    int critRate_14_;
+    float deftness_18_;
+    float agility_1c_;
+    float magicalMight_20_;
+    float magicalMending_24_;
+    float maxHP_28_;
+    float maxMP_2c_;
 };
 
-// USA: func_ov023_021dbc58
-extern "C" ARM void func_ov023_021dbc58(void* arg0, Struct_ov023_021dbc58_2* arg1, int arg2) {
-    Struct_ov023_021dbc58 var0;
-    InitEquipStatComparison_020dd7ac(&var0);
-    FillEquipStatComparison_020dd8b4((int)&var0, (int)arg0, arg2, 1);
+// USA: GetEquipStatValues_ov023_021dbc58
+extern "C" ARM void GetEquipStatValues_ov023_021dbc58(void* memberIndex, Struct_ov023_021dbc58_2* stats, int itemData) {
+    Struct_ov023_021dbc58 comparison;
+    InitEquipStatComparison_020dd7ac(&comparison);
+    FillEquipStatComparison_020dd8b4((int)&comparison, (int)memberIndex, itemData, 1);
 
-    arg1->unknown_0_ = var0.candidateAttack_3e_;
-    arg1->unknown_4_ = var0.candidateDefense_42_;
-    arg1->unknown_8_ = var0.candidateMPAbsorptionRate_48_;
-    arg1->unknown_c_ = var0.candidateBlockChance_50_;
-    arg1->unknown_10_ = var0.candidateEvasionChance_58_;
-    arg1->unknown_14_ = 0;
-    arg1->unknown_18_ = var0.candidateDeftness_66_;
-    arg1->unknown_1c_ = var0.candidateAgility_6a_;
-    arg1->unknown_20_ = var0.candidateMagicalMight_6e_;
-    arg1->unknown_24_ = var0.candidateMagicalMending_72_;
-    arg1->unknown_28_ = var0.candidateMaxHP_76_;
-    arg1->unknown_2c_ = var0.candidateMaxMP_7a_;
+    stats->attack_0_ = comparison.candidateAttack_3e_;
+    stats->defense_4_ = comparison.candidateDefense_42_;
+    stats->mpAbsorptionRate_8_ = comparison.candidateMPAbsorptionRate_48_;
+    stats->blockChance_c_ = comparison.candidateBlockChance_50_;
+    stats->evasionChance_10_ = comparison.candidateEvasionChance_58_;
+    stats->critRate_14_ = 0;
+    stats->deftness_18_ = comparison.candidateDeftness_66_;
+    stats->agility_1c_ = comparison.candidateAgility_6a_;
+    stats->magicalMight_20_ = comparison.candidateMagicalMight_6e_;
+    stats->magicalMending_24_ = comparison.candidateMagicalMending_72_;
+    stats->maxHP_28_ = comparison.candidateMaxHP_76_;
+    stats->maxMP_2c_ = comparison.candidateMaxMP_7a_;
 }

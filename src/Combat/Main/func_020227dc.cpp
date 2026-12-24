@@ -18,7 +18,7 @@ extern "C" ARM void* GetBGVRAMManager_0203b628(void);
 
 extern "C" void func_02021428(void* arg0, int arg1);
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
-extern "C" void func_0203b66c(char* arg0);
+extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 
@@ -27,7 +27,7 @@ extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 
 
-extern "C" void func_02020aa0(void* arg0);
+extern "C" void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay);
 
 struct Struct_02020fc4;
 extern "C" void func_0203bb1c(struct Struct_02020fc4* arg0);
@@ -119,7 +119,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
 
     ResetSubScreenDisplay_02020720(subScreenDisplay);
     SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
-    func_0203b66c((char*)bgVRAMManager);
+    ResetBGVRAMManager_0203b66c((char*)bgVRAMManager);
     allocator->Reset();
     func_0203bd78(oamManager);
     ResetOAMManager_0203bd24(oamManager);
@@ -146,7 +146,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     LoadMinimapSprites_02020aec(subScreenDisplay, &subScreenDisplay->worldMapSpriteLoadTaskId_a24_, allocator);
 #endif
 
-    func_02020aa0(subScreenDisplay);
+    DrawAllPartyMemberPanelTexts_02020aa0(subScreenDisplay);
     subScreenDisplay->imageCount_24_ = 1;
     subScreenDisplay->pieceCount_30_ = 1;
 

@@ -32,10 +32,10 @@ extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void func_ov012_021843d4(void* arg0);
 extern "C" void func_ov012_02184884(void* arg0, SafeAllocator* arg1);
 extern "C" int UpdateProfileMenu_ov012_02184acc(void* profileMenu, unsigned int ticks);
-extern "C" void func_ov012_02185af0(void* arg0);
+extern "C" void CloseProfileMenu_ov012_02185af0(void* profileMenu);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void func_ov017_021a5530(char* arg0);
-extern "C" void func_ov017_0218d77c(GameResources* arg0, int arg1);
+extern "C" void QueueInnReceptionTask_ov017_0218d77c(GameResources* gameResources, int entryMode);
 extern char gMainHeap_02114e20;
 
 struct Struct_ov017_021c17fc {
@@ -56,7 +56,7 @@ struct Struct_ov017_021c17fc_2 {
     Struct_ov017_021c17fc* pProfileMenu_20_;
 };
 
-extern "C" void func_ov017_021c1a24(Struct_ov017_021c17fc_2* arg0);
+extern "C" void FreeProfileSettingsTaskMemory_ov017_021c1a24(Struct_ov017_021c17fc_2* task);
 
 // USA: UpdateProfileSettingsTask_ov017_021c17fc
 extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17fc_2* task) {
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
         return;
     }
     if (task->step_1c_ == 2) {
-        func_ov012_02185af0(task->pProfileMenu_20_);
+        CloseProfileMenu_ov012_02185af0(task->pProfileMenu_20_);
         task->step_1c_++;
         return;
     }
@@ -106,7 +106,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
     }
     unsigned char isReturningToField = task->pProfileMenu_20_->isReturningToField_14bc_;
     *(volatile unsigned int*)0x4000000 = (task->pProfileMenu_20_->savedMainScreenLayers_1c_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
-    func_ov017_021c1a24(task);
+    FreeProfileSettingsTaskMemory_ov017_021c1a24(task);
     RestartMapDisplay_020dc2d0(0);
     if (task->isOpenedFromField_1d_) {
         if (isReturningToField) {
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
             func_ov017_021a5530((char*)gameResources);
         }
     } else {
-        func_ov017_0218d77c(gameResources, 1);
+        QueueInnReceptionTask_ov017_0218d77c(gameResources, 1);
     }
     LoadFileTables_020a0c0c();
     task->isFinished_1_ = 1;

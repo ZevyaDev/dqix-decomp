@@ -49,7 +49,7 @@ struct Struct_ov000_02160c84 {
 };
 
 extern "C" void DrawAccoladeDisplay_ov023_021eb4b8(void* display);
-extern "C" void func_ov000_02175480(void* arg0);
+extern "C" void DrawBattleUIBackground_ov000_02175480(void* battleUI);
 extern "C" void DrawSkillPointAllocationWindows_ov013_02184a58(void* allocationWindows);
 extern "C" void RedrawTextWindows_ov023_021d8c60(struct Struct_ov023_021d8c60* panel);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
@@ -69,7 +69,7 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
             DrawAccoladeDisplay_ov023_021eb4b8(battleScene->pAccoladeDisplay_55cc_);
         }
         if (battleScene->pAllocationWindows_5574_) {
-            func_ov000_02175480(battleScene->unknown_3760_);
+            DrawBattleUIBackground_ov000_02175480(battleScene->unknown_3760_);
             DrawSkillPointAllocationWindows_ov013_02184a58(battleScene->pAllocationWindows_5574_);
 #if !defined(jpn)
             if (battleScene->pSkillEntriesPanel_5578_) {
@@ -77,7 +77,7 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
             }
 #endif
         } else if (battleScene->pResultPanel_5588_) {
-            func_ov000_02175480(battleScene->unknown_3760_);
+            DrawBattleUIBackground_ov000_02175480(battleScene->unknown_3760_);
             RedrawTextWindows_ov023_021d8c60(battleScene->pResultPanel_5588_);
         } else if (!(battleScene->flags_55f4_ & 0x40000)) {
             DrawBattleUI_ov000_02173954(battleScene->unknown_3760_);

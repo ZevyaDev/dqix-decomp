@@ -31,7 +31,7 @@ extern "C" void* GetBGVRAMManager_0203b628(void);
 extern "C" void func_02021428(void* arg0, int arg1);
 
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
-extern "C" void func_0203b66c(char* arg0);
+extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
@@ -51,11 +51,11 @@ struct PacEntry_02020aec;
 extern "C" void* GetSpriteTextManager_0203bd14();
 extern "C" int func_020233b8(void* arg0, int arg1);
 extern "C" void* func_0203be4c(void);
-extern "C" void func_02020aa0(void* arg0);
+extern "C" void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay);
 #if defined(jpn)
-extern "C" void func_02026898(void* arg0);
+extern "C" void UpdatePartyMemberPanels_02026f34(void* arg0);
 #else
-extern "C" void func_02026f34(void* arg0);
+extern "C" void UpdatePartyMemberPanels_02026f34(void* display);
 #endif
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
@@ -140,7 +140,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         ResetSubScreenDisplay_02020720(subScreenDisplay);
         SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
         allocator->Reset();
-        func_0203b66c(bgVRAMManager);
+        ResetBGVRAMManager_0203b66c(bgVRAMManager);
         func_0203bd78(oamManager);
         ResetOAMManager_0203bd24(oamManager);
         FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, 0);
@@ -226,11 +226,11 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         *(char**)GetSpriteTextManager_0203bd14() = subOAMEntries;
         BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->treasureMapMinimapSpriteLoadTaskId_a04_);
         subScreenDisplay->treasureMapMinimapSpriteLoadTaskId_a04_ = -1;
-        func_02020aa0(subScreenDisplay);
+        DrawAllPartyMemberPanelTexts_02020aa0(subScreenDisplay);
 #if defined(jpn)
-        func_02026898(subScreenDisplay);
+        UpdatePartyMemberPanels_02026f34(subScreenDisplay);
 #else
-        func_02026f34(subScreenDisplay);
+        UpdatePartyMemberPanels_02026f34(subScreenDisplay);
 #endif
         RebuildPartyOrders_ov017_02191234(gameResources);
         subScreenDisplay->isSubScreenFadeInPending_9c4_ = 1;

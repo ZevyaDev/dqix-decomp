@@ -22,7 +22,7 @@ char unknown1_0_[0x77d6];
 #endif
 Struct_ov000_021682ec_4 loadEntries_77d6_[4];unsigned char loadEntryCount_77ee_;inline int inline_ov000_021682ec_2(){return loadEntryCount_77ee_;}};
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);extern "C" int IsQueueEmpty_02046b08(void**);extern "C" void FormatPartyMemberAnimationName_02072c9c(int,char*);
-struct ObjectArchiveLoadInfo_0203d028_11;extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);struct Struct_02013fb4;extern "C" void func_ov000_0216d1c4(int,Struct_02013fb4*,int,int*);struct Struct_02010604;extern "C" void SetMotion_02033b88(Struct_02010604*,int);
+struct ObjectArchiveLoadInfo_0203d028_11;extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);struct Struct_02013fb4;extern "C" void ParseBACTData_ov000_0216d1c4(int,Struct_02013fb4*,int,int*);struct Struct_02010604;extern "C" void SetMotion_02033b88(Struct_02010604*,int);
 extern "C" {int sprintf(char*,const char*,...);void func_ov000_0216867c(Struct_ov000_021682ec_5*,int);extern const char gCharacterStandRunAnimationFileNameFormat_ov000_02183ad8[],gCharacterAnimationArchivePath_ov000_02183ae0[],gCharacterBattleAnimationFileNameFormat_ov000_02183afb[],gBACTExtension_ov000_02183b03[];}
 // USA: UpdatePartyMemberAnimationLoads_ov000_021682ec
 extern "C" ARM void UpdatePartyMemberAnimationLoads_ov000_021682ec(Struct_ov000_021682ec_5* battleScene){
@@ -46,7 +46,7 @@ extern "C" ARM void UpdatePartyMemberAnimationLoads_ov000_021682ec(Struct_ov000_
    if(partyMemberBase&&backgroundLoader->GetDetailedTaskStatus(loadEntry->battleAnimationLoadTaskId_4_)==2){
     backgroundLoader->GetLoadedFileByID(loadEntry->battleAnimationLoadTaskId_4_,&fileData,&fileSize);Struct_ov000_021682ec_2* modelMemory=((Struct_ov000_021682ec_3*)partyMemberBase)->pModelMemory_154_;
     if(modelMemory&&fileData){allocator=&modelMemory->extraAnimationAllocator_540_;allocator->Reset();ClearObjectArchiveLoadInfo_0203dafc((ObjectArchiveLoadInfo_0203d028_11*)&battleLoadInfo);battleLoadInfo.unk_10=1;battleLoadInfo.packageID=1;battleLoadInfo.fileData=fileData;battleLoadInfo.unk_8=fileSize;battleLoadInfo.allocator=allocator;partyMemberBase->obj3D_.LoadFromCCHROrCMOTArchive(&battleLoadInfo,0);
-     if(FindFilesInNarcBySubstring(fileData,gBACTExtension_ov000_02183b03,&modelBACTData,&modelBACTSize,1)){func_ov000_0216d1c4((int)allocator,(Struct_02013fb4*)modelBACTData,modelBACTSize,&firstBACTEntry);inline_ov000_021682ec((Struct_ov000_021682ec_3*)partyMemberBase,firstBACTEntry);}
+     if(FindFilesInNarcBySubstring(fileData,gBACTExtension_ov000_02183b03,&modelBACTData,&modelBACTSize,1)){ParseBACTData_ov000_0216d1c4((int)allocator,(Struct_02013fb4*)modelBACTData,modelBACTSize,&firstBACTEntry);inline_ov000_021682ec((Struct_ov000_021682ec_3*)partyMemberBase,firstBACTEntry);}
      SetMotion_02033b88((Struct_02010604*)partyMemberBase,0);
     }
    }
