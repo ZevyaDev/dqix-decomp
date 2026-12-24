@@ -12,8 +12,8 @@ extern "C" int func_ov027_021d9bdc(void);
 extern "C" void func_ov027_021d9e04(int arg0, short arg1);
 extern "C" unsigned int func_ov027_021dd024();
 extern "C" unsigned int func_ov027_021dd038();
-extern "C" void func_020ca458(unsigned int value, void* dest, int count);
-extern "C" void VectorizedMemset(void* dst, int val, int size);
+extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
+extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 
 extern "C" void func_ov027_021d8c20(int arg0, int arg1, int arg2);
 extern "C" void func_ov027_021d9618(int arg0);

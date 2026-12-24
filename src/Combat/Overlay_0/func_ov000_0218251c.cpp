@@ -24,7 +24,7 @@ struct Struct_ov000_021836d0 {
     unsigned char unknown_0_[5];
 };
 
-extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
+extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c* sprite, int x, int y, int z);
 
 extern const Struct_ov000_021836d0 gSpritePositionBaseIndicesByLanguage_ov000_021836d0;

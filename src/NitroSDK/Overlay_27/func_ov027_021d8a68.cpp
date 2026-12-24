@@ -2,7 +2,7 @@
 #include "NitroSDK/Interrupts.h"
 
 extern "C" int func_ov027_021d9de8(unsigned int arg0);
-extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int len);
+extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 
 extern char* gMultibootParent_ov027_021e33ec;
 

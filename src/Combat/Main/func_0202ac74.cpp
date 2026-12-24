@@ -6,7 +6,7 @@
 
 extern "C" void func_0202ab34(void* arg0, int arg1, int arg2);
 extern "C" void LoadToMainBGStandardPalette(int src, int dstOffset, unsigned int size);
-extern "C" void func_020ca458(int a, void* ptr, int size);
+extern "C" void func_020ca458(int arg0, void* arg1, int arg2);
 
 extern char data_020ef788;
 extern char gPrintDigitGlyphCharacter_020ef78b;

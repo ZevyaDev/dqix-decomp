@@ -6,8 +6,8 @@ struct Struct_ov031_0224e5e8_7 {
 };
 extern struct Struct_ov031_0224e5e8_7 gAccountRequest_ov031_0224e5e8;
 
-extern "C" void* VectorizedMemset(void *dst, int val, int n);
-extern "C" void* VectorizedInvertedMemcpy(void *dst, void *src, int n);
+extern "C" void* VectorizedMemset(void *arg0, int arg1, int arg2);
+extern "C" void* VectorizedInvertedMemcpy(void *arg0, void *arg1, int arg2);
 
 // USA: func_ov031_02216b00
 extern "C" ARM void func_ov031_02216b00(int *arg0) {

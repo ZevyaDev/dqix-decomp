@@ -38,7 +38,7 @@ struct Struct_ov031_022386d4_3 {
 extern struct Struct_ov031_022386d4_3* gDownloadPlayState_ov031_02290d14;
 
 extern "C" void GetUserSettings_020c99c8(void* buffer);
-extern "C" void* VectorizedInvertedMemcpy(void* src, void* dst, int n);
+extern "C" void* VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern "C" int func_ov027_021dc680(void* arg0, struct Struct_ov031_022386d4* arg1, void* arg2, unsigned short arg3, int arg4);
 extern "C" void func_020c9be0(void);
 extern "C" int func_ov027_021dc8d4(int arg0, int arg1);

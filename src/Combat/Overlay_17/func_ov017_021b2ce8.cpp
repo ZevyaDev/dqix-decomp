@@ -20,7 +20,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void SetCameraFlags_020a28a0(unsigned char* camera, unsigned char flags);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_020a1df8(int overlayEntry);
+extern "C" void func_020a1df8(int arg0);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize, int arg1);

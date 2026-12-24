@@ -8,7 +8,7 @@ struct Struct_02097ec8_2 {
 };
 
 extern "C" Struct_0208fa8c* GetZone3D_02012fe4();
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
 extern "C" int func_02098240(int arg0, int arg1);
 extern "C" int func_0201bd74(Struct_02017a94* arg0, unsigned int arg1, int arg2);

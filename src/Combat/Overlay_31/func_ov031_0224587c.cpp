@@ -8,7 +8,7 @@
 struct ValueQueue_ov031_0224e204;
 extern "C" void InitValueQueue_020c7de4(ValueQueue_ov031_0224e204* queue, int entries, int capacity);
 bool IsContextInactive(ProcessorContext* context);
-extern "C" void func_020ca458(unsigned int value, void* dest, int count);
+extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
 extern "C" void func_ov031_0224599c(void);
 
 extern ProcessorContext gWirelessConnectContext_ov031_02291f80;

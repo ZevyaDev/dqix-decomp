@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_02000c9c_8;
-extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
+extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
 extern signed char gConfirmCancelButtonSpansByLanguage_ov003_0217fad4[];
 
 // USA: func_ov003_02173f08

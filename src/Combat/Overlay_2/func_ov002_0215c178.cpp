@@ -12,7 +12,7 @@
 
 extern "C" void* func_0205ec34(void* arg0);
 extern "C" int func_020420e8(int arg0, int arg1);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);

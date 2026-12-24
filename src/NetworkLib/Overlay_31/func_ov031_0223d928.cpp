@@ -11,7 +11,7 @@ struct Struct_ov031_0223d928 {
 };
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
-extern "C" void func_020ca458(unsigned int value, void* dest, int count);
+extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
 extern Struct_ov031_0223d928* gOAMBuffers_ov031_02290d60;
 extern "C" ARM int func_ov031_0223beec(int arg0, int arg1, int arg2);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);

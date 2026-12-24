@@ -11,7 +11,7 @@
 
 extern "C" GameObject* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov017_021d6260 {
     int unknown_0_[14];

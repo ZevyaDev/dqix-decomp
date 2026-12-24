@@ -9,7 +9,7 @@ extern Struct_ov027_021e33e0_13 gMultibootWireless_ov027_021e33e0;
 
 extern "C" int func_020d559c(int arg0, unsigned int arg1);
 extern "C" void func_ov027_021db524(void);
-extern "C" void VectorizedMemset(void *dst, int val, int size);
+extern "C" void VectorizedMemset(void *arg0, int arg1, int arg2);
 extern "C" void func_ov027_021dd5f4(int arg0);
 
 // USA: func_ov027_021dcd5c

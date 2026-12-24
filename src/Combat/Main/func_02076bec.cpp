@@ -18,7 +18,7 @@
 
 extern "C" int func_02032fdc(void* arg0, void* arg1, int arg2);
 extern "C" void* func_0202ed74(void* arg0);
-extern "C" void func_020ca528(void* ptr, void* addr);
+extern "C" void func_020ca528(void* arg0, void* arg1);
 
 
 extern Vector3i gFieldMonsterSpriteScale_020e8920;

@@ -2,7 +2,7 @@
 
 // USA: func_020c8aac  (semantic: NitroSDK OSi_ExceptionHandler)
 extern int gExistingExceptionHandler_02111588[3];
-extern "C" void func_020c8b30(void* p);
+extern "C" void func_020c8b30(void* arg0);
 
 extern "C" ARM asm void func_020c8aac(void) {
     ldr r12, =gExistingExceptionHandler_02111588

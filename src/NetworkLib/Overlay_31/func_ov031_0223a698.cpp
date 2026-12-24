@@ -2,7 +2,7 @@
 
 extern "C" void func_ov031_02239bc0(int arg0);
 extern "C" unsigned short func_020d4dd4(void);
-extern "C" void* VectorizedInvertedMemcpy(void* dst, void* src, int n);
+extern "C" void* VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern unsigned char* gSettingsTransfer_ov031_02290d20;
 
 // USA: func_ov031_0223a698

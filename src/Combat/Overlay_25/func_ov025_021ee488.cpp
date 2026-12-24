@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
-extern "C" float _fflt(int v);
+extern "C" float _fflt(int arg0);
 extern "C" float _fdiv(float arg0, float arg1);
-extern "C" int _ffix(float v);
+extern "C" int _ffix(float arg0);
 
 extern "C" void Mat4x4_Multiply(const Matrix4x4* arg0, const Matrix4x4* arg1, Matrix4x4* arg2);
 

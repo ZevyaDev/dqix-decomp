@@ -14,7 +14,7 @@
 
 
 extern "C" void func_020c9be0();
-extern "C" void func_020ca390(unsigned short value, void* dst, unsigned long size);
+extern "C" void func_020ca390(unsigned short arg0, void* arg1, unsigned long arg2);
 extern "C" void Memcpy16Bit_020ca3b8(const void* src, void* dst, unsigned long size);
 extern "C" int ReleaseWirelessDriver_020d3fdc();
 extern "C" void func_020d468c();
