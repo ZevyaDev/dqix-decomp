@@ -118,7 +118,7 @@ struct Struct_020deda4;
 extern "C" Struct_ov005_02157b74_6* func_020deda4(int, int, Struct_020deda4*);
 extern "C" void SetStatusFlags_020483f0(unsigned char*, unsigned short);
 extern "C" int GetEquipmentBagItemCount_0207c7a0(char* bag, short itemId, int category);
-extern "C" int func_0207caa4(char* arg0, short arg1, int arg2);
+extern "C" int FindEquipmentBagItemSlot_0207caa4(char* bag, short itemId, int category);
 extern "C" void RemoveEquipmentFromBag_0207c484(char* bag, short itemId, int count, int category);
 struct Struct_0207cb38;
 extern "C" void func_0207cb38(Struct_0207cb38*, int, int, int, char);
@@ -316,7 +316,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     signed char var22 = GetEquipmentBagItemCount_0207c7a0(var0 + 0x1d4, arg1, var21);
     signed char var23 = GetEquipmentBagItemCount_0207c7a0(var0 + 0x1d4, var17, var21);
     if (var22 == 1 && var23 == 0) {
-        int var24 = func_0207caa4(var0 + 0x1d4, arg1, var21);
+        int var24 = FindEquipmentBagItemSlot_0207caa4(var0 + 0x1d4, arg1, var21);
         RemoveEquipmentFromBag_0207c484(var0 + 0x1d4, arg1, 1, var21);
         if (var24 >= 0) {
             func_0207cb38((Struct_0207cb38*)(var0 + 0x1d4), var24, var21, var17, 1);

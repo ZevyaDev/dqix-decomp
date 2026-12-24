@@ -6,41 +6,41 @@
 
 extern unsigned char gGlyphTileBuffer_020fe9ac[32];
 
-// USA: func_0202ab34
-extern "C" ARM void func_0202ab34(void* arg0, int arg1, int arg2) {
-    char var0[3] = {};
-    memcpy(var0, arg0, 2);
-    for (int var1 = 0; var1 < arg1; var1++) {
-        unsigned char* var2 = (unsigned char*)FindGlyphForFontSize_02042a50(8, var0);
-        if (var2 != NULL) {
-            unsigned char* var3 = gGlyphTileBuffer_020fe9ac;
-            memset(var3, 0, 32);
-            int var4 = 0;
-            short var5 = 0;
-            while (var5 < 8) {
-                for (short var6 = 0; var6 < 8; var6++) {
-                    if (*var2 & (1 << var4)) {
-                        if (var6 & 1) {
-                            var3[var6 >> 1] = (var3[var6 >> 1] & 15) | 16;
+// USA: LoadPrintGlyphTiles_0202ab34
+extern "C" ARM void LoadPrintGlyphTiles_0202ab34(void* firstCharacter, int glyphCount, int tileIndex) {
+    char character[3] = {};
+    memcpy(character, firstCharacter, 2);
+    for (int i = 0; i < glyphCount; i++) {
+        unsigned char* glyph = (unsigned char*)FindGlyphForFontSize_02042a50(8, character);
+        if (glyph != NULL) {
+            unsigned char* tile = gGlyphTileBuffer_020fe9ac;
+            memset(tile, 0, 32);
+            int bitIndex = 0;
+            short j = 0;
+            while (j < 8) {
+                for (short k = 0; k < 8; k++) {
+                    if (*glyph & (1 << bitIndex)) {
+                        if (k & 1) {
+                            tile[k >> 1] = (tile[k >> 1] & 15) | 16;
                         } else {
-                            var3[var6 >> 1] &= 240;
-                            var3[var6 >> 1] |= 1;
+                            tile[k >> 1] &= 240;
+                            tile[k >> 1] |= 1;
                         }
                     }
-                    var4++;
-                    if (var4 >= 8) {
-                        var4 = 0;
-                        var2++;
+                    bitIndex++;
+                    if (bitIndex >= 8) {
+                        bitIndex = 0;
+                        glyph++;
                     }
                 }
-                var5++;
-                var3 += 4;
+                j++;
+                tile += 4;
             }
             CleanInvalidateCacheRange((const void*)(gGlyphTileBuffer_020fe9ac), 32);
-            LoadToMainBG1CharacterData(gGlyphTileBuffer_020fe9ac, arg2 << 5, 32);
+            LoadToMainBG1CharacterData(gGlyphTileBuffer_020fe9ac, tileIndex << 5, 32);
             CleanCacheRange(gGlyphTileBuffer_020fe9ac, 32);
         }
-        arg2 = (arg2 + 1) & 255;
-        var0[1]++;
+        tileIndex = (tileIndex + 1) & 255;
+        character[1]++;
     }
 }

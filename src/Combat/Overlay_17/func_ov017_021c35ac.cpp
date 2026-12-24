@@ -40,8 +40,8 @@ extern "C" void func_020d84dc(void);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int, int, int, int, int);
 extern "C" void RebuildPartyOrders_ov017_02191234(int gameResources);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
-extern "C" ARM void func_ov017_021972cc(char* arg0);
-extern "C" void func_ov017_02195520(void* arg0);
+extern "C" ARM void ClearRecentBattleIds_ov017_021972cc(char* gameResources);
+extern "C" void ClearJoiningPlayerMask_ov017_02195520(void* gameResources);
 
 // USA: StartLocalWirelessHosting_ov017_021c35ac
 extern "C" ARM void StartLocalWirelessHosting_ov017_021c35ac(void) {
@@ -80,6 +80,6 @@ extern "C" ARM void StartLocalWirelessHosting_ov017_021c35ac(void) {
     RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
     RebuildPartyOrders_ov017_02191234(gameResources);
     UpdateLocalWirelessPlayerCount_0202c288(wireless);
-    func_ov017_021972cc((char*)gameResources);
-    func_ov017_02195520((void*)gameResources);
+    ClearRecentBattleIds_ov017_021972cc((char*)gameResources);
+    ClearJoiningPlayerMask_ov017_02195520((void*)gameResources);
 }

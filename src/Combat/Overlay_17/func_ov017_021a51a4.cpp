@@ -51,7 +51,7 @@ extern "C" int ReadBrightnessRegister_020c39c8(volatile unsigned short* reg);
 extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202b2f0* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(LocalWireless_0202b2f0* wireless);
-extern "C" void func_ov017_021befe4(Struct_ov017_021befe4* arg0);
+extern "C" void ResetStopFollowingTreasureMapTask_ov017_021befe4(Struct_ov017_021befe4* task);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -185,7 +185,7 @@ extern "C" ARM void UpdateFieldMenuButtons_ov017_021a51a4(Struct_ov017_021a51a4_
     }
     if (IsNotLocalWirelessGuest_0202c508(wireless) && grotto[0] != 0 && currentMap->zoneType_c_0_ == 0
         && (g_keyManager.TestKeysPressed(0x800) || isPutMapAwayTouched)) {
-        func_ov017_021befe4(gameResources->pStopFollowingTreasureMapTask_3b70_);
+        ResetStopFollowingTreasureMapTask_ov017_021befe4(gameResources->pStopFollowingTreasureMapTask_3b70_);
         AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pStopFollowingTreasureMapTask_3b70_);
         return;
     }

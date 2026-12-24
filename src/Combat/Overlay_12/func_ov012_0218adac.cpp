@@ -66,7 +66,7 @@ extern "C" void func_ov023_021e7bc4(Struct_ov002_021650d4* arg0, unsigned int ar
 extern "C" void func_ov023_021e7c58(Struct_ov012_0218adac* arg0, unsigned int arg1, int arg2);
 
 #if !defined(jpn)
-extern "C" int func_ov012_0218ae74(Struct_ov012_02185ab8* arg0, const Struct_ov008_02188f5c* arg1);
+extern "C" int BuildProfilePageText_ov012_0218ae74(Struct_ov012_02185ab8* profileMenu, const Struct_ov008_02188f5c* profile);
 #endif
 
 #if defined(jpn)
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov012_0218adac(Struct_ov012_02185ab8* arg0, int arg1, i
         arg0->unknown_1334_ = 0;
     }
 
-    int var6 = func_ov012_0218ae74(arg0, var2);
+    int var6 = BuildProfilePageText_ov012_0218ae74(arg0, var2);
 
     if (var6 != 0 || arg3 == 0) {
 #endif

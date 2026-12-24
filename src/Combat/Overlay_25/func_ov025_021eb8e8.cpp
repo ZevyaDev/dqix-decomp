@@ -26,7 +26,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(int battle, short* indices, int maxCount, int arg3);
-extern "C" Struct_ov025_021eb8e8_3* func_0204a01c(unsigned char* arg0);
+extern "C" Struct_ov025_021eb8e8_3* GetCombatantPendingActionResult_0204a01c(unsigned char* combatant);
 extern "C" void UpdateCombatantStatusDisplay_ov000_02162dc4(void* battleScene, GameObject* actor, GameObject* combatant, unsigned int statusFlags,
                                     int inactiveCause, int poisonType, unsigned long long resultFlags, int isStoredResult);
 extern "C" Struct_ov025_021eb8e8* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
@@ -36,7 +36,7 @@ extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
 extern "C" int func_0204a0f8(unsigned char* arg0);
 extern "C" void func_0204a0e0(unsigned char* arg0);
 extern "C" int func_0204a040(unsigned char* arg0);
-extern "C" void func_0204a030(unsigned char* arg0, int arg1);
+extern "C" void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char* combatant, int targetObjectIndex);
 extern "C" void FaceGameObject_02033920(GameObject* object, int targetObjectIndex, int isTurnAnimated);
 
 // USA: ApplyPendingCombatantUpdates_ov025_021eb8e8
@@ -54,7 +54,7 @@ extern "C" ARM void ApplyPendingCombatantUpdates_ov025_021eb8e8(Struct_ov025_021
         if (combatant == 0) {
             continue;
         }
-        Struct_ov025_021eb8e8_3* result = func_0204a01c((unsigned char*)combatant);
+        Struct_ov025_021eb8e8_3* result = GetCombatantPendingActionResult_0204a01c((unsigned char*)combatant);
         if (result != 0) {
             unsigned int statusFlags = result->statusFlags_18_ & ~0x80000;
             UpdateCombatantStatusDisplay_ov000_02162dc4(battleScene, 0, combatant, statusFlags, result->inactiveCause_1d_, result->poisonType_1e_, result->flags_0_, 1);
@@ -73,7 +73,7 @@ extern "C" ARM void ApplyPendingCombatantUpdates_ov025_021eb8e8(Struct_ov025_021
         }
         if (func_0204a040((unsigned char*)combatant) != 0xff) {
             FaceGameObject_02033920(combatant, func_0204a040((unsigned char*)combatant), 1);
-            func_0204a030((unsigned char*)combatant, 0xff);
+            SetCombatantPendingFaceTargetIndex_0204a030((unsigned char*)combatant, 0xff);
         }
     }
 }

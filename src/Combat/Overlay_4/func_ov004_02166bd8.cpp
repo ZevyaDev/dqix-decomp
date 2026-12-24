@@ -90,7 +90,7 @@ struct Struct_ov004_0215de9c;
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" Struct_ov004_0215de9c* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(Struct_ov004_0215de9c*);
-extern "C" void func_ov023_021fb27c(Struct_ov004_0215de9c*, int);
+extern "C" void SetMenuObjectSpriteIndex_ov023_021fb27c(Struct_ov004_0215de9c*, int);
 extern "C" void func_ov023_021fa62c(Struct_ov004_0215de9c*, int);
 extern "C" void func_ov023_021fa634(Struct_ov004_0215de9c*, int);
 extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void*, int, unsigned short, unsigned char);
@@ -98,7 +98,7 @@ extern const char data_ov004_02170e59[];
 
 struct Struct_ov004_0215de9c {
     Struct_ov004_0215de9c* inline_ov004_02166bd8_2(int arg0) {
-        func_ov023_021fb27c(this, arg0);
+        SetMenuObjectSpriteIndex_ov023_021fb27c(this, arg0);
         return this;
     }
 };

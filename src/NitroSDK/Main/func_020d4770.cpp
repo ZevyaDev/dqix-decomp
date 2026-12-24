@@ -46,7 +46,7 @@ struct Struct_02114330
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
 extern "C" int CheckWirelessDriverStarted_020d41e8();
 extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
-extern "C" unsigned short func_020d46fc();
+extern "C" unsigned short GetWirelessConnectedMask_020d46fc();
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
 
 // USA: SetWirelessReceiveCallback_020d4770
@@ -84,7 +84,7 @@ extern "C" ARM int SetWirelessReceiveCallback_020d4770(unsigned short receiverIn
     }
     if (callback != NULL)
     {
-        notice.connectedMask_22_ = func_020d46fc();
+        notice.connectedMask_22_ = GetWirelessConnectedMask_020d46fc();
         notice.localConsoleIndex_20_ = GetLocalConsoleIndex_020d46cc();
         callback(&notice);
     }

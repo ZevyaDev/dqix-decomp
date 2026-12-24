@@ -7,9 +7,9 @@
 
 struct StringTable_0201099c_14;
 
-struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int unknown_14_; unsigned char unknown_18_[0x20 - 0x18]; };
-extern "C" void func_ov017_02199684(Struct_ov017_02199684* arg0, int arg1, int arg2);
-extern "C" void func_ov017_021996bc(Struct_ov017_02199684* arg0, int arg1);
+struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int indexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
+extern "C" void AllocateBGLayerStagingMemory_ov017_02199684(Struct_ov017_02199684* bgLayers, int layerCount, int size);
+extern "C" void FreeBGLayerStagingMemory_ov017_021996bc(Struct_ov017_02199684* bgLayers, int layerCount);
 
 struct TextWindowManager_0205d1e0;
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_0205d1e0*);
@@ -101,19 +101,19 @@ extern "C" ARM void UnloadGestureMenu_ov017_02199780(unsigned char* gameResource
 
 #if defined(jpn)
 		if (*(int*)(gameResources + 0x3000 + 0xe54) != 0) {
-			func_ov017_02199684((Struct_ov017_02199684*)(gameResources + 0x294 + 0x3800), 2, 0x800);
+			AllocateBGLayerStagingMemory_ov017_02199684((Struct_ov017_02199684*)(gameResources + 0x294 + 0x3800), 2, 0x800);
 			ClearTextWindowManagerBGScreenData_0205d1e0(*(TextWindowManager_0205d1e0**)(gameResources + 0x3000 + 0xa90));
 			FlushTextWindowManagerBGScreenData_0205d274(*(TextWindowManager_0205d274**)(gameResources + 0x3000 + 0xa90));
 			CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(*(TextWindowManager_0205d2bc**)(gameResources + 0x3000 + 0xa90));
-			func_ov017_021996bc((Struct_ov017_02199684*)(gameResources + 0x294 + 0x3800), 2);
+			FreeBGLayerStagingMemory_ov017_021996bc((Struct_ov017_02199684*)(gameResources + 0x294 + 0x3800), 2);
 			ResetTextWindowManager_0205d048(*(void**)(gameResources + 0x3000 + 0xa90));
 #else
 		if (*(int*)(gameResources + 0x4000 + 0x74) != 0) {
-			func_ov017_02199684((Struct_ov017_02199684*)(gameResources + 0xb4 + 0x3c00), 2, 0x800);
+			AllocateBGLayerStagingMemory_ov017_02199684((Struct_ov017_02199684*)(gameResources + 0xb4 + 0x3c00), 2, 0x800);
 			ClearTextWindowManagerBGScreenData_0205d1e0(*(TextWindowManager_0205d1e0**)(gameResources + 0x3000 + 0xcb0));
 			FlushTextWindowManagerBGScreenData_0205d274(*(TextWindowManager_0205d274**)(gameResources + 0x3000 + 0xcb0));
 			CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(*(TextWindowManager_0205d2bc**)(gameResources + 0x3000 + 0xcb0));
-			func_ov017_021996bc((Struct_ov017_02199684*)(gameResources + 0xb4 + 0x3c00), 2);
+			FreeBGLayerStagingMemory_ov017_021996bc((Struct_ov017_02199684*)(gameResources + 0xb4 + 0x3c00), 2);
 			ResetTextWindowManager_0205d048(*(void**)(gameResources + 0x3000 + 0xcb0));
 #endif
 

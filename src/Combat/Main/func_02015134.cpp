@@ -8,7 +8,7 @@ enum { Enum_02015134_104 = 0x88 };
 enum { Enum_02015134_104 = 0x68 };
 #endif
 
-extern "C" void func_02014d18(int arg0, char* arg1, char* arg2);
+extern "C" void BuildArchiveFilePath_02014d18(int fileName, char* extension, char* filePath);
 void* GetFileFromNARCInMemory(const char* path);
 extern "C" void func_0204bf30(void* arg0);
 struct Struct_02015134_3;
@@ -24,7 +24,7 @@ extern "C" ARM int func_02015134(Zone3D* arg0, Struct_02012ff0* arg1, Struct_020
     void* var2 = *(void**)((char*)var0 + Enum_02015134_104);
     char var3[0x50];
     unsigned int var4;
-    func_02014d18(arg2->fileName_4_, &data_020ef1ee, var3);
+    BuildArchiveFilePath_02014d18(arg2->fileName_4_, &data_020ef1ee, var3);
     void* var5 = GetFileFromNARCInMemory(var3);
     if (var5) {
         var1->unknown_4_ = ((SafeAllocator*)var2)->Allocate(0x4c);

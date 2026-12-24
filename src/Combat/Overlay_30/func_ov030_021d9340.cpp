@@ -35,7 +35,7 @@ extern "C" void func_ov017_021ba90c(Struct_ov017_0219bfb4*);
 struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c*);
 extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
-extern "C" void func_ov017_021b2c4c(void* arg0);
+extern "C" void ResetShopTask_ov017_021b2c4c(void* task);
 extern "C" void ResetPartyMemberModelLoadTask_ov017_021b2f64(unsigned char*);
 struct Struct_ov017_0219dc90_3;
 extern "C" void func_ov017_021b46d8(Struct_ov017_0219dc90_3*);
@@ -79,7 +79,7 @@ extern "C" void ResetGrottoDiscoveryTask_ov017_021be0a0(unsigned char*);
 extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void* task, int triggerConditionValue);
 extern "C" void ResetGrottoPopupTask_ov017_021beba4(char*);
 struct Struct_ov017_021befe4;
-extern "C" void func_ov017_021befe4(Struct_ov017_021befe4*);
+extern "C" void ResetStopFollowingTreasureMapTask_ov017_021befe4(Struct_ov017_021befe4*);
 struct Struct_02061c04_8;
 extern "C" void ResetPartyHPToOneTask_ov017_021aa16c(Struct_02061c04_8*);
 struct Struct_ov017_021913d0;
@@ -221,7 +221,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     *(*(unsigned char**)(resourcesBase + R(0x3520, (0x3000 + 0x730))) + 0x24) = 0xff;
 
     ResetEventTask_ov017_021baedc(*(void**)(resourcesBase + R(0x3524, (0x3000 + 0x734))), 0);
-    func_ov017_021b2c4c(*(void**)(resourcesBase + R(0x3528, (0x3000 + 0x738))));
+    ResetShopTask_ov017_021b2c4c(*(void**)(resourcesBase + R(0x3528, (0x3000 + 0x738))));
 
     for (int i = 0; i < 0xc; i++) {
         ResetPartyMemberModelLoadTask_ov017_021b2f64((unsigned char*)(resourcesBase + R(0x352c, (0x3400 + 0x33c)) + i * 0x48));
@@ -290,7 +290,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     ResetGrottoDiscoveryTask_ov017_021be0a0((unsigned char*)(*(void**)(resourcesBase + R(0x3944, (0x3000 + 0xb64)))));
     ResetTreasureMapRewardTask_ov017_021a9bc4(*(void**)(resourcesBase + R(0x3948, (0x3000 + 0xb68))), 0);
     ResetGrottoPopupTask_ov017_021beba4((char*)(*(void**)(resourcesBase + R(0x394c, (0x3000 + 0xb6c)))));
-    func_ov017_021befe4((Struct_ov017_021befe4*)(*(void**)(resourcesBase + R(0x3950, (0x3000 + 0xb70)))));
+    ResetStopFollowingTreasureMapTask_ov017_021befe4((Struct_ov017_021befe4*)(*(void**)(resourcesBase + R(0x3950, (0x3000 + 0xb70)))));
 
     ResetQueueNode_0204693c((QueueNode_0204693c*)(*(void**)(resourcesBase + R(0x3954, (0x3000 + 0xb74)))));
     **(unsigned char**)(resourcesBase + R(0x3954, (0x3000 + 0xb74))) = 0x36;

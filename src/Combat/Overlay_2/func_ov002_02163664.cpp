@@ -34,7 +34,7 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenTargetListWindow_ov002_0215ce94(char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
-extern "C" int func_ov002_0215b720(char *arg0, int arg1);
+extern "C" int RequestActionWirelessLock_ov002_0215b720(char *menu, int actionId);
 extern "C" void UseFieldAction_ov002_02157d40(char *menu);
 extern "C" void UseFieldItem_ov002_02157634(char *menu);
 extern "C" char gSoundEffectManager_02108760[];
@@ -101,7 +101,7 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (menu + 0xe20), 8, 1);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (menu + 0xe20), 9, 1);
             if (*(short *) (menu + 0x1aee) != -1) {
-                if (func_ov002_0215b720(menu, *(short *) (menu + 0x1aee))) {
+                if (RequestActionWirelessLock_ov002_0215b720(menu, *(short *) (menu + 0x1aee))) {
                     *(int *) (menu + 0x1a88) = 2;
                     return;
                 }
@@ -110,7 +110,7 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
             }
             char *item = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (menu + 0x750),
                                                                         *(short *) (menu + 0x1aea));
-            if (item != NULL && func_ov002_0215b720(menu, *(short *) (item + 0x14))) {
+            if (item != NULL && RequestActionWirelessLock_ov002_0215b720(menu, *(short *) (item + 0x14))) {
                 *(int *) (menu + 0x1a88) = 2;
                 return;
             }
@@ -235,7 +235,7 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (menu + 0x2c8 + 0xc00), 7, 1);
             SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c *) (menu + 0x2c8 + 0xc00), 8, 1);
             if (*(short *) (menu + 0x1c00 + 0x26) != -1) {
-                if (func_ov002_0215b720(menu, *(short *) (menu + 0x1c00 + 0x26))) {
+                if (RequestActionWirelessLock_ov002_0215b720(menu, *(short *) (menu + 0x1c00 + 0x26))) {
                     *(int *) (menu + 0x1000 + 0xbc0) = 2;
                     return;
                 }
@@ -244,7 +244,7 @@ extern "C" ARM void UpdateTargetListWindow_ov002_02163664(char *menu) {
             }
             char *item = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (menu + 0x3ec + 0x400),
                                                                         *(short *) (menu + 0x1c00 + 0x22));
-            if (item != NULL && func_ov002_0215b720(menu, *(short *) (item + 0x14))) {
+            if (item != NULL && RequestActionWirelessLock_ov002_0215b720(menu, *(short *) (item + 0x14))) {
                 *(int *) (menu + 0x1000 + 0xbc0) = 2;
                 return;
             }

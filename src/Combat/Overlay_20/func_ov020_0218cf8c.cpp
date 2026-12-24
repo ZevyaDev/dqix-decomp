@@ -14,7 +14,7 @@ struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
 struct BGLayer_02020cb8_5;
 extern "C" void MapVRAMBanksToSubBG(int);
-extern "C" void func_ov020_0218cd64(int, int, int, int, int);
+extern "C" void SetBG0SubControl_ov020_0218cd64(int, int, int, int, int);
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct BGLayer_0204b8d0;
@@ -59,7 +59,7 @@ extern "C" ARM void LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(struct Struct_
     ((BGLayer*)((BGLayer_02020cb8_5*)(sceneBytes + Enum_ov020_0218cf8c_156 + 0x400)))->SetOffset(0, 0);
 
     MapVRAMBanksToSubBG(4);
-    func_ov020_0218cd64(0, 0, 1, 1, 0);
+    SetBG0SubControl_ov020_0218cd64(0, 0, 1, 1, 0);
 
     ((BGLayer*)((BGLayer_02020cb8*)(sceneBytes + Enum_ov020_0218cf8c_188 + 0x400)))->Reset();
     ((BGLayer*)((unsigned char*)(sceneBytes + Enum_ov020_0218cf8c_188 + 0x400)))->ConfigureTextMode(0);

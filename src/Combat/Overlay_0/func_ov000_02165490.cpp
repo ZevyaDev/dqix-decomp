@@ -152,7 +152,7 @@ struct Struct_ov000_02165490_10 {
 
 
 extern "C" int* func_0202ae18(GameResources*);
-extern "C" int func_ov000_0215ed34(Struct_ov000_02165490_14* arg0, short* arg1, int arg2);
+extern "C" int CollectEnemyGroupMonsterIds_ov000_0215ed34(Struct_ov000_02165490_14* battle, short* monsterIds, int maxCount);
 extern "C" void ClearMonsterBattleDataTable_020709d8(void*);
 extern "C" void BuildMonsterBattleDataTable_02070b6c(void*, void*, void*, unsigned int, short*, short);
 extern "C" Struct_ov000_02165490_11* FindMonsterBattleData_02070fd0(void*, int);
@@ -163,7 +163,7 @@ extern "C" int IsScriptedBattle_020a3694(void*);
 extern "C" void func_ov000_02165f90(void*, void*);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void* memset(void*, int, unsigned int);
-extern "C" int func_ov000_02167484(short*, int);
+extern "C" int AppendAlwaysLoadedMonsterIds_ov000_02167484(short*, int);
 extern "C" char* GetActiveZones_02027ca4();
 extern "C" char* FindActiveZone_02028bd0(char*, int);
 extern "C" Struct_ov000_02165490* func_020a939c(char*, int);
@@ -242,7 +242,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
     monsterTableView = (Struct_ov000_02165490_6*)((char*)battleSetup + 0x278);
     battleDataTableView = (Struct_ov000_02165490_6*)((char*)battleSetup + 0x284);
 
-    monsterCount = func_ov000_0215ed34(battleScene->pBattle_29c_, monsterIds, 3);
+    monsterCount = CollectEnemyGroupMonsterIds_ov000_0215ed34(battleScene->pBattle_29c_, monsterIds, 3);
     BackgroundLoader::AddLockGlobal();
     if (LoadFileIntoMemory(gMonsterBattleDataPath_ov000_021839ee, g_fileScratchSpace, &fileSize)) {
         ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
@@ -253,7 +253,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
             modelMonsterCount = 0;
             battleSetupBytes = (char*)battleScene->pBattleSetup_2a0_;
             int calledMonsterCount = 0;
-            int encounterMonsterCount = func_ov000_0215ed34(battle, encounterMonsterIds, 3);
+            int encounterMonsterCount = CollectEnemyGroupMonsterIds_ov000_0215ed34(battle, encounterMonsterIds, 3);
             int modelIndex;
             for (int i = 0; i < encounterMonsterCount; i++) {
                 for (modelIndex = 0; modelIndex < modelMonsterCount; modelIndex++) {
@@ -393,7 +393,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
             }
         }
 
-        monsterCount = func_ov000_02167484(monsterIds, monsterCount);
+        monsterCount = AppendAlwaysLoadedMonsterIds_ov000_02167484(monsterIds, monsterCount);
         battleScene->enemyAllocator_44_.Reset();
         ClearMonsterBattleDataTable_020709d8(&battleDataTableView->table_400_);
         BuildMonsterBattleDataTable_02070b6c(&battleDataTableView->table_400_, &battleScene->enemyAllocator_44_, g_fileScratchSpace, fileSize, monsterIds, monsterCount);

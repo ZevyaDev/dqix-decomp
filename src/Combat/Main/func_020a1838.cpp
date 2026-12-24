@@ -13,21 +13,21 @@ extern char gLoadedOverlayIds_01ffd364[8][6];
 extern struct OverlayMetadata gOverlayMetadataTable_01ffd394[35];
 extern int gOverlaySlotSetIndex_01ffd348;
 
-// USA: func_020a1838
-extern "C" ARM void func_020a1838(void) {
-    unsigned int var0;
-    unsigned int var1;
+// USA: InitializeOverlayManagement_020a1838
+extern "C" ARM void InitializeOverlayManagement_020a1838(void) {
+    unsigned int i;
+    unsigned int idx;
 
     ZeroInitializeMutex((Mutex*)&gLoadedOverlaysMutex_01ffd34c);
     gIsOverlayMutexEnabled_01ffd344 = 1;
     gIsOverlayLoadingOrUnloading_01ffd340 = 0;
 
-    for (var0 = 0; var0 < 8; var0++) {
-        func_020a18d4(gLoadedOverlayIds_01ffd364[var0]);
+    for (i = 0; i < 8; i++) {
+        func_020a18d4(gLoadedOverlayIds_01ffd364[i]);
     }
 
-    for (var1 = 0; var1 < 0x23; var1++) {
-        LoadOverlayMetadata(&gOverlayMetadataTable_01ffd394[var1], false, var1);
+    for (idx = 0; idx < 0x23; idx++) {
+        LoadOverlayMetadata(&gOverlayMetadataTable_01ffd394[idx], false, idx);
     }
 
     gOverlaySlotSetIndex_01ffd348 = 0;

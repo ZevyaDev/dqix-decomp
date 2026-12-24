@@ -14,7 +14,7 @@ extern "C" void func_020c745c(void);
 extern "C" void func_020c983c(void);
 extern "C" void func_020d15fc(void);
 void InitializeCardReading(void);
-extern "C" void func_020ce270(void);
+extern "C" void InitializePowerControl_020ce270(void);
 extern "C" void func_020c8348(void);
 
 // USA: func_020c8368
@@ -33,6 +33,6 @@ extern "C" ARM void func_020c8368(void) {
     func_020c983c();
     func_020d15fc();
     InitializeCardReading();
-    func_020ce270();
+    InitializePowerControl_020ce270();
     func_020c8348();
 }

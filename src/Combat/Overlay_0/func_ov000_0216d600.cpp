@@ -25,7 +25,7 @@ struct Struct_ov000_0216d600 {
 };
 extern "C" void ResetBattleCamera_ov000_0216d370(Struct_0202df68*, int, int, int);
 extern "C" void SetCameraFieldOfView_0202e9a4(Struct_0202df68*, int);
-extern "C" void func_ov000_0216d368(Struct_ov000_0216d368*, int, int, int);
+extern "C" void SetVector3fixComponents_ov000_0216d368(Struct_ov000_0216d368*, int, int, int);
 extern "C" Struct_ov000_0216d600* GetBattleScene_ov000_02160130();
 extern "C" void SetCameraOrbitFromEye_0202eab8(Struct_0202df68*);
 extern "C" int func_ov000_0216f210(Struct_0202df68*, int*);
@@ -58,8 +58,8 @@ extern "C" ARM void AimBattleCameraAtLineup_ov000_0216d600(Struct_0202df68* came
     if (lineupHeight < 0x1333) lineupHeight = 0x1333;
     Struct_ov000_0216d368 eye, target;
     int eyeGroundDistance;
-    func_ov000_0216d368(&eye, 0, lineupHeight, eyeDistance);
-    func_ov000_0216d368(&target, 0, lineupHeight, 0);
+    SetVector3fixComponents_ov000_0216d368(&eye, 0, lineupHeight, eyeDistance);
+    SetVector3fixComponents_ov000_0216d368(&target, 0, lineupHeight, 0);
     if (eye.y > 0x2000) eye.y = 0x2000;
     if (isWideAngle == 0) {
         if (eyeOffsetMode == 1) eye.y += 0x1000;
@@ -78,8 +78,8 @@ extern "C" ARM void AimBattleCameraAtLineup_ov000_0216d600(Struct_0202df68* came
     if (isPresetUsed) {
         Struct_ov000_0216d600* battleScene = GetBattleScene_ov000_02160130();
         if (battleScene && battleScene->cameraPresetId_77f0_ != -1) {
-            func_ov000_0216d368(&eye, battleScene->cameraPresetEye_77f4_.x, battleScene->cameraPresetEye_77f4_.y, battleScene->cameraPresetEye_77f4_.z);
-            func_ov000_0216d368(&target, battleScene->cameraPresetTarget_7800_.x, battleScene->cameraPresetTarget_7800_.y, battleScene->cameraPresetTarget_7800_.z);
+            SetVector3fixComponents_ov000_0216d368(&eye, battleScene->cameraPresetEye_77f4_.x, battleScene->cameraPresetEye_77f4_.y, battleScene->cameraPresetEye_77f4_.z);
+            SetVector3fixComponents_ov000_0216d368(&target, battleScene->cameraPresetTarget_7800_.x, battleScene->cameraPresetTarget_7800_.y, battleScene->cameraPresetTarget_7800_.z);
         }
     }
     if (isEnemyLineup == 0) { eye.z = -eye.z; target.z = -target.z; }

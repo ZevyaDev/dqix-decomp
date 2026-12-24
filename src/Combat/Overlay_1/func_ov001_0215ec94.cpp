@@ -9,20 +9,20 @@ extern int gEventFileLoadTaskIds_ov001_021658e0[];
 
 struct Struct_ov001_021658b8_9 {
     char unknown_0_[0x88];
-    int unknown_88_;
+    int queuedFileCount_88_;
 };
 extern Struct_ov001_021658b8_9 data_ov001_021658b8;
 
-// USA: func_ov001_0215ec94
-extern "C" ARM void func_ov001_0215ec94(char* arg0, int arg1) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    char var1[0x50];
-    char var2[0x50];
-    if (func_ov001_0215ad3c(arg0, var1, var2) != 0) {
-        gEventFileLoadTaskIds_ov001_021658e0[arg1] = var0->QueueLoadFileInGP2(var2, var1, NULL);
+// USA: QueueEventFileLoad_ov001_0215ec94
+extern "C" ARM void QueueEventFileLoad_ov001_0215ec94(char* fileName, int fileIndex) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    char filePath[0x50];
+    char archivePath[0x50];
+    if (func_ov001_0215ad3c(fileName, filePath, archivePath) != 0) {
+        gEventFileLoadTaskIds_ov001_021658e0[fileIndex] = backgroundLoader->QueueLoadFileInGP2(archivePath, filePath, NULL);
     } else {
-        sprintf(var1, gDataPathFormat_ov001_02165745, arg0);
-        gEventFileLoadTaskIds_ov001_021658e0[arg1] = var0->QueueLoadFile(var1, NULL);
+        sprintf(filePath, gDataPathFormat_ov001_02165745, fileName);
+        gEventFileLoadTaskIds_ov001_021658e0[fileIndex] = backgroundLoader->QueueLoadFile(filePath, NULL);
     }
-    data_ov001_021658b8.unknown_88_ += 1;
+    data_ov001_021658b8.queuedFileCount_88_ += 1;
 }

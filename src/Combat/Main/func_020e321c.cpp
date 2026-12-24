@@ -15,8 +15,8 @@ struct Struct_020e30a4 { unsigned char unknown_0_; unsigned char unknown_1_; uns
 extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208ab34_2* locks, int lockId);
 extern "C" Struct_020e30a4* func_020e30a4(Struct_020e30a4* arg0);
 
-struct Struct_020e3004_2 { unsigned char ownerObjectIndex_0_; unsigned char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; };
-extern "C" void func_020e303c(Struct_020e3004_2* arg0);
+struct Struct_020e3004_2 { unsigned char ownerObjectIndex_0_; unsigned char lockId_1_; unsigned char state_2_; unsigned char unknown_3_; };
+extern "C" void ResetWirelessLock_020e303c(Struct_020e3004_2* lock);
 
 extern "C" void func_ov017_021ceae4(unsigned char arg0, unsigned char arg1, unsigned char arg2);
 
@@ -35,7 +35,7 @@ extern "C" ARM void RequestWirelessLock_020e321c(WirelessLock_0208ab34_2* locks,
                 lock = (WirelessLock_0208ab34_2*)func_020e30a4((Struct_020e30a4*)locks);
             }
             if (lock) {
-                func_020e303c((Struct_020e3004_2*)lock);
+                ResetWirelessLock_020e303c((Struct_020e3004_2*)lock);
                 lock->lockId_1_ = (unsigned char)lockId;
                 isGranted = 1;
                 lock->state_2_ = isGranted;
@@ -51,7 +51,7 @@ extern "C" ARM void RequestWirelessLock_020e321c(WirelessLock_0208ab34_2* locks,
         if (!requestedLock) {
             requestedLock = (WirelessLock_0208ab34_2*)func_020e30a4((Struct_020e30a4*)locks);
         }
-        func_020e303c((Struct_020e3004_2*)requestedLock);
+        ResetWirelessLock_020e303c((Struct_020e3004_2*)requestedLock);
         requestedLock->lockId_1_ = (unsigned char)lockId;
         requestedLock->state_2_ = 2;
         requestedLock->ownerObjectIndex_0_ = ownerObjectIndex;

@@ -24,10 +24,10 @@ struct SoundEffectManager_02000c9c_17;
 struct Struct_02000c9c_18;
 
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" void func_020c3898();
+extern "C" void TurnOffMainDisplay_020c3898();
 extern "C" void InitSystem_02012c34();
 extern "C" void LoadFileTables_020a0c0c();
-extern "C" void func_020a1838();
+extern "C" void InitializeOverlayManagement_020a1838();
 extern "C" void LoadOverlay_020a1940(unsigned int* overlayId);
 extern "C" int UnloadOverlay_020a1bb4(unsigned int* overlayId);
 extern "C" unsigned int func_ov029_021d8e1c(void* arg0, void* arg1, int arg2);
@@ -222,11 +222,11 @@ inline void inline_02000c9c_4(GameState* arg0) {
 extern "C" ARM void main() {
     GameState* var0 = GameState::GetInstance();
     char* var1 = (char*)GetParty_02010828(var0);
-    func_020c3898();
+    TurnOffMainDisplay_020c3898();
     DISPCNTSUB &= ~0x10000;
     InitSystem_02012c34();
     LoadFileTables_020a0c0c();
-    func_020a1838();
+    InitializeOverlayManagement_020a1838();
     LoadOverlay_020a1940(&OVERLAY_29_ID);
 #if defined(jpn)
     if (!data_ov029_021d9b60_fake((void*)func_020d8614) &&

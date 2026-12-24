@@ -30,7 +30,7 @@ struct Struct_021117ec_5
 
 extern Struct_021117ec_5 gPowerControl_021117ec;
 
-extern "C" void func_020ce240(int arg0);
+extern "C" void FinishPowerControlRequest_020ce240(int result);
 
 // USA: func_020ce308
 extern "C" ARM void func_020ce308(unsigned int arg0, unsigned int arg1, unsigned int arg2)
@@ -49,7 +49,7 @@ extern "C" ARM void func_020ce308(unsigned int arg0, unsigned int arg1, unsigned
             var1 = RESULT_ERROR;
             break;
         }
-        func_020ce240(var1);
+        FinishPowerControlRequest_020ce240(var1);
         return;
     }
     switch (var0)
@@ -68,5 +68,5 @@ extern "C" ARM void func_020ce308(unsigned int arg0, unsigned int arg1, unsigned
         gPowerControl_021117ec.hasWoken_c_ = true;
         break;
     }
-    func_020ce240(var1);
+    FinishPowerControlRequest_020ce240(var1);
 }

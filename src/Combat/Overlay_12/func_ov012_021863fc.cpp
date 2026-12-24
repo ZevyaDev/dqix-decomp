@@ -132,7 +132,7 @@ extern "C" void* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" Struct_ov012_021863fc_3* GetMessageWindow_020421a0();
 extern "C" void SuspendMapDisplay_020dc2bc();
-extern "C" void func_ov012_02185e18(Struct_ov012_021863fc_2* arg0);
+extern "C" void LoadProfileMenuStrings_ov012_02185e18(Struct_ov012_021863fc_2* profileMenu);
 extern "C" void CopyProfileScript_ov012_02185ea8(char* profileMenu);
 extern "C" void LoadProfileTitleNames_ov012_02185f04(char* profileMenu);
 extern "C" void LoadProfileMenuWindows_ov012_02185f74(Struct_ov012_021863fc_2* profileMenu);
@@ -300,7 +300,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
                 switch (var6)
                 {
                     case 0:
-                        func_ov012_02185e18((Struct_ov012_021863fc_2*)profileMenu);
+                        LoadProfileMenuStrings_ov012_02185e18((Struct_ov012_021863fc_2*)profileMenu);
                         break;
                     case 1:
                         LoadProfileTitleNames_ov012_02185f04((char*)profileMenu);
@@ -457,7 +457,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_2
                 switch (i)
                 {
                     case 0:
-                        func_ov012_02185e18(profileMenu);
+                        LoadProfileMenuStrings_ov012_02185e18(profileMenu);
                         break;
                     case 1:
                         CopyProfileScript_ov012_02185ea8((char*)profileMenu);

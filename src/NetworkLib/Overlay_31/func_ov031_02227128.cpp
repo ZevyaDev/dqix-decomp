@@ -6,7 +6,7 @@
 #endif
 
 
-extern "C" void func_020c3898(void);
+extern "C" void TurnOffMainDisplay_020c3898(void);
 int Is64BitTimerInitialized();
 int IsAlarmListInitialized();
 extern "C" int SetVBlankInterruptEnabled_020c3864(int isEnabled);
@@ -33,7 +33,7 @@ extern "C" ARM void InitializeWifiSetupSystems_ov031_02227128(void) {
     unsigned short oldIME = *interruptMasterEnable;
     (void)oldIME;
     *interruptMasterEnable = 0;
-    func_020c3898();
+    TurnOffMainDisplay_020c3898();
     *(volatile unsigned int*)0x4001000 &= ~0x10000;
     if (!Is64BitTimerInitialized()) {
         func_020c9be0();
@@ -46,7 +46,7 @@ extern "C" ARM void InitializeWifiSetupSystems_ov031_02227128(void) {
     InitializeROMFilesystem(-1);
     InitializeTouchSystem();
     InitializeClock_020cf020();
-    func_020c3898();
+    TurnOffMainDisplay_020c3898();
     *(volatile unsigned int*)0x4001000 &= ~0x10000;
     func_ov031_0223dda8();
     func_ov031_0223ce9c(*(void**)((char*)&gWifiSetup_ov031_02250c0c + 0x4));

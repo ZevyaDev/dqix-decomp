@@ -21,7 +21,7 @@ extern "C" int AppendPositionTag_02041a90(char *buffer, int x, int y);
 extern "C" int AppendTextColorTag_02041e70(char *buffer, int colorIndex);
 extern "C" int AppendMenuEntry_02041b70(char *buffer, int entryIndex, const char *text);
 extern "C" void GetMiscMenuEntries_ov002_02156080(void *menu, short *outEntryIds, short *outCount);
-extern "C" int func_ov002_02161920(void *arg0);
+extern "C" int GetMiscMenuWirelessMode_ov002_02161920(void *arg0);
 
 // USA: BuildMiscMenuWindowText_ov002_0215f4e8
 extern "C" ARM void BuildMiscMenuWindowText_ov002_0215f4e8(unsigned char *menu, char *buffer, int hasFrame) {
@@ -44,7 +44,7 @@ extern "C" ARM void BuildMiscMenuWindowText_ov002_0215f4e8(unsigned char *menu, 
     short entryCount = 0;
     short entryIds[9];
     GetMiscMenuEntries_ov002_02156080(menu, entryIds, &entryCount);
-    int wirelessMode = func_ov002_02161920(menu);
+    int wirelessMode = GetMiscMenuWirelessMode_ov002_02161920(menu);
     for (unsigned char i = 0; i < entryCount; i++) {
         short entryId = entryIds[i];
         if (wirelessMode == 1 && entryId == 6) {

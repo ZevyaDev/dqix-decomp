@@ -20,7 +20,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" void* func_ov004_02153c74(void*);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_ov023_021fbdcc(void*, int);
+extern "C" void SetMenuObjectItemInfoPanelItem_ov023_021fbdcc(void*, int);
 
 // USA: func_ov004_02153d8c
 extern "C" ARM int func_ov004_02153d8c(void* arg0) {
@@ -43,6 +43,6 @@ extern "C" ARM int func_ov004_02153d8c(void* arg0) {
             }
         }
     }
-    func_ov023_021fbdcc(var0, var2);
+    SetMenuObjectItemInfoPanelItem_ov023_021fbdcc(var0, var2);
     return 0;
 }

@@ -42,7 +42,7 @@ extern "C" Struct_ov004_0215fdfc_4* FindMenuObject_ov004_0215e47c(void* menu, in
 
 extern "C" void* FindMenuWindow_ov004_0215e4c0(void* menu, int id);
 struct Struct_ov004_0215f6f4;
-extern "C" void func_ov023_021f8944(struct Struct_ov004_0215f6f4* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPalette_ov023_021f8944(struct Struct_ov004_0215f6f4* window, int menu, int palette, int isRedrawNeeded);
 
 extern unsigned char data_ov004_021707e8;
 extern int data_ov004_02170854[];
@@ -463,7 +463,7 @@ stats_done:
     void* window = FindMenuWindow_ov004_0215e4c0(menu, 3);
     if (window) {
         *(unsigned char*)((char*)window + 0x10a) = (unsigned char)colorIndex;
-        func_ov023_021f8944((struct Struct_ov004_0215f6f4*)window, (int)(long)menu, var67, 1);
+        SetMenuWindowPalette_ov023_021f8944((struct Struct_ov004_0215f6f4*)window, (int)(long)menu, var67, 1);
     }
 
     return 0;

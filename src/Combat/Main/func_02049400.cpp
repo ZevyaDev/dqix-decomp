@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_02049400
-extern "C" ARM void func_02049400(unsigned char* arg0, unsigned char arg1) {
-    unsigned char* var0 = *(unsigned char**)(arg0 + 0x13c);
-    if (var0 != 0) {
-        var0[0x1f] = arg1;
+// USA: SetCombatantPathExtensionCell_02049400
+extern "C" ARM void SetCombatantPathExtensionCell_02049400(unsigned char* combatant, unsigned char cell) {
+    unsigned char* battleState = *(unsigned char**)(combatant + 0x13c);
+    if (battleState != 0) {
+        battleState[0x1f] = cell;
     }
 }

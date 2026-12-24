@@ -17,7 +17,7 @@ func_ov012_02185ab8 kind:function(arm,size=0x38) addr:0x02185ab8
 func_ov012_02185af0 kind:function(arm,size=0x100) addr:0x02185af0
 RebuildProfileWindowText_ov012_02185bf0 kind:function(arm,size=0x108) addr:0x02185bf0
 func_ov012_02185cf8 kind:function(arm,size=0x120) addr:0x02185cf8
-func_ov012_02185e18 kind:function(arm,size=0x90) addr:0x02185e18
+LoadProfileMenuStrings_ov012_02185e18 kind:function(arm,size=0x90) addr:0x02185e18
 CopyProfileScript_ov012_02185ea8 kind:function(arm,size=0x5c) addr:0x02185ea8
 LoadProfileTitleNames_ov012_02185f04 kind:function(arm,size=0x70) addr:0x02185f04
 LoadProfileMenuWindows_ov012_02185f74 kind:function(arm,size=0x26c) addr:0x02185f74
@@ -41,7 +41,7 @@ UpdateProfileGreetingInput_ov012_02188cd0 kind:function(arm,size=0x594) addr:0x0
 func_ov012_02189264 kind:function(arm,size=0xa8) addr:0x02189264
 CloseProfileChoiceWindows_ov012_0218930c kind:function(arm,size=0xa8) addr:0x0218930c
 SetNextTextWindow_ov012_021893b4 kind:function(arm,size=0x88) addr:0x021893b4
-func_ov012_0218943c kind:function(arm,size=0x78) addr:0x0218943c
+OpenProfileSettingsWindow_ov012_0218943c kind:function(arm,size=0x78) addr:0x0218943c
 BuildProfileSettingsText_ov012_021894b4 kind:function(arm,size=0x408) addr:0x021894b4
 OpenProfileLocationCategoryWindow_ov012_021898bc kind:function(arm,size=0x78) addr:0x021898bc
 func_ov012_02189934 kind:function(arm,size=0x144) addr:0x02189934
@@ -68,7 +68,7 @@ func_ov012_0218a9ec kind:function(arm,size=0xd0) addr:0x0218a9ec
 func_ov012_0218aabc kind:function(arm,size=0x78) addr:0x0218aabc
 func_ov012_0218ab34 kind:function(arm,size=0x278) addr:0x0218ab34
 func_ov012_0218adac kind:function(arm,size=0xc8) addr:0x0218adac
-func_ov012_0218ae74 kind:function(arm,size=0x100) addr:0x0218ae74
+BuildProfilePageText_ov012_0218ae74 kind:function(arm,size=0x100) addr:0x0218ae74
 data_ov012_0218af75 kind:data(any) addr:0x0218af75
 data_ov012_0218af78 kind:data(any) addr:0x0218af78
 data_ov012_0218af88 kind:data(any) addr:0x0218af88

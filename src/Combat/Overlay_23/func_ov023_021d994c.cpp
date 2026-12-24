@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 
-// USA: func_ov023_021d994c
-extern "C" ARM void* func_ov023_021d994c(void* arg0, int arg1) {
-    char* var0 = *(char**)((char*)arg0 + 0x120);
-    int var1 = 0;
-    while (var1 < *(unsigned char*)((char*)arg0 + 0x11e)) {
-        if (*(unsigned char*)var0 == arg1) {
-            return var0;
+// USA: FindMemberRecord_ov023_021d994c
+extern "C" ARM void* FindMemberRecord_ov023_021d994c(void* resultPanel, int memberIndex) {
+    char* memberRecord = *(char**)((char*)resultPanel + 0x120);
+    int i = 0;
+    while (i < *(unsigned char*)((char*)resultPanel + 0x11e)) {
+        if (*(unsigned char*)memberRecord == memberIndex) {
+            return memberRecord;
         }
-        var1++;
+        i++;
         #if defined(jpn)
-        var0 += 0x8e0;
+        memberRecord += 0x8e0;
 #else
-        var0 += 0x99c;
+        memberRecord += 0x99c;
 #endif
     }
     return NULL;

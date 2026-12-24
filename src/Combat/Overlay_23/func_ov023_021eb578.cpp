@@ -40,7 +40,7 @@ extern "C" void SetBG1SubControl_ov023_021ec368(int screenSize, int colorMode, i
 extern "C" void SetBG2SubControl_ov023_021ec39c(int screenSize, int colorMode, int screenBase, int arg3);
 extern "C" void SetBG3SubControl_ov023_021ec3c8(int screenSize, int colorMode, int screenBase, int arg3);
 extern "C" void SetBG3Control_ov023_021ec3f4(int screenSize, int colorMode, int screenBase, int arg3);
-extern "C" void func_ov023_021ec420(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetBG1Control_ov023_021ec420(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 extern "C" void SetBG2Control_ov023_021ec454(int screenSize, int colorMode, int screenBase, int characterBase);
 extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(struct TextWindowManager_0205cf78* windowManager, struct TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
@@ -192,7 +192,7 @@ extern "C" ARM void UpdateAccoladeLoad_ov023_021eb578(Struct_ov023_021eb578_4* d
                 textLayerIsSubScreen[0] = 1;
                 textLayerIsSubScreen[1] = 0;
             } else {
-                func_ov023_021ec420(0, 0, 0, 1, 0);
+                SetBG1Control_ov023_021ec420(0, 0, 0, 1, 0);
                 SetBG2Control_ov023_021ec454(0, 0, 0x1f, 1);
                 SetBG3Control_ov023_021ec3f4(0, 0, 0x17, 3);
                 SetBG3SubControl_ov023_021ec3c8(0, 0, 0x17, 2);
@@ -200,7 +200,7 @@ extern "C" ARM void UpdateAccoladeLoad_ov023_021eb578(Struct_ov023_021eb578_4* d
                 textLayerIsSubScreen[1] = 1;
             }
         } else if (display->kind_430_ == 2) {
-            func_ov023_021ec420(0, 0, 0, 1, 0);
+            SetBG1Control_ov023_021ec420(0, 0, 0, 1, 0);
             SetBG2Control_ov023_021ec454(0, 0, 0x1f, 1);
             SetBG3Control_ov023_021ec3f4(0, 0, 0x17, 3);
             SetBG3SubControl_ov023_021ec3c8(0, 0, 0x17, 2);

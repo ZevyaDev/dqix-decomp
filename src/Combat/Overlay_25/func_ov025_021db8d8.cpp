@@ -80,7 +80,7 @@ struct Struct_ov025_021db8d8_6 {
 };
 
 extern "C" struct Struct_ov025_021db8d8_3* GetCurrentBattleAction_ov000_02160f20(void*);
-extern "C" void* func_ov000_02160f60(void*);
+extern "C" void* GetPreviousBattleAction_ov000_02160f60(void*);
 extern "C" unsigned int GetCombatantPathCellCount_02049444(unsigned char*);
 extern "C" int GetCombatantReservedCell_020493ec(unsigned char*);
 extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
@@ -97,7 +97,7 @@ extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indic
 extern "C" void PlaceCombatantOnCell_02048cf0(GameObject* combatant, int isCurrentCellKept);
 extern "C" void StartActorTargetCamera_ov000_0216e678(void* camera, int actorIndex, int targetIndex, int isSnapSkipped, int isOrbitRandomized);
 extern "C" void UpdateBattleCamera_ov000_0216d464(void* camera);
-extern "C" void func_02048e2c(GameObject* arg0);
+extern "C" void StartCombatantPathMovement_02048e2c(GameObject* combatant);
 extern "C" void func_ov025_021dc220(void* arg0);
 extern "C" void func_ov025_021eb7fc(void* arg0);
 
@@ -171,7 +171,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
         isRepositionNeeded = 0;
         GameObject* targetCombatant = gameState->GetCombatantByIndex(targetIndex);
         if (targetCombatant && GetCombatantReservedCell_020493ec((unsigned char*)targetCombatant) != 0xff) {
-            void* previousAction = func_ov000_02160f60(battleScene);
+            void* previousAction = GetPreviousBattleAction_ov000_02160f60(battleScene);
             if (previousAction) {
                 struct Struct_ov025_021db8d8* previousActor = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)previousAction, 0);
                 if (previousActor && previousActor->combatantIndex_20_ == targetIndex) {
@@ -267,7 +267,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
         for (i = 0; i < combatantCount; i++) {
             GameObject* combatant = pathGameState->GetCombatantByIndex(combatantIndices[i]);
             if (combatant) {
-                func_02048e2c(combatant);
+                StartCombatantPathMovement_02048e2c(combatant);
             }
         }
         if (hasActorPath) {

@@ -3,7 +3,7 @@
 #include "World/Object3D.h"
 #include "GameState/GameState.h"
 extern "C" void* GetBattleScene_ov000_02160130();
-extern "C" float func_02049fec(char*);
+extern "C" float GetCombatantTargetAlpha_02049fec(char*);
 struct Combatant_02049f50;
 extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50*,int,int);
 extern "C" { int CollectCombatantIndices_ov000_02153e40(void*,short*,int,int); int func_02049fc0(void*); }
@@ -53,11 +53,11 @@ extern "C" ARM void FadeCombatantsNearCamera_ov000_0216f3d4(Struct_ov000_0216df0
             }
         }
         if(distanceSquared<=fadeOutDistance && !isKeptOpaque) {
-            if((!func_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()>0) || (func_02049fc0(combatant) && func_02049fec((char*)combatant)>0.0f))
+            if((!func_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()>0) || (func_02049fc0(combatant) && GetCombatantTargetAlpha_02049fec((char*)combatant)>0.0f))
                 FadeCombatantAlpha_02049f50((Combatant_02049f50*)combatant,0,fadeDuration);
         } else {
             if(distanceSquared>=fadeInDistance || fadeDuration==0 || isKeptOpaque) {
-                if(fadeDuration==0 || (!func_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()<31) || (func_02049fc0(combatant) && func_02049fec((char*)combatant)<31.0f))
+                if(fadeDuration==0 || (!func_02049fc0(combatant) && combatant->obj3D_.GetOwnAlpha()<31) || (func_02049fc0(combatant) && GetCombatantTargetAlpha_02049fec((char*)combatant)<31.0f))
                     FadeCombatantAlpha_02049f50((Combatant_02049f50*)combatant,31,fadeDuration);
             }
         }

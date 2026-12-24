@@ -12,14 +12,14 @@ static inline void* inline_ov000_021628c8(void* arg0, int arg1) {
     return (char*)var0 + 0x21c + 0x8000 + arg1 * 0x28;
 }
 
-// USA: func_ov000_021628c8
-extern "C" ARM int func_ov000_021628c8(void* arg0, int arg1, int* arg2) {
-    void* var0 = inline_ov000_021628c8(arg0, arg1);
-    void* var1 = *(void**)((char*)var0 + 0x10);
-    int var2 = 0;
-    while (var1) {
-        arg2[var2++] = *(unsigned short*)((char*)var1 + 0x20);
-        var1 = *(void**)((char*)var1 + 0x30);
+// USA: CollectActionActorIndices_ov000_021628c8
+extern "C" ARM int CollectActionActorIndices_ov000_021628c8(void* battleScene, int actionIndex, int* actorIndices) {
+    void* action = inline_ov000_021628c8(battleScene, actionIndex);
+    void* actor = *(void**)((char*)action + 0x10);
+    int actorCount = 0;
+    while (actor) {
+        actorIndices[actorCount++] = *(unsigned short*)((char*)actor + 0x20);
+        actor = *(void**)((char*)actor + 0x30);
     }
-    return var2;
+    return actorCount;
 }

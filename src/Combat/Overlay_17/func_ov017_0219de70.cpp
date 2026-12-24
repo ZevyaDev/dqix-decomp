@@ -4,12 +4,12 @@
 #define func_020a1df8 func_020a3b70
 #endif
 
-extern "C" void func_ov017_021a0790(char* arg0);
-extern "C" void func_ov017_021a0964(char* arg0);
+extern "C" void DestroyReleasedAllocators_ov017_021a0790(char* gameResources);
+extern "C" void DestroyReleasedAllocators_ov017_021a0964(char* gameResources);
 extern "C" void func_ov017_021a0ba8(char* arg0);
 extern "C" void func_ov017_021a0f40(char* arg0);
 extern "C" void func_ov017_021a1114(char* arg0);
-extern "C" void func_ov017_021a0d6c(char* arg0);
+extern "C" void DestroyReleasedAllocators_ov017_021a0d6c(char* gameResources);
 
 extern "C" void func_ov017_021a0630(char* arg0);
 extern "C" void CreateLayoutAllocators_ov017_021a07f4(char* gameResources);
@@ -51,12 +51,12 @@ extern "C" ARM void SwitchAllocatorLayout_ov017_0219de70(char* gameResources, vo
 #else
 	switch (*(int*)(gameResources + 0x2000 + 0xb08)) {
 #endif
-	case 0: func_ov017_021a0790(gameResources); break;
-	case 1: func_ov017_021a0964(gameResources); break;
+	case 0: DestroyReleasedAllocators_ov017_021a0790(gameResources); break;
+	case 1: DestroyReleasedAllocators_ov017_021a0964(gameResources); break;
 	case 3: func_ov017_021a0f40(gameResources); break;
 	case 4: func_ov017_021a1114(gameResources); break;
 	case 2: func_ov017_021a0ba8(gameResources); break;
-	case 5: func_ov017_021a0d6c(gameResources); break;
+	case 5: DestroyReleasedAllocators_ov017_021a0d6c(gameResources); break;
 	}
 
 #if defined(jpn)

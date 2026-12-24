@@ -19,7 +19,7 @@ struct Struct_0208fa8c_2 {
 };
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int func_0201b588(int);
-extern "C" void func_02027ad8(int, int);
+extern "C" void FillGrottoExploredTileBitmaps_02027ad8(int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" {
 int* func_0202ae18();
@@ -56,12 +56,12 @@ extern "C" ARM void UpdateActiveGrottoForZoneChange_0208fa8c(DetailedTreasureMap
         if (!grotto->unknown_0[0]) ((Struct_0208fa8c_2*)activeGrotto)->isNamePopupSkipped_260_ = 1;
         grotto->unknown_0[1] = 0;
         if (IsLocalWirelessGuest_0202c540(wireless)) grotto->activeMapLevel = activeGrotto->GetLevel();
-        if (subScreenDisplay && currentZoneId) func_02027ad8((int)subScreenDisplay, activeGrotto->discoveryState_ == 3);
+        if (subScreenDisplay && currentZoneId) FillGrottoExploredTileBitmaps_02027ad8((int)subScreenDisplay, activeGrotto->discoveryState_ == 3);
     } else if (!func_0201b588(destinationZoneId) && func_0201b588(currentZoneId) &&
                (destinationZoneId < 30000 || destinationZoneId > 39999)) {
         if (IsLocalWirelessOn_0202b7d8(wireless) && IsLocalWirelessGuest_0202c540(wireless) && !grotto->unknown_0[1])
             grotto->unknown_0[1] = 0;
         else grotto->unknown_0[1] = 1;
-        if (subScreenDisplay) func_02027ad8((int)subScreenDisplay, 0);
+        if (subScreenDisplay) FillGrottoExploredTileBitmaps_02027ad8((int)subScreenDisplay, 0);
     }
 }

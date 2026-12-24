@@ -93,7 +93,7 @@ extern "C" void func_ov012_0218adac(Struct_ov012_02187adc* arg0, int arg1, int a
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186a7c* menu);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(Struct_ov012_02187adc* menu);
-extern "C" void func_ov012_0218943c(Struct_ov012_02187adc* arg0);
+extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02187adc* profileMenu);
 
 #if defined(jpn)
 extern "C" void func_ov023_021e65e8(Struct_ov012_02187adc* arg0);
@@ -101,9 +101,8 @@ extern "C" void func_ov023_021e655c(Struct_ov012_02187adc* arg0);
 extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187adc* arg0, unsigned char arg1, int arg2);
 extern "C" void func_ov012_0218bba0(Struct_ov012_02187adc* arg0, int arg1, int arg2);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187adc* arg0);
-extern "C" void func_ov012_02189d18(Struct_ov012_02187adc* arg0);
+extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02187adc* arg0);
 #define func_ov012_0218adac(self, a, d, k) func_ov012_0218bba0(self, a, d)
-#define func_ov012_0218943c func_ov012_02189d18
 #endif
 
 extern "C" char gSoundEffectManager_02108760[];
@@ -266,7 +265,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
     {
         arg0->activeWindowId_1371_ = 1;
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_0218943c(arg0);
+        OpenProfileSettingsWindow_ov012_0218943c(arg0);
         arg0->isCursorShown_13a0_ = 1;
         arg0->unknown_13a8_ = -1;
         arg0->unknown_13a9_ = 0;

@@ -81,8 +81,8 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int func_020d805c(Struct_020d805c* arg0);
-extern "C" int func_ov017_0218b628(signed char);
-extern "C" void func_ov017_0218b5c0(int arg0, signed char arg1);
+extern "C" int GetPartyMemberPanelUpdateEnabled_ov017_0218b628(signed char);
+extern "C" void SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(int isEnabled, signed char memberIndex);
 extern "C" void func_ov017_02191ba0(char*, int, int);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" int ClearStatusFlags_02048418(unsigned char* gameObject, unsigned short statusFlags);
@@ -184,8 +184,8 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                 Struct_ov017_021d2d64 messageIds = data_ov017_021d6ce8.emptyMessageIds_18_;
                 GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
                 if (partyMemberBase == 0) continue;
-                wasPanelUpdateEnabled = func_ov017_0218b628(memberIndex);
-                if (isAllowed) func_ov017_0218b5c0(0, memberIndex);
+                wasPanelUpdateEnabled = GetPartyMemberPanelUpdateEnabled_ov017_0218b628(memberIndex);
+                if (isAllowed) SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(0, memberIndex);
                 Struct_ov017_021d2d64_3* result = &reply.results_8_[i];
                 int hasEffect = 0;
                 if (reply.effectKind_1_ == 1) {
@@ -303,7 +303,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                     }
                 }
                 if (!isAllowed || !hasEffect) {
-                    func_ov017_0218b5c0(wasPanelUpdateEnabled, memberIndex);
+                    SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(wasPanelUpdateEnabled, memberIndex);
                 }
             }
             reply.kind_0_ = 2;

@@ -18,7 +18,7 @@ struct Struct_020da8e0 {
 extern "C" {
 void func_020daa58(void*, void*, int, int);
 void func_020dab68(void*, void*, unsigned int);
-void func_020da2e4(void*);
+void ResetEffectLoad_020da2e4(void*);
 }
 
 extern "C" ARM int func_020da8e0(void* arg0)
@@ -52,7 +52,7 @@ extern "C" ARM int func_020da8e0(void* arg0)
                 var0->unknown_8_ = var2->unknown_0_;
                 var0->unknown_d_ |= 4;
                 var1->RemoveTask(var5);
-                func_020da2e4(var2);
+                ResetEffectLoad_020da2e4(var2);
             }
         }
     }

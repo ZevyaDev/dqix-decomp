@@ -38,7 +38,7 @@ struct Queue_02046b38;
 struct QueueNode_02046b38_2;
 extern "C" int IsNodeInQueue_02046b38(struct Queue_02046b38* queue, struct QueueNode_02046b38_2* node);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
-extern "C" void func_ov017_02196c08(unsigned char* arg0);
+extern "C" void ResetBattleRequest_ov017_02196c08(unsigned char* request);
 extern "C" bool SetTreasureMapBossFlags_ov017_021b6e70(void* request, int monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, void* request);
 struct Queue_0201bdac_2;
@@ -293,7 +293,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                 if (!IsNodeInQueue_02046b38((Queue_02046b38*)taskQueue, (QueueNode_02046b38_2*)battleManagerNode)) {
                     ResetBattleManager_ov017_021b6f18(battleManagerNode);
                     Struct_ov017_021c530c_8 appliedRequest;
-                    func_ov017_02196c08((unsigned char*)&appliedRequest);
+                    ResetBattleRequest_ov017_02196c08((unsigned char*)&appliedRequest);
                     appliedRequest.unknown_0_ = 0;
                     appliedRequest.protagonistObjectIndex_1_ = requestProtagonistObjectIndex;
                     appliedRequest.battleId_4_ = requestBattleId;
@@ -312,7 +312,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                     leaderToStop->moveSpeed_b2_ = 0;
                 }
             } else if (joinDecision == 2 || joinDecision == 0) {
-                func_ov017_02196c08((unsigned char*)&request);
+                ResetBattleRequest_ov017_02196c08((unsigned char*)&request);
                 request.unknown_0_ = 1;
                 request.protagonistObjectIndex_1_ = packet->protagonistObjectIndex_8_;
                 request.battleId_4_ = packet->battleId_4_;

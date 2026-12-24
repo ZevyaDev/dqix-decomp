@@ -57,7 +57,7 @@ extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void func_ov025_021df5e4(void*, int, int);
 extern "C" int func_ov025_021df9f4(GameObject*);
 extern "C" int func_0204936c(unsigned char*);
-extern "C" void func_0204a030(unsigned char*, int);
+extern "C" void SetCombatantPendingFaceTargetIndex_0204a030(unsigned char*, int);
 extern "C" void FaceGameObject_02033920(GameObject*, int, int);
 extern "C" void QueueActionOpeningMessage_ov025_021ea474(void*);
 extern "C" void func_ov025_021eb6fc(void*, int);
@@ -99,7 +99,7 @@ extern "C" ARM void PrepareActionTarget_ov025_021dc324(Struct_ov025_021dc324_9* 
             GameObject* targetCombatant = gameState->GetCombatantByIndex(targetIndex);
             if (func_ov025_021df9f4(targetCombatant)) {
                 if (actionData->id_4_0_ == 0xae && func_0204936c((unsigned char*)targetCombatant)) return;
-                if (_ZZ21inline_ov025_021dcf14vE1s.isFacingDeferred_0_) func_0204a030((unsigned char*)targetCombatant, actorIndex);
+                if (_ZZ21inline_ov025_021dcf14vE1s.isFacingDeferred_0_) SetCombatantPendingFaceTargetIndex_0204a030((unsigned char*)targetCombatant, actorIndex);
                 else FaceGameObject_02033920(targetCombatant, actorIndex, 1);
             }
         }

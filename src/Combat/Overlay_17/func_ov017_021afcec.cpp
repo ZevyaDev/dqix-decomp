@@ -16,9 +16,9 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 extern "C" void OpenPlayerConnectingWindow_ov017_021afb8c(char* joinTask, char* joiningPlayerName);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void func_02042764(char* arg0, void* arg1, int arg2);
-extern "C" void func_ov017_0218b5c0(int arg0, int arg1);
+extern "C" void SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(int isEnabled, int memberIndex);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
-extern "C" void func_ov017_0219aa5c(unsigned char* arg0);
+extern "C" void ResetMenuIconDragState_ov017_0219aa5c(unsigned char* gameResources);
 extern "C" int GetArrowSprites_ov017_0218d268(void* gameResources);
 struct Struct_020966cc;
 extern "C" void func_020966cc(struct Struct_020966cc* arg0);
@@ -60,7 +60,7 @@ extern "C" ARM int StartPlayerJoin_ov017_021afcec(unsigned char* joinTask) {
 #endif
     }
     SetFlags04(gameResources, 0x40);
-    func_ov017_0218b5c0(0, -1);
+    SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(0, -1);
     SetLoadingIndicator_020daf9c(1, 1, 0, 1);
 #if defined(jpn)
     messageWindow[0x17ff] |= 4;
@@ -68,7 +68,7 @@ extern "C" ARM int StartPlayerJoin_ov017_021afcec(unsigned char* joinTask) {
     messageWindow[0x1000 + 0x9d0] = 1;
 #endif
 
-    func_ov017_0219aa5c((unsigned char*)gameResources);
+    ResetMenuIconDragState_ov017_0219aa5c((unsigned char*)gameResources);
     func_020966cc((struct Struct_020966cc*)GetArrowSprites_ov017_0218d268(gameResources));
     SetGlobalFlags_020466e4(globalFlags, 0x40000);
     return 1;

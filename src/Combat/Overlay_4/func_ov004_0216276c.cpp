@@ -55,7 +55,7 @@ extern "C" Struct_ov004_0216276c* func_02053c6c(unsigned char*);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void CenterMenuTextLabel_ov004_0215e574(void*, int, int, int, int);
 extern "C" Struct_ov004_0216276c_2* FindMenuObjectById_ov023_021f6880(void*, int);
-extern "C" int func_ov004_0215eb20(void*, int);
+extern "C" int HasTakenVocation_ov004_0215eb20(void*, int);
 extern "C" int func_ov004_0215e460();
 extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" int func_ov004_0215e4e8(void*, short);
@@ -98,7 +98,7 @@ extern "C" ARM int ShowVocationLevels_ov004_0216276c(void* menu) {
 #endif
     for (int i = 0; i < 12; ++i) {
         int vocationOrderIndex = i + 1;
-        if (!func_ov004_0215eb20(member, vocations[vocationOrderIndex]) || !unlockedVocationFlags[vocationOrderIndex]) continue;
+        if (!HasTakenVocation_ov004_0215eb20(member, vocations[vocationOrderIndex]) || !unlockedVocationFlags[vocationOrderIndex]) continue;
         Struct_ov004_0216276c_2* rowObject = FindMenuObjectById_ov023_021f6880(objectList, shownRow + 13);
         if (!rowObject) continue;
         rowObject->flags_c_ &= ~8;
