@@ -48,7 +48,7 @@ extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* w
 extern "C" {
 void GetZone3D_02012fe4();
 void* func_ov000_02174504(Struct_ov000_0217ab8c_2*);
-int func_ov000_0217c2a0(void*);int func_ov000_0217aa78(void*,int,int);
+int func_ov000_0217c2a0(void*);int FindSavedActionIndex_ov000_0217aa78(void*,int,int);
 void func_ov000_0217c32c(void*);void func_ov000_02171c04(void*);
 }
 
@@ -84,7 +84,7 @@ extern "C" ARM int func_ov000_0217ae90(Struct_ov000_021682ec_5* arg0)
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760,1,0);
             if(arg0->unknown_82_){
                 var2->unknown_10_++;var2->unknown_8_[var2->unknown_10_]=15;var2->unknown_18_=0;
-                if(var1)var2->unknown_18_=func_ov000_0217aa78(arg0,arg0->unknown_82_,0);
+                if(var1)var2->unknown_18_=FindSavedActionIndex_ov000_0217aa78(arg0,arg0->unknown_82_,0);
                 return var2->unknown_8_[var2->unknown_10_];
             }else{
                 data_ov000_02184294.unknown1_8_->unknown_1d72_&=~0x100;
@@ -102,7 +102,7 @@ extern "C" ARM int func_ov000_0217ae90(Struct_ov000_021682ec_5* arg0)
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760,1,0);
             if(arg0->unknown_84_){
                 var2->unknown_10_++;var2->unknown_8_[var2->unknown_10_]=16;var2->unknown_16_=0;
-                if(var1)var2->unknown_16_=func_ov000_0217aa78(arg0,arg0->unknown_84_,1);
+                if(var1)var2->unknown_16_=FindSavedActionIndex_ov000_0217aa78(arg0,arg0->unknown_84_,1);
                 func_ov000_0217c32c(arg0);
                 return var2->unknown_8_[var2->unknown_10_];
             }else{

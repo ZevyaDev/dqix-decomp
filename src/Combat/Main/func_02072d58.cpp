@@ -15,42 +15,42 @@ extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 
 extern char data_020f0cff[];
 
-// USA: func_02072d58
-extern "C" ARM void func_02072d58(int arg0, char* arg1, char* arg2) {
-    FormatPartyMemberAnimationName_02072c9c(arg0, arg1);
+// USA: FormatPartyMemberAnimationNames_02072d58
+extern "C" ARM void FormatPartyMemberAnimationNames_02072d58(int memberIndex, char* animationName, char* extraAnimationName) {
+    FormatPartyMemberAnimationName_02072c9c(memberIndex, animationName);
 
-    int var0 = ((int)GetGameResources());
-    struct QueueNode_02015438** var1 = *(struct QueueNode_02015438***)((char*)var0 + Enum_02072d58_14076);
+    int gameResourcesAddress = ((int)GetGameResources());
+    struct QueueNode_02015438** queue = *(struct QueueNode_02015438***)((char*)gameResourcesAddress + Enum_02072d58_14076);
     int var2 = 0;
 
-    if (GetQueueHeadType_02046b24(var1) == 0xa) {
-        GameObject* var3 = GameState::GetInstance()->GetCombatantByIndex(arg0);
-        if (var3 != NULL) {
-            var2 = *(unsigned char*)(*(int*)((char*)var3 + 0x138) + 0x26);
+    if (GetQueueHeadType_02046b24(queue) == 0xa) {
+        GameObject* combatant = GameState::GetInstance()->GetCombatantByIndex(memberIndex);
+        if (combatant != NULL) {
+            var2 = *(unsigned char*)(*(int*)((char*)combatant + 0x138) + 0x26);
         }
     }
 
     if (var2 != 0) {
-        sprintf(arg2, data_020f0cff, arg1, 0x62);
-        sprintf(arg1, data_020f0cff, arg1, 0x66);
+        sprintf(extraAnimationName, data_020f0cff, animationName, 0x62);
+        sprintf(animationName, data_020f0cff, animationName, 0x66);
     } else {
-        sprintf(arg1, data_020f0cff, arg1, 0x6e);
-        sprintf(arg2, data_020f0cff, arg1, 0x65);
+        sprintf(animationName, data_020f0cff, animationName, 0x6e);
+        sprintf(extraAnimationName, data_020f0cff, animationName, 0x65);
     }
 
-    GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0);
-    if (var4 == NULL) {
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (partyMemberBase == NULL) {
         return;
     }
 
-    int var5 = *(int*)((char*)var4 + Enum_02072d58_336);
+    int memberData = *(int*)((char*)partyMemberBase + Enum_02072d58_336);
     struct Struct_02072d58 {
-        unsigned char unknown_0_0_ : 1;
+        unsigned char gender_0_0_ : 1;
         unsigned char unknown_0_1_ : 7;
     };
-    struct Struct_02072d58* var6 = (struct Struct_02072d58*)(var5 + 0x49c);
+    struct Struct_02072d58* genderByte = (struct Struct_02072d58*)(memberData + 0x49c);
 
-    if (var6->unknown_0_0_ == 1) {
-        arg1[0] = 0x77;
+    if (genderByte->gender_0_0_ == 1) {
+        animationName[0] = 0x77;
     }
 }

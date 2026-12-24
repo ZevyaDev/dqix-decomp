@@ -48,8 +48,8 @@ extern "C" int* GetBGVRAMManager_0203b628();
 extern "C" void func_0203b678(int* arg0, int arg1, int arg2);
 extern "C" void func_0203b66c(char*);
 extern "C" void ResetBGVRAMManager_0203b634(char*);
-extern "C" void func_ov000_02172944(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov000_02172978(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetBG0SubControl_ov000_02172944(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
+extern "C" void SetBG1SubControl_ov000_02172978(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
 extern "C" void InitTextWindow_0204c684(void* textWindow);
@@ -64,7 +64,7 @@ struct TextWindowManager_0205cf78;
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78*, TextWindow_0205cf78_2*, unsigned char);
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 struct Struct_0204c87c;
-extern "C" void func_0204c964(Struct_0204c87c*);
+extern "C" void UpdateTextWindowAndScreenData_0204c964(Struct_0204c87c*);
 
 struct Struct_ov000_021833ba {
     short coordinate_0_;
@@ -382,8 +382,8 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
         func_0203b678(bgVRAMManager, 1, 1);
         func_0203b66c((char*)bgVRAMManager);
         ResetBGVRAMManager_0203b634((char*)bgVRAMManager);
-        func_ov000_02172944(0, battleUI->savedSubBG0Control_180_.colorMode_0_7_, 5, battleUI->savedSubBG0Control_180_.characterBase_0_2_, battleUI->savedSubBG1Control_182_.extPaletteSlot_1_5_);
-        func_ov000_02172978(0, battleUI->savedSubBG1Control_182_.colorMode_0_7_, 6, battleUI->savedSubBG1Control_182_.characterBase_0_2_, battleUI->savedSubBG1Control_182_.extPaletteSlot_1_5_);
+        SetBG0SubControl_ov000_02172944(0, battleUI->savedSubBG0Control_180_.colorMode_0_7_, 5, battleUI->savedSubBG0Control_180_.characterBase_0_2_, battleUI->savedSubBG1Control_182_.extPaletteSlot_1_5_);
+        SetBG1SubControl_ov000_02172978(0, battleUI->savedSubBG1Control_182_.colorMode_0_7_, 6, battleUI->savedSubBG1Control_182_.characterBase_0_2_, battleUI->savedSubBG1Control_182_.extPaletteSlot_1_5_);
         *(volatile unsigned short*)0x400100c = (*(volatile unsigned short*)0x400100c & 0x43) | 0x704;
         battleUI->allocators_1a78_[3].Reset();
 
@@ -486,7 +486,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
         LoadPartyMemberColors_020dc7e8(0, -1);
         *(volatile unsigned int*)0x4001000 = (*(volatile unsigned int*)0x4001000 & ~0x1f00) | 0x1700;
         *(volatile unsigned short*)0x4001050 = 0;
-        func_0204c964((Struct_0204c87c*)&battleUI->textWindows_284_[0]);
+        UpdateTextWindowAndScreenData_0204c964((Struct_0204c87c*)&battleUI->textWindows_284_[0]);
         return 1;
     }
     return 0;

@@ -34,11 +34,11 @@ extern "C" ARM void func_0206cdcc(void* arg0, int* arg1, int* arg2) {
 }
 #else
 
-extern "C" int func_0206b37c(void* arg0, void* arg1);
-extern "C" int func_0206ac6c(void* arg0, void* arg1);
+extern "C" int GetMessageLineWidth_0206b37c(void* window, void* text);
+extern "C" int IsControlCode_0206ac6c(void* window, void* text);
 extern "C" bool func_02067a9c(void* arg0, void* arg1);
 extern "C" int func_02067ad8(int arg0, void* arg1);
-extern "C" int func_0206abf8(void* arg0, void* arg1);
+extern "C" int GetControlCodeParamCount_0206abf8(void* window, void* text);
 
 struct FontGlyph_0204254c {
     int unknown_0_;
@@ -58,23 +58,23 @@ extern "C" ARM int func_0206b528(unsigned char* arg0, int* arg1, int* arg2) {
     int var3;
     unsigned char* var4 = var0 + var1;
 
-    arg1[0] = var2 - (func_0206b37c(arg0, var4) >> 1);
+    arg1[0] = var2 - (GetMessageLineWidth_0206b37c(arg0, var4) >> 1);
     arg2[0] = 0;
     var3 = 1;
 
     for (;;) {
         signed char var5 = *(signed char*)var4;
         if (var5 == 0) return var5;
-        if (func_0206ac6c(arg0, var4)) {
+        if (IsControlCode_0206ac6c(arg0, var4)) {
             bool var6 = func_02067a9c(arg0, var4);
             if (var6) return var6;
             if (func_02067ad8((int)arg0, var4)) {
                 var4 += 2;
-                arg1[var3] = var2 - (func_0206b37c(arg0, var4) >> 1);
+                arg1[var3] = var2 - (GetMessageLineWidth_0206b37c(arg0, var4) >> 1);
                 arg2[var3] = 0;
                 var3++;
             } else {
-                var4 = (var4 + 2) + func_0206abf8(arg0, var4) * 2;
+                var4 = (var4 + 2) + GetControlCodeParamCount_0206abf8(arg0, var4) * 2;
                 goto again;
             }
         } else {

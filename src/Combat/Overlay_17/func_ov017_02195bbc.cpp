@@ -20,7 +20,7 @@ struct Struct_0208f410_3;
 
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" Struct_02057a10* GetEffectManager_02057924();
-extern "C" void* func_02010768(void* arg0);
+extern "C" void* GetZoneAndSavedCamera_02010768(void* gameState);
 extern "C" void DrawTaskQueue3D_ov017_021a3dcc(int queue);
 extern "C" void DrawZone_02016874(Zone3D* zone);
 extern "C" unsigned char GetGameMode_0200fb9c(char* gameState);
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov017_02195bbc(Struct_ov017_02195bbc* arg0) {
     var3 = GameState::GetInstance();
     var1 = GetZone3D_02012fe4();
     var2 = GetEffectManager_02057924();
-    var4 = (Zone3D**)func_02010768(var3);
+    var4 = (Zone3D**)GetZoneAndSavedCamera_02010768(var3);
 
     if (IsBrightnessWithinValidRange((GameResources*)arg0, false)) {
         DrawTaskQueue3D_ov017_021a3dcc(arg0->pTaskQueue_36fc_);

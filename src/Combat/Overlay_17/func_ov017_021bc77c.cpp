@@ -93,7 +93,7 @@ void SetMainBrightness(GameResources*, int, int);
 extern "C" void func_ov017_021cdd70(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, unsigned char arg6);
 extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int arg1, int arg2);
 extern "C" void EnablePlayerControl_020397c0(void*);
-extern "C" void func_02039830(void*);
+extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" int func_ov017_0219bddc(unsigned char* arg0);
 extern "C" void func_ov017_0219bf04(int arg0, int arg1);
 extern "C" void func_ov017_021c178c(unsigned char* arg0);
@@ -104,7 +104,7 @@ extern "C" int GetCurrentOverlay_020a1eb0();
 #if defined(jpn)
 extern "C" void ClearBattleStateAfterEvent_ov001_02156b20(void*);
 #else
-extern "C" void func_ov000_02156b20(GameObject*);
+extern "C" void IsDazzled_ov000_02156b20(GameObject*);
 #endif
 extern "C" void func_ov017_021a01bc(unsigned char*);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
@@ -401,7 +401,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         }
         if (eventTask->unknown_cf_ == 2) {
             EnablePlayerControl_020397c0(currentLeader);
-            func_02039830(currentLeader);
+            ApplyPlayerControlRequest_02039830(currentLeader);
         }
         SetMainBrightness(gameResources, 0, 0x28);
         EndEventTask_ov017_021bb27c(eventTask);
@@ -494,7 +494,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
 #if defined(jpn)
             ClearBattleStateAfterEvent_ov001_02156b20(eventTask);
 #else
-            func_ov000_02156b20((GameObject*)eventTask);
+            IsDazzled_ov000_02156b20((GameObject*)eventTask);
 #endif
         }
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*zone));
@@ -506,7 +506,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             SetMainBrightness(gameResources, 0, 0x28);
         }
         EnablePlayerControl_020397c0(currentLeader);
-        func_02039830(currentLeader);
+        ApplyPlayerControlRequest_02039830(currentLeader);
         SetMusicVolume_0209c2e0(gMusicManager_02109bf4, 0x7f, 0);
         if (eventTask->arrivalEventId_114_) {
             *(unsigned short*)((unsigned char*)gameResources + Enum_ov017_021bc77c_17580) = eventTask->arrivalEventId_114_;

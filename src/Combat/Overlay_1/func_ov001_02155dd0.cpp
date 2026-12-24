@@ -28,7 +28,7 @@ struct Struct_ov001_02155dd0 {
 };
 
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
-extern "C" void* func_02010768(void* arg0);
+extern "C" void* GetZoneAndSavedCamera_02010768(void* gameState);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" void* GetNPCManager_0203cf4c(void);
@@ -55,7 +55,7 @@ extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" void func_ov028_021d9714();
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void* func_0205ec34();
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
@@ -92,7 +92,7 @@ extern "C" ARM unsigned short func_ov001_02155dd0(Struct_ov001_02155dd0* arg0) {
     var7 = (Zone3D*)GetZone3D_02012fe4();
     var2 = GetMessageWindow_020421a0();
     var1 = BackgroundLoader::GetInstance();
-    var5 = (int*)func_02010768(var11);
+    var5 = (int*)GetZoneAndSavedCamera_02010768(var11);
 
     for (var4 = 0; var4 < 4; var4++) {
         var3 = var11->GetMaybeWanderingMonsterByIndex(var4);

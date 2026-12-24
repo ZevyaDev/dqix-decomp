@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" int func_02032424(struct Struct_ov009_0218aa28*, struct Struct_ov009_0218aa28*);
+extern "C" int GetFacingAngleToPosition_02032424(struct Struct_ov009_0218aa28*, struct Struct_ov009_0218aa28*);
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
 int fix32SignedAngleDistance(int a, int b);
@@ -31,7 +31,7 @@ extern "C" ARM void FaceGameObject_02033920(struct Struct_02033920* object, int 
     if (targetObjectIndex == object->objectIndex_4_) return;
     GameObject* target = gameState->GetGameObjectByIndex(targetObjectIndex);
     if (target == 0) return;
-    int angle = func_02032424((struct Struct_ov009_0218aa28*)((char*)target + 0x44), &object->position_44_);
+    int angle = GetFacingAngleToPosition_02032424((struct Struct_ov009_0218aa28*)((char*)target + 0x44), &object->position_44_);
     SetFacing_02033834((struct Struct_02033834_2*)object, angle);
     if (isTurnAnimated == 0) return;
     if (object->motion_be_ != 0) return;

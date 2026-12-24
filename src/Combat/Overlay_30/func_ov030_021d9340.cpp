@@ -81,7 +81,7 @@ extern "C" void ResetGrottoPopupTask_ov017_021beba4(char*);
 struct Struct_ov017_021befe4;
 extern "C" void func_ov017_021befe4(Struct_ov017_021befe4*);
 struct Struct_02061c04_8;
-extern "C" void func_ov017_021aa16c(Struct_02061c04_8*);
+extern "C" void ResetPartyHPToOneTask_ov017_021aa16c(Struct_02061c04_8*);
 struct Struct_ov017_021913d0;
 extern "C" void func_ov017_021c1e40(Struct_ov017_021913d0*);
 extern "C" void func_ov017_021c2688(unsigned char*);
@@ -300,7 +300,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     *(*(unsigned char**)(resourcesBase + R(0x3954, (0x3000 + 0xb74))) + 0xe) = 0;
     *(*(unsigned char**)(resourcesBase + R(0x3954, (0x3000 + 0xb74))) + 0xf) = 0;
 
-    func_ov017_021aa16c((Struct_02061c04_8*)(*(void**)(resourcesBase + R(0x3968, (0x3000 + 0xb88)))));
+    ResetPartyHPToOneTask_ov017_021aa16c((Struct_02061c04_8*)(*(void**)(resourcesBase + R(0x3968, (0x3000 + 0xb88)))));
     func_ov017_021c1e40((Struct_ov017_021913d0*)(*(void**)(resourcesBase + R(0x3980, (0x3000 + 0xba0)))));
     func_ov017_021c2688((unsigned char*)(*(void**)(resourcesBase + R(0x3988, (0x3000 + 0xba8)))));
     func_ov017_021c2744((Struct_ov017_021adcb0*)(*(void**)(resourcesBase + R(0x398c, (0x3000 + 0xbac)))));

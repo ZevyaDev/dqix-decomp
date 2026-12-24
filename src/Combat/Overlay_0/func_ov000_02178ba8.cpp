@@ -52,7 +52,7 @@ extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
 extern "C" TextWindow_0205d0e0* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" void func_ov000_02178d28(Struct_ov000_02178ba8_3* arg0, Struct_ov000_02178ba8_2* arg1);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_02178ba8_2* panel, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_02178f28(Struct_ov000_02178ba8_3* arg0, Struct_ov000_02178ba8_2* arg1, void* arg2);
+extern "C" void BuildSpellListText_ov000_02178f28(Struct_ov000_02178ba8_3* battleUI, Struct_ov000_02178ba8_2* panel, void* buffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(TextWindowManager_0205d81c* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov000_02178ba8(Struct_ov000_02178ba8_3* arg0, Struct_ov
     }
     void* var4 = GetMessageWindow_020421a0()->unknown_5c_;
     memset(var4, 0, REGION_OFFSET_1);
-    func_ov000_02178f28(arg0, arg1, var4);
+    BuildSpellListText_ov000_02178f28(arg0, arg1, var4);
 #if defined(jpn)
     OpenTextWindow_0205d304(var2, var4, 0, 0, var3, 1, 0);
 #else

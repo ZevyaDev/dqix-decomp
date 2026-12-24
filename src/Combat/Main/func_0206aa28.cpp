@@ -34,11 +34,11 @@ struct FontGlyph_0204254c {
     signed char unknown_5_6_ : 2;
     char unknown_6_[2];
 };
-extern "C" int func_0206ac6c(void*, void*);
-extern "C" int func_0206abf8(void*, void*);
+extern "C" int IsControlCode_0206ac6c(void*, void*);
+extern "C" int GetControlCodeParamCount_0206abf8(void*, void*);
 extern "C" bool func_02067a9c(void*, void*);
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
-extern "C" char* func_0206ac94(void*, unsigned short, char*);
+extern "C" char* FindControlCode_0206ac94(void*, unsigned short, char*);
 extern "C" void func_0206ad74(void*);
 #endif
 
@@ -97,8 +97,8 @@ extern "C" ARM void func_0206aa28(char* arg0) {
     for (;;) {
         if (!*var0) break;
         int var5 = 0;
-        if (func_0206ac6c(arg0, var0)) {
-            int var6 = func_0206abf8(arg0, var0) + 1;
+        if (IsControlCode_0206ac6c(arg0, var0)) {
+            int var6 = GetControlCodeParamCount_0206abf8(arg0, var0) + 1;
             var5 = var6 * 2;
             memcpy(var1, var0, var5);
             var1 += var6 * 2;
@@ -108,7 +108,7 @@ extern "C" ARM void func_0206aa28(char* arg0) {
             *(int*)(arg0 + 0x998) = 0;
             break;
         }
-        if (func_0206ac6c(arg0, var0)) {
+        if (IsControlCode_0206ac6c(arg0, var0)) {
             if (func_02067a9c(arg0, var0)) {
                 if (var2) {
                     *(Type_0206aa28**)(arg0 + Enum_0206aa28_88) = var0;
@@ -125,7 +125,7 @@ extern "C" ARM void func_0206aa28(char* arg0) {
             var0 += var5;
             if ((var8 & 0xffe0) == 0xffe0) {
                 var8 = (unsigned short)(var8 ^ 0xffe0) + 0xffd0;
-                var0 = func_0206ac94(arg0, var8, *(Type_0206aa28**)(arg0 + Enum_0206aa28_72));
+                var0 = FindControlCode_0206ac94(arg0, var8, *(Type_0206aa28**)(arg0 + Enum_0206aa28_72));
                 if (!var0) {
                     unsigned char var9 = *(unsigned char*)(arg0 + 0x19cc);
                     ResetMessageWindow_02043204(arg0);

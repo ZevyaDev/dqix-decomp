@@ -179,7 +179,7 @@ extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void func_020c54a4(int arg0, unsigned int arg1, unsigned int arg2, unsigned short arg3);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void func_020c555c(int arg0);
 extern "C" void SetEquipMenuState_ov023_021e33a0(char* equipMenu, signed char state);
@@ -190,7 +190,7 @@ void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int i
 void func_ov005_02153ba4(void* arg0);
 void func_ov005_02153954(void* arg0, SafeAllocator* arg1, void* arg2);
 void func_ov004_02154da8(void* arg0, void* arg1, unsigned int arg2);
-void func_ov005_02153b20(void* arg0);
+void InitEquipMenuUITextureArenas_ov005_02153b20(void* equipMenuUI);
 int LoadEquipMenuUI_ov005_0215436c(void* equipMenuUI);
 void func_ov005_0215a960(void* arg0);
 void func_ov005_0215ae7c(void* arg0);
@@ -319,7 +319,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             ((TextureArena*)(equipMenu->messageTextureArena_474_))->Initialize(0x4000, 0x40);
             ((TextureArena*)((TextureVRAMArea_0203d028*)equipMenu->messageTextureArena_474_))->Reset();
             if (equipMenu->mode_4e5_ == 3 && equipMenu->pEquipMenuUI_0_ != NULL)
-                func_ov005_02153b20(equipMenu->pEquipMenuUI_0_);
+                InitEquipMenuUITextureArenas_ov005_02153b20(equipMenu->pEquipMenuUI_0_);
 
             ((TextureArena*)(equipMenu->unknown_404_))->Initialize(0, 0);
             ((TextureArena*)((TextureVRAMArea_0203d028*)equipMenu->unknown_404_))->Reset();
@@ -431,7 +431,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             if (layoutFileData != NULL)
             {
                 equipMenu->layoutAllocator_7c_.Reset();
-                func_ov023_021e20c0(equipMenu->layout_d4_);
+                ResetLayout_ov023_021e20c0(equipMenu->layout_d4_);
                 LoadLayout_ov023_021e20f0(equipMenu->layout_d4_, &equipMenu->layoutAllocator_7c_, layoutFileData, layoutFileSize);
                 func_ov023_021e3d3c(equipMenu->layout_d4_, 1, 1);
             }

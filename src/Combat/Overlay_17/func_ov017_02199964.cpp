@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov017_02199964
-extern "C" ARM void func_ov017_02199964(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    volatile unsigned short* var0 = (volatile unsigned short*)0x400000a;
-    unsigned short var1 = (*var0 & 0x43) | (arg0 << 14) | (arg1 << 7) | (arg2 << 8) | (arg3 << 2) | (arg4 << 13);
-    *var0 = var1;
+// USA: SetBG1Control_ov017_02199964
+extern "C" ARM void SetBG1Control_ov017_02199964(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot) {
+    volatile unsigned short* controlRegister = (volatile unsigned short*)0x400000a;
+    unsigned short newValue = (*controlRegister & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (characterBase << 2) | (extPaletteSlot << 13);
+    *controlRegister = newValue;
 }

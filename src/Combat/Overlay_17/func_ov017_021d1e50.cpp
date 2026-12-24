@@ -36,7 +36,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void SetZoneEntry_0200fcfc(void*, const void*);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
-extern "C" void func_ov017_021a65c4(void*, unsigned char, int);
+extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void*, unsigned char, int);
 
 // USA: func_ov017_021d1e50
 extern "C" ARM void func_ov017_021d1e50(int arg0, Struct_ov017_021cd748_6* arg1, GameState* arg2, GameResources* arg3, LocalWireless_0202c1a4* arg4) {
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov017_021d1e50(int arg0, Struct_ov017_021cd748_6* arg1,
             unsigned char* var8 = (unsigned char*)arg3->unknown_ptr_array_36fc[4];
             ResetZoneLoadTask_ov017_0219e310(var8, 0);
             AppendToQueue_020469b4(var4, (QueueNode_0201bdac*)var8);
-            if (var1) func_ov017_021a65c4(arg3, 1, 0);
+            if (var1) QueueArrivalEffectTask_ov017_021a65c4(arg3, 1, 0);
         } else if (arg1->unknown_6_) {
             var0->unknown_61_ = 1;
             var0->unknown_0_ = arg1->unknown_6_;
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov017_021d1e50(int arg0, Struct_ov017_021cd748_6* arg1,
             unsigned char* var10 = (unsigned char*)arg3->unknown_ptr_array_36fc[4];
             ResetZoneLoadTask_ov017_0219e310(var10, 0);
             AppendToQueue_020469b4(var4, (QueueNode_0201bdac*)var10);
-            func_ov017_021a65c4(arg3, var1, 0);
+            QueueArrivalEffectTask_ov017_021a65c4(arg3, var1, 0);
         }
     }
 }

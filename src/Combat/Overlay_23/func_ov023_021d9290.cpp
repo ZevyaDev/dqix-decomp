@@ -128,7 +128,7 @@ extern "C" void* func_ov023_021d994c(void*, int);
 extern "C" int AppendText_02042058(char*, const char*);
 extern "C" void ClearMessageParams_02046380(int);
 extern "C" ARM void InitPartyMemberNoun_020e4bf4(void*, int);
-extern "C" int func_020426a4(int, int);
+extern "C" int GetNumberTextWidth_020426a4(int, int);
 struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0*, int, int);
 extern "C" void func_02046608(int, int, void*, void*, int, int, unsigned char);
@@ -188,7 +188,7 @@ extern "C" ARM void func_ov023_021d9290(char* arg0, char* arg1, unsigned char ar
                 var18.unknown_0_ = var19;
                 var18.unknown_4_ = var19;
                 *(void**)(var1 + 0x10) = &var18;
-                int var20 = func_020426a4(8, var0->unknown_dc_[var12]);
+                int var20 = GetNumberTextWidth_020426a4(8, var0->unknown_dc_[var12]);
                 sprintf(var16, var11, 0x94 - var20);
                 SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, 1, var0->unknown_dc_[var12]);
                 func_02046608(var1, 0xa, var16, var15, 0x100, 0, 0);

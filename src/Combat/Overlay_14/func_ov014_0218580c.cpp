@@ -87,7 +87,7 @@ extern Struct_ov014_02189800 data_ov014_02189800;
 extern char data_ov014_02189692[];
 extern char data_ov014_021896a7[];
 
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" int LoadLayout_ov023_021e20f0(void* layout, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 extern "C" Struct_ov006_0215b7e8* func_ov014_021842a0(void* arg0, short arg1);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
@@ -118,7 +118,7 @@ extern "C" ARM void func_ov014_0218580c(Struct_ov014_02184dcc* arg0) {
     }
 
     if (arg0->unknown_7d_ == 1) {
-        func_ov023_021e20c0(arg0->unknown_58_);
+        ResetLayout_ov023_021e20c0(arg0->unknown_58_);
         arg0->unknown_6c_ = var0->QueueLoadFile(data_ov014_02189692, NULL);
         arg0->unknown_7d_++;
     }

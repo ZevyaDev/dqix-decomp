@@ -116,7 +116,7 @@ extern "C" void func_ov000_02163b40(void* arg0);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" void func_02046968(Struct_02046968* arg0);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_02039830(void* arg0);
+extern "C" void ApplyPlayerControlRequest_02039830(void* object);
 extern "C" void func_0205ce94(unsigned char* arg0);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
@@ -232,7 +232,7 @@ extern "C" ARM void func_ov017_021af66c(Struct_ov017_021af66c_4* arg0, void* arg
         GameObject* var17 = var0->GetUnknownGameObject();
         if (var17 != 0) {
             EnablePlayerControl_020397c0(var17);
-            func_02039830(var17);
+            ApplyPlayerControlRequest_02039830(var17);
         }
     }
     func_0205ce94(arg0->choiceList_48_);

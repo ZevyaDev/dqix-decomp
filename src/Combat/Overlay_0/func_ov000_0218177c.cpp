@@ -25,39 +25,39 @@ static inline int inline_ov000_0218177c(int arg0) {
     return arg0 >= 0xc0 && arg0 <= 0xc7;
 }
 
-// USA: func_ov000_0218177c
-extern "C" ARM int func_ov000_0218177c(void* arg0, void* arg1, int arg2, int arg3, int* arg4) {
-    short var0[12];
-    int var1;
-    if (arg2) {
-        ActionActor_ov000_02160094* var2 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, 0);
-        if (var2 == 0) {
+// USA: CollectActionSideCombatantIndices_ov000_0218177c
+extern "C" ARM int CollectActionSideCombatantIndices_ov000_0218177c(void* battle, void* action, int isFromActor, int isSameSide, int* outIndices) {
+    short indices[12];
+    int combatantIndex;
+    if (isFromActor) {
+        ActionActor_ov000_02160094* actor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
+        if (actor == 0) {
             return 0;
         }
-        var1 = var2->combatantIndex_20_;
+        combatantIndex = actor->combatantIndex_20_;
     } else {
-        ActionTarget_ov000_021600f8* var3 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)arg1, 0);
-        if (var3 == 0) {
+        ActionTarget_ov000_021600f8* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, 0);
+        if (target == 0) {
             return 0;
         }
-        var1 = var3->unknown_e_;
+        combatantIndex = target->unknown_e_;
     }
-    int var4 = 0;
-    if (arg3) {
-        if (inline_ov000_02156cc4_2(var1)) {
-            var4 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var0, 12, 0);
-        } else if (inline_ov000_0218177c(var1)) {
-            var4 = CollectAllEnemyCombatantIndices_ov000_0215ec1c(arg0, var0, 12, 0);
+    int count = 0;
+    if (isSameSide) {
+        if (inline_ov000_02156cc4_2(combatantIndex)) {
+            count = CollectPartyCombatantIndices_ov000_0215e9fc(battle, indices, 12, 0);
+        } else if (inline_ov000_0218177c(combatantIndex)) {
+            count = CollectAllEnemyCombatantIndices_ov000_0215ec1c(battle, indices, 12, 0);
         }
     } else {
-        if (inline_ov000_02156cc4_2(var1)) {
-            var4 = CollectAllEnemyCombatantIndices_ov000_0215ec1c(arg0, var0, 12, 0);
-        } else if (inline_ov000_0218177c(var1)) {
-            var4 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var0, 12, 0);
+        if (inline_ov000_02156cc4_2(combatantIndex)) {
+            count = CollectAllEnemyCombatantIndices_ov000_0215ec1c(battle, indices, 12, 0);
+        } else if (inline_ov000_0218177c(combatantIndex)) {
+            count = CollectPartyCombatantIndices_ov000_0215e9fc(battle, indices, 12, 0);
         }
     }
-    for (int var5 = 0; var5 < var4; var5++) {
-        arg4[var5] = var0[var5];
+    for (int i = 0; i < count; i++) {
+        outIndices[i] = indices[i];
     }
-    return var4;
+    return count;
 }

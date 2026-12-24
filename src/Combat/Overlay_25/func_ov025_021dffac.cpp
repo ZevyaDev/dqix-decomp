@@ -28,7 +28,7 @@ extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
 extern "C" void SetCombatantDestinationCell_020493b8(unsigned char*, unsigned char);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 extern "C" void func_02049400(unsigned char*, unsigned char);
-extern "C" int func_ov025_021e1540(int);
+extern "C" int FindNearestCell_ov025_021e1540(int);
 extern "C" Struct_ov025_021dffac_7* func_ov025_021e1010(unsigned char*, int, int);
 extern "C" void func_ov025_021e110c(unsigned char*, Struct_ov025_021dffac_7*, int);
 extern "C" int func_02048bd0(unsigned char*);
@@ -76,7 +76,7 @@ extern "C" ARM int func_ov025_021dffac(Struct_ov025_021dffac_5* arg0) {
         GameObject* var13 = var6[var12].pCombatant_8_;
         int var14 = GetCombatantCell_020493a4((unsigned char*)var13);
         if (var14 == GetCombatantReservedCell_020493ec((unsigned char*)var13))
-            SetCombatantCell_02049390((unsigned char*)var13, (unsigned char)func_ov025_021e1540(var13->obj3D_.unknown_4_));
+            SetCombatantCell_02049390((unsigned char*)var13, (unsigned char)FindNearestCell_ov025_021e1540(var13->obj3D_.unknown_4_));
     }
     var2 = 0;
     if (var3->unknown_10_) var2 = var3->unknown_10_->unknown_20_;

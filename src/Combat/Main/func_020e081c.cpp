@@ -51,7 +51,7 @@ extern "C" char* func_0203bd08();
 extern "C" char* GetBGVRAMManager_0203b628();
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc*, int);
 extern "C" void func_02021428(void*, int);
-extern "C" void func_020209d0(void* arg0);
+extern "C" void SetUpSubScreenBackgrounds_020209d0(void* arg0);
 extern "C" void func_0203b66c(char*);
 extern "C" void ResetOAMManager_0203bd24(char*);
 extern "C" void* GetSpriteTextManager_0203bd14();
@@ -84,7 +84,7 @@ extern "C" ARM void func_020e081c(char* arg0) {
     if (*(signed char*)(arg0 + Enum_020e081c_2498) == 0) {
         SetSubScreenFadeInHeld_020213fc((Struct_020213fc*)arg0, 0);
         func_02021428(arg0, 0x19);
-        func_020209d0(arg0);
+        SetUpSubScreenBackgrounds_020209d0(arg0);
         var4->Reset();
         func_0203b66c(var3);
         ResetOAMManager_0203bd24(var2);

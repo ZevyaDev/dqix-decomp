@@ -193,7 +193,7 @@ extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 
 struct TextureVRAMArea_0203d028;
-extern "C" void func_02072d58(int arg0, char* arg1, char* arg2);
+extern "C" void FormatPartyMemberAnimationNames_02072d58(int memberIndex, char* animationName, char* extraAnimationName);
 struct PartyMember_0205faf4_11;
 extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMember);
 
@@ -215,7 +215,7 @@ extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalF
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" void LinkPartyFollowers_ov017_021907dc(int gameResources, int leaderIndex, int resumeFollowing, int updatePlayerControl, int clearFollowTrails);
 
-extern "C" void* func_020e3580(void);
+extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int func_020e37e8(unsigned char* arg0);
 extern "C" void func_020e3798(unsigned char* arg0);
 
@@ -525,7 +525,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
                         partyMemberBase->obj3D_.RemoveAllAnimationPackages();
                         ((SafeAllocator*)(modelMemory + 0x52c))->Reset();
                         ((SafeAllocator*)(modelMemory + 0x540))->Reset();
-                        func_02072d58(i, animationName, extraAnimationName);
+                        FormatPartyMemberAnimationNames_02072d58(i, animationName, extraAnimationName);
 
                         if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)partyMemberBase)) {
                             partyMemberBase->obj3D_.Destroy();
@@ -665,7 +665,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     *(unsigned short*)((char*)GetZoneEntry_0200fd0c(gameState) + 0x1e) = *(int*)(*(unsigned char**)(battleScene + Enum_ov000_021688dc_672) + 0xc);
 
     if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-        unsigned char* var67 = (unsigned char*)func_020e3580();
+        unsigned char* var67 = (unsigned char*)GetJoinLock_020e3580();
         if (func_020e37e8(var67)) {
             func_020e3798(var67);
         }

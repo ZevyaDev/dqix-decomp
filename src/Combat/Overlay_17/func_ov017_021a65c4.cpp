@@ -14,16 +14,16 @@ static const int kList=0x4ec, kNode=0x96c;
 static const int kList=0x6fc, kNode=0xb8c;
 #endif
 
-// USA: func_ov017_021a65c4
-extern "C" ARM void func_ov017_021a65c4(void* arg0, unsigned char arg1, int arg2) {
-	GameResources* var0 = GetGameResources();
-	char* var1 = (char*)var0 + 0x3000;
-	Queue_0201bdac_2* var2 = *(Queue_0201bdac_2**)(var1 + kList);
-	Struct_ov017_021a65c4* var3 = *(Struct_ov017_021a65c4**)(var1 + kNode);
-	func_ov017_021a6608(var3);
-	*((unsigned char*)var3 + 0xc) = arg1;
-	if (arg2 != 0) {
-		*((unsigned char*)var3 + 0xb) = 1;
+// USA: QueueArrivalEffectTask_ov017_021a65c4
+extern "C" ARM void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept) {
+	GameResources* resources = GetGameResources();
+	char* gameResourcesBytes = (char*)resources + 0x3000;
+	Queue_0201bdac_2* queue = *(Queue_0201bdac_2**)(gameResourcesBytes + kList);
+	Struct_ov017_021a65c4* task = *(Struct_ov017_021a65c4**)(gameResourcesBytes + kNode);
+	func_ov017_021a6608(task);
+	*((unsigned char*)task + 0xc) = arrivalKind;
+	if (isBattleManagerKept != 0) {
+		*((unsigned char*)task + 0xb) = 1;
 	}
-	AppendToQueue_020469b4(var2, (QueueNode_0201bdac*)var3);
+	AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)task);
 }

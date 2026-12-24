@@ -135,7 +135,7 @@ float CalculateTensionBonus(int tension, int level);
 struct Struct_ov024_021e6a90_7;
 extern "C" int func_ov024_021ea7fc(void*, Struct_ov024_021e6a90_7*, int);
 struct Random;
-extern "C" float func_02074838(int, int, Random*);
+extern "C" float RollCriticalDamage_02074838(int, int, Random*);
 extern "C" float GetAttributeSusceptibility_ov000_02156b38(struct Struct_ov024_021e6a90_4* battle, int combatantIndex, int attribute);
 extern "C" int func_02085748(unsigned char* arg0);
 struct Struct_020886b0;
@@ -152,10 +152,10 @@ struct ModifiableCombatStats_02088660;
 extern "C" int HasFource_02088660(ModifiableCombatStats_02088660*);
 extern "C" float func_02085968(char*);
 extern "C" float func_02085818(unsigned char* arg0);
-extern "C" float func_02085a10(char*);
+extern "C" float GetWeaponBugDamageMultiplier_02085a10(char*);
 struct Struct_02085a48;
 extern "C" float func_02085a48(Struct_02085a48*);
-extern "C" float func_020859d8(char*);
+extern "C" float GetWeaponPlantDamageMultiplier_020859d8(char*);
 extern "C" float func_020859a0(char*);
 extern "C" float func_02085930(char*);
 extern "C" float func_02085850(unsigned char* arg0);
@@ -275,7 +275,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
             }
         }
         damage = 1.2f * damage;
-        float criticalDamage = func_02074838((short)criticalBase, isAttackStatUsed, (Random*)actionRunner->pBattle_10_);
+        float criticalDamage = RollCriticalDamage_02074838((short)criticalBase, isAttackStatUsed, (Random*)actionRunner->pBattle_10_);
         if (damage < criticalDamage) {
             damage = criticalDamage;
         }
@@ -361,13 +361,13 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
                 damage = damage * func_02085818(attacker->pPartyMemberData_150_);
             }
             if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 3, 0)) {
-                damage = damage * func_02085a10((char*)attacker->pPartyMemberData_150_);
+                damage = damage * GetWeaponBugDamageMultiplier_02085a10((char*)attacker->pPartyMemberData_150_);
             }
             if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 4, 0)) {
                 damage = damage * func_02085a48((Struct_02085a48*)attacker->pPartyMemberData_150_);
             }
             if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 5, 0)) {
-                damage = damage * func_020859d8((char*)attacker->pPartyMemberData_150_);
+                damage = damage * GetWeaponPlantDamageMultiplier_020859d8((char*)attacker->pPartyMemberData_150_);
             }
             if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 6, 0)) {
                 damage = damage * func_020859a0((char*)attacker->pPartyMemberData_150_);

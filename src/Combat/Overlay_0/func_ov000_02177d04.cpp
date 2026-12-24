@@ -7,7 +7,7 @@ struct PartyMember_02054000;
 
 struct Struct_ov000_02177d04 {
     int unknown_0_;
-    const char* unknown_4_;
+    const char* pName_4_;
 };
 
 extern "C" void* GetParty_02010828(GameState* gameState);
@@ -25,49 +25,49 @@ extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-// USA: func_ov000_02177d04
-extern "C" ARM void func_ov000_02177d04(char* arg0, char* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char var1 = *((unsigned char*)GetParty_02010828(var0) + 0xf7c);
-    const char* var2 = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString(0));
+// USA: BuildPartyMemberWeaponListText_ov000_02177d04
+extern "C" ARM void BuildPartyMemberWeaponListText_ov000_02177d04(char* battleUI, char* buffer) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char memberCount = *((unsigned char*)GetParty_02010828(gameState) + 0xf7c);
+    const char* separatorText = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0));
 #if defined(jpn)
-    signed char var3 = *(signed char*)(arg0 + 0x1f00 + 0xa3);
+    signed char cursorIndex = *(signed char*)(battleUI + 0x1f00 + 0xa3);
 #else
-    signed char var3 = *(signed char*)(arg0 + 0x1d00 + 0x6b);
+    signed char cursorIndex = *(signed char*)(battleUI + 0x1d00 + 0x6b);
 #endif
 
-    if (func_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg1, var3, 8, 5, 5, 5);
+    if (func_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var3);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    for (unsigned char var4 = 0; var4 < var1; var4++) {
-        signed char var5 = *(signed char*)(arg0 + 0x70 + var4);
-        void* var6 = FindPartyMemberPanel_ov000_02161318(arg0, var5);
-        if (var6 == 0) {
+    for (unsigned char i = 0; i < memberCount; i++) {
+        signed char memberIndex = *(signed char*)(battleUI + 0x70 + i);
+        void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+        if (panel == 0) {
             continue;
         }
-        GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var0, var5);
-        if (var7 == 0) {
+        GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+        if (partyMember == 0) {
             continue;
         }
-        AppendHPColorTag_02041dd0(arg1, GetHPLevel_ov000_02170c7c(var6));
-        AppendMenuEntry_02041b70(arg1, var4, var7->baseStats_->unk);
-        AppendXPositionTag_02041a28(arg1, 0x46);
-        AppendHPColorTag_02041dd0(arg1, 0);
-        Struct_ov000_02177d04* var8 = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)var7);
-        if (var8 != 0) {
+        AppendHPColorTag_02041dd0(buffer, GetHPLevel_ov000_02170c7c(panel));
+        AppendMenuEntry_02041b70(buffer, i, partyMember->baseStats_->unk);
+        AppendXPositionTag_02041a28(buffer, 0x46);
+        AppendHPColorTag_02041dd0(buffer, 0);
+        Struct_ov000_02177d04* weaponItemData = GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)partyMember);
+        if (weaponItemData != 0) {
 #if defined(jpn)
-            AppendText_02042058(arg1, var8->unknown_4_);
+            AppendText_02042058(buffer, weaponItemData->pName_4_);
 #else
-            char var9[0x100];
-            __clear(var9, 0x100);
-            CopyCapitalizedText_0206819c(var8->unknown_4_, var9, 0);
-            AppendText_02042058(arg1, var9);
+            char textBuffer[0x100];
+            __clear(textBuffer, 0x100);
+            CopyCapitalizedText_0206819c(weaponItemData->pName_4_, textBuffer, 0);
+            AppendText_02042058(buffer, textBuffer);
 #endif
         }
-        if (var4 != var1 - 1) {
-            AppendText_02042058(arg1, var2);
+        if (i != memberCount - 1) {
+            AppendText_02042058(buffer, separatorText);
         }
     }
 }

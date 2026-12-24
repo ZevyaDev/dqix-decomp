@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/MessageGlyphSlot.h"
 
-extern "C" void func_020419f4(int arg0, int arg1);
+extern "C" void WriteTexCoords_020419f4(int x, int y);
 
 extern int gMessageGlyphPaletteAddress_021077fc;
 
@@ -70,13 +70,13 @@ extern "C" ARM void func_020417b0(Struct_0204166c* arg0, int arg1, Struct_020417
         var3 = (16.0f - var2) / 16.0f;
     }
     int var4 = var2 << 12;
-    func_020419f4(0, var4);
+    WriteTexCoords_020419f4(0, var4);
     inline_020417b0_3(0, (int)(4096.0f * var3), 0);
-    func_020419f4(0x10000, var4);
+    WriteTexCoords_020419f4(0x10000, var4);
     inline_020417b0_3(0x1000, (int)(4096.0f * var3), 0);
-    func_020419f4(0x10000, 0x10000);
+    WriteTexCoords_020419f4(0x10000, 0x10000);
     inline_020417b0_3(0x1000, 0, 0);
-    func_020419f4(0, 0x10000);
+    WriteTexCoords_020419f4(0, 0x10000);
     inline_020417b0_3(0, 0, 0);
 
     *(volatile unsigned int*)0x04000504 = 0;

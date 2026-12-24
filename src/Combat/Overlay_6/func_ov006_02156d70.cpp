@@ -118,7 +118,7 @@ struct Struct_ov006_02156d70_2 {
     Struct_ov006_02156d70 unknown_44_;
 };
 
-extern "C" void func_020dbdc0(EffectLoader_020dbd9c* arg0);
+extern "C" void UpdateEffectLoader_020dbdc0(EffectLoader_020dbd9c* effectLoader);
 extern "C" void InitEffectParams_02078484(EffectParams_02078398_2* params);
 extern "C" void func_020dbfa4(Struct_020dbfa4* arg0, int arg1);
 
@@ -127,7 +127,7 @@ extern char data_ov006_02160092[];
 
 // USA: func_ov006_02156d70
 extern "C" ARM void func_ov006_02156d70(Struct_ov006_02154614* arg0) {
-    func_020dbdc0(&arg0->unknown_12a0_);
+    UpdateEffectLoader_020dbdc0(&arg0->unknown_12a0_);
     if (arg0->unknown_12a0_.isPlaying_14_ == 0 && arg0->unknown_12bc_ != 0) {
         Struct_ov006_02156d70_2 var0;
         InitEffectParams_02078484((EffectParams_02078398_2*)&var0);

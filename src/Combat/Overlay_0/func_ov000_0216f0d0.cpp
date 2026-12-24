@@ -5,34 +5,34 @@ extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
 struct Struct_ov000_0216f0d0 {
     char unknown_0_[0x70];
-    Vector3i unknown_70_;
+    Vector3i orbit_70_;
     char unknown_7c_[0x264 - 0x7c];
-    Vector3i unknown_264_;
-    int unknown_270_;
+    Vector3i targetOrbit_264_;
+    int easingDamping_270_;
 };
 
-// USA: func_ov000_0216f0d0
-extern "C" ARM void func_ov000_0216f0d0(Struct_ov000_0216f0d0* arg0) {
-    if (arg0->unknown_270_ <= 0) {
+// USA: UpdateCameraOrbitEasing_ov000_0216f0d0
+extern "C" ARM void UpdateCameraOrbitEasing_ov000_0216f0d0(Struct_ov000_0216f0d0* camera) {
+    if (camera->easingDamping_270_ <= 0) {
         return;
     }
-    Vector3i var0 = arg0->unknown_70_;
-    fix32_t var1 = fix32SignedAngleDistance(var0.x, arg0->unknown_264_.x);
-    fix32_t var2 = arg0->unknown_264_.y - var0.y;
-    fix32_t var3 = arg0->unknown_264_.z - var0.z;
-    if (fix32abs(var1) < 0x28 && fix32abs(var2) < 0x28 && fix32abs(var3) < 0x28) {
-        var0 = arg0->unknown_264_;
-        arg0->unknown_270_ = 0;
+    Vector3i orbit = camera->orbit_70_;
+    fix32_t yawDifference = fix32SignedAngleDistance(orbit.x, camera->targetOrbit_264_.x);
+    fix32_t heightDifference = camera->targetOrbit_264_.y - orbit.y;
+    fix32_t distanceDifference = camera->targetOrbit_264_.z - orbit.z;
+    if (fix32abs(yawDifference) < 0x28 && fix32abs(heightDifference) < 0x28 && fix32abs(distanceDifference) < 0x28) {
+        orbit = camera->targetOrbit_264_;
+        camera->easingDamping_270_ = 0;
     } else {
-        fix32_t var4 = 0x1000 - arg0->unknown_270_;
-        var1 = FIX32_MULTIPLY(var1, var4);
-        var0.x = fix32ReduceAngle0To2Pi(var0.x + var1);
-        var2 = FIX32_MULTIPLY(var2, var4);
-        var0.y += var2;
-        var3 = FIX32_MULTIPLY(var3, var4);
-        var0.z += var3;
+        fix32_t stepFraction = 0x1000 - camera->easingDamping_270_;
+        yawDifference = FIX32_MULTIPLY(yawDifference, stepFraction);
+        orbit.x = fix32ReduceAngle0To2Pi(orbit.x + yawDifference);
+        heightDifference = FIX32_MULTIPLY(heightDifference, stepFraction);
+        orbit.y += heightDifference;
+        distanceDifference = FIX32_MULTIPLY(distanceDifference, stepFraction);
+        orbit.z += distanceDifference;
     }
-    SetCameraOrbitFromArray_0202e694(arg0, (int*)&var0);
+    SetCameraOrbitFromArray_0202e694(camera, (int*)&orbit);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

@@ -284,7 +284,7 @@ extern "C" int func_020d2ff0(const char*);
 extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" struct Struct_ov004_0215f0c0_10* FindMenuObject_ov004_0215e47c(void* menu, int id);
 extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
-extern "C" struct Struct_ov004_0215f0c0_8* func_ov004_0215e438(void* arg0, int arg1);
+extern "C" struct Struct_ov004_0215f0c0_8* GetSpriteSetMetatile_ov004_0215e438(void* spriteSet, int metatileIndex);
 extern "C" int GetHaloObject_ov017_021bdbcc(void* gameResources);
 extern "C" void* GetWindowTile_020421b0(int tileIndex);
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
@@ -332,7 +332,7 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
             if (memberIndex >= 0) {
                 struct Struct_ov004_0215f0c0_4* iconMember = (struct Struct_ov004_0215f0c0_4*)GameState::GetInstance()->GetPartyMemberByIndex(memberIndex);
                 if (spriteSet != 0 && iconMember != 0) {
-                    struct Struct_ov004_0215f0c0_8* metatile = func_ov004_0215e438(spriteSet, 0);
+                    struct Struct_ov004_0215f0c0_8* metatile = GetSpriteSetMetatile_ov004_0215e438(spriteSet, 0);
                     struct Struct_ov004_0215f0c0_7* oamEntry;
                     if (metatile != 0 && (oamEntry = metatile->pOAMEntries_8_) != 0) {
                         vocation = iconMember->pPartyMemberData_150_->vocation_950_;
@@ -813,7 +813,7 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
         void* spriteSetObject = FindMenuObjectById_ov023_021f6880(objectList, 0x1f4);
         if (vocationIcon != 0 && spriteSetObject != 0) {
             vocationIcon->firstOBJIndex_24_ = 0x7e;
-            unsigned short* metatileOAMCount = (unsigned short*)func_ov004_0215e438(GetMenuObjectSpriteSet_ov023_021fad18(spriteSetObject), vocationIcon->metatileIndex_22_);
+            unsigned short* metatileOAMCount = (unsigned short*)GetSpriteSetMetatile_ov004_0215e438(GetMenuObjectSpriteSet_ov023_021fad18(spriteSetObject), vocationIcon->metatileIndex_22_);
             ReserveOBJIndices_ov023_021f6bec(objectList, 0, vocationIcon->firstOBJIndex_24_, *metatileOAMCount);
         }
     }

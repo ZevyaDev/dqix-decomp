@@ -6,7 +6,7 @@
 
 struct StringTable_0201099c_14;
 extern "C" void* func_020df828(void* arg0);
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 struct Sprite_02043368_2;
 extern "C" void func_ov023_021db0d4(void* arg0, int arg1);
 extern "C" void ClearItemInfoPanelTexts_ov023_021dce88(void* panel);
@@ -80,7 +80,7 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
 
     *(int*)(panelBytes + 0xc4) = 0;
     *(int*)(panelBytes + 0xc8) = 0;
-    func_ov023_021e20c0(panelBytes + 0xcc);
+    ResetLayout_ov023_021e20c0(panelBytes + 0xcc);
 
     *(unsigned char*)(panelBytes + Enum_ov023_021dc134_296) = 0;
     *(unsigned char*)(panelBytes + Enum_ov023_021dc134_297) = 0;

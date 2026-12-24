@@ -34,7 +34,7 @@ extern "C" unsigned int func_ov029_021d8e1c(void* arg0, void* arg1, int arg2);
 extern "C" unsigned int func_ov029_021d8f0c(void* arg0, void* arg1, int arg2);
 extern "C" unsigned int func_ov029_021d8ffc(void* arg0, void* arg1, int arg2);
 void PopulateOv33BackgroundLoader(void* buffer, unsigned int size, int count);
-extern "C" void func_020dc034();
+extern "C" void InitVRAMStaging_020dc034();
 extern "C" Struct_02000c9c_18* func_020daf90();
 extern "C" void func_020dafd4();
 extern "C" void func_020db0f0(Struct_02000c9c_18* arg0);
@@ -60,7 +60,7 @@ extern "C" void func_02099cb8(char* arg0);
 extern "C" int GetRequestedMovie_020115a8(GameState_02000c9c_12* gameState);
 extern "C" void SetRequestedMovie_020115b4(Struct_02000c9c_13* gameState, unsigned char movie);
 extern "C" void ClearRequestedMovie_020115c0(Struct_02000c9c_14* gameState);
-extern "C" void func_020d6cb4();
+extern "C" void RunGame_020d6cb4();
 extern "C" void CloseSoundEffectArchive_0205e8d4(void* manager);
 extern "C" void CloseSoundArchive_0203a950(void* manager);
 void InitializeActiveAlarmList();
@@ -214,7 +214,7 @@ inline void inline_02000c9c_4(GameState* arg0) {
 #define RUNOV17() \
     do { \
         LoadOverlay_020a1940(&OVERLAY_17_ID); \
-        func_020d6cb4(); \
+        RunGame_020d6cb4(); \
         UnloadOverlay_020a1bb4(&OVERLAY_17_ID); \
     } while (0)
 
@@ -241,7 +241,7 @@ extern "C" ARM void main() {
     }
     UnloadOverlay_020a1bb4(&OVERLAY_29_ID);
     LoadOverlay_020a1940(&OVERLAY_32_ID);
-    func_020dc034();
+    InitVRAMStaging_020dc034();
     Struct_02000c9c_18* var2 = func_020daf90();
     func_020dafd4();
     func_020db0f0(var2);

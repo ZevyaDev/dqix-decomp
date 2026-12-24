@@ -12,7 +12,7 @@ extern "C" void InitTextWindow_0204c684(char* textWindow);
 struct TextWindowManager_0205cfd4;
 extern "C" void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4* windowManager);
 
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 
 #if defined(jpn)
 struct Sprite_02043368_2;
@@ -61,5 +61,5 @@ extern "C" ARM void func_ov003_0216e02c(char* arg0, SafeAllocator* arg1) {
         InitTextWindow_0204c684(*(char**)(arg0 + 0x44) + var4 * 0xe0);
     }
 
-    func_ov023_021e20c0(*(void**)(arg0 + 0xd4));
+    ResetLayout_ov023_021e20c0(*(void**)(arg0 + 0xd4));
 }

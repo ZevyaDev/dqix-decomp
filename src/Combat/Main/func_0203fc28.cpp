@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_0203fc28
-extern "C" ARM void func_0203fc28(int arg0, int arg1) {
+// USA: WriteTexCoords_0203fc28
+extern "C" ARM void WriteTexCoords_0203fc28(int x, int y) {
     *(volatile unsigned int*)0x4000488 =
-        (unsigned short)(short)(arg0 >> 8) | ((unsigned short)(short)(arg1 >> 8) << 16);
+        (unsigned short)(short)(x >> 8) | ((unsigned short)(short)(y >> 8) << 16);
 }

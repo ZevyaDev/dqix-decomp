@@ -23,10 +23,10 @@ extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* resourcesBase);
 
 extern "C" int LoadToMainBG1CharacterData(int arg0, int arg1, unsigned int arg2);
 
-extern "C" int func_ov017_02199964(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" int func_ov017_02199998(int arg0);
-extern "C" int func_ov017_021999b4(int arg0, int arg1, int arg2, int arg3);
-extern "C" int func_ov017_021999e0(int arg0);
+extern "C" int SetBG1Control_ov017_02199964(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
+extern "C" int SetBG1Priority_ov017_02199998(int to);
+extern "C" int SetBG2Control_ov017_021999b4(int screenSize, int colorMode, int screenBase, int characterBase);
+extern "C" int SetBG2Priority_ov017_021999e0(int to);
 
 struct Struct_ov017_02199780 {
 	unsigned short unknown_0_0_ : 2;
@@ -77,16 +77,16 @@ extern "C" ARM void func_ov017_02199780(unsigned char* arg0) {
 #else
 		Struct_ov017_02199780* var2 = *(Struct_ov017_02199780**)(arg0 + 0x3000 + 0xca8);
 #endif
-		func_ov017_02199964(var2->unknown_1_6_, var2->unknown_0_7_, var2->unknown_1_0_, var2->unknown_0_2_, var2->unknown_1_5_);
-		func_ov017_02199998(var2->unknown_0_0_);
+		SetBG1Control_ov017_02199964(var2->unknown_1_6_, var2->unknown_0_7_, var2->unknown_1_0_, var2->unknown_0_2_, var2->unknown_1_5_);
+		SetBG1Priority_ov017_02199998(var2->unknown_0_0_);
 
 #if defined(jpn)
 		Struct_ov017_02199780* var3 = *(Struct_ov017_02199780**)(arg0 + 0x3000 + 0xa8c);
 #else
 		Struct_ov017_02199780* var3 = *(Struct_ov017_02199780**)(arg0 + 0x3000 + 0xcac);
 #endif
-		func_ov017_021999b4(var3->unknown_1_6_, var3->unknown_0_7_, var3->unknown_1_0_, var3->unknown_0_2_);
-		func_ov017_021999e0(var3->unknown_0_0_);
+		SetBG2Control_ov017_021999b4(var3->unknown_1_6_, var3->unknown_0_7_, var3->unknown_1_0_, var3->unknown_0_2_);
+		SetBG2Priority_ov017_021999e0(var3->unknown_0_0_);
 
 #if defined(jpn)
 		if (*(int*)(arg0 + 0x3000 + 0xe64) != 0) {

@@ -38,7 +38,7 @@ extern "C" void func_020543ec(char*, char*);
 extern "C" void GetPartyMemberModelParts_02072afc(int, int*, short*);
 extern "C" ItemData_0206f81c_8* FindEquippedItem_02083554(PartyMemberData_0206f81c*, int);
 extern "C" int func_02072e94(char*, int, int, ItemData_0206f81c_8*, ItemData_0206f81c_8*);
-extern "C" void func_02072d58(int, char*, char*);
+extern "C" void FormatPartyMemberAnimationNames_02072d58(int, char*, char*);
 #if defined(jpn)
 #define data_ov017_021d7a38 data_ov017_021d8188
 #endif
@@ -151,7 +151,7 @@ extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38
         char animationName[0x28];
         char extraAnimationName[0x28];
         char animationFileName[0x50];
-        func_02072d58(task->memberIndex_8_, animationName, extraAnimationName);
+        FormatPartyMemberAnimationNames_02072d58(task->memberIndex_8_, animationName, extraAnimationName);
         if (task->loadFlags_b_ & 4) {
             animationName[0] = 'm';
             sprintf(animationFileName, gCharacterAnimationVariantFileNameFormat_ov017_021d7ace, animationName);

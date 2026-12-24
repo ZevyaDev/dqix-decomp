@@ -16,19 +16,19 @@ struct Struct_ov000_021735d0_3;
 struct Struct_ov000_021735d0_2;
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(struct Struct_ov000_021735d0_3* battleUI);
 extern "C" void func_ov000_02178d28(void* arg0, void* arg1);
-extern "C" void func_ov000_02178f28(void* arg0, void* arg1, void* arg2);
+extern "C" void BuildSpellListText_ov000_02178f28(void* battleUI, void* panel, void* buffer);
 
 struct TextWindowManager_0205d5d0;
-// USA: func_ov000_02178cbc
-extern "C" ARM int func_ov000_02178cbc(void* arg0, int, int) {
-	void* var0 = GetSelectedMemberPanel_ov000_0217f8c0((struct Struct_ov000_021735d0_3*)arg0);
-	func_ov000_02178d28(arg0, var0);
-	void* var1 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
-	memset(var1, 0, REGION_OFFSET_1);
-	func_ov000_02178f28(arg0, var0, var1);
+// USA: RefreshSpellListText_ov000_02178cbc
+extern "C" ARM int RefreshSpellListText_ov000_02178cbc(void* battleUI, int, int) {
+	void* panel = GetSelectedMemberPanel_ov000_0217f8c0((struct Struct_ov000_021735d0_3*)battleUI);
+	func_ov000_02178d28(battleUI, panel);
+	void* buffer = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
+	memset(buffer, 0, REGION_OFFSET_1);
+	BuildSpellListText_ov000_02178f28(battleUI, panel, buffer);
 #if defined(jpn)
-	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 0xf, (int)var1, 1);
+	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 0xf, (int)buffer, 1);
 #else
-	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)arg0 + 0x188), 0xf, (int)var1, 1, 0);
+	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 0xf, (int)buffer, 1, 0);
 #endif
 }

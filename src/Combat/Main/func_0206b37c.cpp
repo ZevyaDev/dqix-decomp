@@ -3,7 +3,7 @@
 
 struct Struct_0206b37c {
     char unknown_0_[0x19dc];
-    unsigned char unknown_19dc_;
+    unsigned char font_19dc_;
 };
 
 struct FontGlyph_0204254c {
@@ -22,53 +22,53 @@ extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
 extern "C" int func_02067ad8(int, void*);
 
-// USA: func_0206b37c
-extern "C" ARM int func_0206b37c(Struct_0206b37c* arg0, char* arg1) {
-    if (!arg1) return 0;
-    unsigned char var0 = GetFontDefaultWidth_02042648(arg0->unknown_19dc_);
-    int var1 = 0xff;
-    unsigned char var2 = var1;
-    int var3;
-    int var4;
-    int var5 = 0;
-    unsigned short var6;
-    short var7;
-    while (!func_02067ad8((int)arg0, arg1)) {
-        memcpy(&var6, arg1, 2);
-        if (IsControlCode_02044494(arg0, &var6)) {
-            var3 = GetControlCodeParamCount_02044420(arg0, &var6);
-            switch (var6) {
+// USA: GetMessageLineWidth_0206b37c
+extern "C" ARM int GetMessageLineWidth_0206b37c(Struct_0206b37c* window, char* text) {
+    if (!text) return 0;
+    unsigned char defaultWidth = GetFontDefaultWidth_02042648(window->font_19dc_);
+    int glyphIndex = 0xff;
+    unsigned char previousGlyphIndex = glyphIndex;
+    int paramCount;
+    int codeLength;
+    int width = 0;
+    unsigned short code;
+    short parameter;
+    while (!func_02067ad8((int)window, text)) {
+        memcpy(&code, text, 2);
+        if (IsControlCode_02044494(window, &code)) {
+            paramCount = GetControlCodeParamCount_02044420(window, &code);
+            switch (code) {
             case 0xff19:
-                var2 = 0xff;
-                var5 += GetFontKerning_020425e4(var2, var1, arg0->unknown_19dc_);
+                previousGlyphIndex = 0xff;
+                width += GetFontKerning_020425e4(previousGlyphIndex, glyphIndex, window->font_19dc_);
                 break;
             case 0xff20:
-                var2 = 0xff;
-                memcpy(&var7, arg1 + 2, 2);
-                if (var5 < var7) var5 = var7;
+                previousGlyphIndex = 0xff;
+                memcpy(&parameter, text + 2, 2);
+                if (width < parameter) width = parameter;
                 break;
             case 0xff23:
-                var2 = 0xff;
-                memcpy(&var7, arg1 + 2, 2);
-                var5 += var7;
+                previousGlyphIndex = 0xff;
+                memcpy(&parameter, text + 2, 2);
+                width += parameter;
                 break;
             }
-            arg1 = arg1 + 2 + var3 * 2;
+            text = text + 2 + paramCount * 2;
         } else {
-            var4 = 1;
-            int var8 = var0;
-            FontGlyph_0204254c* var9 = FindFontGlyph_0204254c((int)arg1, arg0->unknown_19dc_);
-            if (var9) {
-                var1 = (unsigned char)FindFontGlyphIndex_020424e4((int)arg1, arg0->unknown_19dc_);
-                var5 += GetFontKerning_020425e4(var2, var1, arg0->unknown_19dc_);
-                var2 = var1;
-                var1 = 0xff;
-                var4 = var9->codeLength_5_0_;
-                var8 = var9->unknown_4_;
+            codeLength = 1;
+            int glyphWidth = defaultWidth;
+            FontGlyph_0204254c* glyph = FindFontGlyph_0204254c((int)text, window->font_19dc_);
+            if (glyph) {
+                glyphIndex = (unsigned char)FindFontGlyphIndex_020424e4((int)text, window->font_19dc_);
+                width += GetFontKerning_020425e4(previousGlyphIndex, glyphIndex, window->font_19dc_);
+                previousGlyphIndex = glyphIndex;
+                glyphIndex = 0xff;
+                codeLength = glyph->codeLength_5_0_;
+                glyphWidth = glyph->unknown_4_;
             }
-            var5 += var8 + 1;
-            arg1 += var4;
+            width += glyphWidth + 1;
+            text += codeLength;
         }
     }
-    return var5;
+    return width;
 }

@@ -115,7 +115,7 @@ extern "C" void SetCameraTarget_0202e5c8(unsigned char* camera, int x, int y, in
 extern "C" void SetCameraOrbit_0202e5d8(void* camera, int angle, int height, int distance);
 extern "C" void UpdateCamera_0202e0a4(void* camera);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
-extern "C" void func_ov006_021542f4(void* arg0);
+extern "C" void InitKrakPotCamera_ov006_021542f4(void* camera);
 
 // USA: func_ov006_02154e58
 extern "C" ARM void func_ov006_02154e58(Struct_ov006_02154614* arg0) {
@@ -143,7 +143,7 @@ extern "C" ARM void func_ov006_02154e58(Struct_ov006_02154614* arg0) {
         }
         arg0->unknown_12bd_ = 0;
     } else {
-        func_ov006_021542f4(arg0->unknown_5cc_);
+        InitKrakPotCamera_ov006_021542f4(arg0->unknown_5cc_);
     }
     arg0->unknown_238_.Draw(true);
     arg0->unknown_2e4_.Draw(true);

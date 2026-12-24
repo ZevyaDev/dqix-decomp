@@ -25,7 +25,7 @@ struct BGLayer_02020cb8_6;
 
 extern "C" int LoadLayout_ov023_021e20f0(void*, void*, void*, void*);
 
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 
 extern "C" void func_ov023_021dde00(void* arg0);
 extern "C" void func_ov023_021dbd10(void* arg0, void* arg1);
@@ -96,7 +96,7 @@ extern "C" ARM int func_ov023_021dfecc(void* arg0) {
                     }
                 }
             } else {
-                func_ov023_021e20c0(var0 + 0xcc);
+                ResetLayout_ov023_021e20c0(var0 + 0xcc);
                 ((SafeAllocator*)var0)->Reset();
                 for (unsigned char var16 = 0; var16 < 4; var16++) {
                     if (FindFilesInNarcBySubstring((const void*)var2, data_ov023_021fda78[var16],

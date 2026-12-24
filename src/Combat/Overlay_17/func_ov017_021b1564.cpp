@@ -88,7 +88,7 @@ extern "C" void LoadFileTables_020a0c0c();
 extern "C" void CloseMessageWindow_02043124(void*);
 extern "C" void func_020a1df8(int);
 extern "C" void PushSubOverlay_020a1ef0(int);
-extern "C" void func_ov017_021b1ca8(int);
+extern "C" void SetMainScreenOnTop_ov017_021b1ca8(int);
 extern "C" void InitVRAMBankSwitch_020979c0(VRAMBankSwitch_020979c0*, unsigned char);
 extern "C" void func_ov006_02157a60(Struct_ov017_021b1564*);
 extern "C" void func_ov006_021576a0(Struct_ov017_021b1564*, SafeAllocator*, void*);
@@ -103,7 +103,7 @@ extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" void UnloadFieldObjects_ov017_021a316c(GameResources*);
 extern "C" void SuspendNPCGraphics_0203d008(unsigned char*);
 extern "C" int func_ov006_02157d7c(Struct_ov017_021b1564*, unsigned int);
-extern "C" void func_ov006_02157cc0(Struct_ov017_021b1564*);
+extern "C" void ReleaseKrakPotMenu_ov006_02157cc0(Struct_ov017_021b1564*);
 extern "C" void RestoreVRAMBanks_02097b34(VRAMBankSwitch_020979c0*);
 extern "C" void FreeKrakPotTaskMemory_ov017_021b14ec(Struct_ov017_021b1564_7*);
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
@@ -210,7 +210,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         }
         func_020a1df8(6);
         PushSubOverlay_020a1ef0(1);
-        func_ov017_021b1ca8(1);
+        SetMainScreenOnTop_ov017_021b1ca8(1);
         InitVRAMBankSwitch_020979c0(task->pBankSwitch_1c_, 2);
         func_ov006_02157a60(data_ov017_021d83ec);
         if (task->isOpenedFromRecordsMenu_49_) data_ov017_021d83ec->flags_394_ |= 2;
@@ -247,7 +247,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         return;
     } else if (task->state_48_ == 5) {
         if (task->isOpenedFromRecordsMenu_49_) {
-            func_ov006_02157cc0(data_ov017_021d83ec);
+            ReleaseKrakPotMenu_ov006_02157cc0(data_ov017_021d83ec);
             RestoreVRAMBanks_02097b34(task->pBankSwitch_1c_);
             FreeKrakPotTaskMemory_ov017_021b14ec(task);
             LoadFileTables_020a0c0c();
@@ -256,9 +256,9 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
             return;
         }
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, 7);
-        func_ov006_02157cc0(data_ov017_021d83ec);
+        ReleaseKrakPotMenu_ov006_02157cc0(data_ov017_021d83ec);
         data_ov017_021d83ec = 0;
-        func_ov017_021b1ca8(0);
+        SetMainScreenOnTop_ov017_021b1ca8(0);
         RestoreVRAMBanks_02097b34(task->pBankSwitch_1c_);
         RestoreMainBGControl_02074bd0((BGControlSave_02074bd0*)task->bgControlSave_20_);
         REG_MAIN_DISPLAY = (REG_MAIN_DISPLAY & ~0x1f00) | (task->savedMainScreenLayers_34_ << 8);

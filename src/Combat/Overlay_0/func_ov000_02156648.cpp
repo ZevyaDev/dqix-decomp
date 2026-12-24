@@ -10,7 +10,7 @@ unsigned char* unknown_150_;
 };
 class GameState {public:static GameState* GetInstance();GameObject* GetCombatantByIndex(int);};
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
-extern "C" int func_ov000_02156af0(GameObject*);extern "C" int func_ov000_02156b08(GameObject*);extern "C" int func_ov000_02156b20(GameObject*);
+extern "C" int func_ov000_02156af0(GameObject*);extern "C" int func_ov000_02156b08(GameObject*);extern "C" int IsDazzled_ov000_02156b20(GameObject*);
 extern "C" void ClearSchizofanic_02088aa8(unsigned char*);extern "C" void ClearMistMe_02088af0(unsigned char*);
 extern "C" int func_020851d8(unsigned char*);extern "C" int func_02085204(unsigned char*);
 struct Random {char unknown_0_[0x8e95];unsigned char unknown_8e95_;};int NextRandomMax(Random*,int);float NextRandomFloatBetween(Random*,float,float);
@@ -57,6 +57,6 @@ extern "C" ARM int RollActionHit_ov000_02156648(Random* battle,int attackerIndex
   if(susceptibility>0.0f){if(action->flags_a_&1)return 1;if(susceptibility<1.0f)inline_ov000_02156648(battle,1);if(hitChance<100.0f)inline_ov000_02156648(battle,1);}
   hitChance=0.5f+hitChance*susceptibility;
  }
- if(actionData->unknown_10_&8){GameObject* attacker=GameState::GetInstance()->GetCombatantByIndex(attackerIndex);if(func_ov000_02156b20(attacker)){if(NextRandomMax(battle,8)<5)return 0;}}
+ if(actionData->unknown_10_&8){GameObject* attacker=GameState::GetInstance()->GetCombatantByIndex(attackerIndex);if(IsDazzled_ov000_02156b20(attacker)){if(NextRandomMax(battle,8)<5)return 0;}}
  return roll<(int)hitChance;
 }

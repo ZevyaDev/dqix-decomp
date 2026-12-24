@@ -23,7 +23,7 @@ struct Struct_020288e0_2 {
 #else
     char unknown1_0_[0x15c];
 #endif
-    int unknown_15c_;
+    int battleStartZoneId_15c_;
 };
 
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
@@ -31,30 +31,30 @@ extern "C" int func_02053ed0(void* arg0);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" void ResetActiveZone_020289c4(ActiveZone_020288e0*);
 
-// USA: func_020288e0
-extern "C" ARM void func_020288e0(ActiveZone_020288e0* arg0)
+// USA: ResetUnoccupiedActiveZones_020288e0
+extern "C" ARM void ResetUnoccupiedActiveZones_020288e0(ActiveZone_020288e0* activeZones)
 {
-    GameState* var0 = GameState::GetInstance();
-    for (int var1 = 0; var1 < 4; ++var1) {
-        ActiveZone_020288e0* var2 = &arg0[var1];
-        int var3 = arg0[var1].zoneId_0_;
-        if (!var2->isInUse_2_2_) continue;
-        bool var4 = false;
-        for (int var5 = 0; var5 < 4; ++var5) {
-            GameObject* var6 = GetPlayerByIndex_0200fee0(var0, var5);
-            if (var6 == NULL) continue;
-            if (!func_02053ed0(var6)) {
-                if (((Object3D*)var6)->GetField06() != var3) continue;
+    GameState* gameState = GameState::GetInstance();
+    for (int i = 0; i < 4; ++i) {
+        ActiveZone_020288e0* activeZone = &activeZones[i];
+        int zoneId = activeZones[i].zoneId_0_;
+        if (!activeZone->isInUse_2_2_) continue;
+        bool isOccupied = false;
+        for (int j = 0; j < 4; ++j) {
+            GameObject* player = GetPlayerByIndex_0200fee0(gameState, j);
+            if (player == NULL) continue;
+            if (!func_02053ed0(player)) {
+                if (((Object3D*)player)->GetField06() != zoneId) continue;
             } else {
-                if (var3 != ((Struct_020288e0_2*)var6)->unknown_15c_) continue;
+                if (zoneId != ((Struct_020288e0_2*)player)->battleStartZoneId_15c_) continue;
             }
-            var4 = true;
+            isOccupied = true;
             break;
         }
-        if (var4) continue;
-        for (int var7 = 0; var7 < 12; ++var7) {
-            ClearGameObjectByIndex_0200fd48(var0, var7 + (var1 * 12 + 0x70));
+        if (isOccupied) continue;
+        for (int j = 0; j < 12; ++j) {
+            ClearGameObjectByIndex_0200fd48(gameState, j + (i * 12 + 0x70));
         }
-        ResetActiveZone_020289c4(var2);
+        ResetActiveZone_020289c4(activeZone);
     }
 }

@@ -128,7 +128,7 @@ extern "C" int CanDisembark_0204bedc(unsigned short* groundAttributes);
 extern "C" int GetFieldZoneId_0204bef4(Struct_0204bef4* groundAttributes);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_ov017_021a65c4(void* arg0, unsigned char arg1, int arg2);
+extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
 extern "C" void ResetEventTask_ov017_021baedc(QueueNode_0201bdac* node, int isRestart);
 extern "C" void func_ov017_021d1c2c(unsigned char arg0, unsigned short arg1);
 extern "C" void func_ov017_021d1dc0(unsigned short, int, int*, int, int);
@@ -292,7 +292,7 @@ extern "C" ARM void func_ov017_021a7378(Struct_ov017_021a7378_3* arg0, int arg1)
             QueueNode_0201bdac* var16 = (QueueNode_0201bdac*)var11->unknown_ptr_array_36fc[4];
             ResetZoneLoadTask_ov017_0219e310((unsigned char*)var16, 0);
             AppendToQueue_020469b4(var13, var16);
-            func_ov017_021a65c4(var11, 1, 0);
+            QueueArrivalEffectTask_ov017_021a65c4(var11, 1, 0);
             break;
         }
         case 3:

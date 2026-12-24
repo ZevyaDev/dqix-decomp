@@ -4,7 +4,7 @@
 
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 extern "C" float func_02074968(int arg0);
-extern "C" int func_ov000_021543f4(GameObject* arg0);
+extern "C" int IsConfused_ov000_021543f4(GameObject* combatant);
 extern "C" float func_02074978(int arg0);
 extern "C" void ClearSleep_02088390(void* stats);
 extern "C" void ClearConfusion_020883fc(void* stats);
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov000_02157288(struct Random* arg0, int arg1, struct Str
     var1 = inline_ov000_02156cc4_2(arg1);
     if (IsAsleep_020882f8((unsigned char*)var4->currentStats_)) {
         var0 = func_02074968(var1);
-    } else if (func_ov000_021543f4(var4)) {
+    } else if (IsConfused_ov000_021543f4(var4)) {
         var0 = func_02074978(var1);
     }
 
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov000_02157288(struct Random* arg0, int arg1, struct Str
     var2 = NextRandomMax(arg0, 100);
     if (var2 < (int)var0) {
         var3 = 0x40;
-        if (func_ov000_021543f4(var4)) {
+        if (IsConfused_ov000_021543f4(var4)) {
             var3 = 0x173;
         }
         ClearSleep_02088390(var4->currentStats_);

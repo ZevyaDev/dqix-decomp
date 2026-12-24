@@ -14,13 +14,13 @@ extern "C" void func_0202ae18();
 extern "C" void StopLocalWireless_0202b0f4();
 extern "C" void func_ov017_0219bd1c(int arg0, int arg1, int arg2, int arg3);
 
-// USA: func_ov003_02170d38
-extern "C" ARM void func_ov003_02170d38(char*) {
+// USA: StopCanvassingWireless_ov003_02170d38
+extern "C" ARM void StopCanvassingWireless_ov003_02170d38(char*) {
 	func_0202ae18();
 	StopLocalWireless_0202b0f4();
 	*(int*)((char*)GetGameResources() + Enum_ov003_02170d38_17556) = 0;
-	GameResources* var0 = GetGameResources();
-	ClearFlags04(var0, 2);
-	ClearFlags00(var0, 4);
+	GameResources* gameResources = GetGameResources();
+	ClearFlags04(gameResources, 2);
+	ClearFlags00(gameResources, 4);
 	func_ov017_0219bd1c(1, 0, 0, 0);
 }

@@ -29,43 +29,43 @@ struct FontGlyph_0204254c {
 };
 
 extern "C" bool IsControlCode_02044494(void* window, void* text);
-extern "C" bool func_0206ac6c(void* arg0, void* arg1);
-extern "C" int func_0206abf8(void* arg0, void* arg1);
+extern "C" bool IsControlCode_0206ac6c(void* window, void* text);
+extern "C" int GetControlCodeParamCount_0206abf8(void* window, void* text);
 extern "C" struct FontGlyph_0204254c* FindFontGlyph_0204254c(int text, int font);
 
-// USA: func_0206ac94
-extern "C" ARM int func_0206ac94(void* arg0, unsigned short arg1, unsigned char* arg2) {
-    unsigned int var0;
-    unsigned char* var1 = arg2;
-    if (!var1) {
+// USA: FindControlCode_0206ac94
+extern "C" ARM int FindControlCode_0206ac94(void* window, unsigned short code, unsigned char* text) {
+    unsigned int offset;
+    unsigned char* cursor = text;
+    if (!cursor) {
         return 0;
     }
-    if (!IsControlCode_02044494(arg0, &arg1)) {
+    if (!IsControlCode_02044494(window, &code)) {
         return 0;
     }
-    var0 = 0;
+    offset = 0;
     for (;;) {
-        if (!*var1) {
+        if (!*cursor) {
             break;
         }
-        if (func_0206ac6c(arg0, var1)) {
-            int var2;
-            if (!memcmp((unsigned char*)&arg1, var1, 2)) {
-                return (int)var1;
+        if (IsControlCode_0206ac6c(window, cursor)) {
+            int byteCount;
+            if (!memcmp((unsigned char*)&code, cursor, 2)) {
+                return (int)cursor;
             }
-            var2 = func_0206abf8(arg0, var1) * 2 + 2;
-            var1 += var2;
-            var0 += var2;
+            byteCount = GetControlCodeParamCount_0206abf8(window, cursor) * 2 + 2;
+            cursor += byteCount;
+            offset += byteCount;
         } else {
-            struct FontGlyph_0204254c* var3;
-            int var4 = 1;
-            var3 = FindFontGlyph_0204254c((int)var1, *(unsigned char*)((char*)arg0 + 0x19dc));
-            if (var3) {
-                var4 = var3->codeLength_5_0_;
+            struct FontGlyph_0204254c* glyph;
+            int codeLength = 1;
+            glyph = FindFontGlyph_0204254c((int)cursor, *(unsigned char*)((char*)window + 0x19dc));
+            if (glyph) {
+                codeLength = glyph->codeLength_5_0_;
             }
-            var1 += var4;
-            var0 += var4;
-            if (*(unsigned int*)((char*)arg0 + 0x68) >= var0) {
+            cursor += codeLength;
+            offset += codeLength;
+            if (*(unsigned int*)((char*)window + 0x68) >= offset) {
                 continue;
             }
             break;

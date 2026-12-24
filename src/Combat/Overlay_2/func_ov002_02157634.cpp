@@ -136,7 +136,7 @@ extern "C" void func_020a818c(void* arg0, void* arg1);
 extern "C" void func_020a8304(void* arg0);
 extern "C" int StartEvac_ov017_021ab860(signed char userObjectIndex, int isWholeParty);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
-extern "C" void func_ov002_021536e0(void* arg0);
+extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
 extern "C" void func_ov002_0215a7b4(char* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
 extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
@@ -305,7 +305,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
                         request.targetIndices_4_[i] = partyOrder[i];
                     }
                 }
-                func_ov002_021536e0(&actionContext);
+                ResetActionContext_ov002_021536e0(&actionContext);
                 actionContext = actionTables;
                 useResult = ApplyFieldActionEffects_ov002_021536ec(&actionContext, &request, 0);
             }

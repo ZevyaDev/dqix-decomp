@@ -16,7 +16,7 @@ struct StringTable_0201099c_14;
 extern "C" void SaveMainBGControl_02074af4(void* save);
 extern "C" void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4* windowManager);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" void func_ov003_02169658(void* arg0);
 
 struct Struct_02000c9c_85 {
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov003_021681c8(Struct_ov003_021681c8* arg0) {
     arg0->pMetatiles_4d4_ = 0;
     arg0->pSpriteList_4d8_ = 0;
     ((StringList*)((struct StringTable_0201099c_14*)arg0->unknown_64_))->Reset();
-    func_ov023_021e20c0(arg0->unknown_80_);
+    ResetLayout_ov023_021e20c0(arg0->unknown_80_);
 
     arg0->ticks_4dc_ = 0;
     arg0->unknown_4ec_ = 0;

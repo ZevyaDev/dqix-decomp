@@ -4,7 +4,7 @@
 
 extern "C" int func_ov000_021537b8(char* arg0, short arg1, void* arg2);
 
-extern "C" int func_ov000_021543f4(GameObject* arg0);
+extern "C" int IsConfused_ov000_021543f4(GameObject* combatant);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 
 // USA: func_ov000_0215f110
@@ -20,7 +20,7 @@ extern "C" ARM void func_ov000_0215f110(char* arg0) {
         if (var6 == NULL) {
             return;
         }
-        if (!func_ov000_021543f4(var6)) {
+        if (!IsConfused_ov000_021543f4(var6)) {
             short var7 = *(short*)var3;
             void* var8 = FindActionData_02079e2c((char*)var1, var7);
             if (var8 != NULL) {

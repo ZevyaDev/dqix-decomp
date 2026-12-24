@@ -128,7 +128,7 @@ extern "C" Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_o
 extern "C" Struct_ov023_021f4c04* GetMessageWindow_020421a0();
 extern "C" void* func_0202ae24();
 extern "C" void* func_020d6c00();
-extern "C" unsigned char* func_020e3580();
+extern "C" unsigned char* GetJoinLock_020e3580();
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
@@ -532,7 +532,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
     packetQueue = func_0202ae24();
     globalFlags = func_020d6c00();
     queue = (void**)gameResources->unknown_ptr_array_36fc[2];
-    var26 = func_020e3580();
+    var26 = GetJoinLock_020e3580();
 
     if (battle == 0 || protagonistPanel == 0) {
         return;

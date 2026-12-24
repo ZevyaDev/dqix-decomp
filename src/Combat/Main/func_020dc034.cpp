@@ -13,8 +13,8 @@ void SendStagedVRAMDataToVRAM(void*);
 extern unsigned int g_stagingManagerInstance[];
 extern int gVRAMStagingVCounterAlarm_0214e5bc;
 
-// USA: func_020dc034
-extern "C" ARM void func_020dc034(void) {
+// USA: InitVRAMStaging_020dc034
+extern "C" ARM void InitVRAMStaging_020dc034(void) {
     func_020c89c4();
     func_020c89d4();
     ((VRAMStagingManager*)g_stagingManagerInstance)->ZeroInitialize();

@@ -80,7 +80,7 @@ struct Struct_ov000_02166540_3 {
 };
 extern "C" void InitEnemy_02048614(unsigned char*);
 extern "C" void SetCombatantBattleState_02049c88(Struct_ov000_02166540_7*, Struct_ov000_02166540_8*);
-extern "C" void func_02048588(unsigned char*, unsigned char*);
+extern "C" void CloneEnemyObject_02048588(unsigned char*, unsigned char*);
 extern "C" void BuildEnemyName_020488ec(char*);
 extern "C" char* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
 extern "C" void func_0204887c(Struct_0204887c*, char*);
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov000_02166540(Struct_ov000_02161c0c_3* arg0, int arg1,
     if (!var8) return;
     SetCombatantBattleState_02049c88(var7, var8);
     var7->unknown_c2_ |= 0x20;
-    func_02048588((unsigned char*)var4, (unsigned char*)var7);
+    CloneEnemyObject_02048588((unsigned char*)var4, (unsigned char*)var7);
     var7->unknown_0_.SetField06(arg0->unknown_ec8_);
     var7->groupIndex_17c_ = arg3;
     var7->pCurrentStats_138_ = &arg0->unknown_2a0_->unknown_158_[var3];

@@ -168,7 +168,7 @@ extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" void* func_0205ec34(void);
 extern "C" void* func_020d6c00(void);
 extern "C" int* GetNoticeQueue_020936f8(void);
-extern "C" void* func_020e3580(void);
+extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void func_ov017_021cd6d8(struct Struct_02061c04_10* arg0);
 extern "C" void func_ov017_0219577c(int arg0, int arg1, int arg2);
@@ -269,7 +269,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
     globalFlags = func_020d6c00();
     noticeQueue = GetNoticeQueue_020936f8();
     eventTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_1844);
-    var14 = (unsigned char*)func_020e3580();
+    var14 = (unsigned char*)GetJoinLock_020e3580();
     if (IsQueueEmpty_02046b08(queue) != 0 && *(unsigned short*)(gameResources + Enum_ov017_021941fc_17408 + Enum_ov017_021941fc_172) != 0) {
         eventRequest.zoneId_0_ = 0;
         eventRequest.eventId_2_ = 0;

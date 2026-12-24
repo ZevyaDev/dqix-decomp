@@ -13,7 +13,7 @@
 extern "C" int GetMessageWindow_020421a0();
 
 extern "C" void func_ov000_0217c638(void* arg0, int arg1, int arg2);
-extern "C" void func_ov000_02177d04(void* arg0, void* arg1);
+extern "C" void BuildPartyMemberWeaponListText_ov000_02177d04(void* battleUI, void* buffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov000_02177bf0(void* arg0, struct Struct_ov000_02177bf0
     *(unsigned char*)(var3 + 0xb1) = 5;
     void* var4 = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
     memset(var4, 0, REGION_OFFSET_1);
-    func_ov000_02177d04(var0, var4);
+    BuildPartyMemberWeaponListText_ov000_02177d04(var0, var4);
 #if defined(jpn)
     OpenTextWindow_0205d304(var0 + 0x188, var4, 0, 0, 0, 1, 0);
 #else

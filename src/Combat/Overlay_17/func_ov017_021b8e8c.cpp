@@ -126,7 +126,7 @@ extern "C" void func_0206ec64(int arg0, int arg1, unsigned char* arg2, unsigned 
 extern "C" int func_ov017_021ba810(const void* arg0, unsigned int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" unsigned char* GetFacilityTags_0206f504(void);
-extern "C" void func_0206f510(char* arg0);
+extern "C" void ClearFacilityTags_0206f510(char* facilityTags);
 extern "C" int func_0206f550(unsigned char* arg0, char* arg1, char* arg2);
 extern "C" int func_0206f6cc(unsigned char* arg0, int arg1);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
@@ -308,7 +308,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         loader->RemoveTask(talkTask->loadTaskId_120_);
         talkTask->loadTaskId_120_ = -1;
         unsigned char* facilityTags = GetFacilityTags_0206f504();
-        func_0206f510((char*)facilityTags);
+        ClearFacilityTags_0206f510((char*)facilityTags);
         if (func_0206f550(facilityTags, buffer, textBuffer) != 0 && func_0206f6cc(facilityTags, 0) == 0) {
             talkTask->step_11c_ = 8;
             RequestFontLoad_02094b34(GetFontLoader_02094a00(), 0x6f, 0x1388, 1, 1);

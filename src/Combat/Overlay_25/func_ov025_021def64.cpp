@@ -15,7 +15,7 @@ struct Struct_ov025_021def64_2 {
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 extern "C" Vector3fix func_02049c08(struct Struct_02049c08_2* arg0);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
-extern "C" void func_ov025_021df554(void* arg0);
+extern "C" void ResetSortedListNode_ov025_021df554(void* node);
 extern "C" struct Struct_ov025_021def64_2* func_ov025_021df568(struct Struct_ov025_021def64_2* arg0, struct Struct_ov025_021def64_2* arg1);
 extern "C" struct Struct_ov025_021def64* func_ov025_021df5cc(struct Struct_ov025_021def64* arg0);
 extern "C" fix32_t fix32_Divide(fix32_t arg0, fix32_t arg1);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
         int var20;
         int var21;
         for (var7 = 0; var7 < var5; var7++) {
-            func_ov025_021df554(&var0[var7]);
+            ResetSortedListNode_ov025_021df554(&var0[var7]);
             GameObject* var22 = var3[var7];
             var0[var7].unknown_0_ = func_02049c08((struct Struct_02049c08_2*)var22).x;
             var0[var7].unknown_c_ = var22;
@@ -143,7 +143,7 @@ extern "C" ARM void func_ov025_021def64(struct Struct_ov025_021def64_3* arg0, in
         struct Struct_ov025_021def64_2* var38;
         int var39;
         for (var7 = 0; var7 < var5; var7++) {
-            func_ov025_021df554(&var1[var7]);
+            ResetSortedListNode_ov025_021df554(&var1[var7]);
             GameObject* var40 = var3[var7];
             var1[var7].unknown_0_ = func_02049c08((struct Struct_02049c08_2*)var40).z;
             var1[var7].unknown_c_ = var40;

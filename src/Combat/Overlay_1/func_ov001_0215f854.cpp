@@ -11,7 +11,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetScriptValueAsString_ov017_021d612c(void*);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 extern SafeAllocator* data_ov001_021658b8[8];
-extern "C" void* func_02010768(void* arg0);
+extern "C" void* GetZoneAndSavedCamera_02010768(void* gameState);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 
 struct BoneCamera_0204a120;
@@ -28,7 +28,7 @@ extern "C" void SetBoneCameraTargetBone_0204a464(char* camera, const char* boneN
 extern "C" ARM int func_ov001_0215f854(char* arg0) {
 	GameState* var0 = GameState::GetInstance();
 	SafeAllocator* var1 = data_ov001_021658b8[0];
-	void* var2 = func_02010768(var0);
+	void* var2 = GetZoneAndSavedCamera_02010768(var0);
 
 	int var3 = GetScriptValueAsInt_ov017_021d60f4(arg0);
 	void* var4 = GetScriptValueAsString_ov017_021d612c(arg0 + 0x8);

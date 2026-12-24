@@ -108,7 +108,7 @@ extern "C" void* func_0203d004(void* arg0);
 extern "C" void InitNPCSpriteCache_020401fc(NPCSpriteCache_0203d028_6* spriteCache, unsigned int slotCount, SafeAllocator* allocator);
 extern "C" void func_ov001_0215a850(SafeAllocator* arg0);
 extern "C" void func_ov001_0215a8dc(void);
-extern "C" void func_ov001_021538d4(int arg0, void* arg1, SafeAllocator* arg2);
+extern "C" void InitEventScriptVM_ov001_021538d4(int scriptData, void* arg1, SafeAllocator* allocator);
 extern "C" void ResetScriptAllocators_ov001_0215aa14(SafeAllocator* allocator);
 extern "C" void func_ov001_0215aaa8(int arg0, int arg1);
 extern "C" void func_ov001_0215acf8(int arg0, int arg1);
@@ -246,11 +246,11 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
     }
     func_ov001_0215a850(&eventTask->eventAllocator_7c_);
     func_ov001_0215a8dc();
-    func_ov001_021538d4((int)eventSubFile, 0, &eventTask->eventAllocator_7c_);
+    InitEventScriptVM_ov001_021538d4((int)eventSubFile, 0, &eventTask->eventAllocator_7c_);
 #else
     func_ov001_0215a850(&eventTask->eventAllocator_7c_);
     func_ov001_0215a8dc();
-    func_ov001_021538d4((int)eventFile, 0, &eventTask->eventAllocator_7c_);
+    InitEventScriptVM_ov001_021538d4((int)eventFile, 0, &eventTask->eventAllocator_7c_);
 #endif
     ResetScriptAllocators_ov001_0215aa14(&eventTask->eventAllocator_7c_);
     if (eventTask->eventEntry_c_.flags_44_ & 4) {

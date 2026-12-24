@@ -115,7 +115,7 @@ struct Struct_ov000_02159f7c;
 extern "C" int func_ov000_02159f7c(void*, Struct_ov000_02159f7c*);
 extern "C" int HasActionResultFlag_ov000_0215fd90(struct Struct_ov024_021e80e4_11* result, int flagIndex);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
-extern "C" unsigned short func_ov024_021e9b24(struct Struct_ov024_021e80e4_4* arg0, int arg1, struct Struct_ov024_021e80e4_9* arg2, int arg3);
+extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(struct Struct_ov024_021e80e4_4* actionRunner, int targetIndex, struct Struct_ov024_021e80e4_9* action, int isIneffective);
 
 // USA: func_ov024_021e80e4
 extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, struct Struct_ov024_021e80e4_3* arg1, struct Struct_ov024_021e80e4_9* arg2, int arg3, unsigned char arg4, struct Struct_ov024_021e80e4_9* arg5) {
@@ -342,19 +342,19 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
                 if (var11 > 0) {
                     arg1->unknown_1a_ = var24;
                 } else if (var9 != 0) {
-                    arg1->unknown_1a_ = func_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var41), var38, 1);
+                    arg1->unknown_1a_ = SelectActionOutcomeMessage_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var41), var38, 1);
                 }
             } else if (var11 > 0) {
                 if (var41->unknown_18_ > 1) {
                     arg1->unknown_1a_ = var24;
                 } else if (var42 == 0 || HasActionResultFlag_ov000_0215fd90(var42, 0xd) == 0) {
-                    arg1->unknown_1a_ = func_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(arg1->unknown_14_), var38, 0);
+                    arg1->unknown_1a_ = SelectActionOutcomeMessage_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(arg1->unknown_14_), var38, 0);
                     if (arg1->unknown_1a_ == 0) {
                         if (var23 != 0) arg1->unknown_1a_ = 2;
                     }
                 }
             } else if (var9 != 0) {
-                arg1->unknown_1a_ = func_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var41), var38, 1);
+                arg1->unknown_1a_ = SelectActionOutcomeMessage_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var41), var38, 1);
             }
         }
     }
@@ -369,19 +369,19 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
                 if (var12 > 0) {
                     arg1->unknown_1c_ = var22;
                 } else if (var10 != 0) {
-                    arg1->unknown_1c_ = func_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var43), var39, 1);
+                    arg1->unknown_1c_ = SelectActionOutcomeMessage_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var43), var39, 1);
                 }
             } else if (var12 > 0) {
                 if (var43->unknown_18_ > 1) {
                     arg1->unknown_1c_ = var22;
                 } else if (var44 == 0 || HasActionResultFlag_ov000_0215fd90(var44, 0xd) == 0) {
-                    arg1->unknown_1c_ = func_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(arg1->unknown_14_), var39, 0);
+                    arg1->unknown_1c_ = SelectActionOutcomeMessage_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(arg1->unknown_14_), var39, 0);
                     if (arg1->unknown_1c_ == 0) {
                         if (var23 != 0) arg1->unknown_1c_ = 5;
                     }
                 }
             } else if (var10 != 0) {
-                arg1->unknown_1c_ = func_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var43), var39, 1);
+                arg1->unknown_1c_ = SelectActionOutcomeMessage_ov024_021e9b24(arg0, GetLatestTargetCombatantIndex_ov000_0215ffa0(var43), var39, 1);
             }
         }
     }

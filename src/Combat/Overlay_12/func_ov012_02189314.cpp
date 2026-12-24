@@ -84,7 +84,7 @@ struct Struct_ov012_02189314
 };
 
 extern "C" void CloseTextWindows_0205d6a0(void* windowManager, int isAll);
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" int LoadLayout_ov023_021e20f0(void* layout, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" int func_02099304(Struct_ov012_02189314_2* arg0, char* arg1, const void* arg2, unsigned int arg3, void* arg4, int arg5, unsigned char arg6, char* arg7, char* arg8);
@@ -131,7 +131,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
         arg0->unknown_130c_ = arg0->unknown_1428_;
         memcpy(arg0->unknown_1428_, var0->unknown_8_, 0x74);
         arg0->unknown_1350_[0] = BackgroundLoader::GetInstance()->QueueLoadFile(data_ov012_0218bfc1, 0);
-        func_ov023_021e20c0(arg0->unknown_13bc_);
+        ResetLayout_ov023_021e20c0(arg0->unknown_13bc_);
         arg0->unknown_1340_++;
         return;
     }

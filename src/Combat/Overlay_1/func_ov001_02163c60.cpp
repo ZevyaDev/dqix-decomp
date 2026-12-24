@@ -6,7 +6,7 @@
 #define func_02013750 func_02013518
 #endif
 
-extern "C" unsigned int func_02010768(void*);
+extern "C" unsigned int GetZoneAndSavedCamera_02010768(void*);
 extern "C" unsigned int func_02013750(void*, int);
 struct TextureVRAMArea_0203d028;
 extern "C" unsigned int GetZone3D_02012fe4();
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov001_02163c60(void) {
     unsigned int var0;
     unsigned int var1 = (unsigned int)GameState::GetInstance();
     unsigned int var2 = GetZone3D_02012fe4();
-    unsigned int* var3 = (unsigned int*)func_02010768((void*)var1);
+    unsigned int* var3 = (unsigned int*)GetZoneAndSavedCamera_02010768((void*)var1);
     unsigned int var4 = *var3;
     if (var4 != 0) {
         func_02013750((void*)var4, 1);

@@ -24,31 +24,31 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
-// USA: func_ov017_021b65e0
-extern "C" ARM void func_ov017_021b65e0(unsigned char* arg0, int arg1) {
-	GameState* var0 = GameState::GetInstance();
-	void* var1 = func_0202ae18();
-	bool var2 = true;
-	if (arg1 == 0 && IsLocalWirelessOn_0202b7d8((int*)var1) && IsNotLocalWirelessGuest_0202c508(var1) != 0) {
-		for (int var3 = 0; var3 < 4; var3++) {
-			if (IsLocalWirelessPlayerConnected_0202bd34((struct LocalWireless_0202b2f0*)var1, var3)) {
-				if (var0->GetGameObjectByIndex(var3) == NULL) {
-					var2 = false;
+// USA: QueuePattyMenuTask_ov017_021b65e0
+extern "C" ARM void QueuePattyMenuTask_ov017_021b65e0(unsigned char* gameResources, int isPavo) {
+	GameState* gameState = GameState::GetInstance();
+	void* wireless = func_0202ae18();
+	bool hasAllPlayerObjects = true;
+	if (isPavo == 0 && IsLocalWirelessOn_0202b7d8((int*)wireless) && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
+		for (int i = 0; i < 4; i++) {
+			if (IsLocalWirelessPlayerConnected_0202bd34((struct LocalWireless_0202b2f0*)wireless, i)) {
+				if (gameState->GetGameObjectByIndex(i) == NULL) {
+					hasAllPlayerObjects = false;
 				}
 			}
 		}
 	}
-	if (!var2) {
+	if (!hasAllPlayerObjects) {
 		return;
 	}
-	func_ov017_021b6790(*(Struct_ov017_021b65e0**)(arg0 + 0x3000 + Enum_ov017_021b65e0_2816));
-	*(unsigned char*)((char*)(*(Struct_ov017_021b65e0**)(arg0 + 0x3000 + Enum_ov017_021b65e0_2816)) + 0x1c) = arg1;
-	AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(arg0 + 0x3000 + Enum_ov017_021b65e0_1788), (struct QueueNode_0201bdac*)(*(Struct_ov017_021b65e0**)(arg0 + 0x3000 + Enum_ov017_021b65e0_2816)));
-	var1 = func_0202ae18();
-	if (IsNotLocalWirelessGuest_0202c508(var1) == 0) {
+	func_ov017_021b6790(*(Struct_ov017_021b65e0**)(gameResources + 0x3000 + Enum_ov017_021b65e0_2816));
+	*(unsigned char*)((char*)(*(Struct_ov017_021b65e0**)(gameResources + 0x3000 + Enum_ov017_021b65e0_2816)) + 0x1c) = isPavo;
+	AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(gameResources + 0x3000 + Enum_ov017_021b65e0_1788), (struct QueueNode_0201bdac*)(*(Struct_ov017_021b65e0**)(gameResources + 0x3000 + Enum_ov017_021b65e0_2816)));
+	wireless = func_0202ae18();
+	if (IsNotLocalWirelessGuest_0202c508(wireless) == 0) {
 		return;
 	}
-	if (arg1 == 0) {
-		*(unsigned char*)((char*)var1 + 0x1000 + 0x11) = 0;
+	if (isPavo == 0) {
+		*(unsigned char*)((char*)wireless + 0x1000 + 0x11) = 0;
 	}
 }

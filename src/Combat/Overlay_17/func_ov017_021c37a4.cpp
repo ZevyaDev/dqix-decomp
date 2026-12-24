@@ -136,7 +136,7 @@ struct GlobalFlags_02038598_4;
 extern "C" void* func_0202ae18(void);
 extern "C" void* func_0202ae24(void);
 extern "C" void* GetWirelessLockTable_020e2ff8(void);
-extern "C" void* func_020e3580(void);
+extern "C" void* GetJoinLock_020e3580(void);
 extern "C" void* GetEventSyncTable_020e3808(void);
 extern "C" void* func_020d6c00(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
@@ -187,7 +187,7 @@ extern "C" void func_ov017_02195748(unsigned char* arg0);
 extern "C" void ResetFollowCameraAngle_020a2718(char* camera);
 extern "C" void func_020e3004(Struct_020e3004* arg0);
 extern "C" void func_020e358c(Struct_020e358c* arg0);
-extern "C" void func_020e3814(EventSyncEntry_020e3814* arg0);
+extern "C" void ResetEventSyncTable_020e3814(EventSyncEntry_020e3814* entry);
 extern "C" int GetMusicVolume_0209c3ac(char* manager);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
@@ -207,7 +207,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     GameResources* gameResources = GetGameResources();
     void* packetQueue = func_0202ae24();
     void* lockTable = GetWirelessLockTable_020e2ff8();
-    void* joinLock = func_020e3580();
+    void* joinLock = GetJoinLock_020e3580();
     void* eventSyncTable = GetEventSyncTable_020e3808();
     void* globalFlags = func_020d6c00();
     int isGuest = IsLocalWirelessGuest_0202c540(wireless);
@@ -403,7 +403,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     ResetFollowCameraAngle_020a2718((char*)camera);
     func_020e3004((Struct_020e3004*)lockTable);
     func_020e358c((Struct_020e358c*)joinLock);
-    func_020e3814((EventSyncEntry_020e3814*)eventSyncTable);
+    ResetEventSyncTable_020e3814((EventSyncEntry_020e3814*)eventSyncTable);
     zone->isVisitedMarkingSuppressed_2820_ = 1;
 
     if (GetMusicVolume_0209c3ac((char*)&gMusicManager_02109bf4) != 0x7f) {

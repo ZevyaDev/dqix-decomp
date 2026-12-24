@@ -20,42 +20,42 @@ extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int GetPanelSpell_ov000_02171674(void* panel, int index);
 extern "C" int GetPanelAbility_ov000_0217199c(void* panel, int index);
 
-// USA: func_ov000_0217aa78
-extern "C" ARM int func_ov000_0217aa78(void* arg0, int arg1, int arg2) {
-    if (arg0 == 0) {
+// USA: FindSavedActionIndex_ov000_0217aa78
+extern "C" ARM int FindSavedActionIndex_ov000_0217aa78(void* panel, int entryCount, int isAbility) {
+    if (panel == 0) {
         return 0;
     }
-    char var0 = (char)(*(int*)((char*)arg0 + 0x4c));
-    GameState* var1 = GameState::GetInstance();
-    GameObject* var2 = var1->GetPartyMemberByIndex(var0);
-    if (var2 == 0) {
+    char memberIndex = (char)(*(int*)((char*)panel + 0x4c));
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+    if (partyMember == 0) {
         return 0;
     }
-    int var3 = func_02053c6c((unsigned char*)var2);
-    if (var3 == 0) {
+    int memberData = func_02053c6c((unsigned char*)partyMember);
+    if (memberData == 0) {
         return 0;
     }
-    unsigned short var4 = *(unsigned short*)((char*)var3 + REGION_OFFSET_0 + REGION_OFFSET_1);
-    if (arg2 != 0) {
-        var4 = *(unsigned short*)((char*)var3 + REGION_OFFSET_0 + REGION_OFFSET_2);
+    unsigned short savedActionId = *(unsigned short*)((char*)memberData + REGION_OFFSET_0 + REGION_OFFSET_1);
+    if (isAbility != 0) {
+        savedActionId = *(unsigned short*)((char*)memberData + REGION_OFFSET_0 + REGION_OFFSET_2);
     }
-    short var5;
-    for (var5 = 0; var5 < arg1; var5 = (short)(var5 + 1)) {
-        int* var6 = (int*)GetPanelSpell_ov000_02171674(arg0, var5);
-        if (arg2 != 0) {
-            var6 = (int*)GetPanelAbility_ov000_0217199c(arg0, var5);
+    short i;
+    for (i = 0; i < entryCount; i = (short)(i + 1)) {
+        int* entry = (int*)GetPanelSpell_ov000_02171674(panel, i);
+        if (isAbility != 0) {
+            entry = (int*)GetPanelAbility_ov000_0217199c(panel, i);
         }
-        if (var6 != 0) {
-            int var7 = var6[1];
-            if (var4 == (unsigned int)(var7 << 20) >> 20) {
-                return var5;
+        if (entry != 0) {
+            int idWord = entry[1];
+            if (savedActionId == (unsigned int)(idWord << 20) >> 20) {
+                return i;
             }
         }
     }
-    if (arg2 != 0) {
-        *(unsigned short*)((char*)var3 + REGION_OFFSET_0 + REGION_OFFSET_2) = 0;
+    if (isAbility != 0) {
+        *(unsigned short*)((char*)memberData + REGION_OFFSET_0 + REGION_OFFSET_2) = 0;
     } else {
-        *(unsigned short*)((char*)var3 + REGION_OFFSET_0 + REGION_OFFSET_1) = 0;
+        *(unsigned short*)((char*)memberData + REGION_OFFSET_0 + REGION_OFFSET_1) = 0;
     }
     return 0;
 }

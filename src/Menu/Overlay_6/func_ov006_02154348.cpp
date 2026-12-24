@@ -37,7 +37,7 @@ extern "C" {
 extern unsigned int data_ov006_0215ff7c[];
 void AllocateItemInfoPanelBuffers_ov023_021dbfd0(void*, SafeAllocator*);
 void func_ov023_021dbfa8(void*, void*);
-void func_ov023_021e20c0(void*);
+void ResetLayout_ov023_021e20c0(void*);
 void InitTextWindow_0204c684(void*);
 }
 // USA: func_ov006_02154348
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov006_02154348(Struct_ov006_02154348* arg0, SafeAllocat
         arg0->unknown_a84_[var2].Reset();
     }
     arg0->unknown_1c4_[0] = 0;
-    func_ov023_021e20c0(arg0->unknown_1c8_);
+    ResetLayout_ov023_021e20c0(arg0->unknown_1c8_);
     for (unsigned char var3 = 0; var3 < 2; var3++) ((BGLayer*)(arg0->unknown_1cc_[var3]))->Reset();
     for (unsigned char var4 = 0; var4 < 1; var4++) InitTextWindow_0204c684(arg0->unknown_1d0_[var4]);
     ResetMenuLayout_0207f84c(arg0->unknown_1d4_);

@@ -13,7 +13,7 @@ extern "C" void InitVRAMBankSwitch_020979c0(VRAMBankSwitch_020979c0* bankSwitch,
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
-extern "C" void func_ov014_02186a70(void* arg0);
+extern "C" void ResetDefeatedMonsterListMenu_ov014_02186a70(void* menu);
 extern "C" void func_ov014_021868b8(void* arg0, SafeAllocator* arg1);
 extern "C" int func_ov014_02186bc8(void* arg0, unsigned int arg1);
 extern "C" void func_ov014_02186b30(void* arg0);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov017_021c03a4(Struct_ov017_021c03a4* arg0) {
         InitVRAMBankSwitch_020979c0((VRAMBankSwitch_020979c0*)arg0->unknown_1c_, 1);
         LoadOverlay_020a1940(OVERLAY_ID(14));
         PushSubOverlay_020a1ef0(1);
-        func_ov014_02186a70(arg0->unknown_20_);
+        ResetDefeatedMonsterListMenu_ov014_02186a70(arg0->unknown_20_);
         func_ov014_021868b8(arg0->unknown_20_, &arg0->unknown_8_);
         arg0->unknown_24_++;
         return;

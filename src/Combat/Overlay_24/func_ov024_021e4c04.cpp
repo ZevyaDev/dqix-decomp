@@ -106,7 +106,7 @@ extern "C" int func_0208776c(void*, int);
 extern "C" int func_02087860(Struct_02087860*, unsigned char);
 void UpdateCombatantAttack(int, int);
 void UpdateCombatantDefense(int, int);
-extern "C" int func_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
+extern "C" int SelectSleepMessage_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
 extern "C" int SelectConfusionMessage_ov024_021e9320(Struct_ov024_021dd828*, int, int);
 extern "C" int func_ov024_021e939c(Struct_ov024_021dbaf4_4*, int, int, int);
 extern "C" int SelectParalysisMessage_ov024_021e9464(Struct_ov024_021ddc80_4*, int, int);
@@ -190,7 +190,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
             && (int)inline_ov000_0215a908_5(combatant)->sleepSusceptibility_47_ > 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 20.5f)) {
                 hasTension = HasTension_ov024_021da998((Struct_ov024_021da670_6*)combatant);
-                int sleepMessageId = func_ov024_021e929c((Struct_ov024_021dbd84_6*)actionRunner, targetIndex, 1);
+                int sleepMessageId = SelectSleepMessage_ov024_021e929c((Struct_ov024_021dbd84_6*)actionRunner, targetIndex, 1);
                 AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, sleepMessageId);
                 isEffectApplied = 1;
                 SetSleep_02088338((unsigned char*)combatant->currentStats_);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Graphics/TextureArena.h"
 
-extern "C" void func_020dbebc(void* arg0);
+extern "C" void ResetEffectLoader_020dbebc(void* effectLoader);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
 struct TextureVRAMArea_0203d028;
@@ -17,7 +17,7 @@ static const int kLogOffset=0x4498, kIdOffset=0x840, kInternalOffset=0x2cc;
 extern "C" ARM void func_ov017_0218d5c8(unsigned char* arg0) {
 	int* var0 = *(int**)(arg0 + kLogOffset);
 	if (var0 != NULL) {
-		func_020dbebc(var0);
+		ResetEffectLoader_020dbebc(var0);
 	}
 	unsigned char* var1 = (unsigned char*)GetZone3D_02012fe4();
 	unsigned short var2 = *(unsigned short*)var1;

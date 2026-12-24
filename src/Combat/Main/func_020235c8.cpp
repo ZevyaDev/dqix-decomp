@@ -28,7 +28,7 @@ extern "C" {
     void func_0202720c(void* arg0);
     void func_02025f28(void* arg0);
     void func_02024000(void* arg0);
-    void func_0202427c(void* arg0);
+    void DrawMapNamePlate_0202427c(void* subScreenDisplay);
     void DrawScrollingMinimap_02024518(void* subScreenDisplay);
     void func_02024e78(void* arg0);
     void func_020251bc(void* arg0);
@@ -72,7 +72,7 @@ extern "C" ARM void func_020235c8(struct Struct_0202343c_3* arg0) {
         break;
     default:
         func_02024000(arg0);
-        func_0202427c(arg0);
+        DrawMapNamePlate_0202427c(arg0);
         func_02026ebc(arg0);
         switch (arg0->unknown_14_) {
         case 0:

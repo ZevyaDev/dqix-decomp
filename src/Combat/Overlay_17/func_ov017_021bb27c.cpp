@@ -70,7 +70,7 @@ struct Struct_ov017_021d6c20 { int unknown_0_; Vector3fix unknown_4_, unknown_10
 extern "C" int GetFollowCamera_020100f8(char*);
 extern "C" int* func_0202ae18();
 extern "C" Struct_ov017_021bb27c_4* GetZone3D_02012fe4();
-extern "C" void func_ov001_0215aa5c();
+extern "C" void DestroyScriptAllocators_ov001_0215aa5c();
 extern "C" void ResumeMovementUpdate_02033fdc(Struct_02033fdc*);
 extern "C" void SetMotionKeepingAnimation_02033b58(Struct_02033b58*, unsigned char);
 extern "C" int IsOnLadder_02039d7c(char*);
@@ -117,7 +117,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     wireless = func_0202ae18();
     Struct_ov017_021bb27c_4* zone = GetZone3D_02012fe4();
     if (!TestFlags00(gameResources, 0x1000)) {
-        func_ov001_0215aa5c();
+        DestroyScriptAllocators_ov001_0215aa5c();
     }
     if (eventTask->unknown_8_ == 0x7343 || eventTask->unknown_8_ == 0x7346 || eventTask->unknown_8_ == 0x7349) zone->unknown_27d6_ = eventTask->unknown_8_;
     for (int i = 0; i < 4; i++) {

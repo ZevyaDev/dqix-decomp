@@ -6,7 +6,7 @@ struct Struct_ov017_021a4e0c {
     short unknown_22_;
 };
 
-extern "C" void func_ov017_021c12fc(char* arg0, unsigned char, unsigned char);
+extern "C" void QueueAbbeyTask_ov017_021c12fc(char* gameResources, unsigned char, unsigned char);
 
 // USA: func_ov017_021a4e0c
 extern "C" ARM void func_ov017_021a4e0c(GameResources* arg0) {
@@ -17,5 +17,5 @@ extern "C" ARM void func_ov017_021a4e0c(GameResources* arg0) {
     GameResources* var3 = arg0;
     Struct_ov017_021a4e0c* var4 = (Struct_ov017_021a4e0c*)var3->unknown_ptr_array_371c[0];
     var4->unknown_22_ = var2;
-    func_ov017_021c12fc(var0, 1, 1);
+    QueueAbbeyTask_ov017_021c12fc(var0, 1, 1);
 }

@@ -5,29 +5,29 @@ extern "C" int DisableSubBGVRAMBanks(void);
 extern "C" void SetSubBGMode_020c3984(unsigned int bgMode);
 extern "C" void MapVRAMBanksToSubObj(unsigned short value);
 extern "C" void MapVRAMBanksToSubBG(int);
-extern "C" void func_02020968(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_0202099c(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetBG0SubControl_02020968(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
+extern "C" void SetBG1SubControl_0202099c(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 
-// USA: func_020209d0
-extern "C" ARM void func_020209d0(void* arg0) {
-    volatile unsigned int* var0 = (volatile unsigned int*)0x4001000;
+// USA: SetUpSubScreenBackgrounds_020209d0
+extern "C" ARM void SetUpSubScreenBackgrounds_020209d0(void* arg0) {
+    volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
 
     DisableSubObjVRAMBanks();
     DisableSubBGVRAMBanks();
     SetSubBGMode_020c3984(0);
 
-    *var0 = (*var0 & ~0x1f00) | 0x1300;
+    *subDisplayControl = (*subDisplayControl & ~0x1f00) | 0x1300;
     MapVRAMBanksToSubObj(0x100);
 
-    *var0 = (*var0 & 0xffcfffef) | 0x10;
+    *subDisplayControl = (*subDisplayControl & 0xffcfffef) | 0x10;
     MapVRAMBanksToSubBG(0x80);
 
-    func_02020968(0, 0, 0xe, 0, 0);
-    func_0202099c(0, 0, 0xf, 0, 0);
+    SetBG0SubControl_02020968(0, 0, 0xe, 0, 0);
+    SetBG1SubControl_0202099c(0, 0, 0xf, 0, 0);
 
-    unsigned short* var1 = (unsigned short*)0x4001008;
-    var1[0] = (var1[0] & ~3) | 1;
-    var1[1] = (var1[1] & ~3);
-    var1[2] = (var1[2] & ~3) | 2;
-    var1[3] = (var1[3] & ~3) | 3;
+    unsigned short* priorityControlRegister = (unsigned short*)0x4001008;
+    priorityControlRegister[0] = (priorityControlRegister[0] & ~3) | 1;
+    priorityControlRegister[1] = (priorityControlRegister[1] & ~3);
+    priorityControlRegister[2] = (priorityControlRegister[2] & ~3) | 2;
+    priorityControlRegister[3] = (priorityControlRegister[3] & ~3) | 3;
 }

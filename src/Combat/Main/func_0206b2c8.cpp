@@ -32,7 +32,7 @@ extern "C" ARM void func_0206cbe8(void* arg0, unsigned short arg1, unsigned shor
 }
 #else
 
-extern "C" void* func_0206ac94(void* arg0);
+extern "C" void* FindControlCode_0206ac94(void* window);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
@@ -54,7 +54,7 @@ struct Struct_020678bc {
 
 // USA: func_0206b2c8
 extern "C" ARM void func_0206b2c8(Struct_020678bc* arg0, int, void*) {
-    void* var0 = func_0206ac94(arg0);
+    void* var0 = FindControlCode_0206ac94(arg0);
     if (var0 == NULL) {
         ResetMessageWindow_02043204((char*)arg0);
         CloseMessageWindow_02043124(arg0);

@@ -18,7 +18,7 @@
 extern "C" void* func_0202ae18(void);
 extern "C" void* func_0202ae24(void);
 extern "C" void* GetWirelessLockTable_020e2ff8(void);
-extern "C" void* func_020e3580(void);
+extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int StartLocalWireless_0202b000(void* wireless);
 extern "C" void EndLocalWirelessSession_ov017_021c37a4(void);
 extern "C" void func_0202c778(unsigned char* arg0);
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021c36a0(void) {
 	GameObject* var3 = var0->GetProtagonist();
 	void* var4 = func_0202ae24();
 	void* var5 = GetWirelessLockTable_020e2ff8();
-	void* var6 = func_020e3580();
+	void* var6 = GetJoinLock_020e3580();
 
 	if (StartLocalWireless_0202b000(var2) != 0) {
 		EndLocalWirelessSession_ov017_021c37a4();

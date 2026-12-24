@@ -112,7 +112,7 @@ extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFull
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
-extern "C" void func_ov017_021a65c4(void* arg0, unsigned char arg1, int arg2);
+extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
 extern "C" void ResetEventTask_ov017_021baedc(unsigned char* node, int isRestart);
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
@@ -379,7 +379,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
             ResetZoneLoadTask_ov017_0219e310(zoneLoadTask, 0);
             AppendToQueue_020469b4((Queue_0201bdac_2*)queueFromGameResources, (QueueNode_0201bdac*)zoneLoadTask);
             if (isFieldStop) {
-                func_ov017_021a65c4(gameResources, 1, 0);
+                QueueArrivalEffectTask_ov017_021a65c4(gameResources, 1, 0);
             }
         } else {
             unsigned char* eventTask = *(unsigned char**)(gameResources + Enum_ov017_021a86d0_14132);

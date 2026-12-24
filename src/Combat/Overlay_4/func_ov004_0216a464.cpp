@@ -6,7 +6,6 @@ enum{Enum_ov004_0216a464_400=0x190,Enum_ov004_0216a464_2456=0x998};
 #endif
 #if defined(jpn)
 #define func_ov023_021f6524 func_ov004_02168f08
-#define func_ov004_02168b08 func_ov004_02169040
 #define func_ov023_021f65d4 func_ov004_02168eac
 #endif
 
@@ -15,7 +14,7 @@ enum{Enum_ov004_0216a464_400=0x190,Enum_ov004_0216a464_2456=0x998};
 
 extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
 struct StringList_02072a68_2;
-extern "C" StringList_02072a68_2* func_ov004_02168b08(void* arg0, int arg1);
+extern "C" StringList_02072a68_2* FindMenuStringList_ov004_02168b08(void* menu, int id);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(char* grid);
 extern "C" void func_ov004_0216950c(void* arg0);
@@ -58,7 +57,7 @@ extern "C" ARM int func_ov004_0216a464(void* arg0) {
     if (!*(void**)((char*)gBattleRecordsMenu_ov004_02171030 + Enum_ov004_0216a464_400)) return 0;
 
     void* var0 = func_ov023_021f6524(arg0, 0x64);
-    StringList_02072a68_2* var1 = func_ov004_02168b08(arg0, 3);
+    StringList_02072a68_2* var1 = FindMenuStringList_ov004_02168b08(arg0, 3);
     int var2 = GetMessageWindow_020421a0();
     GetMenuGridCursorIndex_ov023_021f9bc8((char*)var0);
     func_ov004_0216950c(arg0);

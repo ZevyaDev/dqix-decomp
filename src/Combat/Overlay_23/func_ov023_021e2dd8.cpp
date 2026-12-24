@@ -13,8 +13,8 @@
 
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_020de848(void* itemTable);
-extern "C" void func_ov023_021e20c0(void* arg0);
+extern "C" void func_020de848(void* arg0);
+extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 extern "C" void GetExistingPartyOrder_020dc4d0(signed char* outPartyOrder, signed char* outCount);
 
 // USA: func_ov023_021e2dd8
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov023_021e2dd8(unsigned char* arg0) {
     *(unsigned int*)(arg0 + 0xcc) = 0;
     *(unsigned int*)(arg0 + 0xd0) = 0;
 
-    func_ov023_021e20c0(arg0 + 0xd4);
+    ResetLayout_ov023_021e20c0(arg0 + 0xd4);
 
     *(unsigned int*)(arg0 + Enum_ov023_021e2dd8_296) = 0;
     *(unsigned int*)(arg0 + Enum_ov023_021e2dd8_300) = 0;
