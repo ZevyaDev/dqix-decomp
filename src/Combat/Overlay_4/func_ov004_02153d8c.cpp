@@ -18,7 +18,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" void* func_ov004_02153c74(void*);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void* func_0205ec34(void);
 extern "C" void SetMenuObjectItemInfoPanelItem_ov023_021fbdcc(void*, int);
 
