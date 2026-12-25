@@ -35,14 +35,14 @@ struct Struct_ov003_02165278_2 {
     char unknown_328_[RG(0x38c - 0x328, 0x274 - 0x210)];
     struct SpriteAnimationList_0205a254* unknown_38c_;
     char unknown_390_[RG(0x464 - 0x390, 0x28c - 0x278)];
-    unsigned int unknown_464_;
+    unsigned int flags_464_;
     char unknown_468_[0x484 - 0x468];
-    short unknown_484_;
-    short unknown_486_;
-    short unknown_488_;
+    short messageId_484_;
+    short nextMessageId_486_;
+    short activeWindowId_488_;
     char unknown_48a_[0x4a3 - 0x48a];
-    unsigned char unknown_4a3_;
-    unsigned char unknown_4a4_;
+    unsigned char state_4a3_;
+    unsigned char step_4a4_;
 };
 
 extern "C" void* func_020d6c00(void);
@@ -62,15 +62,15 @@ extern "C" void StartLocalWirelessHosting_ov017_021c35ac(void);
 extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
     void* var0 = func_020d6c00();
     Struct_ov003_02165278* var1 = GetNoticeQueue_020936f8();
-    unsigned char var2 = arg0->unknown_4a4_;
+    unsigned char var2 = arg0->step_4a4_;
     struct MenuLayout_0207fe44* var3 = arg0->pMenuLayout_324_;
 
     if (var2 == 0xb) {
-        arg0->unknown_484_ = 0x19;
-        arg0->unknown_4a4_++;
+        arg0->messageId_484_ = 0x19;
+        arg0->step_4a4_++;
     } else if (var2 == 0xc) {
         func_ov003_021612c0(arg0);
-        arg0->unknown_4a4_++;
+        arg0->step_4a4_++;
     } else if (var2 == 0xd) {
         int var4 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);
         if (var4 != -1) {
@@ -78,16 +78,16 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
                 return;
             }
             CloseMenuLayoutWindows_0207fe44(var3);
-            arg0->unknown_484_ = 0x1a;
-            arg0->unknown_4a4_++;
+            arg0->messageId_484_ = 0x1a;
+            arg0->step_4a4_++;
             var1->isRunning_3c9_0_ = 0;
         } else {
-            arg0->unknown_488_ = -1;
-            arg0->unknown_484_ = 0x3b;
-            arg0->unknown_486_ = 1;
+            arg0->activeWindowId_488_ = -1;
+            arg0->messageId_484_ = 0x3b;
+            arg0->nextMessageId_486_ = 1;
             CloseMenuLayoutWindows_0207fe44(var3);
-            arg0->unknown_4a3_ = 10;
-            arg0->unknown_4a4_ = 0;
+            arg0->state_4a3_ = 10;
+            arg0->step_4a4_ = 0;
         }
     } else if (var2 == 0xe) {
         if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() != 0) {
@@ -95,9 +95,9 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         }
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x80);
         ResetSaveProgress_020a9ea4((struct SaveProgress_020a9ea4*)((char*)arg0 + RG(0x4b4, 0x2dc)));
-        arg0->unknown_4a4_++;
+        arg0->step_4a4_++;
     } else if (var2 == 0xf) {
-        arg0->unknown_464_ |= 0x2000000;
+        arg0->flags_464_ |= 0x2000000;
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
         if (UpdateSaveProgress_020aad1c((char*)arg0 + RG(0x4b4, 0x2dc), &g_fileScratchSpace, 10, 0) == 1) {
@@ -109,9 +109,9 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
             if (var5 != NULL) {
                 var5->unknown_15_ &= ~8;
             }
-            arg0->unknown_464_ &= ~0x2000000;
-            arg0->unknown_484_ = 0x30;
-            arg0->unknown_4a4_++;
+            arg0->flags_464_ &= ~0x2000000;
+            arg0->messageId_484_ = 0x30;
+            arg0->step_4a4_++;
             ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
         }
         BackgroundLoader::RemoveLockGlobal();
@@ -119,8 +119,8 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         StartLocalWirelessHosting_ov017_021c35ac();
         StartNoticeQueue_020939dc(var1);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var0, 0x20);
-        arg0->unknown_484_ = 0x1b;
-        arg0->unknown_4a4_++;
+        arg0->messageId_484_ = 0x1b;
+        arg0->step_4a4_++;
         GameObject* var6 = GameState::GetInstance()->GetProtagonist();
         if (var6 == NULL) {
             return;
@@ -128,20 +128,20 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)var6, 1);
     } else if (var2 == 0x11) {
         func_ov003_021612c0(arg0);
-        arg0->unknown_4a4_++;
+        arg0->step_4a4_++;
     } else if (var2 == 0x12) {
         int var7 = UpdatePattyMenuYesNoChoice_ov003_02161344(arg0);
         if (var7 != -1) {
             if (var7 != 1) {
                 return;
             }
-            arg0->unknown_484_ = 0x1c;
-            arg0->unknown_4a3_ = 0x10;
-            arg0->unknown_4a4_ = 0;
+            arg0->messageId_484_ = 0x1c;
+            arg0->state_4a3_ = 0x10;
+            arg0->step_4a4_ = 0;
         } else {
-            arg0->unknown_484_ = 0x1d;
-            arg0->unknown_4a3_ = 0x10;
-            arg0->unknown_4a4_ = 0;
+            arg0->messageId_484_ = 0x1d;
+            arg0->state_4a3_ = 0x10;
+            arg0->step_4a4_ = 0;
         }
     }
 }

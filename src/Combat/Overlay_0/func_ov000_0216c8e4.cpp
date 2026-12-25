@@ -16,8 +16,8 @@ struct Struct_ov000_0216c8e4 {
     int opcode_0_;
     int unknown_4_;
     unsigned short slowMotionSpeed_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
+    unsigned short slowMotionTime_a_;
+    unsigned short slowMotionDelay_c_;
 };
 
 extern "C" void AppendBACTCommand_ov000_02169b78(struct Struct_ov000_0216c8e4*);
@@ -28,8 +28,8 @@ extern "C" ARM int func_ov000_0216c8e4(struct Struct_0201d530* arg0) {
     if (var0 == 0) return 0;
     var0->opcode_0_ = 0x74;
     var0->slowMotionSpeed_8_ = (unsigned short)(int)(((Script::Parameter*)arg0)->ToFloat() * 4096.0f);
-    var0->unknown_a_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-    var0->unknown_c_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
+    var0->slowMotionTime_a_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
+    var0->slowMotionDelay_c_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;
 }

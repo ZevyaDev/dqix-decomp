@@ -43,20 +43,20 @@ struct Struct_ov017_021bb27c_4 {
 struct Struct_ov017_021bb27c_5 { unsigned short unknown_0_; unsigned char unknown_2_; char unknown_3_[0xb]; unsigned char unknown_e_; };
 struct Struct_ov017_021bb27c_6 { unsigned short unknown_0_; unsigned char unknown_2_; };
 struct Struct_ov017_021bb27c_7 {
-    char unknown_0_[8]; unsigned short unknown_8_, unknown_a_; char unknown_c_[5]; unsigned char unknown_11_, unknown_12_;
-    char unknown_13_[3]; unsigned short unknown_16_, unknown_18_;
+    char unknown_0_[8]; unsigned short unknown_8_, state_a_; char unknown_c_[5]; unsigned char unknown_11_, isSentToGuests_12_;
+    char unknown_13_[3]; unsigned short unknown_16_, syncEventId_18_;
 #if defined(jpn)
     char unknown_1a_[0x78 - 0x1a];
 #else
     char unknown1_1a_[0x7c - 0x1a];
 #endif
-    SafeAllocator unknown_7c_;
-    char unknown_90_[0xa]; unsigned char unknown_9a_; char unknown_9b_[0x34]; unsigned char unknown_cf_;
-    char unknown_d0_[0x2d]; unsigned char unknown_fd_; char unknown_fe_; unsigned char unknown_ff_;
-    char unknown_100_[4]; unsigned char unknown_104_; char unknown_105_[3]; unsigned char unknown_108_;
-    char unknown_109_[3]; unsigned char unknown_10c_; char unknown_10d_[9]; signed char unknown_116_;
-    char unknown_117_[0xd]; SafeAllocator unknown_124_; SafeAllocator* unknown_138_;
-    char unknown_13c_[0x38]; unsigned char unknown_174_, unknown_175_;
+    SafeAllocator eventAllocator_7c_;
+    char unknown_90_[0xa]; unsigned char isBattleTransitionQueued_9a_; char unknown_9b_[0x34]; unsigned char unknown_cf_;
+    char unknown_d0_[0x2d]; unsigned char isChainedEvent_fd_; char unknown_fe_; unsigned char isEventEnded_ff_;
+    char unknown_100_[4]; unsigned char isMapDisplaySuspended_104_; char unknown_105_[3]; unsigned char unknown_108_;
+    char unknown_109_[3]; unsigned char unknown_10c_; char unknown_10d_[9]; signed char starterMemberIndex_116_;
+    char unknown_117_[0xd]; SafeAllocator questDisplayAllocator_124_; SafeAllocator* pQuestDisplayAllocator_138_;
+    char unknown_13c_[0x38]; unsigned char unknown_174_, deferredModelLoadMask_175_;
 };
 struct Struct_ov017_021bb27c {
 #if defined(jpn)
@@ -142,7 +142,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
             Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, party->unknown_f78_[i]);
             if (partyMemberBase) { SetPartyMemberFieldAbsence_02053ec8(partyMemberBase, 0); func_02053f04(partyMemberBase); }
         }
-        if (eventTask->unknown_12_) {
+        if (eventTask->isSentToGuests_12_) {
             GetOwnPartyLeaderObjectIndex_020100b0(gameState);
             for (int i = 0; i < 4; i++) {
                 Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
@@ -151,8 +151,8 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
                 }
             }
         }
-        if (eventTask->unknown_116_ >= 0) {
-            Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, eventTask->unknown_116_);
+        if (eventTask->starterMemberIndex_116_ >= 0) {
+            Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, eventTask->starterMemberIndex_116_);
             if (partyMemberBase) {
                 partyMemberBase->unknown_c1_0_ &= ~1; partyMemberBase->unknown_c1_0_ &= ~2; partyMemberBase->unknown_18c_ &= ~2;
             }
@@ -164,29 +164,29 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         ClearFlags00(gameResources, 0x800);
         ClearFlags00(gameResources, 0x4000);
     }
-    void* block = eventTask->unknown_124_.GetSignedAllocator();
-    if (block) { eventTask->unknown_124_.Destroy(); eventTask->unknown_7c_.Free(block); }
+    void* block = eventTask->questDisplayAllocator_124_.GetSignedAllocator();
+    if (block) { eventTask->questDisplayAllocator_124_.Destroy(); eventTask->eventAllocator_7c_.Free(block); }
     if (!TestFlags00(gameResources, 0x1000)) {
-        block = eventTask->unknown_7c_.GetSignedAllocator();
-        if (block) { eventTask->unknown_7c_.Destroy(); func_02012da4(&gMainHeap_02114e20, block); }
+        block = eventTask->eventAllocator_7c_.GetSignedAllocator();
+        if (block) { eventTask->eventAllocator_7c_.Destroy(); func_02012da4(&gMainHeap_02114e20, block); }
     }
-    if (eventTask->unknown_138_) {
-        block = eventTask->unknown_138_->GetSignedAllocator();
-        if (block) { eventTask->unknown_138_->Destroy(); func_02012da4(&gMainHeap_02114e20, block); }
-        eventTask->unknown_138_ = 0;
+    if (eventTask->pQuestDisplayAllocator_138_) {
+        block = eventTask->pQuestDisplayAllocator_138_->GetSignedAllocator();
+        if (block) { eventTask->pQuestDisplayAllocator_138_->Destroy(); func_02012da4(&gMainHeap_02114e20, block); }
+        eventTask->pQuestDisplayAllocator_138_ = 0;
     }
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x20000);
     for (int i = 0; i < 4; i++) RequestCombatantStatusLooks_ov017_02191fec(gameResources, i);
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x400f);
     Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
-    if (eventTask->unknown_104_ && !battleManager->unknown_2_ && (!zoneEntry->unknown_2_ || eventTask->unknown_10c_) &&
+    if (eventTask->isMapDisplaySuspended_104_ && !battleManager->unknown_2_ && (!zoneEntry->unknown_2_ || eventTask->unknown_10c_) &&
         !IsTypeInQueue_02046b60(queue, 10) && !(eventTask->unknown_16_ == 1 && eventTask->unknown_cf_ == 2)) {
         RestartMapDisplay_020dc2d0(0);
     }
-    eventTask->unknown_ff_ = 1;
+    eventTask->isEventEnded_ff_ = 1;
     for (int i = 0; i < 4; i++) {
         if (eventTask->unknown_174_ & (1 << i)) RemovePartyMember_ov017_02190264(gameResources, i);
-        if (eventTask->unknown_175_ & (1 << i)) QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, i, 0, 0, 1);
+        if (eventTask->deferredModelLoadMask_175_ & (1 << i)) QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, i, 0, 0, 1);
     }
     if (currentLeader) EnablePlayerControl_020397c0(currentLeader);
     if (followCamera) EnableCameraTurning_020a27ac(followCamera);
@@ -200,11 +200,11 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         if (fix32abs(leaderPosition.z - partyPlacement->unknown_4_.z) > partyPlacement->unknown_10_.z) break;
         func_ov017_021921fc(&partyPlacement->unknown_1c_, currentLeader->obj3D_.rotation_.y, 0); break;
     }
-    eventTask->unknown_cf_ = 0xff; eventTask->unknown_9a_ = 0;
+    eventTask->unknown_cf_ = 0xff; eventTask->isBattleTransitionQueued_9a_ = 0;
     Struct_ov017_021bb27c* var24 = (Struct_ov017_021bb27c*)gameResources;
-    if (eventTask->unknown_18_ == var24->unknown_44ac_) var24->unknown_44ac_ = 0;
+    if (eventTask->syncEventId_18_ == var24->unknown_44ac_) var24->unknown_44ac_ = 0;
     if (IsLocalWirelessOn_0202b7d8(wireless)) {
-        if (eventTask->unknown_a_ <= 2 && eventTask->unknown_fd_) return;
+        if (eventTask->state_a_ <= 2 && eventTask->isChainedEvent_fd_) return;
         Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
         if (zoneEntry->unknown_2_ && eventTask->unknown_108_) zoneEntry->unknown_e_ = 1;
         else func_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), eventTask->unknown_108_);

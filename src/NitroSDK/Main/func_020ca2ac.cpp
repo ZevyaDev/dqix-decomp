@@ -9,11 +9,11 @@
 extern "C" void func_020ca364(void);
 
 struct Struct_02111684_4 {
-    int unknown_0_;
-    int unknown_4_;
+    int isBusy_0_;
+    int dmaChannel_4_;
     char unknown_8_[8];
-    DMACompletionCallback unknown_10_;
-    int unknown_14_;
+    DMACompletionCallback onCompletion_10_;
+    int callbackUserdata_14_;
 };
 extern struct Struct_02111684_4 gGeometryFifoDMATransfer_02111684;
 
@@ -26,12 +26,12 @@ extern "C" ARM void func_020ca2ac(int arg0, unsigned int arg1, unsigned int arg2
         return;
     }
 
-    while (*(volatile int*)&gGeometryFifoDMATransfer_02111684.unknown_0_ != 0) ;
+    while (*(volatile int*)&gGeometryFifoDMATransfer_02111684.isBusy_0_ != 0) ;
 
-    *(volatile int*)&gGeometryFifoDMATransfer_02111684.unknown_0_ = 1;
-    gGeometryFifoDMATransfer_02111684.unknown_4_ = arg0;
-    gGeometryFifoDMATransfer_02111684.unknown_10_ = arg3;
-    gGeometryFifoDMATransfer_02111684.unknown_14_ = arg4;
+    *(volatile int*)&gGeometryFifoDMATransfer_02111684.isBusy_0_ = 1;
+    gGeometryFifoDMATransfer_02111684.dmaChannel_4_ = arg0;
+    gGeometryFifoDMATransfer_02111684.onCompletion_10_ = arg3;
+    gGeometryFifoDMATransfer_02111684.callbackUserdata_14_ = arg4;
 
     VerifyDMATimingChangePermitted_020c9fd0(arg0, 0x38000000);
     VerifyDMASource(arg0, arg1, arg2, 0);

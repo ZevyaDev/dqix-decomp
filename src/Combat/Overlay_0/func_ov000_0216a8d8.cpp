@@ -14,7 +14,7 @@ struct Struct_ov000_0216a8d8 {
     int opcode_0_;
     int pNext_4_;
     unsigned char selector_8_;
-    unsigned char unknown_9_;
+    unsigned char isVisible_9_;
 };
 
 extern "C" void AppendBACTCommand_ov000_02169b78(struct Struct_ov000_0216a8d8*);
@@ -26,7 +26,7 @@ extern "C" ARM int AppendBACTSetObjectsVisibleCommand_ov000_0216a8d8(struct Stru
     var0->pNext_4_ = 0;
     var0->opcode_0_ = 0x16;
     var0->selector_8_ = (unsigned char)((Script::Parameter*)params)->ToInt();
-    var0->unknown_9_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+    var0->isVisible_9_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
     AppendBACTCommand_ov000_02169b78(var0);
     return 1;
 }

@@ -15,15 +15,15 @@ struct Vector3i;
 struct Struct_0205faf4;
 
 struct Struct_02108cec_3 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char storySubStep_0_;
+    unsigned char storyStep_1_;
+    unsigned char storyChapter_2_;
     unsigned char unknown_3_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short unknown_8_;
     unsigned short placementCount_a_;
-    unsigned short unknown_c_;
+    unsigned short zoneId_c_;
     unsigned short unknown_e_;
     void* pPlacementList_10_;
     void* pAllocator_14_;
@@ -57,7 +57,7 @@ extern "C" ARM int func_0206c2c0(void* arg0, int arg1) {
     var7 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
 
     var13 = var5 * 1000 + var6 * 10 + var7;
-    var11 = gNPCPlacementParseState_02108cec.unknown_0_ + (gNPCPlacementParseState_02108cec.unknown_2_ * 1000 + gNPCPlacementParseState_02108cec.unknown_1_ * 10);
+    var11 = gNPCPlacementParseState_02108cec.storySubStep_0_ + (gNPCPlacementParseState_02108cec.storyChapter_2_ * 1000 + gNPCPlacementParseState_02108cec.storyStep_1_ * 10);
     var12 = var2 * 1000 + var3 * 10 + var4;
     if (var11 < var12 || var13 < var11) {
         return 1;
@@ -77,7 +77,7 @@ extern "C" ARM int func_0206c2c0(void* arg0, int arg1) {
     var9 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x38)))->ToInt();
     var10 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x40)))->ToInt();
 
-    if (var9 != gNPCPlacementParseState_02108cec.unknown_c_) {
+    if (var9 != gNPCPlacementParseState_02108cec.zoneId_c_) {
         RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var10);
         return 1;
     }

@@ -26,9 +26,9 @@ struct Struct_ov017_021d8438_4 {
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
-    int unknown_4_;
+    int storyStep_4_;
     unsigned char unknown_8_[8];
-    int unknown_10_;
+    int pOverrideText_10_;
 };
 extern struct Struct_ov017_021d8438_4 gTalkScriptState_ov017_021d8438;
 
@@ -37,7 +37,7 @@ extern struct Struct_ov017_021d7c54_3 gTalkScriptMatchedQuestIds_ov017_021d7c54;
 
 // USA: func_ov017_021ba124
 extern "C" ARM int func_ov017_021ba124(struct Struct_0201c1c8* arg0, int arg1) {
-    if (gTalkScriptState_ov017_021d8438.unknown_10_ != 0) return 1;
+    if (gTalkScriptState_ov017_021d8438.pOverrideText_10_ != 0) return 1;
     if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ > -1) return 1;
     if (gTalkScriptState_ov017_021d8438.unknown_1_ != 0) return 1;
     if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ > -1) return 1;
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov017_021ba124(struct Struct_0201c1c8* arg0, int arg1) {
     struct Struct_0201c1c8* var2 = (struct Struct_0201c1c8*)((char*)arg0 + 8);
     arg0 = (struct Struct_0201c1c8*)((char*)arg0 + 16);
     int var3 = ((Script::Parameter*)var2)->ToInt();
-    if (var1 >= 0 && (gTalkScriptState_ov017_021d8438.unknown_4_ < var1 || var3 < gTalkScriptState_ov017_021d8438.unknown_4_)) return 1;
+    if (var1 >= 0 && (gTalkScriptState_ov017_021d8438.storyStep_4_ < var1 || var3 < gTalkScriptState_ov017_021d8438.storyStep_4_)) return 1;
 
     if (arg1 >= 5) {
         int var4 = ((Script::Parameter*)arg0)->ToInt();

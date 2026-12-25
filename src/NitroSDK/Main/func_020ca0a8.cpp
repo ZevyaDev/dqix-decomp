@@ -12,14 +12,14 @@ typedef void (*Type_020ca0a8)(void* arg);
 
 struct Struct_02111684
 {
-    volatile int unknown_0_;
-    unsigned long unknown_4_;
-    unsigned long unknown_8_;
-    unsigned long unknown_c_;
-    Type_020ca0a8 unknown_10_;
-    void* unknown_14_;
+    volatile int isBusy_0_;
+    unsigned long dmaChannel_4_;
+    unsigned long sourceAddr_8_;
+    unsigned long remainingLength_c_;
+    Type_020ca0a8 onCompletion_10_;
+    void* callbackUserdata_14_;
     unsigned long unknown_18_;
-    InterruptHandlerProc unknown_1c_;
+    InterruptHandlerProc savedInterruptHandler_1c_;
 };
 
 extern Struct_02111684 gGeometryFifoDMATransfer_02111684;
@@ -49,7 +49,7 @@ extern "C" ARM void func_020ca0a8(unsigned long arg0, const void* arg1, unsigned
         return;
     }
 
-    while (gGeometryFifoDMATransfer_02111684.unknown_0_)
+    while (gGeometryFifoDMATransfer_02111684.isBusy_0_)
     {
     }
 
@@ -57,12 +57,12 @@ extern "C" ARM void func_020ca0a8(unsigned long arg0, const void* arg1, unsigned
     {
     }
 
-    gGeometryFifoDMATransfer_02111684.unknown_0_ = 1;
-    gGeometryFifoDMATransfer_02111684.unknown_4_ = arg0;
-    gGeometryFifoDMATransfer_02111684.unknown_8_ = (unsigned long)arg1;
-    gGeometryFifoDMATransfer_02111684.unknown_c_ = arg2;
-    gGeometryFifoDMATransfer_02111684.unknown_10_ = arg3;
-    gGeometryFifoDMATransfer_02111684.unknown_14_ = arg4;
+    gGeometryFifoDMATransfer_02111684.isBusy_0_ = 1;
+    gGeometryFifoDMATransfer_02111684.dmaChannel_4_ = arg0;
+    gGeometryFifoDMATransfer_02111684.sourceAddr_8_ = (unsigned long)arg1;
+    gGeometryFifoDMATransfer_02111684.remainingLength_c_ = arg2;
+    gGeometryFifoDMATransfer_02111684.onCompletion_10_ = arg3;
+    gGeometryFifoDMATransfer_02111684.callbackUserdata_14_ = arg4;
 
     VerifyDMASource(arg0, (unsigned long)arg1, arg2, 0);
     AwaitDMACompletion(arg0);
@@ -71,7 +71,7 @@ extern "C" ARM void func_020ca0a8(unsigned long arg0, const void* arg1, unsigned
         int var0 = DisableIRQInterrupts();
 
         gGeometryFifoDMATransfer_02111684.unknown_18_ = (REG_GXSTAT & 0xc0000000) >> 30;
-        gGeometryFifoDMATransfer_02111684.unknown_1c_ = GetInterruptHandler(0x200000);
+        gGeometryFifoDMATransfer_02111684.savedInterruptHandler_1c_ = GetInterruptHandler(0x200000);
 
         inline_020ca0a8(1);
         SetInterruptHandler(0x200000, (const void*)func_020ca1a0);

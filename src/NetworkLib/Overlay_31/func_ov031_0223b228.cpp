@@ -9,7 +9,7 @@ struct Struct_ov031_0223b228 {
 	unsigned char unknown_0_[0x100];
 	Struct_ov031_0223b228_2 unknown_100_[3];
 	unsigned char unknown_1cc_[0x34];
-	unsigned short unknown_200_;
+	unsigned short blockIndex_200_;
 	unsigned short unknown_202_;
 	unsigned char unknown_204_[4];
 	void* unknown_208_[16];
@@ -40,9 +40,9 @@ extern "C" ARM void func_ov031_0223b228(void) {
 			if ((gSettingsTransfer_ov031_02290d20->unknown_a94_ & 1) != 0) {
 				continue;
 			}
-			gSettingsTransfer_ov031_02290d20->unknown_200_++;
-			if (gSettingsTransfer_ov031_02290d20->unknown_200_ >= 0x24) {
-				gSettingsTransfer_ov031_02290d20->unknown_200_ = 0;
+			gSettingsTransfer_ov031_02290d20->blockIndex_200_++;
+			if (gSettingsTransfer_ov031_02290d20->blockIndex_200_ >= 0x24) {
+				gSettingsTransfer_ov031_02290d20->blockIndex_200_ = 0;
 			}
 		} else {
 			gSettingsTransfer_ov031_02290d20->unknown_202_ = 0xbc;
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov031_0223b228(void) {
 				continue;
 			}
 			gSettingsTransfer_ov031_02290d20->unknown_a93_ = 1;
-			gSettingsTransfer_ov031_02290d20->unknown_200_ = 0;
+			gSettingsTransfer_ov031_02290d20->blockIndex_200_ = 0;
 			gSettingsTransfer_ov031_02290d20->unknown_a94_ = 0;
 		}
 	} while (++var0 < 16);

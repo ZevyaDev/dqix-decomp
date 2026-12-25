@@ -11,15 +11,15 @@ extern unsigned char gScrollBarThumbHeights_ov031_022491f4[];
 
 struct Struct_ov031_022353b8 {
     char unknown_0_[0x10];
-    unsigned short unknown_10_;
+    unsigned short x_10_;
     char unknown_12_[0x16 - 0x12];
     unsigned short unknown_16_;
-    unsigned char unknown_18_;
-    unsigned char unknown_19_;
+    unsigned char dragStartThumbOffset_18_;
+    unsigned char trackHeight_19_;
     char unknown_1a_;
-    unsigned char unknown_1b_;
+    unsigned char thumbSizeIndex_1b_;
     unsigned char unknown_1c_;
-    unsigned char unknown_1d_;
+    unsigned char event_1d_;
 };
 
 extern Struct_ov031_022353b8* gScrollBar_ov031_02290cf4;
@@ -36,28 +36,28 @@ extern "C" ARM void func_ov031_022353b8(void) {
 
     {
         Struct_ov031_022353b8* var1 = gScrollBar_ov031_02290cf4;
-        if (var0[0] < var1->unknown_10_ - 0x1e) {
+        if (var0[0] < var1->x_10_ - 0x1e) {
             goto fail;
         }
 
         int var2 = var0[1] - var1->unknown_16_;
-        int var3 = var1->unknown_18_ + var2;
+        int var3 = var1->dragStartThumbOffset_18_ + var2;
         if (var3 < 0) {
             var3 = 0;
         } else {
-            unsigned char var4 = gScrollBarThumbHeights_ov031_022491f4[var1->unknown_1b_];
-            int var5 = var1->unknown_19_ - var4;
+            unsigned char var4 = gScrollBarThumbHeights_ov031_022491f4[var1->thumbSizeIndex_1b_];
+            int var5 = var1->trackHeight_19_ - var4;
             if (var3 >= var5) var3 = var5;
         }
 
         func_ov031_02235488(var3);
         func_ov031_02235744(var3);
-        gScrollBar_ov031_02290cf4->unknown_1d_ = 2;
+        gScrollBar_ov031_02290cf4->event_1d_ = 2;
         return;
     }
 
 fail:
     StopWifiSetupSoundEffect_ov031_022368e0();
     gScrollBar_ov031_02290cf4->unknown_1c_ = 0;
-    gScrollBar_ov031_02290cf4->unknown_1d_ = 3;
+    gScrollBar_ov031_02290cf4->event_1d_ = 3;
 }

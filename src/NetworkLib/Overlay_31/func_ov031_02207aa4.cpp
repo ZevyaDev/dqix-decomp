@@ -6,9 +6,9 @@
 struct Struct_ov031_0224e3b8_2 {
 	char unknown_0_[0x20];
 	char unknown_20_[0x30];
-	int unknown_50_;
-	int unknown_54_;
-	unsigned short unknown_58_;
+	int lastUsedTime_50_;
+	int serverAddress_54_;
+	unsigned short serverPort_58_;
 	unsigned char unknown_5a_;
 	char unknown_5b_[0x5c - 0x5b];
 };
@@ -25,10 +25,10 @@ extern "C" ARM void func_ov031_02207aa4(void* arg0, int arg1, int arg2) {
 	var2 = gSSLSessionCache_ov031_0224e3b8;
 	var0 = 0;
 	do {
-		if (var2->unknown_5a_ != 0 && var2->unknown_54_ == arg1 && var2->unknown_58_ == arg2) {
+		if (var2->unknown_5a_ != 0 && var2->serverAddress_54_ == arg1 && var2->serverPort_58_ == arg2) {
 			VectorizedInvertedMemcpy(var2, (char*)arg0 + 0x74, 0x20);
 			VectorizedInvertedMemcpy(var2->unknown_20_, arg0, 0x30);
-			var2->unknown_50_ = (int)(GetCurrentTimestamp() >> 16);
+			var2->lastUsedTime_50_ = (int)(GetCurrentTimestamp() >> 16);
 			*(unsigned char*)((char*)arg0 + 0x30) = 1;
 			break;
 		}

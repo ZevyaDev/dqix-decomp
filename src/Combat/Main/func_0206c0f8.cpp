@@ -14,15 +14,15 @@ struct Vector3i;
 struct Struct_0205faf4;
 
 struct Struct_02108cec_2 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char storySubStep_0_;
+    unsigned char storyStep_1_;
+    unsigned char storyChapter_2_;
     unsigned char unknown_3_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short unknown_8_;
     unsigned short placementCount_a_;
-    unsigned short unknown_c_;
+    unsigned short zoneId_c_;
     unsigned short unknown_e_;
     void* pPlacementList_10_;
     void* pAllocator_14_;
@@ -43,11 +43,11 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     gNPCPlacementParseState_02108cec.placementCount_a_ = gNPCPlacementParseState_02108cec.placementCount_a_ + 1;
 
     var2 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    if (var2 != gNPCPlacementParseState_02108cec.unknown_2_) return 1;
+    if (var2 != gNPCPlacementParseState_02108cec.storyChapter_2_) return 1;
     var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-    if (var3 != gNPCPlacementParseState_02108cec.unknown_1_) return 1;
+    if (var3 != gNPCPlacementParseState_02108cec.storyStep_1_) return 1;
     var4 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
-    if (var4 != gNPCPlacementParseState_02108cec.unknown_0_) return 1;
+    if (var4 != gNPCPlacementParseState_02108cec.storySubStep_0_) return 1;
     var5 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
 
     {
@@ -62,7 +62,7 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     var6 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x20)))->ToInt();
     var7 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
 
-    if (var6 != gNPCPlacementParseState_02108cec.unknown_c_) {
+    if (var6 != gNPCPlacementParseState_02108cec.zoneId_c_) {
         RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
         return 1;
     }

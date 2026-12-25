@@ -6,7 +6,7 @@ struct Struct_ov031_02210050_2 { int unknown_0_; int unknown_4_; };
 struct Struct_ov031_02210050 {
     int unknown_0_;
     int unknown_4_;
-    Mutex unknown_8_;
+    Mutex mutex_8_;
     char unknown_20_[8];
     int unknown_28_;
     int unknown_2c_;
@@ -15,7 +15,7 @@ struct Struct_ov031_02210050 {
     char unknown_38_[8];
     int unknown_40_;
     char unknown_44_[0x174];
-    int unknown_1b8_;
+    int pSocket_1b8_;
     Mutex unknown_1bc_;
     char unknown_1d4_[0x800];
     int unknown_9d4_;
@@ -47,14 +47,14 @@ extern "C" ARM void func_ov031_02210050(Struct_ov031_02210050* arg0, int arg1, i
     VectorizedMemset(arg0, 0, 0x12d0);
     data_ov031_0224e588->unknown_0_ = 0;
     data_ov031_0224e588->unknown_4_ = 0;
-    ZeroInitializeMutex(&data_ov031_0224e588->unknown_8_);
+    ZeroInitializeMutex(&data_ov031_0224e588->mutex_8_);
     data_ov031_0224e588->unknown_28_ = arg1;
     data_ov031_0224e588->unknown_2c_ = arg2;
     func_020d2f28(data_ov031_0224e588->unknown_38_, data_ov031_022499f4, 5);
     Struct_ov031_02210050* var0 = data_ov031_0224e588;
     var0->unknown_34_ = 0;
     data_ov031_0224e588->unknown_40_ = 0;
-    data_ov031_0224e588->unknown_1b8_ = -59;
+    data_ov031_0224e588->pSocket_1b8_ = -59;
     data_ov031_0224e588->unknown_9d4_ = gSSLExpectedServerName_ov031_02249928;
     data_ov031_0224e588->unknown_9e8_ = &data_ov031_0224992c;
     data_ov031_0224e588->unknown_9ec_ = 1;

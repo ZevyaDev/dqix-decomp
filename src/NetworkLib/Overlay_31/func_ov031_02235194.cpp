@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02235194 {
-    void* unknown_0_;
+    void* pThumbSprite_0_;
     char unknown_4_[8];
-    void* unknown_c_;
+    void* pTask_c_;
 };
 
 extern "C" Struct_ov031_02235194* gScrollBar_ov031_02290cf4;
@@ -16,7 +16,7 @@ extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 
 // USA: func_ov031_02235194
 extern "C" ARM void func_ov031_02235194(void) {
-    RemoveTask_ov031_0223e2e0(0, gScrollBar_ov031_02290cf4->unknown_c_);
-    FreeSprite_ov031_0223ba20(gScrollBar_ov031_02290cf4->unknown_0_);
+    RemoveTask_ov031_0223e2e0(0, gScrollBar_ov031_02290cf4->pTask_c_);
+    FreeSprite_ov031_0223ba20(gScrollBar_ov031_02290cf4->pThumbSprite_0_);
     FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gScrollBar_ov031_02290cf4);
 }

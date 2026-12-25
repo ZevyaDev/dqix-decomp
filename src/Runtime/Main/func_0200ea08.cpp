@@ -11,8 +11,8 @@ struct Struct_0200ea08_2 {
 
 struct Struct_0200ea08 {
     unsigned char* unknown_0_;
-    void* unknown_4_;
-    void* unknown_8_;
+    void* pThrownObject_4_;
+    void* pDestructor_8_;
     Struct_0200ea08_2* unknown_c_;
     char* unknown_10_;
     char* unknown_14_;
@@ -48,9 +48,9 @@ extern "C" ARM void func_0200ea08(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1
     UnwindStackToAction_0200df80(arg0, arg1, arg3);
 
     var0 = (Struct_0200ea08_2*)(arg0->pFrame_18_ + arg2->unknown_8_);
-    var0->unknown_0_ = arg0->unknown_4_;
+    var0->unknown_0_ = arg0->pThrownObject_4_;
     var0->unknown_4_ = arg0->unknown_0_;
-    var0->unknown_8_ = arg0->unknown_8_;
+    var0->unknown_8_ = arg0->pDestructor_8_;
     var0->unknown_14_ = arg3;
 
     func_0200f2ec(arg0, arg1, arg1->unknown_0_ + arg2->unknown_4_);

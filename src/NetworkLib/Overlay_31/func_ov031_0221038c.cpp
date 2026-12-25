@@ -4,7 +4,7 @@
 struct Struct_ov031_0221038c {
     int unknown_0_;
     volatile int unknown_4_;
-    Mutex unknown_8_;
+    Mutex mutex_8_;
 };
 extern Struct_ov031_0221038c* data_ov031_0224e588;
 
@@ -12,9 +12,9 @@ extern Struct_ov031_0221038c* data_ov031_0224e588;
 extern "C" ARM void func_ov031_0221038c(int arg0) {
     Struct_ov031_0221038c* var0 = data_ov031_0224e588;
     if (var0 == NULL) return;
-    Mutex* var1 = &var0->unknown_8_;
+    Mutex* var1 = &var0->mutex_8_;
     (void)var0->unknown_4_;
     LockMutex(var1);
     if (data_ov031_0224e588->unknown_4_ != 2) data_ov031_0224e588->unknown_4_ = arg0;
-    UnlockMutex(&data_ov031_0224e588->unknown_8_);
+    UnlockMutex(&data_ov031_0224e588->mutex_8_);
 }

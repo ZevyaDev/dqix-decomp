@@ -67,9 +67,9 @@ struct Struct_ov027_021e3400 {
 };
 
 struct Struct_ov027_021e33e0_5 {
-    unsigned short unknown_0_;
+    unsigned short dmaChannel_0_;
     unsigned char unknown_2_[6];
-    Struct_ov027_021dbdec_4* unknown_8_;
+    Struct_ov027_021dbdec_4* pWirelessWork_8_;
     unsigned char unknown_c_[0x14];
     Struct_ov027_021e3400 unknown_20_;
 };
@@ -111,7 +111,7 @@ extern "C" int func_020d57f4(int arg0, int arg1, int arg2, int arg3, unsigned sh
 // USA: func_ov027_021dbdec
 extern "C" ARM void func_ov027_021dbdec(void* arg0) {
     Struct_ov027_021dbdec_2* var0 = (Struct_ov027_021dbdec_2*)arg0;
-    Struct_ov027_021dbdec_4* var1 = gMultibootWireless_ov027_021e33e0.unknown_8_;
+    Struct_ov027_021dbdec_4* var1 = gMultibootWireless_ov027_021e33e0.pWirelessWork_8_;
 
     switch (var0->unknown_0_) {
     case 0:
@@ -188,7 +188,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                         var2[var3].unknown_c0_.unknown_36_ = var0->unknown_36_;
                         var2[var3].unknown_c0_.unknown_38_ = var0->unknown_38_;
                         InvalidateDataCacheRange(&var1->unknown_600_[var3], 0xc0);
-                        DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.unknown_0_, (unsigned int)var1->unknown_440_,
+                        DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.dmaChannel_0_, (unsigned int)var1->unknown_440_,
                             (unsigned int)&var1->unknown_600_[var3], 0xc0);
                         var1->unknown_5ec_ = var3;
                         goto found;
@@ -198,7 +198,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                     var1->unknown_5e0_ = var3 + 1;
                     Memcpy16Bit_020ca3b8(var0, &var2[var3].unknown_c0_, 0xb8);
                     InvalidateDataCacheRange(&var1->unknown_600_[var3], 0xc0);
-                    DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.unknown_0_, (unsigned int)var1->unknown_440_,
+                    DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.dmaChannel_0_, (unsigned int)var1->unknown_440_,
                         (unsigned int)&var1->unknown_600_[var3], 0xc0);
                     var1->unknown_5ec_ = var3;
                 }
@@ -306,7 +306,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         } else {
             var1->unknown_51c_(0x12, var0);
         }
-        if (gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_526_ == 0) {
+        if (gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_526_ == 0) {
             var1->unknown_51c_(0x19, 0);
         }
         return;
@@ -317,7 +317,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
             var1->unknown_51c_(0x100, var0);
         } else {
             var1->unknown_52a_ = 0;
-            gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_528_ = 0;
+            gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_528_ = 0;
             func_ov027_021dd0cc(2, ShutDownWirelessDriver_020d503c((int)func_ov027_021dbdec));
         }
         return;
