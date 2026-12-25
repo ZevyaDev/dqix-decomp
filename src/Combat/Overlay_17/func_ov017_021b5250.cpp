@@ -37,43 +37,43 @@ struct Struct_ov017_021b5250_2 {
 
 struct Struct_ov017_021b5250 {
     char unknown_0_[8];
-    Struct_ov017_021b5250_2* unknown_8_;
-    int unknown_c_;
-    unsigned char unknown_10_;
+    Struct_ov017_021b5250_2* pActiveZone_8_;
+    int loadTaskId_c_;
+    unsigned char step_10_;
     char unknown_11_[3];
-    unsigned char* unknown_14_;
+    unsigned char* pPaddingSizes_14_;
 };
 
 // USA: func_ov017_021b5250
 extern "C" ARM void func_ov017_021b5250(Struct_ov017_021b5250* arg0) {
     GameState::GetInstance();
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (!var0->GetTaskStatus(arg0->unknown_c_)) {
+    if (!var0->GetTaskStatus(arg0->loadTaskId_c_)) {
         return;
     }
 
-    if (var0->GetDetailedTaskStatus(arg0->unknown_c_) == BackgroundLoader::TaskStatus_Complete) {
+    if (var0->GetDetailedTaskStatus(arg0->loadTaskId_c_) == BackgroundLoader::TaskStatus_Complete) {
         unsigned int var1;
         void* var2;
-        var0->GetLoadedFileByID(arg0->unknown_c_, &var2, &var1);
+        var0->GetLoadedFileByID(arg0->loadTaskId_c_, &var2, &var1);
         if (var2 != NULL) {
-            Struct_ov017_021b5250_2* var3 = arg0->unknown_8_;
+            Struct_ov017_021b5250_2* var3 = arg0->pActiveZone_8_;
             unsigned short var4[12];
             __clear(var4, sizeof(var4));
             short var5 = (short)CopyZoneMonsterIds_0209c0c0(&var3->unknown_44_, (Struct_0209c0c0*)var4);
-            char* var6 = arg0->unknown_8_->unknown_2f8_;
+            char* var6 = arg0->pActiveZone_8_->unknown_2f8_;
             ClearMonsterTable_0206efc4(var6);
-            Struct_ov017_021b5250_2* var7 = arg0->unknown_8_;
+            Struct_ov017_021b5250_2* var7 = arg0->pActiveZone_8_;
             func_0206f230(var6, var7->unknown_10_, (Struct_0206efd8*)var2, var1, (short*)var4, var5
 #if !defined(jpn)
-                , var7->unknown_14_, arg0->unknown_14_
+                , var7->unknown_14_, arg0->pPaddingSizes_14_
 #endif
             );
         }
     }
 
-    var0->RemoveTask(arg0->unknown_c_);
-    arg0->unknown_c_ = -1;
-    arg0->unknown_c_ = var0->QueueLoadFile(&data_ov017_021d7bc3, NULL);
-    arg0->unknown_10_ = 7;
+    var0->RemoveTask(arg0->loadTaskId_c_);
+    arg0->loadTaskId_c_ = -1;
+    arg0->loadTaskId_c_ = var0->QueueLoadFile(&data_ov017_021d7bc3, NULL);
+    arg0->step_10_ = 7;
 }

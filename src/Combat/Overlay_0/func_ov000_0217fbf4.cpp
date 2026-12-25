@@ -2,14 +2,14 @@
 
 struct Struct_ov000_0217fbf4 {
     char unknown_0_[0xc];
-    short unknown_c_;
+    short currHP_c_;
     char unknown_e_[0x10 - 0xe];
     signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     char unknown_19_[0x24 - 0x19];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[0x4c - 0x25];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -30,12 +30,12 @@ extern "C" ARM void func_ov000_0217fbf4(struct Struct_ov000_0217fbf4_2* arg0, in
         int var0;
         for (var0 = 0; var0 < 4; var0++) {
             struct Struct_ov000_0217fbf4* var1 = &arg0->unknown_958_[arg0->unknown_6c_[var0]];
-            if (var1->unknown_4c_ >= 0) {
-                var1->unknown_24_ |= 1;
-                if (var1->unknown_c_ == 0) {
-                    var1->unknown_10_[var1->unknown_18_] = 100;
-                    var1->unknown_24_ &= ~4;
-                    var1->unknown_24_ &= ~1;
+            if (var1->memberIndex_4c_ >= 0) {
+                var1->flags_24_ |= 1;
+                if (var1->currHP_c_ == 0) {
+                    var1->unknown_10_[var1->windowStackTop_18_] = 100;
+                    var1->flags_24_ &= ~4;
+                    var1->flags_24_ &= ~1;
                 }
             }
         }
@@ -44,8 +44,8 @@ extern "C" ARM void func_ov000_0217fbf4(struct Struct_ov000_0217fbf4_2* arg0, in
     int var2;
     for (var2 = 0; var2 < 4; var2++) {
         struct Struct_ov000_0217fbf4* var3 = &arg0->unknown_958_[arg0->unknown_6c_[var2]];
-        if (arg1 == var3->unknown_4c_) {
-            var3->unknown_24_ |= 1;
+        if (arg1 == var3->memberIndex_4c_) {
+            var3->flags_24_ |= 1;
             return;
         }
     }

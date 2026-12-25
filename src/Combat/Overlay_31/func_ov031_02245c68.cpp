@@ -23,7 +23,7 @@ extern "C" void func_ov031_02245e5c(void);
 
 struct Struct_ov031_0224c954 {
 	int unknown_0_;
-	char* unknown_4_;
+	char* pWirelessSettings_4_;
 	int unknown_8_;
 	int unknown_c_;
 };
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 			break;
 		case 3: {
 			int var2 = gWirelessConnectState_ov031_02291f24.unknown_c_ != 0 ? 0xc00000 : 0x800000;
-			char* var3 = gWirelessConnectParameters_ov031_0224c954.unknown_4_;
+			char* var3 = gWirelessConnectParameters_ov031_0224c954.pWirelessSettings_4_;
 			int var4 = (gWirelessConnectParameters_ov031_0224c954.unknown_8_ | 0xbffe) | var2;
 			var0 = func_ov031_0220cdf4((int)var3, (int)var3 + 0x58, var4);
 			break;
@@ -65,7 +65,7 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 			var0 = StopAccessPointSearch_ov031_0220cf6c();
 			break;
 		case 5: {
-			char* var5 = gWirelessConnectParameters_ov031_0224c954.unknown_4_;
+			char* var5 = gWirelessConnectParameters_ov031_0224c954.pWirelessSettings_4_;
 			var0 = ConnectToAccessPoint_ov031_0220d010(&gFoundAccessPointDescription_ov031_02292040, (unsigned char*)(var5 + 6), gWirelessConnectParameters_ov031_0224c954.unknown_c_ | *(int*)(var5 + 0x78));
 			break;
 		}

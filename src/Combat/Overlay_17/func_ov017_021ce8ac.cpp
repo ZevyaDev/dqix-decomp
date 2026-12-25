@@ -23,9 +23,9 @@ struct Struct_ov017_021ce8ac {
 
 struct Struct_ov017_021ce8ac_2 {
     char unknown_0_[4];
-    Struct_02084a64 unknown_4_;
-    Struct_02084a64 unknown_8_;
-    Struct_02084a64 unknown_c_;
+    Struct_02084a64 strengthAgilityAndResilience_4_;
+    Struct_02084a64 deftnessCharmAndMagicalMending_8_;
+    Struct_02084a64 magicalMightMaxHPAndMaxMP_c_;
     Struct_ov017_021ce8ac unknown_10_;
 };
 
@@ -40,15 +40,15 @@ extern "C" ARM void func_ov017_021ce8ac(int arg0, Struct_ov017_021ce8ac_2* arg1,
 #else
     Struct_02084a64* var2 = (Struct_02084a64*)(var1 + 0x91c);
 #endif
-    var2[0].unknown_0_0_ = arg1->unknown_4_.unknown_0_0_;
-    var2[0].unknown_1_2_ = arg1->unknown_4_.unknown_1_2_;
-    var2[0].unknown_2_4_ = arg1->unknown_4_.unknown_2_4_;
-    var2[1].unknown_0_0_ = arg1->unknown_8_.unknown_0_0_;
-    var2[1].unknown_1_2_ = arg1->unknown_8_.unknown_1_2_;
-    var2[1].unknown_2_4_ = arg1->unknown_8_.unknown_2_4_;
-    var2[2].unknown_0_0_ = arg1->unknown_c_.unknown_0_0_;
-    var2[2].unknown_1_2_ = arg1->unknown_c_.unknown_1_2_;
-    var2[2].unknown_2_4_ = arg1->unknown_c_.unknown_2_4_;
+    var2[0].unknown_0_0_ = arg1->strengthAgilityAndResilience_4_.unknown_0_0_;
+    var2[0].unknown_1_2_ = arg1->strengthAgilityAndResilience_4_.unknown_1_2_;
+    var2[0].unknown_2_4_ = arg1->strengthAgilityAndResilience_4_.unknown_2_4_;
+    var2[1].unknown_0_0_ = arg1->deftnessCharmAndMagicalMending_8_.unknown_0_0_;
+    var2[1].unknown_1_2_ = arg1->deftnessCharmAndMagicalMending_8_.unknown_1_2_;
+    var2[1].unknown_2_4_ = arg1->deftnessCharmAndMagicalMending_8_.unknown_2_4_;
+    var2[2].unknown_0_0_ = arg1->magicalMightMaxHPAndMaxMP_c_.unknown_0_0_;
+    var2[2].unknown_1_2_ = arg1->magicalMightMaxHPAndMaxMP_c_.unknown_1_2_;
+    var2[2].unknown_2_4_ = arg1->magicalMightMaxHPAndMaxMP_c_.unknown_2_4_;
     var2[3].unknown_0_0_ = arg1->unknown_10_.unknown_0_0_;
     CalculatePartyMemberStats_02083e28(var1, 0);
 }

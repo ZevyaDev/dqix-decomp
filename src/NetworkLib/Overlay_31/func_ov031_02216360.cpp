@@ -21,10 +21,10 @@ struct Struct_ov031_02216360 {
     unsigned char unknown_44_[10];
 };
 struct Struct_ov031_02216360_2 {
-    Struct_ov031_02216360* unknown_0_;
+    Struct_ov031_02216360* pScannedSettings_0_;
     unsigned long long unknown_8_;
-    Struct_ov031_02216360_3 unknown_10_[16];
-    int unknown_790_;
+    Struct_ov031_02216360_3 accessPointSettings_10_[16];
+    int chosenSettingsIndex_790_;
     int unknown_794_;
 };
 struct Struct_ov031_0224e5dc_2 {
@@ -80,15 +80,15 @@ extern "C" ARM int func_ov031_02216360() {
         if (func_ov031_02216178((int)func_ov031_0221676c)) gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 10;
         break;
     case 7: {
-        if (func_ov031_0221624c((char*)gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_)) gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 10;
+        if (func_ov031_0221624c((char*)gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_)) gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 10;
         var0 = 0;
-        gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_790_ = -1;
+        gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_ = -1;
         var1 = 0;
         do {
-            if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[var0].unknown_0_ && (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[var0].unknown_6c_ & 2) && gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[var0].unknown_6b_ <= 3 && func_ov031_02216710(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[var0].unknown_26_)) {
-                if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[var0].unknown_4_ >= var1) {
-                    gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_790_ = var0;
-                    var1 = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[var0].unknown_4_;
+            if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[var0].unknown_0_ && (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[var0].unknown_6c_ & 2) && gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[var0].unknown_6b_ <= 3 && func_ov031_02216710(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[var0].unknown_26_)) {
+                if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[var0].unknown_4_ >= var1) {
+                    gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_ = var0;
+                    var1 = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[var0].unknown_4_;
                 }
             }
             var0++;
@@ -98,15 +98,15 @@ extern "C" ARM int func_ov031_02216360() {
         break;
     }
     case 9: {
-        int var6 = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_790_;
+        int var6 = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_;
         if (var6 < 0) {
             gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 11;
             break;
         }
-        VectorizedInvertedMemcpy(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[var6].unknown_6_, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_0_->unknown_0_, 0x20);
-        VectorizedInvertedMemcpy(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_790_].unknown_4a_, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_0_->unknown_20_, 0x20);
-        gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_0_->unknown_40_ = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_790_].unknown_6b_;
-        VectorizedInvertedMemcpy(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_10_[gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_790_].unknown_26_, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_0_->unknown_44_, 10);
+        VectorizedInvertedMemcpy(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[var6].unknown_6_, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->pScannedSettings_0_->unknown_0_, 0x20);
+        VectorizedInvertedMemcpy(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_].unknown_4a_, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->pScannedSettings_0_->unknown_20_, 0x20);
+        gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->pScannedSettings_0_->unknown_40_ = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_].unknown_6b_;
+        VectorizedInvertedMemcpy(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_].unknown_26_, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->pScannedSettings_0_->unknown_44_, 10);
         var2 = 2;
         break;
     }

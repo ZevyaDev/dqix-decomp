@@ -4,9 +4,9 @@
 
 
 struct Struct_02075df4 {
-    unsigned int unknown_0_;
-    unsigned short unknown_4_;
-    short unknown_6_;
+    unsigned int attributes_0_;
+    unsigned short tileAttributes_4_;
+    short affineParameter_6_;
 };
 
 struct Struct_02075df4_2 {
@@ -72,10 +72,10 @@ extern "C" ARM int func_02075df4(Struct_02075df4_3* arg0, int arg1, int arg2, in
     }
     if (var5 != NULL) {
         Struct_02075df4* var13 = arg0->pOAMEntries_14_;
-        var13[0].unknown_6_ = var7.unknown_0_[0] >> 4;
-        var13[1].unknown_6_ = var7.unknown_0_[1] >> 4;
-        var13[2].unknown_6_ = var7.unknown_0_[2] >> 4;
-        var13[3].unknown_6_ = var7.unknown_0_[3] >> 4;
+        var13[0].affineParameter_6_ = var7.unknown_0_[0] >> 4;
+        var13[1].affineParameter_6_ = var7.unknown_0_[1] >> 4;
+        var13[2].affineParameter_6_ = var7.unknown_0_[2] >> 4;
+        var13[3].affineParameter_6_ = var7.unknown_0_[3] >> 4;
     }
     for (var9 = 0; var9 < arg0->pPieceCounts_10_[arg1]; var9++) {
         int var14 = var0[var9];
@@ -109,22 +109,22 @@ extern "C" ARM int func_02075df4(Struct_02075df4_3* arg0, int arg1, int arg2, in
             var19 = arg0->priority_40_;
             if (inline_02075df4(var21)) {
                 if (var20 == 3) {
-                    var18->unknown_0_ = var21 | ((var22 | (((var17 & 0xff) | (var26 << 25)) | (var20 << 10))) |
+                    var18->attributes_0_ = var21 | ((var22 | (((var17 & 0xff) | (var26 << 25)) | (var20 << 10))) |
                                             ((var16 & 0x1ff) << 16));
                 } else {
-                    var18->unknown_0_ = var21 | ((var22 | (((var17 & 0xff) | ((var26 << 25) | (var23 << 13))) |
+                    var18->attributes_0_ = var21 | ((var22 | (((var17 & 0xff) | ((var26 << 25) | (var23 << 13))) |
                                                       (var20 << 10))) |
                                             ((var16 & 0x1ff) << 16));
                 }
             } else {
                 if (var20 == 3) {
-                    var18->unknown_0_ = var21 | ((var22 | ((var17 & 0xff) | (var20 << 10))) | ((var16 & 0x1ff) << 16));
+                    var18->attributes_0_ = var21 | ((var22 | ((var17 & 0xff) | (var20 << 10))) | ((var16 & 0x1ff) << 16));
                 } else {
-                    var18->unknown_0_ = var21 | ((var22 | ((var17 & 0xff) | (var23 << 13) | (var20 << 10))) |
+                    var18->attributes_0_ = var21 | ((var22 | ((var17 & 0xff) | (var23 << 13) | (var20 << 10))) |
                                             ((var16 & 0x1ff) << 16));
                 }
             }
-            var18->unknown_4_ = (var24 | (var19 << 10)) | (var25 << 12);
+            var18->tileAttributes_4_ = (var24 | (var19 << 10)) | (var25 << 12);
         }
     }
     return arg0->pPieceCounts_10_[arg1];

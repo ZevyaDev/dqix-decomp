@@ -16,7 +16,7 @@ struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 
 struct Struct_0201c3a4;
 
-struct Struct_020341e0 { signed short unknown_0_, unknown_2_, unknown_4_; };
+struct Struct_020341e0 { signed short x_0_, y_2_, z_4_; };
 struct Vector3s;
 void Vector3fix16Copy(Vector3s*, Vector3s const*);
 

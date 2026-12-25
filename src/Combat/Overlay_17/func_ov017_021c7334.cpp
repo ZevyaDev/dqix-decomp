@@ -22,8 +22,8 @@ extern "C" ARM int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov017_021c7334 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short fieldMonsterId_4_;
+    unsigned short memberIndex_6_;
     char unknown_8_[9];
     struct {
         unsigned char unknown_0_0_ : 1;
@@ -68,10 +68,10 @@ extern "C" ARM void func_ov017_021c7334(void* arg0, struct Struct_ov017_021c7334
     if (*(signed char*)((char*)var1 + 0x2a) == var2) {
         return;
     }
-    if (*(unsigned short*)((char*)var1 + 0x8) != arg1->unknown_4_) {
+    if (*(unsigned short*)((char*)var1 + 0x8) != arg1->fieldMonsterId_4_) {
         return;
     }
-    GameObject* var3 = arg2->GetCombatantByIndex(arg1->unknown_6_);
+    GameObject* var3 = arg2->GetCombatantByIndex(arg1->memberIndex_6_);
     if (!var3) {
         return;
     }

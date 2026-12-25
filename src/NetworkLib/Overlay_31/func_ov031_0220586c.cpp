@@ -17,24 +17,24 @@ struct Struct_ov031_0220586c {
 
 struct Struct_ov031_0220586c_2 {
 	char unknown_0_[4];
-	Struct_ov031_0220586c* unknown_4_;
+	Struct_ov031_0220586c* pSocket_4_;
 	char unknown_8_[0xc - 0x4 - 4];
-	signed char unknown_c_;
+	signed char socketType_c_;
 	char unknown_d_[0x10 - 0xc - 1];
-	unsigned short unknown_10_;
-	unsigned short unknown_12_;
-	unsigned int unknown_14_;
+	unsigned short localPort_10_;
+	unsigned short remotePort_12_;
+	unsigned int remoteIPAddress_14_;
 };
 
 // USA: func_ov031_0220586c
 extern "C" ARM int func_ov031_0220586c(Struct_ov031_0220586c_2* arg0) {
-	Struct_ov031_0220586c* var0 = arg0->unknown_4_;
+	Struct_ov031_0220586c* var0 = arg0->pSocket_4_;
 	char* var1 = (char*)var0->unknown_64_;
 	int var2 = 0;
 	LockMutex((Mutex*)(var1 + 0xe0));
-	SetConnectionEndpoints_ov031_022031bc(arg0->unknown_10_, arg0->unknown_12_, arg0->unknown_14_);
+	SetConnectionEndpoints_ov031_022031bc(arg0->localPort_10_, arg0->remotePort_12_, arg0->remoteIPAddress_14_);
 	*(int*)(var1 + 0xf8) = 0;
-	signed char var3 = arg0->unknown_c_;
+	signed char var3 = arg0->socketType_c_;
 	if (var3 == 0 || var3 == 4) {
 		var2 = func_ov031_02203358();
 	}

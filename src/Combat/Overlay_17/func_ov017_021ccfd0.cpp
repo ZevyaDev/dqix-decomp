@@ -16,13 +16,13 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021ccfd0 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_0_ : 3;
+    unsigned char memberIndex_4_0_ : 3;
     unsigned char unknown_4_3_ : 3;
     unsigned char unknown_4_6_ : 2;
     unsigned char unknown_5_;
-    short unknown_6_[7];
+    short skillEntryIds_6_[7];
 };
 
 // USA: func_ov017_021ccfd0
@@ -48,8 +48,8 @@ extern "C" ARM void func_ov017_021ccfd0(int arg0) {
     var5 = 0;
     var6 = 0;
     struct Struct_ov017_021ccfd0 var8;
-    var8.unknown_0_ = 0x10;
-    var8.unknown_4_0_ = (unsigned char)arg0;
+    var8.kind_0_ = 0x10;
+    var8.memberIndex_4_0_ = (unsigned char)arg0;
 
     while (var5 < var7) {
         int var9 = 0;
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_021ccfd0(int arg0) {
             if (var7 <= var5 + var9) {
                 break;
             }
-            var8.unknown_6_[var9] = var3[var6 * 7 + var9];
+            var8.skillEntryIds_6_[var9] = var3[var6 * 7 + var9];
         }
         var8.unknown_4_3_ = var9;
         QueueOutgoingPacket_0205e330(var4, &var8, 0);

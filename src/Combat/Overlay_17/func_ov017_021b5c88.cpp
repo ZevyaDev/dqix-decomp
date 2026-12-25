@@ -35,12 +35,12 @@ struct Struct_ov017_021b5c88_2 {
 
 struct Struct_ov017_021b5c88_3 {
     unsigned char unknown_0_[0x12];
-    short unknown_12_;
-    unsigned short unknown_14_;
+    short itemIdOrGoldAmount_12_;
+    unsigned short graphicNumber_14_;
     unsigned char unknown_16_;
-    signed char unknown_17_;
+    signed char graphicLetter_17_;
     unsigned char unknown_18_[0x24 - 0x18];
-    Struct_ov017_021b5c88_2* unknown_24_;
+    Struct_ov017_021b5c88_2* pContainer_24_;
 };
 
 extern "C" Struct_ov017_021b5c88* GetZone3D_02012fe4(void);
@@ -50,14 +50,14 @@ extern "C" unsigned short GetItemGraphicNumber_020de234(ItemData_02015ef4_4* ite
 // USA: func_ov017_021b5c88
 extern "C" ARM int func_ov017_021b5c88(Struct_ov017_021b5c88_3* arg0) {
     ItemTable_0201099c_10* var0 = &GetZone3D_02012fe4()->unknown_2754_;
-    if (arg0->unknown_24_->unknown_4_2_ == 1) {
-        arg0->unknown_17_ = 0x69;
-        arg0->unknown_14_ = 0x7f;
+    if (arg0->pContainer_24_->unknown_4_2_ == 1) {
+        arg0->graphicLetter_17_ = 0x69;
+        arg0->graphicNumber_14_ = 0x7f;
     } else {
-        ItemData_02015ef4_4* var1 = FindItemData_020dedd0(var0, arg0->unknown_12_);
+        ItemData_02015ef4_4* var1 = FindItemData_020dedd0(var0, arg0->itemIdOrGoldAmount_12_);
         if (var1 != NULL) {
-            arg0->unknown_17_ = var1->unknown_12_4_;
-            arg0->unknown_14_ = GetItemGraphicNumber_020de234(var1, 0);
+            arg0->graphicLetter_17_ = var1->unknown_12_4_;
+            arg0->graphicNumber_14_ = GetItemGraphicNumber_020de234(var1, 0);
         }
     }
     return 2;
