@@ -16,7 +16,7 @@ struct YesNoWindow_020e28dc;
 
 struct Struct_ov003_02160854 {
     char unknown_0_[CURSOR_OFFSET];
-    short unknown_36_;
+    short cursorTextId_36_;
 };
 
 struct Struct_ov003_02160854_2 {
@@ -45,67 +45,67 @@ void OpenMenuLayoutWindow_020813ec(Struct_ov003_02160854* menuLayout, int window
 void SetNameTextSizes_ov003_02160794(void* pattyMenu);
 }
 
-// USA: func_ov003_02160854
-extern "C" ARM unsigned char func_ov003_02160854(Struct_ov003_02160854_2* arg0) {
-    unsigned char var0 = 0;
-    unsigned char* var1 = (unsigned char*)GetResources_0200fb8c((int*)GameState::GetInstance());
+// USA: IsPattyMenuConfirmPressed_ov003_02160854
+extern "C" ARM unsigned char IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02160854_2* pattyMenu) {
+    unsigned char isConfirmed = 0;
+    unsigned char* gameResources = (unsigned char*)GetResources_0200fb8c((int*)GameState::GetInstance());
     if (g_keyManager.TestKeysPressed(0x401)) {
-        if (IsInputCooldownOver_ov017_021a4e70(var1)) {
-            var0 = 1;
+        if (IsInputCooldownOver_ov017_021a4e70(gameResources)) {
+            isConfirmed = 1;
         }
     }
 
-    if (IsYesNoWindowOpen_020e28dc(arg0->pYesNoWindow_390_)) {
-        int var2 = GetYesNoWindowChoice_020e2918((signed char*)arg0->pYesNoWindow_390_);
-        if (var2 >= 0) {
-            var0 = 1;
-            *arg0->pCursorTextId_470_ = var2 + 0x2c;
+    if (IsYesNoWindowOpen_020e28dc(pattyMenu->pYesNoWindow_390_)) {
+        int choice = GetYesNoWindowChoice_020e2918((signed char*)pattyMenu->pYesNoWindow_390_);
+        if (choice >= 0) {
+            isConfirmed = 1;
+            *pattyMenu->pCursorTextId_470_ = choice + 0x2c;
         }
-    } else if (g_touchInput.pressed_ && arg0->pCursorTextId_470_ != 0) {
-        int var3;
-        int var4;
-        Struct_ov003_02160854* var5 = arg0->pMenuLayout_324_;
-        g_touchInput.GetTouchPoint(&var3, &var4);
-        int var6 = HighlightTouchedMenuLayoutText_02080dd4(var5, arg0->activeWindowId_488_, (short)var3, (short)var4, &var0, 0);
-        if (var6 < 0)
+    } else if (g_touchInput.pressed_ && pattyMenu->pCursorTextId_470_ != 0) {
+        int touchX;
+        int touchY;
+        Struct_ov003_02160854* menuLayout = pattyMenu->pMenuLayout_324_;
+        g_touchInput.GetTouchPoint(&touchX, &touchY);
+        int touchedTextId = HighlightTouchedMenuLayoutText_02080dd4(menuLayout, pattyMenu->activeWindowId_488_, (short)touchX, (short)touchY, &isConfirmed, 0);
+        if (touchedTextId < 0)
             return 0;
 
-        int var7 = 0;
+        int rangeIndex = 0;
 #if defined(jpn)
-        while (data_ov003_0217f484[var7] >= 0) {
+        while (data_ov003_0217f484[rangeIndex] >= 0) {
 #else
         for (;;) {
 #endif
 #if defined(jpn)
-            short var8 = data_ov003_0217f484[var7++];
+            short firstTextId = data_ov003_0217f484[rangeIndex++];
 #else
-            short var8 = data_ov003_0217f484[var7];
+            short firstTextId = data_ov003_0217f484[rangeIndex];
 #endif
 #if !defined(jpn)
-            if (var8 < 0)
+            if (firstTextId < 0)
                 break;
 #endif
 #if !defined(jpn)
-            var7++;
+            rangeIndex++;
 #endif
-            if (var8 > var6 || var6 > data_ov003_0217f484[var7++])
+            if (firstTextId > touchedTextId || touchedTextId > data_ov003_0217f484[rangeIndex++])
                 continue;
-            HighlightMenuLayoutText_02080558(var5, arg0->activeWindowId_488_, (short)(var6 + 4), 0, 0);
-            HighlightMenuLayoutText_02080558(var5, arg0->activeWindowId_488_, (short)(var6 + 8), 0, 0);
+            HighlightMenuLayoutText_02080558(menuLayout, pattyMenu->activeWindowId_488_, (short)(touchedTextId + 4), 0, 0);
+            HighlightMenuLayoutText_02080558(menuLayout, pattyMenu->activeWindowId_488_, (short)(touchedTextId + 8), 0, 0);
 #if !defined(jpn)
-            short var9 = gLevelLabelTextFirstIds_ov003_0217f426[(var7 >> 1) - 1];
-            if (var9 < 0)
+            short firstLevelLabelTextId = gLevelLabelTextFirstIds_ov003_0217f426[(rangeIndex >> 1) - 1];
+            if (firstLevelLabelTextId < 0)
                 continue;
-            HighlightMenuLayoutText_02080558(var5, arg0->activeWindowId_488_, (short)(var9 + (var6 - var8)), 0, 0);
+            HighlightMenuLayoutText_02080558(menuLayout, pattyMenu->activeWindowId_488_, (short)(firstLevelLabelTextId + (touchedTextId - firstTextId)), 0, 0);
 #endif
         }
 
-        *arg0->pCursorTextId_470_ = var6;
-        short var10 = *arg0->pCursorTextId_470_;
-        if (arg0->currentTextId_474_ != var10)
-            var5->unknown_36_ = var10;
-        OpenMenuLayoutWindow_020813ec(var5, arg0->activeWindowId_488_);
-        SetNameTextSizes_ov003_02160794(arg0);
+        *pattyMenu->pCursorTextId_470_ = touchedTextId;
+        short cursorTextId = *pattyMenu->pCursorTextId_470_;
+        if (pattyMenu->currentTextId_474_ != cursorTextId)
+            menuLayout->cursorTextId_36_ = cursorTextId;
+        OpenMenuLayoutWindow_020813ec(menuLayout, pattyMenu->activeWindowId_488_);
+        SetNameTextSizes_ov003_02160794(pattyMenu);
     }
-    return var0;
+    return isConfirmed;
 }

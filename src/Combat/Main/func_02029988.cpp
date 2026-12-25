@@ -72,7 +72,7 @@ extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" void func_0202ad98(int arg0, int arg1, int arg2, const char* arg3, ...);
 extern "C" void func_020290e8(int arg0, int arg1, const char* arg2, ...);
 extern "C" void func_0202a678(Struct_02029988*, int);
-extern "C" void func_0202a6c4(Struct_02029988_2* arg0);
+extern "C" void UpdateTextMenuLayout_0202a6c4(Struct_02029988_2* menu);
 extern "C" void* __clear(void*, int);
 extern "C" int func_02029384(int, int, int, int);
 extern "C" void func_02029470(int, int, int, int, int, int);
@@ -311,7 +311,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                             if (isValueChanged) {
                                 savedFirstVisibleIndex = menu->firstVisibleIndex_64_;
                                 savedLastVisibleIndex = menu->lastVisibleIndex_66_;
-                                func_0202a6c4(menu);
+                                UpdateTextMenuLayout_0202a6c4(menu);
                                 menu->firstVisibleIndex_64_ = savedFirstVisibleIndex;
                                 menu->lastVisibleIndex_66_ = savedLastVisibleIndex;
                                 entry->flags_4c_ |= 2;

@@ -87,7 +87,7 @@ extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164* menuL
 
 extern "C" {
 #if !defined(jpn)
-void func_020806d8(Struct_ov000_0217ab8c* arg0, int, int, int, int);
+void SetMenuLayoutTextX_020806d8(Struct_ov000_0217ab8c* menuLayout, int, int, int, int);
 #endif
 void OpenMenuLayoutWindow_020813ec(Struct_ov000_0217ab8c* menuLayout, short windowId);
 }
@@ -103,7 +103,7 @@ extern "C" ARM void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov
     if (defeatedMonsterList->state_17a_ == 3)
         hiddenTextRow = 2;
 #if !defined(jpn)
-    func_020806d8(defeatedMonsterList->pMenuLayout_c0_, 0, 2, 1, 4);
+    SetMenuLayoutTextX_020806d8(defeatedMonsterList->pMenuLayout_c0_, 0, 2, 1, 4);
 #endif
     ShowMenuLayoutWindowTexts_02080bac(defeatedMonsterList->pMenuLayout_c0_, 0);
     if (defeatedMonsterList->family_17d_ >= 0)

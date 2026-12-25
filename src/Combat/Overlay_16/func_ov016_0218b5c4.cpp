@@ -88,7 +88,7 @@ extern "C" Struct_ov016_0218b5c4_2* GetMovieEntryByIndex_ov016_0218e14c(Struct_o
 struct Struct_0202a944_2;
 struct Struct_0202a944;
 extern "C" void AddTextMenuEntry_0202a944(Struct_0202a944_2*, Struct_0202a944*);
-extern "C" void func_0202a6c4(Struct_ov016_0218b5c4_8* arg0);
+extern "C" void UpdateTextMenuLayout_0202a6c4(Struct_ov016_0218b5c4_8* menu);
 extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" void WaitForVBlank_020c9820();
 extern "C" void TurnOnMainDisplay_020c38d4();
@@ -196,7 +196,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
             }
         }
     }
-    func_0202a6c4(&allocator->movieMenu_14_);
+    UpdateTextMenuLayout_0202a6c4(&allocator->movieMenu_14_);
     int entryCount = GetMovieEntryCount_ov016_0218e174((int*)&list);
     allocator->movieMenu_14_.firstSelectableIndex_5c_ = 0;
     allocator->movieMenu_14_.cursorIndex_60_ = 0;

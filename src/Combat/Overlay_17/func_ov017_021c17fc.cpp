@@ -30,7 +30,7 @@ extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void func_020a1df8(int arg0);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void func_ov012_021843d4(void* arg0);
-extern "C" void func_ov012_02184884(void* arg0, SafeAllocator* arg1);
+extern "C" void AllocateProfileMenuBuffers_ov012_02184884(void* profileMenu, SafeAllocator* allocator);
 extern "C" int UpdateProfileMenu_ov012_02184acc(void* profileMenu, unsigned int ticks);
 extern "C" void CloseProfileMenu_ov012_02185af0(void* profileMenu);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
@@ -86,7 +86,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
         PushSubOverlay_020a1ef0(1);
         task->pProfileMenu_20_ = (Struct_ov017_021c17fc*)task->allocator_8_.Allocate(Enum_ov017_021c17fc_5312);
         func_ov012_021843d4(task->pProfileMenu_20_);
-        func_ov012_02184884(task->pProfileMenu_20_, &task->allocator_8_);
+        AllocateProfileMenuBuffers_ov012_02184884(task->pProfileMenu_20_, &task->allocator_8_);
         task->step_1c_++;
         return;
     }

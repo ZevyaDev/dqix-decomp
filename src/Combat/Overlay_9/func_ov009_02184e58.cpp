@@ -703,7 +703,7 @@ extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
 extern "C" int func_ov009_02188b14(void* arg0, int arg1, int arg2);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" void func_ov023_021e5e68(void* arg0, short arg1, short arg2);
+extern "C" void SetCharacterModelScale_ov023_021e5e68(void* characterModel, short widthScale, short heightScale);
 extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
 extern "C" void func_ov023_021da274(void* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
@@ -957,8 +957,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         equippedItems.itemIds_0_[3] = hairstyleItemId;
         memcpy(appearance, &equippedItems, 0x14);
         appearance->unknown_16_ = -1;
-        func_ov023_021e5e68(MODEL0, appearance->widthScale_18_, appearance->heightScale_1a_);
-        func_ov023_021e5e68(MODEL1, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(MODEL0, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(MODEL1, appearance->widthScale_18_, appearance->heightScale_1a_);
 
         if (menu->vocation_da2_ != 0)
         {

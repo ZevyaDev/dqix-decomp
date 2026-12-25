@@ -12,7 +12,7 @@ extern "C" int ConvertTextToMessageGlyphs_02045d14(void* arg0, int arg1, void* a
 extern "C" int func_02046f80(void* arg0, int arg1, void* arg2, int arg3);
 #else
 extern "C" int ConvertTextToMessageGlyphs_02045d14(void* window, int text, void* glyphCodes, int font);
-extern "C" int func_02046170(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" int GetMessageGlyphsWidth_02046170(void* messageWindow, void* glyphCodes, int maxGlyphCount, int font);
 #endif
 
 // USA: AddChoiceListEntry_0205cb74
@@ -34,7 +34,7 @@ extern "C" ARM void AddChoiceListEntry_0205cb74(char* choiceList, int text) {
 #if defined(jpn)
     int textWidth = func_02046f80(messageWindow, 0xc, (unsigned short*)(choiceList + 0x120) + *(unsigned short*)(choiceList + (IS_JPN ? 0x1b0 : 0x220) + *(unsigned char*)(choiceList + (IS_JPN ? 0x1c2 : 0x232)) * 2), 0x100);
 #else
-    int textWidth = func_02046170(messageWindow, (unsigned short*)(choiceList + 0x120) + *(unsigned short*)(choiceList + (IS_JPN ? 0x1b0 : 0x220) + *(unsigned char*)(choiceList + (IS_JPN ? 0x1c2 : 0x232)) * 2), 0x100, 1);
+    int textWidth = GetMessageGlyphsWidth_02046170(messageWindow, (unsigned short*)(choiceList + 0x120) + *(unsigned short*)(choiceList + (IS_JPN ? 0x1b0 : 0x220) + *(unsigned char*)(choiceList + (IS_JPN ? 0x1c2 : 0x232)) * 2), 0x100, 1);
 #endif
 
     if (*(int*)(choiceList + 0xd0) < textWidth) {

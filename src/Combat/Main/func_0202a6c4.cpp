@@ -3,18 +3,18 @@
 #include "std_library_functions.h"
 
 struct Struct_0202a6c4 {
-    int unknown_0_;
-    char unknown_4_[0x30];
-    Struct_0202a6c4* unknown_34_;
+    int entryType_0_;
+    char text_4_[0x30];
+    Struct_0202a6c4* pNext_34_;
     char unknown_38_[8];
-    int unknown_40_;
+    int value_40_;
     char unknown_44_[8];
     unsigned short unknown_4c_;
 };
 
 struct Struct_0202a6c4_2 {
     int unknown_0_;
-    char unknown_4_[0x40];
+    char title_4_[0x40];
     Struct_0202a6c4* pFirstEntry_44_;
     char unknown_48_[8];
     short x_50_;
@@ -42,65 +42,65 @@ static inline int inline_0202a6c4(int arg0, int arg1, unsigned int arg2, unsigne
     return arg3 - (arg2 - (arg0 - arg1));
 }
 
-// USA: func_0202a6c4
-extern "C" ARM void func_0202a6c4(Struct_0202a6c4_2* arg0) {
-    char var0[16];
-    int var1 = strlen(arg0->unknown_4_);
+// USA: UpdateTextMenuLayout_0202a6c4
+extern "C" ARM void UpdateTextMenuLayout_0202a6c4(Struct_0202a6c4_2* menu) {
+    char valueText[16];
+    int maxColumnCount = strlen(menu->title_4_);
     if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
-        int var2;
+        int titleWidth;
         #if defined(jpn)
-        int var3;
-        func_02028ce4(arg0->unknown_4_, &var2, &var3);
+        int titleHeight;
+        func_02028ce4(menu->title_4_, &titleWidth, &titleHeight);
 #else
-        if (arg0->unknown_4_ != NULL) var2 = func_020420e8(arg0->unknown_4_, 1);
+        if (menu->title_4_ != NULL) titleWidth = func_020420e8(menu->title_4_, 1);
 #endif
-        var2 /= data_020ef74c.charWidth_8_;
-        var1 = var2;
+        titleWidth /= data_020ef74c.charWidth_8_;
+        maxColumnCount = titleWidth;
     }
-    Struct_0202a6c4* var4 = arg0->pFirstEntry_44_;
-    int var5 = 0;
-    while (var4 != NULL) {
-        int var6;
+    Struct_0202a6c4* entry = menu->pFirstEntry_44_;
+    int i = 0;
+    while (entry != NULL) {
+        int columnCount;
         if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
-            int var7;
+            int textWidth;
             #if defined(jpn)
-            int var8;
-            func_02028ce4(var4->unknown_4_, &var7, &var8);
+            int textHeight;
+            func_02028ce4(entry->text_4_, &textWidth, &textHeight);
 #else
-            if (var4->unknown_4_ != NULL) var7 = func_020420e8(var4->unknown_4_, 1);
+            if (entry->text_4_ != NULL) textWidth = func_020420e8(entry->text_4_, 1);
 #endif
-            var7 /= data_020ef74c.charWidth_8_;
-            var6 = var7;
-            if (arg0->firstSelectableIndex_5c_ >= 0 && arg0->firstSelectableIndex_5c_ <= arg0->lastSelectableIndex_5e_ &&
-                arg0->firstSelectableIndex_5c_ <= var5 && var5 <= arg0->lastSelectableIndex_5e_)
-                var6 += 2;
-            if (var4->unknown_0_ == 2) var6 += 6;
-            if (var4->unknown_0_ == 3) {
-                var6 += 4;
-                if (var4->unknown_4c_ & 0x80)
-                    sprintf(var0, gCharacterFormat_020ef772, var4->unknown_40_ + 0x40);
+            textWidth /= data_020ef74c.charWidth_8_;
+            columnCount = textWidth;
+            if (menu->firstSelectableIndex_5c_ >= 0 && menu->firstSelectableIndex_5c_ <= menu->lastSelectableIndex_5e_ &&
+                menu->firstSelectableIndex_5c_ <= i && i <= menu->lastSelectableIndex_5e_)
+                columnCount += 2;
+            if (entry->entryType_0_ == 2) columnCount += 6;
+            if (entry->entryType_0_ == 3) {
+                columnCount += 4;
+                if (entry->unknown_4c_ & 0x80)
+                    sprintf(valueText, gCharacterFormat_020ef772, entry->value_40_ + 0x40);
                 else
-                    sprintf(var0, gDecimalFormat_020ef775, var4->unknown_40_);
-                var6 += strlen(var0) * 2;
+                    sprintf(valueText, gDecimalFormat_020ef775, entry->value_40_);
+                columnCount += strlen(valueText) * 2;
             }
         } else {
-            var6 = strlen(var4->unknown_4_);
-            if (arg0->firstSelectableIndex_5c_ >= 0 && arg0->firstSelectableIndex_5c_ <= arg0->lastSelectableIndex_5e_ &&
-                arg0->firstSelectableIndex_5c_ <= var5 && var5 <= arg0->lastSelectableIndex_5e_)
-                var6++;
-            if (var4->unknown_0_ == 2) var6 += 3;
+            columnCount = strlen(entry->text_4_);
+            if (menu->firstSelectableIndex_5c_ >= 0 && menu->firstSelectableIndex_5c_ <= menu->lastSelectableIndex_5e_ &&
+                menu->firstSelectableIndex_5c_ <= i && i <= menu->lastSelectableIndex_5e_)
+                columnCount++;
+            if (entry->entryType_0_ == 2) columnCount += 3;
         }
-        if (var1 < var6) var1 = var6;
-        var4 = var4->unknown_34_;
-        ++var5;
+        if (maxColumnCount < columnCount) maxColumnCount = columnCount;
+        entry = entry->pNext_34_;
+        ++i;
     }
-    arg0->width_54_ = (var1 + 3) * data_020ef74c.charWidth_8_;
-    arg0->height_56_ = (arg0->entryCount_5a_ + 3) * data_020ef74c.lineHeight_4_;
-    if (arg0->x_50_ + arg0->height_56_ > 192)
-        arg0->height_56_ = 192 - arg0->x_50_ - data_020ef74c.lineHeight_4_;
-    arg0->visibleRowCount_62_ = arg0->height_56_ / data_020ef74c.lineHeight_4_ - 2;
-    short var9 = arg0->firstSelectableIndex_5c_;
-    int var10 = inline_0202a6c4(arg0->lastSelectableIndex_5e_, var9, arg0->entryCount_5a_, arg0->visibleRowCount_62_);
-    arg0->firstVisibleIndex_64_ = var9;
-    arg0->lastVisibleIndex_66_ = var9 + var10;
+    menu->width_54_ = (maxColumnCount + 3) * data_020ef74c.charWidth_8_;
+    menu->height_56_ = (menu->entryCount_5a_ + 3) * data_020ef74c.lineHeight_4_;
+    if (menu->x_50_ + menu->height_56_ > 192)
+        menu->height_56_ = 192 - menu->x_50_ - data_020ef74c.lineHeight_4_;
+    menu->visibleRowCount_62_ = menu->height_56_ / data_020ef74c.lineHeight_4_ - 2;
+    short firstIndex = menu->firstSelectableIndex_5c_;
+    int lastVisibleOffset = inline_0202a6c4(menu->lastSelectableIndex_5e_, firstIndex, menu->entryCount_5a_, menu->visibleRowCount_62_);
+    menu->firstVisibleIndex_64_ = firstIndex;
+    menu->lastVisibleIndex_66_ = firstIndex + lastVisibleOffset;
 }

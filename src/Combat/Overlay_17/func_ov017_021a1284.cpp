@@ -102,7 +102,7 @@ extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" void UnloadFieldObjects_ov017_021a316c(GameResources*);
 extern "C" void func_020a1df8(int);
 extern "C" void PushSubOverlay_020a1ef0(int);
-extern "C" void func_ov023_021e2dd8(Struct_ov017_021a1284_8*);
+extern "C" void InitEquipMenu_ov023_021e2dd8(Struct_ov017_021a1284_8*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" int GetOwnPartyOrder_02011494(char*, void*);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
@@ -201,7 +201,7 @@ extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* ta
         task->pEquipMenu_1c_ = (Struct_ov017_021a1284_8*)menuAllocator->Allocate(Enum_ov017_021a1284_1608);
         task->pEquipMenu_1c_->mode_4e5_ = task->mode_20_;
         task->pEquipMenu_1c_->memberIndex_4fc_ = task->memberIndex_21_;
-        func_ov023_021e2dd8(task->pEquipMenu_1c_);
+        InitEquipMenu_ov023_021e2dd8(task->pEquipMenu_1c_);
         task->pEquipMenu_1c_->pZoneAllocator_4_ = zoneAllocator;
         task->pEquipMenu_1c_->pFieldIconAllocator_c_ = fieldIconAllocator;
         task->pEquipMenu_1c_->pMenuAllocator_10_ = menuAllocator;

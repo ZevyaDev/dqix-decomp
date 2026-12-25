@@ -37,7 +37,7 @@ extern "C" void ParseBACTData_ov000_0216d1c4(int allocator, struct Struct_02013f
 struct Struct_02053cf8;
 extern "C" void UsePartyMemberRenderConfigDiffuseColor_02053cf8(struct Struct_02053cf8* member);
 struct Struct_02053e10;
-extern "C" void func_02053e10(struct Struct_02053e10* arg0);
+extern "C" void CachePartyMemberBoneIndices_02053e10(struct Struct_02053e10* partyMember);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
 extern "C" void InvalidatePartyMapIcon_02026bc8(unsigned char* subScreenDisplay, int memberIndex);
 struct Struct_02010604;
@@ -283,7 +283,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
     if (isAllLoaded) {
         GameResources* gameResources = GetGameResources();
         UsePartyMemberRenderConfigDiffuseColor_02053cf8((struct Struct_02053cf8*)member);
-        func_02053e10((struct Struct_02053e10*)member);
+        CachePartyMemberBoneIndices_02053e10((struct Struct_02053e10*)member);
         int isHeld = 0;
         if (isPartyMemberInBattle) {
             isHeld = 1;

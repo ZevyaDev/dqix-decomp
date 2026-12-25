@@ -124,7 +124,7 @@ extern "C" void func_020abf38(void*);
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(MenuLayout_0207f7f0*, TextWindow_0207f7f0_2*, int);
 
 extern "C" {
-void func_020972e0(Struct_020974b0* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
+void LoadMonsterListFromMemory_020972e0(Struct_020974b0* monsterList, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 int UpdateMenuLayoutLoad_0207f9f4(MenuLayout_0207f7f0* menuLayout);
 void func_020abf60(Struct_020974b0* arg0);
 void func_ov014_02187488(Struct_ov014_02186bc8* arg0);
@@ -187,7 +187,7 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
             if (monsterListFile != NULL)
             {
                 defeatedMonsterList->pAllocators_b4_[0].Reset();
-                func_020972e0(&defeatedMonsterList->monsterList_a4_, &defeatedMonsterList->pAllocators_b4_[0], monsterListFile, monsterListFileSize);
+                LoadMonsterListFromMemory_020972e0(&defeatedMonsterList->monsterList_a4_, &defeatedMonsterList->pAllocators_b4_[0], monsterListFile, monsterListFileSize);
             }
             backgroundLoader->RemoveTask(defeatedMonsterList->loadTaskId_168_);
             defeatedMonsterList->loadTaskId_168_ = -1;

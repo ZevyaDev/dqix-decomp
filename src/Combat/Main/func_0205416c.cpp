@@ -8,7 +8,7 @@ enum { Enum_0205416c_448 = 0x1c0 };
 
 #include "GameState/GameState.h"
 
-extern "C" void func_02054028(void* arg0, int arg1);
+extern "C" void SetPartyMemberNoTextureTimer_02054028(void* partyMember, int timer);
 
 // USA: UpdateNoTextureTimer_0205416c
 extern "C" ARM void UpdateNoTextureTimer_0205416c(void* partyMember) {
@@ -18,5 +18,5 @@ extern "C" ARM void UpdateNoTextureTimer_0205416c(void* partyMember) {
         *(unsigned short*)((char*)partyMember + Enum_0205416c_448) = noTextureTimer - deltaTime;
         return;
     }
-    func_02054028(partyMember, 0);
+    SetPartyMemberNoTextureTimer_02054028(partyMember, 0);
 }

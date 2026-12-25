@@ -166,7 +166,7 @@ extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void func_020c555c(int);
-extern "C" void func_ov017_021a02f0(void* arg0);
+extern "C" void CreateGameResourcesAllocators_ov017_021a02f0(void* gameResources);
 extern "C" void ClearActionTables_02079870(char*);
 extern "C" void ClearActionTables_020798b8(char*);
 struct Struct_020995c0;
@@ -589,7 +589,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         SetProtagonistObjectIndex_020100a0(gameState, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless));
     }
     func_020c555c((int)&data_ov017_021d615c);
-    func_ov017_021a02f0(gameResources);
+    CreateGameResourcesAllocators_ov017_021a02f0(gameResources);
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x100);
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     ClearActionTables_02079870((char*)actionTables);

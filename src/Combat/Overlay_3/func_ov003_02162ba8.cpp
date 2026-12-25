@@ -41,7 +41,7 @@ extern "C" int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2 *);
 extern "C" void OpenDropOffMemberListWindow_ov003_02165888(unsigned char *, int);
 extern "C" void SetNameTextSizes_ov003_02160794(unsigned char *);
-extern "C" int func_ov003_02160854(unsigned char *);
+extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(unsigned char *);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 extern "C" int func_ov003_02161544(void *);
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44 *);
@@ -94,7 +94,7 @@ extern "C" ARM void UpdateDropOffFriendMenu_ov003_02162ba8(unsigned char *pattyM
             }
             OpenDropOffMemberListWindow_ov003_02165888(pattyMenu, 1);
         }
-        if (func_ov003_02160854(pattyMenu) != 0) {
+        if (IsPattyMenuConfirmPressed_ov003_02160854(pattyMenu) != 0) {
             short cursorRow = *(short *) (pattyMenu + RO(0x48e)) - GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short *) (pattyMenu + RO(0x488)));
             if (pattyMenu[RO(0x4ad)] <= cursorRow) return;
             *(short *) (pattyMenu + RO(0x482)) = (pattyMenu + cursorRow)[RO(0x4a9)];

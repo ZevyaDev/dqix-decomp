@@ -63,90 +63,90 @@ struct Struct_02059cfc {
     struct Struct_02059cfc_5 flags_cc_;
 };
 
-// USA: func_02059cfc
-extern "C" ARM void func_02059cfc(unsigned char* arg0, int arg1, int arg2) {
-    struct Struct_02059cfc* var0 = (struct Struct_02059cfc*)arg0;
-    GameState* var1 = GameState::GetInstance();
+// USA: UpdateEffectSlot_02059cfc
+extern "C" ARM void UpdateEffectSlot_02059cfc(unsigned char* slot, int ticks, int objectIndex) {
+    struct Struct_02059cfc* effectSlot = (struct Struct_02059cfc*)slot;
+    GameState* gameState = GameState::GetInstance();
 
-    if (var0->unknown_b0_ > 0) {
-        var0->unknown_b0_ -= arg1;
+    if (effectSlot->unknown_b0_ > 0) {
+        effectSlot->unknown_b0_ -= ticks;
         return;
     }
 
-    if (var0->unknown_ac_ == 0) {
-        if (var1->GetGameObjectByIndex(arg2) == 0) {
+    if (effectSlot->unknown_ac_ == 0) {
+        if (gameState->GetGameObjectByIndex(objectIndex) == 0) {
             return;
         }
 
-        if (var0->soundEffectIndex_b8_ > 0) {
-            int var2 = var0->prevFrameNormalizedAnimationTime_28_;
-            int var3 = var0->soundEffectTime_bc_;
-            if (var2 <= var3) {
-                int var4 = var0->normalizedAnimationTime_24_;
-                if (var3 < var4) {
-                    PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, var0->soundEffectIndex_b8_, 0);
+        if (effectSlot->soundEffectIndex_b8_ > 0) {
+            int prevFrameNormalizedAnimationTime = effectSlot->prevFrameNormalizedAnimationTime_28_;
+            int soundEffectTime = effectSlot->soundEffectTime_bc_;
+            if (prevFrameNormalizedAnimationTime <= soundEffectTime) {
+                int normalizedAnimationTime = effectSlot->normalizedAnimationTime_24_;
+                if (soundEffectTime < normalizedAnimationTime) {
+                    PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, effectSlot->soundEffectIndex_b8_, 0);
                 }
             }
         }
 
-        struct Struct_ov009_0218aa28 var5 = var0->position_44_;
+        struct Struct_ov009_0218aa28 position = effectSlot->position_44_;
 
         int var6 = 0;
-        if (var0->flags_cc_.unknown_0_4_) {
-            unsigned char* var7 = GetShip_0200ffc0((Struct_0200ffc0*)var1);
-            if (var7 != 0) {
-                var6 = *(int*)(var7 + 0x130);
+        if (effectSlot->flags_cc_.unknown_0_4_) {
+            unsigned char* ship = GetShip_0200ffc0((Struct_0200ffc0*)gameState);
+            if (ship != 0) {
+                var6 = *(int*)(ship + 0x130);
             }
-        } else if (var0->flags_cc_.unknown_0_5_) {
-            unsigned char* var8 = GetStarflight_0200ffd0((Struct_0200ffd0*)var1);
-            if (var8 != 0) {
-                var6 = *(int*)(var8 + 0x130);
-            }
-        }
-
-        if (var0->flags_cc_.unknown_0_4_ || var0->flags_cc_.unknown_0_5_) {
-            if ((var6 & 1) && var5.unknown_0_ > 0) {
-                var5.unknown_0_ -= 0x120000;
-            } else if ((var6 & 2) && var5.unknown_0_ < 0) {
-                var5.unknown_0_ += 0x120000;
-            }
-            if ((var6 & 4) && var5.unknown_8_ > 0) {
-                var5.unknown_8_ -= 0xe0000;
-            } else if ((var6 & 8) && var5.unknown_8_ < 0) {
-                var5.unknown_8_ += 0xe0000;
+        } else if (effectSlot->flags_cc_.unknown_0_5_) {
+            unsigned char* starflight = GetStarflight_0200ffd0((Struct_0200ffd0*)gameState);
+            if (starflight != 0) {
+                var6 = *(int*)(starflight + 0x130);
             }
         }
 
-        struct Struct_ov009_0218aa28 var9;
-        Vector3fixMultiplyScalar((Vector3i const*)&var0->velocity_c0_, arg1 << 12, (Vector3i*)&var9);
-        Vector3fix_Add((const Vector3fix*)&var5, (const Vector3fix*)&var9, (Vector3fix*)&var5);
-        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)var0, (struct Struct_02059cfc_3*)&var5);
-
-        ((Object3D*)var0)->AdvanceEffects();
-
-        if (var0->animationFlags_19_ & 1) {
-            if (((Object3D*)((struct Struct_02059cfc_4*)var0))->HasAnimationStopped()) {
-                ClearGameObjectByIndex_0200fd48(var1, arg2);
-                ResetEffectSlot_02059cc8(arg0);
+        if (effectSlot->flags_cc_.unknown_0_4_ || effectSlot->flags_cc_.unknown_0_5_) {
+            if ((var6 & 1) && position.unknown_0_ > 0) {
+                position.unknown_0_ -= 0x120000;
+            } else if ((var6 & 2) && position.unknown_0_ < 0) {
+                position.unknown_0_ += 0x120000;
+            }
+            if ((var6 & 4) && position.unknown_8_ > 0) {
+                position.unknown_8_ -= 0xe0000;
+            } else if ((var6 & 8) && position.unknown_8_ < 0) {
+                position.unknown_8_ += 0xe0000;
             }
         }
 
-        if (var0->unknown_b6_ > 0) {
-            var0->unknown_b6_ -= arg1;
-            if (var0->unknown_b6_ <= 0) {
-                ClearGameObjectByIndex_0200fd48(var1, arg2);
-                ResetEffectSlot_02059cc8(arg0);
+        struct Struct_ov009_0218aa28 displacement;
+        Vector3fixMultiplyScalar((Vector3i const*)&effectSlot->velocity_c0_, ticks << 12, (Vector3i*)&displacement);
+        Vector3fix_Add((const Vector3fix*)&position, (const Vector3fix*)&displacement, (Vector3fix*)&position);
+        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)effectSlot, (struct Struct_02059cfc_3*)&position);
+
+        ((Object3D*)effectSlot)->AdvanceEffects();
+
+        if (effectSlot->animationFlags_19_ & 1) {
+            if (((Object3D*)((struct Struct_02059cfc_4*)effectSlot))->HasAnimationStopped()) {
+                ClearGameObjectByIndex_0200fd48(gameState, objectIndex);
+                ResetEffectSlot_02059cc8(slot);
+            }
+        }
+
+        if (effectSlot->unknown_b6_ > 0) {
+            effectSlot->unknown_b6_ -= ticks;
+            if (effectSlot->unknown_b6_ <= 0) {
+                ClearGameObjectByIndex_0200fd48(gameState, objectIndex);
+                ResetEffectSlot_02059cc8(slot);
             }
         }
     } else {
-        if (var1->GetGameObjectByIndex(arg2) == 0) {
+        if (gameState->GetGameObjectByIndex(objectIndex) == 0) {
             return;
         }
-        if (HasBeffEmitterFinished_02057854(var0->pEffectInstance_4_) == 1) {
-            ClearGameObjectByIndex_0200fd48(var1, arg2);
-            ResetEffectSlot_02059cc8(arg0);
+        if (HasBeffEmitterFinished_02057854(effectSlot->pEffectInstance_4_) == 1) {
+            ClearGameObjectByIndex_0200fd48(gameState, objectIndex);
+            ResetEffectSlot_02059cc8(slot);
         } else {
-            UpdateEffectParticles_02055774((int*)arg0);
+            UpdateEffectParticles_02055774((int*)slot);
         }
     }
 }

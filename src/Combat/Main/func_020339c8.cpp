@@ -7,7 +7,7 @@ enum { Enum_020339c8_24 = 0x18 };
 #include "World/Object3D.h"
 
 struct Struct_02028430_2 {
-    unsigned char unknown_0_, unknown_1_, unknown_2_, unknown_3_;
+    unsigned char id_0_, unknown_1_, unknown_2_, unknown_3_;
     Vector3s unknown_4_; unsigned short unknown_a_;
     Struct_02028430_2** unknown_c_;
 };
@@ -53,7 +53,7 @@ extern "C" ARM void func_020339c8(Struct_020339c8* arg0) {
             var9.x = var2->unknown_c_[var8]->unknown_4_.x << 12;
             var9.y = var2->unknown_c_[var8]->unknown_4_.y << 12;
             var9.z = var2->unknown_c_[var8]->unknown_4_.z << 12;
-            if (Vector3fix_Distance(&var9, &var4) < var6) var7 = var2->unknown_c_[var8]->unknown_0_;
+            if (Vector3fix_Distance(&var9, &var4) < var6) var7 = var2->unknown_c_[var8]->id_0_;
         }
         if (var7 >= 0) {
             int var10 = FindNodeGraphNodeIndex_020283fc((NodeGraph_020283fc*)&var1->unknown_18_, var7);

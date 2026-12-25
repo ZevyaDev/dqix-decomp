@@ -20,7 +20,7 @@ struct Struct_ov005_0215840c_2 {
 
 extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void* characterModel, int part);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
-extern "C" void func_ov023_021e5e68(void* arg0, int arg1, int arg2);
+extern "C" void SetCharacterModelScale_ov023_021e5e68(void* characterModel, int widthScale, int heightScale);
 extern "C" int func_ov009_02188b14(void* arg0, int arg1, int arg2);
 extern "C" void StageCharacterModelPalettes_ov023_021e540c(void* characterModel);
 
@@ -42,8 +42,8 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     else if (step == 2)
     {
         func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
     }
     else if (step == 5)
     {
@@ -94,8 +94,8 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     else if (step == 2)
     {
         func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
-        func_ov023_021e5e68(shownModel, appearance->widthScale_18_, appearance->heightScale_1a_);
-        func_ov023_021e5e68(nextModel, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(shownModel, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(nextModel, appearance->widthScale_18_, appearance->heightScale_1a_);
     }
     else if (step == 5)
     {

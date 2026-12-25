@@ -19,7 +19,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c508* w
 struct Struct_02076df4;
 extern "C" unsigned short FindFieldMonsterNearestNodeId_02079040(struct Struct_02076df4* monster, unsigned char* isNodeOccupied);
 
-extern "C" unsigned short func_02078e60(void* arg0, char* arg1);
+extern "C" unsigned short ChooseFieldMonsterNextNodeId_02078e60(void* monster, char* arg1);
 
 extern "C" int SetFieldMonsterState_02076ccc(void*, int);
 
@@ -86,7 +86,7 @@ extern "C" ARM void UpdateFieldMonsterIdleState_02076df4(struct Struct_02076df4_
         if (monster->previousState_134_ == 4 || monster->previousState_134_ == 5 || monster->previousState_134_ == 6) {
             monster->targetNodeId_164_ = FindFieldMonsterNearestNodeId_02079040((struct Struct_02076df4*)monster, &isNodeOccupied);
         } else {
-            monster->targetNodeId_164_ = func_02078e60((void*)monster, (char*)&isNodeOccupied);
+            monster->targetNodeId_164_ = ChooseFieldMonsterNextNodeId_02078e60((void*)monster, (char*)&isNodeOccupied);
         }
         if (isNewlySpawned == 0 && isNodeOccupied == 0) {
             SetFieldMonsterState_02076ccc(monster, 2);
@@ -100,7 +100,7 @@ extern "C" ARM void UpdateFieldMonsterIdleState_02076df4(struct Struct_02076df4_
         return;
     case 2:
         monster->monsterFlags_17d_ |= 0x40;
-        monster->targetNodeId_164_ = func_02078e60((void*)monster, (char*)&isNodeOccupied);
+        monster->targetNodeId_164_ = ChooseFieldMonsterNextNodeId_02078e60((void*)monster, (char*)&isNodeOccupied);
         if (previousNodeId == monster->targetNodeId_164_ && isNewlySpawned == 0) {
             SetFieldMonsterState_02076ccc(monster, 1);
         } else {
