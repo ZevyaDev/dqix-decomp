@@ -10,7 +10,7 @@ enum { Enum_02015134_104 = 0x68 };
 
 extern "C" void func_02014d18(int arg0, char* arg1, char* arg2);
 void* GetFileFromNARCInMemory(const char* path);
-extern "C" void func_0204bf30(void* arg0);
+extern "C" void ClearBMDJCollision_0204bf30(void* collision);
 struct Struct_02015134_3;
 struct Struct_02015134_4;
 extern "C" void func_0204bf44(Struct_02015134_3*, void*, Struct_02015134_4*, unsigned int);
@@ -31,7 +31,7 @@ extern "C" ARM int LoadBMDJCollision_02015134(Zone3D* zone, Struct_02012ff0* slo
         if (slotView->pContent_4_ == 0) return 0;
         void* collisionFileData = DecompressLZ77FileIntoAllocatedSpace(&(*(SafeAllocator*)allocator), packedCollisionFile, &unpackedSize);
         if (collisionFileData == 0) return 0;
-        func_0204bf30(slotView->pContent_4_);
+        ClearBMDJCollision_0204bf30(slotView->pContent_4_);
         func_0204bf44((Struct_02015134_3*)slotView->pContent_4_, allocator, (Struct_02015134_4*)collisionFileData, unpackedSize);
     }
     slotView->contentKind_0_ = 1;

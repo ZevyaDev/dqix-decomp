@@ -14,7 +14,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags)
 
 struct Struct_ov017_021c82bc {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_0_ : 4;
+    unsigned char recipientIndex_4_0_ : 4;
     unsigned char unknown_4_4_ : 1;
     unsigned char unknown_4_5_ : 3;
     unsigned char unknown_5_[4];
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov017_021c82bc(int arg0, struct Struct_ov017_021c82bc* 
  enum {Enum_ov017_021c82bc_1816=0x718};
 #endif
     signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-    if (arg1->unknown_4_0_ != var0) return;
+    if (arg1->recipientIndex_4_0_ != var0) return;
     if (arg1->unknown_4_4_) {
         SendCombatantCellsOrRequest_ov017_021c812c((unsigned char)arg0, 0);
         return;

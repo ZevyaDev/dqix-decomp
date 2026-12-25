@@ -117,7 +117,7 @@ struct Struct_ov012_02186c1c_3 {
 };
 struct Struct_01ff8b48_9 {
     char unknown_0_[0x569c];
-    Struct_ov012_02186c1c_3 unknown_569c_;
+    Struct_ov012_02186c1c_3 profile_569c_;
 };
 struct Struct_ov012_02185ab8 {
     char unknown_0_[0xac];
@@ -140,7 +140,7 @@ struct Struct_ov012_02185ab8 {
 
 static inline Struct_ov012_02186c1c_3* inline_ov012_02186c1c_2(GameState* arg0) {
     Struct_01ff8b48_9* var0 = (Struct_01ff8b48_9*)arg0;
-    return &var0->unknown_569c_;
+    return &var0->profile_569c_;
 }
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*, unsigned char, unsigned char);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);

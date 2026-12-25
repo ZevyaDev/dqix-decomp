@@ -13,7 +13,7 @@ struct Struct_ov023_021da1dc {
 
 struct Struct_ov023_021da1dc_2 {
     char unknown_0_[0xf8];
-    void* unknown_f8_;
+    void* pTextBuffer_f8_;
     char unknown_fc_[0x2b4 - 0xfc];
     char unknown_2b4_[0xd85 - 0x2b4];
     unsigned char unknown_d85_;
@@ -69,7 +69,7 @@ extern "C" ARM void func_ov023_021da1dc(Struct_ov023_021da1dc_2* arg0)
                 return;
             var4 = 1;
         }
-        char* var6 = (char*)arg0->unknown_f8_;
+        char* var6 = (char*)arg0->pTextBuffer_f8_;
         memset(var6, 0, 0x960);
         BuildCompanionCreationConfirmationText_ov023_021da100(arg0, var6, var4);
         SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)arg0->unknown_2b4_, 1, (int)var6, 0, 1);

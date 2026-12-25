@@ -8,8 +8,8 @@
 #define func_ov017_021b8468 func_ov017_021b8978
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" int func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" int func_ov017_021b8468(void* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 
 struct Struct_ov017_021c8e70 {
@@ -18,7 +18,7 @@ struct Struct_ov017_021c8e70 {
 };
 
 struct Struct_ov017_021c8e70_2 {
-    unsigned short unknown_0_;
+    unsigned short fieldMonsterId_0_;
     unsigned char unknown_2_[6];
     unsigned char unknown_8_[3];
     unsigned char unknown_b_;
@@ -38,10 +38,10 @@ struct Struct_ov017_021c8e70_4 {
 
 struct Struct_ov017_021c8e70_5 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_0_ : 4;
+    unsigned char aliveEnemyCount_1_0_ : 4;
     unsigned char unknown_1_4_ : 4;
     unsigned char unknown_2_[2];
-    Struct_ov017_021c8e70_4 unknown_4_[1];
+    Struct_ov017_021c8e70_4 enemyGroups_4_[1];
 };
 
 struct Struct_ov017_021c8e70_6 {
@@ -66,14 +66,14 @@ extern "C" ARM void func_ov017_021c8e70(int arg0, Struct_ov017_021c8e70_3* arg1,
     if (!func_ov017_021b8468(var4)) return;
     Struct_ov017_021c8e70_6* var6 = (Struct_ov017_021c8e70_6*)GetBattle_ov017_021b8470(var4);
     if (!var6) return;
-    if (var5->unknown_8_ != arg1->unknown_4_.unknown_0_) return;
+    if (var5->unknown_8_ != arg1->unknown_4_.fieldMonsterId_0_) return;
     var3 = &var6->unknown_81b0_;
     var0 = &arg1->unknown_4_;
     var1 = 0;
     for (var2 = 0; var2 < var0->unknown_b_; var2++) {
-        Struct_ov017_021c8e70_4* var7 = &var3->unknown_4_[var2];
+        Struct_ov017_021c8e70_4* var7 = &var3->enemyGroups_4_[var2];
         var7->unknown_a_4_ = var0->unknown_8_[var2];
         var1 += var7->unknown_a_4_;
     }
-    var3->unknown_1_0_ = (unsigned char)var1;
+    var3->aliveEnemyCount_1_0_ = (unsigned char)var1;
 }

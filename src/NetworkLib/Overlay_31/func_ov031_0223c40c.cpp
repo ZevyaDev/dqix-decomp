@@ -2,8 +2,8 @@
 
 struct Struct_ov031_0223c40c {
     char unknown_0_[0x670];
-    int unknown_670_;
-    int unknown_674_[2];
+    int pEntryPool_670_;
+    int pFontFiles_674_[2];
 };
 struct Struct_ov031_0223bf2c;
 extern Struct_ov031_0223c40c* gScreenTextSystem_ov031_02290d38;
@@ -17,9 +17,9 @@ typedef void (*Type_ov031_0223c40c)(int);
 extern "C" ARM void func_ov031_0223c40c() {
     int var0 = 0;
     do {
-        FreeLoadedFile_ov031_0223b710(gScreenTextSystem_ov031_02290d38->unknown_674_[var0]);
+        FreeLoadedFile_ov031_0223b710(gScreenTextSystem_ov031_02290d38->pFontFiles_674_[var0]);
         var0++;
     } while (var0 < 2);
-    ((Type_ov031_0223c40c)FreePointerStack_ov031_0223bf2c)(gScreenTextSystem_ov031_02290d38->unknown_670_);
+    ((Type_ov031_0223c40c)FreePointerStack_ov031_0223bf2c)(gScreenTextSystem_ov031_02290d38->pEntryPool_670_);
     FreeAndClearPointer_ov031_0223cf70(&data_ov031_02290d38_dup);
 }

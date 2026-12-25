@@ -13,15 +13,15 @@
 
 struct Struct_ov031_02213b20 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; };
 struct Struct_ov031_02213b20_2 { unsigned char unknown_0_[0xc0]; };
-struct Struct_ov031_02213b20_3 { unsigned char unknown_0_[0x444]; Struct_ov031_02213b20 unknown_444_[11]; Struct_ov031_02213b20_2 unknown_470_[11]; };
+struct Struct_ov031_02213b20_3 { unsigned char unknown_0_[0x444]; Struct_ov031_02213b20 accessPointRecords_444_[11]; Struct_ov031_02213b20_2 accessPoints_470_[11]; };
 extern "C" void func_020ca3ec(unsigned int, void*, unsigned int);
 extern "C" void func_020ca408(const void*, void*, unsigned int);
 
 // USA: func_ov031_02213b20
 extern "C" ARM void func_ov031_02213b20(int arg0, Struct_ov031_02213b20_3* arg1) {
     int var0;
-    Struct_ov031_02213b20* var1 = arg1->unknown_444_;
-    Struct_ov031_02213b20_2* var2 = arg1->unknown_470_;
+    Struct_ov031_02213b20* var1 = arg1->accessPointRecords_444_;
+    Struct_ov031_02213b20_2* var2 = arg1->accessPoints_470_;
     Struct_ov031_02213b20_2 var3;
     Struct_ov031_02213b20 var4;
     var0 = arg0 - 1;

@@ -11,8 +11,8 @@ struct LocalWireless_0202b2f0;
 
 struct Struct_ov017_021cc388 {
 	unsigned char unknown_0_[4];
-	signed char unknown_4_;
-	unsigned char unknown_5_;
+	signed char recipientIndex_4_;
+	unsigned char memberCount_5_;
 	unsigned char unknown_6_[3];
 	unsigned char unknown_9_[3];
 };
@@ -33,12 +33,12 @@ extern "C" void UpdateLocalWirelessPlayerCount_0202c288(struct LocalWireless_020
 // USA: func_ov017_021cc388
 extern "C" ARM void func_ov017_021cc388(int arg0, Struct_ov017_021cc388* arg1, GameState* arg2,
                                         unsigned char* arg3, struct LocalWireless_0202b2f0* arg4) {
-	if (arg1->unknown_4_ >= 0) {
-		if (arg1->unknown_4_ != GetProtagonistObjectIndex_020100a8(arg2)) return;
+	if (arg1->recipientIndex_4_ >= 0) {
+		if (arg1->recipientIndex_4_ != GetProtagonistObjectIndex_020100a8(arg2)) return;
 	}
 
 	unsigned char* var0 = *(unsigned char**)(arg3 + 0x3000 + Enum_ov017_021cc388_1744);
-	unsigned char var1 = arg1->unknown_5_;
+	unsigned char var1 = arg1->memberCount_5_;
 	int var2 = 0x3ff - 0x180;
 	int var3, var4;
 	for (int var5 = 0; var5 < var1; var5++) {

@@ -17,7 +17,7 @@ struct Struct_02000c9c_30 {
 
 struct Struct_ov000_02156e30 {
     char unknown_0_[0x2cc];
-    short unknown_2cc_;
+    short shieldItemId_2cc_;
 };
 
 struct Struct_ov000_02156e30_2 {
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov000_02156e30(struct Random* arg0, int arg1, int arg2, 
     if (inline_ov000_02156cc4_2(arg2) && (arg3->unknown_4_0_ == 0xf4 || arg3->unknown_4_0_ == 0xf5)) {
         GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg2);
         Struct_ov000_02156e30* var4 = func_02053c6c((unsigned char*)var3);
-        if (var3 != NULL && var4 != NULL && var4->unknown_2cc_ > 0) {
+        if (var3 != NULL && var4 != NULL && var4->shieldItemId_2cc_ > 0) {
             if (HasLearnedSkillEntry_02083b00(inline_ov000_02156cc4(var3), 0x28)) {
                 var2 = 100.0f;
             }

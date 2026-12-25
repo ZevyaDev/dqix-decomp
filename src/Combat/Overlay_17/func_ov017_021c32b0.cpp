@@ -17,7 +17,7 @@ struct Struct_ov017_021c32b0_3 {
 #endif
     Struct_ov017_021c32b0_2 unknown_445c_[4];
 };
-struct Struct_ov017_021c32b0_4 { GameObject* unknown_0_; GameObject* unknown_4_[9]; };
+struct Struct_ov017_021c32b0_4 { GameObject* pObject_0_; GameObject* pPartObjects_4_[9]; };
 struct Struct_ov017_021c32b0_5 { unsigned short unknown_0_; };
 struct Struct_ov017_021c32b0_6 {
 #if defined(jpn)
@@ -43,25 +43,25 @@ extern "C" ARM void func_ov017_021c32b0(Struct_ov017_021c32b0* arg0, int arg1) {
     int var4 = 0;
     while (var4 < arg1) {
         unsigned char var5 = arg0[var4].unknown_0_;
-        var0[var4].unknown_0_ = var3->GetGameObjectByIndex(var5);
+        var0[var4].pObject_0_ = var3->GetGameObjectByIndex(var5);
         ClearGameObjectByIndex_0200fd48(var3, var5);
-        var0[var4].unknown_4_[0] = var3->GetGameObjectByIndex(var5 * 12 + 0x13);
+        var0[var4].pPartObjects_4_[0] = var3->GetGameObjectByIndex(var5 * 12 + 0x13);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x13);
-        var0[var4].unknown_4_[1] = var3->GetGameObjectByIndex(var5 * 12 + 0x14);
+        var0[var4].pPartObjects_4_[1] = var3->GetGameObjectByIndex(var5 * 12 + 0x14);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x14);
-        var0[var4].unknown_4_[2] = var3->GetGameObjectByIndex(var5 * 12 + 0x15);
+        var0[var4].pPartObjects_4_[2] = var3->GetGameObjectByIndex(var5 * 12 + 0x15);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x15);
-        var0[var4].unknown_4_[3] = var3->GetGameObjectByIndex(var5 * 12 + 0x16);
+        var0[var4].pPartObjects_4_[3] = var3->GetGameObjectByIndex(var5 * 12 + 0x16);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x16);
-        var0[var4].unknown_4_[4] = var3->GetGameObjectByIndex(var5 * 12 + 0x17);
+        var0[var4].pPartObjects_4_[4] = var3->GetGameObjectByIndex(var5 * 12 + 0x17);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x17);
-        var0[var4].unknown_4_[5] = var3->GetGameObjectByIndex(var5 * 12 + 0x19);
+        var0[var4].pPartObjects_4_[5] = var3->GetGameObjectByIndex(var5 * 12 + 0x19);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x19);
-        var0[var4].unknown_4_[6] = var3->GetGameObjectByIndex(var5 * 12 + 0x1b);
+        var0[var4].pPartObjects_4_[6] = var3->GetGameObjectByIndex(var5 * 12 + 0x1b);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x1b);
-        var0[var4].unknown_4_[7] = var3->GetGameObjectByIndex(var5 * 12 + 0x1c);
+        var0[var4].pPartObjects_4_[7] = var3->GetGameObjectByIndex(var5 * 12 + 0x1c);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x1c);
-        var0[var4].unknown_4_[8] = var3->GetGameObjectByIndex(var5 * 12 + 0x1d);
+        var0[var4].pPartObjects_4_[8] = var3->GetGameObjectByIndex(var5 * 12 + 0x1d);
         ClearGameObjectByIndex_0200fd48(var3, var5 * 12 + 0x1d);
         memcpy(&var1[var4], &var2->unknown_445c_[var5], sizeof(Struct_ov017_021c32b0_2));
         var4++;
@@ -69,16 +69,16 @@ extern "C" ARM void func_ov017_021c32b0(Struct_ov017_021c32b0* arg0, int arg1) {
     int var6 = 0;
     while (var6 < arg1) {
         int var7 = arg0[var6].toObjectIndex_1_;
-        SetGameObjectByIndex_0200fd38(var3, var7, var0[var6].unknown_0_);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x13, var0[var6].unknown_4_[0]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x14, var0[var6].unknown_4_[1]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x15, var0[var6].unknown_4_[2]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x16, var0[var6].unknown_4_[3]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x17, var0[var6].unknown_4_[4]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x19, var0[var6].unknown_4_[5]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x1b, var0[var6].unknown_4_[6]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x1c, var0[var6].unknown_4_[7]);
-        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x1d, var0[var6].unknown_4_[8]);
+        SetGameObjectByIndex_0200fd38(var3, var7, var0[var6].pObject_0_);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x13, var0[var6].pPartObjects_4_[0]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x14, var0[var6].pPartObjects_4_[1]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x15, var0[var6].pPartObjects_4_[2]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x16, var0[var6].pPartObjects_4_[3]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x17, var0[var6].pPartObjects_4_[4]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x19, var0[var6].pPartObjects_4_[5]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x1b, var0[var6].pPartObjects_4_[6]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x1c, var0[var6].pPartObjects_4_[7]);
+        SetGameObjectByIndex_0200fd38(var3, var7 * 12 + 0x1d, var0[var6].pPartObjects_4_[8]);
         Struct_ov017_021c32b0_6* var8 = (Struct_ov017_021c32b0_6*)GetPartyMemberBaseByIndex_0200ff1c(var3, var7);
         if (var8) {
             Struct_ov017_021c32b0_7* var9 = func_02053c6c((unsigned char*)var8);

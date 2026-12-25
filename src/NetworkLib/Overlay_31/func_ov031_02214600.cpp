@@ -2,9 +2,9 @@
 
 struct Struct_ov031_02214600_2 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char ssidIndex_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char ssidLength_3_;
     unsigned char unknown_4_[0x20];
 };
 
@@ -25,8 +25,8 @@ extern "C" ARM int func_ov031_02214600(void* arg0) {
     var0 += var1;
     if (var2 == 0 || var2 == 6) {
         VectorizedInvertedMemcpy(gFreeSpotSSID_ov031_02245fe0, var0->unknown_4_, 8);
-        var0->unknown_3_ = 8;
-        var0->unknown_1_ = 8;
+        var0->ssidLength_3_ = 8;
+        var0->ssidIndex_1_ = 8;
         var1 = (var1 + 1) & 0xff;
     }
     return var1;

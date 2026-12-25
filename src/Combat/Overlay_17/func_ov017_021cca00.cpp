@@ -5,11 +5,11 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov017_021cca00 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short memberIndex_0_;
+    unsigned short takenVocations_2_;
     unsigned char unknown_4_[12];
 };
 
@@ -33,11 +33,11 @@ struct Struct_ov017_021cca00_3 {
 
 extern "C" ARM void func_ov017_021cca00(int arg0, unsigned char* arg1, GameState* arg2, int arg3) {
     Struct_ov017_021cca00* var0 = &((Struct_ov017_021cca00_2*)arg1)->unknown_4_;
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var0->unknown_0_);
+    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var0->memberIndex_0_);
     if (var1 == NULL) return;
     Struct_ov017_021cca00_3* var2 = (Struct_ov017_021cca00_3*)func_02053c6c((unsigned char*)var1);
     if (var2 == NULL) return;
-    var2->unknown_954_ = var0->unknown_2_;
+    var2->unknown_954_ = var0->takenVocations_2_;
     for (int var3 = 0; var3 < 12; ++var3) {
         var2->unknown_186_[var3 + 1] = var0->unknown_4_[var3];
     }

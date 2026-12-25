@@ -4,7 +4,7 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 
 struct Struct_ov017_021c62e4 {
@@ -26,8 +26,8 @@ struct Struct_ov017_021c62e4_3 {
 };
 
 struct Struct_ov017_021c62e4_4 {
-    unsigned short unknown_0_;
-    short unknown_2_;
+    unsigned short fieldMonsterId_0_;
+    short groupIndex_2_;
     unsigned char unknown_4_[8];
 };
 
@@ -55,9 +55,9 @@ extern "C" ARM void func_ov017_021c62e4(int arg0, Struct_ov017_021c62e4_5* arg1,
     if (!var4) return;
 
     Struct_ov017_021c62e4_4* var5 = &arg1->unknown_4_;
-    if (var4->unknown_8_ != var5->unknown_0_) return;
+    if (var4->unknown_8_ != var5->fieldMonsterId_0_) return;
 
-    var0 = &((Struct_ov017_021c62e4_3*)(var3 + 0x1b0 + 0x8000))->unknown_4_[var5->unknown_2_];
+    var0 = &((Struct_ov017_021c62e4_3*)(var3 + 0x1b0 + 0x8000))->unknown_4_[var5->groupIndex_2_];
     for (var1 = 0; var1 < var0->unknown_a_0_; var1++) {
         var0->unknown_2_[var1] = 0;
         var0->unknown_2_[var1] = var5->unknown_4_[var1];

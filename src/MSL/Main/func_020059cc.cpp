@@ -6,10 +6,10 @@ struct Struct_02003d58 {
 };
 
 extern "C" int func_02003d58(Struct_02003d58* arg0, int arg1, int arg2);
-extern "C" unsigned long func_020055e4(int arg0, int arg1,
-                                       int (*arg2)(Struct_02003d58*, int, int),
-                                       Struct_02003d58* arg3, int* arg4,
-                                       int* arg5, int* arg6);
+extern "C" unsigned long ParseIntegerMagnitude_020055e4(int numberBase, int maxLength,
+                                       int (*readOrPutBackCharacter)(Struct_02003d58*, int, int),
+                                       Struct_02003d58* stringReader, int* outParsedLength,
+                                       int* outIsNegative, int* arg6);
 
 extern int gErrorNumber_020f3390;
 
@@ -22,7 +22,7 @@ extern "C" ARM long ParseIntegerInBase_020059cc(const char* string, char** outEn
     stringReader.pNextCharacter_0_ = (char*)string;
     stringReader.isAtEnd_4_ = 0;
 
-    value = func_020055e4(numberBase, 0x7fffffff, func_02003d58, &stringReader, &parsedLength, &isNegative, &hasOverflowed);
+    value = ParseIntegerMagnitude_020055e4(numberBase, 0x7fffffff, func_02003d58, &stringReader, &parsedLength, &isNegative, &hasOverflowed);
 
     if (outEnd)
         *outEnd = (char*)string + parsedLength;

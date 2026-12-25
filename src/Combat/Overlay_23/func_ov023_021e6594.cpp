@@ -13,16 +13,16 @@ extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringL
 
 struct Struct_ov023_021e6594 {
     unsigned int : 29;
-    unsigned int unknown_3_5_ : 1;
+    unsigned int isTitleSet_3_5_ : 1;
     unsigned int : 2;
     signed int : 9;
-    signed int unknown_5_1_ : 10;
+    signed int locationId_5_1_ : 10;
     signed int : 13;
 };
 
 struct Struct_ov023_021e6594_2 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
     unsigned char : 7;
 #if defined(jpn)
     char unknown_49d_[0x8b8 - 0x49d];
@@ -30,7 +30,7 @@ struct Struct_ov023_021e6594_2 {
     char unknown1_49d_[0x950 - 0x49d];
 #endif
 
-    int unknown_950_;
+    int vocation_950_;
 };
 
 // USA: func_ov023_021e6594
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov023_021e6594(char* arg0) {
 #endif
     GameState* var0 = GameState::GetInstance();
     struct Struct_ov023_021e6594* var1 = (struct Struct_ov023_021e6594*)((char*)var0 + Enum_ov023_021e6594_22172);
-    if (!var1->unknown_3_5_) {
+    if (!var1->isTitleSet_3_5_) {
         void* var2;
         if (GetStoryChapter_0201079c((char*)var0) == 1) {
             var2 = FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021e6594_4924), 0x50e9);
@@ -51,11 +51,11 @@ extern "C" ARM void func_ov023_021e6594(char* arg0) {
             GameObject* var3 = var0->GetProtagonist();
             struct Struct_ov023_021e6594_2* var4 = *(struct Struct_ov023_021e6594_2**)((char*)var3 + Enum_ov023_021e6594_336);
 #if defined(jpn)
-            int var5 = var4->unknown_950_ + 0x50dc;
+            int var5 = var4->vocation_950_ + 0x50dc;
 #else
             int var5 = 0x50dc;
-            if (var4->unknown_49c_0_ == 1) var5 += 0x32;
-            var5 += var4->unknown_950_;
+            if (var4->gender_49c_0_ == 1) var5 += 0x32;
+            var5 += var4->vocation_950_;
 #endif
 
             var2 = FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021e6594_4924), (short)var5);
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov023_021e6594(char* arg0) {
         int var6 = strlen((char*)var2);
         memcpy(arg0 + Enum_ov023_021e6594_5120, (char*)var2, var6);
     }
-    if (var1->unknown_5_1_ != 0x12c) return;
+    if (var1->locationId_5_1_ != 0x12c) return;
     memset(arg0 + Enum_ov023_021e6594_5184, 0, 0x40);
     void* var7 = FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov023_021e6594_4924), 0x283c);
     int var8 = strlen((char*)var7);

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_0221ecc8 { short unknown_0_; short unknown_2_; };
+struct Struct_ov031_0221ecc8 { short request_0_; short result_2_; };
 struct Struct_ov031_0224f620 {
     int unknown_0_, unknown_4_, unknown_8_, connectFlags_c_;
     int unknown_10_, pSSID_14_;
@@ -17,9 +17,9 @@ extern "C" void ReleaseAccessPointConnection_ov031_0220ca88();
 // USA: func_ov031_0221ecc8
 extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
     if (!arg0) return;
-    switch (arg0->unknown_0_) {
+    switch (arg0->request_0_) {
     case 1:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gAOSSWirelessState_ov031_0224f620.state_18_ == 4) {
                 gAOSSWirelessState_ov031_0224f620.state_18_ = 3;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(6, 0);
@@ -40,7 +40,7 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
         }
         break;
     case 3:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gAOSSWirelessState_ov031_0224f620.state_18_ == 6) {
                 gAOSSWirelessState_ov031_0224f620.state_18_ = 5;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(8, 0);
@@ -51,7 +51,7 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
         }
         break;
     case 5:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gAOSSWirelessState_ov031_0224f620.state_18_ == 8) {
                 gAOSSWirelessState_ov031_0224f620.state_18_ = 7;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(12, 0);
@@ -62,7 +62,7 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
         }
         break;
     case 4:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gAOSSWirelessState_ov031_0224f620.state_18_ == 4) {
                 gAOSSWirelessState_ov031_0224f620.state_18_ = 3;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(10, 0);
@@ -88,7 +88,7 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
         }
         break;
     case 6:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gAOSSWirelessState_ov031_0224f620.state_18_ == 4) {
                 gAOSSWirelessState_ov031_0224f620.state_18_ = 3;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(14, 0);
@@ -114,7 +114,7 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
         }
         break;
     case 2:
-        if (arg0->unknown_2_ == 0) {
+        if (arg0->result_2_ == 0) {
             if (gAOSSWirelessState_ov031_0224f620.state_18_ == 2) {
                 ReleaseAccessPointConnection_ov031_0220ca88();
                 gAOSSWirelessState_ov031_0224f620.state_18_ = 0;

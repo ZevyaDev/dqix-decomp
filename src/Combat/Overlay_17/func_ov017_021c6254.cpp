@@ -26,27 +26,27 @@ struct Struct_ov017_021c6254_3 {
 };
 
 struct Struct_ov017_021c6254_4 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short fieldMonsterId_0_;
+    unsigned short groupIndex_2_;
     unsigned char unknown_4_[8];
     unsigned char unknown_c_[4];
 };
 
 struct Struct_ov017_021c6254_5 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021c6254_4 unknown_4_;
+    Struct_ov017_021c6254_4 body_4_;
 };
 
 // USA: func_ov017_021c6254
 extern "C" ARM void func_ov017_021c6254(char* arg0, int arg1) {
     void* var0 = func_0202ae24();
     Struct_ov017_021c6254_5 var1;
-    Struct_ov017_021c6254_4* var2 = &var1.unknown_4_;
-    var1.unknown_0_ = 0x62;
-    var2->unknown_0_ = (*(Struct_ov017_021c6254**)(arg0 + 0x8e18))->unknown_8_;
+    Struct_ov017_021c6254_4* var2 = &var1.body_4_;
+    var1.kind_0_ = 0x62;
+    var2->fieldMonsterId_0_ = (*(Struct_ov017_021c6254**)(arg0 + 0x8e18))->unknown_8_;
     Struct_ov017_021c6254_2* var3 = &((Struct_ov017_021c6254_3*)(arg0 + 0x1b0 + 0x8000))->unknown_4_[arg1];
-    var2->unknown_2_ = arg1;
+    var2->groupIndex_2_ = arg1;
     for (int var4 = 0; var4 < var3->unknown_a_0_; var4++) {
         var2->unknown_4_[var4] = 0;
         var2->unknown_4_[var4] = var3->unknown_2_[var4];
