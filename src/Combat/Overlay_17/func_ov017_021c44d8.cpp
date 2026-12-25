@@ -9,16 +9,16 @@ extern "C" short* GetAppearance_02052e2c(struct Struct_02052e2c* gameObject);
 
 struct Struct_ov017_021c44d8 {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_;
-    unsigned char unknown_8_;
+    unsigned char memberIndex_4_;
+    unsigned char hairColor_5_;
+    unsigned char eyeColor_6_;
+    unsigned char skinColor_7_;
+    unsigned char gender_8_;
     unsigned char unknown_9_;
     short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
-    signed char unknown_10_;
+    short widthScale_c_;
+    short heightScale_e_;
+    signed char recipientIndex_10_;
 };
 
 struct Struct_ov017_021c44d8_2 {
@@ -35,11 +35,11 @@ struct Struct_ov017_021c44d8_2 {
 
 // USA: func_ov017_021c44d8
 extern "C" ARM void func_ov017_021c44d8(int arg0, struct Struct_ov017_021c44d8* arg1, GameState* arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
-    if (arg1->unknown_10_ >= 0) {
+    if (arg1->recipientIndex_10_ >= 0) {
         signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-        if (arg1->unknown_10_ != var0) return;
+        if (arg1->recipientIndex_10_ != var0) return;
     }
-    unsigned char var1 = arg1->unknown_4_;
+    unsigned char var1 = arg1->memberIndex_4_;
     signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
     if (var1 == var2) return;
 
@@ -49,11 +49,11 @@ extern "C" ARM void func_ov017_021c44d8(int arg0, struct Struct_ov017_021c44d8* 
     struct Struct_ov017_021c44d8_2* var4 = (struct Struct_ov017_021c44d8_2*)GetAppearance_02052e2c((struct Struct_02052e2c*)var3);
     if (!var4) return;
 
-    var4->unknown_15_0_ = arg1->unknown_5_;
-    var4->unknown_14_4_ = arg1->unknown_6_;
-    var4->unknown_14_1_ = arg1->unknown_7_;
-    var4->unknown_14_0_ = arg1->unknown_8_;
+    var4->unknown_15_0_ = arg1->hairColor_5_;
+    var4->unknown_14_4_ = arg1->eyeColor_6_;
+    var4->unknown_14_1_ = arg1->skinColor_7_;
+    var4->unknown_14_0_ = arg1->gender_8_;
     var4->unknown_16_ = arg1->unknown_a_;
-    var4->unknown_18_ = arg1->unknown_c_;
-    var4->unknown_1a_ = arg1->unknown_e_;
+    var4->unknown_18_ = arg1->widthScale_c_;
+    var4->unknown_1a_ = arg1->heightScale_e_;
 }
