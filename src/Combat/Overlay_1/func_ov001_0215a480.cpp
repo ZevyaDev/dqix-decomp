@@ -4,9 +4,9 @@
 extern "C" void* func_ov001_02159f54(void*);
 
 struct Struct_ov001_0215a480 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int x_0_;
+    unsigned int y_4_;
+    unsigned int z_8_;
 };
 
 // USA: AppendActorTurnCommand_ov001_0215a480

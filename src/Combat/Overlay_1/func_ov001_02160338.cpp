@@ -12,7 +12,7 @@ struct Struct_ov001_02160338_2 {
 #else
     char unknown1_0_[0x410];
 #endif
- int unknown_410_; char unknown_414_[0x41c - 0x414]; struct Struct_ov001_02160338* unknown_41c_; char unknown_420_[0x834 - 0x420]; unsigned char unknown_834_; };
+ int unknown_410_; char unknown_414_[0x41c - 0x414]; struct Struct_ov001_02160338* firstBMDJStruct_41c_; char unknown_420_[0x834 - 0x420]; unsigned char unknown_834_; };
 struct Struct_ov001_02160338_3 { char unknown_0_[0x90]; int unknown_90_; };
 
 // USA: func_ov001_02160338
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov001_02160338(void* arg0) {
     }
     var1->unknown_90_ = GetScriptValueAsInt_ov017_021d60f4(arg0);
     if (var0->unknown_410_ == 1) {
-        Struct_ov001_02160338* var2 = var0->unknown_41c_;
+        Struct_ov001_02160338* var2 = var0->firstBMDJStruct_41c_;
         while (var2 != NULL) {
             if (var2->unknown_44_ != 0) {
                 ApplyLightingToModelTree_ov001_021601f8((void*)var2->unknown_44_, (char*)var2 + 4);

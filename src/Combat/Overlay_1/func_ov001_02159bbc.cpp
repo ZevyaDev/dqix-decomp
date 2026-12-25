@@ -12,7 +12,7 @@ struct Struct_ov001_02159b94 { int x_0_, y_4_, z_8_; };
 extern "C" int SetEventActorScale_ov001_02159b94(int eventObjectSlots, int actorIndex, struct Struct_ov001_02159b94 scale);
 
 struct Struct_ov001_02159bbc_2 { int unknown_0_; Struct_ov001_02159bbc unknown_4_; int unknown_10_; };
-struct Struct_ov001_02159bbc_3 { char unknown_0_[0x5c]; int unknown_5c_; char unknown_60_[0x70 - 0x60]; int unknown_70_; char unknown_74_[0x108 - 0x74]; Struct_ov001_02159bbc unknown_108_; };
+struct Struct_ov001_02159bbc_3 { char unknown_0_[0x5c]; int unknown_5c_; char unknown_60_[0x70 - 0x60]; int actorIndex_70_; char unknown_74_[0x108 - 0x74]; Struct_ov001_02159bbc velocity_108_; };
 
 // USA: func_ov001_02159bbc
 extern "C" ARM int func_ov001_02159bbc(struct Struct_ov001_02159bbc_2* arg0, struct Struct_ov001_02159bbc_3* arg1) {
@@ -26,21 +26,21 @@ extern "C" ARM int func_ov001_02159bbc(struct Struct_ov001_02159bbc_2* arg0, str
     if (var2 <= 0) {
         Struct_ov001_02159bbc var3;
         Struct_ov001_02159bbc var4;
-        func_ov001_02164808(gEventObjectSlots_ov001_02165884, arg1->unknown_70_, &var4);
+        func_ov001_02164808(gEventObjectSlots_ov001_02165884, arg1->actorIndex_70_, &var4);
         int var5 = arg0->unknown_10_ << 12;
         Vector3fix_Subtract((const Vector3fix*)&arg0->unknown_4_, (const Vector3fix*)&var4, (Vector3fix*)&var3);
-        arg1->unknown_108_.unknown_0_ = fix32_Divide((fix32_t)var3.unknown_0_, (fix32_t)var5);
-        arg1->unknown_108_.unknown_4_ = fix32_Divide((fix32_t)var3.unknown_4_, (fix32_t)var5);
-        arg1->unknown_108_.unknown_8_ = fix32_Divide((fix32_t)var3.unknown_8_, (fix32_t)var5);
+        arg1->velocity_108_.unknown_0_ = fix32_Divide((fix32_t)var3.unknown_0_, (fix32_t)var5);
+        arg1->velocity_108_.unknown_4_ = fix32_Divide((fix32_t)var3.unknown_4_, (fix32_t)var5);
+        arg1->velocity_108_.unknown_8_ = fix32_Divide((fix32_t)var3.unknown_8_, (fix32_t)var5);
     } else {
-        Struct_ov001_02159bbc var6 = arg1->unknown_108_;
+        Struct_ov001_02159bbc var6 = arg1->velocity_108_;
         int var7 = fix32_Divide((fix32_t)var1, (fix32_t)(0x2000));
         Vector3fixMultiplyScalar((Vector3i const*)&var6, var7, (Vector3i*)&var6);
         Struct_ov001_02159bbc var8;
-        func_ov001_02164808(gEventObjectSlots_ov001_02165884, arg1->unknown_70_, &var8);
+        func_ov001_02164808(gEventObjectSlots_ov001_02165884, arg1->actorIndex_70_, &var8);
         Vector3fix_Add((const Vector3fix*)&var8, (const Vector3fix*)&var6, (Vector3fix*)&var8);
         struct Struct_ov001_02159b94 var9 = *(struct Struct_ov001_02159b94*)&var8;
-        SetEventActorScale_ov001_02159b94(gEventObjectSlots_ov001_02165884, arg1->unknown_70_, var9);
+        SetEventActorScale_ov001_02159b94(gEventObjectSlots_ov001_02165884, arg1->actorIndex_70_, var9);
     }
     arg1->unknown_5c_ += ((GameState*)var0)->GetTickCount();
     return 1;

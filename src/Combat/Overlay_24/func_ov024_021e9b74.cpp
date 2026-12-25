@@ -7,9 +7,9 @@ struct Party_02048150;
 
 struct Struct_02000c9c_77 {
     char unknown_0_[0x21];
-    unsigned char unknown_21_;
+    unsigned char stance_21_;
     char unknown_22_[0x2a - 0x22];
-    short unknown_2a_;
+    short coveredCombatantIndex_2a_;
 };
 
 struct Struct_ov024_021e9b74 {
@@ -58,10 +58,10 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char* battle, int counterIndex);
 
-static inline short inline_ov024_021e9b74(struct Struct_ov024_021e9b74* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_138_->unknown_2a_; }
+static inline short inline_ov024_021e9b74(struct Struct_ov024_021e9b74* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_138_->coveredCombatantIndex_2a_; }
 
 static inline int inline_ov024_021e9b74_2(struct Struct_ov024_021e9b74* arg0, int arg1) {
-    return arg0->unknown_138_->unknown_21_ == arg1;
+    return arg0->unknown_138_->stance_21_ == arg1;
 }
 
 // USA: RedirectToCoveringAlly_ov024_021e9b74

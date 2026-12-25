@@ -6,8 +6,8 @@
 #endif
 
 struct Struct_02081b3c_2 {
-    unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 4;
+    unsigned char fontSize_0_0_ : 4;
+    unsigned char color_0_4_ : 4;
 };
 struct Struct_02081b3c {
     unsigned char unknown_0_0_ : 2;
@@ -40,7 +40,7 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     char* var1 = (char*)arg1;
     char* var2 = (char*)arg2;
 
-    int var3 = F13(var2)->unknown_0_4_;
+    int var3 = F13(var2)->color_0_4_;
     if (*(unsigned char*)(var2 + 0x2a) & 0x4) {
         var3 = 5;
     }
@@ -48,20 +48,20 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     if ((*(unsigned char*)(var2 + 0x2a) & 0x8) && *(char**)(var2 + 0x0) != NULL) {
         short var7 = *(short*)(var1 + 0xa8) * 8;
         int var8 = func_020d2ff0(*(char**)(var2 + 0x0)) >> 1;
-        *(short*)(var2 + 0x6) = (short)(var7 - var8 * F13(var2)->unknown_0_0_) >> 1;
+        *(short*)(var2 + 0x6) = (short)(var7 - var8 * F13(var2)->fontSize_0_0_) >> 1;
     }
 
     int var10 = GetMessageWindow_020421a0();
     memset(*(void**)(var0 + 0x18), 0, 0x800);
     ClearMessageParams_02046380((void*)var10);
-    func_020474a8((void*)var10, F13(var2)->unknown_0_0_, *(void**)(var2 + 0x0), *(void**)(var0 + 0x18));
+    func_020474a8((void*)var10, F13(var2)->fontSize_0_0_, *(void**)(var2 + 0x0), *(void**)(var0 + 0x18));
 
-    int var11 = F13(var2)->unknown_0_0_;
+    int var11 = F13(var2)->fontSize_0_0_;
     *(short*)(var1 + 0xb4) = (short)var11;
     *(short*)(var1 + 0xb6) = (short)(var11 + 1);
 
     if (*(unsigned char*)(var2 + 0x2a) & 0x10) {
-        int var12 = F13(var2)->unknown_0_0_;
+        int var12 = F13(var2)->fontSize_0_0_;
         if (var12 == 0xc) {
             *(short*)(var1 + 0xb4) = (short)var12;
             *(short*)(var1 + 0xb6) = 0x14;
@@ -72,7 +72,7 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     short var15 = *(short*)(var2 + 0x28);
     short var16 = *(short*)(var2 + 0x8);
     int var17 = (short)(var14 + var15);
-    func_02050678(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->unknown_0_0_, var3, var2 + 0xa, var2 + 0xc);
+    func_02050678(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc);
 }
 #else
 extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
@@ -80,12 +80,12 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     char* var1 = (char*)arg1;
     char* var2 = (char*)arg2;
 
-    int var3 = F13(var2)->unknown_0_4_;
+    int var3 = F13(var2)->color_0_4_;
     if (*(unsigned char*)(var2 + 0x2a) & 0x4) {
         var3 = 5;
     }
 
-    int var4 = GetFontForFontSize_02042190(F13(var2)->unknown_0_0_);
+    int var4 = GetFontForFontSize_02042190(F13(var2)->fontSize_0_0_);
 
     char var5[0x100];
     char* var6 = *(char**)(var2 + 0x0);
@@ -106,14 +106,14 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     int var10 = GetMessageWindow_020421a0();
     memset(*(void**)(var0 + 0x18), 0, 0x960);
     ClearMessageParams_02046380((void*)var10);
-    func_02046608(var10, F13(var2)->unknown_0_0_, var6, *(void**)(var0 + 0x18), 0x100, 0, 0);
+    func_02046608(var10, F13(var2)->fontSize_0_0_, var6, *(void**)(var0 + 0x18), 0x100, 0, 0);
 
-    int var11 = F13(var2)->unknown_0_0_;
+    int var11 = F13(var2)->fontSize_0_0_;
     *(short*)(var1 + 0xb4) = (short)var11;
     *(short*)(var1 + 0xb6) = (short)(var11 + 1);
 
     if (*(unsigned char*)(var2 + 0x2a) & 0x10) {
-        int var12 = F13(var2)->unknown_0_0_;
+        int var12 = F13(var2)->fontSize_0_0_;
         if (var12 == 0xc) {
             *(short*)(var1 + 0xb4) = (short)var12;
             *(short*)(var1 + 0xb6) = 0x14;
@@ -129,6 +129,6 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     short var15 = *(short*)(var2 + 0x28);
     short var16 = *(short*)(var2 + 0x8);
     int var17 = (short)(var14 + var15 - var13);
-    func_0204f41c(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->unknown_0_0_, var3, var2 + 0xa, var2 + 0xc, 0);
+    func_0204f41c(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc, 0);
 }
 #endif

@@ -2,9 +2,9 @@
 #include <NitroSDK/Interrupts.h>
 
 struct Struct_ov031_0221f8d8 {
-    int unknown_0_;
-    unsigned char* unknown_4_;
-    unsigned int unknown_8_;
+    int dmaChannel_0_;
+    unsigned char* pFoundAccessPointList_4_;
+    unsigned int foundAccessPointListSize_8_;
     int unknown_c_;
 };
 
@@ -38,10 +38,10 @@ extern "C" THUMB int func_ov031_0221f8d8(int arg0, unsigned char* arg1, unsigned
     var2 = (var2 + 0x231f) & ~0x1f;
     gSimpleStartState_ov031_0224f670.pAccessPoint_4c_ = (void*)var2;
     var2 = (var2 + 0xdf) & ~0x1f;
-    var1->unknown_4_ = (unsigned char*)var2;
-    gSimpleStartState_ov031_0224f670.pStartSettings_8_->unknown_8_ = arg1 + arg2 - gSimpleStartState_ov031_0224f670.pStartSettings_8_->unknown_4_;
+    var1->pFoundAccessPointList_4_ = (unsigned char*)var2;
+    gSimpleStartState_ov031_0224f670.pStartSettings_8_->foundAccessPointListSize_8_ = arg1 + arg2 - gSimpleStartState_ov031_0224f670.pStartSettings_8_->pFoundAccessPointList_4_;
     gSimpleStartState_ov031_0224f670.pStartSettings_8_->unknown_c_ = 0;
-    gSimpleStartState_ov031_0224f670.pStartSettings_8_->unknown_0_ = 3;
+    gSimpleStartState_ov031_0224f670.pStartSettings_8_->dmaChannel_0_ = 3;
     gSimpleStartWirelessCallback_ov031_0224f6f0 = arg0;
     if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 0) {
         if (InitAccessPointConnection_ov031_0220c970(gSimpleStartState_ov031_0224f670.unknown_3c_, 0x2300) != 0) {

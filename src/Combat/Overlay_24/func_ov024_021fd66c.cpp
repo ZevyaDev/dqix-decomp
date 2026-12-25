@@ -30,22 +30,22 @@ struct Struct_ov024_021fd66c_5 {
 };
 
 struct Struct_ov024_021fd66c {
-	void* unknown_0_;
+	void* pBattle_0_;
 	char unknown_4_[0x2c - 4];
 	unsigned char unknown_2c_;
 	char unknown_2d_[0x64c - 0x2d];
-	struct Struct_ov024_021fd66c_4* unknown_64c_;
+	struct Struct_ov024_021fd66c_4* pAction_64c_;
 	char unknown_650_[0x668 - 0x650];
-	GameObject* unknown_668_;
+	GameObject* pTarget_668_;
 };
 
 // USA: func_ov024_021fd66c
 extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
-	GameObject* var0 = arg0->unknown_668_;
+	GameObject* var0 = arg0->pTarget_668_;
 	if (!IsAbleToAct_ov024_021fa76c((struct Struct_021fa76c*)var0)) return;
 	if (!CanBeParalysed_0208824c((unsigned char*)var0->currentStats_)) return;
 	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) return;
-	struct Struct_ov024_021fd66c_4* var1 = arg0->unknown_64c_;
+	struct Struct_ov024_021fd66c_4* var1 = arg0->pAction_64c_;
 	float var2 = (float)var1->unknown_14_.unknown_0_7_;
 	unsigned char var3 = *(unsigned char*)((char*)var0->currentStats_ + 0x4e);
 	float var4 = var2 * ((float)var3 / 100.0f);
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
 			}
 		}
 	} else if (var5 == 0x52) {
-		if (!HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var0->obj3D_.unknown_4_, 9, 0)) return;
+		if (!HasEnemyTrait_ov000_02156068(arg0->pBattle_0_, var0->obj3D_.unknown_4_, 9, 0)) return;
 	}
 	if (var4 > 100.0f) var4 = 100.0f;
 	SetStatusTacticOption_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 1);

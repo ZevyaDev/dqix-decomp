@@ -8,7 +8,7 @@ extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
 
 struct Struct_02049a74 {
     unsigned char unknown_0_[0x20];
-    unsigned int unknown_20_;
+    unsigned int flags_20_;
     unsigned char unknown_24_[0x56 - 0x24];
     unsigned char unknown_56_;
 };
@@ -26,6 +26,6 @@ extern "C" ARM void func_02049a74(struct Struct_02048f64* arg0) {
     if (arg0->pBattleState_13c_->unknown_56_ == 0) return;
     if (IsDead_02010088((struct Struct_02010088*)arg0)) return;
     if (IsCombatantOnBattlefield_02049ee8((unsigned char*)arg0)) {
-        arg0->pBattleState_13c_->unknown_20_ |= 4;
+        arg0->pBattleState_13c_->flags_20_ |= 4;
     }
 }
