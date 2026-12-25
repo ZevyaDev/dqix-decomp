@@ -7,9 +7,9 @@ struct Struct_020e52a0_2 {
 };
 
 struct Struct_020e52a0 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
     unsigned int unknown_1_4_ : 4;
-    struct Struct_020e52a0_2* unknown_4_;
+    struct Struct_020e52a0_2* pEntries_4_;
 };
 
 extern "C" unsigned short func_020e51fc(unsigned char* arg0);
@@ -22,12 +22,12 @@ extern "C" ARM void* func_020e52a0(void* arg0, int arg1) {
     if (arg0 == 0) {
         return 0;
     }
-    var0 = ((struct Struct_020e52a0*)arg0)->unknown_4_;
+    var0 = ((struct Struct_020e52a0*)arg0)->pEntries_4_;
     if (var0 == 0 || (void*)func_020e51fc == 0) {
         var1 = 0;
         goto found;
     }
-    var2 = ((struct Struct_020e52a0*)arg0)->unknown_0_0_;
+    var2 = ((struct Struct_020e52a0*)arg0)->entryCount_0_0_;
     if (var2 == 0) {
         var1 = 0;
         goto found;

@@ -14,15 +14,15 @@ extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, in
 
 struct Struct_ov017_021c40ec {
     char unknown_0_[4];
-    unsigned char unknown_4_0_ : 4;
-    unsigned char unknown_4_4_ : 1;
+    unsigned char memberIndex_4_0_ : 4;
+    unsigned char requestsModelLoad_4_4_ : 1;
     signed char unknown_5_[5];
-    short unknown_a_[5];
+    short itemIds_a_[5];
 };
 
 // USA: func_ov017_021c40ec
 extern "C" ARM void func_ov017_021c40ec(void* arg0, struct Struct_ov017_021c40ec* arg1, GameState* arg2, void* arg3) {
-    int var0 = arg1->unknown_4_0_;
+    int var0 = arg1->memberIndex_4_0_;
     char* var1 = (char*)GetParty_02010828(arg2);
     if (var1 != NULL) {
         int var2;
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021c40ec(void* arg0, struct Struct_ov017_021c40ec
     int var5;
     for (var5 = 0; var5 < 5; var5++) {
         int var6 = arg1->unknown_5_[var5];
-        int var7 = arg1->unknown_a_[var5];
+        int var7 = arg1->itemIds_a_[var5];
         if (var6 >= 0 && var6 < 0xa) {
             SetEquippedItem_02052d7c(var3, var6, var7);
         }
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov017_021c40ec(void* arg0, struct Struct_ov017_021c40ec
         }
     }
 
-    if (arg1->unknown_4_4_) {
+    if (arg1->requestsModelLoad_4_4_) {
         QueuePartyMemberModelLoad_ov017_0218f5a4(arg3, var0, 0, 0, 0);
     }
 }

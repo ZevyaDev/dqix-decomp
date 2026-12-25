@@ -22,8 +22,8 @@ struct Struct_ov017_021c83a0 {
 };
 
 struct Struct_ov017_021c83a0_2 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned short fieldMonsterId_0_;
+    unsigned char timeOfDayIndex_2_;
     unsigned char unknown_3_;
     unsigned int unknown_4_;
 };
@@ -51,8 +51,8 @@ extern "C" ARM void func_ov017_021c83a0(void) {
     Struct_ov017_021c83a0_3 var5;
     var5.unknown_0_ = 0x75;
     Struct_ov017_021c83a0_2* var6 = &var5.unknown_4_;
-    var6->unknown_0_ = var2->unknown_8_;
+    var6->fieldMonsterId_0_ = var2->unknown_8_;
     var6->unknown_4_ = *(unsigned int*)((char*)var3 + 0x8000 + 0xe20);
-    var6->unknown_2_ = var2->unknown_5_;
+    var6->timeOfDayIndex_2_ = var2->unknown_5_;
     QueueOutgoingPacket_0205e330(var4, &var5, 0);
 }

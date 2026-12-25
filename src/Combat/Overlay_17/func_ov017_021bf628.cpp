@@ -24,21 +24,21 @@ struct Struct_ov017_021bf628_3 { char unknown_0_[0x44]; struct Struct_ov017_021b
 
 struct Struct_ov017_021bf628_4 {
     char unknown_0_[0xc];
-    struct Struct_ov017_021bf628* unknown_c_;
+    struct Struct_ov017_021bf628* pFeature_c_;
     char unknown_10_[0x14 - 0x10];
     unsigned short unknown_14_;
     char unknown_16_[0x28 - 0x16];
-    int unknown_28_, unknown_2c_, unknown_30_;
+    int unknown_28_, unknown_2c_, positionZ_30_;
 };
 
 // USA: func_ov017_021bf628
 extern "C" ARM int func_ov017_021bf628(struct Struct_ov017_021bf628_4* arg0) {
     GameState* var0 = GameState::GetInstance();
     GameObject* var1 = var0->GetUnknownGameObject();
-    struct Struct_ov017_021bf628* var2 = arg0->unknown_c_;
+    struct Struct_ov017_021bf628* var2 = arg0->pFeature_c_;
     arg0->unknown_28_ = var2->unknown_8_;
     arg0->unknown_2c_ = var2->unknown_c_;
-    arg0->unknown_30_ = var2->unknown_10_;
+    arg0->positionZ_30_ = var2->unknown_10_;
     DisablePlayerControl_020397cc((struct Struct_02018300_3*)var1, 1);
     void* var3 = GetGameResources();
     int var4 = GetFollowCamera_020100f8((char*)var0);

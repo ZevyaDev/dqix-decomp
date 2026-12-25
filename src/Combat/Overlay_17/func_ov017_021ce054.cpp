@@ -17,21 +17,21 @@ extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(char* gameResources, 
 
 struct Struct_ov017_021ce054 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
-    short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short effectKind_4_;
+    short effectValue_6_;
+    unsigned short memberIndexOrBits_8_;
 };
 
 // USA: func_ov017_021ce054
 extern "C" ARM void func_ov017_021ce054(int arg0, struct Struct_ov017_021ce054* arg1, GameState* arg2, char* arg3) {
     int var0 = (arg0 >= 0) && (arg0 <= 3);
     if (!var0) return;
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, arg1->unknown_8_);
+    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, arg1->memberIndexOrBits_8_);
     if (!var1) return;
     unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
     void* var3 = func_0202ae18();
-    if (arg1->unknown_4_ != 1) return;
-    if (arg1->unknown_6_ > 0) {
+    if (arg1->effectKind_4_ != 1) return;
+    if (arg1->effectValue_6_ > 0) {
         SetCombatantAppearanceFlags_ov017_02191aac(arg3, 1, var1->obj3D_.unknown_4_, 2);
         var2[0x56c] = 1;
         if (IsLocalWirelessGuest_0202c540(var3)) return;

@@ -16,10 +16,10 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021ccdac {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_0_ : 3;
-    unsigned char unknown_4_3_ : 4;
+    unsigned char memberIndex_4_0_ : 3;
+    unsigned char spellCount_4_3_ : 4;
     unsigned char unknown_4_7_ : 1;
     unsigned char unknown_5_[15];
 };
@@ -43,8 +43,8 @@ extern "C" ARM void func_ov017_021ccdac(int arg0) {
 
     var4 = func_0202ae24();
     struct Struct_ov017_021ccdac var8;
-    var8.unknown_0_ = 0xf;
-    var8.unknown_4_0_ = arg0;
+    var8.kind_0_ = 0xf;
+    var8.memberIndex_4_0_ = arg0;
 
     var5 = 0;
     var6 = 0;
@@ -54,9 +54,9 @@ extern "C" ARM void func_ov017_021ccdac(int arg0) {
             if (var7 <= var5 + var9) break;
             var8.unknown_5_[var9] = var3[var6 * 15 + var9];
         }
-        var8.unknown_4_3_ = var9;
+        var8.spellCount_4_3_ = var9;
         QueueOutgoingPacket_0205e330(var4, &var8, 0);
-        var5 += var8.unknown_4_3_;
+        var5 += var8.spellCount_4_3_;
         var6++;
     }
 }

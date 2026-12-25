@@ -11,8 +11,8 @@ extern "C" void MarkInRealmOfTheMighty_02011b24(struct Struct_02011b24* gameStat
 
 struct Struct_ov017_021cf5d4 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
-    signed char unknown_6_;
+    unsigned short zoneId_4_;
+    signed char recipientIndex_6_;
     unsigned char unknown_7_;
 };
 
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov017_021cf5d4(void* arg0, struct Struct_ov017_021cf5d4
  enum {Enum_ov017_021cf5d4_1788=0x6fc};
 #endif
     int var0 = GetProtagonistObjectIndex_020100a8(arg2);
-    if (arg1->unknown_6_ != var0) {
+    if (arg1->recipientIndex_6_ != var0) {
         return;
     }
     struct Queue_02046b1c* var1 = *(struct Queue_02046b1c**)(arg3 + 0x3000 + Enum_ov017_021cf5d4_1788);
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021cf5d4(void* arg0, struct Struct_ov017_021cf5d4
     }
     struct Struct_ov017_021cf5d4_2 var2;
     InitZoneEntry_02070378((char*)&var2);
-    var2.unknown_0_ = arg1->unknown_4_;
+    var2.unknown_0_ = arg1->zoneId_4_;
     var2.unknown_2_ = 1;
     if (arg1->unknown_7_ != 0) {
         MarkInRealmOfTheMighty_02011b24((struct Struct_02011b24*)arg2);

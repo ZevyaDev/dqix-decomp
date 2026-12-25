@@ -8,7 +8,7 @@ enum { Enum_020ddcbc_336 = 0x150 };
 
 struct ItemData_0201099c_9 { unsigned int unknown_0_[8]; };
 struct Struct_020ddcbc {
-    unsigned int unknown_0_0_ : 4;
+    unsigned int category_0_0_ : 4;
     unsigned int : 27;
     unsigned int unknown_3_7_ : 1;
 };
@@ -46,7 +46,7 @@ extern "C" ARM int func_020ddcbc(int arg0, int arg1, struct ItemTable_0201099c_1
     if (var2 == 0) return 0;
     if (!IsConsumableItem_020ddb20(var2->unknown_0_)) return 0;
 
-    switch (((struct Struct_020ddcbc*)&var2->unknown_0_[2])->unknown_0_0_) {
+    switch (((struct Struct_020ddcbc*)&var2->unknown_0_[2])->category_0_0_) {
         case 8:
         case 9:
         case 0xa:

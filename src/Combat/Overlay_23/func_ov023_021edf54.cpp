@@ -166,8 +166,8 @@ struct Struct_ov023_021edf54_14 {
     char unknown_8e16_[0x8e20 - 0x8e16];
     int turnCount_8e20_;
     char unknown_8e24_[0x8e28 - 0x8e24];
-    int unknown_8e28_;
-    int unknown_8e2c_;
+    int experience_8e28_;
+    int gold_8e2c_;
     int entryCount_8e30_;
     unsigned int metalExperience_8e34_;
     char unknown_8e38_[0x8e3c - 0x8e38];
@@ -175,8 +175,8 @@ struct Struct_ov023_021edf54_14 {
     float goldMultiplier_8e40_;
 
     unsigned char inline_ov023_021edf54() const { return unknown_8e15_; }
-    int inline_ov023_021edf54_2() const { return unknown_8e28_; }
-    int inline_ov023_021edf54_3() const { return unknown_8e2c_; }
+    int inline_ov023_021edf54_2() const { return experience_8e28_; }
+    int inline_ov023_021edf54_3() const { return gold_8e2c_; }
 };
 
 struct Struct_ov023_021edf54_15 {

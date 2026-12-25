@@ -21,7 +21,7 @@ extern "C" void func_ov000_02163338(unsigned char* arg0, unsigned char arg1);
 
 struct Struct_ov017_021cf024 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short fieldMonsterId_4_;
     unsigned char unknown_6_;
     unsigned char unknown_7_;
 };
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021cf024(int arg0, Struct_ov017_021cf024* arg1, i
     if (var2 == NULL) {
         return;
     }
-    if (var1->unknown_8_ != arg1->unknown_4_) {
+    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) {
         return;
     }
     func_ov000_02163338((unsigned char*)var2, arg1->unknown_6_);

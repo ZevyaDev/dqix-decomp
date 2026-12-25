@@ -14,20 +14,20 @@ struct Struct_020df77c_3 {
 
 struct Struct_020df77c {
     short unknown_0_;
-    short unknown_2_;
-    int unknown_4_;
+    short entryCount_2_;
+    int pEntries_4_;
 };
 
 // USA: func_020df77c
 extern "C" ARM int func_020df77c(Struct_020df77c_3 *arg0, Struct_020df77c *arg1) {
-    int var0 = arg1->unknown_4_;
+    int var0 = arg1->pEntries_4_;
     if (var0 == -1) {
-        arg1->unknown_4_ = 0;
+        arg1->pEntries_4_ = 0;
     } else {
         int var1;
         Struct_020df77c_2 *var2 = arg0->pGroups_8_ + arg0->groupCount_0_ + var0;
-        arg1->unknown_4_ = (int)var2;
-        var1 = arg1->unknown_2_;
+        arg1->pEntries_4_ = (int)var2;
+        var1 = arg1->entryCount_2_;
         for (int var3 = 0; var3 < var1; var3++) {
             int var4 = 1;
             int var5 = (int)((char *)var2->unknown_4_ - (char *)0);

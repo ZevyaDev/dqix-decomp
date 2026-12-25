@@ -6,7 +6,7 @@ extern "C" void LoadViewerDollModel_ov015_0218d50c(void* model);
 
 struct Struct_ov015_0218e4f8 {
     char unknown_0_[0x24];
-    char* unknown_24_;
+    char* pModelObjects_24_;
     char unknown_28_[0x2c - 0x24 - 4];
     unsigned char unknown_2c_;
     char unknown_2d_[0x3a - 0x2c - 1];
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov015_0218e4f8(struct Struct_ov015_0218e4f8* arg0) {
     var0 = arg0->unknown_3a_;
     char* var2;
     int var3 = 0;
-    char* var4 = arg0->unknown_24_;
+    char* var4 = arg0->pModelObjects_24_;
     var2 = var4 + 8;
     if (var0 != 0) {
         if (g_keyManager.TestKeysPressed(0x100)) var3 = 1;

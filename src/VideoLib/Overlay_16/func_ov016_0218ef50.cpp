@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
 struct Struct_ov016_0218ef50 {
-    int unknown_0_;
+    int pFrameData_0_;
     char unknown_4_[8];
-    int unknown_c_[6];
-    int unknown_24_[6];
+    int pLumaBuffers_c_[6];
+    int pChromaBuffers_24_[6];
 };
 
 struct Struct_ov016_0218e6c0 {
@@ -61,7 +61,7 @@ extern "C" ARM int func_ov016_0218ef50(Struct_ov016_0218ef50_2* arg0) {
     arg0->frameDataSizes_78_[var0] = var1 >> 14;
     arg0->audioBlockCounts_88_[var0] = var1 & 0x3fff;
 
-    arg0->pDecodeContext_34_->unknown_0_ = arg0->pFrameDataBuffers_70_[arg0->frameDataBufferIndex_90_] + arg0->frameDataOffsets_80_[arg0->frameDataBufferIndex_90_];
+    arg0->pDecodeContext_34_->pFrameData_0_ = arg0->pFrameDataBuffers_70_[arg0->frameDataBufferIndex_90_] + arg0->frameDataOffsets_80_[arg0->frameDataBufferIndex_90_];
 
     if (arg0->loadedFrameCount_98_ < arg0->frameCount_c_) {
         arg0->frameDataOffsets_80_[var0] = arg0->pReader_0_->inline_ov016_0218ef50(arg0->pFrameDataBuffers_70_[var0], arg0->frameDataSizes_78_[var0] + 4);
@@ -69,8 +69,8 @@ extern "C" ARM int func_ov016_0218ef50(Struct_ov016_0218ef50_2* arg0) {
 
     int var2 = 0;
     do {
-        arg0->pDecodeContext_34_->unknown_c_[var2] = arg0->pLumaBuffers_5c_[arg0->pictureBufferIndices_ac_[var2]];
-        arg0->pDecodeContext_34_->unknown_24_[var2] = arg0->pChromaBuffers_60_[arg0->pictureBufferIndices_ac_[var2]];
+        arg0->pDecodeContext_34_->pLumaBuffers_c_[var2] = arg0->pLumaBuffers_5c_[arg0->pictureBufferIndices_ac_[var2]];
+        arg0->pDecodeContext_34_->pChromaBuffers_24_[var2] = arg0->pChromaBuffers_60_[arg0->pictureBufferIndices_ac_[var2]];
         var2++;
     } while (var2 < 6);
 

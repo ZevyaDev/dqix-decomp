@@ -19,10 +19,10 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
 struct Struct_ov017_021cc97c {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short memberIndex_4_;
+    unsigned short takenVocations_6_;
     unsigned char unknown_8_[12];
 };
 
@@ -36,9 +36,9 @@ extern "C" ARM void func_ov017_021cc97c(int arg0) {
 
     void* var3 = func_0202ae24();
     Struct_ov017_021cc97c var4;
-    var4.unknown_0_ = 0xb;
-    var4.unknown_4_ = (unsigned short)arg0;
-    var4.unknown_6_ = *(unsigned short*)((char*)var2 + Enum_ov017_021cc97c_2388);
+    var4.kind_0_ = 0xb;
+    var4.memberIndex_4_ = (unsigned short)arg0;
+    var4.takenVocations_6_ = *(unsigned short*)((char*)var2 + Enum_ov017_021cc97c_2388);
     int var5;
     for (var5 = 0; var5 < 12; var5++) {
         var4.unknown_8_[var5] = *(unsigned char*)((char*)var2 + (var5 + 1) + 0x186);

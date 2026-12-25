@@ -16,9 +16,9 @@ struct Struct_ov017_021c46ec {
 
 struct Struct_ov017_021c46ec_2 {
     unsigned char unknown_0_[3];
-    unsigned char unknown_3_;
+    unsigned char isRunning_3_;
     unsigned char unknown_4_[0x12 - 0x4];
-    unsigned char unknown_12_;
+    unsigned char isSentToGuests_12_;
     unsigned char unknown_13_[Enum_ov017_021c46ec_257 - 0x13];
     unsigned char unknown_101_;
 };
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov017_021c46ec(int arg0, struct Struct_ov017_021c46ec* 
     int var1 = 0;
     int var2;
     struct Struct_ov017_021c46ec_2* var3 = arg3->unknown_3734_;
-    if (var3->unknown_3_ != 0) {
+    if (var3->isRunning_3_ != 0) {
         var1 = 1;
     }
 
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov017_021c46ec(int arg0, struct Struct_ov017_021c46ec* 
             }
         }
 
-        if (!var1 || var3->unknown_101_ != 0 || var3->unknown_12_ == 0 || arg0 != 0) {
+        if (!var1 || var3->unknown_101_ != 0 || var3->isSentToGuests_12_ == 0 || arg0 != 0) {
             for (var2 = 0; var2 < var6; var2++) {
                 GameObject* var8 = var4[var2];
                 if (var8 != NULL) {
