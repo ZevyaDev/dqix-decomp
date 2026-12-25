@@ -9,7 +9,7 @@
 
 extern "C" void* GetEffectManager_02057924(void* arg0);
 extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" void LoadFileTables_020a0c0c(void);
 
 extern int gMainHeap_02114e20;

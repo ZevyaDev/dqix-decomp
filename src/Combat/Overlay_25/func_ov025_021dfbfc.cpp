@@ -14,7 +14,7 @@ struct Struct_ov025_021dfbfc_4 {
     int tactic_94c_;
 };
 
-extern "C" struct Struct_ov025_021dfbfc_4* func_02053c6c(unsigned char* gameObject);
+extern "C" struct Struct_ov025_021dfbfc_4* func_02053c6c(unsigned char* arg0);
 extern "C" void SetCombatantTarget_02049458(unsigned char* combatant, unsigned char targetIndex);
 
 struct Struct_ov025_021dfbfc {

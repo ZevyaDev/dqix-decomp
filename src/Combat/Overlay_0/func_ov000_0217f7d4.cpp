@@ -8,7 +8,7 @@
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 struct Struct_ov000_02170fd0;
 extern "C" void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int hasFrame);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov000_0217f7d4 {
     char unknown_0_[0x18];

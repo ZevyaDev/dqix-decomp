@@ -22,7 +22,7 @@ extern "C" void func_ov003_021701e4(void *arg0, int arg1);
 struct Struct_ov003_0216efdc_2;
 struct Struct_ov003_0216efdc_3;
 extern "C" Struct_ov003_0216efdc_3 *func_ov003_0216f414(Struct_ov003_0216efdc_2 *arg0, int arg1);
-extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char *arg1, int arg2);
 extern "C" void SetFlag_0206df6c(void *flagManager, unsigned char *flags, int flagIndex, int isSet);
 
 struct Struct_ov003_0216efdc_3 {

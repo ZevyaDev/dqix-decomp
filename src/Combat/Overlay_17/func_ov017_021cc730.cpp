@@ -17,7 +17,7 @@ enum { Enum_ov017_021cc730_2384 = 0x950 };
 
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov017_021cc730 {
     unsigned char kind_0_;
