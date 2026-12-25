@@ -184,12 +184,12 @@ typedef struct {
     void (*unknown_8_)(void*);
     void (*unknown_c_)(void);
     Type_020b0a1c_2 (*unknown_10_)(void);
-    unsigned long long unknown_18_;
-    Type_020b1300* unknown_20_;
+    unsigned long long unknown_14_;
+    Type_020b1300* unknown_1c_;
+    Type_020b11c8 unknown_20_;
     Type_020b11c8 unknown_24_;
     Type_020b11c8 unknown_28_;
     Type_020b11c8 unknown_2c_;
-    Type_020b11c8 unknown_30_;
 } Struct_ov031_02200298;
 
 extern unsigned int data_ov031_02249680;
@@ -220,7 +220,7 @@ static inline Type_020b11c8 inline_ov031_02200298_2(Struct_ov031_0224c9e8* arg0,
 // USA: func_ov031_02200298
 extern "C" ARM void func_ov031_02200298(Struct_ov031_02200298* arg0) {
     ReferenceLibraryTag_02000b9c(CPS_MIDDLEWARE);
-    Type_020b11c8_2 var0 = arg0->unknown_18_;
+    Type_020b11c8_2 var0 = arg0->unknown_14_;
     if (var0) {
         inline_ov031_02200298(&data_ov031_0224c9e8, var0);
     } else {
@@ -234,16 +234,16 @@ extern "C" ARM void func_ov031_02200298(Struct_ov031_02200298* arg0) {
         gIPStackFreeFunction_ov031_0224c9c0 = (void (*)(void*))func_ov031_0220028c;
     }
     cps_mode = arg0->unknown_0_;
-    if (arg0->unknown_28_) data_ov031_0224c982 = arg0->unknown_28_;
+    if (arg0->unknown_24_) data_ov031_0224c982 = arg0->unknown_24_;
     else data_ov031_0224c982 = 0x5b4;
-    requested_ip = arg0->unknown_2c_;
-    yield_wait = arg0->unknown_30_;
+    requested_ip = arg0->unknown_28_;
+    yield_wait = arg0->unknown_2c_;
     if (arg0->unknown_c_) dhcp_callback = arg0->unknown_c_;
     else dhcp_callback = func_ov031_0220028c;
     if (arg0->unknown_10_) link_is_on = arg0->unknown_10_;
     else link_is_on = func_ov031_02200290;
-    lan_buf = arg0->unknown_20_;
-    lan_buflen = arg0->unknown_24_;
+    lan_buf = arg0->unknown_1c_;
+    lan_buflen = arg0->unknown_20_;
     recv_tail = 0;
     recv_head = 0;
     ephemeral_port = 0x400 + inline_ov031_02200298_2(&data_ov031_0224c9e8, 0xf88);
