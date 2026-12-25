@@ -123,7 +123,7 @@ extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int fl
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
-extern "C" void func_ov002_02157ce0(char* arg0);
+extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
 extern "C" void func_020a8170(struct Struct_ov002_02157634_6* arg0);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
@@ -284,8 +284,8 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
         }
         ActionTables_02108e10* actionTables = GetActionTables_020797dc();
         GetParty_02010828(gameState);
-        func_ov002_02157ce0((char*)&request);
-        func_ov002_02157ce0((char*)&request);
+        InitFieldActionRequest_ov002_02157ce0((char*)&request);
+        InitFieldActionRequest_ov002_02157ce0((char*)&request);
         if (menu->itemUseFlags_1c85_.isUsableInField_0_0_) {
             int actionId = item->actionId_14_;
             if (item->subcategory_8_4_ == 0x1f) {
@@ -325,7 +325,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
                 func_ov002_0216c42c(menu, &request, actionData);
                 menu->isItemRequest_1cc6_ = 1;
                 menu->isFieldActionRequest_1cc7_ = 0;
-                func_ov002_02157ce0(menu->request_1cc8_);
+                InitFieldActionRequest_ov002_02157ce0(menu->request_1cc8_);
                 memcpy(menu->request_1cc8_, &request, 0x3c);
                 menu->messageId_1c28_ = -1;
                 menu->secondMessageId_1c2a_ = -1;

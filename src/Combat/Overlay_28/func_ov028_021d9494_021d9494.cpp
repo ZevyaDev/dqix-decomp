@@ -12,12 +12,12 @@ struct Struct_ov028_021d9494 {
     long long unknown_b0_;
 };
 
-extern "C" void func_ov028_021d8b90(void* arg0);
+extern "C" void ResetStaffRollPlayer_ov028_021d8b90(void* staffRollPlayer);
 
 // USA: func_ov028_021d9494
 extern "C" ARM void func_ov028_021d9494(void* arg0) {
     struct Struct_ov028_021d9494* var0 = (struct Struct_ov028_021d9494*)arg0;
-    func_ov028_021d8b90(arg0);
+    ResetStaffRollPlayer_ov028_021d8b90(arg0);
     var0->unknown_90_ = 0;
     var0->unknown_88_ = var0->unknown_90_;
     var0->unknown_98_ = var0->unknown_9c_ = 0;

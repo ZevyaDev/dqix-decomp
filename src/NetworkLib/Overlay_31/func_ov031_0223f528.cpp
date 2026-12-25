@@ -8,7 +8,7 @@ extern int gContentsActionValue_ov031_02249430;
 extern int gContentsKey_ov031_0224c754;
 
 extern "C" {
-	int func_ov031_0223fb48(const char* arg0);
+	int GetStringLength_ov031_0223fb48(const char* string);
 	int EncodeBase64_ov031_0223e454(void* outText, const void* sourceBytes, int remainingLength);
 	int AddHTTPFormField_ov031_02240074(void* request, void* fieldKey, void* value);
 	int CreateDownloadRequest_ov031_0223ede0(void** outContext, void** outRequest, void* action, void* responseBuffer, int responseBufferSize, const char* optionalLogText);
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 		return 0;
 	}
 
-	int var0 = func_ov031_0223fb48(arg0);
+	int var0 = GetStringLength_ov031_0223fb48(arg0);
 	if (var0 > 0x20) {
 		data_ov031_02290dbc = 7;
 		return 0;

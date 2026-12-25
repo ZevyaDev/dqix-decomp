@@ -56,7 +56,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void CenterMenuTextLabel_ov004_0215e574(void*, int, int, int, int);
 extern "C" Struct_ov004_0216276c_2* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov004_0215eb20(void*, int);
-extern "C" int func_ov004_0215e460();
+extern "C" int HasHaloObject_ov004_0215e460();
 extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" int GetMenuTextLabelWidth_ov004_0215e4e8(void*, short);
 extern "C" Struct_ov004_0216276c_2* FindMenuObject_ov004_0215e47c(void*, int);
@@ -105,7 +105,7 @@ extern "C" ARM int ShowVocationLevels_ov004_0216276c(void* menu) {
         rowObject = FindMenuObjectById_ov023_021f6880(objectList, shownRow + 25);
         if (!rowObject) continue;
         rowObject->flags_c_ &= ~8;
-        if (func_ov004_0215e460())
+        if (HasHaloObject_ov004_0215e460())
             SetMenuTextLabelStringId_ov004_0215e49c(menu, shownRow + 13, 4);
         else
             SetMenuTextLabelStringId_ov004_0215e49c(menu, shownRow + 13, vocations[vocationOrderIndex] + 4);

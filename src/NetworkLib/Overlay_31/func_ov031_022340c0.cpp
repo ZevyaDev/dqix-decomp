@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_022357b4(void);
+extern "C" void FreeAccessPointSearch_ov031_022357b4(void);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
 extern "C" void func_ov031_02234118(void);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
@@ -11,7 +11,7 @@ extern "C" ARM void SetWifiSetupFrameHandler_ov031_022274c0(int);
 
 // USA: func_ov031_022340c0
 extern "C" ARM void func_ov031_022340c0(void) {
-	func_ov031_022357b4();
+	FreeAccessPointSearch_ov031_022357b4();
 	int var0;
 	GetWifiSetupPageArguments_ov031_02227520(NULL, &var0);
 	func_ov031_02234118();

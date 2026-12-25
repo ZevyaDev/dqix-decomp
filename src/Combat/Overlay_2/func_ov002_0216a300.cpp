@@ -42,8 +42,8 @@ extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char w
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0 *windowManager, int isAll);
 extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
-extern "C" void func_ov002_0216bfd4(char *arg0, int arg1);
-extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SetItemTransferRequestState_ov002_0216bfd4(char *menu, int requestState);
+extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
 extern "C" int func_ov002_0215753c(unsigned char *arg0);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c *windowManager, int windowId, int palette);
@@ -80,8 +80,8 @@ struct Struct_ov002_0216a300 {
             RebuildMenuWindowText_ov002_0215b9a4(menu, *(int *) (menu + 0x1000 + RG(0xbb8, 0xa80)), 1); \
             CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0 *) LST(menu), 0); \
             switch (*(unsigned char *) (menu + 0x1000 + RG(0xc79, 0xb3d))) { \
-                case 0: func_ov002_0216bfd4(menu, 4); return; \
-                case 3: func_ov002_0216bfd4(menu, 2); return; \
+                case 0: SetItemTransferRequestState_ov002_0216bfd4(menu, 4); return; \
+                case 3: SetItemTransferRequestState_ov002_0216bfd4(menu, 2); return; \
             } \
             return; \
         } \
@@ -180,19 +180,19 @@ extern "C" ARM void UpdateMenuYesNoWindow_ov002_0216a300(char *menu) {
                                 if (target != NULL && *(unsigned short *) (*(char **) (target + 0x130) + 4) == 0) isTargetValid = 0;
                                 if (!IsPartyMemberReachable_020dc920(*(unsigned char *) (menu + 0x1000 + RG(0xc21, 0xae9)), 1, 0, 0)) isTargetValid = 0;
                                 if (isTargetValid) {
-                                    func_ov002_0216bfd4(menu, 1);
-                                    func_ov017_021d0198(1, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1a00 + 0xe8)),
+                                    SetItemTransferRequestState_ov002_0216bfd4(menu, 1);
+                                    SendItemTransferMessage_ov017_021d0198(1, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1a00 + 0xe8)),
                                                                         *(signed char *) (menu + RG(0x1c00 + 0x21, 0x1a00 + 0xe9)),
                                                                         *(short *) (menu + RG(0x1c00 + 0x22, 0x1a00 + 0xea)));
                                     *(int *) (menu + 0x1000 + RG(0xc74, 0xb38)) = 0x1e;
                                 } else {
-                                    func_ov002_0216bfd4(menu, 6);
+                                    SetItemTransferRequestState_ov002_0216bfd4(menu, 6);
                                 }
                                 return;
                             }
                             case 3:
-                                func_ov002_0216bfd4(menu, 4);
-                                func_ov017_021d0198(2, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1a00 + 0xe8)),
+                                SetItemTransferRequestState_ov002_0216bfd4(menu, 4);
+                                SendItemTransferMessage_ov017_021d0198(2, *(signed char *) (menu + RG(0x1c00 + 0x20, 0x1a00 + 0xe8)),
                                                                     *(signed char *) (menu + RG(0x1c00 + 0x21, 0x1a00 + 0xe9)),
                                                                     *(short *) (menu + RG(0x1c00 + 0x22, 0x1a00 + 0xea)));
                                 return;

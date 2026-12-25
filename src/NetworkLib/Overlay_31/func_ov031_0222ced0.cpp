@@ -19,10 +19,10 @@ struct Struct_ov031_0222ced0 {
 };
 extern Struct_ov031_0222ced0* gTextEntryPage_ov031_02290c94;
 
-// USA: func_ov031_0222ced0
-extern "C" ARM void func_ov031_0222ced0(void) {
-	int var0 = func_ov031_02223fa0();
-	switch (var0) {
+// USA: UpdateTextEntryFromKeyboard_ov031_0222ced0
+extern "C" ARM void UpdateTextEntryFromKeyboard_ov031_0222ced0(void) {
+	int keyCode = func_ov031_02223fa0();
+	switch (keyCode) {
 	case 0:
 		goto epilogueA;
 	case 0x80:
@@ -30,8 +30,8 @@ extern "C" ARM void func_ov031_0222ced0(void) {
 			PlayWifiSetupSoundEffect_ov031_02236878(3);
 			gTextEntryPage_ov031_02290c94->textLength_29_ -= 1;
 			{
-				unsigned char* var1 = (unsigned char*)gTextEntryPage_ov031_02290c94 + gTextEntryPage_ov031_02290c94->textLength_29_;
-				var1[8] = 0;
+				unsigned char* erasedCharacterCell = (unsigned char*)gTextEntryPage_ov031_02290c94 + gTextEntryPage_ov031_02290c94->textLength_29_;
+				erasedCharacterCell[8] = 0;
 			}
 			if (gTextEntryPage_ov031_02290c94->textLength_29_ == 0) {
 				func_ov031_02223fb4(0);
@@ -60,8 +60,8 @@ extern "C" ARM void func_ov031_0222ced0(void) {
 		if (gTextEntryPage_ov031_02290c94->textLength_29_ != 0x20) {
 			PlayWifiSetupSoundEffect_ov031_02236878(1);
 			{
-				unsigned char* var2 = (unsigned char*)gTextEntryPage_ov031_02290c94 + gTextEntryPage_ov031_02290c94->textLength_29_;
-				var2[8] = (unsigned char)var0;
+				unsigned char* typedCharacterCell = (unsigned char*)gTextEntryPage_ov031_02290c94 + gTextEntryPage_ov031_02290c94->textLength_29_;
+				typedCharacterCell[8] = (unsigned char)keyCode;
 			}
 			gTextEntryPage_ov031_02290c94->textLength_29_ += 1;
 			func_ov031_02223fb4(1);

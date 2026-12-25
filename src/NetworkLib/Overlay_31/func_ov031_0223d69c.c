@@ -7,10 +7,10 @@ typedef struct Struct_ov031_0223d69c_2 {
 
 typedef struct Struct_ov031_0223d69c {
     char unknown_0_[0x28];
-    Struct_ov031_0223d69c_2 unknown_28_;
-    Struct_ov031_0223d69c_2 unknown_2c_;
+    Struct_ov031_0223d69c_2 touchPosition_28_;
+    Struct_ov031_0223d69c_2 previousTouchPosition_2c_;
     char unknown_30_[8];
-    unsigned char unknown_38_0_:1;
+    unsigned char isTouchHeld_38_0_:1;
     unsigned char unknown_38_1_:7;
 } Struct_ov031_0223d69c;
 
@@ -25,15 +25,15 @@ static inline int inline_ov031_0223d69c(void) {
     return (*(unsigned short*)0x027fffa8 & 0x8000) >> 15;
 }
 
-// USA: func_ov031_0223d69c
-ARM int func_ov031_0223d69c(Struct_ov031_0223d69c_2* arg0) {
-    Struct_ov031_0223d69c* var0;
+// USA: ReadTouchPosition_ov031_0223d69c
+ARM int ReadTouchPosition_ov031_0223d69c(Struct_ov031_0223d69c_2* position) {
+    Struct_ov031_0223d69c* inputState;
     if (inline_ov031_0223d69c()) return 0;
-    var0 = gInput_ov031_02290d40.pInputState_4_;
-    if (!var0->unknown_38_0_) {
-        *arg0 = var0->unknown_2c_;
+    inputState = gInput_ov031_02290d40.pInputState_4_;
+    if (!inputState->isTouchHeld_38_0_) {
+        *position = inputState->previousTouchPosition_2c_;
         return 0;
     }
-    *arg0 = var0->unknown_28_;
+    *position = inputState->touchPosition_28_;
     return 1;
 }

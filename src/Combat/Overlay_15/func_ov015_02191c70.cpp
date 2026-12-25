@@ -37,7 +37,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern "C" Struct_ov015_0218bb14* func_ov015_0218bb14(Struct_ov015_0218bb14_2*, int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
-extern "C" void func_ov015_0218eef0(Struct_ov015_0218eef0*);
+extern "C" void InitViewerModel_ov015_0218eef0(Struct_ov015_0218eef0*);
 extern "C" int func_ov015_0218f02c(Struct_ov015_0218f02c*, int, int);
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(Struct_ov015_0218f02c*);
 extern "C" void LoadViewerModelMotion_ov015_0218f308(Struct_ov015_0218f02c*, int);
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov015_02191c70(Struct_ov015_02191c70_3* arg0, int arg1)
                 func_02012da4(&gMainHeap_02114e20, var5);
                 return;
             }
-            func_ov015_0218eef0(var6);
+            InitViewerModel_ov015_0218eef0(var6);
             if (!func_ov015_0218f02c(var6, (int)arg0, var3->unknown_6_)) {
                 func_02012da4(&gMainHeap_02114e20, var5->unknown_0_);
                 var5->unknown_0_ = 0;

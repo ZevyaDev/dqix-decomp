@@ -63,7 +63,7 @@ extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char *menu, int holderIndex, short itemId, int heldItemIndex, int isConsumableOnly);
 extern "C" void LoadFieldMenuItemSortList_ov002_0215b2c8(char *menu);
-extern "C" void func_ov002_0216bfd4(char *arg0, int arg1);
+extern "C" void SetItemTransferRequestState_ov002_0216bfd4(char *menu, int requestState);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -222,7 +222,7 @@ extern "C" ARM void UpdateItemTransferTargetWindow_ov002_02163bd0(char *menu) {
                             *(signed char *) (menu + 0x1000 + REGIONAL_OFFSET(0xae8, 0xc20))   = GetProtagonistObjectIndex_020100a8(GameState::GetInstance());
                             *(unsigned char *) (menu + 0x1000 + REGIONAL_OFFSET(0xb3c, 0xc78)) = 1;
                         }
-                        func_ov002_0216bfd4(menu, 0);
+                        SetItemTransferRequestState_ov002_0216bfd4(menu, 0);
                         return;
                     }
                 }

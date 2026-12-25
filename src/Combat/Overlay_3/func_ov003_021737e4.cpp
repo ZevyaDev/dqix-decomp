@@ -50,7 +50,7 @@ struct Struct_ov003_021737e4_2 {
     int unknown_f8_;
 };
 
-extern "C" void func_020a620c(void* arg0);
+extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void __clear(void*, unsigned int);
@@ -70,7 +70,7 @@ extern char gStringFormat_ov003_jpn_0217ebff[];
 extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
     GetGameResources();
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    func_020a620c(arg0->unknown_d4_);
+    UpdateSlimeBG_020a620c(arg0->unknown_d4_);
     if (arg0->unknown_eb_ == 0) {
         arg0->unknown_f8_ = var0->QueueLoadFile(data_ov003_02180a76, NULL);
         arg0->unknown_eb_ = 1;
@@ -195,7 +195,7 @@ struct Struct_ov003_021737e4_2 {
     StringList_02072a68_2 unknown_1d8_;
 };
 
-extern "C" void func_020a620c(void* arg0);
+extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
@@ -207,7 +207,7 @@ extern char data_ov003_02180a76[];
 extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
     GetGameResources();
     BackgroundLoader* var21 = BackgroundLoader::GetInstance();
-    func_020a620c(arg0->unknown_d8_);
+    UpdateSlimeBG_020a620c(arg0->unknown_d8_);
     if (arg0->unknown_ef_ == 0) {
         arg0->unknown_f4_ = var21->QueueLoadFile(data_ov003_02180a76, NULL);
         arg0->unknown_ef_ = 1;

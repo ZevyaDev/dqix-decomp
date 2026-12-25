@@ -111,8 +111,8 @@ struct TextWindow_0207f7f0_2;
 extern "C" int* GetResources_0200fb8c(int*);
 extern "C" void func_020c54a4(int, unsigned int, unsigned int, unsigned short);
 extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
-extern "C" int func_02097420(Struct_02097420*);
-extern "C" Struct_ov014_02184f78* func_02097418(Struct_02097418*);
+extern "C" int GetMonsterListItemCount_02097420(Struct_02097420*);
+extern "C" Struct_ov014_02184f78* GetMonsterListItems_02097418(Struct_02097418*);
 extern "C" void CopyCapitalizedText_0206819c(const char*, char*, int);
 #if defined(jpn)
 extern "C" void func_02080654(Struct_0207f914*, int, int);
@@ -197,8 +197,8 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
     else if (defeatedMonsterList->stateStep_17b_ == 4)
     {
 #if !defined(jpn)
-        int itemCount = func_02097420((Struct_02097420*)&defeatedMonsterList->monsterList_a4_);
-        Struct_ov014_02184f78* monsterListItem = func_02097418((Struct_02097418*)&defeatedMonsterList->monsterList_a4_);
+        int itemCount = GetMonsterListItemCount_02097420((Struct_02097420*)&defeatedMonsterList->monsterList_a4_);
+        Struct_ov014_02184f78* monsterListItem = GetMonsterListItems_02097418((Struct_02097418*)&defeatedMonsterList->monsterList_a4_);
         for (int i = 0; i < itemCount; i++, monsterListItem++)
         {
             char capitalizedName[0x80] = {};

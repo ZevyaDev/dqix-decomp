@@ -32,7 +32,7 @@ struct Struct_ov024_021e4604;
 extern "C" int func_ov024_021e47dc(struct Struct_ov024_021e4604* arg0);
 struct ActionEffectList_ov024_021f6a1c;
 extern "C" void AppendActionEffect_ov024_021f6a1c(struct ActionEffectList_ov024_021f6a1c* effects, void* effect);
-extern "C" void func_ov024_021f6a4c(void* arg0, void* arg1);
+extern "C" void CopyActionEffect_ov024_021f6a4c(void* destination, void* source);
 extern "C" void func_ov024_021fd858(void* arg0);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 
@@ -201,7 +201,7 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
         AppendActionEffect_ov024_021f6a1c((struct ActionEffectList_ov024_021f6a1c*)&effects, &effect);
         if (action->addedEffect_18_0_ != 0) {
             tacticAI->pEffects_658_ = &effects;
-            func_ov024_021f6a4c(&tacticAI->effect_65c_, &effect);
+            CopyActionEffect_ov024_021f6a4c(&tacticAI->effect_65c_, &effect);
             tacticAI->pTarget_668_ = member;
             tacticAI->targetIndex_66c_ = member->objectIndex_4_;
             func_ov024_021fd858(tacticAI);

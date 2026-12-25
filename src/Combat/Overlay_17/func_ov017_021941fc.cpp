@@ -229,7 +229,7 @@ extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void StopGesture_020531f0(void* gameObject);
-extern "C" GameObject* func_0200ffe0(GameState* arg0, int arg1);
+extern "C" GameObject* FindFieldMonsterById_0200ffe0(GameState* gameState, int fieldMonsterId);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
@@ -573,7 +573,7 @@ dispatched:
             if (IsPerformingGesture_020535c8((signed char*)member) != 0) {
                 StopGesture_020531f0(member);
             }
-            GameObject* fieldMonster = func_0200ffe0(gameState,
+            GameObject* fieldMonster = FindFieldMonsterById_0200ffe0(gameState,
                 *(unsigned short*)((char*)member + 0x100 + Enum_ov017_021941fc_178));
             if (fieldMonster != NULL && *(int*)((char*)fieldMonster + 0x130) != 9) {
                 if ((**(int**)((char*)member + 0x130) & 1) == 0) {

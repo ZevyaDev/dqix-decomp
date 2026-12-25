@@ -14,7 +14,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UpdateZoneLoad_02013e18(Zone3D* zone);
 extern "C" void UpdatePotsAndBarrels_02017208(struct Struct_02015438_2* zone);
 extern "C" void func_020158cc(Zone3D* arg0);
-extern "C" void func_020a84e0();
+extern "C" void UpdateZoneMechanisms_020a84e0();
 extern "C" void MarkZoneVisited_0201ba68(void*);
 extern "C" void RunPendingZoneRequests_0201bdac(unsigned char*);
 
@@ -59,8 +59,8 @@ extern "C" ARM void UpdateZone_02015438(Zone3D* zone) {
     UpdatePotsAndBarrels_02017208((struct Struct_02015438_2*)zone);
     func_020158cc(zone);
     LightingManager::GetInstance()->RecomputeAdvancedLighting();
-    func_020a84e0();
+    UpdateZoneMechanisms_020a84e0();
     MarkZoneVisited_0201ba68(zone);
     RunPendingZoneRequests_0201bdac((unsigned char*)zone);
-    func_0201bfd4(zone);
+    ClearMapBossDefeatOutsideGrotto_0201bfd4(zone);
 }

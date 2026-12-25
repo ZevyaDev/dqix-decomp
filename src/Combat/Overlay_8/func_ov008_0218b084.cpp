@@ -13,7 +13,7 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 struct SafeAllocator;
 
-extern "C" void func_ov008_02184a3c(char* arg0, unsigned char arg1);
+extern "C" void SetBattleRecordsState_ov008_02184a3c(char* battleRecords, unsigned char state);
 extern "C" void UpdateBattleRecords_ov008_02184754(void* battleRecords);
 extern "C" void DestroyBattleRecords_ov008_021845ac(void* battleRecords);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov008_0218b084(Struct_ov008_0218b084* arg0) {
             arg0->unknown_e9c_ = 2;
             return;
         }
-        func_ov008_02184a3c(arg0->unknown_2a8_, 0xd);
+        SetBattleRecordsState_ov008_02184a3c(arg0->unknown_2a8_, 0xd);
         arg0->unknown_e9c_ = arg0->unknown_e9c_ + 1;
         return;
     }

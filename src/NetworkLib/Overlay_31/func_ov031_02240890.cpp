@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov031_022415b4(void* arg0, unsigned int arg1);
-extern "C" void func_ov031_022415c8(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" int func_ov031_022415a8(const char* arg0);
+extern "C" void Memcpy_ov031_022415c8(void* destination, const void* source, unsigned int length);
+extern "C" int GetStringLength_ov031_022415a8(const char* string);
 extern "C" int func_ov031_02241540(const char* arg0, const char* arg1, int arg2);
 extern "C" int func_ov031_02242c54(const char* arg0, int arg1);
 extern "C" int func_ov031_02242f14(const char* arg0, int arg1);
@@ -82,7 +82,7 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
     var8->unknown_30_->unknown_18_ = arg2;
     var8->unknown_30_->unknown_c_ = arg3;
 
-    var1 = func_ov031_022415a8(arg0);
+    var1 = GetStringLength_ov031_022415a8(arg0);
     if (var1 <= 7) {
         data_ov031_02290fc0 = 4;
         goto fail;
@@ -134,7 +134,7 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
         data_ov031_02290fc0 = 1;
         goto fail;
     }
-    func_ov031_022415c8(var8->unknown_24_, arg0, var0);
+    Memcpy_ov031_022415c8(var8->unknown_24_, arg0, var0);
 
     for (var2 = 0, var3 = 0, var9 = 0, var6 = 0; var2 < var1; var2++) {
         if (var9 == 2) {
@@ -211,11 +211,11 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
             data_ov031_02290fc0 = 1;
             goto fail;
         }
-        func_ov031_022415c8(var8->unknown_20_->unknown_800_, var8->unknown_24_ + var0, var14);
+        Memcpy_ov031_022415c8(var8->unknown_20_->unknown_800_, var8->unknown_24_ + var0, var14);
         var8->unknown_20_->unknown_800_[var14] = 0;
     }
 
-    func_ov031_022415c8(var8->unknown_44_, data_ov031_022494c0, sizeof(var8->unknown_44_));
+    Memcpy_ov031_022415c8(var8->unknown_44_, data_ov031_022494c0, sizeof(var8->unknown_44_));
     var8->unknown_2c_ = arg5;
     var8->unknown_40_ = arg1;
     var8->unknown_3c_ = arg4;

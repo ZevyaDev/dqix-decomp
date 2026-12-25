@@ -35,8 +35,8 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
 struct Struct_ov003_0215efb8;
 struct Struct_ov003_0215e6d8;
 
-extern "C" void func_ov003_0215efb8(Struct_ov003_0215efb8* arg0);
-extern "C" void func_ov003_0215e6d8(Struct_ov003_0215e6d8* arg0);
+extern "C" void InitKeyboard_ov003_0215efb8(Struct_ov003_0215efb8* keyboard);
+extern "C" void InitKeyList_ov003_0215e6d8(Struct_ov003_0215e6d8* keyList);
 
 struct Struct_ov009_021842a0_2 {
     SafeAllocator unknown_0_[9];
@@ -81,8 +81,8 @@ extern "C" ARM void func_ov009_021842a0(Struct_ov009_021842a0_2* arg0, SafeAlloc
     }
     arg0->pKeyboard_c0_ = (Struct_ov003_0215efb8*)arg1->Allocate(0x28);
     arg0->unknown_c4_ = (Struct_ov003_0215e6d8*)arg1->Allocate(0x10);
-    func_ov003_0215efb8(arg0->pKeyboard_c0_);
-    func_ov003_0215e6d8(arg0->unknown_c4_);
+    InitKeyboard_ov003_0215efb8(arg0->pKeyboard_c0_);
+    InitKeyList_ov003_0215e6d8(arg0->unknown_c4_);
     arg0->unknown_7d8_ = arg1->Allocate(0x54);
     arg0->unknown_7dc_ = arg1->Allocate(0xf0);
     arg0->unknown_7e0_ = arg1->Allocate(8);

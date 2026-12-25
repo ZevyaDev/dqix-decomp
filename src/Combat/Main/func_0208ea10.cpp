@@ -11,7 +11,7 @@ enum { Enum_0208ea10_23770 = 0x5cda, Enum_0208ea10_23772 = 0x5cdc };
 #endif
 
 struct Struct_0208e9f4;
-extern "C" void func_0208e9f4(struct Struct_0208e9f4*);
+extern "C" void ResetFieldItemSpotMarkers_0208e9f4(struct Struct_0208e9f4*);
 
 extern "C" void SetFieldItemSpotSetIndex_020120d4(unsigned char* gameState, unsigned char spotSetIndex);
 extern "C" void func_0208ec04(struct Struct_0208e9f4*);
@@ -57,7 +57,7 @@ extern "C" ARM void InitFieldItemSpots_0208ea10(void* itemSpotMarkers, int arg1)
     unsigned char* gameState = (unsigned char*)GameState::GetInstance();
 
     if (gameState[Enum_0208ea10_23770] == 8) {
-        func_0208e9f4((struct Struct_0208e9f4*)itemSpotMarkers);
+        ResetFieldItemSpotMarkers_0208e9f4((struct Struct_0208e9f4*)itemSpotMarkers);
         SetFieldItemSpotSetIndex_020120d4(gameState, rand() % 8);
     } else {
         func_0208ec04((struct Struct_0208e9f4*)itemSpotMarkers);

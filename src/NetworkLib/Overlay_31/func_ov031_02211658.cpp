@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" unsigned int func_ov031_02211720(void *arg0);
+extern "C" unsigned int CalculateWifiAccountRecordChecksum_ov031_02211720(void *accountRecord);
 
 struct Struct_ov031_02211658 {
 	char unknown_0_[0x20];
@@ -12,5 +12,5 @@ struct Struct_ov031_02211658 {
 // USA: func_ov031_02211658
 extern "C" ARM void func_ov031_02211658(Struct_ov031_02211658 *arg0) {
 	arg0->unknown_20_ &= ~1;
-	arg0->unknown_3c_ = func_ov031_02211720(arg0);
+	arg0->unknown_3c_ = CalculateWifiAccountRecordChecksum_ov031_02211720(arg0);
 }

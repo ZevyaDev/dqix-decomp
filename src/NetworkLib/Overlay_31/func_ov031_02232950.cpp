@@ -7,7 +7,7 @@ extern "C" ARM void DisableButtonBarInput_ov031_02222e98(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_02227ce4(void);
 extern "C" ARM void func_ov031_02222e40(int arg0);
-extern "C" ARM unsigned char func_ov031_0223607c(int arg0);
+extern "C" ARM unsigned char GetConnectionSetupMethod_ov031_0223607c(int connectionIndex);
 extern "C" ARM unsigned char GetWifiSetupLanguage_ov031_02227548(void);
 extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
 extern "C" void func_ov031_02232f58(void);
@@ -55,7 +55,7 @@ handleOne:
         if (var2 < 4) goto lowField0;
 
         int var3 = var2 - 4;
-        unsigned char var4 = func_ov031_0223607c(var3);
+        unsigned char var4 = GetConnectionSetupMethod_ov031_0223607c(var3);
         if (var4 == 0xff) {
             PlayWifiSetupSoundEffect_ov031_02236878(9);
             func_ov031_02222e40(-1);

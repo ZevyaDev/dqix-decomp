@@ -37,7 +37,7 @@ extern "C" ARM void func_0206cdcc(void* arg0, int* arg1, int* arg2) {
 extern "C" int GetMessageLineWidth_0206b37c(void* window, void* text);
 extern "C" int IsControlCode_0206ac6c(void* window, void* text);
 extern "C" bool func_02067a9c(void* arg0, void* arg1);
-extern "C" int func_02067ad8(int arg0, void* arg1);
+extern "C" int IsLineEndCode_02067ad8(int window, void* text);
 extern "C" int GetControlCodeParamCount_0206abf8(void* window, void* text);
 
 struct FontGlyph_0204254c {
@@ -68,7 +68,7 @@ extern "C" ARM int func_0206b528(unsigned char* arg0, int* arg1, int* arg2) {
         if (IsControlCode_0206ac6c(arg0, var4)) {
             bool var6 = func_02067a9c(arg0, var4);
             if (var6) return var6;
-            if (func_02067ad8((int)arg0, var4)) {
+            if (IsLineEndCode_02067ad8((int)arg0, var4)) {
                 var4 += 2;
                 arg1[var3] = var2 - (GetMessageLineWidth_0206b37c(arg0, var4) >> 1);
                 arg2[var3] = 0;

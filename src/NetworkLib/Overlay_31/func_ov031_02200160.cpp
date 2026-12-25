@@ -424,11 +424,11 @@ extern "C" ARM int func_ov031_02200824(unsigned short* arg0, unsigned short* arg
 
 extern "C" int func_ov031_0220f104(void* arg0, void* arg1, unsigned int arg2, void* arg3, unsigned int arg4);
 
-// USA: func_ov031_02200850
-extern "C" ARM void func_ov031_02200850(void* arg0, unsigned int arg1, void* arg2, unsigned int arg3) {
-	VectorizedInvertedMemcpy(data_ov031_0224968c, (char*)arg0 + 6, 6);
-	int var0 = func_ov031_0220f104(arg0, (char*)arg0 + 6, arg1 - 6, arg2, arg3);
-	gIPStack_ov031_0224c980 = var0 < 0;
+// USA: SendWirelessFrame_ov031_02200850
+extern "C" ARM void SendWirelessFrame_ov031_02200850(void* frame, unsigned int frameLength, void* secondPayload, unsigned int secondLength) {
+	VectorizedInvertedMemcpy(data_ov031_0224968c, (char*)frame + 6, 6);
+	int sendResult = func_ov031_0220f104(frame, (char*)frame + 6, frameLength - 6, secondPayload, secondLength);
+	gIPStack_ov031_0224c980 = sendResult < 0;
 }
 
 // USA: func_ov031_022008ac
@@ -601,7 +601,7 @@ extern "C" ARM void SendARPRequest_ov031_02200ccc(unsigned int targetIPAddress) 
     requestFrame.senderIPAddressLow_1e_ = Swap16_02200ccc(localAddressLow);
     requestFrame.targetIPAddressHigh_26_ = Swap16_02200ccc(targetAddressHigh);
     requestFrame.targetIPAddressLow_28_ = Swap16_02200ccc(targetAddressLow);
-    func_ov031_02200850(&requestFrame, 42, NULL, 0);
+    SendWirelessFrame_ov031_02200850(&requestFrame, 42, NULL, 0);
 }
 
 // USA: func_ov031_02200dc8
@@ -697,7 +697,7 @@ extern "C" ARM void func_ov031_02200f74(unsigned char* arg0, unsigned int arg1, 
 	}
 
 	VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, arg0 - 8, 6);
-	func_ov031_02200850(arg0 - 0xe, arg1 + 0xe, (void*)arg2, arg3);
+	SendWirelessFrame_ov031_02200850(arg0 - 0xe, arg1 + 0xe, (void*)arg2, arg3);
 }
 
 struct Struct_ov031_02201044 {
@@ -973,7 +973,7 @@ extern "C" ARM void func_ov031_022017c4(void* arg0) {
 
     VectorizedInvertedMemcpy(var0 + 0x12, var0 - 0xe, 6);
     VectorizedInvertedMemcpy(gMACAddress_ov031_0224ce68, var0 - 0x8, 6);
-    func_ov031_02200850(var0 - 0xe, 0x2a, NULL, 0);
+    SendWirelessFrame_ov031_02200850(var0 - 0xe, 0x2a, NULL, 0);
 }
 
 struct Struct_ov031_0220186c {

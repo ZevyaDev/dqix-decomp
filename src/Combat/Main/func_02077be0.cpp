@@ -17,7 +17,7 @@ struct Struct_02033f44;
 extern "C" int* GetCollidedWallTriangle_02033f44(struct Struct_02033f44* object);
 
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
-extern "C" void func_020794f8(void* arg0, int arg1, int arg2);
+extern "C" void SendFieldMonsterIdleState_020794f8(void* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
@@ -69,7 +69,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
         if (IsLocalWirelessOn_0202b7d8((int*)var1) == 0) {
             return;
         }
-        func_020794f8(arg0, 0, 0);
+        SendFieldMonsterIdleState_020794f8(arg0, 0, 0);
         return;
     }
 
@@ -92,7 +92,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
             arg0->base_0_.searchWaitTime_154_ = 0;
             arg0->hasReachedOrLostTarget_17b_ = 1;
             if (IsLocalWirelessOn_0202b7d8((int*)var1) != 0) {
-                func_020794f8(arg0, 1, 0);
+                SendFieldMonsterIdleState_020794f8(arg0, 1, 0);
             }
             return;
         }
@@ -113,5 +113,5 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
     if (IsNotLocalWirelessGuest_0202c508(var1) == 0) {
         return;
     }
-    func_020794f8(arg0, 0, 0);
+    SendFieldMonsterIdleState_020794f8(arg0, 0, 0);
 }

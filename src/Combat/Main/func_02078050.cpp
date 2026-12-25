@@ -22,7 +22,7 @@ extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 
-extern "C" void func_020794f8(void* arg0, int arg1, int arg2);
+extern "C" void SendFieldMonsterIdleState_020794f8(void* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 
 struct Struct_02033b68;
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
@@ -70,7 +70,7 @@ extern "C" ARM void UpdateFieldMonsterFleeState_02078050(struct Struct_02078050*
         if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0) {
             return;
         }
-        func_020794f8(monster, 0, 0);
+        SendFieldMonsterIdleState_020794f8(monster, 0, 0);
         return;
     }
 
@@ -115,7 +115,7 @@ extern "C" ARM void UpdateFieldMonsterFleeState_02078050(struct Struct_02078050*
     if (GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) != 0) {
         return;
     }
-    func_020794f8(monster, 0, 0);
+    SendFieldMonsterIdleState_020794f8(monster, 0, 0);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

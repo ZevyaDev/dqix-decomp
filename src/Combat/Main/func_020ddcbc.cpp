@@ -17,10 +17,10 @@ struct PartyMemberData_02061c04_22 { unsigned char unknown_0_[0x454]; short held
 struct Struct_020a0504;
 
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" int func_020ddb20(unsigned int* arg0);
+extern "C" int IsConsumableItem_020ddb20(unsigned int* item);
 extern "C" void RemoveHeldItemByIndex_0208386c(struct PartyMemberData_02061c04_22* memberData, int index);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a0504(struct Struct_020a0504* arg0, unsigned int arg1);
+extern "C" void AddItemUseCount_020a0504(struct Struct_020a0504* records, unsigned int count);
 extern "C" int SetBattleRecords_020ac494(void* records);
 
 // USA: func_020ddcbc
@@ -44,7 +44,7 @@ extern "C" ARM int func_020ddcbc(int arg0, int arg1, struct ItemTable_0201099c_1
 
     var2 = FindItemData_020dedd0(arg2, var1[arg1]);
     if (var2 == 0) return 0;
-    if (!func_020ddb20(var2->unknown_0_)) return 0;
+    if (!IsConsumableItem_020ddb20(var2->unknown_0_)) return 0;
 
     switch (((struct Struct_020ddcbc*)&var2->unknown_0_[2])->unknown_0_0_) {
         case 8:
@@ -56,7 +56,7 @@ extern "C" ARM int func_020ddcbc(int arg0, int arg1, struct ItemTable_0201099c_1
 
     if (((struct Struct_020ddcbc*)&var2->unknown_0_[2])->unknown_3_7_) {
         GetBattleRecords_020ac4c0(var4);
-        func_020a0504((struct Struct_020a0504*)var4, 1);
+        AddItemUseCount_020a0504((struct Struct_020a0504*)var4, 1);
         SetBattleRecords_020ac494(var4);
     }
     return 1;

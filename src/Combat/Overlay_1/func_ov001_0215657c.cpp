@@ -57,7 +57,7 @@ struct Struct_02046574_2 {
     unsigned char unknown_19be_;
 };
 #endif
-struct Struct_02070900 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_02070900 { int red_0_; int green_4_; int blue_8_; };
 struct Struct_02070900_2;
 struct Struct_020707c8;
 struct Struct_ov001_0215657c { char unknown_0_[0x8c]; unsigned char unknown_8c_[1]; };
@@ -75,7 +75,7 @@ extern "C" void StartMessage_0204500c(Struct_02046574_2*, char*, int, int);
 #endif
 void SetMainBrightness(GameResources*, int, int);
 extern "C" Struct_02070900_2* GetColorFade_020704fc();
-extern "C" void func_02070900(Struct_02070900_2*, Struct_02070900*, unsigned int);
+extern "C" void StartColorFadeToColor_02070900(Struct_02070900_2*, Struct_02070900*, unsigned int);
 extern "C" void UpdateColorFade_020707c8(Struct_020707c8*);
 extern "C" void SetMusicVolume_0209c2e0(void*, int, int);
 extern "C" void RemoveFromQueue_02046a8c(void*, void*);
@@ -128,7 +128,7 @@ extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1
         SetMainBrightness(var8, 0, 1);
         Struct_02070900_2* var15 = GetColorFade_020704fc();
         Struct_02070900 var16 = {};
-        func_02070900(var15, &var16, 0);
+        StartColorFadeToColor_02070900(var15, &var16, 0);
         UpdateColorFade_020707c8((Struct_020707c8*)var15);
         return 5;
     }

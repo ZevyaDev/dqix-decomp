@@ -36,8 +36,8 @@ int GetContextPriority(ProcessorContext*);
 extern "C" int func_ov031_02217c00(void* arg0, Struct_ov031_02249b54* arg1);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(void* credentials);
 extern "C" int func_ov031_022173f4(void* arg0, void* arg1, void* arg2);
-extern "C" int func_ov031_02217d1c(void* arg0);
-extern "C" void func_ov031_02217db4(void* arg0, int arg1);
+extern "C" int AddConnectionAndContentLengthHeaders_ov031_02217d1c(void* request);
+extern "C" void StartHTTPRequest_ov031_02217db4(void* request, int priority);
 
 extern Struct_ov031_02249b54 data_ov031_02249b54;
 extern Struct_ov031_02249b54 data_ov031_02249b54;
@@ -69,10 +69,10 @@ extern "C" ARM int func_ov031_02216b90(int arg0) {
     if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ != 0) {
         return 4;
     }
-    if (func_ov031_02217d1c(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_) != 0) {
+    if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_) != 0) {
         return 4;
     }
-    func_ov031_02217db4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_,
+    StartHTTPRequest_ov031_02217db4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_,
                         GetContextPriority((ProcessorContext*)gContextScheduler_02111304.unknown_4_) - 1);
     return 0;
 }

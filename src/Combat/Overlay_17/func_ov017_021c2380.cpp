@@ -13,7 +13,7 @@ struct Struct_0203402c;
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" void func_ov017_021d360c(int arg0, int arg1, int arg2, Vector3s arg3);
+extern "C" void SendPitfallEvent_ov017_021d360c(int eventKind, int diggerObjectIndex, int zoneIdOrObjectIndex, Vector3s pitPosition);
 
 struct Struct_ov017_021c2380 {
     unsigned short zoneId_0_;
@@ -92,7 +92,7 @@ extern "C" ARM int TryDropObjectIntoPitfall_ov017_021c2380(int diggerObjectIndex
         }
     }
     Vector3s zeroPosition = {0};
-    func_ov017_021d360c(1, (unsigned char)diggerObjectIndex, (unsigned short)objectIndex, zeroPosition);
+    SendPitfallEvent_ov017_021d360c(1, (unsigned char)diggerObjectIndex, (unsigned short)objectIndex, zeroPosition);
     pit->zoneId_0_ = 0;
     return 1;
 }

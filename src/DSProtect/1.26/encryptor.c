@@ -36,58 +36,58 @@ unsigned long func_ov029_021d97e8(unsigned long arg0) {
 	return Enum_ov029_021d97e8_0;
 }
 
-void func_ov029_021d9824(Struct_ov029_021d9824* arg0) {
-	unsigned long*  var0;
-	unsigned long   var1;
-	unsigned long*  var2;
-	unsigned long   var3;
+void DecryptCodeRanges_ov029_021d9824(Struct_ov029_021d9824* codeRange) {
+	unsigned long*  instruction;
+	unsigned long   rangeSize;
+	unsigned long*  rangeEnd;
+	unsigned long   key;
 
-	if (arg0 == 0 || arg0->unknown_0_ == 0) {
+	if (codeRange == 0 || codeRange->unknown_0_ == 0) {
 		return;
 	}
 
 	do {
-		var3 = 0xF03852CB;
+		key = 0xF03852CB;
 
-		var0 = (unsigned long*)arg0->unknown_0_;
-		var1 = arg0->unknown_4_ - (unsigned long)&data_ov029_021da8e0 - 0x1200;
+		instruction = (unsigned long*)codeRange->unknown_0_;
+		rangeSize = codeRange->unknown_4_ - (unsigned long)&data_ov029_021da8e0 - 0x1200;
 
-		if (var0 == 0) {
+		if (instruction == 0) {
 			break;
 		}
 
-		var0 = (void*)var0 - 0x1200;
-		var2 = var0 + (var1 / 4);
+		instruction = (void*)instruction - 0x1200;
+		rangeEnd = instruction + (rangeSize / 4);
 
-		for (; var0 < var2; var0++) {
-			switch (func_ov029_021d97e8(*var0)) {
+		for (; instruction < rangeEnd; instruction++) {
+			switch (func_ov029_021d97e8(*instruction)) {
 				case Enum_ov029_021d97e8_1:
 				case Enum_ov029_021d97e8_3:
 					{
-						unsigned long var4 = (*var0 & 0xFF000000) ^ 0x01000000;
-						unsigned long var5 = ((*var0 & 0x00FFFFFF) - 0x482) & 0x00FFFFFF;
+						unsigned long opcode = (*instruction & 0xFF000000) ^ 0x01000000;
+						unsigned long branchOffset = ((*instruction & 0x00FFFFFF) - 0x482) & 0x00FFFFFF;
 
-						*var0 = var4 | var5;
+						*instruction = opcode | branchOffset;
 
-						var3 ^= *var0 >> 24;
-						var3 &= 0x00FFFFFF;
+						key ^= *instruction >> 24;
+						key &= 0x00FFFFFF;
 					}
 					break;
 
 				case Enum_ov029_021d97e8_2:
-					*var0 ^= 0x01000000;
+					*instruction ^= 0x01000000;
 				default:
-					*var0 ^= var3;
+					*instruction ^= key;
 
-					var3 ^= *var0;
-					var3 ^= *var0 >> 8;
-					var3 &= 0x00FFFFFF;
+					key ^= *instruction;
+					key ^= *instruction >> 8;
+					key &= 0x00FFFFFF;
 					break;
 			}
 		}
 
-		func_ov029_021d97c0((void*)(arg0->unknown_0_ - 0x1200), var1);
+		func_ov029_021d97c0((void*)(codeRange->unknown_0_ - 0x1200), rangeSize);
 
-		arg0++;
-	} while (arg0->unknown_0_ != 0);
+		codeRange++;
+	} while (codeRange->unknown_0_ != 0);
 }

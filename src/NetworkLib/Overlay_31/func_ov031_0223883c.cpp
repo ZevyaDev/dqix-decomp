@@ -8,7 +8,7 @@ struct Struct_ov031_0223883c { char* unknown_0_; };
 extern void* gDownloadPlayState_ov031_02290d14;
 extern "C" int func_ov027_021d9e1c(NitroVM* arg0);
 extern "C" int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned int arg2);
-extern "C" int func_ov027_021da38c(Struct_ov031_0223883c* arg0, void* arg1);
+extern "C" int RegisterMultibootFile_ov027_021da38c(Struct_ov031_0223883c* fileInfo, void* segmentBuffer);
 
 // USA: func_ov031_0223883c
 extern "C" ARM int func_ov031_0223883c(Struct_ov031_0223883c* arg0) {
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov031_0223883c(Struct_ov031_0223883c* arg0) {
 		void* var3 = *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144);
 		if (var3 != NULL) {
 			if (func_ov027_021d9e9c(var1, var3, 0x10000) != 0) {
-				if (func_ov027_021da38c(arg0, *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144)) != 0) {
+				if (RegisterMultibootFile_ov027_021da38c(arg0, *(void**)((char*)gDownloadPlayState_ov031_02290d14 + 0x1b000 + 0x144)) != 0) {
 					var2 = 1;
 				}
 			}

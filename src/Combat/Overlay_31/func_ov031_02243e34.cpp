@@ -48,12 +48,12 @@ struct Struct_ov004_0215c900 {
 };
 
 struct Struct_02245528;
-extern "C" void func_ov031_022125c8();
+extern "C" void StartAccountRequest_ov031_022125c8();
 extern "C" int UpdateAccountRequest_ov031_0221268c();
 extern "C" void CloseNetworkConnection_ov031_022120f8();
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 extern "C" int func_ov031_0221244c(void*, void*);
-extern "C" int func_ov017_021b2090(Struct_ov004_021589e8, Struct_ov004_021589e8);
+extern "C" int IsDateTimeBefore_ov017_021b2090(Struct_ov004_021589e8, Struct_ov004_021589e8);
 extern "C" void func_ov031_02212784();
 extern "C" void EndWirelessSessionWithError_ov031_02245478(Struct_02245528*);
 
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
         var0[0x35] = 4;
         break;
     case 4:
-        func_ov031_022125c8();
+        StartAccountRequest_ov031_022125c8();
         var0[0x35] = 5;
         break;
     case 5: {
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
 #else
                 Struct_ov004_0215c900* var7 = (Struct_ov004_0215c900*)((char*)GameState::GetInstance() + 0x5e6c);
 #endif
-                bool var8 = func_ov017_021b2090(var7->unknown_104_, var6) != 0;
+                bool var8 = IsDateTimeBefore_ov017_021b2090(var7->unknown_104_, var6) != 0;
                 if (!var8) {
                     var0[0x44] |= 0x80;
                     var0[0x374] &= ~1;

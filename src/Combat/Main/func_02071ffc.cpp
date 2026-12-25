@@ -11,62 +11,62 @@ extern "C" void func_020722a4(struct Struct_02071ffc_5** arg0, int arg1);
 struct Struct_02071ffc {
     unsigned char unknown_0_[0xc];
     unsigned int unknown_c_0_ : 20;
-    unsigned int unknown_e_4_   : 8;
+    unsigned int category_e_4_   : 8;
     unsigned int unknown_f_4_ : 4;
     unsigned int unknown_10_0_ : 21;
-    unsigned int unknown_12_5_   : 1;
+    unsigned int isInFilter_12_5_   : 1;
     unsigned int unknown_12_6_: 1;
-    unsigned int unknown_12_7_  : 8;
+    unsigned int subcategory_12_7_  : 8;
     unsigned int unknown_13_7_ : 1;
     unsigned char unknown_14_[8];
-    struct Struct_02071ffc* unknown_1c_;
+    struct Struct_02071ffc* pNext_1c_;
 };
 
 struct Struct_02071ffc_4 {
-    struct Struct_02071ffc* unknown_0_;
-    struct Struct_02071ffc* unknown_4_;
+    struct Struct_02071ffc* pFirstRecipe_0_;
+    struct Struct_02071ffc* pRecipes_4_;
     unsigned char unknown_8_[2];
-    unsigned short unknown_a_;
+    unsigned short entryCount_a_;
 };
 
-// USA: func_02071ffc
-extern "C" ARM struct Struct_02071ffc* func_02071ffc(struct Struct_02071ffc_4* arg0, int arg1, int arg2, int arg3, short arg4, short* arg5) {
-    unsigned short var0 = arg0->unknown_a_;
-    struct Struct_02071ffc* var1 = arg0->unknown_4_;
-    unsigned short var2, var3, var4;
-    struct Struct_02071ffc* var5;
+// USA: FilterAndSortAlchemyRecipeList_02071ffc
+extern "C" ARM struct Struct_02071ffc* FilterAndSortAlchemyRecipeList_02071ffc(struct Struct_02071ffc_4* recipeList, int categoryFilter, int subcategoryFilter, int sortOrder, short pageSize, short* recipeCount) {
+    unsigned short entryCount = recipeList->entryCount_a_;
+    struct Struct_02071ffc* recipes = recipeList->pRecipes_4_;
+    unsigned short i, j, k;
+    struct Struct_02071ffc* countedRecipe;
 
-    arg0->unknown_0_ = NULL;
-    for (var2 = 0; var2 < var0; var2++) {
-        struct Struct_02071ffc* var6 = (struct Struct_02071ffc*)((char*)var1 + (var2 << 5));
-        var6->unknown_1c_ = NULL;
-        var6->unknown_12_5_ = 1;
+    recipeList->pFirstRecipe_0_ = NULL;
+    for (i = 0; i < entryCount; i++) {
+        struct Struct_02071ffc* resetRecipe = (struct Struct_02071ffc*)((char*)recipes + (i << 5));
+        resetRecipe->pNext_1c_ = NULL;
+        resetRecipe->isInFilter_12_5_ = 1;
     }
-    if (arg1 >= 0) {
-        for (var3 = 0; var3 < var0; var3++) {
-            struct Struct_02071ffc* var7 = (struct Struct_02071ffc*)((char*)var1 + (var3 << 5));
-            var7->unknown_12_5_ = (var7->unknown_e_4_ == (unsigned int)arg1);
+    if (categoryFilter >= 0) {
+        for (j = 0; j < entryCount; j++) {
+            struct Struct_02071ffc* categoryRecipe = (struct Struct_02071ffc*)((char*)recipes + (j << 5));
+            categoryRecipe->isInFilter_12_5_ = (categoryRecipe->category_e_4_ == (unsigned int)categoryFilter);
         }
     }
-    if (arg2 >= 0) {
-        for (var4 = 0; var4 < var0; var4++) {
-            struct Struct_02071ffc* var8 = (struct Struct_02071ffc*)((char*)var1 + (var4 << 5));
-            var8->unknown_12_5_ = (var8->unknown_12_7_ == (unsigned int)arg2);
+    if (subcategoryFilter >= 0) {
+        for (k = 0; k < entryCount; k++) {
+            struct Struct_02071ffc* subcategoryRecipe = (struct Struct_02071ffc*)((char*)recipes + (k << 5));
+            subcategoryRecipe->isInFilter_12_5_ = (subcategoryRecipe->subcategory_12_7_ == (unsigned int)subcategoryFilter);
         }
     }
-    if (arg3 == 0) {
-        SortAlchemyRecipeListByType_0207214c((struct Struct_02071ffc_2*)arg0);
+    if (sortOrder == 0) {
+        SortAlchemyRecipeListByType_0207214c((struct Struct_02071ffc_2*)recipeList);
     } else {
-        SortAlchemyRecipeListByName_020721f8((struct Struct_02071ffc_3*)arg0);
+        SortAlchemyRecipeListByName_020721f8((struct Struct_02071ffc_3*)recipeList);
     }
 
-    *arg5 = 0;
-    var5 = arg0->unknown_0_;
-    while (var5 != NULL) {
-        (*arg5)++;
-        var5 = var5->unknown_1c_;
+    *recipeCount = 0;
+    countedRecipe = recipeList->pFirstRecipe_0_;
+    while (countedRecipe != NULL) {
+        (*recipeCount)++;
+        countedRecipe = countedRecipe->pNext_1c_;
     }
 
-    func_020722a4((struct Struct_02071ffc_5**)arg0, arg4);
-    return arg0->unknown_0_;
+    func_020722a4((struct Struct_02071ffc_5**)recipeList, pageSize);
+    return recipeList->pFirstRecipe_0_;
 }

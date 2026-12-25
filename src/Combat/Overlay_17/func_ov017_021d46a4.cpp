@@ -13,42 +13,42 @@ struct Struct_020795e8_2;
 struct FieldEncounterGroupList_02073ec4_2 { char unknown_0_[4]; };
 struct Struct_0206ef40 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_0_ : 2;
+    unsigned short slotIndex_2_0_ : 2;
     unsigned short unknown_2_2_ : 14;
 #if defined(jpn)
     char unknown_4_[0x5c - 4];
 #else
     char unknown1_4_[0x60 - 4];
 #endif
-    FieldEncounterGroupList_02073ec4_2 unknown_60_;
+    FieldEncounterGroupList_02073ec4_2 fieldEncounterGroups_60_;
     char unknown_64_[0x304 - 0x64];
-    char unknown_304_[4];
+    char fieldMonsterList_304_[4];
 };
 struct Struct_0209be84_2 { unsigned short unknown_0_; short scale_2_; };
 struct Struct_ov017_021d46a4_4 {
-    unsigned char unknown_0_; unsigned char unknown_1_; unsigned short unknown_2_;
-    unsigned short unknown_4_; unsigned short unknown_6_;
-    unsigned short unknown_8_0_ : 4; unsigned short unknown_8_4_ : 3; unsigned short unknown_8_7_ : 9;
-    unsigned short unknown_a_; unsigned char unknown_c_; unsigned char unknown_d_;
-    unsigned short unknown_e_; unsigned short unknown_10_; char unknown_12_[2];
-    short unknown_14_; short unknown_16_; short unknown_18_; short unknown_1a_; unsigned char unknown_1c_;
+    unsigned char flags_0_; unsigned char unknown_1_; unsigned short id_2_;
+    unsigned short fieldMonsterId_4_; unsigned short zoneId_6_;
+    unsigned short monsterIndexInZone_8_0_ : 4; unsigned short unknown_8_4_ : 3; unsigned short encounterGroupId_8_7_ : 9;
+    unsigned short monsterId_a_; unsigned char monsterFlags_c_; unsigned char targetObjectIndex_d_;
+    unsigned short nodeIndex_e_; unsigned short targetNodeId_10_; char unknown_12_[2];
+    short facingAngle_14_; short positionX_16_; short positionY_18_; short positionZ_1a_; unsigned char state_1c_;
 };
 struct Struct_ov017_021d46a4 {
     Object3D unknown_0_;
-    char unknown_ac_[0xb8 - 0xac]; unsigned short unknown_b8_;
+    char unknown_ac_[0xb8 - 0xac]; unsigned short nodeIndex_b8_;
     char unknown_ba_[0x164 - 0xba];
-    unsigned short unknown_164_; unsigned short unknown_166_; unsigned short unknown_168_; unsigned short unknown_16a_;
+    unsigned short targetNodeId_164_; unsigned short targetObjectIndex_166_; unsigned short encounterGroupId_168_; unsigned short id_16a_;
     char unknown_16c_[0x17d - 0x16c]; unsigned char monsterFlags_17d_;
 };
-struct Struct_ov017_021d46a4_2 { char unknown_0_[0x660]; char unknown_660_[4]; };
+struct Struct_ov017_021d46a4_2 { char unknown_0_[0x660]; char alertMarkSprite_660_[4]; };
 struct Struct_ov017_021d46a4_3 {
 #if defined(jpn)
-    char unknown_0_[0x2980]; Struct_ov017_021d46a4_2 unknown_2b90_;
+    char unknown_0_[0x2980]; Struct_ov017_021d46a4_2 sprites_2b90_;
 #else
-    char unknown1_0_[0x2b90]; Struct_ov017_021d46a4_2 unknown_2b90_;
+    char unknown1_0_[0x2b90]; Struct_ov017_021d46a4_2 sprites_2b90_;
 #endif
-    char unknown_31f4_[0x36fc - 0x31f4]; Queue_02046b38* unknown_36fc_;
-    char unknown_3700_[0x3718 - 0x3700]; QueueNode_02046b38_2* unknown_3718_;
+    char unknown_31f4_[0x36fc - 0x31f4]; Queue_02046b38* pTaskQueue_36fc_;
+    char unknown_3700_[0x3718 - 0x3700]; QueueNode_02046b38_2* pBattleManager_3718_;
 };
 struct Struct_0208fa8c { unsigned short zoneId_0_; };
 extern "C" Struct_0208fa8c* GetZone3D_02012fe4();
@@ -68,61 +68,61 @@ extern "C" void PlaceSummonedMonsterBeforeMember_0207964c(GameObject*);
 extern "C" Struct_020795e8_2* FindFieldMonsterData_0206ef18(void*, int);
 extern "C" void func_020795e8(Struct_020795e8*, Struct_020795e8_2*);
 
-// USA: func_ov017_021d46a4
-extern "C" ARM void func_ov017_021d46a4(void*, Struct_ov017_021d46a4_4* arg1) {
-    if (!(arg1->unknown_0_ & 1)) return;
-    if (!(arg1->unknown_0_ & 2)) return;
-    arg1->unknown_0_ = 0;
-    arg1->unknown_2_ = 0;
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov017_021d46a4_3* var1 = (Struct_ov017_021d46a4_3*)GetGameResources();
-    Struct_0208fa8c* var2 = GetZone3D_02012fe4();
+// USA: SpawnFieldMonsterFromPackets_ov017_021d46a4
+extern "C" ARM void SpawnFieldMonsterFromPackets_ov017_021d46a4(void*, Struct_ov017_021d46a4_4* pendingFieldMonsterSpawn) {
+    if (!(pendingFieldMonsterSpawn->flags_0_ & 1)) return;
+    if (!(pendingFieldMonsterSpawn->flags_0_ & 2)) return;
+    pendingFieldMonsterSpawn->flags_0_ = 0;
+    pendingFieldMonsterSpawn->id_2_ = 0;
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov017_021d46a4_3* gameResources = (Struct_ov017_021d46a4_3*)GetGameResources();
+    Struct_0208fa8c* zone = GetZone3D_02012fe4();
     GetActiveZones_02027ca4();
-    Queue_02046b38* var3 = var1->unknown_36fc_;
-    Struct_0206ef40* var4;
-    int var5;
-    GameObject* var6;
-    QueueNode_02046b38_2* var7 = var1->unknown_3718_;
-    if (arg1->unknown_6_ != var2->zoneId_0_) return;
-    var4 = FindCurrentActiveZone_02027cb0();
-    if (!var4) return;
-    var5 = var4->unknown_2_0_ * 12 + 0x70 + arg1->unknown_8_0_;
-    var6 = var0->GetMaybeFieldMonsterByIndex(var5);
-    if (!var6) return;
-    InitFieldMonster_02076a8c(var6);
-    if (!IsNodeInQueue_02046b38(var3, var7)) {
-        Struct_02072adc* var8 = FindMonsterModelTemplate_ov017_021a2738(var1, arg1->unknown_a_);
-        if (var8) CloneMonsterModelTemplate_02072adc(var8, (Struct_02072adc*)var6);
+    Queue_02046b38* taskQueue = gameResources->pTaskQueue_36fc_;
+    Struct_0206ef40* activeZone;
+    int objectIndex;
+    GameObject* monster;
+    QueueNode_02046b38_2* battleManager = gameResources->pBattleManager_3718_;
+    if (pendingFieldMonsterSpawn->zoneId_6_ != zone->zoneId_0_) return;
+    activeZone = FindCurrentActiveZone_02027cb0();
+    if (!activeZone) return;
+    objectIndex = activeZone->slotIndex_2_0_ * 12 + 0x70 + pendingFieldMonsterSpawn->monsterIndexInZone_8_0_;
+    monster = gameState->GetMaybeFieldMonsterByIndex(objectIndex);
+    if (!monster) return;
+    InitFieldMonster_02076a8c(monster);
+    if (!IsNodeInQueue_02046b38(taskQueue, battleManager)) {
+        Struct_02072adc* modelTemplate = FindMonsterModelTemplate_ov017_021a2738(gameResources, pendingFieldMonsterSpawn->monsterId_a_);
+        if (modelTemplate) CloneMonsterModelTemplate_02072adc(modelTemplate, (Struct_02072adc*)monster);
     }
-    Vector3i var9;
-    var9.x = arg1->unknown_16_ << 7;
-    var9.y = arg1->unknown_18_ << 7;
-    var9.z = arg1->unknown_1a_ << 7;
-    if (arg1->unknown_6_ == var2->zoneId_0_) var9.y = GetGroundHeight_02018fbc(var2, &var9);
-    int var10 = 0x1000;
-    Struct_0209be84_2* var11 = FindFieldEncounterMonster_0209be84(&var4->unknown_60_, arg1->unknown_a_, arg1->unknown_8_7_);
-    if (var11) var10 = var11->scale_2_;
-    var10 = (var10 * 266LL + 0x800) >> 12;
-    var6->obj3D_.unknown_4_ = var5;
-    var6->obj3D_.unknown_2_ = arg1->unknown_a_;
-    var6->obj3D_.SetField06(arg1->unknown_6_);
-    var6->obj3D_.position_ = var9;
-    SetFacingInstantly_02033874((Struct_02033834*)var6, arg1->unknown_14_);
-    var6->obj3D_.SetScale(var10, var10, var10);
-    Struct_ov017_021d46a4_2* const var12 = &var1->unknown_2b90_;
-    func_02076cc4((Struct_02076cc4*)var6, (int)var12->unknown_660_);
-    Struct_ov017_021d46a4* var13 = (Struct_ov017_021d46a4*)var6;
-    var13->unknown_16a_ = arg1->unknown_4_;
-    var13->unknown_168_ = arg1->unknown_8_7_;
-    SetMotion_02033b88((Struct_02010604*)var6, 0);
-    var13->monsterFlags_17d_ |= arg1->unknown_c_;
-    var13->unknown_b8_ = arg1->unknown_e_;
-    var13->unknown_164_ = arg1->unknown_10_;
-    var13->unknown_166_ = arg1->unknown_d_;
-    SetFieldMonsterState_02076ccc(var6, arg1->unknown_1c_);
-    PlaceSummonedMonsterBeforeMember_0207964c(var6);
-    Struct_020795e8_2* var14 = FindFieldMonsterData_0206ef18(var4->unknown_304_, (short)arg1->unknown_a_);
-    if (var14) func_020795e8((Struct_020795e8*)var6, var14);
+    Vector3i position;
+    position.x = pendingFieldMonsterSpawn->positionX_16_ << 7;
+    position.y = pendingFieldMonsterSpawn->positionY_18_ << 7;
+    position.z = pendingFieldMonsterSpawn->positionZ_1a_ << 7;
+    if (pendingFieldMonsterSpawn->zoneId_6_ == zone->zoneId_0_) position.y = GetGroundHeight_02018fbc(zone, &position);
+    int scale = 0x1000;
+    Struct_0209be84_2* encounterMonster = FindFieldEncounterMonster_0209be84(&activeZone->fieldEncounterGroups_60_, pendingFieldMonsterSpawn->monsterId_a_, pendingFieldMonsterSpawn->encounterGroupId_8_7_);
+    if (encounterMonster) scale = encounterMonster->scale_2_;
+    scale = (scale * 266LL + 0x800) >> 12;
+    monster->obj3D_.unknown_4_ = objectIndex;
+    monster->obj3D_.unknown_2_ = pendingFieldMonsterSpawn->monsterId_a_;
+    monster->obj3D_.SetField06(pendingFieldMonsterSpawn->zoneId_6_);
+    monster->obj3D_.position_ = position;
+    SetFacingInstantly_02033874((Struct_02033834*)monster, pendingFieldMonsterSpawn->facingAngle_14_);
+    monster->obj3D_.SetScale(scale, scale, scale);
+    Struct_ov017_021d46a4_2* const sprites = &gameResources->sprites_2b90_;
+    func_02076cc4((Struct_02076cc4*)monster, (int)sprites->alertMarkSprite_660_);
+    Struct_ov017_021d46a4* fieldMonster = (Struct_ov017_021d46a4*)monster;
+    fieldMonster->id_16a_ = pendingFieldMonsterSpawn->fieldMonsterId_4_;
+    fieldMonster->encounterGroupId_168_ = pendingFieldMonsterSpawn->encounterGroupId_8_7_;
+    SetMotion_02033b88((Struct_02010604*)monster, 0);
+    fieldMonster->monsterFlags_17d_ |= pendingFieldMonsterSpawn->monsterFlags_c_;
+    fieldMonster->nodeIndex_b8_ = pendingFieldMonsterSpawn->nodeIndex_e_;
+    fieldMonster->targetNodeId_164_ = pendingFieldMonsterSpawn->targetNodeId_10_;
+    fieldMonster->targetObjectIndex_166_ = pendingFieldMonsterSpawn->targetObjectIndex_d_;
+    SetFieldMonsterState_02076ccc(monster, pendingFieldMonsterSpawn->state_1c_);
+    PlaceSummonedMonsterBeforeMember_0207964c(monster);
+    Struct_020795e8_2* fieldMonsterData = FindFieldMonsterData_0206ef18(activeZone->fieldMonsterList_304_, (short)pendingFieldMonsterSpawn->monsterId_a_);
+    if (fieldMonsterData) func_020795e8((Struct_020795e8*)monster, fieldMonsterData);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

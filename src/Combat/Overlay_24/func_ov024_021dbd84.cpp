@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_0208830c(unsigned char* arg0);
+extern "C" int CanBePutToSleep_0208830c(unsigned char* stats);
 extern "C" void SetSleep_02088338(unsigned char* stats);
 struct Struct_ov024_021dbd84_6;
 extern "C" int SelectSleepMessage_ov024_021e929c(struct Struct_ov024_021dbd84_6* actionRunner, int targetIndex, int isApplied);
@@ -47,7 +47,7 @@ extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd8
     if (!var0) return 0;
     int var1 = 0;
     union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var2;
-    int var3 = func_0208830c((unsigned char*)var0->currentStats_);
+    int var3 = CanBePutToSleep_0208830c((unsigned char*)var0->currentStats_);
     if (var3 && arg6) var1 = 1;
     var2.unknown_0_ = 0;
     var2.unknown_4_ = 0;

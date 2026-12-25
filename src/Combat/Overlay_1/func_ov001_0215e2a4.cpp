@@ -14,7 +14,7 @@ extern "C" void StartMessage_0204500c(void*, int, int, int);
 #endif
 extern "C" int GetMessageWindow_020421a0();
 struct Struct_ov001_021658d8;
-extern "C" void* func_ov001_02153884(struct Struct_ov001_021658d8* arg0, int arg1);
+extern "C" void* FindEventMessage_ov001_02153884(struct Struct_ov001_021658d8* messageTable, int messageId);
 
 extern Struct_ov001_021658d8 gEventMessageTable_ov001_021658d8;
 
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov001_0215e2a4(Struct_ov001_0215e2a4_2* arg0, int arg1) 
     switch (var1) {
     case 0: {
         int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-        Struct_ov001_0215e2a4* var3 = (Struct_ov001_0215e2a4*)func_ov001_02153884(&gEventMessageTable_ov001_021658d8, var2);
+        Struct_ov001_0215e2a4* var3 = (Struct_ov001_0215e2a4*)FindEventMessage_ov001_02153884(&gEventMessageTable_ov001_021658d8, var2);
         if (var3 == NULL) return 0;
         *(int*)(var0 + 0x1000 + Enum_ov001_0215e2a4_2104) = -1;
         int var4 = 1;

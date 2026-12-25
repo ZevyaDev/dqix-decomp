@@ -27,7 +27,7 @@ int IsSubBrightnessTransitionActive(GameResources *);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(char *);
 extern "C" void RestartMapDisplay_020dc2d0(int);
 extern "C" void ClosePlayerInfoPanel_ov023_021e7340(char *);
-extern "C" void func_ov023_021eb414(char *);
+extern "C" void RequestAccoladeDisplayClose_ov023_021eb414(char *);
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(char *);
 extern "C" void DestroySkillEntriesPanel_ov013_02186fa0(char *);
 extern "C" void DestroySkillPointAllocationWindows_ov013_021846a0(char *);
@@ -84,7 +84,7 @@ extern "C" ARM void func_ov002_0216c654(char *arg0) {
         if (IsSubBrightnessTransitionActive(var0)) return;
         S32(0x1bc0 + Enum_ov002_0216c654_0) = 5;
         if (S32(0x2468 + Enum_ov002_0216c654_0_3) == 0) return;
-        func_ov023_021eb414((char *) S32(0x2468 + Enum_ov002_0216c654_0_3));
+        RequestAccoladeDisplayClose_ov023_021eb414((char *) S32(0x2468 + Enum_ov002_0216c654_0_3));
         S32(0x1bc0 + Enum_ov002_0216c654_0) = 4;
     } else if (var1 == 4) {
         if (*(unsigned short *) (S32(0x2468 + Enum_ov002_0216c654_0_3) + 0x400 + 0x38) & 4) {

@@ -11,7 +11,7 @@ struct Struct_ov017_021d45e0 {
     Struct_ov017_021c8f3c_3 unknown_12_;
 };
 
-extern "C" ARM void func_ov017_021d46a4(Struct_ov017_021d45e0* arg0, Struct_ov017_021d45e0* arg1);
+extern "C" ARM void SpawnFieldMonsterFromPackets_ov017_021d46a4(Struct_ov017_021d45e0* pendingFieldMonsterSpawns, Struct_ov017_021d45e0* pendingFieldMonsterSpawn);
 
 // USA: func_ov017_021d45e0
 extern "C" ARM void func_ov017_021d45e0(Struct_ov017_021d45e0* arg0, Struct_ov017_021c8f3c_3* arg1) {
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021d45e0(Struct_ov017_021d45e0* arg0, Struct_ov01
         func_ov017_021c90f8(&var0->unknown_12_, arg1);
         var0->id_2_ = arg1->unknown_0_;
         var0->flags_0_ |= 0x2;
-        func_ov017_021d46a4(arg0, var0);
+        SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var0);
         return;
     }
     if (var1 == NULL) {
@@ -40,5 +40,5 @@ extern "C" ARM void func_ov017_021d45e0(Struct_ov017_021d45e0* arg0, Struct_ov01
     func_ov017_021c90f8(&var1->unknown_12_, arg1);
     var1->id_2_ = arg1->unknown_0_;
     var1->flags_0_ |= 0x2;
-    func_ov017_021d46a4(arg0, var1);
+    SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var1);
 }

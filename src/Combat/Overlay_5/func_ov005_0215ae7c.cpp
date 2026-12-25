@@ -41,7 +41,7 @@ struct Struct_ov005_02153954
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14* gameObject);
-extern "C" void func_020462d0(MessageWindow_02021b84* arg0, unsigned short* arg1, int arg2);
+extern "C" void ReleaseGlyphCodes_020462d0(MessageWindow_02021b84* window, unsigned short* glyphCodes, int maxCodeCount);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov005_0215ae7c(Struct_ov005_02153954* arg0)
 #if defined(jpn)
         func_020471d0(var0, 0xa, arg0->unknown_3e84_[var4], 0xa);
 #else
-        func_020462d0(var0, arg0->unknown_3e84_[var4], 0x40);
+        ReleaseGlyphCodes_020462d0(var0, arg0->unknown_3e84_[var4], 0x40);
 #endif
         for (int var5 = 0; var5 < LOW_REGION(0xa,0x40); var5++)
             arg0->unknown_3e84_[var4][var5] = 0xffff;

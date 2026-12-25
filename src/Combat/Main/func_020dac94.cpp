@@ -20,7 +20,7 @@ extern "C" int func_ov003_0217ce3c(void*);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" int func_ov003_0217daf0(void*);
 extern "C" void func_ov003_0217cd24(void*, void*);
-extern "C" void func_020dae08(void*);
+extern "C" void EndRoomSelectTask_020dae08(void*);
 
 struct AllocatorTypeB_02114e20;
 extern "C" unsigned int GetMaxPossibleAllocation_02012dd0(struct AllocatorTypeB_02114e20* allocator);
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateRoomSelectTask_020dac94(void* task, void*) {
     if (step != 2) {
         return;
     }
-    func_020dae08(task);
+    EndRoomSelectTask_020dae08(task);
     GameObject* leader = gameState->GetUnknownGameObject();
     EnablePlayerControl_020397c0(leader);
     int followCamera = GetFollowCamera_020100f8((char*)gameState);

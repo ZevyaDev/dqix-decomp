@@ -293,7 +293,7 @@ extern "C" Struct_ov004_0215f0c0_5* FindMenuObjectById_ov023_021f6880(void* obje
 extern "C" int func_ov023_021f6f10(Struct_ov004_0215f0c0_5* arg0);
 extern "C" int GetFontForFontSize_02042190(int fontSize);
 extern "C" int func_020420e8(void* arg0, int arg1);
-extern "C" int func_ov004_0215e460(void);
+extern "C" int HasHaloObject_ov004_0215e460(void);
 extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(Struct_ov004_0215f0c0_5* object);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
@@ -502,7 +502,7 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
 #endif
     }
 
-    if (func_ov004_0215e460() != 0) {
+    if (HasHaloObject_ov004_0215e460() != 0) {
         SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x7c, 0x201);
     } else {
         SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x7c, data_ov004_021707ea + 0x1e4);

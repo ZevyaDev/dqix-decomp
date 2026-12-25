@@ -225,7 +225,7 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int abs(int arg0);
 extern "C" void* GetColorFade_020704fc(void);
-extern "C" void func_02070900(Struct_02070900_2* arg0, Struct_02070900* arg1, unsigned int arg2);
+extern "C" void StartColorFadeToColor_02070900(Struct_02070900_2* colorFade, Struct_02070900* color, unsigned int frames);
 extern "C" void UpdateColorFade_020707c8(Struct_020707c8* colorFade);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, char* text, int arg2);
@@ -453,7 +453,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                 Struct_ov017_021b790c_8 color;
                 __clear(&color, sizeof(color));
                 SetMainBrightness((GameResources*)gameResources, 0, 1);
-                func_02070900((Struct_02070900_2*)colorFade, (Struct_02070900*)&color, 0);
+                StartColorFadeToColor_02070900((Struct_02070900_2*)colorFade, (Struct_02070900*)&color, 0);
                 UpdateColorFade_020707c8((Struct_020707c8*)colorFade);
 #if defined(jpn)
                 StartMessage_0204500c(messageWindow, var34, 0);

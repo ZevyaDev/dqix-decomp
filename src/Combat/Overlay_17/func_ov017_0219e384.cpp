@@ -334,9 +334,9 @@ struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void func_ov017_021c4854(Zone3D* arg0, int arg1, int arg2, int* arg3, int arg4, int arg5);
-extern "C" int func_02039790(void* arg0, int arg1);
+extern "C" int TestPartyMemberFlags_02039790(void* partyMember, int flagMask);
 extern "C" void func_ov017_021bd4d0(void* arg0, unsigned char arg1, int arg2, int arg3);
-extern "C" void func_ov017_021ce400(unsigned char arg0, int arg1);
+extern "C" void SendNPCCompanion_ov017_021ce400(unsigned char npcCompanionKind, int zoneId);
 extern "C" void* GetFieldItemSpots_0208e0a8(void);
 extern "C" void LoadFieldItemSpots_0208e520(void* itemSpots, void* mapShortName);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
@@ -694,14 +694,14 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				int i;
 				for (i = 0; i < 4; i++) {
 					void* member = gameState->GetPartyMemberByIndex(i);
-					if (member != 0 && func_02039790(member, 0x20) != 0) {
+					if (member != 0 && TestPartyMemberFlags_02039790(member, 0x20) != 0) {
 						func_ov017_021bd4d0(eventTask, i, 0, 1);
 					}
 				}
 			}
 		}
 		if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && party->npcCompanionKind_f7d_ != 0) {
-			func_ov017_021ce400(party->npcCompanionKind_f7d_, zone->currentZoneID_);
+			SendNPCCompanion_ov017_021ce400(party->npcCompanionKind_f7d_, zone->currentZoneID_);
 		}
 		return;
 	}

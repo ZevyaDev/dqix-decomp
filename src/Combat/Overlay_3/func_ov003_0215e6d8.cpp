@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-struct Struct_ov003_0215e6d8 { int unknown_0_; short unknown_4_; short unknown_6_; int unknown_8_; short unknown_c_; short unknown_e_; };
+struct Struct_ov003_0215e6d8 { int pKeys_0_; short keyCapacity_4_; short keyCount_6_; int pKeyGrids_8_; short keyGridCapacity_c_; short keyGridCount_e_; };
 
-// USA: func_ov003_0215e6d8
-extern "C" ARM void func_ov003_0215e6d8(Struct_ov003_0215e6d8* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
-    arg0->unknown_6_ = 0;
-    arg0->unknown_8_ = 0;
-    arg0->unknown_c_ = 0;
-    arg0->unknown_e_ = 0;
+// USA: InitKeyList_ov003_0215e6d8
+extern "C" ARM void InitKeyList_ov003_0215e6d8(Struct_ov003_0215e6d8* keyList) {
+    keyList->pKeys_0_ = 0;
+    keyList->keyCapacity_4_ = 0;
+    keyList->keyCount_6_ = 0;
+    keyList->pKeyGrids_8_ = 0;
+    keyList->keyGridCapacity_c_ = 0;
+    keyList->keyGridCount_e_ = 0;
 }

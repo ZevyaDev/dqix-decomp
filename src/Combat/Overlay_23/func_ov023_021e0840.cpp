@@ -22,7 +22,7 @@ extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 extern "C" {
-    void func_020df850(void* arg0, void* arg1, int arg2, int arg3, int arg4);
+    void LoadGroupedTextTable_020df850(void* table, void* allocator, int fileData, int fileSize, int groupId);
     void* func_0205ec34(void);
     int ParseDecimal_02005a94(signed char* string);
     void InitTextWindow_0204c684(void* textWindow);
@@ -83,7 +83,7 @@ extern "C" ARM int LoadItemInfoPanelPlaces_ov023_021e0840(void* panel) {
     ((class SafeAllocator*)(panelBytes + 0x28))->Reset();
 
     int itemId = *(short*)((char*)*(void**)(panelBytes + 0x4c) + 0x18);
-    func_020df850(panelBytes + 0x6c, panelBytes + 0x28, placeFile, placeFileSize, itemId);
+    LoadGroupedTextTable_020df850(panelBytes + 0x6c, panelBytes + 0x28, placeFile, placeFileSize, itemId);
 
     struct Struct_ov023_021e0840_2* placeGroup = *(struct Struct_ov023_021e0840_2**)(panelBytes + 0x74);
     if (placeGroup) {

@@ -31,7 +31,7 @@ extern "C" int IsEventTaskActive_ov017_021bd3a4(struct Struct_ov017_0218e674* ev
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" int GetFollowLineIndex_02039874(void* object);
-extern "C" void func_ov017_02193428(void* arg0, void* arg1);
+extern "C" void UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(void* object, void* isWallAttributeUpdateEnabled);
 extern "C" void UpdatePartyMemberBase_02052ae8(struct Struct_02037d88_11* partyMember);
 extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char* gameResources);
 
@@ -84,7 +84,7 @@ extern "C" ARM void MoveFieldPartyMembers_ov017_0218e674(unsigned char* gameReso
             GetFollowedObjectIndex_02039860(otherMember) >= 0) {
             isMemberMoved[i] = 1;
             UpdateFieldPartyMember_02037d88(otherMember);
-            func_ov017_02193428(otherMember, NULL);
+            UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(otherMember, NULL);
         } else if (GetFollowLineIndex_02039874(otherMember) != 0) {
             UpdateFieldPartyMember_02037d88(otherMember);
         } else {

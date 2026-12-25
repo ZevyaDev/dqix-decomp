@@ -4,16 +4,16 @@ typedef void* (*Type_ov031_022128fc)(unsigned int, unsigned int);
 typedef void (*Type_ov031_022128fc_2)(void*);
 struct Struct_ov031_02290da0_2 {
     int unknown_0_;
-    int unknown_4_;
+    int hasAccessPointInfo_4_;
     void* pToken_8_;
-    Type_ov031_022128fc unknown_c_;
+    Type_ov031_022128fc pAllocate_c_;
     void* pURL_10_;
-    int unknown_14_;
-    void* unknown_18_;
-    int unknown_1c_;
-    Type_ov031_022128fc_2 unknown_20_;
-    int unknown_24_;
-    int unknown_28_, unknown_2c_, unknown_30_;
+    int isInitialized_14_;
+    void* pResultCallback_18_;
+    int errorCode_1c_;
+    Type_ov031_022128fc_2 pFree_20_;
+    int requestId_24_;
+    int pFirstAttribute_28_, pSecondAttribute_2c_, pThirdAttribute_30_;
 };
 extern Struct_ov031_02290da0_2 data_ov031_02290da0;
 extern unsigned char data_ov031_02290de0[], data_ov031_02290dd4[], data_ov031_02290e0c[], data_ov031_02290df4[];
@@ -28,42 +28,42 @@ extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc, Type_ov031_022128fc_2, i
 extern "C" int func_ov031_0223e8d4(void*);
 extern "C" void func_ov031_0223fa08();
 
-// USA: func_ov031_0223e6c0
-extern "C" ARM int func_ov031_0223e6c0(Type_ov031_022128fc arg0, Type_ov031_022128fc_2 arg1, const char* arg2, const char* arg3, const void* arg4, const void* arg5, void* arg6) {
-    data_ov031_02290da0.unknown_c_ = arg0;
-    data_ov031_02290da0.unknown_20_ = arg1;
-    data_ov031_02290da0.unknown_18_ = arg6;
-    data_ov031_02290da0.unknown_1c_ = 0;
-    data_ov031_02290da0.unknown_28_ = 0;
-    data_ov031_02290da0.unknown_2c_ = 0;
-    data_ov031_02290da0.unknown_30_ = 0;
-    data_ov031_02290da0.unknown_4_ = 0;
-    data_ov031_02290da0.unknown_24_ = -1;
+// USA: InitializeDownloadClient_ov031_0223e6c0
+extern "C" ARM int InitializeDownloadClient_ov031_0223e6c0(Type_ov031_022128fc allocate, Type_ov031_022128fc_2 freeMemory, const char* url, const char* token, const void* gameCode, const void* password, void* resultCallback) {
+    data_ov031_02290da0.pAllocate_c_ = allocate;
+    data_ov031_02290da0.pFree_20_ = freeMemory;
+    data_ov031_02290da0.pResultCallback_18_ = resultCallback;
+    data_ov031_02290da0.errorCode_1c_ = 0;
+    data_ov031_02290da0.pFirstAttribute_28_ = 0;
+    data_ov031_02290da0.pSecondAttribute_2c_ = 0;
+    data_ov031_02290da0.pThirdAttribute_30_ = 0;
+    data_ov031_02290da0.hasAccessPointInfo_4_ = 0;
+    data_ov031_02290da0.requestId_24_ = -1;
     data_ov031_02290da0.pToken_8_ = 0;
     data_ov031_02290da0.pURL_10_ = 0;
     func_ov031_0223fae8(data_ov031_02290de0);
     func_ov031_0223ea60(data_ov031_02290e28);
-    if ((data_ov031_02290da0.pURL_10_ = func_ov031_0223e674(arg2)) &&
-        (data_ov031_02290da0.pToken_8_ = func_ov031_0223e674(arg3))) {
-        int var0 = EncodeBase64_ov031_0223e454(data_ov031_02290dd4, arg4, 4);
-        data_ov031_02290dd4[var0] = 0;
-        var0 = EncodeBase64_ov031_0223e454(data_ov031_02290e0c, arg5, 16);
-        data_ov031_02290e0c[var0] = 0;
+    if ((data_ov031_02290da0.pURL_10_ = func_ov031_0223e674(url)) &&
+        (data_ov031_02290da0.pToken_8_ = func_ov031_0223e674(token))) {
+        int encodedLength = EncodeBase64_ov031_0223e454(data_ov031_02290dd4, gameCode, 4);
+        data_ov031_02290dd4[encodedLength] = 0;
+        encodedLength = EncodeBase64_ov031_0223e454(data_ov031_02290e0c, password, 16);
+        data_ov031_02290e0c[encodedLength] = 0;
         if (func_ov031_0223fa34() && func_ov031_0223f9f0()) {
-            if (func_ov031_0223fcd4(arg0, arg1, 10)) {
-                data_ov031_02290da0.unknown_4_ = func_ov031_0223e8d4(data_ov031_02290df4);
-                data_ov031_02290da0.unknown_14_ = 1;
+            if (func_ov031_0223fcd4(allocate, freeMemory, 10)) {
+                data_ov031_02290da0.hasAccessPointInfo_4_ = func_ov031_0223e8d4(data_ov031_02290df4);
+                data_ov031_02290da0.isInitialized_14_ = 1;
                 return 1;
             }
             func_ov031_0223fa08();
         }
-        data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pToken_8_);
-        data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pURL_10_);
-        data_ov031_02290da0.unknown_1c_ = 8;
+        data_ov031_02290da0.pFree_20_(data_ov031_02290da0.pToken_8_);
+        data_ov031_02290da0.pFree_20_(data_ov031_02290da0.pURL_10_);
+        data_ov031_02290da0.errorCode_1c_ = 8;
         return 0;
     }
-    if (data_ov031_02290da0.pToken_8_) data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pToken_8_);
-    if (data_ov031_02290da0.pURL_10_) data_ov031_02290da0.unknown_20_(data_ov031_02290da0.pURL_10_);
-    data_ov031_02290da0.unknown_1c_ = 1;
+    if (data_ov031_02290da0.pToken_8_) data_ov031_02290da0.pFree_20_(data_ov031_02290da0.pToken_8_);
+    if (data_ov031_02290da0.pURL_10_) data_ov031_02290da0.pFree_20_(data_ov031_02290da0.pURL_10_);
+    data_ov031_02290da0.errorCode_1c_ = 1;
     return 0;
 }

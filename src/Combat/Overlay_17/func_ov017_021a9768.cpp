@@ -30,7 +30,7 @@ extern "C" void InitBattleRecordsDialog_ov008_02188f5c(void* battleRecordsDialog
 extern "C" void func_ov008_02189284(Struct_ov008_02189284* arg0, SafeAllocator* arg1);
 extern "C" unsigned char func_ov008_0218936c(Struct_ov008_0218936c* arg0, unsigned int arg1);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
-extern "C" void func_ov008_0218b240(void* arg0);
+extern "C" void ForceCloseBattleRecordsDialog_ov008_0218b240(void* battleRecordsDialog);
 extern "C" void func_ov008_021894b8(void* arg0);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern char gMainHeap_02114e20;
@@ -104,7 +104,7 @@ extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_02
             task->step_8_++;
         }
         if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0)) {
-            func_ov008_0218b240(task->pBattleRecordsDialog_20_);
+            ForceCloseBattleRecordsDialog_ov008_0218b240(task->pBattleRecordsDialog_20_);
         }
         int isPlayerIndex = 0;
         if (task->protagonistObjectIndex_24_ >= 0 && task->protagonistObjectIndex_24_ <= 3) {
@@ -116,7 +116,7 @@ extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_02
         if (gameState->GetGameObjectByIndex(task->protagonistObjectIndex_24_) != NULL && !IsLocalWirelessPlayerDisconnected_0202c578(wireless, task->protagonistObjectIndex_24_)) {
             return;
         }
-        func_ov008_0218b240(task->pBattleRecordsDialog_20_);
+        ForceCloseBattleRecordsDialog_ov008_0218b240(task->pBattleRecordsDialog_20_);
         return;
     }
     if (task->step_8_ == 2) {

@@ -23,7 +23,7 @@ extern "C" int GetPartyLeaderObjectIndex_02039888(void*); extern "C" void ClearF
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*,int); extern "C" int GetLeaderObjectIndex_020546a8(void*);
 extern "C" unsigned short* GetZone3D_02012fe4(); extern "C" void ResetFollowTrail_02039d24(unsigned char*);
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2*,int,int,int); extern "C" void SetFacingInstantly_02033874(Struct_02033834*,int); extern "C" void SetMotion_02033b88(Struct_02010604*,int);
-extern "C" void func_ov017_02193428(void*,void*); extern "C" void InvalidatePartyMapIcon_02026bc8(unsigned char*,int);
+extern "C" void UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(void*,void*); extern "C" void InvalidatePartyMapIcon_02026bc8(unsigned char*,int);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void ActivateZoneForMember_ov017_0219dc90(GameResources*,int,int,int,int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(); extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*,int);
@@ -31,8 +31,8 @@ extern "C" void func_ov017_021c8f3c(int,int); extern "C" void __clear(void*,int)
 extern "C" void SendFieldMonsterState_ov017_021c95ec(int,int,int,int,int,Struct_ov017_021c48f0_3,int,int,int);
 extern "C" void func_ov017_021c9168(int,int,int,int,Struct_ov017_021c48f0_3,Struct_ov017_021c48f0_3,int);
 extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int,int,int,Struct_ov017_021c48f0_3,int,int,int);
-extern "C" int IsNotLocalWirelessGuest_0202c508(void*); extern "C" void func_ov017_021ce400(int,int);
-extern "C" int func_02039790(void*,int); extern "C" void func_ov017_021bd4d0(void*,int,int,int); extern "C" void SendPartyPositions_ov017_021c3e18(unsigned char);
+extern "C" int IsNotLocalWirelessGuest_0202c508(void*); extern "C" void SendNPCCompanion_ov017_021ce400(int,int);
+extern "C" int TestPartyMemberFlags_02039790(void*,int); extern "C" void func_ov017_021bd4d0(void*,int,int,int); extern "C" void SendPartyPositions_ov017_021c3e18(unsigned char);
 
 // USA: HandleZoneArrivalPacket_ov017_021c48f0
 extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObjectIndex,Struct_ov017_021c48f0_5* packet,GameState* gameState,GameResources* gameResources,LocalWireless_0202c1a4* wireless) {
@@ -70,7 +70,7 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
                 SetFacingInstantly_02033874((Struct_02033834*)members[i],0x4b66);
             }
             member->obj3D_.EnableFlag(0x4000000);
-            if(eventTask->isRunning_3_==0) func_ov017_02193428(member,0);
+            if(eventTask->isRunning_3_==0) UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(member,0);
             InvalidatePartyMapIcon_02026bc8(((Struct_ov017_021c48f0_2*)gameResources)->pSubScreenDisplay_36d0_,member->obj3D_.unknown_4_);
         }
     }
@@ -105,7 +105,7 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
         }
     }
     Struct_ov017_021c48f0* party=(Struct_ov017_021c48f0*)GetParty_02010828(gameState);
-    if(IsNotLocalWirelessGuest_0202c508(wireless) && party->npcCompanionKind_f7d_!=0) func_ov017_021ce400(party->npcCompanionKind_f7d_,*GetZone3D_02012fe4());
-    if(gameState->GetPartyMemberByIndex(leaderObjectIndex)!=NULL && func_02039790(gameState->GetPartyMemberByIndex(leaderObjectIndex),0x20)) func_ov017_021bd4d0(eventTask,(unsigned char)leaderObjectIndex,0,1);
+    if(IsNotLocalWirelessGuest_0202c508(wireless) && party->npcCompanionKind_f7d_!=0) SendNPCCompanion_ov017_021ce400(party->npcCompanionKind_f7d_,*GetZone3D_02012fe4());
+    if(gameState->GetPartyMemberByIndex(leaderObjectIndex)!=NULL && TestPartyMemberFlags_02039790(gameState->GetPartyMemberByIndex(leaderObjectIndex),0x20)) func_ov017_021bd4d0(eventTask,(unsigned char)leaderObjectIndex,0,1);
     if(zoneId==*GetZone3D_02012fe4()) SendPartyPositions_ov017_021c3e18(0);
 }

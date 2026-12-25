@@ -20,7 +20,7 @@ struct Struct_ov000_0215fef0;
 extern "C" int func_ov025_021deda0(struct Struct_ov025_021ded50* arg0, struct Struct_ov025_021ded50_2* arg1);
 extern "C" void InitBattleAction_ov000_02160030(void* action);
 extern "C" void func_ov000_0215fe64(void* arg0);
-extern "C" void func_ov000_0215fef0(struct Struct_ov000_0215fef0* arg0);
+extern "C" void InitActionTarget_ov000_0215fef0(struct Struct_ov000_0215fef0* target);
 
 struct Struct_ov025_021dee20_2 {
     unsigned short unknown_0_;
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov025_021dee20(void* arg0) {
     if (!var6) {
         return;
     }
-    func_ov000_0215fef0((struct Struct_ov000_0215fef0*)var6);
+    InitActionTarget_ov000_0215fef0((struct Struct_ov000_0215fef0*)var6);
     ((struct Struct_ov025_021dee20*)var6)->unknown_20_ = 0;
     ((struct Struct_ov025_021dee20*)var2->unknown_14_)->unknown_e_ = var0.unknown_0_;
     var2->unknown_18_ = var0.unknown_4_;

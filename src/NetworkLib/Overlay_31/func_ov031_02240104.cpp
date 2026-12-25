@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov031_02240310(void);
+extern "C" void* LockHTTPRequestQueue_ov031_02240310(void);
 extern "C" int func_ov031_022403f4(void);
-extern "C" void func_ov031_02240324(void);
+extern "C" void UnlockHTTPRequestQueue_ov031_02240324(void);
 extern "C" ARM int func_ov031_02240104(void* arg0);
 
 struct Struct_ov031_02240ee8 {
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov031_02240ee8(Struct_ov031_02240ee8* arg0) {
         data_ov031_02290fc0 = var0;
         return var0 - 0xc;
     }
-    func_ov031_02240310();
+    LockHTTPRequestQueue_ov031_02240310();
     int var1 = func_ov031_02240104(arg0);
     if (var1 >= 0) {
         arg0->unknown_0_ = 1;
@@ -36,6 +36,6 @@ extern "C" ARM int func_ov031_02240ee8(Struct_ov031_02240ee8* arg0) {
     } else {
         data_ov031_02290fc0 = 1;
     }
-    func_ov031_02240324();
+    UnlockHTTPRequestQueue_ov031_02240324();
     return var1;
 }

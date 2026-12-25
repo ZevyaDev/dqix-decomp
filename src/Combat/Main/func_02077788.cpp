@@ -27,7 +27,7 @@ struct Struct_02077788 {
 extern "C" void* func_0202ae18(void);
 extern "C" Vector3fix func_020341e0(void* arg0);
 extern "C" int func_020322c0(int arg0, int* arg1, int arg2);
-extern "C" void func_020794f8(void* arg0, int arg1, int arg2);
+extern "C" void SendFieldMonsterIdleState_020794f8(void* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 struct LocalWireless_0202c1a4;
 struct Struct_02033f44;
@@ -74,7 +74,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
         SetFieldMonsterState_02076ccc(monster, 1);
         monster->searchWaitTime_154_ = 0;
         if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-            func_020794f8(monster, 0, 0);
+            SendFieldMonsterIdleState_020794f8(monster, 0, 0);
         }
         return;
     }
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
             monster->searchWaitTime_154_ = 0;
             monster->hasReachedOrLostTarget_17b_ = 1;
             if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-                func_020794f8(monster, 1, 0);
+                SendFieldMonsterIdleState_020794f8(monster, 1, 0);
             }
             return;
         }
@@ -110,7 +110,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
         SetFieldMonsterState_02076ccc(monster, 1);
         monster->searchWaitTime_154_ = 0;
         if (IsLocalWirelessOn_0202b7d8((int*)wireless) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless) == 0) {
-            func_020794f8(monster, 0, 0);
+            SendFieldMonsterIdleState_020794f8(monster, 0, 0);
         }
     }
 }

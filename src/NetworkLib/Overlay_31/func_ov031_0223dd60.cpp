@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0223dd60
-extern "C" ARM int func_ov031_0223dd60(unsigned short* arg0, unsigned char* arg1, int arg2) {
-	int var0 = arg2 - 1;
-	int var1 = 0;
-	if (var0 > 0) {
+// USA: WidenTextTo16Bit_ov031_0223dd60
+extern "C" ARM int WidenTextTo16Bit_ov031_0223dd60(unsigned short* outText, unsigned char* sourceText, int capacity) {
+	int lengthLimit = capacity - 1;
+	int length = 0;
+	if (lengthLimit > 0) {
 		do {
-			unsigned char var2 = arg1[var1];
-			if (var2 == 0) break;
-			arg0[var1] = var2;
-			var1++;
-		} while (var1 < var0);
+			unsigned char character = sourceText[length];
+			if (character == 0) break;
+			outText[length] = character;
+			length++;
+		} while (length < lengthLimit);
 	}
-	arg0[var1] = 0;
-	return var1;
+	outText[length] = 0;
+	return length;
 }

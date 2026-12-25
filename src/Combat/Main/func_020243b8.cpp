@@ -3,20 +3,20 @@
 
 struct Struct_020243b8;
 
-// USA: func_020243b8
-extern "C" ARM int func_020243b8(void* arg0, int arg1) {
-    if (arg1 < 0) {
+// USA: IsMarkerMemberVisible_020243b8
+extern "C" ARM int IsMarkerMemberVisible_020243b8(void* subScreenDisplay, int memberIndex) {
+    if (memberIndex < 0) {
         return 1;
     }
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
-    if (var0 == NULL) {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (partyMember == NULL) {
         return 1;
     }
-    if (((Object3D*)((struct Struct_020243b8*)var0))->GetInheritedAlpha() == 0) {
+    if (((Object3D*)((struct Struct_020243b8*)partyMember))->GetInheritedAlpha() == 0) {
         return 0;
     }
-    if (((Object3D*)((unsigned char*)var0))->GetAlphaScaleFactor() == 0) {
+    if (((Object3D*)((unsigned char*)partyMember))->GetAlphaScaleFactor() == 0) {
         return 0;
     }
-    return ((Object3D*)((unsigned char*)var0))->IsVisible() != 0;
+    return ((Object3D*)((unsigned char*)partyMember))->IsVisible() != 0;
 }

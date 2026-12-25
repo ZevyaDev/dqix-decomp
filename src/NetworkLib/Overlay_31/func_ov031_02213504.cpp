@@ -4,7 +4,7 @@ extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" ARM void func_ov031_02215778(int arg0, void* arg1);
-extern "C" void* func_ov031_0220f084(int arg0);
+extern "C" void* GetAccessPointSSID_ov031_0220f084(int outSSIDLength);
 
 struct Struct_ov031_02213504 {
 	unsigned char unknown_0_[0x17];
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov031_02213504(unsigned int arg0) {
 
 	var0 = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;
 	var0->unknown_17_ = var1;
-	void* var2 = func_ov031_0220f084(0);
+	void* var2 = GetAccessPointSSID_ov031_0220f084(0);
 	if (var2 != NULL) {
 		InvalidateDataCacheRange(var2, 0x20);
 		var0 = gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_;

@@ -32,7 +32,7 @@ struct Struct_ov031_0224c980_15 {
 };
 extern Struct_ov031_0224c980_15 gIPStack_ov031_0224c980;
 extern unsigned short gMACAddress_ov031_0224ce68[3];
-extern "C" int func_ov031_02203b1c();
+extern "C" int GetReceivedLength_ov031_02203b1c();
 extern "C" void YieldCurrentContext_ov031_02200264();
 extern "C" int GetReceivedBytes_ov031_0220357c(unsigned int *);
 extern "C" int func_ov031_02200824(unsigned short *, unsigned short *);
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov031_02204368(int arg0, int arg1) {
     int var1 = (int)(GetCurrentTimestamp() >> 16);
     int var2 = 0;
     while (gIPStack_ov031_0224c980.unknown_48_() != 0 && var2 == 0 && (int)(GetCurrentTimestamp() >> 16) - var1 < var0) {
-        if (!func_ov031_02203b1c()) {
+        if (!GetReceivedLength_ov031_02203b1c()) {
             YieldCurrentContext_ov031_02200264();
             continue;
         }

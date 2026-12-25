@@ -13,7 +13,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void);
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void StartJoinedBattle_0207dcf0(int battleId);
-extern "C" void func_ov017_021c9c64(int arg0, int arg1);
+extern "C" void EndBattleAndNotifyPlayers_ov017_021c9c64(int battleId, int isFieldMonsterKept);
 
 struct Struct_0207d798 {
     unsigned short unknown_0_;
@@ -44,7 +44,7 @@ extern "C" ARM void func_0207dba8(struct Struct_0207d798* arg0) {
             } else {
                 int var8 = (memcmp(var1->unknown_8_, &gNoMemberJoinFlags_020e8a4c, 4) == 0);
                 if (var8) {
-                    func_ov017_021c9c64(var7, 0);
+                    EndBattleAndNotifyPlayers_ov017_021c9c64(var7, 0);
                     ResetBattleJoinRecord_0207d7c0(var1);
                 }
             }

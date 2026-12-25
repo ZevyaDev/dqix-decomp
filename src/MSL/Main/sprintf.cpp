@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_02003c80(char* arg0, int arg1, const char* arg2, void* arg3);
+extern "C" int FormatArgumentListToBuffer_02003c80(char* buffer, int bufferSize, const char* format, void* formatArgs);
 
 // KEEP-NAME: the ROM symbol is the C library name, not a func_ tag.
 // USA: func_02003ce8
@@ -8,5 +8,5 @@ extern "C" int func_02003c80(char* arg0, int arg1, const char* arg2, void* arg3)
 // word past the (word-aligned) address of `fmt`, which is what the ROM computes.
 extern "C" ARM int sprintf(char* arg0, const char* arg1, ...) {
     const char** var0 = (const char**)((unsigned int)&arg1 & ~3u);
-    return func_02003c80(arg0, -1, arg1, (void*)(var0 + 1));
+    return FormatArgumentListToBuffer_02003c80(arg0, -1, arg1, (void*)(var0 + 1));
 }

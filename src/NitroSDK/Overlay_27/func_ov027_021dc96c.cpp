@@ -3,7 +3,7 @@
 extern "C" unsigned int func_ov027_021dcee8(unsigned int arg0);
 extern "C" int StartWirelessDriver_020d4f7c(int wirelessDriver, int callback, int dmaChannel);
 extern "C" void* SetWirelessNotificationCallback_020d472c(void* callback);
-extern "C" void func_ov027_021db490(void);
+extern "C" void BeginMultibootWirelessSetup_ov027_021db490(void);
 
 struct Struct_ov027_021e33e0_8 {
     unsigned short dmaChannel_0_;
@@ -38,6 +38,6 @@ extern "C" ARM int func_ov027_021dc96c(void) {
     void* var2 = *(void**)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x508);
     SetWirelessNotificationCallback_020d472c(var2);
     gMultibootWireless_ov027_021e33e0.pWirelessWork_8_[0x50d] = 1;
-    func_ov027_021db490();
+    BeginMultibootWirelessSetup_ov027_021db490();
     return 0;
 }

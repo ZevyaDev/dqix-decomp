@@ -4,7 +4,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void UpdateKeyControlledCamera_020a2d14(void* camera);
-extern "C" void func_0204a4ac(void* arg0);
+extern "C" void UpdateBoneCameraTracking_0204a4ac(void* camera);
 extern "C" void SetCameraOrbitFromEye_0202eab8(void* camera);
 int fix32ReduceAngle0To2Pi(int angle);
 
@@ -57,7 +57,7 @@ extern "C" ARM void UpdateBoneCamera_0204a170(struct Struct_0204a170_3* camera) 
 
     UpdateKeyControlledCamera_020a2d14(camera);
     if (GetKeyControlledCameraMode_020a3570((struct Struct_0204a170*)camera) != 0) return;
-    func_0204a4ac(camera);
+    UpdateBoneCameraTracking_0204a4ac(camera);
 
     const Vector3fix& objectScale = ((Object3D*)camera->pTrackedObject_21c_)->GetScale();
     ((Object3D*)camera->pTrackedObject_21c_)->MaybeUpdateBonePositions();

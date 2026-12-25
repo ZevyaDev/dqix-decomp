@@ -99,7 +99,7 @@ extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(unsigned char* combatant, int battleState);
 struct Struct_02048850;
 struct Struct_02048850_2;
-extern "C" void func_02048850(Struct_02048850*, Struct_02048850_2*);
+extern "C" void SetEnemyMonsterData_02048850(Struct_02048850*, Struct_02048850_2*);
 extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
 struct Struct_02010604;
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
@@ -431,7 +431,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                             InitEnemy_02048614(shownEnemy);
                             *(short*)(shownEnemy + 4) = objectIndex;
                             SetCombatantBattleState_02049c88(shownEnemy, battleState);
-                            func_02048850((Struct_02048850*)shownEnemy, (Struct_02048850_2*)previousMonsterData);
+                            SetEnemyMonsterData_02048850((Struct_02048850*)shownEnemy, (Struct_02048850_2*)previousMonsterData);
                             CloneEnemyObject_02048588(sourceObject, shownEnemy);
                             *(int*)(shownEnemy + 0x138) = currentStats;
                             ((Object3D*)shownEnemy)->SetField06(*(unsigned short*)(battleScene + Enum_ov023_021f2e6c_3784));

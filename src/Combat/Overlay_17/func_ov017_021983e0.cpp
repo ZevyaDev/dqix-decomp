@@ -19,7 +19,7 @@ extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char* zoneFeatures,
 extern "C" int IsInsideZoneFeature_02094b9c(void* feature, void* position);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
-extern "C" void func_ov017_0218da48(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void ScaleLeaderSpeedByInputDirection_ov017_0218da48(void* gameResources, int angle, int speedScale, int dotThreshold, unsigned char isInputIgnored);
 struct Struct_ov009_0218aa28 { int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" short GetAngleToTarget_ov017_021a4700(struct Struct_ov009_0218aa28* position, int facing, struct Struct_ov009_0218aa28* targetPosition);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(void* gameResources, void* candidate);
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov017_021983e0(unsigned char* arg0) {
             while (var4 != NULL) {
                 if (IsInsideZoneFeature_02094b9c(var4, &var3) != 0) {
                     int var5 = (short)fix32ReduceAngle0To2Pi(var4->unknown_20_ + 0x3244);
-                    func_ov017_0218da48(arg0, var5, 0xccc, 0x800 - 0xccc, 0);
+                    ScaleLeaderSpeedByInputDirection_ov017_0218da48(arg0, var5, 0xccc, 0x800 - 0xccc, 0);
                     struct Struct_ov017_021983e0 var6;
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var6);
                     var6.unknown_0_ = 7;

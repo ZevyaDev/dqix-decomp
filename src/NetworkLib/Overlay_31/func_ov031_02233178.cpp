@@ -7,7 +7,7 @@ struct Struct_ov031_02290cc0_10 { unsigned char cursorIndex_0_; unsigned char un
 extern Struct_ov031_02249064 gConnectionListPaletteNumbers_ov031_02249064;
 extern Struct_ov031_02290cc0_10 gConnectionListPage_ov031_02290cc0;
 extern "C" void QueueMainBGPaletteCopy_ov031_02234ff8(void*, int, int);
-extern "C" int func_ov031_0223607c(int);
+extern "C" int GetConnectionSetupMethod_ov031_0223607c(int);
 extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void*, int, int, int);
 
 // USA: func_ov031_02233178
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov031_02233178() {
     int var3 = var2[gConnectionListPage_ov031_02290cc0.cursorIndex_0_];
     QueueMainBGPaletteCopy_ov031_02234ff8(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_0_, var3, var3);
     if (gConnectionListPage_ov031_02290cc0.cursorIndex_0_ == 3) return;
-    int var4 = func_ov031_0223607c(gConnectionListPage_ov031_02290cc0.cursorIndex_0_);
+    int var4 = GetConnectionSetupMethod_ov031_0223607c(gConnectionListPage_ov031_02290cc0.cursorIndex_0_);
     if (var4 > 2) var4 = 3;
     SetSpriteModeAndPalette_ov031_0223bb58(gConnectionListPage_ov031_02290cc0.pWork_4_->unknown_4_[gConnectionListPage_ov031_02290cc0.cursorIndex_0_], -1, 0, var1.unknown_0_[var4]);
 }

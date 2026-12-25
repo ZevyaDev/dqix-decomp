@@ -22,7 +22,7 @@ extern "C" int GetPartyOrder_020114ec(char *gameState, void *outPartyOrder);
 extern "C" void SpendMP_02048350(struct PartyMember_02048350_2 *member, int mpCost);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
-extern "C" void func_ov002_02157ce0(char *arg0);
+extern "C" void InitFieldActionRequest_ov002_02157ce0(char *request);
 extern "C" void ResetActionContext_ov002_021536e0(void *actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void *actionContext, void *request, int arg2);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
@@ -88,8 +88,8 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
         menu->unknown_1c2a_ = 0x232b;
         int castResult   = 0;
         if (menu->unknown_1c26_ == 0x22) {
-            func_ov002_02157ce0((char *) &partyRequest);
-            func_ov002_02157ce0((char *) &partyRequest);
+            InitFieldActionRequest_ov002_02157ce0((char *) &partyRequest);
+            InitFieldActionRequest_ov002_02157ce0((char *) &partyRequest);
             struct Struct_ov002_021594e8_3 *partyActionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->unknown_1c26_);
             if (partyActionData != NULL) {
                 __clear(partyOrder, 4);
@@ -110,8 +110,8 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
             struct Struct_ov002_021594e8_3 *targetActionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->unknown_1c26_);
             if (targetActionData != NULL && (targetActionData->usableContexts_9_2_ & 1)) {
                 func_ov016_0218b5c0(castResult, -1);
-                func_ov002_02157ce0((char *) &targetRequest);
-                func_ov002_02157ce0((char *) &targetRequest);
+                InitFieldActionRequest_ov002_02157ce0((char *) &targetRequest);
+                InitFieldActionRequest_ov002_02157ce0((char *) &targetRequest);
                 targetRequest.actionId_0_     = menu->unknown_1c26_;
                 targetRequest.casterIndex_2_  = casterIndex;
                 targetRequest.targetCount_3_  = 1;

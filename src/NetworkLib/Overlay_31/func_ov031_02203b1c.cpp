@@ -3,31 +3,31 @@
 
 extern "C" int func_ov031_0220a800(char* arg0);
 
-// USA: func_ov031_02203b1c
-extern "C" ARM int func_ov031_02203b1c(void) {
-	char* var0 = (char*)gContextScheduler_02111304.activeContext->unknown_A4;
-	if (var0 == NULL) {
+// USA: GetReceivedLength_ov031_02203b1c
+extern "C" ARM int GetReceivedLength_ov031_02203b1c(void) {
+	char* connection = (char*)gContextScheduler_02111304.activeContext->unknown_A4;
+	if (connection == NULL) {
 		goto ret_zero;
 	}
-	if (*(unsigned char*)(var0 + 9) != 0) {
-		return func_ov031_0220a800(var0);
+	if (*(unsigned char*)(connection + 9) != 0) {
+		return func_ov031_0220a800(connection);
 	}
 	{
-		int var1 = *(int*)(var0 + 0x44);
-		if (var1 != 0) {
+		int receivedLength = *(int*)(connection + 0x44);
+		if (receivedLength != 0) {
 			goto ret_f44;
 		}
-		if (*(unsigned char*)(var0 + 8) == 4) {
+		if (*(unsigned char*)(connection + 8) == 4) {
 			goto ret_f44;
 		}
 		{
-			unsigned char var2 = (unsigned char)(*(unsigned char*)(var0 + 8) + 0xf6);
-			if (var2 > 1) {
+			unsigned char stateOffset = (unsigned char)(*(unsigned char*)(connection + 8) + 0xf6);
+			if (stateOffset > 1) {
 				goto ret_neg1;
 			}
 		}
 	ret_f44:
-		return var1;
+		return receivedLength;
 	}
 ret_neg1:
 	return -1;

@@ -48,32 +48,32 @@ extern "C" unsigned char PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* m
 
 extern "C" char gSoundEffectManager_02108760[];
 
-// USA: func_ov006_021595b4
-extern "C" ARM int func_ov006_021595b4(KrakPotMenu_ov006_02157a60* arg0) {
-    short var0 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
-    int var1 = var0 == 0x78 ? 1 : 0;
-    int var2 = var0 == 0x25 ? 1 : 0;
-    if (arg0->unknown_38c_[0] > 1 || arg0->unknown_38c_[1] >= 1) {
-        var1 = (var1 | g_keyManager.TestKeysPressed(0x400)) ? 1 : 0;
-        if (var1) {
-            arg0->pCursorTextId_44_ = 0;
-            arg0->state_38f_ = 7;
-            arg0->step_390_ = 6;
-            DrawIngredientListPage_ov006_0215f4dc(arg0);
-            SetMenuLayoutWindowCursorMark_02081ea4(arg0->unknown_14_, 0x10, 1);
-            arg0->unknown_394_ &= ~0x10;
-            arg0->unknown_394_ |= 0x20;
-            arg0->messageId_37e_ = 0xa;
-            arg0->messageStep_392_ = 0;
+// USA: UpdateKrakPotIngredientListButtons_ov006_021595b4
+extern "C" ARM int UpdateKrakPotIngredientListButtons_ov006_021595b4(KrakPotMenu_ov006_02157a60* menu) {
+    short touchedGroupId = FindTouchedLayoutGroup_ov023_021e29d0(menu->unknown_100_);
+    int isAlchemisePressed = touchedGroupId == 0x78 ? 1 : 0;
+    int isHideIngredientsTouched = touchedGroupId == 0x25 ? 1 : 0;
+    if (menu->unknown_38c_[0] > 1 || menu->unknown_38c_[1] >= 1) {
+        isAlchemisePressed = (isAlchemisePressed | g_keyManager.TestKeysPressed(0x400)) ? 1 : 0;
+        if (isAlchemisePressed) {
+            menu->pCursorTextId_44_ = 0;
+            menu->state_38f_ = 7;
+            menu->step_390_ = 6;
+            DrawIngredientListPage_ov006_0215f4dc(menu);
+            SetMenuLayoutWindowCursorMark_02081ea4(menu->unknown_14_, 0x10, 1);
+            menu->unknown_394_ &= ~0x10;
+            menu->unknown_394_ |= 0x20;
+            menu->messageId_37e_ = 0xa;
+            menu->messageStep_392_ = 0;
             return 1;
         }
     }
-    if (var1)
+    if (isAlchemisePressed)
         return 1;
-    if (arg0->unknown_394_ & 0x10) {
-        if (g_keyManager.TestKeysPressed(0x300) || var2) {
-            Struct_ov006_02154614* var3 = arg0->unknown_10_;
-            SetKrakPotRecipeShown_ov006_021570fc(var3, (var3->flags_1258_ & 0x800) ? 0 : 1);
+    if (menu->unknown_394_ & 0x10) {
+        if (g_keyManager.TestKeysPressed(0x300) || isHideIngredientsTouched) {
+            Struct_ov006_02154614* krakPotMainScreen = menu->unknown_10_;
+            SetKrakPotRecipeShown_ov006_021570fc(krakPotMainScreen, (krakPotMainScreen->flags_1258_ & 0x800) ? 0 : 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             return 1;
         }

@@ -7,9 +7,9 @@ extern unsigned char data_ov031_022493c0[];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int, int);
 extern "C" void* CreateFilledPointerStack_ov031_0223beec(int, int, int);
 extern "C" void* func_ov031_0223beb8(int);
-extern "C" Struct_ov031_02222b0c_5* func_ov031_0223d858();
-extern "C" int func_ov031_0223d918(char*);
-extern "C" int func_ov031_0223d908(char*);
+extern "C" Struct_ov031_02222b0c_5* CreateLinkedList_ov031_0223d858();
+extern "C" int PrependListNode_ov031_0223d918(char*);
+extern "C" int AppendListNode_ov031_0223d908(char*);
 typedef int (*Type_ov031_0223e00c)(Struct_ov031_02222b0c_5*, void*);
 static inline Struct_ov031_0223e00c* inline_ov031_0223e00c(int arg0) {
     return (Struct_ov031_0223e00c*)((char*)gTaskLists_ov031_02290d9c + arg0);
@@ -27,11 +27,11 @@ extern "C" ARM void func_ov031_0223e00c() {
         gTaskLists_ov031_02290d9c[var0].unknown_0_ = CreateFilledPointerStack_ov031_0223beec(*var1, (int)gTaskLists_ov031_02290d9c[var0].unknown_3c_, 20);
         gTaskLists_ov031_02290d9c[var0].unknown_4_ = func_ov031_0223beb8(*var1);
         var1++;
-        gTaskLists_ov031_02290d9c[var0].unknown_8_ = func_ov031_0223d858();
+        gTaskLists_ov031_02290d9c[var0].unknown_8_ = CreateLinkedList_ov031_0223d858();
         gTaskLists_ov031_02290d9c[var0].unknown_1c_ = 0;
         gTaskLists_ov031_02290d9c[var0].unknown_30_ = 255;
-        reinterpret_cast<Type_ov031_0223e00c>(func_ov031_0223d918)(gTaskLists_ov031_02290d9c[var0].unknown_8_, inline_ov031_0223e00c(var2)->unknown_c_);
-        reinterpret_cast<Type_ov031_0223e00c>(func_ov031_0223d908)(gTaskLists_ov031_02290d9c[var0].unknown_8_, inline_ov031_0223e00c(var2)->unknown_20_);
+        reinterpret_cast<Type_ov031_0223e00c>(PrependListNode_ov031_0223d918)(gTaskLists_ov031_02290d9c[var0].unknown_8_, inline_ov031_0223e00c(var2)->unknown_c_);
+        reinterpret_cast<Type_ov031_0223e00c>(AppendListNode_ov031_0223d908)(gTaskLists_ov031_02290d9c[var0].unknown_8_, inline_ov031_0223e00c(var2)->unknown_20_);
         gTaskLists_ov031_02290d9c[var0].unknown_38_ = 1;
         var0++;
         var2 += sizeof(Struct_ov031_0223e00c);

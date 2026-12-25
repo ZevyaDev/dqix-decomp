@@ -5,7 +5,7 @@ struct Struct_ov031_022415e0 {
 	int unknown_4_;
 };
 
-extern "C" void func_ov031_022415c8(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void Memcpy_ov031_022415c8(void* destination, const void* source, unsigned int length);
 extern "C" int func_ov031_022414cc(Struct_ov031_022415e0* arg0, int arg1, void* arg2, int arg3, int arg4);
 extern char data_ov031_02291a04[0x400];
 
@@ -20,7 +20,7 @@ extern "C" ARM int func_ov031_022415e0(Struct_ov031_022415e0* arg0, int arg1, in
 		if (var0 <= var1) {
 			var1 = var0;
 		}
-		func_ov031_022415c8(data_ov031_02291a04 + *arg2, arg3, var1);
+		Memcpy_ov031_022415c8(data_ov031_02291a04 + *arg2, arg3, var1);
 		arg3 += var1;
 		*arg2 += var1;
 		var0 -= var1;

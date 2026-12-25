@@ -16,24 +16,24 @@ struct FontGlyph_020420e8 {
 
 struct Struct_0204166c {
     unsigned char* unknown_0_;
-    unsigned int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
+    unsigned int textureVRAMOffset_4_;
+    int bitmapIndex_8_;
+    int x_c_;
+    int y_10_;
 #if defined(jpn)
-    int unknown_14_;
+    int z_14_;
     union {
         unsigned char unknown_18_[2];
         unsigned short unknown1_18_;
     };
     unsigned char unknown_1a_;
-    unsigned char unknown_16_0_ : 1;
+    unsigned char isUploadPending_16_0_ : 1;
     unsigned char unknown_16_1_ : 1;
     unsigned char unknown_16_2_ : 1;
     unsigned char unknown_1b_3_ : 5;
 #else
-    unsigned short unknown_14_;
-    unsigned char unknown_16_0_ : 1;
+    unsigned short z_14_;
+    unsigned char isUploadPending_16_0_ : 1;
     unsigned char unknown_16_1_ : 1;
     unsigned char unknown_16_2_ : 1;
     unsigned char unknown_16_3_ : 1;

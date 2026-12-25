@@ -1,22 +1,22 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0224046c
-extern "C" ARM signed char func_ov031_0224046c(void* arg0, void** arg1, int* arg2) {
-	if (*arg1 == 0) {
-		if (*arg2 < 0x400) {
-			int var0 = *arg2;
-			*arg2 = var0 + 1;
-			return *((signed char*)arg0 + var0 + 0x20);
+// USA: ReadNextHTTPHeaderByte_ov031_0224046c
+extern "C" ARM signed char ReadNextHTTPHeaderByte_ov031_0224046c(void* response, void** block, int* offset) {
+	if (*block == 0) {
+		if (*offset < 0x400) {
+			int firstBufferOffset = *offset;
+			*offset = firstBufferOffset + 1;
+			return *((signed char*)response + firstBufferOffset + 0x20);
 		}
-		*arg2 = 0;
-		*arg1 = *(void**)((char*)arg0 + 0x1c);
+		*offset = 0;
+		*block = *(void**)((char*)response + 0x1c);
 	} else {
-		if (*arg2 == 0x200) {
-			*arg2 = 0;
-			*arg1 = *(void**)*arg1;
+		if (*offset == 0x200) {
+			*offset = 0;
+			*block = *(void**)*block;
 		}
 	}
-	int var1 = *arg2;
-	*arg2 = var1 + 1;
-	return *((signed char*)*arg1 + var1 + 4);
+	int blockOffset = *offset;
+	*offset = blockOffset + 1;
+	return *((signed char*)*block + blockOffset + 4);
 }

@@ -11,9 +11,9 @@ extern void* volatile data_ov031_0224e588;
 
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" void EndDataTransferConnectRequest_ov031_022103f8(void* state);
-extern "C" int func_ov031_02212598(void);
+extern "C" int UpdateServiceHostRequest_ov031_02212598(void);
 extern "C" int func_ov031_022125bc(void);
-extern "C" int func_ov031_02212524(char* arg0, void* arg1);
+extern "C" int StartServiceHostRequest_ov031_02212524(char* serviceCode, void* serviceInfo);
 void SleepCurrentContext(unsigned int ms);
 
 // USA: func_ov031_0221087c
@@ -28,12 +28,12 @@ extern "C" ARM void func_ov031_0221087c(void) {
 
 	{
 		Struct_ov031_0221087c* var1 = (Struct_ov031_0221087c*)data_ov031_0224e588;
-		if (!func_ov031_02212524((char*)var1 + 0x38, (char*)var1 + 0x44)) return;
+		if (!StartServiceHostRequest_ov031_02212524((char*)var1 + 0x38, (char*)var1 + 0x44)) return;
 	}
 
 	Struct_ov031_0221087c* var2;
 	while ((var2 = (Struct_ov031_0221087c*)data_ov031_0224e588)->unknown_40_ != 3 && var2->unknown_40_ != 5 && var2->unknown_40_ != 4) {
-		int var3 = func_ov031_02212598();
+		int var3 = UpdateServiceHostRequest_ov031_02212598();
 		var2 = (Struct_ov031_0221087c*)data_ov031_0224e588;
 		var2->unknown_40_ = var3;
 		var2 = (Struct_ov031_0221087c*)data_ov031_0224e588;

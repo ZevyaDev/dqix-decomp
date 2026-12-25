@@ -14,7 +14,7 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
-extern "C" void func_ov023_021dd344(void* arg0);
+extern "C" void DrawItemInfoPanelIngredients_ov023_021dd344(void* panel);
 
 #if defined(jpn)
 extern "C" void func_02041f50(const char*, char*);
@@ -71,6 +71,6 @@ extern "C" ARM void DrawItemInfoPanelItemName_ov023_021dde00(void* panel) {
         }
     }
     if (*(unsigned short*)(panelBytes + FLAGS_OFFSET) & 0x800) {
-        func_ov023_021dd344(panelBytes);
+        DrawItemInfoPanelIngredients_ov023_021dd344(panelBytes);
     }
 }

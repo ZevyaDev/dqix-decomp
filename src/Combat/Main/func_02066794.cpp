@@ -565,7 +565,7 @@ extern "C" int func_02042764(char* arg0);
 extern "C" void func_02066934(unsigned char* arg0, void* arg1, void* arg2, int arg3, short arg4, unsigned char arg5);
 extern "C" void func_02066794(void* arg0, int arg1, int arg2, char* arg3, short arg4, short arg5, unsigned char arg6);
 extern "C" void func_020e2310(char* arg0, int arg1, int arg2, int arg3, char* arg4, unsigned char arg5, unsigned char arg6);
-extern "C" void func_020417b0(void* arg0, int arg1, void* arg2, int arg3);
+extern "C" void DrawGlyphQuad_020417b0(void* glyphSlot, int textColor, void* textBounds, int textAlpha);
 extern "C" void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY);
 extern "C" void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y);
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3* frame, int x, int y);
@@ -631,7 +631,7 @@ extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 extern "C" void func_02041bbc(Struct_0204166c*);
 extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
 extern "C" int func_0206cc50(Struct_0206cc50* arg0, unsigned short* arg1);
-extern "C" int func_02067ad8(int arg0, void* arg1);
+extern "C" int IsLineEndCode_02067ad8(int window, void* text);
 
 extern const char data_020f07b4[], data_020f07b9[], data_020f07c0[], data_020f07c7[];
 extern unsigned char gMusicManager_02109bf4;
@@ -1407,7 +1407,7 @@ extern "C" ARM int func_02067ea0(Struct_02067ea0* arg0, int arg1, int arg2, unsi
                 var19->unknown_c_ = var0;
                 var19->unknown_10_ = var7;
                 var19->unknown_14_ = 0;
-                func_020417b0(var19, var8, 0, arg5);
+                DrawGlyphQuad_020417b0(var19, var8, 0, arg5);
             }
             char var18[3];
             __clear(var18, 3);
@@ -1470,7 +1470,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
             if (arg1) func_02066934((unsigned char*)arg0, arg0->unknown_0_, var10, var6, var7, 15);
             else {
                 func_020681b4((Struct_020681b4*)var10, var6, var7, 0);
-                func_020417b0(var10, arg0->unknown_174c_, 0, 31);
+                DrawGlyphQuad_020417b0(var10, arg0->unknown_174c_, 0, 31);
             }
             var6 += 10;
         }
@@ -1674,7 +1674,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
             var10->unknown_c_ = var24;
             var10->unknown_10_ = var3;
             var10->unknown_14_ = 0;
-            func_020417b0(var10, window->unknown_174c_, var9, var15);
+            DrawGlyphQuad_020417b0(var10, window->unknown_174c_, var9, var15);
         }
 
         var2 += window->unknown_1730_;
@@ -3394,7 +3394,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
             var6 = var0->unknown_1752_[var7];
             if (!func_02069430(var0, var6)) {
                 Struct_0204166c* var8 = &var0->unknown_9b8_[var6];
-                if (var8->unknown_8_ >= 0 &&
+                if (var8->bitmapIndex_8_ >= 0 &&
                     var8->unknown1_18_ != var1[var7]) {
                     var4 = 1;
                     break;
@@ -3441,7 +3441,7 @@ extern "C" ARM void func_0206cb14(void* arg0, int arg1, unsigned short arg2) {
     if (arg2 >= 0x80) return;
     if (func_02069430(var0, arg2)) return;
     Struct_0204166c* var1 = &var0->unknown_9b8_[arg2];
-    if (var1->unknown_8_ < 0) return;
+    if (var1->bitmapIndex_8_ < 0) return;
     if (var0->unknown_17b8_[arg2] == 0) return;
     if (arg1 != var1->unknown_1a_) return;
     int var2 = var0->unknown_17b8_[arg2] - 1;

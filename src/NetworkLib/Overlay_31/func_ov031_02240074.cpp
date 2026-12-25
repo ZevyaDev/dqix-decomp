@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_022415a8(const char* arg0);
+extern "C" int GetStringLength_ov031_022415a8(const char* string);
 extern "C" int func_ov031_0223ffb0(void* arg0, const char* arg1, int arg2);
 extern "C" int func_ov031_0223fe20(void* arg0, void* arg1, const char* arg2, int arg3);
 
@@ -10,7 +10,7 @@ extern "C" ARM int AddHTTPFormField_ov031_02240074(int* request, void* fieldKey,
 	if (*request != 0) {
 		return isAdded;
 	}
-	int valueLength = func_ov031_022415a8(value);
+	int valueLength = GetStringLength_ov031_022415a8(value);
 	if (func_ov031_0223ffb0(request, value, valueLength) != 0) {
 		isAdded = func_ov031_0223fe20((char*)request + 0x38, fieldKey, value, 0x18);
 		if (isAdded != 0) {

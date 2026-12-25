@@ -25,30 +25,30 @@ extern "C" int func_ov031_02204b84(const unsigned char* arg0, unsigned int* arg1
 extern "C" int func_ov031_02204c20(const unsigned char* arg0, unsigned int arg1, unsigned short arg2);
 extern "C" unsigned int data_ov031_0224c9e0[2];
 
-// USA: func_ov031_02204c84
-extern "C" ARM unsigned int func_ov031_02204c84(const unsigned char* arg0) {
-    unsigned char var0[2];
-    unsigned int var1;
-    unsigned short var2[2];
-    var2[0] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.random_68_, 0x10000);
-    var2[1] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.random_68_, 0x10000);
-    if (func_ov031_02204b84(arg0, &var1))
-        return var1;
-    var0[0] = 1;
-    var0[1] = 1;
-    for (int var3 = 0; var3 < 3; var3++) {
-        for (int var4 = 0; var4 < 2; var4++) {
-            if (var0[var4]) {
-                var1 = func_ov031_02204c20(arg0, data_ov031_0224c9e0[var4], var2[var4]);
-                if (var1 != 0 && var1 != 0xffffffff)
+// USA: ResolveHostName_ov031_02204c84
+extern "C" ARM unsigned int ResolveHostName_ov031_02204c84(const unsigned char* hostName) {
+    unsigned char isServerUsable[2];
+    unsigned int ipAddress;
+    unsigned short queryIDs[2];
+    queryIDs[0] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.random_68_, 0x10000);
+    queryIDs[1] = inline_ov031_02204c84(&gIPStack_ov031_0224c980.random_68_, 0x10000);
+    if (func_ov031_02204b84(hostName, &ipAddress))
+        return ipAddress;
+    isServerUsable[0] = 1;
+    isServerUsable[1] = 1;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 2; j++) {
+            if (isServerUsable[j]) {
+                ipAddress = func_ov031_02204c20(hostName, data_ov031_0224c9e0[j], queryIDs[j]);
+                if (ipAddress != 0 && ipAddress != 0xffffffff)
                     goto label0;
-                if (var1 == 0xffffffff)
-                    var0[var4] = 0;
+                if (ipAddress == 0xffffffff)
+                    isServerUsable[j] = 0;
             }
         }
     }
 label0:
-    if (var1 == 0xffffffff)
-        var1 = 0;
-    return var1;
+    if (ipAddress == 0xffffffff)
+        ipAddress = 0;
+    return ipAddress;
 }

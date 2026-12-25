@@ -1,19 +1,19 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_02220248
-extern "C" THUMB unsigned char* func_ov031_02220248(unsigned char** arg0, unsigned char* arg1, unsigned int* arg2, unsigned int* arg3) {
-    unsigned char* var0 = *arg0;
-    if (var0 >= arg1)
+// USA: ReadNextSimpleStartMessageField_ov031_02220248
+extern "C" THUMB unsigned char* ReadNextSimpleStartMessageField_ov031_02220248(unsigned char** readPosition, unsigned char* messageEnd, unsigned int* outFieldType, unsigned int* outValueLength) {
+    unsigned char* fieldStart = *readPosition;
+    if (fieldStart >= messageEnd)
         return 0;
 
-    unsigned short var1 = *(unsigned short*)(var0 + 0);
-    *arg2 = (unsigned short)((unsigned char)(var1 >> 8) | ((var1 << 8) & 0xff00));
+    unsigned short bigEndianType = *(unsigned short*)(fieldStart + 0);
+    *outFieldType = (unsigned short)((unsigned char)(bigEndianType >> 8) | ((bigEndianType << 8) & 0xff00));
 
-    unsigned short var2 = *(unsigned short*)(var0 + 2);
-    unsigned int var3 = (unsigned short)((unsigned char)(var2 >> 8) | ((var2 << 8) & 0xff00));
-    *arg3 = var3;
+    unsigned short bigEndianLength = *(unsigned short*)(fieldStart + 2);
+    unsigned int valueLength = (unsigned short)((unsigned char)(bigEndianLength >> 8) | ((bigEndianLength << 8) & 0xff00));
+    *outValueLength = valueLength;
 
-    unsigned char* var4 = var0 + 4;
-    *arg0 = var4 + (((var3 + 11) & ~7) - 4);
-    return var4;
+    unsigned char* fieldValue = fieldStart + 4;
+    *readPosition = fieldValue + (((valueLength + 11) & ~7) - 4);
+    return fieldValue;
 }

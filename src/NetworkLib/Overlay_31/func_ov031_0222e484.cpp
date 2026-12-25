@@ -5,7 +5,7 @@ extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
 extern "C" unsigned char GetWifiSetupLanguage_ov031_02227548(void);
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
-extern "C" void func_ov031_0223dd60(void*, const void*, int);
+extern "C" void WidenTextTo16Bit_ov031_0223dd60(void*, const void*, int);
 extern "C" void func_ov031_0223c8d4(void*, int, int, int, int, void*, int);
 extern "C" int func_ov031_022236d0(void);
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, int);
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov031_0222e484(void) {
     void* var5 = OpenScreenTextLayer_ov031_0223c560(0, data_ov031_02248f2c[GetWifiSetupLanguage_ov031_02227548()]);
     int var6 = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, var4);
     FormatToSizedBuffer_020c7170(var1, 8, data_ov031_0224bb08, -gConnectionErrorCode_ov031_02290c9c);
-    func_ov031_0223dd60(var2, var1, 8);
+    WidenTextTo16Bit_ov031_0223dd60(var2, var1, 8);
     unsigned short var7 = data_ov031_02248f3e[GetWifiSetupLanguage_ov031_02227548() * 2];
     unsigned short var8 = data_ov031_02248f3c[GetWifiSetupLanguage_ov031_02227548() * 2];
     func_ov031_0223c8d4(var5, var8, var7, 2, 10, var2, 0);

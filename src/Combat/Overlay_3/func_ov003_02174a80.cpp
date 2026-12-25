@@ -133,7 +133,7 @@ extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void*);
 extern "C" void CenterMenuLayoutText_0208108c(void*, int);
 extern "C" Struct_ov003_02174a80* GetMessageWindow_020421a0(void);
-extern "C" void func_ov003_02176798(void*);
+extern "C" void OpenShopGoldWindow_ov003_02176798(void*);
 
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
@@ -380,7 +380,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
         if (GetMessageWindow_020421a0()->messageState_9a0_ == 3) {
             shop->flags_1046_ |= 0x40;
             shop->fontLoadStep_1041_ = 0;
-            func_ov003_02176798(shop);
+            OpenShopGoldWindow_ov003_02176798(shop);
             shop->state_103e_ = 1;
             shop->step_103f_ = 0;
         }

@@ -36,8 +36,8 @@ extern "C" int func_ov031_02217c00(void*, Struct_ov031_0221a518_2*);
 extern "C" int AddLoginInfoToRequest_ov031_022178b4(void*, void*, int);
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(void*);
 extern "C" int AddFormFieldToRequest_ov031_02218604(void*, const char*, const void*, int);
-extern "C" int func_ov031_02217d1c(void*);
-extern "C" void func_ov031_02217db4(void*, int);
+extern "C" int AddConnectionAndContentLengthHeaders_ov031_02217d1c(void*);
+extern "C" void StartHTTPRequest_ov031_02217db4(void*, int);
 extern "C" int func_ov031_022175dc(void*);
 bool IsContextInactive(ProcessorContext*);
 extern "C" void SetNetworkError_ov031_02211b08(int, int);
@@ -73,13 +73,13 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
         SetNetworkError_ov031_02211b08(9, -24100);
         return 0;
     }
-    if (func_ov031_02217d1c(data_ov031_0224e69c->unknown_8_)) {
+    if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(data_ov031_0224e69c->unknown_8_)) {
         ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
         SetNetworkError_ov031_02211b08(9, -24100);
         return 0;
     }
     int var3 = GetContextPriority(gContextScheduler_02111304.activeContext);
-    func_ov031_02217db4(data_ov031_0224e69c->unknown_8_, var3 - 1);
+    StartHTTPRequest_ov031_02217db4(data_ov031_0224e69c->unknown_8_, var3 - 1);
     if (data_ov031_0224e69c->unknown_1b40_.uniqueID) return 1;
     ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
     SetNetworkError_ov031_02211b08(9, -24100);

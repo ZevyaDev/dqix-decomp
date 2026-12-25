@@ -85,7 +85,7 @@ extern "C" ARM void UpdateGrottoSpotInteraction_ov017_02198aa0(GameResources* ga
     }
     if (!isConfirmed) return;
     if ((unsigned char)(discoveryState + 254) <= 1) {
-        func_0201bfd4(static_cast<Zone3D*>(zone));
+        ClearMapBossDefeatOutsideGrotto_0201bfd4(static_cast<Zone3D*>(zone));
         Struct_ov017_02198aa0_4* zoneEntry = (Struct_ov017_02198aa0_4*)GetZoneEntry_0200fd0c(gameState);
         InitZoneEntry_02070378((char*)zoneEntry);
         zoneEntry->hasPosition_7_ = 1;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* func_ov004_02168aa0(void* arg0, int arg1);
-extern "C" void func_ov023_021fb274(void* arg0, int arg1);
+extern "C" void SetMenuSpritePaletteIndex_ov023_021fb274(void* menuSprite, int paletteIndex);
 struct Menu_ov004_02158dcc;
 extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* menu, unsigned short gridId);
 extern "C" void RefreshPalsList_ov004_0216920c(void* menu);
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov004_0216986c(void* arg0) {
     if (!var0) {
         return 0;
     }
-    func_ov023_021fb274(var0, 2);
+    SetMenuSpritePaletteIndex_ov023_021fb274(var0, 2);
     SetActiveMenuGrid_ov011_021849e0((struct Menu_ov004_02158dcc*)arg0, 0x64);
     RefreshPalsList_ov004_0216920c(arg0);
     QueueMenuScriptEntry_ov011_021848a0(arg0, 0x46);

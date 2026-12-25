@@ -3,7 +3,7 @@
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int isSubScreen, int fontIndex);
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
-extern "C" void func_ov031_0223dd60(void*, const void*, int);
+extern "C" void WidenTextTo16Bit_ov031_0223dd60(void*, const void*, int);
 extern "C" void DrawTextInBox_ov031_0223c980(void* textLayer, int x, int y, int width, int height, int color, int drawFlags, void* text);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(void* credentials);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_02228c60(void) {
     var0 = OpenScreenTextLayer_ov031_0223c560(0, 0);
     GetMACAddress_020c99ac(var7);
     FormatToSizedBuffer_020c7170(var6, 20, gMACAddressTextFormat_ov031_0224b8ac, var7[0], var7[1], var7[2], var7[3], var7[4], var7[5]);
-    func_ov031_0223dd60(var5, var6, 20);
+    WidenTextTo16Bit_ov031_0223dd60(var5, var6, 20);
     DrawTextInBox_ov031_0223c980(var0, 8, 0x40, 0xf0, 0x1c, 2, 0x480, var5);
 
     UnpackWifiCredentials_ov031_0221ae00(&var1);
@@ -48,10 +48,10 @@ extern "C" ARM void func_ov031_02228c60(void) {
             var4++;
         } while (var4 < 3);
         FormatToSizedBuffer_020c7170(var6, 20, gWifiConnectionIdTextFormat_ov031_0224b8cc, var3[0], var3[1], var3[2], var3[3]);
-        func_ov031_0223dd60(var5, var6, 20);
+        WidenTextTo16Bit_ov031_0223dd60(var5, var6, 20);
     } else {
         FormatToSizedBuffer_020c7170(var6, 20, gEmptyWifiConnectionIdText_ov031_0224b8e0);
-        func_ov031_0223dd60(var5, var6, 20);
+        WidenTextTo16Bit_ov031_0223dd60(var5, var6, 20);
     }
     DrawTextInBox_ov031_0223c980(var0, 8, 0x78, 0xf0, 0x1c, 2, 0x480, var5);
     MarkTextLayerForUpload_ov031_0223caec(var0);

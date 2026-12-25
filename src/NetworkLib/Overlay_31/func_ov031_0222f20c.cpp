@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0222fd9c(int arg0);
+extern "C" int IsConnectionSettingsItemEnabled_ov031_0222fd9c(int item);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void func_ov031_0222f38c(unsigned char arg0);
 extern "C" void func_ov031_0222f3f8(unsigned char arg0);
@@ -26,7 +26,7 @@ extern struct Struct_ov031_02290ca0_4 gConnectionSettingsPage_ov031_02290ca0;
 
 // USA: func_ov031_0222f20c
 extern "C" ARM void func_ov031_0222f20c(int arg0) {
-	if (func_ov031_0222fd9c(arg0) == 0) {
+	if (IsConnectionSettingsItemEnabled_ov031_0222fd9c(arg0) == 0) {
 		PlayWifiSetupSoundEffect_ov031_02236878(9);
 		return;
 	}

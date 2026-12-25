@@ -7,22 +7,22 @@ extern "C" int func_ov004_02167a6c(void* arg0, void* arg1);
 
 extern short data_ov004_02170012;
 
-// USA: func_ov004_02167adc
-extern "C" ARM int func_ov004_02167adc(void* arg0) {
-    short var0, var1, var2;
-    unsigned char var3;
-    int var4;
+// USA: HandInMiniMedals_ov004_02167adc
+extern "C" ARM int HandInMiniMedals_ov004_02167adc(void* menu) {
+    short handedInCount, ownedCount, neededCount;
+    unsigned char hasEnoughMedals;
+    int nextRewardIndex;
     GetParty_02010828(GameState::GetInstance());
-    GetMiniMedalProgress_ov004_0216794c(&var0, &var1, &var2, &var3, &var4);
-    if (var4 < 0) {
+    GetMiniMedalProgress_ov004_0216794c(&handedInCount, &ownedCount, &neededCount, &hasEnoughMedals, &nextRewardIndex);
+    if (nextRewardIndex < 0) {
         goto end;
     }
-    if (var0 + var1 >= var2) {
-        func_ov004_02167a0c(arg0, (short)(var2 - var0));
-        short var5 = *(short*)((char*)&data_ov004_02170012 + var4 * 4);
-        func_ov004_02167a6c(arg0, (void*)(int)var5);
+    if (handedInCount + ownedCount >= neededCount) {
+        func_ov004_02167a0c(menu, (short)(neededCount - handedInCount));
+        short rewardItemId = *(short*)((char*)&data_ov004_02170012 + nextRewardIndex * 4);
+        func_ov004_02167a6c(menu, (void*)(int)rewardItemId);
     } else {
-        func_ov004_02167a0c(arg0, var1);
+        func_ov004_02167a0c(menu, ownedCount);
     }
 end:
     return 0;

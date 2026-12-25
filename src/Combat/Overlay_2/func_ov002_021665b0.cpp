@@ -124,7 +124,7 @@ struct Struct_ov002_021665b0_6 {
     unsigned short memberIndex_2_;
 };
 
-extern "C" void func_ov002_02157ce0(char*);
+extern "C" void InitFieldActionRequest_ov002_02157ce0(char*);
 extern "C" void func_ov002_0215b814(Struct_ov002_021665b0_2* arg0);
 extern "C" Struct_ov002_021665b0_8* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" Struct_ov002_021665b0_9* func_02053c6c(unsigned char*);
@@ -175,7 +175,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
     Struct_ov002_021665b0_4 request;
     Struct_ov002_021665b0_9* memberData;
     Struct_ov002_021665b0_8* member;
-    func_ov002_02157ce0((char*)&request);
+    InitFieldActionRequest_ov002_02157ce0((char*)&request);
     ActionTables_02108e10* actionTables = GetActionTables_020797dc();
     signed char memberCount = menu->memberListCount_1c50_ - 1;
     short* maxHPs = menu->maxHPs_1c86_;
@@ -384,7 +384,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
             menu->spellHeals_1c96_[i].amount_0_ = -1;
             menu->spellHeals_1c96_[i].actionId_2_ = -1;
         }
-        func_ov002_02157ce0((char*)&request);
+        InitFieldActionRequest_ov002_02157ce0((char*)&request);
         request.targetIndex_4_ = menu->memberList_1c54_[menu->targetListIndex_1cb0_];
         request.casterIndex_2_ = menu->rankedCasters_1cb2_[menu->casterRank_1cac_].memberIndex_0_;
         menu->holderIndex_1c20_ = menu->rankedCasters_1cb2_[menu->casterRank_1cac_].memberIndex_0_;

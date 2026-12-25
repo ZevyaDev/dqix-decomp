@@ -26,7 +26,7 @@ extern "C" int GetSkillMaxHPBonus_020862a8(unsigned char* memberData);
 extern "C" int GetSkillMaxMPBonus_02086314(unsigned char* memberData);
 extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" extern int func_ov023_021f6f10(void* arg0);
-extern "C" int func_ov004_0215e460(void);
+extern "C" int HasHaloObject_ov004_0215e460(void);
 extern "C" int GetMenuTextLabelWidth_ov004_0215e4e8(void* menu, int id);
 extern "C" int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 
@@ -329,7 +329,7 @@ stats_done:
     case 10: vocationStringId = 0xe; break;
     case 11: vocationStringId = 0xf; break;
     }
-    if (func_ov004_0215e460() != 0) vocationStringId = 4;
+    if (HasHaloObject_ov004_0215e460() != 0) vocationStringId = 4;
     SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xf, vocationStringId);
 
     int vocationTextWidth = GetMenuTextLabelWidth_ov004_0215e4e8(menu, 0xf);
@@ -367,7 +367,7 @@ stats_done:
     skillNameOffset = 0;
     skillNameStringId = 0;
     isSkillHidden = 0;
-    if (func_ov004_0215e460() != 0) isSkillHidden = 1;
+    if (HasHaloObject_ov004_0215e460() != 0) isSkillHidden = 1;
 
     for (skillIndex = 0; skillIndex < 5; skillIndex++) {
         skill = GetVocationSkill_020dd11c(D1[skillVocationSlot] & 0xff, skillIndex & 0xff);

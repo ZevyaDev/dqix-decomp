@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" unsigned char func_ov031_0223607c(int);
+extern "C" unsigned char GetConnectionSetupMethod_ov031_0223607c(int);
 extern "C" void* CreateSprite_ov031_0223be70(int, int, int);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void*, int, int, int);
 struct OAMAllocation_ov031_02222ce4;
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_02232678(void) {
     int var0;
     int var1 = 0;
     do {
-        var0 = func_ov031_0223607c(var1);
+        var0 = GetConnectionSetupMethod_ov031_0223607c(var1);
         if (var0 == 255) {
             var0 = 3;
         } else {

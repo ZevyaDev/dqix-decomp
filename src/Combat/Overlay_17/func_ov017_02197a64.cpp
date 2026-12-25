@@ -66,7 +66,7 @@ extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char* zoneFeatures,
 extern "C" Struct_020968d0* GetArrowSprites_ov017_0218d268(void* gameResources);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" int IsInsideZoneFeature_02094b9c(void* feature, void* position);
-extern "C" int func_ov017_0218da48(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" int ScaleLeaderSpeedByInputDirection_ov017_0218da48(void* gameResources, int angle, int speedScale, int dotThreshold, unsigned char isInputIgnored);
 extern "C" int IsTouchDragged_020968d0(Struct_020968d0* arrowSprites, int* outDistance);
 extern "C" void __clear(void* arg0, int arg1);
 struct Struct_ov009_0218aa28;
@@ -94,7 +94,7 @@ extern "C" ARM void UpdateDoorInteraction_ov017_02197a64(Struct_ov017_02197a64_5
     while (door != NULL && prompt.doorCount_4_ < 2) {
         if (!(door->doorFlags_2e_4_ & 1) && !(door->doorFlags_2e_4_ & 4) && IsInsideZoneFeature_02094b9c(door, &leaderPosition)) {
             if (!isSpeedScaled) {
-                isSpeedScaled = func_ov017_0218da48(gameResources, door->facing_20_, FACING_LIMIT, FACING_LIMIT >> 3, 0);
+                isSpeedScaled = ScaleLeaderSpeedByInputDirection_ov017_0218da48(gameResources, door->facing_20_, FACING_LIMIT, FACING_LIMIT >> 3, 0);
             }
             Vector3fix doorDirection;
             int cosine = fix32cos(door->facing_20_);

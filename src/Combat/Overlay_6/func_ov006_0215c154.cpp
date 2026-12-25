@@ -131,11 +131,11 @@ extern "C" void SetMenuLayoutWindowPalette_02080c68(void*, int, int);
 extern "C" void func_ov006_0215951c(Struct_ov006_0215951c*);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60*);
-extern "C" void func_ov006_021573c8(void*);
+extern "C" void ShowIngredientListLayoutGroup_ov006_021573c8(void*);
 extern "C" void func_ov006_021553bc(void*, short*, unsigned char*);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2*);
 extern "C" void func_ov006_02155710(void*, int, int);
-extern "C" int func_ov006_021595b4(KrakPotMenu_ov006_02157a60*);
+extern "C" int UpdateKrakPotIngredientListButtons_ov006_021595b4(KrakPotMenu_ov006_02157a60*);
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60*);
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
@@ -174,7 +174,7 @@ extern "C" ARM void UpdateKrakPotSecondIngredientChoice_ov006_0215c154(KrakPotMe
         DrawIngredientListPage_ov006_0215f4dc(menu);
         menu->unknown_394_ |= 0x10;
         SetMenuLayoutWindowPalette_02080c68(menuLayout, 0x11, 1);
-        func_ov006_021573c8(menu->unknown_100_);
+        ShowIngredientListLayoutGroup_ov006_021573c8(menu->unknown_100_);
         func_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
         ResetKeyRepeat_0208203c(&menu->unknown_9c_);
         menu->pCursorTextId_44_ = 0;
@@ -182,7 +182,7 @@ extern "C" ARM void UpdateKrakPotSecondIngredientChoice_ov006_0215c154(KrakPotMe
         func_ov006_02155710(krakPotMainScreen, -1, 0);
         menu->step_390_++;
     } else if (menu->step_390_ == 1) {
-        if (func_ov006_021595b4(menu))
+        if (UpdateKrakPotIngredientListButtons_ov006_021595b4(menu))
             return;
         menu->pCursorTextId_44_ = &menu->categoryTextId_362_;
         if (menu->previousCursorTextId_35e_ != *menu->pCursorTextId_44_) {

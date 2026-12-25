@@ -20,7 +20,7 @@ extern Struct_ov031_0224f9c4 data_ov031_0224f9c4;
 extern Struct_ov031_0224f9f0 data_ov031_0224f9f0;
 extern char data_ov031_0224fa28[4][0x28];
 extern Struct_ov031_0224fac0 data_ov031_0224fac0;
-extern "C" unsigned char* func_ov031_02220248(unsigned char** arg0, unsigned char* arg1, int* arg2, int* arg3);
+extern "C" unsigned char* ReadNextSimpleStartMessageField_ov031_02220248(unsigned char** readPosition, unsigned char* messageEnd, int* outFieldType, int* outValueLength);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int func_ov031_022228c0(char* arg0, int arg1);
@@ -41,7 +41,7 @@ extern "C" THUMB int func_ov031_022206e0(unsigned char* arg0) {
     var3 = arg0;
     var1 = 0;
     var2 = SWAP16(*var0);
-    var6 = func_ov031_02220248(&var3, arg0 + var2, &var4, &var5);
+    var6 = ReadNextSimpleStartMessageField_ov031_02220248(&var3, arg0 + var2, &var4, &var5);
     if (var6 != 0) {
         do {
             switch (var4) {
@@ -101,7 +101,7 @@ extern "C" THUMB int func_ov031_022206e0(unsigned char* arg0) {
                 memcpy(&data_ov031_0224fac0, var6, var5);
                 break;
             }
-            var6 = func_ov031_02220248(&var3, arg0 + var2, &var4, &var5);
+            var6 = ReadNextSimpleStartMessageField_ov031_02220248(&var3, arg0 + var2, &var4, &var5);
         } while (var6 != 0);
     }
     return var1;

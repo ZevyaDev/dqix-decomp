@@ -14,7 +14,7 @@
 #define func_020100bc func_0200ff18
 #endif
 
-extern "C" int func_ov017_0218d75c(void* arg0);
+extern "C" int IsMiniMedalEffectPlaying_ov017_0218d75c(void* gameResources);
 extern "C" int IsControllable_02039820(void* object);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov017_021bfc40(struct Struct_ov017_021bfc40* arg0) {
 
     if (arg0->unknown_48_ != 0) {
         GameResources* var3 = GetGameResources();
-        if (func_ov017_0218d75c(var3) != 0) {
+        if (IsMiniMedalEffectPlaying_ov017_0218d75c(var3) != 0) {
             return 4;
         }
         GameObject* var4 = var0->GetUnknownGameObject();

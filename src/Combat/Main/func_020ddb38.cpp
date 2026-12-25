@@ -25,12 +25,12 @@ struct Struct_020ddb38_3 {
 struct PartyMemberData_02061c04_22 { unsigned char unknown_0_[0x454]; short heldItems_454_[8]; };
 struct Struct_020a0504;
 
-extern "C" int func_020ddb20(unsigned int* arg0);
+extern "C" int IsConsumableItem_020ddb20(unsigned int* item);
 extern "C" void RemoveHeldItemByIndex_0208386c(struct PartyMemberData_02061c04_22* memberData, int index);
 extern "C" void* GetPanelItem_ov000_02171b9c(void* panel, int itemIndex);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
-extern "C" void func_020a0504(struct Struct_020a0504* arg0, unsigned int arg1);
+extern "C" void AddItemUseCount_020a0504(struct Struct_020a0504* records, unsigned int count);
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" void UnequipCategory_02083738(void* memberData, int category);
 
@@ -57,7 +57,7 @@ extern "C" ARM int ConsumeBattleItem_020ddb38(int memberIndex, int itemIndex, st
         item = (struct Struct_020ddb38*)((char*)(*(struct PartyMemberData_02061c04_22**)((char*)partyMember + Enum_020ddb38_336)) + 0x2d4);
     }
     if (item == 0) return 0;
-    if (!func_020ddb20(item->unknown_0_)) return 0;
+    if (!IsConsumableItem_020ddb20(item->unknown_0_)) return 0;
     switch (((struct Struct_020ddb38_2*)&item->unknown_0_[2])->category_0_0_) {
     case 8:
     case 9:
@@ -76,7 +76,7 @@ extern "C" ARM int ConsumeBattleItem_020ddb38(int memberIndex, int itemIndex, st
     }
     if (((struct Struct_020ddb38_2*)&item->unknown_0_[2])->isUseCounted_3_7_) {
         GetBattleRecords_020ac4c0(records);
-        func_020a0504((struct Struct_020a0504*)records, 1);
+        AddItemUseCount_020a0504((struct Struct_020a0504*)records, 1);
         SetBattleRecords_020ac494(records);
     }
     return 1;

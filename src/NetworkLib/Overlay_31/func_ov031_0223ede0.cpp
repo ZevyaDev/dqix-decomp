@@ -4,14 +4,14 @@ extern "C" {
     int func_ov031_0223e9d4(void*, void*, int, int);
     int AddHTTPFormField_ov031_02240074(void*, void*, int);
     void EncodeBase64_ov031_0223e454(void*, void*, int);
-    int func_ov031_0223fb48(const char*);
+    int GetStringLength_ov031_0223fb48(const char*);
     void func_ov031_0223ea84(void);
     int func_ov031_02240890(int, int, void*, int, void*, void*);
 }
 
 extern "C" int func_ov031_0223fa60(void);
 extern "C" void func_ov031_0223faa8(void);
-extern "C" void func_ov031_0223fb60(void*, unsigned int);
+extern "C" void ZeroBytes_ov031_0223fb60(void*, unsigned int);
 
 struct Struct_ov031_0223edb4;
 extern "C" void DiscardDownloadRequest_ov031_0223edb4(void* context, struct Struct_ov031_0223edb4* request);
@@ -104,13 +104,13 @@ extern "C" ARM int CreateDownloadRequest_ov031_0223ede0(void** outContext, void*
         if (!AddHTTPFormField_ov031_02240074((void*)request, &gAccessPointInfoKey_ov031_0224c730, (int)&data_ov031_02290df4)) goto fail;
     }
     if (optionalLogText) {
-        int logTextLength = func_ov031_0223fb48(optionalLogText);
+        int logTextLength = GetStringLength_ov031_0223fb48(optionalLogText);
         if (logTextLength > 0x40) {
             data_ov031_02290dbc = 7;
             DiscardDownloadRequest_ov031_0223edb4(context, (struct Struct_ov031_0223edb4*)request);
             return 0;
         }
-        func_ov031_0223fb60(data_ov031_02290eac, 0x59);
+        ZeroBytes_ov031_0223fb60(data_ov031_02290eac, 0x59);
         EncodeBase64_ov031_0223e454(data_ov031_02290eac, (void*)optionalLogText, logTextLength);
         if (!AddHTTPFormField_ov031_02240074((void*)request, &gOptionalLogDataKey_ov031_0224c738, (int)&data_ov031_02290eac)) goto fail;
     }

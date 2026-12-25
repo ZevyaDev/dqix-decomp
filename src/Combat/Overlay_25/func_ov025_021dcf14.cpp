@@ -117,7 +117,7 @@ struct Struct_ov025_021d8bfc;
 extern "C" void func_ov025_021d8bfc(void*, Struct_ov025_021d8bfc*);
 extern "C" int InsertBattleMessage_ov025_021ed444(void* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" void ShakeCamera_0202ea10(unsigned char*, int, int);
-extern "C" void func_ov000_02163440(void* arg0, short arg1, unsigned short arg2, unsigned short arg3);
+extern "C" void StartSlowMotion_ov000_02163440(void* battleScene, short slowMotionSpeed, unsigned short slowMotionTime, unsigned short slowMotionDelay);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void* GetTargetResult_ov000_0215fff4(void*, int, int);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
@@ -425,7 +425,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
             }
             if (isCounterattack || isReflected) {
                 ShakeCamera_0202ea10((unsigned char*)(battleScene + Enum_ov025_021dcf14_3096), 0xcc, 0x1f4);
-                func_ov000_02163440(battleScene, 0x199, 0x1f4, 0x64);
+                StartSlowMotion_ov000_02163440(battleScene, 0x199, 0x1f4, 0x64);
                 if (isReflected) {
                     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x43, 0);
                 }
@@ -692,7 +692,7 @@ extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, in
 extern "C" void PlaceAllCombatantsOnCells_ov000_02167f10(void* battleScene);
 extern "C" int InsertBattleMessage_ov025_021ed444(void* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" int func_ov025_021ed564(void* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
-extern "C" void func_ov000_02163440(void* arg0, short arg1, unsigned short arg2, unsigned short arg3);
+extern "C" void StartSlowMotion_ov000_02163440(void* battleScene, short slowMotionSpeed, unsigned short slowMotionTime, unsigned short slowMotionDelay);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int func_ov000_0215ff80(char*, int);
 extern "C" void* GetBattleScene_ov000_02160130(void);
@@ -851,7 +851,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
             TIMER = *(unsigned int*)(battleScene + Enum_ov025_021dcf14_28612);
             if (isReflected) {
                 if (battleScene[Enum_ov025_021dcf14_3640] != 2) {
-                    func_ov000_02163440(battleScene, 0xcc, 0xc8, 0x64);
+                    StartSlowMotion_ov000_02163440(battleScene, 0xcc, 0xc8, 0x64);
                 }
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x43, 0);
                 TIMER = *(unsigned int*)(battleScene + Enum_ov025_021dcf14_28612) + 0x1f4;

@@ -93,7 +93,7 @@ extern "C" void func_02044f5c(Struct_02066cf0_3* arg0, int* arg1, int* arg2);
 extern "C" int func_02067ea0(Struct_02066cf0_3* arg0, int arg1, int arg2, unsigned short* arg3, unsigned short* arg4, int arg5, int arg6);
 extern "C" void func_02066934(Struct_02066cf0_3* arg0, int arg1, Struct_02066cf0_2* arg2, short arg3, short arg4, int arg5);
 extern "C" void func_02066794(void* arg0, int arg1, int arg2, Struct_02066cf0_2* arg3, short arg4, short arg5, int arg6);
-extern "C" void func_020417b0(Struct_02066cf0_2* arg0, unsigned short arg1, void* arg2, int arg3);
+extern "C" void DrawGlyphQuad_020417b0(Struct_02066cf0_2* glyphSlot, unsigned short textColor, void* textBounds, int textAlpha);
 extern "C" void func_0204459c(void* arg0, int arg1);
 extern "C" void func_020653e4(int arg0, int arg1);
 extern int gMessageGlyphPaletteAddress_021077fc;
@@ -286,7 +286,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
             var10->unknown_c_ = var24;
             var10->unknown_10_ = var3;
             var10->unknown_14_ = 0;
-            func_020417b0(var10, window->unknown_174c_, var9, var15);
+            DrawGlyphQuad_020417b0(var10, window->unknown_174c_, var9, var15);
         }
 
         var2 += window->unknown_1730_;
@@ -394,7 +394,7 @@ extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
 extern "C" void func_020675fc(void* arg0);
 extern "C" void func_020654b8(void* arg0, int arg1, void* arg2, short arg3, short arg4, int arg5);
 extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
-extern "C" void func_020417b0(void* arg0, unsigned short arg1, void* arg2, int arg3);
+extern "C" void DrawGlyphQuad_020417b0(void* glyphSlot, unsigned short textColor, void* textBounds, int textAlpha);
 extern "C" void func_0204459c(void* arg0, int arg1);
 extern "C" void func_020653e4(int arg0, int arg1);
 
@@ -643,7 +643,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
             func_020e2310((char*)window->pCanvasWindow_38_, 0, glyphX, glyphY - 0x74, glyphBitmap, 0xf, window->font_19dc_);
         } else {
             func_02066ce0((Struct_02066a6c_4*)glyphSlot, glyphX, glyphY, 0);
-            func_020417b0(glyphSlot, window->textColor_187c_, textBounds, textAlpha);
+            DrawGlyphQuad_020417b0(glyphSlot, window->textColor_187c_, textBounds, textAlpha);
         }
 
         if (glyphSlot->pGlyph_18_) {

@@ -15,13 +15,13 @@ struct MenuLayout_02080fa8;
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menuLayout, int textId, int value);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
-// USA: func_ov003_02176798
-extern "C" ARM void func_ov003_02176798(char* arg0) {
-    void* var0 = GetParty_02010828(GameState::GetInstance());
-    struct MenuLayout_0207fdcc_2* var1 = *(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_02176798_2204);
-    ShowMenuLayoutWindow_02080c20(var1, 0);
-    SetMenuLayoutWindowPalette_02080c68(var1, 0, 0);
-    int var2 = *(int*)((char*)var0 + 0xf6c);
-    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var1, 0, var2);
-    OpenMenuLayoutWindow_020813ec(var1, 0);
+// USA: OpenShopGoldWindow_ov003_02176798
+extern "C" ARM void OpenShopGoldWindow_ov003_02176798(char* shop) {
+    void* party = GetParty_02010828(GameState::GetInstance());
+    struct MenuLayout_0207fdcc_2* menuLayout = *(struct MenuLayout_0207fdcc_2**)(shop + Enum_ov003_02176798_2204);
+    ShowMenuLayoutWindow_02080c20(menuLayout, 0);
+    SetMenuLayoutWindowPalette_02080c68(menuLayout, 0, 0);
+    int gold = *(int*)((char*)party + 0xf6c);
+    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, 0, gold);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 0);
 }

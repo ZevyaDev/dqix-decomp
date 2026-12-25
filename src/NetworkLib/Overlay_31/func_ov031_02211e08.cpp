@@ -2,7 +2,7 @@
 
 extern "C" ARM void func_ov031_02211e08(void);
 extern "C" ARM int func_ov031_02212248(void);
-extern "C" ARM int func_ov031_02213024(void);
+extern "C" ARM int GetAccessPointInfoNumber_ov031_02213024(void);
 extern "C" ARM int GetAccessPointConnectionState_ov031_0220d540(void);
 extern "C" ARM void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 
@@ -10,7 +10,7 @@ extern "C" ARM void SetNetworkError_ov031_02211b08(int errorKind, int errorCode)
 extern "C" ARM int func_ov031_022123d4(void) {
 	func_ov031_02211e08();
 	if (func_ov031_02212248()) {
-		unsigned int var0 = func_ov031_02213024();
+		unsigned int var0 = GetAccessPointInfoNumber_ov031_02213024();
 		if (var0 == 0xff || var0 > 0x63) var0 = 0x63;
 
 		if (GetAccessPointConnectionState_ov031_0220d540() == 0xb) {

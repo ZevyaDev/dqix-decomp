@@ -126,11 +126,11 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void func_ov006_0215951c(Struct_ov006_0215951c* arg0);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void* menuLayout, int windowId);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60* menu);
-extern "C" void func_ov006_021573c8(void* arg0);
+extern "C" void ShowIngredientListLayoutGroup_ov006_021573c8(void* layout);
 extern "C" void func_ov006_021553bc(Struct_ov006_02154614* arg0, short* arg1, unsigned char* arg2);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void func_ov006_02155710(Struct_ov006_02154614* arg0, short arg1, unsigned char arg2);
-extern "C" int func_ov006_021595b4(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" int UpdateKrakPotIngredientListButtons_ov006_021595b4(KrakPotMenu_ov006_02157a60* menu);
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
 extern "C" int func_ov006_02159218(KrakPotMenu_ov006_02157a60* arg0);
@@ -180,7 +180,7 @@ extern "C" ARM void UpdateKrakPotFirstIngredientChoice_ov006_0215bb7c(KrakPotMen
         ClearMenuLayoutWindowHighlights_020804fc(menuLayout, 0x11);
         DrawIngredientListPage_ov006_0215f4dc(menu);
         menu->unknown_394_ |= 0x10;
-        func_ov006_021573c8(menu->unknown_100_);
+        ShowIngredientListLayoutGroup_ov006_021573c8(menu->unknown_100_);
         func_ov006_021553bc(menu->unknown_10_, menu->ingredientIds_378_, menu->unknown_38c_);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)menu->unknown_9c_);
         menu->pCursorTextId_44_ = 0;
@@ -189,7 +189,7 @@ extern "C" ARM void UpdateKrakPotFirstIngredientChoice_ov006_0215bb7c(KrakPotMen
     }
     else if (menu->step_390_ == 1)
     {
-        if (func_ov006_021595b4(menu))
+        if (UpdateKrakPotIngredientListButtons_ov006_021595b4(menu))
             return;
         menu->pCursorTextId_44_ = &menu->categoryTextId_362_;
         if (menu->previousCursorTextId_35e_ != *menu->pCursorTextId_44_)

@@ -3,7 +3,7 @@
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void DrawItemInfoPanelSprites_ov023_021dc520(void* panel);
-extern "C" void func_ov023_021dd404(void* arg0);
+extern "C" void DrawItemInfoPanelRecipeFrame_ov023_021dd404(void* panel);
 extern "C" int SetItemInfoPanelBrightness_ov023_021ddbb8(void* panel, int brightness, int duration);
 struct Struct_ov023_021dd59c;
 extern "C" int IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8(struct Struct_ov023_021dd59c* panel);
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov023_021dda04(struct Struct_ov023_021dda04* arg0) {
 
     if (arg0->unknown_777_ == 0) {
         DrawItemInfoPanelSprites_ov023_021dc520(arg0);
-        func_ov023_021dd404(arg0);
+        DrawItemInfoPanelRecipeFrame_ov023_021dd404(arg0);
         if (!(arg0->unknown_774_ & 0x40)) {
             arg0->unknown_776_ = 3;
             return;
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov023_021dda04(struct Struct_ov023_021dda04* arg0) {
 
     if (arg0->unknown_777_ == 1) {
         DrawItemInfoPanelSprites_ov023_021dc520(arg0);
-        func_ov023_021dd404(arg0);
+        DrawItemInfoPanelRecipeFrame_ov023_021dd404(arg0);
         if (IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8((struct Struct_ov023_021dd59c*)arg0) == 0) {
             arg0->unknown_777_ = arg0->unknown_777_ + 1;
         }

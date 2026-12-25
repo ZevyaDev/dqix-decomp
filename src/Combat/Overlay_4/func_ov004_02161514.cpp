@@ -12,7 +12,7 @@ extern "C" void ClearSpellTable_0209a804(int* table);
 struct SpellTable_0201099c_18 { void* unknown_0_; };
 extern "C" void LoadSpellTable_0209a810(SpellTable_0201099c_18* table, void* block);
 extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
-extern "C" int func_ov004_0215e460(void);
+extern "C" int HasHaloObject_ov004_0215e460(void);
 extern "C" void CenterMenuTextLabel_ov004_0215e574(void* menu, int id, int width, int x, int arg4);
 extern "C" void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut);
 
@@ -141,7 +141,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
         SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x3a);
         SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xc, 0x3b);
         SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xd, 1);
-        if (func_ov004_0215e460()) {
+        if (HasHaloObject_ov004_0215e460()) {
             SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, 4);
         } else {
             SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, data_ov004_02170854[data_ov004_021707e8.unknown_8_] + 4);
@@ -190,7 +190,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
 #endif
             SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xc, 0x3b);
             SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xd, 1);
-            if (func_ov004_0215e460()) {
+            if (HasHaloObject_ov004_0215e460()) {
                 SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, 4);
             } else {
                 SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, data_ov004_02170854[data_ov004_021707e8.unknown_8_] + 4);
@@ -223,7 +223,7 @@ extern "C" ARM int func_ov004_02161514(void* arg0) {
 #endif
         SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xc, 0x3b);
         SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xd, 1);
-        if (func_ov004_0215e460()) {
+        if (HasHaloObject_ov004_0215e460()) {
             SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, 4);
         } else {
             SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, data_ov004_02170854[data_ov004_021707e8.unknown_8_] + 4);

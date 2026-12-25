@@ -16,6 +16,6 @@ enum {
 extern unsigned char data_ov029_021da8e0[4];
 
 unsigned long func_ov029_021d97e8(unsigned long arg0);
-void func_ov029_021d9824(Struct_ov029_021d9824* arg0);
+void DecryptCodeRanges_ov029_021d9824(Struct_ov029_021d9824* arg0);
 
 #endif

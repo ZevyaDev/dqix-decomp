@@ -4,7 +4,7 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_02011b24;
-extern "C" void func_02011b24(struct Struct_02011b24* arg0);
+extern "C" void MarkInRealmOfTheMighty_02011b24(struct Struct_02011b24* gameState);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void func_ov017_021cf594(unsigned short, int, int);
 extern "C" void* GetZone3D_02012fe4(void);
@@ -12,7 +12,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 // USA: func_ov004_02168760
 extern "C" ARM int func_ov004_02168760(void) {
     GameState* var0 = GameState::GetInstance();
-    func_02011b24((struct Struct_02011b24*)var0);
+    MarkInRealmOfTheMighty_02011b24((struct Struct_02011b24*)var0);
 
     char var1[0x70];
     VectorizedMemset(var1, 0, 0x70);

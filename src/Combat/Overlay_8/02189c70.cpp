@@ -270,7 +270,7 @@ extern "C" void* func_020d6c00();
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" void __clear(void* arg0, unsigned int arg1);
-extern "C" void func_ov008_0218b240(Struct_ov008_02189c70_16* arg0);
+extern "C" void ForceCloseBattleRecordsDialog_ov008_0218b240(Struct_ov008_02189c70_16* battleRecordsDialog);
 extern "C" Struct_ov008_02189c70_9* func_02053c6c(unsigned char*);
 extern "C" void func_02042764(void* arg0, void* arg1, int arg2);
 struct StringList_02072a68_2;
@@ -397,7 +397,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
 #endif
         if (battleRecordsDialog->pGuest_ebc_ == 0) {
             if (partyMember == 0) {
-                func_ov008_0218b240(battleRecordsDialog);
+                ForceCloseBattleRecordsDialog_ov008_0218b240(battleRecordsDialog);
                 return;
             }
             memberData = func_02053c6c((unsigned char*)partyMember);

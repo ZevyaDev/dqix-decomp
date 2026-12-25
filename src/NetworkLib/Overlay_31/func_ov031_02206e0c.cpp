@@ -3,7 +3,7 @@
 
 extern "C" void SetContextConnection_ov031_02203164(int connection);
 extern "C" void ClearContextConnection_ov031_02203178(void);
-extern "C" int func_ov031_02204c84(int arg0);
+extern "C" int ResolveHostName_ov031_02204c84(int hostName);
 
 struct Struct_ov031_02206e0c {
 	char unknown_0_[0x18];
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov031_02206e0c(int arg0) {
 	*(int*)(var0 + 0x48) = 0x466;
 	SetContextConnection_ov031_02203164((int)var0);
 
-	int var4 = func_ov031_02204c84(arg0);
+	int var4 = ResolveHostName_ov031_02204c84(arg0);
 	ClearContextConnection_ov031_02203178();
 	gIPStackConfig_ov031_022496a4->unknown_1c_(var1);
 	return var4;

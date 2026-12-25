@@ -133,7 +133,7 @@ extern "C" void PlayExtraSoundEffect_0205eb90(void* manager, int soundEffectInde
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 extern "C" void func_ov017_021cdb00(int, int, int, int);
-extern "C" int func_ov017_0218d75c(void* arg0);
+extern "C" int IsMiniMedalEffectPlaying_ov017_0218d75c(void* gameResources);
 extern "C" void SetMessageString_02046574(Struct_02046574_2* window, int index, char* text);
 extern "C" void func_ov017_021c2744(Struct_ov017_021adcb0* arg0);
 extern "C" void InsertAfterQueueHead_02046a3c(Queue_02046a3c_2* queue, QueueNode_02046a3c* node);
@@ -421,7 +421,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
         task->step_9_ = 5;
     } else if (task->step_9_ == 5) {
         if (task->isMiniMedal_b_) {
-            if (!func_ov017_0218d75c(GetGameResources())) {
+            if (!IsMiniMedalEffectPlaying_ov017_0218d75c(GetGameResources())) {
                 GameObject* currentLeader = gameState->GetUnknownGameObject();
                 if (currentLeader) {
                     EnablePlayerControl_020397c0(currentLeader);

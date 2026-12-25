@@ -14,7 +14,7 @@ extern struct Struct_021015a0_6 gLocalWirelessLink_021015a0;
 extern char gSelectedWirelessHost_021016e0;
 
 extern "C" int StartSelectedHostConnection_0202d224(void);
-extern "C" int func_0202d180(void);
+extern "C" int SendPreConnectCallbackResult_0202d180(void);
 
 // USA: func_0202dc40
 extern "C" ARM int func_0202dc40(int arg0, void* arg1) {
@@ -25,7 +25,7 @@ extern "C" ARM int func_0202dc40(int arg0, void* arg1) {
     if (arg0 == 1 || arg0 == 3 || arg0 == 5) {
         VectorizedInvertedMemcpy(arg1, &gSelectedWirelessHost_021016e0, 0xc0);
         if (gLocalWirelessLink_021015a0.unknown_30_ != 0) {
-            return func_0202d180();
+            return SendPreConnectCallbackResult_0202d180();
         }
         return StartSelectedHostConnection_0202d224();
     }

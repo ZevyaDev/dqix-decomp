@@ -2,12 +2,12 @@
 
 struct Struct_ov031_0223ea84;
 extern "C" int func_ov031_022412e8(Struct_ov031_0223ea84*, int*);
-extern "C" void func_ov031_0223fb60(void*, unsigned int);
-extern "C" void func_ov031_0223fb74(void*, const void*, unsigned int);
+extern "C" void ZeroBytes_ov031_0223fb60(void*, unsigned int);
+extern "C" void Memcpy_ov031_0223fb74(void*, const void*, unsigned int);
 extern "C" int func_ov031_0223e42c(int);
 extern "C" int func_ov031_022411e4(Struct_ov031_0223ea84*, const char*, char**);
-extern "C" int func_ov031_0223e54c(signed char*, const char*, int);
-extern "C" int func_ov031_0223fb8c(const char*, int);
+extern "C" int DecodeBase64_ov031_0223e54c(signed char*, const char*, int);
+extern "C" int ParseDecimal_ov031_0223fb8c(const char*, int);
 extern const char gContentLengthHeader_ov031_0224c760[];
 struct Struct_ov031_0223f76c {
     char unknown_0_[33];
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov031_0223f76c(Struct_ov031_0223ea84* arg0, Struct_ov031
     int var0;
     char* var1;
     int var2 = 0;
-    func_ov031_0223fb60(arg1->pEntries_10_, arg1->entryCount_14_ * sizeof(Struct_ov031_0223f76c));
+    ZeroBytes_ov031_0223fb60(arg1->pEntries_10_, arg1->entryCount_14_ * sizeof(Struct_ov031_0223f76c));
     if (func_ov031_022411e4(arg0, gContentLengthHeader_ov031_0224c760, &var1) > 0) {
         if (var1[0] == '0' && var1[1] == 0) return 1;
     }
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov031_0223f76c(Struct_ov031_0223ea84* arg0, Struct_ov031
                                 if (var7 == 5) {
                                     int var12 = var4 - 1 - var8;
                                     if (var12 > 8) goto done;
-                                    int var13 = func_ov031_0223fb8c((const char*)var0 + var8, var12);
+                                    int var13 = ParseDecimal_ov031_0223fb8c((const char*)var0 + var8, var12);
                                     if (var13 < 0) goto done;
                                     var9->unknown_ac_ = var13;
                                 }
@@ -72,31 +72,31 @@ extern "C" ARM int func_ov031_0223f76c(Struct_ov031_0223ea84* arg0, Struct_ov031
                             switch (var7) {
                             case 0:
                                 if ((unsigned int)(var4 - var8) > 32) goto done;
-                                func_ov031_0223fb74(var9->unknown_0_, (const char*)var0 + var8, var4 - var8);
+                                Memcpy_ov031_0223fb74(var9->unknown_0_, (const char*)var0 + var8, var4 - var8);
                                 break;
                             case 1: {
                                 int var14 = var4 - var8;
                                 if ((unsigned int)func_ov031_0223e42c(var14) > 102) goto done;
-                                func_ov031_0223e54c((signed char*)var9->unknown_22_, (const char*)var0 + var8, var14);
+                                DecodeBase64_ov031_0223e54c((signed char*)var9->unknown_22_, (const char*)var0 + var8, var14);
                                 var9->unknown_22_[50] = 0;
                                 break;
                             }
                             case 2:
                                 if ((unsigned int)(var4 - var8) > 10) goto done;
-                                func_ov031_0223fb74(var9->unknown_88_, (const char*)var0 + var8, var4 - var8);
+                                Memcpy_ov031_0223fb74(var9->unknown_88_, (const char*)var0 + var8, var4 - var8);
                                 break;
                             case 3:
                                 if ((unsigned int)(var4 - var8) > 10) goto done;
-                                func_ov031_0223fb74(var9->unknown_93_, (const char*)var0 + var8, var4 - var8);
+                                Memcpy_ov031_0223fb74(var9->unknown_93_, (const char*)var0 + var8, var4 - var8);
                                 break;
                             case 4:
                                 if ((unsigned int)(var4 - var8) > 10) goto done;
-                                func_ov031_0223fb74(var9->unknown_9e_, (const char*)var0 + var8, var4 - var8);
+                                Memcpy_ov031_0223fb74(var9->unknown_9e_, (const char*)var0 + var8, var4 - var8);
                                 break;
                             case 5: {
                                 int var15 = var4 - var8;
                                 if (var15 > 8) goto done;
-                                int var16 = func_ov031_0223fb8c((const char*)var0 + var8, var15);
+                                int var16 = ParseDecimal_ov031_0223fb8c((const char*)var0 + var8, var15);
                                 if (var16 < 0) goto done;
                                 var9->unknown_ac_ = var16;
                                 break;

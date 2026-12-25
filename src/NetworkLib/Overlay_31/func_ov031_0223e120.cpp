@@ -3,7 +3,7 @@
 struct Struct_ov031_0223d884 { int unknown_0_, unknown_4_, unknown_8_, unknown_c_; };
 struct Struct_ov031_0223bf2c { int unknown_0_, unknown_4_, unknown_8_, unknown_c_; };
 extern "C" void func_ov031_0223d884(Struct_ov031_0223d884);
-extern "C" void func_ov031_0223bf2c(Struct_ov031_0223bf2c);
+extern "C" void FreePointerStack_ov031_0223bf2c(Struct_ov031_0223bf2c);
 typedef void (*Type_ov031_0223e120)(int);
 
 struct Struct_ov031_0223e120 {
@@ -23,7 +23,7 @@ namespace DuplicatePool {
 extern "C" ARM void func_ov031_0223e120(void) {
 	for (int var0 = 0; var0 < 2; var0++) {
 		((Type_ov031_0223e120)func_ov031_0223d884)(gTaskLists_ov031_02290d9c[var0].unknown_8_);
-		((Type_ov031_0223e120)func_ov031_0223bf2c)(gTaskLists_ov031_02290d9c[var0].unknown_0_);
+		((Type_ov031_0223e120)FreePointerStack_ov031_0223bf2c)(gTaskLists_ov031_02290d9c[var0].unknown_0_);
 	}
 	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gTaskLists_ov031_02290d9c);
 }

@@ -11,7 +11,7 @@ extern void* volatile data_ov031_0224e588;
 
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" void EndDataTransferConnectRequest_ov031_022103f8(void* state);
-extern "C" int func_ov031_022125c8(void);
+extern "C" int StartAccountRequest_ov031_022125c8(void);
 extern "C" int UpdateAccountRequest_ov031_0221268c(void);
 extern "C" int func_ov031_02212784(void);
 void SleepCurrentContext(unsigned int ms);
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov031_02210780(void) {
 		}
 	}
 
-	if (!func_ov031_022125c8()) return;
+	if (!StartAccountRequest_ov031_022125c8()) return;
 
 	Struct_ov031_02210780* var1;
 	while ((var1 = (Struct_ov031_02210780*)data_ov031_0224e588)->unknown_34_ != 3 && var1->unknown_34_ != 5 && var1->unknown_34_ != 4) {

@@ -11,7 +11,7 @@ struct OAMAllocation_ov031_0223ba20 {
     unsigned char oamCount_c_;
 };
 
-extern "C" void func_ov031_0223d8a0(void* arg0);
+extern "C" void RemoveListNode_ov031_0223d8a0(void* node);
 extern "C" void PushPointerToStack_ov031_0223bf48(int stack, void* pointer);
 extern void* gOAMRangeAllocators_ov031_02290d28;
 
@@ -31,7 +31,7 @@ extern "C" ARM void FreeSprite_ov031_0223ba20(void* sprite) {
         } while (i < allocation->oamCount_c_);
     }
 
-    func_ov031_0223d8a0(sprite);
+    RemoveListNode_ov031_0223d8a0(sprite);
 
     void* spriteScreens = gOAMRangeAllocators_ov031_02290d28;
     if ((unsigned int)sprite >= (unsigned int)((char*)spriteScreens + 0x228)) {

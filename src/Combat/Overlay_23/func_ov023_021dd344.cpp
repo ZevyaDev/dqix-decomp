@@ -16,7 +16,7 @@ struct Struct_ov023_021dd344 {
     char unknown1_0_[0x79b];
 #endif
     unsigned char unknown_79b_0_ : 1;
-    unsigned char unknown_79b_1_ : 1;
+    unsigned char isShown_79b_1_ : 1;
 };
 
 #if defined(jpn)
@@ -29,23 +29,23 @@ struct Struct_ov023_021dd344 {
 #define TEXT_LAST_LENGTH 0x764
 #endif
 
-// USA: func_ov023_021dd344
-extern "C" ARM void func_ov023_021dd344(struct Struct_ov023_021dd344* arg0) {
-    if (!arg0->unknown_79b_1_) return;
+// USA: DrawItemInfoPanelIngredients_ov023_021dd344
+extern "C" ARM void DrawItemInfoPanelIngredients_ov023_021dd344(struct Struct_ov023_021dd344* panel) {
+    if (!panel->isShown_79b_1_) return;
 
-    char var0[0xe0];
-    InitTextWindow_0204c684(var0);
+    char textWindow[0xe0];
+    InitTextWindow_0204c684(textWindow);
 
-    if (!func_ov023_021ddc34(var0, 3, 0x10, 0x1a, 6)) return;
+    if (!func_ov023_021ddc34(textWindow, 3, 0x10, 0x1a, 6)) return;
 
-    func_ov023_021dcedc(arg0, var0);
+    func_ov023_021dcedc(panel, textWindow);
 
-    if (*(int*)((char*)arg0 + TEXT_SAVED_POSITION) != 0) {
-        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_SAVED_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
+    if (*(int*)((char*)panel + TEXT_SAVED_POSITION) != 0) {
+        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)((char*)panel + TEXT_SAVED_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
     } else {
-        int var1 = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
-        *(int*)((char*)arg0 + TEXT_SAVED_POSITION) = *(int*)((char*)arg0 + TEXT_POSITION);
-        *(int*)((char*)arg0 + TEXT_LAST_LENGTH) = var1;
-        *(int*)((char*)arg0 + TEXT_POSITION) = *(int*)((char*)arg0 + TEXT_POSITION) + var1;
+        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)((char*)panel + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
+        *(int*)((char*)panel + TEXT_SAVED_POSITION) = *(int*)((char*)panel + TEXT_POSITION);
+        *(int*)((char*)panel + TEXT_LAST_LENGTH) = characterDataSize;
+        *(int*)((char*)panel + TEXT_POSITION) = *(int*)((char*)panel + TEXT_POSITION) + characterDataSize;
     }
 }

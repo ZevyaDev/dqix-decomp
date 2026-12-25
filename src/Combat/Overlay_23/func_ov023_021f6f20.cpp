@@ -4,17 +4,17 @@
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
 extern "C" void func_ov023_021f71a8(void* arg0, int arg1);
 
-// USA: func_ov023_021f6f20
-extern "C" ARM int func_ov023_021f6f20(void* arg0, int arg1, int arg2, int arg3, int arg4, unsigned int arg5) {
-    InitMenuObjectBase_ov023_021f6ed8(arg0);
-    *(unsigned short*)((char*)arg0 + 0x4) = 0;
-    *(unsigned short*)((char*)arg0 + 0x6) = arg2;
-    *(unsigned short*)((char*)arg0 + 0x8) = arg3;
-    *(unsigned short*)((char*)arg0 + 0xa) = arg4;
-    *(unsigned int*)((char*)arg0 + 0x10) = arg5;
-    ((SPRSprite*)((char*)arg0 + 0x20))->Reset();
-    func_ov023_021f71a8(arg0, arg1);
-    *(unsigned short*)((char*)arg0 + 0xa8) = 0;
-    *(unsigned short*)((char*)arg0 + 0xaa) = 0;
+// USA: InitSPRSpriteMenuObject_ov023_021f6f20
+extern "C" ARM int InitSPRSpriteMenuObject_ov023_021f6f20(void* object, int menu, int id, int heapId, int textureNodeId, unsigned int fileName) {
+    InitMenuObjectBase_ov023_021f6ed8(object);
+    *(unsigned short*)((char*)object + 0x4) = 0;
+    *(unsigned short*)((char*)object + 0x6) = id;
+    *(unsigned short*)((char*)object + 0x8) = heapId;
+    *(unsigned short*)((char*)object + 0xa) = textureNodeId;
+    *(unsigned int*)((char*)object + 0x10) = fileName;
+    ((SPRSprite*)((char*)object + 0x20))->Reset();
+    func_ov023_021f71a8(object, menu);
+    *(unsigned short*)((char*)object + 0xa8) = 0;
+    *(unsigned short*)((char*)object + 0xaa) = 0;
     return 1;
 }

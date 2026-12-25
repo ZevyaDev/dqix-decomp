@@ -20,7 +20,7 @@ extern char gDateHeader_ov031_02249bf4[], gHTTPResultKey_ov031_02249bfc[], gRetu
 extern char gTokenKey_ov031_02249c14[], gLocatorKey_ov031_02249c1c[], gChallengeKey_ov031_02249c24[];
 extern char gDateTimeKey_ov031_02249c30[], gSetCookieHeader_ov031_02249c3c[];
 extern "C" char* FindHTTPResponseValue_ov031_02218e2c(void*, const char*);
-extern "C" void func_ov031_0221a218(void);
+extern "C" void SyncServerTimeFromHTTPDate_ov031_0221a218(void);
 extern "C" int ParseDecimal_02005a94(const char*);
 extern "C" int func_020059cc(const char*, char**, int);
 extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void*, int, char*, int);
@@ -30,7 +30,7 @@ extern "C" int func_ov031_02218ed8(void*, void*, char*, int);
 extern "C" ARM int func_ov031_0221712c() {
     char* var0 = NULL;
     var0 = FindHTTPResponseValue_ov031_02218e2c(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, gDateHeader_ov031_02249bf4);
-    if (var0 != NULL) func_ov031_0221a218();
+    if (var0 != NULL) SyncServerTimeFromHTTPDate_ov031_0221a218();
     var0 = NULL;
     gErrorNumber_020f3390 = 0;
     int var1 = ParseDecimal_02005a94(FindHTTPResponseValue_ov031_02218e2c(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, gHTTPResultKey_ov031_02249bfc));

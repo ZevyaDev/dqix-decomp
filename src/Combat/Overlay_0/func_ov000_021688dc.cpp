@@ -140,7 +140,7 @@ extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 
 struct Struct_02010088;
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-extern "C" void func_0208902c(unsigned char* arg0, int arg1);
+extern "C" void ReviveWithHP_0208902c(unsigned char* stats, int hp);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int CollectBattleMemberIndices_020a3634(unsigned char* battleSetup, short* battleMemberIndices);
@@ -279,7 +279,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
     if (*((unsigned char*)battle + 0x8e97) != 0) {
         GameObject* protagonist = gameState->GetPartyMemberByIndex(GetProtagonistObjectIndex_020100a8(gameState));
         if (protagonist != NULL && IsDead_02010088((struct Struct_02010088*)protagonist)) {
-            func_0208902c(*(unsigned char**)((char*)protagonist + 0x138), 1);
+            ReviveWithHP_0208902c(*(unsigned char**)((char*)protagonist + 0x138), 1);
             RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
         }
     }

@@ -10,7 +10,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov015_0218eef0;
-extern "C" void func_ov015_0218eef0(struct Struct_ov015_0218eef0* arg0);
+extern "C" void InitViewerModel_ov015_0218eef0(struct Struct_ov015_0218eef0* viewerModel);
 
 struct Struct_ov015_0218ef7c_2;
 struct Struct_ov015_0218ef7c_3;
@@ -42,7 +42,7 @@ extern "C" ARM void* func_ov015_021919e4(struct Struct_ov015_021919e4_2* arg0, v
     }
     void* var1 = var0->unknown_0_;
 
-    func_ov015_0218eef0((struct Struct_ov015_0218eef0*)var1);
+    InitViewerModel_ov015_0218eef0((struct Struct_ov015_0218eef0*)var1);
     int var2 = func_ov015_0218ef7c((struct Struct_ov015_0218ef7c_2*)var1, (struct Struct_ov015_0218ef7c_3*)arg0, (struct Struct_ov015_0218ef7c*)arg1);
     if (var2 == 0) {
         func_02012da4(&gMainHeap_02114e20, var0->unknown_0_);

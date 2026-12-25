@@ -20,8 +20,8 @@ struct Struct_ov024_021eda78_3* GetCombatantByID(int, int);
 struct GameObject;
 extern "C" int IsReflecting_ov024_021eda60(GameObject*);
 extern "C" int func_ov024_021edbc0(GameObject*);
-extern "C" int func_ov024_021edbd8(GameObject*);
-extern "C" int func_ov024_021edbf0(GameObject*);
+extern "C" int HasFeelTheBurn_ov024_021edbd8(GameObject*);
+extern "C" int HasRotstopper_ov024_021edbf0(GameObject*);
 struct Struct_ov024_021eda78_5;
 extern "C" int func_ov024_021edc08(Struct_ov024_021eda78_5*);
 struct Struct_ov024_021eda78_6;
@@ -65,10 +65,10 @@ extern "C" ARM int HasStanceOrMagicalEffect_ov024_021eda78(struct Struct_ov024_0
     if (inline_ov024_021eda78_2(combatant)) {
         return 1;
     }
-    if (func_ov024_021edbd8((GameObject*)combatant)) {
+    if (HasFeelTheBurn_ov024_021edbd8((GameObject*)combatant)) {
         return 1;
     }
-    if (func_ov024_021edbf0((GameObject*)combatant)) {
+    if (HasRotstopper_ov024_021edbf0((GameObject*)combatant)) {
         return 1;
     }
     if (func_ov024_021edc08((Struct_ov024_021eda78_5*)combatant)) {

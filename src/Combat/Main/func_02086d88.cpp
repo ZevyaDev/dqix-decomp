@@ -13,7 +13,7 @@ extern "C" int func_0207c894(void* arg0, int arg1, int arg2);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
 struct Struct_020838c4;
-extern "C" int func_020838c4(struct Struct_020838c4* arg0, int arg1);
+extern "C" int RemoveHeldItem_020838c4(struct Struct_020838c4* memberData, int itemId);
 
 // USA: RemoveItemFromBagsOrHeldItems_02086d88
 extern "C" ARM int RemoveItemFromBagsOrHeldItems_02086d88(unsigned char* party, int itemId) {
@@ -38,7 +38,7 @@ extern "C" ARM int RemoveItemFromBagsOrHeldItems_02086d88(unsigned char* party, 
         if (partyMemberBase != 0) {
             int memberData = func_02053c6c((unsigned char*)partyMemberBase);
             if (memberData != 0) {
-                if (func_020838c4((struct Struct_020838c4*)memberData, itemId) != 0) {
+                if (RemoveHeldItem_020838c4((struct Struct_020838c4*)memberData, itemId) != 0) {
                     return 1;
                 }
             }

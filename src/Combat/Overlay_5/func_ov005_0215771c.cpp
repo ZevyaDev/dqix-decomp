@@ -58,7 +58,7 @@ extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215395
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equipMenuUI);
 extern "C" int CanChangeMemberEquipment_ov005_02157ae8(Struct_ov005_02153954* equipMenuUI, int memberIndex);
-extern "C" int func_ov005_021585fc(Struct_ov005_02153954* arg0, int arg1);
+extern "C" int ChangeEquipMenuPage_ov005_021585fc(Struct_ov005_02153954* equipMenuUI, int pageStep);
 
 // USA: func_ov005_0215771c
 extern "C" ARM void func_ov005_0215771c(Struct_ov005_02153954* arg0) {
@@ -75,11 +75,11 @@ extern "C" ARM void func_ov005_0215771c(Struct_ov005_02153954* arg0) {
     int var4 = 0;
     if (var3 == 0) {
         if (g_keyManager.TestKeysPressed(0x20)) {
-            var4 = func_ov005_021585fc(arg0, -1);
+            var4 = ChangeEquipMenuPage_ov005_021585fc(arg0, -1);
             arg0->flags_3dcc_ |= 0x20000;
         }
     } else if (var3 == 3 && g_keyManager.TestKeysPressed(0x10)) {
-        var4 = func_ov005_021585fc(arg0, 1);
+        var4 = ChangeEquipMenuPage_ov005_021585fc(arg0, 1);
         arg0->flags_3dcc_ |= 0x40000;
     }
     if (var4 != 0)

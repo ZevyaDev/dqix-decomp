@@ -20,7 +20,7 @@ extern "C" int GetControlCodeParamCount_02044420(void*, void*);
 extern "C" int GetFontKerning_020425e4(int, int, int);
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
-extern "C" int func_02067ad8(int, void*);
+extern "C" int IsLineEndCode_02067ad8(int, void*);
 
 // USA: GetMessageLineWidth_0206b37c
 extern "C" ARM int GetMessageLineWidth_0206b37c(Struct_0206b37c* window, char* text) {
@@ -33,7 +33,7 @@ extern "C" ARM int GetMessageLineWidth_0206b37c(Struct_0206b37c* window, char* t
     int width = 0;
     unsigned short code;
     short parameter;
-    while (!func_02067ad8((int)window, text)) {
+    while (!IsLineEndCode_02067ad8((int)window, text)) {
         memcpy(&code, text, 2);
         if (IsControlCode_02044494(window, &code)) {
             paramCount = GetControlCodeParamCount_02044420(window, &code);

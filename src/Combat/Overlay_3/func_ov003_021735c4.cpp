@@ -20,7 +20,7 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void func_020a620c(void* arg0);
+extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
 extern "C" int func_020a64a8(unsigned char* arg0);
 
 extern char data_ov003_02180a76[];
@@ -45,7 +45,7 @@ struct Struct_ov003_021735c4 {
 extern "C" ARM void LoadNamePlateSubScreen_ov003_021735c4(struct Struct_ov003_021735c4* canvassingScreen) {
     GameResources* gameResources = GetGameResources();
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
-    func_020a620c(canvassingScreen->scrollingBackground_d8_);
+    UpdateSlimeBG_020a620c(canvassingScreen->scrollingBackground_d8_);
 
     if (canvassingScreen->subScreenStep_ef_ == 0) {
         canvassingScreen->subScreenLoadTaskId_f4_ = backgroundLoader->QueueLoadFile(data_ov003_02180a76, 0);

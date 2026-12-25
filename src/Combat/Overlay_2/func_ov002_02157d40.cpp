@@ -93,13 +93,13 @@ extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
 extern "C" void func_ov017_021c2744(struct Struct_ov002_02157d40_13* arg0);
 extern "C" void ClearLevelEntries_0208247c(void* levelEntries);
 extern "C" void SpendMP_02048350(struct Struct_ov002_02157d40_8* member, int mpCost);
-extern "C" void func_ov002_02157ce0(char* arg0);
+extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
 extern "C" void SetMessageString_02046574(struct Struct_ov002_02157d40_6* window, int index, char* text);
 extern "C" int func_02026a28(struct Struct_ov002_02157d40_11* arg0);
 extern "C" int func_02026abc(struct Struct_ov002_02157d40_12* arg0);
 extern "C" void func_ov017_021c2688(unsigned char* arg0);
 extern "C" void StartTreasureMarkerLoad_02026678(char* subScreenDisplay);
-extern "C" int func_0201bc94(struct Struct_ov002_02157d40_4* arg0);
+extern "C" int CanHideFromMonstersInZone_0201bc94(struct Struct_ov002_02157d40_4* zone);
 extern "C" void func_ov017_021d27a0(int, int, int);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void QueueTeleportTask_ov017_021acd30(char* gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
@@ -339,7 +339,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             QueueAbbeyTask_ov017_021c12fc(gameResources, 1, 0);
         } else if (menu->unknown_1c26_ == 0xd9) {
             isCastDone = 1;
-            if (func_0201bc94((struct Struct_ov002_02157d40_4*)GetZone3D_02012fe4()) != 0) {
+            if (CanHideFromMonstersInZone_0201bc94((struct Struct_ov002_02157d40_4*)GetZone3D_02012fe4()) != 0) {
                 func_ov016_0218b5c0(0, -1);
                 menu->targetIndex_1c21_ = menu->holderIndex_1c20_;
                 menu->messageId_1c28_ = 0x754a;
@@ -374,8 +374,8 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             menu->activeWindowId_1bb8_ = ST(7);
             isChoosingTarget = 1;
         } else if (menu->unknown_1c26_ == 0x22 || menu->unknown_1c26_ == 0x310) {
-            func_ov002_02157ce0((char*)&scratch.request_c8_);
-            func_ov002_02157ce0((char*)&scratch.request_c8_);
+            InitFieldActionRequest_ov002_02157ce0((char*)&scratch.request_c8_);
+            InitFieldActionRequest_ov002_02157ce0((char*)&scratch.request_c8_);
             int castResult = 0;
             struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
             if (actionData != 0) {
@@ -409,7 +409,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                     func_ov002_0216c42c(menu, &scratch.request_c8_, actionData);
                     menu->isItemRequest_1cc6_ = 0;
                     menu->isFieldActionRequest_1cc7_ = 1;
-                    func_ov002_02157ce0((char*)(menu->request_1cc8_));
+                    InitFieldActionRequest_ov002_02157ce0((char*)(menu->request_1cc8_));
                     memcpy(menu->request_1cc8_, &scratch.request_c8_, 0x3c);
                     menu->messageId_1c28_ = -1;
                     menu->secondMessageId_1c2a_ = -1;
@@ -699,8 +699,8 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             struct Struct_ov002_02157634_8* actionData = (struct Struct_ov002_02157634_8*)FindActionData_02079e2c(actionTablesOrBuffer, menu->unknown_1c26_);
             if (actionData != 0 && (actionData->usableContexts_9_2_ & 1)) {
                 func_ov016_0218b5c0(castResult, -1);
-                func_ov002_02157ce0((char*)&scratch.request_64_);
-                func_ov002_02157ce0((char*)&scratch.request_64_);
+                InitFieldActionRequest_ov002_02157ce0((char*)&scratch.request_64_);
+                InitFieldActionRequest_ov002_02157ce0((char*)&scratch.request_64_);
                 scratch.request_64_.actionId_0_ = menu->unknown_1c26_;
                 scratch.request_64_.casterIndex_2_ = menu->holderIndex_1c20_;
                 scratch.request_64_.targetCount_3_ = 1;
@@ -759,8 +759,8 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
         menu->hasPendingMessage_248a_ = 1;
         menu->pendingMessageId_2488_ = -1;
         menu->secondMessageId_1c2a_ = -1;
-        func_ov002_02157ce0((char*)&scratch.request_28_);
-        func_ov002_02157ce0((char*)&scratch.request_28_);
+        InitFieldActionRequest_ov002_02157ce0((char*)&scratch.request_28_);
+        InitFieldActionRequest_ov002_02157ce0((char*)&scratch.request_28_);
         scratch.request_28_.actionId_0_ = menu->unknown_1c26_;
         scratch.request_28_.casterIndex_2_ = menu->holderIndex_1c20_;
         scratch.request_28_.targetCount_3_ = 1;
@@ -788,7 +788,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             func_ov002_0216c42c(menu, &scratch.request_28_, actionData);
             menu->isItemRequest_1cc6_ = 0;
             menu->isFieldActionRequest_1cc7_ = 1;
-            func_ov002_02157ce0((char*)(menu->request_1cc8_));
+            InitFieldActionRequest_ov002_02157ce0((char*)(menu->request_1cc8_));
             memcpy(menu->request_1cc8_, &scratch.request_28_, 0x3c);
             menu->messageId_1c28_ = -1;
             menu->secondMessageId_1c2a_ = -1;

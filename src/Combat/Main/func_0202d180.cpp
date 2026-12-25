@@ -9,16 +9,16 @@ extern "C" void func_0202d1e4(unsigned short* arg0);
 
 typedef int (*Type_0202d180)(void*, void*);
 
-// USA: func_0202d180
-extern "C" ARM int func_0202d180(void) {
+// USA: SendPreConnectCallbackResult_0202d180
+extern "C" ARM int SendPreConnectCallbackResult_0202d180(void) {
     *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 3;
-    Type_0202d180 var0 = *(Type_0202d180*)(&gLocalWirelessLink_021015a0 + 0x30);
-    int var1 = var0(&data_02101600, &gSelectedWirelessHost_021016e0);
-    int var2 = func_020d68dc((int)((void*)func_0202d1e4), (unsigned int)(var1), (void*)(&data_02101600));
-    if (var2 == 2) {
+    Type_0202d180 preConnectCallback = *(Type_0202d180*)(&gLocalWirelessLink_021015a0 + 0x30);
+    int callbackResult = preConnectCallback(&data_02101600, &gSelectedWirelessHost_021016e0);
+    int requestResult = func_020d68dc((int)((void*)func_0202d1e4), (unsigned int)(callbackResult), (void*)(&data_02101600));
+    if (requestResult == 2) {
         return 1;
     }
-    SetLocalWirelessLinkError_0202c848(var2);
+    SetLocalWirelessLinkError_0202c848(requestResult);
     *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
     return 0;
 }

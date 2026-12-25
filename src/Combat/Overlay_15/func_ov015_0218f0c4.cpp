@@ -10,7 +10,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov015_0218eef0;
-extern "C" void func_ov015_0218eef0(struct Struct_ov015_0218eef0* arg0);
+extern "C" void InitViewerModel_ov015_0218eef0(struct Struct_ov015_0218eef0* viewerModel);
 
 struct Struct_ov015_0218f0c4 {
     unsigned int unknown_0_;
@@ -56,5 +56,5 @@ extern "C" ARM void FreeViewerModelBuffers_ov015_0218f0c4(void* model) {
         *((unsigned char*)viewerModel->pTextureArenaSlot_4_ + 4) = 0;
     }
 
-    func_ov015_0218eef0((struct Struct_ov015_0218eef0*)viewerModel);
+    InitViewerModel_ov015_0218eef0((struct Struct_ov015_0218eef0*)viewerModel);
 }

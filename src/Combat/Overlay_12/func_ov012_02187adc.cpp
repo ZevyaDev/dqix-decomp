@@ -81,11 +81,11 @@ struct TextWindowManager_0205d6a0;
 struct SoundEffectManager_02108760;
 struct ProfileMenu_ov012_02186a7c;
 
-extern "C" int func_ov023_021e63bc(Struct_ov012_02187adc* arg0);
-extern "C" void func_ov023_021e61f4(Struct_ov012_02187adc* arg0);
+extern "C" int GetTouchedArrowDirection_ov023_021e63bc(Struct_ov012_02187adc* profileMenuBytes);
+extern "C" void UpdateBirthDateArrowFlags_ov023_021e61f4(Struct_ov012_02187adc* profileMenu);
 extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187adc* profileMenu, unsigned char windowId, int hasCursorMark);
 extern "C" int IsTextWindowTouched_0205df38(void* windowManager, int windowId);
-extern "C" void func_ov023_021e6378(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void SetActiveBirthDateWindow_ov023_021e6378(void* profileMenu, int activeWindowId, int yearPalette, int monthPalette, unsigned char dayPalette);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187adc* menu);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
     {
         int var0 = 0;
         int var1 = 1;
-        int var2 = func_ov023_021e63bc(arg0);
+        int var2 = GetTouchedArrowDirection_ov023_021e63bc(arg0);
         if (g_keyManager.TestKeyRepeat(0x80) || var2 < 0)
         {
             if (arg0->unknown_13aa_ != 0)
@@ -140,7 +140,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         {
             arg0->unknown_13a9_ = 0;
         }
-        func_ov023_021e61f4(arg0);
+        UpdateBirthDateArrowFlags_ov023_021e61f4(arg0);
         Struct_ov012_0218af9e var3 = data_ov012_0218af9e;
         if (arg0->birthYear_13fc_ % 4 == 0)
             var3.unknown_0_[1] = 29;
@@ -193,7 +193,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
 #else
         else if (g_keyManager.TestKeysPressed(0x20) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 9))
         {
-            func_ov023_021e6378(arg0, 9, 1, 1, 0);
+            SetActiveBirthDateWindow_ov023_021e6378(arg0, 9, 1, 1, 0);
 #endif
             var0 = 1;
             var1 = 0;
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         else if (g_keyManager.TestKeysPressed(0x10) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 7))
         {
             GameState::GetInstance();
-            func_ov023_021e6378(arg0, 7, 0, 1, 1);
+            SetActiveBirthDateWindow_ov023_021e6378(arg0, 7, 0, 1, 1);
 #endif
             var0 = 1;
             var1 = 0;

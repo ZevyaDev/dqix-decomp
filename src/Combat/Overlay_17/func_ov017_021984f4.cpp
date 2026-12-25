@@ -20,7 +20,7 @@ int fix32ReduceAngle0To2Pi(int angle);
 int fix32SignedAngleDistance(int a, int b);
 int fix32abs(int x);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
-extern "C" void func_ov017_0218da48(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void ScaleLeaderSpeedByInputDirection_ov017_0218da48(void* gameResources, int angle, int speedScale, int dotThreshold, unsigned char isInputIgnored);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(void* gameResources, void* candidate);
 
 struct Struct_ov017_021984f4 {
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov017_021984f4(void* arg0) {
     while (var3 != NULL) {
         if (IsInsideZoneFeature_02094b9c(var3, &var4) != 0) {
             int var8 = (short)fix32ReduceAngle0To2Pi(var3->unknown_20_ + 0x3244);
-            func_ov017_0218da48(arg0, var8, 0xccc, -819, var7);
+            ScaleLeaderSpeedByInputDirection_ov017_0218da48(arg0, var8, 0xccc, -819, var7);
             int var9 = fix32abs(fix32SignedAngleDistance(var1->obj3D_.rotation_.y, var3->unknown_20_));
             if ((float)var9 < 8364.19921875f) {
                 if (var9 < var5) {

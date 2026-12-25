@@ -14,9 +14,9 @@ struct Struct_ov031_02212274
 };
 
 extern "C" int UpdateNetworkConnectionState_ov031_02211f24();
-extern "C" int func_ov031_02213024();
-extern "C" unsigned char* func_ov031_0220f040();
-extern "C" void* func_ov031_0220f084(unsigned short* arg0);
+extern "C" int GetAccessPointInfoNumber_ov031_02213024();
+extern "C" unsigned char* GetAccessPointBSSID_ov031_0220f040();
+extern "C" void* GetAccessPointSSID_ov031_0220f084(unsigned short* outSSIDLength);
 extern "C" int func_ov031_02213054(void* arg0);
 
 static inline int inline_ov031_02212274(unsigned int arg0)
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
     arg0->unknown_4_ = 0xff;
     if (UpdateNetworkConnectionState_ov031_02211f24() != 4) return 0;
 
-    arg0->unknown_0_ = func_ov031_02213024();
+    arg0->unknown_0_ = GetAccessPointInfoNumber_ov031_02213024();
     if (arg0->unknown_0_ == 0xff || arg0->unknown_0_ > 99)
     {
         arg0->unknown_0_ = 99;
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
     }
 
     var0 = DisableIRQInterrupts();
-    var1 = func_ov031_0220f040();
+    var1 = GetAccessPointBSSID_ov031_0220f040();
     InvalidateDataCacheRange(var1, 6);
     if (var1 == NULL)
     {
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
 
     if (arg0->unknown_0_ >= 0 && arg0->unknown_0_ < 3)
     {
-        var3 = func_ov031_0220f084(&var2);
+        var3 = GetAccessPointSSID_ov031_0220f084(&var2);
         InvalidateDataCacheRange(var3, 32);
         if (var3 == NULL)
         {

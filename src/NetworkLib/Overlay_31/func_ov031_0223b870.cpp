@@ -3,7 +3,7 @@
 struct Struct_ov031_0223d884 { int unknown_0_, unknown_4_, unknown_8_, unknown_c_; };
 struct Struct_ov031_0223bf2c { int unknown_0_, unknown_4_, unknown_8_, unknown_c_; };
 extern "C" void func_ov031_0223d884(Struct_ov031_0223d884);
-extern "C" void func_ov031_0223bf2c(Struct_ov031_0223bf2c);
+extern "C" void FreePointerStack_ov031_0223bf2c(Struct_ov031_0223bf2c);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 struct Struct_ov031_0223b870 {
     char unknown_0_[0x220];
@@ -20,7 +20,7 @@ static inline void inline_ov031_0223b870(void* arg0) {
 }
 static inline void inline_ov031_0223b870_2(void* arg0) {
     typedef void (*Type_ov031_02222bdc)(void*);
-    Type_ov031_02222bdc var0 = (Type_ov031_02222bdc)func_ov031_0223bf2c;
+    Type_ov031_02222bdc var0 = (Type_ov031_02222bdc)FreePointerStack_ov031_0223bf2c;
     var0(arg0);
 }
 

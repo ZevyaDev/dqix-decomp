@@ -332,25 +332,25 @@ extern "C" signed char GetBagItemCount_020a0b3c(struct ItemBag_0207cf30_3* bag, 
 extern "C" int func_02086d20(unsigned char* arg0);
 extern "C" int GetEquipmentBagItemCount_0207c7a0(void* bag, int itemId, int category);
 
-// USA: func_ov004_0215799c
-extern "C" ARM int func_ov004_0215799c(void* arg0, int arg1, unsigned int arg2, int arg3) {
-    int var0 = 0;
-    unsigned int var1 = (arg2 >= 8 && arg2 <= 9);
-    if (var1) {
-        void* var2 = arg0;
-        if (arg2 == 9) {
-            var2 = (char*)arg0 + 0x204 + 0xc00;
+// USA: GetDQVCItemRemainingCapacity_ov004_0215799c
+extern "C" ARM int GetDQVCItemRemainingCapacity_ov004_0215799c(void* party, int itemId, unsigned int category, int memberCount) {
+    int remainingCapacity = 0;
+    unsigned int isBagItem = (category >= 8 && category <= 9);
+    if (isBagItem) {
+        void* bag = party;
+        if (category == 9) {
+            bag = (char*)party + 0x204 + 0xc00;
         }
-        signed char var3 = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)var2, arg1);
-        int var4 = func_02086d20((unsigned char*)arg0);
-        var0 = (arg3 * 8 + 0x63) - (var3 + var4);
+        signed char bagCount = GetBagItemCount_020a0b3c((struct ItemBag_0207cf30_3*)bag, itemId);
+        int heldItemCount = func_02086d20((unsigned char*)party);
+        remainingCapacity = (memberCount * 8 + 0x63) - (bagCount + heldItemCount);
     } else {
-        unsigned int var5 = (arg2 <= 7);
-        if (var5) {
-            var0 = 0x63 - GetEquipmentBagItemCount_0207c7a0((char*)arg0 + 0x1d4, arg1, 9);
+        unsigned int isEquipment = (category <= 7);
+        if (isEquipment) {
+            remainingCapacity = 0x63 - GetEquipmentBagItemCount_0207c7a0((char*)party + 0x1d4, itemId, 9);
         }
     }
-    return var0;
+    return remainingCapacity;
 }
 
 struct ItemTable_0201099c_10;
@@ -1062,7 +1062,7 @@ extern "C" int ResetWirelessTask_ov017_021b1d44(unsigned char*, int, int);
 struct Struct_ov004_0215883c_4;
 extern "C" unsigned char func_ov017_021b2060(Struct_ov004_0215883c_4* arg0);
 struct Struct_ov004_0215883c_3;
-extern "C" unsigned char func_ov017_021b204c(Struct_ov004_0215883c_3* arg0);
+extern "C" unsigned char IsUserInfoErased_ov017_021b204c(Struct_ov004_0215883c_3* wirelessTask);
 struct MusicManager_02109bf4_4;
 extern "C" void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int fadeDuration);
 struct Struct_ov004_0215883c_2 { char unknown_0_[0xb4]; int downloadBufferSize_b4_; };
@@ -1109,13 +1109,13 @@ notZero:
 
         UpdateWirelessTask_ov017_021b1e24(var3, (int)var1);
         if (!func_ov017_021b2060((Struct_ov004_0215883c_4*)var3)) goto retTrue;
-        if (func_ov017_021b204c((Struct_ov004_0215883c_3*)var3)) {
+        if (IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)var3)) {
             if (*(int*)((char*)var0 + 0x4000 + Enum_ov004_0215883c_1172) == 0) {
                 QueueMenuScriptEntry_ov011_021848a0(arg0, 0x233d);
                 return 0;
             }
         }
-        if (func_ov017_021b204c((Struct_ov004_0215883c_3*)var3)) goto retTrue;
+        if (IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)var3)) goto retTrue;
         data_ov004_021707e0[0x13]++;
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x385);
         return 0;
@@ -1398,7 +1398,7 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" void* FindNounInTable_020e5294(void*, int);
 #endif
 
-extern "C" int func_ov004_0215799c(void*, int, unsigned int, int);
+extern "C" int GetDQVCItemRemainingCapacity_ov004_0215799c(void*, int, unsigned int, int);
 extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* menu, unsigned short gridId);
 extern "C" int func_ov004_0215d6f8(void*);
 extern "C" void* FindMenuGrid_ov004_02156ed0(void*, int);
@@ -1423,7 +1423,7 @@ extern "C" ARM int SelectDQVCItem_ov004_02158dcc(void* menu) {
     if (entry->remainingStock_4_0_ == 0) return 0;
 
     Struct_ov004_02158dcc_5* party = (Struct_ov004_02158dcc_5*)GetParty_02010828(GameState::GetInstance());
-    if (func_ov004_0215799c(party, entry->itemId_0_, item->category_8_0_, ((Struct_ov004_02158dcc_2*)data_ov004_021707e0)->memberCount_3a_) == 0) {
+    if (GetDQVCItemRemainingCapacity_ov004_0215799c(party, entry->itemId_0_, item->category_8_0_, ((Struct_ov004_02158dcc_2*)data_ov004_021707e0)->memberCount_3a_) == 0) {
         SetActiveMenuGrid_ov011_021849e0((struct Menu_ov004_02158dcc*)menu, 0);
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x236b);
         return 0;
@@ -1945,7 +1945,7 @@ extern "C" ARM int func_ov004_02159888(void* arg0) {
     struct Struct_ov004_02159888_2* var5 = ((struct Struct_ov004_02159888_2*)FindItemData_020dedd0(var4, *(short*)(data_ov004_021707e0 + 0xe)));
     if (!var5) return 0;
 
-    unsigned int var6 = ((unsigned int)func_ov004_0215799c(var2, var1->unknown_0_, (int)var5->unknown_8_0_, *(short*)(data_ov004_021707e0 + 0x3a)));
+    unsigned int var6 = ((unsigned int)GetDQVCItemRemainingCapacity_ov004_0215799c(var2, var1->unknown_0_, (int)var5->unknown_8_0_, *(short*)(data_ov004_021707e0 + 0x3a)));
     if (data_ov004_021707e0[0x11] >= var6) return 0;
 
     data_ov004_021707e0[0x11] = data_ov004_021707e0[0x11] + 1;
@@ -2938,7 +2938,7 @@ extern "C" ARM int func_ov004_0215b120(void* arg0) {
 struct ItemBag_02061c04_23;
 extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int itemId, int count);
 struct Struct_020838c4;
-extern "C" int func_020838c4(struct Struct_020838c4* arg0, int arg1);
+extern "C" int RemoveHeldItem_020838c4(struct Struct_020838c4* memberData, int itemId);
 
 struct Struct_ov004_0215b1d4 { unsigned short unknown_0_0_ : 13; unsigned short unknown_1_5_ : 3; };
 
@@ -2980,7 +2980,7 @@ extern "C" ARM int func_ov004_0215b1d4(void* arg0) {
         if (!var11) return 0;
         int var12 = func_02053c6c((unsigned char*)var11);
         short var13 = *(short*)(data_ov004_021707e0 + 0x6c);
-        func_020838c4((struct Struct_020838c4*)var12, var13);
+        RemoveHeldItem_020838c4((struct Struct_020838c4*)var12, var13);
     }
 
     ClearSelectedDQVCSaleItem_ov004_0215a2f8(data_ov004_021707e0);
@@ -3808,7 +3808,7 @@ void* LoadFileIntoMemory(const char* path, void* buffer, unsigned int* outLength
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 extern "C" void* func_ov004_0215c448(void* arg0);
 extern "C" void* func_ov004_0215c474(void* arg0);
-extern "C" ARM int func_ov023_021f6f20(void* arg0, int arg1, int arg2, int arg3, int arg4, unsigned int arg5);
+extern "C" ARM int InitSPRSpriteMenuObject_ov023_021f6f20(void* object, int menu, int id, int heapId, int textureNodeId, unsigned int fileName);
 extern "C" ARM void* GetMenuObjectSprite_ov023_021f7318(void* object);
 extern "C" ARM void func_ov023_021f7320(void* arg0);
 
@@ -3837,7 +3837,7 @@ extern "C" ARM int AddDQVCShopkeeperSprite_ov004_0215c30c(void* menu) {
     func_ov004_0215c448(&objectTemplate);
     memcpy(object, &objectTemplate, sizeof(objectTemplate));
 
-    if (func_ov023_021f6f20(object, (int)menu, 0x6a4, 6, 0, 0) == 0) {
+    if (InitSPRSpriteMenuObject_ov023_021f6f20(object, (int)menu, 0x6a4, 6, 0, 0) == 0) {
         int var3 = 0;
         func_ov004_0215c474(&objectTemplate);
         return var3;
@@ -3936,7 +3936,7 @@ extern "C" ARM int func_ov004_0215c50c(void* arg0) {
     if (!var10) return 0;
 
     int var11 = *(int*)((char*)var10 + 8);
-    int var12 = func_ov004_0215799c(var3, var1->unknown_0_, (unsigned int)(var11 << 28) >> 28, *(short*)(data_ov004_021707e0 + 0x3a));
+    int var12 = GetDQVCItemRemainingCapacity_ov004_0215799c(var3, var1->unknown_0_, (unsigned int)(var11 << 28) >> 28, *(short*)(data_ov004_021707e0 + 0x3a));
 
     if (data_ov004_021707e0[0x11] >= (unsigned int)var12) {
         data_ov004_021707e0[0x11] = (unsigned char)var12;
@@ -4024,7 +4024,7 @@ struct Struct_ov004_0215c774_4 {
 };
 extern "C" void* func_ov004_0215c448(void*);
 extern "C" void* func_ov004_0215c474(void*);
-extern "C" int func_ov023_021f6f20(void*, int, int, int, int, unsigned int);
+extern "C" int InitSPRSpriteMenuObject_ov023_021f6f20(void*, int, int, int, int, unsigned int);
 extern "C" void* GetMenuObjectSprite_ov023_021f7318(void*);
 extern "C" Struct_ov004_0215c774_3* FindMenuTextureNode_ov011_0218466c(void*, unsigned short);
 extern "C" void func_ov023_021f7320(void*);
@@ -4040,7 +4040,7 @@ extern "C" ARM int AddDQVCBackgroundSprite_ov004_0215c774(void* menu) {
     Struct_ov004_0215c774_2 objectTemplate;
     func_ov004_0215c448(&objectTemplate);
     memcpy(object, &objectTemplate, sizeof(objectTemplate));
-    if (func_ov023_021f6f20(object, (int)menu, 0x640, 10, 0, 0) == 0) {
+    if (InitSPRSpriteMenuObject_ov023_021f6f20(object, (int)menu, 0x640, 10, 0, 0) == 0) {
 #if defined(jpn)
         int var3 = 0;
         func_ov004_0215c474(&objectTemplate);

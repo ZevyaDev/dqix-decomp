@@ -106,7 +106,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
-extern "C" int func_02098268(int arg0, int arg1);
+extern "C" int IsGuestNPCId_02098268(int questersRest, int npcId);
 extern "C" Struct_ov017_021b8e8c GetNPCPosition_020406f8(struct NPC_0203de84_2* outPosition);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" int FindNPCIndexById_0203dfdc(void* npcManager, int id);
@@ -141,7 +141,7 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int arg2, int ar
 extern "C" void UpdateQuestDisplay_0208bb78(void* display, unsigned int ticks);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
-extern "C" void func_ov008_02184a3c(char* arg0, unsigned char arg1);
+extern "C" void SetBattleRecordsState_ov008_02184a3c(char* battleRecords, unsigned char state);
 extern "C" void func_0208beb4(unsigned char* arg0);
 extern "C" void func_ov017_021bd38c(void* arg0, int arg1, int arg2);
 
@@ -204,7 +204,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         ClearTimedMessageQueue_020d7aa0(GetTimedMessageQueue_020d7a50());
         talkTask->npcId_12c_ = talkTask->pNPCData_114_->npcId_0_;
         if (IsQuestersRestZone_020981e4((int)((char*)zone + Enum_ov017_021b8e8c_2112), zoneId) &&
-            func_02098268((int)((char*)zone + Enum_ov017_021b8e8c_2112), talkTask->pNPCData_114_->npcId_0_)) {
+            IsGuestNPCId_02098268((int)((char*)zone + Enum_ov017_021b8e8c_2112), talkTask->pNPCData_114_->npcId_0_)) {
             talkTask->isGuestTalk_128_ = 1;
         }
         Struct_ov017_021b8e8c npcPosition = GetNPCPosition_020406f8((NPC_0203de84_2*)npc);
@@ -421,7 +421,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         }
         if (talkTask->isGuestTalk_128_ != 0) {
             if (talkTask->isRecordsStateRequested_129_ == 0) {
-                func_ov008_02184a3c((char*)talkTask->pBattleRecords_118_, 0xd);
+                SetBattleRecordsState_ov008_02184a3c((char*)talkTask->pBattleRecords_118_, 0xd);
                 talkTask->isRecordsStateRequested_129_++;
                 break;
             }

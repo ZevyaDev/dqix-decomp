@@ -16,7 +16,7 @@ struct Struct_ov031_02290ca0_10 {
 extern struct Struct_ov031_02290ca0_10 gConnectionSettingsPage_ov031_02290ca0;
 
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
-extern "C" int func_ov031_0222fd9c(int arg0);
+extern "C" int IsConnectionSettingsItemEnabled_ov031_0222fd9c(int item);
 extern "C" void func_ov031_0222fe30(int arg0, int arg1, int arg2);
 
 // USA: func_ov031_0222fc48
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov031_0222fc48(int arg0, int arg1) {
 	case 1:
 		var1 = 0;
 		var2 = var1;
-		if (func_ov031_0222fd9c(var1) == 0) var2 = 2;
+		if (IsConnectionSettingsItemEnabled_ov031_0222fd9c(var1) == 0) var2 = 2;
 		break;
 	case 2: {
 		int var3 = 0;

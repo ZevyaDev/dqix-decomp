@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsTouchPressInRect_ov031_0223d49c(void*);
-extern "C" int func_ov031_0223d5ac(void*);
+extern "C" int IsTouchReleaseInRect_ov031_0223d5ac(void*);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" void ShowAccessPointListCursor_ov031_0222c8cc(void);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
@@ -59,11 +59,11 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         } while ((unsigned int)var0 < 5);
     }
 
-    if (func_ov031_0223d5ac(&gFullScreenTouchRect_ov031_022493b8)) {
+    if (IsTouchReleaseInRect_ov031_0223d5ac(&gFullScreenTouchRect_ov031_022493b8)) {
         unsigned char* var2 = &gAccessPointListTouchRects_ov031_02248e5c;
         int var3 = 0;
         do {
-            if (func_ov031_0223d5ac(var2)) {
+            if (IsTouchReleaseInRect_ov031_0223d5ac(var2)) {
                 signed char var4 = gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_50_;
                 if (var4 != var3) break;
                 unsigned char var5 = gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_51_;

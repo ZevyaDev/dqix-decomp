@@ -10,11 +10,11 @@ struct Struct_0206f81c_4 {
 			unsigned int unknown_0_4_ : 1;
 			unsigned int unknown_0_5_ : 1;
 			unsigned int unknown_0_6_ : 26;
-		} unknown_38_;
+		} flags_38_;
 	};
 };
 
-// USA: func_ov017_021b2c0c
-extern "C" ARM void func_ov017_021b2c0c(Struct_0206f81c_4* arg0, unsigned int arg1) {
-	arg0->unknown_38_.unknown_0_5_ = arg1;
+// USA: SetMenuTaskFieldHideSkipped_ov017_021b2c0c
+extern "C" ARM void SetMenuTaskFieldHideSkipped_ov017_021b2c0c(Struct_0206f81c_4* menuTask, unsigned int isFieldHideSkipped) {
+	menuTask->flags_38_.unknown_0_5_ = isFieldHideSkipped;
 }

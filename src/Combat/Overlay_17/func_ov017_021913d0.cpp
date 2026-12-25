@@ -19,7 +19,7 @@ extern "C" void func_ov017_021c1e40(struct Struct_ov017_021913d0* arg0);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
-extern "C" void func_ov017_021ce400(int arg0, int arg1);
+extern "C" void SendNPCCompanion_ov017_021ce400(int npcCompanionKind, int zoneId);
 
 struct Struct_ov017_021913d0_2 { int x_0_; int y_4_; int z_8_; };
 
@@ -43,7 +43,7 @@ extern "C" ARM void QueueNPCCompanionLoad_ov017_021913d0(unsigned char* gameReso
         func_0202ae18();
         if (IsNotLocalWirelessGuest_0202c508()) {
             unsigned short* zone = (unsigned short*)GetZone3D_02012fe4();
-            func_ov017_021ce400(npcCompanionKind, (unsigned short)*zone);
+            SendNPCCompanion_ov017_021ce400(npcCompanionKind, (unsigned short)*zone);
         }
     }
 }

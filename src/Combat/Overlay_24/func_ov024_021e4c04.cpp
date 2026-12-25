@@ -86,10 +86,10 @@ extern "C" short HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" int func_ov024_021e47dc(Struct_ov024_021e4604*);
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
-extern "C" void func_02087704(void*);
+extern "C" void LowerTensionStage_02087704(void*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" int func_02088840(unsigned char*);
-extern "C" int func_0208830c(unsigned char*);
+extern "C" int CanBePutToSleep_0208830c(unsigned char*);
 extern "C" int CanBeConfused_020883ac(unsigned char*);
 extern "C" int CanBeEnvenomated_02088540(unsigned char*);
 extern "C" int CanBeParalysed_0208824c(unsigned char*);
@@ -102,7 +102,7 @@ extern "C" int CanBecomeInactive_02088418(ModifiableCombatStats_02088418*, int, 
 extern "C" void SetInactive_02088474(void*, int, int);
 extern "C" void SetEnvenomated_02088560(unsigned char*);
 extern "C" void SetParalysis_0208826c(unsigned char*);
-extern "C" int func_0208776c(void*, int);
+extern "C" int CanChangeAttackBuff_0208776c(void*, int);
 extern "C" int CanChangeDefenseBuff_02087860(Struct_02087860*, unsigned char);
 void UpdateCombatantAttack(int, int);
 void UpdateCombatantDefense(int, int);
@@ -158,7 +158,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
 
         if (func_020851ac(member->pPartyMemberData_150_)
             && (HasTension_ov024_021da998((Struct_ov024_021da670_6*)combatant) || HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)combatant))) {
-            func_02087704(combatant->currentStats_);
+            LowerTensionStage_02087704(combatant->currentStats_);
             tensionStage = inline_ov000_0215a908_5(combatant)->tensionStage_24_;
             switch (tensionStage) {
             case 0: tensionMessageId = 0x17f; break;
@@ -186,7 +186,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
         }
 
         if (func_02085670(member->pPartyMemberData_150_)
-            && func_0208830c((unsigned char*)combatant->currentStats_)
+            && CanBePutToSleep_0208830c((unsigned char*)combatant->currentStats_)
             && (int)inline_ov000_0215a908_5(combatant)->sleepSusceptibility_47_ > 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 20.5f)) {
                 hasTension = HasTension_ov024_021da998((Struct_ov024_021da670_6*)combatant);
@@ -282,7 +282,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
         }
 
         if (IsAttackLoweringWeaponEquipped_020857c0(member->pPartyMemberData_150_)
-            && func_0208776c(combatant->currentStats_, 1)
+            && CanChangeAttackBuff_0208776c(combatant->currentStats_, 1)
             && inline_ov000_0215a908_5(combatant)->attackDownSusceptibility_4f_ != 0) {
             chance = 20.0f;
             if ((float)roll < chance) {

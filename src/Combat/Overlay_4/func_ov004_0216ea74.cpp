@@ -38,7 +38,7 @@ extern Struct_ov004_02171048 data_ov004_02171048;
 
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" int func_ov017_021b2090(Struct_ov004_021589e8 arg0, Struct_ov004_021589e8 arg1);
+extern "C" int IsDateTimeBefore_ov017_021b2090(Struct_ov004_021589e8 dateTime, Struct_ov004_021589e8 otherDateTime);
 extern "C" int GetZoneClearColor_0201e830(struct ZoneFeatures_0201e830* zoneFeatures);
 extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
 extern "C" void func_020c54a4(int, unsigned int, unsigned int, unsigned short);
@@ -125,7 +125,7 @@ extern "C" ARM int OpenAdventureLogUploadScreen_ov004_0216ea74(SafeAllocator* me
 
     Struct_ov004_0216ea74_2* wifiSaveBlock = &((Struct_ov004_0216ea74_3*)gameState)->wifiSaveBlock_6380_;
     if (wifiSaveBlock->uploadFlags_50_ & 1) {
-        if (func_ov017_021b2090(wifiSaveBlock->nextUploadDateTime_44_, data_ov004_02171048.pScreen_4_->openDateTime_38_) != 0) {
+        if (IsDateTimeBefore_ov017_021b2090(wifiSaveBlock->nextUploadDateTime_44_, data_ov004_02171048.pScreen_4_->openDateTime_38_) != 0) {
             data_ov004_02171048.pScreen_4_->uploadState_2e_[2] = 1;
         }
     }

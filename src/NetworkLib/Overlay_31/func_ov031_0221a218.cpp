@@ -8,22 +8,22 @@ extern "C" int func_020cf25c(void* arg0, void* arg1);
 extern "C" long long func_020cf990(int arg0, unsigned char* arg1);
 
 struct Struct_ov031_0221a218 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int year_0_;
+    unsigned int month_4_;
+    unsigned int day_8_;
     unsigned int unknown_c_;
 };
 
 struct Struct_ov031_0221a218_2 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int hour_0_;
+    unsigned int minute_4_;
+    unsigned int second_8_;
 };
 
 struct Struct_ov031_0224e688 {
-    int unknown_0_;
-    long long unknown_4_;
-    long long unknown_c_;
+    int isServerTimeKnown_0_;
+    long long deviceTimeAtSync_4_;
+    long long deviceTimeLead_c_;
 };
 
 extern char gHTTPDateTemplate_ov031_0224a224[];
@@ -31,82 +31,82 @@ extern const char* data_ov031_0224a1f4[12];
 extern Struct_ov031_0224e688 data_ov031_0224e688;
 extern int gErrorNumber_020f3390;
 
-// USA: func_ov031_0221a218
-extern "C" ARM int func_ov031_0221a218(const char* arg0) {
-    Struct_ov031_0221a218 var0;
-    Struct_ov031_0221a218_2 var1;
-    char var2[32];
-    long long var3;
-    long long var4;
-    int var5;
+// USA: SyncServerTimeFromHTTPDate_ov031_0221a218
+extern "C" ARM int SyncServerTimeFromHTTPDate_ov031_0221a218(const char* dateText) {
+    Struct_ov031_0221a218 date;
+    Struct_ov031_0221a218_2 time;
+    char dateTextCopy[32];
+    long long deviceTime;
+    long long serverTime;
+    int i;
 
-    if (strlen(arg0) != strlen(gHTTPDateTemplate_ov031_0224a224) || arg0[7] != ' ' || arg0[11] != ' ' || arg0[16] != ' '
-        || arg0[19] != ':' || arg0[22] != ':' || arg0[25] != ' ') {
+    if (strlen(dateText) != strlen(gHTTPDateTemplate_ov031_0224a224) || dateText[7] != ' ' || dateText[11] != ' ' || dateText[16] != ' '
+        || dateText[19] != ':' || dateText[22] != ':' || dateText[25] != ' ') {
         goto fail;
     }
-    if (func_020cf25c(&var0, &var1) != 0) {
+    if (func_020cf25c(&date, &time) != 0) {
         goto fail;
     }
-    var3 = func_020cf990((unsigned int)&var0, (unsigned char*)&var1);
-    if (var3 == -1) {
+    deviceTime = func_020cf990((unsigned int)&date, (unsigned char*)&time);
+    if (deviceTime == -1) {
         goto fail;
     }
 
-    strcpy(var2, arg0);
-    var2[7] = 0;
-    var2[11] = 0;
-    var2[16] = 0;
-    var2[19] = 0;
-    var2[22] = 0;
-    var2[25] = 0;
+    strcpy(dateTextCopy, dateText);
+    dateTextCopy[7] = 0;
+    dateTextCopy[11] = 0;
+    dateTextCopy[16] = 0;
+    dateTextCopy[19] = 0;
+    dateTextCopy[22] = 0;
+    dateTextCopy[25] = 0;
 
     gErrorNumber_020f3390 = 0;
-    var0.unknown_0_ = ParseDecimal_02005a94(&var2[12]);
+    date.year_0_ = ParseDecimal_02005a94(&dateTextCopy[12]);
     if (gErrorNumber_020f3390 == 0x22) {
         goto fail;
     }
-    var0.unknown_0_ -= 2000;
+    date.year_0_ -= 2000;
 
-    var0.unknown_4_ = 13;
-    var5 = 0;
+    date.month_4_ = 13;
+    i = 0;
     do {
-        if (strcmp(data_ov031_0224a1f4[var5], &var2[8]) == 0) {
-            var0.unknown_4_ = var5 + 1;
+        if (strcmp(data_ov031_0224a1f4[i], &dateTextCopy[8]) == 0) {
+            date.month_4_ = i + 1;
             break;
         }
-    } while (++var5 < 12);
-    if (var0.unknown_4_ > 12) {
+    } while (++i < 12);
+    if (date.month_4_ > 12) {
         goto fail;
     }
 
     gErrorNumber_020f3390 = 0;
-    var0.unknown_8_ = ParseDecimal_02005a94(&var2[5]);
+    date.day_8_ = ParseDecimal_02005a94(&dateTextCopy[5]);
     if (gErrorNumber_020f3390 == 0x22) {
         goto fail;
     }
     gErrorNumber_020f3390 = 0;
-    var1.unknown_0_ = ParseDecimal_02005a94(&var2[17]);
+    time.hour_0_ = ParseDecimal_02005a94(&dateTextCopy[17]);
     if (gErrorNumber_020f3390 == 0x22) {
         goto fail;
     }
     gErrorNumber_020f3390 = 0;
-    var1.unknown_4_ = ParseDecimal_02005a94(&var2[20]);
+    time.minute_4_ = ParseDecimal_02005a94(&dateTextCopy[20]);
     if (gErrorNumber_020f3390 == 0x22) {
         goto fail;
     }
     gErrorNumber_020f3390 = 0;
-    var1.unknown_8_ = ParseDecimal_02005a94(&var2[23]);
+    time.second_8_ = ParseDecimal_02005a94(&dateTextCopy[23]);
     if (gErrorNumber_020f3390 == 0x22) {
         goto fail;
     }
 
-    var4 = func_020cf990((int)&var0, (unsigned char*)&var1);
-    if (var4 == -1) {
+    serverTime = func_020cf990((int)&date, (unsigned char*)&time);
+    if (serverTime == -1) {
         goto fail;
     }
-    data_ov031_0224e688.unknown_c_ = var3 - var4;
-    data_ov031_0224e688.unknown_4_ = var3;
-    data_ov031_0224e688.unknown_0_ = 1;
+    data_ov031_0224e688.deviceTimeLead_c_ = deviceTime - serverTime;
+    data_ov031_0224e688.deviceTimeAtSync_4_ = deviceTime;
+    data_ov031_0224e688.isServerTimeKnown_0_ = 1;
     return 1;
 fail:
     return 0;

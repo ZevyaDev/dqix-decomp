@@ -1,42 +1,42 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_02240410 { void* unknown_0_; };
-extern "C" void func_ov031_02240410(void* arg0, int arg1, Struct_ov031_02240410** arg2, int* arg3);
-extern "C" signed char func_ov031_0224046c(void* arg0, void** arg1, int* arg2);
+struct Struct_ov031_02240410 { void* pNextBlock_0_; };
+extern "C" void LocateHTTPHeaderByte_ov031_02240410(void* response, int position, Struct_ov031_02240410** outBlock, int* outOffset);
+extern "C" signed char ReadNextHTTPHeaderByte_ov031_0224046c(void* response, void** block, int* offset);
 
-// USA: func_ov031_022404e8
-extern "C" ARM int func_ov031_022404e8(void* arg0, int arg1, int arg2, int* arg3) {
-	int var0 = 0;
-	if (arg3) {
-		*arg3 = -1;
+// USA: FindNextHTTPHeaderLine_ov031_022404e8
+extern "C" ARM int FindNextHTTPHeaderLine_ov031_022404e8(void* response, int startPosition, int endPosition, int* outColonPosition) {
+	int isAfterCarriageReturn = 0;
+	if (outColonPosition) {
+		*outColonPosition = -1;
 	}
-	if (arg1 >= arg2) {
+	if (startPosition >= endPosition) {
 		goto fail;
 	}
-	Struct_ov031_02240410* var1;
-	int var2;
-	func_ov031_02240410(arg0, arg1, &var1, &var2);
-	if (arg1 >= arg2) {
+	Struct_ov031_02240410* block;
+	int offset;
+	LocateHTTPHeaderByte_ov031_02240410(response, startPosition, &block, &offset);
+	if (startPosition >= endPosition) {
 		goto fail;
 	}
-	int var3 = arg1;
+	int position = startPosition;
 	do {
-		signed char var4 = func_ov031_0224046c(arg0, (void**)&var1, &var2);
-		if (var4 == ':' && arg3 && *arg3 < 0) {
-			*arg3 = var3;
+		signed char character = ReadNextHTTPHeaderByte_ov031_0224046c(response, (void**)&block, &offset);
+		if (character == ':' && outColonPosition && *outColonPosition < 0) {
+			*outColonPosition = position;
 		}
-		if (!var0) {
-			if (var4 == '\r') {
-				var0 = 1;
+		if (!isAfterCarriageReturn) {
+			if (character == '\r') {
+				isAfterCarriageReturn = 1;
 			}
 		} else {
-			if (var4 == '\n') {
-				return (var3 == arg2 - 1) ? 0 : var3 + 1;
+			if (character == '\n') {
+				return (position == endPosition - 1) ? 0 : position + 1;
 			}
-			var0 = 0;
+			isAfterCarriageReturn = 0;
 		}
-		var3++;
-	} while (var3 < arg2);
+		position++;
+	} while (position < endPosition);
 fail:
 	return -1;
 }

@@ -6,12 +6,12 @@ extern "C" int func_0201b588(int);
 
 extern unsigned short gZone3D_020fb3f0;
 
-// USA: func_0201bfd4
-extern "C" ARM void func_0201bfd4(Zone3D* arg0) {
-    GrottoStruct* var0 = GameState::GetInstance()->GetGrottoStruct();
+// USA: ClearMapBossDefeatOutsideGrotto_0201bfd4
+extern "C" ARM void ClearMapBossDefeatOutsideGrotto_0201bfd4(Zone3D* zone) {
+    GrottoStruct* grotto = GameState::GetInstance()->GetGrottoStruct();
     if (func_0201b588((int)(gZone3D_020fb3f0)) != 0) return;
-    if (var0->unknown_0[4] != 0) {
-        var0->unknown_0[3] = 0;
-        var0->unknown_0[4] = 0;
+    if (grotto->unknown_0[4] != 0) {
+        grotto->unknown_0[3] = 0;
+        grotto->unknown_0[4] = 0;
     }
 }

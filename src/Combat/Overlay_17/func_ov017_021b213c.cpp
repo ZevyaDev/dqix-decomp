@@ -8,9 +8,9 @@ struct Struct_ov004_021589e8 {
     unsigned int minute_3_2_ : 6;
 };
 
-extern "C" int func_ov017_021b2090(Struct_ov004_021589e8 arg0, Struct_ov004_021589e8 arg1);
+extern "C" int IsDateTimeBefore_ov017_021b2090(Struct_ov004_021589e8 dateTime, Struct_ov004_021589e8 otherDateTime);
 
 // USA: func_ov017_021b213c
 extern "C" ARM int func_ov017_021b213c(Struct_ov004_021589e8 arg0, Struct_ov004_021589e8 arg1) {
-	return func_ov017_021b2090(arg1, arg0);
+	return IsDateTimeBefore_ov017_021b2090(arg1, arg0);
 }

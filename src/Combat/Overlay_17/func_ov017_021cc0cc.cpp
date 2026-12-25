@@ -15,7 +15,7 @@ extern "C" void* func_0202ae24(void);
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" void* func_02052a10(char* arg0);
+extern "C" void* ConvertMemberNameToGlyphIndices_02052a10(char* member);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021cc0cc {
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021cc0cc(void) {
 	#if defined(jpn)
     const char* var5 = var3->baseStats_->unk;
 #else
-    const char* var5 = (const char*)func_02052a10((char*)var3);
+    const char* var5 = (const char*)ConvertMemberNameToGlyphIndices_02052a10((char*)var3);
 #endif
 	strncpy(var4.unknown_6_, var5, sizeof(var4.unknown_6_));
 	QueueOutgoingPacket_0205e330(var2, &var4, 0);

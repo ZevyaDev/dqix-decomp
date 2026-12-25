@@ -49,72 +49,72 @@ extern "C" void func_020a88e8(void* arg0);
 extern "C" void func_020aeb34(void);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
-// USA: func_020a84e0
-extern "C" ARM void func_020a84e0() {
-    GameState* var0 = GameState::GetInstance();
+// USA: UpdateZoneMechanisms_020a84e0
+extern "C" ARM void UpdateZoneMechanisms_020a84e0() {
+    GameState* gameState = GameState::GetInstance();
     GetGameResources();
-    struct GlobalFlags_02012de8* var1 = (struct GlobalFlags_02012de8*)func_020d6c00();
-    Zone3D* var2 = (Zone3D*)GetZone3D_02012fe4();
-    int var3 = (int)func_0205ec34();
-    unsigned char* var4;
-    int var5;
-    GameObject* var6;
-    int var7 = 0;
+    struct GlobalFlags_02012de8* globalFlags = (struct GlobalFlags_02012de8*)func_020d6c00();
+    Zone3D* zone = (Zone3D*)GetZone3D_02012fe4();
+    int flagManager = (int)func_0205ec34();
+    unsigned char* party;
+    int i;
+    GameObject* partyMember;
+    int featureIndex = 0;
     for (;;) {
-        Struct_020134e0::Struct_02018300* var8 = GetZoneFeature_0201e664((Struct_020134e0*)(&var2->substruct_6c_), var7);
-        var7++;
-        if (!var8) {
+        Struct_020134e0::Struct_02018300* feature = GetZoneFeature_0201e664((Struct_020134e0*)(&zone->substruct_6c_), featureIndex);
+        featureIndex++;
+        if (!feature) {
             break;
         }
-        if (var8->type_4_ != 0xc) {
+        if (feature->type_4_ != 0xc) {
             continue;
         }
-        unsigned char* var9 = (unsigned char*)&var8->typeData_2c_.unknown7_0_;
-        var4 = (unsigned char*)GetParty_02010828(var0);
-        var5 = 0;
-        while (var5 < *(unsigned char*)(var4 + 0xf7c)) {
-            var6 = var0->GetPartyMemberByIndex(*(unsigned char*)(var4 + 0xf78 + var5));
-            if (var6) {
-                if (!func_02046708(var1, 0x200000) &&
-                    func_02094b5c(var8, var6->obj3D_.unknown_4_) != 0) {
-                    switch (var9[0]) {
+        unsigned char* mechanism = (unsigned char*)&feature->typeData_2c_.unknown7_0_;
+        party = (unsigned char*)GetParty_02010828(gameState);
+        i = 0;
+        while (i < *(unsigned char*)(party + 0xf7c)) {
+            partyMember = gameState->GetPartyMemberByIndex(*(unsigned char*)(party + 0xf78 + i));
+            if (partyMember) {
+                if (!func_02046708(globalFlags, 0x200000) &&
+                    func_02094b5c(feature, partyMember->obj3D_.unknown_4_) != 0) {
+                    switch (mechanism[0]) {
                     case 2:
-                        func_020a8ac8(var9, var6->obj3D_.unknown_4_ & 0xff);
+                        func_020a8ac8(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                         break;
                     case 3:
-                        func_020a8c4c(var9, var6->obj3D_.unknown_4_ & 0xff);
+                        func_020a8c4c(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                         break;
                     }
                 }
-                switch (var9[0]) {
+                switch (mechanism[0]) {
                 case 2:
-                    LiftPartyMember_020a8b0c(var9, var6->obj3D_.unknown_4_ & 0xff);
+                    LiftPartyMember_020a8b0c(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                     break;
                 case 3:
-                    func_020a8d08(var9, var6->obj3D_.unknown_4_ & 0xff);
+                    func_020a8d08(mechanism, partyMember->obj3D_.unknown_4_ & 0xff);
                     break;
                 }
             }
-            var5++;
+            i++;
         }
-        if (!func_02046708(var1, 0x200000) &&
-            func_02094b5c(var8, GetOwnPartyLeaderObjectIndex_020100b0(var0)) != 0) {
-            if (var9[0] == 1) {
-                func_020a87d0(var9);
+        if (!func_02046708(globalFlags, 0x200000) &&
+            func_02094b5c(feature, GetOwnPartyLeaderObjectIndex_020100b0(gameState)) != 0) {
+            if (mechanism[0] == 1) {
+                func_020a87d0(mechanism);
             }
         } else {
-            if (var9[0] == 1) {
-                func_020a8874((struct Struct_020a84e0*)var9);
+            if (mechanism[0] == 1) {
+                func_020a8874((struct Struct_020a84e0*)mechanism);
             }
         }
-        if (var9[0] == 1) {
-            func_020a88e8(var9);
+        if (mechanism[0] == 1) {
+            func_020a88e8(mechanism);
         }
     }
-    if (var2->currentZoneID_ != 0x1644) {
+    if (zone->currentZoneID_ != 0x1644) {
         return;
     }
-    if (func_0206dfb0(var3, (unsigned char*)var3 + 0x8c, 0x384) == 0) {
+    if (func_0206dfb0(flagManager, (unsigned char*)flagManager + 0x8c, 0x384) == 0) {
         return;
     }
     func_020aeb34();

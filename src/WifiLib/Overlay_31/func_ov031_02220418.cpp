@@ -2,7 +2,7 @@
 struct Struct_ov031_02220418 { unsigned short unknown_0_; };
 struct Struct_ov031_02220418_2 { unsigned char unknown_0_[8]; unsigned char unknown_8_[1]; };
 extern "C" Struct_ov031_02220418_2* func_ov031_022201d8(void*, unsigned int*, unsigned int*);
-extern "C" Struct_ov031_02220418* func_ov031_02220248(unsigned char**, const void*, unsigned int*, unsigned int*);
+extern "C" Struct_ov031_02220418* ReadNextSimpleStartMessageField_ov031_02220248(unsigned char**, const void*, unsigned int*, unsigned int*);
 // USA: func_ov031_02220418
 extern "C" THUMB int func_ov031_02220418(void* arg0, int* arg1) {
     unsigned int var0, var1, var2, var3;
@@ -20,7 +20,7 @@ extern "C" THUMB int func_ov031_02220418(void* arg0, int* arg1) {
     unsigned char* var9 = (unsigned char*)var8 + var1;
     var4 += sizeof(var8->unknown_0_);
     Struct_ov031_02220418* var10;
-    while ((var10 = func_ov031_02220248(&var4, var9, &var2, &var3)) != 0) {
+    while ((var10 = ReadNextSimpleStartMessageField_ov031_02220248(&var4, var9, &var2, &var3)) != 0) {
         switch (var2) {
         case 1: {
             unsigned short var11 = var10->unknown_0_;

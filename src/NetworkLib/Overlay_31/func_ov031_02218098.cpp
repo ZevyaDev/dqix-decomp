@@ -65,7 +65,7 @@ extern "C" void ClearContextConnection_ov031_02203178();
 extern "C" int SendConnectionData_ov031_02203a84(void*, int);
 extern "C" void func_ov031_02203b8c();
 extern "C" int func_ov031_02217ecc(char*);
-extern "C" int func_ov031_02203b1c();
+extern "C" int GetReceivedLength_ov031_02203b1c();
 extern "C" int GetReceivedBytes_ov031_0220357c(unsigned int*);
 extern "C" int func_ov031_02217fb0(void*);
 extern "C" void ConsumeReceivedBytes_ov031_02203670(int);
@@ -127,7 +127,7 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
             request->unknown_1000_.status_20_ = 5;
             goto cleanup;
         }
-        length = func_ov031_02203b1c();
+        length = GetReceivedLength_ov031_02203b1c();
         if (length < 0)
             break;
         if (length > 0) {

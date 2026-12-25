@@ -39,7 +39,7 @@ struct KrakPotMenu_ov006_02157a60 {
 };
 
 extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2* menuLayout, int windowId);
-extern "C" void func_ov006_021573c8(void* arg0);
+extern "C" void ShowIngredientListLayoutGroup_ov006_021573c8(void* layout);
 extern "C" unsigned short func_ov006_021591ec(Struct_ov006_021591ec* arg0);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60* menu);
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov006_0215943c(KrakPotMenu_ov006_02157a60* arg0) {
     arg0->unknown_394_ |= 0x10;
     arg0->unknown_370_ = -1;
     arg0->quantity_38b_ = 0;
-    func_ov006_021573c8(arg0->unknown_100_);
+    ShowIngredientListLayoutGroup_ov006_021573c8(arg0->unknown_100_);
     unsigned short var0 = func_ov006_021591ec((Struct_ov006_021591ec*)arg0);
     arg0->unknown_394_ &= ~4;
     if (var0 > 8)

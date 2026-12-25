@@ -20,7 +20,7 @@ struct Struct_ov015_02190d7c_2;
 extern "C" int PopViewerMenuPage_ov015_021931cc(struct Struct_ov015_02190d7c_2* scene);
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 struct Struct_ov015_0218f1c4;
-extern "C" ARM void func_ov015_0218f1c4(struct Struct_ov015_0218f1c4* arg0);
+extern "C" ARM void UpdateViewerModel_ov015_0218f1c4(struct Struct_ov015_0218f1c4* viewerModel);
 
 struct Struct_ov015_02190d7c_3 {
     int unknown_0_;
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
 
     struct Struct_ov015_02190d7c_3* var2 = arg0->unknown_2c_;
     while (var2 != 0) {
-        func_ov015_0218f1c4((struct Struct_ov015_0218f1c4*)var2->unknown_0_);
+        UpdateViewerModel_ov015_0218f1c4((struct Struct_ov015_0218f1c4*)var2->unknown_0_);
         var2 = var2->unknown_4_;
     }
 

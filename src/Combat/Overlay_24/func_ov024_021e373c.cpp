@@ -6,7 +6,7 @@ struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(struct Struct_ov024_021da670_6* combatant);
 struct Struct_ov024_021dd028_5;
 extern "C" int HasSuperHighTension_ov024_021dd260(struct Struct_ov024_021dd028_5* combatant);
-extern "C" void func_02087704(void* arg0);
+extern "C" void LowerTensionStage_02087704(void* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 struct ActionRunner_ov024_021e2bd0;
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(struct ActionRunner_ov024_021e2bd0* actionRunner, int messageId);
@@ -20,7 +20,7 @@ extern "C" ARM unsigned long long func_ov024_021e373c(struct Struct_ov024_021e37
 	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	if (!HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)var0) && !HasSuperHighTension_ov024_021dd260((struct Struct_ov024_021dd028_5*)var0)) return 0;
-	func_02087704(var0->currentStats_);
+	LowerTensionStage_02087704(var0->currentStats_);
 	int var1 = 0;
 	int var2 = ((unsigned char*)var0->currentStats_)[0x24];
 	switch (var2) {

@@ -79,7 +79,7 @@ extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" float GetTensionMultiplier_02074738(int, int);
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 extern "C" void func_ov024_021f8938(void*, float*, float*, int, void*, GameObject*);
-extern "C" void func_ov024_021f6a4c(void*, void*);
+extern "C" void CopyActionEffect_ov024_021f6a4c(void*, void*);
 extern "C" void func_ov024_021fd858(void*);
 extern "C" void RankCandidateAction_ov024_021f9874(void*, void*, int, int);
 
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
         AppendActionEffect_ov024_021f6a1c(&var8, &var17);
         if (var0->unknown_18_0_ != 0) {
             arg0->unknown_25c_.unknown_3fc_ = &var8;
-            func_ov024_021f6a4c(&var16->unknown_400_, &var17);
+            CopyActionEffect_ov024_021f6a4c(&var16->unknown_400_, &var17);
             arg0->unknown_25c_.unknown_40c_ = var10;
             arg0->unknown_25c_.unknown_410_ = var9;
             func_ov024_021fd858(arg0);

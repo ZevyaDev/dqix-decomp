@@ -4,7 +4,7 @@ extern "C" void LoadFileToVRAM_ov031_022234d8(void* path, void* loadToVRAM);
 extern "C" int GetLocalizedPath_ov031_02223478(void* path);
 extern "C" int LoadFile_ov031_0223b61c(int path, int outLength, int alignAndDir);
 extern "C" void func_ov031_02234ea8(void* arg0);
-extern "C" void func_ov031_02234f34();
+extern "C" void MarkMainBG2ScreenForUpload_ov031_02234f34();
 
 extern "C" void LoadToMainObjStandardPalette(int, int, unsigned int);
 extern "C" void LoadToMainBG3CharacterData(int, int, unsigned int);
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov031_0222ec20(void) {
 	int var5 = LoadFile_ov031_0223b61c(var4, 0, 4);
 	gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_8_ = var5;
 	func_ov031_02234ea8((void*)gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_8_);
-	func_ov031_02234f34();
+	MarkMainBG2ScreenForUpload_ov031_02234f34();
 	int var6 = GetLocalizedPath_ov031_02223478(&var1);
 	int var7 = LoadFile_ov031_0223b61c(var6, 0, 4);
 	gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_c_ = var7;

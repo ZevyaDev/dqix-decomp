@@ -15,7 +15,7 @@
 extern "C" void* GetZone3D_02012fe4();
 extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" void* func_0205ec34();
-extern "C" void func_020a9a50(void* arg0, char* arg1, int arg2);
+extern "C" void LoadStoryData_020a9a50(void* storyData, char* flagManager, int isPartialRestore);
 extern "C" void func_020a9ba4(void* arg0);
 extern "C" void func_020a9af8(unsigned char* arg0);
 extern "C" void func_020a9b2c(void* arg0);
@@ -43,7 +43,7 @@ extern "C" ARM int RestoreStateFromSave_020abd20() {
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
         unsigned char* body = (unsigned char*)&g_fileScratchSpace[0] + 0x28000;
-        func_020a9a50(body + 0x2cac, (char*)func_0205ec34(), 1);
+        LoadStoryData_020a9a50(body + 0x2cac, (char*)func_0205ec34(), 1);
 #if defined(jpn)
         memcpy(((unsigned char*)GameState::GetInstance()) + 0x5c0c, body + 0x6c3c, 0x110);
 #else

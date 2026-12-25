@@ -1,38 +1,38 @@
 #include <globaldefs.h>
 
 struct Struct_ov003_0215efb8 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    unsigned short unknown_1c_;
-    unsigned char unknown_1e_;
-    unsigned char unknown_1f_;
-    unsigned char unknown_20_;
-    unsigned char unknown_21_;
-    unsigned char unknown_22_;
-    unsigned char unknown_23_;
-    unsigned char unknown_24_;
+    int pSelectedKey_0_;
+    int pKeyList_4_;
+    int pText_8_;
+    int textWidthLimit_c_;
+    int textBufferSize_10_;
+    int textLengthLimit_14_;
+    int repeatTimer_18_;
+    unsigned short repeatedKey_1c_;
+    unsigned char activeLayout_1e_;
+    unsigned char font_1f_;
+    unsigned char isShiftOn_20_;
+    unsigned char isVerticalWrapEnabled_21_;
+    unsigned char isLButtonEnabled_22_;
+    unsigned char isBButtonDeleteEnabled_23_;
+    unsigned char isKeyRepeatEnabled_24_;
 };
 
-// USA: func_ov003_0215efb8
-extern "C" ARM void func_ov003_0215efb8(Struct_ov003_0215efb8* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
-    arg0->unknown_8_ = 0;
-    arg0->unknown_c_ = 0;
-    arg0->unknown_10_ = 0;
-    arg0->unknown_14_ = 0;
-    arg0->unknown_18_ = 0;
-    arg0->unknown_1c_ = 0;
-    arg0->unknown_1e_ = 1;
-    arg0->unknown_1f_ = 0;
-    arg0->unknown_20_ = 0;
-    arg0->unknown_21_ = 1;
-    arg0->unknown_22_ = 0;
-    arg0->unknown_23_ = 1;
-    arg0->unknown_24_ = 1;
+// USA: InitKeyboard_ov003_0215efb8
+extern "C" ARM void InitKeyboard_ov003_0215efb8(Struct_ov003_0215efb8* keyboard) {
+    keyboard->pSelectedKey_0_ = 0;
+    keyboard->pKeyList_4_ = 0;
+    keyboard->pText_8_ = 0;
+    keyboard->textWidthLimit_c_ = 0;
+    keyboard->textBufferSize_10_ = 0;
+    keyboard->textLengthLimit_14_ = 0;
+    keyboard->repeatTimer_18_ = 0;
+    keyboard->repeatedKey_1c_ = 0;
+    keyboard->activeLayout_1e_ = 1;
+    keyboard->font_1f_ = 0;
+    keyboard->isShiftOn_20_ = 0;
+    keyboard->isVerticalWrapEnabled_21_ = 1;
+    keyboard->isLButtonEnabled_22_ = 0;
+    keyboard->isBButtonDeleteEnabled_23_ = 1;
+    keyboard->isKeyRepeatEnabled_24_ = 1;
 }

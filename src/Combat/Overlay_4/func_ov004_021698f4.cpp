@@ -20,7 +20,7 @@ extern "C" void SetActiveMenuGrid_ov011_021849e0(struct Menu_ov004_02158dcc* men
 extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
 struct Struct_ov004_021698f4;
 extern "C" void* ClearMenuGridCells_ov023_021f9c0c(struct Struct_ov004_021698f4* grid);
-extern "C" void func_ov023_021fb274(void* arg0, int arg1);
+extern "C" void SetMenuSpritePaletteIndex_ov023_021fb274(void* menuSprite, int paletteIndex);
 extern "C" void ShowOwnRecords_ov004_02169658(void* menu);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
@@ -67,7 +67,7 @@ extern "C" ARM int SwitchToOwnRecords_ov004_021698f4(void* menu) {
         }
     }
 
-    func_ov023_021fb274(ownRecordsButton, 2);
+    SetMenuSpritePaletteIndex_ov023_021fb274(ownRecordsButton, 2);
     ShowOwnRecords_ov004_02169658(menu);
     QueueMenuScriptEntry_ov011_021848a0(menu, 0x53);
     if (hasClosedWindow) {

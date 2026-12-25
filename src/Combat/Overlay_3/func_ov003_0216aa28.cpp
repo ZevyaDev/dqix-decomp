@@ -55,7 +55,7 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 #else
 #define APPLY_MENU(a,b,c,d,e) SetTextWindowText_0205d5d0(a,b,c,d,e)
 #endif
-extern "C" void func_ov003_02169a84(struct Struct_ov003_0216aa28_2* arg0, char* arg1, int arg2);
+extern "C" void BuildBankMenuText_ov003_02169a84(struct Struct_ov003_0216aa28_2* bank, char* buffer, int hasFrame);
 extern "C" void BuildBankAmountText_ov003_02169d10(struct Struct_ov003_0216aa28_2* bank, char* buffer, int hasFrame);
 extern "C" struct MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(struct MessageWindow_020465c0* window);
@@ -87,7 +87,7 @@ extern "C" ARM void RefreshBankWindows_ov003_0216aa28(struct Struct_ov003_0216aa
         unsigned char cursorWindowId = bank->cursorWindowId_194_;
         switch (cursorWindowId) {
         case 1:
-            func_ov003_02169a84(bank, bank->pTextBuffer_7c_, hasFrame);
+            BuildBankMenuText_ov003_02169a84(bank, bank->pTextBuffer_7c_, hasFrame);
             break;
         case 2:
             BuildBankAmountText_ov003_02169d10(bank, bank->pTextBuffer_7c_, hasFrame);

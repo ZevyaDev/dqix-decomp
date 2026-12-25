@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_0208776c(void* arg0, int arg1);
+extern "C" int CanChangeAttackBuff_0208776c(void* stats, int isLowering);
 struct Struct_020877c0;
 extern "C" int ChangeAttackBuff_020877c0(struct Struct_020877c0* stats, int stages);
 void UpdateCombatantAttack(int unused, int combatantId);
@@ -43,7 +43,7 @@ extern "C" ARM void* ApplyAttackBuffEffect_ov024_021db5ec(struct Struct_ov024_02
     if (var4 < 0) var3 = 1;
     if (arg6 != 0) {
         var1 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
-        if (func_0208776c(var0->currentStats_, (unsigned char)var3)) {
+        if (CanChangeAttackBuff_0208776c(var0->currentStats_, (unsigned char)var3)) {
             var5 = ChangeAttackBuff_020877c0((struct Struct_020877c0*)var0->currentStats_, (signed char)var4);
             UpdateCombatantAttack((int)arg0->pBattle_10_, arg2);
             var2 = true;

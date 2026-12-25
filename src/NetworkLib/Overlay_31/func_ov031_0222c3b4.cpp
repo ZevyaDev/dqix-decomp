@@ -5,7 +5,7 @@ extern "C" void FillTextLayer_ov031_0223ca40(void* textLayer, int color);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 extern "C" void func_ov031_0222c45c(int, int);
 extern "C" void func_ov031_0222c5d4(int, int);
-extern "C" void func_ov031_0222c660(void);
+extern "C" void PlaceAccessPointListIcons_ov031_0222c660(void);
 
 struct Struct_ov031_0222c3b4 {
     unsigned char unknown_0_[0xc];
@@ -47,5 +47,5 @@ extern "C" ARM void DrawAccessPointList_ov031_0222c3b4(void) {
     }
 
     MarkTextLayerForUpload_ov031_0223caec(gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_);
-    func_ov031_0222c660();
+    PlaceAccessPointListIcons_ov031_0222c660();
 }

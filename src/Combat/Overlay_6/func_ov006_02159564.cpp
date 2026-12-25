@@ -8,7 +8,7 @@
 
 extern "C" void func_ov006_0215f3d8(void *arg0);
 extern "C" void ShowCursorIngredientInfo_ov006_0215f740(void *menu);
-extern "C" int func_ov006_021595b4(void *arg0);
+extern "C" int UpdateKrakPotIngredientListButtons_ov006_021595b4(void *menu);
 
 // USA: func_ov006_02159564
 extern "C" ARM int func_ov006_02159564(void *arg0) {
@@ -19,5 +19,5 @@ extern "C" ARM int func_ov006_02159564(void *arg0) {
 		ShowCursorIngredientInfo_ov006_0215f740(arg0);
 		return 0;
 	}
-	return func_ov006_021595b4(arg0) != 0;
+	return UpdateKrakPotIngredientListButtons_ov006_021595b4(arg0) != 0;
 }

@@ -20,7 +20,7 @@ struct Struct_ov031_022048a8_2 {
 struct Struct_ov031_0224c980_18 { unsigned char unknown_0_[0x48]; int (*unknown_48_)(); };
 extern Struct_ov031_0224c980_18 gIPStack_ov031_0224c980;
 extern "C" void SendConnectionData_ov031_02203a84(void*, int);
-extern "C" int func_ov031_02203b1c();
+extern "C" int GetReceivedLength_ov031_02203b1c();
 extern "C" void YieldCurrentContext_ov031_02200264();
 extern "C" Struct_ov031_022048a8* GetReceivedBytes_ov031_0220357c(unsigned int*);
 extern "C" void ConsumeReceivedBytes_ov031_02203670(unsigned int);
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov031_022048a8(const unsigned char* arg0, unsigned int a
     unsigned int var7 = GetCurrentTimestamp() >> 16;
     while (gIPStack_ov031_0224c980.unknown_48_() && !var6 &&
            (int)((unsigned int)(GetCurrentTimestamp() >> 16) - var7) < 15) {
-        if (!func_ov031_02203b1c()) YieldCurrentContext_ov031_02200264();
+        if (!GetReceivedLength_ov031_02203b1c()) YieldCurrentContext_ov031_02200264();
         else {
             Struct_ov031_022048a8* var8 = GetReceivedBytes_ov031_0220357c(&var1);
             if (var1 > 12 && arg2 == (unsigned short)((var8->unknown_0_ >> 8) | (var8->unknown_0_ << 8))) {

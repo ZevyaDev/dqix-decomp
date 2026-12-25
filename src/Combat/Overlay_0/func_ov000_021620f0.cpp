@@ -133,7 +133,7 @@ extern "C" void func_ov000_02161274(GameObject* arg0);
 extern "C" void func_02048934(void* arg0, Struct_02048934* arg1, Random* arg2);
 extern "C" void func_ov000_02161bec(unsigned char* arg0);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
-extern "C" void func_02048850(Struct_02048850* arg0, Struct_02048850_2* arg1);
+extern "C" void SetEnemyMonsterData_02048850(Struct_02048850* enemy, Struct_02048850_2* monsterData);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 
@@ -189,7 +189,7 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
                 enemy->pCurrentStats_138_ = currentStats;
                 enemy->pBaseStats_134_ = monsterBattleData->baseStats_2c_;
                 enemy->pMonsterBattleData_148_ = monsterBattleData;
-                func_02048850((Struct_02048850*)enemy, monsterData);
+                SetEnemyMonsterData_02048850((Struct_02048850*)enemy, monsterData);
                 enemy->obj3D_0_.MakeHidden();
                 SetCombatantOffBattlefield_02049f3c((unsigned char*)enemy);
                 SetGameObjectByIndex_0200fd38(gameState, enemySlot + 0xc0, (GameObject*)enemy);

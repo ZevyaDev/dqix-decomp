@@ -11,11 +11,11 @@ struct Struct_02011b24 {
         struct {
             unsigned char unknown_0_0_ : 1;
         } unknown1_0_;
-    } unknown_63dc_;
+    } realmOfTheMightyFlags_63dc_;
 };
 
-// USA: func_02011b24
-extern "C" ARM void func_02011b24(struct Struct_02011b24* arg0) {
-    arg0->unknown_63dc_.unknown_0_ = 0;
-    arg0->unknown_63dc_.unknown1_0_.unknown_0_0_ = 1;
+// USA: MarkInRealmOfTheMighty_02011b24
+extern "C" ARM void MarkInRealmOfTheMighty_02011b24(struct Struct_02011b24* gameState) {
+    gameState->realmOfTheMightyFlags_63dc_.unknown_0_ = 0;
+    gameState->realmOfTheMightyFlags_63dc_.unknown1_0_.unknown_0_0_ = 1;
 }

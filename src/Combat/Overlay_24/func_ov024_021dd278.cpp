@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 struct Struct_02010088;
 extern "C" int IsDead_02010088(Struct_02010088*);
-extern "C" void func_0208902c(unsigned char*, int);
+extern "C" void ReviveWithHP_0208902c(unsigned char*, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*,void*,int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int,int,int);
@@ -45,7 +45,7 @@ extern "C" ARM void* func_ov024_021dd278(Struct_ov024_021dd278_4* arg0,int arg1,
             break;
         }
         short var8=(int)(var6*(float)(unsigned int)var1->currentStats_->primaryStats.maxHP);
-        func_0208902c((unsigned char*)var1->currentStats_, var8);
+        ReviveWithHP_0208902c((unsigned char*)var1->currentStats_, var8);
         SetActionResultFlag_ov000_02159eac(arg0->unknown_10_,&var4,3);
         ((Struct_ov024_021dd278_2*)var1->currentStats_)->unknown_3b_0_=1;
         if(inline_ov000_021537b8(arg2)){

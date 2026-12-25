@@ -37,7 +37,7 @@ extern "C" ARM void* func_ov011_0218513c(void* arg0);
 #else
 extern "C" ARM void* func_ov011_0218513c(void* arg0);
 #endif
-extern "C" ARM int func_ov023_021f6f20(void* arg0, int arg1, int arg2, int arg3, int arg4, unsigned int arg5);
+extern "C" ARM int InitSPRSpriteMenuObject_ov023_021f6f20(void* object, int menu, int id, int heapId, int textureNodeId, unsigned int fileName);
 extern "C" ARM void* GetMenuObjectSprite_ov023_021f7318(void* object);
 
 struct Struct_02012fa4;
@@ -73,7 +73,7 @@ extern "C" ARM int AddCurrentMenuSpriteClone_ov011_02187a14(struct Struct_ov011_
     func_ov011_02185110((Struct_ov011_02185020_3*)&objectTemplate);
     memcpy(object, &objectTemplate, sizeof(objectTemplate));
 
-    if (func_ov023_021f6f20(object, (int)menu, id, heapId, 0, 0) == 0) {
+    if (InitSPRSpriteMenuObject_ov023_021f6f20(object, (int)menu, id, heapId, 0, 0) == 0) {
         func_ov011_0218513c(&objectTemplate);
         return 0;
     }

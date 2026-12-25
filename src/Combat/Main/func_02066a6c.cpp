@@ -21,7 +21,7 @@ struct Struct_02042b98_3;
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3*, int, int);
 extern "C" void DrawWindowFrame_0202f404(void*, int, int);
 extern "C" void func_020681b4(Struct_02066a6c_8*, int, int, short);
-extern "C" void func_020417b0(Struct_02066a6c_8*, int, int, int);
+extern "C" void DrawGlyphQuad_020417b0(Struct_02066a6c_8*, int, int, int);
 extern "C" void func_02066934(Struct_02066a6c_5*, void*, Struct_02066a6c_8*, int, int, int);
 
 extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
@@ -69,7 +69,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_5* arg0, int arg1) {
             if (arg1) func_02066934(arg0, arg0->unknown_0_, var10, var6, var7, 15);
             else {
                 func_020681b4(var10, var6, var7, 0);
-                func_020417b0(var10, arg0->unknown_174c_, 0, 31);
+                DrawGlyphQuad_020417b0(var10, arg0->unknown_174c_, 0, 31);
             }
             var6 += 10;
         }
@@ -101,7 +101,7 @@ extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3*, int, int);
 extern "C" void DrawWindowFrame_0202f404(void*, int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
 extern "C" void func_02066ce0(Struct_02066a6c_4*, int, int, short);
-extern "C" void func_020417b0(Struct_02066a6c_4*, int, int, int);
+extern "C" void DrawGlyphQuad_020417b0(Struct_02066a6c_4*, int, int, int);
 extern "C" void func_020654b8(Struct_02066a6c_7*, void*, Struct_02066a6c_4*, int, int, int);
 
 // USA: func_02066a6c
@@ -151,7 +151,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
             if (arg1) func_020654b8(arg0, arg0->unknown_34_, var14, var19, var20, 15);
             else {
                 func_02066ce0(var14, var19, var20, 0);
-                func_020417b0(var14, arg0->unknown_187c_, 0, 31);
+                DrawGlyphQuad_020417b0(var14, arg0->unknown_187c_, 0, 31);
             }
             if (var14->unknown_18_) var19 += var14->unknown_18_->unknown_4_ + 1;
         }

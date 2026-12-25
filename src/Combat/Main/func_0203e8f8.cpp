@@ -115,7 +115,7 @@ extern "C" unsigned int func_020d8524(void* arg0, const void* arg1, unsigned int
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 
 struct Struct_021075f4;
-extern "C" void func_020401e4(Struct_021075f4* arg0);
+extern "C" void ClearNPCSpriteCache_020401e4(Struct_021075f4* spriteCache);
 extern "C" void InitNPCManager_0203cf58(Struct_021075f4* npcManager);
 
 struct Struct_021075f4 {
@@ -335,6 +335,6 @@ extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_020
 
 inline Struct_021075f4::Struct_021075f4()
 {
-    func_020401e4(this);
+    ClearNPCSpriteCache_020401e4(this);
     InitNPCManager_0203cf58(this);
 }

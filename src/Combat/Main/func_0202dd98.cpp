@@ -7,7 +7,7 @@ struct Struct_021015a0_7 { char unknown_0_[0x10]; int linkState_10_; char unknow
 struct Struct_021023c0 { char unknown_0_[0x820]; };
 extern Struct_021015a0_7 gLocalWirelessLink_021015a0;
 extern Struct_021023c0 data_021023c0, gWirelessRecordShare_02102be0;
-extern "C" int func_0202d0b4();
+extern "C" int EndLocalWirelessHostSearch_0202d0b4();
 extern "C" void ResetLocalWirelessLink_0202dd28();
 extern "C" int func_020d68d0(void*);
 extern "C" void SetLocalWirelessLinkError_0202c848(int);
@@ -21,7 +21,7 @@ static inline int inline_0202dd98() { return gLocalWirelessLink_021015a0.linkSta
 extern "C" ARM void StopLocalWirelessLink_0202dd98() {
     if (gLocalWirelessLink_021015a0.linkState_10_ == 1) return;
     if (gLocalWirelessLink_021015a0.linkState_10_ == 2) {
-        if (!func_0202d0b4()) ResetLocalWirelessLink_0202dd28();
+        if (!EndLocalWirelessHostSearch_0202d0b4()) ResetLocalWirelessLink_0202dd28();
         return;
     }
     if (gLocalWirelessLink_021015a0.linkState_10_ != 6 && gLocalWirelessLink_021015a0.linkState_10_ != 5 && gLocalWirelessLink_021015a0.linkState_10_ != 4) {

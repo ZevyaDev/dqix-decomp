@@ -10,7 +10,7 @@ struct SoundEffectManager_02000c9c_17;
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" SafeAllocator* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
-extern "C" int func_ov031_0221156c(void* arg0);
+extern "C" int VerifyWifiAccountRecord_ov031_0221156c(void* accountRecord);
 extern "C" void CloseSoundEffectArchive_0205e8d4(void* manager);
 extern "C" void CloseSoundArchive_0203a950(void* manager);
 extern "C" int func_ov031_02212cbc(void* arg0);
@@ -63,7 +63,7 @@ extern "C" ARM int CheckAdventureLogUploadConditions_ov004_0216f634(void* menu) 
 #else
         memcpy(accountRecord, &((Struct_ov004_0216f634*)((char*)gameState + 0x6380))->accountRecord_4_, 0x40);
 #endif
-        data_ov004_02171048.pScreen_4_->hasUserInfo_32_ = func_ov031_0221156c(accountRecord) != 0;
+        data_ov004_02171048.pScreen_4_->hasUserInfo_32_ = VerifyWifiAccountRecord_ov031_0221156c(accountRecord) != 0;
         data_ov004_02171048.pScreen_4_->isUserInfoMatching_33_ = func_ov031_02211608(accountRecord) != 0;
         LoadOverlay_020a1940(OVERLAY_ID(32));
         InitMusicManager_0209c174((MusicManager_02000c9c_16*)&gMusicManager_02109bf4);

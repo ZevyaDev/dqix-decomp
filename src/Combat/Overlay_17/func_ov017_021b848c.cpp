@@ -43,7 +43,7 @@ struct Struct_ov017_021b848c_2 {
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov017_021c9c64(unsigned short arg0, unsigned char arg1);
+extern "C" void EndBattleAndNotifyPlayers_ov017_021c9c64(unsigned short battleId, unsigned char isFieldMonsterKept);
 extern "C" void func_ov017_021c8b78(unsigned short arg0);
 extern "C" void* func_020d6c00(void);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -65,7 +65,7 @@ extern "C" ARM void StartBattleWithMembers_ov017_021b848c(Struct_ov017_021b848c_
 
     int isValidOwnerIndex = ownerObjectIndex >= 0 && ownerObjectIndex <= 3;
     if (!isValidOwnerIndex || joinedMembers[ownerObjectIndex] == 0 || gameState->GetGameObjectByIndex(ownerObjectIndex) == NULL) {
-        func_ov017_021c9c64(battleManager->battleId_24_, 0);
+        EndBattleAndNotifyPlayers_ov017_021c9c64(battleManager->battleId_24_, 0);
         func_ov017_021c8b78(battleManager->battleId_24_);
         battleManager->state_6b4_ = 5;
         return;

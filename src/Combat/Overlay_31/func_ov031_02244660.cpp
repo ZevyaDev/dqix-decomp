@@ -36,7 +36,7 @@ static const int kTransferDoneOffset = 0x30;
 #endif
 extern "C" int func_ov031_02211764(int*, int*);
 extern "C" void func_ov031_02211820();
-extern "C" int func_ov031_0221156c(void*);
+extern "C" int VerifyWifiAccountRecord_ov031_0221156c(void*);
 extern "C" void func_ov031_022114fc(Struct_ov031_022114fc*, int);
 extern "C" int func_ov031_02211608(void*);
 extern "C" int func_ov031_022115d0(void*);
@@ -80,7 +80,7 @@ extern "C" ARM void RunAdventureLogUpload_ov031_02244660(Struct_02245528* wirele
     switch ((*(unsigned char*)(sessionBytes + 0x35))) {
     case 0:
         memcpy(&gWifiAccountRecord_ov031_02291e68, &((Struct_ov031_02244660*)((unsigned char*)gameState + kSessionSaveOffset))->accountRecord_4_, sizeof(Struct_ov031_02291e68));
-        if (!func_ov031_0221156c(&gWifiAccountRecord_ov031_02291e68)) {
+        if (!VerifyWifiAccountRecord_ov031_0221156c(&gWifiAccountRecord_ov031_02291e68)) {
             func_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);
         } else if (!func_ov031_02211608(&gWifiAccountRecord_ov031_02291e68)) {
             func_ov031_022114fc((Struct_ov031_022114fc*)&gWifiAccountRecord_ov031_02291e68, 0x5944514a);

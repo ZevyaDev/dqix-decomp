@@ -14,11 +14,11 @@ enum { Enum_ov003_02173788_202 = 0xca };
 #endif
 
 
-extern "C" void func_020a620c(void* arg0);
+extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
 
 // USA: func_ov003_02173788
 extern "C" ARM void func_ov003_02173788(unsigned char* arg0) {
-    func_020a620c(arg0 + Enum_ov003_02173788_216);
+    UpdateSlimeBG_020a620c(arg0 + Enum_ov003_02173788_216);
     if (arg0[Enum_ov003_02173788_239] != 0) {
         return;
     }

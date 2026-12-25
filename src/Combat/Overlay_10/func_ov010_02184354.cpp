@@ -104,7 +104,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 
 struct Struct_ov010_02184354 { short x_0_; short y_2_; short z_4_; };
-extern "C" void func_ov017_021d360c(int arg0, unsigned char arg1, int arg2, struct Struct_ov010_02184354 arg3);
+extern "C" void SendPitfallEvent_ov017_021d360c(int eventKind, unsigned char diggerObjectIndex, int zoneIdOrObjectIndex, struct Struct_ov010_02184354 pitPosition);
 
 struct Struct_ov010_02184354_2 {
     unsigned short currentZoneID_0_;
@@ -406,7 +406,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
         if (currentLeader != NULL) {
             func_020340b4((struct Struct_020340b4*)currentLeader);
         }
-        func_ov017_021d360c(0, GetProtagonistObjectIndex_020100a8(gameState), zone->currentZoneID_0_, pitPosition);
+        SendPitfallEvent_ov017_021d360c(0, GetProtagonistObjectIndex_020100a8(gameState), zone->currentZoneID_0_, pitPosition);
         taskData->step_0_ = 3;
     } else if (step == 3) {
         GameState* gameState = GameState::GetInstance();

@@ -18,7 +18,7 @@ struct Struct_ov005_02153954 {
 extern "C" int SelectEquipMenuCategory_ov005_02158560(Struct_ov005_02153954*, unsigned char, int);
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954*, int);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954*, unsigned char, unsigned char);
-extern "C" int func_ov005_021585fc(Struct_ov005_02153954*, int);
+extern "C" int ChangeEquipMenuPage_ov005_021585fc(Struct_ov005_02153954*, int);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954*);
 
 // USA: func_ov005_02156658
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov005_02156658(Struct_ov005_02153954* arg0, int arg1, i
         if (arg1 > 137 && arg1 < 153) var5 = -1;
         if (arg1 > 230 && arg1 < 246) var5 = 1;
         if (var5 == 0) return;
-        var0 = func_ov005_021585fc(arg0, var5);
+        var0 = ChangeEquipMenuPage_ov005_021585fc(arg0, var5);
         if (var5 < 0) arg0->flags_3dcc_ |= 0x20000;
         else arg0->flags_3dcc_ |= 0x40000;
     }

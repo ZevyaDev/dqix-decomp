@@ -50,7 +50,7 @@ extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, u
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" int GetMusicState_0209ca68(char* manager);
 extern "C" void EndBattleMusic_0209c530(void* manager);
-extern "C" void func_ov017_021c9c64(unsigned short arg0, int arg1);
+extern "C" void EndBattleAndNotifyPlayers_ov017_021c9c64(unsigned short battleId, int isFieldMonsterKept);
 extern "C" void ClearPartyBattleId_ov017_021c98f4(int battleId, int isForced);
 
 // USA: CancelBattleJoin_ov017_021b86f8
@@ -100,6 +100,6 @@ extern "C" ARM void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021b86f8* battl
     ClearFlags00(gameResources, 4);
     battleManager->battleFlags_6b6_ |= 0x2000;
     battleManager->state_6b4_ = 3;
-    func_ov017_021c9c64(battleId, isFieldMonsterKept);
+    EndBattleAndNotifyPlayers_ov017_021c9c64(battleId, isFieldMonsterKept);
     ClearPartyBattleId_ov017_021c98f4(battleId, 1);
 }

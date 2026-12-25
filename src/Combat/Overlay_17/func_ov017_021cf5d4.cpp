@@ -7,7 +7,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetQueueHead_02046b1c(struct Queue_02046b1c* queue);
 extern "C" void InitZoneEntry_02070378(char*);
 struct Struct_02011b24;
-extern "C" void func_02011b24(struct Struct_02011b24* arg0);
+extern "C" void MarkInRealmOfTheMighty_02011b24(struct Struct_02011b24* gameState);
 
 struct Struct_ov017_021cf5d4 {
     unsigned char unknown_0_[4];
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021cf5d4(void* arg0, struct Struct_ov017_021cf5d4
     var2.unknown_0_ = arg1->unknown_4_;
     var2.unknown_2_ = 1;
     if (arg1->unknown_7_ != 0) {
-        func_02011b24((struct Struct_02011b24*)arg2);
+        MarkInRealmOfTheMighty_02011b24((struct Struct_02011b24*)arg2);
     }
     SetZoneEntry_0200fcfc(arg2, &var2);
 }

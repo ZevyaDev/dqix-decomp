@@ -85,7 +85,7 @@ extern "C" void Memset_ov031_0221e52c(void* destination, int value, unsigned int
 extern "C" void func_ov031_0221d008(Struct_ov031_0221c5ac* arg0);
 extern "C" void SetAOSSSessionStatus_ov031_0221d060(int status);
 extern "C" void func_ov031_0221cfdc(void);
-extern "C" int func_ov031_0221d384(int arg0);
+extern "C" int ReportAOSSProgress_ov031_0221d384(int progressStage);
 extern "C" void FreeAOSSMemory_ov031_0221c4ac(void* block);
 extern "C" int func_ov031_0221e964(void* arg0);
 extern "C" int func_ov031_0221d294(void* arg0);
@@ -187,7 +187,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
     }
 
     attemptCount = 0;
-    func_ov031_0221d384(0);
+    ReportAOSSProgress_ov031_0221d384(0);
     retryDelay = connectRetry.retryDelay_2_;
     for (;;) {
         if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
@@ -217,7 +217,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
         attemptCount++;
     }
 
-    func_ov031_0221d384(1);
+    ReportAOSSProgress_ov031_0221d384(1);
     Memset_ov031_0221e52c(connectSettings, 0, 0x3c);
     if (func_ov031_0221d310(connectSettings) != 0) {
         parameters->resultCode_116_ = 0xf;
@@ -459,7 +459,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                     return -1;
                 }
                 attemptCount = 0;
-                func_ov031_0221d384(4);
+                ReportAOSSProgress_ov031_0221d384(4);
                 for (;;) {
                     if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
                         FreeAOSSMemory_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);

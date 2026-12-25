@@ -165,7 +165,7 @@ extern "C" void ResetLocalWireless_0202aec0(Struct_0202aec0_2*);
 extern "C" void* func_0202ae24();
 extern "C" void ResetLocalWirelessPacketQueue_0205e22c(void*);
 extern "C" void VectorizedMemset(void*, int, unsigned int);
-extern "C" void* func_02052a10(char*);
+extern "C" void* ConvertMemberNameToGlyphIndices_02052a10(char*);
 extern "C" short* GetAppearance_02052e2c(Struct_02052e2c*);
 extern "C" int GetAlchemyCount_020ac0b4(void*);
 extern "C" int AddElapsedPlayTime_020ac4f8(int);
@@ -204,7 +204,7 @@ extern "C" ARM void StartTagMode_ov003_02170d88(Struct_ov003_02170d88_4* tagMode
 #if defined(jpn)
     strcpy(tagMode->guestRecord_1c0_.name_0_.characters_0_, (const char*)partyMember->baseStats_);
 #else
-    strcpy(tagMode->guestRecord_1c0_.name_0_.characters_0_, (const char*)func_02052a10((char*)partyMember));
+    strcpy(tagMode->guestRecord_1c0_.name_0_.characters_0_, (const char*)ConvertMemberNameToGlyphIndices_02052a10((char*)partyMember));
 #endif
     tagMode->guestRecord_1c0_.vocation_b_ = partyMember->pPartyMemberData_150_->vocation_950_;
     tagMode->guestRecord_1c0_.level_c_ = partyMember->pPartyMemberData_150_->levels_16c_[partyMember->pPartyMemberData_150_->vocation_950_];

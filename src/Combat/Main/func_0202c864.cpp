@@ -4,7 +4,7 @@ extern char gLocalWirelessLink_021015a0;
 extern char data_02101600;
 extern char gWirelessHostSettings_02101640;
 
-extern "C" int func_0202c958(void);
+extern "C" int RequestLocalWirelessHosting_0202c958(void);
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
 extern "C" void func_0202c918(unsigned short* arg0);
 extern "C" int func_020d68dc(int arg0, unsigned int arg1, void* arg2);
@@ -38,7 +38,7 @@ extern "C" ARM void func_0202c864(unsigned short* arg0)
             *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         }
     } else {
-        if (func_0202c958() == 0) {
+        if (RequestLocalWirelessHosting_0202c958() == 0) {
             *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         }
     }

@@ -29,8 +29,8 @@ extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" int IsReflecting_ov024_021eda60(GameObject*);
 extern "C" int func_ov024_021edbc0(GameObject*);
-extern "C" int func_ov024_021edbd8(GameObject*);
-extern "C" int func_ov024_021edbf0(GameObject*);
+extern "C" int HasFeelTheBurn_ov024_021edbd8(GameObject*);
+extern "C" int HasRotstopper_ov024_021edbf0(GameObject*);
 extern "C" int func_ov024_021edc20(Struct_ov024_021eda78_6*);
 extern "C" int func_ov024_021e47dc(Struct_ov024_021e4604*);
 extern "C" int func_ov024_021edc08(Struct_ov024_021eda78_5*);
@@ -61,8 +61,8 @@ extern "C" ARM int func_ov024_021f3e64(int* arg0, int arg1, int arg2, int* arg3,
             || HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)var8)
             || IsReflecting_ov024_021eda60(var8)
             || func_ov024_021edbc0(var8)
-            || func_ov024_021edbd8(var8)
-            || func_ov024_021edbf0(var8)
+            || HasFeelTheBurn_ov024_021edbd8(var8)
+            || HasRotstopper_ov024_021edbf0(var8)
             || func_ov024_021edc20((Struct_ov024_021eda78_6*)var8)
             || func_ov024_021e47dc((Struct_ov024_021e4604*)var8)
             || func_ov024_021edc08((Struct_ov024_021eda78_5*)var8)

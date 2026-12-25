@@ -132,7 +132,7 @@ struct Struct_020a13c4;
 extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4*);
 extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 struct Struct_020a1180;
-extern "C" void func_020a1380(Struct_020a1180*);
+extern "C" void ClearAccoladeEntry_020a1380(Struct_020a1180*);
 extern "C" void func_ov003_021580a0(Struct_ov003_021575dc*);
 struct AccoladeTable_020a15bc;
 extern "C" void* FindAccolade_020a15bc(AccoladeTable_020a15bc*, int);
@@ -400,7 +400,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             Struct_ov003_021575dc entries[12];
             Struct_ov003_021575dc* entry = entries;
             do {
-                func_020a1380((Struct_020a1180*)entry);
+                ClearAccoladeEntry_020a1380((Struct_020a1180*)entry);
                 func_ov003_021580a0(entry);
                 entry++;
             } while (entry < entries + 12);

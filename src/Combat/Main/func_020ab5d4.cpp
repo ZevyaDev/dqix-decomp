@@ -21,7 +21,7 @@
 extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" void func_020a93e0(char* arg0);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_020a9a50(void* arg0, char* arg1, int arg2);
+extern "C" int LoadStoryData_020a9a50(void* storyData, char* flagManager, int isPartialRestore);
 extern "C" void func_02042764(unsigned char* arg0, char* arg1, int arg2);
 extern "C" void __clear(void* arg0, int arg1);
 
@@ -100,7 +100,7 @@ extern "C" ARM int LoadSaveSummary_020ab5d4(void* saveProgress, int arg1, int ar
     }
     unsigned char* storyData = body + 0x2cac;
     void* flagManager = func_0205ec34();
-    func_020a9a50(storyData, (char*)flagManager, 0);
+    LoadStoryData_020a9a50(storyData, (char*)flagManager, 0);
     saveSummary.hasTitleStar_45_ = func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x796);
     saveSummary.storyChapter_46_ = *(int*)storyData;
     saveSummary.isStartingInEvent_47_ = func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x1142) != 0;
@@ -147,7 +147,7 @@ extern "C" ARM int LoadSaveSummary_020ab5d4(void* saveProgress, int arg1, int ar
     }
     unsigned char* storyData = body + 0x2cac;
     void* flagManager = func_0205ec34();
-    func_020a9a50(storyData, (char*)flagManager, 0);
+    LoadStoryData_020a9a50(storyData, (char*)flagManager, 0);
     saveSummary.hasTitleStar_d5_ = func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x796);
     saveSummary.storyChapter_d6_ = *(int*)storyData;
     saveSummary.isStartingInEvent_d7_ = func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, 0x1142) != 0;

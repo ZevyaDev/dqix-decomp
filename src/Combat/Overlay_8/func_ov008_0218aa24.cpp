@@ -122,7 +122,7 @@ extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*, unsigned char, unsigned char);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" Struct_ov008_0218aa24* func_02053c6c(unsigned char*);
-extern "C" void func_ov008_0218b240(Struct_ov008_0218aa24_3* arg0);
+extern "C" void ForceCloseBattleRecordsDialog_ov008_0218b240(Struct_ov008_0218aa24_3* battleRecordsDialog);
 extern "C" void func_02042764(const void* arg0, char* arg1, int arg2);
 extern "C" void* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
@@ -173,7 +173,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             if (var10 == 0) var8 = 1;
         }
         if (var8) {
-            func_ov008_0218b240(arg0);
+            ForceCloseBattleRecordsDialog_ov008_0218b240(arg0);
             return;
         }
         Struct_ov008_0218aa24_5* var11 = var9->unknown_150_;
@@ -285,7 +285,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             if (var30 == 0) var28 = 1;
         }
         if (var28) {
-            func_ov008_0218b240(arg0);
+            ForceCloseBattleRecordsDialog_ov008_0218b240(arg0);
             return;
         }
         Struct_ov008_0218aa24_5* var31 = var29->unknown_150_;

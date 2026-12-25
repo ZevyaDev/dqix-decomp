@@ -110,9 +110,9 @@ extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
 struct Struct_0206f81c_3;
-extern "C" void func_ov017_021b2bf4(Struct_0206f81c_3* arg0, unsigned int arg1);
+extern "C" void SetMenuTaskFadeOutSkipped_ov017_021b2bf4(Struct_0206f81c_3* menuTask, unsigned int isFadeOutSkipped);
 struct Struct_0206f81c_4;
-extern "C" void func_ov017_021b2c0c(Struct_0206f81c_4* arg0, unsigned int arg1);
+extern "C" void SetMenuTaskFieldHideSkipped_ov017_021b2c0c(Struct_0206f81c_4* menuTask, unsigned int isFieldHideSkipped);
 struct Struct_0206f81c_5;
 extern "C" void SetMenuTaskScreenResetOnClose_ov017_021b2bdc(Struct_0206f81c_5* menuTask, unsigned int isScreenReset);
 struct Queue_020469f8;
@@ -528,8 +528,8 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                 case 7: {
                     unsigned char* menuTask = *(unsigned char**)((char*)var74 + 0x3000 + REGION_VALUE(0x92c, 0xb4c));
                     ResetMenuTask_ov017_021b2174(menuTask);
-                    func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
-                    func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
+                    SetMenuTaskFadeOutSkipped_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
+                    SetMenuTaskFieldHideSkipped_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
                     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, gMedalMenuFileName_020f0b4c);
                     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_02168684, OVERLAY_ID(4));
                     PrependToQueue_020469f8(var76, (struct QueueNode_020469f8_2*)menuTask);
@@ -538,8 +538,8 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                 case 8: {
                     unsigned char* menuTask = *(unsigned char**)((char*)var74 + 0x3000 + REGION_VALUE(0x92c, 0xb4c));
                     ResetMenuTask_ov017_021b2174(menuTask);
-                    func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
-                    func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
+                    SetMenuTaskFadeOutSkipped_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
+                    SetMenuTaskFieldHideSkipped_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
                     SetMenuTaskScreenResetOnClose_ov017_021b2bdc((Struct_0206f81c_5*)menuTask, 0);
                     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, gRealmOfTheMightyMenuFileName_020f0b56);
                     SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));

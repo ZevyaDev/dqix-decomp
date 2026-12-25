@@ -2,46 +2,46 @@
 
 struct Struct_ov031_022410d8 { int headerLength_0_; };
 
-extern "C" int func_ov031_022404e8(Struct_ov031_022410d8* arg0, int arg1, int arg2, int* arg3);
+extern "C" int FindNextHTTPHeaderLine_ov031_022404e8(Struct_ov031_022410d8* response, int startPosition, int endPosition, int* outColonPosition);
 extern "C" int func_ov031_022405b8(Struct_ov031_022410d8* arg0, int arg1, int arg2);
-extern "C" int func_ov031_02240628(Struct_ov031_022410d8* arg0, int arg1, int arg2, const char* arg3, int arg4);
+extern "C" int CompareHTTPHeaderText_ov031_02240628(Struct_ov031_022410d8* response, int position, int endPosition, const char* text, int terminator);
 
-// USA: func_ov031_022410d8
-extern "C" ARM int func_ov031_022410d8(Struct_ov031_022410d8* arg0, const char* arg1, int* arg2) {
-	int var0;
-	int var1 = func_ov031_022404e8(arg0, 0xc, arg0->headerLength_0_, &var0);
-	if (var1 <= 0) {
+// USA: FindHTTPHeaderValue_ov031_022410d8
+extern "C" ARM int FindHTTPHeaderValue_ov031_022410d8(Struct_ov031_022410d8* response, const char* headerName, int* outValuePosition) {
+	int colonPosition;
+	int linePosition = FindNextHTTPHeaderLine_ov031_022404e8(response, 0xc, response->headerLength_0_, &colonPosition);
+	if (linePosition <= 0) {
 		goto fail;
 	}
 	{
-		int var2;
+		int nextLinePosition;
 		do {
-			var2 = func_ov031_022404e8(arg0, var1, arg0->headerLength_0_, &var0);
-			if (var0 > 0 && func_ov031_02240628(arg0, var1, var0, arg1, 0) == 0) {
-				if (var0 + 1 < arg0->headerLength_0_) {
+			nextLinePosition = FindNextHTTPHeaderLine_ov031_022404e8(response, linePosition, response->headerLength_0_, &colonPosition);
+			if (colonPosition > 0 && CompareHTTPHeaderText_ov031_02240628(response, linePosition, colonPosition, headerName, 0) == 0) {
+				if (colonPosition + 1 < response->headerLength_0_) {
 					// volatile read: the ROM reloads the length here instead of reusing the
 					// register from the bounds check above.
-					int var3 = func_ov031_022404e8(arg0, var0 + 1, *(volatile int*)arg0, 0);
-					int var4;
-					if (var3 <= 0) {
-						var4 = arg0->headerLength_0_;
+					int positionAfterValueLine = FindNextHTTPHeaderLine_ov031_022404e8(response, colonPosition + 1, *(volatile int*)response, 0);
+					int valueEnd;
+					if (positionAfterValueLine <= 0) {
+						valueEnd = response->headerLength_0_;
 					} else {
-						if (var3 < 2) {
+						if (positionAfterValueLine < 2) {
 							return -1;
 						}
-						var4 = var3 - 2;
+						valueEnd = positionAfterValueLine - 2;
 					}
-					int var5 = func_ov031_022405b8(arg0, var0 + 1, var4);
-					if (var5 < 0) {
-						var5 = var4;
+					int valueStart = func_ov031_022405b8(response, colonPosition + 1, valueEnd);
+					if (valueStart < 0) {
+						valueStart = valueEnd;
 					}
-					*arg2 = var5;
-					return var4 - var5;
+					*outValuePosition = valueStart;
+					return valueEnd - valueStart;
 				}
 				return 0;
 			}
-			var1 = var2;
-		} while (var2 > 0);
+			linePosition = nextLinePosition;
+		} while (nextLinePosition > 0);
 	}
 fail:
 	return -1;

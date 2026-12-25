@@ -54,7 +54,7 @@ extern "C" void SetWirelessReceiveCallback_020d4770(int receiverIndex, int callb
 extern "C" void BusyWait_020c976c(unsigned int cycles);
 extern "C" void func_020c9be0(void);
 
-extern "C" void func_ov027_021db490(void);
+extern "C" void BeginMultibootWirelessSetup_ov027_021db490(void);
 extern "C" int func_020d507c(int arg0, Struct_0202db64* arg1);
 extern "C" int func_020d6a84(int arg0, int arg1);
 extern "C" int func_020d51a8(int arg0, int arg1);
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov027_021db524(Struct_ov027_021db524* arg0) {
             Type_ov027_021db524 var0 = *(Type_ov027_021db524*)(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_ + 0x51c);
             var0(0x100, arg0);
         } else {
-            func_ov027_021db490();
+            BeginMultibootWirelessSetup_ov027_021db490();
         }
         break;
 

@@ -97,7 +97,7 @@ extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1
 extern "C" void func_ov024_021f8938(void*, float*, float*, int, void*, void*);
 extern "C" void EstimateActionDamage_ov024_021fa7ec(void*, float*, float*, float*, int*, float, float, void*, void*, int);
 extern "C" void func_ov024_021f8d80(void*, int*, void*, void*, int, float*, float*, int, void*);
-extern "C" void func_ov024_021f6a4c(void*, void*);
+extern "C" void CopyActionEffect_ov024_021f6a4c(void*, void*);
 extern "C" void func_ov024_021fd858(void*);
 extern "C" void RankCandidateAction_ov024_021f9874(void*, void*, int, int);
 
@@ -212,7 +212,7 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
         if (averageDamages[enemyIndex] >= 0.1f && !HasTension_ov024_021da998((Struct_ov024_021da670_6*)member) &&
             !HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)member)) {
             tacticAI->evaluation_25c_.pEffects_3fc_ = &effects;
-            func_ov024_021f6a4c(&tacticAI->evaluation_25c_.effect_400_, &effect);
+            CopyActionEffect_ov024_021f6a4c(&tacticAI->evaluation_25c_.effect_400_, &effect);
             tacticAI->evaluation_25c_.pTarget_40c_ = enemy;
             tacticAI->evaluation_25c_.targetIndex_410_ = enemyIndex;
             func_ov024_021fd858(tacticAI);

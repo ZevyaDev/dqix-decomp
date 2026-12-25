@@ -84,8 +84,8 @@ extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int*, int, int, int, in
 extern "C" void BuildKrakPotItemLists_ov006_02158de0(void*);
 extern "C" void func_ov006_02153744(void*, void*, void*, int);
 struct Struct_02071ffc_4;
-extern "C" void func_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
-extern "C" void func_ov006_02158cac(void*);
+extern "C" void FilterAndSortAlchemyRecipeList_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
+extern "C" void ResetRecipeListPages_ov006_02158cac(void*);
 extern "C" void SetKrakPotRecipeStates_ov006_02153c60(void*, int, unsigned short);
 extern "C" void SetKrakPotRecipeList_ov006_0215373c(void*, void*);
 struct MenuLayout_02081164;
@@ -437,13 +437,13 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         menu->state_38f_ = 1;
         menu->step_390_ = 0;
         func_ov006_02153744((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), (char*)menu + REGIONAL_OFFSET(0x140, 0x14c), (void*)menu->pRecipeStates_38_, 0x1d8 - 1);
-        func_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), -1, -1, 0, 0, (short*)((char*)menu + 0x35c));
+        FilterAndSortAlchemyRecipeList_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), -1, -1, 0, 0, (short*)((char*)menu + 0x35c));
         scratch.recipeCount_0_ = 0;
-        func_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &scratch.recipeCount_0_);
+        FilterAndSortAlchemyRecipeList_02071ffc((Struct_02071ffc_4*)((char*)menu + REGIONAL_OFFSET(0x140, 0x14c)), menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &scratch.recipeCount_0_);
         int firstRecipe = menu->pListFirstRecipe_14c_;
         menu->pFirstRecipe_2c_ = firstRecipe;
         menu->pPageFirstRecipe_30_ = firstRecipe;
-        func_ov006_02158cac(menu);
+        ResetRecipeListPages_ov006_02158cac(menu);
         SetKrakPotRecipeStates_ov006_02153c60((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), menu->pRecipeStates_38_, 0x1d7);
         SetKrakPotRecipeList_ov006_0215373c((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), (char*)menu + REGIONAL_OFFSET(0x140, 0x14c));
         if ((menu->flags_394_ & 2) == 0) {

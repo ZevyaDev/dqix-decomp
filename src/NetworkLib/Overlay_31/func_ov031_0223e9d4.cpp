@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0223fb60(void*, unsigned int);
+extern "C" void ZeroBytes_ov031_0223fb60(void*, unsigned int);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(void*);
 extern "C" int func_ov031_0223fba4(void*, int, int, int);
 extern "C" void EncodeBase64_ov031_0223e454(void*, void*, int);
@@ -11,7 +11,7 @@ struct Struct_ov031_0223e9d4 { int unknown_0_; int unknown_4_; char unknown_8_[0
 extern "C" ARM int func_ov031_0223e9d4(void* arg0, void* arg1, int arg2, int arg3) {
 	Struct_ov031_0223e9d4 var0;
 	unsigned char var1[0x10];
-	func_ov031_0223fb60(&var0, 0x14);
+	ZeroBytes_ov031_0223fb60(&var0, 0x14);
 	UnpackWifiCredentials_ov031_0221ae00(&var0);
 	unsigned long long var2 = *(unsigned long long*)&var0;
 	if (var2 == 0) return 0;

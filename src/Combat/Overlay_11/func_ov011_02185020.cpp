@@ -36,7 +36,7 @@ extern "C" ARM void* func_ov011_0218513c(void* arg0);
 #else
 extern "C" ARM void* func_ov011_0218513c(void* arg0);
 #endif
-extern "C" ARM int func_ov023_021f6f20(void* arg0, int arg1, int arg2, int arg3, int arg4, unsigned int arg5);
+extern "C" ARM int InitSPRSpriteMenuObject_ov023_021f6f20(void* object, int menu, int id, int heapId, int textureNodeId, unsigned int fileName);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov011_02185020(struct Struct_ov011_02185020_2* arg0) {
     func_ov011_02185110((Struct_ov011_02185020_3*)&var7);
     memcpy(var6, &var7, sizeof(var7));
 
-    if (func_ov023_021f6f20(var6, (int)var4, var0, var1, var2, var3) == 0) {
+    if (InitSPRSpriteMenuObject_ov023_021f6f20(var6, (int)var4, var0, var1, var2, var3) == 0) {
         func_ov011_0218513c(&var7);
         return 0;
     }

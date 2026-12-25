@@ -51,7 +51,7 @@ struct Struct_ov001_021561e0_2 { Object3D obj3D_0_; char unknown_ac_[RG(0xe0, 0x
 struct Struct_ov001_021561e0_3 { char unknown_0_[0x8c]; unsigned char flags_8c_[1]; };
 struct ActiveZone_020fdd44;
 struct Struct_02018300_2;
-extern "C" int func_ov001_02153994();
+extern "C" int UpdateEventScript_ov001_02153994();
 extern "C" int* func_0202ae18();
 extern "C" void func_ov001_0215aac8();
 extern "C" void CloseStaffRoll_ov028_021d8c20(void*);
@@ -73,7 +73,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: UpdateEventTeardownState_ov001_021561e0
 extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0_4* eventTask) {
-    if (func_ov001_02153994() != 1) return eventTask->state_a_;
+    if (UpdateEventScript_ov001_02153994() != 1) return eventTask->state_a_;
     eventTask->isScriptFinished_106_ = 1;
     if (!UpdateFontLoad_02094b4c(GetFontLoader_02094a00())) return 11;
     GameResources* gameResources = GetGameResources();

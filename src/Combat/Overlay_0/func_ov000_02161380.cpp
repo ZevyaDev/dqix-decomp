@@ -32,7 +32,7 @@ extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStat
 extern "C" void func_ov000_02161bec(unsigned char* arg0);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
-extern "C" void func_02048850(Struct_02048850* arg0, Struct_02048850_2* arg1);
+extern "C" void SetEnemyMonsterData_02048850(Struct_02048850* enemy, Struct_02048850_2* monsterData);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
@@ -307,7 +307,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             newEnemy->pCurrentStats_138_ = newEnemyStats;
             newEnemy->pBaseStats_134_ = monsterBattleData + 0x2c;
             newEnemy->pMonsterBattleData_148_ = monsterBattleData;
-            func_02048850((Struct_02048850*)newEnemy, monsterData);
+            SetEnemyMonsterData_02048850((Struct_02048850*)newEnemy, monsterData);
             func_02048934(newEnemy, (Struct_02048934*)monsterBattleData, (Random*)battleScene->pBattle_29c_);
             unsigned short maxHP = newEnemy->maxHP_188_;
             unsigned short maxMP = newEnemy->maxMP_18a_;

@@ -13,7 +13,7 @@ extern "C" int HasTension_ov024_021da998(struct Struct_ov024_021da670_6* combata
 extern "C" int HasSuperHighTension_ov024_021dd260(struct Struct_ov024_021dd028_5* combatant);
 extern "C" void SetEnemyRageSubsided_020488cc(unsigned char* enemy, int hasRageSubsided);
 extern "C" void ClearRage_02088e64(unsigned char* stats);
-extern "C" void func_02087704(void* arg0);
+extern "C" void LowerTensionStage_02087704(void* stats);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void* target, void* result, int listIndex);
 extern "C" struct ActionResult_ov000_021584e8* GetNextActionResult_ov000_0215e958(void* battle);
@@ -50,7 +50,7 @@ extern "C" ARM unsigned long long func_ov024_021e3f14(struct Struct_ov024_021e3f
     var3.lowBits_0_ = 0;
     var3.highBits_4_ = 0;
     if (HasTension_ov024_021da998((struct Struct_ov024_021da670_6*)var0) || HasSuperHighTension_ov024_021dd260((struct Struct_ov024_021dd028_5*)var0)) {
-        func_02087704(var0->currentStats_);
+        LowerTensionStage_02087704(var0->currentStats_);
         int var4 = 0;
         unsigned char var5 = ((struct Struct_ov024_021e3f14*)var0->currentStats_)->unknown_24_;
         switch (var5) {

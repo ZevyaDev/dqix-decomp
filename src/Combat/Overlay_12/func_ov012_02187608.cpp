@@ -89,11 +89,11 @@ struct TextWindowManager_0205d6a0;
 struct SoundEffectManager_02108760;
 struct ProfileMenu_ov012_02186a7c;
 
-extern "C" int func_ov023_021e63bc(Struct_ov012_02187608* arg0);
-extern "C" void func_ov023_021e61f4(Struct_ov012_02187608* arg0);
+extern "C" int GetTouchedArrowDirection_ov023_021e63bc(Struct_ov012_02187608* profileMenuBytes);
+extern "C" void UpdateBirthDateArrowFlags_ov023_021e61f4(Struct_ov012_02187608* profileMenu);
 extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187608* profileMenu, unsigned char windowId, int hasCursorMark);
 extern "C" int IsTextWindowTouched_0205df38(void* windowManager, int windowId);
-extern "C" void func_ov023_021e6378(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void SetActiveBirthDateWindow_ov023_021e6378(void* profileMenu, int activeWindowId, int yearPalette, int monthPalette, unsigned char dayPalette);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187608* menu);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
     {
         int var1 = 0;
         int var2 = 1;
-        int var3 = func_ov023_021e63bc(arg0);
+        int var3 = GetTouchedArrowDirection_ov023_021e63bc(arg0);
         if (g_keyManager.TestKeyRepeat(0x80) || var3 < 0)
         {
             if (arg0->unknown_13aa_ != 0)
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         {
             arg0->unknown_13a9_ = 0;
         }
-        func_ov023_021e61f4(arg0);
+        UpdateBirthDateArrowFlags_ov023_021e61f4(arg0);
         if (g_keyManager.TestKeysPressed(0x80) || arg0->unknown_13a9_ <= -3)
         {
             if (arg0->enabledArrowFlags_13ab_ & 2)
@@ -216,7 +216,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
 #if defined(jpn)
             func_ov023_021e65a0(arg0);
 #else
-            func_ov023_021e6378(arg0, 8, 1, 0, 1);
+            SetActiveBirthDateWindow_ov023_021e6378(arg0, 8, 1, 0, 1);
 #endif
             var1 = 1;
             var2 = 0;
@@ -227,7 +227,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
 #if defined(jpn)
             func_ov023_021e65e8(arg0);
 #else
-            func_ov023_021e6378(arg0, 9, 1, 1, 0);
+            SetActiveBirthDateWindow_ov023_021e6378(arg0, 9, 1, 1, 0);
 #endif
             var1 = 1;
             var2 = 0;

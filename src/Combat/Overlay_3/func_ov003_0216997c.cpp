@@ -40,7 +40,7 @@ extern "C" ARM void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0
 
 struct Struct_0201099c_3;
 extern "C" int func_020420e8(char* arg0, int arg1);
-extern "C" void func_ov003_02169a84(char* arg0, char* arg1, int arg2);
+extern "C" void BuildBankMenuText_ov003_02169a84(char* bank, char* buffer, int hasFrame);
 #if !defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov003_0216997c(void* arg0) {
     *(unsigned char*)(var0 + Enum_ov003_0216997c_1261) = 0;
 
     memset(*(char**)(var0 + 0x7c), 0, Enum_ov003_0216997c_2400);
-    func_ov003_02169a84(var0, *(char**)(var0 + 0x7c), 0);
+    BuildBankMenuText_ov003_02169a84(var0, *(char**)(var0 + 0x7c), 0);
 #if defined(jpn)
     OpenTextWindow_0205d304(var0 + Enum_ov003_0216997c_228, *(char**)(var0 + 0x7c), 0, 1, 0, 1, 0);
 #else

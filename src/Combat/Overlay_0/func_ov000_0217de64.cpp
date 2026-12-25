@@ -11,7 +11,7 @@
 #endif
 
 
-extern "C" int func_02092bcc(void* arg0, int arg1);
+extern "C" int UpdateCallToArms_02092bcc(void* callToArms, int ticks);
 extern "C" int ReleaseCallToArms_02092b34(void* callToArms);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
@@ -20,7 +20,7 @@ extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int pa
 extern "C" ARM void func_ov000_0217de64(char* arg0, int arg1, int arg2) {
     unsigned short var0 = *(unsigned short*)(arg0 + REGION_OFFSET_0);
     *(unsigned short*)(arg0 + REGION_OFFSET_0) = var0 & ~0x100;
-    int var1 = func_02092bcc(arg0 + 0x7c, *(int*)(arg0 + 0x94c));
+    int var1 = UpdateCallToArms_02092bcc(arg0 + 0x7c, *(int*)(arg0 + 0x94c));
     if (var1 == 0) {
         return;
     }

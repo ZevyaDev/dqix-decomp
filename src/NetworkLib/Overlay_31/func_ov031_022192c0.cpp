@@ -66,8 +66,8 @@ struct Struct_ov031_022192c0 {
 extern "C" int func_ov031_02217c00(Struct_ov031_022192c0_3* arg0, Struct_ov031_0224e624* arg1);
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(Struct_ov031_022192c0_3* request);
 extern "C" void func_ov031_0221a1d4(int arg0);
-extern "C" int func_ov031_02217d1c(Struct_ov031_022192c0_3* arg0);
-extern "C" void func_ov031_02217db4(Struct_ov031_022192c0_3* arg0, int arg1);
+extern "C" int AddConnectionAndContentLengthHeaders_ov031_02217d1c(Struct_ov031_022192c0_3* request);
+extern "C" void StartHTTPRequest_ov031_02217db4(Struct_ov031_022192c0_3* request, int priority);
 extern "C" int func_ov031_02218b8c(Struct_ov031_022192c0_3* arg0, int arg1);
 extern "C" char* FindHTTPResponseValue_ov031_02218e2c(Struct_ov031_022192c0_3* request, const char* label);
 extern "C" int ParseDecimal_02005a94(const char* string);
@@ -158,8 +158,8 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         G.requestSettings_18_.timeout_18_ = 20000;
         G.pTestState_0_->errorCode_1004_ = -2;
         if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
-        if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
-        func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+        if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+        StartHTTPRequest_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
         if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
         switch (G.pRequest_14_->status_1020_) {
         case 2:
@@ -199,8 +199,8 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
                      AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gHotSpotResponseKey_ov031_0224a160, savedHotSpotReply, strlen(savedHotSpotReply)) != 0)) FAIL(8);
                 release(gHotSpotReplyFreeDebugLabel_ov031_0224a088, G.pTestState_0_->pHotSpotReply_1118_, 0);
                 G.pTestState_0_->pHotSpotReply_1118_ = 0;
-                if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
-                func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+                if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+                StartHTTPRequest_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
                 if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
                 switch (G.pRequest_14_->status_1020_) {
                 case 2:
@@ -276,8 +276,8 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
              AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gHTMLKey_ov031_0224a178, savedRedirectReply, strlen(savedRedirectReply)) != 0)) FAIL(8);
         release(gRedirectReplyFreeDebugLabel_ov031_0224a06c, G.pTestState_0_->pRedirectReply_1114_, 0);
         G.pTestState_0_->pRedirectReply_1114_ = 0;
-        if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
-        func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+        if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+        StartHTTPRequest_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
         if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
         switch (G.pRequest_14_->status_1020_) {
         case 3:
@@ -361,8 +361,8 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         G.requestSettings_18_.timeout_18_ = 120000;
         if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
         if (func_ov031_02218710(G.pRequest_14_, postText) != 0) FAIL(8);
-        if (func_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
-        func_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
+        if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
+        StartHTTPRequest_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
         if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
         switch (G.pRequest_14_->status_1020_) {
         case 2:

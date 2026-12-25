@@ -14,7 +14,7 @@ struct Struct_ov006_02158cfc {
     char unknown_14_[8];
     Struct_ov006_02158cfc* unknown_1c_;
 };
-struct Struct_02071ffc_4 { Struct_ov006_02158cfc* unknown_0_; };
+struct Struct_02071ffc_4 { Struct_ov006_02158cfc* pFirstRecipe_0_; };
 struct Struct_ov006_02158cfc_2 {
     char unknown_0_[Enum_ov006_02159c64_20];
     void* unknown_14_;
@@ -35,8 +35,8 @@ struct Struct_ov006_02158cfc_2 {
     unsigned char unknown_388_;
 };
 extern "C" Struct_ov006_02158cfc* func_ov006_02158d8c(void*, short);
-extern "C" void func_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
-extern "C" void func_ov006_02158cac(void*);
+extern "C" void FilterAndSortAlchemyRecipeList_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
+extern "C" void ResetRecipeListPages_ov006_02158cac(void*);
 struct SoundEffectManager_02108760;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760 __attribute__((aligned(4)));
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
@@ -56,10 +56,10 @@ extern "C" ARM void func_ov006_02159c64(Struct_ov006_02158cfc_2* arg0) {
     }
     arg0->sortOrder_386_ = !arg0->sortOrder_386_;
     short var1 = 0;
-    func_02071ffc(&arg0->unknown_14c_, arg0->unknown_384_, arg0->unknown_385_, arg0->sortOrder_386_, 16, &var1);
-    arg0->unknown_30_ = arg0->pFirstRecipe_2c_ = arg0->unknown_14c_.unknown_0_;
+    FilterAndSortAlchemyRecipeList_02071ffc(&arg0->unknown_14c_, arg0->unknown_384_, arg0->unknown_385_, arg0->sortOrder_386_, 16, &var1);
+    arg0->unknown_30_ = arg0->pFirstRecipe_2c_ = arg0->unknown_14c_.pFirstRecipe_0_;
     if (!var0) var0 = arg0->unknown_30_;
-    func_ov006_02158cac(arg0);
+    ResetRecipeListPages_ov006_02158cac(arg0);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     short var2 = 0;
     for (Struct_ov006_02158cfc* var3 = arg0->unknown_30_; var3; var3 = var3->unknown_1c_) {

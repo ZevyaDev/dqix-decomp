@@ -58,8 +58,8 @@ extern "C" void* GetZone3D_02012fe4();
 extern "C" void FillBGScreenBuffer_0203b718(void*, int, int, int);
 extern "C" Struct_02024518_3* func_02027878(Struct_02024518_2*, int);
 extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3*, int, int);
-extern "C" void func_0202441c(Struct_0202441c*);
-extern "C" int func_020243b8(void*, int);
+extern "C" void UpdateMinimapBlink_0202441c(Struct_0202441c*);
+extern "C" int IsMarkerMemberVisible_020243b8(void*, int);
 extern "C" int func_02024d48(Struct_020236dc*, int);
 extern "C" void DrawMetatileAt_0202756c(void*, int, int, int, unsigned char, unsigned char, unsigned short, unsigned char, int, int);
 
@@ -142,10 +142,10 @@ extern "C" ARM void DrawVerticallyScrollingMinimap_0202555c(Struct_0202555c_2* s
             }
         }
     }
-    func_0202441c((Struct_0202441c*)subScreenDisplay);
+    UpdateMinimapBlink_0202441c((Struct_0202441c*)subScreenDisplay);
     for (markerIndex = 0; markerIndex < markerCount; ++markerIndex) {
         marker = &markers[markerIndex];
-        if (!func_020243b8(subScreenDisplay, marker->memberIndex_14_)) {
+        if (!IsMarkerMemberVisible_020243b8(subScreenDisplay, marker->memberIndex_14_)) {
             continue;
         }
         mapScale = subScreenDisplay->mapScale_38_;

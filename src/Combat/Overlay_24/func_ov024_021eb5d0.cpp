@@ -311,7 +311,7 @@ extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov024_021e6798(GameObject*);
 extern "C" struct Struct_ov024_021eb5d0_5* GetNextActionTarget_ov000_0215e938(void* battle);
 struct Struct_ov000_0215fef0;
-extern "C" void func_ov000_0215fef0(Struct_ov000_0215fef0*);
+extern "C" void InitActionTarget_ov000_0215fef0(Struct_ov000_0215fef0*);
 extern "C" short func_ov000_02154c68(void* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
 extern "C" int RedirectToCoveringAlly_ov024_021e9b74(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* action);
 extern "C" int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_021ea4d0* actionRunner, short* actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* action, unsigned char* isReflected);
@@ -596,7 +596,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         actionRunner->pTarget_c_ = GetNextActionTarget_ov000_0215e938(actionRunner->pBattle_10_);
         struct Struct_ov024_021eb5d0_5* target = actionRunner->pTarget_c_;
         if (target == 0) return;
-        func_ov000_0215fef0((Struct_ov000_0215fef0*)target);
+        InitActionTarget_ov000_0215fef0((Struct_ov000_0215fef0*)target);
         target->pNext_20_ = 0;
         actionRunner->pTarget_c_->combatantIndex_e_ = targetIndices.combatantIndices_0_[hitIndex];
         int targetDamage = 0;

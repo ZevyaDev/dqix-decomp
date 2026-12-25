@@ -40,90 +40,90 @@ extern const char gTwoTo6Digits_020ef03c[];
 extern const char gTwoTo7Digits_020ef040[];
 extern const char gTwoTo8Digits_020ef044[];
 
-// USA: func_02009998
-extern "C" ARM void func_02009998(Struct_020026b4* arg0, long arg1) {
-    switch (arg1) {
+// USA: ConvertPowerOfTwoToDecimal_02009998
+extern "C" ARM void ConvertPowerOfTwoToDecimal_02009998(Struct_020026b4* decimal, long binaryExponent) {
+    switch (binaryExponent) {
         case -64:
-            func_020098fc(arg0, gTwoToMinus64Digits_020eef74, -20);
+            func_020098fc(decimal, gTwoToMinus64Digits_020eef74, -20);
             return;
         case -53:
-            func_020098fc(arg0, gTwoToMinus53Digits_020eefa4, -16);
+            func_020098fc(decimal, gTwoToMinus53Digits_020eefa4, -16);
             return;
         case -32:
-            func_020098fc(arg0, gTwoToMinus32Digits_020eefcc, -10);
+            func_020098fc(decimal, gTwoToMinus32Digits_020eefcc, -10);
             return;
         case -16:
-            func_020098fc(arg0, gTwoToMinus16Digits_020eefe4, -5);
+            func_020098fc(decimal, gTwoToMinus16Digits_020eefe4, -5);
             return;
         case -8:
-            func_020098fc(arg0, gTwoToMinus8Digits_020eeff4, -3);
+            func_020098fc(decimal, gTwoToMinus8Digits_020eeff4, -3);
             return;
         case -7:
-            func_020098fc(arg0, gTwoToMinus7Digits_020eeffc, -3);
+            func_020098fc(decimal, gTwoToMinus7Digits_020eeffc, -3);
             return;
         case -6:
-            func_020098fc(arg0, gTwoToMinus6Digits_020ef004, -2);
+            func_020098fc(decimal, gTwoToMinus6Digits_020ef004, -2);
             return;
         case -5:
-            func_020098fc(arg0, gTwoToMinus5Digits_020ef00c, -2);
+            func_020098fc(decimal, gTwoToMinus5Digits_020ef00c, -2);
             return;
         case -4:
-            func_020098fc(arg0, gTwoToMinus4Digits_020ef014, -2);
+            func_020098fc(decimal, gTwoToMinus4Digits_020ef014, -2);
             return;
         case -3:
-            func_020098fc(arg0, gTwoToMinus3Digits_020ef018, -1);
+            func_020098fc(decimal, gTwoToMinus3Digits_020ef018, -1);
             return;
         case -2:
-            func_020098fc(arg0, gTwoToMinus2Digits_020ef01c, -1);
+            func_020098fc(decimal, gTwoToMinus2Digits_020ef01c, -1);
             return;
         case -1:
-            func_020098fc(arg0, data_020ef020, -1);
+            func_020098fc(decimal, data_020ef020, -1);
             return;
         case 0:
-            func_020098fc(arg0, data_020ef024, 0);
+            func_020098fc(decimal, data_020ef024, 0);
             return;
         case 1:
-            func_020098fc(arg0, data_020ef028, 0);
+            func_020098fc(decimal, data_020ef028, 0);
             return;
         case 2:
-            func_020098fc(arg0, data_020ef02c, 0);
+            func_020098fc(decimal, data_020ef02c, 0);
             return;
         case 3:
-            func_020098fc(arg0, data_020ef030, 0);
+            func_020098fc(decimal, data_020ef030, 0);
             return;
         case 4:
-            func_020098fc(arg0, gTwoTo4Digits_020ef034, 1);
+            func_020098fc(decimal, gTwoTo4Digits_020ef034, 1);
             return;
         case 5:
-            func_020098fc(arg0, gTwoTo5Digits_020ef038, 1);
+            func_020098fc(decimal, gTwoTo5Digits_020ef038, 1);
             return;
         case 6:
-            func_020098fc(arg0, gTwoTo6Digits_020ef03c, 1);
+            func_020098fc(decimal, gTwoTo6Digits_020ef03c, 1);
             return;
         case 7:
-            func_020098fc(arg0, gTwoTo7Digits_020ef040, 2);
+            func_020098fc(decimal, gTwoTo7Digits_020ef040, 2);
             return;
         case 8:
-            func_020098fc(arg0, gTwoTo8Digits_020ef044, 2);
+            func_020098fc(decimal, gTwoTo8Digits_020ef044, 2);
             return;
     }
 
     {
-        Struct_020026b4 var0, var1;
+        Struct_020026b4 factorDecimal, squaredDecimal;
 
-        func_02009998(&var0, ((long)((0x80000000UL & arg1) >> 31) + arg1) >> 1);
-        func_02009778(arg0, &var0, &var0);
+        ConvertPowerOfTwoToDecimal_02009998(&factorDecimal, ((long)((0x80000000UL & binaryExponent) >> 31) + binaryExponent) >> 1);
+        func_02009778(decimal, &factorDecimal, &factorDecimal);
 
-        if (arg1 & 1) {
-            var1 = *arg0;
+        if (binaryExponent & 1) {
+            squaredDecimal = *decimal;
 
-            if (arg1 > 0) {
-                func_020098fc(&var0, data_020ef028, 0);
+            if (binaryExponent > 0) {
+                func_020098fc(&factorDecimal, data_020ef028, 0);
             } else {
-                func_020098fc(&var0, data_020ef020, -1);
+                func_020098fc(&factorDecimal, data_020ef020, -1);
             }
 
-            func_02009778(arg0, &var1, &var0);
+            func_02009778(decimal, &squaredDecimal, &factorDecimal);
         }
     }
 }

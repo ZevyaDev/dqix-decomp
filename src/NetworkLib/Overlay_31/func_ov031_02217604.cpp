@@ -60,9 +60,9 @@ extern "C" void func_020c9be0(void);
 extern "C" void GetMACAddress_020c99ac(unsigned char*);
 extern "C" void GetUserSettings_020c99c8(void*);
 extern "C" int func_020cf25c(void*, void*);
-extern "C" unsigned char* func_ov031_0220f040(void);
-extern "C" unsigned char* func_ov031_0220f084(unsigned short*);
-extern "C" unsigned char func_ov031_02213024(void);
+extern "C" unsigned char* GetAccessPointBSSID_ov031_0220f040(void);
+extern "C" unsigned char* GetAccessPointSSID_ov031_0220f084(unsigned short*);
+extern "C" unsigned char GetAccessPointInfoNumber_ov031_02213024(void);
 extern "C" int func_ov031_02213054(void*);
 extern char gUserIdFormat_ov031_02249c84[];
 extern char gPasswordFormat_ov031_02249c8c[];
@@ -119,7 +119,7 @@ extern "C" ARM int FormatAccountRequestFields_ov031_02217604(Struct_ov031_022176
     FormatToSizedBuffer_020c7170(loginInfo->deviceTime_34_, 13, gDeviceTimeFormat_ov031_02249ca8,
         date.year_0_, date.month_4_, date.day_8_, time.hour_0_, time.minute_4_, time.second_8_);
     unsigned long priorState = DisableIRQInterrupts();
-    unsigned char* bssid = func_ov031_0220f040();
+    unsigned char* bssid = GetAccessPointBSSID_ov031_0220f040();
     InvalidateDataCacheRange(bssid, 6);
     if (bssid == 0) {
         SetIRQInterruptState(priorState);
@@ -132,12 +132,12 @@ extern "C" ARM int FormatAccountRequestFields_ov031_02217604(Struct_ov031_022176
         ++bssidByteIndex;
         bssidText += 2;
     } while (bssidByteIndex < 6);
-    unsigned char accessPointInfoNumber = func_ov031_02213024();
+    unsigned char accessPointInfoNumber = GetAccessPointInfoNumber_ov031_02213024();
     if (accessPointInfoNumber == 0xff || accessPointInfoNumber > 99) {
         accessPointInfoNumber = 99;
     }
     FormatToSizedBuffer_020c7170(loginInfo->accessPointInfo_6f_, 14, gAccessPointInfoFormat_ov031_02249cc4, accessPointInfoNumber);
-    unsigned char* ssid = func_ov031_0220f084(&ssidLength);
+    unsigned char* ssid = GetAccessPointSSID_ov031_0220f084(&ssidLength);
     InvalidateDataCacheRange(ssid, 32);
     if (ssid == 0) {
         SetIRQInterruptState(priorState);

@@ -26,29 +26,29 @@ extern "C" char gSoundEffectManager_02108760[];
 
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
-// USA: func_ov005_021585fc
-extern "C" ARM int func_ov005_021585fc(Struct_ov005_02153954* arg0, int arg1) {
-    unsigned char var0 = arg0->unknown_3df4_[arg0->unknown_3dbc_] - 1;
-    signed char var1 = arg0->unknown_3dbd_;
-    signed char var2 = var1 + arg1;
-    if (var2 < 0)
-        var2 = var0;
-    if (var2 > var0)
-        var2 = 0;
-    int var3 = 1;
-    if (var2 == var1)
-        var3 = 0;
-    if (var3) {
+// USA: ChangeEquipMenuPage_ov005_021585fc
+extern "C" ARM int ChangeEquipMenuPage_ov005_021585fc(Struct_ov005_02153954* equipMenuUI, int pageStep) {
+    unsigned char lastPage = equipMenuUI->unknown_3df4_[equipMenuUI->unknown_3dbc_] - 1;
+    signed char currentPage = equipMenuUI->unknown_3dbd_;
+    signed char newPage = currentPage + pageStep;
+    if (newPage < 0)
+        newPage = lastPage;
+    if (newPage > lastPage)
+        newPage = 0;
+    int isPageChanged = 1;
+    if (newPage == currentPage)
+        isPageChanged = 0;
+    if (isPageChanged) {
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-        if (arg1 < 0)
-            arg0->flags_3dcc_ |= 0x20000;
+        if (pageStep < 0)
+            equipMenuUI->flags_3dcc_ |= 0x20000;
         else
-            arg0->flags_3dcc_ |= 0x40000;
-        arg0->unknown_3dbe_ = arg0->unknown_3dbc_;
-        arg0->unknown_3dbf_ = arg0->unknown_3dbd_;
-        arg0->unknown_3dbd_ = var2;
-        arg0->flags_3dcc_ |= 0x40;
-        arg0->unknown_3daa_ = 0;
+            equipMenuUI->flags_3dcc_ |= 0x40000;
+        equipMenuUI->unknown_3dbe_ = equipMenuUI->unknown_3dbc_;
+        equipMenuUI->unknown_3dbf_ = equipMenuUI->unknown_3dbd_;
+        equipMenuUI->unknown_3dbd_ = newPage;
+        equipMenuUI->flags_3dcc_ |= 0x40;
+        equipMenuUI->unknown_3daa_ = 0;
     }
-    return var3;
+    return isPageChanged;
 }

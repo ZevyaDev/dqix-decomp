@@ -32,9 +32,9 @@ extern "C" void LoadTextWindowCharacterData_0204fbf8(struct TextWindow_0204fbf8_
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 
-struct Struct_ov001_02153884 { int unknown_0_; int pText_4_; };
-struct Struct_ov001_021658d8 { struct Struct_ov001_02153884* unknown_0_; int unknown_4_; };
-extern "C" void* func_ov001_02153884(struct Struct_ov001_021658d8* arg0, int arg1);
+struct Struct_ov001_02153884 { int messageId_0_; int pText_4_; };
+struct Struct_ov001_021658d8 { struct Struct_ov001_02153884* pEntries_0_; int entryCount_4_; };
+extern "C" void* FindEventMessage_ov001_02153884(struct Struct_ov001_021658d8* messageTable, int messageId);
 extern struct Struct_ov001_021658d8 gEventMessageTable_ov001_021658d8;
 
 extern "C" void SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char* textWindow, int characterDataOffset, int windowId);
@@ -72,7 +72,7 @@ extern "C" ARM int RunDrawTextScreenMessageScriptCommand_ov001_0215e7c0(void* ar
     textWindow.flags_c5_ = windowFlags | 0x10;
 
     int messageId = GetScriptValueAsInt_ov017_021d60f4(args);
-    struct Struct_ov001_02153884* messageEntry = (struct Struct_ov001_02153884*)func_ov001_02153884(&gEventMessageTable_ov001_021658d8, messageId);
+    struct Struct_ov001_02153884* messageEntry = (struct Struct_ov001_02153884*)FindEventMessage_ov001_02153884(&gEventMessageTable_ov001_021658d8, messageId);
     if (messageEntry == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return 0;

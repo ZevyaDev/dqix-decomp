@@ -19,7 +19,7 @@ extern "C" void ReleaseNPCSpriteSlot_0204039c(struct Struct_0204039c* spriteCach
 
 struct Struct_0203d028_10;
 extern "C" void func_0204128c(struct Struct_0203d028_10* arg0);
-extern "C" void func_02040504(int* arg0);
+extern "C" void ResetNPC_02040504(int* npc);
 
 struct Struct_0203dd10;
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10* npcManager, unsigned int index, int npc);
@@ -58,7 +58,7 @@ extern "C" ARM int RunRemoveNPCScriptCommand_ov001_0215f740(void* args) {
             func_0204128c((struct Struct_0203d028_10*)npc->pModelObject_18_);
         }
     }
-    func_02040504(&npc->flags_0_);
+    ResetNPC_02040504(&npc->flags_0_);
     SetNPCByIndex_0203dd10((Struct_0203dd10*)npcManager, npcIndex, 0);
 
     if (data_ov001_02165880.pEventObjectSlots_4_ != NULL) {

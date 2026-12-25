@@ -7,7 +7,7 @@
 
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
-extern "C" void func_ov017_02193428(void* arg0, void* arg1);
+extern "C" void UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(void* object, void* isWallAttributeUpdateEnabled);
 
 struct Struct_ov017_021c4854 {
 	unsigned short unknown_0_;
@@ -50,5 +50,5 @@ extern "C" ARM void func_ov017_021c4854(struct Struct_ov017_021c4854* arg0, unsi
 	GameState* var4 = GameState::GetInstance();
 	GameObject* var5 = var4->GetUnknownGameObject();
 	((Object3D*)((unsigned char*)var5))->EnableFlag(0x4000000);
-	func_ov017_02193428(var5, 0);
+	UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(var5, 0);
 }

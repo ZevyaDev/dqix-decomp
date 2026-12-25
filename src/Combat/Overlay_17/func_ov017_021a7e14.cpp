@@ -121,7 +121,7 @@ extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
 extern "C" Struct_ov017_021a7e14_3* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void SetNoun_020e4b34(void* noun, char* singularText, int pluralText, int singularIndefiniteArticle, int pluralIndefiniteArticle, int singularDefiniteArticle, int pluralDefiniteArticle, int gender, int isPluralOnly, int isProperName, int hasInitialVowelSound, int isInitialVowelFromText);
 extern "C" void ClearMessageParams_02046380(MessageWindow_020465c0* window);
@@ -253,7 +253,7 @@ extern "C" ARM void UpdateItemTransferReceiveTask_ov017_021a7e14(Struct_ov017_02
             task->pMemberNoun_40_ == NULL || task->pVocationNoun_44_ == NULL
 #endif
         ) {
-            func_ov017_021d0198(5, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
+            SendItemTransferMessage_ov017_021d0198(5, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
             task->state_24_ = 7;
             return;
         }
@@ -301,16 +301,16 @@ extern "C" ARM void UpdateItemTransferReceiveTask_ov017_021a7e14(Struct_ov017_02
             int choice = GetMessageChoice_020457e0(messageWindow);
             if (choice == 0) {
                 if (task->unknown_3a_ & 1) {
-                    func_ov017_021d0198(8, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
+                    SendItemTransferMessage_ov017_021d0198(8, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
                     task->unknown_3a_ &= ~1;
                     task->state_24_ = 7;
                 } else {
-                    func_ov017_021d0198(6, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
+                    SendItemTransferMessage_ov017_021d0198(6, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
                     task->state_24_ = 4;
                     task->waitTime_38_ = 0xe10;
                 }
             } else if (choice == 1) {
-                func_ov017_021d0198(7, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
+                SendItemTransferMessage_ov017_021d0198(7, task->partyMemberIndex_34_, protagonistObjectIndex, task->itemId_30_);
                 task->state_24_ = 7;
             }
         }

@@ -16,7 +16,7 @@ extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
-extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
 extern "C" void func_ov017_021a7d78(struct Struct_ov017_021a7c94* arg0);
 extern "C" int IsPartyMemberReachable_020dc920(int, int, int, int);
 
@@ -36,8 +36,8 @@ extern "C" ARM void func_ov017_021a7c94(unsigned char* arg0, int arg1, int arg2)
         (*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972))->partyMemberIndex_34_ = arg1;
         (*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972))->itemId_30_ = (short)arg2;
         AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(arg0 + 0x3000 + Enum_ov017_021a7c94_1788), (struct QueueNode_0201bdac*)*(struct Struct_ov017_021a7c94**)(arg0 + 0x3000 + Enum_ov017_021a7c94_2972));
-        func_ov017_021d0198(4, arg1, var4, arg2);
+        SendItemTransferMessage_ov017_021d0198(4, arg1, var4, arg2);
     } else {
-        func_ov017_021d0198(5, arg1, var4, arg2);
+        SendItemTransferMessage_ov017_021d0198(5, arg1, var4, arg2);
     }
 }

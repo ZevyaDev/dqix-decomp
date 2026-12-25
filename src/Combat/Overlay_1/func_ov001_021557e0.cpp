@@ -13,7 +13,7 @@
 
 // USA: UpdateEventSetupScriptState_ov001_021557e0
 
-extern "C" int func_ov001_02153994(void);
+extern "C" int UpdateEventScript_ov001_02153994(void);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
@@ -86,7 +86,7 @@ extern "C" ARM int UpdateEventSetupScriptState_ov001_021557e0(struct Struct_ov00
     if (IsBrightnessOutsideValidRange((GameResources*)gameResources, false) != 0) {
         eventTask->isMainScreenFaded_101_ = 1;
     }
-    if (func_ov001_02153994() != 1) {
+    if (UpdateEventScript_ov001_02153994() != 1) {
         return eventTask->state_a_;
     }
 

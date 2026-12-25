@@ -8,23 +8,23 @@ struct Struct_ov004_021589e8 {
     unsigned int minute_3_2_  : 6;
 };
 
-// USA: func_ov017_021b2090
+// USA: IsDateTimeBefore_ov017_021b2090
 // JPN: func_ov017_021b27b0
-extern "C" ARM int func_ov017_021b2090(Struct_ov004_021589e8 arg0, Struct_ov004_021589e8 arg1) {
-    if (arg0.year_0_0_ < arg1.year_0_0_) return 1;
+extern "C" ARM int IsDateTimeBefore_ov017_021b2090(Struct_ov004_021589e8 dateTime, Struct_ov004_021589e8 otherDateTime) {
+    if (dateTime.year_0_0_ < otherDateTime.year_0_0_) return 1;
 #if !defined(jpn)
-    if (arg0.year_0_0_ > arg1.year_0_0_) return 0;
+    if (dateTime.year_0_0_ > otherDateTime.year_0_0_) return 0;
 #endif
-    unsigned int var0 = 0;
-    var0 = arg0.month_1_4_ * 1000000 + var0;
-    var0 = arg0.day_2_0_ * 10000 + var0;
-    var0 = arg0.hour_2_5_ * 100 + var0;
-    var0 = arg0.minute_3_2_ + var0;
-    unsigned int var1 = 0;
-    var1 = arg1.month_1_4_ * 1000000 + var1;
-    var1 = arg1.day_2_0_ * 10000 + var1;
-    var1 = arg1.hour_2_5_ * 100 + var1;
-    var1 = arg1.minute_3_2_ + var1;
-    if ((int)var0 < (int)var1) return 1;
+    unsigned int monthToMinute = 0;
+    monthToMinute = dateTime.month_1_4_ * 1000000 + monthToMinute;
+    monthToMinute = dateTime.day_2_0_ * 10000 + monthToMinute;
+    monthToMinute = dateTime.hour_2_5_ * 100 + monthToMinute;
+    monthToMinute = dateTime.minute_3_2_ + monthToMinute;
+    unsigned int otherMonthToMinute = 0;
+    otherMonthToMinute = otherDateTime.month_1_4_ * 1000000 + otherMonthToMinute;
+    otherMonthToMinute = otherDateTime.day_2_0_ * 10000 + otherMonthToMinute;
+    otherMonthToMinute = otherDateTime.hour_2_5_ * 100 + otherMonthToMinute;
+    otherMonthToMinute = otherDateTime.minute_3_2_ + otherMonthToMinute;
+    if ((int)monthToMinute < (int)otherMonthToMinute) return 1;
     return 0;
 }

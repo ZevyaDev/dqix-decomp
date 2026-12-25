@@ -15,81 +15,81 @@ extern "C" void func_ov027_021dd330(void* arg0, unsigned int arg1);
 extern unsigned char* gMultibootParent_ov027_021e33ec;
 extern unsigned char data_ov027_021dd924;
 
-// USA: func_ov027_021da38c
-extern "C" ARM int func_ov027_021da38c(void* arg0, void* arg1) {
-    unsigned char var0 = 0xff;
-    int var1 = DisableIRQInterrupts();
+// USA: RegisterMultibootFile_ov027_021da38c
+extern "C" ARM int RegisterMultibootFile_ov027_021da38c(void* fileInfo, void* segmentBuffer) {
+    unsigned char freeSlotIndex = 0xff;
+    int priorState = DisableIRQInterrupts();
     if (!func_ov027_021dd0ac()) {
-        SetIRQInterruptState(var1);
+        SetIRQInterruptState(priorState);
         return 0;
     }
 
-    unsigned char var2 = gMultibootParent_ov027_021e33ec[0x1524];
-    if (var2 + 1 > 0x10) {
-        SetIRQInterruptState(var1);
+    unsigned char fileCount = gMultibootParent_ov027_021e33ec[0x1524];
+    if (fileCount + 1 > 0x10) {
+        SetIRQInterruptState(priorState);
         return 0;
     }
 
-    unsigned char var3 = 0;
+    unsigned char slotIndex = 0;
     do {
-        unsigned char* var4 = gMultibootParent_ov027_021e33ec + var3 * 0x5d4;
-        var4 = var4 + 0x1000;
-        if (*(int*)(var4 + 0xd40) == (int)arg0) {
-            SetIRQInterruptState(var1);
+        unsigned char* fileSlot = gMultibootParent_ov027_021e33ec + slotIndex * 0x5d4;
+        fileSlot = fileSlot + 0x1000;
+        if (*(int*)(fileSlot + 0xd40) == (int)fileInfo) {
+            SetIRQInterruptState(priorState);
             return 0;
         }
-        if (var4[0xd52] == 0) {
-            var0 = var3;
+        if (fileSlot[0xd52] == 0) {
+            freeSlotIndex = slotIndex;
             break;
         }
-        var3++;
-    } while (var3 < 0x10);
-    if (var3 == 0x10) {
-        SetIRQInterruptState(var1);
+        slotIndex++;
+    } while (slotIndex < 0x10);
+    if (slotIndex == 0x10) {
+        SetIRQInterruptState(priorState);
         return 0;
     }
 
-    int var5 = var0 * 0x5d4;
-    *(int*)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd40) = (int)arg0;
+    int slotOffset = freeSlotIndex * 0x5d4;
+    *(int*)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd40) = (int)fileInfo;
 
-    unsigned char* var6 = gMultibootParent_ov027_021e33ec + 0x1788 + var5;
-    func_ov027_021da61c(var6, arg1);
-    VectorizedInvertedMemcpy((char*)arg0 + 0x1c, var6 + 0xc4, 0x20);
+    unsigned char* romInfo = gMultibootParent_ov027_021e33ec + 0x1788 + slotOffset;
+    func_ov027_021da61c(romInfo, segmentBuffer);
+    VectorizedInvertedMemcpy((char*)fileInfo + 0x1c, romInfo + 0xc4, 0x20);
 
-    if (!func_ov027_021da808(gMultibootParent_ov027_021e33ec + 0x1d2c + var5, var6)) {
-        SetIRQInterruptState(var1);
+    if (!func_ov027_021da808(gMultibootParent_ov027_021e33ec + 0x1d2c + slotOffset, romInfo)) {
+        SetIRQInterruptState(priorState);
         return 0;
     }
 
-    func_ov027_021dab84(gMultibootParent_ov027_021e33ec + 0x186c + var5, arg0, (int)(gMultibootParent_ov027_021e33ec + 0x1300));
+    func_ov027_021dab84(gMultibootParent_ov027_021e33ec + 0x186c + slotOffset, fileInfo, (int)(gMultibootParent_ov027_021e33ec + 0x1300));
 
-    (gMultibootParent_ov027_021e33ec + var5 + 0x1000)[0xd21] = var0;
+    (gMultibootParent_ov027_021e33ec + slotOffset + 0x1000)[0xd21] = freeSlotIndex;
 
-    func_ov027_021dadac((Struct_ov027_021da38c*)(gMultibootParent_ov027_021e33ec + 0x186c + var5));
+    func_ov027_021dadac((Struct_ov027_021da38c*)(gMultibootParent_ov027_021e33ec + 0x186c + slotOffset));
 
-    unsigned char var7 = data_ov027_021dd924;
-    unsigned char var8 = var7 + 1;
-    char* var9 = (char*)arg1 + 0x1e8;
-    char* var10 = (char*)arg1 + 0x258;
-    (gMultibootParent_ov027_021e33ec + var5 + 0x1000)[0xd1f] = var7;
-    *(unsigned short*)(gMultibootParent_ov027_021e33ec + var5 + 0x1d00 + 0x4e) = 1;
+    unsigned char fileNumber = data_ov027_021dd924;
+    unsigned char nextFileNumber = fileNumber + 1;
+    char* segmentCache = (char*)segmentBuffer + 0x1e8;
+    char* romAreaOffsets = (char*)segmentBuffer + 0x258;
+    (gMultibootParent_ov027_021e33ec + slotOffset + 0x1000)[0xd1f] = fileNumber;
+    *(unsigned short*)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1d00 + 0x4e) = 1;
 
-    *(void**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd44) = arg1;
-    *(char**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd54) = var9;
-    *(char**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd58) = var10;
-    data_ov027_021dd924 = var8;
+    *(void**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd44) = segmentBuffer;
+    *(char**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd54) = segmentCache;
+    *(char**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd58) = romAreaOffsets;
+    data_ov027_021dd924 = nextFileNumber;
 
-    char* var11 = *(char**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd54);
-    if (*(int*)(var11 + 0x6c) != 0) {
+    char* slotSegmentCache = *(char**)(gMultibootParent_ov027_021e33ec + slotOffset + 0x1000 + 0xd54);
+    if (*(int*)(slotSegmentCache + 0x6c) != 0) {
         if (!IsMultibootWorkerStarted_ov027_021dd3b0()) {
             func_ov027_021dd3cc(gMultibootParent_ov027_021e33ec + 0x7ce0);
             func_ov027_021dd330(gMultibootParent_ov027_021e33ec + 0x74e0, 0x800);
         }
     }
 
-    (gMultibootParent_ov027_021e33ec + var5 + 0x1000)[0xd52] = 1;
+    (gMultibootParent_ov027_021e33ec + slotOffset + 0x1000)[0xd52] = 1;
     gMultibootParent_ov027_021e33ec[0x1524]++;
 
-    SetIRQInterruptState(var1);
+    SetIRQInterruptState(priorState);
     return 1;
 }

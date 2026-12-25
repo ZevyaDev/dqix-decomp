@@ -17,25 +17,25 @@ extern "C" void LoadFileTables_020a0c0c(void);
 
 struct Struct_020dae08 {
     char unknown_0_;
-    char unknown_1_;
+    char isFinished_1_;
     char unknown_2_[0xc - 2];
-    int unknown_c_;
+    int pRoomSelectMenu_c_;
     char unknown_10_[0x14 - 0xc - 4];
-    SafeAllocator unknown_14_;
+    SafeAllocator allocator_14_;
 };
 
-// USA: func_020dae08
-extern "C" ARM void func_020dae08(struct Struct_020dae08* arg0) {
-    if (arg0->unknown_c_ != 0) {
+// USA: EndRoomSelectTask_020dae08
+extern "C" ARM void EndRoomSelectTask_020dae08(struct Struct_020dae08* task) {
+    if (task->pRoomSelectMenu_c_ != 0) {
         DestroyRoomSelectMenu_ov003_0217db88();
-        arg0->unknown_c_ = 0;
+        task->pRoomSelectMenu_c_ = 0;
         func_020a1e54(1);
     }
-    void* var0 = arg0->unknown_14_.GetSignedAllocator();
-    if (var0 != NULL) {
-        arg0->unknown_14_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+    void* allocatorBlock = task->allocator_14_.GetSignedAllocator();
+    if (allocatorBlock != NULL) {
+        task->allocator_14_.Destroy();
+        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, allocatorBlock);
     }
     LoadFileTables_020a0c0c();
-    arg0->unknown_1_ = 1;
+    task->isFinished_1_ = 1;
 }

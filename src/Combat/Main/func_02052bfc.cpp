@@ -21,16 +21,16 @@ struct Party_02048150;
 
 struct Struct_0201bc94_2 {
     unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 1;
+    unsigned char hasMonsterZoneRules_0_4_ : 1;
     unsigned char unknown_0_5_ : 3;
 };
 
 struct Struct_0201bc94 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short zoneGroupId_4_;
     unsigned short unknown_6_;
-    Struct_0201bc94_2* unknown_8_;
+    Struct_0201bc94_2* pMapListEntry_8_;
 };
 
 struct Struct_02052bfc {
@@ -53,7 +53,7 @@ extern "C" void* GetParty_02010828(GameState*);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" long long _ll_udiv(long long arg0, long long arg1);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
-extern "C" int func_0201bc94(Struct_0201bc94* arg0);
+extern "C" int CanHideFromMonstersInZone_0201bc94(Struct_0201bc94* zone);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(char* gameResources, int isSet, int combatantIndex, unsigned char flags);
 extern "C" void SendFieldActionEffect_ov017_021ce014(int actorObjectIndex, unsigned short effectKind, unsigned short effectValue, unsigned short memberIndexOrBits);
@@ -76,7 +76,7 @@ extern "C" ARM void func_02052bfc(struct Struct_02052bfc_2* arg0) {
     long long var7 = _ll_udiv(var6 << 6, 0x1ff6210);
 
     if (!IsQueueEmpty_02046b08((void**)var2)) return;
-    if (var7 < 0x12c && func_0201bc94(var4)) return;
+    if (var7 < 0x12c && CanHideFromMonstersInZone_0201bc94(var4)) return;
 
     char var8[0x80];
     arg0->unknown_150_->unknown_56c_ = 0;

@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
 extern "C" ARM int func_ov031_022115a4(int *arg0);
-extern "C" unsigned int func_ov031_02211720(void *arg0);
+extern "C" unsigned int CalculateWifiAccountRecordChecksum_ov031_02211720(void *accountRecord);
 
 struct Struct_ov031_0221156c {
 	char unknown_0_[0x3c];
-	unsigned int unknown_3c_;
+	unsigned int checksum_3c_;
 };
 
-// USA: func_ov031_0221156c
-extern "C" ARM int func_ov031_0221156c(Struct_ov031_0221156c *arg0) {
-	if (!func_ov031_022115a4((int*)arg0)) return 0;
-	return arg0->unknown_3c_ == func_ov031_02211720(arg0);
+// USA: VerifyWifiAccountRecord_ov031_0221156c
+extern "C" ARM int VerifyWifiAccountRecord_ov031_0221156c(Struct_ov031_0221156c *accountRecord) {
+	if (!func_ov031_022115a4((int*)accountRecord)) return 0;
+	return accountRecord->checksum_3c_ == CalculateWifiAccountRecordChecksum_ov031_02211720(accountRecord);
 }

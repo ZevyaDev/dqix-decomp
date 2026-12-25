@@ -8,7 +8,7 @@
 
 extern "C" void* func_0202ae24(void);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" void* func_02052a10(char* arg0);
+extern "C" void* ConvertMemberNameToGlyphIndices_02052a10(char* member);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c45b4 {
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021c45b4(int arg0) {
 #if defined(jpn)
     char* var4 = *(char**)((char*)var2 + 0x134);
 #else
-    char* var4 = (char*)func_02052a10((char*)var2);
+    char* var4 = (char*)ConvertMemberNameToGlyphIndices_02052a10((char*)var2);
 #endif
     strcpy(var3.unknown_5_, var4);
     QueueOutgoingPacket_0205e330(var1, &var3, 0);

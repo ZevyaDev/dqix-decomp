@@ -15,7 +15,7 @@ struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" void func_ov003_02176798(void* arg0);
+extern "C" void OpenShopGoldWindow_ov003_02176798(void* shop);
 
 // USA: func_ov003_02175d78
 extern "C" ARM int func_ov003_02175d78(char* arg0) {
@@ -36,6 +36,6 @@ extern "C" ARM int func_ov003_02175d78(char* arg0) {
 		if (var7 < var6) var6 = var7;
 	}
 	*(int*)((char*)var3 + 0xf6c) += var6;
-	func_ov003_02176798(arg0);
+	OpenShopGoldWindow_ov003_02176798(arg0);
 	return 1;
 }

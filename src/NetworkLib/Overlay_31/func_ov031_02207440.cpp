@@ -2,11 +2,11 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_ov031_0224e254 {
-    char* unknown_0_;
+    char* pHostName_0_;
     char** unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
-    char** unknown_c_;
+    short addressType_8_;
+    short addressLength_a_;
+    char** pAddresses_c_;
 };
 
 extern "C" int func_ov031_02206e0c(const char* arg0);
@@ -23,19 +23,19 @@ Struct_ov031_0224e254 data_ov031_0224e254;
 char data_ov031_0224e264[0x10];
 extern char data_ov031_0224e2ac[];
 
-// USA: func_ov031_02207440
-extern "C" ARM Struct_ov031_0224e254* func_ov031_02207440(const char* arg0) {
-    unsigned int var0 = func_ov031_02206e0c(arg0);
-    if (var0 == 0) return 0;
+// USA: LookUpHostRecord_ov031_02207440
+extern "C" ARM Struct_ov031_0224e254* LookUpHostRecord_ov031_02207440(const char* hostName) {
+    unsigned int ipAddress = func_ov031_02206e0c(hostName);
+    if (ipAddress == 0) return 0;
     VectorizedMemset(data_ov031_0224e2ac, 0, 0x101);
-    func_020d2f28(data_ov031_0224e2ac, arg0, 0x101);
-    data_ov031_0224e254.unknown_0_ = data_ov031_0224e2ac;
+    func_020d2f28(data_ov031_0224e2ac, hostName, 0x101);
+    data_ov031_0224e254.pHostName_0_ = data_ov031_0224e2ac;
     data_ov031_0224e254.unknown_4_ = 0;
-    data_ov031_0224e254.unknown_8_ = 2;
-    data_ov031_0224e254.unknown_a_ = 4;
-    data_ov031_0224e254.unknown_c_ = data_ov031_0224e24c;
+    data_ov031_0224e254.addressType_8_ = 2;
+    data_ov031_0224e254.addressLength_a_ = 4;
+    data_ov031_0224e254.pAddresses_c_ = data_ov031_0224e24c;
     data_ov031_0224e24c[0] = (char*)&gResolvedHostAddress_ov031_0224e234;
     data_ov031_0224e24c[1] = 0;
-    gResolvedHostAddress_ov031_0224e234 = ((var0 >> 24) & 0xff) | ((var0 >> 8) & 0xff00) | ((var0 << 8) & 0xff0000) | ((var0 << 24) & 0xff000000);
+    gResolvedHostAddress_ov031_0224e234 = ((ipAddress >> 24) & 0xff) | ((ipAddress >> 8) & 0xff00) | ((ipAddress << 8) & 0xff0000) | ((ipAddress << 24) & 0xff000000);
     return &data_ov031_0224e254;
 }

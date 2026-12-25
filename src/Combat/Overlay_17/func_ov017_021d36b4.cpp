@@ -19,8 +19,8 @@ struct Struct_ov017_021d36b4_2 {
 
 extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c1a4* wireless);
-extern "C" void func_ov017_021d360c(int arg0, unsigned char arg1, int arg2, Vector3s arg3);
-extern "C" GameObject* func_0200ffe0(GameState* arg0, int arg1);
+extern "C" void SendPitfallEvent_ov017_021d360c(int eventKind, unsigned char diggerObjectIndex, int zoneIdOrObjectIndex, Vector3s pitPosition);
+extern "C" GameObject* FindFieldMonsterById_0200ffe0(GameState* gameState, int fieldMonsterId);
 extern "C" void func_02034044(unsigned char* arg0, int arg1);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
         if (IsNotLocalWirelessGuest_0202c508(arg4)) {
             var0->unknown_0_ = arg1->unknown_6_;
             Vector3fix16Copy(&var0->unknown_2_, &arg1->unknown_8_);
-            func_ov017_021d360c(arg1->unknown_4_, arg1->unknown_5_, arg1->unknown_6_, arg1->unknown_8_);
+            SendPitfallEvent_ov017_021d360c(arg1->unknown_4_, arg1->unknown_5_, arg1->unknown_6_, arg1->unknown_8_);
         } else if (arg0 == 0) {
             var0->unknown_0_ = arg1->unknown_6_;
             Vector3fix16Copy(&var0->unknown_2_, &arg1->unknown_8_);
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
     } else if (arg1->unknown_4_ == 1) {
         int var1 = arg1->unknown_6_ <= 3;
         if (!var1) {
-            GameObject* var2 = func_0200ffe0(arg2, arg1->unknown_6_ - 4);
+            GameObject* var2 = FindFieldMonsterById_0200ffe0(arg2, arg1->unknown_6_ - 4);
             if (var2 == 0) return;
             arg1->unknown_6_ = var2->obj3D_.unknown_4_;
         }
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
                 if (var4 != 0) EnablePlayerControl_020397c0(var4);
             }
             var0->unknown_0_ = 0;
-            func_ov017_021d360c(arg1->unknown_4_, arg1->unknown_5_, arg1->unknown_6_, arg1->unknown_8_);
+            SendPitfallEvent_ov017_021d360c(arg1->unknown_4_, arg1->unknown_5_, arg1->unknown_6_, arg1->unknown_8_);
         } else if (arg0 == 0) {
             short var6;
             int var7 = 0;

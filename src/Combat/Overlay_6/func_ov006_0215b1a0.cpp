@@ -127,8 +127,8 @@ extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov00
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
 extern "C" void func_ov006_0215729c(void* arg0);
-extern "C" void func_02071ffc(Struct_02071ffc_4* arg0, int arg1, int arg2, int arg3, short arg4, short* arg5);
-extern "C" void func_ov006_02158cac(void* arg0);
+extern "C" void FilterAndSortAlchemyRecipeList_02071ffc(Struct_02071ffc_4* recipeList, int categoryFilter, int subcategoryFilter, int sortOrder, short pageSize, short* recipeCount);
+extern "C" void ResetRecipeListPages_ov006_02158cac(void* menu);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void func_ov006_0215745c(short arg0, signed char* arg1, signed char* arg2);
 extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
@@ -192,11 +192,11 @@ extern "C" ARM void UpdateKrakPotBrowsingCategoryChoice_ov006_0215b1a0(KrakPotMe
                 menu->unknown_394_ |= 0x80;
             }
             short recipeCount = 0;
-            func_02071ffc((Struct_02071ffc_4*)&menu->unknown_14c_, menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &recipeCount);
+            FilterAndSortAlchemyRecipeList_02071ffc((Struct_02071ffc_4*)&menu->unknown_14c_, menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &recipeCount);
             Struct_ov006_021537d0* firstRecipe = menu->unknown_14c_.pFirstRecipe_0_;
             menu->pFirstRecipe_2c_ = firstRecipe;
             menu->pPageFirstRecipe_30_ = firstRecipe;
-            func_ov006_02158cac(menu);
+            ResetRecipeListPages_ov006_02158cac(menu);
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, 8);
             return;
         }
@@ -243,11 +243,11 @@ extern "C" ARM void UpdateKrakPotBrowsingCategoryChoice_ov006_0215b1a0(KrakPotMe
             menu->recipeTextId_36a_ = -1;
             func_ov006_0215745c(menu->subcategoryTextId_368_, &menu->categoryFilter_384_, &menu->subcategoryFilter_385_);
             short subcategoryRecipeCount = 0;
-            func_02071ffc((Struct_02071ffc_4*)&menu->unknown_14c_, menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &subcategoryRecipeCount);
+            FilterAndSortAlchemyRecipeList_02071ffc((Struct_02071ffc_4*)&menu->unknown_14c_, menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &subcategoryRecipeCount);
             Struct_ov006_021537d0* subcategoryFirstRecipe = menu->unknown_14c_.pFirstRecipe_0_;
             menu->pFirstRecipe_2c_ = subcategoryFirstRecipe;
             menu->pPageFirstRecipe_30_ = subcategoryFirstRecipe;
-            func_ov006_02158cac(menu);
+            ResetRecipeListPages_ov006_02158cac(menu);
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, menu->activeWindowId_36e_);
             menu->state_38f_ = 3;
             menu->step_390_ = 0;

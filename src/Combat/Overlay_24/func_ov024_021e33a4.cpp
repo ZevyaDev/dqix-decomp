@@ -22,7 +22,7 @@ struct Struct_ov024_021e303c {
 };
 union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; unsigned long long unknown1_0_; };
 
-extern "C" int func_0208830c(unsigned char*);
+extern "C" int CanBePutToSleep_0208830c(unsigned char*);
 extern "C" int SelectSleepMessage_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int, int, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, Struct_ov024_021e2bd0_6*, int);
@@ -38,7 +38,7 @@ extern "C" ARM unsigned long long ApplySleepStatus_ov024_021e33a4(Struct_ov024_0
     GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
     if (!target) return 0;
     if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->sleepSusceptibility_47_ == 0) return 0;
-    if (!func_0208830c((unsigned char*)target->currentStats_)) return 0;
+    if (!CanBePutToSleep_0208830c((unsigned char*)target->currentStats_)) return 0;
     int roll = NextRandomMax(actionRunner->pBattle_10_, 100);
     float chance = 100.0f;
     if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {

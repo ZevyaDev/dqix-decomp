@@ -13,7 +13,7 @@ struct Struct_02033b58;
 extern "C" void SetMotionKeepingAnimation_02033b58(struct Struct_02033b58* object, unsigned char motion);
 
 struct Struct_02032fd0;
-extern "C" void func_02032fd0(Struct_02032fd0* arg0, short arg1, unsigned short arg2);
+extern "C" void StartShake_02032fd0(Struct_02032fd0* gameObject, short shakeOffset, unsigned short shakeTime);
 
 struct Struct_02078cc0 {
     char unknown_0_[0x44];
@@ -44,7 +44,7 @@ extern "C" ARM int func_02078cc0(struct Struct_02078cc0* arg0) {
     int var4 = fix32_Atan2(var3.unknown_0_, var3.unknown_8_);
     SetFacing_02033834((struct Struct_02033834_2*)arg0, var4);
     ((Object3D*)((unsigned char*)arg0))->EnableFlag(0x80);
-    func_02032fd0((struct Struct_02032fd0*)arg0, 0xcc, 0xaf0);
+    StartShake_02032fd0((struct Struct_02032fd0*)arg0, 0xcc, 0xaf0);
     arg0->unknown_17a_ = 0;
     return 1;
 }

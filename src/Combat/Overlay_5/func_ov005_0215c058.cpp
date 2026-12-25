@@ -80,7 +80,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215c058_4* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" unsigned int _ZNK9GameState12GetTickCountEv(GameState* arg0);
 extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
-extern "C" int func_ov005_021585fc(Struct_ov005_0215c058_4* arg0, int arg1);
+extern "C" int ChangeEquipMenuPage_ov005_021585fc(Struct_ov005_0215c058_4* equipMenuUI, int pageStep);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_0215c058_4* equipMenuUI);
 extern "C" void InitSelectionFrame_ov005_021536e0(Struct_ov005_0215c058_3* frame);
 extern "C" void func_ov005_021553b4(Struct_ov005_0215c058_4* arg0, int arg1, int* arg2, int* arg3);
@@ -159,12 +159,12 @@ extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215
             if (column == 0)
             {
                 if (g_keyManager.TestKeysPressed(0x20))
-                    isPageChanged = func_ov005_021585fc(equipMenuUI, -1);
+                    isPageChanged = ChangeEquipMenuPage_ov005_021585fc(equipMenuUI, -1);
             }
             else if (column == 3)
             {
                 if (g_keyManager.TestKeysPressed(0x10))
-                    isPageChanged = func_ov005_021585fc(equipMenuUI, 1);
+                    isPageChanged = ChangeEquipMenuPage_ov005_021585fc(equipMenuUI, 1);
             }
             if (isPageChanged)
                 FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);

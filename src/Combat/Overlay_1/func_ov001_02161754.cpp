@@ -19,7 +19,7 @@ extern "C" void ReleaseNPCSpriteSlot_0204039c(struct Struct_0204039c* spriteCach
 
 struct Struct_0203d028_10;
 extern "C" void func_0204128c(struct Struct_0203d028_10* arg0);
-extern "C" void func_02040504(int* arg0);
+extern "C" void ResetNPC_02040504(int* npc);
 
 struct Struct_0203dd10;
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10* npcManager, unsigned int index, int npc);
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov001_02161754(void* arg0) {
         }
     }
 
-    func_02040504(&var3->flags_0_);
+    ResetNPC_02040504(&var3->flags_0_);
     SetNPCByIndex_0203dd10((Struct_0203dd10*)var2, data_ov001_02165880.unknown_4_[var0].unknown_4_, 0);
     return 1;
 }

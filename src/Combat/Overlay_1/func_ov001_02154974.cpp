@@ -54,7 +54,7 @@ struct Struct_ov001_02154974_5* FindNPCById_0203df78(void* npcManager, int id);
 int* GetNPCByIndex_0203dce4(void* npcManager, int index);
 int FindNPCSpriteSlotByName_02040404(void* spriteCache, const char* name);
 void ReleaseNPCSpriteSlot_0204039c(void* spriteCache, int spriteSlotIndex);
-void func_02040504(int* arg0);
+void ResetNPC_02040504(int* npc);
 void SetNPCByIndex_0203dd10(void* npcManager, int index, int npc);
 void func_ov001_0215acd4(int arg0);
 }
@@ -128,7 +128,7 @@ extern "C" ARM void TearDownEventActors_ov001_02154974(struct Struct_ov001_02154
                 void* spriteCache = GetNPCSpriteCache_0203d004(npcManager);
                 ReleaseNPCSpriteSlot_0204039c(
                     spriteCache, FindNPCSpriteSlotByName_02040404(spriteCache, actorEntry->spriteFileName_11_));
-                func_02040504(npc);
+                ResetNPC_02040504(npc);
                 SetNPCByIndex_0203dd10(npcManager, actorEntry->index_2_, noNPC);
             }
             break;

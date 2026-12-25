@@ -62,7 +62,7 @@ extern "C" ARM void func_0206c794(void* arg0) {
             var6 = var0->unknown_1752_[var7];
             if (!func_02069430(var0, var6)) {
                 Struct_0204166c* var8 = &var0->unknown_9b8_[var6];
-                if (var8->unknown_8_ >= 0 &&
+                if (var8->bitmapIndex_8_ >= 0 &&
                     var8->unknown1_18_ != var1[var7]) {
                     var4 = 1;
                     break;

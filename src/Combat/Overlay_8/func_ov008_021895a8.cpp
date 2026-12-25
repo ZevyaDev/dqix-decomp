@@ -127,7 +127,7 @@ struct Struct_ov008_021895a8
 
 extern "C" void LoadStringList_020728ac(void* stringList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize, int, int, int);
 extern "C" void ColorEffect_ConfigureAlphaBlend(void* reg, int a, int b, int c, int d);
-extern "C" void func_ov008_0218b240(void* arg0);
+extern "C" void ForceCloseBattleRecordsDialog_ov008_0218b240(void* battleRecordsDialog);
 extern "C" void func_ov008_0218aa24(void* arg0);
 
 extern "C" char* GetResources_0200fb8c(int* gameState);
@@ -236,7 +236,7 @@ extern "C" ARM void UpdateBattleRecordsDialogLoad_ov008_021895a8(Struct_ov008_02
             GameObject* partyMember = gameState->GetPartyMemberByIndex(battleRecordsDialog->protagonistObjectIndex_eb9_);
             if (partyMember == NULL)
             {
-                func_ov008_0218b240(battleRecordsDialog);
+                ForceCloseBattleRecordsDialog_ov008_0218b240(battleRecordsDialog);
                 return;
             }
             Struct_ov005_0215840c_2* appearance = func_02053c6c((unsigned char*)partyMember);

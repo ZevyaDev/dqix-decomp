@@ -12,7 +12,7 @@ struct Struct_ov031_02210f78 {
 	short unknown_a_;
 	void** unknown_c_;
 };
-extern "C" Struct_ov031_02210f78* func_ov031_02207440(int arg0);
+extern "C" Struct_ov031_02210f78* LookUpHostRecord_ov031_02207440(int hostName);
 
 extern void* data_ov031_0224e588;
 
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov031_02210f78(int arg0, int arg1, void* arg2) {
 	*(short*)(var0 + 2) = (short)(((arg1 >> 8) & 0xff) | ((arg1 << 8) & 0xff00));
 	if (func_ov031_022077cc(arg0, (unsigned int*)(var0 + 4)) == 0) {
 		LockMutex((Mutex*)((char*)data_ov031_0224e588 + 0x1bc));
-		Struct_ov031_02210f78* var1 = func_ov031_02207440(arg0);
+		Struct_ov031_02210f78* var1 = LookUpHostRecord_ov031_02207440(arg0);
 		if (var1 != NULL) {
 			VectorizedInvertedMemcpy(*var1->unknown_c_, var0 + 4, var1->unknown_a_);
 		}

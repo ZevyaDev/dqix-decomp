@@ -2,7 +2,7 @@
 
 extern "C" void (* volatile data_ov031_02290fc8)(void*);
 extern "C" void* (* volatile data_ov031_02290fc4)(int, int);
-extern "C" int func_ov031_022410d8(void* arg0, void* arg1, int* arg2);
+extern "C" int FindHTTPHeaderValue_ov031_022410d8(void* response, void* headerName, int* outValuePosition);
 extern "C" void func_ov031_022406f8(void* arg0, void* arg1, int arg2, int arg3);
 extern "C" int func_ov031_02241534(const char* arg0, const char* arg1);
 extern const char data_ov031_0224c784[];
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov031_022411e4(Struct_ov031_022411e4* arg0, void* arg1, 
         arg0->unknown_14_ = 0;
     }
     int var0;
-    int var1 = func_ov031_022410d8(arg0, arg1, &var0);
+    int var1 = FindHTTPHeaderValue_ov031_022410d8(arg0, arg1, &var0);
     if (var1 >= 0) {
         void* var2 = data_ov031_02290fc4(var1 + 1, 4);
         arg0->unknown_14_ = var2;

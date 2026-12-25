@@ -43,7 +43,7 @@ extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" int func_ov017_021a26e8(GameResources* arg0, int arg1);
 extern "C" void func_ov017_021d09cc(int arg0, int arg1, int arg2, int arg3);
-extern "C" GameObject* func_0200ffe0(GameState* arg0, int arg1);
+extern "C" GameObject* FindFieldMonsterById_0200ffe0(GameState* gameState, int fieldMonsterId);
 
 extern int gSoundEffectManager_02108760;
 
@@ -181,7 +181,7 @@ extern "C" ARM void UpdateMonsterSummonTask_ov017_021c2784(Struct_ov017_021c2784
         task->waitTime_8_ = 0;
         return;
     } else if (task->step_10_ == 5) {
-        GameObject* monster = func_0200ffe0(gameState, task->spawnedFieldMonsterId_12_);
+        GameObject* monster = FindFieldMonsterById_0200ffe0(gameState, task->spawnedFieldMonsterId_12_);
         if (task->spawnedFieldMonsterId_12_ != 0) {
             if (monster == NULL) {
                 return;

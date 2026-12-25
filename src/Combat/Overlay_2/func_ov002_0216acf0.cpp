@@ -33,13 +33,13 @@ extern "C" void BuildItemUseMessage_ov002_02159900(char* menu, char* request, in
 extern "C" void func_ov002_0215a0a4(char* arg0, char* arg1, int arg2);
 struct Struct_ov002_02157d40_7;
 extern "C" void PlaySoundEffect_0205eaa0(Struct_ov002_02157d40_7*, int, int);
-extern "C" void func_ov002_02157ce0(char* arg0);
+extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
 struct Struct_ov002_0215624c_11;
 extern "C" void SetNextTextWindowBGLayer_0205de24(Struct_ov002_0215624c_11*, unsigned char, unsigned char);
 extern "C" void StartMenuMessage_ov002_02161174(char* arg0);
-extern "C" void func_ov002_0216bfd4(char* arg0, int arg1);
+extern "C" void SetItemTransferRequestState_ov002_0216bfd4(char* menu, int requestState);
 extern "C" int IsCancelPressed_ov002_02161b48(char* menu, int isTouchCancelAllowed);
-extern "C" void func_ov017_021d0198(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
 struct Struct_ov002_02164748;
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748* windowManager, int arg1);
 extern "C" void func_ov002_0216c28c(char* arg0, int arg1);
@@ -218,7 +218,7 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                     S32(RG(0x1bbc, 0x1a84)) = K(0x11, 0x12);
                 }
             }
-            func_ov002_02157ce0(menu + RG(0xc8 + 0x1c00, 0x1b8c));
+            InitFieldActionRequest_ov002_02157ce0(menu + RG(0xc8 + 0x1c00, 0x1b8c));
             U8(RG(0x1c7a, 0x1b3e)) = 0;
             U8(RG(0x1c7b, 0x1b3f)) = 0;
         }
@@ -259,12 +259,12 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
             }
             switch (U8(RG(0x1c79, 0x1b3d))) {
             case 1:
-                func_ov002_0216bfd4(menu, 6);
+                SetItemTransferRequestState_ov002_0216bfd4(menu, 6);
                 break;
             case 2:
                 if (*(int*)(messageWindow + RG(0x9a0, 0x870)) == 3) {
                     if (IsCancelPressed_ov002_02161b48(menu, 0) != 0 || g_touchInput.pressed_ != 0) {
-                        func_ov002_0216bfd4(menu, 3);
+                        SetItemTransferRequestState_ov002_0216bfd4(menu, 3);
                     }
                 }
                 break;
@@ -274,8 +274,8 @@ extern "C" ARM void UpdateMenuMessage_ov002_0216acf0(char* menu) {
                 } else {
                     RemoveItemFromHolder_ov002_0215a7b4(menu, 4, S16(RG(0x1c22, 0x1aea)), S16(RG(0x1be8, 0x1ab0)), 0);
                 }
-                func_ov017_021d0198(3, S8(RG(0x1c20, 0x1ae8)), S8(RG(0x1c21, 0x1ae9)), S16(RG(0x1c22, 0x1aea)));
-                func_ov002_0216bfd4(menu, 9);
+                SendItemTransferMessage_ov017_021d0198(3, S8(RG(0x1c20, 0x1ae8)), S8(RG(0x1c21, 0x1ae9)), S16(RG(0x1c22, 0x1aea)));
+                SetItemTransferRequestState_ov002_0216bfd4(menu, 9);
                 break;
             }
             return;

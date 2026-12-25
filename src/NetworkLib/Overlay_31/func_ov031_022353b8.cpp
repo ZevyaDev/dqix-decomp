@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsTouchHeldInRect_ov031_0223d414(void* rect);
-extern "C" int func_ov031_0223d69c(void* arg0);
+extern "C" int ReadTouchPosition_ov031_0223d69c(void* position);
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
 extern "C" void func_ov031_02235488(int arg0);
 extern "C" void func_ov031_02235744(int arg0);
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_022353b8(void) {
         goto fail;
     }
 
-    func_ov031_0223d69c(var0);
+    ReadTouchPosition_ov031_0223d69c(var0);
 
     {
         Struct_ov031_022353b8* var1 = gScrollBar_ov031_02290cf4;

@@ -16,7 +16,7 @@ extern "C" int GetCombatantAppearanceFlags_ov017_02191b58(void*, int);
 extern "C" void func_ov017_02191e5c(int, int, short, unsigned char, unsigned short);
 extern "C" void RefreshCombatantTint_ov017_02191f4c(int, int);
 static inline int inline_ov017_02191cc0(GameObject* arg0) { return arg0->obj3D_.GetField06(); }
-extern "C" void func_ov017_0219230c(unsigned char* arg0, int arg1, int arg2);
+extern "C" void SetPartyMemberPolygonID_ov017_0219230c(unsigned char* gameResources, int memberIndex, int polygonID);
 extern "C" void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* gameResources, int memberIndex);
 extern "C" unsigned char* FindCombatantAppearanceFlags_ov017_0219219c(unsigned char* gameResources, int combatantIndex);
 
@@ -43,7 +43,7 @@ extern "C" ARM void UpdateCombatantAppearances_ov017_02191cc0(unsigned char* gam
         int hasVanishLook = appearanceFlags & 2;
         if (hasSuperHighTensionLook && hasVanishLook) {
             func_ov017_02191e5c((int)gameResources, i, 0x999, 1, 0x65ff);
-            func_ov017_0219230c(gameResources, i, 8);
+            SetPartyMemberPolygonID_ov017_0219230c(gameResources, i, 8);
         } else if (hasSuperHighTensionLook) {
             func_ov017_02191e5c((int)gameResources, i, 0x1000, 0, 0x282f);
             RestorePartyMemberPolygonIDs_ov017_02192400(gameResources, i);
@@ -52,7 +52,7 @@ extern "C" ARM void UpdateCombatantAppearances_ov017_02191cc0(unsigned char* gam
             short alphaScale = 0x999;
             if (abbeyTask[3] != 0 && abbeyTask[1] == 0) alphaScale = 0x1000;
             func_ov017_02191e5c((int)gameResources, i, alphaScale, 1, 0x79e8);
-            func_ov017_0219230c(gameResources, i, 8);
+            SetPartyMemberPolygonID_ov017_0219230c(gameResources, i, 8);
         } else {
             RefreshCombatantTint_ov017_02191f4c((int)gameResources, i);
             RestorePartyMemberPolygonIDs_ov017_02192400(gameResources, i);

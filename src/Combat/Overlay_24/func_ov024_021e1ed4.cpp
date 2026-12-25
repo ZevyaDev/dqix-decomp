@@ -9,7 +9,7 @@ extern "C" int CanChangeDefenseBuff_02087860(Struct_02087860* stats, unsigned ch
 extern "C" int ChangeDefenseBuff_020878b4(void* stats, int stages);
 extern "C" int func_02087e18(Struct_02087e18* arg0, unsigned char arg1);
 extern "C" int ChangeBreathResistanceBuff_02087e6c(Struct_02087e6c* stats, int stages);
-extern "C" int func_0208776c(void* arg0, int arg1);
+extern "C" int CanChangeAttackBuff_0208776c(void* stats, int isLowering);
 extern "C" int ChangeAttackBuff_020877c0(void* stats, int stages);
 void UpdateCombatantDefense(int random, int combatantId);
 void UpdateCombatantAttack(int random, int combatantId);
@@ -55,7 +55,7 @@ extern "C" ARM void* ApplyBrownieBoostEffect_ov024_021e1ed4(struct Struct_ov024_
 		}
 		AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, breathMessageId);
 	}
-	if (func_0208776c(target->currentStats_, 0)) {
+	if (CanChangeAttackBuff_0208776c(target->currentStats_, 0)) {
 		isAnyBuffChanged = 1;
 		int attackBuff = ChangeAttackBuff_020877c0(target->currentStats_, 1);
 		UpdateCombatantAttack((int)actionRunner->pBattle_10_, targetIndex);

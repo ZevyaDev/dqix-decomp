@@ -7,7 +7,7 @@ DrawBattleRecords2D_ov008_02184878 kind:function(arm,size=0xa0) addr:0x02185974
 DrawBattleRecords3D_ov008_02184918 kind:function(arm,size=0x50) addr:0x02185a14
 CopyBattleRecordsToVRAM_ov008_02184968 kind:function(arm,size=0xb4) addr:0x02185a64
 func_ov008_02184a2c kind:function(arm,size=0x10) addr:0x02185b18
-func_ov008_02184a3c kind:function(arm,size=0x10) addr:0x02185b28
+SetBattleRecordsState_ov008_02184a3c kind:function(arm,size=0x10) addr:0x02185b28
 OpenBattleRecords_ov008_02184a4c kind:function(arm,size=0xe98) addr:0x02185b38
 func_ov008_02185964 kind:function(arm,size=0x38) addr:0x021869d0
 func_ov008_0218599c kind:function(arm,size=0xd4) addr:0x02186a08
@@ -61,7 +61,7 @@ func_ov008_0218bb50 kind:function(arm,size=0x90) addr:0x0218bb50
 func_ov008_0218af80 kind:function(arm,size=0x100) addr:0x0218bbe0
 func_ov008_0218b084 kind:function(arm,size=0x140) addr:0x0218bce0
 func_ov008_0218b1e0 kind:function(arm,size=0x64) addr:0x0218be20
-func_ov008_0218b240 kind:function(arm,size=0xc0) addr:0x0218be84
+ForceCloseBattleRecordsDialog_ov008_0218b240 kind:function(arm,size=0xc0) addr:0x0218be84
 data_ov008_0218b300 kind:data(any) addr:0x0218bf44
 data_ov008_0218b30c kind:data(any) addr:0x0218bf50
 data_ov008_0218b314 kind:data(any) addr:0x0218bf58

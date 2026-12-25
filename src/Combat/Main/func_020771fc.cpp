@@ -59,7 +59,7 @@ struct Struct_020771fc_3 {
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int func_020322c0(void* arg0, int* arg1);
-extern "C" void func_020794f8(Struct_020771fc_2* arg0, int arg1, int arg2);
+extern "C" void SendFieldMonsterIdleState_020794f8(Struct_020771fc_2* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 extern "C" Struct_020771fc_3* GetZone3D_02012fe4(void);
 extern "C" int GetGroundHeight_02018fbc(Struct_020771fc_3* zone, Vector3i* position);
 extern "C" void func_ov017_021c9400(int arg0, int arg1, int arg2, Vector3i arg3, Vector3i arg4, int arg5);
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateFieldMonsterWalkState_020771fc(Struct_020771fc_2* mons
         monster->searchWaitTime_154_ = 0;
         monster->isStoppedByWall_17c_ = 1;
         if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0) {
-            func_020794f8(monster, 0, 1);
+            SendFieldMonsterIdleState_020794f8(monster, 0, 1);
         }
         return;
     }

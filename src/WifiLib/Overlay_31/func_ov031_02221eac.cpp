@@ -4,25 +4,25 @@
 extern "C" void func_ov031_02222818(void*, const void*, unsigned int);
 extern "C" void func_ov031_02221f78(unsigned int*, const unsigned char*);
 
-// USA: func_ov031_02221eac
-extern "C" THUMB void func_ov031_02221eac(Struct_ov031_02221e84* arg0, const void* arg1, unsigned int arg2) {
-    const unsigned char* var0 = static_cast<const unsigned char*>(arg1);
-    unsigned int var1;
-    unsigned int var2 = (arg0->unknown_10_[0] >> 3) & 63;
-    arg0->unknown_10_[0] += arg2 << 3;
-    if (arg0->unknown_10_[0] < (arg2 << 3)) arg0->unknown_10_[1]++;
-    arg0->unknown_10_[1] += arg2 >> 29;
-    var1 = 64 - var2;
-    if (arg2 >= var1) {
-        func_ov031_02222818(arg0->unknown_18_ + var2, var0, var1);
-        func_ov031_02221f78(arg0->unknown_0_, arg0->unknown_18_);
-        if (var1 + 63 < arg2) {
+// USA: UpdateMD5Hash_ov031_02221eac
+extern "C" THUMB void UpdateMD5Hash_ov031_02221eac(Struct_ov031_02221e84* state, const void* hashInput, unsigned int length) {
+    const unsigned char* hashInputBytes = static_cast<const unsigned char*>(hashInput);
+    unsigned int offset;
+    unsigned int bufferedLength = (state->bitCount_10_[0] >> 3) & 63;
+    state->bitCount_10_[0] += length << 3;
+    if (state->bitCount_10_[0] < (length << 3)) state->bitCount_10_[1]++;
+    state->bitCount_10_[1] += length >> 29;
+    offset = 64 - bufferedLength;
+    if (length >= offset) {
+        func_ov031_02222818(state->blockBuffer_18_ + bufferedLength, hashInputBytes, offset);
+        func_ov031_02221f78(state->hashWords_0_, state->blockBuffer_18_);
+        if (offset + 63 < length) {
             do {
-                func_ov031_02221f78(arg0->unknown_0_, var0 + var1);
-                var1 += 64;
-            } while (var1 + 63 < arg2);
+                func_ov031_02221f78(state->hashWords_0_, hashInputBytes + offset);
+                offset += 64;
+            } while (offset + 63 < length);
         }
-        var2 = 0;
-    } else var1 = 0;
-    func_ov031_02222818(arg0->unknown_18_ + var2, var0 + var1, arg2 - var1);
+        bufferedLength = 0;
+    } else offset = 0;
+    func_ov031_02222818(state->blockBuffer_18_ + bufferedLength, hashInputBytes + offset, length - offset);
 }

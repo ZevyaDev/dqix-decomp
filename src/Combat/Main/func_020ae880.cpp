@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" bool func_020ae4c8();
+extern "C" bool IsEventPlaying_020ae4c8();
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet);
 
@@ -19,7 +19,7 @@ extern "C" ARM void func_020ae880(int arg0) {
     struct BMDJEntry_0201b600* var4 = FindFirstBMDJEntry_0201b600(var0, 0, 0x11);
     if (var1 == 0 || var2 == 0 || var3 == 0 || var4 == 0) return;
 
-    if (!func_020ae4c8()) {
+    if (!IsEventPlaying_020ae4c8()) {
         if (arg0 == 0) {
             var2->unknown_2_ &= ~0x4;
             var4->unknown_2_ &= ~0x4;

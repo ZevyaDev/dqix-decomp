@@ -3,7 +3,7 @@
 extern "C" int func_ov031_02218b8c(void* arg0, int arg1);
 extern "C" void* FindHTTPResponseValue_ov031_02218e2c(void* request, const char* label);
 extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void* request, int label, char* decodedText, int bufferSize);
-extern "C" void func_ov031_0221a218(void);
+extern "C" void SyncServerTimeFromHTTPDate_ov031_0221a218(void);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov031_0221a89c(void) {
         return 0;
     }
     if (FindHTTPResponseValue_ov031_02218e2c(var1 + 8, gDateHeader_ov031_0224a298) != 0) {
-        func_ov031_0221a218();
+        SyncServerTimeFromHTTPDate_ov031_0221a218();
     }
     void* var2 = FindHTTPResponseValue_ov031_02218e2c(var1 + 8, gHTTPResultKey_ov031_0224a2a0);
     if (var2 == 0) {

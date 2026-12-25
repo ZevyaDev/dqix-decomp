@@ -252,7 +252,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             for (i = 0; i < 0x80; i++) {
                 if (messageWindow->unknown_17b8_[i] != 0) {
                     glyphEntry = &messageWindow->unknown_9b8_[i];
-                    if (glyphEntry->unknown_16_0_) {
+                    if (glyphEntry->isUploadPending_16_0_) {
                         if (messageWindow->isDrawnOnBG_19cc_ != 0 || (
 #if defined(jpn)
             messageWindow->unknown_17ff_.unknown_0_0_
@@ -260,13 +260,13 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             messageWindow->unknown_19ce_
 #endif
         ) != 0) {
-                            glyphEntry->unknown_16_0_ = 0;
+                            glyphEntry->isUploadPending_16_0_ = 0;
                         } else {
                             ((TextureArena*)((char*)messageWindow->pTextureArena_1e28_))->Restore();
                             UploadGlyphTexture_02041754(glyphEntry);
                             ((TextureArena*)((char*)messageWindow->pTextureArena_1e28_))->Save();
                         }
-                        func_02042af4((int)window, messageWindow->unknown_2cc_, glyphEntry->unknown_8_);
+                        func_02042af4((int)window, messageWindow->unknown_2cc_, glyphEntry->bitmapIndex_8_);
                     }
                 }
             }

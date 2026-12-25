@@ -87,7 +87,7 @@ extern "C" void StartMessage_0204500c(void* window, void* text, int arg2, int ar
 #define FUNC_0204500C(g, b) StartMessage_0204500c(g, b, 0, 0xe3)
 enum { Enum_ov004_0216ed9c_2456 = 0x998, Enum_ov004_0216ed9c_2464 = 0x9a0, Enum_ov004_0216ed9c_92 = 0x5c, Enum_ov004_0216ed9c_2400 = 0x960 };
 #endif
-extern "C" unsigned char func_ov017_021b204c(Struct_ov004_0215883c_3* arg0);
+extern "C" unsigned char IsUserInfoErased_ov017_021b204c(Struct_ov004_0215883c_3* wirelessTask);
 extern "C" unsigned char func_ov017_021b1fe8(Struct_ov004_021583a8* arg0);
 extern "C" void* func_ov017_021b1fc0(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
@@ -194,7 +194,7 @@ spawned:
         char* messageText = *(char**)(messageWindow + Enum_ov004_0216ed9c_92);
         memset(messageText, 0, Enum_ov004_0216ed9c_2400);
 
-        if (func_ov017_021b204c((Struct_ov004_0215883c_3*)wirelessTask)) {
+        if (IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)wirelessTask)) {
             const char* userInfoErasedText = (const char*)FindStringInList_02072a68(stringList, 0x71);
             memcpy(messageText, userInfoErasedText, strlen(userInfoErasedText));
         } else if (func_ov017_021b1fe8((Struct_ov004_021583a8*)wirelessTask) & 2) {

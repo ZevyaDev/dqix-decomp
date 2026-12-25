@@ -13,7 +13,7 @@ extern struct Struct_ov027_021e33ec_4 gMultibootParent_ov027_021e33ec;
 
 extern "C" int func_ov027_021d96c4(unsigned char arg0, int arg1);
 extern "C" int func_ov027_021d9704(void);
-extern "C" int func_ov027_021d9940(void);
+extern "C" int SendMultibootFileBlock_ov027_021d9940(void);
 extern "C" void func_020ca390(int arg0, void *arg1, unsigned int arg2);
 
 // USA: func_ov027_021d9bdc
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov027_021d9bdc(void) {
 	} else if (var0[1] != 0) {
 		var4 = func_ov027_021d9704();
 	} else {
-		var4 = func_ov027_021d9940();
+		var4 = SendMultibootFileBlock_ov027_021d9940();
 	}
 
 	if (var4 == 0x15) {

@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" void StartJoinedBattle_0207dcf0(int battleId);
-extern "C" void func_ov017_021c9c64(int arg0, int arg1);
+extern "C" void EndBattleAndNotifyPlayers_ov017_021c9c64(int battleId, int isFieldMonsterKept);
 
 struct Struct_0207d798;
 extern "C" void ResetBattleJoinRecord_0207d7c0(struct Struct_0207d798* record);
@@ -42,7 +42,7 @@ extern "C" ARM void RemoveMemberFromBattleJoinTable_0207da94(struct Struct_0207d
         {
             int hasNoJoinedMember = (memcmp(record->memberJoinFlags_8_, &gNoMemberJoinFlags_020e8a4c, 4) == 0);
             if (hasNoJoinedMember) {
-                func_ov017_021c9c64(record->battleId_0_, 0);
+                EndBattleAndNotifyPlayers_ov017_021c9c64(record->battleId_0_, 0);
                 ResetBattleJoinRecord_0207d7c0((struct Struct_0207d798*)record);
             }
         }

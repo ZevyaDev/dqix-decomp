@@ -18,9 +18,9 @@ struct Struct_ov031_0223dabc {
 extern Struct_ov031_0223dabc* gOBJCharacterAllocators_ov031_02290d64;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" Struct_ov031_0223dabc_2* CreateFilledPointerStack_ov031_0223beec(int, int, int);
-extern "C" Struct_ov031_0223d858* func_ov031_0223d858();
-extern "C" int func_ov031_0223d918(char*);
-extern "C" int func_ov031_0223d908(char*);
+extern "C" Struct_ov031_0223d858* CreateLinkedList_ov031_0223d858();
+extern "C" int PrependListNode_ov031_0223d918(char*);
+extern "C" int AppendListNode_ov031_0223d908(char*);
 typedef void (*Type_ov031_0223dabc)(Struct_ov031_0223d858*, Struct_ov031_0223dabc_3*);
 
 static inline Struct_ov031_0223dabc* inline_ov031_0223dabc(int arg0) {
@@ -35,12 +35,12 @@ extern "C" ARM void func_ov031_0223dabc() {
     do {
         Struct_ov031_0223dabc_2* var2 = CreateFilledPointerStack_ov031_0223beec(0x20, (int)inline_ov031_0223dabc(var1)->unknown_0_, 0xc);
         inline_ov031_0223dabc(var1)->unknown_19c_ = var2;
-        Struct_ov031_0223d858* var3 = func_ov031_0223d858();
+        Struct_ov031_0223d858* var3 = CreateLinkedList_ov031_0223d858();
         inline_ov031_0223dabc(var1)->unknown_198_ = var3;
         inline_ov031_0223dabc(var1)->unknown_180_.unknown_8_ = 0x300;
         inline_ov031_0223dabc(var1)->unknown_18c_.unknown_8_ = 0x400;
-        ((Type_ov031_0223dabc)func_ov031_0223d918)(inline_ov031_0223dabc(var1)->unknown_198_, &inline_ov031_0223dabc(var1)->unknown_180_);
-        ((Type_ov031_0223dabc)func_ov031_0223d908)(inline_ov031_0223dabc(var1)->unknown_198_, &inline_ov031_0223dabc(var1)->unknown_18c_);
+        ((Type_ov031_0223dabc)PrependListNode_ov031_0223d918)(inline_ov031_0223dabc(var1)->unknown_198_, &inline_ov031_0223dabc(var1)->unknown_180_);
+        ((Type_ov031_0223dabc)AppendListNode_ov031_0223d908)(inline_ov031_0223dabc(var1)->unknown_198_, &inline_ov031_0223dabc(var1)->unknown_18c_);
         var0++;
         var1 += sizeof(Struct_ov031_0223dabc);
     } while (var0 < 2);

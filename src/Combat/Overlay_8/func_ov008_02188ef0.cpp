@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov023_021eb414(char*, unsigned int);
+extern "C" void RequestAccoladeDisplayClose_ov023_021eb414(char*, unsigned int);
 
 // USA: CloseBattleRecordsOnHostDisconnect_ov008_02188ef0
 extern "C" ARM void CloseBattleRecordsOnHostDisconnect_ov008_02188ef0(char* battleRecords) {
@@ -11,7 +11,7 @@ extern "C" ARM void CloseBattleRecordsOnHostDisconnect_ov008_02188ef0(char* batt
     if (accoladeDisplay != 0) {
         unsigned int displayFlags = *(unsigned short*)(accoladeDisplay + 0x438);
         if ((displayFlags & 0x4) == 0) {
-            func_ov023_021eb414(accoladeDisplay, displayFlags);
+            RequestAccoladeDisplayClose_ov023_021eb414(accoladeDisplay, displayFlags);
         }
     }
     *(unsigned char*)(battleRecords + 0xb13) = 0;

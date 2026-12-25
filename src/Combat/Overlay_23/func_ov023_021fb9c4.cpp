@@ -14,26 +14,26 @@ extern "C" {
     void LoadOBJSPRSprite_02076080(void* sprite, void* allocator, int fileData, int fileSize);
 }
 
-// USA: func_ov023_021fb9c4
-extern "C" ARM void func_ov023_021fb9c4(void* arg0, void* arg1, int arg2, int arg3) {
-    if (arg2 == 0 || arg3 == 0) return;
+// USA: LoadMenuObjectOBJSPRSprite_ov023_021fb9c4
+extern "C" ARM void LoadMenuObjectOBJSPRSprite_ov023_021fb9c4(void* object, void* menu, int fileData, int fileSize) {
+    if (fileData == 0 || fileSize == 0) return;
 
-    void* var0 = func_ov011_021845f8(arg1, *(unsigned short*)((char*)arg0 + 0x8));
-    if (var0 == NULL) return;
+    void* heap = func_ov011_021845f8(menu, *(unsigned short*)((char*)object + 0x8));
+    if (heap == NULL) return;
 
-    int var1 = func_02076738((Struct_02075cdc*)((char*)arg0 + 0x20), (const unsigned char*)arg2, arg3);
+    int vramSize = func_02076738((Struct_02075cdc*)((char*)object + 0x20), (const unsigned char*)fileData, fileSize);
 
-    void* var2 = GetMenuObjectList_ov011_021849c8(arg1);
-    void* var3 = func_ov023_021f6dd8(var2, var1);
-    *(int*)((char*)arg0 + 0x94) = (int)var3;
-    *(int*)((char*)arg0 + 0x98) = (int)((char*)var3 + var1);
-    ReserveOBJVRAMRange_ov023_021f6d14(var2, (char*)arg0 + 0x94);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    void* vramOffset = func_ov023_021f6dd8(objectList, vramSize);
+    *(int*)((char*)object + 0x94) = (int)vramOffset;
+    *(int*)((char*)object + 0x98) = (int)((char*)vramOffset + vramSize);
+    ReserveOBJVRAMRange_ov023_021f6d14(objectList, (char*)object + 0x94);
 
-    *(void**)((char*)arg0 + 0x58) = var3;
+    *(void**)((char*)object + 0x58) = vramOffset;
 
-    SafeAllocator* var4 = (SafeAllocator*)((char*)var0 + 4);
-    var4->GetSizeWithLargestBlockRemoved();
-    LoadOBJSPRSprite_02076080((char*)arg0 + 0x20, (char*)var0 + 4, arg2, arg3);
-    func_02076928((struct Struct_02076080*)((char*)arg0 + 0x20), 1);
-    var4->GetSizeWithLargestBlockRemoved();
+    SafeAllocator* allocator = (SafeAllocator*)((char*)heap + 4);
+    allocator->GetSizeWithLargestBlockRemoved();
+    LoadOBJSPRSprite_02076080((char*)object + 0x20, (char*)heap + 4, fileData, fileSize);
+    func_02076928((struct Struct_02076080*)((char*)object + 0x20), 1);
+    allocator->GetSizeWithLargestBlockRemoved();
 }

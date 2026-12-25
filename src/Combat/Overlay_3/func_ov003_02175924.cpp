@@ -18,7 +18,7 @@ struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" unsigned int GetShopItemPrice_ov003_02175898(char* shop, void* item);
-extern "C" void func_ov003_02176798(void* arg0);
+extern "C" void OpenShopGoldWindow_ov003_02176798(void* shop);
 
 // USA: func_ov003_02175924
 extern "C" ARM int func_ov003_02175924(char* arg0) {
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov003_02175924(char* arg0) {
     }
     var5 = var5 - var4;
     *(unsigned int*)((char*)var0 + 0xf6c) = var5;
-    func_ov003_02176798(arg0);
+    OpenShopGoldWindow_ov003_02176798(arg0);
     *(unsigned char*)(arg0 + Enum_ov003_02175924_4175) = 1;
     return 1;
 }

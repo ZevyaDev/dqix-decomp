@@ -28,47 +28,47 @@ struct Struct_ov008_0218b240 {
     unsigned char viewState_e9b_;
     unsigned char viewStep_e9c_;
     char unknown_e9d_[0xea0 - 0xe9d];
-    int unknown_ea0_;
-    int unknown_ea4_;
-    int unknown_ea8_;
+    int stringLoadTaskId_ea0_;
+    int bgLoadTaskId_ea4_;
+    int spriteLoadTaskId_ea8_;
     char unknown_eac_[R(4,0xeb4 - 0xeac)];
-    int unknown_eb4_;
+    int accoladeNamesLoadTaskId_eb4_;
     char unknown_eb8_[0xec0 - 0xeb8];
-    unsigned char unknown_ec0_0_ : 1;
+    unsigned char isBattleRecordsVisible_ec0_0_ : 1;
     unsigned char unknown_ec0_1_ : 1;
     unsigned char unknown_ec0_2_ : 1;
-    unsigned char unknown_ec0_3_ : 1;
+    unsigned char isForceClosed_ec0_3_ : 1;
     unsigned char unknown_ec0_4_ : 4;
 };
 
-// USA: func_ov008_0218b240
-extern "C" ARM void func_ov008_0218b240(Struct_ov008_0218b240* arg0) {
-    if (arg0->unknown_ec0_3_) return;
+// USA: ForceCloseBattleRecordsDialog_ov008_0218b240
+extern "C" ARM void ForceCloseBattleRecordsDialog_ov008_0218b240(Struct_ov008_0218b240* battleRecordsDialog) {
+    if (battleRecordsDialog->isForceClosed_ec0_3_) return;
 
     GameState::GetInstance();
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
 
-    arg0->unknown_ec0_0_ = 0;
-    CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)((char*)arg0 + 0x18), 1);
+    battleRecordsDialog->isBattleRecordsVisible_ec0_0_ = 0;
+    CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)((char*)battleRecordsDialog + 0x18), 1);
 
-    arg0->state_e99_ = 2;
-    arg0->step_e9a_ = 0;
-    arg0->viewState_e9b_ = 2;
-    arg0->viewStep_e9c_ = 0;
+    battleRecordsDialog->state_e99_ = 2;
+    battleRecordsDialog->step_e9a_ = 0;
+    battleRecordsDialog->viewState_e9b_ = 2;
+    battleRecordsDialog->viewStep_e9c_ = 0;
 
-    void* var1 = func_020d6c00();
-    ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)var1, 0x2f);
+    void* globalFlags = func_020d6c00();
+    ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x2f);
     ClearFlags00(GetGameResources(), 0x10);
 
-    var0->RemoveTask(arg0->unknown_ea0_);
-    var0->RemoveTask(arg0->unknown_eb4_);
-    var0->RemoveTask(arg0->unknown_ea4_);
-    var0->RemoveTask(arg0->unknown_ea8_);
+    backgroundLoader->RemoveTask(battleRecordsDialog->stringLoadTaskId_ea0_);
+    backgroundLoader->RemoveTask(battleRecordsDialog->accoladeNamesLoadTaskId_eb4_);
+    backgroundLoader->RemoveTask(battleRecordsDialog->bgLoadTaskId_ea4_);
+    backgroundLoader->RemoveTask(battleRecordsDialog->spriteLoadTaskId_ea8_);
 
-    arg0->unknown_ea0_ = -1;
-    arg0->unknown_eb4_ = -1;
-    arg0->unknown_ea4_ = -1;
-    arg0->unknown_ea8_ = -1;
+    battleRecordsDialog->stringLoadTaskId_ea0_ = -1;
+    battleRecordsDialog->accoladeNamesLoadTaskId_eb4_ = -1;
+    battleRecordsDialog->bgLoadTaskId_ea4_ = -1;
+    battleRecordsDialog->spriteLoadTaskId_ea8_ = -1;
 
-    arg0->unknown_ec0_3_ = 1;
+    battleRecordsDialog->isForceClosed_ec0_3_ = 1;
 }

@@ -5,7 +5,7 @@
 
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 extern "C" void func_020654b8(void* arg0, void* arg1, Struct_0204166c* arg2, short arg3, short arg4, int arg5);
-extern "C" void func_020417b0(Struct_0204166c* arg0, int arg1, void* arg2, int arg3);
+extern "C" void DrawGlyphQuad_020417b0(Struct_0204166c* glyphSlot, int textColor, void* textBounds, int textAlpha);
 
 extern const int gFontDefaultWidths_020e7a94[];
 
@@ -66,15 +66,15 @@ extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, i
             break;
         }
         var3 = &arg0->unknown_9b8_[var6];
-        if (var3->unknown_8_ < 0) {
+        if (var3->bitmapIndex_8_ < 0) {
             break;
         }
         unsigned char var9 = var3->unknown_17_;
         var5 += GetFontKerning_020425e4(var8, var9, arg8);
         var8 = var9;
-        var3->unknown_c_ = var5;
-        var3->unknown_10_ = arg3;
-        var3->unknown_14_ = 0;
+        var3->x_c_ = var5;
+        var3->y_10_ = arg3;
+        var3->z_14_ = 0;
         if (arg7) {
             int var10 = 15;
             if (arg4 != 0x7fff) {
@@ -82,7 +82,7 @@ extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, i
             }
             func_020654b8(arg0, arg0->unknown_34_, var3, var5, arg3, var10);
         } else {
-            func_020417b0(var3, arg4, 0, 31);
+            DrawGlyphQuad_020417b0(var3, arg4, 0, 31);
         }
         if (var3->unknown2_18_) {
             var5 += var3->unknown2_18_->width_4_ + 1;

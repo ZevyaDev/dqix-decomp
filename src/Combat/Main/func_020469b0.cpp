@@ -95,7 +95,7 @@ struct Struct_02046c78 {
 };
 
 extern "C" void func_02066934(Struct_02046c78* arg0, void* arg1, Struct_0204166c* arg2, int arg3, short arg4, int arg5);
-extern "C" void func_020417b0(Struct_0204166c* arg0, int arg1, void* arg2, int arg3);
+extern "C" void DrawGlyphQuad_020417b0(Struct_0204166c* glyphSlot, int textColor, void* textBounds, int textAlpha);
 
 // JPN: func_02046c78
 extern "C" ARM void func_02046c78(Struct_02046c78* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5,
@@ -171,12 +171,12 @@ extern "C" ARM void func_02046c78(Struct_02046c78* arg0, unsigned short* arg1, i
             break;
         }
         Struct_0204166c* var8 = &arg0->unknown_888_[var7];
-        if (var8->unknown_8_ < 0) {
+        if (var8->bitmapIndex_8_ < 0) {
             break;
         }
-        var8->unknown_c_ = var5;
-        var8->unknown_10_ = var6;
-        var8->unknown_14_ = 0;
+        var8->x_c_ = var5;
+        var8->y_10_ = var6;
+        var8->z_14_ = 0;
         if (arg7) {
             int var9 = 15;
             if (arg4 != 0x7fff) {
@@ -184,7 +184,7 @@ extern "C" ARM void func_02046c78(Struct_02046c78* arg0, unsigned short* arg1, i
             }
             func_02066934(arg0, arg0->unknown_0_, var8, (short)var5, (short)var6, var9);
         } else {
-            func_020417b0(var8, arg4, 0, 0x1f);
+            DrawGlyphQuad_020417b0(var8, arg4, 0, 0x1f);
         }
         var5 += arg5;
     }

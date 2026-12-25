@@ -5,7 +5,7 @@
 struct Struct_020534ac;
 
 extern "C" {
-    void func_020df850(void* arg0, void* arg1, int arg2, int arg3, int arg4);
+    void LoadGroupedTextTable_020df850(void* table, void* allocator, int fileData, int fileSize, int groupId);
 }
 
 struct Struct_ov023_021e0b9c {
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov023_021e0b9c(struct Struct_ov023_021e0b9c* arg0) {
 #endif
 
             int var3 = *(short*)((char*)arg0->unknown_4c_ + 0x18);
-            func_020df850(&arg0->unknown_7c_, &arg0->unknown_28_, var1, var2, var3);
+            LoadGroupedTextTable_020df850(&arg0->unknown_7c_, &arg0->unknown_28_, var1, var2, var3);
         }
 
         ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->unknown_74c_));

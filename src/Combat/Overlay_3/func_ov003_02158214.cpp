@@ -33,7 +33,7 @@ extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWind
 struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
 int IsSubBrightnessTransitionActive(GameResources*);
-extern "C" void func_ov023_021eb414(char* arg0);
+extern "C" void RequestAccoladeDisplayClose_ov023_021eb414(char* display);
 extern "C" void UpdateAccoladeDisplay_ov023_021eb43c(void* display);
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(void* display);
 
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov003_02158214(void* arg0) {
 
     if (var3 == 1) {
         if (IsSubBrightnessTransitionActive((GameResources*)var2) != 0) return;
-        func_ov023_021eb414(*(char**)(var0 + Enum_ov003_02158214_516));
+        RequestAccoladeDisplayClose_ov023_021eb414(*(char**)(var0 + Enum_ov003_02158214_516));
         *(unsigned char*)(var0 + Enum_ov003_02158214_505) = 2;
         return;
     }

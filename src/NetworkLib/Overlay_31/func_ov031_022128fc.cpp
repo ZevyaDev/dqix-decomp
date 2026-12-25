@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" int func_ov031_02212598();
+extern "C" int UpdateServiceHostRequest_ov031_02212598();
 extern "C" int func_ov031_022119b0(int*);
 extern "C" void SetNetworkError_ov031_02211b08(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
@@ -12,7 +12,7 @@ extern "C" void func_ov031_022127c0(int, int, int);
 extern "C" int func_ov031_0221aae4(int, int, char*, int);
 typedef void* (*Type_ov031_022128fc)(unsigned int, unsigned int);
 typedef void (*Type_ov031_022128fc_2)(void*);
-extern "C" int func_ov031_0223e6c0(Type_ov031_022128fc, Type_ov031_022128fc_2, const char*, const char*, const void*, const void*, void*);
+extern "C" int InitializeDownloadClient_ov031_0223e6c0(Type_ov031_022128fc, Type_ov031_022128fc_2, const char*, const char*, const void*, const void*, void*);
 
 struct Struct_ov031_022128fc {
     void (*unknown_0_)(int, int, int);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_022128fc() {
     char var0[256];
     char var1[400];
     for (;;) {
-        int var2 = func_ov031_02212598();
+        int var2 = UpdateServiceHostRequest_ov031_02212598();
         if (var2 == 3) {
             Struct_ov031_022128fc* var3 = data_ov031_0224e5c0;
             unsigned int var4 = strlen(var3->unknown_50_);
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov031_022128fc() {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }
-            if (!func_ov031_0223e6c0((Type_ov031_022128fc)func_ov031_02212790, (Type_ov031_022128fc_2)func_ov031_022127a8, var0, var1, data_ov031_0224e5c0->unknown_8_, data_ov031_0224e5c0->unknown_28_, (void*)func_ov031_022127c0)) {
+            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)func_ov031_02212790, (Type_ov031_022128fc_2)func_ov031_022127a8, var0, var1, data_ov031_0224e5c0->unknown_8_, data_ov031_0224e5c0->unknown_28_, (void*)func_ov031_022127c0)) {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }

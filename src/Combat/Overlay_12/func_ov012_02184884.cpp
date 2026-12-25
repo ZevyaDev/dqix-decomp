@@ -3,10 +3,10 @@
 #include "std_library_functions.h"
 
 struct Struct_ov003_0215efb8;
-extern "C" ARM void func_ov003_0215efb8(Struct_ov003_0215efb8* arg0);
+extern "C" ARM void InitKeyboard_ov003_0215efb8(Struct_ov003_0215efb8* keyboard);
 
 struct Struct_ov003_0215e6d8;
-extern "C" ARM void func_ov003_0215e6d8(Struct_ov003_0215e6d8* arg0);
+extern "C" ARM void InitKeyList_ov003_0215e6d8(Struct_ov003_0215e6d8* keyList);
 
 extern "C" ARM int GetEarnedAccoladeBits_020ac460(void* earnedBits);
 
@@ -23,11 +23,11 @@ extern "C" ARM void func_ov012_02184884(char* arg0, SafeAllocator* arg1) {
 #if !defined(jpn)
     void* var0 = arg1->Allocate(0x28);
     *(void**)(arg0 + 0x0) = var0;
-    if (var0 != 0) func_ov003_0215efb8((Struct_ov003_0215efb8*)var0);
+    if (var0 != 0) InitKeyboard_ov003_0215efb8((Struct_ov003_0215efb8*)var0);
 
     void* var1 = arg1->Allocate(0x10);
     *(void**)(arg0 + 0x4) = var1;
-    if (var1 != 0) func_ov003_0215e6d8((Struct_ov003_0215e6d8*)var1);
+    if (var1 != 0) InitKeyList_ov003_0215e6d8((Struct_ov003_0215e6d8*)var1);
 
 #endif
 

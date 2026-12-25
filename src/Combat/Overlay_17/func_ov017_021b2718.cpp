@@ -12,7 +12,7 @@ struct Struct_ov004_021589e8 {
 
 extern "C" void GetCurrentDate_020cf0fc(int* date);
 extern "C" void GetCurrentTime_020cf1a8(int* time);
-extern "C" int func_ov017_021b2090(Struct_ov004_021589e8 arg0, Struct_ov004_021589e8 arg1);
+extern "C" int IsDateTimeBefore_ov017_021b2090(Struct_ov004_021589e8 dateTime, Struct_ov004_021589e8 otherDateTime);
 
 // JPN: func_ov017_021b2718
 extern "C" ARM int func_ov017_021b2718(Struct_ov004_021589e8 arg0) {
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov017_021b2718(Struct_ov004_021589e8 arg0) {
     var0.day_2_0_ = var2[2];
     var0.hour_2_5_ = var1[0];
     var0.minute_3_2_ = var1[1];
-    return func_ov017_021b2090(arg0, var0);
+    return IsDateTimeBefore_ov017_021b2090(arg0, var0);
 }
 
 #endif

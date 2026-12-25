@@ -69,7 +69,7 @@ struct Party_02053f7c;
 extern "C" short CountOwnedItem_02086aec(struct Party_02053f7c* party, int itemId);
 struct FlagManager_0205faf4_3;
 extern "C" int GetQuestState_0206e120(struct FlagManager_0205faf4_3* flagManager, int questId);
-extern "C" int func_0206e31c(int arg0, int arg1);
+extern "C" int IsQuestAvailableToPlayer_0206e31c(int flagManager, int questId);
 struct Struct_0205faf4_4;
 extern "C" int IsQuestMarkedCancelled_0206e260(struct Struct_0205faf4_4* flagManager, int questId);
 extern "C" void* func_0202ae18(void* arg0);
@@ -238,13 +238,13 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         int var12 = 0;
         int var13 = GetQuestState_0206e120((struct FlagManager_0205faf4_3*)flagManager, CU16(2)) == 2;
         if (var13) {
-            if (func_0206e31c((int)flagManager, CU16(2))) var12 = 1;
+            if (IsQuestAvailableToPlayer_0206e31c((int)flagManager, CU16(2))) var12 = 1;
         }
         return var12;
     }
     case 21: {
         if (IsQuestMarkedCancelled_0206e260((struct Struct_0205faf4_4*)flagManager, CU16(2))) {
-            if (func_0206e31c((int)flagManager, CU16(2))) return 1;
+            if (IsQuestAvailableToPlayer_0206e31c((int)flagManager, CU16(2))) return 1;
         }
         return 0;
     }
@@ -252,7 +252,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         int var14 = 0;
         int var15 = GetQuestState_0206e120((struct FlagManager_0205faf4_3*)flagManager, CU16(2)) == 3;
         if (var15) {
-            if (func_0206e31c((int)flagManager, CU16(2))) var14 = 1;
+            if (IsQuestAvailableToPlayer_0206e31c((int)flagManager, CU16(2))) var14 = 1;
         }
         return var14;
     }
@@ -287,7 +287,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         int var18 = 0;
         int var19 = GetQuestState_0206e120((struct FlagManager_0205faf4_3*)flagManager, CU16(2)) == 1;
         if (var19) {
-            if (func_0206e31c((int)flagManager, CU16(2))) var18 = 1;
+            if (IsQuestAvailableToPlayer_0206e31c((int)flagManager, CU16(2))) var18 = 1;
         }
         return var18;
     }
@@ -299,7 +299,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         int var20 = 0;
         int var21 = GetQuestState_0206e120((struct FlagManager_0205faf4_3*)flagManager, CU16(2)) == 0;
         if (var21) {
-            if (func_0206e31c((int)flagManager, CU16(2))) var20 = 1;
+            if (IsQuestAvailableToPlayer_0206e31c((int)flagManager, CU16(2))) var20 = 1;
         }
         return var20;
     }
@@ -355,13 +355,13 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
     }
     case 37: {
         if (IsQuestCompleted_02096088(GetQuestManager_02094d6c(), CU16(2))) {
-            if (func_0206e31c((int)flagManager, CU16(2))) return 1;
+            if (IsQuestAvailableToPlayer_0206e31c((int)flagManager, CU16(2))) return 1;
         }
         return 0;
     }
     case 38: {
         if (!IsQuestCompleted_02096088(GetQuestManager_02094d6c(), CU16(2))) {
-            if (func_0206e31c((int)flagManager, CU16(2))) return 1;
+            if (IsQuestAvailableToPlayer_0206e31c((int)flagManager, CU16(2))) return 1;
         }
         return 0;
     }

@@ -10,7 +10,7 @@ struct Struct_020534ac;
 extern "C" {
     int GetMenuLoadTaskId_ov023_021f6bb8(void* objectList);
     void SetMenuLoadTaskId_ov023_021f6bb0(void* objectList, int taskId);
-    void func_ov023_021fb9c4(void* arg0, void* arg1, int arg2, int arg3);
+    void LoadMenuObjectOBJSPRSprite_ov023_021fb9c4(void* object, void* menu, int fileData, int fileSize);
 }
 
 struct Struct_ov023_021fb76c {
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov023_021fb76c(struct Struct_ov023_021fb76c* arg0, void*
         if (((BackgroundLoader*)((struct Struct_020534ac_2*)var1))->GetDetailedTaskStatus((int)(var2)) == 2) {
             int var3, var4;
             ((BackgroundLoader*)((struct Struct_020534ac*)var1))->GetLoadedFileByID((int)(var2), (void**)(&var3), (unsigned int*)(&var4));
-            func_ov023_021fb9c4(arg0, arg1, var3, var4);
+            LoadMenuObjectOBJSPRSprite_ov023_021fb9c4(arg0, arg1, var3, var4);
         }
 
         ((BackgroundLoader*)(var1))->RemoveTask((int)(var2));

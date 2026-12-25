@@ -20,7 +20,7 @@ extern Struct_ov031_02249408 gAccessPointInfoTemplate_ov031_02249408;
 Struct_ov031_02290e4c data_ov031_02290e4c;
 extern "C" int func_ov031_02212274(void* arg0);
 extern "C" void func_ov031_0223fb98(char* arg0, unsigned int arg1);
-extern "C" void func_ov031_0223fb74(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void Memcpy_ov031_0223fb74(void* destination, const void* source, unsigned int length);
 extern "C" int EncodeBase64_ov031_0223e454(unsigned char* outText, const signed char* sourceBytes, int remainingLength);
 
 // USA: func_ov031_0223e8d4
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov031_0223e8d4(unsigned char* arg0) {
             var1 = data_ov031_02290e4c.unknown_4_;
             if (var1 >= 0 && var1 < 10)
                 var0.unknown_3_ = var1 + '0';
-            func_ov031_0223fb74(var0.unknown_4_, data_ov031_02290e4c.unknown_8_, 9);
+            Memcpy_ov031_0223fb74(var0.unknown_4_, data_ov031_02290e4c.unknown_8_, 9);
         }
         EncodeBase64_ov031_0223e454(arg0, (const signed char*)&var0, sizeof(var0));
         return 1;

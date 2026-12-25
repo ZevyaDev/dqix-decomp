@@ -74,8 +74,8 @@ extern "C" void func_0203b8bc(void *arg0, int arg1, int arg2, int arg3, int arg4
 extern "C" void FillBGScreenBuffer_0203b718(void *bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" Struct_02024518_3 *func_02027878(Struct_02024518_2 *arg0, int arg1);
 extern "C" void DrawBGImage_0203bcb8(BGImage_02020fc4_3 *image, int x, int y);
-extern "C" void func_0202441c(Struct_0202441c *arg0);
-extern "C" int func_020243b8(void *arg0, int arg1);
+extern "C" void UpdateMinimapBlink_0202441c(Struct_0202441c *subScreenDisplay);
+extern "C" int IsMarkerMemberVisible_020243b8(void *subScreenDisplay, int memberIndex);
 extern "C" int func_02024d48(Struct_020236dc* arg0, int arg1);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
                               unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
@@ -184,10 +184,10 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
             }
         }
     }
-    func_0202441c((Struct_0202441c*)subScreenDisplay);
+    UpdateMinimapBlink_0202441c((Struct_0202441c*)subScreenDisplay);
     for (int i = 0; i < markerCount; i++) {
         Struct_020236dc *marker = &markers[i];
-        if (!func_020243b8(subScreenDisplay, marker->memberIndex_14_)) continue;
+        if (!IsMarkerMemberVisible_020243b8(subScreenDisplay, marker->memberIndex_14_)) continue;
         fix32_t markerMapScale = subScreenDisplay->mapScale_38_;
         int markerX = (int) ((float) FIX32_MULTIPLY(marker->position_0_.x, markerMapScale) / 4096.0f) - subScreenDisplay->centerMapX_44_;
         int markerY = (int) ((float) FIX32_MULTIPLY(marker->position_0_.z, markerMapScale) / 4096.0f) - subScreenDisplay->centerMapY_48_;

@@ -17,7 +17,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 #if defined(jpn)
 extern "C" void func_020471d0(void* arg0, int arg1, void* arg2, int arg3);
 #else
-extern "C" void func_020462d0(void* arg0, void* arg1, int arg2);
+extern "C" void ReleaseGlyphCodes_020462d0(void* window, void* glyphCodes, int maxCodeCount);
 #endif
 
 // USA: func_0205c840
@@ -38,7 +38,7 @@ extern "C" ARM void func_0205c840(char* arg0) {
 #if defined(jpn)
             func_020471d0(var1, 0xc, (unsigned short*)(arg0 + 0x120) + var3, 0x100);
 #else
-            func_020462d0(var1, (unsigned short*)(arg0 + 0x120) + var3, 0x100);
+            ReleaseGlyphCodes_020462d0(var1, (unsigned short*)(arg0 + 0x120) + var3, 0x100);
 #endif
         }
     }

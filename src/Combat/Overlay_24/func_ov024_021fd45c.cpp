@@ -3,7 +3,7 @@
 
 struct Struct_021fa76c;
 extern "C" int IsAbleToAct_ov024_021fa76c(struct Struct_021fa76c* combatant);
-extern "C" int func_0208830c(unsigned char* arg0);
+extern "C" int CanBePutToSleep_0208830c(unsigned char* stats);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 extern "C" void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect);
 struct Struct_ov024_021fd1bc;
@@ -23,7 +23,7 @@ struct Struct_ov024_021fd45c_3 {
 extern "C" ARM void func_ov024_021fd45c(struct Struct_ov024_021fd45c_3* arg0) {
 	GameObject* var0 = arg0->unknown_668_;
 	if (!IsAbleToAct_ov024_021fa76c((struct Struct_021fa76c*)var0)) return;
-	if (!func_0208830c((unsigned char*)var0->currentStats_)) return;
+	if (!CanBePutToSleep_0208830c((unsigned char*)var0->currentStats_)) return;
 	if (IsAsleep_020882f8((unsigned char*)var0->currentStats_)) return;
 	float var1 = (float)arg0->unknown_64c_->unknown_14_.unknown_0_7_;
 	unsigned char var2 = *(unsigned char*)((char*)var0->currentStats_ + 0x47);

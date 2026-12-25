@@ -4,7 +4,7 @@ extern "C" ARM void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" int FastIntModulus(int, int);
 extern "C" void DrawAccessPointList_ov031_0222c3b4(void);
-extern "C" void func_ov031_0222c660(void);
+extern "C" void PlaceAccessPointListIcons_ov031_0222c660(void);
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
 extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int thumbOffset);
 extern "C" ARM void EnableScrollBarInput_ov031_02235204(void);
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov031_0222c71c(void* arg0) {
 		var0 = 0;
 	}
 
-	func_ov031_0222c660();
+	PlaceAccessPointListIcons_ov031_0222c660();
 	if (var0 != 0) return;
 
 	int var1 = gAccessPointListPage_ov031_02290c8c.scrollY_2_ * gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_;

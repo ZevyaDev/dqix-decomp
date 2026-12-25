@@ -6,7 +6,7 @@ extern "C" int func_020694a0(void*, unsigned short);
 extern "C" void func_0206cb14(void*, int, unsigned short);
 #endif
 
-extern "C" int func_02067ad8(int arg0, void* arg1);
+extern "C" int IsLineEndCode_02067ad8(int window, void* text);
 extern "C" bool IsControlCode_02044494(void* window, void* text);
 extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 
@@ -36,7 +36,7 @@ extern "C" ARM void func_0206b61c(struct Struct_02065990* arg0) {
         #if defined(jpn)
         if (func_020694a0(arg0, *var3)) {
 #else
-        if (func_02067ad8((int)arg0, var3)) {
+        if (IsLineEndCode_02067ad8((int)arg0, var3)) {
 #endif
             var0 = var2;
         }

@@ -9,7 +9,7 @@ extern "C" void UpdateWirelessTask_ov017_021b1e24(void* wirelessTask, void* queu
 struct Struct_ov004_0215883c_4;
 extern "C" unsigned char func_ov017_021b2060(Struct_ov004_0215883c_4* arg0);
 struct Struct_ov004_0215883c_3;
-extern "C" unsigned char func_ov017_021b204c(Struct_ov004_0215883c_3* arg0);
+extern "C" unsigned char IsUserInfoErased_ov017_021b204c(Struct_ov004_0215883c_3* wirelessTask);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov004_0216f3b0(void* arg0) {
     if (var3 == 1) {
         UpdateWirelessTask_ov017_021b1e24(var2, var1);
         if (func_ov017_021b2060((Struct_ov004_0215883c_4*)var2)) {
-            if (func_ov017_021b204c((Struct_ov004_0215883c_3*)var2)) {
+            if (IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)var2)) {
 #if defined(jpn)
                 if (*(int*)((char*)var0 + 0x4000 + 0x1e4) == 0) {
 #else
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov004_0216f3b0(void* arg0) {
                     return 0;
                 }
             }
-            if (!func_ov017_021b204c((Struct_ov004_0215883c_3*)var2)) {
+            if (!IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)var2)) {
                 QueueMenuScriptEntry_ov011_021848a0(arg0, 0xc9);
                 data_ov004_02171048.unknown_4_[0x2e]++;
 

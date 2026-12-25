@@ -15,8 +15,8 @@ struct VRAMBankSwitch_020979c0 {
 struct Struct_ov028_021d8b90 {
     Struct_ov028_021d98b8 lineList_0_;
     unsigned char unknown_c_[0x10];
-    unsigned char unknown_1c_;
-    unsigned char unknown_1d_;
+    unsigned char isMainSaved_1c_;
+    unsigned char isSubSaved_1d_;
     VRAMBankSwitch_020979c0 bankSwitch_20_;
     unsigned int pCharacterData_40_;
     SafeAllocator allocator_44_;
@@ -26,13 +26,13 @@ struct Struct_ov028_021d8b90 {
     unsigned int lineY_64_;
     unsigned int unclearedScrollY_68_;
     unsigned short nextLineIndex_6c_;
-    unsigned char unknown_6e_;
+    unsigned char isUploadPending_6e_;
     int loadTaskId_70_;
     unsigned int savedFlags_74_;
     unsigned int savedFlags_78_;
     unsigned int savedFlags_7c_;
-    unsigned char unknown_80_;
-    unsigned char unknown_81_;
+    unsigned char state_80_;
+    unsigned char step_81_;
 };
 
 extern "C" void InitVRAMBankSwitch_020979c0(VRAMBankSwitch_020979c0* bankSwitch, unsigned char layoutId);
@@ -46,25 +46,25 @@ static inline unsigned int inline_ov028_021d8b90(void) {
     return (*(volatile unsigned int*)0x4001000 & 0x1f00) >> 8;
 }
 
-// USA: func_ov028_021d8b90
-extern "C" ARM void func_ov028_021d8b90(Struct_ov028_021d8b90* arg0) {
-    func_ov028_021d98b8(&arg0->lineList_0_);
-    arg0->unknown_1c_ = 0;
-    arg0->unknown_1d_ = 0;
-    InitVRAMBankSwitch_020979c0(&arg0->bankSwitch_20_, 0);
-    arg0->pCharacterData_40_ = 0;
-    arg0->allocator_44_.ResetAllocatorPointer();
-    arg0->savedMainScreenLayers_58_ = inline_ov017_021a86d0();
-    arg0->savedSubScreenLayers_5c_ = inline_ov028_021d8b90();
-    arg0->scrollY_60_ = 0;
-    arg0->lineY_64_ = 0;
-    arg0->nextLineIndex_6c_ = 0;
-    arg0->unclearedScrollY_68_ = 0;
-    arg0->unknown_6e_ = 0;
-    arg0->loadTaskId_70_ = -1;
-    arg0->savedFlags_74_ = 0;
-    arg0->savedFlags_78_ = 0;
-    arg0->savedFlags_7c_ = 0;
-    arg0->unknown_80_ = 0;
-    arg0->unknown_81_ = 0;
+// USA: ResetStaffRollPlayer_ov028_021d8b90
+extern "C" ARM void ResetStaffRollPlayer_ov028_021d8b90(Struct_ov028_021d8b90* staffRollPlayer) {
+    func_ov028_021d98b8(&staffRollPlayer->lineList_0_);
+    staffRollPlayer->isMainSaved_1c_ = 0;
+    staffRollPlayer->isSubSaved_1d_ = 0;
+    InitVRAMBankSwitch_020979c0(&staffRollPlayer->bankSwitch_20_, 0);
+    staffRollPlayer->pCharacterData_40_ = 0;
+    staffRollPlayer->allocator_44_.ResetAllocatorPointer();
+    staffRollPlayer->savedMainScreenLayers_58_ = inline_ov017_021a86d0();
+    staffRollPlayer->savedSubScreenLayers_5c_ = inline_ov028_021d8b90();
+    staffRollPlayer->scrollY_60_ = 0;
+    staffRollPlayer->lineY_64_ = 0;
+    staffRollPlayer->nextLineIndex_6c_ = 0;
+    staffRollPlayer->unclearedScrollY_68_ = 0;
+    staffRollPlayer->isUploadPending_6e_ = 0;
+    staffRollPlayer->loadTaskId_70_ = -1;
+    staffRollPlayer->savedFlags_74_ = 0;
+    staffRollPlayer->savedFlags_78_ = 0;
+    staffRollPlayer->savedFlags_7c_ = 0;
+    staffRollPlayer->state_80_ = 0;
+    staffRollPlayer->step_81_ = 0;
 }

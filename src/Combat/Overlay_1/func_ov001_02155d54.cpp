@@ -7,7 +7,7 @@ extern "C" int UpdateStaffRoll_ov028_021d8d40(Struct_ov001_02155d54* staffRollPl
 extern "C" int func_ov001_02156858(void*);
 struct GameResources;
 void UnlockAndSetBrightness(GameResources*, int, int);
-extern "C" int func_ov001_02153994(void);
+extern "C" int UpdateEventScript_ov001_02153994(void);
 
 // USA: func_ov001_02155d54
 extern "C" ARM int func_ov001_02155d54(void* arg0) {
@@ -28,5 +28,5 @@ extern "C" ARM int func_ov001_02155d54(void* arg0) {
         *(int*)((char*)arg0 + 0x15c + Enum_ov001_02155d54_0) = 1;
         return 0xe;
     }
-    return (func_ov001_02153994() != 1) ? *(unsigned short*)((char*)arg0 + 0xa) : 0xf;
+    return (UpdateEventScript_ov001_02153994() != 1) ? *(unsigned short*)((char*)arg0 + 0xa) : 0xf;
 }

@@ -86,11 +86,11 @@ struct TextWindowManager_0205de24_2;
 
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* windowManager, unsigned char isSubScreen, unsigned char bgIndex);
 extern "C" void func_ov012_0218a054(Struct_ov012_02187fe4* arg0);
-extern "C" int func_ov023_021e63bc(Struct_ov012_02187fe4* arg0);
-extern "C" void func_ov023_021e61f4(Struct_ov012_02187fe4* arg0);
+extern "C" int GetTouchedArrowDirection_ov023_021e63bc(Struct_ov012_02187fe4* profileMenuBytes);
+extern "C" void UpdateBirthDateArrowFlags_ov023_021e61f4(Struct_ov012_02187fe4* profileMenu);
 extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187fe4* profileMenu, unsigned char windowId, int hasCursorMark);
 extern "C" int IsTextWindowTouched_0205df38(void* windowManager, int windowId);
-extern "C" void func_ov023_021e6378(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void SetActiveBirthDateWindow_ov023_021e6378(void* profileMenu, int activeWindowId, int yearPalette, int monthPalette, unsigned char dayPalette);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187fe4* menu);
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
@@ -152,7 +152,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
     {
         int isSelectionChanged = 0;
         int isCancelAllowed = 1;
-        int touchedArrowDirection = func_ov023_021e63bc(profileMenu);
+        int touchedArrowDirection = GetTouchedArrowDirection_ov023_021e63bc(profileMenu);
         if (g_keyManager.TestKeyRepeat(0x80) || touchedArrowDirection < 0)
         {
             if (profileMenu->isLastStepApplied_13aa_ != 0)
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
         {
             profileMenu->arrowRepeatCount_13a9_ = 0;
         }
-        func_ov023_021e61f4(profileMenu);
+        UpdateBirthDateArrowFlags_ov023_021e61f4(profileMenu);
         if (g_keyManager.TestKeysPressed(0x80) || profileMenu->arrowRepeatCount_13a9_ <= -3)
         {
             if (!(profileMenu->enabledArrowFlags_13ab_ & 0x20))
@@ -207,7 +207,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
 #if defined(jpn)
             func_ov023_021e65a0(profileMenu);
 #else
-            func_ov023_021e6378(profileMenu, 8, 1, 0, 1);
+            SetActiveBirthDateWindow_ov023_021e6378(profileMenu, 8, 1, 0, 1);
 #endif
             isSelectionChanged = 1;
             isCancelAllowed = 0;
@@ -219,7 +219,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
 #if defined(jpn)
             func_ov023_021e655c(profileMenu);
 #else
-            func_ov023_021e6378(profileMenu, 7, 0, 1, 1);
+            SetActiveBirthDateWindow_ov023_021e6378(profileMenu, 7, 0, 1, 1);
 #endif
             isSelectionChanged = 1;
             isCancelAllowed = 0;
