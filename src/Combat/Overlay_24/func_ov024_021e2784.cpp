@@ -25,9 +25,9 @@ extern "C" void SetActionResult_ov000_0215ccbc(
 struct Struct_ov024_021e2784 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
 struct Struct_ov024_021e2784_2 {
     char unknown_0_[0xc];
-    struct Struct_ov024_021e2784* unknown_c_;
-    void* unknown_10_;
-    int unknown_14_;
+    struct Struct_ov024_021e2784* pTarget_c_;
+    void* pBattle_10_;
+    int successCount_14_;
 };
 struct Struct_ov024_021e2784_3 { unsigned char unknown_0_0_ : 1; unsigned char unknown_0_1_ : 7; };
 
@@ -35,9 +35,9 @@ static inline unsigned short inline_ov024_021dc700(GameObject* arg0) { return ar
 
 // USA: func_ov024_021e2784
 extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021e2784(struct Struct_ov024_021e2784_2* arg0, int arg1, int arg2, int arg3, int arg4) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
-    struct ActionResult_ov000_021584e8* var1 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    struct ActionResult_ov000_021584e8* var1 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var1) return 0;
     struct Struct_ov024_021e2784_4 var2;
     var2.lowBits_0_ = 0;
@@ -46,28 +46,28 @@ extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021e2784(struct St
     short var4 = 0;
     unsigned short var5 = inline_ov024_021dc700(var0);
     if (var0->currentStats_->primaryStats.currHP < var5) {
-        var3 = HealCombatant_ov000_0215a16c(arg0->unknown_10_, arg2, arg4, &var4);
-        SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var2, 0x25);
-        AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var1, 0x16);
-        arg0->unknown_14_++;
+        var3 = HealCombatant_ov000_0215a16c(arg0->pBattle_10_, arg2, arg4, &var4);
+        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x25);
+        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var1, 0x16);
+        arg0->successCount_14_++;
     }
     if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) {
         ClearParalysis_020882dc(var0->currentStats_);
         ((struct Struct_ov024_021e2784_3*)((char*)var0->currentStats_ + 0x3b))->unknown_0_0_ = 1;
-        SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var2, 0x1a);
-        AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var1, 0x1f9);
-        arg0->unknown_14_++;
+        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x1a);
+        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var1, 0x1f9);
+        arg0->successCount_14_++;
     }
     if (IsPoisoned_020885b4((struct Struct_020885b4*)var0->currentStats_) || IsEnvenomated_02088514((struct Struct_02088514*)var0->currentStats_)) {
         ClearPoison_02088644((struct Struct_02088644*)var0->currentStats_);
-        SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var2, 0x11);
-        AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var1, 0x54);
-        arg0->unknown_14_++;
+        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x11);
+        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var1, 0x54);
+        arg0->successCount_14_++;
     }
     unsigned short var6 = var0->currentStats_->primaryStats.currMP;
     unsigned char var7;
-    if (arg0->unknown_c_->unknown_1c_7_) var7 = 1; else var7 = 0;
-    SetActionResult_ov000_0215ccbc((int)arg0->unknown_10_, var1, var0, -var4,
+    if (arg0->pTarget_c_->unknown_1c_7_) var7 = 1; else var7 = 0;
+    SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var1, var0, -var4,
         var3, var6, var2, var7);
     return var1;
 }

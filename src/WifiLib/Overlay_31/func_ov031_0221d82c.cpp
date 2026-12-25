@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0221d82c {
-    unsigned char unknown_0_;
+    unsigned char type_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short length_2_;
+    unsigned short nextOffset_4_;
     unsigned char unknown_6_[1];
 };
 struct Struct_ov031_0224e720 {
@@ -29,9 +29,9 @@ extern "C" THUMB int func_ov031_0221d82c(unsigned char* arg0, Struct_ov031_0224e
     Memset_ov031_0221e52c(arg1, 0, sizeof(Struct_ov031_0224e720));
     Struct_ov031_0221d82c* var0 = (Struct_ov031_0221d82c*)arg0;
     for (;;) {
-        int var1 = SwapBytes16_ov031_0221e638(var0->unknown_2_);
+        int var1 = SwapBytes16_ov031_0221e638(var0->length_2_);
         if (var1 <= 0) return -1;
-        switch (var0->unknown_0_) {
+        switch (var0->type_0_) {
         case 0:
             Memcpy_ov031_0221e51c(arg1->unknown_0_, var0->unknown_6_, var1);
             break;
@@ -55,8 +55,8 @@ extern "C" THUMB int func_ov031_0221d82c(unsigned char* arg0, Struct_ov031_0224e
         default:
             return -1;
         }
-        if (var0->unknown_4_ == 0) break;
-        var0 = (Struct_ov031_0221d82c*)(arg0 + SwapBytes16_ov031_0221e638(var0->unknown_4_));
+        if (var0->nextOffset_4_ == 0) break;
+        var0 = (Struct_ov031_0221d82c*)(arg0 + SwapBytes16_ov031_0221e638(var0->nextOffset_4_));
     }
     return 0;
 }

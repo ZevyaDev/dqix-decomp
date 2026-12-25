@@ -13,11 +13,11 @@ extern "C" void QueueTaskRemoval_ov031_0223e2c0(int listIndex, void* task);
 
 struct Struct_ov031_0222c71c {
 	unsigned char unknown_0_[0x38];
-	int unknown_38_;
+	int pRowScrollTask_38_;
 	unsigned char unknown_3c_[0x40 - 0x38 - 4];
-	unsigned short unknown_40_;
+	unsigned short lastScrollY_40_;
 	unsigned char unknown_42_[0x53 - 0x42];
-	unsigned char unknown_53_;
+	unsigned char maxThumbOffset_53_;
 };
 struct Struct_ov031_02290c8c_14 {
 	unsigned char unknown_0_[2];
@@ -51,11 +51,11 @@ extern "C" ARM void func_ov031_0222c71c(void* arg0) {
 	PlaceAccessPointListIcons_ov031_0222c660();
 	if (var0 != 0) return;
 
-	int var1 = gAccessPointListPage_ov031_02290c8c.scrollY_2_ * gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_;
-	int var2 = FastIntDivide(var1, gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_);
+	int var1 = gAccessPointListPage_ov031_02290c8c.scrollY_2_ * gAccessPointListPage_ov031_02290c8c.pWork_4_->maxThumbOffset_53_;
+	int var2 = FastIntDivide(var1, gAccessPointListPage_ov031_02290c8c.pWork_4_->lastScrollY_40_);
 	SetScrollBarThumbOffset_ov031_022351f8(var2);
 	EnableScrollBarInput_ov031_02235204();
 	ShowAccessPointListCursor_ov031_0222c8cc();
-	gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ = 0;
+	gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ = 0;
 	QueueTaskRemoval_ov031_0223e2c0(0, arg0);
 }

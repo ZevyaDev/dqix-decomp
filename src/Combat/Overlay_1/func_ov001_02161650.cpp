@@ -23,7 +23,7 @@ extern "C" void SetBoneCameraObject_0204a3f0(struct BoneCamera_0204a3f0_2* camer
 extern "C" void SetBoneCameraEyeBone_0204a440(char* camera, const char* boneName);
 extern "C" void SetBoneCameraTargetBone_0204a464(char* camera, const char* boneName);
 
-struct Struct_ov001_02161650 { int unknown_0_; int unknown_4_; int unknown_8_; void* unknown_c_; };
+struct Struct_ov001_02161650 { int objectType_0_; int unknown_4_; int unknown_8_; void* pObject_c_; };
 struct Struct_ov001_02165880_46 { char unknown_0_[4]; Struct_ov001_02161650* unknown_4_; };
 extern struct Struct_ov001_02165880_46 data_ov001_02165880;
 
@@ -37,8 +37,8 @@ extern "C" ARM int func_ov001_02161650(char* arg0) {
     void* var4 = GetScriptValueAsString_ov017_021d612c(arg0 + 0x8);
     void* var5 = GetScriptValueAsString_ov017_021d612c(arg0 + 0x10);
 
-    void* var6 = data_ov001_02165880.unknown_4_[var3].unknown_c_;
-    if (var6 == 0 || data_ov001_02165880.unknown_4_[var3].unknown_0_ != 1) {
+    void* var6 = data_ov001_02165880.unknown_4_[var3].pObject_c_;
+    if (var6 == 0 || data_ov001_02165880.unknown_4_[var3].objectType_0_ != 1) {
         return 0;
     }
 

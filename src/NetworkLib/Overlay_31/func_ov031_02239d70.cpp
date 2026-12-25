@@ -11,27 +11,27 @@ struct Struct_ov031_02239d70 { unsigned char unknown_0_[0x5e]; unsigned short un
 
 struct Struct_ov031_02239d70_2 {
     unsigned char unknown_0_[2];
-    unsigned short unknown_2_;
+    unsigned short errorCode_2_;
     unsigned char unknown_4_[4];
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short channel_8_;
+    unsigned short bratio_a_;
 };
 
 extern int gChannelMeasurementLogFormat_ov031_0224c44c;
 
 // USA: func_ov031_02239d70
 extern "C" ARM void func_ov031_02239d70(Struct_ov031_02239d70_2* arg0) {
-    unsigned short var0 = arg0->unknown_2_;
+    unsigned short var0 = arg0->errorCode_2_;
     if (var0 != 0) {
         SetWirelessError_ov031_022393e4(var0);
         SetWirelessState_ov031_02239368(9);
         return;
     }
     if (data_ov031_02290d18.pLogFunction_0_ != 0) {
-        data_ov031_02290d18.pLogFunction_0_(0x8000000, &gChannelMeasurementLogFormat_ov031_0224c44c, arg0->unknown_8_, arg0->unknown_a_);
+        data_ov031_02290d18.pLogFunction_0_(0x8000000, &gChannelMeasurementLogFormat_ov031_0224c44c, arg0->channel_8_, arg0->bratio_a_);
     }
-    unsigned short var1 = arg0->unknown_8_;
-    unsigned short var2 = arg0->unknown_a_;
+    unsigned short var1 = arg0->channel_8_;
+    unsigned short var2 = arg0->bratio_a_;
     unsigned short var3 = ((Struct_ov031_02239d70*)data_ov031_02290d18.pWirelessSession_4_)->unknown_5e_;
     if (var3 > var2) {
         ((Struct_ov031_02239d70*)data_ov031_02290d18.pWirelessSession_4_)->unknown_5e_ = var2;

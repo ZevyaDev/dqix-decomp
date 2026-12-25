@@ -11,12 +11,12 @@
 #endif
 
 extern "C" void* func_0202ae24(void);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int func_ov017_0218d4ec(void* arg0, int arg1);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d25f4 {
-    unsigned char unknown_0_;
+    unsigned char memberIndex_0_;
     unsigned char unknown_1_0_ : 1;
     unsigned char unknown_1_1_ : 1;
     unsigned char unknown_1_2_ : 6;
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021d25f4(int arg0) {
     int var6 = func_02053c6c((unsigned char*)var5);
     if (var6 == 0) return;
 
-    var3->unknown_0_ = (unsigned char)arg0;
+    var3->memberIndex_0_ = (unsigned char)arg0;
     var3->unknown_1_0_ = *(unsigned char*)((char*)var6 + 0x56c);
     int var7 = func_ov017_0218d4ec((void*)var0, arg0);
     var3->unknown_1_1_ = (var7 != 0);

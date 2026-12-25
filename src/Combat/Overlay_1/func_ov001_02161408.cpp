@@ -7,7 +7,7 @@ extern "C" void ShowNPC_02040668(struct Struct_02040668* npc);
 struct Struct_020406b0;
 extern "C" void HideNPC_020406b0(struct Struct_020406b0* npc);
 
-struct Struct_ov001_02161408 { int unknown_0_; int unknown_4_; int unknown_8_; void* unknown_c_; };
+struct Struct_ov001_02161408 { int objectType_0_; int unknown_4_; int unknown_8_; void* pObject_c_; };
 struct Struct_ov001_02165880_44 { char unknown_0_[4]; Struct_ov001_02161408* unknown_4_; };
 extern struct Struct_ov001_02165880_44 data_ov001_02165880;
 
@@ -15,12 +15,12 @@ extern struct Struct_ov001_02165880_44 data_ov001_02165880;
 extern "C" ARM int func_ov001_02161408(void* arg0) {
     int var0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     int var1 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x8);
-    switch (data_ov001_02165880.unknown_4_[var0].unknown_0_) {
+    switch (data_ov001_02165880.unknown_4_[var0].objectType_0_) {
         case 0:
         case 1:
         case 4:
         case 5: {
-            void* var2 = data_ov001_02165880.unknown_4_[var0].unknown_c_;
+            void* var2 = data_ov001_02165880.unknown_4_[var0].pObject_c_;
             if (var2 == 0) return 0;
             if (var1 != 0) {
                 ((Object3D*)((unsigned char*)var2))->DisableFlag(1);
@@ -30,20 +30,20 @@ extern "C" ARM int func_ov001_02161408(void* arg0) {
             break;
         }
         case 6: {
-            void* var3 = data_ov001_02165880.unknown_4_[var0].unknown_c_;
+            void* var3 = data_ov001_02165880.unknown_4_[var0].pObject_c_;
             if (var3 == 0 || *(void**)((char*)var3 + 0x18) == 0) return 0;
             void* var4 = *(void**)((char*)var3 + 0x18);
             if (var1 != 0) {
                 ((Object3D*)((unsigned char*)var4))->DisableFlag(1);
-                ShowNPC_02040668((struct Struct_02040668*)data_ov001_02165880.unknown_4_[var0].unknown_c_);
+                ShowNPC_02040668((struct Struct_02040668*)data_ov001_02165880.unknown_4_[var0].pObject_c_);
             } else {
                 ((Object3D*)((unsigned char*)var4))->EnableFlag(1);
-                HideNPC_020406b0((struct Struct_020406b0*)data_ov001_02165880.unknown_4_[var0].unknown_c_);
+                HideNPC_020406b0((struct Struct_020406b0*)data_ov001_02165880.unknown_4_[var0].pObject_c_);
             }
             break;
         }
         case 2: {
-            void* var5 = data_ov001_02165880.unknown_4_[var0].unknown_c_;
+            void* var5 = data_ov001_02165880.unknown_4_[var0].pObject_c_;
             if (var5 == 0) return 0;
             if (var1 != 0) {
                 ShowNPC_02040668((struct Struct_02040668*)var5);

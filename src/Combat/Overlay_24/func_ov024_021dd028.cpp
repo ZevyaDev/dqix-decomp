@@ -18,7 +18,7 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,int,unsigned long long,unsigned char);
 struct Struct_ov024_021dd028_8 {char unknown_0_[0x1c]; unsigned char unknown_1c_0_:7; unsigned char unknown_1c_7_:1;};
 struct Struct_ov024_021dd028_2 {char unknown_0_[0xc];Struct_ov024_021dd028_8* pTarget_c_;void* pBattle_10_;int successCount_14_;char unknown_18_[0x75-0x18];unsigned char isEffectApplied_75_;};
-struct Struct_ov024_021dd028 {unsigned int unknown_0_0_:10;unsigned int unknown_1_2_:10;unsigned int unknown_2_4_:10;unsigned int unknown_3_6_:2;};
+struct Struct_ov024_021dd028 {unsigned int firstMessageId_0_0_:10;unsigned int secondMessageId_1_2_:10;unsigned int thirdMessageId_2_4_:10;unsigned int unknown_3_6_:2;};
 struct Struct_ov024_021dd028_3 {unsigned int unknown_0_0_:19;unsigned int unknown_2_3_:5;unsigned int unknown_3_0_:8;};
 struct Struct_ov024_021dd028_4 {char unknown_0_[0x1c];Struct_ov024_021dd028_3 unknown_1c_;int unknown_20_;Struct_ov024_021dd028 resultMessageIds_24_;Struct_ov024_021dd028 unknown_28_;};
 static inline unsigned short inline_ov000_0215a908_2(GameObject* arg0){ SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.currHP; }
@@ -46,11 +46,11 @@ extern "C" ARM void* func_ov024_021dd028(Struct_ov024_021dd028_2* arg0,int arg1,
             var2.unknown_0_=0;
             var2.unknown_4_=0;
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var2,0xd);
-            var3=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->unknown_28_.unknown_0_0_,arg3->unknown_28_.unknown_1_2_);
+            var3=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->unknown_28_.firstMessageId_0_0_,arg3->unknown_28_.secondMessageId_1_2_);
         }
         arg0->successCount_14_++;
     }else{
-        var3=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->resultMessageIds_24_.unknown_1_2_,arg3->resultMessageIds_24_.unknown_2_4_);
+        var3=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->resultMessageIds_24_.secondMessageId_1_2_,arg3->resultMessageIds_24_.thirdMessageId_2_4_);
         arg0->isEffectApplied_75_=0;
     }
     void* var4=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
