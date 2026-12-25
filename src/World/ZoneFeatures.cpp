@@ -10,7 +10,7 @@
 #define func_02011584 func_020112f4
 #endif
 
-extern Script::OpcodeLookupEntry data_020ef388[];
+extern Script::OpcodeLookupEntry gZoneFeatureScriptOpcodes_020ef388[];
 
 extern "C"
 {
@@ -638,7 +638,7 @@ extern "C" void RunZoneFeatureScript_0201e1d0(const void* fileData, unsigned int
 
     Script runner;
     runner.Initialize();
-    runner.SetOpcodeLookup(data_020ef388);
+    runner.SetOpcodeLookup(gZoneFeatureScriptOpcodes_020ef388);
     runner.Load(fileData, fileSize);
     runner.Execute();
 

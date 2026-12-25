@@ -120,7 +120,7 @@ struct Struct_ov021_0218bbc4 {
     unsigned short unknown_0_[8];
 };
 
-extern Struct_ov021_0218bbc4 data_ov021_0218bbc4;
+extern Struct_ov021_0218bbc4 gHeroCreationEdgeColors_ov021_0218bbc4;
 
 struct Struct_ov021_0218b5fc {
     char unknown_0_[0x28];
@@ -206,7 +206,7 @@ extern "C" ARM void RunHeroCreationScene_ov021_0218b5fc(Struct_ov021_0218b5fc* s
     *(unsigned short*)0x4000304 |= 0x8000;
     Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
 
-    Struct_ov021_0218bbc4 edgeColors = data_ov021_0218bbc4;
+    Struct_ov021_0218bbc4 edgeColors = gHeroCreationEdgeColors_ov021_0218bbc4;
     func_020c555c((int)&edgeColors);
     ((TextureArena*)(scene->textureArena_44_))->Initialize(0x4000, 0x40);
     void* messageWindow = GetMessageWindow_020421a0();

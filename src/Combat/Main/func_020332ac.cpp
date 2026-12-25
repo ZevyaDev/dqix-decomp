@@ -22,7 +22,7 @@ struct Struct_020332ac : Object3D {
     unsigned char unknown_e0_6_ : 2;
 };
 struct Struct_020ef9d0 { signed char nextMotion_0_; char unknown_1_[12]; };
-extern Struct_020ef9d0 data_020ef9d0[];
+extern Struct_020ef9d0 gNextMotionTable_020ef9d0[];
 extern "C" void UpdateGameObjectTurn_02033710(Struct_020332ac_2*);
 extern "C" void MoveGameObjectTowardStepTarget_02033e38(void*);
 extern "C" void func_0203348c(Struct_020332ac*);
@@ -68,7 +68,7 @@ extern "C" ARM void UpdateGameObject_020332ac(Struct_020332ac* object) {
         MoveGameObjectTowardStepTarget_02033e38(object);
         if (object->HasAnimationStopped() || object->HasAnimationReachedEnd()) {
             object->previousMotion_bf_ = object->motion_be_;
-            int nextMotion = data_020ef9d0[(short)object->motion_be_].nextMotion_0_;
+            int nextMotion = gNextMotionTable_020ef9d0[(short)object->motion_be_].nextMotion_0_;
             if (nextMotion > -1) object->motion_be_ = nextMotion;
             func_02033ce8(object);
         }

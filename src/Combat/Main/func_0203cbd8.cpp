@@ -10,7 +10,7 @@ struct Struct_0203cbd8 {
 struct Struct_0203ca24_2;
 extern "C" int GetCameraYaw_0202e7f0(void*);
 extern "C" void SetNPCSpriteAnimationByName_0203f1e4(Struct_0203ca24_2*, const char*);
-extern Struct_020e7918 data_020e7920[4], data_020e7918[4], gNPCEightDirectionAnimations_020e7938[8], data_020e7928[8];
+extern Struct_020e7918 data_020e7920[4], gNPCFourDirectionWalkAnimations_020e7918[4], gNPCEightDirectionAnimations_020e7938[8], data_020e7928[8];
 extern const char* data_020efd00[];
 static inline Struct_020e7918* inline_0203cbd8(Struct_020e7918* arg0, int arg1) { return &arg0[arg1]; }
 static inline Struct_020e7918* inline_0203cbd8_2(Struct_020e7918* arg0, int arg1, Struct_0203cbd8* arg2, int arg3) {
@@ -30,7 +30,7 @@ extern "C" ARM void func_0203cbd8(Struct_0203cbd8* arg0, void* arg1) {
         var2 = inline_0203cbd8(data_020e7920, (fix32_Divide((var0 + 0x6488) * 4 + 0x3244, 0x6488) >> 12) & 3);
     } else if (!var1) {
         if ((arg0->unknown_5c_ & 1) || (arg0->unknown_5c_ & 8)) {
-            var2 = inline_0203cbd8(data_020e7918, (fix32_Divide((var0 + 0x6488) * 4 + 0x3244, 0x6488) >> 12) & 3);
+            var2 = inline_0203cbd8(gNPCFourDirectionWalkAnimations_020e7918, (fix32_Divide((var0 + 0x6488) * 4 + 0x3244, 0x6488) >> 12) & 3);
         } else {
             var2 = inline_0203cbd8(gNPCEightDirectionAnimations_020e7938, (fix32_Divide((var0 + 0x6488) * 8 + 0x3244, 0x6488) >> 12) & 7);
         }

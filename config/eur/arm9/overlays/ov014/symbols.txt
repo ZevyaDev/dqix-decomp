@@ -76,7 +76,7 @@ data_ov014_021894cc kind:data(any) addr:0x021894cc
 __sinit_ov014_02189510 kind:function(arm,size=0x88) addr:0x02189510
 .p__sinit_ov014_02189510 kind:data(word) addr:0x02189598
 data_ov014_021895a0 kind:data(any) addr:0x021895a0
-data_ov014_021895b0 kind:data(any) addr:0x021895b0
+gMonsterPageStateMethods_ov014_021895b0 kind:data(any) addr:0x021895b0
 gStandAnimationName_ov014_021895c8 kind:data(any) addr:0x021895c8
 gRunAnimationName_ov014_021895ce kind:data(any) addr:0x021895ce
 data_ov014_021895d5 kind:data(any) addr:0x021895d5
@@ -105,7 +105,7 @@ data_ov014_0218976a kind:data(any) addr:0x0218976a
 data_ov014_02189784 kind:data(any) addr:0x02189784
 gDefeatedMonsterListTitleBGPath_ov014_02189795 kind:data(any) addr:0x02189795
 gDefeatedMonsterListBGPath_ov014_021897ac kind:data(any) addr:0x021897ac
-data_ov014_021897c4 kind:data(any) addr:0x021897c4
+gMonsterHauntsFilePaths_ov014_021897c4 kind:data(any) addr:0x021897c4
 data_ov014_021897cc kind:data(any) addr:0x021897cc
 data_ov014_021897dc kind:data(any) addr:0x021897dc
 data_ov014_02189800 kind:bss addr:0x02189800

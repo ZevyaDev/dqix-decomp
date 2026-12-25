@@ -9,7 +9,7 @@ struct Struct_ov016_0218e240 {
     char unknown_6_[2];
 };
 
-extern "C" char data_ov016_0219d06d[];
+extern "C" char gNewlineText_ov016_0219d06d[];
 extern "C" char gEscapedNewline_ov016_0219d06f[];
 
 extern "C" int GetFontDefaultWidth_02042648(int font);
@@ -37,7 +37,7 @@ extern "C" ARM void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer,
 
     if (isCentered != 0) {
         int firstNewlineLength = 1;
-        char* firstNewline = strstr(text, data_ov016_0219d06d);
+        char* firstNewline = strstr(text, gNewlineText_ov016_0219d06d);
         if (firstNewline == 0) {
             firstNewline = strstr(text, gEscapedNewline_ov016_0219d06f);
             firstNewlineLength = 2;

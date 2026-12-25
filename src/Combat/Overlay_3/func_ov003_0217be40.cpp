@@ -5,9 +5,9 @@
 #include "Resource/Script.h"
 #include "Resource/GameResources.h"
 
-extern signed char data_ov003_02180cd0;
+extern signed char gEnemyAppearanceScriptContext_ov003_02180cd0;
 extern const char gEnemyAppearanceScriptPath_ov003_02180bd8[];
-extern Script::OpcodeLookupEntry data_ov003_02180bc8[];
+extern Script::OpcodeLookupEntry gEnemyAppearanceScriptOpcodes_ov003_02180bc8[];
 
 struct Struct_ov003_0217be40 {
 	char unknown_0_[0x12d];
@@ -26,7 +26,7 @@ extern "C" ARM void LoadEnemyAppearanceScript_ov003_0217be40(struct Struct_ov003
 	if (legacyBossMapGift->step_141_ == 0) {
 		GameState::GetInstance();
 		if (legacyBossMapGift->legacyBossID_12d_ >= 0) {
-			data_ov003_02180cd0 = legacyBossMapGift->legacyBossID_12d_;
+			gEnemyAppearanceScriptContext_ov003_02180cd0 = legacyBossMapGift->legacyBossID_12d_;
 			legacyBossMapGift->enemyAppearanceScriptLoadTaskId_13c_ = backgroundLoader->QueueLoadFile(gEnemyAppearanceScriptPath_ov003_02180bd8, NULL);
 			SetBrightness(gameResources, -16, 10);
 			legacyBossMapGift->step_141_++;
@@ -43,7 +43,7 @@ extern "C" ARM void LoadEnemyAppearanceScript_ov003_0217be40(struct Struct_ov003
 			}
 			backgroundLoader->GetLoadedFileByID(legacyBossMapGift->enemyAppearanceScriptLoadTaskId_13c_, &scriptData, &scriptSize);
 			script.Initialize();
-			script.SetOpcodeLookup(data_ov003_02180bc8);
+			script.SetOpcodeLookup(gEnemyAppearanceScriptOpcodes_ov003_02180bc8);
 			script.Load(scriptData, scriptSize);
 			script.Execute();
 			legacyBossMapGift->state_140_ = 1;

@@ -59,7 +59,7 @@ struct Struct_ov015_0218d50c {
 };
 
 extern char gCharacterModelArchivePath_ov015_02194094;
-extern int data_ov015_02193d64[];
+extern int gViewerDollColorPartIndices_ov015_02193d64[];
 extern char data_ov015_021940f0;
 
 // USA: LoadViewerDollModel_ov015_0218d50c
@@ -184,8 +184,8 @@ extern "C" ARM int LoadViewerDollModel_ov015_0218d50c(Struct_ov015_0218d50c_3* m
         MemoryUnmapTexturePalette();
         UnlockStagedTextureVRAMCopying();
     }
-    for (int i = 0; data_ov015_02193d64[i] >= 0; i++) {
-        ApplyViewerPartSkinColor_ov015_0218c3a4(model, data_ov015_02193d64[i]);
+    for (int i = 0; gViewerDollColorPartIndices_ov015_02193d64[i] >= 0; i++) {
+        ApplyViewerPartSkinColor_ov015_0218c3a4(model, gViewerDollColorPartIndices_ov015_02193d64[i]);
     }
     if (isAnimationReloadNeeded) {
         LoadViewerDollAnimations_ov015_0218c920(model, 0);

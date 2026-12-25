@@ -88,9 +88,9 @@ extern "C" int ParseDecimal_02005a94(signed char* string);
 extern "C" void func_ov017_021ba90c(Struct_ov017_0219bfb4* arg0);
 extern "C" void func_ov004_021689d8(SafeAllocator* arg0, void* arg1);
 
-extern char data_ov017_021d75d0;
-extern char data_ov017_021d75dc;
-extern char data_ov017_021d75fa;
+extern char gRealmOfTheMightyMenuFileName_ov017_021d75d0;
+extern char gChurchMessageTablePath_ov017_021d75dc;
+extern char gEmptyReturnMessageText_ov017_021d75fa;
 
 static inline unsigned char inline_ov017_0219bfb4(int arg0, int arg1) {
     return arg0 * 4 + arg1;
@@ -190,7 +190,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
     if (SendPartyToTemple_ov017_0219ff58(gameResources, 0, 0, 1)) {
         unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
         ResetMenuTask_ov017_021b2174(menuTask);
-        SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &data_ov017_021d75d0);
+        SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gRealmOfTheMightyMenuFileName_ov017_021d75d0);
         SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_021689d8, OVERLAY_ID(4));
         func_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
         func_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
@@ -201,7 +201,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
 
     BackgroundLoader::AddLockGlobal();
     unsigned int fileSize = 0;
-    LoadFileIntoMemory(&data_ov017_021d75dc, &g_fileScratchSpace, &fileSize);
+    LoadFileIntoMemory(&gChurchMessageTablePath_ov017_021d75dc, &g_fileScratchSpace, &fileSize);
     if (fileSize == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return;
@@ -227,10 +227,10 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
         LoadStringById_02072928(stringList, (Struct_02013fb4*)&g_fileScratchSpace, fileSize, stringId, lastChapterText, lastChapterTextIndex);
         int firstChapter = 0;
         int lastChapter = 0;
-        if (CompareStrings_020d3018(firstChapterText, &data_ov017_021d75fa)) {
+        if (CompareStrings_020d3018(firstChapterText, &gEmptyReturnMessageText_ov017_021d75fa)) {
             firstChapter = ParseDecimal_02005a94((signed char*)firstChapterText);
         }
-        if (CompareStrings_020d3018(lastChapterText, &data_ov017_021d75fa)) {
+        if (CompareStrings_020d3018(lastChapterText, &gEmptyReturnMessageText_ov017_021d75fa)) {
             lastChapter = ParseDecimal_02005a94((signed char*)lastChapterText);
         }
         int isChapterMatched = 0;
@@ -253,7 +253,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
     BackgroundLoader::RemoveLockGlobal();
 
     signed char messageNumber = 1;
-    if (CompareStrings_020d3018(messageNumberText, &data_ov017_021d75fa)) {
+    if (CompareStrings_020d3018(messageNumberText, &gEmptyReturnMessageText_ov017_021d75fa)) {
         messageNumber = ParseDecimal_02005a94((signed char*)messageNumberText);
     }
     if (messageNumber != 3) {

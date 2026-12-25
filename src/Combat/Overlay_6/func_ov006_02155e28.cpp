@@ -116,7 +116,7 @@ extern const char data_ov006_021600af[];
 extern struct Struct_ov006_0215ff54 data_ov006_0215ff54;
 extern const char data_ov006_021600c4[];
 extern const char data_ov006_021600d7[];
-extern const char data_ov006_021600f0[];
+extern const char gKrakPotMainScreenMenuLayoutFileNamePrefix_ov006_021600f0[];
 extern const char data_ov006_021600f7[];
 extern struct Struct_ov006_0215ff64 data_ov006_0215ff64;
 extern const char data_ov006_0216010b[];
@@ -124,8 +124,8 @@ extern const char data_ov006_02160125[];
 extern const char data_ov006_0216013d[];
 extern const char data_ov006_02160156[];
 extern const char data_ov006_02160172[];
-extern const char data_ov006_02160080[];
-extern int data_ov006_02160380[3];
+extern const char gAlchemyInAnimationName_ov006_02160080[];
+extern int gKrakPotBoneIndices_ov006_02160380[3];
 extern int data_ov006_02160380_dup[3];
 extern const char data_ov006_0216018b[];
 extern const char data_ov006_02160190[];
@@ -269,7 +269,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
 #if defined(jpn)
                                             (int)data_ov006_021600d7);
 #else
-                                            (int)data_ov006_021600d7, (int)data_ov006_021600f0);
+                                            (int)data_ov006_021600d7, (int)gKrakPotMainScreenMenuLayoutFileNamePrefix_ov006_021600f0);
 #endif
         krakPotMainScreen->step_add_++;
     } else if (step == 5) {
@@ -464,10 +464,10 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
             object->SetScale(0x10a, 0x10a, 0x10a);
             SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)object, (struct Struct_02059cfc_3*)&krakPotMainScreen->objects_238_[1].position_);
             object->StopCurrentAnimation();
-            object->MaybeSetRegularAnimation(data_ov006_02160080, 9);
+            object->MaybeSetRegularAnimation(gAlchemyInAnimationName_ov006_02160080, 9);
             object->DisableFlag(0x1000);
             for (int i = 0; i < 3; i++) {
-                data_ov006_02160380[i] = -1;
+                gKrakPotBoneIndices_ov006_02160380[i] = -1;
             }
             Model3D* model = krakPotMainScreen->objects_238_[4].pModel_;
             if (model != NULL) {

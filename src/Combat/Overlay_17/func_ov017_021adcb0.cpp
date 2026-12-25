@@ -138,12 +138,12 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2* window, int index, 
 extern "C" void func_ov017_021c2744(Struct_ov017_021adcb0* arg0);
 extern "C" void InsertAfterQueueHead_02046a3c(Queue_02046a3c_2* queue, QueueNode_02046a3c* node);
 
-extern char data_ov017_021d799c[];
-extern char data_ov017_021d79a2[];
+extern char gLockedChestMessageFormat_ov017_021d799c[];
+extern char gStringFormat_ov017_021d79a2[];
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gSoundEffectManager_02108760;
-extern short data_ov017_021d6ac4[];
-extern unsigned char data_ov017_021d6ac0[];
+extern short gAmbushMonsterNameStringIds_ov017_021d6ac4[];
+extern unsigned char gAmbushMonsterIds_ov017_021d6ac0[];
 
 // USA: UpdateChestOpeningTask_ov017_021adcb0
 // JPN: func_ov017_021ae4b8
@@ -230,7 +230,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 char noun[0xc];
                 char unformattedText[0x100];
                 int chestLockedText = ((int)GetGameString((eGameString)(0x29)));
-                sprintf(unformattedText, data_ov017_021d799c, chestLockedText, ((int)GetGameString((eGameString)(0x2b))));
+                sprintf(unformattedText, gLockedChestMessageFormat_ov017_021d799c, chestLockedText, ((int)GetGameString((eGameString)(0x2b))));
                 InitPartyMemberNoun_020e4bf4(noun, task->partyMemberIndex_8_);
                 *(char**)messageWindow = noun;
                 func_02046608(messageWindow, 0xc, (int)unformattedText, messageText, 0xe3, 0, 1);
@@ -251,9 +251,9 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 char messageText[0x100];
                 if (thiefsKeyCount > 0 || magicKeyCount > 0) {
                     int chestLockedText = ((int)GetGameString((eGameString)(0x29)));
-                    sprintf(messageText, data_ov017_021d799c, chestLockedText, ((int)GetGameString((eGameString)(0x2c))));
+                    sprintf(messageText, gLockedChestMessageFormat_ov017_021d799c, chestLockedText, ((int)GetGameString((eGameString)(0x2c))));
                 } else {
-                    sprintf(messageText, data_ov017_021d79a2, ((int)GetGameString((eGameString)(0x29))));
+                    sprintf(messageText, gStringFormat_ov017_021d79a2, ((int)GetGameString((eGameString)(0x29))));
                 }
                 func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
@@ -361,7 +361,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
 #if defined(jpn)
                             sprintf(messageText, data_ov017_021d80b0, lootMessage);
 #else
-                            sprintf(messageText, data_ov017_021d79a2, lootMessage);
+                            sprintf(messageText, gStringFormat_ov017_021d79a2, lootMessage);
 #endif
                             hasLoot = 1;
                         }
@@ -446,8 +446,8 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
             const char** monsterNames = data_ov017_021d7fb4;
             const unsigned char* monsterIds = data_ov017_021d6ec0;
 #else
-            const short* monsterNameStringIds = data_ov017_021d6ac4;
-            const unsigned char* monsterIds = data_ov017_021d6ac0;
+            const short* monsterNameStringIds = gAmbushMonsterNameStringIds_ov017_021d6ac4;
+            const unsigned char* monsterIds = gAmbushMonsterIds_ov017_021d6ac0;
 #endif
             for (int i = 0; i < 3; i++) {
                 unsigned char monsterId = monsterIds[i];

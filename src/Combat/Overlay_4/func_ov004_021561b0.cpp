@@ -81,7 +81,7 @@ struct Struct_ov004_021707c8 {
 };
 struct StringList_02072a68_2;
 extern Struct_ov004_021707c8 data_ov004_021707c8;
-extern char data_ov004_02170398[];
+extern char gNewlineText_ov004_02170398[];
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
@@ -132,7 +132,7 @@ extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* menu) {
             Vector3fix cursorOffset = nameLabel->inline_ov004_021561b0_25();
             int labelY = (i / 2 * 20) << 12;
             cursorShift = 0;
-            if (func_020d2f88(textBuffers->formatBuffer_f00_.text_0_, data_ov004_02170398)) {
+            if (func_020d2f88(textBuffers->formatBuffer_f00_.text_0_, gNewlineText_ov004_02170398)) {
                 labelY -= 0x5000;
                 cursorShift = 0x5000;
             }

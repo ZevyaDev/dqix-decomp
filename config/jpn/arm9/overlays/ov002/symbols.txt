@@ -281,6 +281,6 @@ gSkillTablePath_ov002_0216d350 kind:data(any) addr:0x0216dacf
 gSkillAccoladeScriptPath_ov002_0216d368 kind:data(any) addr:0x0216dae7
 gQuickSavePenSpritePath_ov002_0216d384 kind:data(any) addr:0x0216db03
 data_ov002_0216d3a0 kind:bss addr:0x0216db20
-data_ov002_0216d3a8 kind:bss addr:0x0216db28
+gIsFieldMenuWindowUpdateMethodsInitialized_ov002_0216d3a8 kind:bss addr:0x0216db28
 data_ov002_0216d3ac kind:bss addr:0x0216db2c
 gMenuTextBuilderInitFlags_ov002_0216d3b0 kind:bss addr:0x0216db30

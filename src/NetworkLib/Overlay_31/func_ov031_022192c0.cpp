@@ -89,8 +89,8 @@ extern "C" int func_ov031_02218710(Struct_ov031_022192c0_3* arg0, char* arg1);
 #endif
 extern Struct_ov031_0224e60c_3 gConnectionTest_ov031_0224e60c;
 extern Struct_ov031_0224e624 data_ov031_0224e624;
-extern Struct_ov031_0224e640 data_ov031_0224e640;
-extern const char* data_ov031_0224a010;
+extern Struct_ov031_0224e640 gConnectionTestAccountParameters_ov031_0224e640;
+extern const char* gConnectionTestURL_ov031_0224a010;
 extern const char* data_ov031_02249b54;
 extern int gErrorNumber_020f3390;
 extern char gHTTPResultKey_ov031_0224a124[];
@@ -150,7 +150,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
     char returnCodeText[4];
 
     for (;;) {
-        G.requestSettings_18_.pURL_0_ = data_ov031_0224a010;
+        G.requestSettings_18_.pURL_0_ = gConnectionTestURL_ov031_0224a010;
         G.requestSettings_18_.isGetRequest_4_ = 1;
         G.requestSettings_18_.responseBufferSize_8_ = 0x1000;
         G.requestSettings_18_.pAllocate_c_ = allocate;
@@ -227,11 +227,11 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         UnpackWifiCredentials_ov031_0221ae00(&credentials);
         if (credentials.userId_0_ == noUserId) {
             G.pTestState_0_->errorCode_1004_ = -3;
-            data_ov031_0224e640.inGameName_0_ = 0;
-            data_ov031_0224e640.gsbrcd_34_ = 0;
-            data_ov031_0224e640.pAllocate_40_ = G.pTestState_0_->pAllocate_1108_;
-            data_ov031_0224e640.pFree_44_ = G.pTestState_0_->pFree_110c_;
-            if (func_ov031_022167c8(&data_ov031_0224e640, G.pRequest_14_) != 0) {
+            gConnectionTestAccountParameters_ov031_0224e640.inGameName_0_ = 0;
+            gConnectionTestAccountParameters_ov031_0224e640.gsbrcd_34_ = 0;
+            gConnectionTestAccountParameters_ov031_0224e640.pAllocate_40_ = G.pTestState_0_->pAllocate_1108_;
+            gConnectionTestAccountParameters_ov031_0224e640.pFree_44_ = G.pTestState_0_->pFree_110c_;
+            if (func_ov031_022167c8(&gConnectionTestAccountParameters_ov031_0224e640, G.pRequest_14_) != 0) {
                 func_ov031_0221a1d4(5);
                 goto done;
             }

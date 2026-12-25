@@ -21,7 +21,7 @@ struct Struct_020e8c00 {
     int weaponType_0_;
     int skillEntryId_4_;
 };
-extern struct Struct_020e8c00 data_020e8c00[];
+extern struct Struct_020e8c00 gWeaponTypeCritSkillEntries_020e8c00[];
 
 #if defined(jpn)
 enum { Enum_02085ab8_2296 = 0x860 };
@@ -46,7 +46,7 @@ extern "C" ARM int GetSkillCritRateBonus_02085ab8(unsigned char* memberData, str
     }
 
     int skillEntryId = -1;
-    struct Struct_020e8c00* entry = data_020e8c00;
+    struct Struct_020e8c00* entry = gWeaponTypeCritSkillEntries_020e8c00;
     while (entry->weaponType_0_ != skillEntryId) {
         if (entry->weaponType_0_ == weaponType) {
             skillEntryId = (short)entry->skillEntryId_4_;

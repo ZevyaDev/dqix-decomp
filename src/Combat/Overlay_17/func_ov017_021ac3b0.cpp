@@ -96,7 +96,7 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern const char data_ov017_021d7e88[], data_ov017_021d7e96[];
 extern const char data_ov017_021d7eb0[], data_ov017_021d7ed2[];
 #else
-extern const char data_ov017_021d7920[], data_ov017_021d792f[], data_ov017_021d7949[];
+extern const char gBookshelfStartMessageText_ov017_021d7920[], gBookshelfScriptPathFormat_ov017_021d792f[], gBookshelfScriptFileNameFormat_ov017_021d7949[];
 #endif
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateBookshelfTask_ov017_021ac3b0(Struct_ov017_021ac3b0_2* 
 #if defined(jpn)
         StartMessage_0204500c(messageWindow, data_ov017_021d7e88, 0);
 #else
-        StartMessage_0204500c(messageWindow, data_ov017_021d7920, 0, 0xe3);
+        StartMessage_0204500c(messageWindow, gBookshelfStartMessageText_ov017_021d7920, 0, 0xe3);
 #endif
         messageWindow->hasTextSound_19b2_ = 0; messageWindow->isOpen_998_ = 1;
         ClearLoadedFontSetForSize_02094b3c(fontLoader, 10);
@@ -142,8 +142,8 @@ extern "C" ARM void UpdateBookshelfTask_ov017_021ac3b0(Struct_ov017_021ac3b0_2* 
         task->loadTaskId_24_ = loader->QueueLoadFile(gp2, 0);
 #else
         char innerFile[0x40];
-        sprintf(gp2, data_ov017_021d792f, mapRecord->areaLetter_5_);
-        sprintf(innerFile, data_ov017_021d7949, mapRecord->areaLetter_5_);
+        sprintf(gp2, gBookshelfScriptPathFormat_ov017_021d792f, mapRecord->areaLetter_5_);
+        sprintf(innerFile, gBookshelfScriptFileNameFormat_ov017_021d7949, mapRecord->areaLetter_5_);
         task->loadTaskId_24_ = loader->QueueLoadFileInGP2(gp2, innerFile, 0);
 #endif
         task->step_28_++;

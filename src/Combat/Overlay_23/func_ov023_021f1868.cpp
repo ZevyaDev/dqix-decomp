@@ -165,10 +165,10 @@ struct Struct_ov023_021f1868_9 {
 };
 
 extern "C" Struct_ov023_021f1868_8* _ZZ21inline_ov023_021f4c04vE1s;
-extern const char data_ov023_021fe200[];
-extern const char data_ov023_021fe25e[];
-extern const char data_ov023_021fe273[];
-extern const char data_ov023_021fe284[];
+extern const char gSkillTablePath_ov023_021fe200[];
+extern const char gAbilityNounTablePath_ov023_021fe25e[];
+extern const char gAbilityNounTableFileName_ov023_021fe273[];
+extern const char gSkillAccoladeScriptPath_ov023_021fe284[];
 extern const char data_ov023_021fe2a0[];
 extern const char data_ov023_021fe2b7[];
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
@@ -389,7 +389,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
         BackgroundLoader::FreeAllocationsGlobal();
         battleScene->workAllocator_30_.Reset();
         unsigned int fileSize;
-        void* fileData = LoadFileIntoMemory(data_ov023_021fe200, g_fileScratchSpace, &fileSize);
+        void* fileData = LoadFileIntoMemory(gSkillTablePath_ov023_021fe200, g_fileScratchSpace, &fileSize);
         ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)battleScene->skillTable_e98_);
         if (fileData != NULL)
             BuildSkillTable_0209a470((SkillTable_0209a470*)battleScene->skillTable_e98_, &battleScene->workAllocator_30_, (Struct_02013fb4*)fileData, fileSize);
@@ -398,14 +398,14 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
         ResetStringList_020727d8((StringList_020727d8*)battleScene->pSkillStringList_557c_);
         if (fileData != NULL)
             LoadStringList_020728ac(battleScene->pSkillStringList_557c_, &battleScene->workAllocator_30_, fileData, fileSize, 0, 0, 0);
-        fileData = ExtractFileFromGP2((const char*)(data_ov023_021fe25e), (const char*)(data_ov023_021fe273), (unsigned int*)(&fileSize));
+        fileData = ExtractFileFromGP2((const char*)(gAbilityNounTablePath_ov023_021fe25e), (const char*)(gAbilityNounTableFileName_ov023_021fe273), (unsigned int*)(&fileSize));
         battleScene->pAbilityNounTable_5580_ = battleScene->workAllocator_30_.Allocate(0xc);
         InitNounTable_020e526c(battleScene->pAbilityNounTable_5580_);
         if (fileData != NULL)
             LoadNounTable_020e5604(battleScene->pAbilityNounTable_5580_, &battleScene->workAllocator_30_, fileData, fileSize);
         BackgroundLoader::RemoveLockGlobal();
         battleScene->pSelectionScript_55c4_ = NULL;
-        phaseState->loadTaskId_4_ = backgroundLoader->QueueLoadFile(data_ov023_021fe284, NULL);
+        phaseState->loadTaskId_4_ = backgroundLoader->QueueLoadFile(gSkillAccoladeScriptPath_ov023_021fe284, NULL);
         phaseState->state_0_++;
     }
     if (phaseState->state_0_ == 1)

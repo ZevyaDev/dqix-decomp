@@ -75,7 +75,7 @@ gNamePatternSymbols_ov009_0218aafc kind:data(any) addr:0x0218aafc
 data_ov009_0218ab48 kind:data(any) addr:0x0218ab48
 data_ov009_0218ab9c kind:data(any) addr:0x0218ab9c
 data_ov009_0218ac04 kind:data(any) addr:0x0218ac04
-data_ov009_0218aca0 kind:data(any) addr:0x0218aca0
+gCentSignReplacementText_ov009_0218aca0 kind:data(any) addr:0x0218aca0
 data_ov009_0218aca4 kind:data(any) addr:0x0218aca4
 data_ov009_0218aca6 kind:data(any) addr:0x0218aca6
 data_ov009_0218acab kind:data(any) addr:0x0218acab

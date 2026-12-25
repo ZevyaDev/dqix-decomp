@@ -32,9 +32,9 @@ extern short data_020ee9b2[];
 #else
 extern short gTreasureMapTreasureListRectXs_020ee864[];
 extern short gTreasureMapTreasureListRectYs_020ee87e[];
-extern short data_020ee898[];
+extern short gTreasureMapTreasureListRectWidths_020ee898[];
 #endif
-extern short data_020ee8b2[];
+extern short gTreasureMapTreasureListRectHeights_020ee8b2[];
 
 #if defined(jpn)
 enum {
@@ -55,9 +55,9 @@ enum {
 extern "C" ARM void DrawTreasureMapTreasureList_020e0b4c(void* display, void* characterData, int characterDataOffset, int) {
     struct Struct_020200c0_3 rects[13];
 #if defined(jpn)
-    BuildCanvasRects_02023064(rects, 13, data_020ee9e6, data_020ee998, data_020ee9b2, data_020ee8b2);
+    BuildCanvasRects_02023064(rects, 13, data_020ee9e6, data_020ee998, data_020ee9b2, gTreasureMapTreasureListRectHeights_020ee8b2);
 #else
-    BuildCanvasRects_02023064(rects, 13, gTreasureMapTreasureListRectXs_020ee864, gTreasureMapTreasureListRectYs_020ee87e, data_020ee898, data_020ee8b2);
+    BuildCanvasRects_02023064(rects, 13, gTreasureMapTreasureListRectXs_020ee864, gTreasureMapTreasureListRectYs_020ee87e, gTreasureMapTreasureListRectWidths_020ee898, gTreasureMapTreasureListRectHeights_020ee8b2);
 #endif
     struct Canvas_020200c0_4 canvas;
     InitCanvas_0205b20c(&canvas);

@@ -37,7 +37,7 @@ struct Struct_ov003_0217f528 {
     Struct_ov003_02168654 bgIndices_0_; Struct_ov003_02168654 priorities_2_;
 #endif
 };
-extern const Struct_ov003_0217f528 data_ov003_0217f528;
+extern const Struct_ov003_0217f528 gBankBGLayerSettings_ov003_0217f528;
 extern char gTopMenuBGPath_ov003_0218010d[];
 extern char gBankSpritePath_ov003_02180120[];
 #if defined(jpn)
@@ -61,8 +61,8 @@ extern "C" ARM void UpdateBankLoad_ov003_02168654(Struct_ov003_02168654_5* bank)
             ((StringList*)(bank->stringList_64_))->LoadFromMemory((SafeAllocator*)(bank->allocators_0_), (const void*)(stringFile), stringFileSize);
             BackgroundLoader::GetInstance()->RemoveTask(bank->loadTaskId_4e0_);
             bank->loadTaskId_4e0_=-1;
-            Struct_ov003_02168654 bgIndices=data_ov003_0217f528.bgIndices_0_;
-            Struct_ov003_02168654 priorities=data_ov003_0217f528.priorities_2_;
+            Struct_ov003_02168654 bgIndices=gBankBGLayerSettings_ov003_0217f528.bgIndices_0_;
+            Struct_ov003_02168654 priorities=gBankBGLayerSettings_ov003_0217f528.priorities_2_;
             Struct_ov003_02168654_2* bgLayer;
             for (int i=0;i<2;i++) {
                 bgLayer=bank->bgLayers_1a0_+i;

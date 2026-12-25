@@ -575,14 +575,14 @@ gInitialPartyCombatantIndices_ov024_021fe6c8 kind:data(any) addr:0x021fee94
 gInitialSummonedMonsterIds_ov024_021fe6d0 kind:data(any) addr:0x021fee9c
 gInitialPartyCombatantIndices_ov024_021fe6d8 kind:data(any) addr:0x021feea4
 gAlmaMaterTriggerActionIds_ov024_021fe6e0 kind:data(any) addr:0x021feeac
-data_ov024_021fe6ec kind:data(any) addr:0x021feeb8
+gLootGuaranteePercentages_ov024_021fe6ec kind:data(any) addr:0x021feeb8
 gInitialAllyCombatantIndices_ov024_021fe6f8 kind:data(any) addr:0x021feec4
 gInitialRandomSideCombatantIndices_ov024_021fe708 kind:data(any) addr:0x021feed4
 data_ov024_021fe718 kind:data(any) addr:0x021feee4
 gInitialCombatantIndices_ov024_021fe728 kind:data(any) addr:0x021feef4
 data_ov024_021fe738 kind:data(any) addr:0x021fef04
 data_ov024_021fef14 kind:data(any) addr:0x021fef14
-data_ov024_021fe758 kind:data(any) addr:0x021fef24
+gFormationPercentagesByTotalPartyLevel_ov024_021fe758 kind:data(any) addr:0x021fef24
 gInitialOpponentCombatantIndices_ov024_021fe768 kind:data(any) addr:0x021fef34
 data_ov024_021fe778 kind:data(any) addr:0x021fef44
 data_ov024_021fe788 kind:data(any) addr:0x021fef54
@@ -726,7 +726,7 @@ data_ov024_021fefa0 kind:data(any) addr:0x021ff76c
 data_ov024_021fefb0 kind:data(any) addr:0x021ff77c
 data_ov024_021fefc2 kind:data(any) addr:0x021ff78e
 gInitialStatBuffWeights_ov024_021fefd6 kind:data(any) addr:0x021ff7a2
-data_ov024_021fefea kind:data(any) addr:0x021ff7b6
+gActionPickModes_ov024_021fefea kind:data(any) addr:0x021ff7b6
 data_ov024_021fefeb kind:data(any) addr:0x021ff7b7
 gActionPickModes_ov024_021ff002 kind:data(any) addr:0x021ff7ce
 data_ov024_021ff003 kind:data(any) addr:0x021ff7cf

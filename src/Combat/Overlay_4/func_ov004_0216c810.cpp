@@ -81,7 +81,7 @@ extern "C" void ShowAdventureLog_ov004_0216ba70(void* menu);
 extern char gMusicManager_02109bf4[];
 extern struct SoundEffectManager_02108760_2 gSoundEffectManager_02108760;
 extern Struct_ov004_02171034_2 data_ov004_02171034;
-extern Struct_ov004_02170174 data_ov004_02170174;
+extern Struct_ov004_02170174 gTitleMenuWindowWidths_ov004_02170174;
 
 // USA: OpenTitleMenu_ov004_0216c810
 extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
@@ -242,7 +242,7 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
     func_ov023_021f8120(window);
     characterDataOffset = 0x60;
     unsigned char language = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
-    Struct_ov004_02170174 windowWidths = data_ov004_02170174;
+    Struct_ov004_02170174 windowWidths = gTitleMenuWindowWidths_ov004_02170174;
     int width;
     switch (layout) {
     case 0:

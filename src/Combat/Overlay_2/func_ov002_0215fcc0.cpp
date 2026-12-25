@@ -29,8 +29,8 @@ extern "C" int sprintf(char *arg0, const char *arg1, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" char gDecimalFormat_ov002_0216d285[];
 extern "C" char gLevelTextFormat_ov002_0216d2ae[];
-extern "C" char data_ov002_0216d2b3[];
-extern "C" struct Struct_ov002_0216ca30 data_ov002_0216ca30;
+extern "C" char gEmptyTitleText_ov002_0216d2b3[];
+extern "C" struct Struct_ov002_0216ca30 gTacticsStatValueXPositions_ov002_0216ca30;
 
 // USA: BuildTacticsMemberStatsWindowText_ov002_0215fcc0
 extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu, char *buffer) {
@@ -81,10 +81,10 @@ extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(char *menu,
     *(short *) (menu + 0x2400 + 0x5c) = nameWidth + headerX + 1;
     AppendXPositionTag_02041a28(buffer, headerX);
     AppendText_02042058(buffer, header);
-    func_02041fac(buffer, (int) data_ov002_0216d2b3, 0x10);
+    func_02041fac(buffer, (int) gEmptyTitleText_ov002_0216d2b3, 0x10);
     unsigned char *messageWindow = (unsigned char *) GetMessageWindow_020421a0();
     ClearMessageParams_02046380(messageWindow);
-    struct Struct_ov002_0216ca30 valueXPositions = data_ov002_0216ca30;
+    struct Struct_ov002_0216ca30 valueXPositions = gTacticsStatValueXPositions_ov002_0216ca30;
     int statValues[7]         = {
         (*(struct Struct_ov002_0215fcc0 **) ((char *) member + 0x130))->unknown_4_,
         member->baseStats_->primaryStats.maxHP,

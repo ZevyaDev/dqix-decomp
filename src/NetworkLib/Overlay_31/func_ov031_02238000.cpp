@@ -7,7 +7,7 @@ extern Struct_ov031_022242ec* gDialog_ov031_02290d10;
 extern unsigned char data_ov031_02249394[];
 extern Struct_ov031_02249308 data_ov031_02249364[][2];
 extern unsigned char data_ov031_022492ea[][2];
-extern Struct_ov031_02249308 data_ov031_02249308[];
+extern Struct_ov031_02249308 gDialogChoiceSizes_ov031_02249308[];
 extern signed char data_ov031_022492f4[][2];
 extern signed char data_ov031_022492f5[][2];
 extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_02249308*, Struct_ov031_02249308*, Struct_ov031_02238000*);
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov031_02238000() {
     int var2 = data_ov031_02249394[gDialog_ov031_02290d10->unknown_1c_];
     if (var2 > 0) do {
         unsigned char var3 = gDialog_ov031_02290d10->unknown_1c_;
-        MakeTouchRect_ov031_0223cb34(&data_ov031_02249364[var3][data_ov031_022492ea[var3][var1]], &data_ov031_02249308[var3], &var0);
+        MakeTouchRect_ov031_0223cb34(&data_ov031_02249364[var3][data_ov031_022492ea[var3][var1]], &gDialogChoiceSizes_ov031_02249308[var3], &var0);
         if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
             gDialog_ov031_02290d10->unknown_1b_ = var1;
             break;

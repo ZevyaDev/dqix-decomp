@@ -94,7 +94,7 @@ struct Struct_ov024_021fdf04_5 {
 };
 struct Struct_ov024_021fdf04_6 { unsigned int unknown_0_0_ : 1; unsigned int unknown_0_1_ : 1; };
 struct Struct_ov024_021fefea { unsigned char pickCount_0_; unsigned char unknown_1_; };
-extern const Struct_ov024_021fefea data_ov024_021fefea[];
+extern const Struct_ov024_021fefea gActionPickModes_ov024_021fefea[];
 
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" void* GetActionTables_020797dc();
@@ -182,8 +182,8 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
     unsigned char pickCount;
     unsigned char isRandomPick;
     if (pickMode <= 11) {
-        isRandomPick = data_ov024_021fefea[pickMode].unknown_1_;
-        pickCount = data_ov024_021fefea[pickMode].pickCount_0_;
+        isRandomPick = gActionPickModes_ov024_021fefea[pickMode].unknown_1_;
+        pickCount = gActionPickModes_ov024_021fefea[pickMode].pickCount_0_;
     } else {
         return;
     }

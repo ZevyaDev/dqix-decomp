@@ -22,7 +22,7 @@ extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 
 extern short gMainMenuEntryStringIds_ov002_0216ca04[];
 extern int gMainMenuEntryOrder_ov002_0216ca58[];
-extern char data_ov002_0216d26e;
+extern char gNewlineText_ov002_0216d26e;
 
 #if defined(jpn)
 extern int gMainMenuEntryOrder_ov002_jpn_0216d09c[];
@@ -80,7 +80,7 @@ extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* arg0, char* arg
         int var15 = ((int)GetGameString((eGameString)(gMainMenuEntryStringIds_ov002_0216ca04[var14])));
         AppendMenuEntry_02041b70(arg1, var14, (const char*)(long)var15);
         if (var13 == 1 || var13 == 3) {
-            AppendText_02042058(arg1, &data_ov002_0216d26e);
+            AppendText_02042058(arg1, &gNewlineText_ov002_0216d26e);
         } else {
             AppendXPositionTag_02041a28(arg1, var10 + 0x20);
         }

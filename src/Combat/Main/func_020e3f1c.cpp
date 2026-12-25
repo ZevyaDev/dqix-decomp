@@ -161,8 +161,8 @@ extern const char data_020f2e30[];
 extern const char data_020f2e3b[];
 extern const char data_020f2e4d[];
 #else
-extern const char data_020f2cd4[];
-extern const char data_020f2ce4[];
+extern const char gGrottoBossIntroStringFileNameFormat_020f2cd4[];
+extern const char gGrottoBossIntroStringPath_020f2ce4[];
 #endif
 
 static inline int inline_02061c04_5(int arg0, int arg1) {
@@ -295,8 +295,8 @@ extern "C" ARM void UpdateGrottoBossIntro_020e3f1c(struct Struct_020e3f1c_4* tas
         task->loadTaskId_c_ = loader->QueueLoadFile(data_020f2e3b, NULL);
 #else
         char innerFile[16];
-        sprintf(innerFile, data_020f2cd4, stringId);
-        task->loadTaskId_c_ = loader->QueueLoadFileInGP2(data_020f2ce4, innerFile, NULL);
+        sprintf(innerFile, gGrottoBossIntroStringFileNameFormat_020f2cd4, stringId);
+        task->loadTaskId_c_ = loader->QueueLoadFileInGP2(gGrottoBossIntroStringPath_020f2ce4, innerFile, NULL);
 #endif
         task->step_a_ = 4;
     } else if (task->step_a_ == 4) {

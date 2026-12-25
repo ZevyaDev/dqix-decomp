@@ -22,7 +22,7 @@ struct EffectResource_020553ac {
 extern "C" void InitBeffResource_02054f80(void* beffResource);
 extern "C" ARM int LoadBeffResource_02055180(void* beffResource, void* allocator, void* beffFile, void* beffFileSize);
 
-extern const char data_020f04b4[];
+extern const char gArchiveMountName_020f04b4[];
 extern const char gBeffExtension_020f04b8[];
 
 // USA: LoadEffectResourceArchive_020553ec
@@ -53,7 +53,7 @@ extern "C" ARM int LoadEffectResourceArchive_020553ec(void* effect, int effectId
     resource->unknown_14_.LoadFromCHRArchive(&loadInfo);
 
     LockResourceMutex();
-    if (narc.Initialize(data_020f04b4, (const unsigned char*)fileData)) {
+    if (narc.Initialize(gArchiveMountName_020f04b4, (const unsigned char*)fileData)) {
         NitroVM_Initialize(&machine);
         unsigned int fileIndex;
         for (fileIndex = 0; PrepareReadFileInNARCByID(&machine, &narc, fileIndex); fileIndex++) {

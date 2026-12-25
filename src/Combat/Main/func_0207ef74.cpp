@@ -26,7 +26,7 @@ struct Struct_0201f040_2;
 struct Struct_0201f040_3;
 
 extern void* gMenuLayoutWindowScriptContext_02108ed8[2];
-extern int data_020f0f88;
+extern int gMenuLayoutWindowScriptOpcodes_020f0f88;
 
 // USA: LoadMenuLayoutWindowEntries_0207ef74
 extern "C" ARM void LoadMenuLayoutWindowEntries_0207ef74(struct Struct_0207ed1c* windowEntries, SafeAllocator* allocator, struct Struct_02013fb4* scriptData, int scriptSize) {
@@ -35,7 +35,7 @@ extern "C" ARM void LoadMenuLayoutWindowEntries_0207ef74(struct Struct_0207ed1c*
         gMenuLayoutWindowScriptContext_02108ed8[1] = windowEntries;
         gMenuLayoutWindowScriptContext_02108ed8[0] = allocator;
         ((Script*)&var0)->Initialize();
-        ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0f88);
+        ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gMenuLayoutWindowScriptOpcodes_020f0f88);
         ((Script*)((struct Struct_0201f040_2*)&var0))->Load(scriptData, scriptSize);
         ((Script*)((struct Struct_0201f040_3*)&var0))->Execute();
     }

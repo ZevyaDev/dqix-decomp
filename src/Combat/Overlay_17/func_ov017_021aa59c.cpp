@@ -109,9 +109,9 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern char data_ov017_021d7ddc[];
 extern char data_ov017_021d7def[];
 #else
-extern char data_ov017_021d7870[];
-extern char data_ov017_021d7883[];
-extern char data_ov017_021d789c[];
+extern char gTopMenuBGPath_ov017_021d7870[];
+extern char gDeadPartyMenuLayoutPath_ov017_021d7883[];
+extern char gDeadPartyMenuLayoutFileNamePrefix_ov017_021d789c[];
 #endif
 
 struct Struct_02109bf4_10 {
@@ -240,7 +240,7 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
 #if defined(jpn)
         task->loadTaskId_50_ = backgroundLoader->QueueLoadFile(data_ov017_021d7ddc, NULL);
 #else
-        task->loadTaskId_50_ = backgroundLoader->QueueLoadFile(data_ov017_021d7870, NULL);
+        task->loadTaskId_50_ = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov017_021d7870, NULL);
 #endif
         task->step_14_ = 1;
     } else if (step == 1) {
@@ -262,7 +262,7 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
 #if defined(jpn)
             func_02080654((Struct_0207f914*)task->pMenuLayout_18_, (int)&task->allocator_24_, (int)data_ov017_021d7def);
 #else
-            func_0207f914((Struct_0207f914*)task->pMenuLayout_18_, (int)&task->allocator_24_, (int)data_ov017_021d7883, (int)data_ov017_021d789c);
+            func_0207f914((Struct_0207f914*)task->pMenuLayout_18_, (int)&task->allocator_24_, (int)gDeadPartyMenuLayoutPath_ov017_021d7883, (int)gDeadPartyMenuLayoutFileNamePrefix_ov017_021d789c);
 #endif
             task->step_14_ = 2;
         }

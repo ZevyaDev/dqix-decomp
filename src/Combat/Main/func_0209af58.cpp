@@ -15,7 +15,7 @@ struct Struct_02013fb4;
 
 struct Struct_0201f040_3;
 
-extern char data_020f1680[];
+extern char gBattleEncounterScriptOpcodes_020f1680[];
 
 // USA: RunBattleEncounterScript_0209af58
 extern "C" ARM void RunBattleEncounterScript_0209af58(void* battleEncounterGroups, struct Struct_02013fb4* fileData, int fileSize, int monsterAllocator, int fieldEncounterGroups) {
@@ -29,7 +29,7 @@ extern "C" ARM void RunBattleEncounterScript_0209af58(void* battleEncounterGroup
         gBattleEncounterScriptContext_02109bac->isCollecting_8_ = 0;
 
         ((Script*)((struct Struct_0201f040*)runner))->Initialize();
-        ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f1680);
+        ((Script*)runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)gBattleEncounterScriptOpcodes_020f1680);
         ((Script*)((struct Struct_0201f040_2*)runner))->Load(fileData, fileSize);
         ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
     }

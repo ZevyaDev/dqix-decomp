@@ -840,7 +840,7 @@ gHairModelVariantLetterTable_ov023_021fd680 kind:data(any) addr:0x021fc948
 data_ov023_021fc952 kind:data(any) addr:0x021fc952
 data_ov023_021fd698 kind:data(any) addr:0x021fc960
 gTextureArenaImageSizes_ov023_021fd6ac kind:data(any) addr:0x021fc974
-data_ov023_021fd6d4 kind:data(any) addr:0x021fc99c
+gCharacterModelAllocatorSizes_ov023_021fd6d4 kind:data(any) addr:0x021fc99c
 gTextureArenaPaletteSizes_ov023_021fd6fc kind:data(any) addr:0x021fc9c4
 data_ov023_021fc9ec kind:data(any) addr:0x021fc9ec
 data_ov023_021fd72c kind:data(any) addr:0x021fca04
@@ -876,7 +876,7 @@ data_ov023_021fcd24 kind:data(any) addr:0x021fcd24
 data_ov023_021fcd29 kind:data(any) addr:0x021fcd29
 data_ov023_021fcd2f kind:data(any) addr:0x021fcd2f
 data_ov023_021fcd35 kind:data(any) addr:0x021fcd35
-data_ov023_021fda78 kind:data(any) addr:0x021fcd3c
+gItemInfoPanelFileExtensions_ov023_021fda78 kind:data(any) addr:0x021fcd3c
 gItemInfoPanelStateMethods_ov023_021fda88 kind:data(any) addr:0x021fcd4c
 data_ov023_021fdaa8 kind:data(any) addr:0x021fcd6c
 gDecimalFormat_ov023_021fdb3b kind:data(any) addr:0x021fcdec
@@ -885,8 +885,8 @@ data_ov023_021fcdfe kind:data(any) addr:0x021fcdfe
 gTimesSignText_ov023_021fdb2d kind:data(any) addr:0x021fce07
 gTwoDigitDecimalFormat_ov023_021fdb31 kind:data(any) addr:0x021fce0a
 gThreeDigitDecimalFormat_ov023_021fdb35 kind:data(any) addr:0x021fce0e
-data_ov023_021fdb39 kind:data(any) addr:0x021fce12
-data_ov023_021fdb3e kind:data(any) addr:0x021fce15
+gOpenParenthesisText_ov023_021fdb39 kind:data(any) addr:0x021fce12
+gCloseParenthesisText_ov023_021fdb3e kind:data(any) addr:0x021fce15
 data_ov023_021fce18 kind:data(any) addr:0x021fce18
 gItemInfoSpritePath_ov023_jpn_021fce2d kind:data(any) addr:0x021fce2d
 gItemInfoStringPath_ov023_jpn_021fce42 kind:data(any) addr:0x021fce42
@@ -899,7 +899,7 @@ gItemSpritePathFormat_ov023_021fdc36 kind:data(any) addr:0x021fcec9
 gEquipmentItemInfoLayoutPath_ov023_021fdc4c kind:data(any) addr:0x021fcedf
 gNonEquipmentItemInfoLayoutPath_ov023_021fdc61 kind:data(any) addr:0x021fcef4
 data_ov023_021fcf09 kind:data(any) addr:0x021fcf09
-data_ov023_021fdc78 kind:data(any) addr:0x021fcf28
+gItemSortListScriptOpcodes_ov023_021fdc78 kind:data(any) addr:0x021fcf28
 gLayoutFileSignature_ov023_021fdc90 kind:data(any) addr:0x021fcf40
 data_ov023_021fcf44 kind:data(any) addr:0x021fcf44
 data_ov023_021fcf50 kind:data(any) addr:0x021fcf50
@@ -920,16 +920,16 @@ gModelAnimationFileNameFormat_ov023_021fdd45 kind:data(any) addr:0x021fcff1
 gModelAnimationConfigFileNameFormat_ov023_021fdd58 kind:data(any) addr:0x021fd004
 gAdventureRecordStringPath_ov023_jpn_021fd018 kind:data(any) addr:0x021fd018
 gAdventureRecordBGPath_ov023_021fdd99 kind:data(any) addr:0x021fd032
-data_ov023_021fddb8 kind:data(any) addr:0x021fd04c
+gSelectionScriptNativeEntries_ov023_021fddb8 kind:data(any) addr:0x021fd04c
 gAccoladeDisplayStateMethods_ov023_021fe0f0 kind:data(any) addr:0x021fd384
 gAccoladeStringPath_ov023_jpn_021fd39c kind:data(any) addr:0x021fd39c
 gTopMenuBGPath_ov023_021fe131 kind:data(any) addr:0x021fd3b5
-data_ov023_021fe144 kind:data(any) addr:0x021fd3c8
+gStringFormat_ov023_021fe144 kind:data(any) addr:0x021fd3c8
 gBattleEndPhaseHandlers_ov023_021fe148 kind:data(any) addr:0x021fd3cc
 data_ov023_021fd45c kind:data(any) addr:0x021fd45c
 data_ov023_021fd49e kind:data(any) addr:0x021fd49e
-data_ov023_021fe200 kind:data(any) addr:0x021fd4bc
-data_ov023_021fe218 kind:data(any) addr:0x021fd4d4
+gSkillTablePath_ov023_021fe200 kind:data(any) addr:0x021fd4bc
+gSpellTablePath_ov023_021fe218 kind:data(any) addr:0x021fd4d4
 data_ov023_021fd4ec kind:data(any) addr:0x021fd4ec
 data_ov023_021fd504 kind:data(any) addr:0x021fd504
 data_ov023_021fd511 kind:data(any) addr:0x021fd511
@@ -988,7 +988,7 @@ gDataPathFormat_ov023_021ff7b4 kind:data(any) addr:0x021fea34
 data_ov023_021fea44 kind:data(any) addr:0x021fea44
 data_ov023_021feb44 kind:data(any) addr:0x021feb44
 data_ov023_021ff9e0 kind:bss addr:0x021fec40
-data_ov023_021ffa0c kind:bss addr:0x021fec6c
+gItemInfoPanelSparkles_ov023_021ffa0c kind:bss addr:0x021fec6c
 gItemSortListScriptContext_ov023_021ffa34 kind:bss addr:0x021fec94
 gSelectionScriptNatives_ov023_021ffa4c kind:bss addr:0x021feca4
 _ZZ21inline_ov023_021f4c04vE1s kind:bss addr:0x021ff154

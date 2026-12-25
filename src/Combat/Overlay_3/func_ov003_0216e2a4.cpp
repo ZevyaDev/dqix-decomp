@@ -78,7 +78,7 @@ extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78 *windowMa
 extern "C" void LoadLayout_ov023_021e20f0(void *layout, SafeAllocator *allocator, void *fileData, unsigned int fileSize);
 
 extern const unsigned char data_ov003_0217f5ba[2];
-extern const unsigned char data_ov003_0217f5b8[2];
+extern const unsigned char gGuestListBGPriorities_ov003_0217f5b8[2];
 extern char gTopMenuBGPath_ov003_02180222[];
 extern char gGuestListSpritePath_ov003_02180235[];
 extern char gGuestListLayoutPath_ov003_02180249[];
@@ -203,7 +203,7 @@ extern "C" ARM void LoadGuestList_ov003_0216e2a4(Struct_ov003_0216e2a4_4 *guestL
             ((BGLayer*)((unsigned char *) bgLayer))->ConfigureTextMode(0);
             bgLayer->isSubScreen_1c_0_ = 0;
             bgLayer->bgIndex_1c_4_ = data_ov003_0217f5ba[i];
-            ((BGLayer*)(bgLayer))->SetPriority(data_ov003_0217f5b8[i]);
+            ((BGLayer*)(bgLayer))->SetPriority(gGuestListBGPriorities_ov003_0217f5b8[i]);
             ((BGLayer*)((BGLayer_0204b12c *) bgLayer))->AllocateIndexBuffer((SafeAllocator*)(guestList->pAllocator_d0_));
             ((BGLayer*)((BGLayer_02020cb8_5 *) bgLayer))->SetOffset(0, 0);
             bgLayer++;

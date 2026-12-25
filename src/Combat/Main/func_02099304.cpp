@@ -35,7 +35,7 @@ struct Struct_021098e8_2 {
 #endif
 };
 
-extern Struct_021098e8_2 data_021098e8;
+extern Struct_021098e8_2 gProfileTextScriptContext_021098e8;
 extern Script::OpcodeLookupEntry gGreetingMessageScriptOpcodes_020f1504[];
 
 extern "C" void* func_0202ae18(void);
@@ -61,37 +61,37 @@ extern "C" ARM int BuildProfileText_02099304(Struct_02099304* profile, char* pro
         return 0;
     }
     memset(profileText, 0, bufferSize);
-    data_021098e8.pProfile_8_ = profile;
-    data_021098e8.pText_4_ = profileText;
-    data_021098e8.textFlags_0_ = 0;
+    gProfileTextScriptContext_021098e8.pProfile_8_ = profile;
+    gProfileTextScriptContext_021098e8.pText_4_ = profileText;
+    gProfileTextScriptContext_021098e8.textFlags_0_ = 0;
     if (profileTextFlags == 0) {
-        data_021098e8.textFlags_0_ |= 0x10;
+        gProfileTextScriptContext_021098e8.textFlags_0_ |= 0x10;
     } else {
         if (profileTextFlags & 2) {
             if (IsNotLocalWirelessGuest_0202c508(wireless)) {
                 GetCurrentDate_020cf0fc((int)today);
                 if (today[1] == profile->birthMonth_1_4_ && today[2] == profile->birthDay_2_0_) {
-                    data_021098e8.textFlags_0_ |= 1;
+                    gProfileTextScriptContext_021098e8.textFlags_0_ |= 1;
                 }
                 if (today[1] == 1 && today[2] == 1) {
-                    data_021098e8.textFlags_0_ |= 2;
+                    gProfileTextScriptContext_021098e8.textFlags_0_ |= 2;
                 } else if (today[1] == 0xc && today[2] == 0x19) {
-                    data_021098e8.textFlags_0_ |= 8;
+                    gProfileTextScriptContext_021098e8.textFlags_0_ |= 8;
 #if defined(jpn)
                 } else if (profile->gender_3_1_ == 1 && today[1] == 2 && today[2] == 0xe) {
-                    data_021098e8.textFlags_0_ |= 4;
+                    gProfileTextScriptContext_021098e8.textFlags_0_ |= 4;
                 } else if (profile->gender_3_1_ == 0 && today[1] == 3 && today[2] == 0xe) {
-                    data_021098e8.textFlags_0_ |= 4;
+                    gProfileTextScriptContext_021098e8.textFlags_0_ |= 4;
                 }
 #else
                 } else if (today[1] == 2 && today[2] == 0xe) {
-                    data_021098e8.textFlags_0_ |= 4;
+                    gProfileTextScriptContext_021098e8.textFlags_0_ |= 4;
                 }
 #endif
             }
         }
         if ((profileTextFlags & 1) && profile->messageText_6_ != 0) {
-            data_021098e8.textFlags_0_ |= 0x20;
+            gProfileTextScriptContext_021098e8.textFlags_0_ |= 0x20;
         }
     }
 

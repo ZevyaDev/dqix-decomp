@@ -13,15 +13,15 @@ extern "C" int func_02012da4(AllocatorUnion*, void*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern int data_ov017_021d669c[];
+extern int gBattleFreedAllocatorIndices_ov017_021d669c[];
 
 // USA: FreeFieldAllocatorsForBattle_ov017_021a050c
 extern "C" ARM void FreeFieldAllocatorsForBattle_ov017_021a050c(GameResources* gameResources) {
     Struct_02020554* subScreenDisplay = gameResources->unknown_ptr_36d0;
     ResetSubScreenDisplay_02020720(subScreenDisplay);
 
-    for (int i = 0; data_ov017_021d669c[i] >= 0; i++) {
-        int allocatorIndex = data_ov017_021d669c[i];
+    for (int i = 0; gBattleFreedAllocatorIndices_ov017_021d669c[i] >= 0; i++) {
+        int allocatorIndex = gBattleFreedAllocatorIndices_ov017_021d669c[i];
         void* block = gameResources->allocator_array_38[allocatorIndex].GetSignedAllocator();
         gameResources->allocator_array_38[allocatorIndex].Destroy();
         gameResources->allocator_array_38[allocatorIndex].ResetAllocatorPointer();

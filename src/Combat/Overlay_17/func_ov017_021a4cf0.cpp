@@ -28,8 +28,8 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
-extern int data_ov017_021d76d8;
-extern int data_ov017_021d83a8;
+extern int gInteractionMemberIndex_ov017_021d76d8;
+extern int gTalkTargetScriptKey_ov017_021d83a8;
 
 struct Struct_ov017_021a4cf0 {
     int unknown_0_;
@@ -41,7 +41,7 @@ struct Struct_ov017_021a4cf0 {
 // USA: func_ov017_021a4cf0
 extern "C" ARM void func_ov017_021a4cf0(char* arg0) {
     void* var0 = GetNPCManager_0203cf4c();
-    short var1 = *(short*)((char*)&data_ov017_021d76d8 + 0x2);
+    short var1 = *(short*)((char*)&gInteractionMemberIndex_ov017_021d76d8 + 0x2);
     struct NPC_0203dce4* var2 = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)var0, var1);
     if (var2 == NULL) {
         return;
@@ -63,14 +63,14 @@ extern "C" ARM void func_ov017_021a4cf0(char* arg0) {
     void* var9 = func_0205ec34((char*)var7 + 0x5000);
     struct Struct_ov017_021a4cf0 var10;
     var10.unknown_0_ = *(unsigned short*)var3;
-    var10.unknown_14_ = *(unsigned short*)&data_ov017_021d83a8;
+    var10.unknown_14_ = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
     if (RunTrigger_020649b0(var9, 0, &var10)) {
         RunDeferredTriggerActions_0206f81c(&var10);
         return;
     }
     ResetTalkTask_ov017_021b8d1c(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808));
     *(int*)((char*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808)) + 0x114) = (int)var3;
-    *(int*)((char*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808)) + 0x124) = *(unsigned short*)&data_ov017_021d83a8;
+    *(int*)((char*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808)) + 0x124) = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
     AppendToQueue_020469b4((struct Queue_0201bdac_2*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1788)),
                       (struct QueueNode_0201bdac*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808)));
 }

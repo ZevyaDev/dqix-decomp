@@ -35,7 +35,7 @@ struct Struct_ov031_02290ca0 {
     Struct_ov031_0222ea24_2* pWork_8_;
 };
 extern Struct_ov031_02290ca0 gConnectionSettingsPage_ov031_02290ca0;
-extern signed char data_ov031_02249034[];
+extern signed char gConnectionNumberDigitPositions_ov031_02249034[];
 extern "C" Struct_ov031_0222ea24_3* GetEditedConnectionSettings_ov031_02235c70();
 extern "C" Struct_ov031_0222ea24_2* AllocateZeroedMemory_ov031_0223cf4c(int, int);
 extern "C" void func_ov031_0222ee34();
@@ -64,7 +64,7 @@ extern "C" ARM void OpenConnectionSettingsPage_ov031_0222ea24() {
     func_ov031_0222ee34();
     func_ov031_0222ec20();
     if (gConnectionSettingsPage_ov031_02290ca0.isOpenedFromSetupMethodPage_1_ == 0) {
-        ShowSubScreenMessage_ov031_0222336c(0x30, data_ov031_02249034[GetWifiSetupLanguage_ov031_02227548()], connectionSettings->connectionIndex_f4_ + 1);
+        ShowSubScreenMessage_ov031_0222336c(0x30, gConnectionNumberDigitPositions_ov031_02249034[GetWifiSetupLanguage_ov031_02227548()], connectionSettings->connectionIndex_f4_ + 1);
     } else {
         ShowSubScreenMessage_ov031_0222336c(0x45, -1, 0);
     }

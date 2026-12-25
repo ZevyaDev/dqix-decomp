@@ -36,7 +36,7 @@ struct Struct_02109bb0 {
     struct Struct_0209bc98* pContext_0_;
 };
 extern struct Struct_02109bb0 gFieldEncounterScriptContext_02109bb0;
-extern int data_020f16c0;
+extern int gFieldEncounterScriptOpcodes_020f16c0;
 
 // USA: RunFieldEncounterScript_0209bc98
 extern "C" ARM void RunFieldEncounterScript_0209bc98(void* groups, struct Struct_02013fb4* fileData, int fileSize, int monsterAllocator, int zoneId, int storyChapter, int storyStep) {
@@ -52,7 +52,7 @@ extern "C" ARM void RunFieldEncounterScript_0209bc98(void* groups, struct Struct
 
         struct Struct_0201f040 runner;
         ((Script*)&runner)->Initialize();
-        ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f16c0);
+        ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gFieldEncounterScriptOpcodes_020f16c0);
         ((Script*)((struct Struct_0201f040_2*)&runner))->Load(fileData, fileSize);
         ((Script*)((struct Struct_0201f040_3*)&runner))->Execute();
     }

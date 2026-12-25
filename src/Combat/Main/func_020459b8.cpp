@@ -13,8 +13,8 @@ struct Struct_02107800_4 {
 };
 
 extern Struct_02107800_4 data_02107800;
-extern const unsigned char data_020e7a8c[];
-extern const short data_020e7aa6[];
+extern const unsigned char gOutlinedGlyphColors_020e7a8c[];
+extern const short gOutlinedGlyphXOffsets_020e7aa6[];
 extern const short data_020e7ab0[];
 
 extern "C" void SetGlyphEntry_020416e0(Struct_0204166c*, unsigned char, int, int, int, int, unsigned char);
@@ -50,8 +50,8 @@ extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* arg0, unsign
                     if (arg0->messageFlags_195b_ & 0x80) {
                         var8 = true;
                         for (unsigned char var9 = 0; var9 < 5; var9++) {
-                            DrawGlyphToBuffer_02045864(data_020e7aa6[var9], data_020e7ab0[var9], arg2, var5, 16, 16,
-                                          data_020e7a8c[var9], arg3);
+                            DrawGlyphToBuffer_02045864(gOutlinedGlyphXOffsets_020e7aa6[var9], data_020e7ab0[var9], arg2, var5, 16, 16,
+                                          gOutlinedGlyphColors_020e7a8c[var9], arg3);
                         }
                     } else if (arg0->messageFlags_195b_ & 2) {
                         var7 = true;

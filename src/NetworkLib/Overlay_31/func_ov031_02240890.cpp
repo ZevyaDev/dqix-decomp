@@ -12,7 +12,7 @@ extern void* (*data_ov031_02290fc4)(unsigned int size, int align);
 extern void (*data_ov031_02290fc8)(void* p);
 extern const char gHTTPURLPrefix_ov031_0224c770[];
 extern const char gHTTPSURLPrefix_ov031_0224c778[];
-extern const unsigned char data_ov031_022494c0[];
+extern const unsigned char gMultipartBoundary_ov031_022494c0[];
 
 struct Struct_ov031_02240890 {
     char unknown_0_[0x800];
@@ -215,7 +215,7 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
         var8->unknown_20_->unknown_800_[var14] = 0;
     }
 
-    func_ov031_022415c8(var8->unknown_44_, data_ov031_022494c0, sizeof(var8->unknown_44_));
+    func_ov031_022415c8(var8->unknown_44_, gMultipartBoundary_ov031_022494c0, sizeof(var8->unknown_44_));
     var8->unknown_2c_ = arg5;
     var8->unknown_40_ = arg1;
     var8->unknown_3c_ = arg4;
