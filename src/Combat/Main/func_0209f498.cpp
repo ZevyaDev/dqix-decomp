@@ -15,7 +15,7 @@ extern "C" ARM void func_0209f498(void *arg0, int arg1) {
             Struct_0209e5b4 *var4 = reinterpret_cast<Struct_0209e5b4 *>(var0->unknown_4_ + 0x5c60) + var3;
             if (var4 != NULL) {
                 int var5 = 0;
-                if (var4->unknown_12_ >= 7 && var4->unknown_12_ <= 18) {
+                if (var4->attackerIndex_12_ >= 7 && var4->attackerIndex_12_ <= 18) {
                     var5 = 1;
                 }
                 if (var5 != 0) {
@@ -23,7 +23,7 @@ extern "C" ARM void func_0209f498(void *arg0, int arg1) {
                 }
                 int var6 = 0;
                 for (int var7 = 0; var7 < 8; ++var7) {
-                    if (var4->unknown_30_[var7] > 0) {
+                    if (var4->equippedItemIds_30_[var7] > 0) {
                         var6 = 1;
                         break;
                     }
@@ -41,13 +41,13 @@ extern "C" ARM void func_0209f498(void *arg0, int arg1) {
     for (int var9 = 0; var9 < var0->unknown_98_.unknown_0_; ++var9) {
         Struct_0209e5b4 *var10 = &var0->unknown_98_.unknown_4_[var9];
         int var11            = 0;
-        if (var10->unknown_12_ >= 7 && var10->unknown_12_ <= 18) {
+        if (var10->attackerIndex_12_ >= 7 && var10->attackerIndex_12_ <= 18) {
             var11 = 1;
         }
         if (var11 == 0) {
             int var12 = 0;
             for (int var13 = 0; var13 < 8; ++var13) {
-                if (var10->unknown_30_[var13] > 0) {
+                if (var10->equippedItemIds_30_[var13] > 0) {
                     var12 = 1;
                     break;
                 }

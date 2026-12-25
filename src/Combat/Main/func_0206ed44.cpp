@@ -21,13 +21,13 @@ struct Struct_02108d04 {
 extern struct Struct_02108d04 gFieldMonsterDataScriptContext_02108d04;
 
 struct Struct_0206ed44_3 {
-    short unknown_0_;
+    short monsterId_0_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
     int unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
-    short unknown_c_;
+    short size_8_;
+    short attack_a_;
+    short defense_c_;
 };
 
 // USA: func_0206ed44
@@ -51,13 +51,13 @@ extern "C" ARM int func_0206ed44(void* arg0) {
         RecordErrorCode_0209953c(2);
         return 0;
     }
-    var0->unknown_0_ = (short)var3;
+    var0->monsterId_0_ = (short)var3;
     var0->unknown_2_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
     var0->unknown_3_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
     var0->unknown_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
-    var0->unknown_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x20)))->ToFloat());
-    var0->unknown_a_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
-    var0->unknown_c_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x30)))->ToInt();
+    var0->size_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x20)))->ToFloat());
+    var0->attack_a_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
+    var0->defense_c_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x30)))->ToInt();
     if (((unsigned int)var0->unknown_4_ << 26 >> 29) == 0) {
         var0->unknown_4_ &= ~7;
     }

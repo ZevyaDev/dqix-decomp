@@ -6,13 +6,13 @@ struct Struct_0209e5b4 {
     unsigned int unknown_8_;
     unsigned int unknown_c_;
     unsigned char unknown_10_[2];
-    short unknown_12_;
-    unsigned short unknown_14_;
+    short attackerIndex_12_;
+    unsigned short actionId_14_;
     unsigned char unknown_16_[8];
     unsigned char unknown_1e_;
     unsigned char unknown_1f_;
     unsigned char unknown_20_[0x10];
-    short unknown_30_[8];
+    short equippedItemIds_30_[8];
 };
 
 struct Struct_0209e5b4_2 {

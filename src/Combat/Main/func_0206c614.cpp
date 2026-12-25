@@ -18,16 +18,16 @@ extern struct Struct_02108cec gNPCPlacementParseState_02108cec;
 
 struct Struct_0206c614 {
     unsigned char unknown_0_[0x1f];
-    unsigned char unknown_1f_;
+    unsigned char movementType_1f_;
     unsigned char unknown_20_[0x24 - 0x20];
-    int unknown_24_;
-    int unknown_28_;
-    int unknown_2c_;
-    int unknown_30_;
+    int wanderMaxX_24_;
+    int wanderMaxZ_28_;
+    int wanderMinX_2c_;
+    int wanderMinZ_30_;
     unsigned char unknown_34_[0x44 - 0x34];
-    unsigned short unknown_44_;
+    unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x70 - 0x46];
-    struct Struct_0206c614* unknown_70_;
+    struct Struct_0206c614* pNextForNPC_70_;
 };
 
 // USA: func_0206c614
@@ -39,18 +39,18 @@ extern "C" ARM int func_0206c614(void* arg0) {
         return 0;
     }
     while (var0 != 0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->unknown_70_;
+        var0 = var0->pNextForNPC_70_;
     }
     if (var0 == 0) {
         return 0;
     }
-    var0->unknown_24_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
-    var0->unknown_28_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
-    var0->unknown_2c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
-    var0->unknown_30_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x20)))->ToFloat());
-    var0->unknown_1f_ = 7;
+    var0->wanderMaxX_24_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
+    var0->wanderMaxZ_28_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+    var0->wanderMinX_2c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
+    var0->wanderMinZ_30_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x20)))->ToFloat());
+    var0->movementType_1f_ = 7;
     return 1;
 }

@@ -29,13 +29,13 @@ extern const Struct_ov017_021d6ce8 data_ov017_021d6ce8;
 
 struct Struct_ov017_021cddd4_3 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
-    unsigned char unknown_10_;
+    unsigned short scriptedBattleId_4_;
+    unsigned short hostSyncType_6_;
+    unsigned short eventId_8_;
+    unsigned short doneFlagOffset_a_;
+    unsigned short hostSyncEventId_c_;
+    unsigned short eventZoneId_e_;
+    unsigned char recipientIndex_10_;
 };
 
 struct Struct_ov017_021cddd4 {
@@ -59,29 +59,29 @@ extern "C" ARM void func_ov017_021cddd4(int arg0, Struct_ov017_021cddd4_3* arg1,
     Struct_ov017_021cddd4* var0 = (Struct_ov017_021cddd4*)func_ov017_021b8478(arg3->unknown_3718_);
     Struct_ov017_021bd35c_2* var1 = arg3->unknown_3734_;
     if (arg0 == 0) {
-        if (arg1->unknown_10_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
+        if (arg1->recipientIndex_10_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
             Struct_ov017_021bd35c var2;
-            var2.unknown_0_ = arg1->unknown_4_;
-            var2.unknown_2_ = arg1->unknown_8_;
-            var2.unknown_4_ = arg1->unknown_a_;
-            var2.unknown_8_ = arg1->unknown_c_;
-            var2.unknown_6_ = arg1->unknown_e_;
+            var2.unknown_0_ = arg1->scriptedBattleId_4_;
+            var2.unknown_2_ = arg1->eventId_8_;
+            var2.unknown_4_ = arg1->doneFlagOffset_a_;
+            var2.unknown_8_ = arg1->hostSyncEventId_c_;
+            var2.unknown_6_ = arg1->eventZoneId_e_;
             func_ov017_021bd35c(var1, &var2);
             Struct_ov017_021d6ce8 var3 = data_ov017_021d6ce8;
-            func_ov017_021bb9ec(var1, var3.unknown_0_[arg1->unknown_6_]);
+            func_ov017_021bb9ec(var1, var3.unknown_0_[arg1->hostSyncType_6_]);
         }
     } else if (GetOwnProtagonistObjectIndex_0202c1a4(arg4) == 0) {
         int var4 = var0->unknown_c_;
         Struct_ov017_021bd35c_2* var5 = arg3->unknown_3734_;
-        if (var4 == arg1->unknown_4_) {
-            func_ov017_021cdd70(arg1->unknown_4_, 0, 0, 0, 0, 0, arg0);
+        if (var4 == arg1->scriptedBattleId_4_) {
+            func_ov017_021cdd70(arg1->scriptedBattleId_4_, 0, 0, 0, 0, 0, arg0);
         } else if (var4 == 0x13) {
-            func_ov017_021cdd70(arg1->unknown_4_, 1, 0x71e8, 0xffff, 0x199, 0x71e8, arg0);
+            func_ov017_021cdd70(arg1->scriptedBattleId_4_, 1, 0x71e8, 0xffff, 0x199, 0x71e8, arg0);
         } else if (IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var5)) {
             Struct_ov017_021bd35c_2* var6 = arg3->unknown_3734_;
-            func_ov017_021cdd70(arg1->unknown_4_, 1, var6->unknown_16_, var6->unknown_52_, var6->unknown_1a_, var6->unknown_18_, arg0);
+            func_ov017_021cdd70(arg1->scriptedBattleId_4_, 1, var6->unknown_16_, var6->unknown_52_, var6->unknown_1a_, var6->unknown_18_, arg0);
         } else {
-            func_ov017_021cdd70(arg1->unknown_4_, 2, 0, 0, 0, 0, arg0);
+            func_ov017_021cdd70(arg1->scriptedBattleId_4_, 2, 0, 0, 0, 0, arg0);
         }
     }
 }

@@ -13,15 +13,15 @@ union Struct_ov017_021c9168 {
 };
 
 struct Struct_ov017_021c9168_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
+    unsigned short zoneId_4_;
     unsigned char unknown_6_[1];
-    union Struct_ov017_021c9168 unknown_7_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
+    union Struct_ov017_021c9168 indices_7_;
+    unsigned short targetNodeId_8_;
+    unsigned short facing_a_;
+    unsigned int positionX_c_;
+    unsigned int positionZ_10_;
 };
 
 // USA: func_ov017_021c9168
@@ -30,14 +30,14 @@ extern "C" ARM void func_ov017_021c9168(int arg0, int arg1, int arg2, int arg3,
     void* var0 = func_0202ae24();
 
     struct Struct_ov017_021c9168_2 var1;
-    var1.unknown_0_ = 0x84;
-    var1.unknown_4_ = (unsigned short)arg0;
-    var1.unknown_7_.unknown_0_.unknown_0_0_ = (unsigned char)arg1;
-    var1.unknown_7_.unknown1_0_.unknown_0_4_ = (char)arg10;
-    var1.unknown_c_ = arg4;
-    var1.unknown_10_ = arg6;
-    var1.unknown_a_ = (unsigned short)arg8;
-    var1.unknown_8_ = (unsigned short)arg3;
+    var1.kind_0_ = 0x84;
+    var1.zoneId_4_ = (unsigned short)arg0;
+    var1.indices_7_.unknown_0_.unknown_0_0_ = (unsigned char)arg1;
+    var1.indices_7_.unknown1_0_.unknown_0_4_ = (char)arg10;
+    var1.positionX_c_ = arg4;
+    var1.positionZ_10_ = arg6;
+    var1.facing_a_ = (unsigned short)arg8;
+    var1.targetNodeId_8_ = (unsigned short)arg3;
 
     QueueOutgoingPacket_0205e330(var0, &var1, 0);
 }

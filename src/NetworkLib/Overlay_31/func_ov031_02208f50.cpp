@@ -30,27 +30,27 @@ struct Struct_ov031_0220871c_2 {
     unsigned char unknown_0_[48];
     unsigned char unknown_30_;
     unsigned char unknown_31_;
-    unsigned short unknown_32_;
+    unsigned short cipherSuite_32_;
     unsigned char unknown_34_[32];
     unsigned char unknown_54_[32];
     union {
         unsigned char unknown_0_[32];
         unsigned char unknown1_0_[72];
     } unknown_74_;
-    unsigned char* unknown_bc_;
-    unsigned char* unknown_c0_;
+    unsigned char* pWriteMACSecret_bc_;
+    unsigned char* pWriteKey_c0_;
     unsigned char* unknown_c4_;
-    Struct_0205faf4_23 unknown_c8_;
+    Struct_0205faf4_23 writeCipherState_c8_;
     unsigned char unknown_1cc_[8];
     unsigned char* pReadMACSecret_1d4_;
-    unsigned char* unknown_1d8_;
+    unsigned char* pReadKey_1d8_;
     unsigned char* unknown_1dc_;
-    Struct_0205faf4_23 unknown_1e0_;
+    Struct_0205faf4_23 readCipherState_1e0_;
     unsigned char unknown_2e4_[8];
     Struct_ov031_02208f50 unknown_2ec_;
-    Struct_ov031_02208f50 unknown_348_;
+    Struct_ov031_02208f50 sha1State_348_;
     Struct_ov031_02208f50_2 unknown_3a4_;
-    Struct_ov031_02208f50_2 unknown_3fc_;
+    Struct_ov031_02208f50_2 md5State_3fc_;
     unsigned char unknown_454_;
     unsigned char unknown_455_;
     unsigned char unknown_456_;
@@ -61,7 +61,7 @@ struct Struct_ov031_0220871c_2 {
     unsigned char* unknown_464_;
     unsigned char unknown_468_[20];
     int unknown_47c_;
-    Struct_0205faf4_22 unknown_480_;
+    Struct_0205faf4_22 issuerKey_480_;
     unsigned char unknown_494_[256];
     unsigned long modulusLength_594_;
     unsigned char unknown_598_[8];
@@ -75,9 +75,9 @@ struct Struct_ov031_0220871c_2 {
     char unknown_5b0_[256];
     char unknown_6b0_[256];
     char unknown_7b0_[80];
-    char* unknown_800_;
-    unsigned char* unknown_804_;
-    int unknown_808_;
+    char* pHostName_800_;
+    unsigned char* pCertificate_804_;
+    int certificateLength_808_;
     unsigned long currentDate_80c_;
     int (*unknown_810_)(int, Struct_ov031_0220871c_2*, int);
     Struct_0205faf4_22** unknown_814_;
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
     int var4;
     int var5;
     int var6;
-    switch (arg0->unknown_32_) {
+    switch (arg0->cipherSuite_32_) {
         case 4:
         var5 = var4 = 16;
         var6 = 0;
@@ -123,7 +123,7 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
     if (var7 > 0) {
         var3 = 0;
         do {
-            Struct_ov031_02208f50* var10 = &arg0->unknown_348_;
+            Struct_ov031_02208f50* var10 = &arg0->sha1State_348_;
             InitSHA1Hash_ov031_0220b8a0((unsigned int*)var10->unknown_0_);
             var8 = var1 + 'A';
             var2 = 0;
@@ -136,7 +136,7 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
             UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_54_, 32);
             UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_34_, 32);
             FinishSHA1Hash_ov031_0220b9ac(var10, var9);
-            Struct_ov031_02208f50_2* var11 = &arg0->unknown_3fc_;
+            Struct_ov031_02208f50_2* var11 = &arg0->md5State_3fc_;
             InitMD5Hash_ov031_0220afe0(var11);
             UpdateMD5Hash_ov031_0220b028(var11, arg0->unknown_0_, 48);
             UpdateMD5Hash_ov031_0220b028(var11, var9, 20);
@@ -148,15 +148,15 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
     unsigned char* var12 = arg0->unknown_74_.unknown1_0_;
     if (arg0->unknown_454_) {
         arg0->pReadMACSecret_1d4_ = var12;
-        arg0->unknown_1d8_ = var12 + 2 * var4;
-        arg0->unknown_bc_ = var12 + var4;
-        arg0->unknown_c0_ = arg0->unknown_bc_ + var4 + var5;
+        arg0->pReadKey_1d8_ = var12 + 2 * var4;
+        arg0->pWriteMACSecret_bc_ = var12 + var4;
+        arg0->pWriteKey_c0_ = arg0->pWriteMACSecret_bc_ + var4 + var5;
     } else {
-        arg0->unknown_bc_ = var12;
-        arg0->unknown_c0_ = var12 + 2 * var4;
+        arg0->pWriteMACSecret_bc_ = var12;
+        arg0->pWriteKey_c0_ = var12 + 2 * var4;
         arg0->pReadMACSecret_1d4_ = var12 + var4;
-        arg0->unknown_1d8_ = arg0->pReadMACSecret_1d4_ + var4 + var5;
+        arg0->pReadKey_1d8_ = arg0->pReadMACSecret_1d4_ + var4 + var5;
     }
-    func_ov031_0220ba44(&arg0->unknown_1e0_, arg0->unknown_1d8_, 16);
-    func_ov031_0220ba44(&arg0->unknown_c8_, arg0->unknown_c0_, 16);
+    func_ov031_0220ba44(&arg0->readCipherState_1e0_, arg0->pReadKey_1d8_, 16);
+    func_ov031_0220ba44(&arg0->writeCipherState_c8_, arg0->pWriteKey_c0_, 16);
 }

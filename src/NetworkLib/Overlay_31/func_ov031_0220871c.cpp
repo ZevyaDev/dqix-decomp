@@ -30,27 +30,27 @@ struct Struct_ov031_0220871c_2 {
     unsigned char unknown_0_[48];
     unsigned char unknown_30_;
     unsigned char unknown_31_;
-    unsigned short unknown_32_;
+    unsigned short cipherSuite_32_;
     unsigned char unknown_34_[32];
     unsigned char unknown_54_[32];
     union {
         unsigned char unknown_0_[32];
         unsigned char unknown1_0_[72];
     } unknown_74_;
-    unsigned char* unknown_bc_;
-    unsigned char* unknown_c0_;
+    unsigned char* pWriteMACSecret_bc_;
+    unsigned char* pWriteKey_c0_;
     unsigned char* unknown_c4_;
-    Struct_0205faf4_23 unknown_c8_;
+    Struct_0205faf4_23 writeCipherState_c8_;
     unsigned char unknown_1cc_[8];
     unsigned char* pReadMACSecret_1d4_;
-    unsigned char* unknown_1d8_;
+    unsigned char* pReadKey_1d8_;
     unsigned char* unknown_1dc_;
-    Struct_0205faf4_23 unknown_1e0_;
+    Struct_0205faf4_23 readCipherState_1e0_;
     unsigned char unknown_2e4_[8];
     Struct_ov031_02208f50 unknown_2ec_;
-    Struct_ov031_02208f50 unknown_348_;
+    Struct_ov031_02208f50 sha1State_348_;
     Struct_ov031_02208f50_2 unknown_3a4_;
-    Struct_ov031_02208f50_2 unknown_3fc_;
+    Struct_ov031_02208f50_2 md5State_3fc_;
     unsigned char unknown_454_;
     unsigned char unknown_455_;
     unsigned char unknown_456_;
@@ -61,7 +61,7 @@ struct Struct_ov031_0220871c_2 {
     unsigned char* unknown_464_;
     unsigned char unknown_468_[20];
     int unknown_47c_;
-    Struct_0205faf4_22 unknown_480_;
+    Struct_0205faf4_22 issuerKey_480_;
     unsigned char unknown_494_[256];
     unsigned long modulusLength_594_;
     unsigned char unknown_598_[8];
@@ -75,9 +75,9 @@ struct Struct_ov031_0220871c_2 {
     char unknown_5b0_[256];
     char unknown_6b0_[256];
     char unknown_7b0_[80];
-    char* unknown_800_;
-    unsigned char* unknown_804_;
-    int unknown_808_;
+    char* pHostName_800_;
+    unsigned char* pCertificate_804_;
+    int certificateLength_808_;
     unsigned long currentDate_80c_;
     int (*unknown_810_)(int, Struct_ov031_0220871c_2*, int);
     Struct_0205faf4_22** unknown_814_;
@@ -130,15 +130,15 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
         arg0->unknown_6b0_[0] = 0;
         arg0->unknown_5b0_[0] = 0;
         arg0->unknown_7b0_[0] = 0;
-        arg0->unknown_804_ = arg1;
-        arg0->unknown_808_ = var3;
+        arg0->pCertificate_804_ = arg1;
+        arg0->certificateLength_808_ = var3;
         int var6 = ParseCertificateElement_ov031_02207f10(arg0, &arg1, 0, 0, var1);
         if (var6 || arg0->modulusLength_594_ < 51 || !arg0->exponentLength_5a0_) {
             arg0->unknown_455_ = 9;
             return;
         }
         var2 = func_ov031_022085a8(arg0);
-        if (!var5 && arg0->unknown_800_ && func_ov031_022086b0(arg0->unknown_800_, arg0->unknown_7b0_)) var2 |= 0x4000;
+        if (!var5 && arg0->pHostName_800_ && func_ov031_022086b0(arg0->pHostName_800_, arg0->unknown_7b0_)) var2 |= 0x4000;
         var1 = var2 & 0xff;
         if (var1 == 1 && var4) {
             unsigned char* var7 = arg1 + 3;
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
                 arg0->unknown_455_ = 9;
                 return;
             }
-            var2 = (var2 & ~0xff) | VerifyCertificateSignature_ov031_02208400(arg0, &arg0->unknown_480_);
+            var2 = (var2 & ~0xff) | VerifyCertificateSignature_ov031_02208400(arg0, &arg0->issuerKey_480_);
         }
         if (arg0->unknown_810_) var2 = arg0->unknown_810_(var2, arg0, var5);
         var5++;
