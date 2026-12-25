@@ -30,34 +30,34 @@ struct Struct_020177d4_4 {
 };
 
 struct Struct_02015554 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    signed char unknown_4_0_ : 7;
+    unsigned short id_0_;
+    unsigned short flags_2_;
+    signed char alpha_4_0_ : 7;
     unsigned char unknown_4_7_ : 1;
     unsigned char unknown_5_[3];
-    Vector3i unknown_8_;
+    Vector3i position_8_;
     char unknown_14_[0xc];
-    Struct_020177d4_4 *unknown_20_;
-    Struct_02012ff0 *unknown_24_;
-    Struct_02015554 *unknown_28_;
+    Struct_020177d4_4 *pEntryRecord_20_;
+    Struct_02012ff0 *pResource_24_;
+    Struct_02015554 *pParent_28_;
     Struct_02015554 *unknown_2c_;
     Struct_02015554 *unknown_30_;
     union {
-        short unknown_34_;
+        short targetRotation_34_;
         unsigned short unknown1_34_;
     };
     union {
-        short unknown_36_;
+        short rotationSpeed_36_;
         unsigned short unknown1_36_;
     };
-    short unknown_38_;
+    short currentRotation_38_;
     union {
         unsigned short unknown_3a_;
-        short unknown1_3a_;
+        short slideSpeed_3a_;
     };
-    Vector3i unknown_3c_;
-    Vector3i unknown_48_;
-    Object3D *unknown_54_;
+    Vector3i slideTarget_3c_;
+    Vector3i slideDirection_48_;
+    Object3D *pModelObject_54_;
     char unknown_58_[0x18];
 };
 

@@ -27,17 +27,17 @@ struct Struct_ov017_021b7284_10 {
 };
 
 struct Struct_ov017_021c5284 {
-    unsigned char unknown_0_;
+    unsigned char packetType_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned char unknown_8_;
+    unsigned short battleId_4_;
+    unsigned short battleZoneId_6_;
+    unsigned char memberIndex_8_;
     unsigned char unknown_9_;
-    unsigned short unknown_a_;
-    unsigned char unknown_c_;
+    unsigned short encounterGroupId_a_;
+    unsigned char surpriseSide_c_;
     unsigned char unknown_d_;
-    unsigned short unknown_e_;
-    unsigned char unknown_10_;
+    unsigned short scriptedBattleId_e_;
+    unsigned char timeOfDayIndex_10_;
 };
 
 // USA: func_ov017_021c5284
@@ -45,16 +45,16 @@ extern "C" ARM void func_ov017_021c5284(Struct_ov017_021b7284_10* arg0) {
     void* var0 = func_0202ae24();
 
     Struct_ov017_021c5284 var1;
-    var1.unknown_0_ = 0x3d;
-    var1.unknown_4_ = arg0->battleId_0_;
-    var1.unknown_6_ = arg0->battleZoneId_2_;
-    var1.unknown_8_ = arg0->unknown_4_;
+    var1.packetType_0_ = 0x3d;
+    var1.battleId_4_ = arg0->battleId_0_;
+    var1.battleZoneId_6_ = arg0->battleZoneId_2_;
+    var1.memberIndex_8_ = arg0->unknown_4_;
     var1.unknown_9_ = arg0->isShipEncounter_5_;
-    var1.unknown_a_ = arg0->encounterGroupId_6_;
-    var1.unknown_c_ = arg0->unknown_8_;
+    var1.encounterGroupId_a_ = arg0->encounterGroupId_6_;
+    var1.surpriseSide_c_ = arg0->unknown_8_;
     var1.unknown_d_ = arg0->unknown_9_;
-    var1.unknown_e_ = arg0->scriptedBattleId_a_;
-    var1.unknown_10_ = arg0->timeOfDayIndex_c_;
+    var1.scriptedBattleId_e_ = arg0->scriptedBattleId_a_;
+    var1.timeOfDayIndex_10_ = arg0->timeOfDayIndex_c_;
     QueueOutgoingPacket_0205e330(var0, &var1, 0);
 
     func_0202ae18();

@@ -17,16 +17,16 @@ struct Struct_ov031_02202b78 {
     unsigned short unknown_12_;
 };
 struct Struct_ov031_0224cca8_2 {
-    unsigned long unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_[8];
-    unsigned short unknown_1c_[8];
-    unsigned long unknown_2c_;
-    unsigned char* unknown_30_;
-    unsigned char* unknown_34_;
+    unsigned long sourceAddress_0_;
+    unsigned short fragmentCount_4_;
+    unsigned short packetId_6_;
+    unsigned short totalBlockCount_8_;
+    unsigned short totalDataLength_a_;
+    unsigned short fragmentStartBlocks_c_[8];
+    unsigned short fragmentEndBlocks_1c_[8];
+    unsigned long startTimestamp_2c_;
+    unsigned char* pData_30_;
+    unsigned char* pBuffer_34_;
 };
 struct ProcessorContext;
 struct Struct_ov031_0224c980_3 {
@@ -94,9 +94,9 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     var10 = 0;
     var3 = data_ov031_0224cca8;
     do {
-        if (var3->unknown_4_ && var3->unknown_0_ == var8 && var3->unknown_6_ == var0) break;
+        if (var3->fragmentCount_4_ && var3->sourceAddress_0_ == var8 && var3->packetId_6_ == var0) break;
         ++var10;
-        if (!var3->unknown_4_ && !var2) var2 = var3;
+        if (!var3->fragmentCount_4_ && !var2) var2 = var3;
         ++var3;
     } while (var10 < 8);
     var6 = inline_ov031_02202b78(arg0->unknown_2_) - var1;
@@ -105,48 +105,48 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     if (var10 == 8) {
         if (!var2 || var7 > 4096) return NULL;
         var3 = var2;
-        var3->unknown_34_ = static_cast<unsigned char*>(gIPStack_ov031_0224c980[0].unknown_14_(var1 + 14 + 4096));
-        if (!var3->unknown_34_) return NULL;
-        var3->unknown_0_ = var8;
-        var3->unknown_6_ = var0;
-        var3->unknown_8_ = 0;
-        var3->unknown_2c_ = GetCurrentTimestamp() >> 16;
-        var3->unknown_30_ = var3->unknown_34_ + 14 + var1;
-        VectorizedInvertedMemcpy(arg0, var3->unknown_34_ + 14, var1);
+        var3->pBuffer_34_ = static_cast<unsigned char*>(gIPStack_ov031_0224c980[0].unknown_14_(var1 + 14 + 4096));
+        if (!var3->pBuffer_34_) return NULL;
+        var3->sourceAddress_0_ = var8;
+        var3->packetId_6_ = var0;
+        var3->totalBlockCount_8_ = 0;
+        var3->startTimestamp_2c_ = GetCurrentTimestamp() >> 16;
+        var3->pData_30_ = var3->pBuffer_34_ + 14 + var1;
+        VectorizedInvertedMemcpy(arg0, var3->pBuffer_34_ + 14, var1);
     }
-    if (var3->unknown_4_ == 8 || var7 > 4096) {
-        var3->unknown_4_ = 0;
-        gIPStack_ov031_0224c980[0].unknown_40_(var3->unknown_34_);
+    if (var3->fragmentCount_4_ == 8 || var7 > 4096) {
+        var3->fragmentCount_4_ = 0;
+        gIPStack_ov031_0224c980[0].unknown_40_(var3->pBuffer_34_);
         return NULL;
     }
     var9 = var4 + ((var6 + 7) >> 3);
     if (!(var5 & 0x2000)) {
-        var3->unknown_a_ = var7;
-        var3->unknown_8_ = var9;
+        var3->totalDataLength_a_ = var7;
+        var3->totalBlockCount_8_ = var9;
     }
-    var3->unknown_c_[var3->unknown_4_] = var4;
-    var3->unknown_1c_[var3->unknown_4_] = var9;
-    var3->unknown_4_++;
-    VectorizedInvertedMemcpy((unsigned char*)arg0 + var1, var3->unknown_30_ + (var4 << 3), var6);
-    var12 = var3->unknown_8_;
+    var3->fragmentStartBlocks_c_[var3->fragmentCount_4_] = var4;
+    var3->fragmentEndBlocks_1c_[var3->fragmentCount_4_] = var9;
+    var3->fragmentCount_4_++;
+    VectorizedInvertedMemcpy((unsigned char*)arg0 + var1, var3->pData_30_ + (var4 << 3), var6);
+    var12 = var3->totalBlockCount_8_;
     if (!var12) return NULL;
-    var11 = var3->unknown_4_;
+    var11 = var3->fragmentCount_4_;
     var14 = 0;
     var13 = 0;
     if (var13 < var11) do {
-        if (var3->unknown_c_[var13] <= var14 && var14 < var3->unknown_1c_[var13]) {
-            var14 = var3->unknown_1c_[var13];
+        if (var3->fragmentStartBlocks_c_[var13] <= var14 && var14 < var3->fragmentEndBlocks_1c_[var13]) {
+            var14 = var3->fragmentEndBlocks_1c_[var13];
             var13 = 0;
         } else {
             var13++;
         }
     } while (var13 < var11);
     if (var14 < var12) return NULL;
-    unsigned char* var17 = var3->unknown_34_;
+    unsigned char* var17 = var3->pBuffer_34_;
     Struct_ov031_02202b78* var18 = (Struct_ov031_02202b78*)(var17 + 14);
-    unsigned short var19 = var3->unknown_a_ + ((var18->unknown_0_ & 15) * 4);
+    unsigned short var19 = var3->totalDataLength_a_ + ((var18->unknown_0_ & 15) * 4);
     var18->unknown_2_ = (var19 >> 8) | (var19 << 8);
-    var3->unknown_4_ = 0;
+    var3->fragmentCount_4_ = 0;
     *arg1 = 1;
     return var18;
 }

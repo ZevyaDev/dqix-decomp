@@ -38,30 +38,30 @@ struct Struct_02081a14_2 {
 };
 
 struct Struct_02081a14_3 {
-    int unknown_0_;
+    int value_0_;
     char unknown_4_[0x6 - 0x4];
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
-    short unknown_10_;
+    short x_6_;
+    short y_8_;
+    short width_a_;
+    short height_c_;
+    short stringId_e_;
+    short messageParamIndex_10_;
     char unknown_12_[0x13 - 0x12];
-    unsigned char unknown_13_0_ : 4;
-    unsigned char unknown_13_4_ : 4;
-    unsigned char unknown_14_0_ : 2;
+    unsigned char fontSize_13_0_ : 4;
+    unsigned char color_13_4_ : 4;
+    unsigned char alignment_14_0_ : 2;
 #if defined(jpn)
     unsigned char unknown_14_2_ : 6;
 #endif
     char unknown_15_[0x28 - 0x15];
-    short unknown_28_;
-    unsigned char unknown_2a_;
+    short offsetX_28_;
+    unsigned char flags_2a_;
 };
 
 // USA: func_02081a14
 extern "C" ARM void func_02081a14(struct Struct_02081a14* arg0, struct Struct_02081a14_2* arg1, struct Struct_02081a14_3* arg2) {
-    int var0 = arg2->unknown_13_4_;
-    if (arg2->unknown_2a_ & 0x4) {
+    int var0 = arg2->color_13_4_;
+    if (arg2->flags_2a_ & 0x4) {
         var0 = 5;
     }
 
@@ -69,38 +69,38 @@ extern "C" ARM void func_02081a14(struct Struct_02081a14* arg0, struct Struct_02
 #if defined(jpn)
     memset(arg0->unknown_18_, 0, 0x800);
     ClearMessageParams_02046380(var1);
-    int var2 = arg2->unknown_10_;
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, var2, arg2->unknown_0_);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var1, var2, arg2->unknown_14_0_);
+    int var2 = arg2->messageParamIndex_10_;
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, var2, arg2->value_0_);
+    SetMessageNumberAlignment_020465d8((unsigned char*)var1, var2, arg2->alignment_14_0_);
     SetMessageNumberWidth_020465f0((unsigned char*)var1, var2, arg2->unknown_14_2_);
 
-    void* var3 = FindStringInList_02072a68(arg0->unknown_0_, arg2->unknown_e_);
-    func_02046608(var1, arg2->unknown_13_0_, var3, arg0->unknown_18_);
+    void* var3 = FindStringInList_02072a68(arg0->unknown_0_, arg2->stringId_e_);
+    func_02046608(var1, arg2->fontSize_13_0_, var3, arg0->unknown_18_);
 
-    int var4 = arg2->unknown_13_0_;
+    int var4 = arg2->fontSize_13_0_;
     arg1->unknown_b4_ = var4;
     arg1->unknown_b6_ = var4 + 1;
 
-    func_0204f41c(arg1, (short)(arg2->unknown_6_ + arg2->unknown_28_), arg2->unknown_8_, arg0->unknown_18_,
-                  arg2->unknown_13_0_, var0, &arg2->unknown_a_, &arg2->unknown_c_);
+    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_), arg2->y_8_, arg0->unknown_18_,
+                  arg2->fontSize_13_0_, var0, &arg2->width_a_, &arg2->height_c_);
 #else
     memset(arg0->unknown_18_, 0, 0x960);
     ClearMessageParams_02046380(var1);
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, arg2->unknown_10_, arg2->unknown_0_);
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var1, arg2->messageParamIndex_10_, arg2->value_0_);
 
-    void* var5 = FindStringInList_02072a68(arg0->unknown_0_, arg2->unknown_e_);
-    func_02046608(var1, arg2->unknown_13_0_, var5, arg0->unknown_18_, 0x100, 0, 0);
+    void* var5 = FindStringInList_02072a68(arg0->unknown_0_, arg2->stringId_e_);
+    func_02046608(var1, arg2->fontSize_13_0_, var5, arg0->unknown_18_, 0x100, 0, 0);
 
     int var6 = 0;
-    if (arg2->unknown_14_0_ != 0) {
+    if (arg2->alignment_14_0_ != 0) {
         var6 = func_020420e8(arg0->unknown_18_, 0);
     }
 
-    int var7 = arg2->unknown_13_0_;
+    int var7 = arg2->fontSize_13_0_;
     arg1->unknown_b4_ = var7;
     arg1->unknown_b6_ = var7 + 1;
 
-    func_0204f41c(arg1, (short)(arg2->unknown_6_ + arg2->unknown_28_ - var6), arg2->unknown_8_, arg0->unknown_18_,
-                  arg2->unknown_13_0_, var0, &arg2->unknown_a_, &arg2->unknown_c_, 0);
+    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_ - var6), arg2->y_8_, arg0->unknown_18_,
+                  arg2->fontSize_13_0_, var0, &arg2->width_a_, &arg2->height_c_, 0);
 #endif
 }

@@ -22,7 +22,7 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
         Struct_020177d4_4 *var5 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var4));
         Struct_02015554 *var6  = &var0->unknown_44_[var4];
         func_02013018(reinterpret_cast<Struct_02013018 *>(var6));
-        var6->unknown_0_ = var5->unknown_0_;
+        var6->id_0_ = var5->unknown_0_;
     }
 
     for (int var7 = 0; var7 < var3; var7++) {
@@ -32,8 +32,8 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
         if (var10 > -1) {
             for (int var11 = 0; var11 < var3; var11++) {
                 Struct_02015554 *var12 = &var0->unknown_44_[var11];
-                if (var8->unknown_4_ == var12->unknown_0_) {
-                    var9->unknown_28_ = var12;
+                if (var8->unknown_4_ == var12->id_0_) {
+                    var9->pParent_28_ = var12;
                     func_020130b0(reinterpret_cast<Struct_020130b0 *>(var12), reinterpret_cast<Struct_020130b0 *>(var9));
                     break;
                 }
@@ -53,38 +53,38 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
     for (int var16 = 0; var16 < var3; var16++) {
         Struct_020177d4_4 *var17 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var16));
         Struct_02015554 *var18  = &var0->unknown_44_[var16];
-        var18->unknown_20_                   = var17;
+        var18->pEntryRecord_20_                   = var17;
         var18->unknown_3a_                = 0;
         Vector3i var19              = var17->unknown_8_;
-        if (var18->unknown_28_ == NULL) Vector3fix_Add(&var19, &var0->unknown_48_, &var19);
+        if (var18->pParent_28_ == NULL) Vector3fix_Add(&var19, &var0->unknown_48_, &var19);
 
         if (var17->unknown_6_ & 0x10)
-            var18->unknown_2_ |= 4;
+            var18->flags_2_ |= 4;
         else if (var17->unknown_6_ & (1 << var13))
-            var18->unknown_2_ &= ~4;
+            var18->flags_2_ &= ~4;
         else
-            var18->unknown_2_ |= 4;
+            var18->flags_2_ |= 4;
 
         if (var17->unknown_2_ < 0) {
-            var18->unknown_24_ = &var0->unknown_0_.unknown_40_[var17->unknown_0_];
+            var18->pResource_24_ = &var0->unknown_0_.unknown_40_[var17->unknown_0_];
         } else {
             int var20 =
                 func_0201f1b0(reinterpret_cast<Struct_020177d4_3 *>(&var0->unknown_0_.unknown_4_), var17->unknown_2_);
-            if (var20 >= 0) var18->unknown_24_ = &var0->unknown_0_.unknown_40_[var20];
+            if (var20 >= 0) var18->pResource_24_ = &var0->unknown_0_.unknown_40_[var20];
         }
 
-        Struct_02012ff0 *var21 = var18->unknown_24_;
+        Struct_02012ff0 *var21 = var18->pResource_24_;
         if (var21 != NULL) {
-            if (var21->contentKind_0_ == 0 && var21->pContent_4_ == 0) var18->unknown_24_ = NULL;
-            if (var21->contentKind_0_ == 1 && var21->pContent_4_ == 0) var18->unknown_24_ = NULL;
-            if (var21->contentKind_0_ == 2 && var21->pContent_4_ == 0) var18->unknown_24_ = NULL;
-            if (var21->contentKind_0_ == 2 && var18->unknown_24_ != NULL) {
-                var18->unknown_54_ = static_cast<Object3D *>(arg2->Allocate(sizeof(Object3D)));
-                if (var18->unknown_54_ == NULL) {
-                    var18->unknown_24_ = NULL;
+            if (var21->contentKind_0_ == 0 && var21->pContent_4_ == 0) var18->pResource_24_ = NULL;
+            if (var21->contentKind_0_ == 1 && var21->pContent_4_ == 0) var18->pResource_24_ = NULL;
+            if (var21->contentKind_0_ == 2 && var21->pContent_4_ == 0) var18->pResource_24_ = NULL;
+            if (var21->contentKind_0_ == 2 && var18->pResource_24_ != NULL) {
+                var18->pModelObject_54_ = static_cast<Object3D *>(arg2->Allocate(sizeof(Object3D)));
+                if (var18->pModelObject_54_ == NULL) {
+                    var18->pResource_24_ = NULL;
                 } else {
-                    var18->unknown_54_->Initialize();
-                    var21->pContent_4_->ShallowCloneTo(var18->unknown_54_);
+                    var18->pModelObject_54_->Initialize();
+                    var21->pContent_4_->ShallowCloneTo(var18->pModelObject_54_);
                 }
             }
         }

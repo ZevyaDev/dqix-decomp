@@ -41,22 +41,22 @@ struct Struct_02016e14_6 {
 
 struct Struct_02016e14 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    signed char unknown_4_0_ : 7;
+    unsigned short flags_2_;
+    signed char alpha_4_0_ : 7;
     signed char unknown_4_7_ : 1;
     char unknown_5_;
-    short unknown_6_;
-    Vector3i unknown_8_;
-    Vector3i unknown_14_;
-    struct Struct_02016e14_5* unknown_20_;
-    struct Struct_02016e14_4* unknown_24_;
+    short rotation_6_;
+    Vector3i position_8_;
+    Vector3i scale_14_;
+    struct Struct_02016e14_5* pEntryRecord_20_;
+    struct Struct_02016e14_4* pResource_24_;
     char unknown_28_[0x4];
-    struct Struct_02016e14* unknown_2c_;
-    struct Struct_02016e14* unknown_30_;
+    struct Struct_02016e14* pFirstChild_2c_;
+    struct Struct_02016e14* pNextSibling_30_;
     char unknown_34_[0x4];
-    short unknown_38_;
+    short currentRotation_38_;
     char unknown_3a_[0x54 - 0x3a];
-    Object3D* unknown_54_;
+    Object3D* pModelObject_54_;
 };
 
 extern "C" void func_02016d8c(void* arg0);
@@ -66,8 +66,8 @@ extern "C" void Mat3x3_WriteRotationY(Matrix3x3* arg0, int arg1, int arg2);
 extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, struct Struct_02016e14* arg2, int arg3) {
     GameState::GetInstance();
     LightingManager* var0 = LightingManager::GetInstance();
-    struct Struct_02016e14_4* var1 = arg2->unknown_24_;
-    struct Struct_02016e14_5* var2 = arg2->unknown_20_;
+    struct Struct_02016e14_4* var1 = arg2->pResource_24_;
+    struct Struct_02016e14_5* var2 = arg2->pEntryRecord_20_;
     int var3 = var0->timeOfDayIndex_;
 
     if ((arg0->unknown_832_ != 0 || arg0->unknown_833_ != 0) && arg0->unknown_8_ != NULL) {
@@ -75,9 +75,9 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
         if (var4 == 0 || var4 == 7 || arg0->unknown_833_ != 0) {
             if (!(var2->unknown_6_ & 0x10)) {
                 if (var2->unknown_6_ & (1 << var3)) {
-                    arg2->unknown_2_ &= ~4;
+                    arg2->flags_2_ &= ~4;
                 } else {
-                    arg2->unknown_2_ |= 4;
+                    arg2->flags_2_ |= 4;
                 }
             }
         }
@@ -88,11 +88,11 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
     Model3D* var5 = NULL;
     Object3D* var6 = NULL;
     int var7 = 0;
-    if (arg3 == 0 && !(arg2->unknown_2_ & 4) && var1 != NULL) {
+    if (arg3 == 0 && !(arg2->flags_2_ & 4) && var1 != NULL) {
         if (var1->unknown_0_ == 0) {
             var5 = var1->unknown_4_;
         } else if (var1->unknown_0_ == 2) {
-            var6 = arg2->unknown_54_;
+            var6 = arg2->pModelObject_54_;
             if (var6 != NULL) {
                 var5 = var6->pModel_;
             }
@@ -100,11 +100,11 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
     }
 
     if (var5 != NULL) {
-        Nitro3DRenderConfig::SetObjectPosition(&arg2->unknown_8_);
+        Nitro3DRenderConfig::SetObjectPosition(&arg2->position_8_);
 
-        int var8 = arg2->unknown_6_;
-        if (arg2->unknown_38_ != 0) {
-            var8 = fix32ReduceAngle0To2Pi(var8 + arg2->unknown_38_);
+        int var8 = arg2->rotation_6_;
+        if (arg2->currentRotation_38_ != 0) {
+            var8 = fix32ReduceAngle0To2Pi(var8 + arg2->currentRotation_38_);
         }
         fix32_t var9 = fix32cos(var8);
         fix32_t var10 = fix32sin(var8);
@@ -113,13 +113,13 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
         func_02016d8c(&var11);
 
         Vector3i var12;
-        var12.x = arg2->unknown_14_.x;
-        var12.y = arg2->unknown_14_.y;
-        var12.z = arg2->unknown_14_.z;
+        var12.x = arg2->scale_14_.x;
+        var12.y = arg2->scale_14_.y;
+        var12.z = arg2->scale_14_.z;
         Nitro3DRenderConfig::SetObjectScale(&var12);
 
-        if ((arg2->unknown_2_ & 8) || arg2->unknown_4_7_ != 0) {
-            var5->SetAlpha(arg2->unknown_4_0_);
+        if ((arg2->flags_2_ & 8) || arg2->unknown_4_7_ != 0) {
+            var5->SetAlpha(arg2->alpha_4_0_);
         }
 
         if (var5->rawInternalModel_ != NULL) {
@@ -144,10 +144,10 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
     } else {
         var7 = 1;
     }
-    if (arg2->unknown_2c_ != NULL) {
-        func_02016e14(arg0, arg1, arg2->unknown_2c_, var7);
+    if (arg2->pFirstChild_2c_ != NULL) {
+        func_02016e14(arg0, arg1, arg2->pFirstChild_2c_, var7);
     }
-    if (arg2->unknown_30_ != NULL) {
-        func_02016e14(arg0, arg1, arg2->unknown_30_, arg3);
+    if (arg2->pNextSibling_30_ != NULL) {
+        func_02016e14(arg0, arg1, arg2->pNextSibling_30_, arg3);
     }
 }

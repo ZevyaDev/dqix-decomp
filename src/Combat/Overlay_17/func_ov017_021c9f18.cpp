@@ -10,18 +10,18 @@ struct LocalWireless_0202c1a4;
 struct Struct_ov017_021c9f18 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_0_ : 3;
-    unsigned char unknown_4_3_ : 1;
-    unsigned char unknown_4_4_ : 1;
-    unsigned char unknown_4_5_ : 1;
+    unsigned char memberIndex_4_0_ : 3;
+    unsigned char updateDeathState_4_3_ : 1;
+    unsigned char recalculateStats_4_4_ : 1;
+    unsigned char redrawPanels_4_5_ : 1;
     unsigned char unknown_4_6_ : 2;
     unsigned char unknown_5_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
+    unsigned short currHP_6_;
+    unsigned short maxHP_8_;
+    unsigned short currMP_a_;
+    unsigned short maxMP_c_;
     unsigned short unknown_e_;
-    unsigned int unknown_10_;
+    unsigned int statusFlags_10_;
 };
 struct Struct_ov017_021c9f18_2 {
     unsigned char unknown_0_[2];
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov017_021c9f18(void* arg0, const Struct_ov017_021c9f18*
     Struct_020236dc_2* var1;
     int var2;
     int var3;
-    int var4 = arg1->unknown_4_0_;
+    int var4 = arg1->memberIndex_4_0_;
     int var5 = var4 >= 0 && var4 <= 3;
     if (var5 == 0) return;
     var1 = static_cast<Struct_020236dc_2*>(arg2->GetPartyMemberByIndex(var4));
@@ -56,33 +56,33 @@ extern "C" ARM void func_ov017_021c9f18(void* arg0, const Struct_ov017_021c9f18*
     if (var6 == NULL) return;
     var2 = 0;
     int var7 = var1->unknown_ac_.unknown_84_->unknown_0_ & 1;
-    if ((var7 != 0 && (arg1->unknown_10_ & 1) == 0) || (var7 == 0 && (arg1->unknown_10_ & 1) != 0)) var2 = 1;
+    if ((var7 != 0 && (arg1->statusFlags_10_ & 1) == 0) || (var7 == 0 && (arg1->statusFlags_10_ & 1) != 0)) var2 = 1;
     unsigned short var8 = var1->unknown_ac_.unknown_84_->unknown_4_;
     unsigned short var9 = var1->unknown_ac_.unknown_84_->unknown_6_;
-    var1->unknown_ac_.unknown_84_->unknown_4_ = arg1->unknown_6_;
-    var1->unknown_ac_.unknown_84_->unknown_6_ = arg1->unknown_a_;
-    var1->baseStats_->primaryStats.maxHP = arg1->unknown_8_;
-    var1->baseStats_->primaryStats.maxMP = arg1->unknown_c_;
-    var1->unknown_ac_.unknown_84_->unknown_0_ = arg1->unknown_10_ & 0xffff;
+    var1->unknown_ac_.unknown_84_->unknown_4_ = arg1->currHP_6_;
+    var1->unknown_ac_.unknown_84_->unknown_6_ = arg1->currMP_a_;
+    var1->baseStats_->primaryStats.maxHP = arg1->maxHP_8_;
+    var1->baseStats_->primaryStats.maxMP = arg1->maxMP_c_;
+    var1->unknown_ac_.unknown_84_->unknown_0_ = arg1->statusFlags_10_ & 0xffff;
     var1->unknown_ac_.unknown_84_->unknown_8_ = arg1->unknown_5_;
-    if (arg1->unknown_4_4_ != 0) CalculatePartyMemberStats_02083e28(var6, 0);
+    if (arg1->recalculateStats_4_4_ != 0) CalculatePartyMemberStats_02083e28(var6, 0);
     Struct_ov017_021c9f18_2* var10 = static_cast<Struct_ov017_021c9f18_2*>(arg3->unknown_ptr_3718);
     var3 = 1;
     if (var10->unknown_2_ != 0 && GetBattleManagerState_ov017_021b8480(var10) == 0) var3 = 0;
-    if (arg1->unknown_4_3_ != 0) {
+    if (arg1->updateDeathState_4_3_ != 0) {
         if (var3 != 0) {
-            if (arg1->unknown_6_ == 0) var1->memberFlags_18c_ |= 1;
+            if (arg1->currHP_6_ == 0) var1->memberFlags_18c_ |= 1;
             else var1->memberFlags_18c_ &= ~1;
         } else {
-            if (arg1->unknown_6_ == 0) func_02054224(var1);
+            if (arg1->currHP_6_ == 0) func_02054224(var1);
             else func_02054234(var1);
         }
     }
-    if (arg1->unknown_4_5_ != 0) RequestPartyMemberPanelRedraw_ov017_0218b5f8(-1);
+    if (arg1->redrawPanels_4_5_ != 0) RequestPartyMemberPanelRedraw_ov017_0218b5f8(-1);
     Struct_02020554* var11 = arg3->unknown_ptr_36d0;
     if (var11 != NULL) {
-        SetPanelShownOnStatsChange_02026f08((unsigned char*)var11, (unsigned char)var4, arg1->unknown_4_5_);
-        if (arg1->unknown_4_5_ != 0 && (var8 != arg1->unknown_6_ || var9 != arg1->unknown_a_)) MarkPartyMemberStatsChanged_02026f20((int)var11, var4 & 0xff);
+        SetPanelShownOnStatsChange_02026f08((unsigned char*)var11, (unsigned char)var4, arg1->redrawPanels_4_5_);
+        if (arg1->redrawPanels_4_5_ != 0 && (var8 != arg1->currHP_6_ || var9 != arg1->currMP_a_)) MarkPartyMemberStatsChanged_02026f20((int)var11, var4 & 0xff);
     }
     if (var2 == 0) return;
     var0 = var4;
