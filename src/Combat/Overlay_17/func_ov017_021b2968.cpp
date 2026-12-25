@@ -16,7 +16,7 @@
 extern "C" int GetMessageWindowStagingBuffer_020429d4(void);
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02012de8;
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 void SetMainBrightness(GameResources*, int, int);
 void SetBrightness(GameResources*, int, int);
 extern "C" void EnablePlayerControl_020397c0(void* object);

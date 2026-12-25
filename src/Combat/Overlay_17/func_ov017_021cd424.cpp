@@ -8,8 +8,8 @@
 #define func_ov017_021b8468 func_ov017_021b8978
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 
 struct Struct_ov000_021633b8 {
     unsigned short unknown_0_;

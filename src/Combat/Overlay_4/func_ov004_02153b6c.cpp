@@ -15,7 +15,7 @@ extern "C" int func_ov023_021f6f10(void*);
 extern "C" void* func_0205ec34(void);
 extern "C" int CountCollectibleItemsByCategory_020deb58(void*, int, int, int, int);
 extern "C" void* GetNthCollectibleItemByCategory_020dec30(void*, int, int, int, int, int);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 class Struct_ov004_02153b6c_2 {
 public:

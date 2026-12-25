@@ -13,7 +13,7 @@ struct Struct_ov017_021ce658 {
 };
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void QueueVocationLevelTask_020e3b8c(char* gameResources, int memberIndex, int level, int vocation, int isSentToOtherConsoles, int flags, int experience, unsigned char isFullRestore);
 
 // USA: func_ov017_021ce658

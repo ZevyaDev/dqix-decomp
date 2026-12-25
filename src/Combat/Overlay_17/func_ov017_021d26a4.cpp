@@ -13,7 +13,7 @@ struct Struct_ov017_021d26a4 {
     unsigned char unknown_5_1_ : 1;
 };
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void SetMemberVoiceOfVocationFlag_ov017_0218d4b8(unsigned char* gameResources, int memberIndex);
 extern "C" void ClearMemberVoiceOfVocationFlag_ov017_0218d4d0(void* gameResources, int memberIndex);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(void* gameResources, int isSet, int combatantIndex, unsigned char flags);

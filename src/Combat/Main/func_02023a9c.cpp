@@ -10,7 +10,7 @@
 
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 #if defined(jpn)
 enum { Enum_02023a9c_1792 = 0x600, Enum_02023a9c_140 = 0xe0, Enum_02023a9c_138 = 0xde, Enum_02023a9c_132 = 0xd8, Enum_02023a9c_142 = 0xe2 };

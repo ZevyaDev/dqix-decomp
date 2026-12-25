@@ -5,7 +5,7 @@
 #endif
 
 extern "C" void MapVRAMBanksToLCDC(unsigned short mask);
-extern "C" void func_020ca458(unsigned int value, void* dest, int count);
+extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
 extern "C" int DisableLCDCMappedVRAMBanks(void);
 
 // USA: ClearVideoMemory_ov031_0223df4c

@@ -10,7 +10,7 @@
 
 
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 struct Struct_02095ff0;
 extern "C" void func_020a0364(struct Struct_02095ff0* arg0, unsigned int arg1);
 extern "C" ARM int GetBattleRecords_020ac4c0(void* records);

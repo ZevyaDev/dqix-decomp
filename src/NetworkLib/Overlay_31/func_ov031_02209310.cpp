@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void VectorizedInvertedMemcpy(const void* src, void* dst, unsigned int length);
+extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
 extern "C" void CalculateHandshakeMD5Hash_ov031_02209158(void* sslConnection, void* hashOutput, int isRemoteSide);
 extern "C" void CalculateHandshakeSHA1Hash_ov031_02209234(void* sslConnection, void* hashOutput, int isRemoteSide);
 

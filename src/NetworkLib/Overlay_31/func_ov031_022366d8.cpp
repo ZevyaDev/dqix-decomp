@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern "C" void VectorizedMemset(void* dst, int val, unsigned int len);
-extern "C" void VectorizedInvertedMemcpy(void* dst, const void* src, unsigned int len);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void VectorizedInvertedMemcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" int ParseDecimal_02005a94(signed char* string);
 
 // USA: ParseAddressDigits_ov031_022366d8

@@ -22,15 +22,15 @@ struct Struct_0202eab8 {
     float z_8_;
 };
 
-extern "C" float _fflt(int fix32);
+extern "C" float _fflt(int arg0);
 extern "C" float _fdiv(float arg0, float arg1);
 extern "C" float _fsub(float arg0, float arg1);
 extern "C" float _fadd(float arg0, float arg1);
-extern "C" float _fmul(float a, float b);
-extern "C" int _ffix(float value);
-extern "C" float _d2f(double value);
+extern "C" float _fmul(float arg0, float arg1);
+extern "C" int _ffix(float arg0);
+extern "C" float _d2f(double arg0);
 extern "C" double ComputeFullCircleArctan_02009598(double numerator, double denominator);
-extern "C" float func_0200c9b4(float value);
+extern "C" float func_0200c9b4(float arg0);
 extern "C" void SetCameraOrbit_0202e5d8(struct Camera_0202eab8_2* camera, int angle, int height, int distance);
 
 // USA: SetCameraOrbitFromEye_0202eab8

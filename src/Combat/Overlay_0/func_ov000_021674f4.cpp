@@ -8,7 +8,7 @@
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void EndHidingFromMonsters_02083c48(void* memberData, int isSentToOtherConsoles, int isAppearanceFlagCleared);
 
 // USA: func_ov000_021674f4

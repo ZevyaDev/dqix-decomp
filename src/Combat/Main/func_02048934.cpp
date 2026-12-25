@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 #include "Util/Random.h"
 
-extern "C" float _ffltu(unsigned int v);
-extern "C" float _fmul(float a, float b);
+extern "C" float _ffltu(unsigned int arg0);
+extern "C" float _fmul(float arg0, float arg1);
 extern "C" float _fadd(float arg0, float arg1);
-extern "C" unsigned int _ffixu(float v);
+extern "C" unsigned int _ffixu(float arg0);
 
 struct Struct_02048934 {
     char unknown_0_[0x5c];

@@ -5,7 +5,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 #if defined(jpn)
 extern "C" void __clear(void* arg0, int arg1);
 extern char data_ov000_021846f7[];
