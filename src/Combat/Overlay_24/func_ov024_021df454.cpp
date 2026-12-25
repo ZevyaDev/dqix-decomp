@@ -44,9 +44,9 @@ struct Struct_ov024_021df454_3 {
     void* unknown_10_;
 };
 struct Struct_ov024_021df454_4 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int firstMessageId_0_0_ : 10;
+    unsigned int secondMessageId_1_2_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 struct Struct_ov024_021df454_5 {
@@ -57,9 +57,9 @@ struct Struct_ov024_021df454_5 {
 struct Struct_ov024_021df454_6 {
     char unknown_0_[0x58];
     unsigned int unknown_58_0_ : 21;
-    int unknown_5a_5_ : 3;
-    int unknown_5b_0_ : 3;
-    int unknown_5b_3_ : 3;
+    int breathResistanceBuff_5a_5_ : 3;
+    int blockChanceBuff_5b_0_ : 3;
+    int evasionBuff_5b_3_ : 3;
 };
 
 // USA: func_ov024_021df454
@@ -115,21 +115,21 @@ extern "C" ARM void* func_ov024_021df454(Struct_ov024_021df454_3* arg0, int arg1
         ClearSpellResistanceBuff_02087df0(var0->currentStats_);
         ++var1;
     }
-    if (((Struct_ov024_021df454_6*)var0->currentStats_)->unknown_5a_5_ < 0) {
+    if (((Struct_ov024_021df454_6*)var0->currentStats_)->breathResistanceBuff_5a_5_ < 0) {
         ClearBreathResistanceBuff_02087efc((unsigned char*)var0->currentStats_);
         ++var1;
     }
-    if (((Struct_ov024_021df454_6*)var0->currentStats_)->unknown_5b_3_ < 0) {
+    if (((Struct_ov024_021df454_6*)var0->currentStats_)->evasionBuff_5b_3_ < 0) {
         ClearEvasionBuff_02087ff0(var0->currentStats_);
         ++var1;
     }
-    if (((Struct_ov024_021df454_6*)var0->currentStats_)->unknown_5b_0_ < 0) {
+    if (((Struct_ov024_021df454_6*)var0->currentStats_)->blockChanceBuff_5b_0_ < 0) {
         ClearBlockChanceBuff_020880e4(var0->currentStats_);
         ++var1;
     }
     int var2;
-    if (var1 > 0) var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
-    else var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+    if (var1 > 0) var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->unknown_24_.firstMessageId_0_0_);
+    else var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.thirdMessageId_2_4_);
     ApplyCombatantBuffs((int)arg0->unknown_10_, arg2);
     void* var3 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if (!var3) return 0;

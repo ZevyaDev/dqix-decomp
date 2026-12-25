@@ -6,7 +6,7 @@ struct Struct_ov001_02157964_2 {
 };
 
 struct Struct_ov001_02157964 {
-	struct Struct_ov001_02157964_2 unknown_0_[16];
+	struct Struct_ov001_02157964_2 points_0_[16];
 	int unknown_c0_;
 	int unknown_c4_;
 };
@@ -16,7 +16,7 @@ extern "C" ARM int func_ov001_02157964(struct Struct_ov001_02157964* arg0, struc
 	if (arg0->unknown_c4_ >= 16) {
 		return 1;
 	}
-	memcpy(&arg0->unknown_0_[arg0->unknown_c4_], &arg1, 0xc);
+	memcpy(&arg0->points_0_[arg0->unknown_c4_], &arg1, 0xc);
 	arg0->unknown_c4_++;
 	return 0;
 }

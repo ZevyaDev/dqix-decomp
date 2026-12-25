@@ -26,8 +26,8 @@ struct Struct_ov023_021e1474 {
 
 struct Struct_ov023_021e1474_2 {
     char unknown_0_[4];
-    Struct_ov023_021e1474* unknown_4_;
-    short unknown_8_;
+    Struct_ov023_021e1474* pItemData_4_;
+    short itemId_8_;
     char unknown_a_[0xe - 0xa];
     unsigned char unknown_e_;
     char unknown_f_[0x10 - 0xf];
@@ -50,8 +50,8 @@ extern "C" ARM void func_ov023_021e1474(Struct_ov002_0215b2c8* arg0, struct Item
     short var2 = arg0->unknown_8_;
     for (short var3 = 0; var3 < var2; var3++) {
         var0 = &var1[var3];
-        Struct_ov023_021e1474* var4 = (Struct_ov023_021e1474*)FindItemData_020dedd0(arg1, var0->unknown_8_);
-        var0->unknown_4_ = var4;
+        Struct_ov023_021e1474* var4 = (Struct_ov023_021e1474*)FindItemData_020dedd0(arg1, var0->itemId_8_);
+        var0->pItemData_4_ = var4;
         if (!var4) continue;
 
         int var5 = (unsigned short)((unsigned int)(var4->unknown_c_ << 9) >> 21);

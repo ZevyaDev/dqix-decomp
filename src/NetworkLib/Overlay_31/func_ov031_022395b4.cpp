@@ -2,11 +2,11 @@
 
 struct Struct_ov031_022395b4_2 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short errorCode_2_;
     unsigned char unknown_4_[4];
     unsigned short unknown_8_;
     unsigned char unknown_a_[6];
-    unsigned short unknown_10_;
+    unsigned short remoteConsoleIndex_10_;
 };
 
 struct Struct_ov031_022395b4 {
@@ -32,18 +32,18 @@ extern "C" int func_020d559c(int arg0, unsigned int arg1);
 
 // USA: func_ov031_022395b4
 extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
-    unsigned short var0 = 1 << arg0->unknown_10_;
-    if (arg0->unknown_2_) {
-        SetWirelessError_ov031_022393e4(arg0->unknown_2_);
+    unsigned short var0 = 1 << arg0->remoteConsoleIndex_10_;
+    if (arg0->errorCode_2_) {
+        SetWirelessError_ov031_022393e4(arg0->errorCode_2_);
         SetWirelessState_ov031_02239368(9);
         return;
     }
     unsigned short var1 = arg0->unknown_8_;
     switch (var1) {
     case 7:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildConnectedLogFormat_ov031_0224c34c, arg0->unknown_10_);
+        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildConnectedLogFormat_ov031_0224c34c, arg0->remoteConsoleIndex_10_);
         if (data_ov031_02290d18.unknown_4_->unknown_4c_ && data_ov031_02290d18.unknown_4_->unknown_4c_(arg0) == 0) {
-            int var2 = func_020d559c(0, arg0->unknown_10_);
+            int var2 = func_020d559c(0, arg0->remoteConsoleIndex_10_);
             if (var2 == 2) return;
             SetWirelessError_ov031_022393e4(var2);
             SetWirelessState_ov031_02239368(9);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
         data_ov031_02290d18.unknown_4_->unknown_52_ |= var0;
         break;
     case 9:
-        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildDisconnectedLogFormat_ov031_0224c378, arg0->unknown_10_);
+        if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessChildDisconnectedLogFormat_ov031_0224c378, arg0->remoteConsoleIndex_10_);
         data_ov031_02290d18.unknown_4_->unknown_52_ &= ~var0;
         break;
     case 0:

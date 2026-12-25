@@ -24,8 +24,8 @@ struct Struct_0201f2cc_2 {
 struct Struct_0201f2cc {
     struct Struct_0201ec00 unknown_0_;
     char unknown_8_[0xc - 0x8];
-    struct Struct_0201f2cc_2* unknown_c_;
-    int unknown_10_;
+    struct Struct_0201f2cc_2* pRecords_c_;
+    int entryCount_10_;
 };
 
 extern "C" struct Struct_0201f2cc_2* func_0201f2cc(struct Struct_0201f2cc* arg0, int arg1);

@@ -9,7 +9,7 @@ struct Struct_ov031_02239e68 {
 	unsigned char unknown_0_[0x40];
 	int unknown_40_;
 	unsigned char unknown_44_[0x18];
-	unsigned short unknown_5c_;
+	unsigned short decidedChannel_5c_;
 	unsigned char unknown_5e_[2];
 	unsigned short unknown_60_;
 };
@@ -36,11 +36,11 @@ extern "C" ARM unsigned short func_ov031_02239e68(void) {
 	SetWirelessState_ov031_02239368(1);
 
 	unsigned short var0 = func_ov031_02239ee0(data_ov031_02290d18.pWirelessSession_4_->unknown_60_);
-	data_ov031_02290d18.pWirelessSession_4_->unknown_5c_ = var0;
+	data_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_ = var0;
 
 	if (data_ov031_02290d18.pLogFunction_0_) {
-		data_ov031_02290d18.pLogFunction_0_(0x8000000, &gDecidedChannelLogFormat_ov031_0224c464, data_ov031_02290d18.pWirelessSession_4_->unknown_5c_);
+		data_ov031_02290d18.pLogFunction_0_(0x8000000, &gDecidedChannelLogFormat_ov031_0224c464, data_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_);
 	}
 
-	return data_ov031_02290d18.pWirelessSession_4_->unknown_5c_;
+	return data_ov031_02290d18.pWirelessSession_4_->decidedChannel_5c_;
 }

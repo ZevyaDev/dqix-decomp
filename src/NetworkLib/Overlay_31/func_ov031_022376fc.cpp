@@ -6,8 +6,8 @@
 
 
 struct Struct_ov031_022376fc_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short commandId_0_;
+    unsigned short result_2_;
     unsigned char unknown_4_[4];
     unsigned short unknown_8_;
 };
@@ -25,13 +25,13 @@ extern "C" void func_020c9be0(Struct_ov031_022376fc_2*);
 
 // USA: func_ov031_022376fc
 extern "C" ARM void func_ov031_022376fc(Struct_ov031_022376fc_2* arg0) {
-    if (arg0->unknown_2_) return;
+    if (arg0->result_2_) return;
     Struct_ov031_022376fc* var0 = gUSBConnectorSearch_ov031_02290d0c;
     if (var0->unknown_1b94_) {
-        if (arg0->unknown_0_ == 2) var0->unknown_1b94_ = 2;
+        if (arg0->commandId_0_ == 2) var0->unknown_1b94_ = 2;
         return;
     }
-    if (arg0->unknown_0_ != 0x26) return;
+    if (arg0->commandId_0_ != 0x26) return;
     switch (arg0->unknown_8_) {
     case 5:
         if (var0->unknown_1b96_) func_ov031_022378e4(arg0);
