@@ -140,116 +140,115 @@ extern "C" int RunAllocateZoneFeaturesCommand_0201d01c(Script::Parameter* params
 
 extern "C" int func_0201d044(Script::Parameter* arg0, int arg1)
 {
-    Script::Parameter* var0 = arg0;
-    Struct_020134e0::Struct_02018300 var1;
-    var1.func_0201d424();
-    int var2 = (arg0++)->ToInt();
-    var1.type_4_ = var2;
-    bool var3 = false;
-    if (var1.type_4_ >= 10)
+    Struct_020134e0::Struct_02018300 var0;
+    var0.func_0201d424();
+    int var1 = (arg0++)->ToInt();
+    var0.type_4_ = var1;
+    bool var2 = false;
+    if (var0.type_4_ >= 10)
     {
-        var1.type_4_ -= 10;
-        var3 = true;
+        var0.type_4_ -= 10;
+        var2 = true;
     }
 
-    Vector3fix var4;
-    arg0 = arg0->ToVec3fix(&var4);
-    var1.center_8_.unknown1_0_ = var4;
-    arg0 = arg0->ToVec3fix(&var4);
-    var1.size_14_.unknown1_0_ = var4;
+    Vector3fix var3;
+    arg0 = arg0->ToVec3fix(&var3);
+    var0.center_8_.unknown1_0_ = var3;
+    arg0 = arg0->ToVec3fix(&var3);
+    var0.size_14_.unknown1_0_ = var3;
 
-    if (var3)
+    if (var2)
     {
-        fix32_t var5 = 4096.0f * (arg0++)->ToFloat();
-        var1.angle_22_ = _Z22fix32ReduceAngle0To2Pii(var5);
+        fix32_t var4 = 4096.0f * (arg0++)->ToFloat();
+        var0.angle_22_ = _Z22fix32ReduceAngle0To2Pii(var4);
     }
-    var1.facing_20_ = 4096.0f * (arg0++)->ToFloat();
+    var0.facing_20_ = 4096.0f * (arg0++)->ToFloat();
 
-    fix32_t var6 = var1.size_14_.unknown1_0_.x / 2;
-    fix32_t var7 = var1.size_14_.unknown1_0_.z / 2;
+    fix32_t var5 = var0.size_14_.unknown1_0_.x / 2;
+    fix32_t var6 = var0.size_14_.unknown1_0_.z / 2;
+    fix32_t var7 = FIX32_MULTIPLY(var5, var5);
     fix32_t var8 = FIX32_MULTIPLY(var6, var6);
-    fix32_t var9 = FIX32_MULTIPLY(var7, var7);
-    var1.maxDistanceSq_24_ = var9;
-    var1.maxDistanceSq_24_ = var8 + var9;
+    var0.maxDistanceSq_24_ = var8;
+    var0.maxDistanceSq_24_ = var7 + var8;
 
-    if (var1.type_4_ == 2)
+    if (var0.type_4_ == 2)
     {
-        var1.typeData_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
-        var1.typeData_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
-        var1.typeData_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
+        var0.typeData_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
+        var0.typeData_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
+        var0.typeData_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
     }
-    else if (var1.type_4_ == 3)
+    else if (var0.type_4_ == 3)
     {
-        var1.typeData_2c_.unknown2_0_.unknown_0_ = (arg0++)->ToInt();
+        var0.typeData_2c_.unknown2_0_.unknown_0_ = (arg0++)->ToInt();
     }
-    else if (var1.type_4_ == 4)
+    else if (var0.type_4_ == 4)
     {
-        int var10 = (arg0++)->ToInt();
-        var1.typeData_2c_.unknown3_0_.unknown_1_ = -1;
-        var1.typeData_2c_.unknown3_0_.unknown_0_0_ = var10;
-        var1.typeData_2c_.unknown3_0_.unknown_0_7_ = 0;
-        switch (var1.typeData_2c_.unknown3_0_.unknown_0_0_)
+        int var9 = (arg0++)->ToInt();
+        var0.typeData_2c_.unknown3_0_.unknown_1_ = -1;
+        var0.typeData_2c_.unknown3_0_.unknown_0_0_ = var9;
+        var0.typeData_2c_.unknown3_0_.unknown_0_7_ = 0;
+        switch (var0.typeData_2c_.unknown3_0_.unknown_0_0_)
         {
         case 0:
-            var1.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_.y = 4096.0f * (arg0++)->ToFloat();
-            var1.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_.z = 4096.0f * (arg0++)->ToFloat();
+            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_.y = 4096.0f * (arg0++)->ToFloat();
+            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_.z = 4096.0f * (arg0++)->ToFloat();
             break;
         case 1:
-            arg0 = arg0->ToVec3fix(&var4);
-            var1.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_ = var4;
+            arg0 = arg0->ToVec3fix(&var3);
+            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_ = var3;
             break;
         case 2:
         case 3:
-            arg0 = arg0->ToVec3fix(&var4);
-            var1.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_ = var4;
+            arg0 = arg0->ToVec3fix(&var3);
+            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_ = var3;
             break;
         case 4:
         case 5:
         {
+            Vector3fix var10;
             Vector3fix var11;
-            Vector3fix var12;
+            arg0 = arg0->ToVec3fix(&var10);
             arg0 = arg0->ToVec3fix(&var11);
-            arg0 = arg0->ToVec3fix(&var12);
-            Struct_0201d044 var13;
-            Vector3fix_Subtract(&var12, &var11, &var13.unknown_0_.unknown1_0_);
-            fix32_t var14 = Vector3fix_Length(&var13.unknown_0_.unknown1_0_);
-            Vector3fix_Normalize(&var13.unknown_0_.unknown1_0_, &var13.unknown_0_.unknown1_0_);
-            var13.unknown_c_ = Vector3fix_InnerProduct(&var13.unknown_0_.unknown1_0_, &var11);
-            Vector3fix var15  = { 0, 0, 0 };
-            if (var1.typeData_2c_.unknown3_0_.unknown_0_0_ == 4)
+            Struct_0201d044 var12;
+            Vector3fix_Subtract(&var11, &var10, &var12.unknown_0_.unknown1_0_);
+            fix32_t var13 = Vector3fix_Length(&var12.unknown_0_.unknown1_0_);
+            Vector3fix_Normalize(&var12.unknown_0_.unknown1_0_, &var12.unknown_0_.unknown1_0_);
+            var12.unknown_c_ = Vector3fix_InnerProduct(&var12.unknown_0_.unknown1_0_, &var10);
+            Vector3fix var14  = { 0, 0, 0 };
+            if (var0.typeData_2c_.unknown3_0_.unknown_0_0_ == 4)
             {
-                var15.x = 4096.0f * (arg0++)->ToFloat();
+                var14.x = 4096.0f * (arg0++)->ToFloat();
             }
-            var15.y = 4096.0f * (arg0++)->ToFloat();
-            var15.z = 4096.0f * (arg0++)->ToFloat();
-            Vector3fix var16;
-            arg0 = arg0->ToVec3fix(&var16);
-            var1.typeData_2c_.unknown3_0_.unknown_4_.func_0201d474(var13);
-            var1.typeData_2c_.unknown3_0_.unknown_14_ = var14;
-            var1.typeData_2c_.unknown3_0_.unknown_18_ = var15;
-            var1.typeData_2c_.unknown3_0_.unknown_24_ = var16;
+            var14.y = 4096.0f * (arg0++)->ToFloat();
+            var14.z = 4096.0f * (arg0++)->ToFloat();
+            Vector3fix var15;
+            arg0 = arg0->ToVec3fix(&var15);
+            var0.typeData_2c_.unknown3_0_.unknown_4_.func_0201d474(var12);
+            var0.typeData_2c_.unknown3_0_.unknown_14_ = var13;
+            var0.typeData_2c_.unknown3_0_.unknown_18_ = var14;
+            var0.typeData_2c_.unknown3_0_.unknown_24_ = var15;
             break;
         }
         }
-        var1.typeData_2c_.unknown3_0_.unknown_30_.x = 0;
-        var1.typeData_2c_.unknown3_0_.unknown_30_.y = 0;
-        var1.typeData_2c_.unknown3_0_.unknown_30_.z = 0;
+        var0.typeData_2c_.unknown3_0_.unknown_30_.x = 0;
+        var0.typeData_2c_.unknown3_0_.unknown_30_.y = 0;
+        var0.typeData_2c_.unknown3_0_.unknown_30_.z = 0;
         if (arg1 > 12)
         {
-            arg0 = arg0->ToVec3fix(&var4);
-            var1.typeData_2c_.unknown3_0_.unknown_30_ = var4;
+            arg0 = arg0->ToVec3fix(&var3);
+            var0.typeData_2c_.unknown3_0_.unknown_30_ = var3;
         }
     }
-    else if (var1.type_4_ == 5)
+    else if (var0.type_4_ == 5)
     {
-        var1.typeData_2c_.unknown4_0_.unknown_0_ = (arg0++)->ToInt();
-        var1.typeData_2c_.unknown4_0_.unknown_2_ = (arg0++)->ToInt();
-        var1.typeData_2c_.unknown4_0_.unknown_4_ = 0;
+        var0.typeData_2c_.unknown4_0_.unknown_0_ = (arg0++)->ToInt();
+        var0.typeData_2c_.unknown4_0_.unknown_2_ = (arg0++)->ToInt();
+        var0.typeData_2c_.unknown4_0_.unknown_4_ = 0;
     }
 
-    Struct_020134e0* var17 = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
-    var1.pNext_70_ = NULL;
-    var17->func_0201e710(var1);
+    Struct_020134e0* var16 = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
+    var0.pNext_70_ = NULL;
+    var16->func_0201e710(var0);
     return 1;
 }
 
@@ -371,13 +370,13 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
             {
                 if (arg0->type == 0)
                 {
-                    const char* var2 = (arg0++)->ToString();
+                    const char* var3 = (arg0++)->ToString();
                     var1++;
-                    unsigned short* var3 = FindMapListEntryByShortName_0209998c(var0, var2);
+                    unsigned short* var4 = FindMapListEntryByShortName_0209998c(var0, var3);
 
-                    if (var3 == NULL)
+                    if (var4 == NULL)
                         return 0;
-                    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_4_ = *var3;
+                    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_4_ = *var4;
                 }
                 else
                 {
@@ -388,20 +387,20 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
                 var1++;
                 gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_8_ = (arg0++)->ToInt();
                 var1++;
-                Vector3fix var4;
-                arg0 = arg0->ToVec3fix(&var4);
+                Vector3fix var5;
+                arg0 = arg0->ToVec3fix(&var5);
                 var1 += 3;
-                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_c_[0] = var4;
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_c_[0] = var5;
                 gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_3c_ = 4096.0f * (arg0++)->ToFloat();
                 var1++;
                 gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_3e_ = 4096.0f * (arg0++)->ToFloat();
                 var1++;
 
-                for (int var5 = 1; var5 < 4; var5++)
+                for (int var9 = 1; var9 < 4; var9++)
                 {
-                    arg0 = arg0->ToVec3fix(&var4);
+                    arg0 = arg0->ToVec3fix(&var5);
                     var1 += 3;
-                    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_c_[var5] = var4;
+                    gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown1_0_.unknown_c_[var9] = var5;
                 }
             }
             if (var1 < arg1)
@@ -428,31 +427,31 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_0_0_ = (arg0++)->ToInt();
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_1_ = (arg0++)->ToInt();
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_0_7_ = (arg0++)->ToInt();
-        Vector3fix var6;
-        Vector3fix var7;
-        arg0 = arg0->ToVec3fix(&var6);
-        arg0 = arg0->ToVec3fix(&var7);
-        Struct_0201d044 var8;
-        Vector3fix_Subtract(&var7, &var6, &var8.unknown_0_.unknown1_0_);
-        fix32_t var9 = Vector3fix_Length(&var8.unknown_0_.unknown1_0_);
-        Vector3fix_Normalize(&var8.unknown_0_.unknown1_0_, &var8.unknown_0_.unknown1_0_);
-        var8.unknown_c_ = Vector3fix_InnerProduct(&var8.unknown_0_.unknown1_0_, &var6);
-        Vector3fix var10 = { 0, 0, 0 };
+        Vector3fix var12;
+        Vector3fix var13;
+        arg0 = arg0->ToVec3fix(&var12);
+        arg0 = arg0->ToVec3fix(&var13);
+        Struct_0201d044 var15;
+        Vector3fix_Subtract(&var13, &var12, &var15.unknown_0_.unknown1_0_);
+        fix32_t var16 = Vector3fix_Length(&var15.unknown_0_.unknown1_0_);
+        Vector3fix_Normalize(&var15.unknown_0_.unknown1_0_, &var15.unknown_0_.unknown1_0_);
+        var15.unknown_c_ = Vector3fix_InnerProduct(&var15.unknown_0_.unknown1_0_, &var12);
+        Vector3fix var17 = { 0, 0, 0 };
         if (gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_0_0_ == 4)
         {
-            arg0 = arg0->ToVec3fix(&var10);
+            arg0 = arg0->ToVec3fix(&var17);
         }
         else
         {
-            var10.y = 4096.0f * (arg0++)->ToFloat();
-            var10.z = 4096.0f * (arg0++)->ToFloat();
+            var17.y = 4096.0f * (arg0++)->ToFloat();
+            var17.z = 4096.0f * (arg0++)->ToFloat();
         }
-        Vector3fix var11;
-        arg0 = arg0->ToVec3fix(&var11);
-        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_4_.func_0201d474(var8);
-        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_14_ = var9;
-        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_18_ = var10;
-        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_24_ = var11;
+        Vector3fix var19;
+        arg0 = arg0->ToVec3fix(&var19);
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_4_.func_0201d474(var15);
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_14_ = var16;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_18_ = var17;
+        gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown3_0_.unknown_24_ = var19;
         break;
     }
     case 5:
@@ -474,12 +473,12 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
         {
             if (arg0->type == 0)
             {
-                const char* var12 = (arg0++)->ToString();
-                unsigned short* var13 = FindMapListEntryByShortName_0209998c(var0, var12);
+                const char* var21 = (arg0++)->ToString();
+                unsigned short* var22 = FindMapListEntryByShortName_0209998c(var0, var21);
 
-                if (var13 == NULL)
+                if (var22 == NULL)
                     return 0;
-                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown5_0_.unknown_6_ = *var13;
+                gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown5_0_.unknown_6_ = *var22;
             }
             else
             {
@@ -516,33 +515,33 @@ extern "C" int func_0201d638(Script::Parameter* arg0, int arg1)
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown7_0_.unknown_1_ = (arg0++)->ToInt();
         gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_->typeData_2c_.unknown7_0_.unknown_2_ = (arg0++)->ToInt();
 
-        Struct_020134e0::Struct_02018300* var14 = gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_;
-        switch (var14->typeData_2c_.unknown7_0_.unknown_0_)
+        Struct_020134e0::Struct_02018300* var26 = gZoneFeatureScriptContext_020fdc20.pCurrentFeature_0_;
+        switch (var26->typeData_2c_.unknown7_0_.unknown_0_)
         {
         case 1:
-            var14->typeData_2c_.unknown7_0_.unknown_4_.unknown_0_ = 0;
-            var14->typeData_2c_.unknown7_0_.unknown_4_.unknown_1_ = 0;
-            var14->typeData_2c_.unknown7_0_.unknown_4_.unknown_3_ = 0;
-            var14->typeData_2c_.unknown7_0_.unknown_4_.unknown_4_ = (arg0++)->ToInt();
-            var14->typeData_2c_.unknown7_0_.unknown_4_.unknown_5_ = (arg0++)->ToInt();
-            var14->typeData_2c_.unknown7_0_.unknown_4_.unknown_2_ = (arg0++)->ToInt();
+            var26->typeData_2c_.unknown7_0_.unknown_4_.unknown_0_ = 0;
+            var26->typeData_2c_.unknown7_0_.unknown_4_.unknown_1_ = 0;
+            var26->typeData_2c_.unknown7_0_.unknown_4_.unknown_3_ = 0;
+            var26->typeData_2c_.unknown7_0_.unknown_4_.unknown_4_ = (arg0++)->ToInt();
+            var26->typeData_2c_.unknown7_0_.unknown_4_.unknown_5_ = (arg0++)->ToInt();
+            var26->typeData_2c_.unknown7_0_.unknown_4_.unknown_2_ = (arg0++)->ToInt();
             break;
         case 2:
-            var14->typeData_2c_.unknown7_0_.unknown1_4_.unknown_0_ = 0;
-            var14->typeData_2c_.unknown7_0_.unknown1_4_.unknown_4_ = 0;
-            var14->typeData_2c_.unknown7_0_.unknown1_4_.unknown_8_ = 4096.0f * (arg0++)->ToFloat();
-            var14->typeData_2c_.unknown7_0_.unknown1_4_.unknown_c_ = 4096.0f * (arg0++)->ToFloat();
-            var14->typeData_2c_.unknown7_0_.unknown1_4_.unknown_10_ = 25;
+            var26->typeData_2c_.unknown7_0_.unknown1_4_.unknown_0_ = 0;
+            var26->typeData_2c_.unknown7_0_.unknown1_4_.unknown_4_ = 0;
+            var26->typeData_2c_.unknown7_0_.unknown1_4_.unknown_8_ = 4096.0f * (arg0++)->ToFloat();
+            var26->typeData_2c_.unknown7_0_.unknown1_4_.unknown_c_ = 4096.0f * (arg0++)->ToFloat();
+            var26->typeData_2c_.unknown7_0_.unknown1_4_.unknown_10_ = 25;
             break;
         case 3:
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_0_ = 0;
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_1_ = 0;
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_4_ = 4096 * 9 / 20;
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_8_ = 4096.0f * (arg0++)->ToFloat();
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_c_ = 4096.0f * (arg0++)->ToFloat();
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_10_ = 4096.0f * (arg0++)->ToFloat();
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_8_ = 4096 * 9 / 20;
-            var14->typeData_2c_.unknown7_0_.unknown2_4_.unknown_10_ = -4096 / 10;
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_0_ = 0;
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_1_ = 0;
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_4_ = 4096 * 9 / 20;
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_8_ = 4096.0f * (arg0++)->ToFloat();
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_c_ = 4096.0f * (arg0++)->ToFloat();
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_10_ = 4096.0f * (arg0++)->ToFloat();
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_8_ = 4096 * 9 / 20;
+            var26->typeData_2c_.unknown7_0_.unknown2_4_.unknown_10_ = -4096 / 10;
             break;
         }
         break;
