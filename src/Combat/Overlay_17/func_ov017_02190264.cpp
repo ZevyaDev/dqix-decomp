@@ -39,7 +39,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char*, unsigned int);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
 extern "C" void StopGesture_020531f0(GameObject*);
-extern "C" void func_020545ac(short*);
+extern "C" void ClearModelMemoryMemberIndex_020545ac(short*);
 extern "C" int GetRequestedMovie_020115a8(GameState_02000c9c_12*);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
@@ -87,7 +87,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
         if (IsPerformingGesture_020535c8((signed char*)partyMemberBase)) StopGesture_020531f0(partyMemberBase);
         strcpy(gameResources->unknown_435c_[memberIndex], (char*)partyMemberBase->baseStats_);
         short* modelMemory = ((Struct_ov017_02190264*)partyMemberBase)->pModelMemory_154_;
-        if (modelMemory) func_020545ac(modelMemory);
+        if (modelMemory) ClearModelMemoryMemberIndex_020545ac(modelMemory);
         if (!GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState)) {
             Struct_0200f3a4_7* memberData = func_02053c6c((unsigned char*)partyMemberBase);
             if (memberData) InitPartyMemberData_02082828(memberData);

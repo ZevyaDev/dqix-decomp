@@ -22,10 +22,10 @@ struct Struct_ov000_02179a70_3 {
     int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x88 - 0x50];
-    char unknown_68_[0x488 - 0x88];
+    char nameText_68_[0x488 - 0x88];
 #else
     char unknown1_50_[0x68 - 0x50];
-    char unknown_68_[0x448 - 0x68];
+    char nameText_68_[0x448 - 0x68];
 #endif
 };
 
@@ -33,47 +33,47 @@ extern "C" int GetHPLevel_ov000_02170c7c(struct Struct_ov000_02179a70_3* panel);
 
 struct Struct_ov000_02179a70 {
     char unknown_0_[0x74];
-    signed char unknown_74_[4];
-    signed char unknown_78_;
+    signed char allyTargetIndices_74_[4];
+    signed char allyTargetCount_78_;
     char unknown_79_[0xb8 - 0x79];
-    char unknown_b8_[0x958 - 0xb8];
-    struct Struct_ov000_02179a70_3 unknown_958_[1];
+    char stringList_b8_[0x958 - 0xb8];
+    struct Struct_ov000_02179a70_3 panels_958_[1];
 };
 
 struct Struct_ov000_02179a70_2 {
     char unknown_0_[0x21];
-    signed char unknown_21_;
+    signed char allyTargetRow_21_;
 };
 
-// USA: func_ov000_02179a70
-extern "C" ARM void func_ov000_02179a70(struct Struct_ov000_02179a70* arg0, struct Struct_ov000_02179a70_2* arg1, int arg2, char* arg3) {
-    if (arg1 == NULL) return;
+// USA: BuildPanelAllyTargetMenuText_ov000_02179a70
+extern "C" ARM void BuildPanelAllyTargetMenuText_ov000_02179a70(struct Struct_ov000_02179a70* battleUI, struct Struct_ov000_02179a70_2* panel, int panelCount, char* text) {
+    if (panel == NULL) return;
 
-    signed char var0 = arg1->unknown_21_;
-    int var1 = 0;
+    signed char allyTargetRow = panel->allyTargetRow_21_;
+    int entryCount = 0;
 
-    if (HasCursorFrame_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg3, var0, 8, 5, 5, 5);
+    if (HasCursorFrame_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(text, allyTargetRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg3, var0);
+    AppendCursorTag_02041ea4(text, allyTargetRow);
 
-    struct Struct_ov000_02179a70_3* var2;
-    for (int var3 = 0; var3 < arg0->unknown_78_; var3++) {
-        var2 = &arg0->unknown_958_[arg0->unknown_74_[var3]];
-        if (var2->memberIndex_4c_ >= 0) {
-            if (var1 != 0) {
-                AppendText_02042058(arg3, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0)));
+    struct Struct_ov000_02179a70_3* targetPanel;
+    for (int i = 0; i < battleUI->allyTargetCount_78_; i++) {
+        targetPanel = &battleUI->panels_958_[battleUI->allyTargetIndices_74_[i]];
+        if (targetPanel->memberIndex_4c_ >= 0) {
+            if (entryCount != 0) {
+                AppendText_02042058(text, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
             }
-            AppendHPColorTag_02041dd0(arg3, GetHPLevel_ov000_02170c7c(var2));
+            AppendHPColorTag_02041dd0(text, GetHPLevel_ov000_02170c7c(targetPanel));
 #if defined(jpn)
-            char var4[0x20];
+            char memberName[0x20];
 #else
-            char var4[0x80];
+            char memberName[0x80];
 #endif
-            __clear(var4, sizeof(var4));
-            func_0203c248(var2->unknown_68_, (int)var4);
-            AppendMenuEntry_02041b70(arg3, var1, var4);
-            var1++;
+            __clear(memberName, sizeof(memberName));
+            func_0203c248(targetPanel->nameText_68_, (int)memberName);
+            AppendMenuEntry_02041b70(text, entryCount, memberName);
+            entryCount++;
         }
     }
 }

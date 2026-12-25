@@ -68,7 +68,7 @@ extern "C" void func_02046608(struct MessageWindow_020465c0* arg0, int arg1, voi
 extern "C" void func_02046608(struct MessageWindow_020465c0* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 #endif
 extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char* window, short characterSpacing, unsigned short lineSpacing);
-extern "C" void func_02021410(struct Struct_02021410* arg0, int arg1, int arg2);
+extern "C" void SetSubScreenFadeInPending_02021410(struct Struct_02021410* subScreenDisplay, int arg1, int delay);
 extern "C" void SetSubScreenFadeInHeld_020213fc(struct Struct_020213fc* subScreenDisplay, int isHeld);
 
 extern struct Struct_ov004_02170138 data_ov004_02170138;
@@ -131,7 +131,7 @@ extern "C" ARM int ShowStorySoFar_ov004_0216aaec(void* menu) {
     }
 
     struct Struct_02021410* subScreenDisplay = (struct Struct_02021410*)GetGameResources()->unknown_ptr_36d0;
-    func_02021410(subScreenDisplay, 1, 0);
+    SetSubScreenFadeInPending_02021410(subScreenDisplay, 1, 0);
     SetSubScreenFadeInHeld_020213fc((struct Struct_020213fc*)subScreenDisplay, 0);
     return 0;
 }

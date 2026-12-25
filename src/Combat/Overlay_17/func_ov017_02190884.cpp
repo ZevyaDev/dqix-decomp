@@ -83,7 +83,7 @@ extern "C" void SetRemoteLeaderFlag_020340e4(unsigned char* object);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 extern "C" void SetFollowLineIndex_0203986c(unsigned char*, int);
 extern "C" void SetPartyLeaderObjectIndex_02039880(unsigned char*, int);
-extern "C" void func_020398a4(unsigned char* arg0);
+extern "C" void ResumePartyMemberFollowing_020398a4(unsigned char* partyMember);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834* object, int angle);
 extern "C" void SetPartyMemberPanelRedrawMask_0202006c(unsigned char* subScreenDisplay, int memberIndex);
 
@@ -294,7 +294,7 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
         partyMember->maxMoveSpeed_b4_ = 0x189;
         SetPartyLeaderObjectIndex_02039880((unsigned char*)partyMember, partyOrder[0]);
         if (resumeFollowing != 0) {
-            func_020398a4((unsigned char*)partyMember);
+            ResumePartyMemberFollowing_020398a4((unsigned char*)partyMember);
         }
         if (eventTask->isRunning_3_ != 0) {
             if (var43 != 0) {
@@ -338,7 +338,7 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
             SetPartyLeaderObjectIndex_02039880((unsigned char*)extraFollower, partyOrder[0]);
             extraFollower->obj3D_0_.EnableFlag(0x80);
             if (resumeFollowing != 0) {
-                func_020398a4((unsigned char*)extraFollower);
+                ResumePartyMemberFollowing_020398a4((unsigned char*)extraFollower);
             }
         }
     }

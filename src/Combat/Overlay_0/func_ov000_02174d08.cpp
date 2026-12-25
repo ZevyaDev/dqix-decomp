@@ -26,7 +26,7 @@ extern struct Struct_ov000_02184288 data_ov000_02184288;
 
 extern "C" void OpenPartyCommandMenu_ov000_02177184(void* battleUI, void* panel, int panelCount, int enemyTargetCount);
 extern "C" void ClearPanelCommand_ov000_0217f518(void* panel);
-extern "C" void func_ov000_0217636c(void* arg0, int arg1);
+extern "C" void OpenPanelCommandMenuWindow_ov000_0217636c(void* panel, int arg1);
 
 struct Struct_ov000_02174d08 {
     char unknown_0_[0x118];
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov000_02174d08(void* arg0) {
     int var3 = (((struct Struct_ov000_02174d08*)arg0)->unknown_118_ == 2) ? 1 : 0;
     ClearPanelCommand_ov000_0217f518(var2);
     if (*(int*)((char*)var2 + 0x38) != 0) {
-        func_ov000_0217636c(var2, var3);
+        OpenPanelCommandMenuWindow_ov000_0217636c(var2, var3);
     }
     unsigned short var4 = *(unsigned short*)((char*)arg0 + Enum_ov000_02174d08_7538);
     var4 &= ~4;

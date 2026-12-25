@@ -12,7 +12,7 @@ struct Struct_ov000_02170ffc_2 {
 #else
     char unknown1_0_[0x94c];
 #endif
-    int unknown_94c_;
+    int tactic_94c_;
 };
 
 struct Struct_0201099c_3;
@@ -49,39 +49,39 @@ extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov0
 extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170ffc* panel, char* statusText);
 #endif
 
-// USA: func_ov000_02170ffc
-extern "C" ARM void func_ov000_02170ffc(struct Struct_ov000_02170ffc* arg0) {
+// USA: SetPanelTacticOrStatusText_ov000_02170ffc
+extern "C" ARM void SetPanelTacticOrStatusText_ov000_02170ffc(struct Struct_ov000_02170ffc* panel) {
 #if !defined(jpn)
-    char var0[0x80];
+    char statusText[0x80];
 #endif
-    if (arg0->flags_24_ & 2) {
+    if (panel->flags_24_ & 2) {
         return;
     }
-    if (arg0->isInParty_87_ == 0) {
+    if (panel->isInParty_87_ == 0) {
         return;
     }
-    if (IsPanelMemberIncapacitated_ov000_021719f8((int*)arg0)) {
+    if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) {
 #if defined(jpn)
-        int var1 = PickIncapacitatedPanelStatusText_ov000_02171a74(arg0);
-        struct Struct_0201099c_3* var2 = arg0->pStringList_4_;
-        if (var2 != NULL && var1 >= 0) {
-            SetSpriteText_0203c108(&arg0->commandText_50_, (char*)((int)((StringList*)(var2))->GetString(var1)));
+        int statusStringIndex = PickIncapacitatedPanelStatusText_ov000_02171a74(panel);
+        struct Struct_0201099c_3* stringList = panel->pStringList_4_;
+        if (stringList != NULL && statusStringIndex >= 0) {
+            SetSpriteText_0203c108(&panel->commandText_50_, (char*)((int)((StringList*)(stringList))->GetString(statusStringIndex)));
             return;
         }
 #else
-        __clear(var0, sizeof(var0));
-        if (PickIncapacitatedPanelStatusText_ov000_02171a74(arg0, var0) >= 0) {
-            SetSpriteText_0203c108(&arg0->commandText_50_, var0);
+        __clear(statusText, sizeof(statusText));
+        if (PickIncapacitatedPanelStatusText_ov000_02171a74(panel, statusText) >= 0) {
+            SetSpriteText_0203c108(&panel->commandText_50_, statusText);
             return;
         }
 #endif
     }
-    short var3 = 0x753e;
-    GameObject* var4 = GameState::GetInstance()->GetPartyMemberByIndex(arg0->memberIndex_4c_);
-    if (var4 == NULL) {
+    short stringId = 0x753e;
+    GameObject* partyMember = GameState::GetInstance()->GetPartyMemberByIndex(panel->memberIndex_4c_);
+    if (partyMember == NULL) {
         return;
     }
-    struct Struct_ov000_02170ffc_2* var5 = func_02053c6c((unsigned char*)var4);
-    var3 += (signed char)var5->unknown_94c_;
-    SetSpriteText_0203c108(&arg0->commandText_50_, (char*)((int)((StringList*)(arg0->pStringList_4_))->GetString(var3)));
+    struct Struct_ov000_02170ffc_2* memberData = func_02053c6c((unsigned char*)partyMember);
+    stringId += (signed char)memberData->tactic_94c_;
+    SetSpriteText_0203c108(&panel->commandText_50_, (char*)((int)((StringList*)(panel->pStringList_4_))->GetString(stringId)));
 }

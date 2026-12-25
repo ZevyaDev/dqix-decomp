@@ -3,7 +3,7 @@
 #include "Graphics/TextureArena.h"
 #include "NitroSDK/VRAMAllocation.h"
 
-extern "C" int func_0204027c(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int AcquireNPCSpriteSlot_0204027c(void* spriteCache, int name, int allocator, int fileData, int arg4);
 
 
 struct NPCSpriteCache_02040468;
@@ -37,9 +37,9 @@ extern "C" ARM void LoadNPCSprite_0203f02c(struct Struct_0203d028_14* sprite, in
 
     int slotIndex;
     if (fileData) {
-        slotIndex = func_0204027c(sprite->pSpriteCache_0_, spriteFileName, allocator, fileData, fileSize);
+        slotIndex = AcquireNPCSpriteSlot_0204027c(sprite->pSpriteCache_0_, spriteFileName, allocator, fileData, fileSize);
     } else {
-        slotIndex = func_0204027c(sprite->pSpriteCache_0_, spriteFileName, allocator, 0, 0);
+        slotIndex = AcquireNPCSpriteSlot_0204027c(sprite->pSpriteCache_0_, spriteFileName, allocator, 0, 0);
     }
     sprite->slotIndex_28_ = slotIndex;
 

@@ -115,7 +115,7 @@ extern "C" int GetNPCData_02040528(int* npc);
 extern "C" void func_0203cedc(struct Struct_0203ca24* arg0, int arg1, int arg2);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
-extern "C" Struct_0203d028_12* func_0209854c(struct Struct_0203d028_12* arg0, int arg1);
+extern "C" Struct_0203d028_12* FindGuestRecordByNPCId_0209854c(struct Struct_0203d028_12* questersRest, int npcId);
 extern "C" void ResetBattleRecordsTask_ov017_021a967c(QueueNode_0201bdac* node, int protagonistObjectIndex);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" int GetChapterFileLetter_ov017_0218d2c4(int storyChapter);
@@ -225,7 +225,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
             Queue_0201bdac_2* queueForBattleRecords;
             QueueNode_0201bdac* node = (QueueNode_0201bdac*)resources->unknown_ptr_array_3afc[0x22];
             queueForBattleRecords = (Queue_0201bdac_2*)resources->unknown_ptr_array_36fc[0];
-            Struct_0203d028_12* guest = func_0209854c((Struct_0203d028_12*)((char*)zone + Enum_ov017_021b8e8c_2112), *(unsigned short*)npcData);
+            Struct_0203d028_12* guest = FindGuestRecordByNPCId_0209854c((Struct_0203d028_12*)((char*)zone + Enum_ov017_021b8e8c_2112), *(unsigned short*)npcData);
             ResetBattleRecordsTask_ov017_021a967c(node, -1);
             *(Struct_0203d028_12**)((char*)node + 0x54) = guest;
             AppendToQueue_020469b4(queueForBattleRecords, node);

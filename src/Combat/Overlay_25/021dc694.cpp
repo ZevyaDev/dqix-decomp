@@ -13,11 +13,11 @@ enum { Enum_ov025_021dc694_680 = 0x2a8, Enum_ov025_021dc694_332 = 0x14c, Enum_ov
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void ResetBACTResources_ov025_021e88d8(void* bactResources);
-extern "C" void func_ov025_021e8a40(char* arg0, int arg1, int arg2);
-extern "C" void func_ov025_021e8a4c(char* arg0, int arg1);
+extern "C" void SetBACTBaseAllocatorAndTextureArena_ov025_021e8a40(char* bactResources, int allocator, int textureArena);
+extern "C" void SetBACTBattle_ov025_021e8a4c(char* bactResources, int battle);
 extern "C" void StartBACTEntry_ov025_021e8d20(void* bactResources, int entry);
 extern "C" void StageBattleAction_ov025_021db8d8(void* battleScene);
-extern "C" void* func_ov000_02169a58(char* arg0, int arg1);
+extern "C" void* FindBACTEntryById_ov000_02169a58(char* bactEntry, int entryId);
 
 struct Struct_02013fb4;
 extern "C" ARM void ParseBACTData_ov000_0216d1c4(int allocator, struct Struct_02013fb4* bactData, int bactSize, int* outFirstEntry);
@@ -62,8 +62,8 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
             ParseBACTData_ov000_0216d1c4((int)(sceneBytes + 0x30), (struct Struct_02013fb4*)scriptData, scriptSize, &bactEntry);
             if (bactEntry != 0) {
                 ResetBACTResources_ov025_021e88d8(sceneBytes + Enum_ov025_021dc694_680);
-                func_ov025_021e8a40(sceneBytes + Enum_ov025_021dc694_680, (int)(sceneBytes + 0x30), (int)(sceneBytes + Enum_ov025_021dc694_332));
-                func_ov025_021e8a4c(sceneBytes + Enum_ov025_021dc694_680, *(int*)(sceneBytes + Enum_ov025_021dc694_668));
+                SetBACTBaseAllocatorAndTextureArena_ov025_021e8a40(sceneBytes + Enum_ov025_021dc694_680, (int)(sceneBytes + 0x30), (int)(sceneBytes + Enum_ov025_021dc694_332));
+                SetBACTBattle_ov025_021e8a4c(sceneBytes + Enum_ov025_021dc694_680, *(int*)(sceneBytes + Enum_ov025_021dc694_668));
                 StartBACTEntry_ov025_021e8d20(sceneBytes + Enum_ov025_021dc694_680, bactEntry);
                 StageBattleAction_ov025_021db8d8(sceneBytes);
             }
@@ -78,11 +78,11 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
             entryId = 0x158;
         }
         char* firstBACTEntry = *(char**)(sceneBytes + Enum_ov025_021dc694_22308);
-        int fallbackEntry = (int)func_ov000_02169a58(firstBACTEntry, entryId);
+        int fallbackEntry = (int)FindBACTEntryById_ov000_02169a58(firstBACTEntry, entryId);
         if (fallbackEntry != 0) {
             ResetBACTResources_ov025_021e88d8(sceneBytes + Enum_ov025_021dc694_680);
-            func_ov025_021e8a40(sceneBytes + Enum_ov025_021dc694_680, (int)(sceneBytes + 0x30), (int)(sceneBytes + Enum_ov025_021dc694_332));
-            func_ov025_021e8a4c(sceneBytes + Enum_ov025_021dc694_680, *(int*)(sceneBytes + Enum_ov025_021dc694_668));
+            SetBACTBaseAllocatorAndTextureArena_ov025_021e8a40(sceneBytes + Enum_ov025_021dc694_680, (int)(sceneBytes + 0x30), (int)(sceneBytes + Enum_ov025_021dc694_332));
+            SetBACTBattle_ov025_021e8a4c(sceneBytes + Enum_ov025_021dc694_680, *(int*)(sceneBytes + Enum_ov025_021dc694_668));
             StartBACTEntry_ov025_021e8d20(sceneBytes + Enum_ov025_021dc694_680, fallbackEntry);
             StageBattleAction_ov025_021db8d8(sceneBytes);
         } else {

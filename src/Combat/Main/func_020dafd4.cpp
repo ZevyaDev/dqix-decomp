@@ -48,27 +48,27 @@ struct Struct_020dafd4_4 {
     Struct_020dafd4_2 slimes_70_[3];
 };
 
-// USA: func_020dafd4
-extern "C" ARM void func_020dafd4(Struct_020dafd4_4* arg0) {
-    arg0->allocator_0_.ResetAllocatorPointer();
-    arg0->pCharacterData_40_ = 0;
-    arg0->characterDataSize_44_ = 0;
-    arg0->pPaletteData_48_ = 0;
-    arg0->paletteDataSize_4c_ = 0;
-    arg0->unknown_3c_ = 0;
-    arg0->savedMainScreenLayers_5c_ = 0;
-    arg0->savedSubScreenLayers_60_ = 0;
-    arg0->targetBrightness_66_ = 0;
-    arg0->unknown_6c_ = 1;
-    arg0->unknown_54_ = 0;
-    for (int var0 = 0; var0 < 3; var0++) {
-        Struct_020dafd4_2* var1 = &arg0->slimes_70_[var0];
-        InitLoadingSlime_020dde3c((Struct_020dafd4_3*)var1);
-        SetLoadingSlimeAppearFrame_020dde90(var1, gLoadingSlimeAppearFrames_020ee688[var0]);
-        SetLoadingSlimeDisappearFrame_020dde98(var1, gLoadingSlimeDisappearFrames_020ee68b[var0]);
-        SetLoadingSlimePosition_020dde84((char*)var1, (var0 * 0x12 + 0xbc) & 0xff, 0xa4);
-        SetLoadingSlimeGrowthStep_020ddff4(var1, (int)(((long long)(var0 << 12) * 0x28 + 0x800) >> 12) + 0x85 + 0x300);
+// USA: InitLoadingIndicator_020dafd4
+extern "C" ARM void InitLoadingIndicator_020dafd4(Struct_020dafd4_4* indicator) {
+    indicator->allocator_0_.ResetAllocatorPointer();
+    indicator->pCharacterData_40_ = 0;
+    indicator->characterDataSize_44_ = 0;
+    indicator->pPaletteData_48_ = 0;
+    indicator->paletteDataSize_4c_ = 0;
+    indicator->unknown_3c_ = 0;
+    indicator->savedMainScreenLayers_5c_ = 0;
+    indicator->savedSubScreenLayers_60_ = 0;
+    indicator->targetBrightness_66_ = 0;
+    indicator->unknown_6c_ = 1;
+    indicator->unknown_54_ = 0;
+    for (int i = 0; i < 3; i++) {
+        Struct_020dafd4_2* slime = &indicator->slimes_70_[i];
+        InitLoadingSlime_020dde3c((Struct_020dafd4_3*)slime);
+        SetLoadingSlimeAppearFrame_020dde90(slime, gLoadingSlimeAppearFrames_020ee688[i]);
+        SetLoadingSlimeDisappearFrame_020dde98(slime, gLoadingSlimeDisappearFrames_020ee68b[i]);
+        SetLoadingSlimePosition_020dde84((char*)slime, (i * 0x12 + 0xbc) & 0xff, 0xa4);
+        SetLoadingSlimeGrowthStep_020ddff4(slime, (int)(((long long)(i << 12) * 0x28 + 0x800) >> 12) + 0x85 + 0x300);
     }
-    arg0->animationFrame_6e_ = 0;
-    ResetLoadingIndicatorState_020db0c4((Struct_020dafd4*)arg0);
+    indicator->animationFrame_6e_ = 0;
+    ResetLoadingIndicatorState_020db0c4((Struct_020dafd4*)indicator);
 }

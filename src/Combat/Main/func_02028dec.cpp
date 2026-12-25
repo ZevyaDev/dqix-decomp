@@ -11,8 +11,8 @@ extern "C" void func_02028f54();
 
 extern unsigned char gScreenBitmapPalette_020e7390[0x20];
 
-// USA: func_02028dec
-extern "C" ARM void func_02028dec(int arg0) {
+// USA: InitGlyphBitmapScreen_02028dec
+extern "C" ARM void InitGlyphBitmapScreen_02028dec(int arg0) {
     if (glyphBitmapContext.pBitmap_0_ == NULL) {
         return;
     }

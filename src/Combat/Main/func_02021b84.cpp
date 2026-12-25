@@ -32,7 +32,7 @@ extern "C" void FadeOutSubScreen_02021428(void* subScreenDisplay, int duration);
 
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
 extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
-extern "C" void func_0203bd78(char* arg0);
+extern "C" void ResetOAMManagerSpriteText_0203bd78(char* oamManager);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
@@ -141,7 +141,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
         allocator->Reset();
         ResetBGVRAMManager_0203b66c(bgVRAMManager);
-        func_0203bd78(oamManager);
+        ResetOAMManagerSpriteText_0203bd78(oamManager);
         ResetOAMManager_0203bd24(oamManager);
         FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, 0);
         FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 1, 0);

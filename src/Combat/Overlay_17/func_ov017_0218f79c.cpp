@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int RequestCombatantStatusLooks_ov017_02191fec(void* gameResources, int combatantIndex);
-extern "C" void func_ov017_0218f80c(void* arg0, int arg1);
+extern "C" void StagePartyMemberTextures_ov017_0218f80c(void* gameResources, int memberIndex);
 
 // USA: StageAllPartyMemberTextures_ov017_0218f79c
 extern "C" ARM void StageAllPartyMemberTextures_ov017_0218f79c(void* gameResources) {
@@ -12,7 +12,7 @@ extern "C" ARM void StageAllPartyMemberTextures_ov017_0218f79c(void* gameResourc
 		if (gameState->GetGameObjectByIndex(i) != NULL) {
 			int isTintAllowed = RequestCombatantStatusLooks_ov017_02191fec(gameResources, i) ? 1 : 0;
 			if (isTintAllowed) {
-				func_ov017_0218f80c(gameResources, i);
+				StagePartyMemberTextures_ov017_0218f80c(gameResources, i);
 			}
 		}
 	}

@@ -14,7 +14,7 @@ extern "C" void GetMenuLayoutTextOffset_02080828(void* menuLayout, int textId, s
 extern "C" void SetMenuLayoutTextOffset_02080854(void* menuLayout, int textId, int x, int y);
 
 struct Struct_020809a0;
-extern "C" ARM void func_020809a0(struct Struct_020809a0* arg0, int arg1, short arg2, short arg3);
+extern "C" ARM void SetMenuLayoutTextSize_020809a0(struct Struct_020809a0* menuLayout, int textId, short width, short height);
 
 // USA: SetNameTextSizes_ov003_02160794
 extern "C" ARM void SetNameTextSizes_ov003_02160794(void* pattyMenu) {
@@ -37,7 +37,7 @@ extern "C" ARM void SetNameTextSizes_ov003_02160794(void* pattyMenu) {
             short x, y;
             GetMenuLayoutTextOffset_02080828(menuLayout, textId, &x, &y);
             SetMenuLayoutTextOffset_02080854(menuLayout, textId, x, y);
-            func_020809a0((struct Struct_020809a0*)menuLayout, textId, 0xd0, 0xa);
+            SetMenuLayoutTextSize_020809a0((struct Struct_020809a0*)menuLayout, textId, 0xd0, 0xa);
             textId = (short)(textId + 1);
         }
     }

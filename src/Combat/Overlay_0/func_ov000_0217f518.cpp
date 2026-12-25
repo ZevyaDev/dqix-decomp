@@ -13,7 +13,7 @@ extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(void* panel, char
 #endif
 struct Struct_0203c108_3;
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
-extern "C" void func_ov000_02170ffc(void* arg0);
+extern "C" void SetPanelTacticOrStatusText_ov000_02170ffc(void* panel);
 
 // USA: ClearPanelCommand_ov000_0217f518
 extern "C" ARM void ClearPanelCommand_ov000_0217f518(char* panel) {
@@ -54,5 +54,5 @@ extern "C" ARM void ClearPanelCommand_ov000_0217f518(char* panel) {
 #endif
         *(unsigned char*)(panel + 0x10) = 0x64;
     }
-    func_ov000_02170ffc(panel);
+    SetPanelTacticOrStatusText_ov000_02170ffc(panel);
 }

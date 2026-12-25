@@ -20,7 +20,7 @@ extern "C" int func_ov025_021eb148(void*, short, int, unsigned char);
 extern "C" void* GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
-extern "C" void func_ov025_021ed124(unsigned char* arg0);
+extern "C" void ResetBattleMessageQueue_ov025_021ed124(unsigned char* messageQueue);
 extern "C" void ClearResultDisplays_ov025_021ebab4(char* resultDisplays);
 extern "C" void SetBattleMessageQueueStrings_ov025_021ed31c(char*, int);
 extern "C" void SetBattleMessageQueueItemName_ov025_021ed324(void* messageQueue, const char* itemName);
@@ -233,7 +233,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     data_ov025_021ef9a8[3] = 0;
     data_ov025_021ef9a8[4] = 0;
     data_ov025_021ef9a8[5] = 0;
-    func_ov025_021ed124((unsigned char*)(bactResources + 0x5e8));
+    ResetBattleMessageQueue_ov025_021ed124((unsigned char*)(bactResources + 0x5e8));
     ClearResultDisplays_ov025_021ebab4(bactResources + 0x22c);
     *(char**)(bactResources + 0x538) = bactResources + 0x5e8;
     *(int*)(bactResources + 0x540) = 0;

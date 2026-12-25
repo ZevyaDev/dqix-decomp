@@ -21,8 +21,8 @@ struct Struct_020a8fd0_3 {
     struct Struct_020a9304 unknown_10_;
     unsigned int rewardExp_28_;
     unsigned int rewardGold_2c_;
-    unsigned char unknown_30_;
-    unsigned char unknown_31_;
+    unsigned char dropRateIndex_30_;
+    unsigned char dropRateIndex_31_;
     struct Struct_020a9304_2 actionIds_32_;
 };
 
@@ -32,7 +32,7 @@ typedef int (*Type_020a8fd0)(void*);
 extern "C" int func_020a8f60(struct Struct_020a8e9c* arg0);
 extern "C" int func_020a8f70(struct Struct_020a8f70* arg0, Type_020a8f70 arg1);
 extern "C" void* func_020a9288(struct Struct_020a8fd0_2* arg0, int arg1, Type_020a8fd0 arg2);
-extern "C" struct Struct_020a8fd0_3* func_020a9304(struct Struct_020a8fd0_3* arg0, struct Struct_020a8fd0_3* arg1);
+extern "C" struct Struct_020a8fd0_3* CopyMonsterBattleDataOverride_020a9304(struct Struct_020a8fd0_3* outBattleDataOverride, struct Struct_020a8fd0_3* battleDataOverride);
 extern "C" unsigned short func_020a8e80(struct Struct_020a8e80* arg0);
 
 struct Struct_020a8fd0 {
@@ -45,8 +45,8 @@ struct Struct_020a8fd0 {
 
 static inline void inline_020a8fd0(struct Struct_020a8fd0_3* arg0, struct Struct_020a8fd0_3* arg1) {
     struct Struct_020a8fd0_3 var0 = *arg0;
-    func_020a9304(arg0, arg1);
-    func_020a9304(arg1, &var0);
+    CopyMonsterBattleDataOverride_020a9304(arg0, arg1);
+    CopyMonsterBattleDataOverride_020a9304(arg1, &var0);
 }
 
 // USA: func_020a8fd0
@@ -126,8 +126,8 @@ extern "C" ARM void func_020a8fd0(struct Struct_020a8fd0* arg0, SafeAllocator* a
             if (var10->monsterId_0_ > var13->monsterId_0_) {
                 var12 = var15;
                 struct Struct_020a8fd0_3 var18 = *var13;
-                func_020a9304(var13, var10);
-                func_020a9304(var10, &var18);
+                CopyMonsterBattleDataOverride_020a9304(var13, var10);
+                CopyMonsterBattleDataOverride_020a9304(var10, &var18);
             }
             var13 = var10;
         }

@@ -36,7 +36,7 @@ extern "C" unsigned int func_ov029_021d8ffc(void* arg0, void* arg1, int arg2);
 void PopulateOv33BackgroundLoader(void* buffer, unsigned int size, int count);
 extern "C" void InitVRAMStaging_020dc034();
 extern "C" Struct_02000c9c_18* func_020daf90();
-extern "C" void func_020dafd4();
+extern "C" void InitLoadingIndicator_020dafd4();
 extern "C" void LoadLoadingIndicatorGraphics_020db0f0(Struct_02000c9c_18* indicator);
 extern "C" void StartLoadingIndicatorAlarm_020db228(void* indicator);
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
@@ -56,7 +56,7 @@ extern "C" void ClearErrorScreenRequest_0201155c(Struct_02000c9c_11* gameState);
 extern "C" void* func_02012db0(AllocatorUnion* arg0, unsigned int arg1);
 extern "C" void func_02012dbc(AllocatorUnion* arg0, void* arg1, int arg2);
 extern "C" void InitParty_0208660c(char* party);
-extern "C" void func_02099cb8(char* arg0);
+extern "C" void LoadCharacterPalettes_02099cb8(char* characterPalettes);
 extern "C" int GetRequestedMovie_020115a8(GameState_02000c9c_12* gameState);
 extern "C" void SetRequestedMovie_020115b4(Struct_02000c9c_13* gameState, unsigned char movie);
 extern "C" void ClearRequestedMovie_020115c0(Struct_02000c9c_14* gameState);
@@ -243,7 +243,7 @@ extern "C" ARM void main() {
     LoadOverlay_020a1940(&OVERLAY_32_ID);
     InitVRAMStaging_020dc034();
     Struct_02000c9c_18* var2 = func_020daf90();
-    func_020dafd4();
+    InitLoadingIndicator_020dafd4();
     LoadLoadingIndicatorGraphics_020db0f0(var2);
     StartLoadingIndicatorAlarm_020db228(var2);
     InitMusicManager_0209c174((MusicManager_02000c9c_16*)gMusicManager_02109bf4);
@@ -270,7 +270,7 @@ extern "C" ARM void main() {
         if (GetTitleState_0201201c(var0) != 5) {
             InitParty_0208660c(var1);
         }
-        func_02099cb8(var4);
+        LoadCharacterPalettes_02099cb8(var4);
 
         bool var5 = false;
         if (GetTitleState_0201201c(var0) != 5) {

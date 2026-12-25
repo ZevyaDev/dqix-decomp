@@ -102,7 +102,7 @@ struct Struct_ov025_021e0638_10 {
 };
 
 extern "C" int CollectCombatantEntries_ov025_021e1048(void* battle, void* combatants);
-extern "C" void func_ov025_021e20ec(void* arg0, SafeAllocator* arg1);
+extern "C" void AllocatePathfinderNodes_ov025_021e20ec(void* pathfinder, SafeAllocator* allocator);
 extern "C" int func_ov025_021e2148(void* arg0, int arg1, int arg2, void* arg3, int arg4);
 extern "C" void func_ov025_021e120c(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" void func_020c9be0(void);
@@ -186,7 +186,7 @@ extern "C" ARM void PlanCombatantPaths_ov025_021e0638(unsigned char* battleScene
         memset(walkPaths[i].isCellSkipped_10_, 0, 0x10);
     }
     InitPathfinder_ov025_021e20d8(&pathfinder);
-    func_ov025_021e20ec(&pathfinder, allocator);
+    AllocatePathfinderNodes_ov025_021e20ec(&pathfinder, allocator);
     int i;
     int hasMoved;
     int stepCount;

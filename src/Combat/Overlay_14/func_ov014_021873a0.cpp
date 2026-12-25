@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
-extern "C" void func_ov014_02188a8c(void* arg0, short arg1);
+extern "C" void StoreDefeatedMonsterId_ov014_02188a8c(void* defeatedMonsterList, short monsterListId);
 
 struct Struct_ov014_021873a0 {
     Struct_ov014_021873a0* unknown_0_;
@@ -46,7 +46,7 @@ extern "C" ARM Struct_ov014_021873a0* func_ov014_021873a0(Struct_ov014_021873a0_
     arg0->unknown_176_ = var4 + var1;
     if (var3 != 0) {
         short var6 = var3->unknown_1a_;
-        func_ov014_02188a8c(arg0, var6);
+        StoreDefeatedMonsterId_ov014_02188a8c(arg0, var6);
         arg0->unknown_98_ = (char*)arg0 + 0x182;
     }
     return var3;

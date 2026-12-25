@@ -19,20 +19,20 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 extern char gCharacterPalettePath_020f15ac[];
 extern char data_020f1574[];
 
-// USA: func_02099cb8
-extern "C" ARM void func_02099cb8(char* arg0) {
-    int var0;
-    char var1[0x430];
+// USA: LoadCharacterPalettes_02099cb8
+extern "C" ARM void LoadCharacterPalettes_02099cb8(char* characterPalettes) {
+    int fileSize;
+    char script[0x430];
 
-    memset(arg0, 0, 0x12c);
+    memset(characterPalettes, 0, 0x12c);
     BackgroundLoader::AddLockGlobal();
 
-    struct Struct_02013fb4* var2 = (struct Struct_02013fb4*)LoadFileIntoMemory(gCharacterPalettePath_020f15ac, g_fileScratchSpace, (unsigned int*)&var0);
-    if (var2 != 0) {
-        ((Script*)((struct Struct_0201f040*)var1))->Initialize();
-        ((Script*)var1)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f1574);
-        ((Script*)((struct Struct_0201f040_2*)var1))->Load(var2, var0);
-        ((Script*)((struct Struct_0201f040_3*)var1))->Execute();
+    struct Struct_02013fb4* fileData = (struct Struct_02013fb4*)LoadFileIntoMemory(gCharacterPalettePath_020f15ac, g_fileScratchSpace, (unsigned int*)&fileSize);
+    if (fileData != 0) {
+        ((Script*)((struct Struct_0201f040*)script))->Initialize();
+        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f1574);
+        ((Script*)((struct Struct_0201f040_2*)script))->Load(fileData, fileSize);
+        ((Script*)((struct Struct_0201f040_3*)script))->Execute();
     }
     BackgroundLoader::RemoveLockGlobal();
 }

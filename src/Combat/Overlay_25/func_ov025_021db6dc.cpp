@@ -6,10 +6,10 @@ struct Struct_02033b58;
 extern "C" void SetMotionKeepingAnimation_02033b58(struct Struct_02033b58* object, unsigned char motion);
 extern "C" void func_ov017_02195540(unsigned char* arg0);
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void func_ov025_021ed124(unsigned char* arg0);
-extern "C" void func_ov025_021e8a4c(char* arg0, int arg1);
+extern "C" void ResetBattleMessageQueue_ov025_021ed124(unsigned char* messageQueue);
+extern "C" void SetBACTBattle_ov025_021e8a4c(char* bactResources, int battle);
 extern "C" void func_ov025_021e8d14(void* arg0);
-extern "C" void func_ov025_021df9b0(void* arg0);
+extern "C" void ResetTargetArrows_ov025_021df9b0(void* targetArrows);
 extern "C" void InitCombatantMotionQueue_ov025_021eed58(char* queue);
 
 extern "C" ARM void ResetBACTResources_ov025_021e88d8(void* bactResources);
@@ -30,9 +30,9 @@ extern "C" ARM void ResetBattleActionPlayback_ov025_021db6dc(void* battleScene) 
     int gameResources = ((int)GetGameResources());
 
     ResetBACTResources_ov025_021e88d8(sceneBytes + Enum_ov025_021db6dc_680);
-    func_ov025_021e8a4c(sceneBytes + Enum_ov025_021db6dc_680, *(int*)(sceneBytes + Enum_ov025_021db6dc_668));
+    SetBACTBattle_ov025_021e8a4c(sceneBytes + Enum_ov025_021db6dc_680, *(int*)(sceneBytes + Enum_ov025_021db6dc_668));
     func_ov025_021e8d14(sceneBytes + Enum_ov025_021db6dc_680);
-    func_ov025_021df9b0(sceneBytes + Enum_ov025_021db6dc_23216);
+    ResetTargetArrows_ov025_021df9b0(sceneBytes + Enum_ov025_021db6dc_23216);
     InitCombatantMotionQueue_ov025_021eed58(sceneBytes + Enum_ov025_021db6dc_2864);
     *(int*)(sceneBytes + Enum_ov025_021db6dc_3760) = 0;
     func_ov017_02195540((unsigned char*)gameResources);
@@ -54,7 +54,7 @@ extern "C" ARM void ResetBattleActionPlayback_ov025_021db6dc(void* battleScene) 
         }
     }
 
-    func_ov025_021ed124((unsigned char*)(sceneBytes + Enum_ov025_021db6dc_2192));
+    ResetBattleMessageQueue_ov025_021ed124((unsigned char*)(sceneBytes + Enum_ov025_021db6dc_2192));
     *(int*)(sceneBytes + Enum_ov025_021db6dc_3756) = 1;
     *(unsigned char*)(sceneBytes + Enum_ov025_021db6dc_28629) = 0;
 }

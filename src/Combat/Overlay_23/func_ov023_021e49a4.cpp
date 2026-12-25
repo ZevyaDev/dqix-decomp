@@ -47,7 +47,7 @@ struct Struct_ov023_021e49a4 {
 };
 extern "C" MessageWindow_02045cac* GetMessageWindow_020421a0();
 extern "C" void ClearMessageGlyphs_02045cac(MessageWindow_02045cac*);
-extern "C" int func_ov023_021e4250(char*);
+extern "C" int GetPartyMemberRevocationCount_ov023_021e4250(char*);
 extern const char gRevocationCountTagFormat_ov023_021fdcd8[];
 extern "C" {
 void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02045cac*, const char*, unsigned short*, int);
@@ -92,11 +92,11 @@ extern "C" ARM void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e
             } else {
                 ConvertTextToMessageGlyphs_02045d14(messageWindow, (const char*)((int)((StringList*)(&var0->stringList_c00_))->GetString(vocationStringId)), conditionGlyphs[i], 0);
             }
-            unsigned char revocationCount = func_ov023_021e4250((char*)partyMemberBase);
+            unsigned char revocationCount = GetPartyMemberRevocationCount_ov023_021e4250((char*)partyMemberBase);
             char revocationCountTag[16];
             __clear(revocationCountTag, 16);
             if (revocationCount != 0) {
-                sprintf(revocationCountTag, gRevocationCountTagFormat_ov023_021fdcd8, func_ov023_021e4250((char*)partyMemberBase));
+                sprintf(revocationCountTag, gRevocationCountTagFormat_ov023_021fdcd8, GetPartyMemberRevocationCount_ov023_021e4250((char*)partyMemberBase));
             }
             ConvertTextToMessageGlyphs_02045d14(messageWindow, revocationCountTag, revocationCountGlyphs[i], 0);
             UpdateMessageWindowGraphics_020439b0(messageWindow, 0);

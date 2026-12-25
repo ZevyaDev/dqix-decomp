@@ -77,13 +77,13 @@ extern "C" void UpdateLocalWirelessPlayerCount_0202c288();
 extern "C" void CloseMessageWindow_02043124(void *window);
 #if defined(jpn)
 extern "C" void func_ov003_0216d8d4(void *arg0, int arg1);
-extern "C" void func_ov003_0216e02c(void *arg0, SafeAllocator *arg1);
+extern "C" void AllocateGuestListBuffers_ov003_0216e02c(void *guestList, SafeAllocator *allocator);
 extern char data_ov003_0217e985[];
 #define func_ov003_0216d8d4(self, a, b, c, d) func_ov003_0216d8d4(self, a)
 #define data_ov003_021801c9 data_ov003_0217e985
 #else
 extern "C" void func_ov003_0216d8d4(void *arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov003_0216e02c(void *arg0, SafeAllocator *arg1);
+extern "C" void AllocateGuestListBuffers_ov003_0216e02c(void *guestList, SafeAllocator *allocator);
 #endif
 extern "C" int func_ov003_0216e124(void *arg0);
 extern "C" void CloseGuestList_ov003_021700dc(void *guestList);
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
         arg0->serviceAllocator_12d4_.CreateTypeA(var4, 0x8000);
         arg0->serviceAllocator_12d4_.Reset();
         func_ov003_021700bc((Struct_ov003_0216bcfc *) arg0->unknown_410_);
-        func_ov003_0216e02c(arg0->unknown_410_, &arg0->serviceAllocator_12d4_);
+        AllocateGuestListBuffers_ov003_0216e02c(arg0->unknown_410_, &arg0->serviceAllocator_12d4_);
         arg0->pStringList_4e8_ = &arg0->unknown_1324_;
         char var5[0x20];
         memset(var5, 0, 0x20);

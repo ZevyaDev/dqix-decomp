@@ -52,7 +52,7 @@ extern Struct_ov016_0219d0c0 data_ov016_0219d0c0;
 void SleepCurrentContext(unsigned int ticks);
 extern "C" Struct_020e58dc_2* func_020e58dc(Struct_020e58dc* arg0, int arg1);
 extern "C" int GetMovieBackBuffer_ov016_0218be5c();
-extern "C" int func_ov016_0218e708(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" int DrawNextMovieFrame_ov016_0218e708(void* decoder, void* backBuffer, int backBufferWidth, int arg3);
 extern "C" int SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int GetMessageWindow_020421a0();
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
     data_ov016_0219d0c0.unknown_4_ = 0;
     if (data_ov016_0219d0c0.unknown_1c_ < 2 ||
         data_ov016_0219d0c0.unknown_30_ - var0 <= 1) {
-        func_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
+        DrawNextMovieFrame_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
         data_ov016_0219d0c0.unknown_8_ = 0;
     } else {
         SkipMovieFrame_ov016_0218e72c(arg0);
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
     if (data_ov016_0219d0c0.unknown_20_ < 2 ||
         data_ov016_0219d0c0.unknown_3c_ - var2 <= 1) {
         Struct_020e58dc_2* var3 = func_020e58dc((Struct_020e58dc*)arg1, var2);
-        func_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
+        DrawNextMovieFrame_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
         if (var3 != 0 && var3->isSubScreen_4_ == 0) {
             __clear(var1, 0x200);
             func_02046608((void*)GetMessageWindow_020421a0(), 0xc, var3->text_10_, (int)var1, 0xe3, 0, 1);

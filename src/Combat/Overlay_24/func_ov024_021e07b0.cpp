@@ -19,7 +19,7 @@ struct Struct_ov024_021e07b0_3 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021e07b0_3* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e07b0* action, int amount);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 struct Struct_ov024_021e04e0;
-extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
+extern "C" int IsEnraged_ov024_021e05e4(struct Struct_ov024_021e04e0* combatant);
 extern "C" void SetEnemyRageSubsided_020488cc(unsigned char* enemy, int hasRageSubsided);
 extern "C" void ClearRage_02088e64(unsigned char* stats);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -36,7 +36,7 @@ extern "C" ARM void* func_ov024_021e07b0(struct Struct_ov024_021e07b0_3* arg0, u
     void* var2 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var2) return 0;
     int var3 = 0;
-    if (func_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
+    if (IsEnraged_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
         int var4 = (arg2 >= 0 && arg2 <= 3);
         if (!var4) {
             SetEnemyRageSubsided_020488cc((unsigned char*)var0, 1);

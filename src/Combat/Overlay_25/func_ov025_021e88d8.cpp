@@ -14,7 +14,7 @@ struct Struct_ov000_0216fe48;
 extern int data_ov025_021ef990;
 
 extern "C" void ClearResultDisplays_ov025_021ebab4(char* resultDisplays);
-extern "C" void func_ov025_021ed124(unsigned char* arg0);
+extern "C" void ResetBattleMessageQueue_ov025_021ed124(unsigned char* messageQueue);
 extern "C" void func_ov000_0216fe48(struct Struct_ov000_0216fe48* arg0);
 extern "C" void ClearBattleEffectLoad_ov025_021e8a20(struct Struct_ov025_021e88d8* effectLoad);
 
@@ -46,7 +46,7 @@ extern "C" ARM void ResetBACTResources_ov025_021e88d8(void* bactResources) {
     *(int*)(bactResourceBytes + 0x224) = 0;
     ClearResultDisplays_ov025_021ebab4(bactResourceBytes + 0x22c);
 
-    func_ov025_021ed124((unsigned char*)(bactResourceBytes + 0x5e8));
+    ResetBattleMessageQueue_ov025_021ed124((unsigned char*)(bactResourceBytes + 0x5e8));
 
     func_ov000_0216fe48((struct Struct_ov000_0216fe48*)(bactResourceBytes + 0x798));
 

@@ -40,13 +40,13 @@ extern "C" void func_ov016_0218fc8c(unsigned int arg0, unsigned int arg1);
 extern "C" void func_ov016_0218fcac(unsigned int arg0, unsigned int arg1);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
 extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
-extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
+extern "C" unsigned int GetMovieAudioBlockSampleCount_ov016_0218e6a8(void* decoder);
 extern "C" unsigned int GetMovieFrameRate_ov016_0218e678(void* decoder);
-extern "C" unsigned int func_ov016_0218e660(void* arg0);
+extern "C" unsigned int GetMovieSampleRate_ov016_0218e660(void* decoder);
 extern "C" unsigned int func_ov016_0218e750(void* arg0);
-extern "C" int func_ov016_0218e6c0(void* arg0);
-extern "C" void func_ov016_0218e6e4(void* arg0);
-extern "C" int func_ov016_0218e708(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" int LoadNextMovieFrame_ov016_0218e6c0(void* decoder);
+extern "C" void DecodeNextMovieFrame_ov016_0218e6e4(void* decoder);
+extern "C" int DrawNextMovieFrame_ov016_0218e708(void* decoder, void* backBuffer, int backBufferWidth, int arg3);
 extern "C" int SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
 extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
@@ -204,7 +204,7 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
         } else {
             var4 = (unsigned short*)0x06800000;
         }
-        func_ov016_0218e708(arg0, var4, 0x100, 0);
+        DrawNextMovieFrame_ov016_0218e708(arg0, var4, 0x100, 0);
 #if !defined(jpn)
         if (var3 != 0 && var3->isSubScreen_4_ == 0) {
             DrawMovieSubtitle_ov016_0218e240(var4, (char*)var3->text_10_, 0x7fff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
@@ -216,7 +216,7 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
         } else {
             var4 = (unsigned short*)GetSubBG2ScreenBase();
         }
-        func_ov016_0218e708(arg1, var4, 0x100, 0);
+        DrawNextMovieFrame_ov016_0218e708(arg1, var4, 0x100, 0);
 #if !defined(jpn)
         if (var3 != 0 && var3->isSubScreen_4_ == 1) {
             DrawMovieSubtitle_ov016_0218e240(var4, (char*)var3->text_10_, 0xffff, 0, 0xa8, 1, 1, var3->visibleCharacterCount_0_);
@@ -373,8 +373,8 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 
 		passCount = 0;
 		frameCount = GetMovieFrameCount_ov016_0218e690(topScreenDecoder);
-		blockSampleCount = func_ov016_0218e6a8(topScreenDecoder);
-		blocksPerFrame = (int)(((unsigned long long)func_ov016_0218e660(topScreenDecoder) << 24) /
+		blockSampleCount = GetMovieAudioBlockSampleCount_ov016_0218e6a8(topScreenDecoder);
+		blocksPerFrame = (int)(((unsigned long long)GetMovieSampleRate_ov016_0218e660(topScreenDecoder) << 24) /
 			((unsigned long long)blockSampleCount * GetMovieFrameRate_ov016_0218e678(topScreenDecoder)));
 		data_ov016_0219d168 = (blocksPerFrame + 1) * 7;
 		data_ov016_0219d170 = (short*)data_ov016_0219d0c8->Allocate(data_ov016_0219d168 * blockSampleCount * 2);
@@ -401,7 +401,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 		framesPerSecond = (float)GetMovieFrameRate_ov016_0218e678(topScreenDecoder) / 16777216.0f;
 		musicStartFrame = 0;
 
-		while (func_ov016_0218e6c0(topScreenDecoder)) {
+		while (LoadNextMovieFrame_ov016_0218e6c0(topScreenDecoder)) {
 			if (data_ov016_0219d150 == 0) {
 				Struct_ov016_0218d2f4_2* entry = data_ov016_0219d154;
 				unsigned long long nowMs = (GetCurrentTimestamp() << 6) / 0x82ea;
@@ -441,13 +441,13 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 #endif
 				gIsTwoScreenMovieSuspended_ov016_0219d158 = 0;
 			}
-			func_ov016_0218e6c0(bottomScreenDecoder);
-			func_ov016_0218e6e4(topScreenDecoder);
-			func_ov016_0218e6e4(bottomScreenDecoder);
+			LoadNextMovieFrame_ov016_0218e6c0(bottomScreenDecoder);
+			DecodeNextMovieFrame_ov016_0218e6e4(topScreenDecoder);
+			DecodeNextMovieFrame_ov016_0218e6e4(bottomScreenDecoder);
 			frameNumber++;
 
 			if ((func_020c7dcc() & 0x40000000) || (func_020c7dcc() & 0x80000000)) {
-				if (func_ov016_0218e660(topScreenDecoder) != 0) {
+				if (GetMovieSampleRate_ov016_0218e660(topScreenDecoder) != 0) {
 					blockCount = func_ov016_0218e750(topScreenDecoder);
 					j = 0;
 					blockSize = blockSampleCount * 2;
@@ -467,15 +467,15 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 						data_ov016_0219d178 = data_ov016_0219d178 + 1;
 					}
 					if (isAudioStarted == 0 && frameNumber >= 6) {
-						func_ov016_0218cf58(func_ov016_0218e660(topScreenDecoder), blockSampleCount);
+						func_ov016_0218cf58(GetMovieSampleRate_ov016_0218e660(topScreenDecoder), blockSampleCount);
 						isAudioStarted = 1;
 					}
 				}
 			}
-			if (frameNumber >= 6 || func_ov016_0218e660(topScreenDecoder) == 0) {
+			if (frameNumber >= 6 || GetMovieSampleRate_ov016_0218e660(topScreenDecoder) == 0) {
 				int queuedBlockCount = (int)(data_ov016_0219d178 - data_ov016_0219d188);
 				if (gIsTwoScreenMovieSuspended_ov016_0219d158 != 0 ||
-					(queuedBlockCount <= (blocksPerFrame + 1) * 3 && isFrameSkipped == 0 && func_ov016_0218e660(topScreenDecoder) != 0)) {
+					(queuedBlockCount <= (blocksPerFrame + 1) * 3 && isFrameSkipped == 0 && GetMovieSampleRate_ov016_0218e660(topScreenDecoder) != 0)) {
 					SkipMovieFrame_ov016_0218e72c(topScreenDecoder);
 					SkipMovieFrame_ov016_0218e72c(bottomScreenDecoder);
 					isFrameSkipped = 1;
@@ -521,7 +521,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 							if (data_ov016_0219d16c == data_ov016_0219d168 * blockSampleCount) {
 								data_ov016_0219d16c = 0;
 							}
-							func_ov016_0218cf58(func_ov016_0218e660(topScreenDecoder), blockSampleCount);
+							func_ov016_0218cf58(GetMovieSampleRate_ov016_0218e660(topScreenDecoder), blockSampleCount);
 						}
 					} else if (keys & 2) {
 						isSkipped = 1;

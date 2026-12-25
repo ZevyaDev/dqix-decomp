@@ -2,8 +2,8 @@
 
 struct Struct_020809a0_2 {
     char unknown_0_[0xa];
-    short unknown_a_;
-    short unknown_c_;
+    short width_a_;
+    short height_c_;
     char unknown_e_[0x30 - 0xe];
 };
 
@@ -16,14 +16,14 @@ extern "C" struct Struct_020809a0_2* FindMenuLayoutTextEntry_0207f6ac(struct Men
 
 struct Struct_020809a0 {
     char unknown_0_[4];
-    struct MenuLayoutTextEntryList_0207f524 unknown_4_;
+    struct MenuLayoutTextEntryList_0207f524 textEntries_4_;
 };
 
-// USA: func_020809a0
-extern "C" ARM void func_020809a0(struct Struct_020809a0* arg0, int arg1, short arg2, short arg3) {
-    struct Struct_020809a0_2* var0 = FindMenuLayoutTextEntry_0207f6ac(&arg0->unknown_4_, arg1);
-    if (var0 != NULL) {
-        var0->unknown_a_ = arg2;
-        var0->unknown_c_ = arg3;
+// USA: SetMenuLayoutTextSize_020809a0
+extern "C" ARM void SetMenuLayoutTextSize_020809a0(struct Struct_020809a0* menuLayout, int textId, short width, short height) {
+    struct Struct_020809a0_2* textEntry = FindMenuLayoutTextEntry_0207f6ac(&menuLayout->textEntries_4_, textId);
+    if (textEntry != NULL) {
+        textEntry->width_a_ = width;
+        textEntry->height_c_ = height;
     }
 }

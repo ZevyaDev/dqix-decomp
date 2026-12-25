@@ -12,14 +12,14 @@
 #include "std_library_functions.h"
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov000_02177ac8(void* arg0, void* arg1);
+extern "C" void BuildBattleTacticsMenuText_ov000_02177ac8(void* battleUI, void* text);
 
 struct TextWindowManager_0205d5d0;
 // USA: RefreshBattleTacticsMenuText_ov000_02177a7c
 extern "C" ARM int RefreshBattleTacticsMenuText_ov000_02177a7c(void* battleUI) {
 	void* text = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
 	memset(text, 0, REGION_OFFSET_1);
-	func_ov000_02177ac8(battleUI, text);
+	BuildBattleTacticsMenuText_ov000_02177ac8(battleUI, text);
 #if defined(jpn)
 	return SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)((char*)battleUI + 0x188), 4, (int)text, 1);
 #else

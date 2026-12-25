@@ -135,7 +135,7 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo
 
 
 struct Struct_0203d028_12;
-extern "C" struct Struct_0203d028_12* func_0209854c(struct Struct_0203d028_12* arg0, int arg1);
+extern "C" struct Struct_0203d028_12* FindGuestRecordByNPCId_0209854c(struct Struct_0203d028_12* questersRest, int npcId);
 
 extern "C" void* func_020daf90(void);
 extern "C" int func_020db2d4(void* arg0);
@@ -409,7 +409,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
             unsigned char* memberData = zone->inline_0203d028_2()->pMemberData_b5c_;
 #endif
             int memberIndex = 5;
-            struct Struct_0203d028_12* guest = func_0209854c((struct Struct_0203d028_12*)GLOBAL_SUB, npcData->npcId_0_);
+            struct Struct_0203d028_12* guest = FindGuestRecordByNPCId_0209854c((struct Struct_0203d028_12*)GLOBAL_SUB, npcData->npcId_0_);
             if (guest != 0) {
                 {
                     if (func_020db2d4(func_020daf90()) == 0) {

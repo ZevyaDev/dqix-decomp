@@ -29,7 +29,7 @@ extern "C" {
 extern const Struct_ov000_02182ae4 gInitialActionActorIndices_ov000_02182c54,gInitialPickedTargetIndices_ov000_02182c64;extern const Struct_ov000_02182a74 gInitialPartyCombatantIndices_ov000_02182a74;
 int CollectPartyCombatantIndices_ov000_0215e9fc(void*,short*,int,int);int func_ov000_02159cb4(void*,int);int IsCombatantIncapacitated_ov000_02155f9c(void*,int,int);
 void func_ov024_021f73b8(Struct_ov000_0215767c_3*);void RunPartyMemberTactic_ov024_021f8f20(Struct_ov000_0215767c_3*,void*,int,Struct_ov000_0215767c_10*);
-int TryEnthrallEnemy_ov000_0215704c(void*,int);int func_0208a91c(int*,void*,int,int*,short*);
+int TryEnthrallEnemy_ov000_0215704c(void*,int);int ChooseEnemyAction_0208a91c(int*,void*,int,int*,short*);
 int TryRecoverFromIncapacitatingEffect_ov000_0215833c(void*,int,Struct_ov000_0215767c_10*);int func_ov000_0215f67c(void*,int);
 }
 inline int inline_ov000_021537b8(int arg0){return (arg0>=0&&arg0<=3)?1:0;}
@@ -56,9 +56,9 @@ extern "C" ARM void ResolveTurnAction_ov000_0215767c(Struct_ov000_0215767c_2* ba
   else if(actionChoiceTiming==2)isPlannedActionKept=0;
   if(!isPlannedActionKept){
    Struct_ov000_02182ae4 targetIndices(gInitialPickedTargetIndices_ov000_02182c64);int targetCount=0;int actionChooser;ResetActionChooser_0208a910(&actionChooser);
-   plannedAction->unknown_0_=func_0208a91c(&actionChooser,battle,(unsigned short)combatantIndex,&targetCount,targetIndices.combatantIndices_0_);Struct_ov000_0215767c* actionData=FindActionData_02079e2c((char*)actionTables,(short)plannedAction->unknown_0_);
+   plannedAction->unknown_0_=ChooseEnemyAction_0208a91c(&actionChooser,battle,(unsigned short)combatantIndex,&targetCount,targetIndices.combatantIndices_0_);Struct_ov000_0215767c* actionData=FindActionData_02079e2c((char*)actionTables,(short)plannedAction->unknown_0_);
    if(actionData){while(actionData->effectType_18_5_==0x22){void* monsterBattleData=FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(battle->unknown_8e18_+0x684),actionData->transformMonsterId_30_);if(monsterBattleData){func_0204887c((Struct_0204887c*)enemy,(char*)monsterBattleData);enemy->unknown_138_->transformMonsterId_36_=actionData->transformMonsterId_30_;}
-    memset(targetIndices.combatantIndices_0_,-1,16);targetCount=0;plannedAction->unknown_0_=func_0208a91c(&actionChooser,battle,(unsigned short)combatantIndex,&targetCount,targetIndices.combatantIndices_0_);actionData=FindActionData_02079e2c((char*)actionTables,(short)plannedAction->unknown_0_);if(!actionData)break;
+    memset(targetIndices.combatantIndices_0_,-1,16);targetCount=0;plannedAction->unknown_0_=ChooseEnemyAction_0208a91c(&actionChooser,battle,(unsigned short)combatantIndex,&targetCount,targetIndices.combatantIndices_0_);actionData=FindActionData_02079e2c((char*)actionTables,(short)plannedAction->unknown_0_);if(!actionData)break;
    }}
    plannedAction->targetCount_9_=0;for(int i=0;i<targetCount;i++){Struct_ov000_0215767c_9* target=&battle->pPlannedTargets_8e74_[battle->plannedTargetCount_8e81_];InitActionTarget_ov000_02157cdc(target);target->unknown_e_=targetIndices.combatantIndices_0_[i];target->indexCount_17_=1;AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)plannedAction,(ActionTarget_ov000_0215767c_4*)target);battle->plannedTargetCount_8e81_++;}
   }

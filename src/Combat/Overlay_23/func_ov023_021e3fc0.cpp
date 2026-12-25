@@ -100,7 +100,7 @@ extern "C" void func_02045f3c(void*, void*, int, int, int, int, int, int, int, i
 extern "C" void func_02046c78(void*, void*, int, int, int, int, int, int);
 #endif
 extern "C" int func_020420e8(const char*, int);
-extern "C" unsigned char func_ov023_021e4250(char*);
+extern "C" unsigned char GetPartyMemberRevocationCount_ov023_021e4250(char*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
 extern "C" void DrawEquipMenuTwoDigitNumber_ov005_02155258(void*, int, int, int, int);
 
@@ -120,16 +120,16 @@ extern "C" ARM void func_ov023_021e3fc0(Struct_ov003_02165888* arg0) {
 #if defined(jpn)
     func_02046c78(var2, &arg0->unknown_500_[arg0->unknown_4fc_], arg0->unknown_580_[arg0->unknown_4fc_], 0xa3, var3, 10, 0, 0);
     short var5 = 0x2f;
-    if (func_ov023_021e4250((char*)var4)) var5 += 7;
+    if (GetPartyMemberRevocationCount_ov023_021e4250((char*)var4)) var5 += 7;
     if (var4->inline_ov023_021e3fc0_2() <= 0) var5 = 0x14;
     var5 = ((0x3b - var5) >> 1) + 0x40;
     func_02046c78(var2, &arg0->unknown_590_[arg0->unknown_4fc_], var5, 0xa3, var3, 10, 0, 0);
     if (var4->inline_ov023_021e3fc0_2() > 0) {
         var5 += 0x14;
-        if (func_ov023_021e4250((char*)var4)) {
+        if (GetPartyMemberRevocationCount_ov023_021e4250((char*)var4)) {
             unsigned short var6 = 0xf0a;
             short var7 = 0xa4;
-            if (func_ov023_021e4250((char*)var4) >= 10) {
+            if (GetPartyMemberRevocationCount_ov023_021e4250((char*)var4) >= 10) {
                 var7--;
                 var6 = 0x31f;
             }
@@ -159,9 +159,9 @@ extern "C" ARM void func_ov023_021e3fc0(Struct_ov003_02165888* arg0) {
         var11->unknown_258_.unknown_22_ = 0x70;
         var11->unknown_258_.unknown_26_ = 2;
         ((OBJSpriteSet*)(arg0->unknown_c8_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var11->unknown_258_));
-        if (func_ov023_021e4250((char*)var4)) {
+        if (GetPartyMemberRevocationCount_ov023_021e4250((char*)var4)) {
             unsigned short var12 = 0xf0a;
-            if (func_ov023_021e4250((char*)var4) >= 10)
+            if (GetPartyMemberRevocationCount_ov023_021e4250((char*)var4) >= 10)
                 var12 = 0x31f;
             func_02045f3c(var2, &arg0->unknown_5f0_[arg0->unknown_4fc_], 0x50, 0xa1, var12, 10, 0, 0, 0, 0x11);
         }

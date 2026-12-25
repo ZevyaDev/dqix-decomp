@@ -9,20 +9,20 @@ struct Struct_020d6f44 {
 };
 
 struct Struct_020d6ec8 {
-    Struct_020d6f44 unknown_0_[12];
+    Struct_020d6f44 slots_0_[12];
     unsigned char unknown_a20_[4];
-    short unknown_a24_;
-    short unknown_a26_;
-    SafeAllocator unknown_a28_;
+    short usedMask_a24_;
+    short visibleMask_a26_;
+    SafeAllocator allocator_a28_;
 };
 
-// USA: func_020d6f44
-extern "C" ARM void func_020d6f44(Struct_020d6ec8* arg0) {
-    arg0->unknown_a28_.Reset();
-    for (int var0 = 0; var0 < 12; var0++) {
-        ResetEffectSlot_02059cc8((unsigned char*)&arg0->unknown_0_[var0]);
-        arg0->unknown_0_[var0].unknown_d4_ = 0;
+// USA: ResetCombatantSlots_020d6f44
+extern "C" ARM void ResetCombatantSlots_020d6f44(Struct_020d6ec8* combatantSlots) {
+    combatantSlots->allocator_a28_.Reset();
+    for (int i = 0; i < 12; i++) {
+        ResetEffectSlot_02059cc8((unsigned char*)&combatantSlots->slots_0_[i]);
+        combatantSlots->slots_0_[i].unknown_d4_ = 0;
     }
-    arg0->unknown_a24_ = 0;
-    arg0->unknown_a26_ = 0;
+    combatantSlots->usedMask_a24_ = 0;
+    combatantSlots->visibleMask_a26_ = 0;
 }

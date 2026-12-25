@@ -151,7 +151,7 @@ extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov00
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60* menu);
 extern "C" int func_ov006_021537d0(void* arg0, short arg1);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
-extern "C" void func_ov006_02157184(Struct_ov006_02157184* arg0);
+extern "C" void HideKrakPotItemInfoPanel_ov006_02157184(Struct_ov006_02157184* krakPotMainScreen);
 extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
 extern "C" void func_ov006_02159db0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" signed char func_ov006_02159e50(KrakPotMenu_ov006_02157a60* arg0);
@@ -281,7 +281,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
             menu->step_390_ = 0;
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)menu->unknown_9c_);
             menu->pCursorTextId_44_ = 0;
-            func_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
+            HideKrakPotItemInfoPanel_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
             menu->bgSpriteIndex_397_ = 2;
             if (menu->unknown_366_ == 0x25 || menu->unknown_366_ == 0x26)
                 menu->step_390_ = 2;
@@ -362,7 +362,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
         menu->messageId_37e_ = 8;
         menu->messageStep_392_ = 0;
         menu->state_38f_ = 0xb;
-        func_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
+        HideKrakPotItemInfoPanel_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
         menu->step_390_ = 0;
     }
     else if (menu->step_390_ == 8)
@@ -387,7 +387,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
             menu->batchCount_387_ = menu->quantity_38b_;
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, 0xa);
             menu->state_38f_ = 0xb;
-            func_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
+            HideKrakPotItemInfoPanel_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
             menu->step_390_ = 0;
             menu->messageId_37e_ = 7;
             menu->messageStep_392_ = 0;

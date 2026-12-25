@@ -160,7 +160,7 @@ extern "C" char* GetActionTables_020797dc();
 extern "C" Struct_ov000_02165490_13* FindActionData_02079e2c(char*, int);
 extern "C" int func_ov000_0215fb54(Struct_ov000_02165490_14*, int, int*);
 extern "C" int IsScriptedBattle_020a3694(void*);
-extern "C" void func_ov000_02165f90(void*, void*);
+extern "C" void CopyEnemyGroup_ov000_02165f90(void*, void*);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" int func_ov000_02167484(short*, int);
@@ -352,9 +352,9 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
                             if (leadMonsterId == encounter->enemyGroups_4_[j].monsterId_0_ && leadGroupIndex == -1) leadGroupIndex = j;
                             if (encounter->enemyGroups_4_[j].monsterId_0_ == modelMonsterIds[i] && displacedGroupIndex == -1) displacedGroupIndex = j;
                         }
-                        func_ov000_02165f90(&savedGroup, &encounter->enemyGroups_4_[leadGroupIndex]);
-                        func_ov000_02165f90(&encounter->enemyGroups_4_[leadGroupIndex], &encounter->enemyGroups_4_[displacedGroupIndex]);
-                        func_ov000_02165f90(&encounter->enemyGroups_4_[displacedGroupIndex], &savedGroup);
+                        CopyEnemyGroup_ov000_02165f90(&savedGroup, &encounter->enemyGroups_4_[leadGroupIndex]);
+                        CopyEnemyGroup_ov000_02165f90(&encounter->enemyGroups_4_[leadGroupIndex], &encounter->enemyGroups_4_[displacedGroupIndex]);
+                        CopyEnemyGroup_ov000_02165f90(&encounter->enemyGroups_4_[displacedGroupIndex], &savedGroup);
                         break;
                     }
                 }

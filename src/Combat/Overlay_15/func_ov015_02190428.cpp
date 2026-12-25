@@ -7,7 +7,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_ov015_02190c98(void* arg0);
-extern "C" void func_02029060();
+extern "C" void ClearGlyphBitmap_02029060();
 extern "C" void func_02028d58(int arg0);
 extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
 extern "C" void func_0202920c(int arg0, int arg1, int arg2, int arg3, int arg4);
@@ -33,7 +33,7 @@ struct Struct_ov015_02190428 {
 // USA: RedrawViewerMenu_ov015_02190428
 extern "C" ARM void RedrawViewerMenu_ov015_02190428(struct Struct_ov015_02190428* scene) {
     if (!func_ov015_02190c98(scene)) return;
-    func_02029060();
+    ClearGlyphBitmap_02029060();
     if (scene->menuState_330_ != 2) scene->isRedrawNeeded_350_ = 0;
     func_02028d58(scene->textColor_354_);
     UpdateTextMenu_02029988((char*)scene + 0x2c4, 1);

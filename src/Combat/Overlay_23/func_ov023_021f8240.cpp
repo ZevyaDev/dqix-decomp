@@ -185,8 +185,8 @@ extern "C" void func_02046608(void* arg0, int, const char* arg2, char* arg3, int
 extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" void func_0204f41c(Struct_ov023_021f8240_5* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int);
-extern "C" void func_ov023_021f8c48(unsigned char*, unsigned short);
-extern "C" void func_ov023_021f8c58(unsigned char*, unsigned short);
+extern "C" void SetMenuTextLabelDrawnWidth_ov023_021f8c48(unsigned char*, unsigned short);
+extern "C" void SetMenuTextLabelDrawnHeight_ov023_021f8c58(unsigned char*, unsigned short);
 extern "C" void func_0204f7e8(Struct_ov023_021f8240_5* arg0, short arg1, short arg2, int arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int, int, int, int);
 extern "C" void func_ov023_021fbcb0(Struct_ov023_021f8240_3* arg0, unsigned short arg1);
@@ -308,8 +308,8 @@ extern "C" ARM void DrawMenuWindowContents_ov023_021f8240(Struct_ov023_021f8240_
 #else
             func_0204f41c(&window->textWindow_20_, textX, textY, text, fontSize, textColorIndex, &drawnTextWidth, &drawnTextHeight, 0);
 #endif
-            func_ov023_021f8c48((unsigned char*)textLabel, drawnTextWidth);
-            func_ov023_021f8c58((unsigned char*)textLabel, drawnTextHeight);
+            SetMenuTextLabelDrawnWidth_ov023_021f8c48((unsigned char*)textLabel, drawnTextWidth);
+            SetMenuTextLabelDrawnHeight_ov023_021f8c58((unsigned char*)textLabel, drawnTextHeight);
         }
         else if (drawKind == 2)
         {

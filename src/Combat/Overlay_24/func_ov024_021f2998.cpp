@@ -8,7 +8,7 @@ extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, in
 
 struct Struct_ov024_021e05e4 { char unknown_0_[0x18]; int unknown_18_; };
 struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* pCurrentStats_138_; };
-extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
+extern "C" int IsEnraged_ov024_021e05e4(struct Struct_ov024_021e04e0* combatant);
 
 struct Struct_ov024_021f2998 { char unknown_0_[0x2e]; short unknown_2e_; };
 
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov024_021f2998(int* arg0, int arg1, int arg2, int* arg3,
 	*arg3 = 0;
 	for (int var6 = 0; var6 < var5; var6++) {
 		GameObject* var7 = GetCombatantByID(*arg0, var0[var6]);
-		if (var7 && func_ov024_021e05e4((struct Struct_ov024_021e04e0*)var7)
+		if (var7 && IsEnraged_ov024_021e05e4((struct Struct_ov024_021e04e0*)var7)
 			&& arg1 != ((struct Struct_ov024_021f2998*)var7->currentStats_)->unknown_2e_) {
 			int var8 = *arg3;
 			*arg3 = var8 + 1;

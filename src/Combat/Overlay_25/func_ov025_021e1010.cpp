@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_ov025_021e1010
-extern "C" ARM void* func_ov025_021e1010(unsigned char* arg0, int arg1, int arg2) {
-    for (int var0 = 0; var0 < arg1; var0++) {
-        unsigned char* var1 = arg0 + var0*0xc;
-        if (arg2 == var1[0]) {
-            return var1;
+// USA: FindCombatantEntry_ov025_021e1010
+extern "C" ARM void* FindCombatantEntry_ov025_021e1010(unsigned char* combatants, int combatantCount, int combatantIndex) {
+    for (int i = 0; i < combatantCount; i++) {
+        unsigned char* combatantEntry = combatants + i*0xc;
+        if (combatantIndex == combatantEntry[0]) {
+            return combatantEntry;
         }
     }
     return 0;

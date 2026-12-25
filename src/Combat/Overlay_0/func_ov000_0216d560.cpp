@@ -9,7 +9,7 @@ struct Struct_0202ecc8 { unsigned int unknown_0_[12]; };
 struct Struct_0202ecc8_2;
 extern "C" void SetCameraTransform_0202ecc8(struct Struct_0202ecc8_2* camera, struct Struct_0202ecc8* transform);
 
-extern "C" void func_ov000_0216d234(void* arg0, void* arg1, void* arg2);
+extern "C" void BuildUprightTransform_ov000_0216d234(void* direction, void* position, void* transform);
 
 struct Struct_ov000_0216d560 { unsigned int unknown_0_[3]; };
 struct Struct_ov000_0216d560_2 { int unknown_0_, y_4_, unknown_8_; };
@@ -34,7 +34,7 @@ extern "C" ARM void UpdateBattleCameraFromAnchor_ov000_0216d560(struct Struct_ov
         direction.x_0_ = fix32sin(rotation.y_4_);
         direction.y_4_ = 0;
         direction.z_8_ = fix32cos(rotation.y_4_);
-        func_ov000_0216d234(&direction, &position, &transform);
+        BuildUprightTransform_ov000_0216d234(&direction, &position, &transform);
         SetCameraTransform_0202ecc8((struct Struct_0202ecc8_2*)camera, &transform);
     }
 }

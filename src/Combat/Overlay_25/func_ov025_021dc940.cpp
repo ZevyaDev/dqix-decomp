@@ -74,7 +74,7 @@ struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" Struct_ov025_021dc940_4* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
-extern "C" void func_ov000_021754e0(int, int);
+extern "C" void RequestPartyMemberPanelColorPulseStop_ov000_021754e0(int, int);
 extern "C" void func_ov000_0218142c(void* arg0, int arg1);
 extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 extern "C" void* GetMessageWindow_020421a0(void);
@@ -179,7 +179,7 @@ extern "C" ARM int TryFinishBattleActionPlayback_ov025_021dc940(Struct_ov025_021
     if (action != NULL && (actor = action->pFirstActor_10_) != NULL && !action->isExtraAction_b_2_) {
         int actorIndex = actor->combatantIndex_20_;
         if (inline_ov025_021dc940_2(actorIndex)) {
-            func_ov000_021754e0((int)battleScene->battleUI_3760_, actorIndex);
+            RequestPartyMemberPanelColorPulseStop_ov000_021754e0((int)battleScene->battleUI_3760_, actorIndex);
             func_ov000_0218142c(battleScene->battleUI_3760_, actorIndex);
         }
     }

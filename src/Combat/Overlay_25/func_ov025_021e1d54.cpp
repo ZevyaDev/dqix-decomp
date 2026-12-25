@@ -16,7 +16,7 @@ extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
 extern "C" void SetCombatantDestinationCell_020493b8(unsigned char* combatant, unsigned char cell);
 extern "C" void func_ov025_021e169c(unsigned char* arg0, int arg1);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e1d54* outAdjacentCells, const int* cell);
-extern "C" void func_ov025_021e13e0(unsigned char* arg0, Struct_ov025_021e1d54_2* arg1);
+extern "C" void MarkCombatantCells_ov025_021e13e0(unsigned char* cellMap, Struct_ov025_021e1d54_2* combatantEntry);
 extern "C" void __clear(void* arg0, int arg1);
 
 static inline int inline_ov025_021e1d54(unsigned char arg0) {
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov025_021e1d54(Struct_ov025_021e1d54_2* arg0, unsigned 
     if (var7 < var9 || arg0->unknown_4_ != 0) {
         func_ov025_021e169c(arg1, arg0->cellMark_1_);
         if (var10 < 0x51) {
-            func_ov025_021e13e0(arg1, arg0);
+            MarkCombatantCells_ov025_021e13e0(arg1, arg0);
         }
         SetCombatantDestinationCell_020493b8(arg0->pCombatant_8_, var10);
     }

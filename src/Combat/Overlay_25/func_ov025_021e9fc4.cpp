@@ -25,7 +25,7 @@ extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" int IsStringFileLoaded_ov000_0216fd38(Struct_ov000_0216fd38*);
 extern "C" void func_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
-extern "C" void func_ov000_0216fd80(Struct_ov000_0216fd80*, int);
+extern "C" void LoadListedActionMessages_ov000_0216fd80(Struct_ov000_0216fd80*, int);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(char*, int, int);
@@ -126,6 +126,6 @@ extern "C" ARM void func_ov025_021e9fc4(char* arg0) {
                 }
             }
         }
-        func_ov000_0216fd80((Struct_ov000_0216fd80*)(arg0 + 0x798), ((int*)(arg0 + 0x10))[(unsigned char)arg0[0x30]]);
+        LoadListedActionMessages_ov000_0216fd80((Struct_ov000_0216fd80*)(arg0 + 0x798), ((int*)(arg0 + 0x10))[(unsigned char)arg0[0x30]]);
     }
 }

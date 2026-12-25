@@ -127,7 +127,7 @@ extern "C" void func_ov024_021f73b8(Struct_ov000_0215767c_3* arg0);
 extern "C" void func_ov024_021f9030(Struct_ov000_0215767c_3* arg0, void* arg1, int arg2, Struct_ov000_0215767c_10* arg3);
 extern "C" int GetEnemyActionChoiceTiming_ov000_02159d94(void*, int);
 extern "C" void ResetActionChooser_0208a910(int* actionChooser);
-extern "C" int func_0208a91c(int* arg0, void* arg1, int arg2, int* arg3, short* arg4);
+extern "C" int ChooseEnemyAction_0208a91c(int* actionChooser, void* battle, int combatantIndex, int* targetCount, short* targetIndices);
 extern "C" Struct_ov000_0215767c* FindActionData_02079e2c(char* actionTables, int actionId);
 struct Struct_02070b6c_3;
 extern "C" void* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
@@ -353,7 +353,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var39 != 2) {
                     int var42;
                     ResetActionChooser_0208a910(&var42);
-                    var27->unknown_0_ = func_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
+                    var27->unknown_0_ = ChooseEnemyAction_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
                     Struct_ov000_0215767c* var43 = FindActionData_02079e2c((char*)var2, (short)var27->unknown_0_);
                     if (var43 != 0) {
                         while (var43->effectType_18_5_ == 0x22) {
@@ -364,7 +364,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                             }
                             memset(var28.unknown_0_, -1, sizeof(var28));
                             var29 = 0;
-                            var27->unknown_0_ = func_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
+                            var27->unknown_0_ = ChooseEnemyAction_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
                             var43 = FindActionData_02079e2c((char*)var2, (short)var27->unknown_0_);
                             if (var43 == 0) {
                                 break;
@@ -414,7 +414,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 if (var53 != 2) {
                     int var55;
                     ResetActionChooser_0208a910(&var55);
-                    var50->unknown_0_ = func_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
+                    var50->unknown_0_ = ChooseEnemyAction_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
                     Struct_ov000_0215767c* var56 = FindActionData_02079e2c((char*)var2, (short)var50->unknown_0_);
                     if (var56 != 0) {
                         while (var56->effectType_18_5_ == 0x22) {
@@ -425,7 +425,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                             }
                             memset(var51.unknown_0_, -1, sizeof(var51));
                             var52 = 0;
-                            var50->unknown_0_ = func_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
+                            var50->unknown_0_ = ChooseEnemyAction_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
                             var56 = FindActionData_02079e2c((char*)var2, (short)var50->unknown_0_);
                             if (var56 == 0) {
                                 break;

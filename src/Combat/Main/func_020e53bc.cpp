@@ -12,22 +12,22 @@ extern "C" int func_020e545c(Struct_020e53bc* arg0, Type_020e53bc arg1);
 struct Struct_020e53bc_2 {
     unsigned int header_0_;
     void* pEntries_4_;
-    void* unknown_8_;
+    void* pStrings_8_;
 };
 
-// USA: func_020e53bc
-extern "C" ARM int func_020e53bc(struct Struct_020e53bc_2* arg0, struct Struct_020e53bc_2* arg1, unsigned char* arg2, Type_020e53bc arg3) {
+// USA: InitNounTableFromFile_020e53bc
+extern "C" ARM int InitNounTableFromFile_020e53bc(struct Struct_020e53bc_2* nounTable, struct Struct_020e53bc_2* fileData, unsigned char* arg2, Type_020e53bc callback) {
     *arg2 = 0;
-    if (arg1 == 0) return 0;
-    memcpy(arg0, arg1, 4);
-    arg0->pEntries_4_ = (char*)arg1 + 4;
-    arg0->unknown_8_ = (char*)arg1 + (GetNounTableEntriesSize_020e544c((Struct_020e53bc_3*)arg0) + 4);
-    if ((unsigned int)arg0->header_0_ >> 31) {
+    if (fileData == 0) return 0;
+    memcpy(nounTable, fileData, 4);
+    nounTable->pEntries_4_ = (char*)fileData + 4;
+    nounTable->pStrings_8_ = (char*)fileData + (GetNounTableEntriesSize_020e544c((Struct_020e53bc_3*)nounTable) + 4);
+    if ((unsigned int)nounTable->header_0_ >> 31) {
         *arg2 = 1;
         return 1;
     }
-    func_020e545c((Struct_020e53bc*)arg0, arg3);
-    arg0->header_0_ = (arg0->header_0_ & ~0x80000000) | 0x80000000;
-    arg1->header_0_ = (arg1->header_0_ & ~0x80000000) | 0x80000000;
+    func_020e545c((Struct_020e53bc*)nounTable, callback);
+    nounTable->header_0_ = (nounTable->header_0_ & ~0x80000000) | 0x80000000;
+    fileData->header_0_ = (fileData->header_0_ & ~0x80000000) | 0x80000000;
     return 1;
 }

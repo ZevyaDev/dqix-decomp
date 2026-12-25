@@ -131,7 +131,7 @@ extern "C" void FilterAndSortAlchemyRecipeList_02071ffc(Struct_02071ffc_4* recip
 extern "C" void ResetRecipeListPages_ov006_02158cac(void* menu);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44* menuLayout);
-extern "C" void func_ov006_02157184(Struct_ov006_02157184* arg0);
+extern "C" void HideKrakPotItemInfoPanel_ov006_02157184(Struct_ov006_02157184* krakPotMainScreen);
 extern "C" void func_ov006_0215745c(short arg0, signed char* arg1, signed char* arg2);
 extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
 
@@ -212,7 +212,7 @@ extern "C" ARM void UpdateKrakPotRecipeCategoryChoice_ov006_0215daf0(KrakPotMenu
             menu->unknown_394_ |= 0x20;
             menu->messageId_37e_ = 0;
             menu->messageStep_392_ = 0;
-            func_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
+            HideKrakPotItemInfoPanel_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
         }
         CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
     }
