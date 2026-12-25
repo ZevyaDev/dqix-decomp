@@ -35,7 +35,7 @@ struct TextWindow_0205d0e0 {
 struct Struct_ov000_0217a0a4 {
     char unknown_0_[0x188];
     char unknown_188_[REGION_OFFSET_2 - 0x188];
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
     char unknown_1d74_[REGION_OFFSET_3 - REGION_OFFSET_4];
     unsigned char unknown_1d79_;
     char unknown_1d7a_[REGION_OFFSET_5 - REGION_OFFSET_6];
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov000_0217a0a4(struct Struct_ov000_0217a0a4* arg0) {
             var1->unknown_c5_ &= ~0x40;
             var1->palette_c2_ = 0;
         }
-        arg0->unknown_1d72_ &= ~0x100;
+        arg0->flags_1d72_ &= ~0x100;
     }
     if (arg0->unknown_1d79_) {
         ShowCoOpDeGraceDescription_ov000_0217a19c(arg0, 0);

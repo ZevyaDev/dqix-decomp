@@ -15,7 +15,7 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int IsBMDJEntryVisible_0201bd74(void* zone, int entryId, int bmdjId);
 
 struct Struct_020ad4c4 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
 };
 
 // USA: func_020ad4c4
@@ -29,13 +29,13 @@ extern "C" ARM int func_020ad4c4(struct Struct_020ad4c4* arg0) {
 
     int var3 = 0;
     int var4 = 0;
-    if (arg0->unknown_0_ == 0x1198) {
+    if (arg0->currentZoneID_0_ == 0x1198) {
         var3 = 1;
         var4 = 7;
-    } else if (arg0->unknown_0_ == 0x1198 - 0xcb) {
+    } else if (arg0->currentZoneID_0_ == 0x1198 - 0xcb) {
         var3 = 3;
         var4 = 2;
-    } else if (arg0->unknown_0_ == 0x1198 - 0x68) {
+    } else if (arg0->currentZoneID_0_ == 0x1198 - 0x68) {
         if (GetStoryChapter_0201079c((char*)var0) >= 0x13) {
             return 0;
         }

@@ -12,7 +12,7 @@ struct Struct_0204483c_2 {
 };
 extern "C" void func_020457e8(struct Struct_0204483c_2* arg0, int arg1);
 
-struct Struct_020698ac { void* unknown_0_; };
+struct Struct_020698ac { void* pOutput_0_; };
 
 // USA: func_020698ac
 extern "C" ARM int func_020698ac(Struct_020698ac* arg0, int arg1) {
@@ -21,7 +21,7 @@ extern "C" ARM int func_020698ac(Struct_020698ac* arg0, int arg1) {
     void* var2;
     ParseTagNumbers_020696bc(arg1, &var0, 1);
     func_020457e8((struct Struct_0204483c_2*)GetMessageWindow_020421a0(), var0);
-    var2 = arg0->unknown_0_;
+    var2 = arg0->pOutput_0_;
     var1 = 0xff1e;
     memcpy(var2, &var1, 2);
     return 2;

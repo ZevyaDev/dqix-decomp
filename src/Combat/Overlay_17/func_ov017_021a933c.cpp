@@ -12,14 +12,14 @@ struct Struct_ov017_021a933c {
     char unknown_0_[0x14];
     int unknown_14_;
     char unknown_18_[Enum_ov017_021a933c_632 - 0x18];
-    Struct_0201099c_3 unknown_278_;
+    Struct_0201099c_3 stringList_278_;
 };
 
 struct Struct_ov017_021a933c_2 {
     char unknown_0_[Enum_ov017_021a933c_2460];
-    int unknown_99c_;
+    int textSoundType_99c_;
     char unknown_9a0_[Enum_ov017_021a933c_6578 - Enum_ov017_021a933c_2460 - sizeof(int)];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 };
 
 extern "C" Struct_ov017_021a933c_2* GetMessageWindow_020421a0(void);
@@ -37,20 +37,20 @@ extern "C" ARM void func_ov017_021a933c(Struct_ov017_021a933c* arg0, int arg1) {
         if (arg0->unknown_14_ == 1) arg1 += 0x64;
     }
 #if defined(jpn)
-    StartMessage_0204500c(var0, (const char*)((int)((StringList*)(&arg0->unknown_278_))->GetString((short)arg1)), 0);
+    StartMessage_0204500c(var0, (const char*)((int)((StringList*)(&arg0->stringList_278_))->GetString((short)arg1)), 0);
 #else
-    StartMessage_0204500c(var0, (const char*)((int)((StringList*)(&arg0->unknown_278_))->GetString((short)arg1)), 0, 0xe3);
+    StartMessage_0204500c(var0, (const char*)((int)((StringList*)(&arg0->stringList_278_))->GetString((short)arg1)), 0, 0xe3);
 #endif
 
     if (arg1 <= 0x12b && arg1 >= 0x64) {
-        var0->unknown_19b2_ = 1;
+        var0->hasTextSound_19b2_ = 1;
     } else {
-        var0->unknown_19b2_ = 0;
+        var0->hasTextSound_19b2_ = 0;
     }
     if (arg1 > 0x12b || arg1 < 0x64) return;
     if (arg0->unknown_14_ == 0) {
-        var0->unknown_99c_ = 2;
+        var0->textSoundType_99c_ = 2;
     } else {
-        var0->unknown_99c_ = 1;
+        var0->textSoundType_99c_ = 1;
     }
 }

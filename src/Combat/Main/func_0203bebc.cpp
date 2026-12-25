@@ -18,7 +18,7 @@ struct Canvas_020200c0_4 {
 
 struct Struct_0203bebc_4 {
     int unknown_0_;
-    signed char unknown_4_;
+    signed char width_4_;
 };
 
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
@@ -186,7 +186,7 @@ extern "C" ARM void func_0203bebc(void* arg0, void* arg1, void* arg2)
         int var31 = var27;
         struct Struct_0203bebc_4* var32 = (struct Struct_0203bebc_4*)GetFontGlyph_020425b4(var28, 0);
         if (var32 != 0) {
-            var31 = var32->unknown_4_;
+            var31 = var32->width_4_;
             func_0205b36c(&var24, var32, (short)var25, 0, 0xf, 0);
         }
         int var33 = var25 + GetFontKerning_020425e4(var26, var28, 0);

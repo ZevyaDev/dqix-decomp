@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_020e6d5c_5 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_020e6d5c_5 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 extern struct Struct_020e6d5c_5 gNullMemberFunctionPointer_020e6d5c;
 
 struct Struct_ov023_021fd984 { unsigned int unknown_0_[8]; };
@@ -12,8 +12,8 @@ struct Struct_ov023_021fbab0 { unsigned int unknown_0_; unsigned int unknown_4_;
 extern "C" ARM int func_ov023_021fbab0(void* arg0, void* arg1) {
     struct Struct_ov023_021fd984 var0;
     var0 = gInitialMapDisplayMenuObjectStateMethods_ov023_021fd984;
-    unsigned int var1 = gNullMemberFunctionPointer_020e6d5c.unknown_4_;
-    unsigned int var2 = gNullMemberFunctionPointer_020e6d5c.unknown_0_;
+    unsigned int var1 = gNullMemberFunctionPointer_020e6d5c.thisAdjustment_4_;
+    unsigned int var2 = gNullMemberFunctionPointer_020e6d5c.handlerAddress_0_;
     var0.unknown_0_[7] = var1;
     var0.unknown_0_[6] = var2;
     struct Struct_ov023_021fbab0* var3 = (struct Struct_ov023_021fbab0*)&var0;

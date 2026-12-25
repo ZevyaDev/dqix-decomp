@@ -13,7 +13,7 @@
 struct Struct_ov015_0218e670
 {
     char unknown_0_[0x24];
-    Object3D* unknown_24_;
+    Object3D* pModelObjects_24_;
     char unknown_28_[0x12];
     unsigned char unknown_3a_;
 };
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov015_0218e670(Struct_ov015_0218e670* arg0)
 #endif
     ResetMatrixStacks_020c5414();
     Nitro3DRenderConfig::SubmitToFifo();
-    arg0->unknown_24_->MaybeUpdateBonePositions();
+    arg0->pModelObjects_24_->MaybeUpdateBonePositions();
 #if defined(jpn)
     data_ov015_02194564.unknown_0_ = NULL;
     data_ov015_02194564.unknown_8_ = NULL;
@@ -92,11 +92,11 @@ extern "C" ARM void func_ov015_0218e670(Struct_ov015_0218e670* arg0)
     var8.x = var2.translation.x;
     var8.y = var2.translation.y;
     var8.z = var2.translation.z;
-    Vector3i var9 = arg0->unknown_24_->GetScale();
+    Vector3i var9 = arg0->pModelObjects_24_->GetScale();
     Vector3fixMultiply(&var6, &var9, &var6);
     Vector3fixMultiply(&var7, &var9, &var7);
     Vector3fixMultiply(&var8, &var9, &var8);
-    Vector3i var10 = arg0->unknown_24_->position_;
+    Vector3i var10 = arg0->pModelObjects_24_->position_;
     Vector3fix_Add(&var6, &var10, &var6);
     Vector3fix_Add(&var7, &var10, &var7);
     Vector3fix_Add(&var8, &var10, &var8);

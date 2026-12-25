@@ -6,14 +6,14 @@ struct Struct_ov000_0215a88c {
 };
 struct Struct_ov000_0215a88c_3 {
     char unknown_0_[8];
-    struct Struct_ov000_0215a88c* unknown_8_;
+    struct Struct_ov000_0215a88c* pFirstMessage_8_;
     char unknown_c_[0x13];
     unsigned char unknown_1f_;
 };
 
 // USA: func_ov000_0215fe00
 extern "C" ARM void func_ov000_0215fe00(struct Struct_ov000_0215a88c_3* arg0, struct Struct_ov000_0215a88c* arg1) {
-    struct Struct_ov000_0215a88c** var0 = &arg0->unknown_8_;
+    struct Struct_ov000_0215a88c** var0 = &arg0->pFirstMessage_8_;
     while (*var0 != NULL) {
         var0 = &(*var0)->unknown_4_;
     }

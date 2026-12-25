@@ -12,7 +12,7 @@ extern "C" ARM void func_0206f01c(Struct_0206ef48* arg0, SafeAllocator* arg1,
 
     memcpy(&arg0->table_0_.header_0_, &arg2->header_0_, sizeof(Struct_0206f01c));
     var0 = GetMonsterTableEntriesSize_0206f0f8(&arg0->table_0_.header_0_);
-    var1 = arg0->table_0_.header_0_.unknown_1_4_;
+    var1 = arg0->table_0_.header_0_.stringsSize_1_4_;
     if (var0) {
         arg0->table_0_.pEntries_4_ = static_cast<Struct_0206ef40*>(arg1->Allocate(var0));
     } else {

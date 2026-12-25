@@ -9,12 +9,12 @@ struct Struct_020687cc_2 {
 
 struct Struct_020687cc {
     char unknown_0_[0x18];
-    struct Struct_020687cc_2* unknown_18_;
+    struct Struct_020687cc_2* pItemNoun_18_;
 };
 
 // USA: func_020687cc
 extern "C" ARM int func_020687cc(int arg0, struct Struct_020687cc* arg1) {
-    struct Struct_020687cc_2* var0 = arg1->unknown_18_;
+    struct Struct_020687cc_2* var0 = arg1->pItemNoun_18_;
     if (var0 != NULL) {
         return var0->unknown_b_2_ == 0;
     }

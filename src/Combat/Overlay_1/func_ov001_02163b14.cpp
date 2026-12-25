@@ -23,8 +23,8 @@ struct Struct_ov001_02163b14 {
 #else
     char unknown1_0_[0x4c];
 #endif
-    SafeAllocator* unknown_4c_;
-    int unknown_50_;
+    SafeAllocator* pAllocator_4c_;
+    int textureArena_50_;
 };
 
 // USA: func_ov001_02163b14
@@ -46,8 +46,8 @@ extern "C" ARM int func_ov001_02163b14(void* arg0) {
     }
     if (var4 < 0) return 0;
 
-    SafeAllocator* var7 = var1->unknown_4c_;
-    int var8 = var1->unknown_50_;
+    SafeAllocator* var7 = var1->pAllocator_4c_;
+    int var8 = var1->textureArena_50_;
 
 #if defined(jpn)
     void* var9 = var7->Allocate(0x2864);

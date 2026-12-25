@@ -21,19 +21,19 @@ struct Struct_ov003_0216da90_2
 struct Struct_ov003_0216da90_3
 {
     short unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
+    short height_2_;
+    short tileX_4_;
     short unknown_6_;
 
     void inline_ov003_0216da90(short arg0, short arg1)
     {
         unknown_0_ = arg0;
-        unknown_2_ = arg1;
+        height_2_ = arg1;
     }
 
     void inline_ov003_0216da90_2(short arg0, short arg1)
     {
-        unknown_4_ = arg0;
+        tileX_4_ = arg0;
         unknown_6_ = arg1;
     }
 };

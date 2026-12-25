@@ -23,16 +23,16 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 
 struct Struct_ov017_021b2968 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[0x36];
-    unsigned int unknown_38_;
+    unsigned int flags_38_;
 };
 
 // USA: func_ov017_021b2968
 extern "C" ARM int func_ov017_021b2968(struct Struct_ov017_021b2968* arg0) {
     GameResources* var0 = GetGameResources();
 
-    unsigned int var1 = (arg0->unknown_38_ << 28) >> 31;
+    unsigned int var1 = (arg0->flags_38_ << 28) >> 31;
     if (var1) {
         void* var2 = (void*)GetMessageWindowStagingBuffer_020429d4();
         memset(var2, 0, 0x800);
@@ -57,6 +57,6 @@ extern "C" ARM int func_ov017_021b2968(struct Struct_ov017_021b2968* arg0) {
         EnablePlayerControl_020397c0(var5);
     }
 
-    arg0->unknown_1_ = 1;
+    arg0->isFinished_1_ = 1;
     return 8;
 }

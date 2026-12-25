@@ -6,7 +6,7 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index)
 extern "C" int TryChooseEnemyActionSlot_0208a03c(void* actionChooser, int slotIndex, int actorIndex, int* targetCount, int targetIndices);
 extern "C" int CollectEnemyActionTargets_ov000_02154a04(int battle, int actorIndex, int actionId, int targetIndices);
 
-struct Struct_0208a700 { char unknown_0_[0x18]; unsigned short unknown_18_[6]; };
+struct Struct_0208a700 { char unknown_0_[0x18]; unsigned short actionIds_18_[6]; };
 struct Struct_0208a700_2 { char unknown_0_[0x148]; Struct_0208a700* pMonsterBattleData_148_; };
 
 enum Enum_0208a700 { Enum_0208a700_0 = 0, Enum_0208a700_1 = 1, Enum_0208a700_2 = 2, Enum_0208a700_5 = 5 };
@@ -55,7 +55,7 @@ extern "C" ARM int func_0208a700(int* arg0, int arg1, int* arg2, int arg3) {
         for (var13 = 0; var13 < var11; var13++) {
             var14 = var9 + var12;
             if (TryChooseEnemyActionSlot_0208a03c(arg0, var14, arg1, arg2, arg3) != 0) {
-                return var15->unknown_18_[var14];
+                return var15->actionIds_18_[var14];
             }
             var12++;
             var12 %= var11;

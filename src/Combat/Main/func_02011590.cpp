@@ -6,10 +6,10 @@ struct Struct_02011590 {
 #else
     char unknown_0_[0x63D6];
 #endif
-    unsigned char unknown_63d6_;
+    unsigned char requestedMovie_63d6_;
 };
 
 // USA: func_02011590
 extern "C" ARM int func_02011590(struct Struct_02011590* arg0) {
-    return arg0->unknown_63d6_ != 0;
+    return arg0->requestedMovie_63d6_ != 0;
 }

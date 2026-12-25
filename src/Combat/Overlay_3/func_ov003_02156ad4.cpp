@@ -19,8 +19,8 @@ int IsAbbeyCancelPressed_ov003_02155208(void*);
 extern char gSoundEffectManager_02108760[];
 
 struct Struct_ov003_02156ad4_3 {
-    short unknown_0_;
-    short unknown_2_;
+    short messageId_0_;
+    short nextMessageId_2_;
 };
 
 struct Struct_ov003_02156ad4_4 {
@@ -98,18 +98,18 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
                 arg0->memberIndex_1f7_ = GetProtagonistObjectIndex_020100a8(var3);
                 arg0->step_1f9_ = 0;
                 if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->memberIndex_1f7_)) {
-                    var1->unknown_0_ = 8;
+                    var1->messageId_0_ = 8;
                     arg0->state_1f8_ = 7;
                     CloseMenuLayoutWindows_0207fe44(var0);
                     return;
                 }
                 arg0->menuFlags_1fc_ = arg0->menuFlags_1fc_ | 2;
-                var1->unknown_0_ = 9;
+                var1->messageId_0_ = 9;
                 arg0->state_1f8_ = 3;
                 arg0->step_1f9_ = 0;
             } else {
                 arg0->memberIndex_1f7_ = arg0->partyOrder_1f2_;
-                var1->unknown_0_ = 6;
+                var1->messageId_0_ = 6;
                 arg0->state_1f8_ = 2;
                 arg0->step_1f9_ = 2;
             }
@@ -118,12 +118,12 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
             unsigned char var4;
             if (arg0->unknown_1fb_ == 0) {
                 arg0->memberIndex_1f7_ = GetProtagonistObjectIndex_020100a8(var3);
-                var1->unknown_0_ = 0xe;
+                var1->messageId_0_ = 0xe;
                 arg0->state_1f8_ = 4;
                 var4 = 2;
             } else {
-                var1->unknown_0_ = 0xe;
-                var1->unknown_2_ = 0xf;
+                var1->messageId_0_ = 0xe;
+                var1->nextMessageId_2_ = 0xf;
                 arg0->state_1f8_ = 4;
                 var4 = 0;
             }
@@ -144,7 +144,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
             var8 = 0;
         found_done:
             if (var8 == 0) {
-                var1->unknown_2_ = 0x42;
+                var1->nextMessageId_2_ = 0x42;
                 arg0->state_1f8_ = 7;
             }
             break;
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
         if (IsAbbeyCancelPressed_ov003_02155208(arg0) != 0) {
             arg0->pCursorTextId_8_ = 0;
             CloseMenuLayoutWindows_0207fe44(var0);
-            var1->unknown_0_ = 5;
+            var1->messageId_0_ = 5;
             arg0->state_1f8_ = 7;
         }
     }
