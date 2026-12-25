@@ -5,11 +5,11 @@ extern "C" void StartSlowMotion_ov000_02163440(void*, short, unsigned short, uns
 
 struct Struct_ov025_021e821c {
     char unknown_0_[8];
-    short unknown_8_;
+    short slowMotionSpeed_8_;
     unsigned short unknown_a_;
     unsigned short unknown_c_;
 
-    short inline_ov025_021e821c() const { return unknown_8_; }
+    short inline_ov025_021e821c() const { return slowMotionSpeed_8_; }
     unsigned short inline_ov025_021e821c_2() const { return unknown_a_; }
     unsigned short inline_ov025_021e821c_3() const { return unknown_c_; }
 };

@@ -33,9 +33,9 @@ struct Struct_ov000_02179cdc_3 { char unknown_0_[0x100]; Struct_ov017_021ce704_2
 static inline Struct_ov017_021ce704_2* inline_ov017_021ce704(Struct_ov000_02179cdc_3* arg0) { return &arg0->unknown_100_; }
 static inline Struct_ov017_021ce704* inline_ov017_021ce704_2(Struct_ov017_021ce704_2* arg0) { return &arg0->unknown_1c_; }
 struct Struct_ov017_021ce704_4 {
-    Struct_ov017_021ce704_3 unknown_0_[3];
+    Struct_ov017_021ce704_3 levelStats_0_[3];
     unsigned int unknown_c_0_ : 10;
-    unsigned int unknown_d_2_ : 3;
+    unsigned int memberIndex_d_2_ : 3;
 };
 struct Struct_ov017_021ce704_5 { unsigned char unknown_0_; unsigned char unknown_1_[3]; unsigned int unknown_4_[4]; };
 extern "C" void* func_0202ae24();
@@ -52,17 +52,17 @@ extern "C" ARM void func_ov017_021ce704(int arg0) {
     Struct_ov017_021ce704_5 var3;
     var3.unknown_0_ = 0x12;
     Struct_ov017_021ce704_4* var4 = (Struct_ov017_021ce704_4*)var3.unknown_4_;
-    var4->unknown_0_[0].unknown_0_0_ = var2->unknown_100_.unknown_1c_.unknown_800_[0].unknown_0_0_;
-    var4->unknown_0_[0].unknown_1_2_ = var2->unknown_100_.unknown_1c_.unknown_800_[0].unknown_1_2_;
-    var4->unknown_0_[0].unknown_2_4_ = var2->unknown_100_.unknown_1c_.unknown_800_[0].unknown_2_4_;
+    var4->levelStats_0_[0].unknown_0_0_ = var2->unknown_100_.unknown_1c_.unknown_800_[0].unknown_0_0_;
+    var4->levelStats_0_[0].unknown_1_2_ = var2->unknown_100_.unknown_1c_.unknown_800_[0].unknown_1_2_;
+    var4->levelStats_0_[0].unknown_2_4_ = var2->unknown_100_.unknown_1c_.unknown_800_[0].unknown_2_4_;
     Struct_ov017_021ce704* var5 = inline_ov017_021ce704_2(inline_ov017_021ce704(var2));
-    var4->unknown_0_[1].unknown_0_0_ = var5->unknown_800_[1].unknown_0_0_;
-    var4->unknown_0_[1].unknown_1_2_ = var5->unknown_800_[1].unknown_1_2_;
-    var4->unknown_0_[1].unknown_2_4_ = var5->unknown_800_[1].unknown_2_4_;
-    var4->unknown_0_[2].unknown_0_0_ = var5->unknown_800_[2].unknown_0_0_;
-    var4->unknown_0_[2].unknown_1_2_ = var5->unknown_800_[2].unknown_1_2_;
-    var4->unknown_0_[2].unknown_2_4_ = var5->unknown_800_[2].unknown_2_4_;
+    var4->levelStats_0_[1].unknown_0_0_ = var5->unknown_800_[1].unknown_0_0_;
+    var4->levelStats_0_[1].unknown_1_2_ = var5->unknown_800_[1].unknown_1_2_;
+    var4->levelStats_0_[1].unknown_2_4_ = var5->unknown_800_[1].unknown_2_4_;
+    var4->levelStats_0_[2].unknown_0_0_ = var5->unknown_800_[2].unknown_0_0_;
+    var4->levelStats_0_[2].unknown_1_2_ = var5->unknown_800_[2].unknown_1_2_;
+    var4->levelStats_0_[2].unknown_2_4_ = var5->unknown_800_[2].unknown_2_4_;
     var4->unknown_c_0_ = var5->unknown_80c_0_;
-    var4->unknown_d_2_ = arg0;
+    var4->memberIndex_d_2_ = arg0;
     QueueOutgoingPacket_0205e330(var0, &var3, 0);
 }

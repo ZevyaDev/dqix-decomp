@@ -20,7 +20,7 @@ struct Struct_ov015_02190348_2 { void* unknown_0_; struct Struct_ov015_02190348_
 
 struct Struct_ov015_02190348_3 {
     char unknown_0_[0x2c];
-    struct Struct_ov015_02190348_2* unknown_2c_;
+    struct Struct_ov015_02190348_2* pFirstModelNode_2c_;
     char unknown_30_[0x19c - 0x2c - 4];
     unsigned char unknown_19c_;
     unsigned char unknown_19d_;
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov015_02190348(struct Struct_ov015_02190348_3* arg0) {
         void* var1 = func_020100bc(var0);
         DrawBoxSides_0208b610(*(struct Struct_ov015_02190348*)((char*)var1 + 0x10), 0x3dff, 0x800, 0x800, 0x800, 0);
     }
-    struct Struct_ov015_02190348_2* var2 = arg0->unknown_2c_;
+    struct Struct_ov015_02190348_2* var2 = arg0->pFirstModelNode_2c_;
     while (var2 != 0) {
         DrawViewerModel_ov015_0218f22c(var2->unknown_0_);
         var2 = var2->unknown_4_;

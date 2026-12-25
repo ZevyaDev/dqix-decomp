@@ -19,10 +19,10 @@ extern "C" void* ConvertMemberNameToGlyphIndices_02052a10(char* member);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021cc0cc {
-	unsigned char unknown_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	signed char unknown_4_;
-	unsigned char unknown_5_;
+	signed char protagonistObjectIndex_4_;
+	unsigned char memberCount_5_;
 	char unknown_6_[12];
 	unsigned char unknown_12_[2];
 };
@@ -36,9 +36,9 @@ extern "C" ARM void func_ov017_021cc0cc(void) {
 	if (!var3) return;
 
 	Struct_ov017_021cc0cc var4;
-	var4.unknown_0_ = 0x2b;
-	var4.unknown_4_ = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1);
-	var4.unknown_5_ = 1;
+	var4.kind_0_ = 0x2b;
+	var4.protagonistObjectIndex_4_ = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1);
+	var4.memberCount_5_ = 1;
 	#if defined(jpn)
     const char* var5 = var3->baseStats_->unk;
 #else

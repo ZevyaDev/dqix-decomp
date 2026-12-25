@@ -5,25 +5,25 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov017_021c840c {
 	unsigned char unknown_0_[4];
-	unsigned short unknown_4_;
-	unsigned char unknown_6_;
+	unsigned short fieldMonsterId_4_;
+	unsigned char timeOfDayIndex_6_;
 	unsigned char unknown_7_;
 	int unknown_8_;
 };
 
 struct Struct_ov017_021c840c_2 {
 	unsigned char unknown_0_[5];
-	unsigned char unknown_5_;
+	unsigned char timeOfDayIndex_5_;
 	unsigned char unknown_6_[2];
-	unsigned short unknown_8_;
+	unsigned short fieldMonsterId_8_;
 	unsigned char unknown_a_[0x20];
-	signed char unknown_2a_;
+	signed char ownerObjectIndex_2a_;
 };
 
 // USA: func_ov017_021c840c
@@ -40,9 +40,9 @@ extern "C" ARM void func_ov017_021c840c(int arg0, Struct_ov017_021c840c* arg1, G
 	void* var3 = GetBattle_ov017_021b8470(var1);
 	if (!var3) return;
 	int var4 = GetProtagonistObjectIndex_020100a8(arg2);
-	if (var2->unknown_2a_ == var4) return;
-	if (var2->unknown_8_ == arg1->unknown_4_) {
+	if (var2->ownerObjectIndex_2a_ == var4) return;
+	if (var2->fieldMonsterId_8_ == arg1->fieldMonsterId_4_) {
 		*(int*)((unsigned char*)var3 + 0x8000 + 0xe20) = arg1->unknown_8_;
-		var2->unknown_5_ = arg1->unknown_6_;
+		var2->timeOfDayIndex_5_ = arg1->timeOfDayIndex_6_;
 	}
 }

@@ -15,7 +15,7 @@ extern "C" void func_020397ac(unsigned char* arg0, unsigned int arg1);
 struct Struct_ov017_021d03a0 {
     unsigned char unknown_0_[4];
     unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char leaderObjectIndex_5_;
     unsigned char unknown_6_;
 };
 
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov017_021d03a0(int arg0, struct Struct_ov017_021d03a0* 
     signed char var3;
     int var4;
 
-    var0 = arg2->GetPartyMemberByIndex(arg1->unknown_5_);
+    var0 = arg2->GetPartyMemberByIndex(arg1->leaderObjectIndex_5_);
     if (var0 == 0) {
         return;
     }

@@ -10,8 +10,8 @@ extern "C" void SendDayTimer_ov017_021cdaa0(void);
 
 struct Struct_ov017_021cd9e8 {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_0_ : 4;
-    unsigned char unknown_4_4_ : 4;
+    unsigned char recipientIndex_4_0_ : 4;
+    unsigned char replyRecipientIndex_4_4_ : 4;
     unsigned char unknown_5_[3];
     int unknown_8_;
 };
@@ -19,13 +19,13 @@ struct Struct_ov017_021cd9e8 {
 // USA: func_ov017_021cd9e8
 extern "C" ARM void func_ov017_021cd9e8(int arg0, struct Struct_ov017_021cd9e8* arg1, GameState* arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
     signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-    if (arg1->unknown_4_0_ != var0) return;
+    if (arg1->recipientIndex_4_0_ != var0) return;
 
     if (arg1->unknown_8_ & 0x1) {
         SendDayTimer_ov017_021cdaa0();
     }
     if (arg1->unknown_8_ & 0x20) {
-        SendGrottoInfo_ov017_021cf730((signed char)arg1->unknown_4_4_, 0);
+        SendGrottoInfo_ov017_021cf730((signed char)arg1->replyRecipientIndex_4_4_, 0);
     }
 
     int var1 = -1;
@@ -38,5 +38,5 @@ extern "C" ARM void func_ov017_021cd9e8(int arg0, struct Struct_ov017_021cd9e8* 
     }
 
     if (!(arg1->unknown_8_ & 0x4)) return;
-    SendZoneEntryReply_ov017_021c4fa0(arg1->unknown_4_4_, var1);
+    SendZoneEntryReply_ov017_021c4fa0(arg1->replyRecipientIndex_4_4_, var1);
 }

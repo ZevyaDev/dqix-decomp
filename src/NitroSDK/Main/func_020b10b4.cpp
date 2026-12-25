@@ -2,8 +2,8 @@
 #include <globaldefs.h>
 
 struct Struct_020e91e0 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char widthShift_0_;
+    unsigned char heightShift_1_;
 };
 
 extern Struct_020e91e0 gFittingOBJSizeShifts_020e91e0[4][4];
@@ -75,8 +75,8 @@ extern "C" ARM unsigned int func_020b10b4(unsigned int arg0, unsigned int arg1, 
         {
             const Struct_020e91e0* var8 = inline_020b10b4_3((int)arg2, (int)arg3);
 
-            arg4 = var8->unknown_0_;
-            arg5 = var8->unknown_1_;
+            arg4 = var8->widthShift_0_;
+            arg5 = var8->heightShift_1_;
         }
     }
 }

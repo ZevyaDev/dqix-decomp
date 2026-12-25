@@ -12,9 +12,9 @@ extern "C" void UpdateCombatantEffectSlot_0205a020(unsigned char* slot, int tick
 
 struct Struct_020d7534_2 {
     char unknown_0_[0x50];
-    struct Struct_020d7534 unknown_50_;
+    struct Struct_020d7534 rotation_50_;
     char unknown_5c_[0x74];
-    int unknown_d0_;
+    int effectId_d0_;
     char unknown_d4_[4];
 };
 
@@ -36,15 +36,15 @@ extern "C" ARM void func_020d7534(struct Struct_020d7534_2* arg0) {
                 var6.unknown_4_ = ((Object3D*)((struct Struct_020a2be8*)var5))->GetHeight();
                 func_020d74a4(arg0, var2, var6);
 
-                if (arg0[var2].unknown_d0_ == 4) {
+                if (arg0[var2].effectId_d0_ == 4) {
                     struct Struct_020d7534_2* var7 = &arg0[var2];
                     int var8 = 0x6488;
-                    struct Struct_020d7534 var9 = var7->unknown_50_;
+                    struct Struct_020d7534 var9 = var7->rotation_50_;
                     var9.unknown_4_ = var9.unknown_4_ + 0x66 + 0x200;
                     if (var9.unknown_4_ > var8) {
                         var9.unknown_4_ = var9.unknown_4_ - var8;
                     }
-                    *(Vector3i*)((int*)&var7->unknown_50_) = *(Vector3i const*)((int*)&var9);
+                    *(Vector3i*)((int*)&var7->rotation_50_) = *(Vector3i const*)((int*)&var9);
                 }
                 UpdateCombatantEffectSlot_0205a020((unsigned char*)&arg0[var2], var1);
             }

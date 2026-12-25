@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Cache.h"
 
-extern "C" void VectorizedInvertedMemcpy(void* src, void* dst, int n);
+extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 
 struct Struct_020c0290 {
     unsigned short unknown_0_;
@@ -14,7 +14,7 @@ struct Struct_020c0290_2 {
     char unknown_0_[0x3c];
     unsigned short unknown_3c_;
     char unknown_3e_[0x44 - 0x3e];
-    int unknown_44_;
+    int gameId_44_;
     char unknown_48_[0x50 - 0x48];
     char unknown_50_[8];
 };
@@ -28,7 +28,7 @@ extern "C" ARM int func_020c0290(struct Struct_020c0290_2* arg0) {
     VectorizedInvertedMemcpy(arg0->unknown_50_, &var0, 8);
     CleanCacheRange(&var0, 8);
 
-    if (arg0->unknown_44_ != 0) goto fail;
+    if (arg0->gameId_44_ != 0) goto fail;
     if (var0.unknown_0_ != 0x2348 && *(volatile unsigned short*)&var0.unknown_0_ != 0xbd8a) goto fail;
     if (var0.unknown_6_ == 4) return 1;
 fail:

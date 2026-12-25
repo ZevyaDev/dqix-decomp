@@ -19,9 +19,9 @@ extern "C" struct WirelessLock_0208ab34_2* FindWirelessLock_020e3054(struct Wire
 struct Struct_ov017_021ceb28 {
     unsigned char unknown_0_[4];
     unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char lockId_5_;
     unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char ownerObjectIndex_7_;
 };
 
 // USA: func_ov017_021ceb28
@@ -30,16 +30,16 @@ extern "C" ARM void func_ov017_021ceb28(int arg0, struct Struct_ov017_021ceb28* 
     int var1 = IsNotLocalWirelessGuest_0202c508(arg4);
     if (var1 != 0 && arg0 > 0) {
         if (arg1->unknown_4_ != 0) {
-            RequestWirelessLock_020e321c(var0, arg1->unknown_5_, arg1->unknown_7_);
+            RequestWirelessLock_020e321c(var0, arg1->lockId_5_, arg1->ownerObjectIndex_7_);
         } else {
-            ReleaseWirelessLockOfOwner_020e33b4(var0, arg1->unknown_5_, arg1->unknown_7_);
+            ReleaseWirelessLockOfOwner_020e33b4(var0, arg1->lockId_5_, arg1->ownerObjectIndex_7_);
         }
         return;
     }
     if (arg0 != 0) return;
     signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-    if (arg1->unknown_7_ != var2) return;
-    struct WirelessLock_0208ab34_2* var3 = FindWirelessLock_020e3054((struct WirelessLock_0208ab34_2*)var0, arg1->unknown_5_);
+    if (arg1->ownerObjectIndex_7_ != var2) return;
+    struct WirelessLock_0208ab34_2* var3 = FindWirelessLock_020e3054((struct WirelessLock_0208ab34_2*)var0, arg1->lockId_5_);
     if (var3 == NULL) return;
     if (arg1->unknown_4_ != 0) {
         var3->state_2_ = 1;
