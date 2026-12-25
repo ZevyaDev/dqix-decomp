@@ -43,12 +43,12 @@ extern "C" void FreeLoadedFile_ov031_0223b710(void*);
 extern "C" void HideScreenLayers_ov031_0223cbbc(int, int);
 extern "C" void func_ov031_022357b4();
 extern "C" void* GetEditedConnectionSettings_ov031_02235c70();
-extern "C" void func_ov031_02236094(int);
+extern "C" void LoadSavedConnectionForEditing_ov031_02236094(int);
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int, int);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_02235cac(void*);
-extern "C" void func_ov031_02233248();
+extern "C" void OpenSetupMethodPage_ov031_02233248();
 extern "C" void func_ov031_02232024();
 extern "C" void func_ov031_0222cbe0();
 extern "C" void func_ov031_022340c0();
@@ -80,9 +80,9 @@ extern "C" ARM void CloseAccessPointListPage_ov031_0222c1b8() {
     REG_SCROLL_SUB = 0;
     if (gAccessPointListPage_ov031_02290c8c.pWork_4_->isChoiceConfirmed_54_ == 0) {
         func_ov031_022357b4();
-        func_ov031_02236094(((Struct_ov031_0222c1b8_3*)GetEditedConnectionSettings_ov031_02235c70())->connectionIndex_f4_);
+        LoadSavedConnectionForEditing_ov031_02236094(((Struct_ov031_0222c1b8_3*)GetEditedConnectionSettings_ov031_02235c70())->connectionIndex_f4_);
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
-        SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02233248);
+        SetWifiSetupFrameHandler_ov031_022274c0((int)OpenSetupMethodPage_ov031_02233248);
     } else if (gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ == 4) {
         func_ov031_022357b4();
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);

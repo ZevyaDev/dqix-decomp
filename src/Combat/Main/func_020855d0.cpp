@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
 extern signed char data_020e8b13[];
-extern signed char data_020e8b12[];
+extern signed char gEquipmentBattleParamPairs_020e8b12[];
 
 // USA: func_020855d0
 extern "C" ARM int func_020855d0(unsigned char* arg0) {
     int var0 = 0;
     signed char var1;
-    while ((var1 = data_020e8b12[var0 * 2]) != -1) {
+    while ((var1 = gEquipmentBattleParamPairs_020e8b12[var0 * 2]) != -1) {
         signed char var2 = data_020e8b13[var0 + var0];
         if (*(short*)(arg0 + (var2 << 5) + 0x1ac) > 0) {
             int var3 = *(int*)(arg0 + var1 * 0x2c + 0x2f4);

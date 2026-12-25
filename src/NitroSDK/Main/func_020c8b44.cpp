@@ -5,10 +5,10 @@
 // pokeheartgold/pokeblack/SonicRushAdventure-Decomp under the same name). Copies the trapped
 // register state out of the exception frame into a static OSExceptionContext, switching CPU
 // mode via cpsr/spsr to reach the banked sp/lr of the faulting mode.
-extern char data_021115b4;
+extern char gExceptionProcessorContext_021115b4;
 
 extern "C" ARM asm void func_020c8b44(void* exinfo) {
-    ldr r1, =data_021115b4
+    ldr r1, =gExceptionProcessorContext_021115b4
     mrs r2, cpsr
     str r2, [r1, #0x74]
     str r0, [r1, #0x6c]

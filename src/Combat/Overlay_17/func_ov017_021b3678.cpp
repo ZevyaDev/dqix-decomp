@@ -22,48 +22,48 @@ extern short gPartSlotBattleParamPairs_ov017_021d6b54;
 
 struct Struct_ov017_021b3678 {
     unsigned char unknown_0_[8];
-    short unknown_8_;
+    short memberIndex_8_;
     unsigned char unknown_a_[4];
-    int unknown_10_;
+    int loadTaskId_10_;
 };
 
-// USA: func_ov017_021b3678
-extern "C" ARM int func_ov017_021b3678(struct Struct_ov017_021b3678* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = (int)BackgroundLoader::GetInstance();
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_8_);
-    if (!var2) {
+// USA: QueuePartyMemberItemBattleParamsLoad_ov017_021b3678
+extern "C" ARM int QueuePartyMemberItemBattleParamsLoad_ov017_021b3678(struct Struct_ov017_021b3678* task) {
+    GameState* gameState = GameState::GetInstance();
+    int loader = (int)BackgroundLoader::GetInstance();
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, task->memberIndex_8_);
+    if (!partyMemberBase) {
         return 0;
     }
-    if (!func_02053c6c((unsigned char*)var2)) {
+    if (!func_02053c6c((unsigned char*)partyMemberBase)) {
         return 0;
     }
 
-    if (func_ov017_021b354c((Struct_ov017_021b3444*)var2)) {
-        char* var3 = *(char**)((char*)var2 + Enum_ov017_021b3678_336);
-        if (var3) {
-            *(unsigned char*)(var3 + 0x56e) = 0;
+    if (func_ov017_021b354c((Struct_ov017_021b3444*)partyMemberBase)) {
+        char* memberData = *(char**)((char*)partyMemberBase + Enum_ov017_021b3678_336);
+        if (memberData) {
+            *(unsigned char*)(memberData + 0x56e) = 0;
         }
-        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&gItemBattleParamPath_ov017_021d7ab6), (SafeAllocator*)(0));
+        task->loadTaskId_10_ = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)&gItemBattleParamPath_ov017_021d7ab6), (SafeAllocator*)(0));
         return 1;
     }
 
-    char* var4 = *(char**)((char*)var2 + Enum_ov017_021b3678_336);
-    char* var5 = var4 + 0x194;
-    char* var6 = var4 + 0x2f4;
-    unsigned char var7;
-    for (var7 = 0; var7 < 8; var7 = (var7 + 1) & 0xff) {
-        short var8 = *(short*)((char*)&gPartSlotBattleParamPairs_ov017_021d6b54 + var7 * 4);
-        if (var8 < 0) {
+    char* memberData = *(char**)((char*)partyMemberBase + Enum_ov017_021b3678_336);
+    char* equipment = memberData + 0x194;
+    char* battleParams = memberData + 0x2f4;
+    unsigned char i;
+    for (i = 0; i < 8; i = (i + 1) & 0xff) {
+        short partSlot = *(short*)((char*)&gPartSlotBattleParamPairs_ov017_021d6b54 + i * 4);
+        if (partSlot < 0) {
             continue;
         }
-        short var9 = *(short*)((char*)&data_ov017_021d6b56 + var7 * 4);
-        short var10 = *(short*)(var5 + var8 * 0x20 + 0x18);
-        short var11 = *(short*)(var6 + var9 * 0x2c + 0x28);
-        if (var10 == var11) {
+        short battleParamIndex = *(short*)((char*)&data_ov017_021d6b56 + i * 4);
+        short itemId = *(short*)(equipment + partSlot * 0x20 + 0x18);
+        short battleParamItemId = *(short*)(battleParams + battleParamIndex * 0x2c + 0x28);
+        if (itemId == battleParamItemId) {
             continue;
         }
-        arg0->unknown_10_ = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)&gItemBattleParamPath_ov017_021d7ab6), (SafeAllocator*)(0));
+        task->loadTaskId_10_ = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)&gItemBattleParamPath_ov017_021d7ab6), (SafeAllocator*)(0));
         return 1;
     }
     return 1;

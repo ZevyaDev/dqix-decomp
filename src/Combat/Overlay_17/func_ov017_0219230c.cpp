@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void SetGameObjectPolygonID_ov017_021923e0(void* gameObject, unsigned int polygonID);
-extern unsigned short data_ov017_021d618e[8];
+extern unsigned short gInitialPartyMemberPartObjectIndices_ov017_021d618e[8];
 
 // USA: func_ov017_0219230c
 extern "C" ARM void func_ov017_0219230c(int arg0, int arg1, unsigned int arg2) {
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov017_0219230c(int arg0, int arg1, unsigned int arg2) {
     int var3;
     int var4 = 8;
     unsigned short* var5 = (unsigned short*)var2;
-    unsigned short* var6 = data_ov017_021d618e;
+    unsigned short* var6 = gInitialPartyMemberPartObjectIndices_ov017_021d618e;
     do {
         unsigned short var7 = *var6;
         var6++;

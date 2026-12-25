@@ -392,7 +392,7 @@ extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void func_02066a6c(void* arg0, int arg1);
 extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
 extern "C" void func_020675fc(void* arg0);
-extern "C" void func_020654b8(void* arg0, int arg1, void* arg2, short arg3, short arg4, int arg5);
+extern "C" void DrawMessageGlyph_020654b8(void* window, int textWindow, void* glyphSlot, short x, short y, int textColor);
 extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
 extern "C" void func_020417b0(void* arg0, unsigned short arg1, void* arg2, int arg3);
 extern "C" void func_0204459c(void* arg0, int arg1);
@@ -605,7 +605,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
 
         if (isTextWindowPass != 0) {
             if (window->drawnCodeCount_40_ <= codeIndex) {
-                func_020654b8(window, window->pTextWindow_34_, glyphSlot, (short)glyphX, (short)(glyphY + 2), 0xf);
+                DrawMessageGlyph_020654b8(window, window->pTextWindow_34_, glyphSlot, (short)glyphX, (short)(glyphY + 2), 0xf);
             }
         } else if (window->unknown_19ce_) {
             if (window->unknown_44_ != window->typingPosition_78_) {

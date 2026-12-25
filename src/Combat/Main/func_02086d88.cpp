@@ -8,7 +8,7 @@
 struct ItemBag_02061c04_23;
 extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int itemId, int count);
 
-extern "C" int func_0207c894(void* arg0, int arg1, int arg2);
+extern "C" int RemoveItemFromEquipmentBag_0207c894(void* bag, int itemId, int category);
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
@@ -23,7 +23,7 @@ extern "C" ARM int RemoveItemFromBagsOrHeldItems_02086d88(unsigned char* party, 
     if (RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)party, itemId, 1) != 0) {
         return 1;
     }
-    if (func_0207c894(party + 0x1d4, itemId, 9) != 0) {
+    if (RemoveItemFromEquipmentBag_0207c894(party + 0x1d4, itemId, 9) != 0) {
         return 1;
     }
     if (RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)(party + 0xe04), itemId, 1) != 0) {

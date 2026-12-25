@@ -103,7 +103,7 @@ extern "C" void func_ov025_021ebb24(struct Struct_ov025_021ebb90_6* arg0);
 extern "C" int HasActionResultFlag_ov000_0215fd90(struct Struct_ov025_021ecc54_4* result, int flagIndex);
 extern "C" void func_ov025_021ed0b8(struct Struct_ov025_021ecc54_3* arg0, struct Struct_ov025_021ebb90_6* arg1);
 
-extern unsigned int data_ov025_021ef010[];
+extern unsigned int gResultDisplaySideSkipFlags_ov025_021ef010[];
 extern const int gResultDisplaySides_ov025_021ef008[];
 
 // USA: func_ov025_021ecc54
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
     var0[1] = arg1->unknown_0_->unknown_8_;
 
     for (int var2 = 0; var2 < 2; var2++) {
-        if (arg1->unknown_26_ & data_ov025_021ef010[var2]) continue;
+        if (arg1->unknown_26_ & gResultDisplaySideSkipFlags_ov025_021ef010[var2]) continue;
         for (int var3 = 0; var3 < var0[var2]; var3++) {
             struct Struct_ov025_021ecc54* var4 = arg1->unknown_0_;
             int var5 = -1;

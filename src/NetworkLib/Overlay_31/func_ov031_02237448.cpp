@@ -30,7 +30,7 @@ struct Struct_ov031_02237448_2 {
     unsigned char unknown_1c_[0x38];
 };
 Struct_ov031_02237448* gUSBConnectorSearch_ov031_02290d0c __attribute__((aligned(4)));
-extern const Struct_ov031_02249294 data_ov031_02249294;
+extern const Struct_ov031_02249294 gInitialUSBConnectorSearchSettings_ov031_02249294;
 extern const unsigned char gUSBConnectorSSID_ov031_02249288[];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov031_02237448(int arg0) {
         do {
             CopyWirelessStatus_020d4848(&gUSBConnectorSearch_ov031_02290d0c->unknown_13b8_);
         } while ((var2 = gUSBConnectorSearch_ov031_02290d0c)->unknown_13b8_ != 2);
-        var2->unknown1_1374_ = data_ov031_02249294;
+        var2->unknown1_1374_ = gInitialUSBConnectorSearchSettings_ov031_02249294;
         var2->unknown_1374_.unknown_0_ = var2->unknown_f00_;
         gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_8_ = func_020d4be8();
         GetUserSettings_020c99c8(&var0);

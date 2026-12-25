@@ -3,7 +3,7 @@
 struct Struct_ov031_0224909a { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
 
 extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_0224909a*);
-extern "C" void func_ov031_02232ce8(void);
+extern "C" void ShowConnectionListCursor_ov031_02232ce8(void);
 extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int);
 extern "C" void func_ov031_02232d64(int);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
@@ -20,7 +20,7 @@ extern "C" ARM void func_ov031_02232858(void) {
         if (IsTouchPressInRect_ov031_0223d49c(var1)) {
             SetButtonBarChoice_ov031_02222e20(1);
             gConnectionListPage_ov031_02290cc0 = var0;
-            func_ov031_02232ce8();
+            ShowConnectionListCursor_ov031_02232ce8();
             return;
         }
         var0++;

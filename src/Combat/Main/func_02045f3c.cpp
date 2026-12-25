@@ -4,7 +4,7 @@
 #if !defined(jpn)
 
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
-extern "C" void func_020654b8(void* arg0, void* arg1, Struct_0204166c* arg2, short arg3, short arg4, int arg5);
+extern "C" void DrawMessageGlyph_020654b8(void* window, void* textWindow, Struct_0204166c* glyphSlot, short x, short y, int textColor);
 extern "C" void func_020417b0(Struct_0204166c* arg0, int arg1, void* arg2, int arg3);
 
 extern const int gFontDefaultWidths_020e7a94[];
@@ -80,7 +80,7 @@ extern "C" ARM void func_02045f3c(Struct_02045f3c* arg0, unsigned short* arg1, i
             if (arg4 != 0x7fff) {
                 var10 = 5;
             }
-            func_020654b8(arg0, arg0->unknown_34_, var3, var5, arg3, var10);
+            DrawMessageGlyph_020654b8(arg0, arg0->unknown_34_, var3, var5, arg3, var10);
         } else {
             func_020417b0(var3, arg4, 0, 31);
         }

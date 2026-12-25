@@ -259,7 +259,7 @@ RemoveBACTLoadTask_ov025_021eb084 kind:function(arm,size=0x70) addr:0x021eb084
 func_ov025_021eb0f4 kind:function(arm,size=0x54) addr:0x021eb0f4
 func_ov025_021eb148 kind:function(arm,size=0x40) addr:0x021eb148
 func_ov025_021eb188 kind:function(arm,size=0x7c) addr:0x021eb188
-func_ov025_021eb204 kind:function(arm,size=0x1bc) addr:0x021eb204
+UpdateBACTEffectLoads_ov025_021eb204 kind:function(arm,size=0x1bc) addr:0x021eb204
 func_ov025_021eb3c0 kind:function(arm,size=0x20) addr:0x021eb3c0
 func_ov025_021eb3e0 kind:function(arm,size=0x4c) addr:0x021eb3e0
 func_ov025_021eb42c kind:function(arm,size=0x40) addr:0x021eb42c
@@ -313,10 +313,10 @@ gCheckedActionResultFlags_ov025_021eef40 kind:data(any) addr:0x021eef40
 gWaitSkipAnimationNames_ov025_021eef58 kind:data(any) addr:0x021eef58
 gDataPathPrefix_ov025_021eef78 kind:data(any) addr:0x021eef78
 gDataPathPrefix_ov025_021eefa0 kind:data(any) addr:0x021eefa0
-data_ov025_021eeff0 kind:data(any) addr:0x021eeff0
+gEffectNumberDigitCounts_ov025_021eeff0 kind:data(any) addr:0x021eeff0
 data_ov025_021eeff4 kind:data(any) addr:0x021eeff4
 gResultDisplaySides_ov025_021ef008 kind:data(any) addr:0x021ef008
-data_ov025_021ef010 kind:data(any) addr:0x021ef010
+gResultDisplaySideSkipFlags_ov025_021ef010 kind:data(any) addr:0x021ef010
 data_ov025_021ef020 kind:data(any) addr:0x021ef020
 data_ov025_021ef040 kind:data(any) addr:0x021ef040
 data_ov025_021ef060 kind:data(any) addr:0x021ef060

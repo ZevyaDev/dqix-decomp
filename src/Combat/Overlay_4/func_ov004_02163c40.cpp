@@ -20,9 +20,9 @@ struct SoundEffectManager_02108760;
 extern Struct_ov004_02163c40* gTreasureMapScreen_ov004_02171010;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 #if defined(jpn)
-extern unsigned short data_ov004_02170660[3];
+extern unsigned short gTreasureMapSortOrderStringIds_ov004_jpn_02170660[3];
 #else
-extern unsigned short data_ov004_0216fef8[3];
+extern unsigned short gTreasureMapSortOrderStringIds_ov004_0216fef8[3];
 #endif
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
@@ -57,9 +57,9 @@ extern "C" ARM int SortTreasureMaps_ov004_02163c40(void* menu) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     }
 #if defined(jpn)
-    COPY_ARRAY(sortOrderStringIds, data_ov004_02170660);
+    COPY_ARRAY(sortOrderStringIds, gTreasureMapSortOrderStringIds_ov004_jpn_02170660);
 #else
-    COPY_ARRAY(sortOrderStringIds, data_ov004_0216fef8);
+    COPY_ARRAY(sortOrderStringIds, gTreasureMapSortOrderStringIds_ov004_0216fef8);
 #endif
     sortOrderStringId = sortOrderStringIds[gTreasureMapScreen_ov004_02171010->sortOrder_18fa_];
     VectorizedInvertedMemcpy(gTreasureMapScreen_ov004_02171010, unsortedMaps, sizeof(unsortedMaps));

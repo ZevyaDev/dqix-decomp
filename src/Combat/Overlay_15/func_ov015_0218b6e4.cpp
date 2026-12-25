@@ -24,7 +24,7 @@ struct Struct_ov015_0218b6e4_2 {
 };
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern struct Struct_ov015_0218ba1c* data_ov015_02194560;
+extern struct Struct_ov015_0218ba1c* gCharacterViewerMenuTables_ov015_02194560;
 
 // USA: func_ov015_0218b6e4
 extern "C" ARM int func_ov015_0218b6e4(char* arg0, int arg1) {
@@ -77,6 +77,6 @@ extern "C" ARM int func_ov015_0218b6e4(char* arg0, int arg1) {
         var5 += 3;
     }
 
-    func_ov015_0218ba1c(data_ov015_02194560, &var2);
+    func_ov015_0218ba1c(gCharacterViewerMenuTables_ov015_02194560, &var2);
     return 1;
 }

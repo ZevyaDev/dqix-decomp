@@ -8,12 +8,12 @@ struct Struct_ov024_021df454_2;
 extern "C" int IsDazzled_ov024_021df6ec(struct Struct_ov024_021df454_2* combatant);
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
-extern unsigned short data_ov024_021feb64;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021feb64;
 
 // USA: func_ov024_021f5220
 extern "C" ARM int func_ov024_021f5220(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	unsigned short var0[4];
-	unsigned short* var1 = &data_ov024_021feb64;
+	unsigned short* var1 = &gInitialPartyCombatantIndices_ov024_021feb64;
 	unsigned short* var2 = var0;
 	int var3 = 4;
 	do {

@@ -17,7 +17,7 @@ extern "C" void func_02013018(Struct_02013018 *arg0);
 extern "C" void func_020130b0(Struct_020130b0 *arg0, Struct_020130b0 *arg1);
 extern "C" void func_020130e0(Struct_020130e0 *arg0, Struct_020130e0 *arg1);
 extern "C" int func_0201f1b0(Struct_020177d4_3 *arg0, int arg1);
-extern "C" void func_0201310c(void *arg0);
+extern "C" void UpdateNodeTreeTransforms_0201310c(void *rootNode);
 extern "C" int IsBattleSceneRunning_ov017_021b8b54(void *battleManager);
 
 struct Struct_020177d4_4 {

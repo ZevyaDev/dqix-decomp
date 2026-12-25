@@ -18,7 +18,7 @@ struct Struct_02108ff4 {
     unsigned char unknown_2_;
     unsigned char unknown_3_;
 };
-extern Struct_02108ff4 data_02108ff4[];
+extern Struct_02108ff4 gFieldItemSpotPresets_02108ff4[];
 
 struct Struct_0208e0c4_3 {
     unsigned int unknown_0_0_ : 4;
@@ -61,7 +61,7 @@ extern "C" ARM int func_0208e0c4(char* arg0) {
         arg0 += 0x40;
         var1->unknown_4_.unknown1_0_.unknown_2_1_ = (unsigned char)((Script::Parameter*)var2)->ToInt();
     } else {
-        unsigned char* var3 = (unsigned char*)data_02108ff4;
+        unsigned char* var3 = (unsigned char*)gFieldItemSpotPresets_02108ff4;
         var1->unknown_4_.unknown1_0_.unknown_0_4_ = *(unsigned short*)(var3 + var1->unknown_4_.unknown1_0_.unknown_0_0_ * 4);
         var1->unknown_4_.unknown1_0_.unknown_1_5_ = ((Struct_02108ff4*)(var3 + var1->unknown_4_.unknown1_0_.unknown_0_0_ * 4))->unknown_2_;
         arg0 += 0x40;

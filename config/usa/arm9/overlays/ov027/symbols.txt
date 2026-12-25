@@ -99,7 +99,7 @@ data_ov027_021dd8f8 kind:data(any) addr:0x021dd8f8
 @wstringBase0 kind:data(any) addr:0x021dd8fc local
 data_ov027_021dd910 kind:data(any) addr:0x021dd910
 gMultibootRequestedFileMask_ov027_021dd920 kind:bss addr:0x021dd920
-data_ov027_021dd924 kind:bss addr:0x021dd924
+gMultibootFileRegistrationCount_ov027_021dd924 kind:bss addr:0x021dd924
 gMultibootHostInfoSender_ov027_021dd940 kind:bss addr:0x021dd940
 gMultibootHostInfoBuffer_ov027_021dd980 kind:bss addr:0x021dd980
 data_ov027_021dd988 kind:bss addr:0x021dd988

@@ -6,7 +6,7 @@
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, unsigned short* indices, int maxCount, int filterFlags);
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 
-extern unsigned short data_ov024_021fec6c;
+extern unsigned short gInitialEnemyCombatantIndices_ov024_021fec6c;
 
 #pragma opt_common_subs off
 // USA: func_ov024_021f20b8
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov024_021f20b8(int* arg0, int arg1, int arg2, int* arg3,
     float var1;
     unsigned short* var2;
     unsigned short* var3 = var0;
-    unsigned short* var4 = &data_ov024_021fec6c;
+    unsigned short* var4 = &gInitialEnemyCombatantIndices_ov024_021fec6c;
     int var5 = 8;
     do {
         unsigned short* var6 = var3++;

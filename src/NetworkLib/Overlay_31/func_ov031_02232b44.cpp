@@ -13,9 +13,9 @@ extern "C" extern int LoadToMainObjStandardPalette(int, int, unsigned int);
 extern "C" void HideScreenLayers_ov031_0223cbbc(int, int);
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int, int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
-extern "C" void func_ov031_02228024(void);
+extern "C" void OpenWifiSetupMenuPage_ov031_02228024(void);
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
-extern "C" void func_ov031_02233248(void);
+extern "C" void OpenSetupMethodPage_ov031_02233248(void);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void func_ov031_02230ef0(unsigned char);
 extern "C" void OpenConnectionSettingsPage_ov031_0222ea24(void);
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov031_02232b44(void) {
 
 	if (gConnectionListPage_ov031_02290cc0.unknown_4_->unknown_1d_ == 2) {
 		SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);
-		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02228024);
+		SetWifiSetupFrameHandler_ov031_022274c0((int)OpenWifiSetupMenuPage_ov031_02228024);
 	} else {
 		switch (gConnectionListPage_ov031_02290cc0.unknown_0_) {
 		case 0:
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov031_02232b44(void) {
 		case 2:
 			SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, 0);
 			if (*(unsigned char*)(GetEditedConnectionSettings_ov031_02235c70() + 0xe7) == 0xff) {
-				SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02233248);
+				SetWifiSetupFrameHandler_ov031_022274c0((int)OpenSetupMethodPage_ov031_02233248);
 			} else {
 				SetWifiSetupPageArguments_ov031_0222750c(0, 0);
 				func_ov031_02230ef0(0);

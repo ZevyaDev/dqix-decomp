@@ -6,13 +6,13 @@
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 
 struct Struct_ov024_021f50cc { int unknown_0_; };
-extern unsigned short data_ov024_021feabc;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021feabc;
 
 // USA: func_ov024_021f50cc
 extern "C" ARM int func_ov024_021f50cc(struct Struct_ov024_021f50cc* arg0, int arg1, int arg2, int* arg3, void* arg4) {
 	short var0[4];
 	unsigned short* var1 = (unsigned short*)var0;
-	unsigned short* var2 = &data_ov024_021feabc;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021feabc;
 	int var3 = 4;
 	do {
 		unsigned short* var4 = var1++;

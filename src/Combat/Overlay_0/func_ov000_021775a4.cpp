@@ -17,7 +17,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-extern short data_ov000_021834bc[];
+extern short gBattleMiscMenuStringIds_ov000_021834bc[];
 
 // USA: func_ov000_021775a4
 extern "C" ARM void func_ov000_021775a4(void* arg0, char* arg1) {
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov000_021775a4(void* arg0, char* arg1) {
 
     struct Struct_0201099c_3* var4 = (struct Struct_0201099c_3*)((char*)arg0 + 0xb8);
     for (int var5 = 0; var5 < var3; var5++) {
-        int var6 = ((int)((StringList*)(var4))->GetString(data_ov000_021834bc[var5]));
+        int var6 = ((int)((StringList*)(var4))->GetString(gBattleMiscMenuStringIds_ov000_021834bc[var5]));
         AppendMenuEntry_02041b70(arg1, var1, (const char*)var6);
         if (var5 != var3 - 1) {
             int var7 = ((int)((StringList*)(var4))->GetString(0));

@@ -12,7 +12,7 @@ extern "C" ARM unsigned char GetWifiSetupLanguage_ov031_02227548(void);
 extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
 extern "C" void func_ov031_02232f58(void);
 extern "C" void func_ov031_02232fe8(void);
-extern "C" void func_ov031_02236094(void);
+extern "C" void LoadSavedConnectionForEditing_ov031_02236094(void);
 extern "C" void func_ov031_02233178(void);
 extern "C" void func_ov031_02232a84(void);
 extern signed char gEraseDialogDigitPositions_ov031_0224910c[];
@@ -75,7 +75,7 @@ lowField0:
     {
         unsigned char var7 = gConnectionListPage_ov031_02290cc0.unknown_0_;
         if (var7 <= 2) {
-            func_ov031_02236094();
+            LoadSavedConnectionForEditing_ov031_02236094();
         }
         PlayWifiSetupSoundEffect_ov031_02236878(6);
         func_ov031_02233178();

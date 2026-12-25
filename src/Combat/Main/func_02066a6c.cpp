@@ -102,7 +102,7 @@ extern "C" void DrawWindowFrame_0202f404(void*, int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
 extern "C" void func_02066ce0(Struct_02066a6c_4*, int, int, short);
 extern "C" void func_020417b0(Struct_02066a6c_4*, int, int, int);
-extern "C" void func_020654b8(Struct_02066a6c_7*, void*, Struct_02066a6c_4*, int, int, int);
+extern "C" void DrawMessageGlyph_020654b8(Struct_02066a6c_7*, void*, Struct_02066a6c_4*, int, int, int);
 
 // USA: func_02066a6c
 extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
@@ -148,7 +148,7 @@ extern "C" ARM void func_02066a6c(Struct_02066a6c_7* arg0, int arg1) {
                 if (var23 == 0xff19) { var19 += var16; continue; }
             }
             var14 = &arg0->unknown_9b8_[var23];
-            if (arg1) func_020654b8(arg0, arg0->unknown_34_, var14, var19, var20, 15);
+            if (arg1) DrawMessageGlyph_020654b8(arg0, arg0->unknown_34_, var14, var19, var20, 15);
             else {
                 func_02066ce0(var14, var19, var20, 0);
                 func_020417b0(var14, arg0->unknown_187c_, 0, 31);

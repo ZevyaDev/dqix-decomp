@@ -7,14 +7,14 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned 
 struct Struct_ov024_021df454_2;
 extern "C" int IsDazzled_ov024_021df6ec(struct Struct_ov024_021df454_2* combatant);
 
-extern unsigned short data_ov024_021fea5c;
+extern unsigned short gInitialPartyCombatantIndices_ov024_021fea5c;
 
 // USA: func_ov024_021f4ed4
 #pragma opt_common_subs off
 extern "C" ARM int func_ov024_021f4ed4(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	unsigned short var0[4];
 	unsigned short* var1 = var0;
-	unsigned short* var2 = &data_ov024_021fea5c;
+	unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021fea5c;
 	int var3 = 4;
 	do {
 		unsigned short* var4 = var1++;

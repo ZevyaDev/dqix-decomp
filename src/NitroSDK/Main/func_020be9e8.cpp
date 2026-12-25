@@ -110,11 +110,11 @@ struct Struct_021103b0 {
     unsigned char* unknown_8_;
 };
 
-extern Struct_021103b0 data_021103b0;
+extern Struct_021103b0 gStreamPlayerState_021103b0;
 extern SignedAllocatorList gFreeStreamBufferRequests_021103bc;
-extern Mutex data_021103c8;
+extern Mutex gNibbleDecodeBufferMutex_021103c8;
 extern Struct_021103e0 data_021103e0[8];
-extern unsigned char data_02110560[];
+extern unsigned char gStreamWorker_02110560[];
 extern Struct_02110a4c data_02110a4c[4];
 extern unsigned char data_02111020[512] __attribute__((aligned(32)));
 extern "C" void func_020bc8d0(Struct_020bc8d0*);
@@ -127,16 +127,16 @@ extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
     int var0;
     Struct_02110a4c* var1;
     int var2;
-    if (data_021103b0.unknown_0_) {
+    if (gStreamPlayerState_021103b0.unknown_0_) {
         func_020beaec(arg1);
         return;
     }
-    data_021103b0.unknown_0_ = 1;
+    gStreamPlayerState_021103b0.unknown_0_ = 1;
     gFreeStreamBufferRequests_021103bc.Initialize(0);
     for (var2 = 0; var2 < 8; var2++)
         gFreeStreamBufferRequests_021103bc.InsertAtEnd((SignedAllocatorHeader*)&data_021103e0[var2].unknown_0_);
-    ZeroInitializeMutex(&data_021103c8);
-    data_021103b0.unknown_8_ = data_02111020;
+    ZeroInitializeMutex(&gNibbleDecodeBufferMutex_021103c8);
+    gStreamPlayerState_021103b0.unknown_8_ = data_02111020;
     for (var0 = 0; var0 < 4; ++var0) {
         var1 = &data_02110a4c[var0];
         var1->unknown_110_0_ = 0;
@@ -149,5 +149,5 @@ extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
         var1->unknown_120_ = 0;
     }
     func_020beaec(arg1);
-    func_020bf2f8(data_02110560, (unsigned int)arg0);
+    func_020bf2f8(gStreamWorker_02110560, (unsigned int)arg0);
 }

@@ -4,7 +4,7 @@ struct MusicManager_02109bf4_4;
 struct Struct_0209c3b4_2;
 
 extern "C" void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int fadeDuration);
-extern "C" int func_0209c0f4(int arg0, int arg1);
+extern "C" int IsMusicUnloadedForBattle_0209c0f4(int musicIndex, int battleMusicIndex);
 extern "C" void PlayMusic_0209c3b4(struct Struct_0209c3b4_2* manager, int musicIndex);
 extern "C" void RestoreSoundHeapState_0203aa80(void* manager, int heapState);
 extern "C" int LoadSequenceDependencies_0203ab6c(void*, void*);
@@ -37,7 +37,7 @@ extern "C" ARM void EndBattleMusic_0209c530(struct MusicManager_0209c530* manage
     StopMusic_0209c678((struct MusicManager_02109bf4_4*)manager, 0);
     manager->musicState_b0_ = 1;
 
-    if (func_0209c0f4(manager->musicIndex_b8_, manager->battleMusicIndex_ba_) != 0) {
+    if (IsMusicUnloadedForBattle_0209c0f4(manager->musicIndex_b8_, manager->battleMusicIndex_ba_) != 0) {
         short musicIndex = manager->musicIndex_b8_;
         manager->musicIndex_b8_ = -1;
         PlayMusic_0209c3b4((struct Struct_0209c3b4_2*)manager, musicIndex);

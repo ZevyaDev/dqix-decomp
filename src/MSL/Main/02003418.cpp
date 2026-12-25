@@ -24,7 +24,7 @@ extern "C" char* func_02002cb4(double, char*, Struct_02003418);
 extern "C" char* func_020026b4(double, char*, Struct_02003418);
 extern "C" int func_020019c8(char*, const unsigned short*, unsigned int);
 extern const unsigned short gEmptyWideString_020eef28[];
-extern const char data_020eef2c[];
+extern const char gEmptyString_020eef2c[];
 
 // USA: func_02003418
 extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* arg2, Type_02003418 arg3) {
@@ -124,7 +124,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
                 if (func_020019c8(var3, var15, sizeof(var3)) < 0) goto invalid;
                 var6 = var3;
             } else var6 = FORMAT_ARGUMENT02003418(arg3, char*);
-            if (var6 == 0) var6 = data_020eef2c;
+            if (var6 == 0) var6 = gEmptyString_020eef2c;
             if (var2.unknown_3_) {
                 var9 = (unsigned char)*var6++;
                 if (var2.unknown_2_ && var9 > var2.unknown_c_) var9 = var2.unknown_c_;

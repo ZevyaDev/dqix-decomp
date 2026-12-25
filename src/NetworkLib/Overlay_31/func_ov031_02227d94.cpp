@@ -18,7 +18,7 @@ extern "C" void ShowScreenLayers_ov031_0223cb68(int, int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_02227f74();
 extern void* gWifiSetupMessages_ov031_02290c4c;
-extern const char* data_ov031_0224b6f8[];
+extern const char* gWifiSetupMessageFileNames_ov031_0224b6f8[];
 extern char gUSAWifiSetupMessageFileName_ov031_0224b714[];
 extern char gSubScreenSpriteDefinitionFileName_ov031_0224b724[];
 extern char gMainScreenSpriteDefinitionFileName_ov031_0224b738[];
@@ -32,8 +32,8 @@ extern char gWifiSetupMainObjCharacterDataFileName_ov031_0224b7d4[];
 extern char gWifiSetupMainObjPaletteFileName_ov031_0224b7ec[];
 extern char gWifiSetupMenuSubBGScreenDataFileName_ov031_0224b804[];
 extern char gConnectionListSubBGScreenDataFileName_ov031_0224b818[];
-// USA: func_ov031_02227d94
-extern "C" ARM void func_ov031_02227d94() {
+// USA: LoadWifiSetupResources_ov031_02227d94
+extern "C" ARM void LoadWifiSetupResources_ov031_02227d94() {
     func_ov031_02235c18();
     func_ov031_022275e0();
     func_ov031_022236e8();
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov031_02227d94() {
     func_ov031_02223358();
     if (GetWifiSetupLanguage_ov031_02227548() == 1 && HasWifiSetupStartFlag_ov031_02227570(2))
         gWifiSetupMessages_ov031_02290c4c = func_ov031_02227630(gUSAWifiSetupMessageFileName_ov031_0224b714);
-    else gWifiSetupMessages_ov031_02290c4c = func_ov031_02227630(data_ov031_0224b6f8[GetWifiSetupLanguage_ov031_02227548()]);
+    else gWifiSetupMessages_ov031_02290c4c = func_ov031_02227630(gWifiSetupMessageFileNames_ov031_0224b6f8[GetWifiSetupLanguage_ov031_02227548()]);
     func_ov031_0223bd58(1, GetLocalizedPath_ov031_02223478(gSubScreenSpriteDefinitionFileName_ov031_0224b724));
     func_ov031_0223bd58(0, GetLocalizedPath_ov031_02223478(gMainScreenSpriteDefinitionFileName_ov031_0224b738));
     LoadFileToVRAM_ov031_022234d8(gWifiSetupSubBGCharacterDataFileName_ov031_0224b74c, LoadToSubBG1CharacterData);

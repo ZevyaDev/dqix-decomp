@@ -490,7 +490,7 @@ func_ov001_02163f60 kind:function(arm,size=0xa4) addr:0x021654ec
 func_ov001_02164004 kind:function(arm,size=0x7c) addr:0x02165590
 func_ov001_02164080 kind:function(arm,size=0x34) addr:0x0216560c
 func_ov001_021640b4 kind:function(arm,size=0x60) addr:0x02165640
-func_ov001_02164114 kind:function(arm,size=0x80) addr:0x021656a0
+SetEventScriptNatives_ov001_02164114 kind:function(arm,size=0x80) addr:0x021656a0
 func_ov001_02164194 kind:function(arm,size=0x4c) addr:0x02165720
 func_ov001_021641e0 kind:function(arm,size=0x34) addr:0x0216576c
 func_ov001_02164214 kind:function(arm,size=0x34) addr:0x021657a0
@@ -538,7 +538,7 @@ gTimeOfDayDurations_ov001_02164d14 kind:data(any) addr:0x021662e0
 gTimeOfDayStartTimes_ov001_02164d24 kind:data(any) addr:0x021662f0
 gTimeOfDayStartTimes_ov001_02164d34 kind:data(any) addr:0x02166300
 gPartyMemberPartObjectIndices_ov001_02164d44 kind:data(any) addr:0x02166310
-data_ov001_02164d6c kind:data(any) addr:0x02166338
+gEventScriptOpcodes_ov001_02164d6c kind:data(any) addr:0x02166338
 data_ov001_02166494 kind:data(any) addr:0x02166494 ambiguous
 gPCModelPathPrefix_ov001_021656f4 kind:data(any) addr:0x02166cb8
 data_ov001_021656fd kind:data(any) addr:0x02166cc1

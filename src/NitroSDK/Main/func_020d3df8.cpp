@@ -95,7 +95,7 @@ struct Struct_020d3df8_4 {
 };
 
 extern Struct_021142e0 gWirelessIPC_021142e0;
-extern unsigned long data_02114380[10][Enum_020d3df8_64] __attribute__((aligned(32)));
+extern unsigned long gWirelessCommandBuffers_02114380[10][Enum_020d3df8_64] __attribute__((aligned(32)));
 extern "C" void func_020d468c();
 extern "C" void InitValueQueue_020c7de4(ValueQueue_ov031_0224e204*, int, int);
 extern "C" int EnqueueValue_020c7e0c(ValueQueue_ov031_0224e204*, void*, int);
@@ -142,9 +142,9 @@ extern "C" ARM Enum_020d3df8 func_020d3df8(void* arg0, unsigned short arg1, unsi
     }
     InitValueQueue_020c7de4(&gWirelessIPC_021142e0.unknown_8_, (int)gWirelessIPC_021142e0.unknown_28_, 10);
     for (int var2 = 0; var2 < 10; var2++) {
-        ((Struct_020d3df8_2*)data_02114380[var2])->unknown_0_ = 0x8000;
-        CleanCacheRange(data_02114380[var2], 2);
-        EnqueueValue_020c7e0c(&gWirelessIPC_021142e0.unknown_8_, data_02114380[var2], 1);
+        ((Struct_020d3df8_2*)gWirelessCommandBuffers_02114380[var2])->unknown_0_ = 0x8000;
+        CleanCacheRange(gWirelessCommandBuffers_02114380[var2], 2);
+        EnqueueValue_020c7e0c(&gWirelessIPC_021142e0.unknown_8_, gWirelessCommandBuffers_02114380[var2], 1);
     }
     SetArm9IPCCommandHandler(10, func_020d42e0);
     gWirelessIPC_021142e0.unknown_0_ = 1;

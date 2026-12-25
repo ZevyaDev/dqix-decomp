@@ -6,7 +6,7 @@ extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* in
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
-extern unsigned short data_ov024_021fedbc;
+extern unsigned short gInitialEnemyCombatantIndices_ov024_021fedbc;
 
 struct Struct_ov024_021f6500 { int unknown_0_; };
 
@@ -14,7 +14,7 @@ struct Struct_ov024_021f6500 { int unknown_0_; };
 extern "C" ARM int func_ov024_021f6500(struct Struct_ov024_021f6500* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	short var0[8];
 	unsigned short* var1 = (unsigned short*)var0;
-	unsigned short* var2 = &data_ov024_021fedbc;
+	unsigned short* var2 = &gInitialEnemyCombatantIndices_ov024_021fedbc;
 	int var3 = 8;
 	do {
 		unsigned short* var4 = var1++;

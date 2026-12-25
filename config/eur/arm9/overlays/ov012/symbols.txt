@@ -78,7 +78,7 @@ data_ov012_0218afaa kind:data(any) addr:0x0218afaa
 data_ov012_0218afac kind:data(any) addr:0x0218afac
 data_ov012_0218afbc kind:data(any) addr:0x0218afbc
 gProfileMenuTextWindowEntries_ov012_0218b008 kind:data(any) addr:0x0218b008
-data_ov012_0218b088 kind:data(any) addr:0x0218b088
+gProfileWindowTextMethods_ov012_0218b088 kind:data(any) addr:0x0218b088
 data_ov012_0218b108 kind:data(any) addr:0x0218b108
 data_ov012_0218b188 kind:data(any) addr:0x0218b188
 gCentSignReplacementText_ov012_0218b220 kind:data(any) addr:0x0218b220

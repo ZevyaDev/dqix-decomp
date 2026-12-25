@@ -3,7 +3,7 @@
 extern "C" int GetItemListCursorCategory_ov004_0215513c(void* menu, short* categoryGroup, short* category, short* subcategory);
 extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
 extern unsigned char* gItemListCompletion_ov004_021707c4;
-extern unsigned short data_ov004_0216fadc[];
+extern unsigned short gItemListSortOrderStringIds_ov004_0216fadc[];
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void* sortList);
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov004_02155a3c(void* arg0) {
     SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x34, var3, 0xf);
 
     unsigned char var4 = gItemListCompletion_ov004_021707c4[0x10];
-    unsigned short var5 = data_ov004_0216fadc[var4];
+    unsigned short var5 = gItemListSortOrderStringIds_ov004_0216fadc[var4];
     SetMenuTextLabelStringId_ov023_021f645c(arg0, 0x35, var5, 0xf);
 
     int var6 = (gItemListCompletion_ov004_021707c4[0x10] == 0) ? 1 : 0;
