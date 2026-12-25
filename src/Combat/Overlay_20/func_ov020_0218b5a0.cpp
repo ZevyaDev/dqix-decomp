@@ -23,14 +23,14 @@ struct Struct_ov020_0218b5a0 {
 #else
     char unknown1_c_[0x470 - 0xc];
 #endif
-    SafeAllocator unknown_470_;
+    SafeAllocator allocator_470_;
     SafeAllocator unknown_484_;
     char unknown_498_[0x4ec - 0x498];
-    int unknown_4ec_;
-    int unknown_4f0_;
-    int unknown_4f4_;
+    int mainTargetBrightness_4ec_;
+    int mainFadeRemainingMs_4f0_;
+    int subBrightness_4f4_;
     char unknown_4f8_[0x4fc - 0x4f8];
-    int unknown_4fc_;
+    int subFadeRemainingMs_4fc_;
     int unknown_500_;
 };
 
@@ -62,15 +62,15 @@ extern "C" ARM void func_ov020_0218b5a0(struct Struct_ov020_0218b5a0* arg0) {
     *(volatile unsigned short*)0x4000304 = *(volatile unsigned short*)0x4000304 & ~0x8000;
     *(volatile unsigned int*)0x4000580 = 0xbfff0000;
 
-    arg0->unknown_470_.ResetAllocatorPointer();
+    arg0->allocator_470_.ResetAllocatorPointer();
     arg0->unknown_484_.ResetAllocatorPointer();
 
     arg0->unknown_8_ = 0;
     arg0->unknown_500_ = 0;
 #if !defined(jpn)
-    arg0->unknown_4f0_ = 0;
-    arg0->unknown_4ec_ = 0;
-    arg0->unknown_4fc_ = 0;
-    arg0->unknown_4f4_ = 0;
+    arg0->mainFadeRemainingMs_4f0_ = 0;
+    arg0->mainTargetBrightness_4ec_ = 0;
+    arg0->subFadeRemainingMs_4fc_ = 0;
+    arg0->subBrightness_4f4_ = 0;
 #endif
 }

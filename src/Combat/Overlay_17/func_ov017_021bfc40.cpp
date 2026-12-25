@@ -30,12 +30,12 @@ struct Struct_ov017_021bfc40 {
     char unknown_0_[0x8];
     unsigned short unknown_8_;
     char unknown_a_[0x10 - 0xa];
-    unsigned char* unknown_10_;
+    unsigned char* pSprite_10_;
     char unknown_14_[0x16 - 0x14];
     short unknown_16_;
-    short unknown_18_;
+    short riseAngle_18_;
     char unknown_1a_[0x28 - 0x1a];
-    struct Struct_02015ef4 unknown_28_;
+    struct Struct_02015ef4 position_28_;
     char unknown_34_[0x48 - 0x34];
     unsigned char unknown_48_;
 };
@@ -69,13 +69,13 @@ extern "C" ARM int func_ov017_021bfc40(struct Struct_ov017_021bfc40* arg0) {
 
     GameState* var6 = GameState::GetInstance();
     void* var7 = func_020100bc(var6);
-    struct Struct_02015ef4 var8 = arg0->unknown_28_;
+    struct Struct_02015ef4 var8 = arg0->position_28_;
 
-    if (arg0->unknown_18_ < 0x191e) {
-        arg0->unknown_18_ += var6->GetTickCount() * 0x199;
+    if (arg0->riseAngle_18_ < 0x191e) {
+        arg0->riseAngle_18_ += var6->GetTickCount() * 0x199;
     }
 
-    var8.unknown_0_[1] += fix32sin(arg0->unknown_18_);
+    var8.unknown_0_[1] += fix32sin(arg0->riseAngle_18_);
 
     int var9;
     int var10;
@@ -85,7 +85,7 @@ extern "C" ARM int func_ov017_021bfc40(struct Struct_ov017_021bfc40* arg0) {
 
     int var11 = (var10 - 0xc) << 0xc;
     int var12 = (var9 - 0x28) << 0xc;
-    unsigned char* var13 = arg0->unknown_10_;
+    unsigned char* var13 = arg0->pSprite_10_;
     *(int*)(var13 + 0x1c) = var11;
     *(int*)(var13 + 0x20) = var12;
     *(int*)(var13 + 0x24) = 0;

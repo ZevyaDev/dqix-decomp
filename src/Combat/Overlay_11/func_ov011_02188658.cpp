@@ -8,15 +8,15 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02188658_2 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
+    ScriptValue_ov011_02184c30 id_0_;
+    ScriptValue_ov011_02184c30 heapId_8_;
+    int archivePathType_10_;
+    int pArchivePath_14_;
+    int fileNameType_18_;
+    int pFileName_1c_;
     ScriptValue_ov011_02184c30 unknown_20_;
-    ScriptValue_ov011_02184c30 unknown_28_;
-    ScriptValue_ov011_02184c30 unknown_30_;
+    ScriptValue_ov011_02184c30 bgIndex_28_;
+    ScriptValue_ov011_02184c30 priority_30_;
 };
 
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
@@ -35,21 +35,21 @@ struct Struct_ov011_02188658 { void* unknown_0_; char unknown_4_[0x54 - 4]; };
 
 // USA: func_ov011_02188658
 extern "C" ARM int func_ov011_02188658(struct Struct_ov011_02188658_2* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
-    int var1 = func_ov011_02184c30(&arg0->unknown_8_);
+    int var0 = func_ov011_02184c30(&arg0->id_0_);
+    int var1 = func_ov011_02184c30(&arg0->heapId_8_);
     int var2;
-    if (arg0->unknown_10_ == 2) var2 = arg0->unknown_14_;
+    if (arg0->archivePathType_10_ == 2) var2 = arg0->pArchivePath_14_;
     else var2 = 0;
     if (var2 == 0) return 0;
 
     int var3;
-    if (arg0->unknown_18_ == 2) var3 = arg0->unknown_1c_;
+    if (arg0->fileNameType_18_ == 2) var3 = arg0->pFileName_1c_;
     else var3 = 0;
     if (var3 == 0) return 0;
 
     int var4 = func_ov011_02184c30(&arg0->unknown_20_);
-    int var5 = func_ov011_02184c30(&arg0->unknown_28_);
-    int var6 = func_ov011_02184c30(&arg0->unknown_30_);
+    int var5 = func_ov011_02184c30(&arg0->bgIndex_28_);
+    int var6 = func_ov011_02184c30(&arg0->priority_30_);
 
     void* var7 = GetCurrentMenu_ov017_021b2164();
     void* var8 = func_ov011_021845f8(var7, var1);

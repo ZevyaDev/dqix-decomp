@@ -10,7 +10,7 @@
 #define func_0202ae24 func_0202a9dc
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
@@ -24,13 +24,13 @@ struct Struct_ov017_021c6d50 {
 };
 
 struct Struct_ov017_021c6d50_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    struct Struct_ov017_021c6d50 unknown_4_;
-    unsigned char unknown_6_;
+    unsigned short fieldMonsterId_0_;
+    unsigned short memberIndex_2_;
+    struct Struct_ov017_021c6d50 statusFields_4_;
+    unsigned char tensionStage_6_;
     unsigned char unknown_7_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short maxHP_8_;
+    unsigned short maxMP_a_;
     unsigned int unknown_c_;
 };
 
@@ -72,15 +72,15 @@ extern "C" ARM void func_ov017_021c6d50() {
         if (*((unsigned char*)var7->currentStats_ + 0x26) == 0) {
             continue;
         }
-        var5->unknown_0_ = *(unsigned short*)(var2 + 0x8);
-        var5->unknown_2_ = (unsigned short)var6;
-        var5->unknown_4_.unknown_0_0_ = inline_ov017_021c6d50(var7);
-        var5->unknown_4_.unknown_0_2_ = inline_ov017_021c6d50_2(var7);
-        var5->unknown_4_.unknown_0_6_ = inline_ov017_021c6d50_3(var7);
-        var5->unknown_4_.unknown_1_1_ = inline_ov017_021c6d50_4(var7);
-        var5->unknown_6_ = *((unsigned char*)var7->currentStats_ + 0x24);
-        var5->unknown_8_ = var7->baseStats_->primaryStats.maxHP;
-        var5->unknown_a_ = var7->baseStats_->primaryStats.maxMP;
+        var5->fieldMonsterId_0_ = *(unsigned short*)(var2 + 0x8);
+        var5->memberIndex_2_ = (unsigned short)var6;
+        var5->statusFields_4_.unknown_0_0_ = inline_ov017_021c6d50(var7);
+        var5->statusFields_4_.unknown_0_2_ = inline_ov017_021c6d50_2(var7);
+        var5->statusFields_4_.unknown_0_6_ = inline_ov017_021c6d50_3(var7);
+        var5->statusFields_4_.unknown_1_1_ = inline_ov017_021c6d50_4(var7);
+        var5->tensionStage_6_ = *((unsigned char*)var7->currentStats_ + 0x24);
+        var5->maxHP_8_ = var7->baseStats_->primaryStats.maxHP;
+        var5->maxMP_a_ = var7->baseStats_->primaryStats.maxMP;
         QueueOutgoingPacket_0205e330(var3, &var4, 0);
     }
 }

@@ -25,15 +25,15 @@ struct Struct_ov031_02206410_2 {
     unsigned char unknown_0_[0xd];
     unsigned char unknown_d_;
     unsigned char unknown_e_[2];
-    void* unknown_10_;
-    int unknown_14_;
-    void* unknown_18_;
-    int unknown_1c_;
-    unsigned short unknown_20_;
+    void* pFirstSegment_10_;
+    int firstSegmentLength_14_;
+    void* pSecondSegment_18_;
+    int secondSegmentLength_1c_;
+    unsigned short endOffset_20_;
     unsigned char unknown_22_[2];
-    unsigned short unknown_24_;
-    unsigned short unknown_26_;
-    void* unknown_28_;
+    unsigned short localPort_24_;
+    unsigned short remotePort_26_;
+    void* remoteIPAddress_28_;
 };
 extern "C" void* CreateSocketCommand_ov031_02205134(void*, void*, int);
 extern "C" int func_ov031_0220528c(Struct_ov031_0220528c*, void*);
@@ -51,37 +51,37 @@ extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsign
     int var3 = var0->unknown_f8_;
     int var4 = arg3 + arg2;
     if (var4 < var3) {
-        var1->unknown_10_ = var2 + arg3;
-        var1->unknown_14_ = arg2;
-        var1->unknown_18_ = 0;
+        var1->pFirstSegment_10_ = var2 + arg3;
+        var1->firstSegmentLength_14_ = arg2;
+        var1->pSecondSegment_18_ = 0;
         arg3 = var4;
-        var1->unknown_1c_ = 0;
+        var1->secondSegmentLength_1c_ = 0;
     } else {
-        var1->unknown_10_ = var2 + arg3;
-        var1->unknown_14_ = var3 - arg3;
-        var1->unknown_18_ = var2;
-        arg3 = arg2 - var1->unknown_14_;
-        var1->unknown_1c_ = arg3;
-        VectorizedInvertedMemcpy(arg1 + var1->unknown_14_, var1->unknown_18_, arg3);
+        var1->pFirstSegment_10_ = var2 + arg3;
+        var1->firstSegmentLength_14_ = var3 - arg3;
+        var1->pSecondSegment_18_ = var2;
+        arg3 = arg2 - var1->firstSegmentLength_14_;
+        var1->secondSegmentLength_1c_ = arg3;
+        VectorizedInvertedMemcpy(arg1 + var1->firstSegmentLength_14_, var1->pSecondSegment_18_, arg3);
     }
-    VectorizedInvertedMemcpy(arg1, var1->unknown_10_, var1->unknown_14_);
+    VectorizedInvertedMemcpy(arg1, var1->pFirstSegment_10_, var1->firstSegmentLength_14_);
     unsigned short var5 = var0->unknown_100_;
-    var1->unknown_20_ = arg3;
-    var0->unknown_100_ = var1->unknown_20_;
+    var1->endOffset_20_ = arg3;
+    var0->unknown_100_ = var1->endOffset_20_;
     if (arg0->socketType_73_ == 1) {
         if (arg0->unknown_74_ == 0) {
             arg0->unknown_74_ = func_ov031_02203078();
             arg0->unknown_a_ = arg0->unknown_74_;
         }
-        var1->unknown_24_ = arg0->unknown_74_;
+        var1->localPort_24_ = arg0->unknown_74_;
         if (arg0->unknown_78_ == 0 || arg5 != 0) {
-            var1->unknown_28_ = arg5;
-            var1->unknown_26_ = arg4;
+            var1->remoteIPAddress_28_ = arg5;
+            var1->remotePort_26_ = arg4;
         } else {
-            var1->unknown_28_ = arg0->unknown_78_;
-            var1->unknown_26_ = arg0->unknown_76_;
+            var1->remoteIPAddress_28_ = arg0->unknown_78_;
+            var1->remotePort_26_ = arg0->unknown_76_;
         }
-    } else var1->unknown_28_ = 0;
+    } else var1->remoteIPAddress_28_ = 0;
     if (func_ov031_0220528c(var0->unknown_10c_, var1)) {
         arg2 = 0;
         var0->unknown_100_ = var5;

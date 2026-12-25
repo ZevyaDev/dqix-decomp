@@ -31,11 +31,11 @@ struct Struct_02024000_4 {
     unsigned char *unknown_1cc_;
     int unknown_1d0_;
     int unknown_1d4_;
-    unsigned char unknown_1d8_;
-    unsigned char unknown_1d9_;
-    unsigned char unknown_1da_;
-    unsigned char unknown_1db_;
-    Struct_02024000_3 unknown_1dc_[2];
+    unsigned char stairsUpX_1d8_;
+    unsigned char stairsUpY_1d9_;
+    unsigned char stairsDownX_1da_;
+    unsigned char stairsDownY_1db_;
+    Struct_02024000_3 stairsTransforms_1dc_[2];
 };
 
 struct Struct_02024000 {
@@ -59,7 +59,7 @@ static inline fix32_t inline_02024000(fix32_t arg0, fix32_t arg1) {
 }
 
 static inline Struct_02024000_3 *inline_02024000_2(Struct_02024000_4 *arg0, int arg1) {
-    return arg0->unknown_1dc_ + arg1 - 1;
+    return arg0->stairsTransforms_1dc_ + arg1 - 1;
 }
 
 // USA: func_02024000
@@ -78,10 +78,10 @@ extern "C" ARM void func_02024000(void *arg0) {
     unsigned char *var4 = reinterpret_cast<unsigned char *>(var1) + Enum_02024000_28620 + (var3 % 20 - 1) * 32;
     Struct_02024000_4 *var5 = &var2->unknown_23ec_;
     Struct_02024000_3 *var6 = inline_02024000_2(var5, 1);
-    unsigned char var7 = var5->unknown_1d8_;
-    unsigned char var8 = var5->unknown_1d9_;
-    unsigned char var9 = var5->unknown_1da_;
-    unsigned char var10 = var5->unknown_1db_;
+    unsigned char var7 = var5->stairsUpX_1d8_;
+    unsigned char var8 = var5->stairsUpY_1d9_;
+    unsigned char var9 = var5->stairsDownX_1da_;
+    unsigned char var10 = var5->stairsDownY_1db_;
     bool var11 = false;
     bool var12 = false;
     Struct_02024000_3 *var13 = inline_02024000_2(var5, 2);
