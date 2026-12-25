@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_0208a910
-extern "C" ARM void func_0208a910(int* arg0) {
-    *arg0 = 0;
+// USA: ResetActionChooser_0208a910
+extern "C" ARM void ResetActionChooser_0208a910(int* actionChooser) {
+    *actionChooser = 0;
 }

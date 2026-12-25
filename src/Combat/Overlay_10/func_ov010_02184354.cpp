@@ -75,7 +75,7 @@ extern "C" struct Struct_02099950* func_02099950(struct Struct_02095924_2* arg0,
 extern "C" void* func_02033fa0(void* arg0);
 extern "C" void* func_02011584(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 
 struct Struct_020340b4;
@@ -224,7 +224,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
         LoadStringList_020728ac(&taskData->stringList_c_, &taskData->allocator_14_, scriptData, scriptSize, 0, 0, 0);
         loader->RemoveTask(taskData->loadTaskId_4_);
 
-        unsigned short* pit = (unsigned short*)func_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
+        unsigned short* pit = (unsigned short*)GetPitfallZoneIdAndPosition_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
         if (pit == NULL) {
             EndPitfallTask_ov010_021842d8((struct Struct_ov010_021842d8*)taskData);
             return 1;
@@ -302,7 +302,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
             messageWindow->isOpen_998_ = 1;
 #endif
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x64, 0);
-            unsigned short* pit = (unsigned short*)func_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
+            unsigned short* pit = (unsigned short*)GetPitfallZoneIdAndPosition_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
             if (pit != NULL) *pit = 0;
             taskData->step_0_ = 4;
         } else {
@@ -388,7 +388,7 @@ extern "C" ARM int UpdatePitfallTask_ov010_02184354(struct Struct_ov010_02184354
         pitPosition.z_4_ = (short)(position.z_8_ >> 4);
 
         if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
-            unsigned short* pit = (unsigned short*)func_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
+            unsigned short* pit = (unsigned short*)GetPitfallZoneIdAndPosition_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
             if (pit != NULL) {
                 pit[0] = zone->currentZoneID_0_;
                 pit[1] = pitPosition.x_0_;

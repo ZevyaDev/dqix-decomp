@@ -19,21 +19,21 @@ struct Struct_02019678 {
     unsigned short flags_2_;
 };
 
-// USA: func_02019678
-extern "C" ARM void func_02019678(void* arg0) {
+// USA: RestoreBMDJEntryVisibility_02019678
+extern "C" ARM void RestoreBMDJEntryVisibility_02019678(void* zone) {
     GameState::GetInstance();
     LightingManager::GetInstance();
-    void* var0 = *(void**)((char*)arg0 + Enum_02019678_1052);
-    while (var0 != 0) {
-        for (int var1 = 0; var1 < *(int*)((char*)var0 + 0x14); var1++) {
-            GetBMDJEntryRecord_0201f2a4((struct Struct_020177d4*)((char*)var0 + 4), var1);
-            struct Struct_02019678* var2 = (struct Struct_02019678*)((char*)(*(void**)((char*)var0 + 0x44)) + var1 * 0x70);
-            if (var2->flags_2_ & 0x40) continue;
-            int var3 = *(int*)var0;
-            int var4 = 0;
-            if (var3 >= 0) var4 = var3 & 0xff;
-            SetBMDJEntryVisible_02013380((struct BMDJEntry_02013380*)var2, var4, var2->flags_2_ & 0x20);
+    void* bmdj = *(void**)((char*)zone + Enum_02019678_1052);
+    while (bmdj != 0) {
+        for (int i = 0; i < *(int*)((char*)bmdj + 0x14); i++) {
+            GetBMDJEntryRecord_0201f2a4((struct Struct_020177d4*)((char*)bmdj + 4), i);
+            struct Struct_02019678* entry = (struct Struct_02019678*)((char*)(*(void**)((char*)bmdj + 0x44)) + i * 0x70);
+            if (entry->flags_2_ & 0x40) continue;
+            int id = *(int*)bmdj;
+            int bmdjId = 0;
+            if (id >= 0) bmdjId = id & 0xff;
+            SetBMDJEntryVisible_02013380((struct BMDJEntry_02013380*)entry, bmdjId, entry->flags_2_ & 0x20);
         }
-        var0 = *(void**)((char*)var0 + 0x54);
+        bmdj = *(void**)((char*)bmdj + 0x54);
     }
 }

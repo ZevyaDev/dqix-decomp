@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_02019678(void* arg0, int arg1);
+extern "C" void RestoreBMDJEntryVisibility_02019678(void* zone, int arg1);
 
 #if defined(jpn)
 enum { Enum_ov000_02163710_22865 = 0x5b41, Enum_ov000_02163710_3784 = 0xe44, Enum_ov000_02163710_21976 = 0x57c8 };
@@ -27,6 +27,6 @@ extern "C" ARM void RestoreBattleZoneModelVisibility_ov000_02163710(void* battle
             return;
         }
     }
-    func_02019678((char*)battleScene + Enum_ov000_02163710_3784, 1);
+    RestoreBMDJEntryVisibility_02019678((char*)battleScene + Enum_ov000_02163710_3784, 1);
     ((struct Struct_ov000_02163710*)((unsigned int)battleScene + Enum_ov000_02163710_22865))->isZoneVisibilityChanged_0_3_ = 0;
 }

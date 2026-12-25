@@ -126,7 +126,7 @@ extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int, int);
 extern "C" void SendPartyMemberBodyAppearance_ov017_021c4418(int, int);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(GameResources*, int);
 extern "C" int IsQueueEmpty_02046b08(void**);
-extern "C" void func_020732a8();
+extern "C" void RefreshAllPartyMemberColors_020732a8();
 extern "C" void QueueZoneReload_ov017_0219bd1c(int, int, int, int);
 extern "C" unsigned char* GetFollowCamera_020100f8(char*);
 extern "C" void ClearCameraFlags_020a28b0(unsigned char*, int);
@@ -258,7 +258,7 @@ extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* ta
         task->step_22_ = 5;
     } else if (task->step_22_ == 5) {
         if (!IsQueueEmpty_02046b08(((Struct_ov017_021a1284_3*)resources)->pModelLoadQueue_3700_)) return;
-        func_020732a8();
+        RefreshAllPartyMemberColors_020732a8();
         QueueZoneReload_ov017_0219bd1c(1, 0, 0, 0);
         if (zone->currentZoneID_ == 0x2710 || zone->currentZoneID_ == 0x2774) {
             ClearFlags04(resources, 0x601fe);

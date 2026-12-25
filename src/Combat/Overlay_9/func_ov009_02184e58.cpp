@@ -691,8 +691,8 @@ extern "C" void func_020de848(void* arg0);
 extern "C" void LoadItemTableByIds_020de9a4(void* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize, const void* itemIds, int itemIdCount);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
-extern "C" void func_ov023_021e4fd8(void* arg0);
-extern "C" void func_ov023_021e6198(void* arg0, int arg1);
+extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
+extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
 extern "C" void InitFollowCamera_020a2010(void* storage);
 struct Camera_0202e5c0;
 extern "C" void SetCameraEye_0202e5c0(Camera_0202e5c0* camera, int x, int y, int z);
@@ -817,16 +817,16 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
 #endif
         InitCharacterModel_ov023_021e4e8c(MODEL0);
         CreateCharacterModelAllocators_ov023_021e4f64(MODEL0, &menu->allocators_0_[3]);
-        func_ov023_021e4fd8(MODEL0);
-        func_ov023_021e6198(MODEL0, (int)menu->itemTable_c8_);
+        InitCharacterModelTextureArenas_ov023_021e4fd8(MODEL0);
+        SetCharacterModelItemTable_ov023_021e6198(MODEL0, (int)menu->itemTable_c8_);
         menu->pModels_7f0_[1] = menu->allocators_0_[3].Allocate(0xc20);
 #if !defined(jpn)
         void* nextModel = menu->pModels_7f0_[1];
 #endif
         InitCharacterModel_ov023_021e4e8c(MODEL1);
         CreateCharacterModelAllocators_ov023_021e4f64(MODEL1, &menu->allocators_0_[3]);
-        func_ov023_021e4fd8(MODEL1);
-        func_ov023_021e6198(MODEL1, (int)menu->itemTable_c8_);
+        InitCharacterModelTextureArenas_ov023_021e4fd8(MODEL1);
+        SetCharacterModelItemTable_ov023_021e6198(MODEL1, (int)menu->itemTable_c8_);
 
         if (menu->isCompanion_d95_ == 0)
         {

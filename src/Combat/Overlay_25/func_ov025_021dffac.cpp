@@ -20,7 +20,7 @@ struct Struct_ov025_021dffac_8 { int x_0_, z_4_; };
 extern "C" int IsAttackAction_ov000_02163690(int);
 extern "C" void* FindActionData_02079e2c(char*, int);
 extern "C" int func_ov000_021627fc(void*);
-extern "C" int func_ov025_021e1048(Struct_ov025_021dffac_4*, Struct_ov025_021dffac_7*);
+extern "C" int CollectCombatantEntries_ov025_021e1048(Struct_ov025_021dffac_4*, Struct_ov025_021dffac_7*);
 extern "C" unsigned char GetCombatantCell_020493a4(unsigned char*);
 extern "C" unsigned char GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" unsigned char GetCombatantReservedCell_020493ec(unsigned char*);
@@ -64,7 +64,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
     if (!actionData) return 0;
     if (!func_ov000_021627fc(battleScene)) return 0;
     Struct_ov025_021dffac_7 combatants[12];
-    int combatantCount = func_ov025_021e1048(battle, combatants);
+    int combatantCount = CollectCombatantEntries_ov025_021e1048(battle, combatants);
     Struct_ov025_021dffac_3* actions = battle->actions_821c_;
     int actionCount = battle->actionCount_8e24_;
     int currentActionIndex = battleScene->actionIndex_55d8_;

@@ -363,7 +363,7 @@ extern "C" unsigned short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, u
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
 extern "C" unsigned char func_0207c694(unsigned char* arg0, unsigned int arg1);
-extern "C" unsigned short* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" unsigned short* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" unsigned char GetMusicVolumeLevel_0209ca98(char* manager);
 extern "C" unsigned char GetSoundEffectVolumeLevel_0205ea18(unsigned char* manager);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
@@ -547,7 +547,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
                 source->returnZoneId_2c4c_ = gameStateView->savedReturnZoneId_7e74_;
             }
             source->unknown_2c4e_ = 0;
-            unsigned short* zoneIdAndPosition = func_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
+            unsigned short* zoneIdAndPosition = GetPitfallZoneIdAndPosition_020120a0((char*)gameState, GetProtagonistObjectIndex_020100a8(gameState));
             source->zoneIdAndPosition_2c50_[0] = zoneIdAndPosition[0];
             source->zoneIdAndPosition_2c50_[1] = zoneIdAndPosition[1];
             source->zoneIdAndPosition_2c50_[2] = zoneIdAndPosition[2];

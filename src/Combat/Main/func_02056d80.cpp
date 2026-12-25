@@ -100,7 +100,7 @@ extern "C" void* GetBeffEmitterTransformKeys_020550a8(Struct_020546c8*);
 extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
 extern "C" void* GetBeffLaunchKeys_020550d8(Struct_020546c8*);
 extern "C" void* func_020550f0(Struct_020546c8*);
-extern "C" void* func_02055090(Struct_020546c8*);
+extern "C" void* GetBeffSpawnPlacement_02055090(Struct_020546c8*);
 extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4*, Struct_020557a4*);
 
 // USA: StartBeffEmitter_02056d80
@@ -203,7 +203,7 @@ extern "C" ARM void StartBeffEmitter_02056d80(Struct_02056d80_4* emitter) {
     emitter->isEndingParticlesWithEmitter_38_ = emitterSettings->isEndingParticlesWithEmitter_3_;
     emitter->startDelay_154_ = emitterSettings->startDelay_1_;
     if (emitterSettings->isLooped_2_) emitter->isLooped_c_ = 1;
-    if (((Struct_02056d80_3*)func_02055090(emitter->pBeffResource_30_))->keyframeCount_c_ == 0) return;
+    if (((Struct_02056d80_3*)GetBeffSpawnPlacement_02055090(emitter->pBeffResource_30_))->keyframeCount_c_ == 0) return;
     firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->keyframes_11c_.ElementAfter(0);
     emitter->spawnTimer_150_ = firstKey->pKey_0_->frame_0_;
 }

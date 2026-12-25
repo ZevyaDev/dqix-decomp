@@ -17,7 +17,7 @@ extern "C" Vector3fix func_02049c08(struct Struct_02049c08_2* arg0);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" void ResetSortedListNode_ov025_021df554(void* node);
 extern "C" struct Struct_ov025_021def64_2* func_ov025_021df568(struct Struct_ov025_021def64_2* arg0, struct Struct_ov025_021def64_2* arg1);
-extern "C" struct Struct_ov025_021def64* func_ov025_021df5cc(struct Struct_ov025_021def64* arg0);
+extern "C" struct Struct_ov025_021def64* FindSortedListTail_ov025_021df5cc(struct Struct_ov025_021def64* node);
 extern "C" fix32_t fix32_Divide(fix32_t arg0, fix32_t arg1);
 
 static inline int inline_02061c04_5(int arg0, int arg1) { return (int)(((long long)arg0 * arg1 + 0x800) >> 12); }
@@ -77,7 +77,7 @@ extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_
         for (xInsertIndex = 1; xInsertIndex < combatantCount; xInsertIndex++) {
             firstXNode = func_ov025_021df568(firstXNode, &xNodes[xInsertIndex]);
         }
-        lastXNode = (struct Struct_ov025_021def64_2*)func_ov025_021df5cc((struct Struct_ov025_021def64*)firstXNode);
+        lastXNode = (struct Struct_ov025_021def64_2*)FindSortedListTail_ov025_021df5cc((struct Struct_ov025_021def64*)firstXNode);
         xSpan = (lastXNode->coordinate_0_ + lastXNode->pCombatant_c_->obj3D_.GetRadius() / 2) - (firstXNode->coordinate_0_ - firstXNode->pCombatant_c_->obj3D_.GetRadius() / 2);
         if (xSpan > 0x4000 && placedCount > 1) {
             int xGaps[16];
@@ -154,7 +154,7 @@ extern "C" ARM void GatherCombatantsAtCenter_ov025_021def64(struct Struct_ov025_
             for (struct Struct_ov025_021def64_2* walkedZNode = firstZNode; walkedZNode != NULL; walkedZNode = walkedZNode->pNext_8_) {
             }
         }
-        lastZNode = (struct Struct_ov025_021def64_2*)func_ov025_021df5cc((struct Struct_ov025_021def64*)firstZNode);
+        lastZNode = (struct Struct_ov025_021def64_2*)FindSortedListTail_ov025_021df5cc((struct Struct_ov025_021def64*)firstZNode);
         zSpan = (lastZNode->coordinate_0_ + lastZNode->pCombatant_c_->obj3D_.GetRadius() / 2) - (firstZNode->coordinate_0_ - firstZNode->pCombatant_c_->obj3D_.GetRadius() / 2);
         if (zSpan > 0x4000 && placedCount > 1) {
             int zGaps[16];

@@ -58,7 +58,7 @@ extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int pa
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 extern "C" struct Struct_ov000_0217d438* func_02053c6c(unsigned char* arg0);
 extern "C" void func_ov000_02170ffc(void* arg0);
-extern "C" int func_ov000_02177798(void* arg0);
+extern "C" int RefreshBattleTacticsMemberMenuText_ov000_02177798(void* battleUI);
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
 extern "C" void RestartPartyCommandInput_ov000_0217fa60(void* battleUI);
 extern "C" void ResetToPartyCommandMenu_ov000_02174c14(void* battleUI);
@@ -86,7 +86,7 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
                     if ((signed char)var4->unknown_94c_ != arg0->unknown_1d6c_) {
                         var4->unknown_94c_ = arg0->unknown_1d6c_;
                         func_ov000_02170ffc(var2);
-                        func_ov000_02177798(arg0);
+                        RefreshBattleTacticsMemberMenuText_ov000_02177798(arg0);
                     }
                 }
             }

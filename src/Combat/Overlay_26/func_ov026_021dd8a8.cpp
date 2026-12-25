@@ -107,7 +107,7 @@ extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" void* GetBattleUI_ov000_02160f08(void*);
 extern "C" void* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
-extern "C" char* func_ov026_021d8a78(void*);
+extern "C" char* GetBattleStringInTextBuffer_ov026_021d8a78(void*);
 
 extern signed char data_ov026_021de6a6[];
 extern signed char data_ov026_021de6a8[];
@@ -278,7 +278,7 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e
         strcat(message, textBuffer);
     } else if (battle->surpriseSide_8e49_ == 2) {
         strcat(message, gMessageAutoTag_ov026_021deebd);
-        strcat(message, func_ov026_021d8a78((void*)data_ov026_021de6a2[battleSetup->fieldMonsterId_8_ % 2]));
+        strcat(message, GetBattleStringInTextBuffer_ov026_021d8a78((void*)data_ov026_021de6a2[battleSetup->fieldMonsterId_8_ % 2]));
         if (isTargetPlural) {
             messageWindow->isTargetPlural_19d7_ = 1;
         }

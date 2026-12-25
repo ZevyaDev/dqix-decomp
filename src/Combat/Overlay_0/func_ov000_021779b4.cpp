@@ -26,31 +26,31 @@ struct Struct_ov000_021779b4 {
     int y_48_;
 };
 
-// USA: func_ov000_021779b4
-extern "C" ARM void func_ov000_021779b4(void* arg0, struct Struct_ov000_021779b4* arg1, int arg2, int arg3) {
-    char* var0 = (char*)arg0;
-    if (arg1 == 0) {
+// USA: OpenBattleTacticsMenu_ov000_021779b4
+extern "C" ARM void OpenBattleTacticsMenu_ov000_021779b4(void* battleUI, struct Struct_ov000_021779b4* panel, int panelCount, int enemyTargetCount) {
+    char* battleUIView = (char*)battleUI;
+    if (panel == 0) {
         return;
     }
-    int var1 = arg1->x_44_;
-    int var2 = arg1->y_48_;
-    ConfigureBattleMenuCursors_ov000_0217c638(var0, arg2, arg3);
-    char* var3 = var0 + 0x188;
-    *(short*)(var3 + 0xa0) = 0x17;
-    *(short*)(var3 + 0xa2) = 7;
-    *(short*)(var3 + 0xa4) = (var1 >> 3) + 9;
-    *(short*)(var3 + 0xa6) = (var2 >> 3) + 1;
-    *(short*)(var3 + 0xa8) = 0xc;
-    *(short*)(var3 + 0xaa) = 0xa;
-    *(short*)(var3 + 0xac) = 0xa;
-    *(short*)(var3 + 0xae) = 0xf;
-    *(unsigned char*)(var3 + 0xb1) = 4;
-    void* var4 = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
-    memset(var4, 0, REGION_OFFSET_1);
-    func_ov000_02177ac8(var0, var4);
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
+    ConfigureBattleMenuCursors_ov000_0217c638(battleUIView, panelCount, enemyTargetCount);
+    char* windowManager = battleUIView + 0x188;
+    *(short*)(windowManager + 0xa0) = 0x17;
+    *(short*)(windowManager + 0xa2) = 7;
+    *(short*)(windowManager + 0xa4) = (panelX >> 3) + 9;
+    *(short*)(windowManager + 0xa6) = (panelY >> 3) + 1;
+    *(short*)(windowManager + 0xa8) = 0xc;
+    *(short*)(windowManager + 0xaa) = 0xa;
+    *(short*)(windowManager + 0xac) = 0xa;
+    *(short*)(windowManager + 0xae) = 0xf;
+    *(unsigned char*)(windowManager + 0xb1) = 4;
+    void* text = *(void**)((char*)GetMessageWindow_020421a0() + REGION_OFFSET_0);
+    memset(text, 0, REGION_OFFSET_1);
+    func_ov000_02177ac8(battleUIView, text);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var0 + 0x188, var4, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(battleUIView + 0x188, text, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var3, var4, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, text, 0, 1, 0, 1, 0, 0);
 #endif
 }

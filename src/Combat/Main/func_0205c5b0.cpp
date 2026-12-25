@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0205c5b0_2;
-extern "C" int func_0205c6bc(Struct_0205c5b0_2*);
+extern "C" int MoveTouchMenuCursorToTouchPoint_0205c6bc(Struct_0205c5b0_2*);
 struct MenuCursor_0205bd04;
 extern "C" int GetTouchedMenuCursorIndex_0205bd04(struct MenuCursor_0205bd04*);
 struct MenuCursor_0205bb04;
@@ -34,7 +34,7 @@ extern "C" ARM int UpdateMenuCursors_0205c5b0(void* cursors, void* ticks) {
     int previousTouchedIndex = cursorPair->touchedIndex_34_;
 
     if (cursorPair->isTouchMenuCursorEnabled_94_ != 0) {
-        if (func_0205c6bc((Struct_0205c5b0_2*)cursors) != 0) {
+        if (MoveTouchMenuCursorToTouchPoint_0205c6bc((Struct_0205c5b0_2*)cursors) != 0) {
             int touchedIndex = GetTouchedMenuCursorIndex_0205bd04((struct MenuCursor_0205bd04*)((char*)cursorPair + 0x4));
             SetMenuCursorIndex_0205bb04((struct MenuCursor_0205bb04*)((char*)cursorPair + 0x54), touchedIndex);
             ResetKeyMenuCursorInput_0205bf3c((struct KeyMenuCursor_0205bf3c*)((char*)cursorPair + 0x54));

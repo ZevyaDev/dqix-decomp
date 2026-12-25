@@ -22,9 +22,9 @@ extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int lis
 extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" void func_ov025_021ed124(unsigned char* arg0);
 extern "C" void ClearResultDisplays_ov025_021ebab4(char* resultDisplays);
-extern "C" void func_ov025_021ed31c(char*, int);
-extern "C" void func_ov025_021ed324(void* arg0, const char* arg1);
-extern "C" void func_ov025_021ed314(char*, int);
+extern "C" void SetBattleMessageQueueStrings_ov025_021ed31c(char*, int);
+extern "C" void SetBattleMessageQueueItemName_ov025_021ed324(void* messageQueue, const char* itemName);
+extern "C" void SetBattleMessageQueueAction_ov025_021ed314(char*, int);
 struct Struct_ov000_0216fe48;
 extern "C" void func_ov000_0216fe48(Struct_ov000_0216fe48*);
 struct Struct_ov000_0216fd0c;
@@ -278,9 +278,9 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     if ((action->unknown_c_1_ && action->unknown_c_2_) || (action->unknown_c_4_ && action->unknown_c_5_)) {
         bactResources[0x5d0] = 1;
     }
-    func_ov025_021ed31c(bactResources + 0x5e8, (int)(bactResources + 0x798));
-    func_ov025_021ed324(bactResources + 0x5e8, 0);
-    func_ov025_021ed314(bactResources + 0x5e8, (int)action);
+    SetBattleMessageQueueStrings_ov025_021ed31c(bactResources + 0x5e8, (int)(bactResources + 0x798));
+    SetBattleMessageQueueItemName_ov025_021ed324(bactResources + 0x5e8, 0);
+    SetBattleMessageQueueAction_ov025_021ed314(bactResources + 0x5e8, (int)action);
     func_ov000_0216fe48((Struct_ov000_0216fe48*)(bactResources + 0x798));
     func_ov000_0216fd0c((Struct_ov000_0216fd0c*)(bactResources + 0x798));
     bactResources[0x87c] = 0;
@@ -295,7 +295,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     if (action->unknown_4_ != 0) itemId = action->unknown_4_;
     if (itemId > 0) {
         if (itemId == *(int*)(bactResources + 0x884)) {
-            func_ov025_021ed324(bactResources + 0x5e8, bactResources + 0x83c);
+            SetBattleMessageQueueItemName_ov025_021ed324(bactResources + 0x5e8, bactResources + 0x83c);
 #if !defined(jpn)
             *(short*)(bactResources + 0x794) = itemId;
 #endif
@@ -312,7 +312,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     } else {
         *(int*)(bactResources + 0x884) = 0;
         bactResources[0x87c] = 1;
-        func_ov025_021ed324(bactResources + 0x5e8, 0);
+        SetBattleMessageQueueItemName_ov025_021ed324(bactResources + 0x5e8, 0);
     }
     for (Struct_ov000_0215b278* actorNode = action->unknown_10_; actorNode != 0; actorNode = actorNode->pNext_30_) {
         void* combatant = ((GameState*)gameState)->GetCombatantByIndex(actorNode->combatantIndex_20_);

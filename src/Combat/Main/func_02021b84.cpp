@@ -28,7 +28,7 @@ extern char data_020ef4b1[], data_020ef4c9[], data_020ef4d0[];
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0203bd08(void);
 extern "C" void* GetBGVRAMManager_0203b628(void);
-extern "C" void func_02021428(void* arg0, int arg1);
+extern "C" void FadeOutSubScreen_02021428(void* subScreenDisplay, int duration);
 
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
 extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
@@ -98,7 +98,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
     step = subScreenDisplay->step_9c2_;
 
     if (step == 0) {
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         loader->AddFence();
         subScreenDisplay->treasureMapBGLoadTaskId_9fc_ = loader->QueueLoadFile(
 #if defined(jpn)
@@ -133,7 +133,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
             (SafeAllocator*)0);
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     } else if (step == 1) {
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
         if (loader->GetTaskStatus(subScreenDisplay->treasureMapBGLoadTaskId_9fc_) == 0) return;
         if (loader->GetTaskStatus(subScreenDisplay->treasureMapImageLoadTaskId_a00_) == 0) return;

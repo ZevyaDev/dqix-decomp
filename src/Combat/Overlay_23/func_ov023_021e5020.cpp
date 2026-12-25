@@ -10,7 +10,7 @@ struct Struct_ov009_02188454;
 struct ItemTable_0201099c_10;
 
 extern "C" void SetObject3DRotationFromVector_ov023_021e60c4(void* object, struct Struct_ov009_02188454* rotation);
-extern "C" void func_ov023_021e5fdc(void* arg0, short* arg1, short* arg2);
+extern "C" void GetAppearancePartItemIds_ov023_021e5fdc(void* memberIndex, short* partItemIds, short* appearance);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 
 struct Struct_ov023_021e5020_4
@@ -197,7 +197,7 @@ extern "C" ARM void UpdateCharacterModelLoad_ov023_021e5020(Struct_ov023_021e502
             }
 
             short partItemIds[10];
-            func_ov023_021e5fdc((void*)characterModel->memberIndex_c15_, partItemIds, (short*)appearance);
+            GetAppearancePartItemIds_ov023_021e5fdc((void*)characterModel->memberIndex_c15_, partItemIds, (short*)appearance);
             Struct_ov023_021e5020* itemData = FindItemData_020dedd0(characterModel->pItemTable_c0c_, partItemIds[8]);
             if (itemData != NULL && itemData->subcategory_8_4_ == 6)
                 characterModel->isWeaponOnBothArms_c10_ = 1;

@@ -16,7 +16,7 @@ struct CompanionCreationMenu_ov009_021842a0;
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
-extern "C" void func_ov023_021e4f18(void* arg0);
+extern "C" void DestroyCharacterModel_ov023_021e4f18(void* characterModel);
 extern "C" int GetMessageWindow_020421a0();
 struct MessageWindow_02045cac;
 extern "C" void ClearMessageGlyphs_02045cac(struct MessageWindow_02045cac* window);
@@ -37,8 +37,8 @@ extern "C" ARM void DestroyCompanionCreation_ov009_02184848(CompanionCreationMen
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0xf);
     }
 
-    func_ov023_021e4f18(*(void**)(menuBytes + R(0x7b4,0x7f0)));
-    func_ov023_021e4f18(*(void**)(menuBytes + R(0x7b8,0x7f4)));
+    DestroyCharacterModel_ov023_021e4f18(*(void**)(menuBytes + R(0x7b4,0x7f0)));
+    DestroyCharacterModel_ov023_021e4f18(*(void**)(menuBytes + R(0x7b8,0x7f4)));
 
     void* messageWindow = (void*)GetMessageWindow_020421a0();
     ClearMessageGlyphs_02045cac((struct MessageWindow_02045cac*)messageWindow);

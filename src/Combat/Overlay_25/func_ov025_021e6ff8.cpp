@@ -29,7 +29,7 @@ struct Struct_ov025_021e6ff8 {
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
-extern "C" void func_0202edf8(char* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartCameraOrbitMotion_0202edf8(char* camera, int targetOrbit, int initialSpeed, int maxSpeed, int acceleration);
 
 // USA: RunBACTMoveCameraOrbitCommand_ov025_021e6ff8
 extern "C" ARM int RunBACTMoveCameraOrbitCommand_ov025_021e6ff8(Struct_ov025_021e6ff8* command, BattleAction_ov000_0215440c* action) {
@@ -92,6 +92,6 @@ extern "C" ARM int RunBACTMoveCameraOrbitCommand_ov025_021e6ff8(Struct_ov025_021
         orbit.y = (int)(4096.0f * height);
         orbit.z = (int)(4096.0f * distance);
     }
-    func_0202edf8((char*)camera, (int)&orbit, command->initialSpeed_18_, command->maxSpeed_1c_, command->acceleration_20_);
+    StartCameraOrbitMotion_0202edf8((char*)camera, (int)&orbit, command->initialSpeed_18_, command->maxSpeed_1c_, command->acceleration_20_);
     return 1;
 }

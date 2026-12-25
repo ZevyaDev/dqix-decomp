@@ -55,7 +55,7 @@ extern "C" signed char FindConsoleByProtagonistObjectIndex_0202bcbc(LocalWireles
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0*, int);
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(LocalWireless_0202b2f0*, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
-extern "C" void func_0202c5bc(LocalWireless_0202b2f0*, int);
+extern "C" void SetLocalWirelessPlayerDisconnected_0202c5bc(LocalWireless_0202b2f0*, int);
 extern "C" void SetLocalWirelessPlayerJoined_0202c1e8(LocalWireless_0202b2f0*, int);
 extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(LocalWireless_0202b2f0*, int);
 extern "C" int func_0202d6b8();
@@ -166,7 +166,7 @@ selectorFound:
                     }
                 } else if (IsLocalWirelessPlayerJoined_0202c1c0(arg0, var17)) {
                     if (!IsLocalWirelessPlayerConnected_0202bd34(arg0, var17)) {
-                        func_0202c5bc(arg0, var17);
+                        SetLocalWirelessPlayerDisconnected_0202c5bc(arg0, var17);
                     }
                 } else if (IsLocalWirelessPlayerConnected_0202bd34(arg0, var17)) {
                     SetLocalWirelessPlayerJoined_0202c1e8(arg0, var17);
@@ -200,6 +200,6 @@ selectorFound:
         }
     }
     if (arg0->protagonistObjectIndexByConsole_1038_[GetOwnConsoleIndex_0202df58()] != 0 && func_0202d6b8() == 20) {
-        func_0202c5bc(arg0, 0);
+        SetLocalWirelessPlayerDisconnected_0202c5bc(arg0, 0);
     }
 }

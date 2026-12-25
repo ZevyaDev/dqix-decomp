@@ -11,7 +11,7 @@
 #endif
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int func_02010038(GameState* arg0, unsigned char* arg1);
+extern "C" int GetObjectZeroAndCompanionIndices_02010038(GameState* gameState, unsigned char* outMemberObjectIndices);
 struct PartyMember_02053f7c_3;
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3*, unsigned short, int);
 extern "C" void* func_0202ae18(void);
@@ -189,7 +189,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
     memberObjectIndices[0] = protagonistObjectIndex;
     memberCount = 1;
     if (protagonistObjectIndex == 0) {
-        memberCount = func_02010038(gameState, memberObjectIndices);
+        memberCount = GetObjectZeroAndCompanionIndices_02010038(gameState, memberObjectIndices);
     }
     for (i = 0; i < memberCount; i++) {
         member = gameState->GetPartyMemberByIndex(memberObjectIndices[i]);

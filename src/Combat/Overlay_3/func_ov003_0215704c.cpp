@@ -32,7 +32,7 @@ void *func_02053c6c(void *);
 void *GetVocationItemIds_ov003_02155e14(void *, int);
 void LoadItemTableByIds_020de9a4(void *, void *, void *, unsigned int, void *, int);
 void _ZN13SafeAllocator5ResetEv(void *);
-void func_ov003_0215873c(void *);
+void ResetAbbeyEffect_ov003_0215873c(void *);
 void *GetMessageWindow_020421a0(void);
 void ResetMessageWindow_02043204(void *);
 void func_ov003_02158a50(void *);
@@ -233,7 +233,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
             }
             backgroundLoader->RemoveTask(abbey->taskID_1d0_);
             abbey->taskID_1d0_ = -1;
-            func_ov003_0215873c(abbey);
+            ResetAbbeyEffect_ov003_0215873c(abbey);
             abbey->step_1f9_ = 0x32;
             abbey->isChangeInProgress_338_  = 1;
         }

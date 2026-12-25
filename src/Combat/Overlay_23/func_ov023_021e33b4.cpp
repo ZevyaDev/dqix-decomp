@@ -163,8 +163,8 @@ extern "C" int GetItemTableSlotCount_020deb08(ItemTable_020deb08* itemTable);
 extern "C" void GetItemTableEntry_020deb24(Struct_0205faf4_9* itemTable, int index);
 extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
-extern "C" void func_ov023_021e4fd8(void* arg0);
-extern "C" void func_ov023_021e6198(void* arg0, int arg1);
+extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
+extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
 extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void* GetMessageWindow_020421a0();
@@ -292,15 +292,15 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             equipMenu->pCharacterModels_120_[0] = (Struct_ov023_021e33b4_2*)equipMenu->pZoneAllocator_4_->Allocate(0xc20);
             InitCharacterModel_ov023_021e4e8c(equipMenu->pCharacterModels_120_[0]);
             CreateCharacterModelAllocators_ov023_021e4f64(equipMenu->pCharacterModels_120_[0], equipMenu->pZoneAllocator_4_);
-            func_ov023_021e4fd8(equipMenu->pCharacterModels_120_[0]);
-            func_ov023_021e6198(equipMenu->pCharacterModels_120_[0], (int)equipMenu->itemTable_a4_);
+            InitCharacterModelTextureArenas_ov023_021e4fd8(equipMenu->pCharacterModels_120_[0]);
+            SetCharacterModelItemTable_ov023_021e6198(equipMenu->pCharacterModels_120_[0], (int)equipMenu->itemTable_a4_);
             func_ov023_021e6150(equipMenu->pCharacterModels_120_[0], 1);
 
             equipMenu->pCharacterModels_120_[1] = (Struct_ov023_021e33b4_2*)equipMenu->pZoneAllocator_4_->Allocate(0xc20);
             InitCharacterModel_ov023_021e4e8c(equipMenu->pCharacterModels_120_[1]);
             CreateCharacterModelAllocators_ov023_021e4f64(equipMenu->pCharacterModels_120_[1], equipMenu->pZoneAllocator_4_);
-            func_ov023_021e4fd8(equipMenu->pCharacterModels_120_[1]);
-            func_ov023_021e6198(equipMenu->pCharacterModels_120_[1], (int)equipMenu->itemTable_a4_);
+            InitCharacterModelTextureArenas_ov023_021e4fd8(equipMenu->pCharacterModels_120_[1]);
+            SetCharacterModelItemTable_ov023_021e6198(equipMenu->pCharacterModels_120_[1], (int)equipMenu->itemTable_a4_);
             func_ov023_021e6150(equipMenu->pCharacterModels_120_[1], 1);
 
             equipMenu->pTaskAllocator_14_->Reset();

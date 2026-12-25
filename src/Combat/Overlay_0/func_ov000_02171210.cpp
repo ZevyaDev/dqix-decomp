@@ -9,7 +9,7 @@ extern "C" int func_ov000_0217608c(void* arg0);
 struct Struct_ov000_02184288 {
     int unknown_0_;
     int listedEnemyCount_4_;
-    void* unknown_8_;
+    void* pBattleUI_8_;
 };
 extern struct Struct_ov000_02184288 data_ov000_02184288;
 extern int data_ov000_02183ff0;
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov000_02171210(struct Struct_ov000_02171210* arg0, struc
             return 100;
         }
         if (var0 == 4) {
-            if (data_ov000_02184288.unknown_8_ != NULL && CountListedEnemyGroups_ov000_0217538c(data_ov000_02184288.unknown_8_) == 1) {
+            if (data_ov000_02184288.pBattleUI_8_ != NULL && CountListedEnemyGroups_ov000_0217538c(data_ov000_02184288.pBattleUI_8_) == 1) {
                 return 100;
             }
         } else if (data_ov000_02184288.listedEnemyCount_4_ == 1) {
@@ -86,9 +86,9 @@ extern "C" ARM int func_ov000_02171210(struct Struct_ov000_02171210* arg0, struc
         }
         int var3 = 1;
         int var4 = 1;
-        if (data_ov000_02184288.unknown_8_ != NULL) {
-            var3 = func_ov000_02175f80(data_ov000_02184288.unknown_8_);
-            var4 = func_ov000_0217608c(data_ov000_02184288.unknown_8_);
+        if (data_ov000_02184288.pBattleUI_8_ != NULL) {
+            var3 = func_ov000_02175f80(data_ov000_02184288.pBattleUI_8_);
+            var4 = func_ov000_0217608c(data_ov000_02184288.pBattleUI_8_);
         }
         switch (var1) {
         case 3:
@@ -96,14 +96,14 @@ extern "C" ARM int func_ov000_02171210(struct Struct_ov000_02171210* arg0, struc
             arg1->unknown_2e_ = arg1->unknown_4c_;
             return 100;
         case 8:
-            if (data_ov000_02184288.unknown_8_ != NULL) {
+            if (data_ov000_02184288.pBattleUI_8_ != NULL) {
                 if (data_ov000_02183ff0 == 1 || var3 == 1 || var4 == 1) {
                     return 0x1e;
                 }
             }
             return 0x14;
         case 1:
-            if ((arg0->unknown_4_0_ == 0xb9 || arg0->unknown_4_0_ == 0xb6) && data_ov000_02184288.unknown_8_ != NULL) {
+            if ((arg0->unknown_4_0_ == 0xb9 || arg0->unknown_4_0_ == 0xb6) && data_ov000_02184288.pBattleUI_8_ != NULL) {
                 if (data_ov000_02183ff0 == 1 || var3 == 1 || var4 == 1) {
                     return 0x1e;
                 }

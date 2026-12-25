@@ -21,7 +21,7 @@ char unknown1_0_[0x3718];
 #endif
 void* pBattleManager_3718_;};
 struct Struct_ov000_021700dc_3 {char unknown_0_[0x17c];int selectedMemberIndex_17c_;};
-extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);extern "C" int GetResources_0200fb8c(int*);extern "C" void* GetBattleUI_ov000_02160f08(void*);extern "C" void func_ov000_02170078(char*);
+extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);extern "C" int GetResources_0200fb8c(int*);extern "C" void* GetBattleUI_ov000_02160f08(void*);extern "C" void RebuildCursorMarkedWindowText_ov000_02170078(char*);
 struct Struct_ov000_02184288_2 {int unknown_0_,listedEnemyCount_4_,unknown_8_;};extern int data_ov000_02183ff0;extern Struct_ov000_02184288_2 data_ov000_02184288;
 extern "C" {void* func_ov017_021b8468(void*);int UpdatePanelCommandMenu_ov000_0217ae90(void*);int UpdatePanelEnemyTargetMenu_ov000_0217b380(void*,int,int);int UpdatePanelSpellMenu_ov000_0217b518(void*,int,int);int UpdatePanelAbilityMenu_ov000_0217b6d0(void*,int,int);int UpdatePanelItemMenu_ov000_0217b8a4(void*,int,int);int UpdatePanelAllyTargetMenu_ov000_0217bb2c(void*,int,int);int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(void*,int,int);int func_ov000_0217bfbc(void*,int,int);int func_ov000_0217c094(void*);}
 // USA: UpdatePartyMemberPanelMenu_ov000_021700dc
@@ -32,7 +32,7 @@ extern "C" ARM int UpdatePartyMemberPanelMenu_ov000_021700dc(Struct_ov000_021700
  void* battleScene=gameResources->pBattleManager_3718_;if(!battleScene)return -1;battleScene=func_ov017_021b8468(battleScene);if(!battleScene)return -1;Struct_ov000_021700dc_3* battleUI=(Struct_ov000_021700dc_3*)GetBattleUI_ov000_02160f08(battleScene);if(!battleUI)return -1;
  GameObject* selectedMember=gameState->GetCombatantByIndex(battleUI->selectedMemberIndex_17c_);
  if(selectedMember&&selectedMember->unknown_138_->isCoupDeGraceReady_3b_3_){if(selectedMember->unknown_138_->coupDeGraceTurnsLeft_3b_4_==1)panel->highlightPulseAngle_434_+=0.2f;else panel->highlightPulseAngle_434_+=0.05f;if(panel->highlightPulseAngle_434_>=3.141592f)panel->highlightPulseAngle_434_=0.0f;}
- func_ov000_02170078((char*)panel);
+ RebuildCursorMarkedWindowText_ov000_02170078((char*)panel);
  switch(panel->unknown_10_[panel->unknown_18_]){
  case 13:return UpdatePanelCommandMenu_ov000_0217ae90(panel);
  case 14:return UpdatePanelEnemyTargetMenu_ov000_0217b380(panel,data_ov000_02183ff0,data_ov000_02184288.listedEnemyCount_4_);

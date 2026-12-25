@@ -50,7 +50,7 @@ extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" {
 void GetZone3D_02012fe4();
 int IsBattleMenuConfirmPressed_ov000_0217c594(void*, int);
-void func_ov000_02174da4(void*, void*);
+void CopyPartyCommandMenuOrder_ov000_02174da4(void*, void*);
 void UpdateBattleMenuWindowText_ov000_02177038(void*, int, int, int, int);
 int func_ov000_0217f990(void*);
 Struct_ov000_0215ab88* FindPartyMemberPanel_ov000_02161318(void*, int);
@@ -70,7 +70,7 @@ extern "C" ARM void UpdatePartyCommandMenu_ov000_0217cb5c(Struct_ov000_0215767c_
     if (IsBattleMenuConfirmPressed_ov000_0217c594(battleUI, 0)) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         int commandOrder[4];
-        func_ov000_02174da4(battleUI, commandOrder);
+        CopyPartyCommandMenuOrder_ov000_02174da4(battleUI, commandOrder);
         switch (commandOrder[battleUI->partyCommandRow_1d69_]) {
         case 0:
             UpdateBattleMenuWindowText_ov000_02177038(battleUI, 0, battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_], panelCount, enemyTargetCount);

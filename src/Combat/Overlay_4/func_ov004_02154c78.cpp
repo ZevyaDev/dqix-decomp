@@ -8,7 +8,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern char* gWardrobeCompletion_ov004_021707c0; // pointer to struct with fields at 0x78 (short), 0x7a (short)
-extern "C" short func_ov004_021537e0(void);
+extern "C" short CountCollectedWeapons_ov004_021537e0(void);
 extern "C" short func_ov004_02153860(void);
 extern "C" short func_ov004_021538f0(void);
 
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov004_02154c78(void* arg0) {
 		if (var1) var1->inline_ov004_02154c78_58(0);
 	}
 
-	if (func_ov004_021537e0() == 0) {
+	if (CountCollectedWeapons_ov004_021537e0() == 0) {
 		Struct_ov004_02154c78* var2 = (Struct_ov004_02154c78*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x1b);
 		if (var2) var2->inline_ov004_02154c78_58(0);
 	}

@@ -36,8 +36,8 @@ extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources*, int, int, 
 extern "C" void LinkPartyFollowers_ov017_021907dc(int, int, int, int, int);
 extern "C" signed char GetPartyLeaderObjectIndex_02039888(void*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
-extern "C" void func_020120d4(unsigned char*, unsigned char);
-extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" void SetFieldItemSpotSetIndex_020120d4(unsigned char*, unsigned char);
+extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" void func_0201206c(void*, int);
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3*, unsigned short, int);
 extern "C" void* func_0205ec34(void);
@@ -214,7 +214,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         ClearFlags00(gameResources, 0x40);
 
         Struct_ov017_021b0bc0_3* worldState = joinTask->pWorldState_288_;
-        func_020120d4((unsigned char*)gameState, worldState->spotSetIndex_0_);
+        SetFieldItemSpotSetIndex_020120d4((unsigned char*)gameState, worldState->spotSetIndex_0_);
 #if defined(jpn)
         memcpy((char*)gameState + 0x5a7c, worldState->spots_4_, sizeof(worldState->spots_4_));
         memcpy((char*)gameState + 0x5c0c, worldState->dqvcBlock_194_, sizeof(worldState->dqvcBlock_194_));
@@ -222,7 +222,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         memcpy((char*)gameState + 0x5cdc, worldState->spots_4_, sizeof(worldState->spots_4_));
         memcpy((char*)gameState + 0x5e6c, worldState->dqvcBlock_194_, sizeof(worldState->dqvcBlock_194_));
 #endif
-        memcpy(func_020120a0((char*)gameState, 0), worldState->zoneIdAndPositions_2a4_, sizeof(worldState->zoneIdAndPositions_2a4_));
+        memcpy(GetPitfallZoneIdAndPosition_020120a0((char*)gameState, 0), worldState->zoneIdAndPositions_2a4_, sizeof(worldState->zoneIdAndPositions_2a4_));
         func_0201206c(gameState, worldState->unknown_2c4_);
 #if defined(jpn)
         inline_ov017_021b0bc0_2(var9, worldState->guestTotal_2c8_);

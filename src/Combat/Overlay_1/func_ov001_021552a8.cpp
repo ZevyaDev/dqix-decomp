@@ -110,7 +110,7 @@ extern "C" void InitEventBuffers_ov001_0215a850(SafeAllocator* allocator);
 extern "C" void func_ov001_0215a8dc(void);
 extern "C" void InitEventScriptVM_ov001_021538d4(int scriptData, void* arg1, SafeAllocator* allocator);
 extern "C" void ResetScriptAllocators_ov001_0215aa14(SafeAllocator* allocator);
-extern "C" void func_ov001_0215aaa8(int arg0, int arg1);
+extern "C" void SetScriptAllocator_ov001_0215aaa8(int allocatorIndex, int allocator);
 extern "C" void func_ov001_0215acf8(int arg0, int arg1);
 extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 extern "C" Struct_ov001_021552a8_2* func_0205ec34(void);
@@ -254,7 +254,7 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
 #endif
     ResetScriptAllocators_ov001_0215aa14(&eventTask->eventAllocator_7c_);
     if (eventTask->eventEntry_c_.flags_44_ & 4) {
-        func_ov001_0215aaa8(1, (int)&gameResources->allocator_array_38[7]);
+        SetScriptAllocator_ov001_0215aaa8(1, (int)&gameResources->allocator_array_38[7]);
     }
 #if defined(jpn)
     if (FindFilesInNarcBySubstring(eventFile, data_ov001_021661dc, &eventSubFile, &eventSubFileSize, 1) != 0)

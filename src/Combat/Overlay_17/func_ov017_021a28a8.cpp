@@ -35,7 +35,7 @@ extern "C" int GetZoneMonsterId_0209c0a8(void*, int);
 extern "C" Struct_ov017_021a28a8_2* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" void* FindFieldMonsterData_0206ef18(void*, int);
 extern "C" void RecordErrorCode_0209953c(unsigned short);
-extern "C" void func_02072ac4(void*);
+extern "C" void InitMonsterModelTemplate_02072ac4(void*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" void func_ov017_021a2b1c(void*);
 extern char gEnemyModelArchivePath_ov017_021d7668[];
@@ -81,7 +81,7 @@ extern "C" ARM void LoadZoneMonsterModelTemplates_ov017_021a28a8(Struct_ov017_02
                         if (!cchrData) {
                             RecordErrorCode_0209953c(3);
                         } else {
-                            func_02072ac4(&modelTemplates[i]);
+                            InitMonsterModelTemplate_02072ac4(&modelTemplates[i]);
                             modelTemplates[i].obj3D_0_.unknown_2_ = monsterId;
                             ObjectArchiveLoadInfo loadInfo;
                             loadInfo.fileData = cchrData;

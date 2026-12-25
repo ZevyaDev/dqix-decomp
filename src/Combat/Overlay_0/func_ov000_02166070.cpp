@@ -60,7 +60,7 @@ struct Struct_ov000_02166070_2 {
 };
 
 extern "C" Struct_ov000_02166070_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
-extern "C" void func_020484d0(void*);
+extern "C" void InitEnemyModel_020484d0(void*);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11*);
 extern "C" Struct_ov000_02166070_4* FindMonsterBattleData_02070fd0(struct Struct_02070b6c_3*, int);
 extern "C" void ParseBACTData_ov000_0216d1c4(int, struct Struct_02013fb4*, int, int*);
@@ -114,7 +114,7 @@ extern "C" ARM void LoadEnemyModel_ov000_02166070(Struct_ov000_02166070_2* battl
         if (isLockReleasedOnFailure) BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    func_020484d0(enemyModel);
+    InitEnemyModel_020484d0(enemyModel);
     enemyModel->unknown_2_ = monsterId;
     ((TextureArena*)(battleScene->enemyTextureArena_1bc_))->Restore();
     ClearObjectArchiveLoadInfo_0203dafc(&loadInfo);

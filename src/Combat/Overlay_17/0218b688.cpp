@@ -129,7 +129,7 @@ extern "C" void SetGameMode_0200fb94(char*, unsigned char);
 extern "C" void func_0205facc(void* arg0);
 extern "C" void ResetQuestManager_02095518(char*);
 extern "C" void ClearAlchemyRecipeEntries_020ac0dc();
-extern "C" void func_02096524(void* arg0);
+extern "C" void LoadQuestIdTable_02096524(void* questManager);
 extern "C" void* GetColorFade_020704fc();
 struct Struct_02108d5c;
 extern "C" void ResetColorFade_02070508(Struct_02108d5c*);
@@ -213,7 +213,7 @@ extern "C" void SetStoryChapter_02010774(char*, int);
 extern "C" void SetStoryStep_020107a8(char*, int);
 extern "C" void SetStorySubStep_020107dc(char*, int);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
-extern "C" void func_020120f0(void* arg0);
+extern "C" void GeneratePlayerId_020120f0(void* gameState);
 extern "C" int func_02032370(int arg0);
 extern "C" void func_02039768(GameObject* arg0, void* arg1);
 extern "C" short GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
@@ -314,7 +314,7 @@ extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0*);
 extern "C" int* GetEquipMenu_ov017_021a193c(int*);
 extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
 struct Struct_020579ec;
-extern "C" void func_020579ec(Struct_020579ec**);
+extern "C" void LoadPendingEffectResources_020579ec(Struct_020579ec**);
 extern "C" void DrawPutMapAwayButton_ov017_021a63d0(void* gameResources);
 extern "C" void func_ov017_0219a18c(void* arg0);
 extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
@@ -526,7 +526,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
             ResetQuestManager_02095518((char*)questManager);
             ClearAlchemyRecipeEntries_020ac0dc();
         }
-        func_02096524(questManager);
+        LoadQuestIdTable_02096524(questManager);
     }
     *(int*)(flagManager + 0x480) = 0;
     *(int*)(flagManager + 0x47c) = 0;
@@ -719,7 +719,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                     SetStoryStep_020107a8((char*)gameState, 1);
                     SetStorySubStep_020107dc((char*)gameState, 1);
                     SetFlag_0206df6c(flagManager, (unsigned char*)(flagManager + 0x8c), 0xaed, 1);
-                    func_020120f0(gameState);
+                    GeneratePlayerId_020120f0(gameState);
                     GameObject* protagonist = gameState->GetProtagonist();
                     if (protagonist != 0) {
                         Struct_ov017_0218b688_2* memberData = (Struct_ov017_0218b688_2*)func_02053c6c((unsigned char*)protagonist);
@@ -740,7 +740,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                     SetStoryChapter_02010774((char*)gameState, 1);
                     SetStoryStep_020107a8((char*)gameState, 1);
                     SetStorySubStep_020107dc((char*)gameState, 1);
-                    func_020120f0(gameState);
+                    GeneratePlayerId_020120f0(gameState);
                     char* member = (char*)GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
                     if (member != 0) {
                         char* memberData = func_02053c6c((unsigned char*)member);
@@ -760,7 +760,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                     SetStoryChapter_02010774((char*)gameState, 1);
                     SetStoryStep_020107a8((char*)gameState, 1);
                     SetStorySubStep_020107dc((char*)gameState, 1);
-                    func_020120f0(gameState);
+                    GeneratePlayerId_020120f0(gameState);
                 }
             }
             if (isLoadedGame != 0) {
@@ -980,7 +980,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
             }
         }
         UpdateMessageWindowGraphics_020439b0(messageWindow, var66);
-        func_020579ec((Struct_020579ec**)effectManager);
+        LoadPendingEffectResources_020579ec((Struct_020579ec**)effectManager);
         DrawPutMapAwayButton_ov017_021a63d0(gameResources);
         func_ov017_0219a18c(gameResources);
         UploadBGScreenBuffers_0203ba74(bgVRAMManager);

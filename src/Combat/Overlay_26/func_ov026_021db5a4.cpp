@@ -131,7 +131,7 @@ int func_ov000_021759f4(void* arg0);
 void func_ov000_02175808(void* arg0);
 void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0* battleScene, int selector, int isVisible);
 void func_ov000_02163894(BattleScene_ov000_02160da0* arg0);
-void func_ov000_02163928(BattleScene_ov000_02160da0* arg0);
+void UpdateDelayedStartAnimations_ov000_02163928(BattleScene_ov000_02160da0* battleScene);
 void LoadPartyLineupScene_ov026_021dc440(SafeAllocator* allocator, BattleScene_ov000_02160da0* battleScene, Struct_ov000_02161e30* battle, Struct_ov000_0217e870_2* battleSetup, const char* animationName);
 int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator* allocator, BattleScene_ov000_02160da0* battleScene, Struct_ov000_02161e30* battle, Struct_ov000_0217e870_2* battleSetup);
 }
@@ -262,12 +262,12 @@ extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_0216
         PlayExtraSoundEffect_0205eb90(gSoundEffectManager_02108760, 2, 0);
         battleScene->isExtraSoundSetLoaded_7711_ = 1;
     } else if (battleScene->unknown_7712_ == 6) {
-        func_ov000_02163928(battleScene);
+        UpdateDelayedStartAnimations_ov000_02163928(battleScene);
         if (UpdatePartyLineupScene_ov026_021dc040(&battleScene->unknown_30_, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_)) {
             RestoreBattleZoneModelVisibility_ov000_02163710(battleScene, 0);
             battleScene->unknown_7712_ = -1;
         }
     } else if (battleScene->unknown_7712_ == -1) {
-        func_ov000_02163928(battleScene);
+        UpdateDelayedStartAnimations_ov000_02163928(battleScene);
     }
 }

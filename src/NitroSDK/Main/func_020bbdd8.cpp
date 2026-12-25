@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" void func_020d2680(unsigned int);
+extern "C" void WaitForSoundCommandBatch_020d2680(unsigned int);
 
 extern "C" int func_020d26ec(void);
 
@@ -13,5 +13,5 @@ extern "C" ARM void func_020bbdd8(void) {
     func_020d1f0c(0, 0, 0, 0);
     int var0 = func_020d26ec();
     SendSoundCommands_020d24c4(1);
-    func_020d2680((unsigned int)(var0));
+    WaitForSoundCommandBatch_020d2680((unsigned int)(var0));
 }

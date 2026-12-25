@@ -27,7 +27,7 @@ extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char*, int, int, un
 extern "C" void func_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned int func_ov025_021e161c(int, int, unsigned char*, int);
 extern "C" void func_ov025_021e1c20(int, unsigned char*, unsigned char*, int, void*, void*, Struct_ov025_021e16c8_3*);
-extern "C" unsigned char func_ov025_021e1480(int, unsigned char*, int);
+extern "C" unsigned char FindNearestCellInList_ov025_021e1480(int, unsigned char*, int);
 extern "C" Struct_ov025_021e16c8_6* FindActionData_02079e2c(char*, int);
 
 static inline int inline_ov025_021e16c8(Struct_ov025_021e16c8_3* arg0) { return arg0->pCombatant_8_->obj3D_.unknown_4_; }
@@ -120,9 +120,9 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
     }
     unsigned char destinationCell = 255;
     if (outerCellCount == 1) destinationCell = outerCells[0];
-    else if (outerCellCount > 1) destinationCell = func_ov025_021e1480(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), outerCells, outerCellCount);
+    else if (outerCellCount > 1) destinationCell = FindNearestCellInList_ov025_021e1480(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), outerCells, outerCellCount);
     else if (innerCellCount == 1) destinationCell = innerCells[0];
-    else if (innerCellCount > 1) destinationCell = func_ov025_021e1480(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), innerCells, innerCellCount);
+    else if (innerCellCount > 1) destinationCell = FindNearestCellInList_ov025_021e1480(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), innerCells, innerCellCount);
     if (isActor) {
         Struct_ov025_021e16c8_6* currentActionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), action->actionId_0_);
         if (currentActionData && (currentActionData->unknown_18_ << 16) >> 28 != 2) {

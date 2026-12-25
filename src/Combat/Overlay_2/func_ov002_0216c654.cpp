@@ -26,7 +26,7 @@ void SetSubBrightness(GameResources *, int, int);
 int IsSubBrightnessTransitionActive(GameResources *);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(char *);
 extern "C" void RestartMapDisplay_020dc2d0(int);
-extern "C" void func_ov023_021e7340(char *);
+extern "C" void CloseAdventureRecord_ov023_021e7340(char *);
 extern "C" void func_ov023_021eb414(char *);
 extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(char *);
 extern "C" void DestroySkillEntriesPanel_ov013_02186fa0(char *);
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov002_0216c654(char *arg0) {
     } else if (var1 == 2) {
         if (IsSubBrightnessTransitionActive(var0)) return;
         RestartMapDisplay_020dc2d0(0);
-        func_ov023_021e7340(arg0 + 0xb4 + 0x800 + Enum_ov002_0216c654_0_6);
+        CloseAdventureRecord_ov023_021e7340(arg0 + 0xb4 + 0x800 + Enum_ov002_0216c654_0_6);
         *(unsigned char *) (arg0 + 0x1cc3 + Enum_ov002_0216c654_0_2) = 0;
         S32(0x1bc0 + Enum_ov002_0216c654_0)                        = 7;
     } else if (var1 == 3) {

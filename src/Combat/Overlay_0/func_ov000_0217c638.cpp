@@ -15,7 +15,7 @@ struct MenuCursor_0205bcdc;
 struct TextWindowManager_0205cf1c;
 
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_ov000_02174da4(int, void*);
+extern "C" void CopyPartyCommandMenuOrder_ov000_02174da4(int, void*);
 extern "C" void* func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
@@ -102,7 +102,7 @@ extern "C" ARM void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov000_0217c
     case 1: {
         int options[4];
         itemCount = 0;
-        func_ov000_02174da4((int)battleUI, options);
+        CopyPartyCommandMenuOrder_ov000_02174da4((int)battleUI, options);
         for (int i = 0; i < 4; i++) {
             if (options[i] >= 0) itemCount++;
         }

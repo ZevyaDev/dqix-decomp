@@ -89,7 +89,7 @@ extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void* func_020120a0(char* arg0, unsigned int arg1);
+extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
 extern "C" unsigned int func_02012078(void* arg0);
 extern "C" void StopFollowingTreasureMap_020116c8(void* gameState);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
@@ -195,7 +195,7 @@ extern "C" ARM int PreparePlayerJoin_ov017_021afe00(Struct_ov017_021afe00_5* joi
             memcpy(worldState->spots_4_, (char*)gameState + 0x5cdc, 0x190);
             memcpy(worldState->dqvcBlock_194_, (char*)gameState + 0x5e6c, 0x110);
 #endif
-            memcpy(worldState->zoneIdAndPositions_2a4_, func_020120a0((char*)gameState, 0), 0x20);
+            memcpy(worldState->zoneIdAndPositions_2a4_, GetPitfallZoneIdAndPosition_020120a0((char*)gameState, 0), 0x20);
             worldState->unknown_2c4_ = func_02012078(gameState);
             worldState->guestTotal_2c8_ = questersRest->guestTotal_1b34_;
             worldState->occupiedSlotCount_2d0_ = questersRest->occupiedSlotCount_1b38_;

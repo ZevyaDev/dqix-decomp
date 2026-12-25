@@ -50,7 +50,7 @@ extern "C" void* GetZone3D_02012fe4();
 extern "C" char* func_0203bd08();
 extern "C" char* GetBGVRAMManager_0203b628();
 extern "C" void SetSubScreenFadeInHeld_020213fc(Struct_020213fc*, int);
-extern "C" void func_02021428(void*, int);
+extern "C" void FadeOutSubScreen_02021428(void*, int);
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
 extern "C" void ResetBGVRAMManager_0203b66c(char*);
 extern "C" void ResetOAMManager_0203bd24(char*);
@@ -83,7 +83,7 @@ extern "C" ARM void LoadTreasureMapInfoDisplay_020e081c(char* subScreenDisplay) 
     SafeAllocator* allocator = inline_02021578(gameResources, 12);
     if (*(signed char*)(subScreenDisplay + Enum_020e081c_2498) == 0) {
         SetSubScreenFadeInHeld_020213fc((Struct_020213fc*)subScreenDisplay, 0);
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
         allocator->Reset();
         ResetBGVRAMManager_0203b66c(bgVRAMManager);
@@ -106,7 +106,7 @@ extern "C" ARM void LoadTreasureMapInfoDisplay_020e081c(char* subScreenDisplay) 
     } else if (*(signed char*)(subScreenDisplay + Enum_020e081c_2498) == 1) {
         if (!loader->GetTaskStatus(*(int*)(subScreenDisplay + Enum_020e081c_2556))) return;
         if (!loader->GetTaskStatus(*(int*)(subScreenDisplay + Enum_020e081c_2568))) return;
-        func_02021428(subScreenDisplay, 0x19);
+        FadeOutSubScreen_02021428(subScreenDisplay, 0x19);
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true)) return;
         void* fileData = 0;
         unsigned int fileSize = 0;

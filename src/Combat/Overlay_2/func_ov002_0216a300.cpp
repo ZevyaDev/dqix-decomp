@@ -35,7 +35,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 extern "C" char *GetFollowCamera_020100f8(char *gameState);
 extern "C" int IsCameraTurningEnabled_020a27c4(struct Struct_020676e0 *camera);
 extern "C" int GetYesNoWindowChoice_020e2918(signed char *yesNoWindow);
-extern "C" int func_020e2910(signed char *arg0);
+extern "C" int GetYesNoWindowCursorIndex_020e2910(signed char *yesNoWindow);
 extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8 *yesNoWindow);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
@@ -148,7 +148,7 @@ extern "C" ARM void UpdateMenuYesNoWindow_ov002_0216a300(char *menu) {
         }
         *(short *) (menu + RG(0x1c00 + 0x12, 0x1a00 + 0xda)) = GetYesNoWindowChoice_020e2918(*(signed char **) (menu + 4));
         if (*(short *) (menu + RG(0x1c00 + 0x12, 0x1a00 + 0xda)) >= 0 || isLPressed) {
-            *(short *) (menu + RG(0x1c00 + 0x12, 0x1a00 + 0xda)) = func_020e2910(*(signed char **) (menu + 4));
+            *(short *) (menu + RG(0x1c00 + 0x12, 0x1a00 + 0xda)) = GetYesNoWindowCursorIndex_020e2910(*(signed char **) (menu + 4));
             CloseYesNoWindow_020e25e8(*(struct YesNoWindow_020e25e8 **) (menu + 4));
             PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) gSoundEffectManager_02108760, 1, 0);
             data_ov002_0216d3ac = 0;

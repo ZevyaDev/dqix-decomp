@@ -9,7 +9,7 @@ struct ActiveZone_020fdd44 {
 extern "C" struct ActiveZone_020fdd44* FindCurrentActiveZone_02027cb0(void);
 extern "C" GameObject* FindMonsterModelTemplate_ov017_021a2738(void* gameResources, int monsterId);
 struct Struct_02072adc;
-extern "C" void func_02072adc(struct Struct_02072adc* arg0, struct Struct_02072adc* arg1);
+extern "C" void CloneMonsterModelTemplate_02072adc(struct Struct_02072adc* modelTemplate, struct Struct_02072adc* monster);
 struct Struct_02010604;
 extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov017_021a2b1c(void* arg0) {
         if (!var5) continue;
         GameObject* var6 = FindMonsterModelTemplate_ov017_021a2738(arg0, var5->obj3D_.unknown_2_);
         if (!var6) continue;
-        func_02072adc((struct Struct_02072adc*)var6, (struct Struct_02072adc*)var5);
+        CloneMonsterModelTemplate_02072adc((struct Struct_02072adc*)var6, (struct Struct_02072adc*)var5);
         switch (*(int*)((char*)var5 + 0x130)) {
             case 0:
                 SetMotion_02033b88((struct Struct_02010604*)var5, 5);

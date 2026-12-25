@@ -47,7 +47,7 @@ extern "C" void* GetFollowCamera_020100f8(char*);
 extern "C" unsigned short* GetZone3D_02012fe4();
 extern "C" unsigned char* func_0205ec34();
 extern "C" unsigned int* func_020d6c00();
-extern "C" void func_02019678(unsigned short* arg0, int arg1);
+extern "C" void RestoreBMDJEntryVisibility_02019678(unsigned short* zone, int arg1);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 extern "C" Object3D* GetWingsObject_ov017_021bdbc0(unsigned char*);
 extern "C" int func_0201bfc0(unsigned char*, int);
@@ -257,7 +257,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         cleanupZone = GetZone3D_02012fe4();
         func_0202ae18();
         if (!(eventEntry.flags_44_ & 0x400)) {
-            func_02019678(cleanupZone, isZoneEntryEvent);
+            RestoreBMDJEntryVisibility_02019678(cleanupZone, isZoneEntryEvent);
         }
         for (int i = 0; i < 0x20; i++) {
             GameObject* eventObject = eventObjectGameState->GetGameObjectByIndex(i + 0xa0);

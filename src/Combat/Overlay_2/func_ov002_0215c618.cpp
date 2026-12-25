@@ -16,7 +16,7 @@ extern "C" void func_020a0bcc(struct Struct_020a0bcc *arg0);
 extern "C" int FindBagItemSlot_020a0af4(struct Struct_020a095c *bag, int itemId);
 extern "C" void AddItemToBag_020a095c(struct ItemBag_0207cf30_4 *bag, int itemId, int count);
 extern "C" void ClearItemSortList_ov023_021e1318(void *sortList);
-extern "C" void func_ov023_021e1330(void *arg0);
+extern "C" void ClearItemSortList_ov023_021e1330(void *sortList);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void *sortList);
 extern "C" void func_ov023_021e1474(struct Struct_ov002_0215b2c8 *arg0, struct ItemTable_0201099c_10 *arg1);
 extern "C" void func_ov023_021e1850(void *arg0, void *arg1, const char *arg2, short *arg3, int arg4);
@@ -102,7 +102,7 @@ extern "C" ARM void SortBagItems_ov002_0215b458(char *arg0, int arg1) {
             }
         }
     }
-    func_ov023_021e1330(var1 + 0x400);
+    ClearItemSortList_ov023_021e1330(var1 + 0x400);
     if (var8.GetSignedAllocator() != NULL) {
         var8.Destroy();
     }

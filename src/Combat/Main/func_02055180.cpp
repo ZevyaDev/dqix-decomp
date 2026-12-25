@@ -3,7 +3,7 @@
 struct Struct_020546c8;
 
 extern "C" void* GetBeffFile_02055080(struct Struct_020546c8* beffResource);
-extern "C" void* func_02055090(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffSpawnPlacement_02055090(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffEmitterTransformKeys_020550a8(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffSpawnConfig_020550c0(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffLaunchKeys_020550d8(struct Struct_020546c8* beffResource);
@@ -65,7 +65,7 @@ extern "C" ARM int LoadBeffResource_02055180(struct Struct_020546c8* beffResourc
         RELOCATE(sectionTable->pSections_0_[i]);
     }
 
-    struct Struct_02055180_2* spawnPlacement = (struct Struct_02055180_2*)func_02055090(beffResource);
+    struct Struct_02055180_2* spawnPlacement = (struct Struct_02055180_2*)GetBeffSpawnPlacement_02055090(beffResource);
     if (spawnPlacement == 0) {
         return 0;
     }

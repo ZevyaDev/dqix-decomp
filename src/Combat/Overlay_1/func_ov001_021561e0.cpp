@@ -55,7 +55,7 @@ extern "C" int func_ov001_02153994();
 extern "C" int* func_0202ae18();
 extern "C" void func_ov001_0215aac8();
 extern "C" void CloseStaffRoll_ov028_021d8c20(void*);
-extern "C" void func_ov001_0215aaa8(int, int);
+extern "C" void SetScriptAllocator_ov001_0215aaa8(int, int);
 extern "C" void TearDownEventActors_ov001_02154974(void*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void DestroyScriptAllocators_ov001_0215aa5c();
@@ -85,7 +85,7 @@ extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0
         CloseStaffRoll_ov028_021d8c20(eventTask->pStaffRollPlayer_160_);
         eventTask->pStaffRollPlayer_160_ = 0;
     }
-    if (eventTask->flags_50_ & 4) func_ov001_0215aaa8(1, 0);
+    if (eventTask->flags_50_ & 4) SetScriptAllocator_ov001_0215aaa8(1, 0);
     TearDownEventActors_ov001_02154974(eventTask);
     if ((eventTask->flags_50_ & 2) || (eventTask->flags_50_ & 8)) {
         SignedAllocatorHeader* questDisplayBlock = eventTask->questDisplayAllocator_124_.GetSignedAllocator();

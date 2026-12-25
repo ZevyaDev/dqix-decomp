@@ -42,7 +42,7 @@ extern "C" void LoadCommonBattleGraphics_ov000_02166a94(void* battleScene);
 #if defined(jpn)
 extern "C" void func_0207ab68(ActionTables_02108e10* arg0, SafeAllocator* arg1);
 #endif
-extern "C" int func_ov017_0219e008(void* arg0);
+extern "C" int GetAllocatorLayout_ov017_0219e008(void* gameResources);
 
 extern const char data_ov000_02183960[];
 extern const char data_ov000_02183976[];
@@ -276,7 +276,7 @@ extern "C" ARM void LoadBattleResources_ov000_02164fac(Struct_ov000_02164fac_3* 
     if (bufferStart != NULL) {
         battleScene->enemyAllocator_44_.CreateTypeA(bufferStart, bufferSize);
     }
-    if (func_ov017_0219e008(gameResources) == 0) {
+    if (GetAllocatorLayout_ov017_0219e008(gameResources) == 0) {
         ((TextureArena*)((TextureVRAMArea_02015ef4_5*)gameResources->unknown_2cc_))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)battleScene->enemyTextureArena_1bc_));
     } else {
         ((TextureArena*)((TextureVRAMArea_02015ef4_5*)&textureArenas[7]))->CreateDescendant((TextureArena*)((TextureVRAMArea_02015ef4_5*)battleScene->enemyTextureArena_1bc_));

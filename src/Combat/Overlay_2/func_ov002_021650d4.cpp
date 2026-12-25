@@ -37,7 +37,7 @@ extern "C" short func_020dc428();
 extern "C" void InitPlayerInfoPanel_ov023_021e7220(void *panel, int page);
 extern "C" int UpdatePlayerInfoPanelLoad_ov023_021e76c4(void *panel);
 extern "C" void func_ov023_021e7b34(void *arg0, int arg1);
-extern "C" void func_ov023_021e7340(void *arg0);
+extern "C" void CloseAdventureRecord_ov023_021e7340(void *adventureRecord);
 extern "C" unsigned char gWholePartyHiddenWindowIds_ov002_0216cc88[];
 
 // USA: UpdateWholePartyWindow_ov002_021650d4
@@ -93,7 +93,7 @@ extern "C" ARM void UpdateWholePartyWindow_ov002_021650d4(char *menu) {
         } else if (step == 5) {
             if (IsSubBrightnessTransitionActive(resources)) return;
             RestartMapDisplay_020dc2d0(0);
-            func_ov023_021e7340(menu + RG(0xb4, 0x18) + 0x800);
+            CloseAdventureRecord_ov023_021e7340(menu + RG(0xb4, 0x18) + 0x800);
             *(unsigned char *) (menu + 0x1000 + RG(0xcc3, 0xb87)) = 0;
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) += 1;
         }

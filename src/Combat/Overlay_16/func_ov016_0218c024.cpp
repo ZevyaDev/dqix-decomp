@@ -22,7 +22,7 @@ void NitroVM_FinishRead(NitroVM*);
 extern "C" void* CreateMovieDecoder_ov016_0218e558(void* machine, int pictureBufferCount);
 extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
 extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
-extern "C" unsigned int func_ov016_0218e678(void* arg0);
+extern "C" unsigned int GetMovieFrameRate_ov016_0218e678(void* decoder);
 extern "C" void* func_ov016_0218e660(void* arg0);
 extern "C" unsigned int func_ov016_0218e750(void* arg0);
 extern "C" int func_ov016_0218e6c0(void* arg0);
@@ -170,7 +170,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 		var6 = GetMovieFrameCount_ov016_0218e690(var11);
 		var13 = func_ov016_0218e6a8(var11);
 		var7 = (int)(((unsigned long long)(unsigned int)func_ov016_0218e660(var11) << 24) /
-			((unsigned long long)var13 * func_ov016_0218e678(var11)));
+			((unsigned long long)var13 * GetMovieFrameRate_ov016_0218e678(var11)));
 		gMovieAudioBufferBlockCount_ov016_0219d0e4 = (var7 + 1) * 7;
 		gMovieLeftAudioBuffer_ov016_0219d0f0 = (short*)data_ov016_0219d0c8->Allocate(gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
 		gMovieRightAudioBuffer_ov016_0219d0ec = (short*)data_ov016_0219d0c8->Allocate(gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13 * 2);
@@ -189,12 +189,12 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 		ZeroInitializeAlarm(&gMovieFrameAlarm_ov016_0219d118);
 		{
 			unsigned long long var19 = GetCurrentTimestamp();
-			unsigned long long var20 = (0xf4240ULL << 24) / func_ov016_0218e678(var11);
+			unsigned long long var20 = (0xf4240ULL << 24) / GetMovieFrameRate_ov016_0218e678(var11);
 			unsigned long long var21 = ((var20 * 0x82ea) >> 6) / 1000;
 			SetInterval(&gMovieFrameAlarm_ov016_0219d118, var19 + 5, (unsigned int)var21, (void (*)(ProcessorContext**))func_ov016_0218c024, (ProcessorContext**)0);
 		}
 		gMovieStartTime_ov016_0219d100 = (GetCurrentTimestamp() << 6) / 0x82ea;
-		var9 = (float)func_ov016_0218e678(var11) / 16777216.0f;
+		var9 = (float)GetMovieFrameRate_ov016_0218e678(var11) / 16777216.0f;
 		var10 = 0;
 
 		while (func_ov016_0218e6c0(var11)) {

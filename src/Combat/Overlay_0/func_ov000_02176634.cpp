@@ -116,9 +116,9 @@ struct Struct_ov000_02176634_8 {
 
 extern "C" void OpenPartyCommandMenu_ov000_02177184(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02177454(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
-extern "C" void func_ov000_0217768c(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
-extern "C" void func_ov000_021779b4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
-extern "C" void func_ov000_02177bf0(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
+extern "C" void OpenBattleTacticsMemberMenu_ov000_0217768c(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
+extern "C" void OpenBattleTacticsMenu_ov000_021779b4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
+extern "C" void OpenBattlePartyMemberWeaponMenu_ov000_02177bf0(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02177e50(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02178074(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_021784d4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
@@ -209,13 +209,13 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         func_ov000_02177454(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 3:
-        func_ov000_0217768c(battleUI, panel, panelCount, enemyTargetCount);
+        OpenBattleTacticsMemberMenu_ov000_0217768c(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 4:
-        func_ov000_021779b4(battleUI, panel, panelCount, enemyTargetCount);
+        OpenBattleTacticsMenu_ov000_021779b4(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 5:
-        func_ov000_02177bf0(battleUI, panel, panelCount, enemyTargetCount);
+        OpenBattlePartyMemberWeaponMenu_ov000_02177bf0(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 6:
         func_ov000_02177e50(battleUI, panel, panelCount, enemyTargetCount);

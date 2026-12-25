@@ -33,7 +33,7 @@ extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_0202c600(LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" void ClearLocalWirelessPlayerDisconnected_0202c600(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void func_0202c718(LocalWireless_0202b2f0* arg0, int arg1);
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" Struct_0207da94* GetBattleJoinTable_0207d78c(void);
@@ -89,7 +89,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
     }
     if (playerIndex == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) || playerIndex == GetOwnPartyLeaderObjectIndex_020100b0(gameState) ||
         playerIndex == GetProtagonistObjectIndex_020100a8(gameState)) {
-        func_0202c600(wireless, playerIndex);
+        ClearLocalWirelessPlayerDisconnected_0202c600(wireless, playerIndex);
         func_0202c718(wireless, playerIndex);
         return;
     }
@@ -97,7 +97,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
     Struct_0207da94* battleJoinTable = GetBattleJoinTable_0207d78c();
     func_0207dba8(battleJoinTable);
     func_ov017_0218d500(gameResources);
-    func_0202c600(wireless, playerIndex);
+    ClearLocalWirelessPlayerDisconnected_0202c600(wireless, playerIndex);
     func_0202c718(wireless, playerIndex);
     if (isJoinCleared) {
         RemoveLocalWirelessPlayer_0202c21c(wireless, playerIndex);

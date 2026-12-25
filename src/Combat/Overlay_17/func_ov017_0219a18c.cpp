@@ -6,7 +6,7 @@
 #include "Graphics/BGLayer.h"
 
 extern "C" void func_020534ac(char* arg0);
-extern "C" int func_02039750(void* arg0);
+extern "C" int GetGestureDirection_02039750(void* object);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
 
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov017_0219a18c(unsigned char* arg0) {
     }
 
     GameState* var2 = GameState::GetInstance();
-    if (func_02039750(var2->GetUnknownGameObject()) != -1) {
+    if (GetGestureDirection_02039750(var2->GetUnknownGameObject()) != -1) {
         return;
     }
 
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov017_0219a18c(unsigned char* arg0) {
     GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var2, GetProtagonistObjectIndex_020100a8(var2));
     int var5 = 0;
     int var6;
-    int var7 = func_02039750(var3);
+    int var7 = GetGestureDirection_02039750(var3);
     int var8 = GetCurrentGestureId_02053604((signed char*)var4);
     switch (var7) {
     case -1:

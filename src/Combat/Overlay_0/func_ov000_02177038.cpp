@@ -2,7 +2,7 @@
 
 extern "C" int RefreshBattlePartyCommandMenuText_ov000_02177330(void* battleUI);
 extern "C" int RefreshBattleMiscMenuText_ov000_02177558(void* battleUI);
-extern "C" int func_ov000_02177798(void* arg0);
+extern "C" int RefreshBattleTacticsMemberMenuText_ov000_02177798(void* battleUI);
 extern "C" int RefreshBattleTacticsMenuText_ov000_02177a7c(void* battleUI);
 extern "C" int func_ov000_02177cb8(void* arg0);
 extern "C" int func_ov000_02177f28(void* arg0);
@@ -32,7 +32,7 @@ extern "C" ARM void UpdateBattleMenuWindowText_ov000_02177038(void* battleUI, in
         RefreshBattleMiscMenuText_ov000_02177558(battleUI);
         break;
     case 3:
-        func_ov000_02177798(battleUI);
+        RefreshBattleTacticsMemberMenuText_ov000_02177798(battleUI);
         break;
     case 4:
         RefreshBattleTacticsMenuText_ov000_02177a7c(battleUI);

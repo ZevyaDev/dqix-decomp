@@ -101,7 +101,7 @@ struct Struct_ov025_021e0638_10 {
     unsigned char isSet_1c_;
 };
 
-extern "C" int func_ov025_021e1048(void* arg0, void* arg1);
+extern "C" int CollectCombatantEntries_ov025_021e1048(void* battle, void* combatants);
 extern "C" void func_ov025_021e20ec(void* arg0, SafeAllocator* arg1);
 extern "C" int func_ov025_021e2148(void* arg0, int arg1, int arg2, void* arg3, int arg4);
 extern "C" void func_ov025_021e120c(void* arg0, int arg1, int arg2, int arg3, int arg4);
@@ -111,7 +111,7 @@ extern "C" void GetCellPosition_ov000_0216f74c(Struct_ov025_021e0638_5* cell, co
 struct Vector3i;
 extern "C" void __clear(void* arg0, int arg1);
 
-extern "C" void func_ov025_021e20d8(void* arg0);
+extern "C" void InitPathfinder_ov025_021e20d8(void* pathfinder);
 extern "C" void ClearCombatantPath_02048c90(Combatant_02048c90*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
@@ -173,7 +173,7 @@ extern "C" ARM void PlanCombatantPaths_ov025_021e0638(unsigned char* battleScene
     SafeAllocator* allocator = (SafeAllocator*)(battleScene + 0x30);
 
     allocator->Reset();
-    combatantCount = func_ov025_021e1048(battle, combatants);
+    combatantCount = CollectCombatantEntries_ov025_021e1048(battle, combatants);
     firstStep.pNext_c_ = 0;
     Struct_ov025_021e0638* walkPaths = (Struct_ov025_021e0638*)allocator->Allocate(combatantCount * 33);
     if (walkPaths == 0) {
@@ -185,7 +185,7 @@ extern "C" ARM void PlanCombatantPaths_ov025_021e0638(unsigned char* battleScene
         walkPaths[i].cellCount_20_ = 0;
         memset(walkPaths[i].isCellSkipped_10_, 0, 0x10);
     }
-    func_ov025_021e20d8(&pathfinder);
+    InitPathfinder_ov025_021e20d8(&pathfinder);
     func_ov025_021e20ec(&pathfinder, allocator);
     int i;
     int hasMoved;

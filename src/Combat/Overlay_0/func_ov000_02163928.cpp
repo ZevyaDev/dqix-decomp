@@ -8,23 +8,23 @@ enum { Enum_ov000_02163928_30524 = 0x773c, Enum_ov000_02163928_30528 = 0x7740 };
 
 extern char gStartAnimationName_ov000_021838df[];
 
-// USA: func_ov000_02163928
-extern "C" ARM void func_ov000_02163928(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1;
-    for (var1 = 0; var1 < 4; var1++) {
-        signed char var2 = *(signed char*)(arg0 + Enum_ov000_02163928_30524 + var1);
-        if (var2 < 0) continue;
-        int var3 = *(unsigned char*)(arg0 + Enum_ov000_02163928_30528 + var1);
-        var3--;
-        if (var3 <= 0) {
-            *(signed char*)(arg0 + Enum_ov000_02163928_30524 + var1) = -1;
-            GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
-            if (var4 != 0) {
-                var4->obj3D_.MaybeSetRegularAnimation((char const*)gStartAnimationName_ov000_021838df, 1);
+// USA: UpdateDelayedStartAnimations_ov000_02163928
+extern "C" ARM void UpdateDelayedStartAnimations_ov000_02163928(char* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    int i;
+    for (i = 0; i < 4; i++) {
+        signed char partyMemberIndex = *(signed char*)(battleScene + Enum_ov000_02163928_30524 + i);
+        if (partyMemberIndex < 0) continue;
+        int delay = *(unsigned char*)(battleScene + Enum_ov000_02163928_30528 + i);
+        delay--;
+        if (delay <= 0) {
+            *(signed char*)(battleScene + Enum_ov000_02163928_30524 + i) = -1;
+            GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, partyMemberIndex);
+            if (partyMember != 0) {
+                partyMember->obj3D_.MaybeSetRegularAnimation((char const*)gStartAnimationName_ov000_021838df, 1);
             }
         } else {
-            *(unsigned char*)(arg0 + Enum_ov000_02163928_30528 + var1) = var3;
+            *(unsigned char*)(battleScene + Enum_ov000_02163928_30528 + i) = delay;
         }
     }
 }

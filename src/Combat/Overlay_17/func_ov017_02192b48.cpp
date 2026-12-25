@@ -108,7 +108,7 @@ extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_020312bc* triangles,
 extern "C" int PushSphereOutOfWalls_020315b8(Struct_020312bc* triangles, int triangleCount, Vector3fix* sphereCenter, fix32_t sphereRadius, Vector3fix* outSphereCenter, Vector3i* previousPosition);
 extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
 extern "C" void func_02033fa8(void* arg0, Struct_02033f6c* arg1);
-extern "C" void func_02033edc(Struct_02033edc_2* arg0, Struct_02033edc* arg1);
+extern "C" void SetWallCollision_02033edc(Struct_02033edc_2* object, Struct_02033edc* wallTriangle);
 
 // USA: CollideObjectWithTriangles_ov017_02192b48
 extern "C" ARM int CollideObjectWithTriangles_ov017_02192b48(PackedTriangles_02017d90* packedTriangles, Struct_ov017_02192b48_3* searchBox, int triangleCount, Struct_ov017_02192b48_4* object, unsigned char storeWallAttributes, Vector3i* previousPosition, Vector3i* position, int* startHeight, int* highestGroundHeight, int isWallCollisionEnabled, int* isOnGround, unsigned char storeAttributes, int blockIndex, int isSnappingToGround) {
@@ -242,7 +242,7 @@ extern "C" ARM int CollideObjectWithTriangles_ov017_02192b48(PackedTriangles_020
             Vector3fix_Add(&triangles[wallTriangleIndex].vertices_0_[1], &packedTriangles->origin_908_, &wallTriangle.vertices_0_[1]);
             Vector3fix_Add(&triangles[wallTriangleIndex].vertices_0_[2], &packedTriangles->origin_908_, &wallTriangle.vertices_0_[2]);
             wallTriangle.normal_24_ = triangles[wallTriangleIndex].normal_24_;
-            func_02033edc((Struct_02033edc_2*)object, &wallTriangle);
+            SetWallCollision_02033edc((Struct_02033edc_2*)object, &wallTriangle);
             if (storeWallAttributes && storeAttributes) {
                 Struct_ov017_02192b48_8* collisionEntry;
                 if (zone->isInMainGrottoFloor_23b8_ == 0) {

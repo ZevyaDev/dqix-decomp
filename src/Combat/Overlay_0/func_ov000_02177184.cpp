@@ -5,7 +5,7 @@ struct Struct_0204c87c;
 struct TextWindowManager_0205d6a0;
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
 extern "C" void UpdateTextWindowAndScreenData_0204c964(struct Struct_0204c87c* textWindow);
-extern "C" void* func_ov000_02174da4(int arg0, void* arg1);
+extern "C" void* CopyPartyCommandMenuOrder_ov000_02174da4(int battleUI, void* commandOrder);
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void EnableKeyMenuCursor_0205cf04(void* windowManager);
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
@@ -65,7 +65,7 @@ extern "C" ARM void OpenPartyCommandMenu_ov000_02177184(struct Struct_ov000_0217
         return;
     }
     int commandOrder[4];
-    func_ov000_02174da4((int)battleUI, commandOrder);
+    CopyPartyCommandMenuOrder_ov000_02174da4((int)battleUI, commandOrder);
     int commandCount = 0;
     for (int i = 0; i < 4; i++) {
         if (commandOrder[i] >= 0) {

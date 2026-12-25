@@ -3,7 +3,7 @@
 extern char* gWardrobeCompletion_ov004_021707c0;
 
 extern "C" void GetWardrobeCursorCategory_ov004_02153978(void* menu, short* categoryGroup, short* category, short* subcategory);
-extern "C" short func_ov004_021537e0(void);
+extern "C" short CountCollectedWeapons_ov004_021537e0(void);
 extern "C" short func_ov004_021538f0(void);
 extern "C" short func_ov004_02153860(void);
 extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, int stringId, int colorIndex);
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov004_02154b7c(void* arg0) {
     if (var0 == 0) {
         var4 = (unsigned short)(short)(int)*(short*)(gWardrobeCompletion_ov004_021707c0 + 0x7a);
     } else if (var1 == 0) {
-        var4 = func_ov004_021537e0();
+        var4 = CountCollectedWeapons_ov004_021537e0();
         var3 = 0x33;
     } else if (var0 == 3) {
         var4 = func_ov004_021538f0();

@@ -9,24 +9,24 @@ struct Struct_ov004_021537e0 {
 
 extern Struct_ov004_021537e0* gWardrobeCompletion_ov004_021707c0;
 
-// USA: func_ov004_021537e0
-extern "C" ARM int func_ov004_021537e0() {
-    short var0 = 0;
-    short var1 = 0;
-    Struct_ov004_021537e0* var2;
-    Struct_ov004_021537e0* var3;
-    while (var1 <= 0xb) {
-        unsigned char var4 = 0;
-        var3 = gWardrobeCompletion_ov004_021707c0;
-        while (var4 < 20) {
-            var2 = &var3[var4];
-            if (var2->subcategory_2_ == var1) goto found;
-            var4 = (unsigned char)(var4 + 1);
+// USA: CountCollectedWeapons_ov004_021537e0
+extern "C" ARM int CountCollectedWeapons_ov004_021537e0() {
+    short collectedCount = 0;
+    short subcategory = 0;
+    Struct_ov004_021537e0* entry;
+    Struct_ov004_021537e0* categoryEntries;
+    while (subcategory <= 0xb) {
+        unsigned char i = 0;
+        categoryEntries = gWardrobeCompletion_ov004_021707c0;
+        while (i < 20) {
+            entry = &categoryEntries[i];
+            if (entry->subcategory_2_ == subcategory) goto found;
+            i = (unsigned char)(i + 1);
         }
-        var2 = 0;
+        entry = 0;
 found:
-        if (var2) var0 = (short)(var0 + var2->collectedCount_5_);
-        var1 = (short)(var1 + 1);
+        if (entry) collectedCount = (short)(collectedCount + entry->collectedCount_5_);
+        subcategory = (short)(subcategory + 1);
     }
-    return var0;
+    return collectedCount;
 }

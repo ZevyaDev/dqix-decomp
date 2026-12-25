@@ -317,7 +317,7 @@ extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped,
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 struct LocalWireless_0202c1a4;
 extern "C" void* GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" void func_0202c5bc(struct LocalWireless_0202b2f0* arg0, int arg1);
+extern "C" void SetLocalWirelessPlayerDisconnected_0202c5bc(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void SwitchFieldZone_ov017_0219d250(void* gameResources, unsigned char arg1);
 extern "C" int func_020bc0f8(int arg0, int arg1);
@@ -380,7 +380,7 @@ extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(struct Struct_ov017_0219e
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, struct Struct_ov017_0219e384_7* request);
 extern "C" int RunZoneEnterTrigger_020649f4(void* flagManager, void* triggerResult);
 struct Struct_02013fb4;
-extern "C" int func_0208dc00(Struct_02013fb4*, int, int);
+extern "C" int FindZoneEntryEvent_0208dc00(Struct_02013fb4*, int, int);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void func_ov017_021bba08(struct Struct_ov017_0219e384_11* arg0, void* arg1);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
@@ -586,7 +586,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			task->replyWaitTime_28_ = task->replyWaitTime_28_ + gameState->GetEffectiveDeltaTime();
 			if (task->replyWaitTime_28_ > 15000) {
 				task->isWaitOver_b_ = 1;
-				func_0202c5bc(wireless, 0);
+				SetLocalWirelessPlayerDisconnected_0202c5bc(wireless, 0);
 			}
 #endif
 			if (task->isWaitOver_b_ == 0) {
@@ -909,7 +909,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0 || IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
 				BackgroundLoader::AddLockGlobal();
 				if (LoadFileIntoMemory(data_ov017_021d761e, g_fileScratchSpace, &var18.inEventDataLength_0_) != 0 &&
-				    func_0208dc00((Struct_02013fb4*)g_fileScratchSpace, var18.inEventDataLength_0_, (int)&var17.zoneEntryEventId_c_) != 0 &&
+				    FindZoneEntryEvent_0208dc00((Struct_02013fb4*)g_fileScratchSpace, var18.inEventDataLength_0_, (int)&var17.zoneEntryEventId_c_) != 0 &&
 				    func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, var17.zoneEntryEventId_c_ + 0xea + 0xb00) == 0) {
 					if (isEventTaskQueued == 0) {
 						struct Struct_ov017_0219e384_11* eventTask = *(struct Struct_ov017_0219e384_11**)(gameResources + Enum_ov017_0219e384_14132);

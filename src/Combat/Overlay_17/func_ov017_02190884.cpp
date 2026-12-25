@@ -67,7 +67,7 @@ extern "C" int func_ov017_02190818(int arg0);
 extern "C" int GetPartyLeaderObjectIndex_02039888(void* object);
 extern "C" int IsControllable_02039820(void* object);
 extern "C" int IsControlRequested_02039828(void* object);
-extern "C" int func_02010038(GameState* arg0, unsigned char* arg1);
+extern "C" int GetObjectZeroAndCompanionIndices_02010038(GameState* gameState, unsigned char* outMemberObjectIndices);
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" void StopGesture_020531f0(void* gameObject);
 extern "C" int GetFollowLineIndex_02039874(void* object);
@@ -85,7 +85,7 @@ extern "C" void SetFollowLineIndex_0203986c(unsigned char*, int);
 extern "C" void SetPartyLeaderObjectIndex_02039880(unsigned char*, int);
 extern "C" void func_020398a4(unsigned char* arg0);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834* object, int angle);
-extern "C" void func_0202006c(unsigned char* arg0, int arg1);
+extern "C" void SetPartyMemberPanelRedrawMask_0202006c(unsigned char* subScreenDisplay, int memberIndex);
 
 #if defined(jpn)
 #define data_ov017_021d61dc data_ov017_021d662c
@@ -218,7 +218,7 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
         GameObject* companion = GetCompanionByIndex_0200ff58(gameState, leaderIndex);
         int memberCount;
         if (leaderIndex == 0 || companion != NULL) {
-            memberCount = func_02010038(gameState, memberIndices);
+            memberCount = GetObjectZeroAndCompanionIndices_02010038(gameState, memberIndices);
         } else {
             memberIndices[0] = leaderIndex;
             memberCount = 1;
@@ -357,6 +357,6 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
     }
 
     if (gameResources->unknown_ptr_36d0 != NULL) {
-        func_0202006c((unsigned char*)gameResources->unknown_ptr_36d0, 1);
+        SetPartyMemberPanelRedrawMask_0202006c((unsigned char*)gameResources->unknown_ptr_36d0, 1);
     }
 }

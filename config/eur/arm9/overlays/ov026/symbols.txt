@@ -1,5 +1,5 @@
 func_ov026_021d8a40 kind:function(arm,size=0x38) addr:0x021d8a40
-func_ov026_021d8a78 kind:function(arm,size=0x34) addr:0x021d8a78
+GetBattleStringInTextBuffer_ov026_021d8a78 kind:function(arm,size=0x34) addr:0x021d8a78
 func_ov026_021d8aac kind:function(arm,size=0xec) addr:0x021d8aac
 func_ov026_021d8b98 kind:function(arm,size=0x8) addr:0x021d8b98
 UpdateBattleCommandState_ov026_021d8ba0 kind:function(arm,size=0x22c0) addr:0x021d8ba0
