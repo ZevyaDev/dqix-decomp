@@ -6,9 +6,9 @@ extern "C" float _fflt(int arg0);
 
 struct Struct_0203348c {
     char unknown_0_[0x24];
-    int unknown_24_;
-    int unknown_28_;
-    unsigned short unknown_2c_;
+    int drawY_24_;
+    int landingY_28_;
+    unsigned short fallUpdateCount_2c_;
 };
 
 struct Struct_0203348c_2 {
@@ -71,7 +71,7 @@ extern "C" ARM void func_0203348c(Struct_020332ac* arg0) {
         arg0->moveSpeed_b2_ = 0;
     }
     int var6 = arg0->unknown_c4_.unknown_0_0_ != 0;
-    if (var6 || arg0->unknown_100_.unknown_24_ != 0) {
+    if (var6 || arg0->unknown_100_.drawY_24_ != 0) {
         var4 = 0;
     }
     if (0.0f < _fflt(var4)) {
@@ -103,13 +103,13 @@ extern "C" ARM void func_0203348c(Struct_020332ac* arg0) {
         var15.y = 0x32000;
     }
     arg0->position_ = var15;
-    if (arg0->unknown_100_.unknown_24_ != 0) {
-        arg0->unknown_100_.unknown_2c_++;
-        arg0->unknown_100_.unknown_24_ -= arg0->unknown_100_.unknown_2c_ * 0x51;
-        if (arg0->unknown_100_.unknown_24_ < arg0->unknown_100_.unknown_28_) {
-            arg0->unknown_100_.unknown_2c_ = 0;
-            arg0->unknown_100_.unknown_24_ = 0;
-            arg0->unknown_100_.unknown_28_ = 0;
+    if (arg0->unknown_100_.drawY_24_ != 0) {
+        arg0->unknown_100_.fallUpdateCount_2c_++;
+        arg0->unknown_100_.drawY_24_ -= arg0->unknown_100_.fallUpdateCount_2c_ * 0x51;
+        if (arg0->unknown_100_.drawY_24_ < arg0->unknown_100_.landingY_28_) {
+            arg0->unknown_100_.fallUpdateCount_2c_ = 0;
+            arg0->unknown_100_.drawY_24_ = 0;
+            arg0->unknown_100_.landingY_28_ = 0;
         }
     }
 }

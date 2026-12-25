@@ -19,12 +19,12 @@ struct Struct_ov031_02205d10_2 {
 };
 struct Struct_ov031_02205d10_3 {
     unsigned int unknown_0_;
-    Struct_ov031_02205d10_2* unknown_4_;
+    Struct_ov031_02205d10_2* pSocket_4_;
     unsigned char unknown_8_[8];
-    void* unknown_10_;
-    unsigned int unknown_14_;
-    unsigned short* unknown_18_;
-    unsigned int* unknown_1c_;
+    void* pBuffer_10_;
+    unsigned int bufferSize_14_;
+    unsigned short* pRemotePort_18_;
+    unsigned int* pRemoteIPAddress_1c_;
 };
 extern "C" const void* GetReceivedBytes_ov031_0220357c(unsigned int*);
 extern "C" void ConsumeReceivedBytes_ov031_02203670(unsigned int);
@@ -33,13 +33,13 @@ extern "C" void func_ov031_02205ebc(Struct_ov031_02205d10_2*);
 
 // USA: func_ov031_02205d10
 extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
-    Struct_ov031_02205d10_2* var0 = arg0->unknown_4_;
+    Struct_ov031_02205d10_2* var0 = arg0->pSocket_4_;
     Struct_ov031_02205d10* var1 = var0->pReceiveWorker_64_;
     unsigned int var2 = var1->unknown_f8_;
-    unsigned int var3 = arg0->unknown_14_;
-    void* var4 = arg0->unknown_10_;
-    unsigned short* var5 = arg0->unknown_18_;
-    unsigned int* var6 = arg0->unknown_1c_;
+    unsigned int var3 = arg0->bufferSize_14_;
+    void* var4 = arg0->pBuffer_10_;
+    unsigned short* var5 = arg0->pRemotePort_18_;
+    unsigned int* var6 = arg0->pRemoteIPAddress_1c_;
     unsigned int var7;
     const void* var8;
     for (;;) {

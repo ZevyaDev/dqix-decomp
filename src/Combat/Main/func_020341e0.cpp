@@ -12,9 +12,9 @@ struct LocalWireless_0202b2f0;
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 struct Struct_020341e0 {
-    signed short unknown_0_;
-    signed short unknown_2_;
-    signed short unknown_4_;
+    signed short x_0_;
+    signed short y_2_;
+    signed short z_4_;
 };
 struct Vector3s;
 void Vector3fix16Copy(Vector3s*, Vector3s const*);
@@ -44,9 +44,9 @@ extern "C" ARM void func_020341e0(Struct_020341e0_2* arg0, void* arg1) {
                     Struct_020341e0 var5;
                     Vector3fix16Copy((Vector3s*)&var5, (Vector3s const*)((char*)var4 + 8));
                     Struct_020341e0_2 var6;
-                    var6.unknown_0_[0] = var5.unknown_0_ << 7;
-                    var6.unknown_0_[1] = var5.unknown_2_ << 7;
-                    var6.unknown_0_[2] = var5.unknown_4_ << 7;
+                    var6.unknown_0_[0] = var5.x_0_ << 7;
+                    var6.unknown_0_[1] = var5.y_2_ << 7;
+                    var6.unknown_0_[2] = var5.z_4_ << 7;
                     *arg0 = var6;
                     return;
                 }

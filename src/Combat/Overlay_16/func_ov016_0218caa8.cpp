@@ -34,13 +34,13 @@ struct Struct_ov016_0218caa8_2 {
 struct Struct_ov016_0219d0c0_9 {
     int unknown_0_;
     unsigned char unknown_4_[4];
-    void* unknown_8_;
+    void* pAllocator_8_;
     unsigned char unknown_c_[4];
-    int unknown_10_;
+    int isMusicStarted_10_;
     unsigned char unknown_14_[0x20];
-    Struct_ov016_0218caa8_2* unknown_34_;
+    Struct_ov016_0218caa8_2* pPlayingMovieEntry_34_;
     unsigned char unknown_38_[8];
-    int unknown_40_[2];
+    int startTime_40_[2];
 };
 
 struct Struct_ov003_021594c4 {
@@ -203,16 +203,16 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
 {
     WriteBrightnessRegister_020c39a0((short*)0x0400006c, -16);
     WriteBrightnessRegister_020c39a0((short*)0x0400106c, -16);
-    data_ov016_0219d0c0.unknown_34_ = arg2;
-    data_ov016_0219d0c0.unknown_40_[0] = 0;
-    data_ov016_0219d0c0.unknown_40_[1] = 0;
-    data_ov016_0219d0c0.unknown_10_ = arg2->unknown_12_ < 0;
+    data_ov016_0219d0c0.pPlayingMovieEntry_34_ = arg2;
+    data_ov016_0219d0c0.startTime_40_[0] = 0;
+    data_ov016_0219d0c0.startTime_40_[1] = 0;
+    data_ov016_0219d0c0.isMusicStarted_10_ = arg2->unknown_12_ < 0;
     data_ov016_0219d0c0.unknown_0_ = arg3;
     ClearSoundHandle_020bc078(&data_ov016_0219d0cc);
-    if (data_ov016_0219d0c0.unknown_34_->unknown_10_ == 0)
+    if (data_ov016_0219d0c0.pPlayingMovieEntry_34_->unknown_10_ == 0)
     {
         RestoreInitialSoundHeapState_0203aa44(&gMusicManager_02109bf4);
-        LoadSequence_0203aaf8(&gMusicManager_02109bf4, (void*)(int)data_ov016_0219d0c0.unknown_34_->unknown_12_, NULL);
+        LoadSequence_0203aaf8(&gMusicManager_02109bf4, (void*)(int)data_ov016_0219d0c0.pPlayingMovieEntry_34_->unknown_12_, NULL);
     }
     SetInterruptHandler(1, (const void*)HandleMovieVBlankInterrupt_ov016_0218be1c);
     EnableSpecificInterrupts(0x60078);
@@ -321,7 +321,7 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
         MapVRAMBanksToLCDC(0x1ff);
     }
     WaitForVBlank_020c9820();
-    data_ov016_0219d0c0.unknown_8_ = arg1;
+    data_ov016_0219d0c0.pAllocator_8_ = arg1;
     WriteBrightnessRegister_020c39a0((short*)0x0400006c, 0);
     WriteBrightnessRegister_020c39a0((short*)0x0400106c, 0);
     func_ov016_0218c04c(arg0, arg4);

@@ -17,9 +17,9 @@ struct Struct_ov031_02213f14 {
 
 struct Struct_ov031_02213f14_2 {
 	char unknown_0_[0x300];
-	Struct_ov031_02213f14_3 unknown_300_[9];
+	Struct_ov031_02213f14_3 accessPointCandidates_300_[9];
 	char unknown_444_[0x2c];
-	Struct_ov031_02213f14 unknown_470_[11];
+	Struct_ov031_02213f14 accessPoints_470_[11];
 	char unknown_cb0_[0x5c];
 	unsigned char unknown_d0c_0_ : 4;
 	unsigned char unknown_d0c_4_ : 2;
@@ -30,7 +30,7 @@ struct Struct_ov031_02213f14_2 {
 	unsigned char unknown_d10_;
 	unsigned char unknown_d11_;
 	unsigned char unknown_d12_;
-	unsigned char unknown_d13_;
+	unsigned char accessPointIndex_d13_;
 };
 
 extern "C" int GetKeyedSSIDIndex_ov031_02213800(Struct_ov031_02213f14* accessPoint);
@@ -43,7 +43,7 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 	int var1;
 	int var2;
 
-	var0 = &arg0->unknown_470_[arg0->unknown_d13_];
+	var0 = &arg0->accessPoints_470_[arg0->accessPointIndex_d13_];
 	var1 = 0;
 	if (arg0->unknown_d0c_6_ == 0) {
 		int var3;
@@ -70,8 +70,8 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 		var2 = 0;
 		if (var2 < arg0->unknown_d10_) {
 			var4 = (char*)arg0;
-			var5 = arg0->unknown_300_[0].unknown_4_;
-			var6 = arg0->unknown_300_;
+			var5 = arg0->accessPointCandidates_300_[0].unknown_4_;
+			var6 = arg0->accessPointCandidates_300_;
 			do {
 				if (var0->unknown_a_ == *(unsigned char*)(var4 + 0x303) && strncmp(var0->unknown_c_, var5, var0->unknown_a_) == 0) {
 					if (var3 == 0) {
@@ -97,7 +97,7 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 		var9 = 0;
 		if (var2 < arg0->unknown_d10_) {
 			var8 = (char*)arg0;
-			var7 = arg0->unknown_300_;
+			var7 = arg0->accessPointCandidates_300_;
 			do {
 				if (var7->unknown_0_4_ == 1) {
 					if (var9 == 0) {

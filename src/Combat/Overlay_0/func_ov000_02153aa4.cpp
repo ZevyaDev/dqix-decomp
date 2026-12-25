@@ -23,11 +23,11 @@ struct Struct_ov000_02153aa4_2 {
 };
 
 struct Struct_ov000_02153aa4_3 {
-    Random unknown_0_;
+    Random random_0_;
     char unknown_20_[0x81b1 - sizeof(Random)];
     Struct_ov000_02153aa4_2 unknown_81b1_;
     char unknown_81b2_[2];
-    Struct_ov000_02153aa4 unknown_81b4_[3];
+    Struct_ov000_02153aa4 enemyGroups_81b4_[3];
 };
 
 static inline GameObject* inline_ov000_02153aa4(short arg0) {
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov000_02153aa4(Struct_ov000_02153aa4_3* arg0, int arg1,
     if (!IsDead_02010088((struct Struct_02010088*)var2) && !HasLeftBattle_ov000_02153c0c(var2)) {
         return;
     }
-    Struct_ov000_02153aa4* var3 = arg0->unknown_81b4_;
+    Struct_ov000_02153aa4* var3 = arg0->enemyGroups_81b4_;
     int var4[3];
     __clear(var4, 0xc);
     int* var5 = var4;
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov000_02153aa4(Struct_ov000_02153aa4_3* arg0, int arg1,
                 var5[var6++] = var7;
             }
         }
-        arg1 = var5[NextRandomMax(&arg0->unknown_0_, var6)];
+        arg1 = var5[NextRandomMax(&arg0->random_0_, var6)];
     }
 
     int var8;
@@ -79,5 +79,5 @@ extern "C" ARM void func_ov000_02153aa4(Struct_ov000_02153aa4_3* arg0, int arg1,
             var8++;
         }
     }
-    *arg2 = var13[NextRandomMax(&arg0->unknown_0_, var8)];
+    *arg2 = var13[NextRandomMax(&arg0->random_0_, var8)];
 }
