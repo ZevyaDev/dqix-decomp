@@ -18,8 +18,8 @@ struct Struct_0209ba2c {
 extern struct Struct_0209ba2c* gFieldEncounterScriptContext_02109bb0;
 
 struct Struct_0209ba70_2 {
-    struct Struct_0201c1c8 unknown_0_;
-    struct Struct_0201c1c8 unknown_8_;
+    struct Struct_0201c1c8 packedMonsterIdParameter_0_;
+    struct Struct_0201c1c8 scaleParameter_8_;
 };
 
 // USA: func_0209ba70
@@ -28,11 +28,11 @@ extern "C" ARM int func_0209ba70(struct Struct_0209ba70_2* arg0) {
     if (gFieldEncounterScriptContext_02109bb0->isCollecting_14_ == 0) {
         return 1;
     }
-    *(int*)&var0 = ((Script::Parameter*)&arg0->unknown_0_)->ToInt();
-    if (arg0->unknown_8_.unknown_0_ == 2) {
-        var0.scale_2_ = (short)(int)(((Script::Parameter*)((struct Struct_0201d530*)&arg0->unknown_8_))->ToFloat() * 4096.0f);
-    } else if (arg0->unknown_8_.unknown_0_ == 1) {
-        var0.scale_2_ = (short)(((Script::Parameter*)&arg0->unknown_8_)->ToInt() << 12);
+    *(int*)&var0 = ((Script::Parameter*)&arg0->packedMonsterIdParameter_0_)->ToInt();
+    if (arg0->scaleParameter_8_.unknown_0_ == 2) {
+        var0.scale_2_ = (short)(int)(((Script::Parameter*)((struct Struct_0201d530*)&arg0->scaleParameter_8_))->ToFloat() * 4096.0f);
+    } else if (arg0->scaleParameter_8_.unknown_0_ == 1) {
+        var0.scale_2_ = (short)(((Script::Parameter*)&arg0->scaleParameter_8_)->ToInt() << 12);
     }
     if (var0.scale_2_ == 0) {
         var0.scale_2_ = 0x1000;

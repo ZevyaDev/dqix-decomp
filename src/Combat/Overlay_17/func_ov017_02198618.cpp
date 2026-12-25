@@ -28,12 +28,12 @@ extern "C" void SubmitInteractionPrompt_ov017_0219b33c(void* gameResources, void
 struct Struct_ov017_02198618 { unsigned int unknown_0_, unknown_4_, unknown_8_; };
 
 struct Struct_ov017_02198618_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
     unsigned char unknown_4_;
     unsigned char unknown_5_[3];
-    void* unknown_8_;
+    void* pZoneFeature_8_;
     unsigned char unknown_c_[4];
     unsigned short unknown_10_;
     unsigned char unknown_12_[2];
@@ -62,8 +62,8 @@ extern "C" ARM void func_ov017_02198618(void* arg0) {
                 if (var7 == var8) {
                     struct Struct_ov017_02198618_2 var9;
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var9);
-                    var9.unknown_0_ = 0xb;
-                    var9.unknown_8_ = var3;
+                    var9.kind_0_ = 0xb;
+                    var9.pZoneFeature_8_ = var3;
                     var9.unknown_4_ = 1;
                     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var9, 1, 0xb);
                     return;

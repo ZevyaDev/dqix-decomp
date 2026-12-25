@@ -26,7 +26,7 @@ struct Struct_ov012_02188aec {
     unsigned int unknown_0_0_ : 12;
     unsigned int unknown_1_4_ : 4;
     unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 4;
+    unsigned int speechStyle_2_5_ : 4;
     unsigned int unknown_3_1_ : 1;
     unsigned int unknown_3_2_ : 1;
     unsigned int unknown_3_3_ : 1;
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov012_02188aec(char* arg0) {
         return;
     } else if ((*(unsigned char*)(arg0 + Enum_ov012_02188aec_4976)) == 2) {
         (*(unsigned char*)(arg0 + Enum_ov012_02188aec_5024)) = 0;
-        (*(unsigned int*)(arg0 + Enum_ov012_02188aec_5108)) = (var0->unknown_2_5_ - var0->unknown_3_1_) / 2;
+        (*(unsigned int*)(arg0 + Enum_ov012_02188aec_5108)) = (var0->speechStyle_2_5_ - var0->unknown_3_1_) / 2;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)(arg0 + Enum_ov012_02188aec_172), 0, 3);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
         func_ov012_0218a974((char*)arg0);
@@ -88,11 +88,11 @@ extern "C" ARM void func_ov012_02188aec(char* arg0) {
         if (IsProfileMenuConfirmPressed_ov023_021e6de4(arg0)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             Struct_ov012_02188aec* var3 = inline_ov012_02188aec(GameState::GetInstance());
-            var3->unknown_2_5_ = ((*(unsigned int*)(arg0 + Enum_ov012_02188aec_5108)) << 1) + var3->unknown_3_1_;
+            var3->speechStyle_2_5_ = ((*(unsigned int*)(arg0 + Enum_ov012_02188aec_5108)) << 1) + var3->unknown_3_1_;
             var3->unknown_3_3_ = 1;
             var2 = 1;
         } else if (IsProfileMenuCancelPressed_ov023_021e6e20((ProfileMenu_ov012_02186a7c*)arg0)) {
-            (*(unsigned int*)(arg0 + Enum_ov012_02188aec_5108)) = (var0->unknown_2_5_ - var0->unknown_3_1_) / 2;
+            (*(unsigned int*)(arg0 + Enum_ov012_02188aec_5108)) = (var0->speechStyle_2_5_ - var0->unknown_3_1_) / 2;
             var2 = 1;
 #if defined(jpn)
             func_ov012_0218adac(arg0, 0, -1);

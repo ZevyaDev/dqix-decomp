@@ -36,14 +36,14 @@ struct Struct_ov017_021983e0_3 {
 };
 
 struct Struct_ov017_021983e0 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
     unsigned char unknown_4_;
     unsigned char unknown_5_[3];
-    void* unknown_8_;
+    void* pZoneFeature_8_;
     int unknown_c_;
-    short unknown_10_;
+    short angleOffset_10_;
     unsigned short unknown_12_;
 };
 
@@ -63,9 +63,9 @@ extern "C" ARM void func_ov017_021983e0(unsigned char* arg0) {
                     ScaleLeaderSpeedByInputDirection_ov017_0218da48(arg0, var5, 0xccc, 0x800 - 0xccc, 0);
                     struct Struct_ov017_021983e0 var6;
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var6);
-                    var6.unknown_0_ = 7;
-                    var6.unknown_8_ = var4;
-                    var6.unknown_10_ = GetAngleToTarget_ov017_021a4700((struct Struct_ov009_0218aa28*)((char*)var2 + 0x44), (short)var2->obj3D_.rotation_.y, (struct Struct_ov009_0218aa28*)((char*)var4 + 8));
+                    var6.kind_0_ = 7;
+                    var6.pZoneFeature_8_ = var4;
+                    var6.angleOffset_10_ = GetAngleToTarget_ov017_021a4700((struct Struct_ov009_0218aa28*)((char*)var2 + 0x44), (short)var2->obj3D_.rotation_.y, (struct Struct_ov009_0218aa28*)((char*)var4 + 8));
                     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var6);
                     return;
                 }

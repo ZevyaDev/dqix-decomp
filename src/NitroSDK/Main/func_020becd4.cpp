@@ -2,9 +2,9 @@
 
 struct Struct_020becd4_2 {
     unsigned char unknown_0_[0xc4];
-    unsigned short unknown_c4_;
+    unsigned short sampleRate_c4_;
     unsigned char unknown_c6_[6];
-    unsigned int unknown_cc_;
+    unsigned int sampleCount_cc_;
 };
 
 struct Struct_020becd4 {
@@ -25,8 +25,8 @@ extern "C" ARM unsigned int func_020becd4(void* arg0)
     if (!inline_020becd4(var0))
         return 0;
     var1 = var0->unknown_0_;
-    var2 = var1->unknown_cc_;
+    var2 = var1->sampleCount_cc_;
     var2 *= 1000;
-    var2 /= (unsigned int)var1->unknown_c4_;
+    var2 /= (unsigned int)var1->sampleRate_c4_;
     return (unsigned int)var2;
 }

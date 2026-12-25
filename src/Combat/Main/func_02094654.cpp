@@ -11,7 +11,7 @@ struct Struct_02094654 {
     unsigned char unknown_3c8_0_ : 7;
     unsigned char isSubScreen_3c8_7_ : 1;
 };
-struct Struct_02094654_2 { unsigned int unknown_0_; unsigned short unknown_4_; };
+struct Struct_02094654_2 { unsigned int attributes_0_; unsigned short tileAttributes_4_; };
 extern "C" int GetOBJCharBoundaryShift_0209378c(int);
 extern "C" unsigned int GetOBJVRAMSize_020937f0(int);
 extern "C" int GetWirelessSignalStrength_020d4ac8(void);
