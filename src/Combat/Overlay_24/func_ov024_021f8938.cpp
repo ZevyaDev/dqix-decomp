@@ -14,16 +14,16 @@ struct ActionDamageData_02079ee0 {
 struct Struct_ov024_021f8938 {
     unsigned int unknown_0_;
     unsigned int unknown_4_0_ : 12;
-    unsigned int unknown_5_4_ : 10;
-    unsigned int unknown_6_6_ : 10;
+    unsigned int minScalingStat_5_4_ : 10;
+    unsigned int maxScalingStat_6_6_ : 10;
     unsigned int unknown_8_0_ : 14;
-    unsigned int unknown_9_6_ : 8;
+    unsigned int damageId_9_6_ : 8;
     unsigned int unknown_a_6_ : 10;
     unsigned int unknown_c_;
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
     unsigned int unknown_14_;
     unsigned int unknown_18_0_ : 16;
-    unsigned int unknown_1a_0_ : 2;
+    unsigned int statScalingKind_1a_0_ : 2;
     unsigned int unknown_1a_2_ : 14;
 };
 extern "C" ActionDamageData_02079ee0* FindActionDamageData_02079ee0(void*, int);
@@ -33,21 +33,21 @@ extern "C" ARM void func_ov024_021f8938(void* arg0, float* arg1, float* arg2, in
     ActionTables_02108e10* var0 = GetActionTables_020797dc();
     *arg1 = 0;
     *arg2 = 0;
-    ActionDamageData_02079ee0* var1 = FindActionDamageData_02079ee0(var0, arg4->unknown_9_6_);
+    ActionDamageData_02079ee0* var1 = FindActionDamageData_02079ee0(var0, arg4->damageId_9_6_);
     if (var1) {
-        if (arg4->unknown_1a_0_ == 2) {
-            int var2 = arg4->unknown_5_4_;
-            int var3 = arg4->unknown_6_6_;
+        if (arg4->statScalingKind_1a_0_ == 2) {
+            int var2 = arg4->minScalingStat_5_4_;
+            int var3 = arg4->maxScalingStat_6_6_;
             float var4;
             float var5;
             int var6 = 0;
             var4 = (float)var1->unknown_5_2_;
             var5 = (float)var1->unknown_6_4_;
             float var7;
-            if (arg4->unknown_10_ & 0x4000) {
+            if (arg4->flags_10_ & 0x4000) {
                 var7 = (float)(unsigned short)arg5->currentStats_->primaryStats.magicalMight;
                 var6 = 1;
-            } else if (arg4->unknown_10_ & 0x8000) {
+            } else if (arg4->flags_10_ & 0x8000) {
                 var7 = (float)(unsigned short)arg5->currentStats_->primaryStats.magicalMending;
                 var6 = 1;
             } else var7 = 0.5f * (var4 + var5);

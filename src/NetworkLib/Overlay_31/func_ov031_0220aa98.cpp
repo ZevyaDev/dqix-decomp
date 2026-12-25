@@ -13,11 +13,11 @@ struct Struct_ov031_0224e3b8_5 {
 extern Struct_ov031_0224e3b8_5 gSSLSessionCache_ov031_0224e3b8[4];
 
 struct Struct_ov031_0220aa98 {
-    void* unknown_0_;
+    void* pContext_0_;
     int unknown_4_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
-    char* unknown_c_;
+    char* pSSLConnection_c_;
     unsigned int unknown_10_;
 };
 
@@ -43,11 +43,11 @@ extern "C" ARM void func_ov031_0220aa98(unsigned int arg0) {
     }
     do {
         Struct_ov031_0220aa98* var4 = (Struct_ov031_0220aa98*)var3->unknown_A4;
-        if (var4 != 0 && var4->unknown_0_ != 0 && var4->unknown_9_ != 0 && var4->unknown_8_ == 4 &&
-            (unsigned char)var4->unknown_c_[0x455] < 8 && (int)(arg0 - var4->unknown_10_) > 0xef && var4->unknown_4_ == 2) {
+        if (var4 != 0 && var4->pContext_0_ != 0 && var4->unknown_9_ != 0 && var4->unknown_8_ == 4 &&
+            (unsigned char)var4->pSSLConnection_c_[0x455] < 8 && (int)(arg0 - var4->unknown_10_) > 0xef && var4->unknown_4_ == 2) {
             var4->unknown_8_ = 0;
             var4->unknown_4_ = 0;
-            MarkContextReadyAndSwitch((ProcessorContext*)var4->unknown_0_);
+            MarkContextReadyAndSwitch((ProcessorContext*)var4->pContext_0_);
         }
         var3 = var3->pNext;
     } while (var3 != 0);

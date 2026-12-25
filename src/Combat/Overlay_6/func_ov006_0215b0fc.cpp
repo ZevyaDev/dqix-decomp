@@ -15,30 +15,30 @@ int IsBrightnessTransitionActive(GameResources*);
 
 struct Struct_ov006_0215b0fc {
     unsigned char unknown_0_[Enum_ov006_0215b0fc_16];
-    void* unknown_10_;
+    void* pKrakPotMainScreen_10_;
     unsigned char unknown_14_[0x38f - Enum_ov006_0215b0fc_16 - 4];
-    unsigned char unknown_38f_;
-    unsigned char unknown_390_;
+    unsigned char state_38f_;
+    unsigned char step_390_;
     unsigned char unknown_391_[0x394 - 0x391];
-    unsigned short unknown_394_;
+    unsigned short flags_394_;
     unsigned char unknown_396_[0x397 - 0x396];
-    unsigned char unknown_397_;
+    unsigned char bgSpriteIndex_397_;
 };
 
 // USA: func_ov006_0215b0fc
 extern "C" ARM void func_ov006_0215b0fc(struct Struct_ov006_0215b0fc* arg0) {
     int var0 = GetResources_0200fb8c((int*)GameState::GetInstance());
-    unsigned char var1 = arg0->unknown_390_;
+    unsigned char var1 = arg0->step_390_;
     if (var1 == 0) {
-        unsigned short var2 = *(unsigned short*)((char*)arg0->unknown_10_ + Enum_ov006_0215b0fc_2786);
+        unsigned short var2 = *(unsigned short*)((char*)arg0->pKrakPotMainScreen_10_ + Enum_ov006_0215b0fc_2786);
         if (var2 & 0x1008) {
-            arg0->unknown_390_ = var1 + 1;
+            arg0->step_390_ = var1 + 1;
         }
         return;
     }
     if (var1 == 1) {
         SetBrightness((GameResources*)var0, 0, 8);
-        arg0->unknown_390_ = arg0->unknown_390_ + 1;
+        arg0->step_390_ = arg0->step_390_ + 1;
         return;
     }
     if (var1 != 2) {
@@ -47,10 +47,10 @@ extern "C" ARM void func_ov006_0215b0fc(struct Struct_ov006_0215b0fc* arg0) {
     if (IsBrightnessTransitionActive((GameResources*)var0) != 0) {
         return;
     }
-    arg0->unknown_38f_ = 4;
-    arg0->unknown_390_ = 0;
-    if (arg0->unknown_394_ & 2) {
-        arg0->unknown_397_ = 2;
-        arg0->unknown_38f_ = 2;
+    arg0->state_38f_ = 4;
+    arg0->step_390_ = 0;
+    if (arg0->flags_394_ & 2) {
+        arg0->bgSpriteIndex_397_ = 2;
+        arg0->state_38f_ = 2;
     }
 }

@@ -20,10 +20,10 @@ struct Struct_020d6610 {
 
 struct Struct_020d6610_2 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short receiveIndex_8_;
     unsigned char unknown_a_[4];
     unsigned short unknown_e_;
-    unsigned short unknown_10_;
+    unsigned short recordSize_10_;
     unsigned char unknown_12_[6];
     unsigned short unknown_18_;
 };
@@ -38,7 +38,7 @@ extern "C" ARM void func_020d6610(struct Struct_020d5fd0* arg0, int arg1, int ar
     unsigned short var0 = (unsigned short)(1 << arg1);
     unsigned short var1 = arg0->unknown_800_.unknown_e_;
     if (!(var1 & var0)) return;
-    int var2 = arg0->unknown_800_.unknown_8_;
+    int var2 = arg0->unknown_800_.receiveIndex_8_;
     if (!(arg0->buffers_0_[var2].unknown_0_ & var0)) {
         if (arg0->unknown_800_.unknown_18_ != 1) return;
         var2 = (var2 + 1) & 3;
@@ -46,9 +46,9 @@ extern "C" ARM void func_020d6610(struct Struct_020d5fd0* arg0, int arg1, int ar
     }
     int var3 = func_020d6884(arg0, var1, (int)&arg0->buffers_0_[var2] + 4, arg1);
     if (arg2 != 0) {
-        Memcpy16Bit_020ca3b8(arg2, var3, arg0->unknown_800_.unknown_10_);
+        Memcpy16Bit_020ca3b8(arg2, var3, arg0->unknown_800_.recordSize_10_);
     } else {
-        func_020ca390(0, (void*)var3, arg0->unknown_800_.unknown_10_);
+        func_020ca390(0, (void*)var3, arg0->unknown_800_.recordSize_10_);
     }
     unsigned int var4 = DisableIRQInterrupts();
     arg0->buffers_0_[var2].unknown_0_ &= ~var0;

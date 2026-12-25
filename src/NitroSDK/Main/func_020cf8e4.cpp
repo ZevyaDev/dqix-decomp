@@ -3,18 +3,18 @@
 extern int gArm7CommandWaitProc_020f2298[13];
 
 struct Struct_020cf8e4 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
-    int unknown_c_;
+    unsigned int year_0_;
+    unsigned int month_4_;
+    unsigned int day_8_;
+    int weekday_c_;
 };
 
 // USA: func_020cf8e4
 extern "C" ARM int func_020cf8e4(struct Struct_020cf8e4* arg0) {
     unsigned int var0, var1, var2;
     int var3;
-    if ((var0 = arg0->unknown_0_) >= 100 || (var1 = arg0->unknown_4_) < 1 || var1 > 12 ||
-        (var2 = arg0->unknown_8_) < 1 || var2 > 31 || (var3 = arg0->unknown_c_) >= 7 ||
+    if ((var0 = arg0->year_0_) >= 100 || (var1 = arg0->month_4_) < 1 || var1 > 12 ||
+        (var2 = arg0->day_8_) < 1 || var2 > 31 || (var3 = arg0->weekday_c_) >= 7 ||
         var1 < 1 || var1 > 12) {
         return -1;
     }

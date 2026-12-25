@@ -11,13 +11,13 @@ struct Struct_0206e558 {
 };
 
 struct Struct_0206e558_2 {
-    struct Struct_0206e558 unknown_0_[5];
+    struct Struct_0206e558 storyRecords_0_[5];
     char unknown_8c_[0x42];
     char unknown_ce_[0x255];
     char unknown_323_[0xf];
     char unknown_332_;
     char unknown_333_;
-    struct Struct_0206e558 unknown_334_[5];
+    struct Struct_0206e558 pendingStoryRecords_334_[5];
     char unknown_3c0_[0x42];
     char unknown_402_[2];
     int unknown_404_;
@@ -32,8 +32,8 @@ extern "C" ARM int func_0206e558(struct Struct_0206e558_2* arg0) {
 
     if (arg0->unknown_404_ != 0 || arg0->unknown_408_ != 0) {
         for (var1 = 0; var1 < 5; var1++) {
-            struct Struct_0206e558* var2 = &arg0->unknown_0_[var1];
-            struct Struct_0206e558* var3 = &arg0->unknown_334_[var1];
+            struct Struct_0206e558* var2 = &arg0->storyRecords_0_[var1];
+            struct Struct_0206e558* var3 = &arg0->pendingStoryRecords_334_[var1];
             unsigned int var4 = var2->unknown_0_[0] * 10000 + var2->unknown_0_[1] * 100 + var2->unknown_0_[2];
             unsigned int var5 = var3->unknown_0_[0] * 10000 + var3->unknown_0_[1] * 100 + var3->unknown_0_[2];
 

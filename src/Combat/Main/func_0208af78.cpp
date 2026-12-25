@@ -10,11 +10,11 @@ struct Struct_0208af78 {
     char unknown_0_[0x94];
     unsigned char unknown_94_[4];
     unsigned char unknown_98_[4];
-    unsigned char unknown_9c_;
+    unsigned char isWalkingRecoveryAndPoisonEnabled_9c_;
     char unknown_9d_[0xb];
     unsigned char unknown_a8_;
     char unknown_a9_[3];
-    int unknown_ac_;
+    int floorDamagePreventedZoneId_ac_;
     int unknown_b0_;
 };
 
@@ -39,8 +39,8 @@ extern "C" ARM void func_0208af78(struct Struct_0208af78* arg0) {
         arg0->unknown_98_[var1] = var0;
     }
 
-    arg0->unknown_9c_ = 0;
+    arg0->isWalkingRecoveryAndPoisonEnabled_9c_ = 0;
     arg0->unknown_a8_ = 0;
     arg0->unknown_b0_ = 0;
-    arg0->unknown_ac_ = -1;
+    arg0->floorDamagePreventedZoneId_ac_ = -1;
 }

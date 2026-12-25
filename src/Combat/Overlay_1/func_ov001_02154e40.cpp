@@ -15,46 +15,46 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov001_02154e40 {
     char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short state_a_;
     char unknown_c_[0x13 - 0xc];
-    unsigned char unknown_13_;
+    unsigned char isEvsptLv5Event_13_;
     char unknown_14_[0x50 - 0x14];
-    unsigned short unknown_50_;
+    unsigned short flags_50_;
 #if defined(jpn)
     char unknown_52_[0x11c - 0x52];
 #else
     char unknown1_52_[0x120 - 0x52];
 #endif
-    void* unknown_120_;
+    void* pQuestDisplay_120_;
     char unknown_124_[0x138 - 0x124];
-    SafeAllocator* unknown_138_;
+    SafeAllocator* pQuestDisplayAllocator_138_;
 };
 
 // USA: func_ov001_02154e40
 extern "C" ARM int func_ov001_02154e40(struct Struct_ov001_02154e40* arg0) {
     GameState* var0 = GameState::GetInstance();
 
-    if (!(arg0->unknown_50_ & 0x8) && arg0->unknown_138_ != 0 && arg0->unknown_120_ != 0) {
-        func_0208beb4((unsigned char*)arg0->unknown_120_);
+    if (!(arg0->flags_50_ & 0x8) && arg0->pQuestDisplayAllocator_138_ != 0 && arg0->pQuestDisplay_120_ != 0) {
+        func_0208beb4((unsigned char*)arg0->pQuestDisplay_120_);
         unsigned int var1 = var0->GetTickCount();
-        UpdateQuestDisplay_0208bb78(arg0->unknown_120_, var1);
+        UpdateQuestDisplay_0208bb78(arg0->pQuestDisplay_120_, var1);
 
-        if (*(short*)((char*)arg0->unknown_120_ + 0xd2) >= 0) {
-            return arg0->unknown_a_;
+        if (*(short*)((char*)arg0->pQuestDisplay_120_ + 0xd2) >= 0) {
+            return arg0->state_a_;
         }
 
-        void* var2 = (void*)arg0->unknown_138_->GetSignedAllocator();
+        void* var2 = (void*)arg0->pQuestDisplayAllocator_138_->GetSignedAllocator();
         if (var2) {
-            arg0->unknown_138_->Destroy();
+            arg0->pQuestDisplayAllocator_138_->Destroy();
             func_02012da4(&gMainHeap_02114e20, var2);
-            arg0->unknown_138_ = 0;
+            arg0->pQuestDisplayAllocator_138_ = 0;
         }
-        arg0->unknown_120_ = 0;
+        arg0->pQuestDisplay_120_ = 0;
     }
 
     FontLoader_0208cb08* var3 = GetFontLoader_02094a00();
     unsigned char var4 = 1;
-    if (arg0->unknown_13_ != 0) {
+    if (arg0->isEvsptLv5Event_13_ != 0) {
         var4 = 0;
     }
     ClearLoadedFontSets_02094b40(var3);

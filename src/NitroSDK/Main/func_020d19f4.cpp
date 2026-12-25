@@ -8,9 +8,9 @@ struct Struct_020d19f4;
 typedef unsigned long (*Type_020d19f4)(Struct_020d19f4* task);
 
 struct Struct_020d19f4 {
-    Type_020d19f4 unknown_0_;
-    Type_020d19f4 unknown_4_;
-    unsigned long unknown_8_;
+    Type_020d19f4 pTaskFunction_0_;
+    Type_020d19f4 pCallback_4_;
+    unsigned long result_8_;
     unsigned char* unknown_c_;
     unsigned char* unknown_10_;
     unsigned long unknown_14_;
@@ -55,13 +55,13 @@ extern "C" ARM void func_020d19f4(void* arg0) {
             SetIRQInterruptState(var2);
         }
 
-        if (var1.unknown_0_) {
-            var1.unknown_8_ = var1.unknown_0_(&var1);
+        if (var1.pTaskFunction_0_) {
+            var1.result_8_ = var1.pTaskFunction_0_(&var1);
         }
 
         {
             int var3 = DisableIRQInterrupts();
-            Type_020d19f4 var4 = var1.unknown_4_;
+            Type_020d19f4 var4 = var1.pCallback_4_;
 
             gGBASlotWorkerContext_02112328.unknown_4_.unknown_22_ = false;
             if (var4) {

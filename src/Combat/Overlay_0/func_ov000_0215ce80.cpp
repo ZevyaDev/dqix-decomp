@@ -6,9 +6,9 @@ struct Struct_ov000_0215ce80_4 { char unknown_0_[0x18]; };
 struct Struct_ov000_0215ce80 { char unknown_0_[10]; };
 
 struct Struct_ov000_0215ce80_2 {
-    unsigned char unknown_0_;
+    unsigned char nextNameSuffix_0_;
     unsigned char unknown_1_;
-    short unknown_2_;
+    short monsterId_2_;
     int unknown_4_;
 };
 
@@ -98,8 +98,8 @@ extern "C" ARM void func_ov000_0215ce80(Struct_ov000_0215767c_2* arg0) {
         memset(&arg0->unknown_81b4_[var0], 0, sizeof(Struct_ov000_0215ce80_4));
     }
     for (int var1 = 0; var1 < 4; var1++) {
-        arg0->unknown_81fc_[var1].unknown_2_ = 0;
-        arg0->unknown_81fc_[var1].unknown_0_ = 0;
+        arg0->unknown_81fc_[var1].monsterId_2_ = 0;
+        arg0->unknown_81fc_[var1].nextNameSuffix_0_ = 0;
         arg0->unknown_81fc_[var1].unknown_1_ = 0;
         arg0->unknown_81fc_[var1].unknown_4_ = 0;
     }

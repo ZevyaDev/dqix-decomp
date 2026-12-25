@@ -12,9 +12,9 @@ struct Struct_0206e748_2 {
 };
 
 struct Struct_0206e748 {
-    Struct_0206e748_2 unknown_0_[5];
+    Struct_0206e748_2 storyRecords_0_[5];
     unsigned char unknown_8c_[0x334 - 0x8c];
-    Struct_0206e748_2 unknown_334_[5];
+    Struct_0206e748_2 pendingStoryRecords_334_[5];
     unsigned char unknown_3c0_[0x44];
     int unknown_404_;
     int unknown_408_;
@@ -52,19 +52,19 @@ extern "C" ARM void func_0206e748(Struct_0206e748* arg0, unsigned char arg1, uns
             unsigned char var4 = (arg4 >> 10) & 0x1f;
             unsigned char var5 = (arg4 >> 5) & 0x1f;
             unsigned char var6 = arg4 & 0x1f;
-            if (var4 != arg0->unknown_334_[arg2].unknown_0_) {
-                memset(arg0->unknown_334_[arg2].unknown_3_, 0, 4);
-                memset(arg0->unknown_334_[arg2].unknown_10_, 0, 4);
-            } else if (var5 != arg0->unknown_334_[arg2].unknown_1_) {
-                memset(arg0->unknown_334_[arg2].unknown_10_, 0, 4);
+            if (var4 != arg0->pendingStoryRecords_334_[arg2].unknown_0_) {
+                memset(arg0->pendingStoryRecords_334_[arg2].unknown_3_, 0, 4);
+                memset(arg0->pendingStoryRecords_334_[arg2].unknown_10_, 0, 4);
+            } else if (var5 != arg0->pendingStoryRecords_334_[arg2].unknown_1_) {
+                memset(arg0->pendingStoryRecords_334_[arg2].unknown_10_, 0, 4);
             }
-            arg0->unknown_334_[arg2].unknown_0_ = var4;
-            arg0->unknown_334_[arg2].unknown_1_ = var5;
-            arg0->unknown_334_[arg2].unknown_2_ = var6;
+            arg0->pendingStoryRecords_334_[arg2].unknown_0_ = var4;
+            arg0->pendingStoryRecords_334_[arg2].unknown_1_ = var5;
+            arg0->pendingStoryRecords_334_[arg2].unknown_2_ = var6;
             if (arg4 & 0x8000) {
-                arg0->unknown_0_[arg2].unknown_0_ = var4;
-                arg0->unknown_0_[arg2].unknown_1_ = var5;
-                arg0->unknown_0_[arg2].unknown_2_ = var6;
+                arg0->storyRecords_0_[arg2].unknown_0_ = var4;
+                arg0->storyRecords_0_[arg2].unknown_1_ = var5;
+                arg0->storyRecords_0_[arg2].unknown_2_ = var6;
             }
         }
     } else if (arg1 == 3) {
@@ -72,11 +72,11 @@ extern "C" ARM void func_0206e748(Struct_0206e748* arg0, unsigned char arg1, uns
             unsigned int var7 = arg3 / 8;
             unsigned char var8 = 1 << (arg3 % 8);
             if (arg4) {
-                if (arg0->unknown_334_[arg2].unknown_3_[var7] & var8) return;
-                arg0->unknown_334_[arg2].unknown_3_[var7] |= var8;
+                if (arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] & var8) return;
+                arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] |= var8;
             } else {
-                if (!(arg0->unknown_334_[arg2].unknown_3_[var7] & var8)) return;
-                arg0->unknown_334_[arg2].unknown_3_[var7] &= ~var8;
+                if (!(arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] & var8)) return;
+                arg0->pendingStoryRecords_334_[arg2].unknown_3_[var7] &= ~var8;
             }
             arg0->unknown_408_ = 1;
             return;
@@ -86,11 +86,11 @@ extern "C" ARM void func_0206e748(Struct_0206e748* arg0, unsigned char arg1, uns
             unsigned int var9 = arg3 / 8;
             unsigned char var10 = 1 << (arg3 % 8);
             if (arg4) {
-                if (arg0->unknown_334_[arg2].unknown_10_[var9] & var10) return;
-                arg0->unknown_334_[arg2].unknown_10_[var9] |= var10;
+                if (arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] & var10) return;
+                arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] |= var10;
             } else {
-                if (!(arg0->unknown_334_[arg2].unknown_10_[var9] & var10)) return;
-                arg0->unknown_334_[arg2].unknown_10_[var9] &= ~var10;
+                if (!(arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] & var10)) return;
+                arg0->pendingStoryRecords_334_[arg2].unknown_10_[var9] &= ~var10;
             }
             arg0->unknown_408_ = 1;
             return;

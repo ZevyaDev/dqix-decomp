@@ -25,14 +25,14 @@ struct Struct_ov024_021fcc6c_3 {
 };
 
 struct Struct_ov024_021fcc6c_4 {
-    unsigned char* unknown_0_;
+    unsigned char* pBattle_0_;
     char unknown_4_[2];
-    unsigned char unknown_6_;
+    unsigned char tactic_6_;
     char unknown_7_[5];
-    int unknown_c_;
+    int estimatedAttackCount_c_;
     char unknown_10_[0x7c - 0x10];
-    Struct_ov024_021fcc6c_2* unknown_7c_[8];
-    int unknown_9c_;
+    Struct_ov024_021fcc6c_2* enemies_7c_[8];
+    int enemyCount_9c_;
 };
 
 struct Struct_ov024_021fcc6c_5 {
@@ -44,24 +44,24 @@ struct Struct_ov024_021fcc6c_5 {
 extern "C" ARM void func_ov024_021fcc6c(Struct_ov024_021fcc6c_4* arg0) {
     float var0 = 1000.0f;
     int var1;
-    if (arg0->unknown_6_ == 2) {
+    if (arg0->tactic_6_ == 2) {
         var1 = 1;
-    } else if (arg0->unknown_6_ == 0) {
+    } else if (arg0->tactic_6_ == 0) {
         return;
     } else {
         var1 = 1;
-        if (arg0->unknown_c_ >= 4) var0 = 50.0f;
+        if (arg0->estimatedAttackCount_c_ >= 4) var0 = 50.0f;
     }
     if (!var1) return;
     if (!TrySelectTacticOption_ov024_021fe698((char*)arg0, 0x12)) return;
     Struct_ov024_021fcc6c_5 var2;
-    for (int var3 = 0; var3 < arg0->unknown_9c_; var3++) {
-        Struct_ov024_021fcc6c_2* var4 = arg0->unknown_7c_[var3];
+    for (int var3 = 0; var3 < arg0->enemyCount_9c_; var3++) {
+        Struct_ov024_021fcc6c_2* var4 = arg0->enemies_7c_[var3];
         if ((int)var4->unknown_17c_ >= 0 && (int)var4->unknown_17c_ < 3) {
             Struct_ov024_021fcc6c* var5 = var4->unknown_148_;
             if (!var5) return;
             if (var5->unknown_4_ != 0) {
-                Struct_ov024_021fcc6c_3* var6 = (Struct_ov024_021fcc6c_3*)(arg0->unknown_0_ + 0x81b4) + var4->unknown_17c_;
+                Struct_ov024_021fcc6c_3* var6 = (Struct_ov024_021fcc6c_3*)(arg0->pBattle_0_ + 0x81b4) + var4->unknown_17c_;
                 if (var6->unknown_16_ == 0 && var6->unknown_17_ == 0) {
                     memset(&var2, 0, sizeof(var2));
                     var2.unknown_c4_ = var0;
