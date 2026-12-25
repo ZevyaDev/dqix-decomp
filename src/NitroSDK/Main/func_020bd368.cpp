@@ -5,7 +5,7 @@
 #endif
 
 
-extern "C" void func_020ca408(void* dst, void* src, int size);
+extern "C" void func_020ca408(void* arg0, void* arg1, int arg2);
 extern void* gCurrentSoundArchive_02110370;
 
 struct Struct_020bd368 {

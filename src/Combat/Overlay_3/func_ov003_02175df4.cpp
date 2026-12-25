@@ -29,7 +29,7 @@ struct PartyMemberData_02061c04_22;
 
 extern "C" int RemoveEquipmentFromBag_0207c484(struct EquipmentBag_0207c484* bag, int itemId, int count, int category);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
-extern "C" struct PartyMemberData_02061c04_22* func_02053c6c(unsigned char* gameObject);
+extern "C" struct PartyMemberData_02061c04_22* func_02053c6c(unsigned char* arg0);
 extern "C" void RemoveHeldItemByIndex_0208386c(struct PartyMemberData_02061c04_22* memberData, int index);
 extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int itemId, int count);
 
