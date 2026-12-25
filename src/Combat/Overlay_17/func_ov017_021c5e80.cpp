@@ -7,7 +7,7 @@
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void func_ov017_021b8b6c(char* arg0);
 extern "C" void DespawnFieldMonster_ov017_021a23b0(void* gameResources, int fieldMonsterId);
 

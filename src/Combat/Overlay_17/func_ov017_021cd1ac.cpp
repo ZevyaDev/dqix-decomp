@@ -6,7 +6,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void LearnSkillEntry_02083acc(unsigned char* memberData, int skillEntryId);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 
