@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_020100cc(char* arg0);
+extern "C" int GetKeyControlledCamera_020100cc(char* gameState);
 struct Struct_0204a120_2;
 extern "C" void InitKeyControlledCamera_020a2cf0(struct Struct_0204a120_2* camera);
 struct KeyControlledCamera_020a3568;
@@ -15,7 +15,7 @@ extern "C" ARM void ResetCharaViewerCamera_ov015_02192544(void) {
     if (gameState == 0) {
         return;
     }
-    int camera = func_020100cc((char*)gameState);
+    int camera = GetKeyControlledCamera_020100cc((char*)gameState);
     if (camera == 0) {
         return;
     }

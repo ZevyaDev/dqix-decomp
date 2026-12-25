@@ -1,9 +1,9 @@
-// USA: func_ov009_02188b14
+// USA: GetCompanionCreationPickItemOffset_ov009_02188b14
 #include <globaldefs.h>
 #include "Resource/CharacterCreationUI.h"
 
 struct Struct_ov009_0218a9bc {
-    signed char unknown_0_[10];
+    signed char offsets_0_[10];
 };
 #if defined(jpn)
 extern Struct_ov009_0218a9bc data_ov009_0218b998;
@@ -11,37 +11,37 @@ extern Struct_ov009_0218a9bc data_ov009_0218b998;
 extern Struct_ov009_0218a9bc data_ov009_0218a9bc;
 #endif
 
-extern "C" ARM int func_ov009_02188b14(void* arg0, int arg1, int arg2) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
+extern "C" ARM int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
 #if defined(jpn)
-    Struct_ov009_0218a9bc var1 = data_ov009_0218b998;
+    Struct_ov009_0218a9bc itemOffsets = data_ov009_0218b998;
 #else
-    Struct_ov009_0218a9bc var1 = data_ov009_0218a9bc;
+    Struct_ov009_0218a9bc itemOffsets = data_ov009_0218a9bc;
 #endif
-    if (arg1 == 5) {
-        if (var0->gender_da3_) {
-            var1.unknown_0_[0] = 1;
-            var1.unknown_0_[1] = 0;
+    if (step == 5) {
+        if (companionCreationMenu->gender_da3_) {
+            itemOffsets.offsets_0_[0] = 1;
+            itemOffsets.offsets_0_[1] = 0;
         } else {
-            var1.unknown_0_[0] = 4;
-            var1.unknown_0_[1] = 0;
-            var1.unknown_0_[2] = 1;
-            var1.unknown_0_[3] = 2;
-            var1.unknown_0_[4] = 3;
+            itemOffsets.offsets_0_[0] = 4;
+            itemOffsets.offsets_0_[1] = 0;
+            itemOffsets.offsets_0_[2] = 1;
+            itemOffsets.offsets_0_[3] = 2;
+            itemOffsets.offsets_0_[4] = 3;
         }
-        return var1.unknown_0_[arg2];
+        return itemOffsets.offsets_0_[pickIndex];
     }
-    if (arg1 == 3) {
-        if (var0->gender_da3_) {
-            var1.unknown_0_[0] = 6;
-            var1.unknown_0_[1] = 0;
-            var1.unknown_0_[2] = 1;
-            var1.unknown_0_[3] = 2;
-            var1.unknown_0_[4] = 3;
-            var1.unknown_0_[5] = 4;
-            var1.unknown_0_[6] = 5;
+    if (step == 3) {
+        if (companionCreationMenu->gender_da3_) {
+            itemOffsets.offsets_0_[0] = 6;
+            itemOffsets.offsets_0_[1] = 0;
+            itemOffsets.offsets_0_[2] = 1;
+            itemOffsets.offsets_0_[3] = 2;
+            itemOffsets.offsets_0_[4] = 3;
+            itemOffsets.offsets_0_[5] = 4;
+            itemOffsets.offsets_0_[6] = 5;
         }
-        return var1.unknown_0_[arg2];
+        return itemOffsets.offsets_0_[pickIndex];
     }
-    return arg2;
+    return pickIndex;
 }

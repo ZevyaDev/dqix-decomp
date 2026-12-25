@@ -28,7 +28,7 @@ extern "C" void InitTextWindow_0204c684(void *textWindow);
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" int GetOwnPartyOrder_02011494(char *gameState, void *outOwnPartyOrder);
 extern "C" char *func_0205ec34(void);
-extern "C" unsigned short func_0206e384(unsigned char *arg0);
+extern "C" unsigned short GetUnlockedPartyTrickMask_0206e384(unsigned char *flagManager);
 extern "C" short GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" void CopyVolumeLevelsToMenu_ov002_0215b234(char *menu);
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4 *progress);
@@ -196,7 +196,7 @@ extern "C" ARM void InitFieldMenu_ov002_0215505c(char *menu) {
     U8(0x22a8)        = 0;
     U8(0x22aa)        = 0;
     char *flagManager           = func_0205ec34();
-    unsigned int unlockedTrickBits = (func_0206e384((unsigned char *) flagManager) << 16) | 0xffff;
+    unsigned int unlockedTrickBits = (GetUnlockedPartyTrickMask_0206e384((unsigned char *) flagManager) << 16) | 0xffff;
     S32(0x22b0)       = 0;
     for (int i = 0; i < 0x20; i++) {
         if (unlockedTrickBits & 1) {
@@ -397,7 +397,7 @@ extern "C" ARM void InitFieldMenu_ov002_0215505c(char *menu) {
     U8(0x2478)        = 0;
     U8(0x247a)        = 0;
     char *flagManager           = func_0205ec34();
-    unsigned int unlockedTrickBits = (func_0206e384((unsigned char *) flagManager) << 16) | 0xffff;
+    unsigned int unlockedTrickBits = (GetUnlockedPartyTrickMask_0206e384((unsigned char *) flagManager) << 16) | 0xffff;
     S32(0x2480)       = 0;
     for (int i = 0; i < 0x20; i++) {
         if (unlockedTrickBits & 1) {

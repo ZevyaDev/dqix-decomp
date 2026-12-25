@@ -13,7 +13,7 @@ enum { Enum_ov017_021b3678_336 = 0x150 };
 #endif
 
 struct Struct_ov017_021b3444;
-extern "C" unsigned char func_ov017_021b354c(Struct_ov017_021b3444* arg0);
+extern "C" unsigned char IsPartyMemberModelReloadPending_ov017_021b354c(Struct_ov017_021b3444* partyMember);
 extern "C" int func_02053c6c(unsigned char* arg0);
 
 extern int gItemBattleParamPath_ov017_021d7ab6;
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov017_021b3678(struct Struct_ov017_021b3678* arg0) {
         return 0;
     }
 
-    if (func_ov017_021b354c((Struct_ov017_021b3444*)var2)) {
+    if (IsPartyMemberModelReloadPending_ov017_021b354c((Struct_ov017_021b3444*)var2)) {
         char* var3 = *(char**)((char*)var2 + Enum_ov017_021b3678_336);
         if (var3) {
             *(unsigned char*)(var3 + 0x56e) = 0;

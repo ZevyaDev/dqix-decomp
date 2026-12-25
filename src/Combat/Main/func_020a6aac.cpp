@@ -32,7 +32,7 @@ extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 
-extern "C" void func_020da77c(void* arg0, int arg1, void* arg2);
+extern "C" void StartVehicleEffectLoad_020da77c(void* vehicleEffects, int effectKind, void* effectParams);
 
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 
@@ -63,7 +63,7 @@ extern "C" void func_0201b8c8(struct Struct_02017a94* arg0, int arg1, int arg2, 
 
 extern "C" void UnloadVehicleEffects_020da244(void* vehicleEffects);
 
-extern "C" void func_020a6aa4(Vector3i* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3iComponents_020a6aa4(Vector3i* vec, int x, int y, int z);
 
 struct Struct_ov017_021d82fc_2;
 extern Struct_ov017_021d82fc_2 data_ov017_021d82fc;
@@ -153,10 +153,10 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
         effectParams.unknown_4_ = 0;
         if (isLinerEvent) {
             effectParams.parentObjectIndex_0_ = 0xa0;
-            func_020da77c(&data_ov017_021d82fc, 2, &effectParams);
+            StartVehicleEffectLoad_020da77c(&data_ov017_021d82fc, 2, &effectParams);
         } else {
             effectParams.parentObjectIndex_0_ = 0xc9;
-            func_020da77c(&data_ov017_021d82fc, 1, &effectParams);
+            StartVehicleEffectLoad_020da77c(&data_ov017_021d82fc, 1, &effectParams);
         }
         SetCameraTargetObjectIndex_020a2770(camera, 0xc9);
         ship->obj3D_0_.DisableFlag(0x100);
@@ -341,7 +341,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
 
     Vector3i shipPosition = (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipPosition_0_;
     if (shipPosition.x == 0 && shipPosition.z == 0) {
-        func_020a6aa4(&shipPosition, 0x19000, 0x199, 0x38ccc);
+        SetVector3iComponents_020a6aa4(&shipPosition, 0x19000, 0x199, 0x38ccc);
         (*(Struct_020236dc_3*)(zone->unk_276c + 8)).shipPosition_0_ = shipPosition;
     }
 }

@@ -14,23 +14,23 @@ extern "C" void func_ov023_021dceac(char*, int, int, unsigned char, unsigned cha
 extern "C" void func_ov023_021dced4(Struct_02000c9c*, unsigned char);
 extern "C" void func_ov006_021571cc(Struct_ov006_021553bc*);
 
-// USA: func_ov006_021553bc
-extern "C" ARM void func_ov006_021553bc(Struct_ov006_02154614* arg0, short* arg1, unsigned char* arg2) {
-    const char* var0[3] = {0};
-    for (unsigned char var1 = 0; var1 < 3; var1++) {
-        if (arg0->pItemNames_1ac_ != 0) {
+// USA: ShowKrakPotChosenIngredients_ov006_021553bc
+extern "C" ARM void ShowKrakPotChosenIngredients_ov006_021553bc(Struct_ov006_02154614* krakPotMainScreen, short* ingredientIds, unsigned char* ingredientCounts) {
+    const char* ingredientNames[3] = {0};
+    for (unsigned char i = 0; i < 3; i++) {
+        if (krakPotMainScreen->pItemNames_1ac_ != 0) {
 #if defined(jpn)
-            var0[var1] = (const char*)((int)((StringList*)((Struct_0201099c_3*)arg0->pItemNames_1ac_))->GetString(arg1[var1]));
+            ingredientNames[i] = (const char*)((int)((StringList*)((Struct_0201099c_3*)krakPotMainScreen->pItemNames_1ac_))->GetString(ingredientIds[i]));
 #else
-            const char** var2 = FindNounInTable_020e5294(arg0->pItemNames_1ac_, arg1[var1]);
-            if (var2 != 0) {
-                ExpandInflectionTags_020e4864(*var2, arg0->unknown_0_[var1], 1, 0, 0, 0);
-                var0[var1] = arg0->unknown_0_[var1];
+            const char** noun = FindNounInTable_020e5294(krakPotMainScreen->pItemNames_1ac_, ingredientIds[i]);
+            if (noun != 0) {
+                ExpandInflectionTags_020e4864(*noun, krakPotMainScreen->unknown_0_[i], 1, 0, 0, 0);
+                ingredientNames[i] = krakPotMainScreen->unknown_0_[i];
             }
 #endif
-            func_ov023_021dceac((char*)&arg0->itemInfoPanel_ae4_, var1, (int)var0[var1], arg2[var1], arg2[var1], 0);
+            func_ov023_021dceac((char*)&krakPotMainScreen->itemInfoPanel_ae4_, i, (int)ingredientNames[i], ingredientCounts[i], ingredientCounts[i], 0);
         }
     }
-    func_ov023_021dced4(&arg0->itemInfoPanel_ae4_, 1);
-    func_ov006_021571cc((Struct_ov006_021553bc*)arg0);
+    func_ov023_021dced4(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
+    func_ov006_021571cc((Struct_ov006_021553bc*)krakPotMainScreen);
 }

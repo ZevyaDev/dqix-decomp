@@ -32,7 +32,7 @@ extern const char gActionKey_ov031_0224a284[];
 extern const char gServiceHostActionValue_ov031_0224a28c[];
 extern const char gServiceCodeKey_ov031_0224a294[];
 extern "C" void func_020c9be0();
-extern "C" int func_ov031_02217c00(void*, Struct_ov031_0221a518_2*);
+extern "C" int InitializeHTTPRequest_ov031_02217c00(void*, Struct_ov031_0221a518_2*);
 extern "C" int AddLoginInfoToRequest_ov031_022178b4(void*, void*, int);
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(void*);
 extern "C" int AddFormFieldToRequest_ov031_02218604(void*, const char*, const void*, int);
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
     if (strcmp(var0.pURL_0_, gAccountServerURL_ov031_0224a264) != 0) var0.unknown_14_ = 1;
     else var0.unknown_14_ = 0;
     var0.unknown_18_ = 20000;
-    if (func_ov031_02217c00(var1->unknown_8_, &var0)) {
+    if (InitializeHTTPRequest_ov031_02217c00(var1->unknown_8_, &var0)) {
         SetNetworkError_ov031_02211b08(9, -24100);
         return 0;
     }

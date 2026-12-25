@@ -6,7 +6,7 @@
 
 
 extern "C" ARM void func_020c9be0(void);
-extern "C" ARM void func_ov031_02239368(int arg0);
+extern "C" ARM void SetWirelessState_ov031_02239368(int wirelessState);
 extern "C" int ShutDownWirelessDriver_020d503c(int callback);
 extern "C" void func_ov031_02239b98(short* arg0);
 
@@ -19,11 +19,11 @@ extern "C" ARM int ShutDownWirelessSession_ov031_0223a47c(void) {
     if (data_ov031_02290d18.pWirelessSession_4_->wirelessState_40_ != 1) {
         func_020c9be0();
     }
-    func_ov031_02239368(3);
+    SetWirelessState_ov031_02239368(3);
     int shutdownResult = ShutDownWirelessDriver_020d503c((int)func_ov031_02239b98);
     if (shutdownResult == 2) {
         return 1;
     }
-    func_ov031_02239368(9);
+    SetWirelessState_ov031_02239368(9);
     return 0;
 }

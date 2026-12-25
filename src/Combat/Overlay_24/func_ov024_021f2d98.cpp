@@ -4,7 +4,7 @@
 
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* indices, int maxCount, int filterFlags);
 struct Struct_ov024_021e4604;
-extern "C" int func_ov024_021e47dc(struct Struct_ov024_021e4604* arg0);
+extern "C" int HasAlmaMater_ov024_021e47dc(struct Struct_ov024_021e4604* combatant);
 extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, int* count, short* targetIndices);
 
 struct Struct_ov024_021f2d98 { int unknown_0_; };
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov024_021f2d98(struct Struct_ov024_021f2d98* arg0, int a
     for (int var2 = 0; var2 < var1; var2++) {
         GameObject* var3 = GetCombatantByID(arg0->unknown_0_, var0.unknown_0_[var2]);
         if (!var3) continue;
-        if (func_ov024_021e47dc((struct Struct_ov024_021e4604*)var3)) continue;
+        if (HasAlmaMater_ov024_021e47dc((struct Struct_ov024_021e4604*)var3)) continue;
         int var4 = *(unsigned char*)((char*)var3->currentStats_ + 0x48);
         if (var4 <= 0) continue;
         int var5 = *arg3;

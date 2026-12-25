@@ -12,7 +12,7 @@ extern "C" void func_02042638(char *arg0, int arg1, int arg2);
 
 struct Struct_0201099c_3;
 
-extern "C" void func_ov002_02157424(void *arg0, int *arg1);
+extern "C" void BuildOrganiseItemsMemberList_ov002_02157424(void *menu, int *outMemberList);
 extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 extern "C" void AppendFrameTag_02041c08(char *buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
 extern "C" void AppendCursorTag_02041ea4(char *buffer, int entryIndex);
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov002_0215db8c(char *arg0, char *arg1, int arg2) {
     void *var1  = GameState::GetInstance();
     short var2   = *(short *) (arg0 + RG(0x1bf0, 0x1ab8));
     short var3 = 0x76d;
-    func_ov002_02157424(arg0, var0);
+    BuildOrganiseItemsMemberList_ov002_02157424(arg0, var0);
     if (arg2) AppendFrameTag_02041c08(arg1, var2, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(arg1, var2);
     func_02041fac(

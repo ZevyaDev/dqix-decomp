@@ -12,7 +12,7 @@ extern "C" unsigned short GetMenuGridCursorColumn_ov023_021f9bc0(struct MenuGrid
 extern "C" unsigned int GetMenuGridCell_ov023_021f9b6c(struct MenuGrid_ov004_021549e4_3* grid, unsigned int row, unsigned int column);
 extern "C" void* FindMenuWindowForText_ov023_021f9cb8(void* grid, void* menu, void* textObject);
 extern "C" void HighlightMenuTextLabel_ov023_021f88b8(void* window, void* menu, int textLabelId);
-extern "C" void func_ov004_0215534c(void*);
+extern "C" void ShowItemListPage_ov004_0215534c(void*);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -102,7 +102,7 @@ extern "C" ARM int ToggleItemListSortOrder_ov004_02155bbc(void* menu) {
         }
     }
 
-    func_ov004_0215534c(menu);
+    ShowItemListPage_ov004_0215534c(menu);
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     return 0;
 }

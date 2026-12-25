@@ -34,4 +34,4 @@ struct EquipStatComparison_020dd7ac {
     unsigned short candidateMaxMP_7a_;
 };
 
-extern "C" void func_020dd9b4(EquipStatComparison_020dd7ac *arg0, unsigned int arg1, void *arg2, void *arg3);
+extern "C" void GetComparedEquipStat_020dd9b4(EquipStatComparison_020dd7ac *comparison, unsigned int statIndex, void *currentValue, void *candidateValue);

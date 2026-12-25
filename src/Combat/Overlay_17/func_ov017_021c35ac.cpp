@@ -28,9 +28,9 @@ extern "C" void func_0202c778(unsigned char* arg0);
 extern "C" int func_0202b7ec(void* arg0);
 extern "C" void ResetLocalWirelessPacketQueue_0205e22c(void* packetQueue);
 struct Struct_020e3004;
-extern "C" void func_020e3004(struct Struct_020e3004* arg0);
+extern "C" void ResetWirelessLockTable_020e3004(struct Struct_020e3004* lockTable);
 struct Struct_020e358c;
-extern "C" void func_020e358c(struct Struct_020e358c* arg0);
+extern "C" void ResetJoinLock_020e358c(struct Struct_020e358c* joinLock);
 extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void SetLocalWirelessPlayerName_0202c360(void* wireless, int name);
@@ -65,8 +65,8 @@ extern "C" ARM void StartLocalWirelessHosting_ov017_021c35ac(void) {
 
     func_0202b7ec(wireless);
     ResetLocalWirelessPacketQueue_0205e22c(packetQueue);
-    func_020e3004((struct Struct_020e3004*)lockTable);
-    func_020e358c((struct Struct_020e358c*)joinLock);
+    ResetWirelessLockTable_020e3004((struct Struct_020e3004*)lockTable);
+    ResetJoinLock_020e358c((struct Struct_020e358c*)joinLock);
     ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
 
     GameObject* protagonist = gameState->GetProtagonist();

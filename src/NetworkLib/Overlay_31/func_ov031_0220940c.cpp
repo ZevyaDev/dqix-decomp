@@ -23,7 +23,7 @@ extern "C" void InitMD5Hash_ov031_0220afe0(void*);
 extern "C" void FinishMD5Hash_ov031_0220b0e0(void*, void*);
 extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void FinishSHA1Hash_ov031_0220b9ac(void*, void*);
-extern "C" void func_ov031_022093d0(unsigned char*);
+extern "C" void IncrementSSLSequenceNumber_ov031_022093d0(unsigned char*);
 extern "C" void UpdateMD5Hash_ov031_0220b028(void*, const void*, unsigned int);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, const void*, unsigned int);
 
@@ -75,6 +75,6 @@ extern "C" ARM int func_ov031_0220940c(Struct_ov031_0220940c_3* arg0, Struct_ov0
         break;
     }
     if (memcmp(arg1->unknown_5_ + var0, var1.unknown_30_, var2)) arg0->unknown_455_ = 9;
-    func_ov031_022093d0(arg0->unknown_2ec_);
+    IncrementSSLSequenceNumber_ov031_022093d0(arg0->unknown_2ec_);
     return var0 + 5;
 }

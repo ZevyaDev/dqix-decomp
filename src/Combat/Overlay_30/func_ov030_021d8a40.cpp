@@ -3,7 +3,7 @@
 #include "Memory/SafeAllocator.h"
 struct GameResources;
 
-extern "C" void* func_02012db0(AllocatorUnion* arg0, unsigned int arg1);
+extern "C" void* AllocateBlock_02012db0(AllocatorUnion* allocator, unsigned int size);
 extern "C" void __cxa_vec_ctor(void* arg0, int arg1, int arg2, void* arg3, void* arg4);
 extern "C" void* ConstructSPRSprite_0201c0e8(void* element);
 extern "C" void* DestroySPRSprite_0201c108(void* element);
@@ -84,12 +84,12 @@ struct Struct_ov030_021d8a40_2 {
 
 // USA: func_ov030_021d8a40
 extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0, unsigned char** arg1) {
-    *arg1 = (unsigned char*)func_02012db0(arg0, Enum_ov030_021d8a40_14016);
+    *arg1 = (unsigned char*)AllocateBlock_02012db0(arg0, Enum_ov030_021d8a40_14016);
     if (*arg1 == NULL) {
         return NULL;
     }
 
-    Struct_ov030_021d8a40_2* var0 = (Struct_ov030_021d8a40_2*)func_02012db0(arg0, sizeof(Struct_ov030_021d8a40_2));
+    Struct_ov030_021d8a40_2* var0 = (Struct_ov030_021d8a40_2*)AllocateBlock_02012db0(arg0, sizeof(Struct_ov030_021d8a40_2));
     if (var0 != NULL) {
         unsigned char* var1 = *arg1;
         void *var2, *var3, *var4, *var5, *var6, *var7, *var8, *var9;

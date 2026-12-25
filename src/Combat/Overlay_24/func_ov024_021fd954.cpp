@@ -21,19 +21,19 @@ extern "C" int IsConfused_ov024_021de25c(struct Struct_ov024_021de124* combatant
 struct ModifiableCombatStats_02088660;
 extern "C" int HasFource_02088660(struct ModifiableCombatStats_02088660* stats);
 struct Struct_ov024_021fa7ec_5;
-extern "C" int func_ov024_021fb430(struct Struct_ov024_021fa7ec_5* arg0);
+extern "C" int HasFireBarrier_ov024_021fb430(struct Struct_ov024_021fa7ec_5* combatant);
 struct Struct_ov024_021fa7ec_6;
-extern "C" int func_ov024_021fb448(struct Struct_ov024_021fa7ec_6* arg0);
+extern "C" int HasIceBarrier_ov024_021fb448(struct Struct_ov024_021fa7ec_6* combatant);
 struct Struct_ov024_021fa7ec_8;
 extern "C" int func_ov024_021fb478(struct Struct_ov024_021fa7ec_8* arg0);
 struct Struct_ov024_021eda78_5;
-extern "C" int func_ov024_021edc08(struct Struct_ov024_021eda78_5* arg0);
+extern "C" int HasReverseCycle_ov024_021edc08(struct Struct_ov024_021eda78_5* combatant);
 struct Struct_ov024_021e4604;
-extern "C" int func_ov024_021e47dc(struct Struct_ov024_021e4604* arg0);
+extern "C" int HasAlmaMater_ov024_021e47dc(struct Struct_ov024_021e4604* combatant);
 struct ActionEffectList_ov024_021f6a1c;
 extern "C" void AppendActionEffect_ov024_021f6a1c(struct ActionEffectList_ov024_021f6a1c* effects, void* effect);
 extern "C" void CopyActionEffect_ov024_021f6a4c(void* destination, void* source);
-extern "C" void func_ov024_021fd858(void* arg0);
+extern "C" void EvaluateActionAddedEffect_ov024_021fd858(void* tacticAI);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 
 struct PartyMember_ov024_021fd954 {
@@ -170,18 +170,18 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
             if (!HasFource_02088660((struct ModifiableCombatStats_02088660*)member->pCurrentStats_138_)) isNeeded = true;
             kind = 7;
         } else if (statusEffect == 0xe) {
-            if (!func_ov024_021fb430((struct Struct_ov024_021fa7ec_5*)member) && !func_ov024_021fb448((struct Struct_ov024_021fa7ec_6*)member)
+            if (!HasFireBarrier_ov024_021fb430((struct Struct_ov024_021fa7ec_5*)member) && !HasIceBarrier_ov024_021fb448((struct Struct_ov024_021fa7ec_6*)member)
                 && !func_ov024_021fb478((struct Struct_ov024_021fa7ec_8*)member)) isNeeded = true;
             kind = 7;
         } else if (statusEffect == 0xf) {
-            if (!func_ov024_021fb430((struct Struct_ov024_021fa7ec_5*)member) && !func_ov024_021fb448((struct Struct_ov024_021fa7ec_6*)member)
+            if (!HasFireBarrier_ov024_021fb430((struct Struct_ov024_021fa7ec_5*)member) && !HasIceBarrier_ov024_021fb448((struct Struct_ov024_021fa7ec_6*)member)
                 && !func_ov024_021fb478((struct Struct_ov024_021fa7ec_8*)member)) isNeeded = true;
             kind = 7;
         } else if (statusEffect == 0x10) {
-            if (!func_ov024_021edc08((struct Struct_ov024_021eda78_5*)member)) isNeeded = true;
+            if (!HasReverseCycle_ov024_021edc08((struct Struct_ov024_021eda78_5*)member)) isNeeded = true;
             kind = 7;
         } else if (statusEffect == 0xb) {
-            if (!func_ov024_021e47dc((struct Struct_ov024_021e4604*)member)) isNeeded = true;
+            if (!HasAlmaMater_ov024_021e47dc((struct Struct_ov024_021e4604*)member)) isNeeded = true;
             kind = 7;
         }
 
@@ -204,7 +204,7 @@ extern "C" ARM void EvaluatePartyStatusAction_ov024_021fd954(struct TacticAI_ov0
             CopyActionEffect_ov024_021f6a4c(&tacticAI->effect_65c_, &effect);
             tacticAI->pTarget_668_ = member;
             tacticAI->targetIndex_66c_ = member->objectIndex_4_;
-            func_ov024_021fd858(tacticAI);
+            EvaluateActionAddedEffect_ov024_021fd858(tacticAI);
         }
         if (targetScope == 2 || targetScope == 1) {
             int targetIndex = (unsigned char)member->objectIndex_4_;

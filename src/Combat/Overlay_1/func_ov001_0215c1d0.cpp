@@ -10,7 +10,7 @@ struct Struct_ov001_0215a480 {
     unsigned int unknown_8_;
 };
 
-extern "C" void func_ov001_0215a480(void* arg0, struct Struct_ov001_0215a480 arg1, unsigned int arg2, unsigned int arg3);
+extern "C" void AppendActorTurnCommand_ov001_0215a480(void* actorState, struct Struct_ov001_0215a480 rotation, unsigned int duration, unsigned int isAngleDecreasing);
 
 // USA: func_ov001_0215c1d0
 extern "C" ARM int func_ov001_0215c1d0(void* arg0, int arg1) {
@@ -29,6 +29,6 @@ extern "C" ARM int func_ov001_0215c1d0(void* arg0, int arg1) {
     if (var4 == NULL) {
         return 0;
     }
-    func_ov001_0215a480(var4, var2, var3, var0);
+    AppendActorTurnCommand_ov001_0215a480(var4, var2, var3, var0);
     return 1;
 }

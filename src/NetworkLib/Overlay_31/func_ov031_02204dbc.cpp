@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void ReferenceLibraryTag_02000b9c(int);
-extern "C" void func_ov031_02204e38(void);
+extern "C" void StartIPStackFromConfig_ov031_02204e38(void);
 extern "C" int func_ov031_02204df8(void);
 extern void* gIPStackConfig_ov031_022496a4;
 
@@ -12,6 +12,6 @@ extern "C" ARM int func_ov031_02204dbc(void* arg0) {
 		return 0;
 	}
 	gIPStackConfig_ov031_022496a4 = arg0;
-	func_ov031_02204e38();
+	StartIPStackFromConfig_ov031_02204e38();
 	return func_ov031_02204df8();
 }

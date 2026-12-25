@@ -13,53 +13,53 @@ struct Struct_02079bac {
 
 extern "C" int func_02079ce8(struct Struct_02079bac_3* arg0);
 
-// USA: func_02079bac
-extern "C" ARM int func_02079bac(struct Struct_02079bac_2* arg0, SafeAllocator* arg1, void* arg2, Type_02079bac arg3, Type_02079bac_2 arg4
+// USA: LoadActionDamageTable_02079bac
+extern "C" ARM int LoadActionDamageTable_02079bac(struct Struct_02079bac_2* damageTable, SafeAllocator* allocator, void* fileData, Type_02079bac entryCallback, Type_02079bac_2 tableCallback
 #if !defined(jpn)
-    , SafeAllocator* arg5
+    , SafeAllocator* trailingBlockAllocator
 #endif
 ) {
 #if defined(jpn)
-    SafeAllocator* arg5 = arg1;
+    SafeAllocator* trailingBlockAllocator = allocator;
 #endif
-    int var0;
-    unsigned int var1;
-    int var2;
-    struct Struct_02079bac* var3;
-    int var4;
+    int entriesSize;
+    unsigned int trailingBlockSize;
+    int i;
+    struct Struct_02079bac* entry;
+    int entryCount;
 
-    if (arg1 == 0 || arg2 == 0) {
+    if (allocator == 0 || fileData == 0) {
         return 0;
     }
 #if !defined(jpn)
-    if (arg5 == 0) {
-        arg5 = arg1;
+    if (trailingBlockAllocator == 0) {
+        trailingBlockAllocator = allocator;
     }
 #endif
-    memcpy(arg0, arg2, 4);
-    var0 = func_02079ce8((struct Struct_02079bac_3*)arg0);
-    var1 = arg0->unknown_1_4_;
-    arg0->unknown_4_ = var0 ? (struct Struct_02079bac*)arg1->Allocate(var0) : 0;
-    arg0->unknown_8_ = var1 ? (unsigned char*)arg5->Allocate(var1) : 0;
-    if (arg0->unknown_4_ != 0) {
-        memcpy(arg0->unknown_4_, (char*)arg2 + 4, var0);
+    memcpy(damageTable, fileData, 4);
+    entriesSize = func_02079ce8((struct Struct_02079bac_3*)damageTable);
+    trailingBlockSize = damageTable->trailingBlockSize_1_4_;
+    damageTable->pEntries_4_ = entriesSize ? (struct Struct_02079bac*)allocator->Allocate(entriesSize) : 0;
+    damageTable->pTrailingBlock_8_ = trailingBlockSize ? (unsigned char*)trailingBlockAllocator->Allocate(trailingBlockSize) : 0;
+    if (damageTable->pEntries_4_ != 0) {
+        memcpy(damageTable->pEntries_4_, (char*)fileData + 4, entriesSize);
     }
-    if (arg0->unknown_8_ != 0) {
-        memcpy(arg0->unknown_8_, (char*)arg2 + (func_02079ce8((struct Struct_02079bac_3*)arg0) + 4), var1);
+    if (damageTable->pTrailingBlock_8_ != 0) {
+        memcpy(damageTable->pTrailingBlock_8_, (char*)fileData + (func_02079ce8((struct Struct_02079bac_3*)damageTable) + 4), trailingBlockSize);
     }
-    if (arg3 != 0) {
-        if (arg0->unknown_4_ != 0) {
-            var4 = (short)arg0->unknown_0_0_;
-            if (var4 != 0 && arg3 != 0) {
-                for (var2 = 0, var3 = arg0->unknown_4_; var2 < var4; var2++, var3++) {
-                    arg3(arg0, var3);
+    if (entryCallback != 0) {
+        if (damageTable->pEntries_4_ != 0) {
+            entryCount = (short)damageTable->entryCount_0_0_;
+            if (entryCount != 0 && entryCallback != 0) {
+                for (i = 0, entry = damageTable->pEntries_4_; i < entryCount; i++, entry++) {
+                    entryCallback(damageTable, entry);
                 }
             }
         }
     }
-    if (arg4 != 0) {
-        arg4(arg0);
+    if (tableCallback != 0) {
+        tableCallback(damageTable);
     }
-    arg0->unknown_3_7_ = 1;
+    damageTable->isResolved_3_7_ = 1;
     return 1;
 }

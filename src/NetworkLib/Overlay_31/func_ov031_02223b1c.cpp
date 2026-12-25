@@ -13,13 +13,13 @@ extern "C" int RemoveTask_ov031_0223e2e0(int listIndex, void* task);
 extern "C" int FreeOAMEntry_ov031_0223da58(void* oamEntry);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
 
-// USA: func_ov031_02223b1c
-extern "C" ARM void func_ov031_02223b1c(void) {
+// USA: RemoveSignalStrengthIcon_ov031_02223b1c
+extern "C" ARM void RemoveSignalStrengthIcon_ov031_02223b1c(void) {
 	if (gSignalStrengthIcon_ov031_02250bf8 == NULL) {
 		return;
 	}
-	void* var0 = *(void**)((char*)gSignalStrengthIcon_ov031_02250bf8 + 4);
-	RemoveTask_ov031_0223e2e0(0, var0);
+	void* updateTask = *(void**)((char*)gSignalStrengthIcon_ov031_02250bf8 + 4);
+	RemoveTask_ov031_0223e2e0(0, updateTask);
 	FreeOAMEntry_ov031_0223da58(*(void**)gSignalStrengthIcon_ov031_02250bf8);
 #if defined(jpn)
 	FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gSignalStrengthIcon_ov031_02250bf8);

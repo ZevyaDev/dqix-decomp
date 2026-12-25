@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
-extern "C" void func_ov031_022350bc(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void CreateScrollBar_ov031_022350bc(int thumbSizeIndex, int trackHeight, int x, int y, int thumbOffset);
 
 struct Struct_ov031_0222b870 {
 	unsigned char unknown_0_[0x40];
@@ -45,5 +45,5 @@ extern "C" ARM void func_ov031_0222b870(void) {
 		unsigned short var6 = var1->unknown_40_;
 		var0 = FastIntDivide(var4 * var5, var6);
 	}
-	func_ov031_022350bc(var3, 0x55, 0xec, 0x3f, var0);
+	CreateScrollBar_ov031_022350bc(var3, 0x55, 0xec, 0x3f, var0);
 }

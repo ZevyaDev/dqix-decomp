@@ -1060,7 +1060,7 @@ enum { Enum_ov004_0215883c_1788 = 0x6fc, Enum_ov004_0215883c_2888 = 0xb48, Enum_
 
 extern "C" int ResetWirelessTask_ov017_021b1d44(unsigned char*, int, int);
 struct Struct_ov004_0215883c_4;
-extern "C" unsigned char func_ov017_021b2060(Struct_ov004_0215883c_4* arg0);
+extern "C" unsigned char IsUserInfoChecked_ov017_021b2060(Struct_ov004_0215883c_4* wirelessTask);
 struct Struct_ov004_0215883c_3;
 extern "C" unsigned char IsUserInfoErased_ov017_021b204c(Struct_ov004_0215883c_3* wirelessTask);
 struct MusicManager_02109bf4_4;
@@ -1108,7 +1108,7 @@ notZero:
         if (var8 > 0) return 1;
 
         UpdateWirelessTask_ov017_021b1e24(var3, (int)var1);
-        if (!func_ov017_021b2060((Struct_ov004_0215883c_4*)var3)) goto retTrue;
+        if (!IsUserInfoChecked_ov017_021b2060((Struct_ov004_0215883c_4*)var3)) goto retTrue;
         if (IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)var3)) {
             if (*(int*)((char*)var0 + 0x4000 + Enum_ov004_0215883c_1172) == 0) {
                 QueueMenuScriptEntry_ov011_021848a0(arg0, 0x233d);
@@ -1258,7 +1258,7 @@ extern "C" ARM int func_ov004_02158b78(void* arg0) {
 
 extern "C" int GetMenuGridCursorIndex_ov004_02156e2c(void* menu, int id);
 extern "C" void* GetDQVCEntry_ov004_021570a4(void*, int);
-extern "C" void* func_ov004_02157054(void*, int);
+extern "C" void* FindMenuItemInfoPanelObject_ov004_02157054(void*, int);
 
 struct Struct_ov004_02158bd4;
 extern "C" void func_ov023_021fbdf4(Struct_ov004_02158bd4*, int);
@@ -1285,7 +1285,7 @@ extern "C" ARM int ShowSelectedDQVCItemInfo_ov004_02158bd4(void* menu) {
         RedrawMenuWindow_ov023_021f809c(window, menu);
     }
 
-    void* itemInfoPanel = func_ov004_02157054(menu, 7);
+    void* itemInfoPanel = FindMenuItemInfoPanelObject_ov004_02157054(menu, 7);
     if (itemInfoPanel) {
 #if defined(jpn)
         if (data_ov004_021707e0[0xa8] == 0) {
@@ -2172,7 +2172,7 @@ extern "C" ARM int ShowDQVCBuyerEquipComparison_ov004_02159ce0(void* menu) {
     Struct_ov004_02159ce0_2* window = (Struct_ov004_02159ce0_2*)FindMenuWindow_ov004_02156f6c(menu, 0x17);
     if (window) RedrawMenuWindow_ov023_021f809c(window, menu);
 
-    void* itemInfoPanel = func_ov004_02157054(menu, 7);
+    void* itemInfoPanel = FindMenuItemInfoPanelObject_ov004_02157054(menu, 7);
     if (itemInfoPanel) {
         func_ov023_021fbdf4((Struct_ov004_02158bd4*)itemInfoPanel, memberIndex);
 #if defined(jpn)
@@ -2289,7 +2289,7 @@ extern "C" ARM int TryEquipPurchasedDQVCItem_ov004_02159fcc(void* menu) {
             return 0;
         }
     }
-    Struct_ov004_02158bd4* itemInfoPanel = ((Struct_ov004_02158bd4*)func_ov004_02157054(menu, 7));
+    Struct_ov004_02158bd4* itemInfoPanel = ((Struct_ov004_02158bd4*)FindMenuItemInfoPanelObject_ov004_02157054(menu, 7));
     if (itemInfoPanel) {
         func_ov023_021fbdf4(itemInfoPanel, -1);
         ((Struct_ov004_02159fcc_4*)data_ov004_021707e0)->isPanelMemberCleared_9c_ = 1;
@@ -2684,7 +2684,7 @@ extern "C" ARM int func_ov004_0215ad34(void* arg0) {
 }
 
 extern "C" double _dflt(int);
-extern "C" double func_020095a4(double, double);
+extern "C" double RaiseToPower_020095a4(double, double);
 extern "C" int _dfix(double);
 
 // USA: func_ov004_0215adf8
@@ -2693,7 +2693,7 @@ extern "C" ARM int func_ov004_0215adf8(void* arg0) {
     *(int*)(((char*)data_ov004_021707e0) + 0x78) = 0;
     for (var0 = 0; var0 < 7; var0++) {
         double var1 = _dflt(var0);
-        int var2 = _dfix(func_020095a4(10.0, var1));
+        int var2 = _dfix(RaiseToPower_020095a4(10.0, var1));
         signed char var3 = *(signed char*)(((char*)data_ov004_021707e0) + var0 + 0x3f);
         int var4 = *(int*)(((char*)data_ov004_021707e0) + 0x78);
         var4 = var2 * var3 + var4;

@@ -6,7 +6,7 @@
 
 
 
-extern "C" unsigned short func_ov027_021dab38(unsigned short* arg0, int arg1);
+extern "C" unsigned short CalculateHalfwordChecksum_ov027_021dab38(unsigned short* halfwords, int length);
 extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
 extern "C" void Memcpy16Bit_020ca3b8(int src, void* dst, int size);
 extern "C" void func_ov027_021db124(void);
@@ -108,7 +108,7 @@ extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned 
     }
 
     gMultibootHostInfoSender_ov027_021dd940.checksum_48_ = 0;
-    gMultibootHostInfoSender_ov027_021dd940.checksum_48_ = func_ov027_021dab38(&data_ov027_021dd988, 0x68);
+    gMultibootHostInfoSender_ov027_021dd940.checksum_48_ = CalculateHalfwordChecksum_ov027_021dab38(&data_ov027_021dd988, 0x68);
 
     var0 = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_;
     if (var0->unknown_4b0_ == var0->unknown_35a_) {

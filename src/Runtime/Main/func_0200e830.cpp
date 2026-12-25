@@ -45,7 +45,7 @@ struct Struct_0200e830_4 {
     Struct_0200e830_2 unknown_18_;
 };
 
-extern "C" unsigned char func_0200dbdc(const Struct_0200e830_4* arg0);
+extern "C" unsigned char GetUnwindActionKind_0200dbdc(const Struct_0200e830_4* unwindState);
 extern "C" unsigned char func_0200dbf8(Struct_0200e830_4* arg0);
 extern "C" char* ReadSignedVariableLengthInt_0200d958(char* encodedValue, long* decodedValue);
 
@@ -58,7 +58,7 @@ extern "C" ARM Struct_0200e830* func_0200e830(Struct_0200e830_2* arg0, Struct_02
 
     var0.unknown_0_ = *arg1;
     var0.unknown_18_ = *arg0;
-    for (var1 = func_0200dbdc(&var0);; var1 = func_0200dbf8(&var0)) {
+    for (var1 = GetUnwindActionKind_0200dbdc(&var0);; var1 = func_0200dbf8(&var0)) {
         switch (var1) {
             case 13:
                 break;

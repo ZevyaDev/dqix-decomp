@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_0200f2ec
+// USA: RestoreRegistersAndJump_0200f2ec
 extern "C" ARM
-asm void func_0200f2ec(void* context, void* info, char* address)
+asm void RestoreRegistersAndJump_0200f2ec(void* context, void* info, char* address)
 {
     ldr r4, [r0, #0x2c]
     ldr r5, [r0, #0x30]

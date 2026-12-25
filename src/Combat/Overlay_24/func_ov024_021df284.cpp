@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_02087b3c;
-extern "C" int func_02087b3c(struct Struct_02087b3c* arg0, int arg1);
+extern "C" int CanChangeMagicalMightBuff_02087b3c(struct Struct_02087b3c* stats, int isLowering);
 struct Struct_02087b90;
 extern "C" int ChangeMagicalMightBuff_02087b90(struct Struct_02087b90* stats, int stages);
 void UpdateCombatantMagicalMight(int unused, int combatantId);
@@ -47,7 +47,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
         if (var5 < -2) var5 = -2;
         if (var5 > 2) var5 = 2;
         if (var5 < 0) var2 = 1;
-        if (func_02087b3c((struct Struct_02087b3c*)var0->currentStats_, (unsigned char)var2)) {
+        if (CanChangeMagicalMightBuff_02087b3c((struct Struct_02087b3c*)var0->currentStats_, (unsigned char)var2)) {
             int var6 = ChangeMagicalMightBuff_02087b90((struct Struct_02087b90*)var0->currentStats_, (signed char)var5);
             UpdateCombatantMagicalMight((int)arg0->pBattle_10_, arg2);
             var1 = true;

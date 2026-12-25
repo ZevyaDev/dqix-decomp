@@ -76,8 +76,8 @@ extern "C" Struct_ov031_0224185c* func_ov031_022402e0(void);
 extern "C" void UnlockHTTPRequestQueue_ov031_02240324(void);
 extern "C" int func_ov031_022403d8(void);
 extern "C" int func_ov031_022413b8(void* arg0, int arg1);
-extern "C" void func_ov031_02241318(void);
-extern "C" int func_ov031_022407e4(Struct_ov031_022407e4* arg0, unsigned int arg1);
+extern "C" void SeedRandomPool_ov031_02241318(void);
+extern "C" int IsHTTPResponseBufferFull_ov031_022407e4(Struct_ov031_022407e4* response, unsigned int receivedLength);
 extern "C" int func_ov031_022407f8(Struct_ov031_022407f8* arg0, int arg1, int arg2, int arg3);
 
 extern "C" int func_ov031_02240fc8(Struct_ov031_0224185c_6* arg0);
@@ -92,16 +92,16 @@ extern "C" Struct_ov031_0224185c_4* func_ov031_0223ff38(Struct_ov031_0224185c_4*
 extern "C" int func_ov031_02242b5c(const char* arg0);
 extern "C" int func_ov031_02242dd4(signed char* arg0, int arg1);
 extern "C" int func_ov031_02242bc4(signed char* arg0, int arg1);
-extern "C" int func_ov031_022414cc(Struct_ov031_0224185c_6* arg0, int arg1, char* arg2, int arg3, int arg4);
+extern "C" int SendHTTPBytes_ov031_022414cc(Struct_ov031_0224185c_6* request, int socket, char* bytes, int length, int flags);
 extern "C" int ReceiveHTTPBytes_ov031_02241480(Struct_ov031_0224185c_6* request, int socket, void* buffer, int bufferSize, int flags);
 extern "C" int func_ov031_022406f8(Struct_ov031_0224185c_3* arg0, char* arg1, int arg2, int arg3);
-extern "C" int func_ov031_02241540(const char* arg0, const char* arg1, int arg2);
+extern "C" int CompareTextIgnoreCase_ov031_02241540(const char* left, const char* right, int remainingLength);
 extern "C" int func_ov031_02242d3c(char* arg0, int arg1);
 extern "C" int FindNextHTTPHeaderLine_ov031_022404e8(Struct_ov031_0224185c_3* response, int startPosition, int endPosition, int* outColonPosition);
 extern "C" int FindHTTPHeaderValue_ov031_022410d8(Struct_ov031_0224185c_3* response, const char* headerName, int* outValuePosition);
 extern "C" int CompareHTTPHeaderText_ov031_02240628(Struct_ov031_0224185c_3* response, int position, int endPosition, const char* text, int terminator);
 extern "C" int func_ov031_02241694(Struct_ov031_0224185c_6* arg0, int arg1);
-extern "C" int func_ov031_02242c54(char* arg0, int arg1);
+extern "C" int ParseHexadecimal_ov031_02242c54(char* text, int length);
 extern "C" int func_ov031_02240820(Struct_ov031_0224185c_6* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" int FreeHTTPRequest_ov031_02240e70(Struct_ov031_0224185c_6* request);
 extern "C" void func_ov031_022417fc(void);
@@ -257,7 +257,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 FreeSSLConnection_ov031_02241720(var20->unknown_20_);
                 var20->unknown_20_ = 0;
             }
-            func_ov031_02241318();
+            SeedRandomPool_ov031_02241318();
             LockHTTPRequestQueue_ov031_02240310();
             data_ov031_02290fcc->socket_10_ = var17;
             UnlockHTTPRequestQueue_ov031_02240324();
@@ -396,7 +396,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             }
         }
         if (var2 > 0) {
-            int var31 = func_ov031_022414cc(var20, var17, data_ov031_02291a04, var2, 0);
+            int var31 = SendHTTPBytes_ov031_022414cc(var20, var17, data_ov031_02291a04, var2, 0);
             if (var31 < 0) goto done;
             if (var31 == 0) goto retry;
         }
@@ -450,7 +450,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         if (var22->unknown_0_ == 0) goto done;
 
         if (func_ov031_022406f8(var22, data_ov031_02291a04, 0, 0xe) == 0) goto done;
-        if (func_ov031_02241540(data_ov031_02291a04, gHTTPVersionPrefix_ov031_0224c858, 5) != 0 || data_ov031_02291a04[8] != ' ') goto done;
+        if (CompareTextIgnoreCase_ov031_02241540(data_ov031_02291a04, gHTTPVersionPrefix_ov031_0224c858, 5) != 0 || data_ov031_02291a04[8] != ' ') goto done;
         if (func_ov031_02242d3c(data_ov031_02291a0d, 3) < 0) goto done;
         if (FindNextHTTPHeaderLine_ov031_022404e8(var22, 0xc, var22->unknown_0_, &var4) < 0) goto done;
 
@@ -503,7 +503,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         if (var20->unknown_40_ == 2) goto done;
 
         if (var16 >= 0) {
-            while (var16 > 0 && func_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) == 0) {
+            while (var16 > 0 && IsHTTPResponseBufferFull_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) == 0) {
                 int var35 = func_ov031_02240820(var20, var17, var22->unknown_4_, var16, 0);
                 if (var35 < 0) goto done;
                 if (var35 == 0) break;
@@ -511,7 +511,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 var22->unknown_4_ += var35;
             }
             if (var16 != 0) {
-                var13 = func_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) != 0 ? 6 : 10;
+                var13 = IsHTTPResponseBufferFull_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) != 0 ? 6 : 10;
                 goto done;
             }
             var13 = 0;
@@ -536,7 +536,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                             if (func_ov031_02241694(var20, var17) <= 0) goto done;
                         }
                         if (var3 == 0) goto done;
-                        var23 = func_ov031_02242c54(data_ov031_02291a04, var3);
+                        var23 = ParseHexadecimal_ov031_02242c54(data_ov031_02291a04, var3);
                         if (var23 >= 0) break;
                         goto done;
                     }
@@ -562,7 +562,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             var13 = 0;
             goto done;
         }
-        while (func_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) == 0) {
+        while (IsHTTPResponseBufferFull_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) == 0) {
             int var38 = func_ov031_022407f8((Struct_ov031_022407f8*)var20, var17, var22->unknown_4_, 0);
             if (var38 < 0) goto done;
             if (var38 == 0) {
@@ -570,7 +570,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 goto done;
             }
             var22->unknown_4_ += var38;
-            if (func_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) != 0) {
+            if (IsHTTPResponseBufferFull_ov031_022407e4((Struct_ov031_022407e4*)var22, var22->unknown_4_) != 0) {
                 var38 = ReceiveHTTPBytes_ov031_02241480(var20, var17, data_ov031_02291a04, 1, 0);
                 if (var38 < 0) goto done;
                 if (var38 != 0) {

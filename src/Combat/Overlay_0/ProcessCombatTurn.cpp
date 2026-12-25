@@ -132,7 +132,7 @@ extern "C" Struct_ov000_0215767c* FindActionData_02079e2c(char* actionTables, in
 struct Struct_02070b6c_3;
 extern "C" void* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
 struct Struct_0204887c;
-extern "C" void func_0204887c(Struct_0204887c*, char*);
+extern "C" void ReplaceEnemyMonsterBattleData_0204887c(Struct_0204887c*, char*);
 struct ActionTarget_ov000_0215767c_4;
 struct BattleAction_ov000_0215767c_5;
 extern "C" void AppendActionTarget_ov000_021600cc(BattleAction_ov000_0215767c_5*, ActionTarget_ov000_0215767c_4*);
@@ -359,7 +359,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                         while (var43->effectType_18_5_ == 0x22) {
                             void* var44 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var43->unknown_2e_);
                             if (var44 != 0) {
-                                func_0204887c((Struct_0204887c*)var41, (char*)var44);
+                                ReplaceEnemyMonsterBattleData_0204887c((Struct_0204887c*)var41, (char*)var44);
                                 var41->pCurrentStats_138_->unknown_36_ = var43->unknown_2e_;
                             }
                             memset(var28.unknown_0_, -1, sizeof(var28));
@@ -420,7 +420,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                         while (var56->effectType_18_5_ == 0x22) {
                             void* var57 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var56->unknown_2e_);
                             if (var57 != 0) {
-                                func_0204887c((Struct_0204887c*)var54, (char*)var57);
+                                ReplaceEnemyMonsterBattleData_0204887c((Struct_0204887c*)var54, (char*)var57);
                                 var54->pCurrentStats_138_->unknown_36_ = var56->unknown_2e_;
                             }
                             memset(var51.unknown_0_, -1, sizeof(var51));

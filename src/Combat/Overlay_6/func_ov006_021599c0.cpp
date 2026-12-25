@@ -26,7 +26,7 @@ extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedF
 extern "C" unsigned short func_ov006_021599ac(void** arg0);
 extern "C" int func_ov006_02153a78(void* arg0, int arg1);
 extern "C" void func_ov006_0215f9e8(KrakPotMenu_ov006_02157a60* arg0);
-extern "C" void func_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void UpdateKrakPotNeededCounts_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* menu);
 
 // USA: func_ov006_021599c0
 extern "C" ARM unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg0) {
@@ -75,7 +75,7 @@ extern "C" ARM unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg
         if (arg0->quantity_38b_ < var7)
             arg0->isQuantityLowered_431_ = 1;
         func_ov006_0215f9e8(arg0);
-        func_ov006_0215a5dc(arg0);
+        UpdateKrakPotNeededCounts_ov006_0215a5dc(arg0);
         return 1;
     }
     if (var2 != 0) {
@@ -92,7 +92,7 @@ extern "C" ARM unsigned char func_ov006_021599c0(KrakPotMenu_ov006_02157a60* arg
         if (arg0->quantity_38b_ < var8)
             arg0->isQuantityLowered_431_ = 1;
         func_ov006_0215f9e8(arg0);
-        func_ov006_0215a5dc(arg0);
+        UpdateKrakPotNeededCounts_ov006_0215a5dc(arg0);
         return 1;
     }
     if (var0)

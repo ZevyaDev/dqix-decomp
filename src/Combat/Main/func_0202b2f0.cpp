@@ -47,7 +47,7 @@ extern "C" int GetLocalWirelessLinkState_0202d6a8();
 extern "C" int func_0202d8e8();
 extern "C" void func_0202db64(int, int, int);
 extern "C" void func_0202bc00(LocalWireless_0202b2f0*, int);
-extern "C" void func_0202bf40(LocalWireless_0202b2f0*);
+extern "C" void ExchangeLocalWirelessPlayerRecords_0202bf40(LocalWireless_0202b2f0*);
 extern "C" void func_0202c04c(LocalWireless_0202b2f0*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202b2f0*);
 extern "C" unsigned short GetConnectedConsoleMask_0202bc8c(LocalWireless_0202b2f0*);
@@ -58,7 +58,7 @@ extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int
 extern "C" void SetLocalWirelessPlayerDisconnected_0202c5bc(LocalWireless_0202b2f0*, int);
 extern "C" void SetLocalWirelessPlayerJoined_0202c1e8(LocalWireless_0202b2f0*, int);
 extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(LocalWireless_0202b2f0*, int);
-extern "C" int func_0202d6b8();
+extern "C" int GetLocalWirelessLinkError_0202d6b8();
 
 // USA: func_0202b2f0
 extern "C" ARM void func_0202b2f0(LocalWireless_0202b2f0* arg0) {
@@ -105,11 +105,11 @@ extern "C" ARM void func_0202b2f0(LocalWireless_0202b2f0* arg0) {
         break;
     case 5:
         func_0202bc00(arg0, 1);
-        func_0202bf40(arg0);
+        ExchangeLocalWirelessPlayerRecords_0202bf40(arg0);
         func_0202c04c(arg0);
         break;
     case 6:
-        func_0202bf40(arg0);
+        ExchangeLocalWirelessPlayerRecords_0202bf40(arg0);
         func_0202c04c(arg0);
         break;
     }
@@ -199,7 +199,7 @@ selectorFound:
             arg0->unknown_1048_[3] = var21->unknown_3_1_;
         }
     }
-    if (arg0->protagonistObjectIndexByConsole_1038_[GetOwnConsoleIndex_0202df58()] != 0 && func_0202d6b8() == 20) {
+    if (arg0->protagonistObjectIndexByConsole_1038_[GetOwnConsoleIndex_0202df58()] != 0 && GetLocalWirelessLinkError_0202d6b8() == 20) {
         SetLocalWirelessPlayerDisconnected_0202c5bc(arg0, 0);
     }
 }

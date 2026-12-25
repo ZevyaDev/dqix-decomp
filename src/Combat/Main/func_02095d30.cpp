@@ -12,7 +12,7 @@ extern "C" int RemoveAcceptedQuest_0209645c(void* questManager, int questId);
 struct FlagManager_0205faf4_3;
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 extern "C" void MarkQuestCancelled_0206e218(unsigned char*, int);
-extern "C" void func_0206eb64(unsigned char*, int, int);
+extern "C" void SetScriptFlag_0206eb64(unsigned char*, int, int);
 struct Party_02053f7c;
 extern "C" int CountOwnedItem_02086aec(Party_02053f7c*, int);
 extern "C" int RemoveItemFromBagsOrHeldItems_02086d88(unsigned char*, int);
@@ -57,7 +57,7 @@ extern "C" ARM int CancelQuest_02095d30(struct Struct_02095d30_2* questManager, 
                 int i = 0;
                 int isSet = 0;
                 while (i < record->flagCount_1_3_) {
-                    func_0206eb64((unsigned char*)flagManager, record->flagIndices_2_[i], isSet);
+                    SetScriptFlag_0206eb64((unsigned char*)flagManager, record->flagIndices_2_[i], isSet);
                     i++;
                 }
             }

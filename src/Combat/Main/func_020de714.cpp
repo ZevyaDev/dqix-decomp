@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 struct Struct_020de714_3;
-extern "C" int func_020de7a4(Struct_020de714_3* arg0);
+extern "C" int GetItemFileEntriesSize_020de7a4(Struct_020de714_3* fileTable);
 
 struct Struct_020de714;
 struct Struct_020de7d0;
@@ -22,7 +22,7 @@ extern "C" ARM int func_020de714(struct Struct_020de714_2* arg0, struct Struct_0
     if (arg1 == 0) return 0;
     memcpy(arg0, arg1, 0xc);
     arg0->pEntries_c_ = (char*)arg1 + 0xc;
-    arg0->unknown_10_ = (char*)arg1 + (func_020de7a4((Struct_020de714_3*)arg0) + 0xc);
+    arg0->unknown_10_ = (char*)arg1 + (GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)arg0) + 0xc);
     if ((unsigned int)arg0->unknown_8_ >> 31) {
         *arg2 = 1;
         return 1;

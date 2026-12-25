@@ -6,8 +6,8 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 
 extern "C" void func_020e36c4(unsigned char* arg0, int arg1);
-extern "C" void func_020e3778(unsigned char* arg0);
-extern "C" void func_020e3748(unsigned char* arg0, int arg1);
+extern "C" void GrantJoinLock_020e3778(unsigned char* joinLock);
+extern "C" void ReleaseJoinLockOfPlayer_020e3748(unsigned char* joinLock, int playerIndex);
 
 struct Struct_ov017_021ced84 {
 	unsigned char unknown_0_[4];
@@ -27,11 +27,11 @@ extern "C" ARM void func_ov017_021ced84(int arg0, Struct_ov017_021ced84* arg1, i
 		return;
 	}
 	if (arg1->unknown_4_ == 1) {
-		func_020e3778(var0);
+		GrantJoinLock_020e3778(var0);
 		return;
 	}
 	if (arg1->unknown_4_ != 2) {
 		return;
 	}
-	func_020e3748(var0, arg0 & 0xff);
+	ReleaseJoinLockOfPlayer_020e3748(var0, arg0 & 0xff);
 }

@@ -20,7 +20,7 @@ struct NPCManager_0203cfb4;
 extern "C" void ResetNPCManager_0203cfb4(struct NPCManager_0203cfb4* npcManager);
 
 struct Struct_0201c014;
-extern "C" void func_0208f7ec(struct Struct_0201c014* arg0);
+extern "C" void ResetGrottoEntrance_0208f7ec(struct Struct_0201c014* grottoEntrance);
 
 struct Struct_0200ffc0;
 extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
@@ -80,7 +80,7 @@ extern "C" ARM void UnloadFieldObjects_ov017_021a316c(unsigned char* gameResourc
     }
 
     ResetNPCManager_0203cfb4((struct NPCManager_0203cfb4*)GetNPCManager_0203cf4c());
-    func_0208f7ec((struct Struct_0201c014*)(zone + Enum_ov017_021a316c_9828));
+    ResetGrottoEntrance_0208f7ec((struct Struct_0201c014*)(zone + Enum_ov017_021a316c_9828));
 
     if (GetShip_0200ffc0((struct Struct_0200ffc0*)gameState)) {
         ClearGameObjectByIndex_0200fd48(gameState, 0xc9);

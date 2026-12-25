@@ -16,7 +16,7 @@ extern "C" void* GetFoundAccessPointDescription_ov031_0220ec04(int accessPointIn
 extern "C" int ReleaseAccessPointConnection_ov031_0220ca88(void);
 extern "C" int InitAccessPointConnection_ov031_0220c970(void* connectionBuffer, unsigned int bufferSize);
 extern "C" int func_ov031_02245c68(int arg0);
-extern "C" void func_ov031_0220eadc(void);
+extern "C" void ClearFoundAccessPointList_ov031_0220eadc(void);
 extern "C" int SetFoundAccessPointListLocked_ov031_0220eb88(int isLocked);
 extern "C" int GetFoundAccessPointCount_ov031_0220eb30(void);
 extern "C" int DequeueValue_020c7ea0(void* queue, int* value, int flags);
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov031_0224599c(void) {
 			break;
 		case 3:
 			if (gFoundAccessPointDescription_ov031_02292040.unknown_0_ == 0) {
-				func_ov031_0220eadc();
+				ClearFoundAccessPointList_ov031_0220eadc();
 				func_ov031_02245c68(3);
 			} else if (func_ov031_02245c68(5) == 0) {
 				inline_ov031_0224599c(&gFoundAccessPointDescription_ov031_02292040, 0xc0);

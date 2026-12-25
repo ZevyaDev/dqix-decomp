@@ -23,7 +23,7 @@ struct Struct_ov005_02153954 {
 
 extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(Struct_ov005_021579ec* frame, int x, int y);
 extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(Struct_ov005_021579ec* frame, int width, int height);
-extern "C" void func_ov005_021553b4(Struct_ov005_02153954* arg0, int arg1, int* arg2, int* arg3);
+extern "C" void GetEquipMenuSelectionPosition_ov005_021553b4(Struct_ov005_02153954* equipMenuUI, int selectionIndex, int* outX, int* outY);
 
 // USA: PlaceEquipMenuSelectionFrame_ov005_021579ec
 extern "C" ARM void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex) {
@@ -43,7 +43,7 @@ extern "C" ARM void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_021
         break;
     case 4:
     case 6:
-        func_ov005_021553b4(equipMenuUI, selectionIndex, &x, &y);
+        GetEquipMenuSelectionPosition_ov005_021553b4(equipMenuUI, selectionIndex, &x, &y);
         SetSelectionFrameTargetPosition_ov005_02154d18((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, x << 12, y << 12);
         SetSelectionFrameTargetSize_ov005_02154d50((Struct_ov005_021579ec*)equipMenuUI->unknown_1a34_, 0x18000, 0x18000);
         break;

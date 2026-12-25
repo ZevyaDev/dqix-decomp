@@ -5,43 +5,43 @@ extern "C" int StopStream_0203ad88(void* manager, void* handle, int fadeDuration
 extern "C" int PlayStream_0203ad14(void* manager, int streamIndex, void* handle, int startPosition);
 typedef int (*Type_0203ae4c)(void*, short, void*, int);
 
-// USA: func_0203ae4c
-extern "C" ARM void func_0203ae4c(void* arg0, int arg1, void* arg2) {
-    char* var0 = (char*)arg0;
+// USA: SetStreamPaused_0203ae4c
+extern "C" ARM void SetStreamPaused_0203ae4c(void* manager, int isPaused, void* handle) {
+    char* managerBytes = (char*)manager;
 
-    if (*(void**)var0 == NULL) {
+    if (*(void**)managerBytes == NULL) {
         return;
     }
 
     {
-        short var1 = *(short*)(var0 + 0xa4);
-        if (var1 < 0) {
+        short streamIndex = *(short*)(managerBytes + 0xa4);
+        if (streamIndex < 0) {
             return;
         }
 
-        if (arg1 != 0) {
-            int var2;
-            short var3;
-            int var4;
+        if (isPaused != 0) {
+            int streamLength;
+            short pausedStreamIndex;
+            int playbackPosition;
 
-            if (arg2 != NULL) {
-                var2 = func_020becd4(arg2);
+            if (handle != NULL) {
+                streamLength = func_020becd4(handle);
             } else {
-                var2 = func_020becd4(var0 + 0x9c);
+                streamLength = func_020becd4(managerBytes + 0x9c);
             }
 
-            var3 = *(short*)(var0 + 0xa4);
-            var4 = StopStream_0203ad88(arg0, arg2, 0);
-            *(int*)(var0 + 0xa8) = var4;
-            *(short*)(var0 + 0xa4) = var3;
+            pausedStreamIndex = *(short*)(managerBytes + 0xa4);
+            playbackPosition = StopStream_0203ad88(manager, handle, 0);
+            *(int*)(managerBytes + 0xa8) = playbackPosition;
+            *(short*)(managerBytes + 0xa4) = pausedStreamIndex;
 
-            if (*(int*)(var0 + 0xa8) == var2) {
-                *(short*)(var0 + 0xa4) = -1;
+            if (*(int*)(managerBytes + 0xa8) == streamLength) {
+                *(short*)(managerBytes + 0xa4) = -1;
             }
         } else {
-            int var5 = *(int*)(var0 + 0xa8);
-            if (var5 != 0) {
-                ((Type_0203ae4c)PlayStream_0203ad14)(arg0, var1, arg2, var5);
+            int startPosition = *(int*)(managerBytes + 0xa8);
+            if (startPosition != 0) {
+                ((Type_0203ae4c)PlayStream_0203ad14)(manager, streamIndex, handle, startPosition);
             }
         }
     }

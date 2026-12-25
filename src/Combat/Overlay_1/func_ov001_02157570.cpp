@@ -2,19 +2,19 @@
 
 struct Struct_ov001_02157570_2 {
     unsigned char unknown_0_[0x38c];
-    int unknown_38c_;
-    int unknown_390_;
-    int unknown_394_;
+    int currentX_38c_;
+    int currentY_390_;
+    int currentZ_394_;
 };
 struct Struct_ov001_02157570 {
-    int unknown_0_;
+    int x_0_;
     int y_4_;
     int z_8_;
 };
 
-// USA: func_ov001_02157570
-extern "C" ARM void func_ov001_02157570(struct Struct_ov001_02157570_2* arg0, struct Struct_ov001_02157570* arg1) {
-    arg1->unknown_0_ = arg0->unknown_38c_;
-    arg1->y_4_ = arg0->unknown_390_;
-    arg1->z_8_ = arg0->unknown_394_;
+// USA: GetEventMotionPathPoint_ov001_02157570
+extern "C" ARM void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157570_2* motionPath, struct Struct_ov001_02157570* outPoint) {
+    outPoint->x_0_ = motionPath->currentX_38c_;
+    outPoint->y_4_ = motionPath->currentY_390_;
+    outPoint->z_8_ = motionPath->currentZ_394_;
 }

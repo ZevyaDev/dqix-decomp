@@ -4,7 +4,7 @@
 struct Mutex;
 void* LockMutex(Mutex*);
 extern "C" void SetConnectionEndpoints_ov031_022031bc(int localPort, unsigned short remotePort, unsigned int remoteIPAddress);
-extern "C" int func_ov031_02203358(void);
+extern "C" int EstablishActiveConnection_ov031_02203358(void);
 struct Struct_ov031_02290f8c;
 void UnlockMutex(Mutex*);
 
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov031_0220586c(Struct_ov031_0220586c_2* arg0) {
 	*(int*)(var1 + 0xf8) = 0;
 	signed char var3 = arg0->unknown_c_;
 	if (var3 == 0 || var3 == 4) {
-		var2 = func_ov031_02203358();
+		var2 = EstablishActiveConnection_ov031_02203358();
 	}
 	UnlockMutex((Mutex*)(var1 + 0xe0));
 	if (var2 != 0) {

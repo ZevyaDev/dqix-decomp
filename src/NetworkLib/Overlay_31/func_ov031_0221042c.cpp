@@ -4,34 +4,34 @@ extern void* data_ov031_0224e588;
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 extern "C" ARM int func_ov031_02207360(int arg0, int arg1, int arg2);
 
-// USA: func_ov031_0221042c
-extern "C" ARM int func_ov031_0221042c(unsigned char* arg0) {
-    int var0 = 0;
-    unsigned int var1;
+// USA: SendDataTransferMessageBytes_ov031_0221042c
+extern "C" ARM int SendDataTransferMessageBytes_ov031_0221042c(unsigned char* message) {
+    int sendResult = 0;
+    unsigned int sentLength;
     if (data_ov031_0224e588 == NULL) {
-        return var0 - 0x1c;
+        return sendResult - 0x1c;
     }
-    unsigned int var2 = *(unsigned int*)arg0;
-    if (var2 > 0x414) {
+    unsigned int messageLength = *(unsigned int*)message;
+    if (messageLength > 0x414) {
         AbortDataTransferConnection_ov031_02210358(6, -0x32);
         return ~0x22;
     }
-    var1 = var0;
-    if (var1 < var2) {
+    sentLength = sendResult;
+    if (sentLength < messageLength) {
         do {
-            int var3 = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
-            var0 = func_ov031_02207360(var3, (int)arg0, var2 - var1);
-            if (var0 > 0) {
-                var1 += var0;
-                arg0 += var0;
-                if (var1 >= var2) {
-                    return var1;
+            int socket = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
+            sendResult = func_ov031_02207360(socket, (int)message, messageLength - sentLength);
+            if (sendResult > 0) {
+                sentLength += sendResult;
+                message += sendResult;
+                if (sentLength >= messageLength) {
+                    return sentLength;
                 }
-            } else if (var0 < 0) {
+            } else if (sendResult < 0) {
                 AbortDataTransferConnection_ov031_02210358(6, -0x32);
-                return var0;
+                return sendResult;
             }
-        } while (var1 < var2);
+        } while (sentLength < messageLength);
     }
-    return var0;
+    return sendResult;
 }

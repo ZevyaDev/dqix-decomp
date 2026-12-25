@@ -29,10 +29,10 @@ extern "C" void InitMD5Hash_ov031_0220afe0(void*);
 extern "C" void FinishMD5Hash_ov031_0220b0e0(void*, void*);
 extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void FinishSHA1Hash_ov031_0220b9ac(void*, void*);
-extern "C" void func_ov031_022093d0(unsigned char*);
+extern "C" void IncrementSSLSequenceNumber_ov031_022093d0(unsigned char*);
 extern "C" void UpdateMD5Hash_ov031_0220b028(void*, const void*, unsigned int);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, const void*, unsigned int);
-extern "C" void func_ov031_0220bab8(void*, void*, unsigned int);
+extern "C" void ApplyRC4Keystream_ov031_0220bab8(void*, void*, unsigned int);
 
 // USA: func_ov031_0220963c
 extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov031_0220963c* arg1) {
@@ -77,7 +77,7 @@ extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov0
     }
     arg1->unknown_3_ = var2 >> 8;
     arg1->unknown_4_ = var2;
-    func_ov031_0220bab8(arg0->unknown_c8_, arg1->unknown_5_, var2);
-    func_ov031_022093d0(arg0->unknown_1d4_);
+    ApplyRC4Keystream_ov031_0220bab8(arg0->unknown_c8_, arg1->unknown_5_, var2);
+    IncrementSSLSequenceNumber_ov031_022093d0(arg0->unknown_1d4_);
     return var2 + 5;
 }

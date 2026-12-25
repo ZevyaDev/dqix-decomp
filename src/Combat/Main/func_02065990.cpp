@@ -61,7 +61,7 @@ struct Struct_02065758;
 extern "C" int func_02065758(Struct_02065758*, int);
 extern "C" void UpdateWindowFrame_0202f380(void* frame, int ticks);
 struct Struct_0205ce28_2;
-extern "C" int func_0205ce28(Struct_0205ce28_2*);
+extern "C" int IsWindowFrameClosed_0205ce28(Struct_0205ce28_2*);
 struct Struct_0202f6a4;
 extern "C" void OpenWindowFrame_0202f6a4(Struct_0202f6a4*);
 struct Struct_02065990;
@@ -144,7 +144,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 
     if (window->isFrameVisible_19b1_ != 0) {
         UpdateWindowFrame_0202f380(windowView + REGION_VALUE(0x1804, 0x19e0), numTicks);
-        if (func_0205ce28((Struct_0205ce28_2*)(windowView + REGION_VALUE(0x1804, 0x19e0))) != 0) {
+        if (IsWindowFrameClosed_0205ce28((Struct_0205ce28_2*)(windowView + REGION_VALUE(0x1804, 0x19e0))) != 0) {
             OpenWindowFrame_0202f6a4((Struct_0202f6a4*)(windowView + REGION_VALUE(0x1804, 0x19e0)));
         }
         unsigned char* frameRect = *(unsigned char**)(windowView + REGION_VALUE(0x1c44, 0x1e20));

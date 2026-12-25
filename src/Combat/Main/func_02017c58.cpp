@@ -15,7 +15,7 @@ enum { Enum_02017c58_1052 = 0x41c };
 extern "C" void* func_0205ec34(void);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void func_0206eb20(void* arg0, void* arg1, int arg2, int arg3);
-extern "C" void func_0206ea8c(void* arg0, unsigned char arg1, short arg2, int arg3);
+extern "C" void SetBMDJEntryVisibilityBit_0206ea8c(void* flagManager, unsigned char bmdjId, short bitIndex, int isSet);
 
 struct BMDJEntry_02017c58 {
     unsigned short id_0_;
@@ -64,9 +64,9 @@ extern "C" ARM void SaveBMDJEntryVisibility_02017c58(void* zone) {
         for (i = 0; i < entryCount; i++) {
             BMDJEntry_02017c58* entry = &bmdj->pEntries_44_[i];
             if (entry != NULL && (entry->flags_2_ & 4) != 0) {
-                func_0206ea8c(flagManager, bmdjId, (short)(entry->id_0_ + 0x80), 1);
+                SetBMDJEntryVisibilityBit_0206ea8c(flagManager, bmdjId, (short)(entry->id_0_ + 0x80), 1);
             } else {
-                func_0206ea8c(flagManager, bmdjId, (short)entry->id_0_, 1);
+                SetBMDJEntryVisibilityBit_0206ea8c(flagManager, bmdjId, (short)entry->id_0_, 1);
             }
         }
         bmdj = bmdj->pNext_54_;

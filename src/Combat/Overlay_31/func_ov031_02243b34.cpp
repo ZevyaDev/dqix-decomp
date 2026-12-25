@@ -2,7 +2,7 @@
 
 extern "C" void* func_ov031_0221188c(void);
 extern "C" void func_ov031_02243c10(void*);
-extern "C" void func_ov031_02243d20(void*);
+extern "C" void RunNetworkConnection_ov031_02243d20(void*);
 extern "C" void func_ov031_02243e34(void*);
 extern "C" void RunDQVCDownload_ov031_02244050(void*);
 extern "C" void RunAdventureLogUpload_ov031_02244660(void*);
@@ -29,7 +29,7 @@ extern "C" ARM void UpdateWirelessSession_ov031_02243b34(Struct_02243b34* wirele
 	}
 	switch (wirelessSession->sessionState_34_) {
 		case 1: func_ov031_02243c10(wirelessSession); break;
-		case 2: func_ov031_02243d20(wirelessSession); break;
+		case 2: RunNetworkConnection_ov031_02243d20(wirelessSession); break;
 		case 3: func_ov031_02243e34(wirelessSession); break;
 		case 4: RunDQVCDownload_ov031_02244050(wirelessSession); break;
 		case 5: RunAdventureLogUpload_ov031_02244660(wirelessSession); break;

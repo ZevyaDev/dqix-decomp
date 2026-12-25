@@ -22,12 +22,12 @@ struct Struct_0201f170 {
 };
 
 struct Struct_0201ec00 {
-    struct Struct_0201f170* unknown_0_;
-    int unknown_4_;
+    struct Struct_0201f170* pResourceRecords_0_;
+    int resourceRecordCount_4_;
 };
 
 extern "C" void func_0201f0f0(struct Struct_0201f0f0*, struct Struct_0201ec00_2*);
-extern "C" struct Struct_0201f170* func_0201f170(struct Struct_0201ec00*, int);
+extern "C" struct Struct_0201f170* FindBMDJResourceRecord_0201f170(struct Struct_0201ec00*, int);
 
 struct Struct_020fdc40_2 {
     struct Struct_0201f170* unknown_0_;
@@ -60,6 +60,6 @@ extern "C" ARM int func_0201ec00(Script::Parameter* arg0, int arg1) {
     }
     var0.unknown_8_ = 0;
     func_0201f0f0(data_020fdc40.unknown_8_, &var0);
-    data_020fdc40.unknown_0_ = func_0201f170((struct Struct_0201ec00*)data_020fdc40.unknown_8_, var0.unknown_0_);
+    data_020fdc40.unknown_0_ = FindBMDJResourceRecord_0201f170((struct Struct_0201ec00*)data_020fdc40.unknown_8_, var0.unknown_0_);
     return 1;
 }

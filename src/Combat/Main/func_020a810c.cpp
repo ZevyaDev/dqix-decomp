@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 
 struct Struct_020a7f88 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
+    unsigned short zoneId_0_;
+    unsigned short facing_2_;
+    unsigned int positionX_4_;
+    unsigned int positionY_8_;
+    unsigned int positionZ_c_;
 };
 
-// USA: func_020a810c
-extern "C" ARM void func_020a810c(struct Struct_020a7f88* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_2_ = 0;
-    arg0->unknown_4_ = 0;
-    arg0->unknown_8_ = 0;
-    arg0->unknown_c_ = 0;
+// USA: ResetArrivalPoint_020a810c
+extern "C" ARM void ResetArrivalPoint_020a810c(struct Struct_020a7f88* arrivalPoint) {
+    arrivalPoint->zoneId_0_ = 0;
+    arrivalPoint->facing_2_ = 0;
+    arrivalPoint->positionX_4_ = 0;
+    arrivalPoint->positionY_8_ = 0;
+    arrivalPoint->positionZ_c_ = 0;
 }

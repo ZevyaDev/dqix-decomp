@@ -3,18 +3,18 @@
 
 struct Struct_ov031_0221038c {
     int unknown_0_;
-    volatile int unknown_4_;
+    volatile int request_4_;
     Mutex mutex_8_;
 };
 extern Struct_ov031_0221038c* data_ov031_0224e588;
 
-// USA: func_ov031_0221038c
-extern "C" ARM void func_ov031_0221038c(int arg0) {
-    Struct_ov031_0221038c* var0 = data_ov031_0224e588;
-    if (var0 == NULL) return;
-    Mutex* var1 = &var0->mutex_8_;
-    (void)var0->unknown_4_;
-    LockMutex(var1);
-    if (data_ov031_0224e588->unknown_4_ != 2) data_ov031_0224e588->unknown_4_ = arg0;
+// USA: SetDataTransferConnectionRequest_ov031_0221038c
+extern "C" ARM void SetDataTransferConnectionRequest_ov031_0221038c(int request) {
+    Struct_ov031_0221038c* connection = data_ov031_0224e588;
+    if (connection == NULL) return;
+    Mutex* mutex = &connection->mutex_8_;
+    (void)connection->request_4_;
+    LockMutex(mutex);
+    if (data_ov031_0224e588->request_4_ != 2) data_ov031_0224e588->request_4_ = request;
     UnlockMutex(&data_ov031_0224e588->mutex_8_);
 }

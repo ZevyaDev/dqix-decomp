@@ -2,7 +2,7 @@
 
 struct Struct_ov027_021dd024 {
     unsigned char unknown_0_[8];
-    unsigned int unknown_8_;
+    unsigned int gameId_8_;
 };
 
 struct Struct_ov027_021e33e0_16 {
@@ -12,7 +12,7 @@ struct Struct_ov027_021e33e0_16 {
 
 extern Struct_ov027_021e33e0_16 gMultibootWireless_ov027_021e33e0;
 
-// USA: func_ov027_021dd024
-extern "C" ARM unsigned int func_ov027_021dd024(void) {
-    return gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_8_;
+// USA: GetMultibootGameID_ov027_021dd024
+extern "C" ARM unsigned int GetMultibootGameID_ov027_021dd024(void) {
+    return gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->gameId_8_;
 }

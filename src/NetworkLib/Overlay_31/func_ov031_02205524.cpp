@@ -2,8 +2,8 @@
 #include <NitroSDK/Mutex.h>
 
 struct Struct_ov031_022054fc {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_, unknown_3_;
+    unsigned short stackSize_0_;
+    unsigned char unknown_2_, queueCapacity_3_;
 };
 struct Struct_ov031_02205620 { int unknown_0_, unknown_4_; };
 struct Struct_ov031_02205524_2 {

@@ -62,7 +62,7 @@ extern "C" void func_ov017_021be3ec(Struct_ov017_021a3ef0_17* arg0);
 extern "C" void func_ov017_021babf8(Struct_ov017_021a3ef0_9* arg0);
 extern "C" void func_ov017_021c1238(Struct_ov017_021a3ef0_10* arg0);
 extern "C" void func_ov017_021baeb0(Struct_ov017_021a3ef0_11* arg0);
-extern "C" void func_ov017_021b6b8c(Struct_ov003_021638e4* arg0);
+extern "C" void EndPattyMenuTask_ov017_021b6b8c(Struct_ov003_021638e4* task);
 extern "C" void func_ov017_021ab67c(unsigned char* arg0);
 extern "C" void EndQuestCancelTask_020d9fc8(Struct_020d9e44* task);
 
@@ -71,7 +71,7 @@ extern "C" void func_ov017_0219fc84(void* arg0);
 extern "C" void func_ov017_021a5974(char*);
 extern "C" void func_ov017_021a7c1c(unsigned char*);
 extern "C" void func_ov017_021a9670(unsigned char*);
-extern "C" void func_ov017_021a9fa0(void* arg0);
+extern "C" void EndTreasureMapRewardTask_ov017_021a9fa0(void* task);
 extern "C" void func_ov017_021aa3f0(void* arg0);
 extern "C" void func_ov017_021acd24(unsigned char*);
 extern "C" void EndChestOpeningTask_ov017_021ae760(void* task);
@@ -126,7 +126,7 @@ extern "C" ARM void EndQueuedTasks_ov017_021a3ef0(Struct_ov017_021a3ef0_14* queu
 		case 20: func_ov017_021b4760((Struct_ov017_0219dc90_4*)node); break;
 		case 21: func_ov017_021b5a24(node); break;
 		case 22: func_ov017_021b65dc(node); break;
-		case 23: func_ov017_021b6b8c((Struct_ov003_021638e4*)node); break;
+		case 23: EndPattyMenuTask_ov017_021b6b8c((Struct_ov003_021638e4*)node); break;
 		case 24: func_ov003_0217ef0c((Struct_ov003_0217ef0c*)node); break;
 		case 6: func_ov017_021ab67c((unsigned char*)node); break;
 		case 28: func_ov017_021ac294((unsigned char*)node); break;
@@ -145,7 +145,7 @@ extern "C" ARM void EndQueuedTasks_ov017_021a3ef0(Struct_ov017_021a3ef0_14* queu
 		case 48: func_ov017_021c178c((unsigned char*)node); break;
 		case 50: func_ov017_021be09c(node); break;
 		case 51: func_ov017_021be3ec((Struct_ov017_021a3ef0_17*)node); break;
-		case 59: func_ov017_021a9fa0(node); break;
+		case 59: EndTreasureMapRewardTask_ov017_021a9fa0(node); break;
 		case 52: func_ov017_021befcc((Struct_ov017_021a3ef0_7*)node); break;
 		case 53: func_ov017_021bf398((char*)node); break;
 		case 54: EndGrottoBossIntroTask_ov004_0216fa48(node); break;

@@ -14,8 +14,8 @@ struct Struct_ov017_021d26a4 {
 };
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" void func_ov017_0218d4b8(unsigned char* arg0, int arg1);
-extern "C" void func_ov017_0218d4d0(void* arg0, int arg1);
+extern "C" void SetMemberVoiceOfVocationFlag_ov017_0218d4b8(unsigned char* gameResources, int memberIndex);
+extern "C" void ClearMemberVoiceOfVocationFlag_ov017_0218d4d0(void* gameResources, int memberIndex);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(void* gameResources, int isSet, int combatantIndex, unsigned char flags);
 
 // USA: func_ov017_021d26a4
@@ -35,8 +35,8 @@ extern "C" ARM void func_ov017_021d26a4(void* arg0, Struct_ov017_021d26a4* arg1,
         SetCombatantAppearanceFlags_ov017_02191aac(arg3, 1, arg1->unknown_4_, 2);
     }
     if (arg1->unknown_5_1_) {
-        func_ov017_0218d4b8((unsigned char*)var0, arg1->unknown_4_);
+        SetMemberVoiceOfVocationFlag_ov017_0218d4b8((unsigned char*)var0, arg1->unknown_4_);
     } else {
-        func_ov017_0218d4d0((void*)var0, arg1->unknown_4_);
+        ClearMemberVoiceOfVocationFlag_ov017_0218d4d0((void*)var0, arg1->unknown_4_);
     }
 }

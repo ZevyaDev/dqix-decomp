@@ -140,12 +140,12 @@ struct Struct_ov025_021d8c30_10 {
 };
 
 struct Struct_ov025_021d8c30_11 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
-    unsigned char unknown_14_;
+    unsigned int action_0_;
+    unsigned int entryKind_4_;
+    unsigned int listOrder_8_;
+    unsigned int entryIndex_c_;
+    unsigned int resultIndex_10_;
+    unsigned char isReplay_14_;
 };
 
 struct EffectParams_02078398_2 {
@@ -216,7 +216,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(void* panel);
-extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
+extern "C" void SetCombatantPendingResult_0204a00c(unsigned char* combatant, int result);
 extern "C" void func_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, int, int);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char* combatant);
 extern "C" void CloneEnemyObject_02048588(unsigned char* sourceObject, unsigned char* clone);
@@ -753,10 +753,10 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         SendPartyMemberPanelStats_ov000_0217616c(panel);
     }
     if (HasActionResultFlag_ov000_0215fd90(result, 0x27)) {
-        func_0204a00c((unsigned char*)combatant, (int)result);
+        SetCombatantPendingResult_0204a00c((unsigned char*)combatant, (int)result);
     }
     if ((result->statusFlags_18_ & 0x80000) && result->inactiveCause_1d_ == 0xa) {
-        func_0204a00c((unsigned char*)combatant, (int)result);
+        SetCombatantPendingResult_0204a00c((unsigned char*)combatant, (int)result);
     }
     if (HasActionResultFlag_ov000_0215fd90(result, 0x23) || HasActionResultFlag_ov000_0215fd90(result, 7)) {
         int popupNumber = 0;

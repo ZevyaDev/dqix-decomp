@@ -17,7 +17,7 @@ struct Struct_ov015_0218ef7c_3;
 struct Struct_ov015_0218ef7c;
 extern "C" int func_ov015_0218ef7c(struct Struct_ov015_0218ef7c_2* arg0, struct Struct_ov015_0218ef7c_3* arg1, struct Struct_ov015_0218ef7c* arg2);
 
-extern "C" int func_ov015_0218f27c(void* arg0, void* arg1);
+extern "C" int LoadViewerModel_ov015_0218f27c(void* model, void* menuEntry);
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(void* model);
 
 struct Struct_ov015_021919e4 { void* unknown_0_; struct Struct_ov015_021919e4* unknown_4_; };
@@ -51,7 +51,7 @@ extern "C" ARM void* func_ov015_021919e4(struct Struct_ov015_021919e4_2* arg0, v
         return 0;
     }
 
-    if (!func_ov015_0218f27c(var1, arg1)) {
+    if (!LoadViewerModel_ov015_0218f27c(var1, arg1)) {
         FreeViewerModelBuffers_ov015_0218f0c4(var0->unknown_0_);
         func_02012da4(&gMainHeap_02114e20, var0->unknown_0_);
         var0->unknown_0_ = 0;

@@ -14,7 +14,7 @@ typedef struct Struct_020026b4 {
 typedef struct Struct_020026b4_2 {
     char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short digitCount_2_;
 } Struct_020026b4_2;
 
 extern "C" void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value);
@@ -22,7 +22,7 @@ extern "C" void func_0200966c(Struct_020026b4* arg0, int arg1);
 
 // USA: func_0200a300
 extern "C" ARM void func_0200a300(const Struct_020026b4_2* arg0, double arg1, Struct_020026b4* arg2) {
-    short var0 = arg0->unknown_2_;
+    short var0 = arg0->digitCount_2_;
     int var1;
 
     ConvertDoubleToDecimal_0200a180(arg2, arg1);

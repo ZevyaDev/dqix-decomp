@@ -35,7 +35,7 @@ extern unsigned short gMACAddress_ov031_0224ce68[3];
 extern "C" int GetReceivedLength_ov031_02203b1c();
 extern "C" void YieldCurrentContext_ov031_02200264();
 extern "C" int GetReceivedBytes_ov031_0220357c(unsigned int *);
-extern "C" int func_ov031_02200824(unsigned short *, unsigned short *);
+extern "C" int CompareMACAddresses_ov031_02200824(unsigned short *, unsigned short *);
 extern "C" void ConsumeReceivedBytes_ov031_02203670(int);
 #define READ_NETWORK32_02204368(p) (((unsigned int)(unsigned short)(((p)[0] << 8) | (p)[1]) << 16) | (unsigned short)(((p)[2] << 8) | (p)[3]))
 #define SWAP_NETWORK16_02204368(v) ((unsigned short)(((v) >> 8) | ((v) << 8)))
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov031_02204368(int arg0, int arg1) {
         if (var3 > 0xf0 && var5->unknown_0_ == 2 &&
             arg0 == ((unsigned int)SWAP_NETWORK16_02204368(var5->unknown_4_) << 16 |
                              SWAP_NETWORK16_02204368(var5->unknown_6_)) &&
-            !func_ov031_02200824(var5->unknown_1c_, gMACAddress_ov031_0224ce68)) {
+            !CompareMACAddresses_ov031_02200824(var5->unknown_1c_, gMACAddress_ov031_0224ce68)) {
             unsigned char* var6;
             unsigned int var7 = READ_NETWORK32_02204368(var5->unknown_10_);
             var6 = var4 + var3;

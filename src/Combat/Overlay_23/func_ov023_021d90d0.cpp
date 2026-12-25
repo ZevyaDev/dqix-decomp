@@ -6,7 +6,7 @@
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 
-extern "C" void func_ov023_021d921c(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void OpenResultPanelWindow_ov023_021d921c(void* resultPanel, int text, int windowWidth, int windowHeight);
 
 extern "C" void BuildAttributesIncreasedText_ov023_021d94e4(void* resultPanel, void* textBuffer, unsigned char rowCount);
 
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov023_021d90d0(char* arg0) {
         *(unsigned char*)(arg0 + 0x11d) = 5;
         memset(*(void**)(arg0 + 0x4), 0, Enum_ov023_021d90d0_2400);
         BuildAttributesIncreasedText_ov023_021d94e4(arg0, *(void**)(arg0 + 4), *(unsigned char*)(arg0 + 0x118));
-        func_ov023_021d921c(arg0, *(int*)(arg0 + 4), 0x1a, 0x14);
+        OpenResultPanelWindow_ov023_021d921c(arg0, *(int*)(arg0 + 4), 0x1a, 0x14);
         int var3 = *(unsigned char*)(arg0 + 0x11c) + 1;
         *(unsigned char*)(arg0 + 0x11c) = (unsigned char)var3;
         return var3;

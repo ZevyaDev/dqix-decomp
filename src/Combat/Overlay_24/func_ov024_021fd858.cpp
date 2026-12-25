@@ -2,31 +2,31 @@
 
 struct Struct_ov024_021fd858_2 {
     char unknown_0_[0x18];
-    unsigned int unknown_18_0_ : 5;
+    unsigned int addedEffect_18_0_ : 5;
     unsigned int unknown_18_5_ : 27;
 };
 
 class Struct_ov024_021fd858 {
 public:
     char unknown_0_[0x64c];
-    Struct_ov024_021fd858_2* unknown_64c_;
+    Struct_ov024_021fd858_2* pAction_64c_;
     char unknown_650_[0x665 - 0x650];
     unsigned char unknown_665_;
 };
 
 typedef void (Struct_ov024_021fd858::*Type_ov024_021fb490)();
 
-struct Struct_ov024_02200150 { char unknown_0_[8]; unsigned int unknown_8_; };
+struct Struct_ov024_02200150 { char unknown_0_[8]; unsigned int addedEffectTableInitFlags_8_; };
 extern Struct_ov024_02200150 gIsActionHandlerTableInitialized_ov024_02200150;
 extern Type_ov024_021fb490 data_ov024_021ffcec[23];
 extern const Type_ov024_021fb490 gNullMemberFunctionPointer_020e6d5c;
 
-// USA: func_ov024_021fd858
-extern "C" ARM void func_ov024_021fd858(Struct_ov024_021fd858* arg0) {
-    Struct_ov024_021fd858_2* var0 = arg0->unknown_64c_;
-    arg0->unknown_665_ |= 0x80;
-    unsigned int var1 = gIsActionHandlerTableInitialized_ov024_02200150.unknown_8_;
-    if (!(var1 & 1)) {
+// USA: EvaluateActionAddedEffect_ov024_021fd858
+extern "C" ARM void EvaluateActionAddedEffect_ov024_021fd858(Struct_ov024_021fd858* tacticAI) {
+    Struct_ov024_021fd858_2* action = tacticAI->pAction_64c_;
+    tacticAI->unknown_665_ |= 0x80;
+    unsigned int initFlags = gIsActionHandlerTableInitialized_ov024_02200150.addedEffectTableInitFlags_8_;
+    if (!(initFlags & 1)) {
         data_ov024_021ffcec[0] = gNullMemberFunctionPointer_020e6d5c;
         data_ov024_021ffcec[3] = gNullMemberFunctionPointer_020e6d5c;
         data_ov024_021ffcec[12] = gNullMemberFunctionPointer_020e6d5c;
@@ -38,10 +38,10 @@ extern "C" ARM void func_ov024_021fd858(Struct_ov024_021fd858* arg0) {
         data_ov024_021ffcec[18] = gNullMemberFunctionPointer_020e6d5c;
         data_ov024_021ffcec[21] = gNullMemberFunctionPointer_020e6d5c;
         data_ov024_021ffcec[22] = gNullMemberFunctionPointer_020e6d5c;
-        gIsActionHandlerTableInitialized_ov024_02200150.unknown_8_ = var1 | 1;
+        gIsActionHandlerTableInitialized_ov024_02200150.addedEffectTableInitFlags_8_ = initFlags | 1;
     }
-    unsigned int var2 = var0->unknown_18_0_;
-    if (var2 < 23 && data_ov024_021ffcec[var2] != 0) {
-        (arg0->*data_ov024_021ffcec[var2])();
+    unsigned int addedEffect = action->addedEffect_18_0_;
+    if (addedEffect < 23 && data_ov024_021ffcec[addedEffect] != 0) {
+        (tacticAI->*data_ov024_021ffcec[addedEffect])();
     }
 }

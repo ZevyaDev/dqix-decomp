@@ -45,7 +45,7 @@ extern "C" void *func_0202ae18();
 extern "C" void *func_0202ae24(void);
 extern "C" void StopLocalWireless_0202b0f4(void *wireless);
 extern "C" void ClearJoinRecord_ov017_02195748(unsigned char *gameResources);
-extern "C" void func_ov017_02192594(unsigned char* arg0);
+extern "C" void ClearPartyBattleIds_ov017_02192594(unsigned char* gameResources);
 extern "C" void StopNoticeQueue_020939fc(unsigned char *noticeQueue);
 struct Struct_0205e854;
 extern "C" void *func_0205e854(Struct_0205e854 *arg0);
@@ -96,7 +96,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
             SetFlags00((GameResources*)gameResources, 2);
             StopLocalWireless_0202b0f4(wireless);
             ClearJoinRecord_ov017_02195748(gameResources);
-            func_ov017_02192594(gameResources);
+            ClearPartyBattleIds_ov017_02192594(gameResources);
             StopNoticeQueue_020939fc((unsigned char *) noticeQueue);
             func_0205e854((Struct_0205e854 *) packetQueue);
             ClearFlags00((GameResources*)gameResources, 0x40);

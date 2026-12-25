@@ -26,7 +26,7 @@ extern "C" void ShowShopEquipComparison_ov003_021769ec(void *shop);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId, int hasCursorMark);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *menuLayout, int windowId, int palette);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2 *keyRepeat);
-extern "C" void func_ov003_021748c4(unsigned char *arg0);
+extern "C" void OpenShopItemInfoPanel_ov003_021748c4(unsigned char *shop);
 extern "C" void func_ov003_0217a14c(void *arg0);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910 *panel, int itemId);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void *shop);
@@ -46,10 +46,10 @@ extern "C" int UpdateKeyRepeat_02081f20(void *keyRepeat, int elapsedFrames);
 extern "C" unsigned short func_ov003_0217b200(void **arg0);
 extern "C" int GetEquipmentBagItemCount_0207c7a0(void *bag, int itemId, int category);
 extern "C" unsigned int func_ov003_02179e18(struct Struct_ov003_02179e18 *arg0);
-extern "C" int func_ov003_021782a0(struct MenuLayout_0207fdcc_2 *arg0);
+extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(struct MenuLayout_0207fdcc_2 *shop);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId);
-extern "C" void func_ov003_02176468(unsigned char *arg0);
-extern "C" int func_ov003_021764f4(unsigned char *arg0);
+extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char *shop);
+extern "C" int UpdateShopYesNoChoice_ov003_021764f4(unsigned char *shop);
 extern "C" void func_ov003_02175d78(char *arg0);
 extern "C" void func_ov003_02175df4(void *arg0);
 
@@ -87,7 +87,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2 *) (shop + REGIONAL_OFFSET(0x808, 0x88c)));
         *(void **) (shop + REGIONAL_OFFSET(0xf74, 0xff8))                 = 0;
         *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f) = 1;
-        func_ov003_021748c4(shop);
+        OpenShopItemInfoPanel_ov003_021748c4(shop);
         return;
     }
 
@@ -203,7 +203,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
             func_ov003_02177208((char *) shop);
             func_ov003_0217726c((char *) shop);
         }
-        int touchChoice = func_ov003_021782a0((struct MenuLayout_0207fdcc_2 *) shop);
+        int touchChoice = GetShopQuantityTouchChoice_ov003_021782a0((struct MenuLayout_0207fdcc_2 *) shop);
         if (g_keyManager.TestKeysPressed(0x401) != 0 || touchChoice == 1) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2 *) menuLayout, 0);
@@ -230,13 +230,13 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
     }
 
     if (step == 4) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f) = 5;
         return;
     }
 
     if (step == 5) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice == -1) goto fail5;
         if (choice != 1) return;
         *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x36)         = 0x10;
@@ -250,13 +250,13 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
     }
 
     if (step == 6) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3f) = 7;
         return;
     }
 
     if (step == 7) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice == -1) goto fail7;
         if (choice != 1) return;
         func_ov003_02175d78((char *) shop);

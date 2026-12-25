@@ -23,23 +23,23 @@ struct Struct_02000c9c_35 {
 
 struct Struct_ov000_02172720 {
     char unknown_0_[0x188];
-    char unknown_188_[0x8a4 - 0x188];
-    char unknown_8a4_[0x20];
-    char unknown_8c4_[0x20];
+    char windowManager_188_[0x8a4 - 0x188];
+    char firstBGLayer_8a4_[0x20];
+    char secondBGLayer_8c4_[0x20];
     char unknown_8e4_[0x90c - 0x8e4];
-    int unknown_90c_;
+    int loadTaskId_90c_;
     char unknown_910_[0x958 - 0x910];
-    Struct_02000c9c_35 unknown_958_[4];
-    SafeAllocator unknown_1a78_;
-    SafeAllocator unknown_1a8c_;
-    SafeAllocator unknown_1aa0_;
-    SafeAllocator unknown_1ab4_;
-    SafeAllocator unknown_1ac8_;
-    SafeAllocator unknown_1adc_;
+    Struct_02000c9c_35 panels_958_[4];
+    SafeAllocator spriteAllocator_1a78_;
+    SafeAllocator stringListAllocator_1a8c_;
+    SafeAllocator textWindowAllocator_1aa0_;
+    SafeAllocator bgLayerAllocator_1ab4_;
+    SafeAllocator itemTableAllocator_1ac8_;
+    SafeAllocator dropItemTableAllocator_1adc_;
     char unknown_1af0_[0x1af8 - 0x1af0];
-    SafeAllocator unknown_1af8_;
+    SafeAllocator allocator_1af8_;
     char unknown_1b0c_[0x1d72 + FLAG_SHIFT - (0x1b0c + ALLOC_SHIFT)];
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 
 struct Struct_ov000_02184288 {
@@ -51,59 +51,59 @@ extern struct Struct_ov000_02184288 data_ov000_02184288;
 
 extern "C" void func_ov000_02172850(Struct_ov000_02172720* arg0);
 
-// USA: func_ov000_02172720
-extern "C" ARM void func_ov000_02172720(Struct_ov000_02172720* arg0) {
-    if (arg0->unknown_90c_ >= 0) {
-        BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-        var0->RemoveTask(arg0->unknown_90c_);
-        arg0->unknown_90c_ = -1;
+// USA: UnloadBattleUI_ov000_02172720
+extern "C" ARM void UnloadBattleUI_ov000_02172720(Struct_ov000_02172720* battleUI) {
+    if (battleUI->loadTaskId_90c_ >= 0) {
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        backgroundLoader->RemoveTask(battleUI->loadTaskId_90c_);
+        battleUI->loadTaskId_90c_ = -1;
     }
-    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)arg0->unknown_188_);
-    ((BGLayer*)((struct BGLayer_02020cb8_3*)arg0->unknown_8c4_))->MaybeDestroy();
-    ((BGLayer*)((struct BGLayer_02020cb8_3*)arg0->unknown_8a4_))->MaybeDestroy();
+    ResetTextWindowManager_0205d048((struct TextWindowManager_0205d048*)battleUI->windowManager_188_);
+    ((BGLayer*)((struct BGLayer_02020cb8_3*)battleUI->secondBGLayer_8c4_))->MaybeDestroy();
+    ((BGLayer*)((struct BGLayer_02020cb8_3*)battleUI->firstBGLayer_8a4_))->MaybeDestroy();
 #if defined(jpn)
-    if (arg0->unknown_1aa0_.GetSignedAllocator() != 0) {
-        arg0->unknown_1aa0_.Destroy();
+    if (battleUI->textWindowAllocator_1aa0_.GetSignedAllocator() != 0) {
+        battleUI->textWindowAllocator_1aa0_.Destroy();
     }
-    if (arg0->unknown_1ab4_.GetSignedAllocator() != 0) {
-        arg0->unknown_1ab4_.Destroy();
+    if (battleUI->bgLayerAllocator_1ab4_.GetSignedAllocator() != 0) {
+        battleUI->bgLayerAllocator_1ab4_.Destroy();
     }
-    if (arg0->unknown_1ac8_.GetSignedAllocator() != 0) {
-        arg0->unknown_1ac8_.Destroy();
+    if (battleUI->itemTableAllocator_1ac8_.GetSignedAllocator() != 0) {
+        battleUI->itemTableAllocator_1ac8_.Destroy();
     }
-    if (arg0->unknown_1adc_.GetSignedAllocator() != 0) {
-        arg0->unknown_1adc_.Destroy();
+    if (battleUI->dropItemTableAllocator_1adc_.GetSignedAllocator() != 0) {
+        battleUI->dropItemTableAllocator_1adc_.Destroy();
     }
-    if (arg0->unknown_1af8_.GetSignedAllocator() != 0) {
-        arg0->unknown_1af8_.Destroy();
+    if (battleUI->allocator_1af8_.GetSignedAllocator() != 0) {
+        battleUI->allocator_1af8_.Destroy();
     }
-    if (arg0->unknown_1a78_.GetSignedAllocator() != 0) {
-        arg0->unknown_1a78_.Destroy();
+    if (battleUI->spriteAllocator_1a78_.GetSignedAllocator() != 0) {
+        battleUI->spriteAllocator_1a78_.Destroy();
     }
-    if (arg0->unknown_1a8c_.GetSignedAllocator() != 0) {
-        arg0->unknown_1a8c_.Destroy();
+    if (battleUI->stringListAllocator_1a8c_.GetSignedAllocator() != 0) {
+        battleUI->stringListAllocator_1a8c_.Destroy();
     }
 #else
-    SafeAllocator* var1[7] = {
-        &arg0->unknown_1aa0_,
-        &arg0->unknown_1ab4_,
-        &arg0->unknown_1ac8_,
-        &arg0->unknown_1adc_,
-        &arg0->unknown_1af8_,
-        &arg0->unknown_1a78_,
-        &arg0->unknown_1a8c_,
+    SafeAllocator* allocators[7] = {
+        &battleUI->textWindowAllocator_1aa0_,
+        &battleUI->bgLayerAllocator_1ab4_,
+        &battleUI->itemTableAllocator_1ac8_,
+        &battleUI->dropItemTableAllocator_1adc_,
+        &battleUI->allocator_1af8_,
+        &battleUI->spriteAllocator_1a78_,
+        &battleUI->stringListAllocator_1a8c_,
     };
-    for (int var2 = 0; var2 < 7; var2++) {
-        SafeAllocator* var3 = var1[var2];
-        if (var3->GetSignedAllocator() != 0) {
-            var3->Destroy();
+    for (int i = 0; i < 7; i++) {
+        SafeAllocator* allocator = allocators[i];
+        if (allocator->GetSignedAllocator() != 0) {
+            allocator->Destroy();
         }
     }
 #endif
-    for (int var4 = 0; var4 < 4; var4++) {
-        func_ov000_02170054(&arg0->unknown_958_[var4]);
+    for (int i = 0; i < 4; i++) {
+        func_ov000_02170054(&battleUI->panels_958_[i]);
     }
-    func_ov000_02172850(arg0);
-    arg0->unknown_1d72_ &= 0x40;
+    func_ov000_02172850(battleUI);
+    battleUI->flags_1d72_ &= 0x40;
     data_ov000_02184288.pBattleUI_8_ = 0;
 }

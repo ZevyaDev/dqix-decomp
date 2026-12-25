@@ -31,7 +31,7 @@ extern const char gWirelessReceiveBufferSizeLogFormat_ov031_0224c41c[];
 extern const char gWirelessSendBufferSizeLogFormat_ov031_0224c434[];
 extern const char gUnrecognizedConnectModeLogFormat_ov031_0224c47c[];
 extern "C" void func_020c9be0(void);
-extern "C" void func_ov031_02239368(int);
+extern "C" void SetWirelessState_ov031_02239368(int);
 extern "C" int func_ov031_02239404(void);
 extern "C" unsigned short func_020d4b58(void);
 
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov031_0223a0fc(int arg0, int arg1, int arg2) {
     if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessReceiveBufferSizeLogFormat_ov031_0224c41c, data_ov031_02290d18.unknown_4_->unknown_12a4_);
     if (data_ov031_02290d18.unknown_0_) data_ov031_02290d18.unknown_0_(0x8000000, gWirelessSendBufferSizeLogFormat_ov031_0224c434, data_ov031_02290d18.unknown_4_->unknown_12a0_);
     data_ov031_02290d18.unknown_4_->unknown_44_ = arg0;
-    func_ov031_02239368(3);
+    SetWirelessState_ov031_02239368(3);
     data_ov031_02290d18.unknown_4_->unknown_c_ = arg1;
     data_ov031_02290d18.unknown_4_->unknown_32_ = arg2;
     data_ov031_02290d18.unknown_4_->unknown_18_ = func_020d4b58();

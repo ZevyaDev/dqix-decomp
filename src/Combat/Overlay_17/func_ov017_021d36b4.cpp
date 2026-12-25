@@ -21,7 +21,7 @@ extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned 
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c1a4* wireless);
 extern "C" void SendPitfallEvent_ov017_021d360c(int eventKind, unsigned char diggerObjectIndex, int zoneIdOrObjectIndex, Vector3s pitPosition);
 extern "C" GameObject* FindFieldMonsterById_0200ffe0(GameState* gameState, int fieldMonsterId);
-extern "C" void func_02034044(unsigned char* arg0, int arg1);
+extern "C" void SetPitfallTime_02034044(unsigned char* object, int pitfallTime);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
             int var5 = 0;
             if (var3->obj3D_.unknown_4_ >= 0 && var3->obj3D_.unknown_4_ <= 3) var5 = 1;
             if (!var5) {
-                func_02034044((unsigned char*)var3, 5000);
+                SetPitfallTime_02034044((unsigned char*)var3, 5000);
                 if (var4 != 0) EnablePlayerControl_020397c0(var4);
             }
             var0->unknown_0_ = 0;
@@ -69,11 +69,11 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
             if (var6 >= 0 && var6 <= 3) var7 = 1;
             if (var7) {
                 if (var6 == GetOwnProtagonistObjectIndex_0202c1a4(arg4) && var4 != 0 && IsOnLadder_02039d7c((char*)var4) == 0) {
-                    func_02034044((unsigned char*)var3, 5000);
+                    SetPitfallTime_02034044((unsigned char*)var3, 5000);
                     if (var4 != 0) EnablePlayerControl_020397c0(var4);
                 }
             } else {
-                func_02034044((unsigned char*)var3, 5000);
+                SetPitfallTime_02034044((unsigned char*)var3, 5000);
                 if (var4 != 0) EnablePlayerControl_020397c0(var4);
             }
             var0->unknown_0_ = 0;

@@ -5,7 +5,7 @@ extern "C" int CreateSprite_ov031_0223be70(int isSubScreen, int spriteId, int is
 extern unsigned char gButtonBarButtonCounts_ov031_02248940[];
 extern unsigned char data_ov031_02248924[];
 extern void* gButtonBar_ov031_02250ba8;
-extern "C" void func_ov031_02222eb0(void*);
+extern "C" void SetButtonBarY_ov031_02222eb0(void*);
 extern "C" void func_ov031_02222f44(void*);
 extern "C" ARM void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_02222ce4(int arg0) {
 	((int*)gButtonBar_ov031_02250ba8)[2] = var8;
 	SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)((int*)gButtonBar_ov031_02250ba8)[2], var2 + 1, 1);
 
-	func_ov031_02222eb0((void*)0xc0);
+	SetButtonBarY_ov031_02222eb0((void*)0xc0);
 
 	void* var9 = AddTask_ov031_0223e218((void*)0, (void*)func_ov031_02222f44, (void*)0, 0x78);
 	((int*)gButtonBar_ov031_02250ba8)[3] = (int)var9;

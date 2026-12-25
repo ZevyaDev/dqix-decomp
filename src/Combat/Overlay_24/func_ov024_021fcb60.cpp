@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov024_021fc37c;
-extern "C" int func_ov024_021fc498(struct Struct_ov024_021fc37c* arg0);
+extern "C" int GetCoupDeGraceTurnsLeft_ov024_021fc498(struct Struct_ov024_021fc37c* member);
 
 extern "C" void func_ov024_021fb91c(void* arg0);
 
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov024_021fcb60(struct Struct_021fcb60* arg0) {
     if (arg0->unknown_6_ == 3) {
         arg0->unknown_124_ = 0.65f;
     }
-    if (!(func_ov024_021fc498(arg0->unknown_8_) > 2 && arg0->unknown_c_ > 2)) {
+    if (!(GetCoupDeGraceTurnsLeft_ov024_021fc498(arg0->unknown_8_) > 2 && arg0->unknown_c_ > 2)) {
         arg0->unknown_124_ += 0.2f;
     }
     func_ov024_021fb91c(arg0);

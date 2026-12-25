@@ -26,7 +26,7 @@ void CloseMenuLayoutWindows_0207fe44(void *);
 int IsSelectedVocationCurrent_ov003_02155f40(void *, int);
 int IsAbbeyCancelPressed_ov003_02155208(void *);
 void StartClosingVocationDisplay_ov003_02153874(void *);
-void func_ov003_02155580(void *, int);
+void OpenAbbeyYesNoWindow_ov003_02155580(void *, int);
 int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
 void *func_02053c6c(void *);
 void *GetVocationItemIds_ov003_02155e14(void *, int);
@@ -190,7 +190,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
             StartClosingVocationDisplay_ov003_02153874(vocationDisplay);
         }
     } else if (step == 2) {
-        func_ov003_02155580(abbey, 0);
+        OpenAbbeyYesNoWindow_ov003_02155580(abbey, 0);
         abbey->step_1f9_ = abbey->step_1f9_ + 1;
     } else if (step == 3) {
         int answer = UpdateAbbeyYesNoChoice_ov003_02155618(abbey);

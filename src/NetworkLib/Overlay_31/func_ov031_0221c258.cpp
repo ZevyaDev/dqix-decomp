@@ -17,7 +17,7 @@ extern "C" long long func_020cf990(int arg0, unsigned char* arg1);
 int Is64BitTimerInitialized();
 unsigned long long GetCurrentTimestamp(void);
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
-extern "C" unsigned long long func_ov031_0221be64(unsigned int arg0, unsigned int arg1, unsigned char arg2, unsigned int arg3);
+extern "C" unsigned long long MakeFallbackUserId_ov031_0221be64(unsigned int variationNumber, unsigned int macAddressLowBytes, unsigned char isOtherMACPrefix, unsigned int arg3);
 
 struct Struct_ov031_0221bfe8_2 { unsigned int unknown_0_; unsigned int unknown_4_; unsigned int unknown_8_; };
 
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov031_0221c258(Struct_ov031_0221bfe8* arg0) {
         inline_ov031_0221bfe8(&var4, 0);
         while (var4.unknown_0_ == 0 || arg0->unknown_12_ == (unsigned short)var4.unknown_0_) inline_ov031_0221bfe8(&var4, 0);
         arg0->unknown_12_ = (unsigned short)var4.unknown_0_;
-        arg0->unknown_8_ = func_ov031_0221be64(arg0->unknown_12_, var6, var5, 0);
+        arg0->unknown_8_ = MakeFallbackUserId_ov031_0221be64(arg0->unknown_12_, var6, var5, 0);
     }
     return 1;
 }

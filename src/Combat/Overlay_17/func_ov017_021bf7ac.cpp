@@ -38,7 +38,7 @@ extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" ItemData_02015ef4_4* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_ov017_0218d510(int arg0, void* arg1);
+extern "C" void StartMiniMedalEffectLoad_ov017_0218d510(int gameResources, void* allocator);
 extern "C" unsigned short GetItemGraphicNumber_020de234(struct ItemData_02015ef4_4* item, int gender);
 
 struct Struct_ov017_021d6ca4 {
@@ -110,7 +110,7 @@ extern "C" ARM int OpenLootContainer_ov017_021bf7ac(struct Struct_ov017_021bf7ac
                     task->effectAllocator_4c_.ResetAllocatorPointer();
                     task->effectAllocator_4c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x4000), 0x4000);
                     task->effectAllocator_4c_.Reset();
-                    func_ov017_0218d510((int)GetGameResources(), &task->effectAllocator_4c_);
+                    StartMiniMedalEffectLoad_ov017_0218d510((int)GetGameResources(), &task->effectAllocator_4c_);
                 } else {
                     char itemSpritePath[0x80];
                     sprintf(itemSpritePath, gItemSpritePathFormat_ov017_021d7ee8, (signed char)item->unknown_12_4_, GetItemGraphicNumber_020de234(item, 0));

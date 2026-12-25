@@ -113,7 +113,7 @@ extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
 extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
 extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
-extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
+extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void func_ov023_021fc71c(void* arg0, int arg1, int arg2);
 extern "C" char* GetFollowCamera_020100f8(char* gameState);
@@ -155,7 +155,7 @@ extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, 
         CreateCharacterModelAllocators_ov023_021e4f64(&arg0->unknown_20_[var4], &var1->unknown_4_);
         InitCharacterModelTextureArenas_ov023_021e4fd8(&arg0->unknown_20_[var4]);
         SetCharacterModelItemTable_ov023_021e6198(&arg0->unknown_20_[var4], var2);
-        func_ov023_021e6150(&arg0->unknown_20_[var4], 1);
+        SetCharacterModelFemaleStandDisabled_ov023_021e6150(&arg0->unknown_20_[var4], 1);
     }
     ((TextureArena*)(var3))->Save();
 

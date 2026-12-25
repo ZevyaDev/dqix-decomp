@@ -35,7 +35,7 @@ func_ov014_021873a0 kind:function(arm,size=0xb0) addr:0x021873a0
 func_ov014_02187450 kind:function(arm,size=0x38) addr:0x02187450
 func_ov014_02187488 kind:function(arm,size=0x70) addr:0x02187488
 CountDefeatedMonsterListItems_ov014_021874f8 kind:function(arm,size=0x28) addr:0x021874f8
-func_ov014_02187520 kind:function(arm,size=0x48) addr:0x02187520
+GetDefeatedMonsterListPageIndex_ov014_02187520 kind:function(arm,size=0x48) addr:0x02187520
 LoadDefeatedMonsterListMenu_ov014_02187568 kind:function(arm,size=0x5d0) addr:0x02187568
 func_ov014_02187b38 kind:function(arm,size=0xcc) addr:0x02187b38
 func_ov014_02187c04 kind:function(arm,size=0x1b4) addr:0x02187c04
@@ -58,13 +58,13 @@ ResetMonsterHauntsLoad_ov014_02188d10 kind:function(arm,size=0x38) addr:0x02188d
 func_ov014_02188d48 kind:function(arm,size=0x4a8) addr:0x02188d48
 func_ov014_021891f0 kind:function(arm,size=0x54) addr:0x021891f0
 func_ov014_02189244 kind:function(arm,size=0x90) addr:0x02189244
-func_ov014_021892d4 kind:function(arm,size=0x78) addr:0x021892d4
+BinarySearchMonsterHaunts_ov014_021892d4 kind:function(arm,size=0x78) addr:0x021892d4
 func_ov014_0218934c kind:function(arm,size=0x34) addr:0x0218934c
 func_ov014_02189380 kind:function(arm,size=0x18) addr:0x02189380
 func_ov014_02189398 kind:function(arm,size=0x2c) addr:0x02189398
 func_ov014_021893c4 kind:function(arm,size=0x20) addr:0x021893c4
 func_ov014_021893e4 kind:function(arm,size=0x28) addr:0x021893e4
-func_ov014_0218940c kind:function(arm,size=0x24) addr:0x0218940c
+GetMonsterHaunt_ov014_0218940c kind:function(arm,size=0x24) addr:0x0218940c
 func_ov014_02189430 kind:function(arm,size=0x38) addr:0x02189430
 gButtonIconElementIds_ov014_02189478 kind:data(any) addr:0x02189478
 data_ov014_02189480 kind:data(any) addr:0x02189480

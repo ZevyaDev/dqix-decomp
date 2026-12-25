@@ -21,7 +21,7 @@ struct Struct_ov031_02290ca0_3 {
 
 extern struct Struct_ov031_02290ca0_3 gConnectionSettingsPage_ov031_02290ca0;
 
-extern "C" int func_ov031_0222f188(void);
+extern "C" int ChooseTouchedConnectionSettingsItem_ov031_0222f188(void);
 extern "C" ARM int AreKeysPressed_ov031_0223d354(int keys);
 extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int keys);
 extern "C" ARM int AreKeysReleased_ov031_0223d3d4(int keys);
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 	if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ != 0 || gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_45_ != 0) {
 		return;
 	}
-	if (func_ov031_0222f188() != 0) {
+	if (ChooseTouchedConnectionSettingsItem_ov031_0222f188() != 0) {
 		return;
 	}
 	if (AreKeysPressed_ov031_0223d354(1) != 0) {

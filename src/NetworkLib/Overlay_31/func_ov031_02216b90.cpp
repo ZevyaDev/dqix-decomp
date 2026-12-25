@@ -33,7 +33,7 @@ struct Struct_02111304_6 {
 
 struct ProcessorContext;
 int GetContextPriority(ProcessorContext*);
-extern "C" int func_ov031_02217c00(void* arg0, Struct_ov031_02249b54* arg1);
+extern "C" int InitializeHTTPRequest_ov031_02217c00(void* request, Struct_ov031_02249b54* requestSettings);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(void* credentials);
 extern "C" int func_ov031_022173f4(void* arg0, void* arg1, void* arg2);
 extern "C" int AddConnectionAndContentLengthHeaders_ov031_02217d1c(void* request);
@@ -54,9 +54,9 @@ extern "C" ARM int func_ov031_02216b90(int arg0) {
     data_ov031_02249b54.pAllocate_c_ = gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_120c_;
     data_ov031_02249b54.pFree_10_ = gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1210_;
 #if defined(jpn)
-    if (func_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, ((__typeof__(&data_ov031_02249b54))0x0224A754)) != 0) {
+    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, ((__typeof__(&data_ov031_02249b54))0x0224A754)) != 0) {
 #else
-    if (func_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, ((__typeof__(&data_ov031_02249b54))0x02249B54)) != 0) {
+    if (InitializeHTTPRequest_ov031_02217c00(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_, ((__typeof__(&data_ov031_02249b54))0x02249B54)) != 0) {
 #endif
         return 4;
     }

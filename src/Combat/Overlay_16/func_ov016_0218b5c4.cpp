@@ -80,7 +80,7 @@ extern "C" void InitMovieList_ov016_0218e00c(Struct_ov016_0218b5c4_3* list);
 struct Struct_ov016_0218b5c4_4;
 extern "C" void LoadMovieList_ov016_0218e098(Struct_ov016_0218b5c4_4*, int);
 extern "C" void InitTextMenu_02029568(Struct_ov016_0218b5c4_8* menu);
-extern "C" void func_020294cc(void* arg0, const char* arg1);
+extern "C" void SetTextMenuEntryText_020294cc(void* entry, const char* text);
 extern "C" int GetMovieEntryCount_ov016_0218e174(int*);
 extern "C" void InitTextMenuEntry_0202949c(char*);
 struct Struct_ov016_0218b5c4_5;
@@ -183,7 +183,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
     InitMovieList_ov016_0218e00c(&list);
     LoadMovieList_ov016_0218e098((Struct_ov016_0218b5c4_4*)&list, (int)allocator);
     InitTextMenu_02029568(&allocator->movieMenu_14_);
-    func_020294cc(&allocator->movieMenu_14_, data_ov016_0219cfc0);
+    SetTextMenuEntryText_020294cc(&allocator->movieMenu_14_, data_ov016_0219cfc0);
     Struct_ov016_0218b5c4_7* menuEntries = (Struct_ov016_0218b5c4_7*)allocator->allocator_0_.Allocate(GetMovieEntryCount_ov016_0218e174((int*)&list) * sizeof(Struct_ov016_0218b5c4_7));
     if (menuEntries != 0) {
         for (unsigned int i = 0; i < GetMovieEntryCount_ov016_0218e174((int*)&list); i++) {
@@ -191,7 +191,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
             Struct_ov016_0218b5c4_2* rowEntry = GetMovieEntryByIndex_ov016_0218e14c((Struct_ov016_0218b5c4_5**)&list, i);
             if (rowEntry != 0) {
                 sprintf(entryText, data_ov016_0219cfc6, rowEntry->id_0_, rowEntry->pName_4_);
-                func_020294cc(&menuEntries[i], entryText);
+                SetTextMenuEntryText_020294cc(&menuEntries[i], entryText);
                 AddTextMenuEntry_0202a944((Struct_0202a944_2*)&allocator->movieMenu_14_, (Struct_0202a944*)&menuEntries[i]);
             }
         }

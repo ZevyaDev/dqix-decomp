@@ -6,9 +6,9 @@ struct Struct_ov031_022493b8_2 { unsigned short unknown_0_, unknown_2_, unknown_
 extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_022489c4_2*, Struct_ov031_022489c4_2*, Struct_ov031_022493b8_2*);
 extern "C" int IsTouchReleaseInRect_ov031_0223d5ac(Struct_ov031_022493b8_2*);
 extern "C" void func_ov031_02224f20(int);
-extern "C" void func_ov031_0222506c(void);
-extern "C" void func_ov031_022247bc(void);
-extern "C" void func_ov031_022247ec(void);
+extern "C" void PlaceKeyboardCursor_ov031_0222506c(void);
+extern "C" void ToggleKeyboardCapsLock_ov031_022247bc(void);
+extern "C" void ToggleKeyboardShift_ov031_022247ec(void);
 
 struct Struct_ov031_022244d4 {
     unsigned char unknown_0_[0x11c];
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov031_022244d4(void) {
                 func_ov031_02224f20(0);
             }
             gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = var1;
-            func_ov031_0222506c();
+            PlaceKeyboardCursor_ov031_0222506c();
             return;
         }
     }
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov031_022244d4(void) {
                 func_ov031_02224f20(0);
             }
             gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = var1 + 47;
-            func_ov031_0222506c();
+            PlaceKeyboardCursor_ov031_0222506c();
             return;
         }
     }
@@ -78,22 +78,22 @@ extern "C" ARM void func_ov031_022244d4(void) {
             if (var6->touchedKeyIndex_11e_ != var1 + 51) return;
             var6->keyCode_11c_ = data_ov031_022489b8[var1];
             gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = var1 + 51;
-            func_ov031_0222506c();
+            PlaceKeyboardCursor_ov031_0222506c();
             return;
         }
     }
     MakeTouchRect_ov031_0223cb34(&gKeyboardSpecialKeyPositions_ov031_022489e4, &data_ov031_022489f4, &var0);
     if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
         if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != 47) return;
-        func_ov031_022247bc();
+        ToggleKeyboardCapsLock_ov031_022247bc();
         gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = 47;
-        func_ov031_0222506c();
+        PlaceKeyboardCursor_ov031_0222506c();
         return;
     }
     MakeTouchRect_ov031_0223cb34(&data_ov031_022489e8, &data_ov031_022489f8, &var0);
     if (!IsTouchReleaseInRect_ov031_0223d5ac(&var0)) return;
     if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != 48) return;
-    func_ov031_022247ec();
+    ToggleKeyboardShift_ov031_022247ec();
     gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = 48;
-    func_ov031_0222506c();
+    PlaceKeyboardCursor_ov031_0222506c();
 }

@@ -3,89 +3,89 @@
 
 struct Struct_ov031_0221474c_2 {
     unsigned char unknown_0_[0x40];
-    unsigned char unknown_40_[0x20];
-    unsigned char unknown_60_[0x20];
+    unsigned char ssid_40_[0x20];
+    unsigned char secondSSID_60_[0x20];
     unsigned char unknown_80_[0x67];
-    unsigned char unknown_e7_;
+    unsigned char setupMethod_e7_;
     unsigned char unknown_e8_[0x18];
 };
 
 struct Struct_ov031_0221474c {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char ssidIndex_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    unsigned char unknown_4_[0x20];
+    unsigned char ssidLength_3_;
+    unsigned char ssid_4_[0x20];
 };
 
 struct Struct_ov031_0221474c_3 {
-    Struct_ov031_0221474c_2 unknown_0_[3];
-    Struct_ov031_0221474c unknown_300_[1];
+    Struct_ov031_0221474c_2 savedSettings_0_[3];
+    Struct_ov031_0221474c listedSSIDs_300_[1];
     unsigned char unknown_324_[0x9e8];
-    unsigned char unknown_d0c_0_ : 4;
+    unsigned char connectionFilter_d0c_0_ : 4;
 };
 
-// USA: func_ov031_0221474c
-extern "C" ARM int func_ov031_0221474c(Struct_ov031_0221474c_3* arg0) {
-    int var0;
-    unsigned char var1 = 0;
-    Struct_ov031_0221474c_2* var2 = arg0->unknown_0_;
-    var0 = 0;
-    Struct_ov031_0221474c* var3 = arg0->unknown_300_;
+// USA: ListSavedConnectionSSIDs_ov031_0221474c
+extern "C" ARM int ListSavedConnectionSSIDs_ov031_0221474c(Struct_ov031_0221474c_3* connectionData) {
+    int connectionIndex;
+    unsigned char ssidCount = 0;
+    Struct_ov031_0221474c_2* connectionSettings = connectionData->savedSettings_0_;
+    connectionIndex = 0;
+    Struct_ov031_0221474c* listedSSID = connectionData->listedSSIDs_300_;
 
     do {
-        unsigned int var4 = arg0->unknown_d0c_0_;
-        if (var4 == 0 || var4 == (unsigned int)(var0 + 1)) {
-            if (var2->unknown_e7_ != 0xff) {
-                unsigned char var5 = 0;
-                bool var6;
+        unsigned int connectionFilter = connectionData->connectionFilter_d0c_0_;
+        if (connectionFilter == 0 || connectionFilter == (unsigned int)(connectionIndex + 1)) {
+            if (connectionSettings->setupMethod_e7_ != 0xff) {
+                unsigned char firstSSIDLength = 0;
+                bool hasFirstSSID;
                 do {
-                    unsigned char var7 = var2->unknown_40_[var5];
-                    if (var7 == 0) {
+                    unsigned char firstSSIDCharacter = connectionSettings->ssid_40_[firstSSIDLength];
+                    if (firstSSIDCharacter == 0) {
                         break;
                     }
-                    var3->unknown_4_[var5] = var7;
-                    var5++;
-                } while (var5 < 0x20);
-                if (var5 != 0) {
-                    var3->unknown_3_ = var5;
-                    var3->unknown_1_ = var0;
-                    var6 = true;
+                    listedSSID->ssid_4_[firstSSIDLength] = firstSSIDCharacter;
+                    firstSSIDLength++;
+                } while (firstSSIDLength < 0x20);
+                if (firstSSIDLength != 0) {
+                    listedSSID->ssidLength_3_ = firstSSIDLength;
+                    listedSSID->ssidIndex_1_ = connectionIndex;
+                    hasFirstSSID = true;
                 } else {
-                    var6 = false;
+                    hasFirstSSID = false;
                 }
-                if (var6) {
-                    var1++;
-                    var3++;
+                if (hasFirstSSID) {
+                    ssidCount++;
+                    listedSSID++;
                 }
 
-                if (var2->unknown_e7_ == 1) {
-                    unsigned char var8 = 0;
-                    bool var9;
+                if (connectionSettings->setupMethod_e7_ == 1) {
+                    unsigned char secondSSIDLength = 0;
+                    bool hasSecondSSID;
                     do {
-                        unsigned char var10 = var2->unknown_60_[var8];
-                        if (var10 == 0) {
+                        unsigned char secondSSIDCharacter = connectionSettings->secondSSID_60_[secondSSIDLength];
+                        if (secondSSIDCharacter == 0) {
                             break;
                         }
-                        var3->unknown_4_[var8] = var10;
-                        var8++;
-                    } while (var8 < 0x20);
-                    if (var8 == 0) {
-                        var9 = false;
+                        listedSSID->ssid_4_[secondSSIDLength] = secondSSIDCharacter;
+                        secondSSIDLength++;
+                    } while (secondSSIDLength < 0x20);
+                    if (secondSSIDLength == 0) {
+                        hasSecondSSID = false;
                     } else {
-                        var3->unknown_3_ = var8;
-                        var3->unknown_1_ = var0 + 3;
-                        var9 = true;
+                        listedSSID->ssidLength_3_ = secondSSIDLength;
+                        listedSSID->ssidIndex_1_ = connectionIndex + 3;
+                        hasSecondSSID = true;
                     }
-                    if (var9) {
-                        var1++;
-                        var3++;
+                    if (hasSecondSSID) {
+                        ssidCount++;
+                        listedSSID++;
                     }
                 }
             }
         }
-        var0++;
-        var2++;
-    } while (var0 < 3);
-    return var1;
+        connectionIndex++;
+        connectionSettings++;
+    } while (connectionIndex < 3);
+    return ssidCount;
 }

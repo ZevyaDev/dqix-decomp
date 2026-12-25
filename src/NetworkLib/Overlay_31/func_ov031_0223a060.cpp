@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_02239368(int arg0);
+extern "C" void SetWirelessState_ov031_02239368(int wirelessState);
 extern "C" ARM void SetWirelessError_ov031_022393e4(int errorCode);
 extern "C" ARM int func_ov031_0223a0ac(short* arg0);
 extern "C" int StartWirelessDriver_020d4f7c(int wirelessDriver, int callback, int dmaChannel);
@@ -10,12 +10,12 @@ extern struct Struct_ov031_02290d18_22 data_ov031_02290d18;
 
 // USA: func_ov031_0223a060
 extern "C" ARM int func_ov031_0223a060(void) {
-	func_ov031_02239368(3);
+	SetWirelessState_ov031_02239368(3);
 	int var0 = StartWirelessDriver_020d4f7c((int)((char*)data_ov031_02290d18.pWirelessSession_4_ + 0x80), (int)func_ov031_0223a0ac, 2);
 	if (var0 == 2) {
 		return 1;
 	}
 	SetWirelessError_ov031_022393e4(var0);
-	func_ov031_02239368(0xa);
+	SetWirelessState_ov031_02239368(0xa);
 	return 0;
 }

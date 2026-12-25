@@ -3,9 +3,9 @@
 #include "Resource/GameResources.h"
 
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_021bf490(void*);
+extern "C" void ReleaseLootContainerTask_ov017_021bf490(void*);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov017_0218d5ac(void* arg0);
+extern "C" void UpdateMiniMedalEffectLoad_ov017_0218d5ac(void* gameResources);
 
 typedef int (*Type_ov017_021bf534)(void*);
 struct Struct_ov017_021d6cc4 { Type_ov017_021bf534 unknown_0_[9]; };
@@ -29,7 +29,7 @@ extern "C" ARM void func_ov017_021bf534(struct Struct_ov017_021bf534* arg0) {
     GameObject* var1 = var0->GetUnknownGameObject();
     GameResources* var2 = GetGameResources();
     if (var2) {
-        func_ov017_0218d5ac(var2);
+        UpdateMiniMedalEffectLoad_ov017_0218d5ac(var2);
     }
 
     Struct_ov017_021d6cc4 var3 = gLootContainerStepHandlers_ov017_021d6cc4;
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov017_021bf534(struct Struct_ov017_021bf534* arg0) {
         if (var1) {
             EnablePlayerControl_020397c0(var1);
         }
-        func_ov017_021bf490(arg0);
+        ReleaseLootContainerTask_ov017_021bf490(arg0);
         arg0->unknown_1_ = 1;
         *(int*)((char*)GetMessageWindow_020421a0() + Enum_ov017_021bf534_728) = 0;
     }

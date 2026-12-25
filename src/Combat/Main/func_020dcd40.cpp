@@ -18,7 +18,7 @@ extern "C" int func_02086e9c(Struct_02086e9c* arg0);
 extern "C" Struct_02086e50* func_02086e50(Struct_02086e50* arg0, int arg1);
 extern "C" void* FindPartyMemberDataByIndex_020108f0(void* gameState, int memberIndex);
 extern "C" char* FindFreePartyMemberData_02010954(char* gameState);
-extern "C" void func_02086380(unsigned char* arg0);
+extern "C" void ResetSavedMenuSelections_02086380(unsigned char* memberData);
 extern "C" void BuildPartyMemberData_02082d6c(void* memberData, void* pattyMember);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
@@ -66,7 +66,7 @@ extern "C" ARM int AddJoiningPattyMembers_020dcd40() {
             memberData = FindFreePartyMemberData_02010954((char*)gameState);
         }
         *(short*)((char*)memberData + 0x568) = memberIndex;
-        func_02086380((unsigned char*)memberData);
+        ResetSavedMenuSelections_02086380((unsigned char*)memberData);
         BuildPartyMemberData_02082d6c(memberData, pattyMember);
         CreatePartyMemberObject_ov017_0218f064(gameResources, memberIndex, 0x1000, 1, 0);
         GameObject* companion = GetCompanionByIndex_0200ff58(gameState, memberIndex);

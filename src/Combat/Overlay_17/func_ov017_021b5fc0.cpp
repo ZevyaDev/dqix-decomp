@@ -3,7 +3,7 @@
 #include "Resource/GameResources.h"
 
 extern "C" void EndPotOrBarrelLoot_ov017_021b5a30(unsigned char* task);
-extern "C" void func_ov017_021b6090(unsigned char* arg0);
+extern "C" void DrawPotOrBarrelLootSprite_ov017_021b6090(unsigned char* task);
 extern "C" void CancelFontLoad_02094ab0(int loader);
 extern "C" int GetFontLoader_02094a00(void);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov017_021b5fc0(unsigned char* arg0) {
         return 6;
     }
 
-    func_ov017_021b6090(arg0);
+    DrawPotOrBarrelLootSprite_ov017_021b6090(arg0);
     char* var4 = (char*)GetMessageWindow_020421a0();
     unsigned char var5 = arg0[0x16];
     if (var1 < var5) {

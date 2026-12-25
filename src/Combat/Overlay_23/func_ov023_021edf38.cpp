@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-struct Struct_ov023_021edc08_5 { unsigned int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov023_021edc08_5 { unsigned int pSingularText_0_, pPluralText_4_, grammar_8_; };
 
-// USA: func_ov023_021edf38
-extern "C" ARM void func_ov023_021edf38(void* arg0, struct Struct_ov023_021edc08_5* arg1) {
-	struct Struct_ov023_021edc08_5* var0 = (struct Struct_ov023_021edc08_5*)((char*)arg0 + 0x0);
-	var0->unknown_0_ = arg1->unknown_0_;
-	var0->unknown_4_ = arg1->unknown_4_;
-	var0->unknown_8_ = arg1->unknown_8_;
+// USA: AssignNoun_ov023_021edf38
+extern "C" ARM void AssignNoun_ov023_021edf38(void* noun, struct Struct_ov023_021edc08_5* source) {
+	struct Struct_ov023_021edc08_5* destination = (struct Struct_ov023_021edc08_5*)((char*)noun + 0x0);
+	destination->pSingularText_0_ = source->pSingularText_0_;
+	destination->pPluralText_4_ = source->pPluralText_4_;
+	destination->grammar_8_ = source->grammar_8_;
 }

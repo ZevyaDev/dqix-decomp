@@ -121,7 +121,7 @@ extern "C" Struct_ov017_02196430_3* GetZone3D_02012fe4(void);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438** queue);
-extern "C" int func_02053cdc(int* arg0);
+extern "C" int IsPartyMemberRaised_02053cdc(int* partyMember);
 extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" int func_02039760(void* arg0);
 extern "C" int GetFieldMonsterSize_02077a20(Struct_02077788_2* monster);
@@ -186,7 +186,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
     if (activeZone == NULL) {
         return 2;
     }
-    if (func_02053cdc((int*)currentLeader)) {
+    if (IsPartyMemberRaised_02053cdc((int*)currentLeader)) {
         return 2;
     }
     if (currentLeader->memberFlags_18c_ & 1) {

@@ -99,8 +99,8 @@ extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
 extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215e69c_3* menu, int isAlchemiracle);
 extern "C" void func_ov006_0215fe34(Struct_ov006_0215e69c_3* arg0, void* arg1);
 extern "C" int func_ov006_0215fecc(Struct_ov006_0215e69c_3* arg0);
-extern "C" void func_ov006_02159db0(Struct_ov006_0215e69c_3* arg0);
-extern "C" int func_ov006_02159e50(Struct_ov006_0215e69c_3* arg0);
+extern "C" void OpenKrakPotYesNoWindow_ov006_02159db0(Struct_ov006_0215e69c_3* menu);
+extern "C" int UpdateKrakPotYesNoChoice_ov006_02159e50(Struct_ov006_0215e69c_3* menu);
 void* GetBTRandom(void);
 struct Random;
 unsigned int NextRandomMax(Random*, int);
@@ -226,10 +226,10 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
             menu->step_390_++;
         }
     } else if (menu->step_390_ == 6) {
-        func_ov006_02159db0(menu);
+        OpenKrakPotYesNoWindow_ov006_02159db0(menu);
         menu->step_390_++;
     } else if (menu->step_390_ == 7) {
-        int choice = func_ov006_02159e50(menu);
+        int choice = UpdateKrakPotYesNoChoice_ov006_02159e50(menu);
         if (choice != -1) {
             if (choice == 1) {
                 unsigned char page;

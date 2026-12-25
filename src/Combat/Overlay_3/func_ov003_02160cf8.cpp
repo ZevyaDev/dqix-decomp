@@ -29,7 +29,7 @@ enum { Enum_ov003_02160cf8_1128 = 0x468 };
 
 extern "C" void* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_ov003_02161438(void* arg0);
+extern "C" void ShowPattyMenuMemberInfo_ov003_02161438(void* pattyMenu);
 
 struct Struct_ov003_02160cf8_2 {
 	void* unknown_0_;
@@ -72,7 +72,7 @@ extern "C" ARM int func_ov003_02160cf8(struct Struct_ov003_02160cf8* arg0) {
 		}
 	} else if (arg0->unknown_4a8_ == 2) {
 		if (UpdateMemberInfoPanelLoad_ov003_0216759c(arg0->unknown_318_) != 0) {
-			func_ov003_02161438(arg0);
+			ShowPattyMenuMemberInfo_ov003_02161438(arg0);
 			arg0->unknown_4a8_++;
 		}
 	} else if (arg0->unknown_4a8_ == 3) {

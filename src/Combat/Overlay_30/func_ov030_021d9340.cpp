@@ -18,7 +18,7 @@ extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" void func_02020554(void* arg0);
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 struct BGLayer_02020cb8;
-extern "C" void func_ov017_0218b664(char* arg0);
+extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char* gameResources);
 struct Struct_02046958;
 extern "C" void ResetQueue_02046958(Struct_02046958*);
 extern "C" void ResetEquipMenuTask_ov017_021a124c(void* task);
@@ -187,7 +187,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     *(int*)(resourcesBase + R(0x34e8, (0x3000 + 0x6f8))) = 0;
     *(int*)(resourcesBase + R(0x41dc, (0x4000 + 0x48c))) = 0;
     resourcesBase[R(0x41e0, (0x4000 + 0x490))] = 0;
-    func_ov017_0218b664((char*)resourcesBase);
+    ResetTriggerAreaReplies_ov017_0218b664((char*)resourcesBase);
 
     *(signed char*)(resourcesBase + R(0x4196, (0x4000 + 0x446))) = -1;
     for (int i = 0; i < 4; i++) {

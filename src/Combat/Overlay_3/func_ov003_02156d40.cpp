@@ -11,7 +11,7 @@ int IsAbbeyMemberCursed_ov003_02155f88(void *, int);
 void CloseMenuLayoutWindows_0207fe44(void *);
 void *GetParty_02010828(void *);
 int IsAbbeyCancelPressed_ov003_02155208(void *);
-void func_ov003_02155580(void *, int);
+void OpenAbbeyYesNoWindow_ov003_02155580(void *, int);
 int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
 int func_ov003_02155fc0(void *, int);
 void func_ov003_02158334(void *);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
     struct Struct_ov003_02156d40_2 *var1   = (struct Struct_ov003_02156d40_2 *) GetParty_02010828(var0);
     struct Struct_ov003_02156d40 *var2 = (struct Struct_ov003_02156d40 *) arg0->pMenuLayout_18_;
     if (arg0->step_1f9_ == 0) {
-        func_ov003_02155580(arg0, 0);
+        OpenAbbeyYesNoWindow_ov003_02155580(arg0, 0);
         arg0->step_1f9_ = arg0->step_1f9_ + 1;
         return;
     }

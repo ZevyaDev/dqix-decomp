@@ -4,16 +4,16 @@
 
 extern "C" void* AppendActorPositionCommand_ov001_02159f14(void*);
 
-// USA: func_ov001_0215a364
-extern "C" ARM void func_ov001_0215a364(void* arg0, Struct_ov001_02158efc arg1, int arg2, int arg3, const char* arg4) {
-    void* var0 = AppendActorPositionCommand_ov001_02159f14(arg0);
-    if (var0 != NULL) {
-        *(int*)var0 = 2;
-        memcpy((char*)var0 + 4, &arg1, 0xc);
-        *(int*)((char*)var0 + 0x10) = arg2;
-        *(int*)((char*)var0 + 0x14) = arg3;
-        if (arg4 != NULL) {
-            strcpy((char*)var0 + 0x1c, arg4);
+// USA: QueueActorMoveCommand_ov001_0215a364
+extern "C" ARM void QueueActorMoveCommand_ov001_0215a364(void* actorState, Struct_ov001_02158efc destination, int duration, int heightMode, const char* endAnimationName) {
+    void* command = AppendActorPositionCommand_ov001_02159f14(actorState);
+    if (command != NULL) {
+        *(int*)command = 2;
+        memcpy((char*)command + 4, &destination, 0xc);
+        *(int*)((char*)command + 0x10) = duration;
+        *(int*)((char*)command + 0x14) = heightMode;
+        if (endAnimationName != NULL) {
+            strcpy((char*)command + 0x1c, endAnimationName);
         }
     }
 }

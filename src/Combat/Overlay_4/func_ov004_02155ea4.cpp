@@ -3,8 +3,8 @@
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
-extern "C" int func_ov004_02155090(void);
-extern "C" int func_ov004_02155104(void);
+extern "C" int CountCollectedItems_ov004_02155090(void);
+extern "C" int CountCollectedImportantItems_ov004_02155104(void);
 
 extern char* gItemListCompletion_ov004_021707c4;
 
@@ -44,12 +44,12 @@ extern "C" ARM int func_ov004_02155ea4(void* arg0) {
         if (var1) var1->inline_ov004_02155ea4_48(0);
     }
 
-    if (func_ov004_02155090() == 0) {
+    if (CountCollectedItems_ov004_02155090() == 0) {
         Struct_ov004_02155ea4* var2 = (Struct_ov004_02155ea4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x1b);
         if (var2) var2->inline_ov004_02155ea4_48(0);
     }
 
-    if (func_ov004_02155104() == 0) {
+    if (CountCollectedImportantItems_ov004_02155104() == 0) {
         Struct_ov004_02155ea4* var3 = (Struct_ov004_02155ea4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x1c);
         if (var3) var3->inline_ov004_02155ea4_48(0);
     }

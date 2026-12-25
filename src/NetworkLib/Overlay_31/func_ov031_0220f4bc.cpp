@@ -4,13 +4,13 @@
 bool IsContextInactive(ProcessorContext* context);
 extern void* gDataTransferWorker_ov031_0224e580;
 
-extern "C" void func_ov031_0220f518(int);
+extern "C" void QueueDataTransferRequest_ov031_0220f518(int);
 extern "C" void func_ov031_0220f558(void);
 
 // USA: func_ov031_0220f4bc
 extern "C" ARM int func_ov031_0220f4bc(void) {
     if (gDataTransferWorker_ov031_0224e580 == NULL) return 1;
-    func_ov031_0220f518(0);
+    QueueDataTransferRequest_ov031_0220f518(0);
     if (!IsContextInactive((ProcessorContext*)((char*)gDataTransferWorker_ov031_0224e580 + 0x34))) {
         func_ov031_0220f558();
         return 0;

@@ -2,8 +2,8 @@
 
 extern "C" int func_ov001_021641e0(void* arg0, int arg1, int arg2, int arg3);
 
-// USA: func_ov001_02164248
-extern "C" ARM int func_ov001_02164248(void* arg0, int arg1, int arg2, int arg3, int arg4) {
-	if (arg1 < 0 || arg1 >= 0x20) return 0;
-	return func_ov001_021641e0((char*)arg0 + arg1 * 0x10, arg2, arg3, arg4);
+// USA: SetEventObjectSlotNPC_ov001_02164248
+extern "C" ARM int SetEventObjectSlotNPC_ov001_02164248(void* eventObjectSlots, int actorIndex, int objectType, int objectIndex, int npc) {
+	if (actorIndex < 0 || actorIndex >= 0x20) return 0;
+	return func_ov001_021641e0((char*)eventObjectSlots + actorIndex * 0x10, objectType, objectIndex, npc);
 }

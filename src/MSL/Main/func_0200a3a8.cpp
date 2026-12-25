@@ -13,7 +13,7 @@ union Struct_020026b4 {
 
 extern "C" double func_02008da4(double arg0, double arg1);
 extern "C" double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo);
-extern "C" double func_020095a4(double arg0, double arg1);
+extern "C" double RaiseToPower_020095a4(double base, double exponent);
 extern "C" void func_020098fc(Struct_020026b4* arg0, const char* arg1, short arg2);
 extern "C" int func_02009d1c(const Struct_020026b4* arg0, const Struct_020026b4* arg1);
 extern "C" int func_02009dfc(const Struct_020026b4* arg0, const Struct_020026b4* arg1);
@@ -98,9 +98,9 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
         }
 
         if (remainingExponent < 0) {
-            result /= func_020095a4(5.0, -remainingExponent);
+            result /= RaiseToPower_020095a4(5.0, -remainingExponent);
         } else {
-            result *= func_020095a4(5.0, remainingExponent);
+            result *= RaiseToPower_020095a4(5.0, remainingExponent);
         }
 
         result = MultiplyByPowerOfTwo_020091d8(result, remainingExponent);

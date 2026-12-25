@@ -2,16 +2,16 @@
 #include "NitroSDK/ProcessorContext.h"
 
 extern "C" int func_ov031_0220a540(void* arg0);
-extern "C" int func_ov031_022032a4(void* arg0);
+extern "C" int EstablishTCPConnection_ov031_022032a4(void* connection);
 
-// USA: func_ov031_02203358
-extern "C" ARM int func_ov031_02203358(void) {
-	void* var0 = *(void**)((char*)gContextScheduler_02111304.activeContext + 0xa4);
-	if (var0) {
-		if (*((unsigned char*)var0 + 9) != 0) {
-			return func_ov031_0220a540(var0);
+// USA: EstablishActiveConnection_ov031_02203358
+extern "C" ARM int EstablishActiveConnection_ov031_02203358(void) {
+	void* connection = *(void**)((char*)gContextScheduler_02111304.activeContext + 0xa4);
+	if (connection) {
+		if (*((unsigned char*)connection + 9) != 0) {
+			return func_ov031_0220a540(connection);
 		}
-		return func_ov031_022032a4(var0);
+		return EstablishTCPConnection_ov031_022032a4(connection);
 	}
 	return 1;
 }

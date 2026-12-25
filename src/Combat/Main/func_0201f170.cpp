@@ -6,16 +6,16 @@ struct Struct_0201f170 {
 };
 
 struct Struct_0201ec00 {
-    struct Struct_0201f170* unknown_0_;
-    int unknown_4_;
+    struct Struct_0201f170* pResourceRecords_0_;
+    int resourceRecordCount_4_;
 };
 
-// USA: func_0201f170
-extern "C" ARM struct Struct_0201f170* func_0201f170(struct Struct_0201ec00* arg0, int arg1) {
-    int var0;
-    for (var0 = 0; var0 < arg0->unknown_4_; var0++) {
-        if (arg1 == arg0->unknown_0_[var0].unknown_0_) {
-            return &arg0->unknown_0_[var0];
+// USA: FindBMDJResourceRecord_0201f170
+extern "C" ARM struct Struct_0201f170* FindBMDJResourceRecord_0201f170(struct Struct_0201ec00* bmdjData, int recordId) {
+    int i;
+    for (i = 0; i < bmdjData->resourceRecordCount_4_; i++) {
+        if (recordId == bmdjData->pResourceRecords_0_[i].unknown_0_) {
+            return &bmdjData->pResourceRecords_0_[i];
         }
     }
     return 0;

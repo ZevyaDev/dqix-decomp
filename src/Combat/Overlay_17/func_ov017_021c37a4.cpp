@@ -144,7 +144,7 @@ extern "C" int GetLocalWirelessState_0202ba00(int* wireless);
 extern "C" void AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void ClearPitfallZoneIdAndPositions_02012084(unsigned char* gameState);
-extern "C" void func_02011af0(void* arg0);
+extern "C" void ResetRealmOfTheMightyFlags_02011af0(void* gameState);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
 extern "C" void func_020d84e0(void);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
@@ -185,14 +185,14 @@ extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" Struct_ov017_021c37a4_4* GetZone3D_02012fe4(void);
 extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" void ResetFollowCameraAngle_020a2718(char* camera);
-extern "C" void func_020e3004(Struct_020e3004* arg0);
-extern "C" void func_020e358c(Struct_020e358c* arg0);
+extern "C" void ResetWirelessLockTable_020e3004(Struct_020e3004* lockTable);
+extern "C" void ResetJoinLock_020e358c(Struct_020e358c* joinLock);
 extern "C" void ResetEventSyncTable_020e3814(EventSyncEntry_020e3814* entry);
 extern "C" int GetMusicVolume_0209c3ac(char* manager);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void UpdateSound_020bbd9c(void);
-extern "C" int func_0209c6bc(void* arg0);
+extern "C" int IsMusicPlaying_0209c6bc(void* manager);
 extern "C" void ResetMusic_0209c20c(Struct_02109bf4_3* manager);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" Struct_ov017_021c37a4_5* GetMessageWindow_020421a0(void);
@@ -239,7 +239,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
 #endif
         memcpy(nameBuffer, baseStats, strlen(baseStats));
         ClearPitfallZoneIdAndPositions_02012084((unsigned char*)gameState);
-        func_02011af0(gameState);
+        ResetRealmOfTheMightyFlags_02011af0(gameState);
         RemoveFromQueue_02046a8c(gameResources->unknown_ptr_array_36fc[0], gameResources->unknown_ptr_array_3afc[0x14]);
     }
 
@@ -401,8 +401,8 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     gameResources->unknown_42e2_ = 0;
     ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
     ResetFollowCameraAngle_020a2718((char*)camera);
-    func_020e3004((Struct_020e3004*)lockTable);
-    func_020e358c((Struct_020e358c*)joinLock);
+    ResetWirelessLockTable_020e3004((Struct_020e3004*)lockTable);
+    ResetJoinLock_020e358c((Struct_020e358c*)joinLock);
     ResetEventSyncTable_020e3814((EventSyncEntry_020e3814*)eventSyncTable);
     zone->isVisitedMarkingSuppressed_2820_ = 1;
 
@@ -412,7 +412,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
         UpdateSound_020bbd9c();
     }
     gMusicManager_02109bf4.musicFlags_c8_ &= ~4;
-    if (!func_0209c6bc(&gMusicManager_02109bf4)) {
+    if (!IsMusicPlaying_0209c6bc(&gMusicManager_02109bf4)) {
         ResetMusic_0209c20c((Struct_02109bf4_3*)&gMusicManager_02109bf4);
     }
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)globalFlags, 0x800);

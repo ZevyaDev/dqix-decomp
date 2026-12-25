@@ -106,7 +106,7 @@ extern "C" int HasVisitedZone_0201bb78(struct Zone3D_0201bb78* zone, unsigned in
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" void GetAlchemyRecipeStates_020ac2d4(int, short* recipeIds, void* states, int count);
-extern "C" int func_0206e384(unsigned char* arg0);
+extern "C" int GetUnlockedPartyTrickMask_0206e384(unsigned char* flagManager);
 extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" unsigned int func_ov023_021db564(char* arg0);
 extern "C" void func_ov023_021dbb20(struct Struct_ov023_021db634_7* arg0, struct Struct_ov023_021db634_7* arg1);
@@ -216,7 +216,7 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
             else if (codeLetter == 'b')
             {
                 void* trickFlagManager = func_0205ec34();
-                int partyTrickMask = func_0206e384((unsigned char*)trickFlagManager);
+                int partyTrickMask = GetUnlockedPartyTrickMask_0206e384((unsigned char*)trickFlagManager);
                 if (!((1 << (GetPartyTrickByListId_0206e3d4((int)trickFlagManager, 0x17) - 1)) & (partyTrickMask << 0x10)))
                     continue;
                 place.kind_4_ = 3;

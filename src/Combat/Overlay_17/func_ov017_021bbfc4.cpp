@@ -132,7 +132,7 @@ extern "C" void SetStorySubStep_020107dc(char*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
 extern "C" void SendFlagManagerChange_ov017_021d0924(int, int, int, unsigned short);
-extern "C" void func_ov017_021bc6e0(Struct_ov017_021bbfc4_5*, int, int);
+extern "C" void SendEventTaskEvent_ov017_021bc6e0(Struct_ov017_021bbfc4_5*, int, int);
 extern "C" int GetMusicVolume_0209c3ac(char*);
 extern "C" void SetMusicVolume_0209c2e0(void*, int, int);
 void SetMainBrightness(GameResources*, int, int);
@@ -278,7 +278,7 @@ extern "C" ARM int UpdateEventEntryState_ov017_021bbfc4(Struct_ov017_021bbfc4_5*
         eventTask->isFinished_1_ = 1;
         return eventTask->state_a_;
     }
-    if (IsLocalWirelessOn_0202b7d8(wireless) && eventTask->eventEntry_c_.isSentToGuests_6_ && eventTask->starterMemberIndex_116_ < 0 && IsNotLocalWirelessGuest_0202c508(wireless)) func_ov017_021bc6e0(eventTask, -1, eventTask->flags_50_);
+    if (IsLocalWirelessOn_0202b7d8(wireless) && eventTask->eventEntry_c_.isSentToGuests_6_ && eventTask->starterMemberIndex_116_ < 0 && IsNotLocalWirelessGuest_0202c508(wireless)) SendEventTaskEvent_ov017_021bc6e0(eventTask, -1, eventTask->flags_50_);
     eventTask->savedMusicVolume_94_ = GetMusicVolume_0209c3ac(gMusicManager_02109bf4);
     if (eventTask->eventEntry_c_.unknown_4_ == 3) SetMusicVolume_0209c2e0(gMusicManager_02109bf4, 0, 0);
     if (((eventTask->flags_50_ & 1) || (eventTask->flags_50_ & 4)) && !eventTask->isChainedEvent_fd_) {

@@ -12,7 +12,7 @@ struct Struct_0201a300_6 {
 };
 
 struct Struct_02027d94;
-extern "C" void func_02027d94(struct Struct_02027d94* arg0);
+extern "C" void ResetNodeGraphNode_02027d94(struct Struct_02027d94* node);
 
 // USA: func_020286fc
 extern "C" ARM void func_020286fc(struct Struct_0201a300_6* arg0, SafeAllocator* arg1, int arg2) {
@@ -24,6 +24,6 @@ extern "C" ARM void func_020286fc(struct Struct_0201a300_6* arg0, SafeAllocator*
     }
     arg0->unknown_0_ = arg2;
     for (var0 = 0; var0 < arg0->unknown_0_; var0++) {
-        func_02027d94((struct Struct_02027d94*)(arg0->unknown_4_ + var0));
+        ResetNodeGraphNode_02027d94((struct Struct_02027d94*)(arg0->unknown_4_ + var0));
     }
 }

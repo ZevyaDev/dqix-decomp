@@ -9,7 +9,7 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsign
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" void func_02083c48(void* arg0, int arg1, int arg2);
+extern "C" void EndHidingFromMonsters_02083c48(void* memberData, int isSentToOtherConsoles, int isAppearanceFlagCleared);
 
 // USA: func_ov000_021674f4
 extern "C" ARM void func_ov000_021674f4(unsigned char* arg0, int arg1) {
@@ -30,6 +30,6 @@ extern "C" ARM void func_ov000_021674f4(unsigned char* arg0, int arg1) {
         if (!var4) continue;
         int var5 = func_02053c6c((unsigned char*)var4);
         int var6 = IsInParty_02086ef0(var1, var3);
-        func_02083c48((void*)var5, var6, 1);
+        EndHidingFromMonsters_02083c48((void*)var5, var6, 1);
     }
 }

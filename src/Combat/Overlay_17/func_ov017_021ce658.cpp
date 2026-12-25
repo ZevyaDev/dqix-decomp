@@ -14,7 +14,7 @@ struct Struct_ov017_021ce658 {
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int func_02053c6c(unsigned char* gameObject);
-extern "C" void func_020e3b8c(char* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned char arg7);
+extern "C" void QueueVocationLevelTask_020e3b8c(char* gameResources, int memberIndex, int level, int vocation, int isSentToOtherConsoles, int flags, int experience, unsigned char isFullRestore);
 
 // USA: func_ov017_021ce658
 extern "C" ARM void func_ov017_021ce658(void* arg0, struct Struct_ov017_021ce658* arg1, GameState* arg2, char* arg3) {
@@ -36,8 +36,8 @@ extern "C" ARM void func_ov017_021ce658(void* arg0, struct Struct_ov017_021ce658
 	if (var4 < 0) return;
 
 	if (var4 == 0) {
-		func_020e3b8c(arg3, var0, var5, var3, 0, 0, 0, arg1->unknown_6_);
+		QueueVocationLevelTask_020e3b8c(arg3, var0, var5, var3, 0, 0, 0, arg1->unknown_6_);
 	} else {
-		func_020e3b8c(arg3, var0, var4, var3, 0, 0, 0, arg1->unknown_6_);
+		QueueVocationLevelTask_020e3b8c(arg3, var0, var4, var3, 0, 0, 0, arg1->unknown_6_);
 	}
 }

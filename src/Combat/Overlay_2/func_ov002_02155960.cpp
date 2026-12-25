@@ -102,7 +102,7 @@ extern "C" void SavePartyTrickSlots_ov002_0215aa14(char*);
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" void SetTextWindowVisible_0205def8(Struct_ov002_02155960_3*, int, int);
 extern "C" void SetTextWindowPalette_0205deb4(Struct_ov002_02155960_2*, int, int);
-extern "C" void func_ov002_0215bba8(Struct_ov002_02155960_7*);
+extern "C" void RefreshMenuWindowText_ov002_0215bba8(Struct_ov002_02155960_7*);
 extern unsigned int data_ov002_0216d3a8;
 extern Type_ov002_02155960 gNullMemberFunctionPointer_020e6d5c;
 extern Type_ov002_02155960 gFieldMenuWindowUpdateMethods_ov002_0216cd74[RG(44, 47)];
@@ -213,6 +213,6 @@ extern "C" ARM int UpdateFieldMenu_ov002_02155960(Struct_ov002_02155960_7* menu,
     }
     SetTextWindowPalette_0205deb4((Struct_ov002_02155960_2*)&menu->windowManager_ec8_, RG(0x29, 0x2c), 0);
     SetTextWindowPalette_0205deb4((Struct_ov002_02155960_2*)&menu->windowManager_ec8_, RG(0x28, 0x2b), 0);
-    func_ov002_0215bba8(menu);
+    RefreshMenuWindowText_ov002_0215bba8(menu);
     return 0;
 }

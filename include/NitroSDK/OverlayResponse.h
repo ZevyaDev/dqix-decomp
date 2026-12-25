@@ -11,14 +11,14 @@ struct Struct_ov031_0221d7e0 {
 struct Struct_ov031_0221d3b0 {
     unsigned short unknown_0_;
     unsigned short unknown_2_[2];
-    unsigned short unknown_6_;
+    unsigned short messageType_6_;
     unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
-    unsigned char unknown_e_;
+    unsigned short bodyLength_a_;
+    unsigned short packetFlags_c_;
+    unsigned char checksum_e_;
     unsigned char unknown_f_;
-    Struct_ov031_0221d7e0 unknown_10_;
-    Struct_ov031_0221d7e0* inline_ov031_0221c5ac() { return &unknown_10_; }
+    Struct_ov031_0221d7e0 messageId_10_;
+    Struct_ov031_0221d7e0* inline_ov031_0221c5ac() { return &messageId_10_; }
 };
 
 struct Struct_ov031_0221d450 {

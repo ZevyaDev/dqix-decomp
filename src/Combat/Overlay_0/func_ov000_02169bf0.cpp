@@ -6,7 +6,7 @@
 struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 
 struct Struct_ov000_02169a40;
-extern "C" void func_ov000_02169a40(struct Struct_ov000_02169a40* arg0);
+extern "C" void ClearBACTEntry_ov000_02169a40(struct Struct_ov000_02169a40* entry);
 
 struct Struct_ov000_02169bf0 {
     unsigned short* unknown_0_;
@@ -25,7 +25,7 @@ extern struct Struct_ov000_02184264_3 gBACTParseState_ov000_02184264;
 // USA: func_ov000_02169bf0
 extern "C" ARM int func_ov000_02169bf0(struct Struct_0201c1c8* arg0, int arg1) {
     struct Struct_ov000_02169bf0* var0 = (struct Struct_ov000_02169bf0*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x10);
-    func_ov000_02169a40((struct Struct_ov000_02169a40*)var0);
+    ClearBACTEntry_ov000_02169a40((struct Struct_ov000_02169a40*)var0);
     var0->unknown_4_ = arg1;
     if (var0->unknown_4_ != 0) {
         unsigned short var1[0x20];

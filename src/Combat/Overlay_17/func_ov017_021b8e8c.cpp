@@ -112,7 +112,7 @@ extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" int FindNPCIndexById_0203dfdc(void* npcManager, int id);
 extern "C" int func_02040a90(struct Struct_02040a90* arg0);
 extern "C" int GetNPCData_02040528(int* npc);
-extern "C" void func_0203cedc(struct Struct_0203ca24* arg0, int arg1, int arg2);
+extern "C" void SetNPCSpriteTalkAnimation_0203cedc(struct Struct_0203ca24* sprite, int isPlaying, int isReturning);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" int GetStoryStep_020107d0(char* gameState);
 extern "C" Struct_0203d028_12* func_0209854c(struct Struct_0203d028_12* arg0, int arg1);
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         char* npcData = (char*)GetNPCData_02040528((int*)npc);
         if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
             npc->pSprite_14_ != NULL) {
-            func_0203cedc(npc->pSprite_14_, 1, 0);
+            SetNPCSpriteTalkAnimation_0203cedc(npc->pSprite_14_, 1, 0);
         }
         int storyChapter = GetStoryChapter_0201079c((char*)gameState);
         char areaCode[0xc];
@@ -437,7 +437,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         char* npcData = (char*)GetNPCData_02040528((int*)npc);
         if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
             npc->pSprite_14_ != NULL) {
-            func_0203cedc(npc->pSprite_14_, 1, 1);
+            SetNPCSpriteTalkAnimation_0203cedc(npc->pSprite_14_, 1, 1);
         }
         talkTask->step_11c_ = 6;
         break;

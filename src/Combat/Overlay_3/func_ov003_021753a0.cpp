@@ -50,7 +50,7 @@ extern "C" ARM int func_ov003_021753a0(char* arg0, int arg1, int arg2, int arg3)
 
     int var6 = ((struct Struct_ov003_021753a0*)var4)->unknown_c_7_;
     unsigned char var7 = gEquipStatComparisonIndices_ov003_0217fac8[var6];
-    func_020dd9b4(&var5, var7, (void*)arg2, (void*)arg3);
+    GetComparedEquipStat_020dd9b4(&var5, var7, (void*)arg2, (void*)arg3);
 
     switch (var7) {
     case 3:

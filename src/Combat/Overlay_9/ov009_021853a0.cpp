@@ -630,7 +630,7 @@ struct Struct_ov005_0215840c_4 {
 };
 
 struct Struct_ov009_0218a9bc {
-    signed char unknown_0_[10];
+    signed char offsets_0_[10];
 };
 
 struct Struct_ov009_02187b34_4 {
@@ -747,10 +747,10 @@ extern "C" void UpdateCamera_0202e0a4(void* camera);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
-extern "C" int func_ov009_02188b14(void* arg0, int arg1, int arg2);
+extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void func_ov023_021e5e68(void*, int, int);
-extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
+extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
 extern "C" void LoadKeyList_ov003_0215e6f8(void* keyList, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
@@ -1274,30 +1274,30 @@ extern "C" ARM void func_ov009_02184c30(void* arg0) {
     *(volatile unsigned int*)0x04000448 = 1;
 }
 
-extern "C" ARM void func_ov009_02184ca4(unsigned char* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    BuildCompanionCreationStepBG_ov009_02184e58((Struct_ov009_02184e58_2*)arg0);
-    signed char var1 = var0->step_c58_;
-    if (var1 == 0 || var1 == 12)
+extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
+    BuildCompanionCreationStepBG_ov009_02184e58((Struct_ov009_02184e58_2*)menu);
+    signed char step = companionCreationMenu->step_c58_;
+    if (step == 0 || step == 12)
         return;
-    if (var0->flags_d9c_ & 0x80)
+    if (companionCreationMenu->flags_d9c_ & 0x80)
         return;
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&var0->windowManagers_1f8_[0]);
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&var0->windowManagers_1f8_[1]);
-    if (var0->flags_d9c_ & 0x1000) {
-        ((BGLayer*)(&var0->bgLayers_158_[0]))->UploadIndexBuffer((const void*)((int)0));
-        var0->flags_d9c_ &= ~0x1000;
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&companionCreationMenu->windowManagers_1f8_[0]);
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&companionCreationMenu->windowManagers_1f8_[1]);
+    if (companionCreationMenu->flags_d9c_ & 0x1000) {
+        ((BGLayer*)(&companionCreationMenu->bgLayers_158_[0]))->UploadIndexBuffer((const void*)((int)0));
+        companionCreationMenu->flags_d9c_ &= ~0x1000;
     }
-    if (var0->flags_d9c_ & 0x2000) {
-        ((BGLayer*)(&var0->bgLayers_158_[3]))->UploadIndexBuffer((const void*)((int)0));
-        if (var0->step_c58_ == 8 || var0->step_c58_ == 9)
-            ((BGLayer*)(&var0->bgLayers_158_[2]))->UploadIndexBuffer((const void*)((int)0));
-        var0->flags_d9c_ &= ~0x2000;
+    if (companionCreationMenu->flags_d9c_ & 0x2000) {
+        ((BGLayer*)(&companionCreationMenu->bgLayers_158_[3]))->UploadIndexBuffer((const void*)((int)0));
+        if (companionCreationMenu->step_c58_ == 8 || companionCreationMenu->step_c58_ == 9)
+            ((BGLayer*)(&companionCreationMenu->bgLayers_158_[2]))->UploadIndexBuffer((const void*)((int)0));
+        companionCreationMenu->flags_d9c_ &= ~0x2000;
     }
-    func_ov023_021d9a6c((char*)arg0);
-    func_ov023_021d9d34((char*)arg0);
-    func_ov023_021d9e60((char*)arg0);
-    func_ov023_021da1dc(arg0);
+    func_ov023_021d9a6c((char*)menu);
+    func_ov023_021d9d34((char*)menu);
+    func_ov023_021d9e60((char*)menu);
+    func_ov023_021da1dc(menu);
 }
 
 extern "C" ARM void func_ov009_02184d70(void* arg0) {
@@ -1638,8 +1638,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
             appearance->hairColor_15_0_ = hairColor;
         }
         func_ov009_02188bf8((unsigned char*)menu, menu->unknown_da4_[menu->unknown_da3_], &appearance->widthScale_18_, &appearance->heightScale_1a_);
-        short faceItemId = func_ov009_02188b14(menu, 5, menu->unknown_da6_[menu->unknown_da3_]) + 0x233c;
-        short hairstyleItemId = func_ov009_02188b14(menu, 3, menu->unknown_dac_[menu->unknown_da3_]) + 0x2328;
+        short faceItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 5, menu->unknown_da6_[menu->unknown_da3_]) + 0x233c;
+        short hairstyleItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 3, menu->unknown_dac_[menu->unknown_da3_]) + 0x2328;
         equippedItems = data_ov009_0218ba1c;
         equippedItems.itemIds_0_[2] = faceItemId;
         equippedItems.itemIds_0_[3] = hairstyleItemId;
@@ -1650,8 +1650,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
 
         if (menu->unknown_da2_ != 0)
         {
-            func_ov023_021e6150(menu->unknown_7f0_[0], 1);
-            func_ov023_021e6150(menu->unknown_7f0_[1], 1);
+            SetCharacterModelFemaleStandDisabled_ov023_021e6150(menu->unknown_7f0_[0], 1);
+            SetCharacterModelFemaleStandDisabled_ov023_021e6150(menu->unknown_7f0_[1], 1);
             switch (menu->unknown_da2_)
             {
             case 1:
@@ -2814,13 +2814,13 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     }
     else if (step == 5)
     {
-        appearance->equippedItems_0_[2] = func_ov009_02188b14(menu, 5, pickIndex) + 0x233c;
+        appearance->equippedItems_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 5, pickIndex) + 0x233c;
         ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 2);
         menu->flags_d9c_ |= 2;
     }
     else if (step == 3)
     {
-        appearance->equippedItems_0_[3] = func_ov009_02188b14(menu, 3, pickIndex) + 0x2328;
+        appearance->equippedItems_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 3, pickIndex) + 0x2328;
         ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 3);
         ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 4);
         menu->flags_d9c_ |= 2;
@@ -2843,35 +2843,35 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     }
 }
 
-extern "C" ARM int func_ov009_02188b14(void* arg0, int arg1, int arg2) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    Struct_ov009_0218a9bc var1 = *(Struct_ov009_0218a9bc*)data_ov009_0218b998;
-    if (arg1 == 5) {
-        if (var0->gender_da3_) {
-            var1.unknown_0_[0] = 1;
-            var1.unknown_0_[1] = 0;
+extern "C" ARM int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
+    Struct_ov009_0218a9bc itemOffsets = *(Struct_ov009_0218a9bc*)data_ov009_0218b998;
+    if (step == 5) {
+        if (companionCreationMenu->gender_da3_) {
+            itemOffsets.offsets_0_[0] = 1;
+            itemOffsets.offsets_0_[1] = 0;
         } else {
-            var1.unknown_0_[0] = 4;
-            var1.unknown_0_[1] = 0;
-            var1.unknown_0_[2] = 1;
-            var1.unknown_0_[3] = 2;
-            var1.unknown_0_[4] = 3;
+            itemOffsets.offsets_0_[0] = 4;
+            itemOffsets.offsets_0_[1] = 0;
+            itemOffsets.offsets_0_[2] = 1;
+            itemOffsets.offsets_0_[3] = 2;
+            itemOffsets.offsets_0_[4] = 3;
         }
-        return var1.unknown_0_[arg2];
+        return itemOffsets.offsets_0_[pickIndex];
     }
-    if (arg1 == 3) {
-        if (var0->gender_da3_) {
-            var1.unknown_0_[0] = 6;
-            var1.unknown_0_[1] = 0;
-            var1.unknown_0_[2] = 1;
-            var1.unknown_0_[3] = 2;
-            var1.unknown_0_[4] = 3;
-            var1.unknown_0_[5] = 4;
-            var1.unknown_0_[6] = 5;
+    if (step == 3) {
+        if (companionCreationMenu->gender_da3_) {
+            itemOffsets.offsets_0_[0] = 6;
+            itemOffsets.offsets_0_[1] = 0;
+            itemOffsets.offsets_0_[2] = 1;
+            itemOffsets.offsets_0_[3] = 2;
+            itemOffsets.offsets_0_[4] = 3;
+            itemOffsets.offsets_0_[5] = 4;
+            itemOffsets.offsets_0_[6] = 5;
         }
-        return var1.unknown_0_[arg2];
+        return itemOffsets.offsets_0_[pickIndex];
     }
-    return arg2;
+    return pickIndex;
 }
 
 extern "C" ARM void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3) {
@@ -3230,8 +3230,8 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
             var11->unknown_14_4_ = var13;
             unsigned char var14 = inline_ov009_02188ee8_3(arg0);
             var11->unknown_15_0_ = var14;
-            var11->unknown_0_[2] = func_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
-            var11->unknown_0_[3] = func_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
+            var11->unknown_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
+            var11->unknown_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
         }
         if (!var4) SetCursorRectToItem_ov009_02188e70(arg0, var1);
         arg0->flags_d9c_ |= 0x6100;

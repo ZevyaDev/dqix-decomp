@@ -17,13 +17,13 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void*, int);
 extern "C" int MoveMenuCursorToSelection_ov023_021f98e0(void*, void*);
 
-// USA: func_ov004_0216b338
-extern "C" ARM int func_ov004_0216b338(void* arg0, int arg1, int arg2) {
-    void* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var0) return (int)var0;
-    int var1 = func_ov024_021f6f10(var0);
-    if (var1 != 7) return var1;
-    if (!var0) return var1;
-    SetMenuGridCursorRow_ov023_021f9ba8(var0, (unsigned short)arg2);
-    return MoveMenuCursorToSelection_ov023_021f98e0(var0, arg0);
+// USA: MoveMenuCursorToGridRow_ov004_0216b338
+extern "C" ARM int MoveMenuCursorToGridRow_ov004_0216b338(void* menu, int gridId, int row) {
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), gridId);
+    if (!grid) return (int)grid;
+    int type = func_ov024_021f6f10(grid);
+    if (type != 7) return type;
+    if (!grid) return type;
+    SetMenuGridCursorRow_ov023_021f9ba8(grid, (unsigned short)row);
+    return MoveMenuCursorToSelection_ov023_021f98e0(grid, menu);
 }

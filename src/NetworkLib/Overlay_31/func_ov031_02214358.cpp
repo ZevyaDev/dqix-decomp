@@ -10,12 +10,12 @@ extern "C" int func_ov031_022143ec(void);
 extern "C" int func_ov031_022143f4(struct Struct_ov031_02214358* arg0);
 extern "C" void* func_ov031_022134f0(void);
 
-// USA: func_ov031_02214358
-extern "C" ARM int func_ov031_02214358(void) {
-	char* var0 = GetWifiConnectionBuffer_ov031_022133f8(1);
-	int var1 = (int)func_ov031_022134f0();
-	if (var1 < 4) return func_ov031_022143a8(var1);
-	if (var1 < 5) return func_ov031_022143ec();
-	if (var1 == 5) return func_ov031_022143f4((struct Struct_ov031_02214358*)var0);
-	return func_ov031_02214410(var0);
+// USA: GetWifiConnectionErrorCode_ov031_02214358
+extern "C" ARM int GetWifiConnectionErrorCode_ov031_02214358(void) {
+	char* connectionControl = GetWifiConnectionBuffer_ov031_022133f8(1);
+	int failureReason = (int)func_ov031_022134f0();
+	if (failureReason < 4) return func_ov031_022143a8(failureReason);
+	if (failureReason < 5) return func_ov031_022143ec();
+	if (failureReason == 5) return func_ov031_022143f4((struct Struct_ov031_02214358*)connectionControl);
+	return func_ov031_02214410(connectionControl);
 }

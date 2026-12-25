@@ -42,7 +42,7 @@ extern "C" void GetZone3D_02012fe4();
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2*, int, int, int);
 extern "C" void* GetArrowSprites_ov017_0218d268(void*);
 extern "C" int GetCameraYaw_0202e7f0(void*);
-extern "C" int func_020968c4(Struct_02038138*);
+extern "C" int GetTouchDragDirectionAngle_020968c4(Struct_02038138*);
 int fix32ReduceAngle0To2Pi(int);
 int fix32SignedAngleDistance(int, int);
 extern "C" int IsTouchDragged_020968d0(Struct_020968d0*, int*);
@@ -99,7 +99,7 @@ extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
             int var6 = gDPadHeadingTable_020e9118[arg0->unknown_1a0_ - 8];
             var2 = var6 + GetCameraYaw_0202e7f0(var0);
         } else if (var5->isTouchActive_224_) {
-            var2 = func_020968c4((Struct_02038138*)var5);
+            var2 = GetTouchDragDirectionAngle_020968c4((Struct_02038138*)var5);
         }
         int var7 = arg0->unknown_54_;
         var2 = fix32ReduceAngle0To2Pi(var2);

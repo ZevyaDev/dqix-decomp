@@ -18,9 +18,9 @@ typedef __typeof__((char*)0 - (char*)0) Type_02003418_2;
 #define FORMAT_ARGUMENT02003418(ap, type) (*(type*)((ap += FORMAT_FOURBYTE_ALIGN02003418(sizeof(type))) - FORMAT_FOURBYTE_ALIGN02003418(sizeof(type))))
 typedef int (*Type_02003418_3)(void*, const char*, unsigned int);
 extern "C" const char* func_02001bdc(const char*, Type_02003418*, Struct_02003418*);
-extern "C" char* func_0200216c(int, char*, Struct_02003418);
+extern "C" char* FormatInteger_0200216c(int, char*, Struct_02003418);
 extern "C" char* func_020023b8(long long, char*, Struct_02003418);
-extern "C" char* func_02002cb4(double, char*, Struct_02003418);
+extern "C" char* FormatDoubleInDecimal_02002cb4(double, char*, Struct_02003418);
 extern "C" char* func_020026b4(double, char*, Struct_02003418);
 extern "C" int func_020019c8(char*, const unsigned short*, unsigned int);
 extern const unsigned short gEmptyWideString_020eef28[];
@@ -68,7 +68,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
                 var6 = func_020023b8(var4, var3 + sizeof(var3), var2);
                 if (var6 == 0) goto invalid;
             } else {
-                var6 = func_0200216c(var8, var3 + sizeof(var3), var2);
+                var6 = FormatInteger_0200216c(var8, var3 + sizeof(var3), var2);
                 if (var6 == 0) goto invalid;
             }
             var9 = var3 + sizeof(var3) - 1 - var6;
@@ -88,7 +88,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
                 var6 = func_020023b8(var4, var3 + sizeof(var3), var2);
                 if (var6 == 0) goto invalid;
             } else {
-                var6 = func_0200216c(var8, var3 + sizeof(var3), var2);
+                var6 = FormatInteger_0200216c(var8, var3 + sizeof(var3), var2);
                 if (var6 == 0) goto invalid;
             }
             var9 = var3 + sizeof(var3) - 1 - var6;
@@ -100,7 +100,7 @@ extern "C" ARM int func_02003418(Type_02003418_3 arg0, void* arg1, const char* a
             } else {
                 var13 = FORMAT_ARGUMENT02003418(arg3, double);
             }
-            var6 = func_02002cb4(var13, var3 + sizeof(var3), var2);
+            var6 = FormatDoubleInDecimal_02002cb4(var13, var3 + sizeof(var3), var2);
             if (var6 == 0) goto invalid;
             var9 = var3 + sizeof(var3) - 1 - var6;
             break;

@@ -10,7 +10,7 @@ struct Struct_020534ac_2;
 struct Struct_020534ac;
 
 
-extern "C" void func_ov023_021fd120(void* arg0, void* arg1, void* arg2, unsigned int arg3);
+extern "C" void LoadMenuObjectModel_ov023_021fd120(void* object, void* menu, void* fileData, unsigned int fileSize);
 
 struct Struct_ov023_021fd03c {
     char unknown_0_[0x10];
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov023_021fd03c(struct Struct_ov023_021fd03c* arg0, void
     void* var4;
     unsigned int var5;
     if (GetFileInNarc((void*)var2, arg0->unknown_10_, (const void**)&var4, &var5, 0)) {
-        func_ov023_021fd120(arg0, arg1, var4, var5);
+        LoadMenuObjectModel_ov023_021fd120(arg0, arg1, var4, var5);
         arg0->unknown_1c_ = 2;
         return;
     }
@@ -49,6 +49,6 @@ extern "C" ARM void func_ov023_021fd03c(struct Struct_ov023_021fd03c* arg0, void
         return;
     }
 
-    func_ov023_021fd120(arg0, arg1, var4, var5);
+    LoadMenuObjectModel_ov023_021fd120(arg0, arg1, var4, var5);
     arg0->unknown_1c_ = 2;
 }

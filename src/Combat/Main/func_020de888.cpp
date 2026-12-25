@@ -3,7 +3,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_020de714_3;
-extern "C" int func_020de7a4(Struct_020de714_3* arg0);
+extern "C" int GetItemFileEntriesSize_020de7a4(Struct_020de714_3* fileTable);
 
 struct Struct_020de714;
 struct Struct_020de7d0;
@@ -41,7 +41,7 @@ extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, v
     }
     if (arg1 != 0 && arg2 != 0) {
         memcpy(arg0, arg2, 0xc);
-        var0 = func_020de7a4((Struct_020de714_3*)arg0);
+        var0 = GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)arg0);
         var1 = arg0->unknown_8_.unknown1_0_.unknown_0_0_;
         if (var0 != 0)
             arg0->pEntries_c_ = arg1->Allocate(var0);
@@ -52,7 +52,7 @@ extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, v
             memcpy(arg0->pEntries_c_, (char*)arg2 + 0xc, var0);
         }
         if (arg0->unknown_10_ != 0) {
-            memcpy(arg0->unknown_10_, (char*)arg2 + (func_020de7a4((Struct_020de714_3*)arg0) + 0xc), var1);
+            memcpy(arg0->unknown_10_, (char*)arg2 + (GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)arg0) + 0xc), var1);
         }
         var2 = (Type_020de714)ResolveItemNamePointer_020de574;
         if (var2 != 0) {

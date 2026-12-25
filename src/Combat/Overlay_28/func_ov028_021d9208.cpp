@@ -6,8 +6,8 @@
 #endif
 
 struct Struct_ov028_021d8a74;
-extern "C" void func_ov028_021d8a74(Struct_ov028_021d8a74*, float);
-extern "C" void func_ov028_021d8ad4(void* arg0, char* arg1);
+extern "C" void AdvanceStaffRollScroll_ov028_021d8a74(Struct_ov028_021d8a74*, float);
+extern "C" void ClearScrolledStaffRollRows_ov028_021d8ad4(void* scroll, char* characterData);
 
 struct Struct_ov028_021d9208 {
     unsigned int unknown_0_0_ : 4;
@@ -49,8 +49,8 @@ extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsign
 extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
     float var0 = *(float*)arg0;
     float var1 = 0.5f * ((float)arg1 * var0);
-    func_ov028_021d8a74((Struct_ov028_021d8a74*)(arg0 + 0x60), var1);
-    func_ov028_021d8ad4(arg0 + 0x60, *(char**)(arg0 + 0x40));
+    AdvanceStaffRollScroll_ov028_021d8a74((Struct_ov028_021d8a74*)(arg0 + 0x60), var1);
+    ClearScrolledStaffRollRows_ov028_021d8ad4(arg0 + 0x60, *(char**)(arg0 + 0x40));
 
     char* var2 = *(char**)(arg0 + 0x40);
     short var3 = -1;

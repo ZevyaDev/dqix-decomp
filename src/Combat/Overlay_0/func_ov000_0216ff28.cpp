@@ -4,28 +4,28 @@
 struct Struct_0203c0cc {
 #if defined(jpn)
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
-    int unknown_1c_;
-    int unknown_20_;
-    int unknown_24_;
-    int unknown_28_;
-    int unknown_2c_;
-    unsigned int unknown_30_0_ : 16;
+    int x_14_;
+    int y_18_;
+    int lineHeight_1c_;
+    int characterWidth_20_;
+    int paletteIndex_24_;
+    int alignment_28_;
+    int priority_2c_;
+    unsigned int affineIndex_30_0_ : 16;
     unsigned int unknown_32_0_ : 8;
     unsigned int unknown_33_0_ : 8;
-    int unknown_34_;
+    int objMode_34_;
 #else
     int unknown1_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    short unknown1_14_;
+    int y_4_;
+    int paletteIndex_8_;
+    int alignment_c_;
+    int priority_10_;
+    short slotIndex_14_;
 #endif
 };
 
-extern "C" void func_0203c0cc(struct Struct_0203c0cc* arg0);
+extern "C" void InitSpriteText_0203c0cc(struct Struct_0203c0cc* spriteText);
 
 struct Struct_020200c0 {
     char unknown_0_[0x1c];
@@ -106,8 +106,8 @@ extern "C" ARM void func_ov000_0216ff28(struct Struct_ov000_0215ab88* arg0) {
     arg0->unknown_443_ = 5;
     arg0->unknown_444_ = 0;
     arg0->unknown_445_ = 1;
-    func_0203c0cc(&arg0->unknown_68_);
-    func_0203c0cc(&arg0->unknown_50_);
+    InitSpriteText_0203c0cc(&arg0->unknown_68_);
+    InitSpriteText_0203c0cc(&arg0->unknown_50_);
     memset(arg0->unknown_88_, 0, sizeof(arg0->unknown_88_));
     for (var0 = 0; var0 < 0x42; var0++) {
         arg0->unknown_9c_[var0] = 0;

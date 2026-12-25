@@ -15,7 +15,7 @@ extern "C" void SetMessageString_02046574(struct Struct_02046574_2 *window, int 
 extern "C" void InitPartyMemberNoun_020e4bf4(void *noun, int partyMemberIndex);
 extern "C" void *FindNounInTable_020e5294(void *nounTable, int nounId);
 extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0 *window, int index, int number);
-extern "C" void func_020466c8(struct Struct_020466c8 *arg0, int arg1);
+extern "C" void SetMessageCanvasWindow_020466c8(struct Struct_020466c8 *messageWindow, int canvasWindow);
 extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
 extern "C" void *FindSkillEntry_0209a594(void *table, int skillEntryId);
 extern "C" void ClearMessageParams_02046380(void *window);
@@ -57,7 +57,7 @@ extern "C" ARM void ShowLearnedSkillMessage_ov002_021685bc(unsigned char *menu) 
                               (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (menu + 8)))->GetString(7)));
                 ClearMessageParams_02046380(messageWindow);
                 SetMessageString_02046574((struct Struct_02046574_2 *) messageWindow, 0, *(char **) ((char *) member + 0x134));
-                func_020466c8((struct Struct_020466c8 *) messageWindow, (*(int **) menu)[4]);
+                SetMessageCanvasWindow_020466c8((struct Struct_020466c8 *) messageWindow, (*(int **) menu)[4]);
                 StartMessage_0204500c(messageWindow, *(char **) (menu + 0x1000 + 0xa98), 0);
                 *(messageWindow + 0x1000 + 0x7e2) = 0;
                 *(int *) (messageWindow + 0x868)  = 1;
@@ -112,7 +112,7 @@ extern "C" ARM void ShowLearnedSkillMessage_ov002_021685bc(unsigned char *menu) 
                     (struct Struct_02046574_2 *) messageWindow, stringIndex,
                     (char *) FindStringInList_02072a68(*(struct StringList_02072a68_2 **) (menu + 0x2000 + 0x448), (short) (skillEntry->effectType_1_3_ + 0xc8)));
                 SetMessageNumber_020465c0((struct MessageWindow_020465c0 *) messageWindow, 0, skillEntry->bonus_5_4_);
-                func_020466c8((struct Struct_020466c8 *) messageWindow, (*(int **) menu)[4]);
+                SetMessageCanvasWindow_020466c8((struct Struct_020466c8 *) messageWindow, (*(int **) menu)[4]);
                 StartMessage_0204500c(messageWindow, *(char **) (menu + 0x1000 + 0xbd0), 0, 0xe3);
                 *(messageWindow + 0x1000 + 0x9b2) = 0;
                 *(int *) (messageWindow + 0x998)  = 1;

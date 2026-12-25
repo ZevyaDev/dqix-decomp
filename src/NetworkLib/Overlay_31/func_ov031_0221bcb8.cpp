@@ -3,8 +3,8 @@
 
 extern "C" int func_ov031_0221b1cc(unsigned char*);
 extern "C" int IsUsableIPAddress_ov031_0221b258(unsigned char*);
-extern "C" void func_ov031_0221b19c(int arg0, unsigned char* arg1);
-extern "C" int func_ov031_0221b1f4(unsigned char*, unsigned char*);
+extern "C" void WriteSubnetMaskFromBitCount_ov031_0221b19c(int subnetMaskBitCount, unsigned char* subnetMask);
+extern "C" int IsUsableHostIPAddress_ov031_0221b1f4(unsigned char*, unsigned char*);
 
 extern int gZeroIPAddress_ov031_022460c0;
 
@@ -19,8 +19,8 @@ extern "C" ARM int func_ov031_0221bcb8(unsigned char* arg0) {
 		if (!IsUsableIPAddress_ov031_0221b258(arg0 + 0xc4)) return 0;
 		if (arg0[0xd0] > 0x20) return 0;
 		unsigned char var1;
-		func_ov031_0221b19c(arg0[0xd0], &var1);
-		if (!func_ov031_0221b1f4(arg0 + 0xc0, &var1)) return 0;
+		WriteSubnetMaskFromBitCount_ov031_0221b19c(arg0[0xd0], &var1);
+		if (!IsUsableHostIPAddress_ov031_0221b1f4(arg0 + 0xc0, &var1)) return 0;
 	}
 
 	if (memcmp(arg0 + 0xc8, &gZeroIPAddress_ov031_022460c0, 4) != 0) {

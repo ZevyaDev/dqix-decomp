@@ -9,7 +9,7 @@ extern "C" void CancelFontLoad_02094ab0(void);
 struct GameResources;
 void SetMainBrightness(GameResources*, int, int);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_021a9fa0(int arg0);
+extern "C" void EndTreasureMapRewardTask_ov017_021a9fa0(int task);
 
 // USA: func_ov017_021a9f58
 extern "C" ARM void func_ov017_021a9f58(int arg0) {
@@ -19,5 +19,5 @@ extern "C" ARM void func_ov017_021a9f58(int arg0) {
     CancelFontLoad_02094ab0();
     SetMainBrightness(GetGameResources(), 0, 0x14);
     EnablePlayerControl_020397c0(var0->GetUnknownGameObject());
-    func_ov017_021a9fa0(arg0);
+    EndTreasureMapRewardTask_ov017_021a9fa0(arg0);
 }

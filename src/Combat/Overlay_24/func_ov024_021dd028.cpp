@@ -7,7 +7,7 @@ struct Struct_ov024_021dd028_5;
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 struct Struct_ov024_021dd028_6;
 struct Struct_ov024_021dd028_7;
-extern "C" int func_ov024_021ea78c(Struct_ov024_021dd028_7*, int, Struct_ov024_021dd028_6*);
+extern "C" int IsAlmaMaterTriggeredByAction_ov024_021ea78c(Struct_ov024_021dd028_7*, int, Struct_ov024_021dd028_6*);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*,void*,int);
 extern "C" void ApplyDamage_ov000_0215a004(void*,int,int,int,void*,Struct_ov024_021dd028_4*,int,int);
 extern "C" void ClearAlmaMater_02088b34(unsigned char*);
@@ -35,7 +35,7 @@ extern "C" ARM void* func_ov024_021dd028(Struct_ov024_021dd028_2* arg0,int arg1,
     var2.unknown_4_=0;
     unsigned short var3=0;
     if(arg6 && var1){
-        if(func_ov024_021ea78c((Struct_ov024_021dd028_7*)arg0, arg2, (Struct_ov024_021dd028_6*)arg3)){
+        if(IsAlmaMaterTriggeredByAction_ov024_021ea78c((Struct_ov024_021dd028_7*)arg0, arg2, (Struct_ov024_021dd028_6*)arg3)){
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var2,0x29);
             ApplyDamage_ov000_0215a004(arg0->pBattle_10_,arg1,arg2,inline_ov000_0215a908_2(var0)-1,&var2,arg3,arg0->pTarget_c_->unknown_1c_7_!=0,0);
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var2,0xfe);

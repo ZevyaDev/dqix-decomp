@@ -16,7 +16,7 @@ struct Struct_ov031_0224e5b4_7 {
 extern Struct_ov031_0224e5b4_7 gNetworkConnectionState_ov031_0224e5b4;
 extern "C" void func_ov031_02216698(void);
 extern "C" int func_ov031_02216360(void);
-extern "C" void func_ov031_022166b4(void);
+extern "C" void FreeAccessPointSettingsScan_ov031_022166b4(void);
 extern "C" int CloseWifiConnection_ov031_022130ac(void);
 
 // USA: CloseNetworkConnection_ov031_022120f8
@@ -31,7 +31,7 @@ extern "C" ARM void CloseNetworkConnection_ov031_022120f8(void) {
 				scanResult = func_ov031_02216360();
 				scanResult -= 2;
 			} while ((unsigned int)scanResult > 2);
-			func_ov031_022166b4();
+			FreeAccessPointSettingsScan_ov031_022166b4();
 		}
 		gNetworkConnectionState_ov031_0224e5b4.pConnection_4_ = 0;
 		return;

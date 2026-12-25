@@ -7,7 +7,7 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" void* ResetWirelessTask_ov017_021b1d44(void* node, int modeFlags, int isFullReset);
 extern "C" void UpdateWirelessTask_ov017_021b1e24(void* wirelessTask, void* queue);
 struct Struct_ov004_0215883c_4;
-extern "C" unsigned char func_ov017_021b2060(Struct_ov004_0215883c_4* arg0);
+extern "C" unsigned char IsUserInfoChecked_ov017_021b2060(Struct_ov004_0215883c_4* wirelessTask);
 struct Struct_ov004_0215883c_3;
 extern "C" unsigned char IsUserInfoErased_ov017_021b204c(Struct_ov004_0215883c_3* wirelessTask);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov004_0216f3b0(void* arg0) {
 
     if (var3 == 1) {
         UpdateWirelessTask_ov017_021b1e24(var2, var1);
-        if (func_ov017_021b2060((Struct_ov004_0215883c_4*)var2)) {
+        if (IsUserInfoChecked_ov017_021b2060((Struct_ov004_0215883c_4*)var2)) {
             if (IsUserInfoErased_ov017_021b204c((Struct_ov004_0215883c_3*)var2)) {
 #if defined(jpn)
                 if (*(int*)((char*)var0 + 0x4000 + 0x1e4) == 0) {

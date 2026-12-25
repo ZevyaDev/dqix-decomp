@@ -4,9 +4,6 @@
 #include "Resource/GameResources.h"
 #include "Graphics/VRAMStaging.h"
 
-#if defined(jpn)
-#define func_020429d4 func_02042e94
-#endif
 
 #if defined(jpn)
 #define func_020d6c00 func_020d8608
@@ -16,7 +13,7 @@
 #define func_02046708 func_02047528
 #endif
 
-extern "C" int func_020429d4(void);
+extern "C" int GetMessageWindowStagingBuffer_020429d4(void);
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02012de8;
 extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
@@ -37,7 +34,7 @@ extern "C" ARM int func_ov017_021b2968(struct Struct_ov017_021b2968* arg0) {
 
     unsigned int var1 = (arg0->unknown_38_ << 28) >> 31;
     if (var1) {
-        void* var2 = (void*)func_020429d4();
+        void* var2 = (void*)GetMessageWindowStagingBuffer_020429d4();
         memset(var2, 0, 0x800);
         StageMemoryToVRAM(VRAMSubregion_MainBG1Screen, var2, 0, 0x800, true, false);
         StageMemoryToVRAM(VRAMSubregion_MainBG2Screen, var2, 0, 0x800, true, false);

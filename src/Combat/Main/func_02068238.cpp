@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int ParseFirstNumber_02068200(signed char* arg0);
-extern "C" int func_02042658(void* arg0, int arg1);
+extern "C" int GetNumberTextWidthForFont_02042658(void* font, int number);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 
 extern char gLeftAlignedValueFormat_020f08df;
@@ -24,7 +24,7 @@ extern "C" ARM void ApplyValueTag_02068238(signed char* arg0, char** arg1, struc
     unsigned char var2 = arg2->unknown_902_[var0];
     unsigned char var3 = arg2->unknown_8f1_[var0];
     if (var2 != 0) {
-        int var4 = (var2 << 3) - func_02042658(0, var1);
+        int var4 = (var2 << 3) - GetNumberTextWidthForFont_02042658(0, var1);
         switch (var3) {
             case 0:
                 *arg1 += sprintf(*arg1, &gLeftAlignedValueFormat_020f08df, var1, var4);

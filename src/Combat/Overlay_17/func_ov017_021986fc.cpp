@@ -66,7 +66,7 @@ extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void* func_0205ec34(void);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
-extern "C" void func_0208f3b4(Struct_0208f3b4*, int);
+extern "C" void RemoveFieldItemSpotMarker_0208f3b4(Struct_0208f3b4*, int);
 extern "C" int func_0208e7d0(Struct_0208e7d0*);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 
@@ -127,7 +127,7 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     var5->unknown_8_->bits_0_.unknown_0_0_ = var5->unknown_8_->bits_0_.unknown_3_1_ * 30;
     void* var19 = func_0205ec34();
     SetFlag_0206df6c(var19, (unsigned char*)var19 + 0x8c, var5->unknown_2_0_ + 0xc12, 1);
-    func_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var10);
+    RemoveFieldItemSpotMarker_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var10);
     if (var5->unknown_2_0_ >= 0x62) var5->unknown_0_0_ = func_0208e7d0(var2);
     ResetFieldItemSpotPickupTask_ov017_021ae800(((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11]));
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->itemId_c_ = var5->unknown_0_0_;

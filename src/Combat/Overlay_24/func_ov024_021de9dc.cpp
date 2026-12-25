@@ -5,7 +5,7 @@ struct Struct_ov024_021de9dc_2;
 struct Struct_ov024_021de9dc_3;
 struct Struct_ov024_021dd028_6;
 struct Struct_ov024_021dd028_7;
-extern "C" int func_ov024_021ea78c(Struct_ov024_021dd028_7*, int, Struct_ov024_021dd028_6*);
+extern "C" int IsAlmaMaterTriggeredByAction_ov024_021ea78c(Struct_ov024_021dd028_7*, int, Struct_ov024_021dd028_6*);
 extern "C" short ApplyDamage_ov000_0215a004(void*,int,int,int,void*,Struct_ov024_021de9dc_3*,int,int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*,void*,int);
 extern "C" int IsActionResultFlagSet_ov000_02159f18(void*,unsigned long long,int);
@@ -31,7 +31,7 @@ extern "C" ARM void* func_ov024_021de9dc(Struct_ov024_021de9dc_2* arg0,int arg1,
     var4.unknown_0_=0;var4.unknown_4_=0;
     var1=var0->currentStats_->primaryStats.currHP;
     if(arg6 && arg4>0){
-        if(((unsigned char*)arg0->pBattle_10_)[0x8e94] && func_ov024_021ea78c((Struct_ov024_021dd028_7*)arg0, arg2, (Struct_ov024_021dd028_6*)arg3)){
+        if(((unsigned char*)arg0->pBattle_10_)[0x8e94] && IsAlmaMaterTriggeredByAction_ov024_021ea78c((Struct_ov024_021dd028_7*)arg0, arg2, (Struct_ov024_021dd028_6*)arg3)){
             arg4=0;
             var1=ApplyDamage_ov000_0215a004(arg0->pBattle_10_,arg1,arg2,inline_ov000_0215a908_2(var0)-1,&var4,arg3,arg0->pTarget_c_->unknown_1c_7_!=0,0x20);
             SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var4,0x29);

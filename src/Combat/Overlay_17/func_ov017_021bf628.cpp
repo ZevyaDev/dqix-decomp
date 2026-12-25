@@ -8,7 +8,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
-extern "C" void func_02033e18(void* arg0, int* arg1, short arg2);
+extern "C" void SetGameObjectStepTarget_02033e18(void* object, int* targetPosition, short targetMoveStep);
 struct Struct_02033b68;
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 
@@ -53,7 +53,7 @@ extern "C" ARM int func_ov017_021bf628(struct Struct_ov017_021bf628_4* arg0) {
     int* var6 = (int*)&var5;
     var5.unknown_0_ = var2->unknown_8_;
     var5.unknown_8_ = var2->unknown_10_;
-    func_02033e18(var1, var6, 0xcc);
+    SetGameObjectStepTarget_02033e18(var1, var6, 0xcc);
     SetMotionIfDifferent_02033b68((struct Struct_02033b68*)var1, 1);
     arg0->unknown_14_ = 5;
     return 1;

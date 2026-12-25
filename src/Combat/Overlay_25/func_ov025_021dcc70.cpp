@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021d8c30_11;
-extern "C" void func_ov025_021dcd28(Struct_ov025_021d8c30_11* arg0, Struct_ov025_021d8c30_11* arg1);
+extern "C" void CopyDeferredActionResultCall_ov025_021dcd28(Struct_ov025_021d8c30_11* destination, Struct_ov025_021d8c30_11* source);
 
 #if defined(jpn)
 #define ROW_COUNT 0x703d
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov025_021dcc70(char* arg0, char* arg1) {
     if (var0 >= 5) return;
 
     char* var1 = arg0 + ROW_DATA + (var0 << 5);
-    func_ov025_021dcd28((Struct_ov025_021d8c30_11*)var1, (Struct_ov025_021d8c30_11*)arg1);
+    CopyDeferredActionResultCall_ov025_021dcd28((Struct_ov025_021d8c30_11*)var1, (Struct_ov025_021d8c30_11*)arg1);
 
     unsigned char var2 = *(unsigned char*)(arg0 + ROW_COUNT);
     short var3 = *(short*)(arg1 + 0x18);

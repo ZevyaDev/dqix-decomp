@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_ov031_02206e0c(void* arg0);
-extern "C" ARM int func_ov031_022077cc(int arg0, unsigned int* arg1);
+extern "C" ARM int ParseIPAddress_ov031_022077cc(int hostName, unsigned int* outIPAddress);
 
 struct Struct_ov031_02240fc8 {
     char unknown_0_[8];
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov031_02240fc8(Struct_ov031_02240fc8* arg0) {
     char* var4 = arg0->pURL_24_;
     unsigned int var5;
     int var6;
-    if (func_ov031_022077cc((int)(var4 + var3), &var5) != 0) {
+    if (ParseIPAddress_ov031_022077cc((int)(var4 + var3), &var5) != 0) {
         var6 = (int)var5;
     } else {
         int var7 = func_ov031_02206e0c(var4 + var3);

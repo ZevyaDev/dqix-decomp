@@ -39,7 +39,7 @@ extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void* battleScene, int flag
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" void func_02013750(void* arg0, int arg1);
-extern "C" void func_ov000_02172720(void* arg0);
+extern "C" void UnloadBattleUI_ov000_02172720(void* battleUI);
 
 extern "C" void ClearBattleActionTables_02079f9c(char* actionTables);
 struct Struct_020d6f0c;
@@ -113,7 +113,7 @@ extern "C" ARM void UnloadBattleResources_ov000_0216873c(struct Struct_ov000_021
     }
     ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x200);
     func_02013750(battleScene->zone_ec8_, 1);
-    func_ov000_02172720(battleScene->battleUI_3760_);
+    UnloadBattleUI_ov000_02172720(battleScene->battleUI_3760_);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x800);
     ClearBattleActionTables_02079f9c((char*)GetActionTables_020797dc());
     ((SPRSprite*)(&battleScene->cursorSprite_5600_))->Release();

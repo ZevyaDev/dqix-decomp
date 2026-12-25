@@ -53,7 +53,7 @@ struct BattleScene_ov000_02160da0 {
 extern "C" char GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void* GetBattleJoinTable_0207d78c();
 extern "C" int IsProtagonistBattleOwner_020a36a8(BattleSetup_020a36a8* battleSetup);
-extern "C" unsigned char func_0207db58(BattleJoinRecord_0207d7f4* arg0, unsigned short arg1, char arg2);
+extern "C" unsigned char SetBattleOwnerIfNone_0207db58(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId, char ownerObjectIndex);
 extern "C" void func_ov000_0216377c(Struct_ov000_0216377c* arg0, unsigned char arg1);
 extern "C" void func_ov017_021cc050(unsigned short arg0);
 
@@ -92,7 +92,7 @@ extern "C" ARM void RemoveMemberFromBattle_ov026_021dbd1c(BattleScene_ov000_0216
 
     if (memberIndex == battleSetup->unknown_2a_) {
         if (IsNotLocalWirelessGuest_0202c508(wireless)) {
-            func_ov000_0216377c((Struct_ov000_0216377c*)battleScene, func_0207db58((BattleJoinRecord_0207d7f4*)battleJoinTable, battleSetup->fieldMonsterId_8_, GetProtagonistObjectIndex_020100a8(gameState)));
+            func_ov000_0216377c((Struct_ov000_0216377c*)battleScene, SetBattleOwnerIfNone_0207db58((BattleJoinRecord_0207d7f4*)battleJoinTable, battleSetup->fieldMonsterId_8_, GetProtagonistObjectIndex_020100a8(gameState)));
         } else {
             func_ov017_021c9b90(battleSetup->fieldMonsterId_8_, memberIndex);
         }

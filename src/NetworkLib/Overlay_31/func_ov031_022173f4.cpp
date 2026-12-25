@@ -9,7 +9,7 @@ extern int data_ov031_0224e610;
 extern "C" int AddFormFieldToRequest_ov031_02218604(void*, const void*, const void*, int);
 extern "C" int FormatAccountRequestFields_ov031_02217604(char*, const void*);
 extern "C" int AddLoginInfoToRequest_ov031_022178b4(void*, char*, int);
-extern "C" int func_02005aa8(unsigned short*);
+extern "C" int GetWideStringLength_02005aa8(unsigned short*);
 
 // USA: func_ov031_022173f4
 extern "C" ARM int func_ov031_022173f4(void* arg0, char* arg1, unsigned short* arg2) {
@@ -25,8 +25,8 @@ extern "C" ARM int func_ov031_022173f4(void* arg0, char* arg1, unsigned short* a
     if (gAccountRequest_ov031_0224e5e8.unknown_4_ == 1) {
         if (AddFormFieldToRequest_ov031_02218604(arg0, data_ov031_02249c70, data_ov031_02249c6c, strlen(data_ov031_02249c6c))) return 8;
     }
-    if (func_02005aa8(arg2)) {
-        if (AddFormFieldToRequest_ov031_02218604(arg0, data_ov031_02249c78, arg2, func_02005aa8(arg2) * 2)) return 8;
+    if (GetWideStringLength_02005aa8(arg2)) {
+        if (AddFormFieldToRequest_ov031_02218604(arg0, data_ov031_02249c78, arg2, GetWideStringLength_02005aa8(arg2) * 2)) return 8;
     }
     return 0;
 }

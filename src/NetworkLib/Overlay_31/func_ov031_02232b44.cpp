@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
-extern "C" ARM int func_ov031_02237388(void);
+extern "C" ARM int IsStepIndicatorNotClosing_ov031_02237388(void);
 extern "C" int IsButtonBarNotClosing_ov031_02222e54(void);
 extern "C" void FreeSprite_ov031_0223ba20(int sprite);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
@@ -44,7 +44,7 @@ extern char data_ov031_02290cc4;
 extern "C" ARM void func_ov031_02232b44(void) {
 	if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
 	if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
-	if (func_ov031_02237388() == 0) return;
+	if (IsStepIndicatorNotClosing_ov031_02237388() == 0) return;
 	if (IsButtonBarNotClosing_ov031_02222e54() == 0) return;
 
 	Struct_ov031_02290cc0_6* var0 = &gConnectionListPage_ov031_02290cc0;

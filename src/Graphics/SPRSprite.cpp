@@ -12,7 +12,6 @@
 #define func_020311f0 func_02030d28
 #define func_02031234 func_02030d6c
 #define func_02031278 func_02030db0
-#define func_020429d4 func_02042e94
 #endif
 
 extern "C"
@@ -25,7 +24,7 @@ extern "C"
     void func_02031278(fix32_t);
 
     // gets the staging buffer used by textmanager
-    void* func_020429d4();
+    void* GetMessageWindowStagingBuffer_020429d4();
 }
 
 extern bool data_02114e00;
@@ -352,7 +351,7 @@ void SPRSprite::LoadAnimationFromFile(const char* filename, SafeAllocator* alloc
 
     char fullPath[0x80] = {0};
     sprintf(fullPath, "/data/ani/%s", filename);
-    void* staging = func_020429d4();
+    void* staging = GetMessageWindowStagingBuffer_020429d4();
     BackgroundLoader::AddLockGlobal();
 
     if (LoadFileIntoMemory(fullPath, staging, NULL) != NULL)

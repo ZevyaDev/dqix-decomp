@@ -26,7 +26,7 @@ extern Struct_020ef9d0 data_020ef9d0[];
 extern "C" void UpdateGameObjectTurn_02033710(Struct_020332ac_2*);
 extern "C" void MoveGameObjectTowardStepTarget_02033e38(void*);
 extern "C" void func_0203348c(Struct_020332ac*);
-extern "C" void func_02033ce8(Struct_020332ac*);
+extern "C" void ApplyMotion_02033ce8(Struct_020332ac*);
 extern "C" void func_020339c8(Struct_020332ac*);
 
 // USA: UpdateGameObject_020332ac
@@ -70,7 +70,7 @@ extern "C" ARM void UpdateGameObject_020332ac(Struct_020332ac* object) {
             object->previousMotion_bf_ = object->motion_be_;
             int nextMotion = data_020ef9d0[(short)object->motion_be_].nextMotion_0_;
             if (nextMotion > -1) object->motion_be_ = nextMotion;
-            func_02033ce8(object);
+            ApplyMotion_02033ce8(object);
         }
     }
     int cooldown = object->battleCooldown_c3_;

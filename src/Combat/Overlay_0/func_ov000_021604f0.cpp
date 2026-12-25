@@ -31,7 +31,7 @@
 
 extern "C" void UnloadExtraSoundSet_0205eb80(void* manager);
 extern "C" void func_02013750(void* arg0, int arg1);
-extern "C" void func_ov000_02172720(void* arg0);
+extern "C" void UnloadBattleUI_ov000_02172720(void* battleUI);
 
 extern "C" void ClearBattleActionTables_02079f9c(char* actionTables);
 extern "C" void* GetEffectManager_02057924(void);
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov000_021604f0(struct Struct_ov000_021604f0* arg0) {
     }
     func_02013750(arg0->unknown_ec8_, 1);
     if (!(arg0->unknown_55f4_ & 0x800)) {
-        func_ov000_02172720(arg0->unknown_3760_);
+        UnloadBattleUI_ov000_02172720(arg0->unknown_3760_);
     }
     ClearBattleActionTables_02079f9c((char*)GetActionTables_020797dc());
     void* var0 = GetEffectManager_02057924();

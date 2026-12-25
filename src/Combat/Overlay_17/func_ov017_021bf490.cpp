@@ -14,36 +14,36 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov017_021bf490
-extern "C" ARM void func_ov017_021bf490(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    SafeAllocator* var1 = (SafeAllocator*)(var0 + 0x34);
-    SafeAllocator* var2 = (SafeAllocator*)(var0 + 0x4c);
+// USA: ReleaseLootContainerTask_ov017_021bf490
+extern "C" ARM void ReleaseLootContainerTask_ov017_021bf490(void* task) {
+    unsigned char* taskBytes = (unsigned char*)task;
+    SafeAllocator* spriteAllocator = (SafeAllocator*)(taskBytes + 0x34);
+    SafeAllocator* effectAllocator = (SafeAllocator*)(taskBytes + 0x4c);
 
-    void* var3 = GetGameResources();
-    unsigned char var4 = var0[0x48];
-    if (var4 != 0 && var3 != NULL) {
-        func_ov017_0218d5c8((unsigned char*)var3);
-        var0[0x48] = 0;
+    void* gameResources = GetGameResources();
+    unsigned char isMiniMedal = taskBytes[0x48];
+    if (isMiniMedal != 0 && gameResources != NULL) {
+        func_ov017_0218d5c8((unsigned char*)gameResources);
+        taskBytes[0x48] = 0;
     }
 
-    SignedAllocatorHeader* var5 = var1->GetSignedAllocator();
-    if (var5 != NULL) {
-        var1->Destroy();
-        func_02012da4(&gMainHeap_02114e20, var5);
+    SignedAllocatorHeader* spriteBlock = spriteAllocator->GetSignedAllocator();
+    if (spriteBlock != NULL) {
+        spriteAllocator->Destroy();
+        func_02012da4(&gMainHeap_02114e20, spriteBlock);
     }
 
-    SignedAllocatorHeader* var6 = var2->GetSignedAllocator();
-    if (var6 != NULL) {
-        var2->Destroy();
-        func_02012da4(&gMainHeap_02114e20, var6);
+    SignedAllocatorHeader* effectBlock = effectAllocator->GetSignedAllocator();
+    if (effectBlock != NULL) {
+        effectAllocator->Destroy();
+        func_02012da4(&gMainHeap_02114e20, effectBlock);
     }
 
-    int var7 = GetFollowCamera_020100f8((char*)GameState::GetInstance());
-    if (var7 != 0) {
-        EnableCameraTurning_020a27ac((void*)var7);
+    int camera = GetFollowCamera_020100f8((char*)GameState::GetInstance());
+    if (camera != 0) {
+        EnableCameraTurning_020a27ac((void*)camera);
     }
 
-    if (var3 == NULL) return;
-    ClearFlags04((GameResources*)var3, 0x80);
+    if (gameResources == NULL) return;
+    ClearFlags04((GameResources*)gameResources, 0x80);
 }

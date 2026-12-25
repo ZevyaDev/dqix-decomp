@@ -12,7 +12,7 @@ extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x
 extern "C" void BuildMenuMessageWindowText_ov002_02161234(void* arg0, void* arg1, int arg2);
 
 struct Struct_020466c8;
-extern "C" void func_020466c8(struct Struct_020466c8* arg0, int arg1);
+extern "C" void SetMessageCanvasWindow_020466c8(struct Struct_020466c8* messageWindow, int canvasWindow);
 
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, void* text, int arg2);
@@ -38,7 +38,7 @@ extern "C" ARM void StartMenuMessage_ov002_02161174(char* arg0) {
         BuildMenuMessageWindowText_ov002_02161234(arg0, ((struct Struct_ov002_02161174_4*)(arg0 + 0x1000))->pTextBuffer_bd0_, 0);
     }
 
-    func_020466c8((struct Struct_020466c8*)var0, *(int*)(*(int*)arg0 + 0x10));
+    SetMessageCanvasWindow_020466c8((struct Struct_020466c8*)var0, *(int*)(*(int*)arg0 + 0x10));
 #if defined(jpn)
     StartMessage_0204500c((void*)var0, ((struct Struct_ov002_02161174_4*)(arg0 + 0x1000))->pTextBuffer_bd0_, 0);
 #else

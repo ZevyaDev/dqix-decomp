@@ -23,7 +23,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
-extern "C" int func_02098240(int arg0, int arg1);
+extern "C" int IsQuestersRestVIPZone_02098240(int questersRest, int zoneId);
 extern "C" int IsQuestersRestLobbyZone_02098210(int questersRest, int zoneId);
 extern "C" void func_020989cc(Struct_02097cac_2* arg0);
 extern "C" void func_ov017_021d3e3c(unsigned char arg0);
@@ -65,7 +65,7 @@ extern "C" ARM void ApplyQuestersRestLevelToZoneEntry_02097cac(Struct_02097cac_2
         if (IsLocalWirelessGuest_0202c540(wireless) == 0 || zoneEntry->isQuestersRestLevelApplied_65_ == 0) return;
         int hostQuestersRestLevel = questersRest->unknown_1b3c_;
         if (!IsQuestersRestZone_020981e4((int)questersRest, destinationZoneId)) return;
-        if (func_02098240((int)questersRest, destinationZoneId)) return;
+        if (IsQuestersRestVIPZone_02098240((int)questersRest, destinationZoneId)) return;
         if (destinationZoneId == 0xc3bb) return;
         if (destinationZoneId == 0xc3bc) return;
         if (destinationZoneId == 0xc3bd) return;

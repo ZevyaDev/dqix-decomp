@@ -11,8 +11,8 @@ struct Struct_0201f170 {
 };
 
 struct Struct_0201ec00 {
-    struct Struct_0201f170* unknown_0_;
-    int unknown_4_;
+    struct Struct_0201f170* pResourceRecords_0_;
+    int resourceRecordCount_4_;
 };
 
 struct Struct_0201f2cc_2 {
@@ -29,7 +29,7 @@ struct Struct_0201f2cc {
 };
 
 extern "C" struct Struct_0201f2cc_2* func_0201f2cc(struct Struct_0201f2cc* arg0, int arg1);
-extern "C" struct Struct_0201f170* func_0201f170(struct Struct_0201ec00* arg0, int arg1);
+extern "C" struct Struct_0201f170* FindBMDJResourceRecord_0201f170(struct Struct_0201ec00* bmdjData, int recordId);
 
 struct Struct_ov001_021601f8_3 {
     char unknown_0_[0x54];
@@ -71,7 +71,7 @@ extern "C" ARM void ApplyLightingToModelTree_ov001_021601f8(struct Struct_ov001_
     struct Struct_ov001_021601f8_5* resource = entry->pResource_24_;
     int timeOfDayIndex = ((struct Struct_ov001_021601f8_2*)lightingManager)->timeOfDayIndex_98_;
     struct Struct_0201f2cc_2* var3 = func_0201f2cc(arg1, entry->id_0_);
-    struct Struct_0201f170* var4 = func_0201f170(&arg1->unknown_0_, var3->unknown_2_);
+    struct Struct_0201f170* var4 = FindBMDJResourceRecord_0201f170(&arg1->unknown_0_, var3->unknown_2_);
     struct Struct_0201f170* var5 = var4->unknown_8_;
     while (var5 != NULL) {
         if (var5->unknown_0_ == timeOfDayIndex) {

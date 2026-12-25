@@ -23,7 +23,7 @@ struct NPC_0203e0a0;
 extern "C" Struct_ov017_0218dd18* GetNPCPlacement_02040538(NPC_0203e0a0*);
 struct NPC_0203d028_15;
 extern "C" void SetNPCPosition_02040774(NPC_0203d028_15*, int, int, int);
-extern "C" unsigned int func_02039dcc(unsigned char* arg0);
+extern "C" unsigned int IsObstaclePushDisabled_02039dcc(unsigned char* object);
 
 // USA: CollideObjectWithNPC_ov017_0218dd18
 extern "C" ARM int CollideObjectWithNPC_ov017_0218dd18(Object3D* object, Struct_ov017_0218dd18_2* npc, int isNPCPushed) {
@@ -60,7 +60,7 @@ extern "C" ARM int CollideObjectWithNPC_ov017_0218dd18(Object3D* object, Struct_
     if (npc->flags_0_ & 0x40000) {
         return 0;
     }
-    if (!func_02039dcc((unsigned char*)object)) {
+    if (!IsObstaclePushDisabled_02039dcc((unsigned char*)object)) {
         if (isNPCPushed) {
             contactDistance -= (int)(0.2f * (object->GetRadius() * 0.5f));
             if (contactDistance < distance) {

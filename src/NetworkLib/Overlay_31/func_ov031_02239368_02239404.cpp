@@ -2,7 +2,7 @@
 
 struct Struct_0202db64;
 
-extern "C" ARM void func_ov031_02239368(int arg0);
+extern "C" ARM void SetWirelessState_ov031_02239368(int wirelessState);
 extern "C" void func_ov031_02239448(unsigned short* arg0);
 extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
 extern "C" int func_020d507c(int arg0, struct Struct_0202db64* arg1);
@@ -12,12 +12,12 @@ extern struct Struct_ov031_02290d18_5 data_ov031_02290d18;
 
 // USA: func_ov031_02239404
 extern "C" ARM int func_ov031_02239404(void) {
-    func_ov031_02239368(3);
+    SetWirelessState_ov031_02239368(3);
     int var0 = func_020d507c((int)func_ov031_02239448, data_ov031_02290d18.pWirelessSession_4_);
     if (var0 == 2) {
         return 1;
     }
     SetWirelessError_ov031_022393e4(var0);
-    func_ov031_02239368(9);
+    SetWirelessState_ov031_02239368(9);
     return 0;
 }

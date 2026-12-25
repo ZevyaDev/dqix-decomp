@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int GetButtonBarChoice_ov031_02222e0c(void);
-extern "C" void func_ov031_02222e40(int arg0);
+extern "C" void OverwriteButtonBarChoice_ov031_02222e40(int choice);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(void* credentials);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" int func_ov031_02229748(void);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_02229484(void) {
 		UnpackWifiCredentials_ov031_0221ae00(&var1);
 		if (gOptionsPage_ov031_02290c5c.cursorIndex_0_ != 0 && var1.unknown_0_ == 0) {
 			PlayWifiSetupSoundEffect_ov031_02236878(9);
-			func_ov031_02222e40(-1);
+			OverwriteButtonBarChoice_ov031_02222e40(-1);
 			return;
 		}
 		PlayWifiSetupSoundEffect_ov031_02236878(6);

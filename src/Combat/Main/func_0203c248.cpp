@@ -15,7 +15,7 @@ struct Struct_0203bdf4_2 {
 };
 struct Struct_0203bdf4 {
     void* unknown_0_;
-    Struct_0203bdf4_2 unknown_4_[96];
+    Struct_0203bdf4_2 slots_4_[96];
 };
 #else
 struct Struct_0203bdf4_2 {
@@ -24,7 +24,7 @@ struct Struct_0203bdf4_2 {
 };
 struct Struct_0203bdf4 {
     void* unknown_0_;
-    Struct_0203bdf4_2 unknown_4_[32];
+    Struct_0203bdf4_2 slots_4_[32];
 };
 #endif
 
@@ -33,13 +33,13 @@ extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void func_02042764(const unsigned char* arg0, char* arg1, int arg2);
 
 #if defined(jpn)
-// USA: func_0203c248
-extern "C" ARM void func_0203bdf4(const short* arg0, char* arg1) {
+// USA: GetSpriteTextString_0203c248
+extern "C" ARM void GetSpriteTextString_0203c248(const short* arg0, char* arg1) {
     Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
     if (var0 == NULL) return;
     Struct_0203bdf4_2* var1;
     int var2 = 0;
-    var1 = var0->unknown_4_;
+    var1 = var0->slots_4_;
 
     for (int var3 = 0; var3 < 10; ++var3) {
         short var4 = arg0[var3];
@@ -53,15 +53,15 @@ extern "C" ARM void func_0203bdf4(const short* arg0, char* arg1) {
     }
 }
 #else
-// USA: func_0203c248
-extern "C" ARM void func_0203c248(char* arg0, int arg1) {
-    Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
-    Struct_0203bdf4_2* var1;
-    short var2;
-    if (var0 == NULL) return;
-    var1 = var0->unknown_4_;
-    var2 = *reinterpret_cast<short*>(arg0 + 0x14);
-    if (var2 < 0) return;
-    func_02042764(var1[var2].unknown_0_, reinterpret_cast<char*>(arg1), 0);
+// USA: GetSpriteTextString_0203c248
+extern "C" ARM void GetSpriteTextString_0203c248(char* spriteText, int outText) {
+    Struct_0203bdf4* spriteTextManager = gSpriteTextManager_02105244;
+    Struct_0203bdf4_2* slots;
+    short slotIndex;
+    if (spriteTextManager == NULL) return;
+    slots = spriteTextManager->slots_4_;
+    slotIndex = *reinterpret_cast<short*>(spriteText + 0x14);
+    if (slotIndex < 0) return;
+    func_02042764(slots[slotIndex].unknown_0_, reinterpret_cast<char*>(outText), 0);
 }
 #endif

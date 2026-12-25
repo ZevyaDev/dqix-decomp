@@ -33,7 +33,7 @@ struct Struct_ov025_021e9edc_4 {
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" Struct_ov025_021e9edc* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
-extern "C" int func_ov025_021def24(void* arg0);
+extern "C" int GetMessageAction_ov025_021def24(void* battleScene);
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" Struct_ov025_021e9edc_2* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" void SetPartyMemberPanelHP_ov000_02176134(Struct_ov000_02176134* panel, unsigned short hp);
@@ -46,7 +46,7 @@ static inline int inline_ov000_02169850(int arg0) {
 extern "C" ARM void func_ov025_021e9edc(void* arg0) {
     void* var0 = GetBattleScene_ov000_02160130();
     Struct_ov025_021e9edc* var1 = GetCurrentBattleAction_ov000_02160f20(var0);
-    if (func_ov025_021def24(var0) != 0) {
+    if (GetMessageAction_ov025_021def24(var0) != 0) {
         return;
     }
     GameState* var2 = GameState::GetInstance();

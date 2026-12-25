@@ -11,7 +11,7 @@
 #endif
 
 struct Struct_0205e57c_6;
-extern "C" int func_0205e830(struct Struct_0205e57c_6* arg0, int arg1);
+extern "C" int IsPacketKindAccepted_0205e830(struct Struct_0205e57c_6* packetQueue, int kind);
 extern "C" void* func_0202ae24(void);
 extern "C" void* func_0202ae18(void);
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov017_021d48f0(void) {
     while ((var5 = func_0205e41c(var2, &var4)) != NULL) {
         unsigned char var6 = var5->unknown_0_;
         if (var6 < 0xbc) {
-            if (func_0205e830((struct Struct_0205e57c_6*)var2, var6)) {
+            if (IsPacketKindAccepted_0205e830((struct Struct_0205e57c_6*)var2, var6)) {
                 gPacketHandlers_ov017_021d7f98[var6](var4, var5, var0, var1, var3);
             }
         }

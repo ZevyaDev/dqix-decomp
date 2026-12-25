@@ -176,7 +176,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void StartBattleWithMembers_ov017_021b848c(Struct_ov017_021b7284_9* battleManager, signed char* joinedMembers, signed char ownerObjectIndex, int isJoiningLate, unsigned short battleZoneId, signed char surpriseSide, int isStartMessageShown, int scriptedBattleId);
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c(void);
 extern "C" int IsBattleJoinRecordComplete_0207d978(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
-extern "C" int func_0207da30(unsigned char* arg0, int arg1, int arg2);
+extern "C" int HasMemberJoinedBattle_0207da30(unsigned char* battleJoinTable, int battleId, int memberIndex);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" void SetBattleJoinDecision_0207d7f4(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId, int memberIndex, int isJoining, signed char ownerObjectIndex, unsigned short battleZoneId, unsigned char surpriseSide);
 extern "C" BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
@@ -333,7 +333,7 @@ done:
         } else {
             BattleJoinRecord_0207d7f4* battleJoinTable = GetBattleJoinTable_0207d78c();
             int isJoiningLate = IsBattleJoinRecordComplete_0207d978(battleJoinTable, battleManager->battleId_24_) != 0 ? 1 : 0;
-            if (func_0207da30((unsigned char*)battleJoinTable, battleManager->battleId_24_, GetProtagonistObjectIndex_020100a8(gameState))) {
+            if (HasMemberJoinedBattle_0207da30((unsigned char*)battleJoinTable, battleManager->battleId_24_, GetProtagonistObjectIndex_020100a8(gameState))) {
                 isJoiningLate = 0;
             }
             if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0) {

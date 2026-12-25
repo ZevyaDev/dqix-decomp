@@ -30,7 +30,7 @@ extern "C" void UploadBGScreenBuffers_0203ba74(void* bgVRAMManager);
 extern "C" void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay);
 
 struct Struct_02020fc4;
-extern "C" void func_0203bb1c(struct Struct_02020fc4* arg0);
+extern "C" void InitBGImage_0203bb1c(struct Struct_02020fc4* image);
 
 struct Struct_02020fc4_2;
 extern "C" void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4);
@@ -155,7 +155,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     loader->GetLoadedFileByID(subScreenDisplay->worldMapImageLoadTaskId_a20_, &fileData, &length);
 
     subScreenDisplay->pImages_20_ = (Struct_020210f8*)allocator->Allocate(sizeof(Struct_020210f8));
-    func_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay->pImages_20_ + 8));
+    InitBGImage_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay->pImages_20_ + 8));
 
     func_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay->pImages_20_ + 8), (char*)fileData, allocator, 1, 0);
     DrawBGImage_0203bcb8((struct BGImage_02020fc4_3*)((char*)subScreenDisplay->pImages_20_ + 8), 0, 0);

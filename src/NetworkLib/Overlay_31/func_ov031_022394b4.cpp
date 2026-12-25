@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
-extern "C" ARM void func_ov031_02239368(int arg0);
+extern "C" ARM void SetWirelessState_ov031_02239368(int wirelessState);
 extern "C" ARM void func_ov031_02239518(void* arg0);
 extern "C" int func_020d68dc(int arg0, unsigned int arg1, void* arg2);
 
@@ -16,7 +16,7 @@ extern struct Struct_ov031_02290d18_8 data_ov031_02290d18;
 
 // USA: func_ov031_022394b4
 extern "C" ARM int func_ov031_022394b4(void) {
-    func_ov031_02239368(3);
+    SetWirelessState_ov031_02239368(3);
     Struct_ov031_022394b4* var0 = data_ov031_02290d18.pWirelessSession_4_;
     unsigned int var1 = var0->unknown_13ac_((void*)((char*)var0 + 0x13c0), var0);
     int var2 = func_020d68dc((int)func_ov031_02239518, var1,
@@ -25,6 +25,6 @@ extern "C" ARM int func_ov031_022394b4(void) {
         return 1;
     }
     SetWirelessError_ov031_022393e4(var2);
-    func_ov031_02239368(9);
+    SetWirelessState_ov031_02239368(9);
     return 0;
 }

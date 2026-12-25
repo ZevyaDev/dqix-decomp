@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_02049468
-extern "C" ARM int func_02049468(unsigned char* arg0) {
-    unsigned char* var0 = *(unsigned char**)(arg0 + 0x13c);
-    return var0 != 0 ? var0[0x4c] : 0xff;
+// USA: GetCombatantTarget_02049468
+extern "C" ARM int GetCombatantTarget_02049468(unsigned char* combatant) {
+    unsigned char* battleState = *(unsigned char**)(combatant + 0x13c);
+    return battleState != 0 ? battleState[0x4c] : 0xff;
 }

@@ -77,18 +77,18 @@ struct Struct_ov000_021643d4_2 {
 };
 
 struct Struct_0201c014 {
-    int unknown_0_;
-    int unknown_4_;
+    int chrFileData_0_;
+    int chrFileSize_4_;
     char unknown_8_[0xb4 - 8];
-    unsigned char unknown_b4_;
-    unsigned char unknown_b5_;
-    signed char unknown_b6_;
+    unsigned char isLoaded_b4_;
+    unsigned char isPlacementPending_b5_;
+    signed char isShown_b6_;
     signed char unknown_b7_;
     signed char unknown_b8_;
     char unknown_b9_;
     unsigned short unknown_ba_;
     signed char unknown_bc_;
-    signed char& inline_ov000_021643d4() { return unknown_b6_; }
+    signed char& inline_ov000_021643d4() { return isShown_b6_; }
 };
 
 static inline Struct_0201c014& inline_ov000_021643d4_2(Zone3D& arg0) {

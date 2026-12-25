@@ -11,22 +11,22 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" void ShowPartyMemberPanels_02027288(unsigned char* subScreenDisplay, int memberIndex);
 extern "C" void SetPartyMemberPanelFlags_0202738c(void* subScreenDisplay, int isSet, int flagBits, int memberIndex);
 
-// USA: func_ov017_021c6034
-extern "C" ARM void func_ov017_021c6034(signed char* arg0) {
+// USA: ShowBattleMemberPanels_ov017_021c6034
+extern "C" ARM void ShowBattleMemberPanels_ov017_021c6034(signed char* memberJoinFlags) {
 #if defined(jpn)
  enum {Enum_ov017_021c6034_1744=0x4c0};
 #else
  enum {Enum_ov017_021c6034_1744=0x6d0};
 #endif
-    struct LocalWireless_0202c1a4* var0 = (struct LocalWireless_0202c1a4*)func_0202ae18();
-    signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4(var0);
-    if (arg0[var1] == 1) return;
-    int var2 = (int)GetGameResources() + 0x3000;
-    unsigned char* var3 = *(unsigned char**)(var2 + Enum_ov017_021c6034_1744);
-    for (int var4 = 0; var4 < 4; var4++) {
-        if (arg0[var4] == 1) {
-            ShowPartyMemberPanels_02027288(var3, var4);
-            SetPartyMemberPanelFlags_0202738c(var3, 1, 1, var4);
+    struct LocalWireless_0202c1a4* wireless = (struct LocalWireless_0202c1a4*)func_0202ae18();
+    signed char ownPlayerIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+    if (memberJoinFlags[ownPlayerIndex] == 1) return;
+    int resourcesBase = (int)GetGameResources() + 0x3000;
+    unsigned char* subScreenDisplay = *(unsigned char**)(resourcesBase + Enum_ov017_021c6034_1744);
+    for (int i = 0; i < 4; i++) {
+        if (memberJoinFlags[i] == 1) {
+            ShowPartyMemberPanels_02027288(subScreenDisplay, i);
+            SetPartyMemberPanelFlags_0202738c(subScreenDisplay, 1, 1, i);
         }
     }
 }

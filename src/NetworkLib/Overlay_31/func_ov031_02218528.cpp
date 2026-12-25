@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-struct Struct_ov031_02218528 { char* unknown_0_; char* pWritePosition_4_; char* pEnd_8_; int unknown_c_; };
-extern "C" int func_ov031_0221883c(void* arg0, Struct_ov031_02218528* arg1, int arg2);
+struct Struct_ov031_02218528 { char* pBuffer_0_; char* pWritePosition_4_; char* pEnd_8_; int size_c_; };
+extern "C" int GrowHTTPRequestText_ov031_0221883c(void* request, Struct_ov031_02218528* requestText, int extraSize);
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 
 extern char gHeaderLineFormat_ov031_02249ed0[];
@@ -18,12 +18,12 @@ extern "C" ARM int func_ov031_02218528(void* arg0, const char* arg1, const char*
 	int var3 = var1->pEnd_8_ - var1->pWritePosition_4_;
 	if (var2 + 1 > var3) {
 		int var4 = var2 - var3 + 1;
-		if (func_ov031_0221883c(arg0, var1, var4) == 0) {
+		if (GrowHTTPRequestText_ov031_0221883c(arg0, var1, var4) == 0) {
 			return 1;
 		}
 	}
 
-	char* var5 = strstr(var1->unknown_0_, data_ov031_02249df8);
+	char* var5 = strstr(var1->pBuffer_0_, data_ov031_02249df8);
 	char var6 = var5[2];
 	char* var7 = var5 + 2;
 	int var8 = strlen(var7) + 1;

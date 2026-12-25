@@ -98,7 +98,7 @@ extern "C" void func_ov024_021f8938(void*, float*, float*, int, void*, void*);
 extern "C" void EstimateActionDamage_ov024_021fa7ec(void*, float*, float*, float*, int*, float, float, void*, void*, int);
 extern "C" void func_ov024_021f8d80(void*, int*, void*, void*, int, float*, float*, int, void*);
 extern "C" void CopyActionEffect_ov024_021f6a4c(void*, void*);
-extern "C" void func_ov024_021fd858(void*);
+extern "C" void EvaluateActionAddedEffect_ov024_021fd858(void*);
 extern "C" void RankCandidateAction_ov024_021f9874(void*, void*, int, int);
 
 struct Struct_ov024_021ff002 {
@@ -215,7 +215,7 @@ extern "C" ARM void EvaluateDamageAction_ov024_021fb490(Struct_ov024_021fb490_5*
             CopyActionEffect_ov024_021f6a4c(&tacticAI->evaluation_25c_.effect_400_, &effect);
             tacticAI->evaluation_25c_.pTarget_40c_ = enemy;
             tacticAI->evaluation_25c_.targetIndex_410_ = enemyIndex;
-            func_ov024_021fd858(tacticAI);
+            EvaluateActionAddedEffect_ov024_021fd858(tacticAI);
         }
         int isGroupEnd = 0;
         if (enemyIndex == tacticAI->enemyCount_9c_ - 1) isGroupEnd = 1;

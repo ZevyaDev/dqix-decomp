@@ -6,11 +6,11 @@
 #define data_ov002_0216cb18 data_ov002_0216d120
 #define data_ov002_0216cb1c data_ov002_0216d124
 #define RG(u, j) (j)
-#define OBJ (var0 + 0xe20)
+#define OBJ (menuBytes + 0xe20)
 #define PAGES 47
 #else
 #define RG(u, j) (u)
-#define OBJ (var0 + 0x2c8 + 0xc00)
+#define OBJ (menuBytes + 0x2c8 + 0xc00)
 #define PAGES 44
 #endif
 
@@ -22,7 +22,7 @@ public:
 typedef void (Struct_ov002_0215bba8_2::*Type_ov002_0215bba8)(void *buf, int flag);
 
 struct Struct_ov002_0216cb18 {
-    int unknown_0_;
+    int windowId_0_;
     int unknown_4_;
 };
 
@@ -45,81 +45,81 @@ extern "C" void SetTextWindowText_0205d5d0(Struct_ov002_0215bba8_3*, int, int, i
 
 struct Struct_ov002_0215bba8 {
     char unknown_0_[0x34];
-    int unknown_34_;
+    int touchedIndex_34_;
 };
-// USA: func_ov002_0215bba8
-extern "C" ARM void func_ov002_0215bba8(Struct_ov002_0215bba8_2 *arg0) {
-    char *var0 = (char *) arg0;
-    int var1   = *(int *) (var0 + 0x1000 + RG(0xbc8, 0xa90));
-    if (var1 == 0) {
+// USA: RefreshMenuWindowText_ov002_0215bba8
+extern "C" ARM void RefreshMenuWindowText_ov002_0215bba8(Struct_ov002_0215bba8_2 *menu) {
+    char *menuBytes = (char *) menu;
+    int cursorChange   = *(int *) (menuBytes + 0x1000 + RG(0xbc8, 0xa90));
+    if (cursorChange == 0) {
         return;
     }
-    int var2 = 0;
-    if (var1 == 2) {
+    int hasFrame = 0;
+    if (cursorChange == 2) {
         if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) {
-            Struct_ov002_0215bba8 *var3 = (Struct_ov002_0215bba8 *) OBJ + 1;
-            var3--;
-            if (var3->unknown_34_ < 0) {
+            Struct_ov002_0215bba8 *windowManager = (Struct_ov002_0215bba8 *) OBJ + 1;
+            windowManager--;
+            if (windowManager->touchedIndex_34_ < 0) {
                 return;
             }
         }
-        var2 = 1;
+        hasFrame = 1;
     }
-    memset(*(void **) (var0 + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
+    memset(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
     if (!(gMenuTextBuilderInitFlags_ov002_0216d3b0[0] & 1)) {
-        Type_ov002_0215bba8 var4      = gNullMemberFunctionPointer_020e6d5c;
-        data_ov002_0216d10c[0]  = var4;
+        Type_ov002_0215bba8 nullBuilder      = gNullMemberFunctionPointer_020e6d5c;
+        data_ov002_0216d10c[0]  = nullBuilder;
 #if defined(jpn)
-        data_ov002_0216d10c[24] = var4;
-        data_ov002_0216d10c[31] = var4;
-        data_ov002_0216d10c[34] = var4;
-        data_ov002_0216d10c[35] = var4;
-        data_ov002_0216d10c[39] = var4;
-        data_ov002_0216d10c[43] = var4;
-        data_ov002_0216d10c[44] = var4;
-        data_ov002_0216d10c[45] = var4;
-        data_ov002_0216d10c[46] = var4;
+        data_ov002_0216d10c[24] = nullBuilder;
+        data_ov002_0216d10c[31] = nullBuilder;
+        data_ov002_0216d10c[34] = nullBuilder;
+        data_ov002_0216d10c[35] = nullBuilder;
+        data_ov002_0216d10c[39] = nullBuilder;
+        data_ov002_0216d10c[43] = nullBuilder;
+        data_ov002_0216d10c[44] = nullBuilder;
+        data_ov002_0216d10c[45] = nullBuilder;
+        data_ov002_0216d10c[46] = nullBuilder;
 #else
-        data_ov002_0216d10c[23] = var4;
-        data_ov002_0216d10c[30] = var4;
-        data_ov002_0216d10c[36] = var4;
-        data_ov002_0216d10c[40] = var4;
-        data_ov002_0216d10c[41] = var4;
-        data_ov002_0216d10c[42] = var4;
-        data_ov002_0216d10c[43] = var4;
+        data_ov002_0216d10c[23] = nullBuilder;
+        data_ov002_0216d10c[30] = nullBuilder;
+        data_ov002_0216d10c[36] = nullBuilder;
+        data_ov002_0216d10c[40] = nullBuilder;
+        data_ov002_0216d10c[41] = nullBuilder;
+        data_ov002_0216d10c[42] = nullBuilder;
+        data_ov002_0216d10c[43] = nullBuilder;
 #endif
         gMenuTextBuilderInitFlags_ov002_0216d3b0[0] |= 1;
     }
-    int var5 = *(int *) (var0 + 0x1000 + RG(0xbb8, 0xa80));
-    if (data_ov002_0216d10c[var5] == 0) {
+    int activeWindowId = *(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80));
+    if (data_ov002_0216d10c[activeWindowId] == 0) {
         return;
     }
 #if !defined(jpn)
-    if (FindTextWindow_0205d81c(OBJ, (unsigned char) var5) != 0) {
+    if (FindTextWindow_0205d81c(OBJ, (unsigned char) activeWindowId) != 0) {
 #endif
-        (arg0->*data_ov002_0216d10c[*(int *) (var0 + 0x1000 + RG(0xbb8, 0xa80))])(*(void **) (var0 + 0x1000 + RG(0xbd0, 0xa98)), var2);
-        APPLY((Struct_ov002_0215bba8_3*)OBJ, (unsigned char) *(int *) (var0 + 0x1000 + RG(0xbb8, 0xa80)), (int)(*(void **) (var0 + 0x1000 + RG(0xbd0, 0xa98))));
+        (menu->*data_ov002_0216d10c[*(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80))])(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), hasFrame);
+        APPLY((Struct_ov002_0215bba8_3*)OBJ, (unsigned char) *(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80)), (int)(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98))));
 #if !defined(jpn)
     }
 #endif
-    if (*(int *) (var0 + 0x1000 + RG(0xbcc, 0xa94)) == 0) {
+    if (*(int *) (menuBytes + 0x1000 + RG(0xbcc, 0xa94)) == 0) {
         return;
     }
-    for (int var6 = 0; data_ov002_0216cb18[var6].unknown_0_ >= 0; var6++) {
-        if (*(int *) (var0 + 0x1000 + RG(0xbb8, 0xa80)) == data_ov002_0216cb18[var6].unknown_0_) {
-            int var7 = data_ov002_0216cb1c[var6].unknown_0_;
-            memset(*(void **) (var0 + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
-            if (data_ov002_0216d10c[var7] == 0) {
+    for (int i = 0; data_ov002_0216cb18[i].windowId_0_ >= 0; i++) {
+        if (*(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80)) == data_ov002_0216cb18[i].windowId_0_) {
+            int linkedWindowId = data_ov002_0216cb1c[i].windowId_0_;
+            memset(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
+            if (data_ov002_0216d10c[linkedWindowId] == 0) {
                 break;
             }
 #if !defined(jpn)
-            if (FindTextWindow_0205d81c(OBJ, var7) == 0) {
+            if (FindTextWindow_0205d81c(OBJ, linkedWindowId) == 0) {
                 continue;
             }
 #endif
-            (arg0->*data_ov002_0216d10c[var7])(*(void **) (var0 + 0x1000 + RG(0xbd0, 0xa98)), var2);
-            APPLY((Struct_ov002_0215bba8_3*)OBJ, (unsigned char) var7, (int)(*(void **) (var0 + 0x1000 + RG(0xbd0, 0xa98))));
+            (menu->*data_ov002_0216d10c[linkedWindowId])(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), hasFrame);
+            APPLY((Struct_ov002_0215bba8_3*)OBJ, (unsigned char) linkedWindowId, (int)(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98))));
         }
     }
-    *(int *) (var0 + 0x1000 + RG(0xbcc, 0xa94)) = 0;
+    *(int *) (menuBytes + 0x1000 + RG(0xbcc, 0xa94)) = 0;
 }

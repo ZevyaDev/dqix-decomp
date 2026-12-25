@@ -12,7 +12,7 @@ struct Struct_ov031_02208ab0 {
     unsigned char unknown_455_;
 };
 
-extern "C" int func_ov031_02208a40(const unsigned char*, int, int);
+extern "C" int ChooseSSLCipherSuite_ov031_02208a40(const unsigned char*, int, int);
 
 // USA: func_ov031_02208ab0
 extern "C" ARM int func_ov031_02208ab0(Struct_ov031_02208ab0* arg0, const unsigned char* arg1) {
@@ -22,10 +22,10 @@ extern "C" ARM int func_ov031_02208ab0(Struct_ov031_02208ab0* arg0, const unsign
     int var3;
     int var4;
     unsigned short var5;
-    var3 = func_ov031_02208aa0(arg1[0], arg1[1]);
+    var3 = IsSSLVersion3_ov031_02208aa0(arg1[0], arg1[1]);
     if (!var3) return var3;
     var1 = (arg1[2] << 8) + arg1[3];
-    var5 = func_ov031_02208a40(arg1 + 8, var1 / 3, 3);
+    var5 = ChooseSSLCipherSuite_ov031_02208a40(arg1 + 8, var1 / 3, 3);
     if (!var5) return var5;
     arg0->unknown_32_ = var5;
     var4 = (arg1[4] << 8) + arg1[5];

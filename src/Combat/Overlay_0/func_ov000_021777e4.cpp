@@ -60,10 +60,9 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetHPLevel_ov000_02170c7c(Struct_ov000_021777e4* panel);
 extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
 #if defined(jpn)
-extern "C" void func_0203bdf4(char* arg0, char* arg1);
-#define func_0203c248 func_0203bdf4
+extern "C" void GetSpriteTextString_0203c248(char* arg0, char* arg1);
 #else
-extern "C" void func_0203c248(char* arg0, char* arg1);
+extern "C" void GetSpriteTextString_0203c248(char* spriteText, char* outText);
 #endif
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
@@ -119,7 +118,7 @@ extern "C" ARM void BuildTacticsMemberListText_ov000_021777e4(Struct_ov000_02177
         tactic = memberData->tactic_94c_;
 
         AppendHPColorTag_02041dd0(buffer, GetHPLevel_ov000_02170c7c(panel));
-        func_0203c248(panel->nameText_68_, memberName);
+        GetSpriteTextString_0203c248(panel->nameText_68_, memberName);
         AppendMenuEntry_02041b70(buffer, entryIndex, memberName);
         AppendXPositionTag_02041a28(buffer, 0x4e);
         AppendHPColorTag_02041dd0(buffer, 0);

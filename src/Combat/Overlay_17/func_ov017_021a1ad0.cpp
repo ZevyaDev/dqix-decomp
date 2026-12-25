@@ -42,7 +42,7 @@ extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*, in
 extern "C" void UpdateFieldMonster_02076b58(FieldMonster_02076a8c_2*);
 extern "C" int func_0201b5d8(int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_ov017_021c9544(int, int, int, int);
+extern "C" void SendFieldMonsterDespawn_ov017_021c9544(int, int, int, int);
 extern "C" int* func_0202ae18();
 extern "C" unsigned short* GetZone3D_02012fe4();
 extern "C" int IsNotLocalWirelessGuest_0202c508(int*);
@@ -109,7 +109,7 @@ collisionComplete:
                     InitFieldMonster_02076a8c(monster);
                     monster->obj3D_0_.MakeHidden();
                     if (IsLocalWirelessOn_0202b7d8(wireless) && activeZone) {
-                        func_ov017_021c9544(activeZone->zoneId_0_, j, monster->obj3D_0_.unknown_2_, targetObjectIndex);
+                        SendFieldMonsterDespawn_ov017_021c9544(activeZone->zoneId_0_, j, monster->obj3D_0_.unknown_2_, targetObjectIndex);
                     }
                 }
             }

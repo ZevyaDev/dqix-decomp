@@ -14,7 +14,7 @@ void BlockCurrentContext(struct BlockedContextList* list);
 extern "C" void func_020c9be0(void);
 extern "C" int StartAccessPointWireless_ov031_0220cae0(void* startSettings, void (*callback)(void));
 extern "C" int StopAccessPointWireless_ov031_0220cce4(void);
-extern "C" int func_ov031_0220cdf4(int arg0, int arg1, int arg2);
+extern "C" int StartOrUpdateAccessPointSearch_ov031_0220cdf4(int accessPointAddress, int ssid, int searchFlags);
 extern "C" int StopAccessPointSearch_ov031_0220cf6c(void);
 extern "C" int ConnectToAccessPoint_ov031_0220d010(void* accessPoint, unsigned char* securitySettings, int optionFlags);
 extern "C" int DisconnectFromAccessPoint_ov031_0220d214(void);
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 			int var2 = gWirelessConnectState_ov031_02291f24.unknown_c_ != 0 ? 0xc00000 : 0x800000;
 			char* var3 = gWirelessConnectParameters_ov031_0224c954.unknown_4_;
 			int var4 = (gWirelessConnectParameters_ov031_0224c954.unknown_8_ | 0xbffe) | var2;
-			var0 = func_ov031_0220cdf4((int)var3, (int)var3 + 0x58, var4);
+			var0 = StartOrUpdateAccessPointSearch_ov031_0220cdf4((int)var3, (int)var3 + 0x58, var4);
 			break;
 		}
 		case 4:

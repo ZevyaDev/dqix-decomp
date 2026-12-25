@@ -17,8 +17,8 @@ struct Struct_ov017_0219593c {
 	int unknown_124_;
 };
 
-struct Struct_ov003_021638e4 { unsigned char unknown_0_[0x24]; void* unknown_24_; };
-extern "C" void func_ov017_021b6b8c(Struct_ov003_021638e4* arg0);
+struct Struct_ov003_021638e4 { unsigned char unknown_0_[0x24]; void* pPattyMenu_24_; };
+extern "C" void EndPattyMenuTask_ov017_021b6b8c(Struct_ov003_021638e4* task);
 
 // USA: func_ov017_0219593c
 extern "C" ARM void func_ov017_0219593c(void) {
@@ -40,5 +40,5 @@ extern "C" ARM void func_ov017_0219593c(void) {
 	}
 	var2 = *(unsigned char**)(var0 + 0x3000 + Enum_ov017_0219593c_2816);
 	if (var2[2] == 0) return;
-	func_ov017_021b6b8c((Struct_ov003_021638e4*)var2);
+	EndPattyMenuTask_ov017_021b6b8c((Struct_ov003_021638e4*)var2);
 }

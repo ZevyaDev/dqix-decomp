@@ -40,7 +40,7 @@ extern "C" ARM int func_ov004_02168760(void) {
     *(int*)(var1 + 0x10) = 0;
     var1[7] = var2;
 
-    func_0200fba4(var0, var1);
+    SetZoneEntry_0200fba4(var0, var1);
 
     unsigned short var4 = *(unsigned short*)GetZone3D_02012fe4();
 

@@ -18,7 +18,7 @@ extern "C" void OpenSkillPointsWindows_ov002_02160274(void *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern char gSoundEffectManager_02108760[];
 #if defined(jpn)
-extern "C" void func_ov002_0215bba8(char *arg0);
+extern "C" void RefreshMenuWindowText_ov002_0215bba8(char *menu);
 #endif
 
 #if defined(jpn)
@@ -45,7 +45,7 @@ extern "C" ARM void UpdateSkillPointsMemberListWindow_ov002_02169520(char *menu)
     if (previousCursorIndex != *(short *) (menu + 0x1c08 + Enum_ov002_02169520_0)) *(int *) (menu + 0x1bcc + Enum_ov002_02169520_0) = 1;
     *(signed char *) (menu + 0x1c20 + Enum_ov002_02169520_0) = GetMemberListEntry_ov002_021574d4(menu, *(short *) (menu + 0x1c08 + Enum_ov002_02169520_0));
 #if defined(jpn)
-    func_ov002_0215bba8(menu);
+    RefreshMenuWindowText_ov002_0215bba8(menu);
 #endif
     int isConfirmKeyPressed                      = g_keyManager.TestKeysPressed(0x601);
     int isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((struct Struct_ov002_02164748*)(menu + 0xec8 + Enum_ov002_02169520_0_2), 0x14)) ? 1 : 0;

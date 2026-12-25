@@ -2,9 +2,9 @@
 #include "NitroSDK/ProcessorContext.h"
 
 struct Struct_ov031_022054fc {
-	unsigned short unknown_0_;
+	unsigned short stackSize_0_;
 	unsigned char unknown_2_;
-	unsigned char unknown_3_;
+	unsigned char queueCapacity_3_;
 };
 
 struct ValueQueue_ov031_0224e204 {
@@ -14,7 +14,7 @@ struct ValueQueue_ov031_0224e204 {
 
 struct Struct_01ffd34c;
 
-extern "C" int func_ov031_022054fc(Struct_ov031_022054fc* arg0);
+extern "C" int CalculateWorkerMemorySize_ov031_022054fc(Struct_ov031_022054fc* workerSettings);
 extern "C" void InitValueQueue_020c7de4(ValueQueue_ov031_0224e204* queue, int entries, int capacity);
 struct Mutex;
 void ZeroInitializeMutex(Mutex*);
@@ -24,10 +24,10 @@ extern "C" void func_ov031_022052b4(void);
 
 // USA: func_ov031_02205648
 extern "C" ARM int func_ov031_02205648(int arg0, void* arg1, Struct_ov031_022054fc* arg2) {
-	int var0 = func_ov031_022054fc(arg2);
-	InitValueQueue_020c7de4((ValueQueue_ov031_0224e204*)arg1, arg0, arg2->unknown_3_);
+	int var0 = CalculateWorkerMemorySize_ov031_022054fc(arg2);
+	InitValueQueue_020c7de4((ValueQueue_ov031_0224e204*)arg1, arg0, arg2->queueCapacity_3_);
 	ZeroInitializeMutex((Mutex*)((char*)arg1 + 0xe0));
-	PopulateContext((ProcessorContext*)((char*)arg1 + 0x20), (unsigned int)func_ov031_022052b4, (unsigned int)arg1, arg0 + var0, arg2->unknown_0_, arg2->unknown_2_);
+	PopulateContext((ProcessorContext*)((char*)arg1 + 0x20), (unsigned int)func_ov031_022052b4, (unsigned int)arg1, arg0 + var0, arg2->stackSize_0_, arg2->unknown_2_);
 	MarkContextReadyAndSwitch((ProcessorContext*)((char*)arg1 + 0x20));
 	return arg0 + var0;
 }

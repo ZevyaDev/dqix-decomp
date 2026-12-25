@@ -12,7 +12,7 @@ extern "C" void* GetBattleJoinTable_0207d78c(void);
 struct BattleJoinRecord_0207d7f4 { unsigned short unknown_0_; unsigned short battleZoneId_2_; unsigned int unknown_4_; unsigned int unknown_8_; };
 extern "C" BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" int IsBattleJoinRecordComplete_0207d978(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
-extern "C" int func_0207da30(unsigned char* arg0, int arg1, int arg2);
+extern "C" int HasMemberJoinedBattle_0207da30(unsigned char* battleJoinTable, int battleId, int memberIndex);
 
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021c5f54(int arg0, Struct_ov017_021c5f54* arg1, i
     }
     if (IsBattleJoinRecordComplete_0207d978(var0, arg1->unknown_4_))
         return;
-    if (func_0207da30((unsigned char*)var0, arg1->unknown_4_, arg0))
+    if (HasMemberJoinedBattle_0207da30((unsigned char*)var0, arg1->unknown_4_, arg0))
         return;
     SetBattleJoinDecision_0207d7f4(var0, arg1->unknown_4_, arg0, arg1->unknown_8_, -1, arg1->unknown_6_, 0);
     StartJoinedBattle_0207dcf0(arg1->unknown_4_);

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_ov000_0215fd7c
-extern "C" ARM void func_ov000_0215fd7c(void* arg0) {
-    memset(arg0, 0, 0x20);
+// USA: ClearActionResult_ov000_0215fd7c
+extern "C" ARM void ClearActionResult_ov000_0215fd7c(void* result) {
+    memset(result, 0, 0x20);
 }

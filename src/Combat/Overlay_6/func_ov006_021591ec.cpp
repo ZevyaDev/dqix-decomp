@@ -13,12 +13,12 @@ struct Struct_ov006_021591ec {
     short categoryTextId_362_;
 };
 
-// USA: func_ov006_021591ec
-extern "C" ARM unsigned short func_ov006_021591ec(struct Struct_ov006_021591ec* arg0) {
-    unsigned short var0 = 0;
-    short var1 = arg0->categoryTextId_362_ - 0x5b;
-    if (var1 >= 0) {
-        var0 = arg0->pEntryCounts_50_[var1];
+// USA: GetKrakPotCategoryEntryCount_ov006_021591ec
+extern "C" ARM unsigned short GetKrakPotCategoryEntryCount_ov006_021591ec(struct Struct_ov006_021591ec* menu) {
+    unsigned short entryCount = 0;
+    short category = menu->categoryTextId_362_ - 0x5b;
+    if (category >= 0) {
+        entryCount = menu->pEntryCounts_50_[category];
     }
-    return var0;
+    return entryCount;
 }

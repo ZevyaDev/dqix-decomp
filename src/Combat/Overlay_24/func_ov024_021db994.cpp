@@ -22,9 +22,9 @@ struct Struct_ov024_021db994_2 {
 };
 struct Struct_ov024_021db994_3 { char unknown_0_[0x30]; short unknown_30_; };
 
-extern "C" int func_ov024_021e96e4(struct Struct_ov024_021db994_2* arg0, int arg1,
-    struct Struct_ov024_021db994_3* arg2, int arg3, signed char arg4,
-    int arg5, unsigned char arg6);
+extern "C" int SelectAgilityBuffMessage_ov024_021e96e4(struct Struct_ov024_021db994_2* actionRunner, int targetIndex,
+    struct Struct_ov024_021db994_3* action, int isLowering, signed char buff,
+    int isAgilityChanged, unsigned char isHit);
 
 // USA: ApplyAgilityBuffEffect_ov024_021db994
 extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_021db994_2* arg0, int arg1, int arg2, struct Struct_ov024_021db994_3* arg3, int arg4, int arg5, unsigned char arg6) {
@@ -51,7 +51,7 @@ extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_0
     }
     void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var5) return 0;
-    unsigned short var6 = func_ov024_021e96e4(arg0, arg2, arg3, (unsigned char)var3, (signed char)var2, var1, arg6);
+    unsigned short var6 = SelectAgilityBuffMessage_ov024_021e96e4(arg0, arg2, arg3, (unsigned char)var3, (signed char)var2, var1, arg6);
     ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var6);
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var6);
     struct Struct_ov024_021db994* var7 = (struct Struct_ov024_021db994*)((char*)arg0->pTarget_c_ + 0x1c);

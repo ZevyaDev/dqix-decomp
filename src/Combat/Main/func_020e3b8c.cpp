@@ -51,25 +51,25 @@ extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct Qu
 
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
 
-// USA: func_020e3b8c
-extern "C" ARM void func_020e3b8c(char* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned char arg7)
+// USA: QueueVocationLevelTask_020e3b8c
+extern "C" ARM void QueueVocationLevelTask_020e3b8c(char* gameResources, int memberIndex, int level, int vocation, int isSentToOtherConsoles, int flags, int experience, unsigned char isFullRestore)
 {
-    struct VocationLevelTask_020e3b8c_2* var0 = (struct VocationLevelTask_020e3b8c_2*)(arg0 + Enum_020e3b8c_15364 + arg1 * (int)sizeof(struct VocationLevelTask_020e3b8c_2));
+    struct VocationLevelTask_020e3b8c_2* task = (struct VocationLevelTask_020e3b8c_2*)(gameResources + Enum_020e3b8c_15364 + memberIndex * (int)sizeof(struct VocationLevelTask_020e3b8c_2));
 
-    if (IsNodeInQueue_02046b38(*(struct Queue_02046b38**)(arg0 + Enum_020e3b8c_14084), (struct QueueNode_02046b38_2*)var0)) {
-        func_020e3ed8((struct Struct_020e3b8c*)var0);
-        RemoveFromQueue_02046a8c(*(void**)(arg0 + Enum_020e3b8c_14084), var0);
+    if (IsNodeInQueue_02046b38(*(struct Queue_02046b38**)(gameResources + Enum_020e3b8c_14084), (struct QueueNode_02046b38_2*)task)) {
+        func_020e3ed8((struct Struct_020e3b8c*)task);
+        RemoveFromQueue_02046a8c(*(void**)(gameResources + Enum_020e3b8c_14084), task);
     }
 
-    ResetVocationLevelTask_020e3c34(var0);
+    ResetVocationLevelTask_020e3c34(task);
 
-    var0->memberIndex_9_ = (unsigned char)arg1;
-    var0->level_a_ = (unsigned short)arg2;
-    var0->vocation_c_ = arg3;
-    var0->isSentToOtherConsoles_8_ = (arg4 != 0) ? 1 : 0;
-    var0->flags_20_ = arg5;
-    var0->experience_10_ = arg6;
-    var0->isFullRestore_24_ = arg7;
+    task->memberIndex_9_ = (unsigned char)memberIndex;
+    task->level_a_ = (unsigned short)level;
+    task->vocation_c_ = vocation;
+    task->isSentToOtherConsoles_8_ = (isSentToOtherConsoles != 0) ? 1 : 0;
+    task->flags_20_ = flags;
+    task->experience_10_ = experience;
+    task->isFullRestore_24_ = isFullRestore;
 
-    AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(arg0 + Enum_020e3b8c_14084), (struct QueueNode_0201bdac*)var0);
+    AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(gameResources + Enum_020e3b8c_14084), (struct QueueNode_0201bdac*)task);
 }

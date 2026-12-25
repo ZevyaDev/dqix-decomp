@@ -12,7 +12,7 @@ extern "C" void func_020945ac(struct Struct_02093428_5* arg0);
 extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void MarkInRealmOfTheMighty_02011b24(struct Struct_02011b24* gameState);
-extern "C" void func_02011af0(void* arg0);
+extern "C" void ResetRealmOfTheMightyFlags_02011af0(void* gameState);
 extern "C" void QueueTeleportTask_ov017_021acd30(char* gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
 extern "C" void func_ov017_021cf4b0(int arg0, int arg1);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
@@ -131,7 +131,7 @@ extern "C" ARM void UpdateCallToArmsReply_02093428(struct Struct_02093428_6* cal
             }
         }
         QueueTeleportTask_ov017_021acd30((char*)GetResources_0200fb8c((int*)gameState), 1, isHostInBattle, 0);
-        func_02011af0(gameState);
+        ResetRealmOfTheMightyFlags_02011af0(gameState);
         if (((struct Struct_02093428_3*)gameState)->isCallerInRealmOfTheMighty_7f75_ != 0) {
             MarkInRealmOfTheMighty_02011b24((struct Struct_02011b24*)gameState);
         }

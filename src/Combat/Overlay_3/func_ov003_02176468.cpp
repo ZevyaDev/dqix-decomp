@@ -31,18 +31,18 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 struct YesNoWindow_020e280c;
 extern "C" void OpenYesNoWindow_020e280c(struct YesNoWindow_020e280c* yesNoWindow, void* objVRAMEnd);
 
-// USA: func_ov003_02176468
-extern "C" ARM void func_ov003_02176468(unsigned char* arg0) {
-    *(short*)(arg0 + Enum_ov003_02176468_4094) = 1;
-    *(short*)(arg0 + Enum_ov003_02176468_4096) = *(short*)(arg0 + Enum_ov003_02176468_4098) = 2;
-    *(short*)((char*)(*(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_02176468_2204)) + Enum_ov003_02176468_54) = *(short*)(arg0 + Enum_ov003_02176468_4098);
-    OpenMenuLayoutWindow_020813ec(*(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_02176468_2204), *(short*)(arg0 + Enum_ov003_02176468_4094));
-    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + Enum_ov003_02176468_2188));
-    *(void**)(arg0 + Enum_ov003_02176468_4088) = 0;
+// USA: OpenShopYesNoWindow_ov003_02176468
+extern "C" ARM void OpenShopYesNoWindow_ov003_02176468(unsigned char* shop) {
+    *(short*)(shop + Enum_ov003_02176468_4094) = 1;
+    *(short*)(shop + Enum_ov003_02176468_4096) = *(short*)(shop + Enum_ov003_02176468_4098) = 2;
+    *(short*)((char*)(*(struct MenuLayout_0207fdcc_2**)(shop + Enum_ov003_02176468_2204)) + Enum_ov003_02176468_54) = *(short*)(shop + Enum_ov003_02176468_4098);
+    OpenMenuLayoutWindow_020813ec(*(struct MenuLayout_0207fdcc_2**)(shop + Enum_ov003_02176468_2204), *(short*)(shop + Enum_ov003_02176468_4094));
+    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + Enum_ov003_02176468_2188));
+    *(void**)(shop + Enum_ov003_02176468_4088) = 0;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
-    if (*(void**)arg0 == 0) {
+    if (*(void**)shop == 0) {
         return;
     }
-    HideMenuLayoutWindow_02080c04(*(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_02176468_2204), *(short*)(arg0 + Enum_ov003_02176468_4094));
-    OpenYesNoWindow_020e280c((struct YesNoWindow_020e280c*)(*(void**)arg0), (void*)-1);
+    HideMenuLayoutWindow_02080c04(*(struct MenuLayout_0207fdcc_2**)(shop + Enum_ov003_02176468_2204), *(short*)(shop + Enum_ov003_02176468_4094));
+    OpenYesNoWindow_020e280c((struct YesNoWindow_020e280c*)(*(void**)shop), (void*)-1);
 }

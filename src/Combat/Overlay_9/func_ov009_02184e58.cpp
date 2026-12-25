@@ -701,10 +701,10 @@ extern "C" void UpdateCamera_0202e0a4(void* camera);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
-extern "C" int func_ov009_02188b14(void* arg0, int arg1, int arg2);
+extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" void func_ov023_021e5e68(void* arg0, short arg1, short arg2);
-extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
+extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void func_ov023_021da274(void* arg0);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
@@ -950,8 +950,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
             appearance->hairColor_15_0_ = hairColor;
         }
         func_ov009_02188bf8((unsigned char*)menu, menu->bodyTypes_da4_[menu->gender_da3_], &appearance->widthScale_18_, &appearance->heightScale_1a_);
-        short faceItemId = func_ov009_02188b14(menu, 5, menu->faces_da6_[menu->gender_da3_]) + 0x233c;
-        short hairstyleItemId = func_ov009_02188b14(menu, 3, menu->hairstyles_dac_[menu->gender_da3_]) + 0x2328;
+        short faceItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 5, menu->faces_da6_[menu->gender_da3_]) + 0x233c;
+        short hairstyleItemId = GetCompanionCreationPickItemOffset_ov009_02188b14(menu, 3, menu->hairstyles_dac_[menu->gender_da3_]) + 0x2328;
         equippedItems = data_ov009_0218aa40;
         equippedItems.itemIds_0_[2] = faceItemId;
         equippedItems.itemIds_0_[3] = hairstyleItemId;
@@ -962,8 +962,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
 
         if (menu->vocation_da2_ != 0)
         {
-            func_ov023_021e6150(MODEL0, 1);
-            func_ov023_021e6150(MODEL1, 1);
+            SetCharacterModelFemaleStandDisabled_ov023_021e6150(MODEL0, 1);
+            SetCharacterModelFemaleStandDisabled_ov023_021e6150(MODEL1, 1);
             switch (menu->vocation_da2_)
             {
             case 1:

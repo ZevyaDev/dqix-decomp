@@ -5,7 +5,7 @@ struct Struct_ov023_021fa03c;
 struct Struct_ov023_021fa03c_2;
 extern "C" Struct_ov023_021fa03c_2* func_ov023_021fa03c(Struct_ov023_021fa03c*);
 struct Struct_ov023_021f9eb4;
-extern "C" void func_ov023_021f9eb4(Struct_ov023_021f9eb4*);
+extern "C" void ClearMenuObjectMove_ov023_021f9eb4(Struct_ov023_021f9eb4*);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 
 class Struct_ov023_021fa078 {
@@ -32,7 +32,7 @@ struct Struct_ov023_021fa078_2 {
 extern "C" ARM void StartMenuObjectMove_ov023_021fa078(Struct_ov023_021fa03c* objectMover, void* menu, unsigned short objectId, Vector3i* targetPosition, int maxSpeed, int acceleration) {
     Struct_ov023_021fa078_2* move = (Struct_ov023_021fa078_2*)func_ov023_021fa03c(objectMover);
     if (move == NULL) return;
-    func_ov023_021f9eb4((Struct_ov023_021f9eb4*)move);
+    ClearMenuObjectMove_ov023_021f9eb4((Struct_ov023_021f9eb4*)move);
     move->moveType_2_ = 1;
     move->objectId_0_ = objectId;
     void* objectList = GetMenuObjectList_ov011_021849c8(menu);

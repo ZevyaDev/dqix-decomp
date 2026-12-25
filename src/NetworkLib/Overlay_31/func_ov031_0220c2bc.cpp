@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short*, int);
-extern "C" void func_ov031_0220bf5c(unsigned short*, unsigned short*, int);
+extern "C" void SquareBigNumber_ov031_0220bf5c(unsigned short*, unsigned short*, int);
 extern "C" void DivideBigNumber_ov031_0220c0dc(unsigned short*, unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
 extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short*, unsigned short*, unsigned short*, int);
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov031_0220c2bc(unsigned short* arg0, unsigned short* ar
         ++var2;
     } while ((unsigned int)var2 < (unsigned int)(arg3 << 4)); }
     if ((unsigned int)var2 < (unsigned int)(arg3 << 4)) { do {
-        func_ov031_0220bf5c(var0, arg0, arg3);
+        SquareBigNumber_ov031_0220bf5c(var0, arg0, arg3);
         VectorizedInvertedMemcpy(var0, arg0, arg3 * 2);
         if (arg4) DivideBigNumber_ov031_0220c0dc(0, arg0, arg4, arg0, arg3, var1);
         if ((arg2 + (arg3 - (var2 >> 4)))[-1] & (0x8000u >> (var2 & 15))) {

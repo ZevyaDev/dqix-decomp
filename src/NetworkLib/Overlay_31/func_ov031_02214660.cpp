@@ -15,7 +15,7 @@ struct Struct_ov031_02214660 {
     unsigned char unknown_d0c_0_ : 4;
     unsigned char unknown_d0c_4_ : 4;
 };
-extern "C" int func_ov031_0221474c(void*);
+extern "C" int ListSavedConnectionSSIDs_ov031_0221474c(void*);
 extern unsigned char gUSBConnectorSSID_ov031_02249abc[];
 extern unsigned char gWayportSSID_ov031_02245fd8[];
 extern unsigned char gNintendoWFCSSID_ov031_02245fe8[];
@@ -24,7 +24,7 @@ extern unsigned char gNintendoWFCSSID_ov031_02245fe8[];
 extern "C" ARM int func_ov031_02214660(Struct_ov031_02214660* arg0) {
     int var0;
     Struct_ov031_02214660_2* var1 = arg0->unknown_300_;
-    var0 = func_ov031_0221474c(arg0);
+    var0 = ListSavedConnectionSSIDs_ov031_0221474c(arg0);
     var1 += var0;
     if (arg0->unknown_d0c_0_ == 0 || arg0->unknown_d0c_0_ == 4) {
         VectorizedInvertedMemcpy(gUSBConnectorSSID_ov031_02249abc, var1->unknown_4_, 8);

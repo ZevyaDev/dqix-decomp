@@ -25,7 +25,7 @@ extern "C" void* ConstructSPRSprite_0201c0e8(void* element);
 extern "C" void func_020982b4(void* arg0);
 
 struct Struct_0201c014;
-extern "C" void func_0208f7ec(struct Struct_0201c014* arg0);
+extern "C" void ResetGrottoEntrance_0208f7ec(struct Struct_0201c014* grottoEntrance);
 
 struct Struct_020134e0_2;
 extern "C" void func_02094d00(struct Struct_020134e0_2* arg0);
@@ -46,7 +46,7 @@ extern "C" ARM void* ConstructZone3D_0201c014(void* zone) {
     ActiveGrottoClass* grotto = (ActiveGrottoClass*)((char*)zone + Enum_0201c014_1004 + Enum_0201c014_8192);
     ((FloorMap*)((char*)grotto + Enum_0201c014_456))->Clear();
     grotto->Clear();
-    func_0208f7ec((struct Struct_0201c014*)((char*)zone + Enum_0201c014_612 + 0x2400));
+    ResetGrottoEntrance_0208f7ec((struct Struct_0201c014*)((char*)zone + Enum_0201c014_612 + 0x2400));
     func_02094d00((struct Struct_020134e0_2*)((char*)zone + Enum_0201c014_804 + 0x2400));
     ((SafeAllocator*)((char*)zone + Enum_0201c014_1840 + 0x2000))->ResetAllocatorPointer();
     InitItemTable_020de824((char*)zone + Enum_0201c014_852 + 0x2400);

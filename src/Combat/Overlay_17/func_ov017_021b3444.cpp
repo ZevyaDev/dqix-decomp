@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov017_021b3444;
-extern "C" unsigned char func_ov017_021b354c(Struct_ov017_021b3444* arg0);
+extern "C" unsigned char IsPartyMemberModelReloadPending_ov017_021b354c(Struct_ov017_021b3444* partyMember);
 extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
 
 extern int gItemDataPath_020f2a38;
@@ -24,7 +24,7 @@ extern "C" ARM int func_ov017_021b3444(struct Struct_ov017_021b3444_2* arg0) {
     int var1 = (int)BackgroundLoader::GetInstance();
     GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->memberIndex_8_);
     if (var2 != 0) {
-        if (func_ov017_021b354c((Struct_ov017_021b3444*)var2) != 0) {
+        if (IsPartyMemberModelReloadPending_ov017_021b354c((Struct_ov017_021b3444*)var2) != 0) {
 #if defined(jpn)
             arg0->loadTaskId_10_ = ((BackgroundLoader*)(var1))->QueueLoadGP1((const char*)(gItemDataPath_020f2a38), (SafeAllocator*)(0));
 #else

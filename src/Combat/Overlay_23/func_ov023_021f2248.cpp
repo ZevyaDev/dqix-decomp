@@ -5,7 +5,7 @@
 #include "Resource/MonsterDefinition.h"
 
 struct Struct_ov023_021edc08_5 {
-    unsigned int unknown_0_, unknown_4_, unknown_8_;
+    unsigned int pSingularText_0_, pPluralText_4_, grammar_8_;
 };
 struct StringList_02072a68_2 {
     int unknown_0_[4];

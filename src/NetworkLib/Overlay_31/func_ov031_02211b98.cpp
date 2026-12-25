@@ -2,7 +2,7 @@
 
 struct Struct_ov031_0224e5ac {
 	void* pFree_0_;
-	void* unknown_4_;
+	void* pAllocate_4_;
 };
 
 extern Struct_ov031_0224e5ac gNetworkAllocatorProcs_ov031_0224e5ac;

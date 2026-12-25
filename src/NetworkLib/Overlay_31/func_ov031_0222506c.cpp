@@ -17,28 +17,28 @@ extern unsigned short data_ov031_02248aca[];
 struct Struct_ov031_0222506c_2 { unsigned char unknown_0_[0x114]; Struct_ov031_02222c18* pCursorSprite_114_; unsigned char unknown_118_[0x121 - 0x118]; signed char cursorKeyIndex_121_; };
 extern Struct_ov031_0222506c_2* gKeyboard_ov031_02250bfc;
 
-// USA: func_ov031_0222506c
-extern "C" ARM void func_ov031_0222506c(void) {
-	Struct_ov031_0222506c_2* var0 = gKeyboard_ov031_02250bfc;
-	signed char var1 = var0->cursorKeyIndex_121_;
-	char var2;
-	switch (var1) {
-	case 0x2f: var2 = 'B'; break;
-	case 0x30: var2 = 'A'; break;
-	case 0x31: var2 = 'C'; break;
-	case 0x32: var2 = 'A'; break;
+// USA: PlaceKeyboardCursor_ov031_0222506c
+extern "C" ARM void PlaceKeyboardCursor_ov031_0222506c(void) {
+	Struct_ov031_0222506c_2* keyboard = gKeyboard_ov031_02250bfc;
+	signed char cursorKeyIndex = keyboard->cursorKeyIndex_121_;
+	char cursorSpriteId;
+	switch (cursorKeyIndex) {
+	case 0x2f: cursorSpriteId = 'B'; break;
+	case 0x30: cursorSpriteId = 'A'; break;
+	case 0x31: cursorSpriteId = 'C'; break;
+	case 0x32: cursorSpriteId = 'A'; break;
 	case 0x33:
-	case 0x34: var2 = 'E'; break;
-	default: var2 = '@'; break;
+	case 0x34: cursorSpriteId = 'E'; break;
+	default: cursorSpriteId = '@'; break;
 	}
 
-	Struct_ov031_0222506c* var3 = GetSpriteOAMEntry_ov031_0223baa0(var0->pCursorSprite_114_, 0);
-	CopySpriteOAMEntries_ov031_0223bdb0(0, var2, (int)var3);
+	Struct_ov031_0222506c* cursorOAMEntry = GetSpriteOAMEntry_ov031_0223baa0(keyboard->pCursorSprite_114_, 0);
+	CopySpriteOAMEntries_ov031_0223bdb0(0, cursorSpriteId, (int)cursorOAMEntry);
 
 	SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, 2);
 
-	int var4 = gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ * 2;
-	unsigned short var5 = data_ov031_02248ac8[var4];
-	unsigned short var6 = data_ov031_02248aca[var4];
-	SetSpritePosition_ov031_0223bbd8(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, var5, var6);
+	int cursorPositionOffset = gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ * 2;
+	unsigned short cursorX = data_ov031_02248ac8[cursorPositionOffset];
+	unsigned short cursorY = data_ov031_02248aca[cursorPositionOffset];
+	SetSpritePosition_ov031_0223bbd8(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, cursorX, cursorY);
 }

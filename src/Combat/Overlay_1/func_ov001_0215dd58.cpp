@@ -5,7 +5,7 @@
 extern "C" float GetScriptValueAsFloat_ov017_021d6110(void*);
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void QueueCameraMoveCommand_ov001_02158f64(void* cameraCommandPlayer, Struct_ov001_02158efc eye, Struct_ov001_02158efc target, int duration, int isEyePlacedByOrbit, int isSnappedToEnd);
-extern "C" void func_ov001_02159168(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern "C" void QueueCameraOrbitCommand_ov001_02159168(void* cameraCommandPlayer, int yaw, int height, int distance, int duration, int yawDirection, int isSnappedToEnd);
 
 struct Struct_ov001_02165880_34 { char unknown_0_[0x24]; void* unknown_24_; };
 extern Struct_ov001_02165880_34 data_ov001_02165880;
@@ -31,6 +31,6 @@ extern "C" ARM int func_ov001_0215dd58(void* arg0, int arg1) {
         var6 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x38);
     }
     QueueCameraMoveCommand_ov001_02158f64(data_ov001_02165880.unknown_24_, var0, var1, var7, 1, 0);
-    func_ov001_02159168(data_ov001_02165880.unknown_24_, var3, var4, var5, var7, var6, 0);
+    QueueCameraOrbitCommand_ov001_02159168(data_ov001_02165880.unknown_24_, var3, var4, var5, var7, var6, 0);
     return 1;
 }

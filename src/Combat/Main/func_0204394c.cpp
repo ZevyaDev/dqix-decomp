@@ -4,27 +4,26 @@
 
 struct Struct_0204394c {
     unsigned char unknown_0_[0x50];
-    unsigned int unknown_50_0_ : 16;
+    unsigned int imageAllocation_50_0_ : 16;
     unsigned int unknown_52_0_ : 16;
 };
 
 #if defined(jpn)
-#define func_0204394c func_02044104
-extern "C" ARM void func_02044104(struct Struct_0204394c* arg0);
+extern "C" ARM void ClearMessageTextTexture_0204394c(struct Struct_0204394c* textureArena);
 enum { Enum_0204394c_0 = 0x700 };
 #else
 enum { Enum_0204394c_0 = 0 };
 #endif
 
-// USA: func_0204394c
-extern "C" ARM void func_0204394c(struct Struct_0204394c* arg0) {
-    void* var0 = AllocateVRAMStagingMemory(0x3000);
-    if (var0 == NULL) {
+// USA: ClearMessageTextTexture_0204394c
+extern "C" ARM void ClearMessageTextTexture_0204394c(struct Struct_0204394c* textureArena) {
+    void* stagingBuffer = AllocateVRAMStagingMemory(0x3000);
+    if (stagingBuffer == NULL) {
         return;
     }
 
-    int var1 = arg0->unknown_50_0_ * 8;
-    memset(var0, 0, 0x3000);
-    StageMemoryToVRAM(VRAMSubregion_TextureImage, var0, var1 + Enum_0204394c_0, 0x3000, true, false);
-    FreeVRAMStagingMemory(var0);
+    int vramOffset = textureArena->imageAllocation_50_0_ * 8;
+    memset(stagingBuffer, 0, 0x3000);
+    StageMemoryToVRAM(VRAMSubregion_TextureImage, stagingBuffer, vramOffset + Enum_0204394c_0, 0x3000, true, false);
+    FreeVRAMStagingMemory(stagingBuffer);
 }

@@ -4,7 +4,7 @@
 struct Struct_ov031_0224e540_5 { char unknown_0_[0x24]; int unknown_24_; };
 extern struct Struct_ov031_0224e540_5 gIsWirelessSendInitialized_ov031_0224e540;
 extern struct BlockedContextList gWirelessSendWaitList_ov031_0224e544;
-extern "C" void func_ov031_0220dab4(void);
+extern "C" void RestartOrCancelEmptyFrameAlarm_ov031_0220dab4(void);
 
 struct Struct_ov031_0220f28c { unsigned short unknown_0_; unsigned short unknown_2_; };
 
@@ -13,7 +13,7 @@ extern "C" ARM void func_ov031_0220f28c(struct Struct_ov031_0220f28c* arg0) {
 	if (arg0->unknown_0_ != 0x12) return;
 	gIsWirelessSendInitialized_ov031_0224e540.unknown_24_ = arg0->unknown_2_;
 	if (arg0->unknown_2_ == 0) {
-		func_ov031_0220dab4();
+		RestartOrCancelEmptyFrameAlarm_ov031_0220dab4();
 	}
 	UnblockContexts(&gWirelessSendWaitList_ov031_0224e544);
 }

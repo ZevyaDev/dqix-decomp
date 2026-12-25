@@ -2,8 +2,8 @@
 
 struct Struct_ov031_0223a374 {
     int unknown_0_[0x10];
-    int unknown_40_;
-    int unknown_44_;
+    int wirelessState_40_;
+    int connectMode_44_;
 };
 
 typedef void (*Type_ov031_0223a374)(int, const char*, ...);
@@ -17,38 +17,38 @@ extern Struct_ov031_02290d18_27 data_ov031_02290d18;
 extern const char gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc[];
 extern const char gWirelessFinalizeStateLogFormat_ov031_0224c520[];
 
-extern "C" void func_ov031_02239368(int);
+extern "C" void SetWirelessState_ov031_02239368(int);
 extern "C" int func_ov031_02239a24();
 extern "C" int func_ov031_02239a74();
 extern "C" int ResetWirelessOrMarkFailed_ov031_0223a358();
 extern "C" int func_ov031_02239924();
 extern "C" int func_ov031_02239954();
 
-// USA: func_ov031_0223a374
-extern "C" ARM void func_ov031_0223a374(void) {
-    int var0 = data_ov031_02290d18.pWirelessSession_4_->unknown_40_;
-    if (var0 == 1) {
-        Type_ov031_0223a374 var1 = data_ov031_02290d18.pLogFunction_0_;
-        if (var1 != 0) {
-            var1(0x8000000, gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc);
+// USA: StopWirelessSession_ov031_0223a374
+extern "C" ARM void StopWirelessSession_ov031_0223a374(void) {
+    int wirelessState = data_ov031_02290d18.pWirelessSession_4_->wirelessState_40_;
+    if (wirelessState == 1) {
+        Type_ov031_0223a374 idleLogFunction = data_ov031_02290d18.pLogFunction_0_;
+        if (idleLogFunction != 0) {
+            idleLogFunction(0x8000000, gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc);
         }
         return;
     }
     {
-        Type_ov031_0223a374 var2 = data_ov031_02290d18.pLogFunction_0_;
-        if (var2 != 0) {
-            var2(0x8000000, gWirelessFinalizeStateLogFormat_ov031_0224c520, var0);
+        Type_ov031_0223a374 stopLogFunction = data_ov031_02290d18.pLogFunction_0_;
+        if (stopLogFunction != 0) {
+            stopLogFunction(0x8000000, gWirelessFinalizeStateLogFormat_ov031_0224c520, wirelessState);
         }
     }
 
-    int var3 = data_ov031_02290d18.pWirelessSession_4_->unknown_40_;
-    if (var3 != 6 && var3 != 5 && var3 != 4) {
-        func_ov031_02239368(3);
+    int stateBeforeStop = data_ov031_02290d18.pWirelessSession_4_->wirelessState_40_;
+    if (stateBeforeStop != 6 && stateBeforeStop != 5 && stateBeforeStop != 4) {
+        SetWirelessState_ov031_02239368(3);
         ResetWirelessOrMarkFailed_ov031_0223a358();
         return;
     }
-    func_ov031_02239368(3);
-    switch (data_ov031_02290d18.pWirelessSession_4_->unknown_44_) {
+    SetWirelessState_ov031_02239368(3);
+    switch (data_ov031_02290d18.pWirelessSession_4_->connectMode_44_) {
     case 3:
         if (func_ov031_02239a24() == 0) {
             ResetWirelessOrMarkFailed_ov031_0223a358();

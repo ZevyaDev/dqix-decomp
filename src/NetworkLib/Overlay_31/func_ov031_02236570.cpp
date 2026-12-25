@@ -6,7 +6,7 @@ struct Struct_ov031_022364c0 {
     unsigned char setupMethod_e7_;
     unsigned char unknown_e8_[7];
     unsigned char unknown_ef_;
-    unsigned char unknown_f0_[14];
+    unsigned char packedCredentials_f0_[14];
     unsigned short unknown_fe_;
 };
 struct Struct_ov031_02236570 {

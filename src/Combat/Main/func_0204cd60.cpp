@@ -55,7 +55,7 @@ extern "C" void DrawTextWindowFrame_0204ecb4(Struct_0204cd60* textWindow, int ti
 extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern "C" void DrawTextWindowHorizontalLine_0204f3bc(Struct_0204cd60* textWindow, int y);
 extern "C" void func_0204df9c(Struct_0204cd60* arg0, Struct_0204cd60_2* arg1, int arg2, int arg3, int arg4, int arg5);
-extern "C" void func_0204fae8(Struct_0204cd60* arg0);
+extern "C" void DrawTextWindowPageArrows_0204fae8(Struct_0204cd60* textWindow);
 extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204cd60* textWindow, short x, short y);
 
 extern const unsigned char data_020e7bdc[];
@@ -427,8 +427,8 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
         var4 += var50;
     }
 
-    { int var64 = 0; if (var64) func_0204fae8((Struct_0204cd60*)var6); }
-    if (arg0->flags_c5_ & 8) func_0204fae8(arg0);
+    { int var64 = 0; if (var64) DrawTextWindowPageArrows_0204fae8((Struct_0204cd60*)var6); }
+    if (arg0->flags_c5_ & 8) DrawTextWindowPageArrows_0204fae8(arg0);
     if (!(arg0->flags_c5_ & 0x10)) {
         if (var28 >= 0) arg0->flags_c5_ |= 2;
         if (var23 >= 0) {

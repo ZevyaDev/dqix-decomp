@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" int func_ov003_02171df0(unsigned char* arg0);
+extern "C" int IsPlayerIdEmpty_ov003_02171df0(unsigned char* playerId);
 
 struct Struct_ov003_02171d78 { char unknown_0_[6]; unsigned char unknown_6_; char unknown_7_; };
 
 // USA: func_ov003_02171d78
 extern "C" ARM int func_ov003_02171d78(void* arg0, unsigned char* arg1) {
     if (arg1 == 0) goto ret0;
-    if (func_ov003_02171df0(arg1) != 0) {
+    if (IsPlayerIdEmpty_ov003_02171df0(arg1) != 0) {
 ret0:
         return 0;
     }

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov000_02159c58
-extern "C" ARM int func_ov000_02159c58(void* arg0, int arg1) {
-    switch (arg1) {
+// USA: IsCoOpDeGraceAction_ov000_02159c58
+extern "C" ARM int IsCoOpDeGraceAction_ov000_02159c58(void* battle, int actionId) {
+    switch (actionId) {
         case 0x205:
         case 0x20a:
         case 0x20b:

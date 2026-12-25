@@ -15,7 +15,7 @@ extern unsigned char gScrollBarThumbHeights_ov031_022491f4[];
 
 struct Struct_ov031_0223552c_2 { unsigned short unknown_0_; unsigned short unknown_2_; };
 extern "C" int ReadTouchPosition_ov031_0223d69c(void*);
-extern "C" ARM void func_ov031_02235744(int);
+extern "C" ARM void MoveScrollBarThumb_ov031_02235744(int);
 
 // USA: func_ov031_0223552c
 extern "C" ARM void func_ov031_0223552c(void) {
@@ -31,6 +31,6 @@ extern "C" ARM void func_ov031_0223552c(void) {
 		int var4 = var1->trackHeight_19_ - var2;
 		if (var3 >= var4) var3 = var4;
 	}
-	func_ov031_02235744(var3);
+	MoveScrollBarThumb_ov031_02235744(var3);
 	gScrollBar_ov031_02290cf4->event_1d_ = 3;
 }

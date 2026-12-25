@@ -21,7 +21,7 @@ struct Struct_ov031_02216ca0_2 {
 struct Struct_ov031_0224e5e8_9 { int unknown_0_; int unknown_4_; Struct_ov031_02216ca0_2* pWork_8_; };
 extern Struct_ov031_0224e5e8_9 gAccountRequest_ov031_0224e5e8;
 extern "C" void func_ov031_02217598(int);
-extern "C" int func_ov031_02216f54();
+extern "C" int ProcessAccountResponse_ov031_02216f54();
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(Struct_ov031_02216ca0*);
 extern "C" int func_ov031_02216b90(int);
 
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov031_02216ca0() {
             var1 = 1;
             ++var0;
         } else {
-            int var3 = func_ov031_02216f54();
+            int var3 = ProcessAccountResponse_ov031_02216f54();
             switch (var3) {
             case 21:
                 func_ov031_02217598(21); return;

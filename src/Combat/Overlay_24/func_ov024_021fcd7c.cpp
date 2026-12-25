@@ -3,7 +3,7 @@
 
 extern "C" int TrySelectTacticOption_ov024_021fe698(void* tacticAI, int option);
 struct Struct_ov024_021fc754_5;
-extern "C" int func_ov024_021fcac0(struct Struct_ov024_021fc754_5* arg0);
+extern "C" int HasRoughNTumble_ov024_021fcac0(struct Struct_ov024_021fc754_5* combatant);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 
 struct Struct_ov024_021fcd7c {
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov024_021fcd7c(struct Struct_ov024_021fcd7c* arg0) {
 	if (arg0->unknown_c_ >= 3) var0 = 1;
 	if (!var0) return;
 	if (!TrySelectTacticOption_ov024_021fe698(arg0, 0x12)) return;
-	if (func_ov024_021fcac0(arg0->unknown_8_)) return;
+	if (HasRoughNTumble_ov024_021fcac0(arg0->unknown_8_)) return;
 	char var1[0xc8];
 	memset(var1, 0, 0xc8);
 	*(float*)(var1 + 0xc4) = 1000.0f;

@@ -24,13 +24,13 @@ extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
 extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
 extern "C" unsigned int GetMovieFrameRate_ov016_0218e678(void* decoder);
 extern "C" void* func_ov016_0218e660(void* arg0);
-extern "C" unsigned int func_ov016_0218e750(void* arg0);
+extern "C" unsigned int GetMovieFrameAudioBlockCount_ov016_0218e750(void* decoder);
 extern "C" int func_ov016_0218e6c0(void* arg0);
 extern "C" void func_ov016_0218e6e4(void* arg0);
 extern "C" void SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
-extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
-extern "C" void func_ov016_0218bce8(void* arg0, unsigned int arg1);
+extern "C" int DecodeMovieAudioBlock_ov016_0218e768(void* decoder, void* destination);
+extern "C" void StartMovieAudio_ov016_0218bce8(void* sampleRate, unsigned int blockSampleCount);
 #if defined(jpn)
 extern "C" void func_ov016_0218bec4(void* arg0);
 #else
@@ -50,7 +50,7 @@ void CleanCacheRange(const void* p, unsigned int n);
 extern "C" void PlayStream_0203ad14(void*, int, void*, int);
 struct MusicManager_0203aba8;
 extern "C" void PlaySequence_0203aba8(MusicManager_0203aba8*, void*, void*);
-extern "C" void func_0203ae4c(void* arg0, int arg1, void* arg2);
+extern "C" void SetStreamPaused_0203ae4c(void* manager, int isPaused, void* handle);
 extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuration);
 extern "C" void StopSequence_0203ac10(void* manager, void* handle, int fadeDuration);
 struct Struct_02000c9c_8;
@@ -218,20 +218,20 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 			}
 			if ((*(unsigned short*)0x27fffa8 & 0x8000) >> 15) {
 #if defined(jpn)
-				func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
+				SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 1, 0);
 				gIsMovieSuspended_ov016_0219d0f8 = 1;
 				SleepUntilWoken_020ce89c(0xc, 0, 0);
 				*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 					(unsigned int)(1000.0f * ((float)(var18 - var10) / var9));
-				func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
+				SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 #else
 				gIsMovieSuspended_ov016_0219d0f8 = 1;
 				if (gPlayingMovieEntry_ov016_0219d0f4->unknown_10_ != 0) {
-					func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
+					SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 1, 0);
 					SleepUntilWoken_020ce89c(0xc, 0, 0);
 					*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 						(unsigned int)(1000.0f * ((float)(var18 - var10) / var9));
-					func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
+					SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 				} else {
 					SleepUntilWoken_020ce89c(0xc, 0, 0);
 				}
@@ -243,14 +243,14 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 
 			if ((func_020c7dcc() & 0x40000000) || (func_020c7dcc() & 0x80000000)) {
 				if (func_ov016_0218e660(var11) != 0) {
-					unsigned long long var24 = func_ov016_0218e750(var11);
+					unsigned long long var24 = GetMovieFrameAudioBlockCount_ov016_0218e750(var11);
 					int var25 = 0;
 					for (; var25 < var24; var25++) {
 						if (var12 != 0) {
 							long long var28; do { var28 = gMovieDecodedAudioBlockCount_ov016_0219d110 - gMoviePlayedAudioBlockCount_ov016_0219d108; } while (gMovieAudioBufferBlockCount_ov016_0219d0e4 - var28 == 0);
 						}
-						func_ov016_0218e768(var11, gMovieLeftAudioBuffer_ov016_0219d0f0 + gMovieAudioWritePosition_ov016_0219d0e8);
-						func_ov016_0218e768(var11, gMovieRightAudioBuffer_ov016_0219d0ec + gMovieAudioWritePosition_ov016_0219d0e8);
+						DecodeMovieAudioBlock_ov016_0218e768(var11, gMovieLeftAudioBuffer_ov016_0219d0f0 + gMovieAudioWritePosition_ov016_0219d0e8);
+						DecodeMovieAudioBlock_ov016_0218e768(var11, gMovieRightAudioBuffer_ov016_0219d0ec + gMovieAudioWritePosition_ov016_0219d0e8);
 						CleanCacheRange(gMovieLeftAudioBuffer_ov016_0219d0f0 + gMovieAudioWritePosition_ov016_0219d0e8, var13 * 2);
 						CleanCacheRange(gMovieRightAudioBuffer_ov016_0219d0ec + gMovieAudioWritePosition_ov016_0219d0e8, var13 * 2);
 						gMovieAudioWritePosition_ov016_0219d0e8 = gMovieAudioWritePosition_ov016_0219d0e8 + var13;
@@ -260,7 +260,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 						gMovieDecodedAudioBlockCount_ov016_0219d110 = gMovieDecodedAudioBlockCount_ov016_0219d110 + 1;
 					}
 					if (var12 == 0 && var18 >= 6) {
-						func_ov016_0218bce8(func_ov016_0218e660(var11), var13);
+						StartMovieAudio_ov016_0218bce8(func_ov016_0218e660(var11), var13);
 						var12 = 1;
 					}
 				}
@@ -323,7 +323,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 							if (gMovieAudioWritePosition_ov016_0219d0e8 == gMovieAudioBufferBlockCount_ov016_0219d0e4 * var13) {
 								gMovieAudioWritePosition_ov016_0219d0e8 = 0;
 							}
-							func_ov016_0218bce8(func_ov016_0218e660(var11), var13);
+							StartMovieAudio_ov016_0218bce8(func_ov016_0218e660(var11), var13);
 						}
 					} else if (var30 & 2) {
 						var4 = true;

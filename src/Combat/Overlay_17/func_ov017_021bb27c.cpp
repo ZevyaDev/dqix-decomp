@@ -93,7 +93,7 @@ extern "C" void EnableCameraTurning_020a27ac(void*);
 extern "C" void func_ov017_021921fc(const Vector3fix*, int, int);
 extern "C" void func_ov017_021d035c(unsigned char, unsigned char, unsigned char);
 extern "C" int TestPartyMemberFlags_02039790(void*, int);
-extern "C" void func_ov017_021bd4d0(Struct_ov017_021bb27c_7*, unsigned char, int, int);
+extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(Struct_ov017_021bb27c_7*, unsigned char, int, int);
 #if defined(jpn)
 #define data_ov017_021d7d6c data_ov017_021d8544
 #endif
@@ -210,7 +210,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         else func_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), eventTask->unknown_108_);
         for (int i = 0; i < 4; i++) {
             GameObject* partyMember = gameState->GetPartyMemberByIndex(i);
-            if (partyMember && TestPartyMemberFlags_02039790(partyMember, 0x20)) func_ov017_021bd4d0(eventTask, i, 0, 0);
+            if (partyMember && TestPartyMemberFlags_02039790(partyMember, 0x20)) SetMemberGroupVisibility_ov017_021bd4d0(eventTask, i, 0, 0);
         }
     }
 }

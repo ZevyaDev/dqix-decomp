@@ -10,7 +10,7 @@ struct Struct_ov031_02211020 {
 };
 extern Struct_ov031_02211020* gDataTransferSession_ov031_0224e590;
 extern "C" int GetDataTransferSessionSize_ov031_02211410();
-extern "C" void* func_ov031_02211b64(void*, void*, int);
+extern "C" void* AllocateNetworkMemoryWithAlignment_ov031_02211b64(void*, void*, int);
 extern "C" void SetDataTransferError_ov031_02211864(int, int);
 extern "C" int func_ov031_02210044();
 extern "C" int func_ov031_0220f3f4();
@@ -21,7 +21,7 @@ extern "C" void func_ov031_02211440(void*);
 
 // USA: func_ov031_02211020
 extern "C" ARM void func_ov031_02211020(void* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)func_ov031_02211b64((void*)0x53574300, (void*)GetDataTransferSessionSize_ov031_02211410(), 32);
+    unsigned char* var0 = (unsigned char*)AllocateNetworkMemoryWithAlignment_ov031_02211b64((void*)0x53574300, (void*)GetDataTransferSessionSize_ov031_02211410(), 32);
     if (!var0) {
         SetDataTransferError_ov031_02211864(9, 9 - 10);
         return;

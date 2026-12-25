@@ -21,7 +21,7 @@ struct Struct_ov015_02190acc
     int unknown_1a4_;
 };
 
-extern "C" void func_020290e8(int arg0, int arg1, const char* arg2, ...);
+extern "C" void DrawFormattedScreenText_020290e8(int x, int y, const char* format, ...);
 extern "C" int func_ov015_02190c2c(Struct_ov015_02190acc* arg0);
 
 extern char data_ov015_021942a2[];
@@ -40,37 +40,37 @@ extern char gMonsterFieldHelpLabel_ov015_02194324[];
 // USA: func_ov015_02190acc
 extern "C" ARM void func_ov015_02190acc(Struct_ov015_02190acc* arg0)
 {
-    func_020290e8(0x87, 0xa, data_ov015_021942a2);
-    func_020290e8(0x91, 0x18, gSelectHelpLabel_ov015_021942ae);
+    DrawFormattedScreenText_020290e8(0x87, 0xa, data_ov015_021942a2);
+    DrawFormattedScreenText_020290e8(0x91, 0x18, gSelectHelpLabel_ov015_021942ae);
     if (arg0->unknown_194_ == 1)
     {
-        func_020290e8(0x91, 0x26, gStepChangeHelpLabel_ov015_021942ba);
+        DrawFormattedScreenText_020290e8(0x91, 0x26, gStepChangeHelpLabel_ov015_021942ba);
         if (arg0->unknown_30_->unknown_44_ == 0)
-            func_020290e8(0x91, 0x34, gNoLoopHelpLabel_ov015_021942c8);
+            DrawFormattedScreenText_020290e8(0x91, 0x34, gNoLoopHelpLabel_ov015_021942c8);
         else
-            func_020290e8(0x91, 0x34, gLoopHelpLabel_ov015_021942d4);
+            DrawFormattedScreenText_020290e8(0x91, 0x34, gLoopHelpLabel_ov015_021942d4);
         if (arg0->unknown_30_->unknown_3a_)
         {
-            func_020290e8(0x91, 0x42, gPlayHelpLabel_ov015_021942e0);
-            func_020290e8(0x91, 0x50, gFrameAdvanceHelpLabel_ov015_021942ec);
+            DrawFormattedScreenText_020290e8(0x91, 0x42, gPlayHelpLabel_ov015_021942e0);
+            DrawFormattedScreenText_020290e8(0x91, 0x50, gFrameAdvanceHelpLabel_ov015_021942ec);
             return;
         }
-        func_020290e8(0x91, 0x42, gStopHelpLabel_ov015_021942f6);
+        DrawFormattedScreenText_020290e8(0x91, 0x42, gStopHelpLabel_ov015_021942f6);
         return;
     }
     if (arg0->unknown_1a4_ == 0x22 || func_ov015_02190c2c(arg0))
     {
         if (arg0->unknown_30_->unknown_48_ == 0)
-            func_020290e8(0x91, 0x26, gBattleHelpLabel_ov015_02194302);
+            DrawFormattedScreenText_020290e8(0x91, 0x26, gBattleHelpLabel_ov015_02194302);
         else
-            func_020290e8(0x91, 0x26, gNoBattleHelpLabel_ov015_0219430e);
+            DrawFormattedScreenText_020290e8(0x91, 0x26, gNoBattleHelpLabel_ov015_0219430e);
     }
     if (arg0->unknown_1a4_ != 6)
         return;
     if (arg0->unknown_1a1_)
     {
-        func_020290e8(0x91, 0x26, gMonsterBattleHelpLabel_ov015_0219431a);
+        DrawFormattedScreenText_020290e8(0x91, 0x26, gMonsterBattleHelpLabel_ov015_0219431a);
         return;
     }
-    func_020290e8(0x91, 0x26, gMonsterFieldHelpLabel_ov015_02194324);
+    DrawFormattedScreenText_020290e8(0x91, 0x26, gMonsterFieldHelpLabel_ov015_02194324);
 }

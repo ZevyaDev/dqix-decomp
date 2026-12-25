@@ -23,7 +23,7 @@ struct Struct_ov031_02290d18 {
 
 extern Struct_ov031_02290d18 data_ov031_02290d18;
 extern "C" ARM void func_020c9be0(void);
-extern "C" ARM void func_ov031_02239368(int arg0);
+extern "C" ARM void SetWirelessState_ov031_02239368(int wirelessState);
 extern "C" ARM unsigned short func_ov031_02239ee0(unsigned short arg0);
 extern void* gDecidedChannelLogFormat_ov031_0224c464;
 
@@ -33,7 +33,7 @@ extern "C" ARM unsigned short func_ov031_02239e68(void) {
 		func_020c9be0();
 	}
 
-	func_ov031_02239368(1);
+	SetWirelessState_ov031_02239368(1);
 
 	unsigned short var0 = func_ov031_02239ee0(data_ov031_02290d18.pWirelessSession_4_->unknown_60_);
 	data_ov031_02290d18.pWirelessSession_4_->unknown_5c_ = var0;

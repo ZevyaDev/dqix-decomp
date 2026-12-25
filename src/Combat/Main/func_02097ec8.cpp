@@ -23,11 +23,11 @@ struct Struct_02097ec8_2 {
 };
 extern "C" Struct_0208fa8c* GetZone3D_02012fe4();
 extern "C" void* func_0202ae18();
-extern "C" void func_0201bd3c(Struct_0208fa8c*, int, int);
+extern "C" void HideBMDJEntry_0201bd3c(Struct_0208fa8c*, int, int);
 extern "C" void InitPartyMemberData_02082828(Struct_02097ec8*);
 extern "C" void InitPartyMemberSlotAllocators_020542b4(Struct_02054280*, SafeAllocator*, char*);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
-extern "C" int func_02098240(int, int);
+extern "C" int IsQuestersRestVIPZone_02098240(int, int);
 extern "C" int IsQuestersRestLobbyZone_02098210(int, int);
 extern "C" void ResetPartyMemberSlot_02054280(Struct_02054280*);
 
@@ -50,14 +50,14 @@ extern "C" ARM void SetUpQuestersRestZone_02097ec8(Struct_02097ec8_2* questersRe
         questersRest->canCanvass_1b60_ = 1;
     func_0202ae18();
     if (zoneId == 0xc3b5 && questersRest->questersRestLevel_1b3c_ >= 2) {
-        func_0201bd3c(zone, 9, 0);
-        func_0201bd3c(zone, 10, 0);
+        HideBMDJEntry_0201bd3c(zone, 9, 0);
+        HideBMDJEntry_0201bd3c(zone, 10, 0);
     } else if (zoneId == 0xc41b && questersRest->questersRestLevel_1b3c_ >= 4) {
-        func_0201bd3c(zone, 20, 0);
-        func_0201bd3c(zone, 21, 0);
+        HideBMDJEntry_0201bd3c(zone, 20, 0);
+        HideBMDJEntry_0201bd3c(zone, 21, 0);
     }
     if (IsQuestersRestZone_020981e4((int)questersRest, zoneId) &&
-        !func_02098240((int)questersRest, zoneId) &&
+        !IsQuestersRestVIPZone_02098240((int)questersRest, zoneId) &&
         !IsQuestersRestLobbyZone_02098210((int)questersRest, zoneId) && zoneId != 0xc3bb) {
         GameResources* gameResources = GetGameResources();
         SafeAllocator* allocator = &inline_02021578(GetGameResources(), 2);

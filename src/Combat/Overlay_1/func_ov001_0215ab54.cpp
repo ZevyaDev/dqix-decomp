@@ -13,8 +13,8 @@ struct NPCManager_0203dce4_2;
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c(void);
 extern "C" NPC_0203dce4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2* npcManager, int index);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov001_02164214(void* arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov001_02164248(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void SetEventObjectSlotObject_ov001_02164214(void* eventObjectSlots, int actorIndex, int objectType, int objectIndex, int object);
+extern "C" void SetEventObjectSlotNPC_ov001_02164248(void* eventObjectSlots, int actorIndex, int objectType, int objectIndex, int npc);
 
 extern "C" void ResetEventObjectSlot_ov001_0215acb4(Struct_02000c9c_37* eventObjectSlot);
 extern "C" Struct_ov001_0215ab54* GetEventActorState_ov001_0215ab20(int actorIndex);
@@ -39,12 +39,12 @@ extern "C" ARM void BindEventActor_ov001_0215ab54(int objectType, int objectInde
             object = gameState->GetGameObjectByIndex(objectIndex);
         }
         if (object == NULL) return;
-        func_ov001_02164214(data_ov001_02165880.pEventObjectSlots_4_, actorIndex, objectType, objectIndex, (int)object);
+        SetEventObjectSlotObject_ov001_02164214(data_ov001_02165880.pEventObjectSlots_4_, actorIndex, objectType, objectIndex, (int)object);
         radius = object->obj3D_.GetRadius();
     } else if (objectType == 2 || objectType == 6) {
         NPC_0203dce4* npc = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), objectIndex);
         if (npc == NULL) return;
-        func_ov001_02164248(data_ov001_02165880.pEventObjectSlots_4_, actorIndex, objectType, objectIndex, (int)npc);
+        SetEventObjectSlotNPC_ov001_02164248(data_ov001_02165880.pEventObjectSlots_4_, actorIndex, objectType, objectIndex, (int)npc);
     }
 
     Struct_ov001_0215ab54* actorState = GetEventActorState_ov001_0215ab20(actorIndex);

@@ -83,7 +83,7 @@ extern "C" void SetCombatantBattleState_02049c88(Struct_ov000_02166540_7*, Struc
 extern "C" void CloneEnemyObject_02048588(unsigned char*, unsigned char*);
 extern "C" void BuildEnemyName_020488ec(char*);
 extern "C" char* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
-extern "C" void func_0204887c(Struct_0204887c*, char*);
+extern "C" void ReplaceEnemyMonsterBattleData_0204887c(Struct_0204887c*, char*);
 extern "C" void func_02048bb8(unsigned char*);
 extern "C" void func_02048bf8(unsigned char*);
 extern "C" Struct_ov000_02166540_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
@@ -123,7 +123,7 @@ extern "C" ARM void SpawnBattleEnemy_ov000_02166540(Struct_ov000_02161c0c_3* bat
     BuildEnemyName_020488ec((char*)enemy);
     if (enemy->pCurrentStats_138_->transformMonsterId_36_) {
         char* transformBattleData = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)battleScene->pBattleSetup_2a0_->monsterBattleDataTable_684_, enemy->pCurrentStats_138_->transformMonsterId_36_);
-        if (transformBattleData) func_0204887c((Struct_0204887c*)enemy, transformBattleData);
+        if (transformBattleData) ReplaceEnemyMonsterBattleData_0204887c((Struct_0204887c*)enemy, transformBattleData);
     }
     enemy->obj3D_0_.EnableFlag(8);
     Struct_ov000_02166540* modelBattleData = enemyModel->pMonsterBattleData_b0_;

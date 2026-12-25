@@ -50,7 +50,7 @@ struct Struct_ov017_0218dfd8_3 {
 
 extern "C" Zone3D_02017098* GetZone3D_02012fe4(void);
 extern "C" PotOrBarrel_0201777c* GetPotOrBarrel_0201777c(Zone3D_02017098* zone, int index);
-extern "C" unsigned int func_02039dcc(unsigned char* arg0);
+extern "C" unsigned int IsObstaclePushDisabled_02039dcc(unsigned char* object);
 struct Struct_ov009_0218aa28;
 extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix*, int, Vector3fix*);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
@@ -88,7 +88,7 @@ extern "C" ARM int UpdatePotOrBarrelContact_ov017_0218dfd8(Struct_ov017_0218dfd8
         flatPotOrBarrelPosition.y = 0;
         int distance = Vector3fix_Distance(&flatPosition, &flatPotOrBarrelPosition);
         if (distance < contactDistance) {
-            if (!func_02039dcc((unsigned char*)object)) {
+            if (!IsObstaclePushDisabled_02039dcc((unsigned char*)object)) {
                 Vector3fix pushOffset;
                 Vector3fix_Subtract(&flatPosition, &flatPotOrBarrelPosition, &pushOffset);
                 Vector3fix_Normalize(&pushOffset, &pushOffset);

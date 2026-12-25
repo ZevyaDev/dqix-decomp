@@ -13,7 +13,7 @@ extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" int VerifyWifiAccountRecord_ov031_0221156c(void* accountRecord);
 extern "C" void CloseSoundEffectArchive_0205e8d4(void* manager);
 extern "C" void CloseSoundArchive_0203a950(void* manager);
-extern "C" int func_ov031_02212cbc(void* arg0);
+extern "C" int PrepareWifiSettingsAndCredentials_ov031_02212cbc(void* workBuffer);
 extern "C" int func_ov031_02211608(void* arg0);
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
@@ -56,7 +56,7 @@ extern "C" ARM int CheckAdventureLogUploadConditions_ov004_0216f634(void* menu) 
         if (heap == NULL) {
             return 0;
         }
-        data_ov004_02171048.pScreen_4_->userInfoStatus_34_ = func_ov031_02212cbc(((SafeAllocator*)((char*)heap + 4))->Allocate(0x700));
+        data_ov004_02171048.pScreen_4_->userInfoStatus_34_ = PrepareWifiSettingsAndCredentials_ov031_02212cbc(((SafeAllocator*)((char*)heap + 4))->Allocate(0x700));
         char accountRecord[0x40];
 #if defined(jpn)
         memcpy(accountRecord, &((Struct_ov004_0216f634*)((char*)gameState + 0x6120))->accountRecord_4_, 0x40);

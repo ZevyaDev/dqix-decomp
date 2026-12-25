@@ -68,7 +68,7 @@ extern signed char data_020e7057[][2];
 extern "C" void *GetBGVRAMManager_0203b628();
 extern "C" Zone3D *GetZone3D_02012fe4();
 extern "C" int func_0201b5b0(int arg0);
-extern "C" void func_02027974(void *arg0, const unsigned char* arg1, int arg2);
+extern "C" void WriteFloorMapScreen_02027974(void *subScreenDisplay, const unsigned char* mapAdjacencyData, int floorMapScreen);
 extern "C" void func_0203b8bc(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
                               unsigned short arg8);
 extern "C" void FillBGScreenBuffer_0203b718(void *bgVRAMManager, int screen, int bg, int fillByte);
@@ -164,7 +164,7 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
                 exploredCells[leaderCellRow * 2 + 1] |= 1U << (leaderCellColumn - 8);
             }
             ActiveGrottoClass* grotto = inline_02024518_2(zone);
-            func_02027974(subScreenDisplay, grotto->floorMap_.pMapAdjacencyData, subScreenDisplay->floorMapScreen_6c_);
+            WriteFloorMapScreen_02027974(subScreenDisplay, grotto->floorMap_.pMapAdjacencyData, subScreenDisplay->floorMapScreen_6c_);
         }
         subScreenDisplay->isRedrawPending_55c_ = 0;
         FillBGScreenBuffer_0203b718(bgVRAMManager, 1, 0, subScreenDisplay->fillByte_74_);

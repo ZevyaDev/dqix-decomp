@@ -10,83 +10,83 @@ extern "C" const unsigned int data_ov031_022460e8[10];
     (((unsigned int)(p)[0] << 24) ^ ((unsigned int)(p)[1] << 16) ^ \
      ((unsigned int)(p)[2] << 8) ^ ((unsigned int)(p)[3]))
 
-// USA: func_ov031_022212c4
-extern "C" THUMB int func_ov031_022212c4(unsigned int *arg0, const unsigned char *arg1,
-                                          int arg2) {
-    int var0 = 0;
-    unsigned int var1;
+// USA: GenerateEncryptionRoundKeys_ov031_022212c4
+extern "C" THUMB int GenerateEncryptionRoundKeys_ov031_022212c4(unsigned int *roundKeys, const unsigned char *cipherKey,
+                                          int keyBitCount) {
+    int constantIndex = 0;
+    unsigned int previousWord;
 
-    arg0[0] = GETU32(arg1     );
-    arg0[1] = GETU32(arg1 +  4);
-    arg0[2] = GETU32(arg1 +  8);
-    arg0[3] = GETU32(arg1 + 12);
-    if (arg2 == 128) {
+    roundKeys[0] = GETU32(cipherKey     );
+    roundKeys[1] = GETU32(cipherKey +  4);
+    roundKeys[2] = GETU32(cipherKey +  8);
+    roundKeys[3] = GETU32(cipherKey + 12);
+    if (keyBitCount == 128) {
         for (;;) {
-            var1  = arg0[3];
-            arg0[4] = arg0[0] ^
-                (Te4[(var1 >> 16) & 0xff] & 0xff000000) ^
-                (Te4[(var1 >>  8) & 0xff] & 0x00ff0000) ^
-                (Te4[(var1      ) & 0xff] & 0x0000ff00) ^
-                (Te4[(var1 >> 24)       ] & 0x000000ff) ^
-                rcon[var0];
-            arg0[5] = arg0[1] ^ arg0[4];
-            arg0[6] = arg0[2] ^ arg0[5];
-            arg0[7] = arg0[3] ^ arg0[6];
-            if (++var0 >= 10) {
+            previousWord  = roundKeys[3];
+            roundKeys[4] = roundKeys[0] ^
+                (Te4[(previousWord >> 16) & 0xff] & 0xff000000) ^
+                (Te4[(previousWord >>  8) & 0xff] & 0x00ff0000) ^
+                (Te4[(previousWord      ) & 0xff] & 0x0000ff00) ^
+                (Te4[(previousWord >> 24)       ] & 0x000000ff) ^
+                rcon[constantIndex];
+            roundKeys[5] = roundKeys[1] ^ roundKeys[4];
+            roundKeys[6] = roundKeys[2] ^ roundKeys[5];
+            roundKeys[7] = roundKeys[3] ^ roundKeys[6];
+            if (++constantIndex >= 10) {
                 return 10;
             }
-            arg0 += 4;
+            roundKeys += 4;
         }
     }
-    arg0[4] = GETU32(arg1 + 16);
-    arg0[5] = GETU32(arg1 + 20);
-    if (arg2 == 192) {
+    roundKeys[4] = GETU32(cipherKey + 16);
+    roundKeys[5] = GETU32(cipherKey + 20);
+    if (keyBitCount == 192) {
         for (;;) {
-            var1 = arg0[ 5];
-            arg0[ 6] = arg0[ 0] ^
-                (Te4[(var1 >> 16) & 0xff] & 0xff000000) ^
-                (Te4[(var1 >>  8) & 0xff] & 0x00ff0000) ^
-                (Te4[(var1      ) & 0xff] & 0x0000ff00) ^
-                (Te4[(var1 >> 24)       ] & 0x000000ff) ^
-                rcon[var0];
-            arg0[ 7] = arg0[ 1] ^ arg0[ 6];
-            arg0[ 8] = arg0[ 2] ^ arg0[ 7];
-            arg0[ 9] = arg0[ 3] ^ arg0[ 8];
-            if (++var0 >= 8) {
+            previousWord = roundKeys[ 5];
+            roundKeys[ 6] = roundKeys[ 0] ^
+                (Te4[(previousWord >> 16) & 0xff] & 0xff000000) ^
+                (Te4[(previousWord >>  8) & 0xff] & 0x00ff0000) ^
+                (Te4[(previousWord      ) & 0xff] & 0x0000ff00) ^
+                (Te4[(previousWord >> 24)       ] & 0x000000ff) ^
+                rcon[constantIndex];
+            roundKeys[ 7] = roundKeys[ 1] ^ roundKeys[ 6];
+            roundKeys[ 8] = roundKeys[ 2] ^ roundKeys[ 7];
+            roundKeys[ 9] = roundKeys[ 3] ^ roundKeys[ 8];
+            if (++constantIndex >= 8) {
                 return 12;
             }
-            arg0[10] = arg0[ 4] ^ arg0[ 9];
-            arg0[11] = arg0[ 5] ^ arg0[10];
-            arg0 += 6;
+            roundKeys[10] = roundKeys[ 4] ^ roundKeys[ 9];
+            roundKeys[11] = roundKeys[ 5] ^ roundKeys[10];
+            roundKeys += 6;
         }
     }
-    arg0[6] = GETU32(arg1 + 24);
-    arg0[7] = GETU32(arg1 + 28);
-    if (arg2 == 256) {
+    roundKeys[6] = GETU32(cipherKey + 24);
+    roundKeys[7] = GETU32(cipherKey + 28);
+    if (keyBitCount == 256) {
         for (;;) {
-            var1 = arg0[ 7];
-            arg0[ 8] = arg0[ 0] ^
-                (Te4[(var1 >> 16) & 0xff] & 0xff000000) ^
-                (Te4[(var1 >>  8) & 0xff] & 0x00ff0000) ^
-                (Te4[(var1      ) & 0xff] & 0x0000ff00) ^
-                (Te4[(var1 >> 24)       ] & 0x000000ff) ^
-                rcon[var0];
-            arg0[ 9] = arg0[ 1] ^ arg0[ 8];
-            arg0[10] = arg0[ 2] ^ arg0[ 9];
-            arg0[11] = arg0[ 3] ^ arg0[10];
-            if (++var0 >= 7) {
+            previousWord = roundKeys[ 7];
+            roundKeys[ 8] = roundKeys[ 0] ^
+                (Te4[(previousWord >> 16) & 0xff] & 0xff000000) ^
+                (Te4[(previousWord >>  8) & 0xff] & 0x00ff0000) ^
+                (Te4[(previousWord      ) & 0xff] & 0x0000ff00) ^
+                (Te4[(previousWord >> 24)       ] & 0x000000ff) ^
+                rcon[constantIndex];
+            roundKeys[ 9] = roundKeys[ 1] ^ roundKeys[ 8];
+            roundKeys[10] = roundKeys[ 2] ^ roundKeys[ 9];
+            roundKeys[11] = roundKeys[ 3] ^ roundKeys[10];
+            if (++constantIndex >= 7) {
                 return 14;
             }
-            var1 = arg0[11];
-            arg0[12] = arg0[ 4] ^
-                (Te4[(var1 >> 24)       ] & 0xff000000) ^
-                (Te4[(var1 >> 16) & 0xff] & 0x00ff0000) ^
-                (Te4[(var1 >>  8) & 0xff] & 0x0000ff00) ^
-                (Te4[(var1      ) & 0xff] & 0x000000ff);
-            arg0[13] = arg0[ 5] ^ arg0[12];
-            arg0[14] = arg0[ 6] ^ arg0[13];
-            arg0[15] = arg0[ 7] ^ arg0[14];
-            arg0 += 8;
+            previousWord = roundKeys[11];
+            roundKeys[12] = roundKeys[ 4] ^
+                (Te4[(previousWord >> 24)       ] & 0xff000000) ^
+                (Te4[(previousWord >> 16) & 0xff] & 0x00ff0000) ^
+                (Te4[(previousWord >>  8) & 0xff] & 0x0000ff00) ^
+                (Te4[(previousWord      ) & 0xff] & 0x000000ff);
+            roundKeys[13] = roundKeys[ 5] ^ roundKeys[12];
+            roundKeys[14] = roundKeys[ 6] ^ roundKeys[13];
+            roundKeys[15] = roundKeys[ 7] ^ roundKeys[14];
+            roundKeys += 8;
         }
     }
     return 0;

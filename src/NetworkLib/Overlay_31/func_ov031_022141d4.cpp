@@ -4,7 +4,7 @@ struct Struct_ov031_022141d4 { unsigned char step_0_; };
 
 extern "C" int func_ov031_0221425c(void);
 extern "C" void func_ov031_02219178(void);
-extern "C" void func_ov031_02219080(void);
+extern "C" void ReleaseConnectionTest_ov031_02219080(void);
 extern "C" int func_ov031_022142ec(void);
 
 // USA: AdvanceWifiConnectionClosing_ov031_022141d4
@@ -22,7 +22,7 @@ extern "C" ARM int AdvanceWifiConnectionClosing_ov031_022141d4(Struct_ov031_0221
 		}
 	} else if (currentStep == 0xe) {
 		func_ov031_02219178();
-		func_ov031_02219080();
+		ReleaseConnectionTest_ov031_02219080();
 		closingStep->step_0_ = 0xc;
 	} else if (currentStep < 0x12) {
 		if (func_ov031_022142ec() == 1) {

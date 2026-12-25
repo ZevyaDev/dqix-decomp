@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_022364c0(void);
+extern "C" void EraseWifiConfiguration_ov031_022364c0(void);
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void SetSettingsTransferCallback_ov031_0222785c(int);
@@ -12,7 +12,7 @@ extern unsigned char gSettingsTransferResult_ov031_02290c68;
 // USA: func_ov031_02229964
 extern "C" ARM void func_ov031_02229964(int arg0) {
 	if (arg0 == 2) {
-		func_ov031_022364c0();
+		EraseWifiConfiguration_ov031_022364c0();
 		gSettingsTransferResult_ov031_02290c68 = 1;
 		StopWifiSetupSoundEffect_ov031_022368e0();
 		PlayWifiSetupSoundEffect_ov031_02236878(0x10);

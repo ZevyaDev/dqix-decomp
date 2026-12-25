@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
-extern "C" ARM int func_ov031_02205814(void* arg0);
+extern "C" ARM int SendSocketConnectCommand_ov031_02205814(void* socket);
 
 struct Struct_ov031_022056bc {
     char unknown_0_[0x70];
@@ -31,5 +31,5 @@ checkFlag:
     if (arg0->unknown_73_ != 1) {
         return 0;
     }
-    return func_ov031_02205814(arg0);
+    return SendSocketConnectCommand_ov031_02205814(arg0);
 }

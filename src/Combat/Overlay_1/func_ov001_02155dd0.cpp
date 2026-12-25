@@ -45,14 +45,14 @@ extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" int func_0203adfc(void* arg0, void* arg1);
 extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuration);
 extern "C" void SetCameraRoll_0202e874(unsigned char*, unsigned short);
-extern "C" void func_0202f0c4(void* arg0, int arg1, int arg2);
+extern "C" void TransitionCameraFieldOfView_0202f0c4(void* camera, int halfAngle, int duration);
 extern "C" void* GetColorFade_020704fc();
 struct Struct_020708c8;
 extern "C" void StartColorFadeToClear_020708c8(Struct_020708c8*, unsigned int);
 extern "C" void ResetAndCloseMusicArchive_0209c278(void* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
-extern "C" void func_ov028_021d9714();
+extern "C" void StopStaffRoll_ov028_021d9714();
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
@@ -156,7 +156,7 @@ extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov0
     }
     ClearFlags04(resources, 0x2000);
     SetCameraRoll_0202e874((unsigned char*)camera, 0);
-    func_0202f0c4(camera, 0xf000, 0);
+    TransitionCameraFieldOfView_0202f0c4(camera, 0xf000, 0);
     StartColorFadeToClear_020708c8((Struct_020708c8*)GetColorFade_020704fc(), 0);
     backgroundLoader->MaybeReset();
 
@@ -168,7 +168,7 @@ extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov0
         LoadSoundEffectSet_0205ea20(gSoundEffectManager_02108760, 0x64);
 #endif
         ClearFlags00((GameResources*)resources, 0x1000);
-        func_ov028_021d9714();
+        StopStaffRoll_ov028_021d9714();
         PopSubOverlay_020a1f4c(1);
     }
 

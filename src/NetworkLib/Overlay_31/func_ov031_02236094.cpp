@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void func_ov031_0221b19c(int arg0, unsigned char* arg1);
+extern "C" void WriteSubnetMaskFromBitCount_ov031_0221b19c(int subnetMaskBitCount, unsigned char* subnetMask);
 
 struct Struct_ov031_02236094 {
     unsigned char unknown_0_[0xf0];
@@ -45,5 +45,5 @@ extern "C" ARM void func_ov031_02236094(unsigned char arg0) {
         gConnectionSettings_ov031_02290cfc->isAutoDNSAddress_4f6_ = 1;
     }
 
-    func_ov031_0221b19c(var1[0xd0], gConnectionSettings_ov031_02290cfc->unknown_4f0_);
+    WriteSubnetMaskFromBitCount_ov031_0221b19c(var1[0xd0], gConnectionSettings_ov031_02290cfc->unknown_4f0_);
 }

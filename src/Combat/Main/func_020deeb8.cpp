@@ -5,15 +5,15 @@ extern "C" void func_020de6c8(void*, void*, void*);
 
 struct Struct_020deeb8 {
     unsigned char unknown_0_[0xc];
-    int unknown_c_;
-    int unknown_10_;
+    int pItems_c_;
+    int nameText_10_;
 };
 
-// USA: func_020deeb8
-extern "C" ARM int func_020deeb8(int arg0, Struct_020deeb8* arg1, int arg2, int arg3, int arg4) {
-    func_020de6c8((void*)(arg0), (void*)(arg3), (void*)(arg4));
-    memset(arg1, 0, 0xc);
-    arg1->unknown_c_ = arg2;
-    arg1->unknown_10_ = 0;
+// USA: PrepareItemFillTables_020deeb8
+extern "C" ARM int PrepareItemFillTables_020deeb8(int fileTable, Struct_020deeb8* itemTable, int items, int fileData, int fileSize) {
+    func_020de6c8((void*)(fileTable), (void*)(fileData), (void*)(fileSize));
+    memset(itemTable, 0, 0xc);
+    itemTable->pItems_c_ = items;
+    itemTable->nameText_10_ = 0;
     return 1;
 }

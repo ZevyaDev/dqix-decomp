@@ -2,27 +2,27 @@
 
 struct Struct_02015a98 {
     char unknown_0_[0x10];
-    unsigned short unknown_10_;
+    unsigned short stateTimer_10_;
     char unknown_12_[2];
-    unsigned char unknown_14_;
+    unsigned char openerObjectIndex_14_;
     char unknown_15_;
-    unsigned char unknown_16_;
+    unsigned char state_16_;
     char unknown_17_;
-    unsigned char unknown_18_;
+    unsigned char isClosedAfterOpening_18_;
 };
 
-// USA: func_02015a98
-extern "C" ARM void func_02015a98(Struct_02015a98* arg0, int arg1, int arg2, int arg3) {
-    if (arg0->unknown_16_ == 1) {
-        arg0->unknown_16_ = 2;
-        arg0->unknown_14_ = arg1;
-        arg0->unknown_10_ = 0;
-    } else if (arg3) {
-        arg0->unknown_16_ = 2;
-        arg0->unknown_14_ = arg1;
-        arg0->unknown_10_ = 0;
+// USA: StartChestOpening_02015a98
+extern "C" ARM void StartChestOpening_02015a98(Struct_02015a98* chest, int openerObjectIndex, int isKeptOpen, int isForced) {
+    if (chest->state_16_ == 1) {
+        chest->state_16_ = 2;
+        chest->openerObjectIndex_14_ = openerObjectIndex;
+        chest->stateTimer_10_ = 0;
+    } else if (isForced) {
+        chest->state_16_ = 2;
+        chest->openerObjectIndex_14_ = openerObjectIndex;
+        chest->stateTimer_10_ = 0;
     }
-    if (arg2) {
-        arg0->unknown_18_ = 0;
+    if (isKeptOpen) {
+        chest->isClosedAfterOpening_18_ = 0;
     }
 }

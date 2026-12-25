@@ -13,7 +13,7 @@ extern "C" void* GetFollowCamera_020100f8(char* gameState);
 struct Struct_0200ffd0;
 extern "C" void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
-extern "C" void func_020da77c(void* arg0, int arg1, void* arg2);
+extern "C" void StartVehicleEffectLoad_020da77c(void* vehicleEffects, int effectKind, void* effectParams);
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
 extern "C" void SetStarflightStop_ov017_021d1c2c(unsigned char starflightStop, unsigned short arg1);
@@ -118,7 +118,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
         effectParams.parentObjectIndex_0_ = -1;
         effectParams.unknown_4_ = 0;
         effectParams.parentObjectIndex_0_ = starflight->obj3D_0_.unknown_4_;
-        func_020da77c(&data_ov017_021d82fc, 3, &effectParams);
+        StartVehicleEffectLoad_020da77c(&data_ov017_021d82fc, 3, &effectParams);
         LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0xa0, 0xa0);
         SetCameraTargetObjectIndex_020a2770(camera, 0xca);
         starflight->isControllable_19c_ = 1;

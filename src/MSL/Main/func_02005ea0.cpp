@@ -6,7 +6,7 @@
 
 extern "C" ARM double func_0200b454(double arg0);
 extern "C" ARM double GetAbsoluteValue_02008f3c(double value);
-extern "C" ARM double func_0200aae4(double arg0, int arg1);
+extern "C" ARM double ScaleByPowerOfTwo_0200aae4(double value, int powerOfTwo);
 
 extern const double gPowerReductionCenters_020e6acc[];
 extern const double gPowerCenterLog2HighParts_020e6abc[];
@@ -262,7 +262,7 @@ extern "C" ARM double ComputePower_02005ea0(double base, double exponent) {
     var16 = ((int*)&result)[1];
     var16 += (binaryExponent << 20);
     if ((var16 >> 20) <= 0) {
-        result = func_0200aae4(result, binaryExponent);
+        result = ScaleByPowerOfTwo_0200aae4(result, binaryExponent);
     } else {
         ((int*)&result)[1] += (binaryExponent << 20);
     }

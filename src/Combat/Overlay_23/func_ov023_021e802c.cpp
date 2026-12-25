@@ -13,7 +13,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov023_021e802c;
 extern "C" void func_ov023_021e8cc0(struct Struct_ov023_021e802c* arg0);
-extern "C" void func_ov023_021e8cdc(void* arg0);
+extern "C" void BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(void* panel);
 extern "C" void func_ov023_021e8e34(void* arg0);
 extern "C" void AppendPlayerInfoPanelDownTriangle_ov023_021e8ef8(void* playerInfoPanel);
 
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov023_021e802c(struct Struct_ov023_021e802c_2* arg0) {
 
     SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(arg0, 0xd, 0, 0x10);
     memset(arg0->pText_5d8_, 0, Enum_ov023_021e802c_2400);
-    func_ov023_021e8cdc(arg0);
+    BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(arg0);
 #if defined(jpn)
     OpenTextWindow_0205d304((char*)arg0 + 0x78, arg0->pText_5d8_, 0, 0, 0, 1, 0);
 #else

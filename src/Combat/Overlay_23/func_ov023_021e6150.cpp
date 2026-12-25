@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov023_021e6150
-extern "C" ARM void func_ov023_021e6150(void* arg0, unsigned char arg1) {
-    *(unsigned char*)((char*)arg0 + 0xc11) = arg1;
+// USA: SetCharacterModelFemaleStandDisabled_ov023_021e6150
+extern "C" ARM void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled) {
+    *(unsigned char*)((char*)characterModel + 0xc11) = isFemaleStandDisabled;
 }

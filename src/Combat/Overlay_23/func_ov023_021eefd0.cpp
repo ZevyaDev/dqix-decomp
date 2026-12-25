@@ -23,7 +23,7 @@ struct Struct_020a0330;
 struct Struct_020a0388;
 
 struct Struct_ov023_021eefd0_8;
-extern "C" void func_ov023_021edf38(void* arg0, Struct_ov023_021edc08_5* arg1);
+extern "C" void AssignNoun_ov023_021edf38(void* noun, Struct_ov023_021edc08_5* source);
 
 struct Struct_ov023_021eefd0_8 {
     const char* unknown_0_;
@@ -32,7 +32,7 @@ struct Struct_ov023_021eefd0_8 {
 
     Struct_ov023_021eefd0_8& operator=(const Struct_ov023_021eefd0_8& arg0)
     {
-        func_ov023_021edf38(this, (Struct_ov023_021edc08_5*)&arg0);
+        AssignNoun_ov023_021edf38(this, (Struct_ov023_021edc08_5*)&arg0);
         return *this;
     }
 };
@@ -174,7 +174,7 @@ extern "C" void func_020117cc(char* arg0, DetailedTreasureMapData* arg1);
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
 Struct_ov023_021eefd0_3* func_ov017_021b8478(void* arg0);
-Struct_ov023_021eefd0_8 func_ov023_021ed804(Struct_ov023_021eefd0_8 arg0, void* arg1);
+Struct_ov023_021eefd0_8 GetMonsterNoun_ov023_021ed804(Struct_ov023_021eefd0_8 monsterNoun, void* noun);
 #if !defined(jpn)
 void StartMessage_0204500c(Struct_ov023_021eefd0_9* window, const char* text, int arg2, int arg3);
 #endif
@@ -186,7 +186,7 @@ Struct_ov023_021eefd0_2* GetZone3D_02012fe4();
 void func_020426bc(void* arg0, char* arg1, int arg2);
 void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
-void func_02011744(GameState* arg0);
+void StoreFollowedTreasureMap_02011744(GameState* gameState);
 }
 
 // USA: UpdateBattleEndResultMessagePhase_ov023_021eefd0
@@ -333,7 +333,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, 0x1fc);
         if (monsterData != NULL)
         {
-            noun = func_ov023_021ed804(noun, monsterData);
+            noun = GetMonsterNoun_ov023_021ed804(noun, monsterData);
             messageWindow->pEnemyTargetNoun_20_ = &noun;
             messageWindow->pTargetNoun_10_ = &noun;
         }
@@ -465,7 +465,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
 #endif
 
                 func_020117cc((char*)gameState, clearedTreasureMap);
-                func_02011744(gameState);
+                StoreFollowedTreasureMap_02011744(gameState);
             }
             if (func_0201b588(zone->currentZoneID_0_))
             {

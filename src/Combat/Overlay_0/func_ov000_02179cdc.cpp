@@ -53,7 +53,7 @@ struct Struct_ov000_02179cdc_3 {
 #else
     char unknown1_0_[0x950];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov000_02179cdc_4 {
@@ -92,107 +92,107 @@ extern char data_ov000_02185169[];
 extern "C" void OpenTextWindow_0205d304(Struct_ov000_02179cdc* windowManager, char* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov000_02179cdc
-extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov000_02179cdc_2* arg1) {
-    char* var0;
-    MessageWindow_020465c0* var1;
-    if (arg1 == 0) {
+// USA: ShowPanelCoupDeGraceDescription_ov000_02179cdc
+extern "C" ARM void ShowPanelCoupDeGraceDescription_ov000_02179cdc(Struct_ov000_02176e3c* battleUI, Struct_ov000_02179cdc_2* panel) {
+    char* text;
+    MessageWindow_020465c0* messageWindow;
+    if (panel == 0) {
         return;
     }
-    char* var2 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+    char* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
-    memset(var2, 0, 0x800);
+    memset(textBuffer, 0, 0x800);
 #else
-    memset(var2, 0, 0x960);
+    memset(textBuffer, 0, 0x960);
 #endif
-    GameState* var3 = GameState::GetInstance();
-    GameObject* var4 = var3->GetCombatantByIndex(arg1->unknown_4c_);
-    if (var4 == 0) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* combatant = gameState->GetCombatantByIndex(panel->unknown_4c_);
+    if (combatant == 0) {
         return;
     }
-    Struct_ov000_02179cdc_4* var5 = (Struct_ov000_02179cdc_4*)var3->GetPartyMemberByIndex(arg1->unknown_4c_);
-    if (var5 == 0) {
+    Struct_ov000_02179cdc_4* partyMember = (Struct_ov000_02179cdc_4*)gameState->GetPartyMemberByIndex(panel->unknown_4c_);
+    if (partyMember == 0) {
         return;
     }
-    Struct_0209a678* var6 = FindPanelActionData_ov000_02170cf8(arg1, data_ov000_02183510[var5->unknown_150_->unknown_950_]);
-    GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var3, arg1->unknown_4c_);
-    if (var7 == 0) {
+    Struct_0209a678* actionData = FindPanelActionData_ov000_02170cf8(panel, data_ov000_02183510[partyMember->unknown_150_->vocation_950_]);
+    GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, panel->unknown_4c_);
+    if (partyMemberBase == 0) {
         return;
     }
-    GetActionDescription_020dd040(var6->unknown_4_0_, var2);
+    GetActionDescription_020dd040(actionData->unknown_4_0_, textBuffer);
 #if !defined(jpn)
-    char var8[0x800];
+    char wrappedText[0x800];
 #endif
 #if defined(jpn)
-    var0 = var2;
+    text = textBuffer;
 #else
-    func_02046608(GetMessageWindow_020421a0(), 10, var2, var8, 0x72, 0, 0);
-    var0 = var8;
+    func_02046608(GetMessageWindow_020421a0(), 10, textBuffer, wrappedText, 0x72, 0, 0);
+    text = wrappedText;
 #endif
-    var1 = GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var1);
-    int var9;
-    if (HasZeroMPCost_ov000_02153a8c(var4) != 0) {
-        var9 = 0;
-    } else if (var6->unknown_8_0_ >= 0xff) {
-        var9 = arg1->unknown_e_;
+    messageWindow = GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
+    int mpCost;
+    if (HasZeroMPCost_ov000_02153a8c(combatant) != 0) {
+        mpCost = 0;
+    } else if (actionData->unknown_8_0_ >= 0xff) {
+        mpCost = panel->unknown_e_;
     } else {
-        var9 = GetSkillAdjustedMPCost_020dd290(var7, var6->unknown_8_0_);
+        mpCost = GetSkillAdjustedMPCost_020dd290(partyMemberBase, actionData->unknown_8_0_);
     }
-    SetMessageNumber_020465c0(var1, 0, var9);
-    SetMessageNumber_020465c0(var1, 1, arg1->unknown_e_);
+    SetMessageNumber_020465c0(messageWindow, 0, mpCost);
+    SetMessageNumber_020465c0(messageWindow, 1, panel->unknown_e_);
 #if defined(jpn)
-    SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 3);
-    SetMessageNumberWidth_020465f0((unsigned char*)var1, 1, 3);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 1);
-    SetMessageNumberAlignment_020465d8((unsigned char*)var1, 1, 1);
-    AppendText_02042058(var0, data_ov000_02185169);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 3);
+    SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 1, 3);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+    SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 1, 1);
+    AppendText_02042058(text, data_ov000_02185169);
 #else
-    AppendText_02042058(var0, GetGameString((eGameString)(0x3ec)));
+    AppendText_02042058(text, GetGameString((eGameString)(0x3ec)));
 #endif
-    Struct_ov000_02179cdc* var10 = &arg0->unknown_188_;
-    if (FindTextWindow_0205d81c((TextWindowManager_0205d81c*)var10, 0x16) != 0) {
+    Struct_ov000_02179cdc* windowManager = &battleUI->unknown_188_;
+    if (FindTextWindow_0205d81c((TextWindowManager_0205d81c*)windowManager, 0x16) != 0) {
 #if defined(jpn)
-        SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)var10, 0x16, (int)var0, 1);
+        SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)windowManager, 0x16, (int)text, 1);
 #else
-        SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)var10, 0x16, (int)var0, 1, 0);
+        SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)windowManager, 0x16, (int)text, 1, 0);
 #endif
         return;
     }
-    int var11 = arg1->unknown_44_;
-    int var12 = arg1->unknown_48_;
+    int panelX = panel->unknown_44_;
+    int panelY = panel->unknown_48_;
 #if defined(jpn)
-    var10->nextWidth_a0_ = 0xc;
+    windowManager->nextWidth_a0_ = 0xc;
 #else
-    var10->nextWidth_a0_ = 0x10;
+    windowManager->nextWidth_a0_ = 0x10;
 #endif
 #if defined(jpn)
-    var10->nextHeight_a2_ = 6;
+    windowManager->nextHeight_a2_ = 6;
 #else
-    var10->nextHeight_a2_ = 0xa;
+    windowManager->nextHeight_a2_ = 0xa;
 #endif
 #if defined(jpn)
-    var10->nextX_a4_ = (var11 >> 3) + 0x16;
+    windowManager->nextX_a4_ = (panelX >> 3) + 0x16;
 #else
-    var10->nextX_a4_ = (var11 >> 3) + 0x10;
+    windowManager->nextX_a4_ = (panelX >> 3) + 0x10;
 #endif
 #if defined(jpn)
-    var10->nextY_a6_ = var12 >> 3;
+    windowManager->nextY_a6_ = panelY >> 3;
 #else
-    var10->nextY_a6_ = (short)(var12 >> 3) + 3;
+    windowManager->nextY_a6_ = (short)(panelY >> 3) + 3;
 #endif
-    var10->nextTextX_a8_ = 7;
+    windowManager->nextTextX_a8_ = 7;
 #if defined(jpn)
-    var10->nextTextY_aa_ = 8;
+    windowManager->nextTextY_aa_ = 8;
 #else
-    var10->nextTextY_aa_ = 6;
+    windowManager->nextTextY_aa_ = 6;
 #endif
-    var10->nextCharacterAdvance_ac_ = 0xa;
-    var10->nextLineHeight_ae_ = 0xe;
-    var10->nextWindowId_b1_ = 0x16;
+    windowManager->nextCharacterAdvance_ac_ = 0xa;
+    windowManager->nextLineHeight_ae_ = 0xe;
+    windowManager->nextWindowId_b1_ = 0x16;
 #if defined(jpn)
-    OpenTextWindow_0205d304(var10, var0, 1, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(windowManager, text, 1, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var10, var0, 1, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, text, 1, 0, 0, 1, 0, 0);
 #endif
 }

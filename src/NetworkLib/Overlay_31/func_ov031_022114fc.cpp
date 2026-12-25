@@ -2,8 +2,8 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" long long GetWifiUserId_ov031_02212d20(void);
-extern "C" void func_ov031_02211754(struct Struct_ov031_022114fc_2* arg0);
-extern "C" void func_ov031_02211678(void* arg0, int arg1, int arg2);
+extern "C" void MarkWifiAccountRecordChanged_ov031_02211754(struct Struct_ov031_022114fc_2* accountRecord);
+extern "C" void SetAccountRecordUserId_ov031_02211678(void* userIdEntry, int userIdLow, int userIdHigh);
 
 struct Struct_ov031_022114fc_2;
 
@@ -23,11 +23,11 @@ extern "C" ARM void func_ov031_022114fc(Struct_ov031_022114fc* arg0, int arg1) {
 	VectorizedMemset(arg0, 0, 0x40);
 	arg0->unknown_0_ = 0x40;
 	long long var0 = GetWifiUserId_ov031_02212d20();
-	func_ov031_02211678((char*)arg0 + 4, (int)var0, (int)(var0 >> 32));
-	func_ov031_02211678((char*)arg0 + 0x10, 0, 0);
+	SetAccountRecordUserId_ov031_02211678((char*)arg0 + 4, (int)var0, (int)(var0 >> 32));
+	SetAccountRecordUserId_ov031_02211678((char*)arg0 + 0x10, 0, 0);
 	arg0->unknown_1c_ = 0;
 	arg0->unknown_24_ = arg1;
 	arg0->unknown_28_ = 0x41435753;
 	arg0->unknown_2c_ = 0x10000;
-	func_ov031_02211754((struct Struct_ov031_022114fc_2*)arg0);
+	MarkWifiAccountRecordChanged_ov031_02211754((struct Struct_ov031_022114fc_2*)arg0);
 }

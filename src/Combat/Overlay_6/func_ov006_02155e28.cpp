@@ -107,7 +107,7 @@ struct Struct_020dbf18 {
     unsigned char unknown_0_[0x10];
     int loadState_10_;
 };
-extern "C" void func_020dbf18(struct Struct_020dbf18* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void StartEffectLoad_020dbf18(struct Struct_020dbf18* effectLoader, int filePath, int allocator, int textureArena, int effectId);
 
 struct Struct_ov006_0215ff54 { unsigned char priorities_0_[3]; };
 struct Struct_ov006_0215ff64 { signed char letters_0_[8]; };
@@ -508,7 +508,7 @@ extern "C" ARM void LoadKrakPotMainScreen_ov006_02155e28(struct Struct_ov006_021
         krakPotMainScreen->flags_ae2_ = krakPotMainScreen->flags_ae2_ | 0x1000;
         krakPotMainScreen->flags_ae2_ = krakPotMainScreen->flags_ae2_ & ~0x40;
         GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);
-        func_020dbf18(&krakPotMainScreen->effectLoader_12a0_, (int)data_ov006_0216019a, (int)&krakPotMainScreen->pAllocators_180_[5],
+        StartEffectLoad_020dbf18(&krakPotMainScreen->effectLoader_12a0_, (int)data_ov006_0216019a, (int)&krakPotMainScreen->pAllocators_180_[5],
                           (int)gameResources->unknown_2cc_, 0x18);
         krakPotMainScreen->step_add_++;
     } else if (step == 19) {

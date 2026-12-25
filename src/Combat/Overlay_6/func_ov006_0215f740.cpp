@@ -103,14 +103,14 @@ struct Struct_ov006_02160030 {
     int itemCategories_0_[9];
 };
 
-extern "C" short* func_ov006_0215919c(void* arg0);
-extern "C" void func_ov006_02155710(Struct_ov006_02154614* arg0, short arg1, signed char arg2);
+extern "C" short* GetKrakPotCategoryItemIds_ov006_0215919c(void* menu);
+extern "C" void RequestKrakPotItemInfo_ov006_02155710(Struct_ov006_02154614* krakPotMainScreen, short ingredientId, signed char itemCategory);
 
 extern "C" const Struct_ov006_02160030 data_ov006_02160030;
 
 // USA: ShowCursorIngredientInfo_ov006_0215f740
 extern "C" ARM void ShowCursorIngredientInfo_ov006_0215f740(KrakPotMenu_ov006_02157a60* menu) {
-    short* itemIds = func_ov006_0215919c(menu);
+    short* itemIds = GetKrakPotCategoryItemIds_ov006_0215919c(menu);
     if (itemIds == 0)
         return;
     unsigned short entryIndex = (unsigned short)(menu->page_388_ * 8);
@@ -121,5 +121,5 @@ extern "C" ARM void ShowCursorIngredientInfo_ov006_0215f740(KrakPotMenu_ov006_02
         categoryIndex = 0;
     if (categoryIndex > 8)
         categoryIndex = 8;
-    func_ov006_02155710(*(Struct_ov006_02154614**)((char*)menu + LOW_REGION(8, 0x10)), itemIds[entryIndex], itemCategoryTable.itemCategories_0_[categoryIndex]);
+    RequestKrakPotItemInfo_ov006_02155710(*(Struct_ov006_02154614**)((char*)menu + LOW_REGION(8, 0x10)), itemIds[entryIndex], itemCategoryTable.itemCategories_0_[categoryIndex]);
 }

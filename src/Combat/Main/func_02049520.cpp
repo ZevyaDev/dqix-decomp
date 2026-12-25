@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_02049520_2;
-extern "C" void func_02049550(struct Struct_02049520_2* arg0);
+extern "C" void ClearSidestep_02049550(struct Struct_02049520_2* sidestep);
 
 struct Struct_02049520 {
     unsigned char unknown_0_[0x20];
@@ -16,6 +16,6 @@ struct Struct_02048f64_3 {
 extern "C" ARM void func_02049520(struct Struct_02048f64_3* arg0) {
     struct Struct_02049520* var0 = arg0->pBattleState_13c_;
     if (var0 == NULL) return;
-    func_02049550((struct Struct_02049520_2*)((unsigned char*)var0 + 0x4e));
+    ClearSidestep_02049550((struct Struct_02049520_2*)((unsigned char*)var0 + 0x4e));
     arg0->pBattleState_13c_->unknown_20_ &= ~0x4;
 }

@@ -12,11 +12,11 @@ struct Struct_0200ea68_3 {
 };
 struct Struct_0200ea68_4 { Struct_0200ea68_3 unknown_0_; Struct_0200ea68_2 unknown_18_; };
 struct Struct_0200ea68_5 { unsigned char* unknown_0_; int unknown_4_, unknown_8_; };
-extern "C" int func_0200dbdc(Struct_0200ea68_4*);
+extern "C" int GetUnwindActionKind_0200dbdc(Struct_0200ea68_4*);
 extern "C" int func_0200dbf8(Struct_0200ea68_4*);
 extern "C" unsigned char* ReadUnsignedVariableLengthInt_0200d9e4(unsigned char*, int*);
 extern "C" unsigned char* ReadSignedVariableLengthInt_0200d958(unsigned char*, int*);
-extern "C" int func_0200eff0(void*, unsigned char*, Struct_0200e984_2*);
+extern "C" int MatchThrownTypeToAcceptedType_0200eff0(void*, unsigned char*, Struct_0200e984_2*);
 extern "C" int func_0200e984(void*, Struct_0200e984*);
 extern "C" void func_0200ea08(Struct_0200ea68_2*, Struct_0200ea68_3*, Struct_0200e984*, unsigned char*);
 extern "C" void CallExceptionFailureHandler_0200efb8();
@@ -40,7 +40,7 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
     var0.unknown_18_.unknown_4_[4] = arg0->unknown_4_[4];
     var0.unknown_18_.unknown_4_[5] = arg0->unknown_4_[5];
     var0.unknown_18_.unknown_1c_ = arg0->unknown_1c_;
-    int var3 = func_0200dbdc(&var0);
+    int var3 = GetUnwindActionKind_0200dbdc(&var0);
     for (;;) {
         switch (var3) {
         case 12: {
@@ -48,7 +48,7 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
             var1.unknown_0_ = (unsigned char*)(var4[1] | (var4[2] << 8) | (var4[3] << 16) | (var4[4] << 24));
             unsigned char* var5 = ReadUnsignedVariableLengthInt_0200d9e4(var4 + 5, &var1.unknown_4_);
             ReadSignedVariableLengthInt_0200d958(var5, &var1.unknown_8_);
-            if (!func_0200eff0(arg0->unknown_0_, var1.unknown_0_, arg2)) break;
+            if (!MatchThrownTypeToAcceptedType_0200eff0(arg0->unknown_0_, var1.unknown_0_, arg2)) break;
             goto done;
         }
         case 15: {

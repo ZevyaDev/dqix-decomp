@@ -2,13 +2,13 @@
 
 struct Struct_ov031_0222fe30_2 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short tileAttributes_4_;
 };
 struct Struct_ov031_0222fe30 {
     char unknown_0_[0x18];
-    Struct_ov031_0222fe30_2* unknown_18_[5];
-    Struct_ov031_0222fe30_2* unknown_2c_;
-    Struct_ov031_0222fe30_2* unknown_30_;
+    Struct_ov031_0222fe30_2* buttonOAMEntries_18_[5];
+    Struct_ov031_0222fe30_2* pAutoIPButtonOAMEntry_2c_;
+    Struct_ov031_0222fe30_2* pAutoDNSButtonOAMEntry_30_;
 };
 struct Struct_ov031_02290ca0_11 {
     int unknown_0_;
@@ -25,28 +25,28 @@ static inline void inline_ov031_0222fe30(Struct_ov031_0222fe30_2* arg0, int arg1
         (arg2 & 0xff) | ((arg1 & 0x1ff) << 16);
 }
 
-// USA: func_ov031_0222fe30
-extern "C" ARM void func_ov031_0222fe30(int arg0, int arg1, int arg2) {
-    unsigned short var0[5];
-    var0[0] = 0xcc;
-    var0[1] = 0xc0;
-    var0[2] = 0xc0;
-    var0[3] = 0x8f;
-    var0[4] = 0x8f;
-    Struct_ov031_0222fe30_2** var1 = &gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[arg2];
-    if ((unsigned int)(arg0 - 1) <= 1) {
-        if (func_ov031_022305e8(arg2) == 2)
-            var1 = &gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_2c_;
+// USA: SetConnectionSettingsRowButton_ov031_0222fe30
+extern "C" ARM void SetConnectionSettingsRowButton_ov031_0222fe30(int buttonKind, int buttonState, int visibleRow) {
+    unsigned short buttonXs[5];
+    buttonXs[0] = 0xcc;
+    buttonXs[1] = 0xc0;
+    buttonXs[2] = 0xc0;
+    buttonXs[3] = 0x8f;
+    buttonXs[4] = 0x8f;
+    Struct_ov031_0222fe30_2** buttonEntrySlot = &gConnectionSettingsPage_ov031_02290ca0.pWork_8_->buttonOAMEntries_18_[visibleRow];
+    if ((unsigned int)(buttonKind - 1) <= 1) {
+        if (func_ov031_022305e8(visibleRow) == 2)
+            buttonEntrySlot = &gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pAutoIPButtonOAMEntry_2c_;
         else
-            var1 = &gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_30_;
+            buttonEntrySlot = &gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pAutoDNSButtonOAMEntry_30_;
     }
-    unsigned char* var2 = gConnectionSettingsItemSpriteIds_ov031_02248f86 + arg0 * 3;
-    int var3 = var2[arg1];
-    if (var3) {
-        CopySpriteOAMEntries_ov031_0223bdb0(0, var3, *var1);
-        inline_ov031_0222fe30(*var1, var0[arg0], 0);
-        (*var1)->unknown_4_ = ((*var1)->unknown_4_ & ~0xc00) | 0xc00;
+    unsigned char* stateSpriteIds = gConnectionSettingsItemSpriteIds_ov031_02248f86 + buttonKind * 3;
+    int spriteId = stateSpriteIds[buttonState];
+    if (spriteId) {
+        CopySpriteOAMEntries_ov031_0223bdb0(0, spriteId, *buttonEntrySlot);
+        inline_ov031_0222fe30(*buttonEntrySlot, buttonXs[buttonKind], 0);
+        (*buttonEntrySlot)->tileAttributes_4_ = ((*buttonEntrySlot)->tileAttributes_4_ & ~0xc00) | 0xc00;
         return;
     }
-    inline_ov031_0222fe30(*var1, 0x100, 0);
+    inline_ov031_0222fe30(*buttonEntrySlot, 0x100, 0);
 }

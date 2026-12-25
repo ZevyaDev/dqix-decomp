@@ -23,13 +23,13 @@ extern "C" int func_ov024_021edbc0(GameObject*);
 extern "C" int HasFeelTheBurn_ov024_021edbd8(GameObject*);
 extern "C" int HasRotstopper_ov024_021edbf0(GameObject*);
 struct Struct_ov024_021eda78_5;
-extern "C" int func_ov024_021edc08(Struct_ov024_021eda78_5*);
+extern "C" int HasReverseCycle_ov024_021edc08(Struct_ov024_021eda78_5*);
 struct Struct_ov024_021eda78_6;
-extern "C" int func_ov024_021edc20(Struct_ov024_021eda78_6*);
+extern "C" int HasSchizofanic_ov024_021edc20(Struct_ov024_021eda78_6*);
 struct Struct_ov024_021eda78_7;
-extern "C" int func_ov024_021edc38(Struct_ov024_021eda78_7*);
+extern "C" int HasMistMe_ov024_021edc38(Struct_ov024_021eda78_7*);
 struct Struct_ov024_021e4604;
-extern "C" int func_ov024_021e47dc(Struct_ov024_021e4604*);
+extern "C" int HasAlmaMater_ov024_021e47dc(Struct_ov024_021e4604*);
 struct Struct_ov024_021eda78_8;
 extern "C" int func_ov024_021edc50(Struct_ov024_021eda78_8*);
 struct Struct_ov024_021eda78_9;
@@ -71,16 +71,16 @@ extern "C" ARM int HasStanceOrMagicalEffect_ov024_021eda78(struct Struct_ov024_0
     if (HasRotstopper_ov024_021edbf0((GameObject*)combatant)) {
         return 1;
     }
-    if (func_ov024_021edc08((Struct_ov024_021eda78_5*)combatant)) {
+    if (HasReverseCycle_ov024_021edc08((Struct_ov024_021eda78_5*)combatant)) {
         return 1;
     }
-    if (func_ov024_021edc20((Struct_ov024_021eda78_6*)combatant)) {
+    if (HasSchizofanic_ov024_021edc20((Struct_ov024_021eda78_6*)combatant)) {
         return 1;
     }
-    if (func_ov024_021edc38((Struct_ov024_021eda78_7*)combatant)) {
+    if (HasMistMe_ov024_021edc38((Struct_ov024_021eda78_7*)combatant)) {
         return 1;
     }
-    if (func_ov024_021e47dc((Struct_ov024_021e4604*)combatant)) {
+    if (HasAlmaMater_ov024_021e47dc((Struct_ov024_021e4604*)combatant)) {
         return 1;
     }
     if (func_ov024_021edc50((Struct_ov024_021eda78_8*)combatant)) {
@@ -95,5 +95,5 @@ extern "C" ARM int HasStanceOrMagicalEffect_ov024_021eda78(struct Struct_ov024_0
     if (func_ov024_021edca4((Struct_ov024_021eda78_2*)combatant)) {
         return 1;
     }
-    return func_ov024_021edc20((Struct_ov024_021eda78_6*)combatant);
+    return HasSchizofanic_ov024_021edc20((Struct_ov024_021eda78_6*)combatant);
 }

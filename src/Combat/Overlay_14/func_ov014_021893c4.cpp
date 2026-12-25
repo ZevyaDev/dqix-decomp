@@ -9,10 +9,10 @@ struct Struct_ov014_02185c90_3 {
 };
 
 extern "C" int func_ov014_02188b18(void* arg0);
-extern "C" void* func_ov014_021892d4(struct Struct_ov014_02185c90_3* arg0, int arg1, int (*arg2)(void*));
+extern "C" void* BinarySearchMonsterHaunts_ov014_021892d4(struct Struct_ov014_02185c90_3* monsterHaunts, int key, int (*getKey)(void*));
 
 // USA: func_ov014_021893c4
 extern "C" ARM void* func_ov014_021893c4(struct Struct_ov014_02185c90_3* arg0, int arg1) {
 	if (arg1 < 0) return arg0->unknown_c_;
-	return func_ov014_021892d4(arg0, arg1, func_ov014_02188b18);
+	return BinarySearchMonsterHaunts_ov014_021892d4(arg0, arg1, func_ov014_02188b18);
 }

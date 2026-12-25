@@ -34,7 +34,7 @@ struct Struct_ov006_02158cfc_2 {
     char unknown_387_;
     unsigned char unknown_388_;
 };
-extern "C" Struct_ov006_02158cfc* func_ov006_02158d8c(void*, short);
+extern "C" Struct_ov006_02158cfc* GetKrakPotPageRecipe_ov006_02158d8c(void*, short);
 extern "C" void FilterAndSortAlchemyRecipeList_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
 extern "C" void ResetRecipeListPages_ov006_02158cac(void*);
 struct SoundEffectManager_02108760;
@@ -43,11 +43,11 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int)
 extern "C" void func_ov006_02158cfc(Struct_ov006_02158cfc_2*, Struct_ov006_02158cfc*);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 extern "C" void DrawRecipeListPage_ov006_0215f7e8(Struct_ov006_02158cfc_2*);
-extern "C" void func_ov006_0215fcf0(Struct_ov006_02158cfc_2*);
+extern "C" void ShowKrakPotSortOrder_ov006_0215fcf0(Struct_ov006_02158cfc_2*);
 
 // USA: func_ov006_02159c64
 extern "C" ARM void func_ov006_02159c64(Struct_ov006_02158cfc_2* arg0) {
-    Struct_ov006_02158cfc* var0 = func_ov006_02158d8c(arg0, arg0->unknown_36a_ - 0x29);
+    Struct_ov006_02158cfc* var0 = GetKrakPotPageRecipe_ov006_02158d8c(arg0, arg0->unknown_36a_ - 0x29);
     if (!var0) return;
     if (!var0->unknown_12_6_) {
         arg0->unknown_36a_ = -1;
@@ -72,5 +72,5 @@ extern "C" ARM void func_ov006_02159c64(Struct_ov006_02158cfc_2* arg0) {
     arg0->unknown_36a_ = var4 + 0x29;
     ClearMenuLayoutWindowHighlights_020804fc(arg0->unknown_14_, 9);
     DrawRecipeListPage_ov006_0215f7e8(arg0);
-    func_ov006_0215fcf0(arg0);
+    ShowKrakPotSortOrder_ov006_0215fcf0(arg0);
 }

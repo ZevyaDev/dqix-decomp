@@ -16,7 +16,7 @@ extern "C" void SetSoundEffectVolume_0205e944(void*, int);
 extern "C" void func_02041bbc(Struct_0204166c*);
 extern "C" void SetMessageWindowRect_02042b98(void*, int, int, int, int);
 extern "C" void InitMessageBGLayers_02044d0c(void);
-extern "C" void func_02044104(Struct_0204394c*);
+extern "C" void ClearMessageTextTexture_0204394c(Struct_0204394c*);
 extern "C" void func_020698d8(void*, int, const char*, char*);
 extern "C" void func_02069ecc(Struct_0204500c_5*, const char*, char*);
 extern "C" void func_0206c570(void*, const char*);
@@ -45,7 +45,7 @@ extern "C" void SetMessageWindowRect_02042b98(struct MessageWindow_02021b84* win
 extern "C" void InitFrameRect_02042fcc(struct Struct_02042c68*);
 extern "C" void func_02045824(struct Struct_02042c68_2*, int, int);
 extern "C" void InitMessageBGLayers_02044d0c(void);
-extern "C" void func_0204394c(struct Struct_0204394c*);
+extern "C" void ClearMessageTextTexture_0204394c(struct Struct_0204394c*);
 extern "C" void func_0206831c(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2);
 extern "C" void func_02068418(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2, unsigned char arg3);
 extern "C" void func_02068f40(struct MessageWindow_02021b84* arg0, const char* arg1, char* arg2, unsigned char arg3);
@@ -157,7 +157,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         }
         if (window->unknown_17ff_.unknown_0_0_ != 0) {
             window->unknown_44_ = 0;
-            func_02044104((Struct_0204394c*)window->pTextureArena_1e28_);
+            ClearMessageTextTexture_0204394c((Struct_0204394c*)window->pTextureArena_1e28_);
         }
         func_020698d8(window, window->unknown_1788_, text, window->unknown_2c_);
         func_02069ecc((Struct_0204500c_5*)window, window->unknown_2c_, window->unknown_30_);
@@ -322,7 +322,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
         }
         if (window->unknown_19ce_ != 0) {
             window->unknown_44_ = 0;
-            func_0204394c((struct Struct_0204394c*)window->pTextureArena_1e28_);
+            ClearMessageTextTexture_0204394c((struct Struct_0204394c*)window->pTextureArena_1e28_);
         }
         char* var21 = window->unknown_60_;
         char* var22 = window->unknown_64_;

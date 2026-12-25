@@ -49,7 +49,7 @@ extern unsigned int gIsActionHandlerTableInitialized_ov024_02200150;
 extern Type_ov024_021f9660 gNullMemberFunctionPointer_020e6d5c;
 extern "C" void* func_02053c6c(unsigned char*);
 extern "C" Struct_ov024_021f9660* FindActionData_02079e2c(char*, int);
-extern "C" int func_ov024_021f8874(Struct_ov024_021f9660_3*, Struct_ov024_021f9660*, GameObject*, int*);
+extern "C" int CanUseTacticAction_ov024_021f8874(Struct_ov024_021f9660_3*, Struct_ov024_021f9660*, GameObject*, int*);
 
 // USA: EvaluateCandidateActions_ov024_021f9660
 extern "C" ARM void EvaluateCandidateActions_ov024_021f9660(Struct_ov024_021f9660_3* tacticAI) {
@@ -82,7 +82,7 @@ extern "C" ARM void EvaluateCandidateActions_ov024_021f9660(Struct_ov024_021f966
         if (action->isMPFree_b_4_) continue;
         if (action->turnOrderClass_2d_6_) continue;
         int mpCost;
-        if (!func_ov024_021f8874(tacticAI, action, member, &mpCost)) continue;
+        if (!CanUseTacticAction_ov024_021f8874(tacticAI, action, member, &mpCost)) continue;
         if (tacticAI->tactic_6_ == 4 && mpCost != 0) continue;
         tacticAI->pCandidate_648_ = &tacticAI->candidates_178_[i];
         tacticAI->pAction_64c_ = action;

@@ -26,7 +26,7 @@ extern Struct_ov031_0224fb18 data_ov031_0224fb20;
 extern Struct_ov031_0224fb18 gSimpleStartMACAddress_ov031_0224fb18;
 extern Struct_ov031_0224b114_2 gSimpleStartParameters_ov031_0224b114;
 extern "C" int func_ov031_022205d8(void* arg0);
-extern "C" void func_ov031_022228f4(char* arg0, const Struct_ov031_0224fb18* arg1);
+extern "C" void FormatMACAddress_ov031_022228f4(char* text, const Struct_ov031_0224fb18* macAddress);
 
 #define COPY_ADDRESS(destination, source) do { \
     Struct_ov031_0224fb18* targetAddress = &(destination); \
@@ -66,8 +66,8 @@ extern "C" THUMB int func_ov031_022205e4(Struct_ov031_022205e4* arg0) {
     }
     COPY_ADDRESS(arg0->unknown_6_, *var6);
     if (gSimpleStartParameters_ov031_0224b114.unknown_4_) {
-        func_ov031_022228f4(var0, &var2[0]);
-        func_ov031_022228f4(var1, &var2[1]);
+        FormatMACAddress_ov031_022228f4(var0, &var2[0]);
+        FormatMACAddress_ov031_022228f4(var1, &var2[1]);
     }
     return 1;
 }

@@ -31,7 +31,7 @@ struct Struct_ov024_021f68c8 {
     short unknown_0_;
     char unknown_2_;
     char unknown_3_;
-    float unknown_4_;
+    float score_4_;
     char unknown_8_[4];
 };
 
@@ -173,7 +173,7 @@ struct Struct_ov024_021f7478_7 {
     unsigned char weaponAttribute_654_;
 };
 
-extern "C" void func_ov024_021f68c8(struct Struct_ov024_021f68c8* arg0);
+extern "C" void ClearActionRanking_ov024_021f68c8(struct Struct_ov024_021f68c8* ranking);
 extern "C" struct Struct_ov024_021f7478_10* GetEnemyByID_ov000_021536f8(int battle, int index);
 struct Struct_ov024_021f7478_10* GetCombatantByID(int unused, int id);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
@@ -185,7 +185,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" double RoundDownDouble_02008f5c(double);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" int func_ov000_02159cb4(int arg0, int arg1);
+extern "C" int GetVocationCoupDeGraceAction_ov000_02159cb4(int battle, int combatantIndex);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* FindPartyMemberPanel_ov024_021f69b4(char* battleUI, int memberIndex);
@@ -247,9 +247,9 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
 
     tacticAI->blendWeight_170_ = 0.4f;
     tacticAI->candidateCount_174_ = 0;
-    func_ov024_021f68c8(tacticAI->unknown_378_);
+    ClearActionRanking_ov024_021f68c8(tacticAI->unknown_378_);
     for (int i = 0; i < 14; i++) {
-        func_ov024_021f68c8(tacticAI->rankings_3a8_[i]);
+        ClearActionRanking_ov024_021f68c8(tacticAI->rankings_3a8_[i]);
     }
 
     GameState* gameState = GameState::GetInstance();
@@ -356,7 +356,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
     tacticAI->candidateCount_174_++;
 
     if (((struct Struct_ov024_021f7478_8*)actor->pCurrentStats_138_)->isCoupDeGraceReady_3b_3_) {
-        int vocationActionId = func_ov000_02159cb4((int)tacticAI->pBattle_0_, actor->objectIndex_4_);
+        int vocationActionId = GetVocationCoupDeGraceAction_ov000_02159cb4((int)tacticAI->pBattle_0_, actor->objectIndex_4_);
         if (vocationActionId != 0) {
             struct Struct_ov024_021f7478_6* vocationEntry = &candidates[tacticAI->candidateCount_174_];
             vocationEntry->actionId_0_ = vocationActionId;

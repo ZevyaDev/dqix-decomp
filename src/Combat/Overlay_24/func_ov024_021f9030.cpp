@@ -111,7 +111,7 @@ extern "C" Struct_ov024_021f9030_4* GetBattleCommand_02053dc0(Struct_02053dc0* p
 extern "C" Struct_ov024_021f9030_7* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(Struct_ov024_021f9030_5* battle, int combatantIndex, int isConfusionCounted);
 extern "C" void PrepareTacticAI_ov024_021f7478(Struct_ov024_021f9030_2* tacticAI);
-extern "C" int func_ov024_021f8874(Struct_ov024_021f9030_2* arg0, Struct_ov024_021f9030_7* arg1, GameObject* arg2, int* arg3);
+extern "C" int CanUseTacticAction_ov024_021f8874(Struct_ov024_021f9030_2* tacticAI, Struct_ov024_021f9030_7* action, GameObject* member, int* mpCost);
 extern "C" void EstimateActionDamage_ov024_021fa7ec(Struct_ov024_021f9030_2* tacticAI, float* outAverageDamage, float* outMinimumDamage, float* outWeightedDamage,
                                     int* outChainEnemyIndex, float givenAverageDamage, float givenMinimumDamage, int actionDamageData,
                                     GameObject* enemy, int enemyIndex);
@@ -186,7 +186,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
         Struct_ov024_021f9030_7* var21 = FindActionData_02079e2c((char*)var3, var20->unknown_0_);
         int var22 = 0;
         if (var21->unknown_18_5_ == 2) {
-            if (func_ov024_021f8874(arg0, var21, var1, &var22)) {
+            if (CanUseTacticAction_ov024_021f8874(arg0, var21, var1, &var22)) {
                 if (var20->unknown_3_ == 0) {
                     var11 = 1;
                 }
@@ -194,7 +194,7 @@ extern "C" ARM void func_ov024_021f9030(Struct_ov024_021f9030_2* arg0, Struct_ov
             continue;
         }
         if (!var21->unknown_b_4_ && var21->unknown_2d_6_ == 0) continue;
-        if (!func_ov024_021f8874(arg0, var21, var1, &var22)) continue;
+        if (!CanUseTacticAction_ov024_021f8874(arg0, var21, var1, &var22)) continue;
         if (arg0->unknown_6_ == 4 && var22 != 0) continue;
         for (int var23 = 0; var23 < 10; var23++) {
             if (var5.unknown_0_[var23] == var21->unknown_4_0_) {

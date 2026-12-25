@@ -22,16 +22,16 @@ struct Struct_ov017_021c8f3c_2 {
 };
 
 struct Struct_ov017_021c8f3c_3 {
-    unsigned short unknown_0_;
-    short unknown_2_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned char unknown_a_;
+    unsigned short fieldMonsterId_0_;
+    short facingAngle_2_;
+    unsigned short positionX_4_;
+    unsigned short positionY_6_;
+    unsigned short positionZ_8_;
+    unsigned char state_a_;
 };
 
 extern "C" void func_ov017_021c90b4(Struct_ov017_021c8f3c_2* arg0, Struct_ov017_021c8f3c_2* arg1);
-extern "C" void func_ov017_021c90f8(Struct_ov017_021c8f3c_3* arg0, Struct_ov017_021c8f3c_3* arg1);
+extern "C" void CopyFieldMonsterPlacement_ov017_021c90f8(Struct_ov017_021c8f3c_3* destination, Struct_ov017_021c8f3c_3* source);
 
 struct Struct_ov017_021a1d98_3 {
     Object3D unknown_0_;
@@ -80,13 +80,13 @@ extern "C" ARM void func_ov017_021c8f3c(int arg0, int arg1) {
     var0.unknown_c_ = var3->unknown_164_;
     var0.unknown_9_ = var3->unknown_166_;
 
-    var1.unknown_0_ = var3->unknown_16a_;
+    var1.fieldMonsterId_0_ = var3->unknown_16a_;
     Vector3i* var4 = &var3->unknown_0_.position_;
-    var1.unknown_4_ = (short)(var4->x >> 7);
-    var1.unknown_6_ = (short)(var4->y >> 7);
-    var1.unknown_8_ = (short)(var4->z >> 7);
-    var1.unknown_2_ = var3->unknown_0_.rotation_.y;
-    var1.unknown_a_ = var3->unknown_130_;
+    var1.positionX_4_ = (short)(var4->x >> 7);
+    var1.positionY_6_ = (short)(var4->y >> 7);
+    var1.positionZ_8_ = (short)(var4->z >> 7);
+    var1.facingAngle_2_ = var3->unknown_0_.rotation_.y;
+    var1.state_a_ = var3->unknown_130_;
 
     void* var5 = func_0202ae24();
     var2.unknown_0_ = 0x83;
@@ -96,6 +96,6 @@ extern "C" ARM void func_ov017_021c8f3c(int arg0, int arg1) {
 
     var2.unknown_0_ = 0x83;
     var2.unknown_4_0_ = 1;
-    func_ov017_021c90f8(&var2.unknown_6_.unknown1_0_, &var1);
+    CopyFieldMonsterPlacement_ov017_021c90f8(&var2.unknown_6_.unknown1_0_, &var1);
     QueueOutgoingPacket_0205e330(var5, &var2, 0);
 }

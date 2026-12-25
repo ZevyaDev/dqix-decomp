@@ -5,7 +5,7 @@
 #define REGION_FIELD 0x11c
 #endif
 
-// USA: func_ov017_021bbbf8
-extern "C" ARM void func_ov017_021bbbf8(void* arg0, unsigned short arg1) {
-    *(unsigned short*)((char*)arg0 + REGION_FIELD) = arg1;
+// USA: SetSecondEventId_ov017_021bbbf8
+extern "C" ARM void SetSecondEventId_ov017_021bbbf8(void* eventTask, unsigned short secondEventId) {
+    *(unsigned short*)((char*)eventTask + REGION_FIELD) = secondEventId;
 }

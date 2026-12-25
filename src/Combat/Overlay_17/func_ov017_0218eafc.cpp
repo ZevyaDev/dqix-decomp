@@ -30,7 +30,7 @@ extern "C" void* GetEffectManager_02057924(void);
 extern "C" void DrawAttachedEffects_02057ab8(void* effectManager, int objectIndex);
 extern "C" int func_ov017_021922ac(void* arg0, unsigned int arg1);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
-extern "C" int func_02053cdc(int* arg0);
+extern "C" int IsPartyMemberRaised_02053cdc(int* partyMember);
 extern "C" int func_02053cd4(unsigned char* arg0);
 extern "C" int DrawGameObject_02032fdc(void* gameObject, int isClippingApplied, Vector3i* drawnPosition);
 extern "C" int IsNPCCompanion_02061bd8(PartyMember_0205faf4_11* partyMember);
@@ -65,7 +65,7 @@ extern "C" ARM void DrawPartyMember_ov017_0218eafc(Struct_ov017_0218eafc* gameRe
     fix32_t alphaScaleFactor = member->obj3D_.GetAlphaScaleFactor();
 
     Vector3i savedPosition;
-    if (func_02053cdc((int*)member)) {
+    if (IsPartyMemberRaised_02053cdc((int*)member)) {
         savedPosition = member->obj3D_.position_;
         Vector3i raisedPosition = savedPosition;
         raisedPosition.y += func_02053cd4((unsigned char*)member);
@@ -166,7 +166,7 @@ extern "C" ARM void DrawPartyMember_ov017_0218eafc(Struct_ov017_0218eafc* gameRe
         if (!isEffectDrawnFirst) DrawAttachedEffects_02057ab8(effectManager, memberIndex);
     }
 
-    if (func_02053cdc((int*)member)) {
+    if (IsPartyMemberRaised_02053cdc((int*)member)) {
         member->obj3D_.position_ = savedPosition;
         if (firstPartObject) firstPartObject->position_ = savedPosition;
     }

@@ -72,7 +72,7 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
 extern "C" void AppendText_02042058(char*, const char*);
 extern "C" void func_02046608(Struct_ov000_0217df08_8*, int, char*, char*, int, int, unsigned char);
 extern "C" void __clear(void*, int);
-extern "C" void func_ov000_0217aa08(char*, char*);
+extern "C" void CopyNameWithoutSuffixLetter_ov000_0217aa08(char*, char*);
 extern "C" void CopyNoun_020e4f18(Struct_ov000_0217df08*, Struct_ov000_0217df08*, int);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(Struct_ov000_0217df08_8*, char*, int, int);
@@ -218,7 +218,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_5* arg0, int arg1,
                     char var21[0x40];
                     __clear(var21, 0x40);
                     if (var9 != 0) {
-                        func_ov000_0217aa08(var9, var21);
+                        CopyNameWithoutSuffixLetter_ov000_0217aa08(var9, var21);
                     }
                     ClearMessageParams_02046380((Struct_ov000_0217df08_8*)var1);
                     SetMessageString_02046574((Struct_02046574_2*)var1, 2, var21);
@@ -351,8 +351,8 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                     __clear(var47, 0x80);
                     char var48[0x80];
                     __clear(var48, 0x80);
-                    func_ov000_0217aa08(var32.unknown_0_, var47);
-                    func_ov000_0217aa08(var32.unknown_4_, var48);
+                    CopyNameWithoutSuffixLetter_ov000_0217aa08(var32.unknown_0_, var47);
+                    CopyNameWithoutSuffixLetter_ov000_0217aa08(var32.unknown_4_, var48);
                     var32.unknown_0_ = var47;
                     var32.unknown_4_ = var48;
                     CopyNoun_020e4f18(&var33, &var32, 2);

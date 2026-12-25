@@ -99,7 +99,7 @@ extern "C" int SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetMotionKeepingAnimation_02033b58(Struct_02033b58*, unsigned char);
 extern "C" int func_02033ec8(Struct_02033ec8*);
 extern "C" void func_02038500(Struct_02038500*, int, int, int);
-extern "C" void func_02033e18(void*, int*, short);
+extern "C" void SetGameObjectStepTarget_02033e18(void*, int*, short);
 extern "C" int GetArrowSprites_ov017_0218d268(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
@@ -332,7 +332,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             }
             ladderAction->phase_1_ = 5;
             ladderAction->fromPosition_24_.unknown1_0_ = ladderAction->bottomExitPoint_30_.unknown1_0_;
-            func_02033e18(object, ladderAction->bottomExitPoint_30_.unknown_0_, objectView->maxMoveSpeed_8_);
+            SetGameObjectStepTarget_02033e18(object, ladderAction->bottomExitPoint_30_.unknown_0_, objectView->maxMoveSpeed_8_);
             SetMotion_02033b88((struct Struct_02010604*)object, 1);
             SetFacing_02033834((struct Struct_02033834_2*)object, ladderAction->bottomExitFacing_8_);
             QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);
@@ -376,7 +376,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         if (object->gameObject_0_.obj3D_.HasAnimationStopped()) {
             ladderAction->phase_1_ = 5;
             ladderAction->fromPosition_24_.unknown1_0_ = ladderAction->topExitPoint_3c_.unknown1_0_;
-            func_02033e18(object, ladderAction->topExitPoint_3c_.unknown_0_, objectView->maxMoveSpeed_8_);
+            SetGameObjectStepTarget_02033e18(object, ladderAction->topExitPoint_3c_.unknown_0_, objectView->maxMoveSpeed_8_);
             SetMotion_02033b88((struct Struct_02010604*)object, 1);
             SetFacing_02033834((struct Struct_02033834_2*)object, ladderAction->topExitFacing_a_);
             QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);

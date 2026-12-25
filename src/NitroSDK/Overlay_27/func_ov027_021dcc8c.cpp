@@ -19,7 +19,7 @@ extern Struct_ov027_021e33e0_12 gMultibootWireless_ov027_021e33e0;
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int);
 extern "C" unsigned int func_ov027_021dd55c(int);
-extern "C" void func_ov027_021db4e0(int arg0);
+extern "C" void FinishMultibootParentShutdown_ov027_021db4e0(int replyRecord);
 extern "C" int func_ov027_021dcc48(void);
 extern "C" int IsMultibootWorkerStarted_ov027_021dd3b0(void);
 
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov027_021dcc8c(void) {
     unsigned int var1 = DisableIRQInterrupts();
     Struct_ov027_021dcc8c *var2 = gMultibootWireless_ov027_021e33e0.unknown_8_;
     if (var2->unknown_50d_ == 0) {
-        func_ov027_021db4e0(0);
+        FinishMultibootParentShutdown_ov027_021db4e0(0);
     } else if (var2->unknown_526_ == 0) {
         var2->unknown_5e4_ = 0;
         gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_526_ = 1;

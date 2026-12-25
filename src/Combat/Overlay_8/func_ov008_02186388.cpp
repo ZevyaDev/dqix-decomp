@@ -3,7 +3,6 @@
 #define REGION_LAYOUT(j,u) j
 #define REGION_FLAG(obj,flag) ((obj)->flags_b18_ & (flag))
 #define data_ov008_0218b400 data_ov008_0218c080
-#define func_ov008_0218712c func_ov008_02188008
 #else
 #define REGION_LAYOUT(j,u) u
 #define REGION_FLAG(obj,flag) ((obj)->inline_ov008_02185a70(flag))
@@ -182,7 +181,7 @@ extern "C" void LoadStringByIdFromFile_020727f8(void* stringList, const char* pa
 extern "C" {
 void SetMenuCursorIndex_0205bb04(Struct_ov009_02186e00_2* cursor, int index);
 int LoadBattleRecordsSubScreenBG_ov008_02188a54(Struct_ov008_021842a0_2* battleRecords, int isClearRecords);
-void func_ov008_0218712c(Struct_ov008_021842a0_2* arg0, Struct_ov008_021843f8_2* arg1);
+void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
 void func_ov008_02187a70(Struct_ov008_021842a0_2* arg0, Struct_ov008_021843f8_2* arg1);
 void OpenListCompletionWindows_ov008_02187f6c(Struct_ov008_021842a0_2* battleRecords, Struct_ov008_021843f8_2* clearRecords);
 void func_ov008_02186964(Struct_ov008_021842a0_2* arg0);
@@ -228,7 +227,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
     }
     if (step == 1 && LoadBattleRecordsSubScreenBG_ov008_02188a54(battleRecords, 1))
     {
-        func_ov008_0218712c(battleRecords, CLEAR_RECORDS);
+        OpenPlayTimeWindows_ov008_0218712c(battleRecords, CLEAR_RECORDS);
         func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)CLEAR_RECORDS);
         func_ov008_02187a70(battleRecords, CLEAR_RECORDS);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, CLEAR_RECORDS);
@@ -342,7 +341,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
     }
     if (step == 6 && LoadBattleRecordsSubScreenBG_ov008_02188a54(battleRecords, 0))
     {
-        func_ov008_0218712c(battleRecords, NULL);
+        OpenPlayTimeWindows_ov008_0218712c(battleRecords, NULL);
         func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, (int)NULL);
         func_ov008_02187a70(battleRecords, NULL);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, NULL);

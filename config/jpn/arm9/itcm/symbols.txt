@@ -1,6 +1,6 @@
 func_01ff8000 kind:function(arm,size=0x68) addr:0x01ff8000
 func_01ff8068 kind:function(arm,size=0x17c) addr:0x01ff8068
-func_01ff81e4 kind:function(arm,size=0x34) addr:0x01ff81e4
+ReloadAndRestartProgram_01ff81e4 kind:function(arm,size=0x34) addr:0x01ff81e4
 func_01ff8218 kind:function(arm,size=0xcc) addr:0x01ff8218
 func_01ff82e4 kind:function(arm,size=0x1c) addr:0x01ff82e4
 func_01ff8300 kind:function(arm,size=0xa8) addr:0x01ff8300
@@ -10,7 +10,7 @@ _Z30ConfigureDMATransferSafeAtomicijjj kind:function(arm,size=0x70) addr:0x01ff8
 _Z20ConfigureDMATransferijjj kind:function(arm,size=0x24) addr:0x01ff8530
 _Z24ConfigureDMATransferSafeijjj kind:function(arm,size=0x64) addr:0x01ff8554
 ComputeCRC32_01ff85b8 kind:function(arm,size=0x38) addr:0x01ff85b8
-func_01ff85f0 kind:function(arm,size=0x1c) addr:0x01ff85f0
+UpdateCRC32WithByte_01ff85f0 kind:function(arm,size=0x1c) addr:0x01ff85f0
 func_01ff860c kind:function(arm,size=0x34) addr:0x01ff860c
 cachedFilePaths kind:bss addr:0x01ff8640
 g_masterBrightnessFunctions kind:data(any) addr:0x01ff8740

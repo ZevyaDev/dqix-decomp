@@ -3,8 +3,8 @@
 extern "C" void func_ov031_022415b4(void* arg0, unsigned int arg1);
 extern "C" void Memcpy_ov031_022415c8(void* destination, const void* source, unsigned int length);
 extern "C" int GetStringLength_ov031_022415a8(const char* string);
-extern "C" int func_ov031_02241540(const char* arg0, const char* arg1, int arg2);
-extern "C" int func_ov031_02242c54(const char* arg0, int arg1);
+extern "C" int CompareTextIgnoreCase_ov031_02241540(const char* left, const char* right, int remainingLength);
+extern "C" int ParseHexadecimal_ov031_02242c54(const char* text, int length);
 extern "C" int func_ov031_02242f14(const char* arg0, int arg1);
 
 extern int data_ov031_02290fc0;
@@ -89,8 +89,8 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
     }
     var0 = 7;
     var8->unknown_28_ = 80;
-    if (func_ov031_02241540(arg0, gHTTPURLPrefix_ov031_0224c770, var0) != 0) {
-        if (func_ov031_02241540(arg0, gHTTPSURLPrefix_ov031_0224c778, 8) != 0) {
+    if (CompareTextIgnoreCase_ov031_02241540(arg0, gHTTPURLPrefix_ov031_0224c770, var0) != 0) {
+        if (CompareTextIgnoreCase_ov031_02241540(arg0, gHTTPSURLPrefix_ov031_0224c778, 8) != 0) {
             data_ov031_02290fc0 = 4;
             goto fail;
         }
@@ -109,7 +109,7 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
         if (var9 == 2) {
             var9--;
         } else if (var9 == 1) {
-            var7 = func_ov031_02242c54(&var4[var2 - 1], 2);
+            var7 = ParseHexadecimal_ov031_02242c54(&var4[var2 - 1], 2);
             var9--;
             if (var7 < 0) {
                 data_ov031_02290fc0 = 4;
@@ -140,7 +140,7 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
         if (var9 == 2) {
             var9--;
         } else if (var9 == 1) {
-            var7 = func_ov031_02242c54(&var4[var2 - 1], 2);
+            var7 = ParseHexadecimal_ov031_02242c54(&var4[var2 - 1], 2);
             var8->unknown_24_[var0 + var3 - 1] = var7;
             var9--;
             if (var7 == '/') {

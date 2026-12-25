@@ -3,11 +3,11 @@
 extern "C" unsigned int RoundUpToMultipleOfFour_ov031_022070bc(unsigned int size);
 
 struct Struct_ov031_022054fc {
-	unsigned short unknown_0_;
+	unsigned short stackSize_0_;
 	unsigned char unknown_2_;
-	unsigned char unknown_3_;
+	unsigned char queueCapacity_3_;
 };
-extern "C" ARM int func_ov031_022054fc(Struct_ov031_022054fc* arg0);
+extern "C" ARM int CalculateWorkerMemorySize_ov031_022054fc(Struct_ov031_022054fc* workerSettings);
 
 struct Struct_ov031_0220547c {
 	char unknown_0_[0x2];
@@ -29,14 +29,14 @@ extern "C" ARM int func_ov031_0220547c(Struct_ov031_0220547c* arg0) {
 		var0 += 0x114;
 		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->unknown_2_);
 		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->unknown_8_);
-		var0 += func_ov031_022054fc(&arg0->unknown_10_);
+		var0 += CalculateWorkerMemorySize_ov031_022054fc(&arg0->unknown_10_);
 	}
 	if (arg0->unknown_6_ != 0) {
 		var0 += 0x110;
 		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->unknown_6_);
 		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->unknown_a_);
 		var0 += RoundUpToMultipleOfFour_ov031_022070bc(arg0->unknown_c_);
-		var0 += func_ov031_022054fc(&arg0->unknown_14_);
+		var0 += CalculateWorkerMemorySize_ov031_022054fc(&arg0->unknown_14_);
 	}
 	return var0;
 }

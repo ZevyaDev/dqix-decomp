@@ -36,7 +36,7 @@ extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 extern "C" void func_ov031_022376fc(void);
 extern "C" void func_ov031_022379f0(void);
-extern "C" int func_ov031_022375cc(void);
+extern "C" int RequestUSBConnectorSearch_ov031_022375cc(void);
 extern "C" void GetUserSettings_020c99c8(void*);
 extern "C" void VectorizedInvertedMemcpy(const void*, void*, unsigned int);
 unsigned long long GetCurrentTimestamp(void);
@@ -64,7 +64,7 @@ extern "C" ARM int func_ov031_02237448(int arg0) {
         VectorizedInvertedMemcpy(gUSBConnectorSSID_ov031_02249288, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_14_, 8);
         gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_1d_ = 1;
         VectorizedInvertedMemcpy(var0.unknown_4_, gUSBConnectorSearch_ov031_02290d0c->unknown_1374_.unknown_20_, var0.unknown_1a_ << 1);
-        if (func_ov031_022375cc()) {
+        if (RequestUSBConnectorSearch_ov031_022375cc()) {
             gUSBConnectorSearch_ov031_02290d0c->unknown_1b90_ = AddTask_ov031_0223e218(0, (void*)func_ov031_022379f0, 0, 0x78);
             return 1;
         }

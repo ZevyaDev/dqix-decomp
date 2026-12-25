@@ -19,7 +19,7 @@ struct Struct_0201099c_21 {
 
 struct Struct_0203bdf4 {
     Struct_0201099c_21* unknown_0_;
-    Struct_0203bdf4_2 unknown_4_[96];
+    Struct_0203bdf4_2 slots_4_[96];
     unsigned char unknown_604_[8];
     unsigned int unknown_60c_;
     unsigned short unknown_610_;
@@ -41,12 +41,12 @@ extern "C" ARM void func_0203c4d0(Struct_0203bdf4* arg0, int arg1, const short* 
     for (int var3 = 0; var3 < arg1; ++var3) {
         short var4 = arg2[var3];
         if (var4 >= 0) {
-            func_0203bb6c(&arg0->unknown_4_[var4],
+            func_0203bb6c(&arg0->slots_4_[var4],
                          &arg0->unknown_0_[arg0->unknown_610_],
                          arg3, arg4, arg5, var1, var2, var0);
             ++arg0->unknown_610_;
             arg0->unknown_610_ &= 0x7f;
-            var1 += arg0->unknown_4_[var4].unknown_0_;
+            var1 += arg0->slots_4_[var4].unknown_0_;
         }
         if (var4 == -2) {
             var1 = arg6;

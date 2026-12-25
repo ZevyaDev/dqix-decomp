@@ -8,32 +8,32 @@
 
 extern "C" void func_ov023_021dd4cc(void* arg0, int arg1);
 
-// USA: func_ov006_02155710
-extern "C" ARM void func_ov006_02155710(void* arg0, unsigned short arg1, unsigned char arg2) {
-    void* var0 = BackgroundLoader::GetInstance();
-    int var1 = *(int*)((char*)arg0 + R(0x954, 0xad4));
-    if (var1 >= 0) {
-        ((BackgroundLoader*)var0)->RemoveTask(var1);
-        *(int*)((char*)arg0 + R(0x954, 0xad4)) = -1;
+// USA: RequestKrakPotItemInfo_ov006_02155710
+extern "C" ARM void RequestKrakPotItemInfo_ov006_02155710(void* krakPotMainScreen, unsigned short ingredientId, unsigned char itemCategory) {
+    void* backgroundLoader = BackgroundLoader::GetInstance();
+    int loadTaskId = *(int*)((char*)krakPotMainScreen + R(0x954, 0xad4));
+    if (loadTaskId >= 0) {
+        ((BackgroundLoader*)backgroundLoader)->RemoveTask(loadTaskId);
+        *(int*)((char*)krakPotMainScreen + R(0x954, 0xad4)) = -1;
     }
-    *(int*)((char*)arg0 + R(0x954, 0xad4)) = -1;
-    *(unsigned char*)((char*)arg0 + R(0x95e, 0xade)) = 0;
+    *(int*)((char*)krakPotMainScreen + R(0x954, 0xad4)) = -1;
+    *(unsigned char*)((char*)krakPotMainScreen + R(0x95e, 0xade)) = 0;
 
-    unsigned short var2 = *(unsigned short*)((char*)arg0 + R(0x962, 0xae2));
-    *(unsigned short*)((char*)arg0 + R(0x962, 0xae2)) = var2 | 2;
-    func_ov023_021dd4cc((char*)arg0 + R(0x964, 0xae4), 2);
+    unsigned short flags = *(unsigned short*)((char*)krakPotMainScreen + R(0x962, 0xae2));
+    *(unsigned short*)((char*)krakPotMainScreen + R(0x962, 0xae2)) = flags | 2;
+    func_ov023_021dd4cc((char*)krakPotMainScreen + R(0x964, 0xae4), 2);
 
-    *(unsigned short*)((char*)arg0 + R(0x10b4, 0x12b8)) = arg1;
-    *(unsigned char*)((char*)arg0 + R(0x10b6, 0x12ba)) = arg2;
+    *(unsigned short*)((char*)krakPotMainScreen + R(0x10b4, 0x12b8)) = ingredientId;
+    *(unsigned char*)((char*)krakPotMainScreen + R(0x10b6, 0x12ba)) = itemCategory;
 
-    unsigned short var3 = *(unsigned short*)((char*)arg0 + R(0x962, 0xae2));
-    *(unsigned short*)((char*)arg0 + R(0x962, 0xae2)) = var3 & ~1;
+    unsigned short flagsWithRequest = *(unsigned short*)((char*)krakPotMainScreen + R(0x962, 0xae2));
+    *(unsigned short*)((char*)krakPotMainScreen + R(0x962, 0xae2)) = flagsWithRequest & ~1;
 
-    int var4 = *(int*)((char*)arg0 + R(0x958, 0xad8));
-    if (var4 >= 0) {
-        ((BackgroundLoader*)var0)->RemoveTask(var4);
-        *(int*)((char*)arg0 + R(0x958, 0xad8)) = -1;
+    int bgLoadTaskId = *(int*)((char*)krakPotMainScreen + R(0x958, 0xad8));
+    if (bgLoadTaskId >= 0) {
+        ((BackgroundLoader*)backgroundLoader)->RemoveTask(bgLoadTaskId);
+        *(int*)((char*)krakPotMainScreen + R(0x958, 0xad8)) = -1;
     }
-    *(int*)((char*)arg0 + R(0x958, 0xad8)) = -1;
-    *(unsigned char*)((char*)arg0 + R(0x95f, 0xadf)) = 0;
+    *(int*)((char*)krakPotMainScreen + R(0x958, 0xad8)) = -1;
+    *(unsigned char*)((char*)krakPotMainScreen + R(0x95f, 0xadf)) = 0;
 }

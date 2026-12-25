@@ -3,18 +3,18 @@
 
 struct Struct_ov028_021d8b44 {
     char unknown_0_[0x40];
-    void* unknown_40_;
-    SafeAllocator unknown_44_;
+    void* pCharacterData_40_;
+    SafeAllocator allocator_44_;
 };
 
-// USA: func_ov028_021d8b44
-extern "C" ARM void func_ov028_021d8b44(Struct_ov028_021d8b44* arg0, SafeAllocator* arg1) {
-    if (arg1 == 0) {
+// USA: AllocateStaffRollBuffers_ov028_021d8b44
+extern "C" ARM void AllocateStaffRollBuffers_ov028_021d8b44(Struct_ov028_021d8b44* staffRollPlayer, SafeAllocator* allocator) {
+    if (allocator == 0) {
         return;
     }
-    void* var0 = arg1->AllocateReversed(0xa000);
-    arg0->unknown_40_ = (char*)var0 + 0x1000;
-    arg0->unknown_44_.ResetAllocatorPointer();
-    void* var1 = arg1->AllocateReversed(0x5000);
-    arg0->unknown_44_.CreateTypeA(var1, 0x5000);
+    void* characterDataBlock = allocator->AllocateReversed(0xa000);
+    staffRollPlayer->pCharacterData_40_ = (char*)characterDataBlock + 0x1000;
+    staffRollPlayer->allocator_44_.ResetAllocatorPointer();
+    void* allocatorBlock = allocator->AllocateReversed(0x5000);
+    staffRollPlayer->allocator_44_.CreateTypeA(allocatorBlock, 0x5000);
 }

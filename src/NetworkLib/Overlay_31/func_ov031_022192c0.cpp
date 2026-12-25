@@ -63,12 +63,12 @@ struct Struct_ov031_022192c0 {
     int unknown_8_[3];
 };
 
-extern "C" int func_ov031_02217c00(Struct_ov031_022192c0_3* arg0, Struct_ov031_0224e624* arg1);
+extern "C" int InitializeHTTPRequest_ov031_02217c00(Struct_ov031_022192c0_3* request, Struct_ov031_0224e624* requestSettings);
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(Struct_ov031_022192c0_3* request);
 extern "C" void func_ov031_0221a1d4(int arg0);
 extern "C" int AddConnectionAndContentLengthHeaders_ov031_02217d1c(Struct_ov031_022192c0_3* request);
 extern "C" void StartHTTPRequest_ov031_02217db4(Struct_ov031_022192c0_3* request, int priority);
-extern "C" int func_ov031_02218b8c(Struct_ov031_022192c0_3* arg0, int arg1);
+extern "C" int ParseHTTPResponse_ov031_02218b8c(Struct_ov031_022192c0_3* request, int isStatusOnly);
 extern "C" char* FindHTTPResponseValue_ov031_02218e2c(Struct_ov031_022192c0_3* request, const char* label);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" int func_ov031_022175dc(void* arg0);
@@ -157,7 +157,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         G.requestSettings_18_.pFree_10_ = release;
         G.requestSettings_18_.timeout_18_ = 20000;
         G.pTestState_0_->errorCode_1004_ = -2;
-        if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+        if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
         if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
         StartHTTPRequest_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
         if (G.pRequest_14_->context_1b38_.uniqueID != 0) AwaitContextCompletion(&G.pRequest_14_->context_1b38_);
@@ -169,7 +169,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         case 8:
             break;
         }
-        if (func_ov031_02218b8c(G.pRequest_14_, 0) != 1) FAIL(2);
+        if (ParseHTTPResponse_ov031_02218b8c(G.pRequest_14_, 0) != 1) FAIL(2);
 
         result = ParseDecimal_02005a94(FindHTTPResponseValue_ov031_02218e2c(G.pRequest_14_, gHTTPResultKey_ov031_0224a124));
         if (gErrorNumber_020f3390 == 0x22) {
@@ -192,7 +192,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
                 G.requestSettings_18_.pFree_10_ = release;
                 G.requestSettings_18_.timeout_18_ = 20000;
                 if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
-                if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+                if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
                 if (func_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
                 if (AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, gMessageActionValue_ov031_0224a158, 7) != 0 ||
                     (savedHotSpotReply = G.pTestState_0_->pHotSpotReply_1118_,
@@ -269,7 +269,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         G.requestSettings_18_.pFree_10_ = release;
         G.requestSettings_18_.timeout_18_ = 40000;
         if (strcmp(data_ov031_02249b54, gAccountServerURL_ov031_0224a130) != 0) G.requestSettings_18_.isNonReleaseServer_14_ = 1;
-        if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+        if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
         if (func_ov031_022175dc(loginInfo) == 0 || AddLoginInfoToRequest_ov031_022178b4(G.pRequest_14_, loginInfo, 1) == 0) FAIL(8);
         if (AddFormFieldToRequest_ov031_02218604(G.pRequest_14_, gActionKey_ov031_0224a150, data_ov031_0224a170, 5) != 0 ||
             (savedRedirectReply = G.pTestState_0_->pRedirectReply_1114_,
@@ -296,7 +296,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         case 8:
             break;
         }
-        if (func_ov031_02218b8c(G.pRequest_14_, 0) != 1) FAIL(2);
+        if (ParseHTTPResponse_ov031_02218b8c(G.pRequest_14_, 0) != 1) FAIL(2);
 
         result = ParseDecimal_02005a94(FindHTTPResponseValue_ov031_02218e2c(G.pRequest_14_, gHTTPResultKey_ov031_0224a124));
         if (gErrorNumber_020f3390 == 0x22) FAIL(2);
@@ -359,7 +359,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         G.requestSettings_18_.pAllocate_c_ = allocate;
         G.requestSettings_18_.pFree_10_ = release;
         G.requestSettings_18_.timeout_18_ = 120000;
-        if (func_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
+        if (InitializeHTTPRequest_ov031_02217c00(G.pRequest_14_, &data_ov031_0224e624) != 0) FAIL(1);
         if (func_ov031_02218710(G.pRequest_14_, postText) != 0) FAIL(8);
         if (AddConnectionAndContentLengthHeaders_ov031_02217d1c(G.pRequest_14_) != 0) FAIL(1);
         StartHTTPRequest_ov031_02217db4(G.pRequest_14_, GetContextPriority(gContextScheduler_02111304.activeContext) - 1);
@@ -372,7 +372,7 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
         case 8:
             break;
         }
-        if (func_ov031_02218b8c(G.pRequest_14_, 1) != 1) FAIL(2);
+        if (ParseHTTPResponse_ov031_02218b8c(G.pRequest_14_, 1) != 1) FAIL(2);
         hotSpotReply = G.pRequest_14_->pResponseText_1a08_;
         if (hotSpotReply == 0) FAIL(2);
         G.pTestState_0_->pHotSpotReply_1118_ = (char*)allocate(gHotSpotReplyAllocDebugLabel_ov031_0224a104, strlen(hotSpotReply) + 1);

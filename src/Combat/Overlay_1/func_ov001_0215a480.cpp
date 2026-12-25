@@ -9,13 +9,13 @@ struct Struct_ov001_0215a480 {
     unsigned int unknown_8_;
 };
 
-// USA: func_ov001_0215a480
-extern "C" ARM void func_ov001_0215a480(void* arg0, struct Struct_ov001_0215a480 arg1, unsigned int arg2, unsigned int arg3) {
-    void* var0 = func_ov001_02159f54(arg0);
-    if (var0 != NULL) {
-        *(int*)var0 = 8;
-        memcpy((char*)var0 + 0x4, &arg1, sizeof(arg1));
-        *(unsigned int*)((char*)var0 + 0x10) = arg2;
-        *(unsigned int*)((char*)var0 + 0x14) = arg3;
+// USA: AppendActorTurnCommand_ov001_0215a480
+extern "C" ARM void AppendActorTurnCommand_ov001_0215a480(void* actorState, struct Struct_ov001_0215a480 rotation, unsigned int duration, unsigned int isAngleDecreasing) {
+    void* command = func_ov001_02159f54(actorState);
+    if (command != NULL) {
+        *(int*)command = 8;
+        memcpy((char*)command + 0x4, &rotation, sizeof(rotation));
+        *(unsigned int*)((char*)command + 0x10) = duration;
+        *(unsigned int*)((char*)command + 0x14) = isAngleDecreasing;
     }
 }

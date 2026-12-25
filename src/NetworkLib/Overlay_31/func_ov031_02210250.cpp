@@ -2,10 +2,10 @@
 
 extern void* data_ov031_0224e588;
 
-extern "C" void func_ov031_0221038c(int arg0);
+extern "C" void SetDataTransferConnectionRequest_ov031_0221038c(int request);
 struct Mutex;
 void* LockMutex(Mutex*);
-extern "C" void func_ov031_02207428(int arg0, int arg1);
+extern "C" void StartSocketConnectionClose_ov031_02207428(int socket, int arg1);
 struct Struct_ov031_02290f8c;
 void UnlockMutex(Mutex*);
 
@@ -20,12 +20,12 @@ extern "C" ARM int func_ov031_02210250(void) {
 	if (data_ov031_0224e588 == NULL) {
 		return 1;
 	}
-	func_ov031_0221038c(2);
+	SetDataTransferConnectionRequest_ov031_0221038c(2);
 	if (((Struct_ov031_02210250*)data_ov031_0224e588)->unknown_1b8_ >= 0) {
 		LockMutex((Mutex*)((char*)data_ov031_0224e588 + 0x1bc));
 		volatile Struct_ov031_02210250* var0 = (volatile Struct_ov031_02210250*)data_ov031_0224e588;
 		if (var0->unknown_1b8_ >= 0) {
-			func_ov031_02207428(var0->unknown_1b8_, 2);
+			StartSocketConnectionClose_ov031_02207428(var0->unknown_1b8_, 2);
 		}
 		UnlockMutex((Mutex*)((char*)data_ov031_0224e588 + 0x1bc));
 	}

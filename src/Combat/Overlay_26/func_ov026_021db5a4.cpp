@@ -119,7 +119,7 @@ extern "C" void InitEffectParams_02078484(EffectParams_02078398_2* params);
 extern "C" int PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
 extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50* combatant, int alpha, int duration);
 extern "C" void func_ov000_021637c8(void* arg0);
-extern "C" void func_ov000_021636ac(void* arg0);
+extern "C" void ChangeBattleZoneModelVisibility_ov000_021636ac(void* battleScene);
 extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void* battleScene, int isForced);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char* battleScene);
 
@@ -256,7 +256,7 @@ extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_0216
         func_ov000_021637c8(battleScene);
         LoadPartyLineupScene_ov026_021dc440(&battleScene->unknown_774c_, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, data_ov026_021dedec);
         func_ov000_02163894(battleScene);
-        func_ov000_021636ac(battleScene);
+        ChangeBattleZoneModelVisibility_ov000_021636ac(battleScene);
         battleScene->unknown_7712_ = 6;
         LoadExtraSoundSet_0205eb54(gSoundEffectManager_02108760, 0x1b3, 0x1b3);
         PlayExtraSoundEffect_0205eb90(gSoundEffectManager_02108760, 2, 0);

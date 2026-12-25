@@ -3,7 +3,7 @@
 extern "C" int AdvanceIPStackShutdown_ov031_02206d90(void);
 extern "C" void func_ov031_02200534(void);
 extern "C" int func_ov031_022050c4(void);
-extern "C" void func_ov031_02200524(int arg0);
+extern "C" void SetIPStackPeriodicFunction_ov031_02200524(int periodicFunction);
 extern void SleepCurrentContext(unsigned int milliseconds);
 
 extern int data_ov031_0224e1c4;
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov031_02206c44(void) {
 	int var1 = func_ov031_022050c4();
 	if (var1 >= 0) {
 		func_ov031_02200534();
-		func_ov031_02200524(0);
+		SetIPStackPeriodicFunction_ov031_02200524(0);
 		if (gIPStackConfig_ov031_022496a4->unknown_28_ == 0) {
 			gIPStackConfig_ov031_022496a4->unknown_1c_(data_ov031_0224e1d0.unknown_1c_);
 		}

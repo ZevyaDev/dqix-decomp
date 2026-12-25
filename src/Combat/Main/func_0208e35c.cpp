@@ -10,7 +10,7 @@ struct Vector3i;
 
 struct Struct_0208e0c4;
 struct Struct_0208e0c4_2;
-extern "C" void func_0208e778(struct Struct_0208e0c4*, struct Struct_0208e0c4_2*);
+extern "C" void AppendFieldItemSpot_0208e778(struct Struct_0208e0c4*, struct Struct_0208e0c4_2*);
 
 extern int gFieldItemSpots_02108fe4;
 
@@ -51,6 +51,6 @@ extern "C" ARM int func_0208e35c(char* arg0) {
     }
     var1->unknown_8_ = 0;
     var1->unknown_4_.unknown_2_5_ = 0;
-    func_0208e778((struct Struct_0208e0c4*)&gFieldItemSpots_02108fe4, (struct Struct_0208e0c4_2*)var1);
+    AppendFieldItemSpot_0208e778((struct Struct_0208e0c4*)&gFieldItemSpots_02108fe4, (struct Struct_0208e0c4_2*)var1);
     return 1;
 }

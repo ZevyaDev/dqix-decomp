@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020da1ac;
-extern "C" void func_020da22c(struct Struct_020da1ac* arg0);
+extern "C" void ResetVehicleEffectLoad_020da22c(struct Struct_020da1ac* effectLoad);
 
 extern "C" void* GetEffectManager_02057924(void*);
 extern "C" void RemoveEffectResource_02057f00(void*, int);
@@ -17,7 +17,7 @@ extern "C" ARM void func_020da1ac(void* arg0) {
     char* var1 = (char*)arg0 + 0x14;
     unsigned char var2 = 0;
     while (var2 < 4) {
-        func_020da22c((struct Struct_020da1ac*)var1);
+        ResetVehicleEffectLoad_020da22c((struct Struct_020da1ac*)var1);
         var2++;
         var1 += 0xc;
     }

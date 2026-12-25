@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 struct Struct_ov031_02220418 { unsigned short unknown_0_; };
 struct Struct_ov031_02220418_2 { unsigned char unknown_0_[8]; unsigned char unknown_8_[1]; };
-extern "C" Struct_ov031_02220418_2* func_ov031_022201d8(void*, unsigned int*, unsigned int*);
+extern "C" Struct_ov031_02220418_2* CheckSimpleStartMessageAndGetBody_ov031_022201d8(void*, unsigned int*, unsigned int*);
 extern "C" Struct_ov031_02220418* ReadNextSimpleStartMessageField_ov031_02220248(unsigned char**, const void*, unsigned int*, unsigned int*);
 // USA: func_ov031_02220418
 extern "C" THUMB int func_ov031_02220418(void* arg0, int* arg1) {
@@ -10,7 +10,7 @@ extern "C" THUMB int func_ov031_02220418(void* arg0, int* arg1) {
     int var5;
     int var6;
     int var7;
-    Struct_ov031_02220418_2* var8 = func_ov031_022201d8(arg0, &var0, &var1);
+    Struct_ov031_02220418_2* var8 = CheckSimpleStartMessageAndGetBody_ov031_022201d8(arg0, &var0, &var1);
     var5 = 0;
     var4 = (unsigned char*)var8;
     var6 = 0;

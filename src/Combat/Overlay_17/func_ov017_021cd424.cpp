@@ -19,7 +19,7 @@ struct Struct_ov000_021633b8 {
     signed char unknown_5_;
 };
 extern "C" void func_ov000_021633b8(char* arg0, Struct_ov000_021633b8* arg1);
-extern "C" void func_ov000_02163404(void* arg0, unsigned char arg1);
+extern "C" void SetDropRecipientMask_ov000_02163404(void* battleScene, unsigned char dropRecipientMask);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 typedef void (*Type_ov017_021cd424)(void*, int);
 
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_021cd424(int arg0, Struct_ov017_021cd424_2* arg1,
     var3.unknown_5_ = arg1->unknown_c_;
     func_ov000_021633b8((char*)var2, &var3);
     if (arg1->unknown_a_ >= 0) {
-        ((Type_ov017_021cd424)func_ov000_02163404)(var2, arg1->unknown_a_);
+        ((Type_ov017_021cd424)SetDropRecipientMask_ov000_02163404)(var2, arg1->unknown_a_);
     }
     SetBattleSceneFlags_ov000_02160fa8(var2, 0x8000);
 }

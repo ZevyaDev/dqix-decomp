@@ -4,7 +4,7 @@ extern "C" int IsTouchHeldInRect_ov031_0223d414(void* rect);
 extern "C" int ReadTouchPosition_ov031_0223d69c(void* position);
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
 extern "C" void func_ov031_02235488(int arg0);
-extern "C" void func_ov031_02235744(int arg0);
+extern "C" void MoveScrollBarThumb_ov031_02235744(int thumbOffset);
 
 extern int gFullScreenTouchRect_ov031_022493b8;
 extern unsigned char gScrollBarThumbHeights_ov031_022491f4[];
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov031_022353b8(void) {
         }
 
         func_ov031_02235488(var3);
-        func_ov031_02235744(var3);
+        MoveScrollBarThumb_ov031_02235744(var3);
         gScrollBar_ov031_02290cf4->event_1d_ = 2;
         return;
     }

@@ -105,7 +105,7 @@ struct Struct_0201099c_3;
 extern "C" struct Struct_ov003_0215d4fc* func_ov014_021842a0(void*, short);
 struct Struct_ov014_02185c90_3;
 extern "C" void* func_ov014_021893c4(Struct_ov014_02185c90_3*, int);
-extern "C" struct Struct_ov000_021700dc* func_ov014_0218940c(void*, int, void*);
+extern "C" struct Struct_ov000_021700dc* GetMonsterHaunt_ov014_0218940c(void*, int, void*);
 extern "C" int* func_ov014_02189430(void*, int, void*);
 extern "C" void DrawLayoutElements_ov023_021e257c(void*);
 struct BGLayer_02020cb8;
@@ -250,7 +250,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                         for (i = 0; i < 2; i++) {
                             if (i < monsterHauntsEntry->hauntCount_3_4_) {
                                 SetBit0(layout, hauntGroupId);
-                                struct Struct_ov000_021700dc* haunt = func_ov014_0218940c(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
+                                struct Struct_ov000_021700dc* haunt = GetMonsterHaunt_ov014_0218940c(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
                                 int* hauntName = func_ov014_02189430(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
                                 if (haunt->unknown_2_0_) {
                                     SetLayoutGroupText_ov023_021e23d0(layout, hauntGroupId, (int)((void*)*hauntName), 0xa, 0xf);
@@ -261,7 +261,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                             }
                         }
                         if (monsterHauntsEntry->hauntCount_3_4_ >= 3) {
-                            if (func_ov014_0218940c(monsterPage->monsterHaunts_1c_, 2, monsterHauntsEntry)->unknown_2_0_) {
+                            if (GetMonsterHaunt_ov014_0218940c(monsterPage->monsterHaunts_1c_, 2, monsterHauntsEntry)->unknown_2_0_) {
                                 SetBit0(layout, 0x10);
                                 SetLayoutGroupText_ov023_021e23d0(layout, 0x10, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString(0x10))), 0xa, 0xf);
                             }

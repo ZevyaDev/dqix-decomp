@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
-extern "C" int func_ov031_02205814(void* arg0);
+extern "C" int SendSocketConnectCommand_ov031_02205814(void* socket);
 extern int gSocketConnectPendingResult_ov031_022496a8;
 
 // USA: func_ov031_0220572c
@@ -39,7 +39,7 @@ checkFlag1:
 	}
 	*(short*)((char*)arg0 + 0x76) = arg1;
 	*(int*)((char*)arg0 + 0x78) = arg2;
-	int var3 = func_ov031_02205814(arg0);
+	int var3 = SendSocketConnectCommand_ov031_02205814(arg0);
 	if (*(signed char*)((char*)arg0 + 0x72) != 1) {
 		var3 = -26;
 	}

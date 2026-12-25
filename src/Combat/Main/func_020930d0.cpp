@@ -9,7 +9,7 @@
 struct Queue_02038598_5;
 struct Struct_02092cd0;
 
-extern "C" void func_02092d60(void* arg0, int arg1);
+extern "C" void SendCallToArmsState_02092d60(void* callToArms, int isCallToArmsActive);
 extern "C" int GetMessageChoice_020457e0(char* window);
 extern "C" unsigned char* func_ov017_021b8478(void* arg0);
 extern "C" void QueueNotice_02094030(int* noticeQueue, short noticeId, short arg2, int memberIndex);
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateCallToArmsWait_020930d0(struct Struct_02092cd0* callTo
         int choice = GetMessageChoice_020457e0((char*)messageWindow);
         if (choice == 0) {
             callToArms->subStep_35_ = 3;
-            func_02092d60(callToArms, 0);
+            SendCallToArmsState_02092d60(callToArms, 0);
             return;
         }
         if (choice == 1) {

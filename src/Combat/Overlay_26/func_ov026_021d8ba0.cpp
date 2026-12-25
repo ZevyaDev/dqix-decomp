@@ -238,7 +238,7 @@ void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int);
 #else
 void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int, int);
 #endif
-int func_ov026_021d8a40();
+int IsBattleStateSent_ov026_021d8a40();
 void AddPendingMembersToBattle_ov026_021dce34(int, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, void*, void*, void*, void*, void*);
 void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
 void func_ov000_0217fbf4(void*, int);
@@ -939,7 +939,7 @@ state1:
         if (func_ov026_021ddd84(gameResources, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, &battleScene->hasBattleMemberLeft_7748_, 1) != 0) {
             return;
         }
-        if (func_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
+        if (IsBattleStateSent_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
             AddPendingMembersToBattle_ov026_021dce34(-1, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, battleScene->unknown_ec8_, battleScene->unknown_5c3c_, battleScene->unknown_5728_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, battleScene->unknown_5910_, battleScene->unknown_c18_);
         }
     }
@@ -1006,7 +1006,7 @@ state1:
                 return;
             }
         }
-        if (func_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
+        if (IsBattleStateSent_ov026_021d8a40() && IsQueueEmpty_02046b08(queue) && IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, battleScene->unknown_2a0_->unknown_2a_)) {
             AddPendingMembersToBattle_ov026_021dce34(-1, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_, battleScene->unknown_3760_, battleScene->unknown_ec8_, battleScene->unknown_5c3c_, battleScene->unknown_5728_, battleScene->skillTable_e98_, battleScene->spellTable_ea0_, battleScene->unknown_5910_, battleScene->unknown_c18_);
         }
         if (battle->pendingJoinCount_8e47_ == 0) {
@@ -1066,7 +1066,7 @@ state1:
                 isCommandInputDone = 0;
             }
             if (isCommandInputDone && IsLocalWirelessOn_0202b7d8(wireless) && IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
-                if (func_ov026_021d8a40() == 0) {
+                if (IsBattleStateSent_ov026_021d8a40() == 0) {
                     isCommandInputDone = 0;
                 }
             }

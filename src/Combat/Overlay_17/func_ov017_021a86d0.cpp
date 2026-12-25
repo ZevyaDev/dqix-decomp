@@ -119,7 +119,7 @@ extern "C" int GetStoryStep_020107d0(char*);
 extern "C" int GetStorySubStep_02010804(char*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int func_ov017_021a01b4(char* arg0, int arg1);
-extern "C" void func_ov017_021bbbf8(void*, unsigned short);
+extern "C" void SetSecondEventId_ov017_021bbbf8(void*, unsigned short);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void func_ov017_021a92a0(Struct_ov017_021a86d0* arg0);
 
@@ -462,7 +462,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
                 zone3D[Enum_ov017_021a86d0_10271] = 1;
             }
             *(unsigned short*)(eventTask + 8) = firstEventId;
-            func_ov017_021bbbf8(eventTask, secondEventId);
+            SetSecondEventId_ov017_021bbbf8(eventTask, secondEventId);
             AppendToQueue_020469b4((Queue_0201bdac_2*)queueFromGameResources, (QueueNode_0201bdac*)eventTask);
             int position[3];
             SetStarflightStop_ov017_021d1c2c(task->selectedStopId_10_, 0);

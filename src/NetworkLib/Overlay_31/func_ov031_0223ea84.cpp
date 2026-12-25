@@ -36,12 +36,12 @@ extern "C" int func_ov031_022412e8(Struct_ov031_0223ea84*, int*);
 extern "C" int func_ov031_0223fb54(const unsigned char*, const unsigned char*, int);
 extern "C" int DecodeBase64_ov031_0223e54c(char*, const char*, int);
 extern "C" int func_ov031_0223f6ec(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
-extern "C" int func_ov031_0223f76c(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
+extern "C" int ParseDownloadFileList_ov031_0223f76c(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
 extern "C" int func_ov031_0223f740(Struct_ov031_0223ea84*, Struct_ov031_0223ea84_2*);
 extern "C" void func_ov031_0223fa0c();
 extern "C" void func_ov031_0223fa20();
 extern "C" void func_ov031_02241060(Struct_ov031_0223ea84*);
-extern "C" void func_ov031_0223faa8();
+extern "C" void ClearAuthenticationBusy_ov031_0223faa8();
 extern "C" void func_ov031_0223fad4(void*);
 
 // USA: func_ov031_0223ea84
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
                     var4 = func_ov031_0223f6ec(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
                     break;
                 case 2:
-                    var4 = func_ov031_0223f76c(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
+                    var4 = ParseDownloadFileList_ov031_0223f76c(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
                     break;
                 case 3:
                     var4 = func_ov031_0223f740(arg1, arg2) ? Enum_ov031_0223ea84_B_0 : Enum_ov031_0223ea84_B_3;
@@ -154,7 +154,7 @@ extern "C" ARM void func_ov031_0223ea84(int arg0, Struct_ov031_0223ea84* arg1, S
     func_ov031_0223fa20();
     func_ov031_02241060(arg1);
     data_ov031_02290dc0.unknown_0_(arg2);
-    func_ov031_0223faa8();
+    ClearAuthenticationBusy_ov031_0223faa8();
     if (var4 != 0) {
         data_ov031_02290dbc = var4;
     }

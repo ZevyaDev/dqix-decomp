@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int GetWifiConnectionStep_ov031_022134b0(void);
-extern "C" int func_ov031_02214358(void);
+extern "C" int GetWifiConnectionErrorCode_ov031_02214358(void);
 
 // USA: func_ov031_02212fb8
 extern "C" ARM int func_ov031_02212fb8(void) {
@@ -14,5 +14,5 @@ extern "C" ARM int func_ov031_02212fb8(void) {
 	if (var0 < 0x10) return 3;
 	if (var0 == 0x10) return 5;
 	if (var0 == 0x11) return 4;
-	return func_ov031_02214358();
+	return GetWifiConnectionErrorCode_ov031_02214358();
 }

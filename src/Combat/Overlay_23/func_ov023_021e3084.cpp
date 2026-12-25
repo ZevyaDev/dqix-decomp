@@ -7,8 +7,8 @@
 #include "Resource/GameResources.h"
 #include "NitroSDK/Graphics.h"
 
-extern "C" int func_ov017_021bdbe4(unsigned char* arg0);
-extern "C" int func_ov017_021bdbd8(unsigned char* arg0);
+extern "C" int GetMenuHaloObject_ov017_021bdbe4(unsigned char* gameResources);
+extern "C" int GetMenuWingsObject_ov017_021bdbd8(unsigned char* gameResources);
 extern "C" void DrawCharacterModel_ov023_021e5628(void* characterModel, void* wingsAndHalo);
 
 struct Struct_ov023_021e3084 { void* unknown_0_; void* unknown_4_; };
@@ -49,8 +49,8 @@ extern "C" ARM void func_ov023_021e3084(void* arg0) {
         var2.unknown_4_ = NULL;
         var2.unknown_0_ = NULL;
     } else {
-        var2.unknown_4_ = (void*)func_ov017_021bdbe4((unsigned char*)var1);
-        var2.unknown_0_ = (void*)func_ov017_021bdbd8((unsigned char*)var1);
+        var2.unknown_4_ = (void*)GetMenuHaloObject_ov017_021bdbe4((unsigned char*)var1);
+        var2.unknown_0_ = (void*)GetMenuWingsObject_ov017_021bdbd8((unsigned char*)var1);
     }
 
     if (var0->unknown_128_ != NULL) {

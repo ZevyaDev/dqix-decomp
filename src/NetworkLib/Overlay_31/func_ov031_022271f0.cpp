@@ -30,8 +30,8 @@ static inline unsigned int inline_ov031_022271f0(unsigned int arg0) {
     return DISPCNTSUB & ~arg0;
 }
 
-// USA: func_ov031_022271f0
-extern "C" ARM void func_ov031_022271f0() {
+// USA: InitializeWifiSetupGraphics_ov031_022271f0
+extern "C" ARM void InitializeWifiSetupGraphics_ov031_022271f0() {
     SetVBlankInterruptEnabled_020c3864(0);
     MapVRAMBanksToMainBG(1);
     MapVRAMBanksToMainObj(2);

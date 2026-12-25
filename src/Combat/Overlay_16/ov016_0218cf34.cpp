@@ -43,13 +43,13 @@ extern "C" unsigned int GetMovieFrameCount_ov016_0218e690(void* decoder);
 extern "C" unsigned int func_ov016_0218e6a8(void* arg0);
 extern "C" unsigned int GetMovieFrameRate_ov016_0218e678(void* decoder);
 extern "C" unsigned int func_ov016_0218e660(void* arg0);
-extern "C" unsigned int func_ov016_0218e750(void* arg0);
+extern "C" unsigned int GetMovieFrameAudioBlockCount_ov016_0218e750(void* decoder);
 extern "C" int func_ov016_0218e6c0(void* arg0);
 extern "C" void func_ov016_0218e6e4(void* arg0);
 extern "C" int func_ov016_0218e708(void* arg0, void* arg1, int arg2, int arg3);
 extern "C" int SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
-extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
+extern "C" int DecodeMovieAudioBlock_ov016_0218e768(void* decoder, void* destination);
 extern "C" void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer, char* text, unsigned short color, int x, int y, unsigned char isCentered, int isOutlined, int visibleCharacterCount);
 extern "C" void HandleVBlankInterrupt_02012bd8(void);
 extern "C" void func_020d1f0c(int arg0, int arg1, int arg2, int arg3);
@@ -61,13 +61,13 @@ extern "C" int SleepUntilWoken_020ce89c(int wakeCauses, int arg1, int arg2);
 extern "C" int func_020c7dcc(void);
 extern "C" void PlayStream_0203ad14(void*, int, void*, int);
 extern "C" void PlaySequence_0203aba8(void* manager, int sequenceIndex, void* handle);
-extern "C" void func_0203ae4c(void* arg0, int arg1, void* arg2);
+extern "C" void SetStreamPaused_0203ae4c(void* manager, int isPaused, void* handle);
 extern "C" void StopStream_0203ad88(void* manager, void* handle, int fadeDuration);
 extern "C" void StopSequence_0203ac10(void* manager, void* handle, int fadeDuration);
 
-struct Struct_020e58dc_2 { int visibleCharacterCount_0_; int isSubScreen_4_; int unknown_8_; int unknown_c_; int text_10_; };
-struct Struct_020e58dc { Struct_020e58dc_2* unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" Struct_020e58dc_2* func_020e58dc(Struct_020e58dc* arg0, int arg1);
+struct Struct_020e58dc_2 { int visibleCharacterCount_0_; int isSubScreen_4_; int startFrame_8_; int endFrame_c_; int text_10_; };
+struct Struct_020e58dc { Struct_020e58dc_2* pSubtitles_0_; int unknown_4_; int subtitleCount_8_; };
+extern "C" Struct_020e58dc_2* FindMovieSubtitle_020e58dc(Struct_020e58dc* subtitles, int movieFrame);
 
 struct Struct_ov016_0218d2f4 {
 	int skipMode_0_;
@@ -196,7 +196,7 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
     if (data_ov016_0219d164 < 2 ||
         gTwoScreenMovieFrameTickCount_ov016_0219d15c - var2 <= 1) {
 #if !defined(jpn)
-        Struct_020e58dc_2* var3 = func_020e58dc((Struct_020e58dc*)arg2, var2);
+        Struct_020e58dc_2* var3 = FindMovieSubtitle_020e58dc((Struct_020e58dc*)arg2, var2);
 #endif
         unsigned short* var4;
         if (gTwoScreenMovieBufferIndex_ov016_0219d148 == 0) {
@@ -423,18 +423,18 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 			if ((*(unsigned short*)0x27fffa8 & 0x8000) >> 15) {
 				gIsTwoScreenMovieSuspended_ov016_0219d158 = 1;
 #if defined(jpn)
-				func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
+				SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 1, 0);
 				SleepUntilWoken_020ce89c(0xc, 0, 0);
 				*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 					(unsigned int)(1000.0f * ((float)(frameNumber - musicStartFrame) / framesPerSecond));
-				func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
+				SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 #else
 				if (data_ov016_0219d154->unknown_10_ != 0) {
-					func_0203ae4c(&gMusicManager_02109bf4, 1, 0);
+					SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 1, 0);
 					SleepUntilWoken_020ce89c(0xc, 0, 0);
 					*(unsigned int*)(&gMusicManager_02109bf4 + 0xa8) =
 						(unsigned int)(1000.0f * ((float)(frameNumber - musicStartFrame) / framesPerSecond));
-					func_0203ae4c(&gMusicManager_02109bf4, 0, 0);
+					SetStreamPaused_0203ae4c(&gMusicManager_02109bf4, 0, 0);
 				} else {
 					SleepUntilWoken_020ce89c(0xc, 0, 0);
 				}
@@ -448,7 +448,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 
 			if ((func_020c7dcc() & 0x40000000) || (func_020c7dcc() & 0x80000000)) {
 				if (func_ov016_0218e660(topScreenDecoder) != 0) {
-					blockCount = func_ov016_0218e750(topScreenDecoder);
+					blockCount = GetMovieFrameAudioBlockCount_ov016_0218e750(topScreenDecoder);
 					j = 0;
 					blockSize = blockSampleCount * 2;
 					for (; j < blockCount; j++) {
@@ -458,7 +458,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 								queuedBlockCount = data_ov016_0219d178 - data_ov016_0219d188;
 							} while (data_ov016_0219d168 - queuedBlockCount == 0);
 						}
-						func_ov016_0218e768(topScreenDecoder, data_ov016_0219d170 + data_ov016_0219d16c);
+						DecodeMovieAudioBlock_ov016_0218e768(topScreenDecoder, data_ov016_0219d170 + data_ov016_0219d16c);
 						CleanCacheRange(data_ov016_0219d170 + data_ov016_0219d16c, blockSize);
 						data_ov016_0219d16c = data_ov016_0219d16c + blockSampleCount;
 						if (data_ov016_0219d16c == data_ov016_0219d168 * blockSampleCount) {

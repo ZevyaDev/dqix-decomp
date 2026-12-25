@@ -8,23 +8,23 @@
 
 struct Struct_ov006_02158d8c {
     char unknown_0_[0x1c];
-    struct Struct_ov006_02158d8c* unknown_1c_;
+    struct Struct_ov006_02158d8c* pNext_1c_;
 };
 
-// USA: func_ov006_02158d8c
-extern "C" ARM struct Struct_ov006_02158d8c* func_ov006_02158d8c(void* arg0, short arg1) {
-    char* var0 = (char*)arg0;
-    struct Struct_ov006_02158d8c* var1 = *(struct Struct_ov006_02158d8c**)(var0 + R(0x28, 0x30));
-    short var2 = 0;
-    while (var1 != NULL && arg1 != 0) {
-        if (var1->unknown_1c_ == NULL) {
-            var0 = var0 + 0x300;
-            *(short*)(var0 + 0x6a) = var2 + 0x29;
+// USA: GetKrakPotPageRecipe_ov006_02158d8c
+extern "C" ARM struct Struct_ov006_02158d8c* GetKrakPotPageRecipe_ov006_02158d8c(void* menu, short row) {
+    char* menuBytes = (char*)menu;
+    struct Struct_ov006_02158d8c* recipe = *(struct Struct_ov006_02158d8c**)(menuBytes + R(0x28, 0x30));
+    short rowIndex = 0;
+    while (recipe != NULL && row != 0) {
+        if (recipe->pNext_1c_ == NULL) {
+            menuBytes = menuBytes + 0x300;
+            *(short*)(menuBytes + 0x6a) = rowIndex + 0x29;
             break;
         }
-        arg1--;
-        var2++;
-        var1 = var1->unknown_1c_;
+        row--;
+        rowIndex++;
+        recipe = recipe->pNext_1c_;
     }
-    return var1;
+    return recipe;
 }

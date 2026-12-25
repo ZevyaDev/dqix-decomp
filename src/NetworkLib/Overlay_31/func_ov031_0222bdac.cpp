@@ -17,8 +17,8 @@ struct Struct_ov031_0222bdac {
 };
 struct Struct_ov031_02290c8c_6 { unsigned char unknown_0_[2]; unsigned short scrollY_2_; Struct_ov031_0222bdac* pWork_4_; };
 extern Struct_ov031_02290c8c_6 gAccessPointListPage_ov031_02290c8c;
-extern "C" unsigned char func_ov031_022351e4();
-extern "C" unsigned char func_ov031_022351d0();
+extern "C" unsigned char GetScrollBarEvent_ov031_022351e4();
+extern "C" unsigned char GetScrollBarThumbOffset_ov031_022351d0();
 extern "C" void DisableButtonBarInput_ov031_02222e98();
 extern "C" void EnableButtonBarInput_ov031_02222e80();
 extern "C" void FreeCursorSprites_ov031_022238cc();
@@ -35,7 +35,7 @@ extern "C" int FastIntModulus(int, int);
 extern "C" ARM void func_ov031_0222bdac() {
     if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_) return;
     if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_) gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_--;
-    switch (func_ov031_022351e4()) {
+    switch (GetScrollBarEvent_ov031_022351e4()) {
     case 1:
         gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_57_ = 1;
         DisableButtonBarInput_ov031_02222e98();
@@ -43,14 +43,14 @@ extern "C" ARM void func_ov031_0222bdac() {
     case 2:
         if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_) return;
         FreeCursorSprites_ov031_022238cc();
-        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
+        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * GetScrollBarThumbOffset_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
         DrawAccessPointList_ov031_0222c3b4();
         gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_ = 4;
         return;
     case 3: {
         gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_57_ = 0;
         EnableButtonBarInput_ov031_02222e80();
-        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
+        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * GetScrollBarThumbOffset_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
         PlayWifiSetupSoundEffect_ov031_02236878(0x13);
         DrawAccessPointList_ov031_0222c3b4();
         int var0 = FastIntModulus(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);

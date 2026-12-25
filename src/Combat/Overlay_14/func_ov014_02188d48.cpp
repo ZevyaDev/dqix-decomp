@@ -53,7 +53,7 @@ extern "C" unsigned int func_ov014_0218934c(Struct_ov014_02188d48_3* arg0);
 extern "C" bool func_ov014_02188b20(Struct_ov014_02188d48_3* arg0, bool arg1);
 extern "C" void func_ov014_02189244(Struct_ov014_02188d48_4* arg0, Struct_ov014_02188d48_4* arg1, char* arg2, int arg3);
 extern "C" int func_ov014_02188b18(Struct_ov014_02188d48* arg0);
-extern "C" Struct_ov014_02188d48* func_ov014_021892d4(Struct_ov014_02188d48_3* arg0, int arg1, int (*arg2)(Struct_ov014_02188d48* entry));
+extern "C" Struct_ov014_02188d48* BinarySearchMonsterHaunts_ov014_021892d4(Struct_ov014_02188d48_3* monsterHaunts, int key, int (*getKey)(Struct_ov014_02188d48* entry));
 extern "C" char* func_ov014_02188ba0(Struct_ov014_02188d48_3* arg0, char* arg1, char* arg2);
 extern "C" char* func_0205ec34();
 extern "C" bool func_0206dfb0(int, unsigned char*, int arg2);
@@ -97,7 +97,7 @@ extern "C" ARM bool func_ov014_02188d48(Struct_ov014_02188bfc* arg0, SafeAllocat
 
         memset(&var2, 0, sizeof(var2));
         func_ov014_02189244((Struct_ov014_02188d48_4*)&var2, (Struct_ov014_02188d48_4*)arg2, (char*)&var3, NULL);
-        var4 = func_ov014_021892d4(&var2, arg4, func_ov014_02188b18);
+        var4 = BinarySearchMonsterHaunts_ov014_021892d4(&var2, arg4, func_ov014_02188b18);
         if (var4 != NULL) {
             char* var5;
             bool var6;

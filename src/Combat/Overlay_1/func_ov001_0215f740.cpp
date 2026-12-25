@@ -18,7 +18,7 @@ struct Struct_0204039c;
 extern "C" void ReleaseNPCSpriteSlot_0204039c(struct Struct_0204039c* spriteCache, int spriteSlotIndex);
 
 struct Struct_0203d028_10;
-extern "C" void func_0204128c(struct Struct_0203d028_10* arg0);
+extern "C" void ResetNPCModelObject_0204128c(struct Struct_0203d028_10* modelObject);
 extern "C" void ResetNPC_02040504(int* npc);
 
 struct Struct_0203dd10;
@@ -55,7 +55,7 @@ extern "C" ARM int RunRemoveNPCScriptCommand_ov001_0215f740(void* args) {
     } else {
         if (npc->pModelObject_18_ != 0) {
             ((Object3D*)((unsigned char*)npc->pModelObject_18_))->Destroy();
-            func_0204128c((struct Struct_0203d028_10*)npc->pModelObject_18_);
+            ResetNPCModelObject_0204128c((struct Struct_0203d028_10*)npc->pModelObject_18_);
         }
     }
     ResetNPC_02040504(&npc->flags_0_);

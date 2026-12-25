@@ -8,32 +8,32 @@
 
 struct Struct_02097054 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_;
+    unsigned char animationNameCount_c_;
     char unknown_d_[0x1f];
     union {
-        char** unknown_2c_;
-        unsigned int unknown1_2c_;
+        char** pAnimationNames_2c_;
+        unsigned int firstAnimationNameIndex_2c_;
     };
 };
 struct Struct_02097054_2 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
     unsigned int unknown_4_0_ : 31;
-    unsigned int unknown_7_7_ : 1;
-    Struct_02097054 unknown_8_[1];
+    unsigned int isInitialized_7_7_ : 1;
+    Struct_02097054 entries_8_[1];
 };
 struct Struct_02097054_3 {
-    unsigned short unknown_0_;
+    unsigned short entryCount_0_;
     unsigned short unknown_2_;
     unsigned int unknown_4_0_ : 31;
-    unsigned int unknown_7_7_ : 1;
-    Struct_02097054* unknown_8_;
+    unsigned int isInitialized_7_7_ : 1;
+    Struct_02097054* pEntries_8_;
     unsigned int* pStrings_c_;
 };
 struct Struct_02097054_4 {
-    unsigned short unknown_0_;
+    unsigned short entryCount_0_;
     char unknown_2_[6];
-    Struct_02097054* unknown_8_;
+    Struct_02097054* pEntries_8_;
     int unknown_c_;
 };
 struct Struct_02096fd8;
@@ -48,36 +48,36 @@ extern "C" short func_02096f78(unsigned char*);
 extern "C" char* func_02096f80(Struct_02097054_3*, unsigned int, int);
 extern "C" char* func_020da150(SafeAllocator*, const char*);
 
-// USA: func_02097054
-extern "C" ARM void func_02097054(Struct_02097054_4* arg0, SafeAllocator* arg1, Struct_02097054_2* arg2, int arg3, short arg4) {
-    Struct_02097054_3 var0;
-    memset(arg0, 0, 0x10);
-    if (arg4 < 0) return;
-    if (arg2 != 0) {
-        memcpy(&var0, arg2, 8);
-        var0.unknown_8_ = arg2->unknown_8_;
-        var0.pStrings_c_ = (unsigned int*)((char*)arg2 + (8 + func_02096fd8((Struct_02096fd8*)&var0)));
-        if (var0.unknown_7_7_ == 0) {
-            func_02097000((Struct_02097000_2*)&var0, 0);
-            var0.unknown_7_7_ = 1;
-            arg2->unknown_7_7_ = 1;
+// USA: LoadMonsterInfo_02097054
+extern "C" ARM void LoadMonsterInfo_02097054(Struct_02097054_4* monsterInfoTable, SafeAllocator* allocator, Struct_02097054_2* fileData, int fileSize, short monsterId) {
+    Struct_02097054_3 fileTable;
+    memset(monsterInfoTable, 0, 0x10);
+    if (monsterId < 0) return;
+    if (fileData != 0) {
+        memcpy(&fileTable, fileData, 8);
+        fileTable.pEntries_8_ = fileData->entries_8_;
+        fileTable.pStrings_c_ = (unsigned int*)((char*)fileData + (8 + func_02096fd8((Struct_02096fd8*)&fileTable)));
+        if (fileTable.isInitialized_7_7_ == 0) {
+            func_02097000((Struct_02097000_2*)&fileTable, 0);
+            fileTable.isInitialized_7_7_ = 1;
+            fileData->isInitialized_7_7_ = 1;
         }
     }
-    Struct_02097054* var1 = (Struct_02097054*)func_020971a8((Struct_02097054_5*)&var0, arg4, (int (*)(Struct_02097054_6*))func_02096f78);
-    Struct_02097054* var2 = (Struct_02097054*)arg1->Allocate(0x30);
-    if (var1 == 0 || var2 == 0) return;
-    memcpy(var2, var1, 0x30);
-    short var3 = var2->unknown_c_;
-    char** var4 = (char**)arg1->Allocate(var3 * 4);
-    unsigned int* var5 = (unsigned int*)(var0.unknown_8_ + var0.unknown_0_) + var1->unknown1_2c_;
-    var2->unknown_2c_ = var4;
-    for (int var6 = 0; var6 < var3; var6++) {
-        unsigned int var7 = *var5;
-        var5++;
-        char* var8 = func_02096f80(&var0, var7, 0);
-        *var4 = func_020da150(arg1, var8);
-        var4++;
+    Struct_02097054* fileEntry = (Struct_02097054*)func_020971a8((Struct_02097054_5*)&fileTable, monsterId, (int (*)(Struct_02097054_6*))func_02096f78);
+    Struct_02097054* monsterInfo = (Struct_02097054*)allocator->Allocate(0x30);
+    if (fileEntry == 0 || monsterInfo == 0) return;
+    memcpy(monsterInfo, fileEntry, 0x30);
+    short animationNameCount = monsterInfo->animationNameCount_c_;
+    char** animationNames = (char**)allocator->Allocate(animationNameCount * 4);
+    unsigned int* stringOffsets = (unsigned int*)(fileTable.pEntries_8_ + fileTable.entryCount_0_) + fileEntry->firstAnimationNameIndex_2c_;
+    monsterInfo->pAnimationNames_2c_ = animationNames;
+    for (int i = 0; i < animationNameCount; i++) {
+        unsigned int stringOffset = *stringOffsets;
+        stringOffsets++;
+        char* animationName = func_02096f80(&fileTable, stringOffset, 0);
+        *animationNames = func_020da150(allocator, animationName);
+        animationNames++;
     }
-    arg0->unknown_0_ = 1;
-    arg0->unknown_8_ = var2;
+    monsterInfoTable->entryCount_0_ = 1;
+    monsterInfoTable->pEntries_8_ = monsterInfo;
 }

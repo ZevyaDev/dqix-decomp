@@ -33,73 +33,73 @@ extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" int AppendPositionTag_02041a90(char*, int, int);
 #endif
 
-// USA: func_ov023_021e8cdc
-extern "C" ARM void func_ov023_021e8cdc(char* arg0) {
-    int var0;
-    if (*(int*)(arg0 + 0x5f4) == 0) return;
-    char* var1 = *(char**)(arg0 + 0x5d8);
+// USA: BuildPlayerInfoPanelGreetingText_ov023_021e8cdc
+extern "C" ARM void BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(char* panel) {
+    int glyphCount;
+    if (*(int*)(panel + 0x5f4) == 0) return;
+    char* text = *(char**)(panel + 0x5d8);
 
 #if defined(jpn)
-    char* var2 = (char*)GameState::GetInstance() + 0x3c + 0x5400;
-    func_020420e8(var1, 8);
-    AppendFontSizeTag_02041d9c(var1, 12);
-    AppendText_02042058(var1, FindStringInList_02072a68(*(StringList_02072a68_2**)(arg0 + 0x5f4), 0x73));
-    var1 += strlen(var1);
-    char* var3 = var2 + 8;
-    if (*(char**)(arg0 + 0x600)) var3 = *(char**)(arg0 + 0x600);
-    for (int var4 = 0; var4 < 3; ++var4) {
-        memcpy(var1, var3, 0x26);
-        var3 += 0x26;
-        var1 += 0x26;
-        if (var4 != 2) {
-            AppendPositionTag_02041a90(var1, 1, var4 * 0x13 + 0x1b);
-            var1 += strlen(var1);
-            memcpy(var1, FindStringInList_02072a68(*(StringList_02072a68_2**)(arg0 + 0x5f4), 0x7b), 2);
-            var1 += 2;
+    char* profile = (char*)GameState::GetInstance() + 0x3c + 0x5400;
+    func_020420e8(text, 8);
+    AppendFontSizeTag_02041d9c(text, 12);
+    AppendText_02042058(text, FindStringInList_02072a68(*(StringList_02072a68_2**)(panel + 0x5f4), 0x73));
+    text += strlen(text);
+    char* greeting = profile + 8;
+    if (*(char**)(panel + 0x600)) greeting = *(char**)(panel + 0x600);
+    for (int i = 0; i < 3; ++i) {
+        memcpy(text, greeting, 0x26);
+        greeting += 0x26;
+        text += 0x26;
+        if (i != 2) {
+            AppendPositionTag_02041a90(text, 1, i * 0x13 + 0x1b);
+            text += strlen(text);
+            memcpy(text, FindStringInList_02072a68(*(StringList_02072a68_2**)(panel + 0x5f4), 0x7b), 2);
+            text += 2;
         }
     }
 #else
-    char* var5 = (char*)GameState::GetInstance() + 0x29c + 0x5400;
+    char* profile = (char*)GameState::GetInstance() + 0x29c + 0x5400;
 
-    char var6[0x43a];
-    __clear(var6, 0x3a);
-    __clear(var6 + 0x3a, 0x400);
+    char greetingBuffer[0x43a];
+    __clear(greetingBuffer, 0x3a);
+    __clear(greetingBuffer + 0x3a, 0x400);
 
-    char* var7 = *(char**)(arg0 + 0x600);
-    if (var7 != 0) {
-        var0 = func_020426bc(var7, var6, 1);
+    char* typedGreeting = *(char**)(panel + 0x600);
+    if (typedGreeting != 0) {
+        glyphCount = func_020426bc(typedGreeting, greetingBuffer, 1);
     } else {
-        var0 = func_020d2ff0(var5 + 8);
-        memcpy(var6, var5 + 8, var0);
+        glyphCount = func_020d2ff0(profile + 8);
+        memcpy(greetingBuffer, profile + 8, glyphCount);
     }
 
-    signed char var8 = (signed char)FindFontGlyphIndex_020424e4((int)&gEmptyCharacterText_ov023_021fdd6c, 1);
-    for (; var0 < 0x39; var0++) var6[var0] = var8;
+    signed char emptyGlyphIndex = (signed char)FindFontGlyphIndex_020424e4((int)&gEmptyCharacterText_ov023_021fdd6c, 1);
+    for (; glyphCount < 0x39; glyphCount++) greetingBuffer[glyphCount] = emptyGlyphIndex;
 
-    func_02042764(var6, var6 + 0x3a, 1);
+    func_02042764(greetingBuffer, greetingBuffer + 0x3a, 1);
 
-    char* var9 = var6 + 0x3a;
-    int var10 = 0xf;
-    int var11 = var10;
-    int var12 = 8;
-    int var13 = 0;
+    char* remainingText = greetingBuffer + 0x3a;
+    int x = 0xf;
+    int leftX = x;
+    int lineY = 8;
+    int column = 0;
     for (;;) {
-        if (*var9 == 0) return;
-        int var14 = 1;
-        struct FontGlyph_0204254c* var15 = FindFontGlyph_0204254c((int)var9, var14);
-        if (var15 != 0) {
-            AppendXPositionTag_02041a28(var1, var10);
-            AppendText_02042058(var1, (const char*)var15->unknown_0_);
-            var14 = var15->codeLength_5_0_;
+        if (*remainingText == 0) return;
+        int codeLength = 1;
+        struct FontGlyph_0204254c* glyph = FindFontGlyph_0204254c((int)remainingText, codeLength);
+        if (glyph != 0) {
+            AppendXPositionTag_02041a28(text, x);
+            AppendText_02042058(text, (const char*)glyph->unknown_0_);
+            codeLength = glyph->codeLength_5_0_;
         }
-        var13++;
-        var9 += var14;
-        var10 += 0xc;
-        if (var13 == 0x13) {
-            var12 += 0x13;
-            var10 = var11;
-            var13 = 0;
-            func_02041a5c(var1, var12);
+        column++;
+        remainingText += codeLength;
+        x += 0xc;
+        if (column == 0x13) {
+            lineY += 0x13;
+            x = leftX;
+            column = 0;
+            func_02041a5c(text, lineY);
         }
     }
 #endif

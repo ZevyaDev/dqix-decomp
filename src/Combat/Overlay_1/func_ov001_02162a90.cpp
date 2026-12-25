@@ -112,7 +112,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(ScriptValue_ov001_0215f344*);
 extern "C" void SetBG3Control_ov001_02162678(int, int, int, int);
 extern "C" void func_ov001_0215e758(int, int, int, int, int);
 extern "C" void func_ov001_0215e78c(int, int, int, int, int);
-extern "C" void func_ov001_021628d4(int, int, int, int);
+extern "C" void SetBG3SubControl_ov001_021628d4(int, int, int, int);
 
 // USA: func_ov001_02162a90
 extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
@@ -185,7 +185,7 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
                 | (var24 << 8)
                 | (var23 << 2));
         }
-        func_ov001_021628d4(var7.unknown1_0_.unknown_1_6_, var7.unknown1_0_.unknown_0_7_, var7.unknown1_0_.unknown_1_0_, var7.unknown1_0_.unknown_0_2_);
+        SetBG3SubControl_ov001_021628d4(var7.unknown1_0_.unknown_1_6_, var7.unknown1_0_.unknown_0_7_, var7.unknown1_0_.unknown_1_0_, var7.unknown1_0_.unknown_0_2_);
         DISPCNTSUB = (DISPCNTSUB & ~0x1f00) | (data_ov001_021658b8.savedSubScreenLayers_4b0_ << 8);
     }
     return 1;

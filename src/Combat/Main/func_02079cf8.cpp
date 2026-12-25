@@ -72,9 +72,9 @@ extern "C" ARM void func_02079cf8(ActionTables_02108e10* arg0, SafeAllocator* ar
         DecompressFileFromGPCByName(&var3.pGPCFile, &var3.machine, var1 + var0, &var7, var2, data_020f0e28);
 
 #if defined(jpn)
-        func_02079bac(&arg0->unknown_24_, arg1, var1 + var0, NULL, 0);
+        LoadActionDamageTable_02079bac(&arg0->unknown_24_, arg1, var1 + var0, NULL, 0);
 #else
-        func_02079bac(&arg0->unknown_24_, arg1, var1 + var0, NULL, 0, 0);
+        LoadActionDamageTable_02079bac(&arg0->unknown_24_, arg1, var1 + var0, NULL, 0, 0);
 #endif
     }
 

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" ARM double func_0200aae4(double arg0, int arg1);
+extern "C" ARM double ScaleByPowerOfTwo_0200aae4(double value, int powerOfTwo);
 extern "C" ARM double RoundDownDouble_02008f5c(double value);
 
 extern const int gAngleReductionLastTermIndices_020e6c74[];
@@ -40,7 +40,7 @@ recompute:
         var14     = var18[var9 - 1] + var15;
     }
 
-    var14  = func_0200aae4(var14, var12);
+    var14  = ScaleByPowerOfTwo_0200aae4(var14, var12);
     var14 -= 8.0 * RoundDownDouble_02008f5c(var14 * 0.125);
     var6  = (int)var14;
     var14 -= (double)var6;
@@ -73,7 +73,7 @@ recompute:
         }
         if (var13 == 2) {
             var14 = one - var14;
-            if (var5 != 0) var14 -= func_0200aae4(one, var12);
+            if (var5 != 0) var14 -= ScaleByPowerOfTwo_0200aae4(one, var12);
         }
     }
 
@@ -97,7 +97,7 @@ recompute:
         var0 -= 1; var12 -= 24;
         while (var7[var0] == 0) { var0--; var12 -= 24; }
     } else {
-        var14 = func_0200aae4(var14, -var12);
+        var14 = ScaleByPowerOfTwo_0200aae4(var14, -var12);
         if (var14 >= two24) {
             var15 = (double)((int)(twon24 * var14));
             var7[var0] = (int)(var14 - two24 * var15);
@@ -106,7 +106,7 @@ recompute:
         } else var7[var0] = (int)var14;
     }
 
-    var15 = func_0200aae4(one, var12);
+    var15 = ScaleByPowerOfTwo_0200aae4(one, var12);
     for (var8 = var0; var8 >= 0; var8--) {
         var18[var8] = var15 * (double)var7[var8]; var15 *= twon24;
     }

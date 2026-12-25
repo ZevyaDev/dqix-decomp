@@ -16,7 +16,7 @@ extern "C" void func_ov003_021701e4(void *arg0, int arg1);
 #define REGION_NOTIFY(self, a, item) func_ov003_02170960(self, a, item)
 #endif
 extern "C" void func_ov003_02170898(void *arg0);
-extern "C" void func_ov003_02170688(void *arg0);
+extern "C" void SortGuestList_ov003_02170688(void *guestList);
 extern "C" void func_02098630(void *arg0, void *arg1, int arg2, int arg3);
 extern "C" int GetMessageChoice_020457e0(void *window);
 
@@ -188,12 +188,12 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             Struct_ov003_0216f474_3 guestCopy = *movedGuest;
             func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) movedGuest);
             func_ov003_02170898(guestList);
-            func_ov003_02170688(guestList);
+            SortGuestList_ov003_02170688(guestList);
             func_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
             func_02098630(zone + Enum_ov003_0216f474_2112, &guestCopy, 0, 0);
             func_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
             func_ov003_02170898(guestList);
-            func_ov003_02170688(guestList);
+            SortGuestList_ov003_02170688(guestList);
             guestList->hasMovedGuest_16c_ = 1;
             guestList->flags_20_ |= 8;
             guestList->step_2_ = 0x64;
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
                 }
                 movedGuest->isDrawnFromAppearance_f_6_ = 1;
                 func_ov003_02170898(guestList);
-                func_ov003_02170688(guestList);
+                SortGuestList_ov003_02170688(guestList);
                 guestList->hasMovedGuest_16c_ = 1;
                 guestList->flags_20_ |= 8;
                 guestList->step_2_ = 0x64;
@@ -254,7 +254,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
                 REGION_NOTIFY(guestList, 0x27, leavingGuest);
                 if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) leavingGuest) != 0) {
                     func_ov003_02170898(guestList);
-                    func_ov003_02170688(guestList);
+                    SortGuestList_ov003_02170688(guestList);
                 }
                 guestList->flags_20_ |= 8;
                 guestList->step_2_ = 0x65;
@@ -285,7 +285,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             if (GetMessageChoice_020457e0(messageWindow) == 0) {
                 if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) dismissedGuest) != 0) {
                     func_ov003_02170898(guestList);
-                    func_ov003_02170688(guestList);
+                    SortGuestList_ov003_02170688(guestList);
                 }
                 guestList->flags_20_ |= 8;
             }

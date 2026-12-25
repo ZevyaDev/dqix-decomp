@@ -115,13 +115,13 @@ extern "C" void* GetFieldItemSpots_0208e0a8();
 extern "C" void ClearFieldItemSpots_0208e4bc(char*);
 extern "C" void* GetWirelessLockTable_020e2ff8();
 struct Struct_020e3004;
-extern "C" void func_020e3004(Struct_020e3004*);
+extern "C" void ResetWirelessLockTable_020e3004(Struct_020e3004*);
 extern "C" void* GetEventSyncTable_020e3808();
 struct EventSyncEntry_020e3814;
 extern "C" void ResetEventSyncTable_020e3814(EventSyncEntry_020e3814*);
 extern "C" void* GetJoinLock_020e3580();
 struct Struct_020e358c;
-extern "C" void func_020e358c(Struct_020e358c*);
+extern "C" void ResetJoinLock_020e358c(Struct_020e358c*);
 extern "C" char* func_0205ec34();
 extern "C" char* GetQuestManager_02094d6c();
 extern "C" unsigned char GetGameMode_0200fb9c(char*);
@@ -515,9 +515,9 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     }
     LootableContainerManager::GetMainInstance()->Reset();
     ClearFieldItemSpots_0208e4bc((char*)GetFieldItemSpots_0208e0a8());
-    func_020e3004((Struct_020e3004*)GetWirelessLockTable_020e2ff8());
+    ResetWirelessLockTable_020e3004((Struct_020e3004*)GetWirelessLockTable_020e2ff8());
     ResetEventSyncTable_020e3814((EventSyncEntry_020e3814*)GetEventSyncTable_020e3808());
-    func_020e358c((Struct_020e358c*)GetJoinLock_020e3580());
+    ResetJoinLock_020e358c((Struct_020e358c*)GetJoinLock_020e3580());
     char* flagManager = func_0205ec34();
     char* questManager = GetQuestManager_02094d6c();
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState) == 0) {

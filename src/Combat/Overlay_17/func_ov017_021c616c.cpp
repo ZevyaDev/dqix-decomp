@@ -19,7 +19,7 @@ extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 struct PartyMember_02053f7c_3;
 extern "C" void SetPartyMemberBattleId_02053f7c(struct PartyMember_02053f7c_3* member, unsigned short battleId, int isForced);
-extern "C" void func_ov017_021c6034(signed char* arg0);
+extern "C" void ShowBattleMemberPanels_ov017_021c6034(signed char* memberJoinFlags);
 
 struct Struct_ov017_021c616c {
     unsigned char unknown_0_[8];
@@ -57,5 +57,5 @@ extern "C" ARM void func_ov017_021c616c(int arg0, unsigned char* arg1, GameState
             }
         }
     }
-    func_ov017_021c6034(var2->unknown_4_);
+    ShowBattleMemberPanels_ov017_021c6034(var2->unknown_4_);
 }

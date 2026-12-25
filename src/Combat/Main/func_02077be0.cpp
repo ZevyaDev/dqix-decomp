@@ -23,7 +23,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" int func_020322c0(void* arg0, int* arg1);
+extern "C" int GetWallNormalFacingDot_020322c0(void* wallTriangle, int* facing);
 extern "C" Vector3fix func_02034104(void* arg0);
 
 struct Struct_02033834_2;
@@ -58,7 +58,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
     int* var8 = GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)arg0);
     if (var8 != NULL) {
         int var9 = (short)arg0->base_0_.gameObject_0_.targetFacing_ae_;
-        if (func_020322c0(var8, &var9) < 0x199) {
+        if (GetWallNormalFacingDot_020322c0(var8, &var9) < 0x199) {
             var4 = 1;
         }
     }

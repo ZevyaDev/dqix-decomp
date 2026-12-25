@@ -36,7 +36,7 @@ struct FontGlyph_0204254c {
 };
 extern "C" int IsControlCode_0206ac6c(void*, void*);
 extern "C" int GetControlCodeParamCount_0206abf8(void*, void*);
-extern "C" bool func_02067a9c(void*, void*);
+extern "C" bool IsPageEndCode_02067a9c(void*, void*);
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" char* FindControlCode_0206ac94(void*, unsigned short, char*);
 extern "C" void func_0206ad74(void*);
@@ -109,7 +109,7 @@ extern "C" ARM void CopyMessagePage_0206aa28(char* window) {
             break;
         }
         if (IsControlCode_0206ac6c(window, source)) {
-            if (func_02067a9c(window, source)) {
+            if (IsPageEndCode_02067a9c(window, source)) {
                 if (hasText) {
                     *(Type_0206aa28**)(window + Enum_0206aa28_88) = source;
                     break;

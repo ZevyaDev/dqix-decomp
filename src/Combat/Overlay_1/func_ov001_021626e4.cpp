@@ -19,7 +19,7 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 extern "C" void SetBG3Control_ov001_02162678(int screenSize, int colorMode, int screenBase, int characterBase);
 extern "C" void SetSubBGMode_020c3984(unsigned int bgMode);
-extern "C" void func_ov001_021628d4(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SetBG3SubControl_ov001_021628d4(int screenSize, int colorMode, int screenBase, int characterBase);
 struct BGLayer_02020cb8;
 struct BGLayer_02020cb8_5;
 extern "C" void WaitForVBlank_020c9820();
@@ -74,7 +74,7 @@ extern "C" ARM int func_ov001_021626e4(void* arg0) {
         DisableSubBGVRAMBanks();
         SetSubBGMode_020c3984(0);
         MapVRAMBanksToSubBG(VRAM_BANK_H);
-        func_ov001_021628d4(0, 0, 0xe, 0);
+        SetBG3SubControl_ov001_021628d4(0, 0, 0xe, 0);
     }
 
     ((BGLayer*)((BGLayer_02020cb8*)&var3))->Reset();

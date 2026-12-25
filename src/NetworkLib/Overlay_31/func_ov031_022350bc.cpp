@@ -2,8 +2,8 @@
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int size, int alignAndDir);
 
-struct Struct_ov031_022350bc_2 { unsigned short unknown_0_; unsigned short unknown_2_; };
-extern "C" void func_ov031_0223cb10(unsigned short arg0, unsigned short arg1, Struct_ov031_022350bc_2* arg2);
+struct Struct_ov031_022350bc_2 { unsigned short x_0_; unsigned short y_2_; };
+extern "C" void StorePosition_ov031_0223cb10(unsigned short x, unsigned short y, Struct_ov031_022350bc_2* position);
 
 extern "C" int CreateSprite_ov031_0223be70(int, int, int);
 extern unsigned char data_ov031_022491f0[];
@@ -27,15 +27,15 @@ struct Struct_ov031_022350bc {
 };
 extern Struct_ov031_022350bc* gScrollBar_ov031_02290cf4;
 
-// USA: func_ov031_022350bc
-extern "C" ARM void func_ov031_022350bc(int arg0, int arg1, unsigned short arg2, unsigned short arg3, int arg4) {
+// USA: CreateScrollBar_ov031_022350bc
+extern "C" ARM void CreateScrollBar_ov031_022350bc(int thumbSizeIndex, int trackHeight, unsigned short x, unsigned short y, int thumbOffset) {
     gScrollBar_ov031_02290cf4 = (Struct_ov031_022350bc*)AllocateZeroedMemory_ov031_0223cf4c(0x20, 4);
-    gScrollBar_ov031_02290cf4->thumbSizeIndex_1b_ = (unsigned char)arg0;
-    gScrollBar_ov031_02290cf4->trackHeight_19_ = (unsigned char)arg1;
-    gScrollBar_ov031_02290cf4->thumbOffset_1a_ = (unsigned char)arg4;
-    func_ov031_0223cb10((unsigned short)arg2, (unsigned short)arg3, (Struct_ov031_022350bc_2*)((char*)gScrollBar_ov031_02290cf4 + 0x10));
-    gScrollBar_ov031_02290cf4->pThumbSprite_0_ = CreateSprite_ov031_0223be70(0, data_ov031_022491f0[arg0], 1);
-    SetSpritePosition_ov031_0223bbd8((void*)gScrollBar_ov031_02290cf4->pThumbSprite_0_, -1, arg2, arg3 + arg4);
+    gScrollBar_ov031_02290cf4->thumbSizeIndex_1b_ = (unsigned char)thumbSizeIndex;
+    gScrollBar_ov031_02290cf4->trackHeight_19_ = (unsigned char)trackHeight;
+    gScrollBar_ov031_02290cf4->thumbOffset_1a_ = (unsigned char)thumbOffset;
+    StorePosition_ov031_0223cb10((unsigned short)x, (unsigned short)y, (Struct_ov031_022350bc_2*)((char*)gScrollBar_ov031_02290cf4 + 0x10));
+    gScrollBar_ov031_02290cf4->pThumbSprite_0_ = CreateSprite_ov031_0223be70(0, data_ov031_022491f0[thumbSizeIndex], 1);
+    SetSpritePosition_ov031_0223bbd8((void*)gScrollBar_ov031_02290cf4->pThumbSprite_0_, -1, x, y + thumbOffset);
     SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gScrollBar_ov031_02290cf4->pThumbSprite_0_, -1, 1);
     gScrollBar_ov031_02290cf4->pTask_c_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_02235234, 0, 0x80);
 }

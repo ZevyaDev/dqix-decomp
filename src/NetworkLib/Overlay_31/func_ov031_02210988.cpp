@@ -7,7 +7,7 @@ extern "C" int func_ov031_02210f78(int arg0, int arg1, void* arg2);
 extern "C" ARM void EndDataTransferConnectRequest_ov031_022103f8(void* state);
 extern "C" int CreateSocket_ov031_022071d8(int addressType, int socketKind, int arg2);
 struct Struct_ov031_022078f0;
-extern "C" ARM int func_ov031_022078f0(struct Struct_ov031_022078f0* arg0, void* arg1);
+extern "C" ARM int SetSocketSSLConnection_ov031_022078f0(struct Struct_ov031_022078f0* socket, void* sslConnection);
 struct Struct_ov031_02207230;
 extern "C" int ConnectSocket_ov031_02207230(void* socket, struct Struct_ov031_02207230* remoteAddress);
 
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov031_02210988(void) {
 		return;
 	}
 
-	int var6 = func_ov031_022078f0((struct Struct_ov031_022078f0*)data_ov031_0224e588->pSocket_1b8_, (char*)data_ov031_0224e588 + 0x1d4);
+	int var6 = SetSocketSSLConnection_ov031_022078f0((struct Struct_ov031_022078f0*)data_ov031_0224e588->pSocket_1b8_, (char*)data_ov031_0224e588 + 0x1d4);
 	if (var6 < 0) {
 		AbortDataTransferConnection_ov031_02210358(5, 5 - 0x37);
 		EndDataTransferConnectRequest_ov031_022103f8((void*)5);

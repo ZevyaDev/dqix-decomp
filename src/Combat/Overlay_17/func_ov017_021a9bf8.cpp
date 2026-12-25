@@ -79,14 +79,14 @@ extern "C" void StartMessage_0204500c(char*, char*, int
 );
 extern "C" int GetMessageChoice_020457e0(char*);
 extern "C" void SetTreasureMapRequest_02011818(void*, Struct_02011818*);
-extern "C" void func_02011ab8(char*);
+extern "C" void ClearPendingMapName_02011ab8(char*);
 extern "C" void SetTreasureMapRequestName_02011a74(char*, unsigned int, const char*);
 extern "C" void func_ov017_021a9ff0(int);
 extern "C" void* func_0205ec34();
 extern "C" int RunTrigger_020649b0(void*, int, void*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void*);
 extern "C" void EnablePlayerControl_020397c0(void*);
-extern "C" void func_ov017_021a9fa0(Struct_ov017_021a9bf8*);
+extern "C" void EndTreasureMapRewardTask_ov017_021a9fa0(Struct_ov017_021a9bf8*);
 extern const char gPageAddTag_ov017_021d781f[];
 extern const char gEndTag_ov017_021d782b[];
 
@@ -186,7 +186,7 @@ extern "C" ARM void UpdateTreasureMapRewardTask_ov017_021a9bf8(Struct_ov017_021a
             mapRequest.unknown_6_ = 0;
             mapRequest.location_20_ = task->mapMetadata_a_.Location;
             SetTreasureMapRequest_02011818(gameState, &mapRequest);
-            func_02011ab8((char*)gameState);
+            ClearPendingMapName_02011ab8((char*)gameState);
 #if defined(jpn)
             SetTreasureMapRequestName_02011a74((char*)gameState, 0, task->mapNameParts_20c_[0]);
             SetTreasureMapRequestName_02011a74((char*)gameState, 1, task->mapNameParts_20c_[1]);
@@ -206,6 +206,6 @@ extern "C" ARM void UpdateTreasureMapRewardTask_ov017_021a9bf8(Struct_ov017_021a
     }
     if (task->step_8_ == 5) {
         EnablePlayerControl_020397c0(gameState->GetUnknownGameObject());
-        func_ov017_021a9fa0(task);
+        EndTreasureMapRewardTask_ov017_021a9fa0(task);
     }
 }

@@ -13,8 +13,8 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_020deb58(void*, int, int, int, int);
-extern "C" void* func_020dec30(void*, int, int, int, int, int);
+extern "C" int CountCollectibleItemsByCategory_020deb58(void*, int, int, int, int);
+extern "C" void* GetNthCollectibleItemByCategory_020dec30(void*, int, int, int, int, int);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
 class Struct_ov004_02153b6c_2 {
@@ -51,12 +51,12 @@ extern "C" ARM void func_ov004_02153b6c(void* arg0, int arg1, int arg2, int arg3
         if (func_ov023_021f6f10(var0) == 0x11) {
             void* var1 = ((Struct_ov004_02153b6c_2*)var0)->inline_ov004_02153b6c_35();
             void* var2 = func_0205ec34();
-            int var3 = func_020deb58(var1, 1, arg1, arg2, arg3);
+            int var3 = CountCollectibleItemsByCategory_020deb58(var1, 1, arg1, arg2, arg3);
 
             short var4 = 0;
             short var5;
             for (var5 = 0; var5 < var3; var5++) {
-                struct Struct_ov004_02153b6c* var6 = (struct Struct_ov004_02153b6c*)func_020dec30(var1, var5, 1, arg1, arg2, arg3);
+                struct Struct_ov004_02153b6c* var6 = (struct Struct_ov004_02153b6c*)GetNthCollectibleItemByCategory_020dec30(var1, var5, 1, arg1, arg2, arg3);
                 if (var6) {
                     int var7 = (var6->unknown_c_ << 9) >> 21;
                     var7 = (unsigned short)var7;

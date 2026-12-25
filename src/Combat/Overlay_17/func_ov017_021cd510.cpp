@@ -12,7 +12,7 @@ extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" void* func_ov017_021b8468(void* battleManager);
 bool GetTreasureMapTypeFromItemID(unsigned short itemID, unsigned char* out);
 extern "C" void func_ov000_0216341c(void* arg0, unsigned char arg1, unsigned char arg2, short arg3);
-extern "C" void func_ov000_02163404(void* arg0, unsigned char arg1);
+extern "C" void SetDropRecipientMask_ov000_02163404(void* battleScene, unsigned char dropRecipientMask);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 typedef void (*Type_ov017_021cd424)(void*, int);
 typedef void (*Type_ov017_021cd510)(void*, unsigned char, unsigned char, unsigned short);
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov017_021cd510(int arg0, Struct_ov017_021cd510_2* arg1,
     ((Type_ov017_021cd510)func_ov000_0216341c)(var3, var2[0], var2[1], *(unsigned short*)(var2 + 2));
 
     if (arg1->unknown_8_ >= 0) {
-        ((Type_ov017_021cd424)func_ov000_02163404)(var3, arg1->unknown_8_);
+        ((Type_ov017_021cd424)SetDropRecipientMask_ov000_02163404)(var3, arg1->unknown_8_);
     }
     SetBattleSceneFlags_ov000_02160fa8(var3, 0x8000);
 }

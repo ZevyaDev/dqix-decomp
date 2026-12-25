@@ -9,7 +9,7 @@ extern int data_ov031_0224c748;
 extern int gEntryCountKey_ov031_0224c750;
 
 extern "C" {
-	int func_ov031_0223fb98(void* arg0, int arg1);
+	int WriteDecimalDigits_ov031_0223fb98(void* outText, int value);
 	int EncodeBase64_ov031_0223e454(void* outText, void* sourceBytes, int remainingLength);
 	int AddHTTPFormField_ov031_02240074(void* request, void* fieldKey, int value);
 	int CreateDownloadRequest_ov031_0223ede0(void** outContext, void** outRequest, void* action, void* responseBuffer, int responseBufferSize, const char* optionalLogText);
@@ -17,7 +17,7 @@ extern "C" {
 }
 struct Struct_ov031_0223edb4;
 extern "C" ARM void DiscardDownloadRequest_ov031_0223edb4(void* context, struct Struct_ov031_0223edb4* request);
-extern "C" ARM int func_ov031_0223e438(int arg0);
+extern "C" ARM int GetBase64TextLength_ov031_0223e438(int sourceLength);
 
 struct Struct_ov031_0223f264 {
 	unsigned char unknown_0_[4];
@@ -44,8 +44,8 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 		return 0;
 	}
 
-	int var3 = func_ov031_0223fb98(var0, arg1);
-	void* var4 = data_ov031_02290dac(func_ov031_0223e438(var3) + 1, 4);
+	int var3 = WriteDecimalDigits_ov031_0223fb98(var0, arg1);
+	void* var4 = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(var3) + 1, 4);
 	if (!var4) {
 		data_ov031_02290dc0(var2);
 		data_ov031_02290dbc = 1;
@@ -54,8 +54,8 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 	int var5 = EncodeBase64_ov031_0223e454(var4, var0, var3);
 	((unsigned char*)var4)[var5] = 0;
 
-	int var6 = func_ov031_0223fb98(var0, arg2);
-	void* var7 = data_ov031_02290dac(func_ov031_0223e438(var6) + 1, 4);
+	int var6 = WriteDecimalDigits_ov031_0223fb98(var0, arg2);
+	void* var7 = data_ov031_02290dac(GetBase64TextLength_ov031_0223e438(var6) + 1, 4);
 	if (!var7) {
 		data_ov031_02290dc0(var4);
 		data_ov031_02290dc0(var2);

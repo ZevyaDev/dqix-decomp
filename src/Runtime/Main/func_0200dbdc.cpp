@@ -2,17 +2,17 @@
 
 struct Struct_0200dbdc {
     char unknown_0_[8];
-    unsigned char* unknown_8_;
+    unsigned char* pAction_8_;
 };
 
-// USA: func_0200dbdc
-extern "C" ARM int func_0200dbdc(struct Struct_0200dbdc* arg0) {
-    unsigned char* var0 = arg0->unknown_8_;
-    int var1;
-    if (var0 != 0) {
-        var1 = *var0 & 0x1f;
+// USA: GetUnwindActionKind_0200dbdc
+extern "C" ARM int GetUnwindActionKind_0200dbdc(struct Struct_0200dbdc* unwindState) {
+    unsigned char* action = unwindState->pAction_8_;
+    int actionKind;
+    if (action != 0) {
+        actionKind = *action & 0x1f;
     } else {
-        var1 = 0;
+        actionKind = 0;
     }
-    return var1 & 0xff;
+    return actionKind & 0xff;
 }

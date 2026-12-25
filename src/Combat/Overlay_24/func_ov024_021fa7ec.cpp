@@ -154,9 +154,9 @@ extern "C" float func_02085a80(Struct_02085a80*);
 extern "C" float func_020858c0(unsigned char* arg0);
 extern "C" float func_02085888(unsigned char* arg0);
 struct Struct_ov024_021fa7ec_5;
-extern "C" int func_ov024_021fb430(Struct_ov024_021fa7ec_5*);
+extern "C" int HasFireBarrier_ov024_021fb430(Struct_ov024_021fa7ec_5*);
 struct Struct_ov024_021fa7ec_6;
-extern "C" int func_ov024_021fb448(Struct_ov024_021fa7ec_6*);
+extern "C" int HasIceBarrier_ov024_021fb448(Struct_ov024_021fa7ec_6*);
 struct Struct_ov024_021fa7ec_7;
 extern "C" int func_ov024_021fb460(Struct_ov024_021fa7ec_7*);
 struct Struct_ov024_021fa7ec_8;
@@ -341,10 +341,10 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         }
     }
 
-    if (func_ov024_021fb430((Struct_ov024_021fa7ec_5*)enemy) && action->attribute_a_6_ == 1) {
+    if (HasFireBarrier_ov024_021fb430((Struct_ov024_021fa7ec_5*)enemy) && action->attribute_a_6_ == 1) {
         damageMultiplier = 0.75f * damageMultiplier;
     }
-    if (func_ov024_021fb448((Struct_ov024_021fa7ec_6*)enemy) && action->attribute_a_6_ == 2) {
+    if (HasIceBarrier_ov024_021fb448((Struct_ov024_021fa7ec_6*)enemy) && action->attribute_a_6_ == 2) {
         damageMultiplier = 0.75f * damageMultiplier;
     }
     if (action->flags_10_ & 1) {

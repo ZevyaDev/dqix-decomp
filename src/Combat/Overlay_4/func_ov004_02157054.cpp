@@ -15,11 +15,11 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 
-// USA: func_ov004_02157054
-extern "C" ARM void* func_ov004_02157054(void* arg0, int arg1) {
-    void* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var0) goto ret0;
-    if (func_ov024_021f6f10(var0) == 0x10) return var0;
+// USA: FindMenuItemInfoPanelObject_ov004_02157054
+extern "C" ARM void* FindMenuItemInfoPanelObject_ov004_02157054(void* menu, int id) {
+    void* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), id);
+    if (!object) goto ret0;
+    if (func_ov024_021f6f10(object) == 0x10) return object;
 ret0:
     return 0;
 }

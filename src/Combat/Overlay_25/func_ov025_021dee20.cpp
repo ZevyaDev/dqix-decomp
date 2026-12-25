@@ -9,9 +9,9 @@ enum { Enum_ov025_021dee20_30476 = 0x770c };
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov025_021ded50_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short combatantIndex_0_;
+    unsigned short actionId_2_;
+    unsigned short messageId_4_;
 };
 
 struct Struct_ov025_021ded50;
@@ -64,10 +64,10 @@ extern "C" ARM void func_ov025_021dee20(void* arg0) {
         return;
     }
     InitBattleAction_ov000_02160030(var2);
-    var2->unknown_0_ = var0.unknown_2_;
+    var2->unknown_0_ = var0.actionId_2_;
 
     GameState* var3 = GameState::GetInstance();
-    GameObject* var4 = var3->GetCombatantByIndex(var0.unknown_0_);
+    GameObject* var4 = var3->GetCombatantByIndex(var0.combatantIndex_0_);
     if (!var4) {
         return;
     }
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov025_021dee20(void* arg0) {
     }
     func_ov000_0215fe64(var5);
     ((struct Struct_ov025_021dee20_3*)var5)->unknown_30_ = 0;
-    ((struct Struct_ov025_021dee20_3*)var2->unknown_10_)->unknown_20_ = var0.unknown_0_;
+    ((struct Struct_ov025_021dee20_3*)var2->unknown_10_)->unknown_20_ = var0.combatantIndex_0_;
     ((struct Struct_ov025_021dee20_3*)var2->unknown_10_)->unknown_22_ = var4->currentStats_->primaryStats.currHP;
     ((struct Struct_ov025_021dee20_3*)var2->unknown_10_)->unknown_24_ = var4->currentStats_->primaryStats.currMP;
     var2->unknown_9_ = 1;
@@ -92,8 +92,8 @@ extern "C" ARM void func_ov025_021dee20(void* arg0) {
     }
     InitActionTarget_ov000_0215fef0((struct Struct_ov000_0215fef0*)var6);
     ((struct Struct_ov025_021dee20*)var6)->unknown_20_ = 0;
-    ((struct Struct_ov025_021dee20*)var2->unknown_14_)->unknown_e_ = var0.unknown_0_;
-    var2->unknown_18_ = var0.unknown_4_;
+    ((struct Struct_ov025_021dee20*)var2->unknown_14_)->unknown_e_ = var0.combatantIndex_0_;
+    var2->unknown_18_ = var0.messageId_4_;
     var2->unknown_b_ |= 4;
 
     *(void**)((char*)arg0 + Enum_ov025_021dee20_30476) = var2;

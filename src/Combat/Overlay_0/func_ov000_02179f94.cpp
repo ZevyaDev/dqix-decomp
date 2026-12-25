@@ -39,7 +39,7 @@ struct Struct_ov000_02179f94 {
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
-extern "C" void func_ov000_0217a19c(struct Struct_ov000_02179f94* arg0, void* arg1);
+extern "C" void ShowCoOpDeGraceDescription_ov000_0217a19c(struct Struct_ov000_02179f94* battleUI, void* panel);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(struct Struct_ov000_02179f94* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_02179f94* battleUI, void* panel, void* text);
 #if defined(jpn)
@@ -54,7 +54,7 @@ static inline short inline_ov000_02179f94_3(const struct TextWindow_0205d0e0* ar
 
 // USA: func_ov000_02179f94
 extern "C" ARM void func_ov000_02179f94(struct Struct_ov000_02179f94* arg0, void* arg1, int arg2, int arg3) {
-    func_ov000_0217a19c(arg0, arg1);
+    ShowCoOpDeGraceDescription_ov000_0217a19c(arg0, arg1);
     ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
     struct TextWindowManager_0205d81c* var0 = &arg0->windowManager_188_;
     var0->unknown_a0_ = 0x16;

@@ -6,7 +6,7 @@
 
 
 extern "C" void func_020c9be0();
-extern "C" void func_01ff81e4();
+extern "C" void ReloadAndRestartProgram_01ff81e4();
 unsigned int GenerateLockOwnerID();
 void NitroVM_Command_AcquireCardReadResources(unsigned short owner);
 unsigned int SetSpecificInterruptsEnabled(unsigned int which);
@@ -45,6 +45,6 @@ extern "C" ARM void func_020c98f0(int arg0)
         ldr r1, =0x400
         sub r0, r0, r1
         mov sp, r0
-        bl func_01ff81e4
+        bl ReloadAndRestartProgram_01ff81e4
     }
 }

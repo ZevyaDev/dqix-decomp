@@ -30,7 +30,7 @@ extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenPartyTrickListWindow_ov002_021609d4(char *menu);
 extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" int GetCursorIndex_0205d794(struct Struct_ov002_0215624c_15 *windowManager);
-extern "C" void func_ov002_0215bba8(char *arg0);
+extern "C" void RefreshMenuWindowText_ov002_0215bba8(char *menu);
 struct Struct_ov002_02164748;
 extern "C" int IsEntryTouchedAgain_0205da38(struct Struct_ov002_02164748* windowManager, int arg1);
 extern "C" int GetPartyTrickListId_ov002_0215a9b4(void *menu, short listIndex);
@@ -89,7 +89,7 @@ extern "C" ARM void UpdatePartyTrickListWindow_ov002_0216994c(char *menu) {
     windowManager--;
     int cursorPage = windowManager->cursorPage_68_;
     if (*(unsigned char *) (menu + RG(0x2484, 0x22b4)) != cursorPage) {
-        func_ov002_0215bba8(menu);
+        RefreshMenuWindowText_ov002_0215bba8(menu);
     }
     int isConfirmKeyPressed  = g_keyManager.TestKeysPressed(0x601);
     int isEntryTouchedAgain  = IsEntryTouchedAgain_0205da38((struct Struct_ov002_02164748*)OBJ, 0x14);

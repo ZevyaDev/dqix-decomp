@@ -5,8 +5,8 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 extern "C" void ResetEventObjectSlot_ov001_0215acb4(void* eventObjectSlot);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" int func_ov001_02164214(void* arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" int func_ov001_02164248(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" int SetEventObjectSlotObject_ov001_02164214(void* eventObjectSlots, int actorIndex, int objectType, int objectIndex, int object);
+extern "C" int SetEventObjectSlotNPC_ov001_02164248(void* eventObjectSlots, int actorIndex, int objectType, int objectIndex, int npc);
 
 #include "Combat/EntryGetterTypes.h"
 struct NPCManager_0203dce4_2;
@@ -39,14 +39,14 @@ extern "C" ARM int func_ov001_0215bdd0(char* arg0) {
             var4 = var0->GetGameObjectByIndex(var1);
         }
         if (var4 == NULL) return 0;
-        return func_ov001_02164214(data_ov001_02165880.unknown_4_, var2, var3, var1, (int)var4);
+        return SetEventObjectSlotObject_ov001_02164214(data_ov001_02165880.unknown_4_, var2, var3, var1, (int)var4);
     }
 
     if (var3 == 2 || var3 == 6) {
         struct NPC_0203dce4* var5 = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), var1);
         if (var5 == NULL) return 0;
         var5->flags_0_ |= 0x10000;
-        return func_ov001_02164248(data_ov001_02165880.unknown_4_, var2, var3, var1, (int)var5);
+        return SetEventObjectSlotNPC_ov001_02164248(data_ov001_02165880.unknown_4_, var2, var3, var1, (int)var5);
     }
     return 0;
 }

@@ -36,7 +36,7 @@ struct Struct_ov031_02206410_2 {
     void* unknown_28_;
 };
 extern "C" void* CreateSocketCommand_ov031_02205134(void*, void*, int);
-extern "C" int func_ov031_0220528c(Struct_ov031_0220528c*, void*);
+extern "C" int SendCommandToSendWorker_ov031_0220528c(Struct_ov031_0220528c*, void*);
 extern "C" unsigned short func_ov031_02203078();
 extern "C" void func_ov031_02206584();
 
@@ -82,7 +82,7 @@ extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsign
             var1->unknown_26_ = arg0->unknown_76_;
         }
     } else var1->unknown_28_ = 0;
-    if (func_ov031_0220528c(var0->unknown_10c_, var1)) {
+    if (SendCommandToSendWorker_ov031_0220528c(var0->unknown_10c_, var1)) {
         arg2 = 0;
         var0->unknown_100_ = var5;
     }

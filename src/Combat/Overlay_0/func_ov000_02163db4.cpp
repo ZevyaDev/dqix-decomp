@@ -45,7 +45,7 @@ extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void UpdateLidSleep_02012de8();
 extern "C" void SetUpBattleVRAM_ov000_02164280(void*);
-extern "C" void func_ov000_02166e5c(void*);
+extern "C" void AddAquilaToBattle_ov000_02166e5c(void*);
 extern "C" void SwitchFieldToBattle_ov000_021643d4(void*);
 extern "C" void LoadBattleResources_ov000_02164fac(void*);
 extern "C" void LoadBattleMonsters_ov000_02165490(void*);
@@ -125,7 +125,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
     SetGlobalFlags_020466e4(globalFlags, 0x2000);
     UpdateLidSleep_02012de8();
     SetUpBattleVRAM_ov000_02164280(battleScene);
-    if (battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ == 0x1a && !gameState->GetGameObjectByIndex(1)) func_ov000_02166e5c(battleScene);
+    if (battleScene->pBattleSetup_2a0_->scriptedBattleId_c_ == 0x1a && !gameState->GetGameObjectByIndex(1)) AddAquilaToBattle_ov000_02166e5c(battleScene);
     UpdateLidSleep_02012de8();
     SwitchFieldToBattle_ov000_021643d4(battleScene);
     UpdateLidSleep_02012de8();

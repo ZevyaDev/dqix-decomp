@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" ARM void* AllocateNetworkMemory_ov031_02211b54(void* allocationLabel, void* size);
-extern "C" ARM int func_ov031_02215fcc(void);
+extern "C" ARM int GetAccessPointSettingsScanWorkSize_ov031_02215fcc(void);
 
 struct Struct_ov031_022162f0 { char unknown_0_[0x790]; void* unknown_790_; };
 struct Struct_ov031_0224e5dc { void* pScanResults_0_; void* pScanWork_4_; int unknown_8_; };
@@ -10,7 +10,7 @@ extern Struct_ov031_0224e5dc gAccessPointSettingsScan_ov031_0224e5dc;
 
 // USA: func_ov031_022162f0
 extern "C" ARM int func_ov031_022162f0(void* arg0, void* arg1) {
-    gAccessPointSettingsScan_ov031_0224e5dc.pScanWork_4_ = AllocateNetworkMemory_ov031_02211b54((void*)1, (void*)func_ov031_02215fcc());
+    gAccessPointSettingsScan_ov031_0224e5dc.pScanWork_4_ = AllocateNetworkMemory_ov031_02211b54((void*)1, (void*)GetAccessPointSettingsScanWorkSize_ov031_02215fcc());
     gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_ = AllocateNetworkMemory_ov031_02211b54((void*)1, (void*)0x794);
     VectorizedMemset(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_, 0, 0x794);
     *(void**)gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_ = arg0;

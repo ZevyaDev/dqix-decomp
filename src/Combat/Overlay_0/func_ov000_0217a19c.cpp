@@ -43,40 +43,40 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 enum { Enum_ov000_0217a19c_92=0x5c, Enum_ov000_0217a19c_2400=0x960, Enum_ov000_0217a19c_7533=0x1d6d, Enum_ov000_0217a19c_7=7, Enum_ov000_0217a19c_24=0x18 };
 #endif
 
-// USA: func_ov000_0217a19c
-extern "C" ARM void func_ov000_0217a19c(char* arg0, char* arg1) {
-    struct TextWindowManager_0205d5d0* var0;
+// USA: ShowCoOpDeGraceDescription_ov000_0217a19c
+extern "C" ARM void ShowCoOpDeGraceDescription_ov000_0217a19c(char* battleUI, char* panel) {
+    struct TextWindowManager_0205d5d0* windowManager;
 #if !defined(jpn)
-    char var1[0x800];
+    char wrappedText[0x800];
 #endif
-    char* var2 = *(char**)(GetMessageWindow_020421a0() + Enum_ov000_0217a19c_92);
-    memset(var2, 0, Enum_ov000_0217a19c_2400);
-    signed char var3 = *(signed char*)(arg0 + Enum_ov000_0217a19c_7533);
-    struct Struct_ov000_02170cf8* var4 = FindPanelActionData_ov000_02170cf8(arg1, *(unsigned short*)(arg0 + 0x10 + var3 * 2));
-    if (var4 != 0) {
-        GetActionDescription_020dd040(var4->id_4_0_, var2);
+    char* text = *(char**)(GetMessageWindow_020421a0() + Enum_ov000_0217a19c_92);
+    memset(text, 0, Enum_ov000_0217a19c_2400);
+    signed char coOpActionRow = *(signed char*)(battleUI + Enum_ov000_0217a19c_7533);
+    struct Struct_ov000_02170cf8* actionData = FindPanelActionData_ov000_02170cf8(panel, *(unsigned short*)(battleUI + 0x10 + coOpActionRow * 2));
+    if (actionData != 0) {
+        GetActionDescription_020dd040(actionData->id_4_0_, text);
     } else {
-        var2 = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString(0x20));
+        text = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0x20));
     }
 #if !defined(jpn)
-    func_02046608(GetMessageWindow_020421a0(), 0xa, var2, var1, 0x98, 0, 0);
+    func_02046608(GetMessageWindow_020421a0(), 0xa, text, wrappedText, 0x98, 0, 0);
 #endif
-    var0 = (struct TextWindowManager_0205d5d0*)(arg0 + 0x188);
+    windowManager = (struct TextWindowManager_0205d5d0*)(battleUI + 0x188);
 #if !defined(jpn)
-    var2 = var1;
+    text = wrappedText;
 #endif
-    if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)var0, 0x18) != 0) {
-        APPLY_TEXT(var0, 0x18, var2);
+    if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)windowManager, 0x18) != 0) {
+        APPLY_TEXT(windowManager, 0x18, text);
         return;
     }
-    var0->unknown_a0_ = 0x16;
-    var0->unknown_a2_ = Enum_ov000_0217a19c_7;
-    var0->unknown_a4_ = 5;
-    var0->unknown_a6_ = Enum_ov000_0217a19c_24;
-    var0->unknown_a8_ = 0xc;
-    var0->unknown_aa_ = 8;
-    var0->unknown_ac_ = 0xa;
-    var0->unknown_ae_ = 0xe;
-    var0->unknown_b1_ = 0x18;
-    DRAW_TEXT(var0, var2);
+    windowManager->unknown_a0_ = 0x16;
+    windowManager->unknown_a2_ = Enum_ov000_0217a19c_7;
+    windowManager->unknown_a4_ = 5;
+    windowManager->unknown_a6_ = Enum_ov000_0217a19c_24;
+    windowManager->unknown_a8_ = 0xc;
+    windowManager->unknown_aa_ = 8;
+    windowManager->unknown_ac_ = 0xa;
+    windowManager->unknown_ae_ = 0xe;
+    windowManager->unknown_b1_ = 0x18;
+    DRAW_TEXT(windowManager, text);
 }

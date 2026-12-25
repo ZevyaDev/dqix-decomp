@@ -5,7 +5,7 @@ unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
 struct Struct_ov031_02206fa4;
 extern "C" int func_ov031_02207074(Struct_ov031_02206fa4* arg0);
-extern "C" int func_ov031_022063ec(void* arg0);
+extern "C" int GetFreeSendBufferLength_ov031_022063ec(void* socket);
 
 struct Struct_ov031_02206fa4_2 {
     char unknown_0_[8];
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov031_02206fa4(Struct_ov031_02206fa4_2* arg0) {
     if (var1 == 1 || (arg0->unknown_70_ & 4)) {
         unsigned int var2 = DisableIRQInterrupts();
         if (func_ov031_02207074((Struct_ov031_02206fa4*)arg0) > 0) var0 |= 1;
-        if (func_ov031_022063ec(arg0) > 0) var0 |= 8;
+        if (GetFreeSendBufferLength_ov031_022063ec(arg0) > 0) var0 |= 8;
         SetIRQInterruptState(var2);
     }
 

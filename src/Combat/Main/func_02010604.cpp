@@ -22,7 +22,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void* func_0205ec34(void);
 extern "C" void func_ov017_021d2400(void);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
-extern "C" void func_ov017_021cedf4(int arg0, int arg1, int arg2);
+extern "C" void SendPartyMemberFlags_ov017_021cedf4(int memberIndex, int flags, int isSet);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void SendPartyToReturnZone_ov017_0219bfb4(int visitType, int zoneId);
 
@@ -68,7 +68,7 @@ extern "C" ARM void ReviveDeadPartyAtReturnZone_02010604(GameState* gameState, i
         memberView->memberFlags_18c_ &= ~1;
         SetMotion_02033b88((struct Struct_02010604*)member, 0);
         if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-            func_ov017_021cedf4(memberIndex, 1, 0);
+            SendPartyMemberFlags_ov017_021cedf4(memberIndex, 1, 0);
             QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 1);
         }
     }

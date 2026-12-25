@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_022155e8
-extern "C" ARM unsigned int func_ov031_022155e8(unsigned char *arg0) {
-	unsigned int var0 = 0;
-	var0 |= arg0[0] << 0x18;
-	var0 |= arg0[1] << 0x10;
-	var0 |= arg0[2] << 8;
-	var0 |= arg0[3];
-	return ((var0 >> 0x18) & 0xff) | ((var0 >> 8) & 0xff00) | ((var0 << 8) & 0xff0000) | ((var0 << 0x18) & 0xff000000);
+// USA: ReadIPAddress_ov031_022155e8
+extern "C" ARM unsigned int ReadIPAddress_ov031_022155e8(unsigned char *ipAddress) {
+	unsigned int hostOrderAddress = 0;
+	hostOrderAddress |= ipAddress[0] << 0x18;
+	hostOrderAddress |= ipAddress[1] << 0x10;
+	hostOrderAddress |= ipAddress[2] << 8;
+	hostOrderAddress |= ipAddress[3];
+	return ((hostOrderAddress >> 0x18) & 0xff) | ((hostOrderAddress >> 8) & 0xff00) | ((hostOrderAddress << 8) & 0xff0000) | ((hostOrderAddress << 0x18) & 0xff000000);
 }

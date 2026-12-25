@@ -26,7 +26,7 @@ extern "C" int func_020340d4(Struct_020340d4* arg0);
 extern "C" void func_020340c4(Struct_020340c4* arg0);
 extern "C" void func_020340b4(Struct_020340b4* arg0);
 extern "C" int IsInPitfall_0203402c(Struct_0203402c* gameObject);
-extern "C" void func_02034044(unsigned char* arg0, int arg1);
+extern "C" void SetPitfallTime_02034044(unsigned char* object, int pitfallTime);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 
@@ -86,7 +86,7 @@ extern "C" ARM int TryDropObjectIntoPitfall_ov017_021c2380(int diggerObjectIndex
     }
 
     if (IsNotLocalWirelessGuest_0202c508(wireless)) {
-        func_02034044((unsigned char*)object, 5000);
+        SetPitfallTime_02034044((unsigned char*)object, 5000);
         if (partyMember != NULL) {
             EnablePlayerControl_020397c0(partyMember);
         }

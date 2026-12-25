@@ -4,7 +4,7 @@ extern "C" int DisableMainBGVRAMBanks();
 extern "C" int DisableMainObjVRAMBanks();
 extern "C" void DisableSubBGVRAMBanks();
 extern "C" void DisableSubObjVRAMBanks(void);
-extern "C" void func_ov031_0223df4c();
+extern "C" void ClearVideoMemory_ov031_0223df4c();
 extern "C" void MapVRAMBanksToMainBG(int v);
 extern "C" void MapVRAMBanksToMainObj(int mode);
 extern "C" void MapVRAMBanksToMainBGExtendedPalette(int mode);
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_0223de5c() {
     DisableMainObjVRAMBanks();
     DisableSubBGVRAMBanks();
     DisableSubObjVRAMBanks();
-    func_ov031_0223df4c();
+    ClearVideoMemory_ov031_0223df4c();
 
     MapVRAMBanksToMainBG(data_ov031_02290d68.unknown_0_);
     MapVRAMBanksToMainObj(data_ov031_02290d68.unknown_4_);

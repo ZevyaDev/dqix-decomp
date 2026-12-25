@@ -20,7 +20,7 @@
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" int func_ov000_02171210(void* arg0, void* arg1);
+extern "C" int StartPanelTargetSelection_ov000_02171210(void* action, void* panel);
 
 // USA: func_ov000_02175b54
 extern "C" ARM void func_ov000_02175b54(void* arg0) {
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov000_02175b54(void* arg0) {
     }
     signed char var8 = *((signed char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_2);
     *((char*)arg0 + 0x1000 + REGION_OFFSET_3) = (char)(var8 + 1);
-    int var9 = func_ov000_02171210(var3, var7);
+    int var9 = StartPanelTargetSelection_ov000_02171210(var3, var7);
     signed char var10 = *((signed char*)arg0 + REGION_OFFSET_0 + REGION_OFFSET_2);
     *((char*)arg0 + var10 + 0x1000 + REGION_OFFSET_4) = (char)var9;
     *((char*)arg0 + 0x1c) = var7[0x1d];

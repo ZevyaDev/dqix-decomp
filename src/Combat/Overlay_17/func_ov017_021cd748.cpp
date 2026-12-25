@@ -79,7 +79,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 extern "C" Struct_0206ea7c_2* func_0206ea7c(Struct_0206ea7c*, int);
 extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202c1a4*);
-extern "C" void func_ov017_021bc6e0(Struct_ov017_021cd748_7*, int, int);
+extern "C" void SendEventTaskEvent_ov017_021bc6e0(Struct_ov017_021cd748_7*, int, int);
 
 // USA: func_ov017_021cd748
 extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1, GameState* arg2, GameResources* arg3, LocalWireless_0202c1a4* arg4) {
@@ -148,7 +148,7 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
             unsigned short var11 = arg1->unknown_6_;
             unsigned short var12 = var2->unknown_18_;
             unsigned short var13 = var2->unknown_16_;
-            if (var11 == var12 || var11 == var13) func_ov017_021bc6e0(var2, arg0, var2->flags_50_);
+            if (var11 == var12 || var11 == var13) SendEventTaskEvent_ov017_021bc6e0(var2, arg0, var2->flags_50_);
         }
     }
 }

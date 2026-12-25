@@ -53,8 +53,8 @@ extern "C" int GetTitleState_0201201c(void* gameState);
 extern "C" void func_020ac910();
 extern "C" int IsErrorScreenRequested_02011570(Struct_02000c9c_9* gameState);
 extern "C" void ClearErrorScreenRequest_0201155c(Struct_02000c9c_11* gameState);
-extern "C" void* func_02012db0(AllocatorUnion* arg0, unsigned int arg1);
-extern "C" void func_02012dbc(AllocatorUnion* arg0, void* arg1, int arg2);
+extern "C" void* AllocateBlock_02012db0(AllocatorUnion* allocator, unsigned int size);
+extern "C" void FreeBlock_02012dbc(AllocatorUnion* allocator, void* block, int arg2);
 extern "C" void InitParty_0208660c(char* party);
 extern "C" void func_02099cb8(char* arg0);
 extern "C" int GetRequestedMovie_020115a8(GameState_02000c9c_12* gameState);
@@ -64,7 +64,7 @@ extern "C" void RunGame_020d6cb4();
 extern "C" void CloseSoundEffectArchive_0205e8d4(void* manager);
 extern "C" void CloseSoundArchive_0203a950(void* manager);
 void InitializeActiveAlarmList();
-extern "C" void func_ov031_02211c50(int arg0);
+extern "C" void SelectAccountServer_ov031_02211c50(int serverKind);
 extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" void func_ov031_0222708c(int arg0, int arg1);
 extern "C" int func_020d6c9c();
@@ -134,59 +134,59 @@ extern "C" void func_020d8614();
 #define RUNTITLE() \
     do { \
         LoadOverlay_020a1940(&OVERLAY_19_ID); \
-        void* scene = func_02012db0(&gMainHeap_02114e20, TITLE_SCENE_SIZE); \
+        void* scene = AllocateBlock_02012db0(&gMainHeap_02114e20, TITLE_SCENE_SIZE); \
         func_ov019_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
         RunErrorScreen_ov019_0218b5a8(scene); \
         func_ov019_0218b5a4(scene); \
-        func_02012dbc(&gMainHeap_02114e20, scene, TITLE_SCENE_SIZE); \
+        FreeBlock_02012dbc(&gMainHeap_02114e20, scene, TITLE_SCENE_SIZE); \
         UnloadOverlay_020a1bb4(&OVERLAY_19_ID); \
     } while (0)
 
 #define RUNOV20() \
     do { \
         LoadOverlay_020a1940(&OVERLAY_20_ID); \
-        void* scene = func_02012db0(&gMainHeap_02114e20, WORLD_SCENE_SIZE); \
+        void* scene = AllocateBlock_02012db0(&gMainHeap_02114e20, WORLD_SCENE_SIZE); \
         func_ov020_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
         RunBootScene_ov020_0218b710(scene); \
         DestroyBootSceneMessageWindow_ov020_0218b700(scene); \
-        func_02012dbc(&gMainHeap_02114e20, scene, WORLD_SCENE_SIZE); \
+        FreeBlock_02012dbc(&gMainHeap_02114e20, scene, WORLD_SCENE_SIZE); \
         UnloadOverlay_020a1bb4(&OVERLAY_20_ID); \
     } while (0)
 
 #define RUNOV16(again16) \
     do { \
-        void* scene = func_02012db0(&gMainHeap_02114e20, 0x98); \
+        void* scene = AllocateBlock_02012db0(&gMainHeap_02114e20, 0x98); \
         InitMovieScene_ov016_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
         RunMovieScene_ov016_0218b5c4(scene); \
         again16 = *(int*)((char*)scene + 0x94); \
         func_ov016_0218b5c0(scene); \
-        func_02012dbc(&gMainHeap_02114e20, scene, 0x98); \
+        FreeBlock_02012dbc(&gMainHeap_02114e20, scene, 0x98); \
     } while (0)
 
 #define RUNOV21() \
     do { \
         LoadOverlay_020a1940(&OVERLAY_21_ID); \
-        void* scene = func_02012db0(&gMainHeap_02114e20, 0xbc); \
+        void* scene = AllocateBlock_02012db0(&gMainHeap_02114e20, 0xbc); \
         InitHeroCreationScene_ov021_0218b5a0(scene); \
         func_02012de4(&gMainHeap_02114e20); \
         RunHeroCreationScene_ov021_0218b5fc(scene); \
         DestroyHeroCreationScene_ov021_0218b5c4((Struct_02000c9c_10*)scene); \
-        func_02012dbc(&gMainHeap_02114e20, scene, 0xbc); \
+        FreeBlock_02012dbc(&gMainHeap_02114e20, scene, 0xbc); \
         UnloadOverlay_020a1bb4(&OVERLAY_21_ID); \
     } while (0)
 
 #define RUNOV15() \
     do { \
         LoadOverlay_020a1940(&OVERLAY_15_ID); \
-        void* scene = func_02012db0(&gMainHeap_02114e20, 0x358); \
+        void* scene = AllocateBlock_02012db0(&gMainHeap_02114e20, 0x358); \
         InitCharaViewer_ov015_02193294(scene); \
         func_02012de4(&gMainHeap_02114e20); \
         RunCharaViewer_ov015_021934f8(scene); \
         func_ov015_021933bc(scene); \
-        func_02012dbc(&gMainHeap_02114e20, scene, 0x358); \
+        FreeBlock_02012dbc(&gMainHeap_02114e20, scene, 0x358); \
         UnloadOverlay_020a1bb4(&OVERLAY_15_ID); \
     } while (0)
 
@@ -363,7 +363,7 @@ extern "C" ARM void main() {
                 REG_IME;
                 REG_IME = 0;
                 InitializeActiveAlarmList();
-                func_ov031_02211c50(2);
+                SelectAccountServer_ov031_02211c50(2);
 #if defined(jpn)
                 func_ov031_0222708c(0, 0x10);
 #else

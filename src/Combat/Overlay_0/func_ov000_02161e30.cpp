@@ -81,7 +81,7 @@ extern "C" void func_ov000_02167c28(unsigned char*, int);
 extern "C" void InitModifiableCombatStats_020891cc(Struct_ov000_02161e30_2*);
 extern "C" void InitEnemyCombatStats_02089630(Struct_ov000_02161e30_2*, void*, int);
 extern "C" void SetEnemyMonsterData_02048850(Struct_02048850*, Struct_02048850_2*);
-extern "C" void func_02048934(void*, Struct_02048934*, Random*);
+extern "C" void SetEnemyMaxHPAndMP_02048934(void*, Struct_02048934*, Random*);
 extern "C" int func_ov000_02161bb8(Struct_ov000_02161e30_3*);
 extern "C" void func_ov000_02161bec(unsigned char*);
 static inline void* inline_ov000_02161e30(Struct_02048934* arg0) { return arg0->baseStats_2c_; }
@@ -136,7 +136,7 @@ extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battle
     SetEnemyMonsterData_02048850((Struct_02048850*)enemy, monsterData);
     ((Object3D*)enemy)->SetHeight(height);
     ((Object3D*)enemy)->SetRadius(radius);
-    func_02048934(enemy, monsterBattleData, &battleScene->pBattle_29c_->random_0_);
+    SetEnemyMaxHPAndMP_02048934(enemy, monsterBattleData, &battleScene->pBattle_29c_->random_0_);
     unsigned short maxHP = enemy->maxHP_188_;
     unsigned short maxMP = enemy->maxMP_18a_;
     enemy->pCurrentStats_138_->currHP_0_ = maxHP;

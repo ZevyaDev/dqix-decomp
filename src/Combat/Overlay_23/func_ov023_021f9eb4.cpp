@@ -2,13 +2,13 @@
 
 struct Struct_ov023_021f9eb4 {
     unsigned short objectId_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char moveType_2_;
+    unsigned char isDecelerating_3_;
 };
 
-// USA: func_ov023_021f9eb4
-extern "C" ARM void func_ov023_021f9eb4(struct Struct_ov023_021f9eb4* arg0) {
-    arg0->objectId_0_ = 0;
-    arg0->unknown_2_ = 0;
-    arg0->unknown_3_ = 0;
+// USA: ClearMenuObjectMove_ov023_021f9eb4
+extern "C" ARM void ClearMenuObjectMove_ov023_021f9eb4(struct Struct_ov023_021f9eb4* move) {
+    move->objectId_0_ = 0;
+    move->moveType_2_ = 0;
+    move->isDecelerating_3_ = 0;
 }

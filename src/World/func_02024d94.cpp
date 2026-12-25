@@ -9,7 +9,7 @@ enum { Enum_02024d94_1004 = 0x3ec, Enum_02024d94_8192 = 0x2000, Enum_02024d94_12
 #endif
 
 extern "C" void *GetZone3D_02012fe4();
-extern "C" void func_02027974(void *arg0, int arg1, void *arg2);
+extern "C" void WriteFloorMapScreen_02027974(void *subScreenDisplay, int mapAdjacencyData, void *floorMapScreen);
 
 static inline char *inline_02024d94(Zone3D *arg0) {
     return reinterpret_cast<char *>(arg0) + Enum_02024d94_1004;
@@ -33,6 +33,6 @@ extern "C" ARM void func_02024d94(void *arg0, unsigned short arg1, Vector3i *arg
         var2[var4 * 2 + 1] |= 1U << (var3 - 8);
     }
 
-    func_02027974(arg0, reinterpret_cast<int>(inline_02024d94_2(inline_02024d94(var1))->floorMap_.pMapAdjacencyData),
+    WriteFloorMapScreen_02027974(arg0, reinterpret_cast<int>(inline_02024d94_2(inline_02024d94(var1))->floorMap_.pMapAdjacencyData),
                   *reinterpret_cast<void **>(static_cast<char *>(arg0) + 0x6c));
 }

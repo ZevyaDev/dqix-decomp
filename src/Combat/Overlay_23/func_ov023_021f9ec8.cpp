@@ -4,7 +4,7 @@
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void* object);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 struct Struct_ov023_021f9eb4;
-extern "C" void func_ov023_021f9eb4(struct Struct_ov023_021f9eb4* arg0);
+extern "C" void ClearMenuObjectMove_ov023_021f9eb4(struct Struct_ov023_021f9eb4* move);
 
 struct Struct_ov011_02185b10_3 {
     char unknown_0_[4];
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov023_021f9ec8(struct Struct_ov011_02185b10_3* arg0, voi
 
     int var2;
     for (var2 = 0; var2 < arg0->unknown_20_; var2++) {
-        func_ov023_021f9eb4((struct Struct_ov023_021f9eb4*)((char*)arg0->unknown_24_ + var2 * 0x28));
+        ClearMenuObjectMove_ov023_021f9eb4((struct Struct_ov023_021f9eb4*)((char*)arg0->unknown_24_ + var2 * 0x28));
     }
     return 1;
 }

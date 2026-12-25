@@ -33,7 +33,7 @@ struct Struct_ov031_0224e5dc_2 {
     int unknown_8_;
 };
 extern Struct_ov031_0224e5dc_2 gAccessPointSettingsScan_ov031_0224e5dc;
-extern "C" int func_ov031_02215fd8(void*, int, int, int);
+extern "C" int StartAccessPointSettingsScanDriver_ov031_02215fd8(void*, int, int, int);
 extern "C" int func_ov031_022160b0(int);
 extern "C" int func_ov031_02216178(int);
 extern "C" int func_ov031_0221624c(char*);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov031_02216360() {
     switch (gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_) {
     case 0:
         gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 1;
-        if (func_ov031_02215fd8(gAccessPointSettingsScan_ov031_0224e5dc.pScanWork_4_, (int)func_ov031_02216744, 0, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_794_))
+        if (StartAccessPointSettingsScanDriver_ov031_02215fd8(gAccessPointSettingsScan_ov031_0224e5dc.pScanWork_4_, (int)func_ov031_02216744, 0, gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->unknown_794_))
             gAccessPointSettingsScan_ov031_0224e5dc.unknown_8_ = 11;
         break;
     case 2:

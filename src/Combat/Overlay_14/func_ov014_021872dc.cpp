@@ -8,7 +8,7 @@
 struct Struct_ov014_02186bc8_3;
 extern "C" short CountDefeatedMonsterListItems_ov014_021874f8(struct Struct_ov014_02186bc8_3* defeatedMonsterList);
 struct Struct_ov014_021872dc;
-extern "C" short func_ov014_02187520(struct Struct_ov014_021872dc* arg0);
+extern "C" short GetDefeatedMonsterListPageIndex_ov014_02187520(struct Struct_ov014_021872dc* defeatedMonsterList);
 struct Struct_ov014_021872dc_2;
 extern "C" struct Struct_ov014_021872dc_2* func_ov014_02187340(void* arg0, int arg1);
 
@@ -20,7 +20,7 @@ extern "C" ARM struct Struct_ov014_021872dc_2* func_ov014_021872dc(unsigned char
     int var3 = var1 + ((unsigned int)var2 >> 28);
     int var4 = (var3 << 12) >> 16;
 
-    short var5 = func_ov014_02187520((struct Struct_ov014_021872dc*)arg0);
+    short var5 = GetDefeatedMonsterListPageIndex_ov014_02187520((struct Struct_ov014_021872dc*)arg0);
     short var6 = (short)(var5 + arg1);
     if (var6 < 0) {
         var6 = (short)(var4 + var6);

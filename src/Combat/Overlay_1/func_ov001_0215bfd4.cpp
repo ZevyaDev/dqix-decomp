@@ -4,7 +4,7 @@
 extern "C" float GetScriptValueAsFloat_ov017_021d6110(void*);
 extern "C" void* GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetEventActorState_ov001_0215ab20(void*);
-extern "C" void* func_ov001_0215a330(void* arg0, Struct_ov001_02158efc arg1);
+extern "C" void* QueueActorPositionCommand_ov001_0215a330(void* actorState, Struct_ov001_02158efc position);
 
 // USA: func_ov001_0215bfd4
 extern "C" ARM int func_ov001_0215bfd4(void* arg0) {
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov001_0215bfd4(void* arg0) {
     var1.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x18));
     void* var2 = GetEventActorState_ov001_0215ab20(var0);
     if (var2 != NULL) {
-        func_ov001_0215a330(var2, var1);
+        QueueActorPositionCommand_ov001_0215a330(var2, var1);
         return 1;
     }
     return 0;

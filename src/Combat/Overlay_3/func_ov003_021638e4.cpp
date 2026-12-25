@@ -99,9 +99,9 @@ extern "C" char *GetMessageWindow_020421a0();
 extern "C" void ResetMessageWindow_02043204(char *);
 extern "C" void CloseMessageWindow_02043124(char *);
 extern "C" unsigned char *func_02053c6c(unsigned char *);
-extern "C" void func_02086380(unsigned char *);
+extern "C" void ResetSavedMenuSelections_02086380(unsigned char *);
 struct Struct_ov003_021638e4;
-extern "C" void func_ov017_021b6b8c(Struct_ov003_021638e4*);
+extern "C" void EndPattyMenuTask_ov017_021b6b8c(Struct_ov003_021638e4*);
 extern "C" void __clear(void *, int);
 
 #if defined(jpn)
@@ -244,11 +244,11 @@ extern "C" ARM void UpdateRapportalTravel_ov003_021638e4(Struct_ov003_02154af4_3
                 if (partyMember != 0) {
                     unsigned char *appearance = func_02053c6c((unsigned char *) partyMember);
                     if (appearance != 0) {
-                        func_02086380(appearance);
+                        ResetSavedMenuSelections_02086380(appearance);
                     }
                 }
             }
-            func_ov017_021b6b8c((Struct_ov003_021638e4*)(*(void **) (gameResources + 0x3000 + RES_STATE_021638e4)));
+            EndPattyMenuTask_ov017_021b6b8c((Struct_ov003_021638e4*)(*(void **) (gameResources + 0x3000 + RES_STATE_021638e4)));
         }
     }
 }

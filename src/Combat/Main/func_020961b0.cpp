@@ -11,7 +11,7 @@ extern "C" void *func_0202ae18(int arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4 *wireless);
 extern "C" void func_020962f4(void *arg0, struct Struct_020961b0 arg1);
-extern "C" void func_0209609c(int arg0, unsigned char *arg1, int arg2);
+extern "C" void SetQuestBit_0209609c(int questManager, unsigned char *questBits, int questId);
 
 struct Struct_020961b0 {
     unsigned int unknown_0_0_ : 9;
@@ -61,7 +61,7 @@ extern "C" ARM int func_020961b0(void *arg0, int arg1) {
             var3.unknown_1_1_ = 0;
         }
         func_020962f4(arg0, var3);
-        func_0209609c((int)arg0, (unsigned char *)arg0 + 0xa8 + 0x400, arg1);
+        SetQuestBit_0209609c((int)arg0, (unsigned char *)arg0 + 0xa8 + 0x400, arg1);
         break;
     }
     if (var2 == 0) {

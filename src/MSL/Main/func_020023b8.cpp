@@ -13,14 +13,14 @@ enum Enum_02001bdc {
 };
 
 typedef struct {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char paddingKind_0_;
+    unsigned char positiveSignKind_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char hasHashFlag_3_;
     unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    int unknown_8_;
-    int unknown_c_;
+    unsigned char conversionLetter_5_;
+    int minimumWidth_8_;
+    int precision_c_;
 } Struct_02001bdc;
 
 #define conversion_max 509
@@ -37,11 +37,11 @@ extern "C" ARM char*func_020023b8(long long arg0, char* arg1, Struct_02001bdc ar
     *--var2                     = 0;
     var4                   = 0;
 
-    if (!arg0 && !arg2.unknown_c_ && !(arg2.unknown_3_ && arg2.unknown_5_ == 'o')) {
+    if (!arg0 && !arg2.precision_c_ && !(arg2.hasHashFlag_3_ && arg2.conversionLetter_5_ == 'o')) {
         return var2;
     }
 
-    switch (arg2.unknown_5_) {
+    switch (arg2.conversionLetter_5_) {
         case 'd':
         case 'i':
             var1 = 10;
@@ -56,16 +56,16 @@ extern "C" ARM char*func_020023b8(long long arg0, char* arg1, Struct_02001bdc ar
             break;
         case 'o':
             var1             = 8;
-            arg2.unknown_1_ = Enum_02001bdc_0_3;
+            arg2.positiveSignKind_1_ = Enum_02001bdc_0_3;
             break;
         case 'u':
             var1             = 10;
-            arg2.unknown_1_ = Enum_02001bdc_0_3;
+            arg2.positiveSignKind_1_ = Enum_02001bdc_0_3;
             break;
         case 'x':
         case 'X':
             var1             = 16;
-            arg2.unknown_1_ = Enum_02001bdc_0_3;
+            arg2.positiveSignKind_1_ = Enum_02001bdc_0_3;
             break;
     }
 
@@ -77,7 +77,7 @@ extern "C" ARM char*func_020023b8(long long arg0, char* arg1, Struct_02001bdc ar
             var3 += '0';
         } else {
             var3 -= 10;
-            if (arg2.unknown_5_ == 'x') {
+            if (arg2.conversionLetter_5_ == 'x') {
                 var3 += 'a';
             } else {
                 var3 += 'A';
@@ -88,42 +88,42 @@ extern "C" ARM char*func_020023b8(long long arg0, char* arg1, Struct_02001bdc ar
         ++var4;
     } while (var0 != 0);
 
-    if (var1 == 8 && arg2.unknown_3_ && *var2 != '0') {
+    if (var1 == 8 && arg2.hasHashFlag_3_ && *var2 != '0') {
         *--var2 = '0';
         ++var4;
     }
 
-    if (arg2.unknown_0_ == Enum_02001bdc_C_2_3) {
-        arg2.unknown_c_ = arg2.unknown_8_;
+    if (arg2.paddingKind_0_ == Enum_02001bdc_C_2_3) {
+        arg2.precision_c_ = arg2.minimumWidth_8_;
 
-        if (var5 || arg2.unknown_1_ != Enum_02001bdc_0_3) {
-            --arg2.unknown_c_;
+        if (var5 || arg2.positiveSignKind_1_ != Enum_02001bdc_0_3) {
+            --arg2.precision_c_;
         }
 
-        if (var1 == 16 && arg2.unknown_3_) {
-            arg2.unknown_c_ -= 2;
+        if (var1 == 16 && arg2.hasHashFlag_3_) {
+            arg2.precision_c_ -= 2;
         }
     }
 
-    if (arg1 - var2 + arg2.unknown_c_ > conversion_max) {
+    if (arg1 - var2 + arg2.precision_c_ > conversion_max) {
         return 0;
     }
 
-    while (var4 < arg2.unknown_c_) {
+    while (var4 < arg2.precision_c_) {
         *--var2 = '0';
         ++var4;
     }
 
-    if (var1 == 16 && arg2.unknown_3_) {
-        *--var2 = arg2.unknown_5_;
+    if (var1 == 16 && arg2.hasHashFlag_3_) {
+        *--var2 = arg2.conversionLetter_5_;
         *--var2 = '0';
     }
 
     if (var5) {
         *--var2 = '-';
-    } else if (arg2.unknown_1_ == Enum_02001bdc_1_3) {
+    } else if (arg2.positiveSignKind_1_ == Enum_02001bdc_1_3) {
         *--var2 = '+';
-    } else if (arg2.unknown_1_ == Enum_02001bdc_2_3) {
+    } else if (arg2.positiveSignKind_1_ == Enum_02001bdc_2_3) {
         *--var2 = ' ';
     }
 

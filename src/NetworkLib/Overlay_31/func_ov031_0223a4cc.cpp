@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov031_02238694(void* arg0);
-extern "C" void func_ov031_0223b07c(void);
+extern "C" void ResetSettingsTransferMessages_ov031_0223b07c(void);
 extern "C" int ReadConnectionSettings_ov031_0221aff8(int settingsBuffer);
-extern "C" int func_ov031_02236474(void);
+extern "C" int GetConnectionSettings_ov031_02236474(void);
 unsigned long long GetCurrentTimestamp(void);
 extern unsigned char* gSettingsTransfer_ov031_02290d20;
 
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov031_0223a4cc(void* arg0, struct Struct_ov031_0223a4cc
     gSettingsTransfer_ov031_02290d20[0xa90] = 1;
     gSettingsTransfer_ov031_02290d20[0xa91] = 1;
     *(int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = 0;
-    func_ov031_0223b07c();
+    ResetSettingsTransferMessages_ov031_0223b07c();
     *(int*)(gSettingsTransfer_ov031_02290d20 + 0xab4) = arg1->unknown_0_;
     *(int*)(gSettingsTransfer_ov031_02290d20 + 0xab8) = arg1->unknown_4_;
     *(int*)(gSettingsTransfer_ov031_02290d20 + 0xabc) = arg1->unknown_8_;
@@ -30,5 +30,5 @@ extern "C" ARM void func_ov031_0223a4cc(void* arg0, struct Struct_ov031_0223a4cc
     GetCurrentTimestamp();
     ReadConnectionSettings_ov031_0221aff8((int)(gSettingsTransfer_ov031_02290d20 + 0x24c + 0x400));
     GetCurrentTimestamp();
-    *(int*)(gSettingsTransfer_ov031_02290d20 + 0xaa4) = func_ov031_02236474();
+    *(int*)(gSettingsTransfer_ov031_02290d20 + 0xaa4) = GetConnectionSettings_ov031_02236474();
 }

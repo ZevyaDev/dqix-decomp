@@ -29,7 +29,7 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" Struct_ov017_021d1e50_2* GetZone3D_02012fe4();
 extern "C" void ResetEventTask_ov017_021baedc(Struct_ov017_021d1e50_3*, int);
-extern "C" void func_ov017_021bbbf8(void*, unsigned short);
+extern "C" void SetSecondEventId_ov017_021bbbf8(void*, unsigned short);
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
@@ -59,7 +59,7 @@ extern "C" ARM void HandleStarflightDestinationPacket_ov017_021d1e50(int senderI
         int secondEventId = packet->unknown_a_;
         if (!eventId) { eventId = secondEventId; secondEventId = 0; }
         eventTask->eventId_8_ = eventId;
-        func_ov017_021bbbf8(eventTask, secondEventId);
+        SetSecondEventId_ov017_021bbbf8(eventTask, secondEventId);
         if (GetStoryChapter_0201079c((char*)gameState) >= 0x13 && eventId == 0x7345 && (unsigned int)(currentZoneID - 0x1901) <= 3) eventTask->unknown_105_ = 1;
         AppendToQueue_020469b4(taskQueue, eventTask);
     } else {

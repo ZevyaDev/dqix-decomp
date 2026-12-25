@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
-extern "C" void func_ov031_0222cad8(int);
+extern "C" void ScrollAccessPointListDown_ov031_0222cad8(int);
 extern "C" void DrawAccessPointList_ov031_0222c3b4(int);
 extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int);
 extern "C" void ShowAccessPointListCursor_ov031_0222c8cc(void);
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_0222c918(int arg0) {
 			gAccessPointListPage_ov031_02290c8c.unknown_0_ = var1 - 1;
 			break;
 		}
-		func_ov031_0222cad8(arg0);
+		ScrollAccessPointListDown_ov031_0222cad8(arg0);
 		return;
 	case 4:
 		if (arg0 == 1) {

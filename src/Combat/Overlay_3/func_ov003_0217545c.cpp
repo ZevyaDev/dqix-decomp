@@ -4,7 +4,7 @@ struct MenuLayout_0207fdcc_2;
 struct TextWindow_0207fdcc;
 extern "C" TextWindow_0207fdcc* FindMenuLayoutWindow_02081da8(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
-extern "C" void func_ov003_02173f08(char* arg0, char* arg1, char* arg2, char* arg3);
+extern "C" void GetConfirmCancelButtonSpans_ov003_02173f08(char* confirmX, char* cancelX, char* confirmWidth, char* cancelWidth);
 extern "C" void DrawShopMetatileAt_ov003_0217585c(void* shop, int x, int y, int metatileIndex, unsigned char destinationObjIndex);
 
 // USA: func_ov003_0217545c
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov003_0217545c(void* arg0) {
     var4 = 8;
     var5 = 0x41;
 #else
-	func_ov003_02173f08(&var4, &var5, &var6, &var7);
+	GetConfirmCancelButtonSpans_ov003_02173f08(&var4, &var5, &var6, &var7);
 #endif
 
 	{

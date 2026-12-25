@@ -3,21 +3,21 @@
 #include "NitroSDK/Timing.h"
 
 struct Struct_ov031_0221eadc {
-    int unknown_0_;
-    unsigned char unknown_4_[0x20];
+    int ssidLength_0_;
+    unsigned char ssid_4_[0x20];
     int unknown_24_;
-    int unknown_28_;
-    unsigned char unknown_2c_[0x14];
+    int cipherKeyLength_28_;
+    unsigned char cipherKey_2c_[0x14];
 };
 struct Struct_ov031_0224f5c0 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char securityType_0_;
+    unsigned char keyIndex_1_;
     unsigned char unknown_2_[4][0x14];
     unsigned char unknown_52_[0xe];
 };
 struct Struct_ov031_0224f500 {
     unsigned char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short ssidLength_a_;
     unsigned char unknown_c_[0x20];
     unsigned char unknown_2c_[0x94];
 };
@@ -31,89 +31,89 @@ extern Struct_ov031_0224f500 data_ov031_0224f500 __attribute__((aligned(32)));
 namespace DuplicatePool {
     extern "C" Struct_ov031_0224f500 data_ov031_0224f500;
 }
-extern "C" ARM void func_ov031_0220eadc(void);
-extern "C" int func_ov031_0221f02c(int, unsigned char*, int, unsigned int);
+extern "C" ARM void ClearFoundAccessPointList_ov031_0220eadc(void);
+extern "C" int StartAOSSAccessPointSearch_ov031_0221f02c(int, unsigned char*, int, unsigned int);
 extern "C" ARM int DequeueValue_020c7ea0(Struct_ov031_0224f4e0_2*, int*, int);
-extern "C" int func_ov031_0221efe8(Struct_ov031_0224f500*, int);
+extern "C" int CopyFoundAccessPoints_ov031_0221efe8(Struct_ov031_0224f500*, int);
 extern "C" void func_ov031_0221e774(Struct_ov031_0221eadc*, Struct_ov031_0224f500*);
 extern "C" int func_ov031_0221f1e8(Struct_ov031_0224f500*, Struct_ov031_0224f5c0*, int);
 extern "C" void func_ov031_0221e798(void*, Struct_ov031_0224f500*, int);
 extern "C" void func_ov031_0221e7bc(ProcessorContext**);
 
-// USA: func_ov031_0221eadc
-extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1) {
-    int var0 = 1;
-    int var1 = -1;
-    int var2 = 0;
-    int var3 = 0;
-    int var4;
-    int var5;
-    int var6;
-    int var7;
-    Alarm var8;
+// USA: ConnectToAOSSAccessPoint_ov031_0221eadc
+extern "C" THUMB int ConnectToAOSSAccessPoint_ov031_0221eadc(Struct_ov031_0221eadc* connectSettings, void* connectResult) {
+    int isWaiting = 1;
+    int result = -1;
+    int hasFoundAccessPoint = 0;
+    int keyIndex = 0;
+    int connectFlags;
+    int failedConnectCount;
+    int i;
+    int event;
+    Alarm searchTimeoutAlarm;
 
-    if (arg0->unknown_24_ == 0) {
-        var4 = 0x80000;
-    } else if (arg0->unknown_24_ == 1) {
-        var4 = 0xc0000;
+    if (connectSettings->unknown_24_ == 0) {
+        connectFlags = 0x80000;
+    } else if (connectSettings->unknown_24_ == 1) {
+        connectFlags = 0xc0000;
     }
-    var4 |= 0x30000;
+    connectFlags |= 0x30000;
     VectorizedMemset(&data_ov031_0224f5c0, 0, sizeof(Struct_ov031_0224f5c0));
-    if (arg0->unknown_28_ == 5) {
-        data_ov031_0224f5c0.unknown_0_ = 1;
-    } else if (arg0->unknown_28_ == 13) {
-        data_ov031_0224f5c0.unknown_0_ = 2;
-    } else if (arg0->unknown_28_ == 16) {
-        data_ov031_0224f5c0.unknown_0_ = 3;
+    if (connectSettings->cipherKeyLength_28_ == 5) {
+        data_ov031_0224f5c0.securityType_0_ = 1;
+    } else if (connectSettings->cipherKeyLength_28_ == 13) {
+        data_ov031_0224f5c0.securityType_0_ = 2;
+    } else if (connectSettings->cipherKeyLength_28_ == 16) {
+        data_ov031_0224f5c0.securityType_0_ = 3;
     } else {
         return -1;
     }
-    data_ov031_0224f5c0.unknown_1_ = var3;
-    VectorizedInvertedMemcpy(arg0->unknown_2c_, (unsigned char*)&data_ov031_0224f5c0 + (var3 * 0x14 + 2), arg0->unknown_28_);
-    func_ov031_0220eadc();
-    if (!func_ov031_0221f02c(0, arg0->unknown_4_, arg0->unknown_0_, 0x30bffe)) goto done;
-    var5 = 0;
-    ZeroInitializeAlarm(&var8);
-    SetTimeout(&var8, 0x003fec42ULL, func_ov031_0221e7bc, (ProcessorContext**)18);
-    while (var0) {
-        DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var7, 1);
-        switch (var7) {
+    data_ov031_0224f5c0.keyIndex_1_ = keyIndex;
+    VectorizedInvertedMemcpy(connectSettings->cipherKey_2c_, (unsigned char*)&data_ov031_0224f5c0 + (keyIndex * 0x14 + 2), connectSettings->cipherKeyLength_28_);
+    ClearFoundAccessPointList_ov031_0220eadc();
+    if (!StartAOSSAccessPointSearch_ov031_0221f02c(0, connectSettings->ssid_4_, connectSettings->ssidLength_0_, 0x30bffe)) goto done;
+    failedConnectCount = 0;
+    ZeroInitializeAlarm(&searchTimeoutAlarm);
+    SetTimeout(&searchTimeoutAlarm, 0x003fec42ULL, func_ov031_0221e7bc, (ProcessorContext**)18);
+    while (isWaiting) {
+        DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &event, 1);
+        switch (event) {
         case 18:
-            if (!var2) var0 = 0;
+            if (!hasFoundAccessPoint) isWaiting = 0;
             break;
         case 19:
             DEBUG_PRINTF("connect: event 19");
             break;
         case 5:
-            if (!var2) {
-                CancelAlarm(&var8);
-                if (func_ov031_0221efe8(&data_ov031_0224f500, 1) != 1) {
-                    var0 = 0;
+            if (!hasFoundAccessPoint) {
+                CancelAlarm(&searchTimeoutAlarm);
+                if (CopyFoundAccessPoints_ov031_0221efe8(&data_ov031_0224f500, 1) != 1) {
+                    isWaiting = 0;
                     break;
                 }
-                func_ov031_0221e774(arg0, &data_ov031_0224f500);
-                for (var6 = 0; var6 < DuplicatePool::data_ov031_0224f500.unknown_a_; var6++) {
+                func_ov031_0221e774(connectSettings, &data_ov031_0224f500);
+                for (i = 0; i < DuplicatePool::data_ov031_0224f500.ssidLength_a_; i++) {
                 }
-                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, var4)) {
-                    var0 = 0;
+                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, connectFlags)) {
+                    isWaiting = 0;
                     break;
                 }
-                var2 = 1;
+                hasFoundAccessPoint = 1;
             }
             break;
         case 10:
-            func_ov031_0221e774(arg0, &data_ov031_0224f500);
-            if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, var4)) var0 = 0;
+            func_ov031_0221e774(connectSettings, &data_ov031_0224f500);
+            if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, connectFlags)) isWaiting = 0;
             break;
         case 12:
-            var0 = 0;
-            var1 = 0;
+            isWaiting = 0;
+            result = 0;
             break;
         case 13:
-            if (++var5 < 3) {
-                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, var4)) var0 = 0;
+            if (++failedConnectCount < 3) {
+                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, connectFlags)) isWaiting = 0;
             } else {
-                var0 = 0;
+                isWaiting = 0;
             }
             break;
         case 4:
@@ -123,13 +123,13 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
         case 6: case 7: case 9: case 11:
         case 14: case 15: case 16: case 17:
         default:
-            var0 = 0;
+            isWaiting = 0;
             break;
         }
     }
-    CancelAlarm(&var8);
-    while (DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var7, 0) == 1) {}
+    CancelAlarm(&searchTimeoutAlarm);
+    while (DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &event, 0) == 1) {}
 done:
-    func_ov031_0221e798(arg1, &data_ov031_0224f500, var1 == 0);
-    return var1;
+    func_ov031_0221e798(connectResult, &data_ov031_0224f500, result == 0);
+    return result;
 }

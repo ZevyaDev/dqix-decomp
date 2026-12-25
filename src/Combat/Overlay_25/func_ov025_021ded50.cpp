@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021ded50_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short combatantIndex_0_;
+    unsigned short actionId_2_;
+    unsigned short messageId_4_;
 };
 
-extern "C" void func_ov025_021ded84(struct Struct_ov025_021ded50_2* arg0, struct Struct_ov025_021ded50_2* arg1);
+extern "C" void CopyQueuedMessageAction_ov025_021ded84(struct Struct_ov025_021ded50_2* destination, struct Struct_ov025_021ded50_2* source);
 
 struct Struct_ov025_021ded50 {
 #if defined(jpn)
@@ -25,5 +25,5 @@ extern "C" ARM void func_ov025_021ded50(struct Struct_ov025_021ded50* arg0, stru
 
     struct Struct_ov025_021ded50_2* var1 = &arg0->unknown_76ec_[var0];
     arg0->unknown_770a_ = var0 + 1;
-    func_ov025_021ded84(var1, arg1);
+    CopyQueuedMessageAction_ov025_021ded84(var1, arg1);
 }

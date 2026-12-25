@@ -3,7 +3,7 @@
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" unsigned short func_ov023_021f6f10(void*);
-extern "C" void func_ov004_0215534c(void*);
+extern "C" void ShowItemListPage_ov004_0215534c(void*);
 
 // USA: func_ov004_02155544
 extern "C" ARM int func_ov004_02155544(void* arg0) {
@@ -14,6 +14,6 @@ extern "C" ARM int func_ov004_02155544(void* arg0) {
 	void* var2 = FindMenuObjectById_ov023_021f6880(var0, 3);
 	if (!var2) return 0;
 	if (func_ov023_021f6f10(var2) != 6) return 0;
-	func_ov004_0215534c(arg0);
+	ShowItemListPage_ov004_0215534c(arg0);
 	return 0;
 }

@@ -6,8 +6,8 @@ extern "C" int AreKeysPressed_ov031_0223d354(int keys);
 extern "C" int AreKeysReleased_ov031_0223d3d4(int keys);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" void func_ov031_02224f20(int);
-extern "C" ARM void func_ov031_022247bc(void);
-extern "C" ARM void func_ov031_022247ec(void);
+extern "C" ARM void ToggleKeyboardCapsLock_ov031_022247bc(void);
+extern "C" ARM void ToggleKeyboardShift_ov031_022247ec(void);
 
 struct Struct_ov031_02224a74 {
     unsigned char unknown_0_[0x11c];
@@ -52,10 +52,10 @@ extern "C" ARM void func_ov031_02224a74(void) {
             if (var3 < 4) {
                 switch (var3) {
                 case 0:
-                    func_ov031_022247bc();
+                    ToggleKeyboardCapsLock_ov031_022247bc();
                     return;
                 case 1:
-                    func_ov031_022247ec();
+                    ToggleKeyboardShift_ov031_022247ec();
                     return;
                 case 2:
                     if (var0->unknown_124_ == 0) {
@@ -99,9 +99,9 @@ extern "C" ARM void func_ov031_02224a74(void) {
 after_field36_check:
 
     if (AreKeysPressed_ov031_0223d354(0x400)) {
-        func_ov031_022247bc();
+        ToggleKeyboardCapsLock_ov031_022247bc();
     }
     if (AreKeysPressed_ov031_0223d354(0x800)) {
-        func_ov031_022247ec();
+        ToggleKeyboardShift_ov031_022247ec();
     }
 }

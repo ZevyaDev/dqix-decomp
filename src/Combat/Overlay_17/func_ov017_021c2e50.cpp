@@ -11,7 +11,7 @@ unsigned long long GetCurrentTimestamp(void);
 extern "C" void* func_0208a9b4(void);
 
 struct Struct_0208b494;
-extern "C" void func_0208b494(struct Struct_0208b494* arg0);
+extern "C" void StartSafePassage_0208b494(struct Struct_0208b494* walkingEffects);
 
 extern int gSoundEffectManager_02108760;
 
@@ -21,6 +21,6 @@ extern "C" ARM void func_ov017_021c2e50(char* arg0) {
     LoadExtraSoundSet_0205ebc0((void*)&gSoundEffectManager_02108760, 0xb3, 0xb3);
     PlayExtraSoundEffect_0205ebfc((void*)&gSoundEffectManager_02108760, 0, 0);
     *(unsigned long long*)(arg0 + 0x98) = GetCurrentTimestamp();
-    func_0208b494((struct Struct_0208b494*)func_0208a9b4());
+    StartSafePassage_0208b494((struct Struct_0208b494*)func_0208a9b4());
     arg0[0x8c] = 3;
 }

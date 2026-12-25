@@ -133,10 +133,10 @@ struct KrakPotMenu_ov006_02157a60 {
 
 extern "C" void OpenAlchenomiconTitle_ov006_0215fa1c(KrakPotMenu_ov006_02157a60* menu, int isCompletionShown);
 extern "C" void func_ov006_0215fb7c(KrakPotMenu_ov006_02157a60* arg0);
-extern "C" void func_ov006_0215fcf0(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void ShowKrakPotSortOrder_ov006_0215fcf0(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void DrawRecipeListPage_ov006_0215f7e8(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
-extern "C" Struct_ov006_021537d0* func_ov006_02158d8c(void* arg0, short arg1);
+extern "C" Struct_ov006_021537d0* GetKrakPotPageRecipe_ov006_02158d8c(void* menu, short row);
 extern "C" Struct_ov006_021555b0* func_ov006_02153c6c(void* arg0, short arg1);
 extern "C" void func_ov006_02153b9c(void* arg0, short arg1, unsigned char* arg2);
 extern "C" void func_ov006_02157184(Struct_ov006_02157184* arg0);
@@ -160,7 +160,7 @@ extern "C" ARM void UpdateKrakPotRecipeBrowsing_ov006_0215b57c(KrakPotMenu_ov006
         menu->bgSpriteIndex_397_ = 1;
         OpenAlchenomiconTitle_ov006_0215fa1c(menu, 0);
         func_ov006_0215fb7c(menu);
-        func_ov006_0215fcf0(menu);
+        ShowKrakPotSortOrder_ov006_0215fcf0(menu);
         menu->activeWindowId_36e_ = 9;
         if (menu->recipeTextId_36a_ < 0)
             menu->recipeTextId_36a_ = 0x29;
@@ -189,7 +189,7 @@ extern "C" ARM void UpdateKrakPotRecipeBrowsing_ov006_0215b57c(KrakPotMenu_ov006
             menu->page_388_ = menu->pageCount_389_ - 1;
         if (menu->pageCount_389_ <= menu->page_388_)
             menu->page_388_ = 0;
-        Struct_ov006_021537d0* recipe = func_ov006_02158d8c(menu, menu->recipeTextId_36a_ - 0x29);
+        Struct_ov006_021537d0* recipe = GetKrakPotPageRecipe_ov006_02158d8c(menu, menu->recipeTextId_36a_ - 0x29);
         Struct_ov006_021555b0* recipeState = 0;
         if (recipe != 0)
         {

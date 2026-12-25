@@ -159,7 +159,7 @@ extern "C" void func_02046608(Struct_ov000_02176634_9*, int, char*, char*, int, 
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(Struct_ov000_02176634*, int, int);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(Struct_ov000_02176634_10*, char*, int, int, int, int, int);
-extern "C" void func_0203bdf4(void*, char*);
+extern "C" void GetSpriteTextString_0203c248(void*, char*);
 extern "C" int GetEquipRestrictions_020dd4c4(int, Struct_ov000_02176634_3*);
 extern "C" void func_020474a8(Struct_ov000_02176634_9*, int, char*, char*);
 extern "C" int AppendText_02042058(char*, const char*);
@@ -266,7 +266,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     text = GetMessageWindow_020421a0()->inline_ov000_02176634_2();
     memset(text, 0, 0x800);
     memset(text, 0, 0x800);
-    func_0203bdf4((char*)panel + 0x88, memberName);
+    GetSpriteTextString_0203c248((char*)panel + 0x88, memberName);
     tileX = (panelX >> 3) + 9;
     tileY = (short)(panelY >> 3) + 1;
     switch (windowId) {
@@ -288,7 +288,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         Struct_ov000_02176634_4* memberPanel = FindPartyMemberPanel_ov000_02161318(battleUI, battleUI->partyOrder_70_[battleUI->memberListRow_1d6b_]);
         if (memberPanel != NULL) {
             memset(memberName, 0, 0x20);
-            func_0203bdf4((char*)memberPanel + 0x88, memberName);
+            GetSpriteTextString_0203c248((char*)memberPanel + 0x88, memberName);
         }
         nextWindowId = 0x2b;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, memberName);

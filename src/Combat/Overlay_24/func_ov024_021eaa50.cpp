@@ -44,9 +44,9 @@ extern Struct_ov024_021fe748 data_ov024_021fe748;
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int, int);
 extern "C" int CollectEnemyGroupCombatantIndices_ov000_02153e78(Battle_ov000_02153e78_3*, short*, int, int, int);
-extern "C" int func_ov000_02159c58(void*, int);
+extern "C" int IsCoOpDeGraceAction_ov000_02159c58(void*, int);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(char*, short*, int, unsigned int);
-extern "C" int func_ov000_02159cb4(void*, int);
+extern "C" int GetVocationCoupDeGraceAction_ov000_02159cb4(void*, int);
 extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject*);
 extern "C" unsigned int GetSkillAdjustedMPCost_020dd290(void*, unsigned int);
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
@@ -95,10 +95,10 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
             return 2;
         }
     }
-    if (func_ov000_02159c58(*(char**)(var0 + 0x10), *(unsigned short*)var1)) {
+    if (IsCoOpDeGraceAction_ov000_02159c58(*(char**)(var0 + 0x10), *(unsigned short*)var1)) {
         if (CollectPartyCombatantIndices_ov000_0215e9fc(*(char**)(var0 + 0x10), var6.unknown_0_, 8, 1) != 4) {
             *(unsigned char*)(var1 + 9) = 0;
-            *(unsigned short*)var1 = (unsigned short)func_ov000_02159cb4(*(char**)(var0 + 0x10), *(short*)(*(char**)(var1 + 0x10) + 0x20));
+            *(unsigned short*)var1 = (unsigned short)GetVocationCoupDeGraceAction_ov000_02159cb4(*(char**)(var0 + 0x10), *(short*)(*(char**)(var1 + 0x10) + 0x20));
             return *(unsigned short*)var1;
         }
     }

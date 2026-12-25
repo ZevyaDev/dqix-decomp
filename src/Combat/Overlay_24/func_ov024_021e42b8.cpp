@@ -6,7 +6,7 @@ struct Struct_02087954;
 extern "C" int func_02087954(struct Struct_02087954* arg0, int arg1);
 extern "C" int ChangeAgilityBuff_020879a8(void* stats, signed char stages);
 void UpdateCombatantAgility(int unused, int id);
-extern "C" int func_ov024_021e96e4(void* arg0, int arg1, void* arg2, unsigned char arg3, signed char arg4, unsigned char arg5, unsigned char arg6);
+extern "C" int SelectAgilityBuffMessage_ov024_021e96e4(void* actionRunner, int targetIndex, void* action, unsigned char isLowering, signed char buff, unsigned char isAgilityChanged, unsigned char isHit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 struct ActionRunner_ov024_021e2bd0;
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(struct ActionRunner_ov024_021e2bd0* actionRunner, int messageId);
@@ -35,7 +35,7 @@ extern "C" ARM unsigned long long func_ov024_021e42b8(struct Struct_ov024_021e42
 	var5.unknown_0_ = 0;
 	var5.unknown_4_ = 0;
 	if (var3) {
-		int var6 = func_ov024_021e96e4(arg0, arg2, arg3, var2, var4, 1, 1);
+		int var6 = SelectAgilityBuffMessage_ov024_021e96e4(arg0, arg2, arg3, var2, var4, 1, 1);
 		SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x1f);
 		void* var7 = AddExtraTargetResult_ov024_021e8ca0((struct ActionRunner_ov024_021e2bd0*)arg0, var6);
 		if (var7) {

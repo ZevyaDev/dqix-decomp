@@ -9,23 +9,23 @@ extern "C" int func_ov031_02214c94(char* arg0);
 extern "C" int func_ov031_02214d80(char* arg0);
 extern "C" int func_ov031_02214ea8(char* arg0);
 
-// USA: func_ov031_02214a04
-extern "C" ARM int func_ov031_02214a04(void) {
-    char* var0 = (char*)GetWifiConnectionBuffer_ov031_022133f8(0x10);
-    int var1 = GetWifiConnectionStep_ov031_022134b0();
-    int var2 = GetAccessPointConnectionState_ov031_0220d540();
-    int var3 = var1;
-    if (var1 == 2 && var2 == 3) {
-        var3 = func_ov031_02214c44(var0);
-    } else if (var1 == 6) {
-        var3 = func_ov031_0221508c(var0, var1);
-    } else if (var2 == 3 || var2 == 6) {
-        var3 = func_ov031_0221508c(var0, var1);
-        if (var3 != 7) {
-            if (var3 == 3) var3 = func_ov031_02214c94(var0);
-            else if (var3 == 4) var3 = func_ov031_02214d80(var0);
-            else if (var3 == 5) var3 = func_ov031_02214ea8(var0);
+// USA: AdvanceAccessPointSearch_ov031_02214a04
+extern "C" ARM int AdvanceAccessPointSearch_ov031_02214a04(void) {
+    char* connectionData = (char*)GetWifiConnectionBuffer_ov031_022133f8(0x10);
+    int connectionStep = GetWifiConnectionStep_ov031_022134b0();
+    int connectionState = GetAccessPointConnectionState_ov031_0220d540();
+    int nextStep = connectionStep;
+    if (connectionStep == 2 && connectionState == 3) {
+        nextStep = func_ov031_02214c44(connectionData);
+    } else if (connectionStep == 6) {
+        nextStep = func_ov031_0221508c(connectionData, connectionStep);
+    } else if (connectionState == 3 || connectionState == 6) {
+        nextStep = func_ov031_0221508c(connectionData, connectionStep);
+        if (nextStep != 7) {
+            if (nextStep == 3) nextStep = func_ov031_02214c94(connectionData);
+            else if (nextStep == 4) nextStep = func_ov031_02214d80(connectionData);
+            else if (nextStep == 5) nextStep = func_ov031_02214ea8(connectionData);
         }
     }
-    return var3;
+    return nextStep;
 }

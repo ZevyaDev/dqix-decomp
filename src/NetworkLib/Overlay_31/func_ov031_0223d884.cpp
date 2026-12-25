@@ -3,7 +3,7 @@
 struct Struct_ov031_0223d884 { int unknown_0_, unknown_4_, unknown_8_, unknown_c_; };
 extern "C" void FreeAndClearPointer_ov031_0223cf70(Struct_ov031_0223d884* pointer);
 
-// USA: func_ov031_0223d884
-extern "C" ARM void func_ov031_0223d884(Struct_ov031_0223d884 arg0) {
-	FreeAndClearPointer_ov031_0223cf70(&arg0);
+// USA: FreeLinkedList_ov031_0223d884
+extern "C" ARM void FreeLinkedList_ov031_0223d884(Struct_ov031_0223d884 list) {
+	FreeAndClearPointer_ov031_0223cf70(&list);
 }

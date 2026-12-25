@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" int func_ov003_0216ffbc(void* arg0);
+extern "C" int ResetGuestList_ov003_0216ffbc(void* guestList);
 
 struct Struct_ov003_0216bcfc { char unknown_0_[0x170]; void* unknown_170_; };
 
@@ -12,5 +12,5 @@ extern "C" ARM void func_ov003_021700bc(Struct_ov003_0216bcfc* arg0) {
 #else
 	arg0->unknown_170_ = (char*)GetZone3D_02012fe4() + 0x840;
 #endif
-	func_ov003_0216ffbc(arg0);
+	ResetGuestList_ov003_0216ffbc(arg0);
 }

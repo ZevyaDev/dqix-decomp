@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 struct Struct_ov024_021f68c8;
-extern "C" void func_ov024_021f68c8(struct Struct_ov024_021f68c8* arg0);
+extern "C" void ClearActionRanking_ov024_021f68c8(struct Struct_ov024_021f68c8* ranking);
 
 // USA: func_ov024_021f73b8
 extern "C" ARM void func_ov024_021f73b8(void* arg0) {
@@ -15,7 +15,7 @@ extern "C" ARM void func_ov024_021f73b8(void* arg0) {
 	}
 	memset(var0 + 0xe4, 0, 0x20);
 	*(int*)(var0 + 0x174) = 0;
-	func_ov024_021f68c8((struct Struct_ov024_021f68c8*)(var0 + 0x378));
+	ClearActionRanking_ov024_021f68c8((struct Struct_ov024_021f68c8*)(var0 + 0x378));
 	memset(var0 + 0x10, 0, 0x15);
 	*(unsigned char*)(var0 + 0x7) = 0;
 	*(unsigned char*)(var0 + 0x139) = 0;

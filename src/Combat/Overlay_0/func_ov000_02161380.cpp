@@ -26,7 +26,7 @@ extern "C" unsigned char* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* tabl
 extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2* monsterTable, int monsterId);
 extern "C" int IsDead_02010088(Struct_02010088* object);
 extern "C" int func_ov000_02161bb8(unsigned char* arg0);
-extern "C" void func_02048934(void* arg0, Struct_02048934* arg1, Random* arg2);
+extern "C" void SetEnemyMaxHPAndMP_02048934(void* enemy, Struct_02048934* monsterBattleData, Random* random);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
 extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStats, int isMaxHPFixed);
 extern "C" void func_ov000_02161bec(unsigned char* arg0);
@@ -273,7 +273,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             encounter->aliveEnemyCount_1_0_++;
             previousNameSuffixIndex = reusedEnemy->pCurrentStats_138_->nameSuffixIndex_25_;
             newNameSuffixIndex = func_ov000_02161bb8((unsigned char*)&encounter->monsterKinds_4c_[monsterKindIndex]);
-            func_02048934(reusedEnemy, (Struct_02048934*)monsterBattleData, (Random*)battleScene->pBattle_29c_);
+            SetEnemyMaxHPAndMP_02048934(reusedEnemy, (Struct_02048934*)monsterBattleData, (Random*)battleScene->pBattle_29c_);
             reusedMaxHP = reusedEnemy->maxHP_188_;
             unsigned short reusedMaxMP = reusedEnemy->maxMP_18a_;
             reusedEnemyStats = reusedEnemy->pCurrentStats_138_;
@@ -308,7 +308,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             newEnemy->pBaseStats_134_ = monsterBattleData + 0x2c;
             newEnemy->pMonsterBattleData_148_ = monsterBattleData;
             SetEnemyMonsterData_02048850((Struct_02048850*)newEnemy, monsterData);
-            func_02048934(newEnemy, (Struct_02048934*)monsterBattleData, (Random*)battleScene->pBattle_29c_);
+            SetEnemyMaxHPAndMP_02048934(newEnemy, (Struct_02048934*)monsterBattleData, (Random*)battleScene->pBattle_29c_);
             unsigned short maxHP = newEnemy->maxHP_188_;
             unsigned short maxMP = newEnemy->maxMP_18a_;
             newEnemy->pCurrentStats_138_->currHP_0_ = maxHP;

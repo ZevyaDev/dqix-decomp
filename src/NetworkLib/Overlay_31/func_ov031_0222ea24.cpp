@@ -44,7 +44,7 @@ extern "C" int GetWifiSetupLanguage_ov031_02227548();
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" void ShowStepIndicator_ov031_02223518(int);
 extern "C" void func_ov031_02223a0c();
-extern "C" void func_ov031_022350bc(int, int, int, int, int);
+extern "C" void CreateScrollBar_ov031_022350bc(int, int, int, int, int);
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int, int);
 extern "C" Struct_ov031_0222ea24* CreateSpriteOAMEntry_ov031_0223be44(int, int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
@@ -72,7 +72,7 @@ extern "C" ARM void OpenConnectionSettingsPage_ov031_0222ea24() {
     func_ov031_02223a0c();
     int scaledScrollY = gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ * 55;
     int thumbOffset = scaledScrollY / 145;
-    func_ov031_022350bc(2, 0x55, 0xf1, 0x41, thumbOffset);
+    CreateScrollBar_ov031_022350bc(2, 0x55, 0xf1, 0x41, thumbOffset);
     gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pTextLayer_14_ = OpenScreenTextLayer_ov031_0223c560(0, 1);
     int i = 0;
     do {

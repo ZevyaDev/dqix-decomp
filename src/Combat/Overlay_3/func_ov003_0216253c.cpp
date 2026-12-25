@@ -73,7 +73,7 @@ extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2*);
 extern "C" int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 extern "C" void SetGlobalFlags_020466e4(unsigned int *, unsigned int);
 extern "C" void func_ov003_02165bd8(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_02161438(void*);
+extern "C" void ShowPattyMenuMemberInfo_ov003_02161438(void*);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_021614e8(int);
 struct SoundEffectManager_02108760;
@@ -151,7 +151,7 @@ extern "C" ARM void UpdateCallUpFriendMenu_ov003_0216253c(Struct_ov003_02154af4_
             }
         }
         int pattyMemberIndex = pattyMenu->callUpCursorTextId_48c_ - 0x15 + pattyMenu->pageIndex_49f_ * 4;
-        func_ov003_02161438(pattyMenu);
+        ShowPattyMenuMemberInfo_ov003_02161438(pattyMenu);
         if (func_ov003_02160854(pattyMenu) != 0) {
             if (pattyMemberIndex == *((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0x2000 + 0xc8c)) {
                 if (func_ov003_021614e8((int) pattyMenu) != 0) {

@@ -23,7 +23,7 @@ struct Struct_ov031_02217604_5 {
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 extern "C" int AddFormFieldToRequest_ov031_02218604(void* request, const char* fieldKey, void* fieldValue, int valueLength);
 extern "C" int func_ov031_02218528(void* arg0, const char* arg1, const char* arg2);
-extern "C" int func_02005aa8(void* arg0);
+extern "C" int GetWideStringLength_02005aa8(void* string);
 
 extern const char gSDKVersionFormat_ov031_02249cd4[];
 extern const char gSDKVersionKey_ov031_02249ce0[];
@@ -60,7 +60,7 @@ extern "C" ARM int AddLoginInfoToRequest_ov031_022178b4(void* request, Struct_ov
     if (AddFormFieldToRequest_ov031_02218604(request, gLanguageKey_ov031_02249d28, loginInfo->language_2c_, strlen(loginInfo->language_2c_)) != 0) return 0;
     if (AddFormFieldToRequest_ov031_02218604(request, gBirthDateKey_ov031_02249d30, loginInfo->birthDate_2f_, strlen(loginInfo->birthDate_2f_)) != 0) return 0;
     if (AddFormFieldToRequest_ov031_02218604(request, gDeviceTimeKey_ov031_02249d38, loginInfo->deviceTime_34_, strlen(loginInfo->deviceTime_34_)) != 0) return 0;
-    if (AddFormFieldToRequest_ov031_02218604(request, gDeviceNameKey_ov031_02249d40, loginInfo->deviceName_7e_, func_02005aa8(loginInfo->deviceName_7e_)*2) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gDeviceNameKey_ov031_02249d40, loginInfo->deviceName_7e_, GetWideStringLength_02005aa8(loginInfo->deviceName_7e_)*2) != 0) return 0;
     if (isSSIDIncluded == 1) {
         if (AddFormFieldToRequest_ov031_02218604(request, gSSIDKey_ov031_02249d48, loginInfo->ssid_4e_, strlen(loginInfo->ssid_4e_)) != 0) return 0;
     }

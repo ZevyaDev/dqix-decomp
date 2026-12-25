@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-struct Struct_020e58dc_2 { int visibleCharacterCount_0_; int isSubScreen_4_; int unknown_8_; int unknown_c_; int text_10_; };
-struct Struct_020e58dc { Struct_020e58dc_2* unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_020e58dc_2 { int visibleCharacterCount_0_; int isSubScreen_4_; int startFrame_8_; int endFrame_c_; int text_10_; };
+struct Struct_020e58dc { Struct_020e58dc_2* pSubtitles_0_; int unknown_4_; int subtitleCount_8_; };
 
 struct Struct_0200f374_2 {
     char unknown_0_[0x10];
@@ -50,7 +50,7 @@ extern Struct_ov016_0219d0c0_2 data_ov016_0219d0c0;
 extern Struct_ov016_0219d0c0 data_ov016_0219d0c0;
 #endif
 void SleepCurrentContext(unsigned int ticks);
-extern "C" Struct_020e58dc_2* func_020e58dc(Struct_020e58dc* arg0, int arg1);
+extern "C" Struct_020e58dc_2* FindMovieSubtitle_020e58dc(Struct_020e58dc* subtitles, int movieFrame);
 extern "C" int GetMovieBackBuffer_ov016_0218be5c();
 extern "C" int func_ov016_0218e708(void* arg0, void* arg1, int arg2, int arg3);
 extern "C" int SkipMovieFrame_ov016_0218e72c(void* decoder);
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
     data_ov016_0219d0c0.unknown_4_ = 0;
     if (data_ov016_0219d0c0.unknown_20_ < 2 ||
         data_ov016_0219d0c0.unknown_3c_ - var2 <= 1) {
-        Struct_020e58dc_2* var3 = func_020e58dc((Struct_020e58dc*)arg1, var2);
+        Struct_020e58dc_2* var3 = FindMovieSubtitle_020e58dc((Struct_020e58dc*)arg1, var2);
         func_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
         if (var3 != 0 && var3->isSubScreen_4_ == 0) {
             __clear(var1, 0x200);

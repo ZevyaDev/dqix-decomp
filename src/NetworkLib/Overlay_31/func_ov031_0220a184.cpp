@@ -22,7 +22,7 @@ struct Struct_ov031_0220a184 {
 };
 
 extern "C" void SendTCPData_ov031_022037a8(const void*, int, int, int, Struct_ov031_0220a184*);
-extern "C" void func_ov031_02209cf8(void*, int);
+extern "C" void GenerateNonzeroRandomBytes_ov031_02209cf8(void*, int);
 extern "C" void ConvertBytesToBigNumber_ov031_0220c8d0(unsigned short*, unsigned char*, int, int);
 extern "C" unsigned int ApplySSLCalculationPriority_ov031_02207cf0();
 extern "C" void func_ov031_0220c2bc(unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
         SendTCPData_ov031_022037a8(gNoCertificateAlertRecord_ov031_02245fa8, 7, 0, 0, arg0);
     var0->unknown_0_ = 3;
     var0->unknown_1_ = 0;
-    func_ov031_02209cf8(var0->unknown_2_, 0x2e);
+    GenerateNonzeroRandomBytes_ov031_02209cf8(var0->unknown_2_, 0x2e);
     var5 = var0->unknown_594_;
     var3 = (var5 * 2) / 2;
     var4 = (unsigned char*)gIPStackAllocateFunction_ov031_0224c994(var5);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
     }
     var4[0] = 0;
     var4[1] = 2;
-    func_ov031_02209cf8(var4 + 2, var5 - 0x33);
+    GenerateNonzeroRandomBytes_ov031_02209cf8(var4 + 2, var5 - 0x33);
     var4[var5 - 0x31] = 0;
     VectorizedInvertedMemcpy(var0, var4 + var5 - 0x30, 0x30);
     var1 = (unsigned short*)gIPStackAllocateFunction_ov031_0224c994(var3 * 8);

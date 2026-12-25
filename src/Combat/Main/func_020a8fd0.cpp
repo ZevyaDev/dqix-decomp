@@ -29,7 +29,7 @@ struct Struct_020a8fd0_3 {
 typedef void (*Type_020a8f70)(void*, void*);
 typedef int (*Type_020a8fd0)(void*);
 
-extern "C" int func_020a8f60(struct Struct_020a8e9c* arg0);
+extern "C" int GetMonsterBattleDataOverrideEntriesSize_020a8f60(struct Struct_020a8e9c* overrides);
 extern "C" int func_020a8f70(struct Struct_020a8f70* arg0, Type_020a8f70 arg1);
 extern "C" void* func_020a9288(struct Struct_020a8fd0_2* arg0, int arg1, Type_020a8fd0 arg2);
 extern "C" struct Struct_020a8fd0_3* func_020a9304(struct Struct_020a8fd0_3* arg0, struct Struct_020a8fd0_3* arg1);
@@ -74,7 +74,7 @@ extern "C" ARM void func_020a8fd0(struct Struct_020a8fd0* arg0, SafeAllocator* a
     if (arg2 != 0) {
         memcpy(&var0, arg2, 4);
         var0.unknown_4_ = (struct Struct_020a8fd0_3*)((char*)arg2 + 4);
-        var0.unknown_8_ = (char*)arg2 + (func_020a8f60((struct Struct_020a8e9c*)&var0) + 4);
+        var0.unknown_8_ = (char*)arg2 + (GetMonsterBattleDataOverrideEntriesSize_020a8f60((struct Struct_020a8e9c*)&var0) + 4);
         if (!var0.unknown_3_7_) {
             func_020a8f70((struct Struct_020a8f70*)&var0, 0);
             var0.unknown_3_7_ = 1;

@@ -29,7 +29,7 @@ extern "C" float _fadd(float arg0, float arg1);
 extern "C" float _fmul(float a, float b);
 extern "C" int _ffix(float value);
 extern "C" float _d2f(double value);
-extern "C" double func_02009598(double arg0, double arg1);
+extern "C" double ComputeFullCircleArctan_02009598(double numerator, double denominator);
 extern "C" float func_0200c9b4(float value);
 extern "C" void SetCameraOrbit_0202e5d8(struct Camera_0202eab8_2* camera, int angle, int height, int distance);
 
@@ -41,7 +41,7 @@ extern "C" ARM void SetCameraOrbitFromEye_0202eab8(struct Camera_0202eab8_2* cam
     offset.z_8_ = _fsub(_fdiv(_fflt(camera->eye_4_.unknown_8_), 4096.0f), _fdiv(_fflt(camera->target_10_.unknown_8_), 4096.0f));
 
     float offsetZ = offset.z_8_;
-    float yaw = _d2f(func_02009598((double)(offset.x_0_), (double)(offsetZ)));
+    float yaw = _d2f(ComputeFullCircleArctan_02009598((double)(offset.x_0_), (double)(offsetZ)));
     if (yaw < 0.0f) {
         yaw = _fadd(yaw, 6.2831855f);
     }

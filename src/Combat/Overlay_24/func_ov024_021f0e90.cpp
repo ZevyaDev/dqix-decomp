@@ -7,7 +7,7 @@ extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* indices, int maxCount, int filterFlags);
 struct Struct_ov024_021f0b84;
-extern "C" int func_ov024_021f0d0c(struct Struct_ov024_021f0b84* arg0);
+extern "C" int HasBeenTargetedBySpell_ov024_021f0d0c(struct Struct_ov024_021f0b84* enemy);
 struct Struct_ov024_021ed9dc { int pBattle_0_; };
 extern "C" int IsSpellcasterWithoutReflect_ov024_021ed9dc(struct Struct_ov024_021ed9dc* targetSelector, int combatantIndex);
 
@@ -18,7 +18,7 @@ extern struct Struct_ov024_021feebc gInitialCombatantIndices_ov024_021feebc;
 extern "C" ARM int func_ov024_021f0e90(struct Struct_ov024_021ed9dc* arg0, int arg1, int arg2, int* arg3, short* arg4) {
     GameObject* var0 = GetEnemyByID_ov000_021536f8(arg0->pBattle_0_, arg1);
     if (!var0) return 0;
-    if (!func_ov024_021f0d0c((struct Struct_ov024_021f0b84*)var0)) return 0;
+    if (!HasBeenTargetedBySpell_ov024_021f0d0c((struct Struct_ov024_021f0b84*)var0)) return 0;
 
     int var1 = 0;
     struct Struct_ov024_021feebc var2 = gInitialCombatantIndices_ov024_021feebc;

@@ -35,14 +35,14 @@ enum Enum_02001bdc_B {
 };
 
 typedef struct {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char paddingKind_0_;
+    unsigned char positiveSignKind_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char hasHashFlag_3_;
     unsigned char unknown_4_;
-    unsigned char unknown_5_;
-    int unknown_8_;
-    int unknown_c_;
+    unsigned char conversionLetter_5_;
+    int minimumWidth_8_;
+    int precision_c_;
 } Struct_02001bdc;
 
 #define conversion_max 509
@@ -61,12 +61,12 @@ typedef struct Struct_020026b4 {
 typedef struct Struct_020026b4_2 {
     char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short digitCount_2_;
 } Struct_020026b4_2;
 
 extern "C" void func_0200a300(const Struct_020026b4_2* arg0, double arg1, Struct_020026b4* arg2);
 extern "C" double GetAbsoluteValue_02008f3c(double value);
-extern "C" char* func_0200216c(long arg0, char* arg1, Struct_02001bdc arg2);
+extern "C" char* FormatInteger_0200216c(long value, char* textEnd, Struct_02001bdc conversion);
 
 static inline long double inline_020026b4(long double arg0) {
     return (long double)GetAbsoluteValue_02008f3c((double)arg0);
@@ -102,12 +102,12 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
     var0            = arg1;
     var3           = arg0;
 
-    if (arg2.unknown_c_ > conversion_max) {
+    if (arg2.precision_c_ > conversion_max) {
         return 0;
     }
 
     var11.unknown_0_  = (char)0;
-    var11.unknown_2_ = 0x20;
+    var11.digitCount_2_ = 0x20;
     func_0200a300(&var11, arg0, &var12);
 
     if (inline_020026b4(arg0) == 0.0) {
@@ -119,14 +119,14 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
     if (*var12.unknown_4_.unknown_1_ == 'I') {
         if (var12.unknown_0_) {
             var0 = arg1 - 5;
-            if (arg2.unknown_5_ == 'A') {
+            if (arg2.conversionLetter_5_ == 'A') {
                 strcpy(var0, "-INF");
             } else {
                 strcpy(var0, "-inf");
             }
         } else {
             var0 = arg1 - 4;
-            if (arg2.unknown_5_ == 'A') {
+            if (arg2.conversionLetter_5_ == 'A') {
                 strcpy(var0, "INF");
             } else {
                 strcpy(var0, "inf");
@@ -136,14 +136,14 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
     } else if (*var12.unknown_4_.unknown_1_ == 'N') {
         if (var12.unknown_0_) {
             var0 = arg1 - 5;
-            if (arg2.unknown_5_ == 'A') {
+            if (arg2.conversionLetter_5_ == 'A') {
                 strcpy(var0, "-NAN");
             } else {
                 strcpy(var0, "-nan");
             }
         } else {
             var0 = arg1 - 4;
-            if (arg2.unknown_5_ == 'A') {
+            if (arg2.conversionLetter_5_ == 'A') {
                 strcpy(var0, "NAN");
             } else {
                 strcpy(var0, "nan");
@@ -152,14 +152,14 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
         return var0;
     }
 
-    var8.unknown_0_ = Enum_02001bdc_C_1_4;
-    var8.unknown_1_          = Enum_02001bdc_1_4;
+    var8.paddingKind_0_ = Enum_02001bdc_C_1_4;
+    var8.positiveSignKind_1_          = Enum_02001bdc_1_4;
     var8.unknown_2_   = 0;
-    var8.unknown_3_        = 0;
+    var8.hasHashFlag_3_        = 0;
     var8.unknown_4_      = Enum_02001bdc_B_0_2;
-    var8.unknown_8_           = 0;
-    var8.unknown_c_             = 1;
-    var8.unknown_5_       = 'd';
+    var8.minimumWidth_8_           = 0;
+    var8.precision_c_             = 1;
+    var8.conversionLetter_5_       = 'd';
 
     int   var14;
     char* var15 = (char*)&arg0;
@@ -186,8 +186,8 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
     var6 = (var6 >> (32 - var4)) & var5;
     var7  = var6 - 0x3FF;
 
-    var0 = func_0200216c(var7, arg1, var8);
-    if (arg2.unknown_5_ == 'a') {
+    var0 = FormatInteger_0200216c(var7, arg1, var8);
+    if (arg2.conversionLetter_5_ == 'a') {
         *--var0 = 'p';
     } else {
         *--var0 = 'P';
@@ -195,12 +195,12 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
     var1 = (unsigned char*)&arg0;
 
     if (TARGET_FLOAT_IMPLICIT_J_BIT) {
-        var10 = (1 + var4 + arg2.unknown_c_ * 4) - 1;
+        var10 = (1 + var4 + arg2.precision_c_ * 4) - 1;
     } else {
-        var10 = (1 + var4 + arg2.unknown_c_ * 4) - 4;
+        var10 = (1 + var4 + arg2.precision_c_ * 4) - 4;
     }
 
-    for (var9 = arg2.unknown_c_; var9 >= 1; var9--) {
+    for (var9 = arg2.precision_c_; var9 >= 1; var9--) {
         if (var10 < 64) {
             int var17;
 
@@ -220,7 +220,7 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
 
             if ((var2 &= 0xF) < 10) {
                 var2 += '0';
-            } else if (arg2.unknown_5_ == 'a') {
+            } else if (arg2.conversionLetter_5_ == 'a') {
                 var2 += 'a' - 10;
             } else {
                 var2 += 'A' - 10;
@@ -234,13 +234,13 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
     }
 
     if (TARGET_FLOAT_IMPLICIT_J_BIT) {
-        if (arg2.unknown_c_ || arg2.unknown_3_) {
+        if (arg2.precision_c_ || arg2.hasHashFlag_3_) {
             *--var0 = var13;
         }
         *--var0 = '1';
     }
 
-    if (arg2.unknown_5_ == 'a') {
+    if (arg2.conversionLetter_5_ == 'a') {
         *--var0 = 'x';
     } else {
         *--var0 = 'X';
@@ -250,9 +250,9 @@ extern "C" ARM char* func_020026b4(long double arg0, char* arg1, Struct_02001bdc
 
     if (var12.unknown_0_) {
         *--var0 = '-';
-    } else if (arg2.unknown_1_ == Enum_02001bdc_1_4) {
+    } else if (arg2.positiveSignKind_1_ == Enum_02001bdc_1_4) {
         *--var0 = '+';
-    } else if (arg2.unknown_1_ == Enum_02001bdc_2_4) {
+    } else if (arg2.positiveSignKind_1_ == Enum_02001bdc_2_4) {
         *--var0 = ' ';
     }
 
@@ -313,109 +313,109 @@ extern "C" ARM void func_02002b90(Struct_020026b4* arg0, int arg1) {
     arg0->unknown_4_.unknown_0_ = arg1;
 }
 
-// USA: func_02002cb4
-extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc arg2) {
-    Struct_020026b4 var0;
-    Struct_020026b4_2 var1;
-    char*   var2;
-    char* var3;
-    int   var4, var5, var6;
-    int   var7, var8;
-    int   var9;
+// USA: FormatDoubleInDecimal_02002cb4
+extern "C" ARM char* FormatDoubleInDecimal_02002cb4(long double value, char* textEnd, Struct_02001bdc conversion) {
+    Struct_020026b4 decimal;
+    Struct_020026b4_2 decimalFormat;
+    char*   text;
+    char* digitCursor;
+    int   var4, i, exponentSign;
+    int   integerDigitCount, fractionDigitCount;
+    int   decimalPoint;
 
-    var9 = '.';
+    decimalPoint = '.';
 
-    if (arg2.unknown_c_ > conversion_max) {
+    if (conversion.precision_c_ > conversion_max) {
         return 0;
     }
 
-    var1.unknown_0_  = 0;
-    var1.unknown_2_ = 0x20;
-    func_0200a300(&var1, arg0, &var0);
-    var2 = (char*)var0.unknown_4_.unknown_1_ + var0.unknown_4_.unknown_0_;
+    decimalFormat.unknown_0_  = 0;
+    decimalFormat.digitCount_2_ = 0x20;
+    func_0200a300(&decimalFormat, value, &decimal);
+    text = (char*)decimal.unknown_4_.unknown_1_ + decimal.unknown_4_.unknown_0_;
 
-    while (var0.unknown_4_.unknown_0_ > 1 && *--var2 == '0') {
-        --var0.unknown_4_.unknown_0_;
-        ++var0.exponent_2_;
+    while (decimal.unknown_4_.unknown_0_ > 1 && *--text == '0') {
+        --decimal.unknown_4_.unknown_0_;
+        ++decimal.exponent_2_;
     }
 
-    switch (*var0.unknown_4_.unknown_1_) {
+    switch (*decimal.unknown_4_.unknown_1_) {
         case '0':
-            var0.exponent_2_ = 0;
+            decimal.exponent_2_ = 0;
             break;
         case 'I':
-            if (arg0 < 0) {
-                var2 = arg1 - 5;
+            if (value < 0) {
+                text = textEnd - 5;
 
-                if (inline_02002cb4(arg2.unknown_5_)) {
-                    strcpy(var2, "-INF");
+                if (inline_02002cb4(conversion.conversionLetter_5_)) {
+                    strcpy(text, "-INF");
                 } else {
-                    strcpy(var2, "-inf");
+                    strcpy(text, "-inf");
                 }
             } else {
-                var2 = arg1 - 4;
-                if (inline_02002cb4(arg2.unknown_5_)) {
-                    strcpy(var2, "INF");
+                text = textEnd - 4;
+                if (inline_02002cb4(conversion.conversionLetter_5_)) {
+                    strcpy(text, "INF");
                 } else {
-                    strcpy(var2, "inf");
+                    strcpy(text, "inf");
                 }
             }
 
-            return var2;
+            return text;
 
         case 'N':
-            if (var0.unknown_0_) {
-                var2 = arg1 - 5;
-                if (inline_02002cb4(arg2.unknown_5_)) {
-                    strcpy(var2, "-NAN");
+            if (decimal.unknown_0_) {
+                text = textEnd - 5;
+                if (inline_02002cb4(conversion.conversionLetter_5_)) {
+                    strcpy(text, "-NAN");
                 } else {
-                    strcpy(var2, "-nan");
+                    strcpy(text, "-nan");
                 }
             } else {
-                var2 = arg1 - 4;
-                if (inline_02002cb4(arg2.unknown_5_)) {
-                    strcpy(var2, "NAN");
+                text = textEnd - 4;
+                if (inline_02002cb4(conversion.conversionLetter_5_)) {
+                    strcpy(text, "NAN");
                 } else {
-                    strcpy(var2, "nan");
+                    strcpy(text, "nan");
                 }
             }
 
-            return var2;
+            return text;
     }
 
-    var0.exponent_2_ += var0.unknown_4_.unknown_0_ - 1;
-    var2    = arg1;
-    *--var2 = 0;
+    decimal.exponent_2_ += decimal.unknown_4_.unknown_0_ - 1;
+    text    = textEnd;
+    *--text = 0;
 
-    switch (arg2.unknown_5_) {
+    switch (conversion.conversionLetter_5_) {
         case 'g':
         case 'G':
 
-            if (var0.unknown_4_.unknown_0_ > arg2.unknown_c_) {
-                func_02002b90(&var0, arg2.unknown_c_);
+            if (decimal.unknown_4_.unknown_0_ > conversion.precision_c_) {
+                func_02002b90(&decimal, conversion.precision_c_);
             }
 
-            if (var0.exponent_2_ < -4 || var0.exponent_2_ >= arg2.unknown_c_) {
-                if (arg2.unknown_3_) {
-                    --arg2.unknown_c_;
+            if (decimal.exponent_2_ < -4 || decimal.exponent_2_ >= conversion.precision_c_) {
+                if (conversion.hasHashFlag_3_) {
+                    --conversion.precision_c_;
                 } else {
-                    arg2.unknown_c_ = var0.unknown_4_.unknown_0_ - 1;
+                    conversion.precision_c_ = decimal.unknown_4_.unknown_0_ - 1;
                 }
 
-                if (arg2.unknown_5_ == 'g') {
-                    arg2.unknown_5_ = 'e';
+                if (conversion.conversionLetter_5_ == 'g') {
+                    conversion.conversionLetter_5_ = 'e';
                 } else {
-                    arg2.unknown_5_ = 'E';
+                    conversion.conversionLetter_5_ = 'E';
                 }
 
                 goto e_format;
             }
 
-            if (arg2.unknown_3_) {
-                arg2.unknown_c_ -= var0.exponent_2_ + 1;
+            if (conversion.hasHashFlag_3_) {
+                conversion.precision_c_ -= decimal.exponent_2_ + 1;
             } else {
-                if ((arg2.unknown_c_ = var0.unknown_4_.unknown_0_ - (var0.exponent_2_ + 1)) < 0) {
-                    arg2.unknown_c_ = 0;
+                if ((conversion.precision_c_ = decimal.unknown_4_.unknown_0_ - (decimal.exponent_2_ + 1)) < 0) {
+                    conversion.precision_c_ = 0;
                 }
             }
 
@@ -425,52 +425,52 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
         case 'E':
         e_format:
 
-            if (var0.unknown_4_.unknown_0_ > arg2.unknown_c_ + 1) {
-                func_02002b90(&var0, arg2.unknown_c_ + 1);
+            if (decimal.unknown_4_.unknown_0_ > conversion.precision_c_ + 1) {
+                func_02002b90(&decimal, conversion.precision_c_ + 1);
             }
 
-            var4    = var0.exponent_2_;
-            var6 = '+';
+            var4    = decimal.exponent_2_;
+            exponentSign = '+';
 
             if (var4 < 0) {
                 var4    = -var4;
-                var6 = '-';
+                exponentSign = '-';
             }
 
-            for (var5 = 0; var4 || var5 < 2; ++var5) {
-                *--var2 = var4 % 10 + '0';
+            for (i = 0; var4 || i < 2; ++i) {
+                *--text = var4 % 10 + '0';
                 var4 /= 10;
             }
 
-            *--var2 = var6;
-            *--var2 = arg2.unknown_5_;
+            *--text = exponentSign;
+            *--text = conversion.conversionLetter_5_;
 
-            if (arg1 - var2 + arg2.unknown_c_ > conversion_max) {
+            if (textEnd - text + conversion.precision_c_ > conversion_max) {
                 return 0;
             }
 
-            if (var0.unknown_4_.unknown_0_ < arg2.unknown_c_ + 1) {
-                for (var4 = arg2.unknown_c_ + 1 - var0.unknown_4_.unknown_0_ + 1; --var4;) {
-                    *--var2 = '0';
+            if (decimal.unknown_4_.unknown_0_ < conversion.precision_c_ + 1) {
+                for (var4 = conversion.precision_c_ + 1 - decimal.unknown_4_.unknown_0_ + 1; --var4;) {
+                    *--text = '0';
                 }
             }
 
-            for (var4 = var0.unknown_4_.unknown_0_, var3 = (char*)var0.unknown_4_.unknown_1_ + var0.unknown_4_.unknown_0_; --var4;) {
-                *--var2 = *--var3;
+            for (var4 = decimal.unknown_4_.unknown_0_, digitCursor = (char*)decimal.unknown_4_.unknown_1_ + decimal.unknown_4_.unknown_0_; --var4;) {
+                *--text = *--digitCursor;
             }
 
-            if (arg2.unknown_c_ || arg2.unknown_3_) {
-                *--var2 = var9;
+            if (conversion.precision_c_ || conversion.hasHashFlag_3_) {
+                *--text = decimalPoint;
             }
 
-            *--var2 = *var0.unknown_4_.unknown_1_;
+            *--text = *decimal.unknown_4_.unknown_1_;
 
-            if (var0.unknown_0_) {
-                *--var2 = '-';
-            } else if (arg2.unknown_1_ == Enum_02001bdc_1_4) {
-                *--var2 = '+';
-            } else if (arg2.unknown_1_ == Enum_02001bdc_2_4) {
-                *--var2 = ' ';
+            if (decimal.unknown_0_) {
+                *--text = '-';
+            } else if (conversion.positiveSignKind_1_ == Enum_02001bdc_1_4) {
+                *--text = '+';
+            } else if (conversion.positiveSignKind_1_ == Enum_02001bdc_2_4) {
+                *--text = ' ';
             }
 
             break;
@@ -479,66 +479,66 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
         case 'F':
         f_format:
 
-            if ((var8 = -var0.exponent_2_ + var0.unknown_4_.unknown_0_ - 1) < 0) {
-                var8 = 0;
+            if ((fractionDigitCount = -decimal.exponent_2_ + decimal.unknown_4_.unknown_0_ - 1) < 0) {
+                fractionDigitCount = 0;
             }
 
-            if (var8 > arg2.unknown_c_) {
-                func_02002b90(&var0, var0.unknown_4_.unknown_0_ - (var8 - arg2.unknown_c_));
+            if (fractionDigitCount > conversion.precision_c_) {
+                func_02002b90(&decimal, decimal.unknown_4_.unknown_0_ - (fractionDigitCount - conversion.precision_c_));
 
-                if ((var8 = -var0.exponent_2_ + var0.unknown_4_.unknown_0_ - 1) < 0) {
-                    var8 = 0;
+                if ((fractionDigitCount = -decimal.exponent_2_ + decimal.unknown_4_.unknown_0_ - 1) < 0) {
+                    fractionDigitCount = 0;
                 }
             }
 
-            if ((var7 = var0.exponent_2_ + 1) < 0) {
-                var7 = 0;
+            if ((integerDigitCount = decimal.exponent_2_ + 1) < 0) {
+                integerDigitCount = 0;
             }
 
-            if (var7 + var8 > conversion_max) {
+            if (integerDigitCount + fractionDigitCount > conversion_max) {
                 return 0;
             }
 
-            var3 = (char*)var0.unknown_4_.unknown_1_ + var0.unknown_4_.unknown_0_;
+            digitCursor = (char*)decimal.unknown_4_.unknown_1_ + decimal.unknown_4_.unknown_0_;
 
-            for (var5 = 0; var5 < (arg2.unknown_c_ - var8); ++var5) {
-                *--var2 = '0';
+            for (i = 0; i < (conversion.precision_c_ - fractionDigitCount); ++i) {
+                *--text = '0';
             }
 
-            for (var5 = 0; var5 < var8 && var5 < var0.unknown_4_.unknown_0_; ++var5) {
-                *--var2 = *--var3;
+            for (i = 0; i < fractionDigitCount && i < decimal.unknown_4_.unknown_0_; ++i) {
+                *--text = *--digitCursor;
             }
 
-            for (; var5 < var8; ++var5) {
-                *--var2 = '0';
+            for (; i < fractionDigitCount; ++i) {
+                *--text = '0';
             }
 
-            if (arg2.unknown_c_ || arg2.unknown_3_) {
-                *--var2 = var9;
+            if (conversion.precision_c_ || conversion.hasHashFlag_3_) {
+                *--text = decimalPoint;
             }
 
-            if (var7) {
-                for (var5 = 0; var5 < var7 - var0.unknown_4_.unknown_0_; ++var5) {
-                    *--var2 = '0';
+            if (integerDigitCount) {
+                for (i = 0; i < integerDigitCount - decimal.unknown_4_.unknown_0_; ++i) {
+                    *--text = '0';
                 }
 
-                for (; var5 < var7; ++var5) {
-                    *--var2 = *--var3;
+                for (; i < integerDigitCount; ++i) {
+                    *--text = *--digitCursor;
                 }
             } else {
-                *--var2 = '0';
+                *--text = '0';
             }
 
-            if (var0.unknown_0_) {
-                *--var2 = '-';
-            } else if (arg2.unknown_1_ == Enum_02001bdc_1_4) {
-                *--var2 = '+';
-            } else if (arg2.unknown_1_ == Enum_02001bdc_2_4) {
-                *--var2 = ' ';
+            if (decimal.unknown_0_) {
+                *--text = '-';
+            } else if (conversion.positiveSignKind_1_ == Enum_02001bdc_1_4) {
+                *--text = '+';
+            } else if (conversion.positiveSignKind_1_ == Enum_02001bdc_2_4) {
+                *--text = ' ';
             }
 
             break;
     }
 
-    return var2;
+    return text;
 }

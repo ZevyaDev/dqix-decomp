@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov031_022077cc(int arg0, unsigned int* arg1);
+extern "C" int ParseIPAddress_ov031_022077cc(int hostName, unsigned int* outIPAddress);
 struct Mutex;
 void* LockMutex(Mutex*);
 struct Struct_ov031_02290f8c;
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov031_02210f78(int arg0, int arg1, void* arg2) {
 	var0[0] = 8;
 	var0[1] = 2;
 	*(short*)(var0 + 2) = (short)(((arg1 >> 8) & 0xff) | ((arg1 << 8) & 0xff00));
-	if (func_ov031_022077cc(arg0, (unsigned int*)(var0 + 4)) == 0) {
+	if (ParseIPAddress_ov031_022077cc(arg0, (unsigned int*)(var0 + 4)) == 0) {
 		LockMutex((Mutex*)((char*)data_ov031_0224e588 + 0x1bc));
 		Struct_ov031_02210f78* var1 = LookUpHostRecord_ov031_02207440(arg0);
 		if (var1 != NULL) {

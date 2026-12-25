@@ -9,7 +9,7 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 struct PartyMember_02053f7c_3;
 extern "C" void SetPartyMemberBattleId_02053f7c(struct PartyMember_02053f7c_3* member, unsigned short battleId, int isForced);
-extern "C" void func_ov017_021c6034(signed char* arg0);
+extern "C" void ShowBattleMemberPanels_ov017_021c6034(signed char* memberJoinFlags);
 
 struct Struct_0207dcf0 {
     unsigned short battleId_0_;
@@ -61,5 +61,5 @@ extern "C" ARM void func_ov017_021c60a4(struct Struct_0207dcf0* arg0) {
         SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)var7, arg0->battleId_0_, 1);
     }
 
-    func_ov017_021c6034((signed char*)var1.unknown_8_);
+    ShowBattleMemberPanels_ov017_021c6034((signed char*)var1.unknown_8_);
 }

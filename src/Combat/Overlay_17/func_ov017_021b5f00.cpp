@@ -7,7 +7,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern int gSoundEffectManager_02108760;
 extern "C" void func_ov017_0218d644(GameResources* arg0, void* arg1, int arg2);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
-extern "C" void func_ov017_021b6090(void* arg0);
+extern "C" void DrawPotOrBarrelLootSprite_ov017_021b6090(void* task);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void EndPotOrBarrelLoot_ov017_021b5a30(void* task);
 
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov017_021b5f00(Struct_ov017_021b5f00* arg0) {
 #endif
         return 5;
     }
-    func_ov017_021b6090(arg0);
+    DrawPotOrBarrelLootSprite_ov017_021b6090(arg0);
     EnablePlayerControl_020397c0(arg0->unknown_1c_);
     if (*arg0->unknown_3c_ != 0) {
         void* var2 = GetTimedMessageQueue_020d7a50();

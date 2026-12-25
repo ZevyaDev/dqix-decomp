@@ -7,8 +7,8 @@ extern volatile unsigned short gIsResetAcknowledged_02111668;
 extern "C" void func_01ff8300(void);
 extern "C" void func_01ff8218(void);
 
-// USA: func_01ff81e4
-extern "C" void func_01ff81e4(void)
+// USA: ReloadAndRestartProgram_01ff81e4
+extern "C" void ReloadAndRestartProgram_01ff81e4(void)
 {
     while (!gIsResetAcknowledged_02111668)
     {

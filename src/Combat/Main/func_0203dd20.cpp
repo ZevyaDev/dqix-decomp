@@ -26,7 +26,7 @@ extern "C" ARM void UpdateNPCs_0203dd20(struct Struct_0203dd20_2* npcManager) {
     for (i = 0; i < 0x20; i++) {
         Struct_0203dd20* npc = npcManager->npcs_c_[i];
         if (npc != NULL && !(npc->flags_0_ & 0x8000)) {
-            func_02040c2c(npc, camera, deltaTime, tickCount);
+            UpdateNPC_02040c2c(npc, camera, deltaTime, tickCount);
         }
     }
 }

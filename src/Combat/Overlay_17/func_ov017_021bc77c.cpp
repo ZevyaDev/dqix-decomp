@@ -95,7 +95,7 @@ extern "C" void QueuePattyMenuAfterEvent_ov017_021b6728(void* gameResources, int
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuestersRestLevelApplied);
-extern "C" void func_ov017_0219bf04(int arg0, int arg1);
+extern "C" void RequestGuestZoneReload_ov017_0219bf04(int isQuestersRestLevelApplied, int isNoticeImmediate);
 extern "C" void func_ov017_021c178c(unsigned char* arg0);
 extern "C" void func_ov017_021b8bb0(unsigned short arg0);
 extern "C" void InitZoneEntry_02070378(char*);
@@ -436,7 +436,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             }
             int isReloadNeeded = IsGuestZoneReloadNeeded_ov017_0219bddc(&isQuestersRestLevelApplied);
             if (isReloadNeeded) {
-                func_ov017_0219bf04(0, 1);
+                RequestGuestZoneReload_ov017_0219bf04(0, 1);
                 eventTaskBytes[Enum_ov017_021bc77c_268] = 1;
             }
             unsigned char* fieldReloadTask = RES_PTR(resources, b58);

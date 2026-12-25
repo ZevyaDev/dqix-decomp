@@ -2,7 +2,7 @@
 
 extern "C" int func_ov031_022067f0(void*);
 
-// USA: func_ov031_02207428
-extern "C" ARM int func_ov031_02207428(void* arg0) {
-    return func_ov031_022067f0(arg0);
+// USA: StartSocketConnectionClose_ov031_02207428
+extern "C" ARM int StartSocketConnectionClose_ov031_02207428(void* socket) {
+    return func_ov031_022067f0(socket);
 }

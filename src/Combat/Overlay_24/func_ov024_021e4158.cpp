@@ -4,7 +4,7 @@
 
 struct Struct_02087b3c;
 struct Struct_02087b90;
-extern "C" int func_02087b3c(struct Struct_02087b3c* arg0, int arg1);
+extern "C" int CanChangeMagicalMightBuff_02087b3c(struct Struct_02087b3c* stats, int isLowering);
 extern "C" int ChangeMagicalMightBuff_02087b90(struct Struct_02087b90* stats, int stages);
 void UpdateCombatantMagicalMight(int unused, int combatantId);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
@@ -26,7 +26,7 @@ extern "C" ARM unsigned long long func_ov024_021e4158(struct Struct_ov024_021e41
 	if (var1 < 0) var2 = 1;
 	int var3 = 0;
 	int var4 = 0;
-	if (func_02087b3c((struct Struct_02087b3c*)var0->currentStats_, (unsigned char)var2)) {
+	if (CanChangeMagicalMightBuff_02087b3c((struct Struct_02087b3c*)var0->currentStats_, (unsigned char)var2)) {
 		var4 = ChangeMagicalMightBuff_02087b90((struct Struct_02087b90*)var0->currentStats_, (signed char)var1);
 		UpdateCombatantMagicalMight((int)arg0->pBattle_10_, arg2);
 		var3 = 1;

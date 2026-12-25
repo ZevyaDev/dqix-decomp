@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern unsigned char* gAddressEntryPage_ov031_02290c98;
-extern "C" ARM void func_ov031_0222df84(void);
+extern "C" ARM void DrawAddressDigits_ov031_0222df84(void);
 
 // USA: func_ov031_0222e1ac
 extern "C" ARM void func_ov031_0222e1ac(void) {
@@ -21,5 +21,5 @@ extern "C" ARM void func_ov031_0222e1ac(void) {
 		var1++;
 		var3 += 3;
 	} while (var1 < 4);
-	func_ov031_0222df84();
+	DrawAddressDigits_ov031_0222df84();
 }

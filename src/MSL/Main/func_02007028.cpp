@@ -17,102 +17,102 @@ static const double pio2_2t = 2.02226624879595063154e-21;
 static const double pio2_3 = 2.02226624871116645580e-21;
 static const double pio2_3t = 8.47842766036889956997e-32;
 
-// USA: func_02007028
-extern "C" ARM int func_02007028(double arg0, double* arg1) {
-    double var0, var1, var2, var3, var4;
-    double var5[3];
-    int var6, var7, var8, var9, var10, var11, var12;
+// USA: ReduceAngleToQuadrant_02007028
+extern "C" ARM int ReduceAngleToQuadrant_02007028(double angle, double* reducedAngle) {
+    double remainingAngle, subtrahend, minuend, difference, quadrantAsDouble;
+    double angleDigits[3];
+    int firstDigitExponent, i, exponentBits, digitCount, quadrant, magnitudeHighWord, highWord;
 
-    var12 = ((int*)&arg0)[1];
-    var11 = var12 & 0x7fffffff;
-    if (var11 <= 0x3fe921fb) {
-        arg1[0] = arg0;
-        arg1[1] = 0;
+    highWord = ((int*)&angle)[1];
+    magnitudeHighWord = highWord & 0x7fffffff;
+    if (magnitudeHighWord <= 0x3fe921fb) {
+        reducedAngle[0] = angle;
+        reducedAngle[1] = 0;
         return 0;
     }
-    if (var11 < 0x4002d97c) {
-        if (var12 > 0) {
-            var0 = arg0 - pio2_1;
-            if (var11 != 0x3ff921fb) {
-                arg1[0] = var0 - pio2_1t;
-                arg1[1] = (var0 - arg1[0]) - pio2_1t;
+    if (magnitudeHighWord < 0x4002d97c) {
+        if (highWord > 0) {
+            remainingAngle = angle - pio2_1;
+            if (magnitudeHighWord != 0x3ff921fb) {
+                reducedAngle[0] = remainingAngle - pio2_1t;
+                reducedAngle[1] = (remainingAngle - reducedAngle[0]) - pio2_1t;
             } else {
-                var0 -= pio2_2;
-                arg1[0] = var0 - pio2_2t;
-                arg1[1] = (var0 - arg1[0]) - pio2_2t;
+                remainingAngle -= pio2_2;
+                reducedAngle[0] = remainingAngle - pio2_2t;
+                reducedAngle[1] = (remainingAngle - reducedAngle[0]) - pio2_2t;
             }
             return 1;
         } else {
-            var0 = arg0 + pio2_1;
-            if (var11 != 0x3ff921fb) {
-                arg1[0] = var0 + pio2_1t;
-                arg1[1] = (var0 - arg1[0]) + pio2_1t;
+            remainingAngle = angle + pio2_1;
+            if (magnitudeHighWord != 0x3ff921fb) {
+                reducedAngle[0] = remainingAngle + pio2_1t;
+                reducedAngle[1] = (remainingAngle - reducedAngle[0]) + pio2_1t;
             } else {
-                var0 += pio2_2;
-                arg1[0] = var0 + pio2_2t;
-                arg1[1] = (var0 - arg1[0]) + pio2_2t;
+                remainingAngle += pio2_2;
+                reducedAngle[0] = remainingAngle + pio2_2t;
+                reducedAngle[1] = (remainingAngle - reducedAngle[0]) + pio2_2t;
             }
             return -1;
         }
     }
-    if (var11 <= 0x413921fb) {
-        var2 = GetAbsoluteValue_02008f3c(arg0);
-        var10 = (int)(var2 * invpio2 + half);
-        var4 = (double)var10;
-        var3 = var2 - var4 * pio2_1;
-        var1 = var4 * pio2_1t;
-        if (var10 < 32 && var11 != gHalfPiMultipleHighWords_020e6aec[var10 - 1]) {
-            arg1[0] = var3 - var1;
+    if (magnitudeHighWord <= 0x413921fb) {
+        minuend = GetAbsoluteValue_02008f3c(angle);
+        quadrant = (int)(minuend * invpio2 + half);
+        quadrantAsDouble = (double)quadrant;
+        difference = minuend - quadrantAsDouble * pio2_1;
+        subtrahend = quadrantAsDouble * pio2_1t;
+        if (quadrant < 32 && magnitudeHighWord != gHalfPiMultipleHighWords_020e6aec[quadrant - 1]) {
+            reducedAngle[0] = difference - subtrahend;
         } else {
-            var8 = var11 >> 20;
-            arg1[0] = var3 - var1;
-            var7 = var8 - ((((int*)arg1)[1] >> 20) & 0x7ff);
-            if (var7 > 16) {
-                var2 = var3;
-                var1 = var4 * pio2_2;
-                var3 = var2 - var1;
-                var1 = var4 * pio2_2t - ((var2 - var3) - var1);
-                arg1[0] = var3 - var1;
-                var7 = var8 - ((((int*)arg1)[1] >> 20) & 0x7ff);
-                if (var7 > 49) {
-                    var2 = var3;
-                    var1 = var4 * pio2_3;
-                    var3 = var2 - var1;
-                    var1 = var4 * pio2_3t - ((var2 - var3) - var1);
-                    arg1[0] = var3 - var1;
+            exponentBits = magnitudeHighWord >> 20;
+            reducedAngle[0] = difference - subtrahend;
+            i = exponentBits - ((((int*)reducedAngle)[1] >> 20) & 0x7ff);
+            if (i > 16) {
+                minuend = difference;
+                subtrahend = quadrantAsDouble * pio2_2;
+                difference = minuend - subtrahend;
+                subtrahend = quadrantAsDouble * pio2_2t - ((minuend - difference) - subtrahend);
+                reducedAngle[0] = difference - subtrahend;
+                i = exponentBits - ((((int*)reducedAngle)[1] >> 20) & 0x7ff);
+                if (i > 49) {
+                    minuend = difference;
+                    subtrahend = quadrantAsDouble * pio2_3;
+                    difference = minuend - subtrahend;
+                    subtrahend = quadrantAsDouble * pio2_3t - ((minuend - difference) - subtrahend);
+                    reducedAngle[0] = difference - subtrahend;
                 }
             }
         }
-        arg1[1] = (var3 - arg1[0]) - var1;
-        if (var12 < 0) {
-            arg1[0] = -arg1[0];
-            arg1[1] = -arg1[1];
-            return -var10;
+        reducedAngle[1] = (difference - reducedAngle[0]) - subtrahend;
+        if (highWord < 0) {
+            reducedAngle[0] = -reducedAngle[0];
+            reducedAngle[1] = -reducedAngle[1];
+            return -quadrant;
         } else {
-            return var10;
+            return quadrant;
         }
     }
-    if (var11 >= 0x7ff00000) {
-        arg1[0] = arg1[1] = arg0 - arg0;
+    if (magnitudeHighWord >= 0x7ff00000) {
+        reducedAngle[0] = reducedAngle[1] = angle - angle;
         return 0;
     }
-    ((int*)&var0)[0] = ((int*)&arg0)[0];
-    var6 = (var11 >> 20) - 1046;
-    ((int*)&var0)[1] = var11 - (var6 << 20);
-    for (var7 = 0; var7 < 2; var7++) {
-        var5[var7] = (double)((int)(var0));
-        var0 = (var0 - var5[var7]) * two24;
+    ((int*)&remainingAngle)[0] = ((int*)&angle)[0];
+    firstDigitExponent = (magnitudeHighWord >> 20) - 1046;
+    ((int*)&remainingAngle)[1] = magnitudeHighWord - (firstDigitExponent << 20);
+    for (i = 0; i < 2; i++) {
+        angleDigits[i] = (double)((int)(remainingAngle));
+        remainingAngle = (remainingAngle - angleDigits[i]) * two24;
     }
-    var5[2] = var0;
-    var9 = 3;
-    while (var5[var9 - 1] == zero) {
-        var9--;
+    angleDigits[2] = remainingAngle;
+    digitCount = 3;
+    while (angleDigits[digitCount - 1] == zero) {
+        digitCount--;
     }
-    var10 = func_02007a10(var5, arg1, var6, var9, 2, gTwoOverPiDigits_020e6b6c);
-    if (var12 < 0) {
-        arg1[0] = -arg1[0];
-        arg1[1] = -arg1[1];
-        return -var10;
+    quadrant = func_02007a10(angleDigits, reducedAngle, firstDigitExponent, digitCount, 2, gTwoOverPiDigits_020e6b6c);
+    if (highWord < 0) {
+        reducedAngle[0] = -reducedAngle[0];
+        reducedAngle[1] = -reducedAngle[1];
+        return -quadrant;
     }
-    return var10;
+    return quadrant;
 }

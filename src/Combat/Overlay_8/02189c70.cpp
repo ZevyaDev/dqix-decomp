@@ -303,7 +303,7 @@ extern "C" void GetTreasureMaps_020ac760(void* treasureMaps);
 extern "C" void SetTreasureMaps_020ac734(void* treasureMaps);
 struct Struct_02011818;
 extern "C" void SetTreasureMapRequest_02011818(void*, Struct_02011818*);
-extern "C" void func_02011ab8(char*);
+extern "C" void ClearPendingMapName_02011ab8(char*);
 extern "C" void SetTreasureMapRequestName_02011a74(char*, unsigned int, char const*);
 extern "C" void func_ov017_021a9ff0(int arg0);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
@@ -715,21 +715,21 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
 #if defined(jpn)
         if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 1) {
             Struct_ov008_02189c70_19* var61 = &pendingMapDetails.unknown_4c_.unknown_0_;
-            func_02011ab8((char*)gameState);
+            ClearPendingMapName_02011ab8((char*)gameState);
             SetTreasureMapRequestName_02011a74((char*)gameState, 0, var61->unknown_3b_);
             SetTreasureMapRequestName_02011a74((char*)gameState, 1, var61->unknown_5b_);
             SetTreasureMapRequestName_02011a74((char*)gameState, 2, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xc8));
             SetTreasureMapRequestName_02011a74((char*)gameState, 3, var61->unknown_9b_);
         } else if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 2) {
             Struct_ov008_02189c70* var62 = &pendingMapDetails.unknown_4c_.unknown1_0_;
-            func_02011ab8((char*)gameState);
+            ClearPendingMapName_02011ab8((char*)gameState);
             SetTreasureMapRequestName_02011a74((char*)gameState, 0, var62->unknown_90_);
             SetTreasureMapRequestName_02011a74((char*)gameState, 1, var62->unknown_b0_);
             SetTreasureMapRequestName_02011a74((char*)gameState, 3, var62->unknown_d0_);
         }
 #else
         if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 1) {
-            func_02011ab8((char*)gameState);
+            ClearPendingMapName_02011ab8((char*)gameState);
             SetTreasureMapRequestName_02011a74((char*)gameState, 0, pendingMapDetails.regularTopScreenName_af_);
         } else if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 2) {
             SetTreasureMapRequestName_02011a74((char*)gameState, 0, pendingMapDetails.legacyTopScreenName_144_);

@@ -14,7 +14,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-struct Struct_ov023_021edc08_5 { unsigned int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov023_021edc08_5 { unsigned int pSingularText_0_, pPluralText_4_, grammar_8_; };
 struct SkillTable_0200f3a4_8 { int unknown_0_, unknown_4_; };
 struct MusicManager_02109bf4_4;
 struct Struct_020d6f0c;
@@ -101,8 +101,8 @@ extern "C" void ClearMessageParams_02046380(Struct_02081870*);
 extern "C" Struct_ov023_021edc08_3* GetZone3D_02012fe4();
 extern "C" void InitNoun_020e46c4(void*);
 extern "C" void* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
-extern "C" Struct_ov023_021edc08_5 func_ov023_021ed804(Struct_ov023_021edc08_5, void*);
-extern "C" void func_ov023_021edf38(void*, Struct_ov023_021edc08_5*);
+extern "C" Struct_ov023_021edc08_5 GetMonsterNoun_ov023_021ed804(Struct_ov023_021edc08_5, void*);
+extern "C" void AssignNoun_ov023_021edf38(void*, Struct_ov023_021edc08_5*);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(Struct_02081870*, const char*, int, int);
 #endif
@@ -185,8 +185,8 @@ extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6
         for (int i = 0; i < 3; ++i) {
             void* monsterData = FindMonsterData_0206f4f0(&battleSetup->monsterTable_678_, legacyMap->alternateVersionIds_4_[i]);
             if (monsterData) {
-                const Struct_ov023_021edc08_5& monsterNoun = func_ov023_021ed804(noun, monsterData);
-                func_ov023_021edf38(&noun, const_cast<Struct_ov023_021edc08_5*>(&monsterNoun));
+                const Struct_ov023_021edc08_5& monsterNoun = GetMonsterNoun_ov023_021ed804(noun, monsterData);
+                AssignNoun_ov023_021edf38(&noun, const_cast<Struct_ov023_021edc08_5*>(&monsterNoun));
                 messageWindow->pTargetNoun_10_ = &noun;
                 break;
             }

@@ -9,7 +9,7 @@ extern "C" int QueueSocketCommand_ov031_022051a8(void* queue, void* command);
 unsigned int DisableIRQInterrupts(void);
 void SetIRQInterruptState(int mask);
 struct Struct_ov031_0224e22c;
-extern "C" void* func_ov031_02207108(Struct_ov031_0224e22c* arg0);
+extern "C" void* RemoveFromSocketList_ov031_02207108(Struct_ov031_0224e22c* socket);
 struct Struct_ov031_022069d0;
 extern "C" void func_ov031_022070f0(Struct_ov031_022069d0* arg0);
 
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov031_022069d0(void* arg0) {
 	void* var4 = (*(signed char*)(var0 + 0x73) == 2) ? *(void**)(var0 + 0x68) : *(void**)(var0 + 0x64);
 	QueueSocketCommand_ov031_022051a8(var4, 0);
 	int var5 = DisableIRQInterrupts();
-	func_ov031_02207108((Struct_ov031_0224e22c*)var0);
+	RemoveFromSocketList_ov031_02207108((Struct_ov031_0224e22c*)var0);
 	func_ov031_022070f0((Struct_ov031_022069d0*)var0);
 	SetIRQInterruptState(var5);
 	*(short*)(var0 + 0x70) = *(short*)(var0 + 0x70) | 0x20;

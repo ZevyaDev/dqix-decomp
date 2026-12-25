@@ -5,7 +5,7 @@
 extern "C" int TrySelectTacticOption_ov024_021fe698(void* tacticAI, int option);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 struct Struct_ov024_021fc37c;
-extern "C" int func_ov024_021fc498(struct Struct_ov024_021fc37c* arg0);
+extern "C" int GetCoupDeGraceTurnsLeft_ov024_021fc498(struct Struct_ov024_021fc37c* member);
 
 struct Struct_ov024_021fc37c_2 {
 	char unknown_0_[4];
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov024_021fc37c(struct Struct_ov024_021fc37c_3* arg0) {
 		var3 = 0.6f;
 		var4 = 1;
 	}
-	if (func_ov024_021fc498((struct Struct_ov024_021fc37c*)var0) <= 2) {
+	if (GetCoupDeGraceTurnsLeft_ov024_021fc498((struct Struct_ov024_021fc37c*)var0) <= 2) {
 		var3 = 0.8f;
 		var4 = 1;
 	}

@@ -17,11 +17,11 @@ struct Struct_ov031_0224c980_4 { char unknown_0_[0x40]; void (*unknown_40_)(void
 extern Struct_ov031_0224c980_4 gIPStack_ov031_0224c980;
 extern "C" int func_ov031_022007a4(unsigned int);
 extern "C" unsigned int CalculateChecksum_ov031_02200684(void*, unsigned int);
-extern "C" void func_ov031_02200e38(void*, unsigned int, int);
+extern "C" void UpdateMACAddressTable_ov031_02200e38(void*, unsigned int, int);
 extern "C" Struct_ov031_02202e44* func_ov031_02202b78(Struct_ov031_02202e44*, int*);
 extern "C" void func_ov031_0220296c(Struct_ov031_02202e44*, void*, unsigned int);
-extern "C" void func_ov031_02201bb4(Struct_ov031_02202e44*, void*, unsigned int);
-extern "C" void func_ov031_0220284c(Struct_ov031_02202e44*, void*, unsigned int);
+extern "C" void ProcessEchoMessage_ov031_02201bb4(Struct_ov031_02202e44*, void*, unsigned int);
+extern "C" void ProcessTCPSegment_ov031_0220284c(Struct_ov031_02202e44*, void*, unsigned int);
 static inline unsigned short inline_ov031_02202e44(unsigned short arg0) { return (arg0 >> 8) | (arg0 << 8); }
 #define SourceAddress02202e44(packet) (((unsigned short)((packet->sourceIPAddressHigh_c_ >> 8) | (packet->sourceIPAddressHigh_c_ << 8)) << 16) | (unsigned short)((packet->sourceIPAddressLow_e_ >> 8) | (packet->sourceIPAddressLow_e_ << 8)))
 #define DestinationAddress02202e44(packet) (((unsigned short)((packet->destinationIPAddressHigh_10_ >> 8) | (packet->destinationIPAddressHigh_10_ << 8)) << 16) | (unsigned short)((packet->destinationIPAddressLow_12_ >> 8) | (packet->destinationIPAddressLow_12_ << 8)))
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov031_02202e44(Struct_ov031_02202e44* arg0, unsigned in
         if (arg1 < inline_ov031_02202e44(arg0->unknown_2_)) return;
         if (CalculateChecksum_ov031_02200684(arg0, (arg0->unknown_0_ & 15) << 2) != 0xffff) return;
         if (gIPStack_ov031_0224c980.localIPAddress_50_ == DestinationAddress02202e44(arg0))
-            func_ov031_02200e38((char*)arg0 - 8, SourceAddress02202e44(arg0), 1);
+            UpdateMACAddressTable_ov031_02200e38((char*)arg0 - 8, SourceAddress02202e44(arg0), 1);
     }
     int var2;
     arg0 = func_ov031_02202b78(arg0, &var2);
@@ -44,8 +44,8 @@ extern "C" ARM void func_ov031_02202e44(Struct_ov031_02202e44* arg0, unsigned in
     unsigned int var4 = inline_ov031_02202e44(arg0->unknown_2_) - ((arg0->unknown_0_ & 15) << 2);
     if (arg0->unknown_9_ == 17) func_ov031_0220296c(arg0, var3, var4);
     else if (gIPStack_ov031_0224c980.localIPAddress_50_) {
-        if (arg0->unknown_9_ == 1) func_ov031_02201bb4(arg0, var3, var4);
-        else if (arg0->unknown_9_ == 6) func_ov031_0220284c(arg0, var3, var4);
+        if (arg0->unknown_9_ == 1) ProcessEchoMessage_ov031_02201bb4(arg0, var3, var4);
+        else if (arg0->unknown_9_ == 6) ProcessTCPSegment_ov031_0220284c(arg0, var3, var4);
     }
     if (var2) gIPStack_ov031_0224c980.unknown_40_((char*)arg0 - 14);
 }

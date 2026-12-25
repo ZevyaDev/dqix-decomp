@@ -10,7 +10,7 @@ extern "C" int func_ov031_02215478(char*);
 extern "C" int func_ov031_022154e4(void*);
 extern "C" int func_ov031_022154f8(void);
 extern "C" void func_ov031_02219178(void);
-extern "C" void func_ov031_02219080(void);
+extern "C" void ReleaseConnectionTest_ov031_02219080(void);
 
 // USA: AdvanceIPStartupAndConnectionTest_ov031_0221525c
 extern "C" ARM int AdvanceIPStartupAndConnectionTest_ov031_0221525c(void) {
@@ -54,7 +54,7 @@ handle_b:
 	goto done;
 handle_e:
 	func_ov031_02219178();
-	func_ov031_02219080();
+	ReleaseConnectionTest_ov031_02219080();
 common:
 	{
 		unsigned char accessPointIndex = *(unsigned char*)(connectionData + 0xd13);

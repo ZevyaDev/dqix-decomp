@@ -61,7 +61,7 @@ int func_ov031_0221fd18(Struct_ov031_0221fd18* arg0, Struct_ov031_0221fd18* arg1
 unsigned int GetCurrentMilliseconds_ov031_02222870(void);
 Struct_ov031_0221fd18* func_ov031_0222288c(unsigned int arg0, unsigned int arg1);
 void func_ov031_022228b0(void* arg0);
-int func_ov031_022228f4(char* arg0, const Struct_ov031_0224fb20* arg1);
+int FormatMACAddress_ov031_022228f4(char* text, const Struct_ov031_0224fb20* macAddress);
 void ReportSimpleStartStatus_ov031_02222af0(void);
 }
 
@@ -180,7 +180,7 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
                 data_ov031_0224fb20.unknown_0_[3] = var16[3];
                 data_ov031_0224fb20.unknown_0_[4] = var16[4];
                 data_ov031_0224fb20.unknown_0_[5] = var16[5];
-                func_ov031_022228f4(var8, &data_ov031_0224fb20);
+                FormatMACAddress_ov031_022228f4(var8, &data_ov031_0224fb20);
                 break;
             }
         }

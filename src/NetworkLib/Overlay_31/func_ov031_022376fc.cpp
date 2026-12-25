@@ -20,7 +20,7 @@ struct Struct_ov031_022376fc {
 extern Struct_ov031_022376fc* gUSBConnectorSearch_ov031_02290d0c;
 extern "C" void func_ov031_022378e4(Struct_ov031_022376fc_2*);
 extern "C" void func_ov031_0223778c(Struct_ov031_022376fc_2*);
-extern "C" int func_ov031_022375cc();
+extern "C" int RequestUSBConnectorSearch_ov031_022375cc();
 extern "C" void func_020c9be0(Struct_ov031_022376fc_2*);
 
 // USA: func_ov031_022376fc
@@ -36,10 +36,10 @@ extern "C" ARM void func_ov031_022376fc(Struct_ov031_022376fc_2* arg0) {
     case 5:
         if (var0->unknown_1b96_) func_ov031_022378e4(arg0);
         else func_ov031_0223778c(arg0);
-        func_ov031_022375cc();
+        RequestUSBConnectorSearch_ov031_022375cc();
         break;
     case 4:
-        func_ov031_022375cc();
+        RequestUSBConnectorSearch_ov031_022375cc();
         break;
     default:
         func_020c9be0(arg0);

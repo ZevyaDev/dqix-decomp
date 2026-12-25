@@ -70,15 +70,15 @@ extern "C" void ShowShopItemList_ov003_021767ec(void* shop);
 extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
 extern "C" void func_ov003_02176ed4(void* arg0);
 extern "C" void ShowShopMemberHeldCounts_ov003_02176f94(void* shop);
-extern "C" void func_ov003_021748c4(unsigned char* arg0);
+extern "C" void OpenShopItemInfoPanel_ov003_021748c4(unsigned char* shop);
 extern "C" void func_ov003_021785d4(unsigned char* arg0);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 extern "C" void DrawItemInfoPanelStats_ov023_021ddf5c(void* panel);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
-extern "C" ARM int func_ov003_021764f4(unsigned char* arg0);
+extern "C" ARM int UpdateShopYesNoChoice_ov003_021764f4(unsigned char* shop);
 extern "C" int func_ov003_021784bc(void* arg0, int arg1, unsigned int arg2, int arg3);
-extern "C" void func_ov003_02176468(unsigned char* arg0);
+extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char* shop);
 extern "C" void func_ov003_02177208(char* arg0);
 extern "C" void func_ov003_0217726c(char* arg0);
 extern "C" void func_ov003_02177300(char* arg0);
@@ -86,7 +86,7 @@ extern "C" void func_ov003_02177410(void* arg0);
 extern "C" void ShowShopMemberEquipComparison_ov003_02177550(void* shop);
 extern "C" void ShowShopMemberList_ov003_02177820(char* shop);
 extern "C" int func_ov003_02178218(void* arg0);
-extern "C" int func_ov003_021782a0(struct MenuLayout_0207fdcc_2* arg0);
+extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(struct MenuLayout_0207fdcc_2* shop);
 extern "C" void func_ov003_02175cb0(char* arg0, int arg1);
 extern "C" void EquipBoughtItem_ov003_0217599c(void* shop);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = 0;
         (*(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)))++;
-        func_ov003_021748c4(shop);
+        OpenShopItemInfoPanel_ov003_021748c4(shop);
         if (*(unsigned char*)(shop + (0x1000 + 0x4d - Enum_ov003_02178910_0)) != 0) {
             signed char memberIndex = -1;
             inline_ov003_02178910(shop, memberIndex);
@@ -298,7 +298,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             func_ov003_0217726c((char*)shop);
         }
 
-        int touchChoice = func_ov003_021782a0((struct MenuLayout_0207fdcc_2*)shop);
+        int touchChoice = GetShopQuantityTouchChoice_ov003_021782a0((struct MenuLayout_0207fdcc_2*)shop);
         int isConfirmPressed = g_keyManager.TestKeysPressed(0x401);
         if (isConfirmPressed != 0 || touchChoice == 1) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
@@ -323,13 +323,13 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
     }
 
     if (step == 5) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         (*(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)))++;
         return;
     }
 
     if (step == 6) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) return;
 
@@ -375,13 +375,13 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
     }
 
     if (step == 7) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         (*(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)))++;
         return;
     }
 
     if (step == 8) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) return;
 
@@ -660,13 +660,13 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
     }
 
     if (step == 0x32) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         (*(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)))++;
         return;
     }
 
     if (step == 0x33) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) return;
 

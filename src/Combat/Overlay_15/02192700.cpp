@@ -92,7 +92,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 struct Struct_02029634_3;
 extern "C" void func_0202a91c(Struct_02029634_3*);
 extern "C" void InitTextMenu_02029568(struct Struct_ov015_02192700_2* menu);
-extern "C" void func_020294cc(void* arg0, const char* arg1);
+extern "C" void SetTextMenuEntryText_020294cc(void* entry, const char* text);
 extern "C" void InitTextMenuEntry_0202949c(char*);
 struct Struct_0202a944_2;
 struct Struct_0202a944;
@@ -181,132 +181,132 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
     if (scene->menuMode_194_ == 0 || scene->menuMode_194_ == 2) {
         switch (scene->menuPage_1a4_) {
         case 0:
-            func_020294cc(&scene->textMenu_2c4_, gTopMenuTitleLabel_ov015_021943a5);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gTopMenuTitleLabel_ov015_021943a5);
             break;
         case 1:
-            func_020294cc(&scene->textMenu_2c4_, gModelLoadMenuLabel_ov015_021943b0);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gModelLoadMenuLabel_ov015_021943b0);
             break;
         case 2:
-            func_020294cc(&scene->textMenu_2c4_, gModelDeleteMenuLabel_ov015_021943b7);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gModelDeleteMenuLabel_ov015_021943b7);
             break;
         case 3:
-            func_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
             break;
         case 4:
-            func_020294cc(&scene->textMenu_2c4_, gPlayerMenuLabel_ov015_021943bd);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gPlayerMenuLabel_ov015_021943bd);
             break;
         case 6:
-            func_020294cc(&scene->textMenu_2c4_, gMonsterMenuLabel_ov015_021943c6);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gMonsterMenuLabel_ov015_021943c6);
             break;
         case 7:
-            func_020294cc(&scene->textMenu_2c4_, gEffectMenuLabel_ov015_021943d0);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gEffectMenuLabel_ov015_021943d0);
             break;
         case 5:
-            func_020294cc(&scene->textMenu_2c4_, gNPCMenuLabel_ov015_021943d9);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gNPCMenuLabel_ov015_021943d9);
             break;
         case 8:
-            func_020294cc(&scene->textMenu_2c4_, gMotionCameraMenuLabel_ov015_021943df);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gMotionCameraMenuLabel_ov015_021943df);
             break;
         case 15:
-            func_020294cc(&scene->textMenu_2c4_, gGenderMenuLabel_ov015_021943ef);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gGenderMenuLabel_ov015_021943ef);
             break;
         case 17:
-            func_020294cc(&scene->textMenu_2c4_, gFaceMenuLabel_ov015_021943f8);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gFaceMenuLabel_ov015_021943f8);
             break;
         case 18:
-            func_020294cc(&scene->textMenu_2c4_, gEyeColorMenuLabel_ov015_021943ff);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gEyeColorMenuLabel_ov015_021943ff);
             break;
         case 19:
-            func_020294cc(&scene->textMenu_2c4_, gSkinColorMenuLabel_ov015_0219440c);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gSkinColorMenuLabel_ov015_0219440c);
             break;
         case 20:
-            func_020294cc(&scene->textMenu_2c4_, gHairstyleMenuLabel_ov015_0219441a);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gHairstyleMenuLabel_ov015_0219441a);
             break;
         case 21:
-            func_020294cc(&scene->textMenu_2c4_, gHairColorMenuLabel_ov015_02194426);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gHairColorMenuLabel_ov015_02194426);
             break;
         case 23:
-            func_020294cc(&scene->textMenu_2c4_, gArmorMenuLabel_ov015_02194434);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gArmorMenuLabel_ov015_02194434);
             break;
         case 24:
-            func_020294cc(&scene->textMenu_2c4_, gArmMenuLabel_ov015_0219443d);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gArmMenuLabel_ov015_0219443d);
             break;
         case 25:
-            func_020294cc(&scene->textMenu_2c4_, gTrousersMenuLabel_ov015_02194442);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gTrousersMenuLabel_ov015_02194442);
             break;
         case 26:
-            func_020294cc(&scene->textMenu_2c4_, gShoesMenuLabel_ov015_0219444b);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gShoesMenuLabel_ov015_0219444b);
             break;
         case 27:
-            func_020294cc(&scene->textMenu_2c4_, gWeaponMenuLabel_ov015_02194452);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gWeaponMenuLabel_ov015_02194452);
             break;
         case 28:
-            func_020294cc(&scene->textMenu_2c4_, gShieldMenuLabel_ov015_02194459);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gShieldMenuLabel_ov015_02194459);
             break;
         case 22:
-            func_020294cc(&scene->textMenu_2c4_, gHelmetMenuLabel_ov015_0219445e);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gHelmetMenuLabel_ov015_0219445e);
             break;
         case 29:
-            func_020294cc(&scene->textMenu_2c4_, gExtendedMotionMenuLabel_ov015_02194463);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gExtendedMotionMenuLabel_ov015_02194463);
             break;
         case 30:
-            func_020294cc(&scene->textMenu_2c4_, gEventMotionMenuLabel_ov015_02194470);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gEventMotionMenuLabel_ov015_02194470);
             break;
         case 31:
-            func_020294cc(&scene->textMenu_2c4_, gSkillMotionMenuLabel_ov015_0219447f);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gSkillMotionMenuLabel_ov015_0219447f);
             break;
         case 16:
-            func_020294cc(&scene->textMenu_2c4_, gBuildMenuLabel_ov015_0219448e);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gBuildMenuLabel_ov015_0219448e);
             break;
         case 11:
-            func_020294cc(&scene->textMenu_2c4_, gEventMenuLabel_ov015_02194496);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gEventMenuLabel_ov015_02194496);
             break;
         case 12:
-            func_020294cc(&scene->textMenu_2c4_, gVillagerMenuLabel_ov015_0219449e);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gVillagerMenuLabel_ov015_0219449e);
             break;
         case 33:
-            func_020294cc(&scene->textMenu_2c4_, gNPCMotionMenuLabel_ov015_021944a9);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gNPCMotionMenuLabel_ov015_021944a9);
             break;
         case 32:
-            func_020294cc(&scene->textMenu_2c4_, gGestureMotionMenuLabel_ov015_021944b6);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gGestureMotionMenuLabel_ov015_021944b6);
             break;
         case 13:
-            func_020294cc(&scene->textMenu_2c4_, gEventCameraMenuLabel_ov015_021944c5);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gEventCameraMenuLabel_ov015_021944c5);
             break;
         case 14:
-            func_020294cc(&scene->textMenu_2c4_, gSkillCameraMenuLabel_ov015_021944d4);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gSkillCameraMenuLabel_ov015_021944d4);
             break;
         case 34:
 #if defined(jpn)
-            func_020294cc(&scene->textMenu_2c4_, gPlayerOperationMenuLabel_ov015_jpn_021950a5);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gPlayerOperationMenuLabel_ov015_jpn_021950a5);
 #else
-            func_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
 #endif
             break;
         case 35:
-            func_020294cc(&scene->textMenu_2c4_, gOptionMenuLabel_ov015_021944e3);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gOptionMenuLabel_ov015_021944e3);
             break;
         case 36:
 #if defined(jpn)
-            func_020294cc(&scene->textMenu_2c4_, gCharacterOperationMenuLabel_ov015_jpn_021950c3);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gCharacterOperationMenuLabel_ov015_jpn_021950c3);
 #else
-            func_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, data_ov015_021942a2);
 #endif
             break;
         case 38:
-            func_020294cc(&scene->textMenu_2c4_, gInfoMenuLabel_ov015_021944ec);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gInfoMenuLabel_ov015_021944ec);
             break;
         case 39:
-            func_020294cc(&scene->textMenu_2c4_, gMoveMenuLabel_ov015_021944f3);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gMoveMenuLabel_ov015_021944f3);
             break;
         case 40:
-            func_020294cc(&scene->textMenu_2c4_, gPresetMenuLabel_ov015_021944fa);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gPresetMenuLabel_ov015_021944fa);
             break;
         case 37:
             if (scene->pSelectedModel_34_ != 0) {
                 sprintf(title, gBracketedMenuTitleFormat_ov015_02194503, scene->pSelectedModel_34_->pName_c_);
             }
-            func_020294cc(&scene->textMenu_2c4_, title);
+            SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, title);
             break;
         }
 
@@ -324,9 +324,9 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
             if (i == 0) {
                 InitTextMenuEntry_0202949c((char*)scene->pMenuEntries_344_);
 #if defined(jpn)
-                func_020294cc(scene->pMenuEntries_344_, gNoEntriesText_ov015_jpn_021950f0);
+                SetTextMenuEntryText_020294cc(scene->pMenuEntries_344_, gNoEntriesText_ov015_jpn_021950f0);
 #else
-                func_020294cc(scene->pMenuEntries_344_, GetGameString((eGameString)(1000)));
+                SetTextMenuEntryText_020294cc(scene->pMenuEntries_344_, GetGameString((eGameString)(1000)));
 #endif
                 AddTextMenuEntry_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)scene->pMenuEntries_344_);
                 i = 1;
@@ -334,7 +334,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                 struct Struct_ov015_02192700_4* modelNode = scene->pFirstModelNode_2c_;
                 for (i = 0; modelNode != 0; i++) {
                     InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[i]);
-                    func_020294cc(&scene->pMenuEntries_344_[i], inline_ov015_02192700(modelNode->pModel_0_));
+                    SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], inline_ov015_02192700(modelNode->pModel_0_));
                     AddTextMenuEntry_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);
                     modelNode = modelNode->pNext_4_;
                 }
@@ -344,7 +344,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
             for (; i < scene->menuTables_3c_.presetCount_c_; i++) {
                 struct Struct_ov015_0218bb14* preset = func_ov015_0218bb14(&scene->menuTables_3c_, i);
                 InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[i]);
-                func_020294cc(&scene->pMenuEntries_344_[i], preset->pName_0_);
+                SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], preset->pName_0_);
                 AddTextMenuEntry_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);
             }
         } else {
@@ -368,22 +368,22 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                     if (monsterData != 0) {
                         __clear(monsterText, 0x100);
                         sprintf(monsterText, gMonsterEntryFormat_ov015_02194508, monsterData->pModelName_4_ + 1, monsterData->pName_0_);
-                        func_020294cc(&scene->pMenuEntries_344_[i], monsterText);
+                        SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], monsterText);
                     } else if ((unsigned short)menuEntry->entryId_8_ == 0) {
-                        func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
+                        SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                     } else {
-                        func_020294cc(&scene->pMenuEntries_344_[i], gNoDataText_ov015_0219450f);
+                        SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], gNoDataText_ov015_0219450f);
                     }
                 } else if (func_ov015_02190d08(scene) != 0) {
                     struct Struct_ov002_0215a658* item = FindItemData_020dedd0((ItemTable_0201099c_10*)scene->itemTable_4c_, menuEntry->entryId_8_);
                     if (item != 0) {
                         if (item->pName_4_ != 0) {
-                            func_020294cc(&scene->pMenuEntries_344_[i], item->pName_4_);
+                            SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], item->pName_4_);
                         } else {
-                            func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
+                            SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                         }
                     } else {
-                        func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
+                        SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                     }
                 } else if (scene->menuPage_1a4_ == 38) {
                     unsigned char isChecked;
@@ -413,9 +413,9 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                         sprintf(infoText, gUncheckedMenuItemPrefix_ov015_0219451b);
                     }
                     strcat(infoText, menuEntry->pLabel_0_);
-                    func_020294cc(&scene->pMenuEntries_344_[i], infoText);
+                    SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], infoText);
                 } else {
-                    func_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
+                    SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], menuEntry->pLabel_0_);
                 }
                 AddTextMenuEntry_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);
                 i++;
@@ -431,7 +431,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
         struct Struct_ov015_02192700_7* countedPackage;
         struct Struct_ov015_02192700_7* animationPackage;
 
-        func_020294cc(&scene->textMenu_2c4_, gMotionMenuLabel_ov015_0219451f);
+        SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gMotionMenuLabel_ov015_0219451f);
         i = 0;
         for (countedPackage = func_ov015_0218f344(scene->pCurrentModel_30_); countedPackage != 0; countedPackage = countedPackage->pNext_28_) {
             struct BCFG* countedBCFG = (struct BCFG*)countedPackage->bcfgData_4_;
@@ -450,7 +450,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                     const char* animationName = (const char*)bcfg->GetAnimationRecord(j);
                     if (animationName != 0) {
                         InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[entryIndex]);
-                        func_020294cc(&scene->pMenuEntries_344_[entryIndex], animationName);
+                        SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[entryIndex], animationName);
                         AddTextMenuEntry_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[entryIndex++]);
                     }
                 }

@@ -4,7 +4,7 @@ extern unsigned short* gDownloadPlayState_ov031_02290d14;
 extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
-extern "C" void func_ov031_02238a88(int);
+extern "C" void StartChildDownloadOrDropChild_ov031_02238a88(int);
 #if defined(jpn)
 extern "C" void func_ov027_021dcd5c(void* arg0);
 #else
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_02238b60(void) {
             ResetBattleSceneDeferredCalls_ov025_021dcd5c((void*)(int)var0);
 #endif
         } else {
-            func_ov031_02238a88(var0);
+            StartChildDownloadOrDropChild_ov031_02238a88(var0);
         }
     next:
         var0++;

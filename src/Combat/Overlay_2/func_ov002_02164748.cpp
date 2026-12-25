@@ -31,7 +31,7 @@ extern "C" void func_02083834(struct Struct_ov002_02164748_3 *arg0, int arg1);
 extern "C" int GetHeldItemCount_02083994(struct Struct_ov002_02164748_4 *memberData, int itemId);
 extern "C" void AddItemToBag_020a095c(struct Struct_ov002_02164748_5 *bag, int itemId, int count);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void func_ov002_0215bba8(char *arg0);
+extern "C" void RefreshMenuWindowText_ov002_0215bba8(char *menu);
 extern "C" void RemoveItemFromHolder_ov002_0215a7b4(char *menu, int holderIndex, short itemId, int heldItemIndex, int isConsumableOnly);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -56,7 +56,7 @@ extern "C" ARM void UpdateTargetItemListWindow_ov002_02164748(char *menu) {
         SetTextWindowPalette_0205deb4((struct Struct_ov002_02155960_2 *) (menu + RG(0x2c8 + 0xc00, 0xe20)), RG(0xd, 0xe), 0);
         ConfigureMenuCursors_ov002_02161cf0(menu);
         *(int *) (menu + RG(0x1000 + 0xbc8, 0x1a90)) = 1;
-        func_ov002_0215bba8(menu);
+        RefreshMenuWindowText_ov002_0215bba8(menu);
         *(int *) (menu + RG(0x1000 + 0xbc0, 0x1a88)) += 1;
     } else if (step == 1) {
         *(unsigned int *) (menu + RG(0x2000 + 0x47c, 0x22ac)) |= 4;

@@ -49,7 +49,7 @@ struct TextWindowManager_0205d2bc;
 struct TextWindowManager_0205d048;
 
 extern "C" char *GetMessageWindow_020421a0();
-extern "C" void func_020466c8(Struct_020466c8 *arg0, int arg1);
+extern "C" void SetMessageCanvasWindow_020466c8(Struct_020466c8 *messageWindow, int canvasWindow);
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
@@ -69,7 +69,7 @@ extern "C" void DestroyAccoladeDisplay_ov023_021eb26c(void *display);
 
 // USA: DestroyFieldMenu_ov002_021556fc
 extern "C" ARM void DestroyFieldMenu_ov002_021556fc(char *menu) {
-    func_020466c8((Struct_020466c8 *) GetMessageWindow_020421a0(), 0);
+    SetMessageCanvasWindow_020466c8((Struct_020466c8 *) GetMessageWindow_020421a0(), 0);
     unsigned char *party = (unsigned char *) GetParty_02010828(GameState::GetInstance());
     for (int i = 0; i < party[0xf7c]; i++) {
         SendPartyMemberHeldItems_ov017_021cff8c((party + i)[0xf78], 0);

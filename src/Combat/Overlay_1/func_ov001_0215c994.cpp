@@ -5,7 +5,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" float GetScriptValueAsFloat_ov017_021d6110(void* value);
 extern "C" const char* GetScriptValueAsString_ov017_021d612c(void* value);
 extern "C" int GetEventActorState_ov001_0215ab20(int actorIndex);
-extern "C" void func_ov001_0215a364(void* arg0, Struct_ov001_02158efc arg1, int arg2, int arg3, const char* arg4);
+extern "C" void QueueActorMoveCommand_ov001_0215a364(void* actorState, Struct_ov001_02158efc destination, int duration, int heightMode, const char* endAnimationName);
 
 // USA: func_ov001_0215c994
 extern "C" ARM int func_ov001_0215c994(void* arg0, int arg1) {
@@ -30,6 +30,6 @@ extern "C" ARM int func_ov001_0215c994(void* arg0, int arg1) {
     if (var4 == 0) {
         return 0;
     }
-    func_ov001_0215a364(var4, var2, var3, 1, var0);
+    QueueActorMoveCommand_ov001_0215a364(var4, var2, var3, 1, var0);
     return 1;
 }

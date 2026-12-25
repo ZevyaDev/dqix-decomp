@@ -38,7 +38,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
-extern "C" void func_ov017_02192594(unsigned char* arg0);
+extern "C" void ClearPartyBattleIds_ov017_02192594(unsigned char* gameResources);
 extern "C" void* func_0205e854(Struct_0205e854* arg0);
 
 struct Struct_ov017_021af2f8 {
@@ -98,7 +98,7 @@ extern "C" ARM unsigned char WaitForJoinReply_ov017_021af2f8(Struct_ov017_021af2
             SetFlags00((GameResources*)gameResources, 2);
             StopLocalWireless_0202b0f4(wireless);
             ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
-            func_ov017_02192594((unsigned char*)gameResources);
+            ClearPartyBattleIds_ov017_02192594((unsigned char*)gameResources);
             func_0205e854(packetQueue);
             ClearFlags00((GameResources*)gameResources, 0x40);
             task->isFinished_1_ = 1;
@@ -111,7 +111,7 @@ extern "C" ARM unsigned char WaitForJoinReply_ov017_021af2f8(Struct_ov017_021af2
         SetFlags00((GameResources*)gameResources, 2);
         StopLocalWireless_0202b0f4(wireless);
         ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
-        func_ov017_02192594((unsigned char*)gameResources);
+        ClearPartyBattleIds_ov017_02192594((unsigned char*)gameResources);
         func_0205e854(packetQueue);
         ClearFlags00((GameResources*)gameResources, 0x40);
         task->isFinished_1_ = 1;

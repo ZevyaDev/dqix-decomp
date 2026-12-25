@@ -23,7 +23,7 @@ extern "C" void StopCombatantSidestep_02049ae4(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" int func_020494a0(unsigned char*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
-extern "C" void func_020494c0(Struct_02048f64_2*);
+extern "C" void FaceTargetOrNearestOpponent_020494c0(Struct_02048f64_2*);
 extern "C" int GetDistanceToSegment_02031468(Vector3i*, Vector3i*, Vector3i*, Vector3i*);
 extern "C" Struct_02107850 data_02107850;
 namespace ClipAlias0204956c { extern "C" Struct_02107850 data_02107850; }
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
             battleState->sidestepSpeed_50_ = 0xc00 / (animationFrameCount * 17);
         }
         object3D->MaybeSetRegularAnimation(gSidestepAnimationName_020f01a4, 1);
-        func_020494c0(reinterpret_cast<Struct_02048f64_2*>(combatant));
+        FaceTargetOrNearestOpponent_020494c0(reinterpret_cast<Struct_02048f64_2*>(combatant));
         return;
     }
     int targetIndex = func_020494a0(combatantBytes);
@@ -150,7 +150,7 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
         } else {
             object3D->StopCurrentAnimation();
             object3D->MaybeSetRegularAnimation(gSidestepAnimationName_020f01a4, 1);
-            func_020494c0(reinterpret_cast<Struct_02048f64_2*>(combatant));
+            FaceTargetOrNearestOpponent_020494c0(reinterpret_cast<Struct_02048f64_2*>(combatant));
         }
     } else if (object3D->activeAnimationRecord_ && strcmp(object3D->activeAnimationRecord_->name, gSidestepAnimationName_020f01a4)) {
         StopCombatantSidestep_02049ae4(combatantBytes);

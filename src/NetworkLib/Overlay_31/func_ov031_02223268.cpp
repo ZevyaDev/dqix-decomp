@@ -18,7 +18,7 @@ extern unsigned char data_ov031_02248924[][2];
 extern "C" OAMEntry_ov031_02223268_2* GetSpriteOAMEntry_ov031_0223baa0(OAMAllocation_ov031_022269d8* sprite, int entryIndex);
 extern "C" void CopySpriteOAMEntries_ov031_0223bdb0(int isSubScreen, int spriteId, void* oamEntries);
 extern "C" ARM void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
-extern "C" ARM void func_ov031_02222eb0(void* arg0);
+extern "C" ARM void SetButtonBarY_ov031_02222eb0(void* y);
 extern "C" ARM void QueueTaskRemoval_ov031_0223e2c0(int listIndex, int task);
 
 // USA: func_ov031_02223268
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov031_02223268(int arg0) {
 			var1++;
 		} while (var1 < var0);
 	}
-	func_ov031_02222eb0((void*)0xa8);
+	SetButtonBarY_ov031_02222eb0((void*)0xa8);
 	gButtonBar_ov031_02250ba8->frameCount_14_ = 0;
 	gButtonBar_ov031_02250ba8->choice_16_ = -1;
 	if (gButtonBar_ov031_02250ba8->pPressTask_10_) {

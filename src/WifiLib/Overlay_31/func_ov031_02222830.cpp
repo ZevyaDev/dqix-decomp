@@ -1,14 +1,14 @@
 #include "NitroSDK/OverlayMD5.h"
 
-// USA: func_ov031_02222830
-extern "C" THUMB void func_ov031_02222830(void* arg0, int arg1, unsigned int arg2) {
-    char* var0 = (char*)arg0;
-    unsigned int var1 = 0;
-    if (var1 < arg2) {
+// USA: Memset_ov031_02222830
+extern "C" THUMB void Memset_ov031_02222830(void* destination, int value, unsigned int length) {
+    char* writePosition = (char*)destination;
+    unsigned int writtenCount = 0;
+    if (writtenCount < length) {
         do {
-            var1++;
-            *var0 = (char)arg1;
-            var0++;
-        } while (var1 < arg2);
+            writtenCount++;
+            *writePosition = (char)value;
+            writePosition++;
+        } while (writtenCount < length);
     }
 }

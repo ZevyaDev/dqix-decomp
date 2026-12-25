@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" ARM int func_ov031_02236474(void);
+extern "C" ARM int GetConnectionSettings_ov031_02236474(void);
 extern "C" int CloseWifiConnection_ov031_022130ac(void);
 extern "C" void* func_ov031_0221b9a4(void);
 extern "C" void RemoveWaitIndicator_ov031_02222bdc(void);
@@ -21,7 +21,7 @@ extern Struct_ov031_02290cd0_3 gConnectionTestPage_ov031_02290cd0;
 
 // USA: func_ov031_02233ce0
 extern "C" ARM void func_ov031_02233ce0(void) {
-    char* var0 = (char*)func_ov031_02236474();
+    char* var0 = (char*)GetConnectionSettings_ov031_02236474();
     if (gConnectionTestPage_ov031_02290cd0.unknown_4_ != 0) {
         if (CloseWifiConnection_ov031_022130ac() == 0) {
             return;

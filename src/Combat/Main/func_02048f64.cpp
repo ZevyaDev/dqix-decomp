@@ -30,7 +30,7 @@ struct Struct_02048e2c {
 
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 struct Struct_02048f64_2;
-extern "C" void func_020494c0(Struct_02048f64_2*);
+extern "C" void FaceTargetOrNearestOpponent_020494c0(Struct_02048f64_2*);
 struct Struct_02033b58;
 extern "C" void SetMotionKeepingAnimation_02033b58(Struct_02033b58*, unsigned char);
 struct Struct_02033b68;
@@ -119,7 +119,7 @@ extern "C" ARM void MoveCombatantAlongPath_02048f64(Struct_02048e2c* combatant) 
         progressStep = remainingStep;
         if (IsCombatantOnBattlefield_02049ee8((unsigned char*)combatant)) {
             if (combatant->motion_be_ != 0) {
-                func_020494c0((Struct_02048f64_2*)combatant);
+                FaceTargetOrNearestOpponent_020494c0((Struct_02048f64_2*)combatant);
             }
             SetMotionKeepingAnimation_02033b58((Struct_02033b58*)combatant, 0);
             isTurning = 0;
@@ -152,7 +152,7 @@ extern "C" ARM void MoveCombatantAlongPath_02048f64(Struct_02048e2c* combatant) 
         if (IsCombatantOnBattlefield_02049ee8((unsigned char*)combatant) && combatant->motion_be_ == 1) {
             SetMotion_02033b88((Struct_02010604*)combatant, 0);
         }
-        func_020494c0((Struct_02048f64_2*)combatant);
+        FaceTargetOrNearestOpponent_020494c0((Struct_02048f64_2*)combatant);
         isTurning = 0;
     }
 

@@ -7,7 +7,7 @@ struct Struct_ov017_021c12fc;
 
 extern "C" void func_ov017_021c1350(struct Struct_ov017_021c12fc* arg0, unsigned char arg1, unsigned char arg2);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_ov017_021c12b0(unsigned char arg0);
+extern "C" void SendVoiceOfVocationState_ov017_021c12b0(unsigned char isMenuOpen);
 
 #if defined(jpn)
 #define NODE_OFFSET 0x3930
@@ -27,5 +27,5 @@ extern "C" ARM void QueueAbbeyTask_ov017_021c12fc(char* gameResources, unsigned 
     AppendToQueue_020469b4(*(Queue_0201bdac_2**)(gameResources + LIST_OFFSET), *(QueueNode_0201bdac**)(gameResources + NODE_OFFSET));
     if (isOpenedByPartyMember == 0) return;
     if (isPacketSkipped != 0) return;
-    func_ov017_021c12b0(1);
+    SendVoiceOfVocationState_ov017_021c12b0(1);
 }

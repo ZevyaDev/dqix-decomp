@@ -42,7 +42,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern "C" void WaitForVBlank_020c9820(void);
 extern "C" void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay);
-extern "C" void func_02027974(void* arg0, int arg1, void* arg2);
+extern "C" void WriteFloorMapScreen_02027974(void* subScreenDisplay, int mapAdjacencyData, void* floorMapScreen);
 #if defined(jpn)
 extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int loadTaskId, SafeAllocator* allocator);
 #else
@@ -229,7 +229,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
             strcpy(subScreenDisplay->backgroundImageName_548_, data_020ef649);
             subScreenDisplay->mapScale_38_ = 0x2000;
             subScreenDisplay->floorMapScreen_6c_ = allocator->Allocate(0x800);
-            func_02027974(subScreenDisplay, (int)((ActiveGrottoClass*)inline_02021f88_3(inline_02021f88_2(zone)))->floorMap_.pMapAdjacencyData, subScreenDisplay->floorMapScreen_6c_);
+            WriteFloorMapScreen_02027974(subScreenDisplay, (int)((ActiveGrottoClass*)inline_02021f88_3(inline_02021f88_2(zone)))->floorMap_.pMapAdjacencyData, subScreenDisplay->floorMapScreen_6c_);
             subScreenDisplay->mapOffsetX_18_ = -1;
             subScreenDisplay->mapOffsetY_1c_ = -1;
             Struct_02021f88* group = (Struct_02021f88*)allocator->Allocate(0x14);

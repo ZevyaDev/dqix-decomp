@@ -8,7 +8,7 @@ enum { Enum_020a696c_10118 = 0x2786, Enum_020a696c_10124 = 0x278c, Enum_020a696c
 
 extern "C" void* GetZone3D_02012fe4(GameState* arg0);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
-extern "C" void func_020a6aa4(Vector3i* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3iComponents_020a6aa4(Vector3i* vec, int x, int y, int z);
 
 // USA: func_020a696c
 extern "C" ARM void func_020a696c(void* arg0, int arg1, int arg2) {
@@ -29,7 +29,7 @@ extern "C" ARM void func_020a696c(void* arg0, int arg1, int arg2) {
                     Vector3i var5;
                     int var6 = 0x170c;
                     *(unsigned short*)var2 = var6;
-                    func_020a6aa4(&var5, -0x7000, var6 >> 3, 0x5e66);
+                    SetVector3iComponents_020a6aa4(&var5, -0x7000, var6 >> 3, 0x5e66);
                     *reinterpret_cast<Vector3i*>((char*)var2 + 0x10) = var5;
                     var3[0x7] = 1;
                     break;

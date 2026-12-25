@@ -8,7 +8,7 @@ struct Struct_ov031_0224e6e0 {
 
 extern Struct_ov031_0224e6e0 gAOSSWirelessState_ov031_0224f620;
 extern "C" int StopAccessPointWireless_ov031_0220cce4();
-extern "C" int func_ov031_0221ef80();
+extern "C" int RequestAOSSWirelessIdle_ov031_0221ef80();
 
 // USA: func_ov031_0221f190
 extern "C" THUMB int func_ov031_0221f190() {
@@ -22,7 +22,7 @@ extern "C" THUMB int func_ov031_0221f190() {
         SetIRQInterruptState(var0);
         return 1;
     }
-    if (func_ov031_0221ef80() == 1) {
+    if (RequestAOSSWirelessIdle_ov031_0221ef80() == 1) {
         gAOSSWirelessState_ov031_0224f620.unknown_18_ = 2;
         SetIRQInterruptState(var0);
         return 1;

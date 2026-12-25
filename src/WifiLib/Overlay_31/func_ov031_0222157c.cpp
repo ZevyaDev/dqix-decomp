@@ -12,14 +12,14 @@ extern "C" const unsigned int data_ov031_02246510[256];
 #define Td2 data_ov031_02246110
 #define Td3 data_ov031_02246510
 
-extern "C" int func_ov031_022212c4(unsigned int *arg0, const unsigned char *arg1, int arg2);
+extern "C" int GenerateEncryptionRoundKeys_ov031_022212c4(unsigned int *roundKeys, const unsigned char *cipherKey, int keyBitCount);
 
 // USA: func_ov031_0222157c (rijndaelKeySetupDec)
 extern "C" THUMB int func_ov031_0222157c(unsigned int *arg0, const unsigned char *arg1, int arg2) {
     int var0, var1, var2;
     unsigned int var3;
 
-    var0 = func_ov031_022212c4(arg0, arg1, arg2);
+    var0 = GenerateEncryptionRoundKeys_ov031_022212c4(arg0, arg1, arg2);
     for (var1 = 0, var2 = 4*var0; var1 < var2; var1 += 4, var2 -= 4) {
         var3 = arg0[var1    ]; arg0[var1    ] = arg0[var2    ]; arg0[var2    ] = var3;
         var3 = arg0[var1 + 1]; arg0[var1 + 1] = arg0[var2 + 1]; arg0[var2 + 1] = var3;

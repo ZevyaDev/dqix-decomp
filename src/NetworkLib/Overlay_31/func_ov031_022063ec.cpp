@@ -18,7 +18,7 @@ struct Struct_ov031_02206368_2 {
     Struct_ov031_02206368* pSendWorker_68_;
 };
 
-extern "C" ARM int func_ov031_022063ec(Struct_ov031_02206368_2* arg0);
+extern "C" ARM int GetFreeSendBufferLength_ov031_022063ec(Struct_ov031_02206368_2* socket);
 
 // USA: func_ov031_02206368
 extern "C" ARM int func_ov031_02206368(Struct_ov031_02206368_2* arg0, int arg1, int arg2, int* arg3, int arg4) {
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov031_02206368(Struct_ov031_02206368_2* arg0, int arg1, 
     int var2;
     int var3 = arg4 & 1;
     for (;;) {
-        var2 = func_ov031_022063ec(arg0);
+        var2 = GetFreeSendBufferLength_ov031_022063ec(arg0);
         if (var2 >= arg2) {
             *arg3 = var0->unknown_100_;
             if (var2 >= arg1) {

@@ -1,4 +1,4 @@
-// USA: func_ov009_02184ca4
+// USA: CopyCompanionCreationMenuToVRAM_ov009_02184ca4
 #include <globaldefs.h>
 #include "Resource/CharacterCreationUI.h"
 #include "Graphics/BGLayer.h"
@@ -19,44 +19,44 @@ extern "C" void func_ov023_021d9e60(char*);
 extern "C" void func_ov023_021da1dc(unsigned char*);
 #endif
 
-extern "C" ARM void func_ov009_02184ca4(unsigned char* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
+extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
 #if defined(jpn)
-    BuildCompanionCreationStepBG_ov009_02184e58(arg0);
+    BuildCompanionCreationStepBG_ov009_02184e58(menu);
 #else
-    BuildCompanionCreationStepBG_ov009_02184e58(arg0);
+    BuildCompanionCreationStepBG_ov009_02184e58(menu);
 #endif
-    signed char var1 = var0->step_c58_;
-    if (var1 == 0 || var1 == 12)
+    signed char step = companionCreationMenu->step_c58_;
+    if (step == 0 || step == 12)
         return;
-    if (var0->flags_d9c_ & 0x80)
+    if (companionCreationMenu->flags_d9c_ & 0x80)
         return;
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&var0->windowManagers_1f8_[0]);
-    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&var0->windowManagers_1f8_[1]);
-    if (var0->flags_d9c_ & 0x1000) {
-        ((BGLayer*)(&var0->bgLayers_158_[0]))->UploadIndexBuffer((const void*)(0));
-        var0->flags_d9c_ &= ~0x1000;
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&companionCreationMenu->windowManagers_1f8_[0]);
+    CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)&companionCreationMenu->windowManagers_1f8_[1]);
+    if (companionCreationMenu->flags_d9c_ & 0x1000) {
+        ((BGLayer*)(&companionCreationMenu->bgLayers_158_[0]))->UploadIndexBuffer((const void*)(0));
+        companionCreationMenu->flags_d9c_ &= ~0x1000;
     }
-    if (var0->flags_d9c_ & 0x2000) {
-        ((BGLayer*)(&var0->bgLayers_158_[3]))->UploadIndexBuffer((const void*)(0));
+    if (companionCreationMenu->flags_d9c_ & 0x2000) {
+        ((BGLayer*)(&companionCreationMenu->bgLayers_158_[3]))->UploadIndexBuffer((const void*)(0));
 #if defined(jpn)
-        if (var0->step_c58_ == 8 || var0->step_c58_ == 9)
+        if (companionCreationMenu->step_c58_ == 8 || companionCreationMenu->step_c58_ == 9)
 #else
-        signed char var2 = var1 - 8;
-        if ((unsigned char)var2 <= 1)
+        signed char stepsAfterName = step - 8;
+        if ((unsigned char)stepsAfterName <= 1)
 #endif
-            ((BGLayer*)(&var0->bgLayers_158_[2]))->UploadIndexBuffer((const void*)(0));
-        var0->flags_d9c_ &= ~0x2000;
+            ((BGLayer*)(&companionCreationMenu->bgLayers_158_[2]))->UploadIndexBuffer((const void*)(0));
+        companionCreationMenu->flags_d9c_ &= ~0x2000;
     }
 #if defined(jpn)
-    func_ov023_021d9a6c((char*)arg0);
-    func_ov023_021d9d34((char*)arg0);
-    func_ov023_021d9e60((char*)arg0);
-    func_ov023_021da1dc(arg0);
+    func_ov023_021d9a6c((char*)menu);
+    func_ov023_021d9d34((char*)menu);
+    func_ov023_021d9e60((char*)menu);
+    func_ov023_021da1dc(menu);
 #else
-    func_ov023_021d9a6c((char*)arg0);
-    func_ov023_021d9d34((char*)arg0);
-    func_ov023_021d9e60((char*)arg0);
-    func_ov023_021da1dc(arg0);
+    func_ov023_021d9a6c((char*)menu);
+    func_ov023_021d9d34((char*)menu);
+    func_ov023_021d9e60((char*)menu);
+    func_ov023_021da1dc(menu);
 #endif
 }

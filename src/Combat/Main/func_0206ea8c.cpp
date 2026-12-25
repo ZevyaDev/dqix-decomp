@@ -1,25 +1,25 @@
 #include <globaldefs.h>
 
-// USA: func_0206ea8c
-extern "C" ARM int func_0206ea8c(unsigned char* arg0, unsigned char arg1, int arg2, int arg3) {
-    struct Struct_0206ea8c { unsigned char unknown_0_[0x41b]; unsigned char unknown_41b_[2][0x20]; };
-    short var0;
-    short var1;
-    unsigned short var2;
-    struct Struct_0206ea8c* var3;
-    int var4;
-    var1 = arg1 & 1;
-    var0 = arg2 >> 3;
-    var2 = (arg2 & 7) ^ 7;
-    var3 = (struct Struct_0206ea8c*)arg0;
-    if (arg3 != 0) {
-        var4 = 0;
-        var4 = var3->unknown_41b_[var1][var0] | (1 << var2) - var4;
-        var3->unknown_41b_[var1][var0] = var4;
+// USA: SetBMDJEntryVisibilityBit_0206ea8c
+extern "C" ARM int SetBMDJEntryVisibilityBit_0206ea8c(unsigned char* flagManager, unsigned char bmdjId, int bitIndex, int isSet) {
+    struct Struct_0206ea8c { unsigned char unknown_0_[0x41b]; unsigned char entryVisibilityBits_41b_[2][0x20]; };
+    short byteIndex;
+    short tableIndex;
+    unsigned short bitShift;
+    struct Struct_0206ea8c* flagManagerView;
+    int flagByte;
+    tableIndex = bmdjId & 1;
+    byteIndex = bitIndex >> 3;
+    bitShift = (bitIndex & 7) ^ 7;
+    flagManagerView = (struct Struct_0206ea8c*)flagManager;
+    if (isSet != 0) {
+        flagByte = 0;
+        flagByte = flagManagerView->entryVisibilityBits_41b_[tableIndex][byteIndex] | (1 << bitShift) - flagByte;
+        flagManagerView->entryVisibilityBits_41b_[tableIndex][byteIndex] = flagByte;
     } else {
-        var4 = var3->unknown_41b_[var1][var0];
-        var4 &= ~(1 << var2);
-        var3->unknown_41b_[var1][var0] = var4;
+        flagByte = flagManagerView->entryVisibilityBits_41b_[tableIndex][byteIndex];
+        flagByte &= ~(1 << bitShift);
+        flagManagerView->entryVisibilityBits_41b_[tableIndex][byteIndex] = flagByte;
     }
-    return var4;
+    return flagByte;
 }

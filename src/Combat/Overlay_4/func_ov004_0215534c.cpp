@@ -32,21 +32,21 @@ struct MenuGrid_ov004_02153e20 {
 
 struct Struct_ov004_0215534c_2 {
     int unknown_0_;
-    int unknown_4_;
+    int pName_4_;
     int unknown_8_;
-    unsigned int unknown_c_;
+    unsigned int obtainedFlagNumberBits_c_;
 };
 
 struct Struct_ov004_0215534c_3 {
-    Struct_ov004_0215534c_3* unknown_0_;
-    Struct_ov004_0215534c_2* unknown_4_;
+    Struct_ov004_0215534c_3* pNext_0_;
+    Struct_ov004_0215534c_2* pItemData_4_;
 };
 
 struct Struct_ov004_0215534c_4 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x13];
-    int unknown_20_;
+    int pText_20_;
 };
 
 class Struct_ov004_0215534c {
@@ -80,72 +80,72 @@ extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int menu, int id, short 
 extern "C" int func_ov004_021552b8(void* arg0);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
-// USA: func_ov004_0215534c
-extern "C" ARM int func_ov004_0215534c(void* arg0) {
-    void* var0;
-    short var1;
-    MenuGrid_ov004_02153e20* var2;
-    short var3;
-    Struct_ov004_0215534c* var4;
-    Struct_ov004_0215534c_3** var5;
-    Struct_ov004_0215534c_3* var6;
-    unsigned char* var7;
-    short var8;
-    short var9;
-    int var10;
-    Struct_ov004_0215534c_4* var11;
+// USA: ShowItemListPage_ov004_0215534c
+extern "C" ARM int ShowItemListPage_ov004_0215534c(void* menu) {
+    void* objectList;
+    short page;
+    MenuGrid_ov004_02153e20* grid;
+    short pageCount;
+    Struct_ov004_0215534c* sortListObject;
+    Struct_ov004_0215534c_3** sortList;
+    Struct_ov004_0215534c_3* entry;
+    unsigned char* flagManager;
+    short entryIndex;
+    short i;
+    int textLabelId;
+    Struct_ov004_0215534c_4* textLabel;
 
-    var0 = GetMenuObjectList_ov011_021849c8(arg0);
-    var2 = (MenuGrid_ov004_02153e20*)FindMenuObjectById_ov023_021f6880(var0, 0x2c);
-    if (!var2) return 0;
-    if (func_ov023_021f6f10(var2) != 7) return 0;
-    var1 = var2->page_5c_;
-    var3 = var2->pageCount_5e_;
-    var4 = (Struct_ov004_0215534c*)FindMenuObjectById_ov023_021f6880(var0, 0x39);
-    if (!var4) return 0;
-    if (func_ov023_021f6f10(var4) != 0x12) return 0;
-    var5 = var4->inline_ov004_0215534c_60();
-    if (!var5) return 0;
-    var6 = *var5;
-    if (!var6) return 0;
-    var7 = (unsigned char*)func_0205ec34();
+    objectList = GetMenuObjectList_ov011_021849c8(menu);
+    grid = (MenuGrid_ov004_02153e20*)FindMenuObjectById_ov023_021f6880(objectList, 0x2c);
+    if (!grid) return 0;
+    if (func_ov023_021f6f10(grid) != 7) return 0;
+    page = grid->page_5c_;
+    pageCount = grid->pageCount_5e_;
+    sortListObject = (Struct_ov004_0215534c*)FindMenuObjectById_ov023_021f6880(objectList, 0x39);
+    if (!sortListObject) return 0;
+    if (func_ov023_021f6f10(sortListObject) != 0x12) return 0;
+    sortList = sortListObject->inline_ov004_0215534c_60();
+    if (!sortList) return 0;
+    entry = *sortList;
+    if (!entry) return 0;
+    flagManager = (unsigned char*)func_0205ec34();
 
-    short var12 = var1 * 16;
-    var8 = 0;
-    while (var6) {
-        if (var8 == var12) break;
-        var8++;
-        var6 = var6->unknown_0_;
+    short firstEntryIndex = page * 16;
+    entryIndex = 0;
+    while (entry) {
+        if (entryIndex == firstEntryIndex) break;
+        entryIndex++;
+        entry = entry->pNext_0_;
     }
 
-    for (var9 = 0; var9 < 16; var9++) {
-        var10 = var9 + 0x1a;
-        var11 = (Struct_ov004_0215534c_4*)FindMenuObjectById_ov023_021f6880(var0, var10);
-        if (var11 && func_ov023_021f6f10(var11) == 8) {
-            var11->unknown_20_ = 0;
-            var11->unknown_c_ &= ~8;
-            if (!var6) {
-                SetMenuGridCell_ov023_021f9b30(var2, 0, (unsigned short)(var9 >> 1), (unsigned short)(var9 & 1));
-                var11->unknown_c_ |= 8;
+    for (i = 0; i < 16; i++) {
+        textLabelId = i + 0x1a;
+        textLabel = (Struct_ov004_0215534c_4*)FindMenuObjectById_ov023_021f6880(objectList, textLabelId);
+        if (textLabel && func_ov023_021f6f10(textLabel) == 8) {
+            textLabel->pText_20_ = 0;
+            textLabel->flags_c_ &= ~8;
+            if (!entry) {
+                SetMenuGridCell_ov023_021f9b30(grid, 0, (unsigned short)(i >> 1), (unsigned short)(i & 1));
+                textLabel->flags_c_ |= 8;
             } else {
-                SetMenuGridCell_ov023_021f9b30(var2, (unsigned short)var10, (unsigned short)(var9 >> 1), (unsigned short)(var9 & 1));
-                Struct_ov004_0215534c_2* var13 = var6->unknown_4_;
-                if (var13) {
-                    int var14 = (unsigned short)((var13->unknown_c_ << 9) >> 21);
-                    if (var14 > 0) {
-                        if (func_0206dfb0((int)var7, var7 + 0x8c, var14 + 0x76 + 0xc00)) {
-                            var11->unknown_20_ = var13->unknown_4_;
+                SetMenuGridCell_ov023_021f9b30(grid, (unsigned short)textLabelId, (unsigned short)(i >> 1), (unsigned short)(i & 1));
+                Struct_ov004_0215534c_2* itemData = entry->pItemData_4_;
+                if (itemData) {
+                    int obtainedFlagNumber = (unsigned short)((itemData->obtainedFlagNumberBits_c_ << 9) >> 21);
+                    if (obtainedFlagNumber > 0) {
+                        if (func_0206dfb0((int)flagManager, flagManager + 0x8c, obtainedFlagNumber + 0x76 + 0xc00)) {
+                            textLabel->pText_20_ = itemData->pName_4_;
                         }
                     }
                 }
-                var6 = var6->unknown_0_;
+                entry = entry->pNext_0_;
             }
         }
     }
 
-    SetMenuGridCursorWrapped_ov023_021f9da0(var2, 1);
-    MoveMenuGridCursorToFilledCell_ov023_021f9d14(var2, arg0);
-    SetMenuWindowPageNumbers_ov023_021f6630((int)arg0, 3, var1, var3);
-    func_ov004_021552b8(arg0);
+    SetMenuGridCursorWrapped_ov023_021f9da0(grid, 1);
+    MoveMenuGridCursorToFilledCell_ov023_021f9d14(grid, menu);
+    SetMenuWindowPageNumbers_ov023_021f6630((int)menu, 3, page, pageCount);
+    func_ov004_021552b8(menu);
     return 0;
 }

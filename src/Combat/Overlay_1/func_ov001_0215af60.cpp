@@ -5,12 +5,12 @@ extern "C" void SetScriptRefFloat_ov017_021d6148(Struct_ov001_0215af34* value, u
 typedef void (*Type_ov001_0215af34)(Struct_ov001_0215af34*, float);
 
 extern "C" float GetScriptValueAsFloat_ov017_021d6110(void*);
-extern "C" double func_02008dcc(double);
+extern "C" double ComputeCosine_02008dcc(double);
 
 // USA: func_ov001_0215af60
 extern "C" ARM int func_ov001_0215af60(void* arg0) {
     float var0 = GetScriptValueAsFloat_ov017_021d6110(arg0);
-    float var1 = (float)func_02008dcc((double)(var0));
+    float var1 = (float)ComputeCosine_02008dcc((double)(var0));
     ((Type_ov001_0215af34)SetScriptRefFloat_ov017_021d6148)((Struct_ov001_0215af34*)((char*)arg0 + 0x8), var1);
     return 1;
 }

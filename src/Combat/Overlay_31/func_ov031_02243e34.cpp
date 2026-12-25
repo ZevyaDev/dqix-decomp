@@ -52,13 +52,13 @@ extern "C" void StartAccountRequest_ov031_022125c8();
 extern "C" int UpdateAccountRequest_ov031_0221268c();
 extern "C" void CloseNetworkConnection_ov031_022120f8();
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
-extern "C" int func_ov031_0221244c(void*, void*);
+extern "C" int GetServerDateTime_ov031_0221244c(void*, void*);
 extern "C" int IsDateTimeBefore_ov017_021b2090(Struct_ov004_021589e8, Struct_ov004_021589e8);
-extern "C" void func_ov031_02212784();
+extern "C" void CancelAccountRequest_ov031_02212784();
 extern "C" void EndWirelessSessionWithError_ov031_02245478(Struct_02245528*);
 
 #if defined(jpn)
-extern "C" void func_ov031_02211c50(int);
+extern "C" void SelectAccountServer_ov031_02211c50(int);
 extern unsigned char data_ov031_0224a1b4[];
 #endif
 
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
     switch (var0[0x35]) {
     case 0:
 #if defined(jpn)
-        func_ov031_02211c50(2);
+        SelectAccountServer_ov031_02211c50(2);
 #endif
         var0[0x35] = 4;
         break;
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
     case 6: {
         Struct_ov031_02243e34 var3;
         Struct_ov031_02243e34_2 var4;
-        if (func_ov031_0221244c(&var3, &var4)) {
+        if (GetServerDateTime_ov031_0221244c(&var3, &var4)) {
             var3.unknown_0_ += 2000;
 #if defined(jpn)
             var4.unknown_0_ += 9;
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
         break;
     }
     case 7:
-        func_ov031_02212784();
+        CancelAccountRequest_ov031_02212784();
         var0[0x35] = 5;
         break;
     case 8:

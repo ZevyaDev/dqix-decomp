@@ -3,8 +3,8 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_ov031_0224f620_3 {
-    int unknown_0_, unknown_4_, unknown_8_, unknown_c_;
-    unsigned char* unknown_10_;
+    int unknown_0_, searchFlags_4_, unknown_8_, unknown_c_;
+    unsigned char* pAccessPointAddress_10_;
     unsigned char* pSSID_14_;
     int state_18_;
 };
@@ -16,29 +16,29 @@ extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[];
 extern unsigned char data_ov031_02245fb8[];
 
 extern "C" int StartOrStopAccessPointSearch_ov031_0220cdd4(int, int, int);
-extern "C" int func_ov031_0221ef80(void);
+extern "C" int RequestAOSSWirelessIdle_ov031_0221ef80(void);
 
-// USA: func_ov031_0221f02c
-extern "C" THUMB int func_ov031_0221f02c(const unsigned char* arg0, const unsigned char* arg1, int arg2,
-                                         int arg3) {
-    int var0 = DisableIRQInterrupts();
-    int var1;
-    gAOSSWirelessState_ov031_0224f620.unknown_4_ = arg3;
-    if (arg0 != NULL) {
-        for (var1 = 0; var1 < 6; var1++) {
-            data_ov031_0224f648[var1] = *arg0++;
+// USA: StartAOSSAccessPointSearch_ov031_0221f02c
+extern "C" THUMB int StartAOSSAccessPointSearch_ov031_0221f02c(const unsigned char* accessPointAddress, const unsigned char* ssid, int ssidLength,
+                                         int searchFlags) {
+    int priorState = DisableIRQInterrupts();
+    int i;
+    gAOSSWirelessState_ov031_0224f620.searchFlags_4_ = searchFlags;
+    if (accessPointAddress != NULL) {
+        for (i = 0; i < 6; i++) {
+            data_ov031_0224f648[i] = *accessPointAddress++;
         }
-        gAOSSWirelessState_ov031_0224f620.unknown_10_ = data_ov031_0224f648;
+        gAOSSWirelessState_ov031_0224f620.pAccessPointAddress_10_ = data_ov031_0224f648;
     } else {
         VectorizedMemset(data_ov031_0224f648, 0xff, 6);
-        gAOSSWirelessState_ov031_0224f620.unknown_10_ = gDefaultAccessPointAddress_ov031_02245fb0;
+        gAOSSWirelessState_ov031_0224f620.pAccessPointAddress_10_ = gDefaultAccessPointAddress_ov031_02245fb0;
     }
-    if (arg1 != NULL && arg2 > 0 && arg2 <= 0x20) {
-        for (var1 = 0; var1 < arg2; var1++) {
-            data_ov031_0224f650[var1] = *arg1++;
+    if (ssid != NULL && ssidLength > 0 && ssidLength <= 0x20) {
+        for (i = 0; i < ssidLength; i++) {
+            data_ov031_0224f650[i] = *ssid++;
         }
-        for (; var1 < 0x20; var1++) {
-            data_ov031_0224f650[var1] = 0;
+        for (; i < 0x20; i++) {
+            data_ov031_0224f650[i] = 0;
         }
         gAOSSWirelessState_ov031_0224f620.pSSID_14_ = data_ov031_0224f650;
     } else {
@@ -46,17 +46,17 @@ extern "C" THUMB int func_ov031_0221f02c(const unsigned char* arg0, const unsign
         gAOSSWirelessState_ov031_0224f620.pSSID_14_ = data_ov031_02245fb8;
     }
     if (gAOSSWirelessState_ov031_0224f620.state_18_ == 3) {
-        if (StartOrStopAccessPointSearch_ov031_0220cdd4((int)gAOSSWirelessState_ov031_0224f620.unknown_10_, (int)gAOSSWirelessState_ov031_0224f620.pSSID_14_,
-                                        gAOSSWirelessState_ov031_0224f620.unknown_4_) == 3) {
+        if (StartOrStopAccessPointSearch_ov031_0220cdd4((int)gAOSSWirelessState_ov031_0224f620.pAccessPointAddress_10_, (int)gAOSSWirelessState_ov031_0224f620.pSSID_14_,
+                                        gAOSSWirelessState_ov031_0224f620.searchFlags_4_) == 3) {
             gAOSSWirelessState_ov031_0224f620.state_18_ = 6;
-            SetIRQInterruptState(var0);
+            SetIRQInterruptState(priorState);
             return 1;
         }
-    } else if (func_ov031_0221ef80() == 1) {
+    } else if (RequestAOSSWirelessIdle_ov031_0221ef80() == 1) {
         gAOSSWirelessState_ov031_0224f620.state_18_ = 6;
-        SetIRQInterruptState(var0);
+        SetIRQInterruptState(priorState);
         return 1;
     }
-    SetIRQInterruptState(var0);
+    SetIRQInterruptState(priorState);
     return 0;
 }

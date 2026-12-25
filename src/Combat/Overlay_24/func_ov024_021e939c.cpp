@@ -11,39 +11,39 @@ struct Struct_ov024_021dbaf4_4 {
     int pBattle_10_;
 };
 
-// USA: func_ov024_021e939c
-extern "C" ARM int func_ov024_021e939c(struct Struct_ov024_021dbaf4_4* arg0, int arg1, int arg2, int arg3) {
-    GameObject* var0 = GetCombatantByID(arg0->pBattle_10_, arg1);
-    if (var0 == NULL) {
+// USA: SelectPoisonMessage_ov024_021e939c
+extern "C" ARM int SelectPoisonMessage_ov024_021e939c(struct Struct_ov024_021dbaf4_4* actionRunner, int targetIndex, int isEnvenom, int isApplied) {
+    GameObject* target = GetCombatantByID(actionRunner->pBattle_10_, targetIndex);
+    if (target == NULL) {
         return 0;
     }
-    int var1 = IsEnvenomated_02088514((struct Struct_02088514*)var0->currentStats_);
-    int var2 = IsPoisoned_020885b4((struct Struct_020885b4*)var0->currentStats_);
-    if (arg2 != 0) {
-        if (arg3 != 0) {
-            return var1 != 0 ? 0x10c : 0x10a;
+    int isAlreadyEnvenomated = IsEnvenomated_02088514((struct Struct_02088514*)target->currentStats_);
+    int isAlreadyPoisoned = IsPoisoned_020885b4((struct Struct_020885b4*)target->currentStats_);
+    if (isEnvenom != 0) {
+        if (isApplied != 0) {
+            return isAlreadyEnvenomated != 0 ? 0x10c : 0x10a;
         }
-        if (var1 != 0) {
+        if (isAlreadyEnvenomated != 0) {
             return 0x10b;
         }
         #if defined(jpn)
         return 0x1b;
 #else
-        return SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x26d, 0x1b);
+        return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, 0x26d, 0x1b);
 #endif
     }
-    if (arg3 != 0) {
-        return var2 != 0 ? 0x53 : 0x3f;
+    if (isApplied != 0) {
+        return isAlreadyPoisoned != 0 ? 0x53 : 0x3f;
     }
-    if (var1 != 0) {
+    if (isAlreadyEnvenomated != 0) {
         return 0x10b;
     }
-    if (var2 != 0) {
+    if (isAlreadyPoisoned != 0) {
         return 0x52;
     }
     #if defined(jpn)
         return 0x1b;
 #else
-        return SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x26d, 0x1b);
+        return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, 0x26d, 0x1b);
 #endif
 }

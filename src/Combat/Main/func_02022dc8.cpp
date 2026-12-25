@@ -49,7 +49,7 @@ struct Struct_020214f0;
 extern Struct_020fdcb0_3 gPartyStatsCache_020fdcb0[4];
 extern Struct_020fdc60_3 gPartyMemberPanels_020fdc60[4];
 extern "C" void func_0201f9b8(Struct_020fdcb0_3*);
-extern "C" void func_0201f9e8(Struct_020fdc60_3*);
+extern "C" void ResetPartyMemberPanel_0201f9e8(Struct_020fdc60_3*);
 extern "C" unsigned short GetLevel_0202053c(void*);
 extern "C" GlobalFlags_02012de8* func_020d6c00(void);
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
@@ -71,7 +71,7 @@ extern "C" ARM void UpdateSubScreenDisplay_02022dc8(Struct_02020554* subScreenDi
     }
     int partyCount = subScreenDisplay->partyCount_75c_;
     if (partyCount) {
-        for (int i = partyCount; i < 4; ++i) func_0201f9e8(&gPartyMemberPanels_020fdc60[i]);
+        for (int i = partyCount; i < 4; ++i) ResetPartyMemberPanel_0201f9e8(&gPartyMemberPanels_020fdc60[i]);
     }
     for (int i = 0; i < subScreenDisplay->partyCount_75c_; ++i) {
         int memberIndex = subScreenDisplay->partyOrder_758_[i];

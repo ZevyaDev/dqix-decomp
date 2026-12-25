@@ -72,7 +72,7 @@ extern "C" int UpdateViewerCameraControl_ov015_021925a8(Struct_ov015_02190acc* s
 extern "C" int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu);
 extern "C" void func_ov015_02191af0(Struct_ov015_02190acc* arg0, int arg1);
 extern "C" void func_ov015_02191ba0(Struct_ov015_02190acc* arg0, int arg1);
-extern "C" void func_ov015_02191c70(Struct_ov015_02190acc* arg0, int arg1);
+extern "C" void LoadViewerPreset_ov015_02191c70(Struct_ov015_02190acc* scene, int presetIndex);
 extern "C" Struct_ov015_0218b828_3* FindViewerMenuEntry_ov015_02193160(Struct_ov015_02190acc* scene, int menuPage, int* entryIndex);
 extern "C" void PushViewerMenuPage_ov015_021931b4(Struct_ov015_02190d7c* scene, int menuPage);
 extern "C" int PopViewerMenuPage_ov015_021931cc(Struct_ov015_02190d7c_2* scene);
@@ -107,7 +107,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
             func_ov015_02191ba0(arg0, var0);
             return;
         case 40:
-            func_ov015_02191c70(arg0, var0);
+            LoadViewerPreset_ov015_02191c70(arg0, var0);
             return;
         default:
         {

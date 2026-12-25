@@ -12,7 +12,7 @@ struct Struct_ov023_021e81f4 {
 
 struct Struct_ov023_021e802c;
 extern "C" void func_ov023_021e8cc0(struct Struct_ov023_021e802c* arg0);
-extern "C" void func_ov023_021e8cdc(void* arg0);
+extern "C" void BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(void* panel);
 
 // USA: func_ov023_021e81f4
 // JPN: func_ov023_021e83a0
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov023_021e81f4(void* arg0) {
     );
 
     memset(var0->unknown_5d8_, 0, var1);
-    func_ov023_021e8cdc(arg0);
+    BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(arg0);
     SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->unknown_78_)), 0xd, ((int)(var0->unknown_5d8_)),
 #if defined(jpn)
                               1

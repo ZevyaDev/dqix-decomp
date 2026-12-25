@@ -3,12 +3,9 @@
 #include "std_library_functions.h"
 #include "NitroSDK/Cache.h"
 
-#if defined(jpn)
-#define func_020429d4 func_02042e94
-#endif
 
 #if defined(jpn)
-extern "C" int func_020429d4(void);
+extern "C" int GetMessageWindowStagingBuffer_020429d4(void);
 
 typedef unsigned char Type_02029088[4];
 typedef Type_02029088 Type_01ff8b48_18[8];
@@ -20,7 +17,7 @@ typedef Type_02029088_2 Type_02029088_3[8];
 extern "C" ARM void FlushScreenBitmap_02029088() {
     if (glyphBitmapContext.pBitmap_0_ == NULL) return;
 #if defined(jpn)
-    unsigned char* tileRowBuffer = reinterpret_cast<unsigned char*>(func_020429d4());
+    unsigned char* tileRowBuffer = reinterpret_cast<unsigned char*>(GetMessageWindowStagingBuffer_020429d4());
     unsigned char* bitmap = static_cast<unsigned char*>(glyphBitmapContext.pBitmap_0_);
     unsigned char* destination;
     const unsigned char* source;

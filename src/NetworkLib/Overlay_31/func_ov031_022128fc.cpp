@@ -7,7 +7,7 @@ extern "C" int func_ov031_022119b0(int*);
 extern "C" void SetNetworkError_ov031_02211b08(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
 extern "C" void* func_ov031_02212790(void*, int);
-extern "C" void* func_ov031_022127a8(void*);
+extern "C" void* FreeDownloadMemory_ov031_022127a8(void*);
 extern "C" void func_ov031_022127c0(int, int, int);
 extern "C" int func_ov031_0221aae4(int, int, char*, int);
 typedef void* (*Type_ov031_022128fc)(unsigned int, unsigned int);
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov031_022128fc() {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }
-            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)func_ov031_02212790, (Type_ov031_022128fc_2)func_ov031_022127a8, var0, var1, data_ov031_0224e5c0->unknown_8_, data_ov031_0224e5c0->unknown_28_, (void*)func_ov031_022127c0)) {
+            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)func_ov031_02212790, (Type_ov031_022128fc_2)FreeDownloadMemory_ov031_022127a8, var0, var1, data_ov031_0224e5c0->unknown_8_, data_ov031_0224e5c0->unknown_28_, (void*)func_ov031_022127c0)) {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }

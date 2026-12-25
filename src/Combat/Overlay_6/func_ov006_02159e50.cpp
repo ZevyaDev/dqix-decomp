@@ -35,25 +35,25 @@ extern "C" void CloseYesNoWindow_020e25e8(YesNoWindow_020e25e8* yesNoWindow);
 
 extern "C" char gSoundEffectManager_02108760[];
 
-// USA: func_ov006_02159e50
-extern "C" ARM signed char func_ov006_02159e50(KrakPotMenu_ov006_02157a60* arg0) {
-    signed char var0 = 0;
-    arg0->blinkTimer_42c_ = 0;
-    arg0->pCursorTextId_44_ = &arg0->yesNoTextId_36c_;
-    if (IsKrakPotConfirmPressed_ov006_02158a28(arg0) || g_keyManager.TestKeysPressed(0x200)) {
+// USA: UpdateKrakPotYesNoChoice_ov006_02159e50
+extern "C" ARM signed char UpdateKrakPotYesNoChoice_ov006_02159e50(KrakPotMenu_ov006_02157a60* menu) {
+    signed char choice = 0;
+    menu->blinkTimer_42c_ = 0;
+    menu->pCursorTextId_44_ = &menu->yesNoTextId_36c_;
+    if (IsKrakPotConfirmPressed_ov006_02158a28(menu) || g_keyManager.TestKeysPressed(0x200)) {
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-        var0 = -1;
-        if (arg0->yesNoTextId_36c_ == 0x22)
-            var0 = 1;
-    } else if (IsKrakPotCancelPressed_ov006_02158b78(arg0)) {
-        var0 = -1;
+        choice = -1;
+        if (menu->yesNoTextId_36c_ == 0x22)
+            choice = 1;
+    } else if (IsKrakPotCancelPressed_ov006_02158b78(menu)) {
+        choice = -1;
     }
-    if (var0 != 0) {
-        CloseMenuLayoutWindow_0207fdcc(arg0->unknown_14_, arg0->activeWindowId_36e_);
-        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);
-        arg0->pCursorTextId_44_ = 0;
+    if (choice != 0) {
+        CloseMenuLayoutWindow_0207fdcc(menu->unknown_14_, menu->activeWindowId_36e_);
+        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)menu->unknown_9c_);
+        menu->pCursorTextId_44_ = 0;
     }
-    if (arg0->unknown_18_ != 0 && var0 != 0)
-        CloseYesNoWindow_020e25e8(arg0->unknown_18_);
-    return var0;
+    if (menu->unknown_18_ != 0 && choice != 0)
+        CloseYesNoWindow_020e25e8(menu->unknown_18_);
+    return choice;
 }

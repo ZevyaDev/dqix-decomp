@@ -4,14 +4,14 @@ extern "C" int func_ov031_022089f4(int arg0, int arg1, int arg2, unsigned short 
 
 extern unsigned short gSSLCipherSuites_ov031_022496fc[2];
 
-// USA: func_ov031_02208a40
-extern "C" ARM int func_ov031_02208a40(int arg0, int arg1, int arg2) {
-    unsigned int var0 = 0;
+// USA: ChooseSSLCipherSuite_ov031_02208a40
+extern "C" ARM int ChooseSSLCipherSuite_ov031_02208a40(int offeredSuites, int offeredSuiteCount, int suiteCodeSize) {
+    unsigned int i = 0;
     do {
-        if (func_ov031_022089f4(arg0, arg1, arg2, gSSLCipherSuites_ov031_022496fc[var0]) != 0) {
-            return gSSLCipherSuites_ov031_022496fc[var0];
+        if (func_ov031_022089f4(offeredSuites, offeredSuiteCount, suiteCodeSize, gSSLCipherSuites_ov031_022496fc[i]) != 0) {
+            return gSSLCipherSuites_ov031_022496fc[i];
         }
-        var0++;
-    } while (var0 < 2);
+        i++;
+    } while (i < 2);
     return 0;
 }

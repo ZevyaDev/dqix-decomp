@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021d8c30_11 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
-    unsigned char unknown_14_;
+    unsigned int action_0_;
+    unsigned int entryKind_4_;
+    unsigned int listOrder_8_;
+    unsigned int entryIndex_c_;
+    unsigned int resultIndex_10_;
+    unsigned char isReplay_14_;
 };
 
-extern "C" void func_ov025_021dcd28(struct Struct_ov025_021d8c30_11* arg0, struct Struct_ov025_021d8c30_11* arg1);
+extern "C" void CopyDeferredActionResultCall_ov025_021dcd28(struct Struct_ov025_021d8c30_11* destination, struct Struct_ov025_021d8c30_11* source);
 
 #if defined(jpn)
 #define SLOT_COUNT 0x70f0
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov025_021dcde8(unsigned char* arg0, struct Struct_ov025
     if (*(unsigned char*)(arg0 + SLOT_COUNT) >= 5) {
         return;
     }
-    func_ov025_021dcd28((struct Struct_ov025_021d8c30_11*)(arg0 + SLOT_DATA + *(unsigned char*)(arg0 + SLOT_COUNT) * 0x1c), arg1);
+    CopyDeferredActionResultCall_ov025_021dcd28((struct Struct_ov025_021d8c30_11*)(arg0 + SLOT_DATA + *(unsigned char*)(arg0 + SLOT_COUNT) * 0x1c), arg1);
     *(unsigned short*)(arg0 + *(unsigned char*)(arg0 + SLOT_COUNT) * 0x1c + SLOT_BASE + SLOT_FIELD(0x20)) = 0;
     *(unsigned short*)(arg0 + *(unsigned char*)(arg0 + SLOT_COUNT) * 0x1c + SLOT_BASE + SLOT_FIELD(0x22)) = 0;
     if (*(unsigned char*)(arg0 + SLOT_COUNT) != 0) {

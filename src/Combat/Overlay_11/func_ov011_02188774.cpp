@@ -22,7 +22,7 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
-extern "C" ARM void* func_ov011_02185ce0(void* arg0);
+extern "C" ARM void* ConstructSpriteSetMenuObject_ov011_02185ce0(void* menuObject);
 extern "C" ARM int func_ov023_021fa760(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 
 struct MenuObjectList_ov004_0215c30c;
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov011_02188774(struct Struct_ov011_02188774* arg0) {
     if (var7 == 0) return 0;
 
     struct Struct_ov011_02188774_2 var8;
-    func_ov011_02185ce0(&var8);
+    ConstructSpriteSetMenuObject_ov011_02185ce0(&var8);
     memcpy(var7, &var8, sizeof(Struct_ov011_02188774_2));
 
     if (func_ov023_021fa760(var7, var5, var0, var1, var2, var3, var4) == 0) {

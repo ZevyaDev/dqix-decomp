@@ -59,7 +59,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2 *queue, QueueNode_0201bd
 extern "C" void SetQuestState_0206e164(void *flagManager, int questId, int state);
 struct QuestManager_0205faf4_7;
 extern "C" void *FindAcceptedQuest_02096134(QuestManager_0205faf4_7 *questManager, int questId);
-extern "C" void func_0206eb64(unsigned char *arg0, int arg1, int arg2);
+extern "C" void SetScriptFlag_0206eb64(unsigned char *flagManager, int scriptFlagIndex, int isSet);
 extern "C" void func_ov017_021c1a98(void *arg0, int arg1);
 extern "C" void LearnSkillEntry_02083acc(unsigned char*, int);
 extern "C" void LearnSpell_02083b60(unsigned char*, int);
@@ -94,7 +94,7 @@ struct Struct_02061c04_10 {
     signed char targetPlayerIndex_c_;
     float dayTimer_10_;
 };
-extern "C" void func_ov017_021cd6d8(Struct_02061c04_10 *arg0);
+extern "C" void SendEventRequest_ov017_021cd6d8(Struct_02061c04_10 *eventRequest);
 extern "C" void ShakeCamera_0202ea10(unsigned char*, int, int);
 extern "C" void func_0202ea3c(unsigned char*);
 struct Struct_0202ea20;
@@ -114,7 +114,7 @@ extern "C" void * func_020d3d78(unsigned char*, int);
 extern "C" void QueueNPCCompanionLoad_ov017_021913d0(void *gameResources, int npcCompanionKind);
 struct Struct_02061c04_13 { unsigned char unknown_0_0_ : 3; unsigned char unknown_0_3_ : 5; };
 extern int data_02108844;
-extern "C" void func_ov017_0218b664(char*);
+extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char*);
 extern "C" void func_ov017_021d0860(int, int, int);
 extern "C" void func_ov017_02198f70(void*, int);
 extern "C" void QueueRealmOfTheMightyMenuTask_ov017_0219c520(void);
@@ -212,7 +212,7 @@ extern "C" void * ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
 extern "C" void * ResetGrottoPopupTask_ov017_021beba4(char*);
 struct Zone3D_02019508_3;
 extern "C" void * FindBMDJEntry_02019508(Zone3D_02019508_3*, int, int);
-extern "C" void func_0206ea8c(void *arg0, unsigned char arg1, short arg2, int arg3);
+extern "C" void SetBMDJEntryVisibilityBit_0206ea8c(void *flagManager, unsigned char bmdjId, short bitIndex, int isSet);
 struct BMDJEntry_02013380;
 extern "C" void SetBMDJEntryVisible_02013380(BMDJEntry_02013380*, int, int);
 extern "C" void DisableInputForDuration_020e1154(void *durationMs);
@@ -234,7 +234,7 @@ extern "C" void *GetActiveZones_02027ca4(void);
 struct ActiveZone_02028bac;
 extern "C" void * GetActiveZoneByIndex_02028bac(ActiveZone_02028bac*, int);
 extern "C" void DespawnFieldMonster_ov017_021a23b0(void *gameResources, unsigned short fieldMonsterId);
-extern "C" void func_ov017_021c9544(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SendFieldMonsterDespawn_ov017_021c9544(int zoneId, int slotIndex, int monsterId, int targetObjectIndex);
 extern "C" int GetLocalWirelessState_0202ba00(int *wireless);
 extern "C" void AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded);
 extern "C" void SetStoryProgress_02010810(char*, int);
@@ -491,12 +491,12 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             if (!GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4 *)var49)) {
                 if (action->unknown_4_ < 0x400)
                     SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_4_, 1);
-                func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
+                SetScriptFlag_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
             } else {
-                func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
+                SetScriptFlag_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
             }
         } else {
-            func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
+            SetScriptFlag_0206eb64((unsigned char *)flagManager, action->unknown_4_, 1);
         }
         return 1;
     }
@@ -508,13 +508,13 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
                 if (!(var51 != 0 && ((struct Struct_02061c04_32 *)var51)->unknown_1_2_ == 1) &&
                     action->unknown_4_ < 0x400)
                     SendFlagManagerChange_ov017_021d0924(0, 0, action->unknown_4_, 0);
-                func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 0);
+                SetScriptFlag_0206eb64((unsigned char *)flagManager, action->unknown_4_, 0);
             } else {
                 if (var51 != 0 && ((struct Struct_02061c04_32 *)var51)->unknown_1_2_ == 1)
-                    func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 0);
+                    SetScriptFlag_0206eb64((unsigned char *)flagManager, action->unknown_4_, 0);
             }
         } else {
-            func_0206eb64((unsigned char *)flagManager, action->unknown_4_, 0);
+            SetScriptFlag_0206eb64((unsigned char *)flagManager, action->unknown_4_, 0);
         }
         return 1;
     }
@@ -729,8 +729,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             return 0;
         void *var86 = FindBMDJEntry_02019508((Zone3D_02019508_3*)var85, action->unknown_2_, action->unknown_4_);
         if (!var86) {
-            func_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)(action->unknown_4_ + 0x80), 1);
-            func_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)action->unknown_4_, 0);
+            SetBMDJEntryVisibilityBit_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)(action->unknown_4_ + 0x80), 1);
+            SetBMDJEntryVisibilityBit_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)action->unknown_4_, 0);
             return 1;
         }
         SetBMDJEntryVisible_02013380((BMDJEntry_02013380*)var86, action->unknown_2_, 0);
@@ -742,8 +742,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             return 0;
         void *var88 = FindBMDJEntry_02019508((Zone3D_02019508_3*)var87, action->unknown_2_, action->unknown_4_);
         if (!var88) {
-            func_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)(action->unknown_4_ + 0x80), 0);
-            func_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)action->unknown_4_, 1);
+            SetBMDJEntryVisibilityBit_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)(action->unknown_4_ + 0x80), 0);
+            SetBMDJEntryVisibilityBit_0206ea8c(flagManager, (unsigned char)action->unknown_2_, (short)action->unknown_4_, 1);
             return 1;
         }
         SetBMDJEntryVisible_02013380((BMDJEntry_02013380*)var88, action->unknown_2_, 1);
@@ -835,7 +835,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var9.unknown_8_ = 1;
         var9.doneFlagOffset_6_ = -1;
         var9.dayTimer_10_ = var92->GetDayTimer();
-        func_ov017_021cd6d8(&var9);
+        SendEventRequest_ov017_021cd6d8(&var9);
         return 1;
     }
     case 0xa4: {
@@ -1211,7 +1211,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
                     DespawnFieldMonster_ov017_021a23b0(var164, var171);
                     short var172 = *(short *)((char *)var170 + 2);
                     unsigned short var173 = *(unsigned short *)var167;
-                    func_ov017_021c9544(var173, var169, var172, -1);
+                    SendFieldMonsterDespawn_ov017_021c9544(var173, var169, var172, -1);
                 }
             }
         }
@@ -1245,7 +1245,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         int var182 = *((unsigned char *)var181 + 0x100d);
         if (var182 <= 1)
             return 1;
-        func_ov017_0218b664((char*)var180);
+        ResetTriggerAreaReplies_ov017_0218b664((char*)var180);
         GameState::GetInstance();
         signed char var183 = *((signed char *)var180 + REGION_VALUE(0x4196, 0x4446));
         func_ov017_021d0860(4, 0, var183);

@@ -1,4 +1,4 @@
-// USA: func_ov006_0215fcf0
+// USA: ShowKrakPotSortOrder_ov006_0215fcf0
 #include <globaldefs.h>
 
 struct MenuLayout_02081164;
@@ -23,15 +23,15 @@ struct Struct_ov006_0215fcf0 {
     unsigned char sortOrder_386_;
 };
 
-extern "C" ARM void func_ov006_0215fcf0(Struct_ov006_0215fcf0* arg0) {
-    void* var0 = arg0->pMenuLayout_14_;
-    int var1 = (short)(arg0->sortOrder_386_ + 0x29);
-    SetMenuLayoutTextStringId_0208103c(var0, 0x5a, var1);
+extern "C" ARM void ShowKrakPotSortOrder_ov006_0215fcf0(Struct_ov006_0215fcf0* menu) {
+    void* menuLayout = menu->pMenuLayout_14_;
+    int stringId = (short)(menu->sortOrder_386_ + 0x29);
+    SetMenuLayoutTextStringId_0208103c(menuLayout, 0x5a, stringId);
 #if !defined(jpn)
-    SetMenuLayoutTextAlignment_02080798(var0, 0x5a, 1);
+    SetMenuLayoutTextAlignment_02080798(menuLayout, 0x5a, 1);
 #endif
-    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 0xf, 1);
-    OpenMenuLayoutWindow_020813ec(var0, 0xf);
-    SetMenuLayoutWindowPalette_02080c68(var0, 0xf, 2);
-    ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)var0, 0xf);
+    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)menuLayout, 0xf, 1);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 0xf);
+    SetMenuLayoutWindowPalette_02080c68(menuLayout, 0xf, 2);
+    ShowMenuLayoutWindow_02080c20((MenuLayout_0207fdcc_2*)menuLayout, 0xf);
 }

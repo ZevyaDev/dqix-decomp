@@ -13,8 +13,8 @@ extern "C" int StartOrStopAccessPointSearch_ov031_0220cdd4(int accessPointAddres
 extern "C" int DisconnectFromAccessPoint_ov031_0220d214(void);
 extern "C" void func_ov031_0221ecc8(void);
 
-// USA: func_ov031_0221ef80
-extern "C" THUMB int func_ov031_0221ef80(void) {
+// USA: RequestAOSSWirelessIdle_ov031_0221ef80
+extern "C" THUMB int RequestAOSSWirelessIdle_ov031_0221ef80(void) {
     switch (gAOSSWirelessState_ov031_0224f620.state_18_) {
     case 5:
         if (StartOrStopAccessPointSearch_ov031_0220cdd4(0, 0, 0) == 3) goto success;

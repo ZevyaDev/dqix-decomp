@@ -54,7 +54,7 @@ extern "C" ARM int GetCollisionTriangles_02017d90(Zone3D* zone, int blockIndex, 
         Vector3i origin;
         Matrix3x3 rotationMatrix;
         localBox.upperCorner_0_ = object->position_;
-        func_020130a8(&origin, originX, 0, originZ);
+        SetVector3iComponents_020130a8(&origin, originX, 0, originZ);
         Vector3fix_Subtract(&localBox.upperCorner_0_, &origin, &localBox.upperCorner_0_);
         int angle = -(rotation - 25735);
         int cosine = (int)(4096.0f * (ConvertInt64ToFloat_0200c700(ComputeFixedPointCosine_020c32f8(angle)) / 4294967296.0f));

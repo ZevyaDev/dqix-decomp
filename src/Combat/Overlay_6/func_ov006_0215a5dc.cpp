@@ -18,8 +18,8 @@ struct KrakPotMenu_ov006_02157a60 {
     unsigned char quantity_38b_;
 };
 
-// USA: func_ov006_0215a5dc
-extern "C" ARM void func_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* arg0) {
-    func_ov006_021571b8(arg0->unknown_10_, arg0->quantity_38b_);
-    func_ov006_021571cc(arg0->unknown_10_);
+// USA: UpdateKrakPotNeededCounts_ov006_0215a5dc
+extern "C" ARM void UpdateKrakPotNeededCounts_ov006_0215a5dc(KrakPotMenu_ov006_02157a60* menu) {
+    func_ov006_021571b8(menu->unknown_10_, menu->quantity_38b_);
+    func_ov006_021571cc(menu->unknown_10_);
 }

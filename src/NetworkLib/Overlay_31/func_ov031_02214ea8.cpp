@@ -2,7 +2,7 @@
 
 unsigned long long GetCurrentTimestamp(void);
 extern "C" unsigned long long _ll_udiv(unsigned long long arg0, unsigned int arg1, unsigned int arg2);
-extern "C" int func_ov031_02214afc(unsigned int);
+extern "C" int GetBlankSSIDChannelIndex_ov031_02214afc(unsigned int);
 extern "C" int StartNextAccessPointSearch_ov031_02214fc8(void* connectionData, int searchStep);
 extern "C" int SearchAccessPointOnChannel_ov031_022151b0(void*, void*, int, int);
 
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov031_02214ea8(char* arg0) {
 	if (*(unsigned char*)(arg0 + 0xd10) <= (unsigned char)var8) {
 		*(unsigned char*)(arg0 + 0xd15) = *(unsigned char*)(arg0 + 0xd15) + 1;
 		arg0[0xd0f] = 0;
-		arg0[0xd11] = (unsigned char)func_ov031_02214afc(*(unsigned char*)(arg0 + 0xd15));
+		arg0[0xd11] = (unsigned char)GetBlankSSIDChannelIndex_ov031_02214afc(*(unsigned char*)(arg0 + 0xd15));
 	}
 
 	if (*(signed char*)(arg0 + 0xd11) < 0) {

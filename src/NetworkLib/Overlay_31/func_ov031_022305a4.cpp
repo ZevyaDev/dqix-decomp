@@ -11,14 +11,14 @@ struct Struct_ov031_02290ca0_16 {
 };
 extern struct Struct_ov031_02290ca0_16 gConnectionSettingsPage_ov031_02290ca0;
 
-// USA: func_ov031_022305a4
-extern "C" ARM int func_ov031_022305a4(int arg0) {
-	int var0 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
-	int var1 = 0;
+// USA: GetVisibleConnectionSettingsRow_ov031_022305a4
+extern "C" ARM int GetVisibleConnectionSettingsRow_ov031_022305a4(int row) {
+	int candidateRow = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
+	int visibleRow = 0;
 	do {
-		if (var0 == arg0) return var1;
-		var1++;
-		var0++;
-	} while (var1 < 4);
+		if (candidateRow == row) return visibleRow;
+		visibleRow++;
+		candidateRow++;
+	} while (visibleRow < 4);
 	return -1;
 }

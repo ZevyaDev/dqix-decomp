@@ -3,7 +3,7 @@
 
 // USA: ResetChest_020133fc
 extern "C" ARM void ResetChest_020133fc(Struct_020133fc* chest) {
-    func_020130a8(&chest->position_0_, 0, 0, 0);
+    SetVector3iComponents_020130a8(&chest->position_0_, 0, 0, 0);
     chest->rotationY_c_ = 0;
     chest->lidAngle_e_ = 0;
     chest->stateTimer_10_ = 0;

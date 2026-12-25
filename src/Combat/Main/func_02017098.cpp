@@ -50,7 +50,7 @@ extern "C" ARM void BreakPotOrBarrel_02017098(struct Zone3D_02017098* zone, int 
         int velocityX = FIX32_MULTIPLY(fix32sin(angle), 0x80);
         int velocityY = _ffix(_fmul(4.0f, _fflt(0x80)));
         int velocityZ = FIX32_MULTIPLY(fix32cos(angle), 0x80);
-        func_020130a8(&potOrBarrel->fragmentVelocities_338_[i], velocityX, velocityY, velocityZ);
+        SetVector3iComponents_020130a8(&potOrBarrel->fragmentVelocities_338_[i], velocityX, velocityY, velocityZ);
         angle = fix32ReduceAngle0To2Pi(angle + 0x1922);
     }
 

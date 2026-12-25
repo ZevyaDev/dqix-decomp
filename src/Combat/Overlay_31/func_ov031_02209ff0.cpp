@@ -8,7 +8,7 @@ extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 extern unsigned short gSSLCipherSuites_ov031_022496fc[] __attribute__((aligned(4)));
 extern "C" unsigned int func_ov031_02207c98();
-extern "C" void func_ov031_02209cf8(void*,int);
+extern "C" void GenerateNonzeroRandomBytes_ov031_02209cf8(void*,int);
 extern "C" void func_ov031_02207aa4(Struct_ov031_02209ff0_3*,void*,unsigned short);
 extern "C" void SendTCPData_ov031_022037a8(void*,int,int,int,Struct_ov031_02209ff0*);
 extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*,int,int);
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov031_02209ff0(Struct_ov031_02209ff0* arg0) {
     unsigned int var2=func_ov031_02207c98();
     var0->unknown_34_[0]=var2>>24; var0->unknown_34_[1]=var2>>16;
     var0->unknown_34_[2]=var2>>8; var0->unknown_34_[3]=var2;
-    func_ov031_02209cf8(var0->unknown_34_+4,28);
+    GenerateNonzeroRandomBytes_ov031_02209cf8(var0->unknown_34_+4,28);
     VectorizedInvertedMemcpy(var0->unknown_34_,var1->unknown_b_,32);
     func_ov031_02207aa4(var0,arg0->unknown_1c_,arg0->unknown_18_);
     int var3;

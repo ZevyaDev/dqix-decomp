@@ -14,7 +14,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void SendPartyMemberPosition_ov017_021d2ad0(short objectIndex, int x, int y, int z, unsigned char isMoveInstant);
-extern "C" void func_ov017_021d2c34(unsigned char arg0, unsigned char arg1, unsigned char arg2);
+extern "C" void SendPartyMemberAlpha_ov017_021d2c34(unsigned char memberIndex, unsigned char alpha, unsigned char isFadeInOnMove);
 extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
@@ -66,7 +66,7 @@ extern "C" ARM void func_020a8d08(struct Struct_020a8d08_2* arg0, unsigned char 
         }
         Vector3i var4 = var1->unknown_0_.position_;
         SendPartyMemberPosition_ov017_021d2ad0(arg1, var4.x, var4.y, var4.z, 0);
-        func_ov017_021d2c34(arg1, 0x1f, 0);
+        SendPartyMemberAlpha_ov017_021d2c34(arg1, 0x1f, 0);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x402);
     } else {
         SetFacingInstantly_02033874((struct Struct_02033834*)var1, var1->targetFacing_ae_ + arg0->unknown_8_);

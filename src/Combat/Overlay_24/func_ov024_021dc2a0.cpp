@@ -11,7 +11,7 @@ extern "C" Struct_ov024_021dc2a0_8* GetNextActionTarget_ov000_0215e938(void*);
 struct Struct_ov000_0215fef0;
 extern "C" void InitActionTarget_ov000_0215fef0(Struct_ov000_0215fef0*);
 extern "C" Struct_ov024_021dc2a0_8* GetNextActionResult_ov000_0215e958(void*);
-extern "C" void func_ov000_0215fd7c(void*);
+extern "C" void ClearActionResult_ov000_0215fd7c(void*);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void*,void*,int);
 struct ActionTarget_ov000_0215767c_4;
 struct BattleAction_ov000_0215767c_5;
@@ -59,7 +59,7 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
                         if(var11){
                             Struct_ov024_021dc2a0_8* var12=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
                             if(var12){
-                                func_ov000_0215fd7c(var12);
+                                ClearActionResult_ov000_0215fd7c(var12);
                                 var12->unknown_20_=0;
                                 var12->unknown_e_=((Struct_ov024_021dc2a0_7*)var11)->unknown_188_;
                                 var12->unknown_10_=((Struct_ov024_021dc2a0_7*)var11)->unknown_18a_;

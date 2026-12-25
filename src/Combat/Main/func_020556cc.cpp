@@ -2,14 +2,14 @@
 
 struct Struct_02055660_2 {
     char unknown_0_[0x28];
-    int unknown_28_;
-    int unknown_2c_;
-    int unknown_30_;
+    int pAllocator_28_;
+    int pObject_2c_;
+    int pBeffResource_30_;
 };
 
-// USA: func_020556cc
-extern "C" ARM void func_020556cc(struct Struct_02055660_2* arg0, int arg1, int arg2, int arg3) {
-    arg0->unknown_30_ = arg1;
-    arg0->unknown_2c_ = arg2;
-    arg0->unknown_28_ = arg3;
+// USA: SetBeffEmitterResources_020556cc
+extern "C" ARM void SetBeffEmitterResources_020556cc(struct Struct_02055660_2* emitter, int beffResource, int object, int allocator) {
+    emitter->pBeffResource_30_ = beffResource;
+    emitter->pObject_2c_ = object;
+    emitter->pAllocator_28_ = allocator;
 }

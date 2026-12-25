@@ -18,7 +18,7 @@ extern "C" void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, 
 
 struct Struct_ov004_02161514_3 {
     char unknown_0_[0xc];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
 };
 extern "C" Struct_ov004_02161514_3* FindMenuObject_ov004_0215e47c(void* menu, int id);
 
@@ -43,18 +43,18 @@ public:
 extern "C" Struct_ov004_02161514_4* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
 struct Struct_ov004_02161514 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short spellId_0_;
+    unsigned short requiredLevel_2_;
 };
 struct Struct_ov004_02161514_2 {
     char unknown_0_[0x10c];
-    Struct_ov004_02161514 unknown_10c_[13][20];
-    int unknown_51c_[13];
+    Struct_ov004_02161514 listEntries_10c_[13][20];
+    int listEntryCounts_51c_[13];
 };
 
 struct Struct_ov004_021707e8_3 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char currentVocation_2_;
 #if defined(jpn)
     unsigned char unknown_3_;
     signed char pageCount_6_;
@@ -64,7 +64,7 @@ struct Struct_ov004_021707e8_3 {
     signed char pageCount_6_;
 #endif
     unsigned char category_7_;
-    unsigned char unknown_8_;
+    unsigned char vocationSlot_8_;
 #if !defined(jpn)
     unsigned char unknown_9_[2];
 #endif
@@ -87,195 +87,195 @@ extern unsigned char gSpellPageTextObjectIds_ov004_0216fde8[];
 extern unsigned char gUnlockedVocationFlags_ov004_02170838[];
 extern unsigned char data_ov004_02170820[];
 
-// JPN: func_ov004_02161514 (02161ea4)
-// USA: func_ov004_02161514
-extern "C" ARM int func_ov004_02161514(void* arg0) {
-    SpellTable_0201099c_18 var0;
-    Struct_ov004_02161514_2 var1;
-    void* var2;
-    int var3;
-    unsigned char var4;
-    int var5;
-    unsigned char* var6;
-    unsigned int var7;
-    int var8;
-    Struct_ov004_02161514* var9;
-    unsigned char var10;
+// JPN: ShowVocationSpells_ov004_02161514 (02161ea4)
+// USA: ShowVocationSpells_ov004_02161514
+extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
+    SpellTable_0201099c_18 spellTable;
+    Struct_ov004_02161514_2 block;
+    void* objectList;
+    int hasNoSpells;
+    unsigned char isGreyedOut;
+    int vocation;
+    unsigned char* memberData;
+    unsigned int level;
+    int listEntryCount;
+    Struct_ov004_02161514* listEntries;
+    unsigned char shownSpellCount;
     int var11;
-    int var12;
-    unsigned char var13;
-    int var14;
-    Struct_ov004_02161514_4* var15;
+    int clearedLabelId;
+    unsigned char titleIndex;
+    int isCurrentVocation;
+    Struct_ov004_02161514_4* textObject;
 
     data_ov004_021707e8.category_7_ = 0x65;
-    var2 = GetMenuObjectList_ov011_021849c8(arg0);
-    var3 = 0;
-    var4 = 0;
-    if (data_ov004_021707e8.unknown_2_ != data_ov004_02170854[data_ov004_021707e8.unknown_8_]) var4 = 1;
+    objectList = GetMenuObjectList_ov011_021849c8(menu);
+    hasNoSpells = 0;
+    isGreyedOut = 0;
+    if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isGreyedOut = 1;
 
 #if defined(jpn)
     if (data_ov004_021707e8.pageCount_6_ == 0) {
-        FindMenuObject_ov004_0215e47c(arg0, 3)->unknown_c_ &= ~4;
+        FindMenuObject_ov004_0215e47c(menu, 3)->flags_c_ &= ~4;
     } else {
-        FindMenuObject_ov004_0215e47c(arg0, 3)->unknown_c_ |= 4;
+        FindMenuObject_ov004_0215e47c(menu, 3)->flags_c_ |= 4;
     }
 #else
-    FindMenuObject_ov004_0215e47c(arg0, 3)->unknown_c_ |= 4;
+    FindMenuObject_ov004_0215e47c(menu, 3)->flags_c_ |= 4;
 #endif
 
-    var5 = data_ov004_02170854[data_ov004_021707e8.unknown_8_];
-    if (var5 != 1 && var5 != 4 && var5 != 7) {
-        unsigned char* var16 = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)(void*)GameState::GetInstance(), data_ov004_021707e8.memberIndex_1c_);
-        if (!var16) return 0;
-        var6 = (unsigned char*)func_02053c6c(var16);
-        if (!var6) return 0;
-        var7 = *(unsigned short*)(var6 + data_ov004_02170854[data_ov004_021707e8.unknown_8_] * 2 + 0x16c);
-        ClearSpellTable_0209a804((int*)&var0);
-        LoadSpellTable_0209a810(&var0, &var1);
-        var8 = var1.unknown_51c_[data_ov004_02170854[data_ov004_021707e8.unknown_8_]];
-        var9 = var1.unknown_10c_[data_ov004_02170854[data_ov004_021707e8.unknown_8_]];
-        var10 = 0;
+    vocation = data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_];
+    if (vocation != 1 && vocation != 4 && vocation != 7) {
+        unsigned char* member = (unsigned char*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)(void*)GameState::GetInstance(), data_ov004_021707e8.memberIndex_1c_);
+        if (!member) return 0;
+        memberData = (unsigned char*)func_02053c6c(member);
+        if (!memberData) return 0;
+        level = *(unsigned short*)(memberData + data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] * 2 + 0x16c);
+        ClearSpellTable_0209a804((int*)&spellTable);
+        LoadSpellTable_0209a810(&spellTable, &block);
+        listEntryCount = block.listEntryCounts_51c_[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]];
+        listEntries = block.listEntries_10c_[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]];
+        shownSpellCount = 0;
 
-        for (var11 = 0xc; var11 < 0x30; var11++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var11, 0x3a);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x3a);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x3a);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xc, 0x3b);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xd, 1);
+        for (var11 = 0xc; var11 < 0x30; var11++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var11, 0x3a);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x3a);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x32, 0x3a);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xc, 0x3b);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xd, 1);
         if (HasHaloObject_ov004_0215e460()) {
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, 4);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 4);
         } else {
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, data_ov004_02170854[data_ov004_021707e8.unknown_8_] + 4);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
         }
 
-        if (data_ov004_021707e8.unknown_2_ != data_ov004_02170854[data_ov004_021707e8.unknown_8_]) {
-            for (var13 = 0; var13 < 3; var13++) {
-                var15 = FindMenuObjectById_ov023_021f6880(var2, var13 + 0xc);
-                if (var15) var15->inline_ov004_02161514_44(3);
+        if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) {
+            for (titleIndex = 0; titleIndex < 3; titleIndex++) {
+                textObject = FindMenuObjectById_ov023_021f6880(objectList, titleIndex + 0xc);
+                if (textObject) textObject->inline_ov004_02161514_44(3);
             }
-            var15 = FindMenuObjectById_ov023_021f6880(var2, 0x64);
-            if (var15) var15->inline_ov004_02161514_44(3);
+            textObject = FindMenuObjectById_ov023_021f6880(objectList, 0x64);
+            if (textObject) textObject->inline_ov004_02161514_44(3);
         } else {
-            for (var13 = 0; var13 < 3; var13++) {
-                var15 = FindMenuObjectById_ov023_021f6880(var2, var13 + 0xc);
-                if (var15) var15->inline_ov004_02161514_44(0xf);
+            for (titleIndex = 0; titleIndex < 3; titleIndex++) {
+                textObject = FindMenuObjectById_ov023_021f6880(objectList, titleIndex + 0xc);
+                if (textObject) textObject->inline_ov004_02161514_44(0xf);
             }
-            var15 = FindMenuObjectById_ov023_021f6880(var2, 0x64);
-            if (var15) var15->inline_ov004_02161514_44(0xf);
+            textObject = FindMenuObjectById_ov023_021f6880(objectList, 0x64);
+            if (textObject) textObject->inline_ov004_02161514_44(0xf);
         }
 
-        for (var11 = 0; var11 < var8; var11++) {
-            unsigned short var17 = var9[var11].unknown_0_;
-            unsigned short var18 = var9[var11].unknown_2_;
-            if (var18 != 0 && var18 <= var7) {
-                int var19;
-                SetMenuTextLabelStringId_ov004_0215e49c(arg0, var10 + 0xf, var17 + 0x3f);
-                var19 = 0xf;
-                if (data_ov004_021707e8.unknown_2_ != data_ov004_02170854[data_ov004_021707e8.unknown_8_]) var19 = 3;
-                var15 = FindMenuObjectById_ov023_021f6880(var2, var10 + 0xf);
-                if (var15) var15->inline_ov004_02161514_44(var19);
-                var10++;
+        for (var11 = 0; var11 < listEntryCount; var11++) {
+            unsigned short spellId = listEntries[var11].spellId_0_;
+            unsigned short requiredLevel = listEntries[var11].requiredLevel_2_;
+            if (requiredLevel != 0 && requiredLevel <= level) {
+                int colorIndex;
+                SetMenuTextLabelStringId_ov004_0215e49c(menu, shownSpellCount + 0xf, spellId + 0x3f);
+                colorIndex = 0xf;
+                if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) colorIndex = 3;
+                textObject = FindMenuObjectById_ov023_021f6880(objectList, shownSpellCount + 0xf);
+                if (textObject) textObject->inline_ov004_02161514_44(colorIndex);
+                shownSpellCount++;
             }
         }
 
-        if (var10 == 0) {
-            var3 = 1;
-            for (var12 = 0xc; var12 < 0x30; var12++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var12, 0x3a);
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x1e1);
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x1e3);
+        if (shownSpellCount == 0) {
+            hasNoSpells = 1;
+            for (clearedLabelId = 0xc; clearedLabelId < 0x30; clearedLabelId++) SetMenuTextLabelStringId_ov004_0215e49c(menu, clearedLabelId, 0x3a);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x1e1);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x32, 0x1e3);
 #if !defined(jpn)
-            CenterMenuTextLabel_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
+            CenterMenuTextLabel_ov004_0215e574(menu, 0x31, 0xff, 0, 0);
 #endif
 #if !defined(jpn)
-            CenterMenuTextLabel_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
+            CenterMenuTextLabel_ov004_0215e574(menu, 0x32, 0xff, 0, 0);
 #endif
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xc, 0x3b);
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xd, 1);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xc, 0x3b);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xd, 1);
             if (HasHaloObject_ov004_0215e460()) {
-                SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, 4);
+                SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 4);
             } else {
-                SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, data_ov004_02170854[data_ov004_021707e8.unknown_8_] + 4);
+                SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
             }
-            var14 = 1;
-            if (data_ov004_021707e8.unknown_2_ != data_ov004_02170854[data_ov004_021707e8.unknown_8_]) var14 = 0;
-            for (int var20 = 0; var20 < 5; var20++) {
+            isCurrentVocation = 1;
+            if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isCurrentVocation = 0;
+            for (int i = 0; i < 5; i++) {
 #if defined(jpn)
-                var15 = FindMenuObjectById_ov023_021f6880(var2, data_ov004_02170568[var20]);
+                textObject = FindMenuObjectById_ov023_021f6880(objectList, data_ov004_02170568[i]);
 #else
-                var15 = FindMenuObjectById_ov023_021f6880(var2, gSpellPageTextObjectIds_ov004_0216fde8[var20]);
+                textObject = FindMenuObjectById_ov023_021f6880(objectList, gSpellPageTextObjectIds_ov004_0216fde8[i]);
 #endif
-                if (var15) {
-                    if (var14) var15->inline_ov004_02161514_44(0xf);
-                    else var15->inline_ov004_02161514_44(3);
+                if (textObject) {
+                    if (isCurrentVocation) textObject->inline_ov004_02161514_44(0xf);
+                    else textObject->inline_ov004_02161514_44(3);
                 }
             }
         }
     } else {
-        int var21;
-        var3 = 1;
-        for (var12 = 0xc; var12 < 0x30; var12++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var12, 0x3a);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x1e1);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x1e3);
+        int objectColorIndex;
+        hasNoSpells = 1;
+        for (clearedLabelId = 0xc; clearedLabelId < 0x30; clearedLabelId++) SetMenuTextLabelStringId_ov004_0215e49c(menu, clearedLabelId, 0x3a);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x1e1);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x32, 0x1e3);
 #if !defined(jpn)
-        CenterMenuTextLabel_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(menu, 0x31, 0xff, 0, 0);
 #endif
 #if !defined(jpn)
-        CenterMenuTextLabel_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(menu, 0x32, 0xff, 0, 0);
 #endif
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xc, 0x3b);
-        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xd, 1);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xc, 0x3b);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xd, 1);
         if (HasHaloObject_ov004_0215e460()) {
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, 4);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 4);
         } else {
-            SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0xe, data_ov004_02170854[data_ov004_021707e8.unknown_8_] + 4);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] + 4);
         }
-        var14 = 1;
-        if (data_ov004_021707e8.unknown_2_ != data_ov004_02170854[data_ov004_021707e8.unknown_8_]) var14 = 0;
-        for (int var22 = 0; var22 < 5; var22++) {
+        isCurrentVocation = 1;
+        if (data_ov004_021707e8.currentVocation_2_ != data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]) isCurrentVocation = 0;
+        for (int i = 0; i < 5; i++) {
 #if defined(jpn)
-            var15 = FindMenuObjectById_ov023_021f6880(var2, data_ov004_02170568[var22]);
+            textObject = FindMenuObjectById_ov023_021f6880(objectList, data_ov004_02170568[i]);
 #else
-            var15 = FindMenuObjectById_ov023_021f6880(var2, gSpellPageTextObjectIds_ov004_0216fde8[var22]);
+            textObject = FindMenuObjectById_ov023_021f6880(objectList, gSpellPageTextObjectIds_ov004_0216fde8[i]);
 #endif
-            if (var15) {
-                if (var14) var15->inline_ov004_02161514_44(0xf);
-                else var15->inline_ov004_02161514_44(3);
+            if (textObject) {
+                if (isCurrentVocation) textObject->inline_ov004_02161514_44(0xf);
+                else textObject->inline_ov004_02161514_44(3);
             }
         }
-        var21 = 0xf;
-        if (!var14) var21 = 3;
-        var15 = FindMenuObjectById_ov023_021f6880(var2, 0x64);
-        if (var15) var15->inline_ov004_02161514_44(var21);
+        objectColorIndex = 0xf;
+        if (!isCurrentVocation) objectColorIndex = 3;
+        textObject = FindMenuObjectById_ov023_021f6880(objectList, 0x64);
+        if (textObject) textObject->inline_ov004_02161514_44(objectColorIndex);
         if (data_ov004_021707e8.pageCount_6_ == 0) {
-            Struct_ov004_02161514_3* var23 = FindMenuObject_ov004_0215e47c(arg0, 3);
-            if (var23) var23->unknown_c_ &= ~4;
+            Struct_ov004_02161514_3* window = FindMenuObject_ov004_0215e47c(menu, 3);
+            if (window) window->flags_c_ &= ~4;
         }
     }
 
 #if !defined(jpn)
-    if (var3) {
-        unsigned char var24 = 0;
-        int var25;
-        for (var25 = 1; var25 < 0xd; var25++) {
-            if (gUnlockedVocationFlags_ov004_02170838[var25]) var24++;
-            if (var24 > 1) break;
+    if (hasNoSpells) {
+        unsigned char unlockedVocationCount = 0;
+        int vocationSlot;
+        for (vocationSlot = 1; vocationSlot < 0xd; vocationSlot++) {
+            if (gUnlockedVocationFlags_ov004_02170838[vocationSlot]) unlockedVocationCount++;
+            if (unlockedVocationCount > 1) break;
         }
-        if (var24 <= 1) FindMenuObject_ov004_0215e47c(arg0, 3)->unknown_c_ &= ~4;
+        if (unlockedVocationCount <= 1) FindMenuObject_ov004_0215e47c(menu, 3)->flags_c_ &= ~4;
     }
 
 #endif
 
     {
-        int var26;
+        int relativePage;
 #if defined(jpn)
-        data_ov004_021707e8.page_b_ = data_ov004_021710b0[data_ov004_02170854[data_ov004_021707e8.unknown_8_] - 1];
-        var26 = data_ov004_021707e8.page_b_ - data_ov004_021710b0[data_ov004_021707e8.unknown_2_ - 1];
+        data_ov004_021707e8.page_b_ = data_ov004_021710b0[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] - 1];
+        relativePage = data_ov004_021707e8.page_b_ - data_ov004_021710b0[data_ov004_021707e8.currentVocation_2_ - 1];
 #else
-        data_ov004_021707e8.page_b_ = data_ov004_02170820[data_ov004_02170854[data_ov004_021707e8.unknown_8_] - 1];
-        var26 = data_ov004_021707e8.page_b_ - data_ov004_02170820[data_ov004_021707e8.unknown_2_ - 1];
+        data_ov004_021707e8.page_b_ = data_ov004_02170820[data_ov004_02170854[data_ov004_021707e8.vocationSlot_8_] - 1];
+        relativePage = data_ov004_021707e8.page_b_ - data_ov004_02170820[data_ov004_021707e8.currentVocation_2_ - 1];
 #endif
-        if (var26 < 0) var26 += data_ov004_021707e8.pageCount_6_;
-        data_ov004_021707e8.page_b_ = var26;
+        if (relativePage < 0) relativePage += data_ov004_021707e8.pageCount_6_;
+        data_ov004_021707e8.page_b_ = relativePage;
     }
-    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.page_b_, data_ov004_021707e8.pageCount_6_, var4);
+    SetAttributesPageNumbers_ov004_0215f6f4(menu, data_ov004_021707e8.page_b_, data_ov004_021707e8.pageCount_6_, isGreyedOut);
     return 0;
 }

@@ -6,7 +6,7 @@
 struct Struct_02020fc4;
 struct Struct_02020fc4_2;
 
-extern "C" void func_0203bb1c(Struct_02020fc4 *arg0);
+extern "C" void InitBGImage_0203bb1c(Struct_02020fc4 *image);
 extern "C" void func_0203bb3c(Struct_02020fc4_2 *arg0, char *arg1, SafeAllocator *arg2, int arg3,
                                           unsigned short arg4);
 
@@ -72,7 +72,7 @@ extern "C" ARM void func_020210f8(char *arg0, int *arg1, SafeAllocator *arg2) {
 
     for (int var4 = 0; var4 < var0->unknown_24_; var4++) {
         var1->GetLoadedFileByID(arg1[var4], &var2, &var3);
-        func_0203bb1c(reinterpret_cast<Struct_02020fc4 *>(var0->unknown_20_[var4].unknown_8_));
+        InitBGImage_0203bb1c(reinterpret_cast<Struct_02020fc4 *>(var0->unknown_20_[var4].unknown_8_));
         func_0203bb3c(reinterpret_cast<Struct_02020fc4_2 *>(var0->unknown_20_[var4].unknown_8_),
                                              static_cast<char *>(var2), arg2, 1, 0);
         BackgroundLoader::GetInstance()->RemoveTask(arg1[var4]);

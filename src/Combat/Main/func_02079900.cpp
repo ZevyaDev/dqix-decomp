@@ -48,7 +48,7 @@ extern "C" ARM void LoadActionTables_02079900(ActionTables_02108e10* actionTable
 #endif
         );
         DecompressFileFromGPCByName(&readPair.pGPCFile, &readPair.machine, fileData, &fileSize, remainingSize, gActionDamageDataFileName_020f0df2);
-        func_02079bac(&actionTables->damageTable_18_, allocator, fileData, NULL, NULL
+        LoadActionDamageTable_02079bac(&actionTables->damageTable_18_, allocator, fileData, NULL, NULL
 #if !defined(jpn)
                       , NULL
 #endif

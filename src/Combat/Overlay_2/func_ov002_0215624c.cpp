@@ -57,7 +57,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct Struct_ov002_0215624c_1
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 extern "C" void OpenGoldWindow_ov002_0215bf34(char *menuBytes);
 extern "C" void func_ov002_0215c028(char *arg0);
-extern "C" void func_ov002_0215bba8(char *arg0);
+extern "C" void RefreshMenuWindowText_ov002_0215bba8(char *menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenMainMenuWindow_ov002_0215c0f8(char *menu);
 extern "C" void func_ov002_0215a938(char *arg0);
@@ -142,7 +142,7 @@ extern "C" ARM void UpdateFieldMenuLoad_ov002_0215624c(char *menuBytes) {
         S32(REGIONAL_OFFSET(0x1a90, 0x1bc8)) = 1;
         int savedState   = S32(REGIONAL_OFFSET(0x1a80, 0x1bb8));
         S32(REGIONAL_OFFSET(0x1a80, 0x1bb8)) = 1;
-        func_ov002_0215bba8(menuBytes);
+        RefreshMenuWindowText_ov002_0215bba8(menuBytes);
         S32(REGIONAL_OFFSET(0x1a80, 0x1bb8)) = savedState;
     }
 

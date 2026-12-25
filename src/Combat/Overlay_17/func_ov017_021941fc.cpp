@@ -170,7 +170,7 @@ extern "C" void* func_020d6c00(void);
 extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void* GetJoinLock_020e3580(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
-extern "C" void func_ov017_021cd6d8(struct Struct_02061c04_10* arg0);
+extern "C" void SendEventRequest_ov017_021cd6d8(struct Struct_02061c04_10* eventRequest);
 extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" void func_ov017_0219593c(void);
 extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
@@ -233,7 +233,7 @@ extern "C" GameObject* FindFieldMonsterById_0200ffe0(GameState* gameState, int f
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
-extern "C" void func_ov017_021bd4d0(void* arg0, unsigned char arg1, int arg2, int arg3);
+extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(void* eventTask, unsigned char memberIndex, int isVisible, int isBlockedByEvent);
 extern "C" void func_ov017_021d48f0(void);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 extern "C" void func_0207dba8(void* arg0);
@@ -280,7 +280,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         eventRequest.dayTimer_10_ = 0.0f;
         eventRequest.targetPlayerIndex_c_ = -1;
         eventRequest.eventId_2_ = *(unsigned short*)(gameResources + Enum_ov017_021941fc_17408 + Enum_ov017_021941fc_172);
-        func_ov017_021cd6d8(&eventRequest);
+        SendEventRequest_ov017_021cd6d8(&eventRequest);
         *(unsigned short*)(gameResources + Enum_ov017_021941fc_17408 + Enum_ov017_021941fc_172) = 0;
     }
     if (IsBrightnessZero((GameResources*)gameResources, false) != 0) {
@@ -592,7 +592,7 @@ dispatched:
         }
         if ((*(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_853) & (1 << i)) == 0) continue;
         if (playerRecord->isLeaderPosition_3_7_ != 1) continue;
-        func_ov017_021bd4d0(*(void**)(gameResources + 0x3000 + Enum_ov017_021941fc_1844), i, 1, 1);
+        SetMemberGroupVisibility_ov017_021bd4d0(*(void**)(gameResources + 0x3000 + Enum_ov017_021941fc_1844), i, 1, 1);
         *pendingShowMask = *pendingShowMask & ~(1 << i);
     }
     }

@@ -7,7 +7,7 @@ struct Struct_ov009_0218aa28 {
 };
 
 struct Struct_020322c0_2 {
-    int unknown_0_;
+    int angle_0_;
     int unknown_4_;
     int unknown_8_;
     int unknown_c_;
@@ -20,20 +20,20 @@ extern "C" int Vector3fix_InnerProduct(struct Struct_ov009_0218aa28* arg0, struc
 
 struct Struct_020322c0 {
     char unknown_0_[0x24];
-    struct Struct_ov009_0218aa28 unknown_24_;
+    struct Struct_ov009_0218aa28 normal_24_;
 };
 
-// USA: func_020322c0
-extern "C" ARM int func_020322c0(const struct Struct_020322c0* arg0, const struct Struct_020322c0_2* arg1) {
-    struct Struct_ov009_0218aa28 var0 = arg0->unknown_24_;
-    Vector3fix_Normalize(&var0, &var0);
+// USA: GetWallNormalFacingDot_020322c0
+extern "C" ARM int GetWallNormalFacingDot_020322c0(const struct Struct_020322c0* wallTriangle, const struct Struct_020322c0_2* facing) {
+    struct Struct_ov009_0218aa28 wallNormal = wallTriangle->normal_24_;
+    Vector3fix_Normalize(&wallNormal, &wallNormal);
 
-    int var1 = fix32cos(arg1->unknown_0_);
-    struct Struct_ov009_0218aa28 var2;
-    var2.unknown_0_ = fix32sin(arg1->unknown_0_);
-    var2.unknown_4_ = 0;
-    var2.unknown_8_ = var1;
-    Vector3fix_Normalize(&var2, &var2);
+    int facingZ = fix32cos(facing->angle_0_);
+    struct Struct_ov009_0218aa28 facingDirection;
+    facingDirection.unknown_0_ = fix32sin(facing->angle_0_);
+    facingDirection.unknown_4_ = 0;
+    facingDirection.unknown_8_ = facingZ;
+    Vector3fix_Normalize(&facingDirection, &facingDirection);
 
-    return Vector3fix_InnerProduct(&var2, &var0);
+    return Vector3fix_InnerProduct(&facingDirection, &wallNormal);
 }

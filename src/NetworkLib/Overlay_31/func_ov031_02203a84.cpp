@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" int func_ov031_022039b0(void* arg0, int arg1, void* arg2, int arg3);
+extern "C" int SendBytesOnActiveConnection_ov031_022039b0(void* bytes, int length, void* secondBytes, int secondLength);
 extern "C" void* memmove(void*, const void*, unsigned int);
 
 // USA: SendConnectionData_ov031_02203a84
@@ -10,7 +10,7 @@ extern "C" ARM int SendConnectionData_ov031_02203a84(void* bytes, int length) {
 	if (connection == NULL) goto ret0;
 	int sentLength = *(int*)((char*)connection + 0x60);
 	if (sentLength == 0) goto zero_case;
-	sentLength = func_ov031_022039b0(*(void**)((char*)connection + 0x5c), sentLength, bytes, length);
+	sentLength = SendBytesOnActiveConnection_ov031_022039b0(*(void**)((char*)connection + 0x5c), sentLength, bytes, length);
 	{
 		int pendingLength = *(int*)((char*)connection + 0x60);
 		if ((unsigned int)sentLength < (unsigned int)pendingLength) {
@@ -23,7 +23,7 @@ extern "C" ARM int SendConnectionData_ov031_02203a84(void* bytes, int length) {
 		return sentLength - pendingLength;
 	}
 zero_case:
-	return func_ov031_022039b0(bytes, length, (void*)0, 0);
+	return SendBytesOnActiveConnection_ov031_022039b0(bytes, length, (void*)0, 0);
 ret0:
 	return 0;
 }

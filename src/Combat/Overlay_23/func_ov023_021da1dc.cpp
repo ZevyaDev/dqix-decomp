@@ -19,7 +19,7 @@ struct Struct_ov023_021da1dc_2 {
     unsigned char unknown_d85_;
 };
 
-extern "C" void func_ov023_021da100(Struct_ov023_021da1dc_2* arg0, char* arg1, int arg2);
+extern "C" void BuildCompanionCreationConfirmationText_ov023_021da100(Struct_ov023_021da1dc_2* menu, char* textBuffer, int hasFrame);
 
 static inline Struct_ov023_021da1dc* inline_ov023_021da1dc(void* arg0)
 {
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov023_021da1dc(Struct_ov023_021da1dc_3* arg0)
             var1 = 1;
         }
         memset(arg0->unknown_d8_, 0, 0x800);
-        func_ov023_021da100((Struct_ov023_021da1dc_2*)arg0, (char*)arg0->unknown_d8_, var1);
+        BuildCompanionCreationConfirmationText_ov023_021da100((Struct_ov023_021da1dc_2*)arg0, (char*)arg0->unknown_d8_, var1);
         ((int (*)(struct TextWindowManager_0205d5d0*, int, int, int))SetTextWindowText_0205d5d0)((TextWindowManager_0205d5d0*)arg0->unknown_278_, 1, (int)arg0->unknown_d8_, 0);
     }
 }
@@ -71,7 +71,7 @@ extern "C" ARM void func_ov023_021da1dc(Struct_ov023_021da1dc_2* arg0)
         }
         char* var6 = (char*)arg0->unknown_f8_;
         memset(var6, 0, 0x960);
-        func_ov023_021da100(arg0, var6, var4);
+        BuildCompanionCreationConfirmationText_ov023_021da100(arg0, var6, var4);
         SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)arg0->unknown_2b4_, 1, (int)var6, 0, 1);
     }
 }

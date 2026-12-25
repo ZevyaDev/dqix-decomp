@@ -1,19 +1,19 @@
 #include <globaldefs.h>
 
 struct Struct_02027d94 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char id_0_;
+    unsigned char areaMask_1_;
+    unsigned char linkCount_2_;
+    unsigned char flags_3_;
     char unknown_4_[8];
-    int unknown_c_;
+    int pLinks_c_;
 };
 
-// USA: func_02027d94
-extern "C" ARM void func_02027d94(struct Struct_02027d94* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_1_ = 0;
-    arg0->unknown_2_ = 0;
-    arg0->unknown_c_ = 0;
-    arg0->unknown_3_ = 0;
+// USA: ResetNodeGraphNode_02027d94
+extern "C" ARM void ResetNodeGraphNode_02027d94(struct Struct_02027d94* node) {
+    node->id_0_ = 0;
+    node->areaMask_1_ = 0;
+    node->linkCount_2_ = 0;
+    node->pLinks_c_ = 0;
+    node->flags_3_ = 0;
 }

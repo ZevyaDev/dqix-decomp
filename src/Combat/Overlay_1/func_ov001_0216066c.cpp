@@ -7,7 +7,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
-extern "C" int func_ov017_021bbbe4(void* arg0);
+extern "C" int GetZoneEntryEvent_ov017_021bbbe4(void* eventTask);
 extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
 extern SafeAllocator* data_ov001_021658b8[8];
 extern char gMapModelPathFormat_ov001_021657df[];
@@ -46,7 +46,7 @@ extern "C" ARM int func_ov001_0216066c(void* arg0) {
 #else
     var7 = *(int*)((char*)var7 + 0x3000 + 0x734);
 #endif
-    var7 = func_ov017_021bbbe4((void*)var7);
+    var7 = GetZoneEntryEvent_ov017_021bbbe4((void*)var7);
     sprintf(var0, gMapModelPathFormat_ov001_021657df, var7 + 0x4);
     BackgroundLoader::AddLockGlobal();
     var3 = LoadFileToScratchSpace_ov001_0215a750(var0, &var2);

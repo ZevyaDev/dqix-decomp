@@ -33,29 +33,29 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 struct Struct_ov003_02155580 {
     char unknown_0_[0x8];
-    void* unknown_8_;
+    void* pCursorTextId_8_;
     char unknown_c_[0x18 - 0xc];
-    struct MenuLayout_0207fdcc_2* unknown_18_;
-    void* unknown_1c_;
+    struct MenuLayout_0207fdcc_2* pMenuLayout_18_;
+    void* pYesNoWindow_1c_;
     char unknown_20_[0x80 - 0x20];
-    char unknown_80_[Enum_ov003_02155580_486 - 0x80];
-    short unknown_1e6_;
-    short unknown_1e8_;
-    short unknown_1ea_;
+    char keyRepeat_80_[Enum_ov003_02155580_486 - 0x80];
+    short windowId_1e6_;
+    short currentTextId_1e8_;
+    short yesNoCursorTextId_1ea_;
 };
 
-// USA: func_ov003_02155580
-extern "C" ARM void func_ov003_02155580(struct Struct_ov003_02155580* arg0, int arg1) {
-    arg0->unknown_1e6_ = 1;
-    arg0->unknown_1e8_ = arg0->unknown_1ea_ = 6;
-    arg0->unknown_18_->cursorTextId_36_ = arg0->unknown_1ea_;
-    OpenMenuLayoutWindow_020813ec(arg0->unknown_18_, arg0->unknown_1e6_);
-    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_80_);
-    arg0->unknown_8_ = 0;
+// USA: OpenAbbeyYesNoWindow_ov003_02155580
+extern "C" ARM void OpenAbbeyYesNoWindow_ov003_02155580(struct Struct_ov003_02155580* abbey, int cursorIndex) {
+    abbey->windowId_1e6_ = 1;
+    abbey->currentTextId_1e8_ = abbey->yesNoCursorTextId_1ea_ = 6;
+    abbey->pMenuLayout_18_->cursorTextId_36_ = abbey->yesNoCursorTextId_1ea_;
+    OpenMenuLayoutWindow_020813ec(abbey->pMenuLayout_18_, abbey->windowId_1e6_);
+    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)abbey->keyRepeat_80_);
+    abbey->pCursorTextId_8_ = 0;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 5, 0);
-    if (arg0->unknown_1c_ != 0) {
-        HideMenuLayoutWindow_02080c04(arg0->unknown_18_, arg0->unknown_1e6_);
-        SetYesNoWindowDefaultCursor_020e29a8((struct Struct_020e29a8*)arg0->unknown_1c_, (signed char)arg1);
-        OpenYesNoWindow_020e280c((struct YesNoWindow_020e280c*)arg0->unknown_1c_, (void*)-1);
+    if (abbey->pYesNoWindow_1c_ != 0) {
+        HideMenuLayoutWindow_02080c04(abbey->pMenuLayout_18_, abbey->windowId_1e6_);
+        SetYesNoWindowDefaultCursor_020e29a8((struct Struct_020e29a8*)abbey->pYesNoWindow_1c_, (signed char)cursorIndex);
+        OpenYesNoWindow_020e280c((struct YesNoWindow_020e280c*)abbey->pYesNoWindow_1c_, (void*)-1);
     }
 }

@@ -29,7 +29,7 @@ struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
 struct Struct_0204a120_2;
 struct KeyControlledCamera_020a3568;
-extern "C" Struct_0204a120_2* func_020100cc(char*);
+extern "C" Struct_0204a120_2* GetKeyControlledCamera_020100cc(char*);
 extern "C" void InitKeyControlledCamera_020a2cf0(Struct_0204a120_2*);
 extern "C" void SetKeyControlledCameraMode_020a3568(KeyControlledCamera_020a3568*, int);
 Nitro3DRenderContext* GetModel3DContext(Model3D*);
@@ -104,7 +104,7 @@ extern "C" ARM int LoadViewerCameraModel_ov015_0218e2a4(Struct_ov015_0218e2a4_2*
     if (!isLoaded) return 0;
     GameState* gameState = GameState::GetInstance();
     if (!gameState) return 0;
-    Struct_0204a120_2* camera = func_020100cc((char*)gameState);
+    Struct_0204a120_2* camera = GetKeyControlledCamera_020100cc((char*)gameState);
     if (!camera) return 0;
     InitKeyControlledCamera_020a2cf0(camera);
     SetKeyControlledCameraMode_020a3568((KeyControlledCamera_020a3568*)camera, 0);

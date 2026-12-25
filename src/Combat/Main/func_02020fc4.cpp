@@ -12,7 +12,7 @@ struct Struct_02020fc4;
 struct Struct_02020fc4_2;
 struct BGImage_02020fc4_3;
 
-extern "C" void func_0203bb1c(struct Struct_02020fc4* arg0);
+extern "C" void InitBGImage_0203bb1c(struct Struct_02020fc4* image);
 extern "C" void func_0203bb3c(struct Struct_02020fc4_2* arg0, char* arg1, SafeAllocator* arg2, int arg3, unsigned short arg4);
 extern "C" void DrawBGImage_0203bcb8(struct BGImage_02020fc4_3* image, int x, int y);
 extern "C" int AppendBGCharacterData_0203b784(int* bgVRAMManager, int isSubScreen, int bgIndex, int characterData, unsigned int size, unsigned int tileCount);
@@ -45,7 +45,7 @@ extern "C" ARM void LoadMinimapBackground_02020fc4(struct Struct_02020fc4_4* sub
         void* fileData = 0;
         unsigned int length = 0;
         loader->GetLoadedFileByID((IS_JPN ? (int)loadTaskId : *(int*)loadTaskId), &fileData, &length);
-        func_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay + 0x78));
+        InitBGImage_0203bb1c((struct Struct_02020fc4*)((char*)subScreenDisplay + 0x78));
         func_0203bb3c((struct Struct_02020fc4_2*)((char*)subScreenDisplay + 0x78), (char*)fileData, allocator, 1, 1);
 
         int row;

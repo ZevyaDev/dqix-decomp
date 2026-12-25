@@ -39,7 +39,7 @@ extern "C" void* CreateSpriteTextLayer_ov031_0223c458(int, int, int, int, int*, 
 extern "C" void* func_ov031_0223b8c4(int, int, int);
 extern "C" int func_ov031_022236d0();
 extern "C" void DrawTextInBox_ov031_0223c980(void*, int, int, int, int, int, int, void*);
-extern "C" void func_ov031_0223ca54(void*, int, int, void*, int);
+extern "C" void PlaceSpriteTextLayer_ov031_0223ca54(void*, int, int, void*, int);
 extern "C" void func_ov031_0223cd30(int, int, int, int);
 extern "C" void func_ov031_0223cc18(int, int, const Struct_ov031_022492e2*);
 extern "C" void func_ov031_022381c8(int);
@@ -81,7 +81,7 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
     DrawTextInBox_ov031_0223c980(gDialog_ov031_02290d10->pTextLayer_10_, 0, 0,
         gDialogTextBoxSizes_ov031_0224931c[layout].unknown_0_, gDialogTextBoxSizes_ov031_0224931c[layout].unknown_2_,
         2, drawFlags, (void*)text);
-    func_ov031_0223ca54(gDialog_ov031_02290d10->pTextLayer_10_, 256, 0, gDialog_ov031_02290d10->pTextSprites_4_, 0);
+    PlaceSpriteTextLayer_ov031_0223ca54(gDialog_ov031_02290d10->pTextLayer_10_, 256, 0, gDialog_ov031_02290d10->pTextSprites_4_, 0);
     func_ov031_0223cd30(0, 0, 31, 0);
     func_ov031_0223cd30(0, 1, 31, windowEffectFlags[gDialog_ov031_02290d10->layout_1c_]);
     func_ov031_0223cd30(0, 3, 31, 1);

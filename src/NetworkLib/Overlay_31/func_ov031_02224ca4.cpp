@@ -31,7 +31,7 @@ extern const Struct_ov031_022489c0 gKeyboardKeyPositions_ov031_02248a0c[47];
 extern const Struct_ov031_022489c0 gKeyboardSpecialKeyPositions_ov031_022489e4[4];
 extern const Struct_ov031_022489c0 gKeyboardButtonPositions_ov031_022489dc[2];
 
-extern "C" void func_ov031_0223ca54(void* arg0, int arg1, int arg2, void* arg3, int arg4);
+extern "C" void PlaceSpriteTextLayer_ov031_0223ca54(void* textLayer, int x, int y, void* sprite, int priority);
 extern "C" int FastIntModulus(int arg0, int arg1);
 extern "C" void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int affineIndex);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
@@ -71,7 +71,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
     }
     if (row < 4) {
         Keyboard_ov031_02224ca4* keyboard = gKeyboard_ov031_02250bfc;
-        func_ov031_0223ca54(keyboard->rowTextLayers_0_[characterSet][row], gKeyboardKeyPositions_ov031_02248a0c[firstKey].unknown_0_, y, keyboard->rowTextSprites_104_[row], 2);
+        PlaceSpriteTextLayer_ov031_0223ca54(keyboard->rowTextLayers_0_[characterSet][row], gKeyboardKeyPositions_ov031_02248a0c[firstKey].unknown_0_, y, keyboard->rowTextSprites_104_[row], 2);
     }
     specialKey = FastIntModulus(row + 3, 4);
     {

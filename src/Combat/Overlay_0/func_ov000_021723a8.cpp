@@ -32,7 +32,7 @@ extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void ResetCallToArms_02092aa4(CallToArms_02092aa4* callToArms, int callerIndex);
 extern "C" void* func_0202ae18(GameState* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_0203c0cc(struct Struct_0203c0cc* arg0);
+extern "C" void InitSpriteText_0203c0cc(struct Struct_0203c0cc* spriteText);
 
 struct Struct_ov000_021723a8;
 extern "C" void RefreshPartyMemberPanelOrder_ov000_0217228c(struct Struct_ov000_021723a8* battleUI);
@@ -234,18 +234,18 @@ extern "C" ARM void InitBattleUI_ov000_021723a8(struct Struct_ov000_021723a8* ba
     }
     battleUI->selectedMemberIndex_17c_ = protagonistIndex;
     RefreshPartyMemberPanelOrder_ov000_0217228c(battleUI);
-    func_0203c0cc(&battleUI->waitingText_1b54_);
-    func_0203c0cc(&battleUI->allTargetsText_1b6c_);
+    InitSpriteText_0203c0cc(&battleUI->waitingText_1b54_);
+    InitSpriteText_0203c0cc(&battleUI->allTargetsText_1b6c_);
     for (int i = 0; i < Enum_ov000_021723a8_9; i++) {
-        func_0203c0cc(&battleUI->labelTexts_1b84_[i]);
+        InitSpriteText_0203c0cc(&battleUI->labelTexts_1b84_[i]);
     }
 #if !defined(jpn)
     for (int i = 0; i < 3; i++) {
-        func_0203c0cc(&battleUI->enemyGroupNameTexts_1b0c_[i]);
+        InitSpriteText_0203c0cc(&battleUI->enemyGroupNameTexts_1b0c_[i]);
     }
 #endif
     for (int i = 0; i < 8; i++) {
-        func_0203c0cc(&battleUI->enemyNameTexts_1c5c_[i]);
+        InitSpriteText_0203c0cc(&battleUI->enemyNameTexts_1c5c_[i]);
     }
     struct Struct_ov000_021723a8_2* panel;
     for (int i = 0; i < 4; i++) {

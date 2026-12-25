@@ -39,7 +39,7 @@ extern "C" void DrawTextWindowCorners_0204ea5c(Struct_0204daf8* textWindow);
 extern "C" void DrawTextWindowFrame_0204ecb4(Struct_0204daf8* textWindow, int tileX, int tileY, int width, int height, signed char* margins);
 extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern "C" void DrawTextWindowHorizontalLine_0204f3bc(Struct_0204daf8* textWindow, int y);
-extern "C" void func_0204fae8(Struct_0204daf8* arg0);
+extern "C" void DrawTextWindowPageArrows_0204fae8(Struct_0204daf8* textWindow);
 extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204daf8* textWindow, short x, short y);
 extern "C" void func_0204f284(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, int arg4, unsigned char arg5, unsigned char arg6);
 extern "C" void func_0204e038(Struct_0204daf8* arg0, char* arg1, short arg2, short arg3, short arg4, short arg5, unsigned char arg6, unsigned char arg7);
@@ -476,8 +476,8 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
         var5 += var39;
     }
 
-    { int var80 = 0; if (var80) func_0204fae8((Struct_0204daf8*)var7); }
-    if (arg0->unknown_c5_ & 8) func_0204fae8(arg0);
+    { int var80 = 0; if (var80) DrawTextWindowPageArrows_0204fae8((Struct_0204daf8*)var7); }
+    if (arg0->unknown_c5_ & 8) DrawTextWindowPageArrows_0204fae8(arg0);
     if (!(arg0->unknown_c5_ & 0x10)) {
         if (var34 >= 0) arg0->unknown_c5_ |= 2;
         if (var21 >= 0) {

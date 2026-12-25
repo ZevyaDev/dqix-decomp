@@ -7,10 +7,10 @@ struct Struct_ov003_0217eef4 {
     void* pCompanionCreationMenu_1c_;
 };
 
-extern "C" void func_ov009_02184ca4(void*);
+extern "C" void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(void*);
 
 extern "C" ARM void CopyCompanionCreationTaskToVRAM_ov003_0217eef4(Struct_ov003_0217eef4* task) {
     if (task->pCompanionCreationMenu_1c_) {
-        func_ov009_02184ca4(task->pCompanionCreationMenu_1c_);
+        CopyCompanionCreationMenuToVRAM_ov009_02184ca4(task->pCompanionCreationMenu_1c_);
     }
 }

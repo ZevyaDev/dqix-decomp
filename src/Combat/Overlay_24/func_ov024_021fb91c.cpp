@@ -80,7 +80,7 @@ extern "C" float GetTensionMultiplier_02074738(int, int);
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 extern "C" void func_ov024_021f8938(void*, float*, float*, int, void*, GameObject*);
 extern "C" void CopyActionEffect_ov024_021f6a4c(void*, void*);
-extern "C" void func_ov024_021fd858(void*);
+extern "C" void EvaluateActionAddedEffect_ov024_021fd858(void*);
 extern "C" void RankCandidateAction_ov024_021f9874(void*, void*, int, int);
 
 static inline unsigned int inline_ov024_021fb91c(GameObject* arg0) { return arg0->currentStats_->primaryStats.maxHP; }
@@ -150,7 +150,7 @@ extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
             CopyActionEffect_ov024_021f6a4c(&var16->unknown_400_, &var17);
             arg0->unknown_25c_.unknown_40c_ = var10;
             arg0->unknown_25c_.unknown_410_ = var9;
-            func_ov024_021fd858(arg0);
+            EvaluateActionAddedEffect_ov024_021fd858(arg0);
         }
         if (var0->unknown_17_4_ == 2 || var0->unknown_17_4_ == 1 || var0->unknown_17_4_ == 8) {
             RankCandidateAction_ov024_021f9874(arg0, &var8, 0, (unsigned char)var10->obj3D_.unknown_4_);

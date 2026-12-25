@@ -7,17 +7,17 @@ struct Struct_ov025_021ef988_2 {
 #else
     char unknown1_0_[0x1c];
 #endif
-    unsigned int unknown_1c_;
+    unsigned int flags_1c_;
 };
 extern struct Struct_ov025_021ef988_2 data_ov025_021ef988;
 
 
-// USA: func_ov025_021e2628
-extern "C" ARM int func_ov025_021e2628(int arg0, int arg1) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (!(data_ov025_021ef988.unknown_1c_ & 0x2000)) {
-        ((BackgroundLoader*)((unsigned char*)var0))->AddFence();
-        data_ov025_021ef988.unknown_1c_ |= 0x2000;
+// USA: QueueBACTFileLoadInGP2_ov025_021e2628
+extern "C" ARM int QueueBACTFileLoadInGP2_ov025_021e2628(int archivePath, int entryName) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    if (!(data_ov025_021ef988.flags_1c_ & 0x2000)) {
+        ((BackgroundLoader*)((unsigned char*)backgroundLoader))->AddFence();
+        data_ov025_021ef988.flags_1c_ |= 0x2000;
     }
-    return ((BackgroundLoader*)(var0))->QueueLoadFileInGP2((const char*)(arg0), (const char*)(arg1), (SafeAllocator*)(0));
+    return ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)(archivePath), (const char*)(entryName), (SafeAllocator*)(0));
 }

@@ -36,7 +36,7 @@ struct Struct_0205e18c {
 extern "C" void AppendPacketNode_0205e18c(struct Struct_0205e18c* list, struct Struct_0205e18c_2* node);
 
 struct Struct_0205e57c_6;
-extern "C" int func_0205e830(struct Struct_0205e57c_6* arg0, int arg1);
+extern "C" int IsPacketKindAccepted_0205e830(struct Struct_0205e57c_6* packetQueue, int kind);
 
 struct LocalWireless_0202c1a4;
 extern "C" void* func_0202ae18(void);
@@ -131,7 +131,7 @@ extern "C" ARM void func_0205e57c(struct Struct_0205e57c_5* arg0) {
         for (int var10 = 0; var10 < 5; var10++) {
             GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
             if (var9->unknown_10_[var10].kind_0_ == 0xff) continue;
-            if (!func_0205e830((struct Struct_0205e57c_6*)arg0, var9->unknown_10_[var10].kind_0_)) continue;
+            if (!IsPacketKindAccepted_0205e830((struct Struct_0205e57c_6*)arg0, var9->unknown_10_[var10].kind_0_)) continue;
             struct Struct_0205e57c_3* var11 = (struct Struct_0205e57c_3*)PopPacketNode_0205e1e4((struct Struct_0205e1e4*)&arg0->unknown_1500_);
             if (var11 == NULL) continue;
             CopyLocalWirelessPacket_0205e3ec(&var11->unknown_0_, &var9->unknown_10_[var10]);

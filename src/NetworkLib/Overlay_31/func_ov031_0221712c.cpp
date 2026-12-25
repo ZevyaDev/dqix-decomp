@@ -22,7 +22,7 @@ extern char gDateTimeKey_ov031_02249c30[], gSetCookieHeader_ov031_02249c3c[];
 extern "C" char* FindHTTPResponseValue_ov031_02218e2c(void*, const char*);
 extern "C" void SyncServerTimeFromHTTPDate_ov031_0221a218(void);
 extern "C" int ParseDecimal_02005a94(const char*);
-extern "C" int func_020059cc(const char*, char**, int);
+extern "C" int ParseIntegerInBase_020059cc(const char*, char**, int);
 extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void*, int, char*, int);
 extern "C" int func_ov031_02218ed8(void*, void*, char*, int);
 
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov031_0221712c() {
         gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1008_ = 0x4e85;
         return 14;
     }
-    var1 = func_020059cc(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_100c_, &var0, 10);
+    var1 = ParseIntegerInBase_020059cc(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_100c_, &var0, 10);
     Struct_ov031_0221712c* var2 = gAccountRequest_ov031_0224e5e8.pWork_8_;
     if (var0 != var2->unknown_100c_ + strlen(var2->unknown_100c_)) {
         var2->unknown_1008_ = 0x4e85;

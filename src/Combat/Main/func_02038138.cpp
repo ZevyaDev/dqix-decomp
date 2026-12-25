@@ -62,7 +62,7 @@ extern "C" struct Struct_02038138_2* func_0201e8fc(struct Struct_0201e8fc_2*, st
 int fix32SignedAngleDistance(int, int);
 int fix32abs(int);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
-extern "C" short func_020968c4(struct Struct_02038138*);
+extern "C" short GetTouchDragDirectionAngle_020968c4(struct Struct_02038138*);
 
 extern int gDPadDirectionAngles_020e780c[8];
 
@@ -172,7 +172,7 @@ extern "C" ARM void UpdateMovementFromInput_02038138(struct Struct_02038138_4* p
             SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)partyMember, 1);
         }
         if (arrowSprites->isTouchActive_224_ != 0) {
-            SetFacing_02033834((struct Struct_02033834_2*)partyMember, func_020968c4((struct Struct_02038138*)arrowSprites));
+            SetFacing_02033834((struct Struct_02033834_2*)partyMember, GetTouchDragDirectionAngle_020968c4((struct Struct_02038138*)arrowSprites));
         }
         partyMember->alignedKeyDirection_255_ = -1;
     }

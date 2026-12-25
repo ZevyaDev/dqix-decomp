@@ -10,7 +10,7 @@
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(int battle, short* indices, int maxCount, int arg3);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
-extern "C" int func_0204936c(unsigned char* arg0);
+extern "C" int IsCombatantMovingAlongPath_0204936c(unsigned char* combatant);
 extern "C" void func_ov025_021dc220(void* arg0);
 
 struct Struct_ov025_021dc168 {
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov025_021dc168(struct Struct_ov025_021dc168_3* arg0) {
         int var6 = 1;
         while (var5 != NULL) {
             GameObject* var7 = var0->GetCombatantByIndex(var5->unknown_20_);
-            if (var7 != NULL && func_0204936c((unsigned char*)var7)) {
+            if (var7 != NULL && IsCombatantMovingAlongPath_0204936c((unsigned char*)var7)) {
                 var6 = 0;
                 break;
             }

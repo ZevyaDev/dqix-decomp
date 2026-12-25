@@ -11,5 +11,5 @@ extern "C" THUMB void func_ov031_02221f24(unsigned char* arg0, Struct_ov031_0222
     UpdateMD5Hash_ov031_02221eac(arg1, data_ov031_0224b194, var2);
     UpdateMD5Hash_ov031_02221eac(arg1, var0, 8);
     func_ov031_022227c0(arg0, arg1->hashWords_0_, 0x10);
-    func_ov031_02222830(arg1, 0, sizeof(*arg1));
+    Memset_ov031_02222830(arg1, 0, sizeof(*arg1));
 }

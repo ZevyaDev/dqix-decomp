@@ -77,7 +77,7 @@ extern "C" struct Struct_ov024_021da9e0_10* GetNextActionResult_ov000_0215e958(v
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, GameObject* combatant, int amount, unsigned long long flags, int isCriticalHit);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void* target, void* result, int listIndex);
 struct Struct_ov024_021da9e0_4;
-extern "C" void func_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
+extern "C" void RecordActionTarget_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021da9e0_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021da9e0_8* action, int amount);
 extern "C" int IsActionResultFlagSet_ov000_02159f18(void* battle, unsigned long long flags, int flagIndex);
 struct BattleAction_ov000_0215440c_2;
@@ -168,7 +168,7 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
                 var5 = 1;
             }
         }
-        if (var5) func_ov024_021eb4e4((Struct_ov024_021da9e0_4*)arg0, (int)arg0->pTarget_c_);
+        if (var5) RecordActionTarget_ov024_021eb4e4((Struct_ov024_021da9e0_4*)arg0, (int)arg0->pTarget_c_);
     }
     union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var14;
     var14.unknown_0_ = 0;

@@ -45,7 +45,7 @@ extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 extern "C" void SetFollowedObjectIndex_02039858(unsigned char*, int);
 extern "C" void SetFollowLineIndex_0203986c(unsigned char* object, int lineIndex);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_021cedf4(int arg0, int arg1, int arg2);
+extern "C" void SendPartyMemberFlags_ov017_021cedf4(int memberIndex, int flags, int isSet);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
@@ -77,7 +77,7 @@ extern "C" ARM int SendPartyToTemple_ov017_0219ff58(unsigned char* gameResources
                     SetFollowLineIndex_0203986c((unsigned char*)protagonist, 0);
                     EnablePlayerControl_020397c0(protagonist);
                 }
-                func_ov017_021cedf4(protagonistObjectIndex, 1, 0);
+                SendPartyMemberFlags_ov017_021cedf4(protagonistObjectIndex, 1, 0);
                 QueuePartyMemberStatusPacket_ov017_021c9e00(protagonistObjectIndex, 0, 0, 1);
             }
             for (signed char i = 0; i < 4; i++) {
@@ -88,7 +88,7 @@ extern "C" ARM int SendPartyToTemple_ov017_0219ff58(unsigned char* gameResources
                     RestoreFullMP_020482bc((struct Struct_02010604_3*)companion);
                     companion->memberFlags_18c_ &= ~1;
                     SetMotion_02033b88((struct Struct_02010604*)companion, 0);
-                    func_ov017_021cedf4(i, 1, 0);
+                    SendPartyMemberFlags_ov017_021cedf4(i, 1, 0);
                     QueuePartyMemberStatusPacket_ov017_021c9e00(i, 0, 0, 1);
                 }
             }
@@ -107,7 +107,7 @@ extern "C" ARM int SendPartyToTemple_ov017_0219ff58(unsigned char* gameResources
         templeZoneEntry.position_10_[1] = 0x1199;
         templeZoneEntry.position_10_[2] = -0x30a3;
         templeZoneEntry.rotationY_1c_ = 0x323d;
-        func_0200fba4(gameState, &templeZoneEntry);
+        SetZoneEntry_0200fba4(gameState, &templeZoneEntry);
 
         if (isLoadQueued != 0) {
             ResetZoneLoadTask_ov017_0219e310(*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_0219ff58_1804), 0);

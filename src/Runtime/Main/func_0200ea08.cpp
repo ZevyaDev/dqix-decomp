@@ -36,7 +36,7 @@ struct Struct_0200ea08_4 {
 };
 
 extern "C" void UnwindStackToAction_0200df80(Struct_0200ea08* unwindContext, Struct_0200ea08_3* unwindInfo, char* stopAction);
-extern "C" void func_0200f2ec(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1, char* arg2);
+extern "C" void RestoreRegistersAndJump_0200f2ec(Struct_0200ea08* unwindContext, Struct_0200ea08_3* unwindInfo, char* resumeAddress);
 
 // USA: func_0200ea08
 extern "C" ARM void func_0200ea08(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1,
@@ -53,5 +53,5 @@ extern "C" ARM void func_0200ea08(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1
     var0->unknown_8_ = arg0->pDestructor_8_;
     var0->unknown_14_ = arg3;
 
-    func_0200f2ec(arg0, arg1, arg1->unknown_0_ + arg2->unknown_4_);
+    RestoreRegistersAndJump_0200f2ec(arg0, arg1, arg1->unknown_0_ + arg2->unknown_4_);
 }

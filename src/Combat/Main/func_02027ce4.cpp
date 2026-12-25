@@ -7,7 +7,7 @@ struct Struct_0201c1c8 { int unknown_0_; int unknown_4_; };
 struct Struct_0201d530 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
 struct Struct_02027d94;
-extern "C" void func_02027d94(struct Struct_02027d94* arg0);
+extern "C" void ResetNodeGraphNode_02027d94(struct Struct_02027d94* node);
 
 struct Struct_0201a300_10;
 extern "C" void func_02028170(struct Struct_0201a300_10* arg0, struct Struct_0201a300_3* arg1);
@@ -25,7 +25,7 @@ extern struct Struct_0201a300_10* gNodeGraphScriptContext_020fdd30;
 // USA: func_02027ce4
 extern "C" ARM int func_02027ce4(struct Struct_02027ce4* arg0) {
     struct Struct_0201a300_3 var0;
-    func_02027d94((struct Struct_02027d94*)&var0);
+    ResetNodeGraphNode_02027d94((struct Struct_02027d94*)&var0);
     var0.id_0_ = (unsigned char)((Script::Parameter*)&arg0->unknown_0_)->ToInt();
     var0.areaMask_1_ = (unsigned char)((Script::Parameter*)&arg0->unknown_8_)->ToInt();
     var0.positionX_4_ = (short)((int)(4096.0f * ((Script::Parameter*)&arg0->unknown_10_)->ToFloat()) >> 12);

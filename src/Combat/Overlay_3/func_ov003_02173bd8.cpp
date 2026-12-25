@@ -2,7 +2,7 @@
 #include "Graphics/OBJSpriteSet.h"
 
 struct Struct_ov003_02173b4c;
-extern "C" void* func_ov003_02173bb0(Struct_ov003_02173b4c*, unsigned int);
+extern "C" void* GetSpriteSetMetatile_ov003_02173bb0(Struct_ov003_02173b4c*, unsigned int);
 extern signed char data_ov003_0217fa14[];
 
 // USA: func_ov003_02173bd8
@@ -25,10 +25,10 @@ extern "C" ARM void func_ov003_02173bd8(void* arg0) {
     }
 #if defined(jpn)
     switch (var0[Enum_ov003_02173bd8_208]) {
-        case 0: var2 = func_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 5); break;
-        case 1: var2 = func_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 4); break;
-        case 2: var2 = func_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 3); break;
-        case 3: var2 = func_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 2); break;
+        case 0: var2 = GetSpriteSetMetatile_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 5); break;
+        case 1: var2 = GetSpriteSetMetatile_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 4); break;
+        case 2: var2 = GetSpriteSetMetatile_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 3); break;
+        case 3: var2 = GetSpriteSetMetatile_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), 2); break;
         default: var2 = NULL;
     }
     if (var2 == NULL) return;
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov003_02173bd8(void* arg0) {
         return;
     }
     var1 = data_ov003_0217fa14[var0[Enum_ov003_02173bd8_212]];
-    var2 = func_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), var1);
+    var2 = GetSpriteSetMetatile_ov003_02173bb0((Struct_ov003_02173b4c*)((char*)arg0 + Enum_ov003_02173bd8_304), var1);
 #endif
     *(int*)((char*)var2 + 0x14) = Enum_ov003_02173bd8_753664;
     *(int*)((char*)var2 + 0x18) = 0x2f000;

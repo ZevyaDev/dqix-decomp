@@ -20,8 +20,8 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_02155d54_3* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" void SetMenuGridCursorWrapped_ov023_021f9da0(void* grid, unsigned char isCursorWrapped);
 extern "C" int GetItemListCursorCategory_ov004_0215513c(void* menu, short* categoryGroup, short* category, short* subcategory);
-extern "C" int func_ov004_02155090(void);
-extern "C" int func_ov004_02155104(void);
+extern "C" int CountCollectedItems_ov004_02155090(void);
+extern "C" int CountCollectedImportantItems_ov004_02155104(void);
 extern "C" int GetMenuTextLabelStringId_ov023_021f6378(void* menu, int id);
 extern "C" void* FindMenuObjectString_ov023_021f63ac(void* menu, int objectId, int stringId);
 extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
@@ -40,10 +40,10 @@ extern "C" ARM int func_ov004_02155d54(void* arg0) {
     if (var0 == 0) {
         var3 = (short)gItemListCompletion_ov004_021707c4->collectedCount_e_;
     } else if (var1 == 8) {
-        var3 = func_ov004_02155090();
+        var3 = CountCollectedItems_ov004_02155090();
         var4 = 0xe;
     } else {
-        var3 = func_ov004_02155104();
+        var3 = CountCollectedImportantItems_ov004_02155104();
         var4 = 0xf;
     }
 

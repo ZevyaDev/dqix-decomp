@@ -42,7 +42,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
-extern "C" void func_ov000_0215fab0(struct Struct_ov000_0215fab0* arg0, unsigned char arg1);
+extern "C" void AddPendingBattleJoin_ov000_0215fab0(struct Struct_ov000_0215fab0* battle, unsigned char memberIndex);
 extern "C" void TearDownBattle_ov017_021b6f9c(struct Struct_ov017_021b88d0_3* battleManager);
 
 // USA: func_ov017_021b88d0
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov017_021b88d0(struct Struct_ov017_021b88d0_3* arg0, in
 
         for (int var6 = 0; var6 < var3; var6++) {
             if (arg0->pBattle_6b0_ != 0) {
-                func_ov000_0215fab0(arg0->pBattle_6b0_, var2[var6]);
+                AddPendingBattleJoin_ov000_0215fab0(arg0->pBattle_6b0_, var2[var6]);
             } else {
                 arg0->unknown_6c0_.unknown_0_[arg0->unknown_6c0_.unknown_3_++] = var2[var6];
             }

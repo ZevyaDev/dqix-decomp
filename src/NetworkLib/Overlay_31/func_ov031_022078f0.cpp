@@ -5,36 +5,36 @@ extern "C" int func_ov031_02207970(void* arg0, void* arg1);
 
 struct Struct_ov031_022078f0 {
 	char unknown_0_[0x70];
-	short unknown_70_;
+	short stateFlags_70_;
 	char unknown_72_;
-	signed char unknown_73_;
+	signed char socketType_73_;
 };
 
-// USA: func_ov031_022078f0
-extern "C" ARM int func_ov031_022078f0(Struct_ov031_022078f0* arg0, void* arg1) {
-	if (IsSocketInvalid_ov031_02207180(arg0)) {
+// USA: SetSocketSSLConnection_ov031_022078f0
+extern "C" ARM int SetSocketSSLConnection_ov031_022078f0(Struct_ov031_022078f0* socket, void* sslConnection) {
+	if (IsSocketInvalid_ov031_02207180(socket)) {
 		return ~0x1b;
 	}
-	signed char var0 = arg0->unknown_73_;
-	int var1 = 1;
-	if (var0 != 0) {
-		if (var0 != 4) {
-			var1 = 0;
+	signed char socketType = socket->socketType_73_;
+	int isTCPSocket = 1;
+	if (socketType != 0) {
+		if (socketType != 4) {
+			isTCPSocket = 0;
 		}
 	}
-	if (!var1) {
+	if (!isTCPSocket) {
 		return ~0x1b;
 	}
-	int var2 = 0;
-	if (arg0 == NULL) goto checkOk;
-	if (!(arg0->unknown_70_ & 1)) goto checkOk;
-	var2 = 1;
+	int isSocketOpen = 0;
+	if (socket == NULL) goto checkOk;
+	if (!(socket->stateFlags_70_ & 1)) goto checkOk;
+	isSocketOpen = 1;
 checkOk:
-	if (!var2) {
+	if (!isSocketOpen) {
 		return ~0x26;
 	}
-	if (*(volatile short*)&arg0->unknown_70_ & 2) {
+	if (*(volatile short*)&socket->stateFlags_70_ & 2) {
 		return ~0x1b;
 	}
-	return func_ov031_02207970(arg0, arg1);
+	return func_ov031_02207970(socket, sslConnection);
 }

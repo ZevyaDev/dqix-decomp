@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void* func_020a171c(void* arg0, int arg1, void* arg2);
+extern "C" void* TakeNextSortedAccolade_020a171c(void* table, int sortOrder, void* gender);
 
 struct Struct_020a1698 {
     unsigned int unknown_0_;
@@ -18,11 +18,11 @@ extern "C" ARM void func_020a1698(Struct_020a1698* arg0, void* arg1) {
     memset(arg0->unknown_c_, 0, (arg0->unknown_4_ - 1) / 8 + 1);
 
     int var0 = 2;
-    arg0->unknown_8_ = func_020a171c(arg0, var0, arg1);
+    arg0->unknown_8_ = TakeNextSortedAccolade_020a171c(arg0, var0, arg1);
     void* var1 = arg0->unknown_8_;
     if (var1 != NULL) {
         while (var1 != NULL) {
-            void* var2 = func_020a171c(arg0, var0, arg1);
+            void* var2 = TakeNextSortedAccolade_020a171c(arg0, var0, arg1);
             *(void**)((char*)var1 + 8) = var2;
             var1 = var2;
         }

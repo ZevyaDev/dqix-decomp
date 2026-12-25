@@ -12,14 +12,14 @@ struct Struct_ov024_021fa7ec_6;
 struct Struct_ov024_021fc754_5;
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
-extern "C" int func_ov024_021e47dc(Struct_ov024_021e4604*);
-extern "C" int func_ov024_021edc08(Struct_ov024_021eda78_5*);
+extern "C" int HasAlmaMater_ov024_021e47dc(Struct_ov024_021e4604*);
+extern "C" int HasReverseCycle_ov024_021edc08(Struct_ov024_021eda78_5*);
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
 extern "C" int HasFource_02088660(ModifiableCombatStats_02088660*);
-extern "C" int func_ov024_021fb430(Struct_ov024_021fa7ec_5*);
-extern "C" int func_ov024_021fb448(Struct_ov024_021fa7ec_6*);
+extern "C" int HasFireBarrier_ov024_021fb430(Struct_ov024_021fa7ec_5*);
+extern "C" int HasIceBarrier_ov024_021fb448(Struct_ov024_021fa7ec_6*);
 extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject*);
-extern "C" int func_ov024_021fcac0(Struct_ov024_021fc754_5*);
+extern "C" int HasRoughNTumble_ov024_021fcac0(Struct_ov024_021fc754_5*);
 
 struct Struct_ov024_021fc754_6 {
     unsigned char unknown_0_[0x14];
@@ -76,20 +76,20 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         var4.unknown_0_[4].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_14_ & 0x10000000) != 0;
         var4.unknown_0_[5].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_14_ & 0x20000000) != 0;
         var4.unknown_0_[6].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_14_ & 0x100000) != 0;
-        var4.unknown_0_[7].unknown_0_ = func_ov024_021e47dc((Struct_ov024_021e4604*)var2);
-        var4.unknown_0_[8].unknown_0_ = func_ov024_021edc08((Struct_ov024_021eda78_5*)var2);
+        var4.unknown_0_[7].unknown_0_ = HasAlmaMater_ov024_021e47dc((Struct_ov024_021e4604*)var2);
+        var4.unknown_0_[8].unknown_0_ = HasReverseCycle_ov024_021edc08((Struct_ov024_021eda78_5*)var2);
         var4.unknown_0_[9].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_14_ & 0x40000000) != 0;
         var4.unknown_0_[10].unknown_0_ = IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)var2);
-        var4.unknown_0_[11].unknown_0_ = func_ov024_021edc08((Struct_ov024_021eda78_5*)var2);
+        var4.unknown_0_[11].unknown_0_ = HasReverseCycle_ov024_021edc08((Struct_ov024_021eda78_5*)var2);
         var4.unknown_0_[12].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_14_ & 0x200000) != 0;
         var4.unknown_0_[13].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_14_ & 0x80000000) != 0;
         var4.unknown_0_[14].unknown_0_ = HasFource_02088660((ModifiableCombatStats_02088660*)var2->currentStats_);
         var4.unknown_0_[15].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_18_ & 8) != 0;
         var4.unknown_0_[16].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_18_ & 0x10) != 0;
-        var4.unknown_0_[17].unknown_0_ = func_ov024_021fb430((Struct_ov024_021fa7ec_5*)var2);
-        var4.unknown_0_[18].unknown_0_ = func_ov024_021fb448((Struct_ov024_021fa7ec_6*)var2);
+        var4.unknown_0_[17].unknown_0_ = HasFireBarrier_ov024_021fb430((Struct_ov024_021fa7ec_5*)var2);
+        var4.unknown_0_[18].unknown_0_ = HasIceBarrier_ov024_021fb448((Struct_ov024_021fa7ec_6*)var2);
         var4.unknown_0_[19].unknown_0_ = HasZeroMPCost_ov024_021eadfc(var2);
-        var4.unknown_0_[20].unknown_0_ = func_ov024_021fcac0((Struct_ov024_021fc754_5*)var2);
+        var4.unknown_0_[20].unknown_0_ = HasRoughNTumble_ov024_021fcac0((Struct_ov024_021fc754_5*)var2);
         var4.unknown_0_[21].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_18_ & 0x100) != 0;
         for (int var5 = 0; var5 < 22; var5++) {
             unsigned char var6 = (unsigned char)var4.unknown1_0_[var5 * 2];

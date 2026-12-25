@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0223e438
-extern "C" ARM int func_ov031_0223e438(int arg0) {
-	return ((arg0 + 2) / 3) * 4;
+// USA: GetBase64TextLength_ov031_0223e438
+extern "C" ARM int GetBase64TextLength_ov031_0223e438(int sourceLength) {
+	return ((sourceLength + 2) / 3) * 4;
 }

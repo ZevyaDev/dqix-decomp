@@ -27,7 +27,7 @@ union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; uns
 
 extern "C" int CanBeEnvenomated_02088540(unsigned char*);
 extern "C" int func_020885e0(Struct_020885e0*);
-extern "C" int func_ov024_021e939c(Struct_ov024_021dbaf4_4*, int, int, int);
+extern "C" int SelectPoisonMessage_ov024_021e939c(Struct_ov024_021dbaf4_4*, int, int, int);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int, int, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, Struct_ov024_021e2bd0_6*, int);
 extern "C" void SetEnvenomated_02088560(unsigned char*);
@@ -56,7 +56,7 @@ extern "C" ARM unsigned long long ApplyPoisonStatus_ov024_021e303c(Struct_ov024_
     int isEnvenom = 0;
     if (action->isEnvenom_32_ > 0) isEnvenom = 1;
     if ((float)roll >= chance) return 0;
-    int messageId = func_ov024_021e939c((Struct_ov024_021dbaf4_4*)actionRunner, targetIndex, isEnvenom, 1);
+    int messageId = SelectPoisonMessage_ov024_021e939c((Struct_ov024_021dbaf4_4*)actionRunner, targetIndex, isEnvenom, 1);
     Struct_ov024_021e2bd0_6 resultFlags;
     resultFlags.unknown_0_ = 0;
     resultFlags.highBits_4_ = 0;

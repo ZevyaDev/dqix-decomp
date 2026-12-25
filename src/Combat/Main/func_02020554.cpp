@@ -20,12 +20,12 @@ struct Struct_020fdcb0_3 {
 struct Struct_020fdc60_3 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char flags_2_;
     unsigned char unknown_3_;
 };
 
 extern "C" void func_0201f9b8(Struct_020fdcb0_3 *arg0);
-extern "C" void func_0201f9e8(Struct_020fdc60_3 *arg0);
+extern "C" void ResetPartyMemberPanel_0201f9e8(Struct_020fdc60_3 *panel);
 extern "C" void ClearTreasureMarkers_02026644(char *subScreenDisplay);
 
 extern Struct_020fdcb0_3 gPartyStatsCache_020fdcb0[4];
@@ -54,7 +54,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     for (int var0 = 0; var0 < 4; var0++) {
         func_0201f9b8(&gPartyStatsCache_020fdcb0[var0]);
         (&data_020fdcce)[var0 * 0x20] = 0;
-        func_0201f9e8((Struct_020fdc60_3 *) &gPartyMemberPanels_020fdc60[var0]);
+        ResetPartyMemberPanel_0201f9e8((Struct_020fdc60_3 *) &gPartyMemberPanels_020fdc60[var0]);
     }
 
     arg0->flags_5a4_ |= 1;

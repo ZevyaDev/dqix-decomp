@@ -66,7 +66,7 @@ struct Struct_ov025_021e9d14_3 {
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
-extern "C" int func_ov025_021def24(void* arg0);
+extern "C" int GetMessageAction_ov025_021def24(void* battleScene);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* GetActorResult_ov000_0215feb4(char* actor, int index, int listIndex);
 extern "C" struct Struct_ov025_021e9d14_3* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
@@ -85,7 +85,7 @@ extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" ARM void func_ov025_021e9d14(void) {
     void* var0 = GetBattleScene_ov000_02160130();
     struct Struct_ov025_021e9d14_6* var1 = (struct Struct_ov025_021e9d14_6*)GetCurrentBattleAction_ov000_02160f20(var0);
-    if (func_ov025_021def24(var0) != 0) {
+    if (GetMessageAction_ov025_021def24(var0) != 0) {
         return;
     }
     GameState* var2 = GameState::GetInstance();

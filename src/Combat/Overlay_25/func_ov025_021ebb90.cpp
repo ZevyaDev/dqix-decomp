@@ -10,33 +10,33 @@ enum { Enum_ov025_021ebb90_336 = 0x150, Enum_ov025_021ebb90_28412 = 0x6efc, Enum
 #endif
 
 struct Struct_ov025_021ebb90_6 {
-    int unknown_0_;
+    int pAction_0_;
     unsigned char unknown_4_0_ : 6;
     unsigned char unknown_4_6_ : 2;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
+    unsigned char shownListOrder_5_;
+    unsigned char flags_6_;
     unsigned char unknown_7_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
-    unsigned int unknown_14_;
-    unsigned int unknown_18_;
+    unsigned int elapsedTime_8_;
+    unsigned int duration_c_;
+    unsigned int effectTime_10_;
+    unsigned int firstResultTime_14_;
+    unsigned int resultInterval_18_;
     int unknown_1c_;
-    short unknown_20_;
-    short unknown_22_;
-    unsigned int unknown_24_;
-    int unknown_28_;
-    unsigned short unknown_2c_;
+    short effectId_20_;
+    short soundEffectIndex_22_;
+    unsigned int soundEffectTime_24_;
+    int effectPositionFlags_28_;
+    unsigned short effectTransformFlags_2c_;
     short unknown_2e_;
     short unknown_30_;
     short unknown_32_;
     short unknown_34_;
     short unknown_36_;
-    unsigned char unknown_38_;
-    unsigned char unknown_39_;
-    unsigned char unknown_3a_;
+    unsigned char scaleMode_38_;
+    unsigned char offsetMode_39_;
+    unsigned char shownResultCount_3a_;
     unsigned char unknown_3b_;
-    unsigned short unknown_3c_;
+    unsigned short resultElapsedTime_3c_;
     unsigned short unknown_3e_;
 };
 
@@ -113,7 +113,7 @@ struct Struct_0203a588_2;
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" void func_ov025_021dcc58(void* arg0, unsigned char arg1);
-extern "C" int func_ov000_02162954(void* arg0);
+extern "C" int IsDeathAnimationPlaying_ov000_02162954(void* battleScene);
 extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" void func_ov025_021ebb24(struct Struct_ov025_021ebb90_6* arg0);
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
@@ -151,7 +151,7 @@ extern "C" void UpdateRedirectSequence_ov025_021dcf14(void* battleScene);
 extern "C" void* GetBattleCamera_ov000_02160f14(void* battleScene);
 extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(void* camera, int combatantIndex, int isReframeForced, int partyTargetDrop, float partyDistanceScale);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
-extern "C" void func_ov025_021ecb90(struct Struct_ov025_021ebb90_6* arg0, struct Struct_ov025_021ebb90_6* arg1);
+extern "C" void CopyResultDisplay_ov025_021ecb90(struct Struct_ov025_021ebb90_6* destination, struct Struct_ov025_021ebb90_6* source);
 
 extern int gSoundEffectManager_02108760;
 extern "C" void __clear(void* arg0, unsigned int arg1);
@@ -186,11 +186,11 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
 
     unsigned int var14 = var11->GetEffectiveDeltaTime();
 
-    if (arg0->unknown_301_ != 0 && func_ov000_02162954(var12) != 0) {
+    if (arg0->unknown_301_ != 0 && IsDeathAnimationPlaying_ov000_02162954(var12) != 0) {
         for (int var15 = 0; var15 < 12; var15++) {
-            if (arg0->resultDisplays_0_[var15].unknown_0_ != 0) {
-                if (var14 < arg0->resultDisplays_0_[var15].unknown_c_) arg0->resultDisplays_0_[var15].unknown_c_ -= var14;
-                else arg0->resultDisplays_0_[var15].unknown_c_ = 0;
+            if (arg0->resultDisplays_0_[var15].pAction_0_ != 0) {
+                if (var14 < arg0->resultDisplays_0_[var15].duration_c_) arg0->resultDisplays_0_[var15].duration_c_ -= var14;
+                else arg0->resultDisplays_0_[var15].duration_c_ = 0;
                 return;
             }
         }
@@ -199,12 +199,12 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
 
     int var16 = 0;
     for (int var17 = 0; var17 < 12; var17++) {
-        if (arg0->resultDisplays_0_[var17].unknown_0_ == 0) continue;
+        if (arg0->resultDisplays_0_[var17].pAction_0_ == 0) continue;
         struct Struct_ov025_021ebb90_6* var18 = inline_ov025_021ebb90_2(arg0, var17);
 
-        if ((var18->unknown_6_ & 0xf) == 0xf) {
-            if (var18->unknown_c_ <= var18->unknown_8_ || arg0->displayCount_300_ == 1) {
-                if (var18->unknown_6_ & 0x80) {
+        if ((var18->flags_6_ & 0xf) == 0xf) {
+            if (var18->duration_c_ <= var18->elapsedTime_8_ || arg0->displayCount_300_ == 1) {
+                if (var18->flags_6_ & 0x80) {
                     if (var12[Enum_ov025_021ebb90_28414] != 4) return;
                     if (IsBattleMessageQueueIdle_ov025_021ed2f4(arg0->pMessageQueue_30c_) == 0) return;
                 }
@@ -212,31 +212,31 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 if (arg0->displayCount_300_ != 0) arg0->displayCount_300_--;
                 continue;
             }
-            arg0->resultDisplays_0_[var17].unknown_8_ += var14;
+            arg0->resultDisplays_0_[var17].elapsedTime_8_ += var14;
             return;
         }
 
         struct ActionTarget_ov000_021600f8* var19 = 0;
         struct ActionActor_ov000_02160094* var20 = 0;
         if (var18->unknown_4_6_ == 1) {
-            struct ActionTarget_ov000_021600f8* var21 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].unknown_0_, var18->unknown_4_0_);
+            struct ActionTarget_ov000_021600f8* var21 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].pAction_0_, var18->unknown_4_0_);
             if (var21 != 0) var19 = var21;
         } else if (var18->unknown_4_6_ == 0) {
-            struct ActionActor_ov000_02160094* var22 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].unknown_0_, 0);
+            struct ActionActor_ov000_02160094* var22 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].pAction_0_, 0);
             if (var22 != 0) var20 = var22;
         } else if (var18->unknown_4_6_ == 2 || var18->unknown_4_6_ == 3) {
-            struct ActionTarget_ov000_021600f8* var23 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].unknown_0_, var18->unknown_4_0_);
+            struct ActionTarget_ov000_021600f8* var23 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].pAction_0_, var18->unknown_4_0_);
             if (var23 != 0) var19 = var23;
         }
 
-        unsigned int var24 = arg0->resultDisplays_0_[var17].unknown_8_;
-        unsigned int var25 = var14 + arg0->resultDisplays_0_[var17].unknown_8_;
+        unsigned int var24 = arg0->resultDisplays_0_[var17].elapsedTime_8_;
+        unsigned int var25 = var14 + arg0->resultDisplays_0_[var17].elapsedTime_8_;
 
-        if (!(arg0->resultDisplays_0_[var17].unknown_6_ & 0x10)) {
+        if (!(arg0->resultDisplays_0_[var17].flags_6_ & 0x10)) {
             struct Struct_ov025_021ebb90* var26 = FindActionData_02079e2c((char*)GetActionTables_020797dc(),
-                                                               ((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].unknown_0_)->unknown_0_);
-            for (int var27 = 0; var27 < ((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].unknown_0_)->targetCount_9_; var27++) {
-                struct ActionTarget_ov000_021600f8* var28 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].unknown_0_, var27);
+                                                               ((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].pAction_0_)->unknown_0_);
+            for (int var27 = 0; var27 < ((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].pAction_0_)->targetCount_9_; var27++) {
+                struct ActionTarget_ov000_021600f8* var28 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].pAction_0_, var27);
                 if (var28 != 0) {
                     unsigned char var29 = 0;
                     unsigned char var30 = 0;
@@ -252,7 +252,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                         } else if (var10[var31] == 1 || var10[var31] == 2) {
                             if (var29 == 0) {
                                 if (var12[Enum_ov025_021ebb90_28414] == 0) var12[Enum_ov025_021ebb90_28414] = 1;
-                                if (var30 != 0 && arg0->resultDisplays_0_[var17].unknown_c_ != 0) arg0->resultDisplays_0_[var17].unknown_6_ |= 0x80;
+                                if (var30 != 0 && arg0->resultDisplays_0_[var17].duration_c_ != 0) arg0->resultDisplays_0_[var17].flags_6_ |= 0x80;
                                 func_ov000_021634c8((char*)var12, var28->unknown_e_[var31 - 1]);
                                 *(short*)(var12 + Enum_ov025_021ebb90_28412) = GetLatestTargetCombatantIndex_ov000_0215ffa0(var28);
                             }
@@ -263,7 +263,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
             }
 
             if (var26 == 0 || (var26->unknown_14_ >> 28 != 3 && var26->unknown_14_ >> 28 != 4)) {
-                struct ActionActor_ov000_02160094* var32 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].unknown_0_, 0);
+                struct ActionActor_ov000_02160094* var32 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].pAction_0_, 0);
                 int var33 = 0;
                 if (var32 != 0 && var32 != 0 && inline_ov025_021ebb90(var32->combatantIndex_20_)) {
                     GameObject* var34 = GetPartyMemberBaseByIndex_0200ff1c(var11, var32->combatantIndex_20_);
@@ -279,10 +279,10 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                         if ((var36[var35] == 7 || var36[var35] == 8 || var36[var35] == 6) && GetRedirectStep_ov025_021dcc64(var12) == 0) {
                             func_ov025_021dcc58(var12, 1);
                             struct Struct_ov025_021ebb90_6 var37 = arg0->resultDisplays_0_[var17];
-                            func_ov025_021ecb90((struct Struct_ov025_021ebb90_6*)(var12 + Enum_ov025_021ebb90_28536), &var37);
-                            arg0->resultDisplays_0_[var17].unknown_14_ = 0;
-                            arg0->resultDisplays_0_[var17].unknown_6_ |= 0x18;
-                            if (arg0->unknown_306_ != 0) arg0->resultDisplays_0_[var17].unknown_6_ |= 6;
+                            CopyResultDisplay_ov025_021ecb90((struct Struct_ov025_021ebb90_6*)(var12 + Enum_ov025_021ebb90_28536), &var37);
+                            arg0->resultDisplays_0_[var17].firstResultTime_14_ = 0;
+                            arg0->resultDisplays_0_[var17].flags_6_ |= 0x18;
+                            if (arg0->unknown_306_ != 0) arg0->resultDisplays_0_[var17].flags_6_ |= 6;
                             arg0->unknown_306_ = 0;
                             var16 = 1;
                         }
@@ -293,25 +293,25 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
 
         if (arg0->unknown_306_ != 0) {
             struct Struct_ov025_021ebb90_6 var38 = arg0->resultDisplays_0_[var17];
-            func_ov025_021ecb90((struct Struct_ov025_021ebb90_6*)(var12 + Enum_ov025_021ebb90_28536), &var38);
-            arg0->resultDisplays_0_[var17].unknown_14_ = 0;
-            arg0->resultDisplays_0_[var17].unknown_6_ |= 0x10;
-            arg0->resultDisplays_0_[var17].unknown_6_ |= 0x08;
-            arg0->resultDisplays_0_[var17].unknown_6_ |= 0x04;
-            arg0->resultDisplays_0_[var17].unknown_6_ |= 0x02;
+            CopyResultDisplay_ov025_021ecb90((struct Struct_ov025_021ebb90_6*)(var12 + Enum_ov025_021ebb90_28536), &var38);
+            arg0->resultDisplays_0_[var17].firstResultTime_14_ = 0;
+            arg0->resultDisplays_0_[var17].flags_6_ |= 0x10;
+            arg0->resultDisplays_0_[var17].flags_6_ |= 0x08;
+            arg0->resultDisplays_0_[var17].flags_6_ |= 0x04;
+            arg0->resultDisplays_0_[var17].flags_6_ |= 0x02;
         }
 
-        if (!(arg0->resultDisplays_0_[var17].unknown_6_ & 8)) {
+        if (!(arg0->resultDisplays_0_[var17].flags_6_ & 8)) {
             if (arg0->unknown_302_ == 1) {
-                if (arg0->resultDisplays_0_[var17].unknown_0_ != 0) {
+                if (arg0->resultDisplays_0_[var17].pAction_0_ != 0) {
                     int var39 = arg0->resultDisplays_0_[var17].unknown_4_0_;
                     int var40 = arg0->resultDisplays_0_[var17].unknown_4_6_;
                     int var41 = -1;
                     if (var40 == 1) {
-                        struct ActionTarget_ov000_021600f8* var42 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].unknown_0_, var39);
+                        struct ActionTarget_ov000_021600f8* var42 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)arg0->resultDisplays_0_[var17].pAction_0_, var39);
                         if (var42 != 0) var41 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var42);
                     } else if (var40 == 0) {
-                        struct ActionActor_ov000_02160094* var43 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].unknown_0_, var39);
+                        struct ActionActor_ov000_02160094* var43 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].pAction_0_, var39);
                         if (var43 != 0) var41 = var43->combatantIndex_20_;
                     }
                     if (var41 >= 0) {
@@ -330,18 +330,18 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                         func_ov000_02182a44(var12 + Enum_ov025_021ebb90_28668);
                     }
                 }
-                arg0->resultDisplays_0_[var17].unknown_6_ |= 8;
+                arg0->resultDisplays_0_[var17].flags_6_ |= 8;
             } else {
-                arg0->resultDisplays_0_[var17].unknown_6_ |= 8;
+                arg0->resultDisplays_0_[var17].flags_6_ |= 8;
             }
         }
 
-        if (!(arg0->resultDisplays_0_[var17].unknown_6_ & 2)) {
+        if (!(arg0->resultDisplays_0_[var17].flags_6_ & 2)) {
             int var45 = -1;
-            struct ActionActor_ov000_02160094* var46 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].unknown_0_, 0);
+            struct ActionActor_ov000_02160094* var46 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)arg0->resultDisplays_0_[var17].pAction_0_, 0);
             if (var46 != 0) var45 = var46->combatantIndex_20_;
 
-            if (var24 <= arg0->resultDisplays_0_[var17].unknown_10_ && arg0->resultDisplays_0_[var17].unknown_10_ < var25) {
+            if (var24 <= arg0->resultDisplays_0_[var17].effectTime_10_ && arg0->resultDisplays_0_[var17].effectTime_10_ < var25) {
                 int var47 = 0;
                 if (var19 != 0) var47 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var19);
                 if (var16 != 0) var47 = var19->unknown_e_[0];
@@ -378,15 +378,15 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                     var0.flags_11_.unknown_0_7_ = 0;
                     var0.scale_44_.unknown_8_ = 0x1000;
 
-                    if (arg0->resultDisplays_0_[var17].unknown_28_ & 1) var0.position_2c_.unknown_4_ += var48->obj3D_.GetHeight() / 2;
+                    if (arg0->resultDisplays_0_[var17].effectPositionFlags_28_ & 1) var0.position_2c_.unknown_4_ += var48->obj3D_.GetHeight() / 2;
                     if (var0.position_2c_.unknown_4_ < arg0->minEffectHeight_304_) var0.position_2c_.unknown_4_ = arg0->minEffectHeight_304_;
                     var0.flags_11_.unknown_0_2_ = 0;
 
                     int var50 = (var47 >= 0xc0 && var47 <= 0xc7) ? 1 : 0;
                     if (var50) {
-                        if (var18->unknown_2c_ & 1) {
+                        if (var18->effectTransformFlags_2c_ & 1) {
                             int var51 = 0x1000;
-                            switch (var18->unknown_38_) {
+                            switch (var18->scaleMode_38_) {
                             case 0:
                                 var51 = GetDampedEnemySizeScale_ov000_0216352c(var47, var18->unknown_2e_ / 4096.0f, var18->unknown_30_ / 4096.0f);
                                 break;
@@ -401,8 +401,8 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                             *(Vector3i*)&var0.scale_44_ = *(Vector3i const*)&var1;
                         }
 
-                        if (var18->unknown_2c_ & 2) {
-                            int var52 = var18->unknown_39_;
+                        if (var18->effectTransformFlags_2c_ & 2) {
+                            int var52 = var18->offsetMode_39_;
                             short var53 = 0x1000;
                             switch (var52) {
                             case 0:
@@ -467,20 +467,20 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                     if (var12[Enum_ov025_021ebb90_28665] != 0 && func_ov000_02163c0c(var12, var47) != 0) {
                         var0.position_2c_.unknown_4_ += 0xe66;
                     }
-                    PlayEffect_02057fb4(var49, arg0->resultDisplays_0_[var17].unknown_20_, &var0);
+                    PlayEffect_02057fb4(var49, arg0->resultDisplays_0_[var17].effectId_20_, &var0);
                 }
 
-                if (arg0->resultDisplays_0_[var17].unknown_6_ & 0x20) SetMainBrightness(var13, 0x10, 0xf);
-                arg0->resultDisplays_0_[var17].unknown_6_ |= 2;
+                if (arg0->resultDisplays_0_[var17].flags_6_ & 0x20) SetMainBrightness(var13, 0x10, 0xf);
+                arg0->resultDisplays_0_[var17].flags_6_ |= 2;
             }
         }
 
-        if (!(arg0->resultDisplays_0_[var17].unknown_6_ & 4) && var24 <= arg0->resultDisplays_0_[var17].unknown_24_ && arg0->resultDisplays_0_[var17].unknown_24_ < var25) {
-            PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, arg0->resultDisplays_0_[var17].unknown_22_, 0);
-            arg0->resultDisplays_0_[var17].unknown_6_ |= 4;
+        if (!(arg0->resultDisplays_0_[var17].flags_6_ & 4) && var24 <= arg0->resultDisplays_0_[var17].soundEffectTime_24_ && arg0->resultDisplays_0_[var17].soundEffectTime_24_ < var25) {
+            PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, arg0->resultDisplays_0_[var17].soundEffectIndex_22_, 0);
+            arg0->resultDisplays_0_[var17].flags_6_ |= 4;
         }
 
-        unsigned int var60 = arg0->resultDisplays_0_[var17].unknown_3c_;
+        unsigned int var60 = arg0->resultDisplays_0_[var17].resultElapsedTime_3c_;
         unsigned int var61 = var14 + var60;
         __clear(var8, sizeof(var8));
         int* var62 = var8;
@@ -497,9 +497,9 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
             var62[4] = var20->unknown_2a_;
             var62[5] = var20->unknown_27_;
         }
-        if (arg0->resultDisplays_0_[var17].unknown_5_ != 6) {
+        if (arg0->resultDisplays_0_[var17].shownListOrder_5_ != 6) {
             for (int var64 = 0; var64 < 6; var64++) {
-                if (var64 != arg0->resultDisplays_0_[var17].unknown_5_) var62[var64] = 0;
+                if (var64 != arg0->resultDisplays_0_[var17].shownListOrder_5_) var62[var64] = 0;
             }
         }
 
@@ -516,16 +516,16 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
         if (var18->unknown_4_6_ == 1) var68 = arg0->unknown_311_ == 0;
 
         if (var65 > 0) {
-            for (int var69 = arg0->resultDisplays_0_[var17].unknown_3a_; var69 < var65; var69++) {
-                unsigned int var70 = arg0->resultDisplays_0_[var17].unknown_14_ + var69 * arg0->resultDisplays_0_[var17].unknown_18_;
+            for (int var69 = arg0->resultDisplays_0_[var17].shownResultCount_3a_; var69 < var65; var69++) {
+                unsigned int var70 = arg0->resultDisplays_0_[var17].firstResultTime_14_ + var69 * arg0->resultDisplays_0_[var17].resultInterval_18_;
                 if (!(var60 <= var70 && var70 < var61)) continue;
                 if (func_ov025_021ee438(arg0->pMessageQueue_30c_, arg0->pQueuedResult_308_) != 0 || var68 == 0) {
-                    arg0->pQueuedResult_308_ = DisplayActionResult_ov025_021d8c30(var12, (void*)arg0->resultDisplays_0_[var17].unknown_0_, arg0->resultDisplays_0_[var17].unknown_4_6_,
+                    arg0->pQueuedResult_308_ = DisplayActionResult_ov025_021d8c30(var12, (void*)arg0->resultDisplays_0_[var17].pAction_0_, arg0->resultDisplays_0_[var17].unknown_4_6_,
                                                     var9[var69].unknown_1_, arg0->resultDisplays_0_[var17].unknown_4_0_, var9[var69].unknown_0_, 0);
-                    arg0->resultDisplays_0_[var17].unknown_3a_++;
-                    if (arg0->resultDisplays_0_[var17].unknown_6_ & 0x20) {
+                    arg0->resultDisplays_0_[var17].shownResultCount_3a_++;
+                    if (arg0->resultDisplays_0_[var17].flags_6_ & 0x20) {
                         SetMainBrightness(var13, 0, 0xf);
-                        arg0->resultDisplays_0_[var17].unknown_6_ &= ~0x20;
+                        arg0->resultDisplays_0_[var17].flags_6_ &= ~0x20;
                     }
                     if (func_ov025_021ee438(arg0->pMessageQueue_30c_, arg0->pQueuedResult_308_) == 0 && var68 != 0) {
                         var63 = 1;
@@ -537,22 +537,22 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 var63 = 1;
                 break;
             }
-            if (var65 == arg0->resultDisplays_0_[var17].unknown_3a_) {
-                if (func_ov025_021ee438(arg0->pMessageQueue_30c_, arg0->pQueuedResult_308_) != 0 || (arg0->resultDisplays_0_[var17].unknown_6_ & 0x40) != 0 ||
+            if (var65 == arg0->resultDisplays_0_[var17].shownResultCount_3a_) {
+                if (func_ov025_021ee438(arg0->pMessageQueue_30c_, arg0->pQueuedResult_308_) != 0 || (arg0->resultDisplays_0_[var17].flags_6_ & 0x40) != 0 ||
                     var68 == 0) {
-                    arg0->resultDisplays_0_[var17].unknown_6_ |= 1;
+                    arg0->resultDisplays_0_[var17].flags_6_ |= 1;
                     arg0->pQueuedResult_308_ = 0;
                     if (arg0->displayCount_300_ <= 1) arg0->unknown_310_ = 1;
                 }
             }
         } else {
-            arg0->resultDisplays_0_[var17].unknown_6_ |= 1;
+            arg0->resultDisplays_0_[var17].flags_6_ |= 1;
         }
 
         if (var16 != 0 && GetRedirectStep_ov025_021dcc64(var12) == 1) UpdateRedirectSequence_ov025_021dcf14(var12);
 
-        arg0->resultDisplays_0_[var17].unknown_8_ += var14;
-        if (var63 == 0) arg0->resultDisplays_0_[var17].unknown_3c_ += var14;
+        arg0->resultDisplays_0_[var17].elapsedTime_8_ += var14;
+        if (var63 == 0) arg0->resultDisplays_0_[var17].resultElapsedTime_3c_ += var14;
         return;
     }
 }

@@ -69,7 +69,7 @@ int IsMessageDismissed_ov023_021f4fc8();
 void ResetBattleCamera_ov000_0216d370(void*, int, int, int);
 void SetBattlingPartyMembersVisible_ov000_02163b90(Struct_ov023_021ef6f4_3*, int);
 int GetMessageChoice_020457e0(MessageWindow_020465c0*);
-void func_02011744(GameState*);
+void StoreFollowedTreasureMap_02011744(GameState*);
 }
 
 // USA: UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4
@@ -214,7 +214,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
             treasureMap->UpdateFollowingCompletion(true, 0);
             func_020117cc((char*)gameState, treasureMap);
-            func_02011744(gameState);
+            StoreFollowedTreasureMap_02011744(gameState);
             if (treasureMap->legacy_.GetLearnedMove(treasureMap->legacy_.level_, -1)) phaseState->state_0_ = 9;
             else phaseState->state_0_ = 11;
         }
@@ -222,7 +222,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
         func_ov023_021ed988((char*)battleScene, 1500);
         treasureMap->UpdateFollowingCompletion(false, battleScene->turnCount_58cc_);
         func_020117cc((char*)gameState, treasureMap);
-        func_02011744(gameState);
+        StoreFollowedTreasureMap_02011744(gameState);
         phaseState->state_0_ = 10;
     } else if (phaseState->state_0_ == 9) {
         if (IsMessageDismissed_ov023_021f4fc8()) {

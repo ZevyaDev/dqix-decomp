@@ -18,10 +18,10 @@ struct TextWindow_0205d0e0 {
 
 struct TextWindowManager_0205d81c;
 
-extern "C" void func_ov000_02179cdc(void* arg0, void* arg1);
+extern "C" void ShowPanelCoupDeGraceDescription_ov000_02179cdc(void* battleUI, void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" int GetMessageWindow_020421a0(void);
-extern "C" void func_ov000_02179ed8(void* arg0, void* arg1, void* arg2);
+extern "C" void BuildCoupDeGraceMenuText_ov000_02179ed8(void* battleUI, void* panel, void* text);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -32,7 +32,7 @@ extern "C" void PositionAttachedWindowPair_ov000_02176210(void* windowManager, i
 
 // USA: func_ov000_02179b70
 extern "C" ARM void func_ov000_02179b70(char* arg0, void* arg1, int arg2, int arg3) {
-    func_ov000_02179cdc(arg0, arg1);
+    ShowPanelCoupDeGraceDescription_ov000_02179cdc(arg0, arg1);
     int var0 = *(int*)((char*)arg1 + 0x44);
     int var1 = *(int*)((char*)arg1 + 0x48);
     ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov000_02179b70(char* arg0, void* arg1, int arg2, int ar
 
     void* var3 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
     memset(var3, 0, REGION_OFFSET_1);
-    func_ov000_02179ed8(arg0, arg1, var3);
+    BuildCoupDeGraceMenuText_ov000_02179ed8(arg0, arg1, var3);
 #if defined(jpn)
     OpenTextWindow_0205d304(var2, var3, 0, 1, 0, 1, 0);
 #else

@@ -9,7 +9,7 @@ enum {Enum_ov025_021db7f8_668=0x29c, Enum_ov025_021db7f8_672=0x2a0, Enum_ov025_0
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(void* battle, short* indices, int maxCount, int arg3);
-extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
+extern "C" void SetCombatantPendingResult_0204a00c(unsigned char* combatant, int result);
 extern "C" void HideChainDisplay_ov000_02182498(void* chainDisplay, int isDelayed);
 extern "C" void func_ov017_02195530(unsigned char* arg0);
 extern "C" unsigned char* GetMessageWindow_020421a0();
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov025_021db7f8(Struct_ov025_021db7f8_2* arg0) {
             if (var6->unknown_0_4_ == 1 || var6->unknown_0_4_ == 6) {
                 var6->unknown_0_4_ = 0;
             }
-            func_0204a00c((unsigned char*)var5, 0);
+            SetCombatantPendingResult_0204a00c((unsigned char*)var5, 0);
         }
     }
     HideChainDisplay_ov000_02182498(arg0->unknown_6ffc_, 1);

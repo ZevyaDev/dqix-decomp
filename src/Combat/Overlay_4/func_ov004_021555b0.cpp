@@ -8,7 +8,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" int func_ov023_021e1f0c(int arg0, short arg1, short arg2, short arg3);
+extern "C" int CountCollectedItemListEntries_ov023_021e1f0c(int sortList, short categoryGroup, short category, short subcategory);
 extern "C" void func_ov023_021f65d4(void* arg0, int arg1, int arg2);
 extern "C" void func_ov023_021f6600(void* arg0, int arg1, int arg2);
 extern "C" void SetMenuGridPageNumbers_ov023_021f65b4(void*, void*, short, short);
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov004_021555b0(void* arg0) {
     int var5 = ((Struct_ov004_021555b0*)var4)->inline_ov004_021555b0_43();
     if (!var4) return 0;
 
-    int var6 = func_ov023_021e1f0c(var5, var0, var1, var2);
+    int var6 = CountCollectedItemListEntries_ov023_021e1f0c(var5, var0, var1, var2);
     short var7 = (var6 + 15) / 16;
 
     if (var6 == 0) {

@@ -6,16 +6,16 @@ extern "C" int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Posi
 
 struct Struct_ov001_02157570_2 {
     unsigned char unknown_0_[0x38c];
-    int unknown_38c_;
-    int unknown_390_;
-    int unknown_394_;
+    int currentX_38c_;
+    int currentY_390_;
+    int currentZ_394_;
 };
 struct Struct_ov001_02157570 {
-    int unknown_0_;
+    int x_0_;
     int y_4_;
     int z_8_;
 };
-extern "C" void func_ov001_02157570(struct Struct_ov001_02157570_2* arg0, struct Struct_ov001_02157570* arg1);
+extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157570_2* motionPath, struct Struct_ov001_02157570* outPoint);
 
 extern "C" ARM int fix32_Divide(unsigned int arg0, unsigned int arg1);
 
@@ -56,11 +56,11 @@ extern "C" ARM int func_ov001_021579ac(struct Struct_ov001_021579ac* arg0) {
 
     var4 = 0;
     do {
-        func_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)arg0 + 0xc8), (struct Struct_ov001_02157570*)&var1);
+        GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)arg0 + 0xc8), (struct Struct_ov001_02157570*)&var1);
         if (func_ov001_021573c0((char*)arg0 + 0xc8) != 0) {
             break;
         }
-        func_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)arg0 + 0xc8), (struct Struct_ov001_02157570*)&var2);
+        GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)((char*)arg0 + 0xc8), (struct Struct_ov001_02157570*)&var2);
         var4 += Vector3fix_Distance(&var1, &var2);
     } while (1);
 

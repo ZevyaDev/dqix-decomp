@@ -9,10 +9,9 @@ extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
 #if defined(jpn)
-extern "C" void func_0203bdf4(char* arg0, int arg1);
-#define func_0203c248 func_0203bdf4
+extern "C" void GetSpriteTextString_0203c248(char* arg0, int arg1);
 #else
-extern "C" void func_0203c248(char* arg0, int arg1);
+extern "C" void GetSpriteTextString_0203c248(char* spriteText, int outText);
 #endif
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void __clear(void* arg0, int arg1);
@@ -71,7 +70,7 @@ extern "C" ARM void func_ov000_02179a70(struct Struct_ov000_02179a70* arg0, stru
             char var4[0x80];
 #endif
             __clear(var4, sizeof(var4));
-            func_0203c248(var2->unknown_68_, (int)var4);
+            GetSpriteTextString_0203c248(var2->unknown_68_, (int)var4);
             AppendMenuEntry_02041b70(arg3, var1, var4);
             var1++;
         }

@@ -2,7 +2,7 @@
 
 extern int data_ov031_02249b54;
 
-// USA: func_ov031_022167a8
-extern "C" ARM void func_ov031_022167a8(int arg0) {
-    data_ov031_02249b54 = arg0;
+// USA: SetAccountServerURL_ov031_022167a8
+extern "C" ARM void SetAccountServerURL_ov031_022167a8(int url) {
+    data_ov031_02249b54 = url;
 }

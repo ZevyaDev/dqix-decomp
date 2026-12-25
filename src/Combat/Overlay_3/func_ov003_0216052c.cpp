@@ -21,7 +21,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsMenuLayoutWindowOpen_020811d0(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void GetMenuLayoutTextRect_02080a6c(void* menuLayout, int windowId, short textId, short* outX, short* outY, short* outWidth, short* outHeight);
-extern "C" void func_ov003_021604f4(char* arg0, int arg1, int arg2, short arg3, unsigned char arg4);
+extern "C" void DrawPattyMenuMetatileAt_ov003_021604f4(char* pattyMenu, int x, int y, short metatileIndex, unsigned char destinationObjIndex);
 
 struct Struct_ov003_0216052c {
     short unknown_0_[3];
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov003_0216052c(struct Struct_ov003_0216052c_2* arg0) {
 #else
                     short var12 = var8 - var10 + 1;
 #endif
-                    func_ov003_021604f4((char*)arg0, var11, var12, 0, var4++);
+                    DrawPattyMenuMetatileAt_ov003_021604f4((char*)arg0, var11, var12, 0, var4++);
                 }
             }
             return;

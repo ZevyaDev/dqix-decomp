@@ -16,11 +16,11 @@ struct Struct_02079a58 {
 };
 
 struct Struct_02079bac_2 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 19;
-    unsigned int unknown_3_7_ : 1;
-    Struct_02079bac* unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned int entryCount_0_0_ : 12;
+    unsigned int trailingBlockSize_1_4_ : 19;
+    unsigned int isResolved_3_7_ : 1;
+    Struct_02079bac* pEntries_4_;
+    unsigned char* pTrailingBlock_8_;
 };
 
 typedef int (*Type_02079900)(void*, Struct_02079808*);
@@ -35,10 +35,10 @@ extern "C" int func_02079a58(Struct_02079a58* arg0, SafeAllocator* arg1, void* a
 #endif
 );
 
-extern "C" int func_02079bac(Struct_02079bac_2* arg0, SafeAllocator* arg1, void* arg2,
-                            Type_02079bac arg3, Type_02079bac_2 arg4
+extern "C" int LoadActionDamageTable_02079bac(Struct_02079bac_2* damageTable, SafeAllocator* allocator, void* fileData,
+                            Type_02079bac entryCallback, Type_02079bac_2 tableCallback
 #if !defined(jpn)
-                            , SafeAllocator* arg5
+                            , SafeAllocator* trailingBlockAllocator
 #endif
 );
 

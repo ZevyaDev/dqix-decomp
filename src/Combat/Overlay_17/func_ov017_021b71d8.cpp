@@ -38,7 +38,7 @@ extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void func_ov000_0215ce80(Struct_ov017_021b71d8* arg0);
-extern "C" void func_ov000_0215fab0(Struct_ov017_021b71d8* arg0, unsigned char arg1);
+extern "C" void AddPendingBattleJoin_ov000_0215fab0(Struct_ov017_021b71d8* battle, unsigned char memberIndex);
 
 // USA: func_ov017_021b71d8
 extern "C" ARM void func_ov017_021b71d8(Struct_ov017_021b71d8_3* arg0) {
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov017_021b71d8(Struct_ov017_021b71d8_3* arg0) {
     arg0->pBattle_6b0_ = (Struct_ov017_021b71d8*)arg0->unknown_8_.Allocate(sizeof(Struct_ov017_021b71d8));
     func_ov000_0215ce80(arg0->pBattle_6b0_);
     for (int var1 = 0; var1 < arg0->unknown_6c3_; var1++) {
-        func_ov000_0215fab0(arg0->pBattle_6b0_, arg0->unknown_6c0_[var1]);
+        AddPendingBattleJoin_ov000_0215fab0(arg0->pBattle_6b0_, arg0->unknown_6c0_[var1]);
     }
     memset(arg0->unknown_6c0_, 0, sizeof(arg0->unknown_6c0_));
     arg0->unknown_6c3_ = 0;

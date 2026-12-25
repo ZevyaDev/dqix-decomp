@@ -58,7 +58,7 @@ extern "C" void ExitProgram_0200159c(int arg0) __attribute__((noreturn));
 extern "C" void FlushStream_02001878(void* stream);
 extern "C" float _d2f(double arg0);
 extern "C" double ComputeSine_02009424(double angle);
-extern "C" double func_02008dcc(double arg0);
+extern "C" double ComputeCosine_02008dcc(double angle);
 extern int data_020eec2c;
 
 #define IsTruthy IsScriptValueTrue_ov017_021d49ac
@@ -364,9 +364,9 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 		case 30:
 			rightValue = inline_ov017_021d4e38(scriptVM);
 			if (rightValue.type_0_ == 0) {
-				PushFloat(scriptVM, _d2f(func_02008dcc((double)((float)rightValue.value_4_))));
+				PushFloat(scriptVM, _d2f(ComputeCosine_02008dcc((double)((float)rightValue.value_4_))));
 			} else if (rightValue.type_0_ == 1) {
-				PushFloat(scriptVM, _d2f(func_02008dcc((double)(rightValue.floatValue_4_))));
+				PushFloat(scriptVM, _d2f(ComputeCosine_02008dcc((double)(rightValue.floatValue_4_))));
 			} else {
 				ExitProgram_0200159c(-1);
 			}

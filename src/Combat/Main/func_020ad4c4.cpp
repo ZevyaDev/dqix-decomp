@@ -12,7 +12,7 @@ enum { Enum_020ad4c4_14076 = 0x36fc, Enum_020ad4c4_10164 = 0x27b4 };
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
-extern "C" int func_0201bd74(void* arg0, int arg1, int arg2);
+extern "C" int IsBMDJEntryVisible_0201bd74(void* zone, int entryId, int bmdjId);
 
 struct Struct_020ad4c4 {
     unsigned short unknown_0_;
@@ -47,9 +47,9 @@ extern "C" ARM int func_020ad4c4(struct Struct_020ad4c4* arg0) {
         goto ret0;
     }
     if (*(unsigned short*)((char*)arg0 + Enum_020ad4c4_10164) == var3) {
-        return (func_0201bd74(arg0, var4, 0) == 0) ? 1 : 0;
+        return (IsBMDJEntryVisible_0201bd74(arg0, var4, 0) == 0) ? 1 : 0;
     }
-    return func_0201bd74(arg0, var4, 0);
+    return IsBMDJEntryVisible_0201bd74(arg0, var4, 0);
 
 ret0:
     return 0;

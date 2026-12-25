@@ -16,7 +16,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_0218d5ac(void* arg0);
+extern "C" void UpdateMiniMedalEffectLoad_ov017_0218d5ac(void* gameResources);
 struct Queue_02046b38;
 struct QueueNode_02046b38_2;
 extern "C" int IsNodeInQueue_02046b38(Queue_02046b38* queue, QueueNode_02046b38_2* node);
@@ -73,7 +73,7 @@ extern "C" ARM void UpdatePotOrBarrelLootTask_ov017_021b58b8(Struct_ov017_021b58
 
     GameResources* gameResources = GetGameResources();
     if (gameResources != 0) {
-        func_ov017_0218d5ac((void*)gameResources);
+        UpdateMiniMedalEffectLoad_ov017_0218d5ac((void*)gameResources);
     }
 
     Struct_ov017_021d6c04 stepHandlers = gPotOrBarrelLootStepHandlers_ov017_021d6c04;

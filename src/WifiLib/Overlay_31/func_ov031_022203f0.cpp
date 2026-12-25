@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" unsigned char* func_ov031_02220390(void*);
+extern "C" unsigned char* WriteSimpleStartMessageField_ov031_02220390(void*);
 
 struct Struct_ov031_022203f0 {
     unsigned char unknown_0_;
@@ -24,7 +24,7 @@ extern "C" THUMB int func_ov031_022203f0(struct Struct_ov031_022203f0* arg0) {
     arg0->unknown_6_ = 0;
     arg0->unknown_7_ = 0;
 
-    int var0 = (int)func_ov031_02220390((unsigned char*)arg0 + 8) - (int)arg0;
+    int var0 = (int)WriteSimpleStartMessageField_ov031_02220390((unsigned char*)arg0 + 8) - (int)arg0;
     ((unsigned short*)arg0)[0] = (unsigned short)(var0 - 8);
     return var0;
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
-extern "C" void func_ov031_0223689c(int arg0);
+extern "C" void SetWifiSetupSoundEffectVolume_ov031_0223689c(int volume);
 extern "C" void func_ov031_022368bc(int arg0, int arg1);
 
 struct Struct_ov031_02235488 { unsigned char unknown_0_[0x1a]; unsigned char thumbOffset_1a_; };
@@ -19,7 +19,7 @@ extern "C" ARM void func_ov031_02235488(int arg0) {
     } else {
         var2 = FastIntDivide(0x7f, 6 - var1);
     }
-    func_ov031_0223689c(var2);
+    SetWifiSetupSoundEffectVolume_ov031_0223689c(var2);
 
     int var3;
     if (var1 < 2) {

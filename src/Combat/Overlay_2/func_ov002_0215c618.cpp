@@ -20,8 +20,8 @@ extern "C" void ClearItemSortList_ov023_021e1330(void *sortList);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void *sortList);
 extern "C" void func_ov023_021e1474(struct Struct_ov002_0215b2c8 *arg0, struct ItemTable_0201099c_10 *arg1);
 extern "C" void func_ov023_021e1850(void *arg0, void *arg1, const char *arg2, short *arg3, int arg4);
-extern "C" void func_ov023_021e1870(void *arg0, void *arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov023_021e1814(void *arg0, void *arg1, int arg2, int arg3, int arg4);
+extern "C" void SortItemListByName_ov023_021e1870(void *sortList, void *categoryGroup, int category, int subcategory, int isCollectedOnly);
+extern "C" void SortItemListByType_ov023_021e1814(void *sortList, void *categoryGroup, int category, int subcategory, int isCollectedOnly);
 struct Struct_ov002_0215b458_4 {
     char unknown_0_[0xc5];
     unsigned char flags_c5_;
@@ -77,10 +77,10 @@ extern "C" ARM void SortBagItems_ov002_0215b458(char *arg0, int arg1) {
     ResetItemSortOrder_ov023_021e1518(var1 + 0x400);
     func_ov023_021e1474((struct Struct_ov002_0215b2c8 *) (var1 + 0x400), (struct ItemTable_0201099c_10 *) (arg0 + 0x750));
     if (*(unsigned char *) (arg0 + 0x2000 + 0x2bd) == 2) {
-        func_ov023_021e1870(var1 + 0x400, (void *) 1, -1, -1, 0);
+        SortItemListByName_ov023_021e1870(var1 + 0x400, (void *) 1, -1, -1, 0);
         *(unsigned char *) (arg0 + 0x2000 + 0x2bd) = 1;
     } else {
-        func_ov023_021e1814(var1 + 0x400, (void *) 1, -1, -1, 0);
+        SortItemListByType_ov023_021e1814(var1 + 0x400, (void *) 1, -1, -1, 0);
         *(unsigned char *) (arg0 + 0x2000 + 0x2bd) = 2;
     }
     var10 = var8.Allocate(0x140);

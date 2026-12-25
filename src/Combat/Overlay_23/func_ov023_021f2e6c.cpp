@@ -56,8 +56,8 @@ struct StringList_02072a68_2;
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" unsigned char* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" Struct_ov023_021f2e6c_7 func_ov023_021ed804(Struct_ov023_021f2e6c_7 arg0, void* arg1);
-extern "C" void func_ov023_021edf38(Struct_ov023_021f2e6c_7* arg0, const Struct_ov023_021f2e6c_7& arg1);
+extern "C" Struct_ov023_021f2e6c_7 GetMonsterNoun_ov023_021ed804(Struct_ov023_021f2e6c_7 monsterNoun, void* noun);
+extern "C" void AssignNoun_ov023_021edf38(Struct_ov023_021f2e6c_7* noun, const Struct_ov023_021f2e6c_7& source);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
@@ -194,7 +194,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                     if (enemy != 0) {
                         void* monsterData = *(void**)(enemy + 0x144);
                         if (stealMonsterId == *(short*)((char*)monsterData + 8)) {
-                            func_ov023_021edf38(&monsterNoun, func_ov023_021ed804(monsterNoun, monsterData));
+                            AssignNoun_ov023_021edf38(&monsterNoun, GetMonsterNoun_ov023_021ed804(monsterNoun, monsterData));
                             *(Struct_ov023_021f2e6c_7**)(messageWindow + 0x20) = &monsterNoun;
                             break;
                         }

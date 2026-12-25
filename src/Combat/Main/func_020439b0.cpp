@@ -25,10 +25,7 @@ extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void func_020437bc(void* arg0, void* arg1, int arg2);
 
 struct Struct_0204394c;
-#if defined(jpn)
-#define func_0204394c func_02044104
-#endif
-extern "C" void func_0204394c(struct Struct_0204394c* arg0);
+extern "C" void ClearMessageTextTexture_0204394c(struct Struct_0204394c* textureArena);
 
 struct DisplayWindow_020439b0;
 extern "C" void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0* displayWindow, int isEnabled);
@@ -234,7 +231,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             messageWindow->unknown_19ce_
 #endif
         ) != 0 && messageWindow->unknown_44_ == 0) {
-        func_0204394c((struct Struct_0204394c*)(messageWindow->pTextureArena_1e28_));
+        ClearMessageTextTexture_0204394c((struct Struct_0204394c*)(messageWindow->pTextureArena_1e28_));
     }
     {
         int i;

@@ -2,12 +2,12 @@
 
 struct Struct_ov001_02157570_2 {
     unsigned char unknown_0_[0x38c];
-    int unknown_38c_;
-    int unknown_390_;
-    int unknown_394_;
+    int currentX_38c_;
+    int currentY_390_;
+    int currentZ_394_;
 };
 struct Struct_ov001_02157570 {
-    int unknown_0_;
+    int x_0_;
     int y_4_;
     int z_8_;
 };
@@ -18,7 +18,7 @@ struct Struct_ov009_0218aa28 {
     int unknown_8_;
 };
 
-extern "C" void func_ov001_02157570(struct Struct_ov001_02157570_2* arg0, struct Struct_ov001_02157570* arg1);
+extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157570_2* motionPath, struct Struct_ov001_02157570* outPoint);
 extern "C" int func_ov001_021570b4(void* arg0);
 extern "C" void Vector3fix_Subtract(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
 extern "C" int fix32_Atan2(int arg0, int arg1);
@@ -29,18 +29,18 @@ extern "C" ARM void func_ov001_02157ae0(char* arg0, struct Struct_ov001_02157570
         return;
     }
     if (*(int*)(arg0 + 0x468) != 0) {
-        func_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0xc8), arg1);
+        GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0xc8), arg1);
         *(int*)(arg0 + 0x464) = 0;
         *(int*)(arg0 + 0x468) = 0;
         return;
     }
-    func_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0xc8), arg1);
+    GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0xc8), arg1);
     if (func_ov001_021570b4(arg0 + 0xc8) != 0) {
         *(int*)(arg0 + 0x468) = 1;
     }
     struct Struct_ov001_02157570 var0;
     struct Struct_ov009_0218aa28 var1;
-    func_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0xc8), &var0);
+    GetEventMotionPathPoint_ov001_02157570((struct Struct_ov001_02157570_2*)(arg0 + 0xc8), &var0);
     Vector3fix_Subtract((struct Struct_ov009_0218aa28*)&var0, (struct Struct_ov009_0218aa28*)arg1, &var1);
     if (var1.unknown_0_ == 0 && var1.unknown_8_ == 0) {
         return;

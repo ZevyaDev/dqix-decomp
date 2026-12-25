@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-struct Struct_ov001_02159b94 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov001_02159b94 { int x_0_, y_4_, z_8_; };
 extern "C" int func_ov001_02164754(int, int, int, int, int);
 
-// USA: func_ov001_02159b94
-extern "C" ARM int func_ov001_02159b94(int arg0, int arg1, struct Struct_ov001_02159b94 arg2) {
-    return func_ov001_02164754(arg0, arg1, arg2.unknown_0_, arg2.unknown_4_, arg2.unknown_8_);
+// USA: SetEventActorScale_ov001_02159b94
+extern "C" ARM int SetEventActorScale_ov001_02159b94(int eventObjectSlots, int actorIndex, struct Struct_ov001_02159b94 scale) {
+    return func_ov001_02164754(eventObjectSlots, actorIndex, scale.x_0_, scale.y_4_, scale.z_8_);
 }

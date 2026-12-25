@@ -26,7 +26,7 @@ struct Struct_02077788 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" Vector3fix func_020341e0(void* arg0);
-extern "C" int func_020322c0(int arg0, int* arg1, int arg2);
+extern "C" int GetWallNormalFacingDot_020322c0(int wallTriangle, int* facing, int facingAngle);
 extern "C" void SendFieldMonsterIdleState_020794f8(void* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 struct LocalWireless_0202c1a4;
@@ -66,7 +66,7 @@ extern "C" ARM void UpdateFieldMonsterChaseState_02077788(struct Struct_02077788
     int isBlockedByWall = 0;
     if (wallTriangle != 0) {
         int facing = monster->targetFacing_ae_;
-        if (func_020322c0(wallTriangle, &facing, facing) < 0x199) {
+        if (GetWallNormalFacingDot_020322c0(wallTriangle, &facing, facing) < 0x199) {
             isBlockedByWall = 1;
         }
     }

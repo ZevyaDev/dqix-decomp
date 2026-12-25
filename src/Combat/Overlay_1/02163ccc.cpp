@@ -4,7 +4,7 @@
 #include "Resource/GameResources.h"
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
-extern "C" void func_ov017_021b621c(void* arg0, SafeAllocator* arg1, void* arg2);
+extern "C" void ResetBattleTransitionTask_ov017_021b621c(void* node, SafeAllocator* allocator, void* effectObject);
 extern SafeAllocator* data_ov001_021658b8[8];
 
 struct Queue_020469f8;
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov001_02163ccc(char* arg0, int arg1) {
 #endif
 
     if (arg1 < 1) {
-        func_ov017_021b621c(var5, var0, 0);
+        ResetBattleTransitionTask_ov017_021b621c(var5, var0, 0);
         PrependToQueue_020469f8((struct Queue_020469f8*)var4, (struct QueueNode_020469f8_2*)var5);
     } else {
         var6 = GetScriptValueAsInt_ov017_021d60f4(arg0);
@@ -53,7 +53,7 @@ extern "C" ARM int func_ov001_02163ccc(char* arg0, int arg1) {
             ((Object3D*)var3)->MakeVisible();
             ((Object3D*)var3)->EnableFlag(0x40000000);
         }
-        func_ov017_021b621c(var5, var0, var3);
+        ResetBattleTransitionTask_ov017_021b621c(var5, var0, var3);
         *(short*)(var5 + 0xfe) = (short)var2;
         PrependToQueue_020469f8((struct Queue_020469f8*)var4, (struct QueueNode_020469f8_2*)var5);
     }

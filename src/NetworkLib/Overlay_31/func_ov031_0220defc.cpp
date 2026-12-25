@@ -17,7 +17,7 @@ extern Struct_ov031_0220defc_2* gAccessPointConnection_ov031_0224e53c;
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
 extern "C" int ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int);
 extern "C" void InvalidateDataCacheRange(const void*, unsigned int);
-extern "C" void func_ov031_0220ec5c(int, unsigned short);
+extern "C" void StoreFoundAccessPoint_ov031_0220ec5c(int, unsigned short);
 extern "C" void func_ov031_0220d9c8(short, short, int, int, int);
 extern "C" unsigned int func_ov031_0220db38(unsigned int);
 extern "C" unsigned int func_ov031_0220db64(unsigned int);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
                 int var1 = 0;
                 if ((int)arg0->unknown_e_ > 0) {
                     do {
-                        func_ov031_0220ec5c(arg0->unknown_10_[var1], arg0->unknown_50_[var1]);
+                        StoreFoundAccessPoint_ov031_0220ec5c(arg0->unknown_10_[var1], arg0->unknown_50_[var1]);
                         func_ov031_0220d9c8(7, 0, arg0->unknown_10_[var1], (int)arg0, 0x71a);
                         ++var1;
                     } while (var1 < arg0->unknown_e_);

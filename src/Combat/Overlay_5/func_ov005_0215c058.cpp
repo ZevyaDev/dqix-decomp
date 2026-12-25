@@ -83,7 +83,7 @@ extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 extern "C" int ChangeEquipMenuPage_ov005_021585fc(Struct_ov005_0215c058_4* equipMenuUI, int pageStep);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_0215c058_4* equipMenuUI);
 extern "C" void InitSelectionFrame_ov005_021536e0(Struct_ov005_0215c058_3* frame);
-extern "C" void func_ov005_021553b4(Struct_ov005_0215c058_4* arg0, int arg1, int* arg2, int* arg3);
+extern "C" void GetEquipMenuSelectionPosition_ov005_021553b4(Struct_ov005_0215c058_4* equipMenuUI, int selectionIndex, int* outX, int* outY);
 extern "C" void SetSelectionFrameTargetPosition_ov005_02154d18(Struct_ov005_0215c058_3* frame, int x, int y);
 extern "C" void SetSelectionFramePosition_ov005_02154d34(Struct_ov005_0215c058_3* frame, int x, int y);
 extern "C" void SetSelectionFrameTargetSize_ov005_02154d50(Struct_ov005_0215c058_3* frame, int width, int height);
@@ -188,7 +188,7 @@ extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215
             movedItemFrame.rightOffset_c_ = 0x3000;
             movedItemFrame.bottomOffset_14_ = 0x3000;
             movedItemFrame.topOffset_10_ = -0x3000;
-            func_ov005_021553b4(equipMenuUI, equipMenuUI->movedSlot_3de0_ % 16 + 8, &cellX, &cellY);
+            GetEquipMenuSelectionPosition_ov005_021553b4(equipMenuUI, equipMenuUI->movedSlot_3de0_ % 16 + 8, &cellX, &cellY);
             int frameX = cellX << 12;
             int frameY = cellY << 12;
             SetSelectionFrameTargetPosition_ov005_02154d18(&movedItemFrame, frameX, frameY);

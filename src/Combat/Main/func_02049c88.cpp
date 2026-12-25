@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 #include "std_library_functions.h"
 struct BattlePosition_02049c88 { int x_0_; int facing_4_; int z_8_; };
-struct Struct_02049520_2 { unsigned char unknown_0_; unsigned char unknown_1_; unsigned short unknown_2_; unsigned short unknown_4_; unsigned char unknown_6_; };
+struct Struct_02049520_2 { unsigned char sidestepDirection_0_; unsigned char remainingStepCount_1_; unsigned short sidestepSpeed_2_; unsigned short sidestepDelay_4_; unsigned char sidestepCount_6_; };
 struct CombatantBattleState_02049c88_2 {
     int unknown_0_;
     BattlePosition_02049c88 lineupPosition_4_;
@@ -25,7 +25,7 @@ struct CombatantBattleState_02049c88_2 {
     char unknown_6d_[3];
 };
 struct Combatant_02049c88_3 { GameObject unknown_0_; CombatantBattleState_02049c88_2* pBattleState_13c_; };
-extern "C" void func_02049550(Struct_02049520_2*);
+extern "C" void ClearSidestep_02049550(Struct_02049520_2*);
 
 // USA: SetCombatantBattleState_02049c88
 extern "C" ARM void SetCombatantBattleState_02049c88(Combatant_02049c88_3* combatant, CombatantBattleState_02049c88_2* battleState) {
@@ -52,7 +52,7 @@ extern "C" ARM void SetCombatantBattleState_02049c88(Combatant_02049c88_3* comba
     combatant->pBattleState_13c_->unknown_1c_[2] = 0xff;
     combatant->pBattleState_13c_->unknown_1c_[3] = 0xff;
     combatant->pBattleState_13c_->isOnBattlefield_56_ = 1;
-    func_02049550(&combatant->pBattleState_13c_->sidestep_4e_);
+    ClearSidestep_02049550(&combatant->pBattleState_13c_->sidestep_4e_);
     combatant->pBattleState_13c_->alphaTransition_60_.Reset();
     memset(combatant->pBattleState_13c_->delayedAnimation_58_, 0, 6);
     combatant->pBattleState_13c_->unknown_68_ = 0;

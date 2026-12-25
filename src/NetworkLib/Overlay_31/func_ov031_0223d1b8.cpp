@@ -32,7 +32,7 @@ struct Struct_ov031_02290d40_2 {
 
 extern Struct_ov031_02290d40_2 gInput_ov031_02290d40;
 
-extern "C" void func_ov031_0223cb10(unsigned short arg0, unsigned short arg1, Struct_ov031_0223d1b8* arg2);
+extern "C" void StorePosition_ov031_0223cb10(unsigned short x, unsigned short y, Struct_ov031_0223d1b8* position);
 extern "C" int FastIntModulus(int arg0, int arg1);
 
 // USA: func_ov031_0223d1b8
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov031_0223d1b8(void) {
         if (var5->isHeld == 1 && var5->missingCoordFlags == 0) {
             var1 = 1;
             ConvertTouchScreenSampleToPixels(&var4, var5);
-            func_ov031_0223cb10(var4.x, var4.y, &gInput_ov031_02290d40.pInputState_4_->unknown_28_);
+            StorePosition_ov031_0223cb10(var4.x, var4.y, &gInput_ov031_02290d40.pInputState_4_->unknown_28_);
             break;
         }
         var0++;

@@ -4,7 +4,7 @@
 struct Struct_ov000_021599f4 { char unknown_0_[0x5c]; unsigned char effectTurns_5c_[35]; unsigned char wearOffCounts_7f_[35]; };
 struct Struct_ov000_02182efc { int effectIndex_0_; int wearOffCount_4_; };
 struct ModifiableCombatStats_02088660;
-extern "C" int func_ov000_02156038(GameObject*);
+extern "C" int IsParalysed_ov000_02156038(GameObject*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" int IsConfused_ov000_021543f4(GameObject*);
 extern "C" int HasRoughNTumble_ov000_02156404(GameObject*);
@@ -43,7 +43,7 @@ extern "C" ARM void CountDownCombatantEffectTurns_ov000_021599f4(void*, int comb
     unsigned char* effectTurns = ((Struct_ov000_021599f4*)combatant->currentStats_)->effectTurns_5c_;
     unsigned char* wearOffCounts = ((Struct_ov000_021599f4*)combatant->currentStats_)->wearOffCounts_7f_;
     unsigned char areAilmentsActive[3];
-    areAilmentsActive[0] = func_ov000_02156038(combatant);
+    areAilmentsActive[0] = IsParalysed_ov000_02156038(combatant);
     areAilmentsActive[1] = IsAsleep_020882f8((unsigned char*)combatant->currentStats_);
     areAilmentsActive[2] = IsConfused_ov000_021543f4(combatant);
     unsigned char* isAilmentActive = areAilmentsActive;

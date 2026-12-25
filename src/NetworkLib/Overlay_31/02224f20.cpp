@@ -14,7 +14,7 @@ static inline const Struct_ov031_02248a0c* inline_ov031_02224f20(int arg0) {
     return &gKeyboardKeyPositions_ov031_02248a0c[arg0];
 }
 extern "C" void SetKeyboardRowY_ov031_02224ca4(int, int, int);
-extern "C" void func_ov031_02224fa4(int, int);
+extern "C" void SetKeyboardKeyHighlight_ov031_02224fa4(int, int);
 
 // USA: func_ov031_02224f20
 extern "C" ARM void func_ov031_02224f20(int arg0) {
@@ -31,6 +31,6 @@ extern "C" ARM void func_ov031_02224f20(int arg0) {
     } while (var0 < 4);
     if (arg0 == 2) var1 = 1;
     else if (arg0 == 1) var2 = 1;
-    func_ov031_02224fa4(47, var1);
-    func_ov031_02224fa4(48, var2);
+    SetKeyboardKeyHighlight_ov031_02224fa4(47, var1);
+    SetKeyboardKeyHighlight_ov031_02224fa4(48, var2);
 }

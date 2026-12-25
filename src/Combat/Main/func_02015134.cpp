@@ -17,23 +17,23 @@ extern "C" void func_0204bf44(Struct_02015134_3*, void*, Struct_02015134_4*, uns
 
 extern char data_020ef1ee;
 
-// USA: func_02015134
-extern "C" ARM int func_02015134(Zone3D* arg0, Struct_02012ff0* arg1, Struct_02014a24* arg2) {
-    Struct_02015134* var0 = (Struct_02015134*)arg0;
-    Struct_02015134_2* var1 = (Struct_02015134_2*)arg1;
-    void* var2 = *(void**)((char*)var0 + Enum_02015134_104);
-    char var3[0x50];
-    unsigned int var4;
-    func_02014d18(arg2->fileName_4_, &data_020ef1ee, var3);
-    void* var5 = GetFileFromNARCInMemory(var3);
-    if (var5) {
-        var1->unknown_4_ = ((SafeAllocator*)var2)->Allocate(0x4c);
-        if (var1->unknown_4_ == 0) return 0;
-        void* var6 = DecompressLZ77FileIntoAllocatedSpace(&(*(SafeAllocator*)var2), var5, &var4);
-        if (var6 == 0) return 0;
-        func_0204bf30(var1->unknown_4_);
-        func_0204bf44((Struct_02015134_3*)var1->unknown_4_, var2, (Struct_02015134_4*)var6, var4);
+// USA: LoadBMDJCollision_02015134
+extern "C" ARM int LoadBMDJCollision_02015134(Zone3D* zone, Struct_02012ff0* slot, Struct_02014a24* record) {
+    Struct_02015134* zoneView = (Struct_02015134*)zone;
+    Struct_02015134_2* slotView = (Struct_02015134_2*)slot;
+    void* allocator = *(void**)((char*)zoneView + Enum_02015134_104);
+    char filePath[0x50];
+    unsigned int unpackedSize;
+    func_02014d18(record->fileName_4_, &data_020ef1ee, filePath);
+    void* packedCollisionFile = GetFileFromNARCInMemory(filePath);
+    if (packedCollisionFile) {
+        slotView->pContent_4_ = ((SafeAllocator*)allocator)->Allocate(0x4c);
+        if (slotView->pContent_4_ == 0) return 0;
+        void* collisionFileData = DecompressLZ77FileIntoAllocatedSpace(&(*(SafeAllocator*)allocator), packedCollisionFile, &unpackedSize);
+        if (collisionFileData == 0) return 0;
+        func_0204bf30(slotView->pContent_4_);
+        func_0204bf44((Struct_02015134_3*)slotView->pContent_4_, allocator, (Struct_02015134_4*)collisionFileData, unpackedSize);
     }
-    var1->unknown_0_ = 1;
+    slotView->contentKind_0_ = 1;
     return 1;
 }

@@ -12,14 +12,14 @@ struct Struct_020dbf18 {
     int loadState_10_;
 };
 
-// USA: func_020dbf18
-extern "C" ARM int func_020dbf18(struct Struct_020dbf18* arg0, int arg1, int arg2, int arg3, int arg4) {
-    int var0 = (int)BackgroundLoader::GetInstance();
-    func_020dbf70((struct Struct_020dbdc0*)arg0);
-    arg0->unknown_0_ = arg2;
-    arg0->unknown_4_ = arg3;
-    arg0->unknown_8_ = arg4;
-    arg0->unknown_c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)(arg1), (SafeAllocator*)(0));
-    arg0->loadState_10_ = 1;
+// USA: StartEffectLoad_020dbf18
+extern "C" ARM int StartEffectLoad_020dbf18(struct Struct_020dbf18* effectLoader, int filePath, int allocator, int textureArena, int effectId) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    func_020dbf70((struct Struct_020dbdc0*)effectLoader);
+    effectLoader->unknown_0_ = allocator;
+    effectLoader->unknown_4_ = textureArena;
+    effectLoader->unknown_8_ = effectId;
+    effectLoader->unknown_c_ = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)(filePath), (SafeAllocator*)(0));
+    effectLoader->loadState_10_ = 1;
     return 0;
 }

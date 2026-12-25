@@ -7,7 +7,7 @@ extern unsigned char gAOSSSession_ov031_0224e6e0[];
 extern "C" unsigned int SwapBytes32_ov031_0221e610(unsigned int value);
 extern "C" void SetAOSSSessionStatus_ov031_0221d060(int status);
 extern "C" void Memset_ov031_0221e52c(void* destination, int value, unsigned int length);
-extern "C" int func_ov031_0221db48(int arg0, Struct_ov031_0221d450* arg1, int arg2, void* arg3, void* arg4);
+extern "C" int ReadAOSSKeyBlock_ov031_0221db48(int keySetIndex, Struct_ov031_0221d450* block, int remainingLength, void* keySets, void* itemEntries);
 
 // USA: func_ov031_0221d52c
 // KEEP-NAME
@@ -18,7 +18,7 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
     }
     Struct_ov031_0221d3b0* var0 = &arg1->unknown_c_;
     Struct_ov031_0221d450* var1 = &arg1->unknown_24_;
-    if (DecryptAndCheckAOSSReplyId_ov031_0221d7e0(&arg3->unknown_0_[1], &var0->unknown_10_) < 0) {
+    if (DecryptAndCheckAOSSReplyId_ov031_0221d7e0(&arg3->unknown_0_[1], &var0->messageId_10_) < 0) {
         ++*arg2;
         return arg0;
     }
@@ -36,7 +36,7 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
         return -1;
     }
     Memset_ov031_0221e52c(data_ov031_0224eda0, 0, 0x6a0);
-    if (func_ov031_0221db48(0, var1, SwapBytes16_ov031_0221e638(var0->unknown_a_),
+    if (ReadAOSSKeyBlock_ov031_0221db48(0, var1, SwapBytes16_ov031_0221e638(var0->bodyLength_a_),
             data_ov031_0224eda0, &data_ov031_0224e720) < 0) {
         ++*arg2;
         return arg0;

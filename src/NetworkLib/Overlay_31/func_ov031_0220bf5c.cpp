@@ -4,32 +4,32 @@
 extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short*, int);
 extern "C" void func_ov031_0220be04(unsigned short*, int, int, int);
 
-// USA: func_ov031_0220bf5c
-extern "C" ARM void func_ov031_0220bf5c(unsigned short* arg0, unsigned short* arg1, int arg2) {
-    int var0;
-    int var1;
-    int var2;
-    int var3;
-    unsigned int var4;
-    int var5;
-    var5 = GetSignificantWordCount_ov031_0220bb24(arg1, arg2);
-    if (arg2 > var5 * 2) VectorizedMemset(arg0 + var5 * 2, 0, (arg2 - var5 * 2) * 2);
-    for (var0 = 0; var0 < var5; var0++) {
-        var2 = var0 * 2;
-        if (var2 >= arg2) break;
-        var4 = arg1[var0] * arg1[var0];
-        arg0[var2] = var4;
-        if (var2 == arg2 - 1) break;
-        arg0[var2 + 1] = var4 >> 16;
+// USA: SquareBigNumber_ov031_0220bf5c
+extern "C" ARM void SquareBigNumber_ov031_0220bf5c(unsigned short* square, unsigned short* words, int wordCount) {
+    int i;
+    int k;
+    int resultWordIndex;
+    int j;
+    unsigned int wordProduct;
+    int significantWordCount;
+    significantWordCount = GetSignificantWordCount_ov031_0220bb24(words, wordCount);
+    if (wordCount > significantWordCount * 2) VectorizedMemset(square + significantWordCount * 2, 0, (wordCount - significantWordCount * 2) * 2);
+    for (i = 0; i < significantWordCount; i++) {
+        resultWordIndex = i * 2;
+        if (resultWordIndex >= wordCount) break;
+        wordProduct = words[i] * words[i];
+        square[resultWordIndex] = wordProduct;
+        if (resultWordIndex == wordCount - 1) break;
+        square[resultWordIndex + 1] = wordProduct >> 16;
     }
-    for (var3 = 0; var3 < var5; var3++) {
-        for (var1 = var3 + 1; var1 < var5 && (var2 = var3 + var1) < arg2; var1++) {
-            var4 = arg1[var1] * arg1[var3];
-            if (var4 <= 0x7fff8000u) {
-                func_ov031_0220be04(arg0, var4 * 2, var2, arg2);
+    for (j = 0; j < significantWordCount; j++) {
+        for (k = j + 1; k < significantWordCount && (resultWordIndex = j + k) < wordCount; k++) {
+            wordProduct = words[k] * words[j];
+            if (wordProduct <= 0x7fff8000u) {
+                func_ov031_0220be04(square, wordProduct * 2, resultWordIndex, wordCount);
             } else {
-                func_ov031_0220be04(arg0, var4, var2, arg2);
-                func_ov031_0220be04(arg0, var4, var2, arg2);
+                func_ov031_0220be04(square, wordProduct, resultWordIndex, wordCount);
+                func_ov031_0220be04(square, wordProduct, resultWordIndex, wordCount);
             }
         }
     }

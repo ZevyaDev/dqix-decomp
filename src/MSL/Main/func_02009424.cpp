@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" double ComputeReducedAngleSine_020085cc(double angle, double angleTail, int hasAngleTail);
-extern "C" int func_02007028(double arg0, double* arg1);
+extern "C" int ReduceAngleToQuadrant_02007028(double angle, double* reducedAngle);
 extern "C" double ComputeReducedAngleCosine_020076f0(double angle, double angleTail);
 
 // USA: ComputeSine_02009424
@@ -19,7 +19,7 @@ extern "C" ARM double ComputeSine_02009424(double angle) {
     } else if (highWord >= 0x7ff00000) {
         return angle - angle;
     } else {
-        quadrant = func_02007028(angle, reducedAngle);
+        quadrant = ReduceAngleToQuadrant_02007028(angle, reducedAngle);
         switch (quadrant & 3) {
         case 0:
             return ComputeReducedAngleSine_020085cc(reducedAngle[0], reducedAngle[1], 1);

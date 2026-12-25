@@ -51,7 +51,7 @@ extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int IsInParty_02086ef0(Struct_ov002_0216c42c* party, int objectIndex);
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov017_021d2cc0(void* arg0);
+extern "C" void SendMemberRecovery_ov017_021d2cc0(void* body);
 
 // USA: func_ov002_0216c42c
 extern "C" ARM void func_ov002_0216c42c(char* arg0, Struct_ov002_0216c42c_5* arg1, Struct_ov002_0216c42c_6* arg2) {
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov002_0216c42c(char* arg0, Struct_ov002_0216c42c_5* arg
     }
     var2.unknown_7_ = var3;
     var2.unknown_e_ = GetProtagonistObjectIndex_020100a8(var0);
-    func_ov017_021d2cc0(&var2);
+    SendMemberRecovery_ov017_021d2cc0(&var2);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

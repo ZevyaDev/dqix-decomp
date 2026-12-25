@@ -69,7 +69,7 @@ struct Struct_02015ef4_8 {
 extern "C" int func_02015ae4(Struct_02015ef4_8*);
 extern "C" int func_02015cd0(Struct_02015ef4_8*);
 extern "C" void* func_02094d5c(Struct_02015ef4_3*, int);
-extern "C" void func_020159c0(Struct_020159c0_2*, int);
+extern "C" void HideOpenerChestLootSprites_020159c0(Struct_020159c0_2*, int);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" int GetItemGraphicNumber_020de234(ItemData_02015ef4_4*, int);
 extern "C" int sprintf(char*, const char*, ...);
@@ -115,7 +115,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
             var1->unknown_16_ = 8;
             return 0;
         }
-        func_020159c0((Struct_020159c0_2*)arg0, (signed char)var4);
+        HideOpenerChestLootSprites_020159c0((Struct_020159c0_2*)arg0, (signed char)var4);
         if (var1->unknown_14_ == var5) {
             if (var9->unknown_4_2_ == 1) {
                 Struct_020e6e88 var10 = gGoldSpritePath_020e6e88;

@@ -6,10 +6,10 @@ enum{Enum_ov004_021613f8_6=6,Enum_ov004_021613f8_11=0xb,Enum_ov004_021613f8_7=7,
 #endif
 
 extern "C" int HasPartyMember_ov004_0215f74c(int menu, int partyMemberIndex);
-extern "C" void func_ov004_0215fdfc(void*);
-extern "C" int func_ov004_0215e9dc(void*, void*, int, int);
+extern "C" void ShowNextMemberAttributes_ov004_0215fdfc(void*);
+extern "C" int GetNextUnlockedVocationSlot_ov004_0215e9dc(void*, void*, int, int);
 extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
-extern "C" void func_ov004_02161514(void*);
+extern "C" void ShowVocationSpells_ov004_02161514(void*);
 extern "C" void func_ov004_02161c18(void*);
 extern "C" void func_ov004_02162108(void*);
 extern "C" void func_ov004_0215ef9c(int);
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov004_021613f8(void* arg0) {
 
     void* var0 = *(void**)(D021707e8 + 0x1c);
     if (!HasPartyMember_ov004_0215f74c((int)arg0, (int)var0)) {
-        func_ov004_0215fdfc(arg0);
+        ShowNextMemberAttributes_ov004_0215fdfc(arg0);
         return 0;
     }
 
@@ -39,12 +39,12 @@ extern "C" ARM int func_ov004_021613f8(void* arg0) {
 
     switch (*(unsigned char*)(D021707e8 + Enum_ov004_021613f8_7) - 0x64) {
     case 0:
-        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)func_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
+        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)GetNextUnlockedVocationSlot_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
         ShowVocationAttributes_ov004_0216033c(arg0);
         break;
     case 1:
-        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)func_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
-        func_ov004_02161514(arg0);
+        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)GetNextUnlockedVocationSlot_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
+        ShowVocationSpells_ov004_02161514(arg0);
         break;
     case 2:
         func_ov004_0215ef9c(1);

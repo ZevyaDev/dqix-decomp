@@ -24,7 +24,7 @@ void UpdateCombatantDefense(int, int);
 void UpdateCombatantAgility(int, int);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" int func_ov024_021e95d4(Struct_ov024_021e4910*, int, Struct_ov024_021e4910_2*, unsigned char, signed char, unsigned char, unsigned char);
-extern "C" int func_ov024_021e96e4(Struct_ov024_021e4910*, int, Struct_ov024_021e4910_2*, unsigned char, signed char, unsigned char, unsigned char);
+extern "C" int SelectAgilityBuffMessage_ov024_021e96e4(Struct_ov024_021e4910*, int, Struct_ov024_021e4910_2*, unsigned char, signed char, unsigned char, unsigned char);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, void*, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
@@ -59,7 +59,7 @@ extern "C" ARM unsigned long long ApplyDefenseAndAgilityBuffStatus_ov024_021e491
         isAgilityChanged = 1;
     }
     if (isAgilityChanged) {
-        int agilityMessageId = func_ov024_021e96e4(actionRunner, targetIndex, action, (unsigned char)isLowering, (signed char)buff, 1, 1);
+        int agilityMessageId = SelectAgilityBuffMessage_ov024_021e96e4(actionRunner, targetIndex, action, (unsigned char)isLowering, (signed char)buff, 1, 1);
         AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, agilityMessageId);
     }
     union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;

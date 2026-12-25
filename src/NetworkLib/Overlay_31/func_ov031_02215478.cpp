@@ -4,7 +4,7 @@ extern "C" void* GetWifiConnectionBuffer_ov031_022133f8(int bufferFlag);
 extern "C" int func_ov031_022191e0(void);
 extern "C" unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" int func_ov031_02219220(void);
-extern "C" void func_ov031_02219080(void);
+extern "C" void ReleaseConnectionTest_ov031_02219080(void);
 
 // USA: func_ov031_02215478
 extern "C" ARM int func_ov031_02215478(char* arg0) {
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov031_02215478(char* arg0) {
         if (*(unsigned char*)(var0 + 0x15) == var2) {
             *(int*)(var0 + 0x10) = func_ov031_02219220();
         }
-        func_ov031_02219080();
+        ReleaseConnectionTest_ov031_02219080();
         if (var1 == 0xb) {
             return 0xf;
         }

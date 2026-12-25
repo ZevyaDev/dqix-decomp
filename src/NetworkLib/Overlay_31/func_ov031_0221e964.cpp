@@ -12,9 +12,9 @@ struct Struct_ov031_0224f4c0_3 {
 struct Struct_ov031_0224f4e0;
 extern Struct_ov031_0224f4c0_3 gAOSSAllocatorProcs_ov031_0224f4c0;
 extern Struct_ov031_0224f4e0 gAOSSWirelessEvents_ov031_0224f4e0;
-extern "C" int func_ov031_0221f02c(int, int, int, unsigned int);
+extern "C" int StartAOSSAccessPointSearch_ov031_0221f02c(int, int, int, unsigned int);
 extern "C" ARM int DequeueValue_020c7ea0(Struct_ov031_0224f4e0*, int*, int);
-extern "C" int func_ov031_0221efe8(Struct_ov031_0221e964_3*, int);
+extern "C" int CopyFoundAccessPoints_ov031_0221efe8(Struct_ov031_0221e964_3*, int);
 extern "C" int func_ov031_0221f11c();
 extern "C" void func_ov031_0221e6e8(Struct_ov031_0221e964_3*, Struct_ov031_0221e964*);
 extern "C" void func_ov031_0221e7bc(ProcessorContext**);
@@ -30,7 +30,7 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
     Struct_ov031_0221e964_3* var5 = (Struct_ov031_0221e964_3*)gAOSSAllocatorProcs_ov031_0224f4c0.unknown_0_(0x3000);
     if (!var5) return -1;
     void* var6 = var5;
-    if (!func_ov031_0221f02c(0, 0, 0, 0x30bffe)) goto release;
+    if (!StartAOSSAccessPointSearch_ov031_0221f02c(0, 0, 0, 0x30bffe)) goto release;
     {
         Alarm var7;
         int var8;
@@ -41,7 +41,7 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
             switch (var8) {
             case 19:
                 if (!var2) {
-                    if (var4) var3 = func_ov031_0221efe8(var5, 64);
+                    if (var4) var3 = CopyFoundAccessPoints_ov031_0221efe8(var5, 64);
                     if (!func_ov031_0221f11c()) goto cancel;
                     var2 = 1;
                 }
@@ -50,7 +50,7 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
                 if (!var2) {
                     if (var4 < 8) ++var4;
                     else {
-                        var3 = func_ov031_0221efe8(var5, 64);
+                        var3 = CopyFoundAccessPoints_ov031_0221efe8(var5, 64);
                         if (!func_ov031_0221f11c()) goto cancel;
                         var2 = 1;
                     }

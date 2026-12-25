@@ -58,7 +58,7 @@ struct Struct_020771fc_3 {
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" int func_020322c0(void* arg0, int* arg1);
+extern "C" int GetWallNormalFacingDot_020322c0(void* wallTriangle, int* facing);
 extern "C" void SendFieldMonsterIdleState_020794f8(Struct_020771fc_2* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 extern "C" Struct_020771fc_3* GetZone3D_02012fe4(void);
 extern "C" int GetGroundHeight_02018fbc(Struct_020771fc_3* zone, Vector3i* position);
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateFieldMonsterWalkState_020771fc(Struct_020771fc_2* mons
     int isBlockedByWall = 0;
     if (wallTriangle != 0) {
         int facing = monster->targetFacing_ae_;
-        if (func_020322c0(wallTriangle, &facing) < 0x199) {
+        if (GetWallNormalFacingDot_020322c0(wallTriangle, &facing) < 0x199) {
             isBlockedByWall = 1;
         }
     }

@@ -3,7 +3,7 @@
 
 extern void* data_ov031_0224e588;
 
-extern "C" void func_ov031_0221038c(int arg0);
+extern "C" void SetDataTransferConnectionRequest_ov031_0221038c(int request);
 extern "C" void func_ov031_02210618(void);
 bool IsContextInactive(ProcessorContext* context);
 void UnblockContexts(struct BlockedContextList* list);
@@ -13,7 +13,7 @@ extern "C" ARM int func_ov031_022101e0(void) {
 	if (data_ov031_0224e588 == NULL) {
 		return 1;
 	}
-	func_ov031_0221038c(2);
+	SetDataTransferConnectionRequest_ov031_0221038c(2);
 	if (!IsContextInactive((ProcessorContext*)((char*)data_ov031_0224e588 + 0xa10))) {
 		func_ov031_02210618();
 		return 0;

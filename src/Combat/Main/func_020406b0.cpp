@@ -3,22 +3,22 @@
 
 struct Struct_020406b0 {
     char unknown_0_[0x14];
-    void* unknown_14_;
-    void* unknown_18_;
-    void* unknown_1c_;
+    void* pSprite_14_;
+    void* pModelObject_18_;
+    void* pGameObject_1c_;
 };
 
-// USA: func_020406b0
-extern "C" ARM void func_020406b0(struct Struct_020406b0* arg0) {
-    if (arg0->unknown_14_ != NULL) {
-        *(unsigned int*)((char*)arg0->unknown_14_ + 0x50) |= 1;
+// USA: HideNPC_020406b0
+extern "C" ARM void HideNPC_020406b0(struct Struct_020406b0* npc) {
+    if (npc->pSprite_14_ != NULL) {
+        *(unsigned int*)((char*)npc->pSprite_14_ + 0x50) |= 1;
         return;
     }
-    if (arg0->unknown_18_ != NULL) {
-        ((Object3D*)((unsigned char*)arg0->unknown_18_))->MakeHidden();
+    if (npc->pModelObject_18_ != NULL) {
+        ((Object3D*)((unsigned char*)npc->pModelObject_18_))->MakeHidden();
         return;
     }
-    if (arg0->unknown_1c_ != NULL) {
-        ((Object3D*)((unsigned char*)arg0->unknown_1c_))->MakeHidden();
+    if (npc->pGameObject_1c_ != NULL) {
+        ((Object3D*)((unsigned char*)npc->pGameObject_1c_))->MakeHidden();
     }
 }

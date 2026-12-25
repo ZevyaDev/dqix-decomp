@@ -30,8 +30,8 @@ extern Struct_ov031_02210bec* data_ov031_0224e588;
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int func_020d2f28(char* arg0, const char* arg1, int arg2);
-extern "C" int func_ov031_0221042c(unsigned char* arg0);
-extern "C" int func_ov031_022104e4(unsigned char* arg0);
+extern "C" int SendDataTransferMessageBytes_ov031_0221042c(unsigned char* message);
+extern "C" int ReceiveDataTransferMessage_ov031_022104e4(unsigned char* buffer);
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 extern "C" void EndDataTransferConnectRequest_ov031_022103f8(void* state);
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
@@ -59,11 +59,11 @@ extern "C" ARM void func_ov031_02210bec(void) {
     var3->unknown_10_ = data_ov031_0224e588->unknown_28_;
     var3->unknown_14_ = data_ov031_0224e588->unknown_2c_;
     func_020d2f28(var3->unknown_18_, data_ov031_0224e588->unknown_89_, var0 + 1);
-    if (func_ov031_0221042c(var2) != var1) {
+    if (SendDataTransferMessageBytes_ov031_0221042c(var2) != var1) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
-    var4 = func_ov031_022104e4(var2);
+    var4 = ReceiveDataTransferMessage_ov031_022104e4(var2);
     if (var4 < 0xc || var4 != var3->unknown_0_) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;

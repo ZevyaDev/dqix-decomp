@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-struct Struct_ov017_021c8f3c_3 { unsigned short unknown_0_; short unknown_2_; unsigned short unknown_4_; unsigned short unknown_6_; unsigned short unknown_8_; unsigned char unknown_a_; };
+struct Struct_ov017_021c8f3c_3 { unsigned short fieldMonsterId_0_; short facingAngle_2_; unsigned short positionX_4_; unsigned short positionY_6_; unsigned short positionZ_8_; unsigned char state_a_; };
 
-// USA: func_ov017_021c90f8
-extern "C" ARM void func_ov017_021c90f8(Struct_ov017_021c8f3c_3* arg0, Struct_ov017_021c8f3c_3* arg1) {
-	arg0->unknown_0_ = arg1->unknown_0_;
-	arg0->unknown_2_ = arg1->unknown_2_;
-	arg0->unknown_4_ = arg1->unknown_4_;
-	arg0->unknown_6_ = arg1->unknown_6_;
-	arg0->unknown_8_ = arg1->unknown_8_;
-	arg0->unknown_a_ = arg1->unknown_a_;
+// USA: CopyFieldMonsterPlacement_ov017_021c90f8
+extern "C" ARM void CopyFieldMonsterPlacement_ov017_021c90f8(Struct_ov017_021c8f3c_3* destination, Struct_ov017_021c8f3c_3* source) {
+	destination->fieldMonsterId_0_ = source->fieldMonsterId_0_;
+	destination->facingAngle_2_ = source->facingAngle_2_;
+	destination->positionX_4_ = source->positionX_4_;
+	destination->positionY_6_ = source->positionY_6_;
+	destination->positionZ_8_ = source->positionZ_8_;
+	destination->state_a_ = source->state_a_;
 }

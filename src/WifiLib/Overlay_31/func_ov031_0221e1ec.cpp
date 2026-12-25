@@ -1,35 +1,35 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0221e1ec {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned char* unknown_8_;
-    unsigned int unknown_c_;
+    unsigned int counter_0_;
+    unsigned int swapIndex_4_;
+    unsigned char* pPermutation_8_;
+    unsigned int permutationSize_c_;
 };
 
-// USA: func_ov031_0221e1ec
-extern "C" THUMB void func_ov031_0221e1ec(Struct_ov031_0221e1ec* arg0, const unsigned char* arg1, unsigned int arg2, unsigned int arg3) {
-    unsigned char* var0 = arg0->unknown_8_;
-    unsigned int var1;
-    unsigned int var2;
-    unsigned int var3;
-    arg0->unknown_0_ = arg0->unknown_4_ = 0;
-    arg0->unknown_c_ = arg3;
-    for (var1 = 0; var1 < arg3; var1++) {
-        var0[var1] = var1;
+// USA: InitializeAOSSKeystream_ov031_0221e1ec
+extern "C" THUMB void InitializeAOSSKeystream_ov031_0221e1ec(Struct_ov031_0221e1ec* cipherState, const unsigned char* key, unsigned int keyLength, unsigned int permutationSize) {
+    unsigned char* permutation = cipherState->pPermutation_8_;
+    unsigned int i;
+    unsigned int swapIndex;
+    unsigned int keyIndex;
+    cipherState->counter_0_ = cipherState->swapIndex_4_ = 0;
+    cipherState->permutationSize_c_ = permutationSize;
+    for (i = 0; i < permutationSize; i++) {
+        permutation[i] = i;
     }
-    var2 = 0;
-    var3 = 0;
-    for (var1 = 0; var1 < arg3; var1++) {
-        unsigned char var4 = var0[var1];
-        unsigned char var5;
-        var2 = (var2 + arg1[var3] + var4) % arg0->unknown_c_;
-        var5 = var0[var2];
-        var0[var2] = var4;
-        var0[var1] = var5;
-        var3++;
-        if (var3 >= arg2) {
-            var3 = 0;
+    swapIndex = 0;
+    keyIndex = 0;
+    for (i = 0; i < permutationSize; i++) {
+        unsigned char entry = permutation[i];
+        unsigned char swappedEntry;
+        swapIndex = (swapIndex + key[keyIndex] + entry) % cipherState->permutationSize_c_;
+        swappedEntry = permutation[swapIndex];
+        permutation[swapIndex] = entry;
+        permutation[i] = swappedEntry;
+        keyIndex++;
+        if (keyIndex >= keyLength) {
+            keyIndex = 0;
         }
     }
 }

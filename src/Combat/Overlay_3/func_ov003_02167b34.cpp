@@ -44,8 +44,8 @@ struct Struct_ov003_02167b34_3 {
 extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 extern "C" void FillMemberInfoPanelProfile_ov003_02167e28(Struct_ov003_02167b34_3* memberInfoPanel, BaseCombatStats* name, int gender, unsigned char vocation, int revocationCount, int level, int experience);
-extern "C" void func_ov003_02167fa4(Struct_ov003_02167b34_3* arg0, int arg1, unsigned char* arg2);
-extern "C" void func_ov003_02168088(struct Struct_ov003_02167b34_2* arg0, int* arg1);
+extern "C" void FillMemberInfoPanelSkills_ov003_02167fa4(Struct_ov003_02167b34_3* memberInfoPanel, int vocation, unsigned char* skillPoints);
+extern "C" void FillMemberInfoPanelStats_ov003_02168088(struct Struct_ov003_02167b34_2* memberInfoPanel, int* stats);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
 static inline BaseCombatStats* inline_02069120(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->baseStats_; }
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov003_02167b34(Struct_ov003_02167b34_3* arg0) {
     Struct_ov003_02167b34* var1 = (Struct_ov003_02167b34*)func_02053c6c((unsigned char*)var0);
     CalculatePartyMemberStats_02083e28(var1, 0);
     FillMemberInfoPanelProfile_ov003_02167e28(arg0, inline_02069120(var0), var1->unknown_49c_0_, var1->unknown_950_, var1->unknown_186_[var1->unknown_950_], var1->unknown_16c_[var1->unknown_950_], var1->unknown_138_[var1->unknown_950_]);
-    func_ov003_02167fa4(arg0, var1->unknown_950_ & 0xff, var1->unknown_464_);
+    FillMemberInfoPanelSkills_ov003_02167fa4(arg0, var1->unknown_950_ & 0xff, var1->unknown_464_);
     int var2[12];
     var2[0] = var1->unknown_0_0_;
     var2[1] = var1->unknown_1_2_;
@@ -71,6 +71,6 @@ extern "C" ARM void func_ov003_02167b34(Struct_ov003_02167b34_3* arg0) {
     var2[9] = var0->baseStats_->primaryStats.attack;
     var2[10] = var0->baseStats_->primaryStats.defense;
     var2[11] = var1->unknown_c_0_;
-    func_ov003_02168088((struct Struct_ov003_02167b34_2*)arg0, var2);
+    FillMemberInfoPanelStats_ov003_02168088((struct Struct_ov003_02167b34_2*)arg0, var2);
     OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_10_, 0);
 }

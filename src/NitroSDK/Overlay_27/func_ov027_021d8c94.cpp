@@ -10,8 +10,8 @@ extern void* gMultibootParent_ov027_021e33ec;
 
 extern "C" int func_ov027_021d9bdc(void);
 extern "C" void func_ov027_021d9e04(int arg0, short arg1);
-extern "C" unsigned int func_ov027_021dd024();
-extern "C" unsigned int func_ov027_021dd038();
+extern "C" unsigned int GetMultibootGameID_ov027_021dd024();
+extern "C" unsigned int GetMultibootSessionID_ov027_021dd038();
 extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
 extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 
@@ -93,8 +93,8 @@ extern "C" ARM void func_ov027_021d8c94(int arg0, void* arg1) {
             }
             var7++;
         } while (var7 < 0x10);
-        unsigned int var11 = func_ov027_021dd024();
-        unsigned int var12 = func_ov027_021dd038();
+        unsigned int var11 = GetMultibootGameID_ov027_021dd024();
+        unsigned int var12 = GetMultibootSessionID_ov027_021dd038();
         int var13 = func_ov027_021dd04c();
         func_ov027_021dae40(var11, var12, var13);
         break;

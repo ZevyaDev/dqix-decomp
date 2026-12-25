@@ -32,7 +32,7 @@ extern "C" void SendFieldMonsterState_ov017_021c95ec(int,int,int,int,int,Struct_
 extern "C" void func_ov017_021c9168(int,int,int,int,Struct_ov017_021c48f0_3,Struct_ov017_021c48f0_3,int);
 extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int,int,int,Struct_ov017_021c48f0_3,int,int,int);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*); extern "C" void SendNPCCompanion_ov017_021ce400(int,int);
-extern "C" int TestPartyMemberFlags_02039790(void*,int); extern "C" void func_ov017_021bd4d0(void*,int,int,int); extern "C" void SendPartyPositions_ov017_021c3e18(unsigned char);
+extern "C" int TestPartyMemberFlags_02039790(void*,int); extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(void*,int,int,int); extern "C" void SendPartyPositions_ov017_021c3e18(unsigned char);
 
 // USA: HandleZoneArrivalPacket_ov017_021c48f0
 extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObjectIndex,Struct_ov017_021c48f0_5* packet,GameState* gameState,GameResources* gameResources,LocalWireless_0202c1a4* wireless) {
@@ -106,6 +106,6 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
     }
     Struct_ov017_021c48f0* party=(Struct_ov017_021c48f0*)GetParty_02010828(gameState);
     if(IsNotLocalWirelessGuest_0202c508(wireless) && party->npcCompanionKind_f7d_!=0) SendNPCCompanion_ov017_021ce400(party->npcCompanionKind_f7d_,*GetZone3D_02012fe4());
-    if(gameState->GetPartyMemberByIndex(leaderObjectIndex)!=NULL && TestPartyMemberFlags_02039790(gameState->GetPartyMemberByIndex(leaderObjectIndex),0x20)) func_ov017_021bd4d0(eventTask,(unsigned char)leaderObjectIndex,0,1);
+    if(gameState->GetPartyMemberByIndex(leaderObjectIndex)!=NULL && TestPartyMemberFlags_02039790(gameState->GetPartyMemberByIndex(leaderObjectIndex),0x20)) SetMemberGroupVisibility_ov017_021bd4d0(eventTask,(unsigned char)leaderObjectIndex,0,1);
     if(zoneId==*GetZone3D_02012fe4()) SendPartyPositions_ov017_021c3e18(0);
 }

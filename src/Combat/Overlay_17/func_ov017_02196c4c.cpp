@@ -30,7 +30,7 @@ extern "C" unsigned char* func_0205ec34(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
-extern "C" int func_02053cdc(int* arg0);
+extern "C" int IsPartyMemberRaised_02053cdc(int* partyMember);
 extern "C" int func_02039760(void* arg0);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 int NextRandomBetween(struct Random* rng, int lo, int hi);
@@ -106,7 +106,7 @@ extern "C" ARM int TryStartShipEncounter_ov017_02196c4c(Struct_ov017_02196c4c* g
     if (activeZone == NULL) {
         return 2;
     }
-    if (func_02053cdc((int*)currentLeader)) {
+    if (IsPartyMemberRaised_02053cdc((int*)currentLeader)) {
         return 2;
     }
     if (*(unsigned int*)((unsigned char*)currentLeader + Enum_ov017_02196c4c_396) & 1) {

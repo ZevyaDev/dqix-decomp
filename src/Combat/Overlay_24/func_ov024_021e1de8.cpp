@@ -3,7 +3,7 @@
 #include "Util/Random.h"
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
-extern "C" int func_02088e04(unsigned char* arg0);
+extern "C" int CanBecomeEnraged_02088e04(unsigned char* stats);
 extern "C" void func_02088e48(unsigned char* arg0, unsigned char arg1);
 extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char* enemy, int hasNewRageTarget);
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
@@ -20,7 +20,7 @@ extern "C" ARM void* func_ov024_021e1de8(struct Struct_ov024_021e1de8_2* arg0, s
 	if (!var0) return 0;
 	struct Struct_ov024_021e1de8_3* var1 = *(struct Struct_ov024_021e1de8_3**)((char*)var0 + 0x148);
 	if (!var1) return 0;
-	if (func_02088e04((unsigned char*)var0->currentStats_)) {
+	if (CanBecomeEnraged_02088e04((unsigned char*)var0->currentStats_)) {
 		int var2 = NextRandomBetween((struct Random*)arg0->unknown_10_, var1->unknown_28_, var1->unknown_29_);
 		if (var2 > 0) {
 			func_02088e48((unsigned char*)var0->currentStats_, (unsigned char)var2);

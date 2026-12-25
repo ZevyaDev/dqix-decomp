@@ -12,7 +12,7 @@ extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc*, int);
 extern "C" void SetMenuCursorIndex_0205bb04(void*, int);
 struct Struct_02000c9c_8;
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
-extern "C" void func_ov023_021da100(char*, char*, int);
+extern "C" void BuildCompanionCreationConfirmationText_ov023_021da100(char*, char*, int);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void*, void*, int, int, int, int, int);
 #else
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov023_021d9f88(void* arg0) {
     var0->windowManagers_1f8_[1].unknown_b5_ = 1;
     var0->windowManagers_1f8_[1].unknown_b6_ = 0;
     memset(var0->pTextBuffer_f8_, 0, 0x800);
-    func_ov023_021da100((char*)var0, var0->pTextBuffer_f8_, 0);
+    BuildCompanionCreationConfirmationText_ov023_021da100((char*)var0, var0->pTextBuffer_f8_, 0);
     OpenTextWindow_0205d304(&var0->windowManagers_1f8_[1], var0->pTextBuffer_f8_, 0, 0, 0, 0, 0);
 #else
     int var4 = 0x10;
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov023_021d9f88(void* arg0) {
     var6->unknown_b6_ = 0;
     void* var7 = var0->pTextBuffer_f8_;
     memset(var7, 0, 0x960);
-    func_ov023_021da100((char*)var0, (char*)var7, 0);
+    BuildCompanionCreationConfirmationText_ov023_021da100((char*)var0, (char*)var7, 0);
     OpenTextWindow_0205d304(var6, var7, 0, 0, 0, 0, 0, 1);
 #endif
 }

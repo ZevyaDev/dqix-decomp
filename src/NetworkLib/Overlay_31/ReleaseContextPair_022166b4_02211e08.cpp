@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" ARM void func_ov031_022166b4(void);
+extern "C" ARM void FreeAccessPointSettingsScan_ov031_022166b4(void);
 extern "C" int func_ov031_02216360(void);
 extern "C" ARM void func_ov031_02211d54(int, int, int, int, int);
 extern "C" int AdvanceWifiConnection_ov031_02212ee8(void);
@@ -27,14 +27,14 @@ extern "C" ARM void func_ov031_02211e08(void) {
         gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_10_ = func_ov031_02216360();
         return;
     case 2: {
-        func_ov031_022166b4();
+        FreeAccessPointSettingsScan_ov031_022166b4();
         char* var0 = (char*)gNetworkConnectionState_ov031_0224e5b4.unknown_4_;
         func_ov031_02211d54((int)(var0 + 0x14), (int)(var0 + 0x34), *(int*)(var0 + 0x54), (int)(var0 + 0x58), 8);
         gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_10_ = 0;
         return;
     }
     case 3:
-        func_ov031_022166b4();
+        FreeAccessPointSettingsScan_ov031_022166b4();
         gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_0_ = -1;
         gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_c_ = 1;
         return;

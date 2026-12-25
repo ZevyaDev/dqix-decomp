@@ -17,7 +17,7 @@ extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_0222de08(void);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" int func_ov031_0222dd70(int);
-extern "C" void func_ov031_0222df84(void);
+extern "C" void DrawAddressDigits_ov031_0222df84(void);
 extern "C" void func_ov031_0222e048(void);
 extern "C" void func_ov031_0222e1ac(void);
 extern "C" int func_ov031_0222e224(void);
@@ -91,6 +91,6 @@ extern "C" ARM void UpdateAddressEntry_ov031_0222da60(void) {
             func_ov031_02225c4c(0);
         break;
     }
-    func_ov031_0222df84();
+    DrawAddressDigits_ov031_0222df84();
     func_ov031_0222e048();
 }

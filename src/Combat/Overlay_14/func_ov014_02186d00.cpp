@@ -102,7 +102,7 @@ struct Struct_0201099c_3;
 extern "C" struct Struct_ov003_0215d4fc* func_ov014_021842a0(void*, short);
 struct Struct_ov014_02185c90_3;
 extern "C" void* func_ov014_021893c4(Struct_ov014_02185c90_3*, int);
-extern "C" struct Struct_ov000_021700dc* func_ov014_0218940c(void*, int, void*);
+extern "C" struct Struct_ov000_021700dc* GetMonsterHaunt_ov014_0218940c(void*, int, void*);
 extern "C" int* func_ov014_02189430(void*, int, void*);
 extern "C" void DrawLayoutElements_ov023_021e257c(void*);
 struct BGLayer_02020cb8;
@@ -230,7 +230,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                         for (var27 = 0; var27 < 2; var27++) {
                             if (var27 < var29->hauntCount_3_4_) {
                                 SetBit0(var18, var28);
-                                struct Struct_ov000_021700dc* var30 = func_ov014_0218940c(arg0->monsterHaunts_1c_, var27, var29);
+                                struct Struct_ov000_021700dc* var30 = GetMonsterHaunt_ov014_0218940c(arg0->monsterHaunts_1c_, var27, var29);
                                 int* var31 = func_ov014_02189430(arg0->monsterHaunts_1c_, var27, var29);
                                 if (var30->unknown_2_0_) {
                                     SetLayoutGroupText_ov023_021e23d0(var18, var28, (int)((void*)*var31), 0xa, 0xf);
@@ -241,7 +241,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                             }
                         }
                         if (var29->hauntCount_3_4_ >= 3) {
-                            if (func_ov014_0218940c(arg0->monsterHaunts_1c_, 2, var29)->unknown_2_0_) {
+                            if (GetMonsterHaunt_ov014_0218940c(arg0->monsterHaunts_1c_, 2, var29)->unknown_2_0_) {
                                 SetBit0(var18, 0x10);
                                 SetLayoutGroupText_ov023_021e23d0(var18, 0x10, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x10))), 0xa, 0xf);
                             }

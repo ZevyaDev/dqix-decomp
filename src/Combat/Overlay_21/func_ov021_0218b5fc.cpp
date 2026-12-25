@@ -103,7 +103,7 @@ extern "C" int GetGameMode_0200fb9c(char* gameState);
 extern "C" void UpdateInput_02012efc();
 extern "C" void DrawHeroCreationScene_ov021_0218bb30(void* scene);
 extern "C" void func_020bbcb4();
-extern "C" void func_ov009_02184ca4(void* arg0);
+extern "C" void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(void* menu);
 extern "C" void UploadOAMBuffers_0203bdb0(OAMManager_0203bdb0* oamManager);
 void UpdateAndApplyBrightness(GameResources* resources);
 extern "C" void DestroyCompanionCreation_ov009_02184848(void* menu);
@@ -243,7 +243,7 @@ extern "C" ARM void RunHeroCreationScene_ov021_0218b5fc(Struct_ov021_0218b5fc* s
         scene->allowBrightnessApply_28_ = 1;
         WaitForVBlank_020c9820();
         func_020bbcb4();
-        func_ov009_02184ca4(scene->pCreationMenu_40_);
+        CopyCompanionCreationMenuToVRAM_ov009_02184ca4(scene->pCreationMenu_40_);
         UploadOAMBuffers_0203bdb0((OAMManager_0203bdb0*)func_0203bd08());
         UpdateAndApplyBrightness((GameResources*)scene);
         data_02114e50++;

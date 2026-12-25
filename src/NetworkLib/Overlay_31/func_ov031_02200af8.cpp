@@ -2,7 +2,7 @@
 
 extern "C" ARM void* func_ov031_02200af8(int* arg0);
 extern "C" ARM void func_ov031_02202e44(void* arg0, int arg1);
-extern "C" ARM void func_ov031_0220186c(void* arg0, int arg1);
+extern "C" ARM void ProcessARPPacket_ov031_0220186c(void* arpPacket, int packetLength);
 extern "C" ARM void func_ov031_02200bb8(void);
 
 // USA: func_ov031_02203008
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov031_02203008(void) {
                 func_ov031_02202e44(var1 + 0xe, var0 - 0xe);
                 break;
             case 0x806:
-                func_ov031_0220186c(var1 + 0xe, var0 - 0xe);
+                ProcessARPPacket_ov031_0220186c(var1 + 0xe, var0 - 0xe);
                 break;
             }
         }

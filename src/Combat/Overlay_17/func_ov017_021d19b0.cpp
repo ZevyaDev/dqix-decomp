@@ -20,7 +20,7 @@ struct Struct_ov017_021d19b0 {
 extern "C" ARM void func_ov017_021d19b0(int arg0, struct Struct_ov017_021d19b0* arg1) {
     Zone3D* var0 = (Zone3D*)GetZone3D_02012fe4();
     if (arg1->unknown_4_ == var0->currentZoneID_) {
-        Struct_020134e0::Struct_02018300* var1 = func_02018c20(var0, arg1->unknown_6_);
+        Struct_020134e0::Struct_02018300* var1 = GetDoorByIndex_02018c20(var0, arg1->unknown_6_);
         if (var1 == NULL)
             return;
         OpenDoor_02018300(var0, var1, arg1->unknown_8_, 0, 0);

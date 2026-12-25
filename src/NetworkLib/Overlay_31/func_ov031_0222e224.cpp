@@ -10,7 +10,7 @@ struct Struct_ov031_0222e224 {
 extern Struct_ov031_02248ee0_3 gAddressEntryPageParameters_ov031_02248ee0;
 extern Struct_ov031_0222e224* gAddressEntryPage_ov031_02290c98;
 
-extern "C" void func_ov031_022366d8(unsigned char* arg0, unsigned char* arg1);
+extern "C" void ParseAddressDigits_ov031_022366d8(unsigned char* addressDigits, unsigned char* outAddress);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
 extern "C" int IsUsableIPAddress_ov031_0221b258(unsigned char* ipAddress);
 
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov031_0222e224(void) {
         var5 += 3;
     } while (var7 < 4);
 
-    func_ov031_022366d8(var8->unknown_8_, var2);
+    ParseAddressDigits_ov031_022366d8(var8->unknown_8_, var2);
 
     GetWifiSetupPageArguments_ov031_02227520(&var1, NULL);
     if (var1 == 1) {

@@ -11,7 +11,7 @@
 extern "C" void GetZone3D_02012fe4();
 extern "C" void* func_0202ae18();
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" int func_02023a9c(char* arg0, int arg1);
+extern "C" int UpdateTreasureMarkerLootLeft_02023a9c(char* subScreenDisplay, int markerIndex);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
                               unsigned short palette, unsigned char rotScaleDataIndex, int scaleX, int scaleY);
 
@@ -51,7 +51,7 @@ extern "C" ARM void func_02023b5c(void *arg0, int arg1, int arg2, int arg3, int 
     bool var2 = true;
     unsigned char var3 = var0->unknown_780_;
     for (int var4 = 0; var4 < var3; var4++) {
-        if (!func_02023a9c(static_cast<char *>(arg0), var4)) continue;
+        if (!UpdateTreasureMarkerLootLeft_02023a9c(static_cast<char *>(arg0), var4)) continue;
         Vector3i var5;
         var5 = var0->unknown_784_[var4].unknown_10_;
         fix32_t var6 = var0->unknown_38_;

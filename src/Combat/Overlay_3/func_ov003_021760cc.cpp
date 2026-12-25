@@ -69,7 +69,7 @@ extern "C" int AppendText_02042058(char *, const char *);
 extern "C" Struct_ov003_021760cc_4 *GetMessageWindow_020421a0();
 extern "C" void __clear(void *, int);
 extern "C" void InitNoun_020e46c4(void *);
-extern "C" void func_020e5334(Struct_ov003_021760cc_3 *, void *, unsigned int, int);
+extern "C" void CopyNounFromFile_020e5334(Struct_ov003_021760cc_3 *, void *, unsigned int, int);
 extern "C" void ClearMessageParams_02046380(Struct_ov003_021760cc_4 *);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *, int);
 extern "C" Struct_ov003_021760cc *FindItemData_020dedd0(ItemTable_0201099c_10 *, int);
@@ -244,9 +244,9 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_5 *sh
             backgroundLoader->GetLoadedFileByID(shop->loadTaskId_fec_, &itemNameFile, &itemNameFileSize);
             if (itemNameFile) {
                 if (shop->messageId_1036_ == 0x1e && shop->equippedItemId_1048_ != -1) {
-                    func_020e5334(&itemNoun, itemNameFile, itemNameFileSize, shop->equippedItemId_1048_);
+                    CopyNounFromFile_020e5334(&itemNoun, itemNameFile, itemNameFileSize, shop->equippedItemId_1048_);
                 } else {
-                    func_020e5334(&itemNoun, itemNameFile, itemNameFileSize, shop->itemId_103a_);
+                    CopyNounFromFile_020e5334(&itemNoun, itemNameFile, itemNameFileSize, shop->itemId_103a_);
                 }
             }
             backgroundLoader->RemoveTask(shop->loadTaskId_fec_);

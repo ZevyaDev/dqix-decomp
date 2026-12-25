@@ -9,28 +9,28 @@ extern "C" void ResetBattleSceneDeferredCalls_ov025_021dcd5c(void* battleScene);
 #endif
 extern unsigned short* gDownloadPlayState_ov031_02290d14;
 
-// USA: func_ov031_02238a88
-extern "C" ARM void func_ov031_02238a88(int arg0) {
-	if (SetMultibootChildCommand_ov027_021d8b40(arg0, 2) == 0) {
-		unsigned short var0 = (unsigned short)~(1 << arg0);
-		int var1 = DisableIRQInterrupts();
-		gDownloadPlayState_ov031_02290d14[1] &= var0;
-		gDownloadPlayState_ov031_02290d14[2] &= var0;
-		gDownloadPlayState_ov031_02290d14[3] &= var0;
-		gDownloadPlayState_ov031_02290d14[4] &= var0;
-		gDownloadPlayState_ov031_02290d14[5] &= var0;
-		gDownloadPlayState_ov031_02290d14[6] &= var0;
-		SetIRQInterruptState(var1);
+// USA: StartChildDownloadOrDropChild_ov031_02238a88
+extern "C" ARM void StartChildDownloadOrDropChild_ov031_02238a88(int childId) {
+	if (SetMultibootChildCommand_ov027_021d8b40(childId, 2) == 0) {
+		unsigned short otherChildMask = (unsigned short)~(1 << childId);
+		int priorState = DisableIRQInterrupts();
+		gDownloadPlayState_ov031_02290d14[1] &= otherChildMask;
+		gDownloadPlayState_ov031_02290d14[2] &= otherChildMask;
+		gDownloadPlayState_ov031_02290d14[3] &= otherChildMask;
+		gDownloadPlayState_ov031_02290d14[4] &= otherChildMask;
+		gDownloadPlayState_ov031_02290d14[5] &= otherChildMask;
+		gDownloadPlayState_ov031_02290d14[6] &= otherChildMask;
+		SetIRQInterruptState(priorState);
 #if defined(jpn)
-		func_ov027_021dcd5c((void*)arg0);
+		func_ov027_021dcd5c((void*)childId);
 #else
-		ResetBattleSceneDeferredCalls_ov025_021dcd5c((void*)arg0);
+		ResetBattleSceneDeferredCalls_ov025_021dcd5c((void*)childId);
 #endif
 	} else {
-		int var2 = DisableIRQInterrupts();
-		int var3 = ~(1 << arg0);
-		gDownloadPlayState_ov031_02290d14[3] &= var3;
-		gDownloadPlayState_ov031_02290d14[4] |= (1 << arg0);
-		SetIRQInterruptState(var2);
+		int startPriorState = DisableIRQInterrupts();
+		int otherWaitingChildMask = ~(1 << childId);
+		gDownloadPlayState_ov031_02290d14[3] &= otherWaitingChildMask;
+		gDownloadPlayState_ov031_02290d14[4] |= (1 << childId);
+		SetIRQInterruptState(startPriorState);
 	}
 }

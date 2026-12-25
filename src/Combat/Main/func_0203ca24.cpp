@@ -16,7 +16,7 @@ extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" int GetCameraYaw_0202e7f0(void* camera);
 extern "C" void EnableCameraTurning_020a27ac(void* camera);
 struct Struct_0203ca24;
-extern "C" void func_0203cedc(struct Struct_0203ca24* arg0, int arg1, int arg2);
+extern "C" void SetNPCSpriteTalkAnimation_0203cedc(struct Struct_0203ca24* sprite, int isPlaying, int isReturning);
 struct Struct_0203ca24_2;
 extern "C" void SetNPCSpriteAnimationByName_0203f1e4(struct Struct_0203ca24_2* sprite, const char* animationName);
 
@@ -91,7 +91,7 @@ tail:
         var0[19] = 0;
         arg0->unknown_94_--;
         if (arg0->unknown_94_ == 0) {
-            func_0203cedc((struct Struct_0203ca24*)arg0, 0, 0);
+            SetNPCSpriteTalkAnimation_0203cedc((struct Struct_0203ca24*)arg0, 0, 0);
             arg0->unknown_94_ = 0xf;
             EnableCameraTurning_020a27ac(arg1);
             data_020efc18 = -1;

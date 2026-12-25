@@ -71,7 +71,7 @@ struct Struct_ov005_02153954 {
     unsigned int flags_3dcc_;
 };
 
-extern "C" void func_ov005_021553b4(Struct_ov005_02153954* arg0, int arg1, int* arg2, int* arg3);
+extern "C" void GetEquipMenuSelectionPosition_ov005_021553b4(Struct_ov005_02153954* equipMenuUI, int selectionIndex, int* outX, int* outY);
 
 // USA: func_ov005_021556e4
 extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov005_021556e4(Struct_ov005_02153954* arg0) {
                     var0->unknown_14_ = 0;
                 int var4;
                 int var5;
-                func_ov005_021553b4(arg0, arg0->unknown_3d78_, &var4, &var5);
+                GetEquipMenuSelectionPosition_ov005_021553b4(arg0, arg0->unknown_3d78_, &var4, &var5);
                 SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)arg0->unknown_3cf0_, var4 << 12, var5 << 12, 0x2000);
                 arg0->unknown_3dab_++;
                 arg0->unknown_3db7_++;

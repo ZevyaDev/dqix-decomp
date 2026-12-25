@@ -13,7 +13,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" int func_ov004_021537a8(void* arg0, int arg1, int arg2);
+extern "C" int SetMenuObjectConfirmScriptEntry_ov004_021537a8(void* menu, int objectId, int entryId);
 extern "C" int func_ov023_021e1de8(void* arg0, int arg1, int arg2, int arg3);
 
 class Struct_ov004_02154da8 {
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov004_02154da8(void* arg0) {
     short var3 = 0;
     for (; var3 <= 0xb; var2++, var3++) {
         if (func_ov023_021e1de8(var1, -1, 0, var3) == 0) {
-            func_ov004_021537a8(arg0, var2, 0);
+            SetMenuObjectConfirmScriptEntry_ov004_021537a8(arg0, var2, 0);
         }
     }
     return 0;

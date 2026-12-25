@@ -5,7 +5,7 @@ extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, 
 extern "C" int DrawTitleMenuWindow_ov004_0216b7bc(void* menu, int id, int characterDataOffset, int hasWideLineSpacing);
 extern "C" void* SetActiveMenuGridAndClearCells_ov004_0216b1c4(void* menu, int gridId);
 extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
-extern "C" int func_ov004_0216b338(void* arg0, int arg1, int arg2);
+extern "C" int MoveMenuCursorToGridRow_ov004_0216b338(void* menu, int gridId, int row);
 extern "C" void SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(void* menu, int objectId, int entryIdOrCallbackIndex, int isCallbackIndex);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov004_0216d358(void* arg0) {
     for (int var1 = 0; var1 < 2; var1++) {
         SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, 0x12d, var1 + 0x38, var1);
     }
-    func_ov004_0216b338(arg0, 0x12d, 1);
+    MoveMenuCursorToGridRow_ov004_0216b338(arg0, 0x12d, 1);
 
     Struct_ov004_0216d358* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x38);
     if (var2) {

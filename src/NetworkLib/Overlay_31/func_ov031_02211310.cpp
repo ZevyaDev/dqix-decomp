@@ -2,7 +2,7 @@
 
 extern "C" int func_ov031_02211484(int arg0, unsigned int arg1);
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void* func_ov031_0220f518(void* arg0);
+extern "C" void* QueueDataTransferRequest_ov031_0220f518(void* request);
 
 struct Struct_ov031_02211310 {
 	char unknown_0_[0x10];
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov031_02211310(int arg0, int arg1, int arg2, int arg3, i
 	var0 = gDataTransferSession_ov031_0224e590;
 	var0->callbackData_44_ = arg4;
 	var0 = gDataTransferSession_ov031_0224e590;
-	if (!func_ov031_0220f518((char*)var0 + 0x14)) {
+	if (!QueueDataTransferRequest_ov031_0220f518((char*)var0 + 0x14)) {
 		return 0;
 	}
 	gDataTransferSession_ov031_0224e590->unknown_10_ = 1;

@@ -28,7 +28,7 @@ extern "C" int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_ov009_02188c2c*, unsig
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0*);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0*, int);
 extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0*, int);
-extern "C" int func_ov009_02188b14(CompanionCreationMenu_ov009_021842a0*, int, int);
+extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(CompanionCreationMenu_ov009_021842a0*, int, int);
 
 struct Struct_ov009_02187b34 {
     short equippedItems_0_[10];
@@ -226,8 +226,8 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
             var11->eyeColor_14_4_ = var13;
             unsigned char var14 = inline_ov009_02188ee8_3(arg0);
             var11->hairColor_15_0_ = var14;
-            var11->equippedItems_0_[2] = func_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
-            var11->equippedItems_0_[3] = func_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
+            var11->equippedItems_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
+            var11->equippedItems_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
         }
         if (!var4) SetCursorRectToItem_ov009_02188e70(arg0, var1);
         arg0->flags_d9c_ |= 0x6100;
@@ -309,7 +309,7 @@ extern "C" int UpdateKeyMenuCursor_0205bf58(Struct_ov009_02188ee8*, unsigned int
 extern "C" void ConfigureStepCursor_ov009_02188c2c(Struct_ov009_021842a0_2*);
 extern "C" void SetCursorRectToItem_ov009_02188e70(Struct_ov009_021842a0_2*, int);
 extern "C" void ApplyCompanionCreationPick_ov009_02188944(Struct_ov009_021842a0_2*, int);
-extern "C" int func_ov009_02188b14(Struct_ov009_021842a0_2*, int, int);
+extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(Struct_ov009_021842a0_2*, int, int);
 
 #define RESET_NAVIGATION(columns, rows, total, selected) \
     Struct_ov009_02188ee8_3* controls = &arg0->unknown_3ec_; \
@@ -463,8 +463,8 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
             var45->eyeColor_14_4_ = var47;
             unsigned char var48 = inline_ov009_02188ee8_3(arg0);
             var45->hairColor_15_0_ = var48;
-            var45->equippedItems_0_[2] = func_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->gender_da3_]) + 0x233c;
-            var45->equippedItems_0_[3] = func_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->gender_da3_]) + 0x2328;
+            var45->equippedItems_0_[2] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->gender_da3_]) + 0x233c;
+            var45->equippedItems_0_[3] = GetCompanionCreationPickItemOffset_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->gender_da3_]) + 0x2328;
         }
         if (!var19) SetCursorRectToItem_ov009_02188e70(arg0, var16);
         arg0->flags_d9c_ |= 0x6100;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* LockHTTPRequestQueue_ov031_02240310(void);
-extern "C" int func_ov031_022403f4(void);
+extern "C" int WakeHTTPWorker_ov031_022403f4(void);
 extern "C" void UnlockHTTPRequestQueue_ov031_02240324(void);
 extern "C" ARM int func_ov031_02240104(void* arg0);
 
@@ -32,7 +32,7 @@ extern "C" ARM int func_ov031_02240ee8(Struct_ov031_02240ee8* arg0) {
     int var1 = func_ov031_02240104(arg0);
     if (var1 >= 0) {
         arg0->unknown_0_ = 1;
-        func_ov031_022403f4();
+        WakeHTTPWorker_ov031_022403f4();
     } else {
         data_ov031_02290fc0 = 1;
     }

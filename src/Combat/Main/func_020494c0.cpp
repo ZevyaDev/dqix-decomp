@@ -5,8 +5,8 @@ extern "C" void FaceGameObject_02033920(void* object, int targetObjectIndex, int
 
 struct Struct_020494c0 {
     char unknown_0_[0x4c];
-    unsigned char unknown_4c_;
-    unsigned char unknown_4d_;
+    unsigned char targetIndex_4c_;
+    unsigned char nearestOpponentIndex_4d_;
 };
 
 struct Struct_02048f64_2 {
@@ -14,14 +14,14 @@ struct Struct_02048f64_2 {
     struct Struct_020494c0* pBattleState_13c_;
 };
 
-// USA: func_020494c0
-extern "C" ARM void func_020494c0(struct Struct_02048f64_2* arg0) {
-    struct Struct_020494c0* var0;
-    unsigned char var1;
-    if (arg0->pBattleState_13c_ == NULL) return;
+// USA: FaceTargetOrNearestOpponent_020494c0
+extern "C" ARM void FaceTargetOrNearestOpponent_020494c0(struct Struct_02048f64_2* combatant) {
+    struct Struct_020494c0* battleState;
+    unsigned char targetObjectIndex;
+    if (combatant->pBattleState_13c_ == NULL) return;
     GameState::GetInstance();
-    var0 = arg0->pBattleState_13c_;
-    var1 = var0->unknown_4c_;
-    if (var1 == 0xff) var1 = var0->unknown_4d_;
-    FaceGameObject_02033920(arg0, var1, 0);
+    battleState = combatant->pBattleState_13c_;
+    targetObjectIndex = battleState->targetIndex_4c_;
+    if (targetObjectIndex == 0xff) targetObjectIndex = battleState->nearestOpponentIndex_4d_;
+    FaceGameObject_02033920(combatant, targetObjectIndex, 0);
 }

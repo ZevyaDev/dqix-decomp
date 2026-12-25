@@ -10,7 +10,7 @@ extern "C" {
 }
 
 extern "C" int func_ov031_0223fa60(void);
-extern "C" void func_ov031_0223faa8(void);
+extern "C" void ClearAuthenticationBusy_ov031_0223faa8(void);
 extern "C" void ZeroBytes_ov031_0223fb60(void*, unsigned int);
 
 struct Struct_ov031_0223edb4;
@@ -75,7 +75,7 @@ extern "C" ARM int CreateDownloadRequest_ov031_0223ede0(void** outContext, void*
     }
     int request = func_ov031_02240890(data_ov031_02290db0, 1, responseBuffer, responseBufferSize, (void*)func_ov031_0223ea84, context);
     if (!request) {
-        func_ov031_0223faa8();
+        ClearAuthenticationBusy_ov031_0223faa8();
         data_ov031_02290dc0(context);
         data_ov031_02290dbc = 3;
         return 0;

@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-// USA: func_0204a00c
-extern "C" ARM void func_0204a00c(unsigned char* arg0, int arg1) {
-    int* var0 = *(int**)(arg0 + 0x13c);
-    if (var0 != 0) {
-        var0[0x1a] = arg1;
+// USA: SetCombatantPendingResult_0204a00c
+extern "C" ARM void SetCombatantPendingResult_0204a00c(unsigned char* combatant, int result) {
+    int* battleState = *(int**)(combatant + 0x13c);
+    if (battleState != 0) {
+        battleState[0x1a] = result;
     }
 }

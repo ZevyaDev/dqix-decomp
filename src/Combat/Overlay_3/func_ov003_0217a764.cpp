@@ -35,11 +35,11 @@ extern "C" ARM int func_ov003_02175d78(char* arg0);
 
 extern "C" void ShowShopMemberList_ov003_02177820(char* shop);
 extern "C" void ShowShopSellFirstItems_ov003_02177938(void* shop);
-extern "C" void func_ov003_021748c4(unsigned char* arg0);
+extern "C" void OpenShopItemInfoPanel_ov003_021748c4(unsigned char* shop);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
-extern "C" int func_ov003_021764f4(unsigned char* arg0);
-extern "C" void func_ov003_02176468(unsigned char* arg0);
+extern "C" int UpdateShopYesNoChoice_ov003_021764f4(unsigned char* shop);
+extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char* shop);
 extern "C" int func_ov003_02175df4(void* arg0);
 extern "C" int func_ov003_02179da8(void* arg0, int arg1);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
@@ -74,7 +74,7 @@ extern "C" ARM void UpdateShopSellHeldItem_ov003_0217a764(unsigned char* shop) {
         *(void**)(shop + (0xff8 - Enum_ov003_0217a764_0)) = 0;
         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_0217a764_0)) = 1;
         func_ov003_0217a220(shop);
-        func_ov003_021748c4(shop);
+        OpenShopItemInfoPanel_ov003_021748c4(shop);
         return;
     }
 
@@ -136,13 +136,13 @@ extern "C" ARM void UpdateShopSellHeldItem_ov003_0217a764(unsigned char* shop) {
     }
 
     if (step == 2) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_0217a764_0)) = 3;
         return;
     }
 
     if (step == 3) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) return;
             *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_0217a764_0)) = 0x10;
@@ -156,13 +156,13 @@ extern "C" ARM void UpdateShopSellHeldItem_ov003_0217a764(unsigned char* shop) {
     }
 
     if (step == 4) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_0217a764_0)) = 5;
         return;
     }
 
     if (step == 5) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) return;
             func_ov003_02175d78((char*)shop);

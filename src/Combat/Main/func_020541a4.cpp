@@ -19,20 +19,20 @@ struct Struct_020541a4 {
     unsigned char* pPartyMemberData_150_;
 };
 
-// USA: func_020541a4
-extern "C" ARM void func_020541a4(struct Struct_020541a4* arg0, unsigned char arg1) {
-    unsigned char* var0 = arg0->pPartyMemberData_150_;
-    if (var0 == 0) return;
+// USA: StartHidingFromMonsters_020541a4
+extern "C" ARM void StartHidingFromMonsters_020541a4(struct Struct_020541a4* partyMember, unsigned char isHiddenByHolyWater) {
+    unsigned char* memberData = partyMember->pPartyMemberData_150_;
+    if (memberData == 0) return;
     GameState::GetInstance();
-    void* var1 = GetGameResources();
-    var0 = arg0->pPartyMemberData_150_;
-    var0[0x56c] = 1;
-    var0 = arg0->pPartyMemberData_150_;
-    var0[0x56d] = arg1;
-    SetCombatantAppearanceFlags_ov017_02191aac((char*)var1, 1, arg0->objectIndex_4_, 2);
-    unsigned long long var2 = GetCurrentTimestamp();
-    var0 = arg0->pPartyMemberData_150_;
-    *(unsigned int*)(var0 + 0x480) = (unsigned int)var2;
-    *(unsigned int*)(var0 + 0x484) = (unsigned int)(var2 >> 32);
-    SendFieldActionEffect_ov017_021ce014(0, 1, 1, (unsigned short)arg0->objectIndex_4_);
+    void* gameResources = GetGameResources();
+    memberData = partyMember->pPartyMemberData_150_;
+    memberData[0x56c] = 1;
+    memberData = partyMember->pPartyMemberData_150_;
+    memberData[0x56d] = isHiddenByHolyWater;
+    SetCombatantAppearanceFlags_ov017_02191aac((char*)gameResources, 1, partyMember->objectIndex_4_, 2);
+    unsigned long long hiddenStartTimestamp = GetCurrentTimestamp();
+    memberData = partyMember->pPartyMemberData_150_;
+    *(unsigned int*)(memberData + 0x480) = (unsigned int)hiddenStartTimestamp;
+    *(unsigned int*)(memberData + 0x484) = (unsigned int)(hiddenStartTimestamp >> 32);
+    SendFieldActionEffect_ov017_021ce014(0, 1, 1, (unsigned short)partyMember->objectIndex_4_);
 }

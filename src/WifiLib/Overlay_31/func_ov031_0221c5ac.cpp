@@ -92,7 +92,7 @@ extern "C" int func_ov031_0221d294(void* arg0);
 extern "C" void func_ov031_0221ecac(unsigned int arg0);
 extern "C" int func_ov031_0221d310(void* arg0);
 extern "C" void* AllocateAOSSMemory_ov031_0221c49c(int size);
-extern "C" int func_ov031_0221eadc(void* arg0, Struct_ov031_0221c5ac_2* arg1);
+extern "C" int ConnectToAOSSAccessPoint_ov031_0221eadc(void* connectSettings, Struct_ov031_0221c5ac_2* connectResult);
 extern "C" int func_ov031_0221e480(unsigned int arg0, unsigned int arg1, unsigned int arg2);
 extern "C" void func_ov031_0221d354(int arg0, void* arg1, void* arg2);
 extern "C" int func_ov031_0221e5b4(int arg0, int arg1, int arg2);
@@ -234,7 +234,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
     attemptCount = 0;
     if (connectRetry.attemptLimit_0_ > 0) {
         do {
-            status = func_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
+            status = ConnectToAOSSAccessPoint_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
             if (status == -1) {
                 parameters->resultCode_116_ = 0xf;
                 func_ov031_0221cfdc();
@@ -353,7 +353,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 attemptCount = 0;
                 if (connectRetry.attemptLimit_0_ > 0) {
                     do {
-                        status = func_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
+                        status = ConnectToAOSSAccessPoint_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
                         if (status == -1) {
                             parameters->resultCode_116_ = 0xf;
                             func_ov031_0221cfdc();
@@ -497,7 +497,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 attemptCount = 0;
                 if (connectRetry.attemptLimit_0_ > 0) {
                     do {
-                        status = func_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
+                        status = ConnectToAOSSAccessPoint_ov031_0221eadc(connectSettings, gAOSSSession_ov031_0224e6e0.pConnectResult_c_);
                         if (status == -1) {
                             parameters->resultCode_116_ = 0xf;
                             func_ov031_0221cfdc();

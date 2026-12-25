@@ -10,7 +10,7 @@ extern "C" int StartWirelessDriver_020d4f7c(int wirelessDriver, int callback, in
 extern "C" void func_ov031_022359e0(void* arg0);
 extern "C" int CopyWirelessStatus_020d4848(void* status);
 extern "C" unsigned short func_020d4be8(void);
-extern "C" int func_ov031_022358b4(void);
+extern "C" int RequestAccessPointSearch_ov031_022358b4(void);
 
 extern char* gAccessPointSearch_ov031_02290cf8;
 
@@ -36,5 +36,5 @@ extern "C" ARM int func_ov031_022357e8(void) {
 
 	*(unsigned short*)(gAccessPointSearch_ov031_02290cf8 + 0x1600 + 0x50) = func_020d4be8();
 
-	return func_ov031_022358b4() != 0;
+	return RequestAccessPointSearch_ov031_022358b4() != 0;
 }

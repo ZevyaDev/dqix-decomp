@@ -2,90 +2,90 @@
 
 struct Struct_ov003_02170688 {
     unsigned char unknown_0_[0xb];
-    unsigned char unknown_b_0_ : 7;
+    unsigned char addedYear_b_0_ : 7;
     unsigned char unknown_b_7_ : 1;
     unsigned int unknown_c_0_ : 4;
-    unsigned int unknown_c_4_ : 4;
+    unsigned int suiteNumber_c_4_ : 4;
     unsigned int unknown_d_0_ : 7;
-    unsigned int unknown_d_7_ : 4;
-    unsigned int unknown_e_3_ : 5;
+    unsigned int addedMonth_d_7_ : 4;
+    unsigned int addedDay_e_3_ : 5;
     unsigned int unknown_f_0_ : 8;
 };
 struct Struct_ov003_02170688_2 {
     unsigned char unknown_0_[0x1b38];
-    int unknown_1b38_;
+    int occupiedSlotCount_1b38_;
 };
 struct Struct_ov003_02170688_3 {
     unsigned char unknown_0_[0xf4];
-    Struct_ov003_02170688* unknown_f4_[31];
-    Struct_ov003_02170688_2* unknown_170_;
+    Struct_ov003_02170688* pGuests_f4_[31];
+    Struct_ov003_02170688_2* pQuestersRest_170_;
 };
 struct Struct_02098e70;
 extern "C" int func_02098e70(Struct_02098e70*);
 struct Struct_02098eac;
 extern "C" int func_02098eac(Struct_02098eac*);
 
-extern "C" ARM void func_ov003_02170688(Struct_ov003_02170688_3* arg0) {
-    Struct_ov003_02170688_2* var0 = arg0->unknown_170_;
-    int var1 = var0->unknown_1b38_;
-    int var2 = func_02098e70((Struct_02098e70*)var0);
-    int var3 = var2 + func_02098eac((Struct_02098eac*)var0);
-    int var4 = 0;
-    for (int var5 = 0; var5 < var1; ++var5) {
-        Struct_ov003_02170688* var6 = arg0->unknown_f4_[var5];
-        if (var6->unknown_c_4_ == 9 || var6->unknown_c_4_ == 10) {
-            arg0->unknown_f4_[var5] = arg0->unknown_f4_[var4];
-            arg0->unknown_f4_[var4] = var6;
-            ++var4;
+extern "C" ARM void SortGuestList_ov003_02170688(Struct_ov003_02170688_3* guestList) {
+    Struct_ov003_02170688_2* questersRest = guestList->pQuestersRest_170_;
+    int guestCount = questersRest->occupiedSlotCount_1b38_;
+    int firstRoyalSuiteGuestCount = func_02098e70((Struct_02098e70*)questersRest);
+    int royalSuiteGuestCount = firstRoyalSuiteGuestCount + func_02098eac((Struct_02098eac*)questersRest);
+    int placedRoyalGuestCount = 0;
+    for (int i = 0; i < guestCount; ++i) {
+        Struct_ov003_02170688* guest = guestList->pGuests_f4_[i];
+        if (guest->suiteNumber_c_4_ == 9 || guest->suiteNumber_c_4_ == 10) {
+            guestList->pGuests_f4_[i] = guestList->pGuests_f4_[placedRoyalGuestCount];
+            guestList->pGuests_f4_[placedRoyalGuestCount] = guest;
+            ++placedRoyalGuestCount;
         }
     }
-    for (int var7 = 0; var7 < var3 - 1; ++var7) {
-        for (int var8 = 0; var8 < var3 - 1 - var7; ++var8) {
-            Struct_ov003_02170688* var9 = arg0->unknown_f4_[var8];
-            Struct_ov003_02170688* var10 = arg0->unknown_f4_[var8 + 1];
-            if (var9->unknown_b_0_ < var10->unknown_b_0_) {
-                arg0->unknown_f4_[var8] = var10;
-                arg0->unknown_f4_[var8 + 1] = var9;
-            } else if (var9->unknown_b_0_ > var10->unknown_b_0_) {
+    for (int i = 0; i < royalSuiteGuestCount - 1; ++i) {
+        for (int j = 0; j < royalSuiteGuestCount - 1 - i; ++j) {
+            Struct_ov003_02170688* royalGuest = guestList->pGuests_f4_[j];
+            Struct_ov003_02170688* nextRoyalGuest = guestList->pGuests_f4_[j + 1];
+            if (royalGuest->addedYear_b_0_ < nextRoyalGuest->addedYear_b_0_) {
+                guestList->pGuests_f4_[j] = nextRoyalGuest;
+                guestList->pGuests_f4_[j + 1] = royalGuest;
+            } else if (royalGuest->addedYear_b_0_ > nextRoyalGuest->addedYear_b_0_) {
                 continue;
             } else {
-                if (var9->unknown_d_7_ < var10->unknown_d_7_) {
-                    arg0->unknown_f4_[var8] = var10;
-                    arg0->unknown_f4_[var8 + 1] = var9;
-                } else if (var9->unknown_d_7_ > var10->unknown_d_7_) {
+                if (royalGuest->addedMonth_d_7_ < nextRoyalGuest->addedMonth_d_7_) {
+                    guestList->pGuests_f4_[j] = nextRoyalGuest;
+                    guestList->pGuests_f4_[j + 1] = royalGuest;
+                } else if (royalGuest->addedMonth_d_7_ > nextRoyalGuest->addedMonth_d_7_) {
                     continue;
-                } else if (var9->unknown_e_3_ < var10->unknown_e_3_) {
-                    arg0->unknown_f4_[var8] = var10;
-                    arg0->unknown_f4_[var8 + 1] = var9;
+                } else if (royalGuest->addedDay_e_3_ < nextRoyalGuest->addedDay_e_3_) {
+                    guestList->pGuests_f4_[j] = nextRoyalGuest;
+                    guestList->pGuests_f4_[j + 1] = royalGuest;
                 }
             }
         }
     }
-    int var11 = 0;
-    for (int var12 = var3; var12 < var1 - 1; ++var12, ++var11) {
-        for (int var13 = var3; var13 < var1 - 1 - var11; ++var13) {
-            Struct_ov003_02170688* var14 = arg0->unknown_f4_[var13];
-            Struct_ov003_02170688* var15 = arg0->unknown_f4_[var13 + 1];
-            if (var14->unknown_b_0_ < var15->unknown_b_0_) {
-                arg0->unknown_f4_[var13] = var15;
-                arg0->unknown_f4_[var13 + 1] = var14;
-            } else if (var14->unknown_b_0_ > var15->unknown_b_0_) {
+    int passCount = 0;
+    for (int i = royalSuiteGuestCount; i < guestCount - 1; ++i, ++passCount) {
+        for (int j = royalSuiteGuestCount; j < guestCount - 1 - passCount; ++j) {
+            Struct_ov003_02170688* suiteGuest = guestList->pGuests_f4_[j];
+            Struct_ov003_02170688* nextSuiteGuest = guestList->pGuests_f4_[j + 1];
+            if (suiteGuest->addedYear_b_0_ < nextSuiteGuest->addedYear_b_0_) {
+                guestList->pGuests_f4_[j] = nextSuiteGuest;
+                guestList->pGuests_f4_[j + 1] = suiteGuest;
+            } else if (suiteGuest->addedYear_b_0_ > nextSuiteGuest->addedYear_b_0_) {
                 continue;
             } else {
-                if (var14->unknown_d_7_ < var15->unknown_d_7_) {
-                    arg0->unknown_f4_[var13] = var15;
-                    arg0->unknown_f4_[var13 + 1] = var14;
-                } else if (var14->unknown_d_7_ > var15->unknown_d_7_) {
+                if (suiteGuest->addedMonth_d_7_ < nextSuiteGuest->addedMonth_d_7_) {
+                    guestList->pGuests_f4_[j] = nextSuiteGuest;
+                    guestList->pGuests_f4_[j + 1] = suiteGuest;
+                } else if (suiteGuest->addedMonth_d_7_ > nextSuiteGuest->addedMonth_d_7_) {
                     continue;
                 } else {
-                    if (var14->unknown_e_3_ < var15->unknown_e_3_) {
-                        arg0->unknown_f4_[var13] = var15;
-                        arg0->unknown_f4_[var13 + 1] = var14;
-                    } else if (var14->unknown_e_3_ > var15->unknown_e_3_) {
+                    if (suiteGuest->addedDay_e_3_ < nextSuiteGuest->addedDay_e_3_) {
+                        guestList->pGuests_f4_[j] = nextSuiteGuest;
+                        guestList->pGuests_f4_[j + 1] = suiteGuest;
+                    } else if (suiteGuest->addedDay_e_3_ > nextSuiteGuest->addedDay_e_3_) {
                         continue;
-                    } else if (var14->unknown_c_4_ > var15->unknown_c_4_) {
-                        arg0->unknown_f4_[var13] = var15;
-                        arg0->unknown_f4_[var13 + 1] = var14;
+                    } else if (suiteGuest->suiteNumber_c_4_ > nextSuiteGuest->suiteNumber_c_4_) {
+                        guestList->pGuests_f4_[j] = nextSuiteGuest;
+                        guestList->pGuests_f4_[j + 1] = suiteGuest;
                     }
                 }
             }

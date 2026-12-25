@@ -5,8 +5,8 @@ extern Struct_ov031_022247ec* gKeyboard_ov031_02250bfc;
 extern "C" void func_ov031_02224f20(int);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 
-// USA: func_ov031_022247ec
-extern "C" ARM void func_ov031_022247ec(void) {
+// USA: ToggleKeyboardShift_ov031_022247ec
+extern "C" ARM void ToggleKeyboardShift_ov031_022247ec(void) {
     func_ov031_02224f20(gKeyboard_ov031_02250bfc->characterSet_11d_ == 1 ? 0 : 1);
     PlayWifiSetupSoundEffect_ov031_02236878(1);
 }

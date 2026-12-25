@@ -9,15 +9,15 @@ extern int gAccessPointConnection_ov031_0224e53c;
 extern int gDefaultAccessPointAddress_ov031_02245fb0;
 extern int data_ov031_02245fb8;
 
-// USA: func_ov031_0220d73c
-extern "C" ARM void func_ov031_0220d73c(void* arg0, char* arg1, int arg2) {
-    func_ov031_0220d570(arg2);
+// USA: SetAccessPointSearchSettings_ov031_0220d73c
+extern "C" ARM void SetAccessPointSearchSettings_ov031_0220d73c(void* accessPointAddress, char* ssid, int searchFlags) {
+    func_ov031_0220d570(searchFlags);
 
     *(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x288) = (int)((char*)gAccessPointConnection_ov031_0224e53c + 0x1500);
     *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x8c) = 0x400;
 
-    int var0 = func_ov031_0220d8f4(0);
-    *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x8e) = (unsigned short)((1 << var0) >> 1);
+    int channelNumber = func_ov031_0220d8f4(0);
+    *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x8e) = (unsigned short)((1 << channelNumber) >> 1);
 
     unsigned short var1 = *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x68);
     unsigned short var2 = var1 != 0 ? var1 : func_020d4be8();
@@ -25,26 +25,26 @@ extern "C" ARM void func_ov031_0220d73c(void* arg0, char* arg1, int arg2) {
 
     *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x98) = ((*(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x264) & 0x300000) != 0x300000);
 
-    if (arg0 == 0) {
+    if (accessPointAddress == 0) {
         VectorizedInvertedMemcpy(&gDefaultAccessPointAddress_ov031_02245fb0, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
     } else {
-        VectorizedInvertedMemcpy(arg0, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
+        VectorizedInvertedMemcpy(accessPointAddress, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
     }
 
-    if (arg1 == 0 || arg1 == (char*)&data_ov031_02245fb8) {
+    if (ssid == 0 || ssid == (char*)&data_ov031_02245fb8) {
         VectorizedInvertedMemcpy(&data_ov031_02245fb8, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);
         *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x9a) = 0;
     } else {
-        VectorizedInvertedMemcpy(arg1, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);
-        int var3 = 0;
-        unsigned char* var4 = (unsigned char*)arg1;
+        VectorizedInvertedMemcpy(ssid, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);
+        int ssidLength = 0;
+        unsigned char* ssidPosition = (unsigned char*)ssid;
         for (;;) {
-            if (*var4 == 0) break;
-            var3++;
-            var4++;
-            if (var3 >= 0x20) break;
+            if (*ssidPosition == 0) break;
+            ssidLength++;
+            ssidPosition++;
+            if (ssidLength >= 0x20) break;
         }
-        *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x9a) = var3;
+        *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x9a) = ssidLength;
     }
 
     *(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x284) = 0;

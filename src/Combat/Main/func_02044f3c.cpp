@@ -4,7 +4,7 @@ extern "C" void ProcessMessageText_02067e98(unsigned char* arg0, int arg1);
 extern "C" void InitMessageBGLayers_02044d0c(unsigned char* arg0);
 
 struct Struct_0204394c;
-extern "C" void func_0204394c(struct Struct_0204394c* arg0);
+extern "C" void ClearMessageTextTexture_0204394c(struct Struct_0204394c* textureArena);
 
 #if defined(jpn)
 struct Struct_02044f3c {
@@ -12,7 +12,7 @@ struct Struct_02044f3c {
 };
 
 extern "C" void func_02069878(unsigned char* arg0, int arg1);
-extern "C" void func_02044104(struct Struct_0204394c* arg0);
+extern "C" void ClearMessageTextTexture_0204394c(struct Struct_0204394c* arg0);
 
 extern "C" ARM void func_02044f3c(unsigned char* arg0, int arg1, int arg2) {
     (arg0 + 0x1000)[0x7ed] = 1;
@@ -40,7 +40,7 @@ extern "C" ARM void func_02044f3c(unsigned char* arg0, int arg1, int arg2) {
     }
     if (((Struct_02044f3c*)(arg0 + 0x1000 + 0x7ff))->unknown_0_0_) {
         *(int*)(arg0 + 0x10) = 0;
-        func_02044104(*(struct Struct_0204394c**)(arg0 + 0x1000 + 0xc4c));
+        ClearMessageTextTexture_0204394c(*(struct Struct_0204394c**)(arg0 + 0x1000 + 0xc4c));
     }
 }
 #else
@@ -71,7 +71,7 @@ extern "C" ARM void func_02044f3c(unsigned char* arg0, int arg1, int arg2) {
     }
     if ((arg0 + 0x1000)[0x9ce] != 0) {
         *(int*)(arg0 + 0x44) = 0;
-        func_0204394c(*(struct Struct_0204394c**)(arg0 + 0x1000 + 0xe28));
+        ClearMessageTextTexture_0204394c(*(struct Struct_0204394c**)(arg0 + 0x1000 + 0xe28));
     }
     ((char*)arg0)[0x30] = -1;
     ((char*)arg0)[0x31] = -1;

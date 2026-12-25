@@ -9,11 +9,11 @@ extern "C" THUMB void func_ov031_0221e028(void* arg0, int arg1, int arg2, int ar
     var0->unknown_0_ = SwapBytes16_ov031_0221e5f8(1);
     var0->unknown_2_[0] = 0;
     var0->unknown_2_[1] = 0;
-    var0->unknown_6_ = SwapBytes16_ov031_0221e5f8(arg1);
+    var0->messageType_6_ = SwapBytes16_ov031_0221e5f8(arg1);
     var0->unknown_8_ = 0;
-    var0->unknown_a_ = SwapBytes16_ov031_0221e5f8(arg2);
-    var0->unknown_c_ = SwapBytes16_ov031_0221e5f8(arg3);
-    var0->unknown_e_ = arg4;
+    var0->bodyLength_a_ = SwapBytes16_ov031_0221e5f8(arg2);
+    var0->packetFlags_c_ = SwapBytes16_ov031_0221e5f8(arg3);
+    var0->checksum_e_ = arg4;
     var0->unknown_f_ = arg5;
-    Memcpy_ov031_0221e51c(&var0->unknown_10_, arg6, sizeof(var0->unknown_10_));
+    Memcpy_ov031_0221e51c(&var0->messageId_10_, arg6, sizeof(var0->messageId_10_));
 }

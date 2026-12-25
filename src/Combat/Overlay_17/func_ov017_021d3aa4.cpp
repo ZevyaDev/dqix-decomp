@@ -11,7 +11,7 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void GetFieldItemSpots_0208e0a8(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" ARM int* func_020120b8(char* arg0, int arg1);
+extern "C" ARM int* GetFieldItemSpotByIndex_020120b8(char* gameState, int spotIndex);
 extern "C" int func_ov017_021d3950(void* arg0);
 
 struct Struct_ov017_021d3aa4 {
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021d3aa4(int arg0, struct Struct_ov017_021d3aa4* 
     if (arg0 != 0) return;
 
     if (arg1->unknown_4_ == 0) {
-        int* var1 = func_020120b8(arg2, arg1->unknown_7_);
+        int* var1 = GetFieldItemSpotByIndex_020120b8(arg2, arg1->unknown_7_);
         if (var1) *var1 = arg1->unknown_8_.word_0_;
     } else if (arg1->unknown_4_ == 1) {
         signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);

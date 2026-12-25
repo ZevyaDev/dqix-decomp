@@ -59,7 +59,7 @@ extern "C" int func_ov031_02218798(int);
 extern "C" void func_ov031_02207d60(void*, void*);
 extern "C" void func_ov031_0220aa68(unsigned char);
 extern "C" void SetConnectionEndpoints_ov031_022031bc(int, unsigned short, unsigned int);
-extern "C" int func_ov031_02203358();
+extern "C" int EstablishActiveConnection_ov031_02203358();
 extern "C" void DeactivateConnection_ov031_02203250();
 extern "C" void ClearContextConnection_ov031_02203178();
 extern "C" int SendConnectionData_ov031_02203a84(void*, int);
@@ -102,7 +102,7 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
         func_ov031_0220aa68(1);
     }
     SetConnectionEndpoints_ov031_022031bc(0, request->unknown_1000_.port_134_, serverAddress);
-    if (func_ov031_02203358()) {
+    if (EstablishActiveConnection_ov031_02203358()) {
         request->unknown_1000_.status_20_ = 3;
         DeactivateConnection_ov031_02203250();
         ClearContextConnection_ov031_02203178();

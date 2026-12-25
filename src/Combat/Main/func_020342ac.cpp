@@ -17,32 +17,32 @@ struct Struct_020342ac {
     unsigned char unknown_0_0_ : 2;
 };
 
-// USA: func_020342ac
-extern "C" ARM int func_020342ac(void* arg0) {
-    void* var0 = func_0202ae18(arg0);
+// USA: GetPartyMemberMotion_020342ac
+extern "C" ARM int GetPartyMemberMotion_020342ac(void* member) {
+    void* wireless = func_0202ae18(member);
     GetGameResources();
-    if (!IsLocalWirelessOn_0202b7d8((int*)var0)) {
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless)) {
         goto fallback;
     }
-    if (!IsNotLocalWirelessGuest_0202c508(var0)) {
+    if (!IsNotLocalWirelessGuest_0202c508(wireless)) {
         goto fallback;
     }
-    short var1 = *(short*)((char*)arg0 + 4);
-    if (!GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)var0, var1)) {
+    short objectIndex = *(short*)((char*)member + 4);
+    if (!GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)wireless, objectIndex)) {
         goto fallback;
     }
-    var1 = *(short*)((char*)arg0 + 4);
-    signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
-    if (var2 == var1) {
+    objectIndex = *(short*)((char*)member + 4);
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+    if (protagonistObjectIndex == objectIndex) {
         goto fallback;
     }
-    Struct_020342ac* var3 = (Struct_020342ac*)((char*)arg0 + 0xc1);
-    if (!(var3->unknown_0_0_ & 2)) {
+    Struct_020342ac* syncFlags = (Struct_020342ac*)((char*)member + 0xc1);
+    if (!(syncFlags->unknown_0_0_ & 2)) {
         goto fallback;
     }
-    var1 = *(short*)((char*)arg0 + 4);
-    Struct_0202b2f0_2* var4 = GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)var0, var1);
-    return var4->unknown_0_.unknown_1_0_;
+    objectIndex = *(short*)((char*)member + 4);
+    Struct_0202b2f0_2* playerRecord = GetLocalWirelessPlayerRecord_0202c178((struct LocalWireless_0202b2f0*)wireless, objectIndex);
+    return playerRecord->unknown_0_.unknown_1_0_;
 fallback:
-    return *(unsigned char*)((char*)arg0 + 0xbe);
+    return *(unsigned char*)((char*)member + 0xbe);
 }

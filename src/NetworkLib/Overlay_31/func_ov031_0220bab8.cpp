@@ -1,25 +1,25 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0220bab8
-extern "C" ARM void func_ov031_0220bab8(unsigned char *arg0, unsigned char *arg1, int arg2) {
-    int var0 = 0;
-    unsigned char var1 = arg0[0];
-    unsigned char var2 = arg0[1];
-    unsigned char *var3 = arg0 + 2;
+// USA: ApplyRC4Keystream_ov031_0220bab8
+extern "C" ARM void ApplyRC4Keystream_ov031_0220bab8(unsigned char *state, unsigned char *bytes, int length) {
+    int i = 0;
+    unsigned char counter = state[0];
+    unsigned char swapIndex = state[1];
+    unsigned char *permutation = state + 2;
 
-    if (arg2 > 0) {
+    if (length > 0) {
         do {
-            var1 = var1 + 1;
-            unsigned char var4 = var3[var1];
-            var2 = var2 + var4;
-            unsigned char var5 = var3[var2];
-            var3[var1] = var5;
-            var3[var2] = var4;
-            arg1[var0] ^= var3[(unsigned char)(var4 + var5)];
-            var0 = var0 + 1;
-        } while (var0 < arg2);
+            counter = counter + 1;
+            unsigned char entry = permutation[counter];
+            swapIndex = swapIndex + entry;
+            unsigned char swappedEntry = permutation[swapIndex];
+            permutation[counter] = swappedEntry;
+            permutation[swapIndex] = entry;
+            bytes[i] ^= permutation[(unsigned char)(entry + swappedEntry)];
+            i = i + 1;
+        } while (i < length);
     }
 
-    arg0[0] = var1;
-    arg0[1] = var2;
+    state[0] = counter;
+    state[1] = swapIndex;
 }

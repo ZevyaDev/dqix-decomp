@@ -16,7 +16,7 @@ extern "C" THUMB int func_ov031_0221d450(int arg0, Struct_ov031_0221d3b0_2* arg1
     }
     Struct_ov031_0221d3b0* var0 = &arg1->unknown_c_;
     Struct_ov031_0221d450* var1 = &arg1->unknown_24_;
-    if (DecryptAndCheckAOSSReplyId_ov031_0221d7e0(&arg3->unknown_0_[0], &var0->unknown_10_) < 0) {
+    if (DecryptAndCheckAOSSReplyId_ov031_0221d7e0(&arg3->unknown_0_[0], &var0->messageId_10_) < 0) {
         ++*arg2;
         return arg0;
     }
@@ -47,7 +47,7 @@ extern "C" THUMB int func_ov031_0221d450(int arg0, Struct_ov031_0221d3b0_2* arg1
         ++*arg2;
         return arg0;
     }
-    gAOSSSession_ov031_0224e6e0 = func_ov031_0221dc58(SwapBytes16_ov031_0221e638(var0->unknown_c_));
+    gAOSSSession_ov031_0224e6e0 = func_ov031_0221dc58(SwapBytes16_ov031_0221e638(var0->packetFlags_c_));
     *arg2 = 0;
     return 1;
 }

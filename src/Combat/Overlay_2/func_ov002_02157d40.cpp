@@ -79,7 +79,7 @@ extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mo
 extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
 extern "C" int func_0201b588(int arg0);
 extern "C" int func_0201b5b0(int arg0);
-extern "C" void func_020541a4(struct Struct_ov002_02157d40_5* arg0, unsigned char arg1);
+extern "C" void StartHidingFromMonsters_020541a4(struct Struct_ov002_02157d40_5* partyMember, unsigned char isHiddenByHolyWater);
 extern "C" void SetMessageNumber_020465c0(struct Struct_ov002_02157d40_2* window, int index, int number);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 void* LoadFileIntoMemory(const char* path, void* buf, unsigned int* outSize);
@@ -346,7 +346,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 isClosingMenu = 1;
                 struct Struct_ov002_02157d40_18* party = (struct Struct_ov002_02157d40_18*)GetParty_02010828((GameState*)gameState);
                 for (int i = 0; i < party->memberCount_f7c_; i++) {
-                    func_020541a4((struct Struct_ov002_02157d40_5*)(Struct_ov002_02157d40*)((GameState*)gameState)->GetPartyMemberByIndex(party->memberObjectIndices_f78_[i]), 0);
+                    StartHidingFromMonsters_020541a4((struct Struct_ov002_02157d40_5*)(Struct_ov002_02157d40*)((GameState*)gameState)->GetPartyMemberByIndex(party->memberObjectIndices_f78_[i]), 0);
                 }
             } else {
                 menu->messageId_1c28_ = 0x754e;

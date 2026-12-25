@@ -5,7 +5,7 @@
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" void __clear(void* arg0, int arg1);
 struct Struct_ov024_021eda78_5;
-extern "C" int func_ov024_021edc08(struct Struct_ov024_021eda78_5* arg0);
+extern "C" int HasReverseCycle_ov024_021edc08(struct Struct_ov024_021eda78_5* combatant);
 
 struct Struct_ov024_021ede2c { int pBattle_0_; };
 
@@ -23,7 +23,7 @@ extern "C" ARM int IsReverseCycleOnFewMembers_ov024_021ede2c(struct Struct_ov024
     for (int i = 0; i < partyCount; i++) {
         GameObject* member = GetCombatantByID(targetSelector->pBattle_0_, partyIndices.combatantIndices_0_[i]);
         if (!member) continue;
-        if (!func_ov024_021edc08((struct Struct_ov024_021eda78_5*)member)) continue;
+        if (!HasReverseCycle_ov024_021edc08((struct Struct_ov024_021eda78_5*)member)) continue;
         reverseCycleIndices[reverseCycleCount++] = partyIndices.combatantIndices_0_[i];
     }
     return (reverseCycleCount * 3 < partyCount) ? 1 : 0;

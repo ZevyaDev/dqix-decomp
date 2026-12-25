@@ -4,7 +4,7 @@
 extern "C" long long func_0200cf24(long long a, long long b);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" int func_ov031_0222157c(unsigned int* arg0, const unsigned char* arg1, int arg2);
-extern "C" void func_ov031_0222127c(const unsigned char* arg0, const unsigned char* arg1, unsigned char* arg2);
+extern "C" void XorEightBytes_ov031_0222127c(const unsigned char* left, const unsigned char* right, unsigned char* output);
 extern "C" void func_ov031_02221ac8(const unsigned int* arg0, int arg1, const unsigned char* arg2, unsigned char* arg3);
 
 #define BSWAP64(x) \
@@ -18,7 +18,7 @@ extern "C" void func_ov031_02221ac8(const unsigned int* arg0, int arg1, const un
      (((x) & 0xff00000000000000ULL) >> 56))
 
 struct Struct_ov031_02220f0c {
-    unsigned char unknown_0_[8];
+    unsigned char bytes_0_[8];
 };
 
 static inline void inline_ov031_02220f0c(const unsigned char* arg0, unsigned char* arg1) {
@@ -28,56 +28,56 @@ static inline void inline_ov031_02220f0c(const unsigned char* arg0, unsigned cha
     }
 }
 
-// USA: func_ov031_022210c4  (semantic: AES key unwrap, RFC 3394)
-extern "C" THUMB int func_ov031_022210c4(Struct_ov031_02220f0c* arg0, const unsigned char* arg1, unsigned int arg2,
-                                          const unsigned char* arg3, unsigned int arg4) {
-    unsigned int var0[80];
-    Struct_ov031_02220f0c var1[2];
-    unsigned long long var2;
-    unsigned int var3[2];
-    int var4;
-    int var5;
-    int var6;
-    int var7;
-    int var8;
-    Struct_ov031_02220f0c* var9;
-    long long var10;
-    long long var11;
-    unsigned long long var12;
+// USA: DecryptAndCheckSimpleStartMessageBody_ov031_022210c4  (semantic: AES key unwrap, RFC 3394)
+extern "C" THUMB int DecryptAndCheckSimpleStartMessageBody_ov031_022210c4(Struct_ov031_02220f0c* outBody, const unsigned char* encryptedBody, unsigned int encryptedLength,
+                                          const unsigned char* cipherKey, unsigned int keyLength) {
+    unsigned int roundKeys[80];
+    Struct_ov031_02220f0c cipherBlock[2];
+    unsigned long long bigEndianStep;
+    unsigned int expectedCheckBytes[2];
+    int blockCount;
+    int blockNumber;
+    int pass;
+    int roundCount;
+    int isIntact;
+    Struct_ov031_02220f0c* bodyBlock;
+    long long wideBlockCount;
+    long long passStepBase;
+    unsigned long long step;
 
-    var8 = 1;
-    var3[0] = 0xa6a6a6a6;
-    var3[1] = 0xa6a6a6a6;
-    if ((arg2 & 7) || (arg4 & 7)) {
+    isIntact = 1;
+    expectedCheckBytes[0] = 0xa6a6a6a6;
+    expectedCheckBytes[1] = 0xa6a6a6a6;
+    if ((encryptedLength & 7) || (keyLength & 7)) {
         return 0;
     }
-    var4 = (arg2 - 1) >> 3;
-    if (var4 < 2) {
+    blockCount = (encryptedLength - 1) >> 3;
+    if (blockCount < 2) {
         return 0;
     }
-    var7 = func_ov031_0222157c(var0, arg3, arg4 * 8);
-    inline_ov031_02220f0c(arg1, var1[0].unknown_0_);
-    memcpy(arg0, arg1 + 8, arg2 - 1);
+    roundCount = func_ov031_0222157c(roundKeys, cipherKey, keyLength * 8);
+    inline_ov031_02220f0c(encryptedBody, cipherBlock[0].bytes_0_);
+    memcpy(outBody, encryptedBody + 8, encryptedLength - 1);
 
-    var6 = 5;
-    var10 = var4;
+    pass = 5;
+    wideBlockCount = blockCount;
     do {
-        var5 = var4;
-        if (var5 > 0) {
-            var11 = func_0200cf24(var10, var6);
+        blockNumber = blockCount;
+        if (blockNumber > 0) {
+            passStepBase = func_0200cf24(wideBlockCount, pass);
             do {
-                var12 = var5 + var11;
-                var2 = BSWAP64(var12);
-                func_ov031_0222127c(var1[0].unknown_0_, (unsigned char*)&var2, var1[0].unknown_0_);
-                var9 = arg0 + (var5 - 1);
-                var1[1] = *var9;
-                func_ov031_02221ac8(var0, var7, var1[0].unknown_0_, var1[0].unknown_0_);
-                *var9 = var1[1];
-            } while (--var5 > 0);
+                step = blockNumber + passStepBase;
+                bigEndianStep = BSWAP64(step);
+                XorEightBytes_ov031_0222127c(cipherBlock[0].bytes_0_, (unsigned char*)&bigEndianStep, cipherBlock[0].bytes_0_);
+                bodyBlock = outBody + (blockNumber - 1);
+                cipherBlock[1] = *bodyBlock;
+                func_ov031_02221ac8(roundKeys, roundCount, cipherBlock[0].bytes_0_, cipherBlock[0].bytes_0_);
+                *bodyBlock = cipherBlock[1];
+            } while (--blockNumber > 0);
         }
-    } while (--var6 >= 0);
-    if (memcmp(var3, var1, 8) != 0) {
-        var8 = 0;
+    } while (--pass >= 0);
+    if (memcmp(expectedCheckBytes, cipherBlock, 8) != 0) {
+        isIntact = 0;
     }
-    return var8;
+    return isIntact;
 }

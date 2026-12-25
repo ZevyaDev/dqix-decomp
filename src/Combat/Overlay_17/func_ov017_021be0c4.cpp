@@ -57,7 +57,7 @@ extern "C" int ShowGrottoEntrance_0208f748(void*, int*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_020426bc(BaseCombatStats*, char*, int);
 extern "C" void VectorizedInvertedMemcpy(const void*, void*, unsigned int);
-extern "C" void func_02011744(GameState*);
+extern "C" void StoreFollowedTreasureMap_02011744(GameState*);
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 #if defined(jpn)
 extern char data_ov017_021d8658[];
@@ -105,7 +105,7 @@ extern "C" ARM void UpdateGrottoDiscoveryTask_ov017_021be0c4(Struct_ov017_021be0
                     VectorizedInvertedMemcpy(discovererName, grotto->activeMapData.DiscoveredBy, 10);
 #endif
                 }
-                func_02011744(gameState);
+                StoreFollowedTreasureMap_02011744(gameState);
                 task->step_8_ = 3;
             } else task->step_8_ = 5;
         }

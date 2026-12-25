@@ -1,20 +1,20 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_ov031_02220390
-extern "C" THUMB unsigned char* func_ov031_02220390(unsigned char* arg0, int arg1, const void* arg2, int arg3) {
-    arg0[0] = 0;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    unsigned short var0 = arg1;
-    ((unsigned short*)arg0)[0] = (unsigned char)(var0 >> 8) | ((var0 << 8) & 0xff00);
-    int var1 = ((arg3 + 4 + 7) & ~7) - 4;
-    unsigned short var2 = arg3;
-    ((unsigned short*)arg0)[1] = (unsigned char)(var2 >> 8) | ((var2 << 8) & 0xff00);
-    arg0 += 4;
-    memset(arg0, 0, var1);
-    memcpy(arg0, arg2, arg3);
-    arg0 += var1;
-    return arg0;
+// USA: WriteSimpleStartMessageField_ov031_02220390
+extern "C" THUMB unsigned char* WriteSimpleStartMessageField_ov031_02220390(unsigned char* writePosition, int fieldType, const void* fieldValue, int valueLength) {
+    writePosition[0] = 0;
+    writePosition[1] = 0;
+    writePosition[2] = 0;
+    writePosition[3] = 0;
+    unsigned short storedType = fieldType;
+    ((unsigned short*)writePosition)[0] = (unsigned char)(storedType >> 8) | ((storedType << 8) & 0xff00);
+    int paddedLength = ((valueLength + 4 + 7) & ~7) - 4;
+    unsigned short storedLength = valueLength;
+    ((unsigned short*)writePosition)[1] = (unsigned char)(storedLength >> 8) | ((storedLength << 8) & 0xff00);
+    writePosition += 4;
+    memset(writePosition, 0, paddedLength);
+    memcpy(writePosition, fieldValue, valueLength);
+    writePosition += paddedLength;
+    return writePosition;
 }

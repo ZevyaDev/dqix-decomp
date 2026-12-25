@@ -10,19 +10,19 @@
 extern "C" int SetFoundAccessPointListLocked_ov031_0220eb88(int);
 extern "C" int GetFoundAccessPointCount_ov031_0220eb30(void);
 
-// USA: func_ov031_0221efe8
-extern "C" THUMB int func_ov031_0221efe8(unsigned char* arg0, int arg1) {
+// USA: CopyFoundAccessPoints_ov031_0221efe8
+extern "C" THUMB int CopyFoundAccessPoints_ov031_0221efe8(unsigned char* accessPoints, int copyLimit) {
     SetFoundAccessPointListLocked_ov031_0220eb88(1);
-    int var0 = GetFoundAccessPointCount_ov031_0220eb30();
-    if (var0 > 0) {
-        int var1 = 0;
-        if (var1 < var0) do {
-            if (var1 >= arg1) break;
-            func_020ca408(GetFoundAccessPointDescription_ov031_0220ec04((unsigned short)var1), arg0, 0xc0);
-            ++var1;
-            arg0 += 0xc0;
-        } while (var1 < var0);
+    int foundAccessPointCount = GetFoundAccessPointCount_ov031_0220eb30();
+    if (foundAccessPointCount > 0) {
+        int accessPointIndex = 0;
+        if (accessPointIndex < foundAccessPointCount) do {
+            if (accessPointIndex >= copyLimit) break;
+            func_020ca408(GetFoundAccessPointDescription_ov031_0220ec04((unsigned short)accessPointIndex), accessPoints, 0xc0);
+            ++accessPointIndex;
+            accessPoints += 0xc0;
+        } while (accessPointIndex < foundAccessPointCount);
     }
     SetFoundAccessPointListLocked_ov031_0220eb88(0);
-    return var0;
+    return foundAccessPointCount;
 }

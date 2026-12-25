@@ -46,7 +46,7 @@ extern char gPCModelArchivePath_ov025_021ef791[];
 extern "C" void ResetBACTCommandState_ov025_021e3158(Struct_ov025_021ef9a8*);
 extern "C" void* GetEquippedWeaponItemData_02054000(PartyMember_02054000*);
 extern "C" void FormatPartyMemberPartFileName_02072e94(char*, int, int, void*, int);
-extern "C" int func_ov025_021e2628(int, int);
+extern "C" int QueueBACTFileLoadInGP2_ov025_021e2628(int, int);
 extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char*);
 extern "C" char* func_ov025_021e8a64(char*);
 extern "C" void AddBACTResourceRecord_ov025_021e8bac(Struct_ov025_021e267c_2*, Struct_ov025_021e267c_3*);
@@ -79,7 +79,7 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
             var1->AddFence();
             data_ov025_021ef988.unknown_1c_ |= 0x2000;
         }
-        data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)gPCModelArchivePath_ov025_021ef791, (int)var5);
+        data_ov025_021ef988.unknown_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gPCModelArchivePath_ov025_021ef791, (int)var5);
         data_ov025_021ef988.unknown_20_++;
     } else if (data_ov025_021ef988.unknown_20_ == 1) {
         int var7 = data_ov025_021ef988.unknown_28_;

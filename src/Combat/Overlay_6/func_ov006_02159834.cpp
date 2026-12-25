@@ -32,64 +32,64 @@ extern "C" unsigned short func_ov006_021599ac(void** arg0);
 extern "C" void func_ov006_02159320(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void func_ov006_021593b0(KrakPotMenu_ov006_02157a60* arg0);
 
-// USA: func_ov006_02159834
-extern "C" ARM int func_ov006_02159834(KrakPotMenu_ov006_02157a60* arg0) {
-    int var0 = 0;
-    int var1 = 0;
-    int var2 = 0;
-    if (arg0->touchRepeatTimer_393_ < 5) {
-        arg0->touchRepeatTimer_393_++;
+// USA: UpdateKrakPotQuantityInput_ov006_02159834
+extern "C" ARM int UpdateKrakPotQuantityInput_ov006_02159834(KrakPotMenu_ov006_02157a60* menu) {
+    int isConfirmTouched = 0;
+    int isCancelTouched = 0;
+    int quantityStep = 0;
+    if (menu->touchRepeatTimer_393_ < 5) {
+        menu->touchRepeatTimer_393_++;
     } else {
-        short var3 = FindTouchHeldLayoutGroup_ov023_021e2868(arg0->unknown_100_);
-        if (var3 == 0x76)
-            var2 = 1;
-        if (var3 == 0x77)
-            var2 = -1;
-        if (var2 != 0)
-            arg0->touchRepeatTimer_393_ = 0;
+        short heldGroupId = FindTouchHeldLayoutGroup_ov023_021e2868(menu->unknown_100_);
+        if (heldGroupId == 0x76)
+            quantityStep = 1;
+        if (heldGroupId == 0x77)
+            quantityStep = -1;
+        if (quantityStep != 0)
+            menu->touchRepeatTimer_393_ = 0;
     }
-    unsigned char var4 = 0;
-    short var5 = FindTouchedLayoutGroup_ov023_021e29d0(arg0->unknown_100_);
-    if (var5 >= 0) {
-        if (var5 == 0x76)
-            var2 = 1;
-        if (var5 == 0x77)
-            var2 = -1;
-        var0 = var5 == 0x11 ? 1 : 0;
-        var1 = var5 == 0x12 ? 1 : 0;
+    unsigned char requestedQuantity = 0;
+    short touchedGroupId = FindTouchedLayoutGroup_ov023_021e29d0(menu->unknown_100_);
+    if (touchedGroupId >= 0) {
+        if (touchedGroupId == 0x76)
+            quantityStep = 1;
+        if (touchedGroupId == 0x77)
+            quantityStep = -1;
+        isConfirmTouched = touchedGroupId == 0x11 ? 1 : 0;
+        isCancelTouched = touchedGroupId == 0x12 ? 1 : 0;
     }
-    if ((unsigned short)(UpdateKeyRepeat_02081f20(arg0->unknown_9c_, GameState::GetInstance()->GetTickCount()) + 0xffff) <= 1) {
-        unsigned short var6 = func_ov006_021599ac((void**)arg0->unknown_9c_);
-        if (var6 == 0x40)
-            var2 = 1;
-        if (var6 == 0x80)
-            var2 = -1;
-        if (var6 == 0x20)
-            var4 = 9;
-        if (var6 == 0x10)
-            var4 = 1;
+    if ((unsigned short)(UpdateKeyRepeat_02081f20(menu->unknown_9c_, GameState::GetInstance()->GetTickCount()) + 0xffff) <= 1) {
+        unsigned short key = func_ov006_021599ac((void**)menu->unknown_9c_);
+        if (key == 0x40)
+            quantityStep = 1;
+        if (key == 0x80)
+            quantityStep = -1;
+        if (key == 0x20)
+            requestedQuantity = 9;
+        if (key == 0x10)
+            requestedQuantity = 1;
     }
-    if (var4 != 0) {
-        int var7 = arg0->quantity_38b_;
-        arg0->quantity_38b_ = var4;
-        if (var4 == 9)
-            func_ov006_02159320(arg0);
+    if (requestedQuantity != 0) {
+        int previousQuantity = menu->quantity_38b_;
+        menu->quantity_38b_ = requestedQuantity;
+        if (requestedQuantity == 9)
+            func_ov006_02159320(menu);
         else
-            func_ov006_021593b0(arg0);
-        arg0->isQuantityRaised_430_ = var7 < arg0->quantity_38b_ ? 1 : 0;
-        arg0->isQuantityLowered_431_ = arg0->quantity_38b_ < var7 ? 1 : 0;
+            func_ov006_021593b0(menu);
+        menu->isQuantityRaised_430_ = previousQuantity < menu->quantity_38b_ ? 1 : 0;
+        menu->isQuantityLowered_431_ = menu->quantity_38b_ < previousQuantity ? 1 : 0;
         return 1;
     }
-    if (var2 != 0) {
-        if (var2 > 0)
-            func_ov006_02159320(arg0);
+    if (quantityStep != 0) {
+        if (quantityStep > 0)
+            func_ov006_02159320(menu);
         else
-            func_ov006_021593b0(arg0);
+            func_ov006_021593b0(menu);
         return 1;
     }
-    if (var0)
+    if (isConfirmTouched)
         return 2;
-    if (var1)
+    if (isCancelTouched)
         return 3;
     return 0;
 }

@@ -33,7 +33,7 @@ struct Struct_ov015_02194564_2
 };
 
 extern Struct_ov015_02194564_2 data_ov015_02194564;
-extern "C" Struct_ov015_0218e670_2* func_020100cc(char*);
+extern "C" Struct_ov015_0218e670_2* GetKeyControlledCamera_020100cc(char*);
 extern "C" void ResetMatrixStacks_020c5414();
 extern "C" void SetCameraOrbitFromEye_0202eab8(Struct_ov015_0218e670_2*);
 
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov015_0218e670(Struct_ov015_0218e670* arg0)
     GameState* var3 = GameState::GetInstance();
     if (var3 == NULL)
         return;
-    Struct_ov015_0218e670_2* var4 = func_020100cc((char*)var3);
+    Struct_ov015_0218e670_2* var4 = GetKeyControlledCamera_020100cc((char*)var3);
     if (var4 == NULL)
         return;
     bool var5 = false;

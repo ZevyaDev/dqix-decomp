@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 #include "Resource/MonsterDefinition.h"
 
-struct Struct_ov023_021edc08_5 { unsigned int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov023_021edc08_5 { unsigned int pSingularText_0_, pPluralText_4_, grammar_8_; };
 struct StringList_02072a68_2 { int unknown_0_[4]; };
 struct Struct_ov023_021ed7e0 {
     unsigned int unknown_0_0_ : 11; unsigned int firstDropCount_1_3_ : 7; unsigned int secondDropCount_2_2_ : 7;
@@ -41,8 +41,8 @@ extern "C" void GetPartyOrder_020114ec(char*, void*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" Struct_ov023_021f2a48_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" void InitNoun_020e46c4(void*);
-extern "C" Struct_ov023_021edc08_5 func_ov023_021ed804(Struct_ov023_021edc08_5, Struct_ov023_021f2a48_3*);
-extern "C" void func_ov023_021edf38(void*, Struct_ov023_021edc08_5*);
+extern "C" Struct_ov023_021edc08_5 GetMonsterNoun_ov023_021ed804(Struct_ov023_021edc08_5, Struct_ov023_021f2a48_3*);
+extern "C" void AssignNoun_ov023_021edf38(void*, Struct_ov023_021edc08_5*);
 extern "C" void func_020dcf7c(int, void*);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
@@ -86,8 +86,8 @@ extern "C" ARM int UpdateBattleEndDropPhase_ov023_021f2a48(Struct_ov023_021f2a48
         Struct_ov023_021f2a48_4 itemNoun;
         Struct_ov023_021edc08_5 memberNoun;
         InitNoun_020e46c4(&enemyTargetNoun);
-        const Struct_ov023_021edc08_5& monsterNoun = func_ov023_021ed804(enemyTargetNoun, monsterData);
-        func_ov023_021edf38(&enemyTargetNoun, const_cast<Struct_ov023_021edc08_5*>(&monsterNoun));
+        const Struct_ov023_021edc08_5& monsterNoun = GetMonsterNoun_ov023_021ed804(enemyTargetNoun, monsterData);
+        AssignNoun_ov023_021edf38(&enemyTargetNoun, const_cast<Struct_ov023_021edc08_5*>(&monsterNoun));
         messageWindow->pEnemyTargetNoun_20_ = &enemyTargetNoun;
         char singularText[128] = {0};
         char pluralText[128] = {0};

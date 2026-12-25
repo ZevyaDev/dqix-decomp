@@ -8,7 +8,7 @@
 #endif
 
 struct Struct_020a7f88;
-extern "C" void func_020a810c(Struct_020a7f88* arg0);
+extern "C" void ResetArrivalPoint_020a810c(Struct_020a7f88* arrivalPoint);
 extern "C" void func_020a8128(unsigned char* arg0);
 
 struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
@@ -37,7 +37,7 @@ extern const char gStringFormat_020f1b94;
 // USA: func_020a7f88
 extern "C" ARM int func_020a7f88(unsigned char* arg0) {
     Struct_020a7f88_2 var0;
-    func_020a810c((Struct_020a7f88*)&var0.arrivalPoint_8_);
+    ResetArrivalPoint_020a810c((Struct_020a7f88*)&var0.arrivalPoint_8_);
     func_020a8128((unsigned char*)&var0);
     func_020a8128((unsigned char*)&var0);
 

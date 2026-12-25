@@ -80,7 +80,7 @@ extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int);
 extern "C" ARM int AreKeysPressed_ov031_0223d354(int keys);
 extern "C" ARM int AreKeysReleased_ov031_0223d3d4(int keys);
-extern "C" void func_ov031_0223ca54(Struct_ov031_022266b0* arg0, int arg1, int arg2, void* arg3, int arg4);
+extern "C" void PlaceSpriteTextLayer_ov031_0223ca54(Struct_ov031_022266b0* textLayer, int x, int y, void* sprite, int priority);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
 extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteNumber);
 extern "C" Struct_020b0a1c_2* GetSpriteOAMEntry_ov031_0223baa0(OAMAllocation_ov031_022269d8* sprite, int entryIndex);
@@ -592,7 +592,7 @@ extern "C" ARM void SetNumericKeypadRowY_ov031_022266b0(int row, int y) {
         } while (i < keyCounts[row]);
     }
     if (row < 4) {
-        func_ov031_0223ca54((Struct_ov031_022266b0*)gNumericKeypad_ov031_02250c00->rowTextLayers_0_[row], data_ov031_02248cda[row * 3].unknown_0_, y, gNumericKeypad_ov031_02250c00->rowTextSprites_48_[row], 2);
+        PlaceSpriteTextLayer_ov031_0223ca54((Struct_ov031_022266b0*)gNumericKeypad_ov031_02250c00->rowTextLayers_0_[row], data_ov031_02248cda[row * 3].unknown_0_, y, gNumericKeypad_ov031_02250c00->rowTextSprites_48_[row], 2);
     }
     i = 0;
     if (i < specialKeyCounts[row]) {

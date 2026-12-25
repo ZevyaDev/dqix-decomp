@@ -95,8 +95,8 @@ extern "C" void func_ov006_0215fe34(Struct_ov006_0215cc70_3* arg0, void* arg1);
 extern "C" int func_ov006_0215fecc(Struct_ov006_0215cc70_3* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, void* item);
-extern "C" void func_ov006_02159db0(Struct_ov006_0215cc70_3* arg0);
-extern "C" int func_ov006_02159e50(Struct_ov006_0215cc70_3* arg0);
+extern "C" void OpenKrakPotYesNoWindow_ov006_02159db0(Struct_ov006_0215cc70_3* menu);
+extern "C" int UpdateKrakPotYesNoChoice_ov006_02159e50(Struct_ov006_0215cc70_3* menu);
 extern "C" int func_ov006_021570b4(char*);
 void* GetBTRandom(void);
 struct Random;
@@ -186,10 +186,10 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             }
         }
     } else if (menu->step_390_ == 3) {
-        func_ov006_02159db0(menu);
+        OpenKrakPotYesNoWindow_ov006_02159db0(menu);
         menu->step_390_++;
     } else if (menu->step_390_ == 4) {
-        int choice = func_ov006_02159e50(menu);
+        int choice = UpdateKrakPotYesNoChoice_ov006_02159e50(menu);
         if (choice != -1) {
             if (choice == 1) {
                 menu->step_390_++;
@@ -286,10 +286,10 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             menu->step_390_++;
         }
     } else if (menu->step_390_ == 0xb) {
-        func_ov006_02159db0(menu);
+        OpenKrakPotYesNoWindow_ov006_02159db0(menu);
         menu->step_390_++;
     } else if (menu->step_390_ == 0xc) {
-        int choice = func_ov006_02159e50(menu);
+        int choice = UpdateKrakPotYesNoChoice_ov006_02159e50(menu);
         if (choice != -1) {
             if (choice == 1) {
                 if (menu->inline_ov006_0215cc70()) {

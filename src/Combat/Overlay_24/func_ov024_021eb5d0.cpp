@@ -295,7 +295,7 @@ extern "C" void func_020a0530(Struct_020a0530*, unsigned int);
 struct Struct_020a01b8;
 extern "C" void func_020a01b8(Struct_020a01b8*, unsigned int);
 extern "C" void SetBattleRecords_020ac494(void* records);
-extern "C" int func_ov000_02159c58(void* arg0, int arg1);
+extern "C" int IsCoOpDeGraceAction_ov000_02159c58(void* battle, int actionId);
 struct Struct_020a0674;
 extern "C" void func_020a0674(Struct_020a0674*, unsigned int);
 struct Struct_020a017c;
@@ -345,7 +345,7 @@ extern "C" struct Struct_ov024_021eb5d0_8* GetTargetResult_ov000_0215fff4(void* 
 extern "C" int func_ov000_02157288(void* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 struct Struct_ov024_021da9e0_4;
-extern "C" void func_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
+extern "C" void RecordActionTarget_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
 extern "C" short RestoreCombatantMP_ov000_0215a1d4(void* battle, int combatantIndex, int amount, short* restoredAmount);
 extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int combatantIndex, int partyMessageId, int enemyMessageId);
 extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int listIndex);
@@ -555,7 +555,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             func_020a01b8((Struct_020a01b8*)(coupDeGraceRecords + 0x68), 1);
             SetBattleRecords_020ac494(coupDeGraceRecords);
         }
-        if (func_ov000_02159c58(actionRunner->pBattle_10_, (unsigned short)actionData->idWord_4_.id_0_0_) != 0) {
+        if (IsCoOpDeGraceAction_ov000_02159c58(actionRunner->pBattle_10_, (unsigned short)actionData->idWord_4_.id_0_0_) != 0) {
             GetBattleRecords_020ac4c0(groupCoupDeGraceRecords);
             func_020a0674((Struct_020a0674*)groupCoupDeGraceRecords, 1);
             func_020a017c((Struct_020a017c*)(groupCoupDeGraceRecords + 0x68), 1);
@@ -860,7 +860,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
                         AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, recoveryResult, (unsigned short)recoveryMessageId);
                         AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_, recoveryResult, 1);
                         actionRunner->pBattle_10_->resultCount_8e02_ = actionRunner->pBattle_10_->resultCount_8e02_ + 1;
-                        func_ov024_021eb4e4((Struct_ov024_021da9e0_4*)actionRunner, (int)actionRunner->pTarget_c_);
+                        RecordActionTarget_ov024_021eb4e4((Struct_ov024_021da9e0_4*)actionRunner, (int)actionRunner->pTarget_c_);
                     }
                 }
             }
@@ -969,7 +969,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         struct Struct_ov024_021eb5d0_12* coupDeGraceUser = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
         if (coupDeGraceUser != 0) coupDeGraceUser->pCurrentStats_138_->unknown_3b_.unknown_0_3_ = 0;
     }
-    if (func_ov000_02159c58(actionRunner->pBattle_10_, (unsigned short)actionData->idWord_4_.id_0_0_) != 0) {
+    if (IsCoOpDeGraceAction_ov000_02159c58(actionRunner->pBattle_10_, (unsigned short)actionData->idWord_4_.id_0_0_) != 0) {
         for (int i = 0; i < action->actorCount_8_; i++) {
             struct Struct_ov024_021eb5d0_7* joiningActor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, i);
             if (joiningActor != 0) {

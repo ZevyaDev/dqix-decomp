@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void* FindPanelActionData_ov000_02170cf8(char* panel, int actionId);
-extern "C" int func_ov000_02171210(void* arg0, void* arg1);
+extern "C" int StartPanelTargetSelection_ov000_02171210(void* action, void* panel);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void ExpandInflectionTags_020e4864(int text, void* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
@@ -20,7 +20,7 @@ extern "C" ARM void func_ov000_021718a4(void* arg0) {
     var3 = var3 + 1;
     *(signed char*)(var0 + 0x10) = var3;
 
-    int var4 = func_ov000_02171210(var2, arg0);
+    int var4 = StartPanelTargetSelection_ov000_02171210(var2, arg0);
 
     signed char var5 = *(signed char*)(var0 + 0x10);
     unsigned char* var6 = var0 + var5;

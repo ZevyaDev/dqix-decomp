@@ -16,7 +16,7 @@ extern "C" void* func_0202ae18();
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void RevivePartyMember_02048150(GameObject*, int, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
-extern "C" void func_ov017_021cedf4(int, int, int);
+extern "C" void SendPartyMemberFlags_ov017_021cedf4(int, int, int);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int, int, int, int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void*, int, int, int, int);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
@@ -56,7 +56,7 @@ extern "C" ARM void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneI
             (*(unsigned int*)((char*)revivedMember + Enum_ov017_0219cdc0_396)) &= ~1;
             SetMotion_02033b88((Struct_02010604*)revivedMember, 0);
             if (isOwnParty) {
-                func_ov017_021cedf4(revivedObjectIndex, 1, 0);
+                SendPartyMemberFlags_ov017_021cedf4(revivedObjectIndex, 1, 0);
                 QueuePartyMemberStatusPacket_ov017_021c9e00(revivedObjectIndex, 0, 0, 1);
                 RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
             } else {
@@ -90,7 +90,7 @@ extern "C" ARM void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneI
                     RevivePartyMember_02048150(partyMember, 0, 1);
                     (*(unsigned int*)((char*)partyMember + Enum_ov017_0219cdc0_396)) &= ~1;
                     SetMotion_02033b88((Struct_02010604*)partyMember, 0);
-                    func_ov017_021cedf4(memberObjectIndex, 1, 0);
+                    SendPartyMemberFlags_ov017_021cedf4(memberObjectIndex, 1, 0);
                     QueuePartyMemberStatusPacket_ov017_021c9e00(memberObjectIndex, 0, 0, 1);
                     RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
                 }
@@ -102,7 +102,7 @@ extern "C" ARM void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneI
                 RevivePartyMember_02048150(protagonist, 0, 1);
                 (*(unsigned int*)((char*)protagonist + Enum_ov017_0219cdc0_396)) &= ~1;
                 SetMotion_02033b88((Struct_02010604*)protagonist, 0);
-                func_ov017_021cedf4(0, 1, 0);
+                SendPartyMemberFlags_ov017_021cedf4(0, 1, 0);
                 QueuePartyMemberStatusPacket_ov017_021c9e00(0, 0, 0, 1);
                 RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
             }

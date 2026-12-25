@@ -103,7 +103,7 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void func_020d7e10(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
 #endif
-extern "C" void func_ov017_021d2cc0(void* arg0);
+extern "C" void SendMemberRecovery_ov017_021d2cc0(void* body);
 extern "C" void func_ov017_021a5a88(int arg0, int arg1, int arg2, int arg3, unsigned char arg4);
 
 extern const Struct_ov017_021d6ce8_2 data_ov017_021d6ce8;
@@ -317,7 +317,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
             }
         }
         reply.protagonistIndex_e_ = protagonistIndex;
-        func_ov017_021d2cc0(&reply);
+        SendMemberRecovery_ov017_021d2cc0(&reply);
         break;
     }
     case 2:

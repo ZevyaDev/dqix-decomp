@@ -5,7 +5,7 @@
 
 struct Struct_02245528;
 extern "C" void SetWirelessSessionState_ov031_02245528(struct Struct_02245528* wirelessSession, int sessionState);
-extern "C" int func_ov031_02212cbc(void* arg0);
+extern "C" int PrepareWifiSettingsAndCredentials_ov031_02212cbc(void* workBuffer);
 extern "C" void func_ov031_022434b4(void);
 extern "C" void func_ov031_022434e8(void* arg0, void* arg1);
 extern "C" void func_ov031_02211b40(void* arg0, void* arg1);
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov031_02243c10(Struct_ov031_02243c10* arg0) {
 		arg0->unknown_48_ = arg0->pBuffer_37c_;
 	skip374:
 		{
-			int var1 = func_ov031_02212cbc(arg0->unknown_4c_);
+			int var1 = PrepareWifiSettingsAndCredentials_ov031_02212cbc(arg0->unknown_4c_);
 			arg0->unknown_439_ = 1;
 			if (var1 == 3) {
 				arg0->unknown_35_ = 8;

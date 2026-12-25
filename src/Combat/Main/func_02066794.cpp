@@ -529,7 +529,7 @@ extern "C" void func_020665bc(char*, int, const char*, const char*);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" int func_02065758(Struct_02065758* arg0, int arg1);
 extern "C" void UpdateWindowFrame_0202f380(void* frame, int ticks);
-extern "C" int func_0205ce28(Struct_0205ce28_2* arg0);
+extern "C" int IsWindowFrameClosed_0205ce28(Struct_0205ce28_2* frame);
 extern "C" void OpenWindowFrame_0202f6a4(Struct_0202f6a4* frame);
 extern "C" void func_0206b61c(struct Struct_02065990* arg0);
 extern "C" int func_020657c8(struct Struct_020657c8_2* arg0, int arg1);
@@ -964,7 +964,7 @@ extern "C" ARM void UpdateMessageWindow_02065990(MessageWindow_02021b84* window,
 
     if (window->isFrameVisible_19b1_ != 0) {
         UpdateWindowFrame_0202f380(windowView + 0x1804, numTicks);
-        if (func_0205ce28((Struct_0205ce28_2*)(windowView + 0x1804)) != 0) {
+        if (IsWindowFrameClosed_0205ce28((Struct_0205ce28_2*)(windowView + 0x1804)) != 0) {
             OpenWindowFrame_0202f6a4((Struct_0202f6a4*)(windowView + 0x1804));
         }
         unsigned char* frameRect = *(unsigned char**)(windowView + 0x1c44);
@@ -1500,7 +1500,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
 
     if ((window->unknown_868_ && window->unknown_17e1_) || window->unknown_17fc_) {
         if (window->unknown_17fc_) {
-            if (func_0205ce28((Struct_0205ce28_2*)window->unknown_1804_)) {
+            if (IsWindowFrameClosed_0205ce28((Struct_0205ce28_2*)window->unknown_1804_)) {
                 OpenWindowFrame_0202f6a4((Struct_0202f6a4*)window->unknown_1804_);
                 UpdateWindowFrame_0202f380(window->unknown_1804_, 1);
             }

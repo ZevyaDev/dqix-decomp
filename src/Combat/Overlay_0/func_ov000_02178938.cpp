@@ -22,7 +22,7 @@ extern "C" void ClearMessageParams_02046380(MessageWindow_020465c0*);
 extern "C" void InitNoun_020e46c4(void*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void InitEnemyNoun_020e4ce8(Struct_ov000_02178938_3*, GameObject*, int);
-extern "C" void func_ov000_0217aa08(char*, char*);
+extern "C" void CopyNameWithoutSuffixLetter_ov000_0217aa08(char*, char*);
 extern "C" void CopyNoun_020e4f18(Struct_ov000_02178938_3*, Struct_ov000_02178938_3*, int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" void func_02046608(MessageWindow_020465c0*, int, const char*, char*, int, int, unsigned char);
@@ -30,7 +30,7 @@ extern "C" void AppendMenuEntry_02041b70(char*, int, const char*);
 extern const char gListEndXPositionTag_ov000_02184060[];
 
 #if defined(jpn)
-extern "C" void func_0203bdf4(char*, char*);
+extern "C" void GetSpriteTextString_0203c248(char*, char*);
 extern "C" void SetMessageString_02046574(MessageWindow_020465c0*, int, char*);
 extern "C" void func_020474a8(MessageWindow_020465c0*, int, const char*, char*);
 #endif
@@ -92,13 +92,13 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
                 int namedTargetSlot = i;
                 if (i <= enemyTargetSlot && enemyTargetSlot < i + enemyCount) namedTargetSlot = enemyTargetSlot;
 #if defined(jpn)
-                func_0203bdf4(battleUI->enemyNameTexts_1d94_[namedTargetSlot], enemyName);
+                GetSpriteTextString_0203c248(battleUI->enemyNameTexts_1d94_[namedTargetSlot], enemyName);
                 if (hasFrame && cursorEntryIndex == i) {
                     char suffixedName[0x20];
                     __clear(suffixedName, sizeof(suffixedName));
                     memcpy(suffixedName, enemyName, sizeof(suffixedName));
                     memset(enemyName, 0, sizeof(enemyName));
-                    func_ov000_0217aa08(suffixedName, enemyName);
+                    CopyNameWithoutSuffixLetter_ov000_0217aa08(suffixedName, enemyName);
                 }
                 ClearMessageParams_02046380(messageWindow);
                 SetMessageString_02046574(messageWindow, 0, enemyName);
@@ -117,8 +117,8 @@ extern "C" ARM void BuildPanelEnemyTargetListText_ov000_02178938(Struct_ov000_02
                     InitEnemyNoun_020e4ce8(&enemyNoun, enemy, 1);
                     Struct_ov000_02178938_3 sourceNoun;
                     InitEnemyNoun_020e4ce8(&sourceNoun, enemy, 0);
-                    func_ov000_0217aa08(enemyNoun.pSingularText_0_, singularText);
-                    func_ov000_0217aa08(enemyNoun.pPluralText_4_, pluralText);
+                    CopyNameWithoutSuffixLetter_ov000_0217aa08(enemyNoun.pSingularText_0_, singularText);
+                    CopyNameWithoutSuffixLetter_ov000_0217aa08(enemyNoun.pPluralText_4_, pluralText);
                     enemyNoun.pSingularText_0_ = singularText;
                     enemyNoun.pPluralText_4_ = pluralText;
                     CopyNoun_020e4f18(&sourceNoun, &enemyNoun, 2);

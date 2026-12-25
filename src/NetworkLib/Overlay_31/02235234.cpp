@@ -20,7 +20,7 @@ extern "C" ARM void func_ov031_0223552c(void);
 extern "C" ARM void func_ov031_022353b8(void);
 extern "C" ARM int func_ov031_02235620(int);
 extern "C" ARM int PlayWifiSetupSoundEffect_ov031_02236878(int);
-extern "C" ARM void func_ov031_0223689c(unsigned char);
+extern "C" ARM void SetWifiSetupSoundEffectVolume_ov031_0223689c(unsigned char);
 extern "C" ARM int ReadTouchPosition_ov031_0223d69c(void*);
 extern "C" void func_ov031_02235500(int arg0);
 
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov031_02235234(void) {
 		case 1:
 			if (gScrollBar_ov031_02290cf4->thumbSizeIndex_1b_ != 0) {
 				PlayWifiSetupSoundEffect_ov031_02236878(0x16);
-				func_ov031_0223689c(0);
+				SetWifiSetupSoundEffectVolume_ov031_0223689c(0);
 				gScrollBar_ov031_02290cf4->event_1d_ = 1;
 				ReadTouchPosition_ov031_0223d69c(&gScrollBar_ov031_02290cf4->unknown_14_);
 				gScrollBar_ov031_02290cf4->dragStartThumbOffset_18_ = gScrollBar_ov031_02290cf4->thumbOffset_1a_;

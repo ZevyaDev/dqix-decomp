@@ -62,7 +62,7 @@ extern "C" struct Struct_02038138_2* func_0201e8fc(struct Struct_0201e8fc_2*, st
 int fix32SignedAngleDistance(int, int);
 int fix32abs(int);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2*, int);
-extern "C" short func_020968c4(struct Struct_02038138*);
+extern "C" short GetTouchDragDirectionAngle_020968c4(struct Struct_02038138*);
 
 extern struct Struct_020e90a8 gDPadHeadingTable_020e90a8;
 
@@ -184,7 +184,7 @@ extern "C" ARM void UpdateShipMovementFromInput_020a78dc(struct Struct_020a78dc*
         }
         struct Struct_02038138_3* touchArrowSprites = GetArrowSprites_ov017_0218d268(gameResources);
         if (touchArrowSprites->isTouchActive_224_ != 0) {
-            SetFacing_02033834((struct Struct_02033834_2*)ship, func_020968c4((struct Struct_02038138*)touchArrowSprites));
+            SetFacing_02033834((struct Struct_02033834_2*)ship, GetTouchDragDirectionAngle_020968c4((struct Struct_02038138*)touchArrowSprites));
         }
         ship->alignedKeyDirection_15d_ = -1;
     }

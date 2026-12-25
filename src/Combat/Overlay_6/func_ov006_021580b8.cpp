@@ -65,7 +65,7 @@ struct Struct_ov006_02156e54_2 {
     char unknown_50_[0x70 - 0x50];
 };
 
-extern "C" int func_ov006_02158080(MenuLayout_0207fdcc_2*, int);
+extern "C" int IsKrakPotMenuWindowShown_ov006_02158080(MenuLayout_0207fdcc_2*, int);
 extern "C" void func_ov006_02158054(void*, Struct_ov006_02158054*, int, int, unsigned char, unsigned char);
 extern "C" void DrawKrakPotItemSprites_ov006_02154a60(Struct_ov006_02154614*);
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
@@ -182,9 +182,9 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
 {
     if (arg0->state_38f_ != 0)
     {
-        if (func_ov006_02158080((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0))
+        if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 0))
             func_ov006_02158054(arg0->spriteSet_ac_, (Struct_ov006_02158054*)&arg0->pMetatiles_24_[26], 2, 0x61, 0x64, 1);
-        if (func_ov006_02158080((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1))
+        if (IsKrakPotMenuWindowShown_ov006_02158080((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 1))
         {
             func_ov006_02158054(arg0->spriteSet_ac_, (Struct_ov006_02158054*)&arg0->pMetatiles_24_[27], 2, 0x74, 0x66, 1);
             if (arg0->blinkTimer_42c_ > 0x1f)

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_02224fa4 {
-    unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned int attributes_0_;
+    unsigned short tileAttributes_4_;
     unsigned short unknown_6_;
 };
 
@@ -12,24 +12,24 @@ extern unsigned char data_ov031_022489b0[];
 
 extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteNumber);
 
-// USA: func_ov031_02224fa4
-extern "C" ARM void func_ov031_02224fa4(int arg0, int arg1) {
-    if (arg0 < 0) return;
-    if (arg0 < 0x2f) {
-        unsigned char var0 = data_ov031_022489ac[arg1];
-        Struct_ov031_02224fa4* var1 = *(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + arg0 * 4 + 0x30);
-        var1->unknown_0_ &= ~0xc00;
-        var1->unknown_4_ = (var1->unknown_4_ & ~0xf000) | (var0 << 12);
+// USA: SetKeyboardKeyHighlight_ov031_02224fa4
+extern "C" ARM void SetKeyboardKeyHighlight_ov031_02224fa4(int keyIndex, int isHighlighted) {
+    if (keyIndex < 0) return;
+    if (keyIndex < 0x2f) {
+        unsigned char keyPaletteNumber = data_ov031_022489ac[isHighlighted];
+        Struct_ov031_02224fa4* keySprite = *(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + keyIndex * 4 + 0x30);
+        keySprite->attributes_0_ &= ~0xc00;
+        keySprite->tileAttributes_4_ = (keySprite->tileAttributes_4_ & ~0xf000) | (keyPaletteNumber << 12);
         return;
     }
-    int var2 = arg0 - 0x2f;
-    if (var2 < 4) {
-        unsigned char var3 = data_ov031_022489ac[arg1];
-        Struct_ov031_02224fa4* var4 = *(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + var2 * 4 + 0xec);
-        var4->unknown_0_ &= ~0xc00;
-        var4->unknown_4_ = (var4->unknown_4_ & ~0xf000) | (var3 << 12);
+    int specialKeyIndex = keyIndex - 0x2f;
+    if (specialKeyIndex < 4) {
+        unsigned char specialKeyPaletteNumber = data_ov031_022489ac[isHighlighted];
+        Struct_ov031_02224fa4* specialKeySprite = *(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + specialKeyIndex * 4 + 0xec);
+        specialKeySprite->attributes_0_ &= ~0xc00;
+        specialKeySprite->tileAttributes_4_ = (specialKeySprite->tileAttributes_4_ & ~0xf000) | (specialKeyPaletteNumber << 12);
         return;
     }
-    unsigned char var5 = data_ov031_022489b0[arg1];
-    SetSpriteModeAndPalette_ov031_0223bb58(*(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + (arg0 - 0x33) * 4 + 0xfc), -1, 0, var5);
+    unsigned char buttonPaletteNumber = data_ov031_022489b0[isHighlighted];
+    SetSpriteModeAndPalette_ov031_0223bb58(*(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + (keyIndex - 0x33) * 4 + 0xfc), -1, 0, buttonPaletteNumber);
 }

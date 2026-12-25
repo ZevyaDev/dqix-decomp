@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-struct Struct_ov000_021820fc { unsigned char unknown_0_; unsigned char unknown_1_; short unknown_2_; short unknown_4_; };
+struct Struct_ov000_021820fc { unsigned char chainLevel_0_; unsigned char previousChainLevel_1_; short appearTimer_2_; short hideTimer_4_; };
 
-// USA: func_ov000_021820fc
-extern "C" ARM void func_ov000_021820fc(struct Struct_ov000_021820fc* arg0) {
-    arg0->unknown_0_ = 0;
-    arg0->unknown_1_ = 0;
-    arg0->unknown_2_ = 0;
-    arg0->unknown_4_ = 0;
+// USA: ClearChainDisplayState_ov000_021820fc
+extern "C" ARM void ClearChainDisplayState_ov000_021820fc(struct Struct_ov000_021820fc* displayState) {
+    displayState->chainLevel_0_ = 0;
+    displayState->previousChainLevel_1_ = 0;
+    displayState->appearTimer_2_ = 0;
+    displayState->hideTimer_4_ = 0;
 }

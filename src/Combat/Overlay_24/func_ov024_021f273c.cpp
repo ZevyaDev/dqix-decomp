@@ -2,7 +2,7 @@
 
 struct Struct_ov024_021f273c {
     char unknown_0_[0x18];
-    int unknown_18_;
+    int timedEffectFlags_18_;
 };
 
 struct Struct_ov024_021f26fc {
@@ -10,7 +10,7 @@ struct Struct_ov024_021f26fc {
     struct Struct_ov024_021f273c* pCurrentStats_138_;
 };
 
-// USA: func_ov024_021f273c
-extern "C" ARM int func_ov024_021f273c(struct Struct_ov024_021f26fc* arg0) {
-    return (arg0->pCurrentStats_138_->unknown_18_ & 0x8) != 0;
+// USA: HasHolyImpregnable_ov024_021f273c
+extern "C" ARM int HasHolyImpregnable_ov024_021f273c(struct Struct_ov024_021f26fc* combatant) {
+    return (combatant->pCurrentStats_138_->timedEffectFlags_18_ & 0x8) != 0;
 }

@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" int func_ov031_0221aae4(unsigned char* arg0, unsigned int arg1, char* arg2, unsigned int arg3);
-extern "C" int func_ov031_0221883c(void* arg0, void* arg1, int arg2);
+extern "C" int GrowHTTPRequestText_ov031_0221883c(void* request, void* requestText, int extraSize);
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 
 extern const char gFirstFormFieldFormat_ov031_02249edc[];
@@ -39,7 +39,7 @@ extern "C" ARM int AddFormFieldToRequest_ov031_02218604(Struct_ov031_02218604_2*
     writePosition = requestText->pWritePosition_4_;
     freeSpace = requestText->pEnd_8_ - writePosition;
     if (requiredLength > freeSpace) {
-        if (func_ov031_0221883c(request, requestText, requiredLength - freeSpace + 1) == 0) {
+        if (GrowHTTPRequestText_ov031_0221883c(request, requestText, requiredLength - freeSpace + 1) == 0) {
             return 1;
         }
         writePosition = requestText->pWritePosition_4_;

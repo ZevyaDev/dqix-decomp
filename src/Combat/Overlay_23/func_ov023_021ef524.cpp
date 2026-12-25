@@ -104,7 +104,7 @@ int IsMessageDismissed_ov023_021f4fc8();
 void ResetBattleCamera_ov000_0216d370(void*, int, int, int);
 void SetBattlingPartyMembersVisible_ov000_02163b90(Struct_ov023_021ef524_3*, int);
 int GetMessageChoice_020457e0(MessageWindow_020465c0*);
-void func_02011744(GameState*);
+void StoreFollowedTreasureMap_02011744(GameState*);
 }
 
 static inline int inline_ov023_021ef524(int arg0, int arg1) { return FIX32_MULTIPLY(arg0, arg1); }
@@ -226,7 +226,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
             PlayJingle_0209c6d8(gMusicManager_02109bf4, 0x35);
             var4->UpdateFollowingCompletion(true, 0);
             func_020117cc((char*)var0, var4);
-            func_02011744(var0);
+            StoreFollowedTreasureMap_02011744(var0);
             if (var4->legacy_.GetLearnedMove(var4->legacy_.level_, -1)) var1->state_0_ = 9;
             else var1->state_0_ = 11;
         }
@@ -234,7 +234,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
         func_ov023_021ed988((char*)arg0, 1500);
         var4->UpdateFollowingCompletion(false, arg0->unknown_5abc_);
         func_020117cc((char*)var0, var4);
-        func_02011744(var0);
+        StoreFollowedTreasureMap_02011744(var0);
         var1->state_0_ = 10;
     } else if (var1->state_0_ == 9) {
         if (IsMessageDismissed_ov023_021f4fc8()) {

@@ -2,19 +2,19 @@
 
 struct Struct_ov003_02173b4c {
     unsigned char unknown_0_[0x40];
-    char* unknown_40_;
+    char* pMetatiles_40_;
     unsigned char unknown_44_[0xa];
-    unsigned short unknown_4e_;
+    unsigned short metatileCount_4e_;
 };
 
-// USA: func_ov003_02173bb0
-extern "C" ARM void* func_ov003_02173bb0(Struct_ov003_02173b4c* arg0, unsigned int arg1) {
-    char* var0 = arg0->unknown_40_;
-    char* var1 = NULL;
-    if (var0 != NULL) {
-        if (arg1 < arg0->unknown_4e_) {
-            var1 = var0 + arg1 * 0x28;
+// USA: GetSpriteSetMetatile_ov003_02173bb0
+extern "C" ARM void* GetSpriteSetMetatile_ov003_02173bb0(Struct_ov003_02173b4c* spriteSet, unsigned int metatileIndex) {
+    char* metatiles = spriteSet->pMetatiles_40_;
+    char* metatile = NULL;
+    if (metatiles != NULL) {
+        if (metatileIndex < spriteSet->metatileCount_4e_) {
+            metatile = metatiles + metatileIndex * 0x28;
         }
     }
-    return var1;
+    return metatile;
 }

@@ -138,7 +138,7 @@ struct Struct_0203d028_12;
 extern "C" struct Struct_0203d028_12* func_0209854c(struct Struct_0203d028_12* arg0, int arg1);
 
 extern "C" void* func_020daf90(void);
-extern "C" int func_020db2d4(void* arg0);
+extern "C" int IsLoadingIndicatorShown_020db2d4(void* indicator);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 
 void SetMainBrightness(GameResources*, int, int);
@@ -412,7 +412,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
             struct Struct_0203d028_12* guest = func_0209854c((struct Struct_0203d028_12*)GLOBAL_SUB, npcData->npcId_0_);
             if (guest != 0) {
                 {
-                    if (func_020db2d4(func_020daf90()) == 0) {
+                    if (IsLoadingIndicatorShown_020db2d4(func_020daf90()) == 0) {
                         SetLoadingIndicator_020daf9c(1, 0, 1, 0);
                         SetMainBrightness(gameResources, ~0xf, 0);
                     }

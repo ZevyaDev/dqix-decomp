@@ -115,7 +115,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" int GetEquipRestrictions_020dd4c4(signed char memberIndex, Struct_ov005_02157b74_5* item);
 struct Struct_020deda4;
-extern "C" Struct_ov005_02157b74_6* func_020deda4(int, int, Struct_020deda4*);
+extern "C" Struct_ov005_02157b74_6* FindItemWithSameGraphicNumbers_020deda4(int, int, Struct_020deda4*);
 extern "C" void SetStatusFlags_020483f0(unsigned char*, unsigned short);
 extern "C" int GetEquipmentBagItemCount_0207c7a0(char* bag, short itemId, int category);
 extern "C" int func_0207caa4(char* arg0, short arg1, int arg2);
@@ -288,7 +288,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     }
 
     if (var14 == 0x62) {
-        Struct_ov005_02157b74_6* var20 = func_020deda4((int)arg0->unknown_df4_, 0x61, (Struct_020deda4*)var13);
+        Struct_ov005_02157b74_6* var20 = FindItemWithSameGraphicNumbers_020deda4((int)arg0->unknown_df4_, 0x61, (Struct_020deda4*)var13);
         if (var20 != 0) {
             GetAppearance_02052e2c((Struct_02052e2c*)var5)->unknown_16_ = var20->unknown_18_;
         }

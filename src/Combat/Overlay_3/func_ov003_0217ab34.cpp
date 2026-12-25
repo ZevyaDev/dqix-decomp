@@ -73,7 +73,7 @@ extern "C" void func_ov003_02175d78(char* arg0);
 
 extern "C" int CountShopSellListItems_ov003_02179f34(void* shop);
 extern "C" void ShowShopSellList_ov003_02177dd4(void* shop);
-extern "C" void func_ov003_021748c4(void* arg0);
+extern "C" void OpenShopItemInfoPanel_ov003_021748c4(void* shop);
 extern "C" void func_ov003_0217a14c(void* arg0);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
@@ -83,9 +83,9 @@ extern "C" void func_ov003_02177208(void* arg0);
 extern "C" void func_ov003_0217726c(void* arg0);
 extern "C" int func_ov003_02178218(void* arg0);
 extern "C" int UpdateKeyRepeat_02081f20(void* keyRepeat, unsigned int elapsedFrames);
-extern "C" int func_ov003_021782a0(void* arg0);
-extern "C" void func_ov003_02176468(void* arg0);
-extern "C" int func_ov003_021764f4(void* arg0);
+extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(void* shop);
+extern "C" void OpenShopYesNoWindow_ov003_02176468(void* shop);
+extern "C" int UpdateShopYesNoChoice_ov003_021764f4(void* shop);
 extern "C" void func_ov003_02175df4(void* arg0);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
@@ -116,7 +116,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)shop->keyRepeat_88c_);
         shop->pCursorTextId_ff8_ = 0;
         shop->step_103f_ = 1;
-        func_ov003_021748c4(shop);
+        OpenShopItemInfoPanel_ov003_021748c4(shop);
         return;
     }
 
@@ -230,7 +230,7 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
             func_ov003_02177208(shop);
             func_ov003_0217726c(shop);
         }
-        int touchChoice = func_ov003_021782a0(shop);
+        int touchChoice = GetShopQuantityTouchChoice_ov003_021782a0(shop);
         if (g_keyManager.TestKeysPressed(0x401) != 0 || touchChoice == 1) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
             CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
@@ -255,13 +255,13 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
     }
 
     if (shop->step_103f_ == 4) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         shop->step_103f_ = 5;
         return;
     }
 
     if (shop->step_103f_ == 5) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) {
                 return;
@@ -277,13 +277,13 @@ extern "C" ARM void UpdateShopSellBagItem_ov003_0217ab34(struct Struct_ov003_021
     }
 
     if (shop->step_103f_ == 6) {
-        func_ov003_02176468(shop);
+        OpenShopYesNoWindow_ov003_02176468(shop);
         shop->step_103f_ = 7;
         return;
     }
 
     if (shop->step_103f_ == 7) {
-        int choice = func_ov003_021764f4(shop);
+        int choice = UpdateShopYesNoChoice_ov003_021764f4(shop);
         if (choice != -1) {
             if (choice != 1) {
                 return;

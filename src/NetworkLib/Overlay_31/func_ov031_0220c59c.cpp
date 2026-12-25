@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 #include <std_library_functions.h>
 
-extern "C" void func_ov031_0220bf5c(unsigned short*, unsigned short*, int);
+extern "C" void SquareBigNumber_ov031_0220bf5c(unsigned short*, unsigned short*, int);
 extern "C" void MultiplyBigNumbers_ov031_0220be38(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void AddBigNumbers_ov031_0220bb7c(unsigned short*, unsigned short*, unsigned short*, int);
 extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short*, unsigned short*, unsigned short*, int);
@@ -14,7 +14,7 @@ extern "C" ARM void func_ov031_0220c59c(unsigned short* arg0, unsigned short* ar
     unsigned short* arg6, unsigned short* arg7, unsigned short* arg8) {
     int var0 = arg3 * 2;
     VectorizedInvertedMemcpy(arg0, arg1, var0);
-    if (arg2 == (unsigned short*)1) func_ov031_0220bf5c(arg0, arg1, arg3);
+    if (arg2 == (unsigned short*)1) SquareBigNumber_ov031_0220bf5c(arg0, arg1, arg3);
     else if (arg2) MultiplyBigNumbers_ov031_0220be38(arg0, arg1, arg2, arg3);
     MultiplyBigNumbers_ov031_0220be38(arg7, arg0, arg6, arg4);
     int var1 = (arg3 - arg4) * 2;

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov028_021d8b44(void* arg0, void* arg1);
+extern "C" void AllocateStaffRollBuffers_ov028_021d8b44(void* staffRollPlayer, void* allocator);
 unsigned long long GetCurrentTimestamp(void);
 
 struct Struct_ov028_021d9530 {
@@ -17,7 +17,7 @@ struct Struct_ov028_021d9530 {
 
 // USA: func_ov028_021d9530
 extern "C" ARM void func_ov028_021d9530(Struct_ov028_021d9530* arg0, void* arg1) {
-    func_ov028_021d8b44(arg0, arg1);
+    AllocateStaffRollBuffers_ov028_021d8b44(arg0, arg1);
     arg0->unknown_90_ = 0;
     arg0->unknown_88_ = arg0->unknown_90_;
     arg0->unknown_9c_ = 0;

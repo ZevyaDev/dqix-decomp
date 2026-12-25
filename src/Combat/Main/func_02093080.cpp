@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
-extern "C" void func_02092d60(void* arg0, int arg1);
+extern "C" void SendCallToArmsState_02092d60(void* callToArms, int isCallToArmsActive);
 
 struct Struct_02093080 {
     char unknown_0_[0x34];
@@ -16,7 +16,7 @@ extern "C" ARM void func_02093080(struct Struct_02093080* arg0) {
     unsigned char var1 = arg0->unknown_35_;
     if (var1 == 0) {
         ClearCallToArmsState_0200fb40(var0);
-        func_02092d60(arg0, 1);
+        SendCallToArmsState_02092d60(arg0, 1);
         arg0->unknown_35_++;
         return;
     }

@@ -91,7 +91,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" unsigned char* GetZone3D_02012fe4(void);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void EndChestOpeningTask_ov017_021ae760(Struct_ov017_021adcb0_4* task);
-extern "C" void func_ov017_0218d5ac(void* arg0);
+extern "C" void UpdateMiniMedalEffectLoad_ov017_0218d5ac(void* gameResources);
 extern "C" void* GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
@@ -112,10 +112,10 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void func_020113a8(void* arg0, int arg1, int arg2);
 extern "C" void SetMotionIfDifferent_02033b68(Struct_02033b68* object, int motion);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
-extern "C" void func_ov017_0218d510(GameResources* arg0, SafeAllocator* arg1);
+extern "C" void StartMiniMedalEffectLoad_ov017_0218d510(GameResources* gameResources, SafeAllocator* allocator);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 struct Struct_02015a98;
-extern "C" void func_02015a98(Struct_02015a98*, int, int, int);
+extern "C" void StartChestOpening_02015a98(Struct_02015a98*, int, int, int);
 extern "C" void func_ov017_021cfd5c(unsigned char arg0, unsigned short arg1, unsigned short arg2);
 extern "C" int func_ov017_0218d618(Struct_ov017_0218d618_2* arg0);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
@@ -163,7 +163,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
         return;
     }
     if (gameResources) {
-        func_ov017_0218d5ac(gameResources);
+        UpdateMiniMedalEffectLoad_ov017_0218d5ac(gameResources);
     }
 
     if (task->step_9_ == 0) {
@@ -273,7 +273,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
             task->effectAllocator_2c_.ResetAllocatorPointer();
             task->effectAllocator_2c_.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x4000), 0x4000);
             task->effectAllocator_2c_.Reset();
-            func_ov017_0218d510(GetGameResources(), &task->effectAllocator_2c_);
+            StartMiniMedalEffectLoad_ov017_0218d510(GetGameResources(), &task->effectAllocator_2c_);
         }
     } else if (task->step_9_ == 8) {
         task->lockedMessageTime_e_ += gameState->GetEffectiveDeltaTime();
@@ -295,9 +295,9 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
             Struct_ov017_021adcb0_2* chest = (Struct_ov017_021adcb0_2*)GetChest_020177a8(zone, task->chestIndex_a_);
             if (chest) {
                 if (chest->chestType_17_ == 2 || chest->chestType_17_ == 1) {
-                    func_02015a98((Struct_02015a98*)chest, member->obj3D_.unknown_4_, 1, 1);
+                    StartChestOpening_02015a98((Struct_02015a98*)chest, member->obj3D_.unknown_4_, 1, 1);
                 } else {
-                    func_02015a98((Struct_02015a98*)chest, member->obj3D_.unknown_4_, 1, 0);
+                    StartChestOpening_02015a98((Struct_02015a98*)chest, member->obj3D_.unknown_4_, 1, 0);
                 }
             }
             func_ov017_021cfd5c(member->obj3D_.unknown_4_, *(unsigned short*)zone, task->chestIndex_a_);

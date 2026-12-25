@@ -30,7 +30,7 @@ struct FoundHost_0202bad4;
 struct LocalWireless_0202bad4_2;
 extern "C" FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2*, int);
 
-extern "C" void func_ov003_02171e1c(void*, void*);
+extern "C" void RecordTagModePlayer_ov003_02171e1c(void*, void*);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void*);
 
 struct Struct_ov003_02171ba0 {
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov003_02171ba0(struct Struct_ov003_02171ba0* arg0) {
     }
     if (arg0->unknown_720_ != 0 && arg0->unknown_71c_ != 0) {
         struct FoundHost_0202bad4* var3 = GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var1, arg0->unknown_199_);
-        func_ov003_02171e1c(arg0, (char*)var3 + 0x68);
+        RecordTagModePlayer_ov003_02171e1c(arg0, (char*)var3 + 0x68);
         StopLocalWireless_0202b0f4(var1);
         arg0->unknown_0_ = 0;
     }

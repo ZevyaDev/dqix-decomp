@@ -8,7 +8,6 @@
 #define data_ov008_0218b31c data_ov008_0218bf78
 #define data_ov008_0218b48f data_ov008_0218c0f0
 #define func_ov008_02188d74 func_ov008_02189a9c
-#define func_ov008_0218712c func_ov008_02188008
 #else
 #define REGION_VALUE(j,u) u
 #endif
@@ -251,7 +250,7 @@ extern "C" Struct_ov008_02184a4c_6* FindAccolade_020a15bc(AccoladeTable_020a15bc
 extern "C" int GetStoryProgress_0201081c(char*);
 extern "C" int CompareStrings_020d3018(const char* left, const char* right);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_ov008_0218712c(Struct_ov008_02184a4c_12* arg0, int arg1);
+extern "C" void OpenPlayTimeWindows_ov008_0218712c(Struct_ov008_02184a4c_12* battleRecords, int clearRecords);
 struct Struct_ov008_02184a4c_13;
 extern "C" void func_ov008_02187664(Struct_ov008_02184a4c_13*, int);
 extern "C" void func_ov008_02187a70(Struct_ov008_02184a4c_12* arg0, int arg1);
@@ -658,7 +657,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             battleRecords->flags_b18_ |= 0x100;
         }
     } else if (step == 0xff) {
-        func_ov008_0218712c(battleRecords, 0);
+        OpenPlayTimeWindows_ov008_0218712c(battleRecords, 0);
         func_ov008_02187664((Struct_ov008_02184a4c_13*)battleRecords, 0);
         func_ov008_02187a70(battleRecords, 0);
         OpenListCompletionWindows_ov008_02187f6c(battleRecords, 0);

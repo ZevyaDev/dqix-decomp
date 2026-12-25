@@ -17,7 +17,7 @@ struct Struct_ov031_0223f188 { int requestId_0_; };
 extern "C" int StartDownloadRequest_ov031_0223f188(Struct_ov031_0223f188* context, void* request);
 struct Struct_ov031_0223edb4;
 extern "C" ARM void DiscardDownloadRequest_ov031_0223edb4(void* context, struct Struct_ov031_0223edb4* request);
-extern "C" ARM int func_ov031_0223e438(int arg0);
+extern "C" ARM int GetBase64TextLength_ov031_0223e438(int sourceLength);
 
 struct Struct_ov031_0223f528 {
 	unsigned char unknown_0_[4];
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 	if (var0 <= 0) {
 		var1 = 0;
 	} else {
-		var1 = func_ov031_0223e438(var0);
+		var1 = GetBase64TextLength_ov031_0223e438(var0);
 	}
 
 	void* var2 = data_ov031_02290dac(var1 + 1, 4);

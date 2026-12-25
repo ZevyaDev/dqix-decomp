@@ -10,18 +10,18 @@ enum { Enum_ov000_021636ac_22865 = 0x5951, Enum_ov000_021636ac_3784 = 0xec8, Enu
 
 struct Struct_ov000_021636ac {
     unsigned char unknown_0_0_ : 3;
-    unsigned char unknown_0_3_ : 1;
-    unsigned char unknown_0_4_ : 1;
+    unsigned char isZoneVisibilityChanged_0_3_ : 1;
+    unsigned char isOddActionIndex_0_4_ : 1;
     unsigned char unknown_0_5_ : 3;
 };
 
-// USA: func_ov000_021636ac
-extern "C" ARM void func_ov000_021636ac(void* arg0) {
-    if (((struct Struct_ov000_021636ac*)((char*)arg0 + Enum_ov000_021636ac_22865))->unknown_0_3_) {
+// USA: ChangeBattleZoneModelVisibility_ov000_021636ac
+extern "C" ARM void ChangeBattleZoneModelVisibility_ov000_021636ac(void* battleScene) {
+    if (((struct Struct_ov000_021636ac*)((char*)battleScene + Enum_ov000_021636ac_22865))->isZoneVisibilityChanged_0_3_) {
         return;
     }
-    func_02019568((char*)arg0 + Enum_ov000_021636ac_3784, 1);
-    ((struct Struct_ov000_021636ac*)((char*)arg0 + Enum_ov000_021636ac_22865))->unknown_0_3_ = 1;
-    int var0 = *(int*)((char*)arg0 + Enum_ov000_021636ac_21976);
-    ((struct Struct_ov000_021636ac*)((char*)arg0 + Enum_ov000_021636ac_22865))->unknown_0_4_ = (unsigned char)(var0 % 2);
+    func_02019568((char*)battleScene + Enum_ov000_021636ac_3784, 1);
+    ((struct Struct_ov000_021636ac*)((char*)battleScene + Enum_ov000_021636ac_22865))->isZoneVisibilityChanged_0_3_ = 1;
+    int actionIndex = *(int*)((char*)battleScene + Enum_ov000_021636ac_21976);
+    ((struct Struct_ov000_021636ac*)((char*)battleScene + Enum_ov000_021636ac_22865))->isOddActionIndex_0_4_ = (unsigned char)(actionIndex % 2);
 }

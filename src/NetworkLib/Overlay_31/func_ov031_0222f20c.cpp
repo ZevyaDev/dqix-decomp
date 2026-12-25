@@ -2,13 +2,13 @@
 
 extern "C" int IsConnectionSettingsItemEnabled_ov031_0222fd9c(int item);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
-extern "C" void func_ov031_0222f38c(unsigned char arg0);
+extern "C" void ApplyAutoIPAddressChoice_ov031_0222f38c(unsigned char isAutoIPAddress);
 extern "C" void func_ov031_0222f3f8(unsigned char arg0);
 extern "C" int func_ov031_02230ca4(void);
 extern "C" int func_ov031_02230df0(void);
 extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
-extern "C" int func_ov031_022305a4(int arg0);
-extern "C" void func_ov031_0222fe30(int, int, int);
+extern "C" int GetVisibleConnectionSettingsRow_ov031_022305a4(int row);
+extern "C" void SetConnectionSettingsRowButton_ov031_0222fe30(int, int, int);
 extern "C" void PlaceConnectionSettingsRowSprites_ov031_02230120(void);
 extern "C" void func_ov031_02230e90(void);
 extern "C" void func_ov031_0222f68c(void);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_0222f20c(int arg0) {
 	case 2:
 	case 3:
 		PlayWifiSetupSoundEffect_ov031_02236878(6);
-		func_ov031_0222f38c((unsigned char)(((arg0 - 2) ^ 1) != 0));
+		ApplyAutoIPAddressChoice_ov031_0222f38c((unsigned char)(((arg0 - 2) ^ 1) != 0));
 		return;
 	case 7:
 	case 8:
@@ -59,8 +59,8 @@ extern "C" ARM void func_ov031_0222f20c(int arg0) {
 		} else {
 			PlayWifiSetupSoundEffect_ov031_02236878(6);
 			unsigned char var0 = (&gConnectionSettingsItemRows_ov031_02249054)[arg0];
-			int var1 = func_ov031_022305a4(var0);
-			func_ov031_0222fe30(0, 1, var1);
+			int var1 = GetVisibleConnectionSettingsRow_ov031_022305a4(var0);
+			SetConnectionSettingsRowButton_ov031_0222fe30(0, 1, var1);
 			PlaceConnectionSettingsRowSprites_ov031_02230120();
 		}
 		DisableScrollBarInput_ov031_0223521c();

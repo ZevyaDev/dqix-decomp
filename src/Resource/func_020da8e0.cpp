@@ -2,18 +2,18 @@
 #include "Filesystem/BackgroundLoader.h"
 
 struct Struct_020da8e0_2 {
-    int unknown_0_;
+    int parentObjectIndex_0_;
     int unknown_4_;
-    int unknown_8_;
+    int loadTaskId_8_;
 };
 struct Struct_020da8e0 {
     char unknown_0_[8];
-    int unknown_8_;
+    int parentObjectIndex_8_;
     char unknown_c_;
-    unsigned char unknown_d_;
-    unsigned char unknown_e_;
+    unsigned char flags_d_;
+    unsigned char effectKind_e_;
     char unknown_f_[5];
-    Struct_020da8e0_2 unknown_14_[4];
+    Struct_020da8e0_2 effectLoads_14_[4];
 };
 extern "C" {
 void func_020daa58(void*, void*, int, int);
@@ -21,42 +21,42 @@ void func_020dab68(void*, void*, unsigned int);
 void func_020da2e4(void*);
 }
 
-extern "C" ARM int func_020da8e0(void* arg0)
+extern "C" ARM int UpdateVehicleEffectLoad_020da8e0(void* vehicleEffectsAddress)
 {
-    Struct_020da8e0* var0 = (Struct_020da8e0*)arg0;
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    if (!var1)
+    Struct_020da8e0* vehicleEffects = (Struct_020da8e0*)vehicleEffectsAddress;
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    if (!loader)
         return 0;
-    Struct_020da8e0_2* var2 = var0->unknown_14_;
-    int var3 = 1;
-    for (unsigned char var4 = 0; var4 < 4; ++var4, ++var2) {
-        int var5 = var2->unknown_8_;
-        if (var5 != -1) {
-            if (var1->GetTaskStatus(var5) == 0) {
-                var3 = 0;
+    Struct_020da8e0_2* effectLoad = vehicleEffects->effectLoads_14_;
+    int isLoadDone = 1;
+    for (unsigned char i = 0; i < 4; ++i, ++effectLoad) {
+        int loadTaskId = effectLoad->loadTaskId_8_;
+        if (loadTaskId != -1) {
+            if (loader->GetTaskStatus(loadTaskId) == 0) {
+                isLoadDone = 0;
             } else {
-                unsigned int var6 = 0;
-                void* var7 = NULL;
-                var1->GetLoadedFileByID(var5, &var7, &var6);
-                switch (var0->unknown_e_) {
+                unsigned int fileSize = 0;
+                void* fileData = NULL;
+                loader->GetLoadedFileByID(loadTaskId, &fileData, &fileSize);
+                switch (vehicleEffects->effectKind_e_) {
                 case 1:
-                    func_020daa58(var0, var7, 3100, 3110);
+                    func_020daa58(vehicleEffects, fileData, 3100, 3110);
                     break;
                 case 2:
-                    func_020daa58(var0, var7, 3200, 3210);
+                    func_020daa58(vehicleEffects, fileData, 3200, 3210);
                     break;
                 case 3:
-                    func_020dab68(var0, var7, var6);
+                    func_020dab68(vehicleEffects, fileData, fileSize);
                     break;
                 }
-                var0->unknown_8_ = var2->unknown_0_;
-                var0->unknown_d_ |= 4;
-                var1->RemoveTask(var5);
-                func_020da2e4(var2);
+                vehicleEffects->parentObjectIndex_8_ = effectLoad->parentObjectIndex_0_;
+                vehicleEffects->flags_d_ |= 4;
+                loader->RemoveTask(loadTaskId);
+                func_020da2e4(effectLoad);
             }
         }
     }
-    if (var3)
-        var0->unknown_d_ &= ~1;
+    if (isLoadDone)
+        vehicleEffects->flags_d_ &= ~1;
     return 1;
 }

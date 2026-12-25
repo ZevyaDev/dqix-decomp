@@ -11,7 +11,7 @@
 #endif
 
 struct Struct_ov006_021591ec;
-extern "C" unsigned short func_ov006_021591ec(Struct_ov006_021591ec* arg0);
+extern "C" unsigned short GetKrakPotCategoryEntryCount_ov006_021591ec(Struct_ov006_021591ec* menu);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(void* menu);
 extern "C" void ShowCursorIngredientInfo_ov006_0215f740(void* menu);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov006_0215f3d8(Struct_ov006_0215f3d8* arg0) {
     if (var0 == 0) {
         return;
     }
-    unsigned short var1 = func_ov006_021591ec((Struct_ov006_021591ec*)arg0);
+    unsigned short var1 = GetKrakPotCategoryEntryCount_ov006_021591ec((Struct_ov006_021591ec*)arg0);
     short var2 = arg0->unknown_364_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(*(void**)((char*)arg0 + LOW_REGION(0xc, 0x14)), 0x11);
     short var3 = var2 + arg0->unknown_388_ * 8;
     if (var3 >= var1) {

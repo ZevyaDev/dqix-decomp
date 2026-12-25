@@ -94,7 +94,7 @@ extern "C" int func_ov031_02212c18(int);
 extern "C" void func_ov031_02212bcc(void*);
 extern "C" int func_ov031_02212c3c(void*, void*, int);
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
-extern "C" int func_ov031_022123d4();
+extern "C" int UpdateNetworkConnectionAndReportLoss_ov031_022123d4();
 extern "C" int func_ov031_02212c84(void*, int, int);
 extern "C" void CloseNetworkConnection_ov031_022120f8();
 extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
@@ -180,7 +180,7 @@ extern "C" ARM void RunDQVCDownload_ov031_02244050(Struct_02245528* wirelessSess
             break;
         }
         }
-        if (func_ov031_022123d4()) wirelessSession->sessionStep_35_ = 8;
+        if (UpdateNetworkConnectionAndReportLoss_ov031_022123d4()) wirelessSession->sessionStep_35_ = 8;
         return;
     case 3:
         if (wirelessSession->unknown_3c_ >= 3 && wirelessSession->unknown_3c_ % 3 == 0) {

@@ -14,17 +14,17 @@ enum { Enum_ov003_02161438_792 = 0x318 };
 extern "C" void* GetPattyMemberByIndex_ov003_02160bd0(void* unused, int index);
 extern "C" void func_ov003_02167a5c(void* arg0, int arg1, int arg2);
 
-// USA: func_ov003_02161438
-extern "C" ARM void func_ov003_02161438(void* arg0) {
-    char* var0 = (char*)arg0 + Enum_ov003_02161438_1024;
-    short var1 = *(short*)(var0 + Enum_ov003_02161438_140);
-    signed char var2 = *(signed char*)(var0 + Enum_ov003_02161438_159);
-    int var3 = (var1 - 0x15) + (var2 << 2);
-    int var4 = -1;
-    void* var5 = GetPattyMemberByIndex_ov003_02160bd0(arg0, var3);
-    if (var5 != NULL) {
-        signed char var6 = *(signed char*)var5;
-        var4 = (var6 << 26) >> 26;
+// USA: ShowPattyMenuMemberInfo_ov003_02161438
+extern "C" ARM void ShowPattyMenuMemberInfo_ov003_02161438(void* pattyMenu) {
+    char* pattyMenuBytes = (char*)pattyMenu + Enum_ov003_02161438_1024;
+    short callUpCursorTextId = *(short*)(pattyMenuBytes + Enum_ov003_02161438_140);
+    signed char pageIndex = *(signed char*)(pattyMenuBytes + Enum_ov003_02161438_159);
+    int pattyMemberIndex = (callUpCursorTextId - 0x15) + (pageIndex << 2);
+    int pattyMemberId = -1;
+    void* pattyMember = GetPattyMemberByIndex_ov003_02160bd0(pattyMenu, pattyMemberIndex);
+    if (pattyMember != NULL) {
+        signed char pattyMemberIdByte = *(signed char*)pattyMember;
+        pattyMemberId = (pattyMemberIdByte << 26) >> 26;
     }
-    func_ov003_02167a5c(*(void**)((char*)arg0 + Enum_ov003_02161438_792), 6, var4);
+    func_ov003_02167a5c(*(void**)((char*)pattyMenu + Enum_ov003_02161438_792), 6, pattyMemberId);
 }

@@ -11,7 +11,7 @@
 #define func_020100bc func_0200ff18
 #endif
 
-extern "C" void func_ov015_0218f22c(void* arg0);
+extern "C" void DrawViewerModel_ov015_0218f22c(void* viewerModel);
 
 struct Struct_ov015_02190348 { int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" void DrawBoxSides_0208b610(struct Struct_ov015_02190348 position, unsigned short color, int width, int height, int depth, short rotationY);
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov015_02190348(struct Struct_ov015_02190348_3* arg0) {
     }
     struct Struct_ov015_02190348_2* var2 = arg0->unknown_2c_;
     while (var2 != 0) {
-        func_ov015_0218f22c(var2->unknown_0_);
+        DrawViewerModel_ov015_0218f22c(var2->unknown_0_);
         var2 = var2->unknown_4_;
     }
 }

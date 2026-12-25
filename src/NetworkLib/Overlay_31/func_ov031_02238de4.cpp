@@ -50,13 +50,13 @@ struct Struct_ov031_02238de4 {
 	unsigned short unknown_0_;
 };
 
-extern "C" unsigned short func_ov031_0223911c(void);
+extern "C" unsigned short GetDownloadPlayState_ov031_0223911c(void);
 extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
 extern "C" void func_ov031_02238db4(void);
 extern "C" int func_ov031_02239188(int arg0);
 extern "C" void func_ov031_022389b0(int arg0);
 extern "C" void func_ov031_02238910(int arg0);
-extern "C" void func_ov031_02238a88(int arg0);
+extern "C" void StartChildDownloadOrDropChild_ov031_02238a88(int childId);
 extern "C" void* func_ov027_021d8a68(int arg0);
 extern "C" void func_020c9be0(void);
 
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 	case 1:
 		break;
 	case 2: {
-		if (func_ov031_0223911c() != 2) {
+		if (GetDownloadPlayState_ov031_0223911c() != 2) {
 			break;
 		}
 		{
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 	case 4:
 		break;
 	case 10: {
-		if (func_ov031_0223911c() != 2) {
+		if (GetDownloadPlayState_ov031_0223911c() != 2) {
 			func_ov031_022389b0(arg0);
 			break;
 		}
@@ -127,8 +127,8 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 	case 14:
 		sMbpState.unknown_4_ &= ~(1 << arg0);
 		sMbpState.unknown_6_ |= 1 << arg0;
-		if (func_ov031_0223911c() == 3) {
-			func_ov031_02238a88(arg0);
+		if (GetDownloadPlayState_ov031_0223911c() == 3) {
+			StartChildDownloadOrDropChild_ov031_02238a88(arg0);
 		}
 		break;
 	case 6:
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 	case 11:
 		break;
 	case 12:
-		if (func_ov031_0223911c() == 4) {
+		if (GetDownloadPlayState_ov031_0223911c() == 4) {
 			SetDownloadPlayState_ov031_02239108(5);
 		} else {
 			SetDownloadPlayState_ov031_02239108(0);

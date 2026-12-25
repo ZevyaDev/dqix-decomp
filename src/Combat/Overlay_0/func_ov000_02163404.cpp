@@ -8,8 +8,8 @@
 #define REGION_OFFSET_1 0x55f4
 #endif
 
-// USA: func_ov000_02163404
-extern "C" ARM void func_ov000_02163404(void* arg0, unsigned char arg1) {
-    *(unsigned char*)((char*)arg0 + REGION_OFFSET_0) = arg1;
-    *(int*)((char*)arg0 + REGION_OFFSET_1) |= 0x8000;
+// USA: SetDropRecipientMask_ov000_02163404
+extern "C" ARM void SetDropRecipientMask_ov000_02163404(void* battleScene, unsigned char dropRecipientMask) {
+    *(unsigned char*)((char*)battleScene + REGION_OFFSET_0) = dropRecipientMask;
+    *(int*)((char*)battleScene + REGION_OFFSET_1) |= 0x8000;
 }

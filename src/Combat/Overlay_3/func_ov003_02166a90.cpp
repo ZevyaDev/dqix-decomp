@@ -75,7 +75,7 @@ extern "C" int GetResources_0200fb8c(int*);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* FindPartyMemberDataByIndex_020108f0(void*, int);
 extern "C" void* FindFreePartyMemberData_02010954(char*);
-extern "C" void func_02086380(unsigned char*);
+extern "C" void ResetSavedMenuSelections_02086380(unsigned char*);
 extern "C" void BuildPartyMemberData_02082d6c(PartyMemberData_02082d6c*, PattyMember_02082d6c_2*);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(GameResources*, int, int, int, int);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
@@ -150,7 +150,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
             memberData = (Struct_ov003_02166a90_7*)FindFreePartyMemberData_02010954((char*)gameState);
         }
         memberData->objectIndex_568_ = menu->memberIndex_4a2_;
-        func_02086380((unsigned char*)memberData);
+        ResetSavedMenuSelections_02086380((unsigned char*)memberData);
         BuildPartyMemberData_02082d6c((PartyMemberData_02082d6c*)memberData, (PattyMember_02082d6c_2*)pattyMember);
         CreatePartyMemberObject_ov017_0218f064(gameResources, menu->memberIndex_4a2_, 0x1000, 1, 0);
         GameObject* companion = GetCompanionByIndex_0200ff58(gameState, menu->memberIndex_4a2_);

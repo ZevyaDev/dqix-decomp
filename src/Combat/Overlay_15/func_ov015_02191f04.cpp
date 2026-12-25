@@ -36,7 +36,7 @@ struct Struct_ov015_02190acc
 
 extern "C" int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu);
 extern "C" void* GetTextMenuEntry_0202a9ac(Struct_02029634* menu, int index);
-extern "C" void func_020294cc(void* arg0, const char* arg1);
+extern "C" void SetTextMenuEntryText_020294cc(void* entry, const char* text);
 
 extern char gViewpointOnLabel_ov015_0219432e[];
 extern char gViewpointOffLabel_ov015_02194338[];
@@ -63,45 +63,45 @@ extern "C" ARM void func_ov015_02191f04(Struct_ov015_02190acc* arg0)
     {
         arg0->unknown_19c_ = !arg0->unknown_19c_;
         if (arg0->unknown_19c_)
-            func_020294cc(var1, gViewpointOnLabel_ov015_0219432e);
+            SetTextMenuEntryText_020294cc(var1, gViewpointOnLabel_ov015_0219432e);
         else
-            func_020294cc(var1, gViewpointOffLabel_ov015_02194338);
+            SetTextMenuEntryText_020294cc(var1, gViewpointOffLabel_ov015_02194338);
         break;
     }
     case 1:
         arg0->unknown_19d_ = arg0->unknown_19d_ == 0;
 #if defined(jpn)
         if (arg0->unknown_19d_)
-            func_020294cc(var1, gFloorOnLabel_ov015_jpn_02194ec3);
+            SetTextMenuEntryText_020294cc(var1, gFloorOnLabel_ov015_jpn_02194ec3);
         else
 #endif
-        func_020294cc(var1, gFloorOffLabel_ov015_02194342);
+        SetTextMenuEntryText_020294cc(var1, gFloorOffLabel_ov015_02194342);
         break;
     case 2:
     {
         arg0->unknown_19e_ = !arg0->unknown_19e_;
         if (arg0->unknown_19e_)
-            func_020294cc(var1, gMonsterBoxOnLabel_ov015_0219434b);
+            SetTextMenuEntryText_020294cc(var1, gMonsterBoxOnLabel_ov015_0219434b);
         else
-            func_020294cc(var1, gMonsterBoxOffLabel_ov015_0219435a);
+            SetTextMenuEntryText_020294cc(var1, gMonsterBoxOffLabel_ov015_0219435a);
         break;
     }
     case 3:
     {
         arg0->unknown_19f_ = !arg0->unknown_19f_;
         if (arg0->unknown_19f_)
-            func_020294cc(var1, gMotionSyncOnLabel_ov015_02194369);
+            SetTextMenuEntryText_020294cc(var1, gMotionSyncOnLabel_ov015_02194369);
         else
-            func_020294cc(var1, gMotionSyncOffLabel_ov015_02194378);
+            SetTextMenuEntryText_020294cc(var1, gMotionSyncOffLabel_ov015_02194378);
         break;
     }
     case 4:
     {
         arg0->unknown_1a0_ = !arg0->unknown_1a0_;
         if (arg0->unknown_1a0_)
-            func_020294cc(var1, gMemoryViewOnLabel_ov015_02194387);
+            SetTextMenuEntryText_020294cc(var1, gMemoryViewOnLabel_ov015_02194387);
         else
-            func_020294cc(var1, gMemoryViewOffLabel_ov015_02194396);
+            SetTextMenuEntryText_020294cc(var1, gMemoryViewOffLabel_ov015_02194396);
         break;
     }
     }

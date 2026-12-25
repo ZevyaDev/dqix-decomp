@@ -52,7 +52,7 @@ struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" Struct_ov025_021e66cc_3* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
 extern "C" void ResetBACTCommandState_ov025_021e3158(struct Struct_ov025_021ef9a8* state);
-extern "C" int func_ov025_021e2628(int arg0, int arg1);
+extern "C" int QueueBACTFileLoadInGP2_ov025_021e2628(int archivePath, int entryName);
 extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
 extern "C" void AddBACTResourceRecord_ov025_021e8bac(struct Struct_ov025_021e267c_2* bactResources, struct Struct_ov025_021e267c_3* record);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
@@ -80,9 +80,9 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
             return 1;
         }
         if (var3->unknown_8_4_ == 4) {
-            data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gWhipAnimationFileName_ov025_021ef811);
+            data_ov025_021ef988.unknown_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gWhipAnimationFileName_ov025_021ef811);
         } else if (var3->unknown_8_4_ == 0xb) {
-            data_ov025_021ef988.unknown_28_ = func_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gBowAnimationFileName_ov025_021ef81e);
+            data_ov025_021ef988.unknown_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gBowAnimationFileName_ov025_021ef81e);
         } else {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;

@@ -32,15 +32,15 @@ extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWind
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov003_021764f4
-extern "C" ARM int func_ov003_021764f4(unsigned char* arg0) {
+// USA: UpdateShopYesNoChoice_ov003_021764f4
+extern "C" ARM int UpdateShopYesNoChoice_ov003_021764f4(unsigned char* shop) {
 #if defined(jpn)
-    *(void**)(arg0 + 0xf74) = arg0 + 0xf7e;
+    *(void**)(shop + 0xf74) = shop + 0xf7e;
 #else
-    *(void**)(arg0 + 0xff8) = arg0 + 0x2 + 0x1000;
+    *(void**)(shop + 0xff8) = shop + 0x2 + 0x1000;
 #endif
-    int var0 = 0;
-    if (IsShopConfirmPressed_ov003_021765b4(arg0) != 0) {
+    int choice = 0;
+    if (IsShopConfirmPressed_ov003_021765b4(shop) != 0) {
         goto dispatch;
     }
     if (g_keyManager.TestKeysPressed(0x200) == 0) {
@@ -48,24 +48,24 @@ extern "C" ARM int func_ov003_021764f4(unsigned char* arg0) {
     }
 dispatch:
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-    var0 = -1;
-    if (*(short*)(arg0 + Enum_ov003_021764f4_4098) == 2) {
-        var0 = 1;
+    choice = -1;
+    if (*(short*)(shop + Enum_ov003_021764f4_4098) == 2) {
+        choice = 1;
     }
     goto merge;
 alt:
-    if (IsShopCancelPressed_ov003_021766e8(arg0) != 0) {
-        var0 = -1;
+    if (IsShopCancelPressed_ov003_021766e8(shop) != 0) {
+        choice = -1;
     }
 merge:
-    if (var0 != 0) {
-        short var1 = *(short*)(arg0 + Enum_ov003_021764f4_4094);
-        CloseMenuLayoutWindow_0207fdcc(*(struct MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_021764f4_2204), var1);
-        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + Enum_ov003_021764f4_2188));
-        *(void**)(arg0 + Enum_ov003_021764f4_4088) = 0;
+    if (choice != 0) {
+        short windowId = *(short*)(shop + Enum_ov003_021764f4_4094);
+        CloseMenuLayoutWindow_0207fdcc(*(struct MenuLayout_0207fdcc_2**)(shop + Enum_ov003_021764f4_2204), windowId);
+        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + Enum_ov003_021764f4_2188));
+        *(void**)(shop + Enum_ov003_021764f4_4088) = 0;
     }
-    if (*(void**)arg0 != 0 && var0 != 0) {
-        CloseYesNoWindow_020e25e8(*(struct YesNoWindow_020e25e8**)arg0);
+    if (*(void**)shop != 0 && choice != 0) {
+        CloseYesNoWindow_020e25e8(*(struct YesNoWindow_020e25e8**)shop);
     }
-    return var0;
+    return choice;
 }

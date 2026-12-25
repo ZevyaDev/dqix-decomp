@@ -3,26 +3,26 @@
 struct Struct_020e58dc_2 {
     int visibleCharacterCount_0_;
     int isSubScreen_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int startFrame_8_;
+    int endFrame_c_;
     int text_10_;
 };
 
 struct Struct_020e58dc {
-    struct Struct_020e58dc_2* unknown_0_;
+    struct Struct_020e58dc_2* pSubtitles_0_;
     int unknown_4_;
-    int unknown_8_;
+    int subtitleCount_8_;
 };
 
-// USA: func_020e58dc
-extern "C" ARM struct Struct_020e58dc_2* func_020e58dc(struct Struct_020e58dc* arg0, int arg1) {
-    struct Struct_020e58dc_2* var0 = arg0->unknown_0_;
-    int var1;
-    for (var1 = 0; var1 < arg0->unknown_8_; var1++) {
-        if (var0->unknown_8_ <= arg1 && arg1 < var0->unknown_c_) {
-            return var0;
+// USA: FindMovieSubtitle_020e58dc
+extern "C" ARM struct Struct_020e58dc_2* FindMovieSubtitle_020e58dc(struct Struct_020e58dc* subtitles, int movieFrame) {
+    struct Struct_020e58dc_2* subtitle = subtitles->pSubtitles_0_;
+    int i;
+    for (i = 0; i < subtitles->subtitleCount_8_; i++) {
+        if (subtitle->startFrame_8_ <= movieFrame && movieFrame < subtitle->endFrame_c_) {
+            return subtitle;
         }
-        var0++;
+        subtitle++;
     }
     return NULL;
 }

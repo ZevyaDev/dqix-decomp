@@ -3,7 +3,7 @@
 extern "C" int GetWifiConnectionStep_ov031_022134b0(void);
 extern "C" int func_ov031_02214334(void);
 extern "C" int func_ov031_022151d4(void);
-extern "C" int func_ov031_02214a04(void);
+extern "C" int AdvanceAccessPointSearch_ov031_02214a04(void);
 extern "C" void func_ov031_02213450(int);
 extern "C" int func_ov031_02213c9c(void);
 extern "C" int func_ov031_02214928(void);
@@ -20,7 +20,7 @@ extern "C" ARM int AdvanceWifiConnection_ov031_02212ee8(void) {
 		connectionStep = func_ov031_022151d4();
 	} else if (connectionStep < 7) {
 		unsigned int priorState = DisableIRQInterrupts();
-		connectionStep = func_ov031_02214a04();
+		connectionStep = AdvanceAccessPointSearch_ov031_02214a04();
 		func_ov031_02213450(connectionStep);
 		SetIRQInterruptState(priorState);
 	} else if (connectionStep < 9) {

@@ -4,7 +4,7 @@
 ARM void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 
 struct Struct_ov023_021f9eb4;
-extern "C" void func_ov023_021f9eb4(struct Struct_ov023_021f9eb4* arg0);
+extern "C" void ClearMenuObjectMove_ov023_021f9eb4(struct Struct_ov023_021f9eb4* move);
 
 struct Struct_ov023_021fa108 {
     unsigned short objectId_0_;
@@ -71,7 +71,7 @@ extern "C" ARM void UpdateMenuObjectMove_ov023_021fa108(void* objectMover, void*
         object->inline_ov023_021fa108_8(&move->position_10_);
     }
     if (hasArrived) {
-        func_ov023_021f9eb4((struct Struct_ov023_021f9eb4*)move);
+        ClearMenuObjectMove_ov023_021f9eb4((struct Struct_ov023_021f9eb4*)move);
     }
 }
 

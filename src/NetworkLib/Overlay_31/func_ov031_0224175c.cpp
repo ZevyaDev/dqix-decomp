@@ -7,14 +7,14 @@ struct Struct_ov031_022919c4 { void* unknown_0_; int unknown_4_; };
 extern Struct_ov031_022919c4 gClosingSockets_ov031_022919c4[];
 extern Struct_ov031_022919c4 data_ov031_022919c8[];
 
-extern "C" int func_ov031_022413c8(int arg0, void* arg1);
+extern "C" int CloseSocketWithRetry_ov031_022413c8(int arg0, void* socket);
 extern "C" void FreeSSLConnection_ov031_02241720(void* sslConnection);
 
 // USA: func_ov031_0224175c
 extern "C" ARM void func_ov031_0224175c(void* arg0, void** arg1) {
 	int var0 = (data_ov031_022919bc.unknown_0_ + 1) & 7;
 	if (var0 == data_ov031_022919bc.unknown_4_) {
-		func_ov031_022413c8(0, gClosingSockets_ov031_022919c4[data_ov031_022919bc.unknown_4_].unknown_0_);
+		CloseSocketWithRetry_ov031_022413c8(0, gClosingSockets_ov031_022919c4[data_ov031_022919bc.unknown_4_].unknown_0_);
 		FreeSSLConnection_ov031_02241720(data_ov031_022919c8[data_ov031_022919bc.unknown_4_].unknown_0_);
 		data_ov031_022919bc.unknown_4_ = (data_ov031_022919bc.unknown_4_ + 1) & 7;
 	}

@@ -165,7 +165,7 @@ extern "C" void InitCharacterModel_ov023_021e4e8c(void* characterModel);
 extern "C" void CreateCharacterModelAllocators_ov023_021e4f64(void* characterModel, SafeAllocator* allocator);
 extern "C" void InitCharacterModelTextureArenas_ov023_021e4fd8(void* model);
 extern "C" void SetCharacterModelItemTable_ov023_021e6198(void* model, int itemTable);
-extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
+extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void SetMessageWindowTextureArena_02042b30(void* window, void* textureArena);
@@ -294,14 +294,14 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             CreateCharacterModelAllocators_ov023_021e4f64(equipMenu->pCharacterModels_120_[0], equipMenu->pZoneAllocator_4_);
             InitCharacterModelTextureArenas_ov023_021e4fd8(equipMenu->pCharacterModels_120_[0]);
             SetCharacterModelItemTable_ov023_021e6198(equipMenu->pCharacterModels_120_[0], (int)equipMenu->itemTable_a4_);
-            func_ov023_021e6150(equipMenu->pCharacterModels_120_[0], 1);
+            SetCharacterModelFemaleStandDisabled_ov023_021e6150(equipMenu->pCharacterModels_120_[0], 1);
 
             equipMenu->pCharacterModels_120_[1] = (Struct_ov023_021e33b4_2*)equipMenu->pZoneAllocator_4_->Allocate(0xc20);
             InitCharacterModel_ov023_021e4e8c(equipMenu->pCharacterModels_120_[1]);
             CreateCharacterModelAllocators_ov023_021e4f64(equipMenu->pCharacterModels_120_[1], equipMenu->pZoneAllocator_4_);
             InitCharacterModelTextureArenas_ov023_021e4fd8(equipMenu->pCharacterModels_120_[1]);
             SetCharacterModelItemTable_ov023_021e6198(equipMenu->pCharacterModels_120_[1], (int)equipMenu->itemTable_a4_);
-            func_ov023_021e6150(equipMenu->pCharacterModels_120_[1], 1);
+            SetCharacterModelFemaleStandDisabled_ov023_021e6150(equipMenu->pCharacterModels_120_[1], 1);
 
             equipMenu->pTaskAllocator_14_->Reset();
             func_020de848(equipMenu->itemTable_a4_);

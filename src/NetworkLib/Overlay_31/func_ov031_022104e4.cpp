@@ -5,50 +5,50 @@ extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int func_ov031_0220728c(int arg0, int arg1, int arg2);
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 
-// USA: func_ov031_022104e4
-extern "C" ARM int func_ov031_022104e4(unsigned char* arg0) {
-    int var0 = 0;
-    unsigned int var1 = var0;
-    unsigned char* var2 = arg0;
-    unsigned char* var3 = arg0;
+// USA: ReceiveDataTransferMessage_ov031_022104e4
+extern "C" ARM int ReceiveDataTransferMessage_ov031_022104e4(unsigned char* buffer) {
+    int receiveResult = 0;
+    unsigned int receivedLength = receiveResult;
+    unsigned char* message = buffer;
+    unsigned char* writePosition = buffer;
     if (data_ov031_0224e588 == NULL) {
-        return var0 - 0x1c;
+        return receiveResult - 0x1c;
     }
-    VectorizedMemset(arg0, 0, 0x414);
+    VectorizedMemset(buffer, 0, 0x414);
     do {
-        int var4 = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
-        var0 = func_ov031_0220728c(var4, (int)var3, 4 - var1);
-        if (var0 > 0) {
-            var1 += var0;
-            var3 += var0;
+        int socket = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
+        receiveResult = func_ov031_0220728c(socket, (int)writePosition, 4 - receivedLength);
+        if (receiveResult > 0) {
+            receivedLength += receiveResult;
+            writePosition += receiveResult;
         } else {
-            if ((int)var1 > 0 || var0 != 0) {
+            if ((int)receivedLength > 0 || receiveResult != 0) {
                 AbortDataTransferConnection_ov031_02210358(6, -0x32);
             }
-            return var1;
+            return receivedLength;
         }
-    } while (var1 < 4);
-    unsigned int var5 = *(unsigned int*)var2;
-    if (var5 > 0x414) {
+    } while (receivedLength < 4);
+    unsigned int messageLength = *(unsigned int*)message;
+    if (messageLength > 0x414) {
         AbortDataTransferConnection_ov031_02210358(6, -0x32);
         return ~0x22;
     }
-    if (var1 < var5) {
+    if (receivedLength < messageLength) {
         do {
-            int var6 = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
-            var0 = func_ov031_0220728c(var6, (int)var3, var5 - var1);
-            if (var0 > 0) {
-                var1 += var0;
-                var3 += var0;
+            int socket = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
+            receiveResult = func_ov031_0220728c(socket, (int)writePosition, messageLength - receivedLength);
+            if (receiveResult > 0) {
+                receivedLength += receiveResult;
+                writePosition += receiveResult;
             } else {
                 AbortDataTransferConnection_ov031_02210358(6, -0x32);
-                return var1;
+                return receivedLength;
             }
-        } while (var1 < var5);
+        } while (receivedLength < messageLength);
     }
-    if (var1 < 0xc || *(unsigned int*)(var2 + 4) != 0x44535359) {
+    if (receivedLength < 0xc || *(unsigned int*)(message + 4) != 0x44535359) {
         AbortDataTransferConnection_ov031_02210358(6, -0x28);
         return 0;
     }
-    return var1;
+    return receivedLength;
 }

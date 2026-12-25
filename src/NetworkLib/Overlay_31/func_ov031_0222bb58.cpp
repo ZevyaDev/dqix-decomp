@@ -7,7 +7,7 @@ extern "C" void ShowAccessPointListCursor_ov031_0222c8cc(void);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
 extern "C" void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int);
-extern "C" void func_ov031_0222cad8(void);
+extern "C" void ScrollAccessPointListDown_ov031_0222cad8(void);
 extern "C" int AreKeysReleased_ov031_0223d3d4(int);
 extern "C" void func_ov031_0222ca64(void);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysPressedOrRepeated_ov031_0223d394(0x200)) {
-        func_ov031_0222cad8();
+        ScrollAccessPointListDown_ov031_0222cad8();
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x200)) {

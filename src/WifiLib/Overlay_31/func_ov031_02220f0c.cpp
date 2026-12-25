@@ -2,8 +2,8 @@
 
 extern "C" long long func_0200cf24(long long a, long long b);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" int func_ov031_022212c4(unsigned int* arg0, const unsigned char* arg1, int arg2);
-extern "C" void func_ov031_0222127c(const unsigned char* arg0, const unsigned char* arg1, unsigned char* arg2);
+extern "C" int GenerateEncryptionRoundKeys_ov031_022212c4(unsigned int* roundKeys, const unsigned char* cipherKey, int keyBitCount);
+extern "C" void XorEightBytes_ov031_0222127c(const unsigned char* left, const unsigned char* right, unsigned char* output);
 extern "C" void func_ov031_0222170c(const unsigned int* arg0, int arg1, const unsigned char* arg2, unsigned char* arg3);
 
 #define BSWAP64(x) \
@@ -17,7 +17,7 @@ extern "C" void func_ov031_0222170c(const unsigned int* arg0, int arg1, const un
      (((x) & 0xff00000000000000ULL) >> 56))
 
 struct Struct_ov031_02220f0c {
-    unsigned char unknown_0_[8];
+    unsigned char bytes_0_[8];
 };
 
 static inline void inline_ov031_02220f0c(const unsigned char* arg0, unsigned char* arg1) {
@@ -52,9 +52,9 @@ extern "C" THUMB int func_ov031_02220f0c(Struct_ov031_02220f0c* arg0, const unsi
     if (var5 < 2) {
         return 0;
     }
-    var8 = func_ov031_022212c4(var0, arg3, arg4 * 8);
+    var8 = GenerateEncryptionRoundKeys_ov031_022212c4(var0, arg3, arg4 * 8);
     memcpy(arg0 + 1, arg1, arg2);
-    inline_ov031_02220f0c((unsigned char*)var3, var1[0].unknown_0_);
+    inline_ov031_02220f0c((unsigned char*)var3, var1[0].bytes_0_);
 
     var7 = 0;
     var10 = var5;
@@ -65,14 +65,14 @@ extern "C" THUMB int func_ov031_02220f0c(Struct_ov031_02220f0c* arg0, const unsi
             do {
                 var9 = (Struct_ov031_02220f0c*)((char*)arg0 + var6 * sizeof(Struct_ov031_02220f0c));
                 var1[1] = *var9;
-                func_ov031_0222170c(var0, var8, var1[0].unknown_0_, var1[0].unknown_0_);
+                func_ov031_0222170c(var0, var8, var1[0].bytes_0_, var1[0].bytes_0_);
                 var4 = var6 + var11;
                 var2 = BSWAP64(var4);
-                func_ov031_0222127c(var1[0].unknown_0_, (unsigned char*)&var2, var1[0].unknown_0_);
+                XorEightBytes_ov031_0222127c(var1[0].bytes_0_, (unsigned char*)&var2, var1[0].bytes_0_);
                 *var9 = var1[1];
             } while (++var6 <= var5);
         }
     } while (++var7 < 6);
-    inline_ov031_02220f0c(var1[0].unknown_0_, arg0->unknown_0_);
+    inline_ov031_02220f0c(var1[0].bytes_0_, arg0->bytes_0_);
     return 1;
 }

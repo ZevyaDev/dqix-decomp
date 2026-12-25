@@ -22,8 +22,8 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
 extern "C" Struct_ov004_021557ac_5* func_0205ec34();
-extern "C" int func_020deb58(ItemTable_0201099c_10*, int, int, int, int);
-extern "C" Struct_ov004_021557ac_6* func_020dec30(ItemTable_0201099c_10*, int, int, int, int, int);
+extern "C" int CountCollectibleItemsByCategory_020deb58(ItemTable_0201099c_10*, int, int, int, int);
+extern "C" Struct_ov004_021557ac_6* GetNthCollectibleItemByCategory_020dec30(ItemTable_0201099c_10*, int, int, int, int, int);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void*);
 extern "C" void func_ov023_021e1474(Struct_ov002_0215b2c8*, ItemTable_0201099c_10*);
@@ -76,10 +76,10 @@ extern "C" ARM int func_ov004_021557ac(void* arg0) {
         if (var8 && func_ov023_021f6f10(var8) == 0x11) {
             ItemTable_0201099c_10* var9 = var8->inline_ov004_021557ac_59();
             Struct_ov004_021557ac_5* var10 = func_0205ec34();
-            var7 = func_020deb58(var9, 0, -1, (signed char)var4, -1);
+            var7 = CountCollectibleItemsByCategory_020deb58(var9, 0, -1, (signed char)var4, -1);
             var6 = 0;
             for (var5 = 0; var5 < var7; var5++) {
-                Struct_ov004_021557ac_6* var11 = func_020dec30(var9, var5, 0, -1, (signed char)var4, -1);
+                Struct_ov004_021557ac_6* var11 = GetNthCollectibleItemByCategory_020dec30(var9, var5, 0, -1, (signed char)var4, -1);
                 if (var11) {
                     int var12 = (unsigned short)((var11->unknown_c_ << 9) >> 21);
                     if (var12 > 0 && func_0206dfb0((int)var10, var10->unknown_8c_, var12 + 0x76 + 0xc00)) var6++;

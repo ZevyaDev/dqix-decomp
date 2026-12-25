@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02218b8c(void* arg0, int arg1);
+extern "C" int ParseHTTPResponse_ov031_02218b8c(void* request, int isStatusOnly);
 extern "C" void* FindHTTPResponseValue_ov031_02218e2c(void* request, const char* label);
 extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void* request, int label, char* decodedText, int bufferSize);
 extern "C" void SyncServerTimeFromHTTPDate_ov031_0221a218(void);
@@ -20,7 +20,7 @@ extern int gErrorNumber_020f3390;
 extern "C" ARM int func_ov031_0221a89c(void) {
     char var0[4];
     char* var1 = data_ov031_0224e69c;
-    if (func_ov031_02218b8c(var1 + 8, 0) == 0) {
+    if (ParseHTTPResponse_ov031_02218b8c(var1 + 8, 0) == 0) {
         SetNetworkError_ov031_02211b08(0x10, 0xffff9df3);
         return 0;
     }

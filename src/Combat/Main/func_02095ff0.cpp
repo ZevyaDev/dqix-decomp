@@ -15,7 +15,7 @@ struct Struct_02095ff0;
 extern "C" void func_020a0364(struct Struct_02095ff0* arg0, unsigned int arg1);
 extern "C" ARM int GetBattleRecords_020ac4c0(void* records);
 extern "C" ARM int SetBattleRecords_020ac494(void* records);
-extern "C" ARM void func_0209609c(int arg0, unsigned char* arg1, int arg2);
+extern "C" ARM void SetQuestBit_0209609c(int questManager, unsigned char* questBits, int questId);
 extern "C" ARM int IsQuestBitSet_02096100(int questManager, unsigned char* questBits, int questId);
 
 // USA: func_02095ff0
@@ -35,5 +35,5 @@ extern "C" ARM void func_02095ff0(void* arg0, int arg1) {
         SetBattleRecords_020ac494(var0);
     }
 
-    func_0209609c((int)arg0, (unsigned char*)arg0 + 0x84, arg1);
+    SetQuestBit_0209609c((int)arg0, (unsigned char*)arg0 + 0x84, arg1);
 }

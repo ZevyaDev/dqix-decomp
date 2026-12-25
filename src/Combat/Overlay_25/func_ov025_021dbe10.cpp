@@ -80,7 +80,7 @@ extern "C" void func_ov025_021e8a4c(char*, int);
 extern "C" void StartBACTEntry_ov025_021e8d20(char*, void*);
 extern "C" void StageBattleAction_ov025_021db8d8(Struct_ov025_021dbe10_4*);
 extern "C" Struct_ov025_021dbe10_3* FindActionData_02079e2c(char*, int);
-extern "C" void func_ov025_021d8a40(void*, Struct_ov025_021d8a40*);
+extern "C" void DisplayActionTargetResults_ov025_021d8a40(void*, Struct_ov025_021d8a40*);
 extern "C" void AdvanceToNextBattleAction_ov025_021def30(unsigned char*);
 static inline int inline_ov000_02156cc4_2(unsigned int arg0) { return arg0 <= 3; }
 
@@ -136,7 +136,7 @@ extern "C" ARM void StartBattleActionPlayback_ov025_021dbe10(Struct_ov025_021dbe
         } else {
             Struct_ov025_021dbe10_3* actionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)actionId);
             if (actionData) {
-                if (actionData->effect_18_5_ == 0x22) func_ov025_021d8a40(battleScene, (Struct_ov025_021d8a40*)action);
+                if (actionData->effect_18_5_ == 0x22) DisplayActionTargetResults_ov025_021d8a40(battleScene, (Struct_ov025_021d8a40*)action);
                 else {
                     char path[0x50];
                     if (actionData->actionType_19_4_ == 2) sprintf(path, data_ov025_021ef40c);

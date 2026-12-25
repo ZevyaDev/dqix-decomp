@@ -36,7 +36,7 @@ extern "C" void QueueNotice_02094030(int* noticeQueue, unsigned short noticeId, 
 extern "C" void RemoveLocalWirelessPlayer_0202c21c(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
-extern "C" void func_ov003_02171e1c(void*, void*);
+extern "C" void RecordTagModePlayer_ov003_02171e1c(void*, void*);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void* packetQueue);
 
 // USA: FinishTagModeExchangeAsHost_ov003_02171764
@@ -63,7 +63,7 @@ extern "C" ARM void FinishTagModeExchangeAsHost_ov003_02171764(char* tagMode) {
     }
 
     if (*(int*)(tagMode + Enum_ov003_02171764_1824) != 0 && *(int*)(tagMode + Enum_ov003_02171764_1820) != 0) {
-        func_ov003_02171e1c(tagMode, tagMode + Enum_ov003_02171764_686);
+        RecordTagModePlayer_ov003_02171e1c(tagMode, tagMode + Enum_ov003_02171764_686);
         StopLocalWireless_0202b0f4(wireless);
         tagMode[0] = 4;
     }

@@ -8,7 +8,7 @@ struct Struct_ov031_0224e22c {
 extern "C" void* func_ov031_02207120(void* arg0, Struct_ov031_0224e22c* arg1);
 extern Struct_ov031_0224e22c gSocketList_ov031_0224e22c;
 
-// USA: func_ov031_02207108
-extern "C" ARM void* func_ov031_02207108(Struct_ov031_0224e22c* arg0) {
-	return func_ov031_02207120(&gSocketList_ov031_0224e22c, arg0);
+// USA: RemoveFromSocketList_ov031_02207108
+extern "C" ARM void* RemoveFromSocketList_ov031_02207108(Struct_ov031_0224e22c* socket) {
+	return func_ov031_02207120(&gSocketList_ov031_0224e22c, socket);
 }

@@ -38,7 +38,7 @@ extern Struct_ov031_02212ab4* data_ov031_0224e5c0;
 extern char gDownloadServiceCode_ov031_02249ab4[];
 extern "C" int HasNetworkError_ov031_02211aec();
 extern "C" void* func_ov031_02212790(void*, int);
-extern "C" void* func_ov031_022127a8(void*);
+extern "C" void* FreeDownloadMemory_ov031_022127a8(void*);
 extern "C" int StartServiceHostRequest_ov031_02212524(char*, void*);
 extern "C" void func_ov031_022128fc();
 
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov031_02212ab4(Type_ov031_02212ab4 arg0, char* arg1, cha
     strncpy(data_ov031_0224e5c0->unknown_8_, arg1, 31);
     strncpy(data_ov031_0224e5c0->unknown_28_, arg2, 31);
     if (!StartServiceHostRequest_ov031_02212524(gDownloadServiceCode_ov031_02249ab4, data_ov031_0224e5c0->unknown_4c_)) {
-        func_ov031_022127a8(data_ov031_0224e5c0);
+        FreeDownloadMemory_ov031_022127a8(data_ov031_0224e5c0);
         data_ov031_0224e5c0 = 0;
         return 0;
     }

@@ -171,7 +171,7 @@ extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void func_ov017_021b71d8(Struct_ov017_021b790c_4* arg0);
 extern "C" void SetUpBattle_ov017_021b7284(Struct_ov017_021b790c_4* battleManager);
 extern "C" int GetMusicState_0209ca68(char* manager);
-extern "C" void func_ov017_021b621c(void* arg0, void* arg1, void* arg2);
+extern "C" void ResetBattleTransitionTask_ov017_021b621c(void* node, void* allocator, void* effectObject);
 extern "C" void PrependToQueue_020469f8(Queue_020469f8* queue, QueueNode_020469f8_2* node);
 extern "C" void UpdateBattleScene_ov000_02160620(void* battleScene);
 extern "C" int IsBattleSceneFinished_ov000_02161264(void* battleScene);
@@ -203,7 +203,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void RevivePartyMember_02048150(GameObject* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" int SetMotion_02033b88(Struct_02010604* object, int motion);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov017_021cedf4(int arg0, int arg1, int arg2);
+extern "C" void SendPartyMemberFlags_ov017_021cedf4(int memberIndex, int flags, int isSet);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -272,7 +272,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         if (GetMusicState_0209ca68(gMusicManager_02109bf4) != 2) {
             Queue_020469f8* queue = *(Queue_020469f8**)(gameResources + 0x3000 + SCENE_NODES_021b790c);
             QueueNode_020469f8_2* node = *(QueueNode_020469f8_2**)(gameResources + 0x3000 + SCENE_NODE_021b790c);
-            func_ov017_021b621c(node, 0, 0);
+            ResetBattleTransitionTask_ov017_021b621c(node, 0, 0);
             *(unsigned short*)((char*)node + 0xfe) = battleManager->scriptedBattleId_28_;
             PrependToQueue_020469f8(queue, node);
         }
@@ -371,7 +371,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                     SetMotion_02033b88((Struct_02010604*)protagonist, 0);
                 }
                 unsigned char memberIndex = GetProtagonistObjectIndex_020100a8(gameState);
-                func_ov017_021cedf4(memberIndex, 1, 0);
+                SendPartyMemberFlags_ov017_021cedf4(memberIndex, 1, 0);
                 QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 1);
             }
         }

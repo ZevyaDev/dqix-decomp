@@ -3,7 +3,7 @@
 
 struct Struct_02037d88_8;
 struct Struct_0203fc84;
-extern "C" void func_0203fc84(struct Struct_0203fc84* arg0, int arg1);
+extern "C" void SetNPCSpriteAlpha_0203fc84(struct Struct_0203fc84* sprite, int alpha);
 
 struct Struct_ov001_02164908 {
     int unknown_0_;
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov001_02164908(struct Struct_ov001_02164908* arg0, int a
         if (var1 == 0) return 0;
         var2 = ((struct Struct_ov001_02164908_2*)var1)->unknown_14_;
         if (var2 == 0) return 0;
-        func_0203fc84((struct Struct_0203fc84*)var2, arg2);
+        SetNPCSpriteAlpha_0203fc84((struct Struct_0203fc84*)var2, arg2);
     default:
         return 0;
     }

@@ -27,7 +27,7 @@ extern float data_ov000_02182ad4[];
 extern float data_ov000_02182bd4[];
 
 int NextRandomMax(struct Random* random, int max);
-extern "C" int func_ov000_02156038(GameObject* arg0);
+extern "C" int IsParalysed_ov000_02156038(GameObject* combatant);
 extern "C" void ClearParalysis_020882dc(void* stats);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 extern "C" void ClearSleep_02088390(void* stats);
@@ -47,7 +47,7 @@ extern "C" ARM int TryRecoverFromIncapacitatingEffect_ov000_0215833c(struct Rand
     float roll = (float)NextRandomMax(random, 100) / 100.0f;
     wearOffCounts = SLEEP(actor)->wearOffCounts_7f_;
 
-    if (func_ov000_02156038(actor)) {
+    if (IsParalysed_ov000_02156038(actor)) {
         if (wearOffCounts[0] != 0) {
             int paralysisWearOffCount = wearOffCounts[0] - 1;
             float paralysisRecoveryChance = data_ov000_02182ad4[paralysisWearOffCount & 0xff];

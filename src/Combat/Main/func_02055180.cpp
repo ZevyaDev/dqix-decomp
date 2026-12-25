@@ -11,7 +11,7 @@ extern "C" void* GetBeffParticleColorKeys_02055120(struct Struct_020546c8* beffR
 extern "C" void* GetBeffParticleScaleKeys_02055138(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffSizeKeys_02055168(struct Struct_020546c8* beffResource);
-extern "C" void func_020546c8(struct Struct_020546c8* arg0);
+extern "C" void BuildBeffKeyLists_020546c8(struct Struct_020546c8* beffResource);
 
 struct Struct_020546c8 {
     void* unknown_0_;
@@ -126,6 +126,6 @@ extern "C" ARM int LoadBeffResource_02055180(struct Struct_020546c8* beffResourc
         RELOCATE(sizeKeys->pKeys_0_[i]);
     }
 
-    func_020546c8(beffResource);
+    BuildBeffKeyLists_020546c8(beffResource);
     return 1;
 }

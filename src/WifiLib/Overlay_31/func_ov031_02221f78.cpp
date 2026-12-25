@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov031_022227ec(unsigned int* arg0, const unsigned char* arg1, unsigned int arg2);
-extern "C" void func_ov031_02222830(void* arg0, int arg1, unsigned int arg2);
+extern "C" void Memset_ov031_02222830(void* destination, int value, unsigned int length);
 
 #define S11 7
 #define S12 12
@@ -127,5 +127,5 @@ extern "C" THUMB void func_ov031_02221f78(unsigned int* arg0, const unsigned cha
     arg0[2] += var2;
     arg0[3] += var3;
 
-    func_ov031_02222830(var4, 0, sizeof(var4));
+    Memset_ov031_02222830(var4, 0, sizeof(var4));
 }

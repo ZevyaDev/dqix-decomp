@@ -312,7 +312,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void* func_020daf90(void);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
-extern "C" int func_020db2d4(void* arg0);
+extern "C" int IsLoadingIndicatorShown_020db2d4(void* indicator);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 struct LocalWireless_0202c1a4;
@@ -335,7 +335,7 @@ extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void func_ov017_021c4854(Zone3D* arg0, int arg1, int arg2, int* arg3, int arg4, int arg5);
 extern "C" int TestPartyMemberFlags_02039790(void* partyMember, int flagMask);
-extern "C" void func_ov017_021bd4d0(void* arg0, unsigned char arg1, int arg2, int arg3);
+extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(void* eventTask, unsigned char memberIndex, int isVisible, int isBlockedByEvent);
 extern "C" void SendNPCCompanion_ov017_021ce400(unsigned char npcCompanionKind, int zoneId);
 extern "C" void* GetFieldItemSpots_0208e0a8(void);
 extern "C" void LoadFieldItemSpots_0208e520(void* itemSpots, void* mapShortName);
@@ -572,7 +572,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			if (IsTypeInQueue_02046b60((Queue_02038598_5*)queue, 0x4c) == 0) {
 				return;
 			}
-			if (func_020db2d4(loadingIndicator) != 0) {
+			if (IsLoadingIndicatorShown_020db2d4(loadingIndicator) != 0) {
 				return;
 			}
 			SetLoadingIndicator_020daf9c(1, 0, 1, 0);
@@ -695,7 +695,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 				for (i = 0; i < 4; i++) {
 					void* member = gameState->GetPartyMemberByIndex(i);
 					if (member != 0 && TestPartyMemberFlags_02039790(member, 0x20) != 0) {
-						func_ov017_021bd4d0(eventTask, i, 0, 1);
+						SetMemberGroupVisibility_ov017_021bd4d0(eventTask, i, 0, 1);
 					}
 				}
 			}
