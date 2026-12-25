@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_02029560
-extern "C" ARM void* func_02029560(void* arg0) {
-    return (char*)arg0 + 0x4;
+// USA: GetTextMenuEntryText_02029560
+extern "C" ARM void* GetTextMenuEntryText_02029560(void* entry) {
+    return (char*)entry + 0x4;
 }

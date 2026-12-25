@@ -40,7 +40,7 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void *, int);
 extern "C" int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2 *);
 extern "C" void OpenDropOffMemberListWindow_ov003_02165888(unsigned char *, int);
-extern "C" void func_ov003_02160794(unsigned char *);
+extern "C" void SetNameTextSizes_ov003_02160794(unsigned char *);
 extern "C" int func_ov003_02160854(unsigned char *);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 extern "C" int func_ov003_02161544(void *);
@@ -85,7 +85,7 @@ extern "C" ARM void UpdateDropOffFriendMenu_ov003_02162ba8(unsigned char *pattyM
         }
         pattyMenu[RO(0x4a4)]++;
     } else if (step == 1) {
-        func_ov003_02160794(pattyMenu);
+        SetNameTextSizes_ov003_02160794(pattyMenu);
         *(short **) (pattyMenu + RO(0x470)) = (short *) (pattyMenu + RO(0x8e + 0x400));
         if (*(unsigned int *) (pattyMenu + RO(0x464)) & 0x1000000) {
             *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x580000;

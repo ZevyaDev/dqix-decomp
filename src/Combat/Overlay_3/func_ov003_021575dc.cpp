@@ -117,7 +117,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int)
 struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" int func_ov003_02155ffc(void* arg0, int arg1);
-extern "C" int func_ov003_02155f88(void* arg0, int arg1);
+extern "C" int IsAbbeyMemberCursed_ov003_02155f88(void* abbey, int memberIndex);
 extern "C" void func_ov003_0215873c(void* arg0);
 extern "C" void func_ov003_02158a50(unsigned char*);
 struct MusicManager_02109bf4_2;
@@ -156,8 +156,8 @@ extern "C" void AddItem_0207d300(void* itemContext, int itemId, int count, int i
 extern "C" void* func_0205ec34(void);
 extern "C" void ReadLevelEntries_02082490(void* destination, void* scriptData, int scriptSize, int level, int experience);
 extern "C" void func_ov003_02158334(void* arg0);
-extern "C" int func_ov003_021550dc(void* arg0);
-extern "C" int func_ov003_02155208(void* arg0);
+extern "C" int IsAbbeyConfirmPressed_ov003_021550dc(void* abbey);
+extern "C" int IsAbbeyCancelPressed_ov003_02155208(void* abbey);
 extern "C" int func_ov003_02155fc0(void* arg0, int arg1);
 extern "C" void func_ov003_02155580(void* arg0, int arg1);
 extern "C" int UpdateAbbeyYesNoChoice_ov003_02155618(void* abbey);
@@ -210,7 +210,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
     } else if (step == 1) {
         abbeyView->pCursorTextId_8_ = &abbeyView->memberCursorTextId_1e2_;
-        if (func_ov003_021550dc(abbey) != 0) {
+        if (IsAbbeyConfirmPressed_ov003_021550dc(abbey) != 0) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)abbeyView->keyRepeat_80_);
             abbeyView->pCursorTextId_8_ = 0;
@@ -220,7 +220,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             abbeyView->memberIndex_1f7_ = memberIndex;
             abbeyView->step_1f9_ = abbeyView->step_1f9_ + 1;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
-        } else if (func_ov003_02155208(abbey) != 0) {
+        } else if (IsAbbeyCancelPressed_ov003_02155208(abbey) != 0) {
             abbeyView->pCursorTextId_8_ = 0;
             messageIds[0] = 7;
             abbeyView->state_1f8_ = 7;
@@ -242,7 +242,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             return;
         }
         memberIndex = abbeyView->memberIndex_1f7_;
-        if (func_ov003_02155f88(abbey, memberIndex) != 0) {
+        if (IsAbbeyMemberCursed_ov003_02155f88(abbey, memberIndex) != 0) {
             messageIds[1] = 0x12;
             abbeyView->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);

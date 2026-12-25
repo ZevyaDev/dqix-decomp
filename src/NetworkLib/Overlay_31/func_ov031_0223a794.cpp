@@ -11,12 +11,12 @@ extern "C" void func_ov031_0223ae1c(void);
 extern "C" void func_ov031_0223aff8(void);
 extern "C" int func_ov031_0223b010(void);
 extern "C" void func_ov027_021dcd20(void);
-extern "C" int func_ov031_02239be8(void);
-extern "C" void func_ov031_0223a47c(void);
+extern "C" int GetWirelessState_ov031_02239be8(void);
+extern "C" void ShutDownWirelessSession_ov031_0223a47c(void);
 extern "C" void func_ov031_0223a374(void);
 
-// USA: func_ov031_0223a794
-extern "C" ARM void func_ov031_0223a794(void) {
+// USA: UpdateSettingsTransfer_ov031_0223a794
+extern "C" ARM void UpdateSettingsTransfer_ov031_0223a794(void) {
 	switch (gSettingsTransfer_ov031_02290d20[0xa90]) {
 	case 0:
 	case 12:
@@ -31,13 +31,13 @@ extern "C" ARM void func_ov031_0223a794(void) {
 	case 34:
 		break;
 	case 1: {
-		unsigned char var0 = gSettingsTransfer_ov031_02290d20[0xaac];
-		if (var0 == 1) {
+		unsigned char requestedAction = gSettingsTransfer_ov031_02290d20[0xaac];
+		if (requestedAction == 1) {
 			gSettingsTransfer_ov031_02290d20[0xaac] = 0;
 			func_ov031_0223a718();
 			break;
 		}
-		if (var0 != 2) break;
+		if (requestedAction != 2) break;
 		gSettingsTransfer_ov031_02290d20[0xaac] = 0;
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x22;
 		break;
@@ -73,9 +73,9 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x11;
 		break;
 	case 17: {
-		unsigned int var1 = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = var1 + 1;
-		if (var1 <= 0x1e) break;
+		unsigned int cancelWaitFrames = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = cancelWaitFrames + 1;
+		if (cancelWaitFrames <= 0x1e) break;
 		func_ov031_0223b010();
 		break;
 	}
@@ -85,11 +85,11 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x16;
 		break;
 	case 19: {
-		unsigned int var2 = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = var2 + 1;
-		if (var2 <= 0x1e) break;
-		if (func_ov031_02239be8() != 1) break;
-		func_ov031_0223a47c();
+		unsigned int idleWaitFrames = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = idleWaitFrames + 1;
+		if (idleWaitFrames <= 0x1e) break;
+		if (GetWirelessState_ov031_02239be8() != 1) break;
+		ShutDownWirelessSession_ov031_0223a47c();
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x14;
 		break;
 	}
@@ -99,11 +99,11 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x16;
 		break;
 	case 22: {
-		unsigned int var3 = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = var3 + 1;
-		if (var3 <= 0x1e) break;
-		if (func_ov031_02239be8() != 1) break;
-		func_ov031_0223a47c();
+		unsigned int cancelledWaitFrames = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = cancelledWaitFrames + 1;
+		if (cancelledWaitFrames <= 0x1e) break;
+		if (GetWirelessState_ov031_02239be8() != 1) break;
+		ShutDownWirelessSession_ov031_0223a47c();
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x17;
 		break;
 	}
@@ -113,11 +113,11 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x19;
 		break;
 	case 25: {
-		unsigned int var4 = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = var4 + 1;
-		if (var4 <= 0x1e) break;
-		if (func_ov031_02239be8() != 1) break;
-		func_ov031_0223a47c();
+		unsigned int retryWaitFrames = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = retryWaitFrames + 1;
+		if (retryWaitFrames <= 0x1e) break;
+		if (GetWirelessState_ov031_02239be8() != 1) break;
+		ShutDownWirelessSession_ov031_0223a47c();
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x1a;
 		break;
 	}
@@ -127,18 +127,18 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x1c;
 		break;
 	case 28: {
-		unsigned int var5 = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = var5 + 1;
-		if (var5 <= 0x1e) break;
-		if (func_ov031_02239be8() == 1) {
-			func_ov031_0223a47c();
+		unsigned int failureWaitFrames = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = failureWaitFrames + 1;
+		if (failureWaitFrames <= 0x1e) break;
+		if (GetWirelessState_ov031_02239be8() == 1) {
+			ShutDownWirelessSession_ov031_0223a47c();
 			gSettingsTransfer_ov031_02290d20[0xa90] = 0x1d;
 			break;
 		}
 		{
-			unsigned int var6 = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
-			if (var6 % 30 != 1) break;
-			if (var6 <= 0x37) break;
+			unsigned int elapsedFrames = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
+			if (elapsedFrames % 30 != 1) break;
+			if (elapsedFrames <= 0x37) break;
 			func_ov031_0223a374();
 		}
 		break;
@@ -149,11 +149,11 @@ extern "C" ARM void func_ov031_0223a794(void) {
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x21;
 		break;
 	case 33: {
-		unsigned int var7 = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
-		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = var7 + 1;
-		if (var7 <= 0x1e) break;
-		if (func_ov031_02239be8() != 1) break;
-		func_ov031_0223a47c();
+		unsigned int endWaitFrames = *(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c);
+		*(unsigned int*)(gSettingsTransfer_ov031_02290d20 + 0xa9c) = endWaitFrames + 1;
+		if (endWaitFrames <= 0x1e) break;
+		if (GetWirelessState_ov031_02239be8() != 1) break;
+		ShutDownWirelessSession_ov031_0223a47c();
 		gSettingsTransfer_ov031_02290d20[0xa90] = 0x22;
 		break;
 	}

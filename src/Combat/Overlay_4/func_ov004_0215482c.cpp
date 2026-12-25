@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov004_02153978(void* arg0, short* arg1, short* arg2, short* arg3);
+extern "C" void GetWardrobeCursorCategory_ov004_02153978(void* menu, short* categoryGroup, short* category, short* subcategory);
 extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
@@ -41,7 +41,7 @@ public:
 // USA: func_ov004_0215482c
 extern "C" ARM int func_ov004_0215482c(void* arg0) {
     short var0, var1, var2;
-    func_ov004_02153978(arg0, &var0, &var1, &var2);
+    GetWardrobeCursorCategory_ov004_02153978(arg0, &var0, &var1, &var2);
 
     unsigned short var3 = 0x2c;
     if (var0 != 0) {
@@ -63,7 +63,7 @@ extern "C" ARM int func_ov004_0215482c(void* arg0) {
     Struct_ov004_0215482c_2* var6 = (Struct_ov004_0215482c_2*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
     if (var6) {
         short var7, var8, var9;
-        func_ov004_02153978(arg0, &var9, &var8, &var7);
+        GetWardrobeCursorCategory_ov004_02153978(arg0, &var9, &var8, &var7);
 
         void* var10 = var6->inline_ov004_0215482c_49();
         if (var10) {

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021e120c {
-    unsigned char unknown_0_[6];
+    unsigned char adjacentCells_0_[6];
 };
 
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e120c* outAdjacentCells, const int* cell);
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov025_021e120c(unsigned char* arg0, int arg1, unsigned 
     GetAdjacentCells_ov000_0216f82c(&var1, &var2);
     var0 = var1;
     for (int var3 = 0; var3 < 6; var3++) {
-        unsigned char var4 = var0.unknown_0_[var3];
+        unsigned char var4 = var0.adjacentCells_0_[var3];
         if (var4 >= 0x51) {
             continue;
         }

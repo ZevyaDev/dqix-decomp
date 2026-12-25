@@ -5,7 +5,7 @@
 #endif
 
 extern "C" ARM double func_0200b454(double arg0);
-extern "C" ARM double func_02008f3c(double arg0);
+extern "C" ARM double GetAbsoluteValue_02008f3c(double value);
 extern "C" ARM double func_0200aae4(double arg0, int arg1);
 
 extern const double gPowerReductionCenters_020e6acc[];
@@ -109,7 +109,7 @@ extern "C" ARM double ComputePower_02005ea0(double base, double exponent) {
         }
     }
 
-    baseMagnitude = func_02008f3c(base);
+    baseMagnitude = GetAbsoluteValue_02008f3c(base);
     if (baseLowWord == 0) {
         if (baseMagnitudeHighWord == 0x7ff00000 || baseMagnitudeHighWord == 0 || baseMagnitudeHighWord == 0x3ff00000) {
             result = baseMagnitude;

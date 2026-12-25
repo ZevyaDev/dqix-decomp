@@ -106,7 +106,7 @@ extern "C" void ClearBattleStateAfterEvent_ov001_02156b20(void*);
 #else
 extern "C" void IsDazzled_ov000_02156b20(GameObject*);
 #endif
-extern "C" void func_ov017_021a01bc(unsigned char*);
+extern "C" void RequestGuestReloadCheck_ov017_021a01bc(unsigned char*);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
 extern "C" void func_ov017_0219bcac(unsigned char arg0);
 
@@ -499,7 +499,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         }
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*zone));
         PlacePartyAfterEvent_ov017_021bd704(&eventTask->eventEntry_c_);
-        func_ov017_021a01bc((unsigned char*)gameResources);
+        RequestGuestReloadCheck_ov017_021a01bc((unsigned char*)gameResources);
         if (fieldReloadTask[2]) {
             SetBrightness(gameResources, -16, 0);
         } else if (!eventTask->isFadeInSkipped_10b_) {

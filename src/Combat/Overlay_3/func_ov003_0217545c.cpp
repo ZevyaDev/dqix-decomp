@@ -5,7 +5,7 @@ struct TextWindow_0207fdcc;
 extern "C" TextWindow_0207fdcc* FindMenuLayoutWindow_02081da8(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
 extern "C" void func_ov003_02173f08(char* arg0, char* arg1, char* arg2, char* arg3);
-extern "C" void func_ov003_0217585c(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void DrawShopMetatileAt_ov003_0217585c(void* shop, int x, int y, int metatileIndex, unsigned char destinationObjIndex);
 
 // USA: func_ov003_0217545c
 extern "C" ARM void func_ov003_0217545c(void* arg0) {
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov003_0217545c(void* arg0) {
 		short var9 = var2 << 3;
 		var8 = (short)(var9 + 0x22);
 		short var10 = var3 << 3;
-		func_ov003_0217585c(arg0, var4 + var10, var8, 0x1a, 0x78);
-		func_ov003_0217585c(arg0, var5 + var10, var8, 0x1b, 0x7a);
+		DrawShopMetatileAt_ov003_0217585c(arg0, var4 + var10, var8, 0x1a, 0x78);
+		DrawShopMetatileAt_ov003_0217585c(arg0, var5 + var10, var8, 0x1b, 0x7a);
 	}
 }

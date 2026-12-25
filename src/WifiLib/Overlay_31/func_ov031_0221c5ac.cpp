@@ -83,21 +83,21 @@ struct Struct_ov031_0221c5ac {
 
 extern "C" void Memset_ov031_0221e52c(void* destination, int value, unsigned int length);
 extern "C" void func_ov031_0221d008(Struct_ov031_0221c5ac* arg0);
-extern "C" void func_ov031_0221d060(int arg0);
+extern "C" void SetAOSSSessionStatus_ov031_0221d060(int status);
 extern "C" void func_ov031_0221cfdc(void);
 extern "C" int func_ov031_0221d384(int arg0);
-extern "C" void func_ov031_0221c4ac(void* arg0);
+extern "C" void FreeAOSSMemory_ov031_0221c4ac(void* block);
 extern "C" int func_ov031_0221e964(void* arg0);
 extern "C" int func_ov031_0221d294(void* arg0);
 extern "C" void func_ov031_0221ecac(unsigned int arg0);
 extern "C" int func_ov031_0221d310(void* arg0);
-extern "C" void* func_ov031_0221c49c(int arg0);
+extern "C" void* AllocateAOSSMemory_ov031_0221c49c(int size);
 extern "C" int func_ov031_0221eadc(void* arg0, Struct_ov031_0221c5ac_2* arg1);
 extern "C" int func_ov031_0221e480(unsigned int arg0, unsigned int arg1, unsigned int arg2);
 extern "C" void func_ov031_0221d354(int arg0, void* arg1, void* arg2);
 extern "C" int func_ov031_0221e5b4(int arg0, int arg1, int arg2);
 extern "C" int func_ov031_0221e5b0(int arg0, int arg1, int arg2, void* arg3, int arg4);
-extern "C" unsigned int func_ov031_0221e5d0(unsigned int arg0);
+extern "C" unsigned int SwapBytes32_ov031_0221e5d0(unsigned int value);
 extern "C" unsigned short SwapBytes16_ov031_0221e5f8(short value);
 extern "C" int func_ov031_0221e5bc(int arg0, Struct_ov031_0221c5ac_3* arg1, int arg2);
 extern "C" int func_ov031_0221e5c8(int arg0);
@@ -120,7 +120,7 @@ extern Struct_ov031_0224b070 data_ov031_0224b070;
 extern Struct_ov031_0224e700 data_ov031_0224e700;
 
 static inline Struct_ov031_0221c5ac_2* inline_ov031_0221c5ac_4(void) {
-    return (Struct_ov031_0221c5ac_2*)func_ov031_0221c49c(0x58);
+    return (Struct_ov031_0221c5ac_2*)AllocateAOSSMemory_ov031_0221c49c(0x58);
 }
 
 // USA: RunAOSSSession_ov031_0221c5ac
@@ -180,7 +180,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
 
     func_ov031_0221d008(parameters);
     if ((gAOSSSession_ov031_0224e6e0.requestedKeyFlags_2c_ & 1) != 1) {
-        func_ov031_0221d060(0x13);
+        SetAOSSSessionStatus_ov031_0221d060(0x13);
         parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
@@ -191,7 +191,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
     retryDelay = connectRetry.retryDelay_2_;
     for (;;) {
         if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
-            func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+            FreeAOSSMemory_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
             gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = 0;
         }
         if (func_ov031_0221e964(&data_ov031_0224e6e4) == -1) {
@@ -256,7 +256,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
     }
 
     if (func_ov031_0221e480(0xc0a80b65, 0xffffff00, 0xc0a80b65) != 0) {
-        func_ov031_0221d060(0xc);
+        SetAOSSSessionStatus_ov031_0221d060(0xc);
         parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
@@ -271,14 +271,14 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
         return -1;
     }
     if (func_ov031_0221e5b0(socket, 0xffff, 1, &var5, 4) < 0) {
-        func_ov031_0221d060(0xb);
+        SetAOSSSessionStatus_ov031_0221d060(0xb);
         parameters->resultCode_116_ = 0xf;
         func_ov031_0221cfdc();
         return -1;
     }
     Memset_ov031_0221e52c(&localAddress, 0, 8);
     localAddress.unknown_1_ = 2;
-    localAddress.ipAddress_4_ = func_ov031_0221e5d0(0xc0a80b65);
+    localAddress.ipAddress_4_ = SwapBytes32_ov031_0221e5d0(0xc0a80b65);
     localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
     if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
         parameters->resultCode_116_ = 0xf;
@@ -304,7 +304,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                     func_ov031_0221cfdc();
                     return -1;
                 }
-                gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = func_ov031_0221c49c(0x58);
+                gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = AllocateAOSSMemory_ov031_0221c49c(0x58);
                 if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ == 0) {
                     parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
@@ -312,7 +312,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 }
                 for (;;) {
                     if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
-                        func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+                        FreeAOSSMemory_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
                         gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = 0;
                     }
                     searchResult = func_ov031_0221e964(&data_ov031_0224e6e4);
@@ -375,7 +375,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 }
                 sessionIPAddress = func_ov031_0221cfc4(gAOSSSession_ov031_0224e6e0.peerIPAddress_34_, gAOSSSession_ov031_0224e6e0.subnetMask_38_);
                 if (func_ov031_0221e480(sessionIPAddress, gAOSSSession_ov031_0224e6e0.subnetMask_38_, sessionIPAddress) != 0) {
-                    func_ov031_0221d060(0xc);
+                    SetAOSSSessionStatus_ov031_0221d060(0xc);
                     parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
@@ -390,14 +390,14 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                     return -1;
                 }
                 if (func_ov031_0221e5b0(socket, 0xffff, 1, &var5, 4) < 0) {
-                    func_ov031_0221d060(0xb);
+                    SetAOSSSessionStatus_ov031_0221d060(0xb);
                     parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
                 Memset_ov031_0221e52c(&localAddress, 0, 8);
                 localAddress.unknown_1_ = 2;
-                localAddress.ipAddress_4_ = func_ov031_0221e5d0(sessionIPAddress);
+                localAddress.ipAddress_4_ = SwapBytes32_ov031_0221e5d0(sessionIPAddress);
                 localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
                 if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
                     parameters->resultCode_116_ = 0xf;
@@ -407,7 +407,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
             }
 
             if (func_ov031_0221dc68(stage, &addresses, messageIds, data_ov031_0224b070.pSocket_0_) == -1) {
-                func_ov031_0221d060(stage + 0x1000);
+                SetAOSSSessionStatus_ov031_0221d060(stage + 0x1000);
                 parameters->resultCode_116_ = 0xf;
                 func_ov031_0221cfdc();
                 return -1;
@@ -422,11 +422,11 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
             }
             if (++messageFailureCount > messageRetry.attemptLimit_0_) {
                 if (stage == 0) {
-                    func_ov031_0221d060(0xf);
+                    SetAOSSSessionStatus_ov031_0221d060(0xf);
                 } else if (stage == 1) {
-                    func_ov031_0221d060(0x10);
+                    SetAOSSSessionStatus_ov031_0221d060(0x10);
                 } else {
-                    func_ov031_0221d060(0x11);
+                    SetAOSSSessionStatus_ov031_0221d060(0x11);
                 }
                 result = -1;
                 goto end;
@@ -462,7 +462,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                 func_ov031_0221d384(4);
                 for (;;) {
                     if (gAOSSSession_ov031_0224e6e0.pSearchResults_4_ != 0) {
-                        func_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
+                        FreeAOSSMemory_ov031_0221c4ac(gAOSSSession_ov031_0224e6e0.pSearchResults_4_);
                         gAOSSSession_ov031_0224e6e0.pSearchResults_4_ = 0;
                     }
                     if (func_ov031_0221e964(&data_ov031_0224e6e4) == -1) {
@@ -518,7 +518,7 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                     return -1;
                 }
                 if (func_ov031_0221e480(sessionIPAddress, gAOSSSession_ov031_0224e6e0.subnetMask_38_, sessionIPAddress) != 0) {
-                    func_ov031_0221d060(0xc);
+                    SetAOSSSessionStatus_ov031_0221d060(0xc);
                     parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
@@ -532,14 +532,14 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
                     return -1;
                 }
                 if (func_ov031_0221e5b0(socket, 0xffff, 1, &var5, 4) < 0) {
-                    func_ov031_0221d060(0xb);
+                    SetAOSSSessionStatus_ov031_0221d060(0xb);
                     parameters->resultCode_116_ = 0xf;
                     func_ov031_0221cfdc();
                     return -1;
                 }
                 Memset_ov031_0221e52c(&localAddress, 0, 8);
                 localAddress.unknown_1_ = 2;
-                localAddress.ipAddress_4_ = func_ov031_0221e5d0(sessionIPAddress);
+                localAddress.ipAddress_4_ = SwapBytes32_ov031_0221e5d0(sessionIPAddress);
                 localAddress.port_2_ = SwapBytes16_ov031_0221e5f8(0x5790);
                 if (func_ov031_0221e5bc(data_ov031_0224b070.pSocket_0_, &localAddress, 8) < 0) {
                     parameters->resultCode_116_ = 0xf;
@@ -553,11 +553,11 @@ extern "C" THUMB int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c5ac* parame
         stage = nextStage;
         if (messageFailureCount > messageRetry.attemptLimit_0_) {
             if (stage == 0) {
-                func_ov031_0221d060(0xf);
+                SetAOSSSessionStatus_ov031_0221d060(0xf);
             } else if (stage == 1) {
-                func_ov031_0221d060(0x10);
+                SetAOSSSessionStatus_ov031_0221d060(0x10);
             } else {
-                func_ov031_0221d060(0x11);
+                SetAOSSSessionStatus_ov031_0221d060(0x11);
             }
             result = -1;
             goto end;

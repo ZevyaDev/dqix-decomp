@@ -26,7 +26,7 @@ struct Struct_ov024_021e303c {
 union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; unsigned long long unknown1_0_; };
 
 extern "C" int HasEnemyTrait_ov000_02156068(void*, int, int, int);
-extern "C" int func_0208824c(unsigned char*);
+extern "C" int CanBeParalysed_0208824c(unsigned char*);
 extern "C" int SelectParalysisMessage_ov024_021e9464(Struct_ov024_021ddc80_4*, int, int);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int, int, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, Struct_ov024_021e2bd0_6*, int);
@@ -34,7 +34,7 @@ extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" void SetParalysis_0208826c(unsigned char*);
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(ActionRunner_ov024_021e2bd0*, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
-extern "C" void func_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
+extern "C" void AddTensionLostResult_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
 
 // USA: ApplyParalysisStatus_ov024_021e3a34
 extern "C" ARM unsigned long long ApplyParalysisStatus_ov024_021e3a34(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* action, int amount) {
@@ -47,7 +47,7 @@ extern "C" ARM unsigned long long ApplyParalysisStatus_ov024_021e3a34(Struct_ov0
         if (!HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, targetIndex, 0, 1)
             && ((Struct_ov024_021e2bd0_4*)target->currentStats_)->paralysisSusceptibility_4e_ == 0) return 0;
     } else if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->paralysisSusceptibility_4e_ == 0) return 0;
-    if (!func_0208824c((unsigned char*)target->currentStats_)) return 0;
+    if (!CanBeParalysed_0208824c((unsigned char*)target->currentStats_)) return 0;
     int roll = NextRandomMax(actionRunner->pBattle_10_, 100);
     float chance = 100.0f;
     if (!actionRunner->pTarget_c_->isCriticalHit_1c_7_) {
@@ -77,6 +77,6 @@ extern "C" ARM unsigned long long ApplyParalysisStatus_ov024_021e3a34(Struct_ov0
     SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x18);
     void* extraResult = AddExtraTargetResult_ov024_021e8ca0((ActionRunner_ov024_021e2bd0*)actionRunner, messageId);
     if (extraResult) SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, extraResult, target, 0, 0, 0, 0);
-    if (hasTension) func_ov024_021e8cfc(actionRunner, target, 0, 0);
+    if (hasTension) AddTensionLostResult_ov024_021e8cfc(actionRunner, target, 0, 0);
     return resultFlags.unknown1_0_;
 }

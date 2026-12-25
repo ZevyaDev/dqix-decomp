@@ -119,14 +119,14 @@ extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState_02010834* game
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
-extern "C" void func_ov017_021ce014(int arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3);
+extern "C" void SendFieldActionEffect_ov017_021ce014(int actorObjectIndex, unsigned short effectKind, unsigned short effectValue, unsigned short memberIndexOrBits);
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectIndex, int handle);
 void SetBrightness(GameResources* resources, int brightness, int duration);
 extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_0200fb40(void* arg0);
+extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
 extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
@@ -311,7 +311,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
         unsigned char memberObjectBits;
         if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) && (memberObjectBits = task->memberObjectBits_1e_) != 0) {
             var20 = *(short*)((char*)object + 4);
-            func_ov017_021ce014(var20, 3, (int)((Object3D*)object)->GetField06(), memberObjectBits);
+            SendFieldActionEffect_ov017_021ce014(var20, 3, (int)((Object3D*)object)->GetField06(), memberObjectBits);
         }
         if (task->isReturningHome_280_) {
             LoadExtraSoundSet_0205ebc0(&gSoundEffectManager_02108760, 0xa3, 0xa3);
@@ -398,7 +398,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
                 }
                 ResetZoneLoadTask_ov017_0219e310((unsigned char*)var28->unknown_ptr_array_36fc[4], 0);
                 AppendToQueue_020469b4((Queue_0201bdac_2*)var28->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)var28->unknown_ptr_array_36fc[4]);
-                func_0200fb40(gameState);
+                ClearCallToArmsState_0200fb40(gameState);
                 QueueArrivalEffectTask_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
             } else if (TestRealmOfTheMightyFlags_02011b50(gameState, 1)) {
                 Queue_0201bdac_2* queue;

@@ -28,7 +28,7 @@ struct Struct_ov023_021dad8c_3 {
 };
 struct Struct_ov023_021dad8c_2 { Struct_ov023_021dad8c_3* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
 extern "C" int ResolveItemNamePointer_020de574(Struct_020de5b0*, Struct_ov000_021700dc*);
-extern "C" int func_020de5b0(Struct_020de5b0*);
+extern "C" int PrepareLoadedItemTable_020de5b0(Struct_020de5b0*);
 
 // USA: func_ov023_021dad8c
 extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAllocator* arg1, Struct_ov005_02154da8* arg2, void* arg3) {
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
             arg2->unknown_b_7_ = 1;
         }
     }
-    if (!var1) func_020de5b0(&var0);
+    if (!var1) PrepareLoadedItemTable_020de5b0(&var0);
     int var9 = var0.unknown_0_.unknown_0_;
     {
         Struct_ov000_021700dc* var10 = var0.pEntries_c_;

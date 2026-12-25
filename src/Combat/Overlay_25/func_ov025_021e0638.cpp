@@ -126,7 +126,7 @@ extern "C" void SetCombatantSidestepAfterPath_020494f8(unsigned char*);
 extern "C" void ClearActionLine_02048994(void);
 extern "C" Struct_ov025_021e0638_10* GetActionLine_020489b0(void);
 extern "C" int func_02049ec0(unsigned char*);
-extern "C" int func_02048c10(unsigned char*);
+extern "C" int IsCombatantFacingFixed_02048c10(unsigned char*);
 extern "C" void func_020494c0(Struct_02048f64_2*);
 extern "C" unsigned char* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" unsigned char* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
@@ -466,7 +466,7 @@ found:
         unsigned char* combatant = combatants[i].pCombatant_8_;
         if (IsCombatantOnBattlefield_02049ee8(combatant) != 0 && GetCombatantPathCellCount_02049444(combatant) == 0 && func_02049ec0(combatant) != 0
             && (*(unsigned int*)(*(unsigned char**)(combatant + 0x138) + 0x14) & 1) == 0 && battleScene[Enum_ov025_021e0638_3704] != 0
-            && func_02048c10(combatant) == 0) {
+            && IsCombatantFacingFixed_02048c10(combatant) == 0) {
             func_020494c0((Struct_02048f64_2*)combatant);
         }
     }

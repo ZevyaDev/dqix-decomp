@@ -12,8 +12,8 @@ extern "C" void func_ov031_0222b918(void);
 extern "C" void* OpenScreenTextLayer_ov031_0223c560(int isSubScreen, int fontIndex);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 extern "C" void func_ov031_0222c870(void);
-extern "C" void func_ov031_0222c3b4(void);
-extern "C" void func_ov031_0222c8cc(void);
+extern "C" void DrawAccessPointList_ov031_0222c3b4(void);
+extern "C" void ShowAccessPointListCursor_ov031_0222c8cc(void);
 extern "C" void func_ov031_0222ba8c(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 
@@ -55,7 +55,7 @@ extern "C" ARM void OpenAccessPointListPage_ov031_0222b644(void) {
 	gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_ = OpenScreenTextLayer_ov031_0223c560(0, 0);
 	gAccessPointListPage_ov031_02290c8c.pWork_4_->pScrollTask_3c_ = (int)AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0222c870, NULL, 0x6e);
 
-	func_ov031_0222c3b4();
-	func_ov031_0222c8cc();
+	DrawAccessPointList_ov031_0222c3b4();
+	ShowAccessPointListCursor_ov031_0222c8cc();
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222ba8c);
 }

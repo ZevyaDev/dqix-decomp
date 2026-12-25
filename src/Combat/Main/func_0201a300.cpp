@@ -21,7 +21,7 @@ extern "C" void func_02028378(Struct_0201a300_9*, Struct_0201a300_2*);
 int GenerateGrottoObjectPositionOrientation(void*, int, int, int*, int*, const TileFeaturePlacementData*, bool);
 extern "C" void func_02028170(Struct_0201a300_10*, Struct_0201a300_3*);
 extern "C" Struct_0201a300_3* FindNodeGraphNode_020283c0(NodeGraph_0201a300_11*, int);
-extern "C" void func_020281d8(Struct_0201a300_12*, Struct_0201a300*);
+extern "C" void AddNodeGraphLink_020281d8(Struct_0201a300_12*, Struct_0201a300*);
 extern "C" void func_02028214(Struct_01ff87a4*, SafeAllocator*);
 extern "C" void func_020105a8(Struct_020105a8*, int*);
 
@@ -100,14 +100,14 @@ extern "C" ARM int BuildGrottoNodeGraph_0201a300(Zone3D* zone, int floor, Struct
                 link.pFirstNode_0_ = 0;
                 link.pFirstNode_0_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&activeZone->nodeGraph_18_, inline_0201a300(tileX, i));
                 link.pSecondNode_4_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&activeZone->nodeGraph_18_, westNodeId);
-                func_020281d8((Struct_0201a300_12*)&activeZone->nodeGraph_18_, &link);
+                AddNodeGraphLink_020281d8((Struct_0201a300_12*)&activeZone->nodeGraph_18_, &link);
             }
             if (northTile != 1 && northTile != 3) {
                 link.pSecondNode_4_ = 0;
                 link.pFirstNode_0_ = 0;
                 link.pFirstNode_0_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&activeZone->nodeGraph_18_, nodeId);
                 link.pSecondNode_4_ = FindNodeGraphNode_020283c0((NodeGraph_0201a300_11*)&activeZone->nodeGraph_18_, northNodeId);
-                func_020281d8((Struct_0201a300_12*)&activeZone->nodeGraph_18_, &link);
+                AddNodeGraphLink_020281d8((Struct_0201a300_12*)&activeZone->nodeGraph_18_, &link);
             }
         }
     }

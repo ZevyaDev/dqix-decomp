@@ -133,7 +133,7 @@ extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44* menuLayout);
 extern "C" void func_ov006_02157184(Struct_ov006_02157184* arg0);
 extern "C" void func_ov006_0215745c(short arg0, signed char* arg1, signed char* arg2);
-extern "C" void func_ov006_02158c28(Struct_ov006_02158c28* arg0);
+extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
 
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -214,7 +214,7 @@ extern "C" ARM void UpdateKrakPotRecipeCategoryChoice_ov006_0215daf0(KrakPotMenu
             menu->messageStep_392_ = 0;
             func_ov006_02157184((Struct_ov006_02157184*)menu->unknown_10_);
         }
-        func_ov006_02158c28((Struct_ov006_02158c28*)menu);
+        CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
     }
     else if (menu->step_390_ == 2)
     {
@@ -269,6 +269,6 @@ extern "C" ARM void UpdateKrakPotRecipeCategoryChoice_ov006_0215daf0(KrakPotMenu
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, menu->activeWindowId_36e_);
             menu->step_390_ = 0;
         }
-        func_ov006_02158c28((Struct_ov006_02158c28*)menu);
+        CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
     }
 }

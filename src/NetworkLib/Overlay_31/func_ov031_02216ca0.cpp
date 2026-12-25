@@ -22,7 +22,7 @@ struct Struct_ov031_0224e5e8_9 { int unknown_0_; int unknown_4_; Struct_ov031_02
 extern Struct_ov031_0224e5e8_9 gAccountRequest_ov031_0224e5e8;
 extern "C" void func_ov031_02217598(int);
 extern "C" int func_ov031_02216f54();
-extern "C" void func_ov031_022183b4(Struct_ov031_02216ca0*);
+extern "C" void ReleaseHTTPRequest_ov031_022183b4(Struct_ov031_02216ca0*);
 extern "C" int func_ov031_02216b90(int);
 
 // USA: func_ov031_02216ca0
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov031_02216ca0() {
             SleepCurrentContext(5000);
           } while ((((GetCurrentTimestamp() - var4) << 6) / 33514ULL) < 5000ULL);
         }
-        func_ov031_022183b4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_);
+        ReleaseHTTPRequest_ov031_022183b4(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1314_);
         LockMutex(&gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_13e0_);
         gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ = func_ov031_02216b90(var1);
         if (gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1004_ != 0) {

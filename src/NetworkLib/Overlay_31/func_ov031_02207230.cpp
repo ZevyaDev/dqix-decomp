@@ -4,15 +4,15 @@ extern "C" void func_ov031_0220572c(void* arg0, unsigned short arg1, unsigned in
 
 struct Struct_ov031_02207230 {
 	char unknown_0_[2];
-	unsigned short unknown_2_;
+	unsigned short port_2_;
 	unsigned int unknown_4_;
 };
 
-// USA: func_ov031_02207230
-extern "C" ARM void func_ov031_02207230(void* arg0, Struct_ov031_02207230* arg1) {
-	unsigned short var0 = arg1->unknown_2_;
-	unsigned int var1 = arg1->unknown_4_;
-	unsigned short var2 = (unsigned short)(((var0 >> 8) & 0xff) | ((var0 << 8) & 0xff00));
-	unsigned int var3 = ((var1 >> 24) & 0xff) | ((var1 >> 8) & 0xff00) | ((var1 << 8) & 0xff0000) | ((var1 << 24) & 0xff000000);
-	func_ov031_0220572c(arg0, var2, var3);
+// USA: ConnectSocket_ov031_02207230
+extern "C" ARM void ConnectSocket_ov031_02207230(void* socket, Struct_ov031_02207230* remoteAddress) {
+	unsigned short bigEndianPort = remoteAddress->port_2_;
+	unsigned int bigEndianIPAddress = remoteAddress->unknown_4_;
+	unsigned short remotePort = (unsigned short)(((bigEndianPort >> 8) & 0xff) | ((bigEndianPort << 8) & 0xff00));
+	unsigned int remoteIPAddress = ((bigEndianIPAddress >> 24) & 0xff) | ((bigEndianIPAddress >> 8) & 0xff00) | ((bigEndianIPAddress << 8) & 0xff0000) | ((bigEndianIPAddress << 24) & 0xff000000);
+	func_ov031_0220572c(socket, remotePort, remoteIPAddress);
 }

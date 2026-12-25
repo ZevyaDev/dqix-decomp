@@ -18,7 +18,7 @@ enum { Enum_ov003_0217726c_2204 = 0x89c };
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" unsigned int func_ov003_02175898(char* arg0, void* arg1);
+extern "C" unsigned int GetShopItemPrice_ov003_02175898(char* shop, void* item);
 struct MenuLayout_0207fdcc_2;
 extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov003_0217726c(char* arg0) {
 	if (var4 != 4) {
 		if (var4 == 5) var5 = *(unsigned short*)((char*)var3 + 0x1a);
 	} else {
-		var5 = func_ov003_02175898(arg0, var3);
+		var5 = GetShopItemPrice_ov003_02175898(arg0, var3);
 	}
 	var6 = var5 * (*(unsigned char*)(arg0 + Enum_ov003_0217726c_4156));
 	ShowMenuLayoutWindow_02080c20(var2, 10);

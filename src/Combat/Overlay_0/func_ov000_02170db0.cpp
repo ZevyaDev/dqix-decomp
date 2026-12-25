@@ -63,9 +63,9 @@ extern "C" struct Struct_ov000_02170cf8* FindPanelActionData_ov000_02170cf8(stru
 extern "C" struct Struct_ov000_02170db0* func_ov000_02171d90(struct Struct_ov000_02170db0_3* arg0, int arg1);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 #if defined(jpn)
-extern "C" int func_ov000_02171a74(struct Struct_ov000_02170db0_3* arg0);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170db0_3* panel);
 #else
-extern "C" int func_ov000_02171a74(struct Struct_ov000_02170db0_3* arg0, char* arg1);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170db0_3* panel, char* statusText);
 #endif
 extern "C" void ExpandInflectionTags_020e4864(void* text, char* buffer, int isIndefinite, int arg3, int arg4, int grammaticalCase);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
@@ -87,14 +87,14 @@ extern "C" ARM void RefreshPartyMemberPanelCommandText_ov000_02170db0(struct Str
     panel->commandText_50_.priority_10_ = 1;
     if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) {
 #if defined(jpn)
-        char* stateText = (char*)((int)((StringList*)(panel->pStringList_4_))->GetString(func_ov000_02171a74(panel)));
+        char* stateText = (char*)((int)((StringList*)(panel->pStringList_4_))->GetString(PickIncapacitatedPanelStatusText_ov000_02171a74(panel)));
         if (stateText != NULL) {
             SetSpriteText_0203c108(&panel->commandText_50_, stateText);
         }
 #else
         char stateTextBuffer[0x80];
         __clear(stateTextBuffer, sizeof(stateTextBuffer));
-        if (func_ov000_02171a74(panel, stateTextBuffer) >= 0) {
+        if (PickIncapacitatedPanelStatusText_ov000_02171a74(panel, stateTextBuffer) >= 0) {
             SetSpriteText_0203c108(&panel->commandText_50_, stateTextBuffer);
         }
 #endif

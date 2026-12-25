@@ -29,12 +29,12 @@ struct Struct_ov017_021c9f18_2 {
 };
 extern "C" void* func_02053c6c(unsigned char*);
 extern "C" void CalculatePartyMemberStats_02083e28(void*, int);
-extern "C" unsigned short func_ov017_021b8480(void*);
+extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void*);
 extern "C" void func_02054224(void*);
 extern "C" void func_02054234(void*);
 extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(int);
-extern "C" void func_02026f08(unsigned char*, int, int);
-extern "C" void func_02026f20(int, int);
+extern "C" void SetPanelShownOnStatsChange_02026f08(unsigned char*, int, int);
+extern "C" void MarkPartyMemberStatsChanged_02026f20(int, int);
 extern "C" int GetLeaderObjectIndex_020546a8(void*);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov017_021c9f18(void* arg0, const Struct_ov017_021c9f18*
     if (arg1->unknown_4_4_ != 0) CalculatePartyMemberStats_02083e28(var6, 0);
     Struct_ov017_021c9f18_2* var10 = static_cast<Struct_ov017_021c9f18_2*>(arg3->unknown_ptr_3718);
     var3 = 1;
-    if (var10->unknown_2_ != 0 && func_ov017_021b8480(var10) == 0) var3 = 0;
+    if (var10->unknown_2_ != 0 && GetBattleManagerState_ov017_021b8480(var10) == 0) var3 = 0;
     if (arg1->unknown_4_3_ != 0) {
         if (var3 != 0) {
             if (arg1->unknown_6_ == 0) var1->memberFlags_18c_ |= 1;
@@ -81,8 +81,8 @@ extern "C" ARM void func_ov017_021c9f18(void* arg0, const Struct_ov017_021c9f18*
     if (arg1->unknown_4_5_ != 0) RequestPartyMemberPanelRedraw_ov017_0218b5f8(-1);
     Struct_02020554* var11 = arg3->unknown_ptr_36d0;
     if (var11 != NULL) {
-        func_02026f08((unsigned char*)var11, (unsigned char)var4, arg1->unknown_4_5_);
-        if (arg1->unknown_4_5_ != 0 && (var8 != arg1->unknown_6_ || var9 != arg1->unknown_a_)) func_02026f20((int)var11, var4 & 0xff);
+        SetPanelShownOnStatsChange_02026f08((unsigned char*)var11, (unsigned char)var4, arg1->unknown_4_5_);
+        if (arg1->unknown_4_5_ != 0 && (var8 != arg1->unknown_6_ || var9 != arg1->unknown_a_)) MarkPartyMemberStatsChanged_02026f20((int)var11, var4 & 0xff);
     }
     if (var2 == 0) return;
     var0 = var4;

@@ -15,11 +15,11 @@ extern "C" void func_ov031_0223e120(void);
 extern "C" void func_ov031_0223cedc(void);
 extern "C" void func_ov031_0223de5c(void);
 
-// USA: func_ov031_02227468
-extern "C" ARM void func_ov031_02227468(void) {
+// USA: ShutDownWifiSetupSystems_ov031_02227468
+extern "C" ARM void ShutDownWifiSetupSystems_ov031_02227468(void) {
 	func_020c3898();
-	volatile unsigned int* var0 = (volatile unsigned int*)0x4001000;
-	*var0 &= ~0x10000;
+	volatile unsigned int* subDisplayControl = (volatile unsigned int*)0x4001000;
+	*subDisplayControl &= ~0x10000;
 	func_ov031_0223dffc();
 	SetScreenPower_020cedc0(1);
 	func_ov031_0223d06c();

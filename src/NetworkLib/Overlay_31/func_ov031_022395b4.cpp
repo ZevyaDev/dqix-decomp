@@ -25,7 +25,7 @@ extern Struct_ov031_02290d18_10 data_ov031_02290d18 __attribute__((aligned(4)));
 extern const char gWirelessChildConnectedLogFormat_ov031_0224c34c[];
 extern const char gWirelessChildDisconnectedLogFormat_ov031_0224c378[];
 extern const char gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4[];
-extern "C" void func_ov031_022393e4(int arg0);
+extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
 extern "C" void func_ov031_02239368(int);
 extern "C" int func_ov031_02239724(void);
 extern "C" int func_020d559c(int arg0, unsigned int arg1);
@@ -34,7 +34,7 @@ extern "C" int func_020d559c(int arg0, unsigned int arg1);
 extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
     unsigned short var0 = 1 << arg0->unknown_10_;
     if (arg0->unknown_2_) {
-        func_ov031_022393e4(arg0->unknown_2_);
+        SetWirelessError_ov031_022393e4(arg0->unknown_2_);
         func_ov031_02239368(9);
         return;
     }
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov031_022395b4(Struct_ov031_022395b4_2* arg0) {
         if (data_ov031_02290d18.unknown_4_->unknown_4c_ && data_ov031_02290d18.unknown_4_->unknown_4c_(arg0) == 0) {
             int var2 = func_020d559c(0, arg0->unknown_10_);
             if (var2 == 2) return;
-            func_ov031_022393e4(var2);
+            SetWirelessError_ov031_022393e4(var2);
             func_ov031_02239368(9);
             return;
         }

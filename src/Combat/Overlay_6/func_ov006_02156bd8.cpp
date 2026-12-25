@@ -115,7 +115,7 @@ struct Struct_ov003_021594c4 {
     char unknown_1e_[2];
 };
 
-extern "C" void func_ov023_021dcd90(Struct_ov006_02154614_2* arg0, unsigned char arg1);
+extern "C" void SetItemInfoPanelShown_ov023_021dcd90(Struct_ov006_02154614_2* panel, unsigned char isShown);
 
 extern char gAlchemyEmblemBGPath_ov006_021601b6[];
 extern char gAlchemyPotRoomBGPath_ov006_021601cc[];
@@ -130,7 +130,7 @@ extern "C" ARM void LoadKrakPotMainScreenBG_ov006_02156bd8(Struct_ov006_02154614
             krakPotMainScreen->bgLoadTaskId_ad8_ = backgroundLoader->QueueLoadFile(gAlchemyEmblemBGPath_ov006_021601b6, 0);
         else
             krakPotMainScreen->bgLoadTaskId_ad8_ = backgroundLoader->QueueLoadFile(gAlchemyPotRoomBGPath_ov006_021601cc, 0);
-        func_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 0);
+        SetItemInfoPanelShown_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 0);
         krakPotMainScreen->bgLoadStep_adf_++;
     } else if (krakPotMainScreen->bgLoadStep_adf_ == 1) {
         if (backgroundLoader->GetTaskStatus(krakPotMainScreen->bgLoadTaskId_ad8_)) {

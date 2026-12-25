@@ -12,7 +12,7 @@ extern Struct_ov031_0222e224* gAddressEntryPage_ov031_02290c98;
 
 extern "C" void func_ov031_022366d8(unsigned char* arg0, unsigned char* arg1);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
-extern "C" int func_ov031_0221b258(unsigned char* arg0);
+extern "C" int IsUsableIPAddress_ov031_0221b258(unsigned char* ipAddress);
 
 // USA: func_ov031_0222e224
 extern "C" ARM int func_ov031_0222e224(void) {
@@ -68,5 +68,5 @@ extern "C" ARM int func_ov031_0222e224(void) {
         return 1;
     }
 
-    return func_ov031_0221b258(var2) != 0;
+    return IsUsableIPAddress_ov031_0221b258(var2) != 0;
 }

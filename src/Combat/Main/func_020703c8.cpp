@@ -26,8 +26,8 @@ struct Struct_0206dec8;
 extern "C" void func_0206dee8(Struct_0206dee8* arg0, unsigned char arg1, unsigned char* arg2, unsigned char* arg3, unsigned char* arg4);
 extern "C" void func_0206dec8(Struct_0206dec8* arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3, unsigned char arg4);
 
-extern "C" void func_0206e080(char* arg0, int arg1);
-extern "C" void func_0206e0d0(char* arg0, int arg1);
+extern "C" void ClearStoryChapterFlags_0206e080(char* flagManager, int storyRecordIndex);
+extern "C" void ClearStoryStepFlags_0206e0d0(char* flagManager, int storyRecordIndex);
 extern "C" void func_0206ebf4(char* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void func_0206df14(unsigned char* arg0);
@@ -46,10 +46,10 @@ extern "C" ARM void AdvanceStoryRecord_020703c8(int storyRecordIndex, int chapte
         return;
     }
     if (currentChapter != chapter) {
-        func_0206e080((char*)flagManager, storyRecordIndex);
+        ClearStoryChapterFlags_0206e080((char*)flagManager, storyRecordIndex);
         func_0206ebf4(talkCounts);
     } else if (currentStep != step) {
-        func_0206e0d0((char*)flagManager, storyRecordIndex);
+        ClearStoryStepFlags_0206e0d0((char*)flagManager, storyRecordIndex);
         func_0206ebf4(talkCounts);
     }
     func_0206dec8((Struct_0206dec8*)flagManager, storyRecordIndex, chapter, step, subStep);

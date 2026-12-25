@@ -7,8 +7,8 @@
 
 extern "C" void *func_0202ae18(void);
 extern "C" void func_ov002_02153e90(void *arg0);
-extern "C" int func_ov002_02154a6c(void *arg0, int arg1, int arg2);
-extern "C" int func_ov002_02154b94(void *arg0, int arg1);
+extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex);
+extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
 extern "C" short ApplySeed_02084a64(void *memberData, int actionId);
 extern "C" void CalculatePartyMemberStats_02083e28(void *memberData, int outStats);
@@ -56,11 +56,11 @@ extern "C" ARM int func_ov002_021546c8(void *arg0, struct Struct_ov002_021546c8_
     for (var4 = 0; var4 < arg1->unknown_3_; var4++) {
         struct Struct_ov002_021546c8 *var5 = &var3[var4];
         int var6                  = arg1->unknown_4_[var4];
-        if (!func_ov002_02154a6c(arg0, var6, arg1->unknown_2_)) {
+        if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var6, arg1->unknown_2_)) {
             var5->unknown_0_ = 1;
             continue;
         }
-        if (func_ov002_02154b94(arg0, var6)) {
+        if (IsPartyMemberInBattle_ov002_02154b94(arg0, var6)) {
             var5->unknown_0_ = 2;
             continue;
         }

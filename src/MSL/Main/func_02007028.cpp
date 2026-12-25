@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" double func_02008f3c(double arg0);
+extern "C" double GetAbsoluteValue_02008f3c(double value);
 extern "C" int func_02007a10(double*, double*, int, int, int, const int*);
 
 extern const int gHalfPiMultipleHighWords_020e6aec[];
@@ -56,7 +56,7 @@ extern "C" ARM int func_02007028(double arg0, double* arg1) {
         }
     }
     if (var11 <= 0x413921fb) {
-        var2 = func_02008f3c(arg0);
+        var2 = GetAbsoluteValue_02008f3c(arg0);
         var10 = (int)(var2 * invpio2 + half);
         var4 = (double)var10;
         var3 = var2 - var4 * pio2_1;

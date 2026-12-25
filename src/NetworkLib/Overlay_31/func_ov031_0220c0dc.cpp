@@ -9,7 +9,7 @@ extern "C" unsigned long long func_ov031_0220c0ac(unsigned short* arg0);
 extern "C" unsigned long long func_ov031_0220c0c0(unsigned short* arg0);
 extern "C" void func_ov031_0220bee4(unsigned short* arg0, unsigned short* arg1, int arg2, int arg3);
 extern "C" int func_ov031_0220bdcc(unsigned short* arg0, unsigned short* arg1, int arg2);
-extern "C" void func_ov031_0220bcbc(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3);
+extern "C" void SubtractBigNumbers_ov031_0220bcbc(unsigned short* difference, unsigned short* minuend, unsigned short* subtrahend, int wordCount);
 
 // USA: DivideBigNumber_ov031_0220c0dc
 extern "C" ARM void DivideBigNumber_ov031_0220c0dc(unsigned short* quotient, unsigned short* dividend,
@@ -48,7 +48,7 @@ extern "C" ARM void DivideBigNumber_ov031_0220c0dc(unsigned short* quotient, uns
                         if (func_ov031_0220bdcc(remainderWords, workWords, wordCount) >= 0) break;
                         quotientWord--;
                     }
-                    func_ov031_0220bcbc(remainderWords, remainderWords, workWords, wordCount);
+                    SubtractBigNumbers_ov031_0220bcbc(remainderWords, remainderWords, workWords, wordCount);
                     *quotientWords = quotientWord;
                     wordOffset++;
                 } while (wordOffset < wordCount);

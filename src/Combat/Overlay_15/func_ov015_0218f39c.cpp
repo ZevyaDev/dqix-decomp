@@ -10,14 +10,14 @@ struct Struct_ov015_0218f39c {
 	struct Struct_0200fd90* pModelObjects_24_;
 };
 
-// USA: func_ov015_0218f39c
-extern "C" ARM void* func_ov015_0218f39c(struct Struct_ov015_0218f39c* arg0, const char* arg1) {
-	unsigned char var0 = arg0->modelType_1c_;
-	switch (var0) {
+// USA: GetViewerAnimationRecord_ov015_0218f39c
+extern "C" ARM void* GetViewerAnimationRecord_ov015_0218f39c(struct Struct_ov015_0218f39c* model, const char* animationName) {
+	unsigned char modelType = model->modelType_1c_;
+	switch (modelType) {
 	case 0:
 	case 1:
-		return ((Object3D*)arg0->pModelObjects_24_)->GetLoadedAnimationRecord(arg1);
+		return ((Object3D*)model->pModelObjects_24_)->GetLoadedAnimationRecord(animationName);
 	default:
-		return ((Object3D*)arg0->pModelObjects_24_)->GetLoadedAnimationRecord(arg1);
+		return ((Object3D*)model->pModelObjects_24_)->GetLoadedAnimationRecord(animationName);
 	}
 }

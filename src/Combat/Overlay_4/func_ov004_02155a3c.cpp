@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov004_0215513c(void* arg0, short* arg1, short* arg2, short* arg3);
+extern "C" int GetItemListCursorCategory_ov004_0215513c(void* menu, short* categoryGroup, short* category, short* subcategory);
 extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsigned short stringId, int colorIndex);
 extern unsigned char* gItemListCompletion_ov004_021707c4;
 extern unsigned short data_ov004_0216fadc[];
@@ -33,7 +33,7 @@ public:
 // USA: func_ov004_02155a3c
 extern "C" ARM int func_ov004_02155a3c(void* arg0) {
     short var0, var1, var2;
-    func_ov004_0215513c(arg0, &var0, &var1, &var2);
+    GetItemListCursorCategory_ov004_0215513c(arg0, &var0, &var1, &var2);
 
     unsigned short var3 = 7;
     if (var0 != 0 && var1 >= 0) {
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov004_02155a3c(void* arg0) {
     Struct_ov004_02155a3c* var7 = (Struct_ov004_02155a3c*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);
     if (var7) {
         short var8, var9, var10;
-        func_ov004_0215513c(arg0, &var10, &var9, &var8);
+        GetItemListCursorCategory_ov004_0215513c(arg0, &var10, &var9, &var8);
 
         void* var11 = var7->inline_ov004_02155a3c_42();
         if (var11) {

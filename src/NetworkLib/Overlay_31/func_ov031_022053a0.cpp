@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_02203164(int arg0);
+extern "C" void SetContextConnection_ov031_02203164(int connection);
 extern "C" void func_ov031_02203270(void* arg0);
-extern "C" void func_ov031_0220321c(void);
-extern "C" void func_ov031_02203190(void);
+extern "C" void ActivateConnection_ov031_0220321c(void);
+extern "C" void SetConnectionToUDP_ov031_02203190(void);
 extern "C" void func_ov031_02203288(int arg0);
 extern "C" void func_ov031_0220603c(void);
 
@@ -24,7 +24,7 @@ struct Struct_ov031_022053a0_2 {
 // USA: func_ov031_022053a0
 extern "C" ARM int func_ov031_022053a0(Struct_ov031_022053a0_2* arg0) {
     Struct_ov031_022053a0* var0 = arg0->unknown_4_;
-    func_ov031_02203164((int)var0);
+    SetContextConnection_ov031_02203164((int)var0);
     signed char var1 = var0->unknown_73_;
     int var2 = var0->unknown_68_;
 
@@ -32,15 +32,15 @@ extern "C" ARM int func_ov031_022053a0(Struct_ov031_022053a0_2* arg0) {
     case 0:
     case 4:
         func_ov031_02203270((void*)(var2 + 0x20));
-        func_ov031_0220321c();
+        ActivateConnection_ov031_0220321c();
         break;
     case 1:
-        func_ov031_0220321c();
-        func_ov031_02203190();
+        ActivateConnection_ov031_0220321c();
+        SetConnectionToUDP_ov031_02203190();
         func_ov031_02203288((int)func_ov031_0220603c);
         break;
     case 2:
-        func_ov031_02203190();
+        SetConnectionToUDP_ov031_02203190();
         break;
     default:
         break;

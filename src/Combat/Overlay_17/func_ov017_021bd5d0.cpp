@@ -35,7 +35,7 @@ extern "C" ARM void func_ov017_021bd5d0(void) {
 
     if (var4->inline_ov017_021bd5d0() & 1) {
         if (IsLocalWirelessOn_0202b7d8((int*)var1) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1) == 0) {
-            func_02053fe4(var2, 1, 0);
+            RevivePartyMemberFromCoffin_02053fe4(var2, 1, 0);
             ClearStatusFlags_02048418((unsigned char*)var2, 1);
 
             var4 = var2->unknown_ac_.unknown_84_;
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov017_021bd5d0(void) {
             SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)var2, 0);
             var2->unknown_ac_.unknown_b2_ = 0;
         } else if (IsLocalWirelessOn_0202b7d8((int*)var1) == 0) {
-            func_02053fe4(var2, 1, 0);
+            RevivePartyMemberFromCoffin_02053fe4(var2, 1, 0);
             ClearStatusFlags_02048418((unsigned char*)var2, 1);
             SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)var2, 0);
             var2->unknown_ac_.unknown_b2_ = 0;

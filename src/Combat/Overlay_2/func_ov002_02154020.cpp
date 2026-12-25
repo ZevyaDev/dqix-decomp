@@ -10,13 +10,13 @@ struct Party_02048150;
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int *func_0202ae18();
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
-extern "C" int func_ov002_02154b94(void *arg0, int arg1);
+extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
 extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
 extern "C" void *FindActionDamageData_02079ee0(void *actionTables, int damageId);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void func_ov002_02153e90(char *arg0);
-extern "C" int func_ov002_02154a6c(char *arg0, int arg1, int arg2);
-extern "C" int func_ov002_021538e4(char *arg0, char *arg1, void *arg2, int arg3);
+extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(char *arg0, int targetIndex, int casterIndex);
+extern "C" int RollFieldRestoreAmount_ov002_021538e4(char *actionContext, char *actionData, void *damageData, int casterIndex);
 extern "C" int RestorePartyMemberHP_ov002_021548c4(char *actionContext, int memberIndex, int amount, unsigned char *outResult);
 extern "C" int func_ov002_021549c8(char *arg0, int arg1, int arg2, unsigned char *arg3);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -42,18 +42,18 @@ extern "C" ARM int func_ov002_02154020(char *arg0, char *arg1, char *arg2) {
             var7[4] = 1;
             var8[4] = 1;
         }
-        if (!func_ov002_02154a6c(arg0, var9, *(signed char *) (arg1 + 2))) {
+        if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var9, *(signed char *) (arg1 + 2))) {
             var7[0] = 1;
             continue;
         }
-        if (func_ov002_02154b94(arg0, var9)) {
+        if (IsPartyMemberInBattle_ov002_02154b94(arg0, var9)) {
             var7[0] = 2;
             continue;
         }
         if (!HasPartyMemberHP_ov002_02154a34(arg0, var9)) continue;
         void *var10 = FindActionDamageData_02079ee0(*(void **) arg0, (*(unsigned int *) (arg2 + 8) << 10) >> 24);
         if (var10 == 0) continue;
-        int var11 = func_ov002_021538e4(arg0, arg2, var10, *(signed char *) (arg1 + 2));
+        int var11 = RollFieldRestoreAmount_ov002_021538e4(arg0, arg2, var10, *(signed char *) (arg1 + 2));
         if (var7[4]) {
             *(short *) (var7 + 2) = var11;
             var7[0]               = 3;

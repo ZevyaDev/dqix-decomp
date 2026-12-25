@@ -9,17 +9,17 @@ enum { Enum_ov000_0217538c_7452 = 0x1f54 };
 enum { Enum_ov000_0217538c_7452 = 0x1d1c };
 #endif
 
-// USA: func_ov000_0217538c
-extern "C" ARM int func_ov000_0217538c(void* arg0) {
-    char* var0 = (char*)arg0;
-    int var1 = -1;
-    int var2 = 0;
-    for (int var3 = 0; var3 < data_ov000_02184288.listedEnemyCount_4_; var3++) {
-        int var4 = *(int*)(var0 + var3 * 4 + Enum_ov000_0217538c_7452);
-        if (var1 != var4) {
-            var1 = var4;
-            var2++;
+// USA: CountListedEnemyGroups_ov000_0217538c
+extern "C" ARM int CountListedEnemyGroups_ov000_0217538c(void* battleUI) {
+    char* battleUIBytes = (char*)battleUI;
+    int previousGroupIndex = -1;
+    int groupCount = 0;
+    for (int i = 0; i < data_ov000_02184288.listedEnemyCount_4_; i++) {
+        int groupIndex = *(int*)(battleUIBytes + i * 4 + Enum_ov000_0217538c_7452);
+        if (previousGroupIndex != groupIndex) {
+            previousGroupIndex = groupIndex;
+            groupCount++;
         }
     }
-    return var2;
+    return groupCount;
 }

@@ -9,7 +9,7 @@ enum { Enum_ov003_02165bd8_1116 = 0x45c };
 enum { Enum_ov003_02165bd8_1183 = 0x49f };
 #endif
 
-extern "C" void func_ov003_02160c58(unsigned char* arg0, short* arg1, short* arg2);
+extern "C" void GetPattyMemberLimit_ov003_02160c58(unsigned char* pattyMenu, short* outPattyMemberLimit, short* outFreeSlotCount);
 extern "C" void* GetParty_02010828(GameState*);
 
 extern "C" void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(unsigned char* pattyMenu);
@@ -17,7 +17,7 @@ extern "C" void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(unsigned char
 // USA: func_ov003_02165bd8
 extern "C" ARM void func_ov003_02165bd8(unsigned char* arg0) {
     short var0, var1;
-    func_ov003_02160c58(arg0, &var0, &var1);
+    GetPattyMemberLimit_ov003_02160c58(arg0, &var0, &var1);
 
     unsigned char var2 = *((unsigned char*)GetParty_02010828(GameState::GetInstance()) + 0xf7c);
     var1 = var1 - (var2 - 1);

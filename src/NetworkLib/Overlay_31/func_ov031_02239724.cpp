@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov031_02239368(int arg0);
-extern "C" ARM void func_ov031_022393e4(int arg0);
+extern "C" ARM void SetWirelessError_ov031_022393e4(int errorCode);
 extern "C" ARM int func_020d5898(int arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned short arg5);
 extern "C" void func_ov031_022397bc(void);
 
@@ -22,6 +22,6 @@ extern "C" ARM int func_ov031_02239724(void) {
 	if (var3 == 2) {
 		return 1;
 	}
-	func_ov031_022393e4(var3);
+	SetWirelessError_ov031_022393e4(var3);
 	return 0;
 }

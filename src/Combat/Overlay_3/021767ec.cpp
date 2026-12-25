@@ -30,7 +30,7 @@ extern "C" void SetMenuLayoutWindowPageArrows_02081130(void* menuLayout, int win
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" unsigned int func_ov003_02175898(char* arg0, void* arg1);
+extern "C" unsigned int GetShopItemPrice_ov003_02175898(char* shop, void* item);
 
 extern "C" void func_0208077c(void* arg0, int arg1, short arg2);
 extern "C" int ShowMenuLayoutText_02080b40(void* menuLayout, int textId);
@@ -81,7 +81,7 @@ extern "C" ARM int ShowShopItemList_ov003_021767ec(char* shop) {
             struct ItemData_0201099c_9* item = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(shop + Enum_ov003_021767ec_2164), itemId);
             if (item != NULL) {
                 name = *(unsigned int*)((char*)item + 4);
-                price = func_ov003_02175898(shop, item);
+                price = GetShopItemPrice_ov003_02175898(shop, item);
                 func_0208077c(menuLayout, nameTextId, Enum_ov003_021767ec_13);
                 ShowMenuLayoutText_02080b40(menuLayout, nameTextId);
                 ShowMenuLayoutText_02080b40(menuLayout, priceTextId);

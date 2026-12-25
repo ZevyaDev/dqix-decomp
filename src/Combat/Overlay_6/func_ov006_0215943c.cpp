@@ -43,7 +43,7 @@ extern "C" void func_ov006_021573c8(void* arg0);
 extern "C" unsigned short func_ov006_021591ec(Struct_ov006_021591ec* arg0);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60* menu);
-extern "C" void func_ov006_0215f740(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void ShowCursorIngredientInfo_ov006_0215f740(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov006_0215943c(KrakPotMenu_ov006_02157a60* arg0) {
         arg0->unknown_364_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->unknown_14_, arg0->activeWindowId_36e_);
     arg0->unknown_14_->cursorTextId_36_ = arg0->unknown_364_;
     DrawIngredientListPage_ov006_0215f4dc(arg0);
-    func_ov006_0215f740(arg0);
+    ShowCursorIngredientInfo_ov006_0215f740(arg0);
     ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);
     arg0->pCursorTextId_44_ = 0;
     SetMenuLayoutWindowCursorMark_02081ea4(arg0->unknown_14_, arg0->activeWindowId_36e_, 0);

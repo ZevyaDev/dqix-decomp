@@ -11,7 +11,7 @@ struct ScriptValue_ov011_02184c30;
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 
 struct Struct_ov011_02184c4c;
-extern "C" float func_ov011_02184c4c(struct Struct_ov011_02184c4c* arg0);
+extern "C" float GetScriptValueAsFloat_ov011_02184c4c(struct Struct_ov011_02184c4c* value);
 
 extern "C" ARM void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
@@ -33,10 +33,10 @@ extern "C" ARM int func_ov011_0218598c(char* arg0) {
     int var2 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(arg0 + 0x10));
     int var3 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(arg0 + 0x18));
     int var4 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(arg0 + 0x20));
-    int var5 = (int)func_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x28));
-    int var6 = (int)func_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x30));
-    int var7 = (int)func_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x38));
-    int var8 = (int)func_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x40));
+    int var5 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x28));
+    int var6 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x30));
+    int var7 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x38));
+    int var8 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x40));
 
     void* var9 = GetCurrentMenu_ov017_021b2164();
     void* var10 = func_ov011_021845f8(var9, var1);

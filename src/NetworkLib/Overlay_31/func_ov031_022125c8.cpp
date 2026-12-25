@@ -7,9 +7,9 @@
 
 
 extern "C" void* func_ov031_02211b54(void* arg0, void* arg1);
-extern "C" void func_ov031_02211b08(int arg0, int arg1);
+extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 extern "C" void func_020c9be0(void* arg0);
-extern "C" void* func_ov031_02211b98(void* arg0, void* arg1, int arg2);
+extern "C" void* FreeNetworkMemory_ov031_02211b98(void* allocationLabel, void* block, int arg2);
 extern "C" int func_ov031_022167c8(void* arg0, void* arg1);
 struct Struct_ov031_022125c8 {
     char unknown_0_[0x1c14];
@@ -28,13 +28,13 @@ extern "C" ARM int func_ov031_022125c8() {
     if (gAccountRequestWork_ov031_0224e5bc != NULL) func_020c9be0(gAccountRequestWork_ov031_0224e5bc);
     gAccountRequestWork_ov031_0224e5bc = (Struct_ov031_022125c8*)func_ov031_02211b54((void*)4, (void*)0x1e20);
     if (gAccountRequestWork_ov031_0224e5bc == NULL) {
-        func_ov031_02211b08(9, 0xffffb17c);
+        SetNetworkError_ov031_02211b08(9, 0xffffb17c);
         return 0;
     }
     VectorizedMemset(gAccountRequestWork_ov031_0224e5bc, 0, 0x1e20);
     VectorizedInvertedMemcpy(data_ov031_02249a88, gAccountRequestWork_ov031_0224e5bc->unknown_1c48_, 9);
     gAccountRequestWork_ov031_0224e5bc->unknown_1c54_ = func_ov031_02211b54;
-    gAccountRequestWork_ov031_0224e5bc->unknown_1c58_ = func_ov031_02211b98;
+    gAccountRequestWork_ov031_0224e5bc->unknown_1c58_ = FreeNetworkMemory_ov031_02211b98;
     func_ov031_022167c8(gAccountRequestWork_ov031_0224e5bc->unknown_1c14_, gAccountRequestWork_ov031_0224e5bc);
     return 1;
 }

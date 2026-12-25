@@ -131,7 +131,7 @@ extern "C" void func_02071ffc(Struct_02071ffc_4* arg0, int arg1, int arg2, int a
 extern "C" void func_ov006_02158cac(void* arg0);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void func_ov006_0215745c(short arg0, signed char* arg1, signed char* arg2);
-extern "C" void func_ov006_02158c28(Struct_ov006_02158c28* arg0);
+extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
 
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -261,6 +261,6 @@ extern "C" ARM void UpdateKrakPotBrowsingCategoryChoice_ov006_0215b1a0(KrakPotMe
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, menu->activeWindowId_36e_);
             menu->step_390_ = 0;
         }
-        func_ov006_02158c28((Struct_ov006_02158c28*)menu);
+        CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
     }
 }

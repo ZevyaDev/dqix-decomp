@@ -50,7 +50,7 @@ extern "C" ARM void func_0208f048(unsigned char* arg0) {
         var4++;
         var3--;
     }
-    func_ov017_021d38f8(0, 0, (var6->unknown_18c_.word_0_ << 7) >> 24, 0x63, &var6->unknown_18c_);
+    SendFieldItemSpotAction_ov017_021d38f8(0, 0, (var6->unknown_18c_.word_0_ << 7) >> 24, 0x63, &var6->unknown_18c_);
 
     if (var4 > 0) {
         var4 = 0;
@@ -63,5 +63,5 @@ extern "C" ARM void func_0208f048(unsigned char* arg0) {
         var2--;
         var4++;
     }
-    func_ov017_021d38f8(0, 0, (var6->unknown_188_.word_0_ << 7) >> 24, 0x62, &var6->unknown_188_);
+    SendFieldItemSpotAction_ov017_021d38f8(0, 0, (var6->unknown_188_.word_0_ << 7) >> 24, 0x62, &var6->unknown_188_);
 }

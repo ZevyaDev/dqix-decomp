@@ -95,7 +95,7 @@ struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 extern "C" void InitTextWindow_0204c684(void*);
 struct Struct_02097054_5;
-extern "C" int func_02097224(Struct_02097054_5*, int);
+extern "C" int FindMonsterInfo_02097224(Struct_02097054_5*, int);
 extern "C" void SetLayoutGroupNumber_ov023_021e24b0(void*, int, int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void*, int, int, unsigned char, unsigned char);
 struct Struct_0201099c_3;
@@ -135,7 +135,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                 var5.characterAdvance_b4_ = 0xa;
                 var5.lineHeight_b6_ = 0xb;
                 var5.pCharacterData_8_ = var13 + 0x10;
-                func_02097224((Struct_02097054_5*)((char*)arg0 + 0xc), arg0->pMonsterListItem_48_->monsterId_c_);
+                FindMonsterInfo_02097224((Struct_02097054_5*)((char*)arg0 + 0xc), arg0->pMonsterListItem_48_->monsterId_c_);
                 void* var18;
                 void* var19;
                 struct Struct_ov014_02185c90_2* var20;

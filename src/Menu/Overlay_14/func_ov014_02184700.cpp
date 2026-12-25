@@ -26,7 +26,7 @@ struct Struct_ov014_02184700_3 {
 typedef void (Struct_ov014_02184700_3::*Type_02000c9c_9)();
 extern "C" {
 void func_ov014_02185c48(void*);
-void* func_02097224(void*, short);
+void* FindMonsterInfo_02097224(void*, short);
 extern void* data_ov014_02189800[4];
 extern Type_02000c9c_9 gNullMemberFunctionPointer_020e6d5c;
 extern Type_02000c9c_9 data_ov014_021895a0[];
@@ -41,7 +41,7 @@ extern "C" ARM void UpdateMonsterPage_ov014_02184700(Struct_ov014_02184700_3* mo
         monsterPage->pModelObject_40_->AdvanceEffects();
         int defaultFacing = 0;
         if (monsterPage->pMonsterListItem_48_) {
-            Struct_ov014_02184700_2* monsterInfo = (Struct_ov014_02184700_2*)func_02097224(monsterPage->monsterInfoTable_c_, monsterPage->pMonsterListItem_48_->monsterId_c_);
+            Struct_ov014_02184700_2* monsterInfo = (Struct_ov014_02184700_2*)FindMonsterInfo_02097224(monsterPage->monsterInfoTable_c_, monsterPage->pMonsterListItem_48_->monsterId_c_);
             if (monsterInfo) defaultFacing = (int)(4096.0f * monsterInfo->facingAngle_1c_);
         }
         Object3D* modelObject = monsterPage->pModelObject_40_;

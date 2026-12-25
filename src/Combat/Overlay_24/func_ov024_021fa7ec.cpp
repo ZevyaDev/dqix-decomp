@@ -165,7 +165,7 @@ extern "C" float func_020748d0(int arg0);
 extern "C" float func_020748a8(int arg0);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
-extern "C" int func_ov024_021e67b0(GameObject*);
+extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 extern "C" int func_020851d8(unsigned char* arg0);
 extern "C" int func_02085128(unsigned char* arg0);
 
@@ -358,7 +358,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
     if (action->flags_10_ & 0x10) {
         if (enemy->pCurrentStats_138_->stance_21_ <= 3) {
             damageMultiplier = damageMultiplier * GetStanceDamageMultiplier_02074938((signed char)enemy->pCurrentStats_138_->stance_21_);
-        } else if (func_ov024_021e67b0((GameObject*)enemy)) {
+        } else if (HasPincushion_ov024_021e67b0((GameObject*)enemy)) {
             damageMultiplier = damageMultiplier * GetStanceDamageMultiplier_02074938(1);
         }
     }

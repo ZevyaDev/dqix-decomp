@@ -182,7 +182,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
 extern "C" int func_ov000_02163524(void* arg0);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" unsigned char func_ov025_021dcc64(void* arg0);
+extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" void func_ov025_021dcc70(char* arg0, char* arg1);
 extern "C" void func_ov025_021dcde8(unsigned char* arg0, struct Struct_ov025_021d8c30_11* arg1);
@@ -204,7 +204,7 @@ extern "C" void func_0205ec20(void* arg0, void* arg1, int arg2);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" int func_ov025_021ed444(char* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
-extern "C" int func_ov025_021ed380(char* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
+extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2* params);
 extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* params);
@@ -214,7 +214,7 @@ extern "C" int HasActionResultFlag_ov000_0215fd90(void* result, int flagIndex);
 extern "C" void func_02032fd0(Struct_02032fd0* arg0, short arg1, unsigned short arg2);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" void* func_ov025_021dafd0(char* arg0, int arg1);
+extern "C" void* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(void* panel);
 extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
 extern "C" void func_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, int, int);
@@ -357,7 +357,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
     int isMPDamage;
 
     if (isReplay == 0) {
-        if (func_ov025_021dcc64(battleScene) != 0) {
+        if (GetRedirectStep_ov025_021dcc64(battleScene) != 0) {
             ActionTarget_ov000_021600f8* deferredTarget = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, entryIndex);
             struct Struct_ov025_021d8c30_9 deferredCall;
             if (deferredTarget) {
@@ -639,10 +639,10 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                             break;
                         }
                     }
-                    func_ov025_021ed380((char*)(battleScene + Enum_ov025_021d8c30_2192), action->secondCriticalHitMessageId_24_, -1, 0, 0, reflectingCombatantIndex, 0);
+                    QueueBattleMessage_ov025_021ed380((char*)(battleScene + Enum_ov025_021d8c30_2192), action->secondCriticalHitMessageId_24_, -1, 0, 0, reflectingCombatantIndex, 0);
                 }
             } else {
-                func_ov025_021ed380((char*)(battleScene + Enum_ov025_021d8c30_2192), action->secondCriticalHitMessageId_24_, -1, 0, 0, -1, 0);
+                QueueBattleMessage_ov025_021ed380((char*)(battleScene + Enum_ov025_021d8c30_2192), action->secondCriticalHitMessageId_24_, -1, 0, 0, -1, 0);
                 action->secondCriticalHitMessageId_24_ = 0;
             }
         }
@@ -747,7 +747,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
     void* battleUI = 0;
     void* panel = 0;
     if (currentBattleScene) battleUI = GetBattleUI_ov000_02160f08(currentBattleScene);
-    if (battleUI) panel = func_ov025_021dafd0((char*)battleUI, combatantIndex);
+    if (battleUI) panel = FindPartyMemberPanel_ov025_021dafd0((char*)battleUI, combatantIndex);
     if (HasActionResultFlag_ov000_0215fd90(result, 0x2d) && panel) {
         *(unsigned int*)((unsigned char*)panel + 0x28) &= ~0x100;
         SendPartyMemberPanelStats_ov000_0217616c(panel);
@@ -1094,7 +1094,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
     }
 
     if (inline_ov000_02169850(combatantIndex)) {
-        unsigned char* resultPanel = (unsigned char*)func_ov025_021dafd0((char*)(battleScene + Enum_ov025_021d8c30_14176), combatantIndex);
+        unsigned char* resultPanel = (unsigned char*)FindPartyMemberPanel_ov025_021dafd0((char*)(battleScene + Enum_ov025_021d8c30_14176), combatantIndex);
         if (resultPanel) {
             if (listOrder != 1 || entryKind == 0) {
                 if (action->actionId_0_ != 0x3af && action->actionId_0_ != 0x39a && action->actionId_0_ != 0x3a0) {

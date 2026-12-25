@@ -2,7 +2,7 @@
 
 extern char data_020fdccc;
 
-// USA: func_02026f20
-extern "C" ARM void func_02026f20(int arg0, int arg1) {
-    (&data_020fdccc)[arg1 << 5] = 1;
+// USA: MarkPartyMemberStatsChanged_02026f20
+extern "C" ARM void MarkPartyMemberStatsChanged_02026f20(int subScreenDisplay, int memberIndex) {
+    (&data_020fdccc)[memberIndex << 5] = 1;
 }

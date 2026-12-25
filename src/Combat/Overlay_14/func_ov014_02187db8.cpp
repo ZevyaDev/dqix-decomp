@@ -80,10 +80,10 @@ extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2*);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsDefeatedMonsterListCancelPressed_ov014_02186ff0(char*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" short func_ov014_021874f8(Struct_ov014_02186bc8_3*);
+extern "C" short CountDefeatedMonsterListItems_ov014_021874f8(Struct_ov014_02186bc8_3*);
 
 extern "C" {
-Struct_ov014_02184f78* func_020974b0(Struct_020974b0* arg0, int arg1, int, bool arg3, int, short* arg5);
+Struct_ov014_02184f78* FilterAndSortMonsterList_020974b0(Struct_020974b0* monsterList, int family, int, bool isSortedByName, int, short* outItemCount);
 void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov014_02186bc8* defeatedMonsterList);
 void OpenMenuLayoutWindow_020813ec(Struct_ov000_0217ab8c* menuLayout, short windowId);
 bool func_ov014_02186f10(Struct_ov014_02186bc8* arg0);
@@ -104,7 +104,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
             OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
             arg0->family_17d_ = arg0->unknown_174_ - 0xb;
             short var0 = 0;
-            arg0->pFirstListItem_b8_ = func_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var0);
+            arg0->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var0);
             arg0->pPageFirstItem_bc_ = arg0->pFirstListItem_b8_;
             OpenDefeatedMonsterListHeaderWindow_ov014_02188330(arg0);
             arg0->stateStep_17b_++;
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
         if (arg0->cursorResult_160_ != 0 || arg0->previousCursorTextId_178_ != *arg0->pCursorTextId_d0_)
         {
             short var1 = 0;
-            arg0->pFirstListItem_b8_ = func_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var1);
+            arg0->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var1);
             arg0->pPageFirstItem_bc_ = arg0->pFirstListItem_b8_;
             OpenDefeatedMonsterListHeaderWindow_ov014_02188330(arg0);
         }
@@ -125,7 +125,7 @@ extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
         {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->keyRepeat_14c_);
-            if (func_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) != 0)
+            if (CountDefeatedMonsterListItems_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) != 0)
             {
                 CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
                 arg0->pCursorTextId_d0_ = NULL;

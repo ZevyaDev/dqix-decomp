@@ -51,7 +51,7 @@ extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void func_ov031_02230778();
 extern "C" void func_ov031_02230cd8();
 extern "C" void func_ov031_0222f9ec();
-extern "C" void func_ov031_022307fc();
+extern "C" void ShowConnectionSettingsCursor_ov031_022307fc();
 extern "C" void func_ov031_0222ee70();
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 
@@ -91,6 +91,6 @@ extern "C" ARM void OpenConnectionSettingsPage_ov031_0222ea24() {
     gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pScrollTask_3c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_02230778, 0, 0x6e);
     gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pButtonPressTask_0_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02230cd8, 0, 0x78);
     func_ov031_0222f9ec();
-    func_ov031_022307fc();
+    ShowConnectionSettingsCursor_ov031_022307fc();
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222ee70);
 }

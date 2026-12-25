@@ -17,9 +17,9 @@ extern "C" void ResetEffectSlot_02059cc8(unsigned char* slot);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
 struct Struct_02057334_2;
-extern "C" int func_02057854(struct Struct_02057334_2* arg0);
+extern "C" int HasBeffEmitterFinished_02057854(struct Struct_02057334_2* emitter);
 
-extern "C" int func_02055774(int* arg0);
+extern "C" int UpdateEffectParticles_02055774(int* effect);
 
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -142,11 +142,11 @@ extern "C" ARM void func_02059cfc(unsigned char* arg0, int arg1, int arg2) {
         if (var1->GetGameObjectByIndex(arg2) == 0) {
             return;
         }
-        if (func_02057854(var0->unknown_4_) == 1) {
+        if (HasBeffEmitterFinished_02057854(var0->unknown_4_) == 1) {
             ClearGameObjectByIndex_0200fd48(var1, arg2);
             ResetEffectSlot_02059cc8(arg0);
         } else {
-            func_02055774((int*)arg0);
+            UpdateEffectParticles_02055774((int*)arg0);
         }
     }
 }

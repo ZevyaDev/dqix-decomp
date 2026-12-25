@@ -7,8 +7,8 @@ struct Struct_020794f8 {
     short targetFacing_ae_;
 };
 
-extern "C" void func_ov017_021c95ec(int arg0, int arg1, int arg2, int arg3, int arg4,
-                                    Vector3fix arg5, int arg6, int arg7, int arg8);
+extern "C" void SendFieldMonsterState_ov017_021c95ec(int zoneId, int slotIndex, int monsterId, int state, int targetObjectIndex,
+                                    Vector3fix position, int targetFacing, int hasReachedOrLostTarget, int isStoppedByWall);
 
 // USA: func_020794f8
 extern "C" ARM void func_020794f8(struct Struct_020794f8* arg0, int arg1, int arg2) {
@@ -21,5 +21,5 @@ extern "C" ARM void func_020794f8(struct Struct_020794f8* arg0, int arg1, int ar
     if (var1 < 0 || var1 >= 12) {
         return;
     }
-    func_ov017_021c95ec(var0, var1, var2, 1, -1, var3, var4, arg1, arg2);
+    SendFieldMonsterState_ov017_021c95ec(var0, var1, var2, 1, -1, var3, var4, arg1, arg2);
 }

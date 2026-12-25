@@ -294,14 +294,14 @@ extern "C" int func_ov023_021f6f10(Struct_ov004_0215f0c0_5* arg0);
 extern "C" int GetFontForFontSize_02042190(int fontSize);
 extern "C" int func_020420e8(void* arg0, int arg1);
 extern "C" int func_ov004_0215e460(void);
-extern "C" void func_ov004_0215e49c(void*, int, int);
+extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(Struct_ov004_0215f0c0_5* object);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" void* func_ov004_0215e4c0(void* arg0, int arg1);
+extern "C" void* FindMenuWindow_ov004_0215e4c0(void* menu, int id);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 
 extern int gVocationLevelXOffsetsByLanguage_ov004_0216fe04[];
@@ -503,9 +503,9 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
     }
 
     if (func_ov004_0215e460() != 0) {
-        func_ov004_0215e49c(menu, 0x7c, 0x201);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x7c, 0x201);
     } else {
-        func_ov004_0215e49c(menu, 0x7c, data_ov004_021707ea + 0x1e4);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x7c, data_ov004_021707ea + 0x1e4);
     }
 
 #if !defined(jpn)
@@ -536,7 +536,7 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
             vocationLabel->inline_ov004_0215f0c0_22(colorIndex);
         }
 #if defined(jpn)
-        func_ov004_0215e49c(menu, 0x7c, 0x202);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x7c, 0x202);
 #else
         Struct_ov004_0215f0c0_5* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, 6);
         if (stringListObject != 0 && func_ov023_021f6f10(stringListObject) == 4) {
@@ -569,31 +569,31 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
         }
     }
 
-    RedrawMenuWindow_ov023_021f809c(func_ov004_0215e4c0(menu, 5), menu);
+    RedrawMenuWindow_ov023_021f809c(FindMenuWindow_ov004_0215e4c0(menu, 5), menu);
 }
 
 struct Struct_ov004_0215f6f4;
 extern "C" void func_ov023_021f8944(struct Struct_ov004_0215f6f4* arg0, int arg1, int arg2, int arg3);
 
-// USA: func_ov004_0215f6f4
-extern "C" ARM void func_ov004_0215f6f4(void* arg0, short arg1, short arg2, int arg3) {
-    void* var0 = func_ov004_0215e4c0(arg0, 3);
-    if (var0 == NULL) return;
-    *(short*)((char*)var0 + 0x104) = arg1;
-    *(short*)((char*)var0 + 0x106) = arg2;
-    int var1 = 0;
-    unsigned char var2 = 0xf;
-    if (arg3 != 0) {
-        var2 = 3;
-        var1 = 1;
+// USA: SetAttributesPageNumbers_ov004_0215f6f4
+extern "C" ARM void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut) {
+    void* window = FindMenuWindow_ov004_0215e4c0(menu, 3);
+    if (window == NULL) return;
+    *(short*)((char*)window + 0x104) = page;
+    *(short*)((char*)window + 0x106) = pageCount;
+    int isSecondPalette = 0;
+    unsigned char colorIndex = 0xf;
+    if (isGreyedOut != 0) {
+        colorIndex = 3;
+        isSecondPalette = 1;
     }
-    *(unsigned char*)((char*)var0 + 0x10a) = var2;
-    func_ov023_021f8944((struct Struct_ov004_0215f6f4*)var0, (int)(long)arg0, var1, 0);
+    *(unsigned char*)((char*)window + 0x10a) = colorIndex;
+    func_ov023_021f8944((struct Struct_ov004_0215f6f4*)window, (int)(long)menu, isSecondPalette, 0);
 }
 
-// USA: func_ov004_0215f74c
-extern "C" ARM int func_ov004_0215f74c(int arg0, int arg1) {
-	return GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1) != NULL;
+// USA: HasPartyMember_ov004_0215f74c
+extern "C" ARM int HasPartyMember_ov004_0215f74c(int menu, int partyMemberIndex) {
+	return GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), partyMemberIndex) != NULL;
 }
 
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);

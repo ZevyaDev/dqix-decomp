@@ -19,8 +19,8 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" bool SetFieldMonsterState_02076ccc(void*, int);
-struct Struct_ov017_021c95ec { int unknown_0_, unknown_4_, unknown_8_; };
-extern "C" void func_ov017_021c95ec(int, int, int, int, int, Struct_ov017_021c95ec, int, unsigned char, unsigned char);
+struct Struct_ov017_021c95ec { int x_0_, y_4_, z_8_; };
+extern "C" void SendFieldMonsterState_ov017_021c95ec(int, int, int, int, int, Struct_ov017_021c95ec, int, unsigned char, unsigned char);
 
 struct Struct_02078998 {
     char unknown_0_[0xa];
@@ -49,7 +49,7 @@ struct Struct_02078998_2 {
 static inline void inline_02078998(int arg0, int arg1, int arg2, int arg3, Struct_02078998_2* arg4) {
     Struct_ov017_021c95ec var0;
     __clear(&var0, sizeof(var0));
-    func_ov017_021c95ec(arg0, arg1, arg2, arg3, arg4->targetObjectIndex_166_, var0, 0, 0, 0);
+    SendFieldMonsterState_ov017_021c95ec(arg0, arg1, arg2, arg3, arg4->targetObjectIndex_166_, var0, 0, 0, 0);
 }
 
 // USA: UpdateFieldMonsterAlertState_02078998

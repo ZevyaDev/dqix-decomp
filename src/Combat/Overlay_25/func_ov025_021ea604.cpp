@@ -38,8 +38,8 @@ extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(ActionTarget_ov000
 extern "C" int HasActionResultFlag_ov000_0215fd90(Struct_ov025_021ea604_2*, unsigned int);
 extern "C" void func_ov025_021ed35c(char*);
 extern "C" void func_ov025_021ea958(Struct_ov025_021ea604_3*, int, int, int);
-extern "C" int func_ov025_021ed380(char*, unsigned short, short, int, Struct_ov025_021ea604_2*, short, unsigned short);
-extern "C" void func_ov025_021ead5c(Struct_ov025_021ea604_3*, int);
+extern "C" int QueueBattleMessage_ov025_021ed380(char*, unsigned short, short, int, Struct_ov025_021ea604_2*, short, unsigned short);
+extern "C" void QueueDefeatMessages_ov025_021ead5c(Struct_ov025_021ea604_3*, int);
 inline int inline_ov025_021dfce0_2(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
 // USA: func_ov025_021ea604
@@ -91,9 +91,9 @@ extern "C" ARM void func_ov025_021ea604(Struct_ov025_021ea604_3* arg0, int arg1,
             func_ov025_021ea958(arg0, inline_ov025_021dfce0_2(var12) ? 1 : 0, var16, var17);
         }
         for (Struct_ov025_021ea604* var18 = arg3->unknown_8_; var18; var18 = var18->unknown_4_) {
-            func_ov025_021ed380(arg0->unknown_5e8_, var18->unknown_0_, var12, 1, arg3, -1, 0);
+            QueueBattleMessage_ov025_021ed380(arg0->unknown_5e8_, var18->unknown_0_, var12, 1, arg3, -1, 0);
         }
-        if (arg0->unknown_5cc_ && HasActionResultFlag_ov000_0215fd90(arg3, 2)) func_ov025_021ead5c(arg0, inline_ov025_021dfce0_2(var12) ? 1 : 0);
+        if (arg0->unknown_5cc_ && HasActionResultFlag_ov000_0215fd90(arg3, 2)) QueueDefeatMessages_ov025_021ead5c(arg0, inline_ov025_021dfce0_2(var12) ? 1 : 0);
     }
     arg0->unknown_5c5_++;
 }

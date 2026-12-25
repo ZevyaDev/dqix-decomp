@@ -26,34 +26,34 @@ extern const short data_ov009_0218ac04[] = {
 	-1,
 };
 
-// USA: func_ov009_02188d9c
-extern "C" ARM void func_ov009_02188d9c(void *arg0) {
-	int *var0 = (int*)((char*)arg0 + R(0xbf0,0xc2c));
-	int var1;
+// USA: SetStepCursorLayout_ov009_02188d9c
+extern "C" ARM void SetStepCursorLayout_ov009_02188d9c(void *menu) {
+	int *layout = (int*)((char*)menu + R(0xbf0,0xc2c));
+	int rowStart;
 
-	func_ov009_021847c4((struct Struct_ov009_021847c4*)var0);
+	func_ov009_021847c4((struct Struct_ov009_021847c4*)layout);
 
-	var1 = 0;
-	while (data_ov009_0218ac04[var1] >= 0) {
-		if (*(signed char*)((char*)arg0 + R(0xc1c,0xc58)) == data_ov009_0218ac04[var1]) {
-			int var2 = var1 + 1;
-			int var3 = var1 + 2;
-			int var4 = var1 + 3;
-			int var5 = var1 + 4;
-			int var6 = var1 + 5;
-			int var7 = var1 + 6;
-			int var8 = var1 + 7;
-			int var9 = var1 + 8;
-			var0[0] = data_ov009_0218ac04[var2];
-			var0[1] = data_ov009_0218ac04[var3];
-			var0[2] = data_ov009_0218ac04[var4];
-			var0[3] = data_ov009_0218ac04[var5];
-			var0[4] = data_ov009_0218ac04[var6];
-			var0[5] = data_ov009_0218ac04[var7];
-			var0[6] = data_ov009_0218ac04[var8];
-			var0[7] = data_ov009_0218ac04[var9];
+	rowStart = 0;
+	while (data_ov009_0218ac04[rowStart] >= 0) {
+		if (*(signed char*)((char*)menu + R(0xc1c,0xc58)) == data_ov009_0218ac04[rowStart]) {
+			int leftIndex = rowStart + 1;
+			int topIndex = rowStart + 2;
+			int widthIndex = rowStart + 3;
+			int heightIndex = rowStart + 4;
+			int columnSpacingIndex = rowStart + 5;
+			int rowSpacingIndex = rowStart + 6;
+			int columnCountIndex = rowStart + 7;
+			int rowCountIndex = rowStart + 8;
+			layout[0] = data_ov009_0218ac04[leftIndex];
+			layout[1] = data_ov009_0218ac04[topIndex];
+			layout[2] = data_ov009_0218ac04[widthIndex];
+			layout[3] = data_ov009_0218ac04[heightIndex];
+			layout[4] = data_ov009_0218ac04[columnSpacingIndex];
+			layout[5] = data_ov009_0218ac04[rowSpacingIndex];
+			layout[6] = data_ov009_0218ac04[columnCountIndex];
+			layout[7] = data_ov009_0218ac04[rowCountIndex];
 			return;
 		}
-		var1 += 9;
+		rowStart += 9;
 	}
 }

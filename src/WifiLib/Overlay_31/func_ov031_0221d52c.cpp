@@ -4,8 +4,8 @@ extern unsigned char data_ov031_0224eda0[];
 struct Struct_ov031_0224e720;
 extern Struct_ov031_0224e720 data_ov031_0224e720;
 extern unsigned char gAOSSSession_ov031_0224e6e0[];
-extern "C" unsigned int func_ov031_0221e610(unsigned int arg0);
-extern "C" void func_ov031_0221d060(int arg0);
+extern "C" unsigned int SwapBytes32_ov031_0221e610(unsigned int value);
+extern "C" void SetAOSSSessionStatus_ov031_0221d060(int status);
 extern "C" void Memset_ov031_0221e52c(void* destination, int value, unsigned int length);
 extern "C" int func_ov031_0221db48(int arg0, Struct_ov031_0221d450* arg1, int arg2, void* arg3, void* arg4);
 
@@ -18,7 +18,7 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
     }
     Struct_ov031_0221d3b0* var0 = &arg1->unknown_c_;
     Struct_ov031_0221d450* var1 = &arg1->unknown_24_;
-    if (func_ov031_0221d7e0(&arg3->unknown_0_[1], &var0->unknown_10_) < 0) {
+    if (DecryptAndCheckAOSSReplyId_ov031_0221d7e0(&arg3->unknown_0_[1], &var0->unknown_10_) < 0) {
         ++*arg2;
         return arg0;
     }
@@ -27,12 +27,12 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
         return arg0;
     }
     if (var1->unknown_0_ == 7) {
-        if (func_ov031_0221e610(var1->unknown_4_) == (unsigned int)-2)
-            func_ov031_0221d060(20);
-        else if (func_ov031_0221e610(var1->unknown_4_) == (unsigned int)-3)
-            func_ov031_0221d060(21);
+        if (SwapBytes32_ov031_0221e610(var1->unknown_4_) == (unsigned int)-2)
+            SetAOSSSessionStatus_ov031_0221d060(20);
+        else if (SwapBytes32_ov031_0221e610(var1->unknown_4_) == (unsigned int)-3)
+            SetAOSSSessionStatus_ov031_0221d060(21);
         else
-            func_ov031_0221d060(24);
+            SetAOSSSessionStatus_ov031_0221d060(24);
         return -1;
     }
     Memset_ov031_0221e52c(data_ov031_0224eda0, 0, 0x6a0);

@@ -27,7 +27,7 @@ struct Struct_ov017_021d0490_4;
 extern "C" Struct_ov017_021d0490_4* GetBattle_ov017_021b8470(void* battleManager);
 
 struct Struct_ov017_0218e674;
-extern "C" int func_ov017_021bd3a4(Struct_ov017_0218e674* arg0);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674* eventTask);
 
 struct Struct_ov017_021d0490_7 {
     unsigned char unknown_0_[0x12];
@@ -121,7 +121,7 @@ extern "C" ARM void SendHostSyncOrRequest_ov017_021d0490(int recipientIndex) {
         body->hostZoneId_4_ = *zone;
         Struct_ov017_021d0490_4* battle = GetBattle_ov017_021b8470(battleManager);
 
-        if (func_ov017_021bd3a4((Struct_ov017_0218e674*)eventTask) && eventTask->eventId_16_ != 0 && eventTask->isZoneEntryEvent_9c_ == 0) {
+        if (IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)eventTask) && eventTask->eventId_16_ != 0 && eventTask->isZoneEntryEvent_9c_ == 0) {
             body->hostSyncType_3_3_ = 1;
             body->eventOrBattleId_8_ = eventTask->eventId_16_;
             body->doneFlagOffsetOrBattleZoneId_a_ = eventTask->doneFlagOffset_52_;

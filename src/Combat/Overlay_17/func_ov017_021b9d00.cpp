@@ -10,7 +10,7 @@ struct Struct_0205faf4;
 
 struct Struct_0201c3a4 { int unknown_0_; void* unknown_4_; };
 
-extern "C" int func_ov017_021b9bcc(int arg0, void* arg1);
+extern "C" int SetTalkTextIfKeyMatches_ov017_021b9bcc(int lineKey, void* text);
 
 struct Struct_ov017_021d8438_2 {
     unsigned char unknown_0_;
@@ -55,6 +55,6 @@ extern "C" ARM int func_ov017_021b9d00(struct Struct_0201c1c8* arg0, int arg1) {
     int var4 = ((Script::Parameter*)arg0)->ToInt();
     void* var5 = (void*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)arg0 + 8)))->ToString();
     if (var5 == 0) return 0;
-    func_ov017_021b9bcc(var4, var5);
+    SetTalkTextIfKeyMatches_ov017_021b9bcc(var4, var5);
     return 1;
 }

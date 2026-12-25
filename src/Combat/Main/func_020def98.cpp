@@ -22,7 +22,7 @@ struct ItemData_0208358c_2 {
 };
 
 struct Struct_020de5b0_2 {
-    unsigned short unknown_0_;
+    unsigned short count_0_;
     unsigned short unknown_2_0_ : 15;
     unsigned short unknown_3_7_ : 1;
     unsigned short unknown_4_;
@@ -44,125 +44,125 @@ extern "C" int func_020df6cc(void*, Struct_020def98_2*, int, Struct_020def98_2*)
 extern "C" void CopyItemData_020836e4(ItemData_0208358c_2* dst, ItemData_0208358c_2* src);
 extern "C" void InitItemData_020de1d4(ItemData_02083508_2*);
 
-static inline void inline_020def98(ItemData_0208358c_2* arg0, ItemData_0208358c_2* arg1) {
-    ItemData_0208358c_2 var0 = *arg0;
-    CopyItemData_020836e4(arg0, arg1);
-    CopyItemData_020836e4(arg1, &var0);
+static inline void SwapEntries_020def98(ItemData_0208358c_2* firstEntry, ItemData_0208358c_2* secondEntry) {
+    ItemData_0208358c_2 savedEntry = *firstEntry;
+    CopyItemData_020836e4(firstEntry, secondEntry);
+    CopyItemData_020836e4(secondEntry, &savedEntry);
 }
 
-// USA: func_020def98
-extern "C" ARM int func_020def98(SafeAllocator* arg0, Struct_020de5b0_2* arg1,
-    Struct_020de5b0_2* arg2, short* arg3, short arg4) {
-    if (!arg1 || !arg2 || !arg3 || !arg4) return 0;
-    ItemData_0208358c_2* var0 = arg1->pItems_c_;
-    if (!arg2->pItems_c_) return 0;
-    if (arg0 && !var0) {
-        int var1 = arg4;
-        int var2 = 0;
-        int var3 = 0;
-        short* var4 = arg3;
-        for (int var5 = 0; var5 < var1; var5++, var4++) {
-            int var6 = *var4;
-            if (var6 < 0) continue;
-            ItemData_0201099c_9* var7 = BinarySearchItemTable_020de650(arg2, var6, (Type_020de5fc)GetItemDataId_020de56c);
-            if (!var7) continue;
-            int var8 = 0;
-            short* var9 = arg3;
-            for (int var10 = 0; var10 < var5; var10++, var9++) {
-                if (*var9 == var6) { var8 = 1; break; }
+// USA: FillItemTableByIds_020def98
+extern "C" ARM int FillItemTableByIds_020def98(SafeAllocator* allocator, Struct_020de5b0_2* itemTable,
+    Struct_020de5b0_2* fileTable, short* itemIds, short itemIdCount) {
+    if (!itemTable || !fileTable || !itemIds || !itemIdCount) return 0;
+    ItemData_0208358c_2* item = itemTable->pItems_c_;
+    if (!fileTable->pItems_c_) return 0;
+    if (allocator && !item) {
+        int requestedCount = itemIdCount;
+        int foundItemCount = 0;
+        int foundEquipCount = 0;
+        short* idCursor = itemIds;
+        for (int i = 0; i < requestedCount; i++, idCursor++) {
+            int searchedItemId = *idCursor;
+            if (searchedItemId < 0) continue;
+            ItemData_0201099c_9* foundItem = BinarySearchItemTable_020de650(fileTable, searchedItemId, (Type_020de5fc)GetItemDataId_020de56c);
+            if (!foundItem) continue;
+            int isRepeatedId = 0;
+            short* earlierId = itemIds;
+            for (int j = 0; j < i; j++, earlierId++) {
+                if (*earlierId == searchedItemId) { isRepeatedId = 1; break; }
             }
-            if (var8) continue;
-            var2++;
-            if (var7->unknown_0_) var3++;
+            if (isRepeatedId) continue;
+            foundItemCount++;
+            if (foundItem->unknown_0_) foundEquipCount++;
         }
-        var0 = (ItemData_0208358c_2*)arg0->Allocate((var2 + var1) * 32);
-        arg1->unknown_0_ = var2;
-        arg1->unknown_2_0_ = (unsigned short)var3;
-        arg1->pItems_c_ = var0;
+        item = (ItemData_0208358c_2*)allocator->Allocate((foundItemCount + requestedCount) * 32);
+        itemTable->count_0_ = foundItemCount;
+        itemTable->unknown_2_0_ = (unsigned short)foundEquipCount;
+        itemTable->pItems_c_ = item;
     }
-    if (!var0) return 0;
-    int var11;
-    int var12;
-    int var13 = arg4;
-    arg1->unknown_4_ = var13;
-    arg1->unknown_6_ = arg1->unknown_2_0_;
-    void* var14 = arg0 ? var0 + var13 : NULL;
-    arg1->unknown_2_0_ = 0;
-    var11 = 0;
-    short* var15 = arg3;
-    for (var12 = 0; var12 < var13; var12++, var15++) {
-        short var16 = *var15;
-        ItemData_0201099c_9* var17 = NULL;
-        if (var16 >= 0) var17 = BinarySearchItemTable_020de650(arg2, var16, (Type_020de5fc)GetItemDataId_020de56c);
-        if (!var17) {
-            if (!arg0) { var0++; var11++; }
+    if (!item) return 0;
+    int filledCount;
+    int i;
+    int slotCount = itemIdCount;
+    itemTable->unknown_4_ = slotCount;
+    itemTable->unknown_6_ = itemTable->unknown_2_0_;
+    void* nextEquipRecord = allocator ? item + slotCount : NULL;
+    itemTable->unknown_2_0_ = 0;
+    filledCount = 0;
+    short* slotIdCursor = itemIds;
+    for (i = 0; i < slotCount; i++, slotIdCursor++) {
+        short slotItemId = *slotIdCursor;
+        ItemData_0201099c_9* fileItem = NULL;
+        if (slotItemId >= 0) fileItem = BinarySearchItemTable_020de650(fileTable, slotItemId, (Type_020de5fc)GetItemDataId_020de56c);
+        if (!fileItem) {
+            if (!allocator) { item++; filledCount++; }
             continue;
         }
-        if (arg0) {
-            int var18 = 0;
-            short* var19 = arg3;
-            for (int var20 = 0; var20 < var12; var20++, var19++) {
-                if (*var19 == var16) { var18 = 1; break; }
+        if (allocator) {
+            int isAlreadyCopied = 0;
+            short* precedingId = itemIds;
+            for (int j = 0; j < i; j++, precedingId++) {
+                if (*precedingId == slotItemId) { isAlreadyCopied = 1; break; }
             }
-            if (var18) continue;
-            func_020df618(arg0, arg1, (Struct_020def98*)var0, &var14, (int)arg2, (Struct_020def98*)var17);
+            if (isAlreadyCopied) continue;
+            func_020df618(allocator, itemTable, (Struct_020def98*)item, &nextEquipRecord, (int)fileTable, (Struct_020def98*)fileItem);
         } else {
-            func_020df6cc(arg1, (Struct_020def98_2*)var0, (int)arg2, (Struct_020def98_2*)var17);
+            func_020df6cc(itemTable, (Struct_020def98_2*)item, (int)fileTable, (Struct_020def98_2*)fileItem);
         }
-        if (var11 >= var13) break;
-        var0++;
-        var11++;
+        if (filledCount >= slotCount) break;
+        item++;
+        filledCount++;
     }
-    arg1->unknown_0_ = var11;
-    arg1->unknown_3_7_ = 0;
-    if (arg0 && arg1->unknown_0_ >= 2) {
-        const Struct_020de5b0_2* var21 = arg1;
-        if (var21 != NULL) {
-            int var22 = var21->unknown_0_;
-            if (var21->pItems_c_ != NULL && var22 != 0) {
-                int var23;
-                ItemData_0208358c_2* var24;
-                ItemData_0208358c_2* var25;
-                int var26;
-                ItemData_0208358c_2* var27;
-                int var28;
-                int var29;
-                int var30;
-                int var31;
-                var31 = 0;
-                var30 = var22 - 1;
+    itemTable->count_0_ = filledCount;
+    itemTable->unknown_3_7_ = 0;
+    if (allocator && itemTable->count_0_ >= 2) {
+        const Struct_020de5b0_2* sortedTable = itemTable;
+        if (sortedTable != NULL) {
+            int sortCount = sortedTable->count_0_;
+            if (sortedTable->pItems_c_ != NULL && sortCount != 0) {
+                int forwardIndex;
+                ItemData_0208358c_2* previousItem;
+                ItemData_0208358c_2* backwardItem;
+                int lastBackwardSwap;
+                ItemData_0208358c_2* forwardItem;
+                int lastForwardSwap;
+                int backwardIndex;
+                int upperBound;
+                int lowerBound;
+                lowerBound = 0;
+                upperBound = sortCount - 1;
                 for (;;) {
-                    var28 = -1;
-                    var27 = var21->pItems_c_ + var31;
-                    for (var23 = var31; var23 < var30; var23++) {
-                        if (var27[0].itemId_18_ > var27[1].itemId_18_) {
-                            var28 = var23;
-                            inline_020def98(var27, var27 + 1);
+                    lastForwardSwap = -1;
+                    forwardItem = sortedTable->pItems_c_ + lowerBound;
+                    for (forwardIndex = lowerBound; forwardIndex < upperBound; forwardIndex++) {
+                        if (forwardItem[0].itemId_18_ > forwardItem[1].itemId_18_) {
+                            lastForwardSwap = forwardIndex;
+                            SwapEntries_020def98(forwardItem, forwardItem + 1);
                         }
-                        var27++;
+                        forwardItem++;
                     }
-                    if (var28 == -1) break;
-                    var30 = var28;
-                    var26 = -1;
-                    var25 = var21->pItems_c_ + var30;
-                    for (var29 = var30; var29 > var31; var29--) {
-                        var24 = var25 - 1;
-                        if (var24->itemId_18_ > var25->itemId_18_) {
-                            var26 = var29;
-                            ItemData_0208358c_2 var32 = *var25;
-                            CopyItemData_020836e4(var25, var24);
-                            CopyItemData_020836e4(var24, &var32);
+                    if (lastForwardSwap == -1) break;
+                    upperBound = lastForwardSwap;
+                    lastBackwardSwap = -1;
+                    backwardItem = sortedTable->pItems_c_ + upperBound;
+                    for (backwardIndex = upperBound; backwardIndex > lowerBound; backwardIndex--) {
+                        previousItem = backwardItem - 1;
+                        if (previousItem->itemId_18_ > backwardItem->itemId_18_) {
+                            lastBackwardSwap = backwardIndex;
+                            ItemData_0208358c_2 swappedItemCopy = *backwardItem;
+                            CopyItemData_020836e4(backwardItem, previousItem);
+                            CopyItemData_020836e4(previousItem, &swappedItemCopy);
                         }
-                        var25 = var24;
+                        backwardItem = previousItem;
                     }
-                    if (var26 == -1) break;
-                    var31 = var26;
+                    if (lastBackwardSwap == -1) break;
+                    lowerBound = lastBackwardSwap;
                 }
             }
         }
     }
-    int var33 = arg1->unknown_4_;
-    ItemData_0208358c_2* var34 = arg1->pItems_c_ + arg1->unknown_0_;
-    for (var12 = arg1->unknown_0_; var12 < var33; var12++, var34++) InitItemData_020de1d4((ItemData_02083508_2*)var34);
+    int slotEnd = itemTable->unknown_4_;
+    ItemData_0208358c_2* emptyItem = itemTable->pItems_c_ + itemTable->count_0_;
+    for (i = itemTable->count_0_; i < slotEnd; i++, emptyItem++) InitItemData_020de1d4((ItemData_02083508_2*)emptyItem);
     return 1;
 }

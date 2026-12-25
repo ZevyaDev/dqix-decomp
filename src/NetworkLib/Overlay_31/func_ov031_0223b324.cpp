@@ -25,7 +25,7 @@ extern "C" ARM int func_ov031_0223b5c4(NitroHandle* arg0, void* arg1, unsigned i
 
 extern "C" ARM void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
 extern "C" void func_020c9be0(void);
-extern "C" ARM void* func_ov031_0223beec(int arg0, int arg1, int arg2);
+extern "C" ARM void* CreateFilledPointerStack_ov031_0223beec(int objectCount, int objectAddress, int stride);
 extern "C" int func_020c7130(char*, const char*, ...);
 
 extern const char gUtilityArchivePath_ov031_0224c544[];
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov031_0223b324(void) {
 	data_ov031_02290d24.unknown_0_->unknown_0_ = AllocateZeroedMemory_ov031_0223cf4c(var4, 4);
 	NitroHandle_LoadFileTables(&data_ov031_02290d24.unknown_0_->unknown_88_, data_ov031_02290d24.unknown_0_->unknown_0_, var4);
 
-	data_ov031_02290d24.unknown_0_->unknown_84_ = func_ov031_0223beec(0x20, (int)data_ov031_02290d24.unknown_0_ + 4, 4);
+	data_ov031_02290d24.unknown_0_->unknown_84_ = CreateFilledPointerStack_ov031_0223beec(0x20, (int)data_ov031_02290d24.unknown_0_ + 4, 4);
 
 	char var5[0x80];
 	func_020c7130(var5, gUtilityArchiveRootPathFormat_ov031_0224c55c, gUtilityArchiveName_ov031_0224939c);

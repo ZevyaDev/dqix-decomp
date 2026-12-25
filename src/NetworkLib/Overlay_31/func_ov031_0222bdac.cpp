@@ -22,8 +22,8 @@ extern "C" unsigned char func_ov031_022351d0();
 extern "C" void DisableButtonBarInput_ov031_02222e98();
 extern "C" void EnableButtonBarInput_ov031_02222e80();
 extern "C" void FreeCursorSprites_ov031_022238cc();
-extern "C" void func_ov031_0222c3b4();
-extern "C" void func_ov031_0222c8cc();
+extern "C" void DrawAccessPointList_ov031_0222c3b4();
+extern "C" void ShowAccessPointListCursor_ov031_0222c8cc();
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void func_ov031_0222c71c();
 extern "C" void func_ov031_0222c7d8();
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov031_0222bdac() {
         if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_) return;
         FreeCursorSprites_ov031_022238cc();
         gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
-        func_ov031_0222c3b4();
+        DrawAccessPointList_ov031_0222c3b4();
         gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_ = 4;
         return;
     case 3: {
@@ -52,10 +52,10 @@ extern "C" ARM void func_ov031_0222bdac() {
         EnableButtonBarInput_ov031_02222e80();
         gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
         PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-        func_ov031_0222c3b4();
+        DrawAccessPointList_ov031_0222c3b4();
         int var0 = FastIntModulus(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
         if (var0 == 0) {
-            func_ov031_0222c8cc();
+            ShowAccessPointListCursor_ov031_0222c8cc();
             return;
         }
         if (var0 < 0xe) {

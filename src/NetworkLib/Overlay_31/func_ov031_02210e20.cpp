@@ -5,7 +5,7 @@ extern void* data_ov031_0224e588;
 
 extern "C" void func_ov031_0221038c(int arg0);
 void UnblockContexts(struct BlockedContextList* list);
-extern "C" void func_ov031_022103dc(void* arg0);
+extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" int func_ov031_022104e4(void* arg0);
 
 // USA: func_ov031_02210e20
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov031_02210e20(void) {
 
 Loop:
     if (*(int*)((char*)data_ov031_0224e588 + 4) == 2) {
-        func_ov031_022103dc((void*)5);
+        SetDataTransferConnectionState_ov031_022103dc((void*)5);
         return;
     }
     {
@@ -32,7 +32,7 @@ Loop:
             var4(var3, var0);
         }
         if (var3 < 4 || (int)var3 != *(int*)var0) {
-            func_ov031_022103dc((void*)5);
+            SetDataTransferConnectionState_ov031_022103dc((void*)5);
             return;
         }
     }

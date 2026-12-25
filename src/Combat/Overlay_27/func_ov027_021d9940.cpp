@@ -25,7 +25,7 @@ extern "C" ARM int func_ov027_021dd180(void* arg0, unsigned int arg1, void* arg2
 extern "C" ARM int func_ov027_021dd3e0(void* arg0);
 extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 extern "C" ARM void func_020c9be0(void);
-extern "C" int func_ov027_021dab00(int arg0, int arg1, void* arg2);
+extern "C" int SendMultibootParentPacket_ov027_021dab00(int packetSize, int childMask, void* packet);
 
 struct Struct_ov027_021d989c;
 extern "C" ARM void func_ov027_021d989c(Struct_ov027_021d989c* arg0);
@@ -139,5 +139,5 @@ extern "C" ARM int func_ov027_021d9940(void) {
 
     unsigned short var25 = *(unsigned short*)(gMultibootParent_ov027_021e33ec +
         (*(unsigned char*)(gMultibootParent_ov027_021e33ec + 0x1525)) * 0x5d4 + 0x1d4c);
-    return func_ov027_021dab00(var6.unknown_4_ + 6, var25, gMultibootParent_ov027_021e33ec);
+    return SendMultibootParentPacket_ov027_021dab00(var6.unknown_4_ + 6, var25, gMultibootParent_ov027_021e33ec);
 }

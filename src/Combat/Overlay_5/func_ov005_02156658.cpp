@@ -15,7 +15,7 @@ struct Struct_ov005_02153954 {
     unsigned int flags_3dcc_;
 };
 
-extern "C" int func_ov005_02158560(Struct_ov005_02153954*, unsigned char, int);
+extern "C" int SelectEquipMenuCategory_ov005_02158560(Struct_ov005_02153954*, unsigned char, int);
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954*, int);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954*, unsigned char, unsigned char);
 extern "C" int func_ov005_021585fc(Struct_ov005_02153954*, int);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov005_02156658(Struct_ov005_02153954* arg0, int arg1, i
             if (arg1 >= var2 && arg1 < var4) { var1 = var3; break; }
         }
         arg0->flags_3dcc_ |= 0x100;
-        var0 = func_ov005_02158560(arg0, var1, 0);
+        var0 = SelectEquipMenuCategory_ov005_02158560(arg0, var1, 0);
         SetEquipMenuMode_ov005_0215792c(arg0, 2);
         PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, var1);
     }

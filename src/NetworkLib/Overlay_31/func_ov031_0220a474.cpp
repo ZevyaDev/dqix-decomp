@@ -17,7 +17,7 @@ struct Struct_ov031_0220a474 {
 };
 
 extern "C" void func_ov031_02209ff0(Struct_ov031_0220a474* arg0);
-extern "C" int func_ov031_02209b58(Struct_ov031_0220a474* arg0);
+extern "C" int ReceiveAndProcessSSLRecord_ov031_02209b58(Struct_ov031_0220a474* connection);
 extern "C" void func_ov031_02208f50(Struct_ov031_0220a474_2* arg0);
 extern "C" ARM int func_ov031_0220a444(int arg0);
 extern "C" void func_ov031_02209e98(Struct_ov031_0220a474* arg0);
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov031_0220a474(Struct_ov031_0220a474* arg0) {
 	func_ov031_02209ff0(arg0);
 	int var1;
 	do {
-		var1 = func_ov031_02209b58(arg0);
+		var1 = ReceiveAndProcessSSLRecord_ov031_02209b58(arg0);
 		if (var1 == 9) return 1;
 		if (var1 == 4) break;
 	} while (var0->unknown_31_ == 0);

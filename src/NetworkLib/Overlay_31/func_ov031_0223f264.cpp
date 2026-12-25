@@ -10,13 +10,13 @@ extern int gEntryCountKey_ov031_0224c750;
 
 extern "C" {
 	int func_ov031_0223fb98(void* arg0, int arg1);
-	int func_ov031_0223e454(void* arg0, void* arg1, int arg2);
-	int func_ov031_02240074(void* arg0, void* arg1, int arg2);
-	int func_ov031_0223ede0(void** arg0, void** arg1, void* arg2, void* arg3, int arg4, const char* arg5);
-	int func_ov031_0223f188(void* arg0, void* arg1);
+	int EncodeBase64_ov031_0223e454(void* outText, void* sourceBytes, int remainingLength);
+	int AddHTTPFormField_ov031_02240074(void* request, void* fieldKey, int value);
+	int CreateDownloadRequest_ov031_0223ede0(void** outContext, void** outRequest, void* action, void* responseBuffer, int responseBufferSize, const char* optionalLogText);
+	int StartDownloadRequest_ov031_0223f188(void* context, void* request);
 }
 struct Struct_ov031_0223edb4;
-extern "C" ARM void func_ov031_0223edb4(void* arg0, struct Struct_ov031_0223edb4* arg1);
+extern "C" ARM void DiscardDownloadRequest_ov031_0223edb4(void* context, struct Struct_ov031_0223edb4* request);
 extern "C" ARM int func_ov031_0223e438(int arg0);
 
 struct Struct_ov031_0223f264 {
@@ -51,7 +51,7 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
-	int var5 = func_ov031_0223e454(var4, var0, var3);
+	int var5 = EncodeBase64_ov031_0223e454(var4, var0, var3);
 	((unsigned char*)var4)[var5] = 0;
 
 	int var6 = func_ov031_0223fb98(var0, arg2);
@@ -62,22 +62,22 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 		data_ov031_02290dbc = 1;
 		return 0;
 	}
-	int var8 = func_ov031_0223e454(var7, var0, var6);
+	int var8 = EncodeBase64_ov031_0223e454(var7, var0, var6);
 	((unsigned char*)var7)[var8] = 0;
 
 	struct Struct_ov031_0223f264* var9;
 	void* var10;
-	if (!func_ov031_0223ede0((void**)&var9, &var10, &gListActionValue_ov031_02249424, var2, var1, 0)) {
+	if (!CreateDownloadRequest_ov031_0223ede0((void**)&var9, &var10, &gListActionValue_ov031_02249424, var2, var1, 0)) {
 		data_ov031_02290dc0(var7);
 		data_ov031_02290dc0(var4);
 		data_ov031_02290dc0(var2);
 		return 0;
 	}
 
-	if (!func_ov031_02240074(var10, &data_ov031_0224c748, (int)var4)) {
+	if (!AddHTTPFormField_ov031_02240074(var10, &data_ov031_0224c748, (int)var4)) {
 		goto fail;
 	}
-	if (!func_ov031_02240074(var10, &gEntryCountKey_ov031_0224c750, (int)var7)) {
+	if (!AddHTTPFormField_ov031_02240074(var10, &gEntryCountKey_ov031_0224c750, (int)var7)) {
 		goto fail;
 	}
 	var9->unknown_4_ = 2;
@@ -86,7 +86,7 @@ extern "C" ARM void* func_ov031_0223f264(void* arg0, int arg1, int arg2) {
 	var9->unknown_20_ = var7;
 	var9->unknown_14_ = arg2;
 	var9->unknown_18_ = var2;
-	if (func_ov031_0223f188(var9, var10)) {
+	if (StartDownloadRequest_ov031_0223f188(var9, var10)) {
 		return (void*)1;
 	}
 	data_ov031_02290dc0(var7);
@@ -98,7 +98,7 @@ fail:
 	data_ov031_02290dc0(var7);
 	data_ov031_02290dc0(var4);
 	data_ov031_02290dc0(var2);
-	func_ov031_0223edb4(var9, (struct Struct_ov031_0223edb4*)var10);
+	DiscardDownloadRequest_ov031_0223edb4(var9, (struct Struct_ov031_0223edb4*)var10);
 	data_ov031_02290dbc = 1;
 	return 0;
 }

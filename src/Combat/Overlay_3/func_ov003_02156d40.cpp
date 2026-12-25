@@ -4,13 +4,13 @@ extern "C" {
 void *_ZN9GameState11GetInstanceEv(void);
 int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 void ResetKeyRepeat_0208203c(void *);
-int func_ov003_021550dc(void *);
+int IsAbbeyConfirmPressed_ov003_021550dc(void *);
 void PlaySoundEffect_0205eaa0(void *, int, int);
 int GetProtagonistObjectIndex_020100a8(void *);
-int func_ov003_02155f88(void *, int);
+int IsAbbeyMemberCursed_ov003_02155f88(void *, int);
 void CloseMenuLayoutWindows_0207fe44(void *);
 void *GetParty_02010828(void *);
-int func_ov003_02155208(void *);
+int IsAbbeyCancelPressed_ov003_02155208(void *);
 void func_ov003_02155580(void *, int);
 int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
 int func_ov003_02155fc0(void *, int);
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
                 if (arg0->unknown_1fb_ == 0) {
                     arg0->unknown_1f7_  = GetProtagonistObjectIndex_020100a8(var0);
                     arg0->unknown_1f9_ = 0;
-                    if (func_ov003_02155f88(arg0, arg0->unknown_1f7_)) {
+                    if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->unknown_1f7_)) {
                         arg0->unknown_1ec_  = 8;
                         arg0->unknown_1f8_ = 7;
                         CloseMenuLayoutWindows_0207fe44(var2);
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
         return;
     }
     arg0->unknown_8_ = &arg0->unknown_1e2_;
-    if (func_ov003_021550dc(arg0) != 0) {
+    if (IsAbbeyConfirmPressed_ov003_021550dc(arg0) != 0) {
         PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
         arg0->unknown_8_  = 0;
@@ -134,7 +134,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
             CloseMenuLayoutWindows_0207fe44(var2);
             return;
         }
-        if (func_ov003_02155f88(arg0, arg0->unknown_1f7_)) {
+        if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->unknown_1f7_)) {
             arg0->unknown_1ec_  = 8;
             arg0->unknown_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44(var2);
@@ -147,7 +147,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
         CloseMenuLayoutWindows_0207fe44(var2);
         return;
     }
-    if (func_ov003_02155208(arg0) == 0) {
+    if (IsAbbeyCancelPressed_ov003_02155208(arg0) == 0) {
         return;
     }
     arg0->unknown_8_  = 0;

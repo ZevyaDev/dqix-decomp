@@ -12,7 +12,7 @@ struct Struct_ov000_0215a908_2 { char unknown_0_[0x2e]; short rageTargetIndex_2e
 struct Struct_02010088;
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_0215a908*, short*, int, int);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
-extern "C" int func_ov000_02155154(GameObject*);
+extern "C" int IsEnraged_ov000_02155154(GameObject*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject*);
 extern "C" void SetEnemyRageSubsided_020488cc(unsigned char*, int);
@@ -45,7 +45,7 @@ extern "C" ARM void EndRageAtGoneTargets_ov000_0215c4cc(Struct_ov000_0215a908* b
     for (int i = 0; i < enemyCount; i++) {
         short enemyIndex = inline_ov000_0215c4cc(enemyIndices, i);
         GameObject* enemy = GetEnemyByIndex_0200fea4(GameState::GetInstance(), enemyIndex);
-        if (!enemy || !func_ov000_02155154(enemy)) continue;
+        if (!enemy || !IsEnraged_ov000_02155154(enemy)) continue;
         short rageTargetIndex = inline_ov000_0215a908(enemy);
         GameObject* rageTarget = GameState::GetInstance()->GetCombatantByIndex(rageTargetIndex);
         if (rageTarget && !IsDead_02010088((Struct_02010088*)rageTarget) && !HasLeftBattle_ov000_02153c0c(rageTarget)) continue;

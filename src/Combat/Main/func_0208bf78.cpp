@@ -134,7 +134,7 @@ extern "C" int GetQuestMessageDescription_0208da00(QuestMessageList_0208bf78_5*,
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" int GetQuestMessageHint_0208dadc(QuestMessageList_0208bf78_5*, int);
-extern "C" int func_0206e260(Struct_0205faf4_4*, int);
+extern "C" int IsQuestMarkedCancelled_0206e260(Struct_0205faf4_4*, int);
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0();
 extern "C" Struct_0208bf78_7* FindAcceptedQuest_02096134(QuestManager_0205faf4_7*, int);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
@@ -318,7 +318,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
                     }
                 } else {
                     Struct_0205faf4_4* flagManagerForBit = (Struct_0205faf4_4*)func_0205ec34();
-                    if (func_0206e260(flagManagerForBit, inline_0208bf78_2(questManager, questNumber))) {
+                    if (IsQuestMarkedCancelled_0206e260(flagManagerForBit, inline_0208bf78_2(questManager, questNumber))) {
                         text = GetQuestMessageDescription_0208da00((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
                     }
                 }

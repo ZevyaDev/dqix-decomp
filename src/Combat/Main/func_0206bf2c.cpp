@@ -13,7 +13,7 @@ extern "C" ARM void InitNPCPlacement_0206bf2c(struct NPCPlacement_0206bf2c* plac
     placement->endStoryChapter_7_ = 0;
     placement->endStoryStep_8_ = 0;
     placement->timeOfDayCondition_a_0_ = 0;
-    placement->unknown_a_2_ = 0;
+    placement->hasFlagConditions_a_2_ = 0;
     placement->unknown_a_3_ = 0;
     placement->hasQuestAndStoryRange_a_6_ = 0;
     placement->unknown_a_7_ = 0;
@@ -39,6 +39,6 @@ extern "C" ARM void InitNPCPlacement_0206bf2c(struct NPCPlacement_0206bf2c* plac
     placement->unknown_20_ = 0;
     placement->pPrevious_64_ = 0;
     placement->pNext_68_ = 0;
-    placement->unknown_6c_ = 0;
-    placement->unknown_70_ = 0;
+    placement->pPreviousForNPC_6c_ = 0;
+    placement->pNextForNPC_70_ = 0;
 }

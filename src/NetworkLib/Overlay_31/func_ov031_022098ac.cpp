@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void* state, int hashInput, int length);
-extern "C" void func_ov031_0220b028(void* arg0, int arg1, int arg2);
+extern "C" void UpdateMD5Hash_ov031_0220b028(void* state, int hashInput, int length);
 
-// USA: func_ov031_022098ac
-extern "C" ARM void func_ov031_022098ac(void* arg0, int arg1, int arg2) {
-    UpdateSHA1Hash_ov031_0220b8f4((char*)arg0 + 0x2ec, arg1, arg2);
-    func_ov031_0220b028((char*)arg0 + 0x3a4, arg1, arg2);
+// USA: UpdateHandshakeHashes_ov031_022098ac
+extern "C" ARM void UpdateHandshakeHashes_ov031_022098ac(void* sslConnection, int hashInput, int length) {
+    UpdateSHA1Hash_ov031_0220b8f4((char*)sslConnection + 0x2ec, hashInput, length);
+    UpdateMD5Hash_ov031_0220b028((char*)sslConnection + 0x3a4, hashInput, length);
 }

@@ -2,7 +2,7 @@
 
 extern "C" void func_ov031_02239368(int);
 extern "C" int func_020d68d0(void *arg0);
-extern "C" void func_ov031_022393e4(int arg0);
+extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
 
 struct Struct_ov031_02290d18_15 { unsigned char unknown_0_[4]; char *pWirelessSession_4_; };
 extern struct Struct_ov031_02290d18_15 data_ov031_02290d18;
@@ -18,6 +18,6 @@ extern "C" ARM int func_ov031_02239a24(void) {
     if (var1 == 2) {
         return 1;
     }
-    func_ov031_022393e4(var1);
+    SetWirelessError_ov031_022393e4(var1);
     return 0;
 }

@@ -4,7 +4,7 @@
 
 struct Struct_02097054_6;
 struct Struct_02097054_5;
-extern "C" struct Struct_02097054_6* func_02097224(struct Struct_02097054_5* arg0, int arg1);
+extern "C" struct Struct_02097054_6* FindMonsterInfo_02097224(struct Struct_02097054_5* monsterInfoTable, int monsterId);
 
 extern const char gStandAnimationName_ov014_021895c8[];
 extern const char gRunAnimationName_ov014_021895ce[];
@@ -16,7 +16,7 @@ extern "C" ARM void func_ov014_02184e3c(unsigned char* arg0) {
         return;
     }
     unsigned char* var1 = *(unsigned char**)(arg0 + 0x48);
-    unsigned char* var2 = (unsigned char*)func_02097224((Struct_02097054_5*)(arg0 + 0xc), *(short*)(var1 + 0xc));
+    unsigned char* var2 = (unsigned char*)FindMonsterInfo_02097224((Struct_02097054_5*)(arg0 + 0xc), *(short*)(var1 + 0xc));
     if (var2 == NULL) return;
 
     var0 = *(unsigned char**)(arg0 + 0x40);

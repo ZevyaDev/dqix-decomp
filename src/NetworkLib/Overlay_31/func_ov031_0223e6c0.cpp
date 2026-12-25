@@ -21,7 +21,7 @@ extern char data_ov031_02290e28[];
 extern "C" void func_ov031_0223fae8(void*);
 extern "C" int func_ov031_0223ea60(char*);
 extern "C" void* func_ov031_0223e674(const char*);
-extern "C" int func_ov031_0223e454(void*, const void*, int);
+extern "C" int EncodeBase64_ov031_0223e454(void*, const void*, int);
 extern "C" int func_ov031_0223fa34();
 extern "C" int func_ov031_0223f9f0();
 extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc, Type_ov031_022128fc_2, int);
@@ -45,9 +45,9 @@ extern "C" ARM int func_ov031_0223e6c0(Type_ov031_022128fc arg0, Type_ov031_0221
     func_ov031_0223ea60(data_ov031_02290e28);
     if ((data_ov031_02290da0.pURL_10_ = func_ov031_0223e674(arg2)) &&
         (data_ov031_02290da0.pToken_8_ = func_ov031_0223e674(arg3))) {
-        int var0 = func_ov031_0223e454(data_ov031_02290dd4, arg4, 4);
+        int var0 = EncodeBase64_ov031_0223e454(data_ov031_02290dd4, arg4, 4);
         data_ov031_02290dd4[var0] = 0;
-        var0 = func_ov031_0223e454(data_ov031_02290e0c, arg5, 16);
+        var0 = EncodeBase64_ov031_0223e454(data_ov031_02290e0c, arg5, 16);
         data_ov031_02290e0c[var0] = 0;
         if (func_ov031_0223fa34() && func_ov031_0223f9f0()) {
             if (func_ov031_0223fcd4(arg0, arg1, 10)) {

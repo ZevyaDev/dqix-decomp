@@ -2,44 +2,44 @@
 
 extern "C" int func_ov031_022071b4(void* arg0);
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
-extern "C" int func_ov031_022051a8(void* arg0, void* arg1);
-extern "C" void* func_ov031_02205134(void* arg0, void* arg1, int arg2);
+extern "C" int QueueSocketCommand_ov031_022051a8(void* queue, void* command);
+extern "C" void* CreateSocketCommand_ov031_02205134(void* handler, void* socket, int flags);
 struct Struct_ov031_02205194;
 extern "C" int func_ov031_022051f4(Struct_ov031_02205194* arg0, void* arg1);
 extern "C" void func_ov031_022069d0(void);
 
-// USA: func_ov031_02206900
-extern "C" ARM int func_ov031_02206900(void* arg0) {
-	if ((int)arg0 <= 0) {
+// USA: StartSocketClose_ov031_02206900
+extern "C" ARM int StartSocketClose_ov031_02206900(void* socket) {
+	if ((int)socket <= 0) {
 		return ~0x1b;
 	}
-	if (func_ov031_022071b4(arg0) != 0) {
+	if (func_ov031_022071b4(socket) != 0) {
 		return ~0x19;
 	}
-	if (IsSocketInvalid_ov031_02207180(arg0) != 0) {
+	if (IsSocketInvalid_ov031_02207180(socket) != 0) {
 		return 0;
 	}
-	int var0 = 0;
-	if (arg0 != 0) {
-		var0 = (*(volatile short*)((char*)arg0 + 0x70) & 1) != 0;
+	int isSocketOpen = 0;
+	if (socket != 0) {
+		isSocketOpen = (*(volatile short*)((char*)socket + 0x70) & 1) != 0;
 	}
-	if (!var0) {
+	if (!isSocketOpen) {
 		return ~0x26;
 	}
-	if (*(volatile short*)((char*)arg0 + 0x70) & 0x10) {
+	if (*(volatile short*)((char*)socket + 0x70) & 0x10) {
 		return ~0x19;
 	}
-	int var1 = 1;
-	*(volatile short*)((char*)arg0 + 0x70) |= 0x18;
-	signed char var2 = *((signed char*)arg0 + 0x73);
-	if (var2 != 0 && var2 != 4) {
-		var1 = 0;
+	int isTCPSocket = 1;
+	*(volatile short*)((char*)socket + 0x70) |= 0x18;
+	signed char socketType = *((signed char*)socket + 0x73);
+	if (socketType != 0 && socketType != 4) {
+		isTCPSocket = 0;
 	}
-	if (var1 != 0) {
-		func_ov031_022051a8(*(void**)((char*)arg0 + 0x68), NULL);
+	if (isTCPSocket != 0) {
+		QueueSocketCommand_ov031_022051a8(*(void**)((char*)socket + 0x68), NULL);
 	}
-	void* var3 = func_ov031_02205134((void*)func_ov031_022069d0, arg0, 1);
-	*(int*)((char*)var3 + 8) = 0;
-	func_ov031_022051f4((Struct_ov031_02205194*)arg0, var3);
+	void* command = CreateSocketCommand_ov031_02205134((void*)func_ov031_022069d0, socket, 1);
+	*(int*)((char*)command + 8) = 0;
+	func_ov031_022051f4((Struct_ov031_02205194*)socket, command);
 	return 0;
 }

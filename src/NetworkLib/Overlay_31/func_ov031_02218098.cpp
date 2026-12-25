@@ -54,23 +54,23 @@ struct Struct_ov031_02218098 {
 
 extern "C" void func_ov031_02217f44(void*);
 extern "C" int func_ov031_02217f9c(void*);
-extern "C" void func_ov031_0220321c();
+extern "C" void ActivateConnection_ov031_0220321c();
 extern "C" int func_ov031_02218798(int);
 extern "C" void func_ov031_02207d60(void*, void*);
 extern "C" void func_ov031_0220aa68(unsigned char);
-extern "C" void func_ov031_022031bc(int, unsigned short, unsigned int);
+extern "C" void SetConnectionEndpoints_ov031_022031bc(int, unsigned short, unsigned int);
 extern "C" int func_ov031_02203358();
-extern "C" void func_ov031_02203250();
-extern "C" void func_ov031_02203178();
-extern "C" int func_ov031_02203a84(void*, int);
+extern "C" void DeactivateConnection_ov031_02203250();
+extern "C" void ClearContextConnection_ov031_02203178();
+extern "C" int SendConnectionData_ov031_02203a84(void*, int);
 extern "C" void func_ov031_02203b8c();
 extern "C" int func_ov031_02217ecc(char*);
 extern "C" int func_ov031_02203b1c();
-extern "C" int func_ov031_0220357c(unsigned int*);
+extern "C" int GetReceivedBytes_ov031_0220357c(unsigned int*);
 extern "C" int func_ov031_02217fb0(void*);
-extern "C" void func_ov031_02203670(int);
-extern "C" void func_ov031_022033e8();
-extern "C" void func_ov031_02203424();
+extern "C" void ConsumeReceivedBytes_ov031_02203670(int);
+extern "C" void StartConnectionClose_ov031_022033e8();
+extern "C" void WaitForConnectionClose_ov031_02203424();
 extern char data_ov031_02249d84[];
 extern int gLocalIPAddress_ov031_0224c9d0;
 
@@ -91,7 +91,7 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
         return;
     }
     request->unknown_1000_.serverAddress_12c_ = serverAddress;
-    func_ov031_0220321c();
+    ActivateConnection_ov031_0220321c();
     int length;
     if (request->unknown_1000_.isSecure_130_ == 1) {
         VectorizedMemset(secureConnection, 0, 0x830);
@@ -101,15 +101,15 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
         func_ov031_02207d60(data_ov031_02249d84, (void*)12);
         func_ov031_0220aa68(1);
     }
-    func_ov031_022031bc(0, request->unknown_1000_.port_134_, serverAddress);
+    SetConnectionEndpoints_ov031_022031bc(0, request->unknown_1000_.port_134_, serverAddress);
     if (func_ov031_02203358()) {
         request->unknown_1000_.status_20_ = 3;
-        func_ov031_02203250();
-        func_ov031_02203178();
+        DeactivateConnection_ov031_02203250();
+        ClearContextConnection_ov031_02203178();
         return;
     }
     char* requestText = request->unknown_1000_.pRequestText_9f8_;
-    length = func_ov031_02203a84(requestText, strlen(requestText));
+    length = SendConnectionData_ov031_02203a84(requestText, strlen(requestText));
     if (length <= 0) {
         request->unknown_1000_.status_20_ = 5;
         goto cleanup;
@@ -132,7 +132,7 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
             break;
         if (length > 0) {
             lastReceiveTime = GetCurrentTimestamp();
-            int receivedBytes = func_ov031_0220357c((unsigned int*)&length);
+            int receivedBytes = GetReceivedBytes_ov031_0220357c((unsigned int*)&length);
             if (!receivedBytes)
                 break;
             int copyLength = length;
@@ -150,10 +150,10 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
                 isHeaderReceived = func_ov031_02217fb0(request);
             }
             if ((unsigned int)length > (unsigned int)copyLength) {
-                func_ov031_02203670(length);
+                ConsumeReceivedBytes_ov031_02203670(length);
                 break;
             }
-            func_ov031_02203670(copyLength);
+            ConsumeReceivedBytes_ov031_02203670(copyLength);
         }
         if (request->unknown_1000_.responseBuffer_a08_.contentLength_28_ >= 0 && request->unknown_1000_.responseBuffer_a08_.bodyLength_2c_ >= request->unknown_1000_.responseBuffer_a08_.contentLength_28_)
             break;
@@ -166,15 +166,15 @@ extern "C" ARM void RunHTTPRequest_ov031_02218098(Struct_ov031_02218098* request
             goto cleanup;
         }
     }
-    func_ov031_022033e8();
-    func_ov031_02203424();
-    func_ov031_02203250();
-    func_ov031_02203178();
+    StartConnectionClose_ov031_022033e8();
+    WaitForConnectionClose_ov031_02203424();
+    DeactivateConnection_ov031_02203250();
+    ClearContextConnection_ov031_02203178();
     request->unknown_1000_.status_20_ = 8;
     return;
 cleanup:
-    func_ov031_022033e8();
-    func_ov031_02203424();
-    func_ov031_02203250();
-    func_ov031_02203178();
+    StartConnectionClose_ov031_022033e8();
+    WaitForConnectionClose_ov031_02203424();
+    DeactivateConnection_ov031_02203250();
+    ClearContextConnection_ov031_02203178();
 }

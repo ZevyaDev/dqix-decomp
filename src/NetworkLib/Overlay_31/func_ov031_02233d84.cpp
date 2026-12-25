@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02212ee8(void);
+extern "C" int AdvanceWifiConnection_ov031_02212ee8(void);
 extern "C" void func_ov031_02223b1c(void);
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
@@ -21,7 +21,7 @@ extern Struct_ov031_02290cd0_2 gConnectionTestPage_ov031_02290cd0;
 extern "C" ARM void func_ov031_02233d84(void* arg0) {
     int var0;
     if (gConnectionTestPage_ov031_02290cd0.unknown_4_ != 0) {
-        var0 = func_ov031_02212ee8();
+        var0 = AdvanceWifiConnection_ov031_02212ee8();
         if (var0 == 0) return;
     }
     func_ov031_02223b1c();

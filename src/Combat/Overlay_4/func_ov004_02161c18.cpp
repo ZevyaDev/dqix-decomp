@@ -59,11 +59,11 @@ public:
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_02161c18_2* FindMenuObject_ov004_0215e47c(void* menu, int id);
-extern "C" void func_ov004_0215e574(void* arg0, unsigned short arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov004_0215e49c(void*, int, int);
+extern "C" void CenterMenuTextLabel_ov004_0215e574(void* menu, unsigned short id, int width, int x, int arg4);
+extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" Struct_ov004_02161c18_2* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(Struct_ov004_02161c18_2* arg0);
-extern "C" void func_ov004_0215f6f4(void* arg0, short arg1, short arg2, int arg3);
+extern "C" void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut);
 
 extern struct Struct_ov004_021707e8_4 data_ov004_021707e8;
 extern struct Struct_ov004_02170b90_3 data_ov004_02170b90;
@@ -108,16 +108,16 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
     }
 
     if (data_ov004_02170b90.unknown_23f_ != 0) {
-        for (var6 = 0xd; var6 < 0xf; var6++) func_ov004_0215e49c(arg0, var6, 0x3a);
-        for (var6 = 0xf; var6 < 0x1d; var6++) func_ov004_0215e49c(arg0, var6, 0x11e);
-        func_ov004_0215e49c(arg0, 0x31, 0x3a);
-        func_ov004_0215e49c(arg0, 0x32, 0x3a);
+        for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x3a);
+        for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x11e);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x3a);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x3a);
         for (var5 = 0; var5 < 3; var5++) {
             var9 = FindMenuObjectById_ov023_021f6880(var2, var5 + 0x65);
             if (var9 != 0) var9->unknown_c_ &= ~8;
         }
     #if !defined(jpn)
-    func_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
+    CenterMenuTextLabel_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
 #endif
 
         var14 = &data_ov004_02170b90;
@@ -134,12 +134,12 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
             {
                 int var16;
                 int var17;
-                func_ov004_0215e49c(arg0, var4 + 0xd, var6 + 0x19f);
+                SetMenuTextLabelStringId_ov004_0215e49c(arg0, var4 + 0xd, var6 + 0x19f);
 #if !defined(jpn)
                 if (var4 == 0) {
-                    func_ov004_0215e574(arg0, var4 + 0xd, 0x80, 0, 0);
+                    CenterMenuTextLabel_ov004_0215e574(arg0, var4 + 0xd, 0x80, 0, 0);
                 } else {
-                    func_ov004_0215e574(arg0, var4 + 0xd, 0x80, 0x80, 0);
+                    CenterMenuTextLabel_ov004_0215e574(arg0, var4 + 0xd, 0x80, 0x80, 0);
                 }
 #endif
                 var9 = FindMenuObjectById_ov023_021f6880(var2, var4 + 0xd);
@@ -162,7 +162,7 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
                     if (var18 < 0) break;
                     var17 = 0xf;
                     if (var4 == 1) var17 = 0x16;
-                    func_ov004_0215e49c(arg0, var17 + var8, var18);
+                    SetMenuTextLabelStringId_ov004_0215e49c(arg0, var17 + var8, var18);
                     var9 = FindMenuObjectById_ov023_021f6880(var2, var17 + var8);
                     if (var9 != 0 && func_ov023_021f6f10(var9) == 8) var9->inline_ov004_02161c18_45(var7);
                 }
@@ -184,17 +184,17 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
         }
         if (var13[0] == 0 && var13[1] == 0) var3 = 1;
     } else {
-        for (var6 = 0xd; var6 < 0xf; var6++) func_ov004_0215e49c(arg0, var6, 0x3a);
-        for (var6 = 0xf; var6 < 0x1d; var6++) func_ov004_0215e49c(arg0, var6, 0x11e);
+        for (var6 = 0xd; var6 < 0xf; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x3a);
+        for (var6 = 0xf; var6 < 0x1d; var6++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var6, 0x11e);
         for (var5 = 0; var5 < 3; var5++) {
             var9 = FindMenuObjectById_ov023_021f6880(var2, var5 + 0x65);
             if (var9 != 0) var9->unknown_c_ |= 8;
         }
-        func_ov004_0215e49c(arg0, 0x31, 0x1e2);
-        func_ov004_0215e49c(arg0, 0x32, 0x1e3);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x1e2);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x1e3);
 #if !defined(jpn)
-        func_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
-        func_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
 #endif
     }
 
@@ -206,6 +206,6 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
         var9 = FindMenuObjectById_ov023_021f6880(var2, var1 + 0x64);
         if (var9 != 0 && func_ov023_021f6f10(var9) == 0x13) var9->inline_ov004_02161c18_45(var0);
     }
-    func_ov004_0215f6f4(arg0, data_ov004_021707e8.unknown_b_, data_ov004_021707e8.unknown_6_, var3);
+    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.unknown_b_, data_ov004_021707e8.unknown_6_, var3);
     return 0;
 }

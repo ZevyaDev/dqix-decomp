@@ -6,7 +6,7 @@ struct Struct_ov031_02213dd8;
 extern "C" unsigned int func_ov031_022140b0(Struct_ov031_02213dd8*);
 struct Struct_ov031_02213dd8_2;
 extern "C" unsigned int func_ov031_022140cc(Struct_ov031_02213dd8_2*);
-extern "C" void func_ov031_0220d010(void*, void*, unsigned int);
+extern "C" void ConnectToAccessPoint_ov031_0220d010(void*, void*, unsigned int);
 
 // USA: func_ov031_02213dd8
 extern "C" ARM int func_ov031_02213dd8(char* arg0) {
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov031_02213dd8(char* arg0) {
 			}
 		}
 		unsigned int var5 = func_ov031_022140cc((Struct_ov031_02213dd8_2*)arg0);
-		func_ov031_0220d010(var1, arg0 + 0xcb8, var2 | var5);
+		ConnectToAccessPoint_ov031_0220d010(var1, arg0 + 0xcb8, var2 | var5);
 	} else if (var0 == 9) {
 		*(unsigned char*)(arg0 + 0xd15) = 0;
 		*(unsigned long long*)(arg0 + 0xcb0) = GetCurrentTimestamp();

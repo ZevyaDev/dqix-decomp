@@ -10,7 +10,7 @@ struct Struct_ov031_022075a4;
 struct Struct_ov031_02207230 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short port_2_;
     unsigned char unknown_4_[4];
 };
 struct Struct_ov031_02244e44_5 { unsigned long long unknown_0_; };
@@ -19,7 +19,7 @@ struct Struct_02245528 {
     signed char unknown_2d_;
     unsigned char unknown_2e_;
     unsigned char unknown_2f_[6];
-    unsigned char unknown_35_;
+    unsigned char sessionStep_35_;
     unsigned char unknown_36_[0x390 - 0x36];
     unsigned char unknown_390_;
     unsigned char unknown_391_;
@@ -77,27 +77,27 @@ extern Struct_ov031_02249594 gConnectRetryDelays_ov031_02249594[4];
 extern int gIsHostLookupMutexUninitialized_ov031_0224c8a4;
 extern Mutex data_ov031_02291e50;
 extern Struct_ov031_02291e04_4 data_ov031_02291e04;
-extern "C" Struct_ov031_022075a4* func_ov031_022071d8(int, int, int);
+extern "C" Struct_ov031_022075a4* CreateSocket_ov031_022071d8(int, int, int);
 extern "C" int func_ov031_022075a4(Struct_ov031_022075a4*, int, int);
 extern "C" Struct_ov031_02244e44* func_ov031_02207440(Struct_ov031_022075a4*);
-extern "C" int func_ov031_02207230(void*, Struct_ov031_02207230*);
-extern "C" int func_ov031_0220783c(int*, int, int, int);
+extern "C" int ConnectSocket_ov031_02207230(void*, Struct_ov031_02207230*);
+extern "C" int WaitForSocketEvents_ov031_0220783c(int*, int, int, int);
 extern "C" int func_ov031_0220728c(int, int, int);
 extern "C" int func_ov031_02245750(Struct_02245528*, Struct_ov031_02244e44_4*);
-extern "C" int func_ov031_02207434(Struct_ov031_022075a4*);
-extern "C" void func_ov031_022077c0();
+extern "C" int CloseSocket_ov031_02207434(Struct_ov031_022075a4*);
+extern "C" void ShutdownIPStack_ov031_022077c0();
 extern "C" void func_ov031_02245938();
 extern "C" int GetAccessPointConnectionState_ov031_0220d540();
-extern "C" void func_ov031_02245528(Struct_02245528*, int);
+extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 
 // USA: func_ov031_02244e44
 extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
-    switch (arg0->unknown_35_) {
+    switch (arg0->sessionStep_35_) {
     case 0:
-        arg0->unknown_42c_ = func_ov031_022071d8(2, 1, 0);
-        if ((int)arg0->unknown_42c_ < 0) { arg0->unknown_35_ = 5; break; }
+        arg0->unknown_42c_ = CreateSocket_ov031_022071d8(2, 1, 0);
+        if ((int)arg0->unknown_42c_ < 0) { arg0->sessionStep_35_ = 5; break; }
         func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) & ~4);
-        arg0->unknown_35_ = 1;
+        arg0->sessionStep_35_ = 1;
         arg0->unknown_2d_ = -1;
         arg0->unknown_2e_ = 0;
     case 2: {
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
             unsigned long long var3 = GetCurrentTimestamp();
             unsigned long long var4 = arg0->unknown_3c8_.unknown_0_;
             if (((var3 - var4) << 6) / 0x82ea >= (unsigned long long)var2 || var3 < var4) {
-                arg0->unknown_35_ = 1;
+                arg0->sessionStep_35_ = 1;
                 if (arg0->unknown_2e_) arg0->unknown_2e_ = 0;
                 else {
                     arg0->unknown_2d_++;
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
                 break;
             }
         } else {
-            arg0->unknown_35_ = 1;
+            arg0->sessionStep_35_ = 1;
             arg0->unknown_2d_ = 0;
             arg0->unknown_2e_ = 0;
             arg0->unknown_3b8_.unknown_0_ = GetCurrentTimestamp();
@@ -136,17 +136,17 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         LockMutex(&data_ov031_02291e50);
         Struct_ov031_02244e44* var5 = func_ov031_02207440(data_ov031_02291e04.unknown_34_);
         UnlockMutex(&data_ov031_02291e50);
-        if (!var5) { arg0->unknown_35_ = 5; break; }
+        if (!var5) { arg0->sessionStep_35_ = 5; break; }
         Struct_ov031_02207230 var6;
         memset(&var6, 0, 8);
         unsigned short var7 = data_ov031_02291e04.unknown_8_;
         var6.unknown_0_ = 8;
         var6.unknown_1_ = 2;
-        var6.unknown_2_ = ((var7 >> 8) & 0xff) | ((var7 << 8) & 0xff00);
+        var6.port_2_ = ((var7 >> 8) & 0xff) | ((var7 << 8) & 0xff00);
         VectorizedInvertedMemcpy(*var5->unknown_c_, var6.unknown_4_, var5->unknown_a_);
         GetCurrentTimestamp();
         func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
-        int var8 = func_ov031_02207230(arg0->unknown_42c_, &var6);
+        int var8 = ConnectSocket_ov031_02207230(arg0->unknown_42c_, &var6);
         if (var8 == -26) {
             unsigned long long var9 = ((GetCurrentTimestamp() - arg0->unknown_3c0_.unknown_0_) << 6) / 0x82ea;
             if (var9 >= 0x3a98) var8 = -76;
@@ -154,12 +154,12 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         if (var8 == -26) {
             arg0->unknown_3c8_.unknown_0_ = GetCurrentTimestamp();
             arg0->unknown_2e_ = 1;
-            arg0->unknown_35_ = 2;
+            arg0->sessionStep_35_ = 2;
             SleepCurrentContext(5);
             break;
         }
         if (var8 >= 0 || var8 == -30) {
-            arg0->unknown_35_ = 4;
+            arg0->sessionStep_35_ = 4;
             break;
         }
         if (var8 != -76) goto Failed;
@@ -172,11 +172,11 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         }
         if (arg0->unknown_2d_ < 5) {
             arg0->unknown_3c8_.unknown_0_ = GetCurrentTimestamp();
-            arg0->unknown_35_ = 2;
+            arg0->sessionStep_35_ = 2;
             SleepCurrentContext(5);
         } else {
         Failed:
-            arg0->unknown_35_ = 5;
+            arg0->sessionStep_35_ = 5;
         }
         break;
     }
@@ -184,7 +184,7 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         GetCurrentTimestamp();
         func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
         int var11[2];
-        if (func_ov031_0220783c(var11, 1, 0x7fd88, 0) > 0) {
+        if (WaitForSocketEvents_ov031_0220783c(var11, 1, 0x7fd88, 0) > 0) {
             Struct_ov031_02244e44_4 var12;
             memset(&var12, 0, 0x14);
             if (func_ov031_0220728c((int)arg0->unknown_42c_, (int)&var12, 0x14) < 0) {
@@ -199,16 +199,16 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
                         }
                     }
                 }
-                arg0->unknown_35_ = 5;
+                arg0->sessionStep_35_ = 5;
             } else {
                 GetCurrentTimestamp();
                 Struct_ov031_02244e44_4 var15;
                 memcpy(&var15, &var12, 0x14);
                 arg0->unknown_390_ = func_ov031_02245750(arg0, &var15);
-                arg0->unknown_35_ = 5;
+                arg0->sessionStep_35_ = 5;
             }
         } else {
-            arg0->unknown_35_ = 5;
+            arg0->sessionStep_35_ = 5;
             func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) & ~4);
         }
         break;
@@ -217,23 +217,23 @@ extern "C" ARM void func_ov031_02244e44(Struct_02245528* arg0) {
         GetCurrentTimestamp();
         func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
         func_ov031_022075a4(arg0->unknown_42c_, 4, func_ov031_022075a4(arg0->unknown_42c_, 3, 0) | 4);
-        if (func_ov031_02207434(arg0->unknown_42c_) == 0) {
+        if (CloseSocket_ov031_02207434(arg0->unknown_42c_) == 0) {
             SleepCurrentContext(1);
             for (int var16 = 0; var16 < 0x7530; var16++) {
-                if (func_ov031_02207434(arg0->unknown_42c_) != -26) break;
+                if (CloseSocket_ov031_02207434(arg0->unknown_42c_) != -26) break;
                 SleepCurrentContext(1);
             }
         }
         arg0->unknown_42c_ = (Struct_ov031_022075a4*)-1;
-        func_ov031_022077c0();
+        ShutdownIPStack_ov031_022077c0();
         func_ov031_02245938();
         arg0->unknown_3a8_.unknown_0_ = GetCurrentTimestamp() + 0xefb5f7;
-        arg0->unknown_35_ = 6;
+        arg0->sessionStep_35_ = 6;
         break;
     case 6:
         if (!GetAccessPointConnectionState_ov031_0220d540()) {
             GetCurrentTimestamp();
-            func_ov031_02245528(arg0, 0);
+            SetWirelessSessionState_ov031_02245528(arg0, 0);
             arg0->unknown_391_ = 1;
         }
         break;

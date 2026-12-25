@@ -2,7 +2,7 @@
 
 struct Struct_ov031_02211b28;
 struct Struct_ov031_0224e5ac {
-    void* unknown_0_;
+    void* pFree_0_;
     void* unknown_4_;
 };
 

@@ -19,7 +19,7 @@ extern "C" int GetPartyOrderEntryAtMemberListRow_ov000_021815c8(void* battleUI);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(struct Struct_ov000_021735d0_3* battleUI);
 extern "C" void OpenPanelMenu_ov000_02176634(void* battleUI, struct Struct_ov000_021735d0_2* panel, int windowId, int panelCount, int enemyTargetCount);
-extern "C" int func_ov000_0217c5f4(void* arg0);
+extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void* battleUI);
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, struct Struct_ov000_021735d0_2* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov000_0217db4c(struct Struct_ov000_0217db4c* arg0, int 
         arg0->unknown_1d68_++;
         arg0->unknown_1d60_[arg0->unknown_1d68_] = 0x20;
         OpenPanelMenu_ov000_02176634(arg0, GetSelectedMemberPanel_ov000_0217f8c0((struct Struct_ov000_021735d0_3*)arg0), arg0->unknown_1d60_[arg0->unknown_1d68_], arg1, arg2);
-    } else if (func_ov000_0217c5f4(arg0)) {
+    } else if (IsBattleMenuCancelPressed_ov000_0217c5f4(arg0)) {
         arg0->unknown_956_ = 0;
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);

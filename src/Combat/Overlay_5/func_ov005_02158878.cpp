@@ -45,7 +45,7 @@ extern "C" void func_ov005_021589f4(Struct_ov005_02153954* arg0);
 extern "C" int BuildEquipMenuMessage_ov005_02158b3c(void* equipMenuUI, void* textBuffer);
 extern "C" Struct_ov005_02158e04* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char*);
-extern "C" int func_ov005_02157190(void* arg0);
+extern "C" int IsEquipMenuConfirmPressed_ov005_02157190(void* arg0);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowManager, int isAll);
 // USA: func_ov005_02158878
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov005_02158878(Struct_ov005_02153954* arg0) {
     unsigned char var1;
     var1 = g_touchInput.pressed_;
     var0 = 0;
-    int var2 = func_ov005_02157190(arg0);
+    int var2 = IsEquipMenuConfirmPressed_ov005_02157190(arg0);
     if (var2 | var1) {
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, var0);
         if (arg0->unknown_3dd2_ != 0) {

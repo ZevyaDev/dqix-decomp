@@ -82,7 +82,7 @@ extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" GlobalFlags_02038598_4* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
-extern "C" void func_ov017_02191fec(GameResources*, int);
+extern "C" void RequestCombatantStatusLooks_ov017_02191fec(GameResources*, int);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void RestartMapDisplay_020dc2d0(int);
@@ -176,7 +176,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         eventTask->unknown_138_ = 0;
     }
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x20000);
-    for (int i = 0; i < 4; i++) func_ov017_02191fec(gameResources, i);
+    for (int i = 0; i < 4; i++) RequestCombatantStatusLooks_ov017_02191fec(gameResources, i);
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x400f);
     Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
     if (eventTask->unknown_104_ && !battleManager->unknown_2_ && (!zoneEntry->unknown_2_ || eventTask->unknown_10c_) &&

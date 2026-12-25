@@ -9,7 +9,7 @@ enum { Enum_02073d58_24 = 0x18 };
 
 struct Struct_02028430;
 struct Struct_02028430_2;
-extern "C" Struct_02028430_2* func_02028430(Struct_02028430* arg0, int arg1);
+extern "C" Struct_02028430_2* GetNodeGraphNodeByIndex_02028430(Struct_02028430* graph, int nodeIndex);
 
 struct Struct_02073d58 {
     unsigned short unknown_0_0_ : 2;
@@ -29,7 +29,7 @@ extern "C" ARM int func_02073d58(int arg0, void* arg1, int arg2) {
         if (!var5) continue;
         if (!var5->obj3D_.IsVisible()) continue;
         unsigned short var6 = var5->unknown_ac_.unknown_b8_;
-        Struct_02028430_2* var7 = func_02028430((Struct_02028430*)((char*)arg1 + Enum_02073d58_24), var6);
+        Struct_02028430_2* var7 = GetNodeGraphNodeByIndex_02028430((Struct_02028430*)((char*)arg1 + Enum_02073d58_24), var6);
         if (!var7) continue;
         if (*(unsigned char*)var7 == arg0) return 1;
     }

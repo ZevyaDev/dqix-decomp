@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 extern "C" unsigned short func_ov031_0223911c(void);
-extern "C" int func_ov031_02239be8(void);
-extern "C" int func_ov031_0223a47c(void);
+extern "C" int GetWirelessState_ov031_02239be8(void);
+extern "C" int ShutDownWirelessSession_ov031_0223a47c(void);
 extern "C" int func_ov031_02239130(int arg0);
 extern "C" void func_ov031_022387f4(int arg0, int arg1);
 extern "C" int func_ov031_02238c40(void);
@@ -63,9 +63,9 @@ extern "C" ARM void func_ov031_0223ac38(void) {
 	case 6:
 		break;
 	case 0:
-		switch (func_ov031_02239be8()) {
+		switch (GetWirelessState_ov031_02239be8()) {
 		case 1:
-			func_ov031_0223a47c();
+			ShutDownWirelessSession_ov031_0223a47c();
 			break;
 		case 0:
 			gSettingsTransfer_ov031_02290d20->unknown_a90_ = 0x1f;

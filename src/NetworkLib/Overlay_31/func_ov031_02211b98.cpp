@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0224e5ac {
-	void* unknown_0_;
+	void* pFree_0_;
 	void* unknown_4_;
 };
 
@@ -11,11 +11,11 @@ extern "C" void* func_ov031_02211b20(void*);
 
 typedef void (*Type_ov031_02211b98)(void*, void*, int);
 
-// USA: func_ov031_02211b98
-extern "C" ARM void func_ov031_02211b98(void* arg0, void* arg1) {
-	if (arg1 == NULL) return;
-	void* var0 = func_ov031_02211b20(arg1);
-	int var1 = *(int*)((char*)var0 + 4) + 0x20;
-	Type_ov031_02211b98 var2 = (Type_ov031_02211b98)gNetworkAllocatorProcs_ov031_0224e5ac.unknown_0_;
-	var2(arg0, var0, var1);
+// USA: FreeNetworkMemory_ov031_02211b98
+extern "C" ARM void FreeNetworkMemory_ov031_02211b98(void* allocationLabel, void* block) {
+	if (block == NULL) return;
+	void* allocationStart = func_ov031_02211b20(block);
+	int allocationSize = *(int*)((char*)allocationStart + 4) + 0x20;
+	Type_ov031_02211b98 release = (Type_ov031_02211b98)gNetworkAllocatorProcs_ov031_0224e5ac.pFree_0_;
+	release(allocationLabel, allocationStart, allocationSize);
 }

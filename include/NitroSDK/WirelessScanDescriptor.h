@@ -27,10 +27,10 @@ struct Struct_ov031_0220ec04_2 {
     int unknown_4_;
     Struct_ov031_0220ec04_2* unknown_8_;
     Struct_ov031_0220ec04_2* unknown_c_;
-    Struct_ov031_0220ec04_3 unknown_10_;
+    Struct_ov031_0220ec04_3 description_10_;
 };
 
-extern "C" Struct_ov031_0220ec04_3* func_ov031_0220ec04(int arg0);
+extern "C" Struct_ov031_0220ec04_3* GetFoundAccessPointDescription_ov031_0220ec04(int accessPointIndex);
 extern "C" Struct_ov031_0220ec04_2* func_ov031_0220ee50(int arg0);
 
 #endif

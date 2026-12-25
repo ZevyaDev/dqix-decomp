@@ -17,7 +17,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" unsigned int func_ov003_02175898(char* arg0, void* arg1);
+extern "C" unsigned int GetShopItemPrice_ov003_02175898(char* shop, void* item);
 extern "C" void func_ov003_02176798(void* arg0);
 
 // USA: func_ov003_02175924
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov003_02175924(char* arg0) {
     if (var2 == 0) {
         return 0;
     }
-    unsigned int var3 = func_ov003_02175898(arg0, var2);
+    unsigned int var3 = GetShopItemPrice_ov003_02175898(arg0, var2);
     unsigned int var4 = *(unsigned char*)(arg0 + Enum_ov003_02175924_4156) * var3;
     unsigned int var5 = *(unsigned int*)((char*)var0 + 0xf6c);
     if (var5 < var4) {

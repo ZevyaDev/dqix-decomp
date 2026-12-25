@@ -12,55 +12,55 @@ extern "C" int func_ov031_022154f8(void);
 extern "C" void func_ov031_02219178(void);
 extern "C" void func_ov031_02219080(void);
 
-// USA: func_ov031_0221525c
-extern "C" ARM int func_ov031_0221525c(void) {
-	int var0 = GetWifiConnectionStep_ov031_022134b0();
-	char* var1 = GetWifiConnectionBuffer_ov031_022133f8(0x10);
+// USA: AdvanceIPStartupAndConnectionTest_ov031_0221525c
+extern "C" ARM int AdvanceIPStartupAndConnectionTest_ov031_0221525c(void) {
+	int connectionStep = GetWifiConnectionStep_ov031_022134b0();
+	char* connectionData = GetWifiConnectionBuffer_ov031_022133f8(0x10);
 
 	if (GetAccessPointConnectionState_ov031_0220d540() == 9) {
-		unsigned int var2 = var0 - 0xa;
-		if (var2 <= 5) {
-			switch (var2) {
+		unsigned int stepOffset = connectionStep - 0xa;
+		if (stepOffset <= 5) {
+			switch (stepOffset) {
 			case 0:
-				var0 = func_ov031_02215358(var1);
+				connectionStep = func_ov031_02215358(connectionData);
 				break;
 			case 2:
-				var0 = func_ov031_022153bc(var1);
+				connectionStep = func_ov031_022153bc(connectionData);
 				break;
 			case 3:
-				var0 = func_ov031_0221544c();
+				connectionStep = func_ov031_0221544c();
 				break;
 			case 4:
-				var0 = func_ov031_02215478(var1);
+				connectionStep = func_ov031_02215478(connectionData);
 				break;
 			case 5:
-				var0 = func_ov031_022154e4(var1);
+				connectionStep = func_ov031_022154e4(connectionData);
 				break;
 			case 1:
-				var0 = func_ov031_022154f8();
+				connectionStep = func_ov031_022154f8();
 				break;
 			}
 		}
 		goto done;
 	}
 
-	if (var0 == 0xb) goto handle_b;
-	if (var0 == 0xe) goto handle_e;
-	if (var0 != 0xf) goto common;
-	var0 = func_ov031_022154e4(var1);
+	if (connectionStep == 0xb) goto handle_b;
+	if (connectionStep == 0xe) goto handle_e;
+	if (connectionStep != 0xf) goto common;
+	connectionStep = func_ov031_022154e4(connectionData);
 	goto done;
 handle_b:
-	var0 = func_ov031_022154f8();
+	connectionStep = func_ov031_022154f8();
 	goto done;
 handle_e:
 	func_ov031_02219178();
 	func_ov031_02219080();
 common:
 	{
-		unsigned char var3 = *(unsigned char*)(var1 + 0xd13);
-		*(unsigned char*)(var1 + var3 * 4 + 0x444) = 2;
+		unsigned char accessPointIndex = *(unsigned char*)(connectionData + 0xd13);
+		*(unsigned char*)(connectionData + accessPointIndex * 4 + 0x444) = 2;
 	}
-	var0 = 0xb;
+	connectionStep = 0xb;
 done:
-	return var0;
+	return connectionStep;
 }

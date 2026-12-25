@@ -2,10 +2,10 @@
 #include "NitroSDK/Memory/SignedAllocator.h"
 
 struct Struct_020546c8;
-extern "C" void* func_02055168(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffSizeKeys_02055168(struct Struct_020546c8* beffResource);
 
 struct Struct_020557a4;
-extern "C" float func_020578e8(Struct_020557a4* arg0, Struct_020557a4* arg1);
+extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4* node, Struct_020557a4* nextNode);
 
 struct Struct_020557a4_2 {
     char unknown_0_[4];
@@ -25,7 +25,7 @@ struct Struct_020557a4_2 {
 
 // USA: func_020557a4
 extern "C" ARM void func_020557a4(struct Struct_020557a4_2* arg0) {
-    void* var0 = func_02055168((struct Struct_020546c8*)arg0->pBeffResource_30_);
+    void* var0 = GetBeffSizeKeys_02055168((struct Struct_020546c8*)arg0->pBeffResource_30_);
 
     {
         if (*(unsigned char*)((char*)var0 + 0x10) <= 1)
@@ -47,7 +47,7 @@ extern "C" ARM void func_020557a4(struct Struct_020557a4_2* arg0) {
             ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xec))->GetNthElement(arg0->unknown_5c_);
         if (var2 == NULL)
             goto b2;
-        arg0->unknown_4c_ = func_020578e8((Struct_020557a4*)var1, (Struct_020557a4*)var2);
+        arg0->unknown_4c_ = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var1, (Struct_020557a4*)var2);
     }
 
 b2:
@@ -71,7 +71,7 @@ b2:
             ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xf8))->GetNthElement(arg0->unknown_5e_);
         if (var4 == NULL)
             goto b3;
-        arg0->unknown_50_ = func_020578e8((Struct_020557a4*)var3, (Struct_020557a4*)var4);
+        arg0->unknown_50_ = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var3, (Struct_020557a4*)var4);
     }
 
 b3:
@@ -95,7 +95,7 @@ b3:
             ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x104))->GetNthElement(arg0->unknown_60_);
         if (var6 == NULL)
             goto b4;
-        arg0->unknown_54_ = func_020578e8((Struct_020557a4*)var5, (Struct_020557a4*)var6);
+        arg0->unknown_54_ = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var5, (Struct_020557a4*)var6);
     }
 
 b4:
@@ -119,7 +119,7 @@ b4:
             ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x110))->GetNthElement(arg0->unknown_62_);
         if (var8 == NULL)
             goto done;
-        arg0->unknown_58_ = func_020578e8((Struct_020557a4*)var7, (Struct_020557a4*)var8);
+        arg0->unknown_58_ = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var7, (Struct_020557a4*)var8);
     }
 
 done:

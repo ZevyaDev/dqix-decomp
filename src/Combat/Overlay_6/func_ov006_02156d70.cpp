@@ -120,7 +120,7 @@ struct Struct_ov006_02156d70_2 {
 
 extern "C" void UpdateEffectLoader_020dbdc0(EffectLoader_020dbd9c* effectLoader);
 extern "C" void InitEffectParams_02078484(EffectParams_02078398_2* params);
-extern "C" void func_020dbfa4(Struct_020dbfa4* arg0, int arg1);
+extern "C" void PlayLoadedEffect_020dbfa4(Struct_020dbfa4* effectLoader, int effectParams);
 
 extern char data_ov006_02160089[];
 extern char data_ov006_02160092[];
@@ -146,6 +146,6 @@ extern "C" ARM void func_ov006_02156d70(Struct_ov006_02154614* arg0) {
         var0.unknown_2c_.unknown_0_ = -0x41;
         var0.unknown_2c_.unknown_4_ = -0xaac;
         var0.unknown_2c_.unknown_8_ = 0x4526;
-        func_020dbfa4((Struct_020dbfa4*)&arg0->unknown_12a0_, (int)&var0);
+        PlayLoadedEffect_020dbfa4((Struct_020dbfa4*)&arg0->unknown_12a0_, (int)&var0);
     }
 }

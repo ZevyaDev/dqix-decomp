@@ -15,7 +15,7 @@ extern unsigned char data_ov031_0224f650[0x20];
 extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[];
 extern unsigned char data_ov031_02245fb8[];
 
-extern "C" int func_ov031_0220cdd4(int, int, int);
+extern "C" int StartOrStopAccessPointSearch_ov031_0220cdd4(int, int, int);
 extern "C" int func_ov031_0221ef80(void);
 
 // USA: func_ov031_0221f02c
@@ -46,7 +46,7 @@ extern "C" THUMB int func_ov031_0221f02c(const unsigned char* arg0, const unsign
         gAOSSWirelessState_ov031_0224f620.unknown_14_ = data_ov031_02245fb8;
     }
     if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 3) {
-        if (func_ov031_0220cdd4((int)gAOSSWirelessState_ov031_0224f620.unknown_10_, (int)gAOSSWirelessState_ov031_0224f620.unknown_14_,
+        if (StartOrStopAccessPointSearch_ov031_0220cdd4((int)gAOSSWirelessState_ov031_0224f620.unknown_10_, (int)gAOSSWirelessState_ov031_0224f620.unknown_14_,
                                         gAOSSWirelessState_ov031_0224f620.unknown_4_) == 3) {
             gAOSSWirelessState_ov031_0224f620.unknown_18_ = 6;
             SetIRQInterruptState(var0);

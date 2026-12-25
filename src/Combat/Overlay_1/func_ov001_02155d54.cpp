@@ -3,7 +3,7 @@
 #include "Resource/GameResources.h"
 
 class Struct_ov001_02155d54;
-extern "C" int func_ov028_021d8d40(Struct_ov001_02155d54* arg0, unsigned short arg1);
+extern "C" int UpdateStaffRoll_ov028_021d8d40(Struct_ov001_02155d54* staffRollPlayer, unsigned short elapsedFrames);
 extern "C" int func_ov001_02156858(void*);
 struct GameResources;
 void UnlockAndSetBrightness(GameResources*, int, int);
@@ -20,7 +20,7 @@ extern "C" ARM int func_ov001_02155d54(void* arg0) {
     GameResources* var0 = GetGameResources();
     int var1 = *(int*)((char*)arg0 + 0x160 + Enum_ov001_02155d54_0);
     if (var1 != 0) {
-        int var2 = func_ov028_021d8d40((Struct_ov001_02155d54*)var1, 2);
+        int var2 = UpdateStaffRoll_ov028_021d8d40((Struct_ov001_02155d54*)var1, 2);
         *((unsigned char*)arg0 + 0x164 + Enum_ov001_02155d54_0) = (var2 != 0);
     }
     if (func_ov001_02156858(arg0) != 0) {

@@ -9,14 +9,14 @@ struct Struct_ov031_02235cdc {
     unsigned char unknown_4e6_2_ : 6;
 };
 extern Struct_ov031_02235cdc* gConnectionSettings_ov031_02290cfc;
-extern "C" int func_ov031_0223dd34(unsigned char*, int);
+extern "C" int GetBoundedStringLength_ov031_0223dd34(unsigned char*, int);
 extern "C" unsigned int func_ov031_02236760(unsigned int);
 
 // USA: func_ov031_02235cdc
 extern "C" ARM void func_ov031_02235cdc(unsigned char* arg0) {
     int var0;
     VectorizedMemset(gConnectionSettings_ov031_02290cfc->unknown_480_, 0, 16);
-    int var1 = func_ov031_0223dd34(arg0, 32);
+    int var1 = GetBoundedStringLength_ov031_0223dd34(arg0, 32);
     switch (var1) {
     case 0:
     case 10:

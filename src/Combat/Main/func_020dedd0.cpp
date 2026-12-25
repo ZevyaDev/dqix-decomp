@@ -5,7 +5,7 @@ struct ItemData_0201099c_9 {
 };
 
 struct Struct_020de5b0_2 {
-    unsigned short unknown_0_;
+    unsigned short count_0_;
     unsigned char unknown_2_[10];
     struct ItemData_0201099c_9* pItems_c_;
 };

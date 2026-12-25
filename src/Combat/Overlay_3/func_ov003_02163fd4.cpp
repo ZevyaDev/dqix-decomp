@@ -59,7 +59,7 @@ extern "C" int func_ov003_02160b50(void *);
 extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
-extern "C" void func_ov003_02166f80(void*, int, int);
+extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void*, int, int);
 
 // USA: UpdateRapportalMenu_ov003_02163fd4
 extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *pattyMenu) {
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *
                     }
                     break;
                 case 0xa9:
-                    func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                     if (CountCharactersOutsideParty_ov003_02160b84(pattyMenu) == 0) {
                         pattyMenu->state_4a3_  = 0xe;
                         pattyMenu->step_4a4_ = 0;
@@ -134,7 +134,7 @@ extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *
                     }
                     break;
                 case 0xaa:
-                    func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                     messageIds[0]        = 0x11;
                     pattyMenu->state_4a3_  = 0xc;
                     pattyMenu->step_4a4_ = 0;
@@ -142,26 +142,26 @@ extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *
                 case 0xc0:
                 case 0xc2:
                     pattyMenu->flags_464_ |= 0x2000;
-                    func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                     messageIds[0] = 0x31;
                     messageIds[1] = 1;
                     break;
                 case 0xc1:
                 case 0xc3:
                     pattyMenu->flags_464_ |= 0x2000;
-                    func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                     messageIds[0] = 0x32;
                     messageIds[1] = 1;
                     break;
                 case 0xa8:
                     pattyMenu->flags_464_ |= 0x2000;
-                    func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                     messageIds[0] = 0x10;
                     messageIds[1] = 1;
                     break;
                 case 0xab:
                     pattyMenu->flags_464_ |= 0x2000;
-                    func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                     messageIds[0] = 0x1e;
                     messageIds[1] = 1;
                     break;
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateRapportalMenu_ov003_02163fd4(Struct_ov003_02154af4_3 *
             messageIds[0] = 0x2d;
         }
     } else if (step == 2) {
-        func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 0);
+        SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 0);
         pattyMenu->step_4a4_ = 1;
     }
 }

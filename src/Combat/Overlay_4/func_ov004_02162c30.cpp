@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 
-extern "C" int func_ov004_0215f74c(int arg0, int arg1);
+extern "C" int HasPartyMember_ov004_0215f74c(int menu, int partyMemberIndex);
 extern "C" void func_ov004_0215fdfc(void*);
 extern "C" void BuildLearnedSkillLists_ov004_0215eb40(void*);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov004_02162c30(void* arg0) {
 #endif
 
     void* var0 = *(void**)(D021707e8 + 0x1c);
-    if (!func_ov004_0215f74c((int)arg0, (int)var0)) {
+    if (!HasPartyMember_ov004_0215f74c((int)arg0, (int)var0)) {
         func_ov004_0215fdfc(arg0);
         return 0;
     }

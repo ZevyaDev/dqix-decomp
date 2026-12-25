@@ -46,7 +46,7 @@ extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, in
 extern "C" float func_ov000_0215641c(struct Random* arg0, int arg1);
 int NextRandomMax(struct Random* random, int maximum);
 extern "C" int CanBecomeInactive_02088418(struct ModifiableCombatStats_02088418* stats, int cause, int actionId);
-extern "C" int func_0208824c(unsigned char* arg0);
+extern "C" int CanBeParalysed_0208824c(unsigned char* stats);
 extern "C" int CanBeConfused_020883ac(unsigned char* stats);
 
 static inline int inline_ov000_02156cc4_2(int arg0) {
@@ -83,7 +83,7 @@ extern "C" ARM int TryEnthrallEnemy_ov000_0215704c(struct Random* battle, int co
             struct Struct_ov000_02182aa0 effectTable = gInitialCharmEffectTable_ov000_02182aa0;
             effectTable.effects_0_[0].isAllowed_3_ = CanBecomeInactive_02088418((struct ModifiableCombatStats_02088418*)enemy->pCurrentStats_138_, 10, 0);
             effectTable.effects_0_[1].susceptibility_1_ = enemy->pCurrentStats_138_->paralysisSusceptibility_4e_;
-            effectTable.effects_0_[1].isAllowed_3_ = func_0208824c((unsigned char*)enemy->pCurrentStats_138_);
+            effectTable.effects_0_[1].isAllowed_3_ = CanBeParalysed_0208824c((unsigned char*)enemy->pCurrentStats_138_);
             effectTable.effects_0_[2].susceptibility_1_ = enemy->pCurrentStats_138_->confusionSusceptibility_4a_;
             effectTable.effects_0_[2].isAllowed_3_ = CanBeConfused_020883ac((unsigned char*)enemy->pCurrentStats_138_);
             int effectRoll = NextRandomMax(battle, 100);

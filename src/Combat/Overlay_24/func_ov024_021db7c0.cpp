@@ -7,8 +7,8 @@ struct Struct_020878b4;
 struct Struct_ov024_021db7c0_2;
 struct Struct_ov024_021db7c0_3;
 
-extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021db7c0_2* arg0, int arg1, int arg2, struct Struct_ov024_021db7c0_3* arg3, int arg4);
-extern "C" int func_02087860(Struct_02087860*, unsigned char);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021db7c0_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021db7c0_3* action, int amount);
+extern "C" int CanChangeDefenseBuff_02087860(Struct_02087860*, unsigned char);
 extern "C" int ChangeDefenseBuff_020878b4(struct Struct_020878b4* stats, int stages);
 void UpdateCombatantDefense(int unused, int combatantId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -54,8 +54,8 @@ extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_0
     if (var4 > 2) var4 = 2;
     if (var4 < 0) var3 = 1;
     if (arg6) {
-        var1 = func_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
-        if (func_02087860((struct Struct_02087860*)var0->currentStats_, var3)) {
+        var1 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
+        if (CanChangeDefenseBuff_02087860((struct Struct_02087860*)var0->currentStats_, var3)) {
             var5 = ChangeDefenseBuff_020878b4((struct Struct_020878b4*)var0->currentStats_, (signed char)var4);
             UpdateCombatantDefense((int)arg0->pBattle_10_, arg2);
             var2 = 1;

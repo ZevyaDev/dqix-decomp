@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0223bf48(int, void*);
+extern "C" int PushPointerToStack_ov031_0223bf48(int, void*);
 extern void* gOAMBuffers_ov031_02290d60;
 
 struct OAMEntry_ov031_0223da58 { unsigned int words01_0_; };
@@ -11,6 +11,6 @@ extern "C" ARM int FreeOAMEntry_ov031_0223da58(OAMEntry_ov031_0223da58* oamEntry
     int isSubScreen = 0;
     char* oamImages = (char*)gOAMBuffers_ov031_02290d60;
     if ((char*)oamEntry >= oamImages + 0x400) isSubScreen = 1;
-    int freeQueue = *(int*)(oamImages + isSubScreen * 4 + 0x800);
-    return func_ov031_0223bf48(freeQueue, oamEntry);
+    int freeStack = *(int*)(oamImages + isSubScreen * 4 + 0x800);
+    return PushPointerToStack_ov031_0223bf48(freeStack, oamEntry);
 }

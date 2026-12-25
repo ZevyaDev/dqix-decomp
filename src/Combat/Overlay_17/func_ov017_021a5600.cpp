@@ -63,7 +63,7 @@ extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_0202ac74();
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
-extern "C" void func_ov017_021a01bc(unsigned char*);
+extern "C" void RequestGuestReloadCheck_ov017_021a01bc(unsigned char*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" void func_ov017_021a5974(char*);
 extern AllocatorUnion gMainHeap_02114e20;
@@ -136,7 +136,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
             SetPartyMemberPanelFlags_0202738c(subScreenDisplay, 0, 2, -1);
             HidePartyMemberPanels_02027304(subScreenDisplay, -1);
         }
-        func_ov017_021a01bc((unsigned char*)gameResources);
+        RequestGuestReloadCheck_ov017_021a01bc((unsigned char*)gameResources);
         EnablePlayerControl_020397c0(currentLeader);
         ApplyPlayerControlRequest_02039830(currentLeader);
         fieldMenuTask->isFinished_1_ = 1;

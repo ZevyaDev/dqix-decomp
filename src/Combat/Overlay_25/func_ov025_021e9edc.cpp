@@ -35,7 +35,7 @@ extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" Struct_ov025_021e9edc* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" int func_ov025_021def24(void* arg0);
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" Struct_ov025_021e9edc_2* func_ov025_021dafd0(char* arg0, int arg1);
+extern "C" Struct_ov025_021e9edc_2* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" void func_ov000_02176134(Struct_ov000_02176134* arg0, unsigned short arg1);
 
 static inline int inline_ov000_02169850(int arg0) {
@@ -54,14 +54,14 @@ extern "C" ARM void func_ov025_021e9edc(void* arg0) {
     for (Struct_ov025_021e9edc_5* var4 = var1->unknown_10_; var4 != 0; var4 = var4->unknown_30_) {
         int var5 = var4->unknown_20_;
         unsigned short var6 = var4->unknown_22_;
-        Struct_ov025_021e9edc_2* var7 = func_ov025_021dafd0(var3, var5);
+        Struct_ov025_021e9edc_2* var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
         Struct_ov025_021e9edc_4* var8 = (Struct_ov025_021e9edc_4*)var2->GetCombatantByIndex(var5);
         if (var8 == 0) {
             continue;
         }
         if (inline_ov000_02169850(var5)) {
             var6 = var4->unknown_22_;
-            var7 = func_ov025_021dafd0(var3, var5);
+            var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
             var8 = (Struct_ov025_021e9edc_4*)var2->GetCombatantByIndex(var5);
         }
         if (var7 != 0 && var8 != 0) {

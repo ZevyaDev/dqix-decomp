@@ -51,144 +51,144 @@ struct Struct_0200d958_4 {
 };
 
 extern "C" char* func_0200f1a0(Struct_0200d958_3* arg0, Struct_0200dbf8* arg1);
-extern "C" void func_0200dad4(char* arg0, Struct_0200dbf8* arg1);
+extern "C" void FindUnwindInfo_0200dad4(char* codeAddress, Struct_0200dbf8* unwindInfo);
 extern "C" void func_0200f1fc(Struct_0200d958_3* arg0, Struct_0200dbf8* arg1);
-extern "C" char* func_0200d958(char* arg0, long* arg1);
-extern "C" char* func_0200d9e4(char* arg0, unsigned long* arg1);
+extern "C" char* ReadSignedVariableLengthInt_0200d958(char* encodedValue, long* decodedValue);
+extern "C" char* ReadUnsignedVariableLengthInt_0200d9e4(char* encodedValue, unsigned long* decodedValue);
 
 static inline char* inline_0200dbf8(char* arg0) {
     long var0;
-    arg0 = func_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_2(char* arg0) {
     long var0, var1;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_3(char* arg0) {
     long var0;
-    arg0 = func_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_4(char* arg0) {
     long var0;
     unsigned long var1, var2;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d9e4(arg0, &var1);
-    arg0 = func_0200d9e4(arg0, &var2);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &var1);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &var2);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_5(char* arg0) {
     long var0, var1;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_6(char* arg0) {
     long var0, var1;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_7(char* arg0) {
     long var0, var1, var2;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var1);
-    arg0 = func_0200d958(arg0, &var2);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var2);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_8(char* arg0) {
     long var0, var1;
     unsigned long var2, var3;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var1);
-    arg0 = func_0200d9e4(arg0, &var2);
-    arg0 = func_0200d9e4(arg0, &var3);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &var2);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &var3);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_9(char* arg0) {
     long var0;
-    arg0 = func_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_10(char* arg0) {
     long var0, var1;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_11(char* arg0) {
     unsigned long var0;
     long var1;
-    arg0 = func_0200d9e4(arg0 + 5, &var0);
-    arg0 = func_0200d958(arg0, &var1);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0 + 5, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
     return arg0;
 }
 
 static inline char* inline_0200dbf8_12(char* arg0) {
     long var0;
-    arg0 = func_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
     return arg0;
 }
 
 static inline char* inline_0200dbf8_13(char* arg0) {
     unsigned long var0, var1;
     long var2;
-    arg0 = func_0200d9e4(arg0 + 1, &var0);
-    arg0 = func_0200d9e4(arg0, &var1);
-    arg0 = func_0200d958(arg0, &var2);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0 + 1, &var0);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var2);
     return arg0 + var0 * sizeof(void*);
 }
 
 static inline char* inline_0200dbf8_14(char* arg0) {
     long var0, var1;
     Struct_0200d958_4 var2;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var1);
     var2.unknown_4_ = arg0[0] | (arg0[1] << 8) | (arg0[2] << 16) | (arg0[3] << 24);
-    arg0 = func_0200d958(arg0 + 4, &var2.unknown_0_);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 4, &var2.unknown_0_);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_15(char* arg0) {
     long var0, var1, var2, var3;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0, &var2);
-    arg0 = func_0200d958(arg0 + 1, &var1);
-    arg0 = func_0200d958(arg0, &var3);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var2);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var1);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &var3);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_16(char* arg0) {
     long var0, var1;
     unsigned long var2;
-    arg0 = func_0200d958(arg0 + 1, &var0);
-    arg0 = func_0200d958(arg0 + 1, &var1);
-    arg0 = func_0200d9e4(arg0, &var2);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var1);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &var2);
     return arg0 + 4;
 }
 
 static inline char* inline_0200dbf8_17(char* arg0) {
     long var0;
-    arg0 = func_0200d958(arg0 + 1, &var0);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0 + 1, &var0);
     return arg0;
 }
 
 static inline void inline_0200dbf8_18(Struct_0200dbf8* arg0) {
     long var0;
-    func_0200d958(arg0->unknown_8_ + 1, &var0);
+    ReadSignedVariableLengthInt_0200d958(arg0->unknown_8_ + 1, &var0);
     arg0->unknown_8_ += var0;
 }
 
@@ -199,7 +199,7 @@ extern "C" ARM unsigned char func_0200dbf8(Struct_0200dbf8_2* arg0) {
 
     for (;;) {
         if ((var0 = arg0->unknown_0_.unknown_8_) == 0 || ((var1 = *var0) & 0x80) != 0) {
-            func_0200dad4(func_0200f1a0(&arg0->unknown_18_, &arg0->unknown_0_), &arg0->unknown_0_);
+            FindUnwindInfo_0200dad4(func_0200f1a0(&arg0->unknown_18_, &arg0->unknown_0_), &arg0->unknown_0_);
             if (arg0->unknown_0_.pUnwindData_4_ == 0)
                 return 0xff;
             func_0200f1fc(&arg0->unknown_18_, &arg0->unknown_0_);

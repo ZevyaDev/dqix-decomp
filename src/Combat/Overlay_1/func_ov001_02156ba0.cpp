@@ -1,35 +1,35 @@
 #include <globaldefs.h>
 
 struct Struct_ov001_02156ba0_2 {
-	unsigned int unknown_0_;
-	unsigned int unknown_4_;
+	unsigned int startFrame_0_;
+	unsigned int duration_4_;
 	unsigned int unknown_8_[4][3];
 };
 
 struct Struct_ov001_02156ba0 {
-	struct Struct_ov001_02156ba0_2 unknown_0_[16];
-	unsigned int unknown_380_;
-	unsigned int unknown_384_;
-	unsigned int unknown_388_;
+	struct Struct_ov001_02156ba0_2 segments_0_[16];
+	unsigned int pointCount_380_;
+	unsigned int segmentIndex_384_;
+	unsigned int pathFrame_388_;
 	unsigned int unknown_38c_[3];
-	unsigned int unknown_398_;
+	unsigned int distancePerFrame_398_;
 };
 
-// USA: func_ov001_02156ba0
-extern "C" ARM void func_ov001_02156ba0(struct Struct_ov001_02156ba0* arg0) {
-	int var0, var1;
-	for (var0 = 0; var0 < 16; var0++) {
-		arg0->unknown_0_[var0].unknown_0_ = 0;
-		arg0->unknown_0_[var0].unknown_4_ = 0;
-		for (var1 = 0; var1 < 3; var1++) {
-			arg0->unknown_0_[var0].unknown_8_[0][var1] = 0;
-			arg0->unknown_0_[var0].unknown_8_[1][var1] = 0;
-			arg0->unknown_0_[var0].unknown_8_[2][var1] = 0;
-			arg0->unknown_0_[var0].unknown_8_[3][var1] = 0;
+// USA: ClearEventMotionPath_ov001_02156ba0
+extern "C" ARM void ClearEventMotionPath_ov001_02156ba0(struct Struct_ov001_02156ba0* motionPath) {
+	int i, j;
+	for (i = 0; i < 16; i++) {
+		motionPath->segments_0_[i].startFrame_0_ = 0;
+		motionPath->segments_0_[i].duration_4_ = 0;
+		for (j = 0; j < 3; j++) {
+			motionPath->segments_0_[i].unknown_8_[0][j] = 0;
+			motionPath->segments_0_[i].unknown_8_[1][j] = 0;
+			motionPath->segments_0_[i].unknown_8_[2][j] = 0;
+			motionPath->segments_0_[i].unknown_8_[3][j] = 0;
 		}
 	}
-	arg0->unknown_380_ = 0;
-	arg0->unknown_384_ = 0;
-	arg0->unknown_388_ = 0;
-	arg0->unknown_398_ = 0;
+	motionPath->pointCount_380_ = 0;
+	motionPath->segmentIndex_384_ = 0;
+	motionPath->pathFrame_388_ = 0;
+	motionPath->distancePerFrame_398_ = 0;
 }

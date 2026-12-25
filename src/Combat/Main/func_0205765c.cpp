@@ -9,7 +9,7 @@
 #endif
 
 struct Struct_02057334_2;
-extern "C" int func_02057854(Struct_02057334_2 *arg0);
+extern "C" int HasBeffEmitterFinished_02057854(Struct_02057334_2 *emitter);
 struct Struct_020546c8;
 extern "C" void *GetBeffParticleSettings_02055108(Struct_020546c8 *beffResource);
 
@@ -45,7 +45,7 @@ struct Struct_0205765c_3 {
 // USA: DrawBeffParticles_0205765c
 extern "C" ARM void DrawBeffParticles_0205765c(int emitterAddress) {
     Struct_0205765c *emitter = (Struct_0205765c *) emitterAddress;
-    if (func_02057854((Struct_02057334_2 *) emitter) && emitter->isEndingParticlesWithEmitter_38_) {
+    if (HasBeffEmitterFinished_02057854((Struct_02057334_2 *) emitter) && emitter->isEndingParticlesWithEmitter_38_) {
         return;
     }
 

@@ -14,47 +14,47 @@ extern "C" void func_ov015_0218eef0(struct Struct_ov015_0218eef0* arg0);
 
 struct Struct_ov015_0218f0c4 {
     unsigned int unknown_0_;
-    void* unknown_4_;
-    SafeAllocator* unknown_8_;
+    void* pTextureArenaSlot_4_;
+    SafeAllocator* pModelAllocators_8_;
     unsigned int unknown_c_;
     unsigned int unknown_10_;
-    void* unknown_14_;
+    void* pAnimationBuffer_14_;
     unsigned int unknown_18_;
-    unsigned char unknown_1c_;
+    unsigned char modelType_1c_;
     unsigned char unknown_1d_[3];
-    void* unknown_20_;
-    void* unknown_24_;
-    void* unknown_28_;
+    void* pItemIds_20_;
+    void* pModelObjects_24_;
+    void* pEffectInstance_28_;
 };
 
-// USA: func_ov015_0218f0c4
-extern "C" ARM void func_ov015_0218f0c4(void* arg0) {
-    Struct_ov015_0218f0c4* var0 = (Struct_ov015_0218f0c4*)arg0;
+// USA: FreeViewerModelBuffers_ov015_0218f0c4
+extern "C" ARM void FreeViewerModelBuffers_ov015_0218f0c4(void* model) {
+    Struct_ov015_0218f0c4* viewerModel = (Struct_ov015_0218f0c4*)model;
 
-    if (var0->unknown_8_ != 0) {
-        if (var0->unknown_1c_ == 0 || var0->unknown_1c_ == 1) {
-            SafeAllocator* var1 = var0->unknown_8_;
-            for (int var2 = 0; var2 < 10; var2++, var1 = (SafeAllocator*)((char*)var1 + 0x14)) {
-                void* var3 = var1->GetSignedAllocator();
-                var1->Destroy();
-                func_02012da4(&gMainHeap_02114e20, var3);
+    if (viewerModel->pModelAllocators_8_ != 0) {
+        if (viewerModel->modelType_1c_ == 0 || viewerModel->modelType_1c_ == 1) {
+            SafeAllocator* modelAllocator = viewerModel->pModelAllocators_8_;
+            for (int i = 0; i < 10; i++, modelAllocator = (SafeAllocator*)((char*)modelAllocator + 0x14)) {
+                void* partBuffer = modelAllocator->GetSignedAllocator();
+                modelAllocator->Destroy();
+                func_02012da4(&gMainHeap_02114e20, partBuffer);
             }
         } else {
-            void* var4 = var0->unknown_8_->GetSignedAllocator();
-            var0->unknown_8_->Destroy();
-            func_02012da4(&gMainHeap_02114e20, var4);
+            void* modelBuffer = viewerModel->pModelAllocators_8_->GetSignedAllocator();
+            viewerModel->pModelAllocators_8_->Destroy();
+            func_02012da4(&gMainHeap_02114e20, modelBuffer);
         }
-        func_02012da4(&gMainHeap_02114e20, var0->unknown_8_);
+        func_02012da4(&gMainHeap_02114e20, viewerModel->pModelAllocators_8_);
     }
 
-    if (var0->unknown_20_ != 0) func_02012da4(&gMainHeap_02114e20, var0->unknown_20_);
-    if (var0->unknown_14_ != 0) func_02012da4(&gMainHeap_02114e20, var0->unknown_14_);
-    if (var0->unknown_24_ != 0) func_02012da4(&gMainHeap_02114e20, var0->unknown_24_);
-    if (var0->unknown_28_ != 0) func_02012da4(&gMainHeap_02114e20, var0->unknown_28_);
+    if (viewerModel->pItemIds_20_ != 0) func_02012da4(&gMainHeap_02114e20, viewerModel->pItemIds_20_);
+    if (viewerModel->pAnimationBuffer_14_ != 0) func_02012da4(&gMainHeap_02114e20, viewerModel->pAnimationBuffer_14_);
+    if (viewerModel->pModelObjects_24_ != 0) func_02012da4(&gMainHeap_02114e20, viewerModel->pModelObjects_24_);
+    if (viewerModel->pEffectInstance_28_ != 0) func_02012da4(&gMainHeap_02114e20, viewerModel->pEffectInstance_28_);
 
-    if (var0->unknown_4_ != 0) {
-        *((unsigned char*)var0->unknown_4_ + 4) = 0;
+    if (viewerModel->pTextureArenaSlot_4_ != 0) {
+        *((unsigned char*)viewerModel->pTextureArenaSlot_4_ + 4) = 0;
     }
 
-    func_ov015_0218eef0((struct Struct_ov015_0218eef0*)var0);
+    func_ov015_0218eef0((struct Struct_ov015_0218eef0*)viewerModel);
 }

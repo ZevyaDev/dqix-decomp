@@ -21,7 +21,7 @@ struct Struct_ov017_0218e674;
 
 extern "C" void func_ov017_021bd35c(Struct_ov017_021bd35c_2* arg0, Struct_ov017_021bd35c* arg1);
 extern "C" void func_ov017_021bb9ec(void* arg0, unsigned short arg1);
-extern "C" int func_ov017_021bd3a4(Struct_ov017_0218e674* arg0);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674* eventTask);
 extern "C" void func_ov017_021cdd70(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, unsigned char arg6);
 
 struct Struct_ov017_021d6ce8 { unsigned char unknown_0_[3]; };
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov017_021cddd4(int arg0, Struct_ov017_021cddd4_3* arg1,
             func_ov017_021cdd70(arg1->unknown_4_, 0, 0, 0, 0, 0, arg0);
         } else if (var4 == 0x13) {
             func_ov017_021cdd70(arg1->unknown_4_, 1, 0x71e8, 0xffff, 0x199, 0x71e8, arg0);
-        } else if (func_ov017_021bd3a4((Struct_ov017_0218e674*)var5)) {
+        } else if (IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var5)) {
             Struct_ov017_021bd35c_2* var6 = arg3->unknown_3734_;
             func_ov017_021cdd70(arg1->unknown_4_, 1, var6->unknown_16_, var6->unknown_52_, var6->unknown_1a_, var6->unknown_18_, arg0);
         } else {

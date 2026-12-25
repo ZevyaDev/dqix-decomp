@@ -6,7 +6,7 @@
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* indices, int maxCount, int filterFlags);
 struct Struct_ov024_021ed9dc;
-extern "C" int func_ov024_021ed9dc(struct Struct_ov024_021ed9dc* arg0, int arg1);
+extern "C" int IsSpellcasterWithoutReflect_ov024_021ed9dc(struct Struct_ov024_021ed9dc* targetSelector, int combatantIndex);
 
 struct Struct_ov024_021f0d28 { int unknown_0_; };
 struct Struct_ov024_021fee8c { short unknown_0_[8]; };
@@ -20,7 +20,7 @@ extern "C" ARM int func_ov024_021f0d28(struct Struct_ov024_021f0d28* arg0, int a
 	if (var2 <= 0) return 0;
 
 	for (int var3 = 0; var3 < var2; var3++) {
-		if (func_ov024_021ed9dc((struct Struct_ov024_021ed9dc*)arg0, var1.unknown_0_[var3])) {
+		if (IsSpellcasterWithoutReflect_ov024_021ed9dc((struct Struct_ov024_021ed9dc*)arg0, var1.unknown_0_[var3])) {
 			var0 = 1;
 			break;
 		}

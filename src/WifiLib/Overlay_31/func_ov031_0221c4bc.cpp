@@ -22,8 +22,8 @@ extern Type_ov031_0221c49c gAOSSAllocatorProcs_ov031_0224f4c0;
 extern Type_ov031_0221c49c_2 data_ov031_0224f4cc;
 extern Struct_ov031_0224e6e0_2 gAOSSSession_ov031_0224e6e0;
 extern int data_ov031_0224b070;
-extern "C" void func_ov031_0221c49c(int);
-extern "C" void func_ov031_0221c4ac(int);
+extern "C" void AllocateAOSSMemory_ov031_0221c49c(int);
+extern "C" void FreeAOSSMemory_ov031_0221c4ac(int);
 extern "C" int func_ov031_0221d384(int);
 extern "C" int RunAOSSSession_ov031_0221c5ac(Struct_ov031_0221c4bc*);
 extern "C" void func_ov031_0221cfdc(void);
@@ -31,7 +31,7 @@ extern "C" int func_ov031_0221e5c8(void*);
 
 static inline void* inline_ov031_0221c4bc(int arg0) {
     typedef void* (*Type_ov031_0221c49c_3)(int);
-    Type_ov031_0221c49c_3 var0 = (Type_ov031_0221c49c_3)func_ov031_0221c49c;
+    Type_ov031_0221c49c_3 var0 = (Type_ov031_0221c49c_3)AllocateAOSSMemory_ov031_0221c49c;
     return var0(arg0);
 }
 
@@ -61,7 +61,7 @@ extern "C" THUMB int func_ov031_0221c4bc(Struct_ov031_0221c4bc* arg0) {
     }
     func_ov031_0221d384(-1);
     int var1 = RunAOSSSession_ov031_0221c5ac(arg0);
-    func_ov031_0221c4ac((int)gAOSSSession_ov031_0224e6e0.unknown_14_);
+    FreeAOSSMemory_ov031_0221c4ac((int)gAOSSSession_ov031_0224e6e0.unknown_14_);
     func_ov031_0221cfdc();
     if (data_ov031_0224b070 != -1)
         func_ov031_0221e5c8((void*)data_ov031_0224b070);

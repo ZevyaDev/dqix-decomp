@@ -23,7 +23,7 @@ struct Struct_ov025_021eaf48_2 {
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
-extern "C" int func_ov025_021ed380(char* arg0, int arg1, int arg2, int arg3, int arg4, short arg5, unsigned short arg6);
+extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" void func_ov025_021ed5f0(char* arg0, int arg1, int arg2, int arg3);
 
 // USA: func_ov025_021eaf48
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov025_021eaf48(char* arg0, int arg1, int arg2, struct S
     }
     struct Struct_ov025_021eaf48* var3 = arg3->unknown_8_;
     while (var3 != 0) {
-        int var4 = func_ov025_021ed380(arg0 + 0x1e8 + 0x400, var3->unknown_0_, var2, 3, (int)arg3, var1, 0);
+        int var4 = QueueBattleMessage_ov025_021ed380(arg0 + 0x1e8 + 0x400, var3->unknown_0_, var2, 3, (int)arg3, var1, 0);
         if (var3->unknown_0_ == 0x172) {
             func_ov025_021ed5f0(arg0 + 0x1e8 + 0x400, arg3->unknown_c_, 4, var4);
         }

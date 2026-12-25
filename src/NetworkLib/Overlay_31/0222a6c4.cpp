@@ -16,7 +16,7 @@ extern "C" void func_ov031_0222a814(void);
 extern "C" ARM void func_ov031_0222aa88();
 extern unsigned char gSettingsTransferConfirmationPage_ov031_02290c78[2];
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
-extern "C" void func_ov031_0222785c(int arg0);
+extern "C" void SetSettingsTransferCallback_ov031_0222785c(int callback);
 extern "C" ARM char* func_ov031_02227880(void);
 extern "C" ARM void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_0222a6c4(void) {
 	Memcpy16Bit_020ca3b8((int)&var0[2], (int)&var2[0], var3 * 2);
 	DrawTextInBox_ov031_0223c980(var1, 8, 0x35, 0xf0, 0x1c, 2, 0x480, &var2[0]);
 	MarkTextLayerForUpload_ov031_0223caec(var1);
-	func_ov031_0222785c((int)func_ov031_0222aa88);
+	SetSettingsTransferCallback_ov031_0222785c((int)func_ov031_0222aa88);
 	OpenDialog_ov031_02237b2c(0x1d, 4, 0, -1, 0);
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222a814);
 }

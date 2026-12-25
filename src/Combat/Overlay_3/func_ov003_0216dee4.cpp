@@ -3,29 +3,29 @@
 
 struct Struct_ov003_0216dee4_2 {
     char unknown_0_[0x14];
-    int unknown_14_;
-    int unknown_18_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[0x22 - 0x1c];
-    unsigned char unknown_22_;
+    unsigned char destinationObjIndex_22_;
     char unknown_23_[0x25 - 0x23];
-    unsigned char unknown_25_;
-    unsigned char unknown_26_;
+    unsigned char paletteIndex_25_;
+    unsigned char priority_26_;
 };
 
 struct Struct_ov003_0216dee4 {
     char unknown_0_[0x40];
-    struct Struct_ov003_0216dee4_2* unknown_40_;
+    struct Struct_ov003_0216dee4_2* pMetatiles_40_;
 };
 
 
-// USA: func_ov003_0216dee4
-extern "C" ARM void func_ov003_0216dee4(struct Struct_ov003_0216dee4* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
-    struct Struct_ov003_0216dee4_2* var0 = (struct Struct_ov003_0216dee4_2*)((char*)arg0->unknown_40_ + arg1 * 0x28);
-    if (var0 == 0) return;
-    var0->unknown_14_ = arg2 << 12;
-    var0->unknown_18_ = arg3 << 12;
-    if (arg4 >= 0) var0->unknown_22_ = (unsigned char)arg4;
-    if (arg5 >= 0) var0->unknown_25_ = (unsigned char)arg5;
-    if (arg6 >= 0) var0->unknown_26_ = (unsigned char)arg6;
-    ((OBJSpriteSet*)(arg0))->DrawMetatile((OBJSpriteSet::Metatile*)(var0));
+// USA: DrawGuestListMetatileAt_ov003_0216dee4
+extern "C" ARM void DrawGuestListMetatileAt_ov003_0216dee4(struct Struct_ov003_0216dee4* spriteSet, int metatileIndex, int x, int y, int destinationObjIndex, int paletteIndex, int priority) {
+    struct Struct_ov003_0216dee4_2* metatile = (struct Struct_ov003_0216dee4_2*)((char*)spriteSet->pMetatiles_40_ + metatileIndex * 0x28);
+    if (metatile == 0) return;
+    metatile->positionX_14_ = x << 12;
+    metatile->positionY_18_ = y << 12;
+    if (destinationObjIndex >= 0) metatile->destinationObjIndex_22_ = (unsigned char)destinationObjIndex;
+    if (paletteIndex >= 0) metatile->paletteIndex_25_ = (unsigned char)paletteIndex;
+    if (priority >= 0) metatile->priority_26_ = (unsigned char)priority;
+    ((OBJSpriteSet*)(spriteSet))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
 }

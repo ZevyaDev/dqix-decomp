@@ -6,19 +6,19 @@ enum { Enum_ov025_021dafd0_1096 = 0x488 };
 enum { Enum_ov025_021dafd0_1096 = 0x448 };
 #endif
 
-// USA: func_ov025_021dafd0
-extern "C" ARM void* func_ov025_021dafd0(char* arg0, int arg1) {
-    int var0;
-    if (arg1 < 0) goto zero;
-    if (arg1 <= 3) { var0 = 1; goto check; }
+// USA: FindPartyMemberPanel_ov025_021dafd0
+extern "C" ARM void* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex) {
+    int isPartyMemberIndex;
+    if (memberIndex < 0) goto zero;
+    if (memberIndex <= 3) { isPartyMemberIndex = 1; goto check; }
 zero:
-    var0 = 0;
+    isPartyMemberIndex = 0;
 check:
-    if (var0 == 0) goto fail;
-    for (int var1 = 0; var1 < 4; var1++) {
-        int var2 = *(int*)(arg0 + var1 * Enum_ov025_021dafd0_1096 + 0x9a4);
-        if (arg1 == var2) {
-            return arg0 + 0x958 + var1 * Enum_ov025_021dafd0_1096;
+    if (isPartyMemberIndex == 0) goto fail;
+    for (int i = 0; i < 4; i++) {
+        int panelMemberIndex = *(int*)(battleUI + i * Enum_ov025_021dafd0_1096 + 0x9a4);
+        if (memberIndex == panelMemberIndex) {
+            return battleUI + 0x958 + i * Enum_ov025_021dafd0_1096;
         }
     }
 fail:

@@ -5,7 +5,7 @@ struct Struct_ov031_0223e00c { void* unknown_0_; void* unknown_4_; Struct_ov031_
 extern Struct_ov031_0223e00c* gTaskLists_ov031_02290d9c;
 extern unsigned char data_ov031_022493c0[];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int, int);
-extern "C" void* func_ov031_0223beec(int, int, int);
+extern "C" void* CreateFilledPointerStack_ov031_0223beec(int, int, int);
 extern "C" void* func_ov031_0223beb8(int);
 extern "C" Struct_ov031_02222b0c_5* func_ov031_0223d858();
 extern "C" int func_ov031_0223d918(char*);
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_0223e00c() {
     do {
         gTaskLists_ov031_02290d9c[var0].unknown_34_ = *var1;
         gTaskLists_ov031_02290d9c[var0].unknown_3c_ = AllocateZeroedMemory_ov031_0223cf4c(*var1 * 20, 4);
-        gTaskLists_ov031_02290d9c[var0].unknown_0_ = func_ov031_0223beec(*var1, (int)gTaskLists_ov031_02290d9c[var0].unknown_3c_, 20);
+        gTaskLists_ov031_02290d9c[var0].unknown_0_ = CreateFilledPointerStack_ov031_0223beec(*var1, (int)gTaskLists_ov031_02290d9c[var0].unknown_3c_, 20);
         gTaskLists_ov031_02290d9c[var0].unknown_4_ = func_ov031_0223beb8(*var1);
         var1++;
         gTaskLists_ov031_02290d9c[var0].unknown_8_ = func_ov031_0223d858();

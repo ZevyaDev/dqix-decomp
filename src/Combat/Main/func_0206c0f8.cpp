@@ -63,7 +63,7 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     var7 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
 
     if (var6 != gNPCPlacementParseState_02108cec.unknown_c_) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
         return 1;
     }
 
@@ -80,7 +80,7 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     var0->npcId_0_ = var7;
 
     if (arg1 < 7) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var7);
         return 1;
     }
 
@@ -92,6 +92,6 @@ extern "C" ARM int func_0206c0f8(void* arg0, int arg1) {
     }
 
     var0->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
-    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0);
+    AddNPCPlacement_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0);
     return 1;
 }

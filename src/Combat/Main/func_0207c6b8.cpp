@@ -3,24 +3,24 @@
 extern "C" void* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" signed short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
 
-// USA: func_0207c6b8
-extern "C" ARM int func_0207c6b8(unsigned char* arg0, unsigned int arg1, int arg2) {
-    signed short* var0 = (signed short*)GetEquipmentBagItemIds_0207c5f8(arg0, arg1);
-    if (var0 == NULL) {
+// USA: GetNthEquipmentBagItemId_0207c6b8
+extern "C" ARM int GetNthEquipmentBagItemId_0207c6b8(unsigned char* bag, unsigned int category, int itemIndex) {
+    signed short* itemIds = (signed short*)GetEquipmentBagItemIds_0207c5f8(bag, category);
+    if (itemIds == NULL) {
         return -1;
     }
-    signed short var1;
-    var1 = 0;
-    int var2 = GetEquipmentBagCapacity_0207c620(arg0, arg1);
-    for (unsigned int var3 = 0; var3 < (unsigned int)var2; var3++) {
-        signed short var4 = *var0;
-        if (var4 > 0) {
-            if (arg2 == var1) {
-                return var4;
+    signed short heldCount;
+    heldCount = 0;
+    int capacity = GetEquipmentBagCapacity_0207c620(bag, category);
+    for (unsigned int i = 0; i < (unsigned int)capacity; i++) {
+        signed short itemId = *itemIds;
+        if (itemId > 0) {
+            if (itemIndex == heldCount) {
+                return itemId;
             }
-            var1++;
+            heldCount++;
         }
-        var0++;
+        itemIds++;
     }
     return -1;
 }

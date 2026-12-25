@@ -31,7 +31,7 @@ extern "C" void func_ov000_021750e4(void*);
 extern "C" void func_ov000_02175544(void*);
 extern "C" void func_ov000_02180bac(void*);
 extern "C" void func_ov000_02170538(void*, int, int, int);
-extern "C" int func_ov000_0217f5dc(void*);
+extern "C" int IsPanelShown_ov000_0217f5dc(void*);
 extern "C" void DrawCoupDeGraceHighlight_ov000_021707f0(void*);
 extern "C" void func_ov000_02181164(void*, int, int, int, int, int, int, int);
 extern "C" int func_ov000_02174324(void*, int, int, int);
@@ -162,7 +162,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
         y = panel->y_48_;
         tileX = x >> 3;
         tileY = y >> 3;
-        if (!func_ov000_0217f5dc(panel)) continue;
+        if (!IsPanelShown_ov000_0217f5dc(panel)) continue;
         func_ov000_0217f5e4((struct Struct_ov000_02173954*)battleUI, (int)panel);
         if (panel->flags_24_ & 4) {
             expandedMemberIndex = memberIndex;

@@ -8,7 +8,7 @@ struct Struct_ov031_0224e5e8_4 {
 };
 extern struct Struct_ov031_0224e5e8_4 gAccountRequest_ov031_0224e5e8;
 extern void *gAccountRequestFreeDebugLabel_ov031_02249ba8;
-extern "C" void func_ov031_022183b4(void);
+extern "C" void ReleaseHTTPRequest_ov031_022183b4(void);
 
 // USA: func_ov031_02216a2c
 extern "C" ARM void func_ov031_02216a2c(void) {
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov031_02216a2c(void) {
 	int var2 = *(int*)(var1 + 0x314);
 	Type_ov031_02216a2c var3 = *(Type_ov031_02216a2c*)(var1 + 0x210);
 	if (var2 != 0) {
-		func_ov031_022183b4();
+		ReleaseHTTPRequest_ov031_022183b4();
 	}
 	var3(&gAccountRequestFreeDebugLabel_ov031_02249ba8, gAccountRequest_ov031_0224e5e8.unknown_8_, 0);
 	gAccountRequest_ov031_0224e5e8.unknown_8_ = 0;

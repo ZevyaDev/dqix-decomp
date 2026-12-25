@@ -77,7 +77,7 @@ extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" void ResetEventTask_ov017_021baedc(void*, int);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 extern "C" Struct_0206ea7c_2* func_0206ea7c(Struct_0206ea7c*, int);
-extern "C" int func_ov017_021bd3a4(Struct_ov017_0218e674*);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674*);
 extern "C" int IsNotLocalWirelessGuest_0202c508(LocalWireless_0202c1a4*);
 extern "C" void func_ov017_021bc6e0(Struct_ov017_021cd748_7*, int, int);
 
@@ -141,10 +141,10 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
                 var2->unknown_17c_ = arg1->unknown_10_;
             }
         } else {
-            if (!func_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) ((Struct_ov017_021cd748_5*)arg3)->unknown_44ac_ = var7;
+            if (!IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) ((Struct_ov017_021cd748_5*)arg3)->unknown_44ac_ = var7;
         }
     } else {
-        if (IsNotLocalWirelessGuest_0202c508(arg4) && func_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) {
+        if (IsNotLocalWirelessGuest_0202c508(arg4) && IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)var2)) {
             unsigned short var11 = arg1->unknown_6_;
             unsigned short var12 = var2->unknown_18_;
             unsigned short var13 = var2->unknown_16_;

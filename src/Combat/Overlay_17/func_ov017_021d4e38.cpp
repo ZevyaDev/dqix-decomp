@@ -54,8 +54,8 @@ extern "C" int IsScriptValueTrue_ov017_021d49ac(Struct_ov017_021d4a38_2 value);
 extern "C" int GetCheckedScriptInt_ov017_021d4980(Struct_ov017_021d4a38_2 value, void* function);
 extern "C" void func_ov017_021d4ad8(Struct_ov017_021d4e38_2* arg0, float arg1);
 
-extern "C" void func_0200159c(int arg0) __attribute__((noreturn));
-extern "C" void func_02001878(void* arg0);
+extern "C" void ExitProgram_0200159c(int arg0) __attribute__((noreturn));
+extern "C" void FlushStream_02001878(void* stream);
 extern "C" float _d2f(double arg0);
 extern "C" double ComputeSine_02009424(double angle);
 extern "C" double func_02008dcc(double arg0);
@@ -241,7 +241,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 					rightNumber = (float)rightValue.value_4_;
 					leftNumber = leftValue.floatValue_4_;
 				} else {
-					func_0200159c(-1);
+					ExitProgram_0200159c(-1);
 				}
 				switch (scriptVM->pInstruction_38_->firstOperand_4_) {
 				case 0x28: PushInt(scriptVM, rightNumber == leftNumber); break;
@@ -266,7 +266,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (leftValue.type_0_ == 1 && rightValue.type_0_ == 0) {
 				PushFloat(scriptVM, leftValue.floatValue_4_ + (float)rightValue.value_4_);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -282,7 +282,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (leftValue.type_0_ == 1 && rightValue.type_0_ == 0) {
 				PushFloat(scriptVM, leftValue.floatValue_4_ - (float)rightValue.value_4_);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -298,7 +298,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (leftValue.type_0_ == 1 && rightValue.type_0_ == 0) {
 				PushFloat(scriptVM, leftValue.floatValue_4_ * (float)rightValue.value_4_);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -314,7 +314,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (leftValue.type_0_ == 1 && rightValue.type_0_ == 0) {
 				PushFloat(scriptVM, leftValue.floatValue_4_ / (float)rightValue.value_4_);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -346,7 +346,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (rightValue.type_0_ == 1) {
 				PushFloat(scriptVM, -rightValue.floatValue_4_);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -357,7 +357,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (rightValue.type_0_ == 1) {
 				PushFloat(scriptVM, _d2f(ComputeSine_02009424((double)(rightValue.floatValue_4_))));
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -368,7 +368,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (rightValue.type_0_ == 1) {
 				PushFloat(scriptVM, _d2f(func_02008dcc((double)(rightValue.floatValue_4_))));
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -377,7 +377,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			if (rightValue.type_0_ == 0) {
 				PushInt(scriptVM, rightValue.value_4_ == 0);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -388,7 +388,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (rightValue.type_0_ == 1) {
 				PushFloat(scriptVM, rightValue.floatValue_4_);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -399,7 +399,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			} else if (rightValue.type_0_ == 1) {
 				PushInt(scriptVM, (int)rightValue.floatValue_4_);
 			} else {
-				func_0200159c(-1);
+				ExitProgram_0200159c(-1);
 			}
 			break;
 
@@ -408,7 +408,7 @@ extern "C" ARM void RunScriptInstructions_ov017_021d4e38(Struct_ov017_021d4e38_2
 			Struct_ov017_021d4a38_2* poppedValue = scriptVM->pValueStackTop_14_;
 			int poppedCount = scriptVM->pInstruction_38_->firstOperand_4_;
 			for (int i = 0; i < poppedCount; i++, poppedValue++) {
-				func_02001878(&data_020eec2c);
+				FlushStream_02001878(&data_020eec2c);
 			}
 			break;
 		}

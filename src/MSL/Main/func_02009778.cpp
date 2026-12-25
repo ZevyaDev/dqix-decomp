@@ -11,7 +11,7 @@ struct Struct_020026b4 {
     } unknown_4_;
 };
 
-extern "C" void func_0200961c(Struct_020026b4* arg0, int arg1);
+extern "C" void RoundUpDecimalDigits_0200961c(Struct_020026b4* decimal, int digitCount);
 
 // USA: func_02009778
 extern "C" ARM void func_02009778(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2) {
@@ -78,6 +78,6 @@ extern "C" ARM void func_02009778(Struct_020026b4* arg0, const Struct_020026b4* 
             }
         }
     round:
-        func_0200961c(arg0, arg0->unknown_4_.unknown_0_);
+        RoundUpDecimalDigits_0200961c(arg0, arg0->unknown_4_.unknown_0_);
     }
 }

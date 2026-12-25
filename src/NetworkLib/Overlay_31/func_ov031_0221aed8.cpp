@@ -7,47 +7,47 @@
 
 
 struct Struct_ov031_0221aed8 {
-    unsigned char unknown_0_[0xf0];
-    unsigned char unknown_f0_[14];
-    unsigned short unknown_fe_;
-    unsigned char unknown_100_[0x100];
-    unsigned short unknown_200_[256];
+    unsigned char connectionSettings_0_[0xf0];
+    unsigned char packedCredentials_f0_[14];
+    unsigned short checksum_fe_;
+    unsigned char readbackBuffer_100_[0x100];
+    unsigned short checksumTable_200_[256];
 };
 struct Struct_ov031_0224e6a0 {
     int unknown_0_;
     int unknown_4_;
-    int unknown_8_;
+    int settingsOffset_8_;
 };
 extern Struct_ov031_0224e6a0 gConnectionSettingsStorage_ov031_0224e6a0;
 extern unsigned char gPackedWifiCredentials_ov031_0224e6ac[];
-extern "C" void* func_ov031_0221b8e4(void*);
-extern "C" int func_ov031_0221b6f0(int, int, int);
-extern "C" int func_ov031_0221b780(int, int, int);
-extern "C" int func_ov031_0221b848();
+extern "C" void* PackWifiCredentials_ov031_0221b8e4(void*);
+extern "C" int ReadNVRAM_ov031_0221b6f0(int, int, int);
+extern "C" int WriteNVRAM_ov031_0221b780(int, int, int);
+extern "C" int DisableNVRAMWrites_ov031_0221b848();
 extern "C" void func_020c9be0();
 extern "C" void func_020d1ba0(unsigned short*, unsigned short);
 extern "C" unsigned short func_020d1cc8(const unsigned short*, const unsigned char*, unsigned int);
-extern "C" int func_ov031_0221b7fc(int, int, int, int);
+extern "C" int VerifyNVRAMBlock_ov031_0221b7fc(int, int, int, int);
 
-// USA: func_ov031_0221aed8
-extern "C" ARM int func_ov031_0221aed8(void* arg0, Struct_ov031_0221aed8* arg1) {
-    int var0;
-    int var1 = gConnectionSettingsStorage_ov031_0224e6a0.unknown_8_;
-    func_ov031_0221b8e4(arg0);
-    func_020d1ba0(arg1->unknown_200_, 0xa001);
-    var0 = 0;
+// USA: SaveWifiCredentials_ov031_0221aed8
+extern "C" ARM int SaveWifiCredentials_ov031_0221aed8(void* credentials, Struct_ov031_0221aed8* workBuffer) {
+    int i;
+    int nvramOffset = gConnectionSettingsStorage_ov031_0224e6a0.settingsOffset_8_;
+    PackWifiCredentials_ov031_0221b8e4(credentials);
+    func_020d1ba0(workBuffer->checksumTable_200_, 0xa001);
+    i = 0;
     do {
-        if (func_ov031_0221b6f0(var1, 0x100, (int)arg1) == 0) {
+        if (ReadNVRAM_ov031_0221b6f0(nvramOffset, 0x100, (int)workBuffer) == 0) {
             func_020c9be0();
             return 0;
         }
-        VectorizedInvertedMemcpy(gPackedWifiCredentials_ov031_0224e6ac, arg1->unknown_f0_, 14);
-        arg1->unknown_fe_ = func_020d1cc8(arg1->unknown_200_, arg1->unknown_0_, 0xfe);
+        VectorizedInvertedMemcpy(gPackedWifiCredentials_ov031_0224e6ac, workBuffer->packedCredentials_f0_, 14);
+        workBuffer->checksum_fe_ = func_020d1cc8(workBuffer->checksumTable_200_, workBuffer->connectionSettings_0_, 0xfe);
         do {
-            func_ov031_0221b780(var1, 0x100, (int)arg1);
-        } while (func_ov031_0221b7fc((int)arg1, var1, 0x100, (int)arg1->unknown_100_) == 0);
-        var0++;
-        var1 += 0x100;
-    } while (var0 < 2);
-    return func_ov031_0221b848() != 0;
+            WriteNVRAM_ov031_0221b780(nvramOffset, 0x100, (int)workBuffer);
+        } while (VerifyNVRAMBlock_ov031_0221b7fc((int)workBuffer, nvramOffset, 0x100, (int)workBuffer->readbackBuffer_100_) == 0);
+        i++;
+        nvramOffset += 0x100;
+    } while (i < 2);
+    return DisableNVRAMWrites_ov031_0221b848() != 0;
 }

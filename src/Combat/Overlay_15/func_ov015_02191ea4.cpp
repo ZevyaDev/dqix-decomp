@@ -6,7 +6,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov015_02190d7c;
-extern "C" void func_ov015_021931b4(struct Struct_ov015_02190d7c* arg0, int arg1);
+extern "C" void PushViewerMenuPage_ov015_021931b4(struct Struct_ov015_02190d7c* scene, int menuPage);
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 
 struct Struct_ov015_02191ea4 {
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov015_02191ea4(struct Struct_ov015_02191ea4_2* arg0, in
     }
 
     arg0->pSelectedModel_34_ = var1->unknown_0_;
-    func_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
+    PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
     arg0->unknown_1a4_ = 0x25;
     BuildViewerMenu_ov015_02192700(arg0, 0);
 }

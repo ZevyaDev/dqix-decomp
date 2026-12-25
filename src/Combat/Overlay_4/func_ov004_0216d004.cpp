@@ -10,7 +10,7 @@ struct SaveProgress_020a9ea4;
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
 extern "C" void AddMenuTextLabel_ov004_0216afb0(void* menu, int id, int heapId, int windowId, int stringId, int x, int y, int fontSize, int isEnabled);
 extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
-extern "C" int func_ov004_0216b7bc(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int DrawTitleMenuWindow_ov004_0216b7bc(void* menu, int id, int characterDataOffset, int hasWideLineSpacing);
 
 struct Struct_ov004_02171034_3 {
 #if defined(jpn)
@@ -57,6 +57,6 @@ extern "C" ARM int func_ov004_0216d004(void* arg0) {
     for (int var1 = 0; var1 < 2; var1++) {
         SetMenuGridFirstColumnCell_ov004_0216b2c8(arg0, 0x12d, var1 + 0x38, var1);
     }
-    func_ov004_0216b7bc(arg0, 0xd3, 0x60, 0);
+    DrawTitleMenuWindow_ov004_0216b7bc(arg0, 0xd3, 0x60, 0);
     return 0;
 }

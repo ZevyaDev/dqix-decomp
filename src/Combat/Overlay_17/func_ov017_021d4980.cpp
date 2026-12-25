@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_0200159c(int);
+extern "C" void ExitProgram_0200159c(int);
 
 struct Struct_ov017_021d4980 { int type_0_, value_4_, unknown_8_, unknown_c_; };
 
@@ -10,6 +10,6 @@ extern "C" ARM void GetCheckedScriptInt_ov017_021d4980(Struct_ov017_021d4980 val
     int number = *(volatile int*)&value.value_4_;
     (void)number;
     if (type != 0) {
-        func_0200159c(-1);
+        ExitProgram_0200159c(-1);
     }
 }

@@ -5,18 +5,18 @@ struct Struct_ov031_02290ca0_9 { char unknown_0_[4]; unsigned short unknown_4_; 
 extern Struct_ov031_02290ca0_9 gConnectionSettingsPage_ov031_02290ca0;
 extern unsigned short gConnectionSettingsScrollScreenOffsets_ov031_02248f96[];
 extern "C" int FastIntDivide(int, int);
-extern "C" void func_ov031_0223ca40(void*, int);
+extern "C" void FillTextLayer_ov031_0223ca40(void*, int);
 extern "C" void func_ov031_0222faac(int, int);
 extern "C" void func_ov031_02234f4c(unsigned short*, int, int, int);
 extern "C" void func_ov031_0222fc48(int, int);
 extern "C" void func_ov031_02234f34();
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
-extern "C" void func_ov031_02230120();
+extern "C" void PlaceConnectionSettingsRowSprites_ov031_02230120();
 
 // USA: func_ov031_0222f9ec
 extern "C" ARM void func_ov031_0222f9ec() {
     int var0 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.unknown_4_, 0x1d);
-    func_ov031_0223ca40(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_, 0);
+    FillTextLayer_ov031_0223ca40(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_, 0);
     int var1 = var0;
     int var2 = 0;
     do {
@@ -33,5 +33,5 @@ extern "C" ARM void func_ov031_0222f9ec() {
     } while (var3 < 5);
     func_ov031_02234f34();
     MarkTextLayerForUpload_ov031_0223caec(gConnectionSettingsPage_ov031_02290ca0.unknown_8_->unknown_14_);
-    func_ov031_02230120();
+    PlaceConnectionSettingsRowSprites_ov031_02230120();
 }

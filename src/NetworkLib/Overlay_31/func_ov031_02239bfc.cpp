@@ -15,7 +15,7 @@ struct Struct_ov031_02290d18_19 {
 extern Struct_ov031_02290d18_19 data_ov031_02290d18 __attribute__((aligned(4)));
 
 extern "C" void GetMACAddress_020c99ac(void* macAddress);
-extern "C" void func_ov031_022393e4(int arg0);
+extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
 extern "C" void func_ov031_02239368(int);
 extern "C" unsigned short func_ov031_02239cd4(unsigned short);
 
@@ -32,12 +32,12 @@ extern "C" ARM int func_ov031_02239bfc(void) {
     func_ov031_02239368(3);
     unsigned short var1 = func_ov031_02239cd4(1);
     if (var1 == 0x18) {
-        func_ov031_022393e4(0x18);
+        SetWirelessError_ov031_022393e4(0x18);
         func_ov031_02239368(9);
         return 0;
     }
     if (var1 == 2) return 1;
-    func_ov031_022393e4(var1);
+    SetWirelessError_ov031_022393e4(var1);
     func_ov031_02239368(9);
     return 0;
 }

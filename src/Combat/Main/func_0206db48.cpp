@@ -3,89 +3,89 @@
 #include "Combat/NodeLookup.h"
 #include "Combat/WorkRecord.h"
 
-// USA: func_0206db48
-extern "C" ARM void func_0206db48(void *arg0, NPCPlacement_0206bf2c *arg1) {
-    NPCPlacement_0206bf2c *var0 = (NPCPlacement_0206bf2c *) FindNPCPlacement_0206db20(arg0, arg1->npcId_0_);
-    int var1;
-    if (arg1->unknown_a_2_) {
-        var1 = 0;
-    } else if (arg1->hasQuestAndStoryRange_a_6_) {
-        var1 = 1;
-    } else if (arg1->questId_46_ >= 0) {
-        var1 = 2;
-    } else if (arg1->startStoryStep_5_ && !arg1->endStoryStep_8_) {
-        var1 = 3;
-    } else if (arg1->endStoryStep_8_) {
-        var1 = 4;
+// USA: AddNPCPlacement_0206db48
+extern "C" ARM void AddNPCPlacement_0206db48(void *placementList, NPCPlacement_0206bf2c *placement) {
+    NPCPlacement_0206bf2c *otherPlacement = (NPCPlacement_0206bf2c *) FindNPCPlacement_0206db20(placementList, placement->npcId_0_);
+    int rank;
+    if (placement->hasFlagConditions_a_2_) {
+        rank = 0;
+    } else if (placement->hasQuestAndStoryRange_a_6_) {
+        rank = 1;
+    } else if (placement->questId_46_ >= 0) {
+        rank = 2;
+    } else if (placement->startStoryStep_5_ && !placement->endStoryStep_8_) {
+        rank = 3;
+    } else if (placement->endStoryStep_8_) {
+        rank = 4;
     } else {
-        var1 = 5;
+        rank = 5;
     }
-    if (var0 != 0) {
-        while (var0 != 0) {
-            int var2;
-            if (var0->unknown_a_2_) {
-                var2 = 0;
-            } else if (var0->hasQuestAndStoryRange_a_6_) {
-                var2 = 1;
-            } else if (var0->questId_46_ >= 0) {
-                var2 = 2;
-            } else if (var0->startStoryStep_5_ && !var0->endStoryStep_8_) {
-                var2 = 3;
-            } else if (var0->endStoryStep_8_) {
-                var2 = 4;
+    if (otherPlacement != 0) {
+        while (otherPlacement != 0) {
+            int otherRank;
+            if (otherPlacement->hasFlagConditions_a_2_) {
+                otherRank = 0;
+            } else if (otherPlacement->hasQuestAndStoryRange_a_6_) {
+                otherRank = 1;
+            } else if (otherPlacement->questId_46_ >= 0) {
+                otherRank = 2;
+            } else if (otherPlacement->startStoryStep_5_ && !otherPlacement->endStoryStep_8_) {
+                otherRank = 3;
+            } else if (otherPlacement->endStoryStep_8_) {
+                otherRank = 4;
             } else {
-                var2 = 5;
+                otherRank = 5;
             }
-            bool var3 = false;
-            if (var1 < var2) {
-                var3 = true;
-            } else if (var1 == var2) {
-                if (var1 == 4 || var1 == 1) {
-                    int var4      = arg1->startStoryChapter_4_ * 1000 + arg1->startStoryStep_5_ * 10 + arg1->startStorySubStep_6_;
-                    int var5 = var0->startStoryChapter_4_ * 1000 + var0->startStoryStep_5_ * 10 + var0->startStorySubStep_6_;
-                    if (var4 == var5 && arg1->scriptOrder_44_ < var0->scriptOrder_44_) {
-                        var3 = true;
-                    } else if (var4 < var5) {
-                        var3 = true;
+            bool isBefore = false;
+            if (rank < otherRank) {
+                isBefore = true;
+            } else if (rank == otherRank) {
+                if (rank == 4 || rank == 1) {
+                    int storyStart      = placement->startStoryChapter_4_ * 1000 + placement->startStoryStep_5_ * 10 + placement->startStorySubStep_6_;
+                    int otherStoryStart = otherPlacement->startStoryChapter_4_ * 1000 + otherPlacement->startStoryStep_5_ * 10 + otherPlacement->startStorySubStep_6_;
+                    if (storyStart == otherStoryStart && placement->scriptOrder_44_ < otherPlacement->scriptOrder_44_) {
+                        isBefore = true;
+                    } else if (storyStart < otherStoryStart) {
+                        isBefore = true;
                     }
-                } else if (arg1->scriptOrder_44_ < var0->scriptOrder_44_) {
-                    var3 = true;
+                } else if (placement->scriptOrder_44_ < otherPlacement->scriptOrder_44_) {
+                    isBefore = true;
                 }
             }
-            if (var3) {
+            if (isBefore) {
                 break;
             }
-            var0 = var0->unknown_70_;
+            otherPlacement = otherPlacement->pNextForNPC_70_;
         }
-        if (var0 == 0) {
+        if (otherPlacement == 0) {
             return;
         }
-        if (var0->unknown_6c_ == 0) {
-            if (var0->pPrevious_64_ != 0) {
-                var0->pPrevious_64_->pNext_68_ = arg1;
+        if (otherPlacement->pPreviousForNPC_6c_ == 0) {
+            if (otherPlacement->pPrevious_64_ != 0) {
+                otherPlacement->pPrevious_64_->pNext_68_ = placement;
             }
-            if (var0->pNext_68_ != 0) {
-                var0->pNext_68_->pPrevious_64_ = arg1;
+            if (otherPlacement->pNext_68_ != 0) {
+                otherPlacement->pNext_68_->pPrevious_64_ = placement;
             }
-            arg1->pPrevious_64_ = var0->pPrevious_64_;
-            arg1->pNext_68_ = var0->pNext_68_;
-            var0->pPrevious_64_   = 0;
-            var0->pNext_68_   = 0;
-            if (arg1->pPrevious_64_ == 0) {
-                *(NPCPlacement_0206bf2c **) arg0 = arg1;
+            placement->pPrevious_64_ = otherPlacement->pPrevious_64_;
+            placement->pNext_68_ = otherPlacement->pNext_68_;
+            otherPlacement->pPrevious_64_   = 0;
+            otherPlacement->pNext_68_   = 0;
+            if (placement->pPrevious_64_ == 0) {
+                *(NPCPlacement_0206bf2c **) placementList = placement;
             }
         }
-        if (var0->unknown_6c_ != 0) {
-            var0->unknown_6c_->unknown_70_ = arg1;
+        if (otherPlacement->pPreviousForNPC_6c_ != 0) {
+            otherPlacement->pPreviousForNPC_6c_->pNextForNPC_70_ = placement;
         }
-        arg1->unknown_6c_ = var0->unknown_6c_;
-        arg1->unknown_70_ = var0;
-        var0->unknown_6c_   = arg1;
+        placement->pPreviousForNPC_6c_ = otherPlacement->pPreviousForNPC_6c_;
+        placement->pNextForNPC_70_ = otherPlacement;
+        otherPlacement->pPreviousForNPC_6c_   = placement;
     } else {
-        if (*(NPCPlacement_0206bf2c **) arg0 != 0) {
-            (*(NPCPlacement_0206bf2c **) arg0)->pPrevious_64_ = arg1;
+        if (*(NPCPlacement_0206bf2c **) placementList != 0) {
+            (*(NPCPlacement_0206bf2c **) placementList)->pPrevious_64_ = placement;
         }
-        arg1->pNext_68_            = *(NPCPlacement_0206bf2c **) arg0;
-        *(NPCPlacement_0206bf2c **) arg0 = arg1;
+        placement->pNext_68_            = *(NPCPlacement_0206bf2c **) placementList;
+        *(NPCPlacement_0206bf2c **) placementList = placement;
     }
 }

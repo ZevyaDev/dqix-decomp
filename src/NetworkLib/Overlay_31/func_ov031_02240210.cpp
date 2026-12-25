@@ -20,7 +20,7 @@ struct Struct_ov031_02240210_2 {
 	void* unknown_3c_;
 };
 
-extern "C" int func_ov031_02240e70(void* arg0);
+extern "C" int FreeHTTPRequest_ov031_02240e70(void* request);
 
 // USA: func_ov031_02240210
 extern "C" ARM int func_ov031_02240210(void* arg0) {
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov031_02240210(void* arg0) {
 		void (*var4)(int, void*, void*) = (void (*)(int, void*, void*))var3->unknown_3c_;
 		void* var5 = var3->unknown_30_;
 		void* var6 = var3->unknown_2c_;
-		func_ov031_02240e70(var3);
+		FreeHTTPRequest_ov031_02240e70(var3);
 		data_ov031_02290fc8(var1);
 		var4(8, var5, var6);
 	}

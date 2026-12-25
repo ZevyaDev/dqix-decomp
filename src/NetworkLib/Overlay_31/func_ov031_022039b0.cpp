@@ -9,7 +9,7 @@ extern unsigned char gIPStack_ov031_0224c980;
 extern "C" int func_ov031_02201414(void* arg0, int arg1, Struct_ov031_022039b0* arg2);
 extern "C" void func_ov031_02201364(void* arg0, unsigned int arg1, Struct_ov031_022039b0* arg2);
 extern "C" int func_ov031_0220a87c(void* arg0, int arg1, void* arg2, int arg3, Struct_ov031_022039b0* arg4);
-extern "C" int func_ov031_022037a8(void* arg0, int arg1, void* arg2, int arg3, Struct_ov031_022039b0* arg4);
+extern "C" int SendTCPData_ov031_022037a8(void* bytes, int length, void* secondBytes, int secondLength, Struct_ov031_022039b0* connection);
 
 // USA: func_ov031_022039b0
 extern "C" ARM int func_ov031_022039b0(void* arg0, int arg1, void* arg2, int arg3) {
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov031_022039b0(void* arg0, int arg1, void* arg2, int arg
 			if (var0->unknown_9_ != 0) {
 				var1 = func_ov031_0220a87c(arg0, arg1, arg2, arg3, var0);
 			} else {
-				var1 = func_ov031_022037a8(arg0, arg1, arg2, arg3, var0);
+				var1 = SendTCPData_ov031_022037a8(arg0, arg1, arg2, arg3, var0);
 			}
 		}
 		if (gIPStack_ov031_0224c980 == 0) {

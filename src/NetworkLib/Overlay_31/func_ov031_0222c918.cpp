@@ -2,9 +2,9 @@
 
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void func_ov031_0222cad8(int);
-extern "C" void func_ov031_0222c3b4(int);
-extern "C" void func_ov031_022351f8(int);
-extern "C" void func_ov031_0222c8cc(void);
+extern "C" void DrawAccessPointList_ov031_0222c3b4(int);
+extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int);
+extern "C" void ShowAccessPointListCursor_ov031_0222c8cc(void);
 extern "C" void func_ov031_0222c71c(void);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 
@@ -64,8 +64,8 @@ extern "C" ARM void func_ov031_0222c918(int arg0) {
 		}
 		gAccessPointListPage_ov031_02290c8c.scrollY_2_ = 0;
 		gAccessPointListPage_ov031_02290c8c.unknown_0_ = 0;
-		func_ov031_0222c3b4(0);
-		func_ov031_022351f8(0);
+		DrawAccessPointList_ov031_0222c3b4(0);
+		SetScrollBarThumbOffset_ov031_022351f8(0);
 		break;
 	}
 	if (!var0) {
@@ -75,5 +75,5 @@ extern "C" ARM void func_ov031_0222c918(int arg0) {
 		return;
 	}
 	PlayWifiSetupSoundEffect_ov031_02236878(8);
-	func_ov031_0222c8cc();
+	ShowAccessPointListCursor_ov031_0222c8cc();
 }

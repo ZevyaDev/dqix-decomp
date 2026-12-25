@@ -98,7 +98,7 @@ struct Struct_0202a944_2;
 struct Struct_0202a944;
 extern "C" void func_0202a944(Struct_0202a944_2*, Struct_0202a944*);
 extern "C" struct Struct_ov015_0218bb14* func_ov015_0218bb14(struct Struct_ov015_0218bb14_2* arg0, int arg1);
-extern "C" struct Struct_ov015_02192700_5* func_ov015_02193160(struct Struct_ov015_02192700_8* arg0, int arg1, int* arg2);
+extern "C" struct Struct_ov015_02192700_5* FindViewerMenuEntry_ov015_02193160(struct Struct_ov015_02192700_8* scene, int menuPage, int* entryIndex);
 struct Struct_0206f01c_2;
 extern "C" struct Struct_ov015_02192700_6* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
 extern "C" int func_ov015_02190d08(struct Struct_ov015_02192700_8* arg0);
@@ -351,16 +351,16 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
             struct Struct_ov015_02192700_5* menuEntry;
 
             entryIndex = 0;
-            menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
+            menuEntry = FindViewerMenuEntry_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
             while (menuEntry != 0) {
                 entryIndex++;
                 i++;
-                menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
+                menuEntry = FindViewerMenuEntry_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
             }
             scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, i * sizeof(struct Struct_ov015_02192700));
             i = 0;
             entryIndex = 0;
-            menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
+            menuEntry = FindViewerMenuEntry_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
             while (menuEntry != 0) {
                 InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[i]);
                 if (scene->menuPage_1a4_ == 6) {
@@ -420,7 +420,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
                 func_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);
                 i++;
                 entryIndex++;
-                menuEntry = func_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
+                menuEntry = FindViewerMenuEntry_ov015_02193160(scene, scene->menuPage_1a4_, &entryIndex);
             }
         }
         func_ov015_0219313c((Struct_ov015_02192700_9*)&scene->textMenu_2c4_, 0, i - 1);

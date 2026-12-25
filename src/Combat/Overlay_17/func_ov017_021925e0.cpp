@@ -6,7 +6,7 @@
 #endif
 
 struct LocalWireless_0202b2f0;
-struct Struct_ov017_0218e674 { unsigned char unknown_0_[2]; unsigned char unknown_2_; unsigned char unknown_3_; unsigned char unknown_4_[0x96]; unsigned char unknown_9a_; };
+struct Struct_ov017_0218e674 { unsigned char unknown_0_[2]; unsigned char isQueued_2_; unsigned char isRunning_3_; unsigned char unknown_4_[0x96]; unsigned char isBattleTransitionQueued_9a_; };
 
 struct Struct_ov017_021925e0 {
     unsigned int unknown_0_0_ : 27;
@@ -15,7 +15,7 @@ struct Struct_ov017_021925e0 {
 
 extern "C" struct LocalWireless_0202b2f0* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wireless);
-extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(struct Struct_ov017_0218e674* eventTask);
 
 // USA: func_ov017_021925e0
 extern "C" ARM int func_ov017_021925e0(void) {
@@ -29,7 +29,7 @@ extern "C" ARM int func_ov017_021925e0(void) {
     if (!IsLocalWirelessGuest_0202c540(func_0202ae18())) {
         goto ret0;
     }
-    if (func_ov017_021bd3a4((struct Struct_ov017_0218e674*)var1)) {
+    if (IsEventTaskActive_ov017_021bd3a4((struct Struct_ov017_0218e674*)var1)) {
         if (*(unsigned char*)(var1 + Enum_ov017_021925e0_257) == 0) {
             goto ret0;
         }

@@ -7,7 +7,7 @@
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
-extern "C" void func_ov017_021ced48(int, int);
+extern "C" void SendJoinLockCommand_ov017_021ced48(int, int);
 
 // USA: func_020e36f0
 extern "C" ARM void func_020e36f0(unsigned char* arg0) {
@@ -19,5 +19,5 @@ extern "C" ARM void func_020e36f0(unsigned char* arg0) {
         }
         return;
     }
-    func_ov017_021ced48(0, 0);
+    SendJoinLockCommand_ov017_021ced48(0, 0);
 }

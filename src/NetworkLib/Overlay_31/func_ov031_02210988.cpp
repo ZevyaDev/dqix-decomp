@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_02210358(int arg0, int arg1);
-extern "C" void func_ov031_022103dc(void* arg0);
+extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
+extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" int func_ov031_02210f24(const char* arg0);
 extern "C" int func_ov031_02210f78(int arg0, int arg1, void* arg2);
-extern "C" ARM void func_ov031_022103f8(void* arg0);
-extern "C" int func_ov031_022071d8(int arg0, int arg1, int arg2);
+extern "C" ARM void EndDataTransferConnectRequest_ov031_022103f8(void* state);
+extern "C" int CreateSocket_ov031_022071d8(int addressType, int socketKind, int arg2);
 struct Struct_ov031_022078f0;
 extern "C" ARM int func_ov031_022078f0(struct Struct_ov031_022078f0* arg0, void* arg1);
 struct Struct_ov031_02207230;
-extern "C" int func_ov031_02207230(void* arg0, struct Struct_ov031_02207230* arg1);
+extern "C" int ConnectSocket_ov031_02207230(void* socket, struct Struct_ov031_02207230* remoteAddress);
 
 struct Struct_ov031_02210988 {
 	char unknown_0_[0x4];
@@ -43,51 +43,51 @@ extern "C" ARM void func_ov031_02210988(void) {
 	if (var4 != 0) var2 = var4;
 
 	if (data_ov031_0224e588->unknown_4_ == 2) {
-		func_ov031_022103dc((void*)5);
+		SetDataTransferConnectionState_ov031_022103dc((void*)5);
 		return;
 	}
 
 	if (!func_ov031_02210f78((int)var1, var2, var0)) {
-		func_ov031_02210358(5, 5 - 0x23);
-		func_ov031_022103f8((void*)5);
+		AbortDataTransferConnection_ov031_02210358(5, 5 - 0x23);
+		EndDataTransferConnectRequest_ov031_022103f8((void*)5);
 		return;
 	}
 
 	if (data_ov031_0224e588->unknown_4_ == 2) {
-		func_ov031_022103dc((void*)5);
+		SetDataTransferConnectionState_ov031_022103dc((void*)5);
 		return;
 	}
 
-	int var5 = func_ov031_022071d8(2, 1, 0);
+	int var5 = CreateSocket_ov031_022071d8(2, 1, 0);
 	if (var5 < 0) {
-		func_ov031_02210358(5, 5 - 0x37);
-		func_ov031_022103f8((void*)5);
+		AbortDataTransferConnection_ov031_02210358(5, 5 - 0x37);
+		EndDataTransferConnectRequest_ov031_022103f8((void*)5);
 		return;
 	}
 	data_ov031_0224e588->unknown_1b8_ = var5;
 
 	if (data_ov031_0224e588->unknown_4_ == 2) {
-		func_ov031_022103dc((void*)5);
+		SetDataTransferConnectionState_ov031_022103dc((void*)5);
 		return;
 	}
 
 	int var6 = func_ov031_022078f0((struct Struct_ov031_022078f0*)data_ov031_0224e588->unknown_1b8_, (char*)data_ov031_0224e588 + 0x1d4);
 	if (var6 < 0) {
-		func_ov031_02210358(5, 5 - 0x37);
-		func_ov031_022103f8((void*)5);
+		AbortDataTransferConnection_ov031_02210358(5, 5 - 0x37);
+		EndDataTransferConnectRequest_ov031_022103f8((void*)5);
 		return;
 	}
 
 	if (data_ov031_0224e588->unknown_4_ == 2) {
-		func_ov031_022103dc((void*)5);
+		SetDataTransferConnectionState_ov031_022103dc((void*)5);
 		return;
 	}
 
-	int var7 = func_ov031_02207230((void*)data_ov031_0224e588->unknown_1b8_, (struct Struct_ov031_02207230*)var0);
+	int var7 = ConnectSocket_ov031_02207230((void*)data_ov031_0224e588->unknown_1b8_, (struct Struct_ov031_02207230*)var0);
 	if (var7 < 0) {
-		func_ov031_02210358(6, 6 - 0x42);
-		func_ov031_022103f8((void*)5);
+		AbortDataTransferConnection_ov031_02210358(6, 6 - 0x42);
+		EndDataTransferConnectRequest_ov031_022103f8((void*)5);
 		return;
 	}
-	func_ov031_022103dc((void*)6);
+	SetDataTransferConnectionState_ov031_022103dc((void*)6);
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int GetWirelessChannelMask_020d4aa8();
-extern "C" void func_ov031_022393e4(int);
+extern "C" void SetWirelessError_ov031_022393e4(int);
 extern "C" void func_ov031_02239368(int);
 extern "C" void func_ov031_02239d70(void*);
 extern "C" int func_ov031_02239e48(int, short);
@@ -11,12 +11,12 @@ typedef int (*Type_ov031_02239cd4)(int, unsigned short);
 extern "C" ARM unsigned short func_ov031_02239cd4(unsigned short arg0) {
     int var0 = GetWirelessChannelMask_020d4aa8();
     if (var0 == 0x8000) {
-        func_ov031_022393e4(3);
+        SetWirelessError_ov031_022393e4(3);
         func_ov031_02239368(9);
         return 3;
     }
     if (var0 == 0) {
-        func_ov031_022393e4(22);
+        SetWirelessError_ov031_022393e4(22);
         func_ov031_02239368(9);
         return 24;
     }

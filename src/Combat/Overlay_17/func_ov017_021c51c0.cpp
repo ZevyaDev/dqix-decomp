@@ -17,7 +17,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" void* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" void func_020103c8(int arg0, int arg1);
+extern "C" void SetHostDayTimer_020103c8(int gameState, int hostDayTimer);
 struct Struct_ov017_0218d0ec_4;
 
 struct Struct_ov017_021c51c0 {
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov017_021c51c0(int arg0, Struct_ov017_021c51c0* arg1, G
 	}
 
 	if (IsLocalWirelessGuest_0202c540(arg4) != 0 && arg0 == 0) {
-		func_020103c8((int)arg2, arg1->unknown_c_);
+		SetHostDayTimer_020103c8((int)arg2, arg1->unknown_c_);
 		LightingManager::GetInstance();
 	}
 

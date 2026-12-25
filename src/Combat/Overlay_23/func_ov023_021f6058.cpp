@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 #include "Resource/Script.h"
 
-extern "C" unsigned long long func_ov023_021f6324(int arg0, unsigned char* arg1);
+extern "C" unsigned long long ComputeDownloadCheckRemainder_ov023_021f6324(int downloadSize, unsigned char* downloadBytes);
 extern "C" void InitRC4State_ov031_022118a8(void* state, unsigned char* key, int keyLength);
 extern "C" void ApplyRC4Keystream_ov031_02211938(unsigned char* ctx, const unsigned char* in, int len, unsigned char* out);
 extern unsigned char gRC4Key_ov023_021fe3c8[];
@@ -31,7 +31,7 @@ extern "C" ARM int func_ov023_021f6058(unsigned char* arg0, int arg1, unsigned c
  enum {Enum_ov023_021f6058_24172=0x5e6c, Enum_ov023_021f6058_25472=0x6380};
 #endif
     char var0[0x430];
-    if (func_ov023_021f6324(arg1, arg0) != 0) {
+    if (ComputeDownloadCheckRemainder_ov023_021f6324(arg1, arg0) != 0) {
         return 0;
     }
     char var1[0x104];

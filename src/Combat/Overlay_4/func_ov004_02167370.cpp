@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov004_021666bc(void* arg0, int* arg1);
+extern "C" int GetSelectedQuestNumber_ov004_021666bc(void* menu, int* isExtraQuest);
 #if defined(jpn)
 struct Struct_ov004_0217101c { unsigned int unknown_0_; char* pQuestList_4_; };
 extern Struct_ov004_0217101c gQuestList_ov004_0217101c;
@@ -21,7 +21,7 @@ struct Struct_ov004_02167370 {
 // USA: func_ov004_02167370
 extern "C" ARM int func_ov004_02167370(void* arg0) {
     int var0;
-    int var1 = func_ov004_021666bc(arg0, &var0);
+    int var1 = GetSelectedQuestNumber_ov004_021666bc(arg0, &var0);
 
     void* var2 = *(void**)(CONTEXT_VALUE + 8);
     while (var2 != NULL) {

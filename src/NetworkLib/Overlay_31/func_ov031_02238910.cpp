@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Interrupts.h"
 
-extern "C" int func_ov027_021d8b40(int arg0, int arg1);
+extern "C" int SetMultibootChildCommand_ov027_021d8b40(int childId, int commandKind);
 #if defined(jpn)
 extern "C" void func_ov027_021dcd5c(int arg0);
 #else
@@ -12,7 +12,7 @@ extern unsigned short* gDownloadPlayState_ov031_02290d14;
 
 // USA: func_ov031_02238910
 extern "C" ARM void func_ov031_02238910(int arg0) {
-	if (func_ov027_021d8b40(arg0, 1) != 0) return;
+	if (SetMultibootChildCommand_ov027_021d8b40(arg0, 1) != 0) return;
 	unsigned short var0 = (unsigned short)~(1 << arg0);
 	int var1 = DisableIRQInterrupts();
 	gDownloadPlayState_ov031_02290d14[1] &= var0;

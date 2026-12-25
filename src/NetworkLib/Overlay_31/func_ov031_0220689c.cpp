@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_022033e8(void);
+extern "C" void StartConnectionClose_ov031_022033e8(void);
 
 struct Struct_ov031_0220689c { char unknown_0_[0x73]; signed char unknown_73_; };
 
@@ -13,7 +13,7 @@ extern "C" ARM int func_ov031_0220689c(void* arg0) {
         var1 = 0;
     }
     if (var1) {
-        func_ov031_022033e8();
+        StartConnectionClose_ov031_022033e8();
     }
     return 0;
 }

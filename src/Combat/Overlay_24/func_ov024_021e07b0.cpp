@@ -16,7 +16,7 @@ struct Struct_ov024_021e07b0 {
 struct Struct_ov024_021e07b0_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021e07b0_3 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 
-extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021e07b0_3* arg0, int arg1, int arg2, struct Struct_ov024_021e07b0* arg3, int arg4);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021e07b0_3* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021e07b0* action, int amount);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 struct Struct_ov024_021e04e0;
 extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
@@ -32,7 +32,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 extern "C" ARM void* func_ov024_021e07b0(struct Struct_ov024_021e07b0_3* arg0, unsigned char arg1, int arg2, struct Struct_ov024_021e07b0* arg3) {
     GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var0) return 0;
-    unsigned long long var1 = func_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
+    unsigned long long var1 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
     void* var2 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var2) return 0;
     int var3 = 0;

@@ -12,7 +12,7 @@ struct OAMAllocation_ov031_0223ba20 {
 };
 
 extern "C" void func_ov031_0223d8a0(void* arg0);
-extern "C" void func_ov031_0223bf48(int arg0, void* arg1);
+extern "C" void PushPointerToStack_ov031_0223bf48(int stack, void* pointer);
 extern void* gOAMRangeAllocators_ov031_02290d28;
 
 // USA: FreeSprite_ov031_0223ba20
@@ -37,6 +37,6 @@ extern "C" ARM void FreeSprite_ov031_0223ba20(void* sprite) {
     if ((unsigned int)sprite >= (unsigned int)((char*)spriteScreens + 0x228)) {
         isSubScreen = 1;
     }
-    int freeQueue = *(int*)((char*)spriteScreens + isSubScreen * 0x228 + 0x224);
-    func_ov031_0223bf48(freeQueue, sprite);
+    int freeStack = *(int*)((char*)spriteScreens + isSubScreen * 0x228 + 0x224);
+    PushPointerToStack_ov031_0223bf48(freeStack, sprite);
 }

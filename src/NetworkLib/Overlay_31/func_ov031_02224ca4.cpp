@@ -33,7 +33,7 @@ extern const Struct_ov031_022489c0 gKeyboardButtonPositions_ov031_022489dc[2];
 
 extern "C" void func_ov031_0223ca54(void* arg0, int arg1, int arg2, void* arg3, int arg4);
 extern "C" int FastIntModulus(int arg0, int arg1);
-extern "C" void func_ov031_0223bab4(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int affineIndex);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, int x, int y);
 
 static inline void inline_020b0a1c(Struct_020b0a1c* arg0) {
@@ -91,7 +91,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
         button = 0;
         if (button < *rowButtonCount) {
             do {
-                func_ov031_0223bab4(gKeyboard_ov031_02250bfc->buttonSprites_fc_[button], -1, 0, 0);
+                SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->buttonSprites_fc_[button], -1, 0, 0);
                 SetSpritePosition_ov031_0223bbd8(gKeyboard_ov031_02250bfc->buttonSprites_fc_[button], -1, gKeyboardButtonPositions_ov031_022489dc[button].unknown_0_, y);
                 button++;
             } while (button < *rowButtonCount);

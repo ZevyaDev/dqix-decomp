@@ -4,7 +4,7 @@
 #include "std_library_functions.h"
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned short* indices, int maxCount, int filterFlags);
-extern "C" int func_ov024_021ede2c(int* arg0);
+extern "C" int IsReverseCycleOnFewMembers_ov024_021ede2c(int* targetSelector);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 
 extern unsigned short data_ov024_021feb04;
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov024_021f6424(int* arg0, int arg1, int arg2, int* arg3,
 
 	int var5 = CollectPartyCombatantIndices_ov000_0215e9fc(*arg0, var0, 4, 1);
 	if (var5 <= 0) return 0;
-	if (!func_ov024_021ede2c(arg0)) return 0;
+	if (!IsReverseCycleOnFewMembers_ov024_021ede2c(arg0)) return 0;
 
 	int var6 = 0;
 	for (int var7 = 0; var7 < var5; var7++) {

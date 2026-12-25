@@ -118,7 +118,7 @@ extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendXPositionTag_02041a28(char* buffer, int x);
-extern "C" void func_ov012_021842a0(Struct_ov012_02189af4_4* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetProfileWindowPageNumber_ov012_021842a0(Struct_ov012_02189af4_4* profileMenu, int windowId, int page, int pageCount);
 
 // USA: func_ov012_02189af4
 extern "C" ARM void func_ov012_02189af4(Struct_ov012_02189af4_4* arg0, char* arg1, int arg2)
@@ -150,7 +150,7 @@ extern "C" ARM void func_ov012_02189af4(Struct_ov012_02189af4_4* arg0, char* arg
             AppendMenuEntry_02041b70(arg1, var18 & 0xf, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_133c_, (short)(var18 + 0x2846)));
         }
     }
-    func_ov012_021842a0(arg0, 3, var12, var13);
+    SetProfileWindowPageNumber_ov012_021842a0(arg0, 3, var12, var13);
 }
 
 #endif

@@ -7,7 +7,7 @@ struct Struct_ov031_0222d2bc {
 struct Struct_ov031_0222d2bc_2 { unsigned short unknown_0_, unknown_2_; };
 extern Struct_ov031_0222d2bc_3* gTextEntryPage_ov031_02290c94;
 extern unsigned char data_ov031_02248ed0[16];
-extern "C" void func_ov031_0223ca40(void*, int);
+extern "C" void FillTextLayer_ov031_0223ca40(void*, int);
 extern "C" void DrawTextInBox_ov031_0223c980(void*, unsigned short, unsigned short, unsigned short, unsigned short, int, int, Struct_ov031_0222d2bc_2*);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void*);
 
@@ -17,7 +17,7 @@ extern "C" ARM void func_ov031_0222d2bc() {
     var0.unknown_2_ = 0x20;
     var0.unknown_4_ = 0xe;
     var0.unknown_6_ = 0x10;
-    func_ov031_0223ca40(gTextEntryPage_ov031_02290c94->unknown_0_, 0);
+    FillTextLayer_ov031_0223ca40(gTextEntryPage_ov031_02290c94->unknown_0_, 0);
     Struct_ov031_0222d2bc_2 var1;
     int var2;
     int var3 = 0;

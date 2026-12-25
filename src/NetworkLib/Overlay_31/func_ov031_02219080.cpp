@@ -16,14 +16,14 @@ extern int gRedirectReplyFreeDebugLabel_ov031_0224a06c;
 extern int gHotSpotReplyFreeDebugLabel_ov031_0224a088;
 extern int gConnectionTestFreeDebugLabel_ov031_0224a0a8;
 
-extern "C" void func_ov031_022183b4(void*);
+extern "C" void ReleaseHTTPRequest_ov031_022183b4(void*);
 extern "C" void func_ov031_02216a2c(void);
 
 // USA: func_ov031_02219080
 extern "C" ARM void func_ov031_02219080(void) {
 	Type_ov031_02219080 var0 = gConnectionTest_ov031_0224e60c.unknown_0_->unknown_110c_;
 	if (gConnectionTest_ov031_0224e60c.unknown_14_ != 0) {
-		func_ov031_022183b4(gConnectionTest_ov031_0224e60c.unknown_14_);
+		ReleaseHTTPRequest_ov031_022183b4(gConnectionTest_ov031_0224e60c.unknown_14_);
 		var0(&gConnectionTestHTTPFreeDebugLabel_ov031_0224a05c, gConnectionTest_ov031_0224e60c.unknown_14_, 0);
 		gConnectionTest_ov031_0224e60c.unknown_14_ = 0;
 	}

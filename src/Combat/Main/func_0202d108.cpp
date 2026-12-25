@@ -3,7 +3,7 @@
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
 extern char gLocalWirelessLink_021015a0;
 extern "C" int func_0202d180(void);
-extern "C" int func_0202d224(void);
+extern "C" int StartSelectedHostConnection_0202d224(void);
 
 struct Struct_0202d108 {
     char unknown_0_[2];
@@ -30,7 +30,7 @@ extern "C" ARM void func_0202d108(struct Struct_0202d108* arg0) {
         return;
     }
     {
-        int var2 = func_0202d224();
+        int var2 = StartSelectedHostConnection_0202d224();
         if (var2 == 0) {
             *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         }

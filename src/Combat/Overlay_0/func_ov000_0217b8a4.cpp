@@ -19,8 +19,8 @@ extern "C" void ChoosePanelItem_ov000_02171e60(void*);
 #else
 extern "C" void ChoosePanelItem_ov000_02171e60(void*);
 #endif
-extern "C" int func_ov000_0217ab48(void*);
-extern "C" void func_ov000_0217629c(void*);
+extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void*);
+extern "C" void ClosePanelMenuWindow_ov000_0217629c(void*);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void*, int, int);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void*, void*, int, int, int, int);
 struct Struct_ov000_0217b8a4_4 {
@@ -119,8 +119,8 @@ extern "C" ARM int UpdatePanelItemMenu_ov000_0217b8a4(Struct_ov000_0217b8a4_3* p
         if (panel->windowStack_10_[panel->windowStackTop_18_] != 100) panel->pWindowManager_38_->cursorMarkWindowId_b8_ = 0x11;
         return panel->windowStack_10_[panel->windowStackTop_18_];
     }
-    if (func_ov000_0217ab48(panel)) {
-        func_ov000_0217629c(panel);
+    if (IsPanelMenuCancelPressed_ov000_0217ab48(panel)) {
+        ClosePanelMenuWindow_ov000_0217629c(panel);
         panel->windowStack_10_[panel->windowStackTop_18_] = 0;
         panel->windowStackTop_18_--;
         panel->itemIndex_22_ = -1;

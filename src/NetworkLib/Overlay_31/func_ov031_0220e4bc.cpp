@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" void func_ov031_0220db6c(void);
+extern "C" void ResetAccessPointWireless_ov031_0220db6c(void);
 extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int);
 
 extern void* gAccessPointConnection_ov031_0224e53c;
@@ -15,7 +15,7 @@ extern "C" ARM void func_ov031_0220e4bc(struct Struct_ov031_0220e4bc *arg0) {
             int var0 = *(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x260);
             if (var0 == 0xc) {
                 SetAccessPointConnectionState_ov031_0220da1c(0xa);
-                func_ov031_0220db6c();
+                ResetAccessPointWireless_ov031_0220db6c();
                 break;
             }
             *(short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2282) = 0;
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov031_0220e4bc(struct Struct_ov031_0220e4bc *arg0) {
         case 1:
         case 3:
             SetAccessPointConnectionState_ov031_0220da1c(0xa);
-            func_ov031_0220db6c();
+            ResetAccessPointWireless_ov031_0220db6c();
             break;
         case 2:
         case 4:

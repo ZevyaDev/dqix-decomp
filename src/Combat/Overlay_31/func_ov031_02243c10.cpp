@@ -4,7 +4,7 @@
 #include "Filesystem/FileIO.h"
 
 struct Struct_02245528;
-extern "C" void func_ov031_02245528(struct Struct_02245528* arg0, int arg1);
+extern "C" void SetWirelessSessionState_ov031_02245528(struct Struct_02245528* wirelessSession, int sessionState);
 extern "C" int func_ov031_02212cbc(void* arg0);
 extern "C" void func_ov031_022434b4(void);
 extern "C" void func_ov031_022434e8(void* arg0, void* arg1);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_02243c10(Struct_ov031_02243c10* arg0) {
 		if (arg0->pBuffer_37c_ == 0) {
 			BackgroundLoader* var0 = BackgroundLoader::GetInstance();
 			if (var0->GetNumQueuedTasks() > 0) {
-				func_ov031_02245528((struct Struct_02245528*)arg0, 0);
+				SetWirelessSessionState_ov031_02245528((struct Struct_02245528*)arg0, 0);
 				return;
 			}
 			arg0->pBuffer_37c_ = &g_fileScratchSpace;
@@ -56,13 +56,13 @@ extern "C" ARM void func_ov031_02243c10(Struct_ov031_02243c10* arg0) {
 		break;
 	case 6:
 		func_ov031_02211b40((void*)func_ov031_022434b4, (void*)func_ov031_022434e8);
-		func_ov031_02245528((struct Struct_02245528*)arg0, 2);
+		SetWirelessSessionState_ov031_02245528((struct Struct_02245528*)arg0, 2);
 		break;
 	case 7:
-		func_ov031_02245528((struct Struct_02245528*)arg0, 0);
+		SetWirelessSessionState_ov031_02245528((struct Struct_02245528*)arg0, 0);
 		break;
 	case 8:
-		func_ov031_02245528((struct Struct_02245528*)arg0, 0);
+		SetWirelessSessionState_ov031_02245528((struct Struct_02245528*)arg0, 0);
 		break;
 	default:
 		break;

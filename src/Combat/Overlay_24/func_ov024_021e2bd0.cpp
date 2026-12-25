@@ -41,7 +41,7 @@ extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" void SetInactive_02088474(void*, int, int);
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(ActionRunner_ov024_021e2bd0*, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
-extern "C" void func_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
+extern "C" void AddTensionLostResult_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
 
 // USA: ApplyInactiveStatus_ov024_021e2bd0
 extern "C" ARM unsigned long long ApplyInactiveStatus_ov024_021e2bd0(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e2bd0_5* action, int amount) {
@@ -86,10 +86,10 @@ extern "C" ARM unsigned long long ApplyInactiveStatus_ov024_021e2bd0(Struct_ov02
         if (extraResult) SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, extraResult, target, 0, 0, 0, 0);
     }
     if (hasTension) {
-        func_ov024_021e8cfc(actionRunner, target, 0, 0);
+        AddTensionLostResult_ov024_021e8cfc(actionRunner, target, 0, 0);
     } else if (hasSuperHighTension) {
         if (!HasSuperHighTension_ov024_021dd260((Struct_ov024_021dd028_5*)target))
-            func_ov024_021e8cfc(actionRunner, target, 8, 0);
+            AddTensionLostResult_ov024_021e8cfc(actionRunner, target, 8, 0);
     }
     return resultFlags.unknown_0_;
 }

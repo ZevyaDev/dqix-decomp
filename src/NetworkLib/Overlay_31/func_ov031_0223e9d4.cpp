@@ -3,7 +3,7 @@
 extern "C" void func_ov031_0223fb60(void*, unsigned int);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(void*);
 extern "C" int func_ov031_0223fba4(void*, int, int, int);
-extern "C" void func_ov031_0223e454(void*, void*, int);
+extern "C" void EncodeBase64_ov031_0223e454(void*, void*, int);
 
 struct Struct_ov031_0223e9d4 { int unknown_0_; int unknown_4_; char unknown_8_[0x14 - 8]; };
 
@@ -18,7 +18,7 @@ extern "C" ARM int func_ov031_0223e9d4(void* arg0, void* arg1, int arg2, int arg
 	int var3 = (int)var2;
 	int var4 = (int)(var2 >> 32);
 	if (func_ov031_0223fba4(var1, var3, var4, 0xd) < 0) return 0;
-	func_ov031_0223e454(arg1, var1, 0xd);
-	func_ov031_0223e454(arg0, (void*)0x27ffe0c, 4);
+	EncodeBase64_ov031_0223e454(arg1, var1, 0xd);
+	EncodeBase64_ov031_0223e454(arg0, (void*)0x27ffe0c, 4);
 	return 1;
 }

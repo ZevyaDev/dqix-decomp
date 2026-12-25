@@ -35,7 +35,7 @@ struct Struct_0200ea08_4 {
     char* unknown_c_;
 };
 
-extern "C" void func_0200df80(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1, char* arg2);
+extern "C" void UnwindStackToAction_0200df80(Struct_0200ea08* unwindContext, Struct_0200ea08_3* unwindInfo, char* stopAction);
 extern "C" void func_0200f2ec(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1, char* arg2);
 
 // USA: func_0200ea08
@@ -45,7 +45,7 @@ extern "C" ARM void func_0200ea08(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1
 
 #pragma exception_terminate
 
-    func_0200df80(arg0, arg1, arg3);
+    UnwindStackToAction_0200df80(arg0, arg1, arg3);
 
     var0 = (Struct_0200ea08_2*)(arg0->pFrame_18_ + arg2->unknown_8_);
     var0->unknown_0_ = arg0->unknown_4_;

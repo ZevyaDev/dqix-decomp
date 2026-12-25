@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern unsigned short* gDownloadPlayState_ov031_02290d14;
-extern "C" void func_ov031_02239108(unsigned short arg0);
+extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
 extern "C" void func_ov031_02238a88(int);
@@ -13,7 +13,7 @@ extern "C" void ResetBattleSceneDeferredCalls_ov025_021dcd5c(void* battleScene);
 
 // USA: func_ov031_02238b60
 extern "C" ARM void func_ov031_02238b60(void) {
-    func_ov031_02239108(3);
+    SetDownloadPlayState_ov031_02239108(3);
     unsigned short var0 = 1;
     do {
         if (!(gDownloadPlayState_ov031_02290d14[1] & (1 << var0))) goto next;

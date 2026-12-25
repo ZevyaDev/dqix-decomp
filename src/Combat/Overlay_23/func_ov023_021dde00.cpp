@@ -6,7 +6,7 @@
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
-extern "C" int func_ov023_021ddc98(void* arg0, int arg1, unsigned short arg2, int arg3);
+extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 extern int data_ov023_021ff9e0[];
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetMessageWindow_020421a0(void);
@@ -67,7 +67,7 @@ extern "C" ARM void DrawItemInfoPanelItemName_ov023_021dde00(void* panel) {
                 func_0204f41c(textWindow, textX, 3, formattedName, 0xa, 0xf, &textWidth, &textHeight, 0);
 #endif
             }
-            *(int*)(panelBytes + LOG_OFFSET) = *(int*)(panelBytes + LOG_OFFSET) + func_ov023_021ddc98(textWindow, *(int*)(panelBytes + LOG_OFFSET), (unsigned short)data_ov023_021ff9e0[3], 0);
+            *(int*)(panelBytes + LOG_OFFSET) = *(int*)(panelBytes + LOG_OFFSET) + LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)(panelBytes + LOG_OFFSET), (unsigned short)data_ov023_021ff9e0[3], 0);
         }
     }
     if (*(unsigned short*)(panelBytes + FLAGS_OFFSET) & 0x800) {

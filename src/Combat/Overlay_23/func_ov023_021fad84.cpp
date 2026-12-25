@@ -5,7 +5,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
 extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int isSubScreen, int count);
-extern "C" void* func_ov023_021fa854(char* arg0, unsigned int arg1);
+extern "C" void* GetSpriteSetMetatile_ov023_021fa854(char* spriteSet, unsigned int metatileIndex);
 extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int isSubScreen, unsigned int firstIndex, unsigned int count);
 
 struct Struct_ov023_021fad84 {
@@ -88,7 +88,7 @@ extern "C" ARM int func_ov023_021fad84(struct Struct_ov023_021fad84* arg0, void*
     void* var2 = GetMenuObjectSpriteSet_ov023_021fad18(var1);
     unsigned char var3 = *(unsigned char*)((char*)var2 + 0x50);
     *(unsigned short*)((char*)arg0 + 0x22) = arg5;
-    void* var4 = func_ov023_021fa854((char*)var2, *(unsigned short*)((char*)arg0 + 0x22));
+    void* var4 = GetSpriteSetMetatile_ov023_021fa854((char*)var2, *(unsigned short*)((char*)arg0 + 0x22));
     unsigned short var5 = *(unsigned short*)var4;
 
     int var6 = FindFreeOBJIndices_ov023_021f6c90(var0, var3, var5);

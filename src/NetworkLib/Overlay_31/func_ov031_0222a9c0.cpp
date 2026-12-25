@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02227840(void);
+extern "C" int IsSettingsTransferInactive_ov031_02227840(void);
 extern "C" void* CloseScreenTextLayer_ov031_0223c7c4(int);
 extern "C" void HideScreenLayers_ov031_0223cbbc(int, int);
 extern "C" void CloseSubScreenMessage_ov031_02223440(void);
@@ -14,7 +14,7 @@ extern unsigned char gSettingsTransferConfirmationPage_ov031_02290c78[2];
 // USA: func_ov031_0222a9c0
 extern "C" ARM void func_ov031_0222a9c0(void) {
     if (gSettingsTransferConfirmationPage_ov031_02290c78[0] != 0 || gSettingsTransferConfirmationPage_ov031_02290c78[1] == 0) {
-        if (func_ov031_02227840() == 0) return;
+        if (IsSettingsTransferInactive_ov031_02227840() == 0) return;
     }
     CloseScreenTextLayer_ov031_0223c7c4(0);
     HideScreenLayers_ov031_0223cbbc(0, 0x15);

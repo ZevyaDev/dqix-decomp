@@ -13,7 +13,7 @@ extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skil
 extern "C" float func_ov000_02155a04(GameObject* arg0);
 extern "C" GameObject* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" int HasEvasionBuff_ov000_021563ec(GameObject* combatant);
-extern "C" int func_ov000_02156404(GameObject* arg0);
+extern "C" int HasRoughNTumble_ov000_02156404(GameObject* combatant);
 
 struct Struct_02070b6c_4 {
     char unknown_0_[0x10];
@@ -69,7 +69,7 @@ extern "C" ARM float GetCombatantEvasionChance_ov000_02156270(struct Struct_ov00
     if (HasEvasionBuff_ov000_021563ec(combatant)) {
         evasionChance = 2.0f * evasionChance;
     }
-    if (func_ov000_02156404(combatant)) {
+    if (HasRoughNTumble_ov000_02156404(combatant)) {
         return 50.0f;
     }
     return evasionChance;

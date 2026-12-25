@@ -7,7 +7,7 @@ extern void* gTextEntryPage_ov031_02290c94;
 
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
 extern "C" void func_ov031_02235f0c(void*);
-extern "C" int func_ov031_0223dd34(unsigned char*, int);
+extern "C" int GetBoundedStringLength_ov031_0223dd34(unsigned char*, int);
 extern "C" void func_ov031_0222cd14(void);
 extern "C" void ShowPageTitle_ov031_02223998(int);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_0222cbe0(void) {
 
 	if (var1 == 0) {
 		func_ov031_02235f0c((char*)gTextEntryPage_ov031_02290c94 + 8);
-		unsigned char var3 = func_ov031_0223dd34((unsigned char*)((char*)gTextEntryPage_ov031_02290c94 + 8), 0x20);
+		unsigned char var3 = GetBoundedStringLength_ov031_0223dd34((unsigned char*)((char*)gTextEntryPage_ov031_02290c94 + 8), 0x20);
 		*((unsigned char*)gTextEntryPage_ov031_02290c94 + 0x29) = var3;
 	}
 	func_ov031_0222cd14();

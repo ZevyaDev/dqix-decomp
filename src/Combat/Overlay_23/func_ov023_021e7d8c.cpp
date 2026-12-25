@@ -49,7 +49,7 @@ extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c* window
 
 extern "C" {
 void ClearMessageParams_02046380(MessageWindow_02021b84* window);
-void func_ov023_021e7cec(Struct_ov023_021e7d8c* arg0, int arg1, short arg2, short arg3);
+void SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(Struct_ov023_021e7d8c* panel, int windowId, short x, short y);
 #if defined(jpn)
 void OpenTextWindow_0205d304(void* windowManager, char* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov023_021e7d8c(Struct_ov023_021e7d8c* arg0)
     for (unsigned char var3 = 0; var3 < 3; var3++)
     {
         ClearMessageParams_02046380(var0);
-        func_ov023_021e7cec(arg0, var3, 2, var2[var3]);
+        SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(arg0, var3, 2, var2[var3]);
 #if defined(jpn)
         memset(arg0->unknown_5d8_, 0, 0x800);
 #else

@@ -11,13 +11,13 @@
 #endif
 
 struct Struct_ov015_02190d7c;
-extern "C" void func_ov015_021931b4(struct Struct_ov015_02190d7c* arg0, int arg1);
+extern "C" void PushViewerMenuPage_ov015_021931b4(struct Struct_ov015_02190d7c* scene, int menuPage);
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
-extern "C" void func_ov015_0218f0c4(void* arg0);
+extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(void* model);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov015_02190d7c_2;
-extern "C" int func_ov015_021931cc(struct Struct_ov015_02190d7c_2* arg0);
+extern "C" int PopViewerMenuPage_ov015_021931cc(struct Struct_ov015_02190d7c_2* scene);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, in
     }
     switch (arg1) {
     case 0: {
-        func_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
+        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
         arg0->unknown_1a4_ = 0x27;
         BuildViewerMenu_ov015_02192700(arg0, 0);
         return;
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, in
 
         if (var1 != 0) {
             struct Struct_ov015_02192064* var3 = var1->unknown_4_;
-            func_ov015_0218f0c4(var1->unknown_0_);
+            FreeViewerModelBuffers_ov015_0218f0c4(var1->unknown_0_);
             func_02012da4(&gMainHeap_02114e20, var1->unknown_0_);
             func_02012da4(&gMainHeap_02114e20, var1);
             if (var2 != 0) {
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov015_02192064(struct Struct_ov015_02192064_2* arg0, in
         }
 
         arg0->unknown_2b0_ = 0;
-        arg0->unknown_1a4_ = func_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
+        arg0->unknown_1a4_ = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
         BuildViewerMenu_ov015_02192700(arg0, 0);
         break;
     }

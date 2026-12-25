@@ -10,7 +10,7 @@ extern "C" float GetHPRatio_ov024_021db358(GameObject*);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
 extern "C" short HealCombatant_ov000_0215a16c(void*, int, int, short*);
 extern "C" unsigned short SelectActionOutcomeMessage_ov024_021e9b24(Struct_ov024_021db3a4*, int, Struct_ov024_021db3a4_3*, int);
-extern "C" unsigned long long func_ov024_021e4b14(Struct_ov024_021db3a4*, short, int, Struct_ov024_021db3a4_3*, int);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(Struct_ov024_021db3a4*, short, int, Struct_ov024_021db3a4_3*, int);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" void SetActionResultFlag_ov000_02159eac(void*, void*, int);
@@ -36,7 +36,7 @@ extern "C" ARM void* ApplyHealEffect_ov024_021db3a4(Struct_ov024_021db3a4* arg0,
     union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var7;
     var7.unknown_0_ = 0;
     var7.unknown_4_ = 0;
-    var7.unknown1_0_ = func_ov024_021e4b14(arg0, arg1, arg2, arg3, arg4);
+    var7.unknown1_0_ = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, arg4);
     void* var8 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var8) return 0;
     if (var3 > 0) arg0->unknown_14_++;

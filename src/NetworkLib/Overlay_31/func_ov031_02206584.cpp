@@ -31,11 +31,11 @@ struct Struct_ov031_02206584_2 {
     unsigned short unknown_26_;
     unsigned int unknown_28_;
 };
-extern "C" void func_ov031_022031bc(int, unsigned short, unsigned int);
-extern "C" void func_ov031_02203424();
+extern "C" void SetConnectionEndpoints_ov031_022031bc(int, unsigned short, unsigned int);
+extern "C" void WaitForConnectionClose_ov031_02203424();
 extern "C" int func_ov031_022066b4(int);
 extern "C" int func_ov031_02206758(char*, int, Struct_ov031_02206584_2*);
-extern "C" int func_ov031_02203a84(char*, int);
+extern "C" int SendConnectionData_ov031_02203a84(char*, int);
 
 static inline bool inline_ov031_02206584(Struct_ov031_02206584* arg0) {
     return arg0->unknown_73_ == 0 || arg0->unknown_73_ == 4;
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov031_02206584(Struct_ov031_02206584_2* arg0) {
         if (!(var1->unknown_70_ & 4)) goto failed;
     }
     if (arg0->unknown_28_ != 0) {
-        func_ov031_022031bc(arg0->unknown_24_, arg0->unknown_26_, arg0->unknown_28_);
+        SetConnectionEndpoints_ov031_022031bc(arg0->unknown_24_, arg0->unknown_26_, arg0->unknown_28_);
     }
     {
         var0 = var1->unknown_4c_;
@@ -65,12 +65,12 @@ extern "C" ARM int func_ov031_02206584(Struct_ov031_02206584_2* arg0) {
         for (;;) {
             int var6 = func_ov031_02206758(var0 + var4, var5, arg0);
             if (var6 <= 0) break;
-            int var7 = func_ov031_02203a84(var0 + var4, var6);
+            int var7 = SendConnectionData_ov031_02203a84(var0 + var4, var6);
             if (var7 <= 0) {
                 if (inline_ov031_02206584(var1)) {
                     var1->unknown_70_ &= ~0xe;
                     var1->unknown_70_ |= 0x80;
-                    func_ov031_02203424();
+                    WaitForConnectionClose_ov031_02203424();
                 }
                 var3 = -76;
                 break;

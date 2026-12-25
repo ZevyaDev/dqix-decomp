@@ -48,13 +48,13 @@ extern unsigned char data_ov031_0224ca60[0x64];
 extern unsigned char gDHCPSocketReceiveBuffer_ov031_0224d02c[], gDHCPSocketSendBuffer_ov031_0224ceac[];
 extern Struct_ov031_0224ca00_2 data_ov031_0224ca00[8];
 extern Struct_ov031_0224cca8_3 data_ov031_0224cca8[8];
-extern "C" void func_ov031_02203164(int);
-extern "C" void func_ov031_02203178();
+extern "C" void SetContextConnection_ov031_02203164(int);
+extern "C" void ClearContextConnection_ov031_02203178();
 extern "C" int func_ov031_02203bcc();
 extern "C" int func_ov031_022046b8();
 extern "C" int func_ov031_02204710(unsigned int*, int);
-extern "C" int func_ov031_02200160(int);
-extern "C" void func_ov031_02200ccc(unsigned int);
+extern "C" int ResetIPStack_ov031_02200160(int);
+extern "C" void SendARPRequest_ov031_02200ccc(unsigned int);
 extern "C" void func_ov031_0220aa98(int);
 extern "C" void func_ov031_0220480c();
 
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov031_02203c6c() {
     gIPStack_ov031_0224c980.unknown_120_ = gDHCPSocketReceiveBuffer_ov031_0224d02c;
     gIPStack_ov031_0224c980.unknown_128_ = 0x180;
     gIPStack_ov031_0224c980.unknown_12c_ = gDHCPSocketSendBuffer_ov031_0224ceac;
-    func_ov031_02203164((int)data_ov031_0224ca60);
+    SetContextConnection_ov031_02203164((int)data_ov031_0224ca60);
     var4 = 1;
     var5 = 1;
     unsigned int var6 = 1;
@@ -109,7 +109,7 @@ extern "C" ARM void func_ov031_02203c6c() {
                     case 2:
                         if (func_ov031_02204710(&var6, 2)) var1 = 1;
                         else if (var6 < 60) {
-                            func_ov031_02200160(3);
+                            ResetIPStack_ov031_02200160(3);
                             var4 = 1;
                             var6 = 1;
                             var1 = 0;
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov031_02203c6c() {
                 }
             }
         } else {
-            func_ov031_02200160(1);
+            ResetIPStack_ov031_02200160(1);
             var4 = 1;
             var6 = 1;
             var1 = 0;
@@ -133,7 +133,7 @@ extern "C" ARM void func_ov031_02203c6c() {
             var3++;
         } while (++var0 < 8);
         if (gIPStack_ov031_0224c980.unknown_2c_ && --var4 == 0) {
-            func_ov031_02200ccc(gIPStack_ov031_0224c980.unknown_2c_);
+            SendARPRequest_ov031_02200ccc(gIPStack_ov031_0224c980.unknown_2c_);
             var4 = 105;
         }
         ProcessorContext* var7 = gContextScheduler_02111304.firstContext;
@@ -171,5 +171,5 @@ extern "C" ARM void func_ov031_02203c6c() {
         if (gIPStack_ov031_0224c980.unknown_3c_) gIPStack_ov031_0224c980.unknown_3c_();
     }
     if (!(gIPStack_ov031_0224c980.unknown_10_ & 1) && var1 != 3) func_ov031_0220480c();
-    func_ov031_02203178();
+    ClearContextConnection_ov031_02203178();
 }

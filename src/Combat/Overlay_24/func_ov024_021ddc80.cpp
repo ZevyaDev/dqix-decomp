@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_0208824c(unsigned char* arg0);
+extern "C" int CanBeParalysed_0208824c(unsigned char* stats);
 extern "C" void SetParalysis_0208826c(unsigned char* stats);
 struct Struct_ov024_021ddc80_4;
 extern "C" int SelectParalysisMessage_ov024_021e9464(struct Struct_ov024_021ddc80_4* actionRunner, int targetIndex, int isApplied);
@@ -11,7 +11,7 @@ extern "C" int HasTension_ov024_021da998(struct Struct_ov024_021da670_6* combata
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
 struct Struct_ov024_021ddc80_5;
-extern "C" void* func_ov024_021e8cfc(struct Struct_ov024_021ddc80_5* arg0, void* arg1, int arg2, int arg3);
+extern "C" void* AddTensionLostResult_ov024_021e8cfc(struct Struct_ov024_021ddc80_5* actionRunner, void* combatant, int flagIndex, int addRemovedMessage);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -27,7 +27,7 @@ extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int
 	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	int var1 = 0;
-	int var2 = func_0208824c((unsigned char*)var0->currentStats_);
+	int var2 = CanBeParalysed_0208824c((unsigned char*)var0->currentStats_);
 	if (var2 != 0 && arg6 != 0) {
 		var1 = 1;
 	}
@@ -47,7 +47,7 @@ extern "C" ARM void* func_ov024_021ddc80(struct Struct_ov024_021ddc80* arg0, int
 		SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x18);
 		arg0->unknown_14_++;
 		if (var4) {
-			func_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)arg0, var0, 0, 0);
+			AddTensionLostResult_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)arg0, var0, 0, 0);
 		}
 	}
 	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);

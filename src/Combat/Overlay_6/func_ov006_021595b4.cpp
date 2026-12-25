@@ -43,7 +43,7 @@ struct KrakPotMenu_ov006_02157a60 {
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
-extern "C" void func_ov006_021570fc(Struct_ov006_02154614* arg0, int arg1);
+extern "C" void SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614* krakPotMainScreen, int isRecipeShown);
 extern "C" unsigned char PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
 extern "C" char gSoundEffectManager_02108760[];
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov006_021595b4(KrakPotMenu_ov006_02157a60* arg0) {
     if (arg0->unknown_394_ & 0x10) {
         if (g_keyManager.TestKeysPressed(0x300) || var2) {
             Struct_ov006_02154614* var3 = arg0->unknown_10_;
-            func_ov006_021570fc(var3, (var3->flags_1258_ & 0x800) ? 0 : 1);
+            SetKrakPotRecipeShown_ov006_021570fc(var3, (var3->flags_1258_ & 0x800) ? 0 : 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             return 1;
         }

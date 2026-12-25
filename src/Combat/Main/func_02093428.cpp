@@ -9,7 +9,7 @@ extern "C" int GetMessageChoice_020457e0(char* window);
 extern "C" void StopGesture_020531f0(GameObject* gameObject);
 extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" void func_020945ac(struct Struct_02093428_5* arg0);
-extern "C" void func_0200fb40(void* arg0);
+extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void func_02011b24(struct Struct_02011b24* arg0);
 extern "C" void func_02011af0(void* arg0);
@@ -147,7 +147,7 @@ extern "C" ARM void UpdateCallToArmsReply_02093428(struct Struct_02093428_6* cal
         func_020945ac((struct Struct_02093428_5*)GetNoticeQueue_020936f8());
         callToArms->step_34_ = 4;
         callToArms->subStep_35_ = 0;
-        func_0200fb40(gameState);
+        ClearCallToArmsState_0200fb40(gameState);
         return;
     }
 

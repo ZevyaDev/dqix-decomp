@@ -4,33 +4,33 @@
 struct Struct_ov031_0220783c {
     void* pSocket_0_;
     short eventMask_4_;
-    unsigned short unknown_6_;
+    unsigned short reportedEvents_6_;
 };
 extern "C" int func_ov031_02206fa4(void*);
 
-// USA: func_ov031_0220783c
-extern "C" ARM int func_ov031_0220783c(Struct_ov031_0220783c* arg0, unsigned int arg1, long long arg2) {
-    bool var0 = arg2 != -1;
-    Struct_ov031_0220783c* var1;
-    unsigned int var2;
-    int var3;
+// USA: WaitForSocketEvents_ov031_0220783c
+extern "C" ARM int WaitForSocketEvents_ov031_0220783c(Struct_ov031_0220783c* entries, unsigned int entryCount, long long remainingTicks) {
+    bool hasTimeout = remainingTicks != -1;
+    Struct_ov031_0220783c* entry;
+    unsigned int i;
+    int readyCount;
     do {
-        var1 = arg0;
-        var2 = var3 = 0;
-        if (var2 < arg1) {
+        entry = entries;
+        i = readyCount = 0;
+        if (i < entryCount) {
             do {
-                int var4 = var1->eventMask_4_ | 0xe0;
-                int var5 = var4 & func_ov031_02206fa4(var1->pSocket_0_);
-                var1->unknown_6_ = var5;
-                var2++;
-                var1++;
-                if (var5) var3++;
-            } while (var2 < arg1);
+                int checkedEvents = entry->eventMask_4_ | 0xe0;
+                int reportedEvents = checkedEvents & func_ov031_02206fa4(entry->pSocket_0_);
+                entry->reportedEvents_6_ = reportedEvents;
+                i++;
+                entry++;
+                if (reportedEvents) readyCount++;
+            } while (i < entryCount);
         }
-        if (var3 > 0) break;
-        if (var0 && arg2 <= 0) break;
+        if (readyCount > 0) break;
+        if (hasTimeout && remainingTicks <= 0) break;
         SleepCurrentContext(1);
-        arg2 -= 0x20b;
+        remainingTicks -= 0x20b;
     } while (true);
-    return var3;
+    return readyCount;
 }

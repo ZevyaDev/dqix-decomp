@@ -4,19 +4,19 @@
 
 void CycleCurrentPriorityContexts();
 
-// USA: func_ov031_02203500
-extern "C" ARM int func_ov031_02203500(unsigned int* arg0, void* arg1) {
-	if (*(unsigned int*)((char*)arg1 + 0x44) == 0 && *(unsigned char*)((char*)arg1 + 8) == 4) {
-		int var0 = DisableIRQInterrupts();
-		while (*(unsigned int*)((char*)arg1 + 0x44) == 0 && *(unsigned char*)((char*)arg1 + 8) == 4) {
-			*(unsigned int*)((char*)arg1 + 4) = 2;
+// USA: GetReceivedTCPBytes_ov031_02203500
+extern "C" ARM int GetReceivedTCPBytes_ov031_02203500(unsigned int* outLength, void* connection) {
+	if (*(unsigned int*)((char*)connection + 0x44) == 0 && *(unsigned char*)((char*)connection + 8) == 4) {
+		int priorState = DisableIRQInterrupts();
+		while (*(unsigned int*)((char*)connection + 0x44) == 0 && *(unsigned char*)((char*)connection + 8) == 4) {
+			*(unsigned int*)((char*)connection + 4) = 2;
 			BlockCurrentContext(NULL);
 		}
-		SetIRQInterruptState(var0);
+		SetIRQInterruptState(priorState);
 	} else {
 		CycleCurrentPriorityContexts();
 	}
-	unsigned int var1 = *(unsigned int*)((char*)arg1 + 0x44);
-	*arg0 = var1;
-	return var1 != 0 ? *(int*)((char*)arg1 + 0x40) : 0;
+	unsigned int receivedLength = *(unsigned int*)((char*)connection + 0x44);
+	*outLength = receivedLength;
+	return receivedLength != 0 ? *(int*)((char*)connection + 0x40) : 0;
 }

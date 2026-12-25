@@ -28,7 +28,7 @@ struct Struct_020e3004;
 extern "C" void func_020e3004(struct Struct_020e3004* arg0);
 struct Struct_020e358c;
 extern "C" void func_020e358c(struct Struct_020e358c* arg0);
-extern "C" void func_ov017_02195748(unsigned char* arg0);
+extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" void GetPartyMemberObjectIndices_02010890(GameState* gameState, int* outMemberObjectIndices, int* outMemberCount);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int func_020d2ff0(const char* arg0);
@@ -58,7 +58,7 @@ extern "C" ARM void StartLocalWirelessHostSearch_ov017_021c36a0(void) {
 	ResetLocalWirelessPacketQueue_0205e22c(packetQueue);
 	func_020e3004((struct Struct_020e3004*)lockTable);
 	func_020e358c((struct Struct_020e358c*)joinLock);
-	func_ov017_02195748((unsigned char*)gameResources);
+	ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
 
 	int memberObjectIndices[4];
 	int memberCount;

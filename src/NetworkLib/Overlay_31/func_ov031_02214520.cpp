@@ -12,23 +12,23 @@ extern "C" int func_ov031_02214854(void *arg0);
 extern "C" int func_ov031_022148e4(void *arg0);
 extern "C" int func_ov031_02214660(void *arg0);
 
-// USA: func_ov031_02214520
-extern "C" ARM int func_ov031_02214520(int arg0) {
-	void* var0 = GetWifiConnectionBuffer_ov031_022133f8(0x10);
-	switch (arg0) {
+// USA: SelectAccessPointCandidates_ov031_02214520
+extern "C" ARM int SelectAccessPointCandidates_ov031_02214520(int candidateSet) {
+	void* connectionData = GetWifiConnectionBuffer_ov031_022133f8(0x10);
+	switch (candidateSet) {
 	case 0:
-		func_020ca3ec(0, (char*)var0 + 0x300, 0x144);
-		*((unsigned char*)var0 + 0xd10) = (unsigned char)func_ov031_02214600(var0);
+		func_020ca3ec(0, (char*)connectionData + 0x300, 0x144);
+		*((unsigned char*)connectionData + 0xd10) = (unsigned char)func_ov031_02214600(connectionData);
 		break;
 	case 1:
-		*((unsigned char*)var0 + 0xd10) = (unsigned char)func_ov031_02214854(var0);
-		*((unsigned char*)var0 + 0xd0f) = (unsigned char)func_ov031_022148e4(var0);
+		*((unsigned char*)connectionData + 0xd10) = (unsigned char)func_ov031_02214854(connectionData);
+		*((unsigned char*)connectionData + 0xd0f) = (unsigned char)func_ov031_022148e4(connectionData);
 		break;
 	case 2:
-		func_020ca3ec(0, (char*)var0 + 0x300, 0x144);
-		*((unsigned char*)var0 + 0xd0f) = 0;
-		*((unsigned char*)var0 + 0xd10) = (unsigned char)func_ov031_02214660(var0);
+		func_020ca3ec(0, (char*)connectionData + 0x300, 0x144);
+		*((unsigned char*)connectionData + 0xd0f) = 0;
+		*((unsigned char*)connectionData + 0xd10) = (unsigned char)func_ov031_02214660(connectionData);
 		break;
 	}
-	return *((unsigned char*)var0 + 0xd10);
+	return *((unsigned char*)connectionData + 0xd10);
 }

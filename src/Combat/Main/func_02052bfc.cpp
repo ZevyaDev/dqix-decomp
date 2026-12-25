@@ -56,7 +56,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int func_0201bc94(Struct_0201bc94* arg0);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(char* gameResources, int isSet, int combatantIndex, unsigned char flags);
-extern "C" void func_ov017_021ce014(int arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3);
+extern "C" void SendFieldActionEffect_ov017_021ce014(int actorObjectIndex, unsigned short effectKind, unsigned short effectValue, unsigned short memberIndexOrBits);
 
 // USA: func_02052bfc
 extern "C" ARM void func_02052bfc(struct Struct_02052bfc_2* arg0) {
@@ -102,5 +102,5 @@ extern "C" ARM void func_02052bfc(struct Struct_02052bfc_2* arg0) {
 #endif
     }
     SetCombatantAppearanceFlags_ov017_02191aac((char*)var1, 0, var5, 2);
-    func_ov017_021ce014(0, 1, 0, var5);
+    SendFieldActionEffect_ov017_021ce014(0, 1, 0, var5);
 }

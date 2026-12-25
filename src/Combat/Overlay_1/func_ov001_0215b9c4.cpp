@@ -4,7 +4,7 @@
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
-extern "C" void func_ov001_0215acb4(void* arg0);
+extern "C" void ResetEventObjectSlot_ov001_0215acb4(void* eventObjectSlot);
 
 struct Struct_ov001_02165880_9 { int unknown_0_; unsigned char* unknown_4_; };
 extern Struct_ov001_02165880_9 data_ov001_02165880;
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov001_0215b9c4(void* arg0) {
 			if (var5 == 1) {
 				struct Struct_ov001_0215b9c4* var6 = (struct Struct_ov001_0215b9c4*)var4 + var3;
 				if (var1 == var6->unknown_4_) {
-					func_ov001_0215acb4((void*)var6);
+					ResetEventObjectSlot_ov001_0215acb4((void*)var6);
 				}
 			}
 		}

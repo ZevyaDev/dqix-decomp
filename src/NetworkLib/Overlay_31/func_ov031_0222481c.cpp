@@ -19,21 +19,21 @@ extern Struct_ov031_022489c4_3 data_ov031_022489fc[2];
 extern Struct_ov031_022489c4_3 data_ov031_022489ec[2];
 extern Struct_ov031_022489c4_3 gKeyboardButtonPositions_ov031_022489dc[2];
 extern Struct_ov031_022489c4_3 data_ov031_022489c4;
-extern "C" int func_ov031_0223d414(Struct_ov031_022493b8_3*);
-extern "C" void func_ov031_0223cb34(Struct_ov031_022489c4_3*, Struct_ov031_022489c4_3*, Struct_ov031_022493b8_3*);
+extern "C" int IsTouchHeldInRect_ov031_0223d414(Struct_ov031_022493b8_3*);
+extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_022489c4_3*, Struct_ov031_022489c4_3*, Struct_ov031_022493b8_3*);
 extern "C" void func_ov031_02224a20(int);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 
 // USA: func_ov031_0222481c
 extern "C" ARM void func_ov031_0222481c() {
     Struct_ov031_022493b8_3 var0;
-    if (!func_ov031_0223d414(&gFullScreenTouchRect_ov031_022493b8)) goto clear;
+    if (!IsTouchHeldInRect_ov031_0223d414(&gFullScreenTouchRect_ov031_022493b8)) goto clear;
     {
         int var1 = 0;
         Struct_ov031_022489c4_3* var2 = gKeyboardKeyPositions_ov031_02248a0c;
         do {
-            func_ov031_0223cb34(var2, &data_ov031_022489c8, &var0);
-            if (func_ov031_0223d414(&var0)) {
+            MakeTouchRect_ov031_0223cb34(var2, &data_ov031_022489c8, &var0);
+            if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
                 if (gKeyboard_ov031_02250bfc->unknown_11e_ != var1) goto clear;
                 func_ov031_02224a20(var1);
                 goto reset;
@@ -47,8 +47,8 @@ extern "C" ARM void func_ov031_0222481c() {
         Struct_ov031_022489c4_3* var4 = data_ov031_022489ec;
         int var5 = 2;
         do {
-            func_ov031_0223cb34(var4, var3, &var0);
-            if (func_ov031_0223d414(&var0)) {
+            MakeTouchRect_ov031_0223cb34(var4, var3, &var0);
+            if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
                 if (gKeyboard_ov031_02250bfc->unknown_11e_ != var5 + 47) goto clear;
                 func_ov031_02224a20(var5 + 47);
                 if (var5 != 3) return;
@@ -72,8 +72,8 @@ extern "C" ARM void func_ov031_0222481c() {
         Struct_ov031_022489c4_3* var6 = gKeyboardButtonPositions_ov031_022489dc;
         int var7 = 0;
         do {
-            func_ov031_0223cb34(var6, &data_ov031_022489c4, &var0);
-            if (func_ov031_0223d414(&var0)) {
+            MakeTouchRect_ov031_0223cb34(var6, &data_ov031_022489c4, &var0);
+            if (IsTouchHeldInRect_ov031_0223d414(&var0)) {
                 if (gKeyboard_ov031_02250bfc->unknown_11e_ != var7 + 51) goto clear;
                 func_ov031_02224a20(var7 + 51);
                 goto reset;

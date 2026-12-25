@@ -2,7 +2,7 @@
 #include "Resource/GameResources.h"
 
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(char* gameResources, int isSet, int combatantIndex, unsigned char flags);
-extern "C" void func_ov017_021ce014(int arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3);
+extern "C" void SendFieldActionEffect_ov017_021ce014(int actorObjectIndex, unsigned short effectKind, unsigned short effectValue, unsigned short memberIndexOrBits);
 
 // USA: func_02083c48
 extern "C" ARM void func_02083c48(char* arg0, int arg1, int arg2) {
@@ -13,6 +13,6 @@ extern "C" ARM void func_02083c48(char* arg0, int arg1, int arg2) {
     }
     if (arg1) {
         unsigned short var1 = *(unsigned short*)(arg0 + 0x568);
-        func_ov017_021ce014(0, 1, 0, var1);
+        SendFieldActionEffect_ov017_021ce014(0, 1, 0, var1);
     }
 }

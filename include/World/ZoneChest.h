@@ -6,7 +6,7 @@
 extern "C" void func_020133fc(Struct_020133fc* arg0);
 extern "C" void func_02013cb0(Zone3D* arg0, unsigned int arg1);
 extern "C" Struct_020134e0::Struct_02018300* func_02018c20(Zone3D* arg0, int arg1);
-extern "C" int func_02018bc4(Zone3D* arg0, Struct_020134e0::Struct_02018300* arg1);
+extern "C" int GetDoorIndex_02018bc4(Zone3D* zone, Struct_020134e0::Struct_02018300* door);
 extern "C" void func_02018c74(Zone3D* arg0, unsigned int arg1);
 extern "C" void SetUpZoneLootContainers_0201647c(Zone3D* zone);
 extern "C" int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasureArchive, unsigned int archiveLength, int arg3);

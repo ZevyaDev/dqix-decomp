@@ -15,7 +15,7 @@ struct Queue_02046b1c;
 extern "C" int GetQueueHead_02046b1c(struct Queue_02046b1c* queue);
 struct Struct_020a66a4;
 extern "C" void func_020a7eb8(struct Struct_020a66a4* arg0);
-extern "C" int func_ov017_021b8b54(void* arg0);
+extern "C" int IsBattleSceneRunning_ov017_021b8b54(void* battleManager);
 extern "C" void* GetEffectManager_02057924(void* arg0);
 extern "C" void DrawAttachedEffects_02057ab8(void* effectManager, int objectIndex);
 
@@ -46,7 +46,7 @@ extern "C" ARM void func_020a66a4(struct Struct_020a66a4_2* arg0) {
     var3 = GetEffectManager_02057924(var6);
     if (var0 == NULL) return;
     if (var2 == 0xa && *((unsigned char*)var4 + 3) != 0) {
-        if (func_ov017_021b8b54(var4)) return;
+        if (IsBattleSceneRunning_ov017_021b8b54(var4)) return;
     }
     func_020a7eb8((struct Struct_020a66a4*)var0);
     DrawAttachedEffects_02057ab8(var3, 0xc9);

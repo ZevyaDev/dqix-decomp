@@ -5,7 +5,7 @@
 struct Struct_0201c1c8;
 struct Struct_0201d530;
 
-extern "C" void func_0209953c(unsigned short);
+extern "C" void RecordErrorCode_0209953c(unsigned short);
 
 struct Struct_0206ed44;
 struct Struct_0206ed44_2;
@@ -48,7 +48,7 @@ extern "C" ARM int func_0206ed44(void* arg0) {
     }
     var0 = (struct Struct_0206ed44_3*)((SafeAllocator*)gFieldMonsterDataScriptContext_02108d04.pMonsterAllocator_4_)->Allocate(0x14);
     if (var0 == 0) {
-        func_0209953c(2);
+        RecordErrorCode_0209953c(2);
         return 0;
     }
     var0->unknown_0_ = (short)var3;

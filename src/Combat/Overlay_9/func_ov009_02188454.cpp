@@ -15,7 +15,7 @@ struct Struct_ov009_021863d0 {
 };
 
 struct Struct_ov009_02187b34 {
-    short unknown_0_[10];
+    short equippedItems_0_[10];
     unsigned char unknown_14_[4];
     short widthScale_18_;
     short heightScale_1a_;

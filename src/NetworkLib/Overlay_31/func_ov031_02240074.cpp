@@ -4,20 +4,20 @@ extern "C" int func_ov031_022415a8(const char* arg0);
 extern "C" int func_ov031_0223ffb0(void* arg0, const char* arg1, int arg2);
 extern "C" int func_ov031_0223fe20(void* arg0, void* arg1, const char* arg2, int arg3);
 
-// USA: func_ov031_02240074
-extern "C" ARM int func_ov031_02240074(int* arg0, void* arg1, const char* arg2) {
-	int var0 = 0;
-	if (*arg0 != 0) {
-		return var0;
+// USA: AddHTTPFormField_ov031_02240074
+extern "C" ARM int AddHTTPFormField_ov031_02240074(int* request, void* fieldKey, const char* value) {
+	int isAdded = 0;
+	if (*request != 0) {
+		return isAdded;
 	}
-	int var1 = func_ov031_022415a8(arg2);
-	if (func_ov031_0223ffb0(arg0, arg2, var1) != 0) {
-		var0 = func_ov031_0223fe20((char*)arg0 + 0x38, arg1, arg2, 0x18);
-		if (var0 != 0) {
-			void* var2 = *(void**)((char*)arg0 + 0x38);
-			void* var3 = *(void**)var2;
-			*(int*)((char*)var3 + 0x10) = var1;
+	int valueLength = func_ov031_022415a8(value);
+	if (func_ov031_0223ffb0(request, value, valueLength) != 0) {
+		isAdded = func_ov031_0223fe20((char*)request + 0x38, fieldKey, value, 0x18);
+		if (isAdded != 0) {
+			void* firstField = *(void**)((char*)request + 0x38);
+			void* lastField = *(void**)firstField;
+			*(int*)((char*)lastField + 0x10) = valueLength;
 		}
 	}
-	return var0;
+	return isAdded;
 }

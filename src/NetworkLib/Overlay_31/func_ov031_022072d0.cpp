@@ -7,13 +7,13 @@ struct Struct_ov031_022072d0 {
     unsigned int unknown_4_;
 };
 
-extern "C" int func_ov031_022058f0(int arg0, void* arg1, int arg2, unsigned short* arg3, unsigned int* arg4, int arg5);
+extern "C" int ReceiveSocketData_ov031_022058f0(int socket, void* buffer, int bufferSize, unsigned short* outRemotePort, unsigned int* outRemoteIPAddress, int flags);
 
 // USA: func_ov031_022072d0
 extern "C" ARM int func_ov031_022072d0(int arg0, void* arg1, int arg2, int arg3, void* arg4) {
     unsigned int var0;
     unsigned short var1;
-    int var2 = func_ov031_022058f0(arg0, arg1, arg2, &var1, &var0, arg3);
+    int var2 = ReceiveSocketData_ov031_022058f0(arg0, arg1, arg2, &var1, &var0, arg3);
     if (var2 < 0) return var2;
     if (arg4 == NULL) return var2;
     Struct_ov031_022072d0* var3 = static_cast<Struct_ov031_022072d0*>(arg4);

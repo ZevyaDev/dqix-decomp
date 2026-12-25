@@ -64,8 +64,8 @@ extern "C" void memset(void* arg0, int arg1, int arg2);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_02162108_2* FindMenuObject_ov004_0215e47c(void* menu, int id);
-extern "C" void func_ov004_0215e574(void* arg0, unsigned short arg1, int arg2, int arg3, int arg4);
-extern "C" void func_ov004_0215e49c(void*, int, int);
+extern "C" void CenterMenuTextLabel_ov004_0215e574(void* menu, unsigned short id, int width, int x, int arg4);
+extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" Struct_ov004_02162108_2* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(Struct_ov004_02162108_2* arg0);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(Struct_ov004_02162108_2* object);
@@ -75,7 +75,7 @@ extern "C" char* FindStringInList_02072a68(struct StringList_02072a68_2* stringL
 extern "C" char* func_020d2f88(char* arg0, char* arg1);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void func_02046608(int arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" void func_ov004_0215f6f4(void* arg0, short arg1, short arg2, int arg3);
+extern "C" void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut);
 
 extern struct Struct_ov004_021707e8_5 data_ov004_021707e8;
 extern struct Struct_ov004_02170b90_4 data_ov004_02170b90[];
@@ -108,20 +108,20 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         if (var3 != 0) var3->unknown_c_ |= 4;
     }
 #if !defined(jpn)
-    func_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
+    CenterMenuTextLabel_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
 #endif
 
     if (data_ov004_02170b90[1].unknown_23f_ != 0) {
-        for (int var4 = 0xd; var4 < 0xf; var4++) func_ov004_0215e49c(arg0, var4, 0x3a);
-        for (int var5 = 0xf; var5 < 0x1d; var5++) func_ov004_0215e49c(arg0, var5, 0x11e);
-        func_ov004_0215e49c(arg0, 0x31, 0x3a);
-        func_ov004_0215e49c(arg0, 0x32, 0x3a);
+        for (int var4 = 0xd; var4 < 0xf; var4++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var4, 0x3a);
+        for (int var5 = 0xf; var5 < 0x1d; var5++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var5, 0x11e);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x3a);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x3a);
         for (int var6 = 0; var6 < 3; var6++) {
             Struct_ov004_02162108_2* var7 = FindMenuObjectById_ov023_021f6880(var1, var6 + 0x65);
             if (var7 != 0) var7->unknown_c_ &= ~8;
         }
 #if !defined(jpn)
-        func_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
 #endif
 
 #if defined(jpn)
@@ -154,12 +154,12 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
                 if (var18 == 0xf) var11[var10] = 1;
                 short var19 = var10 + 0xd;
                 var17 = var8->unknown_0_[var14 - 1].unknown_0_;
-                func_ov004_0215e49c(arg0, var19, var13 + 0x19f);
+                SetMenuTextLabelStringId_ov004_0215e49c(arg0, var19, var13 + 0x19f);
 #if !defined(jpn)
                 if (var10 == 0) {
-                    func_ov004_0215e574(arg0, var19, 0x80, 0, 0);
+                    CenterMenuTextLabel_ov004_0215e574(arg0, var19, 0x80, 0, 0);
                 } else {
-                    func_ov004_0215e574(arg0, var19, 0x80, 0x80, 0);
+                    CenterMenuTextLabel_ov004_0215e574(arg0, var19, 0x80, 0x80, 0);
                 }
 #endif
                 Struct_ov004_02162108_2* var20 = FindMenuObjectById_ov023_021f6880(var1, var19);
@@ -179,7 +179,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
                         var16 = 7;
                     }
 #if defined(jpn)
-                    func_ov004_0215e49c(arg0, var19, var22);
+                    SetMenuTextLabelStringId_ov004_0215e49c(arg0, var19, var22);
 #else
                     var24 = FindMenuObject_ov004_0215e47c(arg0, 0x320);
                     if (var24 != 0 && func_ov023_021f6f10(var24) == 4) {
@@ -219,18 +219,18 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         if (var11[0] == 0 && var11[1] == 0) var0 = 1;
     } else {
         void* var31;
-        for (int var32 = 0xd; var32 < 0xf; var32++) func_ov004_0215e49c(arg0, var32, 0x3a);
-        for (int var33 = 0xf; var33 < 0x1d; var33++) func_ov004_0215e49c(arg0, var33, 0x11e);
+        for (int var32 = 0xd; var32 < 0xf; var32++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var32, 0x3a);
+        for (int var33 = 0xf; var33 < 0x1d; var33++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var33, 0x11e);
         var31 = GetMenuObjectList_ov011_021849c8(arg0);
         for (int var34 = 0; var34 < 3; var34++) {
             Struct_ov004_02162108_2* var35 = FindMenuObjectById_ov023_021f6880(var31, var34 + 0x65);
             if (var35 != 0) var35->unknown_c_ |= 8;
         }
-        func_ov004_0215e49c(arg0, 0x31, 0x1e0);
-        func_ov004_0215e49c(arg0, 0x32, 0x1e3);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x1e0);
+        SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x32, 0x1e3);
 #if !defined(jpn)
-        func_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
-        func_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(arg0, 0x31, 0xff, 0, 0);
+        CenterMenuTextLabel_ov004_0215e574(arg0, 0x32, 0xff, 0, 0);
 #endif
         if (data_ov004_021707e8.unknown_6_ == 0) {
             Struct_ov004_02162108_2* var36 = FindMenuObject_ov004_0215e47c(arg0, 3);
@@ -246,6 +246,6 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         Struct_ov004_02162108_2* var40 = FindMenuObjectById_ov023_021f6880(var1, var39 + 0x64);
         if (var40 != 0 && func_ov023_021f6f10(var40) == 0x13) var40->inline_ov004_02162108_45(var37);
     }
-    func_ov004_0215f6f4(arg0, data_ov004_021707e8.unknown_b_, data_ov004_021707e8.unknown_6_, var0);
+    SetAttributesPageNumbers_ov004_0215f6f4(arg0, data_ov004_021707e8.unknown_b_, data_ov004_021707e8.unknown_6_, var0);
     return 0;
 }

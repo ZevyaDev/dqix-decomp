@@ -2,7 +2,7 @@
 #include "Resource/GameResources.h"
 
 struct Struct_ov001_0215af34;
-extern "C" void func_ov017_021d6148(Struct_ov001_0215af34* arg0, unsigned int arg1);
+extern "C" void SetScriptRefFloat_ov017_021d6148(Struct_ov001_0215af34* value, unsigned int number);
 extern "C" void* func_ov017_021bbbe4(void* arg0);
 
 struct ScriptValue_ov001_0216089c { int type_0_; int *pVariable_4_; };
@@ -20,6 +20,6 @@ extern "C" ARM int func_ov001_0216089c(void* arg0) {
         return 0;
     }
     SetScriptRefInt_ov017_021d6134((ScriptValue_ov001_0216089c*)arg0, *(unsigned char*)(var0 + 0x14));
-    func_ov017_021d6148((Struct_ov001_0215af34*)((char*)arg0 + 8), *(unsigned int*)(var0 + 0x18));
+    SetScriptRefFloat_ov017_021d6148((Struct_ov001_0215af34*)((char*)arg0 + 8), *(unsigned int*)(var0 + 0x18));
     return 1;
 }

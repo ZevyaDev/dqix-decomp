@@ -11,7 +11,7 @@ extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 
-extern "C" int func_ov017_021b9bcc(int arg0, const char* arg1);
+extern "C" int SetTalkTextIfKeyMatches_ov017_021b9bcc(int lineKey, const char* text);
 
 struct Struct_ov017_021d8438_5 {
     unsigned char unknown_0_;
@@ -62,6 +62,6 @@ extern "C" ARM int func_ov017_021ba280(Script::Parameter* arg0, int arg1) {
     int var5 = arg0[0].ToInt();
     const char* var6 = arg0[1].ToString();
     if (var6 == NULL) return 0;
-    if (func_ov017_021b9bcc(var5, var6) != 0) gTalkScriptState_ov017_021d8438.unknown_0_ = 1;
+    if (SetTalkTextIfKeyMatches_ov017_021b9bcc(var5, var6) != 0) gTalkScriptState_ov017_021d8438.unknown_0_ = 1;
     return 1;
 }

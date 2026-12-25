@@ -6,11 +6,11 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" void* func_ov001_02159f94(int arg0);
+extern "C" void* AppendActorAnimationCommand_ov001_02159f94(int actorState);
 
 // USA: func_ov001_0215a550
 extern "C" ARM void func_ov001_0215a550(int arg0, char* arg1, int arg2, int arg3) {
-    void* var0 = func_ov001_02159f94(arg0);
+    void* var0 = AppendActorAnimationCommand_ov001_02159f94(arg0);
     if (var0 == NULL) return;
     *(int*)var0 = 10;
     strcpy((char*)var0 + 0x1c, arg1);

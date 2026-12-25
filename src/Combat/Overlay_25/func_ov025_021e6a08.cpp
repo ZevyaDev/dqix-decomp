@@ -15,7 +15,7 @@ extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleActio
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" void ResetBACTCommandState_ov025_021e3158(Struct_ov025_021ef9a8*);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char*);
-extern "C" int func_02048c10(unsigned char*);
+extern "C" int IsCombatantFacingFixed_02048c10(unsigned char*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" void FaceGameObject_02033920(GameObject*, int, int);
 extern "C" int SetMotion_02033b88(Struct_02010604*, int);
@@ -36,7 +36,7 @@ extern "C" ARM int RunBACTMoveToTargetCommand_ov025_021e6a08(Struct_ov025_021e6a
     if (data_ov025_021ef988.commandStep_20_ == 0) {
         StopCombatantSidestep_02049ae4((unsigned char*)actorObject);
         isFirstCall = 1;
-        if (!func_02048c10((unsigned char*)targetObject) && !(((Struct_ov023_021f2a48*)targetObject->currentStats_)->statusFlags_14_ & 8) && !IsAsleep_020882f8((unsigned char*)targetObject->currentStats_)) {
+        if (!IsCombatantFacingFixed_02048c10((unsigned char*)targetObject) && !(((Struct_ov023_021f2a48*)targetObject->currentStats_)->statusFlags_14_ & 8) && !IsAsleep_020882f8((unsigned char*)targetObject->currentStats_)) {
             FaceGameObject_02033920(targetObject, actor->combatantIndex_20_, isFirstCall);
         }
         data_ov025_021ef988.commandStep_20_ = 1;

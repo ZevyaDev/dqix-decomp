@@ -70,7 +70,7 @@ extern unsigned char data_ov005_0215cd48[8];
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" void func_ov005_02157174(Struct_ov005_02156ecc* arg0, Struct_ov005_02156ecc_2* arg1);
 extern "C" void func_ov005_02157b74(Struct_ov005_02153954* arg0, int arg1, int arg2);
-extern "C" int func_ov005_02155670(Struct_ov005_02153954* arg0, int arg1, int arg2);
+extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" signed char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
         func_ov005_02157b74(arg0, 0xffff, 0);
     }
     if (arg0->unknown_3dc0_ == 0) {
-        int var3 = func_ov005_02155670(arg0, arg1, arg2);
+        int var3 = GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
         if (var3 >= 8 && var3 < 24 && arg0->unknown_3dbb_ != var3) {
             short var4 = (var3 - 8) + arg0->unknown_3dbd_ * 16;
             char* var5 = (char*)GetParty_02010828(GameState::GetInstance());

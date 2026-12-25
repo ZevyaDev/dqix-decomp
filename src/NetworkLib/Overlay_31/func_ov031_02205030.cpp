@@ -7,7 +7,7 @@ struct ValueQueue_ov031_0224e204;
 extern "C" void InitValueQueue_020c7de4(ValueQueue_ov031_0224e204* queue, int entries, int capacity);
 extern ValueQueue_ov031_0224e204 gFreeSocketCommands_ov031_0224e204;
 
-extern "C" void func_ov031_02205174(int arg0);
+extern "C" void FreeSocketCommand_ov031_02205174(int command);
 extern void* gSocketCommandMemory_ov031_0224e200;
 
 // USA: func_ov031_02205030
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov031_02205030(int arg0) {
     if (arg0 > 0) {
         int var4 = arg0;
         do {
-            func_ov031_02205174((int)var3);
+            FreeSocketCommand_ov031_02205174((int)var3);
             var4--;
             var3 += 0x2c;
         } while (var4 > 0);

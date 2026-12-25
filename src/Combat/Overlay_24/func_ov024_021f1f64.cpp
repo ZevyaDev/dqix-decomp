@@ -3,7 +3,7 @@
 extern "C" int GetEnragedTarget_ov024_021edf00(int* targetSelector, int actorIndex, short* targetIndices);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int action, int* count, short* targetIndices);
-extern "C" int func_ov024_021eda78(int* arg0, int arg1);
+extern "C" int HasStanceOrMagicalEffect_ov024_021eda78(int* targetSelector, int combatantIndex);
 
 extern unsigned short gInitialCandidateCombatantIndices_ov024_021febc4;
 
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov024_021f1f64(int* arg0, int arg1, int arg2, int* arg3,
 
 	*arg3 = 0;
 	for (int var6 = 0; var6 < var5; var6++) {
-		if (func_ov024_021eda78(arg0, var0[var6])) {
+		if (HasStanceOrMagicalEffect_ov024_021eda78(arg0, var0[var6])) {
 			int var7 = *arg3;
 			*arg3 = var7 + 1;
 			arg4[var7] = var0[var6];

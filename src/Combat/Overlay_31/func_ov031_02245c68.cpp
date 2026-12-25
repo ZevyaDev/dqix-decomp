@@ -12,13 +12,13 @@ int SetIRQInterruptState(int mask);
 void SleepCurrentContext(unsigned int ticks);
 void BlockCurrentContext(struct BlockedContextList* list);
 extern "C" void func_020c9be0(void);
-extern "C" int func_ov031_0220cae0(void* arg0, void (*arg1)(void));
-extern "C" int func_ov031_0220cce4(void);
+extern "C" int StartAccessPointWireless_ov031_0220cae0(void* startSettings, void (*callback)(void));
+extern "C" int StopAccessPointWireless_ov031_0220cce4(void);
 extern "C" int func_ov031_0220cdf4(int arg0, int arg1, int arg2);
-extern "C" int func_ov031_0220cf6c(void);
-extern "C" int func_ov031_0220d010(void* arg0, unsigned char* arg1, int arg2);
-extern "C" int func_ov031_0220d214(void);
-extern "C" int func_ov031_0220d330(void);
+extern "C" int StopAccessPointSearch_ov031_0220cf6c(void);
+extern "C" int ConnectToAccessPoint_ov031_0220d010(void* accessPoint, unsigned char* securitySettings, int optionFlags);
+extern "C" int DisconnectFromAccessPoint_ov031_0220d214(void);
+extern "C" int ShutdownAccessPointWireless_ov031_0220d330(void);
 extern "C" void func_ov031_02245e5c(void);
 
 struct Struct_ov031_0224c954 {
@@ -49,10 +49,10 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 	for (;;) {
 		switch (arg0) {
 		case 1:
-			var0 = func_ov031_0220cae0(&data_ov031_02291f50, func_ov031_02245e5c);
+			var0 = StartAccessPointWireless_ov031_0220cae0(&data_ov031_02291f50, func_ov031_02245e5c);
 			break;
 		case 2:
-			var0 = func_ov031_0220cce4();
+			var0 = StopAccessPointWireless_ov031_0220cce4();
 			break;
 		case 3: {
 			int var2 = gWirelessConnectState_ov031_02291f24.unknown_c_ != 0 ? 0xc00000 : 0x800000;
@@ -62,18 +62,18 @@ extern "C" ARM int func_ov031_02245c68(int arg0) {
 			break;
 		}
 		case 4:
-			var0 = func_ov031_0220cf6c();
+			var0 = StopAccessPointSearch_ov031_0220cf6c();
 			break;
 		case 5: {
 			char* var5 = gWirelessConnectParameters_ov031_0224c954.unknown_4_;
-			var0 = func_ov031_0220d010(&gFoundAccessPointDescription_ov031_02292040, (unsigned char*)(var5 + 6), gWirelessConnectParameters_ov031_0224c954.unknown_c_ | *(int*)(var5 + 0x78));
+			var0 = ConnectToAccessPoint_ov031_0220d010(&gFoundAccessPointDescription_ov031_02292040, (unsigned char*)(var5 + 6), gWirelessConnectParameters_ov031_0224c954.unknown_c_ | *(int*)(var5 + 0x78));
 			break;
 		}
 		case 6:
-			var0 = func_ov031_0220d214();
+			var0 = DisconnectFromAccessPoint_ov031_0220d214();
 			break;
 		case 9:
-			var0 = func_ov031_0220d330();
+			var0 = ShutdownAccessPointWireless_ov031_0220d330();
 			break;
 		default:
 			SetIRQInterruptState(var1);

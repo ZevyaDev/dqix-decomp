@@ -71,7 +71,7 @@ extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_02166f80(void*, int, int);
+extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void*, int, int);
 extern "C" void OpenPattyMemberListWindow_ov003_02166220(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_02166184(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_021668fc(Struct_ov003_02154af4_3 *);
@@ -92,7 +92,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
         SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198*)menuLayout, 0x18, 1);
         SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)menuLayout, 0x18, 1);
         OpenMenuLayoutWindow_020813ec(menuLayout, 0x18);
-        func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 0);
+        SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 0);
         OpenPattyMemberListWindow_ov003_02166220(pattyMenu);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)pattyMenu->keyRepeat_308_);
         pattyMenu->pCursorTextId_470_ = 0;
@@ -126,16 +126,16 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
             pattyMenu->pCursorTextId_470_ = 0;
             int presetIndex      = pattyMember->presetIndex_13f_0_;
             if (presetIndex == 3) {
-                func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                 pattyMenu->messageId_484_  = 0x58;
                 pattyMenu->step_4a4_ = 0;
             } else if (presetIndex == 2 || presetIndex == 1 || presetIndex == 4) {
-                func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                 pattyMenu->messageId_484_  = 0x57;
                 pattyMenu->step_4a4_ = 0;
             } else {
                 pattyMenu->selectedMemberId_480_ = pattyMember->id_0_0_;
-                func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+                SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
                 pattyMenu->messageId_484_  = 0x19;
                 pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
                 pattyMenu->flags_464_ |= 0x20;

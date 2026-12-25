@@ -41,8 +41,8 @@ extern "C" Struct_ov000_02178074_4* GetMessageWindow_020421a0();
 extern "C" void SetMenuCursorGrid_0205ba68(struct MenuCursor_0205ba68* cursor, int columnCount, int rowCount, int isRowMajor);
 extern "C" void SetMenuCursorItemCount_0205bacc(struct MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
-extern "C" int func_ov000_0217538c(void* arg0);
-extern "C" int func_ov000_021753d8(void* arg0, int arg1);
+extern "C" int CountListedEnemyGroups_ov000_0217538c(void* battleUI);
+extern "C" int GetListedEnemyGroupRow_ov000_021753d8(void* battleUI, int enemyTargetSlot);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void BuildPanelEnemyTargetListText_ov000_02178938(void* battleUI, void* panel, int enemyTargetCount, void* text);
 #if defined(jpn)
@@ -66,8 +66,8 @@ extern "C" ARM void func_ov000_021787b8(Struct_ov000_021787b8_4* arg0, struct St
     }
     int var0 = arg1->x_44_;
     int var1 = arg1->y_48_;
-    int var2 = func_ov000_0217538c(arg0);
-    int var3 = func_ov000_021753d8(arg0, arg1->unknown_1d_);
+    int var2 = CountListedEnemyGroups_ov000_0217538c(arg0);
+    int var3 = GetListedEnemyGroupRow_ov000_021753d8(arg0, arg1->unknown_1d_);
     ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
     Struct_ov000_021787b8_2* var4 = &arg0->windowManager_188_;
 #if defined(jpn)

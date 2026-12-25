@@ -10,8 +10,8 @@ extern unsigned short gSSLCipherSuites_ov031_022496fc[] __attribute__((aligned(4
 extern "C" unsigned int func_ov031_02207c98();
 extern "C" void func_ov031_02209cf8(void*,int);
 extern "C" void func_ov031_02207aa4(Struct_ov031_02209ff0_3*,void*,unsigned short);
-extern "C" void func_ov031_022037a8(void*,int,int,int,Struct_ov031_02209ff0*);
-extern "C" void func_ov031_022098ac(void*,int,int);
+extern "C" void SendTCPData_ov031_022037a8(void*,int,int,int,Struct_ov031_02209ff0*);
+extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*,int,int);
 
 // USA: func_ov031_02209ff0
 extern "C" ARM void func_ov031_02209ff0(Struct_ov031_02209ff0* arg0) {
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov031_02209ff0(Struct_ov031_02209ff0* arg0) {
     var1->unknown_6_[0]=var5>>16;
     var1->unknown_6_[1]=var5>>8;
     var1->unknown_6_[2]=var5;
-    func_ov031_022037a8(var1,var3+5,0,0,arg0);
-    func_ov031_022098ac(var0,(int)&var1->unknown_5_,var3);
+    SendTCPData_ov031_022037a8(var1,var3+5,0,0,arg0);
+    UpdateHandshakeHashes_ov031_022098ac(var0,(int)&var1->unknown_5_,var3);
     gIPStackFreeFunction_ov031_0224c9c0(var1);
 }

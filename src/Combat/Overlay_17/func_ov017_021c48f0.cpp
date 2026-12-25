@@ -28,9 +28,9 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void ActivateZoneForMember_ov017_0219dc90(GameResources*,int,int,int,int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(); extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*,int);
 extern "C" void func_ov017_021c8f3c(int,int); extern "C" void __clear(void*,int);
-extern "C" void func_ov017_021c95ec(int,int,int,int,int,Struct_ov017_021c48f0_3,int,int,int);
+extern "C" void SendFieldMonsterState_ov017_021c95ec(int,int,int,int,int,Struct_ov017_021c48f0_3,int,int,int);
 extern "C" void func_ov017_021c9168(int,int,int,int,Struct_ov017_021c48f0_3,Struct_ov017_021c48f0_3,int);
-extern "C" void func_ov017_021c927c(int,int,int,Struct_ov017_021c48f0_3,int,int,int);
+extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int,int,int,Struct_ov017_021c48f0_3,int,int,int);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*); extern "C" void func_ov017_021ce400(int,int);
 extern "C" int func_02039790(void*,int); extern "C" void func_ov017_021bd4d0(void*,int,int,int); extern "C" void SendPartyPositions_ov017_021c3e18(unsigned char);
 
@@ -92,14 +92,14 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
                 targetObjectIndex=((Struct_ov017_021c48f0_6*)monster)->targetObjectIndex_166_;
                 func_ov017_021c8f3c(i+firstMonsterIndex,protagonistObjectIndex);
                 switch(((Struct_ov017_021c48f0_6*)monster)->state_130_) {
-                case 1: __clear(&emptyPosition,12); func_ov017_021c95ec(zoneId,i,monsterId,1,-1,emptyPosition,0,0,0); break;
+                case 1: __clear(&emptyPosition,12); SendFieldMonsterState_ov017_021c95ec(zoneId,i,monsterId,1,-1,emptyPosition,0,0,0); break;
                 case 2: func_ov017_021c9168(zoneId,i,monsterId,((Struct_ov017_021c48f0_6*)monster)->targetNodeId_164_,monsterPosition.components_0_,monsterRotation.components_0_,protagonistObjectIndex); break;
-                case 3: targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; func_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,3,-1); break;
-                case 4: __clear(&emptyTargetPosition,12); func_ov017_021c95ec(zoneId,i,monsterId,4,targetObjectIndex,emptyTargetPosition,0,0,0); break;
-                case 5: targetFacing=((Struct_ov017_021c48f0_6*)monster)->targetFacing_ae_; targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; func_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,5,targetObjectIndex); break;
-                case 6: targetFacing=((Struct_ov017_021c48f0_6*)monster)->targetFacing_ae_; targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; func_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,6,targetObjectIndex); break;
-                case 7: targetFacing=((Struct_ov017_021c48f0_6*)monster)->targetFacing_ae_; targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; func_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,7,targetObjectIndex); break;
-                case 9: __clear(&emptyArrivalPosition,12); func_ov017_021c95ec(zoneId,i,monsterId,9,protagonistObjectIndex,emptyArrivalPosition,0,0,0); break;
+                case 3: targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; SendFieldMonsterMoveState_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,3,-1); break;
+                case 4: __clear(&emptyTargetPosition,12); SendFieldMonsterState_ov017_021c95ec(zoneId,i,monsterId,4,targetObjectIndex,emptyTargetPosition,0,0,0); break;
+                case 5: targetFacing=((Struct_ov017_021c48f0_6*)monster)->targetFacing_ae_; targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; SendFieldMonsterMoveState_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,5,targetObjectIndex); break;
+                case 6: targetFacing=((Struct_ov017_021c48f0_6*)monster)->targetFacing_ae_; targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; SendFieldMonsterMoveState_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,6,targetObjectIndex); break;
+                case 7: targetFacing=((Struct_ov017_021c48f0_6*)monster)->targetFacing_ae_; targetPosition.vector_0_=((Struct_ov017_021c48f0_6*)monster)->targetPosition_158_; SendFieldMonsterMoveState_ov017_021c927c(zoneId,i,monsterId,targetPosition.components_0_,targetFacing,7,targetObjectIndex); break;
+                case 9: __clear(&emptyArrivalPosition,12); SendFieldMonsterState_ov017_021c95ec(zoneId,i,monsterId,9,protagonistObjectIndex,emptyArrivalPosition,0,0,0); break;
                 }
             }
         }

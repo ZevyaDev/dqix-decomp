@@ -16,7 +16,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
-extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
+extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char* window, short characterSpacing, unsigned short lineSpacing);
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 
 extern unsigned char data_ov004_02171034[];
@@ -82,7 +82,7 @@ extern "C" ARM int LoadQuickSave_ov004_0216e490(void* menu) {
             ResetMessageWindow_02043204(messageWindow);
             CloseMessageWindow_02043124(messageWindow);
             void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd4);
-            func_ov023_021f8960((char*)window, 0, 7);
+            SetMenuWindowTextSpacing_ov023_021f8960((char*)window, 0, 7);
             QueueMenuScriptEntry_ov011_021848a0(menu, 0x1f5);
             return 0;
         } else {

@@ -25,7 +25,7 @@ struct Struct_ov024_021e303c {
 };
 union Struct_ov024_021e2bd0_6 { struct { int unknown_0_; int highBits_4_; }; unsigned long long unknown1_0_; };
 
-extern "C" int func_02088540(unsigned char*);
+extern "C" int CanBeEnvenomated_02088540(unsigned char*);
 extern "C" int func_020885e0(Struct_020885e0*);
 extern "C" int func_ov024_021e939c(Struct_ov024_021dbaf4_4*, int, int, int);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int, int, int);
@@ -42,7 +42,7 @@ extern "C" ARM unsigned long long ApplyPoisonStatus_ov024_021e303c(Struct_ov024_
     if (!target) return 0;
     if (((Struct_ov024_021e2bd0_4*)target->currentStats_)->envenomSusceptibility_4d_ == 0) return 0;
     if (action->isEnvenom_32_ > 0) {
-        if (!func_02088540((unsigned char*)target->currentStats_)) return 0;
+        if (!CanBeEnvenomated_02088540((unsigned char*)target->currentStats_)) return 0;
     } else if (!func_020885e0((Struct_020885e0*)target->currentStats_)) return 0;
     int roll = NextRandomMax(actionRunner->pBattle_10_, 100);
     float chance = 100.0f;

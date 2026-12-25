@@ -33,7 +33,7 @@ struct Struct_ov031_02213f14_2 {
 	unsigned char unknown_d13_;
 };
 
-extern "C" int func_ov031_02213800(Struct_ov031_02213f14* arg0);
+extern "C" int GetKeyedSSIDIndex_ov031_02213800(Struct_ov031_02213f14* accessPoint);
 extern "C" int func_ov031_022145b4(Struct_ov031_02213f14* arg0);
 extern "C" int strncmp(const void*, const void*, unsigned int);
 
@@ -53,7 +53,7 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 
 		var3 = 0;
 		if (var0->unknown_a_ == 0x20) {
-			var1 = func_ov031_02213800(var0);
+			var1 = GetKeyedSSIDIndex_ov031_02213800(var0);
 			if (var1 > 0) {
 				var3++;
 			} else {

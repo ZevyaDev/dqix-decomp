@@ -8,7 +8,7 @@ struct NodeGraph_0201a300_11;
 extern "C" Struct_0201a300_3* FindNodeGraphNode_020283c0(struct NodeGraph_0201a300_11* graph, int nodeId);
 
 struct Struct_0201a300_12;
-extern "C" void func_020281d8(struct Struct_0201a300_12* arg0, Struct_0201a300* arg1);
+extern "C" void AddNodeGraphLink_020281d8(struct Struct_0201a300_12* graph, Struct_0201a300* link);
 
 extern void* gNodeGraphScriptContext_020fdd30;
 
@@ -27,7 +27,7 @@ extern "C" ARM int func_02027eec(void* arg0) {
         var0.pSecondNode_4_ = var4;
         var3++;
         if (var0.pFirstNode_0_ != 0 && var4 != 0) {
-            func_020281d8((struct Struct_0201a300_12*)gNodeGraphScriptContext_020fdd30, &var0);
+            AddNodeGraphLink_020281d8((struct Struct_0201a300_12*)gNodeGraphScriptContext_020fdd30, &var0);
         }
         if (var0.pSecondNode_4_ != 0) var0.pFirstNode_0_ = var0.pSecondNode_4_;
     }

@@ -55,14 +55,14 @@ extern Struct_ov031_0224fb20 data_ov031_0224fb20;
 extern "C" {
 int func_ov031_0221f698(Struct_ov031_0220ec04_3* arg0, int arg1);
 int func_ov031_0221f6dc(unsigned char* arg0, unsigned char* arg1, int arg2, unsigned long arg3);
-int func_ov031_0221fa20(void);
+int DequeueSimpleStartWirelessEvent_ov031_0221fa20(void);
 void func_ov031_0221fa88(int arg0);
 int func_ov031_0221fd18(Struct_ov031_0221fd18* arg0, Struct_ov031_0221fd18* arg1, unsigned int* arg2);
-unsigned int func_ov031_02222870(void);
+unsigned int GetCurrentMilliseconds_ov031_02222870(void);
 Struct_ov031_0221fd18* func_ov031_0222288c(unsigned int arg0, unsigned int arg1);
 void func_ov031_022228b0(void* arg0);
 int func_ov031_022228f4(char* arg0, const Struct_ov031_0224fb20* arg1);
-void func_ov031_02222af0(void);
+void ReportSimpleStartStatus_ov031_02222af0(void);
 }
 
 // USA: func_ov031_0221fee4
@@ -88,7 +88,7 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
         unsigned int var11;
         Struct_ov031_0220ec04_3* var12;
 
-        if (func_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_)
+        if (GetCurrentMilliseconds_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_)
             break;
         if (func_ov031_0221f6dc(0, 0, 0, (unsigned)0x30bffe) == 0) {
             var0 = -2;
@@ -100,9 +100,9 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
         var0 = 0;
         do {
             SleepCurrentContext(10);
-            if (func_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_ || 0 != gSimpleStartState_ov031_0224f670.unknown_10_)
+            if (GetCurrentMilliseconds_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_ || 0 != gSimpleStartState_ov031_0224f670.unknown_10_)
                 break;
-            var11 = func_ov031_0221fa20();
+            var11 = DequeueSimpleStartWirelessEvent_ov031_0221fa20();
             if (0 != var11) {
                 do {
                     switch (var11) {
@@ -131,12 +131,12 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
                         var10 = 0;
                         break;
                     }
-                    var11 = func_ov031_0221fa20();
+                    var11 = DequeueSimpleStartWirelessEvent_ov031_0221fa20();
                 } while (var11);
             }
         } while (var10);
         CancelAlarm(&var9);
-        while (func_ov031_0221fa20() != 0) {
+        while (DequeueSimpleStartWirelessEvent_ov031_0221fa20() != 0) {
         }
         if (gSimpleStartState_ov031_0224f670.unknown_10_ != 0)
             break;
@@ -186,9 +186,9 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
         }
         memcpy(var6, var5, var4);
         gSimpleStartState_ov031_0224f670.unknown_38_ = 2;
-        func_ov031_02222af0();
+        ReportSimpleStartStatus_ov031_02222af0();
     }
-    if (var1 >= 30 || func_ov031_02222870() > gSimpleStartParameters_ov031_0224b114.unknown_c_)
+    if (var1 >= 30 || GetCurrentMilliseconds_ov031_02222870() > gSimpleStartParameters_ov031_0224b114.unknown_c_)
         var0 = -3;
     else if (gSimpleStartState_ov031_0224f670.unknown_10_ != 0)
         var0 = -8;

@@ -8,7 +8,7 @@
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" int func_ov017_021b9bcc(int arg0, const char* arg1);
+extern "C" int SetTalkTextIfKeyMatches_ov017_021b9bcc(int lineKey, const char* text);
 
 struct Struct_ov017_021ba3dc {
     char unknown_0_[4];
@@ -65,6 +65,6 @@ extern "C" ARM int func_ov017_021ba3dc(Script::Parameter* arg0, int arg1) {
     int var8 = arg0[0].ToInt();
     const char* var9 = arg0[1].ToString();
     if (var9 == 0) return 0;
-    if (func_ov017_021b9bcc(var8, var9) != 0) gTalkScriptState_ov017_021d8438.unknown_1_ = 1;
+    if (SetTalkTextIfKeyMatches_ov017_021b9bcc(var8, var9) != 0) gTalkScriptState_ov017_021d8438.unknown_1_ = 1;
     return 1;
 }

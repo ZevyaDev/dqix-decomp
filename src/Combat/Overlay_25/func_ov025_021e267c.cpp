@@ -31,12 +31,12 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo
 struct Struct_ov025_021e267c_2;
 struct Struct_ov025_021e267c_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char resourceLevel_1_;
     unsigned short unknown_2_;
     unsigned short unknown_4_;
-    struct Struct_ov025_021e267c_3* unknown_8_;
+    struct Struct_ov025_021e267c_3* pNext_8_;
 };
-extern "C" void func_ov025_021e8bac(struct Struct_ov025_021e267c_2* arg0, struct Struct_ov025_021e267c_3* arg1);
+extern "C" void AddBACTResourceRecord_ov025_021e8bac(struct Struct_ov025_021e267c_2* bactResources, struct Struct_ov025_021e267c_3* record);
 
 extern int data_ov025_021ef988;
 
@@ -73,5 +73,5 @@ extern "C" ARM void func_ov025_021e267c(int arg0, int arg1, int arg2, int arg3) 
     var4->unknown_2_ = arg0;
     var4->unknown_4_ = var8.unknown_1c_;
     void* var11 = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
-    func_ov025_021e8bac((struct Struct_ov025_021e267c_2*)var11, var4);
+    AddBACTResourceRecord_ov025_021e8bac((struct Struct_ov025_021e267c_2*)var11, var4);
 }

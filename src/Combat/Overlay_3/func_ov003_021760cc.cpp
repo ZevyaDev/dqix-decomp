@@ -73,7 +73,7 @@ extern "C" void func_020e5334(Struct_ov003_021760cc_3 *, void *, unsigned int, i
 extern "C" void ClearMessageParams_02046380(Struct_ov003_021760cc_4 *);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *, int);
 extern "C" Struct_ov003_021760cc *FindItemData_020dedd0(ItemTable_0201099c_10 *, int);
-extern "C" int func_ov003_02175898(char *, void *);
+extern "C" int GetShopItemPrice_ov003_02175898(char *, void *);
 struct MessageWindow_020465c0;
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *, int, int);
 #if defined(jpn)
@@ -81,7 +81,7 @@ extern "C" void StartMessage_0204500c(Struct_ov003_021760cc_4 *, const char *, i
 #else
 extern "C" void StartMessage_0204500c(Struct_ov003_021760cc_4 *, const char *, int, int);
 #endif
-extern "C" void func_ov003_021749c0(char *);
+extern "C" void CloseShopItemInfoPanel_ov003_021749c0(char *);
 extern "C" void ResetMessageWindow_02043204(char *);
 extern "C" void CloseMessageWindow_02043124(Struct_ov003_021760cc_4 *);
 
@@ -156,7 +156,7 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_2 *sh
             if (var7) {
                 int var8;
                 if (shop->mainMenuCursorTextId_f80_ == 4) {
-                    var8 = func_ov003_02175898((char *) shop, var7);
+                    var8 = GetShopItemPrice_ov003_02175898((char *) shop, var7);
                 } else {
                     var8 = var7->sellPrice_1a_;
                 }
@@ -193,7 +193,7 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_2 *sh
                 shop->state_fba_ = 9;
                 shop->step_fbb_ = 0;
                 if (shop->flags_fc2_ & 0x2000) {
-                    func_ov003_021749c0((char *) shop);
+                    CloseShopItemInfoPanel_ov003_021749c0((char *) shop);
                     shop->flags_fc2_ &= ~0x2000;
                 }
             } else if (var1->messageState_870_ == 3) {
@@ -207,7 +207,7 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_2 *sh
                         shop->flags_fc2_ &= ~0x20;
                     }
                     if (shop->flags_fc2_ & 0x2000) {
-                        func_ov003_021749c0((char *) shop);
+                        CloseShopItemInfoPanel_ov003_021749c0((char *) shop);
                         shop->flags_fc2_ &= ~0x2000;
                     }
                 }
@@ -258,7 +258,7 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_5 *sh
             Struct_ov003_021760cc *item = FindItemData_020dedd0(
                 (ItemTable_0201099c_10 *) (shop->unknown_74_ + 0x800), shop->itemId_103a_);
             if (item) {
-                int totalPrice = (shop->mainMenuCursorTextId_1004_ == 4 ? func_ov003_02175898((char *) shop, item) : item->sellPrice_1a_);
+                int totalPrice = (shop->mainMenuCursorTextId_1004_ == 4 ? GetShopItemPrice_ov003_02175898((char *) shop, item) : item->sellPrice_1a_);
                 totalPrice *= shop->quantity_103c_;
                 SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 0, totalPrice);
                 SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 1, shop->quantity_103c_);
@@ -290,7 +290,7 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_5 *sh
                 shop->state_103e_ = 9;
                 shop->step_103f_ = 0;
                 if (shop->flags_1046_ & 0x2000) {
-                    func_ov003_021749c0((char *) shop);
+                    CloseShopItemInfoPanel_ov003_021749c0((char *) shop);
                     shop->flags_1046_ &= ~0x2000;
                 }
             } else if (messageWindow->messageState_9a0_ == 3) {
@@ -304,7 +304,7 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_5 *sh
                         shop->flags_1046_ &= ~0x20;
                     }
                     if (shop->flags_1046_ & 0x2000) {
-                        func_ov003_021749c0((char *) shop);
+                        CloseShopItemInfoPanel_ov003_021749c0((char *) shop);
                         shop->flags_1046_ &= ~0x2000;
                     }
                 }

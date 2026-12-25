@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
-extern "C" int func_ov031_02227840(void);
+extern "C" int IsSettingsTransferInactive_ov031_02227840(void);
 extern "C" void func_ov031_02223b1c(void);
 extern "C" void RemoveWaitIndicator_ov031_02222bdc(void);
 extern "C" void* CloseScreenTextLayer_ov031_0223c7c4(int);
@@ -16,7 +16,7 @@ extern unsigned char gSettingsTransferResult_ov031_02290c68;
 // USA: func_ov031_022298d0
 extern "C" ARM void func_ov031_022298d0(void) {
     if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
-    if (func_ov031_02227840() == 0) return;
+    if (IsSettingsTransferInactive_ov031_02227840() == 0) return;
     func_ov031_02223b1c();
     RemoveWaitIndicator_ov031_02222bdc();
     CloseScreenTextLayer_ov031_0223c7c4(0);

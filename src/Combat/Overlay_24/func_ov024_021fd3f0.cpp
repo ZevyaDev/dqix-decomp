@@ -15,13 +15,13 @@ struct Struct_ov024_021fd3f0_2 {
     struct Struct_ov024_021fd3f0* unknown_668_;
 };
 
-extern "C" void func_ov024_021fd160(void* arg0, int arg1);
+extern "C" void AppendStatusCureEffect_ov024_021fd160(void* tacticAI, int statusEffect);
 
 // USA: func_ov024_021fd3f0
 extern "C" ARM void func_ov024_021fd3f0(struct Struct_ov024_021fd3f0_2* arg0) {
     if (IsEnvenomated_02088514(arg0->unknown_668_->unknown_138_)) {
         if (!arg0->unknown_661_) {
-            func_ov024_021fd160(arg0, 2);
+            AppendStatusCureEffect_ov024_021fd160(arg0, 2);
         }
     }
 }

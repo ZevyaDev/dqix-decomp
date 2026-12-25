@@ -5,16 +5,16 @@ extern "C" void PlayEffect_02057fb4(void* effectManager, int effectId, void* par
 
 struct Struct_020dbfa4 {
     char unknown_0_[8];
-    int unknown_8_;
+    int effectId_8_;
     char unknown_c_[4];
-    int unknown_10_;
-    unsigned char unknown_14_;
+    int loadState_10_;
+    unsigned char isPlaying_14_;
 };
 
-// USA: func_020dbfa4
-extern "C" ARM void func_020dbfa4(struct Struct_020dbfa4* arg0, int arg1) {
-    if (arg0->unknown_10_ == 2 && arg0->unknown_14_ == 0) {
-        PlayEffect_02057fb4(GetEffectManager_02057924(), arg0->unknown_8_, (void*)arg1);
-        arg0->unknown_14_ = 1;
+// USA: PlayLoadedEffect_020dbfa4
+extern "C" ARM void PlayLoadedEffect_020dbfa4(struct Struct_020dbfa4* effectLoader, int effectParams) {
+    if (effectLoader->loadState_10_ == 2 && effectLoader->isPlaying_14_ == 0) {
+        PlayEffect_02057fb4(GetEffectManager_02057924(), effectLoader->effectId_8_, (void*)effectParams);
+        effectLoader->isPlaying_14_ = 1;
     }
 }

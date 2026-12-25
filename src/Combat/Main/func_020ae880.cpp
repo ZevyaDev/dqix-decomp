@@ -2,7 +2,7 @@
 
 extern "C" bool func_020ae4c8();
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_020ae4ec(int arg0, int arg1);
+extern "C" void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet);
 
 struct Struct_02017a94;
 struct BMDJEntry_0201b600 { unsigned short id_0_; unsigned short unknown_2_; };
@@ -32,5 +32,5 @@ extern "C" ARM void func_020ae880(int arg0) {
             var1->unknown_2_ &= ~0x4;
         }
     }
-    func_020ae4ec(0xc, arg0 != 0 ? 1 : 0);
+    SetAndSendEventFlag_020ae4ec(0xc, arg0 != 0 ? 1 : 0);
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_020d5fd0(int, int, int);
-extern "C" ARM void func_ov031_022393e4(int arg0);
+extern "C" ARM void SetWirelessError_ov031_022393e4(int errorCode);
 
 typedef void (*Type_ov031_0223a2b0)(int, void*);
 struct Struct_ov031_02290d18_26 { Type_ov031_0223a2b0 unknown_0_; unsigned char* unknown_4_; };
@@ -26,12 +26,12 @@ extern "C" ARM int func_ov031_0223a2b0(int arg0) {
         if (var3 != NULL) {
             var3(0x8000000, &gDataSharingNoDataSetDebugLabel_ov031_0224c4c8);
         }
-        func_ov031_022393e4(var1);
+        SetWirelessError_ov031_022393e4(var1);
         return 0;
     }
     if (var1 == 0) {
         return 1;
     }
-    func_ov031_022393e4(var1);
+    SetWirelessError_ov031_022393e4(var1);
     return 0;
 }

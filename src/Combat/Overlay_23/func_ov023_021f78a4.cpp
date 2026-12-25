@@ -10,7 +10,7 @@ struct Struct_020534ac_2;
 
 struct Struct_020534ac;
 
-extern "C" void func_ov023_021f7b98(void* arg0, void* arg1, int arg2, int arg3, unsigned int arg4);
+extern "C" void ProcessBackgroundMenuObjectPAC_ov023_021f7b98(void* object, void* menu, int isMetadataOnly, int pac, unsigned int pacSize);
 
 struct Struct_ov023_021f78a4 {
     char unknown_0_[0xc];
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov023_021f78a4(struct Struct_ov023_021f78a4* arg0) {
                 int var4, var5;
                 ((BackgroundLoader*)((struct Struct_020534ac*)var2))->GetLoadedFileByID((int)(var3), (void**)(&var4), (unsigned int*)(&var5));
                 if (var4 != 0 && var5 != 0) {
-                    func_ov023_021f7b98(arg0, var0, 0, var4, var5);
+                    ProcessBackgroundMenuObjectPAC_ov023_021f7b98(arg0, var0, 0, var4, var5);
                 }
             }
             ((BackgroundLoader*)(var2))->RemoveTask((int)(var3));

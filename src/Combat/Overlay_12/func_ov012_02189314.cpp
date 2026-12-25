@@ -98,10 +98,10 @@ extern "C" void SetMenuCursorIndex_0205bb04(KeyMenuCursor_0205bef8* cursor, int 
 extern "C" int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_0205bef8* cursor, unsigned int ticks);
 extern "C" int GetMenuCursorIndex_0205bb84(KeyMenuCursor_0205bef8* cursor);
 extern "C" void PlaySoundEffect_0205eaa0(void* manager, int soundEffectIndex, int handle);
-extern "C" int func_ov023_021e2868(void* arg0);
+extern "C" int FindTouchHeldLayoutGroup_ov023_021e2868(void* layout);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02189314* arg0);
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(Struct_ov012_02189314* menu);
-extern "C" void func_ov012_02186248(Struct_ov012_02189314* arg0, unsigned char arg1, int arg2);
+extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02189314* arg0, unsigned char arg1, int arg2);
 extern "C" void func_ov023_021e6808(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" void func_ov023_021e68d8(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, short stringId);
@@ -216,7 +216,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
             }
         }
         int var13 = 0;
-        int var14 = func_ov023_021e2868(arg0->unknown_13bc_);
+        int var14 = FindTouchHeldLayoutGroup_ov023_021e2868(arg0->unknown_13bc_);
         if (var14 != 0 && g_touchInput.pressed_)
         {
             arg0->unknown_13b8_ = var14 - 1;
@@ -237,7 +237,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
                         arg0->unknown_1374_ = 0;
                     else
                         arg0->unknown_1374_ = 1;
-                    func_ov012_02186248(arg0, arg0->unknown_1341_, 1);
+                    RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->unknown_1341_, 1);
                 }
                 else if (var17 == 1)
                 {

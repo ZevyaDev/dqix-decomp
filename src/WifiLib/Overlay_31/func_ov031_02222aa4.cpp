@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02222870();
+extern "C" int GetCurrentMilliseconds_ov031_02222870();
 
 extern int gSimpleStartState_ov031_0224f670;
 extern int gSimpleStartParameters_ov031_0224b114;
@@ -13,7 +13,7 @@ extern "C" THUMB int func_ov031_02222aa4(Struct_ov031_02222aa4* arg0) {
     if (*(int*)((char*)&gSimpleStartParameters_ov031_0224b114 + 0xc) == -1) {
         arg0->unknown_4_ = -1;
     } else {
-        arg0->unknown_4_ = *(int*)((char*)&gSimpleStartParameters_ov031_0224b114 + 0xc) - func_ov031_02222870();
+        arg0->unknown_4_ = *(int*)((char*)&gSimpleStartParameters_ov031_0224b114 + 0xc) - GetCurrentMilliseconds_ov031_02222870();
     }
     arg0->unknown_8_ = *(int*)((char*)&gSimpleStartState_ov031_0224f670 + 0x78);
     return 1;

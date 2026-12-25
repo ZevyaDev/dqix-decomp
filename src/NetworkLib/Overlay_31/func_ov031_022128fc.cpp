@@ -4,7 +4,7 @@
 
 extern "C" int func_ov031_02212598();
 extern "C" int func_ov031_022119b0(int*);
-extern "C" void func_ov031_02211b08(int, int);
+extern "C" void SetNetworkError_ov031_02211b08(int, int);
 extern "C" int FormatToSizedBuffer_020c7170(char*, unsigned long, const char*, ...);
 extern "C" void* func_ov031_02212790(void*, int);
 extern "C" void* func_ov031_022127a8(void*);
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov031_022128fc() {
         if (var2 == 4) {
             int var6;
             func_ov031_022119b0(&var6);
-            func_ov031_02211b08(14, var6);
+            SetNetworkError_ov031_02211b08(14, var6);
             data_ov031_0224e5c0->unknown_0_(0, 3, -1);
             return;
         }

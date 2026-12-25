@@ -16,7 +16,7 @@ struct BGLayer_0204b8d0;
 struct BGLayer_02020cb8_2;
 
 struct Struct_ov004_0215de9c;
-extern "C" void func_ov023_021fb25c(Struct_ov004_0215de9c*, unsigned int, unsigned int, unsigned int, int);
+extern "C" void SetMenuSpriteTouchRect_ov023_021fb25c(Struct_ov004_0215de9c*, unsigned int, unsigned int, unsigned int, int);
 
 // USA: func_ov004_02165c04
 extern "C" ARM int func_ov004_02165c04(void* arg0) {
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov004_02165c04(void* arg0) {
     void* var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x1f8);
     if (var5 && func_ov024_021f6f10(var5) == 1) {
         if (!var5) return 0;
-        func_ov023_021fb25c((struct Struct_ov004_0215de9c*)var5, 0, 0, var1, 0x11);
+        SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var5, 0, 0, var1, 0x11);
     }
     return 0;
 }

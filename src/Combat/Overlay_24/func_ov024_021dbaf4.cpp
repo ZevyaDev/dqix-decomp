@@ -2,7 +2,7 @@
 #include "Combat/Overlay_0/GetCombatantByID.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_02088540(unsigned char* arg0);
+extern "C" int CanBeEnvenomated_02088540(unsigned char* stats);
 struct Struct_020885e0;
 extern "C" int func_020885e0(struct Struct_020885e0* arg0);
 struct Struct_ov024_021dbaf4_4;
@@ -29,7 +29,7 @@ extern "C" ARM void* func_ov024_021dbaf4(struct Struct_ov024_021dbaf4* arg0, int
 	int var1 = 0;
 	int var2 = var1;
 	if (arg3->unknown_30_ > 0) {
-		if (func_02088540((unsigned char*)var0->currentStats_) && arg6) {
+		if (CanBeEnvenomated_02088540((unsigned char*)var0->currentStats_) && arg6) {
 			var1 = 1;
 			var2 = var1;
 		}

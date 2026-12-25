@@ -6,7 +6,7 @@ struct Struct_ov031_02290d18_12 { void (*unknown_0_)(unsigned int, void*, ...); 
 extern Struct_ov031_02290d18_12 data_ov031_02290d18;
 extern char gParentKeySharingFailedDebugLabel_ov031_0224c3c4[];
 extern char gUnrecognizedWirelessIndicationLogFormat_ov031_0224c3a4[];
-extern "C" void func_ov031_022393e4(int);
+extern "C" void SetWirelessError_ov031_022393e4(int);
 extern "C" void func_ov031_02239368(int);
 extern "C" int func_ov031_022398e8();
 extern "C" int StartWirelessRecordShare_020d5d34(void*, int, int, int, int);
@@ -14,7 +14,7 @@ extern "C" int StartWirelessRecordShare_020d5d34(void*, int, int, int, int);
 // USA: func_ov031_022397bc
 extern "C" ARM void func_ov031_022397bc(Struct_ov031_022397bc_2* arg0) {
     if (arg0->unknown_2_) {
-        func_ov031_022393e4(arg0->unknown_2_);
+        SetWirelessError_ov031_022393e4(arg0->unknown_2_);
         func_ov031_02239368(9);
         return;
     }
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_022397bc(Struct_ov031_022397bc_2* arg0) {
         } else if (data_ov031_02290d18.unknown_4_->unknown_44_ == 4) {
             int var0 = StartWirelessRecordShare_020d5d34(data_ov031_02290d18.unknown_4_->unknown_13e0_, 13, 7, 68, 1);
             if (var0) {
-                func_ov031_022393e4(var0);
+                SetWirelessError_ov031_022393e4(var0);
                 func_ov031_02239368(9);
             } else {
                 func_ov031_02239368(5);

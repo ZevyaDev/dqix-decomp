@@ -12,13 +12,13 @@
 
 void SleepCurrentContext(unsigned int ticks);
 extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
-extern "C" void* func_ov031_0220ec04(int arg0);
-extern "C" int func_ov031_0220ca88(void);
-extern "C" int func_ov031_0220c970(void* arg0, unsigned int arg1);
+extern "C" void* GetFoundAccessPointDescription_ov031_0220ec04(int accessPointIndex);
+extern "C" int ReleaseAccessPointConnection_ov031_0220ca88(void);
+extern "C" int InitAccessPointConnection_ov031_0220c970(void* connectionBuffer, unsigned int bufferSize);
 extern "C" int func_ov031_02245c68(int arg0);
 extern "C" void func_ov031_0220eadc(void);
-extern "C" int func_ov031_0220eb88(int arg0);
-extern "C" int func_ov031_0220eb30(void);
+extern "C" int SetFoundAccessPointListLocked_ov031_0220eb88(int isLocked);
+extern "C" int GetFoundAccessPointCount_ov031_0220eb30(void);
 extern "C" int DequeueValue_020c7ea0(void* queue, int* value, int flags);
 extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
 extern "C" void func_020ca4b4(const void* arg0, void* arg1, int arg2);
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov031_0224599c(void) {
 		return;
 	}
 	var2 = (char*)var0 + 0x2300;
-	if (func_ov031_0220c970(var0, 0x2300) != 0) {
+	if (InitAccessPointConnection_ov031_0220c970(var0, 0x2300) != 0) {
 		return;
 	}
 	gWirelessConnectState_ov031_02291f24.unknown_2c_.unknown_0_ = 2;
@@ -108,11 +108,11 @@ extern "C" ARM void func_ov031_0224599c(void) {
 				Enum_ov031_0224599c var5 = Enum_ov031_0224599c_4;
 				if (var3 == var4) {
 					if (gWirelessConnectState_ov031_02291f24.unknown_c_ == 0) {
-						func_ov031_0220eb88(1);
-						if (func_ov031_0220eb30() >= 1) {
-							inline_ov031_0224599c_2(func_ov031_0220ec04(0), &gFoundAccessPointDescription_ov031_02292040, 0xc0);
+						SetFoundAccessPointListLocked_ov031_0220eb88(1);
+						if (GetFoundAccessPointCount_ov031_0220eb30() >= 1) {
+							inline_ov031_0224599c_2(GetFoundAccessPointDescription_ov031_0220ec04(0), &gFoundAccessPointDescription_ov031_02292040, 0xc0);
 						}
-						func_ov031_0220eb88(0);
+						SetFoundAccessPointListLocked_ov031_0220eb88(0);
 						func_ov031_02245c68(4);
 					}
 				} else if (var3 == var5) {
@@ -164,7 +164,7 @@ extern "C" ARM void func_ov031_0224599c(void) {
 		}
 	}
 
-	if (func_ov031_0220ca88() == 0) {
+	if (ReleaseAccessPointConnection_ov031_0220ca88() == 0) {
 		return;
 	}
 }

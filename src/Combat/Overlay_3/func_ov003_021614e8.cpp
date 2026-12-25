@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_ov003_02160c58(int arg0, short* arg1, short* arg2);
+extern "C" int GetPattyMemberLimit_ov003_02160c58(int pattyMenu, short* outPattyMemberLimit, short* outFreeSlotCount);
 
 // USA: func_ov003_021614e8
 extern "C" ARM int func_ov003_021614e8(int arg0) {
@@ -12,6 +12,6 @@ extern "C" ARM int func_ov003_021614e8(int arg0) {
     short var4 = (short)(var2 + var3);
     short var5 = var4 - 1;
     short var6, var7;
-    func_ov003_02160c58(arg0, &var6, &var7);
+    GetPattyMemberLimit_ov003_02160c58(arg0, &var6, &var7);
     return var6 <= var5;
 }

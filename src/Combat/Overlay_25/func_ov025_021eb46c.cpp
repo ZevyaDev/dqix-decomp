@@ -56,7 +56,7 @@ struct BattleAction_ov000_0215440c_2;
 extern "C" Struct_ov025_021eb46c* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 struct Struct_ov025_021e267c_3;
 struct Struct_ov025_021e267c_2;
-extern "C" void func_ov025_021e8bac(Struct_ov025_021e267c_2*, Struct_ov025_021e267c_3*);
+extern "C" void AddBACTResourceRecord_ov025_021e8bac(Struct_ov025_021e267c_2*, Struct_ov025_021e267c_3*);
 
 extern char gCompanionMagicAnimationPath_ov025_021ef8fc[];
 extern char gCharacterMagicAnimationFileNameFormat_ov025_021ef916[];
@@ -128,7 +128,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                             var15->unknown_0_ = 0;
                             var15->unknown_2_ = var6;
                             var15->unknown_4_ = var2.packageID;
-                            func_ov025_021e8bac((Struct_ov025_021e267c_2*)arg0, (Struct_ov025_021e267c_3*)var15);
+                            AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)arg0, (Struct_ov025_021e267c_3*)var15);
                         }
                     }
                 }

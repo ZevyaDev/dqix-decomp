@@ -59,12 +59,12 @@ struct Struct_ov000_02170538_2 {
     signed char unknown_443_;
 };
 
-extern "C" int func_ov000_0217f5dc(struct Struct_ov000_02170538_2* arg0);
+extern "C" int IsPanelShown_ov000_0217f5dc(struct Struct_ov000_02170538_2* panel);
 extern "C" int GetHPLevel_ov000_02170c7c(struct Struct_ov000_02170538_2* panel);
 #if defined(jpn)
-extern "C" int func_ov000_02171a74(struct Struct_ov000_02170538_2* arg0);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170538_2* panel);
 #else
-extern "C" int func_ov000_02171a74(struct Struct_ov000_02170538_2* arg0, char* arg1);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170538_2* panel, char* statusText);
 #endif
 
 struct Struct_ov000_02170538 {
@@ -80,7 +80,7 @@ extern const struct Struct_ov000_021832f4 {
 // USA: func_ov000_02170538
 extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, int arg1, int arg2, int arg3) {
     if (arg0->memberIndex_4c_ < 0) return;
-    if (!func_ov000_0217f5dc(arg0)) return;
+    if (!IsPanelShown_ov000_0217f5dc(arg0)) return;
     int var0 = GetHPLevel_ov000_02170c7c(arg0);
     if (arg0->unknown_24_ & 4) {
         int var1[2] = { arg0->unknown_44_ + 0x25, arg0->unknown_44_ + 0x26 };
@@ -104,14 +104,14 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
     if (IsPanelMemberIncapacitated_ov000_021719f8((int*)arg0)) {
         if (var10 != var11) {
 #if defined(jpn)
-            char* var12 = (char*)((int)((StringList*)(*(struct Struct_0201099c_3**)((char*)arg0 + 4)))->GetString(func_ov000_02171a74(arg0)));
+            char* var12 = (char*)((int)((StringList*)(*(struct Struct_0201099c_3**)((char*)arg0 + 4)))->GetString(PickIncapacitatedPanelStatusText_ov000_02171a74(arg0)));
             if (var12 != NULL) {
                 SetSpriteText_0203c108((struct Struct_0203c108_3*)&arg0->unknown_50_, var12);
             }
 #else
             char var13[0x80];
             __clear(var13, sizeof(var13));
-            if (func_ov000_02171a74(arg0, var13) >= 0) {
+            if (PickIncapacitatedPanelStatusText_ov000_02171a74(arg0, var13) >= 0) {
                 SetSpriteText_0203c108((struct Struct_0203c108_3*)&arg0->unknown_50_, var13);
             }
 #endif

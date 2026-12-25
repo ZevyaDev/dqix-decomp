@@ -32,9 +32,9 @@ extern "C" int GetEnemyTargetGroupIndex_ov000_021761c8(char* battleUI, int enemy
 extern "C" int func_ov000_02175348(void* arg0, int arg1);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" int func_ov000_0217ab48(void* arg0);
+extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void* panel);
 extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(void* panel);
-extern "C" void func_ov000_0217629c(void* arg0);
+extern "C" void ClosePanelMenuWindow_ov000_0217629c(void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 
@@ -67,8 +67,8 @@ extern "C" ARM int UpdatePanelEnemyTargetMenu_ov000_0217b380(struct Struct_ov000
         panel->windowStackTop_18_++;
         panel->windowStack_10_[panel->windowStackTop_18_] = 100;
         RefreshPartyMemberPanelCommandText_ov000_02170db0(panel);
-    } else if (func_ov000_0217ab48(panel)) {
-        func_ov000_0217629c(panel);
+    } else if (IsPanelMenuCancelPressed_ov000_0217ab48(panel)) {
+        ClosePanelMenuWindow_ov000_0217629c(panel);
         panel->windowStack_10_[panel->windowStackTop_18_] = 0;
         panel->windowStackTop_18_--;
         panel->enemyTargetSlot_1d_ = -1;

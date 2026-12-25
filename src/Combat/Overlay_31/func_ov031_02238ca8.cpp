@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 #include "NitroSDK/Interrupts.h"
 
-extern "C" void func_ov031_02239108(unsigned short arg0);
+extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
 #if defined(jpn)
 extern "C" void func_ov027_021dcd5c(void* arg0);
 #else
 extern "C" void ResetBattleSceneDeferredCalls_ov025_021dcd5c(void* battleScene);
 #endif
-extern "C" int func_ov027_021d8b40(int arg0, int arg1);
+extern "C" int SetMultibootChildCommand_ov027_021d8b40(int childId, int commandKind);
 extern unsigned short* gDownloadPlayState_ov031_02290d14;
 
 // USA: func_ov031_02238ca8
@@ -16,7 +16,7 @@ extern "C" ARM void func_ov031_02238ca8(void) {
 	unsigned short var1 = 0;
 	do {
 		if (gDownloadPlayState_ov031_02290d14[5] & (1 << var0)) {
-			if (func_ov027_021d8b40(var0, 3) != 0) {
+			if (SetMultibootChildCommand_ov027_021d8b40(var0, 3) != 0) {
 				var1 |= (1 << var0);
 			} else {
 				unsigned short var2 = (unsigned short)~(1 << var0);
@@ -39,8 +39,8 @@ extern "C" ARM void func_ov031_02238ca8(void) {
 	} while (var0 < 0x10);
 
 	if (var1 == 0) {
-		func_ov031_02239108(7);
+		SetDownloadPlayState_ov031_02239108(7);
 	} else {
-		func_ov031_02239108(4);
+		SetDownloadPlayState_ov031_02239108(4);
 	}
 }

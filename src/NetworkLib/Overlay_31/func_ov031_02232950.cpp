@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" ARM int GetButtonBarChoice_ov031_02222e0c(void);
-extern "C" ARM unsigned int func_ov031_02227558(void);
+extern "C" ARM unsigned int GetWifiSetupStartPage_ov031_02227558(void);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" ARM void DisableButtonBarInput_ov031_02222e98(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov031_02232950(void) {
 
 handleZero:
     {
-        unsigned int var1 = func_ov031_02227558();
+        unsigned int var1 = GetWifiSetupStartPage_ov031_02227558();
         switch (var1) {
         case 0: goto setField1dAndFinal;
         case 1: goto handleF8One;

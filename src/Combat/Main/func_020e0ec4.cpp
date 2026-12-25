@@ -4,11 +4,11 @@
 struct Struct_02000c9c_8;
 
 struct Struct_020200c0_3 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
+    int characterOffset_0_;
+    short x_4_;
+    short y_6_;
+    short width_8_;
+    short height_a_;
 };
 
 struct Canvas_020200c0_4 {
@@ -17,7 +17,7 @@ struct Canvas_020200c0_4 {
     unsigned char rectCount_8_;
 };
 
-extern "C" void func_02023064(struct Struct_020200c0_3* arg0, unsigned int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
+extern "C" void BuildCanvasRects_02023064(struct Struct_020200c0_3* rects, unsigned int rectCount, short* rectXs, short* rectYs, short* rectWidths, short* rectHeights);
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
@@ -43,9 +43,9 @@ extern short data_020ee920[];
 extern "C" ARM void func_020e0ec4(void* arg0, void* arg1, int arg2, int) {
     struct Struct_020200c0_3 var0[Enum_020e0ec4_14];
 #if defined(jpn)
-    func_02023064(var0, Enum_020e0ec4_14, data_020ee920, data_020ee91a, data_020ee92c, data_020ee914);
+    BuildCanvasRects_02023064(var0, Enum_020e0ec4_14, data_020ee920, data_020ee91a, data_020ee92c, data_020ee914);
 #else
-    func_02023064(var0, Enum_020e0ec4_14, data_020ee920, gTreasureMapMinTurnsRectYs_020ee8cc, gTreasureMapMinTurnsRectWidths_020ee8e8, gTreasureMapMinTurnsRectHeights_020ee904);
+    BuildCanvasRects_02023064(var0, Enum_020e0ec4_14, data_020ee920, gTreasureMapMinTurnsRectYs_020ee8cc, gTreasureMapMinTurnsRectWidths_020ee8e8, gTreasureMapMinTurnsRectHeights_020ee904);
 #endif
     struct Canvas_020200c0_4 var1;
     InitCanvas_0205b20c(&var1);

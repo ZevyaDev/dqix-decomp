@@ -283,7 +283,7 @@ struct Random;
 float NextRandomFloatScaled(Random*, float, float, int);
 int NextRandomMax(Random*, int);
 struct GameObject;
-extern "C" int func_ov024_021eadfc(GameObject*);
+extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject*);
 extern "C" int ReduceCombatantMP_ov000_0215a124(void* battle, int combatantIndex, int amount);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" unsigned int GetSkillAdjustedMPCost_020dd290(void* member, unsigned int mpCost);
@@ -530,7 +530,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
         if (!IN_RANGE_021eb5d0(actorIndex)) {
             if (actor->pCurrentStats_138_->currMP_2_ >= 0xff) actionRunner->isMPCharged_6d_ = 0;
         }
-        if (func_ov024_021eadfc((GameObject*)actor) != 0) actionRunner->isMPCharged_6d_ = 0;
+        if (HasZeroMPCost_ov024_021eadfc((GameObject*)actor) != 0) actionRunner->isMPCharged_6d_ = 0;
         if (isRepeatedAction != 0) actionRunner->isMPCharged_6d_ = 0;
         if (actionData->unknown_8_.isMPFree_3_4_ != 0) actionRunner->isMPCharged_6d_ = 0;
         if (actionRunner->isMPCharged_6d_ != 0) {

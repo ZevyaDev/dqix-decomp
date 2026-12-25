@@ -22,9 +22,9 @@ extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" int func_ov000_0217ab48(void* arg0);
+extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void* panel);
 extern "C" void func_ov000_021718a4(void* arg0);
-extern "C" void func_ov000_0217629c(void* arg0);
+extern "C" void ClosePanelMenuWindow_ov000_0217629c(void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 
@@ -119,8 +119,8 @@ extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bd
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x16);
         return panel->windowStack_10_[panel->windowStackTop_18_];
     }
-    if (func_ov000_0217ab48(panel)) {
-        func_ov000_0217629c(panel);
+    if (IsPanelMenuCancelPressed_ov000_0217ab48(panel)) {
+        ClosePanelMenuWindow_ov000_0217629c(panel);
         panel->windowStack_10_[panel->windowStackTop_18_] = 0;
         panel->windowStackTop_18_--;
         panel->coupDeGraceRow_23_ = -1;

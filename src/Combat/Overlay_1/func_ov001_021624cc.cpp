@@ -10,7 +10,7 @@ extern "C" int GetScriptValueAsString_ov017_021d612c(void* value);
 extern char gDataPathFormat_ov001_02165745[];
 
 extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
-extern "C" void func_ov001_02162678(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SetBG3Control_ov001_02162678(int screenSize, int colorMode, int screenBase, int characterBase);
 
 struct PacEntry_02020cb8_4;
 
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov001_021624cc(void* arg0) {
     ReleaseMainBGVRAMBanks();
     MapVRAMBanksToMainBG(0x10);
     DISPCNT = (DISPCNT & ~0x1f00) | 0x800;
-    func_ov001_02162678(0, 1, 1, 1);
+    SetBG3Control_ov001_02162678(0, 1, 1, 1);
     ((BGLayer*)((struct BGLayer_02020cb8*)&var3))->Reset();
     var3.unknown_1c_0_ = 0;
     var3.unknown_1c_4_ = 3;

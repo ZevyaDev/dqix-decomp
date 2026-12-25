@@ -10,7 +10,7 @@ struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(struct Struct_ov024_021da670_6* combatant);
 extern "C" int CanPlayStatusDamageAnimation_ov024_021eb4b0(int actionRunner, int statusFlags, int statusBit);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
-extern "C" void* func_ov024_021e8cfc(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void* AddTensionLostResult_ov024_021e8cfc(void* actionRunner, void* combatant, int flagIndex, int addRemovedMessage);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
@@ -61,7 +61,7 @@ extern "C" ARM void* ApplySleepEffect_ov024_021dbd84(struct Struct_ov024_021dbd8
         SetSleep_02088338((unsigned char*)var0->currentStats_);
         SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0xe);
         arg0->unknown_14_++;
-        if (var5) func_ov024_021e8cfc(arg0, var0, 0, 0);
+        if (var5) AddTensionLostResult_ov024_021e8cfc(arg0, var0, 0, 0);
     } else {
         arg0->unknown_75_ = 0;
     }

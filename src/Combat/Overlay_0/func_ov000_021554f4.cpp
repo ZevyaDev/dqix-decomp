@@ -126,7 +126,7 @@ struct PartyMember_02054000;
 struct Struct_02052df8;
 
 extern "C" Struct_ov000_021554f4_2* GetEnemyByIndex_0200fea4(GameState*, int);
-extern "C" int func_ov000_02155154(GameObject*);
+extern "C" int IsEnraged_ov000_02155154(GameObject*);
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
 extern "C" float func_ov000_02155a04(char*);
@@ -157,9 +157,9 @@ extern "C" ARM void RecordEnemyDefeat_ov000_021554f4(Struct_ov000_021554f4_6* ba
         if (battle->lastDefeatedEnemyIndex_8e04_ == targetIndex) battle->defeatRecords_5c60_[recordIndex].defeatFlags_1e_ = defeatFlags;
         return;
     }
-    if (enemy->pMonsterData_144_ && enemy->pMonsterData_144_->monsterId_8_ == 0xf5 && func_ov000_02155154((GameObject*)enemy)
+    if (enemy->pMonsterData_144_ && enemy->pMonsterData_144_->monsterId_8_ == 0xf5 && IsEnraged_ov000_02155154((GameObject*)enemy)
         && IsInParty_02086ef0(party, enemy->inline_ov000_021554f4_7()->rageTargetIndex_2e_)) {
-        if (!(func_ov000_02155154((GameObject*)enemy) && enemy->isRageMessagePending_181_) && enemy->isEnragedByAction_182_
+        if (!(IsEnraged_ov000_02155154((GameObject*)enemy) && enemy->isRageMessagePending_181_) && enemy->isEnragedByAction_182_
             && IsInParty_02086ef0(party, attackerIndex)) {
             Struct_ov000_021554f4_2* defeater = (Struct_ov000_021554f4_2*)GameState::GetInstance()->GetCombatantByIndex(attackerIndex);
             if (defeater && defeater->inline_ov000_021554f4_7()->buffStages_58_.charmBuff_1_1_ == 2) IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)battle, 8);

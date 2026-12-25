@@ -40,7 +40,7 @@ extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(struct Struct_ov024_
 extern "C" struct Struct_ov024_021e62cc* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" struct Struct_ov024_021e62cc_2* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" int func_ov024_021e6798(GameObject* arg0);
-extern "C" int func_ov024_021e67b0(GameObject* arg0);
+extern "C" int HasPincushion_ov024_021e67b0(GameObject* combatant);
 extern "C" int func_02085400(unsigned char* arg0);
 extern "C" int HasEnemyTrait_ov000_02156068(void* battle, int combatantIndex, int kind, int traitType);
 extern "C" short ApplyDamage_ov000_0215a004(void* battle, int attackerIndex, int targetIndex, int damage, unsigned long long* resultFlags, struct Struct_ov024_021e62cc_5* action, int isCriticalHit, int defeatFlags);
@@ -111,7 +111,7 @@ extern "C" ARM void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021e6
             if (!partyMember) continue;
             struct Random* random = (struct Random*)actionRunner->pBattle_10_;
             int isDamageReturned = 0;
-            if (func_ov024_021e67b0(partyMember)) {
+            if (HasPincushion_ov024_021e67b0(partyMember)) {
                 damageRatio = 0.25f;
                 isDamageReturned = 1;
             } else if (func_02085400(((struct Struct_ov024_021e62cc_4*)partyMember)->pPartyMemberData_150_)) {
@@ -122,7 +122,7 @@ extern "C" ARM void ReturnDamageToActor_ov024_021e62cc(struct Struct_ov024_021e6
             }
             if (!isDamageReturned) continue;
         } else {
-            if (!func_ov024_021e67b0(combatant)) continue;
+            if (!HasPincushion_ov024_021e67b0(combatant)) continue;
         }
         int returnedDamage = damageRatio * targetDamages[i].damage_4_;
         if (HasEnemyTrait_ov000_02156068(actionRunner->pBattle_10_, actorIndex, 0, 1)) {

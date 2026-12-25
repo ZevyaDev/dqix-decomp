@@ -13,10 +13,10 @@ struct FlagManager_0205faf4_3;
 struct Struct_0205faf4_4;
 struct FlagManager_0205faf4_13;
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
-extern "C" int func_0206e260(Struct_0205faf4_4*, int);
+extern "C" int IsQuestMarkedCancelled_0206e260(Struct_0205faf4_4*, int);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13*, int);
 extern "C" FlagManager_0205faf4_3* func_0205ec34();
-extern "C" void func_0206dd68(void*, int);
+extern "C" void RemoveNPCPlacement_0206dd68(void*, int);
 struct Struct_02108cec {
     int unknown_0_;
     short questStoryPlacementQuestId_4_;
@@ -58,7 +58,7 @@ extern "C" ARM int RunQuestNPCPlacementCommand_0206cbcc(Script::Parameter* param
     case -1: if (!inline_0206cbcc(flagManager, questId, 0)) return 1; break;
     case 3: if (!inline_0206cbcc(flagManager, questId, 1)) return 1; break;
     case 0: if (!inline_0206cbcc(flagManager, questId, 2)) return 1; break;
-    case 1: if (!func_0206e260((Struct_0205faf4_4*)flagManager, questId)) return 1; break;
+    case 1: if (!IsQuestMarkedCancelled_0206e260((Struct_0205faf4_4*)flagManager, questId)) return 1; break;
     case 2: if (!inline_0206cbcc(flagManager, questId, 3)) return 1; break;
     case 4: if (!IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)flagManager, questId) || !inline_0206cbcc(flagManager, questId, 0)) return 1; break;
     }
@@ -66,7 +66,7 @@ extern "C" ARM int RunQuestNPCPlacementCommand_0206cbcc(Script::Parameter* param
     if (timeOfDayCondition == 1) { if (gameState->IsMorningDayOrEvening()) return 1; }
     else if (timeOfDayCondition == 0) { if (!gameState->IsMorningDayOrEvening()) return 1; }
     if (zoneId != gNPCPlacementParseState_02108cec.unknown_c_) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
         return 1;
     }
     NPCPlacement_0206bf2c* placement = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.pAllocator_14_->Allocate(0x78);
@@ -77,7 +77,7 @@ extern "C" ARM int RunQuestNPCPlacementCommand_0206cbcc(Script::Parameter* param
     placement->zoneId_2_ = zoneId;
     placement->npcId_0_ = npcId;
     if (numParams < 6) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
         gNPCPlacementParseState_02108cec.questPlacementQuestId_8_ = questId;
         return 1;
     }
@@ -85,7 +85,7 @@ extern "C" ARM int RunQuestNPCPlacementCommand_0206cbcc(Script::Parameter* param
     placement->angle_1c_ = (int)(4096.0f * angleParam->ToFloat());
     if (numParams > 9) placement->animationIndex_1e_ = angleParam[1].ToInt();
     placement->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
-    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, placement);
+    AddNPCPlacement_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, placement);
     gNPCPlacementParseState_02108cec.questPlacementQuestId_8_ = questId;
     return 1;
 }

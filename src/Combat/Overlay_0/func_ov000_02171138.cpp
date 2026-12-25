@@ -31,7 +31,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 struct Struct_0203c108_3;
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
 
-extern "C" void func_ov000_0216fe9c(void* arg0);
+extern "C" void ResetPanelCommandState_ov000_0216fe9c(void* commandState);
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov000_02171138(void* arg0) {
     short var10 = *(short*)(var0 + 0x8);
     short var11 = *(short*)(var0 + 0xe);
     short var12 = *(short*)(var0 + 0xa);
-    func_ov000_0216fe9c(var0 + 8);
+    ResetPanelCommandState_ov000_0216fe9c(var0 + 8);
     *(short*)(var0 + 0xc) = var9;
     *(short*)(var0 + 0x8) = var10;
     *(short*)(var0 + 0xe) = var11;

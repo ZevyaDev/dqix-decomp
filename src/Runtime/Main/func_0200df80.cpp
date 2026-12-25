@@ -85,7 +85,7 @@ typedef struct Struct_0200d958_8 {
 typedef struct Struct_0200df80_2 {
     char*                unknown_0_;
     char*                pUnwindData_4_;
-    char*                unknown_8_;
+    char*                pAction_8_;
     Struct_0200d958_5* unknown_c_;
     Struct_0200d958_5* unknown_10_;
     Struct_0200d958_8  unknown_14_;
@@ -105,12 +105,12 @@ inline char* __DecodeAddress(char* arg0, void** arg1) {
     return (arg0 + 4);
 }
 
-extern "C" char* func_0200d958(char* arg0, long* arg1);
-extern "C" char* func_0200d9e4(char* arg0, unsigned long* arg1);
+extern "C" char* ReadSignedVariableLengthInt_0200d958(char* encodedValue, long* decodedValue);
+extern "C" char* ReadUnsignedVariableLengthInt_0200d9e4(char* encodedValue, unsigned long* decodedValue);
 extern "C" char* func_0200f1a0(Struct_0200df80* arg0, Struct_0200df80_2* arg1);
 extern "C" void func_0200f1fc(Struct_0200df80* arg0, Struct_0200df80_2* arg1);
-extern "C" void func_0200dad4(char* arg0, Struct_0200df80_2* arg1);
-extern "C" void func_0200efb8(void);
+extern "C" void FindUnwindInfo_0200dad4(char* codeAddress, Struct_0200df80_2* unwindInfo);
+extern "C" void CallExceptionFailureHandler_0200efb8(void);
 
 enum {
     Enum_0200df80_0  = 0,
@@ -144,47 +144,47 @@ typedef struct Struct_0200d958_12 {
 inline void inline_0200d958(char* arg0, Struct_0200d958_10* arg1) {
     arg0 += sizeof(Type_0200df80_2);
     arg0 = __DecodeAddress(arg0, (void**)&arg1->unknown_0_);
-    arg0 = func_0200d9e4(arg0, &arg1->unknown_4_);
-    arg0 = func_0200d958(arg0, &arg1->unknown_8_);
+    arg0 = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &arg1->unknown_4_);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &arg1->unknown_8_);
 }
 
 inline void inline_0200d958_2(char* arg0, Struct_0200d958_11* arg1) {
     arg0 += sizeof(Type_0200df80_2);
-    arg0 = func_0200d958(arg0, &arg1->unknown_0_);
+    arg0 = ReadSignedVariableLengthInt_0200d958(arg0, &arg1->unknown_0_);
 }
 
 inline void inline_0200d958_3(char* arg0, Struct_0200d958_12* arg1) {
     arg0 += sizeof(Type_0200df80_2);
-    arg0        = func_0200d9e4(arg0, &arg1->unknown_0_);
-    arg0        = func_0200d9e4(arg0, &arg1->unknown_4_);
-    arg0        = func_0200d958(arg0, &arg1->unknown_8_);
+    arg0        = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &arg1->unknown_0_);
+    arg0        = ReadUnsignedVariableLengthInt_0200d9e4(arg0, &arg1->unknown_4_);
+    arg0        = ReadSignedVariableLengthInt_0200d958(arg0, &arg1->unknown_8_);
     arg1->unknown_c_ = arg0;
 }
 
 inline void inline_0200df80_11(Struct_0200df80_2* arg0, Struct_0200df80* arg1) {
     long var0;
-    func_0200d958(arg0->unknown_8_ + sizeof(Type_0200df80_2), &var0);
-    arg0->unknown_8_ += var0;
+    ReadSignedVariableLengthInt_0200d958(arg0->pAction_8_ + sizeof(Type_0200df80_2), &var0);
+    arg0->pAction_8_ += var0;
 }
 
 inline void inline_0200df80_12(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     long  var1;
     void* var2;
 
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var1);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var1);
     var0 = __DecodeAddress(var0, &var2);
 
     if (arg0) {
         DTORCALL_COMPLETE(__FunctionPointer(arg1, arg2, var2), __LocalVariable(arg2, var1));
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_13(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*           var0 = arg1->unknown_8_;
+    char*           var0 = arg1->pAction_8_;
     int             var1;
     long            var2, var3;
     void*           var4;
@@ -192,8 +192,8 @@ inline void inline_0200df80_13(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
 
     var1 = *(Type_0200df80_2*)var0 & REGCOND;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var2);
-    var0 = func_0200d958(var0, &var3);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
     var0 = __DecodeAddress(var0, &var4);
 
     if (arg0) {
@@ -207,18 +207,18 @@ inline void inline_0200df80_13(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
         }
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_14(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     int   var1;
     long  var2;
     void *var3, *var4;
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
     var0 = __DecodeAddress(var0, &var3);
 
     if (arg0) {
@@ -230,20 +230,20 @@ inline void inline_0200df80_14(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
         DTORCALL_COMPLETE(__FunctionPointer(arg1, arg2, var3), var4);
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_15(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*         var0 = arg1->unknown_8_;
+    char*         var0 = arg1->pAction_8_;
     long          var1;
     unsigned long var2, var3, var4;
     void*         var5;
     char*         var6;
 
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var1);
-    var0 = func_0200d9e4(var0, &var2);
-    var0 = func_0200d9e4(var0, &var3);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var1);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var2);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var3);
     var0 = __DecodeAddress(var0, &var5);
 
     if (arg0) {
@@ -254,11 +254,11 @@ inline void inline_0200df80_15(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
         }
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_16(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*         var0 = arg1->unknown_8_;
+    char*         var0 = arg1->pAction_8_;
     int           var1, var2;
     long          var3, var4;
     unsigned long var5, var6, var7;
@@ -267,11 +267,11 @@ inline void inline_0200df80_16(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0      = func_0200d958(var0, &var3);
+    var0      = ReadSignedVariableLengthInt_0200d958(var0, &var3);
     var2 = *(unsigned char*)var0 & REGPTR;
     var0 += sizeof(char);
-    var0 = func_0200d958(var0, &var4);
-    var0 = func_0200d9e4(var0, &var6);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var4);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var6);
     var0 = __DecodeAddress(var0, &var8);
 
     if (arg0) {
@@ -292,18 +292,18 @@ inline void inline_0200df80_16(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
         }
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_17(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     int   var1;
     long  var2, var3;
     long* var4;
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
 
     if (arg0) {
         if (var1)
@@ -312,11 +312,11 @@ inline void inline_0200df80_17(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
             var4 = *(long**)__LocalVariable(arg2, var2);
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_18(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     int   var1;
     long  var2, var3, var4;
     void* var5;
@@ -324,10 +324,10 @@ inline void inline_0200df80_18(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var2);
-    var0 = func_0200d958(var0, &var3);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
     var0 = __DecodeAddress(var0, (void**)&var7);
-    var0 = func_0200d958(var0, &var4);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var4);
     var0 = __DecodeAddress(var0, &var5);
 
     if (arg0) {
@@ -339,11 +339,11 @@ inline void inline_0200df80_18(int arg0, Struct_0200df80_2* arg1, Struct_0200df8
         DTORCALL_VTTOBJECT(__FunctionPointer(arg1, arg2, var5), var6 + var3, var7 + var4);
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     int   var1, var2;
     long  var3, var4, var5, var6;
     void* var7;
@@ -351,12 +351,12 @@ inline void inline_0200df80(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* 
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0      = func_0200d958(var0, &var3);
-    var0      = func_0200d958(var0, &var5);
+    var0      = ReadSignedVariableLengthInt_0200d958(var0, &var3);
+    var0      = ReadSignedVariableLengthInt_0200d958(var0, &var5);
     var2 = *(unsigned char*)var0 & REGPTR;
     var0 += sizeof(char);
-    var0 = func_0200d958(var0, &var4);
-    var0 = func_0200d958(var0, &var6);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var4);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var6);
     var0 = __DecodeAddress(var0, &var7);
 
     if (arg0) {
@@ -373,11 +373,11 @@ inline void inline_0200df80(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* 
         DTORCALL_VTTOBJECT(__FunctionPointer(arg1, arg2, var7), var8 + var5, var9 + var6);
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_2(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     int   var1;
     long  var2, var3;
     void* var4;
@@ -385,8 +385,8 @@ inline void inline_0200df80_2(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var2);
-    var0 = func_0200d958(var0, &var3);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
     var0 = __DecodeAddress(var0, &var4);
 
     if (arg0) {
@@ -398,11 +398,11 @@ inline void inline_0200df80_2(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
         DTORCALL_PARTIAL(__FunctionPointer(arg1, arg2, var4), var5 + var3);
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_3(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     int   var1;
     long  var2, var3;
     void* var4;
@@ -410,8 +410,8 @@ inline void inline_0200df80_3(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var2);
-    var0 = func_0200d958(var0, &var3);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
     var0 = __DecodeAddress(var0, &var4);
 
     if (arg0) {
@@ -423,11 +423,11 @@ inline void inline_0200df80_3(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
         DTORCALL_COMPLETE(__FunctionPointer(arg1, arg2, var4), var5 + var3);
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_4(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*               var0 = arg1->unknown_8_;
+    char*               var0 = arg1->pAction_8_;
     int                 var1, var2;
     long                var3, var4, var5;
     void*               var6;
@@ -437,9 +437,9 @@ inline void inline_0200df80_4(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
     var2 = *(Type_0200df80_2*)var0 & REGCOND;
     var1  = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var3);
-    var0 = func_0200d958(var0, &var4);
-    var0 = func_0200d958(var0, &var5);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var4);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var5);
     var0 = __DecodeAddress(var0, &var6);
 
     if (arg0) {
@@ -458,11 +458,11 @@ inline void inline_0200df80_4(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
         }
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_5(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*         var0 = arg1->unknown_8_;
+    char*         var0 = arg1->pAction_8_;
     int           var1;
     long          var2, var3;
     unsigned long var4, var5, var6;
@@ -471,10 +471,10 @@ inline void inline_0200df80_5(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
 
     var1 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var2);
-    var0 = func_0200d958(var0, &var3);
-    var0 = func_0200d9e4(var0, &var4);
-    var0 = func_0200d9e4(var0, &var5);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var4);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var5);
     var0 = __DecodeAddress(var0, &var7);
 
     if (arg0) {
@@ -489,11 +489,11 @@ inline void inline_0200df80_5(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
         }
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_6(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char* var0 = arg1->unknown_8_;
+    char* var0 = arg1->pAction_8_;
     long  var1;
     void* var2;
     char* var3;
@@ -501,7 +501,7 @@ inline void inline_0200df80_6(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
 
     var4 = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var1);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var1);
     var0 = __DecodeAddress(var0, &var2);
 
     if (arg0) {
@@ -513,11 +513,11 @@ inline void inline_0200df80_6(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
         ((Type_0200d958_3)__FunctionPointer(arg1, arg2, var2))(var3);
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_7(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*           var0 = arg1->unknown_8_;
+    char*           var0 = arg1->pAction_8_;
     long            var1, var2;
     void*           var3;
     char*           var4;
@@ -527,8 +527,8 @@ inline void inline_0200df80_7(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
     var6 = *(Type_0200df80_2*)var0 & REGCOND;
     var5  = *(Type_0200df80_2*)var0 & REGPTR;
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var1);
-    var0 = func_0200d958(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var1);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var2);
     var0 = __DecodeAddress(var0, &var3);
 
     if (arg0) {
@@ -547,33 +547,33 @@ inline void inline_0200df80_7(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
         }
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_8(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*         var0 = arg1->unknown_8_;
+    char*         var0 = arg1->pAction_8_;
     void*         var1;
     unsigned long var2;
     long          var3;
 
     var0 += sizeof(Type_0200df80_2);
     var0 = __DecodeAddress(var0, &var1);
-    var0 = func_0200d9e4(var0, &var2);
-    var0 = func_0200d958(var0, &var3);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
 
     if (arg0) {
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_9(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*      var0 = arg1->unknown_8_;
+    char*      var0 = arg1->pAction_8_;
     long       var1;
     Struct_0200d958_6* var2;
 
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d958(var0, &var1);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var1);
 
     if (arg0) {
         var2 = (Struct_0200d958_6*)__LocalVariable(arg2, var1);
@@ -585,114 +585,114 @@ inline void inline_0200df80_9(int arg0, Struct_0200df80_2* arg1, Struct_0200df80
         }
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 inline void inline_0200df80_10(int arg0, Struct_0200df80_2* arg1, Struct_0200df80* arg2) {
-    char*         var0 = arg1->unknown_8_;
+    char*         var0 = arg1->pAction_8_;
     unsigned long var1, var2;
     long          var3;
 
     var0 += sizeof(Type_0200df80_2);
-    var0 = func_0200d9e4(var0, &var1);
-    var0 = func_0200d9e4(var0, &var2);
-    var0 = func_0200d958(var0, &var3);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var1);
+    var0 = ReadUnsignedVariableLengthInt_0200d9e4(var0, &var2);
+    var0 = ReadSignedVariableLengthInt_0200d958(var0, &var3);
     var0 += var1 * sizeof(char*);
 
     if (arg0) {
     }
 
-    arg1->unknown_8_ = var0;
+    arg1->pAction_8_ = var0;
 }
 
 
-// USA: func_0200df80
-extern "C" ARM void func_0200df80(Struct_0200df80* arg0, Struct_0200df80_2* arg1, char* arg2) {
-    Type_0200df80_2 var0;
+// USA: UnwindStackToAction_0200df80
+extern "C" ARM void UnwindStackToAction_0200df80(Struct_0200df80* unwindContext, Struct_0200df80_2* unwindInfo, char* stopAction) {
+    Type_0200df80_2 actionByte;
 
 #pragma exception_terminate
 
     while (true) {
-        if (arg1->unknown_8_ == 0) {
-            func_0200dad4(func_0200f1a0(arg0, arg1), arg1);
+        if (unwindInfo->pAction_8_ == 0) {
+            FindUnwindInfo_0200dad4(func_0200f1a0(unwindContext, unwindInfo), unwindInfo);
 
-            if (!arg1->pUnwindData_4_) {
-                func_0200efb8();
+            if (!unwindInfo->pUnwindData_4_) {
+                CallExceptionFailureHandler_0200efb8();
             }
-            func_0200f1fc(arg0, arg1);
+            func_0200f1fc(unwindContext, unwindInfo);
 
-            if (arg1->unknown_8_ == 0) {
+            if (unwindInfo->pAction_8_ == 0) {
                 continue;
             }
         }
 
-        var0 = *(Type_0200df80_2*)arg1->unknown_8_;
+        actionByte = *(Type_0200df80_2*)unwindInfo->pAction_8_;
 
-        switch (var0 & EXACTION_MASK) {
+        switch (actionByte & EXACTION_MASK) {
             case EXACTION_BRANCH:
-                inline_0200df80_11(arg1, arg0);
+                inline_0200df80_11(unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYLOCAL:
-                inline_0200df80_12(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_12(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYLOCALCOND:
-                inline_0200df80_13(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_13(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYLOCALPOINTER:
-                inline_0200df80_14(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_14(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYLOCALARRAY:
-                inline_0200df80_15(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_15(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYBASE:
-                inline_0200df80_2(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_2(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYMEMBER:
-                inline_0200df80_3(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_3(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYMEMBERCOND:
-                inline_0200df80_4(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_4(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYMEMBERARRAY:
-                inline_0200df80_5(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_5(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DELETEPOINTER:
-                inline_0200df80_6(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_6(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DELETEPOINTERCOND:
-                inline_0200df80_7(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_7(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_CATCHBLOCK:
-                if (arg2 == arg1->unknown_8_)
+                if (stopAction == unwindInfo->pAction_8_)
                     return;
-                inline_0200df80_8(Enum_0200df80_0, arg1, arg0);
+                inline_0200df80_8(Enum_0200df80_0, unwindInfo, unwindContext);
                 break;
             case EXACTION_ACTIVECATCHBLOCK:
-                inline_0200df80_9(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_9(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_SPECIFICATION:
-                if (arg2 == arg1->unknown_8_)
+                if (stopAction == unwindInfo->pAction_8_)
                     return;
-                inline_0200df80_10(Enum_0200df80_0, arg1, arg0);
+                inline_0200df80_10(Enum_0200df80_0, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYBASEVTTOBJECT:
-                inline_0200df80_18(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_18(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYBASEVTTPOINTER:
-                inline_0200df80(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_DESTROYVLA:
-                inline_0200df80_16(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_16(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             case EXACTION_FREEVLA:
-                inline_0200df80_17(Enum_0200df80_1, arg1, arg0);
+                inline_0200df80_17(Enum_0200df80_1, unwindInfo, unwindContext);
                 break;
             default:
-                func_0200efb8();
+                CallExceptionFailureHandler_0200efb8();
         }
 
-        if (var0 & EXACTION_ENDBIT) {
-            arg1->unknown_8_ = 0;
+        if (actionByte & EXACTION_ENDBIT) {
+            unwindInfo->pAction_8_ = 0;
         }
     }
 }

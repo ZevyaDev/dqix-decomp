@@ -36,7 +36,7 @@ extern "C" ARM int func_0206c010(Script::Parameter* arg0, int arg1) {
     var0->zoneId_2_ = (unsigned short)var2;
     var0->npcId_0_ = (unsigned char)arg0[1].ToInt();
     if (arg1 < 3) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0->npcId_0_);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0->npcId_0_);
         return 1;
     }
     var1 = arg0[2].ToVec3fix((Vector3fix*)var0->unknown_10_);
@@ -45,6 +45,6 @@ extern "C" ARM int func_0206c010(Script::Parameter* arg0, int arg1) {
         var0->animationIndex_1e_ = (unsigned char)var1[1].ToInt();
     }
     var0->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
-    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0);
+    AddNPCPlacement_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var0);
     return 1;
 }

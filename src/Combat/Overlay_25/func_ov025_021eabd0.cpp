@@ -5,7 +5,7 @@ extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 struct BattleAction_ov000_0215440c;
 extern "C" void* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
-extern "C" int func_ov025_021ed380(char* arg0, unsigned short arg1, short arg2, int arg3, int arg4, short arg5, unsigned short arg6);
+extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, unsigned short messageId, short targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 
 extern unsigned int data_ov025_021ef9a4;
 
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov025_021eabd0(char* arg0, int arg1) {
     }
     int var6 = (var1 >= 0 && var1 <= 3) ? 1 : 0;
     int var7 = var6 != 0 ? var0->unknown_1a_ : var0->unknown_1c_;
-    func_ov025_021ed380(arg0 + 0x5e8, var7, var1, var5, 0, -1, 0);
+    QueueBattleMessage_ov025_021ed380(arg0 + 0x5e8, var7, var1, var5, 0, -1, 0);
     arg0[0x5cc] = 1;
     if (arg1 != 0) {
         data_ov025_021ef9a4 |= 0x800;

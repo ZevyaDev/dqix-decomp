@@ -25,7 +25,7 @@ struct Struct_ov000_0215a908_4 { char unknown_0_[0x144]; Struct_ov000_0215a908_3
 struct Struct_02010088;
 struct Party_02048150;
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
-extern "C" int func_ov000_02155154(GameObject*);
+extern "C" int IsEnraged_ov000_02155154(GameObject*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject*);
 extern "C" void ClearRage_02088e64(unsigned char*);
@@ -49,7 +49,7 @@ extern "C" ARM void QueueRageAction_ov000_0215a908(Struct_ov000_0215a908* battle
     ActionActor_ov000_0215767c_6* actor;
     ActionTarget_ov000_0215767c_4* target;
     GameObject* enemy = GetEnemyByIndex_0200fea4(GameState::GetInstance(), enemyIndex);
-    if (!enemy || !func_ov000_02155154(enemy)) return;
+    if (!enemy || !IsEnraged_ov000_02155154(enemy)) return;
     short rageTargetIndex = inline_ov000_0215a908(enemy);
     GameObject* rageTarget = GameState::GetInstance()->GetCombatantByIndex(rageTargetIndex);
     if (!rageTarget || IsDead_02010088((Struct_02010088*)rageTarget) || HasLeftBattle_ov000_02153c0c(rageTarget)) {

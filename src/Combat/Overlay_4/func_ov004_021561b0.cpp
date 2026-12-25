@@ -93,8 +93,8 @@ extern "C" char* func_020d2f88(char*, char*);
 extern "C" void SetMenuGridCell_ov023_021f9b30(MenuGrid_ov004_02153e20*, short, unsigned int, unsigned int);
 typedef void (*Type_ov004_021561b0)(MenuGrid_ov004_02153e20*, unsigned short, unsigned int, unsigned int);
 typedef void (*Type_ov004_021561b0_2)(char*, unsigned short, unsigned short);
-extern "C" void func_ov023_021f9d14(MenuGrid_ov004_02153e20*, void*);
-extern "C" void func_ov023_021f8960(char*, short, unsigned short);
+extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(MenuGrid_ov004_02153e20*, void*);
+extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char*, short, unsigned short);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 extern "C" int func_ov004_021560e8(void*);
 
@@ -151,12 +151,12 @@ extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* menu) {
         }
     }
     if (shownCount == 0) SetMenuGridCell_ov023_021f9b30(grid, 0x6e, 0, 0);
-    func_ov023_021f9d14(grid, menu);
+    MoveMenuGridCursorToFilledCell_ov023_021f9d14(grid, menu);
     grid->isConfirmSoundEnabled_61_ = 0;
     Struct_ov004_021561b0* listWindow = (Struct_ov004_021561b0*)FindMenuObjectById_ov023_021f6880(objectList, 0x33);
     if (!listWindow) return 0;
     if (func_ov023_021f6f10(listWindow) != 6) return 0;
-    ((Type_ov004_021561b0_2)func_ov023_021f8960)((char*)listWindow, 0, 0xffff);
+    ((Type_ov004_021561b0_2)SetMenuWindowTextSpacing_ov023_021f8960)((char*)listWindow, 0, 0xffff);
     listWindow->page_104_ = page;
     listWindow->pageCount_106_ = pageCount;
     RedrawMenuWindow_ov023_021f809c(listWindow, menu);

@@ -16,7 +16,7 @@ struct Struct_ov024_021e4910_2 {
 };
 struct Struct_02087860;
 struct Struct_02087954;
-extern "C" int func_02087860(Struct_02087860*, unsigned char);
+extern "C" int CanChangeDefenseBuff_02087860(Struct_02087860*, unsigned char);
 extern "C" int func_02087954(Struct_02087954*, int);
 extern "C" int ChangeDefenseBuff_020878b4(ModifiableCombatStats*, int);
 extern "C" int ChangeAgilityBuff_020879a8(ModifiableCombatStats*, int);
@@ -43,7 +43,7 @@ extern "C" ARM unsigned long long ApplyDefenseAndAgilityBuffStatus_ov024_021e491
     int buff = 0;
     void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
     if (!result) return 0;
-    if (func_02087860((Struct_02087860*)target->currentStats_, isLowering)) {
+    if (CanChangeDefenseBuff_02087860((Struct_02087860*)target->currentStats_, isLowering)) {
         buff = ChangeDefenseBuff_020878b4(target->currentStats_, (signed char)stages);
         UpdateCombatantDefense((int)actionRunner->pBattle_10_, targetIndex);
         isDefenseChanged = 1;

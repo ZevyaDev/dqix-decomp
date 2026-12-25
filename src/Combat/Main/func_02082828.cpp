@@ -11,7 +11,7 @@ struct Struct_02082cdc {
     Struct_02082828_5 unknown_0_[3];
 };
 struct Struct_02082828 {
-    unsigned char unknown_0_[0x16];
+    unsigned char attributeSusceptibilities_0_[0x16];
     unsigned char unknown_16_;
     unsigned char unknown_17_;
 };
@@ -86,7 +86,7 @@ struct PartyMemberData_02082828_4 {
 extern "C" void InitModifiableCombatStats_020891cc(void*);
 extern "C" void func_02082cdc(Struct_02082cdc*);
 extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
-extern "C" void func_02082d38(Struct_02082828*, Struct_02082828*);
+extern "C" void CopyAttributeSusceptibilities_02082d38(Struct_02082828*, Struct_02082828*);
 extern "C" void func_02083508(Struct_02082828_2*);
 extern "C" void GetMACAddress_020c99ac(void*);
 extern char gDefaultPartyMemberNameFormat_020f1010[];
@@ -116,7 +116,7 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     memberData->unknown_74_ = 0;
     memberData->unknown_78_ &= ~0x3ff;
     memberData->unknown_78_ &= ~0x40000000;
-    memset(memberData->unknown_7c_.unknown_0_, 100, 22);
+    memset(memberData->unknown_7c_.attributeSusceptibilities_0_, 100, 22);
     memset(memberData->unknown_0_, 0, 24);
     memberData->unknown_0_[2].unknown_1_2_ = 1;
     memset(memberData->unknown_91c_, 0, 24);
@@ -152,7 +152,7 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     memberData->unknown_56e_ = 0;
     memberData->unknown_1c_ = memberData->unknown_6c_;
     memberData->unknown_1e_ = memberData->unknown_6e_;
-    func_02082d38(&memberData->unknown_21_, &memberData->unknown_7c_);
+    CopyAttributeSusceptibilities_02082d38(&memberData->unknown_21_, &memberData->unknown_7c_);
     memberData->unknown_18_ = 0;
     memberData->unknown_20_ = 0;
     memset(memberData->heldItems_454_, -1, 16);

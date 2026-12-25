@@ -21,7 +21,7 @@ Struct_ov031_02290e4c data_ov031_02290e4c;
 extern "C" int func_ov031_02212274(void* arg0);
 extern "C" void func_ov031_0223fb98(char* arg0, unsigned int arg1);
 extern "C" void func_ov031_0223fb74(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" int func_ov031_0223e454(unsigned char* arg0, const signed char* arg1, int arg2);
+extern "C" int EncodeBase64_ov031_0223e454(unsigned char* outText, const signed char* sourceBytes, int remainingLength);
 
 // USA: func_ov031_0223e8d4
 extern "C" ARM int func_ov031_0223e8d4(unsigned char* arg0) {
@@ -38,7 +38,7 @@ extern "C" ARM int func_ov031_0223e8d4(unsigned char* arg0) {
                 var0.unknown_3_ = var1 + '0';
             func_ov031_0223fb74(var0.unknown_4_, data_ov031_02290e4c.unknown_8_, 9);
         }
-        func_ov031_0223e454(arg0, (const signed char*)&var0, sizeof(var0));
+        EncodeBase64_ov031_0223e454(arg0, (const signed char*)&var0, sizeof(var0));
         return 1;
     }
     return 0;

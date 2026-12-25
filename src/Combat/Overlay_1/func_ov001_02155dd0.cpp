@@ -37,7 +37,7 @@ extern "C" void* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" int* GetNPCData_02040528(int* npc);
 struct NPCSpriteCache_0204027c_2;
 extern "C" int FindNPCSpriteSlotByName_02040404(NPCSpriteCache_0204027c_2*, char const*);
-extern "C" void func_0204039c(Struct_0204039c* arg0, int arg1);
+extern "C" void ReleaseNPCSpriteSlot_0204039c(Struct_0204039c* spriteCache, int spriteSlotIndex);
 extern "C" void func_02040504(int* arg0);
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10*, unsigned int, int);
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -141,7 +141,7 @@ extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov0
                 sprintf(spriteFileName, spriteFileNameFormat, npcData + 4);
 #endif
                 int spriteSlotIndex = FindNPCSpriteSlotByName_02040404((NPCSpriteCache_0204027c_2*)spriteCache, spriteFileName);
-                func_0204039c(spriteCache, spriteSlotIndex);
+                ReleaseNPCSpriteSlot_0204039c(spriteCache, spriteSlotIndex);
                 func_02040504(npc);
                 SetNPCByIndex_0203dd10((Struct_0203dd10*)npcManager, npcIndex, 0);
             }

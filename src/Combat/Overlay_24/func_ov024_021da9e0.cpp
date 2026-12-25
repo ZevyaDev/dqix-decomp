@@ -78,7 +78,7 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 extern "C" void AppendTargetResult_ov000_0215ffc4(void* target, void* result, int listIndex);
 struct Struct_ov024_021da9e0_4;
 extern "C" void func_ov024_021eb4e4(Struct_ov024_021da9e0_4*, int);
-extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021da9e0_2* arg0, int arg1, int arg2, struct Struct_ov024_021da9e0_8* arg3, int arg4);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021da9e0_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021da9e0_8* action, int amount);
 extern "C" int IsActionResultFlagSet_ov000_02159f18(void* battle, unsigned long long flags, int flagIndex);
 struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov024_021da9e0* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
@@ -175,7 +175,7 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
     var14.unknown_4_ = 0;
     int var15 = 1;
     if (arg3->unknown_18_.unknown_0_0_ == 0x14 && arg6 == 0) var15 = 0;
-    if (var15) var14.unknown1_0_ = func_ov024_021e4b14(arg0, arg1, arg2, arg3, arg4);
+    if (var15) var14.unknown1_0_ = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, arg4);
     if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 0xe) || IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 0x17))
         arg0->unknown_70_ = 0;
     struct Struct_ov024_021da9e0_10* var16 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);

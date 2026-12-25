@@ -47,7 +47,7 @@ struct Struct_0200e830_4 {
 
 extern "C" unsigned char func_0200dbdc(const Struct_0200e830_4* arg0);
 extern "C" unsigned char func_0200dbf8(Struct_0200e830_4* arg0);
-extern "C" char* func_0200d958(char* arg0, long* arg1);
+extern "C" char* ReadSignedVariableLengthInt_0200d958(char* encodedValue, long* decodedValue);
 
 // USA: func_0200e830
 extern "C" ARM Struct_0200e830* func_0200e830(Struct_0200e830_2* arg0, Struct_0200e830_3* arg1) {
@@ -88,7 +88,7 @@ extern "C" ARM Struct_0200e830* func_0200e830(Struct_0200e830_2* arg0, Struct_02
         break;
     }
 
-    func_0200d958(var0.unknown_0_.unknown_8_ + 1, &var3);
+    ReadSignedVariableLengthInt_0200d958(var0.unknown_0_.unknown_8_ + 1, &var3);
     var2 = (Struct_0200e830*)(var0.unknown_18_.pFrame_18_ + var3);
     arg0->unknown_0_ = (unsigned char*)var2->unknown_4_;
     arg0->unknown_4_ = var2->unknown_0_;

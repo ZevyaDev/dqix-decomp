@@ -47,9 +47,9 @@ struct Struct_ov015_02190acc
     void* unknown_344_;
 };
 
-extern "C" void func_ov015_0218f0c4(Struct_ov015_0218c03c_2* arg0);
+extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(Struct_ov015_0218c03c_2* model);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
-extern "C" void func_ov015_0218b828(Struct_02000c9c_53* arg0);
+extern "C" void FreeViewerMenuTables_ov015_0218b828(Struct_02000c9c_53* menuTables);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov015_021933bc(Struct_ov015_02190acc* arg0)
     Struct_ov015_02190e88* var0 = arg0->unknown_2c_;
     while (var0 != NULL)
     {
-        func_ov015_0218f0c4(var0->unknown_0_);
+        FreeViewerModelBuffers_ov015_0218f0c4(var0->unknown_0_);
         func_02012da4(&gMainHeap_02114e20, var0->unknown_0_);
         Struct_ov015_02190e88* var1 = var0;
         var0 = var0->unknown_4_;
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov015_021933bc(Struct_ov015_02190acc* arg0)
     arg0->unknown_88_.Destroy();
     arg0->unknown_9c_.Destroy();
     arg0->unknown_b0_.Destroy();
-    func_ov015_0218b828(&arg0->unknown_3c_);
+    FreeViewerMenuTables_ov015_0218b828(&arg0->unknown_3c_);
     if (arg0->unknown_84_ != NULL)
     {
         func_02012da4(&gMainHeap_02114e20, arg0->unknown_84_);

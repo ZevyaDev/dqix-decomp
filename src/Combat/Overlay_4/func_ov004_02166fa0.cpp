@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov004_021666bc(void* arg0, int* arg1);
+extern "C" int GetSelectedQuestNumber_ov004_021666bc(void* menu, int* isExtraQuest);
 extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void* menu, int id);
 struct QuestDisplay_02065990_2;
 extern "C" void ReloadQuestDisplay_0208bf28(struct QuestDisplay_02065990_2* display, int questNumber, unsigned char isExtraQuest);
@@ -8,7 +8,7 @@ extern "C" void ReloadQuestDisplay_0208bf28(struct QuestDisplay_02065990_2* disp
 // USA: func_ov004_02166fa0
 extern "C" ARM int func_ov004_02166fa0(void* arg0) {
     int var0;
-    int var1 = func_ov004_021666bc(arg0, &var0);
+    int var1 = GetSelectedQuestNumber_ov004_021666bc(arg0, &var0);
     unsigned char var2 = *(unsigned char*)&var0;
 
     void* var3 = FindMenuQuestDisplay_ov004_02165e70(arg0, 7);

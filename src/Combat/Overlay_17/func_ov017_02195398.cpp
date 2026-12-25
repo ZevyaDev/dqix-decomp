@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov017_02195214(void* arg0, void* arg1);
+extern "C" void CopyJoinRequest_ov017_02195214(void* destination, void* source);
 
 // USA: func_ov017_02195398
 extern "C" ARM void func_ov017_02195398(void* arg0, unsigned char arg1) {
@@ -17,7 +17,7 @@ extern "C" ARM void func_ov017_02195398(void* arg0, unsigned char arg1) {
 			unsigned char* var3 = var0 + 0x4000;
 			var3[Enum_ov017_02195398_752] = var3[Enum_ov017_02195398_752] - 1;
 			while (var1 < var3[Enum_ov017_02195398_752]) {
-				func_ov017_02195214(var0 + Enum_ov017_02195398_17137 + var1 * 15, var0 + Enum_ov017_02195398_17137 + (var1 + 1) * 15);
+				CopyJoinRequest_ov017_02195214(var0 + Enum_ov017_02195398_17137 + var1 * 15, var0 + Enum_ov017_02195398_17137 + (var1 + 1) * 15);
 				var1++;
 			}
 			return;

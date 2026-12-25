@@ -7,7 +7,7 @@ enum { Enum_ov017_021c9334_1060 = 0x424 };
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
-extern "C" int func_ov017_021d446c(void* arg0, void* arg1, int arg2);
+extern "C" int FindPacketFieldMonster_ov017_021d446c(void* monsterReference, void* foundMonster, int state);
 extern "C" int GetZone3D_02012fe4(void);
 extern "C" int GetGroundHeight_02018fbc(int zone, Vector3i* position);
 struct Struct_02033834_2;
@@ -30,7 +30,7 @@ struct Struct_ov017_021c9334 {
 // USA: func_ov017_021c9334
 extern "C" ARM void func_ov017_021c9334(int arg0, Struct_ov017_021c9334* arg1) {
     int var0[3];
-    if (!func_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
+    if (!FindPacketFieldMonster_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
     if (*(int*)((char*)var0[2] + 0x130) == 9) return;
 
     Vector3i var1;

@@ -10,53 +10,53 @@ extern "C" void func_02046608(void* arg0, int arg1, int arg2, void* arg3, int ar
 
 struct Struct_ov000_02171a74 {
     char unknown_0_[4];
-    void* unknown_4_;
+    void* pStringList_4_;
     char unknown_8_[0x28 - 8];
-    int unknown_28_;
+    int statusFlags_28_;
     char unknown_2c_[0x4c - 0x2c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 };
 
-// USA: func_ov000_02171a74
-extern "C" ARM int func_ov000_02171a74(struct Struct_ov000_02171a74* arg0
+// USA: PickIncapacitatedPanelStatusText_ov000_02171a74
+extern "C" ARM int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02171a74* panel
 #if !defined(jpn)
-    , int arg1
+    , int statusText
 #endif
 ) {
 #if !defined(jpn)
-    if (arg0->unknown_4_ == 0) {
+    if (panel->pStringList_4_ == 0) {
         return -1;
     }
 #endif
-    int var0 = arg0->unknown_28_;
-    int var1 = -1;
-    if (var0 & 1) {
-        var1 = 4;
-    } else if (var0 & 8) {
-        var1 = 2;
-    } else if (var0 & 0x10) {
-        var1 = 3;
-    } else if (var0 & 0x80000) {
-        var1 = 0x26;
+    int statusFlags = panel->statusFlags_28_;
+    int statusStringIndex = -1;
+    if (statusFlags & 1) {
+        statusStringIndex = 4;
+    } else if (statusFlags & 8) {
+        statusStringIndex = 2;
+    } else if (statusFlags & 0x10) {
+        statusStringIndex = 3;
+    } else if (statusFlags & 0x80000) {
+        statusStringIndex = 0x26;
     }
 #if !defined(jpn)
-    if (var1 < 0) {
+    if (statusStringIndex < 0) {
         goto end;
     }
     {
-        int var2 = ((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_4_))->GetString(var1));
-        if (var2 == 0) {
+        int statusString = ((int)((StringList*)((struct Struct_0201099c_3*)panel->pStringList_4_))->GetString(statusStringIndex));
+        if (statusString == 0) {
             goto end;
         }
-        char var3[0xc];
-        InitNoun_020e46c4(var3);
-        InitPartyMemberNoun_020e4bf4(var3, arg0->unknown_4c_);
-        void* var4 = GetMessageWindow_020421a0();
-        ClearMessageParams_02046380(var4);
-        *(void**)var4 = var3;
-        func_02046608(var4, 0xa, var2, (void*)arg1, 0x100, 0, 0);
+        char noun[0xc];
+        InitNoun_020e46c4(noun);
+        InitPartyMemberNoun_020e4bf4(noun, panel->memberIndex_4c_);
+        void* messageWindow = GetMessageWindow_020421a0();
+        ClearMessageParams_02046380(messageWindow);
+        *(void**)messageWindow = noun;
+        func_02046608(messageWindow, 0xa, statusString, (void*)statusText, 0x100, 0, 0);
     }
 end:
 #endif
-    return var1;
+    return statusStringIndex;
 }

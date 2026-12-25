@@ -5,7 +5,7 @@
 #endif
 
 extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" unsigned short func_ov017_021b8480(void* arg0);
+extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
 extern "C" void func_ov017_021cbf18(unsigned char arg0, unsigned short arg1);
 
 struct Struct_ov017_021cbf54 {
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021cbf54(int arg0, Struct_ov017_021cbf54_2* arg1,
 	Struct_ov017_021cbf54* var1 = (Struct_ov017_021cbf54*)func_ov017_021b8478(var0);
 	if (var1->unknown_8_ != arg1->unknown_6_) return;
 	if (arg1->unknown_4_ == 0) {
-		if (func_ov017_021b8480(var0) == 2) return;
+		if (GetBattleManagerState_ov017_021b8480(var0) == 2) return;
 		func_ov017_021cbf18(1, arg1->unknown_6_);
 	} else {
 		if (arg1->unknown_4_ == 1) {

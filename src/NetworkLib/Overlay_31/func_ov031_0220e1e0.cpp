@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" void func_ov031_0220db6c(void);
+extern "C" void ResetAccessPointWireless_ov031_0220db6c(void);
 extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int);
 
 struct Struct_ov031_0220e1e0 { short unknown_0_; unsigned short unknown_2_; };
@@ -14,7 +14,7 @@ extern "C" ARM void func_ov031_0220e1e0(struct Struct_ov031_0220e1e0 *arg0) {
             ReportAccessPointRequestResult_ov031_0220d984(0, 0, 0, 0x783);
             break;
         case 1:
-            func_ov031_0220db6c();
+            ResetAccessPointWireless_ov031_0220db6c();
             break;
         case 2:
         case 3:

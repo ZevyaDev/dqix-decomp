@@ -29,12 +29,12 @@ extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
 extern "C" void func_020808c8(void*, int, short*, short*);
 extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
 extern "C" void ShowPartyPlanningPageNumber_ov003_0215f5e8(void* menuLayout, int pageIndex, int itemCount);
-extern "C" void func_ov003_02160c58(void* arg0, short* arg1, short* arg2);
+extern "C" void GetPattyMemberLimit_ov003_02160c58(void* pattyMenu, short* outPattyMemberLimit, short* outFreeSlotCount);
 extern "C" void SetMenuLayoutWindowTransparent_02081198(struct MenuLayout_02081198* menuLayout, int windowId, int isTransparent);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void func_ov003_02160678(void* arg0);
-extern "C" void func_ov003_02160794(void* arg0);
+extern "C" void SetNameTextSizes_ov003_02160794(void* pattyMenu);
 
 struct Struct_ov003_02165c9c {
     signed char id_0_0_ : 6;
@@ -238,7 +238,7 @@ extern "C" ARM void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov
     }
 
     ShowPartyPlanningPageNumber_ov003_0215f5e8(menuLayout, pattyMenu->pageIndex_49f_, itemCount);
-    func_ov003_02160c58(pattyMenu, &pattyMemberLimit, &recruitableCount);
+    GetPattyMemberLimit_ov003_02160c58(pattyMenu, &pattyMemberLimit, &recruitableCount);
     party = inline_ov003_02165c9c();
     recruitableCount = recruitableCount - (party->memberCount_f7c_ - 1);
     SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, 0x23, recruitableCount);
@@ -252,5 +252,5 @@ extern "C" ARM void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov
         OpenMenuLayoutWindow_020813ec(menuLayout, windowId);
     }
     func_ov003_02160678(pattyMenu);
-    func_ov003_02160794(pattyMenu);
+    SetNameTextSizes_ov003_02160794(pattyMenu);
 }

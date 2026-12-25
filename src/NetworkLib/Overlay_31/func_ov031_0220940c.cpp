@@ -19,12 +19,12 @@ struct Struct_ov031_0220940c_3 {
 struct Struct_ov031_0220940c { unsigned char unknown_0_; unsigned char unknown_1_[2]; unsigned char unknown_3_; unsigned char unknown_4_; unsigned char unknown_5_[1]; };
 struct Struct_ov031_0220940c_2 { unsigned char unknown_0_[0x30]; unsigned char unknown_30_[0x14]; };
 extern "C" int func_ov031_022093f4(void*, void*, int);
-extern "C" void func_ov031_0220afe0(void*);
-extern "C" void func_ov031_0220b0e0(void*, void*);
+extern "C" void InitMD5Hash_ov031_0220afe0(void*);
+extern "C" void FinishMD5Hash_ov031_0220b0e0(void*, void*);
 extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
-extern "C" void func_ov031_0220b9ac(void*, void*);
+extern "C" void FinishSHA1Hash_ov031_0220b9ac(void*, void*);
 extern "C" void func_ov031_022093d0(unsigned char*);
-extern "C" void func_ov031_0220b028(void*, const void*, unsigned int);
+extern "C" void UpdateMD5Hash_ov031_0220b028(void*, const void*, unsigned int);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, const void*, unsigned int);
 
 // USA: func_ov031_0220940c
@@ -37,20 +37,20 @@ extern "C" ARM int func_ov031_0220940c(Struct_ov031_0220940c_3* arg0, Struct_ov0
         var0 -= 0x10;
         arg1->unknown_3_ = var0 >> 8;
         arg1->unknown_4_ = var0;
-        func_ov031_0220afe0(arg0->unknown_3fc_);
-        func_ov031_0220b028(arg0->unknown_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
+        InitMD5Hash_ov031_0220afe0(arg0->unknown_3fc_);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
         VectorizedMemset(var1.unknown_0_, 0x36, 0x30);
-        func_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_0_, 0x30);
-        func_ov031_0220b028(arg0->unknown_3fc_, arg0->unknown_2e4_, 8);
-        func_ov031_0220b028(arg0->unknown_3fc_, arg1, 1);
-        func_ov031_0220b028(arg0->unknown_3fc_, &arg1->unknown_3_, var0 + 2);
-        func_ov031_0220b0e0(arg0->unknown_3fc_, var1.unknown_30_);
-        func_ov031_0220afe0(arg0->unknown_3fc_);
-        func_ov031_0220b028(arg0->unknown_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_0_, 0x30);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->unknown_2e4_, 8);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg1, 1);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, &arg1->unknown_3_, var0 + 2);
+        FinishMD5Hash_ov031_0220b0e0(arg0->unknown_3fc_, var1.unknown_30_);
+        InitMD5Hash_ov031_0220afe0(arg0->unknown_3fc_);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->pReadMACSecret_1d4_, 0x10);
         VectorizedMemset(var1.unknown_0_, 0x5c, 0x30);
-        func_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_0_, 0x30);
-        func_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_30_, 0x10);
-        func_ov031_0220b0e0(arg0->unknown_3fc_, var1.unknown_30_);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_0_, 0x30);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, var1.unknown_30_, 0x10);
+        FinishMD5Hash_ov031_0220b0e0(arg0->unknown_3fc_, var1.unknown_30_);
         var2 = 0x10;
         break;
     case 5:
@@ -64,13 +64,13 @@ extern "C" ARM int func_ov031_0220940c(Struct_ov031_0220940c_3* arg0, Struct_ov0
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->unknown_2e4_, 8);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg1, 1);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, &arg1->unknown_3_, var0 + 2);
-        func_ov031_0220b9ac(arg0->unknown_348_, var1.unknown_30_);
+        FinishSHA1Hash_ov031_0220b9ac(arg0->unknown_348_, var1.unknown_30_);
         InitSHA1Hash_ov031_0220b8a0(arg0->unknown_348_);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->pReadMACSecret_1d4_, 0x14);
         VectorizedMemset(var1.unknown_0_, 0x5c, 0x28);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var1.unknown_0_, 0x28);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var1.unknown_30_, 0x14);
-        func_ov031_0220b9ac(arg0->unknown_348_, var1.unknown_30_);
+        FinishSHA1Hash_ov031_0220b9ac(arg0->unknown_348_, var1.unknown_30_);
         var2 = 0x14;
         break;
     }

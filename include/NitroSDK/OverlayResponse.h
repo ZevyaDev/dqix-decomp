@@ -4,8 +4,8 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0221d7e0 {
-    unsigned char unknown_0_[6];
-    unsigned short unknown_6_;
+    unsigned char macAddress_0_[6];
+    unsigned short sequenceNumber_6_;
 };
 
 struct Struct_ov031_0221d3b0 {
@@ -47,7 +47,7 @@ struct Struct_ov031_0221d3b0_3 {
 
 extern "C" {
 unsigned short SwapBytes16_ov031_0221e638(unsigned short);
-int func_ov031_0221d7e0(Struct_ov031_0221d7e0*, Struct_ov031_0221d7e0*);
+int DecryptAndCheckAOSSReplyId_ov031_0221d7e0(Struct_ov031_0221d7e0*, Struct_ov031_0221d7e0*);
 int func_ov031_0221d450(int, Struct_ov031_0221d3b0_2*, int*, Struct_ov031_0221d3b0_3*);
 int func_ov031_0221d52c(int, Struct_ov031_0221d3b0_2*, int*, Struct_ov031_0221d3b0_3*);
 int func_ov031_0221d604(int, Struct_ov031_0221d3b0_2*, int*, Struct_ov031_0221d3b0_3*);

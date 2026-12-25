@@ -27,7 +27,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wire
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void UpdateFieldPartyMember_02037d88(GameObject* partyMember);
 extern "C" void MoveFieldPartyMember_ov017_0218e210(int objectIndex, int isCollisionEnabled);
-extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(struct Struct_ov017_0218e674* eventTask);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int milliseconds);
 extern "C" int GetFollowedObjectIndex_02039860(void* object);
 extern "C" int GetFollowLineIndex_02039874(void* object);
@@ -56,7 +56,7 @@ extern "C" ARM void MoveFieldPartyMembers_ov017_0218e674(unsigned char* gameReso
         TestFlags00((GameResources*)gameResources, 0x2000) != 0) {
         isCollisionEnabled = 0;
     }
-    if (func_ov017_021bd3a4(*(struct Struct_ov017_0218e674**)(gameResources + 0x3000 + Enum_ov017_0218e674_1844)) != 0) {
+    if (IsEventTaskActive_ov017_021bd3a4(*(struct Struct_ov017_0218e674**)(gameResources + 0x3000 + Enum_ov017_0218e674_1844)) != 0) {
         isCollisionEnabled = 0;
     }
     int hasExtraSleeps = 0;

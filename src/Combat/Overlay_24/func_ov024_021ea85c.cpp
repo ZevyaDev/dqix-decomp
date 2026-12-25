@@ -44,7 +44,7 @@ extern "C" void ClearEvasionBuff_02087ff0(void* stats);
 void ApplyCombatantBuffs(int unused, int combatantId);
 
 struct Struct_ov024_021ddc80_5;
-extern "C" void* func_ov024_021e8cfc(struct Struct_ov024_021ddc80_5* arg0, void* arg1, int arg2, int arg3);
+extern "C" void* AddTensionLostResult_ov024_021e8cfc(struct Struct_ov024_021ddc80_5* actionRunner, void* combatant, int flagIndex, int addRemovedMessage);
 
 struct ActionRunner_ov024_021e2bd0;
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(struct ActionRunner_ov024_021e2bd0* actionRunner, int messageId);
@@ -95,9 +95,9 @@ extern "C" ARM void* RemoveMagicalEffects_ov024_021ea85c(struct Struct_ov024_021
 	ApplyCombatantBuffs((int)actionRunner->pBattle_10_, targetIndex);
 	void* result = 0;
 	if (hadTension) {
-		result = func_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)actionRunner, target, 0, addRemovedMessage);
+		result = AddTensionLostResult_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)actionRunner, target, 0, addRemovedMessage);
 	} else if (hadSuperHighTension && !HasSuperHighTension_ov024_021dd260((struct Struct_ov024_021dd028_5*)target)) {
-		result = func_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)actionRunner, target, 8, addRemovedMessage);
+		result = AddTensionLostResult_ov024_021e8cfc((struct Struct_ov024_021ddc80_5*)actionRunner, target, 8, addRemovedMessage);
 	}
 	if (addRemovedMessage != 0 && result == 0) {
 		void* extraResult = AddExtraTargetResult_ov024_021e8ca0((struct ActionRunner_ov024_021e2bd0*)actionRunner, 0xf1);

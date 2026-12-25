@@ -25,8 +25,8 @@ extern "C" void* FindMenuObject_ov004_0215e47c(void*, int);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" short func_ov023_021f6f10(void*);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
-extern "C" void* func_ov004_0215e4c0(void*, int);
-extern "C" void func_ov023_021f8960(char*, short, unsigned short);
+extern "C" void* FindMenuWindow_ov004_0215e4c0(void*, int);
+extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char*, short, unsigned short);
 extern "C" struct Struct_ov004_0215e5fc_5* FindItemData_020dedd0(struct Struct_ov002_02157634_5*, int);
 extern "C" void UnequipCategory_02083738(void*, int);
 extern "C" void SetEquipment_0208358c(void*, void*, int);
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
             itemLabel->inline_ov004_0215e5fc_55(0xf);
         }
     }
-    RedrawMenuWindow_ov023_021f809c(func_ov004_0215e4c0(menu, 4), menu);
+    RedrawMenuWindow_ov023_021f809c(FindMenuWindow_ov004_0215e4c0(menu, 4), menu);
 }
 #else
 // USA: UpdateAttributesEquipment_ov004_0215e5fc
@@ -321,8 +321,8 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
             }
         }
     }
-    Struct_ov004_0215e5fc_2* window = (Struct_ov004_0215e5fc_2*)func_ov004_0215e4c0(menu, 4);
-    func_ov023_021f8960((char*)window, 0, 0xffff);
+    Struct_ov004_0215e5fc_2* window = (Struct_ov004_0215e5fc_2*)FindMenuWindow_ov004_0215e4c0(menu, 4);
+    SetMenuWindowTextSpacing_ov023_021f8960((char*)window, 0, 0xffff);
     RedrawMenuWindow_ov023_021f809c(window, menu);
 }
 #endif

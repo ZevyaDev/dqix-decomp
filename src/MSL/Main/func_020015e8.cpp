@@ -4,7 +4,7 @@ struct Mutex;
 int TryLockMutex(Mutex*);
 void LockMutex(Mutex*);
 void UnlockMutex(Mutex*);
-extern "C" void func_02001878(int arg0);
+extern "C" void FlushStream_02001878(int stream);
 extern "C" void func_0200f368();
 
 struct Struct_020015e8 {
@@ -62,6 +62,6 @@ extern "C" ARM void func_020015e8() {
         gExitState_020f2e60.unknown_0_ = 0;
     }
 
-    func_02001878(0);
+    FlushStream_02001878(0);
     func_0200f368();
 }

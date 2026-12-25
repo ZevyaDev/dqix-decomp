@@ -10,7 +10,7 @@
 #define func_02012da4 func_02012b6c
 #endif
 
-extern "C" void func_ov015_0218f0c4(void* arg0);
+extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(void* model);
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern AllocatorUnion gMainHeap_02114e20;
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov015_02191af0(Struct_ov015_02191af0_2* arg0, int arg1)
         var3 = var3->unknown_4_;
         var1++;
     }
-    func_ov015_0218f0c4(var0->unknown_0_);
+    FreeViewerModelBuffers_ov015_0218f0c4(var0->unknown_0_);
     func_02012da4(&gMainHeap_02114e20, var0->unknown_0_);
     func_02012da4(&gMainHeap_02114e20, var0);
     if (var2 != 0) {

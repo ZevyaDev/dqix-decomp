@@ -30,8 +30,8 @@ struct Struct_ov031_0223db7c_4 {
 };
 
 extern Struct_ov031_0223db7c_4* gOBJCharacterAllocators_ov031_02290d64;
-extern "C" void* func_ov031_0223bfa0(void*);
-extern "C" void func_ov031_0223d8d8(void*, void*);
+extern "C" void* PopPointerFromStack_ov031_0223bfa0(void*);
+extern "C" void InsertListNodeBefore_ov031_0223d8d8(void*, void*);
 extern "C" void func_020c9be0();
 
 static inline Struct_ov031_0223db7c_3* inline_ov031_0223db7c(int arg0) {
@@ -42,7 +42,7 @@ static inline Struct_ov031_0223db7c_3* inline_ov031_0223db7c(int arg0) {
 
 // USA: func_ov031_0223db7c
 extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2, int* arg3) {
-    Struct_ov031_0223db7c_2* var0 = static_cast<Struct_ov031_0223db7c_2*>(func_ov031_0223bfa0(inline_ov031_0223db7c(arg0)->unknown_19c_));
+    Struct_ov031_0223db7c_2* var0 = static_cast<Struct_ov031_0223db7c_2*>(PopPointerFromStack_ov031_0223bfa0(inline_ov031_0223db7c(arg0)->unknown_19c_));
     Struct_ov031_0223db7c_2* var1;
     Struct_ov031_0223db7c_2* var2;
     unsigned long var3;
@@ -58,7 +58,7 @@ extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2,
                 var4 = var1->unknown_8_ + var1->unknown_a_;
                 if (var4 + var5 <= var2->unknown_8_) {
                     var0->unknown_8_ = var4;
-                    func_ov031_0223d8d8(var2, var0);
+                    InsertListNodeBefore_ov031_0223d8d8(var2, var0);
                     break;
                 }
                 var1 = var2;
@@ -75,7 +75,7 @@ extern "C" ARM void* func_ov031_0223db7c(int arg0, int arg1, unsigned char arg2,
                 var4 = var1->unknown_8_ - var5;
                 if (var4 >= var2->unknown_8_ + var2->unknown_a_) {
                     var0->unknown_8_ = var4;
-                    func_ov031_0223d8d8(var1, var0);
+                    InsertListNodeBefore_ov031_0223d8d8(var1, var0);
                     break;
                 }
                 var1 = var2;

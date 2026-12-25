@@ -17,7 +17,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" unsigned int LoadFileToScratchSpace_ov001_0215a750(const char* path, void** outFile);
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
-extern "C" void func_ov001_02162678(int arg0, int arg1, int arg2, int arg3);
+extern "C" void SetBG3Control_ov001_02162678(int screenSize, int colorMode, int screenBase, int characterBase);
 extern "C" void SetSubBGMode_020c3984(unsigned int bgMode);
 extern "C" void func_ov001_021628d4(int arg0, int arg1, int arg2, int arg3);
 struct BGLayer_02020cb8;
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov001_021626e4(void* arg0) {
 
     DISPCNT = (DISPCNT & ~0x1f00) | 0x800;
     if (var11 == 0) {
-        func_ov001_02162678(0, 0, 1, 1);
+        SetBG3Control_ov001_02162678(0, 0, 1, 1);
     } else {
         DisableSubBGVRAMBanks();
         SetSubBGMode_020c3984(0);

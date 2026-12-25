@@ -3,7 +3,7 @@
 
 struct Struct_ov031_02206ce8 { char unknown_0_[0x70]; short unknown_70_; char unknown_72_[0xa]; Struct_ov031_02206ce8* unknown_7c_; };
 
-extern "C" void func_ov031_02206900(void* arg0);
+extern "C" void StartSocketClose_ov031_02206900(void* socket);
 extern void* data_ov031_0224e1cc;
 extern Struct_ov031_02206ce8* gSocketList_ov031_0224e22c;
 extern void* data_ov031_0224e230;
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov031_02206ce8(void* arg0) {
 		}
 		SetIRQInterruptState(var1);
 		if (var0 == 0) break;
-		func_ov031_02206900(var0);
+		StartSocketClose_ov031_02206900(var0);
 	}
 	if (gSocketList_ov031_0224e22c != 0) {
 		if (gSocketList_ov031_0224e22c != data_ov031_0224e1cc) goto FAIL;

@@ -5,13 +5,13 @@ struct Struct_ov031_022098d8 {
     char unknown_0_[0x1d4];
     void* pReadMACSecret_1d4_;
     char unknown_1d8_[0x10c];
-    char unknown_2e4_[8];
+    char readSequenceNumber_2e4_[8];
     char unknown_2ec_[0x168];
-    unsigned char unknown_454_;
-    unsigned char unknown_455_;
-    unsigned char unknown_456_;
+    unsigned char isServer_454_;
+    unsigned char sslState_455_;
+    unsigned char hasApplicationData_456_;
     char unknown_457_[0x155];
-    unsigned char unknown_5ac_;
+    unsigned char hasCertificateRequest_5ac_;
     char unknown_5ad_[0x277];
     unsigned char* pRecordBuffer_824_;
     unsigned int recordLength_828_;
@@ -23,89 +23,89 @@ extern "C" void func_ov031_0220911c(Struct_ov031_022098d8*, unsigned char*);
 extern "C" void func_ov031_02208940(Struct_ov031_022098d8*, unsigned char*);
 extern "C" void func_ov031_0220871c(Struct_ov031_022098d8*, unsigned char*);
 extern "C" void func_ov031_02209310(Struct_ov031_022098d8*, unsigned char*);
-extern "C" void func_ov031_022098ac(void*, int, int);
+extern "C" void UpdateHandshakeHashes_ov031_022098ac(void*, int, int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(unsigned char*);
 
-// USA: func_ov031_022098d8
-extern "C" ARM void func_ov031_022098d8(Struct_ov031_022098d8* arg0, unsigned char* arg1) {
-    unsigned char var0 = arg0->unknown_455_;
-    if (var0 == 9) {
-        gIPStackFreeFunction_ov031_0224c9c0(arg1);
+// USA: ProcessSSLRecord_ov031_022098d8
+extern "C" ARM void ProcessSSLRecord_ov031_022098d8(Struct_ov031_022098d8* sslConnection, unsigned char* record) {
+    unsigned char sslState = sslConnection->sslState_455_;
+    if (sslState == 9) {
+        gIPStackFreeFunction_ov031_0224c9c0(record);
         return;
     }
-    unsigned char* var1;
-    unsigned int var2 = (arg1[3] << 8) + arg1[4] + 5;
-    unsigned int var3 = arg1[0];
-    if ((((unsigned char)(var0 + 0xf9) <= 1) && var3 != 21) || (var3 == 21 && var2 > 7)) {
-        var2 = func_ov031_0220940c(arg0, arg1);
-        var0 = arg0->unknown_455_;
-        if (var0 == 9) {
-            gIPStackFreeFunction_ov031_0224c9c0(arg1);
+    unsigned char* message;
+    unsigned int remainingLength = (record[3] << 8) + record[4] + 5;
+    unsigned int contentType = record[0];
+    if ((((unsigned char)(sslState + 0xf9) <= 1) && contentType != 21) || (contentType == 21 && remainingLength > 7)) {
+        remainingLength = func_ov031_0220940c(sslConnection, record);
+        sslState = sslConnection->sslState_455_;
+        if (sslState == 9) {
+            gIPStackFreeFunction_ov031_0224c9c0(record);
             return;
         }
     }
-    var1 = arg1 + 5;
-    var2 -= 5;
-    switch (var3) {
+    message = record + 5;
+    remainingLength -= 5;
+    switch (contentType) {
     case 20:
-        if (!arg0->pReadMACSecret_1d4_) arg0->unknown_455_ = 9;
+        if (!sslConnection->pReadMACSecret_1d4_) sslConnection->sslState_455_ = 9;
         else {
-            VectorizedMemset(arg0->unknown_2e4_, 0, 8);
-            arg0->unknown_455_ = 7;
+            VectorizedMemset(sslConnection->readSequenceNumber_2e4_, 0, 8);
+            sslConnection->sslState_455_ = 7;
         }
         break;
     case 21:
-        if (var1[0] == 2) arg0->unknown_455_ = 9;
+        if (message[0] == 2) sslConnection->sslState_455_ = 9;
         break;
     case 22:
         do {
-            int var4 = var1[0];
-            unsigned int var5 = var1[2] << 8;
-            unsigned int var6 = (var1[1] << 16) + var5 + var1[3];
-            var1 += 4;
-            switch (var4) {
+            int messageType = message[0];
+            unsigned int lengthMiddleByte = message[2] << 8;
+            unsigned int messageLength = (message[1] << 16) + lengthMiddleByte + message[3];
+            message += 4;
+            switch (messageType) {
             case 1:
-                if (arg0->unknown_454_ && var0 == 0) func_ov031_02208b78(arg0, var1);
+                if (sslConnection->isServer_454_ && sslState == 0) func_ov031_02208b78(sslConnection, message);
                 break;
             case 16:
-                func_ov031_0220911c(arg0, var1);
+                func_ov031_0220911c(sslConnection, message);
                 break;
             case 2:
-                func_ov031_02208940(arg0, var1);
+                func_ov031_02208940(sslConnection, message);
                 break;
             case 11:
-                func_ov031_0220871c(arg0, var1);
-                arg0->unknown_5ac_ = 0;
+                func_ov031_0220871c(sslConnection, message);
+                sslConnection->hasCertificateRequest_5ac_ = 0;
                 break;
             case 13:
-                arg0->unknown_5ac_ = 1;
+                sslConnection->hasCertificateRequest_5ac_ = 1;
                 break;
             case 14:
-                arg0->unknown_455_ = 4;
+                sslConnection->sslState_455_ = 4;
                 break;
             case 20:
-                func_ov031_02209310(arg0, var1);
+                func_ov031_02209310(sslConnection, message);
                 break;
             default:
-                arg0->unknown_455_ = 9;
+                sslConnection->sslState_455_ = 9;
                 break;
             }
-            func_ov031_022098ac(arg0, (int)(var1 - 4), var6 + 4);
-            var1 += var6;
-            var2 -= var6 + 4;
-            if (!var2) break;
-            var0 = arg0->unknown_455_;
-        } while (var0 != 9);
+            UpdateHandshakeHashes_ov031_022098ac(sslConnection, (int)(message - 4), messageLength + 4);
+            message += messageLength;
+            remainingLength -= messageLength + 4;
+            if (!remainingLength) break;
+            sslState = sslConnection->sslState_455_;
+        } while (sslState != 9);
         break;
     case 23:
-        arg0->pRecordBuffer_824_ = arg1;
-        arg0->recordOffset_82c_ = 5;
-        arg0->recordLength_828_ = var2 + 5;
-        arg0->unknown_456_ = 1;
+        sslConnection->pRecordBuffer_824_ = record;
+        sslConnection->recordOffset_82c_ = 5;
+        sslConnection->recordLength_828_ = remainingLength + 5;
+        sslConnection->hasApplicationData_456_ = 1;
         return;
     default:
-        arg0->unknown_455_ = 9;
+        sslConnection->sslState_455_ = 9;
         break;
     }
-    gIPStackFreeFunction_ov031_0224c9c0(arg1);
+    gIPStackFreeFunction_ov031_0224c9c0(record);
 }

@@ -78,7 +78,7 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void DrawLayoutElements_ov023_021e257c(Struct_ov023_021e0f44* layout);
 extern "C" void SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
-extern "C" unsigned int func_ov023_021ddc98(Struct_ov023_021e0f44_2* arg0, unsigned int arg1, unsigned short arg2, int arg3);
+extern "C" unsigned int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(Struct_ov023_021e0f44_2* textWindow, unsigned int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 
 #define SHOW_ELEMENT(layout, id)                                         \
     {                                                                    \
@@ -148,5 +148,5 @@ extern "C" ARM void DrawItemInfoPanelMonsters_ov023_021e0f44(Struct_ov023_021e0f
         SetLayoutGroupPosition_ov023_021db544(&panel->layout_cc_, (void*)0xe, groupX, groupY);
         HIDE_ELEMENT(&panel->layout_cc_, 0xe);
     }
-    panel->characterDataOffset_75c_ += func_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.paletteIndex_c_, 0);
+    panel->characterDataOffset_75c_ += LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.paletteIndex_c_, 0);
 }

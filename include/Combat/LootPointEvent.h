@@ -14,6 +14,6 @@ union Struct_0208ec78 {
 };
 
 
-extern "C" void func_ov017_021d38f8(unsigned char arg0, signed char arg1,
-                               unsigned char arg2, unsigned char arg3,
-                               const Struct_0208ec78* arg4);
+extern "C" void SendFieldItemSpotAction_ov017_021d38f8(unsigned char spotAction, signed char takerObjectIndex,
+                               unsigned char itemMask, unsigned char spotIndex,
+                               const Struct_0208ec78* itemSpot);

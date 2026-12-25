@@ -100,7 +100,7 @@ struct KrakPotMenu_ov006_02157a60 {
 };
 
 struct Struct_ov006_02160030 {
-    int unknown_0_[9];
+    int itemCategories_0_[9];
 };
 
 extern "C" short* func_ov006_0215919c(void* arg0);
@@ -108,18 +108,18 @@ extern "C" void func_ov006_02155710(Struct_ov006_02154614* arg0, short arg1, sig
 
 extern "C" const Struct_ov006_02160030 data_ov006_02160030;
 
-// USA: func_ov006_0215f740
-extern "C" ARM void func_ov006_0215f740(KrakPotMenu_ov006_02157a60* arg0) {
-    short* var0 = func_ov006_0215919c(arg0);
-    if (var0 == 0)
+// USA: ShowCursorIngredientInfo_ov006_0215f740
+extern "C" ARM void ShowCursorIngredientInfo_ov006_0215f740(KrakPotMenu_ov006_02157a60* menu) {
+    short* itemIds = func_ov006_0215919c(menu);
+    if (itemIds == 0)
         return;
-    unsigned short var1 = (unsigned short)(arg0->page_388_ * 8);
-    var1 += arg0->unknown_364_ - 0x64;
-    Struct_ov006_02160030 var2 = data_ov006_02160030;
-    short var3 = arg0->categoryTextId_362_ - 0x5b;
-    if (var3 < 0)
-        var3 = 0;
-    if (var3 > 8)
-        var3 = 8;
-    func_ov006_02155710(*(Struct_ov006_02154614**)((char*)arg0 + LOW_REGION(8, 0x10)), var0[var1], var2.unknown_0_[var3]);
+    unsigned short entryIndex = (unsigned short)(menu->page_388_ * 8);
+    entryIndex += menu->unknown_364_ - 0x64;
+    Struct_ov006_02160030 itemCategoryTable = data_ov006_02160030;
+    short categoryIndex = menu->categoryTextId_362_ - 0x5b;
+    if (categoryIndex < 0)
+        categoryIndex = 0;
+    if (categoryIndex > 8)
+        categoryIndex = 8;
+    func_ov006_02155710(*(Struct_ov006_02154614**)((char*)menu + LOW_REGION(8, 0x10)), itemIds[entryIndex], itemCategoryTable.itemCategories_0_[categoryIndex]);
 }

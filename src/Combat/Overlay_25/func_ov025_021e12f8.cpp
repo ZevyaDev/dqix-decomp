@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov025_021e120c {
-    unsigned char unknown_0_[6];
+    unsigned char adjacentCells_0_[6];
 };
 
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e120c* outAdjacentCells, const int* cell);
@@ -16,37 +16,37 @@ static inline void inline_ov025_021e120c_2(unsigned char* arg0, unsigned int arg
     }
 }
 
-// USA: func_ov025_021e12f8
-extern "C" ARM void func_ov025_021e12f8(unsigned char* arg0, int arg1, unsigned char arg2, unsigned char arg3, unsigned char arg4, unsigned char arg5) {
-    if (arg3 == arg5) {
+// USA: MarkSurroundingCells_ov025_021e12f8
+extern "C" ARM void MarkSurroundingCells_ov025_021e12f8(unsigned char* cellMap, int cell, unsigned char cellMark, unsigned char ringCount, unsigned char firstRing, unsigned char currentRing) {
+    if (ringCount == currentRing) {
         return;
     }
-    if (arg4 != 0) {
-        arg4--;
+    if (firstRing != 0) {
+        firstRing--;
     }
-    if (arg4 == 0) {
-        arg5++;
+    if (firstRing == 0) {
+        currentRing++;
     }
-    Struct_ov025_021e120c var0;
-    Struct_ov025_021e120c var1;
-    int var2;
-    var2 = arg1;
-    GetAdjacentCells_ov000_0216f82c(&var1, &var2);
-    var0 = var1;
-    for (int var3 = 0; var3 < 6; var3++) {
-        unsigned char var4 = var0.unknown_0_[var3];
-        if (var4 >= 0x51) {
+    Struct_ov025_021e120c adjacentCells;
+    Struct_ov025_021e120c outAdjacentCells;
+    int centerCell;
+    centerCell = cell;
+    GetAdjacentCells_ov000_0216f82c(&outAdjacentCells, &centerCell);
+    adjacentCells = outAdjacentCells;
+    for (int i = 0; i < 6; i++) {
+        unsigned char adjacentCell = adjacentCells.adjacentCells_0_[i];
+        if (adjacentCell >= 0x51) {
             continue;
         }
-        if (arg4 == 0 && inline_ov025_021e120c(arg0, var4)) {
+        if (firstRing == 0 && inline_ov025_021e120c(cellMap, adjacentCell)) {
             continue;
         }
-        if (arg5 < arg3) {
-            func_ov025_021e12f8(arg0, var4, arg2, arg3, arg4, arg5);
+        if (currentRing < ringCount) {
+            MarkSurroundingCells_ov025_021e12f8(cellMap, adjacentCell, cellMark, ringCount, firstRing, currentRing);
         }
-        if (arg4 != 0) {
+        if (firstRing != 0) {
             continue;
         }
-        inline_ov025_021e120c_2(arg0, var4, arg2);
+        inline_ov025_021e120c_2(cellMap, adjacentCell, cellMark);
     }
 }

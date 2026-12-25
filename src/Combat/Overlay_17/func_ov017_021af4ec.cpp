@@ -21,7 +21,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" void* func_0202ae18(void);
 extern "C" void* func_0202ae24(void);
 extern "C" void StopLocalWireless_0202b0f4(void* wireless);
-extern "C" void func_ov017_02195748(unsigned char* arg0);
+extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" void func_ov017_02192594(unsigned char* arg0);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 struct Struct_0205e854;
@@ -53,7 +53,7 @@ extern "C" ARM unsigned char EndHostConnectionAfterErrorNotice_ov017_021af4ec(St
 		task->joinResult_f_ = 0;
 		SetFlags00((GameResources*)gameResources, 2);
 		StopLocalWireless_0202b0f4(wireless);
-		func_ov017_02195748((unsigned char*)gameResources);
+		ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
 		func_ov017_02192594((unsigned char*)gameResources);
 		StopNoticeQueue_020939fc((unsigned char*)noticeQueue);
 		func_0205e854(packetQueue);

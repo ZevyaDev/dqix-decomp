@@ -47,7 +47,7 @@ extern "C" unsigned int func_ov016_0218e750(void* arg0);
 extern "C" int func_ov016_0218e6c0(void* arg0);
 extern "C" void func_ov016_0218e6e4(void* arg0);
 extern "C" int func_ov016_0218e708(void* arg0, void* arg1, int arg2, int arg3);
-extern "C" int func_ov016_0218e72c(void* arg0);
+extern "C" int SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
 extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
 extern "C" void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer, char* text, unsigned short color, int x, int y, unsigned char isCentered, int isOutlined, int visibleCharacterCount);
@@ -225,8 +225,8 @@ extern "C" ARM void func_ov016_0218d0d4(void* arg0, void* arg1, int arg2) {
 #endif
         gIsTwoScreenMovieFramePresented_ov016_0219d174 = 0;
     } else {
-        func_ov016_0218e72c(arg0);
-        func_ov016_0218e72c(arg1);
+        SkipMovieFrame_ov016_0218e72c(arg0);
+        SkipMovieFrame_ov016_0218e72c(arg1);
 #if defined(jpn)
         gTwoScreenMovieBufferIndex_ov016_0219d148 ^= 1;
 #endif
@@ -476,8 +476,8 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 				int queuedBlockCount = (int)(data_ov016_0219d178 - data_ov016_0219d188);
 				if (gIsTwoScreenMovieSuspended_ov016_0219d158 != 0 ||
 					(queuedBlockCount <= (blocksPerFrame + 1) * 3 && isFrameSkipped == 0 && func_ov016_0218e660(topScreenDecoder) != 0)) {
-					func_ov016_0218e72c(topScreenDecoder);
-					func_ov016_0218e72c(bottomScreenDecoder);
+					SkipMovieFrame_ov016_0218e72c(topScreenDecoder);
+					SkipMovieFrame_ov016_0218e72c(bottomScreenDecoder);
 					isFrameSkipped = 1;
 				} else {
 #if defined(jpn)

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_02082828;
-extern "C" void func_02082d38(struct Struct_02082828* arg0, struct Struct_02082828* arg1);
+extern "C" void CopyAttributeSusceptibilities_02082d38(struct Struct_02082828* destination, struct Struct_02082828* source);
 
 extern "C" void InitModifiableCombatStats_020891cc(void* stats, void* arg1, void* arg2);
 
@@ -20,7 +20,7 @@ extern "C" ARM void func_0208936c(char* arg0, char* arg1, char* arg2) {
     *(unsigned short*)(arg0 + 0x2) = *(unsigned short*)(arg1 + 0x6);
     *(unsigned short*)(arg0 + 0x4) = *(unsigned short*)(arg2 + 0x30);
     *(unsigned short*)(arg0 + 0x6) = *(unsigned short*)(arg2 + 0x32);
-    func_02082d38((struct Struct_02082828*)(arg0 + 0x3e), (struct Struct_02082828*)(arg1 + 0x9));
+    CopyAttributeSusceptibilities_02082d38((struct Struct_02082828*)(arg0 + 0x3e), (struct Struct_02082828*)(arg1 + 0x9));
 
     *(unsigned char*)(arg0 + 0x24) = *(unsigned char*)(arg1 + 0x8);
 

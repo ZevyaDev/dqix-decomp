@@ -9,14 +9,14 @@ extern int gContentsKey_ov031_0224c754;
 
 extern "C" {
 	int func_ov031_0223fb48(const char* arg0);
-	int func_ov031_0223e454(void* arg0, const void* arg1, int arg2);
-	int func_ov031_02240074(void* arg0, void* arg1, void* arg2);
-	int func_ov031_0223ede0(void** arg0, void** arg1, void* arg2, void* arg3, int arg4, const char* arg5);
+	int EncodeBase64_ov031_0223e454(void* outText, const void* sourceBytes, int remainingLength);
+	int AddHTTPFormField_ov031_02240074(void* request, void* fieldKey, void* value);
+	int CreateDownloadRequest_ov031_0223ede0(void** outContext, void** outRequest, void* action, void* responseBuffer, int responseBufferSize, const char* optionalLogText);
 }
-struct Struct_ov031_0223f188 { int unknown_0_; };
-extern "C" int func_ov031_0223f188(Struct_ov031_0223f188* arg0, void* arg1);
+struct Struct_ov031_0223f188 { int requestId_0_; };
+extern "C" int StartDownloadRequest_ov031_0223f188(Struct_ov031_0223f188* context, void* request);
 struct Struct_ov031_0223edb4;
-extern "C" ARM void func_ov031_0223edb4(void* arg0, struct Struct_ov031_0223edb4* arg1);
+extern "C" ARM void DiscardDownloadRequest_ov031_0223edb4(void* context, struct Struct_ov031_0223edb4* request);
 extern "C" ARM int func_ov031_0223e438(int arg0);
 
 struct Struct_ov031_0223f528 {
@@ -60,15 +60,15 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 
 	Struct_ov031_0223f528* var3;
 	void* var4;
-	if (!func_ov031_0223ede0((void**)&var3, &var4, &gContentsActionValue_ov031_02249430, arg1, ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_, arg3)) {
+	if (!CreateDownloadRequest_ov031_0223ede0((void**)&var3, &var4, &gContentsActionValue_ov031_02249430, arg1, ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_, arg3)) {
 		data_ov031_02290dc0(var2);
 		return 0;
 	}
 
 	if (var1 > 0) {
-		int var5 = func_ov031_0223e454(var2, arg0, var0);
+		int var5 = EncodeBase64_ov031_0223e454(var2, arg0, var0);
 		((unsigned char*)var2)[var5] = 0;
-		if (!func_ov031_02240074(var4, &gContentsKey_ov031_0224c754, var2)) {
+		if (!AddHTTPFormField_ov031_02240074(var4, &gContentsKey_ov031_0224c754, var2)) {
 			goto cleanup;
 		}
 	}
@@ -76,14 +76,14 @@ extern "C" ARM int func_ov031_0223f528(const char* arg0, void* arg1, unsigned in
 	var3->unknown_4_ = 3;
 	var3->unknown_10_ = var2;
 	var3->unknown_14_ = ((Struct_ov031_0223f528_2*)arg0)->unknown_ac_;
-	if (func_ov031_0223f188((Struct_ov031_0223f188*)var3, var4)) {
+	if (StartDownloadRequest_ov031_0223f188((Struct_ov031_0223f188*)var3, var4)) {
 		return 1;
 	}
 	data_ov031_02290dc0(var2);
 	return 0;
 
 cleanup:
-	func_ov031_0223edb4(var3, (struct Struct_ov031_0223edb4*)var4);
+	DiscardDownloadRequest_ov031_0223edb4(var3, (struct Struct_ov031_0223edb4*)var4);
 	data_ov031_02290dc0(var2);
 	data_ov031_02290dbc = 1;
 	return 0;

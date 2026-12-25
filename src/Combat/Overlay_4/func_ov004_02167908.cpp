@@ -15,12 +15,12 @@ public:
     virtual int inline_ov004_02167908_26();
 };
 
-// USA: func_ov004_02167908
-extern "C" ARM int func_ov004_02167908(void* arg0, int arg1) {
-    Struct_ov004_02167908* var0 = (Struct_ov004_02167908*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var0) goto ret0;
-    if (func_ov024_021f6f10(var0) != 0x11) goto ret0;
-    return var0->inline_ov004_02167908_26();
+// USA: FindMenuItemTable_ov004_02167908
+extern "C" ARM int FindMenuItemTable_ov004_02167908(void* menu, int id) {
+    Struct_ov004_02167908* object = (Struct_ov004_02167908*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), id);
+    if (!object) goto ret0;
+    if (func_ov024_021f6f10(object) != 0x11) goto ret0;
+    return object->inline_ov004_02167908_26();
 ret0:
     return 0;
 }

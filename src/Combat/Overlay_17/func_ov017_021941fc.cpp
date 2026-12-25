@@ -222,7 +222,7 @@ extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
 extern "C" int fix32_Divide(int arg0, int arg1);
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" unsigned short GetConnectedConsoleMask_0202bc8c(struct LocalWireless_0202b2f0* wireless);
-extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(struct Struct_ov017_0218e674* eventTask);
 extern "C" int GetPartyLeaderObjectIndex_02039888(void* object);
 struct Vector3i;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
@@ -370,7 +370,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
                 func_0202c718(wireless, joinRequest[0]);
                 (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[0] = 1;
                 (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[1] = 0;
-                func_ov017_02195214((Struct_ov017_021941fc *) (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052) + 2),
+                CopyJoinRequest_ov017_02195214((Struct_ov017_021941fc *) (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052) + 2),
                     (Struct_ov017_021941fc *) joinRequest);
                 *(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_741) = 1;
             } else {
@@ -433,7 +433,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
                     unsigned char* joinTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2864);
                     ResetPlayerJoinTask_ov017_021af59c(joinTask);
                     joinTask[9] = (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[1];
-                    func_ov017_02195214((Struct_ov017_021941fc *) (joinTask + 0xc),
+                    CopyJoinRequest_ov017_02195214((Struct_ov017_021941fc *) (joinTask + 0xc),
                         (Struct_ov017_021941fc *) (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052) + 2));
                     PrependToQueue_020469f8((struct Queue_020469f8*)queue,
                         (struct QueueNode_020469f8_2*)joinTask);
@@ -509,7 +509,7 @@ dispatched:
                 ownRecord->memberObjectMask_2_1_ |= (1 << i);
             }
         }
-        if (func_ov017_021bd3a4(
+        if (IsEventTaskActive_ov017_021bd3a4(
                 *(struct Struct_ov017_0218e674**)(gameResources + 0x3000 + Enum_ov017_021941fc_1844)) != 0) {
             unsigned char* eventTaskBytes = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_1844);
             eventTaskBytes++;

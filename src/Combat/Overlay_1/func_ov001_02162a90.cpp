@@ -109,7 +109,7 @@ struct ScriptValue_ov001_0215f344 {
     ScriptValueData_ov017_021d60f4 value_4_;
 };
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(ScriptValue_ov001_0215f344*);
-extern "C" void func_ov001_02162678(int, int, int, int);
+extern "C" void SetBG3Control_ov001_02162678(int, int, int, int);
 extern "C" void func_ov001_0215e758(int, int, int, int, int);
 extern "C" void func_ov001_0215e78c(int, int, int, int, int);
 extern "C" void func_ov001_021628d4(int, int, int, int);
@@ -163,7 +163,7 @@ extern "C" ARM int func_ov001_02162a90(ScriptValue_ov001_0215f344* arg0) {
                 | (var20 << 8)
                 | (var19 << 2));
         }
-        func_ov001_02162678(var3.unknown1_0_.unknown_1_6_, var3.unknown1_0_.unknown_0_7_, var3.unknown1_0_.unknown_1_0_, var3.unknown1_0_.unknown_0_2_);
+        SetBG3Control_ov001_02162678(var3.unknown1_0_.unknown_1_6_, var3.unknown1_0_.unknown_0_7_, var3.unknown1_0_.unknown_1_0_, var3.unknown1_0_.unknown_0_2_);
         DISPCNT = (DISPCNT & ~0x1f00) | (data_ov001_021658b8.savedMainScreenLayers_4a0_ << 8);
     } else if (var8 == 1) {
         ReleaseSubBGVRAMBanks();

@@ -10,7 +10,7 @@ enum { Enum_020541a4_330 = 0x14a };
 
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(char* gameResources, int isSet, int combatantIndex, unsigned char flags);
 unsigned long long GetCurrentTimestamp(void);
-extern "C" void func_ov017_021ce014(int arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3);
+extern "C" void SendFieldActionEffect_ov017_021ce014(int actorObjectIndex, unsigned short effectKind, unsigned short effectValue, unsigned short memberIndexOrBits);
 
 struct Struct_020541a4 {
     unsigned char unknown_0_[4];
@@ -34,5 +34,5 @@ extern "C" ARM void func_020541a4(struct Struct_020541a4* arg0, unsigned char ar
     var0 = arg0->pPartyMemberData_150_;
     *(unsigned int*)(var0 + 0x480) = (unsigned int)var2;
     *(unsigned int*)(var0 + 0x484) = (unsigned int)(var2 >> 32);
-    func_ov017_021ce014(0, 1, 1, (unsigned short)arg0->objectIndex_4_);
+    SendFieldActionEffect_ov017_021ce014(0, 1, 1, (unsigned short)arg0->objectIndex_4_);
 }

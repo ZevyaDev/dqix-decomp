@@ -4,7 +4,7 @@ struct Struct_ov031_0224909a { unsigned short unknown_0_, unknown_2_, unknown_4_
 
 extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_0224909a*);
 extern "C" void func_ov031_02232ce8(void);
-extern "C" int func_ov031_0223d394(int);
+extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int);
 extern "C" void func_ov031_02232d64(int);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
@@ -34,19 +34,19 @@ extern "C" ARM void func_ov031_02232858(void) {
         SetButtonBarChoice_ov031_02222e20(0);
         return;
     }
-    if (func_ov031_0223d394(0x40)) {
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x40)) {
         func_ov031_02232d64(1);
         return;
     }
-    if (func_ov031_0223d394(0x80)) {
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x80)) {
         func_ov031_02232d64(3);
         return;
     }
-    if (func_ov031_0223d394(0x20)) {
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x20)) {
         func_ov031_02232d64(0);
         return;
     }
-    if (func_ov031_0223d394(0x10)) {
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x10)) {
         func_ov031_02232d64(2);
     }
 }

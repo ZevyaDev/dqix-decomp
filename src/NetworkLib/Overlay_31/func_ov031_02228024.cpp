@@ -3,7 +3,7 @@
 extern "C" void func_ov031_022280a0(void);
 extern "C" void ShowPageTitle_ov031_02223998(int titleIndex);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
-extern "C" void *func_ov031_022373b4(int);
+extern "C" void *LoadSubBG1Screen_ov031_022373b4(int);
 extern "C" void ShowCornerCursor_ov031_022237dc(unsigned short, unsigned short, unsigned short, unsigned short);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern unsigned char data_ov031_02290c50;
@@ -18,7 +18,7 @@ extern "C" ARM void func_ov031_02228024(void) {
     func_ov031_022280a0();
     ShowPageTitle_ov031_02223998(0);
     ShowSubScreenMessage_ov031_0222336c(0x2e, -1, 0);
-    func_ov031_022373b4(4);
+    LoadSubBG1Screen_ov031_022373b4(4);
 
     int var0 = data_ov031_02290c50 * 8;
     unsigned short var1 = *(unsigned short*)((char*)&gWifiSetupMenuCursorPositions_ov031_02248d9e + var0);

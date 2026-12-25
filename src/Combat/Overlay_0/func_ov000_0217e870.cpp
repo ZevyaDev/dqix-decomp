@@ -51,7 +51,7 @@ extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(Struct_ov004_021707e8*,
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(Struct_ov004_021707e8*, Struct_ov000_0217e870*, int, int, int, int);
 extern "C" void RefreshPartyMemberPanelCommandText_ov000_02170db0(Struct_ov000_0217e870*);
-extern "C" int func_ov000_0217c5f4(void*);
+extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(Struct_ov004_021707e8*, int, int);
 extern "C" void UpdateBattleMenuWindowText_ov000_02177038(Struct_ov004_021707e8*, Struct_ov000_0217e870*, int, int, int);
@@ -81,7 +81,7 @@ extern "C" ARM void UpdateCoOpDeGraceTargetMenu_ov000_0217e870(Struct_ov004_0217
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(memberPanel);
             }
         }
-    } else if (func_ov000_0217c5f4(battleUI)) {
+    } else if (IsBattleMenuCancelPressed_ov000_0217c5f4(battleUI)) {
         battleUI->flags_1d72_ &= ~0x100;
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)battleUI->unknown_188_, 0);
         battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 0;

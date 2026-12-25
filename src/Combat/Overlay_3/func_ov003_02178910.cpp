@@ -54,7 +54,7 @@ extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_02
 extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" signed char GetBagItemCount_020a0b3c(struct ItemBag_0207cf30_3* bag, int itemId);
-extern "C" unsigned int func_ov003_02175898(char* arg0, void* arg1);
+extern "C" unsigned int GetShopItemPrice_ov003_02175898(char* shop, void* item);
 extern "C" int func_ov003_021758cc(char* arg0, int arg1);
 extern "C" void func_ov003_02175924(char* arg0);
 extern "C" int GetItemBuyPrice_020de194(void* item);
@@ -281,7 +281,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
 
         if (quantityDelta != 0) {
             int newQuantity = *(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)) + quantityDelta;
-            int unitPrice = func_ov003_02175898((char*)shop, *(void**)(shop + 8));
+            int unitPrice = GetShopItemPrice_ov003_02175898((char*)shop, *(void**)(shop + 8));
             unsigned int priceDivisor = (unitPrice == 0) ? 1 : unitPrice;
             int affordableCount = _u32_div_f(*(unsigned int*)((char*)party + 0xf6c), priceDivisor);
             struct ItemData_0201099c_9* item = *(struct ItemData_0201099c_9**)(shop + 8);

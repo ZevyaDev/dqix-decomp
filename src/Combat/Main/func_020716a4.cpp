@@ -16,8 +16,8 @@ struct Struct_0201c1c8 {
 extern "C" void* func_0205ec34(void);
 extern "C" void ClearFlagRange_0206dfe8(void* flagManager, int firstFlag, int flagCount);
 
-extern "C" void func_0206e080(char* arg0, int arg1);
-extern "C" void func_0206e0d0(char* arg0, int arg1);
+extern "C" void ClearStoryChapterFlags_0206e080(char* flagManager, int storyRecordIndex);
+extern "C" void ClearStoryStepFlags_0206e0d0(char* flagManager, int storyRecordIndex);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 
 extern "C" void SetStoryChapter_02010774(char* gameState, int chapter);
@@ -68,8 +68,8 @@ extern "C" ARM int func_020716a4(struct Struct_0201c1c8* arg0, int arg1) {
     SetStorySubStep_020107dc((char*)var7, var3);
 
     var5 = func_0205ec34();
-    func_0206e080((char*)var5, *(unsigned char*)((char*)var5 + 0x332));
-    func_0206e0d0((char*)var5, *(unsigned char*)((char*)var5 + 0x332));
+    ClearStoryChapterFlags_0206e080((char*)var5, *(unsigned char*)((char*)var5 + 0x332));
+    ClearStoryStepFlags_0206e0d0((char*)var5, *(unsigned char*)((char*)var5 + 0x332));
     ClearFlagRange_0206dfe8(var5, 0, 0x200);
     ClearFlagRange_0206dfe8(var5, 0x38e, 0x3e8);
 

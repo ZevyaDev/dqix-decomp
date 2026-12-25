@@ -19,8 +19,8 @@ struct Struct_ov015_021900dc;
 
 struct Struct_ov015_0218b828_3
 {
-    char* unknown_0_;
-    char* unknown_4_;
+    char* pLabel_0_;
+    char* pFileName_4_;
     unsigned short unknown_8_;
     unsigned char unknown_a_;
     unsigned char unknown_b_;
@@ -60,11 +60,11 @@ struct Struct_ov015_02190acc
     int unknown_1a4_;
 };
 
-extern "C" Struct_ov015_0218b828_3* func_ov015_02193160(Struct_ov015_02190acc* arg0, int arg1, int* arg2);
+extern "C" Struct_ov015_0218b828_3* FindViewerMenuEntry_ov015_02193160(Struct_ov015_02190acc* scene, int menuPage, int* entryIndex);
 extern "C" void func_ov015_0218ffa8(Struct_ov015_0218ffa8* arg0, int arg1);
-extern "C" void func_ov015_0218f308(Struct_ov015_0218c03c_2* arg0, const char* arg1);
+extern "C" void LoadViewerModelMotion_ov015_0218f308(Struct_ov015_0218c03c_2* model, const char* motionFileName);
 extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int textColor);
-extern "C" void func_ov015_021900dc(Struct_ov015_021900dc* arg0);
+extern "C" void SaveViewerMotionFrameRate_ov015_021900dc(Struct_ov015_021900dc* model);
 extern "C" void func_ov015_0218ffd0(Struct_ov015_0218ffd0* arg0, int arg1);
 extern "C" void func_ov015_0218fff8(Struct_ov015_0218fff8* arg0, int arg1);
 extern "C" void func_ov015_02190020(Struct_ov015_02190020* arg0, unsigned char arg1);
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
     int var0 = arg1;
     int var1;
     int var2;
-    Struct_ov015_0218b828_3* var3 = func_ov015_02193160(arg0, arg0->unknown_1a4_, &var0);
+    Struct_ov015_0218b828_3* var3 = FindViewerMenuEntry_ov015_02193160(arg0, arg0->unknown_1a4_, &var0);
     var1 = 0;
     var2 = 0;
     switch (arg0->unknown_1a4_)
@@ -139,11 +139,11 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
     case 30:
     case 31:
     case 32:
-        func_ov015_0218f308(arg0->unknown_30_, var3->unknown_4_);
+        LoadViewerModelMotion_ov015_0218f308(arg0->unknown_30_, var3->pFileName_4_);
         arg0->unknown_194_ = 1;
         BuildViewerMenu_ov015_02192700(arg0, 0);
         arg0->unknown_30_->motionEntryIndex_38_ = 0;
-        func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
+        SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
         break;
     }
     if (!var1)

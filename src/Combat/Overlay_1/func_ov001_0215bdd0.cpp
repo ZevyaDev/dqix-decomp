@@ -3,7 +3,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
 extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
-extern "C" void func_ov001_0215acb4(void* arg0);
+extern "C" void ResetEventObjectSlot_ov001_0215acb4(void* eventObjectSlot);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int func_ov001_02164214(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" int func_ov001_02164248(void* arg0, int arg1, int arg2, int arg3, int arg4);
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov001_0215bdd0(char* arg0) {
     int var3 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 0x10);
     var1 = ResolveEventObjectIndex_ov001_0215ad2c(var1);
 
-    func_ov001_0215acb4(data_ov001_02165880.unknown_4_ + (var2 << 4));
+    ResetEventObjectSlot_ov001_0215acb4(data_ov001_02165880.unknown_4_ + (var2 << 4));
 
     if (var3 == 0 || var3 == 1 || (unsigned)(var3 - 4) <= 1) {
         GameObject* var4 = NULL;

@@ -65,7 +65,7 @@ struct Struct_ov023_021f5e70_2
     char unknown_0_[0x104];
 };
 
-extern "C" unsigned long long func_ov023_021f6324(int arg0, unsigned char* arg1);
+extern "C" unsigned long long ComputeDownloadCheckRemainder_ov023_021f6324(int downloadSize, unsigned char* downloadBytes);
 extern "C" void InitRC4State_ov031_022118a8(Struct_ov023_021f5e70_2* state, const char* key, int keyLength);
 extern "C" void ApplyRC4Keystream_ov031_02211938(Struct_ov023_021f5e70_2* context, const void* input, int size, void* output);
 
@@ -79,7 +79,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
 {
     Script var0;
     Script var1;
-    if (func_ov023_021f6324(arg1, arg0) != 0)
+    if (ComputeDownloadCheckRemainder_ov023_021f6324(arg1, arg0) != 0)
         return 0;
     int var2;
     Struct_ov023_021f5e70_2 var3;

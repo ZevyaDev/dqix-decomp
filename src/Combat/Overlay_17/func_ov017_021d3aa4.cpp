@@ -32,9 +32,9 @@ extern "C" ARM void func_ov017_021d3aa4(int arg0, struct Struct_ov017_021d3aa4* 
         if (arg1->unknown_4_ != 1) return;
 
         if (func_ov017_021d3950(&arg1->unknown_4_) != 0) {
-            func_ov017_021d38f8(1, arg0, arg1->unknown_6_, arg1->unknown_7_, &arg1->unknown_8_);
+            SendFieldItemSpotAction_ov017_021d38f8(1, arg0, arg1->unknown_6_, arg1->unknown_7_, &arg1->unknown_8_);
         } else {
-            func_ov017_021d38f8(2, arg0, arg1->unknown_6_, arg1->unknown_7_, &arg1->unknown_8_);
+            SendFieldItemSpotAction_ov017_021d38f8(2, arg0, arg1->unknown_6_, arg1->unknown_7_, &arg1->unknown_8_);
         }
         return;
     }

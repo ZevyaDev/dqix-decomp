@@ -20,7 +20,7 @@ extern "C" int IsAsleep_020882f8(unsigned char*);
 struct Struct_ov024_021da670_8;
 extern "C" int IsInactive_ov024_021da9c8(Struct_ov024_021da670_8*);
 extern "C" unsigned short func_ov024_021e9018(Struct_ov024_021da670*,int,int,int);
-extern "C" void func_ov024_021e8cfc(Struct_ov024_021da670*,GameObject*,int,int);
+extern "C" void AddTensionLostResult_ov024_021e8cfc(Struct_ov024_021da670*,GameObject*,int,int);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
 struct Struct_ov024_021da670 {char unknown_0_[0x10];void* pBattle_10_;};
 struct Struct_ov024_021da670_2 {unsigned int id_0_0_:12;unsigned int unknown_1_4_:20;};
@@ -84,7 +84,7 @@ extern "C" ARM void* ApplyDefaultActionEffect_ov024_021da670(Struct_ov024_021da6
         messageId=func_ov024_021e9018(actionRunner,targetIndex,((Struct_ov024_021da670_5*)target->currentStats_)->statusFields_22_.inactiveCause_0_2_,1);
         SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_,&resultFlags,0x27);
     }
-    if(((unsigned char*)actionRunner->pBattle_10_)[0x8e96])func_ov024_021e8cfc(actionRunner,target,0,0);
+    if(((unsigned char*)actionRunner->pBattle_10_)[0x8e96])AddTensionLostResult_ov024_021e8cfc(actionRunner,target,0,0);
     void* result=GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
     if(!result)return 0;
     if(messageId)AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,result,messageId);

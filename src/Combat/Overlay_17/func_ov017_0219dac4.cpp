@@ -38,7 +38,7 @@ extern "C" void ReviveMembersOnZoneEntry_ov017_0219cdc0(unsigned short zoneId, i
 extern "C" void ClearPitfallTime_0203409c(unsigned char* gameObject);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" void func_ov017_021a01bc(unsigned char* arg0);
+extern "C" void RequestGuestReloadCheck_ov017_021a01bc(unsigned char* gameResources);
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
 
 // USA: MoveMemberToZone_ov017_0219dac4
@@ -86,7 +86,7 @@ extern "C" ARM void MoveMemberToZone_ov017_0219dac4(unsigned char* gameResources
     }
 
     if (IsLocalWirelessGuest_0202c540(wireless) && memberIndex == 0 && zoneId == *zone && previousZoneId != zoneId) {
-        func_ov017_021a01bc(gameResources);
+        RequestGuestReloadCheck_ov017_021a01bc(gameResources);
     }
     if (zoneId == *zone && IsNotLocalWirelessGuest_0202c508(wireless)) {
         SendDayTimer_ov017_021cdaa0();

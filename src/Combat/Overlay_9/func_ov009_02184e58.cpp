@@ -1249,9 +1249,9 @@ struct Struct_ov009_021863d0 {
 };
 
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
-extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(Struct_ov009_021863d0* characterModel, int part);
 #if defined(jpn)
@@ -1275,7 +1275,7 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
             SetBrightness(var1, 0, 15);
         }
         ConfigureStepCursor_ov009_02188c2c(arg0);
-        func_ov009_02188d9c(arg0);
+        SetStepCursorLayout_ov009_02188d9c(arg0);
         SetCursorRectToItem_ov009_02188e70(arg0, arg0->gender_da3_);
         arg0->subStep_c59_++;
     }
@@ -1290,7 +1290,7 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
     {
         if (arg0->flags_d9c_ & 0x80)
             return;
-        func_ov009_02188944(arg0, arg0->gender_da3_);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, arg0->gender_da3_);
         arg0->subStep_c59_++;
     }
     else if (arg0->subStep_c59_ == 3)
@@ -1342,9 +1342,9 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
 }
 
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
-extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 #if defined(jpn)
 extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
@@ -1357,7 +1357,7 @@ extern "C" ARM void func_ov009_021865dc(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->bodyTypes_da4_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -1371,7 +1371,7 @@ extern "C" ARM void func_ov009_021865dc(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->bodyTypes_da4_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}
@@ -1403,9 +1403,9 @@ extern "C" ARM void func_ov009_021865dc(CompanionCreationMenu_ov009_021842a0* ar
 }
 
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
-extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 #if defined(jpn)
 extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
@@ -1438,7 +1438,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
     unsigned char var0 = arg0->subStep_c59_;
     if (var0 == 0) {
         ConfigureStepCursor_ov009_02188c2c(arg0);
-        func_ov009_02188d9c(arg0);
+        SetStepCursorLayout_ov009_02188d9c(arg0);
         int var1 = arg0->gender_da3_;
         unsigned char var2 = arg0->faces_da6_[var1];
         SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -1458,7 +1458,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
         }
         int var5 = arg0->gender_da3_;
         unsigned char var6 = arg0->faces_da6_[var5];
-        func_ov009_02188944(arg0, var6);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, var6);
         arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
         return;
     }
@@ -1496,9 +1496,9 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
 }
 
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
-extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 #if defined(jpn)
 extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
@@ -1511,7 +1511,7 @@ extern "C" ARM void func_ov009_021868c4(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->hairstyles_dac_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -1525,7 +1525,7 @@ extern "C" ARM void func_ov009_021868c4(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->hairstyles_dac_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}
@@ -1557,9 +1557,9 @@ extern "C" ARM void func_ov009_021868c4(CompanionCreationMenu_ov009_021842a0* ar
 }
 
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
-extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 #if defined(jpn)
 extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
@@ -1572,7 +1572,7 @@ extern "C" ARM void func_ov009_021869d8(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->hairColors_dae_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -1586,7 +1586,7 @@ extern "C" ARM void func_ov009_021869d8(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->hairColors_dae_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}
@@ -1618,9 +1618,9 @@ extern "C" ARM void func_ov009_021869d8(CompanionCreationMenu_ov009_021842a0* ar
 }
 
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
-extern "C" void func_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* arg0);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(CompanionCreationMenu_ov009_021842a0* menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 #if defined(jpn)
 extern "C" ARM void SetCompanionCreationStep_ov009_021855dc(unsigned char *menu, int step);
@@ -1633,7 +1633,7 @@ extern "C" ARM void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->skinColors_daa_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -1647,7 +1647,7 @@ extern "C" ARM void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->skinColors_daa_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}

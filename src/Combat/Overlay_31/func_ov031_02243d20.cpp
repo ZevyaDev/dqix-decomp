@@ -8,10 +8,10 @@ extern "C" ARM void func_ov031_02211c50(int arg0);
 extern "C" void func_ov031_02211ca0(void);
 extern "C" void func_ov031_02211e08(void);
 extern "C" int func_ov031_02211db0(void);
-extern "C" int func_ov031_02211f24(void);
-extern "C" void func_ov031_02245528(struct Struct_02245528* arg0, int arg1);
-extern "C" void func_ov031_022120f8(void);
-extern "C" void func_ov031_02245478(void);
+extern "C" int UpdateNetworkConnectionState_ov031_02211f24(void);
+extern "C" void SetWirelessSessionState_ov031_02245528(struct Struct_02245528* wirelessSession, int sessionState);
+extern "C" void CloseNetworkConnection_ov031_022120f8(void);
+extern "C" void EndWirelessSessionWithError_ov031_02245478(void);
 
 struct Struct_ov031_02243d20 {
 	unsigned char unknown_0_[0x35];
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_02243d20(Struct_ov031_02243d20* arg0) {
 		break;
 	case 5:
 		{
-			int var1 = func_ov031_02211f24();
+			int var1 = UpdateNetworkConnectionState_ov031_02211f24();
 			switch (var1) {
 			case 4:
 				arg0->unknown_35_ = 6;
@@ -65,15 +65,15 @@ extern "C" ARM void func_ov031_02243d20(Struct_ov031_02243d20* arg0) {
 		}
 		break;
 	case 6:
-		func_ov031_02245528((struct Struct_02245528*)arg0, 3);
+		SetWirelessSessionState_ov031_02245528((struct Struct_02245528*)arg0, 3);
 		break;
 	case 7:
-		func_ov031_022120f8();
-		func_ov031_02245528((struct Struct_02245528*)arg0, 0);
+		CloseNetworkConnection_ov031_022120f8();
+		SetWirelessSessionState_ov031_02245528((struct Struct_02245528*)arg0, 0);
 		break;
 	case 8:
-		func_ov031_02245478();
-		func_ov031_022120f8();
+		EndWirelessSessionWithError_ov031_02245478();
+		CloseNetworkConnection_ov031_022120f8();
 		break;
 	default:
 		break;

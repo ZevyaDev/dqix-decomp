@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0222b168(void);
+extern "C" void ChooseCancelOnBPressOrLidClose_ov031_0222b168(void);
 extern "C" void func_ov031_0222b1a0(void);
 extern "C" void func_ov031_0222b1a4(void);
 extern "C" int func_ov031_02226f68(void);
@@ -18,7 +18,7 @@ extern Struct_ov031_02290c80 gAOSSPage_ov031_02290c80;
 
 // USA: func_ov031_0222b094
 extern "C" ARM void func_ov031_0222b094(void) {
-    func_ov031_0222b168();
+    ChooseCancelOnBPressOrLidClose_ov031_0222b168();
     func_ov031_0222b1a0();
     func_ov031_0222b1a4();
     int var0 = func_ov031_02226f68();

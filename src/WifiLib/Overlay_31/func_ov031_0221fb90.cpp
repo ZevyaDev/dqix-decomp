@@ -10,9 +10,9 @@ extern Struct_ov031_0224b114 gSimpleStartParameters_ov031_0224b114;
 extern unsigned char data_ov031_0224b128[];
 extern "C" int func_ov031_0221f854(void*, void*, int);
 extern "C" void func_ov031_0221fa88(int);
-extern "C" unsigned int func_ov031_02222870();
-extern "C" void* func_ov031_0221fa20();
-extern "C" int func_ov031_0220764c(void*);
+extern "C" unsigned int GetCurrentMilliseconds_ov031_02222870();
+extern "C" void* DequeueSimpleStartWirelessEvent_ov031_0221fa20();
+extern "C" int StartIPStack_ov031_0220764c(void*);
 
 // USA: func_ov031_0221fb90
 extern "C" THUMB int func_ov031_0221fb90() {
@@ -25,10 +25,10 @@ extern "C" THUMB int func_ov031_0221fb90() {
     ZeroInitializeAlarm(&var3);
     SetTimeout(&var3, 0x3fec42ULL, (Alarm::PFNCompletion)func_ov031_0221fa88, (ProcessorContext**)18);
     do {
-        if (func_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_) { var1 = -3; break; }
+        if (GetCurrentMilliseconds_ov031_02222870() >= gSimpleStartParameters_ov031_0224b114.unknown_c_) { var1 = -3; break; }
         if (gSimpleStartState_ov031_0224f670.unknown_10_ != 0) { var1 = -8; break; }
         SleepCurrentContext(10);
-        int var4 = (int)func_ov031_0221fa20();
+        int var4 = (int)DequeueSimpleStartWirelessEvent_ov031_0221fa20();
         if (var4 != 0) { do {
             switch (var4) {
             case 4: case 5: case 18: case 19: break;
@@ -39,14 +39,14 @@ extern "C" THUMB int func_ov031_0221fb90() {
                 break;
             default: var0 = 0; break;
             }
-            var4 = (int)func_ov031_0221fa20();
+            var4 = (int)DequeueSimpleStartWirelessEvent_ov031_0221fa20();
         } while (var4 != 0); }
     } while (var0 != 0);
     CancelAlarm(&var3);
-    while (func_ov031_0221fa20() != 0) {}
+    while (DequeueSimpleStartWirelessEvent_ov031_0221fa20() != 0) {}
     if (var1 > 0) {
         gSimpleStartState_ov031_0224f670.unknown_20_ = 1;
-        if (func_ov031_0220764c(data_ov031_0224b128) < 0) var1 = -2;
+        if (StartIPStack_ov031_0220764c(data_ov031_0224b128) < 0) var1 = -2;
         else gSimpleStartState_ov031_0224f670.unknown_24_ = 1;
     }
     return var1;

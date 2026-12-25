@@ -19,7 +19,7 @@ struct MenuLayout_0207fdcc_2;
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
-extern "C" int func_020811d0(struct MenuLayout_0207fdcc_2* arg0, int arg1);
+extern "C" int IsMenuLayoutWindowOpen_020811d0(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void GetMenuLayoutTextRect_02080a6c(void* menuLayout, int windowId, short textId, short* outX, short* outY, short* outWidth, short* outHeight);
 extern "C" void func_ov003_021604f4(char* arg0, int arg1, int arg2, short arg3, unsigned char arg4);
 
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov003_0216052c(struct Struct_ov003_0216052c_2* arg0) {
     struct Struct_ov003_0216052c var1 = data_ov003_0217f3ec.unknown_28_;
     for (int var2 = 0; var2 < 3; var2++) {
         short var3 = var1.unknown_0_[var2];
-        if (func_020811d0(var0, var3)) {
+        if (IsMenuLayoutWindowOpen_020811d0(var0, var3)) {
             unsigned char var4 = 1;
             for (unsigned char var5 = 0; var5 < 2; var5++) {
                 short var6 = gWirelessEntryTextIds_ov003_0217f448[var2][var5];

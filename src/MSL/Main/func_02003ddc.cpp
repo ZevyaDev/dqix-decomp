@@ -4,7 +4,7 @@ struct Mutex;
 int TryLockMutex(Mutex*);
 void LockMutex(Mutex*);
 void UnlockMutex(Mutex*);
-extern "C" void func_0200159c(int arg0);
+extern "C" void ExitProgram_0200159c(int arg0);
 
 struct Struct_02003ddc {
     unsigned char unknown_0_[0x6c];
@@ -61,7 +61,7 @@ extern "C" ARM int func_02003ddc(int arg0) {
         return 0;
     }
     if (var0 == 0) {
-        func_0200159c(0);
+        ExitProgram_0200159c(0);
     }
     var0(arg0);
     return 0;

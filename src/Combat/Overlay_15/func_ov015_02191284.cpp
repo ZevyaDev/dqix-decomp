@@ -9,7 +9,7 @@ struct Struct_02029988_2
     char visibleRowCount_62_[0x80 - 0x62];
 };
 
-// USA: func_ov015_02191284
-extern "C" ARM int func_ov015_02191284(Struct_02029988_2* arg0) {
-    return arg0->cursorIndex_60_ - arg0->firstSelectableIndex_5c_;
+// USA: GetTextMenuCursorRow_ov015_02191284
+extern "C" ARM int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu) {
+    return menu->cursorIndex_60_ - menu->firstSelectableIndex_5c_;
 }

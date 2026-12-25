@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" void func_ov031_02236174(void);
+extern "C" void SaveEditedConnectionSettings_ov031_02236174(void);
 
 struct Struct_ov031_02290cfc_5 { void* pSettings_0_; };
 extern Struct_ov031_02290cfc_5 gConnectionSettings_ov031_02290cfc;
@@ -32,5 +32,5 @@ extern "C" ARM void func_ov031_02236364(unsigned char* arg0) {
 	VectorizedMemset(var0 + 0xf0, 0, 4);
 	var0[0xf5] = 1;
 	var0[0xf6] = 1;
-	func_ov031_02236174();
+	SaveEditedConnectionSettings_ov031_02236174();
 }

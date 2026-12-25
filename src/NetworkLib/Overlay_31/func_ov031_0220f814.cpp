@@ -21,11 +21,11 @@ struct Struct_ov031_0220f814_2 {
 
 };
 extern Struct_ov031_0220f814* gDataTransferWorker_ov031_0224e580;
-extern "C" int func_ov031_0220fe44(int (*)(int*));
+extern "C" int BeginDataTransferRequest_ov031_0220fe44(int (*)(int*));
 extern "C" int func_ov031_0220f770(int*);
-extern "C" int func_ov031_0220ff18(void*);
-extern "C" void func_ov031_0220fea0();
-extern "C" void func_ov031_0220fed8();
+extern "C" int SendDataTransferMessage_ov031_0220ff18(void*);
+extern "C" void WaitForDataTransferReply_ov031_0220fea0();
+extern "C" void EndDataTransferRequest_ov031_0220fed8();
 
 // USA: func_ov031_0220f814
 extern "C" ARM void func_ov031_0220f814() {
@@ -38,10 +38,10 @@ extern "C" ARM void func_ov031_0220f814() {
     var1->unknown_c_ = var2->unknown_24_->unknown_4_;
     var1->unknown_10_ = var2->unknown_24_->unknown_10_;
     var1->unknown_14_ = var2->unknown_24_->unknown_14_;
-    if (func_ov031_0220fe44(func_ov031_0220f770)) {
-        if (func_ov031_0220ff18(var0)) {
-            func_ov031_0220fea0();
+    if (BeginDataTransferRequest_ov031_0220fe44(func_ov031_0220f770)) {
+        if (SendDataTransferMessage_ov031_0220ff18(var0)) {
+            WaitForDataTransferReply_ov031_0220fea0();
         }
     }
-    func_ov031_0220fed8();
+    EndDataTransferRequest_ov031_0220fed8();
 }

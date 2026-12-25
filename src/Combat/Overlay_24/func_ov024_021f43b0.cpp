@@ -4,7 +4,7 @@
 #include "std_library_functions.h"
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned short* indices, int maxCount, int filterFlags);
-extern "C" int func_ov024_021ede2c(void* arg0);
+extern "C" int IsReverseCycleOnFewMembers_ov024_021ede2c(void* targetSelector);
 struct Struct_020885b4;
 extern "C" int IsPoisoned_020885b4(struct Struct_020885b4* stats);
 
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov024_021f43b0(struct Struct_ov024_021f43b0* arg0, int a
 
 	int var5 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->unknown_0_, (unsigned short*)var0, 4, 1);
 	if (var5 <= 0) return 0;
-	if (!func_ov024_021ede2c(arg0)) return 0;
+	if (!IsReverseCycleOnFewMembers_ov024_021ede2c(arg0)) return 0;
 
 	*arg3 = 0;
 	for (int var6 = 0; var6 < var5; var6++) {

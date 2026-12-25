@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-// USA: func_ov000_02155154
-extern "C" ARM int func_ov000_02155154(GameObject* arg0) {
-    return (*(unsigned int*)(arg0->currentStats_->unk1 + 4) & 0x1000) != 0;
+// USA: IsEnraged_ov000_02155154
+extern "C" ARM int IsEnraged_ov000_02155154(GameObject* combatant) {
+    return (*(unsigned int*)(combatant->currentStats_->unk1 + 4) & 0x1000) != 0;
 }

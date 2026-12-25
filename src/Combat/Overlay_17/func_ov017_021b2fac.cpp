@@ -65,7 +65,7 @@ extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d0
 struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
-extern "C" void func_ov017_02191fec(void* arg0, int arg1);
+extern "C" void RequestCombatantStatusLooks_ov017_02191fec(void* gameResources, int combatantIndex);
 
 #if defined(jpn)
 #define data_ov017_021d7a78 data_ov017_021d81c8
@@ -222,7 +222,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
             ((Object3D*)partyMemberBase)->DisableFlag(0x200);
             ((Object3D*)partyMemberBase)->SetInheritedAlpha(0);
             SetFadeInOnMove_02039d48((unsigned char*)partyMemberBase);
-            func_ov017_02191fec(resources, partyMemberBase->objectIndex_4_);
+            RequestCombatantStatusLooks_ov017_02191fec(resources, partyMemberBase->objectIndex_4_);
             loader->RemoveTask(task->loadTaskId_10_);
             task->loadTaskId_10_ = -1;
             task->memberIndex_8_ = -1;

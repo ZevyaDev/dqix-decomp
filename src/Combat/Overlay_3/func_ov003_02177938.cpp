@@ -51,9 +51,9 @@ extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2 *menu
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *menuLayout, int windowId, int palette);
 extern "C" void HideMenuLayoutWindowTexts_02080b54(void *menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowTextsUnselectable_02080608(void *menuLayout, int windowId);
-extern "C" unsigned char func_0207ca94(int arg0);
+extern "C" unsigned char GetEquipmentMenuBagCategory_0207ca94(int categoryIndex);
 extern "C" int CountUsedEquipmentBagSlots_0207c638(void *bag, unsigned int category);
-extern "C" int func_0207c6b8(unsigned char *arg0, unsigned int arg1, int arg2);
+extern "C" int GetNthEquipmentBagItemId_0207c6b8(unsigned char *bag, unsigned int category, int itemIndex);
 extern "C" int ShowMenuLayoutText_02080b40(void *menuLayout, int textId);
 extern "C" int FindMenuLayoutTextStringIdString_02081010(void *menuLayout, int textId);
 struct MenuLayout_02080f8c;
@@ -120,7 +120,7 @@ extern "C" ARM void ShowShopSellFirstItems_ov003_02177938(Struct_ov003_02177938 
 
     if (shop->sellKindCursorTextId_100c_ == 0x77) {
         short categoryIndex   = shop->categoryCursorTextId_1012_ - 0x11e;
-        unsigned int category = func_0207ca94(categoryIndex);
+        unsigned int category = GetEquipmentMenuBagCategory_0207ca94(categoryIndex);
         emptyStringId += categoryIndex + 1;
         int equipmentCount       = CountUsedEquipmentBagSlots_0207c638(party + 0x1d4, category);
         shop->pageCount_1016_ = (equipmentCount + 7) / 8;
@@ -131,7 +131,7 @@ extern "C" ARM void ShowShopSellFirstItems_ov003_02177938(Struct_ov003_02177938 
             equipmentCount = 8;
         }
         for (short i = 0; i < equipmentCount; i++) {
-            itemIds[i] = func_0207c6b8(party + 0x1d4, category, i);
+            itemIds[i] = GetNthEquipmentBagItemId_0207c6b8(party + 0x1d4, category, i);
         }
         ShowMenuLayoutText_02080b40(menuLayout, 0x8a);
         SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c *) menuLayout, 0x8a,

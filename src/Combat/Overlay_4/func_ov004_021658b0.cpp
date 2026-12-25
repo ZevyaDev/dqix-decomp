@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_02011930;
-extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
+extern "C" unsigned char GetTreasureMapRequest_02011930(void* gameState, struct Struct_02011930* mapRequest, void* discoveredBy, void* clearedBy);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" unsigned char func_020119cc(void* arg0);
 
@@ -14,7 +14,7 @@ extern "C" ARM int func_ov004_021658b0(void* arg0) {
     enum { Enum_ov004_021658b0_1134 = 0x46e };
 #endif
     void* var0 = GameState::GetInstance();
-    unsigned char var1 = func_02011930(var0, NULL, NULL, NULL);
+    unsigned char var1 = GetTreasureMapRequest_02011930(var0, NULL, NULL, NULL);
     if (var1 != 0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x64);
         char* var2 = (char*)GameState::GetInstance();

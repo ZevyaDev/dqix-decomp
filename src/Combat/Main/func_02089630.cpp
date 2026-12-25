@@ -2,7 +2,7 @@
 #include "Util/Random.h"
 
 struct Struct_02082828;
-extern "C" void func_02082d38(struct Struct_02082828* arg0, struct Struct_02082828* arg1);
+extern "C" void CopyAttributeSusceptibilities_02082d38(struct Struct_02082828* destination, struct Struct_02082828* source);
 
 extern "C" void InitModifiableCombatStats_020891cc(void* stats, void* arg1, int arg2);
 
@@ -37,5 +37,5 @@ extern "C" ARM void InitEnemyCombatStats_02089630(char* currentStats, char* base
     ((Struct_02089630*)(currentStats + 0x10))->charm_0_0_ = (unsigned short)((Struct_02089630*)(baseStats + 0x3c))->charm_0_0_;
     ((Struct_02089630*)(currentStats + 0x10))->magicalMight_1_2_ = (unsigned short)((Struct_02089630*)(baseStats + 0x3c))->magicalMight_1_2_;
     ((Struct_02089630*)(currentStats + 0x10))->magicalMending_2_4_ = (unsigned short)((Struct_02089630*)(baseStats + 0x3c))->magicalMending_2_4_;
-    func_02082d38((struct Struct_02082828*)(currentStats + 0x3e), (struct Struct_02082828*)(baseStats + 0x40));
+    CopyAttributeSusceptibilities_02082d38((struct Struct_02082828*)(currentStats + 0x3e), (struct Struct_02082828*)(baseStats + 0x40));
 }

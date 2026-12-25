@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0223d414(void* arg0);
+extern "C" int IsTouchHeldInRect_ov031_0223d414(void* rect);
 extern "C" int func_ov031_0223d69c(void* arg0);
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
 extern "C" void func_ov031_02235488(int arg0);
@@ -28,7 +28,7 @@ extern Struct_ov031_022353b8* gScrollBar_ov031_02290cf4;
 extern "C" ARM void func_ov031_022353b8(void) {
     unsigned short var0[2];
 
-    if (!func_ov031_0223d414(&gFullScreenTouchRect_ov031_022493b8)) {
+    if (!IsTouchHeldInRect_ov031_0223d414(&gFullScreenTouchRect_ov031_022493b8)) {
         goto fail;
     }
 

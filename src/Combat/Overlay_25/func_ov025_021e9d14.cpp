@@ -69,7 +69,7 @@ extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" int func_ov025_021def24(void* arg0);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* GetActorResult_ov000_0215feb4(char* actor, int index, int listIndex);
-extern "C" struct Struct_ov025_021e9d14_3* func_ov025_021dafd0(char* arg0, int arg1);
+extern "C" struct Struct_ov025_021e9d14_3* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
 struct Struct_0203a48c_2;
 extern "C" void func_0203a48c(Struct_0203a48c_3*, int, Struct_0203a48c_2*, int, int, int);
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov025_021e9d14(void) {
     for (; var4 != NULL; var4 = var4->unknown_30_) {
         int var5 = var4->unknown_20_;
         unsigned short var6 = var4->unknown_24_;
-        struct Struct_ov025_021e9d14_3* var7 = func_ov025_021dafd0(var3, var5);
+        struct Struct_ov025_021e9d14_3* var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
         GameObject* var8 = var2->GetCombatantByIndex(var5);
         if (var8 == NULL) {
             continue;
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov025_021e9d14(void) {
         int var14 = (var5 >= 0 && var5 <= 3) ? 1 : 0;
         if (!var14 && var4->unknown_14_ != NULL) {
             var6 = var4->unknown_1e_;
-            var7 = func_ov025_021dafd0(var3, var4->unknown_1c_);
+            var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var4->unknown_1c_);
             var8 = var2->GetCombatantByIndex(var4->unknown_1c_);
         }
         if (var7 != NULL && var8 != NULL) {

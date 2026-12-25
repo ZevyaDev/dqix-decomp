@@ -19,11 +19,11 @@ struct Struct_ov031_022048a8_2 {
 };
 struct Struct_ov031_0224c980_18 { unsigned char unknown_0_[0x48]; int (*unknown_48_)(); };
 extern Struct_ov031_0224c980_18 gIPStack_ov031_0224c980;
-extern "C" void func_ov031_02203a84(void*, int);
+extern "C" void SendConnectionData_ov031_02203a84(void*, int);
 extern "C" int func_ov031_02203b1c();
-extern "C" void func_ov031_02200264();
-extern "C" Struct_ov031_022048a8* func_ov031_0220357c(unsigned int*);
-extern "C" void func_ov031_02203670(unsigned int);
+extern "C" void YieldCurrentContext_ov031_02200264();
+extern "C" Struct_ov031_022048a8* GetReceivedBytes_ov031_0220357c(unsigned int*);
+extern "C" void ConsumeReceivedBytes_ov031_02203670(unsigned int);
 extern "C" char* func_ov031_02204878(char*);
 
 #define CPS_GETUSHORT1(p) ((unsigned short)(((unsigned char*)(p))[0] << 8 | ((unsigned char*)(p))[1]))
@@ -66,14 +66,14 @@ extern "C" ARM int func_ov031_022048a8(const unsigned char* arg0, unsigned int a
     var4[2] = arg1;
     var4[3] = 0;
     var4[4] = 1;
-    func_ov031_02203a84(&var0, var4 + 5 - (unsigned char*)&var0);
+    SendConnectionData_ov031_02203a84(&var0, var4 + 5 - (unsigned char*)&var0);
     int var6 = 0;
     unsigned int var7 = GetCurrentTimestamp() >> 16;
     while (gIPStack_ov031_0224c980.unknown_48_() && !var6 &&
            (int)((unsigned int)(GetCurrentTimestamp() >> 16) - var7) < 15) {
-        if (!func_ov031_02203b1c()) func_ov031_02200264();
+        if (!func_ov031_02203b1c()) YieldCurrentContext_ov031_02200264();
         else {
-            Struct_ov031_022048a8* var8 = func_ov031_0220357c(&var1);
+            Struct_ov031_022048a8* var8 = GetReceivedBytes_ov031_0220357c(&var1);
             if (var1 > 12 && arg2 == (unsigned short)((var8->unknown_0_ >> 8) | (var8->unknown_0_ << 8))) {
                 int var9 = var8->unknown_3_ & 15;
                 if (var9 == 3) var6 = -1;
@@ -101,7 +101,7 @@ extern "C" ARM int func_ov031_022048a8(const unsigned char* arg0, unsigned int a
                     } while ((unsigned char*)var11 < var10);
                 }
             }
-            func_ov031_02203670(var1);
+            ConsumeReceivedBytes_ov031_02203670(var1);
         }
     }
     return var6;

@@ -521,7 +521,7 @@ struct Struct_ov009_0218742c_8 { char unknown_0_[0x6174]; unsigned char isHeroCr
 struct Struct_ov009_0218aac8 { unsigned char itemSlot_0_; unsigned char equipmentSlot_1_; unsigned char unknown_2_[5]; };
 
 struct Struct_ov009_02187b34 {
-    short unknown_0_[10];
+    short equippedItems_0_[10];
     unsigned char unknown_14_[4];
     short widthScale_18_;
     short heightScale_1a_;
@@ -613,20 +613,20 @@ struct Struct_ov009_021842a0_9 {
 };
 
 struct Struct_ov009_02187b34_3 {
-    short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    short equippedItems_0_[10];
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 struct Struct_ov005_0215840c_4 {
     char unknown_0_[0x488];
-    Struct_ov009_02187b34_3 unknown_488_;
+    Struct_ov009_02187b34_3 appearance_488_;
 };
 
 struct Struct_ov009_0218a9bc {
@@ -766,9 +766,9 @@ extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int
 extern "C" void func_020e0484(void* arg0, SafeAllocator* arg1, const char* arg2, const void* arg3, int arg4, int arg5);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0* menu);
-extern "C" void func_ov009_02188d9c(void *arg0);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(void *menu);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0* menu, int index);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void ClearCharacterModelPartItemId_ov023_021e6158(void*, int);
 extern "C" int EaseCameraEyeTo_0202ee38(char*, int, int);
@@ -1878,7 +1878,7 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
             SetBrightness(var1, 0, 15);
         }
         ConfigureStepCursor_ov009_02188c2c(arg0);
-        func_ov009_02188d9c(arg0);
+        SetStepCursorLayout_ov009_02188d9c(arg0);
         SetCursorRectToItem_ov009_02188e70(arg0, arg0->gender_da3_);
         arg0->subStep_c59_++;
     }
@@ -1893,7 +1893,7 @@ extern "C" ARM void func_ov009_021863d0(CompanionCreationMenu_ov009_021842a0* ar
     {
         if (arg0->flags_d9c_ & 0x80)
             return;
-        func_ov009_02188944(arg0, arg0->gender_da3_);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, arg0->gender_da3_);
         arg0->subStep_c59_++;
     }
     else if (arg0->subStep_c59_ == 3)
@@ -1937,7 +1937,7 @@ extern "C" ARM void func_ov009_021865dc(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->bodyTypes_da4_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -1951,7 +1951,7 @@ extern "C" ARM void func_ov009_021865dc(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->bodyTypes_da4_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}
@@ -1986,7 +1986,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
     unsigned char var0 = arg0->subStep_c59_;
     if (var0 == 0) {
         ConfigureStepCursor_ov009_02188c2c(arg0);
-        func_ov009_02188d9c(arg0);
+        SetStepCursorLayout_ov009_02188d9c(arg0);
         int var1 = arg0->gender_da3_;
         unsigned char var2 = arg0->faces_da6_[var1];
         SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -2006,7 +2006,7 @@ extern "C" ARM void func_ov009_021866f0(CompanionCreationMenu_ov009_021842a0* ar
         }
         int var5 = arg0->gender_da3_;
         unsigned char var6 = arg0->faces_da6_[var5];
-        func_ov009_02188944(arg0, var6);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, var6);
         arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
         return;
     }
@@ -2047,7 +2047,7 @@ extern "C" ARM void func_ov009_021868c4(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->hairstyles_dac_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -2061,7 +2061,7 @@ extern "C" ARM void func_ov009_021868c4(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->hairstyles_dac_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}
@@ -2096,7 +2096,7 @@ extern "C" ARM void func_ov009_021869d8(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->hairColors_dae_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -2110,7 +2110,7 @@ extern "C" ARM void func_ov009_021869d8(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->hairColors_dae_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}
@@ -2145,7 +2145,7 @@ extern "C" ARM void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* ar
 	unsigned char var0 = arg0->subStep_c59_;
 	if (var0 == 0) {
 		ConfigureStepCursor_ov009_02188c2c(arg0);
-		func_ov009_02188d9c(arg0);
+		SetStepCursorLayout_ov009_02188d9c(arg0);
 		int var1 = arg0->gender_da3_;
 		unsigned char var2 = arg0->skinColors_daa_[var1];
 		SetCursorRectToItem_ov009_02188e70(arg0, var2);
@@ -2159,7 +2159,7 @@ extern "C" ARM void func_ov009_02186aec(CompanionCreationMenu_ov009_021842a0* ar
 		}
 		int var3 = arg0->gender_da3_;
 		unsigned char var4 = arg0->skinColors_daa_[var3];
-		func_ov009_02188944(arg0, var4);
+		ApplyCompanionCreationPick_ov009_02188944(arg0, var4);
 		arg0->subStep_c59_ = arg0->subStep_c59_ + 1;
 		return;
 	}
@@ -2196,7 +2196,7 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
     if (arg0->subStep_c59_ == 0)
     {
         ConfigureStepCursor_ov009_02188c2c(arg0);
-        func_ov009_02188d9c(arg0);
+        SetStepCursorLayout_ov009_02188d9c(arg0);
         SetCursorRectToItem_ov009_02188e70(arg0, arg0->eyeColors_da8_[arg0->gender_da3_]);
         Vector3fix var0 = data_ov009_0218b9d4;
         Vector3fix var1 = data_ov009_0218b9e0;
@@ -2210,7 +2210,7 @@ extern "C" ARM void func_ov009_02186c00(CompanionCreationMenu_ov009_021842a0* ar
     {
         if (arg0->flags_d9c_ & 0x80)
             return;
-        func_ov009_02188944(arg0, arg0->eyeColors_da8_[arg0->gender_da3_]);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, arg0->eyeColors_da8_[arg0->gender_da3_]);
         arg0->subStep_c59_++;
     }
     else if (arg0->subStep_c59_ == 2)
@@ -2253,7 +2253,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCre
     if (menu->subStep_c59_ == 0) {
         menu->nameKeyIndex_d8c_ = 0;
         ConfigureStepCursor_ov009_02188c2c(menu);
-        func_ov009_02188d9c(menu);
+        SetStepCursorLayout_ov009_02188d9c(menu);
         SetCursorRectToItem_ov009_02188e70(menu, menu->nameKeyIndex_d8c_);
         menu->flags_d9c_ |= 1;
         menu->keyboardPage_d8d_ = menu->drawnKeyboardPage_d8e_ = 0;
@@ -2793,53 +2793,53 @@ extern "C" ARM void func_ov009_021893c4(Struct_ov009_021842a0_9* arg0, unsigned 
     }
 }
 
-extern "C" ARM void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0* arg0, int arg1)
+extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0* menu, int pickIndex)
 {
-    Struct_ov009_02187b34_3* var0 = &((Struct_ov005_0215840c_4*)arg0->pMemberData_d88_)->unknown_488_;
-    int var1 = arg0->step_c58_;
-    if (var1 == 1)
+    Struct_ov009_02187b34_3* appearance = &((Struct_ov005_0215840c_4*)menu->pMemberData_d88_)->appearance_488_;
+    int step = menu->step_c58_;
+    if (step == 1)
     {
-        var0->unknown_14_0_ = arg1;
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 0);
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 2);
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 3);
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 4);
-        arg0->flags_d9c_ |= 2;
+        appearance->gender_14_0_ = pickIndex;
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 0);
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 2);
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 3);
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 4);
+        menu->flags_d9c_ |= 2;
     }
-    else if (var1 == 2)
+    else if (step == 2)
     {
-        func_ov009_02188bf8((unsigned char*)arg0, arg1, &var0->unknown_18_, &var0->unknown_1a_);
-        func_ov023_021e5e68(arg0->pShownModel_7f8_, var0->unknown_18_, var0->unknown_1a_);
-        func_ov023_021e5e68(arg0->pNextModel_7fc_, var0->unknown_18_, var0->unknown_1a_);
+        func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
+        func_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
+        func_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
     }
-    else if (var1 == 5)
+    else if (step == 5)
     {
-        var0->unknown_0_[2] = func_ov009_02188b14(arg0, 5, arg1) + 0x233c;
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 2);
-        arg0->flags_d9c_ |= 2;
+        appearance->equippedItems_0_[2] = func_ov009_02188b14(menu, 5, pickIndex) + 0x233c;
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 2);
+        menu->flags_d9c_ |= 2;
     }
-    else if (var1 == 3)
+    else if (step == 3)
     {
-        var0->unknown_0_[3] = func_ov009_02188b14(arg0, 3, arg1) + 0x2328;
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 3);
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 4);
-        arg0->flags_d9c_ |= 2;
+        appearance->equippedItems_0_[3] = func_ov009_02188b14(menu, 3, pickIndex) + 0x2328;
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 3);
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 4);
+        menu->flags_d9c_ |= 2;
     }
-    else if (var1 == 4)
+    else if (step == 4)
     {
-        var0->unknown_15_0_ = arg1;
-        ClearCharacterModelPartItemId_ov023_021e6158(arg0->pNextModel_7fc_, 4);
-        arg0->flags_d9c_ |= 2;
+        appearance->hairColor_15_0_ = pickIndex;
+        ClearCharacterModelPartItemId_ov023_021e6158(menu->pNextModel_7fc_, 4);
+        menu->flags_d9c_ |= 2;
     }
-    else if (var1 == 6)
+    else if (step == 6)
     {
-        var0->unknown_14_1_ = arg1;
-        StageCharacterModelPalettes_ov023_021e540c(arg0->pShownModel_7f8_);
+        appearance->skinColor_14_1_ = pickIndex;
+        StageCharacterModelPalettes_ov023_021e540c(menu->pShownModel_7f8_);
     }
-    else if (var1 == 7)
+    else if (step == 7)
     {
-        var0->unknown_14_4_ = arg1;
-        StageCharacterModelPalettes_ov023_021e540c(arg0->pShownModel_7f8_);
+        appearance->eyeColor_14_4_ = pickIndex;
+        StageCharacterModelPalettes_ov023_021e540c(menu->pShownModel_7f8_);
     }
 }
 
@@ -2982,34 +2982,34 @@ extern "C" ARM void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov0
 }
 
 
-extern "C" ARM void func_ov009_02188d9c(void *arg0) {
-	int *var0 = (int*)((char*)arg0 + (0xbf0));
-	int var1;
+extern "C" ARM void SetStepCursorLayout_ov009_02188d9c(void *menu) {
+	int *layout = (int*)((char*)menu + (0xbf0));
+	int rowStart;
 
-	func_ov009_021847c4((struct Struct_ov009_021847c4_2*)var0);
+	func_ov009_021847c4((struct Struct_ov009_021847c4_2*)layout);
 
-	var1 = 0;
-	while (data_ov009_0218bb6c[var1] >= 0) {
-		if (*(signed char*)((char*)arg0 + (0xc1c)) == data_ov009_0218bb6c[var1]) {
-			int var2 = var1 + 1;
-			int var3 = var1 + 2;
-			int var4 = var1 + 3;
-			int var5 = var1 + 4;
-			int var6 = var1 + 5;
-			int var7 = var1 + 6;
-			int var8 = var1 + 7;
-			int var9 = var1 + 8;
-			var0[0] = data_ov009_0218bb6c[var2];
-			var0[1] = data_ov009_0218bb6c[var3];
-			var0[2] = data_ov009_0218bb6c[var4];
-			var0[3] = data_ov009_0218bb6c[var5];
-			var0[4] = data_ov009_0218bb6c[var6];
-			var0[5] = data_ov009_0218bb6c[var7];
-			var0[6] = data_ov009_0218bb6c[var8];
-			var0[7] = data_ov009_0218bb6c[var9];
+	rowStart = 0;
+	while (data_ov009_0218bb6c[rowStart] >= 0) {
+		if (*(signed char*)((char*)menu + (0xc1c)) == data_ov009_0218bb6c[rowStart]) {
+			int leftIndex = rowStart + 1;
+			int topIndex = rowStart + 2;
+			int widthIndex = rowStart + 3;
+			int heightIndex = rowStart + 4;
+			int columnSpacingIndex = rowStart + 5;
+			int rowSpacingIndex = rowStart + 6;
+			int columnCountIndex = rowStart + 7;
+			int rowCountIndex = rowStart + 8;
+			layout[0] = data_ov009_0218bb6c[leftIndex];
+			layout[1] = data_ov009_0218bb6c[topIndex];
+			layout[2] = data_ov009_0218bb6c[widthIndex];
+			layout[3] = data_ov009_0218bb6c[heightIndex];
+			layout[4] = data_ov009_0218bb6c[columnSpacingIndex];
+			layout[5] = data_ov009_0218bb6c[rowSpacingIndex];
+			layout[6] = data_ov009_0218bb6c[columnCountIndex];
+			layout[7] = data_ov009_0218bb6c[rowCountIndex];
 			return;
 		}
-		var1 += 9;
+		rowStart += 9;
 	}
 }
 
@@ -3220,7 +3220,7 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
     }
     if (arg0->flags_d9c_ & 0x10) {
         if (arg0->step_c58_ != 8 || !var4) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 2, 0);
-        func_ov009_02188944(arg0, var1);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, var1);
         if (arg0->step_c58_ == 1) {
             Struct_ov009_02187b34_4* var11 = &((Struct_ov005_0215840c_5*)arg0->pMemberData_d88_)->unknown_488_;
             arg0->flags_d9c_ |= 0x60000;

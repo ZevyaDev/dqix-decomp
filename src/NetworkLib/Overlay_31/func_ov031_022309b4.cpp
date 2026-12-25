@@ -23,9 +23,9 @@ extern "C" unsigned char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void func_ov031_0222f9ec(void);
-extern "C" void func_ov031_022351f8(int);
-extern "C" void func_ov031_022307fc(void);
-extern "C" void func_ov031_022308d4(void);
+extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int);
+extern "C" void ShowConnectionSettingsCursor_ov031_022307fc(void);
+extern "C" void UpdateConnectionSettingsCursor_ov031_022308d4(void);
 extern "C" void func_ov031_0223060c(int);
 extern "C" void func_ov031_022306d4(int);
 
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 0;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0;
             func_ov031_0222f9ec();
-            func_ov031_022351f8(0);
+            SetScrollBarThumbOffset_ov031_022351f8(0);
         } else var1 = 2;
         break;
     case 12:
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 3;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0x91;
             func_ov031_0222f9ec();
-            func_ov031_022351f8(0x37);
+            SetScrollBarThumbOffset_ov031_022351f8(0x37);
         } else if (arg0 == 3) {
             if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_) return;
             PlayWifiSetupSoundEffect_ov031_02236878(9);
@@ -107,11 +107,11 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
         else if (var2 == 8) gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 7;
         else break;
         PlayWifiSetupSoundEffect_ov031_02236878(8);
-        func_ov031_022307fc();
+        ShowConnectionSettingsCursor_ov031_022307fc();
         break;
     }
     if (var1 == 2) return;
     PlayWifiSetupSoundEffect_ov031_02236878(8);
     if (var1 != 0) return;
-    func_ov031_022308d4();
+    UpdateConnectionSettingsCursor_ov031_022308d4();
 }

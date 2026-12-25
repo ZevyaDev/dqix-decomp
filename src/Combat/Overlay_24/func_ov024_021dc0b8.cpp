@@ -32,7 +32,7 @@ struct Struct_ov024_021dc0b8_4 {
 struct Struct_ov024_021dc0b8 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021dc0b8_2 { char unknown_0_[0xc]; char* pTarget_c_; void* pBattle_10_; int unknown_14_; };
 
-extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, struct Struct_ov024_021dc0b8_4* arg3, int arg4);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021dc0b8_2* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021dc0b8_4* action, int amount);
 extern "C" unsigned short func_ov024_021e9018(struct Struct_ov024_021dc0b8_2* arg0, int arg1, int arg2, int arg3);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, void* target, unsigned short* messageId);
 
@@ -45,7 +45,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 	int var3 = ((struct Struct_ov024_021dc0b8*)(arg0->pTarget_c_ + 0x1c))->unknown_0_7_ != 0;
 	int var4 = 0;
 	if (arg6 != 0) {
-		var2 = func_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
+		var2 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
 		if (var2 != 0) {
 			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
 			void* var5 = GetParty_02010828(GameState::GetInstance());

@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_02191bdc(unsigned char* arg0, int arg1) {
 		if (var4[0] == 0) continue;
 		GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(var0, var5);
 		if (var6 != NULL) {
-			func_02053fe4(var6, *(short*)(var4 + 2), 1);
+			RevivePartyMemberFromCoffin_02053fe4(var6, *(short*)(var4 + 2), 1);
 			QueuePartyMemberStatusPacket_ov017_021c9e00(var5, 1, 0, 1);
 		}
 		var4[0] = 0;

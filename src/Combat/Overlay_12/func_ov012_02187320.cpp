@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_ov012_02185bf0 func_ov012_02186248
 #define func_ov012_0218943c func_ov012_02189d18
 #define func_ov012_0218adac func_ov012_0218bba0
 #else
@@ -72,7 +71,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, i
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570* windowManager);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187320_3* menu);
 extern "C" int IsProfileMenuCancelPressed_ov023_021e6e20(ProfileMenu_ov012_02186a7c* menu);
-extern "C" void func_ov012_02185bf0(Struct_ov012_02187320_3* arg0, unsigned char arg1, int arg2);
+extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187320_3* profileMenu, unsigned char windowId, int hasCursorMark);
 #if defined(jpn)
 extern "C" void func_ov012_0218adac(Struct_ov012_02187320_3* arg0, int arg1, int arg2);
 #else
@@ -132,7 +131,7 @@ extern "C" ARM void UpdateProfileAgeSecretPrompt_ov012_02187320(Struct_ov012_021
         int isAnswered = 0;
         if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu) || IsProfileMenuCancelPressed_ov023_021e6e20((ProfileMenu_ov012_02186a7c*)profileMenu))
         {
-            func_ov012_02185bf0(profileMenu, profileMenu->activeWindowId_1371_, 1);
+            RebuildProfileWindowText_ov012_02185bf0(profileMenu, profileMenu->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             Struct_ov012_02187320_2* profile = inline_ov012_02187320(GameState::GetInstance());
             switch (profileMenu->cursorIndex_13f8_)

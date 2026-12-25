@@ -20,8 +20,8 @@ extern "C" short func_020793c0(Object3D* arg0, int arg1);
 extern "C" int SetFieldMonsterState_02076ccc(void* monster, int state);
 
 struct Struct_020790ac { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" void func_ov017_021c95ec(int arg0, int arg1, int arg2, int arg3, int arg4,
-                                    struct Struct_020790ac arg5, int arg6, int arg7, int arg8);
+extern "C" void SendFieldMonsterState_ov017_021c95ec(int zoneId, int slotIndex, int monsterId, int state, int targetObjectIndex,
+                                    struct Struct_020790ac position, int targetFacing, int hasReachedOrLostTarget, int isStoppedByWall);
 
 struct Struct_020790ac_2 {
     char unknown_0_[2];
@@ -74,6 +74,6 @@ extern "C" ARM void UpdateFieldMonsterSearch_020790ac(struct Struct_020790ac_2* 
     if (slotIndex >= 0 && slotIndex < 0xc) {
         struct Struct_020790ac zeroPosition;
         __clear(&zeroPosition, 0xc);
-        func_ov017_021c95ec(zoneId, slotIndex, monsterId, 0xa, memberIndex, zeroPosition, 0, 0, 0);
+        SendFieldMonsterState_ov017_021c95ec(zoneId, slotIndex, monsterId, 0xa, memberIndex, zeroPosition, 0, 0, 0);
     }
 }

@@ -27,7 +27,7 @@ extern "C" void* func_ov016_0218e660(void* arg0);
 extern "C" unsigned int func_ov016_0218e750(void* arg0);
 extern "C" int func_ov016_0218e6c0(void* arg0);
 extern "C" void func_ov016_0218e6e4(void* arg0);
-extern "C" void func_ov016_0218e72c(void* arg0);
+extern "C" void SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void DeleteMovieDecoder_ov016_0218e640(void* decoder);
 extern "C" int func_ov016_0218e768(void* arg0, void* arg1);
 extern "C" void func_ov016_0218bce8(void* arg0, unsigned int arg1);
@@ -269,7 +269,7 @@ extern "C" ARM void func_ov016_0218c04c(const char* arg0, int arg1) {
 				int var29 = (int)(gMovieDecodedAudioBlockCount_ov016_0219d110 - gMoviePlayedAudioBlockCount_ov016_0219d108);
 				if (gIsMovieSuspended_ov016_0219d0f8 != 0 ||
 					(var29 <= (var7 + 1) * 3 && var8 == 0 && func_ov016_0218e660(var11) != 0)) {
-					func_ov016_0218e72c(var11);
+					SkipMovieFrame_ov016_0218e72c(var11);
 					var8 = 1;
 				} else {
 #if defined(jpn)

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" double func_02008f3c(double arg0);
+extern "C" double GetAbsoluteValue_02008f3c(double value);
 
 static const double gArctanBreakpointAngleLowParts_020e6cc4[] = {
     2.26987774529616870924e-17,
@@ -40,7 +40,7 @@ extern "C" ARM double func_02008848(double arg0) {
         }
         var6 = -1;
     } else {
-        arg0 = func_02008f3c(arg0);
+        arg0 = GetAbsoluteValue_02008f3c(arg0);
         if (var4 < 0x3ff30000) {
             if (var4 < 0x3fe60000) {
                 var6 = 0;

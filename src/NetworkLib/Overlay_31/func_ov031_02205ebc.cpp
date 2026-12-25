@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Interrupts.h"
 
-extern "C" void func_ov031_02203670(void*);
+extern "C" void ConsumeReceivedBytes_ov031_02203670(void*);
 
 // USA: func_ov031_02205ebc
 extern "C" ARM void* func_ov031_02205ebc(void* arg0) {
@@ -10,7 +10,7 @@ extern "C" ARM void* func_ov031_02205ebc(void* arg0) {
 	void* var2 = *(void**)((char*)var0 + 0xf8);
 	if (var2 != NULL) {
 		*(void**)((char*)var0 + 0xf8) = NULL;
-		func_ov031_02203670(var2);
+		ConsumeReceivedBytes_ov031_02203670(var2);
 	}
 	SetIRQInterruptState(var1);
 	return var2;

@@ -44,7 +44,7 @@ extern "C" void func_020c9be0(void);
 extern "C" int func_ov027_021dc8d4(int arg0, int arg1);
 extern "C" void func_ov023_021d8a40(void* arg0);
 extern "C" void func_ov031_02238de4(void);
-extern "C" void func_ov031_02239108(unsigned short arg0);
+extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
 
 // USA: func_ov031_022386d4
 extern "C" ARM void func_ov031_022386d4(void* arg0, unsigned short arg1) {
@@ -63,5 +63,5 @@ extern "C" ARM void func_ov031_022386d4(void* arg0, unsigned short arg1) {
 	}
 	func_ov027_021dc8d4(0x100, 1);
 	func_ov023_021d8a40((void*)func_ov031_02238de4);
-	func_ov031_02239108(1);
+	SetDownloadPlayState_ov031_02239108(1);
 }

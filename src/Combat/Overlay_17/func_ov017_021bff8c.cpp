@@ -17,7 +17,7 @@ extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int IsControllable_02039820(void* object);
 extern "C" int IsOnLadder_02039d7c(char* object);
 extern "C" void func_ov017_021cf4b0(int arg0, int arg1);
-extern "C" void func_0200fb40(void* arg0);
+extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
 extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void QueueNotice_02094030(int*, short, short, int);
 struct Struct_ov017_021c0124;
@@ -89,12 +89,12 @@ extern "C" ARM void StartCallToArms_ov017_021bff8c(Struct_ov017_021bff8c* gameRe
         unsigned char protagonistObjectIndex = protagonist->obj3D_.unknown_4_;
         if (isInSameBattle) {
             func_ov017_021cf4b0(protagonistObjectIndex, 5);
-            func_0200fb40(gameState);
+            ClearCallToArmsState_0200fb40(gameState);
             return;
         }
         if (isBusy) {
             func_ov017_021cf4b0(protagonistObjectIndex, 4);
-            func_0200fb40(gameState);
+            ClearCallToArmsState_0200fb40(gameState);
             return;
         }
         func_ov017_021cf4b0(protagonistObjectIndex, 1);

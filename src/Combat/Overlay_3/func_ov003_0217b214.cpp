@@ -12,7 +12,7 @@ extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" int func_ov003_02175f90(void* arg0);
 extern "C" void ShowShopSellFirstItems_ov003_02177938(void* shop);
-extern "C" void func_ov003_021749c0(char* arg0);
+extern "C" void CloseShopItemInfoPanel_ov003_021749c0(char* shop);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
         *(void**)(arg0 + 0xf74) = 0;
         (*(unsigned char*)(arg0 + 0xf00 + 0xbb))++;
         ShowShopSellFirstItems_ov003_02177938(arg0);
-        func_ov003_021749c0(arg0);
+        CloseShopItemInfoPanel_ov003_021749c0(arg0);
         return;
     }
 
@@ -106,7 +106,7 @@ extern "C" ARM void func_ov003_0217b214(char* arg0) {
         *(void**)(arg0 + 0xff8) = 0;
         (*(unsigned char*)(arg0 + 0x1000 + 0x3f))++;
         ShowShopSellFirstItems_ov003_02177938(arg0);
-        func_ov003_021749c0(arg0);
+        CloseShopItemInfoPanel_ov003_021749c0(arg0);
         return;
     }
 

@@ -2,11 +2,11 @@
 
 struct Struct_ov001_02159f54 { char unknown_0_[0x3c]; void* unknown_3c_; };
 
-extern "C" void* func_ov001_02159eb0(void* arg0);
+extern "C" void* FindFreeActorCommand_ov001_02159eb0(void* actorState);
 
 // USA: func_ov001_02159f54
 extern "C" ARM void* func_ov001_02159f54(char* arg0) {
-    Struct_ov001_02159f54* var0 = (Struct_ov001_02159f54*)func_ov001_02159eb0(arg0);
+    Struct_ov001_02159f54* var0 = (Struct_ov001_02159f54*)FindFreeActorCommand_ov001_02159eb0(arg0);
     if (var0 == NULL) return NULL;
     Struct_ov001_02159f54** var1 = (Struct_ov001_02159f54**)(arg0 + 0x14);
     if (*var1 != NULL) (*var1)->unknown_3c_ = var0;

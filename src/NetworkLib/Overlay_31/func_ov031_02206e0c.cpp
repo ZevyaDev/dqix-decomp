@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" void func_ov031_02203164(int arg0);
-extern "C" void func_ov031_02203178(void);
+extern "C" void SetContextConnection_ov031_02203164(int connection);
+extern "C" void ClearContextConnection_ov031_02203178(void);
 extern "C" int func_ov031_02204c84(int arg0);
 
 struct Struct_ov031_02206e0c {
@@ -27,10 +27,10 @@ extern "C" ARM int func_ov031_02206e0c(int arg0) {
 	*(int*)(var0 + 0x3c) = 0xb68;
 	*(int*)(var0 + 0x4c) = (int)var3;
 	*(int*)(var0 + 0x48) = 0x466;
-	func_ov031_02203164((int)var0);
+	SetContextConnection_ov031_02203164((int)var0);
 
 	int var4 = func_ov031_02204c84(arg0);
-	func_ov031_02203178();
+	ClearContextConnection_ov031_02203178();
 	gIPStackConfig_ov031_022496a4->unknown_1c_(var1);
 	return var4;
 }

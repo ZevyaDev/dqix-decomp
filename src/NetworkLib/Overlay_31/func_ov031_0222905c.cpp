@@ -11,7 +11,7 @@ extern Struct_ov031_02290c5c gOptionsPage_ov031_02290c5c;
 
 extern "C" void func_ov031_02229124(void);
 extern "C" void ShowPageTitle_ov031_02223998(int);
-extern "C" void func_ov031_022373b4(int);
+extern "C" void LoadSubBG1Screen_ov031_022373b4(int);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" ARM int CreateSpriteOAMEntry_ov031_0223be44(int isSubScreen, int spriteId);
 extern "C" void ShowCornerCursor_ov031_022237dc(unsigned short left, unsigned short right, unsigned short top, unsigned short bottom);
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_0222905c(void) {
     gOptionsPage_ov031_02290c5c.unknown_1_ = 0;
     func_ov031_02229124();
     ShowPageTitle_ov031_02223998(0x10);
-    func_ov031_022373b4(3);
+    LoadSubBG1Screen_ov031_022373b4(3);
     ShowSubScreenMessage_ov031_0222336c(0x39, -1, 0);
     Struct_ov031_0222905c* var0 = (Struct_ov031_0222905c*)CreateSpriteOAMEntry_ov031_0223be44(0, 0x5b);
     gOptionsPage_ov031_02290c5c.unknown_8_ = var0;

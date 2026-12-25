@@ -24,7 +24,7 @@ extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct 
 extern "C" void DrawLayoutElements_ov023_021e257c(void* layout);
 extern "C" void* SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
-extern "C" int func_ov023_021ddc98(void* arg0, int arg1, unsigned short arg2, int arg3);
+extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 
 struct Struct_ov023_021ff9e0_12 {
     int unknown_0_;
@@ -140,7 +140,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
         }
     }
 
-    characterDataSize = func_ov023_021ddc98(textWindow, panel->characterDataOffset_6d8_, (unsigned short)data_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
+    characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_6d8_, (unsigned short)data_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
     panel->characterDataOffset_6d8_ = panel->characterDataOffset_6d8_ + characterDataSize;
 }
 #else
@@ -161,7 +161,7 @@ extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct 
 extern "C" void DrawLayoutElements_ov023_021e257c(void* layout);
 extern "C" void* SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
-extern "C" int func_ov023_021ddc98(void* arg0, int arg1, unsigned short arg2, int arg3);
+extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 extern "C" unsigned short* func_ov023_021db2b8(signed char arg0, int arg1);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
 
@@ -295,7 +295,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
         }
     }
 
-    characterDataSize = func_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)data_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
+    characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)data_ov023_021ff9e0.vocationPaletteIndex_10_, 0);
 
     if (&panel->layout_cc_ != (Struct_ov023_021df218_2*)0)
     {

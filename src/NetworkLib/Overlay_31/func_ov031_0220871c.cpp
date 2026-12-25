@@ -96,10 +96,10 @@ struct Struct_ov031_0220871c {
     int unknown_c_;
 };
 extern "C" int GetCurrentDate_020cf0fc(int);
-extern "C" int func_ov031_02207f10(Struct_ov031_0220871c_2*, unsigned char**, int, int, int);
+extern "C" int ParseCertificateElement_ov031_02207f10(Struct_ov031_0220871c_2*, unsigned char**, int, int, int);
 extern "C" int func_ov031_022085a8(Struct_ov031_0220871c_2*);
 extern "C" int func_ov031_022086b0(const char*, const char*);
-extern "C" int func_ov031_02208400(Struct_ov031_0220871c_2*, Struct_0205faf4_22*);
+extern "C" int VerifyCertificateSignature_ov031_02208400(Struct_ov031_0220871c_2*, Struct_0205faf4_22*);
 
 // USA: func_ov031_0220871c
 extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned char* arg1) {
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
         arg0->unknown_7b0_[0] = 0;
         arg0->unknown_804_ = arg1;
         arg0->unknown_808_ = var3;
-        int var6 = func_ov031_02207f10(arg0, &arg1, 0, 0, var1);
+        int var6 = ParseCertificateElement_ov031_02207f10(arg0, &arg1, 0, 0, var1);
         if (var6 || arg0->modulusLength_594_ < 51 || !arg0->exponentLength_5a0_) {
             arg0->unknown_455_ = 9;
             return;
@@ -143,11 +143,11 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
         if (var1 == 1 && var4) {
             unsigned char* var7 = arg1 + 3;
             arg0->unknown_5ad_ = 0;
-            if (func_ov031_02207f10(arg0, &var7, 0, 0, 2)) {
+            if (ParseCertificateElement_ov031_02207f10(arg0, &var7, 0, 0, 2)) {
                 arg0->unknown_455_ = 9;
                 return;
             }
-            var2 = (var2 & ~0xff) | func_ov031_02208400(arg0, &arg0->unknown_480_);
+            var2 = (var2 & ~0xff) | VerifyCertificateSignature_ov031_02208400(arg0, &arg0->unknown_480_);
         }
         if (arg0->unknown_810_) var2 = arg0->unknown_810_(var2, arg0, var5);
         var5++;

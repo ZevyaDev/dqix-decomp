@@ -10,7 +10,7 @@ extern Struct_ov031_02224fa4** gKeyboard_ov031_02250bfc;
 extern const unsigned char data_ov031_022489ac[];
 extern unsigned char data_ov031_022489b0[];
 
-extern "C" void func_ov031_0223bb58(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteNumber);
 
 // USA: func_ov031_02224fa4
 extern "C" ARM void func_ov031_02224fa4(int arg0, int arg1) {
@@ -31,5 +31,5 @@ extern "C" ARM void func_ov031_02224fa4(int arg0, int arg1) {
         return;
     }
     unsigned char var5 = data_ov031_022489b0[arg1];
-    func_ov031_0223bb58(*(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + (arg0 - 0x33) * 4 + 0xfc), -1, 0, var5);
+    SetSpriteModeAndPalette_ov031_0223bb58(*(Struct_ov031_02224fa4**)((char*)gKeyboard_ov031_02250bfc + (arg0 - 0x33) * 4 + 0xfc), -1, 0, var5);
 }

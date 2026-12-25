@@ -20,7 +20,7 @@ extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 struct Struct_02033b68;
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 extern "C" int _s32_div_f(int arg0, int arg1);
-extern "C" void func_ov017_021c927c(int arg0, int arg1, int arg2, Vector3fix arg3, int arg4, int arg5, int arg6);
+extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int zoneId, int slotIndex, int monsterId, Vector3fix targetPosition, int targetFacing, int state, int targetObjectIndex);
 
 // USA: EnterFieldMonsterFleeState_02077e80
 extern "C" ARM int EnterFieldMonsterFleeState_02077e80(FieldMonster_02076a8c* monster) {
@@ -68,7 +68,7 @@ extern "C" ARM int EnterFieldMonsterFleeState_02077e80(FieldMonster_02076a8c* mo
             int slotIndex = (monster->base_0_.gameObject_0_.obj3D_0_.unknown_4_ - 0x70) % 0xc;
             if (slotIndex >= 0 && slotIndex < 0xc) {
                 Vector3fix targetPositionCopy = *targetPosition;
-                func_ov017_021c927c(monsterZoneId, slotIndex, monsterId, targetPositionCopy, angle, 6, monster->targetObjectIndex_166_);
+                SendFieldMonsterMoveState_ov017_021c927c(monsterZoneId, slotIndex, monsterId, targetPositionCopy, angle, 6, monster->targetObjectIndex_166_);
             }
         }
     }

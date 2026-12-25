@@ -5,7 +5,7 @@ struct ItemData_0201099c_9 {
 };
 
 struct Struct_020de5b0_2 {
-    unsigned short unknown_0_;
+    unsigned short count_0_;
     unsigned char unknown_2_[10];
     struct ItemData_0201099c_9* pItems_c_;
 };
@@ -24,7 +24,7 @@ extern "C" ARM struct ItemData_0201099c_9* BinarySearchItemTable_020de650(struct
 
     entries = itemTable->pItems_c_;
     if (entries == NULL || getKey == NULL) return NULL;
-    count = itemTable->unknown_0_;
+    count = itemTable->count_0_;
     if (count == 0) return NULL;
     high = count - 1;
     low = 0;

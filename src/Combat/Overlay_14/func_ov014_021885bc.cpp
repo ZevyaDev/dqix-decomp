@@ -23,7 +23,7 @@ extern "C" void SetMenuLayoutWindowPageArrows_02081130(void* menuLayout, int win
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 struct Struct_0201099c_3;
 struct Struct_ov014_02186bc8_3;
-extern "C" short func_ov014_021874f8(struct Struct_ov014_02186bc8_3* arg0);
+extern "C" short CountDefeatedMonsterListItems_ov014_021874f8(struct Struct_ov014_02186bc8_3* defeatedMonsterList);
 struct Struct_ov014_021872dc;
 extern "C" short func_ov014_02187520(struct Struct_ov014_021872dc* arg0);
 
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov014_021885bc(void* arg0) {
         }
     }
 
-    short var6 = func_ov014_021874f8((struct Struct_ov014_02186bc8_3*)arg0);
+    short var6 = CountDefeatedMonsterListItems_ov014_021874f8((struct Struct_ov014_02186bc8_3*)arg0);
     short var7 = (short)(func_ov014_02187520((struct Struct_ov014_021872dc*)arg0) + 1);
     SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, 0x2b, var7);
     short var8 = (short)((var6 + 0xf) / 0x10);

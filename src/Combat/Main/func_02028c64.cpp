@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_0209953c(unsigned short);
+extern "C" void RecordErrorCode_0209953c(unsigned short);
 
 struct Struct_02018300_2 {
     char unknown_0_[4];
@@ -13,5 +13,5 @@ extern "C" ARM void MarkActiveZoneDoorOpen_02028c64(struct Struct_02018300_2* ac
         activeZone->openDoorMask_4_ |= 1 << doorIndex;
         return;
     }
-    func_0209953c(5);
+    RecordErrorCode_0209953c(5);
 }

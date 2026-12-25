@@ -63,7 +63,7 @@ extern "C" int func_ov006_02158080(MenuLayout_0207fdcc_2*, int);
 extern "C" Struct_ov006_02158478* FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2*, int);
 extern "C" void func_ov006_02154fe4(Struct_ov006_02154614*);
 extern "C" void func_ov006_02155480(Struct_ov006_02155480_2*);
-extern "C" int func_ov006_021570fc(Struct_ov006_02154614*, int);
+extern "C" int SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614*, int);
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc*);
 extern "C" void SetDisplayWindowEnabled_020e2cc4(DisplayWindow_020439b0*, int);
 extern "C" void ApplyYesNoWindowTextColorsAndDisplayWindow_020e2834(YesNoWindow_020e2834*);
@@ -190,7 +190,7 @@ extern "C" ARM void CopyKrakPotMenuToVRAM_ov006_02158478(KrakPotMenu_ov006_02157
     if (menu->isItemInfoPanelHideRequested_432_ != 0)
     {
         func_ov006_02155480((Struct_ov006_02155480_2*)R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
-        func_ov006_021570fc(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_), 1);
+        SetKrakPotRecipeShown_ov006_021570fc(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_), 1);
         menu->isItemInfoPanelHideRequested_432_ = 0;
     }
     ((BGLayer*)(R((int*)((char*)menu+0x4c),menu->unknown_54_)))->UploadIndexBuffer((const void*)(0));

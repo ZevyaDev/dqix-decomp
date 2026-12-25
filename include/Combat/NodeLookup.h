@@ -8,6 +8,6 @@ struct NPCPlacement_0206db20 {
 };
 
 extern "C" NPCPlacement_0206db20 *FindNPCPlacement_0206db20(void *placementList, int npcId);
-extern "C" void func_0206dd68(void *arg0, int arg1);
+extern "C" void RemoveNPCPlacement_0206dd68(void *placementList, int npcId);
 
 #endif

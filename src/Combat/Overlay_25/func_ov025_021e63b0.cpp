@@ -28,10 +28,10 @@ struct PartyMember_02054000;
 struct Struct_ov025_021e267c_2;
 struct Struct_ov025_021e267c_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char resourceLevel_1_;
     unsigned short unknown_2_;
     unsigned int unknown_4_;
-    Struct_ov025_021e267c_3* unknown_8_;
+    Struct_ov025_021e267c_3* pNext_8_;
 };
 #if defined(jpn)
 struct Struct_ov025_021e63b0_4 { unsigned char unknown_0_[0x71c6]; unsigned short unknown_6fd6_; };
@@ -49,7 +49,7 @@ extern "C" void FormatPartyMemberPartFileName_02072e94(char*, int, int, void*, i
 extern "C" int func_ov025_021e2628(int, int);
 extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char*);
 extern "C" char* func_ov025_021e8a64(char*);
-extern "C" void func_ov025_021e8bac(Struct_ov025_021e267c_2*, Struct_ov025_021e267c_3*);
+extern "C" void AddBACTResourceRecord_ov025_021e8bac(Struct_ov025_021e267c_2*, Struct_ov025_021e267c_3*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" Struct_ov025_021e63b0_4* GetBattleScene_ov000_02160130();
 extern "C" void SetCombatantAppearanceFlags_ov017_02191aac(GameResources*, int, int, int);
@@ -108,7 +108,7 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
         }
         var13->unknown_0_ = 4;
         var13->unknown_2_ = 0xc8;
-        func_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var13);
+        AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var13);
         var12->Initialize();
         ((TextureArena*)(var11))->Restore();
         var12->SetModelFromFileCopy(var10, var9, var8, Model3D::TextureStagingMode_Normal);

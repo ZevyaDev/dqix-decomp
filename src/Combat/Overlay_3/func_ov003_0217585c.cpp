@@ -9,11 +9,11 @@ enum { Enum_ov003_0217585c_2008 = 0x7d8 };
 #endif
 
 
-// USA: func_ov003_0217585c
-extern "C" ARM void func_ov003_0217585c(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4) {
-    char* var0 = *(char**)((char*)arg0 + Enum_ov003_0217585c_2096) + arg3 * 0x28;
-    *(unsigned char*)(var0 + 0x22) = arg4;
-    *(int*)(var0 + 0x14) = arg1 << 12;
-    *(int*)(var0 + 0x18) = arg2 << 12;
-    ((OBJSpriteSet*)((char*)arg0 + Enum_ov003_0217585c_2008))->DrawMetatile((OBJSpriteSet::Metatile*)(var0));
+// USA: DrawShopMetatileAt_ov003_0217585c
+extern "C" ARM void DrawShopMetatileAt_ov003_0217585c(void* shop, int x, int y, int metatileIndex, unsigned char destinationObjIndex) {
+    char* metatile = *(char**)((char*)shop + Enum_ov003_0217585c_2096) + metatileIndex * 0x28;
+    *(unsigned char*)(metatile + 0x22) = destinationObjIndex;
+    *(int*)(metatile + 0x14) = x << 12;
+    *(int*)(metatile + 0x18) = y << 12;
+    ((OBJSpriteSet*)((char*)shop + Enum_ov003_0217585c_2008))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
 }

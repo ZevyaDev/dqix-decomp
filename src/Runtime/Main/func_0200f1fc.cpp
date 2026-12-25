@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* func_0200d9e4(void* arg0, int* arg1);
+extern "C" void* ReadUnsignedVariableLengthInt_0200d9e4(void* encodedValue, int* decodedValue);
 
 struct Struct_0200f1fc_2 {
     char unknown_0_[4];
@@ -37,9 +37,9 @@ extern "C" ARM void func_0200f1fc(Struct_0200f1fc* arg0, Struct_0200f1fc_2* arg1
     unsigned char* var5 = var0 + 2;
     arg0->unknown_68_ = var4 << 4;
     arg0->unknown_68_ = arg0->unknown_68_ | 0x4000;
-    var5 = (unsigned char*)func_0200d9e4(var5, &arg0->unknown_60_);
+    var5 = (unsigned char*)ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->unknown_60_);
     if (var2 != 0) {
-        func_0200d9e4(var5, &arg0->unknown_64_);
+        ReadUnsignedVariableLengthInt_0200d9e4(var5, &arg0->unknown_64_);
     }
     if (var2 != 0) {
         if (var3 != 0) {

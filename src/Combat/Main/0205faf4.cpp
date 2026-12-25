@@ -71,12 +71,12 @@ struct FlagManager_0205faf4_3;
 extern "C" int GetQuestState_0206e120(struct FlagManager_0205faf4_3* flagManager, int questId);
 extern "C" int func_0206e31c(int arg0, int arg1);
 struct Struct_0205faf4_4;
-extern "C" int func_0206e260(struct Struct_0205faf4_4* arg0, int arg1);
+extern "C" int IsQuestMarkedCancelled_0206e260(struct Struct_0205faf4_4* flagManager, int questId);
 extern "C" void* func_0202ae18(void* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" int func_0206eb98(unsigned char* arg0, int arg1);
+extern "C" int IsScriptFlagSet_0206eb98(unsigned char* flagManager, int scriptFlagIndex);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* GetQuestManager_02094d6c(void);
 extern "C" int IsQuestCompleted_02096088(void* questManager, int questId);
@@ -243,7 +243,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         return var12;
     }
     case 21: {
-        if (func_0206e260((struct Struct_0205faf4_4*)flagManager, CU16(2))) {
+        if (IsQuestMarkedCancelled_0206e260((struct Struct_0205faf4_4*)flagManager, CU16(2))) {
             if (func_0206e31c((int)flagManager, CU16(2))) return 1;
         }
         return 0;
@@ -292,9 +292,9 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         return var18;
     }
     case 26:
-        return func_0206eb98(OBJB, CU16(2));
+        return IsScriptFlagSet_0206eb98(OBJB, CU16(2));
     case 27:
-        return !func_0206eb98(OBJB, CU16(2));
+        return !IsScriptFlagSet_0206eb98(OBJB, CU16(2));
     case 28: {
         int var20 = 0;
         int var21 = GetQuestState_0206e120((struct FlagManager_0205faf4_3*)flagManager, CU16(2)) == 0;
@@ -572,7 +572,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         var79.unknown_0_ = 6; var79.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var79, extra)) return 0;
         if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
-        if (!func_0206eb98(OBJB, CU16(8))) return 0;
+        if (!IsScriptFlagSet_0206eb98(OBJB, CU16(8))) return 0;
         var79.unknown_0_ = 0x17; var79.unknown_2_ = CU16(10);
         return IsConditionMet_0205faf4(flagManager, &var79, extra) != 0;
     }
@@ -581,7 +581,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         var80.unknown_0_ = 6; var80.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var80, extra)) return 0;
         if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
-        if (func_0206eb98(OBJB, CU16(8))) return 0;
+        if (IsScriptFlagSet_0206eb98(OBJB, CU16(8))) return 0;
         var80.unknown_0_ = 0x17; var80.unknown_2_ = CU16(10);
         return IsConditionMet_0205faf4(flagManager, &var80, extra) != 0;
     }
@@ -590,14 +590,14 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         var81.unknown_0_ = 6; var81.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var81, extra)) return 0;
         if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
-        return func_0206eb98(OBJB, CU16(8)) ? 1 : 0;
+        return IsScriptFlagSet_0206eb98(OBJB, CU16(8)) ? 1 : 0;
     }
     case 60: {
         struct Struct_0205faf4_20 var82;
         var82.unknown_0_ = 6; var82.unknown_2_ = CU16(2);
         if (!IsConditionMet_0205faf4(flagManager, &var82, extra)) return 0;
         if (!func_0206474c(flagManager, CU16(4), CS16(6))) return 0;
-        return func_0206eb98(OBJB, CU16(8)) ? 0 : 1;
+        return IsScriptFlagSet_0206eb98(OBJB, CU16(8)) ? 0 : 1;
     }
     case 61: {
         struct Struct_0205faf4_20 var83;

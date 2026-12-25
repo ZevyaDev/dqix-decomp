@@ -119,7 +119,7 @@ struct KrakPotMenu_ov006_02157a60 {
     unsigned char hasHostDisconnected_434_;
 };
 
-extern "C" void func_ov006_021570fc(Struct_ov006_02154614* arg0, int arg1);
+extern "C" void SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614* krakPotMainScreen, int isRecipeShown);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void ShowKrakPotMainMenuDescription_ov006_0215f348(Struct_ov006_0215b7e8_2* menu);
@@ -142,7 +142,7 @@ extern "C" ARM void UpdateKrakPotMainMenu_ov006_0215b7e8(KrakPotMenu_ov006_02157
     Struct_ov000_0217ab8c* menuLayout = menu->unknown_14_;
     if (menu->step_390_ == 0)
     {
-        func_ov006_021570fc(menu->unknown_10_, 1);
+        SetKrakPotRecipeShown_ov006_021570fc(menu->unknown_10_, 1);
         menu->bgSpriteIndex_397_ = 0;
         menu->activeWindowId_36e_ = 2;
         if (menu->mainMenuTextId_360_ < 0)
@@ -235,7 +235,7 @@ extern "C" ARM void UpdateKrakPotMainMenu_ov006_0215b7e8(KrakPotMenu_ov006_02157
                     CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
                     menu->state_38f_ = 5;
                     menu->step_390_ = 0;
-                    func_ov006_021570fc(menu->unknown_10_, 1);
+                    SetKrakPotRecipeShown_ov006_021570fc(menu->unknown_10_, 1);
                     menu->messageId_37e_ = 0x24;
                     menu->messageStep_392_ = 0;
                     menu->unknown_394_ |= 0x20 | 0x100;

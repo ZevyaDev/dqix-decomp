@@ -24,7 +24,7 @@ struct Struct_ov027_021d9704 {
 };
 
 extern "C" void *func_ov027_021dd638(struct Struct_ov027_021d9704 *arg0, void *arg1);
-extern "C" int func_ov027_021dab00(int arg0, int arg1, void *arg2);
+extern "C" int SendMultibootParentPacket_ov027_021dab00(int packetSize, int childMask, void *packet);
 
 #pragma optimize_for_size off
 // USA: func_ov027_021d9704
@@ -89,5 +89,5 @@ extern "C" ARM int func_ov027_021d9704(void) {
 		}
 	}
 
-	return func_ov027_021dab00(0xea, var2, gMultibootParent_ov027_021e33ec);
+	return SendMultibootParentPacket_ov027_021dab00(0xea, var2, gMultibootParent_ov027_021e33ec);
 }

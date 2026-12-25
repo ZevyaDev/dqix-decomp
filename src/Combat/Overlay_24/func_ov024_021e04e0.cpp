@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
-extern "C" void func_020488ac(unsigned char* arg0, int arg1);
+extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char* enemy, int hasNewRageTarget);
 extern "C" int TryEnrageEnemy_ov024_021eb08c(void* actionRunner, int actorIndex, int enemyIndex, int rageTrigger);
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
@@ -21,7 +21,7 @@ extern "C" ARM void* func_ov024_021e04e0(struct Struct_ov024_021e04e0_3* arg0, s
 	if (!var0) return 0;
 	if (func_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
 		*(short*)((char*)var0->currentStats_ + 0x2e) = arg1;
-		func_020488ac((unsigned char*)var0, 1);
+		SetEnemyHasNewRageTarget_020488ac((unsigned char*)var0, 1);
 		QueueRageAction_ov000_0215a908(arg0->unknown_10_, arg2);
 		*(unsigned char*)((char*)var0 + 0x182) = 1;
 		arg0->unknown_14_++;

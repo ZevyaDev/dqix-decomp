@@ -8,7 +8,7 @@ extern "C" unsigned short func_ov004_0215eb20(void* arg0, int arg1);
 struct SoundEffectManager_02108760;
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" void* func_ov004_0215e4c0(void* arg0, int arg1);
+extern "C" void* FindMenuWindow_ov004_0215e4c0(void* menu, int id);
 struct MenuWindow_ov004_0215fdfc;
 extern "C" void RedrawMenuWindow_ov023_021f809c(struct MenuWindow_ov004_0215fdfc*, void*);
 extern "C" void func_ov023_021fc71c(void*, int, int);
@@ -276,7 +276,7 @@ extern "C" ARM int func_ov004_0215fdfc(void* arg0) {
     }
     LoadPartyMemberColors_020dc7e8(2, (signed char)data_ov004_021707e8.unknown_1c_);
     LoadPartyMemberColors_020dc7e8(5, (signed char)data_ov004_021707e8.unknown_1c_);
-    Struct_ov004_0215fdfc_5* var18 = (Struct_ov004_0215fdfc_5*)func_ov004_0215e4c0(arg0, 3);
+    Struct_ov004_0215fdfc_5* var18 = (Struct_ov004_0215fdfc_5*)FindMenuWindow_ov004_0215e4c0(arg0, 3);
     var18->unknown_104_ = data_ov004_021707e8.unknown_b_;
     var18->unknown_106_ = data_ov004_021707e8.unknown_6_;
     RedrawMenuWindow_ov023_021f809c((struct MenuWindow_ov004_0215fdfc*)var18, arg0);

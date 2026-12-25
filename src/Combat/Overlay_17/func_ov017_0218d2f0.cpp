@@ -32,7 +32,7 @@ extern "C" ARM void RecoverFieldParty_ov017_0218d2f0(unsigned char hasRevival, u
         if (!partyMember || (!isWholeParty && memberObjectIndex != GetOwnPartyLeaderObjectIndex_020100b0(gameState))) continue;
         if (hasRevival) {
             if (partyMember->unknown_ac_.unknown_84_->unknown_0_ & 1) {
-                func_02053fe4(partyMember, 1, 1);
+                RevivePartyMemberFromCoffin_02053fe4(partyMember, 1, 1);
                 ClearStatusFlags_02048418((unsigned char*)partyMember, 1);
             }
         }

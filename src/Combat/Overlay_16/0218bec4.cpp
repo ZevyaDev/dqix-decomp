@@ -53,7 +53,7 @@ void SleepCurrentContext(unsigned int ticks);
 extern "C" Struct_020e58dc_2* func_020e58dc(Struct_020e58dc* arg0, int arg1);
 extern "C" int GetMovieBackBuffer_ov016_0218be5c();
 extern "C" int func_ov016_0218e708(void* arg0, void* arg1, int arg2, int arg3);
-extern "C" int func_ov016_0218e72c(void* arg0);
+extern "C" int SkipMovieFrame_ov016_0218e72c(void* decoder);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void func_02046608(void* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, unsigned char arg6);
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
         func_ov016_0218e708(arg0, (void*)GetMovieBackBuffer_ov016_0218be5c(), 0x100, 0);
         data_ov016_0219d0c0.unknown_8_ = 0;
     } else {
-        func_ov016_0218e72c(arg0);
+        SkipMovieFrame_ov016_0218e72c(arg0);
         data_ov016_0219d0c0.unknown_1c_ = 0;
         data_ov016_0219d0c0.unknown_34_ ^= 1;
     }
@@ -101,7 +101,7 @@ extern "C" ARM void func_ov016_0218bec4(void* arg0, int arg1) {
         }
         data_ov016_0219d0c0.unknown_14_ = 0;
     } else {
-        func_ov016_0218e72c(arg0);
+        SkipMovieFrame_ov016_0218e72c(arg0);
         data_ov016_0219d0c0.unknown_20_ = 0;
     }
     data_ov016_0219d0c0.unknown_1c_++;

@@ -16,8 +16,8 @@ extern Struct_ov031_02290d04 gSubBG1ScreenData_ov031_02290d04;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
 extern "C" void* CreateSprite_ov031_0223be70(int, int, int);
 extern "C" void SetSpritePosition_ov031_0223bbd8(void*, int, int, int);
-extern "C" void func_ov031_0223bb58(void* arg0, int arg1, int arg2, int arg3);
-extern "C" void* func_ov031_022373b4(int);
+extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteNumber);
+extern "C" void* LoadSubBG1Screen_ov031_022373b4(int);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void func_ov031_02236a08(void* arg0);
 
@@ -32,10 +32,10 @@ extern "C" ARM void func_ov031_0223690c(int arg0) {
 		SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, 0);
 		Struct_ov031_0224926a* var3 = &gStepIndicatorPositions_ov031_0224926a[var2];
 		SetSpritePosition_ov031_0223bbd8(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, -42, var3->unknown_2_);
-		func_ov031_0223bb58(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, 0, *var1++);
+		SetSpriteModeAndPalette_ov031_0223bb58(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, 0, *var1++);
 		var2++;
 	} while (var2 < 5);
 	gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_14_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02236a08, 0, 0x78);
-	func_ov031_022373b4(arg0);
+	LoadSubBG1Screen_ov031_022373b4(arg0);
 	PlayWifiSetupSoundEffect_ov031_02236878(0xd);
 }

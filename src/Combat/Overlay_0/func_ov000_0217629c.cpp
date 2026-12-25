@@ -36,30 +36,30 @@ extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindow
 extern unsigned char gPanelMenuAttachedWindowPairs_ov000_021834cc[8];
 extern unsigned char data_ov000_021834cd[8];
 
-// USA: func_ov000_0217629c
-extern "C" ARM void func_ov000_0217629c(void* arg0) {
-    if (*(void**)((char*)arg0 + 0x38) == 0) return;
-    int var0 = 1;
-    void* var1 = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)*(void**)((char*)arg0 + 0x38));
-    int var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        if (gPanelMenuAttachedWindowPairs_ov000_021834cc[var2 << 1] == ((struct TextWindow_0205d0e0*)var1)->unknown_c4_) {
-            var0 = 2;
+// USA: ClosePanelMenuWindow_ov000_0217629c
+extern "C" ARM void ClosePanelMenuWindow_ov000_0217629c(void* panel) {
+    if (*(void**)((char*)panel + 0x38) == 0) return;
+    int closeCount = 1;
+    void* lastWindow = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)*(void**)((char*)panel + 0x38));
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (gPanelMenuAttachedWindowPairs_ov000_021834cc[i << 1] == ((struct TextWindow_0205d0e0*)lastWindow)->unknown_c4_) {
+            closeCount = 2;
             break;
         }
     }
-    int var3;
-    for (var3 = 0; var3 < var0; var3++) {
-        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)*(void**)((char*)arg0 + 0x38), 0);
+    int j;
+    for (j = 0; j < closeCount; j++) {
+        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)*(void**)((char*)panel + 0x38), 0);
     }
-    var1 = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)*(void**)((char*)arg0 + 0x38));
-    if (var1 == 0) return;
-    for (var2 = 0; var2 < 4; var2++) {
-        if (gPanelMenuAttachedWindowPairs_ov000_021834cc[var2 << 1] == ((struct TextWindow_0205d0e0*)var1)->unknown_c4_) {
-            int var4 = data_ov000_021834cd[var2 << 1];
-            struct TextWindow_0205d0e0* var5 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)*(void**)((char*)arg0 + 0x38), var4);
-            if (var5 != 0) {
-                *(short*)((char*)var5 + 0xc2) = 0;
+    lastWindow = GetLastOpenedTextWindow_0205d888((struct TextWindowManager_0205d0e0_2*)*(void**)((char*)panel + 0x38));
+    if (lastWindow == 0) return;
+    for (i = 0; i < 4; i++) {
+        if (gPanelMenuAttachedWindowPairs_ov000_021834cc[i << 1] == ((struct TextWindow_0205d0e0*)lastWindow)->unknown_c4_) {
+            int attachedWindowId = data_ov000_021834cd[i << 1];
+            struct TextWindow_0205d0e0* attachedWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)*(void**)((char*)panel + 0x38), attachedWindowId);
+            if (attachedWindow != 0) {
+                *(short*)((char*)attachedWindow + 0xc2) = 0;
             }
             return;
         }

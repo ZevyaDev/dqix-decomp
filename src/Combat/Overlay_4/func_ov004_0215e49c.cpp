@@ -8,14 +8,14 @@
 extern "C" void* FindMenuObject_ov004_0215e47c(void* menu, int id);
 extern "C" int func_ov023_021f6f10(void);
 
-// USA: func_ov004_0215e49c
-extern "C" ARM void func_ov004_0215e49c(void* arg0, int arg1, int arg2) {
-	char* var0 = (char*)FindMenuObject_ov004_0215e47c(arg0, arg1);
-	if (var0 == NULL) {
+// USA: SetMenuTextLabelStringId_ov004_0215e49c
+extern "C" ARM void SetMenuTextLabelStringId_ov004_0215e49c(void* menu, int id, int stringId) {
+	char* label = (char*)FindMenuObject_ov004_0215e47c(menu, id);
+	if (label == NULL) {
 		return;
 	}
-	int var1 = func_ov023_021f6f10();
-	if (var1 == 8) {
-		*(short*)(var0 + 0x38) = arg2;
+	int type = func_ov023_021f6f10();
+	if (type == 8) {
+		*(short*)(label + 0x38) = stringId;
 	}
 }

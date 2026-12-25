@@ -6,11 +6,11 @@
 #include "std_library_functions.h"
 
 struct Struct_02011930 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned char mapType_0_;
+    unsigned char qualityOrLegacyBossID_1_;
+    unsigned short seedOrLegacyBossLevel_2_;
 };
-extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
+extern "C" unsigned char GetTreasureMapRequest_02011930(void* gameState, struct Struct_02011930* mapRequest, void* discoveredBy, void* clearedBy);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern char* gTreasureMapScreen_ov004_02171010;
 extern "C" void* GetZone3D_02012fe4(void);
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov004_02164f48(void* arg0) {
     var2[0] = 0;
     var3[0] = 0;
 
-    if (func_02011930(var0, &var1, var2, var3) != 0) {
+    if (GetTreasureMapRequest_02011930(var0, &var1, var2, var3) != 0) {
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x69);
 
         srand(GetMain16BitTimerCounter());
@@ -43,10 +43,10 @@ extern "C" ARM int func_ov004_02164f48(void* arg0) {
 #endif
         TreasureMapMetadata* var6 = (TreasureMapMetadata*)(var4 + var5 * 0x1c);
 
-        if (var1.unknown_0_ == 1) {
-            var6->InitialiseAsNonLegacyMap(var1.unknown_1_, var1.unknown_2_);
-        } else if (var1.unknown_0_ == 2) {
-            var6->InitialiseAsLegacyBossMap(var1.unknown_1_, var1.unknown_2_ & 0xff);
+        if (var1.mapType_0_ == 1) {
+            var6->InitialiseAsNonLegacyMap(var1.qualityOrLegacyBossID_1_, var1.seedOrLegacyBossLevel_2_);
+        } else if (var1.mapType_0_ == 2) {
+            var6->InitialiseAsLegacyBossMap(var1.qualityOrLegacyBossID_1_, var1.seedOrLegacyBossLevel_2_ & 0xff);
 #if defined(jpn)
             unsigned short var7 = *(unsigned short*)(var0 + 0x6100 + 0xfe);
 #else

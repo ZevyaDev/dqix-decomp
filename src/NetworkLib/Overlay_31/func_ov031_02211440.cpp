@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_02211864(int arg0, int arg1);
+extern "C" void SetDataTransferError_ov031_02211864(int errorKind, int errorCode);
 
 struct Struct_ov031_02211440 {
 	int unknown_0_;
@@ -19,6 +19,6 @@ extern "C" ARM void func_ov031_02211440(void* arg0) {
 	if (var0 != NULL) {
 		var0(arg0);
 	} else {
-		func_ov031_02211864(9, 9 - 0xb);
+		SetDataTransferError_ov031_02211864(9, 9 - 0xb);
 	}
 }

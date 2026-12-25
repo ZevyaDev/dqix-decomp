@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-// USA: func_ov001_02159eb0
-extern "C" ARM void* func_ov001_02159eb0(void* arg0) {
-    char* var0 = *(char**)arg0;
-    int var1;
-    for (var1 = 0; var1 < *(int*)((char*)arg0 + 4); var1++, var0 += 0x40) {
-        if (*(int*)var0 == 0) {
-            *(int*)(var0 + 0x3c) = 0;
-            return var0;
+// USA: FindFreeActorCommand_ov001_02159eb0
+extern "C" ARM void* FindFreeActorCommand_ov001_02159eb0(void* actorState) {
+    char* command = *(char**)actorState;
+    int i;
+    for (i = 0; i < *(int*)((char*)actorState + 4); i++, command += 0x40) {
+        if (*(int*)command == 0) {
+            *(int*)(command + 0x3c) = 0;
+            return command;
         }
     }
     return NULL;

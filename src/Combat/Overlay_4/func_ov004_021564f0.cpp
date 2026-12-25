@@ -38,7 +38,7 @@ struct Struct_ov004_021707c8 { char unknown_0_[4]; short* pAccoladeIds_8_; struc
 extern "C" void func_02041f50(void* arg0, char* arg1);
 extern "C" void AppendFontSizeTag_02041d9c(char* buffer, int fontSize);
 extern "C" int func_020d2ff0(const char* arg0);
-extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
+extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char* window, short characterSpacing, unsigned short lineSpacing);
 #else
 struct Struct_ov004_021707c8 { char unknown_0_[8]; short* pAccoladeIds_8_; struct AccoladeTable_020a15bc* pAccoladeTable_c_; };
 #endif
@@ -138,7 +138,7 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     if (func_ov024_021f6f10(descriptionWindow) != 6) {
         return 0;
     }
-    func_ov023_021f8960((char*)descriptionWindow, 0, 8);
+    SetMenuWindowTextSpacing_ov023_021f8960((char*)descriptionWindow, 0, 8);
     *(short*)((char*)descriptionWindow + 0x104) = page;
     *(short*)((char*)descriptionWindow + 0x106) = pageCount;
     RedrawMenuWindow_ov023_021f809c(descriptionWindow, menu);

@@ -26,8 +26,8 @@ struct Struct_ov031_02205d10_3 {
     unsigned short* unknown_18_;
     unsigned int* unknown_1c_;
 };
-extern "C" const void* func_ov031_0220357c(unsigned int*);
-extern "C" void func_ov031_02203670(unsigned int);
+extern "C" const void* GetReceivedBytes_ov031_0220357c(unsigned int*);
+extern "C" void ConsumeReceivedBytes_ov031_02203670(unsigned int);
 extern "C" int func_ov031_02205b48(Struct_ov031_02205d10_2*, void*, unsigned int, unsigned short*, unsigned int*);
 extern "C" void func_ov031_02205ebc(Struct_ov031_02205d10_2*);
 
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
     unsigned int var7;
     const void* var8;
     for (;;) {
-        var8 = func_ov031_0220357c(&var7);
+        var8 = GetReceivedBytes_ov031_0220357c(&var7);
         if (!var8 || (int)(var7 - var2) > 0) break;
         int var9 = 1;
         if (var0->socketType_73_ != 0 && var0->socketType_73_ != 4) var9 = 0;
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov031_02205d10(Struct_ov031_02205d10_3* arg0) {
         if (!var8) return 0;
         if (var3 > var7) var3 = var7;
         VectorizedInvertedMemcpy(var8, var4, var3);
-        func_ov031_02203670(var3);
+        ConsumeReceivedBytes_ov031_02203670(var3);
         return var3;
     }
     int var10;

@@ -47,7 +47,7 @@ extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44* zon
 extern "C" Struct_02077500_2* FindNodeGraphNode_020283c0(NodeGraph_0201a300_11* graph, int nodeId);
 extern "C" void func_0202ae18();
 extern "C" int IsNotLocalWirelessGuest_0202c508();
-extern "C" void func_ov017_021c927c(int arg0, int arg1, int arg2, Struct_02077500 arg3, int arg4, int arg5, int arg6);
+extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int zoneId, int slotIndex, int monsterId, Struct_02077500 targetPosition, int targetFacing, int state, int targetObjectIndex);
 
 // USA: func_02077500
 extern "C" ARM int func_02077500(Struct_02077500_3* arg0) {
@@ -82,7 +82,7 @@ extern "C" ARM int func_02077500(Struct_02077500_3* arg0) {
         int var8 = arg0->unknown_ae_;
         int var9 = var5 % 0xc;
         if (var9 >= 0 && var9 < 0xc) {
-            func_ov017_021c927c(var4, var9, var6, *var7, var8, 3, -1);
+            SendFieldMonsterMoveState_ov017_021c927c(var4, var9, var6, *var7, var8, 3, -1);
         }
     }
     return 1;

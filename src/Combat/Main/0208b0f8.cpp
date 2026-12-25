@@ -32,7 +32,7 @@ extern "C" unsigned char IsOnLadder_02039d7c(char*);
 extern "C" int CountWalkingHPRecoveryEquipment_020852a4(unsigned char*);
 extern "C" int CountWalkingMPRecoveryEquipment_02085318(unsigned char*);
 extern "C" void QueueWirelessLockRequest_020e3368(unsigned char*, unsigned char);
-extern "C" void func_02026f08(unsigned char*, int, int);
+extern "C" void SetPanelShownOnStatsChange_02026f08(unsigned char*, int, int);
 extern "C" int func_02048228(Struct_02048228*, int);
 extern "C" int RestoreMP_02048284(Struct_02048284*, int);
 extern "C" void ReleaseWirelessLock_020e3428(void*, int);
@@ -130,7 +130,7 @@ extern "C" ARM void UpdateWalkingRecovery_0208b0f8(void* walkingEffects) {
             if (hpCountdowns[i] == 0) {
                 if (lockStatus != 2 && lockStatus != 1) QueueWirelessLockRequest_020e3368((unsigned char*)lockTable, 1);
                 if (lockStatus == 1) {
-                    func_02026f08(subScreenDisplay, (unsigned char)memberObjectIndices[i], 0);
+                    SetPanelShownOnStatsChange_02026f08(subScreenDisplay, (unsigned char)memberObjectIndices[i], 0);
                     if (!(partyMember->pStatus_130_[0] & 1)) func_02048228((Struct_02048228*)partyMember, hpRecovery);
                     hpCountdowns[i] = 0x28;
                     if (IsLocalWirelessOn_0202b7d8(wireless)) QueuePartyMemberStatusPacket_ov017_021c9e00(memberObjectIndices[i], 1, 0, 0);
@@ -143,7 +143,7 @@ extern "C" ARM void UpdateWalkingRecovery_0208b0f8(void* walkingEffects) {
             if (mpCountdowns[i] == 0) {
                 if (lockStatus != 2 && lockStatus != 1) QueueWirelessLockRequest_020e3368((unsigned char*)lockTable, 1);
                 if (lockStatus == 1) {
-                    func_02026f08(subScreenDisplay, (unsigned char)memberObjectIndices[i], 0);
+                    SetPanelShownOnStatsChange_02026f08(subScreenDisplay, (unsigned char)memberObjectIndices[i], 0);
                     if (!(partyMember->pStatus_130_[0] & 1)) RestoreMP_02048284((Struct_02048284*)partyMember, mpRecovery);
                     mpCountdowns[i] = 0x28;
                     if (IsLocalWirelessOn_0202b7d8(wireless)) QueuePartyMemberStatusPacket_ov017_021c9e00(memberObjectIndices[i], 1, 1, 0);

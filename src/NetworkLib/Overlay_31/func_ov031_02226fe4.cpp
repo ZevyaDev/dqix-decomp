@@ -8,12 +8,12 @@ extern "C" void func_ov031_022271f0(void);
 extern "C" void func_ov031_0223677c(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 extern "C" void func_ov031_02227d94(void);
-extern "C" ARM void func_ov031_0223d0a4(void);
-extern "C" void func_ov031_0223e168(int arg0);
+extern "C" ARM void UpdateInput_ov031_0223d0a4(void);
+extern "C" void RunTaskList_ov031_0223e168(int listIndex);
 extern "C" void func_ov031_0223d704(void);
 extern "C" int func_ov031_0223dfd0(void);
 extern "C" void WaitForVBlank_020c9820(void);
-extern "C" void func_ov031_02227468(void);
+extern "C" void ShutDownWifiSetupSystems_ov031_02227468(void);
 
 extern int gAccountServerURL_ov031_0224b608;
 
@@ -42,14 +42,14 @@ extern "C" ARM int func_ov031_02226fe4(void* arg0, int arg1, unsigned int arg2) 
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02227d94);
 	int var1 = 0;
 	do {
-		func_ov031_0223d0a4();
+		UpdateInput_ov031_0223d0a4();
 		gWifiSetup_ov031_02250c0c.frameHandler_c_();
-		func_ov031_0223e168(var1);
+		RunTaskList_ov031_0223e168(var1);
 		func_ov031_0223d704();
 		func_ov031_0223dfd0();
 		WaitForVBlank_020c9820();
 	} while (gWifiSetup_ov031_02250c0c.unknown_1_ == 0);
-	func_ov031_02227468();
+	ShutDownWifiSetupSystems_ov031_02227468();
 	func_ov031_022167a8(var0);
 	return 0;
 }

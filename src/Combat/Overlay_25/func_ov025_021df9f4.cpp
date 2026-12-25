@@ -13,8 +13,8 @@ struct Struct_ov025_021df9f4 {
 };
 
 extern "C" int func_02049ec0(unsigned char*);
-extern "C" int func_02048c10(unsigned char*);
-extern "C" int func_02048c68(unsigned char*);
+extern "C" int IsCombatantFacingFixed_02048c10(unsigned char*);
+extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char*);
 
 // USA: func_ov025_021df9f4
 extern "C" ARM int func_ov025_021df9f4(GameObject* arg0) {
@@ -23,8 +23,8 @@ extern "C" ARM int func_ov025_021df9f4(GameObject* arg0) {
     }
     int var0 = 0;
     if (arg0->obj3D_.IsVisible() && func_02049ec0((unsigned char*)arg0) &&
-        !func_02048c10((unsigned char*)arg0)) {
-        if (!func_02048c68((unsigned char*)arg0)) {
+        !IsCombatantFacingFixed_02048c10((unsigned char*)arg0)) {
+        if (!IsCombatantShownIncapacitated_02048c68((unsigned char*)arg0)) {
             var0 = 1;
         }
     }

@@ -42,7 +42,7 @@ extern "C" int func_02053c6c(unsigned char*);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*,int,int);
 extern "C" void SetSpriteText_0203c108(Struct_0203c108_3*,char*);
-extern "C" int func_ov000_0217ab48(void*);
+extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*,int);
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" {
@@ -131,7 +131,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
             }
             break;
         }
-    }else if(func_ov000_0217ab48(panel)){
+    }else if(IsPanelMenuCancelPressed_ov000_0217ab48(panel)){
         commandState->actionId_1e_=0;data_ov000_02184294.pBattleUI_8_->flags_1d72_&=~0x100;
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)panel->pWindowManager_38_,1);
         return -2;

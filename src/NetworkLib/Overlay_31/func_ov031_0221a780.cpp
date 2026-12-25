@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" void func_ov031_022183b4(void* arg0);
+extern "C" void ReleaseHTTPRequest_ov031_022183b4(void* request);
 extern "C" int func_ov031_0221a89c(void);
-extern "C" void func_ov031_02211b08(int arg0, int arg1);
+extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 bool IsContextInactive(ProcessorContext* context);
 
 extern char* data_ov031_0224e69c;
@@ -17,17 +17,17 @@ extern "C" ARM int func_ov031_0221a780(void) {
 		switch (var0) {
 		case 8:
 			if (func_ov031_0221a89c() == 0) {
-				func_ov031_022183b4(data_ov031_0224e69c + 8);
+				ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c + 8);
 				return 4;
 			}
-			func_ov031_022183b4(data_ov031_0224e69c + 8);
+			ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c + 8);
 			return 3;
 		case 7:
-			func_ov031_022183b4(data_ov031_0224e69c + 8);
+			ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c + 8);
 			return 5;
 		default:
-			func_ov031_022183b4(data_ov031_0224e69c + 8);
-			func_ov031_02211b08(0x11, 0xffffa1db);
+			ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c + 8);
+			SetNetworkError_ov031_02211b08(0x11, 0xffffa1db);
 			return 4;
 		}
 	} else {

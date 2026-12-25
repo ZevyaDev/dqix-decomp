@@ -48,7 +48,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 struct Struct_02039df4;
 
 struct Struct_0207853c { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" void func_ov017_021c95ec(int arg0, int arg1, int arg2, int arg3, int arg4, struct Struct_0207853c arg5, int arg6, int arg7, int arg8);
+extern "C" void SendFieldMonsterState_ov017_021c95ec(int zoneId, int slotIndex, int monsterId, int state, int targetObjectIndex, struct Struct_0207853c position, int targetFacing, int hasReachedOrLostTarget, int isStoppedByWall);
 
 struct Struct_0207853c_2 {
     char unknown_0_[0x2];
@@ -86,7 +86,7 @@ extern "C" ARM int EnterFieldMonsterFadeOutState_0207853c(struct Struct_0207853c
         if (slotIndex >= 0 && slotIndex < 0xc) {
             struct Struct_0207853c zeroPosition;
             __clear(&zeroPosition, 0xc);
-            func_ov017_021c95ec(zoneId, slotIndex, monsterId, 0xb, -1, zeroPosition, 0, 0, 0);
+            SendFieldMonsterState_ov017_021c95ec(zoneId, slotIndex, monsterId, 0xb, -1, zeroPosition, 0, 0, 0);
         }
     }
 

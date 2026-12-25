@@ -14,7 +14,7 @@ struct FlagManager_0205faf4_3;
 struct Struct_0205faf4_4;
 struct FlagManager_0205faf4_13;
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
-extern "C" int func_0206e260(Struct_0205faf4_4*, int);
+extern "C" int IsQuestMarkedCancelled_0206e260(Struct_0205faf4_4*, int);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13*, int);
 extern "C" FlagManager_0205faf4_3* func_0205ec34();
 static inline int inline_0206cf58(FlagManager_0205faf4_3* arg0, int arg1, int arg2)
@@ -85,7 +85,7 @@ extern "C" ARM int RunQuestStoryNPCPlacementCommand_0206cf58(Script::Parameter* 
         if (!inline_0206cf58(flagManager, questId, 2)) return 1;
         break;
     case 1:
-        if (!func_0206e260((Struct_0205faf4_4*)flagManager, questId)) return 1;
+        if (!IsQuestMarkedCancelled_0206e260((Struct_0205faf4_4*)flagManager, questId)) return 1;
         break;
     case 2:
         if (!inline_0206cf58(flagManager, questId, 3)) return 1;
@@ -115,7 +115,7 @@ extern "C" ARM int RunQuestStoryNPCPlacementCommand_0206cf58(Script::Parameter* 
     }
     if (zoneId != gNPCPlacementParseState_02108cec.zoneId_c_)
     {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
         return 1;
     }
     placement = (NPCPlacement_0206bf2c*)gNPCPlacementParseState_02108cec.pAllocator_14_->Allocate(0x78);
@@ -136,7 +136,7 @@ extern "C" ARM int RunQuestStoryNPCPlacementCommand_0206cf58(Script::Parameter* 
         gNPCPlacementParseState_02108cec.npcId_6_ = npcId;
     if (numParams < 12)
     {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
         gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ = questId;
         return 1;
     }
@@ -146,7 +146,7 @@ extern "C" ARM int RunQuestStoryNPCPlacementCommand_0206cf58(Script::Parameter* 
         placement->animationIndex_1e_ = angleParam[1].ToInt();
     placement->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
     placement->hasQuestAndStoryRange_a_6_ = 1;
-    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, placement);
+    AddNPCPlacement_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, placement);
     gNPCPlacementParseState_02108cec.questStoryPlacementQuestId_4_ = questId;
     return 1;
 }

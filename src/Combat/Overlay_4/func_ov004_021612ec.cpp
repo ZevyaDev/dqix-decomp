@@ -5,7 +5,7 @@ enum{Enum_ov004_021612ec_6=4,Enum_ov004_021612ec_11=8,Enum_ov004_021612ec_7=6,En
 enum{Enum_ov004_021612ec_6=6,Enum_ov004_021612ec_11=0xb,Enum_ov004_021612ec_7=7,Enum_ov004_021612ec_8=8};
 #endif
 
-extern "C" int func_ov004_0215f74c(int arg0, int arg1);
+extern "C" int HasPartyMember_ov004_0215f74c(int menu, int partyMemberIndex);
 extern "C" void func_ov004_0215fdfc(void*);
 extern "C" int func_ov004_0215e9dc(void*, void*, int, int);
 extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
@@ -15,7 +15,7 @@ extern "C" void func_ov004_02162108(void*);
 
 struct MenuWindow_ov004_0215fdfc;
 extern "C" void RedrawMenuWindow_ov023_021f809c(struct MenuWindow_ov004_0215fdfc*, void*);
-extern "C" void* func_ov004_0215e4c0(void* arg0, int arg1);
+extern "C" void* FindMenuWindow_ov004_0215e4c0(void* menu, int id);
 
 extern unsigned char data_ov004_021707e8;
 
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov004_021612ec(void* arg0) {
     if (*(signed char*)(D021707e8 + Enum_ov004_021612ec_6) <= 1) return 0;
 
     void* var0 = *(void**)(D021707e8 + 0x1c);
-    if (!func_ov004_0215f74c((int)arg0, (int)var0)) {
+    if (!HasPartyMember_ov004_0215f74c((int)arg0, (int)var0)) {
         func_ov004_0215fdfc(arg0);
         return 0;
     }
@@ -53,6 +53,6 @@ extern "C" ARM int func_ov004_021612ec(void* arg0) {
         break;
     }
 
-    RedrawMenuWindow_ov023_021f809c((struct MenuWindow_ov004_0215fdfc*)func_ov004_0215e4c0(arg0, 3), arg0);
+    RedrawMenuWindow_ov023_021f809c((struct MenuWindow_ov004_0215fdfc*)FindMenuWindow_ov004_0215e4c0(arg0, 3), arg0);
     return 0;
 }

@@ -22,13 +22,13 @@ extern "C" void SetBoneCameraTargetBone_0204a464(char* camera, const char* boneN
 
 struct Struct_ov025_021e267c_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char resourceLevel_1_;
     unsigned short unknown_2_;
     unsigned short unknown_4_;
-    struct Struct_ov025_021e267c_3* unknown_8_;
+    struct Struct_ov025_021e267c_3* pNext_8_;
 };
 struct Struct_ov025_021e267c_2;
-extern "C" void func_ov025_021e8bac(struct Struct_ov025_021e267c_2* arg0, struct Struct_ov025_021e267c_3* arg1);
+extern "C" void AddBACTResourceRecord_ov025_021e8bac(struct Struct_ov025_021e267c_2* bactResources, struct Struct_ov025_021e267c_3* record);
 
 struct Struct_ov025_021ef988_11 {
 #if defined(jpn)
@@ -120,6 +120,6 @@ extern "C" ARM int func_ov025_021e4be4(struct Struct_ov025_021e4be4* arg0) {
     SetBoneCameraTargetBone_0204a464(var13, gCameraTargetBoneName_ov025_021ef7fb);
     SetCamera_020100c4(var0, (int)var13);
     var11->unknown_0_ = 3;
-    func_ov025_021e8bac((struct Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var11);
+    AddBACTResourceRecord_ov025_021e8bac((struct Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var11);
     return 1;
 }

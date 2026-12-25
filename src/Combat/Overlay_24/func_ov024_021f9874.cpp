@@ -131,7 +131,7 @@ struct Struct_ov024_021f9874_5 {
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" void func_ov024_021f6830(void* arg0, struct RankedAction_ov024_021f9874_7* arg1);
 extern "C" int func_02053c6c(unsigned char* arg0);
-extern "C" int func_ov024_021eadfc(GameObject* arg0);
+extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject* combatant);
 
 static inline unsigned short inline_ov024_021dc700(GameObject* arg0) { return arg0->currentStats_->primaryStats.maxHP; }
 static inline unsigned short inline_ov024_021dc540_2(GameObject* arg0) { return arg0->currentStats_->primaryStats.maxMP; }
@@ -468,7 +468,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         int targetMP;
         if (memberData != 0 && *(short*)(memberData + 0x2ac) > 0 &&
             ((struct Struct_ov024_021f9874_2*)(memberData + 0x29c))->unknown_0_4_ == 3 &&
-            !func_ov024_021eadfc(tacticAI->pMember_8_) &&
+            !HasZeroMPCost_ov024_021eadfc(tacticAI->pMember_8_) &&
             (firstTargetIndex = effects->effects_0_[0].targetIndex_6_, firstTargetIndex >= 0) && firstTargetIndex < 8 &&
             tacticAI->enemies_7c_[firstTargetIndex] != 0 &&
             (targetMP = tacticAI->enemies_7c_[firstTargetIndex]->currentStats_->primaryStats.currMP, targetMP > 0)) {

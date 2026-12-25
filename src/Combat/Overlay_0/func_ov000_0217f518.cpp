@@ -6,10 +6,10 @@ extern "C" void ClearSpriteText_0203c198(char* spriteText);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 extern "C" void __clear(void* arg0, int arg1);
 #if defined(jpn)
-extern "C" int func_ov000_02171a74(void* arg0);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(void* panel);
 struct Struct_0201099c_3;
 #else
-extern "C" int func_ov000_02171a74(void* arg0, char* arg1);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(void* panel, char* statusText);
 #endif
 struct Struct_0203c108_3;
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
@@ -40,14 +40,14 @@ extern "C" ARM void ClearPanelCommand_ov000_0217f518(char* panel) {
 #endif
     if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) {
 #if defined(jpn)
-        int statusStringIndex = func_ov000_02171a74(panel);
+        int statusStringIndex = PickIncapacitatedPanelStatusText_ov000_02171a74(panel);
         struct Struct_0201099c_3* stringList = *(struct Struct_0201099c_3**)(panel + 4);
         if (stringList && statusStringIndex >= 0) {
             SetSpriteText_0203c108((struct Struct_0203c108_3*)(panel + 0x50), (char*)((int)((StringList*)(stringList))->GetString(statusStringIndex)));
         }
 #else
         __clear(statusText, 0x80);
-        int statusStringIndex = func_ov000_02171a74(panel, statusText);
+        int statusStringIndex = PickIncapacitatedPanelStatusText_ov000_02171a74(panel, statusText);
         if (statusStringIndex >= 0) {
             SetSpriteText_0203c108((struct Struct_0203c108_3*)(panel + 0x50), statusText);
         }

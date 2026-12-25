@@ -11,14 +11,14 @@ struct Struct_ov028_021d9624 {
 };
 
 class Struct_ov001_02155d54;
-extern "C" int func_ov028_021d8d40(Struct_ov001_02155d54* arg0, unsigned short arg1);
+extern "C" int UpdateStaffRoll_ov028_021d8d40(Struct_ov001_02155d54* staffRollPlayer, unsigned short elapsedFrames);
 unsigned long long GetCurrentTimestamp(void);
 
 // USA: func_ov028_021d9624
 extern "C" ARM void func_ov028_021d9624(Struct_ov028_021d9624* arg0) {
     unsigned char var0 = arg0->unknown_80_;
     if (var0 != 0) return;
-    func_ov028_021d8d40((Struct_ov001_02155d54*)arg0, 2);
+    UpdateStaffRoll_ov028_021d8d40((Struct_ov001_02155d54*)arg0, 2);
     if (var0 == 0 && arg0->unknown_80_ == 1) {
         unsigned long long var1 = GetCurrentTimestamp();
         arg0->unknown_84_ = (unsigned int)var1;

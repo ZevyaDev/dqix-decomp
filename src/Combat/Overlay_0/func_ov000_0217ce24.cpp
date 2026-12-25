@@ -34,12 +34,12 @@ extern "C" int func_ov000_0218155c(void*);
 extern "C" void func_ov000_0217a9d0(int,int,int,TextWindowManager_0205d81c*);
 extern "C" void ResetCallToArms_02092aa4(CallToArms_02092aa4*, int);
 extern "C" void func_02092a74(SafeAllocator*,SafeAllocator*);
-extern "C" int func_ov000_0217c5f4(void*);
+extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void*);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*,int);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" {
 void GetZone3D_02012fe4();int IsBattleMenuConfirmPressed_ov000_0217c594(void*,int);
-void* FindPartyMemberPanel_ov000_02161318(void*,int);int func_ov000_0217f5dc(void*);
+void* FindPartyMemberPanel_ov000_02161318(void*,int);int IsPanelShown_ov000_0217f5dc(void*);
 void UpdateBattleMenuWindowText_ov000_02177038(void*,int,int,int,int);
 void OpenPanelMenu_ov000_02176634(void*,void*,int,int,int);
 int func_020dd3cc(int);int func_ov000_0217c514(int,int);
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateBattleMiscMenu_ov000_0217ce24(Struct_ov000_021682ec_5*
                 bool isNPCCompanion=partyMember->pPartyMemberData_150_?partyMember->pPartyMemberData_150_->npcCompanionKind_56b_0_!=0:false;
                 if(isNPCCompanion)hasNPCCompanion=true;
                 void* panel=FindPartyMemberPanel_ov000_02161318(battleUI,memberIndex);
-                if(panel&&func_ov000_0217f5dc(panel))lineUpMemberCount++;
+                if(panel&&IsPanelShown_ov000_0217f5dc(panel))lineUpMemberCount++;
             }
         }
         if(battleUI->unknown_79_<lineUpMemberCount)lineUpMemberCount=battleUI->unknown_79_;
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateBattleMiscMenu_ov000_0217ce24(Struct_ov000_021682ec_5*
             battleUI->callToArmsFlags_b3_|=8;
             break;
         }
-    }else if(func_ov000_0217c5f4(battleUI)){
+    }else if(IsBattleMenuCancelPressed_ov000_0217c5f4(battleUI)){
         battleUI->confirmDelayCount_956_=0;
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)battleUI->windowManager_188_,0);
         battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]=0;battleUI->windowStackTop_1d68_--;

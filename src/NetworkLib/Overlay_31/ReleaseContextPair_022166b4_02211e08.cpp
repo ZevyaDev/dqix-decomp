@@ -3,7 +3,7 @@
 extern "C" ARM void func_ov031_022166b4(void);
 extern "C" int func_ov031_02216360(void);
 extern "C" ARM void func_ov031_02211d54(int, int, int, int, int);
-extern "C" int func_ov031_02212ee8(void);
+extern "C" int AdvanceWifiConnection_ov031_02212ee8(void);
 extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
 
 struct Struct_ov031_02211e08 {
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov031_02211e08(void) {
     }
     unsigned short var1 = gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_4_;
     if (var1 == 2) {
-        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_0_ = func_ov031_02212ee8();
+        gNetworkConnectionState_ov031_0224e5b4.unknown_4_->unknown_0_ = AdvanceWifiConnection_ov031_02212ee8();
         return;
     }
     if (var1 != 4) return;

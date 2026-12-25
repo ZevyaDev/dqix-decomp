@@ -75,7 +75,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" void func_ov004_0216b418(void* arg0, int arg1, int arg2);
 extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
-extern "C" void func_ov004_0216b20c(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(void* menu, int objectId, int entryIdOrCallbackIndex, int isCallbackIndex);
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void* grid, unsigned short row);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(void* object);
 extern "C" Struct_ov004_0216cb34* GetMessageWindow_020421a0();
@@ -160,7 +160,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
                 var5->inline_ov004_0216cb34_18(8);
                 var5->inline_ov004_0216cb34_32(8);
             }
-            func_ov004_0216b20c(arg0, 0x33, 0x96, 0);
+            SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(arg0, 0x33, 0x96, 0);
             var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x34);
             if (var5) {
                 var5->inline_ov004_0216cb34_18(0xa);
@@ -178,7 +178,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
                 var5->inline_ov004_0216cb34_18(0xb);
                 var5->inline_ov004_0216cb34_32(0xb);
             }
-            func_ov004_0216b20c(arg0, 0x34, 0x96, 0);
+            SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(arg0, 0x34, 0x96, 0);
             var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x35);
             if (var5) {
                 var5->inline_ov004_0216cb34_18(0xa);
@@ -196,8 +196,8 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
                 var5->inline_ov004_0216cb34_18(0xb);
                 var5->inline_ov004_0216cb34_32(0xb);
             }
-            func_ov004_0216b20c(arg0, 0x34, 0x12c, 0);
-            func_ov004_0216b20c(arg0, 0x35, 0x96, 0);
+            SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(arg0, 0x34, 0x12c, 0);
+            SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(arg0, 0x35, 0x96, 0);
             var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x36);
             if (var5) {
                 var5->inline_ov004_0216cb34_18(0xa);
@@ -280,7 +280,7 @@ extern "C" ARM int func_ov004_0216cb34(void* arg0) {
             var5->inline_ov004_0216cb34_18(0);
             var5->inline_ov004_0216cb34_32(0);
         }
-        func_ov004_0216b20c(arg0, 0x33, 0x96, 0);
+        SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(arg0, 0x33, 0x96, 0);
         var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x34);
         if (var5) {
             var5->inline_ov004_0216cb34_18(0xa);

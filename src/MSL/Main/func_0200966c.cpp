@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int func_020095b0(void* arg0, int arg1);
-extern "C" void func_0200961c(unsigned char* arg0, int arg1);
+extern "C" void RoundUpDecimalDigits_0200961c(unsigned char* decimal, int digitCount);
 
 struct Struct_0200966c { char unknown_0_[0x4]; unsigned char digitCount_4_; };
 
@@ -18,5 +18,5 @@ extern "C" ARM void func_0200966c(struct Struct_0200966c* arg0, int arg1) {
     if (var0 < 0) {
         return;
     }
-    func_0200961c((unsigned char*)arg0, arg1);
+    RoundUpDecimalDigits_0200961c((unsigned char*)arg0, arg1);
 }

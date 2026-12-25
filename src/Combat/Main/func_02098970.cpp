@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_02098364(void* arg0);
+extern "C" void ResetGuestRecord_02098364(void* guest);
 
 struct Struct_02098970_2 { unsigned char unknown_0_[0xe8]; };
 struct Struct_02098970 {
@@ -21,6 +21,6 @@ extern "C" ARM int func_02098970(struct Struct_02098970* arg0, struct Struct_020
     }
     if (var1 == 0) return 0;
     *(int*)((char*)arg0 + 0x1b38) -= 1;
-    func_02098364(var2);
+    ResetGuestRecord_02098364(var2);
     return 1;
 }

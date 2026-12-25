@@ -5,10 +5,10 @@
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 extern "C" void __clear(void* arg0, int arg1);
 #if defined(jpn)
-extern "C" int func_ov000_02171a74(void* arg0);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(void* panel);
 struct Struct_0201099c_3;
 #else
-extern "C" int func_ov000_02171a74(void* arg0, char* arg1);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(void* panel, char* statusText);
 #endif
 
 struct Struct_0203c108_3;
@@ -42,12 +42,12 @@ extern "C" ARM void ShowIncapacitatedPanelStatusText_ov000_021814bc(char* battle
         panel->savedStatusFlags_3c_ = panel->statusFlags_28_;
         if (!IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) continue;
 #if defined(jpn)
-        int statusStringIndex = func_ov000_02171a74(panel);
+        int statusStringIndex = PickIncapacitatedPanelStatusText_ov000_02171a74(panel);
         if (statusStringIndex < 0) continue;
         char* text = (char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(statusStringIndex));
 #else
         __clear(text, 0x80);
-        if (func_ov000_02171a74(panel, text) < 0) continue;
+        if (PickIncapacitatedPanelStatusText_ov000_02171a74(panel, text) < 0) continue;
 #endif
         SetSpriteText_0203c108((struct Struct_0203c108_3*)((char*)panel + 0x50), text);
     }

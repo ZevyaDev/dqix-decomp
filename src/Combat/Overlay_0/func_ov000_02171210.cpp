@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_ov000_0217538c(void* arg0);
+extern "C" int CountListedEnemyGroups_ov000_0217538c(void* battleUI);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" int func_ov000_02175f80(void* arg0);
 extern "C" int func_ov000_0217608c(void* arg0);
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov000_02171210(struct Struct_ov000_02171210* arg0, struc
             return 100;
         }
         if (var0 == 4) {
-            if (data_ov000_02184288.unknown_8_ != NULL && func_ov000_0217538c(data_ov000_02184288.unknown_8_) == 1) {
+            if (data_ov000_02184288.unknown_8_ != NULL && CountListedEnemyGroups_ov000_0217538c(data_ov000_02184288.unknown_8_) == 1) {
                 return 100;
             }
         } else if (data_ov000_02184288.listedEnemyCount_4_ == 1) {

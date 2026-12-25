@@ -18,13 +18,13 @@ struct Struct_ov027_021dd3f8 {
 struct Struct_ov027_021e3420_3 { void* unknown_0_; };
 extern Struct_ov027_021e3420_3 gMultibootWorkerContext_ov027_021e3420;
 
-extern "C" int func_ov027_021dd3b0(void);
+extern "C" int IsMultibootWorkerStarted_ov027_021dd3b0(void);
 
 // USA: func_ov027_021dd3f8
 extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3) {
 	Struct_ov027_021dd3f8* var0 = (Struct_ov027_021dd3f8*)arg0;
 	ProcessorContext* var1 = (ProcessorContext*)gMultibootWorkerContext_ov027_021e3420.unknown_0_;
-	if (!func_ov027_021dd3b0()) return;
+	if (!IsMultibootWorkerStarted_ov027_021dd3b0()) return;
 	if (var0->unknown_4_0_) return;
 
 	unsigned int var2 = arg3;

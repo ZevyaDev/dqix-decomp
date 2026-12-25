@@ -91,8 +91,8 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" int func_02088840(unsigned char*);
 extern "C" int func_0208830c(unsigned char*);
 extern "C" int CanBeConfused_020883ac(unsigned char*);
-extern "C" int func_02088540(unsigned char*);
-extern "C" int func_0208824c(unsigned char*);
+extern "C" int CanBeEnvenomated_02088540(unsigned char*);
+extern "C" int CanBeParalysed_0208824c(unsigned char*);
 extern "C" void SetDazzle_02088854(unsigned char*);
 extern "C" void SetSleep_02088338(unsigned char*);
 extern "C" void ClearAlmaMater_02088b34(unsigned char*);
@@ -103,7 +103,7 @@ extern "C" void SetInactive_02088474(void*, int, int);
 extern "C" void SetEnvenomated_02088560(unsigned char*);
 extern "C" void SetParalysis_0208826c(unsigned char*);
 extern "C" int func_0208776c(void*, int);
-extern "C" int func_02087860(Struct_02087860*, unsigned char);
+extern "C" int CanChangeDefenseBuff_02087860(Struct_02087860*, unsigned char);
 void UpdateCombatantAttack(int, int);
 void UpdateCombatantDefense(int, int);
 extern "C" int SelectSleepMessage_ov024_021e929c(Struct_ov024_021dbd84_6*, int, int);
@@ -259,7 +259,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
         }
 
         if (func_02085768(member->pPartyMemberData_150_)
-            && func_02088540((unsigned char*)combatant->currentStats_)
+            && CanBeEnvenomated_02088540((unsigned char*)combatant->currentStats_)
             && inline_ov000_0215a908_5(combatant)->envenomSusceptibility_4d_ != 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 12.5f)) {
                 int envenomMessageId = func_ov024_021e939c((Struct_ov024_021dbaf4_4*)actionRunner, targetIndex, 1, 1);
@@ -270,7 +270,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
         }
 
         if (IsParalysisWeaponEquipped_02085794(member->pPartyMemberData_150_)
-            && func_0208824c((unsigned char*)combatant->currentStats_)
+            && CanBeParalysed_0208824c((unsigned char*)combatant->currentStats_)
             && inline_ov000_0215a908_5(combatant)->paralysisSusceptibility_4e_ != 0) {
             if ((float)roll < (actionRunner->pTarget_c_->isCriticalHit_1c_7_ ? 100.0f : 10.0f)) {
                 hasTension = HasTension_ov024_021da998((Struct_ov024_021da670_6*)combatant);
@@ -295,7 +295,7 @@ extern "C" ARM void ApplyWeaponAddedEffects_ov024_021e4c04(Struct_ov024_021e4c04
         }
 
         if (func_020857ec(member->pPartyMemberData_150_)
-            && func_02087860((Struct_02087860*)combatant->currentStats_, 1)
+            && CanChangeDefenseBuff_02087860((Struct_02087860*)combatant->currentStats_, 1)
             && inline_ov000_0215a908_5(combatant)->defenseDownSusceptibility_50_ != 0) {
             chance = 20.0f;
             if ((float)roll < chance) {

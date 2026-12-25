@@ -25,7 +25,7 @@ struct Struct_ov031_0220e258 {
 };
 extern Struct_ov031_0220e258* gAccessPointConnection_ov031_0224e53c;
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" void func_ov031_0220db6c();
+extern "C" void ResetAccessPointWireless_ov031_0220db6c();
 extern "C" int func_ov031_0220e584(void*);
 extern "C" int func_020d5b5c(int (*)(void*), void*, unsigned int);
 extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int, void*, int, int);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
                 gAccessPointConnection_ov031_0224e53c->unknown_2282_ = 0;
                 gAccessPointConnection_ov031_0224e53c->pendingRequest_2280_ = 6;
             case 12:
-                func_ov031_0220db6c();
+                ResetAccessPointWireless_ov031_0220db6c();
                 return;
             default:
                 break;
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
         case 7:
             if (gAccessPointConnection_ov031_0224e53c->state_2260_ == 12) {
                 SetAccessPointConnectionState_ov031_0220da1c(8);
-                func_ov031_0220db6c();
+                ResetAccessPointWireless_ov031_0220db6c();
                 return;
             }
             if (arg0->unknown_a_ >= 1 && arg0->unknown_a_ <= 0x7d7) {
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
                 ReportAccessPointRequestResult_ov031_0220d984(7, gAccessPointConnection_ov031_0224e53c->unknown_2140_, 0, 0x7f6);
                 return;
             }
-            func_ov031_0220db6c();
+            ResetAccessPointWireless_ov031_0220db6c();
             return;
         case 0:
         default:
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov031_0220e258(Struct_ov031_0220e258_2* arg0) {
     case 11:
     case 12:
         SetAccessPointConnectionState_ov031_0220da1c(8);
-        func_ov031_0220db6c();
+        ResetAccessPointWireless_ov031_0220db6c();
         return;
     case 2:
     case 3:

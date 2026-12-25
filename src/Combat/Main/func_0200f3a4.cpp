@@ -13,7 +13,7 @@ extern "C" void GetUserSettings_020c99c8(void* buffer);
 extern "C" void func_0208660c(char* arg0);
 struct Struct_0200f3a4_7;
 extern "C" void InitPartyMemberData_02082828(Struct_0200f3a4_7* memberData);
-extern "C" void func_0200fb40(void* arg0);
+extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
 struct SkillTable_0200f3a4_8;
 extern "C" void ClearSkillTable_0209a338(SkillTable_0200f3a4_8* table);
 struct GameState_0200f3a4_9;
@@ -179,7 +179,7 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     *(int*)(var1 + J(0x7f60)) = 0;
     *(int*)(var1 + J(0x7f64)) = 0;
     *(int*)(var1 + J(0x7f68)) = 0;
-    func_0200fb40(var1);
+    ClearCallToArmsState_0200fb40(var1);
 
     ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->birthYear_0_0_ = 0x7d0;
     ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->birthMonth_1_4_ = 1;

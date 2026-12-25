@@ -36,7 +36,7 @@ struct Struct_ov031_02212ab4 {
 };
 extern Struct_ov031_02212ab4* data_ov031_0224e5c0;
 extern char gDownloadServiceCode_ov031_02249ab4[];
-extern "C" int func_ov031_02211aec();
+extern "C" int HasNetworkError_ov031_02211aec();
 extern "C" void* func_ov031_02212790(void*, int);
 extern "C" void* func_ov031_022127a8(void*);
 extern "C" int func_ov031_02212524(char*, void*);
@@ -44,7 +44,7 @@ extern "C" void func_ov031_022128fc();
 
 // USA: func_ov031_02212ab4
 extern "C" ARM int func_ov031_02212ab4(Type_ov031_02212ab4 arg0, char* arg1, char* arg2) {
-    if (func_ov031_02211aec()) return 0;
+    if (HasNetworkError_ov031_02211aec()) return 0;
     data_ov031_0224e5c0 = (Struct_ov031_02212ab4*)func_ov031_02212790((void*)0xa80, 32);
     data_ov031_0224e5c0->unknown_48_ = 0;
     VectorizedMemset(data_ov031_0224e5c0, 0, 0xa80);

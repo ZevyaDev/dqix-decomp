@@ -15,13 +15,13 @@ struct FlagManager_0205faf4_3;
 struct Struct_0205faf4_4;
 struct FlagManager_0205faf4_13;
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3* flagManager, int questId);
-extern "C" int func_0206e260(Struct_0205faf4_4* arg0, int arg1);
+extern "C" int IsQuestMarkedCancelled_0206e260(Struct_0205faf4_4* flagManager, int questId);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13* flagManager, int questId);
 
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_ov017_021b9bcc(int arg0, const char* arg1);
+extern "C" int SetTalkTextIfKeyMatches_ov017_021b9bcc(int lineKey, const char* text);
 
 static inline int inline_ov017_021ba524(FlagManager_0205faf4_3* arg0, int arg1, int arg2) {
     return GetQuestState_0206e120(arg0, arg1) == arg2;
@@ -83,7 +83,7 @@ extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
         if (!inline_ov017_021ba524(var4, var5, 2)) return 1;
         break;
     case 1:
-        if (!func_0206e260((Struct_0205faf4_4*)var4, var5)) return 1;
+        if (!IsQuestMarkedCancelled_0206e260((Struct_0205faf4_4*)var4, var5)) return 1;
         break;
     case 2:
         if (!inline_ov017_021ba524(var4, var5, 3)) return 1;
@@ -113,6 +113,6 @@ extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
     int var9 = arg0[0].ToInt();
     const char* var10 = arg0[1].ToString();
     if (var10 == 0) return 0;
-    if (func_ov017_021b9bcc(var9, var10) != 0) gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ = var5;
+    if (SetTalkTextIfKeyMatches_ov017_021b9bcc(var9, var10) != 0) gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ = var5;
     return 1;
 }

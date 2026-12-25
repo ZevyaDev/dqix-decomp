@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void GatherRandomSeed_020c9b10(void* seed);
-extern "C" void func_ov031_02209e28(void* arg0, int arg1);
+extern "C" void MixSeedIntoRandomPool_ov031_02209e28(void* seed, int length);
 extern "C" ARM int func_ov031_02211848(void);
 
 struct Struct_ov031_02211138 {
@@ -23,7 +23,7 @@ extern Struct_ov031_02211138* gDataTransferSession_ov031_0224e590;
 extern "C" ARM void func_ov031_02211138(void) {
 	unsigned int var0[0x20 / 4];
 	GatherRandomSeed_020c9b10(var0);
-	func_ov031_02209e28(var0, 0x20);
+	MixSeedIntoRandomPool_ov031_02209e28(var0, 0x20);
 	if (func_ov031_02211848()) return;
 
 	Struct_ov031_02211138* var1 = gDataTransferSession_ov031_0224e590;

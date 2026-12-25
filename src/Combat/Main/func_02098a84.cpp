@@ -14,7 +14,7 @@ struct Struct_02098630 {
 };
 
 extern "C" struct Struct_02098630* func_02098834(struct Struct_02098630* arg0, struct Struct_02098630* arg1);
-extern "C" void func_02098364(void* arg0);
+extern "C" void ResetGuestRecord_02098364(void* guest);
 
 struct Struct_02098a84 {
     Struct_02098630 unknown_0_[30];
@@ -60,7 +60,7 @@ extern "C" ARM int func_02098a84(Struct_02098a84* arg0) {
                 return var3;
             }
             func_02098834(&var0[var3], &var0[arg0->unknown_1b74_]);
-            func_02098364(&var0[arg0->unknown_1b74_]);
+            ResetGuestRecord_02098364(&var0[arg0->unknown_1b74_]);
             return arg0->unknown_1b74_;
         }
         var1 = var3;
@@ -89,7 +89,7 @@ extern "C" ARM int func_02098a84(Struct_02098a84* arg0) {
         }
     }
     struct Struct_02098630* var11 = &var0[var2];
-    func_02098364(var11);
+    ResetGuestRecord_02098364(var11);
 
     struct Struct_02098630* var12;
     for (var1 = 0; var1 < 6; var1++) {
@@ -142,6 +142,6 @@ extern "C" ARM int func_02098a84(Struct_02098a84* arg0) {
         return var2;
     }
     func_02098834(var11, &var0[arg0->unknown_1b74_]);
-    func_02098364(&var0[arg0->unknown_1b74_]);
+    ResetGuestRecord_02098364(&var0[arg0->unknown_1b74_]);
     return arg0->unknown_1b74_;
 }

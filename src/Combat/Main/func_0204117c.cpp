@@ -7,10 +7,10 @@ extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* arg0, stru
 
 struct Struct_020409b0 {
     char unknown_0_[0x14];
-    void* unknown_14_;
-    void* unknown_18_;
+    void* pSprite_14_;
+    void* pModelObject_18_;
 };
-extern "C" int func_020409b0(struct Struct_020409b0* arg0, int arg1);
+extern "C" int StartNPCMoveToPosition_020409b0(struct Struct_020409b0* npc, int targetPosition);
 
 struct Struct_0204117c {
     int unknown_0_, unknown_4_, unknown_8_;
@@ -38,7 +38,7 @@ extern "C" ARM void func_0204117c(struct Struct_02040c2c_5* arg0, struct Positio
     while (var0 != NULL) {
         if (var0->unknown_c_ != 0) {
             if (Vector3fix_Distance((struct Position_02028460_3*)var0, arg1) != 0) {
-                func_020409b0((struct Struct_020409b0*)arg0, (int)var0);
+                StartNPCMoveToPosition_020409b0((struct Struct_020409b0*)arg0, (int)var0);
                 goto epilogue;
             }
             break;
@@ -61,7 +61,7 @@ extern "C" ARM void func_0204117c(struct Struct_02040c2c_5* arg0, struct Positio
         var3.y_4_ = var0->unknown_4_;
         var3.z_8_ = var0->unknown_8_;
         var0->unknown_c_ = 1;
-        func_020409b0((struct Struct_020409b0*)arg0, (int)&var3);
+        StartNPCMoveToPosition_020409b0((struct Struct_020409b0*)arg0, (int)&var3);
     }
 epilogue:;
 }

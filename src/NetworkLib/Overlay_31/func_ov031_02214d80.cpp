@@ -2,8 +2,8 @@
 
 unsigned long long GetCurrentTimestamp(void);
 extern "C" unsigned long long _ll_udiv(unsigned long long arg0, unsigned int arg1, unsigned int arg2);
-extern "C" int func_ov031_02214fc8(void* arg0, int arg1);
-extern "C" int func_ov031_022151b0(void*, void*, int, int);
+extern "C" int StartNextAccessPointSearch_ov031_02214fc8(void* connectionData, int searchStep);
+extern "C" int SearchAccessPointOnChannel_ov031_022151b0(void*, void*, int, int);
 
 struct Struct_ov031_02214d80 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov031_02214d80(char* arg0) {
 		}
 		if (var7 <= var6) {
 			arg0[0xd0f] = 0;
-			return func_ov031_02214fc8(arg0, 4);
+			return StartNextAccessPointSearch_ov031_02214fc8(arg0, 4);
 		}
 	}
 
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov031_02214d80(char* arg0) {
 	{
 		int var9 = *(unsigned char*)(arg0 + 0xd0f);
 		unsigned short var10 = *(unsigned short*)(arg0 + 0x4a6 + var9 * 0xc0);
-		func_ov031_022151b0(arg0 + 0x474 + var9 * 0xc0, arg0 + 0x47c + var9 * 0xc0, var10 - 1, 0x300000);
+		SearchAccessPointOnChannel_ov031_022151b0(arg0 + 0x474 + var9 * 0xc0, arg0 + 0x47c + var9 * 0xc0, var10 - 1, 0x300000);
 	}
 ret4:
 	return 4;

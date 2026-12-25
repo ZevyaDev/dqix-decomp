@@ -7,14 +7,14 @@ struct Struct_ov031_0224e6e0 {
 };
 
 extern Struct_ov031_0224e6e0 gAOSSWirelessState_ov031_0224f620;
-extern "C" int func_ov031_0220cce4();
+extern "C" int StopAccessPointWireless_ov031_0220cce4();
 extern "C" int func_ov031_0221ef80();
 
 // USA: func_ov031_0221f190
 extern "C" THUMB int func_ov031_0221f190() {
     int var0 = DisableIRQInterrupts();
     if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 3) {
-        if (func_ov031_0220cce4() != 3) {
+        if (StopAccessPointWireless_ov031_0220cce4() != 3) {
             SetIRQInterruptState(var0);
             return 0;
         }

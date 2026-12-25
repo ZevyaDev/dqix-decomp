@@ -44,7 +44,7 @@ extern "C" ARM void func_0201874c(Zone3D* arg0, Struct_020134e0::Struct_02018300
     arg1->typeData_2c_.unknown1_0_.unknown_2_4_ &= ~1;
     arg0->unk_830[0] = 0xf;
     if (!(arg1->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
-        int var5 = func_02018bc4(arg0, arg1);
+        int var5 = GetDoorIndex_02018bc4(arg0, arg1);
         ActiveZone_020fdd44* var6 = GetActiveZones_02027ca4();
         ActiveZone_020fdd44* var7 = FindActiveZone_02028bd0(var6, arg0->currentZoneID_);
         if (var7) var7->openDoorMask_4_ &= ~(1 << var5);

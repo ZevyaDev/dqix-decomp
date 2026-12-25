@@ -28,7 +28,7 @@ extern "C" void SetTreasureMapInfoVisible_02026418(unsigned char* display, unsig
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void FreeTreasureMapLanguageData_020a39d8(SafeAllocator* allocator);
-extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
+extern "C" unsigned char GetTreasureMapRequest_02011930(void* gameState, struct Struct_02011930* mapRequest, void* discoveredBy, void* clearedBy);
 extern "C" void* func_0205ec34(void);
 extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* triggerResult);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
@@ -81,7 +81,7 @@ extern "C" ARM int CloseTreasureMapScreen_ov004_02164738(void* menu) {
         FreeTreasureMapLanguageData_020a39d8((SafeAllocator*)(heap + 4));
     }
 
-    if (func_02011930(gameState, NULL, NULL, NULL) != 0) {
+    if (GetTreasureMapRequest_02011930(gameState, NULL, NULL, NULL) != 0) {
         if (*((unsigned char*)gameState + 0x6000 + Enum_ov004_02164738_1246) != 0) {
             if (RunTrigger_020649b0(func_0205ec34(), 0x1b, triggerResult)) {
                 RunDeferredTriggerActions_0206f81c(triggerResult);

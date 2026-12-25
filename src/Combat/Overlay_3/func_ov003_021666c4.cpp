@@ -61,7 +61,7 @@ extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8*, Type_ov003
 extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198*, int, int);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164*, int, int);
 extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
-extern "C" void func_ov003_02160794(Struct_ov003_021666c4_2*);
+extern "C" void SetNameTextSizes_ov003_02160794(Struct_ov003_021666c4_2*);
 
 // USA: func_ov003_021666c4
 extern "C" ARM void func_ov003_021666c4(Struct_ov003_021666c4_2* arg0) {
@@ -117,5 +117,5 @@ extern "C" ARM void func_ov003_021666c4(Struct_ov003_021666c4_2* arg0) {
     SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 16, 1);
     OpenMenuLayoutWindow_020813ec(var0, 16);
     arg0->unknown_464_ |= 0xd00000;
-    func_ov003_02160794(arg0);
+    SetNameTextSizes_ov003_02160794(arg0);
 }

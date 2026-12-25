@@ -2,8 +2,8 @@
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
 extern unsigned char gTransferWaitResult_ov031_02290c7c;
-extern "C" int func_ov031_02222e54(void);
-extern "C" int func_ov031_02227840(void);
+extern "C" int IsButtonBarNotClosing_ov031_02222e54(void);
+extern "C" int IsSettingsTransferInactive_ov031_02227840(void);
 extern "C" void RemoveWaitIndicator_ov031_02222bdc(void);
 extern "C" void* CloseScreenTextLayer_ov031_0223c7c4(int);
 extern "C" int CloseSubScreenMessage_ov031_02223440(void);
@@ -20,9 +20,9 @@ extern "C" ARM void func_ov031_0222ad40(void) {
 	if (gTransferWaitResult_ov031_02290c7c == 0) {
 		if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
 	}
-	if (func_ov031_02222e54() == 0) return;
+	if (IsButtonBarNotClosing_ov031_02222e54() == 0) return;
 	if (gTransferWaitResult_ov031_02290c7c == 0) {
-		if (func_ov031_02227840() == 0) return;
+		if (IsSettingsTransferInactive_ov031_02227840() == 0) return;
 	}
 
 	RemoveWaitIndicator_ov031_02222bdc();

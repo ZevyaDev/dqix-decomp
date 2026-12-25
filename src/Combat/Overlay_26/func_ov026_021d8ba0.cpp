@@ -147,7 +147,7 @@ extern "C" int GetGlobalFlags_0204671c(Struct_0204671c*);
 extern "C" void func_ov000_02180b3c(void*);
 extern "C" Struct_ov026_021d8ba0_8* func_ov000_0216f208(void*);
 extern "C" void func_ov000_0216118c(void*, int);
-extern "C" void func_ov000_02163710(void*, int);
+extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void*, int);
 extern "C" void func_ov000_02167e6c(unsigned char*);
 extern "C" Struct_020d6ec8* func_ov000_02163524(void*);
 extern "C" void func_020d6f44(Struct_020d6ec8*);
@@ -633,7 +633,7 @@ state1:
             ClearFlags04(gameResources, 0x400);
             func_ov000_0216118c(battleScene, 1);
         }
-        func_ov000_02163710(battleScene, 1);
+        RestoreBattleZoneModelVisibility_ov000_02163710(battleScene, 1);
         func_ov000_02167e6c((unsigned char*)battleScene);
         {
             Struct_020d6ec8* combatantSlots = func_ov000_02163524(battleScene);

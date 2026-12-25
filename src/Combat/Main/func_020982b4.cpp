@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_02098364(void* arg0);
+extern "C" void ResetGuestRecord_02098364(void* guest);
 
 struct Struct_020982b4_2 {
     unsigned char unknown_0_[0xe8];
@@ -50,7 +50,7 @@ extern "C" ARM void func_020982b4(Struct_020982b4_2* arg0) {
     Struct_020982b4_2* var2 = arg0;
     var0->pPartyMemberData_b5c_ = var1;
     for (int var3 = 0; var3 < 30; var3++, var2++) {
-        func_02098364(var2);
+        ResetGuestRecord_02098364(var2);
     }
     for (int var4 = 0; var4 < 3; var4++) {
         *(int*)((char*)arg0 + var4 * 4 + 0x1b68) = -1;

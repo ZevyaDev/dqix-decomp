@@ -16,16 +16,16 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov001_02164214(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" void func_ov001_02164248(void* arg0, int arg1, int arg2, int arg3, int arg4);
 
-extern "C" void func_ov001_0215acb4(Struct_02000c9c_37* arg0);
+extern "C" void ResetEventObjectSlot_ov001_0215acb4(Struct_02000c9c_37* eventObjectSlot);
 extern "C" Struct_ov001_0215ab54* GetEventActorState_ov001_0215ab20(int actorIndex);
-extern "C" void func_ov001_02159d9c(void* arg0);
+extern "C" void ResetEventActorState_ov001_02159d9c(void* actorState);
 extern "C" void func_ov001_02159ea8(void* arg0, int arg1);
 
 // USA: BindEventActor_ov001_0215ab54
 extern "C" ARM void BindEventActor_ov001_0215ab54(int objectType, int objectIndex, int actorIndex) {
     GameState* gameState = GameState::GetInstance();
     fix32_t radius = 0x1000;
-    func_ov001_0215acb4(&data_ov001_02165880.pEventObjectSlots_4_[actorIndex]);
+    ResetEventObjectSlot_ov001_0215acb4(&data_ov001_02165880.pEventObjectSlots_4_[actorIndex]);
 
     if (objectType == 0 || objectType == 1 || objectType == 4 || objectType == 5) {
         GameObject* object = NULL;
@@ -49,7 +49,7 @@ extern "C" ARM void BindEventActor_ov001_0215ab54(int objectType, int objectInde
 
     Struct_ov001_0215ab54* actorState = GetEventActorState_ov001_0215ab20(actorIndex);
     if (actorState == NULL) return;
-    func_ov001_02159d9c(actorState);
+    ResetEventActorState_ov001_02159d9c(actorState);
     func_ov001_02159ea8(actorState, actorIndex);
     actorState->radius_90_ = radius;
 }

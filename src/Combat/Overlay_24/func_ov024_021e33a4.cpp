@@ -30,7 +30,7 @@ extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 extern "C" void SetSleep_02088338(unsigned char*);
 extern "C" void* AddExtraTargetResult_ov024_021e8ca0(ActionRunner_ov024_021e2bd0*, int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*, void*, GameObject*, int, int, int, int);
-extern "C" void func_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
+extern "C" void AddTensionLostResult_ov024_021e8cfc(Struct_ov024_021e2bd0_3*, GameObject*, int, int);
 
 // USA: ApplySleepStatus_ov024_021e33a4
 extern "C" ARM unsigned long long ApplySleepStatus_ov024_021e33a4(Struct_ov024_021e2bd0_3* actionRunner, int attackerIndex, int targetIndex, Struct_ov024_021e303c* action, int amount) {
@@ -60,6 +60,6 @@ extern "C" ARM unsigned long long ApplySleepStatus_ov024_021e33a4(Struct_ov024_0
     SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0xe);
     void* extraResult = AddExtraTargetResult_ov024_021e8ca0((ActionRunner_ov024_021e2bd0*)actionRunner, messageId);
     if (extraResult) SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, extraResult, target, 0, 0, 0, 0);
-    if (hasTension) func_ov024_021e8cfc(actionRunner, target, 0, 0);
+    if (hasTension) AddTensionLostResult_ov024_021e8cfc(actionRunner, target, 0, 0);
     return resultFlags.unknown1_0_;
 }

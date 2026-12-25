@@ -21,7 +21,7 @@ struct Struct_ov031_022052b4_2 {
     unsigned char unknown_e_[2];
 };
 extern "C" int func_020c7fe0(void*, unsigned int*, int);
-extern "C" void func_ov031_02205174(int);
+extern "C" void FreeSocketCommand_ov031_02205174(int);
 extern "C" int DequeueValue_020c7ea0(void*, unsigned int*, int);
 extern "C" int EnqueueValue_020c7e0c(void*, unsigned int, int);
 
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_022052b4(void* arg0) {
         DequeueValue_020c7ea0(arg0, NULL, 0);
         if (var0->unknown_4_) var0->unknown_4_->unknown_6c_ = var2;
         if (var0->unknown_8_) EnqueueValue_020c7e0c(var0->unknown_8_, var2, 0);
-        func_ov031_02205174((int)var0);
+        FreeSocketCommand_ov031_02205174((int)var0);
         RemoveContextSwitchLock();
         SetIRQInterruptState(var1);
     }

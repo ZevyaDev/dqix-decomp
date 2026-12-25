@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_ov000_0217f5dc
-extern "C" ARM unsigned char func_ov000_0217f5dc(void* arg0) {
+// USA: IsPanelShown_ov000_0217f5dc
+extern "C" ARM unsigned char IsPanelShown_ov000_0217f5dc(void* panel) {
 #if defined(jpn)
-    return *(unsigned char*)((char*)arg0 + 0x485);
+    return *(unsigned char*)((char*)panel + 0x485);
 #else
-    return *(unsigned char*)((char*)arg0 + 0x445);
+    return *(unsigned char*)((char*)panel + 0x445);
 #endif
 }

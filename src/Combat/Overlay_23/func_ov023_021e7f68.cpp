@@ -13,7 +13,7 @@ struct Struct_ov023_021e7f68 {
 
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
-extern "C" void func_ov023_021e7cec(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(void* panel, int windowId, int x, int y);
 extern "C" void BuildPlayerInfoPanelProfileText_ov023_021e868c(void* panel);
 extern "C" void OpenTextWindow_0205d304(void* windowManager, const char* text, int arg2, unsigned char isVerticallyCentered,
                             unsigned char hasPageArrows, unsigned char isSizedToText, void* margins
@@ -27,7 +27,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, const char* text, i
 extern "C" ARM void func_ov023_021e7f68(void* arg0) {
     Struct_ov023_021e7f68* var0 = static_cast<Struct_ov023_021e7f68*>(arg0);
     CloseTextWindows_0205d6a0(((TextWindowManager_0205d6a0*)(&var0->unknown_78_)), 1);
-    func_ov023_021e7cec(arg0, 0xb, 3, 5);
+    SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(arg0, 0xb, 3, 5);
 #if defined(jpn)
     memset(var0->unknown_5d8_, 0, 0x800);
 #else

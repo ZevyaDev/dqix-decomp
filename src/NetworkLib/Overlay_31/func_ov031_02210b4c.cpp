@@ -12,9 +12,9 @@ struct Struct_ov031_02290f8c {
 struct Mutex;
 extern void UnlockMutex(Mutex*);
 
-extern "C" int func_ov031_02207434(void* arg0);
-extern "C" void func_ov031_02210358(int arg0, int arg1);
-extern "C" void func_ov031_022103dc(void* arg0);
+extern "C" int CloseSocket_ov031_02207434(void* socket);
+extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
+extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 
 // USA: func_ov031_02210b4c
 extern "C" ARM void func_ov031_02210b4c(void) {
@@ -24,19 +24,19 @@ extern "C" ARM void func_ov031_02210b4c(void) {
 	UnlockMutex((Mutex*)((char*)data_ov031_0224e588 + 0x1bc));
 
 	if (var0 >= 0) {
-		int var1 = func_ov031_02207434((void*)var0);
+		int var1 = CloseSocket_ov031_02207434((void*)var0);
 		if (var1 < 0) {
-			func_ov031_02210358(5, 5 - 0x37);
+			AbortDataTransferConnection_ov031_02210358(5, 5 - 0x37);
 		} else {
 			do {
 				SleepCurrentContext(100);
-				var1 = func_ov031_02207434((void*)var0);
+				var1 = CloseSocket_ov031_02207434((void*)var0);
 			} while (var1 == -26);
 			if (var1 != 0) {
-				func_ov031_02210358(5, 5 - 0x37);
+				AbortDataTransferConnection_ov031_02210358(5, 5 - 0x37);
 			}
 		}
 	}
 
-	func_ov031_022103dc((void*)1);
+	SetDataTransferConnectionState_ov031_022103dc((void*)1);
 }

@@ -3,7 +3,7 @@
 
 struct Struct_02097054_6;
 struct Struct_02097054_5;
-extern "C" struct Struct_02097054_6* func_02097224(struct Struct_02097054_5* arg0, int arg1);
+extern "C" struct Struct_02097054_6* FindMonsterInfo_02097224(struct Struct_02097054_5* monsterInfoTable, int monsterId);
 
 struct Vector3i;
 
@@ -11,7 +11,7 @@ struct Vector3i;
 extern "C" ARM void PlaceMonsterModel_ov014_02184c08(unsigned char* monsterPage) {
     void* monsterListItem = *(void**)(monsterPage + 0x48);
     if (monsterListItem == NULL) return;
-    struct Struct_02097054_6* monsterInfo = func_02097224((struct Struct_02097054_5*)(monsterPage + 0xc), *(short*)((char*)monsterListItem + 0xc));
+    struct Struct_02097054_6* monsterInfo = FindMonsterInfo_02097224((struct Struct_02097054_5*)(monsterPage + 0xc), *(short*)((char*)monsterListItem + 0xc));
     if (monsterInfo == NULL) return;
 
     int position[3];

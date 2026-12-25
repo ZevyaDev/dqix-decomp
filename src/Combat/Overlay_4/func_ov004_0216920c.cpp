@@ -117,7 +117,7 @@ extern "C" Struct_ov004_0216920c_8* FindMenuNumber_ov004_02168a38(void* menu, in
 extern "C" void func_02042764(void*, void*, int);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct Struct_ov004_0216920c_7* grid, unsigned short objectId, unsigned int row, unsigned int column);
 extern "C" void func_ov023_021f65d4(void*, int, int);
-extern "C" void func_ov023_021f9da0(void*, unsigned char);
+extern "C" void SetMenuGridCursorWrapped_ov023_021f9da0(void*, unsigned char);
 extern "C" void ShowPlayerRecords_ov004_02169b4c(void*);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
 
@@ -184,7 +184,7 @@ extern "C" ARM int RefreshPalsList_ov004_0216920c(struct Struct_ov004_0216920c_5
     }
     if (emptyRowCount == 8) {
         func_ov023_021f65d4(menu, 2, 8);
-        func_ov023_021f9da0(grid, 0);
+        SetMenuGridCursorWrapped_ov023_021f9da0(grid, 0);
     }
     func_ov023_021f65d4(menu, 0x14, 4);
     gPalsMenu_ov004_02171030->isOwnRecordsShown_198_ = 0;

@@ -1,21 +1,21 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0223bb58 {
-    unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned int attributes_0_;
+    unsigned short tileAttributes_4_;
     unsigned short unknown_6_;
 };
 
-// USA: func_ov031_0223bb58
-extern "C" ARM void func_ov031_0223bb58(void* arg0, int arg1, int arg2, int arg3) {
-    Struct_ov031_0223bb58* var0 = *(Struct_ov031_0223bb58**)((char*)arg0 + 0x8);
-    if (arg1 >= 0) {
-        var0[arg1].unknown_0_ = (var0[arg1].unknown_0_ & ~0xc00) | (arg2 << 10);
-        var0[arg1].unknown_4_ = (var0[arg1].unknown_4_ & ~0xf000) | (arg3 << 12);
+// USA: SetSpriteModeAndPalette_ov031_0223bb58
+extern "C" ARM void SetSpriteModeAndPalette_ov031_0223bb58(void* sprite, int entryIndex, int objMode, int paletteNumber) {
+    Struct_ov031_0223bb58* oamEntries = *(Struct_ov031_0223bb58**)((char*)sprite + 0x8);
+    if (entryIndex >= 0) {
+        oamEntries[entryIndex].attributes_0_ = (oamEntries[entryIndex].attributes_0_ & ~0xc00) | (objMode << 10);
+        oamEntries[entryIndex].tileAttributes_4_ = (oamEntries[entryIndex].tileAttributes_4_ & ~0xf000) | (paletteNumber << 12);
     } else {
-        for (int var1 = 0; var1 < *((unsigned char*)arg0 + 0xc); var1++) {
-            var0[var1].unknown_0_ = (var0[var1].unknown_0_ & ~0xc00) | (arg2 << 10);
-            var0[var1].unknown_4_ = (var0[var1].unknown_4_ & ~0xf000) | (arg3 << 12);
+        for (int i = 0; i < *((unsigned char*)sprite + 0xc); i++) {
+            oamEntries[i].attributes_0_ = (oamEntries[i].attributes_0_ & ~0xc00) | (objMode << 10);
+            oamEntries[i].tileAttributes_4_ = (oamEntries[i].tileAttributes_4_ & ~0xf000) | (paletteNumber << 12);
         }
     }
 }

@@ -19,8 +19,8 @@ struct Struct_ov031_0224f620_7 {
     unsigned int unknown_24_;
 };
 extern Struct_ov031_0224f620_7 gAOSSWirelessState_ov031_0224f620;
-extern "C" int func_ov031_0220c970(unsigned int, unsigned int);
-extern "C" int func_ov031_0220cae0(Struct_ov031_0221f26c*, Type_01ff8300);
+extern "C" int InitAccessPointConnection_ov031_0220c970(unsigned int, unsigned int);
+extern "C" int StartAccessPointWireless_ov031_0220cae0(Struct_ov031_0221f26c*, Type_01ff8300);
 extern "C" void func_ov031_0221ecc8();
 
 // USA: func_ov031_0221f26c
@@ -40,14 +40,14 @@ extern "C" THUMB int func_ov031_0221f26c(void* arg0, unsigned int arg1, unsigned
     gAOSSWirelessState_ov031_0224f620.unknown_8_->unknown_0_ = 3;
     gAOSSWirelessState_ov031_0224f620.unknown_1c_ = arg0;
     if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 0) {
-        if (func_ov031_0220c970(gAOSSWirelessState_ov031_0224f620.unknown_0_, 0x2300) != 0) {
+        if (InitAccessPointConnection_ov031_0220c970(gAOSSWirelessState_ov031_0224f620.unknown_0_, 0x2300) != 0) {
             SetIRQInterruptState(var0);
             return 0;
         }
         gAOSSWirelessState_ov031_0224f620.unknown_18_ = 1;
     }
     if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 1) {
-        if (func_ov031_0220cae0(gAOSSWirelessState_ov031_0224f620.unknown_8_, func_ov031_0221ecc8) != 3) {
+        if (StartAccessPointWireless_ov031_0220cae0(gAOSSWirelessState_ov031_0224f620.unknown_8_, func_ov031_0221ecc8) != 3) {
             SetIRQInterruptState(var0);
             return 0;
         }

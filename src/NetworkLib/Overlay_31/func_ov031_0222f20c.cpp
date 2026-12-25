@@ -9,10 +9,10 @@ extern "C" int func_ov031_02230df0(void);
 extern "C" void OpenDialog_ov031_02237b2c(int, int, int, int, int);
 extern "C" int func_ov031_022305a4(int arg0);
 extern "C" void func_ov031_0222fe30(int, int, int);
-extern "C" void func_ov031_02230120(void);
+extern "C" void PlaceConnectionSettingsRowSprites_ov031_02230120(void);
 extern "C" void func_ov031_02230e90(void);
 extern "C" void func_ov031_0222f68c(void);
-extern "C" void func_ov031_0223521c(void);
+extern "C" void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
 
 extern unsigned char gConnectionSettingsItemRows_ov031_02249054;
@@ -61,9 +61,9 @@ extern "C" ARM void func_ov031_0222f20c(int arg0) {
 			unsigned char var0 = (&gConnectionSettingsItemRows_ov031_02249054)[arg0];
 			int var1 = func_ov031_022305a4(var0);
 			func_ov031_0222fe30(0, 1, var1);
-			func_ov031_02230120();
+			PlaceConnectionSettingsRowSprites_ov031_02230120();
 		}
-		func_ov031_0223521c();
+		DisableScrollBarInput_ov031_0223521c();
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222f68c);
 		return;
 	}

@@ -20,7 +20,7 @@ struct Struct_ov024_021f8f20 {
     float unknown_124_;
 };
 
-extern "C" void func_ov024_021f8628(Struct_ov024_021f8f20* arg0, unsigned short arg1, GameObject* arg2, unsigned short* arg3);
+extern "C" void CommandAttackOnWeakestEnemy_ov024_021f8628(Struct_ov024_021f8f20* tacticAI, unsigned short memberIndex, GameObject* partyMember, unsigned short* chosenActionId);
 extern "C" void PrepareTacticAI_ov024_021f7478(Struct_ov024_021f8f20* tacticAI);
 
 extern Struct_ov024_021ff054 data_ov024_021ff054;
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov024_021f8f20(Struct_ov024_021f8f20* arg0, int arg1, i
         return;
     }
     if (var2 > 5) {
-        func_ov024_021f8628(arg0, arg2, var0, arg3);
+        CommandAttackOnWeakestEnemy_ov024_021f8628(arg0, arg2, var0, arg3);
         return;
     }
     arg0->unknown_124_ = 0.5f;

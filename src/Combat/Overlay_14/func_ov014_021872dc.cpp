@@ -6,7 +6,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov014_02186bc8_3;
-extern "C" short func_ov014_021874f8(struct Struct_ov014_02186bc8_3* arg0);
+extern "C" short CountDefeatedMonsterListItems_ov014_021874f8(struct Struct_ov014_02186bc8_3* defeatedMonsterList);
 struct Struct_ov014_021872dc;
 extern "C" short func_ov014_02187520(struct Struct_ov014_021872dc* arg0);
 struct Struct_ov014_021872dc_2;
@@ -14,7 +14,7 @@ extern "C" struct Struct_ov014_021872dc_2* func_ov014_02187340(void* arg0, int a
 
 // USA: func_ov014_021872dc
 extern "C" ARM struct Struct_ov014_021872dc_2* func_ov014_021872dc(unsigned char* arg0, int arg1) {
-    short var0 = func_ov014_021874f8((struct Struct_ov014_02186bc8_3*)arg0);
+    short var0 = CountDefeatedMonsterListItems_ov014_021874f8((struct Struct_ov014_02186bc8_3*)arg0);
     int var1 = var0 + 15;
     int var2 = var1 >> 3;
     int var3 = var1 + ((unsigned int)var2 >> 28);

@@ -37,7 +37,7 @@ struct Struct_02039df4;
 
 extern "C" int _s32_div_f(int arg0, int arg1);
 
-extern "C" void func_ov017_021c927c(int arg0, int arg1, int arg2, struct Struct_ov009_0218aa28 arg3, int arg4, int arg5, int arg6);
+extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int zoneId, int slotIndex, int monsterId, struct Struct_ov009_0218aa28 targetPosition, int targetFacing, int state, int targetObjectIndex);
 
 struct Struct_020781e8 {
     char unknown_0_[0x2];
@@ -94,7 +94,7 @@ extern "C" ARM int EnterFieldMonsterFleeAndFadeState_020781e8(struct Struct_0207
         int slotIndex = (monster->objectIndex_4_ - 0x70) % 0xc;
         if (slotIndex >= 0 && slotIndex < 0xc) {
             struct Struct_ov009_0218aa28 targetPositionCopy = *targetPosition;
-            func_ov017_021c927c(monsterZoneId, slotIndex, monsterId, targetPositionCopy, angle, 7, monster->targetObjectIndex_166_);
+            SendFieldMonsterMoveState_ov017_021c927c(monsterZoneId, slotIndex, monsterId, targetPositionCopy, angle, 7, monster->targetObjectIndex_166_);
         }
     }
     return 1;

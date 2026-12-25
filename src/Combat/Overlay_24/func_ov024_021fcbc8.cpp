@@ -4,7 +4,7 @@
 
 extern "C" int TrySelectTacticOption_ov024_021fe698(void* tacticAI, int option);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
-extern "C" int func_ov024_021eadfc(GameObject* arg0);
+extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject* combatant);
 
 struct Struct_ov024_021fcbc8 {
 	char unknown_0_[4];
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov024_021fcbc8(struct Struct_ov024_021fcbc8* arg0) {
 	if (!var0) return;
 	if (!TrySelectTacticOption_ov024_021fe698(arg0, 0x12)) return;
 	if (arg0->unknown_c_ <= 1) return;
-	if (func_ov024_021eadfc(arg0->unknown_8_)) return;
+	if (HasZeroMPCost_ov024_021eadfc(arg0->unknown_8_)) return;
 	char var1[0xc8];
 	memset(var1, 0, 0xc8);
 	*(float*)(var1 + 0xc4) = 1000.0f;

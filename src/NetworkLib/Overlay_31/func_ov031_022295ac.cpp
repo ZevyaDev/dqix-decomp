@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int useSubScreen);
-extern "C" int func_ov031_02222e54(void);
+extern "C" int IsButtonBarNotClosing_ov031_02222e54(void);
 extern "C" void FreeOAMEntry_ov031_0223da58(void* oamEntry);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" void CloseSubScreenMessage_ov031_02223440(void);
@@ -27,7 +27,7 @@ extern Struct_ov031_02290c5c_5 gOptionsPage_ov031_02290c5c;
 extern "C" ARM void func_ov031_022295ac(void) {
 	if (IsBrightnessFadeActive_ov031_0223c054(1)) return;
 	if (IsBrightnessFadeActive_ov031_0223c054(0)) return;
-	if (!func_ov031_02222e54()) return;
+	if (!IsButtonBarNotClosing_ov031_02222e54()) return;
 
 	FreeOAMEntry_ov031_0223da58(gOptionsPage_ov031_02290c5c.unknown_8_);
 	FreeCursorSprites_ov031_022238cc();

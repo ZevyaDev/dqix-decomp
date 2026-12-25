@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0223dd34
-extern "C" ARM int func_ov031_0223dd34(unsigned char* arg0, int arg1) {
-	int var0 = 0;
-	if (arg1 > 0) {
+// USA: GetBoundedStringLength_ov031_0223dd34
+extern "C" ARM int GetBoundedStringLength_ov031_0223dd34(unsigned char* text, int lengthLimit) {
+	int length = 0;
+	if (lengthLimit > 0) {
 		do {
-			if (arg0[var0] == 0) {
+			if (text[length] == 0) {
 				break;
 			}
-			var0++;
-		} while (var0 < arg1);
+			length++;
+		} while (length < lengthLimit);
 	}
-	return var0;
+	return length;
 }

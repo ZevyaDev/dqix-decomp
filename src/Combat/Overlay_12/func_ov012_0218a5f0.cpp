@@ -133,7 +133,7 @@ extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringLi
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void __clear(void* arg0, unsigned long arg1);
 extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, int font);
-extern "C" void func_ov012_021842a0(Struct_ov012_0218a5f0_4* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetProfileWindowPageNumber_ov012_021842a0(Struct_ov012_0218a5f0_4* profileMenu, int windowId, int page, int pageCount);
 
 // USA: BuildProfileOccupationText_ov012_0218a5f0
 extern "C" ARM void BuildProfileOccupationText_ov012_0218a5f0(Struct_ov012_0218a5f0_4* profileMenu, char* buffer, int hasFrame)
@@ -181,7 +181,7 @@ extern "C" ARM void BuildProfileOccupationText_ov012_0218a5f0(Struct_ov012_0218a
             AppendMenuEntry_02041b70(buffer, i % 10, capitalizedName);
         }
     }
-    func_ov012_021842a0(profileMenu, 11, page, pageCount);
+    SetProfileWindowPageNumber_ov012_021842a0(profileMenu, 11, page, pageCount);
 }
 
 #endif

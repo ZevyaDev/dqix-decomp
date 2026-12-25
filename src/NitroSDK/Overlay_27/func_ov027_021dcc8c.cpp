@@ -21,7 +21,7 @@ unsigned int SetIRQInterruptState(int);
 extern "C" unsigned int func_ov027_021dd55c(int);
 extern "C" void func_ov027_021db4e0(int arg0);
 extern "C" int func_ov027_021dcc48(void);
-extern "C" int func_ov027_021dd3b0(void);
+extern "C" int IsMultibootWorkerStarted_ov027_021dd3b0(void);
 
 // USA: func_ov027_021dcc8c
 extern "C" ARM int func_ov027_021dcc8c(void) {
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov027_021dcc8c(void) {
     } else if (var2->unknown_526_ == 0) {
         var2->unknown_5e4_ = 0;
         gMultibootWireless_ov027_021e33e0.unknown_8_->unknown_526_ = 1;
-        if (func_ov027_021dd3b0()) {
+        if (IsMultibootWorkerStarted_ov027_021dd3b0()) {
             func_ov027_021dd55c((unsigned int)func_ov027_021dcc80);
             var0 = 0;
         } else {

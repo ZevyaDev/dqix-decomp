@@ -16,7 +16,7 @@ struct Struct_020eebe0 {
 };
 
 extern Struct_020eebe0 gStreamTable_020eebe0[];
-extern "C" int func_02001878(Struct_020eebe0* arg0);
+extern "C" int FlushStream_02001878(Struct_020eebe0* stream);
 
 // USA: func_0200173c
 extern "C" ARM int func_0200173c(void) {
@@ -26,7 +26,7 @@ extern "C" ARM int func_0200173c(void) {
 
     do {
         if (var1->unknown_4_.unknown_0_7_ != 0) {
-            if (func_02001878(var1) != 0) {
+            if (FlushStream_02001878(var1) != 0) {
                 var0 = -1;
             }
         }

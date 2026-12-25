@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
 
-// USA: func_ov031_0221e650
-extern "C" THUMB int func_ov031_0221e650(const char* arg0) {
-    int var0 = 0;
-    if (arg0[var0] != 0) {
+// USA: GetStringLength_ov031_0221e650
+extern "C" THUMB int GetStringLength_ov031_0221e650(const char* string) {
+    int length = 0;
+    if (string[length] != 0) {
         do {
-            var0++;
-        } while (arg0[var0] != 0);
+            length++;
+        } while (string[length] != 0);
     }
-    return var0;
+    return length;
 }

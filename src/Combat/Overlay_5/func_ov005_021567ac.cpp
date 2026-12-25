@@ -60,17 +60,17 @@ extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equipMenu
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
-extern "C" int func_ov005_02157ae8(Struct_ov005_02153954* arg0, int arg1);
+extern "C" int CanChangeMemberEquipment_ov005_02157ae8(Struct_ov005_02153954* equipMenuUI, int memberIndex);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
-extern "C" int func_ov005_02155670(Struct_ov005_02153954* arg0, int arg1, int arg2);
+extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 
 // USA: func_ov005_021567ac
 extern "C" ARM void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, int arg2) {
     GameState::GetInstance();
     Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    if (!func_ov005_02157ae8(arg0, var0->unknown_4fc_))
+    if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var0->unknown_4fc_))
         return;
-    arg0->unknown_3d78_ = func_ov005_02155670(arg0, arg1, arg2);
+    arg0->unknown_3d78_ = GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
     if (arg0->unknown_3d78_ >= 8 && arg0->unknown_3d78_ < 24) {
         if (arg0->unknown_2d90_[arg0->unknown_3d78_].itemId_0_ == -1) {
             arg0->unknown_3d78_ = -1;

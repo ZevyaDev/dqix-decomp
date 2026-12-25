@@ -15,7 +15,7 @@ extern "C" void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 // USA: func_ov031_02223614
 extern "C" ARM void func_ov031_02223614(void* arg0, unsigned int arg1) {
 	void* var0 = OpenScreenTextLayer_ov031_0223c560(0, 0);
-	int var1 = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, arg1);
+	int var1 = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, arg1);
 	int var2 = func_ov031_022236d0();
 	DrawTextInBox_ov031_0223c980(var0, 0xd, 0x3c, 0xe6, 0x5e, 2, var2, var1);
 	unsigned char var3 = GetWifiSetupLanguage_ov031_02227548();

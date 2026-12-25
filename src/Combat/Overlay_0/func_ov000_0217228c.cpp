@@ -5,7 +5,7 @@ extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyO
 extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
-extern "C" int func_ov000_0217f5dc(void* arg0);
+extern "C" int IsPanelShown_ov000_0217f5dc(void* panel);
 
 struct Struct_ov000_0217228c {
     unsigned char unknown_0_[0x6c];
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov000_0217228c(struct Struct_ov000_0217228c* arg0) {
         }
 #endif
         void* var10 = FindPartyMemberPanel_ov000_02161318(arg0, arg0->unknown_70_[var9]);
-        if (var10 != NULL && func_ov000_0217f5dc(var10) != 0) {
+        if (var10 != NULL && IsPanelShown_ov000_0217f5dc(var10) != 0) {
             var7++;
         }
     }

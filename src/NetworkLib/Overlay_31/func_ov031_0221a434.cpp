@@ -3,7 +3,7 @@
 
 typedef void* (*Type_ov031_0221a434)(void*, unsigned int);
 
-extern "C" void func_ov031_02211b08(int arg0, int arg1);
+extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 
 extern char* data_ov031_0224e69c;
 extern void* gServiceHostRequestAllocDebugLabel_ov031_0224a244;
@@ -16,13 +16,13 @@ struct Struct_ov031_0221a434 {
 // USA: func_ov031_0221a434
 extern "C" ARM int func_ov031_0221a434(Type_ov031_0221a434 arg0, void* arg1) {
 	if (data_ov031_0224e69c != NULL) {
-		func_ov031_02211b08(9, 0xffffa1dc);
+		SetNetworkError_ov031_02211b08(9, 0xffffa1dc);
 		return 0;
 	}
 	void* var0 = arg0(&gServiceHostRequestAllocDebugLabel_ov031_0224a244, 0x1c20);
 	data_ov031_0224e69c = (char*)var0;
 	if (var0 == NULL) {
-		func_ov031_02211b08(9, 0xffffa1dc);
+		SetNetworkError_ov031_02211b08(9, 0xffffa1dc);
 		return 0;
 	}
 	VectorizedMemset(var0, 0, 0x1c20);

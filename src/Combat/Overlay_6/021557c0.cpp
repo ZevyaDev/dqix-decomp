@@ -144,7 +144,7 @@ extern "C" int func_020e12ec(char* arg0, const char* arg1);
 extern "C" void func_020de848(void* arg0);
 extern "C" int LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" void func_ov023_021dcd90(Struct_ov006_02154614_2* arg0, unsigned char arg1);
+extern "C" void SetItemInfoPanelShown_ov023_021dcd90(Struct_ov006_02154614_2* panel, unsigned char isShown);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(Struct_ov006_02154614_2* panel, int itemId);
 extern "C" void func_ov023_021dced4(Struct_ov006_02154614_2* arg0, unsigned char arg1);
 extern "C" const char** FindNounInTable_020e5294(void* nounTable, int nounId);
@@ -189,7 +189,7 @@ extern "C" ARM void LoadKrakPotItemInfo_ov006_021557c0(Struct_ov006_02154614* kr
             LoadItemTableById_020de980(krakPotMainScreen->itemTable_1288_, krakPotMainScreen->pNextItemDataAllocator_188_, fileData, fileSize, itemId);
             krakPotMainScreen->itemInfoPanel_ae4_.flags_774_ &= ~0x1000;
             krakPotMainScreen->itemInfoPanel_ae4_.pItemTable_48_ = krakPotMainScreen->itemTable_1288_;
-            func_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
+            SetItemInfoPanelShown_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
             backgroundLoader->RemoveTask(krakPotMainScreen->loadTaskId_ad4_);
             krakPotMainScreen->pLoadedItemData_1dc_ = FindItemData_020dedd0((ItemTable_0201099c_10*)krakPotMainScreen->itemTable_1288_, itemId);
             krakPotMainScreen->flags_ae2_ &= ~2;
@@ -201,7 +201,7 @@ extern "C" ARM void LoadKrakPotItemInfo_ov006_021557c0(Struct_ov006_02154614* kr
         krakPotMainScreen->flags_ae2_ &= ~2;
         krakPotMainScreen->flags_ae2_ |= 0x40;
         krakPotMainScreen->itemInfoPanel_ae4_.flags_774_ &= ~0x1000;
-        func_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
+        SetItemInfoPanelShown_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
         SetItemInfoPanelItem_ov023_021dcae0(&krakPotMainScreen->itemInfoPanel_ae4_, krakPotMainScreen->ingredientId_12b8_);
         return;
     }
@@ -245,7 +245,7 @@ extern "C" ARM void LoadKrakPotItemInfo_ov006_021557c0(Struct_ov006_02154614* kr
         krakPotMainScreen->pItemDataAllocator_184_ = krakPotMainScreen->pNextItemDataAllocator_188_;
         krakPotMainScreen->pNextItemDataAllocator_188_ = previousAllocator;
         krakPotMainScreen->itemInfoPanel_ae4_.pItemTable_48_ = krakPotMainScreen->itemTable_1288_;
-        func_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
+        SetItemInfoPanelShown_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 1);
         const char* ingredientNames[3] = {0};
         if (krakPotMainScreen->pItemNames_1ac_ != 0) {
 #if defined(jpn)

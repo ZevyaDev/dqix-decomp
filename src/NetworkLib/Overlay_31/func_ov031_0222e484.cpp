@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_0222e484(void) {
     else if (var3 >= -53299) var4 = 2;
     else var4 = 0;
     void* var5 = OpenScreenTextLayer_ov031_0223c560(0, data_ov031_02248f2c[GetWifiSetupLanguage_ov031_02227548()]);
-    int var6 = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, var4);
+    int var6 = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, var4);
     FormatToSizedBuffer_020c7170(var1, 8, data_ov031_0224bb08, -gConnectionErrorCode_ov031_02290c9c);
     func_ov031_0223dd60(var2, var1, 8);
     unsigned short var7 = data_ov031_02248f3e[GetWifiSetupLanguage_ov031_02227548() * 2];

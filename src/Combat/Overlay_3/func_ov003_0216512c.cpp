@@ -56,7 +56,7 @@ extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menu
 extern "C" void func_ov017_021cea8c(void);
 extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
-extern "C" void func_ov003_02166f80(void* arg0, int arg1, int arg2);
+extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void* pattyMenu, int windowId, int hasCursorMark);
 
 // USA: func_ov003_0216512c
 extern "C" ARM void func_ov003_0216512c(struct Struct_ov003_0216512c* arg0) {
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov003_0216512c(struct Struct_ov003_0216512c* arg0) {
         arg0->unknown_4a4_ = 0;
         StopNoticeQueue_020939fc(var0);
     } else if (arg0->unknown_4a4_ == 3) {
-        func_ov003_02166f80(arg0, arg0->unknown_488_, 0);
+        SetPattyMenuWindowCursorMark_ov003_02166f80(arg0, arg0->unknown_488_, 0);
         arg0->unknown_4a3_ = 10;
         arg0->unknown_4a4_ = 1;
     }

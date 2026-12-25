@@ -8,20 +8,20 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 
 struct Struct_ov024_021ddc80_5 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 
-// USA: func_ov024_021e8cfc
-extern "C" ARM void* func_ov024_021e8cfc(struct Struct_ov024_021ddc80_5* arg0, void* arg1, int arg2, int arg3) {
-    void* var0 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var0) return 0;
-    if (arg3) {
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var0, 0xf1);
+// USA: AddTensionLostResult_ov024_021e8cfc
+extern "C" ARM void* AddTensionLostResult_ov024_021e8cfc(struct Struct_ov024_021ddc80_5* actionRunner, void* combatant, int flagIndex, int addRemovedMessage) {
+    void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!result) return 0;
+    if (addRemovedMessage) {
+        AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, 0xf1);
     }
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var0, 0x25c);
-    AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_, var0, 1);
-    ((unsigned char*)arg0->pBattle_10_)[0x8e02] = ((unsigned char*)arg0->pBattle_10_)[0x8e02] + 1;
-    union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var1;
-    var1.unknown_0_ = 0;
-    var1.unknown_4_ = 0;
-    SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var1, (unsigned char)arg2);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var0, arg1, 0, var1.unknown1_0_, 0);
-    return var0;
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, 0x25c);
+    AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_, result, 1);
+    ((unsigned char*)actionRunner->pBattle_10_)[0x8e02] = ((unsigned char*)actionRunner->pBattle_10_)[0x8e02] + 1;
+    union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;
+    resultFlags.unknown_0_ = 0;
+    resultFlags.unknown_4_ = 0;
+    SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, (unsigned char)flagIndex);
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, combatant, 0, resultFlags.unknown1_0_, 0);
+    return result;
 }

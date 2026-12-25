@@ -20,7 +20,7 @@ struct Struct_021023c0;
 extern Struct_021023c0 data_021023c0, gWirelessRecordShare_02102be0;
 extern int data_020ef7a8;
 extern "C" void SetLocalWirelessLinkError_0202c848(int);
-extern "C" void func_0202dd98();
+extern "C" void StopLocalWirelessLink_0202dd98();
 
 // USA: func_0202d3e0
 extern "C" ARM void func_0202d3e0(Struct_0202d3e0* arg0) {
@@ -44,7 +44,7 @@ extern "C" ARM void func_0202d3e0(Struct_0202d3e0* arg0) {
                         if (var1 == 0) var0 = 1;
                         else { SetLocalWirelessLinkError_0202c848(var1); var0 = 0; }
                     }
-                    if (!var0) func_0202dd98();
+                    if (!var0) StopLocalWirelessLink_0202dd98();
                     break;
                 }
             } else if (gLocalWirelessLink_021015a0.unknown_34_ == 5) {
@@ -52,7 +52,7 @@ extern "C" ARM void func_0202d3e0(Struct_0202d3e0* arg0) {
                 int var3 = StartWirelessRecordShare_020d5d34(&gWirelessRecordShare_02102be0, 13, var2, 0x74, data_020ef7a8);
                 if (var3) {
                     SetLocalWirelessLinkError_0202c848(var3);
-                    func_0202dd98();
+                    StopLocalWirelessLink_0202dd98();
                 } else {
                     gLocalWirelessLink_021015a0.unknown_10_ = 5;
                     if (gLocalWirelessLink_021015a0.unknown_18_) gLocalWirelessLink_021015a0.unknown_18_(arg0);

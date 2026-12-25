@@ -4,7 +4,7 @@
 
 extern "C" int DequeueValue_020c7ea0(void* queue, unsigned int* value, int flags);
 extern "C" void EnqueueValue_020c7e0c(void* queue, int value, int flags);
-extern "C" void func_ov031_02205174(int arg0);
+extern "C" void FreeSocketCommand_ov031_02205174(int command);
 
 struct Struct_ov031_02206b68 { char unknown_0_[8]; void* unknown_8_; };
 
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_02206b68(char* arg0) {
 				if (((struct Struct_ov031_02206b68*)var1)->unknown_8_ != 0) {
 					EnqueueValue_020c7e0c(((struct Struct_ov031_02206b68*)var1)->unknown_8_, -11, 0);
 				}
-				func_ov031_02205174((int)var1);
+				FreeSocketCommand_ov031_02205174((int)var1);
 			}
 		} while (DequeueValue_020c7ea0(arg0, &var1, 0));
 	}

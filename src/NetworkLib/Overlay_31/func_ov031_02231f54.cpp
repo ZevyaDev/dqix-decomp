@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02227bc8(void);
+extern "C" int GetSimpleStartProgress_ov031_02227bc8(void);
 extern unsigned char gIsSimpleStartReady_ov031_02290cb8;
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_02231df8(void);
@@ -12,7 +12,7 @@ extern "C" void func_ov031_02231fd8(void);
 
 // USA: func_ov031_02231f54
 extern "C" ARM void func_ov031_02231f54(void) {
-	int var0 = func_ov031_02227bc8();
+	int var0 = GetSimpleStartProgress_ov031_02227bc8();
 	switch (var0) {
 	case 1:
 		gIsSimpleStartReady_ov031_02290cb8 = 1;

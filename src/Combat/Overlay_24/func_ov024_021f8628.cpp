@@ -3,9 +3,9 @@
 
 struct Struct_02053dc0;
 struct Struct_ov024_021f8628_2 {
-    short unknown_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    short actionId_0_;
+    unsigned char targetIndex_2_;
+    unsigned char targetGroup_3_;
 };
 extern "C" struct Struct_ov024_021f8628_2* GetBattleCommand_02053dc0(struct Struct_02053dc0* partyMember);
 
@@ -20,41 +20,41 @@ extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
 struct Struct_ov024_021f8628 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
     char unknown_2_[4];
-    unsigned char unknown_6_[8];
-    unsigned char unknown_e_0_ : 4;
+    unsigned char enemySlots_6_[8];
+    unsigned char enemyCount_e_0_ : 4;
     char unknown_f_[9];
 };
 
-// USA: func_ov024_021f8628
-extern "C" ARM int func_ov024_021f8628(char** arg0, void* arg1, struct Struct_02053dc0* arg2, unsigned short* arg3) {
-    struct Struct_ov024_021f8628_2* var0 = GetBattleCommand_02053dc0(arg2);
-    if (!var0) return 0;
+// USA: CommandAttackOnWeakestEnemy_ov024_021f8628
+extern "C" ARM int CommandAttackOnWeakestEnemy_ov024_021f8628(char** tacticAI, void* memberIndex, struct Struct_02053dc0* partyMember, unsigned short* chosenActionId) {
+    struct Struct_ov024_021f8628_2* command = GetBattleCommand_02053dc0(partyMember);
+    if (!command) return 0;
 
-    int var1 = 0;
-    float var2 = 1.1f;
-    int var3 = 0;
-    int var4 = 0;
-    struct Struct_ov024_021f8628* var5 = (struct Struct_ov024_021f8628*)(*arg0 + 0x81b0);
-    for (int var6 = 0; var6 < var5->unknown_1_4_; var6++) {
-        for (int var7 = 0; var7 < var5[var6].unknown_e_0_; var7++) {
-            GameObject* var8 = GetEnemyByID_ov000_021536f8((int)*arg0, (short)(var5[var6].unknown_6_[var7] + 0xc0));
-            if (var8 == 0) continue;
-            if (IsDead_02010088((struct Struct_02010088*)var8)) continue;
-            if (GetHPRatio_ov024_021db358(var8) < var2) {
-                var2 = GetHPRatio_ov024_021db358(var8);
-                var3 = var6;
-                var1 = var5[var6].unknown_6_[var7] + 0xc0;
-                var4 = 1;
+    int targetIndex = 0;
+    float lowestHPRatio = 1.1f;
+    int targetGroup = 0;
+    int hasTarget = 0;
+    struct Struct_ov024_021f8628* enemyGroups = (struct Struct_ov024_021f8628*)(*tacticAI + 0x81b0);
+    for (int i = 0; i < enemyGroups->enemyGroupCount_1_4_; i++) {
+        for (int j = 0; j < enemyGroups[i].enemyCount_e_0_; j++) {
+            GameObject* enemy = GetEnemyByID_ov000_021536f8((int)*tacticAI, (short)(enemyGroups[i].enemySlots_6_[j] + 0xc0));
+            if (enemy == 0) continue;
+            if (IsDead_02010088((struct Struct_02010088*)enemy)) continue;
+            if (GetHPRatio_ov024_021db358(enemy) < lowestHPRatio) {
+                lowestHPRatio = GetHPRatio_ov024_021db358(enemy);
+                targetGroup = i;
+                targetIndex = enemyGroups[i].enemySlots_6_[j] + 0xc0;
+                hasTarget = 1;
             }
         }
     }
-    if (!var4) return 0;
+    if (!hasTarget) return 0;
 
-    var0->unknown_0_ = 1;
-    var0->unknown_2_ = var1;
-    var0->unknown_3_ = var3;
-    *arg3 = 1;
+    command->actionId_0_ = 1;
+    command->targetIndex_2_ = targetIndex;
+    command->targetGroup_3_ = targetGroup;
+    *chosenActionId = 1;
     return 1;
 }

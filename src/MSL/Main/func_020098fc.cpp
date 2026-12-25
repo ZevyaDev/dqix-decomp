@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_0200961c(void* arg0, unsigned char arg1);
+extern "C" void RoundUpDecimalDigits_0200961c(void* decimal, unsigned char digitCount);
 
 struct Struct_020098fc {
     unsigned char unknown_0_;
@@ -36,5 +36,5 @@ extern "C" ARM void func_020098fc(Struct_020098fc* arg0, char* arg1, unsigned sh
     }
     if ((arg0->unknown_5_[var0 - 1] & 1) == 0) return;
 callOther:
-    func_0200961c(arg0, arg0->digitCount_4_);
+    RoundUpDecimalDigits_0200961c(arg0, arg0->digitCount_4_);
 }

@@ -16,7 +16,7 @@ struct Struct_ov031_02202e44 {
 struct Struct_ov031_0224c980_4 { char unknown_0_[0x40]; void (*unknown_40_)(void*); char unknown_44_[0xc]; unsigned int localIPAddress_50_; };
 extern Struct_ov031_0224c980_4 gIPStack_ov031_0224c980;
 extern "C" int func_ov031_022007a4(unsigned int);
-extern "C" unsigned int func_ov031_02200684(void*, unsigned int);
+extern "C" unsigned int CalculateChecksum_ov031_02200684(void*, unsigned int);
 extern "C" void func_ov031_02200e38(void*, unsigned int, int);
 extern "C" Struct_ov031_02202e44* func_ov031_02202b78(Struct_ov031_02202e44*, int*);
 extern "C" void func_ov031_0220296c(Struct_ov031_02202e44*, void*, unsigned int);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_02202e44(Struct_ov031_02202e44* arg0, unsigned in
     if (var1 != var0) {
         if (!func_ov031_022007a4(var1)) return;
         if (arg1 < inline_ov031_02202e44(arg0->unknown_2_)) return;
-        if (func_ov031_02200684(arg0, (arg0->unknown_0_ & 15) << 2) != 0xffff) return;
+        if (CalculateChecksum_ov031_02200684(arg0, (arg0->unknown_0_ & 15) << 2) != 0xffff) return;
         if (gIPStack_ov031_0224c980.localIPAddress_50_ == DestinationAddress02202e44(arg0))
             func_ov031_02200e38((char*)arg0 - 8, SourceAddress02202e44(arg0), 1);
     }

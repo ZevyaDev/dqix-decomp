@@ -22,8 +22,8 @@ struct GameState;
 
 extern "C" char* func_0205ec34();
 extern "C" int func_0206dfb0(int, unsigned char*, int);
-extern "C" int func_0206eb98(unsigned char*, int);
-extern "C" void func_0206dd68(void*, int);
+extern "C" int IsScriptFlagSet_0206eb98(unsigned char*, int);
+extern "C" void RemoveNPCPlacement_0206dd68(void*, int);
 
 struct Struct_02108cec {
     unsigned char unknown_0_[0xa];
@@ -61,7 +61,7 @@ extern "C" ARM int func_0206d4e0(void* arg0, int arg1) {
                 return 1;
             }
         } else if (var8 == 2) {
-            int var10 = func_0206eb98((unsigned char*)var4, (unsigned short)var6);
+            int var10 = IsScriptFlagSet_0206eb98((unsigned char*)var4, (unsigned short)var6);
             if ((var2 != 0 && var10 == 0) || (var2 == 0 && var10 != 0)) {
                 return 1;
             }
@@ -85,7 +85,7 @@ extern "C" ARM int func_0206d4e0(void* arg0, int arg1) {
     int var13 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var5 + 8)))->ToInt();
     int var14 = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var5 + 0x10)))->ToInt();
     if (var13 != gNPCPlacementParseState_02108cec.unknown_c_) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var14);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var14);
         return 1;
     }
 
@@ -98,7 +98,7 @@ extern "C" ARM int func_0206d4e0(void* arg0, int arg1) {
     int var16 = arg1 - var3 * 2 - var0;
     var15->npcId_0_ = (unsigned char)var14;
     if (var16 < 4) {
-        func_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var15->npcId_0_);
+        RemoveNPCPlacement_0206dd68(gNPCPlacementParseState_02108cec.pPlacementList_10_, var15->npcId_0_);
         return 1;
     }
 
@@ -108,7 +108,7 @@ extern "C" ARM int func_0206d4e0(void* arg0, int arg1) {
         var15->animationIndex_1e_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var17 + 8)))->ToInt();
     }
     var15->scriptOrder_44_ = gNPCPlacementParseState_02108cec.placementCount_a_;
-    var15->unknown_a_2_ = 1;
-    func_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var15);
+    var15->hasFlagConditions_a_2_ = 1;
+    AddNPCPlacement_0206db48(gNPCPlacementParseState_02108cec.pPlacementList_10_, var15);
     return 1;
 }

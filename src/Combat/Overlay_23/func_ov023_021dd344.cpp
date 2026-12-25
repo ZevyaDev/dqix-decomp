@@ -6,7 +6,7 @@ extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg
 #define func_ov023_021dcedc func_ov023_021dd7e0
 #endif
 extern "C" void func_ov023_021dcedc(void* arg0, void* arg1);
-extern "C" int func_ov023_021ddc98(void* arg0, int arg1, unsigned short arg2, int arg3);
+extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 extern int data_ov023_021ff9e0[];
 
 struct Struct_ov023_021dd344 {
@@ -41,9 +41,9 @@ extern "C" ARM void func_ov023_021dd344(struct Struct_ov023_021dd344* arg0) {
     func_ov023_021dcedc(arg0, var0);
 
     if (*(int*)((char*)arg0 + TEXT_SAVED_POSITION) != 0) {
-        func_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_SAVED_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
+        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_SAVED_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
     } else {
-        int var1 = func_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
+        int var1 = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 1);
         *(int*)((char*)arg0 + TEXT_SAVED_POSITION) = *(int*)((char*)arg0 + TEXT_POSITION);
         *(int*)((char*)arg0 + TEXT_LAST_LENGTH) = var1;
         *(int*)((char*)arg0 + TEXT_POSITION) = *(int*)((char*)arg0 + TEXT_POSITION) + var1;

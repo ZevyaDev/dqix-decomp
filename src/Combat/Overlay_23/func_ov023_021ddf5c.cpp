@@ -26,7 +26,7 @@ extern "C" void DrawLayoutElements_ov023_021e257c(void* layout);
 extern "C" void* SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
 extern "C" int IsItemEquippedByPartyMember_020dd718(int memberIndex, int itemId);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
-extern "C" int func_ov023_021ddc98(void* arg0, int arg1, unsigned short arg2, int arg3);
+extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 extern "C" long labs(long);
 
 #if defined(jpn)
@@ -536,9 +536,9 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
     }
 
     if (panel->statsCharacterDataOffset_768_) {
-        func_ov023_021ddc98(textWindow, panel->statsCharacterDataOffset_768_, (unsigned short)data_ov023_021ff9e0.paletteIndex_c_, 0);
+        LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->statsCharacterDataOffset_768_, (unsigned short)data_ov023_021ff9e0.paletteIndex_c_, 0);
     } else {
-        int characterDataSize = func_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)data_ov023_021ff9e0.paletteIndex_c_, 0);
+        int characterDataSize = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, panel->characterDataOffset_75c_, (unsigned short)data_ov023_021ff9e0.paletteIndex_c_, 0);
         panel->statsCharacterDataOffset_768_ = panel->characterDataOffset_75c_;
         panel->statsCharacterDataSize_76c_ = characterDataSize;
         panel->characterDataOffset_75c_ = panel->characterDataOffset_75c_ + characterDataSize;

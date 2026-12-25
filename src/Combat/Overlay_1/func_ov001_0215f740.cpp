@@ -15,7 +15,7 @@ extern const char gNPCSpriteFileNameFormat_ov001_021657d4[];
 struct NPCSpriteCache_0204027c_2;
 extern "C" int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2* spriteCache, const char* name);
 struct Struct_0204039c;
-extern "C" void func_0204039c(struct Struct_0204039c* arg0, int arg1);
+extern "C" void ReleaseNPCSpriteSlot_0204039c(struct Struct_0204039c* spriteCache, int spriteSlotIndex);
 
 struct Struct_0203d028_10;
 extern "C" void func_0204128c(struct Struct_0203d028_10* arg0);
@@ -25,7 +25,7 @@ struct Struct_0203dd10;
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10* npcManager, unsigned int index, int npc);
 
 struct Struct_ov001_0215f740 { int objectType_0_; int objectIndex_4_; int unknown_8_; int unknown_c_; };
-extern "C" void func_ov001_0215acb4(Struct_ov001_0215f740* arg0);
+extern "C" void ResetEventObjectSlot_ov001_0215acb4(Struct_ov001_0215f740* eventObjectSlot);
 
 struct Struct_ov001_02165880_38 { char unknown_0_[4]; Struct_ov001_0215f740* pEventObjectSlots_4_; };
 extern Struct_ov001_02165880_38 data_ov001_02165880;
@@ -51,7 +51,7 @@ extern "C" ARM int RunRemoveNPCScriptCommand_ov001_0215f740(void* args) {
         sprintf(spriteFileName, gNPCSpriteFileNameFormat_ov001_021657d4, npcData + 4);
 #endif
         int spriteSlotIndex = FindNPCSpriteSlotByName_02040404(spriteCache, spriteFileName);
-        func_0204039c((struct Struct_0204039c*)spriteCache, spriteSlotIndex);
+        ReleaseNPCSpriteSlot_0204039c((struct Struct_0204039c*)spriteCache, spriteSlotIndex);
     } else {
         if (npc->pModelObject_18_ != 0) {
             ((Object3D*)((unsigned char*)npc->pModelObject_18_))->Destroy();
@@ -65,7 +65,7 @@ extern "C" ARM int RunRemoveNPCScriptCommand_ov001_0215f740(void* args) {
         for (int i = 0; i < 0x20; i++) {
             if (data_ov001_02165880.pEventObjectSlots_4_[i].objectType_0_ == 2 || data_ov001_02165880.pEventObjectSlots_4_[i].objectType_0_ == 6) {
                 if (data_ov001_02165880.pEventObjectSlots_4_[i].objectIndex_4_ == npcIndex) {
-                    func_ov001_0215acb4(&data_ov001_02165880.pEventObjectSlots_4_[i]);
+                    ResetEventObjectSlot_ov001_0215acb4(&data_ov001_02165880.pEventObjectSlots_4_[i]);
                 }
             }
         }

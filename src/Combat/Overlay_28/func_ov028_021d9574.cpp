@@ -17,8 +17,8 @@ struct Struct_ov028_021d9574 {
 };
 
 long long GetCurrentTimestamp(void);
-extern "C" void func_ov028_021d8d40(
-    struct Struct_ov001_02155d54* arg0, int arg1);
+extern "C" void UpdateStaffRoll_ov028_021d8d40(
+    struct Struct_ov001_02155d54* staffRollPlayer, int elapsedFrames);
 
 // USA: func_ov028_021d9574
 extern "C" ARM void func_ov028_021d9574(struct Struct_ov028_021d9574* arg0) {
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov028_021d9574(struct Struct_ov028_021d9574* arg0) {
     if (arg0->unknown_9c_ == arg0->unknown_98_) {
         return;
     }
-    func_ov028_021d8d40(
+    UpdateStaffRoll_ov028_021d8d40(
         (struct Struct_ov001_02155d54*)arg0, arg0->unknown_9c_ - arg0->unknown_98_);
     arg0->unknown_a0_ = (arg0->unknown_a0_ == 0);
     arg0->unknown_b0_ = arg0->unknown_90_ - arg0->unknown_a8_;

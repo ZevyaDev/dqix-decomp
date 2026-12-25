@@ -4,7 +4,7 @@ struct Struct_0202db64;
 
 extern "C" ARM void func_ov031_02239368(int arg0);
 extern "C" void func_ov031_02239448(unsigned short* arg0);
-extern "C" void func_ov031_022393e4(int arg0);
+extern "C" void SetWirelessError_ov031_022393e4(int errorCode);
 extern "C" int func_020d507c(int arg0, struct Struct_0202db64* arg1);
 
 struct Struct_ov031_02290d18_5 { void* unknown_0_; struct Struct_0202db64* pWirelessSession_4_; };
@@ -17,7 +17,7 @@ extern "C" ARM int func_ov031_02239404(void) {
     if (var0 == 2) {
         return 1;
     }
-    func_ov031_022393e4(var0);
+    SetWirelessError_ov031_022393e4(var0);
     func_ov031_02239368(9);
     return 0;
 }

@@ -3,7 +3,7 @@
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int func_ov023_021ddc34(void* arg0, short arg1, short arg2, short arg3, short arg4);
 extern "C" void DrawItemInfoPanelPlaces_ov023_021db634(void* layout, void* textWindow);
-extern "C" int func_ov023_021ddc98(void* arg0, int arg1, unsigned short arg2, int arg3);
+extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 extern int data_ov023_021ff9e0[];
 
 #if defined(jpn)
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov023_021e0eb8(void* arg0) {
             DrawItemInfoPanelPlaces_ov023_021db634((char*)arg0 + 0xcc, var0);
         }
 
-        int var1 = func_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 0);
+        int var1 = LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(var0, *(int*)((char*)arg0 + TEXT_POSITION), (unsigned short)data_ov023_021ff9e0[3], 0);
         *(int*)((char*)arg0 + TEXT_POSITION) = *(int*)((char*)arg0 + TEXT_POSITION) + var1;
     }
 }

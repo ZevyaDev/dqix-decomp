@@ -10,11 +10,11 @@
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
-extern "C" int func_ov002_02154b94(void *arg0, int arg1);
+extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
 extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
 extern "C" int *func_0202ae18(void);
 extern "C" void func_ov002_02153e90(char *arg0);
-extern "C" int func_ov002_02154a6c(char *arg0, int arg1, int arg2);
+extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(char *arg0, int targetIndex, int casterIndex);
 extern "C" int func_ov002_02153be0(char *arg0, int arg1, int arg2);
 extern "C" void RevivePartyMember_02048150(GameObject *gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -53,11 +53,11 @@ extern "C" ARM int ReviveFieldActionTargets_ov002_02154230(char *actionContext, 
         struct Struct_ov002_02154230_2 *effectResult = &results[i];
         int targetIndex                  = request->targetIndices_4_[i];
         if (!IsInParty_02086ef0(party, targetIndex)) effectResult->isReplyPending_4_ = 1;
-        if (!func_ov002_02154a6c(actionContext, targetIndex, request->casterIndex_2_)) {
+        if (!ArePartyMembersInSameZone_ov002_02154a6c(actionContext, targetIndex, request->casterIndex_2_)) {
             effectResult->result_0_ = 1;
             continue;
         }
-        if (func_ov002_02154b94(actionContext, targetIndex)) {
+        if (IsPartyMemberInBattle_ov002_02154b94(actionContext, targetIndex)) {
             effectResult->result_0_ = 2;
             continue;
         }

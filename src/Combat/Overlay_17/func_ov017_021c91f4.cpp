@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
-extern "C" int func_ov017_021d446c(void* arg0, void* arg1, int arg2);
+extern "C" int FindPacketFieldMonster_ov017_021d446c(void* monsterReference, void* foundMonster, int state);
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(Struct_02033834* object, int angle);
 extern "C" void SetFieldMonsterState_02076ccc(void*, int);
@@ -17,7 +17,7 @@ struct Struct_ov017_021c91f4 {
 // USA: func_ov017_021c91f4
 extern "C" ARM void func_ov017_021c91f4(int arg0, Struct_ov017_021c91f4* arg1) {
     int var0[3];
-    if (!func_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
+    if (!FindPacketFieldMonster_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
     if (*(int*)((char*)var0[2] + 0x130) == 9) return;
     Vector3i var1;
     var1.x = arg1->unknown_c_;

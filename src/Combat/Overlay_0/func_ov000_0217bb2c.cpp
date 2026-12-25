@@ -10,7 +10,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" int func_ov000_0217ab48(void* arg0);
+extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void* panel);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 
@@ -27,7 +27,7 @@ struct Struct_ov000_0217bb2c_3 {
 extern "C" int UpdatePanelSpellMenu_ov000_0217b518(void* panel, int panelCount, int enemyTargetCount);
 extern "C" int UpdatePanelAbilityMenu_ov000_0217b6d0(void* panel, int panelCount, int enemyTargetCount);
 extern "C" int UpdatePanelItemMenu_ov000_0217b8a4(void* panel, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217629c(void* arg0);
+extern "C" void ClosePanelMenuWindow_ov000_0217629c(void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" Struct_ov000_0217bb2c_3* FindPanelActionData_ov000_02170cf8(void* panel, int actionId);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
@@ -93,7 +93,7 @@ extern "C" ARM int UpdatePanelAllyTargetMenu_ov000_0217bb2c(Struct_ov000_0217bb2
         panel->targetListPanelCount_441_ = panelCount;
         panel->savedTargetMemberIndex_442_ = panel->pAllyTargetIndices_30_[panel->allyTargetRow_21_];
         panel->isTargetListReopening_444_ = 1;
-        func_ov000_0217629c(panel);
+        ClosePanelMenuWindow_ov000_0217629c(panel);
         panel->windowStack_10_[panel->windowStackTop_18_] = 0;
         panel->windowStackTop_18_--;
         panel->allyTargetRow_21_ = -1;
@@ -139,8 +139,8 @@ extern "C" ARM int UpdatePanelAllyTargetMenu_ov000_0217bb2c(Struct_ov000_0217bb2
             panel->windowStackTop_18_++;
             panel->windowStack_10_[panel->windowStackTop_18_] = 100;
         }
-    } else if (func_ov000_0217ab48(panel)) {
-        func_ov000_0217629c(panel);
+    } else if (IsPanelMenuCancelPressed_ov000_0217ab48(panel)) {
+        ClosePanelMenuWindow_ov000_0217629c(panel);
         panel->windowStack_10_[panel->windowStackTop_18_] = 0;
         panel->windowStackTop_18_--;
         panel->allyTargetRow_21_ = -1;

@@ -15,17 +15,17 @@ struct TextWindow_0207fdcc {
 extern "C" struct TextWindow_0207fdcc* FindMenuLayoutWindow_02081da8(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
-// USA: func_ov003_02166f80
-extern "C" ARM void func_ov003_02166f80(void* arg0, int arg1, int arg2) {
-    struct MenuLayout_0207fdcc_2* var0 = *(struct MenuLayout_0207fdcc_2**)((char*)arg0 + Enum_ov003_02166f80_804);
-    struct TextWindow_0207fdcc* var1 = FindMenuLayoutWindow_02081da8(var0, arg1);
-    if (var1 == NULL) {
+// USA: SetPattyMenuWindowCursorMark_ov003_02166f80
+extern "C" ARM void SetPattyMenuWindowCursorMark_ov003_02166f80(void* pattyMenu, int windowId, int hasCursorMark) {
+    struct MenuLayout_0207fdcc_2* menuLayout = *(struct MenuLayout_0207fdcc_2**)((char*)pattyMenu + Enum_ov003_02166f80_804);
+    struct TextWindow_0207fdcc* window = FindMenuLayoutWindow_02081da8(menuLayout, windowId);
+    if (window == NULL) {
         return;
     }
-    if (arg2) {
-        var1->unknown_c5_ |= 0x40;
+    if (hasCursorMark) {
+        window->unknown_c5_ |= 0x40;
     } else {
-        var1->unknown_c5_ &= ~0x40;
+        window->unknown_c5_ &= ~0x40;
     }
-    OpenMenuLayoutWindow_020813ec(*(void**)((char*)arg0 + Enum_ov003_02166f80_804), arg1);
+    OpenMenuLayoutWindow_020813ec(*(void**)((char*)pattyMenu + Enum_ov003_02166f80_804), windowId);
 }

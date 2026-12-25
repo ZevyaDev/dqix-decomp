@@ -11,7 +11,7 @@ enum { Enum_ov006_021571fc_4768 = 0x12a0, Enum_ov006_021571fc_4796 = 0x12bc };
 struct EffectParams_02078398_2;
 extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2*);
 struct Struct_020dbfa4;
-extern "C" void func_020dbfa4(struct Struct_020dbfa4*, int);
+extern "C" void PlayLoadedEffect_020dbfa4(struct Struct_020dbfa4*, int);
 
 extern char data_ov006_02160087[];
 
@@ -52,6 +52,6 @@ extern "C" ARM void func_ov006_021571fc(char* arg0) {
     var0.unknown_2c_ = 0xc9 - 0x10a;
     var0.unknown_30_ = (int)0xfffff554;
     var0.unknown_34_ = 0x4526;
-    func_020dbfa4((struct Struct_020dbfa4*)(arg0 + Enum_ov006_021571fc_4768), (int)&var0);
+    PlayLoadedEffect_020dbfa4((struct Struct_020dbfa4*)(arg0 + Enum_ov006_021571fc_4768), (int)&var0);
     *(unsigned char*)(arg0 + Enum_ov006_021571fc_4796) = 1;
 }

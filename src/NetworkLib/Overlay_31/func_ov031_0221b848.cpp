@@ -5,8 +5,8 @@ extern "C" unsigned int func_ov031_0221b8b4(int, int, int);
 extern "C" int func_ov031_0221b284(int, int, int, int);
 extern "C" void WaitByLoop(int);
 
-// USA: func_ov031_0221b848
-extern "C" ARM int func_ov031_0221b848(void) {
+// USA: DisableNVRAMWrites_ov031_0221b848
+extern "C" ARM int DisableNVRAMWrites_ov031_0221b848(void) {
     while (IsIPCCommandHandlerRegistered(4, IPCSide_Arm7) == 0) {
     }
     SetArm9IPCCommandHandler(4, (IPCCommandHandler)func_ov031_0221b8b4);

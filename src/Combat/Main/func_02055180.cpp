@@ -4,13 +4,13 @@ struct Struct_020546c8;
 
 extern "C" void* GetBeffFile_02055080(struct Struct_020546c8* beffResource);
 extern "C" void* func_02055090(struct Struct_020546c8* arg0);
-extern "C" void* func_020550a8(struct Struct_020546c8* arg0);
-extern "C" void* func_020550c0(struct Struct_020546c8* arg0);
-extern "C" void* func_020550d8(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffEmitterTransformKeys_020550a8(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffSpawnConfig_020550c0(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffLaunchKeys_020550d8(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleColorKeys_02055120(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleScaleKeys_02055138(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffResource);
-extern "C" void* func_02055168(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffSizeKeys_02055168(struct Struct_020546c8* beffResource);
 extern "C" void func_020546c8(struct Struct_020546c8* arg0);
 
 struct Struct_020546c8 {
@@ -72,7 +72,7 @@ extern "C" ARM int LoadBeffResource_02055180(struct Struct_020546c8* beffResourc
     RELOCATE(spawnPlacement->pKeys_0_[0]);
     RELOCATE(spawnPlacement->pKeys_0_[1]);
 
-    struct Struct_02055180_5* emitterTransformKeys = (struct Struct_02055180_5*)func_020550a8(beffResource);
+    struct Struct_02055180_5* emitterTransformKeys = (struct Struct_02055180_5*)GetBeffEmitterTransformKeys_020550a8(beffResource);
     if (emitterTransformKeys == 0) {
         return 0;
     }
@@ -82,13 +82,13 @@ extern "C" ARM int LoadBeffResource_02055180(struct Struct_020546c8* beffResourc
         RELOCATE(emitterTransformKeys->pOffsetKeys_18_[i]);
     }
 
-    struct Struct_02055180_3* spawnConfig = (struct Struct_02055180_3*)func_020550c0(beffResource);
+    struct Struct_02055180_3* spawnConfig = (struct Struct_02055180_3*)GetBeffSpawnConfig_020550c0(beffResource);
     if (spawnConfig == 0) {
         return 0;
     }
     RELOCATE(spawnConfig->pSpawnRateKeys_0_[0]);
 
-    struct Struct_02055180_4* launchKeys = (struct Struct_02055180_4*)func_020550d8(beffResource);
+    struct Struct_02055180_4* launchKeys = (struct Struct_02055180_4*)GetBeffLaunchKeys_020550d8(beffResource);
     if (launchKeys == 0) {
         return 0;
     }
@@ -118,7 +118,7 @@ extern "C" ARM int LoadBeffResource_02055180(struct Struct_020546c8* beffResourc
     }
     RELOCATE(angleKeys->pKeys_0_[1]);
 
-    struct Struct_02055180_4* sizeKeys = (struct Struct_02055180_4*)func_02055168(beffResource);
+    struct Struct_02055180_4* sizeKeys = (struct Struct_02055180_4*)GetBeffSizeKeys_02055168(beffResource);
     if (sizeKeys == 0) {
         return 0;
     }

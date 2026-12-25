@@ -56,7 +56,7 @@ void ClearTimedMessageQueue_020d7aa0(void*);
 void InitPartyMemberNoun_020e4bf4(void*, int);
 void func_020807c4(void*, int, short*, short*);
 void func_0207f914(void*, void*, const char*, const char*);
-int func_ov003_02155f88(void*, int);
+int IsAbbeyMemberCursed_ov003_02155f88(void*, int);
 void _ZN13SafeAllocator5ResetEv(void*);
 int func_020420e8(int, int);
 #if !defined(jpn)
@@ -387,7 +387,7 @@ extern "C" ARM void UpdateAbbeyMenuLoad_ov003_021560e4(Struct_ov003_021560e4* ab
                 if (abbey->hasCompanions_1fb_ == 0) {
                     abbey->memberIndex_1f7_ = GetProtagonistObjectIndex_020100a8(gameState);
                     abbey->step_1f9_ = 0;
-                    if (func_ov003_02155f88(abbey, abbey->memberIndex_1f7_)) {
+                    if (IsAbbeyMemberCursed_ov003_02155f88(abbey, abbey->memberIndex_1f7_)) {
                         abbey->messageId_1ec_ = 8;
                         abbey->state_1f8_ = 7;
                         CloseMenuLayoutWindows_0207fe44(menuLayout);

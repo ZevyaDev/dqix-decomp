@@ -2,10 +2,10 @@
 #include "NitroSDK/Memory/SignedAllocator.h"
 
 struct Struct_020546c8;
-extern "C" void* func_020550a8(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffEmitterTransformKeys_020550a8(struct Struct_020546c8* beffResource);
 
 struct Struct_020557a4;
-extern "C" float func_020578e8(Struct_020557a4* arg0, Struct_020557a4* arg1);
+extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4* node, Struct_020557a4* nextNode);
 
 struct Struct_020559cc {
     char unknown_0_[0x24];
@@ -30,7 +30,7 @@ struct Struct_020559cc_2 {
 
 // USA: func_020559cc
 extern "C" ARM void func_020559cc(struct Struct_020559cc_2* arg0) {
-    struct Struct_020559cc* var0 = (struct Struct_020559cc*)func_020550a8((struct Struct_020546c8*)arg0->pBeffResource_30_);
+    struct Struct_020559cc* var0 = (struct Struct_020559cc*)GetBeffEmitterTransformKeys_020550a8((struct Struct_020546c8*)arg0->pBeffResource_30_);
 
     for (int var1 = 0; var1 < 3; var1++) {
         unsigned char var2 = var0->unknown_24_[var1];
@@ -48,7 +48,7 @@ extern "C" ARM void func_020559cc(struct Struct_020559cc_2* arg0) {
         SignedAllocatorHeader* var4 =
             ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x8 + var1 * 12))->GetNthElement(arg0->unknown_88_[var1]);
         if (var4 == NULL) continue;
-        arg0->unknown_64_[var1] = func_020578e8((Struct_020557a4*)var3, (Struct_020557a4*)var4);
+        arg0->unknown_64_[var1] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var3, (Struct_020557a4*)var4);
     }
 
     for (int var5 = 0; var5 < 3; var5++) {
@@ -67,7 +67,7 @@ extern "C" ARM void func_020559cc(struct Struct_020559cc_2* arg0) {
         SignedAllocatorHeader* var8 =
             ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x2c + var5 * 12))->GetNthElement(arg0->unknown_8e_[var5]);
         if (var8 == NULL) continue;
-        arg0->unknown_70_[var5] = func_020578e8((Struct_020557a4*)var7, (Struct_020557a4*)var8);
+        arg0->unknown_70_[var5] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var7, (Struct_020557a4*)var8);
     }
 
     for (int var9 = 0; var9 < 3; var9++) {
@@ -86,6 +86,6 @@ extern "C" ARM void func_020559cc(struct Struct_020559cc_2* arg0) {
         SignedAllocatorHeader* var12 =
             ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0x50 + var9 * 12))->GetNthElement(arg0->unknown_94_[var9]);
         if (var12 == NULL) continue;
-        arg0->unknown_7c_[var9] = func_020578e8((Struct_020557a4*)var11, (Struct_020557a4*)var12);
+        arg0->unknown_7c_[var9] = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var11, (Struct_020557a4*)var12);
     }
 }

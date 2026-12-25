@@ -8,7 +8,7 @@
 struct SoundEffectManager_02108760;
 struct Struct_ov005_0215840c_2 { char unknown_0_[0x3c]; char name_3c_[1]; };
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0*);
-extern "C" void func_ov009_02188d9c(void*);
+extern "C" void SetStepCursorLayout_ov009_02188d9c(void*);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0*, int);
 extern "C" int func_ov009_02185c58(void*);
 extern "C" int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0*);
@@ -24,7 +24,7 @@ extern "C" ARM void UpdateCompanionCreationNameEntry_ov009_02186e00(CompanionCre
     if (menu->subStep_c59_ == 0) {
         menu->nameKeyIndex_d8c_ = 0;
         ConfigureStepCursor_ov009_02188c2c(menu);
-        func_ov009_02188d9c(menu);
+        SetStepCursorLayout_ov009_02188d9c(menu);
         SetCursorRectToItem_ov009_02188e70(menu, menu->nameKeyIndex_d8c_);
         menu->flags_d9c_ |= 1;
         menu->keyboardPage_d8d_ = menu->drawnKeyboardPage_d8e_ = 0;

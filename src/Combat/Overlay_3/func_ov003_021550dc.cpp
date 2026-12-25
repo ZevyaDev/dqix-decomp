@@ -23,42 +23,42 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
 struct Struct_ov003_021550dc {
     char unknown_0_[0x8];
-    short* unknown_8_;
+    short* pCursorTextId_8_;
     char unknown_c_[0x18 - 0xc];
-    Struct_ov000_0217ab8c* unknown_18_;
-    YesNoWindow_020e28dc* unknown_1c_;
+    Struct_ov000_0217ab8c* pMenuLayout_18_;
+    YesNoWindow_020e28dc* pYesNoWindow_1c_;
     char unknown_20_[Enum_ov003_021550dc_486 - 0x20];
-    short unknown_1e6_;
-    short unknown_1e8_;
+    short windowId_1e6_;
+    short currentTextId_1e8_;
 };
 
-// USA: func_ov003_021550dc
-extern "C" ARM unsigned char func_ov003_021550dc(Struct_ov003_021550dc* arg0) {
-    unsigned char var0 = 0;
+// USA: IsAbbeyConfirmPressed_ov003_021550dc
+extern "C" ARM unsigned char IsAbbeyConfirmPressed_ov003_021550dc(Struct_ov003_021550dc* abbey) {
+    unsigned char isConfirmed = 0;
     if (g_keyManager.TestKeysPressed(0x401)) {
-        var0 = 1;
+        isConfirmed = 1;
     }
-    if (arg0->unknown_1c_ != NULL && IsYesNoWindowOpen_020e28dc(arg0->unknown_1c_)) {
-        int var1 = GetYesNoWindowChoice_020e2918((signed char*)arg0->unknown_1c_);
-        if (var1 >= 0) {
-            var0 = 1;
-            *arg0->unknown_8_ = var1 + 6;
+    if (abbey->pYesNoWindow_1c_ != NULL && IsYesNoWindowOpen_020e28dc(abbey->pYesNoWindow_1c_)) {
+        int choice = GetYesNoWindowChoice_020e2918((signed char*)abbey->pYesNoWindow_1c_);
+        if (choice >= 0) {
+            isConfirmed = 1;
+            *abbey->pCursorTextId_8_ = choice + 6;
         }
-    } else if (g_touchInput.pressed_ != 0 && arg0->unknown_8_ != NULL) {
-        Struct_ov000_0217ab8c* var2 = arg0->unknown_18_;
-        int var3, var4;
-        g_touchInput.GetTouchPoint(&var3, &var4);
-        arg0->unknown_1e8_ = *arg0->unknown_8_;
-        int var5 = HighlightTouchedMenuLayoutText_02080dd4(var2, arg0->unknown_1e6_, (short)var3, (short)var4, &var0, 1);
-        if (var5 < 0) {
+    } else if (g_touchInput.pressed_ != 0 && abbey->pCursorTextId_8_ != NULL) {
+        Struct_ov000_0217ab8c* menuLayout = abbey->pMenuLayout_18_;
+        int touchX, touchY;
+        g_touchInput.GetTouchPoint(&touchX, &touchY);
+        abbey->currentTextId_1e8_ = *abbey->pCursorTextId_8_;
+        int touchedTextId = HighlightTouchedMenuLayoutText_02080dd4(menuLayout, abbey->windowId_1e6_, (short)touchX, (short)touchY, &isConfirmed, 1);
+        if (touchedTextId < 0) {
             return 0;
         }
-        *arg0->unknown_8_ = var5;
-        short var6 = *arg0->unknown_8_;
-        if (arg0->unknown_1e8_ != var6) {
-            var2->cursorTextId_36_ = var6;
-            OpenMenuLayoutWindow_020813ec(var2, arg0->unknown_1e6_);
+        *abbey->pCursorTextId_8_ = touchedTextId;
+        short cursorTextId = *abbey->pCursorTextId_8_;
+        if (abbey->currentTextId_1e8_ != cursorTextId) {
+            menuLayout->cursorTextId_36_ = cursorTextId;
+            OpenMenuLayoutWindow_020813ec(menuLayout, abbey->windowId_1e6_);
         }
     }
-    return var0;
+    return isConfirmed;
 }

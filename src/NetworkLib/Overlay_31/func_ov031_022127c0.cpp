@@ -10,7 +10,7 @@ struct Struct_ov031_022127c0 { Type_0201282c_2 unknown_0_; };
 extern Struct_ov031_022127c0* data_ov031_0224e5c0;
 
 extern "C" void func_020c9be0(void);
-extern "C" void func_ov031_02211b08(int arg0, int arg1);
+extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 
 // USA: func_ov031_022127c0
 extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
@@ -20,19 +20,19 @@ extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
 	}
 	switch (arg1) {
 	case 1:
-		func_ov031_02211b08(9, 0xffff86e7);
+		SetNetworkError_ov031_02211b08(9, 0xffff86e7);
 		break;
 	case 2:
 		func_020c9be0();
 		break;
 	case 3:
-		func_ov031_02211b08(0xf, 0xffff86d4);
+		SetNetworkError_ov031_02211b08(0xf, 0xffff86d4);
 		break;
 	case 4:
-		func_ov031_02211b08(0xe, 0xffff86ca);
+		SetNetworkError_ov031_02211b08(0xe, 0xffff86ca);
 		break;
 	case 5:
-		func_ov031_02211b08(0xe, 0xffff86e8 - arg2);
+		SetNetworkError_ov031_02211b08(0xe, 0xffff86e8 - arg2);
 		break;
 	case 6:
 		break;
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov031_022127c0(void* arg0, int arg1, int arg2) {
 		func_020c9be0();
 		break;
 	case 8:
-		func_ov031_02211b08(9, 0xffff86df);
+		SetNetworkError_ov031_02211b08(9, 0xffff86df);
 		break;
 	default:
 		func_020c9be0();

@@ -3,8 +3,8 @@
 unsigned long long GetCurrentTimestamp(void);
 extern "C" unsigned long long _ll_udiv(unsigned long long arg0, unsigned int arg1, unsigned int arg2);
 extern "C" int func_ov031_02214afc(unsigned int);
-extern "C" int func_ov031_02214fc8(void* arg0, int arg1);
-extern "C" int func_ov031_022151b0(void*, void*, int, int);
+extern "C" int StartNextAccessPointSearch_ov031_02214fc8(void* connectionData, int searchStep);
+extern "C" int SearchAccessPointOnChannel_ov031_022151b0(void*, void*, int, int);
 
 extern int gDefaultAccessPointAddress_ov031_02245fb0;
 
@@ -38,12 +38,12 @@ extern "C" ARM int func_ov031_02214ea8(char* arg0) {
 
 	if (*(signed char*)(arg0 + 0xd11) < 0) {
 		arg0[0xd15] = 0;
-		return func_ov031_02214fc8(arg0, 5);
+		return StartNextAccessPointSearch_ov031_02214fc8(arg0, 5);
 	}
 
 	*(unsigned long long*)(arg0 + 0xcb0) = GetCurrentTimestamp();
 	var8 = *(unsigned char*)(arg0 + 0xd0f);
-	func_ov031_022151b0(&gDefaultAccessPointAddress_ov031_02245fb0, arg0 + 0x304 + var8 * 0x24, *(signed char*)(arg0 + 0xd11), 0x300000);
+	SearchAccessPointOnChannel_ov031_022151b0(&gDefaultAccessPointAddress_ov031_02245fb0, arg0 + 0x304 + var8 * 0x24, *(signed char*)(arg0 + 0xd11), 0x300000);
 ret5:
 	return 5;
 }

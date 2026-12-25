@@ -32,9 +32,9 @@ extern "C" int func_020d2ff0(const char* string);
 extern "C" int func_020d2f28(char* arg0, const char* arg1, int arg2);
 extern "C" int func_ov031_0221042c(unsigned char* arg0);
 extern "C" int func_ov031_022104e4(unsigned char* arg0);
-extern "C" void func_ov031_02210358(int arg0, int arg1);
-extern "C" void func_ov031_022103f8(void* arg0);
-extern "C" void func_ov031_022103dc(void* arg0);
+extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
+extern "C" void EndDataTransferConnectRequest_ov031_022103f8(void* state);
+extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 
 // USA: func_ov031_02210bec
 extern "C" ARM void func_ov031_02210bec(void) {
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov031_02210bec(void) {
     unsigned int var4;
 
     if (data_ov031_0224e588->unknown_40_ != 3) {
-        func_ov031_022103f8((void*)5);
+        EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
     data_ov031_0224e588->unknown_1b5_ = 0;
@@ -60,33 +60,33 @@ extern "C" ARM void func_ov031_02210bec(void) {
     var3->unknown_14_ = data_ov031_0224e588->unknown_2c_;
     func_020d2f28(var3->unknown_18_, data_ov031_0224e588->unknown_89_, var0 + 1);
     if (func_ov031_0221042c(var2) != var1) {
-        func_ov031_022103f8((void*)5);
+        EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
     var4 = func_ov031_022104e4(var2);
     if (var4 < 0xc || var4 != var3->unknown_0_) {
-        func_ov031_022103f8((void*)5);
+        EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
     switch (var3->unknown_8_) {
     case 0xca:
         switch (var3->unknown_c_) {
         case 0x15:
-            func_ov031_02210358(2, -2);
+            AbortDataTransferConnection_ov031_02210358(2, -2);
             break;
         case 0x18:
-            func_ov031_02210358(6, -0x14);
+            AbortDataTransferConnection_ov031_02210358(6, -0x14);
             break;
         case 0x1b:
-            func_ov031_02210358(2, -2);
+            AbortDataTransferConnection_ov031_02210358(2, -2);
             break;
         case 0x1d:
             data_ov031_0224e588->unknown_40_ = 0;
             VectorizedMemset(&data_ov031_0224e588->unknown_44_, 0, 0x174);
-            func_ov031_022103dc((void*)5);
+            SetDataTransferConnectionState_ov031_022103dc((void*)5);
             return;
         }
-        func_ov031_022103f8((void*)5);
+        EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     case 0xd4:
         if (data_ov031_0224e588->unknown_2c_ == 0) {
@@ -96,9 +96,9 @@ extern "C" ARM void func_ov031_02210bec(void) {
                 data_ov031_0224e588->unknown_30_(var5);
             }
         }
-        func_ov031_022103dc((void*)7);
+        SetDataTransferConnectionState_ov031_022103dc((void*)7);
         return;
     }
-    func_ov031_02210358(2, -0x28);
-    func_ov031_022103f8((void*)5);
+    AbortDataTransferConnection_ov031_02210358(2, -0x28);
+    EndDataTransferConnectRequest_ov031_022103f8((void*)5);
 }

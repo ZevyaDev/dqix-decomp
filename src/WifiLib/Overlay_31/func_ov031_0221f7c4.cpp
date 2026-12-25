@@ -6,7 +6,7 @@ struct Struct_ov031_0224f670_4 {
 };
 
 extern Struct_ov031_0224f670_4 gSimpleStartState_ov031_0224f670;
-extern "C" int func_ov031_0220d214(void);
+extern "C" int DisconnectFromAccessPoint_ov031_0220d214(void);
 int DisableIRQInterrupts();
 int SetIRQInterruptState(int);
 
@@ -14,7 +14,7 @@ int SetIRQInterruptState(int);
 extern "C" THUMB int func_ov031_0221f7c4(void) {
     int var0 = DisableIRQInterrupts();
     if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 7) {
-        if (func_ov031_0220d214() == 3) {
+        if (DisconnectFromAccessPoint_ov031_0220d214() == 3) {
             gSimpleStartState_ov031_0224f670.unknown_2c_ = 4;
             SetIRQInterruptState(var0);
             return 1;

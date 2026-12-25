@@ -13,7 +13,7 @@ struct Struct_ov031_02212274
     char unknown_39_[3];
 };
 
-extern "C" int func_ov031_02211f24();
+extern "C" int UpdateNetworkConnectionState_ov031_02211f24();
 extern "C" int func_ov031_02213024();
 extern "C" unsigned char* func_ov031_0220f040();
 extern "C" void* func_ov031_0220f084(unsigned short* arg0);
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
 
     VectorizedMemset(arg0, 0, sizeof(Struct_ov031_02212274));
     arg0->unknown_4_ = 0xff;
-    if (func_ov031_02211f24() != 4) return 0;
+    if (UpdateNetworkConnectionState_ov031_02211f24() != 4) return 0;
 
     arg0->unknown_0_ = func_ov031_02213024();
     if (arg0->unknown_0_ == 0xff || arg0->unknown_0_ > 99)

@@ -20,14 +20,14 @@
 #endif
 #include <globaldefs.h>
 
-// USA: func_0200fb40
-extern "C" ARM void func_0200fb40(void* arg0) {
-    char* var0 = (char*)arg0;
-    unsigned char var1;
-    var0[SUBSTRUCT_BYTE0_OFFSET] = 0;
-    var0[SUBSTRUCT_BYTE1_OFFSET] = 0;
-    for (var1 = 0; var1 < 4; var1++) {
-        (var0 + var1)[SUBSTRUCT_ARRAY_OFFSET] = 0;
+// USA: ClearCallToArmsState_0200fb40
+extern "C" ARM void ClearCallToArmsState_0200fb40(void* gameState) {
+    char* gameStateBytes = (char*)gameState;
+    unsigned char i;
+    gameStateBytes[SUBSTRUCT_BYTE0_OFFSET] = 0;
+    gameStateBytes[SUBSTRUCT_BYTE1_OFFSET] = 0;
+    for (i = 0; i < 4; i++) {
+        (gameStateBytes + i)[SUBSTRUCT_ARRAY_OFFSET] = 0;
     }
-    var0[SUBSTRUCT_LAST_BYTE_OFFSET] = 0;
+    gameStateBytes[SUBSTRUCT_LAST_BYTE_OFFSET] = 0;
 }

@@ -8,7 +8,7 @@ struct Struct_ov031_0222d524 {
 extern Struct_ov031_0222d524* gTextEntryPage_ov031_02290c94;
 
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int* outFirstArgument, int* outSecondArgument);
-extern "C" int func_ov031_0223dd34(unsigned char* arg0, int arg1);
+extern "C" int GetBoundedStringLength_ov031_0223dd34(unsigned char* text, int lengthLimit);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 
 // USA: func_ov031_0222d524
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov031_0222d524() {
             return 0;
         }
     }
-    int var2 = func_ov031_0223dd34(gTextEntryPage_ov031_02290c94->unknown_8_, 0x20);
+    int var2 = GetBoundedStringLength_ov031_0223dd34(gTextEntryPage_ov031_02290c94->unknown_8_, 0x20);
     switch (var2) {
     case 0:
     case 5:

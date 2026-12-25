@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 
 #if defined(jpn)
-#define func_ov012_02185bf0 func_ov012_02186248
 #define data_ov012_0218af88 data_ov012_0218bd00
 #define LOW_REGION(j, u) (j)
 #else
@@ -13,7 +12,7 @@ extern "C" void* GetLastOpenedTextWindow_0205d888(struct TextWindowManager_0205d
 struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 extern "C" void ConfigureProfileMenuCursors_ov023_021e6e60(void* menu);
-extern "C" void func_ov012_02185bf0(void* arg0, int arg1, int arg2);
+extern "C" void RebuildProfileWindowText_ov012_02185bf0(void* profileMenu, int windowId, int hasCursorMark);
 
 struct Struct_ov012_0218af88 { unsigned char windowId_0_; unsigned char unknown_1_; };
 extern struct Struct_ov012_0218af88 data_ov012_0218af88[];
@@ -37,5 +36,5 @@ extern "C" ARM void CloseProfileChoiceWindows_ov012_0218930c(char* profileMenu, 
     if (window == 0) return;
     profileMenu[LOW_REGION(0x1341, 0x1371)] = *((unsigned char*)window + 0xc4);
     ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
-    func_ov012_02185bf0(profileMenu, *(unsigned char*)(profileMenu + LOW_REGION(0x1341, 0x1371)), 0);
+    RebuildProfileWindowText_ov012_02185bf0(profileMenu, *(unsigned char*)(profileMenu + LOW_REGION(0x1341, 0x1371)), 0);
 }

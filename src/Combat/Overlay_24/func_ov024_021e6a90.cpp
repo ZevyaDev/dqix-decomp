@@ -167,7 +167,7 @@ extern "C" float func_02085888(unsigned char* arg0);
 extern "C" float func_020748d0(int arg0);
 extern "C" float func_020748a8(int arg0);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
-extern "C" int func_ov024_021e67b0(GameObject*);
+extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
@@ -418,7 +418,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
             if (target->pCurrentStats_138_->stance_21_ <= 3) {
                 damage = damage * GetStanceDamageMultiplier_02074938((signed char)target->pCurrentStats_138_->stance_21_);
             }
-            if (func_ov024_021e67b0((GameObject*)target)) {
+            if (HasPincushion_ov024_021e67b0((GameObject*)target)) {
                 damage = damage * GetStanceDamageMultiplier_02074938(1);
             }
             if (IsInParty_02086ef0((Party_02048150*)(GetParty_02010828(GameState::GetInstance())), targetIndex) &&

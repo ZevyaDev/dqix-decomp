@@ -27,7 +27,7 @@ extern "C" void StartMessage_0204500c(void *window, void *text, int arg2, int ar
 extern "C" void func_020444bc(Struct_020444bc *arg0);
 extern "C" void ResetMessageWindow_02043204(char *window);
 extern "C" void CloseMessageWindow_02043124(char *window);
-extern "C" void func_ov003_02166f80(void *arg0, int arg1, int arg2);
+extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void *pattyMenu, int windowId, int hasCursorMark);
 
 // USA: UpdatePattyMenuMessage_ov003_02160f4c
 #if defined(jpn)
@@ -109,7 +109,7 @@ extern "C" ARM void UpdatePattyMenuMessage_ov003_02160f4c(unsigned char *pattyMe
                 }
                 if (*(unsigned int *) (pattyMenu + 0x28c) & 0x2000) {
                     *(unsigned int *) (pattyMenu + 0x28c) &= ~0x2000u;
-                    func_ov003_02166f80(pattyMenu, *(short *) (pattyMenu + 0x200 + 0xb0), 0);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, *(short *) (pattyMenu + 0x200 + 0xb0), 0);
                 }
             }
             pattyMenu[0x2cd] = 0;
@@ -200,7 +200,7 @@ extern "C" ARM void UpdatePattyMenuMessage_ov003_02160f4c(unsigned char *pattyMe
                 }
                 if (*(unsigned int *) (pattyMenu + 0x464) & 0x2000) {
                     *(unsigned int *) (pattyMenu + 0x464) &= ~0x2000u;
-                    func_ov003_02166f80(pattyMenu, *(short *) (pattyMenu + 0x400 + 0x88), 0);
+                    SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, *(short *) (pattyMenu + 0x400 + 0x88), 0);
                 }
             }
             pattyMenu[0x4a5] = 0;

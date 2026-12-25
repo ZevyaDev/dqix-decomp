@@ -7,7 +7,7 @@ extern "C" char* GetFollowCamera_020100f8(char* gameState);
 extern "C" void EnableCameraFollow_020a2794(void* camera);
 extern "C" void ResetFollowCameraAngle_020a2718(char* camera);
 extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDuration);
-extern "C" void func_ov001_02154da0(void);
+extern "C" void CloseMessageWindowAndBlackOut_ov001_02154da0(void);
 extern "C" void ClearBattleStateAfterEvent_ov001_02156b20(void* arg0);
 extern "C" void EndEventTask_ov017_021bb27c(void* eventTask);
 
@@ -35,7 +35,7 @@ extern "C" ARM unsigned short func_ov001_021567c4(Struct_ov001_021567c4* arg0) {
 	var0->GetUnknownGameObject();
 	char* var2 = GetFollowCamera_020100f8((char*)var0);
 	inline_ov001_021567c4(var1)[1] = 1;
-	func_ov001_02154da0();
+	CloseMessageWindowAndBlackOut_ov001_02154da0();
 	SetBrightness(var1, 0, 0x1e);
 	EnableCameraFollow_020a2794(var2);
 	ResetFollowCameraAngle_020a2718(var2);

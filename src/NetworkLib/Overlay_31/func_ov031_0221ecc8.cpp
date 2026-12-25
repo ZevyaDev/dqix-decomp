@@ -9,10 +9,10 @@ struct Struct_ov031_0224f620 {
     int unknown_20_, unknown_24_;
 };
 extern Struct_ov031_0224f620 gAOSSWirelessState_ov031_0224f620;
-extern "C" int func_ov031_0220cdd4(int, int, int);
-extern "C" int func_ov031_0220d010(int, int, int);
-extern "C" int func_ov031_0220cce4();
-extern "C" void func_ov031_0220ca88();
+extern "C" int StartOrStopAccessPointSearch_ov031_0220cdd4(int, int, int);
+extern "C" int ConnectToAccessPoint_ov031_0220d010(int, int, int);
+extern "C" int StopAccessPointWireless_ov031_0220cce4();
+extern "C" void ReleaseAccessPointConnection_ov031_0220ca88();
 
 // USA: func_ov031_0221ecc8
 extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
@@ -24,12 +24,12 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
                 gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(6, 0);
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 6) {
-                if (func_ov031_0220cdd4(gAOSSWirelessState_ov031_0224f620.unknown_10_, gAOSSWirelessState_ov031_0224f620.unknown_14_, gAOSSWirelessState_ov031_0224f620.unknown_4_) != 3) {
+                if (StartOrStopAccessPointSearch_ov031_0220cdd4(gAOSSWirelessState_ov031_0224f620.unknown_10_, gAOSSWirelessState_ov031_0224f620.unknown_14_, gAOSSWirelessState_ov031_0224f620.unknown_4_) != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 8) {
-                if (func_ov031_0220d010(gAOSSWirelessState_ov031_0224f620.unknown_20_, gAOSSWirelessState_ov031_0224f620.unknown_24_, gAOSSWirelessState_ov031_0224f620.unknown_c_) != 3) {
+                if (ConnectToAccessPoint_ov031_0220d010(gAOSSWirelessState_ov031_0224f620.unknown_20_, gAOSSWirelessState_ov031_0224f620.unknown_24_, gAOSSWirelessState_ov031_0224f620.unknown_c_) != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
@@ -67,17 +67,17 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
                 gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(10, 0);
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 6) {
-                if (func_ov031_0220cdd4(gAOSSWirelessState_ov031_0224f620.unknown_10_, gAOSSWirelessState_ov031_0224f620.unknown_14_, gAOSSWirelessState_ov031_0224f620.unknown_4_) != 3) {
+                if (StartOrStopAccessPointSearch_ov031_0220cdd4(gAOSSWirelessState_ov031_0224f620.unknown_10_, gAOSSWirelessState_ov031_0224f620.unknown_14_, gAOSSWirelessState_ov031_0224f620.unknown_4_) != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 2) {
-                if (func_ov031_0220cce4() != 3) {
+                if (StopAccessPointWireless_ov031_0220cce4() != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 8) {
-                if (func_ov031_0220d010(gAOSSWirelessState_ov031_0224f620.unknown_20_, gAOSSWirelessState_ov031_0224f620.unknown_24_, gAOSSWirelessState_ov031_0224f620.unknown_c_) != 3) {
+                if (ConnectToAccessPoint_ov031_0220d010(gAOSSWirelessState_ov031_0224f620.unknown_20_, gAOSSWirelessState_ov031_0224f620.unknown_24_, gAOSSWirelessState_ov031_0224f620.unknown_c_) != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
@@ -93,17 +93,17 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
                 gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(14, 0);
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 6) {
-                if (func_ov031_0220cdd4(gAOSSWirelessState_ov031_0224f620.unknown_10_, gAOSSWirelessState_ov031_0224f620.unknown_14_, gAOSSWirelessState_ov031_0224f620.unknown_4_) != 3) {
+                if (StartOrStopAccessPointSearch_ov031_0220cdd4(gAOSSWirelessState_ov031_0224f620.unknown_10_, gAOSSWirelessState_ov031_0224f620.unknown_14_, gAOSSWirelessState_ov031_0224f620.unknown_4_) != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 2) {
-                if (func_ov031_0220cce4() != 3) {
+                if (StopAccessPointWireless_ov031_0220cce4() != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
             } else if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 8) {
-                if (func_ov031_0220d010(gAOSSWirelessState_ov031_0224f620.unknown_20_, gAOSSWirelessState_ov031_0224f620.unknown_24_, gAOSSWirelessState_ov031_0224f620.unknown_c_) != 3) {
+                if (ConnectToAccessPoint_ov031_0220d010(gAOSSWirelessState_ov031_0224f620.unknown_20_, gAOSSWirelessState_ov031_0224f620.unknown_24_, gAOSSWirelessState_ov031_0224f620.unknown_c_) != 3) {
                     gAOSSWirelessState_ov031_0224f620.unknown_18_ = 3;
                     if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(2, 0);
                 }
@@ -116,7 +116,7 @@ extern "C" THUMB void func_ov031_0221ecc8(Struct_ov031_0221ecc8* arg0) {
     case 2:
         if (arg0->unknown_2_ == 0) {
             if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 2) {
-                func_ov031_0220ca88();
+                ReleaseAccessPointConnection_ov031_0220ca88();
                 gAOSSWirelessState_ov031_0224f620.unknown_18_ = 0;
                 if (gAOSSWirelessState_ov031_0224f620.unknown_1c_) gAOSSWirelessState_ov031_0224f620.unknown_1c_(20, 0);
             }

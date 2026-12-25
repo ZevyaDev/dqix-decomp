@@ -43,13 +43,13 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
         viewerModel->pModelAllocators_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(SafeAllocator));
         if (viewerModel->pModelAllocators_8_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
         viewerModel->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(Object3D));
         if (viewerModel->pModelObjects_24_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
         for (int i = 0; i < 10; i++)
@@ -65,7 +65,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
         viewerModel->pItemIds_20_ = (int*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(int));
         if (viewerModel->pItemIds_20_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
         memset(viewerModel->pItemIds_20_, -1, 10 * sizeof(int));
@@ -82,7 +82,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
             viewerModel->pTextureArenaSlot_4_ = func_ov015_0219322c(viewerModel->pScene_0_);
         if (viewerModel->pTextureArenaSlot_4_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
         viewerModel->pTextureArenaSlot_4_->isInUse_4_ = 1;
@@ -90,7 +90,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
         viewerModel->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, viewerModel->animationBufferSize_18_);
         if (viewerModel->pAnimationBuffer_14_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
     }
@@ -100,7 +100,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
         viewerModel->pModelAllocators_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(SafeAllocator));
         if (viewerModel->pModelAllocators_8_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
         viewerModel->pModelAllocators_8_->ResetAllocatorPointer();
@@ -112,7 +112,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
         viewerModel->pTextureArenaSlot_4_ = func_ov015_02193260(viewerModel->pScene_0_);
         if (viewerModel->pTextureArenaSlot_4_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
         viewerModel->pTextureArenaSlot_4_->isInUse_4_ = 1;
@@ -122,14 +122,14 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
             viewerModel->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, viewerModel->animationBufferSize_18_);
             if (viewerModel->pAnimationBuffer_14_ == NULL)
             {
-                func_ov015_0218f0c4(viewerModel);
+                FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
                 return 0;
             }
         }
         viewerModel->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(Object3D));
         if (viewerModel->pModelObjects_24_ == NULL)
         {
-            func_ov015_0218f0c4(viewerModel);
+            FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
             return 0;
         }
         viewerModel->pModelObjects_24_->Initialize();
@@ -138,7 +138,7 @@ extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
             viewerModel->pEffectInstance_28_ = (Struct_0205563c*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1c);
             if (viewerModel->pEffectInstance_28_ == NULL)
             {
-                func_ov015_0218f0c4(viewerModel);
+                FreeViewerModelBuffers_ov015_0218f0c4(viewerModel);
                 return 0;
             }
             InitBeffEffect_0205563c(viewerModel->pEffectInstance_28_);

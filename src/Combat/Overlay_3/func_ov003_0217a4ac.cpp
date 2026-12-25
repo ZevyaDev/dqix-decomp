@@ -18,7 +18,7 @@ struct KeyRepeat_02081f20_2;
 
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
-extern "C" void func_ov003_021749c0(char* arg0);
+extern "C" void CloseShopItemInfoPanel_ov003_021749c0(char* shop);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void ShowShopMemberList_ov003_02177820(void* shop);
 extern "C" void ShowShopSellFirstItems_ov003_02177938(void* shop);
@@ -75,7 +75,7 @@ extern "C" ARM void UpdateShopSellOwnerSelect_ov003_0217a4ac(struct Struct_ov003
         return;
     }
     if (shop->step_103f_ == 1) {
-        func_ov003_021749c0((char*)shop);
+        CloseShopItemInfoPanel_ov003_021749c0((char*)shop);
         switch (shop->memberCount_1030_) {
         case 1:
             shop->windowId_ffe_ = 0x11;

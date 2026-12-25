@@ -3,48 +3,48 @@
 
 struct Struct_ov031_02206150_2 {
     unsigned char unknown_0_[0xe0];
-    Mutex unknown_e0_;
+    Mutex mutex_e0_;
 };
 struct Struct_ov031_02206150 {
     unsigned char unknown_0_[0x68];
     Struct_ov031_02206150_2* pSendWorker_68_;
     unsigned char unknown_6c_[4];
-    volatile short unknown_70_;
-    signed char unknown_72_;
+    volatile short stateFlags_70_;
+    signed char isBlocking_72_;
     signed char socketType_73_;
 };
 extern "C" int IsSocketInvalid_ov031_02207180(void* socket);
 extern "C" int func_ov031_02206264(Struct_ov031_02206150* arg0, const unsigned char* arg1, int arg2, unsigned short arg3, unsigned long arg4, long arg5);
 
-// USA: func_ov031_02206150
-extern "C" ARM int func_ov031_02206150(Struct_ov031_02206150* arg0, const unsigned char* arg1, int arg2, unsigned short arg3, unsigned long arg4, long arg5) {
-    Struct_ov031_02206150_2* var0;
-    int var1;
-    int var2;
+// USA: SendSocketData_ov031_02206150
+extern "C" ARM int SendSocketData_ov031_02206150(Struct_ov031_02206150* socket, const unsigned char* bytes, int length, unsigned short remotePort, unsigned long remoteIPAddress, long flags) {
+    Struct_ov031_02206150_2* sendWorker;
+    int sendResult;
+    int isBlocking;
 
-    if (IsSocketInvalid_ov031_02207180(arg0)) return -28;
+    if (IsSocketInvalid_ov031_02207180(socket)) return -28;
     {
-        int var3 = 0;
-        if (arg0 != NULL) var3 = (arg0->unknown_70_ & 1) != 0;
-        if (!var3) return -39;
+        int isSocketOpen = 0;
+        if (socket != NULL) isSocketOpen = (socket->stateFlags_70_ & 1) != 0;
+        if (!isSocketOpen) return -39;
     }
     {
-        int var4 = 1;
-        signed char var5 = arg0->socketType_73_;
-        if (var5 != 0 && var5 != 4) var4 = 0;
-        if (var4) {
-            if (!(arg0->unknown_70_ & 4) || (arg0->unknown_70_ & 8)) return -56;
+        int isTCPSocket = 1;
+        signed char socketType = socket->socketType_73_;
+        if (socketType != 0 && socketType != 4) isTCPSocket = 0;
+        if (isTCPSocket) {
+            if (!(socket->stateFlags_70_ & 4) || (socket->stateFlags_70_ & 8)) return -56;
         }
     }
-    var0 = arg0->pSendWorker_68_;
-    if ((arg5 & 4) || arg0->unknown_72_ == 0) {
-        if (!TryLockMutex(&var0->unknown_e0_)) return -6;
-        var2 = 0;
+    sendWorker = socket->pSendWorker_68_;
+    if ((flags & 4) || socket->isBlocking_72_ == 0) {
+        if (!TryLockMutex(&sendWorker->mutex_e0_)) return -6;
+        isBlocking = 0;
     } else {
-        LockMutex(&var0->unknown_e0_);
-        var2 = 1;
+        LockMutex(&sendWorker->mutex_e0_);
+        isBlocking = 1;
     }
-    var1 = func_ov031_02206264(arg0, arg1, arg2, arg3, arg4, var2);
-    UnlockMutex(&var0->unknown_e0_);
-    return var1;
+    sendResult = func_ov031_02206264(socket, bytes, length, remotePort, remoteIPAddress, isBlocking);
+    UnlockMutex(&sendWorker->mutex_e0_);
+    return sendResult;
 }

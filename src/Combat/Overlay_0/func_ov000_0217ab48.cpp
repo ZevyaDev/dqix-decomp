@@ -3,12 +3,12 @@
 
 extern "C" int HitTestCursorWindowTouch_0205d97c(int);
 
-// USA: func_ov000_0217ab48
-extern "C" ARM int func_ov000_0217ab48(void* arg0) {
-    char* var0 = (char*)arg0;
-    int var1 = g_keyManager.TestKeysPressed(0x802);
-    int var2 = HitTestCursorWindowTouch_0205d97c(*(int*)(var0 + 0x38));
-    if ((var1 | (var2 == 2)) != 0) {
+// USA: IsPanelMenuCancelPressed_ov000_0217ab48
+extern "C" ARM int IsPanelMenuCancelPressed_ov000_0217ab48(void* panel) {
+    char* panelBytes = (char*)panel;
+    int isCancelKeyPressed = g_keyManager.TestKeysPressed(0x802);
+    int touchHit = HitTestCursorWindowTouch_0205d97c(*(int*)(panelBytes + 0x38));
+    if ((isCancelKeyPressed | (touchHit == 2)) != 0) {
         return 1;
     }
     return 0;

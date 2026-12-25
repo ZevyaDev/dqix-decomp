@@ -15,7 +15,7 @@ struct Struct_ov031_0223b79c {
 };
 extern Struct_ov031_0223b79c* gOAMRangeAllocators_ov031_02290d28;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int, int);
-extern "C" void func_ov031_0223beec(int, int, int);
+extern "C" void CreateFilledPointerStack_ov031_0223beec(int, int, int);
 extern "C" char* func_ov031_0223d858(void);
 extern "C" void* func_ov031_0223daa4(int, int);
 extern "C" int func_ov031_0223d918(char*);
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_0223b79c(void) {
     int var0 = 0;
     int var1 = 0;
     do {
-        void* var2 = reinterpret_cast<Type_ov031_0223b79c_2>(func_ov031_0223beec)(32, (int)inline_ov000_0217fa60_2(var1)->unknown_0_, 16);
+        void* var2 = reinterpret_cast<Type_ov031_0223b79c_2>(CreateFilledPointerStack_ov031_0223beec)(32, (int)inline_ov000_0217fa60_2(var1)->unknown_0_, 16);
         inline_ov000_0217fa60_2(var1)->unknown_224_ = var2;
         char* var3 = func_ov031_0223d858();
         inline_ov000_0217fa60_2(var1)->unknown_220_ = var3;

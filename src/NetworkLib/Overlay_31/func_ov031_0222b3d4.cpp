@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0222b168(void);
+extern "C" void ChooseCancelOnBPressOrLidClose_ov031_0222b168(void);
 extern "C" void func_ov031_0222b1a0(void);
 extern "C" void func_ov031_0222b1a4(void);
 extern "C" void StopWifiSetupSoundEffect_ov031_022368e0(void);
@@ -12,7 +12,7 @@ extern Struct_ov031_02290c80_5 gAOSSPage_ov031_02290c80;
 
 // USA: func_ov031_0222b3d4
 extern "C" ARM void func_ov031_0222b3d4(void) {
-	func_ov031_0222b168();
+	ChooseCancelOnBPressOrLidClose_ov031_0222b168();
 	func_ov031_0222b1a0();
 	func_ov031_0222b1a4();
 	gAOSSPage_ov031_02290c80.unknown_2_ = gAOSSPage_ov031_02290c80.unknown_2_ + 1;

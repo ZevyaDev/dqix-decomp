@@ -8,7 +8,7 @@
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, unsigned int alignAndDir);
 
 struct Struct_ov031_022276b4;
-extern "C" int func_ov031_022276b4(Struct_ov031_022276b4* arg0, unsigned int arg1);
+extern "C" int GetMessageText_ov031_022276b4(Struct_ov031_022276b4* messages, unsigned int messageIndex);
 extern "C" int func_ov031_022275a0(void);
 
 struct Struct_ov031_022276f8;
@@ -34,8 +34,8 @@ extern "C" ARM void func_ov031_022276f8(int arg0) {
 	*(unsigned char*)((char*)data_ov031_02290c44 + 0x1e000 + 0x2a1) = 0;
 
 	Struct_ov031_0224b66c var1 = gInitialSettingsTransferSettings_ov031_0224b66c;
-	var1.unknown_0_[1] = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 0);
-	var1.unknown_0_[2] = func_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 1);
+	var1.unknown_0_[1] = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 0);
+	var1.unknown_0_[2] = GetMessageText_ov031_022276b4(gWifiSetupMessages_ov031_02290c4c, 1);
 	*(unsigned char*)&var1.unknown_0_[6] = (unsigned char)func_ov031_022275a0();
 
 	func_ov031_0223a4cc(data_ov031_02290c44, (Struct_ov031_022276f8*)&var1);

@@ -4,21 +4,21 @@
 extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short* words, int wordCount);
 extern "C" void func_ov031_0220be04(unsigned short* arg0, int arg1, int arg2, int arg3);
 
-// USA: func_ov031_0220be38
-extern "C" ARM void func_ov031_0220be38(unsigned short* arg0, unsigned short* arg1, unsigned short* arg2, int arg3) {
-	VectorizedMemset(arg0, 0, arg3 * 2);
-	int var0;
-	int var1 = GetSignificantWordCount_ov031_0220bb24(arg1, arg3);
-	var0 = GetSignificantWordCount_ov031_0220bb24(arg2, arg3);
-	int var2 = 0;
-	if (var0 <= 0) return;
+// USA: MultiplyBigNumbers_ov031_0220be38
+extern "C" ARM void MultiplyBigNumbers_ov031_0220be38(unsigned short* product, unsigned short* multiplicand, unsigned short* multiplier, int wordCount) {
+	VectorizedMemset(product, 0, wordCount * 2);
+	int multiplierWordCount;
+	int multiplicandWordCount = GetSignificantWordCount_ov031_0220bb24(multiplicand, wordCount);
+	multiplierWordCount = GetSignificantWordCount_ov031_0220bb24(multiplier, wordCount);
+	int i = 0;
+	if (multiplierWordCount <= 0) return;
 	do {
-		int var3;
-		int var4 = arg3 - var2;
-		for (var3 = 0; var3 < var1 && var3 < var4; var3++) {
-			int var5 = arg1[var3] * arg2[var2];
-			func_ov031_0220be04(arg0, var5, var2 + var3, arg3);
+		int j;
+		int remainingWordCount = wordCount - i;
+		for (j = 0; j < multiplicandWordCount && j < remainingWordCount; j++) {
+			int wordProduct = multiplicand[j] * multiplier[i];
+			func_ov031_0220be04(product, wordProduct, i + j, wordCount);
 		}
-		var2++;
-	} while (var2 < var0);
+		i++;
+	} while (i < multiplierWordCount);
 }

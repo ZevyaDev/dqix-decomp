@@ -101,10 +101,10 @@ static inline int inline_ov003_02164400(unsigned char* arg0, unsigned int arg1) 
     return (*(unsigned int*)(arg0 + HI(0x464)) & arg1) != 0;
 }
 
-static inline void inline_020def98(struct Struct_ov003_02164400_2* arg0, struct Struct_ov003_02164400_2* arg1) {
-    struct Struct_ov003_02164400_2 var0 = *arg1;
-    func_ov003_0215f650(arg1, arg0);
-    func_ov003_0215f650(arg0, &var0);
+static inline void SwapEntries_020def98(struct Struct_ov003_02164400_2* firstEntry, struct Struct_ov003_02164400_2* secondEntry) {
+    struct Struct_ov003_02164400_2 savedEntry = *secondEntry;
+    func_ov003_0215f650(secondEntry, firstEntry);
+    func_ov003_0215f650(firstEntry, &savedEntry);
 }
 
 // USA: UpdateVisitWorld_ov003_02164400
@@ -293,7 +293,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
                 for (j = i + 1; j < *(short*)(menu + LO(0x226)); j++) {
                     otherEntry = &entries[j];
                     if (strcmp(entry->name_1_, otherEntry->name_1_) == 1) {
-                        inline_020def98(entry, otherEntry);
+                        SwapEntries_020def98(entry, otherEntry);
                     }
                 }
             }

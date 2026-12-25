@@ -44,7 +44,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int 
 extern "C" void *func_0202ae18();
 extern "C" void *func_0202ae24(void);
 extern "C" void StopLocalWireless_0202b0f4(void *wireless);
-extern "C" void func_ov017_02195748(unsigned char *arg0);
+extern "C" void ClearJoinRecord_ov017_02195748(unsigned char *gameResources);
 extern "C" void func_ov017_02192594(unsigned char* arg0);
 extern "C" void StopNoticeQueue_020939fc(unsigned char *noticeQueue);
 struct Struct_0205e854;
@@ -68,7 +68,7 @@ extern "C" int func_ov003_02160cc0(char *arg0);
 extern "C" void func_ov003_02167494(void *arg0, int arg1);
 extern "C" void UpdatePattyMenuFontLoad_ov003_02160ec4(void *pattyMenu);
 extern "C" void UpdatePattyMenuMessage_ov003_02160f4c(void *pattyMenu);
-extern "C" void func_ov003_02160794(void *arg0);
+extern "C" void SetNameTextSizes_ov003_02160794(void *pattyMenu);
 extern "C" int UpdateKeyRepeat_02081f20(void *keyRepeat, int elapsedFrames);
 extern "C" int UpdateMenuLayoutCursor_020800fc(void *menuLayout, short *cursorTextId, short currentTextId, unsigned short key, unsigned char keyEvent, bool hasPages);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void *menuLayout, int windowId);
@@ -95,7 +95,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
             void *packetQueue           = func_0202ae24();
             SetFlags00((GameResources*)gameResources, 2);
             StopLocalWireless_0202b0f4(wireless);
-            func_ov017_02195748(gameResources);
+            ClearJoinRecord_ov017_02195748(gameResources);
             func_ov017_02192594(gameResources);
             StopNoticeQueue_020939fc((unsigned char *) noticeQueue);
             func_0205e854((Struct_0205e854 *) packetQueue);
@@ -172,7 +172,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
         if (*(short *) (pattyMenu + SO(0x474)) != **(short **) (pattyMenu + SO(0x470))) {
             OpenMenuLayoutWindow_020813ec(menuLayout, *(short *) (pattyMenu + SO(0x488)));
             *(unsigned int *) (pattyMenu + SO(0x464)) |= 0x1000000;
-            func_ov003_02160794(pattyMenu);
+            SetNameTextSizes_ov003_02160794(pattyMenu);
         }
     }
     *(unsigned int *) (pattyMenu + SO(0x464)) &= ~1u;

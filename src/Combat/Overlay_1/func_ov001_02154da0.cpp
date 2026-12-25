@@ -17,12 +17,12 @@ enum { Enum_ov001_02154da0_6590 = 0x17ee };
 enum { Enum_ov001_02154da0_6590 = 0x19be };
 #endif
 
-// USA: func_ov001_02154da0
-extern "C" ARM void func_ov001_02154da0() {
-    char* var0 = (char*)GetMessageWindow_020421a0();
-    ResetMessageWindow_02043204(var0);
-    CloseMessageWindow_02043124(var0);
-    *(unsigned char*)(var0 + Enum_ov001_02154da0_6590) = 0;
+// USA: CloseMessageWindowAndBlackOut_ov001_02154da0
+extern "C" ARM void CloseMessageWindowAndBlackOut_ov001_02154da0() {
+    char* messageWindow = (char*)GetMessageWindow_020421a0();
+    ResetMessageWindow_02043204(messageWindow);
+    CloseMessageWindow_02043124(messageWindow);
+    *(unsigned char*)(messageWindow + Enum_ov001_02154da0_6590) = 0;
     StartColorFadeToClear_020708c8((struct Struct_020708c8*)GetColorFade_020704fc(), 0);
     SetBrightness(GetGameResources(), -16, 0);
 }

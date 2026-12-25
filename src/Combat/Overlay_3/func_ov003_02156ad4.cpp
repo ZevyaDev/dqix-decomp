@@ -5,15 +5,15 @@ void* _ZN9GameState11GetInstanceEv(void);
 int GetMenuLayoutWindowFirstSelectableTextId_02080468(void*, int);
 void OpenMenuLayoutWindow_020813ec(void*, int);
 void ResetKeyRepeat_0208203c(void*);
-int func_ov003_021550dc(void*);
+int IsAbbeyConfirmPressed_ov003_021550dc(void*);
 void PlaySoundEffect_0205eaa0(void*, int, int);
 int GetProtagonistObjectIndex_020100a8(void*);
-int func_ov003_02155f88(void*, int);
+int IsAbbeyMemberCursed_ov003_02155f88(void*, int);
 void CloseMenuLayoutWindows_0207fe44(void*);
 void* GetParty_02010828(void*);
 void* _ZN9GameState21GetPartyMemberByIndexEi(void*, int);
 int GetLevel_0202053c(void*);
-int func_ov003_02155208(void*);
+int IsAbbeyCancelPressed_ov003_02155208(void*);
 }
 
 extern char gSoundEffectManager_02108760[];
@@ -87,7 +87,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
         return;
     }
     arg0->unknown_8_ = &arg0->unknown_1e0_;
-    if (func_ov003_021550dc(arg0) != 0) {
+    if (IsAbbeyConfirmPressed_ov003_021550dc(arg0) != 0) {
         PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
         arg0->unknown_8_ = 0;
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
             if (arg0->unknown_1fb_ == 0) {
                 arg0->unknown_1f7_ = GetProtagonistObjectIndex_020100a8(var3);
                 arg0->unknown_1f9_ = 0;
-                if (func_ov003_02155f88(arg0, arg0->unknown_1f7_)) {
+                if (IsAbbeyMemberCursed_ov003_02155f88(arg0, arg0->unknown_1f7_)) {
                     var1->unknown_0_ = 8;
                     arg0->unknown_1f8_ = 7;
                     CloseMenuLayoutWindows_0207fe44(var0);
@@ -154,7 +154,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
         }
         CloseMenuLayoutWindows_0207fe44(var0);
     } else {
-        if (func_ov003_02155208(arg0) != 0) {
+        if (IsAbbeyCancelPressed_ov003_02155208(arg0) != 0) {
             arg0->unknown_8_ = 0;
             CloseMenuLayoutWindows_0207fe44(var0);
             var1->unknown_0_ = 5;

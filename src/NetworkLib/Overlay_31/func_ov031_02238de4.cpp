@@ -51,7 +51,7 @@ struct Struct_ov031_02238de4 {
 };
 
 extern "C" unsigned short func_ov031_0223911c(void);
-extern "C" void func_ov031_02239108(unsigned short arg0);
+extern "C" void SetDownloadPlayState_ov031_02239108(unsigned short state);
 extern "C" void func_ov031_02238db4(void);
 extern "C" int func_ov031_02239188(int arg0);
 extern "C" void func_ov031_022389b0(int arg0);
@@ -148,9 +148,9 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 		break;
 	case 12:
 		if (func_ov031_0223911c() == 4) {
-			func_ov031_02239108(5);
+			SetDownloadPlayState_ov031_02239108(5);
 		} else {
-			func_ov031_02239108(0);
+			SetDownloadPlayState_ov031_02239108(0);
 		}
 		{
 			struct Struct_ov031_02238de4_5* var8 = gDownloadPlayState_ov031_02290d14;
@@ -172,7 +172,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 		case 1:
 		case 2:
 		case 9:
-			func_ov031_02239108(7);
+			SetDownloadPlayState_ov031_02239108(7);
 			break;
 		}
 		break;

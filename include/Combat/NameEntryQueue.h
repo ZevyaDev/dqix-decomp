@@ -6,13 +6,13 @@ struct Struct_ov017_02195214 {
 };
 
 struct Struct_ov017_021941fc {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    Struct_ov017_02195214 unknown_2_;
-    unsigned char unknown_e_;
+    unsigned char joiningPlayerIndex_0_;
+    unsigned char memberCount_1_;
+    Struct_ov017_02195214 joiningPlayerName_2_;
+    unsigned char isJoinInProgress_e_;
 };
 
-extern "C" void func_ov017_02195214(Struct_ov017_021941fc *arg0, Struct_ov017_021941fc *arg1);
+extern "C" void CopyJoinRequest_ov017_02195214(Struct_ov017_021941fc *destination, Struct_ov017_021941fc *source);
 
 struct Struct_ov017_02195250 {
     unsigned char unknown_0_;

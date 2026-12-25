@@ -17,7 +17,7 @@ struct Struct_0204956c_2 { GameObject gameObject_0_; Struct_0204956c* pBattleSta
 struct Struct_02107850 { Vector3i segmentStart_0_, segmentEnd_c_; int radius_18_; unsigned char isActive_1c_; };
 struct Struct_02010088;
 struct Struct_02048f64_2;
-extern "C" int func_02048c68(unsigned char*);
+extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
@@ -42,7 +42,7 @@ static inline CellPosition_02048cf0 inline_0204956c(const int& arg0) {
 extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatant) {
     unsigned char* combatantBytes = reinterpret_cast<unsigned char*>(combatant);
     if (!(combatant->pBattleState_13c_->flags_20_ & 4)) return;
-    if (!combatant->pBattleState_13c_->isOnBattlefield_56_ || func_02048c68(combatantBytes) || IsDead_02010088(reinterpret_cast<Struct_02010088*>(combatant))) {
+    if (!combatant->pBattleState_13c_->isOnBattlefield_56_ || IsCombatantShownIncapacitated_02048c68(combatantBytes) || IsDead_02010088(reinterpret_cast<Struct_02010088*>(combatant))) {
         StopCombatantSidestep_02049ae4(combatantBytes);
         return;
     }

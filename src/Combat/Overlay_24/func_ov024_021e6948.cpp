@@ -21,7 +21,7 @@ struct Struct_ov024_021e6948_2 {
 struct Struct_ov024_021e6948* GetCombatantByID(int, int);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
-extern "C" int func_ov024_021e67b0(GameObject*);
+extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 struct GameState;
 extern "C" void* GetParty_02010828(GameState*);
 struct Party_02048150;
@@ -41,7 +41,7 @@ extern "C" ARM int CalculateFinalHitDamage_ov024_021e6948(struct Struct_ov024_02
         if (target->pCurrentStats_138_->stance_21_ <= 3) {
             damage = damage * GetStanceDamageMultiplier_02074938((signed char)target->pCurrentStats_138_->stance_21_);
         }
-        if (func_ov024_021e67b0((GameObject*)target)) {
+        if (HasPincushion_ov024_021e67b0((GameObject*)target)) {
             damage = damage * GetStanceDamageMultiplier_02074938(1);
         }
         if (IsInParty_02086ef0((Party_02048150*)(GetParty_02010828((GameState*)GameState::GetInstance())), targetIndex) &&

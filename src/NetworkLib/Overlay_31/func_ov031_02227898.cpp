@@ -3,7 +3,7 @@
 
 typedef void (*Type_ov031_02227898)(int);
 
-extern "C" void func_ov031_0223a794(void);
+extern "C" void UpdateSettingsTransfer_ov031_0223a794(void);
 extern "C" void func_ov031_0223ab18(unsigned char* arg0, unsigned char* arg1);
 extern "C" void* func_ov031_0223ab5c(void);
 extern "C" void Memcpy16Bit_020ca3b8(const void* src, void* dst, unsigned long size);
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_02227898(void* arg0) {
 	unsigned char var0;
 	unsigned char var1;
 
-	func_ov031_0223a794();
+	UpdateSettingsTransfer_ov031_0223a794();
 	if (*(unsigned char*)(data_ov031_02290c44 + 0x1e000 + 0x2a0) != 0 &&
 	    *(unsigned char*)(data_ov031_02290c44 + 0x1e000 + 0x2a1) == 0) {
 		Type_ov031_02227898 var2 = *(Type_ov031_02227898*)(data_ov031_02290c44 + 0x1e000 + 0x298);

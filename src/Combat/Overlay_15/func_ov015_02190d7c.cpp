@@ -15,9 +15,9 @@
 extern "C" void UpdateFollowCamera_020a20d8(void* camera);
 
 struct Struct_ov015_02190d7c;
-extern "C" void func_ov015_021931b4(struct Struct_ov015_02190d7c* arg0, int arg1);
+extern "C" void PushViewerMenuPage_ov015_021931b4(struct Struct_ov015_02190d7c* scene, int menuPage);
 struct Struct_ov015_02190d7c_2;
-extern "C" int func_ov015_021931cc(struct Struct_ov015_02190d7c_2* arg0);
+extern "C" int PopViewerMenuPage_ov015_021931cc(struct Struct_ov015_02190d7c_2* scene);
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 struct Struct_ov015_0218f1c4;
 extern "C" ARM void func_ov015_0218f1c4(struct Struct_ov015_0218f1c4* arg0);
@@ -66,13 +66,13 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
 
     int var4;
     if (arg0->menuMode_194_ == 2) {
-        func_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
+        PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
         arg0->unknown_1a4_ = 0x23;
         goto cleanup;
     }
 
     do {
-        var4 = func_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
+        var4 = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
     } while (var4 >= 0x23);
 
     signed char var5 = arg0->removedModelType_38_;
@@ -81,12 +81,12 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
         case 0:
         case 1:
             while (var4 >= 0xf) {
-                var4 = func_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
+                var4 = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
             }
             goto reset;
         case 2:
             while (var4 >= 0x21) {
-                var4 = func_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
+                var4 = PopViewerMenuPage_ov015_021931cc((struct Struct_ov015_02190d7c_2*)arg0);
             }
             goto reset;
         default:

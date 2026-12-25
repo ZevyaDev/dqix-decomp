@@ -9,7 +9,7 @@ struct Struct_ov017_0219c774 {
     unsigned char unknown_c_4_ : 4;
 };
 extern "C" float func_020103e8(GameState*);
-extern "C" void func_020103c8(GameState*, float);
+extern "C" void SetHostDayTimer_020103c8(GameState*, float);
 // USA: SyncDayTimerWithHost_ov017_0219c774
 extern "C" ARM int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219c774* zoneMap, int isTimeOfDayChangeAllowed) {
     GameState* gameState = GameState::GetInstance();
@@ -17,7 +17,7 @@ extern "C" ARM int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219c774* zo
     float hostDayTimer = dayTimer;
     if (isTimeOfDayChangeAllowed && zoneMap != 0 && zoneMap->zoneType_c_0_ == 0) {
         gameState->SetDayTimer(dayTimer);
-        func_020103c8(gameState, dayTimer);
+        SetHostDayTimer_020103c8(gameState, dayTimer);
         LightingManager* lightingManager = LightingManager::GetInstance();
         lightingManager->dayNightTimer_ = gameState->GetDayTimer();
         lightingManager->timeOfDayIndex_ = gameState->GetTimeOfDay();
@@ -58,7 +58,7 @@ extern "C" ARM int SyncDayTimerWithHost_ov017_0219c774(Struct_ov017_0219c774* zo
     if (hostTimeOfDay == currentTimeOfDay) isTimeOfDayChangeAllowed = 1;
     if (isTimeOfDayChangeAllowed) {
         gameState->SetDayTimer(dayTimer);
-        func_020103c8(gameState, hostDayTimer);
+        SetHostDayTimer_020103c8(gameState, hostDayTimer);
         LightingManager* lightingManager = LightingManager::GetInstance();
         lightingManager->dayNightTimer_ = gameState->GetDayTimer();
         lightingManager->timeOfDayIndex_ = gameState->GetTimeOfDay();

@@ -10,7 +10,7 @@ enum { Enum_ov000_02156558_336 = 0x150, Enum_ov000_02156558_2384 = 0x950 };
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_ov000_02156404(GameObject* arg0);
+extern "C" int HasRoughNTumble_ov000_02156404(GameObject* combatant);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 int NextRandomMax(struct Random* random, int maximum);
 
@@ -37,7 +37,7 @@ extern "C" ARM int func_ov000_02156558(struct Random* arg0, int arg1) {
         return 0;
     }
 
-    if (func_ov000_02156404(var2)) {
+    if (HasRoughNTumble_ov000_02156404(var2)) {
         short var3 = *(short*)((char*)arg0 + 0x8e00 + 0x6e);
         if (var3 >= 0x32) {
             if (var3 < 0x4b) return 1;

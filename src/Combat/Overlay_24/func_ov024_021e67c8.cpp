@@ -23,7 +23,7 @@ extern "C" signed char func_ov000_02159e60(void* arg0, int arg1);
 struct Struct_ov024_021e67c8* GetCombatantByID(int, int);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 struct GameObject;
-extern "C" int func_ov024_021e67b0(GameObject*);
+extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
 extern "C" void IncrementQuestBattleCounter_ov000_0215a8d4(unsigned char*, int);
@@ -47,7 +47,7 @@ extern "C" ARM int CalculateFollowUpHitDamage_ov024_021e67c8(struct Struct_ov024
         if (target->pCurrentStats_138_->stance_21_ <= 3) {
             damage = damage * GetStanceDamageMultiplier_02074938((signed char)target->pCurrentStats_138_->stance_21_);
         }
-        if (func_ov024_021e67b0((GameObject*)target)) {
+        if (HasPincushion_ov024_021e67b0((GameObject*)target)) {
             damage = damage * GetStanceDamageMultiplier_02074938(1);
         }
         if (IsInParty_02086ef0((Party_02048150*)(GetParty_02010828(GameState::GetInstance())), targetIndex) &&

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 typedef void (*Type_0200ee38)(void*);
-extern "C" void func_0200efb8();
+extern "C" void CallExceptionFailureHandler_0200efb8();
 
 // USA: func_0200ee38
 extern "C" ARM void func_0200ee38(unsigned char* arg0, unsigned char* arg1,
@@ -15,6 +15,6 @@ extern "C" ARM void func_0200ee38(unsigned char* arg0, unsigned char* arg1,
             } while (arg1 > arg0);
         }
     } catch (...) {
-        func_0200efb8();
+        CallExceptionFailureHandler_0200efb8();
     }
 }

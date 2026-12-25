@@ -3,7 +3,7 @@
 #include "NitroSDK/ProcessorContext.h"
 
 extern "C" int func_ov031_02203120(void*);
-extern "C" int func_ov031_02201f10(int, int, int);
+extern "C" int SendTCPControlSegment_ov031_02201f10(int, int, int);
 unsigned long long GetCurrentTimestamp(void);
 
 struct Struct_ov031_0224c980_7 {
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov031_022032a4(Struct_ov031_022032a4* arg0) {
 		arg0->unknown_28_ = var1;
 		arg0->unknown1_8_ = (unsigned char)var2;
 		arg0->unknown_10_ = (unsigned int)(GetCurrentTimestamp() >> 16);
-		func_ov031_02201f10((int)arg0, var2, 0x18);
+		SendTCPControlSegment_ov031_02201f10((int)arg0, var2, 0x18);
 
 		int var3 = DisableIRQInterrupts();
 		if (arg0->unknown1_8_ == 2 && gIPStack_ov031_0224c980.localIPAddress_50_ != 0) {

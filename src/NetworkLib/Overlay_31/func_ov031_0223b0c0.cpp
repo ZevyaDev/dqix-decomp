@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" int func_ov031_0223a2b0(void* arg0);
-extern "C" int func_ov031_02239be8(void);
+extern "C" int GetWirelessState_ov031_02239be8(void);
 extern "C" unsigned short func_ov031_02239bd4(void);
 extern "C" int func_ov031_0223a288(int arg0);
 
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov031_0223b0c0(unsigned short arg0, unsigned short arg1
 		gSettingsTransfer_ov031_02290d20->unknown_ab0_->unknown_4_[0] = gSettingsTransfer_ov031_02290d20->unknown_a92_;
 	}
 
-	if (func_ov031_02239be8() != 5) {
+	if (GetWirelessState_ov031_02239be8() != 5) {
 		return;
 	}
 	if (func_ov031_0223a2b0(gSettingsTransfer_ov031_02290d20) == 0) {

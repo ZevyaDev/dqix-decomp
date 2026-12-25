@@ -97,15 +97,15 @@ extern unsigned char data_ov005_0215cd50[8];
 extern int gSoundEffectManager_02108760;
 
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
-extern "C" int func_ov005_02157ae8(Struct_ov005_02153954* arg0, int arg1);
+extern "C" int CanChangeMemberEquipment_ov005_02157ae8(Struct_ov005_02153954* equipMenuUI, int memberIndex);
 struct Struct_ov005_0215690c;
 extern "C" Struct_ov005_0215690c_2* func_ov023_021e4e20(Struct_ov005_0215690c*);
-extern "C" int func_ov005_02155670(Struct_ov005_02153954* arg0, int arg1, int arg2);
+extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" int func_0202ec84(void* arg0, Struct_02015ef4* arg1, int* arg2, int* arg3);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" double func_0200b454(double arg0);
 extern "C" short GetEquippedItem_02052df8(Struct_02052df8* gameObject, int slot);
-extern "C" int func_ov005_02158560(Struct_ov005_02153954* arg0, unsigned char arg1, int arg2);
+extern "C" int SelectEquipMenuCategory_ov005_02158560(Struct_ov005_02153954* equipMenuUI, unsigned char categoryIndex, int isSilent);
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equipMenuUI, unsigned char mode);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equipMenuUI);
@@ -122,10 +122,10 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     unsigned char var2;
     Struct_ov005_02153ba4_2* var3 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
     unsigned int var4 = var3->unknown_4fc_;
-    if (!func_ov005_02157ae8(arg0, var4))
+    if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var4))
         return;
     var1 = func_ov023_021e4e20((Struct_ov005_0215690c*)var3);
-    func_ov005_02155670(arg0, arg1, arg2);
+    GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
     short var5 = -1;
     unsigned char var6 = 0xff;
     if (arg1 > 0 && arg1 < 0x80) {
@@ -189,7 +189,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
                 }
                 var6 = data_ov005_0215cd58[var30];
                 if (arg0->unknown_3dbc_ != var6) {
-                    func_ov005_02158560(arg0, var6, 1);
+                    SelectEquipMenuCategory_ov005_02158560(arg0, var6, 1);
                     arg0->unknown_3dbb_ = 8;
                     SetEquipMenuMode_ov005_0215792c(arg0, 4);
                     PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     int var34 = 0;
     if (arg0->unknown_3dbc_ != var6) {
         var34 = 1;
-        func_ov005_02158560(arg0, var6, 1);
+        SelectEquipMenuCategory_ov005_02158560(arg0, var6, 1);
         arg0->flags_3dcc_ |= 0x100;
     }
     short* var35 = GetEquipmentBagItemIds_0207c5f8((unsigned char*)GetParty_02010828(var0) + 0x1d4, data_ov005_0215cd50[arg0->unknown_3dbc_]);

@@ -16,13 +16,13 @@ struct Struct_ov017_021d4af8_2 {
 	int pCode_48_;
 };
 
-extern "C" void func_0200159c(int arg0);
+extern "C" void ExitProgram_0200159c(int arg0);
 
 // USA: EnterScriptFunction_ov017_021d4af8
 extern "C" ARM int EnterScriptFunction_ov017_021d4af8(struct Struct_ov017_021d4af8_2* scriptVM, struct Struct_ov017_021d4af8* function, int callInstruction) {
 	struct Struct_ov017_021d4af8_3* callRecord = scriptVM->pCallStackTop_28_;
 	if (callRecord >= scriptVM->pCallStackEnd_2c_) {
-		func_0200159c(-2);
+		ExitProgram_0200159c(-2);
 	}
 	callRecord->pCallInstruction_0_ = callInstruction;
 	scriptVM->pCallStackTop_28_->pCallerFunction_8_ = (int)scriptVM->pFunction_34_;

@@ -22,10 +22,10 @@ struct Struct_ov025_021e66cc_3 {
 
 struct Struct_ov025_021e267c_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char resourceLevel_1_;
     unsigned short unknown_2_;
     unsigned short unknown_4_;
-    struct Struct_ov025_021e267c_3* unknown_8_;
+    struct Struct_ov025_021e267c_3* pNext_8_;
 };
 
 struct Struct_ov025_021ef988_11 {
@@ -54,7 +54,7 @@ extern "C" Struct_ov025_021e66cc_3* GetEquippedWeaponItemData_02054000(struct Pa
 extern "C" void ResetBACTCommandState_ov025_021e3158(struct Struct_ov025_021ef9a8* state);
 extern "C" int func_ov025_021e2628(int arg0, int arg1);
 extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char* bactResources);
-extern "C" void func_ov025_021e8bac(struct Struct_ov025_021e267c_2* arg0, struct Struct_ov025_021e267c_3* arg1);
+extern "C" void AddBACTResourceRecord_ov025_021e8bac(struct Struct_ov025_021e267c_2* bactResources, struct Struct_ov025_021e267c_3* record);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 
 extern struct Struct_ov025_021ef988_11 data_ov025_021ef988;
@@ -123,7 +123,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
         var9->unknown_0_ = 0;
         var9->unknown_2_ = 200;
         var9->unknown_4_ = 0;
-        func_ov025_021e8bac((struct Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var9);
+        AddBACTResourceRecord_ov025_021e8bac((struct Struct_ov025_021e267c_2*)data_ov025_021ef988.unknown_c_, var9);
 
         ObjectArchiveLoadInfo var10;
         ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&var10);

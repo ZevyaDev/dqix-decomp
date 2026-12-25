@@ -7,7 +7,7 @@ enum { Enum_ov000_0217bfbc_1092 = 0x444, Enum_ov000_0217bfbc_2 = 2, Enum_ov000_0
 #endif
 
 extern "C" int HitTestCursorWindowTouch_0205d97c(int);
-extern "C" void func_ov000_0217629c(void* arg0);
+extern "C" void ClosePanelMenuWindow_ov000_0217629c(void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(int battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
 
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov000_0217bfbc(void* arg0, int arg1, int arg2) {
     int var2 = (HitTestCursorWindowTouch_0205d97c(*(int*)(var0 + 0x38)) == 2) ? 1 : 0;
     if ((var1 | var2) != 0) {
         *(unsigned char*)(var0 + Enum_ov000_0217bfbc_1092) = 0;
-        func_ov000_0217629c(var0);
+        ClosePanelMenuWindow_ov000_0217629c(var0);
         signed char var3 = *(signed char*)(var0 + 0x18);
         *(unsigned char*)(var0 + var3 + 0x10) = 0;
         var3 = *(signed char*)(var0 + 0x18);

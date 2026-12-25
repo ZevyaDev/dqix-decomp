@@ -28,7 +28,7 @@ enum {
 #endif
 #include "GameState/GameState.h"
 
-extern "C" unsigned char func_0207ca94(int arg0);
+extern "C" unsigned char GetEquipmentMenuBagCategory_0207ca94(int categoryIndex);
 extern "C" int func_ov003_02175f90(void *arg0);
 struct ItemBag_020a0b8c {
     short* unknown_0_;
@@ -58,7 +58,7 @@ extern "C" void SetMenuLayoutWindowTextsSelectable_0208065c(void *layout, int wi
 extern "C" void SetMenuLayoutWindowPageArrows_02081130(void *menuLayout, int windowId, int hasPageArrows);
 extern "C" void SetMenuLayoutTextUnselectable_020806b0(void *layout, int textId);
 extern "C" int HideMenuLayoutText_02080b2c(void *menuLayout, int textId);
-extern "C" int func_0207c6b8(unsigned char *arg0, unsigned int arg1, int arg2);
+extern "C" int GetNthEquipmentBagItemId_0207c6b8(unsigned char *bag, unsigned int category, int itemIndex);
 struct ItemData_0201099c_9;
 struct ItemTable_0201099c_10 {
     unsigned short unknown_0_;
@@ -125,7 +125,7 @@ extern "C" ARM void ShowShopSellList_ov003_02177dd4(Struct_ov003_02177dd4 *shop)
 
     if (shop->sellKindCursorTextId_100c_ == 0x77) {
         short categoryIndex = shop->categoryCursorTextId_1012_ - 0x11e;
-        category            = func_0207ca94(categoryIndex);
+        category            = GetEquipmentMenuBagCategory_0207ca94(categoryIndex);
         itemCount            = func_ov003_02175f90(shop);
         shop->pageCount_1016_  = (itemCount + 4) / 5;
         if (shop->pageCount_1016_ == 0) {
@@ -172,7 +172,7 @@ extern "C" ARM void ShowShopSellList_ov003_02177dd4(Struct_ov003_02177dd4 *shop)
             if (itemIds != 0) {
                 itemId = itemIds[itemIndex];
             } else {
-                itemId = func_0207c6b8(((unsigned char*)(&party->equipmentBag_1d4_)), category, itemIndex);
+                itemId = GetNthEquipmentBagItemId_0207c6b8(((unsigned char*)(&party->equipmentBag_1d4_)), category, itemIndex);
             }
             struct ItemData_0201099c_9 *item = FindItemData_020dedd0(&shop->itemTable_874_, itemId);
             if (item != NULL) {

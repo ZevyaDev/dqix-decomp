@@ -24,7 +24,7 @@ extern "C" ARM void func_ov031_0223b324(void);
 extern "C" void func_ov031_0223cff0(void);
 extern "C" void func_ov031_0223bff8(void);
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
-extern "C" int func_ov031_0221b9b0(void*);
+extern "C" int CheckAndRepairConnectionSettings_ov031_0221b9b0(void*);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 
 // USA: InitializeWifiSetupSystems_ov031_02227128
@@ -56,6 +56,6 @@ extern "C" ARM void InitializeWifiSetupSystems_ov031_02227128(void) {
     func_ov031_0223cff0();
     func_ov031_0223bff8();
     void* workBuffer = AllocateZeroedMemory_ov031_0223cf4c(0x700, 0x20);
-    func_ov031_0221b9b0(workBuffer);
+    CheckAndRepairConnectionSettings_ov031_0221b9b0(workBuffer);
     FreeAndClearPointer_ov031_0223cf70(&workBuffer);
 }

@@ -20,7 +20,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 
 struct Struct_ov004_0215de9c;
-extern "C" void func_ov023_021fb25c(Struct_ov004_0215de9c*, unsigned int, unsigned int, unsigned int, int);
+extern "C" void SetMenuSpriteTouchRect_ov023_021fb25c(Struct_ov004_0215de9c*, unsigned int, unsigned int, unsigned int, int);
 
 // USA: func_ov011_02187570
 extern "C" ARM int func_ov011_02187570(struct ScriptValue_ov011_02184c30* arg0) {
@@ -34,6 +34,6 @@ extern "C" ARM int func_ov011_02187570(struct ScriptValue_ov011_02184c30* arg0) 
     struct Struct_ov004_0215de9c* var7 = (struct Struct_ov004_0215de9c*)FindMenuObjectById_ov023_021f6880(var6, var0);
     if (!var7) return 1;
     if (func_ov024_021f6f10(var7) != 1) return 1;
-    func_ov023_021fb25c(var7, var1, var2, var3, var4);
+    SetMenuSpriteTouchRect_ov023_021fb25c(var7, var1, var2, var3, var4);
     return 1;
 }

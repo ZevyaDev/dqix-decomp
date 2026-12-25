@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
-extern "C" ARM void func_ov031_0223521c(void);
+extern "C" ARM void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
 extern "C" int FastIntModulus(int, int);
-extern "C" void func_ov031_0222c3b4(void);
+extern "C" void DrawAccessPointList_ov031_0222c3b4(void);
 extern "C" void func_ov031_0222c660(void);
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
-extern "C" void func_ov031_022351f8(int arg0);
-extern "C" ARM void func_ov031_02235204(void);
-extern "C" void func_ov031_0222c8cc(void);
+extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int thumbOffset);
+extern "C" ARM void EnableScrollBarInput_ov031_02235204(void);
+extern "C" void ShowAccessPointListCursor_ov031_0222c8cc(void);
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int listIndex, void* task);
 
 struct Struct_ov031_0222c71c {
@@ -28,7 +28,7 @@ extern Struct_ov031_02290c8c_14 gAccessPointListPage_ov031_02290c8c;
 
 // USA: func_ov031_0222c71c
 extern "C" ARM void func_ov031_0222c71c(void* arg0) {
-	func_ov031_0223521c();
+	DisableScrollBarInput_ov031_0223521c();
 	FreeCursorSprites_ov031_022238cc();
 
 	if (gAccessPointListPage_ov031_02290c8c.scrollY_2_ > 4) {
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_0222c71c(void* arg0) {
 
 	int var0 = FastIntModulus(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
 	if (var0 == 0x18) {
-		func_ov031_0222c3b4();
+		DrawAccessPointList_ov031_0222c3b4();
 		return;
 	}
 
@@ -53,9 +53,9 @@ extern "C" ARM void func_ov031_0222c71c(void* arg0) {
 
 	int var1 = gAccessPointListPage_ov031_02290c8c.scrollY_2_ * gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_;
 	int var2 = FastIntDivide(var1, gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_);
-	func_ov031_022351f8(var2);
-	func_ov031_02235204();
-	func_ov031_0222c8cc();
+	SetScrollBarThumbOffset_ov031_022351f8(var2);
+	EnableScrollBarInput_ov031_02235204();
+	ShowAccessPointListCursor_ov031_0222c8cc();
 	gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ = 0;
 	QueueTaskRemoval_ov031_0223e2c0(0, arg0);
 }

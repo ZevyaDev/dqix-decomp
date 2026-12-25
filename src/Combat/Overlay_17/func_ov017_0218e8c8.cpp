@@ -31,7 +31,7 @@ struct Struct_ov017_0218e8c8_2 {
 
 extern "C" char* GetZone3D_02012fe4(void);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
-extern "C" unsigned short func_ov017_021b8480(void* arg0);
+extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
 extern "C" unsigned char* func_ov017_021b8478(void* arg0);
 extern "C" int GetCombatantAppearanceFlags_ov017_02191b58(void*, int);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
@@ -55,7 +55,7 @@ extern "C" ARM void DrawPartyMembers_ov017_0218e8c8(Struct_ov017_0218e8c8_2* gam
     }
 
     unsigned char* battleSetup = NULL;
-    if ((gameResources->pBattleManager_3718_->isRunning_3_ != 0 && func_ov017_021b8480(gameResources->pBattleManager_3718_) == 0) ||
+    if ((gameResources->pBattleManager_3718_->isRunning_3_ != 0 && GetBattleManagerState_ov017_021b8480(gameResources->pBattleManager_3718_) == 0) ||
         (gameResources->pPlayerJoinTask_3b30_->isRunning_3_ != 0 && gameResources->pBattleManager_3718_->isQueued_2_ != 0)) {
         battleSetup = func_ov017_021b8478(gameResources->pBattleManager_3718_);
     }

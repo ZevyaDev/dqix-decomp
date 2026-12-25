@@ -92,7 +92,7 @@ extern Struct_ov025_021ef020 data_ov025_021ef040;
 extern Struct_ov025_021ef020 data_ov025_021ef060;
 extern Struct_ov025_021ef020 data_ov025_021ef020;
 
-extern "C" int func_ov025_021ed2f4(void* arg0);
+extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" ARM void* __clear(void* arg0, int arg1);
@@ -122,7 +122,7 @@ extern "C" void func_020e4e38(void* arg0, Struct_020e4e38* arg1);
 extern "C" void func_02046520(char* arg0, char* arg1);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" void* func_ov025_021dafd0(char* arg0, int arg1);
+extern "C" void* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" Struct_ov025_021ed634_7* GetEquippedWeaponItemData_02054000(PartyMember_02054000* gameObject);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
@@ -167,7 +167,7 @@ static inline int inline_ov025_021ed634_3(unsigned short arg0) { return arg0 >= 
 
 // USA: UpdateBattleMessageQueue_ov025_021ed634
 extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc4* messageQueue) {
-    if (func_ov025_021ed2f4(messageQueue) != 0) return;
+    if (IsBattleMessageQueueIdle_ov025_021ed2f4(messageQueue) != 0) return;
     if (messageQueue->pAction_164_ == 0) return;
     GameState* gameState = GameState::GetInstance();
     char* messageWindow = (char*)GetMessageWindow_020421a0();
@@ -501,7 +501,7 @@ found_entry:
 #else
         if (actor != 0) {
             char* battleUI = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
-            Struct_ov025_021ed634_6* panel = (Struct_ov025_021ed634_6*)func_ov025_021dafd0(battleUI, actor->combatantIndex_20_);
+            Struct_ov025_021ed634_6* panel = (Struct_ov025_021ed634_6*)FindPartyMemberPanel_ov025_021dafd0(battleUI, actor->combatantIndex_20_);
             if (inline_ov025_021ed634_3(actor->combatantIndex_20_)) {
                 int itemId = panel->itemId_2c_;
                 if (messageQueue->itemId_1ac_ != 0) itemId = (short)messageQueue->itemId_1ac_;
@@ -547,7 +547,7 @@ found_entry:
         unsigned char* battleSetup = (unsigned char*)func_ov017_021b8478(GetGameResources()->unknown_ptr_3718);
         char* battleUI = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
         for (int i = 0; i < partyCount; i++) {
-            Struct_ov025_021ed634_5* panel = (Struct_ov025_021ed634_5*)func_ov025_021dafd0(battleUI, (unsigned char)partyOrder[i]);
+            Struct_ov025_021ed634_5* panel = (Struct_ov025_021ed634_5*)FindPartyMemberPanel_ov025_021dafd0(battleUI, (unsigned char)partyOrder[i]);
             if (panel != 0 && IsPartyMemberInBattle_020a35e0(battleSetup, partyOrder[i]) != 0) {
                 ++inBattleCount;
                 if (panel->currHP_c_ > 0) ++aliveCount;

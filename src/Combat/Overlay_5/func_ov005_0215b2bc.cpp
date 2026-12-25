@@ -23,7 +23,7 @@ extern "C" void func_ov005_02157174(Struct_ov005_02156ecc*, Struct_ov005_02156ec
 struct MenuCursor_0205bb84;
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
 extern "C" int UpdateKeyMenuCursor_0205bf58(void*, int);
-extern "C" int func_ov005_02157190(void*);
+extern "C" int IsEquipMenuConfirmPressed_ov005_02157190(void*);
 extern "C" char* GetEquipMenu_ov017_021a193c(int*);
 extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
@@ -115,7 +115,7 @@ extern "C" ARM void UpdateEquipMenuCategorySelectMode_ov005_0215b2bc(Struct_ov00
             unsigned int tickCount = GameState::GetInstance()->GetTickCount();
             UpdateKeyMenuCursor_0205bf58(equipMenuUI->keyCursor_19f4_, tickCount ? tickCount : isRowPicked);
             row = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)&equipMenuUI->keyCursor_19f4_[0]);
-            if (func_ov005_02157190(equipMenuUI)) isConfirmed = 1;
+            if (IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI)) isConfirmed = 1;
         }
         if (isRowPicked != 0 && equipMenuUI->categoryIndex_3dbc_ != row) {
             equipMenuUI->previousCategoryIndex_3dbe_ = equipMenuUI->categoryIndex_3dbc_;

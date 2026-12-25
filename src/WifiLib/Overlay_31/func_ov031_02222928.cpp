@@ -65,8 +65,8 @@ extern "C" {
 int func_020c75a4(void);
 int func_ov031_0221fa94(int arg0);
 void func_ov031_02220ed4(void);
-unsigned int func_ov031_02222870(void);
-void func_ov031_02222af0(void);
+unsigned int GetCurrentMilliseconds_ov031_02222870(void);
+void ReportSimpleStartStatus_ov031_02222af0(void);
 }
 
 // USA: func_ov031_02222928
@@ -101,10 +101,10 @@ extern "C" THUMB int func_ov031_02222928(unsigned int arg0, int arg1, void (*arg
                     (unsigned int)data_ov031_0224f6a0 + (gSimpleStartParameters_ov031_0224b114.unknown_8_ & ~7),
                     gSimpleStartParameters_ov031_0224b114.unknown_8_, arg0);
     data_ov031_0224f6a8 = 1;
-    gSimpleStartParameters_ov031_0224b114.unknown_c_ = func_ov031_02222870() + 60000;
+    gSimpleStartParameters_ov031_0224b114.unknown_c_ = GetCurrentMilliseconds_ov031_02222870() + 60000;
     data_ov031_0224f680 = 0;
     __builtin__clear(&gSimpleStartResult_ov031_0224f7dc, sizeof(gSimpleStartResult_ov031_0224f7dc));
-    func_ov031_02222af0();
+    ReportSimpleStartStatus_ov031_02222af0();
     MarkContextReadyAndSwitch(&data_ov031_0224f71c);
     data_ov031_0224f6d4 = 1;
     return 1;

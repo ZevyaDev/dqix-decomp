@@ -120,7 +120,7 @@ extern "C" int PlayEffect_02057fb4(void* effectManager, int effectId, void* para
 extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50* combatant, int alpha, int duration);
 extern "C" void func_ov000_021637c8(void* arg0);
 extern "C" void func_ov000_021636ac(void* arg0);
-extern "C" void func_ov000_02163710(void* arg0, int arg1);
+extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void* battleScene, int isForced);
 extern "C" void func_ov000_02167e6c(unsigned char* arg0);
 
 extern "C" {
@@ -264,7 +264,7 @@ extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_0216
     } else if (battleScene->unknown_7712_ == 6) {
         func_ov000_02163928(battleScene);
         if (UpdatePartyLineupScene_ov026_021dc040(&battleScene->unknown_30_, battleScene, battleScene->pBattle_29c_, battleScene->unknown_2a0_)) {
-            func_ov000_02163710(battleScene, 0);
+            RestoreBattleZoneModelVisibility_ov000_02163710(battleScene, 0);
             battleScene->unknown_7712_ = -1;
         }
     } else if (battleScene->unknown_7712_ == -1) {

@@ -136,7 +136,7 @@ extern "C" int func_02048448(Struct_02048448_2*, int);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void ResetActionContext_ov002_021536e0(char** actionContext);
 extern "C" void* FindActionDamageData_02079ee0(void*, int);
-extern "C" short func_ov002_021538e4(char** arg0, Struct_ov002_021665b0_10* arg1, void* arg2, int arg3);
+extern "C" short RollFieldRestoreAmount_ov002_021538e4(char** actionContext, Struct_ov002_021665b0_10* actionData, void* damageData, int casterIndex);
 extern "C" void CastHealAllSpell_ov002_021594e8(Struct_ov002_021665b0_2* menu, int actionId, int casterIndex, int targetIndex);
 extern "C" char* GetMessageWindow_020421a0(void);
 struct TextWindowManager_0205da38;
@@ -433,7 +433,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
             request.actionId_0_ = healSpellIndex + 0x1e;
             Struct_ov002_021665b0_10* healActionData = FindActionData_02079e2c((char*)actionTables, (short)request.actionId_0_);
             void* damageData = FindActionDamageData_02079ee0((char*)actionTables, healActionData->damageId_9_6_);
-            menu->spellHeals_1c96_[healSpellIndex].amount_0_ = func_ov002_021538e4(&actionContext, healActionData, damageData, request.casterIndex_2_);
+            menu->spellHeals_1c96_[healSpellIndex].amount_0_ = RollFieldRestoreAmount_ov002_021538e4(&actionContext, healActionData, damageData, request.casterIndex_2_);
             menu->spellHeals_1c96_[healSpellIndex].actionId_2_ = request.actionId_0_;
         }
     } else if (healAllStep == 3) {

@@ -44,7 +44,7 @@ struct Struct_ov000_02182c94 {
     short unknown_0_[8];
 };
 
-extern "C" int func_ov000_02155154(GameObject* arg0);
+extern "C" int IsEnraged_ov000_02155154(GameObject* combatant);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 extern "C" int HasVanish_ov000_0215516c(GameObject* combatant);
 
@@ -57,7 +57,7 @@ extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2
     struct Struct_ov000_02154f30_3* var1 = var0->unknown_148_;
     struct Struct_ov000_02182ca4 var2 = gInitialTargetWeights_ov000_02182ca4;
     int var3 = 0;
-    if (func_ov000_02155154((GameObject*)var0)) {
+    if (IsEnraged_ov000_02155154((GameObject*)var0)) {
         short var4 = var0->unknown_138_->unknown_2e_;
         GameState* var5 = GameState::GetInstance();
         GameObject* var6 = var5->GetCombatantByIndex(var4);

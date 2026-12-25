@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
 struct Struct_020974b0_2 {
-    struct Struct_020974b0_2* unknown_0_;
+    struct Struct_020974b0_2* pNextItem_0_;
     unsigned char unknown_4_[0xf];
-    unsigned char unknown_13_0_ : 1;
+    unsigned char isIncluded_13_0_ : 1;
     unsigned char unknown_13_1_ : 1;
     unsigned char unknown_13_2_ : 6;
 };
@@ -35,12 +35,12 @@ extern "C" ARM void func_02097844(struct Struct_020974b0_2** arg0, int arg1) {
             var1++;
         }
         var2 = var7;
-        var7 = var7->unknown_0_;
+        var7 = var7->pNextItem_0_;
         if (var0 == arg1 || var7 == NULL) {
             if (var1 > 0) {
                 var3++;
                 if (var5 != NULL) {
-                    var5->unknown_0_ = var4;
+                    var5->pNextItem_0_ = var4;
                 } else {
                     *arg0 = var4;
                 }
@@ -56,11 +56,11 @@ extern "C" ARM void func_02097844(struct Struct_020974b0_2** arg0, int arg1) {
     }
     if (var3 == 0) {
         if (var6 != NULL) {
-            var6->unknown_0_ = NULL;
+            var6->pNextItem_0_ = NULL;
         }
     } else {
         if (var5 != NULL) {
-            var5->unknown_0_ = NULL;
+            var5->pNextItem_0_ = NULL;
         }
     }
 }

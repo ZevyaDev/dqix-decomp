@@ -16,52 +16,52 @@ extern "C" void* GetMenuGridCursorObject_ov023_021f6590(void*);
 extern "C" unsigned int GetMenuObjectId_ov023_021f6f08(MenuObject_ov004_02153978*);
 typedef void* (*Type_ov004_02153978)(void*, int);
 
-// USA: func_ov004_02153978
-extern "C" ARM void func_ov004_02153978(void* arg0, short* arg1, short* arg2, short* arg3) {
-    *arg3 = -1;
-    short var0 = *arg3;
-    *arg2 = var0;
-    *arg1 = var0;
-    void* var1 = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(arg0, 5);
-    if (!var1) return;
-    switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
+// USA: GetWardrobeCursorCategory_ov004_02153978
+extern "C" ARM void GetWardrobeCursorCategory_ov004_02153978(void* menu, short* categoryGroup, short* category, short* subcategory) {
+    *subcategory = -1;
+    short noCategory = *subcategory;
+    *category = noCategory;
+    *categoryGroup = noCategory;
+    void* cursorObject = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(menu, 5);
+    if (!cursorObject) return;
+    switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)cursorObject)) {
         case 0x1a:
-            *arg1 = 0;
+            *categoryGroup = 0;
             return;
         case 0x1b:
-            *arg2 = 0;
-            var1 = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(arg0, 0x2a);
-            if (!var1) return;
-            switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
-                case 0x1a: *arg3 = 0; return;
-                case 0x20: *arg3 = 1; return;
-                case 0x1b: *arg3 = 2; return;
-                case 0x21: *arg3 = 3; return;
-                case 0x1c: *arg3 = 4; return;
-                case 0x22: *arg3 = 5; return;
-                case 0x1d: *arg3 = 6; return;
-                case 0x23: *arg3 = 7; return;
-                case 0x1e: *arg3 = 8; return;
-                case 0x24: *arg3 = 9; return;
-                case 0x1f: *arg3 = 10; return;
-                case 0x25: *arg3 = 11; return;
+            *category = 0;
+            cursorObject = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(menu, 0x2a);
+            if (!cursorObject) return;
+            switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)cursorObject)) {
+                case 0x1a: *subcategory = 0; return;
+                case 0x20: *subcategory = 1; return;
+                case 0x1b: *subcategory = 2; return;
+                case 0x21: *subcategory = 3; return;
+                case 0x1c: *subcategory = 4; return;
+                case 0x22: *subcategory = 5; return;
+                case 0x1d: *subcategory = 6; return;
+                case 0x23: *subcategory = 7; return;
+                case 0x1e: *subcategory = 8; return;
+                case 0x24: *subcategory = 9; return;
+                case 0x1f: *subcategory = 10; return;
+                case 0x25: *subcategory = 11; return;
             }
             break;
         case 0x1c:
-            var1 = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(arg0, 0x2b);
-            if (!var1) return;
-            switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)var1)) {
-                case 0x1a: *arg2 = 1; return;
-                case 0x1b: *arg2 = 2; return;
-                case 0x1c: *arg2 = 3; return;
-                case 0x1d: *arg2 = 4; return;
-                case 0x1e: *arg2 = 5; return;
-                case 0x1f: *arg2 = 6; return;
+            cursorObject = ((Type_ov004_02153978)GetMenuGridCursorObject_ov023_021f6590)(menu, 0x2b);
+            if (!cursorObject) return;
+            switch (GetMenuObjectId_ov023_021f6f08((MenuObject_ov004_02153978*)cursorObject)) {
+                case 0x1a: *category = 1; return;
+                case 0x1b: *category = 2; return;
+                case 0x1c: *category = 3; return;
+                case 0x1d: *category = 4; return;
+                case 0x1e: *category = 5; return;
+                case 0x1f: *category = 6; return;
             }
             break;
         case 0x1d:
-            *arg1 = 3;
-            *arg2 = 7;
+            *categoryGroup = 3;
+            *category = 7;
             return;
     }
 }

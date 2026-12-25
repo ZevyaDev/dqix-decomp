@@ -19,7 +19,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" int func_ov004_02167908(void* arg0, int arg1);
+extern "C" int FindMenuItemTable_ov004_02167908(void* menu, int id);
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9 { char unknown_0_[4]; int pName_4_; };
 extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_0201099c_10* itemTable, int itemId);
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov004_021680cc(void* arg0) {
         short var7 = *(short*)((char*)&data_ov004_0216fffa + var5 * 4);
         short var8 = *(short*)((char*)&data_ov004_0216fff8 + var5 * 4);
 
-        void* var9 = (void*)func_ov004_02167908(arg0, 5);
+        void* var9 = (void*)FindMenuItemTable_ov004_02167908(arg0, 5);
         if (!var9) continue;
 
         *(int*)(var6 + 0x20) = 0;

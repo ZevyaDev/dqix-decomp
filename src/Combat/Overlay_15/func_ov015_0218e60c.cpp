@@ -7,7 +7,7 @@
 #include "World/Object3D.h"
 #include "Input/Input.h"
 
-extern "C" void func_02055774(int* arg0);
+extern "C" void UpdateEffectParticles_02055774(int* effect);
 
 struct Struct_ov015_0218e60c {
     char unknown_0_[0xc];
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov015_0218e60c(struct Struct_ov015_0218e60c_2* arg0) {
     }
     struct Struct_ov015_0218e60c* var1 = arg0->unknown_28_;
     if (var1->unknown_c_ != 0) {
-        func_02055774((int*)var1);
+        UpdateEffectParticles_02055774((int*)var1);
     } else {
         ((Object3D*)arg0->unknown_24_)->AdvanceEffects();
     }

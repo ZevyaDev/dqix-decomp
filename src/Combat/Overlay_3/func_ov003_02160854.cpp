@@ -42,7 +42,7 @@ extern short data_ov003_0217f484[];
 extern short gLevelLabelTextFirstIds_ov003_0217f426[];
 void HighlightMenuLayoutText_02080558(void* menuLayout, int windowId, int textId, int isExclusive, unsigned char isRedrawn);
 void OpenMenuLayoutWindow_020813ec(Struct_ov003_02160854* menuLayout, int windowId);
-void func_ov003_02160794(void* arg0);
+void SetNameTextSizes_ov003_02160794(void* pattyMenu);
 }
 
 // USA: func_ov003_02160854
@@ -105,7 +105,7 @@ extern "C" ARM unsigned char func_ov003_02160854(Struct_ov003_02160854_2* arg0) 
         if (arg0->unknown_474_ != var10)
             var5->unknown_36_ = var10;
         OpenMenuLayoutWindow_020813ec(var5, arg0->unknown_488_);
-        func_ov003_02160794(arg0);
+        SetNameTextSizes_ov003_02160794(arg0);
     }
     return var0;
 }

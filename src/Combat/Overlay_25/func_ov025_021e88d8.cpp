@@ -2,11 +2,11 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov025_021e88d8 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
+    int loadTaskId_0_;
+    short effectId_4_;
+    short effectFileNumber_6_;
+    unsigned char effectNameKind_8_;
+    unsigned char loadState_9_;
 };
 
 struct Struct_ov000_0216fe48;
@@ -16,7 +16,7 @@ extern int data_ov025_021ef990;
 extern "C" void ClearResultDisplays_ov025_021ebab4(char* resultDisplays);
 extern "C" void func_ov025_021ed124(unsigned char* arg0);
 extern "C" void func_ov000_0216fe48(struct Struct_ov000_0216fe48* arg0);
-extern "C" void func_ov025_021e8a20(struct Struct_ov025_021e88d8* arg0);
+extern "C" void ClearBattleEffectLoad_ov025_021e8a20(struct Struct_ov025_021e88d8* effectLoad);
 
 // USA: func_ov025_021e88d8
 extern "C" ARM void func_ov025_021e88d8(void* arg0) {
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov025_021e88d8(void* arg0) {
 
     struct Struct_ov025_021e88d8* var5 = (struct Struct_ov025_021e88d8*)(var0 + 0x594);
     for (unsigned char var6 = 0; var6 < 4; var6++, var5++) {
-        func_ov025_021e8a20(var5);
+        ClearBattleEffectLoad_ov025_021e8a20(var5);
     }
 
     var0[0x5c5] = 0;

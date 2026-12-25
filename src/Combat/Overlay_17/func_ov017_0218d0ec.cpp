@@ -32,7 +32,7 @@ extern "C" int GetTitleState_0201201c(void* gameState);
 struct Struct_ov017_0218d0ec_3;
 
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
-extern "C" int func_ov017_021b8b54(void* arg0);
+extern "C" int IsBattleSceneRunning_ov017_021b8b54(void* battleManager);
 
 struct Struct_ov017_0218d0ec_4 { unsigned char unknown_0_[0x94]; float unknown_94_; int unknown_98_; };
 
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov017_0218d0ec(unsigned char* arg0) {
     }
 
     if (GetQueueHeadType_02046b24(*(struct QueueNode_02015438***)(arg0 + 0x3000 + Enum_ov017_0218d0ec_1788)) == 0xa) {
-        if (func_ov017_021b8b54(*(void**)(arg0 + 0x3000 + Enum_ov017_0218d0ec_1816)) != 0) return;
+        if (IsBattleSceneRunning_ov017_021b8b54(*(void**)(arg0 + 0x3000 + Enum_ov017_0218d0ec_1816)) != 0) return;
     }
     if (GetQueueHeadType_02046b24(*(struct QueueNode_02015438***)(arg0 + 0x3000 + Enum_ov017_0218d0ec_1788)) == 4) return;
     if (GetQueueHeadType_02046b24(*(struct QueueNode_02015438***)(arg0 + 0x3000 + Enum_ov017_0218d0ec_1788)) == 0x16) return;

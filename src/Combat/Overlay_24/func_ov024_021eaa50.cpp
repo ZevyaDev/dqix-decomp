@@ -47,7 +47,7 @@ extern "C" int CollectEnemyGroupCombatantIndices_ov000_02153e78(Battle_ov000_021
 extern "C" int func_ov000_02159c58(void*, int);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(char*, short*, int, unsigned int);
 extern "C" int func_ov000_02159cb4(void*, int);
-extern "C" int func_ov024_021eadfc(GameObject*);
+extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject*);
 extern "C" unsigned int GetSkillAdjustedMPCost_020dd290(void*, unsigned int);
 extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
 extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int, int);
@@ -104,7 +104,7 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
     }
 
     int var9 = 0;
-    if (!func_ov024_021eadfc(var5) && arg3 == 0 && !var2->unknown_b_4_) {
+    if (!HasZeroMPCost_ov024_021eadfc(var5) && arg3 == 0 && !var2->unknown_b_4_) {
         short var10 = (short)var2->unknown_8_0_;
         if (inline_ov000_02169850(var4)) {
             var10 = (short)GetSkillAdjustedMPCost_020dd290(

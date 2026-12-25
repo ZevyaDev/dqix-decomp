@@ -102,7 +102,7 @@ extern "C" void func_0202ea20(Struct_0202ea20*);
 extern "C" void *func_0208a9b4();
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void);
 struct Struct_02061c04_11;
-extern "C" void func_ov017_021b994c(Struct_02061c04_11*);
+extern "C" void ResetTalkNPCAndReplies_ov017_021b994c(Struct_02061c04_11*);
 extern "C" void func_ov017_021d079c(unsigned char, unsigned char, unsigned short);
 extern "C" void func_020ae990(int arg0);
 extern "C" void func_020aea40(int arg0, int arg1);
@@ -131,8 +131,8 @@ extern "C" void * GetParty_02010828(GameState*);
 extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
 extern "C" int GetStorySubStep_02010804(char*);
-extern "C" void func_0206e080(char*, int);
-extern "C" void func_0206e0d0(char*, int);
+extern "C" void ClearStoryChapterFlags_0206e080(char*, int);
+extern "C" void ClearStoryStepFlags_0206e0d0(char*, int);
 extern "C" void func_0206e348(unsigned char*, int, int);
 
 #if defined(jpn)
@@ -525,9 +525,9 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         var17.unknown_14_.unknown_e_ = GetStorySubStep_02010804((char*)var52);
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
         if (var17.unknown_14_.unknown_a_ != action->unknown_4_)
-            func_0206e080((char*)flagManager, *((unsigned char *)flagManager + 0x332));
+            ClearStoryChapterFlags_0206e080((char*)flagManager, *((unsigned char *)flagManager + 0x332));
         if (var17.unknown_14_.unknown_c_ != action->unknown_6_)
-            func_0206e0d0((char*)flagManager, *((unsigned char *)flagManager + 0x332));
+            ClearStoryStepFlags_0206e0d0((char*)flagManager, *((unsigned char *)flagManager + 0x332));
         return 1;
     }
     case 0x85: case 0x8a: case 0xe2:
@@ -1123,7 +1123,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             return 0;
         void *var146 = GetGameResources();
         void *var147 = *(void **)((char *)var146 + 0x3000 + REGION_VALUE(0x500, 0x710));
-        func_ov017_021b994c((Struct_02061c04_11*)var147);
+        ResetTalkNPCAndReplies_ov017_021b994c((Struct_02061c04_11*)var147);
         *((unsigned char *)var147 + 0x130) = 1;
         GameState *var148 = GameState::GetInstance();
         int var149 = *(int *)((char *)var148 + 0x5000 + REGION_VALUE(0x4c4, 0x724));
@@ -1159,12 +1159,12 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
                 continue;
             if (action->unknown_2_ == 0) {
                 unsigned short var156 = *(unsigned short *)((char *)var154->baseStats_ + 0x30);
-                func_02053fe4(var154, var156, 1);
+                RevivePartyMemberFromCoffin_02053fe4(var154, var156, 1);
             } else if (action->unknown_2_ == 1) {
                 int var157 = inline_02061c04_4(var154);
-                func_02053fe4(var154, var157 / 2, 1);
+                RevivePartyMemberFromCoffin_02053fe4(var154, var157 / 2, 1);
             } else {
-                func_02053fe4(var154, 1, 1);
+                RevivePartyMemberFromCoffin_02053fe4(var154, 1, 1);
             }
             ClearStatusFlags_02048418((unsigned char*)var154, 1);
             RebuildFieldPartyOrder_ov017_02191108(var152, 1, 1, 1, 1);

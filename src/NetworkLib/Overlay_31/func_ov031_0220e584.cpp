@@ -2,7 +2,7 @@
 #include "NitroSDK/Cache.h"
 
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int state);
-extern "C" void func_ov031_0220db6c(void);
+extern "C" void ResetAccessPointWireless_ov031_0220db6c(void);
 extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int result, void* accessPoint, int detailCode, int sourceLine);
 extern "C" void func_ov031_0220f394(int arg0);
 extern "C" void func_ov031_0220ef9c(char* arg0);
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov031_0220e584(Struct_ov031_0220e584* arg0) {
 			int var1 = *(int*)(var0 + 0x2000 + 0x260);
 			if (var1 == 0xc) {
 				SetAccessPointConnectionState_ov031_0220da1c(8);
-				func_ov031_0220db6c();
+				ResetAccessPointWireless_ov031_0220db6c();
 			} else {
 				SetAccessPointConnectionState_ov031_0220da1c(9);
 				unsigned char* var2 = (unsigned char*)gAccessPointConnection_ov031_0224e53c;

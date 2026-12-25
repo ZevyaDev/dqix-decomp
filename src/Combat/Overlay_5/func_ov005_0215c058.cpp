@@ -75,7 +75,7 @@ extern "C" Struct_ov005_0215c058_2* GetEquipMenu_ov017_021a193c(int*);
 extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
 extern "C" GameState* _ZN9GameState11GetInstanceEv();
 extern "C" void func_ov005_02156658(Struct_ov005_0215c058_4* arg0, int arg1, int arg2);
-extern "C" int func_ov005_02155670(Struct_ov005_0215c058_4* arg0, int arg1, int arg2);
+extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_0215c058_4* equipMenuUI, int touchX, int touchY);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_0215c058_4* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" unsigned int _ZNK9GameState12GetTickCountEv(GameState* arg0);
@@ -92,7 +92,7 @@ extern "C" void DrawSelectionFrame_ov005_021537bc(Struct_ov005_0215c058_3* frame
 struct MenuCursor_0205bb84;
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" int func_ov005_02157190(void* arg0);
+extern "C" int IsEquipMenuConfirmPressed_ov005_02157190(void* arg0);
 extern "C" unsigned char* GetParty_02010828(GameState*);
 extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char*, unsigned int);
 extern "C" signed char* GetEquipmentBagCounts_0207c60c(void*, unsigned int);
@@ -130,7 +130,7 @@ extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215
             equipMenuUI->flags_3dcc_.unknown_0_2_ = 0;
             equipMenuUI->flags_3dcc_.unknown_0_3_ = 1;
             func_ov005_02156658(equipMenuUI, touchX, touchY);
-            int touchedCell = func_ov005_02155670(equipMenuUI, touchX, touchY);
+            int touchedCell = GetTouchedEquipmentBagCell_ov005_02155670(equipMenuUI, touchX, touchY);
             if (touchedCell >= 8 && touchedCell < 0x18)
             {
                 equipMenuUI->selectionIndex_3dbb_ = touchedCell;
@@ -208,7 +208,7 @@ extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215
         }
         else if (cursorSelectionIndex == equipMenuUI->selectionIndex_3dbb_)
         {
-        if (func_ov005_02157190(equipMenuUI) != 0 || isCellTouched)
+        if (IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI) != 0 || isCellTouched)
         {
             short targetSlot = equipMenuUI->selectionIndex_3dbb_ - 8 + equipMenuUI->page_3dbd_ * 16;
             unsigned char* party = GetParty_02010828(gameState);

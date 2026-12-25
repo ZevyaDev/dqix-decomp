@@ -4,7 +4,7 @@ extern "C" void QueueTaskRemoval_ov031_0223e2c0(int listIndex, void* task);
 extern "C" void FreeSprite_ov031_0223ba20(int sprite);
 
 struct Struct_ov031_02226d48;
-extern "C" void func_ov031_0223c534(Struct_ov031_02226d48* arg0);
+extern "C" void FreeSpriteTextLayer_ov031_0223c534(Struct_ov031_02226d48* textLayer);
 
 struct OAMEntry_ov031_0223da58;
 extern "C" int FreeOAMEntry_ov031_0223da58(OAMEntry_ov031_0223da58* oamEntry);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_022257d4(void* arg0) {
 
 	for (var0 = 0; var0 < 3; var0++) {
 		for (var1 = 0; var1 < 4; var1++) {
-			func_ov031_0223c534(gKeyboard_ov031_02250bfc->rowTextLayers_0_[var0][var1]);
+			FreeSpriteTextLayer_ov031_0223c534(gKeyboard_ov031_02250bfc->rowTextLayers_0_[var0][var1]);
 			if (var0 == 0) {
 				FreeSprite_ov031_0223ba20(gKeyboard_ov031_02250bfc->unknown_104_[var1]);
 			}

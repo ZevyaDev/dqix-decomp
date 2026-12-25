@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02213800(void* arg0, void* arg1);
+extern "C" int GetKeyedSSIDIndex_ov031_02213800(void* accessPoint, void* arg1);
 extern "C" int strncmp(const void*, const void*, unsigned int);
 
 // USA: func_ov031_02213910
 extern "C" ARM int func_ov031_02213910(char* arg0, char* arg1) {
 	if (*(unsigned short*)(arg0 + 0xa) == 0x20) {
-		int var0 = func_ov031_02213800(arg0, arg1);
+		int var0 = GetKeyedSSIDIndex_ov031_02213800(arg0, arg1);
 		if (var0 > 0) return var0;
 	}
 	int var1 = 0;

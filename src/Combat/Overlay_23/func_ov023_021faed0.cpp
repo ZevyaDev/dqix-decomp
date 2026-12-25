@@ -17,7 +17,7 @@ extern "C" void* FindMenuObjectById_ov023_021f6880(void** objectList, int id);
 extern "C" void* GetMenuObjectSpriteSet_ov023_021fad18(void* object);
 
 struct Struct_ov023_021faed0;
-extern "C" ARM void* func_ov023_021fa854(char* arg0, unsigned int arg1);
+extern "C" ARM void* GetSpriteSetMetatile_ov023_021fa854(char* spriteSet, unsigned int metatileIndex);
 
 
 struct SoundEffectManager_02108760;
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov023_021faed0(struct Struct_ov023_021faed0_2* arg0, vo
         void** var0 = (void**)GetMenuObjectList_ov011_021849c8(arg1);
         void* var1 = FindMenuObjectById_ov023_021f6880(var0, arg0->spriteSetObjectId_20_);
         void* var2 = GetMenuObjectSpriteSet_ov023_021fad18(var1);
-        struct Struct_ov023_021faed0* var3 = (struct Struct_ov023_021faed0*)func_ov023_021fa854((char*)var2, arg0->metatileIndex_22_);
+        struct Struct_ov023_021faed0* var3 = (struct Struct_ov023_021faed0*)GetSpriteSetMetatile_ov023_021fa854((char*)var2, arg0->metatileIndex_22_);
         int* var4 = (int*)GetMessageWindow_020421a0();
 
         if (var3 != 0) {

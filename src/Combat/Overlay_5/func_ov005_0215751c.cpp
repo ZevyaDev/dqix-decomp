@@ -53,12 +53,12 @@ extern int gSoundEffectManager_02108760;
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equipMenuUI, unsigned char mode);
 extern "C" Struct_ov005_02153ba4_2* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
-extern "C" int func_ov005_02157190(void* arg0);
+extern "C" int IsEquipMenuConfirmPressed_ov005_02157190(void* arg0);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
-extern "C" int func_ov005_02158560(Struct_ov005_02153954* arg0, unsigned char arg1, int arg2);
+extern "C" int SelectEquipMenuCategory_ov005_02158560(Struct_ov005_02153954* equipMenuUI, unsigned char categoryIndex, int isSilent);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equipMenuUI);
-extern "C" int func_ov005_02157ae8(Struct_ov005_02153954* arg0, int arg1);
+extern "C" int CanChangeMemberEquipment_ov005_02157ae8(Struct_ov005_02153954* equipMenuUI, int memberIndex);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
 // USA: func_ov005_0215751c
@@ -77,9 +77,9 @@ extern "C" ARM void func_ov005_0215751c(Struct_ov005_02153954* arg0) {
     if (!var0) {
         GameState::GetInstance();
         Struct_ov005_02153ba4_2* var2 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-        if (!func_ov005_02157ae8(arg0, var2->unknown_4fc_))
+        if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var2->unknown_4fc_))
             return;
-        if (func_ov005_02157190(arg0)) {
+        if (IsEquipMenuConfirmPressed_ov005_02157190(arg0)) {
             if (arg0->unknown_2d90_[arg0->unknown_3dbc_].itemId_0_ < 0) {
                 var1 = 1;
             } else {
@@ -96,12 +96,12 @@ extern "C" ARM void func_ov005_0215751c(Struct_ov005_02153954* arg0) {
         SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
         if (g_keyManager.TestKeysPressed(0x80))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
-        else if (func_ov005_02157190(arg0))
+        else if (IsEquipMenuConfirmPressed_ov005_02157190(arg0))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
         PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
         return;
     }
-    if (!func_ov005_02158560(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_), 0))
+    if (!SelectEquipMenuCategory_ov005_02158560(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_), 0))
         return;
     arg0->unknown_3dbb_ = arg0->unknown_3dbc_;
     arg0->flags_3dcc_ |= 0x100;

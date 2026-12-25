@@ -6,9 +6,9 @@ extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
 extern "C" void func_ov031_02209158(void* arg0, void* arg1, int arg2);
 extern "C" void func_ov031_02209234(void* arg0, void* arg1, int arg2);
-extern "C" void func_ov031_022098ac(void* arg0, int arg1, int arg2);
+extern "C" void UpdateHandshakeHashes_ov031_022098ac(void* sslConnection, int hashInput, int length);
 extern "C" void* func_ov031_0220963c(void* arg0, void* arg1);
-extern "C" void func_ov031_022037a8(void* arg0, void* arg1, int arg2, int arg3, void* arg4);
+extern "C" void SendTCPData_ov031_022037a8(void* bytes, void* length, int secondBytes, int secondLength, void* connection);
 
 // USA: func_ov031_02209e98
 extern "C" ARM int func_ov031_02209e98(void* arg0) {
@@ -44,10 +44,10 @@ extern "C" ARM int func_ov031_02209e98(void* arg0) {
 	func_ov031_02209234(var0, var1 + 0x1f, 0);
 	VectorizedInvertedMemcpy((char*)var0 + 0x348, (char*)var0 + 0x2ec, 0x5c);
 
-	func_ov031_022098ac(var0, (int)(var1 + 0xb), 0x28);
+	UpdateHandshakeHashes_ov031_022098ac(var0, (int)(var1 + 0xb), 0x28);
 
 	void* var2 = func_ov031_0220963c(var0, var1 + 0x6);
-	func_ov031_022037a8(var1, (char*)var2 + 0x6, 0, 0, arg0);
+	SendTCPData_ov031_022037a8(var1, (char*)var2 + 0x6, 0, 0, arg0);
 
 	return gIPStackFreeFunction_ov031_0224c9c0(var1);
 }

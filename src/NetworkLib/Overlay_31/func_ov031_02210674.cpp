@@ -4,7 +4,7 @@ struct Struct_ov031_02210674 { volatile int unknown_0_; };
 
 extern void* data_ov031_0224e588;
 
-extern "C" void func_ov031_022103dc(void* arg0);
+extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" void func_ov031_02210720(void);
 extern "C" void func_ov031_02210780(void);
 extern "C" void func_ov031_0221087c(void);
@@ -16,7 +16,7 @@ extern "C" void func_ov031_02210e20(void);
 // USA: func_ov031_02210674
 extern "C" ARM void func_ov031_02210674(void) {
 	if (data_ov031_0224e588 == NULL) return;
-	func_ov031_022103dc((void*)1);
+	SetDataTransferConnectionState_ov031_022103dc((void*)1);
 	Struct_ov031_02210674* var0 = (Struct_ov031_02210674*)data_ov031_0224e588;
 	if (var0->unknown_0_ == 0) return;
 	do {

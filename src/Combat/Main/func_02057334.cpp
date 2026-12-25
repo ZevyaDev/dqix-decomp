@@ -48,9 +48,9 @@ struct Struct_02057334
     unsigned char spawnInterval_6_;
 };
 
-extern "C" int func_02057854(Struct_02057334_2*);
+extern "C" int HasBeffEmitterFinished_02057854(Struct_02057334_2*);
 extern "C" void func_02058c88(Struct_02055ed0_3*);
-extern "C" void* func_020550c0(Struct_020546c8*);
+extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
 extern "C" void func_02055c30(Struct_02055c30*);
 extern "C" void StartBeffEmitter_02056d80(Struct_02057334_2*);
 extern "C" void func_020557a4(Struct_02057334_2*);
@@ -65,7 +65,7 @@ extern "C" ARM int UpdateBeffEmitter_02057334(Struct_02057334_2* emitter)
     int waveCount = 0;
     int isStepSkipped = 0;
     int tickCount = GameState::GetInstance()->GetTickCount();
-    if (!func_02057854(emitter))
+    if (!HasBeffEmitterFinished_02057854(emitter))
     {
         if (emitter->age_4_ > emitter->lifetime_8_ && emitter->isEndingParticlesWithEmitter_38_)
         {
@@ -92,7 +92,7 @@ extern "C" ARM int UpdateBeffEmitter_02057334(Struct_02057334_2* emitter)
                 emitter->spawnTimer_150_ -= tickCount;
                 if (emitter->spawnTimer_150_ < 0)
                 {
-                    int spawnInterval = ((Struct_02057334*)func_020550c0(emitter->pBeffResource_30_))->spawnInterval_6_;
+                    int spawnInterval = ((Struct_02057334*)GetBeffSpawnConfig_020550c0(emitter->pBeffResource_30_))->spawnInterval_6_;
                     emitter->spawnTimer_150_ = spawnInterval;
                     if (tickCount < spawnInterval + 1)
                     {
@@ -123,7 +123,7 @@ extern "C" ARM int UpdateBeffEmitter_02057334(Struct_02057334_2* emitter)
             func_02055ccc(emitter);
         }
     }
-    if (!func_02057854(emitter) || !emitter->isEndingParticlesWithEmitter_38_)
+    if (!HasBeffEmitterFinished_02057854(emitter) || !emitter->isEndingParticlesWithEmitter_38_)
     {
         Struct_02055ed0_3* particle = emitter->pParticles_34_;
         while (particle)
@@ -136,7 +136,7 @@ extern "C" ARM int UpdateBeffEmitter_02057334(Struct_02057334_2* emitter)
     {
         SpawnBeffParticles_02055f5c(emitter, tickCount, waveCount);
     }
-    if (!func_02057854(emitter))
+    if (!HasBeffEmitterFinished_02057854(emitter))
     {
         emitter->age_4_ += tickCount;
     }

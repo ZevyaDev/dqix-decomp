@@ -18,7 +18,7 @@ struct Struct_ov031_0224f670_20 {
 extern Struct_ov031_0224f670_20 gSimpleStartState_ov031_0224f670;
 extern ProcessorContext data_ov031_0224f71c;
 bool IsContextInactive(ProcessorContext* context);
-extern "C" void func_ov031_02222af0();
+extern "C" void ReportSimpleStartStatus_ov031_02222af0();
 extern "C" int func_ov031_0221fb38();
 
 // USA: func_ov031_02222a10
@@ -42,7 +42,7 @@ extern "C" THUMB int func_ov031_02222a10() {
             gSimpleStartState_ov031_0224f670.unknown_30_ = 0;
         }
         gSimpleStartState_ov031_0224f670.unknown_64_ = 0;
-        if (var0 != gSimpleStartState_ov031_0224f670.unknown_38_) func_ov031_02222af0();
+        if (var0 != gSimpleStartState_ov031_0224f670.unknown_38_) ReportSimpleStartStatus_ov031_02222af0();
     }
     if (gSimpleStartState_ov031_0224f670.unknown_74_ > 0) {
         int var1 = func_ov031_0221fb38();

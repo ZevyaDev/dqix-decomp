@@ -9,20 +9,20 @@ extern "C" void SetTextWindowPageNumberShown_02050400(unsigned char* textWindow,
 extern "C" void SetTextWindowPage_0205042c(unsigned char* textWindow, unsigned char page);
 extern "C" void SetTextWindowPageCount_02050440(unsigned char* textWindow, int pageCount);
 
-// USA: func_ov012_021842a0
-extern "C" ARM void func_ov012_021842a0(void* arg0, int arg1, int arg2, int arg3) {
-    void* var0 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)((char*)arg0 + 0xac), arg1);
-    if (var0 == 0) {
-        var0 = GetNextTextWindowSlot_0205e00c((struct TextWindowManager_0205d81c*)((char*)arg0 + 0xac), arg1);
-        if (var0 == 0) return;
+// USA: SetProfileWindowPageNumber_ov012_021842a0
+extern "C" ARM void SetProfileWindowPageNumber_ov012_021842a0(void* profileMenu, int windowId, int page, int pageCount) {
+    void* window = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)((char*)profileMenu + 0xac), windowId);
+    if (window == 0) {
+        window = GetNextTextWindowSlot_0205e00c((struct TextWindowManager_0205d81c*)((char*)profileMenu + 0xac), windowId);
+        if (window == 0) return;
     }
-    if (arg3 != 0) {
-        SetTextWindowPageNumberShown_02050400((unsigned char*)var0, 1);
-        SetTextWindowPage_0205042c((unsigned char*)var0, (unsigned char)arg2);
-        SetTextWindowPageCount_02050440((unsigned char*)var0, (unsigned char)arg3);
+    if (pageCount != 0) {
+        SetTextWindowPageNumberShown_02050400((unsigned char*)window, 1);
+        SetTextWindowPage_0205042c((unsigned char*)window, (unsigned char)page);
+        SetTextWindowPageCount_02050440((unsigned char*)window, (unsigned char)pageCount);
     } else {
-        SetTextWindowPageNumberShown_02050400((unsigned char*)var0, 0);
-        SetTextWindowPage_0205042c((unsigned char*)var0, 0);
-        SetTextWindowPageCount_02050440((unsigned char*)var0, 0);
+        SetTextWindowPageNumberShown_02050400((unsigned char*)window, 0);
+        SetTextWindowPage_0205042c((unsigned char*)window, 0);
+        SetTextWindowPageCount_02050440((unsigned char*)window, 0);
     }
 }

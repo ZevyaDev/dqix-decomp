@@ -2,10 +2,10 @@
 
 #include "Combat/NameEntryQueue.h"
 
-// USA: func_ov017_02195214
-extern "C" ARM void func_ov017_02195214(Struct_ov017_021941fc* arg0, Struct_ov017_021941fc* arg1) {
-    arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->unknown_1_ = arg1->unknown_1_;
-    arg0->unknown_2_ = arg1->unknown_2_;
-    arg0->unknown_e_ = arg1->unknown_e_;
+// USA: CopyJoinRequest_ov017_02195214
+extern "C" ARM void CopyJoinRequest_ov017_02195214(Struct_ov017_021941fc* destination, Struct_ov017_021941fc* source) {
+    destination->joiningPlayerIndex_0_ = source->joiningPlayerIndex_0_;
+    destination->memberCount_1_ = source->memberCount_1_;
+    destination->joiningPlayerName_2_ = source->joiningPlayerName_2_;
+    destination->isJoinInProgress_e_ = source->isJoinInProgress_e_;
 }

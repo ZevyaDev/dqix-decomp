@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02213800(void* arg0);
+extern "C" int GetKeyedSSIDIndex_ov031_02213800(void* accessPoint);
 extern "C" int strncmp(const void*, const void*, unsigned int);
 
 struct Struct_ov031_02213694 {
@@ -14,7 +14,7 @@ struct Struct_ov031_02213694 {
 // USA: func_ov031_02213894
 extern "C" ARM int func_ov031_02213894(char* arg0, int arg1, struct Struct_ov031_02213694* arg2) {
 	if (*(unsigned short*)(arg0 + 0xa) == 0x20) {
-		int var0 = func_ov031_02213800(arg0);
+		int var0 = GetKeyedSSIDIndex_ov031_02213800(arg0);
 		if (var0 > 0) return var0;
 	}
 	int var1 = 0;

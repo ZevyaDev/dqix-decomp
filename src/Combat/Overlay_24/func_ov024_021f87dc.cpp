@@ -13,14 +13,14 @@ struct Struct_ov024_021f87dc {
     unsigned int unknown_1a_0_ : 16;
 };
 
-extern "C" int func_ov024_021eadfc(GameObject* arg0);
+extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject* combatant);
 extern "C" unsigned int GetSkillAdjustedMPCost_020dd290(void* member, unsigned int mpCost);
 
 // USA: func_ov024_021f87dc
 extern "C" ARM int func_ov024_021f87dc(GameObject* arg0, Struct_ov024_021f87dc* arg1, int* arg2) {
     *arg2 = arg1->unknown_8_0_;
     if (arg1->unknown_19_4_ == 2) {
-        if (arg0 != 0 && func_ov024_021eadfc(arg0)) {
+        if (arg0 != 0 && HasZeroMPCost_ov024_021eadfc(arg0)) {
             *arg2 = 0;
         } else if (arg1->unknown_4_0_ == 0x28) {
             *arg2 = 0x14;

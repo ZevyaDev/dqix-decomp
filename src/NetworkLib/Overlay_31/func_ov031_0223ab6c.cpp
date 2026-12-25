@@ -5,10 +5,10 @@
 #endif
 
 
-extern "C" int func_ov031_02239be8(void);
+extern "C" int GetWirelessState_ov031_02239be8(void);
 extern "C" int func_ov031_02239bfc(void);
 extern "C" int func_ov031_02239e68(void);
-extern "C" int func_ov031_0223a358(void);
+extern "C" int ResetWirelessOrMarkFailed_ov031_0223a358(void);
 extern "C" int func_020c9be0(void);
 
 struct Struct_ov031_0223ab6c {
@@ -23,7 +23,7 @@ extern struct Struct_ov031_0223ab6c* gSettingsTransfer_ov031_02290d20;
 
 // USA: func_ov031_0223ab6c
 extern "C" ARM void func_ov031_0223ab6c(void) {
-	switch (func_ov031_02239be8()) {
+	switch (GetWirelessState_ov031_02239be8()) {
 	case 1:
 		func_ov031_02239bfc();
 		break;
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_0223ab6c(void) {
 		gSettingsTransfer_ov031_02290d20->unknown_a90_ = 3;
 		break;
 	case 9:
-		func_ov031_0223a358();
+		ResetWirelessOrMarkFailed_ov031_0223a358();
 		break;
 	case 3:
 		break;

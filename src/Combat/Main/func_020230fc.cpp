@@ -8,11 +8,11 @@
 #endif
 
 struct Struct_020200c0_3 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
+    int characterOffset_0_;
+    short x_4_;
+    short y_6_;
+    short width_8_;
+    short height_a_;
 };
 
 struct Canvas_020200c0_4 {
@@ -24,7 +24,7 @@ struct Canvas_020200c0_4 {
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int func_020d2ff0(const char* arg0);
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void func_02023064(struct Struct_020200c0_3* arg0, unsigned int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
+extern "C" void BuildCanvasRects_02023064(struct Struct_020200c0_3* rects, unsigned int rectCount, short* rectXs, short* rectYs, short* rectWidths, short* rectHeights);
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
@@ -65,7 +65,7 @@ extern "C" ARM void func_020230fc(Struct_02020554* arg0, char* arg1, int arg2) {
     if (arg0->mapName_ba2_[0] != 0) {
 #endif
         arg0->unknown_5a8_ = 1;
-        func_02023064(var4, 0x12, var0, var1, var2, var3);
+        BuildCanvasRects_02023064(var4, 0x12, var0, var1, var2, var3);
 
 #if defined(jpn)
         int var11 = (func_020d2ff0(var10->substruct_c_.jpbuffer) / 2 * 10) / 8 + 1;

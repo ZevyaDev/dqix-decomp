@@ -18,35 +18,35 @@ public:
 };
 extern "C" Struct_ov004_0216b20c* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov004_0216b20c
-extern "C" ARM void func_ov004_0216b20c(void* arg0, int arg1, int arg2, int arg3) {
-    Struct_ov004_0216b20c* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var0) return;
-    if (arg3 != 0) goto merge;
-    if (arg2 > 0xc8) goto big;
-    if (arg2 >= 0xc8) goto is200;
-    if (arg2 > 0x64) goto mid;
-    if (arg2 == 0x64) arg2 = 0x15;
+// USA: SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c
+extern "C" ARM void SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(void* menu, int objectId, int entryIdOrCallbackIndex, int isCallbackIndex) {
+    Struct_ov004_0216b20c* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), objectId);
+    if (!object) return;
+    if (isCallbackIndex != 0) goto merge;
+    if (entryIdOrCallbackIndex > 0xc8) goto big;
+    if (entryIdOrCallbackIndex >= 0xc8) goto is200;
+    if (entryIdOrCallbackIndex > 0x64) goto mid;
+    if (entryIdOrCallbackIndex == 0x64) entryIdOrCallbackIndex = 0x15;
     goto merge;
 mid:
-    if (arg2 > 0x97) goto merge;
-    if (arg2 < 0x96) goto merge;
-    if (arg2 == 0x96) goto is150;
-    if (arg2 == 0x97) arg2 = 0x17;
+    if (entryIdOrCallbackIndex > 0x97) goto merge;
+    if (entryIdOrCallbackIndex < 0x96) goto merge;
+    if (entryIdOrCallbackIndex == 0x96) goto is150;
+    if (entryIdOrCallbackIndex == 0x97) entryIdOrCallbackIndex = 0x17;
     goto merge;
 big:
-    if (arg2 > 0xc9) goto is300;
-    if (arg2 == 0xc9) arg2 = 0x19;
+    if (entryIdOrCallbackIndex > 0xc9) goto is300;
+    if (entryIdOrCallbackIndex == 0xc9) entryIdOrCallbackIndex = 0x19;
     goto merge;
 is300:
-    if (arg2 == 0x12c) arg2 = 0x1a;
+    if (entryIdOrCallbackIndex == 0x12c) entryIdOrCallbackIndex = 0x1a;
     goto merge;
 is150:
-    arg2 = 0x16;
+    entryIdOrCallbackIndex = 0x16;
     goto merge;
 is200:
-    arg2 = 0x18;
+    entryIdOrCallbackIndex = 0x18;
 merge:
-    var0->inline_ov004_0216b20c_18(arg2);
-    var0->inline_ov004_0216b20c_32(arg2);
+    object->inline_ov004_0216b20c_18(entryIdOrCallbackIndex);
+    object->inline_ov004_0216b20c_32(entryIdOrCallbackIndex);
 }

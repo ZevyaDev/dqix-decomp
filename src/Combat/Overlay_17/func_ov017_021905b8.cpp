@@ -46,7 +46,7 @@ extern "C" void func_020e3b08(Struct_020e3b08* arg0, int arg1);
 extern "C" int func_0207959c(Struct_0207959c* arg0, int arg1);
 extern "C" void func_0207958c(Struct_0207958c* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
-extern "C" unsigned short func_ov017_021b8480(void* arg0);
+extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
 
 struct Struct_ov017_021905b8 {
     char unknown_0_[6];
@@ -137,7 +137,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
             int isDespawnAllowed;
             Struct_ov017_021905b8_3* currentBattleManager = (Struct_ov017_021905b8_3*)gameResources->unknown_ptr_3718;
             isDespawnAllowed = 1;
-            if (currentBattleManager->isQueued_2_ != 0 && func_ov017_021b8480(currentBattleManager) == 0) {
+            if (currentBattleManager->isQueued_2_ != 0 && GetBattleManagerState_ov017_021b8480(currentBattleManager) == 0) {
                 Struct_ov017_021905b8_4* battleSetup = (Struct_ov017_021905b8_4*)func_ov017_021b8478(currentBattleManager);
                 if (battleSetup != NULL && battleSetup->battleId_8_ == fieldMonster->id_16a_) {
                     Struct_ov017_021905b8_5* battleScene = (Struct_ov017_021905b8_5*)func_ov017_021b8468(currentBattleManager);

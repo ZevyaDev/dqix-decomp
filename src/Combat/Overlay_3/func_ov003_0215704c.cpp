@@ -20,11 +20,11 @@ void func_ov003_021538f4(void *, int);
 int func_ov003_02156034(void *);
 void *GetResources_0200fb8c(void *);
 int _Z31IsSubBrightnessTransitionActiveP13GameResources(void *);
-int func_ov003_021550dc(void *);
+int IsAbbeyConfirmPressed_ov003_021550dc(void *);
 void PlaySoundEffect_0205eaa0(void *, int, int);
 void CloseMenuLayoutWindows_0207fe44(void *);
 int IsSelectedVocationCurrent_ov003_02155f40(void *, int);
-int func_ov003_02155208(void *);
+int IsAbbeyCancelPressed_ov003_02155208(void *);
 void func_ov003_02153874(void *);
 void func_ov003_02155580(void *, int);
 int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
@@ -167,7 +167,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
         if (_Z31IsSubBrightnessTransitionActiveP13GameResources(gameResources) != 0) {
             isReady = 0;
         }
-        if (func_ov003_021550dc(abbey) != 0 && isReady != 0) {
+        if (IsAbbeyConfirmPressed_ov003_021550dc(abbey) != 0 && isReady != 0) {
             PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c(abbey->keyRepeat_80_);
             abbey->pCursorTextId_8_   = 0;
@@ -181,7 +181,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
                 abbey->step_1f9_ = 0;
                 return;
             }
-        } else if (func_ov003_02155208(abbey) != 0 && isReady != 0) {
+        } else if (IsAbbeyCancelPressed_ov003_02155208(abbey) != 0 && isReady != 0) {
             abbey->pCursorTextId_8_  = 0;
             abbey->messageId_1ec_  = 7;
             abbey->state_1f8_ = 7;

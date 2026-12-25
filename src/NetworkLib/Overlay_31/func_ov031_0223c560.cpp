@@ -32,7 +32,7 @@ extern "C" void func_020b1e94(Struct_020b1d48_2*, int, int, int, int);
 extern "C" void* GetSubBG0ScreenBase();
 extern "C" void* GetMainBG0ScreenBase();
 extern "C" void func_020b1f48(void*, int, int, int, int, int, int, int);
-extern "C" void func_ov031_0223ca40(Struct_020b1d48_2*, int);
+extern "C" void FillTextLayer_ov031_0223ca40(Struct_020b1d48_2*, int);
 extern "C" void func_ov031_0223c6d8();
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
 #define REG_SUB_BG0CNT (*(volatile unsigned short*)0x04001008)
@@ -60,7 +60,7 @@ extern "C" ARM Struct_020b1d48_2* OpenScreenTextLayer_ov031_0223c560(int isSubSc
     void* screenBase = isSubScreen == 1 ? GetSubBG0ScreenBase() : GetMainBG0ScreenBase();
     int firstCharacter = gScreenTextLayerFirstCharacters_ov031_022493ac[isSubScreen];
     func_020b1f48(screenBase, widthInTiles, heightInTiles, 0, 0, 0x20, firstCharacter, 0xf);
-    func_ov031_0223ca40(textLayer, 0);
+    FillTextLayer_ov031_0223ca40(textLayer, 0);
     textLayer->unknown_2c_ = AddTask_ov031_0223e218((void*)1, (void*)func_ov031_0223c6d8, &gScreenTextSystem_ov031_02290d38->unknown_67c_[isSubScreen], 0xc8);
     return textLayer;
 }

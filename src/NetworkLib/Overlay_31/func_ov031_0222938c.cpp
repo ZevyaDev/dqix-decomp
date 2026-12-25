@@ -11,7 +11,7 @@ extern signed char gOptionsPage_ov031_02290c5c;
 extern "C" int IsTouchPressInRect_ov031_0223d49c(TouchRect_ov031_02248d8e*);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 extern "C" int AreKeysPressed_ov031_0223d354(int);
-extern "C" int func_ov031_0223d394(int);
+extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int);
 extern "C" void func_ov031_022296b8(int);
 extern "C" void ShowCornerCursor_ov031_022237dc(int, int, int, int);
 
@@ -42,9 +42,9 @@ extern "C" ARM void func_ov031_0222938c() {
         SetButtonBarChoice_ov031_02222e20(0);
         return;
     }
-    if (func_ov031_0223d394(0x40)) {
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x40)) {
         func_ov031_022296b8(1);
         return;
     }
-    if (func_ov031_0223d394(0x80)) func_ov031_022296b8(3);
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x80)) func_ov031_022296b8(3);
 }

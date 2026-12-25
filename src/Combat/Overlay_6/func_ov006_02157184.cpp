@@ -6,7 +6,7 @@ enum { Enum_ov006_02157184_2786 = 0x962, Enum_ov006_02157184_1908 = 0x6f0, Enum_
 enum { Enum_ov006_02157184_2786 = 0xae2, Enum_ov006_02157184_1908 = 0x774, Enum_ov006_02157184_1947 = 0x79b };
 #endif
 
-extern "C" void func_ov023_021dcd90(void* arg0, int arg1);
+extern "C" void SetItemInfoPanelShown_ov023_021dcd90(void* panel, int isShown);
 extern "C" void func_ov006_02155508(void* arg0);
 
 struct Struct_ov006_021571cc {
@@ -25,6 +25,6 @@ struct Struct_ov006_02157184 {
 // USA: func_ov006_02157184
 extern "C" ARM void func_ov006_02157184(struct Struct_ov006_02157184* arg0) {
     arg0->unknown_ae2_ &= ~0x40;
-    func_ov023_021dcd90(&arg0->unknown_ae4_, 0);
+    SetItemInfoPanelShown_ov023_021dcd90(&arg0->unknown_ae4_, 0);
     func_ov006_02155508(arg0);
 }

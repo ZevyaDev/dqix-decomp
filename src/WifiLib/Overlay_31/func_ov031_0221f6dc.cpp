@@ -30,7 +30,7 @@ extern unsigned char data_ov031_0224fb28[6];
 extern unsigned char gDefaultAccessPointAddress_ov031_02245fb0[8];
 extern unsigned char data_ov031_0224fb60[32];
 extern unsigned char data_ov031_02245fb8[32];
-extern "C" int func_ov031_0220cdd4(int, int, int);
+extern "C" int StartOrStopAccessPointSearch_ov031_0220cdd4(int, int, int);
 extern "C" int func_ov031_0221f630();
 
 // USA: func_ov031_0221f6dc
@@ -61,7 +61,7 @@ extern "C" THUMB int func_ov031_0221f6dc(unsigned char* arg0, unsigned char* arg
         gSimpleStartState_ov031_0224f670.unknown_48_ = data_ov031_02245fb8;
     }
     if (gSimpleStartState_ov031_0224f670.unknown_2c_ == Enum_ov031_0221f6dc_3) {
-        if (func_ov031_0220cdd4(
+        if (StartOrStopAccessPointSearch_ov031_0220cdd4(
                 (int)data_ov031_0224fb28, (int)gSimpleStartState_ov031_0224f670.unknown_48_,
                 gSimpleStartState_ov031_0224f670.unknown_60_) == 3) {
             gSimpleStartState_ov031_0224f670.unknown_2c_ = Enum_ov031_0221f6dc_6;

@@ -27,7 +27,7 @@ struct Struct_ov024_021df284_3 {
     int unknown_14_;
 };
 
-extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021df284_3* arg0, short arg1, int arg2, struct Struct_ov024_021df284* arg3, int arg4);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021df284_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021df284* action, int amount);
 extern "C" int func_ov024_021e9904(struct Struct_ov024_021df284_3* arg0, int arg1, struct Struct_ov024_021df284* arg2, unsigned char arg3, signed char arg4);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(struct Struct_ov024_021df284_3* actionRunner, struct Struct_ov024_021df284_2* target, unsigned short* messageId);
@@ -42,7 +42,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
     unsigned long long var3 = 0;
     unsigned short var4 = 0;
     if (arg6 != 0) {
-        var3 = func_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
+        var3 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
         int var5 = arg3->unknown_30_;
         if (var5 < -2) var5 = -2;
         if (var5 > 2) var5 = 2;

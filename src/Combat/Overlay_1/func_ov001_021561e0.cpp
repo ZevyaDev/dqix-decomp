@@ -114,7 +114,7 @@ extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0
     Struct_020134e0::Struct_02018300* door = (Struct_020134e0::Struct_02018300*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)&zone->substruct_6c_, 2);
     while (door) {
         if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 0x200) {
-            int doorIndex = func_02018bc4(zone, door);
+            int doorIndex = GetDoorIndex_02018bc4(zone, door);
             Struct_02018300_2* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zone->currentZoneID_);
             if (activeZone) MarkActiveZoneDoorOpen_02028c64(activeZone, doorIndex);
             door->typeData_2c_.unknown1_0_.unknown_2_4_ &= ~0x200;

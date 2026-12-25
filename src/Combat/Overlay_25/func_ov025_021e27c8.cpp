@@ -13,10 +13,10 @@ struct Struct_ov025_021e27c8;
 
 struct Struct_ov025_021e267c_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char resourceLevel_1_;
     unsigned short unknown_2_;
     unsigned short unknown_4_;
-    struct Struct_ov025_021e267c_3* unknown_8_;
+    struct Struct_ov025_021e267c_3* pNext_8_;
 };
 
 struct Struct_ov025_021ef988_3 {
@@ -38,7 +38,7 @@ extern "C" char* func_ov025_021e8a64(char* arg0);
 extern "C" EffectManager_02057de0_2* GetEffectManager_02057924(void);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" int ResolveCharaPackPath_ov025_021e24d0(char* path, char* outArchivePath, char* outEntryName);
-extern "C" void func_ov025_021e8bac(Struct_ov025_021e267c_2* arg0, Struct_ov025_021e267c_3* arg1);
+extern "C" void AddBACTResourceRecord_ov025_021e8bac(Struct_ov025_021e267c_2* bactResources, Struct_ov025_021e267c_3* record);
 extern "C" int LoadEffectResource_02057de0(EffectManager_02057de0_2* effectManager, int effectId, SafeAllocator* allocator, int fileData, int fileSize);
 extern "C" void RemoveBACTLoadTask_ov025_021eb084(Struct_ov025_021e27c8* arg0, int taskId);
 extern "C" void __clear(void* arg0, int arg1);
@@ -105,7 +105,7 @@ extern "C" ARM void LoadBACTEffectResource_ov025_021e27c8(char* path, int effect
             if (var14 != 0) {
                 var14->unknown_0_ = 1;
                 var14->unknown_4_ = effectId;
-                func_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.pBACTState_c_, var14);
+                AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.pBACTState_c_, var14);
                 ((TextureArena*)(var10))->Restore();
                 LoadEffectResource_02057de0(var13, effectId, var11, (int)var12, var9);
                 ((TextureArena*)(var10))->Save();

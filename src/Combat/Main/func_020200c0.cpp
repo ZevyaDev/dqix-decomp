@@ -10,11 +10,11 @@
 #endif
 
 struct Struct_020200c0_3 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
+    int characterOffset_0_;
+    short x_4_;
+    short y_6_;
+    short width_8_;
+    short height_a_;
 };
 
 struct Canvas_020200c0_4 {

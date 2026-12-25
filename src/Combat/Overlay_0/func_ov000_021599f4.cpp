@@ -7,7 +7,7 @@ struct ModifiableCombatStats_02088660;
 extern "C" int func_ov000_02156038(GameObject*);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 extern "C" int IsConfused_ov000_021543f4(GameObject*);
-extern "C" int func_ov000_02156404(GameObject*);
+extern "C" int HasRoughNTumble_ov000_02156404(GameObject*);
 extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject*);
 extern "C" int IsDazzled_ov000_02156b20(GameObject*);
 extern "C" int func_ov000_0215985c(GameObject*);
@@ -61,7 +61,7 @@ extern "C" ARM void CountDownCombatantEffectTurns_ov000_021599f4(void*, int comb
         }
     }
     unsigned char areEffectsActive[26];
-    areEffectsActive[0] = func_ov000_02156404(combatant);
+    areEffectsActive[0] = HasRoughNTumble_ov000_02156404(combatant);
     areEffectsActive[1] = HasZeroMPCost_ov000_02153a8c(combatant);
     areEffectsActive[2] = IsDazzled_ov000_02156b20(combatant);
     areEffectsActive[3] = func_ov000_0215985c(combatant);

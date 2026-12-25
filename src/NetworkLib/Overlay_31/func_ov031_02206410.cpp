@@ -35,7 +35,7 @@ struct Struct_ov031_02206410_2 {
     unsigned short unknown_26_;
     void* unknown_28_;
 };
-extern "C" void* func_ov031_02205134(void*, void*, int);
+extern "C" void* CreateSocketCommand_ov031_02205134(void*, void*, int);
 extern "C" int func_ov031_0220528c(Struct_ov031_0220528c*, void*);
 extern "C" unsigned short func_ov031_02203078();
 extern "C" void func_ov031_02206584();
@@ -43,7 +43,7 @@ extern "C" void func_ov031_02206584();
 // USA: func_ov031_02206410
 extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsigned char* arg1, int arg2, int arg3, unsigned short arg4, void* arg5, int arg6) {
     Struct_ov031_02206410_3* var0 = arg0->pSendWorker_68_;
-    Struct_ov031_02206410_2* var1 = (Struct_ov031_02206410_2*)func_ov031_02205134((void*)func_ov031_02206584, var0->unknown_10c_, arg6);
+    Struct_ov031_02206410_2* var1 = (Struct_ov031_02206410_2*)CreateSocketCommand_ov031_02205134((void*)func_ov031_02206584, var0->unknown_10c_, arg6);
     if (!var1) return -33;
     if ((arg6 & 1) && arg0->socketType_73_ != 1) var1->unknown_d_ = 3;
     else var1->unknown_d_ = 0;

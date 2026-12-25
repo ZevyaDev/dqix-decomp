@@ -7,11 +7,11 @@
 #endif
 
 struct Struct_020200c0_3 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
+    int characterOffset_0_;
+    short x_4_;
+    short y_6_;
+    short width_8_;
+    short height_a_;
 };
 
 struct Canvas_020200c0_4 {
@@ -20,7 +20,7 @@ struct Canvas_020200c0_4 {
     unsigned char rectCount_8_;
 };
 
-extern "C" void func_02023064(struct Struct_020200c0_3* arg0, unsigned int arg1, short* arg2, short* arg3, short* arg4, short* arg5);
+extern "C" void BuildCanvasRects_02023064(struct Struct_020200c0_3* rects, unsigned int rectCount, short* rectXs, short* rectYs, short* rectWidths, short* rectHeights);
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
@@ -35,7 +35,7 @@ extern "C" int func_020d2ff0(const char* arg0);
 extern "C" ARM void func_02023218(Struct_02020554* arg0, char* arg1, int arg2, unsigned int arg3) {
     Struct_020200c0_3 var0[6];
     Canvas_020200c0_4 var1;
-    func_02023064(var0, 6, data_020e790a, data_020e7916, data_020e78f2, data_020e78fe);
+    BuildCanvasRects_02023064(var0, 6, data_020e790a, data_020e7916, data_020e78f2, data_020e78fe);
     InitCanvas_0205b20c(&var1);
     SetCanvasCharacterData_0205b220(&var1, (int)(arg1 + arg2));
     SetCanvasRects_0205b228(&var1, (int)var0, 6);
@@ -62,7 +62,7 @@ extern "C" ARM void func_02023218(char* arg0, char* arg1, int arg2) {
         var4[var9] = 8;
         var5[var9] = 0x10;
     }
-    func_02023064(var6, 0x15, var2, var3, var4, var5);
+    BuildCanvasRects_02023064(var6, 0x15, var2, var3, var4, var5);
 
     var11 = *(int*)(arg0 + 0xbe4);
     if (var11 > 0x98) {

@@ -87,7 +87,7 @@ extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int
 extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void DrawLayoutElements_ov023_021e257c(Struct_ov023_021df558* layout);
 extern "C" void SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
-extern "C" unsigned int func_ov023_021ddc98(Struct_ov023_021df558_2* arg0, unsigned int arg1, unsigned short arg2, int arg3);
+extern "C" unsigned int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(Struct_ov023_021df558_2* textWindow, unsigned int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
 extern "C" unsigned short GetItemBuyPrice_020de194(void* item);
 extern "C" void SetLayoutGroupNumber_ov023_021e24b0(void* layout, int groupId, int number, unsigned char fontSize, unsigned char colorIndex,
                               unsigned char isRightAligned, unsigned char digitCount, unsigned char hasPlusSign, unsigned char isZeroPadded);
@@ -155,7 +155,7 @@ extern "C" ARM void DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(Struct_
             SetLayoutGroupPosition_ov023_021db544(&panel->layout_cc_, (void*)rowGroupId, descriptionX, descriptionY);
             HIDE_ELEMENT(&panel->layout_cc_, rowGroupId);
         }
-        panel->characterDataOffset_75c_ += func_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.descriptionPaletteIndex_18_, 0);
+        panel->characterDataOffset_75c_ += LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.descriptionPaletteIndex_18_, 0);
     }
     if (inline_ov023_021df558(panel->pItemData_4c_))
         return;
@@ -187,7 +187,7 @@ extern "C" ARM void DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(Struct_
         }
         SetLayoutGroupPosition_ov023_021db544(&panel->layout_cc_, (void*)0x10, buyPriceX, buyPriceY);
         HIDE_ELEMENT(&panel->layout_cc_, 0x10);
-        panel->characterDataOffset_75c_ += func_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.descriptionPaletteIndex_18_, 0);
+        panel->characterDataOffset_75c_ += LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.descriptionPaletteIndex_18_, 0);
     }
     if (func_ov023_021ddc34(&textWindow, 0, 0, 8, 2))
     {
@@ -218,6 +218,6 @@ extern "C" ARM void DrawItemInfoPanelDescriptionAndPrices_ov023_021df558(Struct_
         }
         SetLayoutGroupPosition_ov023_021db544(&panel->layout_cc_, (void*)0x12, sellPriceX, sellPriceY);
         HIDE_ELEMENT(&panel->layout_cc_, 0x12);
-        panel->characterDataOffset_75c_ += func_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.descriptionPaletteIndex_18_, 0);
+        panel->characterDataOffset_75c_ += LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(&textWindow, panel->characterDataOffset_75c_, data_ov023_021ff9e0.descriptionPaletteIndex_18_, 0);
     }
 }

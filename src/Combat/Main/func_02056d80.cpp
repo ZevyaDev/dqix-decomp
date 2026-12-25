@@ -95,18 +95,18 @@ struct Struct_02056d80_4 {
     float baseDirection_164_[3];
 };
 
-extern "C" int func_02055168(Struct_020546c8*);
-extern "C" void* func_020550a8(Struct_020546c8*);
-extern "C" void* func_020550c0(Struct_020546c8*);
-extern "C" void* func_020550d8(Struct_020546c8*);
+extern "C" int GetBeffSizeKeys_02055168(Struct_020546c8*);
+extern "C" void* GetBeffEmitterTransformKeys_020550a8(Struct_020546c8*);
+extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
+extern "C" void* GetBeffLaunchKeys_020550d8(Struct_020546c8*);
 extern "C" void* func_020550f0(Struct_020546c8*);
 extern "C" void* func_02055090(Struct_020546c8*);
-extern "C" float func_020578e8(Struct_020557a4*, Struct_020557a4*);
+extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4*, Struct_020557a4*);
 
 // USA: StartBeffEmitter_02056d80
 extern "C" ARM void StartBeffEmitter_02056d80(Struct_02056d80_4* emitter) {
     if (!emitter->pBeffResource_30_ || !emitter->pAllocator_28_) return;
-    Struct_02056d80_5* sizeKeys = (Struct_02056d80_5*)func_02055168(emitter->pBeffResource_30_);
+    Struct_02056d80_5* sizeKeys = (Struct_02056d80_5*)GetBeffSizeKeys_02055168(emitter->pBeffResource_30_);
     Struct_020557a4* firstKey;
     Struct_020557a4* secondKey;
     firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->sizeKeyLists_ec_[0].ElementAfter(0);
@@ -114,37 +114,37 @@ extern "C" ARM void StartBeffEmitter_02056d80(Struct_02056d80_4* emitter) {
     if (sizeKeys->sizeKeyCounts_10_[0] > 1) {
         emitter->sizeKeyIndices_5c_[0] = 1;
         secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->colorKeyLists_b0_[0].GetNthElement(1);
-        if (secondKey) emitter->sizeSteps_4c_[0] = func_020578e8(firstKey, secondKey);
+        if (secondKey) emitter->sizeSteps_4c_[0] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
     }
     firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->sizeKeyLists_ec_[1].ElementAfter(0);
     emitter->sizes_118_[1] = firstKey->pKey_0_->value_4_;
     if (sizeKeys->sizeKeyCounts_10_[1] > 1) {
         emitter->sizeKeyIndices_5c_[1] = 1;
         secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->colorKeyLists_b0_[1].GetNthElement(1);
-        if (secondKey) emitter->sizeSteps_4c_[1] = func_020578e8(firstKey, secondKey);
+        if (secondKey) emitter->sizeSteps_4c_[1] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
     }
     firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->sizeKeyLists_ec_[2].ElementAfter(0);
     emitter->sizes_118_[2] = firstKey->pKey_0_->value_4_;
     if (sizeKeys->sizeKeyCounts_10_[2] > 1) {
         emitter->sizeKeyIndices_5c_[2] = 1;
         secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->colorKeyLists_b0_[2].GetNthElement(1);
-        if (secondKey) emitter->sizeSteps_4c_[2] = func_020578e8(firstKey, secondKey);
+        if (secondKey) emitter->sizeSteps_4c_[2] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
     }
     firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->sizeKeyLists_ec_[3].ElementAfter(0);
     emitter->sizes_118_[3] = firstKey->pKey_0_->value_4_;
     if (sizeKeys->sizeKeyCounts_10_[3] > 1) {
         emitter->sizeKeyIndices_5c_[3] = 1;
         secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->colorKeyLists_b0_[3].GetNthElement(1);
-        if (secondKey) emitter->sizeSteps_4c_[3] = func_020578e8(firstKey, secondKey);
+        if (secondKey) emitter->sizeSteps_4c_[3] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
     }
-    Struct_02056d80_7* emitterTransformKeys = (Struct_02056d80_7*)func_020550a8(emitter->pBeffResource_30_);
+    Struct_02056d80_7* emitterTransformKeys = (Struct_02056d80_7*)GetBeffEmitterTransformKeys_020550a8(emitter->pBeffResource_30_);
     for (int i = 0; i < 3; i++) {
         firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->sizeScaleKeyLists_8_[i].ElementAfter(0);
         emitter->sizeScale_128_[i] = firstKey->pKey_0_->value_4_;
         if (emitterTransformKeys->sizeScaleKeyCounts_24_[i] > 1) {
             emitter->sizeScaleKeyIndices_88_[i] = 1;
             secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->sizeScaleKeyLists_8_[i].GetNthElement(emitter->sizeScaleKeyIndices_88_[i]);
-            if (secondKey) emitter->sizeScaleSteps_64_[i] = func_020578e8(firstKey, secondKey);
+            if (secondKey) emitter->sizeScaleSteps_64_[i] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
         }
     }
     for (int i = 0; i < 3; i++) {
@@ -153,7 +153,7 @@ extern "C" ARM void StartBeffEmitter_02056d80(Struct_02056d80_4* emitter) {
         if (emitterTransformKeys->angleKeyCounts_27_[i] > 1) {
             emitter->angleKeyIndices_8e_[i] = 1;
             secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->directionAngleKeyLists_2c_[i].GetNthElement(emitter->angleKeyIndices_8e_[i]);
-            if (secondKey) emitter->angleSteps_70_[i] = func_020578e8(firstKey, secondKey);
+            if (secondKey) emitter->angleSteps_70_[i] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
         }
     }
     for (int i = 0; i < 3; i++) {
@@ -162,25 +162,25 @@ extern "C" ARM void StartBeffEmitter_02056d80(Struct_02056d80_4* emitter) {
         if (emitterTransformKeys->offsetKeyCounts_2a_[i] > 1) {
             emitter->offsetKeyIndices_94_[i] = 1;
             secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->offsetKeyLists_50_[i].GetNthElement(emitter->offsetKeyIndices_94_[i]);
-            if (secondKey) emitter->offsetSteps_7c_[i] = func_020578e8(firstKey, secondKey);
+            if (secondKey) emitter->offsetSteps_7c_[i] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
         }
     }
-    Struct_02056d80_8* spawnConfig = (Struct_02056d80_8*)func_020550c0(emitter->pBeffResource_30_);
+    Struct_02056d80_8* spawnConfig = (Struct_02056d80_8*)GetBeffSpawnConfig_020550c0(emitter->pBeffResource_30_);
     firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->spawnRateKeyList_74_.ElementAfter(0);
     emitter->spawnRate_14c_ = (float)firstKey->pKey_0_->unsignedValue_4_;
     if (spawnConfig->spawnRateKeyCount_4_ > 1) {
         emitter->spawnRateKeyIndex_a0_ = 1;
         secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->spawnRateKeyList_74_.GetNthElement(1);
-        if (secondKey) emitter->spawnRateStep_9c_ = func_020578e8(firstKey, secondKey);
+        if (secondKey) emitter->spawnRateStep_9c_ = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
     }
-    Struct_02056d80* launchKeys = (Struct_02056d80*)func_020550d8(emitter->pBeffResource_30_);
+    Struct_02056d80* launchKeys = (Struct_02056d80*)GetBeffLaunchKeys_020550d8(emitter->pBeffResource_30_);
     for (int i = 0; i < 3; i++) {
         firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->launchValueKeyLists_80_[i].ElementAfter(0);
         emitter->launchValues_158_[i] = firstKey->pKey_0_->value_4_;
         if (launchKeys->launchValueKeyCounts_10_[i] > 1) {
             emitter->launchValueKeyIndices_bc_[i] = 1;
             secondKey = (Struct_020557a4*)emitter->pBeffResource_30_->launchValueKeyLists_80_[i].GetNthElement(emitter->launchValueKeyIndices_bc_[i]);
-            if (secondKey) emitter->launchValueSteps_a4_[i] = func_020578e8(firstKey, secondKey);
+            if (secondKey) emitter->launchValueSteps_a4_[i] = GetBeffKeyValueStep_020578e8(firstKey, secondKey);
         }
     }
     firstKey = (Struct_020557a4*)emitter->pBeffResource_30_->baseDirectionKeyList_a4_.ElementAfter(0);

@@ -18,7 +18,7 @@ extern Struct_ov031_0224f670_12 gSimpleStartState_ov031_0224f670;
 extern "C" void func_ov031_0221f9f8();
 extern "C" int func_ov031_0221f8d8(void (*arg0)(int, int), unsigned char* arg1, unsigned int arg2);
 void SleepCurrentContext(unsigned int);
-extern "C" int func_ov031_0221fa20();
+extern "C" int DequeueSimpleStartWirelessEvent_ov031_0221fa20();
 extern "C" void func_ov031_0221fa58(int arg0, int);
 
 static inline unsigned long long inline_ov031_0221fa94(unsigned long long arg0) {
@@ -45,7 +45,7 @@ extern "C" THUMB int func_ov031_0221fa94(int arg0) {
     }
     do {
         SleepCurrentContext(10);
-        int var5 = func_ov031_0221fa20();
+        int var5 = DequeueSimpleStartWirelessEvent_ov031_0221fa20();
         while (var5 != 0) {
             switch (var5) {
             case 4:
@@ -60,7 +60,7 @@ extern "C" THUMB int func_ov031_0221fa94(int arg0) {
                 var1 = -2;
                 break;
             }
-            var5 = func_ov031_0221fa20();
+            var5 = DequeueSimpleStartWirelessEvent_ov031_0221fa20();
         }
     } while (var0);
     return var1;

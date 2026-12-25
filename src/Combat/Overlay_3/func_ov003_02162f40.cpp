@@ -95,7 +95,7 @@ extern "C" Struct_ov003_0216253c *func_ov003_02160bd0(void *, int);
 extern "C" void SetMenuLayoutWindowTransparent_02081198(MenuLayout_02081198 *, int, int);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164 *, int, int);
 extern "C" void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_02166f80(void *, int, int);
+extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void *, int, int);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
@@ -166,7 +166,7 @@ extern "C" ARM void UpdateRecruitFriendMenu_ov003_02162f40(Struct_ov003_02154af4
         SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164 *) menuLayout, 5, 1);
         OpenMenuLayoutWindow_020813ec(menuLayout, 5);
         OpenPattyMemberListWindowWithOthers_ov003_02165c9c(pattyMenu);
-        func_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
+        SetPattyMenuWindowCursorMark_ov003_02166f80(pattyMenu, pattyMenu->activeWindowId_488_, 1);
         pattyMenu->flags_464_ |= 0x780000;
         if (pattyMenu->flags_464_ & 1) {
             ((Struct_ov003_02162f40_2 *) pattyMenu)->unknown_64_.flags_400_ |= 0x800000;

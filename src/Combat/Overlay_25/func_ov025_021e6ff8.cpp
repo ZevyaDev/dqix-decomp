@@ -27,7 +27,7 @@ struct Struct_ov025_021e6ff8 {
 };
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" unsigned char func_ov025_021dcc64(void* arg0);
+extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c* action, int index);
 extern "C" void func_0202edf8(char* arg0, int arg1, int arg2, int arg3, int arg4);
 
@@ -43,7 +43,7 @@ extern "C" ARM int RunBACTMoveCameraOrbitCommand_ov025_021e6ff8(Struct_ov025_021
     void* battleScene = GetBattleScene_ov000_02160130();
     if (battleScene != NULL) {
         *((unsigned char*)battleScene + Enum_ov025_021e6ff8_28629) = 1;
-        if (func_ov025_021dcc64(battleScene)) {
+        if (GetRedirectStep_ov025_021dcc64(battleScene)) {
             return 1;
         }
     }

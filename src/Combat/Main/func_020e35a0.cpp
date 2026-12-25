@@ -11,7 +11,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int func_ov017_02195760(int arg0);
 extern "C" void func_020e3778(unsigned char* arg0);
-extern "C" void func_ov017_021ced48(int arg0, unsigned char arg1);
+extern "C" void SendJoinLockCommand_ov017_021ced48(int command, unsigned char playerIndex);
 struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 
@@ -30,7 +30,7 @@ extern "C" ARM void func_020e35a0(unsigned char* arg0) {
                     if (var3 == 0) {
                         func_020e3778(arg0);
                     } else {
-                        func_ov017_021ced48(1, (unsigned char)var3);
+                        SendJoinLockCommand_ov017_021ced48(1, (unsigned char)var3);
                     }
                 }
             }

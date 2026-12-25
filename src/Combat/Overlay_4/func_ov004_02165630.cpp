@@ -20,7 +20,7 @@ extern "C" void func_ov004_02165a1c(void* arg0);
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" unsigned char func_02011930(void* arg0, struct Struct_02011930* arg1, void* arg2, void* arg3);
+extern "C" unsigned char GetTreasureMapRequest_02011930(void* gameState, struct Struct_02011930* mapRequest, void* discoveredBy, void* clearedBy);
 extern "C" int GetSelectedTreasureMapIndex_ov004_021634dc(void* menu);
 extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char* gameState, void* canvassMap);
 extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov004_021549e4_2* grid);
@@ -60,7 +60,7 @@ extern "C" ARM int SelectTreasureMap_ov004_02165630(void* menu) {
     if (!cursorGrid) return 0;
     if (func_ov023_021f6f10(cursorGrid) != 7) return 0;
 
-    if (func_02011930(gameState, NULL, NULL, NULL) != 0) {
+    if (GetTreasureMapRequest_02011930(gameState, NULL, NULL, NULL) != 0) {
         int selectedMapIndex = GetSelectedTreasureMapIndex_ov004_021634dc(menu);
         if (((TreasureMapMetadata*)(gTreasureMapScreen_ov004_02171010 + selectedMapIndex * 0x1c))->GetInitialByteUnknownBit()) {
             grid->isConfirmSoundEnabled_61_ = 0;

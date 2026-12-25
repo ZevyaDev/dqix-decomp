@@ -4,7 +4,7 @@
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" int IsCombatantImmobile_02048bd0(unsigned char*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
-extern "C" int func_02048c68(unsigned char*);
+extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char*);
 
 // USA: func_ov025_021e1f40
 extern "C" ARM int func_ov025_021e1f40(GameObject* arg0, int arg1) {
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov025_021e1f40(GameObject* arg0, int arg1) {
     if (GetCombatantCell_020493a4((unsigned char*)arg0) == 0xff) {
         return 0;
     }
-    if (func_02048c68((unsigned char*)arg0)) {
+    if (IsCombatantShownIncapacitated_02048c68((unsigned char*)arg0)) {
         return 0;
     }
     int var0 = 0;

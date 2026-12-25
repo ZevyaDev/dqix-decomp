@@ -121,7 +121,7 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     else if (var17 - 12 < var15 && var15 < var17 + 12 && var18 - 12 < var16 && var16 < var18 + 12) var14 = 1;
     if (!var14) return;
 
-    func_ov017_021d38f8(1, GetOwnProtagonistObjectIndex_0202c1a4(func_0202ae18()), var8, var5->unknown_2_0_, var5->unknown_8_);
+    SendFieldItemSpotAction_ov017_021d38f8(1, GetOwnProtagonistObjectIndex_0202c1a4(func_0202ae18()), var8, var5->unknown_2_0_, var5->unknown_8_);
     var5->unknown_8_->bits_0_.unknown_2_1_ = ~var8 & var5->unknown_8_->bits_0_.unknown_2_1_;
     var5->unknown_6_5_ = ~var8 & var5->unknown_6_5_;
     var5->unknown_8_->bits_0_.unknown_0_0_ = var5->unknown_8_->bits_0_.unknown_3_1_ * 30;

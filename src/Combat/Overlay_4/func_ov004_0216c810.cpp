@@ -69,7 +69,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" void AddTitleMenuLabels_ov004_0216b498(void* menu, int layout, int iconYIndex);
 extern "C" int SetMenuGridFirstColumnCell_ov004_0216b2c8(void* menu, int gridId, int objectId, int row);
-extern "C" void func_ov004_0216b20c(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(void* menu, int objectId, int entryIdOrCallbackIndex, int isCallbackIndex);
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void* grid, unsigned short row);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(void* object);
 extern "C" Struct_ov004_0216c810* GetMessageWindow_020421a0();
@@ -128,7 +128,7 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
             object->inline_ov004_0216c810_7(8);
             object->inline_ov004_0216c810_21(8);
         }
-        func_ov004_0216b20c(menu, 0x33, 0x96, 0);
+        SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(menu, 0x33, 0x96, 0);
         object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x34);
         if (object) {
             object->inline_ov004_0216c810_7(0xa);
@@ -206,7 +206,7 @@ extern "C" ARM int OpenTitleMenu_ov004_0216c810(void* menu) {
             object->inline_ov004_0216c810_7(0);
             object->inline_ov004_0216c810_21(0);
         }
-        func_ov004_0216b20c(menu, 0x33, 0x96, 0);
+        SetMenuObjectConfirmAndXCallbacks_ov004_0216b20c(menu, 0x33, 0x96, 0);
         object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x34);
         if (object) {
             object->inline_ov004_0216c810_7(0xa);

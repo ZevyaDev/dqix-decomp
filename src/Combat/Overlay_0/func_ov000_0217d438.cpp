@@ -52,7 +52,7 @@ struct Struct_ov000_0217d438_3 {
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
-extern "C" int func_ov000_0217c5f4(void* arg0);
+extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void* battleUI);
 extern "C" int IsBattleMenuConfirmPressed_ov000_0217c594(void* battleUI, int delay);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov000_0217d438(struct Struct_ov000_0217d438_3* arg0, in
         arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ - 1;
         ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
         SendPartyTacticsAndPositions_ov017_021c847c();
-    } else if (func_ov000_0217c5f4(arg0) != 0) {
+    } else if (IsBattleMenuCancelPressed_ov000_0217c5f4(arg0) != 0) {
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)arg0->unknown_188_, 0);
         arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0;
         arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ - 1;

@@ -5,22 +5,22 @@ extern int data_ov031_02290dbc;
 extern "C" void* func_ov031_0223fa0c(void);
 extern "C" void func_ov031_0223fa20(void);
 struct Struct_ov031_0223edb4;
-extern "C" void func_ov031_0223edb4(void* arg0, struct Struct_ov031_0223edb4* arg1);
+extern "C" void DiscardDownloadRequest_ov031_0223edb4(void* context, struct Struct_ov031_0223edb4* request);
 extern "C" int func_ov031_02240ee8(struct Struct_ov031_0223edb4* arg0);
 
-struct Struct_ov031_0223f188 { int unknown_0_; };
+struct Struct_ov031_0223f188 { int requestId_0_; };
 
-// USA: func_ov031_0223f188
-extern "C" ARM int func_ov031_0223f188(Struct_ov031_0223f188* arg0, struct Struct_ov031_0223edb4* arg1) {
+// USA: StartDownloadRequest_ov031_0223f188
+extern "C" ARM int StartDownloadRequest_ov031_0223f188(Struct_ov031_0223f188* context, struct Struct_ov031_0223edb4* request) {
     func_ov031_0223fa0c();
-    int var0 = func_ov031_02240ee8(arg1);
-    arg0->unknown_0_ = var0;
-    data_ov031_02290dc4 = var0;
+    int requestId = func_ov031_02240ee8(request);
+    context->requestId_0_ = requestId;
+    data_ov031_02290dc4 = requestId;
     func_ov031_0223fa20();
-    if (arg0->unknown_0_ >= 0) {
+    if (context->requestId_0_ >= 0) {
         return 1;
     }
-    func_ov031_0223edb4(arg0, arg1);
+    DiscardDownloadRequest_ov031_0223edb4(context, request);
     data_ov031_02290dbc = 3;
     return 0;
 }

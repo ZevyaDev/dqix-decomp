@@ -32,7 +32,7 @@ struct QuestManager_02065990_3;
 struct QuestDisplay_02065990_2;
 
 extern "C" short func_ov004_02166684(int arg0);
-extern "C" short func_ov004_021666bc(void* arg0, char* arg1);
+extern "C" short GetSelectedQuestNumber_ov004_021666bc(void* menu, char* isExtraQuest);
 extern "C" struct QuestManager_02065990_3* GetQuestManager_02094d6c(void);
 extern "C" struct Struct_0205d594* func_0205ec34(void);
 extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3* questManager, unsigned char questNumber);
@@ -62,7 +62,7 @@ extern "C" ARM int CancelSelectedQuest_ov004_02167434(void* menu) {
     short selectedIndex = func_ov004_02166684((int)menu);
     short shownQuestNumber;
     char isExtraQuest;
-    short questNumber = func_ov004_021666bc(menu, &isExtraQuest);
+    short questNumber = GetSelectedQuestNumber_ov004_021666bc(menu, &isExtraQuest);
     struct QuestManager_02065990_3* questManager = GetQuestManager_02094d6c();
     struct Struct_0205d594* flagManager = func_0205ec34();
     unsigned char questId = GetQuestIdByNumber_020965ac(questManager, (unsigned char)questNumber);

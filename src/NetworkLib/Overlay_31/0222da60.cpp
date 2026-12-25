@@ -4,7 +4,7 @@
 struct Struct_ov031_0222da60 {
     unsigned char unknown_0_[4];
     unsigned int* pCursorOAMEntry_4_;
-    unsigned char unknown_8_[12];
+    unsigned char addressDigits_8_[12];
     unsigned char octetIndex_14_;
     unsigned char choice_15_;
 };
@@ -22,26 +22,26 @@ extern "C" void func_ov031_0222e048(void);
 extern "C" void func_ov031_0222e1ac(void);
 extern "C" int func_ov031_0222e224(void);
 
-// USA: func_ov031_0222da60
-extern "C" ARM void func_ov031_0222da60(void) {
-    int var0 = func_ov031_02225c24();
-    switch (var0) {
+// USA: UpdateAddressEntry_ov031_0222da60
+extern "C" ARM void UpdateAddressEntry_ov031_0222da60(void) {
+    int pressedKey = func_ov031_02225c24();
+    switch (pressedKey) {
     case 0:
         return;
     case 16:
-        if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ == 0 && gAddressEntryPage_ov031_02290c98->unknown_8_[2] == 0) break;
+        if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ == 0 && gAddressEntryPage_ov031_02290c98->addressDigits_8_[2] == 0) break;
         PlayWifiSetupSoundEffect_ov031_02236878(3);
-        if (gAddressEntryPage_ov031_02290c98->unknown_8_[gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3 + 2] == 0)
+        if (gAddressEntryPage_ov031_02290c98->addressDigits_8_[gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3 + 2] == 0)
             --gAddressEntryPage_ov031_02290c98->octetIndex_14_;
-        VectorizedMemset(gAddressEntryPage_ov031_02290c98->unknown_8_ + gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3, 0, 3);
-        if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ == 0 && gAddressEntryPage_ov031_02290c98->unknown_8_[2] == 0)
+        VectorizedMemset(gAddressEntryPage_ov031_02290c98->addressDigits_8_ + gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3, 0, 3);
+        if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ == 0 && gAddressEntryPage_ov031_02290c98->addressDigits_8_[2] == 0)
             func_ov031_02225c38(0);
         func_ov031_02225c4c(1);
         func_ov031_02225c60(0);
         break;
     case 17:
         if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ >= 3) break;
-        if (gAddressEntryPage_ov031_02290c98->unknown_8_[gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3 + 2] == 0) break;
+        if (gAddressEntryPage_ov031_02290c98->addressDigits_8_[gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3 + 2] == 0) break;
         PlayWifiSetupSoundEffect_ov031_02236878(1);
         ++gAddressEntryPage_ov031_02290c98->octetIndex_14_;
         func_ov031_02225c60(0);
@@ -68,20 +68,20 @@ extern "C" ARM void func_ov031_0222da60(void) {
     default:
         if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ == 3 && func_ov031_0222dd70(26)) break;
         PlayWifiSetupSoundEffect_ov031_02236878(1);
-        unsigned char* var1 = gAddressEntryPage_ov031_02290c98->unknown_8_;
-        int var2 = gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3;
-        if (var1[var2 + 2] == 0) {
-            var1[var2 + 2] = var0;
-        } else if (var1[var2 + 1] == 0) {
-            var1[var2 + 1] = var1[var2 + 2];
-            var1[var2 + 2] = var0;
+        unsigned char* digits = gAddressEntryPage_ov031_02290c98->addressDigits_8_;
+        int octetOffset = gAddressEntryPage_ov031_02290c98->octetIndex_14_ * 3;
+        if (digits[octetOffset + 2] == 0) {
+            digits[octetOffset + 2] = pressedKey;
+        } else if (digits[octetOffset + 1] == 0) {
+            digits[octetOffset + 1] = digits[octetOffset + 2];
+            digits[octetOffset + 2] = pressedKey;
             if (func_ov031_0222dd70(26)) {
                 if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ < 3) ++gAddressEntryPage_ov031_02290c98->octetIndex_14_;
             }
         } else {
-            var1[var2] = var1[var2 + 1];
-            var1[var2 + 1] = var1[var2 + 2];
-            var1[var2 + 2] = var0;
+            digits[octetOffset] = digits[octetOffset + 1];
+            digits[octetOffset + 1] = digits[octetOffset + 2];
+            digits[octetOffset + 2] = pressedKey;
             if (gAddressEntryPage_ov031_02290c98->octetIndex_14_ < 3) ++gAddressEntryPage_ov031_02290c98->octetIndex_14_;
         }
         func_ov031_02225c38(1);

@@ -48,7 +48,7 @@ public:
     virtual Struct_ov004_0216e638 inline_ov004_0216e638_52();
 };
 
-extern "C" int func_ov004_0216b7bc(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int DrawTitleMenuWindow_ov004_0216b7bc(void* menu, int id, int characterDataOffset, int hasWideLineSpacing);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern unsigned char gSoundEffectManager_02108760;
@@ -97,7 +97,7 @@ extern "C" ARM int func_ov004_0216e638(void* arg0) {
         *(short*)((char*)var5 + 0x32) = -4;
     }
 
-    func_ov004_0216b7bc(var0, 0x3e8, 0x60, 0);
+    DrawTitleMenuWindow_ov004_0216b7bc(var0, 0x3e8, 0x60, 0);
     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 5, 0);
     return 0;
 }

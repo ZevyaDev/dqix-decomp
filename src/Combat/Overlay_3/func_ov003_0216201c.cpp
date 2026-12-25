@@ -67,7 +67,7 @@ extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
 extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_02160c58(Struct_ov003_02154af4_3 *, short *, short *);
+extern "C" void GetPattyMemberLimit_ov003_02160c58(Struct_ov003_02154af4_3 *, short *, short *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
 extern "C" void *func_0205ec34();
 extern "C" unsigned char *func_02053c6c(unsigned char *);
@@ -144,7 +144,7 @@ extern "C" ARM void UpdatePartyPlanningMenu_ov003_0216201c(Struct_ov003_02154af4
                     short pattyMemberLimit;
                     short freeSlotCount;
                     pattyMenu->listedMemberCount_4ad_ = pattyMenu->listedMemberCount_4ad_ - 1;
-                    func_ov003_02160c58(pattyMenu, &pattyMemberLimit, &freeSlotCount);
+                    GetPattyMemberLimit_ov003_02160c58(pattyMenu, &pattyMemberLimit, &freeSlotCount);
                     if (*((unsigned char *)GetParty_02010828(GameState::GetInstance()) + 0xf7c) == 1) {
                         pattyMenu->messageId_484_ = 0x10;
                         pattyMenu->nextMessageId_486_ = 2;
@@ -163,7 +163,7 @@ extern "C" ARM void UpdatePartyPlanningMenu_ov003_0216201c(Struct_ov003_02154af4
                 case 0xbf: {
                     short recruitLimit;
                     short recruitableCount;
-                    func_ov003_02160c58(pattyMenu, &recruitLimit, &recruitableCount);
+                    GetPattyMemberLimit_ov003_02160c58(pattyMenu, &recruitLimit, &recruitableCount);
                     recruitableCount = recruitableCount - (party[0xf7c] - 1);
                     if (recruitableCount > 0) {
                         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);

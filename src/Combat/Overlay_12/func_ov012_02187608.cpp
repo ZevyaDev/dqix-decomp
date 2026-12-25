@@ -4,7 +4,6 @@
 
 #if defined(jpn)
 #define R(j, u) (j)
-#define func_ov012_02185bf0 func_ov012_02186248
 #define func_ov012_0218943c func_ov012_02189d18
 #else
 #define R(j, u) (u)
@@ -92,7 +91,7 @@ struct ProfileMenu_ov012_02186a7c;
 
 extern "C" int func_ov023_021e63bc(Struct_ov012_02187608* arg0);
 extern "C" void func_ov023_021e61f4(Struct_ov012_02187608* arg0);
-extern "C" void func_ov012_02185bf0(Struct_ov012_02187608* arg0, unsigned char arg1, int arg2);
+extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187608* profileMenu, unsigned char windowId, int hasCursorMark);
 extern "C" int IsTextWindowTouched_0205df38(void* windowManager, int windowId);
 extern "C" void func_ov023_021e6378(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -183,7 +182,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
                 if (arg0->unknown_13fc_ % 4 != 0 && arg0->unknown_13fe_ == 2 && arg0->unknown_13ff_ == 29)
                 {
                     arg0->unknown_13ff_ = 28;
-                    func_ov012_02185bf0(arg0, 9, 1);
+                    RebuildProfileWindowText_ov012_02185bf0(arg0, 9, 1);
                 }
             }
             else
@@ -203,7 +202,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
                 if (arg0->unknown_13fc_ % 4 != 0 && arg0->unknown_13fe_ == 2 && arg0->unknown_13ff_ == 29)
                 {
                     arg0->unknown_13ff_ = 28;
-                    func_ov012_02185bf0(arg0, 9, 1);
+                    RebuildProfileWindowText_ov012_02185bf0(arg0, 9, 1);
                 }
             }
             else
@@ -221,7 +220,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
 #endif
             var1 = 1;
             var2 = 0;
-            func_ov012_02185bf0(arg0, 7, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, 7, 1);
         }
         else if (IsTextWindowTouched_0205df38(arg0->unknown_ac_, 9))
         {
@@ -232,7 +231,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
 #endif
             var1 = 1;
             var2 = 0;
-            func_ov012_02185bf0(arg0, 7, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, 7, 1);
         }
         else if (IsTextWindowTouched_0205df38(arg0->unknown_ac_, 7))
         {
@@ -240,7 +239,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         }
         if (var1)
         {
-            func_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 2, 0);
         }
 
@@ -249,7 +248,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         {
             GameState* var5 = GameState::GetInstance();
             Struct_ov012_02187608_2* var6 = inline_ov012_02187608(var5);
-            func_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             var6->unknown_0_0_ = arg0->unknown_13fc_;
             var6->unknown_1_4_ = arg0->unknown_13fe_;

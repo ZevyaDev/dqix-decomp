@@ -7,10 +7,10 @@ extern "C" int rand(void);
 
 struct Struct_020409b0 {
     char unknown_0_[0x14];
-    void* unknown_14_;
-    void* unknown_18_;
+    void* pSprite_14_;
+    void* pModelObject_18_;
 };
-extern "C" int func_020409b0(struct Struct_020409b0* arg0, int arg1);
+extern "C" int StartNPCMoveToPosition_020409b0(struct Struct_020409b0* npc, int targetPosition);
 
 struct Struct_020e7a20 {
     Vector3i unknown_0_[4];
@@ -91,5 +91,5 @@ extern "C" ARM void func_02040f48(struct Struct_02040f48_2* arg0, Vector3i* arg1
 
     int var6 = rand() % var5;
     Vector3fix_Add((const Vector3fix*)&var1, (const Vector3fix*)&var2[var6], (Vector3fix*)&var1);
-    func_020409b0((struct Struct_020409b0*)arg0, (int)&var1);
+    StartNPCMoveToPosition_020409b0((struct Struct_020409b0*)arg0, (int)&var1);
 }

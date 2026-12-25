@@ -56,20 +56,20 @@ struct Struct_ov015_02190acc
     unsigned char unknown_350_;
 };
 
-extern "C" int func_ov015_021925a8(Struct_ov015_02190acc* arg0);
+extern "C" int UpdateViewerCameraControl_ov015_021925a8(Struct_ov015_02190acc* scene);
 extern "C" void func_ov015_0219011c(Struct_ov015_0219011c* arg0, int arg1);
-extern "C" int func_ov015_02191284(Struct_02029988_2* arg0);
+extern "C" int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu);
 extern "C" void* GetTextMenuEntry_0202a9ac(Struct_02029634* menu, int index);
-extern "C" const char* func_02029560(void* arg0);
+extern "C" const char* GetTextMenuEntryText_02029560(void* entry);
 extern "C" void func_ov015_0218f364(Struct_ov015_0218c03c_2* arg0, const char* arg1);
-extern "C" void func_ov015_021900dc(Struct_ov015_021900dc* arg0);
+extern "C" void SaveViewerMotionFrameRate_ov015_021900dc(Struct_ov015_021900dc* model);
 extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int textColor);
 extern "C" void func_ov015_0219015c(Struct_ov015_0219015c_2* arg0, int arg1);
 
 // USA: func_ov015_02191294
 extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
 {
-    if (func_ov015_021925a8(arg0))
+    if (UpdateViewerCameraControl_ov015_021925a8(arg0))
         return;
     if (g_keyManager.TestKeysReleased(0x20) || g_keyManager.TestKeysReleased(0x10) ||
         g_keyManager.TestKeysReleased(0x100))
@@ -110,21 +110,21 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
             }
         }
         func_ov015_0219011c((Struct_ov015_0219011c*)arg0->unknown_30_, arg0->unknown_30_->unknown_4c_);
-        arg0->unknown_30_->motionEntryIndex_38_ = func_ov015_02191284(&arg0->unknown_2c4_);
-        void* var4 = GetTextMenuEntry_0202a9ac((Struct_02029634*)&arg0->unknown_2c4_, func_ov015_02191284(&arg0->unknown_2c4_));
+        arg0->unknown_30_->motionEntryIndex_38_ = GetTextMenuCursorRow_ov015_02191284(&arg0->unknown_2c4_);
+        void* var4 = GetTextMenuEntry_0202a9ac((Struct_02029634*)&arg0->unknown_2c4_, GetTextMenuCursorRow_ov015_02191284(&arg0->unknown_2c4_));
         if (var4 != NULL)
         {
             if (arg0->unknown_19f_)
             {
                 for (Struct_ov015_02190e88* var5 = arg0->unknown_2c_; var5 != NULL; var5 = var5->unknown_4_)
-                    func_ov015_0218f364(var5->unknown_0_, func_02029560(var4));
+                    func_ov015_0218f364(var5->unknown_0_, GetTextMenuEntryText_02029560(var4));
             }
             else
             {
-                func_ov015_0218f364(arg0->unknown_30_, func_02029560(var4));
+                func_ov015_0218f364(arg0->unknown_30_, GetTextMenuEntryText_02029560(var4));
             }
         }
-        func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
+        SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
         arg0->unknown_350_ = 1;
         return;
     }

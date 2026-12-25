@@ -17,20 +17,20 @@ struct Struct_ov001_02159ef0 {
 };
 
 struct Struct_ov001_0215a134 {
-    struct Struct_ov001_02159ef0* unknown_0_;
-    struct Struct_ov001_02159ef0* unknown_4_;
+    struct Struct_ov001_02159ef0* pFirstCommand_0_;
+    struct Struct_ov001_02159ef0* pLastCommand_4_;
 };
 
 struct Struct_ov001_0215a134_2 {
     void* unknown_0_;
     int unknown_4_;
-    struct Struct_ov001_0215a134 unknown_8_[8];
+    struct Struct_ov001_0215a134 commandLists_8_[8];
     char unknown_48_[0x28];
-    int unknown_70_;
-    Vector3fix unknown_74_;
-    Vector3fix unknown_80_;
-    float unknown_8c_;
-    int unknown_90_;
+    int actorIndex_70_;
+    Vector3fix position_74_;
+    Vector3fix rotation_80_;
+    float alpha_8c_;
+    int radius_90_;
 };
 
 struct Struct_020130a8;
@@ -46,83 +46,83 @@ extern "C" int func_ov001_0216427c(struct Struct_020130a8* arg0, int arg1, int a
 extern "C" int func_ov001_02164320(struct Struct_020130a8* arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" int func_ov001_02164908(struct Struct_020130a8* arg0, int arg1, int arg2);
 extern "C" int func_ov001_021649d4(struct Struct_020130a8* arg0, int arg1, int arg2);
-extern "C" void func_ov001_02159d9c(struct Struct_ov001_0215a134_2* arg0);
+extern "C" void ResetEventActorState_ov001_02159d9c(struct Struct_ov001_0215a134_2* actorState);
 extern "C" struct Struct_ov001_02159ef0* func_ov001_02159ef0(void* arg0, struct Struct_ov001_02159ef0* arg1);
 
-// USA: func_ov001_0215a134
-extern "C" ARM void func_ov001_0215a134(struct Struct_ov001_0215a134_2* arg0) {
-    struct Struct_ov001_02159ef0* var0;
-    int var1;
-    struct Struct_ov001_02159ef0** var2;
-    struct Struct_ov001_02159ef0** var3;
+// USA: UpdateEventActor_ov001_0215a134
+extern "C" ARM void UpdateEventActor_ov001_0215a134(struct Struct_ov001_0215a134_2* actorState) {
+    struct Struct_ov001_02159ef0* command;
+    int i;
+    struct Struct_ov001_02159ef0** firstCommandLink;
+    struct Struct_ov001_02159ef0** lastCommandLink;
 
-    if (arg0->unknown_70_ <= -1) {
+    if (actorState->actorIndex_70_ <= -1) {
         return;
     }
-    if (func_ov001_02164418(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, &arg0->unknown_74_) == 0) {
-        func_ov001_02159d9c(arg0);
+    if (func_ov001_02164418(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, &actorState->position_74_) == 0) {
+        ResetEventActorState_ov001_02159d9c(actorState);
         return;
     }
-    func_ov001_021644c8(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, &arg0->unknown_80_);
+    func_ov001_021644c8(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, &actorState->rotation_80_);
 
-    for (var1 = 0; var1 < 8; var1++) {
-        switch (var1) {
+    for (i = 0; i < 8; i++) {
+        switch (i) {
         case 0:
-            var2 = &arg0->unknown_8_[0].unknown_0_;
-            var3 = &arg0->unknown_8_[0].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[0].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[0].pLastCommand_4_;
             break;
         case 1:
-            var2 = &arg0->unknown_8_[1].unknown_0_;
-            var3 = &arg0->unknown_8_[1].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[1].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[1].pLastCommand_4_;
             break;
         case 2:
-            var2 = &arg0->unknown_8_[2].unknown_0_;
-            var3 = &arg0->unknown_8_[2].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[2].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[2].pLastCommand_4_;
             break;
         case 3:
-            var2 = &arg0->unknown_8_[3].unknown_0_;
-            var3 = &arg0->unknown_8_[3].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[3].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[3].pLastCommand_4_;
             break;
         case 4:
-            var2 = &arg0->unknown_8_[4].unknown_0_;
-            var3 = &arg0->unknown_8_[4].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[4].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[4].pLastCommand_4_;
             break;
         case 5:
-            var2 = &arg0->unknown_8_[5].unknown_0_;
-            var3 = &arg0->unknown_8_[5].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[5].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[5].pLastCommand_4_;
             break;
         case 6:
-            var2 = &arg0->unknown_8_[6].unknown_0_;
-            var3 = &arg0->unknown_8_[6].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[6].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[6].pLastCommand_4_;
             break;
         case 7:
-            var2 = &arg0->unknown_8_[7].unknown_0_;
-            var3 = &arg0->unknown_8_[7].unknown_4_;
+            firstCommandLink = &actorState->commandLists_8_[7].pFirstCommand_0_;
+            lastCommandLink = &actorState->commandLists_8_[7].pLastCommand_4_;
             break;
         }
 
-        var0 = *var2;
-        while (var0 != NULL) {
-            if (var0->unknown_0_ > 0 && var0->unknown_0_ < 0x1a) {
-                if (data_ov001_02164ca4[var0->unknown_0_](var0, arg0) != 0) {
+        command = *firstCommandLink;
+        while (command != NULL) {
+            if (command->unknown_0_ > 0 && command->unknown_0_ < 0x1a) {
+                if (data_ov001_02164ca4[command->unknown_0_](command, actorState) != 0) {
                     break;
                 }
             } else {
-                var0 = NULL;
+                command = NULL;
                 break;
             }
-            var0 = func_ov001_02159ef0(arg0, var0);
+            command = func_ov001_02159ef0(actorState, command);
         }
-        *var2 = var0;
-        if (var0 == NULL) {
-            *var3 = NULL;
+        *firstCommandLink = command;
+        if (command == NULL) {
+            *lastCommandLink = NULL;
         }
     }
 
-    Vector3fix var4 = arg0->unknown_74_;
-    func_ov001_0216427c(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, var4.x, var4.y, var4.z);
-    Vector3fix var5 = arg0->unknown_80_;
-    func_ov001_02164320(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, var5.x, var5.y, var5.z);
-    func_ov001_02164908(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, arg0->unknown_8c_);
-    func_ov001_021649d4(gEventObjectSlots_ov001_02165884, arg0->unknown_70_, arg0->unknown_90_);
+    Vector3fix position = actorState->position_74_;
+    func_ov001_0216427c(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, position.x, position.y, position.z);
+    Vector3fix rotation = actorState->rotation_80_;
+    func_ov001_02164320(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, rotation.x, rotation.y, rotation.z);
+    func_ov001_02164908(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, actorState->alpha_8c_);
+    func_ov001_021649d4(gEventObjectSlots_ov001_02165884, actorState->actorIndex_70_, actorState->radius_90_);
 }

@@ -143,12 +143,12 @@ extern "C" void func_ov006_02157184(Struct_ov006_02157184* arg0);
 extern "C" void func_ov006_021555b0(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3);
 extern "C" unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void func_ov006_02159c64(KrakPotMenu_ov006_02157a60* arg0);
-extern "C" void func_ov006_021570fc(Struct_ov006_02154614* arg0, int arg1);
+extern "C" void SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614* krakPotMainScreen, int isRecipeShown);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60* menu);
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
-extern "C" void func_ov006_02158c28(Struct_ov006_02158c28* arg0);
+extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
 
 extern "C" char gSoundEffectManager_02108760[];
 
@@ -216,7 +216,7 @@ extern "C" ARM void UpdateKrakPotRecipeBrowsing_ov006_0215b57c(KrakPotMenu_ov006
         {
             if (recipe != 0 && recipeState != 0)
             {
-                func_ov006_021570fc(krakPotMainScreen, (krakPotMainScreen->flags_1258_ & 0x800) ? 0 : 1);
+                SetKrakPotRecipeShown_ov006_021570fc(krakPotMainScreen, (krakPotMainScreen->flags_1258_ & 0x800) ? 0 : 1);
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             }
             return;
@@ -234,6 +234,6 @@ extern "C" ARM void UpdateKrakPotRecipeBrowsing_ov006_0215b57c(KrakPotMenu_ov006
             if (menu->unknown_366_ == 0x25 || menu->unknown_366_ == 0x26)
                 menu->step_390_ = 2;
         }
-        func_ov006_02158c28((Struct_ov006_02158c28*)menu);
+        CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
     }
 }

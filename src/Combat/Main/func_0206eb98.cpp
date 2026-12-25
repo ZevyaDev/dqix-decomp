@@ -6,11 +6,11 @@
 
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
-// USA: func_0206eb98
-extern "C" ARM int func_0206eb98(unsigned char* arg0, int arg1) {
-    int var0 = arg1;
-    if (var0 >= 0x400) {
-        return func_0206dfb0((int)arg0, arg0 + 0x8c, var0 + 0x6fa);
+// USA: IsScriptFlagSet_0206eb98
+extern "C" ARM int IsScriptFlagSet_0206eb98(unsigned char* flagManager, int scriptFlagIndex) {
+    int flagIndex = scriptFlagIndex;
+    if (flagIndex >= 0x400) {
+        return func_0206dfb0((int)flagManager, flagManager + 0x8c, flagIndex + 0x6fa);
     }
-    return func_0206dfb0((int)arg0, arg0 + 0x8c, var0);
+    return func_0206dfb0((int)flagManager, flagManager + 0x8c, flagIndex);
 }

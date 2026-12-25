@@ -83,7 +83,7 @@ struct ProfileMenu_ov012_02186a7c;
 
 extern "C" int func_ov023_021e63bc(Struct_ov012_02187adc* arg0);
 extern "C" void func_ov023_021e61f4(Struct_ov012_02187adc* arg0);
-extern "C" void func_ov012_02185bf0(Struct_ov012_02187adc* arg0, unsigned char arg1, int arg2);
+extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187adc* profileMenu, unsigned char windowId, int hasCursorMark);
 extern "C" int IsTextWindowTouched_0205df38(void* windowManager, int windowId);
 extern "C" void func_ov023_021e6378(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -98,11 +98,10 @@ extern "C" void func_ov012_0218943c(Struct_ov012_02187adc* arg0);
 #if defined(jpn)
 extern "C" void func_ov023_021e65e8(Struct_ov012_02187adc* arg0);
 extern "C" void func_ov023_021e655c(Struct_ov012_02187adc* arg0);
-extern "C" void func_ov012_02186248(Struct_ov012_02187adc* arg0, unsigned char arg1, int arg2);
+extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187adc* arg0, unsigned char arg1, int arg2);
 extern "C" void func_ov012_0218bba0(Struct_ov012_02187adc* arg0, int arg1, int arg2);
 extern "C" int IsProfileMenuConfirmPressed_ov023_021e6de4(Struct_ov012_02187adc* arg0);
 extern "C" void func_ov012_02189d18(Struct_ov012_02187adc* arg0);
-#define func_ov012_02185bf0 func_ov012_02186248
 #define func_ov012_0218adac(self, a, d, k) func_ov012_0218bba0(self, a, d)
 #define func_ov012_0218943c func_ov012_02189d18
 #endif
@@ -157,7 +156,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
                 if (arg0->unknown_13ff_ > var4)
                 {
                     arg0->unknown_13ff_ = var4;
-                    func_ov012_02185bf0(arg0, 9, 1);
+                    RebuildProfileWindowText_ov012_02185bf0(arg0, 9, 1);
                 }
             }
             else
@@ -178,7 +177,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
                 if (arg0->unknown_13ff_ > var5)
                 {
                     arg0->unknown_13ff_ = var5;
-                    func_ov012_02185bf0(arg0, 9, 1);
+                    RebuildProfileWindowText_ov012_02185bf0(arg0, 9, 1);
                 }
             }
             else
@@ -198,7 +197,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
 #endif
             var0 = 1;
             var1 = 0;
-            func_ov012_02185bf0(arg0, 8, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, 8, 1);
         }
 #if defined(jpn)
         else if (g_keyManager.TestKeysPressed(0x20) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 7))
@@ -213,7 +212,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
 #endif
             var0 = 1;
             var1 = 0;
-            func_ov012_02185bf0(arg0, 8, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, 8, 1);
         }
         else if (IsTextWindowTouched_0205df38(arg0->unknown_ac_, 8))
         {
@@ -221,7 +220,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         }
         if (var0)
         {
-            func_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 2, 0);
         }
 
@@ -230,7 +229,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         {
             GameState* var7 = GameState::GetInstance();
             Struct_ov012_02187adc_2* var8 = inline_ov012_02187adc(var7);
-            func_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
+            RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             var8->unknown_0_0_ = arg0->unknown_13fc_;
             var8->unknown_1_4_ = arg0->unknown_13fe_;

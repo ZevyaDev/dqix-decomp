@@ -31,7 +31,7 @@ struct Struct_ov017_021c46ec_3 {
 struct LocalWireless_0202c1a4;
 extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202c1a4* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(struct LocalWireless_0202c1a4* wireless);
-extern "C" void func_020103c8(GameState* arg0, int arg1);
+extern "C" void SetHostDayTimer_020103c8(GameState* gameState, int hostDayTimer);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" signed char GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void MoveMemberToZone_ov017_0219dac4(struct Struct_ov017_021c46ec_3* gameResources, int memberIndex, int zoneId);
@@ -41,7 +41,7 @@ extern "C" void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex, in
 extern "C" ARM void func_ov017_021c46ec(int arg0, struct Struct_ov017_021c46ec* arg1, GameState* arg2, struct Struct_ov017_021c46ec_3* arg3, struct LocalWireless_0202c1a4* arg4) {
     unsigned short var0 = arg1->unknown_4_;
     if (IsLocalWirelessGuest_0202c540(arg4) != 0 && arg0 == 0) {
-        func_020103c8(arg2, arg1->unknown_10_);
+        SetHostDayTimer_020103c8(arg2, arg1->unknown_10_);
     }
 
     int var1 = 0;

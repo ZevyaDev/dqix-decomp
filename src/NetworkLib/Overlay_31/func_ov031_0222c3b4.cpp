@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int FastIntDivide(int arg0, unsigned int arg1);
-extern "C" void func_ov031_0223ca40(void* arg0, int arg1);
+extern "C" void FillTextLayer_ov031_0223ca40(void* textLayer, int color);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 extern "C" void func_ov031_0222c45c(int, int);
 extern "C" void func_ov031_0222c5d4(int, int);
@@ -9,9 +9,9 @@ extern "C" void func_ov031_0222c660(void);
 
 struct Struct_ov031_0222c3b4 {
     unsigned char unknown_0_[0xc];
-    void* unknown_c_;
+    void* pTextLayer_c_;
     unsigned char unknown_10_[0x51 - 0x10];
-    unsigned char unknown_51_;
+    unsigned char accessPointCount_51_;
 };
 struct Struct_ov031_02290c8c_10 {
     unsigned char unknown_0_[2];
@@ -20,32 +20,32 @@ struct Struct_ov031_02290c8c_10 {
 };
 extern Struct_ov031_02290c8c_10 gAccessPointListPage_ov031_02290c8c;
 
-// USA: func_ov031_0222c3b4
-extern "C" ARM void func_ov031_0222c3b4(void) {
-    int var0 = FastIntDivide(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
-    int var1 = gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_51_;
-    func_ov031_0223ca40(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_c_, 0);
-    if (var1 > 5) var1 = 5;
+// USA: DrawAccessPointList_ov031_0222c3b4
+extern "C" ARM void DrawAccessPointList_ov031_0222c3b4(void) {
+    int firstAccessPointIndex = FastIntDivide(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
+    int rowCount = gAccessPointListPage_ov031_02290c8c.pWork_4_->accessPointCount_51_;
+    FillTextLayer_ov031_0223ca40(gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_, 0);
+    if (rowCount > 5) rowCount = 5;
 
-    int var2 = var0;
-    int var3 = 0;
-    if (var1 > 0) {
+    int textAccessPointIndex = firstAccessPointIndex;
+    int textRowIndex = 0;
+    if (rowCount > 0) {
         do {
-            func_ov031_0222c45c(var2, var3);
-            var3++;
-            var2++;
-        } while (var3 < var1);
+            func_ov031_0222c45c(textAccessPointIndex, textRowIndex);
+            textRowIndex++;
+            textAccessPointIndex++;
+        } while (textRowIndex < rowCount);
     }
-    int var4 = var0;
-    int var5 = 0;
-    if (var1 > 0) {
+    int iconAccessPointIndex = firstAccessPointIndex;
+    int iconRowIndex = 0;
+    if (rowCount > 0) {
         do {
-            func_ov031_0222c5d4(var4, var5);
-            var5++;
-            var4++;
-        } while (var5 < var1);
+            func_ov031_0222c5d4(iconAccessPointIndex, iconRowIndex);
+            iconRowIndex++;
+            iconAccessPointIndex++;
+        } while (iconRowIndex < rowCount);
     }
 
-    MarkTextLayerForUpload_ov031_0223caec(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_c_);
+    MarkTextLayerForUpload_ov031_0223caec(gAccessPointListPage_ov031_02290c8c.pWork_4_->pTextLayer_c_);
     func_ov031_0222c660();
 }

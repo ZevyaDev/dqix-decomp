@@ -5,13 +5,13 @@
 struct Struct_020546c8;
 
 extern "C" void* func_02055090(struct Struct_020546c8* arg0);
-extern "C" void* func_020550a8(struct Struct_020546c8* arg0);
-extern "C" void* func_020550c0(struct Struct_020546c8* arg0);
-extern "C" void* func_020550d8(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffEmitterTransformKeys_020550a8(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffSpawnConfig_020550c0(struct Struct_020546c8* beffResource);
+extern "C" void* GetBeffLaunchKeys_020550d8(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleColorKeys_02055120(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleScaleKeys_02055138(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffResource);
-extern "C" int func_02055168(struct Struct_020546c8* arg0);
+extern "C" int GetBeffSizeKeys_02055168(struct Struct_020546c8* beffResource);
 
 struct Struct_020546c8_9;
 extern "C" bool func_02054f3c(struct Struct_020546c8_9** arg0, SafeAllocator* arg1);
@@ -100,7 +100,7 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         }
     }
 
-    struct Struct_020546c8_3* var3 = (struct Struct_020546c8_3*)func_020550a8(arg0);
+    struct Struct_020546c8_3* var3 = (struct Struct_020546c8_3*)GetBeffEmitterTransformKeys_020550a8(arg0);
     if (var3 != NULL) {
         for (int var4 = 0; var4 < 3; var4++) {
             if (var3->unknown_24_[var4] != 0) {
@@ -148,7 +148,7 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         }
     }
 
-    struct Struct_020546c8_4* var11 = (struct Struct_020546c8_4*)func_020550c0(arg0);
+    struct Struct_020546c8_4* var11 = (struct Struct_020546c8_4*)GetBeffSpawnConfig_020550c0(arg0);
     if (var11 != NULL && var11->unknown_4_ != 0) {
         struct Struct_020546c8_10* var12 = NULL;
         if (func_02054ef8(&var12, arg0->unknown_0_)) {
@@ -164,7 +164,7 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         }
     }
 
-    struct Struct_020546c8_5* var14 = (struct Struct_020546c8_5*)func_020550d8(arg0);
+    struct Struct_020546c8_5* var14 = (struct Struct_020546c8_5*)GetBeffLaunchKeys_020550d8(arg0);
     if (var14 != NULL) {
         for (int var15 = 0; var15 < 3; var15++) {
             if (var14->unknown_10_[var15] != 0) {
@@ -254,7 +254,7 @@ extern "C" ARM void func_020546c8(struct Struct_020546c8* arg0) {
         }
     }
 
-    struct Struct_020546c8_8* var31 = (struct Struct_020546c8_8*)func_02055168(arg0);
+    struct Struct_020546c8_8* var31 = (struct Struct_020546c8_8*)GetBeffSizeKeys_02055168(arg0);
     if (var31 != NULL) {
         for (int var32 = 0; var32 < 4; var32++) {
             if (var31->unknown_10_[var32] != 0) {

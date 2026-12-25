@@ -23,7 +23,7 @@ extern "C" void DisableButtonBarInput_ov031_02222e98();
 extern "C" void EnableButtonBarInput_ov031_02222e80();
 extern "C" void FreeCursorSprites_ov031_022238cc();
 extern "C" void func_ov031_0222f9ec();
-extern "C" void func_ov031_022308d4();
+extern "C" void UpdateConnectionSettingsCursor_ov031_022308d4();
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int);
 extern "C" void func_ov031_0223060c(int);
 extern "C" void func_ov031_022306d4();
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov031_0222f430() {
         func_ov031_0222f9ec();
         int var0 = FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 0x1d);
         if (var0 == 0) {
-            func_ov031_022308d4();
+            UpdateConnectionSettingsCursor_ov031_022308d4();
             return;
         }
         if (var0 < 0x10) {

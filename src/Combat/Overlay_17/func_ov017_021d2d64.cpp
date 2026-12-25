@@ -233,7 +233,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                             func_ov017_02191ba0((char*)gameResources, memberIndex, result->amount_0_0_);
                             hasEffect = 0;
                         } else {
-                            func_02053fe4(partyMemberBase, result->amount_0_0_, 1);
+                            RevivePartyMemberFromCoffin_02053fe4(partyMemberBase, result->amount_0_0_, 1);
                             if (partyMemberBase->baseStats_->primaryStats.maxHP < result->amount_0_0_) {
                                 result->amount_0_0_ = partyMemberBase->baseStats_->primaryStats.maxHP;
                             }

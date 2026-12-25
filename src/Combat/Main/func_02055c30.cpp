@@ -2,10 +2,10 @@
 #include "NitroSDK/Memory/SignedAllocator.h"
 
 struct Struct_020546c8;
-extern "C" void* func_020550c0(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffSpawnConfig_020550c0(struct Struct_020546c8* beffResource);
 
 struct Struct_020557a4;
-extern "C" float func_020578e8(Struct_020557a4* arg0, Struct_020557a4* arg1);
+extern "C" float GetBeffKeyValueStep_020578e8(Struct_020557a4* node, Struct_020557a4* nextNode);
 
 struct Struct_02055c30 {
     char unknown_0_[4];
@@ -19,7 +19,7 @@ struct Struct_02055c30 {
 
 // USA: func_02055c30
 extern "C" ARM void func_02055c30(struct Struct_02055c30* arg0) {
-    void* var0 = func_020550c0((struct Struct_020546c8*)arg0->unknown_30_);
+    void* var0 = GetBeffSpawnConfig_020550c0((struct Struct_020546c8*)arg0->unknown_30_);
     if (*(unsigned char*)((char*)var0 + 4) <= 1) return;
     if (*(unsigned char*)((char*)var0 + 4) <= arg0->unknown_a0_) return;
 
@@ -34,5 +34,5 @@ extern "C" ARM void func_02055c30(struct Struct_02055c30* arg0) {
     }
     SignedAllocatorHeader* var2 = ((SignedAllocatorList*)((char*)arg0->unknown_30_ + 0x74))->GetNthElement(arg0->unknown_a0_);
     if (var2 == NULL) return;
-    arg0->unknown_9c_ = func_020578e8((Struct_020557a4*)var1, (Struct_020557a4*)var2);
+    arg0->unknown_9c_ = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var1, (Struct_020557a4*)var2);
 }

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" unsigned char* func_ov031_02203fdc(void* arg0, int arg1, int* arg2);
-extern "C" ARM void* func_ov031_02204168(int arg0, unsigned int arg1, void* arg2, unsigned int arg3);
-extern "C" int func_ov031_02203a84(int arg0, int arg1);
+extern "C" unsigned char* WriteDHCPMessageStart_ov031_02203fdc(void* message, int messageType, int* outTransactionId);
+extern "C" ARM void* PadMessageToLength_ov031_02204168(int fillValue, unsigned int minimumLength, void* messageEnd, unsigned int messageLength);
+extern "C" int SendConnectionData_ov031_02203a84(int bytes, int length);
 
 extern unsigned char data_ov031_0224ced6[];
 
@@ -18,7 +18,7 @@ extern Struct_ov031_0224c980_14 gIPStack_ov031_0224c980;
 extern "C" ARM int func_ov031_02204260(int arg0) {
     int var0;
     unsigned char* var1 = data_ov031_0224ced6;
-    unsigned char* var2 = func_ov031_02203fdc(var1, 3, &var0);
+    unsigned char* var2 = WriteDHCPMessageStart_ov031_02203fdc(var1, 3, &var0);
     if (arg0 == 0) {
         var2[0] = 0x32;
         var2[1] = 4;
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov031_02204260(int arg0) {
         var2 += 0xc;
     }
     var2[0] = 0xff;
-    unsigned char* var3 = (unsigned char*)func_ov031_02204168(0, 0x12c, var2 + 1, (unsigned int)((var2 + 1) - var1));
-    func_ov031_02203a84((int)var1, (int)(var3 - var1));
+    unsigned char* var3 = (unsigned char*)PadMessageToLength_ov031_02204168(0, 0x12c, var2 + 1, (unsigned int)((var2 + 1) - var1));
+    SendConnectionData_ov031_02203a84((int)var1, (int)(var3 - var1));
     return var0;
 }

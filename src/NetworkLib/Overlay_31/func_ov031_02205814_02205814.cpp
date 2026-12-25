@@ -18,17 +18,17 @@ struct Struct_ov031_02205814 {
     unsigned short unknown_12_;
     unsigned int unknown_14_;
 };
-extern "C" void* func_ov031_02205134(void*, void*, int);
-extern "C" int func_ov031_0220527c(Struct_ov031_0220527c*, void*);
+extern "C" void* CreateSocketCommand_ov031_02205134(void*, void*, int);
+extern "C" int SendCommandToReceiveWorker_ov031_0220527c(Struct_ov031_0220527c*, void*);
 extern "C" int func_ov031_0220586c(void*);
 
 // USA: func_ov031_02205814
 extern "C" ARM int func_ov031_02205814(Struct_ov031_02205814_2* arg0) {
-    Struct_ov031_02205814* var0 = (Struct_ov031_02205814*)func_ov031_02205134((void*)func_ov031_0220586c, arg0, arg0->unknown_72_);
+    Struct_ov031_02205814* var0 = (Struct_ov031_02205814*)CreateSocketCommand_ov031_02205134((void*)func_ov031_0220586c, arg0, arg0->unknown_72_);
     if (!var0) return -33;
     var0->unknown_10_ = arg0->unknown_74_;
     var0->unknown_12_ = arg0->unknown_76_;
     var0->unknown_14_ = arg0->unknown_78_;
     arg0->unknown_70_ |= 2;
-    return func_ov031_0220527c((Struct_ov031_0220527c*)arg0, var0);
+    return SendCommandToReceiveWorker_ov031_0220527c((Struct_ov031_0220527c*)arg0, var0);
 }

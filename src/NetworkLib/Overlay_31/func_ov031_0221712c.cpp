@@ -19,21 +19,21 @@ extern int gErrorNumber_020f3390;
 extern char gDateHeader_ov031_02249bf4[], gHTTPResultKey_ov031_02249bfc[], gReturnCodeKey_ov031_02249c08[];
 extern char gTokenKey_ov031_02249c14[], gLocatorKey_ov031_02249c1c[], gChallengeKey_ov031_02249c24[];
 extern char gDateTimeKey_ov031_02249c30[], gSetCookieHeader_ov031_02249c3c[];
-extern "C" char* func_ov031_02218e2c(void*, const char*);
+extern "C" char* FindHTTPResponseValue_ov031_02218e2c(void*, const char*);
 extern "C" void func_ov031_0221a218(void);
 extern "C" int ParseDecimal_02005a94(const char*);
 extern "C" int func_020059cc(const char*, char**, int);
-extern "C" int func_ov031_02218e84(void*, int, char*, int);
+extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void*, int, char*, int);
 extern "C" int func_ov031_02218ed8(void*, void*, char*, int);
 
 // USA: func_ov031_0221712c
 extern "C" ARM int func_ov031_0221712c() {
     char* var0 = NULL;
-    var0 = func_ov031_02218e2c(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, gDateHeader_ov031_02249bf4);
+    var0 = FindHTTPResponseValue_ov031_02218e2c(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, gDateHeader_ov031_02249bf4);
     if (var0 != NULL) func_ov031_0221a218();
     var0 = NULL;
     gErrorNumber_020f3390 = 0;
-    int var1 = ParseDecimal_02005a94(func_ov031_02218e2c(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, gHTTPResultKey_ov031_02249bfc));
+    int var1 = ParseDecimal_02005a94(FindHTTPResponseValue_ov031_02218e2c(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, gHTTPResultKey_ov031_02249bfc));
     if (gErrorNumber_020f3390 == 0x22) {
         gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1008_ = 0x4e85;
         return 12;
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov031_0221712c() {
         gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1008_ = var1 + 23000;
         return 18;
     }
-    if (func_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gReturnCodeKey_ov031_02249c08,
+    if (DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gReturnCodeKey_ov031_02249c08,
                                   gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_100c_, 4) <= 0) {
         gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1008_ = 0x4e85;
         return 14;
@@ -60,13 +60,13 @@ extern "C" ARM int func_ov031_0221712c() {
     gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_117f_[0] = 0;
     gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1010_[0] = 0;
     gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1188_[0] = 0;
-    func_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gTokenKey_ov031_02249c14,
+    DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gTokenKey_ov031_02249c14,
                               gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1052_, 0x12d);
-    func_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gLocatorKey_ov031_02249c1c,
+    DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gLocatorKey_ov031_02249c1c,
                               gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_101f_, 0x33);
-    func_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gChallengeKey_ov031_02249c24,
+    DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gChallengeKey_ov031_02249c24,
                               gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_117f_, 9);
-    func_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gDateTimeKey_ov031_02249c30,
+    DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, (int)gDateTimeKey_ov031_02249c30,
                               gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1010_, 0xf);
     func_ov031_02218ed8(gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1314_, gSetCookieHeader_ov031_02249c3c,
                         gAccountRequest_ov031_0224e5e8.unknown_8_->unknown_1188_, 0x41);

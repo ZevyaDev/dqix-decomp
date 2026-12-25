@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 struct Struct_020e1568 { int oamSizeBits_0_, characterOffset_4_; unsigned char x_8_, y_9_, width_a_, height_b_; };
-struct Struct_020200c0_3 { int unknown_0_; short unknown_4_, unknown_6_, unknown_8_, unknown_a_; };
+struct Struct_020200c0_3 { int characterOffset_0_; short x_4_, y_6_, width_8_, height_a_; };
 struct Canvas_020200c0_4 { int pCharacterData_0_, pRects_4_; unsigned char rectCount_8_; };
 struct Struct_020e2018 { int unknown_0_; char unknown_4_[6]; unsigned char unknown_a_, unknown_b_; };
 struct Struct_020e2018_2 {
@@ -36,8 +36,8 @@ extern "C" ARM void func_020e2018(Struct_020e2018_3* arg0) {
     if (var3 <= var0->unknown_24_.height_b_) var0->unknown_24_.height_b_ = var3;
     Struct_020200c0_3 var4;
     func_02020520(&var4);
-    var4.unknown_8_ = var1->unknown_a_;
-    var4.unknown_a_ = var1->unknown_b_;
+    var4.width_8_ = var1->unknown_a_;
+    var4.height_a_ = var1->unknown_b_;
     Canvas_020200c0_4 var5;
     InitCanvas_0205b20c(&var5);
     SetCanvasCharacterData_0205b220(&var5, arg0->unknown_0_ + (arg0->unknown_4_->unknown_30_ + arg0->unknown_4_->unknown_34_));

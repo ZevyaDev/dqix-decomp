@@ -1,11 +1,11 @@
 #include <globaldefs.h>
-extern "C" void func_0209953c(unsigned short arg0);
+extern "C" void RecordErrorCode_0209953c(unsigned short errorCode);
 // USA: func_0206ec64
 extern "C" void func_0206ec64(int arg0, int arg1, unsigned char* arg2, unsigned int arg3) {
     int var0 = arg1 % 2;
     int var1 = arg1 / 2;
     if (arg3 <= (unsigned int)var1) {
-        func_0209953c(0x3e7);
+        RecordErrorCode_0209953c(0x3e7);
         return;
     }
 

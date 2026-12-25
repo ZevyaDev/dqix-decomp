@@ -35,10 +35,10 @@ struct Struct_ov031_02230120_2 {
 };
 struct Struct_ov031_02230120 {
     unsigned char unknown_0_[0x18];
-    Struct_ov031_02230120_2* unknown_18_[7];
-    Struct_ov031_02230120_2* unknown_34_;
+    Struct_ov031_02230120_2* buttonOAMEntries_18_[7];
+    Struct_ov031_02230120_2* pSetupMethodOAMEntry_34_;
     unsigned char unknown_38_[0xc];
-    unsigned char unknown_44_;
+    unsigned char isScrollUpdatePending_44_;
 };
 struct Struct_ov031_02290ca0_14 {
     unsigned char unknown_0_[4];
@@ -59,38 +59,38 @@ static inline void inline_ov031_02230120_2(Struct_ov031_02230120_2* arg0, int ar
     arg0->unknown1_0_ = (arg0->unknown1_0_ & ~0x01ff00ff) | (arg2 & 0xff) | ((arg1 & 0x1ff) << 16);
 }
 
-// USA: func_ov031_02230120
-extern "C" ARM void func_ov031_02230120() {
-    int var0;
-    int var1;
-    int var2 = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 29);
-    int var3 = 52 - FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 29);
-    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_) {
-        if (var2 == 0) var0 = 38;
-        else var0 = 256;
-        inline_ov031_02230120_2(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_34_, var0, var3);
+// USA: PlaceConnectionSettingsRowSprites_ov031_02230120
+extern "C" ARM void PlaceConnectionSettingsRowSprites_ov031_02230120() {
+    int x;
+    int previousY;
+    int topRow = FastIntDivide(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 29);
+    int topRowY = 52 - FastIntModulus(gConnectionSettingsPage_ov031_02290ca0.scrollY_4_, 29);
+    if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pSetupMethodOAMEntry_34_) {
+        if (topRow == 0) x = 38;
+        else x = 256;
+        inline_ov031_02230120_2(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pSetupMethodOAMEntry_34_, x, topRowY);
     }
-    int var4 = var3;
-    int var5 = 0;
+    int rowY = topRowY;
+    int i = 0;
     do {
-        Struct_ov031_02230120_2* var6 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[var5];
-        inline_ov031_02230120(var6, (unsigned long*)&var0, (unsigned long*)&var1);
-        inline_ov031_02230120_2(var6, var0, var4);
-        var4 += 29;
-    } while (++var5 < 5);
-    if (var2 <= 2) {
-        Struct_ov031_02230120_2* var7 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[5];
-        inline_ov031_02230120(var7, (unsigned long*)&var0, (unsigned long*)&var1);
-        inline_ov031_02230120_2(var7, var0, var3 + (2 - var2) * 29);
+        Struct_ov031_02230120_2* rowButtonEntry = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->buttonOAMEntries_18_[i];
+        inline_ov031_02230120(rowButtonEntry, (unsigned long*)&x, (unsigned long*)&previousY);
+        inline_ov031_02230120_2(rowButtonEntry, x, rowY);
+        rowY += 29;
+    } while (++i < 5);
+    if (topRow <= 2) {
+        Struct_ov031_02230120_2* autoIPButtonEntry = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->buttonOAMEntries_18_[5];
+        inline_ov031_02230120(autoIPButtonEntry, (unsigned long*)&x, (unsigned long*)&previousY);
+        inline_ov031_02230120_2(autoIPButtonEntry, x, topRowY + (2 - topRow) * 29);
     } else {
-        inline_ov031_02230120_2(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[5], 256, 0);
+        inline_ov031_02230120_2(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->buttonOAMEntries_18_[5], 256, 0);
     }
-    if (var2 >= 2 && var2 <= 6) {
-        Struct_ov031_02230120_2* var8 = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[6];
-        inline_ov031_02230120(var8, (unsigned long*)&var0, (unsigned long*)&var1);
-        inline_ov031_02230120_2(var8, var0, var3 + (6 - var2) * 29);
+    if (topRow >= 2 && topRow <= 6) {
+        Struct_ov031_02230120_2* autoDNSButtonEntry = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->buttonOAMEntries_18_[6];
+        inline_ov031_02230120(autoDNSButtonEntry, (unsigned long*)&x, (unsigned long*)&previousY);
+        inline_ov031_02230120_2(autoDNSButtonEntry, x, topRowY + (6 - topRow) * 29);
     } else {
-        inline_ov031_02230120_2(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_18_[6], 256, 0);
+        inline_ov031_02230120_2(gConnectionSettingsPage_ov031_02290ca0.pWork_8_->buttonOAMEntries_18_[6], 256, 0);
     }
-    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_44_ = 1;
+    gConnectionSettingsPage_ov031_02290ca0.pWork_8_->isScrollUpdatePending_44_ = 1;
 }

@@ -34,8 +34,8 @@ extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" BattleAction_ov000_0215440c* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(ActionTarget_ov000_021600f8*);
-extern "C" void func_ov025_021ed380(void*, unsigned short, short, int, int, int, int);
-extern "C" void func_ov025_021ead5c(Struct_ov025_021ea604_3*, int);
+extern "C" void QueueBattleMessage_ov025_021ed380(void*, unsigned short, short, int, int, int, int);
+extern "C" void QueueDefeatMessages_ov025_021ead5c(Struct_ov025_021ea604_3*, int);
 extern unsigned int data_ov025_021ef9a4;
 
 inline int inline_ov025_021dfce0_2(int arg0) { return arg0 >= 0 && arg0 <= 3; }
@@ -73,9 +73,9 @@ extern "C" ARM void func_ov025_021ea958(Struct_ov025_021ea604_3* arg0, int arg1,
     if ((var8 == 0xf1 || var8 == 0xf2) && var0->messageCombatantIndex_6_ != arg3) return;
     int var9 = 0;
     if (var4) var9 = 5;
-    func_ov025_021ed380(arg0->unknown_5e8_, var8, arg3, var9, 0, -1, 0);
+    QueueBattleMessage_ov025_021ed380(arg0->unknown_5e8_, var8, arg3, var9, 0, -1, 0);
     arg0->unknown_5cc_ = 1;
-    if (arg2) func_ov025_021ead5c(arg0, arg1);
+    if (arg2) QueueDefeatMessages_ov025_021ead5c(arg0, arg1);
     if (arg1) data_ov025_021ef9a4 |= 0x800;
     else data_ov025_021ef9a4 |= 0x4000;
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov015_0218bae8 { void* unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov015_0218bae8 { void* unknown_0_; int unknown_4_; int entryCount_8_; };
 extern "C" void* func_ov015_0218bae8(struct Struct_ov015_0218bae8* arg0, int arg1);
 
 struct Struct_ov015_02193160 {
@@ -8,18 +8,18 @@ struct Struct_ov015_02193160 {
     struct Struct_ov015_0218bae8 menuTables_3c_;
 };
 
-// USA: func_ov015_02193160
-extern "C" ARM void* func_ov015_02193160(struct Struct_ov015_02193160 *arg0, unsigned char arg1, int *arg2) {
-    int var0 = *arg2;
-    while (var0 < arg0->menuTables_3c_.unknown_8_) {
-        void *var1 = func_ov015_0218bae8(&arg0->menuTables_3c_, var0);
-        if (!var1)
+// USA: FindViewerMenuEntry_ov015_02193160
+extern "C" ARM void* FindViewerMenuEntry_ov015_02193160(struct Struct_ov015_02193160 *scene, unsigned char menuPage, int *entryIndex) {
+    int searchIndex = *entryIndex;
+    while (searchIndex < scene->menuTables_3c_.entryCount_8_) {
+        void *menuEntry = func_ov015_0218bae8(&scene->menuTables_3c_, searchIndex);
+        if (!menuEntry)
             goto notfound;
-        if (arg1 == *((unsigned char *)var1 + 0xa)) {
-            *arg2 = var0;
-            return var1;
+        if (menuPage == *((unsigned char *)menuEntry + 0xa)) {
+            *entryIndex = searchIndex;
+            return menuEntry;
         }
-        var0++;
+        searchIndex++;
     }
 notfound:
     return NULL;

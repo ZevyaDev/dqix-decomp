@@ -5,7 +5,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void GetLeaderGroupOfMember_020dc548(int memberIndex, signed char* outMembers, signed char* outCount);
 
 struct Struct_ov017_0218e674;
-extern "C" int func_ov017_021bd3a4(struct Struct_ov017_0218e674* arg0);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(struct Struct_ov017_0218e674* eventTask);
 struct Struct_02039df4;
 
 struct Struct_ov017_021bd4d0 {
@@ -43,13 +43,13 @@ extern "C" ARM void func_ov017_021bd4d0(struct Struct_ov017_021bd4d0* arg0, int 
                 var6 = 0;
             }
         }
-        if (func_ov017_021bd3a4((struct Struct_ov017_0218e674*)arg0)) {
+        if (IsEventTaskActive_ov017_021bd3a4((struct Struct_ov017_0218e674*)arg0)) {
             if (arg0->unknown_16_ == 0x2972 || arg0->unknown_101_ == 0) {
                 arg3 = 0;
             }
         }
         if (var6 != 0) {
-            if (arg3 == 0 || !func_ov017_021bd3a4((struct Struct_ov017_0218e674*)arg0)) {
+            if (arg3 == 0 || !IsEventTaskActive_ov017_021bd3a4((struct Struct_ov017_0218e674*)arg0)) {
                 GetLeaderGroupOfMember_020dc548((signed char)arg1, var3, &var4);
                 for (var5 = 0; var5 < var4; var5++) {
                     var2 = var0->GetPartyMemberByIndex(var3[var5]);

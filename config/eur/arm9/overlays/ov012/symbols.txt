@@ -1,4 +1,4 @@
-func_ov012_021842a0 kind:function(arm,size=0x8c) addr:0x021842a0
+SetProfileWindowPageNumber_ov012_021842a0 kind:function(arm,size=0x8c) addr:0x021842a0
 func_ov012_0218432c kind:function(arm,size=0x58) addr:0x0218432c
 func_ov012_02184384 kind:function(arm,size=0x50) addr:0x02184384
 func_ov012_021843d4 kind:function(arm,size=0x224) addr:0x021843d4
@@ -15,7 +15,7 @@ func_ov012_021859f4 kind:function(arm,size=0x30) addr:0x021859f4
 func_ov012_02185a24 kind:function(arm,size=0x94) addr:0x02185a24
 func_ov012_02185ab8 kind:function(arm,size=0x38) addr:0x02185ab8
 func_ov012_02185af0 kind:function(arm,size=0x100) addr:0x02185af0
-func_ov012_02185bf0 kind:function(arm,size=0x108) addr:0x02185bf0
+RebuildProfileWindowText_ov012_02185bf0 kind:function(arm,size=0x108) addr:0x02185bf0
 func_ov012_02185cf8 kind:function(arm,size=0x120) addr:0x02185cf8
 func_ov012_02185e18 kind:function(arm,size=0x90) addr:0x02185e18
 CopyProfileScript_ov012_02185ea8 kind:function(arm,size=0x5c) addr:0x02185ea8

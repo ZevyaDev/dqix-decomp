@@ -13,8 +13,8 @@ enum { Enum_ov003_02155618_486 = 0x1e6 };
 struct Struct_020676e0;
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" int IsCameraTurningEnabled_020a27c4(struct Struct_020676e0* camera);
-extern "C" int func_ov003_021550dc(void* arg0);
-extern "C" int func_ov003_02155208(void* arg0);
+extern "C" int IsAbbeyConfirmPressed_ov003_021550dc(void* abbey);
+extern "C" int IsAbbeyCancelPressed_ov003_02155208(void* abbey);
 
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -42,14 +42,14 @@ extern "C" ARM int UpdateAbbeyYesNoChoice_ov003_02155618(char* abbey) {
         isLPressed = (g_keyManager.TestKeysPressed(0x200) != 0) ? 1 : 0;
     }
 
-    if (func_ov003_021550dc(abbey) != 0 || isLPressed != 0) {
+    if (IsAbbeyConfirmPressed_ov003_021550dc(abbey) != 0 || isLPressed != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         answer = -1;
         if (*(short*)(abbey + Enum_ov003_02155618_490) == 6) {
             answer = 1;
         }
     } else {
-        if (func_ov003_02155208(abbey) != 0) {
+        if (IsAbbeyCancelPressed_ov003_02155208(abbey) != 0) {
             answer = -1;
         }
     }

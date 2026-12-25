@@ -83,7 +83,7 @@ struct Struct_ov014_02186bc8_3;
 
 extern "C" void func_ov014_02186df0(Struct_ov014_02186bc8_2*);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(MenuLayout_0207fc6c*, int);
-extern "C" short func_ov014_021874f8(Struct_ov014_02186bc8_3*);
+extern "C" short CountDefeatedMonsterListItems_ov014_021874f8(Struct_ov014_02186bc8_3*);
 extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 
 extern "C" {
@@ -117,7 +117,7 @@ extern "C" ARM bool func_ov014_02186bc8(Struct_ov014_02186bc8* arg0, int arg1)
             arg0->previousCursorTextId_178_ = *arg0->pCursorTextId_d0_;
             bool var0 = false;
             if (arg0->state_17a_ == 4)
-                var0 = func_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) > 16;
+                var0 = CountDefeatedMonsterListItems_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) > 16;
             arg0->cursorResult_160_ = UpdateMenuLayoutCursor_020800fc(arg0->pMenuLayout_c0_, arg0->pCursorTextId_d0_, arg0->previousCursorTextId_178_, arg0->unknown_158_, arg0->unknown_15a_, var0);
             arg0->pMenuLayout_c0_->cursorTextId_36_ = *arg0->pCursorTextId_d0_;
             if (arg0->cursorResult_160_ != 0)

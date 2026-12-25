@@ -5,7 +5,7 @@ extern char* gWardrobeCompletion_ov004_021707c0; // pointer to struct with field
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
-extern "C" void func_ov004_021536e0(void*, int, int);
+extern "C" void MoveMenuObjectToEmptyTextLabel_ov004_021536e0(void*, int, int);
 extern "C" int RedrawMenuWindow_ov023_021f809c(void*, void*);
 #if defined(jpn)
 extern "C" unsigned int func_ov023_021f6f10(void* arg0);
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov004_02154250(void* arg0) {
     var5->unknown_0_->unknown_e0_(var5, var0);
 
 #if !defined(jpn)
-    func_ov004_021536e0(arg0, 0x14, 0x19);
+    MoveMenuObjectToEmptyTextLabel_ov004_021536e0(arg0, 0x14, 0x19);
 #endif
 
     void* var6 = FindMenuObjectById_ov023_021f6880(var3, 0x10);

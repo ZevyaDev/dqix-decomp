@@ -46,7 +46,7 @@ struct MenuLayout_0207fc6c;
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(MenuLayout_0207fc6c*, int);
 extern "C" unsigned int GetLevel_0202053c(void*);
 struct MenuLayout_0207fdcc_2;
-extern "C" int func_020811d0(MenuLayout_0207fdcc_2*, int);
+extern "C" int IsMenuLayoutWindowOpen_020811d0(MenuLayout_0207fdcc_2*, int);
 extern "C" void func_ov003_02158334(Struct_ov003_02154af4_3*);
 extern "C" void UpdateKeyRepeat_02081f20(void*,unsigned int);
 extern "C" int UpdateMenuLayoutCursor_020800fc(Struct_ov003_02154af4_2*,short*,int,unsigned short,unsigned char,int);
@@ -90,7 +90,7 @@ extern "C" ARM int UpdateAbbeyMenu_ov003_02154af4(Struct_ov003_02154af4_3* abbey
     }
    }
   }
-  if(isMemberListRedrawNeeded) for(int j=0;j<3;j++) if(func_020811d0((MenuLayout_0207fdcc_2*)menuLayout, gMemberListWindowIds_ov003_0217f2a8[j])) { func_ov003_02158334(abbey);break; }
+  if(isMemberListRedrawNeeded) for(int j=0;j<3;j++) if(IsMenuLayoutWindowOpen_020811d0((MenuLayout_0207fdcc_2*)menuLayout, gMemberListWindowIds_ov003_0217f2a8[j])) { func_ov003_02158334(abbey);break; }
  }
  if(abbey->unknown_8_) {
   UpdateKeyRepeat_02081f20(abbey->keyRepeat_80_,ticks);

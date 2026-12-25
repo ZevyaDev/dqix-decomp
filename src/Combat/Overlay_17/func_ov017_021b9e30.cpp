@@ -22,9 +22,9 @@ struct FlagManager_0205faf4_13;
 extern "C" FlagManager_0205faf4_3* func_0205ec34(GameState*);
 extern "C" int func_0206e31c(int, int);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
-extern "C" int func_0206e260(Struct_0205faf4_4*, int);
+extern "C" int IsQuestMarkedCancelled_0206e260(Struct_0205faf4_4*, int);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13*, int);
-extern "C" int func_ov017_021b9bcc(int, const void*);
+extern "C" int SetTalkTextIfKeyMatches_ov017_021b9bcc(int, const void*);
 static inline int inline_ov017_021b9e30(FlagManager_0205faf4_3* arg0, int arg1, int arg2) {
     return GetQuestState_0206e120(arg0, arg1) == arg2;
 }
@@ -50,7 +50,7 @@ extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
         if (!inline_ov017_021b9e30(var0, var1, 2)) return 1;
         break;
     case 1:
-        if (!func_0206e260((Struct_0205faf4_4*)var0, var1)) return 1;
+        if (!IsQuestMarkedCancelled_0206e260((Struct_0205faf4_4*)var0, var1)) return 1;
         break;
     case 2:
         if (!inline_ov017_021b9e30(var0, var1, 3)) return 1;
@@ -73,6 +73,6 @@ extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
     int var4 = arg0->ToInt();
     const char* var5 = arg0[1].ToString();
     if (!var5) return 0;
-    if (func_ov017_021b9bcc(var4, var5)) gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ = var1;
+    if (SetTalkTextIfKeyMatches_ov017_021b9bcc(var4, var5)) gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ = var1;
     return 1;
 }

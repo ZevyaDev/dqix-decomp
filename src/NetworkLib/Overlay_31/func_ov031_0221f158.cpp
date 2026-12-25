@@ -6,13 +6,13 @@ struct Struct_ov031_0224f620_5 {
     int unknown_18_;
 };
 extern Struct_ov031_0224f620_5 gAOSSWirelessState_ov031_0224f620;
-extern "C" int func_ov031_0220d214();
+extern "C" int DisconnectFromAccessPoint_ov031_0220d214();
 
 // USA: func_ov031_0221f158
 extern "C" THUMB int func_ov031_0221f158() {
     int var0 = DisableIRQInterrupts();
     if (gAOSSWirelessState_ov031_0224f620.unknown_18_ == 7) {
-        if (func_ov031_0220d214() == 3) {
+        if (DisconnectFromAccessPoint_ov031_0220d214() == 3) {
             gAOSSWirelessState_ov031_0224f620.unknown_18_ = 4;
             SetIRQInterruptState(var0);
             return 1;

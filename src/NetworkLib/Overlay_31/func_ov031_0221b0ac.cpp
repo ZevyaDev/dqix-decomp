@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0221b780(int arg0, int arg1, int arg2);
-extern "C" int func_ov031_0221b7fc(int arg0, int arg1, int arg2, int arg3);
-extern "C" int func_ov031_0221b848(void);
+extern "C" int WriteNVRAM_ov031_0221b780(int nvramOffset, int size, int buffer);
+extern "C" int VerifyNVRAMBlock_ov031_0221b7fc(int expectedBytes, int nvramOffset, int size, int readbackBuffer);
+extern "C" int DisableNVRAMWrites_ov031_0221b848(void);
 extern "C" unsigned short func_020d1cc8(const unsigned short* arg0, const unsigned char* arg1, unsigned int arg2);
 
 struct Struct_ov031_0224e6a0_2 {
@@ -33,9 +33,9 @@ extern "C" ARM int func_ov031_0221b0ac(int arg0) {
 		int var4 = var2 + var1 * 0x100;
 		var0->unknown_0_[var1].unknown_fe_ = func_020d1cc8(var0->unknown_500_, var3->unknown_0_, 0xfe);
 		do {
-			func_ov031_0221b780(var4, 0x100, (int)var3);
-		} while (func_ov031_0221b7fc((int)var3, var4, 0x100, (int)var0->unknown_400_) == 0);
+			WriteNVRAM_ov031_0221b780(var4, 0x100, (int)var3);
+		} while (VerifyNVRAMBlock_ov031_0221b7fc((int)var3, var4, 0x100, (int)var0->unknown_400_) == 0);
 	}
 
-	return func_ov031_0221b848() != 0;
+	return DisableNVRAMWrites_ov031_0221b848() != 0;
 }

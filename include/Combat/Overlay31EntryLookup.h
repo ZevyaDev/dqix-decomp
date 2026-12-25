@@ -8,4 +8,4 @@ struct Struct_ov031_0220ec04 {
 };
 
 extern "C" Struct_ov031_0220ec04* func_ov031_0220ee50(int arg0);
-extern "C" const void* func_ov031_0220ec04(int arg0);
+extern "C" const void* GetFoundAccessPointDescription_ov031_0220ec04(int accessPointIndex);

@@ -27,8 +27,8 @@ extern "C" void func_020ae7d4(int arg0);
 extern "C" void func_020ae880(int arg0);
 extern "C" void func_020ae990(int arg0);
 extern "C" void func_020ae9f0(void);
-extern "C" void func_020ae694(int, int, unsigned short);
-extern "C" void func_020ae4ec(int arg0, int arg1);
+extern "C" void SetZoneBMDJEntryVisible_020ae694(int, int, unsigned short);
+extern "C" void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet);
 
 // USA: ApplyEventFlagsToMap_020ae53c
 extern "C" ARM void ApplyEventFlagsToMap_020ae53c(int isSendAllowed) {
@@ -48,9 +48,9 @@ extern "C" ARM void ApplyEventFlagsToMap_020ae53c(int isSendAllowed) {
     isSendAllowed = func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x385);
     if (*GetZone3D_02012fe4() == 0x1cea) {
         for (entryId = 0x4e; entryId <= 0x58; entryId++) {
-            func_020ae694((unsigned char)isSendAllowed, 0, entryId);
+            SetZoneBMDJEntryVisible_020ae694((unsigned char)isSendAllowed, 0, entryId);
         }
-        func_020ae4ec(0x47, isSendAllowed != 0);
+        SetAndSendEventFlag_020ae4ec(0x47, isSendAllowed != 0);
     }
     func_020aee04(0, func_0206dfb0((int)flagManager, flagManager + 0x8c, 0x386));
     *(int*)(gameResourcesBytes + Enum_020ae53c_17496) = 1;

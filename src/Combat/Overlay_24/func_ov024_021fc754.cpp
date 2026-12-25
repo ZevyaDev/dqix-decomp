@@ -18,7 +18,7 @@ extern "C" int IsSpellcastingBlocked_ov024_021dd010(Struct_ov024_021dced0_2*);
 extern "C" int HasFource_02088660(ModifiableCombatStats_02088660*);
 extern "C" int func_ov024_021fb430(Struct_ov024_021fa7ec_5*);
 extern "C" int func_ov024_021fb448(Struct_ov024_021fa7ec_6*);
-extern "C" int func_ov024_021eadfc(GameObject*);
+extern "C" int HasZeroMPCost_ov024_021eadfc(GameObject*);
 extern "C" int func_ov024_021fcac0(Struct_ov024_021fc754_5*);
 
 struct Struct_ov024_021fc754_6 {
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         var4.unknown_0_[16].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_18_ & 0x10) != 0;
         var4.unknown_0_[17].unknown_0_ = func_ov024_021fb430((Struct_ov024_021fa7ec_5*)var2);
         var4.unknown_0_[18].unknown_0_ = func_ov024_021fb448((Struct_ov024_021fa7ec_6*)var2);
-        var4.unknown_0_[19].unknown_0_ = func_ov024_021eadfc(var2);
+        var4.unknown_0_[19].unknown_0_ = HasZeroMPCost_ov024_021eadfc(var2);
         var4.unknown_0_[20].unknown_0_ = func_ov024_021fcac0((Struct_ov024_021fc754_5*)var2);
         var4.unknown_0_[21].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_18_ & 0x100) != 0;
         for (int var5 = 0; var5 < 22; var5++) {

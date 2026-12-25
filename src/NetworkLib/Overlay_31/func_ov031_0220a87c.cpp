@@ -14,7 +14,7 @@ struct Struct_ov031_0220a87c { unsigned char unknown_0_[0x8]; unsigned char unkn
 extern void* (*gIPStackAllocateFunction_ov031_0224c994)(unsigned int);
 extern void (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 extern "C" int func_ov031_0220963c(void* arg0, Struct_0200fd14_2* arg1);
-extern "C" unsigned int func_ov031_022037a8(const void* arg0, unsigned int arg1, const void* arg2, unsigned int arg3, Struct_ov031_0220a87c* arg4);
+extern "C" unsigned int SendTCPData_ov031_022037a8(const void* bytes, unsigned int length, const void* secondBytes, unsigned int secondLength, Struct_ov031_0220a87c* connection);
 
 static inline int inline_ov031_0220a87c(const unsigned char* arg0, unsigned int arg1, const unsigned char* arg2, unsigned int arg3, Struct_ov031_0220a87c* arg4, void* arg5) {
     int var0;
@@ -39,7 +39,7 @@ static inline int inline_ov031_0220a87c(const unsigned char* arg0, unsigned int 
         var5->unknown_3_ = var0 >> 8;
         var5->unknown_4_ = var0;
         unsigned int var6 = func_ov031_0220963c(arg5, var5);
-        if (func_ov031_022037a8(var5, var6, 0, 0, arg4) < var6) var0 = 0;
+        if (SendTCPData_ov031_022037a8(var5, var6, 0, 0, arg4) < var6) var0 = 0;
         gIPStackFreeFunction_ov031_0224c9c0(var5);
         var4 -= var0;
         var3 += var0;

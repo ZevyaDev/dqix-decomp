@@ -2,14 +2,14 @@
 #include "GameState/GameState.h"
 
 struct Struct_021fa76c;
-extern "C" int func_ov024_021fa76c(struct Struct_021fa76c* arg0);
-extern "C" int func_0208824c(unsigned char* arg0);
+extern "C" int IsAbleToAct_ov024_021fa76c(struct Struct_021fa76c* combatant);
+extern "C" int CanBeParalysed_0208824c(unsigned char* stats);
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
 extern "C" int HasEnemyTrait_ov000_02156068(void* battle, int combatantIndex, int kind, int traitType);
 extern "C" void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect);
 struct Struct_ov024_021fd1bc;
-extern "C" void func_ov024_021fe6b4(struct Struct_ov024_021fd1bc* arg0, int arg1);
+extern "C" void SetStatusTacticOption_ov024_021fe6b4(struct Struct_ov024_021fd1bc* tacticAI, int statusOption);
 
 struct Struct_ov024_021fd66c_2 { unsigned int unknown_0_0_ : 12; };
 struct Struct_ov024_021fd66c_3 { unsigned int unknown_0_0_ : 7; unsigned int unknown_0_7_ : 7; };
@@ -42,8 +42,8 @@ struct Struct_ov024_021fd66c {
 // USA: func_ov024_021fd66c
 extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
 	GameObject* var0 = arg0->unknown_668_;
-	if (!func_ov024_021fa76c((struct Struct_021fa76c*)var0)) return;
-	if (!func_0208824c((unsigned char*)var0->currentStats_)) return;
+	if (!IsAbleToAct_ov024_021fa76c((struct Struct_021fa76c*)var0)) return;
+	if (!CanBeParalysed_0208824c((unsigned char*)var0->currentStats_)) return;
 	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) return;
 	struct Struct_ov024_021fd66c_4* var1 = arg0->unknown_64c_;
 	float var2 = (float)var1->unknown_14_.unknown_0_7_;
@@ -62,6 +62,6 @@ extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
 		if (!HasEnemyTrait_ov000_02156068(arg0->unknown_0_, var0->obj3D_.unknown_4_, 9, 0)) return;
 	}
 	if (var4 > 100.0f) var4 = 100.0f;
-	func_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 1);
+	SetStatusTacticOption_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 1);
 	AppendStatusChanceEffect_ov024_021fd088(arg0, var4, 3);
 }

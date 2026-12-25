@@ -8,7 +8,7 @@
 
 extern "C" void func_020ca390(int a, void* b, unsigned int c);
 extern "C" void func_ov031_0221bfe8(void* arg0);
-extern "C" void* func_ov031_0221b8e4(void* arg0);
+extern "C" void* PackWifiCredentials_ov031_0221b8e4(void* credentials);
 
 struct Struct_ov031_0221bdb8 {
     unsigned char unknown_0_[0xe7];
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov031_0221bdb8(char* arg0) {
         var1[var2].unknown_e7_ = 0xff;
     }
     func_ov031_0221bfe8(var0);
-    void* var3 = func_ov031_0221b8e4(var0);
+    void* var3 = PackWifiCredentials_ov031_0221b8e4(var0);
     for (int var4 = 0; var4 < 2; var4++) {
         VectorizedInvertedMemcpy(var3, var1[var4].unknown_f0_, 0xe);
     }

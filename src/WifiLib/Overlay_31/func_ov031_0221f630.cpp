@@ -7,22 +7,22 @@ struct Struct_ov031_0224f670_2 {
     unsigned int unknown_2c_;
 };
 extern Struct_ov031_0224f670_2 gSimpleStartState_ov031_0224f670;
-extern "C" int func_ov031_0220cdd4(int, int, int);
-extern "C" int func_ov031_0220d214();
+extern "C" int StartOrStopAccessPointSearch_ov031_0220cdd4(int, int, int);
+extern "C" int DisconnectFromAccessPoint_ov031_0220d214();
 extern "C" void func_ov031_0221f324();
-extern "C" int func_ov031_0220cae0(int, void (*)());
+extern "C" int StartAccessPointWireless_ov031_0220cae0(int, void (*)());
 
 // USA: func_ov031_0221f630
 extern "C" THUMB int func_ov031_0221f630() {
     switch (gSimpleStartState_ov031_0224f670.unknown_2c_) {
     case 5:
-        if (func_ov031_0220cdd4(0, 0, 0) != 3) return 0;
+        if (StartOrStopAccessPointSearch_ov031_0220cdd4(0, 0, 0) != 3) return 0;
         break;
     case 7:
-        if (func_ov031_0220d214() != 3) return 0;
+        if (DisconnectFromAccessPoint_ov031_0220d214() != 3) return 0;
         break;
     case 1:
-        if (func_ov031_0220cae0(gSimpleStartState_ov031_0224f670.unknown_8_, func_ov031_0221f324) != 3) return 0;
+        if (StartAccessPointWireless_ov031_0220cae0(gSimpleStartState_ov031_0224f670.unknown_8_, func_ov031_0221f324) != 3) return 0;
         break;
     default:
     case 0:

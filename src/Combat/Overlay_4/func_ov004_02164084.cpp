@@ -105,7 +105,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" Struct_ov004_02164084* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
 extern "C" void func_ov023_021f65d4(void*, int, int);
-extern "C" void func_ov023_021f9d14(void*, void*);
+extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(void*, void*);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 extern "C" Struct_ov004_02162dd8* func_ov011_021845f8(void*, int);
 extern "C" void func_ov004_021634b8(void*, int, int);
@@ -113,7 +113,7 @@ extern "C" void SetMenuGridCell_ov023_021f9b30(MenuGrid_ov004_02153e20*, unsigne
 extern "C" void func_ov023_021f6600(void*, int, int);
 extern "C" int GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
 struct Struct_02011930;
-extern "C" int func_02011930(void*, Struct_02011930*, void*, void*);
+extern "C" int GetTreasureMapRequest_02011930(void*, Struct_02011930*, void*, void*);
 #if defined(jpn)
 #define data_ov004_02170584 data_ov004_02170e18
 extern char data_ov004_02170e18[];
@@ -217,7 +217,7 @@ extern "C" ARM int RefreshTreasureMapList_ov004_02164084(void* menu) {
                 var20->inline_ov004_02164084_47(4);
             }
         } else {
-            if (!func_02011930(gameState, 0, 0, 0)) continue;
+            if (!GetTreasureMapRequest_02011930(gameState, 0, 0, 0)) continue;
             if (!gTreasureMapScreen_ov004_02171010.pScreen_0_->maps_0_[mapIndex].GetInitialByteUnknownBit()) continue;
             nameLabel->inline_ov004_02164084_47(4);
             levelLabel->inline_ov004_02164084_47(4);
@@ -250,7 +250,7 @@ extern "C" ARM int RefreshTreasureMapList_ov004_02164084(void* menu) {
                 levelLabel->inline_ov004_02164084_47(4);
             }
         } else {
-            if (!func_02011930(gameState, 0, 0, 0)) continue;
+            if (!GetTreasureMapRequest_02011930(gameState, 0, 0, 0)) continue;
             if (!gTreasureMapScreen_ov004_02171010.pScreen_0_->maps_0_[mapIndex].GetInitialByteUnknownBit()) continue;
             nameLabel->inline_ov004_02164084_47(4);
             levelLabel->inline_ov004_02164084_47(4);
@@ -292,7 +292,7 @@ extern "C" ARM int RefreshTreasureMapList_ov004_02164084(void* menu) {
         Struct_ov004_02164084* emptyListObject = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x36);
         if (emptyListObject) emptyListObject->flags_c_ |= 8;
     }
-    func_ov023_021f9d14(grid, menu);
+    MoveMenuGridCursorToFilledCell_ov023_021f9d14(grid, menu);
     Struct_ov004_02164084* listWindow = FindMenuObjectById_ov023_021f6880(objectList, 0x14);
     if (!listWindow) return 0;
     if (func_ov023_021f6f10(listWindow) != 6) return 0;

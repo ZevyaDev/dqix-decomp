@@ -16,7 +16,7 @@ extern Struct_ov031_0224e5b4_8 gNetworkConnectionState_ov031_0224e5b4;
 extern "C" void func_ov031_02216698(void);
 extern "C" int func_ov031_02216360(void);
 extern "C" void func_ov031_022166b4(void);
-extern "C" int func_ov031_022130ac(void);
+extern "C" int CloseWifiConnection_ov031_022130ac(void);
 
 // USA: func_ov031_02212184
 extern "C" ARM int func_ov031_02212184(void) {
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov031_02212184(void) {
 		return 1;
 	}
 	var0->unknown_4_ = 5;
-	if (func_ov031_022130ac() == 0) return 0;
+	if (CloseWifiConnection_ov031_022130ac() == 0) return 0;
 	gNetworkConnectionState_ov031_0224e5b4.unknown_4_ = 0;
 	return 1;
 }

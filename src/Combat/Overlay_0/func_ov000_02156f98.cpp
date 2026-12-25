@@ -4,7 +4,7 @@
 
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
 extern "C" float GetCombatantEvasionChance_ov000_02156270(struct Random* battle, int combatantIndex);
-extern "C" int func_ov000_02156404(GameObject* arg0);
+extern "C" int HasRoughNTumble_ov000_02156404(GameObject* combatant);
 
 struct Struct_ov000_02156f98 {
     char unknown_0_[0x10];
@@ -25,7 +25,7 @@ extern "C" ARM int func_ov000_02156f98(struct Random* arg0, int arg1, struct Str
     if (var1 == 0) {
         return 0;
     }
-    if (func_ov000_02156404(var1)) {
+    if (HasRoughNTumble_ov000_02156404(var1)) {
         short var2 = *(short*)((char*)arg0 + 0x8e00 + 0x6e);
         return var2 < 0x32;
     }

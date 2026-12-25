@@ -10,7 +10,7 @@ enum { Enum_02019568_1052 = 0x41c };
 
 struct Struct_020177d4;
 struct Struct_02019568;
-extern "C" struct Struct_02019568* func_0201f2a4(struct Struct_020177d4* arg0, int arg1);
+extern "C" struct Struct_02019568* GetBMDJEntryRecord_0201f2a4(struct Struct_020177d4* entryTable, int entryIndex);
 
 struct BMDJEntry_02013380;
 extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, int bmdjId, int isVisible);
@@ -34,7 +34,7 @@ extern "C" ARM void func_02019568(void* arg0, int arg1) {
             var4 = var3 & 0xff;
         }
         for (int var5 = 0; var5 < *(int*)((char*)var2 + 0x14); var5++) {
-            struct Struct_02019568* var6 = func_0201f2a4((struct Struct_020177d4*)((char*)var2 + 4), var5);
+            struct Struct_02019568* var6 = GetBMDJEntryRecord_0201f2a4((struct Struct_020177d4*)((char*)var2 + 4), var5);
             struct Struct_02019568_2* var7 = (struct Struct_02019568_2*)((char*)(*(void**)((char*)var2 + 0x44)) + var5 * 0x70);
 
             if (var7->flags_2_ & 4) {

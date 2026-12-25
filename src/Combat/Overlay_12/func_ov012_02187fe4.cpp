@@ -4,7 +4,6 @@
 
 #if defined(jpn)
 #define R(j, u) (j)
-#define func_ov012_02185bf0 func_ov012_02186248
 #define func_ov012_0218943c func_ov012_02189d18
 #else
 #define R(j, u) (u)
@@ -89,7 +88,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2* 
 extern "C" void func_ov012_0218a054(Struct_ov012_02187fe4* arg0);
 extern "C" int func_ov023_021e63bc(Struct_ov012_02187fe4* arg0);
 extern "C" void func_ov023_021e61f4(Struct_ov012_02187fe4* arg0);
-extern "C" void func_ov012_02185bf0(Struct_ov012_02187fe4* arg0, unsigned char arg1, int arg2);
+extern "C" void RebuildProfileWindowText_ov012_02185bf0(Struct_ov012_02187fe4* profileMenu, unsigned char windowId, int hasCursorMark);
 extern "C" int IsTextWindowTouched_0205df38(void* windowManager, int windowId);
 extern "C" void func_ov023_021e6378(void* arg0, int arg1, int arg2, int arg3, unsigned char arg4);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -212,7 +211,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
 #endif
             isSelectionChanged = 1;
             isCancelAllowed = 0;
-            func_ov012_02185bf0(profileMenu, 9, 1);
+            RebuildProfileWindowText_ov012_02185bf0(profileMenu, 9, 1);
         }
         else if (IsTextWindowTouched_0205df38(profileMenu->windowManager_ac_, 7))
         {
@@ -224,7 +223,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
 #endif
             isSelectionChanged = 1;
             isCancelAllowed = 0;
-            func_ov012_02185bf0(profileMenu, 9, 1);
+            RebuildProfileWindowText_ov012_02185bf0(profileMenu, 9, 1);
         }
         else if (IsTextWindowTouched_0205df38(profileMenu->windowManager_ac_, 9))
         {
@@ -232,7 +231,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
         }
         if (isSelectionChanged)
         {
-            func_ov012_02185bf0(profileMenu, profileMenu->activeWindowId_1371_, 1);
+            RebuildProfileWindowText_ov012_02185bf0(profileMenu, profileMenu->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 2, 0);
         }
 
@@ -241,7 +240,7 @@ extern "C" ARM void UpdateProfileBirthDayWindow_ov012_02187fe4(Struct_ov012_0218
         {
             GameState* confirmGameState = GameState::GetInstance();
             Struct_ov012_02187fe4_2* profile = inline_ov012_02187fe4(confirmGameState);
-            func_ov012_02185bf0(profileMenu, profileMenu->activeWindowId_1371_, 1);
+            RebuildProfileWindowText_ov012_02185bf0(profileMenu, profileMenu->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             profile->birthYear_0_0_ = profileMenu->birthYear_13fc_;
             profile->birthMonth_1_4_ = profileMenu->birthMonth_13fe_;

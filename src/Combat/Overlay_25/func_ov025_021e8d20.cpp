@@ -35,7 +35,7 @@ extern int data_ov025_021efb88;
 #else
 #endif
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" short* func_ov025_021dafd0(char*, int);
+extern "C" short* FindPartyMemberPanel_ov025_021dafd0(char*, int);
 extern "C" void func_ov025_021ded50(void* arg0, void* arg1);
 
 extern int data_ov025_021ef990;
@@ -290,7 +290,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     Struct_ov000_0215b278* actorForItem = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
     void* battleUI = GetBattleUI_ov000_02160f08(battleScene);
     short* panel = 0;
-    if (actorForItem != 0) panel = func_ov025_021dafd0((char*)battleUI, actorForItem->combatantIndex_20_);
+    if (actorForItem != 0) panel = FindPartyMemberPanel_ov025_021dafd0((char*)battleUI, actorForItem->combatantIndex_20_);
     if (panel != 0) itemId = panel[0x2c / 2];
     if (action->unknown_4_ != 0) itemId = action->unknown_4_;
     if (itemId > 0) {

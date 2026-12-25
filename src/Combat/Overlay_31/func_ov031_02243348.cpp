@@ -32,7 +32,7 @@ extern "C" ARM int func_ov031_02243348(struct Struct_0201c3a4* arg0) {
     int var1 = 0;
     int var2 = 0;
     while (var2 < data_ov031_02291e04.unknown_0_) {
-        Struct_ov031_0220ec04_3* var3 = func_ov031_0220ec04(var2);
+        Struct_ov031_0220ec04_3* var3 = GetFoundAccessPointDescription_ov031_0220ec04(var2);
         if (strcmp((char*)var3->unknown_c_, (char*)var0) == 0) {
             memcpy(&data_ov031_02291e04.unknown_2c_[var1], var3, sizeof(*var3));
             var1++;

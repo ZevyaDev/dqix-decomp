@@ -34,7 +34,7 @@ struct Struct_020200c0 {
     char unknown_1d_[0x28 - 0x1d];
 };
 
-extern "C" void func_ov000_0216fe9c(struct Struct_020200c0* arg0);
+extern "C" void ResetPanelCommandState_ov000_0216fe9c(struct Struct_020200c0* commandState);
 
 struct Struct_ov000_0215ab88 {
     int unknown_0_;
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov000_0216ff28(struct Struct_ov000_0215ab88* arg0) {
     int var0;
     arg0->unknown_0_ = 0;
     arg0->unknown_4_ = 0;
-    func_ov000_0216fe9c(&arg0->unknown_8_);
+    ResetPanelCommandState_ov000_0216fe9c(&arg0->unknown_8_);
     arg0->unknown_87_ = 0;
     arg0->unknown_30_ = 0;
     arg0->unknown_38_ = 0;

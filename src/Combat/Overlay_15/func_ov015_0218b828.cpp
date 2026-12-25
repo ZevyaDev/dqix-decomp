@@ -7,8 +7,8 @@
 
 struct Struct_ov015_0218b828_3
 {
-    char* unknown_0_;
-    char* unknown_4_;
+    char* pLabel_0_;
+    char* pFileName_4_;
     unsigned short unknown_8_;
     unsigned char unknown_a_;
     unsigned char unknown_b_;
@@ -16,16 +16,16 @@ struct Struct_ov015_0218b828_3
 
 struct Struct_ov015_0218b828
 {
-    char* unknown_0_;
+    char* pFileName_0_;
     unsigned short unknown_4_;
     unsigned char unknown_6_;
-    Struct_ov015_0218b828* unknown_8_;
+    Struct_ov015_0218b828* pNext_8_;
 };
 
 struct Struct_ov015_0218b828_2
 {
-    char* unknown_0_;
-    Struct_ov015_0218b828* unknown_4_;
+    char* pName_0_;
+    Struct_ov015_0218b828* pFirstEntry_4_;
 };
 
 struct Struct_ov015_0218b810
@@ -33,7 +33,7 @@ struct Struct_ov015_0218b810
     Struct_ov015_0218b828_3* unknown_0_;
     Struct_ov015_0218b828_2* unknown_4_;
     int entryCount_8_;
-    int unknown_c_;
+    int presetCount_c_;
 };
 
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
@@ -41,51 +41,51 @@ extern "C" void func_ov015_0218b810(Struct_ov015_0218b810* arg0);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov015_0218b828
-extern "C" ARM void func_ov015_0218b828(Struct_ov015_0218b810* arg0)
+// USA: FreeViewerMenuTables_ov015_0218b828
+extern "C" ARM void FreeViewerMenuTables_ov015_0218b828(Struct_ov015_0218b810* menuTables)
 {
-    for (int var0 = 0; var0 < arg0->entryCount_8_; var0++)
+    for (int i = 0; i < menuTables->entryCount_8_; i++)
     {
-        if (arg0->unknown_0_[var0].unknown_0_ != NULL)
+        if (menuTables->unknown_0_[i].pLabel_0_ != NULL)
         {
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_0_[var0].unknown_0_);
-            arg0->unknown_0_[var0].unknown_0_ = NULL;
+            func_02012da4(&gMainHeap_02114e20, menuTables->unknown_0_[i].pLabel_0_);
+            menuTables->unknown_0_[i].pLabel_0_ = NULL;
         }
-        if (arg0->unknown_0_[var0].unknown_4_ != NULL)
+        if (menuTables->unknown_0_[i].pFileName_4_ != NULL)
         {
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_0_[var0].unknown_4_);
-            arg0->unknown_0_[var0].unknown_4_ = NULL;
+            func_02012da4(&gMainHeap_02114e20, menuTables->unknown_0_[i].pFileName_4_);
+            menuTables->unknown_0_[i].pFileName_4_ = NULL;
         }
     }
-    for (int var1 = 0; var1 < arg0->unknown_c_; var1++)
+    for (int i = 0; i < menuTables->presetCount_c_; i++)
     {
-        if (arg0->unknown_4_[var1].unknown_0_ != NULL)
+        if (menuTables->unknown_4_[i].pName_0_ != NULL)
         {
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_4_[var1].unknown_0_);
-            arg0->unknown_4_[var1].unknown_0_ = NULL;
+            func_02012da4(&gMainHeap_02114e20, menuTables->unknown_4_[i].pName_0_);
+            menuTables->unknown_4_[i].pName_0_ = NULL;
         }
-        Struct_ov015_0218b828* var2 = arg0->unknown_4_[var1].unknown_4_;
-        while (var2 != NULL)
+        Struct_ov015_0218b828* presetEntry = menuTables->unknown_4_[i].pFirstEntry_4_;
+        while (presetEntry != NULL)
         {
-            Struct_ov015_0218b828* var3 = var2->unknown_8_;
-            if (var2->unknown_0_ != NULL)
+            Struct_ov015_0218b828* nextPresetEntry = presetEntry->pNext_8_;
+            if (presetEntry->pFileName_0_ != NULL)
             {
-                func_02012da4(&gMainHeap_02114e20, var2->unknown_0_);
-                var2->unknown_0_ = NULL;
+                func_02012da4(&gMainHeap_02114e20, presetEntry->pFileName_0_);
+                presetEntry->pFileName_0_ = NULL;
             }
-            func_02012da4(&gMainHeap_02114e20, var2);
-            var2 = var3;
+            func_02012da4(&gMainHeap_02114e20, presetEntry);
+            presetEntry = nextPresetEntry;
         }
     }
-    if (arg0->unknown_0_ != NULL)
+    if (menuTables->unknown_0_ != NULL)
     {
-        func_02012da4(&gMainHeap_02114e20, arg0->unknown_0_);
-        arg0->unknown_0_ = NULL;
+        func_02012da4(&gMainHeap_02114e20, menuTables->unknown_0_);
+        menuTables->unknown_0_ = NULL;
     }
-    if (arg0->unknown_4_ != NULL)
+    if (menuTables->unknown_4_ != NULL)
     {
-        func_02012da4(&gMainHeap_02114e20, arg0->unknown_4_);
-        arg0->unknown_4_ = NULL;
+        func_02012da4(&gMainHeap_02114e20, menuTables->unknown_4_);
+        menuTables->unknown_4_ = NULL;
     }
-    func_ov015_0218b810(arg0);
+    func_ov015_0218b810(menuTables);
 }

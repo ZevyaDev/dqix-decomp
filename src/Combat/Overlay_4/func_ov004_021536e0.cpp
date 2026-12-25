@@ -15,14 +15,14 @@ extern "C" Struct_ov004_021536e0_2* FindMenuObjectById_ov023_021f6880(void* obje
 extern "C" int GetMenuTextLabelStringId_ov023_021f6378(void* menu, int id);
 extern "C" void* FindMenuObjectString_ov023_021f63ac(void* menu, int objectId, int stringId);
 
-// USA: func_ov004_021536e0
-extern "C" ARM void func_ov004_021536e0(void* arg0, int arg1, int arg2) {
-    Struct_ov004_021536e0_2* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg1);
-    if (!var0) return;
-    char* var1 = (char*)FindMenuObjectString_ov023_021f63ac(arg0, 4, GetMenuTextLabelStringId_ov023_021f6378(arg0, arg2));
-    if (var1 != 0 && *var1 != 0) return;
-    Struct_ov004_021536e0_2* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), arg2);
-    if (!var2) return;
-    const Struct_ov004_021536e0& var3 = var2->inline_ov004_021536e0_9();
-    var0->inline_ov004_021536e0_8(var3);
+// USA: MoveMenuObjectToEmptyTextLabel_ov004_021536e0
+extern "C" ARM void MoveMenuObjectToEmptyTextLabel_ov004_021536e0(void* menu, int objectId, int labelId) {
+    Struct_ov004_021536e0_2* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), objectId);
+    if (!object) return;
+    char* labelText = (char*)FindMenuObjectString_ov023_021f63ac(menu, 4, GetMenuTextLabelStringId_ov023_021f6378(menu, labelId));
+    if (labelText != 0 && *labelText != 0) return;
+    Struct_ov004_021536e0_2* label = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), labelId);
+    if (!label) return;
+    const Struct_ov004_021536e0& labelPosition = label->inline_ov004_021536e0_9();
+    object->inline_ov004_021536e0_8(labelPosition);
 }

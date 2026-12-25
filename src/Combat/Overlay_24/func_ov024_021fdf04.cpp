@@ -107,7 +107,7 @@ extern "C" int func_ov024_021fb478(Struct_ov024_021fa7ec_8*);
 extern "C" float func_020748d0(int arg0);
 extern "C" float func_020748a8(int arg0);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
-extern "C" int func_ov024_021e67b0(GameObject*);
+extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
 extern "C" float func_ov024_021f875c(Struct_ov024_021fdf04_5*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*, int);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 struct Struct_ov024_021da670_7;
@@ -119,7 +119,7 @@ extern "C" int IsConfused_ov024_021de25c(Struct_ov024_021de124*);
 struct Struct_ov024_021da670_8;
 extern "C" int IsInactive_ov024_021da9c8(Struct_ov024_021da670_8*);
 struct Struct_021fa76c;
-extern "C" int func_ov024_021fa76c(Struct_021fa76c*);
+extern "C" int IsAbleToAct_ov024_021fa76c(Struct_021fa76c*);
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 extern "C" void RankCandidateAction_ov024_021f9874(Struct_ov024_021fdf04_5*, ActionEffectList_ov024_021f6a1c*, int, int);
 
@@ -158,7 +158,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
         if (action->flags_10_ & 0x10) {
             if (enemy->pCurrentStats_138_->stance_21_ <= 3) {
                 chanceFactor = chanceFactor * GetStanceDamageMultiplier_02074938((signed char)enemy->pCurrentStats_138_->stance_21_);
-            } else if (func_ov024_021e67b0((GameObject*)enemy)) {
+            } else if (HasPincushion_ov024_021e67b0((GameObject*)enemy)) {
                 chanceFactor = chanceFactor * GetStanceDamageMultiplier_02074938(1);
             }
         }
@@ -272,7 +272,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
                 kind = 5;
             }
 
-            if (!isAbleTargetRequired || func_ov024_021fa76c((Struct_021fa76c*)enemy)) {
+            if (!isAbleTargetRequired || IsAbleToAct_ov024_021fa76c((Struct_021fa76c*)enemy)) {
                 if (chances[i] < minChance) isNeeded = 0;
                 if (isNeeded) {
                     effect.amount_0_ = action->amount_30_;

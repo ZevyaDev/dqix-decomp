@@ -128,7 +128,7 @@ void func_020972e0(Struct_020974b0* arg0, SafeAllocator* arg1, void* arg2, unsig
 int UpdateMenuLayoutLoad_0207f9f4(MenuLayout_0207f7f0* menuLayout);
 void func_020abf60(Struct_020974b0* arg0);
 void func_ov014_02187488(Struct_ov014_02186bc8* arg0);
-Struct_ov014_02184f78* func_020974b0(Struct_020974b0* arg0, int arg1, int, bool arg3, int, short* arg5);
+Struct_ov014_02184f78* FilterAndSortMonsterList_020974b0(Struct_020974b0* monsterList, int family, int, bool isSortedByName, int, short* outItemCount);
 }
 
 #if defined(jpn)
@@ -321,9 +321,9 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
         menuLayout->bgLayerCount_38_ = 2;
         SetMenuLayoutWindowArray_0207f7f0(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->pTextWindows_c8_, 4);
         defeatedMonsterList->pMenuLayout_c0_->windowBGIndex_3a_ = 0;
-        func_020974b0(&defeatedMonsterList->monsterList_a4_, -1, -1, false, 0, &defeatedMonsterList->totalMonsterCount_180_);
+        FilterAndSortMonsterList_020974b0(&defeatedMonsterList->monsterList_a4_, -1, -1, false, 0, &defeatedMonsterList->totalMonsterCount_180_);
         short listItemCount = 0;
-        defeatedMonsterList->pFirstListItem_b8_ = func_020974b0(&defeatedMonsterList->monsterList_a4_, defeatedMonsterList->family_17d_, -1, (defeatedMonsterList->flags_17e_ & 8) != 0, 0x10, &listItemCount);
+        defeatedMonsterList->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&defeatedMonsterList->monsterList_a4_, defeatedMonsterList->family_17d_, -1, (defeatedMonsterList->flags_17e_ & 8) != 0, 0x10, &listItemCount);
         defeatedMonsterList->pPageFirstItem_bc_ = defeatedMonsterList->pFirstListItem_b8_;
         defeatedMonsterList->state_17a_ = 1;
         defeatedMonsterList->stateStep_17b_ = 0;

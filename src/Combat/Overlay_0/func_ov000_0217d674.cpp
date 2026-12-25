@@ -40,7 +40,7 @@ struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 struct Struct_ov000_021735d0_3;
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
-extern "C" int func_ov000_0217c5f4(void*);
+extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void*);
 extern "C" int func_ov000_0218155c(void*);
 struct TextWindowManager_0205d81c;
 extern "C" void func_ov000_0217a9d0(int, int, int, TextWindowManager_0205d81c*);
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateBattleEquipmentMemberList_ov000_0217d674(Struct_ov000_
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 1);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 2);
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->unknown_188_, 0, 5);
-    } else if (func_ov000_0217c5f4(battleUI) != 0) {
+    } else if (IsBattleMenuCancelPressed_ov000_0217c5f4(battleUI) != 0) {
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)battleUI->unknown_188_, 0);
         battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 0;
         battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ - 1;

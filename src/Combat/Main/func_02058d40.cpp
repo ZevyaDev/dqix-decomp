@@ -8,7 +8,7 @@ extern "C" int rand(void);
 struct Struct_020546c8;
 extern "C" void* GetBeffParticleSettings_02055108(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleColorKeys_02055120(struct Struct_020546c8* beffResource);
-extern "C" void* func_020550d8(struct Struct_020546c8* arg0);
+extern "C" void* GetBeffLaunchKeys_020550d8(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleScaleKeys_02055138(struct Struct_020546c8* beffResource);
 extern "C" void* GetBeffParticleAngleKeys_02055150(struct Struct_020546c8* beffResource);
 
@@ -335,7 +335,7 @@ extern "C" ARM void InitBeffParticle_02058d40(struct Struct_02058d40_10* particl
         }
     }
 
-    struct Struct_02058d40_2* speedSettings = (struct Struct_02058d40_2*)func_020550d8(particle->pBeffResource_28_);
+    struct Struct_02058d40_2* speedSettings = (struct Struct_02058d40_2*)GetBeffLaunchKeys_020550d8(particle->pBeffResource_28_);
     unsigned char speedRandomPercent = speedSettings->speedRandomPercent_17_;
     int speedReduction = rand() % speedRandomPercent;
     float speedFactor = (float)(100 - speedReduction) * 0.01f;

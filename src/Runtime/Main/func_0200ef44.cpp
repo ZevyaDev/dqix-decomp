@@ -1,22 +1,22 @@
 #include <globaldefs.h>
 
-extern "C" void func_0200efb8();
+extern "C" void CallExceptionFailureHandler_0200efb8();
 
-// USA: func_0200ef44
-extern "C" ARM void func_0200ef44(unsigned char* arg0, unsigned int arg1,
-    unsigned int arg2, void (*arg3)(void*))
+// USA: DestroyArrayElements_0200ef44
+extern "C" ARM void DestroyArrayElements_0200ef44(unsigned char* elements, unsigned int elementCount,
+    unsigned int elementSize, void (*destructor)(void*))
 {
-    if (arg3) {
-        unsigned char* var0 = arg0 + arg1 * arg2;
+    if (destructor) {
+        unsigned char* element = elements + elementCount * elementSize;
         try {
-            if (arg1) {
+            if (elementCount) {
                 do {
-                    var0 -= arg2;
-                    arg3(var0);
-                } while (--arg1);
+                    element -= elementSize;
+                    destructor(element);
+                } while (--elementCount);
             }
         } catch (...) {
-            func_0200efb8();
+            CallExceptionFailureHandler_0200efb8();
         }
     }
 }

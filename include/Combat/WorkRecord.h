@@ -12,7 +12,7 @@ struct NPCPlacement_0206bf2c {
     unsigned char endStoryStep_8_;
     unsigned char endStorySubStep_9_;
     unsigned char timeOfDayCondition_a_0_ : 2;
-    unsigned char unknown_a_2_ : 1;
+    unsigned char hasFlagConditions_a_2_ : 1;
     unsigned char unknown_a_3_ : 3;
     unsigned char hasQuestAndStoryRange_a_6_ : 1;
     unsigned char unknown_a_7_ : 1;
@@ -41,11 +41,11 @@ struct NPCPlacement_0206bf2c {
     unsigned int unknown_60_;
     NPCPlacement_0206bf2c *pPrevious_64_;
     NPCPlacement_0206bf2c *pNext_68_;
-    NPCPlacement_0206bf2c *unknown_6c_;
-    NPCPlacement_0206bf2c *unknown_70_;
+    NPCPlacement_0206bf2c *pPreviousForNPC_6c_;
+    NPCPlacement_0206bf2c *pNextForNPC_70_;
 };
 
 extern "C" void InitNPCPlacement_0206bf2c(NPCPlacement_0206bf2c *placement);
-extern "C" void func_0206db48(void *arg0, NPCPlacement_0206bf2c *arg1);
+extern "C" void AddNPCPlacement_0206db48(void *placementList, NPCPlacement_0206bf2c *placement);
 
 #endif

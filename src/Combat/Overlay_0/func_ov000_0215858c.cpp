@@ -62,7 +62,7 @@ extern "C" void* GetNextActionResult_ov000_0215e958(struct Random* battle);
 extern "C" void AddCombatantMessageResult_ov000_021584e8(struct Random* battle, void* result, GameObject* combatant, int actor, int messageId, int flagIndex);
 
 extern "C" void ClearInactive_020884f8(unsigned char* stats);
-extern "C" int func_ov000_02155154(GameObject* arg0);
+extern "C" int IsEnraged_ov000_02155154(GameObject* combatant);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject* combatant);
 extern "C" void ClearRage_02088e64(unsigned char* stats);
@@ -121,7 +121,7 @@ extern "C" int HasEvasionBuff_ov000_021563ec(GameObject* combatant);
 extern "C" void ClearEvasionBuff_02087ff0(void* stats);
 extern "C" int HasZeroMPCost_ov000_02153a8c(GameObject* combatant);
 extern "C" void func_020890f4(unsigned char* arg0);
-extern "C" int func_ov000_02156404(GameObject* arg0);
+extern "C" int HasRoughNTumble_ov000_02156404(GameObject* combatant);
 extern "C" void func_02089144(unsigned char* arg0);
 extern "C" int HasTwocusPocus_ov000_021599dc(GameObject* combatant);
 extern "C" void ClearTwocusPocus_02088d9c(unsigned char* stats);
@@ -144,7 +144,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         ClearInactive_020884f8((unsigned char*)combatant->currentStats_);
         AILMENTS(combatant)->unknown_3c_ |= 0x40;
     }
-    if (func_ov000_02155154(combatant) != 0) {
+    if (IsEnraged_ov000_02155154(combatant) != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;
@@ -526,7 +526,7 @@ extern "C" ARM void UpdateCombatantEffectWearOff_ov000_0215858c(struct Random* b
         }
     }
 
-    if (func_ov000_02156404(combatant) != 0 && stats->unknown_9c_ != 0) {
+    if (HasRoughNTumble_ov000_02156404(combatant) != 0 && stats->unknown_9c_ != 0) {
         void* result = GetNextActionResult_ov000_0215e958(battle);
         if (result == 0) {
             return;

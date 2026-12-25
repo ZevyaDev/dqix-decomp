@@ -11,7 +11,7 @@ enum { Enum_ov003_02160678_808 = 0x328 };
 #endif
 
 struct MenuLayout_0207fdcc_2;
-extern "C" int func_020811d0(struct MenuLayout_0207fdcc_2* arg0, int arg1);
+extern "C" int IsMenuLayoutWindowOpen_020811d0(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" void GetMenuLayoutTextPosition_020809c4(void* menuLayout, int windowId, int textId, short* outX, short* outY);
 extern "C" void func_ov003_021604f4(char* arg0, int arg1, int arg2, short arg3, unsigned char arg4);
 
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov003_02160678(struct Struct_ov003_02160678* arg0) {
     long var1 = 0;
     int var2 = 0;
     while (gMemberListWindowIds_ov003_0217f41a[var1] >= 0) {
-        if (func_020811d0(var0, gMemberListWindowIds_ov003_0217f41a[var1])) {
+        if (IsMenuLayoutWindowOpen_020811d0(var0, gMemberListWindowIds_ov003_0217f41a[var1])) {
             var2 = 1;
             break;
         }

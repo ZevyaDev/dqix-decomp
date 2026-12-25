@@ -92,7 +92,7 @@ extern "C" void ClearMenuLayoutWindowHighlights_020804fc(void*, int);
 
 extern "C" {
 Struct_ov014_02184f78* func_ov014_021873a0(Struct_ov014_02186bc8* arg0);
-Struct_ov014_02184f78* func_020974b0(Struct_020974b0* arg0, int arg1, int, bool arg3, int, short* arg5);
+Struct_ov014_02184f78* FilterAndSortMonsterList_020974b0(Struct_020974b0* monsterList, int family, int, bool isSortedByName, int, short* outItemCount);
 void func_ov014_02187228(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1);
 void func_ov014_0218854c(Struct_ov014_02186bc8* arg0);
 void func_ov014_021885bc(Struct_ov014_02186bc8* arg0);
@@ -147,7 +147,7 @@ extern "C" ARM bool func_ov014_02187074(Struct_ov014_02186bc8* arg0)
         else
             arg0->flags_17e_ |= 8;
         short var11 = 0;
-        arg0->pFirstListItem_b8_ = func_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var11);
+        arg0->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var11);
         func_ov014_02187228(arg0, var10);
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
         ClearMenuLayoutWindowHighlights_020804fc(arg0->pMenuLayout_c0_, 5);

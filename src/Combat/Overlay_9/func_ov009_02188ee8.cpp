@@ -27,15 +27,15 @@ extern "C" void SetMenuCursorIndex_0205bb04(KeyMenuCursor_ov009_02188c2c*, int);
 extern "C" int UpdateKeyMenuCursor_0205bf58(KeyMenuCursor_ov009_02188c2c*, unsigned int);
 extern "C" void ConfigureStepCursor_ov009_02188c2c(CompanionCreationMenu_ov009_021842a0*);
 extern "C" void SetCursorRectToItem_ov009_02188e70(CompanionCreationMenu_ov009_021842a0*, int);
-extern "C" void func_ov009_02188944(CompanionCreationMenu_ov009_021842a0*, int);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationMenu_ov009_021842a0*, int);
 extern "C" int func_ov009_02188b14(CompanionCreationMenu_ov009_021842a0*, int, int);
 
 struct Struct_ov009_02187b34 {
-    short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    short equippedItems_0_[10];
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_, widthScale_18_, heightScale_1a_;
 };
@@ -216,18 +216,18 @@ extern "C" ARM int func_ov009_02188ee8(CompanionCreationMenu_ov009_021842a0* arg
     }
     if (arg0->flags_d9c_ & 0x10) {
         if (arg0->step_c58_ != 8 || !var4) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 2, 0);
-        func_ov009_02188944(arg0, var1);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, var1);
         if (arg0->step_c58_ == 1) {
             Struct_ov009_02187b34* var11 = &((Struct_ov005_0215840c_2*)arg0->pMemberData_d88_)->appearance_488_;
             arg0->flags_d9c_ |= 0x60000;
             unsigned char var12 = inline_ov009_02188ee8(arg0);
-            var11->unknown_14_1_ = var12;
+            var11->skinColor_14_1_ = var12;
             unsigned char var13 = inline_ov009_02188ee8_2(arg0);
-            var11->unknown_14_4_ = var13;
+            var11->eyeColor_14_4_ = var13;
             unsigned char var14 = inline_ov009_02188ee8_3(arg0);
-            var11->unknown_15_0_ = var14;
-            var11->unknown_0_[2] = func_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
-            var11->unknown_0_[3] = func_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
+            var11->hairColor_15_0_ = var14;
+            var11->equippedItems_0_[2] = func_ov009_02188b14(arg0, 5, arg0->faces_da6_[arg0->gender_da3_]) + 0x233c;
+            var11->equippedItems_0_[3] = func_ov009_02188b14(arg0, 3, arg0->hairstyles_dac_[arg0->gender_da3_]) + 0x2328;
         }
         if (!var4) SetCursorRectToItem_ov009_02188e70(arg0, var1);
         arg0->flags_d9c_ |= 0x6100;
@@ -272,11 +272,11 @@ struct Struct_ov009_02188ee8 {
 };
 struct Struct_ov009_02188ee8_2 { void* unknown_0_; char unknown_4_[0x14]; int unknown_18_; unsigned short unknown_1c_; };
 struct Struct_ov009_02187b34 {
-    short unknown_0_[10];
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    short equippedItems_0_[10];
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_, widthScale_18_, heightScale_1a_;
 };
@@ -308,7 +308,7 @@ extern "C" void SetMenuCursorIndex_0205bb04(Struct_ov009_02188ee8*, int);
 extern "C" int UpdateKeyMenuCursor_0205bf58(Struct_ov009_02188ee8*, unsigned int);
 extern "C" void ConfigureStepCursor_ov009_02188c2c(Struct_ov009_021842a0_2*);
 extern "C" void SetCursorRectToItem_ov009_02188e70(Struct_ov009_021842a0_2*, int);
-extern "C" void func_ov009_02188944(Struct_ov009_021842a0_2*, int);
+extern "C" void ApplyCompanionCreationPick_ov009_02188944(Struct_ov009_021842a0_2*, int);
 extern "C" int func_ov009_02188b14(Struct_ov009_021842a0_2*, int, int);
 
 #define RESET_NAVIGATION(columns, rows, total, selected) \
@@ -453,18 +453,18 @@ extern "C" ARM int func_ov009_02188ee8(Struct_ov009_021842a0_2* arg0) {
     }
     if (arg0->flags_d9c_ & 0x10) {
         if (arg0->step_c58_ != 8 || !var19) PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 2, 0);
-        func_ov009_02188944(arg0, var16);
+        ApplyCompanionCreationPick_ov009_02188944(arg0, var16);
         if (arg0->step_c58_ == 1) {
             Struct_ov009_02187b34* var45 = &arg0->pMemberData_d88_->appearance_488_;
             arg0->flags_d9c_ |= 0x60000;
             unsigned char var46 = inline_ov009_02188ee8(arg0);
-            var45->unknown_14_1_ = var46;
+            var45->skinColor_14_1_ = var46;
             unsigned char var47 = inline_ov009_02188ee8_2(arg0);
-            var45->unknown_14_4_ = var47;
+            var45->eyeColor_14_4_ = var47;
             unsigned char var48 = inline_ov009_02188ee8_3(arg0);
-            var45->unknown_15_0_ = var48;
-            var45->unknown_0_[2] = func_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->gender_da3_]) + 0x233c;
-            var45->unknown_0_[3] = func_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->gender_da3_]) + 0x2328;
+            var45->hairColor_15_0_ = var48;
+            var45->equippedItems_0_[2] = func_ov009_02188b14(arg0, 5, arg0->unknown_da6_[arg0->gender_da3_]) + 0x233c;
+            var45->equippedItems_0_[3] = func_ov009_02188b14(arg0, 3, arg0->unknown_dac_[arg0->gender_da3_]) + 0x2328;
         }
         if (!var19) SetCursorRectToItem_ov009_02188e70(arg0, var16);
         arg0->flags_d9c_ |= 0x6100;

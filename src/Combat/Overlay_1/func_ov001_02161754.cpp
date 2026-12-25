@@ -15,7 +15,7 @@ extern const char gNPCSpriteFileNameFormat_ov001_021657d4[];
 struct NPCSpriteCache_0204027c_2;
 extern "C" int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2* spriteCache, const char* name);
 struct Struct_0204039c;
-extern "C" void func_0204039c(struct Struct_0204039c* arg0, int arg1);
+extern "C" void ReleaseNPCSpriteSlot_0204039c(struct Struct_0204039c* spriteCache, int spriteSlotIndex);
 
 struct Struct_0203d028_10;
 extern "C" void func_0204128c(struct Struct_0203d028_10* arg0);
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov001_02161754(void* arg0) {
         sprintf(var6, gNPCSpriteFileNameFormat_ov001_021657d4, var4 + 4);
 #endif
         int var7 = FindNPCSpriteSlotByName_02040404(var5, var6);
-        func_0204039c((struct Struct_0204039c*)var5, var7);
+        ReleaseNPCSpriteSlot_0204039c((struct Struct_0204039c*)var5, var7);
     } else {
         if (var3->pModelObject_18_ != 0) {
             ((Object3D*)((unsigned char*)var3->pModelObject_18_))->Destroy();

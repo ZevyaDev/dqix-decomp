@@ -90,10 +90,10 @@ struct Struct_ov031_0220871c_2 {
 };
 extern "C" void InitSHA1Hash_ov031_0220b8a0(unsigned int*);
 extern "C" void UpdateSHA1Hash_ov031_0220b8f4(void*, const void*, unsigned int);
-extern "C" void func_ov031_0220b9ac(void*, void*);
-extern "C" void func_ov031_0220afe0(void*);
-extern "C" void func_ov031_0220b028(void*, const void*, unsigned int);
-extern "C" void func_ov031_0220b0e0(void*, void*);
+extern "C" void FinishSHA1Hash_ov031_0220b9ac(void*, void*);
+extern "C" void InitMD5Hash_ov031_0220afe0(void*);
+extern "C" void UpdateMD5Hash_ov031_0220b028(void*, const void*, unsigned int);
+extern "C" void FinishMD5Hash_ov031_0220b0e0(void*, void*);
 extern "C" void func_ov031_0220ba44(void*, const void*, int);
 
 // USA: func_ov031_02208f50
@@ -135,12 +135,12 @@ extern "C" ARM void func_ov031_02208f50(Struct_ov031_0220871c_2* arg0) {
             UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_0_, 48);
             UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_54_, 32);
             UpdateSHA1Hash_ov031_0220b8f4(var10, arg0->unknown_34_, 32);
-            func_ov031_0220b9ac(var10, var9);
+            FinishSHA1Hash_ov031_0220b9ac(var10, var9);
             Struct_ov031_02208f50_2* var11 = &arg0->unknown_3fc_;
-            func_ov031_0220afe0(var11);
-            func_ov031_0220b028(var11, arg0->unknown_0_, 48);
-            func_ov031_0220b028(var11, var9, 20);
-            func_ov031_0220b0e0(var11, arg0->unknown_74_.unknown1_0_ + var3);
+            InitMD5Hash_ov031_0220afe0(var11);
+            UpdateMD5Hash_ov031_0220b028(var11, arg0->unknown_0_, 48);
+            UpdateMD5Hash_ov031_0220b028(var11, var9, 20);
+            FinishMD5Hash_ov031_0220b0e0(var11, arg0->unknown_74_.unknown1_0_ + var3);
             var3 += 16;
             var1++;
         } while (var3 < var7);

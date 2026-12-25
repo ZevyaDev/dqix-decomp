@@ -5,7 +5,7 @@ struct Struct_ov031_022073a4 {
     unsigned short unknown_2_;
     unsigned int unknown_4_;
 };
-extern "C" int func_ov031_02206150(int, int, int, unsigned int, unsigned int, int);
+extern "C" int SendSocketData_ov031_02206150(int, int, int, unsigned int, unsigned int, int);
 
 // USA: func_ov031_022073a4
 extern "C" ARM int func_ov031_022073a4(int arg0, int arg1, int arg2, int arg3, const Struct_ov031_022073a4* arg4) {
@@ -21,5 +21,5 @@ extern "C" ARM int func_ov031_022073a4(int arg0, int arg1, int arg2, int arg3, c
         var0 = 0;
         var1 = 0;
     }
-    return func_ov031_02206150(arg0, arg1, arg2, var0, var1, arg3);
+    return SendSocketData_ov031_02206150(arg0, arg1, arg2, var0, var1, arg3);
 }

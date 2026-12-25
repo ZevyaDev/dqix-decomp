@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0220321c(void);
-extern "C" void func_ov031_02203190(void);
-extern "C" void func_ov031_02203250(void);
-extern "C" void func_ov031_022031bc(int arg0, unsigned short arg1, unsigned int arg2);
+extern "C" void ActivateConnection_ov031_0220321c(void);
+extern "C" void SetConnectionToUDP_ov031_02203190(void);
+extern "C" void DeactivateConnection_ov031_02203250(void);
+extern "C" void SetConnectionEndpoints_ov031_022031bc(int localPort, unsigned short remotePort, unsigned int remoteIPAddress);
 extern "C" void* func_ov031_02204260(int arg0);
 extern "C" int func_ov031_02204368(int arg0, int arg1);
 
@@ -19,13 +19,13 @@ extern Struct_ov031_0224c980_16 gIPStack_ov031_0224c980;
 
 // USA: func_ov031_02204710
 extern "C" ARM int func_ov031_02204710(int* arg0, int arg1) {
-	func_ov031_0220321c();
-	func_ov031_02203190();
+	ActivateConnection_ov031_0220321c();
+	SetConnectionToUDP_ov031_02203190();
 
 	if (arg1 == 1) {
-		func_ov031_022031bc(0x44, 0x43, gIPStack_ov031_0224c980.dhcpServerIPAddress_20_);
+		SetConnectionEndpoints_ov031_022031bc(0x44, 0x43, gIPStack_ov031_0224c980.dhcpServerIPAddress_20_);
 	} else {
-		func_ov031_022031bc(0x44, 0x43, 0x43 - 0x44);
+		SetConnectionEndpoints_ov031_022031bc(0x44, 0x43, 0x43 - 0x44);
 	}
 
 	int var0 = 0;
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov031_02204710(int* arg0, int arg1) {
 		var1++;
 	} while (var1 < 4);
 
-	func_ov031_02203250();
+	DeactivateConnection_ov031_02203250();
 
 	if (var0 == 2) {
 		*arg0 = gIPStack_ov031_0224c980.unknown_4c_ >> 1;

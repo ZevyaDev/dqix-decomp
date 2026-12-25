@@ -12,16 +12,16 @@ public:
 extern "C" int func_ov004_0215e4e8(void* arg0, int arg1);
 extern "C" Struct_ov004_0215e574* FindMenuObject_ov004_0215e47c(void* menu, int id);
 
-// USA: func_ov004_0215e574
-extern "C" ARM void func_ov004_0215e574(void* arg0, int arg1, int arg2, int arg3) {
-    int var0 = func_ov004_0215e4e8(arg0, (short)arg1);
-    Struct_ov004_0215e574* var1 = FindMenuObject_ov004_0215e47c(arg0, arg1);
-    if (!var1) return;
-    Vector3i var2;
-    const Vector3i& var3 = var1->inline_ov004_0215e574_9();
-    var2 = var3;
-    var2.x = (arg3 + ((arg2 - var0) >> 1)) << 12;
-    var1->inline_ov004_0215e574_8(var2);
+// USA: CenterMenuTextLabel_ov004_0215e574
+extern "C" ARM void CenterMenuTextLabel_ov004_0215e574(void* menu, int id, int width, int x) {
+    int textWidth = func_ov004_0215e4e8(menu, (short)id);
+    Struct_ov004_0215e574* label = FindMenuObject_ov004_0215e47c(menu, id);
+    if (!label) return;
+    Vector3i position;
+    const Vector3i& currentPosition = label->inline_ov004_0215e574_9();
+    position = currentPosition;
+    position.x = (x + ((width - textWidth) >> 1)) << 12;
+    label->inline_ov004_0215e574_8(position);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

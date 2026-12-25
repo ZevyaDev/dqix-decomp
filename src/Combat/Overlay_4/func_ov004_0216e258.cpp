@@ -16,7 +16,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(char* window);
 extern "C" void* FindMenuWindowById_ov004_0216ae9c(void* menu, int id);
-extern "C" void func_ov023_021f8960(char* arg0, short arg1, unsigned short arg2);
+extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char* window, short characterSpacing, unsigned short lineSpacing);
 
 struct Struct_ov004_02171034_3 {
 #if defined(jpn)
@@ -58,7 +58,7 @@ extern "C" ARM int BackUpAdventureLog_ov004_0216e258(void* menu) {
         CloseMessageWindow_02043124(messageWindow);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
         void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd4);
-        func_ov023_021f8960((char*)window, 0, 7);
+        SetMenuWindowTextSpacing_ov023_021f8960((char*)window, 0, 7);
         data_ov004_02171034.pSaveProgress_10_[1] = 0;
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x1f4);
         isRunning = 0;
@@ -68,7 +68,7 @@ extern "C" ARM int BackUpAdventureLog_ov004_0216e258(void* menu) {
         CloseMessageWindow_02043124(messageWindow);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
         void* window = FindMenuWindowById_ov004_0216ae9c(menu, 0xd4);
-        func_ov023_021f8960((char*)window, 0, 7);
+        SetMenuWindowTextSpacing_ov023_021f8960((char*)window, 0, 7);
         data_ov004_02171034.pSaveProgress_10_[1] = 0;
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x1f5);
         isRunning = 0;

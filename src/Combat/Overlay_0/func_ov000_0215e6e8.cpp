@@ -31,7 +31,7 @@ extern Struct_ov000_02182b04 data_ov000_02182bc4;
 
 struct GameState;
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
-extern "C" void func_020488ac(unsigned char*, int);
+extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char*, int);
 extern "C" void SetEnemyRageSubsided_020488cc(unsigned char*, int);
 extern "C" void func_0208979c(unsigned char*);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
@@ -63,7 +63,7 @@ extern "C" ARM void EndBattleRound_ov000_0215e6e8(Struct_ov000_0215767c_2* battl
                     Struct_ov000_0215ab88* enemy = GetEnemyByIndex_0200fea4((GameState*)GameState::GetInstance(), checkedIndex);
                     if (enemy != NULL) {
                         enemy->isNextMonsterPending_184_ = 0;
-                        func_020488ac((unsigned char*)enemy, 0);
+                        SetEnemyHasNewRageTarget_020488ac((unsigned char*)enemy, 0);
                         SetEnemyRageSubsided_020488cc((unsigned char*)enemy, 0);
                     }
                 }

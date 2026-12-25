@@ -2,8 +2,8 @@
 #include "NitroSDK/ProcessorContext.h"
 
 extern "C" unsigned long long GetCurrentTimestamp(void);
-extern "C" void func_ov031_02200ccc(int arg0);
-extern "C" int func_ov031_02200160(int arg0);
+extern "C" void SendARPRequest_ov031_02200ccc(int targetIPAddress);
+extern "C" int ResetIPStack_ov031_02200160(int stackState);
 
 struct Struct_ov031_0224c980_11 {
 	unsigned char unknown_0_;
@@ -25,14 +25,14 @@ extern "C" ARM int func_ov031_02203bcc(void) {
 	if (var0 == 0) {
 		return var0;
 	}
-	func_ov031_02200ccc(gIPStack_ov031_0224c980.localIPAddress_50_);
+	SendARPRequest_ov031_02200ccc(gIPStack_ov031_0224c980.localIPAddress_50_);
 	SleepCurrentContext(0x64);
-	func_ov031_02200ccc(gIPStack_ov031_0224c980.localIPAddress_50_);
+	SendARPRequest_ov031_02200ccc(gIPStack_ov031_0224c980.localIPAddress_50_);
 	unsigned int var1 = (unsigned int)(GetCurrentTimestamp() >> 16);
 	goto checkExit;
 retry:
 	if (gIPStack_ov031_0224c980.unknown_1_ != 0) {
-		return func_ov031_02200160(4);
+		return ResetIPStack_ov031_02200160(4);
 	}
 	SleepCurrentContext(0x64);
 checkExit:

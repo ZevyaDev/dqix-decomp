@@ -6,7 +6,7 @@ struct MenuCursor_0205bb84;
 extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 extern "C" int GetMenuCursorIndex_0205bb84(struct MenuCursor_0205bb84* cursor);
-extern "C" int func_ov000_021753d8(void* arg0, int arg1);
+extern "C" int GetListedEnemyGroupRow_ov000_021753d8(void* battleUI, int enemyTargetSlot);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void SetCursorIndex_0205d7a0(unsigned char* windowManager, int index);
 
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov000_0217f304(struct Struct_ov000_0217f304_2* arg0, in
     var0 = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_188_);
     int var2 = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)arg0->unknown_244_);
     int var3 = arg3->unknown_1d_;
-    int var4 = func_ov000_021753d8(arg0, var0);
+    int var4 = GetListedEnemyGroupRow_ov000_021753d8(arg0, var0);
     if (var1 == 0x19) var3 = arg0->unknown_1c_;
     if (var0 != var3) {
         SetMenuCursorIndex_0205bb04(arg0->unknown_244_, var4);

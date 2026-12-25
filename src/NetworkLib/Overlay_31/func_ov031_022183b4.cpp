@@ -11,27 +11,27 @@ extern int gHTTPSendBufferFreeDebugLabel_ov031_02249e44;
 
 typedef void (*Type_ov031_022183b4)(void*, int, int);
 
-// USA: func_ov031_022183b4
-extern "C" ARM void func_ov031_022183b4(void* arg0) {
-	char* var0 = (char*)arg0;
-	Type_ov031_022183b4 var1 = *(Type_ov031_022183b4*)(var0 + 0x1014);
-	if (arg0 == 0) return;
+// USA: ReleaseHTTPRequest_ov031_022183b4
+extern "C" ARM void ReleaseHTTPRequest_ov031_022183b4(void* request) {
+	char* requestBytes = (char*)request;
+	Type_ov031_022183b4 release = *(Type_ov031_022183b4*)(requestBytes + 0x1014);
+	if (request == 0) return;
 
-	func_ov031_02218f18(var0, (Struct_ov031_022183b4*)(var0 + 0x1a38), 0x20);
-	func_ov031_022187fc((int)var0, var0 + 0x1a08);
-	func_ov031_022187fc((int)var0, var0 + 0x19f8);
+	func_ov031_02218f18(requestBytes, (Struct_ov031_022183b4*)(requestBytes + 0x1a38), 0x20);
+	func_ov031_022187fc((int)requestBytes, requestBytes + 0x1a08);
+	func_ov031_022187fc((int)requestBytes, requestBytes + 0x19f8);
 
-	int var2 = *(int*)(var0 + 0x19cc);
-	if (var2 != 0) {
-		var1(&gHTTPReceiveBufferFreeDebugLabel_ov031_02249e2c, var2, 0);
-		*(int*)(var0 + 0x19cc) = 0;
+	int receiveBuffer = *(int*)(requestBytes + 0x19cc);
+	if (receiveBuffer != 0) {
+		release(&gHTTPReceiveBufferFreeDebugLabel_ov031_02249e2c, receiveBuffer, 0);
+		*(int*)(requestBytes + 0x19cc) = 0;
 	}
 
-	int var3 = *(int*)(var0 + 0x19d0);
-	if (var3 != 0) {
-		var1(&gHTTPSendBufferFreeDebugLabel_ov031_02249e44, var3, 0);
-		*(int*)(var0 + 0x19d0) = 0;
+	int sendBuffer = *(int*)(requestBytes + 0x19d0);
+	if (sendBuffer != 0) {
+		release(&gHTTPSendBufferFreeDebugLabel_ov031_02249e44, sendBuffer, 0);
+		*(int*)(requestBytes + 0x19d0) = 0;
 	}
 
-	VectorizedMemset(var0, 0, 0x1c14);
+	VectorizedMemset(requestBytes, 0, 0x1c14);
 }

@@ -7,7 +7,7 @@
 #include <globaldefs.h>
 
 struct MenuLayout_02080fa8;
-extern "C" void func_ov006_02159274(void* arg0, unsigned char* arg1, unsigned char* arg2, unsigned char* arg3);
+extern "C" void GetKrakPotCursorIngredient_ov006_02159274(void* menu, unsigned char* outCategory, unsigned char* outItemId, unsigned char* outHeldCount);
 extern "C" void DrawIngredientListPage_ov006_0215f4dc(void* menu);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menuLayout, int textId, int value);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
@@ -24,7 +24,7 @@ struct Struct_ov006_021593b0 {
 // USA: func_ov006_021593b0
 extern "C" ARM void func_ov006_021593b0(struct Struct_ov006_021593b0* arg0) {
     unsigned char var0[3];
-    func_ov006_02159274(arg0, &var0[1], &var0[2], &var0[0]);
+    GetKrakPotCursorIngredient_ov006_02159274(arg0, &var0[1], &var0[2], &var0[0]);
     if (var0[0] > 9) var0[0] = 9;
     if (var0[0] != 0) {
         unsigned char var1 = arg0->quantity_38b_;

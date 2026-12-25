@@ -23,8 +23,8 @@ extern struct Struct_ov031_02290ca0_3 gConnectionSettingsPage_ov031_02290ca0;
 
 extern "C" int func_ov031_0222f188(void);
 extern "C" ARM int AreKeysPressed_ov031_0223d354(int keys);
-extern "C" int func_ov031_0223d394(int arg0);
-extern "C" ARM int func_ov031_0223d3d4(int arg0);
+extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int keys);
+extern "C" ARM int AreKeysReleased_ov031_0223d3d4(int keys);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" void func_ov031_0222f20c(int arg0);
 extern "C" void func_ov031_022306d4(void);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222f68c);
 		return;
 	}
-	if (func_ov031_0223d394(0x200) != 0) {
+	if (AreKeysPressedOrRepeated_ov031_0223d394(0x200) != 0) {
 		if (gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ == 0x91) {
 			if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ != 0) {
 				return;
@@ -65,11 +65,11 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_022306d4, 0, 0x78);
 		return;
 	}
-	if (func_ov031_0223d3d4(0x200) != 0) {
+	if (AreKeysReleased_ov031_0223d3d4(0x200) != 0) {
 		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
-	if (func_ov031_0223d394(0x100) != 0) {
+	if (AreKeysPressedOrRepeated_ov031_0223d394(0x100) != 0) {
 		if (gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ == 0) {
 			if (gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ != 0) {
 				return;
@@ -82,31 +82,31 @@ extern "C" ARM void func_ov031_0222ef08(void) {
 		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
 		return;
 	}
-	if (func_ov031_0223d3d4(0x100) != 0) {
+	if (AreKeysReleased_ov031_0223d3d4(0x100) != 0) {
 		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
-	if (func_ov031_0223d394(0x40) != 0) {
+	if (AreKeysPressedOrRepeated_ov031_0223d394(0x40) != 0) {
 		func_ov031_022309b4(1);
 		return;
 	}
-	if (func_ov031_0223d3d4(0x40) != 0) {
+	if (AreKeysReleased_ov031_0223d3d4(0x40) != 0) {
 		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
-	if (func_ov031_0223d394(0x80) != 0) {
+	if (AreKeysPressedOrRepeated_ov031_0223d394(0x80) != 0) {
 		func_ov031_022309b4(3);
 		return;
 	}
-	if (func_ov031_0223d3d4(0x80) != 0) {
+	if (AreKeysReleased_ov031_0223d3d4(0x80) != 0) {
 		gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 0;
 		return;
 	}
-	if (func_ov031_0223d394(0x20) != 0) {
+	if (AreKeysPressedOrRepeated_ov031_0223d394(0x20) != 0) {
 		func_ov031_022309b4(0);
 		return;
 	}
-	if (func_ov031_0223d394(0x10) != 0) {
+	if (AreKeysPressedOrRepeated_ov031_0223d394(0x10) != 0) {
 		func_ov031_022309b4(2);
 	}
 }

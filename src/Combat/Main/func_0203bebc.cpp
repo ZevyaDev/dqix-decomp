@@ -3,11 +3,11 @@
 #include "NitroSDK/Cache.h"
 
 struct Struct_020200c0_3 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
+    int characterOffset_0_;
+    short x_4_;
+    short y_6_;
+    short width_8_;
+    short height_a_;
 };
 
 struct Canvas_020200c0_4 {
@@ -155,13 +155,13 @@ extern "C" ARM void func_0203bebc(void* arg0, void* arg1, void* arg2)
     int var21 = 0;
     for (int var22 = 0; var22 < 4; var22++) {
         struct Struct_020200c0_3* var23 = &var19[var22];
-        var23->unknown_0_ = var20;
-        var23->unknown_4_ = var21;
-        var23->unknown_6_ = 0;
-        var23->unknown_8_ = 0x20;
-        var23->unknown_a_ = 0x10;
+        var23->characterOffset_0_ = var20;
+        var23->x_4_ = var21;
+        var23->y_6_ = 0;
+        var23->width_8_ = 0x20;
+        var23->height_a_ = 0x10;
         var20 += 0x100;
-        var21 += var23->unknown_8_;
+        var21 += var23->width_8_;
     }
 
     struct Canvas_020200c0_4 var24;

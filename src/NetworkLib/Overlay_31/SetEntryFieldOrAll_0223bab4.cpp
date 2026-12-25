@@ -1,38 +1,38 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0223bab4_2 {
-    unsigned int unknown_0_;
+    unsigned int attributes_0_;
     unsigned int unknown_4_;
 };
 
 struct Struct_ov031_0223bab4 {
     unsigned char unknown_0_[0x8];
-    Struct_ov031_0223bab4_2* unknown_8_;
-    unsigned char unknown_c_;
+    Struct_ov031_0223bab4_2* pOAMEntries_8_;
+    unsigned char oamCount_c_;
 };
 
-// USA: func_ov031_0223bab4
-extern "C" ARM void func_ov031_0223bab4(void* arg0, int arg1, int arg2, int arg3) {
-    Struct_ov031_0223bab4* var0 = (Struct_ov031_0223bab4*)arg0;
-    Struct_ov031_0223bab4_2* var1 = var0->unknown_8_;
-    unsigned int var2 = 0xc1fffcff;
-    if (arg1 >= 0) {
-        if (arg2 != 0x100 && arg2 != 0x300) {
-            unsigned int var3 = var1[arg1].unknown_0_ & var2;
-            var1[arg1].unknown_0_ = var3 | arg2;
+// USA: SetSpriteDisplayMode_ov031_0223bab4
+extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryIndex, int displayMode, int affineIndex) {
+    Struct_ov031_0223bab4* allocation = (Struct_ov031_0223bab4*)sprite;
+    Struct_ov031_0223bab4_2* oamEntries = allocation->pOAMEntries_8_;
+    unsigned int keptBitMask = 0xc1fffcff;
+    if (entryIndex >= 0) {
+        if (displayMode != 0x100 && displayMode != 0x300) {
+            unsigned int entryAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
+            oamEntries[entryIndex].attributes_0_ = entryAttributes | displayMode;
         } else {
-            unsigned int var4 = var1[arg1].unknown_0_ & var2;
-            var1[arg1].unknown_0_ = (var4 | arg2) | (arg3 << 0x19);
+            unsigned int affineEntryAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
+            oamEntries[entryIndex].attributes_0_ = (affineEntryAttributes | displayMode) | (affineIndex << 0x19);
         }
         return;
     }
-    for (arg1 = 0; arg1 < var0->unknown_c_; arg1++) {
-        if (arg2 != 0x100 && arg2 != 0x300) {
-            unsigned int var5 = var1[arg1].unknown_0_ & var2;
-            var1[arg1].unknown_0_ = var5 | arg2;
+    for (entryIndex = 0; entryIndex < allocation->oamCount_c_; entryIndex++) {
+        if (displayMode != 0x100 && displayMode != 0x300) {
+            unsigned int loopAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
+            oamEntries[entryIndex].attributes_0_ = loopAttributes | displayMode;
         } else {
-            unsigned int var6 = var1[arg1].unknown_0_ & var2;
-            var1[arg1].unknown_0_ = (var6 | arg2) | (arg3 << 0x19);
+            unsigned int affineLoopAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
+            oamEntries[entryIndex].attributes_0_ = (affineLoopAttributes | displayMode) | (affineIndex << 0x19);
         }
     }
 }

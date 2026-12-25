@@ -2,11 +2,11 @@
 #include "std_library_functions.h"
 
 struct Struct_020200c0_3 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
-    short unknown_a_;
+    int characterOffset_0_;
+    short x_4_;
+    short y_6_;
+    short width_8_;
+    short height_a_;
 };
 
 struct Struct_020e1f1c {
@@ -58,11 +58,11 @@ extern "C" ARM void* BeginCanvasStaging_020e1f1c(Struct_020e1f1c_3* canvasWindow
             Struct_020200c0_3* rect = &canvasWindow->pLayout_4_->pRects_0_[i];
             Struct_020e1f1c* rectDefinition = &canvasWindow->pLayout_4_->pRectDefinitions_8_[i];
             func_02020520(rect);
-            rect->unknown_0_ = rectDefinition->characterOffset_4_;
-            rect->unknown_4_ = rectDefinition->x_8_;
-            rect->unknown_6_ = rectDefinition->y_9_;
-            rect->unknown_8_ = rectDefinition->width_a_;
-            rect->unknown_a_ = rectDefinition->height_b_;
+            rect->characterOffset_0_ = rectDefinition->characterOffset_4_;
+            rect->x_4_ = rectDefinition->x_8_;
+            rect->y_6_ = rectDefinition->y_9_;
+            rect->width_8_ = rectDefinition->width_a_;
+            rect->height_a_ = rectDefinition->height_b_;
         }
         void* canvas = canvasWindow->pLayout_4_->pCanvas_4_;
         InitCanvas_0205b20c((Canvas_020200c0_4*)canvas);

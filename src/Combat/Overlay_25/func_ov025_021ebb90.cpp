@@ -111,10 +111,10 @@ struct Struct_02010604;
 struct Struct_0203a588_2;
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
-extern "C" unsigned char func_ov025_021dcc64(void* arg0);
+extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" void func_ov025_021dcc58(void* arg0, unsigned char arg1);
 extern "C" int func_ov000_02162954(void* arg0);
-extern "C" int func_ov025_021ed2f4(void* arg0);
+extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
 extern "C" void func_ov025_021ebb24(struct Struct_ov025_021ebb90_6* arg0);
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
@@ -181,8 +181,8 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
     unsigned char* var12 = (unsigned char*)GetBattleScene_ov000_02160130();
     GameResources* var13 = GetGameResources();
 
-    if (func_ov025_021dcc64(var12) != 0 && func_ov025_021dcc64(var12) < 3) return;
-    if (func_ov025_021dcc64(var12) > 5 && func_ov025_021dcc64(var12) < 7) return;
+    if (GetRedirectStep_ov025_021dcc64(var12) != 0 && GetRedirectStep_ov025_021dcc64(var12) < 3) return;
+    if (GetRedirectStep_ov025_021dcc64(var12) > 5 && GetRedirectStep_ov025_021dcc64(var12) < 7) return;
 
     unsigned int var14 = var11->GetEffectiveDeltaTime();
 
@@ -206,7 +206,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
             if (var18->unknown_c_ <= var18->unknown_8_ || arg0->unknown_300_ == 1) {
                 if (var18->unknown_6_ & 0x80) {
                     if (var12[Enum_ov025_021ebb90_28414] != 4) return;
-                    if (func_ov025_021ed2f4(arg0->unknown_30c_) == 0) return;
+                    if (IsBattleMessageQueueIdle_ov025_021ed2f4(arg0->unknown_30c_) == 0) return;
                 }
                 func_ov025_021ebb24(&arg0->unknown_0_[var17]);
                 if (arg0->unknown_300_ != 0) arg0->unknown_300_--;
@@ -276,7 +276,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                 if (var19 != 0 && var33 == 0) {
                     for (int var35 = 1; var35 < var19->indexCount_17_; var35++) {
                         unsigned char* var36 = var19->redirectKinds_14_;
-                        if ((var36[var35] == 7 || var36[var35] == 8 || var36[var35] == 6) && func_ov025_021dcc64(var12) == 0) {
+                        if ((var36[var35] == 7 || var36[var35] == 8 || var36[var35] == 6) && GetRedirectStep_ov025_021dcc64(var12) == 0) {
                             func_ov025_021dcc58(var12, 1);
                             struct Struct_ov025_021ebb90_6 var37 = arg0->unknown_0_[var17];
                             func_ov025_021ecb90((struct Struct_ov025_021ebb90_6*)(var12 + Enum_ov025_021ebb90_28536), &var37);
@@ -549,7 +549,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
             arg0->unknown_0_[var17].unknown_6_ |= 1;
         }
 
-        if (var16 != 0 && func_ov025_021dcc64(var12) == 1) UpdateRedirectSequence_ov025_021dcf14(var12);
+        if (var16 != 0 && GetRedirectStep_ov025_021dcc64(var12) == 1) UpdateRedirectSequence_ov025_021dcf14(var12);
 
         arg0->unknown_0_[var17].unknown_8_ += var14;
         if (var63 == 0) arg0->unknown_0_[var17].unknown_3c_ += var14;

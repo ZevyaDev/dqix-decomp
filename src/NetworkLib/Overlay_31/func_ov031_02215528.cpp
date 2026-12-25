@@ -18,7 +18,7 @@ struct Struct_ov031_02215528 {
 };
 
 extern "C" void VectorizedInvertedMemcpy(const void* arg0, void* arg1, unsigned int arg2);
-extern "C" ARM unsigned int func_ov031_022135ac(unsigned int arg0);
+extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" ARM unsigned int func_ov031_022155e8(unsigned char* arg0);
 extern "C" ARM unsigned int func_ov031_0221563c(int arg0);
 extern unsigned char gInitialNetworkStartupSettings_ov031_02246028[0x58];
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_02215528(Struct_ov031_02215528* arg0, unsigned ch
 	if (arg1[0xd0d] >= 6) {
 		return;
 	}
-	arg1 += func_ov031_022135ac(arg1[0xd0d]) << 8;
+	arg1 += GetConnectionIndexFromSSIDIndex_ov031_022135ac(arg1[0xd0d]) << 8;
 	if (arg1[0xc0] != 0) {
 		arg2->unknown_c_ = 0;
 		arg2->unknown_10_ = func_ov031_022155e8(arg1 + 0xc0);

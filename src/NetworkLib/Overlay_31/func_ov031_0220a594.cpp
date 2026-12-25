@@ -11,8 +11,8 @@ struct Struct_ov031_0220a594_2 {
 struct Struct_ov031_0220a594 { unsigned char unknown_0_[0xc]; Struct_ov031_0220a594_2* pSSLConnection_c_; };
 
 extern "C" ARM int func_ov031_02209840(void* arg0, int arg1, void* arg2);
-extern "C" void func_ov031_022098d8(Struct_ov031_0220a594_2* arg0, void* arg1);
-extern "C" int func_ov031_02209b58(Struct_ov031_0220a594* arg0);
+extern "C" void ProcessSSLRecord_ov031_022098d8(Struct_ov031_0220a594_2* sslConnection, void* record);
+extern "C" int ReceiveAndProcessSSLRecord_ov031_02209b58(Struct_ov031_0220a594* connection);
 extern void* gIPStackFreeFunction_ov031_0224c9c0;
 
 // USA: func_ov031_0220a594
@@ -29,14 +29,14 @@ extern "C" ARM void* func_ov031_0220a594(int* arg0, Struct_ov031_0220a594* arg1)
 			*arg0 = 0;
 			return NULL;
 		}
-		func_ov031_022098d8(var0, var0->pRecordBuffer_824_);
+		ProcessSSLRecord_ov031_022098d8(var0, var0->pRecordBuffer_824_);
 		if (var0->unknown_456_ == 0) {
 			var0->pRecordBuffer_824_ = NULL;
 		}
 	}
 	if (var0->pRecordBuffer_824_ == NULL) {
 		while (1) {
-			int var5 = func_ov031_02209b58(arg1);
+			int var5 = ReceiveAndProcessSSLRecord_ov031_02209b58(arg1);
 			if (var5 == 9) {
 				*arg0 = 0;
 				return NULL;

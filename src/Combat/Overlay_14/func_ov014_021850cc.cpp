@@ -128,7 +128,7 @@ extern "C" void ResetMonsterRewards_ov014_021845d4(Struct_ov014_021845d4* monste
 extern "C" void func_02096fb0(void* arg0);
 extern "C" void func_02097054(Struct_02000c9c_52* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3, short arg4);
 extern "C" Struct_ov014_021850cc* func_02097238(Struct_02097238* arg0);
-extern "C" Struct_ov014_021850cc_3* func_02097224(Struct_02097054_5* arg0, int arg1);
+extern "C" Struct_ov014_021850cc_3* FindMonsterInfo_02097224(Struct_02097054_5* monsterInfoTable, int monsterId);
 extern "C" void InitNounTable_020e526c(void* nounTable);
 extern "C" void LoadNounTableInPlace_020e56fc(void* nounTable, int fileData, int fileSize);
 extern "C" const char** FindNounInTable_020e5294(void* nounTable, int nounId);
@@ -217,7 +217,7 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
         unsigned int fileSize;
         backgroundLoader->GetLoadedFileByID(monsterPage->loadTaskIds_86_[1], &fileData, &fileSize);
         if (fileData != NULL) {
-            Struct_ov014_021850cc_3* monsterInfo = func_02097224((Struct_02097054_5*)&monsterPage->unknown_c_, monsterPage->unknown_48_->monsterId_c_);
+            Struct_ov014_021850cc_3* monsterInfo = FindMonsterInfo_02097224((Struct_02097054_5*)&monsterPage->unknown_c_, monsterPage->unknown_48_->monsterId_c_);
             if (monsterInfo != NULL) {
 #if defined(jpn)
                 StringList stringList;
@@ -317,7 +317,7 @@ extern "C" ARM void UpdateMonsterPageLoad_ov014_021850cc(Struct_ov014_02184dcc* 
                             monsterPage->pModelObject_40_->LoadFromCCHROrCMOTArchive(&loadInfo, NULL);
                             PlaceMonsterModel_ov014_02184c08((unsigned char*)monsterPage);
                             monsterPage->animationIndex_74_ = 0;
-                            Struct_ov014_021850cc_3* monsterInfo = func_02097224((Struct_02097054_5*)&monsterPage->unknown_c_, monsterPage->unknown_48_->monsterId_c_);
+                            Struct_ov014_021850cc_3* monsterInfo = FindMonsterInfo_02097224((Struct_02097054_5*)&monsterPage->unknown_c_, monsterPage->unknown_48_->monsterId_c_);
                             if (monsterInfo != NULL)
                                 monsterPage->pModelObject_40_->MaybeSetRegularAnimation(monsterInfo->pAnimationNames_2c_[0], 0);
                             monsterPage->flags_81_ |= 4;

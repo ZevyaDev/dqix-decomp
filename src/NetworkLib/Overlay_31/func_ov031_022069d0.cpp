@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern "C" void func_ov031_022033e8(void);
-extern "C" void func_ov031_02203424(void);
-extern "C" void func_ov031_02203250(void);
-extern "C" void func_ov031_02203178(void);
-extern "C" int func_ov031_022051a8(void* arg0, void* arg1);
+extern "C" void StartConnectionClose_ov031_022033e8(void);
+extern "C" void WaitForConnectionClose_ov031_02203424(void);
+extern "C" void DeactivateConnection_ov031_02203250(void);
+extern "C" void ClearContextConnection_ov031_02203178(void);
+extern "C" int QueueSocketCommand_ov031_022051a8(void* queue, void* command);
 unsigned int DisableIRQInterrupts(void);
 void SetIRQInterruptState(int mask);
 struct Struct_ov031_0224e22c;
@@ -21,16 +21,16 @@ extern "C" ARM int func_ov031_022069d0(void* arg0) {
 	if (var1 != 0 && var1 != 4) var2 = 0;
 	if (var2 != 0) {
 		AwaitContextCompletion((ProcessorContext*)(*(char**)(var0 + 0x68) + 0x20));
-		func_ov031_022033e8();
-		func_ov031_02203424();
-		func_ov031_02203250();
+		StartConnectionClose_ov031_022033e8();
+		WaitForConnectionClose_ov031_02203424();
+		DeactivateConnection_ov031_02203250();
 	}
-	func_ov031_02203178();
+	ClearContextConnection_ov031_02203178();
 	short var3 = *(short*)(var0 + 0x70);
 	var3 &= ~6;
 	*(short*)(var0 + 0x70) = var3;
 	void* var4 = (*(signed char*)(var0 + 0x73) == 2) ? *(void**)(var0 + 0x68) : *(void**)(var0 + 0x64);
-	func_ov031_022051a8(var4, 0);
+	QueueSocketCommand_ov031_022051a8(var4, 0);
 	int var5 = DisableIRQInterrupts();
 	func_ov031_02207108((Struct_ov031_0224e22c*)var0);
 	func_ov031_022070f0((Struct_ov031_022069d0*)var0);

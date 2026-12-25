@@ -133,7 +133,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         zone->unk_830[0] = 8;
         return;
     }
-    int doorIndex = func_02018bc4(zone, door);
+    int doorIndex = GetDoorIndex_02018bc4(zone, door);
     if (isOpenedHere && isSentToOtherConsoles) func_ov017_021d196c(zone->currentZoneID_, (unsigned short)doorIndex, isSoundPlayed);
     Struct_02018300_2* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zone->currentZoneID_);
     if (activeZone && !(door->typeData_2c_.unknown1_0_.unknown_2_4_ & 512)) MarkActiveZoneDoorOpen_02028c64(activeZone, doorIndex);

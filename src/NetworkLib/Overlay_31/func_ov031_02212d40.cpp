@@ -8,7 +8,7 @@
 extern "C" void func_020ca3ec(int arg0, void* arg1, int arg2);
 extern "C" int func_ov031_02213230(int arg0, void* arg1);
 extern "C" int func_ov031_0221add4(int arg0);
-extern "C" int func_ov031_0220c970(void* arg0, int arg1);
+extern "C" int InitAccessPointConnection_ov031_0220c970(void* connectionBuffer, int bufferSize);
 extern "C" void func_ov031_022132d4(void);
 
 struct Struct_ov031_02212d40 {
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov031_02212d40(Struct_ov031_02212d40* arg0) {
 
     func_ov031_0221add4((int)var3);
 
-    int var5 = func_ov031_0220c970(var0->unknown_0_, 0x2300);
+    int var5 = InitAccessPointConnection_ov031_0220c970(var0->unknown_0_, 0x2300);
     if (var5 == 1 || var5 > 4) {
         func_ov031_022132d4();
         return 0;

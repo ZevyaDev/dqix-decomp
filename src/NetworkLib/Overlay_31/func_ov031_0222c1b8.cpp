@@ -31,7 +31,7 @@ struct Struct_ov031_0222c1b8_3 {
 extern Struct_ov031_02290c8c_9 gAccessPointListPage_ov031_02290c8c;
 extern unsigned char data_ov031_02290c90;
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
-extern "C" int func_ov031_02222e54();
+extern "C" int IsButtonBarNotClosing_ov031_02222e54();
 extern "C" void RemoveTask_ov031_0223e2e0(int, void*);
 extern "C" void FreeOAMEntry_ov031_0223da58(void*);
 extern "C" void func_ov031_0223c760(void*);
@@ -60,7 +60,7 @@ extern "C" void FreeAndClearPointer_ov031_0223cf70(void*);
 extern "C" ARM void CloseAccessPointListPage_ov031_0222c1b8() {
     if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
     if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
-    if (func_ov031_02222e54() == 0) return;
+    if (IsButtonBarNotClosing_ov031_02222e54() == 0) return;
     RemoveTask_ov031_0223e2e0(1, gAccessPointListPage_ov031_02290c8c.pWork_4_->pScrollTask_3c_);
     int i = 0;
     do {

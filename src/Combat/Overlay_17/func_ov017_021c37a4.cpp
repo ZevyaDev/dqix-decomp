@@ -183,7 +183,7 @@ extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 extern "C" char* GetNoticeQueue_020936f8(void);
 extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
 extern "C" Struct_ov017_021c37a4_4* GetZone3D_02012fe4(void);
-extern "C" void func_ov017_02195748(unsigned char* arg0);
+extern "C" void ClearJoinRecord_ov017_02195748(unsigned char* gameResources);
 extern "C" void ResetFollowCameraAngle_020a2718(char* camera);
 extern "C" void func_020e3004(Struct_020e3004* arg0);
 extern "C" void func_020e358c(Struct_020e358c* arg0);
@@ -399,7 +399,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     Struct_ov017_021c37a4_3* var44 = zone->inline_ov017_021c37a4();
     var44->unknown_64_ = 0;
     gameResources->unknown_42e2_ = 0;
-    func_ov017_02195748((unsigned char*)gameResources);
+    ClearJoinRecord_ov017_02195748((unsigned char*)gameResources);
     ResetFollowCameraAngle_020a2718((char*)camera);
     func_020e3004((Struct_020e3004*)lockTable);
     func_020e358c((Struct_020e358c*)joinLock);

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov017_02195214(int arg0, void* arg1);
+extern "C" void CopyJoinRequest_ov017_02195214(int destination, void* source);
 
 // USA: func_ov017_02195494
 extern "C" ARM void func_ov017_02195494(void* arg0, int arg1, int arg2) {
@@ -13,5 +13,5 @@ extern "C" ARM void func_ov017_02195494(void* arg0, int arg1, int arg2) {
         + 0x42f1
 #endif
         + var0 * 15;
-	func_ov017_02195214(arg2, var1);
+	CopyJoinRequest_ov017_02195214(arg2, var1);
 }

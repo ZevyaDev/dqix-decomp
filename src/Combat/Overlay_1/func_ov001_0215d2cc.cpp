@@ -4,7 +4,7 @@
 
 extern "C" float GetScriptValueAsFloat_ov017_021d6110(void*);
 extern "C" void* GetScriptValueAsInt_ov017_021d60f4(void*);
-extern "C" void func_ov001_02158f64(void* arg0, Struct_ov001_02158efc arg1, Struct_ov001_02158efc arg2, int arg3, int arg4, int arg5);
+extern "C" void QueueCameraMoveCommand_ov001_02158f64(void* cameraCommandPlayer, Struct_ov001_02158efc eye, Struct_ov001_02158efc target, int duration, int isEyePlacedByOrbit, int isSnappedToEnd);
 
 struct Struct_ov001_02165880_22 { char unknown_0_[0x24]; void* unknown_24_; };
 extern Struct_ov001_02165880_22 data_ov001_02165880;
@@ -27,6 +27,6 @@ extern "C" ARM int func_ov001_0215d2cc(void* arg0, int arg1) {
         var3 = (GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x38) != NULL) ? 1 : 0;
     }
     void* var4 = data_ov001_02165880.unknown_24_;
-    func_ov001_02158f64(var4, var0, var1, var2, 1, var3);
+    QueueCameraMoveCommand_ov001_02158f64(var4, var0, var1, var2, 1, var3);
     return 1;
 }

@@ -20,7 +20,7 @@ extern "C" void func_ov003_021704e8(char* arg0);
 struct Struct_ov003_0217019c;
 extern "C" void* GetZone3D_02012fe4(void);
 struct Struct_ov003_0216dee4;
-extern "C" void func_ov003_0216dee4(struct Struct_ov003_0216dee4* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern "C" void DrawGuestListMetatileAt_ov003_0216dee4(struct Struct_ov003_0216dee4* spriteSet, int metatileIndex, int x, int y, int destinationObjIndex, int paletteIndex, int priority);
 
 struct Struct_ov003_0217019c_2 {
     char unknown_0_[1];
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov003_0217019c(struct Struct_ov003_0217019c_2* arg0) {
     for (int var5 = 0; var5 < 8; var5++) {
         int var6 = arg0->unknown_3b0_[var5];
         if (var6 < 0) return;
-        func_ov003_0216dee4((struct Struct_ov003_0216dee4*)((char*)arg0 + 0x68), var6 + 9, var2, var3, var4, 2, 3);
+        DrawGuestListMetatileAt_ov003_0216dee4((struct Struct_ov003_0216dee4*)((char*)arg0 + 0x68), var6 + 9, var2, var3, var4, 2, 3);
         var4 += 1;
         var3 += 0x10;
     }

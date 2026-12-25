@@ -23,7 +23,7 @@ extern "C" int FindNearestCell_ov025_021e1540(int);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e16c8_7*, const int*);
 extern "C" void func_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char*, Struct_ov025_021e16c8_2*, Struct_ov025_021e16c8_2*, void*, void*);
 extern "C" void func_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
-extern "C" void func_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
+extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
 extern "C" void func_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned int func_ov025_021e161c(int, int, unsigned char*, int);
 extern "C" void func_ov025_021e1c20(int, unsigned char*, unsigned char*, int, void*, void*, Struct_ov025_021e16c8_3*);
@@ -80,11 +80,11 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
             unsigned int extraRingCount = (targetMonsterBattleData->unknown_10_ << 1) >> 30;
             if (extraRingCount) fillRadius = extraRingCount;
         }
-        func_ov025_021e12f8(targetDistances, targetCell, targetEntry->cellMark_1_, fillRadius, (unsigned char)firstRing, 0);
+        MarkSurroundingCells_ov025_021e12f8(targetDistances, targetCell, targetEntry->cellMark_1_, fillRadius, (unsigned char)firstRing, 0);
     }
     if (targetMonsterBattleData) {
         unsigned int extraRingCount = (targetMonsterBattleData->unknown_10_ << 1) >> 30;
-        if (extraRingCount) func_ov025_021e12f8(cellDistances, targetCell, combatantEntry->cellMark_1_, extraRingCount, 0, 0);
+        if (extraRingCount) MarkSurroundingCells_ov025_021e12f8(cellDistances, targetCell, combatantEntry->cellMark_1_, extraRingCount, 0, 0);
     }
     int isInPlace = 0;
     if (isActor) {

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
-extern "C" int func_ov017_021d446c(void* arg0, void* arg1, int arg2);
+extern "C" int FindPacketFieldMonster_ov017_021d446c(void* monsterReference, void* foundMonster, int state);
 extern "C" int GetZone3D_02012fe4(void);
 extern "C" int GetGroundHeight_02018fbc(int zone, Vector3i* position);
 struct Struct_02033834;
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov017_021c949c(int arg0, Struct_ov017_021c949c* arg1) {
  enum {Enum_ov017_021c949c_1060=0x424};
 #endif
     int var0[3];
-    if (!func_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
+    if (!FindPacketFieldMonster_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
 
     Vector3i var1;
     var1.x = arg1->unknown_c_;

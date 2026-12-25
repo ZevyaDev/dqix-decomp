@@ -81,9 +81,9 @@ extern unsigned short* data_ov031_0224b430[3];
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
 extern "C" Struct_ov031_02222b0c_4* CreateSpriteOAMEntry_ov031_0223be44(int, int);
 extern "C" OAMAllocation_ov031_02222ce4* CreateSprite_ov031_0223be70(int, int, int);
-extern "C" void func_ov031_0223bab4(OAMAllocation_ov031_02222ce4*, int, int, int);
+extern "C" void SetSpriteDisplayMode_ov031_0223bab4(OAMAllocation_ov031_02222ce4*, int, int, int);
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4*, int, int);
-extern "C" Struct_ov031_02222b0c_3* func_ov031_0223c458(int, int, int, int, int*, int);
+extern "C" Struct_ov031_02222b0c_3* CreateSpriteTextLayer_ov031_0223c458(int, int, int, int, int*, int);
 extern "C" void DrawTextInBox_ov031_0223c980(Struct_ov031_02222b0c_3*, int, int, int, int, int, unsigned long, const unsigned short*);
 extern "C" OAMAllocation_ov031_02222ce4* func_ov031_0223b8c4(int, int, int);
 extern "C" void* AddTask_ov031_0223e218(void*, void*, void*, int);
@@ -116,13 +116,13 @@ extern "C" ARM void func_ov031_02223c08() {
     }
     for (var3 = 0; var3 < 2; ++var3) {
         gKeyboard_ov031_02250bfc->unknown_fc_[var3] = CreateSprite_ov031_0223be70(0, gCancelAndOKButtonSpriteIds_ov031_022489b4[var3], 1);
-        func_ov031_0223bab4(gKeyboard_ov031_02250bfc->unknown_fc_[var3], -1, 0x200, 0);
+        SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->unknown_fc_[var3], -1, 0x200, 0);
         SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->unknown_fc_[var3], -1, 3);
     }
     var6[1] = 0;
     for (var3 = 0; var3 < 3; ++var3) {
         for (var4 = 0; var4 < 4; ++var4) {
-            gKeyboard_ov031_02250bfc->unknown_0_[var3][var4] = func_ov031_0223c458(0, 28, 2, 0, &var1, 0);
+            gKeyboard_ov031_02250bfc->unknown_0_[var3][var4] = CreateSpriteTextLayer_ov031_0223c458(0, 28, 2, 0, &var1, 0);
             var2 = var4 * 12;
             var0.unknown_0_ = 0;
             for (var5 = 0; var5 < 12;) {
@@ -138,7 +138,7 @@ extern "C" ARM void func_ov031_02223c08() {
         }
     }
     gKeyboard_ov031_02250bfc->unknown_114_ = CreateSprite_ov031_0223be70(0, 0x40, 1);
-    func_ov031_0223bab4(gKeyboard_ov031_02250bfc->unknown_114_, -1, 0x200, 0);
+    SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->unknown_114_, -1, 0x200, 0);
     SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->unknown_114_, -1, 2);
     gKeyboard_ov031_02250bfc->unknown_118_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02223ff8, 0, 0x78);
     SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->unknown_11d_, 0, 0xc0);

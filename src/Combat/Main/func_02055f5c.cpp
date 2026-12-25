@@ -23,7 +23,7 @@ struct Struct_020546c8 {
     SignedAllocatorList keyframes_11c_;
 };
 extern "C" void* func_02055090(Struct_020546c8*);
-extern "C" void* func_020550c0(Struct_020546c8*);
+extern "C" void* GetBeffSpawnConfig_020550c0(Struct_020546c8*);
 extern "C" void func_02058c88(Struct_02055ed0_3*);
 
 #define ToBamAngle(degF) ((int)(4096.0f * (3.14159274f * ((degF) / 180.0f))))
@@ -149,7 +149,7 @@ extern "C" ARM void SpawnBeffParticles_02055f5c(struct Struct_02055f5c_3* emitte
         return;
     }
 
-    Struct_02055f5c_6* spawnConfig = (Struct_02055f5c_6*)func_020550c0(emitter->pBeffResource_30_);
+    Struct_02055f5c_6* spawnConfig = (Struct_02055f5c_6*)GetBeffSpawnConfig_020550c0(emitter->pBeffResource_30_);
     int countVariationPercent = spawnConfig->countVariationPercent_5_;
     int countVariationRandom = rand() % (countVariationPercent * 2);
     float countVariation = (float)(countVariationRandom - countVariationPercent) / 100.0f;

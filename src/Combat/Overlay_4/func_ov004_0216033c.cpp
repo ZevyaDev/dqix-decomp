@@ -12,7 +12,7 @@ enum { Enum_ov004_0216033c_7=6,Enum_ov004_0216033c_11=8,Enum_ov004_0216033c_6=4,
 enum { Enum_ov004_0216033c_7=7,Enum_ov004_0216033c_11=0xb,Enum_ov004_0216033c_6=6,Enum_ov004_0216033c_8=8,Enum_ov004_0216033c_336=0x150,Enum_ov004_0216033c_2128=0x850 };
 #endif
 
-extern "C" void func_ov004_0215f6f4(void* arg0, short arg1, short arg2, int arg3);
+extern "C" void SetAttributesPageNumbers_ov004_0215f6f4(void* menu, short page, short pageCount, int isGreyedOut);
 extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" int GetSkillStrengthBonus_02085fb4(unsigned char* memberData);
@@ -24,7 +24,7 @@ extern "C" int GetSkillMagicalMendingBonus_020861d0(unsigned char* memberData);
 extern "C" int GetSkillMagicalMightBonus_0208623c(unsigned char* memberData);
 extern "C" int GetSkillMaxHPBonus_020862a8(unsigned char* memberData);
 extern "C" int GetSkillMaxMPBonus_02086314(unsigned char* memberData);
-extern "C" void func_ov004_0215e49c(void*, int, int);
+extern "C" void SetMenuTextLabelStringId_ov004_0215e49c(void*, int, int);
 extern "C" extern int func_ov023_021f6f10(void* arg0);
 extern "C" int func_ov004_0215e460(void);
 extern "C" int func_ov004_0215e4e8(void* arg0, int arg1);
@@ -40,7 +40,7 @@ public:
 };
 extern "C" Struct_ov004_0215fdfc_4* FindMenuObject_ov004_0215e47c(void* menu, int id);
 
-extern "C" void* func_ov004_0215e4c0(void* arg0, int arg1);
+extern "C" void* FindMenuWindow_ov004_0215e4c0(void* menu, int id);
 struct Struct_ov004_0215f6f4;
 extern "C" void func_ov023_021f8944(struct Struct_ov004_0215f6f4* arg0, int arg1, int arg2, int arg3);
 
@@ -144,7 +144,7 @@ extern "C" ARM int ShowVocationAttributes_ov004_0216033c(void* menu) {
     *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_7) = 0x64;
     short page = *(signed char*)((char*)D0 + Enum_ov004_0216033c_11);
     short pageCount = *(signed char*)((char*)D0 + Enum_ov004_0216033c_6);
-    func_ov004_0215f6f4(menu, page, pageCount, 0);
+    SetAttributesPageNumbers_ov004_0215f6f4(menu, page, pageCount, 0);
 
     int memberIndex = *(int*)((char*)D0 + 0x1c);
     unsigned char vocationSlot = *(unsigned char*)((char*)D0 + Enum_ov004_0216033c_8);
@@ -244,9 +244,9 @@ extern "C" ARM int ShowVocationAttributes_ov004_0216033c(void* menu) {
 
     {
         if (!(*(Struct_ov004_0216033c_2**)(member + Enum_ov004_0216033c_336))->gender_49c_0_) {
-            func_ov004_0215e49c(menu, 0xe, 2);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 2);
         } else {
-            func_ov004_0215e49c(menu, 0xe, 3);
+            SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xe, 3);
         }
     }
 
@@ -330,7 +330,7 @@ stats_done:
     case 11: vocationStringId = 0xf; break;
     }
     if (func_ov004_0215e460() != 0) vocationStringId = 4;
-    func_ov004_0215e49c(menu, 0xf, vocationStringId);
+    SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xf, vocationStringId);
 
     int vocationTextWidth = func_ov004_0215e4e8(menu, 0xf);
     Struct_ov004_0215fdfc_4* vocationLabel = FindMenuObject_ov004_0215e47c(menu, 0xf);
@@ -399,7 +399,7 @@ stats_done:
         case 25: skillNameStringId = 0x2a; break;
         case 26: skillNameStringId = 0x2b; break;
         }
-        func_ov004_0215e49c(menu, skillNameOffset + 0x2a, skillNameStringId);
+        SetMenuTextLabelStringId_ov004_0215e49c(menu, skillNameOffset + 0x2a, skillNameStringId);
 
         skillPointsNumber = FindMenuObjectById_ov023_021f6880(skillObjectList, skillIndex + 0x5f);
         if (skillPointsNumber) {
@@ -460,7 +460,7 @@ stats_done:
         var67 = 1;
         colorIndex = 3;
     }
-    void* window = func_ov004_0215e4c0(menu, 3);
+    void* window = FindMenuWindow_ov004_0215e4c0(menu, 3);
     if (window) {
         *(unsigned char*)((char*)window + 0x10a) = (unsigned char)colorIndex;
         func_ov023_021f8944((struct Struct_ov004_0215f6f4*)window, (int)(long)menu, var67, 1);

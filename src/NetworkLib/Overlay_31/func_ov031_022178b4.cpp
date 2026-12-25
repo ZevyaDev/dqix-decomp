@@ -21,7 +21,7 @@ struct Struct_ov031_02217604_5 {
 };
 
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
-extern "C" int func_ov031_02218604(void* arg0, const char* arg1, void* arg2, int arg3);
+extern "C" int AddFormFieldToRequest_ov031_02218604(void* request, const char* fieldKey, void* fieldValue, int valueLength);
 extern "C" int func_ov031_02218528(void* arg0, const char* arg1, const char* arg2);
 extern "C" int func_02005aa8(void* arg0);
 
@@ -44,27 +44,27 @@ extern const char gUserAgentFormat_ov031_02249d50[];
 extern const char gUserAgentHeader_ov031_02249d68[];
 extern const char gGameCodeHeader_ov031_02249d74[];
 
-// USA: func_ov031_022178b4
-extern "C" ARM int func_ov031_022178b4(void* arg0, Struct_ov031_02217604_5* arg1, int arg2) {
-    char var0[0x24];
-    FormatToSizedBuffer_020c7170(var0, 0x21, gSDKVersionFormat_ov031_02249cd4, 0x3, 1);
-    if (func_ov031_02218604(arg0, gSDKVersionKey_ov031_02249ce0, var0, strlen(var0)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gUserIdKey_ov031_02249ce8, arg1->userId_0_, strlen(arg1->userId_0_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gPasswordKey_ov031_02249cf0, arg1->password_e_, strlen(arg1->password_e_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gBSSIDKey_ov031_02249cf8, arg1->bssid_41_, strlen(arg1->bssid_41_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gAccessPointInfoKey_ov031_02249d00, arg1->accessPointInfo_6f_, strlen(arg1->accessPointInfo_6f_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gGameCodeKey_ov031_02249d08, arg1->gameCode_15_, strlen(arg1->gameCode_15_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gMakerCodeKey_ov031_02249d10, arg1->makerCode_1a_, strlen(arg1->makerCode_1a_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gUnitCodeKey_ov031_02249d18, &arg1->unitCode_1d_, strlen(&arg1->unitCode_1d_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gMACAddressKey_ov031_02249d20, arg1->macAddress_1f_, strlen(arg1->macAddress_1f_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gLanguageKey_ov031_02249d28, arg1->language_2c_, strlen(arg1->language_2c_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gBirthDateKey_ov031_02249d30, arg1->birthDate_2f_, strlen(arg1->birthDate_2f_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gDeviceTimeKey_ov031_02249d38, arg1->deviceTime_34_, strlen(arg1->deviceTime_34_)) != 0) return 0;
-    if (func_ov031_02218604(arg0, gDeviceNameKey_ov031_02249d40, arg1->deviceName_7e_, func_02005aa8(arg1->deviceName_7e_)*2) != 0) return 0;
-    if (arg2 == 1) {
-        if (func_ov031_02218604(arg0, gSSIDKey_ov031_02249d48, arg1->ssid_4e_, strlen(arg1->ssid_4e_)) != 0) return 0;
+// USA: AddLoginInfoToRequest_ov031_022178b4
+extern "C" ARM int AddLoginInfoToRequest_ov031_022178b4(void* request, Struct_ov031_02217604_5* loginInfo, int isSSIDIncluded) {
+    char versionText[0x24];
+    FormatToSizedBuffer_020c7170(versionText, 0x21, gSDKVersionFormat_ov031_02249cd4, 0x3, 1);
+    if (AddFormFieldToRequest_ov031_02218604(request, gSDKVersionKey_ov031_02249ce0, versionText, strlen(versionText)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gUserIdKey_ov031_02249ce8, loginInfo->userId_0_, strlen(loginInfo->userId_0_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gPasswordKey_ov031_02249cf0, loginInfo->password_e_, strlen(loginInfo->password_e_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gBSSIDKey_ov031_02249cf8, loginInfo->bssid_41_, strlen(loginInfo->bssid_41_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gAccessPointInfoKey_ov031_02249d00, loginInfo->accessPointInfo_6f_, strlen(loginInfo->accessPointInfo_6f_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gGameCodeKey_ov031_02249d08, loginInfo->gameCode_15_, strlen(loginInfo->gameCode_15_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gMakerCodeKey_ov031_02249d10, loginInfo->makerCode_1a_, strlen(loginInfo->makerCode_1a_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gUnitCodeKey_ov031_02249d18, &loginInfo->unitCode_1d_, strlen(&loginInfo->unitCode_1d_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gMACAddressKey_ov031_02249d20, loginInfo->macAddress_1f_, strlen(loginInfo->macAddress_1f_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gLanguageKey_ov031_02249d28, loginInfo->language_2c_, strlen(loginInfo->language_2c_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gBirthDateKey_ov031_02249d30, loginInfo->birthDate_2f_, strlen(loginInfo->birthDate_2f_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gDeviceTimeKey_ov031_02249d38, loginInfo->deviceTime_34_, strlen(loginInfo->deviceTime_34_)) != 0) return 0;
+    if (AddFormFieldToRequest_ov031_02218604(request, gDeviceNameKey_ov031_02249d40, loginInfo->deviceName_7e_, func_02005aa8(loginInfo->deviceName_7e_)*2) != 0) return 0;
+    if (isSSIDIncluded == 1) {
+        if (AddFormFieldToRequest_ov031_02218604(request, gSSIDKey_ov031_02249d48, loginInfo->ssid_4e_, strlen(loginInfo->ssid_4e_)) != 0) return 0;
     }
-    FormatToSizedBuffer_020c7170(var0, 0x21, gUserAgentFormat_ov031_02249d50, 0x3, 1);
-    if (func_ov031_02218528(arg0, gUserAgentHeader_ov031_02249d68, var0) != 0) return 0;
-    return func_ov031_02218528(arg0, gGameCodeHeader_ov031_02249d74, arg1->gameCode_15_) == 0;
+    FormatToSizedBuffer_020c7170(versionText, 0x21, gUserAgentFormat_ov031_02249d50, 0x3, 1);
+    if (func_ov031_02218528(request, gUserAgentHeader_ov031_02249d68, versionText) != 0) return 0;
+    return func_ov031_02218528(request, gGameCodeHeader_ov031_02249d74, loginInfo->gameCode_15_) == 0;
 }

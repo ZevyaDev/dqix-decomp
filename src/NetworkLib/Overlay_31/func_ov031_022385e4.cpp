@@ -16,7 +16,7 @@ namespace DuplicatePool {
 }
 extern unsigned char data_ov031_02249394[];
 extern "C" void FreeSprite_ov031_0223ba20(void*);
-extern "C" void func_ov031_0223c534(Struct_ov031_02226d48*);
+extern "C" void FreeSpriteTextLayer_ov031_0223c534(Struct_ov031_02226d48*);
 extern "C" void QueueTaskRemoval_ov031_0223e2c0(int, int);
 extern "C" void FreeAndClearPointer_ov031_0223cf70(Struct_ov031_022385e4**);
 #define REG_DISPLAY_CONTROL (*(volatile unsigned int*)0x04000000)
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_022385e4(int arg0) {
             FreeSprite_ov031_0223ba20(gDialog_ov031_02290d10->buttonSprites_8_[var0]);
         var0++;
     } while (var0 < data_ov031_02249394[gDialog_ov031_02290d10->unknown_1c_]);
-    func_ov031_0223c534(gDialog_ov031_02290d10->unknown_10_);
+    FreeSpriteTextLayer_ov031_0223c534(gDialog_ov031_02290d10->unknown_10_);
     QueueTaskRemoval_ov031_0223e2c0(1, arg0);
     FreeAndClearPointer_ov031_0223cf70(&DuplicatePool::gDialog_ov031_02290d10);
 }

@@ -233,7 +233,7 @@ struct Struct_ov023_021edf54_21 {
 extern "C" Struct_ov023_021edf54_10 _ZZ21inline_ov023_021f4c04vE1s;
 
 extern "C" {
-int func_ov023_021f5340(void* arg0);
+int UpdateExperienceAdjustTableLoad_ov023_021f5340(void* experienceAdjustTable);
 void* func_0202ae18();
 int CollectPartyCombatantIndices_ov000_0215e9fc(Struct_ov023_021edf54_14* battle, short* indices, int maxCount, unsigned int filterFlags);
 int CollectAllEnemyCombatantIndices_ov000_0215ec1c(Struct_ov023_021edf54_14* battle, short* indices, int maxCount, int arg3);
@@ -287,7 +287,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
     short indices[0x10];
     short livingIndices[4];
     GameState* gameState = GameState::GetInstance();
-    if (!func_ov023_021f5340(_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->experienceAdjustTable_f4_))
+    if (!UpdateExperienceAdjustTableLoad_ov023_021f5340(_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->experienceAdjustTable_f4_))
         return battleScene->step_eac_;
     if (BackgroundLoader::GetInstance()->GetNumQueuedTasks() > 0)
         return battleScene->step_eac_;

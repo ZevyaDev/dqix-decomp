@@ -24,7 +24,7 @@ extern "C" unsigned int func_ov031_0220db64(unsigned int);
 extern "C" int func_ov031_0220d8f4(unsigned short);
 extern "C" int StartWirelessSearch_020d5340(int, WirelessSearchSettings_02101680*);
 extern "C" int func_020d5490(int);
-extern "C" int func_ov031_0220db6c();
+extern "C" int ResetAccessPointWireless_ov031_0220db6c();
 extern "C" void func_ov031_0220e1e0(Struct_ov031_0220defc*);
 
 // USA: func_ov031_0220defc
@@ -73,7 +73,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
             var0 = func_020d5490((int)func_ov031_0220e1e0);
             break;
         case 13:
-            func_ov031_0220db6c();
+            ResetAccessPointWireless_ov031_0220db6c();
             return;
         }
         switch (var0) {
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
         }
         break;
     case 1:
-        func_ov031_0220db6c();
+        ResetAccessPointWireless_ov031_0220db6c();
         return;
     case 2:
     case 3:

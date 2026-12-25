@@ -26,11 +26,11 @@ struct Struct_ov031_0220f8a8_2 {
     unsigned char unknown_14_[0x400];
 };
 extern Struct_ov031_0220f8a8* gDataTransferWorker_ov031_0224e580;
-extern "C" int func_ov031_0220fe44(int (*)(int*));
+extern "C" int BeginDataTransferRequest_ov031_0220fe44(int (*)(int*));
 extern "C" int func_ov031_0220ff34(int*);
-extern "C" int func_ov031_0220ff18(void*);
-extern "C" void func_ov031_0220fea0();
-extern "C" void func_ov031_0220fed8();
+extern "C" int SendDataTransferMessage_ov031_0220ff18(void*);
+extern "C" void WaitForDataTransferReply_ov031_0220fea0();
+extern "C" void EndDataTransferRequest_ov031_0220fed8();
 
 // USA: func_ov031_0220f8a8
 extern "C" ARM void func_ov031_0220f8a8() {
@@ -45,8 +45,8 @@ extern "C" ARM void func_ov031_0220f8a8() {
     var1->unknown_10_ = gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_14_;
     var1->unknown_c_ = gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_4_;
     VectorizedInvertedMemcpy(var2, var1->unknown_14_, var3);
-    if (func_ov031_0220fe44(func_ov031_0220ff34)) {
-        if (func_ov031_0220ff18(var0)) {
+    if (BeginDataTransferRequest_ov031_0220fe44(func_ov031_0220ff34)) {
+        if (SendDataTransferMessage_ov031_0220ff18(var0)) {
             int var4 = 1;
             if (var3 < gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_14_) do {
                 unsigned int var5 = gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_14_ - var3;
@@ -58,16 +58,16 @@ extern "C" ARM void func_ov031_0220f8a8() {
                 var1->unknown_c_ = !var4;
                 var1->unknown_10_ = var5;
                 VectorizedInvertedMemcpy(var2 + var3, var1->unknown_14_, var5);
-                if (!func_ov031_0220ff18(var0)) break;
+                if (!SendDataTransferMessage_ov031_0220ff18(var0)) break;
                 var3 += var5;
                 gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_18_ = var3;
             } while (var3 < gDataTransferWorker_ov031_0224e580->unknown_24_->unknown_14_);
             if (var4) {
-                func_ov031_0220fea0();
+                WaitForDataTransferReply_ov031_0220fea0();
                 Struct_ov031_0220f8a8_3* var6 = gDataTransferWorker_ov031_0224e580->unknown_24_;
                 if (var3 != var6->unknown_24_) var6->unknown_20_ = 0;
             }
         }
     }
-    func_ov031_0220fed8();
+    EndDataTransferRequest_ov031_0220fed8();
 }

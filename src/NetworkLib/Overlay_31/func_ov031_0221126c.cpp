@@ -3,7 +3,7 @@
 extern "C" int func_ov031_0220f4bc(void);
 extern "C" int func_ov031_022101e0(void);
 extern "C" int func_ov031_02211410(void);
-extern "C" void func_ov031_02211b98(int arg0, void* arg1, int arg2);
+extern "C" void FreeNetworkMemory_ov031_02211b98(int allocationLabel, void* block, int arg2);
 
 struct Struct_ov031_0221126c {
 	int unknown_0_;
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov031_0221126c(void) {
 	if (!func_ov031_022101e0()) var0 = 0;
 	if (var0) {
 		int var2 = func_ov031_02211410();
-		func_ov031_02211b98(0x53574300, gDataTransferSession_ov031_0224e590, var2);
+		FreeNetworkMemory_ov031_02211b98(0x53574300, gDataTransferSession_ov031_0224e590, var2);
 		gDataTransferSession_ov031_0224e590 = NULL;
 	}
 	return var0;

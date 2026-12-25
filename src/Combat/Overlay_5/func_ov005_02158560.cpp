@@ -26,18 +26,18 @@ extern int gSoundEffectManager_02108760;
 
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
-// USA: func_ov005_02158560
-extern "C" ARM int func_ov005_02158560(Struct_ov005_02153954* arg0, unsigned char arg1, int arg2) {
-    if (arg1 == arg0->unknown_3dbc_)
+// USA: SelectEquipMenuCategory_ov005_02158560
+extern "C" ARM int SelectEquipMenuCategory_ov005_02158560(Struct_ov005_02153954* equipMenuUI, unsigned char categoryIndex, int isSilent) {
+    if (categoryIndex == equipMenuUI->unknown_3dbc_)
         return 0;
-    if (arg2 == 0)
+    if (isSilent == 0)
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-    arg0->unknown_3dbe_ = arg0->unknown_3dbc_;
-    arg0->unknown_3dbf_ = arg0->unknown_3dbd_;
-    arg0->unknown_3dfc_[arg0->unknown_3dbc_] = arg0->unknown_3dbd_;
-    arg0->unknown_3dbc_ = arg1;
-    arg0->unknown_3dbd_ = arg0->unknown_3dfc_[arg0->unknown_3dbc_];
-    arg0->flags_3dcc_ |= 0x800 | 0x40;
-    arg0->unknown_3daa_ = 0;
+    equipMenuUI->unknown_3dbe_ = equipMenuUI->unknown_3dbc_;
+    equipMenuUI->unknown_3dbf_ = equipMenuUI->unknown_3dbd_;
+    equipMenuUI->unknown_3dfc_[equipMenuUI->unknown_3dbc_] = equipMenuUI->unknown_3dbd_;
+    equipMenuUI->unknown_3dbc_ = categoryIndex;
+    equipMenuUI->unknown_3dbd_ = equipMenuUI->unknown_3dfc_[equipMenuUI->unknown_3dbc_];
+    equipMenuUI->flags_3dcc_ |= 0x800 | 0x40;
+    equipMenuUI->unknown_3daa_ = 0;
     return 1;
 }

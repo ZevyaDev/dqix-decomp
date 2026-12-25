@@ -2,7 +2,7 @@
 #include <NitroSDK/Memory.h>
 
 struct Struct_020b1d70;
-extern "C" ARM int func_ov031_0223dd34(unsigned char* arg0, int arg1);
+extern "C" ARM int GetBoundedStringLength_ov031_0223dd34(unsigned char* text, int lengthLimit);
 extern "C" void func_ov031_0223c8d4(Struct_020b1d70* arg0, int arg1, int arg2, int arg3, int arg4, unsigned short* arg5, int arg6);
 
 struct Struct_ov031_0222c45c {
@@ -27,7 +27,7 @@ extern Struct_ov031_02290c8c_11 gAccessPointListPage_ov031_02290c8c;
 // USA: func_ov031_0222c45c
 extern "C" ARM void func_ov031_0222c45c(int arg0, int arg1) {
     unsigned short var0[0x11];
-    int var1 = func_ov031_0223dd34(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_0_[arg0].unknown_0_, 0x20);
+    int var1 = GetBoundedStringLength_ov031_0223dd34(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_0_[arg0].unknown_0_, 0x20);
     int var2 = arg1 * 0x1c;
     if (arg0 >= gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_51_) return;
     if (var1 <= 0x10) var2 += 6;

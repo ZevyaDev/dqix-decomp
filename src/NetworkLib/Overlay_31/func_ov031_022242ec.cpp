@@ -3,7 +3,7 @@
 struct Struct_ov031_022489c4 { unsigned short unknown_0_, unknown_2_; };
 struct Struct_ov031_022493b8 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_; };
 extern Struct_ov031_022493b8 gFullScreenTouchRect_ov031_022493b8;
-extern "C" void func_ov031_0223cb34(Struct_ov031_022489c4*, Struct_ov031_022489c4*, Struct_ov031_022493b8*);
+extern "C" void MakeTouchRect_ov031_0223cb34(Struct_ov031_022489c4*, Struct_ov031_022489c4*, Struct_ov031_022493b8*);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 
 struct Struct_ov031_022242ec {
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov031_022242ec() {
         var1 = &data_ov031_022489c8;
         var3 = 0;
         do {
-            func_ov031_0223cb34(var2, var1, &var0);
+            MakeTouchRect_ov031_0223cb34(var2, var1, &var0);
             if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
                 if (!gKeyboard_ov031_02250bfc->unknown_124_) {
                     PlayWifiSetupSoundEffect_ov031_02236878(9);
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov031_022242ec() {
         var5 = gKeyboardSpecialKeyPositions_ov031_022489e4;
         var6 = 0;
         do {
-            func_ov031_0223cb34(var5, var4, &var0);
+            MakeTouchRect_ov031_0223cb34(var5, var4, &var0);
             if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
                 if ((var6 == 3 && !gKeyboard_ov031_02250bfc->unknown_123_) || (var6 == 2 && !gKeyboard_ov031_02250bfc->unknown_124_)) {
                     PlayWifiSetupSoundEffect_ov031_02236878(9);
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov031_022242ec() {
         var7 = &data_ov031_022489c4;
         var9 = 0;
         do {
-            func_ov031_0223cb34(var8, var7, &var0);
+            MakeTouchRect_ov031_0223cb34(var8, var7, &var0);
             if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
                 PlayWifiSetupSoundEffect_ov031_02236878(0);
                 gKeyboard_ov031_02250bfc->unknown_11e_ = var9 + 51;

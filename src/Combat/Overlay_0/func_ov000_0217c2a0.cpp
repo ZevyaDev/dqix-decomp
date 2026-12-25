@@ -3,7 +3,7 @@
 
 struct PartyMember_02054000;
 extern "C" void* GetEquippedWeaponItemData_02054000(struct PartyMember_02054000* gameObject);
-extern "C" int func_ov000_0217538c(void* arg0);
+extern "C" int CountListedEnemyGroups_ov000_0217538c(void* battleUI);
 
 struct Struct_ov000_02184294_10 {
 #if defined(jpn)
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov000_0217c2a0(void* arg0) {
                     var1 = 1;
                 } else {
                     if (var7->unknown_0_0_) {
-                        if (func_ov000_0217538c(data_ov000_02184294.pBattleUI_8_) == 1) {
+                        if (CountListedEnemyGroups_ov000_0217538c(data_ov000_02184294.pBattleUI_8_) == 1) {
                             var1 = 1;
                         }
                     }

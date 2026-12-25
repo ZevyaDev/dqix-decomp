@@ -11,25 +11,25 @@ extern char gStringFormat_020f2dc8;
 extern char gApostropheTag_020f2dcb;
 extern char data_020f2dcf;
 
-// USA: func_020e462c
-extern "C" ARM char* func_020e462c(char* arg0, char* arg1, char* arg2) {
-    if (arg1 != 0 && *arg1 != 0) {
-        arg0 += sprintf(arg0, &gStringFormat_020f2dc8, arg1);
-        int var0;
-        if (arg1 == 0) goto setFlag1;
+// USA: AppendNameWithArticle_020e462c
+extern "C" ARM char* AppendNameWithArticle_020e462c(char* outText, char* article, char* name) {
+    if (article != 0 && *article != 0) {
+        outText += sprintf(outText, &gStringFormat_020f2dc8, article);
+        int isSpaceNeeded;
+        if (article == 0) goto setFlag1;
         {
-            int var1 = func_020d2ff0(arg1);
-            if (var1 <= 3) goto setFlag1;
-            var0 = memcmp(arg1 + (var1 - 3), &gApostropheTag_020f2dcb, 3);
+            int articleLength = func_020d2ff0(article);
+            if (articleLength <= 3) goto setFlag1;
+            isSpaceNeeded = memcmp(article + (articleLength - 3), &gApostropheTag_020f2dcb, 3);
             goto flagDone;
         }
     setFlag1:
-        var0 = 1;
+        isSpaceNeeded = 1;
     flagDone:
-        if (var0 != 0) {
-            arg0 += sprintf(arg0, &data_020f2dcf);
+        if (isSpaceNeeded != 0) {
+            outText += sprintf(outText, &data_020f2dcf);
         }
     }
-    arg0 += sprintf(arg0, arg2);
-    return arg0;
+    outText += sprintf(outText, name);
+    return outText;
 }

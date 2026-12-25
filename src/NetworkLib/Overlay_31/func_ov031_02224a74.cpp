@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0223d394(int arg0);
+extern "C" int AreKeysPressedOrRepeated_ov031_0223d394(int keys);
 extern "C" void func_ov031_02225148(int arg0);
 extern "C" int AreKeysPressed_ov031_0223d354(int keys);
-extern "C" int func_ov031_0223d3d4(int arg0);
+extern "C" int AreKeysReleased_ov031_0223d3d4(int keys);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" void func_ov031_02224f20(int);
 extern "C" ARM void func_ov031_022247bc(void);
@@ -28,10 +28,10 @@ extern "C" unsigned char data_ov031_022489b8[];
 
 // USA: func_ov031_02224a74
 extern "C" ARM void func_ov031_02224a74(void) {
-    if (func_ov031_0223d394(0x20)) func_ov031_02225148(0);
-    if (func_ov031_0223d394(0x40)) func_ov031_02225148(1);
-    if (func_ov031_0223d394(0x10)) func_ov031_02225148(2);
-    if (func_ov031_0223d394(0x80)) func_ov031_02225148(3);
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x20)) func_ov031_02225148(0);
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x40)) func_ov031_02225148(1);
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x10)) func_ov031_02225148(2);
+    if (AreKeysPressedOrRepeated_ov031_0223d394(0x80)) func_ov031_02225148(3);
 
     if (AreKeysPressed_ov031_0223d354(1)) {
         Struct_ov031_02224a74* var0 = gKeyboard_ov031_02250bfc;
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov031_02224a74(void) {
         }
     }
 
-    if (func_ov031_0223d394(2)) {
+    if (AreKeysPressedOrRepeated_ov031_0223d394(2)) {
         Struct_ov031_02224a74* var4 = gKeyboard_ov031_02250bfc;
         if (var4->unknown_123_ == 0) {
             if (var4->unknown_125_ != 0) {
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov031_02224a74(void) {
         }
         var4->unknown_11c_ = 0x80;
         goto after_field36_check;
-    } else if (func_ov031_0223d3d4(2)) {
+    } else if (AreKeysReleased_ov031_0223d3d4(2)) {
         gKeyboard_ov031_02250bfc->unknown_125_ = 0;
     }
 after_field36_check:

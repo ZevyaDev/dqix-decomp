@@ -12,39 +12,39 @@ struct ActiveZone_020fdd44 {
 };
 
 struct Struct_ov017_021d446c {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_0_ : 4;
+    unsigned char monsterSlot_3_0_ : 4;
 };
 
 struct Struct_ov017_021d446c_2 {
-    int unknown_0_;
-    ActiveZone_020fdd44* unknown_4_;
-    GameObject* unknown_8_;
+    int objectIndex_0_;
+    ActiveZone_020fdd44* pActiveZone_4_;
+    GameObject* pFieldMonster_8_;
 };
 
-// USA: func_ov017_021d446c
-extern "C" ARM int func_ov017_021d446c(Struct_ov017_021d446c* arg0, Struct_ov017_021d446c_2* arg1, int arg2) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetZone3D_02012fe4();
-    struct ActiveZone_020fdd44* var2 = GetActiveZones_02027ca4();
+// USA: FindPacketFieldMonster_ov017_021d446c
+extern "C" ARM int FindPacketFieldMonster_ov017_021d446c(Struct_ov017_021d446c* monsterReference, Struct_ov017_021d446c_2* foundMonster, int state) {
+    GameState* gameState = GameState::GetInstance();
+    void* zone = GetZone3D_02012fe4();
+    struct ActiveZone_020fdd44* activeZones = GetActiveZones_02027ca4();
 
-    if (arg0->unknown_0_ != *(unsigned short*)var1 && arg2 != 1) {
+    if (monsterReference->zoneId_0_ != *(unsigned short*)zone && state != 1) {
         return 0;
     }
 
-    struct ActiveZone_020fdd44* var3 = FindActiveZone_02028bd0(var2, arg0->unknown_0_);
-    arg1->unknown_4_ = var3;
-    if (var3 == 0) return 0;
+    struct ActiveZone_020fdd44* activeZone = FindActiveZone_02028bd0(activeZones, monsterReference->zoneId_0_);
+    foundMonster->pActiveZone_4_ = activeZone;
+    if (activeZone == 0) return 0;
 
-    int var4 = 112 + var3->unknown_2_0_ * 12 + arg0->unknown_3_0_;
-    arg1->unknown_0_ = var4;
-    GameObject* var5 = var0->GetMaybeFieldMonsterByIndex(var4);
-    arg1->unknown_8_ = var5;
-    if (var5 == 0) return 0;
+    int objectIndex = 112 + activeZone->unknown_2_0_ * 12 + monsterReference->monsterSlot_3_0_;
+    foundMonster->objectIndex_0_ = objectIndex;
+    GameObject* fieldMonster = gameState->GetMaybeFieldMonsterByIndex(objectIndex);
+    foundMonster->pFieldMonster_8_ = fieldMonster;
+    if (fieldMonster == 0) return 0;
 
-    int var6 = *(int*)((char*)var5 + 0x130);
-    if (var6 == 8) return 0;
-    if (var6 == 9) return 0;
+    int currentState = *(int*)((char*)fieldMonster + 0x130);
+    if (currentState == 8) return 0;
+    if (currentState == 9) return 0;
     return 1;
 }

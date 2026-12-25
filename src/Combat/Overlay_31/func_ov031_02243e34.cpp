@@ -49,13 +49,13 @@ struct Struct_ov004_0215c900 {
 
 struct Struct_02245528;
 extern "C" void func_ov031_022125c8();
-extern "C" int func_ov031_0221268c();
-extern "C" void func_ov031_022120f8();
-extern "C" void func_ov031_02245528(Struct_02245528*, int);
+extern "C" int UpdateAccountRequest_ov031_0221268c();
+extern "C" void CloseNetworkConnection_ov031_022120f8();
+extern "C" void SetWirelessSessionState_ov031_02245528(Struct_02245528*, int);
 extern "C" int func_ov031_0221244c(void*, void*);
 extern "C" int func_ov017_021b2090(Struct_ov004_021589e8, Struct_ov004_021589e8);
 extern "C" void func_ov031_02212784();
-extern "C" void func_ov031_02245478(Struct_02245528*);
+extern "C" void EndWirelessSessionWithError_ov031_02245478(Struct_02245528*);
 
 #if defined(jpn)
 extern "C" void func_ov031_02211c50(int);
@@ -77,12 +77,12 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
         var0[0x35] = 5;
         break;
     case 5: {
-        int var1 = func_ov031_0221268c();
+        int var1 = UpdateAccountRequest_ov031_0221268c();
         if (var1 == 3) var0[0x35] = 6;
         else if (var1 == 4) var0[0x35] = 8;
         else if (var1 == 5 || var1 == 0) {
-            func_ov031_022120f8();
-            func_ov031_02245528((Struct_02245528*)arg0, 0);
+            CloseNetworkConnection_ov031_022120f8();
+            SetWirelessSessionState_ov031_02245528((Struct_02245528*)arg0, 0);
         }
         int& var2 = *(int*)(var0 + 0x384);
         if (var2 < 0x46000) var2 += 0x333;
@@ -131,9 +131,9 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
         if (var0[0x374] & 0x80) var0[0x35] = 7;
         else if (var0[0x374] & 2) {
             var0[0x3d0] = 1;
-            func_ov031_02245528((Struct_02245528*)arg0, 5);
+            SetWirelessSessionState_ov031_02245528((Struct_02245528*)arg0, 5);
         } else if (!(var0[0x374] & 1)) var0[0x35] = 7;
-        else func_ov031_02245528((Struct_02245528*)arg0, 4);
+        else SetWirelessSessionState_ov031_02245528((Struct_02245528*)arg0, 4);
         break;
     }
     case 7:
@@ -141,8 +141,8 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
         var0[0x35] = 5;
         break;
     case 8:
-        func_ov031_02245478((Struct_02245528*)arg0);
-        func_ov031_022120f8();
+        EndWirelessSessionWithError_ov031_02245478((Struct_02245528*)arg0);
+        CloseNetworkConnection_ov031_022120f8();
         break;
     }
 }

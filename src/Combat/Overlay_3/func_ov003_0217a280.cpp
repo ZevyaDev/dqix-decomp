@@ -8,7 +8,7 @@ struct MenuLayout_0207fdcc_2 {
 #endif
     short cursorTextId_36_;
 };
-extern "C" int func_020811d0(struct MenuLayout_0207fdcc_2* arg0, int arg1);
+extern "C" int IsMenuLayoutWindowOpen_020811d0(struct MenuLayout_0207fdcc_2* menuLayout, int windowId);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov003_0217a280(struct Struct_ov003_0217a280* arg0) {
     struct MenuLayout_0207fdcc_2* var0 = arg0->unknown_89c_;
     if (arg0->unknown_103f_ == 0) {
         arg0->unknown_ffe_ = 2;
-        if (func_020811d0(var0, arg0->unknown_ffe_) == 0) {
+        if (IsMenuLayoutWindowOpen_020811d0(var0, arg0->unknown_ffe_) == 0) {
             if (arg0->unknown_1004_ < 0) {
                 arg0->unknown_1004_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->unknown_ffe_);
             }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02206d90(void);
+extern "C" int AdvanceIPStackShutdown_ov031_02206d90(void);
 extern "C" void func_ov031_02200534(void);
 extern "C" int func_ov031_022050c4(void);
 extern "C" void func_ov031_02200524(int arg0);
@@ -29,11 +29,11 @@ extern "C" ARM int func_ov031_02206c44(void) {
 		data_ov031_0224e1c4 = gLocalIPAddress_ov031_0224c9d0;
 	}
 
-	int var0 = func_ov031_02206d90();
+	int var0 = AdvanceIPStackShutdown_ov031_02206d90();
 	if (var0 == -26) {
 		do {
 			SleepCurrentContext(100);
-			var0 = func_ov031_02206d90();
+			var0 = AdvanceIPStackShutdown_ov031_02206d90();
 		} while (var0 == -26);
 	}
 

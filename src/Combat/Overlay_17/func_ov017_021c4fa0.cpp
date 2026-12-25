@@ -32,7 +32,7 @@ extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone_020fdd44* zones, int zoneId);
 
 struct Struct_ov017_0218e674;
-extern "C" int func_ov017_021bd3a4(Struct_ov017_0218e674* arg0);
+extern "C" int IsEventTaskActive_ov017_021bd3a4(Struct_ov017_0218e674* eventTask);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" int func_ov017_021b8b94(void* arg0);
@@ -130,7 +130,7 @@ extern "C" ARM void SendZoneEntryReply_ov017_021c4fa0(int protagonistObjectIndex
                 isEventZone = 0;
             }
         }
-        if (func_ov017_021bd3a4((Struct_ov017_0218e674*)eventTask) && eventTask->isSentToGuests_12_ != 0 && eventTask->isScriptFinished_106_ == 0 && isEventZone) {
+        if (IsEventTaskActive_ov017_021bd3a4((Struct_ov017_0218e674*)eventTask) && eventTask->isSentToGuests_12_ != 0 && eventTask->isScriptFinished_106_ == 0 && isEventZone) {
             body->arrivalSyncType_1_ = 1;
             if (eventTask->syncEventId_18_ == 0) {
                 body->eventOrBattleId_2_ = eventTask->eventId_8_;

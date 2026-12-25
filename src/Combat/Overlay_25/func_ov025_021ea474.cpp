@@ -8,7 +8,7 @@ struct BattleAction_ov000_0215440c_2;
 extern "C" void* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 struct BattleAction_ov000_0215440c;
 extern "C" void* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
-extern "C" int func_ov025_021ed380(char* arg0, unsigned short arg1, short arg2, int arg3, int arg4, short arg5, unsigned short arg6);
+extern "C" int QueueBattleMessage_ov025_021ed380(char* messageQueue, unsigned short messageId, short targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" void func_ov025_021ed350(char* arg0, int arg1, unsigned short arg2);
 extern "C" void* FindActionData_02079e2c(char*, int);
 
@@ -51,15 +51,15 @@ extern "C" ARM void QueueActionOpeningMessage_ov025_021ea474(char* bactResources
             Struct_ov025_021ea474_3* actorCombatant = (Struct_ov025_021ea474_3*)((GameState*)gameState)->GetCombatantByIndex(actor->combatantIndex_20_);
             if (actorCombatant != 0) targetIndex = *(short*)(actorCombatant->pCurrentStats_138_ + 0x2a);
         }
-        func_ov025_021ed380(bactResources + 0x5e8, action->messageId_18_, targetIndex, 0, 0, -1, 0);
+        QueueBattleMessage_ov025_021ed380(bactResources + 0x5e8, action->messageId_18_, targetIndex, 0, 0, -1, 0);
         if (action->messageId_18_ == 0xfa) {
             func_ov025_021ed350(bactResources + 0x5e8, (unsigned short)(*(unsigned char*)(bactResources + 0x738) - 1), 0x1130);
-            func_ov025_021ed380(bactResources + 0x5e8, 0x1e0, targetIndex, 0, 0, -1, 100);
+            QueueBattleMessage_ov025_021ed380(bactResources + 0x5e8, 0x1e0, targetIndex, 0, 0, -1, 100);
         }
         Struct_ov025_021ea474_4* actionData = (Struct_ov025_021ea474_4*)FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)action->actionId_0_);
         if ((actionData != 0 && ((actionData->unknown_18_ << 16) >> 28) == 2) || action->actionId_0_ == 0x5c || action->actionId_0_ == 0x67 ||
             action->actionId_0_ == 0xa0 || action->actionId_0_ == 0xbf) {
-            func_ov025_021ed380(bactResources + 0x5e8, action->criticalMessageId_22_, targetIndex, 0, 0, -1, 0);
+            QueueBattleMessage_ov025_021ed380(bactResources + 0x5e8, action->criticalMessageId_22_, targetIndex, 0, 0, -1, 0);
             action->criticalMessageId_22_ = 0;
         }
     }

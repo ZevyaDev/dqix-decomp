@@ -2,10 +2,10 @@
 
 extern int data_ov031_0229199c;
 extern "C" void GatherRandomSeed_020c9b10(void*);
-extern "C" void func_ov031_02209e28(void*, int);
+extern "C" void MixSeedIntoRandomPool_ov031_02209e28(void*, int);
 
 // USA: func_ov031_02241318
 extern "C" ARM void func_ov031_02241318(void) {
 	GatherRandomSeed_020c9b10(&data_ov031_0229199c);
-	func_ov031_02209e28(&data_ov031_0229199c, 0x20);
+	MixSeedIntoRandomPool_ov031_02209e28(&data_ov031_0229199c, 0x20);
 }

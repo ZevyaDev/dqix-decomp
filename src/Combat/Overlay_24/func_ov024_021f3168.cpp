@@ -4,7 +4,7 @@
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, unsigned short* indices, int maxCount, int filterFlags);
 struct Struct_ov024_021ed9dc;
-extern "C" int func_ov024_021ed9dc(struct Struct_ov024_021ed9dc* arg0, int arg1);
+extern "C" int IsSpellcasterWithoutReflect_ov024_021ed9dc(struct Struct_ov024_021ed9dc* targetSelector, int combatantIndex);
 
 extern unsigned short gInitialPartyCombatantIndices_ov024_021fed8c;
 
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov024_021f3168(int* arg0, int arg1, int arg2, int* arg3,
 
 	int var7 = 0;
 	for (int var8 = 0; var8 < var6; var8++) {
-		if (func_ov024_021ed9dc((struct Struct_ov024_021ed9dc*)arg0, *(short*)&var1[var8])) {
+		if (IsSpellcasterWithoutReflect_ov024_021ed9dc((struct Struct_ov024_021ed9dc*)arg0, *(short*)&var1[var8])) {
 			var7 = 1;
 			break;
 		}

@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern "C" int func_ov031_0221b6f0(int, int, int);
+extern "C" int ReadNVRAM_ov031_0221b6f0(int, int, int);
 
-// USA: func_ov031_0221b7fc
-extern "C" ARM int func_ov031_0221b7fc(int arg0, int arg1, int arg2, int arg3) {
-	if (func_ov031_0221b6f0(arg1, arg2, arg3) == 0) return 0;
-	return memcmp((const void*)(arg0), (const void*)(arg3), arg2) == 0;
+// USA: VerifyNVRAMBlock_ov031_0221b7fc
+extern "C" ARM int VerifyNVRAMBlock_ov031_0221b7fc(int expectedBytes, int nvramOffset, int size, int readbackBuffer) {
+	if (ReadNVRAM_ov031_0221b6f0(nvramOffset, size, readbackBuffer) == 0) return 0;
+	return memcmp((const void*)(expectedBytes), (const void*)(readbackBuffer), size) == 0;
 }

@@ -11,7 +11,7 @@ extern "C" int *func_0202ae18(void);
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
-extern "C" int func_ov002_02154b94(void *arg0, int arg1);
+extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
 extern "C" void *FindActionDamageData_02079ee0(void *actionTables, int damageId);
 
 struct Struct_ov002_02153ccc {
@@ -39,8 +39,8 @@ struct Struct_ov002_02153ccc_3 {
 };
 
 extern "C" void func_ov002_02153e90(Struct_ov002_02153ccc *arg0);
-extern "C" int func_ov002_02154a6c(void *arg0, int arg1, int arg2);
-extern "C" int func_ov002_021538e4(void *arg0, Struct_ov002_02153ccc_3 *arg1, void *arg2, int arg3);
+extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex);
+extern "C" int RollFieldRestoreAmount_ov002_021538e4(void *actionContext, Struct_ov002_02153ccc_3 *actionData, void *damageData, int casterIndex);
 extern "C" unsigned short RestorePartyMemberHP_ov002_021548c4(void *actionContext, int memberIndex, int amount, Struct_ov002_02153ccc *outResult);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
@@ -61,11 +61,11 @@ extern "C" ARM int HealFieldActionTargets_ov002_02153ccc(void **actionContext, S
         int targetIndex           = request->targetIndices_4_[i];
         int amount;
         if (!IsInParty_02086ef0(party, targetIndex)) effectResult->isReplyPending_4_ = 1;
-        if (!func_ov002_02154a6c(actionContext, targetIndex, request->casterIndex_2_)) {
+        if (!ArePartyMembersInSameZone_ov002_02154a6c(actionContext, targetIndex, request->casterIndex_2_)) {
             effectResult->result_0_ = 1;
             continue;
         }
-        if (func_ov002_02154b94(actionContext, targetIndex)) {
+        if (IsPartyMemberInBattle_ov002_02154b94(actionContext, targetIndex)) {
             effectResult->result_0_ = 2;
             continue;
         }
@@ -75,7 +75,7 @@ extern "C" ARM int HealFieldActionTargets_ov002_02153ccc(void **actionContext, S
         } else {
             void *damageData = FindActionDamageData_02079ee0(*actionContext, actionData->damageId_9_6_);
             if (damageData == 0) continue;
-            amount = func_ov002_021538e4(actionContext, actionData, damageData, request->casterIndex_2_);
+            amount = RollFieldRestoreAmount_ov002_021538e4(actionContext, actionData, damageData, request->casterIndex_2_);
         }
         if (effectResult->isReplyPending_4_) {
             effectResult->amount_2_ = amount;

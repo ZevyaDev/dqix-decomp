@@ -2,7 +2,7 @@
 
 extern char* gWardrobeCompletion_ov004_021707c0;
 
-extern "C" void func_ov004_02153978(void* arg0, short* arg1, short* arg2, short* arg3);
+extern "C" void GetWardrobeCursorCategory_ov004_02153978(void* menu, short* categoryGroup, short* category, short* subcategory);
 extern "C" short func_ov004_021537e0(void);
 extern "C" short func_ov004_021538f0(void);
 extern "C" short func_ov004_02153860(void);
@@ -16,7 +16,7 @@ extern "C" int RedrawMenuWindow_ov023_021f809c(void*, void*);
 // USA: func_ov004_02154b7c
 extern "C" ARM int func_ov004_02154b7c(void* arg0) {
     short var0, var1, var2;
-    func_ov004_02153978(arg0, &var0, &var1, &var2);
+    GetWardrobeCursorCategory_ov004_02153978(arg0, &var0, &var1, &var2);
 
     int var3 = 0x32;
     unsigned short var4;

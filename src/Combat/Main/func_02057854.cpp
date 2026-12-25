@@ -13,21 +13,21 @@ struct Struct_02057334_2 {
     struct Struct_02057334_2* unknown_148_;
 };
 
-// USA: func_02057854
-extern "C" ARM int func_02057854(struct Struct_02057334_2* arg0) {
-    struct Struct_02057334_2* var0;
-    if (arg0->unknown_c_ != 0) return 0;
-    if (arg0->unknown_39_ != 0) return 0;
-    if (arg0->isEndingParticlesWithEmitter_38_ == 0) {
-        for (var0 = arg0->pParticles_34_; var0 != 0; var0 = var0->unknown_148_) {
-            int var1;
-            if (var0->unknown_c_ != 0) {
-                var1 = 0;
+// USA: HasBeffEmitterFinished_02057854
+extern "C" ARM int HasBeffEmitterFinished_02057854(struct Struct_02057334_2* emitter) {
+    struct Struct_02057334_2* particle;
+    if (emitter->unknown_c_ != 0) return 0;
+    if (emitter->unknown_39_ != 0) return 0;
+    if (emitter->isEndingParticlesWithEmitter_38_ == 0) {
+        for (particle = emitter->pParticles_34_; particle != 0; particle = particle->unknown_148_) {
+            int isParticleFinished;
+            if (particle->unknown_c_ != 0) {
+                isParticleFinished = 0;
             } else {
-                var1 = var0->lifetime_8_ <= var0->age_4_;
+                isParticleFinished = particle->lifetime_8_ <= particle->age_4_;
             }
-            if (!var1) return 0;
+            if (!isParticleFinished) return 0;
         }
     }
-    return arg0->lifetime_8_ < arg0->age_4_;
+    return emitter->lifetime_8_ < emitter->age_4_;
 }

@@ -2,7 +2,7 @@
 
 extern unsigned char gEquipmentMenuBagCategories_020e89fc;
 
-// USA: func_0207ca94
-extern "C" ARM unsigned char func_0207ca94(int arg0) {
-    return (&gEquipmentMenuBagCategories_020e89fc)[arg0];
+// USA: GetEquipmentMenuBagCategory_0207ca94
+extern "C" ARM unsigned char GetEquipmentMenuBagCategory_0207ca94(int categoryIndex) {
+    return (&gEquipmentMenuBagCategories_020e89fc)[categoryIndex];
 }

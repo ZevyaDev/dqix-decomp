@@ -31,7 +31,7 @@ extern "C" void SetMenuLayoutWindowTransparent_02081198(struct MenuLayout_020811
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void func_ov003_02160678(void* arg0);
-extern "C" void func_ov003_02160794(void* arg0);
+extern "C" void SetNameTextSizes_ov003_02160794(void* pattyMenu);
 
 #if defined(jpn)
 struct Struct_ov003_02165888_2 {
@@ -161,7 +161,7 @@ extern "C" ARM void OpenDropOffMemberListWindow_ov003_02165888(Struct_ov003_0216
     SetMenuLayoutWindowFrameless_02081164((struct MenuLayout_02081164*)var0, 0x13, 1);
     OpenMenuLayoutWindow_020813ec(var0, 0x13);
     func_ov003_02160678(pattyMenu);
-    func_ov003_02160794(pattyMenu);
+    SetNameTextSizes_ov003_02160794(pattyMenu);
 }
 #else
 struct Struct_ov003_02154af4_4 {
@@ -297,6 +297,6 @@ extern "C" ARM void OpenDropOffMemberListWindow_ov003_02165888(Struct_ov003_0216
     SetMenuLayoutWindowFrameless_02081164((struct MenuLayout_02081164*)menuLayout, 0x13, 1);
     OpenMenuLayoutWindow_020813ec(menuLayout, 0x13);
     func_ov003_02160678(pattyMenu);
-    func_ov003_02160794(pattyMenu);
+    SetNameTextSizes_ov003_02160794(pattyMenu);
 }
 #endif

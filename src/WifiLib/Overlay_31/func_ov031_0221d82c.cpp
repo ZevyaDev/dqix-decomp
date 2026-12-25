@@ -19,7 +19,7 @@ struct Struct_ov031_0224e6e0_6 {
 };
 extern Struct_ov031_0224e6e0_6 gAOSSSession_ov031_0224e6e0;
 extern "C" unsigned short SwapBytes16_ov031_0221e638(unsigned short);
-extern "C" unsigned int func_ov031_0221e610(unsigned int);
+extern "C" unsigned int SwapBytes32_ov031_0221e610(unsigned int);
 extern "C" unsigned int func_ov031_0221d8e8(unsigned char*, int);
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
 extern "C" void Memset_ov031_0221e52c(void*, int, unsigned int);
@@ -47,10 +47,10 @@ extern "C" THUMB int func_ov031_0221d82c(unsigned char* arg0, Struct_ov031_0224e
             if (var1 <= 0) return -2;
             break;
         case 5:
-            gAOSSSession_ov031_0224e6e0.peerIPAddress_34_ = func_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
+            gAOSSSession_ov031_0224e6e0.peerIPAddress_34_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
             break;
         case 6:
-            gAOSSSession_ov031_0224e6e0.unknown_38_ = func_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
+            gAOSSSession_ov031_0224e6e0.unknown_38_ = SwapBytes32_ov031_0221e610(func_ov031_0221d8e8(var0->unknown_6_, var1));
             break;
         default:
             return -1;

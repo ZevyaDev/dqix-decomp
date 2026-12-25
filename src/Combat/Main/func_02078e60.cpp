@@ -37,7 +37,7 @@ struct Struct_02028430_2 {
     unsigned char unknown_3_[0xc - 3];
     struct Struct_02078e60_3** unknown_c_;
 };
-extern "C" struct Struct_02028430_2* func_02028430(struct Struct_02028430* arg0, int arg1);
+extern "C" struct Struct_02028430_2* GetNodeGraphNodeByIndex_02028430(struct Struct_02028430* graph, int nodeIndex);
 
 struct Struct_02078e60 {
     char unknown_0_[2];
@@ -75,9 +75,9 @@ extern "C" ARM unsigned short func_02078e60(void* arg0, char* arg1) {
         return 0;
     }
 #if defined(jpn)
-    var3 = func_02028430((struct Struct_02028430*)((char*)var2 + 0x14), var0->unknown_b8_);
+    var3 = GetNodeGraphNodeByIndex_02028430((struct Struct_02028430*)((char*)var2 + 0x14), var0->unknown_b8_);
 #else
-    var3 = func_02028430((struct Struct_02028430*)((char*)var2 + 0x18), var0->unknown_b8_);
+    var3 = GetNodeGraphNodeByIndex_02028430((struct Struct_02028430*)((char*)var2 + 0x18), var0->unknown_b8_);
 #endif
     if (var3 == NULL) {
         return 0;

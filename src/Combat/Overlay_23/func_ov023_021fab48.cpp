@@ -6,7 +6,7 @@ extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 
 struct Struct_0205af18;
-extern "C" void* func_ov023_021fa854(char* arg0, unsigned int arg1);
+extern "C" void* GetSpriteSetMetatile_ov023_021fa854(char* spriteSet, unsigned int metatileIndex);
 extern "C" void ReserveOBJPalette_ov023_021f6e10(void* objectList, int isSubScreen, unsigned int paletteIndex);
 extern "C" int GetMessageWindow_020421a0();
 
@@ -64,7 +64,7 @@ extern "C" ARM void LoadMenuObjectSpriteSet_ov023_021fab48(void* object, void* m
     ReserveOBJVRAMRange_ov023_021f6d14((struct Struct_ov023_021f6d14*)objectList, (struct Struct_ov023_021f6d14_2*)((char*)object + Enum_ov023_021fab48_120));
 
     for (unsigned int i = 0; i < *(unsigned short*)((char*)object + Enum_ov023_021fab48_114); i++) {
-        void* metatile = func_ov023_021fa854((char*)object + Enum_ov023_021fab48_36, (unsigned short)i);
+        void* metatile = GetSpriteSetMetatile_ov023_021fa854((char*)object + Enum_ov023_021fab48_36, (unsigned short)i);
         if (metatile != 0) {
             int paletteIndex = ((int)((OBJSpriteSet*)((int)((char*)object + Enum_ov023_021fab48_36)))->GetMetatilePalette((const OBJSpriteSet::Metatile*)((struct Struct_0205af18*)metatile)));
             unsigned char isSubScreen = *(unsigned char*)((char*)object + Enum_ov023_021fab48_116);

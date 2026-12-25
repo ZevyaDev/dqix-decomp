@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov003_0216dee4;
-extern "C" void func_ov003_0216dee4(struct Struct_ov003_0216dee4* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
+extern "C" void DrawGuestListMetatileAt_ov003_0216dee4(struct Struct_ov003_0216dee4* spriteSet, int metatileIndex, int x, int y, int destinationObjIndex, int paletteIndex, int priority);
 
 struct Struct_ov003_0217019c {
 	char unknown_0_[0x1];
@@ -24,5 +24,5 @@ extern "C" ARM void func_ov003_021702e4(struct Struct_ov003_0217019c* arg0) {
 		var2 = 6;
 		var3 = 3;
 	}
-	func_ov003_0216dee4((struct Struct_ov003_0216dee4*)((char*)arg0 + 0x68), var2, 0xcc, 0xb, -1, var3, 3);
+	DrawGuestListMetatileAt_ov003_0216dee4((struct Struct_ov003_0216dee4*)((char*)arg0 + 0x68), var2, 0xcc, 0xb, -1, var3, 3);
 }

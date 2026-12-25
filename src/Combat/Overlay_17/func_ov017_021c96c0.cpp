@@ -49,7 +49,7 @@ struct Struct_ov017_021c96c0_4 {
 struct Struct_02033f44;
 
 extern "C" Struct_ov017_021c96c0_2* GetZone3D_02012fe4(void);
-extern "C" int func_ov017_021d446c(void* arg0, Struct_ov017_021c96c0* arg1, int arg2);
+extern "C" int FindPacketFieldMonster_ov017_021d446c(void* monsterReference, Struct_ov017_021c96c0* foundMonster, int state);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int GetGroundHeight_02018fbc(Struct_ov017_021c96c0_2* zone, Vector3i* position);
 extern "C" int* GetCollidedWallTriangle_02033f44(Struct_02033f44* object);
@@ -61,7 +61,7 @@ extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" ARM void func_ov017_021c96c0(int arg0, Struct_ov017_021c96c0_4* arg1, int arg2, int arg3, void* arg4) {
     Struct_ov017_021c96c0_2* var0 = GetZone3D_02012fe4();
     Struct_ov017_021c96c0 var1;
-    if (!func_ov017_021d446c(&arg1->unknown_4_, &var1, arg1->unknown_6_0_)) return;
+    if (!FindPacketFieldMonster_ov017_021d446c(&arg1->unknown_4_, &var1, arg1->unknown_6_0_)) return;
 
     if (arg1->unknown_6_0_ == 10) {
         var1.unknown_8_->unknown_166_ = arg1->unknown_7_4_;

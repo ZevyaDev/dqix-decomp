@@ -122,7 +122,7 @@ extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendPositionTag_02041a90(char* buffer, int x, int y);
-extern "C" void func_ov012_021842a0(Struct_ov012_02189dfc_2* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetProfileWindowPageNumber_ov012_021842a0(Struct_ov012_02189dfc_2* profileMenu, int windowId, int page, int pageCount);
 
 extern "C" const char gSpaceText_ov012_0218b310[];
 
@@ -152,7 +152,7 @@ extern "C" ARM void func_ov012_02189dfc(Struct_ov012_02189dfc_2* arg0, char* arg
     }
     if (arg0->unknown_13c4_0_ > 9)
     {
-        func_ov012_021842a0(arg0, 5, var12, var13);
+        SetProfileWindowPageNumber_ov012_021842a0(arg0, 5, var12, var13);
         AppendPositionTag_02041a90(arg1, 0x2a, 0x94);
         AppendText_02042058(arg1, gSpaceText_ov012_0218b310);
     }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
-extern "C" ARM int func_ov031_02222e54(void);
+extern "C" ARM int IsButtonBarNotClosing_ov031_02222e54(void);
 extern "C" ARM void* CloseScreenTextLayer_ov031_0223c7c4(int isSubScreen);
 extern "C" ARM int CloseSubScreenMessage_ov031_02223440(void);
 extern "C" int HideScreenLayers_ov031_0223cbbc(int, int);
@@ -13,7 +13,7 @@ extern "C" void func_ov031_0222905c(void);
 extern "C" ARM void func_ov031_02228fec(void) {
     if (IsBrightnessFadeActive_ov031_0223c054(1) != 0) return;
     if (IsBrightnessFadeActive_ov031_0223c054(0) != 0) return;
-    if (func_ov031_02222e54() == 0) return;
+    if (IsButtonBarNotClosing_ov031_02222e54() == 0) return;
     CloseScreenTextLayer_ov031_0223c7c4(0);
     CloseSubScreenMessage_ov031_02223440();
     HideScreenLayers_ov031_0223cbbc(1, 1);

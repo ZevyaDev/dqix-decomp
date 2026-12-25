@@ -29,7 +29,7 @@ extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(int battle, short*
 extern "C" Struct_ov025_021eb8e8_3* func_0204a01c(unsigned char* arg0);
 extern "C" void UpdateCombatantStatusDisplay_ov000_02162dc4(void* battleScene, GameObject* actor, GameObject* combatant, unsigned int statusFlags,
                                     int inactiveCause, int poisonType, unsigned long long resultFlags, int isStoredResult);
-extern "C" Struct_ov025_021eb8e8* func_ov025_021dafd0(char* arg0, int arg1);
+extern "C" Struct_ov025_021eb8e8* FindPartyMemberPanel_ov025_021dafd0(char* battleUI, int memberIndex);
 extern "C" void SendPartyMemberPanelStats_ov000_0217616c(Struct_ov025_021eb8e8* panel);
 extern "C" void SetPartyMemberPanelInactiveCause_ov000_0216ff20(char*, unsigned char);
 extern "C" void func_0204a00c(unsigned char* arg0, int arg1);
@@ -58,7 +58,7 @@ extern "C" ARM void ApplyPendingCombatantUpdates_ov025_021eb8e8(Struct_ov025_021
         if (result != 0) {
             unsigned int statusFlags = result->statusFlags_18_ & ~0x80000;
             UpdateCombatantStatusDisplay_ov000_02162dc4(battleScene, 0, combatant, statusFlags, result->inactiveCause_1d_, result->poisonType_1e_, result->flags_0_, 1);
-            Struct_ov025_021eb8e8* panel = func_ov025_021dafd0(battleUI, *combatantIndex);
+            Struct_ov025_021eb8e8* panel = FindPartyMemberPanel_ov025_021dafd0(battleUI, *combatantIndex);
             if (panel != 0) {
                 panel->statusFlags_28_ = statusFlags;
                 SendPartyMemberPanelStats_ov000_0217616c(panel);

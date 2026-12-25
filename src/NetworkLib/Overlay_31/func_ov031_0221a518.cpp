@@ -33,14 +33,14 @@ extern const char gServiceHostActionValue_ov031_0224a28c[];
 extern const char gServiceCodeKey_ov031_0224a294[];
 extern "C" void func_020c9be0();
 extern "C" int func_ov031_02217c00(void*, Struct_ov031_0221a518_2*);
-extern "C" int func_ov031_022178b4(void*, void*, int);
-extern "C" void func_ov031_022183b4(void*);
-extern "C" int func_ov031_02218604(void*, const char*, const void*, int);
+extern "C" int AddLoginInfoToRequest_ov031_022178b4(void*, void*, int);
+extern "C" void ReleaseHTTPRequest_ov031_022183b4(void*);
+extern "C" int AddFormFieldToRequest_ov031_02218604(void*, const char*, const void*, int);
 extern "C" int func_ov031_02217d1c(void*);
 extern "C" void func_ov031_02217db4(void*, int);
 extern "C" int func_ov031_022175dc(void*);
 bool IsContextInactive(ProcessorContext*);
-extern "C" void func_ov031_02211b08(int, int);
+extern "C" void SetNetworkError_ov031_02211b08(int, int);
 
 // USA: func_ov031_0221a518
 extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
@@ -58,30 +58,30 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
     else var0.unknown_14_ = 0;
     var0.unknown_18_ = 20000;
     if (func_ov031_02217c00(var1->unknown_8_, &var0)) {
-        func_ov031_02211b08(9, -24100);
+        SetNetworkError_ov031_02211b08(9, -24100);
         return 0;
     }
     unsigned char var2[0x94];
-    if (!func_ov031_022175dc(var2) || !func_ov031_022178b4(data_ov031_0224e69c->unknown_8_, var2, 0)) {
-        func_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
-        func_ov031_02211b08(9, -24100);
+    if (!func_ov031_022175dc(var2) || !AddLoginInfoToRequest_ov031_022178b4(data_ov031_0224e69c->unknown_8_, var2, 0)) {
+        ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
+        SetNetworkError_ov031_02211b08(9, -24100);
         return 0;
     }
-    if (func_ov031_02218604(data_ov031_0224e69c->unknown_8_, gActionKey_ov031_0224a284, gServiceHostActionValue_ov031_0224a28c, 6) ||
-        func_ov031_02218604(data_ov031_0224e69c->unknown_8_, gServiceCodeKey_ov031_0224a294, arg0, 4)) {
-        func_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
-        func_ov031_02211b08(9, -24100);
+    if (AddFormFieldToRequest_ov031_02218604(data_ov031_0224e69c->unknown_8_, gActionKey_ov031_0224a284, gServiceHostActionValue_ov031_0224a28c, 6) ||
+        AddFormFieldToRequest_ov031_02218604(data_ov031_0224e69c->unknown_8_, gServiceCodeKey_ov031_0224a294, arg0, 4)) {
+        ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
+        SetNetworkError_ov031_02211b08(9, -24100);
         return 0;
     }
     if (func_ov031_02217d1c(data_ov031_0224e69c->unknown_8_)) {
-        func_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
-        func_ov031_02211b08(9, -24100);
+        ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
+        SetNetworkError_ov031_02211b08(9, -24100);
         return 0;
     }
     int var3 = GetContextPriority(gContextScheduler_02111304.activeContext);
     func_ov031_02217db4(data_ov031_0224e69c->unknown_8_, var3 - 1);
     if (data_ov031_0224e69c->unknown_1b40_.uniqueID) return 1;
-    func_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
-    func_ov031_02211b08(9, -24100);
+    ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c->unknown_8_);
+    SetNetworkError_ov031_02211b08(9, -24100);
     return 0;
 }

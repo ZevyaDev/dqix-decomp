@@ -65,8 +65,8 @@ extern "C" void func_02046c78(Struct_0204500c_5* arg0, unsigned short* arg1, int
 extern "C" void func_02045f3c(Struct_0204500c_5* arg0, unsigned short* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9);
 #endif
 extern "C" void* GetTextMenuEntry_0202a9ac(Struct_02029634* menu, int index);
-extern "C" void* func_02029560(void* arg0);
-extern "C" Struct_ov015_0219050c* func_ov015_0218f39c(Struct_ov015_0218c03c_2* arg0, void* arg1);
+extern "C" void* GetTextMenuEntryText_02029560(void* entry);
+extern "C" Struct_ov015_0219050c* GetViewerAnimationRecord_ov015_0218f39c(Struct_ov015_0218c03c_2* model, void* animationName);
 extern "C" float func_ov015_0218f3c4(Struct_ov015_0218f3c4_2* arg0);
 extern "C" float func_ov015_0218f408(Struct_ov015_0218f408_2* arg0);
 extern "C" void func_ov015_0218f794(Struct_ov015_0218c03c_2* arg0);
@@ -140,7 +140,7 @@ extern "C" ARM void DrawViewerInfoText_ov015_0219050c(Struct_ov015_0219050c_2* s
         void* textMenuEntry = GetTextMenuEntry_0202a9ac((Struct_02029634*)&scene->textMenu_2c4_, scene->pCurrentModel_30_->motionEntryIndex_38_);
         if (textMenuEntry == NULL)
             return;
-        Struct_ov015_0219050c* animationRecord = func_ov015_0218f39c(scene->pCurrentModel_30_, func_02029560(textMenuEntry));
+        Struct_ov015_0219050c* animationRecord = GetViewerAnimationRecord_ov015_0218f39c(scene->pCurrentModel_30_, GetTextMenuEntryText_02029560(textMenuEntry));
         if (animationRecord == NULL)
             return;
         sprintf(text, gBracketedAnimationNameFormat_ov015_02194273, animationRecord->name_0_);

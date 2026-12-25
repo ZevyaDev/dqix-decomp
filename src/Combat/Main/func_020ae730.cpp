@@ -4,8 +4,8 @@
 #include "World/Zone3DTypes.h"
 
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_020ae694(int arg0, int arg1, unsigned short arg2);
-extern "C" void func_020ae4ec(int arg0, int arg1);
+extern "C" void SetZoneBMDJEntryVisible_020ae694(int isVisible, int bmdjId, unsigned short entryId);
+extern "C" void SetAndSendEventFlag_020ae4ec(int eventFlagIndex, int isSet);
 
 // USA: func_020ae730
 extern "C" ARM void func_020ae730(int arg0) {
@@ -25,6 +25,6 @@ extern "C" ARM void func_020ae730(int arg0) {
         var1->triggerFlags_28_ |= 8;
         var2->triggerFlags_28_ |= 8;
     }
-    func_020ae694(arg0, 0, 0x10);
-    func_020ae4ec(6, arg0 != 0);
+    SetZoneBMDJEntryVisible_020ae694(arg0, 0, 0x10);
+    SetAndSendEventFlag_020ae4ec(6, arg0 != 0);
 }

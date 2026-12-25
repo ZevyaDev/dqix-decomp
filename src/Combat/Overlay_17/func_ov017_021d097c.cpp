@@ -7,7 +7,7 @@
 
 extern "C" void* func_0205ec34(void);
 extern "C" void func_0206e748(void* arg0, unsigned char arg1, unsigned char arg2, unsigned short arg3, unsigned short arg4);
-extern "C" void func_ov017_021a01bc(unsigned char* arg0);
+extern "C" void RequestGuestReloadCheck_ov017_021a01bc(unsigned char* gameResources);
 
 struct Struct_ov017_021d097c {
 	unsigned char unknown_0_[4];
@@ -22,6 +22,6 @@ extern "C" ARM void func_ov017_021d097c(int arg0, Struct_ov017_021d097c* arg1, i
 	void* var0 = func_0205ec34();
 	func_0206e748(var0, arg1->unknown_4_, arg1->unknown_5_, arg1->unknown_6_, arg1->unknown_8_);
 	if (arg1->unknown_4_ == 0 || arg1->unknown_4_ == 2 || arg1->unknown_4_ == 7) {
-		func_ov017_021a01bc(arg3);
+		RequestGuestReloadCheck_ov017_021a01bc(arg3);
 	}
 }

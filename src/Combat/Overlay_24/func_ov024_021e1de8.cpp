@@ -5,7 +5,7 @@
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int func_02088e04(unsigned char* arg0);
 extern "C" void func_02088e48(unsigned char* arg0, unsigned char arg1);
-extern "C" void func_020488ac(unsigned char* arg0, int arg1);
+extern "C" void SetEnemyHasNewRageTarget_020488ac(unsigned char* enemy, int hasNewRageTarget);
 extern "C" void QueueRageAction_ov000_0215a908(void* battle, int enemyIndex);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
@@ -24,7 +24,7 @@ extern "C" ARM void* func_ov024_021e1de8(struct Struct_ov024_021e1de8_2* arg0, s
 		int var2 = NextRandomBetween((struct Random*)arg0->unknown_10_, var1->unknown_28_, var1->unknown_29_);
 		if (var2 > 0) {
 			func_02088e48((unsigned char*)var0->currentStats_, (unsigned char)var2);
-			func_020488ac((unsigned char*)var0, 1);
+			SetEnemyHasNewRageTarget_020488ac((unsigned char*)var0, 1);
 			*(short*)((char*)var0->currentStats_ + 0x2e) = arg1;
 			QueueRageAction_ov000_0215a908(arg0->unknown_10_, arg2);
 		}

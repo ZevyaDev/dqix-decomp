@@ -29,8 +29,8 @@ enum Enum_ov031_02236ea0 {
     Enum_ov031_02236ea0_2 = 2,
     Enum_ov031_02236ea0_3 = 3
 };
-extern "C" void func_ov031_0223bb58(void*, int, Enum_ov031_02236ea0, int);
-extern "C" void func_ov031_022373b4(int);
+extern "C" void SetSpriteModeAndPalette_ov031_0223bb58(void*, int, Enum_ov031_02236ea0, int);
+extern "C" void LoadSubBG1Screen_ov031_022373b4(int);
 
 // USA: func_ov031_02236ea0
 extern "C" ARM void func_ov031_02236ea0(int arg0) {
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_02236ea0(int arg0) {
         CopySpriteOAMEntries_ov031_0223bdb0(1, gStepIndicatorSpriteIds_ov031_0224924c[arg0][var0], GetSpriteOAMEntry_ov031_0223baa0(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var0], 0));
         SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var0], -1, 0);
         SetSpritePosition_ov031_0223bbd8(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var0], -1, gStepIndicatorPositions_ov031_0224926a[var0].unknown_0_, gStepIndicatorPositions_ov031_0224926a[var0].unknown_2_);
-        func_ov031_0223bb58(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var0], -1, Enum_ov031_02236ea0_0, gStepIndicatorPaletteNumbers_ov031_0224925b[arg0][var0]);
+        SetSpriteModeAndPalette_ov031_0223bb58(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var0], -1, Enum_ov031_02236ea0_0, gStepIndicatorPaletteNumbers_ov031_0224925b[arg0][var0]);
     }
-    func_ov031_022373b4(arg0);
+    LoadSubBG1Screen_ov031_022373b4(arg0);
 }

@@ -1,13 +1,13 @@
 #include <globaldefs.h>
 
-extern "C" ARM unsigned int func_ov031_022135ac(unsigned int arg0);
+extern "C" ARM unsigned int GetConnectionIndexFromSSIDIndex_ov031_022135ac(unsigned int ssidIndex);
 extern "C" ARM unsigned int func_ov031_022155e8(unsigned char* arg0);
 extern "C" ARM int func_ov031_02207538(unsigned int* arg0, unsigned int* arg1);
 
 // USA: func_ov031_02215690
 extern "C" ARM void func_ov031_02215690(unsigned char* arg0) {
     if (arg0[0xd0d] < 6) {
-        arg0 += func_ov031_022135ac(arg0[0xd0d]) << 8;
+        arg0 += GetConnectionIndexFromSSIDIndex_ov031_022135ac(arg0[0xd0d]) << 8;
     } else {
         return;
     }

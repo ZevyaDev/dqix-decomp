@@ -8,7 +8,7 @@ struct Struct_ov023_021ddc98 {
     char unknown_0_[0x77c];
 #endif
 
-    signed char unknown_77c_;
+    signed char isSubScreen_77c_;
 };
 
 struct Struct_ov023_021ff9e0_10 {
@@ -35,10 +35,10 @@ extern "C" Struct_ov023_021ff9e0_10 data_ov023_021ff9e0;
 
 struct Struct_ov023_021ddc98_2 {
     char unknown_0_[0xa8];
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short width_a8_;
+    short height_aa_;
+    short tileX_ac_;
+    short tileY_ae_;
 };
 
 extern "C" void LoadToSubBG0CharacterData(const void* src, unsigned int offset, unsigned int size);
@@ -51,68 +51,68 @@ extern "C" unsigned short* GetSubBG0ScreenBase();
 extern "C" unsigned short* GetMainBG1ScreenBase();
 extern "C" unsigned short* GetMainBG2ScreenBase();
 #endif
-// USA: func_ov023_021ddc98
-extern "C" ARM unsigned int func_ov023_021ddc98(Struct_ov023_021ddc98_2* arg0, unsigned int arg1, unsigned short arg2, int arg3)
+// USA: LoadTextWindowToItemInfoPanelBG_ov023_021ddc98
+extern "C" ARM unsigned int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(Struct_ov023_021ddc98_2* textWindow, unsigned int characterDataOffset, unsigned short paletteIndex, int isMainBG1)
 {
-    unsigned int var0 = 0;
-    short var1;
-    signed char var2;
-    short var3;
-    short var4;
-    unsigned int var5;
-    int var6;
-    unsigned short* var7;
-    short var8;
-    unsigned short* var9;
-    short var10;
-    unsigned short var11;
-    if (data_ov023_021ff9e0.pCharacterData_4_ != NULL && arg0 != NULL)
+    unsigned int characterDataSize = 0;
+    short width;
+    signed char isSubScreen;
+    short height;
+    short tileX;
+    unsigned int characterIndex;
+    int tileY;
+    unsigned short* screenBase;
+    short i;
+    unsigned short* screenEntry;
+    short j;
+    unsigned short entryValue;
+    if (data_ov023_021ff9e0.pCharacterData_4_ != NULL && textWindow != NULL)
     {
-        var1 = arg0->unknown_a8_;
-        var2 = data_ov023_021ff9e0.pItemInfoPanel_20_->unknown_77c_;
-        var3 = arg0->unknown_aa_;
-        var0 = (var1 * var3) << 5;
-        var4 = arg0->unknown_ac_;
-        var6 = arg0->unknown_ae_;
-        if (var2 == 1)
+        width = textWindow->width_a8_;
+        isSubScreen = data_ov023_021ff9e0.pItemInfoPanel_20_->isSubScreen_77c_;
+        height = textWindow->height_aa_;
+        characterDataSize = (width * height) << 5;
+        tileX = textWindow->tileX_ac_;
+        tileY = textWindow->tileY_ae_;
+        if (isSubScreen == 1)
         {
-            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), var0);
-            LoadToSubBG0CharacterData(data_ov023_021ff9e0.pCharacterData_4_, arg1, var0);
+            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), characterDataSize);
+            LoadToSubBG0CharacterData(data_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
         }
         else
         {
-            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), var0);
-            if (arg3)
-                LoadToMainBG1CharacterData(data_ov023_021ff9e0.pCharacterData_4_, arg1, var0);
+            CleanInvalidateCacheRange((const void*)(data_ov023_021ff9e0.pCharacterData_4_), characterDataSize);
+            if (isMainBG1)
+                LoadToMainBG1CharacterData(data_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
             else
-                LoadToMainBG2CharacterData(data_ov023_021ff9e0.pCharacterData_4_, arg1, var0);
+                LoadToMainBG2CharacterData(data_ov023_021ff9e0.pCharacterData_4_, characterDataOffset, characterDataSize);
         }
-        var5 = (arg1 << 11) >> 16;
+        characterIndex = (characterDataOffset << 11) >> 16;
 #if defined(jpn)
-        if (var2 == 1) var7 = GetSubBG0ScreenBase();
-        else if (arg3) var7 = GetMainBG1ScreenBase();
-        else var7 = GetMainBG2ScreenBase();
+        if (isSubScreen == 1) screenBase = GetSubBG0ScreenBase();
+        else if (isMainBG1) screenBase = GetMainBG1ScreenBase();
+        else screenBase = GetMainBG2ScreenBase();
 #else
-        var7 = func_ov023_021db2b8(var2, arg3);
+        screenBase = func_ov023_021db2b8(isSubScreen, isMainBG1);
 #endif
 
-        if (var7 != NULL)
+        if (screenBase != NULL)
         {
-            for (var8 = 0; var8 < var3; var8++)
+            for (i = 0; i < height; i++)
             {
-                var9 = var7 + (var6 << 5) + var4;
-                for (var10 = 0; var10 < var1; var10++)
+                screenEntry = screenBase + (tileY << 5) + tileX;
+                for (j = 0; j < width; j++)
                 {
-                    var11 = var5;
-                    var11 |= arg2 << 12;
-                    CleanInvalidateCacheRange((const void*)(&var11), 2);
-                    *var9 = var11;
-                    var5 = (unsigned short)(var5 + 1);
-                    var9++;
+                    entryValue = characterIndex;
+                    entryValue |= paletteIndex << 12;
+                    CleanInvalidateCacheRange((const void*)(&entryValue), 2);
+                    *screenEntry = entryValue;
+                    characterIndex = (unsigned short)(characterIndex + 1);
+                    screenEntry++;
                 }
-                var6++;
+                tileY++;
             }
         }
     }
-    return var0;
+    return characterDataSize;
 }

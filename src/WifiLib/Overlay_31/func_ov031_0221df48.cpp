@@ -10,7 +10,7 @@ extern unsigned char data_ov031_0224e700[];
 extern unsigned char gAOSSSession_ov031_0224e6e0[];
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
 extern "C" unsigned short SwapBytes16_ov031_0221e5f8(unsigned short);
-extern "C" unsigned int func_ov031_0221e5d0(unsigned int);
+extern "C" unsigned int SwapBytes32_ov031_0221e5d0(unsigned int);
 
 // USA: func_ov031_0221df48
 extern "C" THUMB short func_ov031_0221df48(Struct_ov031_0221df48* arg0) {
@@ -27,7 +27,7 @@ extern "C" THUMB short func_ov031_0221df48(Struct_ov031_0221df48* arg0) {
     var3->unknown_0_ = 0x60;
     var3->unknown_1_ = 0;
     var3->unknown_4_ = SwapBytes16_ov031_0221e5f8(0);
-    unsigned int var4 = func_ov031_0221e5d0(14);
+    unsigned int var4 = SwapBytes32_ov031_0221e5d0(14);
     Memcpy_ov031_0221e51c(var3 + 1, &var4, 4);
     var3->unknown_2_ = SwapBytes16_ov031_0221e5f8(4);
     var0 += 10;

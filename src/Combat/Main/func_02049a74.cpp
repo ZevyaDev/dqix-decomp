@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int IsCombatantImmobile_02048bd0(unsigned char* combatant);
-extern "C" int func_02048c68(unsigned char* arg0);
+extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char* combatant);
 struct Struct_02010088;
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char* combatant);
@@ -22,7 +22,7 @@ struct Struct_02048f64 {
 extern "C" ARM void func_02049a74(struct Struct_02048f64* arg0) {
     if (arg0->unknown_13c_ == NULL) return;
     if (IsCombatantImmobile_02048bd0((unsigned char*)arg0)) return;
-    if (func_02048c68((unsigned char*)arg0)) return;
+    if (IsCombatantShownIncapacitated_02048c68((unsigned char*)arg0)) return;
     if (arg0->unknown_13c_->unknown_56_ == 0) return;
     if (IsDead_02010088((struct Struct_02010088*)arg0)) return;
     if (IsCombatantOnBattlefield_02049ee8((unsigned char*)arg0)) {

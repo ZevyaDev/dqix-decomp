@@ -25,7 +25,7 @@ struct KrakPotMenu_ov006_02157a60 {
     unsigned char isQuantityLowered_431_;
 };
 
-extern "C" short func_ov023_021e2868(void* arg0);
+extern "C" short FindTouchHeldLayoutGroup_ov023_021e2868(void* layout);
 extern "C" short FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 extern "C" unsigned short UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" unsigned short func_ov006_021599ac(void** arg0);
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov006_02159834(KrakPotMenu_ov006_02157a60* arg0) {
     if (arg0->touchRepeatTimer_393_ < 5) {
         arg0->touchRepeatTimer_393_++;
     } else {
-        short var3 = func_ov023_021e2868(arg0->unknown_100_);
+        short var3 = FindTouchHeldLayoutGroup_ov023_021e2868(arg0->unknown_100_);
         if (var3 == 0x76)
             var2 = 1;
         if (var3 == 0x77)

@@ -15,7 +15,7 @@ struct Struct_ov024_021dbf18_4 { char unknown_0_[0xc]; struct Struct_ov024_021db
 struct Struct_ov024_021dbf18_5 { char unknown_0_[0x20]; struct Struct_ov024_021dbf18 unknown_20_; struct Struct_ov024_021dbf18 unknown_24_; };
 struct Struct_ov024_021dbf18_6 { char unknown_0_[0x3b]; unsigned char unknown_3b_0_ : 1; unsigned char unknown_3b_1_ : 7; };
 
-extern "C" unsigned long long func_ov024_021e4b14(struct Struct_ov024_021dbf18_4* arg0, int arg1, int arg2, struct Struct_ov024_021dbf18_5* arg3, int arg4);
+extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021dbf18_4* actionRunner, int attackerIndex, int targetIndex, struct Struct_ov024_021dbf18_5* action, int amount);
 extern "C" int IsAsleep_020882f8(unsigned char* currentStats);
 extern "C" void ClearSleep_02088390(void* stats);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, int flagIndex);
@@ -33,7 +33,7 @@ extern "C" ARM void* ApplyWakeUpEffect_ov024_021dbf18(struct Struct_ov024_021dbf
 	int var2 = 0;
 	unsigned long long var3 = 0;
 	if (arg6) {
-		var3 = func_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
+		var3 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
 		if (IsAsleep_020882f8((unsigned char*)var0->currentStats_)) {
 			var1 = 0x40;
 			ClearSleep_02088390(var0->currentStats_);

@@ -44,9 +44,9 @@ struct Struct_ov000_02170ffc {
 
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 #if defined(jpn)
-extern "C" int func_ov000_02171a74(struct Struct_ov000_02170ffc* arg0);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170ffc* panel);
 #else
-extern "C" int func_ov000_02171a74(struct Struct_ov000_02170ffc* arg0, char* arg1);
+extern "C" int PickIncapacitatedPanelStatusText_ov000_02171a74(struct Struct_ov000_02170ffc* panel, char* statusText);
 #endif
 
 // USA: func_ov000_02170ffc
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov000_02170ffc(struct Struct_ov000_02170ffc* arg0) {
     }
     if (IsPanelMemberIncapacitated_ov000_021719f8((int*)arg0)) {
 #if defined(jpn)
-        int var1 = func_ov000_02171a74(arg0);
+        int var1 = PickIncapacitatedPanelStatusText_ov000_02171a74(arg0);
         struct Struct_0201099c_3* var2 = arg0->pStringList_4_;
         if (var2 != NULL && var1 >= 0) {
             SetSpriteText_0203c108(&arg0->unknown_50_, (char*)((int)((StringList*)(var2))->GetString(var1)));
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov000_02170ffc(struct Struct_ov000_02170ffc* arg0) {
         }
 #else
         __clear(var0, sizeof(var0));
-        if (func_ov000_02171a74(arg0, var0) >= 0) {
+        if (PickIncapacitatedPanelStatusText_ov000_02171a74(arg0, var0) >= 0) {
             SetSpriteText_0203c108(&arg0->unknown_50_, var0);
             return;
         }

@@ -7,7 +7,7 @@
 #define LOW_REGION(j, u) (u)
 #endif
 
-extern "C" void func_ov023_021dcd90(void* arg0, int arg1);
+extern "C" void SetItemInfoPanelShown_ov023_021dcd90(void* panel, int isShown);
 extern "C" void func_ov006_02155508(void* arg0);
 
 struct Struct_ov006_02155480 {
@@ -35,6 +35,6 @@ extern "C" ARM void func_ov006_02155480(Struct_ov006_02155480_2* arg0) {
 
 	arg0->unknown_a00_.unknown_e2_ &= ~0x40;
 
-	func_ov023_021dcd90((char*)arg0 + LOW_REGION(0x164, 0x2e4) + 0x800, 0);
+	SetItemInfoPanelShown_ov023_021dcd90((char*)arg0 + LOW_REGION(0x164, 0x2e4) + 0x800, 0);
 	func_ov006_02155508(arg0);
 }

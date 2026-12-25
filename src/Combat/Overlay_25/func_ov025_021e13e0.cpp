@@ -20,7 +20,7 @@ struct Struct_ov025_021e13e0_2 {
 
 extern "C" unsigned int GetCombatantCell_020493a4(unsigned char*);
 extern "C" unsigned int GetCombatantReservedCell_020493ec(unsigned char*);
-extern "C" void func_ov025_021e12f8(unsigned char* arg0, int arg1, int arg2, unsigned char arg3, int arg4, int arg5);
+extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char* cellMap, int cell, int cellMark, unsigned char ringCount, int firstRing, int currentRing);
 
 static inline void inline_ov025_021e13e0(unsigned char* arg0, unsigned int arg1, unsigned char arg2) {
     if (arg1 < 0x51) {
@@ -49,5 +49,5 @@ extern "C" ARM void func_ov025_021e13e0(unsigned char* arg0, Struct_ov025_021e13
     if (var2 == 0) {
         return;
     }
-    func_ov025_021e12f8(arg0, var0, arg1->cellMark_1_, var2, 0, 0);
+    MarkSurroundingCells_ov025_021e12f8(arg0, var0, arg1->cellMark_1_, var2, 0, 0);
 }

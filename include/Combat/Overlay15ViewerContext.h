@@ -29,6 +29,6 @@ struct Struct_ov015_0218bcb0
 };
 
 extern "C" int AllocateViewerModelBuffers_ov015_0218bcb0(void*);
-extern "C" void func_ov015_0218f0c4(void*);
+extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(void*);
 extern "C" void func_ov015_0218c274(Struct_ov015_0218bcb0*, char*, int);
 extern "C" void LoadViewerDollAnimations_ov015_0218c920(void*, int);

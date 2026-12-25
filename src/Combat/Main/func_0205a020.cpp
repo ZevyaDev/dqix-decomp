@@ -16,9 +16,9 @@ struct Struct_02059cfc_4;
 extern "C" void ResetEffectSlot_02059cc8(unsigned char* slot);
 
 struct Struct_02057334_2;
-extern "C" int func_02057854(struct Struct_02057334_2* arg0);
+extern "C" int HasBeffEmitterFinished_02057854(struct Struct_02057334_2* emitter);
 
-extern "C" int func_02055774(int* arg0);
+extern "C" int UpdateEffectParticles_02055774(int* effect);
 
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -71,10 +71,10 @@ extern "C" ARM void func_0205a020(unsigned char* arg0, int arg1) {
             }
         }
     } else {
-        if (func_02057854(*(struct Struct_02057334_2**)(arg0 + 0x4)) == 1) {
+        if (HasBeffEmitterFinished_02057854(*(struct Struct_02057334_2**)(arg0 + 0x4)) == 1) {
             ResetEffectSlot_02059cc8(arg0);
         } else {
-            func_02055774((int*)arg0);
+            UpdateEffectParticles_02055774((int*)arg0);
         }
     }
 }

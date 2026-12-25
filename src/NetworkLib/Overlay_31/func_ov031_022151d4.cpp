@@ -2,10 +2,10 @@
 
 extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
 extern "C" char* GetWifiConnectionBuffer_ov031_022133f8(unsigned int bufferFlag);
-extern "C" int func_ov031_02214520(int);
-extern "C" int func_ov031_0220cae0(void* arg0, void (*arg1)(void));
+extern "C" int SelectAccessPointCandidates_ov031_02214520(int);
+extern "C" int StartAccessPointWireless_ov031_0220cae0(void* startSettings, void (*callback)(void));
 extern "C" void func_ov031_02213c10(void);
-extern "C" void func_ov031_022134cc(int arg0);
+extern "C" void RecordWifiConnectionFailure_ov031_022134cc(int failureReason);
 
 struct Struct_ov031_022151d4 { unsigned int unknown_0_, unknown_4_, unknown_8_, unknown_c_; };
 
@@ -19,10 +19,10 @@ extern "C" ARM int func_ov031_022151d4(void) {
 		var2.unknown_4_ = 0;
 		var2.unknown_8_ = 0;
 		var2.unknown_c_ = 0;
-		func_ov031_02214520(0);
-		int var3 = func_ov031_0220cae0(&var2, func_ov031_02213c10);
+		SelectAccessPointCandidates_ov031_02214520(0);
+		int var3 = StartAccessPointWireless_ov031_0220cae0(&var2, func_ov031_02213c10);
 		if (var3 == 1 || var3 >= 4) {
-			func_ov031_022134cc(1);
+			RecordWifiConnectionFailure_ov031_022134cc(1);
 			return 0x11;
 		}
 	} else {

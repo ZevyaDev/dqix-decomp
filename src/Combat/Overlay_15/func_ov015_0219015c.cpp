@@ -13,8 +13,8 @@ struct Struct_02029634 {
 };
 
 extern "C" struct Struct_02029634_2* GetTextMenuEntry_0202a9ac(struct Struct_02029634* menu, int index);
-extern "C" void* func_02029560(void* arg0);
-extern "C" void* func_ov015_0218f39c(void*, void*);
+extern "C" void* GetTextMenuEntryText_02029560(void* entry);
+extern "C" void* GetViewerAnimationRecord_ov015_0218f39c(void*, void*);
 
 struct Struct_ov015_0219015c {
     char unknown_0_[0x10];
@@ -36,8 +36,8 @@ extern "C" ARM void func_ov015_0219015c(struct Struct_ov015_0219015c_2* arg0, in
     if (var1 == 0) {
         return;
     }
-    void* var2 = func_02029560(var1);
-    struct Struct_ov015_0219015c* var3 = (struct Struct_ov015_0219015c*)func_ov015_0218f39c(arg0, var2);
+    void* var2 = GetTextMenuEntryText_02029560(var1);
+    struct Struct_ov015_0219015c* var3 = (struct Struct_ov015_0219015c*)GetViewerAnimationRecord_ov015_0218f39c(arg0, var2);
     if (var3 == 0) {
         return;
     }

@@ -80,7 +80,7 @@ extern "C" void AppendXPositionTag_02041a28(char*, int);
 extern "C" void AppendText_02042058(char*, const char*);
 extern "C" void SetMenuTextLabelText_ov023_021f63f8(void*, int, char*, int);
 extern "C" void func_ov023_021f6600(void*, int, int);
-extern "C" void func_ov023_021f9d14(MenuGrid_ov004_02153e20*, void*);
+extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(MenuGrid_ov004_02153e20*, void*);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int, int, short, short);
 
 extern Struct_ov004_0217101c_3 gQuestList_ov004_0217101c;
@@ -261,7 +261,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
         if (!isRowFilled)
             SetMenuGridCell_ov023_021f9b30(grid, 0, (unsigned short)row, 0);
     }
-    func_ov023_021f9d14(grid, menu);
+    MoveMenuGridCursorToFilledCell_ov023_021f9d14(grid, menu);
     SetMenuWindowPageNumbers_ov023_021f6630((int)menu, 0x17, page, pageCount);
     return 0;
 }

@@ -138,7 +138,7 @@ extern "C" ARM void UpdateFieldItemSpots_0208ec78(struct Struct_0208ec78_3* item
                 positionIndex++;
                 if (positionIndex >= itemSpot->bits_0_.unknown_1_1_) positionIndex = 0;
             }
-            func_ov017_021d38f8(0, 0, (unsigned char)((itemSpot->word_0_ << 7) >> 24), itemSpotMarkers->spotIndex_0_, itemSpot);
+            SendFieldItemSpotAction_ov017_021d38f8(0, 0, (unsigned char)((itemSpot->word_0_ << 7) >> 24), itemSpotMarkers->spotIndex_0_, itemSpot);
         } else {
             func_0208f048((unsigned char*)itemSpotMarkers);
         }

@@ -65,11 +65,11 @@ typedef struct Struct_020026b4_2 {
 } Struct_020026b4_2;
 
 extern "C" void func_0200a300(const Struct_020026b4_2* arg0, double arg1, Struct_020026b4* arg2);
-extern "C" double func_02008f3c(double arg0);
+extern "C" double GetAbsoluteValue_02008f3c(double value);
 extern "C" char* func_0200216c(long arg0, char* arg1, Struct_02001bdc arg2);
 
 static inline long double inline_020026b4(long double arg0) {
-    return (long double)func_02008f3c((double)arg0);
+    return (long double)GetAbsoluteValue_02008f3c((double)arg0);
 }
 
 extern const unsigned short gCharacterCodeClassTable_020e69ac[128];

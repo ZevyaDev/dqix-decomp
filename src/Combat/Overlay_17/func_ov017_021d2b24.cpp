@@ -13,7 +13,7 @@ struct Struct_ov017_021c3e18 {
     int unknown_8_;
 };
 extern "C" void func_ov017_021c3f68(struct Struct_ov017_021c3e18* arg0, int arg1, int arg2, int arg3);
-extern "C" unsigned short func_ov017_021b8480(void* arg0);
+extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
 extern "C" void ResetFollowTrail_02039d24(unsigned char* object);
 struct Struct_02040774_2;
 extern "C" void SetObject3DPosition_020407b4(struct Struct_02040774_2* object, int x, int y, int z);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov017_021d2b24(void* arg0, struct Struct_ov017_021d2b24
     }
 
     void* var4 = *(void**)(var0 + 0x3000 + Enum_ov017_021d2b24_1816);
-    if (*(unsigned char*)((char*)var4 + 0x2) != 0 && func_ov017_021b8480(var4) == 0) {
+    if (*(unsigned char*)((char*)var4 + 0x2) != 0 && GetBattleManagerState_ov017_021b8480(var4) == 0) {
         return;
     }
 

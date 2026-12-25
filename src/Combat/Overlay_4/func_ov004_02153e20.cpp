@@ -78,7 +78,7 @@ extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20* grid, unsigned short objectId, unsigned int row, unsigned int column);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
-extern "C" void func_ov023_021f9d14(void* arg0, void* arg1);
+extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(void* grid, void* menu);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 extern "C" int func_ov004_02153d8c(void* arg0);
 
@@ -133,7 +133,7 @@ extern "C" ARM int func_ov004_02153e20(void* arg0) {
         }
     }
 
-    func_ov023_021f9d14(var3, arg0);
+    MoveMenuGridCursorToFilledCell_ov023_021f9d14(var3, arg0);
     Struct_ov004_02153e20_6* var15 = (Struct_ov004_02153e20_6*)FindMenuObjectById_ov023_021f6880(var0, 3);
     if (!var15) return 0;
     if (func_ov023_021f6f10(var15) != 6) return 0;

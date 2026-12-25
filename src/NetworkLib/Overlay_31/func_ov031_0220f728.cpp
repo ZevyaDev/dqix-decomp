@@ -15,16 +15,16 @@ struct Struct_ov031_0220f728 {
 
 extern struct Struct_ov031_0220f728* gDataTransferWorker_ov031_0224e580;
 
-extern "C" int func_ov031_0220fe44(int arg0);
-extern "C" void func_ov031_0220fed8(void);
+extern "C" int BeginDataTransferRequest_ov031_0220fe44(int replyHandler);
+extern "C" void EndDataTransferRequest_ov031_0220fed8(void);
 
 // USA: func_ov031_0220f728
 extern "C" ARM void func_ov031_0220f728(void) {
-    if (func_ov031_0220fe44(0)) {
+    if (BeginDataTransferRequest_ov031_0220fe44(0)) {
         struct Struct_ov031_0220f728_2* var0 = gDataTransferWorker_ov031_0224e580->unknown_24_;
         var0->unknown_24_ = *var0->unknown_c_;
         var0 = gDataTransferWorker_ov031_0224e580->unknown_24_;
         var0->unknown_20_ = 1;
     }
-    func_ov031_0220fed8();
+    EndDataTransferRequest_ov031_0220fed8();
 }

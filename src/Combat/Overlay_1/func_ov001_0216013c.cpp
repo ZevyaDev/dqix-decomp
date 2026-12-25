@@ -4,7 +4,7 @@
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(int value);
 
 struct Struct_0203cec4;
-extern "C" void func_0203cec4(struct Struct_0203cec4* arg0, int arg1);
+extern "C" void SetNPCSpriteWalkAnimationEnabled_0203cec4(struct Struct_0203cec4* sprite, int isEnabled);
 struct NPCSprite_0203fc5c;
 extern "C" int SetNPCSpriteAnimationSpeed_0203fc5c(struct NPCSprite_0203fc5c* sprite, float speed);
 
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov001_0216013c(int arg0) {
             return 0;
         }
         if (((struct Struct_ov001_0216013c_2*)var1)->unknown_14_ != 0) {
-            func_0203cec4((struct Struct_0203cec4*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 0);
+            SetNPCSpriteWalkAnimationEnabled_0203cec4((struct Struct_0203cec4*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 0);
         }
         if (((struct Struct_ov001_0216013c_2*)var1)->unknown_14_ != 0) {
             SetNPCSpriteAnimationSpeed_0203fc5c((struct NPCSprite_0203fc5c*)((struct Struct_ov001_0216013c_2*)var1)->unknown_14_, 1.0f);

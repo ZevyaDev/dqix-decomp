@@ -4,7 +4,7 @@
 typedef void (*Type_ov031_0221c49c)(int);
 extern Type_ov031_0221c49c gAOSSAllocatorProcs_ov031_0224f4c0;
 
-// USA: func_ov031_0221c49c
-extern "C" THUMB void func_ov031_0221c49c(int arg0) {
-    gAOSSAllocatorProcs_ov031_0224f4c0(arg0);
+// USA: AllocateAOSSMemory_ov031_0221c49c
+extern "C" THUMB void AllocateAOSSMemory_ov031_0221c49c(int size) {
+    gAOSSAllocatorProcs_ov031_0224f4c0(size);
 }

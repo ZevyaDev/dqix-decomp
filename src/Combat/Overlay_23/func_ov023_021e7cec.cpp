@@ -1,55 +1,55 @@
 #include <globaldefs.h>
 
-struct Struct_ov023_021fd7fc { unsigned char unknown_0_; unsigned char unknown_1_; unsigned char unknown_2_; signed char unknown_3_; signed char unknown_4_; unsigned char unknown_5_; unsigned char unknown_6_; };
+struct Struct_ov023_021fd7fc { unsigned char windowId_0_; unsigned char textX_1_; unsigned char textY_2_; signed char width_3_; signed char height_4_; unsigned char characterAdvance_5_; unsigned char lineHeight_6_; };
 extern Struct_ov023_021fd7fc gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[];
 
 struct Struct_ov023_021e7cec {
     char unknown_0_[0x118];
-    unsigned short unknown_118_;
-    unsigned short unknown_11a_;
-    unsigned short unknown_11c_;
-    unsigned short unknown_11e_;
-    unsigned short unknown_120_;
-    unsigned short unknown_122_;
-    unsigned short unknown_124_;
-    unsigned short unknown_126_;
+    unsigned short nextWidth_118_;
+    unsigned short nextHeight_11a_;
+    unsigned short nextX_11c_;
+    unsigned short nextY_11e_;
+    unsigned short nextTextX_120_;
+    unsigned short nextTextY_122_;
+    unsigned short nextCharacterAdvance_124_;
+    unsigned short nextLineHeight_126_;
     char unknown_128_[0x129 - 0x128];
-    unsigned char unknown_129_;
+    unsigned char nextWindowId_129_;
     char unknown_12a_[0x12d - 0x12a];
-    unsigned char unknown_12d_;
-    unsigned char unknown_12e_;
+    unsigned char isNextWindowTransparent_12d_;
+    unsigned char isNextWindowFrameless_12e_;
 };
 
-// USA: func_ov023_021e7cec
-extern "C" ARM void func_ov023_021e7cec(struct Struct_ov023_021e7cec* arg0, unsigned char arg1, unsigned short arg2, unsigned short arg3) {
-    int var0 = 0;
-    struct Struct_ov023_021fd7fc* var1;
-    while (gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[var0].unknown_0_ != 0xff) {
-        var1 = &gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[var0];
-        if (var1->unknown_0_ == arg1) {
-            arg0->unknown_129_ = var1->unknown_0_;
-            arg0->unknown_11c_ = arg2;
-            arg0->unknown_11e_ = arg3;
-            unsigned char var2 = var1->unknown_2_;
-            unsigned char var3 = var1->unknown_1_;
-            arg0->unknown_120_ = var3;
-            arg0->unknown_122_ = var2;
-            signed char var4 = var1->unknown_4_;
-            signed char var5 = var1->unknown_3_;
-            arg0->unknown_118_ = var5;
-            arg0->unknown_11a_ = var4;
-            unsigned char var6 = var1->unknown_6_;
-            unsigned char var7 = var1->unknown_5_;
-            arg0->unknown_124_ = var7;
-            arg0->unknown_126_ = var6;
-            arg0->unknown_12d_ = 0;
-            arg0->unknown_12e_ = 0;
-            if (var1->unknown_0_ == 0x10) {
-                arg0->unknown_12d_ = 1;
-                arg0->unknown_12e_ = 1;
+// USA: SetNextPlayerInfoPanelTextWindow_ov023_021e7cec
+extern "C" ARM void SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(struct Struct_ov023_021e7cec* panel, unsigned char windowId, unsigned short x, unsigned short y) {
+    int i = 0;
+    struct Struct_ov023_021fd7fc* windowEntry;
+    while (gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[i].windowId_0_ != 0xff) {
+        windowEntry = &gPlayerInfoPanelTextWindowEntries_ov023_021fd7fc[i];
+        if (windowEntry->windowId_0_ == windowId) {
+            panel->nextWindowId_129_ = windowEntry->windowId_0_;
+            panel->nextX_11c_ = x;
+            panel->nextY_11e_ = y;
+            unsigned char textY = windowEntry->textY_2_;
+            unsigned char textX = windowEntry->textX_1_;
+            panel->nextTextX_120_ = textX;
+            panel->nextTextY_122_ = textY;
+            signed char height = windowEntry->height_4_;
+            signed char width = windowEntry->width_3_;
+            panel->nextWidth_118_ = width;
+            panel->nextHeight_11a_ = height;
+            unsigned char lineHeight = windowEntry->lineHeight_6_;
+            unsigned char characterAdvance = windowEntry->characterAdvance_5_;
+            panel->nextCharacterAdvance_124_ = characterAdvance;
+            panel->nextLineHeight_126_ = lineHeight;
+            panel->isNextWindowTransparent_12d_ = 0;
+            panel->isNextWindowFrameless_12e_ = 0;
+            if (windowEntry->windowId_0_ == 0x10) {
+                panel->isNextWindowTransparent_12d_ = 1;
+                panel->isNextWindowFrameless_12e_ = 1;
             }
             return;
         }
-        var0++;
+        i++;
     }
 }

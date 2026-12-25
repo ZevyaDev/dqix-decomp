@@ -14,19 +14,19 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
     GameState::GetInstance();
     LightingManager *var1 = LightingManager::GetInstance();
     Struct_020177d4 *var2    = reinterpret_cast<Struct_020177d4 *>(&var0->unknown_0_.unknown_4_);
-    int var3                 = var2->unknown_10_;
+    int var3                 = var2->entryCount_10_;
     var0->unknown_44_ = static_cast<Struct_02015554 *>(arg2->Allocate(var3 * sizeof(Struct_02015554)));
     if (var0->unknown_44_ == NULL) return;
 
     for (int var4 = 0; var4 < var3; var4++) {
-        Struct_020177d4_4 *var5 = reinterpret_cast<Struct_020177d4_4 *>(func_0201f2a4(var2, var4));
+        Struct_020177d4_4 *var5 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var4));
         Struct_02015554 *var6  = &var0->unknown_44_[var4];
         func_02013018(reinterpret_cast<Struct_02013018 *>(var6));
         var6->unknown_0_ = var5->unknown_0_;
     }
 
     for (int var7 = 0; var7 < var3; var7++) {
-        Struct_020177d4_4 *var8 = reinterpret_cast<Struct_020177d4_4 *>(func_0201f2a4(var2, var7));
+        Struct_020177d4_4 *var8 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var7));
         Struct_02015554 *var9  = &var0->unknown_44_[var7];
         int var10                  = var8->unknown_4_;
         if (var10 > -1) {
@@ -45,13 +45,13 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
 
     int var13        = var1->timeOfDayIndex_;
     void *var14 = GetGameResources()->unknown_ptr_3718;
-    if (var14 != NULL && func_ov017_021b8b54(var14)) {
+    if (var14 != NULL && IsBattleSceneRunning_ov017_021b8b54(var14)) {
         unsigned char *var15 = static_cast<unsigned char *>(func_ov017_021b8478(var14));
         var13                   = var15[5];
     }
 
     for (int var16 = 0; var16 < var3; var16++) {
-        Struct_020177d4_4 *var17 = reinterpret_cast<Struct_020177d4_4 *>(func_0201f2a4(var2, var16));
+        Struct_020177d4_4 *var17 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var16));
         Struct_02015554 *var18  = &var0->unknown_44_[var16];
         var18->unknown_20_                   = var17;
         var18->unknown_3a_                = 0;

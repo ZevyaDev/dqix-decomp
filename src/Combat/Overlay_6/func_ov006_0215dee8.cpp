@@ -145,14 +145,14 @@ extern "C" void func_ov006_02153b9c(void* arg0, short arg1, unsigned char* arg2)
 extern "C" void func_ov006_021555b0(Struct_ov006_02154614* arg0, Struct_ov006_021537d0* arg1, Struct_ov006_021555b0* arg2, unsigned char* arg3);
 extern "C" unsigned char func_ov006_02159bb0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" void func_ov006_02159c64(KrakPotMenu_ov006_02157a60* arg0);
-extern "C" void func_ov006_021570fc(Struct_ov006_02154614* arg0, int arg1);
+extern "C" void SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614* krakPotMainScreen, int isRecipeShown);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
 extern "C" unsigned char IsKrakPotConfirmPressed_ov006_02158a28(KrakPotMenu_ov006_02157a60* menu);
 extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006_02157a60* menu);
 extern "C" int func_ov006_021537d0(void* arg0, short arg1);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(MenuLayout_0207fdcc_2* menuLayout, int windowId, int hasCursorMark);
 extern "C" void func_ov006_02157184(Struct_ov006_02157184* arg0);
-extern "C" void func_ov006_02158c28(Struct_ov006_02158c28* arg0);
+extern "C" void CloseKrakPotOnYPress_ov006_02158c28(Struct_ov006_02158c28* menu);
 extern "C" void func_ov006_02159db0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" signed char func_ov006_02159e50(KrakPotMenu_ov006_02157a60* arg0);
 struct Struct_ov006_0215a33c;
@@ -234,7 +234,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
             {
                 Struct_ov006_02154614* krakPotMainScreen = menu->unknown_10_;
                 int isRecipeShown = (krakPotMainScreen->flags_1258_ & 0x800) ? 1 : 0;
-                func_ov006_021570fc(krakPotMainScreen, isRecipeShown == 0 ? 1 : 0);
+                SetKrakPotRecipeShown_ov006_021570fc(krakPotMainScreen, isRecipeShown == 0 ? 1 : 0);
                 PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
                 return;
             }
@@ -287,7 +287,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
                 menu->step_390_ = 2;
             menu->unknown_394_ &= ~0x80;
         }
-        func_ov006_02158c28((Struct_ov006_02158c28*)menu);
+        CloseKrakPotOnYPress_ov006_02158c28((Struct_ov006_02158c28*)menu);
     }
     else if (menu->step_390_ == 2)
     {

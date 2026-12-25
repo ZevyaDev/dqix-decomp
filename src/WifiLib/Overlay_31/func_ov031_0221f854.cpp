@@ -19,7 +19,7 @@ struct Struct_ov031_0224f670_6 {
 extern Struct_ov031_0224f670_6 gSimpleStartState_ov031_0224f670;
 extern "C" void func_020ca408(void*, void*, int);
 extern "C" THUMB int func_ov031_0221f630();
-extern "C" int func_ov031_0220d010(void*, void*, int);
+extern "C" int ConnectToAccessPoint_ov031_0220d010(void*, void*, int);
 
 // USA: func_ov031_0221f854
 extern "C" THUMB int func_ov031_0221f854(void* arg0, void* arg1, int arg2) {
@@ -33,7 +33,7 @@ extern "C" THUMB int func_ov031_0221f854(void* arg0, void* arg1, int arg2) {
         SetIRQInterruptState(var0);
         return 1;
     }
-    if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 3 && func_ov031_0220d010(gSimpleStartState_ov031_0224f670.unknown_4c_, gSimpleStartState_ov031_0224f670.unknown_28_, gSimpleStartState_ov031_0224f670.unknown_58_) == 3) {
+    if (gSimpleStartState_ov031_0224f670.unknown_2c_ == 3 && ConnectToAccessPoint_ov031_0220d010(gSimpleStartState_ov031_0224f670.unknown_4c_, gSimpleStartState_ov031_0224f670.unknown_28_, gSimpleStartState_ov031_0224f670.unknown_58_) == 3) {
         gSimpleStartState_ov031_0224f670.unknown_2c_ = 8;
         SetIRQInterruptState(var0);
         return 1;
