@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int func_020426bc(void* text, void* outGlyphIndices, int font);
+extern "C" int func_020426bc(void* arg0, void* arg1, int arg2);
 #if !defined(jpn)
 extern "C" void func_0203bebc(void* arg0, void* arg1, void* arg2);
 #endif
