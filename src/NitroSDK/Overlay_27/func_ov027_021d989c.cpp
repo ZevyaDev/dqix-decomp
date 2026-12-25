@@ -4,9 +4,9 @@
 #include "NitroSDK/Filesystem/FileAccessor.h"
 
 struct Struct_ov027_021d989c_2 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    void* unknown_8_;
+    unsigned int romOffset_0_;
+    unsigned int size_4_;
+    void* pData_8_;
     int unknown_c_;
 };
 
@@ -38,19 +38,19 @@ extern "C" ARM void func_ov027_021d989c(Struct_ov027_021d989c* arg0)
     NitroVM var3;
     NitroVM_Initialize(&var3);
 
-    unsigned int var4 = var1->unknown_0_;
-    unsigned int var5 = var4 + var1->unknown_4_;
+    unsigned int var4 = var1->romOffset_0_;
+    unsigned int var5 = var4 + var1->size_4_;
     if (NitroVM_PrepareRead(&var3, var2, var4, var5, 0xFFFFFFFF))
     {
-        int var6 = NitroVM_ReadSync(&var3, var1->unknown_8_, var1->unknown_4_);
-        if (var1->unknown_4_ == (unsigned int)var6)
+        int var6 = NitroVM_ReadSync(&var3, var1->pData_8_, var1->size_4_);
+        if (var1->size_4_ == (unsigned int)var6)
             var1->unknown_c_ = 2;
         NitroVM_FinishRead(&var3);
     }
 
     if (var1->unknown_c_ != 2)
     {
-        var1->unknown_0_ = 0;
+        var1->romOffset_0_ = 0;
         var1->unknown_c_ = 2;
     }
 }

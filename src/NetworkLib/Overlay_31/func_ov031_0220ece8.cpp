@@ -5,9 +5,9 @@ extern "C" int GetAccessPointConnection_ov031_0220d60c(void);
 struct Struct_ov031_0220ece8_3 {
 	unsigned char unknown_0_;
 	unsigned char unknown_1_[3];
-	int unknown_4_;
-	Struct_ov031_0220ece8_3* unknown_8_;
-	Struct_ov031_0220ece8_3* unknown_c_;
+	int accessPointIndex_4_;
+	Struct_ov031_0220ece8_3* pPrevious_8_;
+	Struct_ov031_0220ece8_3* pNext_c_;
 	unsigned char unknown_10_[0xd0 - 0x10];
 };
 
@@ -48,12 +48,12 @@ extern "C" ARM Struct_ov031_0220ece8_3* func_ov031_0220ece8(void) {
 	if (var5 >= var4) return var3;
 
 	var3->unknown_0_ = 1;
-	var3->unknown_4_ = var2->unknown_0_;
-	var3->unknown_c_ = 0;
-	var3->unknown_8_ = var2->unknown_8_;
+	var3->accessPointIndex_4_ = var2->unknown_0_;
+	var3->pNext_c_ = 0;
+	var3->pPrevious_8_ = var2->unknown_8_;
 	var2->unknown_8_ = var3;
-	if (var3->unknown_8_ != 0) {
-		var3->unknown_8_->unknown_c_ = var3;
+	if (var3->pPrevious_8_ != 0) {
+		var3->pPrevious_8_->pNext_c_ = var3;
 	} else {
 		var2->unknown_4_ = var3;
 	}

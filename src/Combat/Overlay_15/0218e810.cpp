@@ -23,7 +23,7 @@ struct Struct_ov015_0218e810
     unsigned char unknown_1c_;
     char unknown_1d_[3];
     int* unknown_20_;
-    Object3D* unknown_24_;
+    Object3D* pModelObjects_24_;
     Struct_0205563c* unknown_28_;
     char unknown_2c_[8];
     unsigned short unknown_34_;
@@ -68,8 +68,8 @@ extern "C" ARM void func_ov015_0218e810(void* arg0)
     Struct_ov015_0218e810* var6;
     var6 = (Struct_ov015_0218e810*)arg0;
     var6->unknown_34_ = var6->unknown_36_ = 0;
-    var5 = var6->unknown_24_;
-    var4 = var6->unknown_24_->pModel_;
+    var5 = var6->pModelObjects_24_;
+    var4 = var6->pModelObjects_24_->pModel_;
     if (var4 == NULL)
         return;
     var1 = GetModel3DContext(var4);
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov015_0218e810(void* arg0)
     var7.unknown_0_[4].unknown_4_ = var3;
     for (Struct_ov015_0218e810_2* var8 = var7.unknown_0_; var8->unknown_0_ >= 0; var8++)
     {
-        Object3D* var9 = &var6->unknown_24_[var8->unknown_0_];
+        Object3D* var9 = &var6->pModelObjects_24_[var8->unknown_0_];
         int var10 = var8->unknown_4_;
         if (var9->unknown_2_ >= 0)
         {
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov015_0218e810(void* arg0)
     }
     if (var6->unknown_54_ != 0)
     {
-        Object3D* var11 = &var6->unknown_24_[8];
+        Object3D* var11 = &var6->pModelObjects_24_[8];
         if (var11->unknown_2_ >= 0)
         {
             Nitro3D_GetBonePosDirMatrices(var1, NULL, NULL, var2);

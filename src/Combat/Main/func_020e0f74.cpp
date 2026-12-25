@@ -24,7 +24,7 @@ struct GlobalFlags_02012de8;
 extern "C" void *GetBGVRAMManager_0203b628();
 extern "C" void *GetZone3D_02012fe4();
 extern "C" void *func_020d6c00();
-extern "C" int func_02046708(GlobalFlags_02012de8 *globalFlags, unsigned int mask);
+extern "C" int func_02046708(GlobalFlags_02012de8 *arg0, unsigned int arg1);
 extern "C" void *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
@@ -37,7 +37,7 @@ struct Struct_020e0f74 {
     unsigned char unknown1_0_[0x765];
 #endif
     unsigned char unknown_765_;
-    unsigned short unknown_766_;
+    unsigned short minTurns_766_;
     unsigned char unknown_768_;
 };
 
@@ -74,7 +74,7 @@ extern "C" ARM void func_020e0f74(void *arg0) {
     DrawMetatileAt_0202756c(arg0, var2 << 12, 5 << 12, 0, 0x1f, 1, 0xff, 0xff, 0x1000, 0x1000);
     DrawMetatileAt_0202756c(arg0, 106 << 12, 130 << 12, 1, Enum_020e0f74_38, 1, 0xff, 0xff, 0x1000, 0x1000);
 
-    if (var0->unknown_766_ < 1000 && var0->unknown_766_ != 0) {
+    if (var0->minTurns_766_ < 1000 && var0->minTurns_766_ != 0) {
         int var3 = Enum_020e0f74_30;
         if (IsLocalWirelessOn_0202b7d8(var1)) {
             var3 += 11;

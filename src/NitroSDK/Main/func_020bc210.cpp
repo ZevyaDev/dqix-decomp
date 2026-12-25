@@ -2,10 +2,10 @@
 
 struct Struct_020bc210 {
     char unknown_0_[0x34];
-    unsigned short unknown_34_;
+    unsigned short soundKind_34_;
     unsigned short unknown_36_;
-    unsigned short unknown_38_;
-    unsigned short unknown_3a_;
+    unsigned short archiveEntryIndex_38_;
+    unsigned short fileEntryIndex_3a_;
 };
 
 struct Struct_02061c04_19 {
@@ -17,7 +17,7 @@ extern "C" ARM void func_020bc210(struct Struct_02061c04_19* arg0, int arg1, int
     if (*(int*)arg0 == 0) {
         return;
     }
-    arg0->unknown_0_->unknown_34_ = 2;
-    arg0->unknown_0_->unknown_38_ = arg1;
-    arg0->unknown_0_->unknown_3a_ = arg2;
+    arg0->unknown_0_->soundKind_34_ = 2;
+    arg0->unknown_0_->archiveEntryIndex_38_ = arg1;
+    arg0->unknown_0_->fileEntryIndex_3a_ = arg2;
 }

@@ -15,10 +15,10 @@ struct Struct_ov000_02154f30 {
 
 struct Struct_ov000_02154f30_2 {
     char unknown_0_[0x2e];
-    short unknown_2e_;
+    short rageTargetIndex_2e_;
     char unknown_30_[0x32 - 0x30];
-    short unknown_32_;
-    short unknown_34_;
+    short lastActorIndex_32_;
+    short previousActorIndex_34_;
 };
 
 struct Struct_ov000_02154f30_3 {
@@ -58,11 +58,11 @@ extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2
     struct Struct_ov000_02182ca4 var2 = gInitialTargetWeights_ov000_02182ca4;
     int var3 = 0;
     if (IsEnraged_ov000_02155154((GameObject*)var0)) {
-        short var4 = var0->pCurrentStats_138_->unknown_2e_;
+        short var4 = var0->pCurrentStats_138_->rageTargetIndex_2e_;
         GameState* var5 = GameState::GetInstance();
         GameObject* var6 = var5->GetCombatantByIndex(var4);
         if (var6 != NULL && !IsDead_02010088((struct Struct_02010088*)var6) && !HasLeftBattle_ov000_02153c0c(var6)) {
-            return var0->pCurrentStats_138_->unknown_2e_;
+            return var0->pCurrentStats_138_->rageTargetIndex_2e_;
         }
     }
     struct Struct_ov000_02182c94 var7 = gInitialCandidateCombatantIndices_ov000_02182c94;
@@ -78,10 +78,10 @@ extern "C" ARM short func_ov000_02154f30(struct Random* arg0, int arg1, int arg2
         if (var1->unknown_13_2_ == 1) {
             struct Struct_ov000_02154f30_2* var13 = var0->pCurrentStats_138_;
             short var14 = arg3[var9];
-            if (var14 == var13->unknown_32_) {
+            if (var14 == var13->lastActorIndex_32_) {
                 var2.unknown_0_[var8] += 2;
             }
-            if (var14 == var13->unknown_34_) {
+            if (var14 == var13->previousActorIndex_34_) {
                 var2.unknown_0_[var8] += 1;
             }
         }

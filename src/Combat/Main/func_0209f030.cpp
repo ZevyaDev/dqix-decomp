@@ -14,7 +14,7 @@ struct Struct_0209f030 {
 
 struct Struct_0209f030_2 {
     unsigned char unknown_0_[4];
-    unsigned char* unknown_4_;
+    unsigned char* pBattle_4_;
     unsigned char unknown_8_[0x90];
     Struct_0209f030 unknown_98_;
     Struct_0209f030 unknown_49c_;
@@ -26,9 +26,9 @@ extern "C" ARM void func_0209f030(struct Struct_0209f030_2* arg0, int arg1, int 
     if (arg1 == 0) {
         int var0;
         arg0->unknown_98_.unknown_0_ = 0;
-        var0 = *(arg0->unknown_4_ + 0x8e07);
+        var0 = *(arg0->pBattle_4_ + 0x8e07);
         for (int var1 = 0; var1 < var0; var1++) {
-            Struct_0209f030_3* var2 = (Struct_0209f030_3*)(arg0->unknown_4_ + 0x5c60) + var1;
+            Struct_0209f030_3* var2 = (Struct_0209f030_3*)(arg0->pBattle_4_ + 0x5c60) + var1;
             unsigned short var3;
             int var4;
             if (var2 == NULL) {

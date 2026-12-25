@@ -3,7 +3,7 @@
 
 struct Struct_0209e4bc {
     char unknown_0_[4];
-    void* unknown_4_;
+    void* pBattle_4_;
     char unknown_8_[0x98 - 8];
     int unknown_98_;
     char unknown_9c_[0x400];
@@ -18,9 +18,9 @@ extern "C" ARM void func_0209e4bc(struct Struct_0209e4bc* arg0, int arg1, int ar
         int var1;
         int var2;
         arg0->unknown_98_ = 0;
-        var1 = *(unsigned char*)((char*)arg0->unknown_4_ + 0x8e07);
+        var1 = *(unsigned char*)((char*)arg0->pBattle_4_ + 0x8e07);
         for (var2 = 0; var2 < var1; var2++) {
-            char* var3 = (char*)arg0->unknown_4_ + 0x5c60 + var2 * var0;
+            char* var3 = (char*)arg0->pBattle_4_ + 0x5c60 + var2 * var0;
             if (var3 != 0 && *(unsigned short*)(var3 + 0x10) == arg2) {
                 int var4 = arg0->unknown_98_++;
                 memcpy(arg0->unknown_9c_ + var4 * var0, var3, var0);

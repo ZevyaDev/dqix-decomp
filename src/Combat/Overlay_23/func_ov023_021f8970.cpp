@@ -3,18 +3,18 @@
 
 struct Struct_ov023_021f8970 {
     char unknown_0_[0xc8];
-    short unknown_c8_;
-    short unknown_ca_;
-    short unknown_cc_;
-    short unknown_ce_;
+    short width_c8_;
+    short height_ca_;
+    short tileX_cc_;
+    short tileY_ce_;
 };
 
 // USA: func_ov023_021f8970
 extern "C" ARM int func_ov023_021f8970(struct Struct_ov023_021f8970* arg0) {
-    short var0 = arg0->unknown_cc_;
-    short var1 = arg0->unknown_ce_;
-    short var2 = arg0->unknown_c8_;
-    short var3 = arg0->unknown_ca_;
+    short var0 = arg0->tileX_cc_;
+    short var1 = arg0->tileY_ce_;
+    short var2 = arg0->width_c8_;
+    short var3 = arg0->height_ca_;
     int var4, var5;
     g_touchInput.GetTouchPoint(&var4, &var5);
     if ((short)(var0 << 3) > var4) goto fail;

@@ -39,20 +39,20 @@ struct Struct_ov000_021554f4_12 {
     char unknown_2_[0x14 - 0x2];
     Struct_ov000_021554f4_11 statusFlags_14_;
     char unknown_1c_[0x21 - 0x1c];
-    unsigned char unknown_21_;
-    Struct_ov000_021554f4_9 unknown_22_;
-    unsigned char unknown_24_;
+    unsigned char stance_21_;
+    Struct_ov000_021554f4_9 statusFields_22_;
+    unsigned char tensionStage_24_;
     char unknown_25_[0x2e - 0x25];
     short rageTargetIndex_2e_;
     char unknown_30_[0x58 - 0x30];
     Struct_ov000_021554f4_5 buffStages_58_;
 
-    unsigned short inline_ov000_021554f4() { return unknown_22_.poisonType_0_0_; }
-    unsigned short inline_ov000_021554f4_2() { return unknown_22_.inactiveCause_0_2_; }
-    unsigned short inline_ov000_021554f4_3() { return unknown_22_.dazzleType_0_6_; }
-    unsigned short inline_ov000_021554f4_4() { return unknown_22_.fourceType_1_1_; }
-    unsigned char inline_ov000_021554f4_5() { return unknown_21_; }
-    unsigned char inline_ov000_021554f4_6() { return unknown_24_; }
+    unsigned short inline_ov000_021554f4() { return statusFields_22_.poisonType_0_0_; }
+    unsigned short inline_ov000_021554f4_2() { return statusFields_22_.inactiveCause_0_2_; }
+    unsigned short inline_ov000_021554f4_3() { return statusFields_22_.dazzleType_0_6_; }
+    unsigned short inline_ov000_021554f4_4() { return statusFields_22_.fourceType_1_1_; }
+    unsigned char inline_ov000_021554f4_5() { return stance_21_; }
+    unsigned char inline_ov000_021554f4_6() { return tensionStage_24_; }
 };
 
 struct Struct_ov000_021554f4 {

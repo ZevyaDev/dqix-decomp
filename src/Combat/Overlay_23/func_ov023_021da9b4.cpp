@@ -75,11 +75,11 @@ struct SpriteAnimationList_0205a330;
 struct TextWindowManager_0205d81c;
 struct Struct_ov023_021da9b4 {
     char unknown_0_[0xac];
-    short unknown_ac_;
-    short unknown_ae_;
+    short tileX_ac_;
+    short tileY_ae_;
     char unknown_b0_[0xbc - 0xb0];
-    short unknown_bc_;
-    short unknown_be_;
+    short cursorMarkX_bc_;
+    short cursorMarkY_be_;
 };
 extern "C" ARM struct Struct_ov023_021da9b4* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" ARM int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
@@ -120,10 +120,10 @@ extern "C" ARM void func_ov023_021da9b4(void* arg0) {
     if (!IsTextWindowOpen_0204c7e0((unsigned char*)var19)) {
         return;
     }
-    short var20 = (short)(var19->unknown_ac_ << 3);
-    short var21 = (short)(var19->unknown_ae_ << 3);
-    var20 = (short)(var20 + var19->unknown_bc_);
-    var21 = (short)(var21 + var19->unknown_be_);
+    short var20 = (short)(var19->tileX_ac_ << 3);
+    short var21 = (short)(var19->tileY_ae_ << 3);
+    var20 = (short)(var20 + var19->cursorMarkX_bc_);
+    var21 = (short)(var21 + var19->cursorMarkY_be_);
 
     struct SpriteAnimationList_0205a254* var22 = *(struct SpriteAnimationList_0205a254**)((char*)arg0 + 0x7ec);
     ((OBJSpriteSet::List*)(var22))->SetSpriteOBJIndex(0, 0x78);

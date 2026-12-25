@@ -9,9 +9,9 @@
 extern "C" void func_020c9be0(void);
 
 struct Struct_ov027_021dd118 {
-    void* unknown_0_;
-    void* unknown_4_;
-    void* unknown_8_;
+    void* romOffset_0_;
+    void* size_4_;
+    void* pData_8_;
     unsigned int unknown_c_;
 };
 
@@ -32,9 +32,9 @@ extern "C" ARM void func_ov027_021dd118(Struct_ov027_021dd118_2* arg0, void* arg
             func_020c9be0();
         }
         if (var2->unknown_c_ == 0) {
-            var2->unknown_0_ = arg1;
-            var2->unknown_4_ = arg2;
-            var2->unknown_8_ = arg3;
+            var2->romOffset_0_ = arg1;
+            var2->size_4_ = arg2;
+            var2->pData_8_ = arg3;
             var2->unknown_c_ = arg4;
             break;
         }
