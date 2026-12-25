@@ -13,7 +13,7 @@ extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, 
 extern "C" short ApplySeed_02084a64(void *memberData, int actionId);
 extern "C" void CalculatePartyMemberStats_02083e28(void *memberData, int outStats);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
-extern "C" void func_ov017_021cf078(int arg0, unsigned char arg1, int arg2);
+extern "C" void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberIndex, unsigned char vocation, int recalculateStats);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
 struct Struct_ov002_021546c8 {
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov002_021546c8(void *arg0, struct Struct_ov002_021546c8_
         var5->unknown_0_ = 3;
         CalculatePartyMemberStats_02083e28(*(void **) ((char *) var7 + Enum_ov002_021546c8_336), 0);
         if (IsLocalWirelessOn_0202b7d8((int *) var1)) {
-            func_ov017_021cf078(var6, *(int *) (*(char **) ((char *) var7 + Enum_ov002_021546c8_336) + Enum_ov002_021546c8_2384) & 0xff, 1);
+            QueuePartyMemberSeedBonusesPacket_ov017_021cf078(var6, *(int *) (*(char **) ((char *) var7 + Enum_ov002_021546c8_336) + Enum_ov002_021546c8_2384) & 0xff, 1);
             QueuePartyMemberStatusPacket_ov017_021c9e00(var6, 0, 0, 1);
         }
         var2 = 1;

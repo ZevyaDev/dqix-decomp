@@ -2,63 +2,63 @@
 
 static const double huge = 1.0e300;
 
-// USA: func_02008f5c
-extern "C" ARM double func_02008f5c(double arg0) {
-    int var0, var1, var2;
-    unsigned int var3, var4;
-    var0 = ((int*)&arg0)[1];
-    var1 = ((int*)&arg0)[0];
-    var2 = ((var0 >> 20) & 0x7ff) - 0x3ff;
-    if (var2 < 20) {
-        if (var2 < 0) {
-            if (huge + arg0 > 0.0) {
-                if (var0 >= 0) {
-                    var0 = var1 = 0;
-                } else if (((var0 & 0x7fffffff) | var1) != 0) {
-                    var0 = 0xbff00000;
-                    var1 = 0;
+// USA: RoundDownDouble_02008f5c
+extern "C" ARM double RoundDownDouble_02008f5c(double value) {
+    int highWord, lowWord, exponent;
+    unsigned int fractionMask, carriedLowWord;
+    highWord = ((int*)&value)[1];
+    lowWord = ((int*)&value)[0];
+    exponent = ((highWord >> 20) & 0x7ff) - 0x3ff;
+    if (exponent < 20) {
+        if (exponent < 0) {
+            if (huge + value > 0.0) {
+                if (highWord >= 0) {
+                    highWord = lowWord = 0;
+                } else if (((highWord & 0x7fffffff) | lowWord) != 0) {
+                    highWord = 0xbff00000;
+                    lowWord = 0;
                 }
             }
         } else {
-            var3 = (0x000fffff) >> var2;
-            if (((var0 & var3) | var1) == 0) {
-                return arg0;
+            fractionMask = (0x000fffff) >> exponent;
+            if (((highWord & fractionMask) | lowWord) == 0) {
+                return value;
             }
-            if (huge + arg0 > 0.0) {
-                if (var0 < 0) {
-                    var0 += (0x00100000) >> var2;
+            if (huge + value > 0.0) {
+                if (highWord < 0) {
+                    highWord += (0x00100000) >> exponent;
                 }
-                var0 &= (~var3);
-                var1 = 0;
+                highWord &= (~fractionMask);
+                lowWord = 0;
             }
         }
-    } else if (var2 > 51) {
-        if (var2 == 0x400) {
-            return arg0 + arg0;
+    } else if (exponent > 51) {
+        if (exponent == 0x400) {
+            return value + value;
         } else {
-            return arg0;
+            return value;
         }
     } else {
-        var3 = ((unsigned int)(0xffffffff)) >> (var2 - 20);
-        if ((var1 & var3) == 0) {
-            return arg0;
+        fractionMask = ((unsigned int)(0xffffffff)) >> (exponent - 20);
+        if ((lowWord & fractionMask) == 0) {
+            return value;
         }
-        if (huge + arg0 > 0.0) {
-            if (var0 < 0) {
-                if (var2 == 20) {
-                    var0 += 1;
+        if (huge + value > 0.0) {
+            if (highWord < 0) {
+                if (exponent == 20) {
+                    highWord += 1;
                 } else {
-                    var4 = var1 + (1 << (52 - var2));
-                    if (var4 < var1) {
-                        var0 += 1;
+                    carriedLowWord = lowWord + (1 << (52 - exponent));
+                    if (carriedLowWord < lowWord) {
+                        highWord += 1;
                     }
-                    var1 = var4;
+                    lowWord = carriedLowWord;
                 }
             }
-            var1 &= (~var3);
+            lowWord &= (~fractionMask);
         }
     }
-    ((int*)&arg0)[1] = var0;
-    ((int*)&arg0)[0] = var1;
-    return arg0;
+    ((int*)&value)[1] = highWord;
+    ((int*)&value)[0] = lowWord;
+    return value;
 }

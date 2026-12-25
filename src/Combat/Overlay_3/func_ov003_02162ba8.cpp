@@ -47,7 +47,7 @@ extern "C" int func_ov003_02161544(void *);
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44 *);
 extern "C" int func_ov003_02160a68(unsigned char *);
 extern "C" unsigned char *func_02053c6c(unsigned char *);
-extern "C" void func_ov003_02161480(unsigned char *);
+extern "C" void ResetPartyFollowTrails_ov003_02161480(unsigned char *);
 extern "C" void func_ov003_02166f40(unsigned char *);
 
 extern int gSoundEffectManager_02108760;
@@ -150,13 +150,13 @@ extern "C" ARM void UpdateDropOffFriendMenu_ov003_02162ba8(unsigned char *pattyM
                 messageIds[0]       = 0xb;
                 pattyMenu[RO(0x4a3)] = 8;
                 pattyMenu[RO(0x4a4)] = 0;
-                func_ov003_02161480(pattyMenu);
+                ResetPartyFollowTrails_ov003_02161480(pattyMenu);
                 *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x202;
             }
         }
         *(unsigned int *) (pattyMenu + RO(0x464)) |= 0x10;
     } else if (step == 5) {
-        func_ov003_02161480(pattyMenu);
+        ResetPartyFollowTrails_ov003_02161480(pattyMenu);
         func_ov003_02166f40(pattyMenu);
         messageIds[0]       = 2;
         pattyMenu[RO(0x4a3)] = 1;

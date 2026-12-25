@@ -38,8 +38,8 @@ struct Struct_02021f88 {
     unsigned char zoneCount_2_;
     unsigned char unknown_3_;
     short* pZoneIds_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int mapX_8_;
+    int mapZ_c_;
     Struct_02021f88* pNext_10_;
 };
 struct Struct_02021394_2;

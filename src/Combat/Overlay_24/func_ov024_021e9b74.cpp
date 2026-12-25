@@ -47,7 +47,7 @@ extern const struct Struct_ov024_021fe7e0 gInitialCandidateCombatantIndices_ov02
 
 struct Struct_ov024_021e9b74* GetCombatantByID(int unused, int id);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-extern "C" int func_ov024_021e6798(GameObject* arg0);
+extern "C" int HasLeftBattle_ov024_021e6798(GameObject* combatant);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(int battle, short* indices, int maxCount, int filterFlags);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(int battle, int combatantIndex, int isConfusionCounted);
@@ -78,7 +78,7 @@ extern "C" ARM int RedirectToCoveringAlly_ov024_021e9b74(struct Struct_ov024_021
     if (!target) {
         return 0;
     }
-    if (IsDead_02010088((struct Struct_02010088*)target) || func_ov024_021e6798((GameObject*)target)) {
+    if (IsDead_02010088((struct Struct_02010088*)target) || HasLeftBattle_ov024_021e6798((GameObject*)target)) {
         return 0;
     }
     GameState::GetInstance();

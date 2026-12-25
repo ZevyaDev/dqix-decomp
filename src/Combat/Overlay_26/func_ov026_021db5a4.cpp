@@ -121,7 +121,7 @@ extern "C" void FadeCombatantAlpha_02049f50(Combatant_02049f50* combatant, int a
 extern "C" void func_ov000_021637c8(void* arg0);
 extern "C" void func_ov000_021636ac(void* arg0);
 extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void* battleScene, int isForced);
-extern "C" void func_ov000_02167e6c(unsigned char* arg0);
+extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char* battleScene);
 
 extern "C" {
 void* GetEffectManager_02057924();
@@ -182,7 +182,7 @@ extern "C" ARM void UpdateCoOpDeGraceIntro_ov026_021db5a4(BattleScene_ov000_0216
             battleScene->loadTaskId_7714_ = battleScene->loadTaskId_771e_ = battleScene->loadTaskId_7720_ = -1;
             SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 1);
             SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x27, 0);
-            func_ov000_02167e6c((unsigned char*)battleScene);
+            MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
             battleScene->unknown_7712_ = 2;
         }
     } else if (battleScene->unknown_7712_ == 2) {

@@ -55,7 +55,7 @@ extern const struct Struct_ov024_021fe708 gInitialRandomSideCombatantIndices_ov0
 
 struct Struct_ov024_021e9f68_2* GetCombatantByID(int, int);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
-extern "C" int func_ov024_021e6798(GameObject*);
+extern "C" int HasLeftBattle_ov024_021e6798(GameObject*);
 struct GameObject;
 extern "C" int func_ov024_021e7ba8(GameObject*);
 extern "C" void func_ov000_0215ff50(void* arg0, short arg1, unsigned char arg2);
@@ -88,7 +88,7 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
     if (!target) {
         return 0;
     }
-    if (IsDead_02010088((struct Struct_02010088*)target) || func_ov024_021e6798((GameObject*)target)) {
+    if (IsDead_02010088((struct Struct_02010088*)target) || HasLeftBattle_ov024_021e6798((GameObject*)target)) {
         return 0;
     }
     gameState = GameState::GetInstance();

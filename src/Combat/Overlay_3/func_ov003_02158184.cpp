@@ -17,7 +17,7 @@ extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void RestartMapDisplay_020dc2d0(int);
-extern "C" void func_ov003_02153874(void* arg0);
+extern "C" void StartClosingVocationDisplay_ov003_02153874(void* vocationDisplay);
 
 // USA: func_ov003_02158184
 extern "C" ARM void func_ov003_02158184(void* arg0) {
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov003_02158184(void* arg0) {
             return;
         }
         *(signed char*)((char*)var2 + 0x59) = -1;
-        func_ov003_02153874(var2);
+        StartClosingVocationDisplay_ov003_02153874(var2);
         *(unsigned char*)(var0 + Enum_ov003_02158184_505) = *(unsigned char*)(var0 + Enum_ov003_02158184_505) + 1;
         return;
     }

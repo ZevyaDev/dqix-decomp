@@ -5,7 +5,7 @@
 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void WaitForVBlank_020c9820(void);
-extern "C" void func_020230fc(void* arg0, void* arg1, int arg2);
+extern "C" void DrawMapNamePlate_020230fc(void* subScreenDisplay, void* tileBuffer, int tileOffset);
 extern "C" int LoadToSubObjVRAM(void* buf, int a1, int a2);
 
 // USA: UploadMapNamePlate_02023330
@@ -23,7 +23,7 @@ extern "C" ARM int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWai
         i++;
     }
 
-    func_020230fc(subScreenDisplay, tileBuffer, 0);
+    DrawMapNamePlate_020230fc(subScreenDisplay, tileBuffer, 0);
     if (isWaitingForVBlank != 0)
     {
         WaitForVBlank_020c9820();

@@ -46,7 +46,7 @@ extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" Struct_0203e5d8* GetNPCManager_0203cf4c();
 extern "C" void func_0203e5d8(Struct_0203e5d8*, int);
-extern "C" float func_020709ac(unsigned char*);
+extern "C" float GetColorFadeLevel_020709ac(unsigned char*);
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void func_02047198(Struct_02046f84*);
@@ -104,7 +104,7 @@ extern "C" ARM void UpdateBattleTransitionTask_ov017_021b6290(Struct_ov017_021b6
             SetFlags04(gameResources, 0x40);
             CloseMessageWindow_02043124(GetMessageWindow_020421a0());
             func_0203e5d8(GetNPCManager_0203cf4c(), 0);
-            if ((int)func_020709ac(colorFade) > 30 || abs(GetBrightness((GameResources*)gameResources, false)) == 16) {
+            if ((int)GetColorFadeLevel_020709ac(colorFade) > 30 || abs(GetBrightness((GameResources*)gameResources, false)) == 16) {
                 SetMainBrightness(gameResources, -16, 0);
                 if (GetBrightness((GameResources*)gameResources, true) == 0) {
                     SetSubBrightness(gameResources, -16, 15);

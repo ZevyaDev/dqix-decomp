@@ -2,7 +2,7 @@
 
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" void* func_ov024_021f69b4(char* arg0, int arg1);
+extern "C" void* FindPartyMemberPanel_ov024_021f69b4(char* battleUI, int memberIndex);
 extern "C" void* GetPanelItem_ov000_02171b9c(void* panel, int itemIndex);
 
 struct Struct_ov024_021f691c {
@@ -33,7 +33,7 @@ extern "C" ARM int SetCommandFromRankedAction_ov024_021f691c(struct Struct_ov024
 		if (rankedAction->itemIndex_2_ >= 0) {
 			void* battleScene = GetBattleScene_ov000_02160130();
 			void* battleUI = GetBattleUI_ov000_02160f08(battleScene);
-			struct Struct_ov024_021f691c_3* panel = (struct Struct_ov024_021f691c_3*)func_ov024_021f69b4((char*)battleUI, memberIndex);
+			struct Struct_ov024_021f691c_3* panel = (struct Struct_ov024_021f691c_3*)FindPartyMemberPanel_ov024_021f69b4((char*)battleUI, memberIndex);
 			if (panel) {
 				panel->itemIndex_22_ = rankedAction->itemIndex_2_;
 				struct Struct_ov024_021f691c_3* panelItem = (struct Struct_ov024_021f691c_3*)GetPanelItem_ov000_02171b9c(panel, rankedAction->itemIndex_2_);

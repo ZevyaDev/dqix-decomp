@@ -36,7 +36,7 @@ extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void SetCamera_020100c4(GameState*, int);
 extern "C" void func_ov000_0216118c(void*, int);
-extern "C" void func_ov000_02167e6c(unsigned char*);
+extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
 extern "C" void func_02012050(Struct_02012050*);
 extern "C" {
@@ -121,7 +121,7 @@ extern "C" ARM int UpdatePartyLineupScene_ov026_021dc040(SafeAllocator* allocato
         }
         SetCamera_020100c4(gameState, GetBattleCamera_ov000_02160f14(battleScene));
         func_ov000_0216118c(battleScene, 1);
-        func_ov000_02167e6c((unsigned char*)battleScene);
+        MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
         TurnEnemiesTowardCamera_ov026_021daec8(battle, (Struct_ov026_021daec8*)GetBattleCamera_ov000_02160f14(battleScene), 1);
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x26, 0);
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0x27, 1);

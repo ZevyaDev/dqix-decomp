@@ -17,39 +17,39 @@ struct MenuLayout_02080cc0 {
 #else
     Type_020b1300 unknown_0_[0x36];
 #endif
-    Type_ov003_021666c4 unknown_36_;
+    Type_ov003_021666c4 cursorTextId_36_;
 };
 struct MenuLayout_02080f8c;
 struct MenuLayout_02080fa8;
 struct MenuLayout_02081198;
 struct MenuLayout_02081164;
 struct Struct_ov003_021666c4 {
-    Type_020b1300 unknown_0_0_ : 1;
-    Type_020b1300 unknown_0_1_ : 6;
-    Type_020b1300 unknown_0_7_ : 1;
+    Type_020b1300 isFound_0_0_ : 1;
+    Type_020b1300 memberCount_0_1_ : 6;
+    Type_020b1300 isListed_0_7_ : 1;
 #if defined(jpn)
-    char unknown_1_[0x1a];
+    char name_1_[0x1a];
 #else
-    char unknown_1_[0x36];
+    char name_1_[0x36];
 #endif
 };
 struct Struct_ov003_021666c4_2 {
-    Struct_ov003_021666c4 unknown_0_[10];
-    Type_ov003_021666c4 unknown_226_;
+    Struct_ov003_021666c4 entries_0_[10];
+    Type_ov003_021666c4 entryCount_226_;
     Type_020b1300 unknown_228_[0xb4];
-    Struct_0201099c_3 unknown_2dc_;
+    Struct_0201099c_3 stringList_2dc_;
     Type_020b1300 unknown_2e4_[0x40];
-    MenuLayout_02080cc0* unknown_324_;
+    MenuLayout_02080cc0* pMenuLayout_324_;
 #if defined(jpn)
     Type_020b1300 unknown_328_[0x7c];
 #else
     Type_020b1300 unknown_328_[0x13c];
 #endif
-    Type_020b11c8 unknown_464_;
+    Type_020b11c8 flags_464_;
     Type_020b1300 unknown_468_[0x38];
-    Type_ov002_0215ab60 unknown_4a0_;
+    Type_ov002_0215ab60 pageIndex_4a0_;
     Type_020b1300 unknown_4a1_[0x1c];
-    Type_020b1300 unknown_4bd_;
+    Type_020b1300 firstEntryTextId_4bd_;
 };
 
 extern "C" void HideMenuLayoutWindowTexts_02080b54(void*, int);
@@ -63,59 +63,59 @@ extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164*, int,
 extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
 extern "C" void SetNameTextSizes_ov003_02160794(Struct_ov003_021666c4_2*);
 
-// USA: func_ov003_021666c4
-extern "C" ARM void func_ov003_021666c4(Struct_ov003_021666c4_2* arg0) {
-    MenuLayout_02080cc0* var0 = arg0->unknown_324_;
-    HideMenuLayoutWindowTexts_02080b54(var0, 16);
-    int var1 = 69;
+// USA: RefreshVisitWorldList_ov003_021666c4
+extern "C" ARM void RefreshVisitWorldList_ov003_021666c4(Struct_ov003_021666c4_2* menu) {
+    MenuLayout_02080cc0* menuLayout = menu->pMenuLayout_324_;
+    HideMenuLayoutWindowTexts_02080b54(menuLayout, 16);
+    int textId = 69;
     func_0202ae18();
-    arg0->unknown_4bd_ = var1;
-    int var2 = arg0->unknown_4a0_ * 4;
-    int var3 = var2 + 4;
-    for (; var2 < var3; var1 = (Type_ov003_021666c4)(var1 + 1), var2++) {
-        int var4 = 15;
-        if (var1 == var0->unknown_36_) var4 = 10;
-        SetMenuLayoutTextColor_02080cc0(var0, var1, var4);
-        Struct_ov003_021666c4* var5 = &arg0->unknown_0_[var2];
-        if (var5->unknown_0_7_ && var2 < arg0->unknown_226_) {
-            char* var6;
-            int var7;
-            if (var5->unknown_0_0_) {
-                var6 = var5->unknown_1_;
-                var7 = 4 - var5->unknown_0_1_;
+    menu->firstEntryTextId_4bd_ = textId;
+    int entryIndex = menu->pageIndex_4a0_ * 4;
+    int pageEndIndex = entryIndex + 4;
+    for (; entryIndex < pageEndIndex; textId = (Type_ov003_021666c4)(textId + 1), entryIndex++) {
+        int color = 15;
+        if (textId == menuLayout->cursorTextId_36_) color = 10;
+        SetMenuLayoutTextColor_02080cc0(menuLayout, textId, color);
+        Struct_ov003_021666c4* entry = &menu->entries_0_[entryIndex];
+        if (entry->isListed_0_7_ && entryIndex < menu->entryCount_226_) {
+            char* name;
+            int freeSlotCount;
+            if (entry->isFound_0_0_) {
+                name = entry->name_1_;
+                freeSlotCount = 4 - entry->memberCount_0_1_;
             } else {
-                if (var1 == var0->unknown_36_) SetMenuLayoutTextColor_02080cc0(var0, var1, 8);
-                else SetMenuLayoutTextColor_02080cc0(var0, var1, 4);
-                var6 = var5->unknown_1_;
-                var7 = 0;
+                if (textId == menuLayout->cursorTextId_36_) SetMenuLayoutTextColor_02080cc0(menuLayout, textId, 8);
+                else SetMenuLayoutTextColor_02080cc0(menuLayout, textId, 4);
+                name = entry->name_1_;
+                freeSlotCount = 0;
             }
-            for (int var8 = 1; var8 < 3; var8 = (Type_ov003_021666c4)(var8 + 1)) {
-                int var9 = var1 + var8 * 4;
-                SetMenuLayoutTextColor_02080cc0(var0, (Type_ov003_021666c4)var9, var4);
-                ShowMenuLayoutText_02080b40(var0, (Type_ov003_021666c4)(unsigned int)var9);
+            for (int j = 1; j < 3; j = (Type_ov003_021666c4)(j + 1)) {
+                int columnTextId = textId + j * 4;
+                SetMenuLayoutTextColor_02080cc0(menuLayout, (Type_ov003_021666c4)columnTextId, color);
+                ShowMenuLayoutText_02080b40(menuLayout, (Type_ov003_021666c4)(unsigned int)columnTextId);
             }
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var0, var1, (int)var6);
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, textId, (int)name);
 #if defined(jpn)
-            int var11 = var1 + 8;
-            SetMenuLayoutTextColor_02080cc0(var0, (Type_ov003_021666c4)var11, var4);
-            SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)var0, var11, var7);
+            int freeSlotTextId = textId + 8;
+            SetMenuLayoutTextColor_02080cc0(menuLayout, (Type_ov003_021666c4)freeSlotTextId, color);
+            SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, freeSlotTextId, freeSlotCount);
 #else
-            SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)var0, (Type_ov003_021666c4)(var1 + 4), var7);
+            SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, (Type_ov003_021666c4)(textId + 4), freeSlotCount);
 #endif
         } else {
-            int var10 = ((int)((StringList*)(&arg0->unknown_2dc_))->GetString(30000));
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)var0, (Type_ov003_021666c4)var1, var10);
+            int emptyText = ((int)((StringList*)(&menu->stringList_2dc_))->GetString(30000));
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, (Type_ov003_021666c4)textId, emptyText);
         }
-        ShowMenuLayoutText_02080b40(var0, var1);
+        ShowMenuLayoutText_02080b40(menuLayout, textId);
     }
-    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)var0, 201, arg0->unknown_4a0_ + 1);
-    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)var0, 202, 2);
-    ShowMenuLayoutText_02080b40(var0, 200);
-    ShowMenuLayoutText_02080b40(var0, 201);
-    ShowMenuLayoutText_02080b40(var0, 202);
-    SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198*)var0, 16, 1);
-    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)var0, 16, 1);
-    OpenMenuLayoutWindow_020813ec(var0, 16);
-    arg0->unknown_464_ |= 0xd00000;
-    SetNameTextSizes_ov003_02160794(arg0);
+    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, 201, menu->pageIndex_4a0_ + 1);
+    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, 202, 2);
+    ShowMenuLayoutText_02080b40(menuLayout, 200);
+    ShowMenuLayoutText_02080b40(menuLayout, 201);
+    ShowMenuLayoutText_02080b40(menuLayout, 202);
+    SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198*)menuLayout, 16, 1);
+    SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)menuLayout, 16, 1);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 16);
+    menu->flags_464_ |= 0xd00000;
+    SetNameTextSizes_ov003_02160794(menu);
 }

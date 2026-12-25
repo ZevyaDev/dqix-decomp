@@ -123,12 +123,12 @@ extern "C" void func_ov000_02177e50(Struct_ov000_02176634_11*, Struct_ov000_0217
 extern "C" void func_ov000_02178074(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_021784d4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 struct Struct_ov000_02170fd0;
-extern "C" void func_ov000_02170fd0(Struct_ov000_02170fd0*, int);
+extern "C" void OpenPanelCommandMenu_ov000_02170fd0(Struct_ov000_02170fd0*, int);
 extern "C" void func_ov000_021787b8(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02178ba8(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02179018(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_021794cc(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
-extern "C" void func_ov000_0217992c(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
+extern "C" void OpenPanelMemberListWindow_ov000_0217992c(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02179b70(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_02179f94(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void func_ov000_0217a514(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
@@ -227,7 +227,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         func_ov000_021784d4(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 13:
-        func_ov000_02170fd0((Struct_ov000_02170fd0*)panel, 0);
+        OpenPanelCommandMenu_ov000_02170fd0((Struct_ov000_02170fd0*)panel, 0);
         return;
     case 14:
         func_ov000_021787b8(battleUI, panel, panelCount, enemyTargetCount);
@@ -244,7 +244,7 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
     case 18:
     case 19:
     case 20:
-        func_ov000_0217992c(battleUI, panel, panelCount, enemyTargetCount);
+        OpenPanelMemberListWindow_ov000_0217992c(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 21:
         func_ov000_02179b70(battleUI, panel, panelCount, enemyTargetCount);

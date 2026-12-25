@@ -98,7 +98,7 @@ extern "C" ARM int UpdateZoneLoad_02013e18(Zone3D* zone)
 
     unsigned char* zoneTail = (unsigned char*)zone + 0x2000;
     zoneTail[Enum_02013e18_956] = 1;
-    func_02018ab8(zone);
+    MarkDoorEntries_02018ab8(zone);
     func_02017a94(zone);
     return 1;
 }

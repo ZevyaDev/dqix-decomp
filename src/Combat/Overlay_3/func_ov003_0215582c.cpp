@@ -126,7 +126,7 @@ extern "C" struct Struct_ov003_0215582c* func_02053c6c(unsigned char* arg0);
 extern "C" int GetVocationItemIds_ov003_02155e14(int itemIdTable, int vocation);
 extern "C" short* GetEquippedItems_02052e14(struct PartyMember_02052e14* gameObject);
 extern "C" int AddEquipmentToBag_0207c378(void* bag, int itemId, int count, int category);
-extern "C" int func_ov003_02156034(void* arg0);
+extern "C" int GetSelectedVocation_ov003_02156034(void* abbey);
 extern "C" void SetVocation_02083ca0(unsigned char* memberData, int vocation);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
@@ -196,7 +196,7 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
         }
     }
 
-    SetVocation_02083ca0((unsigned char*)memberData, func_ov003_02156034(abbey));
+    SetVocation_02083ca0((unsigned char*)memberData, GetSelectedVocation_ov003_02156034(abbey));
 
     var5 = GetProtagonistObjectIndex_020100a8(gameState);
     if (var5 == partyMember->memberIndex_4_) {
@@ -228,7 +228,7 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
     }
 
     int isEquipmentUnchanged = 0;
-    savedEquipment = (short*)GetVocationItemIds_ov003_02155e14((int)vocationEquipment, func_ov003_02156034(abbey));
+    savedEquipment = (short*)GetVocationItemIds_ov003_02155e14((int)vocationEquipment, GetSelectedVocation_ov003_02156034(abbey));
     if (savedEquipment != NULL) {
         if (savedEquipment[0] == equippedItems[7] && savedEquipment[1] == equippedItems[0] && savedEquipment[2] == equippedItems[8] && savedEquipment[3] == equippedItems[6] &&
             savedEquipment[4] == equippedItems[4] && savedEquipment[5] == equippedItems[1] && savedEquipment[6] == equippedItems[5] && savedEquipment[7] == equippedItems[9]) {
@@ -304,7 +304,7 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
     }
 
     SetLevelStats_02083cbc(memberData, abbey->levelEntries_90_, abbey->unknown_cc_);
-    switch (func_ov003_02156034(abbey)) {
+    switch (GetSelectedVocation_ov003_02156034(abbey)) {
     case 2:
         LearnSpell_02083b60((unsigned char*)memberData, 0x1a);
         break;

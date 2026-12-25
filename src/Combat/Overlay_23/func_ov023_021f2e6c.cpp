@@ -77,7 +77,7 @@ struct Struct_02013fb4;
 extern "C" void func_020d7870(void*, void*, Struct_02013fb4*, int, unsigned char);
 struct ItemTable_020deb08;
 extern "C" short GetItemTableSlotCount_020deb08(ItemTable_020deb08*);
-extern "C" void func_020de868(void* arg0);
+extern "C" void ClearItemTable_020de868(void* itemTable);
 extern "C" int LoadItemTableByCategories_020dea64(void* itemTable, void* allocator, void* fileData, int fileSize, void* categories, int categoryCount);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
@@ -305,9 +305,9 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
 #endif
 
 #if defined(jpn)
-                func_020de868(var36 + 0x3400);
+                ClearItemTable_020de868(var36 + 0x3400);
 #else
-                func_020de868(var37 + 0x3000);
+                ClearItemTable_020de868(var37 + 0x3000);
 #endif
 
                 var35 = battleScene + Enum_ov023_021f2e6c_552;

@@ -129,8 +129,8 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     SetFlag_0206df6c(var19, (unsigned char*)var19 + 0x8c, var5->unknown_2_0_ + 0xc12, 1);
     func_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var10);
     if (var5->unknown_2_0_ >= 0x62) var5->unknown_0_0_ = func_0208e7d0(var2);
-    func_ov017_021ae800(((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11]));
-    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_c_ = var5->unknown_0_0_;
+    ResetFieldItemSpotPickupTask_ov017_021ae800(((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11]));
+    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->itemId_c_ = var5->unknown_0_0_;
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_14_ = var4->obj3D_.position_;
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_20_ = 0;
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_24_ = 0x1f;

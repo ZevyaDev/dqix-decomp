@@ -23,12 +23,12 @@ struct Struct_ov000_0215d588_3 {
 struct Struct_ov000_02182c74 { short combatantIndices_0_[16]; };
 extern Struct_ov000_02182c74 gInitialCombatantIndices_ov000_02182d14;
 
-extern "C" void func_ov000_0215d090(struct Struct_ov000_0215d588_3* arg0);
+extern "C" void ResetBattleActions_ov000_0215d090(struct Struct_ov000_0215d588_3* battle);
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
 
 // USA: func_ov000_0215d588
 extern "C" ARM void func_ov000_0215d588(struct Struct_ov000_0215d588_3* arg0) {
-    func_ov000_0215d090(arg0);
+    ResetBattleActions_ov000_0215d090(arg0);
     for (int var0 = 0; var0 < 3; var0++) {
         arg0->unknown_81b0_[var0].unknown_f_ = 0;
     }

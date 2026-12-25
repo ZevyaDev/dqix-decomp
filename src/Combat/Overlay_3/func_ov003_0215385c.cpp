@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
-// USA: func_ov003_0215385c
-extern "C" ARM void func_ov003_0215385c(void* arg0) {
-    unsigned char var0 = *((unsigned char*)arg0 + 0x5a);
-    if (var0 == 0) {
-        var0 = 0;
-        *((unsigned char*)arg0 + 0x5a) = var0;
-        *((unsigned char*)arg0 + 0x5b) = var0;
+// USA: ResetVocationDisplayLoadStep_ov003_0215385c
+extern "C" ARM void ResetVocationDisplayLoadStep_ov003_0215385c(void* vocationDisplay) {
+    unsigned char state = *((unsigned char*)vocationDisplay + 0x5a);
+    if (state == 0) {
+        state = 0;
+        *((unsigned char*)vocationDisplay + 0x5a) = state;
+        *((unsigned char*)vocationDisplay + 0x5b) = state;
     }
 }

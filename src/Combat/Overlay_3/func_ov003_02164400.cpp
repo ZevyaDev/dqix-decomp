@@ -49,11 +49,11 @@ extern "C" int func_ov003_02160854(void* arg0);
 extern "C" void func_ov003_0215f698(void* arg0, void* arg1);
 struct Struct_ov003_02164400_2;
 extern "C" void* func_ov003_0215f650(struct Struct_ov003_02164400_2* arg0, struct Struct_ov003_02164400_2* arg1);
-extern "C" void func_ov003_021666c4(void* arg0);
+extern "C" void RefreshVisitWorldList_ov003_021666c4(void* menu);
 extern "C" void func_ov003_0216664c(void* arg0);
 extern "C" void func_ov003_02160344(void* arg0);
 extern "C" void StartLocalWirelessHostSearch_ov017_021c36a0(void);
-extern "C" void func_ov017_021aeedc(struct Struct_ov003_02164400* arg0);
+extern "C" void ResetLocalWirelessJoinTask_ov017_021aeedc(struct Struct_ov003_02164400* task);
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
 
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
@@ -326,7 +326,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         }
         menuLayout->cursorTextId_36_ = *(short*)(menu + HI(0x496));
         menu[HI(0x4a0)] = 0;
-        func_ov003_021666c4(menu);
+        RefreshVisitWorldList_ov003_021666c4(menu);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(menu + LO(0x308)));
         *(void**)(menu + HI(0x470)) = 0;
         menu[HI(0x4a4)] = 8;
@@ -340,13 +340,13 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
         *(unsigned short*)(menu + HI(0x478)) = *(unsigned short*)(menu + HI(0x478)) + *(int*)(menu + HI(0x460));
         isRedrawn = 0;
         if (*(unsigned short*)(menu + HI(0x478)) > 0x3c) {
-            func_ov003_021666c4(menu);
+            RefreshVisitWorldList_ov003_021666c4(menu);
             *(unsigned short*)(menu + HI(0x478)) = *(unsigned short*)(menu + HI(0x478)) - 0x3c;
             isRedrawn = 1;
         }
         func_ov003_0215f698(menu, menu + LO(0x226));
         if (isRedrawn == 0 && inline_ov003_02164400(menu, 0x1000000)) {
-            func_ov003_021666c4(menu);
+            RefreshVisitWorldList_ov003_021666c4(menu);
         }
         if (func_ov003_02160854(menu) != 0) {
             int firstTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short*)(menu + HI(0x488)));
@@ -472,7 +472,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
             char* resourcesBase = (char*)GetGameResources() + 0x3000;
             struct Struct_ov003_02164400* node = *(struct Struct_ov003_02164400**)(resourcesBase + REGIONAL_OFFSET(0x90c, 0xb2c));
             struct Queue_020469f8* queue = *(struct Queue_020469f8**)(resourcesBase + REGIONAL_OFFSET(0x4ec, 0x6fc));
-            func_ov017_021aeedc(node);
+            ResetLocalWirelessJoinTask_ov017_021aeedc(node);
             memcpy((char*)node + 9, menu + (*(short*)(menu + HI(0x498))) * Enum_ov003_02164400_55 + REGIONAL_OFFSET(0x15, 0x31), 6);
             {
                 int i;

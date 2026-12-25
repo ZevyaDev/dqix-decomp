@@ -85,7 +85,7 @@ struct Struct_02020554 {
     unsigned char unknown_570_[4];
     unsigned char unknown_574_[0x5a4 - 0x574];
     int flags_5a4_;
-    unsigned char unknown_5a8_;
+    unsigned char hasMapName_5a8_;
     unsigned char unknown_5a9_[3];
     fix32_t unknown_5ac_;
     fix32_t centerZOrY_5b0_;

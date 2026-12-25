@@ -21,10 +21,10 @@ extern "C" void func_ov017_021c41fc(int arg0, signed char arg1);
 extern "C" ARM void SendPartyMemberBodyAppearance_ov017_021c4418(int memberIndex, signed char recipientIndex);
 extern "C" ARM void func_ov017_021c45b4(int arg0);
 extern "C" void func_ov017_021ce704(int arg0);
-extern "C" ARM void func_ov017_021cf078(int arg0, unsigned short arg1, unsigned char arg2);
+extern "C" ARM void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberIndex, unsigned short vocation, unsigned char recalculateStats);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int memberIndex, int requestModelLoad);
 extern "C" void func_ov017_021cc730(int arg0, int arg1, int arg2, int arg3);
-extern "C" ARM void func_ov017_021ccc34(int arg0);
+extern "C" ARM void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
 extern "C" void func_ov017_021ce524(short arg0);
 extern "C" void func_ov017_021ccdac(int arg0);
 extern "C" void func_ov017_021ccfd0(int arg0);
@@ -64,7 +64,7 @@ extern "C" ARM void HandleMemberDetailsRequestPacket_ov017_021cc4f8(signed char 
         if (partyMemberBase) {
             int memberData = func_02053c6c((unsigned char*)partyMemberBase);
             unsigned char vocation = *(int*)((char*)memberData + Enum_ov017_021cc4f8_2384) & 0xff;
-            func_ov017_021cf078(memberIndex, vocation, 1);
+            QueuePartyMemberSeedBonusesPacket_ov017_021cf078(memberIndex, vocation, 1);
         }
         isStatusPacketNeeded = 1;
     }
@@ -74,7 +74,7 @@ extern "C" ARM void HandleMemberDetailsRequestPacket_ov017_021cc4f8(signed char 
     }
     if (requestedDetails & 0x10) {
         func_ov017_021cc730(memberIndex, 0, 0, 1);
-        func_ov017_021ccc34(memberIndex);
+        QueuePartyMemberSkillPointsPackets_ov017_021ccc34(memberIndex);
         func_ov017_021ce524((short)memberIndex);
     }
     if (requestedDetails & 0x40) {

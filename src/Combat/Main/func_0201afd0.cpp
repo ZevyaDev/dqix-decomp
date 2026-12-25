@@ -220,7 +220,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
                 Struct_020133fc* chest = &((Struct_020133fc*)zone->unknown_47c_)[chestIndex];
                 Struct_0201afd0 container;
 
-                func_020133fc((Struct_020133fc*)((int)(chest)));
+                ResetChest_020133fc((Struct_020133fc*)((int)(chest)));
                 chest->position_0_ = feature->center_8_.unknown1_0_;
                 chest->rotationY_c_ = feature->facing_20_;
                 chest->stateTimer_10_ = 0;

@@ -62,7 +62,7 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
         ((Struct_02038598*)((char*)arg0 + 0xe0))->isOnLadder_0_0_ = 0;
         arg0->obj3D_.DisableFlag(0x1180);
         SetMotion_02033b88(reinterpret_cast<Struct_02010604*>(arg0), 0);
-        func_ov017_021d3f00((LadderAction_02037d10*)((char*)arg0 + 0x26c - Enum_020399b0_0), 0, 1);
+        QueueLadderActionPacket_ov017_021d3f00((LadderAction_02037d10*)((char*)arg0 + 0x26c - Enum_020399b0_0), 0, 1);
     }
     if (*reinterpret_cast<short*>(var0 + 0x6c) < 0) {
         SetMotion_02033b88(reinterpret_cast<Struct_02010604*>(arg0), 0);
@@ -71,12 +71,12 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     if (*reinterpret_cast<short*>(var0 + 0x6c) == 9999) {
         arg0->obj3D_.DisableFlag(0x1000);
         SendStopLadderAction_ov017_021d440c(-1);
-        func_ov017_021d3f00((LadderAction_02037d10*)((char*)arg0 + 0x26c - Enum_020399b0_0), 0, 1);
+        QueueLadderActionPacket_ov017_021d3f00((LadderAction_02037d10*)((char*)arg0 + 0x26c - Enum_020399b0_0), 0, 1);
         return;
     }
     LadderAction_02037d10 var2;
     ResetLadderAction_02038508(&var2);
-    Struct_020134e0::Struct_02018300* var3 = func_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), *reinterpret_cast<short*>(var0 + 0x6c));
+    Struct_020134e0::Struct_02018300* var3 = FindLadderFeatureById_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), *reinterpret_cast<short*>(var0 + 0x6c));
     if (!var3) return;
     int var4 = fix32cos(var3->facing_20_);
     Vector3i var5;
@@ -84,7 +84,7 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     var5.y = 0;
     var5.z = var4;
     Vector3fix_Normalize(&var5, &var5);
-    Struct_020134e0::Struct_02018300* var6 = func_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), var3->typeData_2c_.unknown5_0_.unknown_2_);
+    Struct_020134e0::Struct_02018300* var6 = FindLadderFeatureById_0201e6d4((Struct_020134e0*)(&var1->substruct_6c_), var3->typeData_2c_.unknown5_0_.unknown_2_);
     if (!var6) return;
     if (var3->typeData_2c_.unknown5_0_.unknown_5_ & 1) {
         SET_ACTION_POINTS(var6, var3, 1);
@@ -94,7 +94,7 @@ extern "C" ARM void func_020399b0(GameObject* arg0, unsigned short arg1, const V
     var2.phase_1_ = 2;
     var2.isOnLadder_0_ = 1;
     var2.facing_6_ = var3->facing_20_;
-    func_020398b4(arg0, &var2);
+    SetLadderAction_020398b4(arg0, &var2);
     int var7 = var2.loweredTopCenter_18_.unknown1_0_.y - var2.bottomCenter_c_.unknown1_0_.y;
     int var8 = var2.bottomCenter_c_.unknown1_0_.y + FIX32_MULTIPLY(var7, *reinterpret_cast<short*>(var0 + 0x6a));
     Vector3i var9;

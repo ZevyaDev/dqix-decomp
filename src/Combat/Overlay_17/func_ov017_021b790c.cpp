@@ -186,7 +186,7 @@ extern "C" void AddPartyWipeCount_020a0810(Struct_020a0810* records, unsigned in
 extern "C" void func_020a01ec(Struct_020a01ec* arg0, unsigned int arg1);
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" unsigned char* GetZone3D_02012fe4(void);
-extern "C" void func_0201bf98(unsigned char* arg0, int arg1, int arg2);
+extern "C" void SetZoneFlag_0201bf98(unsigned char* zone, int flagIndex, int isSet);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void* func_0205ec34(void);
@@ -320,7 +320,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             AddPartyWipeCount_020a0810((Struct_020a0810*)&records, 1);
             func_020a01ec((Struct_020a01ec*)records.unknown_68_, 1);
             SetBattleRecords_020ac494(&records);
-            func_0201bf98(GetZone3D_02012fe4(), 3, 1);
+            SetZoneFlag_0201bf98(GetZone3D_02012fe4(), 3, 1);
         }
         short indices[4];
         int count = CollectPartyCombatantIndices_ov000_0215e9fc(battleManager->pBattle_6b0_, indices, 4, 0);

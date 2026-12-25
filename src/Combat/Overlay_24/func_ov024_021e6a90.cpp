@@ -137,7 +137,7 @@ extern "C" int func_ov024_021ea7fc(void*, Struct_ov024_021e6a90_7*, int);
 struct Random;
 extern "C" float RollCriticalDamage_02074838(int, int, Random*);
 extern "C" float GetAttributeSusceptibility_ov000_02156b38(struct Struct_ov024_021e6a90_4* battle, int combatantIndex, int attribute);
-extern "C" int func_02085748(unsigned char* arg0);
+extern "C" int GetEquippedWeaponAttributeCode_02085748(unsigned char* memberData);
 struct Struct_020886b0;
 extern "C" int HasFireFource_020886b0(Struct_020886b0*);
 struct Struct_020886f8;
@@ -291,7 +291,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     struct Struct_ov024_021e6a90_11* partyAttacker = (struct Struct_ov024_021e6a90_11*)GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
     if (partyAttacker) {
         for (; *entry != -1; entry += 2) {
-            if (entry[1] == func_02085748(partyAttacker->pPartyMemberData_150_)) {
+            if (entry[1] == GetEquippedWeaponAttributeCode_02085748(partyAttacker->pPartyMemberData_150_)) {
                 weaponAttribute = entry[0];
                 break;
             }

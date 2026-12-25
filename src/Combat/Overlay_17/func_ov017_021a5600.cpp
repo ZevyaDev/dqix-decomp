@@ -58,7 +58,7 @@ extern "C" void ShowPartyMemberPanels_02027288(unsigned char*, int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void func_020a1df8(int);
 extern "C" void PushSubOverlay_020a1ef0(int);
-extern "C" void func_ov002_021556ec(void*, int, int);
+extern "C" void SetFieldMenuItemHandoverFlags_ov002_021556ec(void*, int, int);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void func_0202ac74();
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateFieldMenuTask_ov017_021a5600(Struct_ov017_021a5600_2* 
             PushSubOverlay_020a1ef0(1);
             gFieldMenu_ov017_021d83ac = (char*)fieldMenuTask->allocator_c_.Allocate(Enum_ov017_021a5600_9552);
             InitFieldMenu_ov002_0215505c(gFieldMenu_ov017_021d83ac);
-            func_ov002_021556ec(gFieldMenu_ov017_021d83ac, fieldMenuTask->isItemHandover_20_, fieldMenuTask->isChosenItemRemoved_21_);
+            SetFieldMenuItemHandoverFlags_ov002_021556ec(gFieldMenu_ov017_021d83ac, fieldMenuTask->isItemHandover_20_, fieldMenuTask->isChosenItemRemoved_21_);
             AllocateFieldMenuBuffers_ov002_02154d40(gFieldMenu_ov017_021d83ac, &fieldMenuTask->allocator_c_);
             Struct_ov017_021a5600 savedCursors = fieldMenuTask->savedCursors_24_;
             char* menu = gFieldMenu_ov017_021d83ac;

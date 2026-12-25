@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 #include "World/ZoneFeatures.h"
 
-// USA: func_0201e6d4
-extern "C" ARM Struct_020134e0::Struct_02018300* func_0201e6d4(Struct_020134e0* arg0, int arg1) {
-    Struct_020134e0::Struct_02018300* var0;
-    if (arg1 < 0) {
+// USA: FindLadderFeatureById_0201e6d4
+extern "C" ARM Struct_020134e0::Struct_02018300* FindLadderFeatureById_0201e6d4(Struct_020134e0* zoneFeatures, int featureId) {
+    Struct_020134e0::Struct_02018300* feature;
+    if (featureId < 0) {
         return 0;
     }
-    var0 = arg0->unknown_3c_[9];
-    while (var0 != 0) {
-        if (var0->type_4_ == 9 && var0->typeData_2c_.unknown5_0_.unknown_0_ == arg1) {
-            return var0;
+    feature = zoneFeatures->pFirstFeatureByType_3c_[9];
+    while (feature != 0) {
+        if (feature->type_4_ == 9 && feature->typeData_2c_.unknown5_0_.unknown_0_ == featureId) {
+            return feature;
         }
-        var0 = var0->pNext_70_;
+        feature = feature->pNext_70_;
     }
     return 0;
 }

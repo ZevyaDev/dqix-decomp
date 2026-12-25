@@ -89,7 +89,7 @@ extern "C" int CountCharactersOutsideParty_ov003_02160b84(void *);
 extern "C" int func_ov003_02160a68(Struct_ov003_02154af4_3 *);
 extern "C" void func_ov003_021612c0(Struct_ov003_02154af4_3 *);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_02161480(Struct_ov003_02154af4_3 *);
+extern "C" void ResetPartyFollowTrails_ov003_02161480(Struct_ov003_02154af4_3 *);
 extern "C" int UpdateCallUpPattyMember_ov003_021669f0(Struct_ov003_02154af4_3 *);
 
 // USA: UpdateCallUpFriendMenu_ov003_0216253c
@@ -245,10 +245,10 @@ extern "C" ARM void UpdateCallUpFriendMenu_ov003_0216253c(Struct_ov003_02154af4_
             pattyMenu->flags_464_ &= ~8;
         }
     } else if (step == 8) {
-        func_ov003_02161480(pattyMenu);
+        ResetPartyFollowTrails_ov003_02161480(pattyMenu);
         pattyMenu->step_4a4_ = 10;
     } else if (step == 9) {
-        func_ov003_02161480(pattyMenu);
+        ResetPartyFollowTrails_ov003_02161480(pattyMenu);
         pattyMenu->step_4a4_ = 11;
     } else if (step == 10) {
         if (UpdateCallUpPattyMember_ov003_021669f0(pattyMenu) != 0) {

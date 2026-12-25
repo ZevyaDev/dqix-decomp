@@ -96,7 +96,7 @@ extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void func_ov017_021cc340(int, int, int);
-extern "C" void func_ov017_021cf078(int, unsigned short, unsigned char);
+extern "C" void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int, unsigned short, unsigned char);
 extern "C" void func_ov017_021cc97c(int);
 extern "C" void func_ov017_021cca5c(int, int);
 extern "C" void func_ov017_021ccb58(int, int);
@@ -202,7 +202,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
         if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
             func_ov017_021cc340(menu->memberIndex_4a2_, 1, -1);
             for (int i = 0; i < 13; i++) {
-                func_ov017_021cf078(menu->memberIndex_4a2_, (unsigned char)i, 0);
+                QueuePartyMemberSeedBonusesPacket_ov017_021cf078(menu->memberIndex_4a2_, (unsigned char)i, 0);
             }
             func_ov017_021cc97c(menu->memberIndex_4a2_);
             func_ov017_021cca5c(menu->memberIndex_4a2_, 0);

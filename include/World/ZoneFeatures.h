@@ -212,7 +212,7 @@ public:
     int unknown_34_;
     int unknown_38_;
 
-    Struct_02018300* unknown_3c_[13];
+    Struct_02018300* pFirstFeatureByType_3c_[13];
 
     Vector3fix defaultPosition_70_;
     fix16_t defaultFacing_7c_;
@@ -249,6 +249,6 @@ public:
 };
 
 extern "C" void func_0201e248(Struct_020134e0* arg0);
-extern "C" Struct_020134e0::Struct_02018300* func_0201e6d4(Struct_020134e0* arg0, int arg1);
+extern "C" Struct_020134e0::Struct_02018300* FindLadderFeatureById_0201e6d4(Struct_020134e0* zoneFeatures, int featureId);
 extern "C" Struct_020134e0::Struct_02018300* GetZoneFeature_0201e664(Struct_020134e0* zoneFeatures, int index);
 extern "C" void* GetZoneExit_0201e548(Struct_020134e0* zoneFeatures, int index);

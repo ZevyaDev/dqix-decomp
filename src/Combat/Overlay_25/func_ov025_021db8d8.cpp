@@ -89,7 +89,7 @@ extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
 extern "C" struct Struct_ov000_02169b04_2* func_ov000_02169b04(struct Struct_ov000_02169b04*, int);
 extern "C" struct Struct_ov000_02169b04_2* func_ov000_02169b54(struct Struct_ov000_02169b54*, int);
 extern "C" struct Struct_ov025_021db8d8* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2*, int);
-extern "C" void func_ov000_02167dd8(unsigned char*);
+extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char*);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(struct BattleScene_ov000_02163a7c*);
 extern "C" int func_ov025_021dfa9c(void* arg0, void* arg1);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
@@ -236,7 +236,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
                     SetCombatantCell_02049390((unsigned char*)placedActor, destinationCell);
                 }
             }
-            func_ov000_02167dd8((unsigned char*)battleScene);
+            MoveAllCombatantsToCellPositions_ov000_02167dd8((unsigned char*)battleScene);
             battleSceneView->pAction_e7c_ = action;
             StartActorTargetCamera_ov000_0216e678(battleSceneView->battleCamera_c00_, actorIndex, targetIndex, 0, 1);
             SetCombatantsOpaque_ov000_02163a7c((struct BattleScene_ov000_02163a7c*)battleScene);
@@ -250,7 +250,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
     quiet:
         battleSceneView->pAction_e7c_ = action;
         StartActorTargetCamera_ov000_0216e678(battleSceneView->battleCamera_c00_, actorIndex, targetIndex, 0, 0);
-        func_ov000_02167dd8((unsigned char*)battleScene);
+        MoveAllCombatantsToCellPositions_ov000_02167dd8((unsigned char*)battleScene);
     shown:
         isCameraFramed = 1;
         UpdateBattleCamera_ov000_0216d464(battleSceneView->battleCamera_c00_);

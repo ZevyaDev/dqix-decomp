@@ -112,13 +112,13 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index)
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void InitEnemyNoun_020e4ce8(void* noun, void* enemy, int arg2);
 extern "C" void func_02046504(char* arg0, char* arg1);
-extern "C" void func_020464dc(void*, signed char);
+extern "C" void SetMessageActorIndex_020464dc(void*, signed char);
 extern "C" void func_0204653c(void* arg0, char* arg1);
 extern "C" int func_ov000_0215fb9c(int arg0, unsigned short arg1);
 extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void func_02046558(void* arg0, char* arg1);
 extern "C" Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTables, int actionId);
-extern "C" void func_020e4e38(void* arg0, Struct_020e4e38* arg1);
+extern "C" void SetActionNoun_020e4e38(void* noun, Struct_020e4e38* actionData);
 extern "C" void func_02046520(char* arg0, char* arg1);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
@@ -129,7 +129,7 @@ extern "C" void func_020dcf7c(int arg0, void* arg1);
 extern "C" unsigned char GetPartyOrder_020114ec(char*, void*);
 extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
-extern "C" char* func_ov000_0216fcfc(void* arg0, int arg1);
+extern "C" char* GetBattleMessageString_ov000_0216fcfc(void* messageStrings, int messageId);
 extern "C" unsigned int strlen(const char* arg0);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if !defined(jpn)
@@ -371,7 +371,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
         }
         if (var23 >= 0) {
             if (func_ov025_021ed5a4(var23, var3)) func_020464e8((char*)messageWindow, var3);
-            func_020464dc(messageWindow, (signed char)var23);
+            SetMessageActorIndex_020464dc(messageWindow, (signed char)var23);
         }
 
 #else
@@ -390,7 +390,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
             }
         }
         if (actorIndex >= 0) {
-            func_020464dc(messageWindow, (signed char)actorIndex);
+            SetMessageActorIndex_020464dc(messageWindow, (signed char)actorIndex);
             int isPartyActor = inline_ov025_021ed634(actorIndex) ? 1 : 0;
             if (isPartyActor != 0) {
                 InitPartyMemberNoun_020e4bf4(actorNoun, actorIndex);
@@ -461,7 +461,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 #if defined(jpn)
             func_0204653c(messageWindow, *(char**)actionData);
 #else
-            func_020e4e38(actionNoun, (Struct_020e4e38*)actionData);
+            SetActionNoun_020e4e38(actionNoun, (Struct_020e4e38*)actionData);
             ((Struct_ov025_021ed634_2*)messageWindow)->pActionNoun_8_ = (int)actionNoun;
             ((Struct_ov025_021ed634_2*)messageWindow)->pItemOrActionNoun_18_ = (int)actionNoun;
 #endif
@@ -557,7 +557,7 @@ found_entry:
         ((Struct_ov025_021ed634_4*)messageWindow)->aliveCount_31_ = aliveCount;
 
 #endif
-        char* text = func_ov000_0216fcfc(messageQueue->pMessageStrings_168_, (short)messageId);
+        char* text = GetBattleMessageString_ov000_0216fcfc(messageQueue->pMessageStrings_168_, (short)messageId);
         if (text == 0) return;
         if (strlen(text) == 0) return;
 #if defined(jpn)

@@ -571,7 +571,7 @@ extern "C" void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame,
 extern "C" void SetWindowFramePosition_02042c24(Struct_02042b98_3* frame, int x, int y);
 extern "C" void DrawWindowFrame_0202f404(void* frame, int isBorderDrawn, int arg2);
 extern "C" void func_020681b4(struct Struct_020681b4* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_02044530(char* arg0, int arg1);
+extern "C" void DrawMessageWindowChoiceList_02044530(char* window, int isTextWindowPass);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 extern "C" void func_02066a6c(Struct_02066a6c_5* arg0, int arg1);
 extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
@@ -1537,7 +1537,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
     if (!window->unknown_20_ | !window->unknown_24_) return;
     if (!window->pCanvasWindow_38_) return;
 
-    func_02044530((char*)window, isTextWindowPass);
+    DrawMessageWindowChoiceList_02044530((char*)window, isTextWindowPass);
 
     int var11[16];
     int var12[16];

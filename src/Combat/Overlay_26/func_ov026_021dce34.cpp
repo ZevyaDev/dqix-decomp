@@ -114,7 +114,7 @@ extern "C" void ClearPitfallTime_0203409c(unsigned char*);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
 extern "C" void func_ov000_02168644(char*, int);
 extern "C" void func_02039894(unsigned char*);
-extern "C" void func_ov000_02167e6c(unsigned char*);
+extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void func_ov017_021cbc48(Struct_ov017_021cbc48*);
@@ -226,7 +226,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
     if (hasAddedMember) {
         ClearBattleSceneFlags_ov000_02160fbc(battleScene, 0x80000000);
         ArrangePartyLineup_ov000_021675a0(battleScene);
-        func_ov000_02167e6c((unsigned char*)battleScene);
+        MoveAllCombatantsToLineupPositions_ov000_02167e6c((unsigned char*)battleScene);
         TurnEnemiesTowardCamera_ov026_021daec8(battle, battleCamera, 0);
         if (battle->turnCount_8e20_ == 0) {
             PlacePartyInFormation_ov000_021676a8(battleScene);

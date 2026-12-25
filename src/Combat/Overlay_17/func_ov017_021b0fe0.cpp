@@ -21,11 +21,11 @@ extern "C" void func_ov017_021c41fc(int arg0, int arg1);
 extern "C" void SendPartyMemberBodyAppearance_ov017_021c4418(int memberIndex, int recipientIndex);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int memberIndex, int requestModelLoad);
 extern "C" void func_ov017_021ce704(int arg0);
-extern "C" void func_ov017_021cf078(int arg0, unsigned char arg1, int arg2);
+extern "C" void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberIndex, unsigned char vocation, int recalculateStats);
 extern "C" void func_ov017_021cc730(int arg0, int arg1, int arg2, int arg3);
 extern "C" void func_ov017_021cca5c(int arg0, int arg1);
 extern "C" void func_ov017_021ccb58(int arg0, int arg1);
-extern "C" void func_ov017_021ccc34(int arg0);
+extern "C" void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
 extern "C" void func_ov017_021ccdac(int arg0);
 extern "C" void func_ov017_021ccfd0(int arg0);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
@@ -52,7 +52,7 @@ extern "C" ARM void SendPartyMemberDetails_ov017_021b0fe0(int memberIndex) {
 	func_ov017_021ce704(memberIndex);
 
 	for (int i = 0; i < 0xd; i++) {
-		func_ov017_021cf078(memberIndex, (unsigned char)i, 0);
+		QueuePartyMemberSeedBonusesPacket_ov017_021cf078(memberIndex, (unsigned char)i, 0);
 	}
 
 	func_ov017_021cc730(memberIndex, 1, 1, 1);
@@ -63,7 +63,7 @@ extern "C" ARM void SendPartyMemberDetails_ov017_021b0fe0(int memberIndex) {
 	func_ov017_021ccb58(memberIndex, 4);
 	func_ov017_021ccb58(memberIndex, 7);
 	func_ov017_021ccb58(memberIndex, 0xa);
-	func_ov017_021ccc34(memberIndex);
+	QueuePartyMemberSkillPointsPackets_ov017_021ccc34(memberIndex);
 	func_ov017_021ccdac(memberIndex);
 	func_ov017_021ccfd0(memberIndex);
 	SendPartyMemberHeldItems_ov017_021cff8c(memberIndex, 1);

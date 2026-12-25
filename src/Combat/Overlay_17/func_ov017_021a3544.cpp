@@ -54,7 +54,7 @@ extern "C" {
     void UpdateItemTransferReceiveTask_ov017_021a7e14(void*, void*);
     void UpdateNPCCompanionLoadTask_ov017_021c1e6c(void*, void*);
     void UpdateTreasureMapTask_020d80b0(void*, void*);
-    void func_ov017_021c26ac(void*, void*);
+    void UpdateFieldPitfallTask_ov017_021c26ac(void*, void*);
     void UpdateMonsterSummonTask_ov017_021c2784(void*, void*);
     void UpdateSafePassageTask_ov017_021c2f3c(void*, void*);
     void UpdatePartyMemberMessageTask_ov017_021c3194(void*, void*);
@@ -258,7 +258,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateTreasureMapTask_020d80b0(task, queue);
         break;
     case 68:
-        func_ov017_021c26ac(task, queue);
+        UpdateFieldPitfallTask_ov017_021c26ac(task, queue);
         break;
     case 69:
         UpdateMonsterSummonTask_ov017_021c2784(task, queue);

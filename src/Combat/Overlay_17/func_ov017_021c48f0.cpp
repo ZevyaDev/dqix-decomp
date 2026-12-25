@@ -23,7 +23,7 @@ extern "C" int GetPartyLeaderObjectIndex_02039888(void*); extern "C" void ClearF
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*,int); extern "C" int GetLeaderObjectIndex_020546a8(void*);
 extern "C" unsigned short* GetZone3D_02012fe4(); extern "C" void ResetFollowTrail_02039d24(unsigned char*);
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2*,int,int,int); extern "C" void SetFacingInstantly_02033874(Struct_02033834*,int); extern "C" void SetMotion_02033b88(Struct_02010604*,int);
-extern "C" void func_ov017_02193428(void*,void*); extern "C" void func_02026bc8(unsigned char*,int);
+extern "C" void func_ov017_02193428(void*,void*); extern "C" void InvalidatePartyMapIcon_02026bc8(unsigned char*,int);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void ActivateZoneForMember_ov017_0219dc90(GameResources*,int,int,int,int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(); extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44*,int);
@@ -71,7 +71,7 @@ extern "C" ARM void HandleZoneArrivalPacket_ov017_021c48f0(int protagonistObject
             }
             member->obj3D_.EnableFlag(0x4000000);
             if(eventTask->isRunning_3_==0) func_ov017_02193428(member,0);
-            func_02026bc8(((Struct_ov017_021c48f0_2*)gameResources)->pSubScreenDisplay_36d0_,member->obj3D_.unknown_4_);
+            InvalidatePartyMapIcon_02026bc8(((Struct_ov017_021c48f0_2*)gameResources)->pSubScreenDisplay_36d0_,member->obj3D_.unknown_4_);
         }
     }
     if(GetOwnProtagonistObjectIndex_0202c1a4(wireless)==0) {

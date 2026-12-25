@@ -38,14 +38,14 @@ extern "C" void ResetEventTask_ov017_021baedc(void* node, int isRestart);
 extern "C" void func_ov017_021b2c4c(void* arg0);
 extern "C" void ResetPartyMemberModelLoadTask_ov017_021b2f64(unsigned char*);
 struct Struct_ov017_0219dc90_3;
-extern "C" void func_ov017_021b46d8(Struct_ov017_0219dc90_3*);
+extern "C" void ResetZoneMonsterLoadTask_ov017_021b46d8(Struct_ov017_0219dc90_3*);
 extern "C" void func_ov017_021b57fc(void* arg0);
 struct Struct_ov017_021aa3f4;
 extern "C" void ResetStoryProgressTask_ov017_021aa3f4(Struct_ov017_021aa3f4*);
 struct Struct_ov017_021aa4cc;
 extern "C" void func_ov017_021aa50c(Struct_ov017_021aa4cc*);
 struct Struct_ov017_021ab250;
-extern "C" void func_ov017_021ab250(Struct_ov017_021ab250*);
+extern "C" void ResetDoorZoneChangeTask_ov017_021ab250(Struct_ov017_021ab250*);
 struct Struct_ov017_021ab860;
 extern "C" void func_ov017_021abb68(Struct_ov017_021ab860*, unsigned char);
 struct Struct_ov017_0219931c;
@@ -55,9 +55,9 @@ extern "C" void func_ov017_021c0124(Struct_ov017_021c0124*, unsigned char);
 extern "C" void ResetTeleportTask_ov017_021acd7c(void* task);
 extern "C" void func_ov017_021adc58(unsigned char*);
 struct Struct_ov017_021986fc;
-extern "C" void func_ov017_021ae800(Struct_ov017_021986fc*);
+extern "C" void ResetFieldItemSpotPickupTask_ov017_021ae800(Struct_ov017_021986fc*);
 struct Struct_ov003_02164400;
-extern "C" void func_ov017_021aeedc(Struct_ov003_02164400*);
+extern "C" void ResetLocalWirelessJoinTask_ov017_021aeedc(Struct_ov003_02164400*);
 extern "C" void ResetPlayerJoinTask_ov017_021af59c(void* task);
 struct Struct_ov003_021638e4_2;
 extern "C" void func_ov017_021b11b0(Struct_ov003_021638e4_2*);
@@ -227,7 +227,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
         ResetPartyMemberModelLoadTask_ov017_021b2f64((unsigned char*)(resourcesBase + R(0x352c, (0x3400 + 0x33c)) + i * 0x48));
     }
     for (int i = 0; i < 4; i++) {
-        func_ov017_021b46d8((Struct_ov017_0219dc90_3*)(resourcesBase + R(0x388c, (0x3800 + 0x29c)) + i * R(0x14, 0x18)));
+        ResetZoneMonsterLoadTask_ov017_021b46d8((Struct_ov017_0219dc90_3*)(resourcesBase + R(0x388c, (0x3800 + 0x29c)) + i * R(0x14, 0x18)));
     }
 
     func_ov017_021b57fc(*(void**)(resourcesBase + R(0x38dc, (0x3000 + 0xafc))));
@@ -256,14 +256,14 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
 
     ResetStoryProgressTask_ov017_021aa3f4((Struct_ov017_021aa3f4*)(*(void**)(resourcesBase + R(0x38e8, (0x3000 + 0xb08)))));
     func_ov017_021aa50c((Struct_ov017_021aa4cc*)(*(void**)(resourcesBase + R(0x38ec, (0x3000 + 0xb0c)))));
-    func_ov017_021ab250((Struct_ov017_021ab250*)(*(void**)(resourcesBase + R(0x38f0, (0x3000 + 0xb10)))));
+    ResetDoorZoneChangeTask_ov017_021ab250((Struct_ov017_021ab250*)(*(void**)(resourcesBase + R(0x38f0, (0x3000 + 0xb10)))));
     func_ov017_021abb68((Struct_ov017_021ab860*)(*(void**)(resourcesBase + R(0x38f4, (0x3000 + 0xb14)))), 0);
     func_ov017_021ac2ec((Struct_ov017_0219931c*)(*(void**)(resourcesBase + R(0x38f8, (0x3000 + 0xb18)))));
     func_ov017_021c0124((Struct_ov017_021c0124*)(*(void**)(resourcesBase + R(0x38fc, (0x3000 + 0xb1c)))), 0);
     ResetTeleportTask_ov017_021acd7c(*(void**)(resourcesBase + R(0x3900, (0x3000 + 0xb20))));
     func_ov017_021adc58((unsigned char*)(*(void**)(resourcesBase + R(0x3904, (0x3000 + 0xb24)))));
-    func_ov017_021ae800((Struct_ov017_021986fc*)(*(void**)(resourcesBase + R(0x3908, (0x3000 + 0xb28)))));
-    func_ov017_021aeedc((Struct_ov003_02164400*)(*(void**)(resourcesBase + R(0x390c, (0x3000 + 0xb2c)))));
+    ResetFieldItemSpotPickupTask_ov017_021ae800((Struct_ov017_021986fc*)(*(void**)(resourcesBase + R(0x3908, (0x3000 + 0xb28)))));
+    ResetLocalWirelessJoinTask_ov017_021aeedc((Struct_ov003_02164400*)(*(void**)(resourcesBase + R(0x390c, (0x3000 + 0xb2c)))));
     ResetPlayerJoinTask_ov017_021af59c(*(void**)(resourcesBase + R(0x3910, (0x3000 + 0xb30))));
     func_ov017_021b11b0((Struct_ov003_021638e4_2*)(*(void**)(resourcesBase + R(0x3914, (0x3000 + 0xb34)))));
     func_ov017_021c0334((Struct_ov017_021c0334*)(*(void**)(resourcesBase + R(0x3918, (0x3000 + 0xb38)))));

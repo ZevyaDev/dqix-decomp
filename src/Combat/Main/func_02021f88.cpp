@@ -54,7 +54,7 @@ extern "C" void func_0202445c(void* arg0);
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
-extern "C" void func_02026bdc(void* arg0, int arg1);
+extern "C" void UpdatePartyMapIcons_02026bdc(void* subScreenDisplay, int isInvalidationCleared);
 extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 extern "C" int func_0201b5d8(int arg0);
 extern "C" int func_0201b5b0(int arg0);
@@ -86,8 +86,8 @@ struct Struct_02021f88 {
     unsigned char zoneCount_2_;
     unsigned char unknown_3_;
     short* pZoneIds_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int mapX_8_;
+    int mapZ_c_;
     struct Struct_02021f88* pNext_10_;
 };
 
@@ -333,6 +333,6 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
         WaitForVBlank_020c9820();
         DrawSubScreenDisplay_0202343c(subScreenDisplay);
         InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);
-        func_02026bdc(subScreenDisplay, 0);
+        UpdatePartyMapIcons_02026bdc(subScreenDisplay, 0);
     }
 }

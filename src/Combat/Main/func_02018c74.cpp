@@ -9,20 +9,20 @@
 
 extern "C" void* func_0205ec34();
 
-// USA: func_02018c74
-extern "C" ARM void func_02018c74(Zone3D* arg0, unsigned int arg1) {
+// USA: OpenDoorsByMask_02018c74
+extern "C" ARM void OpenDoorsByMask_02018c74(Zone3D* zone, unsigned int openDoorMask) {
     func_0205ec34();
-    int var0;
-    for (var0 = 0; var0 < 16; var0++) {
-        if (arg1 & (1 << var0)) {
-            Struct_020134e0::Struct_02018300* var1 = func_02018c20(arg0, var0);
-            if (var1) {
-                if (!(var1->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
-                    var1->typeData_2c_.unknown1_0_.unknown_2_4_ = var1->typeData_2c_.unknown1_0_.unknown_2_4_ | 0x101;
+    int i;
+    for (i = 0; i < 16; i++) {
+        if (openDoorMask & (1 << i)) {
+            Struct_020134e0::Struct_02018300* door = func_02018c20(zone, i);
+            if (door) {
+                if (!(door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {
+                    door->typeData_2c_.unknown1_0_.unknown_2_4_ = door->typeData_2c_.unknown1_0_.unknown_2_4_ | 0x101;
                 }
-                OpenDoor_02018300(arg0, var1, 0, 0, 0);
+                OpenDoor_02018300(zone, door, 0, 0, 0);
             }
         }
     }
-    (*(unsigned char*)(arg0->unk_276c + 0xb2)) = 0;
+    (*(unsigned char*)(zone->unk_276c + 0xb2)) = 0;
 }

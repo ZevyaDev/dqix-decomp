@@ -64,7 +64,7 @@ struct Struct_ov000_02164d74_5 {
 
 struct Struct_02010604;
 
-extern "C" void func_ov000_02163524(void*);
+extern "C" void GetCombatantSlots_ov000_02163524(void*);
 extern "C" void func_ov000_0217feb0(void* arg0, unsigned char arg1, int arg2);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void RemovePartyMemberPanel_ov000_02174a50(void* battleUI, int memberIndex);
@@ -81,7 +81,7 @@ extern "C" void func_ov017_021901ac(void* arg0);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(struct Struct_ov000_02164d74_5* battleScene);
 extern "C" void func_ov000_02167cd4(struct Struct_ov000_02164d74_5* arg0);
-extern "C" void func_ov000_02167dd8(unsigned char* arg0);
+extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char* battleScene);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
 #define REG_POWCNT1 (*(volatile unsigned short*)0x04000304)
@@ -90,7 +90,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags)
 extern "C" ARM void SetUpCombatants_ov000_02164d74(struct Struct_ov000_02164d74_5* battleScene) {
     GameState* gameState = GameState::GetInstance();
     GameResources* gameResources = GetGameResources();
-    func_ov000_02163524(battleScene);
+    GetCombatantSlots_ov000_02163524(battleScene);
     struct Struct_ov000_02164d74* party = (Struct_ov000_02164d74*)GetParty_02010828(gameState);
     int i;
     for (i = 0; i < party->memberCount_f7c_; i++) {
@@ -141,6 +141,6 @@ extern "C" ARM void SetUpCombatants_ov000_02164d74(struct Struct_ov000_02164d74_
     }
     ArrangeEnemyLineup_ov000_021677fc(battleScene);
     func_ov000_02167cd4(battleScene);
-    func_ov000_02167dd8((unsigned char*)battleScene);
+    MoveAllCombatantsToCellPositions_ov000_02167dd8((unsigned char*)battleScene);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x200);
 }

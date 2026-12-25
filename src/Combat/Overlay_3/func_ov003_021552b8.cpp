@@ -60,7 +60,7 @@ struct Struct_ov003_021552b8 {
 
 extern "C" Struct_ov003_021552b8_2 *GetMessageWindow_020421a0();
 extern "C" void ClearMessageParams_02046380(Struct_ov003_021552b8_2 *);
-extern "C" int func_ov003_02156034(void *);
+extern "C" int GetSelectedVocation_ov003_02156034(void *);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *, int);
 extern "C" void SetNoun_020e4b34(void *, void *, int, int, int, int, int, int, int, int, int, int);
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
@@ -110,7 +110,7 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
             memberName = partyMember->pBaseStats_134_;
         }
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)memberName);
-        short selectedVocationStringId = func_ov003_02156034(abbey) + 0x23;
+        short selectedVocationStringId = GetSelectedVocation_ov003_02156034(abbey) + 0x23;
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, (char*)(((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString(selectedVocationStringId))));
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, (char*)(((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString((short)(vocation + 0x23)))));
         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, (char*)(((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString((short)(vocation + 0x34)))));
@@ -120,7 +120,7 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
         if (partyMember) {
             vocation = partyMember->pPartyMemberData_150_->vocation_950_;
         }
-        short selectedVocationStringId = func_ov003_02156034(abbey) + 0x23;
+        short selectedVocationStringId = GetSelectedVocation_ov003_02156034(abbey) + 0x23;
         void *selectedVocationName   = ((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString(selectedVocationStringId));
         void *vocationName   = ((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString((short) (vocation + 0x23)));
         Struct_ov003_021552b8 memberNoun;

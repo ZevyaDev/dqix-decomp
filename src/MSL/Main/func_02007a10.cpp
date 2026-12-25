@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" ARM double func_0200aae4(double arg0, int arg1);
-extern "C" ARM double func_02008f5c(double arg0);
+extern "C" ARM double RoundDownDouble_02008f5c(double value);
 
 extern const int gAngleReductionLastTermIndices_020e6c74[];
 extern const double gHalfPiParts_020e6c84[];
@@ -41,7 +41,7 @@ recompute:
     }
 
     var14  = func_0200aae4(var14, var12);
-    var14 -= 8.0 * func_02008f5c(var14 * 0.125);
+    var14 -= 8.0 * RoundDownDouble_02008f5c(var14 * 0.125);
     var6  = (int)var14;
     var14 -= (double)var6;
     var13 = 0;

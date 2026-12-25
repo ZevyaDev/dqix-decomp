@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-extern "C" void* func_ov000_02163524(void* arg0);
+extern "C" void* GetCombatantSlots_ov000_02163524(void* battleScene);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(void* camera, int objectIndices, int objectCount, int isHighView);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
@@ -24,7 +24,7 @@ extern "C" struct Struct_ov025_021dbe10 _ZZ21inline_ov025_021dcf14vE1s;
 // USA: func_ov025_021dc880
 extern "C" ARM void func_ov025_021dc880(unsigned char* arg0) {
     GetGameResources();
-    func_ov000_02163524(arg0);
+    GetCombatantSlots_ov000_02163524(arg0);
     void* var0 = GetMessageWindow_020421a0();
 
     if (_ZZ21inline_ov025_021dcf14vE1s.unknown_8_ == 0) {

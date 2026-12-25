@@ -28,7 +28,7 @@ struct BattleAction_ov000_0215767c_7;struct ActionActor_ov000_0215767c_6;extern 
 extern "C" {
 extern const Struct_ov000_02182ae4 gInitialActionActorIndices_ov000_02182c54,gInitialPickedTargetIndices_ov000_02182c64;extern const Struct_ov000_02182a74 gInitialPartyCombatantIndices_ov000_02182a74;
 int CollectPartyCombatantIndices_ov000_0215e9fc(void*,short*,int,int);int func_ov000_02159cb4(void*,int);int IsCombatantIncapacitated_ov000_02155f9c(void*,int,int);
-void func_ov024_021f73b8(Struct_ov000_0215767c_3*);void func_ov024_021f8f20(Struct_ov000_0215767c_3*,void*,int,Struct_ov000_0215767c_10*);
+void func_ov024_021f73b8(Struct_ov000_0215767c_3*);void RunPartyMemberTactic_ov024_021f8f20(Struct_ov000_0215767c_3*,void*,int,Struct_ov000_0215767c_10*);
 int TryEnthrallEnemy_ov000_0215704c(void*,int);int func_0208a91c(int*,void*,int,int*,short*);
 int TryRecoverFromIncapacitatingEffect_ov000_0215833c(void*,int,Struct_ov000_0215767c_10*);int func_ov000_0215f67c(void*,int);
 }
@@ -47,7 +47,7 @@ extern "C" ARM void ResolveTurnAction_ov000_0215767c(Struct_ov000_0215767c_2* ba
    if(member&&func_0208555c(member->unknown_150_)&&!IsCombatantIncapacitated_ov000_02155f9c(battle,combatantIndex,0)&&!NextRandomMax((Random*)battle,4)&&CanBecomeInactive_02088418((ModifiableCombatStats_02088418*)member->unknown_138_,9,0)){
     battle->hasLostTension_8e96_=HasTension_ov000_02157cc4(member);SetInactive_02088474(member->unknown_138_,9,0);hasBecomeInactive=1;
    }
-   if(!hasBecomeInactive&&plannedAction->unknown_0_!=0x1f6){Struct_ov000_0215767c_3 tacticAI;func_ov024_021f73b8(&tacticAI);func_ov024_021f8f20(&tacticAI,battle,combatantIndex,plannedAction);}
+   if(!hasBecomeInactive&&plannedAction->unknown_0_!=0x1f6){Struct_ov000_0215767c_3 tacticAI;func_ov024_021f73b8(&tacticAI);RunPartyMemberTactic_ov024_021f8f20(&tacticAI,battle,combatantIndex,plannedAction);}
   }
  }else{
   actorIndices.combatantIndices_0_[actorCount++]=combatantIndex;GameObject* enemy=GetEnemyByIndex_0200fea4(GameState::GetInstance(),combatantIndex);int actionChoiceTiming=GetEnemyActionChoiceTiming_ov000_02159d94(battle, combatantIndex);int isPlannedActionKept=1;

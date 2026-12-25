@@ -127,9 +127,9 @@ extern "C" int GetQuestMessageTitle_0208d9e8(QuestMessageList_0208bf78_5*, int);
 extern "C" int IsQuestCompleted_02096088(void*, int);
 extern "C" int IsQuestBitSet_02096100(int, unsigned char*, int);
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
-extern "C" unsigned char func_0209618c(QuestManager_0205faf4_7*, int);
+extern "C" unsigned char GetAcceptedQuestStage_0209618c(QuestManager_0205faf4_7*, int);
 extern "C" int GetQuestMessageProgressText_0208da18(QuestMessageList_0208bf78_5*, int, int);
-extern "C" int func_0208dac4(QuestMessageList_0208bf78_5*, int);
+extern "C" int GetQuestMessageCompletedText_0208dac4(QuestMessageList_0208bf78_5*, int);
 extern "C" int GetQuestMessageDescription_0208da00(QuestMessageList_0208bf78_5*, int);
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
@@ -288,16 +288,16 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
 #endif
             if (inline_0208bf78_4(inline_0208bf78_2(questManager, questNumber), 2)) {
                 text = GetQuestMessageProgressText_0208da18((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber,
-                                                      func_0209618c((QuestManager_0205faf4_7*)questManager, inline_0208bf78_2(questManager, questNumber)));
+                                                      GetAcceptedQuestStage_0209618c((QuestManager_0205faf4_7*)questManager, inline_0208bf78_2(questManager, questNumber)));
                 idx = 1;
                 if (IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) display->displayFlags_da_ |= 8;
             } else if (inline_0208bf78_4(inline_0208bf78_2(questManager, questNumber), 3)) {
                 display->displayFlags_da_ |= 8;
-                text = func_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
+                text = GetQuestMessageCompletedText_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
                 idx = 2;
             } else if (display->isQuestList_df_ && IsQuestCompleted_02096088(questManager, inline_0208bf78_2(questManager, questNumber))) {
                 display->displayFlags_da_ |= 8;
-                text = func_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
+                text = GetQuestMessageCompletedText_0208dac4((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
                 idx = 2;
             } else {
                 unsigned char questId = inline_0208bf78_2(questManager, questNumber);

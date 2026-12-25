@@ -70,7 +70,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" struct Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void*);
-extern "C" void func_ov000_0217a9d0(int, int, int, TextWindowManager_0205d81c*);
+extern "C" void UpdateTextWindowPageNumberShown_ov000_0217a9d0(int, int, int, TextWindowManager_0205d81c*);
 extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8*, int, int);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
 extern "C" int func_ov000_0218158c(void* arg0, int arg1);
@@ -128,7 +128,7 @@ extern "C" ARM void UpdateBattleWeaponTypeMenu_ov000_0217d87c(Struct_ov000_02178
         battleUI->windowStackTop_1d68_ = battleUI->windowStackTop_1d68_ + 1;
         battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 7;
         OpenPanelMenu_ov000_02176634(battleUI, GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)battleUI), 7, panelCount, enemyTargetCount);
-        func_ov000_0217a9d0(7, battleUI->itemCount_66_, 4, (TextWindowManager_0205d81c*)battleUI->unknown_188_);
+        UpdateTextWindowPageNumberShown_ov000_0217a9d0(7, battleUI->itemCount_66_, 4, (TextWindowManager_0205d81c*)battleUI->unknown_188_);
     } else if (IsBattleMenuCancelPressed_ov000_0217c5f4(battleUI) != 0) {
         battleUI->confirmDelayCount_956_ = 0;
         Struct_ov000_0217d674* memberPanel = FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);

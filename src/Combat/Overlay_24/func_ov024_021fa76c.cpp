@@ -4,7 +4,7 @@
 struct Struct_02010088;
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 
-extern "C" int func_ov024_021e6798(GameObject* arg0);
+extern "C" int HasLeftBattle_ov024_021e6798(GameObject* combatant);
 
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(struct Struct_ov024_021da670_7* combatant);
@@ -25,7 +25,7 @@ struct Struct_021fa76c {
 // USA: IsAbleToAct_ov024_021fa76c
 extern "C" ARM int IsAbleToAct_ov024_021fa76c(struct Struct_021fa76c* combatant) {
     if (IsDead_02010088((struct Struct_02010088*)combatant)) return 0;
-    if (func_ov024_021e6798((GameObject*)combatant)) return 0;
+    if (HasLeftBattle_ov024_021e6798((GameObject*)combatant)) return 0;
     if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)combatant)) return 0;
     if (IsAsleep_020882f8(combatant->pCurrentStats_138_)) return 0;
     if (IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)combatant)) return 0;

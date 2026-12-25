@@ -56,7 +56,7 @@ extern "C" int GetDistanceToSegment_02031468(Vector3i* segmentStart, Vector3i* s
 extern "C" void func_02073d50(struct Struct_020733d8_2* arg0, int arg1, int arg2, int arg3);
 extern "C" int func_02073d58(int arg0, void* arg1, int arg2);
 extern "C" int func_02073dfc(unsigned char* arg0, Vector3i* arg1);
-extern "C" void* func_02073ec4(int arg0, void* arg1);
+extern "C" void* PickFieldEncounterGroup_02073ec4(int areaMask, void* groups);
 extern "C" int func_02073fdc(void* arg0);
 extern "C" int SpawnFieldMonster_ov017_021a2128(void* gameResources, int zoneId, int monsterId, int encounterGroupId, Vector3i* spawnPosition, int angle, int nodeId, int monsterFlags);
 
@@ -494,7 +494,7 @@ extern "C" ARM void UpdateFieldMonsterSpawn_020733d8(unsigned char* activeZone, 
         if (spawnNode != 0 && (spawnNode->flags_3_ & 2)) {
             continue;
         }
-        encounterGroup = func_02073ec4(spawnNode->areaMask_1_, activeZone + Enum_020733d8_96);
+        encounterGroup = PickFieldEncounterGroup_02073ec4(spawnNode->areaMask_1_, activeZone + Enum_020733d8_96);
         if (encounterGroup == 0) {
             continue;
         }

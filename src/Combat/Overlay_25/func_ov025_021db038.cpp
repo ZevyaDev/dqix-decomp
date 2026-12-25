@@ -81,7 +81,7 @@ struct Struct_ov000_0216fd38;
 struct Struct_ov000_0216fd80;
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" void* GetEffectManager_02057924();
-extern "C" unsigned char* func_ov000_02163524(void*);
+extern "C" unsigned char* GetCombatantSlots_ov000_02163524(void*);
 extern "C" unsigned char _ZZ21inline_ov025_021dcf14vE1s __attribute__((aligned(4)));
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" void ResetBattleActionPlayback_ov025_021db6dc(Struct_ov000_021537b8*);
@@ -105,7 +105,7 @@ extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void IsStringFileLoaded_ov000_0216fd38(Struct_ov000_0216fd38*);
 extern "C" int GetCurrentAllocator_ov025_021e8a54(char*);
 extern "C" void func_ov000_0216fd80(Struct_ov000_0216fd80*, int);
-extern "C" char* func_ov000_0216fcfc(void*, int);
+extern "C" char* GetBattleMessageString_ov000_0216fcfc(void*, int);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(MessageWindow_02021b84*, char*, int, int);
 #endif
@@ -134,7 +134,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     GameState* gameState = GameState::GetInstance();
     GameResources* gameResources = GetGameResources();
     GetEffectManager_02057924();
-    func_ov000_02163524(battleScene);
+    GetCombatantSlots_ov000_02163524(battleScene);
     _ZZ21inline_ov025_021dcf14vE1s = 0;
     actionMessages = &battleScene->actionMessages_a40_;
     if (!battleScene->isActorTargetViewActive_e78_) _ZZ21inline_ov025_021dcf14vE1s = 1;
@@ -188,8 +188,8 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
             func_ov000_0216fd80((Struct_ov000_0216fd80*)queuedActionMessages, GetCurrentAllocator_ov025_021e8a54(battleScene->bactResources_2a8_));
             firstPartyMember = GetPartyMemberBaseByIndex_0200ff1c(messageGameState, 0);
             messageFormat = 0;
-            if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) == 1) messageFormat = func_ov000_0216fcfc(queuedActionMessages, 0x1ee);
-            else if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) == 2) messageFormat = func_ov000_0216fcfc(queuedActionMessages, 0x211);
+            if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) == 1) messageFormat = GetBattleMessageString_ov000_0216fcfc(queuedActionMessages, 0x1ee);
+            else if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) == 2) messageFormat = GetBattleMessageString_ov000_0216fcfc(queuedActionMessages, 0x211);
             if (!firstPartyMember || !messageFormat) return;
             char* memberName = (char*)firstPartyMember->baseStats_;
             int messageLength = strlen(messageFormat);

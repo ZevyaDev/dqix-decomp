@@ -100,11 +100,11 @@ extern "C" void SetBattlingPartyMembersVisible_ov000_02163b90(BattleScene_ov000_
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0*, int, int);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
 extern "C" void func_ov000_021639b4(BattleScene_ov000_02160da0*);
-extern "C" void func_ov000_02167dd8(unsigned char*);
+extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char*);
 extern "C" int CollectCombatantIndices_ov000_02153e40(void*, short*, int, int);
 extern "C" void PlaceCombatantOnCell_02048cf0(GameObject*, int);
 extern "C" void AimBattleCameraAtParty_ov000_0216e3c4(void*);
-extern "C" unsigned char* func_ov000_02163524(void*);
+extern "C" unsigned char* GetCombatantSlots_ov000_02163524(void*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
 extern "C" int IsDead_02010088(Struct_02010088*);
@@ -119,7 +119,7 @@ extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8cb4(void*, void*);
 extern "C" void SetResultPanelPartyOrder_ov023_021d9988(Struct_ov023_021d9988*, void*, unsigned int);
 extern "C" void ClearMessageParams_02046380(Struct_02092e0c*);
-extern "C" void func_ov023_021d8ddc(Struct_ov023_021f03a0_2*, int*);
+extern "C" void SetResultPanelExperienceGains_ov023_021d8ddc(Struct_ov023_021f03a0_2*, int*);
 extern "C" int GetPartyOrderEntry_02011518(void*, unsigned int);
 extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
@@ -161,7 +161,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
         SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)battleScene);
         func_ov000_021639b4(battleScene);
         ClearFlags04(gameResources, 0x400);
-        func_ov000_02167dd8((unsigned char*)battleScene);
+        MoveAllCombatantsToCellPositions_ov000_02167dd8((unsigned char*)battleScene);
         void* battle = battleScene->pBattle_29c_;
         int count;
         GameState* gameState = GameState::GetInstance();
@@ -171,7 +171,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
             if (combatant) PlaceCombatantOnCell_02048cf0(combatant, 0);
         }
         AimBattleCameraAtParty_ov000_0216e3c4(battleScene->unknown_c18_);
-        unsigned char* combatantSlots = func_ov000_02163524(battleScene);
+        unsigned char* combatantSlots = GetCombatantSlots_ov000_02163524(battleScene);
         GameState* visibilityGameState = GameState::GetInstance();
         for (int i = 0; i < 4; i++) {
             if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, i)) {
@@ -211,7 +211,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
         ClearMessageParams_02046380(messageWindow);
 #endif
 
-        func_ov023_021d8ddc(battleScene->pResultPanel_5588_, battleScene->experienceGains_5758_);
+        SetResultPanelExperienceGains_ov023_021d8ddc(battleScene->pResultPanel_5588_, battleScene->experienceGains_5758_);
         BaseCombatStats* baseStats = 0;
         if (battleScene->unknown_2a0_->isLegacyMapBoss_25_) {
             for (int i = 0; i < 4 && !baseStats; i++) {

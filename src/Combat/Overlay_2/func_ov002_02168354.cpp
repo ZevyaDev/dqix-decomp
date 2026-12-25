@@ -25,7 +25,7 @@ extern "C" unsigned char LearnNewSkillEntries_0209a678(char *skillTable, void *p
 extern "C" void *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
-extern "C" void func_ov017_021ccc34(int arg0);
+extern "C" void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
 extern "C" void QueueLearnedSkillEntriesPacket_ov017_021cd0d8(int memberIndex, unsigned short *learnedSkillEntryIds, int learnedSkillEntryCount);
 extern "C" void ResetStringList_020727d8(StringList_020727d8 *stringList);
 extern "C" void LoadStringList_020728ac(void *stringList, void *allocator, void *scriptData, unsigned int scriptSize, int idFilter, int idFilterCount, int skippedStringCount);
@@ -62,7 +62,7 @@ extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *menu) 
             if (IsLocalWirelessOn_0202b7d8((int *) func_0202ae18())) {
                 int memberIndex = GetMemberListEntry_ov002_021574d4(menu, *(short *) (menu + 0x1c08));
                 QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 0);
-                func_ov017_021ccc34(memberIndex);
+                QueuePartyMemberSkillPointsPackets_ov017_021ccc34(memberIndex);
                 QueueLearnedSkillEntriesPacket_ov017_021cd0d8(memberIndex, *(unsigned short **) (menu + 0x2450), *(unsigned char *) (menu + 0x2455));
             }
             if (*(unsigned char *) (menu + 0x2455) == 0) {

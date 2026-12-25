@@ -8,28 +8,28 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021cd590 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_[4];
-    unsigned char unknown_a_[4];
+    unsigned short fieldMonsterId_0_;
+    unsigned short experienceLow_2_[4];
+    unsigned char experienceHigh_a_[4];
     unsigned char unknown_e_;
     unsigned char unknown_f_;
 };
 
-// USA: func_ov017_021cd590
-extern "C" ARM void func_ov017_021cd590(unsigned short arg0, unsigned int* arg1, unsigned char arg2, unsigned char arg3) {
-    void* var0 = func_0202ae24();
-    unsigned char var1[0x14];
-    Struct_ov017_021cd590* var2 = (Struct_ov017_021cd590*)(var1 + 4);
-    var2->unknown_e_ = arg2;
-    var1[0] = 0x6a;
-    var2->unknown_0_ = arg0;
-    for (int var3 = 0; var3 < 4; var3++) {
-        unsigned int var4 = arg1[var3];
-        unsigned int var5 = var4 & 0xff0000;
-        var2->unknown_2_[var3] = var4;
-        var5 >>= 16;
-        var2->unknown_a_[var3] = var5;
+// USA: QueueBattleExperiencePacket_ov017_021cd590
+extern "C" ARM void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, unsigned int* experienceGains, unsigned char arg2, unsigned char arg3) {
+    void* packetQueue = func_0202ae24();
+    unsigned char packet[0x14];
+    Struct_ov017_021cd590* body = (Struct_ov017_021cd590*)(packet + 4);
+    body->unknown_e_ = arg2;
+    packet[0] = 0x6a;
+    body->fieldMonsterId_0_ = fieldMonsterId;
+    for (int i = 0; i < 4; i++) {
+        unsigned int experienceGain = experienceGains[i];
+        unsigned int experienceHigh = experienceGain & 0xff0000;
+        body->experienceLow_2_[i] = experienceGain;
+        experienceHigh >>= 16;
+        body->experienceHigh_a_[i] = experienceHigh;
     }
-    var2->unknown_f_ = arg3;
-    QueueOutgoingPacket_0205e330(var0, var1, 0);
+    body->unknown_f_ = arg3;
+    QueueOutgoingPacket_0205e330(packetQueue, packet, 0);
 }

@@ -60,7 +60,7 @@ extern "C" void func_02026f34(void* arg0);
 extern "C" void RebuildPartyOrders_ov017_02191234(void* gameResources);
 extern "C" void DrawSubScreenDisplay_0202343c(void* display);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char* subScreenDisplay);
-extern "C" void func_02026bdc(void* arg0, int arg1);
+extern "C" void UpdatePartyMapIcons_02026bdc(void* subScreenDisplay, int isInvalidationCleared);
 extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 
 extern char data_020ef5c0[];
@@ -240,6 +240,6 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
         WaitForVBlank_020c9820();
         DrawSubScreenDisplay_0202343c(subScreenDisplay);
         InvalidatePartyMapIcons_02026b7c((unsigned char*)subScreenDisplay);
-        func_02026bdc(subScreenDisplay, 0);
+        UpdatePartyMapIcons_02026bdc(subScreenDisplay, 0);
     }
 }

@@ -327,7 +327,7 @@ struct ActiveZone_020fdd44;
 extern "C" struct Struct_ov017_0219dc90_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" int func_0201b588(int arg0);
 struct Struct_ov017_0219dc90_3;
-extern "C" void func_ov017_021b46d8(Struct_ov017_0219dc90_3*);
+extern "C" void ResetZoneMonsterLoadTask_ov017_021b46d8(Struct_ov017_0219dc90_3*);
 extern "C" int func_0201b5d8(int arg0);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
@@ -643,7 +643,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			taskOffset *= sizeof(struct Struct_ov017_0219dc90_5);
 			struct Struct_ov017_0219dc90_5* activeZoneTask = (struct Struct_ov017_0219dc90_5*)(gameResources + Enum_ov017_0219e384_15004 + taskOffset);
 			if (activeZoneTask->isQueued_2_ == 0) {
-				func_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
+				ResetZoneMonsterLoadTask_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
 				activeZoneTask->pActiveZone_8_ = activeZone;
 				if (func_0201b5d8(zone->currentZoneID_) != 0 && ((unsigned char*)grotto)[3] == 0) {
 					unsigned char* detailedData = (unsigned char*)((ActiveGrottoClass*)activeGrotto)->GetDetailedData();
@@ -841,11 +841,11 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			struct Struct_ov017_0219dc90_2* activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)zones, zone->currentZoneID_);
 			if (activeZone != 0) {
 				func_02013cb0(zone, activeZone->unknown_2_4_);
-				func_02018c74(zone, activeZone->openDoorMask_4_);
+				OpenDoorsByMask_02018c74(zone, activeZone->openDoorMask_4_);
 			}
 		} else if (hasEventId == 0 && *(unsigned char*)((char*)gameState + Enum_ov017_0219e384_23724) == 0) {
 			func_02013cb0(zone, task->brokenPotOrBarrelMask_e_);
-			func_02018c74(zone, task->openDoorMask_10_);
+			OpenDoorsByMask_02018c74(zone, task->openDoorMask_10_);
 		}
 		SetUpQuestersRestZone_02097ec8((char*)zone + Enum_ov017_0219e384_2112);
 		if ((zoneEntry->loadFlags_6e_ & 2) == 0) {

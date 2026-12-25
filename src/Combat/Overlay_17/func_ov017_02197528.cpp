@@ -12,12 +12,12 @@
 struct Queue_02038598_5;
 extern "C" void RemoveFromQueue_02046a8c(struct Queue_02038598_5* queue, int node);
 
-// USA: func_ov017_02197528
-extern "C" ARM void func_ov017_02197528(void) {
-    char *var0 = (char*)GetGameResources() + 0x3000;
-    struct Queue_02038598_5* var1 = *(struct Queue_02038598_5**)(var0 + REGION_FIELD_0);
-    unsigned char* var2 = *(unsigned char**)(var0 + REGION_FIELD_1);
-    if (var2[2] == 0) return;
-    if (var2[3] != 0) return;
-    RemoveFromQueue_02046a8c(var1, (int)var2);
+// USA: RemoveIdleEventTask_ov017_02197528
+extern "C" ARM void RemoveIdleEventTask_ov017_02197528(void) {
+    char *resourcesBase = (char*)GetGameResources() + 0x3000;
+    struct Queue_02038598_5* queue = *(struct Queue_02038598_5**)(resourcesBase + REGION_FIELD_0);
+    unsigned char* eventTask = *(unsigned char**)(resourcesBase + REGION_FIELD_1);
+    if (eventTask[2] == 0) return;
+    if (eventTask[3] != 0) return;
+    RemoveFromQueue_02046a8c(queue, (int)eventTask);
 }

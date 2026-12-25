@@ -72,8 +72,8 @@ extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
 void* func_0202ae18();
-void func_ov017_021cd590(unsigned short arg0, int* arg1, unsigned char arg2, int arg3);
-void func_ov017_021cd35c(unsigned short arg0, void* arg1, unsigned char arg2, signed char arg3);
+void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, unsigned char arg2, int arg3);
+void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMonsterId, void* drops, unsigned char dropCount, signed char dropRecipientMask);
 int func_ov023_021f5150(Struct_ov023_021f00fc_4* arg0, Struct_ov023_021f00fc* arg1, int* arg2, int* arg3, int arg4);
 }
 
@@ -106,8 +106,8 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossRewardsPhase_ov023_021f00fc(Struc
                 battleScene->experienceGains_5758_[i] = 0;
             }
         }
-        func_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, battleScene->isExperienceGiven_576c_, 0);
-        func_ov017_021cd35c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->drops_58d0_, battleScene->dropCount_5900_, battleScene->dropRecipientMask_5901_);
+        QueueBattleExperiencePacket_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, battleScene->isExperienceGiven_576c_, 0);
+        QueueBattleDropPackets_ov017_021cd35c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->drops_58d0_, battleScene->dropCount_5900_, battleScene->dropRecipientMask_5901_);
         if (battleScene->isTreasureMapDropped_6e24_ != 0)
             func_ov017_021cd4c8(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->treasureMapItemId_6e28_, battleScene->dropRecipientMask_5901_);
     }

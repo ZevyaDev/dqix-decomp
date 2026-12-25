@@ -13,11 +13,11 @@
 
 extern "C" {
 int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
-void func_ov003_0215385c(void *);
+void ResetVocationDisplayLoadStep_ov003_0215385c(void *);
 void ShowAbbeyVocationList_ov003_02158480(void *);
 void ResetKeyRepeat_0208203c(void *);
 void func_ov003_021538f4(void *, int);
-int func_ov003_02156034(void *);
+int GetSelectedVocation_ov003_02156034(void *);
 void *GetResources_0200fb8c(void *);
 int _Z31IsSubBrightnessTransitionActiveP13GameResources(void *);
 int IsAbbeyConfirmPressed_ov003_021550dc(void *);
@@ -25,7 +25,7 @@ void PlaySoundEffect_0205eaa0(void *, int, int);
 void CloseMenuLayoutWindows_0207fe44(void *);
 int IsSelectedVocationCurrent_ov003_02155f40(void *, int);
 int IsAbbeyCancelPressed_ov003_02155208(void *);
-void func_ov003_02153874(void *);
+void StartClosingVocationDisplay_ov003_02153874(void *);
 void func_ov003_02155580(void *, int);
 int UpdateAbbeyYesNoChoice_ov003_02155618(void *);
 void *func_02053c6c(void *);
@@ -44,8 +44,8 @@ int func_0202ae18(void);
 int IsLocalWirelessOn_0202b7d8(int);
 void SendPartyMemberEquippedItems_ov017_021c3fb4(int, int);
 void SendPartyMemberBodyAppearance_ov017_021c4418(int, int);
-void func_ov017_021cf078(int, int, int);
-void func_ov017_021ccc34(int);
+void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int, int, int);
+void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int);
 void func_ov017_021cc730(int, int, int, int);
 void CalculatePartyMemberStats_02083e28(void *, int);
 void func_ov003_02155740(void *);
@@ -138,7 +138,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
 
     if (step == 0) {
         vocationDisplay->memberIndex_59_ = abbey->memberIndex_1f7_;
-        func_ov003_0215385c(vocationDisplay);
+        ResetVocationDisplayLoadStep_ov003_0215385c(vocationDisplay);
         abbey->windowId_1e6_ = 6;
         if (abbey->vocationCursorTextId_1e4_ < 0) {
             abbey->vocationCursorTextId_1e4_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, abbey->windowId_1e6_);
@@ -156,7 +156,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
     } else if (step == 1) {
         abbey->pCursorTextId_8_ = &abbey->vocationCursorTextId_1e4_;
         int isReady    = 1;
-        func_ov003_021538f4(vocationDisplay, func_ov003_02156034(abbey));
+        func_ov003_021538f4(vocationDisplay, GetSelectedVocation_ov003_02156034(abbey));
         if (vocationDisplay->loadFlags_5d_ & 1) {
             isReady = 0;
         }
@@ -187,7 +187,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
             abbey->state_1f8_ = 7;
             CloseMenuLayoutWindows_0207fe44(menuLayout);
             vocationDisplay->memberIndex_59_ = -1;
-            func_ov003_02153874(vocationDisplay);
+            StartClosingVocationDisplay_ov003_02153874(vocationDisplay);
         }
     } else if (step == 2) {
         func_ov003_02155580(abbey, 0);
@@ -227,7 +227,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
                 char *partyMemberData = (char *) func_02053c6c(partyMember);
                 if (partyMemberData != 0) {
                     void *itemIds =
-                        GetVocationItemIds_ov003_02155e14(partyMemberData + 0xa4 + 0x400, func_ov003_02156034(abbey));
+                        GetVocationItemIds_ov003_02155e14(partyMemberData + 0xa4 + 0x400, GetSelectedVocation_ov003_02156034(abbey));
                     LoadItemTableByIds_020de9a4(abbey->itemTable_178_, (char *) abbey->pAllocators_0_ + 0x78, fileData, fileSize, itemIds, 8);
                 }
             }
@@ -263,8 +263,8 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
         if (IsLocalWirelessOn_0202b7d8(func_0202ae18()) != 0) {
             SendPartyMemberEquippedItems_ov017_021c3fb4(abbey->memberIndex_1f7_, 0);
             SendPartyMemberBodyAppearance_ov017_021c4418(abbey->memberIndex_1f7_, -1);
-            func_ov017_021cf078(abbey->memberIndex_1f7_, (unsigned char) func_ov003_02156034(abbey), 0);
-            func_ov017_021ccc34(abbey->memberIndex_1f7_);
+            QueuePartyMemberSeedBonusesPacket_ov017_021cf078(abbey->memberIndex_1f7_, (unsigned char) GetSelectedVocation_ov003_02156034(abbey), 0);
+            QueuePartyMemberSkillPointsPackets_ov017_021ccc34(abbey->memberIndex_1f7_);
             func_ov017_021cc730(abbey->memberIndex_1f7_, 1, 0, 0);
         }
         void *partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c((GameState *)gameState, abbey->memberIndex_1f7_);

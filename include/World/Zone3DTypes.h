@@ -11,17 +11,17 @@ struct Struct_020133fc
     short rotationY_c_;
     short lidAngle_e_;
     unsigned short stateTimer_10_;
-    short unknown_12_;
-    signed char unknown_14_;
+    short loadTaskId_12_;
+    signed char openerObjectIndex_14_;
     unsigned char unknown_15_;
     unsigned char state_16_;
     unsigned char chestType_17_;
     unsigned char isClosedAfterOpening_18_;
-    unsigned char unknown_19_;
+    unsigned char spriteRiseOffset_19_;
     short index_1a_;
     unsigned short containerId_1c_;
     unsigned char unknown_1e_[2];
-    Struct_02012fa4* unknown_20_;
+    Struct_02012fa4* pSprite_20_;
 };
 
 struct Struct_020236dc_3

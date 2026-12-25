@@ -17,11 +17,11 @@ ARM Struct_020134e0::Struct_02018300 *Struct_020134e0::func_0201e710(const Struc
         var0.pNext_70_                     = arg0.pNext_70_;
 
         int var1 = pFeatures_24_[featureCount_28_].type_4_;
-        if (unknown_3c_[var1] == NULL)
-            unknown_3c_[var1] = &pFeatures_24_[featureCount_28_];
+        if (pFirstFeatureByType_3c_[var1] == NULL)
+            pFirstFeatureByType_3c_[var1] = &pFeatures_24_[featureCount_28_];
         else {
-            pFeatures_24_[featureCount_28_].pNext_70_ = unknown_3c_[var1];
-            unknown_3c_[var1]     = &pFeatures_24_[featureCount_28_];
+            pFeatures_24_[featureCount_28_].pNext_70_ = pFirstFeatureByType_3c_[var1];
+            pFirstFeatureByType_3c_[var1]     = &pFeatures_24_[featureCount_28_];
         }
 
         featureCount_28_++;

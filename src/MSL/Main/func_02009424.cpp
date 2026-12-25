@@ -2,7 +2,7 @@
 
 extern "C" double ComputeReducedAngleSine_020085cc(double angle, double angleTail, int hasAngleTail);
 extern "C" int func_02007028(double arg0, double* arg1);
-extern "C" double func_020076f0(double arg0, double arg1);
+extern "C" double ComputeReducedAngleCosine_020076f0(double angle, double angleTail);
 
 // USA: ComputeSine_02009424
 extern "C" ARM double ComputeSine_02009424(double angle) {
@@ -24,11 +24,11 @@ extern "C" ARM double ComputeSine_02009424(double angle) {
         case 0:
             return ComputeReducedAngleSine_020085cc(reducedAngle[0], reducedAngle[1], 1);
         case 1:
-            return func_020076f0(reducedAngle[0], reducedAngle[1]);
+            return ComputeReducedAngleCosine_020076f0(reducedAngle[0], reducedAngle[1]);
         case 2:
             return -ComputeReducedAngleSine_020085cc(reducedAngle[0], reducedAngle[1], 1);
         default:
-            return -func_020076f0(reducedAngle[0], reducedAngle[1]);
+            return -ComputeReducedAngleCosine_020076f0(reducedAngle[0], reducedAngle[1]);
         }
     }
 }

@@ -22,25 +22,25 @@ extern "C" void OpenPanelMenu_ov000_02176634(void* battleUI, struct Struct_ov000
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: func_ov000_0217d324
-extern "C" ARM void func_ov000_0217d324(char* arg0, int arg1, int arg2) {
-    *(unsigned short*)(arg0 + Enum_ov000_0217d324_7538) |= 0x100;
-    int var0 = GetCursorIndex_0205d794((struct Struct_0205c570*)(arg0 + 0x188));
-    if (var0 < 0) {
-        var0 = 0;
+// USA: UpdateBattleTacticsMemberMenu_ov000_0217d324
+extern "C" ARM void UpdateBattleTacticsMemberMenu_ov000_0217d324(char* battleUI, int panelCount, int enemyTargetCount) {
+    *(unsigned short*)(battleUI + Enum_ov000_0217d324_7538) |= 0x100;
+    int cursorIndex = GetCursorIndex_0205d794((struct Struct_0205c570*)(battleUI + 0x188));
+    if (cursorIndex < 0) {
+        cursorIndex = 0;
     }
-    *(signed char*)(arg0 + Enum_ov000_0217d324_7531) = var0;
-    if (IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 0) != 0) {
+    *(signed char*)(battleUI + Enum_ov000_0217d324_7531) = cursorIndex;
+    if (IsBattleMenuConfirmPressed_ov000_0217c594(battleUI, 0) != 0) {
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-        *(signed char*)(arg0 + Enum_ov000_0217d324_7528) = *(signed char*)(arg0 + Enum_ov000_0217d324_7528) + 1;
-        *(unsigned char*)(arg0 + *(signed char*)(arg0 + Enum_ov000_0217d324_7528) + Enum_ov000_0217d324_7520) = 4;
-        struct Struct_ov000_021735d0_2* var1 = GetSelectedMemberPanel_ov000_0217f8c0((struct Struct_ov000_021735d0_3*)arg0);
-        OpenPanelMenu_ov000_02176634(arg0, var1, 4, arg1, arg2);
-    } else if (IsBattleMenuCancelPressed_ov000_0217c5f4(arg0) != 0) {
-        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(arg0 + 0x188), 0);
-        *(unsigned char*)(arg0 + *(signed char*)(arg0 + Enum_ov000_0217d324_7528) + Enum_ov000_0217d324_7520) = 0;
-        *(signed char*)(arg0 + Enum_ov000_0217d324_7528) = *(signed char*)(arg0 + Enum_ov000_0217d324_7528) - 1;
-        *(signed char*)(arg0 + Enum_ov000_0217d324_7531) = -1;
-        ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
+        *(signed char*)(battleUI + Enum_ov000_0217d324_7528) = *(signed char*)(battleUI + Enum_ov000_0217d324_7528) + 1;
+        *(unsigned char*)(battleUI + *(signed char*)(battleUI + Enum_ov000_0217d324_7528) + Enum_ov000_0217d324_7520) = 4;
+        struct Struct_ov000_021735d0_2* panel = GetSelectedMemberPanel_ov000_0217f8c0((struct Struct_ov000_021735d0_3*)battleUI);
+        OpenPanelMenu_ov000_02176634(battleUI, panel, 4, panelCount, enemyTargetCount);
+    } else if (IsBattleMenuCancelPressed_ov000_0217c5f4(battleUI) != 0) {
+        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(battleUI + 0x188), 0);
+        *(unsigned char*)(battleUI + *(signed char*)(battleUI + Enum_ov000_0217d324_7528) + Enum_ov000_0217d324_7520) = 0;
+        *(signed char*)(battleUI + Enum_ov000_0217d324_7528) = *(signed char*)(battleUI + Enum_ov000_0217d324_7528) - 1;
+        *(signed char*)(battleUI + Enum_ov000_0217d324_7531) = -1;
+        ConfigureBattleMenuCursors_ov000_0217c638(battleUI, panelCount, enemyTargetCount);
     }
 }
