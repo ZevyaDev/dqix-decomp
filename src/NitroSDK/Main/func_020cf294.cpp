@@ -87,11 +87,11 @@ union Struct_020cf294_6 {
 };
 
 struct Struct_020cf294_7 {
-    unsigned int unknown_0_;
-    Type_020cf294 unknown_4_;
-    Struct_020cf294_6 unknown_8_[2];
-    void* unknown_10_;
-    unsigned int unknown_14_;
+    unsigned int isRequestPending_0_;
+    Type_020cf294 pCallback_4_;
+    Struct_020cf294_6 pDestinations_8_[2];
+    void* callbackArgument_10_;
+    unsigned int requestType_14_;
     unsigned int unknown_18_;
     Type_020cf020 unknown_1c_;
     int unknown_20_;
@@ -120,13 +120,13 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
         if (gClockState_02111818.unknown_c_.unknown_18_) {
             gClockState_02111818.unknown_c_.unknown_18_ = 0;
         }
-        if (gClockState_02111818.unknown_c_.unknown_0_ != 0) {
-            gClockState_02111818.unknown_c_.unknown_0_ = 0;
+        if (gClockState_02111818.unknown_c_.isRequestPending_0_ != 0) {
+            gClockState_02111818.unknown_c_.isRequestPending_0_ = 0;
         }
-        if (gClockState_02111818.unknown_c_.unknown_4_) {
-            var3 = gClockState_02111818.unknown_c_.unknown_4_;
-            gClockState_02111818.unknown_c_.unknown_4_ = 0;
-            var3(6, gClockState_02111818.unknown_c_.unknown_10_);
+        if (gClockState_02111818.unknown_c_.pCallback_4_) {
+            var3 = gClockState_02111818.unknown_c_.pCallback_4_;
+            gClockState_02111818.unknown_c_.pCallback_4_ = 0;
+            var3(6, gClockState_02111818.unknown_c_.callbackArgument_10_);
         }
         return;
     }
@@ -143,9 +143,9 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
 
     if (var1 == 0) {
         var0 = 0;
-        switch (gClockState_02111818.unknown_c_.unknown_14_) {
+        switch (gClockState_02111818.unknown_c_.requestType_14_) {
         case 0: {
-            Struct_020cf294* var4 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown_0_;
+            Struct_020cf294* var4 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown_0_;
             Struct_020cf294_9* var5 = &RTC_BUF->unknown_0_.unknown_0_;
 
             var4->year_0_ = func_020cf7e4(var5->unknown_0_0_);
@@ -154,7 +154,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             var4->unknown_c_ = ComputeWeekday_020cfc00(var4);
         } break;
         case 1: {
-            Struct_020cf294_2* var6 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown1_0_;
+            Struct_020cf294_2* var6 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown1_0_;
             Struct_020cf294_10* var7 = &RTC_BUF->unknown_0_.unknown_4_;
 
             var6->unknown_0_ = func_020cf7e4(var7->unknown_0_0_);
@@ -162,7 +162,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             var6->unknown_8_ = func_020cf7e4(var7->unknown_2_0_);
         } break;
         case 2: {
-            Struct_020cf294* var8 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown_0_;
+            Struct_020cf294* var8 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown_0_;
             Struct_020cf294_9* var9 = &RTC_BUF->unknown_0_.unknown_0_;
 
             var8->year_0_ = func_020cf7e4(*(unsigned int*)var9 & 0xff);
@@ -171,7 +171,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             var8->unknown_c_ = ComputeWeekday_020cfc00(var8);
         }
             {
-                Struct_020cf294_2* var10 = gClockState_02111818.unknown_c_.unknown_8_[1].unknown1_0_;
+                Struct_020cf294_2* var10 = gClockState_02111818.unknown_c_.pDestinations_8_[1].unknown1_0_;
                 Struct_020cf294_10* var11 = &RTC_BUF->unknown_0_.unknown_4_;
 
                 var10->unknown_0_ = func_020cf7e4(var11->unknown_0_0_);
@@ -184,7 +184,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
         case 5:
             break;
         case 6: {
-            int* var12 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_;
+            int* var12 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown3_0_;
             Struct_020cf294_3* var13 = &RTC_BUF->unknown1_0_.unknown_2_;
 
             switch (var13->unknown_0_0_) {
@@ -196,7 +196,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             }
         } break;
         case 7: {
-            int* var14 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_;
+            int* var14 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown3_0_;
             Struct_020cf294_3* var15 = &RTC_BUF->unknown1_0_.unknown_2_;
 
             if (var15->unknown_0_6_) {
@@ -206,7 +206,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             }
         } break;
         case 8: {
-            Struct_020cf294_8* var16 = gClockState_02111818.unknown_c_.unknown_8_[0].unknown2_0_;
+            Struct_020cf294_8* var16 = gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown2_0_;
             Struct_020cf294_4* var17 = &RTC_BUF->unknown1_0_.unknown_4_;
 
             var16->unknown_0_ = (int)var17->unknown_0_0_;
@@ -224,7 +224,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             if (gClockState_02111818.unknown_c_.unknown_18_ == 0) {
                 Struct_020cf294_3* var18 = &RTC_BUF->unknown1_0_.unknown_2_;
 
-                if (*gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_ == 1) {
+                if (*gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown3_0_ == 1) {
                     if (var18->unknown_0_0_ != 4) {
                         gClockState_02111818.unknown_c_.unknown_18_++;
                         var18->unknown_0_0_ = 4;
@@ -251,7 +251,7 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             if (gClockState_02111818.unknown_c_.unknown_18_ == 0) {
                 Struct_020cf294_3* var19 = &RTC_BUF->unknown1_0_.unknown_2_;
 
-                if (*gClockState_02111818.unknown_c_.unknown_8_[0].unknown3_0_ == 1) {
+                if (*gClockState_02111818.unknown_c_.pDestinations_8_[0].unknown3_0_ == 1) {
                     if (!var19->unknown_0_6_) {
                         gClockState_02111818.unknown_c_.unknown_18_++;
                         var19->unknown_0_6_ = 1;
@@ -304,13 +304,13 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
     }
 
     if (gClockState_02111818.unknown_c_.unknown_18_ == 0) {
-        if (gClockState_02111818.unknown_c_.unknown_0_ != 0) {
-            gClockState_02111818.unknown_c_.unknown_0_ = 0;
+        if (gClockState_02111818.unknown_c_.isRequestPending_0_ != 0) {
+            gClockState_02111818.unknown_c_.isRequestPending_0_ = 0;
         }
-        if (gClockState_02111818.unknown_c_.unknown_4_) {
-            var3 = gClockState_02111818.unknown_c_.unknown_4_;
-            gClockState_02111818.unknown_c_.unknown_4_ = 0;
-            var3(var0, gClockState_02111818.unknown_c_.unknown_10_);
+        if (gClockState_02111818.unknown_c_.pCallback_4_) {
+            var3 = gClockState_02111818.unknown_c_.pCallback_4_;
+            gClockState_02111818.unknown_c_.pCallback_4_ = 0;
+            var3(var0, gClockState_02111818.unknown_c_.callbackArgument_10_);
         }
     }
 }

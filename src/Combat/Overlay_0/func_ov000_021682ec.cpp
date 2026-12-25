@@ -5,14 +5,14 @@
 #include "Resource/GameResources.h"
 struct Struct_ov000_021682ec {char unknown_0_[0x49c];unsigned char gender_49c_0_:1,unknown_49c_1_:7;};
 struct Struct_ov000_021682ec_2 {char unknown_0_[0x52c];SafeAllocator animationAllocator_52c_,extraAnimationAllocator_540_;};
-struct Struct_ov000_021682ec_3 {char unknown_0_[0x13c];int* unknown_13c_;
+struct Struct_ov000_021682ec_3 {char unknown_0_[0x13c];int* pBattleState_13c_;
 #if defined(jpn)
 char unknown_140_[4];
 #else
 char unknown1_140_[16];
 #endif
 Struct_ov000_021682ec* pPartyMemberData_150_;Struct_ov000_021682ec_2* pModelMemory_154_;};
-inline int inline_ov000_021682ec(Struct_ov000_021682ec_3* arg0,int arg1){return arg0->unknown_13c_?(*arg0->unknown_13c_=arg1):0;}
+inline int inline_ov000_021682ec(Struct_ov000_021682ec_3* arg0,int arg1){return arg0->pBattleState_13c_?(*arg0->pBattleState_13c_=arg1):0;}
 struct Struct_ov000_021682ec_4 {signed char memberIndex_0_;unsigned char step_1_;short standRunAnimationLoadTaskId_2_,battleAnimationLoadTaskId_4_;};
 struct Struct_ov000_021682ec_5 {
 #if defined(jpn)

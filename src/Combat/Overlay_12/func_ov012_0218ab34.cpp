@@ -47,8 +47,8 @@ struct TextWindowManager_0205d81c;
 struct StringList_02072a68_2;
 
 struct Struct_ov012_0218ab34_3 {
-    Struct_ov003_0215f4e4* unknown_0_;
-    Struct_ov012_0218ab34* unknown_4_;
+    Struct_ov003_0215f4e4* pKeyboard_0_;
+    Struct_ov012_0218ab34* pKeyList_4_;
     char unknown_8_[0xac - 0x8];
     char unknown_ac_[0x133c - 0xac];
     char unknown_133c_[4];
@@ -82,8 +82,8 @@ extern "C" ARM void func_ov012_0218ab34(Struct_ov012_0218ab34_3* arg0, int arg1)
     const char* var3 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->unknown_133c_, 0xe);
     int var4 = (0xf0 - func_020420e8(var3, 1)) >> 1;
 
-    Struct_ov003_0215f4e4* var5 = arg0->unknown_0_;
-    Struct_ov012_0218ab34* var6 = arg0->unknown_4_;
+    Struct_ov003_0215f4e4* var5 = arg0->pKeyboard_0_;
+    Struct_ov012_0218ab34* var6 = arg0->pKeyList_4_;
     unsigned char var7;
     unsigned char var8;
     int var9;

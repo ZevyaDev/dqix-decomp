@@ -6,7 +6,7 @@ extern "C" int DisableNVRAMWrites_ov031_0221b848(void);
 
 struct Struct_ov031_0224e6a0_2 {
 	unsigned char unknown_0_[8];
-	int unknown_8_;
+	int settingsOffset_8_;
 };
 extern Struct_ov031_0224e6a0_2 gConnectionSettingsStorage_ov031_0224e6a0;
 
@@ -14,7 +14,7 @@ extern Struct_ov031_0224e6a0_2 gConnectionSettingsStorage_ov031_0224e6a0;
 extern "C" ARM int func_ov031_0221b024(int arg0, int* arg1, int arg2) {
 	int var0 = arg0;
 	int var1 = 0;
-	int var2 = gConnectionSettingsStorage_ov031_0224e6a0.unknown_8_;
+	int var2 = gConnectionSettingsStorage_ov031_0224e6a0.settingsOffset_8_;
 
 	do {
 		if (arg1[var1] != 0) {

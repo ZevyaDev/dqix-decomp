@@ -46,14 +46,14 @@ struct BMDJEntry_02016874_2 {
 };
 
 struct Struct_02018b34 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int pResourceEntries_0_;
+    int resourceCount_4_;
+    int resourceCapacity_8_;
+    int pRecords_c_;
     int entryCount_10_;
-    int unknown_14_;
+    int entryCapacity_14_;
     unsigned char unknown_18_[0x20];
-    unsigned char unknown_38_;
+    unsigned char textureFileNameCount_38_;
     unsigned char unknown_39_[3];
 };
 

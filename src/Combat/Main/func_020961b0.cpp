@@ -14,12 +14,12 @@ extern "C" void func_020962f4(void *arg0, struct Struct_020961b0 arg1);
 extern "C" void func_0209609c(int arg0, unsigned char *arg1, int arg2);
 
 struct Struct_020961b0 {
-    unsigned int unknown_0_0_ : 9;
+    unsigned int questId_0_0_ : 9;
     unsigned int unknown_1_1_ : 1;
     unsigned int unknown_1_2_ : 1;
     unsigned int unknown_1_3_ : 3;
     unsigned int unknown_1_6_ : 2;
-    unsigned int unknown_2_0_ : 1;
+    unsigned int hasProgressNumbers_2_0_ : 1;
     unsigned int unknown_2_1_ : 15;
     unsigned int unknown_4_;
     unsigned int unknown_8_;
@@ -51,9 +51,9 @@ extern "C" ARM int func_020961b0(void *arg0, int arg1) {
         }
         struct Struct_020961b0 var3;
         memset(&var3, 0, sizeof(var3));
-        var3.unknown_0_0_ = var2->unknown_2_0_;
+        var3.questId_0_0_ = var2->unknown_2_0_;
         var3.unknown_1_2_ = var2->unknown_3_1_;
-        var3.unknown_2_0_ = var2->unknown_3_5_;
+        var3.hasProgressNumbers_2_0_ = var2->unknown_3_5_;
         var3.unknown_1_3_ = 1;
         if (IsLocalWirelessOn_0202b7d8((int *)var1) && GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4 *)var1)) {
             var3.unknown_1_1_ = 1;

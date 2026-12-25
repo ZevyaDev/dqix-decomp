@@ -43,15 +43,15 @@ struct Struct_02037d88_2 {
     char unknown_179_[0x17c - 0x179];
     signed char gestureCount_17c_;
     signed char gestureIndex_17d_;
-    signed char unknown_17e_;
+    signed char gestureStep_17e_;
     char unknown_17f_[0x180 - 0x17f];
     int animationLoadTaskId_180_;
     signed char unknown_184_;
-    signed char unknown_185_;
+    signed char isSpriteLoadPending_185_;
     signed char unknown_186_;
     char unknown_187_[0x190 - 0x187];
-    int unknown_190_;
-    int unknown_194_;
+    int pSprite_190_;
+    int spriteLoadTaskId_194_;
 };
 
 // USA: func_02052f44
@@ -93,11 +93,11 @@ extern "C" ARM int func_02052f44(struct Struct_02037d88_2* arg0, signed char* ar
     arg0->gestureCount_17c_ = var0;
     arg0->gestureIndex_17d_ = 0;
     arg0->animationLoadTaskId_180_ = -1;
-    arg0->unknown_17e_ = 0;
+    arg0->gestureStep_17e_ = 0;
     arg0->unknown_184_ = 0;
-    arg0->unknown_190_ = 0;
-    arg0->unknown_194_ = -1;
-    arg0->unknown_185_ = 0;
+    arg0->pSprite_190_ = 0;
+    arg0->spriteLoadTaskId_194_ = -1;
+    arg0->isSpriteLoadPending_185_ = 0;
     arg0->unknown_186_ = 0;
 
     var2 = ((signed char*)((char*)arg0 + 0x100))[(IS_JPN ? 0x71 : 0x7d)];

@@ -25,16 +25,16 @@
 
 
 struct Struct_ov017_021986fc_2 {
-    unsigned int unknown_0_0_ : 16;
-    unsigned int unknown_2_0_ : 7;
+    unsigned int itemId_0_0_ : 16;
+    unsigned int spotIndex_2_0_ : 7;
     unsigned int unknown_2_7_ : 9;
     unsigned int unknown_4_0_ : 17;
-    unsigned int unknown_6_1_ : 4;
-    unsigned int unknown_6_5_ : 8;
+    unsigned int positionCount_6_1_ : 4;
+    unsigned int itemMask_6_5_ : 8;
     unsigned int unknown_7_5_ : 3;
-    Struct_0208ec78* unknown_8_;
-    Vector3fix unknown_c_[8];
-    struct Struct_ov017_021986fc_2* unknown_6c_;
+    Struct_0208ec78* pItemSpot_8_;
+    Vector3fix positions_c_[8];
+    struct Struct_ov017_021986fc_2* pNext_6c_;
 };
 
 struct Struct_0208e7d0 {
@@ -87,15 +87,15 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     unsigned int var8 = 0;
     unsigned char var9 = 0;
     unsigned char var10 = 0;
-    for (; var5 != NULL; var5 = var5->unknown_6c_, var9++) {
-        if (var5->unknown_8_ != NULL) {
-            for (unsigned int var11 = 0; var11 < var5->unknown_6_1_; var11++) {
+    for (; var5 != NULL; var5 = var5->pNext_6c_, var9++) {
+        if (var5->pItemSpot_8_ != NULL) {
+            for (unsigned int var11 = 0; var11 < var5->positionCount_6_1_; var11++) {
                 unsigned int var12 = 1 << var11;
-                if ((var5->unknown_6_5_ & var12) == 0) continue;
-                if (var5->unknown_c_[var11].x - 2867 >= var4->obj3D_.position_.x) continue;
-                if (var5->unknown_c_[var11].x + 2867 <= var4->obj3D_.position_.x) continue;
-                if (var5->unknown_c_[var11].z - 2867 >= var4->obj3D_.position_.z) continue;
-                if (var5->unknown_c_[var11].z + 2867 <= var4->obj3D_.position_.z) continue;
+                if ((var5->itemMask_6_5_ & var12) == 0) continue;
+                if (var5->positions_c_[var11].x - 2867 >= var4->obj3D_.position_.x) continue;
+                if (var5->positions_c_[var11].x + 2867 <= var4->obj3D_.position_.x) continue;
+                if (var5->positions_c_[var11].z - 2867 >= var4->obj3D_.position_.z) continue;
+                if (var5->positions_c_[var11].z + 2867 <= var4->obj3D_.position_.z) continue;
                 var10 = var11 + var9 * 8;
                 var7 = 1;
                 var8 = var12;
@@ -121,16 +121,16 @@ extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
     else if (var17 - 12 < var15 && var15 < var17 + 12 && var18 - 12 < var16 && var16 < var18 + 12) var14 = 1;
     if (!var14) return;
 
-    SendFieldItemSpotAction_ov017_021d38f8(1, GetOwnProtagonistObjectIndex_0202c1a4(func_0202ae18()), var8, var5->unknown_2_0_, var5->unknown_8_);
-    var5->unknown_8_->bits_0_.unknown_2_1_ = ~var8 & var5->unknown_8_->bits_0_.unknown_2_1_;
-    var5->unknown_6_5_ = ~var8 & var5->unknown_6_5_;
-    var5->unknown_8_->bits_0_.unknown_0_0_ = var5->unknown_8_->bits_0_.unknown_3_1_ * 30;
+    SendFieldItemSpotAction_ov017_021d38f8(1, GetOwnProtagonistObjectIndex_0202c1a4(func_0202ae18()), var8, var5->spotIndex_2_0_, var5->pItemSpot_8_);
+    var5->pItemSpot_8_->bits_0_.unknown_2_1_ = ~var8 & var5->pItemSpot_8_->bits_0_.unknown_2_1_;
+    var5->itemMask_6_5_ = ~var8 & var5->itemMask_6_5_;
+    var5->pItemSpot_8_->bits_0_.unknown_0_0_ = var5->pItemSpot_8_->bits_0_.unknown_3_1_ * 30;
     void* var19 = func_0205ec34();
-    SetFlag_0206df6c(var19, (unsigned char*)var19 + 0x8c, var5->unknown_2_0_ + 0xc12, 1);
+    SetFlag_0206df6c(var19, (unsigned char*)var19 + 0x8c, var5->spotIndex_2_0_ + 0xc12, 1);
     func_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var10);
-    if (var5->unknown_2_0_ >= 0x62) var5->unknown_0_0_ = func_0208e7d0(var2);
+    if (var5->spotIndex_2_0_ >= 0x62) var5->itemId_0_0_ = func_0208e7d0(var2);
     ResetFieldItemSpotPickupTask_ov017_021ae800(((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11]));
-    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->itemId_c_ = var5->unknown_0_0_;
+    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->itemId_c_ = var5->itemId_0_0_;
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_14_ = var4->obj3D_.position_;
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_20_ = 0;
     ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_24_ = 0x1f;
