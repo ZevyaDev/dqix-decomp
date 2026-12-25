@@ -9,7 +9,7 @@
 extern "C" void WriteBrightnessRegister_020c39a0(short* reg, int brightness);
 
 extern "C" void MapVRAMBanksToSubBG(int);
-extern "C" void func_ov020_0218cd64(int, int, int, int, int);
+extern "C" void SetBG0SubControl_ov020_0218cd64(int, int, int, int, int);
 struct BGLayer_02020cb8;
 struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
@@ -33,7 +33,7 @@ extern "C" ARM void LoadNintendoLogo_ov020_0218cd98(struct Struct_ov020_0218cd98
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
     scene->allocator_470_.Reset();
     MapVRAMBanksToSubBG(4);
-    func_ov020_0218cd64(0, 1, 1, 1, 0);
+    SetBG0SubControl_ov020_0218cd64(0, 1, 1, 1, 0);
 
     ((BGLayer*)((BGLayer_02020cb8*)(sceneBytes + 0xbc + 0x400)))->Reset();
     ((BGLayer*)((unsigned char*)(sceneBytes + 0xbc + 0x400)))->ConfigureTextMode(0);

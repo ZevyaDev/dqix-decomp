@@ -21,7 +21,7 @@ extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
-extern "C" int func_020494a0(unsigned char*);
+extern "C" int GetCombatantFacedTargetIndex_020494a0(unsigned char*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" void func_020494c0(Struct_02048f64_2*);
 extern "C" int GetDistanceToSegment_02031468(Vector3i*, Vector3i*, Vector3i*, Vector3i*);
@@ -60,8 +60,8 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
     }
     if (!battleState->remainingStepCount_4f_) {
         int objectIndex = object3D->unknown_4_;
-        int directionSeed = objectIndex + func_020494a0(combatantBytes) + battleState->sidestepCount_54_;
-        int targetIndex = func_020494a0(combatantBytes);
+        int directionSeed = objectIndex + GetCombatantFacedTargetIndex_020494a0(combatantBytes) + battleState->sidestepCount_54_;
+        int targetIndex = GetCombatantFacedTargetIndex_020494a0(combatantBytes);
         if (targetIndex == 0xff) { StopCombatantSidestep_02049ae4(combatantBytes); return; }
         GameObject* target = gameState->GetCombatantByIndex(targetIndex);
         if (!target) { StopCombatantSidestep_02049ae4(combatantBytes); return; }
@@ -108,7 +108,7 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
         func_020494c0(reinterpret_cast<Struct_02048f64_2*>(combatant));
         return;
     }
-    int targetIndex = func_020494a0(combatantBytes);
+    int targetIndex = GetCombatantFacedTargetIndex_020494a0(combatantBytes);
     if (targetIndex == 0xff) { StopCombatantSidestep_02049ae4(combatantBytes); return; }
     GameObject* target = gameState->GetCombatantByIndex(targetIndex);
     if (!target) { StopCombatantSidestep_02049ae4(combatantBytes); return; }
@@ -143,7 +143,7 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
         --battleState->remainingStepCount_4f_;
         if (!battleState->remainingStepCount_4f_) {
             int objectIndex = object3D->unknown_4_;
-            int delaySeed = objectIndex + func_020494a0(combatantBytes) + battleState->sidestepCount_54_;
+            int delaySeed = objectIndex + GetCombatantFacedTargetIndex_020494a0(combatantBytes) + battleState->sidestepCount_54_;
             Struct_020e7b54 sidestepDelays = data_020e7b54;
             battleState->sidestepDelay_52_ = sidestepDelays.delays_0_[delaySeed % 3];
             ++battleState->sidestepCount_54_;

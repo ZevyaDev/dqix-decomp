@@ -15,7 +15,7 @@ extern "C" void UpdateCharacterModelLoad_ov023_021e5020(void* characterModel);
 extern "C" void func_ov023_021e4c18(void* arg0);
 extern "C" void RotateEquipMenuModel_ov023_021e463c(void* equipMenu, int tickCount);
 extern "C" void SwapInNextEquipMenuModel_ov023_021e447c(void* equipMenu);
-extern "C" void func_ov023_021e456c(void* arg0);
+extern "C" void StartNextEquipMenuModelLoad_ov023_021e456c(void* menu);
 extern "C" void func_ov023_021e3e98(void* arg0);
 extern "C" void func_ov005_02154de8(void* arg0);
 
@@ -54,7 +54,7 @@ extern "C" ARM void UpdateOpenEquipMenu_ov023_021e3db0(struct Struct_ov023_021e3
         int tickCount = GameState::GetInstance()->GetTickCount();
         RotateEquipMenuModel_ov023_021e463c(equipMenu, tickCount);
         SwapInNextEquipMenuModel_ov023_021e447c(equipMenu);
-        func_ov023_021e456c(equipMenu);
+        StartNextEquipMenuModelLoad_ov023_021e456c(equipMenu);
         func_ov023_021e3e98(equipMenu);
     }
 

@@ -19,14 +19,14 @@ struct Struct_ov000_0216e3c4 {
     unsigned char unknown_c2_0_ : 4;
     unsigned char unknown_c2_4_ : 1;
 };
-struct Struct_ov000_0216d368 { int x_0_, unknown_4_, z_8_; };
+struct Struct_ov000_0216d368 { int x_0_, y_4_, z_8_; };
 struct Camera_0202e6a8;
 extern "C" void ResetBattleCamera_ov000_0216d370(Struct_020a212c_2*, int, int, int);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(Random*, short*, int, int);
 extern "C" void SetCameraOrbit_0202e5d8(Struct_020a212c_2*, int, int, int);
 extern "C" Struct_ov000_0216e3c4* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char*, int, int, int);
-extern "C" void func_ov000_0216d368(Struct_ov000_0216d368*, int, int, int);
+extern "C" void SetVector3fixComponents_ov000_0216d368(Struct_ov000_0216d368*, int, int, int);
 extern "C" fix32_t func_020c3544(fix32_t arg0, fix32_t arg1);
 extern "C" void SetCameraYaw_0202e6a8(Camera_0202e6a8*, int);
 
@@ -74,7 +74,7 @@ extern "C" ARM void AimBattleCameraAtParty_ov000_0216e3c4(Struct_020a212c_2* cam
     camera->unknown_238_ = 14;
     camera->isCombatantFadeEnabled_278_ = 1;
     Struct_ov000_0216d368 enemyCenter;
-    func_ov000_0216d368(&enemyCenter, 0, 0, 0);
+    SetVector3fixComponents_ov000_0216d368(&enemyCenter, 0, 0, 0);
     for (int i = 0; i < 8; i++) {
         Struct_ov000_0216e3c4* enemy = GetEnemyByIndex_0200fea4(gameState, i + 0xc0);
         if (enemy && enemy->unknown_c2_4_) {

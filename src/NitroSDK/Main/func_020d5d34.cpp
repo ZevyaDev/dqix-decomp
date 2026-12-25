@@ -41,7 +41,7 @@ extern "C" void func_020d6318(void* arg0);
 extern "C" void func_020d63f0(void* arg0);
 extern "C" void func_020d651c(void* arg0);
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
-extern "C" unsigned short func_020d46fc();
+extern "C" unsigned short GetWirelessConnectedMask_020d46fc();
 extern "C" unsigned char CountSetBits_020d1ae4(unsigned int bits);
 
 // USA: StartWirelessRecordShare_020d5d34
@@ -62,7 +62,7 @@ extern "C" ARM int StartWirelessRecordShare_020d5d34(WirelessRecordShare_020d5d3
         return 6;
     consoleIndex = GetLocalConsoleIndex_020d46cc();
     if (consoleIndex == 0)
-        connectedMask = func_020d46fc();
+        connectedMask = GetWirelessConnectedMask_020d46fc();
     func_020ca458(0, recordShare, sizeof(WirelessRecordShare_020d5d34));
     recordShare->receiveIndex_808_ = 0;
     recordShare->sendIndex_80a_ = 0;

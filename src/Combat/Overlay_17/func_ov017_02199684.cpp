@@ -2,11 +2,11 @@
 
 int AllocateVRAMStagingMemory(unsigned int);
 
-struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int unknown_14_; unsigned char unknown_18_[0x20 - 0x18]; };
+struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int indexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
 
-// USA: func_ov017_02199684
-extern "C" ARM void func_ov017_02199684(Struct_ov017_02199684* arg0, int arg1, int arg2) {
-	for (int var0 = 0; var0 < arg1; var0++) {
-		arg0[var0].unknown_14_ = AllocateVRAMStagingMemory(arg2);
+// USA: AllocateBGLayerStagingMemory_ov017_02199684
+extern "C" ARM void AllocateBGLayerStagingMemory_ov017_02199684(Struct_ov017_02199684* bgLayers, int layerCount, int size) {
+	for (int i = 0; i < layerCount; i++) {
+		bgLayers[i].indexBuffer_14_ = AllocateVRAMStagingMemory(size);
 	}
 }

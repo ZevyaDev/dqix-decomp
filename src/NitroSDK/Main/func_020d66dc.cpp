@@ -7,7 +7,7 @@
 
 unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
-extern "C" unsigned short func_020d46fc(void);
+extern "C" unsigned short GetWirelessConnectedMask_020d46fc(void);
 extern "C" void func_020ca390(int, void*, unsigned int);
 extern "C" int func_020d59bc(void* arg0, void* arg1, void* arg2, unsigned short arg3, unsigned short arg4, unsigned short arg5, int arg6);
 extern "C" int func_020d6318(void*);
@@ -40,7 +40,7 @@ struct Struct_020d5fd0_2 {
 extern "C" ARM void func_020d66dc(Struct_020d5fd0_2* arg0, int arg1) {
     unsigned int var0 = DisableIRQInterrupts();
     if (arg0->buffers_0_[arg0->unknown_800_.unknown_8_].unknown_0_ == 0) {
-        unsigned short var1 = func_020d46fc();
+        unsigned short var1 = GetWirelessConnectedMask_020d46fc();
         unsigned short var2 = arg0->unknown_800_.unknown_8_;
         unsigned short var3 = (var2 + 1) & 3;
         int var4 = (arg0->unknown_800_.unknown_18_ == 1) ? ((var3 + 1) & 3) : var3;

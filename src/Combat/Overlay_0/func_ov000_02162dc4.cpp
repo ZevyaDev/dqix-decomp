@@ -3,13 +3,13 @@
 struct GameObject_02032e58;
 
 struct Struct_02010604;
-extern "C" void func_02048c50(unsigned char*);
+extern "C" void ClearCombatantIncapacitated_02048c50(unsigned char*);
 extern "C" void ResumeAnimation_0203400c(GameObject_02032e58*);
 extern "C" void MarkCombatantHidden_020d76d8(unsigned char* combatantSlots, int combatantIndex);
 extern "C" int IsActionResultFlagSet_ov000_02159f18(void* battle, unsigned long long flags, unsigned int flagIndex);
 extern "C" void SetMotion_02033b88(Struct_02010604* object, int motion);
 extern "C" void PauseAnimation_02033fec(GameObject_02032e58*);
-extern "C" void func_02048c38(unsigned char*);
+extern "C" void SetCombatantIncapacitated_02048c38(unsigned char*);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
 extern "C" void SetCombatantStatusEffect_020d6f9c(void* combatantSlots, int combatantIndex, int effectId);
 
@@ -59,7 +59,7 @@ extern "C" ARM void UpdateCombatantStatusDisplay_ov000_02162dc4(Struct_ov000_021
     int combatantIndex;
     if (combatant == NULL || (combatantSlots = battleScene->pCombatantSlots_ea4_) == NULL) return;
     combatantIndex = combatant->objectIndex_4_;
-    func_02048c50((unsigned char*)combatant);
+    ClearCombatantIncapacitated_02048c50((unsigned char*)combatant);
     ResumeAnimation_0203400c((GameObject_02032e58*)combatant);
     if (statusFlags & 1) {
         MarkCombatantHidden_020d76d8(combatantSlots, combatantIndex);
@@ -90,12 +90,12 @@ extern "C" ARM void UpdateCombatantStatusDisplay_ov000_02162dc4(Struct_ov000_021
         combatant->idlePose_c1_4_ = 0;
         if (isMotionReset) SetMotion_02033b88((Struct_02010604*)combatant, 0);
         PauseAnimation_02033fec((GameObject_02032e58*)combatant);
-        func_02048c38((unsigned char*)combatant);
+        SetCombatantIncapacitated_02048c38((unsigned char*)combatant);
     }
     if (inline_ov000_02162dc4(battleScene, resultFlags, statusFlags, 0x10, 0x10, 0xe)) {
         if (idlePose == Enum_ov000_02162dc4_B_0) idlePose = Enum_ov000_02162dc4_B_2;
         if (statusEffectId == Enum_ov000_02162dc4_5) statusEffectId = Enum_ov000_02162dc4_1;
-        func_02048c38((unsigned char*)combatant);
+        SetCombatantIncapacitated_02048c38((unsigned char*)combatant);
         if (inline_ov000_02162dc4_2(combatantIndex)) PauseAnimation_02033fec((GameObject_02032e58*)combatant);
     } else if (combatant->idlePose_c1_4_ == 2) {
         combatant->idlePose_c1_4_ = 0;
@@ -131,7 +131,7 @@ extern "C" ARM void UpdateCombatantStatusDisplay_ov000_02162dc4(Struct_ov000_021
             combatant->idlePose_c1_4_ = 0;
             if (isMotionReset) SetMotion_02033b88((Struct_02010604*)combatant, 0);
         }
-        func_02048c38((unsigned char*)combatant);
+        SetCombatantIncapacitated_02048c38((unsigned char*)combatant);
     } else {
         Enum_ov000_02162dc4_B previousIdlePose = (Enum_ov000_02162dc4_B)combatant->idlePose_c1_4_;
         if ((unsigned int)(previousIdlePose - Enum_ov000_02162dc4_B_3) <= Enum_ov000_02162dc4_B_5 - Enum_ov000_02162dc4_B_3) combatant->idlePose_c1_4_ = 0;

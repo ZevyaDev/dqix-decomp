@@ -39,23 +39,23 @@ enum { Enum_020e0ec4_14 = 14 };
 extern short data_020ee920[];
 
 // JPN: func_020e2ad4
-// USA: func_020e0ec4
-extern "C" ARM void func_020e0ec4(void* arg0, void* arg1, int arg2, int) {
-    struct Struct_020200c0_3 var0[Enum_020e0ec4_14];
+// USA: DrawTreasureMapMinTurns_020e0ec4
+extern "C" ARM void DrawTreasureMapMinTurns_020e0ec4(void* display, void* characterData, int characterDataOffset, int) {
+    struct Struct_020200c0_3 rects[Enum_020e0ec4_14];
 #if defined(jpn)
-    BuildCanvasRects_02023064(var0, Enum_020e0ec4_14, data_020ee920, data_020ee91a, data_020ee92c, data_020ee914);
+    BuildCanvasRects_02023064(rects, Enum_020e0ec4_14, data_020ee920, data_020ee91a, data_020ee92c, data_020ee914);
 #else
-    BuildCanvasRects_02023064(var0, Enum_020e0ec4_14, data_020ee920, gTreasureMapMinTurnsRectYs_020ee8cc, gTreasureMapMinTurnsRectWidths_020ee8e8, gTreasureMapMinTurnsRectHeights_020ee904);
+    BuildCanvasRects_02023064(rects, Enum_020e0ec4_14, data_020ee920, gTreasureMapMinTurnsRectYs_020ee8cc, gTreasureMapMinTurnsRectWidths_020ee8e8, gTreasureMapMinTurnsRectHeights_020ee904);
 #endif
-    struct Canvas_020200c0_4 var1;
-    InitCanvas_0205b20c(&var1);
-    SetCanvasCharacterData_0205b220(&var1, (int)arg1 + arg2);
-    SetCanvasRects_0205b228(&var1, (int)var0, Enum_020e0ec4_14);
+    struct Canvas_020200c0_4 canvas;
+    InitCanvas_0205b20c(&canvas);
+    SetCanvasCharacterData_0205b220(&canvas, (int)characterData + characterDataOffset);
+    SetCanvasRects_0205b228(&canvas, (int)rects, Enum_020e0ec4_14);
 
 #if defined(jpn)
-    DrawCanvasText_0205b234(&var1, (short)44, (short)18, (int)((char*)arg0 + 0x680), (unsigned char)10, (unsigned char)15);
+    DrawCanvasText_0205b234(&canvas, (short)44, (short)18, (int)((char*)display + 0x680), (unsigned char)10, (unsigned char)15);
 #else
-    int var2 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
-    DrawCanvasText_0205b234(&var1, data_020ee820[var2], (short)6, (int)((char*)arg0 + 0x2ec + 0x400), (unsigned char)0xf, (unsigned char)0);
+    int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
+    DrawCanvasText_0205b234(&canvas, data_020ee820[language], (short)6, (int)((char*)display + 0x2ec + 0x400), (unsigned char)0xf, (unsigned char)0);
 #endif
 }

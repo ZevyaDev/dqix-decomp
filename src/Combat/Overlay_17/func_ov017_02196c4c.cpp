@@ -35,7 +35,7 @@ extern "C" int func_02039760(void* arg0);
 extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 int NextRandomBetween(struct Random* rng, int lo, int hi);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
-extern "C" void func_ov017_02196c08(unsigned char* arg0);
+extern "C" void ResetBattleRequest_ov017_02196c08(unsigned char* request);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" unsigned short func_ov017_021a1a20(void);
 extern "C" void* func_02033fa0(void* arg0);
@@ -139,7 +139,7 @@ extern "C" ARM int TryStartShipEncounter_ov017_02196c4c(Struct_ov017_02196c4c* g
 
     ResetBattleManager_ov017_021b6f18(gameResources->pBattleManager_3718_);
     Struct_ov017_02196c4c_3 request;
-    func_ov017_02196c08((unsigned char*)&request);
+    ResetBattleRequest_ov017_02196c08((unsigned char*)&request);
     request.unknown_0_ = 1;
     request.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(gameState);
     request.battleId_4_ = func_ov017_021a1a20();

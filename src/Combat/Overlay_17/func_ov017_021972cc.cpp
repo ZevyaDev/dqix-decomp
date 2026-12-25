@@ -7,8 +7,8 @@ static const int kBufferOffset = 0x4208;
 static const int kBufferOffset = 0x44b8;
 #endif
 
-// USA: func_ov017_021972cc
-extern "C" ARM void func_ov017_021972cc(char* arg0) {
-    memset(arg0 + kBufferOffset, 0, 8);
-    *(unsigned char*)(arg0 + kBufferOffset + 8) = 0;
+// USA: ClearRecentBattleIds_ov017_021972cc
+extern "C" ARM void ClearRecentBattleIds_ov017_021972cc(char* gameResources) {
+    memset(gameResources + kBufferOffset, 0, 8);
+    *(unsigned char*)(gameResources + kBufferOffset + 8) = 0;
 }

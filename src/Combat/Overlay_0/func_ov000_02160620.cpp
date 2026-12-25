@@ -59,7 +59,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" void UpdateBattleUI_ov000_021735d0(void*, unsigned int);
 extern "C" Struct_02039fec_2* GetBattleNumberPopups_02039e70();
 extern "C" void func_02039fec(Struct_02039fec_2*);
-extern "C" void func_ov000_021824d8(void*);
+extern "C" void CountDownChainDisplayTimers_ov000_021824d8(void*);
 extern "C" int GetCurrentSubOverlay_020a1fa8();
 extern "C" void func_ov025_021df794(void*);
 extern "C" int IsLocalWirelessGuest_0202c540(LocalWireless_0202b2f0*);
@@ -106,7 +106,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
                 ((Struct_ov000_02160620*)GetMessageWindow_020421a0())->isOpen_998_ == 0)
             UpdateBattleUI_ov000_021735d0(battleScene->battleUI_3760_, gameState->GetTickCount());
         func_02039fec(GetBattleNumberPopups_02039e70());
-        func_ov000_021824d8(battleScene->hitsBanner_6ffc_);
+        CountDownChainDisplayTimers_ov000_021824d8(battleScene->hitsBanner_6ffc_);
         if (battleScene->state_ea8_ == 8 && GetCurrentSubOverlay_020a1fa8() == 4)
             func_ov025_021df794(battleScene->targetArrows_5ab0_);
         GameObject* gameObject = gameState->GetGameObjectByIndex(0xc8);

@@ -10,7 +10,7 @@ extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*,int);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 struct Struct_ov000_021537b8_4 {char unknown_0_[8];unsigned int mpCost_8_0_:8,unknown_9_0_:2,unknown_9_2_:22;char unknown_c_[8];unsigned int unknown_14_0_:28,targetScope_17_4_:4;unsigned int unknown_18_0_:5,effectType_18_5_:7,unknown_19_4_:20;unsigned int unknown_1c_0_:14,pickMode_1d_6_:5,unknown_1e_3_:13;};
 extern "C" Struct_ov000_021537b8_4* FindActionData_02079e2c(char*,int);extern "C" int GetEnemyActionChoiceTiming_ov000_02159d94(void*, int);
-struct Random;extern "C" int func_ov000_0215fbe0(Random*,int);int NextRandomMax(Random*,int);
+struct Random;extern "C" int GetTargetPickCount_ov000_0215fbe0(Random*,int);int NextRandomMax(Random*,int);
 struct Entry { char unknown_0_[0x20]; short unknown_20_; };
 struct Struct_ov000_0215440c_3 { short unknown_0_; char unknown_2_[7]; unsigned char unknown_9_; char unknown_a_[6]; Entry* unknown_10_; };
 struct BattleAction_ov000_0215440c_2;struct Struct_ov000_0215440c_4 { char unknown_0_[0x20]; unsigned short combatantIndex_20_; };extern "C" Struct_ov000_0215440c_4* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*,int);
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov000_0215440c(Random* arg0,Struct_ov000_0215440c_3* arg
  }
  if(var4>0){
   Struct_ov000_02182ae4 var31=data_ov000_02182ae4;short* var32=var31.combatantIndices_0_;
-  int var33=func_ov000_0215fbe0(arg0,(signed char)var3->pickMode_1d_6_);
+  int var33=GetTargetPickCount_ov000_0215fbe0(arg0,(signed char)var3->pickMode_1d_6_);
   if(var33>0){for(int var34=0;var34<var33;var34++){var32[var34]=arg2[NextRandomMax(arg0,var4)];}memset(arg2,0,var4*2);memcpy(arg2,var31.combatantIndices_0_,var33*2);var4=var33;}
   return var4;
  }

@@ -54,8 +54,8 @@ extern const char gTreasureMapFieldSpritePath_ov017_jpn_021d7b3b[];
 enum { Enum_ov017_021a5cbc_1280 = 0x500 };
 #endif
 extern "C" void ColorEffect_ConfigureAlphaBlend(void*, int, int, int, int);
-extern "C" void func_ov017_021a5ad0(Struct_ov017_021a5ad0*, int, int);
-extern "C" void func_ov017_021a5b08(Struct_ov017_021a5ad0*, int);
+extern "C" void AllocateBGLayerStagingMemory_ov017_021a5ad0(Struct_ov017_021a5ad0*, int, int);
+extern "C" void FreeBGLayerStagingMemory_ov017_021a5b08(Struct_ov017_021a5ad0*, int);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8*, SafeAllocator*, int, unsigned int);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78*, TextWindow_0205cf78_2*, unsigned char);
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
@@ -141,13 +141,13 @@ extern "C" ARM void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResou
         }
         loader->RemoveTask((*reinterpret_cast<int*>(gameResources->unknown_4094 + 0x128)));
         (*reinterpret_cast<int*>(gameResources->unknown_4094 + 0x128)) = -1;
-        func_ov017_021a5ad0(reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094), 2, 0x800);
+        AllocateBGLayerStagingMemory_ov017_021a5ad0(reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094), 2, 0x800);
         for (int i = 0; i < 2; ++i) {
             Struct_ov017_021a5ad0* bgLayer = &reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094)[i];
             ((BGLayer*)(bgLayer))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
             ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
         }
-        func_ov017_021a5b08(reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094), 2);
+        FreeBGLayerStagingMemory_ov017_021a5b08(reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094), 2);
         (*reinterpret_cast<void**>(gameResources->unknown_4094 + 0x120)) = gameResources->allocator_array_38[16].Allocate(Enum_ov017_021a5cbc_1280);
         SetTextWindowBuffers_0204c7a8(&(*reinterpret_cast<TextWindow_0204c7a8*>(gameResources->unknown_4094 + 0x40)), &gameResources->allocator_array_38[16], (int)(*reinterpret_cast<void**>(gameResources->unknown_4094 + 0x120)), 0x40);
         (*reinterpret_cast<TextWindow_0204c7a8*>(gameResources->unknown_4094 + 0x40)).unknown_4_ = reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094 + sizeof(Struct_ov017_021a5ad0));

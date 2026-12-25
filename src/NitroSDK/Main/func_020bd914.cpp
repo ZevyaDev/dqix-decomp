@@ -4,26 +4,26 @@
 struct Struct_020bd914;
 extern "C" int func_020bdbf0(Struct_020bd914* arg0, HMRFAllocator* arg1);
 
-// USA: func_020bd914
-extern "C" ARM void* func_020bd914(void* arg0, unsigned int arg1)
+// USA: CreateSoundHeap_020bd914
+extern "C" ARM void* CreateSoundHeap_020bd914(void* memory, unsigned int size)
 {
-    unsigned int var0 = (unsigned int)arg0 + arg1;
-    unsigned int var1 = ((unsigned int)arg0 + 3) & ~3;
+    unsigned int memoryEnd = (unsigned int)memory + size;
+    unsigned int heap = ((unsigned int)memory + 3) & ~3;
 
-    if (var1 > var0)
+    if (heap > memoryEnd)
         return NULL;
 
-    unsigned int var2 = var0 - var1;
-    if (var2 < 0x10)
+    unsigned int remainingSize = memoryEnd - heap;
+    if (remainingSize < 0x10)
         return NULL;
 
-    HMRFAllocator* var3 = HMRFAllocator::CreateAtLocation((void*)(var1 + 0x10), var2 - 0x10, 0);
-    if (var3 == NULL)
+    HMRFAllocator* allocator = HMRFAllocator::CreateAtLocation((void*)(heap + 0x10), remainingSize - 0x10, 0);
+    if (allocator == NULL)
         return NULL;
 
-    if (func_020bdbf0((Struct_020bd914*)var1, var3))
-        return (void*)var1;
+    if (func_020bdbf0((Struct_020bd914*)heap, allocator))
+        return (void*)heap;
 
-    var3->RemoveFromTree();
+    allocator->RemoveFromTree();
     return NULL;
 }

@@ -10,7 +10,7 @@ void CleanCacheRange(const void* addr, unsigned int size);
 
 struct Struct_020bbf84_2;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
-extern "C" void* func_020bda58(struct Struct_020bbf84_2* arg0, unsigned int arg1, Type_020bbf84 arg2, int arg3, int arg4);
+extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackValue, int secondCallbackValue);
 extern "C" void func_020be4d4(int arg0, int arg1, int arg2, int arg3);
 
 struct Struct_02110374 {
@@ -41,7 +41,7 @@ extern "C" ARM void* func_020be2ec(unsigned int arg0, struct Struct_020bbf84_2* 
         return NULL;
     }
     void* var5 = arg2 ? GetCurrentSoundArchive_020bd444() : NULL;
-    var1 = func_020bda58(arg1, var0 + 0x5c, (Type_020bbf84)&func_020be4d4, (int)var5, arg0);
+    var1 = AllocateSoundHeapMemory_020bda58(arg1, var0 + 0x5c, (Type_020bbf84)&func_020be4d4, (int)var5, arg0);
     if (var1 == NULL) {
         return NULL;
     }

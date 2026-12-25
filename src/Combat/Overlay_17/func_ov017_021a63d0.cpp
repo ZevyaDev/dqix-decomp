@@ -28,8 +28,8 @@ extern "C" int func_02015a2c(struct Struct_02015a2c_2* arg0);
 extern "C" int func_020db2d4(void* arg0);
 
 struct Struct_ov017_021a5ad0;
-extern "C" void func_ov017_021a5ad0(struct Struct_ov017_021a5ad0* arg0, int arg1, int arg2);
-extern "C" void func_ov017_021a5b08(struct Struct_ov017_021a5ad0* arg0, int arg1);
+extern "C" void AllocateBGLayerStagingMemory_ov017_021a5ad0(struct Struct_ov017_021a5ad0* bgLayers, int layerCount, int size);
+extern "C" void FreeBGLayerStagingMemory_ov017_021a5b08(struct Struct_ov017_021a5ad0* bgLayers, int layerCount);
 
 struct Struct_02000c9c_8;
 extern "C" unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
@@ -97,7 +97,7 @@ extern "C" ARM void DrawPutMapAwayButton_ov017_021a63d0(unsigned char* gameResou
     if (func_02015a2c((struct Struct_02015a2c_2*)zone)) return;
     if (func_020db2d4(loadingIndicator)) return;
 
-    func_ov017_021a5ad0((struct Struct_ov017_021a5ad0*)(gameResources + OFF_4094), 2, 0x800);
+    AllocateBGLayerStagingMemory_ov017_021a5ad0((struct Struct_ov017_021a5ad0*)(gameResources + OFF_4094), 2, 0x800);
 
  #if !defined(jpn)
     {
@@ -149,5 +149,5 @@ extern "C" ARM void DrawPutMapAwayButton_ov017_021a63d0(unsigned char* gameResou
         }
     }
 
-    func_ov017_021a5b08((struct Struct_ov017_021a5ad0*)(gameResources + OFF_4094), 2);
+    FreeBGLayerStagingMemory_ov017_021a5b08((struct Struct_ov017_021a5ad0*)(gameResources + OFF_4094), 2);
 }

@@ -33,7 +33,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" struct StringList_02072a68_2* GetMenuObjectStringList_ov023_021fa598(void* object);
-extern "C" int func_ov004_0216f8c0(unsigned short arg0);
+extern "C" int GetTreasureStringId_ov004_0216f8c0(unsigned short treasureItemId);
 extern "C" void func_02046608(int arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" void* __clear(void* arg0, int arg1);
 
@@ -154,7 +154,7 @@ extern "C" ARM void ShowTreasureMapInfo_ov004_021636b0(void* menu, const char* m
 
         treasureName = gTreasureMapScreen_ov004_02171010.pTreasureNameBuffer_4_ + i * 0x80;
         memset(treasureName, 0, 0x80);
-        int treasureStringId = func_ov004_0216f8c0(mapDetails->treasureItemIDs_[i]);
+        int treasureStringId = GetTreasureStringId_ov004_0216f8c0(mapDetails->treasureItemIDs_[i]);
         if (treasureStringId != 0) {
             void* stringListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x32);
             if (stringListObject == NULL) return;

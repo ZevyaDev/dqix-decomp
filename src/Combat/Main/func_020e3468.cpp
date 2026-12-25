@@ -23,11 +23,11 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 
 struct Struct_020e3004_2 {
     unsigned char ownerObjectIndex_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char lockId_1_;
+    unsigned char state_2_;
     unsigned char unknown_3_;
 };
-extern "C" void func_020e303c(Struct_020e3004_2* arg0);
+extern "C" void ResetWirelessLock_020e303c(Struct_020e3004_2* lock);
 
 // USA: func_020e3468
 extern "C" ARM void func_020e3468(WirelessLock_0208ab34_2* arg0, int arg1) {
@@ -37,5 +37,5 @@ extern "C" ARM void func_020e3468(WirelessLock_0208ab34_2* arg0, int arg1) {
     if (var1 == NULL) return;
     signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)var0);
     if (var1->ownerObjectIndex_0_ != var2) return;
-    func_020e303c((Struct_020e3004_2*)var1);
+    ResetWirelessLock_020e303c((Struct_020e3004_2*)var1);
 }

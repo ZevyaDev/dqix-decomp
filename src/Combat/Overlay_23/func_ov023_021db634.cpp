@@ -109,7 +109,7 @@ extern "C" void GetAlchemyRecipeStates_020ac2d4(int, short* recipeIds, void* sta
 extern "C" int func_0206e384(unsigned char* arg0);
 extern "C" int GetPartyTrickByListId_0206e3d4(int flagManager, int listId);
 extern "C" unsigned int func_ov023_021db564(char* arg0);
-extern "C" void func_ov023_021dbb20(struct Struct_ov023_021db634_7* arg0, struct Struct_ov023_021db634_7* arg1);
+extern "C" void CopyItemPlace_ov023_021dbb20(struct Struct_ov023_021db634_7* outPlace, struct Struct_ov023_021db634_7* place);
 extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void DrawLayoutElements_ov023_021e257c(Struct_ov023_021db634_3* layout);
@@ -237,7 +237,7 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
             if (placeText == NULL)
                 continue;
             place.unknown_0_ = placeText;
-            func_ov023_021dbb20(&places[placeCount], &place);
+            CopyItemPlace_ov023_021dbb20(&places[placeCount], &place);
             placeCount++;
             if (placeCount == 4)
                 break;
@@ -257,8 +257,8 @@ extern "C" ARM void DrawItemInfoPanelPlaces_ov023_021db634(Struct_ov023_021db634
             if (places[j].kind_4_ < places[j + 1].kind_4_)
             {
                 Struct_ov023_021db634_7 swappedPlace = places[j];
-                func_ov023_021dbb20(&places[j], &places[j + 1]);
-                func_ov023_021dbb20(&places[j + 1], &swappedPlace);
+                CopyItemPlace_ov023_021dbb20(&places[j], &places[j + 1]);
+                CopyItemPlace_ov023_021dbb20(&places[j + 1], &swappedPlace);
             }
         }
     }

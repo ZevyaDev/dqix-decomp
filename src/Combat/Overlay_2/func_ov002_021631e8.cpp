@@ -28,7 +28,7 @@ extern "C" int func_ov002_02157500(char *arg0, int, int);
 extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void func_ov002_0215b814(char *arg0);
-extern "C" int func_ov002_0215b720(char *arg0, int arg1);
+extern "C" int RequestActionWirelessLock_ov002_0215b720(char *menu, int actionId);
 extern "C" void UseFieldItem_ov002_02157634(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" char gSoundEffectManager_02108760[];
@@ -95,7 +95,7 @@ extern "C" ARM void UpdateItemCommandWindow_ov002_021631e8(char *arg0) {
                     {
                         char *var9 = FindItemData_020dedd0(
                             (struct ItemTable_0201099c_10 *) (arg0 + RG(0x3ec + 0x400, 0x750)), *(short *) (arg0 + RG(0x1c00 + 0x22, 0x1aea)));
-                        if (var9 != NULL && func_ov002_0215b720(arg0, *(short *) (var9 + 0x14))) {
+                        if (var9 != NULL && RequestActionWirelessLock_ov002_0215b720(arg0, *(short *) (var9 + 0x14))) {
                             *(int *) (arg0 + RG(0x1000 + 0xbc0, 0x1a88)) = 2;
                             return;
                         }

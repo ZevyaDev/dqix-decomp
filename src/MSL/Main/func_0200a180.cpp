@@ -17,7 +17,7 @@ extern "C" double func_0200911c(double arg0, int* arg1);
 extern "C" double func_020091d8(double arg0, int arg1);
 extern "C" unsigned char CountSetBits64_0200a9cc(unsigned long long value);
 extern "C" void func_02009998(Struct_020026b4* arg0, long arg1);
-extern "C" void func_020096ac(Struct_020026b4* arg0, unsigned long long arg1);
+extern "C" void SetDecimalFromUnsignedInteger_020096ac(Struct_020026b4* decimal, unsigned long long value);
 extern "C" void func_02009778(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2);
 
 static inline int inline_0200a180(double arg0) {
@@ -56,7 +56,7 @@ extern "C" ARM void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, do
         Struct_020026b4 fractionDecimal, powerOfTwoDecimal;
 
         func_02009998(&powerOfTwoDecimal, binaryExponent - fractionBits);
-        func_020096ac(&fractionDecimal, (unsigned long long)func_020091d8(fraction, fractionBits));
+        SetDecimalFromUnsignedInteger_020096ac(&fractionDecimal, (unsigned long long)func_020091d8(fraction, fractionBits));
         func_02009778(decimal, &fractionDecimal, &powerOfTwoDecimal);
         decimal->unknown_0_ = isNegative;
     }

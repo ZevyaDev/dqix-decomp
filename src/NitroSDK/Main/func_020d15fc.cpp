@@ -6,7 +6,7 @@ void InitializeInterProcessorCommunication(void);
 bool IsIPCCommandHandlerRegistered(int command, IPCSide side);
 void SetArm9IPCCommandHandler(int command, IPCCommandHandler handler);
 extern "C" void func_020d16b0(void);
-extern "C" void func_020d1954(void* arg0);
+extern "C" void StartGBASlotWorker_020d1954(void* workerContext);
 extern "C" void func_020d15b4(int arg0);
 extern "C" void func_020d18a4(int arg0, int arg1);
 extern "C" void func_020d18d0(int arg0, int arg1);
@@ -36,7 +36,7 @@ extern "C" ARM void func_020d15fc(void) {
     SetArm9IPCCommandHandler(0xd, 0);
     SetArm9IPCCommandHandler(0xd, (IPCCommandHandler)func_020d18d0);
     _ZZ15inline_020d16b0vE1s.unknown_18_ = 0;
-    func_020d1954(&data_02112240);
+    StartGBASlotWorker_020d1954(&data_02112240);
     SetArm9IPCCommandHandler(0x11, (IPCCommandHandler)func_020d1940);
     func_020d15b4(0);
 }

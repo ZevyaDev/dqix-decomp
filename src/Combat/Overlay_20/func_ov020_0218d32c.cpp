@@ -21,7 +21,7 @@ extern "C" int DisableSubBGVRAMBanks();
 extern "C" void SetSubBGMode_020c3984(unsigned int);
 extern "C" void MapVRAMBanksToSubObj(unsigned short value);
 extern "C" void MapVRAMBanksToSubBG(int);
-extern "C" void func_ov020_0218cd64(int, int, int, int, int);
+extern "C" void SetBG0SubControl_ov020_0218cd64(int, int, int, int, int);
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct BGLayer_02020cb8_6;
@@ -89,8 +89,8 @@ extern "C" ARM void LoadCompanyLogo_ov020_0218d32c(struct Struct_ov020_0218d32c_
     *(volatile unsigned int*)0x4001000 = (*(volatile unsigned int*)0x4001000 & 0xffcfffef) | 0x10;
     MapVRAMBanksToSubBG(0x80);
 
-    func_ov020_0218cd64(0, 0, 0xe, 0, 0);
-    func_ov020_0218cd64(0, 0, 0xf, 0, 0);
+    SetBG0SubControl_ov020_0218cd64(0, 0, 0xe, 0, 0);
+    SetBG0SubControl_ov020_0218cd64(0, 0, 0xf, 0, 0);
 
     volatile unsigned short* subBGControl = (volatile unsigned short*)0x4001008;
     subBGControl[0] = (subBGControl[0] & ~3) | 1;

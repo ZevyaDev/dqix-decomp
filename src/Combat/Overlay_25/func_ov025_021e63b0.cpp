@@ -48,7 +48,7 @@ extern "C" void* GetEquippedWeaponItemData_02054000(PartyMember_02054000*);
 extern "C" void FormatPartyMemberPartFileName_02072e94(char*, int, int, void*, int);
 extern "C" int func_ov025_021e2628(int, int);
 extern "C" SafeAllocator* GetCurrentAllocator_ov025_021e8a54(char*);
-extern "C" char* func_ov025_021e8a64(char*);
+extern "C" char* GetCurrentTextureArena_ov025_021e8a64(char*);
 extern "C" void AddBACTResourceRecord_ov025_021e8bac(Struct_ov025_021e267c_2*, Struct_ov025_021e267c_3*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" Struct_ov025_021e63b0_4* GetBattleScene_ov000_02160130();
@@ -93,7 +93,7 @@ extern "C" ARM int func_ov025_021e63b0(void* arg0, Struct_ov025_021e63b0_3* arg1
         void* var9;
         var1->GetLoadedFileByID(var7, &var9, &var8);
         SafeAllocator* var10 = GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.unknown_c_);
-        char* var11 = func_ov025_021e8a64(data_ov025_021ef988.unknown_c_);
+        char* var11 = GetCurrentTextureArena_ov025_021e8a64(data_ov025_021ef988.unknown_c_);
         Object3D* var12 = (Object3D*)var10->Allocate(sizeof(Object3D));
         if (!var12) {
             var1->RemoveTask(var7);

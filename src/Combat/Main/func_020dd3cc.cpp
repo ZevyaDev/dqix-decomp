@@ -8,7 +8,7 @@ enum { Enum_020dd3cc_336 = 0x150, Enum_020dd3cc_2384 = 0x950 };
 
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" int GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
-extern "C" int func_020dd300(int arg0);
+extern "C" int CountBagWeaponsOfTypes_020dd300(int weaponTypeMask);
 extern unsigned short gWeaponSkillUnlockEntryIds_020f29f4[];
 
 // USA: func_020dd3cc
@@ -38,7 +38,7 @@ extern "C" ARM int func_020dd3cc(int arg0) {
     for (unsigned int var8 = 0; var8 <= 0xb; var8++) {
         unsigned int var9 = 1u << var8;
         if (var2 & var9) {
-            unsigned int var10 = func_020dd300(var9);
+            unsigned int var10 = CountBagWeaponsOfTypes_020dd300(var9);
             if (var10 == 0) {
                 var2 &= ~var9;
             }

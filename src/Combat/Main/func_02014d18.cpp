@@ -4,14 +4,14 @@
 extern const char data_020ef1de[];
 extern const char data_020ef1e6[];
 
-// USA: func_02014d18
-extern "C" ARM void func_02014d18(int arg0, char* arg1, char* arg2) {
-    sprintf(arg2, data_020ef1de, arg0);
-    char* var0 = strrchr(arg2, '.');
-    if (var0 != NULL) {
-        strcpy(var0 + 1, arg1);
+// USA: BuildArchiveFilePath_02014d18
+extern "C" ARM void BuildArchiveFilePath_02014d18(int fileName, char* extension, char* filePath) {
+    sprintf(filePath, data_020ef1de, fileName);
+    char* extensionDot = strrchr(filePath, '.');
+    if (extensionDot != NULL) {
+        strcpy(extensionDot + 1, extension);
     } else {
-        strcat(arg2, data_020ef1e6);
-        strcat(arg2, arg1);
+        strcat(filePath, data_020ef1e6);
+        strcat(filePath, extension);
     }
 }

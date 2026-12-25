@@ -19,7 +19,7 @@ struct Struct_020da244 {
 };
 
 extern "C" void func_020dabd0(void* arg0);
-extern "C" void func_020da2e4(unsigned char* arg0);
+extern "C" void ResetEffectLoad_020da2e4(unsigned char* effectLoad);
 
 // USA: UnloadVehicleEffects_020da244
 extern "C" ARM void UnloadVehicleEffects_020da244(Struct_020da244* vehicleEffects) {
@@ -30,7 +30,7 @@ extern "C" ARM void UnloadVehicleEffects_020da244(Struct_020da244* vehicleEffect
         for (unsigned char i = 0; i < 4; i++, effectLoad++) {
             if (effectLoad->loadTaskId_8_ != -1) {
                 ((BackgroundLoader*)(loader))->RemoveTask((int)(effectLoad->loadTaskId_8_ != -1));
-                func_020da2e4((unsigned char*)effectLoad);
+                ResetEffectLoad_020da2e4((unsigned char*)effectLoad);
             }
         }
     }

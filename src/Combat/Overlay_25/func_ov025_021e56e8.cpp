@@ -10,7 +10,7 @@ struct Struct_ov025_021e56e8 {
 };
 
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
-extern "C" void func_ov025_021e4448(int* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3fixComponents_ov025_021e4448(int* vec, int x, int y, int z);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" void* GetBattleCamera_ov000_02160f14(void* battleScene);
 extern "C" int GetCameraDistance_0202e800(void* camera);
@@ -24,7 +24,7 @@ extern "C" ARM int RunBACTSetObjectScaleCommand_ov025_021e56e8(struct Struct_ov0
     int objectCount = CollectObjectIndicesBySelector_ov000_021820bc(battle, action, command->selector_8_, (int)objectIndices);
     Vector3fix scale = gInitialObjectScale_ov025_021eef24;
     if (command->scaleMode_9_ == 0) {
-        func_ov025_021e4448((int*)&scale, 0x10a, 0x10a, 0x10a);
+        SetVector3fixComponents_ov025_021e4448((int*)&scale, 0x10a, 0x10a, 0x10a);
     } else if (command->scaleMode_9_ == 2) {
         void* camera = GetBattleCamera_ov000_02160f14(GetBattleScene_ov000_02160130());
         float nearScale = 0.065f;
@@ -37,9 +37,9 @@ extern "C" ARM int RunBACTSetObjectScaleCommand_ov025_021e56e8(struct Struct_ov0
             distanceScale = 0.065f;
         }
         int axisScale = 4096.0f * distanceScale;
-        func_ov025_021e4448((int*)&scale, axisScale, axisScale, axisScale);
+        SetVector3fixComponents_ov025_021e4448((int*)&scale, axisScale, axisScale, axisScale);
     } else if (command->scaleMode_9_ == 3) {
-        func_ov025_021e4448((int*)&scale, command->scale_c_, command->scale_c_, command->scale_c_);
+        SetVector3fixComponents_ov025_021e4448((int*)&scale, command->scale_c_, command->scale_c_, command->scale_c_);
     }
     for (int i = 0; i < objectCount; i++) {
         GameObject* object = gameState->GetGameObjectByIndex(objectIndices[0]);

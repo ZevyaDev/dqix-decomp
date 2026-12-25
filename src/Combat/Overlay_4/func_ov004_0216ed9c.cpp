@@ -71,7 +71,7 @@ extern "C" int GetWirelessSignalStrength_020d4ac8(void);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" Struct_ov004_0216ed9c_3* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
-extern "C" void func_ov023_021fb27c(void* arg0, unsigned short arg1);
+extern "C" void SetMenuObjectSpriteIndex_ov023_021fb27c(void* object, unsigned short spriteIndex);
 extern "C" void UpdateWirelessTask_ov017_021b1e24(void* wirelessTask, void* queue);
 extern "C" int func_ov017_021b1fd4(void* arg0);
 extern "C" void StartMenuObjectMove_ov023_021fa078(void* objectMover, void* menu, unsigned short objectId, Struct_ov004_0216ed9c_2* targetPosition, int maxSpeed, int acceleration);
@@ -117,7 +117,7 @@ extern "C" ARM int UpdateAdventureLogUpload_ov004_0216ed9c(void* menu) {
         if (signalIcon == 0 || func_ov023_021f6f10(signalIcon) != 1) {
             signalIcon = 0;
         }
-        func_ov023_021fb27c(signalIcon, signalStrength + 8);
+        SetMenuObjectSpriteIndex_ov023_021fb27c(signalIcon, signalStrength + 8);
         UpdateWirelessTask_ov017_021b1e24(wirelessTask, taskQueue);
         {
             int column;

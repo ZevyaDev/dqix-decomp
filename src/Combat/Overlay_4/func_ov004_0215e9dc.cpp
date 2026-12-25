@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" unsigned short func_ov004_0215eb20(void* arg0, int arg1);
+extern "C" unsigned short HasTakenVocation_ov004_0215eb20(void* partyMember, int vocation);
 
 extern int data_ov004_02170854[];
 extern unsigned char gUnlockedVocationFlags_ov004_02170838[];
@@ -36,17 +36,17 @@ loop_body:
         var1 = (unsigned char)(var1 + 1);
         var1 = (unsigned char)(var1 % 0xd);
         if (*((unsigned char*)&data_ov004_021707e8 + 2) && var1 == 0) var1 = (unsigned char)(var1 + 1);
-        if (!func_ov004_0215eb20(var0, data_ov004_02170854[var1]) || !gUnlockedVocationFlags_ov004_02170838[var1]) goto loop_test;
+        if (!HasTakenVocation_ov004_0215eb20(var0, data_ov004_02170854[var1]) || !gUnlockedVocationFlags_ov004_02170838[var1]) goto loop_test;
         goto done;
     } else {
         var1 = (unsigned char)(var1 - 1);
         if ((unsigned)var1 < 1) var1 = 0xc;
         if (*((unsigned char*)&data_ov004_021707e8 + 2) && var1 == 0) var1 = 0xc;
-        if (!func_ov004_0215eb20(var0, data_ov004_02170854[var1]) || !gUnlockedVocationFlags_ov004_02170838[var1]) goto loop_test;
+        if (!HasTakenVocation_ov004_0215eb20(var0, data_ov004_02170854[var1]) || !gUnlockedVocationFlags_ov004_02170838[var1]) goto loop_test;
         goto done;
     }
 loop_test:
-    if (!func_ov004_0215eb20(var0, data_ov004_02170854[var1]) || !gUnlockedVocationFlags_ov004_02170838[var1]) goto loop_body;
+    if (!HasTakenVocation_ov004_0215eb20(var0, data_ov004_02170854[var1]) || !gUnlockedVocationFlags_ov004_02170838[var1]) goto loop_body;
 done:
     return var1;
 }

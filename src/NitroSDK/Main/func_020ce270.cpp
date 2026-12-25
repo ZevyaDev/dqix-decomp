@@ -14,17 +14,17 @@ struct Struct_021117ec_3 {
     int unknown_8_;
     char unknown_c_[0x1c - 0xc];
     int isBusy_1c_;
-    int unknown_20_;
+    int callback_20_;
 };
 
 extern struct Struct_021117ec_3 gPowerControl_021117ec;
 
-// USA: func_020ce270
-extern "C" ARM void func_020ce270(void) {
+// USA: InitializePowerControl_020ce270
+extern "C" ARM void InitializePowerControl_020ce270(void) {
     if (gPowerControl_021117ec.unknown_0_ != 0) return;
     gPowerControl_021117ec.unknown_0_ = 1;
     gPowerControl_021117ec.isBusy_1c_ = 0;
-    gPowerControl_021117ec.unknown_20_ = 0;
+    gPowerControl_021117ec.callback_20_ = 0;
     InitializeInterProcessorCommunication();
     if (IsIPCCommandHandlerRegistered(8, IPCSide_Arm7) == 0) {
         do {
@@ -32,7 +32,7 @@ extern "C" ARM void func_020ce270(void) {
         } while (IsIPCCommandHandlerRegistered(8, IPCSide_Arm7) == 0);
     }
     SetArm9IPCCommandHandler(8, (IPCCommandHandler)func_020ce308);
-    int var0 = *(int*)0x27ffc3c;
-    gPowerControl_021117ec.unknown_8_ = var0;
-    gPowerControl_021117ec.unknown_4_ = var0;
+    int vblankCount = *(int*)0x27ffc3c;
+    gPowerControl_021117ec.unknown_8_ = vblankCount;
+    gPowerControl_021117ec.unknown_4_ = vblankCount;
 }

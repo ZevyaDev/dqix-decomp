@@ -15,8 +15,8 @@ extern "C" int SetBG2Control_ov017_021999b4(int screenSize, int colorMode, int s
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 struct Struct_ov017_02199684;
-extern "C" void func_ov017_02199684(Struct_ov017_02199684* arg0, int arg1, int arg2);
-extern "C" void func_ov017_021996bc(Struct_ov017_02199684* arg0, int arg1);
+extern "C" void AllocateBGLayerStagingMemory_ov017_02199684(Struct_ov017_02199684* bgLayers, int layerCount, int size);
+extern "C" void FreeBGLayerStagingMemory_ov017_021996bc(Struct_ov017_02199684* bgLayers, int layerCount);
 struct BGLayer_02020cb8_2;
 struct TextWindow_0204c7a8;
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
@@ -155,7 +155,7 @@ extern "C" ARM void UpdateGestureMenuLoad_ov017_021999fc(Struct_ov017_021999fc* 
             }
             loader->RemoveTask(gameResources->gestureMenuLoadTaskId_407c_);
             gameResources->gestureMenuLoadTaskId_407c_ = -1;
-            func_ov017_02199684((Struct_ov017_02199684*)gameResources->gestureMenuBGLayers_3cb4_, 2, 0x800);
+            AllocateBGLayerStagingMemory_ov017_02199684((Struct_ov017_02199684*)gameResources->gestureMenuBGLayers_3cb4_, 2, 0x800);
             Struct_ov017_021999fc_2* bgLayer;
             for (int i = 0; i < 2; i++)
             {
@@ -163,7 +163,7 @@ extern "C" ARM void UpdateGestureMenuLoad_ov017_021999fc(Struct_ov017_021999fc* 
                 ((BGLayer*)(bgLayer))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
                 ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(NULL));
             }
-            func_ov017_021996bc((Struct_ov017_02199684*)gameResources->gestureMenuBGLayers_3cb4_, 2);
+            FreeBGLayerStagingMemory_ov017_021996bc((Struct_ov017_02199684*)gameResources->gestureMenuBGLayers_3cb4_, 2);
             gameResources->pGestureMenuCharacterData_4074_ = gameResources->gestureMenuAllocator_178_.Allocate(0x400);
             Struct_ov017_021999fc_3* textWindow;
             for (int i = 0; i < 4; i++)

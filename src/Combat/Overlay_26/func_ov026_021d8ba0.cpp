@@ -204,7 +204,7 @@ extern "C" void func_ov000_021637c8(void*);
 extern "C" {
 int* func_0202ae18();
 void func_ov026_021d8aac( BattleScene_ov000_02160da0*, int arg1, int arg2);
-void func_ov000_02181608(void*);
+void ClearCommandAndEnemyNameTexts_ov000_02181608(void*);
 void ResetBattleCommandWindows_ov000_0218048c(void*);
 void func_ov000_02162cbc( BattleScene_ov000_02160da0*);
 void SetObjectsVisibleBySelector_ov000_021626a0( BattleScene_ov000_02160da0*, int, int);
@@ -258,7 +258,7 @@ void SendCombatantCellPositions_ov017_021c8758(unsigned short);
 void func_ov017_021c8654();
 void* GetEffectManager_02057924();
 void RemoveEffectResource_02057f00(void*, int);
-void func_ov000_02168144( BattleScene_ov000_02160da0*);
+void SetCombatantCellPositions_ov000_02168144( BattleScene_ov000_02160da0*);
 void func_ov000_0215d588(Struct_ov000_02161e30*);
 void QueueTurnProcessingLoad_ov000_02160da0( BattleScene_ov000_02160da0*);
 void LoadPartyLineupScene_ov026_021dc440(SafeAllocator*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, int);
@@ -550,7 +550,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
     }
 
     if (battleScene->step_eac_ == 0) {
-        func_ov000_02181608(battleScene->unknown_3760_);
+        ClearCommandAndEnemyNameTexts_ov000_02181608(battleScene->unknown_3760_);
         func_ov000_0218173c(battleScene->unknown_3760_);
         battleScene->unknown_774a_ = 0;
         if (func_02012060(gameState) != 0) {
@@ -1324,7 +1324,7 @@ state1:
                 }
             }
         }
-        func_ov000_02168144(battleScene);
+        SetCombatantCellPositions_ov000_02168144(battleScene);
         ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(battleScene->skillTable_e98_));
         ((SafeAllocator*)(battleScene->unknown_30_))->Reset();
         battleScene->actionIndex_55d8_ = 0;

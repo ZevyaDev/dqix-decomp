@@ -128,7 +128,7 @@ extern "C" void func_ov002_02157ce0(char*);
 extern "C" void func_ov002_0215b814(Struct_ov002_021665b0_2* arg0);
 extern "C" Struct_ov002_021665b0_8* GetGameObjectByIndex_0200ff94(GameState* gameState, int index);
 extern "C" Struct_ov002_021665b0_9* func_02053c6c(unsigned char*);
-extern "C" int func_02083bc0(unsigned char*, int);
+extern "C" int GetLearnedSpellBit_02083bc0(unsigned char*, int);
 extern "C" int IsSpellAvailableInVocation_0209ac28(char* table, Struct_ov002_021665b0_8* partyMemberBase, int spellId);
 extern "C" Struct_ov002_021665b0_10* FindActionData_02079e2c(char*, int);
 struct Struct_02048448_2;
@@ -228,7 +228,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
                 continue;
             }
             for (int spellId = 0x1a; spellId < 0x1f; spellId++) {
-                if (func_02083bc0((unsigned char*)memberData, spellId) && IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, memberBase, spellId)) {
+                if (GetLearnedSpellBit_02083bc0((unsigned char*)memberData, spellId) && IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, memberBase, spellId)) {
                     if (memberBase->pStatus_130_->currMP_6_ >= 2) {
                         healSpellCounts[memberIndex]++;
                     }
@@ -271,7 +271,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
                     if (currHPs[curerIndex] <= 0) {
                         continue;
                     }
-                    if (!func_02083bc0((unsigned char*)curerData, 0x20)) {
+                    if (!GetLearnedSpellBit_02083bc0((unsigned char*)curerData, 0x20)) {
                         continue;
                     }
                     Struct_ov002_021665b0_8* curer = GetGameObjectByIndex_0200ff94(gameState, curerIndex);
@@ -347,11 +347,11 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
                 casterScore->score_0_ += 5;
             }
             casterScore->score_0_ = casterScore->score_0_ + healSpellCounts[candidateIndex] * 4;
-            if (func_02083bc0((unsigned char*)memberData, 0x1f)) {
+            if (GetLearnedSpellBit_02083bc0((unsigned char*)memberData, 0x1f)) {
                 if (IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, memberBase, 0x1f)) {
                     casterScore->score_0_ += 200;
                 }
-            } else if (func_02083bc0((unsigned char*)memberData, 0x1e)) {
+            } else if (GetLearnedSpellBit_02083bc0((unsigned char*)memberData, 0x1e)) {
                 if (IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, memberBase, 0x1e)) {
                     casterScore->score_0_ += 100;
                 }
@@ -421,7 +421,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
         for (healSpellIndex = 0, healSpellId = 0x1a; healSpellIndex < 5; healSpellIndex++, healSpellId++) {
             menu->spellHeals_1c96_[healSpellIndex].amount_0_ = 0;
             menu->spellHeals_1c96_[healSpellIndex].actionId_2_ = 0;
-            if (!func_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)casterBase)), healSpellId)) {
+            if (!GetLearnedSpellBit_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)casterBase)), healSpellId)) {
                 continue;
             }
             if (!IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, casterBase, healSpellId)) {
@@ -474,7 +474,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
                     cureCasterRank++;
                     continue;
                 }
-                if (func_02083bc0((unsigned char*)cureCasterData, 0x20)) {
+                if (GetLearnedSpellBit_02083bc0((unsigned char*)cureCasterData, 0x20)) {
                     if (!IsSpellAvailableInVocation_0209ac28((char*)menu + SPELLS_021665b0, cureCasterBase, 0x20)) {
                         cureCasterRank++;
                         continue;
@@ -551,7 +551,7 @@ extern "C" ARM void UpdateHealAll_ov002_021665b0(Struct_ov002_021665b0_2* menu) 
             return;
         }
         Struct_ov002_021665b0_8* activeCasterBase = (Struct_ov002_021665b0_8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, casterIndex);
-        if (func_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)activeCasterBase)), 0x1e) && menu->spellHeals_1c96_[4].actionId_2_ > 0) {
+        if (GetLearnedSpellBit_02083bc0((unsigned char*)(func_02053c6c((unsigned char*)activeCasterBase)), 0x1e) && menu->spellHeals_1c96_[4].actionId_2_ > 0) {
             request.actionId_0_ = 0x22;
             if (func_02048448((Struct_02048448_2*)activeCasterBase, (unsigned short)FindActionData_02079e2c((char*)actionTables, (short)0x22)->mpCost_8_0_)) {
                 healAmount = menu->spellHeals_1c96_[0].amount_0_;

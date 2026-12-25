@@ -8,7 +8,7 @@ extern "C" {
     void func_020c8368(void);
     void func_020c36ec(void);
     void func_020c36f0(void);
-    void func_020ce270(void);
+    void InitializePowerControl_020ce270(void);
     void InitializeClock_020cf020(void);
     void _Z20Initialize64BitTimerv(void);
     void _Z25InitializeActiveAlarmListv(void);
@@ -18,7 +18,7 @@ extern "C" {
     void _Z19SetInterruptHandlerjPKv(unsigned int arg0, const void* arg1);
     void _Z24EnableSpecificInterruptsj(unsigned int arg0);
     int SetVBlankInterruptEnabled_020c3864(int isEnabled);
-    void func_02012d18(AllocatorUnion* arg0);
+    void InitializeAllocatorFromFreeMemory_02012d18(AllocatorUnion* allocator);
     void _Z23InitializeROMFilesystemi(int arg0);
     void _Z23ChangeROMLoadDMAChannelj(int arg0);
     void func_020758a8(void);
@@ -37,7 +37,7 @@ extern "C" ARM void InitSystem_02012c34(void) {
     func_020c36ec();
     data_020f2270 = 0;
     func_020c36f0();
-    func_020ce270();
+    InitializePowerControl_020ce270();
     InitializeClock_020cf020();
     _Z20Initialize64BitTimerv();
     _Z25InitializeActiveAlarmListv();
@@ -51,7 +51,7 @@ extern "C" ARM void InitSystem_02012c34(void) {
     *interruptMasterEnable;
     *interruptMasterEnable = 1;
     SetVBlankInterruptEnabled_020c3864(1);
-    func_02012d18(&gMainHeap_02114e20);
+    InitializeAllocatorFromFreeMemory_02012d18(&gMainHeap_02114e20);
     _Z24EnableSpecificInterruptsj(0x40000);
     _Z23InitializeROMFilesystemi(2);
     _Z23ChangeROMLoadDMAChannelj(2);

@@ -108,7 +108,7 @@ extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, sh
 extern "C" void func_ov012_0218bba0(Struct_ov012_02189314* arg0, int arg1, int arg2);
 extern "C" int HasBannedWord_ov012_02184d80(void* arg0, const char* arg1);
 extern "C" void SetTextWindowVisible_0205def8(void* windowManager, int isVisible, int windowId);
-extern "C" void func_ov012_02189d18(Struct_ov012_02189314* arg0);
+extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02189314* arg0);
 extern "C" Struct_ov012_02189314_3* GetMessageWindow_020421a0();
 extern "C" void StartMessage_0204500c(Struct_ov012_02189314_3* window, const char* text, int arg2);
 
@@ -334,7 +334,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
     {
         arg0->unknown_1341_ = 1;
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-        func_ov012_02189d18(arg0);
+        OpenProfileSettingsWindow_ov012_0218943c(arg0);
         arg0->unknown_1368_ = 1;
         arg0->unknown_1340_ = 1;
         return;

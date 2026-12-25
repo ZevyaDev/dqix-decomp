@@ -18,7 +18,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" void func_ov023_021f8944(struct Struct_ov004_0215f6f4* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetMenuWindowPalette_ov023_021f8944(struct Struct_ov004_0215f6f4* window, int menu, int palette, int isRedrawNeeded);
 
 // USA: func_ov011_0218735c
 extern "C" ARM int func_ov011_0218735c(struct ScriptValue_ov011_02184c30* arg0) {
@@ -29,6 +29,6 @@ extern "C" ARM int func_ov011_0218735c(struct ScriptValue_ov011_02184c30* arg0) 
     struct Struct_ov004_0215f6f4* var4 = FindMenuObjectById_ov023_021f6880(var3, var0);
     if (!var4) return 0;
     if (func_ov024_021f6f10(var4) != 6) return 0;
-    func_ov023_021f8944(var4, (int)(long)var2, var1, 1);
+    SetMenuWindowPalette_ov023_021f8944(var4, (int)(long)var2, var1, 1);
     return 1;
 }

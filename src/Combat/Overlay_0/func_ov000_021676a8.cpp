@@ -22,7 +22,7 @@ extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);
 extern "C" void SetCombatantCell_02049390(unsigned char* combatant, unsigned char cell);
 extern "C" void SetCombatantCellPosition_02049bd4(unsigned char* combatant, int* cellPosition);
-extern "C" void func_02049c60(unsigned char* arg0, int* arg1);
+extern "C" void SetCombatantCellFacing_02049c60(unsigned char* combatant, int* rotation);
 
 struct Struct_ov000_021830c0 { unsigned int components_0_[3]; };
 extern unsigned char gPartyFormationCellTable_ov000_02183108[][4];
@@ -58,7 +58,7 @@ extern "C" ARM void PlacePartyInFormation_ov000_021676a8(Struct_ov000_021676a8_2
             position.components_0_[2] = cellPosition.z_4_;
             SetCombatantCell_02049390((unsigned char*)combatant, (unsigned char)(cell & 0xff));
             SetCombatantCellPosition_02049bd4((unsigned char*)combatant, (int*)&position);
-            func_02049c60((unsigned char*)combatant, (int*)&facingRotation);
+            SetCombatantCellFacing_02049c60((unsigned char*)combatant, (int*)&facingRotation);
         }
     }
 }

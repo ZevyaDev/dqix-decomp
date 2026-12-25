@@ -118,7 +118,7 @@ bool func_ov014_02187074(Struct_ov014_02186bc8* arg0);
 void func_ov014_021872dc(Struct_ov014_02186bc8* arg0, int arg1);
 bool func_ov014_02186f10(Struct_ov014_02186bc8* arg0);
 void func_ov014_02184dcc(Struct_ov014_02186bc8* arg0);
-void func_ov014_02184d08(Struct_ov014_02186bc8* arg0);
+void SwitchMonsterPageToEmblem_ov014_02184d08(Struct_ov014_02186bc8* monsterPage);
 }
 
 static inline Struct_020a95a4_5* inline_ov014_02188010(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1)
@@ -205,7 +205,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
             defeatedMonsterList->pCursorTextId_d0_ = NULL;
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)defeatedMonsterList->pMenuLayout_c0_, 4);
             CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)defeatedMonsterList->pMenuLayout_c0_, 3);
-            func_ov014_02184d08(defeatedMonsterList);
+            SwitchMonsterPageToEmblem_ov014_02184d08(defeatedMonsterList);
         }
     }
 }

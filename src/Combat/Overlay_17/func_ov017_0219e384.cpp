@@ -374,7 +374,7 @@ extern "C" void PlaceStarflightOnZoneEntry_020acecc(void* gameResources, int zon
 extern "C" int func_ov017_021a01f4(void* arg0, int arg1, int arg2, void* arg3, int* arg4);
 extern "C" void StartZoneEntryEvent_ov017_0219fc88(void* task, int eventId);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
-extern "C" void func_ov017_02196c08(unsigned char*);
+extern "C" void ResetBattleRequest_ov017_02196c08(unsigned char*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(struct Struct_ov017_0219e384_7* request, int monsterIndex);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, struct Struct_ov017_0219e384_7* request);
@@ -404,7 +404,7 @@ extern "C" void SetFollowCameraZoomAllowed_020a2cbc(FollowCamera_020a2cbc*, int)
 extern "C" void ApplyEventFlagsToMap_020ae53c(int isSendAllowed);
 extern "C" void func_020a8740(void);
 extern "C" void InvalidatePartyMapIcons_02026b7c(unsigned char*);
-extern "C" void func_ov017_021a3338(void* arg0);
+extern "C" void SnapFieldMonstersToGround_ov017_021a3338(void* arg0);
 extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsigned char arrivalKind, int isBattleManagerKept);
 extern "C" void SendDayTimer_ov017_021cdaa0(void);
 extern "C" void EnablePlayerControl_020397c0(void* object);
@@ -882,7 +882,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			if (func_0201b5d8(zone->currentZoneID_) == 0) {
 			void* battleManager = *(void**)(gameResources + Enum_ov017_0219e384_14104);
 			ResetBattleManager_ov017_021b6f18(battleManager);
-			func_ov017_02196c08((unsigned char*)&var17.battleRequest_6c_);
+			ResetBattleRequest_ov017_02196c08((unsigned char*)&var17.battleRequest_6c_);
 			var17.battleRequest_6c_.unknown_0_ = 1;
 			var17.battleRequest_6c_.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(gameState);
 			var17.battleRequest_6c_.battleId_4_ = zoneEntry->scriptedBattleId_28_ + 5 + 0x8000;
@@ -971,7 +971,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		ApplyEventFlagsToMap_020ae53c(1);
 		func_020a8740();
 		InvalidatePartyMapIcons_02026b7c((unsigned char*)(*(void**)(gameResources + Enum_ov017_0219e384_14032)));
-		func_ov017_021a3338(gameResources);
+		SnapFieldMonstersToGround_ov017_021a3338(gameResources);
 		if ((zoneEntry->loadFlags_6e_ & 8) != 0) {
 			task->state_8_ = 9;
 			return;
@@ -1070,7 +1070,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			struct Struct_ov017_0219e384_3* member;
 			ResetBattleManager_ov017_021b6f18(*(void**)(gameResources + Enum_ov017_0219e384_14104));
 			member = (struct Struct_ov017_0219e384_3*)var84->GetPartyMemberByIndex(0);
-			func_ov017_02196c08((unsigned char*)&var18.battleRequest_24_);
+			ResetBattleRequest_ov017_02196c08((unsigned char*)&var18.battleRequest_24_);
 			var18.battleRequest_24_.unknown_0_ = 1;
 			var18.battleRequest_24_.protagonistObjectIndex_1_ = 0;
 			var18.battleRequest_24_.battleId_4_ = member->battleId_1b2_;
@@ -1131,7 +1131,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 						}
 						if (monsterIndex >= 0) {
 							ResetBattleManager_ov017_021b6f18(*(void**)(gameResources + Enum_ov017_0219e384_14104));
-							func_ov017_02196c08((unsigned char*)&var18.monsterBattleRequest_c_);
+							ResetBattleRequest_ov017_02196c08((unsigned char*)&var18.monsterBattleRequest_c_);
 							var18.monsterBattleRequest_c_.unknown_0_ = 1;
 							var18.monsterBattleRequest_c_.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(gameState);
 							var18.monsterBattleRequest_c_.battleId_4_ = battleId;

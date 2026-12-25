@@ -27,7 +27,7 @@ extern "C" void func_ov000_02153d78(Random*, short, short*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int CollectEnemyGroupCombatantIndices_ov000_02153e78(Random*, short*, int, int, int);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(Random*, short*, int, int);
-extern "C" signed char func_ov000_0215fbe0(Random*, int);
+extern "C" signed char GetTargetPickCount_ov000_0215fbe0(Random*, int);
 extern short gInitialPickedTargetIndices_ov000_02182af4[8];
 
 // USA: CollectEnemyActionTargets_ov000_02154a04
@@ -72,7 +72,7 @@ extern "C" ARM int CollectEnemyActionTargets_ov000_02154a04(Random* battle, int 
     unsigned short* destination = (unsigned short*)picks;
     do { *destination = *source++; destination++; } while (--remaining);
     short* pickList = picks;
-    int pickCount = func_ov000_0215fbe0(battle, (signed char)action->pickMode_1d_6_);
+    int pickCount = GetTargetPickCount_ov000_0215fbe0(battle, (signed char)action->pickMode_1d_6_);
     if (pickCount > 0) {
         for (int i = 0; i < pickCount; i++) pickList[i] = targetIndices[NextRandomMax(battle, count)];
         memset(targetIndices, 0, count * 2);

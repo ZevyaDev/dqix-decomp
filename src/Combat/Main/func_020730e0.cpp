@@ -27,7 +27,7 @@ extern "C" int func_020de2a4(struct Struct_020730e0_2* arg0, int arg1, int arg2)
 
 extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
 extern "C" void func_02099d34(void* arg0, int arg1, int arg2, int arg3);
-extern "C" void func_02099e18(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void ApplyCharacterModelColors_02099e18(void* model, int skinColor, int hairColor, int eyeColor);
 
 struct Struct_020730e0_3 {
     unsigned char gender_0_0_ : 1;
@@ -106,7 +106,7 @@ extern "C" ARM void ApplyPartyMemberPartColors_020730e0(int memberIndex, int par
             break;
         case 2:
             partModel = partObject->obj3D_.pModel_;
-            func_02099e18(partModel, appearance->unknown_14_.skinColor_0_1_, appearance->unknown_15_.hairColor_0_0_, appearance->unknown_14_.eyeColor_0_4_);
+            ApplyCharacterModelColors_02099e18(partModel, appearance->unknown_14_.skinColor_0_1_, appearance->unknown_15_.hairColor_0_0_, appearance->unknown_14_.eyeColor_0_4_);
             break;
         default:
             break;

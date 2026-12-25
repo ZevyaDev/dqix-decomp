@@ -21,19 +21,19 @@ extern "C" {
     void func_020c9be0(void);
 }
 
-// USA: func_02012d18
-extern "C" ARM void func_02012d18(AllocatorUnion* arg0) {
-    int var0 = GetFreeMemoryStart_020c8534(0);
-    int var1 = GetFreeMemoryEnd_020c8520(0);
-    unsigned int var2 = (var0 + 0xf) & ~0xf;
-    unsigned int var3 = var1 & ~0xf;
-    unsigned int var4 = var3 - var2;
+// USA: InitializeAllocatorFromFreeMemory_02012d18
+extern "C" ARM void InitializeAllocatorFromFreeMemory_02012d18(AllocatorUnion* allocator) {
+    int freeStart = GetFreeMemoryStart_020c8534(0);
+    int freeEnd = GetFreeMemoryEnd_020c8520(0);
+    unsigned int alignedStart = (freeStart + 0xf) & ~0xf;
+    unsigned int alignedEnd = freeEnd & ~0xf;
+    unsigned int size = alignedEnd - alignedStart;
 
-    void* var5 = AllocateFromFreeMemoryStart_020c86fc(0, var4, 0x10);
-    HPXEAllocator* var6 = HPXEAllocator::CreateAtLocation(var5, var4, 0);
-    arg0->InitializeTypeB(var6, 4);
+    void* memory = AllocateFromFreeMemoryStart_020c86fc(0, size, 0x10);
+    HPXEAllocator* heapAllocator = HPXEAllocator::CreateAtLocation(memory, size, 0);
+    allocator->InitializeTypeB(heapAllocator, 4);
 
-    if (var4 < Enum_02012d18_1233140) {
+    if (size < Enum_02012d18_1233140) {
         func_020c9be0();
     }
 }

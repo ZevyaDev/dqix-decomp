@@ -163,7 +163,7 @@ extern "C" void func_ov000_0216d2d0(void*);
 extern "C" void InitBattleUI_ov000_021723a8(void*, void*);
 extern "C" void func_ov000_02168230(char*);
 extern "C" void InitEnemy_02048614(unsigned char*);
-extern "C" void func_ov000_02163b60(void*);
+extern "C" void ClearBossObjectIndices_ov000_02163b60(void*);
 extern "C" void func_ov000_02163454(void*);
 
 // USA: InitBattleScene_ov000_02160140
@@ -240,7 +240,7 @@ extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* batt
     battleScene->treasureMapType_6e2a_ = 1;
     battleScene->treasureMapLegacyBossID_6e2b_ = 0;
     battleScene->isTreasureMapLegacy_6e2c_ = 0;
-    func_ov000_02163b60(battleScene);
+    ClearBossObjectIndices_ov000_02163b60(battleScene);
     battleScene->isMapBossBattle_6e38_ = 0;
     battleScene->randomStateHi_6e3c_ = 0;
     battleScene->randomStateLo_6e40_ = 0;

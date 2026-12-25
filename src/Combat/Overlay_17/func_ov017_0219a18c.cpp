@@ -10,9 +10,9 @@ extern "C" int func_02039750(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetCurrentGestureId_02053604(signed char* gameObject);
 
-struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int unknown_14_; unsigned char unknown_18_[0x20 - 0x18]; };
-extern "C" void func_ov017_02199684(Struct_ov017_02199684* arg0, int arg1, int arg2);
-extern "C" void func_ov017_021996bc(Struct_ov017_02199684* arg0, int arg1);
+struct Struct_ov017_02199684 { unsigned char unknown_0_[0x14]; int indexBuffer_14_; unsigned char unknown_18_[0x20 - 0x18]; };
+extern "C" void AllocateBGLayerStagingMemory_ov017_02199684(Struct_ov017_02199684* bgLayers, int layerCount, int size);
+extern "C" void FreeBGLayerStagingMemory_ov017_021996bc(Struct_ov017_02199684* bgLayers, int layerCount);
 
 struct TextWindowManager_0205d1e0;
 struct TextWindowManager_0205d228;
@@ -62,7 +62,7 @@ extern "C" ARM void func_ov017_0219a18c(unsigned char* arg0) {
         return;
     }
 
-    func_ov017_02199684((Struct_ov017_02199684*)(arg0 + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2, 0x800);
+    AllocateBGLayerStagingMemory_ov017_02199684((Struct_ov017_02199684*)(arg0 + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2, 0x800);
     ClearTextWindowManagerBGScreenData_0205d1e0(*(TextWindowManager_0205d1e0**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248));
     DrawTextWindows_0205d228(*(TextWindowManager_0205d228**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248));
     FillBGUnderTextWindows_0205da88(*(void**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248), 1, 2, 1);
@@ -105,5 +105,5 @@ extern "C" ARM void func_ov017_0219a18c(unsigned char* arg0) {
     if (TestFlags04((GameResources*)arg0, 0x10000) == 0) {
         CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(*(TextWindowManager_0205d2bc**)(arg0 + 0x3000 + Enum_ov017_0219a18c_3248));
     }
-    func_ov017_021996bc((Struct_ov017_02199684*)(arg0 + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2);
+    FreeBGLayerStagingMemory_ov017_021996bc((Struct_ov017_02199684*)(arg0 + Enum_ov017_0219a18c_180 + Enum_ov017_0219a18c_15360), 2);
 }

@@ -29,7 +29,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int func_020420e8(char*, int);
 extern "C" int AppendYOffsetTag_02041b00(char*, int);
 extern "C" void __clear(void*, int);
-extern "C" Struct_ov023_021d9290_3* func_ov023_021d994c(Struct_ov023_021d9290_2*, int);
+extern "C" Struct_ov023_021d9290_3* FindMemberRecord_ov023_021d994c(Struct_ov023_021d9290_2*, int);
 extern "C" int AppendText_02042058(char*, const char*);
 extern "C" void ClearMessageParams_02046380(int);
 extern "C" void SetMessageString_02046574(int, int, void*);
@@ -56,7 +56,7 @@ extern "C" ARM void BuildExperienceEarnedText_ov023_021d9290(Struct_ov023_021d92
 
     for (int i = 0; i < partyOrderCount; i++) {
         if (resultPanel->experienceGains_dc_[i] != 0 && rowCount != 0) {
-            Struct_ov023_021d9290_3* memberRecord = func_ov023_021d994c(resultPanel, partyOrder[i]);
+            Struct_ov023_021d9290_3* memberRecord = FindMemberRecord_ov023_021d994c(resultPanel, partyOrder[i]);
             if (memberRecord != NULL) {
                 char rowText[0x100];
                 __clear(rowText, 0x100);
@@ -124,7 +124,7 @@ extern "C" int AppendXPositionTag_02041a28(char*, int);
 extern "C" int AppendYOffsetTag_02041b00(char*, int);
 extern "C" int func_02041fac(char*, int, int);
 extern "C" void __clear(void*, int);
-extern "C" void* func_ov023_021d994c(void*, int);
+extern "C" void* FindMemberRecord_ov023_021d994c(void*, int);
 extern "C" int AppendText_02042058(char*, const char*);
 extern "C" void ClearMessageParams_02046380(int);
 extern "C" ARM void InitPartyMemberNoun_020e4bf4(void*, int);
@@ -170,7 +170,7 @@ extern "C" ARM void BuildExperienceEarnedText_ov023_021d9290(char* resultPanel, 
     for (i = 0; i < partyOrderCount; i++) {
         if (var0->experienceGains_dc_[i] != 0 && rowCount != 0) {
             int memberIndex = partyOrder[i];
-            Struct_ov023_021d9290_3* memberRecord = (Struct_ov023_021d9290_3*)func_ov023_021d994c(resultPanel, memberIndex);
+            Struct_ov023_021d9290_3* memberRecord = (Struct_ov023_021d9290_3*)FindMemberRecord_ov023_021d994c(resultPanel, memberIndex);
             if (memberRecord != NULL) {
                 char rowText[0x100];
                 char var16[0x100];

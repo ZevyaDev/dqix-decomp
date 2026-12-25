@@ -8,7 +8,7 @@ extern "C" void func_020de968(int arg0, void* arg1);
 #else
 extern char gItemNameFileName_020f296c;
 extern char gItemNamePath_020f297e;
-extern "C" void func_020e54bc(int, void*, int, int, unsigned char, int);
+extern "C" void GetNounFromNAT_020e54bc(int, void*, int, int, unsigned char, int);
 #endif
 
 // JPN: func_020de968
@@ -28,6 +28,6 @@ extern "C" ARM void func_020dcf7c(int arg0, void* arg1) {
 #else
     if (arg0 <= 0) return;
     if (arg1 == NULL) return;
-    func_020e54bc((int)arg1, &gItemNameFileName_020f296c, arg0, 0, 1, (int)&gItemNamePath_020f297e);
+    GetNounFromNAT_020e54bc((int)arg1, &gItemNameFileName_020f296c, arg0, 0, 1, (int)&gItemNamePath_020f297e);
 #endif
 }

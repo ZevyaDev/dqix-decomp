@@ -53,7 +53,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
     }
     char filePath[80];
     unsigned int unpackedSize;
-    func_02014d18(modelRecord->fileName_4_, data_020ef1e8, filePath);
+    BuildArchiveFilePath_02014d18(modelRecord->fileName_4_, data_020ef1e8, filePath);
     const void* packedFile = GetFileFromNARCInMemory(filePath);
     if (packedFile) {
         modelSlot->pModel_4_ = static_cast<Model3D*>(allocator->Allocate(sizeof(Model3D)));
@@ -108,7 +108,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
         Struct_02014d80_5* animationFile = animationFileTable.entries_0_;
         while (animationFile->flag_0_) {
             if (animationFile->flag_0_ & modelRecord->flags_2_) {
-                func_02014d18(modelRecord->fileName_4_, animationFile->extension_4_, filePath);
+                BuildArchiveFilePath_02014d18(modelRecord->fileName_4_, animationFile->extension_4_, filePath);
                 packedFile = GetFileFromNARCInMemory(filePath);
                 if (packedFile) {
                     Animation3D* animation = static_cast<Animation3D*>(allocator->Allocate(sizeof(Animation3D)));

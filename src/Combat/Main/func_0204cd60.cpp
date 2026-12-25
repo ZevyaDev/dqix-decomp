@@ -54,7 +54,7 @@ extern "C" void func_0204ea5c(Struct_0204cd60* arg0);
 extern "C" void DrawTextWindowFrame_0204ecb4(Struct_0204cd60* textWindow, int tileX, int tileY, int width, int height, signed char* margins);
 extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern "C" void DrawTextWindowHorizontalLine_0204f3bc(Struct_0204cd60* textWindow, int y);
-extern "C" void func_0204df9c(Struct_0204cd60* arg0, Struct_0204cd60_2* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void DrawTextWindowGlyph_0204df9c(Struct_0204cd60* textWindow, Struct_0204cd60_2* glyph, int x, int y, int color, int fontSize);
 extern "C" void func_0204fae8(Struct_0204cd60* arg0);
 extern "C" void DrawTextWindowCursorMark_0204fa0c(Struct_0204cd60* textWindow, short x, short y);
 
@@ -414,13 +414,13 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
             var12 = var63 & 0xff;
             var10 = GetFontGlyph_020425b4(var63, arg3);
             var4 += GetFontKerning_020425e4(var11, var12, arg3);
-            func_0204df9c(arg0, var10, var4, var5, var38, arg3);
+            DrawTextWindowGlyph_0204df9c(arg0, var10, var4, var5, var38, arg3);
             var11 = var12;
             var50 = (unsigned char)(var10->unknown_4_ + 1);
             var52 += var10->unknown_5_0_;
         } else {
             if (var51 != ' ') {
-                func_0204df9c(arg0, GetFontGlyph_020425b4(0, arg3), var4, var5, var38, arg3);
+                DrawTextWindowGlyph_0204df9c(arg0, GetFontGlyph_020425b4(0, arg3), var4, var5, var38, arg3);
             }
             var52++;
         }

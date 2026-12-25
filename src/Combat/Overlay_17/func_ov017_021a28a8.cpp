@@ -43,7 +43,7 @@ extern char gFieldMonsterFileNameFormat_ov017_021d7680[];
 extern char gCCHRExtension_ov017_021d7689[];
 
 // USA: LoadZoneMonsterModelTemplates_ov017_021a28a8
-// JPN: func_ov017_021a3338
+// JPN: SnapFieldMonstersToGround_ov017_021a3338
 extern "C" ARM void LoadZoneMonsterModelTemplates_ov017_021a28a8(Struct_ov017_021a28a8_4* gameResources) {
     GameState* gameState = GameState::GetInstance();
     SafeAllocator* allocator = &gameResources->monsterModelAllocator_113c_;

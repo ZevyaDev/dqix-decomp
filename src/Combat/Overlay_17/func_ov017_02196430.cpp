@@ -142,7 +142,7 @@ struct BattleJoinRecord_0207d7f4;
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c();
 extern "C" Struct_ov017_02196430_6* FindBattleJoinRecord_0207d9bc(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
-extern "C" void func_ov017_02196c08(unsigned char* arg0);
+extern "C" void ResetBattleRequest_ov017_02196c08(unsigned char* request);
 extern "C" void SetTreasureMapBossFlags_ov017_021b6e70(Struct_ov017_02196430_5* request, int monsterIndex);
 extern "C" int RollSurpriseSide_ov017_021970a0(int surpriseSide);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, Struct_ov017_02196430_5* request);
@@ -368,7 +368,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
     }
     if (isBattleStarting) {
         ResetBattleManager_ov017_021b6f18(resourcesView->pBattleManager_3718_);
-        func_ov017_02196c08((unsigned char*)&request);
+        ResetBattleRequest_ov017_02196c08((unsigned char*)&request);
         request.unknown_0_ = 1;
         if (isShipEncounter) {
             request.isShipEncounter_e_ = 1;
