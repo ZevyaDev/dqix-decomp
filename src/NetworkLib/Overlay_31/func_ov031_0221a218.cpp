@@ -22,8 +22,8 @@ struct Struct_ov031_0221a218_2 {
 
 struct Struct_ov031_0224e688 {
     int unknown_0_;
-    long long unknown_8_;
-    long long unknown_10_;
+    long long unknown_4_;
+    long long unknown_c_;
 };
 
 extern char gHTTPDateTemplate_ov031_0224a224[];
@@ -104,8 +104,8 @@ extern "C" ARM int func_ov031_0221a218(const char* arg0) {
     if (var4 == -1) {
         goto fail;
     }
-    data_ov031_0224e688.unknown_10_ = var3 - var4;
-    data_ov031_0224e688.unknown_8_ = var3;
+    data_ov031_0224e688.unknown_c_ = var3 - var4;
+    data_ov031_0224e688.unknown_4_ = var3;
     data_ov031_0224e688.unknown_0_ = 1;
     return 1;
 fail:
