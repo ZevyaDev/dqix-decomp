@@ -11,15 +11,15 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02185418 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    ScriptValue_ov011_02184c30 unknown_10_;
-    ScriptValue_ov011_02184c30 unknown_18_;
-    ScriptValue_ov011_02184c30 unknown_20_;
-    ScriptValue_ov011_02184c30 unknown_28_;
-    ScriptValue_ov011_02184c30 unknown_30_;
-    ScriptValue_ov011_02184c30 unknown_38_;
-    ScriptValue_ov011_02184c30 unknown_40_;
+    ScriptValue_ov011_02184c30 windowId_0_;
+    ScriptValue_ov011_02184c30 characterDataOffset_8_;
+    ScriptValue_ov011_02184c30 x_10_;
+    ScriptValue_ov011_02184c30 y_18_;
+    ScriptValue_ov011_02184c30 width_20_;
+    ScriptValue_ov011_02184c30 height_28_;
+    ScriptValue_ov011_02184c30 palette_30_;
+    ScriptValue_ov011_02184c30 isTransparent_38_;
+    ScriptValue_ov011_02184c30 isFrameless_40_;
 };
 
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
@@ -35,15 +35,15 @@ extern "C" ARM void RequestMenuGridRefresh_ov011_02184ad8(struct Menu_ov004_0216
 // USA: func_ov011_02185418
 extern "C" ARM int func_ov011_02185418(struct Struct_ov011_02185418* arg0) {
     int var0;
-    int var1 = func_ov011_02184c30(&arg0->unknown_0_);
-    var0 = func_ov011_02184c30(&arg0->unknown_8_);
-    short var2 = (short)func_ov011_02184c30(&arg0->unknown_10_);
-    short var3 = (short)func_ov011_02184c30(&arg0->unknown_18_);
-    short var4 = (short)func_ov011_02184c30(&arg0->unknown_20_);
-    short var5 = (short)func_ov011_02184c30(&arg0->unknown_28_);
-    unsigned char var6 = (unsigned char)func_ov011_02184c30(&arg0->unknown_30_);
-    unsigned char var7 = (unsigned char)func_ov011_02184c30(&arg0->unknown_38_);
-    int var8 = func_ov011_02184c30(&arg0->unknown_40_) != 0;
+    int var1 = func_ov011_02184c30(&arg0->windowId_0_);
+    var0 = func_ov011_02184c30(&arg0->characterDataOffset_8_);
+    short var2 = (short)func_ov011_02184c30(&arg0->x_10_);
+    short var3 = (short)func_ov011_02184c30(&arg0->y_18_);
+    short var4 = (short)func_ov011_02184c30(&arg0->width_20_);
+    short var5 = (short)func_ov011_02184c30(&arg0->height_28_);
+    unsigned char var6 = (unsigned char)func_ov011_02184c30(&arg0->palette_30_);
+    unsigned char var7 = (unsigned char)func_ov011_02184c30(&arg0->isTransparent_38_);
+    int var8 = func_ov011_02184c30(&arg0->isFrameless_40_) != 0;
 
     void* var9 = GetCurrentMenu_ov017_021b2164();
     void* var10 = GetMenuObjectList_ov011_021849c8(var9);

@@ -19,12 +19,12 @@ struct Struct_02108cec {
 extern struct Struct_02108cec gNPCPlacementParseState_02108cec;
 
 struct Struct_0206c4e8_2 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    struct Struct_0206c4e8_2* unknown_14_;
+    int scriptKey_0_;
+    int maxX_4_;
+    int maxZ_8_;
+    int minX_c_;
+    int minZ_10_;
+    struct Struct_0206c4e8_2* pNext_14_;
 };
 
 struct Struct_0206c4e8 {
@@ -55,12 +55,12 @@ extern "C" ARM int func_0206c4e8(void* arg0) {
     }
 
     var1 = (struct Struct_0206c4e8_2*)((SafeAllocator*)gNPCPlacementParseState_02108cec.pAllocator_14_)->Allocate(0x18);
-    var1->unknown_4_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
-    var1->unknown_8_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
-    var1->unknown_c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
-    var1->unknown_10_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x20)))->ToFloat());
-    var1->unknown_0_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
-    var1->unknown_14_ = 0;
+    var1->maxX_4_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
+    var1->maxZ_8_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+    var1->minX_c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
+    var1->minZ_10_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x20)))->ToFloat());
+    var1->scriptKey_0_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
+    var1->pNext_14_ = 0;
 
     if (var0->unknown_40_ == 0) {
         var0->unknown_40_ = var1;
@@ -68,10 +68,10 @@ extern "C" ARM int func_0206c4e8(void* arg0) {
     }
     {
         struct Struct_0206c4e8_2* var3 = var0->unknown_40_;
-        while (var3->unknown_14_ != 0) {
-            var3 = var3->unknown_14_;
+        while (var3->pNext_14_ != 0) {
+            var3 = var3->pNext_14_;
         }
-        var3->unknown_14_ = var1;
+        var3->pNext_14_ = var1;
     }
     return 1;
 }

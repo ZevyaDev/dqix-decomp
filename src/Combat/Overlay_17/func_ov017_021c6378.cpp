@@ -37,13 +37,13 @@ struct Struct_ov017_021c6378_5 {
 };
 
 struct Struct_ov017_021c6378_6 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_[3];
+    unsigned short fieldMonsterId_0_;
+    unsigned short monsterIds_2_[3];
     unsigned char unknown_8_[3];
-    Struct_ov017_021c6378_3 unknown_b_;
-    Struct_ov017_021c6378_3 unknown_c_;
-    Struct_ov017_021c6378_3 unknown_d_;
-    unsigned char unknown_e_;
+    Struct_ov017_021c6378_3 enemyCounts_b_;
+    Struct_ov017_021c6378_3 enemyCounts_c_;
+    Struct_ov017_021c6378_3 enemyCounts_d_;
+    unsigned char monsterKindCount_e_;
     unsigned char unknown_f_;
 };
 
@@ -60,21 +60,21 @@ extern "C" ARM void func_ov017_021c6378(char* arg0) {
     var1.unknown_0_ = 0x40;
     Struct_ov017_021c6378_6* var2 = &var1.unknown_4_;
     memset(var2, 0, sizeof(Struct_ov017_021c6378_6));
-    var2->unknown_0_ = (*(Struct_ov017_021c6378_2**)(arg0 + 0x8e18))->unknown_8_;
+    var2->fieldMonsterId_0_ = (*(Struct_ov017_021c6378_2**)(arg0 + 0x8e18))->unknown_8_;
     Struct_ov017_021c6378_5* var3 = (Struct_ov017_021c6378_5*)(arg0 + 0x1b0 + 0x8000);
-    var2->unknown_e_ = var3->unknown_1_6_;
+    var2->monsterKindCount_e_ = var3->unknown_1_6_;
     for (int var4 = 0; var4 < var3->unknown_1_4_; var4++) {
-        var2->unknown_2_[var4] = var3->unknown_4_[var4].unknown_0_;
+        var2->monsterIds_2_[var4] = var3->unknown_4_[var4].unknown_0_;
         var2->unknown_8_[var4] = var3->unknown_4_[var4].unknown_b_;
         if (var4 == 0) {
-            var2->unknown_b_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
-            var2->unknown_b_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
+            var2->enemyCounts_b_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
+            var2->enemyCounts_b_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
         } else if (var4 == 1) {
-            var2->unknown_c_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
-            var2->unknown_c_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
+            var2->enemyCounts_c_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
+            var2->enemyCounts_c_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
         } else if (var4 == 2) {
-            var2->unknown_d_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
-            var2->unknown_d_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
+            var2->enemyCounts_d_.unknown_0_0_ = var3->unknown_4_[var4].unknown_a_.unknown_0_0_;
+            var2->enemyCounts_d_.unknown_0_4_ = var3->unknown_4_[var4].unknown_a_.unknown_0_4_;
         }
     }
     QueueOutgoingPacket_0205e330(var0, &var1, 0);

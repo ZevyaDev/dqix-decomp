@@ -13,15 +13,15 @@ struct Struct_ov001_0216297c {
 
 struct Struct_ov001_02165cb8 {
     char unknown_0_[0x98];
-    volatile unsigned short unknown_98_;
-    volatile unsigned short unknown_9a_;
-    volatile unsigned short unknown_9c_;
-    volatile unsigned short unknown_9e_;
+    volatile unsigned short savedMainBG0Control_98_;
+    volatile unsigned short savedMainBG1Control_9a_;
+    volatile unsigned short savedMainBG2Control_9c_;
+    volatile unsigned short savedMainBG3Control_9e_;
     char unknown_a0_[8];
-    volatile unsigned short unknown_a8_;
-    volatile unsigned short unknown_aa_;
-    volatile unsigned short unknown_ac_;
-    volatile unsigned short unknown_ae_;
+    volatile unsigned short savedSubBG0Control_a8_;
+    volatile unsigned short savedSubBG1Control_aa_;
+    volatile unsigned short savedSubBG2Control_ac_;
+    volatile unsigned short savedSubBG3Control_ae_;
 };
 extern struct Struct_ov001_02165cb8 data_ov001_02165cb8;
 
@@ -47,22 +47,22 @@ extern "C" ARM int func_ov001_0216297c(void* arg0) {
         {
             unsigned short var7 = var1->unknown_0_;
             var3 = var7; var3;
-            var2->unknown_98_ = var7; var3;
+            var2->savedMainBG0Control_98_ = var7; var3;
         }
         {
             unsigned short var8 = var1->unknown_2_;
-            var2->unknown_9a_ = var8;
+            var2->savedMainBG1Control_9a_ = var8;
             var4 = var8; var4;
         }
         {
             unsigned short var9 = var1->unknown_4_;
             var5 = var9; var5;
-            var2->unknown_9c_ = var9; var5;
+            var2->savedMainBG2Control_9c_ = var9; var5;
         }
         {
             unsigned short var10 = var1->unknown_6_;
             var6 = var10;
-            var2->unknown_9e_ = var10;
+            var2->savedMainBG3Control_9e_ = var10;
             var6;
         }
         data_ov001_021658b8.savedMainScreenLayers_4a0_ = (*(volatile unsigned int*)0x04000000 & 0x1f00) >> 8;
@@ -74,23 +74,23 @@ extern "C" ARM int func_ov001_0216297c(void* arg0) {
         {
             unsigned short var17 = var11->unknown_0_;
             var13 = var17;
-            var12->unknown_a8_ = var17;
+            var12->savedSubBG0Control_a8_ = var17;
             var13;
         }
         {
             unsigned short var18 = var11->unknown_2_;
-            var12->unknown_aa_ = var18;
+            var12->savedSubBG1Control_aa_ = var18;
             var14 = var18; var14;
         }
         {
             unsigned short var19 = var11->unknown_4_;
             var15 = var19; var15;
-            var12->unknown_ac_ = var19; var15;
+            var12->savedSubBG2Control_ac_ = var19; var15;
         }
         {
             unsigned short var20 = var11->unknown_6_;
             var16 = var20;
-            var12->unknown_ae_ = var20;
+            var12->savedSubBG3Control_ae_ = var20;
             var16;
         }
         data_ov001_021658b8.savedSubScreenLayers_4b0_ = (*(volatile unsigned int*)0x04001000 & 0x1f00) >> 8;

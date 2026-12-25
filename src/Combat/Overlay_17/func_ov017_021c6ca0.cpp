@@ -23,12 +23,12 @@ struct Struct_ov017_021c6ca0 {
 
 struct Struct_ov017_021c6ca0_2 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    unsigned short unknown_a_;
-    int unknown_c_;
-    int unknown_10_;
+    unsigned short fieldMonsterId_4_;
+    unsigned short memberIndex_6_;
+    unsigned short currHP_8_;
+    unsigned short currMP_a_;
+    int statusFlags_c_;
+    int timedEffectFlags_10_;
 };
 
 // USA: func_ov017_021c6ca0
@@ -44,11 +44,11 @@ extern "C" ARM void func_ov017_021c6ca0(int arg0, Struct_ov017_021c6ca0_2* arg1,
     if (!func_ov017_021b8468(var0)) return;
     if (!GetBattle_ov017_021b8470(var0)) return;
     if (var1->unknown_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
-    if (var1->unknown_8_ != arg1->unknown_4_) return;
-    GameObject* var2 = arg2->GetCombatantByIndex(arg1->unknown_6_);
+    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
+    GameObject* var2 = arg2->GetCombatantByIndex(arg1->memberIndex_6_);
     if (!var2) return;
-    *(unsigned short*)((char*)var2->currentStats_ + 0x0) = arg1->unknown_8_;
-    *(unsigned short*)((char*)var2->currentStats_ + 0x2) = arg1->unknown_a_;
-    *(int*)((char*)var2->currentStats_ + 0x14) = arg1->unknown_c_;
-    *(int*)((char*)var2->currentStats_ + 0x18) = arg1->unknown_10_;
+    *(unsigned short*)((char*)var2->currentStats_ + 0x0) = arg1->currHP_8_;
+    *(unsigned short*)((char*)var2->currentStats_ + 0x2) = arg1->currMP_a_;
+    *(int*)((char*)var2->currentStats_ + 0x14) = arg1->statusFlags_c_;
+    *(int*)((char*)var2->currentStats_ + 0x18) = arg1->timedEffectFlags_10_;
 }

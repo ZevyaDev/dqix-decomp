@@ -10,12 +10,12 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov017_021ca4a8 {
 	char unknown_0_[4];
-	unsigned short unknown_4_;
-	unsigned short unknown_6_;
-	unsigned short unknown_8_;
-	unsigned short unknown_a_;
-	int unknown_c_;
-	int unknown_10_;
+	unsigned short fieldMonsterId_4_;
+	unsigned short combatantIndex_6_;
+	unsigned short currHP_8_;
+	unsigned short currMP_a_;
+	int statusFlags_c_;
+	int timedEffectFlags_10_;
 };
 
 // USA: func_ov017_021ca4a8
@@ -33,10 +33,10 @@ extern "C" ARM void func_ov017_021ca4a8(int arg0, struct Struct_ov017_021ca4a8* 
 	if (*(signed char*)(var1 + 0x2a) == GetProtagonistObjectIndex_020100a8(arg2)) {
 		return;
 	}
-	if (*(unsigned short*)(var1 + 8) != arg1->unknown_4_) {
+	if (*(unsigned short*)(var1 + 8) != arg1->fieldMonsterId_4_) {
 		return;
 	}
-	int var2 = arg1->unknown_6_ - 0xc0;
+	int var2 = arg1->combatantIndex_6_ - 0xc0;
 	if (var2 < 0) {
 		return;
 	}
@@ -44,8 +44,8 @@ extern "C" ARM void func_ov017_021ca4a8(int arg0, struct Struct_ov017_021ca4a8* 
 		return;
 	}
 	unsigned char* var3 = var1 + 0x158 + var2 * 0xa4;
-	*(unsigned short*)(var3 + 0) = arg1->unknown_8_;
-	*(unsigned short*)(var3 + 2) = arg1->unknown_a_;
-	*(int*)(var3 + 0x14) = arg1->unknown_c_;
-	*(int*)(var3 + 0x18) = arg1->unknown_10_;
+	*(unsigned short*)(var3 + 0) = arg1->currHP_8_;
+	*(unsigned short*)(var3 + 2) = arg1->currMP_a_;
+	*(int*)(var3 + 0x14) = arg1->statusFlags_c_;
+	*(int*)(var3 + 0x18) = arg1->timedEffectFlags_10_;
 }

@@ -32,13 +32,13 @@ struct Struct_ov017_021c6ebc {
 
 struct Struct_ov017_021c6ebc_2 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    struct Struct_ov017_021c6ebc unknown_8_;
-    unsigned char unknown_a_;
+    unsigned short fieldMonsterId_4_;
+    unsigned short memberIndex_6_;
+    struct Struct_ov017_021c6ebc statusFields_8_;
+    unsigned char tensionStage_a_;
     unsigned char unknown_b_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
+    unsigned short maxHP_c_;
+    unsigned short maxMP_e_;
 };
 
 // USA: func_ov017_021c6ebc
@@ -57,26 +57,26 @@ extern "C" ARM void func_ov017_021c6ebc(int arg0, struct Struct_ov017_021c6ebc_2
     if (*(signed char*)(var1 + 0x2a) == GetProtagonistObjectIndex_020100a8(arg2)) {
         return;
     }
-    if (*(unsigned short*)(var1 + 8) != arg1->unknown_4_) {
+    if (*(unsigned short*)(var1 + 8) != arg1->fieldMonsterId_4_) {
         return;
     }
-    GameObject* var2 = arg2->GetCombatantByIndex(arg1->unknown_6_);
+    GameObject* var2 = arg2->GetCombatantByIndex(arg1->memberIndex_6_);
     if (var2 == 0) {
         return;
     }
     struct Struct_ov017_021c6ebc* var3;
-    unsigned char var4 = arg1->unknown_8_.unknown_0_0_;
+    unsigned char var4 = arg1->statusFields_8_.unknown_0_0_;
     var3 = (struct Struct_ov017_021c6ebc*)((unsigned char*)var2->currentStats_ + 0x22);
     var3->unknown_0_0_ = var4;
-    unsigned char var5 = arg1->unknown_8_.unknown_0_2_;
+    unsigned char var5 = arg1->statusFields_8_.unknown_0_2_;
     var3 = (struct Struct_ov017_021c6ebc*)((unsigned char*)var2->currentStats_ + 0x22);
     var3->unknown_0_2_ = var5;
-    unsigned char var6 = arg1->unknown_8_.unknown_0_6_;
+    unsigned char var6 = arg1->statusFields_8_.unknown_0_6_;
     var3 = (struct Struct_ov017_021c6ebc*)((unsigned char*)var2->currentStats_ + 0x22);
     var3->unknown_0_6_ = var6;
-    unsigned char var7 = arg1->unknown_8_.unknown_1_1_;
+    unsigned char var7 = arg1->statusFields_8_.unknown_1_1_;
     SetFourceType_02088818((struct ModifiableCombatStats_020886dc_2*)var2->currentStats_, var7);
-    *((unsigned char*)var2->currentStats_ + 0x24) = arg1->unknown_a_;
-    *(unsigned short*)((unsigned char*)var2->currentStats_ + 4) = arg1->unknown_c_;
-    *(unsigned short*)((unsigned char*)var2->currentStats_ + 6) = arg1->unknown_e_;
+    *((unsigned char*)var2->currentStats_ + 0x24) = arg1->tensionStage_a_;
+    *(unsigned short*)((unsigned char*)var2->currentStats_ + 4) = arg1->maxHP_c_;
+    *(unsigned short*)((unsigned char*)var2->currentStats_ + 6) = arg1->maxMP_e_;
 }

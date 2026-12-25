@@ -30,12 +30,12 @@ struct Struct_ov017_021cd424 {
 
 struct Struct_ov017_021cd424_2 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned short unknown_8_;
-    signed char unknown_a_;
-    unsigned char unknown_b_;
-    signed char unknown_c_;
+    unsigned short fieldMonsterId_4_;
+    unsigned short itemId_6_;
+    unsigned short monsterId_8_;
+    signed char dropRecipientMask_a_;
+    unsigned char dropSlot_b_;
+    signed char memberIndex_c_;
 };
 
 // USA: func_ov017_021cd424
@@ -47,17 +47,17 @@ extern "C" ARM void func_ov017_021cd424(int arg0, Struct_ov017_021cd424_2* arg1,
 #endif
     unsigned char* var0 = *(unsigned char**)(arg3 + 0x3000 + Enum_ov017_021cd424_1816);
     Struct_ov017_021cd424* var1 = (Struct_ov017_021cd424*)func_ov017_021b8478(var0);
-    if (var1->unknown_8_ != arg1->unknown_4_) return;
+    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
     unsigned char* var2 = (unsigned char*)func_ov017_021b8468(var0);
     if (!var2) return;
     Struct_ov000_021633b8 var3;
-    var3.unknown_0_ = arg1->unknown_6_;
-    var3.unknown_2_0_ = arg1->unknown_8_;
-    var3.unknown_4_ = arg1->unknown_b_;
-    var3.unknown_5_ = arg1->unknown_c_;
+    var3.unknown_0_ = arg1->itemId_6_;
+    var3.unknown_2_0_ = arg1->monsterId_8_;
+    var3.unknown_4_ = arg1->dropSlot_b_;
+    var3.unknown_5_ = arg1->memberIndex_c_;
     func_ov000_021633b8((char*)var2, &var3);
-    if (arg1->unknown_a_ >= 0) {
-        ((Type_ov017_021cd424)func_ov000_02163404)(var2, arg1->unknown_a_);
+    if (arg1->dropRecipientMask_a_ >= 0) {
+        ((Type_ov017_021cd424)func_ov000_02163404)(var2, arg1->dropRecipientMask_a_);
     }
     SetBattleSceneFlags_ov000_02160fa8(var2, 0x8000);
 }

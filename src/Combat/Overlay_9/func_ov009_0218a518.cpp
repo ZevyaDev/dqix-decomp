@@ -3,25 +3,25 @@
 
 struct Struct_ov009_0218a518 {
     unsigned char unknown_0_[0x2a];
-    unsigned char unknown_2a_;
-    unsigned char unknown_2b_;
-    unsigned char unknown_2c_;
-    unsigned char unknown_2d_;
-    unsigned char unknown_2e_;
-    unsigned char unknown_2f_;
-    unsigned char unknown_30_;
-    unsigned char unknown_31_;
+    unsigned char colonGlyphIndex_2a_;
+    unsigned char openBracketGlyphIndex_2b_;
+    unsigned char closeBracketGlyphIndex_2c_;
+    unsigned char openBraceGlyphIndex_2d_;
+    unsigned char closeBraceGlyphIndex_2e_;
+    unsigned char caretGlyphIndex_2f_;
+    unsigned char hyphenGlyphIndex_30_;
+    unsigned char periodGlyphIndex_31_;
 };
 extern "C" int func_ov009_0218a888(Struct_ov009_0218a518*, unsigned char*, int, int);
 
 // USA: func_ov009_0218a518
 extern "C" ARM int func_ov009_0218a518(Struct_ov009_0218a518* arg0, const unsigned char* arg1, const unsigned char* arg2, int arg3, int arg4) {
-    int var0 = arg0->unknown_2a_;
-    int var1 = arg0->unknown_2b_;
-    int var2 = arg0->unknown_2c_;
-    int var3 = arg0->unknown_2d_;
-    int var4 = arg0->unknown_2e_;
-    int var5 = arg0->unknown_31_;
+    int var0 = arg0->colonGlyphIndex_2a_;
+    int var1 = arg0->openBracketGlyphIndex_2b_;
+    int var2 = arg0->closeBracketGlyphIndex_2c_;
+    int var3 = arg0->openBraceGlyphIndex_2d_;
+    int var4 = arg0->closeBraceGlyphIndex_2e_;
+    int var5 = arg0->periodGlyphIndex_31_;
     for (int var6 = 0; var6 < arg4; ++var6, ++arg2) {
         const unsigned char* var7 = arg1;
         const unsigned char* var8 = arg2;
@@ -69,9 +69,9 @@ extern "C" ARM int func_ov009_0218a518(Struct_ov009_0218a518* arg0, const unsign
                 int var21;
                 int var22;
                 int var23;
-                var23 = arg0->unknown_2c_;
-                var22 = arg0->unknown_2f_;
-                var21 = arg0->unknown_30_;
+                var23 = arg0->closeBracketGlyphIndex_2c_;
+                var22 = arg0->caretGlyphIndex_2f_;
+                var21 = arg0->hyphenGlyphIndex_30_;
                 int var24;
                 while ((var24 = *var19, var24 != var23)) {
                     *var20 = var24;
