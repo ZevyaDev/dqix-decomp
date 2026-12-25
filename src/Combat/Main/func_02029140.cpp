@@ -17,12 +17,12 @@ extern unsigned char gScreenBitmapTextColorIndices_020e7380;
 
 struct Struct_02029140 {
     char unknown_0_[0x8];
-    void* unknown_8_;
+    void* pCharacterData_8_;
     char unknown_c_[0xa8 - 0xc];
-    unsigned short unknown_a8_;
-    unsigned short unknown_aa_;
+    unsigned short width_a8_;
+    unsigned short height_aa_;
     char unknown_ac_[0xc5 - 0xac];
-    unsigned char unknown_c5_;
+    unsigned char flags_c5_;
     char unknown_c6_[0xe0 - 0xc6];
 };
 
@@ -39,16 +39,16 @@ extern "C" ARM void func_02029140(int arg0, int arg1, void* arg2) {
     Struct_02029140 var0;
     InitTextWindow_0204c684(&var0);
 
-    unsigned char var1 = var0.unknown_c5_;
-    var0.unknown_a8_ = 0x20;
-    var0.unknown_aa_ = 0x18;
+    unsigned char var1 = var0.flags_c5_;
+    var0.width_a8_ = 0x20;
+    var0.height_aa_ = 0x18;
     unsigned char var2 = var1 & ~4;
 #if defined(jpn)
-    var0.unknown_8_ = gScreenBitmap_020fe9a4;
+    var0.pCharacterData_8_ = gScreenBitmap_020fe9a4;
 #else
-    var0.unknown_8_ = glyphBitmapContext.pBitmap_0_;
+    var0.pCharacterData_8_ = glyphBitmapContext.pBitmap_0_;
 #endif
-    var0.unknown_c5_ = var2 & ~0x10;
+    var0.flags_c5_ = var2 & ~0x10;
 
 #if defined(jpn)
     int var3 = *(((int*)&gScreenBitmap_020fe9a4) + 1);

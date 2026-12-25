@@ -45,11 +45,11 @@ struct Struct_ov017_021c6534_5 {
 
 struct Struct_ov017_021c6534_6 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_0_ : 4;
+    unsigned char aliveEnemyCount_1_0_ : 4;
     unsigned char unknown_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     unsigned char unknown_2_[2];
-    Struct_ov017_021c6534_5 unknown_4_[3];
+    Struct_ov017_021c6534_5 enemyGroups_4_[3];
 };
 
 // USA: func_ov017_021c6534
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
     int var8 = 0;
     int var9 = 0;
     for (int var10 = 0; var10 < 3; var10++) {
-        Struct_ov017_021c6534_5* var11 = &var4->unknown_4_[var10];
+        Struct_ov017_021c6534_5* var11 = &var4->enemyGroups_4_[var10];
         var11->unknown_0_ = var3->unknown_2_[var10];
         var11->unknown_b_ = var3->unknown_8_[var10];
         var11->unknown_a_0_ = var5[var10];
@@ -99,5 +99,5 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
     var4->unknown_1_4_ = var7;
     var4->unknown_1_6_ = var3->unknown_e_;
     var4->unknown_0_ = var8;
-    var4->unknown_1_0_ = var9;
+    var4->aliveEnemyCount_1_0_ = var9;
 }

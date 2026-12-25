@@ -7,10 +7,10 @@ enum { Enum_02027b5c_2712 = 0xa98 };
 #endif
 
 struct Struct_02027b5c {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
-    int unknown_4_;
-    int unknown_8_;
+    unsigned short zoneNumber_0_;
+    unsigned char locationType_2_;
+    int mapX_4_;
+    int mapZ_8_;
 };
 
 struct Struct_0201f3b4 {
@@ -28,9 +28,9 @@ extern "C" ARM void func_02027b5c(struct Struct_0201f3b4* arg0, unsigned short a
     if (var0 == NULL) return;
     if (arg0->unknown_a98_ <= arg0->unknown_a99_) return;
     var1 = &var0[arg0->unknown_a99_];
-    var1->unknown_0_ = arg1;
-    var1->unknown_2_ = arg2;
-    var1->unknown_4_ = arg3;
-    var1->unknown_8_ = arg4;
+    var1->zoneNumber_0_ = arg1;
+    var1->locationType_2_ = arg2;
+    var1->mapX_4_ = arg3;
+    var1->mapZ_8_ = arg4;
     arg0->unknown_a99_++;
 }

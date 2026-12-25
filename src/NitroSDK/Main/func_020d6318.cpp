@@ -22,20 +22,20 @@ struct Struct_020d424c_2
 struct Struct_020d42e0_2
 {
     unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short result_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short unknown_8_;
-    unsigned short unknown_a_;
+    unsigned short receiverIndex_a_;
     unsigned short unknown_c_;
     unsigned short unknown_e_;
     unsigned short unknown_10_;
     unsigned short unknown_12_;
     const unsigned short* unknown_14_;
     unsigned short unknown_18_;
-    unsigned short unknown_1a_;
-    Type_020d42e0 unknown_1c_;
-    void* unknown_20_;
+    unsigned short sequenceNumber_1a_;
+    Type_020d42e0 pCallback_1c_;
+    void* pCallbackData_20_;
     unsigned short unknown_24_;
     unsigned short unknown_26_;
 };
@@ -75,25 +75,25 @@ extern "C" ARM void func_020d6318(void* arg0)
 {
     Struct_020d424c_2* const var0 = GetWirelessDriver_020d41d8();
     Struct_020d42e0_2* const var1 = (Struct_020d42e0_2*)arg0;
-    const Type_020d42e0 var2 = var0->receiveCallbacks_cc_[var1->unknown_a_];
-    WirelessRecordShare_020d5d34* const var3 = (WirelessRecordShare_020d5d34*)var0->receiveCallbackData_10c_[var1->unknown_a_];
+    const Type_020d42e0 var2 = var0->receiveCallbacks_cc_[var1->receiverIndex_a_];
+    WirelessRecordShare_020d5d34* const var3 = (WirelessRecordShare_020d5d34*)var0->receiveCallbackData_10c_[var1->receiverIndex_a_];
     unsigned short var4;
     if (var2 != func_020d63f0 && var2 != func_020d651c)
         return;
     if (var3 == NULL)
         return;
-    if (var3 != var1->unknown_20_)
+    if (var3 != var1->pCallbackData_20_)
         return;
     var4 = GetLocalConsoleIndex_020d46cc();
-    if (var1->unknown_2_ == 0)
+    if (var1->result_2_ == 0)
     {
         if (var4 == 0)
         {
-            var3->sequenceNumbers_800_[var3->sendIndex_80a_] = var1->unknown_1a_ >> 1;
+            var3->sequenceNumbers_800_[var3->sendIndex_80a_] = var1->sequenceNumber_1a_ >> 1;
             var3->sendIndex_80a_ = (var3->sendIndex_80a_ + 1) & 3;
         }
     }
-    else if (var1->unknown_2_ == 10)
+    else if (var1->result_2_ == 10)
     {
         if (var4 != 0)
             var3->sendIndex_80a_ = (var3->sendIndex_80a_ + 4 - 1) & 3;

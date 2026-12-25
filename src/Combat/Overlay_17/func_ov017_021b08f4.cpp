@@ -21,14 +21,14 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 
 struct Struct_ov017_021b08f4 {
     char unknown_0_[0x9];
-    unsigned char unknown_9_;
+    unsigned char joinRole_9_;
     char unknown_a_[0x26 - 0xa];
-    unsigned char unknown_26_;
-    unsigned char unknown_27_;
+    unsigned char finishStep_26_;
+    unsigned char readyPlayerFlags_27_;
     char unknown_28_[0x2c - 0x28];
     unsigned char unknown_2c_;
     char unknown_2d_[0x34 - 0x2d];
-    int unknown_34_;
+    int hasHostStartedFinish_34_;
 };
 
 // USA: func_ov017_021b08f4
@@ -45,41 +45,41 @@ extern "C" ARM unsigned char func_ov017_021b08f4(Struct_ov017_021b08f4* arg0) {
         }
     }
 
-    if (arg0->unknown_9_ == 0) {
-        if (arg0->unknown_26_ == 0) {
+    if (arg0->joinRole_9_ == 0) {
+        if (arg0->finishStep_26_ == 0) {
             SendJoinLeaveProgress_ov017_021d0b30(5, 0, 0);
             if (func_ov017_021b0b4c(arg0) != 0) {
-                arg0->unknown_26_ = arg0->unknown_26_ + 1;
+                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
             } else {
-                arg0->unknown_26_ = 2;
+                arg0->finishStep_26_ = 2;
             }
-        } else if (arg0->unknown_26_ == 1) {
+        } else if (arg0->finishStep_26_ == 1) {
             if (IsQueueEmpty_02046b08((void**)var3) != 0) {
-                arg0->unknown_26_ = arg0->unknown_26_ + 1;
+                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
             }
-        } else if (arg0->unknown_26_ == 2) {
-            if ((arg0->unknown_27_ & 0x10) != 0) {
+        } else if (arg0->finishStep_26_ == 2) {
+            if ((arg0->readyPlayerFlags_27_ & 0x10) != 0) {
                 FinishLocalWirelessJoin_ov017_021b0bc0(arg0);
                 SendJoinLeaveProgress_ov017_021d0b30(7, 0, 0);
-                arg0->unknown_26_ = arg0->unknown_26_ + 1;
+                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
             }
         }
     } else {
-        if (arg0->unknown_26_ == 0) {
-            if (arg0->unknown_34_ != 0) {
+        if (arg0->finishStep_26_ == 0) {
+            if (arg0->hasHostStartedFinish_34_ != 0) {
                 if (func_ov017_021b0b4c(arg0) != 0) {
-                    arg0->unknown_26_ = arg0->unknown_26_ + 1;
+                    arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
                 } else {
                     SendJoinLeaveProgress_ov017_021d0b30(6, 0, 0);
-                    arg0->unknown_26_ = 2;
+                    arg0->finishStep_26_ = 2;
                 }
             }
-        } else if (arg0->unknown_26_ == 1) {
+        } else if (arg0->finishStep_26_ == 1) {
             if (IsQueueEmpty_02046b08((void**)var3) != 0) {
                 SendJoinLeaveProgress_ov017_021d0b30(6, 0, 0);
-                arg0->unknown_26_ = arg0->unknown_26_ + 1;
+                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
             }
-        } else if (arg0->unknown_26_ == 2 && arg0->unknown_2c_ == 2) {
+        } else if (arg0->finishStep_26_ == 2 && arg0->unknown_2c_ == 2) {
             FinishLocalWirelessJoin_ov017_021b0bc0(arg0);
         }
     }

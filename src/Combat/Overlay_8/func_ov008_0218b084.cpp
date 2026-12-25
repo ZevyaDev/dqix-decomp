@@ -27,11 +27,11 @@ extern char gPalsPastAndPresentMenuFileName_ov008_0218b594;
 struct Struct_ov008_0218b084 {
     char unknown_0_[0x2a8];
     char unknown_2a8_[0xdb8 - 0x2a8];
-    unsigned char unknown_db8_;
+    unsigned char battleRecordsState_db8_;
     char unknown_db9_[R(0xe98,0xe9c) - 0xdb9];
     signed char unknown_e9c_;
     char unknown_e9d_[R(0xea8,0xeac) - R(0xe99,0xe9d)];
-    int unknown_eac_;
+    int profileStringsLoadTaskId_eac_;
 #if !defined(jpn)
     int unknown_eb0_;
 #endif
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov008_0218b084(Struct_ov008_0218b084* arg0) {
     }
     if (arg0->unknown_e9c_ == 1) {
         UpdateBattleRecords_ov008_02184754(arg0->unknown_2a8_);
-        if (arg0->unknown_db8_ != 0xe) {
+        if (arg0->battleRecordsState_db8_ != 0xe) {
             return;
         }
         DestroyBattleRecords_ov008_021845ac(arg0->unknown_2a8_);
@@ -70,10 +70,10 @@ extern "C" ARM void func_ov008_0218b084(Struct_ov008_0218b084* arg0) {
     }
     void* var0 = GetGameResources();
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    var1->RemoveTask(arg0->unknown_eac_);
+    var1->RemoveTask(arg0->profileStringsLoadTaskId_eac_);
 #if !defined(jpn)
     var1->RemoveTask(arg0->unknown_eb0_);
-    arg0->unknown_eac_ = -1;
+    arg0->profileStringsLoadTaskId_eac_ = -1;
     arg0->unknown_eb0_ = -1;
 #endif
     unsigned short* var2 = (unsigned short*)0x4001008;

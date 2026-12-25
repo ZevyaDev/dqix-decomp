@@ -26,10 +26,10 @@ struct Struct_ov017_021c787c_2 {
 };
 struct Struct_ov017_021c787c_3 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
-    unsigned int unknown_8_;
-    unsigned int unknown_c_;
+    unsigned short fieldMonsterId_4_;
+    unsigned short memberIndex_6_;
+    unsigned int packedEffectCounts_8_;
+    unsigned int packedEffectCounts_c_;
     unsigned short unknown_10_;
     unsigned char unknown_12_;
 };
@@ -49,11 +49,11 @@ extern "C" ARM void func_ov017_021c787c(int arg0, Struct_ov017_021c787c_3* arg1,
     if (!GetBattle_ov017_021b8470(var0)) return;
     int var2 = GetProtagonistObjectIndex_020100a8(arg2);
     if (var1->unknown_2a_ == var2) return;
-    if (var1->unknown_8_ != arg1->unknown_4_) return;
-    GameObject* var3 = arg2->GetCombatantByIndex(arg1->unknown_6_);
+    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
+    GameObject* var3 = arg2->GetCombatantByIndex(arg1->memberIndex_6_);
     if (!var3) return;
-    Struct_ov017_021c787c_2* var4 = (Struct_ov017_021c787c_2*)&arg1->unknown_8_;
-    Struct_ov017_021c787c_2* var5 = (Struct_ov017_021c787c_2*)&arg1->unknown_c_;
+    Struct_ov017_021c787c_2* var4 = (Struct_ov017_021c787c_2*)&arg1->packedEffectCounts_8_;
+    Struct_ov017_021c787c_2* var5 = (Struct_ov017_021c787c_2*)&arg1->packedEffectCounts_c_;
     Struct_ov017_021c787c_4* var6 = (Struct_ov017_021c787c_4*)var3->currentStats_;
     switch (arg1->unknown_12_) {
     case 1: {

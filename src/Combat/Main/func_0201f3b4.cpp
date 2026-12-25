@@ -29,19 +29,19 @@ struct Struct_020fdc4c_2 {
 extern struct Struct_020fdc4c_2 data_020fdc4c;
 
 struct Struct_0201f3b4_2 {
-    struct Struct_0201c1c8 unknown_0_;
-    struct Struct_0201c1c8 unknown_8_;
-    struct Struct_0201d530 unknown_10_;
-    struct Struct_0201d530 unknown_18_;
+    struct Struct_0201c1c8 zoneId_0_;
+    struct Struct_0201c1c8 locationType_8_;
+    struct Struct_0201d530 mapX_10_;
+    struct Struct_0201d530 mapZ_18_;
 };
 
 // USA: func_0201f3b4
 extern "C" ARM int func_0201f3b4(struct Struct_0201f3b4_2* arg0) {
     float var0;
-    int var1 = ((Script::Parameter*)&arg0->unknown_0_)->ToInt();
-    int var2 = ((Script::Parameter*)&arg0->unknown_8_)->ToInt();
-    var0 = ((Script::Parameter*)&arg0->unknown_10_)->ToFloat();
-    float var3 = ((Script::Parameter*)&arg0->unknown_18_)->ToFloat();
+    int var1 = ((Script::Parameter*)&arg0->zoneId_0_)->ToInt();
+    int var2 = ((Script::Parameter*)&arg0->locationType_8_)->ToInt();
+    var0 = ((Script::Parameter*)&arg0->mapX_10_)->ToFloat();
+    float var3 = ((Script::Parameter*)&arg0->mapZ_18_)->ToFloat();
     GetZone3D_02012fe4();
     if (var2 == 0) return 1;
     float var4;

@@ -8,15 +8,15 @@ struct Struct_ov031_0223d1b8 {
 
 typedef struct Struct_ov031_0223d1b8_2 Struct_ov031_0223d1b8_2;
 struct Struct_ov031_0223d1b8_2 {
-    TouchScreenSample unknown_0_[5];
-    Struct_ov031_0223d1b8 unknown_28_;
-    Struct_ov031_0223d1b8 unknown_2c_;
+    TouchScreenSample touchSamples_0_[5];
+    Struct_ov031_0223d1b8 touchPosition_28_;
+    Struct_ov031_0223d1b8 previousTouchPosition_2c_;
     unsigned short unknown_30_;
     unsigned short unknown_32_;
     unsigned short unknown_34_;
     unsigned short unknown_36_;
-    unsigned char unknown_38_0_ : 1;
-    unsigned char unknown_38_1_ : 1;
+    unsigned char isTouchHeld_38_0_ : 1;
+    unsigned char isTouchPressed_38_1_ : 1;
     unsigned char unknown_38_2_ : 1;
     unsigned char unknown_38_3_ : 1;
     unsigned char unknown_38_4_ : 4;
@@ -43,27 +43,27 @@ extern "C" ARM void func_ov031_0223d1b8(void) {
     int var3;
     TouchScreenSample var4;
 
-    var2 = gInput_ov031_02290d40.pInputState_4_->unknown_38_0_ ? 1 : 0;
+    var2 = gInput_ov031_02290d40.pInputState_4_->isTouchHeld_38_0_ ? 1 : 0;
     var1 = 0;
     var3 = GetCurrentTouchScreenSampleIndex();
-    gInput_ov031_02290d40.pInputState_4_->unknown_2c_ = gInput_ov031_02290d40.pInputState_4_->unknown_28_;
+    gInput_ov031_02290d40.pInputState_4_->previousTouchPosition_2c_ = gInput_ov031_02290d40.pInputState_4_->touchPosition_28_;
     var0 = 0;
     do {
-        TouchScreenSample* var5 = &gInput_ov031_02290d40.pInputState_4_->unknown_0_[var3];
+        TouchScreenSample* var5 = &gInput_ov031_02290d40.pInputState_4_->touchSamples_0_[var3];
         if (var5->isHeld == 1 && var5->missingCoordFlags == 0) {
             var1 = 1;
             ConvertTouchScreenSampleToPixels(&var4, var5);
-            func_ov031_0223cb10(var4.x, var4.y, &gInput_ov031_02290d40.pInputState_4_->unknown_28_);
+            func_ov031_0223cb10(var4.x, var4.y, &gInput_ov031_02290d40.pInputState_4_->touchPosition_28_);
             break;
         }
         var0++;
         var3 = FastIntModulus(var3 + 4, 5);
     } while (var0 < 4);
 
-    gInput_ov031_02290d40.pInputState_4_->unknown_38_1_ = var1 & (var1 ^ var2);
+    gInput_ov031_02290d40.pInputState_4_->isTouchPressed_38_1_ = var1 & (var1 ^ var2);
     gInput_ov031_02290d40.pInputState_4_->unknown_38_3_ = var2 & (var1 ^ var2);
-    gInput_ov031_02290d40.pInputState_4_->unknown_38_0_ = var1;
-    gInput_ov031_02290d40.pInputState_4_->unknown_38_2_ = gInput_ov031_02290d40.pInputState_4_->unknown_38_1_;
+    gInput_ov031_02290d40.pInputState_4_->isTouchHeld_38_0_ = var1;
+    gInput_ov031_02290d40.pInputState_4_->unknown_38_2_ = gInput_ov031_02290d40.pInputState_4_->isTouchPressed_38_1_;
 
     if (!var1) {
         gInput_ov031_02290d40.unknown_1_ = 0;

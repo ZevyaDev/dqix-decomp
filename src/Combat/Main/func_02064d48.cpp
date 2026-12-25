@@ -19,14 +19,14 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern int gZoneNPCScriptContext_02108ce0;
 
 struct Struct_02064d48 {
-    short unknown_0_;
-    unsigned char unknown_2_;
+    short npcId_0_;
+    unsigned char npcType_2_;
     unsigned char unknown_3_;
 #if defined(jpn)
     char unknown_4_[12];
 #endif
     char unknown1_4_[12];
-    struct Struct_02064d48* unknown_10_;
+    struct Struct_02064d48* pNext_10_;
 };
 
 // USA: func_02064d48
@@ -50,8 +50,8 @@ extern "C" ARM int func_02064d48(const Script::Parameter* arg0) {
         return 0;
     }
 
-    var3->unknown_0_ = (short)var1;
-    var3->unknown_2_ = (unsigned char)var0[1].ToInt();
+    var3->npcId_0_ = (short)var1;
+    var3->npcType_2_ = (unsigned char)var0[1].ToInt();
 
 #if defined(jpn)
     const char* var4 = var0[2].ToString();
@@ -69,7 +69,7 @@ extern "C" ARM int func_02064d48(const Script::Parameter* arg0) {
     var3->unknown_3_ = (unsigned char)var0[4].ToInt();
 
     Struct_02064d48** var6 = *(Struct_02064d48***)((char*)&gZoneNPCScriptContext_02108ce0 + 8);
-    var3->unknown_10_ = *var6;
+    var3->pNext_10_ = *var6;
     *var6 = var3;
     return 1;
 }

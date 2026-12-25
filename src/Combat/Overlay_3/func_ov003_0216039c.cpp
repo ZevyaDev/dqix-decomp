@@ -42,30 +42,30 @@ extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254
 
 struct Struct_ov003_0216039c {
     char unknown_0_[Enum_ov003_0216039c_804];
-    MenuLayout_0207fdcc_2* unknown_324_;
+    MenuLayout_0207fdcc_2* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_0216039c_820 - Enum_ov003_0216039c_808];
     char unknown_334_[Enum_ov003_0216039c_908 - Enum_ov003_0216039c_820];
-    SpriteAnimationList_0205a254* unknown_38c_;
-    YesNoWindow_020e28dc* unknown_390_;
+    SpriteAnimationList_0205a254* pAllocatedSpriteList_38c_;
+    YesNoWindow_020e28dc* pYesNoWindow_390_;
     char unknown_394_[Enum_ov003_0216039c_1120 - Enum_ov003_0216039c_916];
-    int unknown_460_;
+    int ticks_460_;
     char unknown_464_[Enum_ov003_0216039c_1136 - Enum_ov003_0216039c_1124];
-    short* unknown_470_;
+    short* pCursorTextId_470_;
     char unknown_474_[Enum_ov003_0216039c_1160 - Enum_ov003_0216039c_1140];
-    short unknown_488_;
+    short activeWindowId_488_;
 };
 
 // USA: func_ov003_0216039c
 extern "C" ARM void func_ov003_0216039c(Struct_ov003_0216039c* arg0) {
-    if (arg0->unknown_470_ == NULL || arg0->unknown_488_ < 0 || arg0->unknown_324_ == NULL) {
+    if (arg0->pCursorTextId_470_ == NULL || arg0->activeWindowId_488_ < 0 || arg0->pMenuLayout_324_ == NULL) {
         return;
     }
-    unsigned char* var0 = FindMenuLayoutWindow_02081da8(arg0->unknown_324_, arg0->unknown_488_);
+    unsigned char* var0 = FindMenuLayoutWindow_02081da8(arg0->pMenuLayout_324_, arg0->activeWindowId_488_);
     if (var0 == NULL) {
         return;
     }
-    if (arg0->unknown_390_ != NULL && IsYesNoWindowOpen_020e28dc(arg0->unknown_390_) != 0) {
-        ((OBJSpriteSet::List*)(arg0->unknown_38c_))->SetSpriteOBJIndex(0, 0);
+    if (arg0->pYesNoWindow_390_ != NULL && IsYesNoWindowOpen_020e28dc(arg0->pYesNoWindow_390_) != 0) {
+        ((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->SetSpriteOBJIndex(0, 0);
         ((OBJSpriteSet*)(arg0->unknown_334_))->DrawAll();
         return;
     }
@@ -74,19 +74,19 @@ extern "C" ARM void func_ov003_0216039c(Struct_ov003_0216039c* arg0) {
     }
     short var1;
     short var2;
-    GetMenuLayoutTextPosition_020809c4(arg0->unknown_324_, arg0->unknown_488_, *arg0->unknown_470_, &var1, &var2);
+    GetMenuLayoutTextPosition_020809c4(arg0->pMenuLayout_324_, arg0->activeWindowId_488_, *arg0->pCursorTextId_470_, &var1, &var2);
     var1 -= 0x10;
     var2 -= 3;
-    ((OBJSpriteSet::List*)(arg0->unknown_38c_))->PlaySpriteAnimation(0);
-    SpriteAnimation_0205a254_2* var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_38c_))->GetSprite(0));
+    ((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->PlaySpriteAnimation(0);
+    SpriteAnimation_0205a254_2* var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(0));
     if (var3 != NULL) {
         var3->unknown_15_ |= 8;
     }
-    var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->unknown_38c_))->GetSprite(1));
+    var3 = ((SpriteAnimation_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(1));
     if (var3 != NULL) {
         var3->unknown_15_ &= ~8;
     }
-    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)arg0->unknown_38c_))->UpdateAll(arg0->unknown_460_);
-    SetSpriteAnimationPosition_020e27ec(arg0->unknown_38c_, 0, var1, var2);
+    ((OBJSpriteSet::List*)((SpriteAnimationList_0205a330*)arg0->pAllocatedSpriteList_38c_))->UpdateAll(arg0->ticks_460_);
+    SetSpriteAnimationPosition_020e27ec(arg0->pAllocatedSpriteList_38c_, 0, var1, var2);
     ((OBJSpriteSet*)(arg0->unknown_334_))->DrawAll();
 }

@@ -14,13 +14,13 @@ enum { Enum_ov001_021620bc_9147 = 0x23bb, Enum_ov001_021620bc_9152 = 0x23c0, Enu
 #endif
 
 struct Struct_ov001_021620bc {
-    short unknown_0_;
-    char unknown_2_;
+    short zoneId_0_;
+    char isZoneChangeRequested_2_;
     char unknown_3_[4];
-    char unknown_7_;
+    char hasPosition_7_;
     char unknown_8_[8];
-    int unknown_10_[3];
-    short unknown_1c_;
+    int position_10_[3];
+    short rotationY_1c_;
     char unknown_1e_[0x68 - 0x1e];
     char unknown_68_;
 };
@@ -34,11 +34,11 @@ extern "C" ARM int func_ov001_021620bc(void) {
     *(Vector3i*)var0 = *(Vector3i const*)((int*)(var3 + Enum_ov001_021620bc_9152));
     short var4 = *(short*)(var3 + Enum_ov001_021620bc_9164);
     InitZoneEntry_02070378((char*)var2);
-    var2->unknown_2_ = 1;
-    var2->unknown_7_ = 1;
-    var2->unknown_0_ = (short)(*(signed char*)(var3 + Enum_ov001_021620bc_9147) + 0x1c40 + 0x8000);
-    *(Vector3i*)var2->unknown_10_ = *(Vector3i const*)var0;
-    var2->unknown_1c_ = var4;
+    var2->isZoneChangeRequested_2_ = 1;
+    var2->hasPosition_7_ = 1;
+    var2->zoneId_0_ = (short)(*(signed char*)(var3 + Enum_ov001_021620bc_9147) + 0x1c40 + 0x8000);
+    *(Vector3i*)var2->position_10_ = *(Vector3i const*)var0;
+    var2->rotationY_1c_ = var4;
     var2->unknown_68_ = 1;
     SetZoneEntry_0200fcfc(var1, var2);
     return 1;

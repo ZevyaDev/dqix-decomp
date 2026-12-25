@@ -27,12 +27,12 @@ struct Struct_ov017_021c616c {
 };
 
 struct Struct_ov017_021c616c_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short battleId_0_;
+    unsigned short battleZoneId_2_;
     signed char unknown_4_[4];
-    signed char unknown_8_;
+    signed char ownerObjectIndex_8_;
     signed char unknown_9_;
-    signed short unknown_a_;
+    signed short scriptedBattleId_a_;
 };
 
 // USA: func_ov017_021c616c
@@ -40,11 +40,11 @@ extern "C" ARM void func_ov017_021c616c(int arg0, unsigned char* arg1, GameState
     void* var0 = *(void**)(arg3 + 0x3000 + Enum_ov017_021c616c_1816);
     Struct_ov017_021c616c* var1 = (Struct_ov017_021c616c*)func_ov017_021b8478(var0);
     Struct_ov017_021c616c_2* var2 = (Struct_ov017_021c616c_2*)(arg1 + 4);
-    if (var1 != NULL && var1->unknown_8_ == var2->unknown_0_) {
-        StartBattleWithMembers_ov017_021b848c(var0, var2->unknown_4_, var2->unknown_8_, 0, var2->unknown_2_, var2->unknown_9_, 1, var2->unknown_a_);
+    if (var1 != NULL && var1->unknown_8_ == var2->battleId_0_) {
+        StartBattleWithMembers_ov017_021b848c(var0, var2->unknown_4_, var2->ownerObjectIndex_8_, 0, var2->battleZoneId_2_, var2->unknown_9_, 1, var2->scriptedBattleId_a_);
     } else {
         void* var3 = GetGameResources();
-        GameObject* var4 = FindFieldMonsterById_ov017_021a278c(var3, var2->unknown_0_);
+        GameObject* var4 = FindFieldMonsterById_ov017_021a278c(var3, var2->battleId_0_);
         if (var4 != NULL) {
             SetFieldMonsterState_02076ccc(var4, 9);
         }
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov017_021c616c(int arg0, unsigned char* arg1, GameState
         if (var2->unknown_4_[var5] != 0) {
             GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var5);
             if (var6 != NULL) {
-                SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)var6, var2->unknown_0_, 1);
+                SetPartyMemberBattleId_02053f7c((struct PartyMember_02053f7c_3*)var6, var2->battleId_0_, 1);
             }
         }
     }
