@@ -4,7 +4,7 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" unsigned short GetBattleManagerState_ov017_021b8480(void* battleManager);
 extern "C" void func_ov017_021cbf18(unsigned char arg0, unsigned short arg1);
 

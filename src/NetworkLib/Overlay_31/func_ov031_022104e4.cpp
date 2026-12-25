@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern void* data_ov031_0224e588;
-extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
+extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int func_ov031_0220728c(int arg0, int arg1, int arg2);
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 

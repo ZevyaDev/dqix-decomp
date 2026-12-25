@@ -4,7 +4,7 @@
 #define func_0206dfb0 func_0206f104
 #endif
 
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 
 // USA: IsScriptFlagSet_0206eb98
 extern "C" ARM int IsScriptFlagSet_0206eb98(unsigned char* flagManager, int scriptFlagIndex) {

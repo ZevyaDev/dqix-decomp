@@ -6,7 +6,7 @@
 #endif
 
 
-extern "C" void func_020ca390(int a, void* b, unsigned int c);
+extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
 extern "C" void func_ov031_0221bfe8(void* arg0);
 extern "C" void* PackWifiCredentials_ov031_0221b8e4(void* credentials);
 

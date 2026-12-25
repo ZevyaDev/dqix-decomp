@@ -7,7 +7,7 @@
 #endif
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 
 struct Struct_ov015_0218eef0;
 extern "C" void func_ov015_0218eef0(struct Struct_ov015_0218eef0* arg0);

@@ -67,4 +67,4 @@ struct Struct_020177d4_2 {
     Vector3i unknown_48_;
 };
 
-extern "C" void *func_ov017_021b8478(void *battleManager);
+extern "C" void *func_ov017_021b8478(void *arg0);

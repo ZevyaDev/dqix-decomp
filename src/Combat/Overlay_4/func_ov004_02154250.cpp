@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int _s32_div_f(int a, int b);
+extern "C" int _s32_div_f(int arg0, int arg1);
 extern char* gWardrobeCompletion_ov004_021707c0; // pointer to struct with fields at 0x78 (short), 0x7a (short)
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);

@@ -26,7 +26,7 @@
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_0203c108_3;
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);

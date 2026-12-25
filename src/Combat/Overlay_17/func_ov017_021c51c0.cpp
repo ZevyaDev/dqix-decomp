@@ -15,7 +15,7 @@ extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void* func_0205ec34(void);
-extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
+extern "C" int func_0206dfb0(int arg0, unsigned char* arg1, int arg2);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void SetHostDayTimer_020103c8(int gameState, int hostDayTimer);
 struct Struct_ov017_0218d0ec_4;
