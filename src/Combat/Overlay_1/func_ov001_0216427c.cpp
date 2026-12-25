@@ -4,7 +4,7 @@ struct NPC_0203d028_15;
 extern "C" void SetNPCPosition_02040774(struct NPC_0203d028_15* npc, int x, int y, int z);
 
 struct Struct_ov001_0216427c { int unknown_0_; char unknown_4_[8]; void* unknown_c_; };
-struct Struct_ov001_0216427c_2 { char unknown_0_[0x44]; int unknown_44_; int unknown_48_; int unknown_4c_; };
+struct Struct_ov001_0216427c_2 { char unknown_0_[0x44]; int positionX_44_; int positionY_48_; int positionZ_4c_; };
 
 // USA: func_ov001_0216427c
 extern "C" ARM int func_ov001_0216427c(Struct_ov001_0216427c* arg0, int arg1, int arg2, int arg3, int arg4) {
@@ -19,9 +19,9 @@ extern "C" ARM int func_ov001_0216427c(Struct_ov001_0216427c* arg0, int arg1, in
 	case 5:
 		var1 = var0->unknown_c_;
 		if (var1 == 0) return 0;
-		((Struct_ov001_0216427c_2*)var1)->unknown_44_ = arg2;
-		((Struct_ov001_0216427c_2*)var1)->unknown_48_ = arg3;
-		((Struct_ov001_0216427c_2*)var1)->unknown_4c_ = arg4;
+		((Struct_ov001_0216427c_2*)var1)->positionX_44_ = arg2;
+		((Struct_ov001_0216427c_2*)var1)->positionY_48_ = arg3;
+		((Struct_ov001_0216427c_2*)var1)->positionZ_4c_ = arg4;
 		return 1;
 	case 2:
 	case 6:

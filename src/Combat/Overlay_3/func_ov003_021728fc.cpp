@@ -33,17 +33,17 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 
 struct Struct_ov003_021728fc {
     char unknown_0_[Enum_ov003_021728fc_236];
-    unsigned char unknown_ec_;
+    unsigned char state_ec_;
     unsigned char unknown_ed_;
-    unsigned char unknown_ee_;
+    unsigned char step_ee_;
     char unknown_ef_[Enum_ov003_021728fc_288 - Enum_ov003_021728fc_239];
-    int unknown_120_;
+    int savedMainScreenLayers_120_;
 };
 
 // USA: func_ov003_021728fc
 extern "C" ARM void func_ov003_021728fc(Struct_ov003_021728fc* arg0) {
     GameResources* var0 = GetGameResources();
-    if (arg0->unknown_ee_ != 0) return;
+    if (arg0->step_ee_ != 0) return;
 
     AddElapsedPlayTime_020ac4f8(0);
 #if defined(jpn)
@@ -53,7 +53,7 @@ extern "C" ARM void func_ov003_021728fc(Struct_ov003_021728fc* arg0) {
 
     volatile unsigned int* var1 = (volatile unsigned int*)0x4000000;
     unsigned int var2 = (*var1 & 0x1f00) >> 8;
-    arg0->unknown_120_ = var2;
+    arg0->savedMainScreenLayers_120_ = var2;
     unsigned int var3 = 4;
     *var1 = (*var1 & ~0x1f00) | 0x1300;
 
@@ -76,6 +76,6 @@ extern "C" ARM void func_ov003_021728fc(Struct_ov003_021728fc* arg0) {
 
     SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x1000);
 
-    arg0->unknown_ec_ = 1;
-    arg0->unknown_ee_ = 0;
+    arg0->state_ec_ = 1;
+    arg0->step_ee_ = 0;
 }

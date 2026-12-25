@@ -10,7 +10,7 @@ int NextRandomMax(Random*,int);
 struct Struct_ov000_0217ff34 {
     char unknown_0_[0x14]; unsigned int unknown_14_, unknown_18_;
     char unknown_1c_[6]; unsigned short unknown_22_0_:2, unknown_22_2_:4, unknown_22_6_:3, unknown_23_1_:7;
-    unsigned char unknown_24_; char unknown_25_[9]; short unknown_2e_;
+    unsigned char unknown_24_; char unknown_25_[9]; short rageTargetIndex_2e_;
     char unknown_30_[0x58-0x30];
     signed int unknown_58_0_:3,unknown_58_3_:3,unknown_58_6_:3,unknown_59_1_:3,unknown_59_4_:3,unknown_59_7_:3,unknown_5a_2_:3,unknown_5a_5_:3,unknown_5b_0_:3,unknown_5b_3_:3,unknown_5b_6_:2;
 };
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov000_0217ff34(void* arg0,int arg1,int* arg2) {
         case 0: var0 = 4; break;
         case 1: var0 = 5; break;
         }
-        *arg2 = var2->unknown_138_->unknown_2e_;
+        *arg2 = var2->unknown_138_->rageTargetIndex_2e_;
     } else if (var5) {
         switch (var5) {
         case 1: var0 = 0x3b; break;

@@ -34,9 +34,9 @@ extern const char gZoneMonsterIdsScriptPath_ov017_021d7b3a[];
 
 struct Struct_ov017_021b4a88 {
     unsigned char unknown_0_[8];
-    Struct_0201a300_4* unknown_8_;
-    int unknown_c_;
-    unsigned char unknown_10_;
+    Struct_0201a300_4* pActiveZone_8_;
+    int loadTaskId_c_;
+    unsigned char step_10_;
 };
 
 // USA: func_ov017_021b4a88
@@ -48,11 +48,11 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
     Struct_020134e0 var3;
     func_0201e248(&var3);
 
-    if (var0->GetTaskStatus(arg0->unknown_c_)) {
-        if (var0->GetDetailedTaskStatus(arg0->unknown_c_) == BackgroundLoader::TaskStatus_Complete) {
+    if (var0->GetTaskStatus(arg0->loadTaskId_c_)) {
+        if (var0->GetDetailedTaskStatus(arg0->loadTaskId_c_) == BackgroundLoader::TaskStatus_Complete) {
             unsigned int var4;
             void* var5;
-            var0->GetLoadedFileByID(arg0->unknown_c_, &var5, &var4);
+            var0->GetLoadedFileByID(arg0->loadTaskId_c_, &var5, &var4);
             ReleaseFileTablesForSpace_020a0cc4(0x2800);
 
             SafeAllocator var6;
@@ -86,8 +86,8 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
                 var7.Destroy();
             }
 
-            int var15 = arg0->unknown_8_->zoneId_0_;
-            arg0->unknown_8_->hasNodeGraph_c_ = 1;
+            int var15 = arg0->pActiveZone_8_->zoneId_0_;
+            arg0->pActiveZone_8_->hasNodeGraph_c_ = 1;
             int var16 = var15 % 20;
             SafeAllocator var17;
             var17.CreateTypeA(AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x600), 0x600);
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
                 TileFeaturePlacementData* var22 = (TileFeaturePlacementData*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(TileFeaturePlacementData) * 256);
                 var20->CalculateFloorMap(var16, var18, var19, &var21);
                 BuildGrottoTileMap_02019728(var1, var16, &var3, var22, &var21);
-                BuildGrottoNodeGraph_0201a300(var1, var16, arg0->unknown_8_, var22, &var21);
+                BuildGrottoNodeGraph_0201a300(var1, var16, arg0->pActiveZone_8_, var22, &var21);
                 func_02012da4(&gMainHeap_02114e20, var22);
                 var21.Clear2();
             }
@@ -117,10 +117,10 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
             func_02012da4(&gMainHeap_02114e20, var24);
             LoadFileTables_020a0c0c();
         }
-        var0->RemoveTask(arg0->unknown_c_);
-        arg0->unknown_c_ = -1;
-        arg0->unknown_c_ = var0->QueueLoadFile(gZoneMonsterIdsScriptPath_ov017_021d7b3a, 0);
-        arg0->unknown_10_ = 3;
+        var0->RemoveTask(arg0->loadTaskId_c_);
+        arg0->loadTaskId_c_ = -1;
+        arg0->loadTaskId_c_ = var0->QueueLoadFile(gZoneMonsterIdsScriptPath_ov017_021d7b3a, 0);
+        arg0->step_10_ = 3;
     }
     func_0201e248(&var3);
 }

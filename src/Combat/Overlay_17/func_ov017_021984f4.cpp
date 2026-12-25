@@ -35,12 +35,12 @@ struct Struct_ov017_021984f4_2 {
 };
 
 struct Struct_ov017_021984f4_3 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
     unsigned char unknown_4_;
     unsigned char unknown_5_[3];
-    void* unknown_8_;
+    void* pZoneFeature_8_;
     int unknown_c_;
     unsigned short unknown_10_;
     unsigned short unknown_12_;
@@ -75,9 +75,9 @@ extern "C" ARM void func_ov017_021984f4(void* arg0) {
                     var5 = var9;
                     struct Struct_ov017_021984f4_3 var10;
                     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var10);
-                    var10.unknown_0_ = 6;
+                    var10.kind_0_ = 6;
                     var10.unknown_4_ = var6;
-                    var10.unknown_8_ = var3;
+                    var10.pZoneFeature_8_ = var3;
                     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var10);
                 }
             }

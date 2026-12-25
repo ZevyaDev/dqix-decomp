@@ -2,7 +2,7 @@
 
 struct Struct_020be924_2 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned char volume_2_;
     unsigned char unknown_3_;
     unsigned char unknown_4_;
     unsigned char unknown_5_;
@@ -59,7 +59,7 @@ extern "C" ARM int func_020be924(void* arg0, int arg1, int arg2, int arg3,
     func_020bc4f8((Struct_020bc4f8_3*)var0, (int)((unsigned char*)arg5 + arg5->unknown_18_),
                                     arg4->unknown_0_, (int)var2);
 
-    SetSoundHandleVolume_020bc16c((Struct_020bc16c_2*)arg0, arg4->unknown_4_.unknown_2_);
+    SetSoundHandleVolume_020bc16c((Struct_020bc16c_2*)arg0, arg4->unknown_4_.volume_2_);
     func_020bc1ac((Struct_020bc1ac*)arg0, arg4->unknown_4_.unknown_3_);
     func_020bc210((Struct_02061c04_19*)arg0, arg6, arg7);
     return 1;

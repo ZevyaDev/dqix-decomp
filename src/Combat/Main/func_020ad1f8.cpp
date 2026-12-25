@@ -24,7 +24,7 @@ struct Struct_020ad1f8 {
 };
 
 struct Struct_020ad1f8_2 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     char unknown_2_[0x2700 - 2];
     struct Struct_020ad1f8 unknown_2700_;
 };
@@ -38,7 +38,7 @@ extern "C" ARM void func_020ad1f8(struct Struct_020ad1f8_2* arg0) {
     GameObject* var1 = var0->GetUnknownGameObject();
     Vector3i var2 = var1->obj3D_.position_;
 
-    if (arg0->unknown_0_ == 0x1198) {
+    if (arg0->zoneId_0_ == 0x1198) {
         if (arg0->unknown_2700_.unknown_b4_ == 1) {
             func_0201bd04(arg0, 7, 0);
             func_0201bd04(arg0, 8, 0);
@@ -54,7 +54,7 @@ extern "C" ARM void func_020ad1f8(struct Struct_020ad1f8_2* arg0) {
             SetObject3DPosition_020407b4((struct Struct_02040774_2*)var1, -0xc4cc, 0x42b8, -0xe385);
         }
         return;
-    } else if (arg0->unknown_0_ == 0x10cd) {
+    } else if (arg0->zoneId_0_ == 0x10cd) {
         if (arg0->unknown_2700_.unknown_b4_ == 3) {
             func_0201bd04(arg0, 2, 0);
             func_0201bd04(arg0, 1, 0);
@@ -68,7 +68,7 @@ extern "C" ARM void func_020ad1f8(struct Struct_020ad1f8_2* arg0) {
             SetObject3DPosition_020407b4((struct Struct_02040774_2*)var1, 0, -0x5ccc, 0x2000);
         }
         return;
-    } else if (arg0->unknown_0_ == 0x1130) {
+    } else if (arg0->zoneId_0_ == 0x1130) {
         int var3 = GetStoryChapter_0201079c((char*)var0);
         if (arg0->unknown_2700_.unknown_b4_ == 5 || var3 >= 0x13) {
             func_0201bd04(arg0, 0x17, 0);

@@ -27,16 +27,16 @@ struct Struct_ov003_021716f8 {
     char unknown_0_[0x34c];
     int unknown_34c_;
     char unknown_350_[Enum_ov003_021716f8_1828 - 0x350];
-    int unknown_724_;
+    int hasReceivedData_724_;
     char unknown_728_[4];
-    unsigned int unknown_72c_;
+    unsigned int exchangeTime_72c_;
 };
 
 // USA: func_ov003_021716f8
 extern "C" ARM void func_ov003_021716f8(struct Struct_ov003_021716f8* arg0) {
     unsigned char* var0 = (unsigned char*)arg0;
 
-    if (arg0->unknown_724_ != 0) {
+    if (arg0->hasReceivedData_724_ != 0) {
 #if defined(jpn)
         func_ov003_021714f0(arg0);
 #else
@@ -46,8 +46,8 @@ extern "C" ARM void func_ov003_021716f8(struct Struct_ov003_021716f8* arg0) {
         var0[0] = 3;
     }
 
-    arg0->unknown_72c_ += GameState::GetInstance()->GetEffectiveDeltaTime();
-    if (arg0->unknown_72c_ <= 0xbb8) return;
+    arg0->exchangeTime_72c_ += GameState::GetInstance()->GetEffectiveDeltaTime();
+    if (arg0->exchangeTime_72c_ <= 0xbb8) return;
 
     func_0202ae18();
     StopLocalWireless_0202b0f4();

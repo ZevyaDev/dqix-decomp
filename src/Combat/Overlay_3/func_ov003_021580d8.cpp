@@ -16,16 +16,16 @@ extern char gStringFormat_ov003_0217fce0;
 
 struct Struct_ov003_021580d8 {
     int unknown_0_;
-    char* unknown_4_;
-    int unknown_8_;
+    char* pText_4_;
+    int pNext_8_;
     char unknown_c_[0x38];
     char unknown_44_[0x200];
 };
 
 struct Struct_ov003_021580d8_2 {
     int unknown_0_;
-    char* unknown_4_;
-    int unknown_8_;
+    char* pText_4_;
+    int pNext_8_;
 };
 
 // USA: func_ov003_021580d8
@@ -35,10 +35,10 @@ extern "C" ARM void func_ov003_021580d8(struct Struct_ov003_021580d8* arg0, stru
         return;
     }
     arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->unknown_4_ = arg1->unknown_4_;
-    arg0->unknown_8_ = arg1->unknown_8_;
-    arg0->unknown_4_ = arg0->unknown_44_;
-    var0 = arg1->unknown_4_;
+    arg0->pText_4_ = arg1->pText_4_;
+    arg0->pNext_8_ = arg1->pNext_8_;
+    arg0->pText_4_ = arg0->unknown_44_;
+    var0 = arg1->pText_4_;
     if (var0 == 0) {
         return;
     }

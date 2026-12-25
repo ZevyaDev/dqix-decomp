@@ -17,7 +17,7 @@ extern "C" void QueueNotice_02094030(int*, int, int, int);
 
 struct Struct_ov017_021b2698 {
     unsigned char unknown_0_[0x8];
-    int unknown_8_;
+    int state_8_;
     unsigned char unknown_c_[0x2c];
     int unknown_38_;
     unsigned char unknown_3c_[0xc];
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov017_021b2698(Struct_ov017_021b2698* arg0) {
         return 3;
     }
     if (UpdateMenu_ov011_02184694(data_ov017_021d83f0.pCurrentMenu_4_) != 0) {
-        return arg0->unknown_8_;
+        return arg0->state_8_;
     }
     GameResources* var0 = GetGameResources();
     #if defined(jpn)

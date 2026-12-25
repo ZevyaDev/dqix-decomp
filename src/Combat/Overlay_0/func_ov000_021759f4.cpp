@@ -51,17 +51,17 @@ struct Struct_ov000_021759f4_4 {
 };
 
 struct Struct_ov000_021759f4_5 {
-    short unknown_0_[4];
+    short savedActionIds_0_[4];
     signed char unknown_8_[4];
     signed char unknown_c_[4];
     char unknown_10_[0x20 - 0x10];
-    int unknown_20_;
+    int scriptedBattleId_20_;
 #if defined(jpn)
     char unknown1_24_[0x1faa - 0x24];
 #else
     char unknown_24_[0x1d72 - 0x24];
 #endif
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 
 struct Struct_ov000_021759f4 {
@@ -89,10 +89,10 @@ extern "C" ARM int func_ov000_021759f4(struct Struct_ov000_021759f4_5* arg0) {
     void* var0 = GetGameResources()->unknown_ptr_3718;
 #endif
     struct BattleSetup_020a36a8* var1 = func_ov017_021b8478(var0);
-    if (arg0->unknown_1d72_ & 0x200) {
+    if (arg0->flags_1d72_ & 0x200) {
         return 0;
     }
-    if (arg0->unknown_1d72_ & 0x400) {
+    if (arg0->flags_1d72_ & 0x400) {
         return 0;
     }
     if (var1 != NULL && !IsProtagonistBattleOwner_020a36a8(var1)) {
@@ -123,10 +123,10 @@ extern "C" ARM int func_ov000_021759f4(struct Struct_ov000_021759f4_5* arg0) {
         if (var10 != var7->unknown_26_) {
             break;
         }
-        arg0->unknown_0_[var6] = var7->unknown_26_;
+        arg0->savedActionIds_0_[var6] = var7->unknown_26_;
         arg0->unknown_8_[var6] = var7->unknown_1d_;
         arg0->unknown_c_[var6] = var7->unknown_2e_;
-        if (arg0->unknown_20_ >= 0 && (var9 == 6 || var9 == 0xb)) {
+        if (arg0->scriptedBattleId_20_ >= 0 && (var9 == 6 || var9 == 0xb)) {
             var4++;
         }
         var5++;

@@ -5,7 +5,7 @@ extern "C" int func_020bbe1c(int);
 struct Struct_020bc948 {
     char unknown_0_[0x44];
     int unknown_44_;
-    int unknown_48_;
+    int channelCount_48_;
     unsigned char unknown_4c_[1];
 };
 
@@ -23,7 +23,7 @@ extern "C" ARM int func_020bc948(struct Struct_020bc948* arg0, int arg1, unsigne
     if (func_020bbe1c(var0) == 0) {
         return 0;
     }
-    arg0->unknown_48_ = arg1;
+    arg0->channelCount_48_ = arg1;
     arg0->unknown_44_ = var0;
     return 1;
 }

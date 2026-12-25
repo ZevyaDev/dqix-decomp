@@ -36,8 +36,8 @@ struct Struct_ov008_0218aee4_2 {
 struct Struct_ov008_0218aee4_3 {
     char unknown_0_[0x18];
     char unknown_18_[0x1f4 - 0x18];
-    void* unknown_1f4_;
-    Struct_ov008_0218aee4_2* unknown_1f8_;
+    void* pSpriteSet_1f4_;
+    Struct_ov008_0218aee4_2* pMetatiles_1f8_;
     char unknown_1fc_[LOW_REGION(0xe95, 0xe99) - 0x1fc];
     signed char unknown_e99_;
 };
@@ -55,14 +55,14 @@ extern "C" ARM void func_ov008_0218aee4(Struct_ov008_0218aee4_3* arg0) {
     }
     short var1 = var0->tileX_ac_ * 8;
     short var2 = var0->tileY_ae_;
-    Struct_ov008_0218aee4_2* var3 = arg0->unknown_1f8_;
+    Struct_ov008_0218aee4_2* var3 = arg0->pMetatiles_1f8_;
     short var4 = var0->width_a8_;
     var3->unknown_f0_[0].unknown_14_ = (var1 - 1) << 12;
     short var5 = var2 * 8;
     var3->unknown_f0_[0].unknown_18_ = (var5 - 1) << 12;
-    ((OBJSpriteSet*)(arg0->unknown_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->unknown_f0_[0]));
-    var3 = arg0->unknown_1f8_;
+    ((OBJSpriteSet*)(arg0->pSpriteSet_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->unknown_f0_[0]));
+    var3 = arg0->pMetatiles_1f8_;
     var3->unknown_f0_[1].unknown_14_ = LOW_REGION((var1 + 0x50), (var1 + (short)(var4 * 8) - 8)) << 12;
     var3->unknown_f0_[1].unknown_18_ = (var5 - 1) << 12;
-    ((OBJSpriteSet*)(arg0->unknown_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->unknown_f0_[1]));
+    ((OBJSpriteSet*)(arg0->pSpriteSet_1f4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&var3->unknown_f0_[1]));
 }

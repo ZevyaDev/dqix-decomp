@@ -35,11 +35,11 @@ extern Struct_ov003_0217faa4 gEquipmentListEntryIndices_ov003_0217faa4;
 
 struct Struct_ov003_02177410 {
     char unknown_0_[4];
-    int unknown_4_;
-    unsigned int unknown_8_0_ : 4;
+    int pName_4_;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     char unknown_c_[0x18 - 0xc];
-    short unknown_18_;
+    short itemId_18_;
     char unknown_1a_[0x20 - 0x1a];
 };
 
@@ -90,8 +90,8 @@ extern "C" ARM void func_ov003_02177410(Struct_ov003_02177410_4* arg0) {
             if (var10 == NULL) {
                 continue;
             }
-            if (var10->unknown_18_ > 0 && var10->unknown_8_0_ != 0xb) {
-                var7 = var10->unknown_4_;
+            if (var10->itemId_18_ > 0 && var10->category_8_0_ != 0xb) {
+                var7 = var10->pName_4_;
                 var8 = 0xf;
             }
         }
