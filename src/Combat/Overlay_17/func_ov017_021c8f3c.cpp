@@ -9,16 +9,16 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c8f3c_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
+    unsigned short id_0_;
+    unsigned short zoneId_2_;
     unsigned short unknown_4_0_ : 4;
     short unknown_4_4_ : 3;
     unsigned short unknown_4_7_ : 9;
-    short unknown_6_;
-    unsigned char unknown_8_;
-    unsigned char unknown_9_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
+    short monsterId_6_;
+    unsigned char monsterFlags_8_;
+    unsigned char targetObjectIndex_9_;
+    unsigned short nodeIndex_a_;
+    unsigned short targetNodeId_c_;
 };
 
 struct Struct_ov017_021c8f3c_3 {
@@ -69,16 +69,16 @@ extern "C" ARM void func_ov017_021c8f3c(int arg0, int arg1) {
     if (var3 == NULL) {
         return;
     }
-    var0.unknown_0_ = var3->unknown_16a_;
+    var0.id_0_ = var3->unknown_16a_;
     var0.unknown_4_4_ = arg1;
-    var0.unknown_2_ = var3->unknown_0_.GetField06();
-    var0.unknown_6_ = var3->unknown_0_.unknown_2_;
+    var0.zoneId_2_ = var3->unknown_0_.GetField06();
+    var0.monsterId_6_ = var3->unknown_0_.unknown_2_;
     var0.unknown_4_0_ = (unsigned short)((arg0 - 0x70) % 12);
     var0.unknown_4_7_ = var3->unknown_168_;
-    var0.unknown_8_ = var3->unknown_17d_;
-    var0.unknown_a_ = var3->unknown_b8_;
-    var0.unknown_c_ = var3->unknown_164_;
-    var0.unknown_9_ = var3->unknown_166_;
+    var0.monsterFlags_8_ = var3->unknown_17d_;
+    var0.nodeIndex_a_ = var3->unknown_b8_;
+    var0.targetNodeId_c_ = var3->unknown_164_;
+    var0.targetObjectIndex_9_ = var3->unknown_166_;
 
     var1.unknown_0_ = var3->unknown_16a_;
     Vector3i* var4 = &var3->unknown_0_.position_;

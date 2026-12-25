@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov003_0216724c {
-	void* unknown_0_;
+	void* characterData_0_;
 	SafeAllocator* unknown_4_;
 };
 
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov003_0216724c(struct Struct_ov003_0216724c* arg0, Safe
 		void* var3 = arg1->Allocate(var2);
 		arg0->unknown_4_[var0].CreateTypeA(var3, var2);
 	}
-	if (arg0->unknown_0_ == NULL) {
-		arg0->unknown_0_ = arg1->Allocate(0x4000);
+	if (arg0->characterData_0_ == NULL) {
+		arg0->characterData_0_ = arg1->Allocate(0x4000);
 	}
 }

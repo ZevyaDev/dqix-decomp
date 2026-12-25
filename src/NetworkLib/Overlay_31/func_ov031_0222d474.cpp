@@ -15,9 +15,9 @@ extern Struct_ov031_02248eb4_2 gTextEntryMessageIds_ov031_02248eb4;
 
 struct Struct_ov031_0222d474 {
 	char unknown_0_[4];
-	unsigned int* unknown_4_;
+	unsigned int* pCursorOAMEntry_4_;
 	char unknown_8_[0x2a - 8];
-	unsigned char unknown_2a_;
+	unsigned char choice_2a_;
 };
 extern Struct_ov031_0222d474* gTextEntryPage_ov031_02290c94;
 
@@ -30,8 +30,8 @@ extern "C" ARM void func_ov031_0222d474() {
 		return;
 	}
 	Struct_ov031_0222d474* var1 = gTextEntryPage_ov031_02290c94;
-	if (var1->unknown_2a_ == 0) {
-		*var1->unknown_4_ &= 0xc1fffcff;
+	if (var1->choice_2a_ == 0) {
+		*var1->pCursorOAMEntry_4_ &= 0xc1fffcff;
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222ce24);
 		return;
 	}

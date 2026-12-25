@@ -8,9 +8,9 @@ extern "C" bool IsDialogOpen_ov031_02237eb0(void);
 
 struct Struct_ov031_0222e0f8 {
 	unsigned char unknown_0_[4];
-	int* unknown_4_;
+	int* pCursorOAMEntry_4_;
 	unsigned char unknown_8_[0x15 - 8];
-	unsigned char unknown_15_;
+	unsigned char choice_15_;
 };
 extern Struct_ov031_0222e0f8* gAddressEntryPage_ov031_02290c98;
 
@@ -26,8 +26,8 @@ extern "C" ARM void func_ov031_0222e0f8(void) {
 	if (IsDialogOpen_ov031_02237eb0()) return;
 
 	Struct_ov031_0222e0f8* var1 = gAddressEntryPage_ov031_02290c98;
-	if (var1->unknown_15_ == 0) {
-		*var1->unknown_4_ &= 0xc1fffcff;
+	if (var1->choice_15_ == 0) {
+		*var1->pCursorOAMEntry_4_ &= 0xc1fffcff;
 		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222d9a4);
 		return;
 	}

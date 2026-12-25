@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
 struct Struct_ov017_021c8f3c_2 {
-	unsigned short unknown_0_;
-	unsigned short unknown_2_;
+	unsigned short id_0_;
+	unsigned short zoneId_2_;
 	unsigned short unknown_4_;
-	unsigned short unknown_6_;
-	unsigned char unknown_8_;
-	unsigned char unknown_9_;
-	unsigned short unknown_a_;
-	unsigned short unknown_c_;
+	unsigned short monsterId_6_;
+	unsigned char monsterFlags_8_;
+	unsigned char targetObjectIndex_9_;
+	unsigned short nodeIndex_a_;
+	unsigned short targetNodeId_c_;
 };
 extern "C" void func_ov017_021c90b4(Struct_ov017_021c8f3c_2* arg0, Struct_ov017_021c8f3c_2* arg1);
 
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov017_021d451c(Struct_ov017_021d451c* arg0, Struct_ov01
 	Struct_ov017_021d451c* var1 = NULL;
 	int var2;
 	for (var2 = 0; var2 < 0x30; var2++) {
-		if (arg1->unknown_0_ == arg0[var2].id_2_) {
+		if (arg1->id_0_ == arg0[var2].id_2_) {
 			var0 = &arg0[var2];
 			break;
 		}
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov017_021d451c(Struct_ov017_021d451c* arg0, Struct_ov01
 	}
 	if (var0 != NULL) {
 		func_ov017_021c90b4(&var0->unknown_4_, arg1);
-		var0->id_2_ = arg1->unknown_0_;
+		var0->id_2_ = arg1->id_0_;
 		var0->flags_0_ |= 0x1;
 		func_ov017_021d46a4(arg0, var0);
 		return;
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov017_021d451c(Struct_ov017_021d451c* arg0, Struct_ov01
 		return;
 	}
 	func_ov017_021c90b4(&var1->unknown_4_, arg1);
-	var1->id_2_ = arg1->unknown_0_;
+	var1->id_2_ = arg1->id_0_;
 	var1->flags_0_ |= 0x1;
 	func_ov017_021d46a4(arg0, var1);
 }

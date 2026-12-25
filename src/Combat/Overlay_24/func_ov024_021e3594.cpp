@@ -11,7 +11,7 @@ struct Struct_ov024_021e3594_4 {
 	unsigned int unknown_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 	char unknown_8_[0x32 - 8];
-	short unknown_32_;
+	short stages_32_;
 };
 struct Struct_ov024_021e3594_5 { char unknown_0_[0x50]; unsigned char unknown_50_; };
 
@@ -32,7 +32,7 @@ extern "C" ARM unsigned long long func_ov024_021e3594(struct Struct_ov024_021e35
 	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
 	if (!var0) return 0;
 	int var1 = NextRandomMax((struct Random*)arg0->pBattle_10_, 100);
-	int var2 = arg3->unknown_32_;
+	int var2 = arg3->stages_32_;
 	if (var2 < -2) var2 = -2;
 	if (var2 > 2) var2 = 2;
 	int var3 = 0;

@@ -267,7 +267,7 @@ struct Struct_ov009_02188ee8 {
     char unknown_20_[0x18];
     unsigned short unknown_38_;
     char unknown_3a_[2];
-    unsigned char unknown_3c_, unknown_3d_;
+    unsigned char unknown_3c_, hasRowWrap_3d_;
     char unknown_3e_[2];
 };
 struct Struct_ov009_02188ee8_2 { void* unknown_0_; char unknown_4_[0x14]; int unknown_18_; unsigned short unknown_1c_; };
@@ -318,7 +318,7 @@ extern "C" int func_ov009_02188b14(Struct_ov009_021842a0_2*, int, int);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&controls->unknown_800_, total); \
     controls->unknown_800_.unknown_4_ = 1; \
     SetMenuCursorIndex_0205bb04(&controls->unknown_800_, selected); \
-    controls->unknown_800_.unknown_3d_ = 0
+    controls->unknown_800_.hasRowWrap_3d_ = 0
 
 #define TAB_CURSOR(selected) \
     arg0->cursorX_c4c_ = ((selected) << 4) + 0x78; \

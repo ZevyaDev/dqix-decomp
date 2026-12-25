@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct OAMEntry_ov031_0223ba20_2 {
-    int unknown_0_;
+    int words01_0_;
     int unknown_4_;
 };
 
@@ -25,7 +25,7 @@ extern "C" ARM void FreeSprite_ov031_0223ba20(void* sprite) {
     int entryCount = allocation->oamCount_c_;
     if (entryCount > 0) {
         do {
-            entry->unknown_0_ = (entry->unknown_0_ & 0xc1fffcff) | 0x200;
+            entry->words01_0_ = (entry->words01_0_ & 0xc1fffcff) | 0x200;
             i++;
             entry++;
         } while (i < allocation->oamCount_c_);

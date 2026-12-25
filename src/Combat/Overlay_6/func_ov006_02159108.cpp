@@ -12,7 +12,7 @@ struct Struct_ov006_02159108 {
 	unsigned char** unknown_4c_;
 	unsigned short* pEntryCounts_50_;
 	unsigned char unknown_54_[0x372 - R(0x4c, 0x54)];
-	unsigned short unknown_372_[3];
+	unsigned short ingredientCategories_372_[3];
 	short ingredientIds_378_[3];
 	unsigned char unknown_37e_[0x38c - 0x37e];
 	unsigned char unknown_38c_[3];
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov006_02159108(struct Struct_ov006_02159108* arg0, int 
 	}
 	for (var4 = 0; var4 < 3; var4++) {
 		if (arg0->ingredientIds_378_[var4] <= 0) {
-			arg0->unknown_372_[var4] = arg1;
+			arg0->ingredientCategories_372_[var4] = arg1;
 			arg0->ingredientIds_378_[var4] = arg2;
 			arg0->unknown_38c_[var4] = arg3;
 			return;

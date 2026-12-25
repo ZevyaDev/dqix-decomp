@@ -60,7 +60,7 @@ struct Struct_ov004_0216a610_3 {
     char unknown_0_[8][0x30];
 #endif
     char unknown_180_[0x10];
-    struct Struct_ov004_0216a610_2* unknown_190_;
+    struct Struct_ov004_0216a610_2* pPalsList_190_;
 };
 
 extern "C" struct MenuGrid_ov004_02153e20* func_ov023_021f6524(void* arg0, int arg1);
@@ -74,7 +74,7 @@ extern struct Struct_ov004_0216a610_3* gPalsMenu_ov004_02171030;
 
 // USA: func_ov004_0216a610
 extern "C" ARM int func_ov004_0216a610(void* arg0) {
-    struct Struct_ov004_0216a610_2* var0 = gPalsMenu_ov004_02171030->unknown_190_;
+    struct Struct_ov004_0216a610_2* var0 = gPalsMenu_ov004_02171030->pPalsList_190_;
     if (var0 == 0) {
         return 0;
     }

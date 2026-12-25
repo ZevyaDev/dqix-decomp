@@ -56,7 +56,7 @@ struct Struct_0207853c_2 {
     short objectIndex_4_;
     unsigned short unknown_6_;
     char unknown_8_[0x3c];
-    int unknown_44_; int unknown_48_; int unknown_4c_;
+    int positionX_44_; int unknown_48_; int unknown_4c_;
     char unknown_50_[0x62];
     short moveSpeed_b2_;
     char unknown_b4_[0xc4];
@@ -73,7 +73,7 @@ extern "C" ARM int EnterFieldMonsterFadeOutState_0207853c(struct Struct_0207853c
         void* effectManager = GetEffectManager_02057924();
         struct EffectParams_02078398_2 effectParams;
         InitEffectParams_02078484(&effectParams);
-        *(Vector3i*)&effectParams.unknown_2c_ = *(Vector3i const*)&monster->unknown_44_;
+        *(Vector3i*)&effectParams.unknown_2c_ = *(Vector3i const*)&monster->positionX_44_;
         const Vector3fix& scale = ((Object3D*)monster)->GetScale();
         *(Vector3i*)&effectParams.unknown_44_ = *(Vector3i const*)((int*)&scale);
         PlayEffect_02057fb4(effectManager, monster->fadeOutEffectId_178_, &effectParams);

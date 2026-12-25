@@ -25,8 +25,8 @@ struct Struct_ov008_02186964_2 {
     char unknown_b11_[0xb18 - 0xb11];
     unsigned int flags_b18_;
     char unknown_b1c_[0xb28 - 0xb1c];
-    unsigned char unknown_b28_;
-    unsigned char unknown_b29_;
+    unsigned char listId_b28_;
+    unsigned char firstVisibleIndex_b29_;
 };
 
 // USA: func_ov008_02186964
@@ -44,17 +44,17 @@ extern "C" ARM void func_ov008_02186964(Struct_ov008_02186964_2* arg0) {
         var3 = arg0->entryCount_74c_;
         var0 = var3;
         for (int var4 = 0; var4 < var3; var4++) {
-            if (arg0->unknown_b28_ == arg0->unknown_744_[var4]) {
+            if (arg0->listId_b28_ == arg0->unknown_744_[var4]) {
                 var2 = var4;
                 break;
             }
         }
         if (var3 > 6) {
             arg0->flags_b18_ |= 0x10;
-            if (var2 > arg0->unknown_b29_ + 5) {
-                arg0->unknown_b29_ = var2 - 5;
-            } else if (var2 < arg0->unknown_b29_) {
-                arg0->unknown_b29_ = var2;
+            if (var2 > arg0->firstVisibleIndex_b29_ + 5) {
+                arg0->firstVisibleIndex_b29_ = var2 - 5;
+            } else if (var2 < arg0->firstVisibleIndex_b29_) {
+                arg0->firstVisibleIndex_b29_ = var2;
             }
         }
     }

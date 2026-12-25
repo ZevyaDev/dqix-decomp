@@ -7,7 +7,7 @@ struct Struct_ov031_02222ddc_3 {
 };
 struct Struct_ov031_0222408c {
     unsigned char unknown_0_[0x60];
-    Struct_ov031_02222ddc_3* unknown_60_;
+    Struct_ov031_02222ddc_3* pFirstKeySprite_60_;
     unsigned char unknown_64_[0xb9];
     unsigned char characterSet_11d_;
 };
@@ -25,7 +25,7 @@ static inline void inline_ov031_0222408c(const Struct_ov031_02222ddc_3* arg0, un
 extern "C" ARM void func_ov031_0222408c(void* arg0) {
     Struct_ov031_0222408c* var0 = gKeyboard_ov031_02250bfc;
     int var1, var2;
-    inline_ov031_0222408c(var0->unknown_60_, (unsigned long*)&var1, (unsigned long*)&var2);
+    inline_ov031_0222408c(var0->pFirstKeySprite_60_, (unsigned long*)&var1, (unsigned long*)&var2);
     var2 -= 12;
     if (var2 > 0x67) {
         SetKeyboardRowY_ov031_02224ca4(var0->characterSet_11d_, 1, var2);

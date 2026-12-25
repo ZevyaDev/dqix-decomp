@@ -13,7 +13,7 @@ extern "C" void func_ov031_0222e3e8(void);
 extern "C" void func_ov031_02233e4c(void);
 
 struct Struct_ov031_02290cd0_3 {
-    unsigned char unknown_0_;
+    unsigned char isConnectionSuccessful_0_;
     unsigned char unknown_1_[3];
     int unknown_4_;
 };
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_02233ce0(void) {
     RemoveWaitIndicator_ov031_02222bdc();
     CloseScreenTextLayer_ov031_0223c7c4(0);
     HideScreenLayers_ov031_0223cbbc(0, 0x15);
-    if (gConnectionTestPage_ov031_02290cd0.unknown_0_ == 0) {
+    if (gConnectionTestPage_ov031_02290cd0.isConnectionSuccessful_0_ == 0) {
         SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 1);
         SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222e3e8);
     } else {

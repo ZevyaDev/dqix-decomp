@@ -13,7 +13,7 @@ struct Struct_ov031_0223dabc {
     Struct_ov031_0223dabc_3 unknown_180_;
     Struct_ov031_0223dabc_3 unknown_18c_;
     Struct_ov031_0223d858* unknown_198_;
-    Struct_ov031_0223dabc_2* unknown_19c_;
+    Struct_ov031_0223dabc_2* pFreeStack_19c_;
 };
 extern Struct_ov031_0223dabc* gOBJCharacterAllocators_ov031_02290d64;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int, int);
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov031_0223dabc() {
     int var1 = 0;
     do {
         Struct_ov031_0223dabc_2* var2 = CreateFilledPointerStack_ov031_0223beec(0x20, (int)inline_ov031_0223dabc(var1)->unknown_0_, 0xc);
-        inline_ov031_0223dabc(var1)->unknown_19c_ = var2;
+        inline_ov031_0223dabc(var1)->pFreeStack_19c_ = var2;
         Struct_ov031_0223d858* var3 = func_ov031_0223d858();
         inline_ov031_0223dabc(var1)->unknown_198_ = var3;
         inline_ov031_0223dabc(var1)->unknown_180_.unknown_8_ = 0x300;

@@ -17,13 +17,13 @@ struct Struct_ov006_021571cc {
 
 struct Struct_ov006_021553bc {
     unsigned char unknown_0_[Enum_ov006_021571cc_2788];
-    Struct_ov006_021571cc unknown_ae4_;
+    Struct_ov006_021571cc itemInfoPanel_ae4_;
 };
 
 // USA: func_ov006_021571cc
 extern "C" ARM void func_ov006_021571cc(struct Struct_ov006_021553bc* arg0) {
-    int var0 = (arg0->unknown_ae4_.unknown_774_ & 0x800) != 0;
+    int var0 = (arg0->itemInfoPanel_ae4_.unknown_774_ & 0x800) != 0;
     if (var0) {
-        func_ov023_021dd344(&arg0->unknown_ae4_);
+        func_ov023_021dd344(&arg0->itemInfoPanel_ae4_);
     }
 }

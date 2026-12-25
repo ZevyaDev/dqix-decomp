@@ -24,7 +24,7 @@ struct Struct_ov002_0215be00_2 {
     unsigned char unknown_0_[Enum_ov002_0215be00_3784];
     TextWindowManager_ov002_0215be00 windowManager_ec8_;
     unsigned char unknown_f80_[Enum_ov002_0215be00_7096 - Enum_ov002_0215be00_3784 - sizeof(TextWindowManager_ov002_0215be00)];
-    int unknown_1bb8_;
+    int activeWindowId_1bb8_;
 };
 extern "C" const TextWindowEntry_ov002_0216cb48 gTextWindowEntries_ov002_0216cb48[];
 extern "C" void GetMiscMenuEntries_ov002_02156080(void*, short*, short*);
@@ -55,7 +55,7 @@ extern "C" ARM void SetNextTextWindow_ov002_0215be00(Struct_ov002_0215be00_2* me
             if (heightReduction < 0) heightReduction = 0;
             windowManager->inline_ov002_0215be00_2(windowEntry->width_3_, windowEntry->height_4_ - heightReduction);
         }
-        if (windowEntry->windowId_0_ == Enum_ov002_0215be00_13 && menu->unknown_1bb8_ == Enum_ov002_0215be00_11) {
+        if (windowEntry->windowId_0_ == Enum_ov002_0215be00_13 && menu->activeWindowId_1bb8_ == Enum_ov002_0215be00_11) {
             windowManager->nextWidth_a0_ = Enum_ov002_0215be00_17;
             windowManager->nextHeight_a2_ = 16;
         }

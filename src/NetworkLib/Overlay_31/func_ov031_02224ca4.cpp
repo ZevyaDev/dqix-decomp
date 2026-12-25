@@ -6,7 +6,7 @@ struct Struct_020b0a1c {
     unsigned short unknown_6_;
 };
 struct Struct_ov031_022489c0 {
-    unsigned short unknown_0_;
+    unsigned short xOrWidth_0_;
     unsigned short unknown_2_;
 };
 struct Struct_ov031_022489cc {
@@ -63,7 +63,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
             unsigned char keyY = y;
             do {
                 inline_020b0a1c(gKeyboard_ov031_02250bfc->keySprites_30_[key]);
-                inline_ov031_02224ca4(gKeyboard_ov031_02250bfc->keySprites_30_[key], (unsigned int)gKeyboardKeyPositions_ov031_02248a0c[key].unknown_0_ << 23 >> 7, keyY);
+                inline_ov031_02224ca4(gKeyboard_ov031_02250bfc->keySprites_30_[key], (unsigned int)gKeyboardKeyPositions_ov031_02248a0c[key].xOrWidth_0_ << 23 >> 7, keyY);
                 i++;
                 key++;
             } while (i < *rowKeyCount);
@@ -71,7 +71,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
     }
     if (row < 4) {
         Keyboard_ov031_02224ca4* keyboard = gKeyboard_ov031_02250bfc;
-        func_ov031_0223ca54(keyboard->rowTextLayers_0_[characterSet][row], gKeyboardKeyPositions_ov031_02248a0c[firstKey].unknown_0_, y, keyboard->rowTextSprites_104_[row], 2);
+        func_ov031_0223ca54(keyboard->rowTextLayers_0_[characterSet][row], gKeyboardKeyPositions_ov031_02248a0c[firstKey].xOrWidth_0_, y, keyboard->rowTextSprites_104_[row], 2);
     }
     specialKey = FastIntModulus(row + 3, 4);
     {
@@ -81,7 +81,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
             unsigned char specialKeyY = y;
             do {
                 inline_020b0a1c(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[specialKey]);
-                inline_ov031_02224ca4(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[specialKey], (unsigned int)gKeyboardSpecialKeyPositions_ov031_022489e4[specialKey].unknown_0_ << 23 >> 7, specialKeyY);
+                inline_ov031_02224ca4(gKeyboard_ov031_02250bfc->specialKeySprites_ec_[specialKey], (unsigned int)gKeyboardSpecialKeyPositions_ov031_022489e4[specialKey].xOrWidth_0_ << 23 >> 7, specialKeyY);
                 i++;
             } while (i < *rowSpecialKeyCount);
         }
@@ -92,7 +92,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
         if (button < *rowButtonCount) {
             do {
                 SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->buttonSprites_fc_[button], -1, 0, 0);
-                SetSpritePosition_ov031_0223bbd8(gKeyboard_ov031_02250bfc->buttonSprites_fc_[button], -1, gKeyboardButtonPositions_ov031_022489dc[button].unknown_0_, y);
+                SetSpritePosition_ov031_0223bbd8(gKeyboard_ov031_02250bfc->buttonSprites_fc_[button], -1, gKeyboardButtonPositions_ov031_022489dc[button].xOrWidth_0_, y);
                 button++;
             } while (button < *rowButtonCount);
         }

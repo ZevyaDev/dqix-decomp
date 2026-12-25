@@ -7,7 +7,7 @@
 #define func_020100bc func_0200ff18
 #endif
 
-struct Struct_ov001_02158ae4 { int unknown_0_; };
+struct Struct_ov001_02158ae4 { int type_0_; };
 struct Struct_ov001_02158ae4_2 { Struct_ov001_02158ae4* unknown_0_; Struct_ov001_02158ae4* unknown_4_; };
 struct Struct_ov001_02158ae4_3 {
     char unknown_0_[8];
@@ -73,8 +73,8 @@ extern "C" ARM void func_ov001_02158ae4(Struct_ov001_02158ae4_3* arg0) {
         }
         var0 = *var9;
         while (var0) {
-            if (var0->unknown_0_ > 0 && var0->unknown_0_ < 19) {
-                int var11 = gCameraCommandHandlers_ov001_02164c54[var0->unknown_0_](var0, arg0);
+            if (var0->type_0_ > 0 && var0->type_0_ < 19) {
+                int var11 = gCameraCommandHandlers_ov001_02164c54[var0->type_0_](var0, arg0);
                 if (var11 == 0) {
                 } else if (var11 == 1) break;
                 else if (var11 == 2) {
