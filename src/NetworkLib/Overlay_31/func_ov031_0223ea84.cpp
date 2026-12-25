@@ -15,7 +15,7 @@ struct Struct_ov031_0223ea84_2 {
     void (*unknown_8_)(Enum_ov031_0223ea84, Enum_ov031_0223ea84_B, int);
     void* unknown_c_;
     void* unknown_10_;
-    int contentsSize_14_;
+    int unknown_14_;
     void* unknown_18_;
     void* unknown_1c_;
     void* unknown_20_;

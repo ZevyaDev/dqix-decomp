@@ -30,7 +30,7 @@ struct Struct_ov031_0221db48_2 { unsigned char unknown_0_[128]; };
 
 struct Struct_ov031_0224e6e0_7 {
     char unknown_0_[0x30];
-    unsigned int receivedKeyTypes_30_;
+    unsigned int receivedKeyFlags_30_;
 };
 extern unsigned char gAOSSKeyBlockTypes_ov031_0224b06c[];
 extern Struct_ov031_0224e6e0_7 gAOSSSession_ov031_0224e6e0;
@@ -88,6 +88,6 @@ found:
         var3 -= var8;
         arg1 = (Struct_ov031_0221db48_3*)((char*)arg1 + var8);
     } while (var3 > 0);
-    gAOSSSession_ov031_0224e6e0.receivedKeyTypes_30_ |= var0;
+    gAOSSSession_ov031_0224e6e0.receivedKeyFlags_30_ |= var0;
     return 0;
 }

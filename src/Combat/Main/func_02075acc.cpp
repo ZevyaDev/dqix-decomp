@@ -10,7 +10,7 @@ extern "C" int AwaitCardReadManagerIdle_020d0834();
 extern "C" void func_020d05ec(const void* arg0, int arg1, unsigned int arg2, void (*arg3)(void*), int arg4, int arg5, int arg6, int arg7, int arg8);
 
 struct Struct_02108dfc {
-    unsigned char isAccessFinished_0_;
+    unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short lockOwnerID_2_;
     void* pSaveBuffer_4_;
@@ -38,7 +38,7 @@ extern "C" ARM int WriteSaveMemory_02075acc(int offset, void* source, unsigned i
         return 0;
     }
 
-    gSaveMemoryState_02108dfc.isAccessFinished_0_ = 0;
+    gSaveMemoryState_02108dfc.unknown_0_ = 0;
     isSuccess = 1;
     LockSaveMemoryAccess_020d0040((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
 
@@ -67,7 +67,7 @@ extern "C" ARM int WriteSaveMemory_02075acc(int offset, void* source, unsigned i
             isSuccess = 0;
         }
         UnlockSaveMemoryAccess_020d0050((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
-        gSaveMemoryState_02108dfc.isAccessFinished_0_ = 1;
+        gSaveMemoryState_02108dfc.unknown_0_ = 1;
     }
 
     return isSuccess;

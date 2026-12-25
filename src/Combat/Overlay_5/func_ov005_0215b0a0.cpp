@@ -19,7 +19,7 @@ struct Struct_ov005_0215b0a0 {
     char unknown1_0_[0x80];
 #endif
 };
-struct Struct_ov005_0215acc0 { char unknown_0_[0xdf4]; ItemTable_0201099c_10* pItemTable_df4_; char unknown_df8_[LOW_REGION(0x2f38, 0x2fc0)]; unsigned char unknown_3db8_; char unknown_3db9_[3]; unsigned char unknown_3dbc_; char unknown_3dbd_[0xc7]; Struct_ov005_0215b0a0 equippedNameGlyphCodes_3e84_[8]; unsigned char unknown_4284_[8]; };
+struct Struct_ov005_0215acc0 { char unknown_0_[0xdf4]; ItemTable_0201099c_10* pItemTable_df4_; char unknown_df8_[LOW_REGION(0x2f38, 0x2fc0)]; unsigned char mode_3db8_; char unknown_3db9_[3]; unsigned char categoryIndex_3dbc_; char unknown_3dbd_[0xc7]; Struct_ov005_0215b0a0 equippedNameGlyphCodes_3e84_[8]; unsigned char unknown_4284_[8]; };
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14*);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
@@ -44,7 +44,7 @@ extern "C" ARM void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_0
 #if defined(jpn)
     int color;
 #endif
-    if (equipMenuUI->unknown_3db8_ == 0) {
+    if (equipMenuUI->mode_3db8_ == 0) {
         for (int i = 0; i < 8; i++) {
 #if defined(jpn)
             if (FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[i]])) color = 0x7fff;
@@ -52,7 +52,7 @@ extern "C" ARM void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_0
 #else
             int color = FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[i]]) ? 0x7fff : 0x3def;
 #endif
-            if (i == equipMenuUI->unknown_3dbc_) color = 0xf0a;
+            if (i == equipMenuUI->categoryIndex_3dbc_) color = 0xf0a;
             int y = i * 24;
 #if !defined(jpn)
             if (equipMenuUI->unknown_4284_[i]) y -= 5;
@@ -72,14 +72,14 @@ extern "C" ARM void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_0
         }
     } else {
 #if defined(jpn)
-        if (FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[equipMenuUI->unknown_3dbc_]])) color = 0x7fff;
+        if (FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[equipMenuUI->categoryIndex_3dbc_]])) color = 0x7fff;
         else color = 0x3def;
 #else
-        int color = FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[equipMenuUI->unknown_3dbc_]]) ? 0x7fff : 0x3def;
+        int color = FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[equipMenuUI->categoryIndex_3dbc_]]) ? 0x7fff : 0x3def;
 #endif
-        if (equipMenuUI->unknown_3db8_ == 3) color = 0xf0a;
+        if (equipMenuUI->mode_3db8_ == 3) color = 0xf0a;
 #if !defined(jpn)
-        if (equipMenuUI->unknown_4284_[equipMenuUI->unknown_3dbc_]) selectedY -= 5;
+        if (equipMenuUI->unknown_4284_[equipMenuUI->categoryIndex_3dbc_]) selectedY -= 5;
 #endif
         REG_GEOMETRY[0] = 0;
         REG_GEOMETRY[0x2f] = 1;
@@ -87,9 +87,9 @@ extern "C" ARM void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_0
         REG_GEOMETRY[11] = 0;
         REG_GEOMETRY[11] = 0xffc01000;
 #if defined(jpn)
-        func_02045f3c(messageWindow, equipMenuUI->equippedNameGlyphCodes_3e84_[equipMenuUI->unknown_3dbc_].glyphCodes_0_, 160, selectedY, color, 10, 0, 0);
+        func_02045f3c(messageWindow, equipMenuUI->equippedNameGlyphCodes_3e84_[equipMenuUI->categoryIndex_3dbc_].glyphCodes_0_, 160, selectedY, color, 10, 0, 0);
 #else
-        func_02045f3c(messageWindow, &equipMenuUI->equippedNameGlyphCodes_3e84_[equipMenuUI->unknown_3dbc_], 160, selectedY, color, 10, 0, 0, 0, 9);
+        func_02045f3c(messageWindow, &equipMenuUI->equippedNameGlyphCodes_3e84_[equipMenuUI->categoryIndex_3dbc_], 160, selectedY, color, 10, 0, 0, 0, 9);
 #endif
         REG_END = 0;
         REG_GEOMETRY[1] = 1;

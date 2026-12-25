@@ -18,7 +18,7 @@ struct Struct_0201099c_3;
 struct Struct_ov005_02153ba4_2
 {
     char unknown_0_[LOW_REGION(0x4f8,0x4fc)];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 };
 
 struct ItemData_0201099c_9
@@ -63,7 +63,7 @@ extern "C" ARM void func_ov005_0215ae7c(Struct_ov005_02153954* arg0)
     MessageWindow_02021b84* var0 = GetMessageWindow_020421a0();
     GameState* var1 = GameState::GetInstance();
     PartyMember_02052e14* var2 =
-        (PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c(var1, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->unknown_4fc_);
+        (PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c(var1, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_);
     if (var2 == NULL)
         return;
     short* var3 = GetEquippedItems_02052e14(var2);

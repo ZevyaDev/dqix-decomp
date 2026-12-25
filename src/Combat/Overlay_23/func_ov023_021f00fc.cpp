@@ -72,7 +72,7 @@ extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
 void* func_0202ae18();
-void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, unsigned char arg2, int arg3);
+void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, unsigned char isExperienceGiven, int arg3);
 void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMonsterId, void* drops, unsigned char dropCount, signed char dropRecipientMask);
 int func_ov023_021f5150(Struct_ov023_021f00fc_4* arg0, Struct_ov023_021f00fc* arg1, int* arg2, int* arg3, int arg4);
 }

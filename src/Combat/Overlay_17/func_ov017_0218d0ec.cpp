@@ -36,8 +36,8 @@ extern "C" int IsBattleSceneRunning_ov017_021b8b54(void* battleManager);
 
 struct Struct_ov017_0218d0ec_4 { unsigned char unknown_0_[0x94]; float dayNightTimer_94_; int timeOfDayIndex_98_; };
 
-struct Struct_ov017_0218d0ec { unsigned char unknown_0_[8]; unsigned char* unknown_8_; };
-struct Struct_ov017_0218d0ec_2 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
+struct Struct_ov017_0218d0ec { unsigned char unknown_0_[8]; unsigned char* pMapRecord_8_; };
+struct Struct_ov017_0218d0ec_2 { unsigned char zoneType_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
 
 // USA: UpdateDayTimer_ov017_0218d0ec
 extern "C" ARM void UpdateDayTimer_ov017_0218d0ec(unsigned char* gameResources) {
@@ -49,10 +49,10 @@ extern "C" ARM void UpdateDayTimer_ov017_0218d0ec(unsigned char* gameResources) 
     if (GetGameMode_0200fb9c((char*)gameState) == 6) return;
     if (GetTitleState_0201201c(gameState) == 5) return;
 
-    Struct_ov017_0218d0ec_2* var3 = (Struct_ov017_0218d0ec_2*)(zone->unknown_8_ + 0xc);
-    unsigned int var4 = var3->unknown_0_0_;
+    Struct_ov017_0218d0ec_2* zoneTypeBits = (Struct_ov017_0218d0ec_2*)(zone->pMapRecord_8_ + 0xc);
+    unsigned int zoneType = zoneTypeBits->zoneType_0_0_;
     int var5 = 1;
-    if (var4 != 0 && var4 != 7) var5 = 0;
+    if (zoneType != 0 && zoneType != 7) var5 = 0;
 
     int previousTimeOfDay = gameState->GetTimeOfDay();
     if (var5 != 0) {

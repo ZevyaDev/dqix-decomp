@@ -75,7 +75,7 @@ extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" void* func_0202ae18(void);
 extern "C" int GetLevel_0202053c(void* gameObject);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char* window, int index, unsigned char width);
-extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char partyMemberIndex);
+extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char casterIndex);
 extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
 extern "C" int func_0201b588(int arg0);
 extern "C" int func_0201b5b0(int arg0);

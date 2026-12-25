@@ -7,9 +7,9 @@
 extern char gEnemyModelArchivePath_ov000_02183a2f[];
 
 // USA: LoadEnemyModelArchiveHeader_ov000_02166008
-extern "C" ARM unsigned int LoadEnemyModelArchiveHeader_ov000_02166008(void* battleScene, GPCReadPair* reader, int arg2) {
+extern "C" ARM unsigned int LoadEnemyModelArchiveHeader_ov000_02166008(void* battleScene, GPCReadPair* reader, int isLoaderLockTaken) {
     unsigned int bufferOffset;
-    if (arg2) {
+    if (isLoaderLockTaken) {
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
     }

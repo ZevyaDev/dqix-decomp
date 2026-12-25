@@ -104,8 +104,8 @@ extern "C" ARM void SwitchEquipMenuMember_ov023_021e4c18(struct Struct_ov023_021
 #endif
 
     member = gameState->GetGameObjectByIndex(equipMenu->selectableMembers_4ec_[memberSlot]);
-    unsigned short objectFlags = member->obj3D_.unknown_0_;
-    if ((objectFlags & 0x1000) || (objectFlags & 0x800) || (objectFlags & 0x200)) {
+    unsigned short classFlags = member->obj3D_.unknown_0_;
+    if ((classFlags & 0x1000) || (classFlags & 0x800) || (classFlags & 0x200)) {
         if (equipMenu->unknown_134_ > 0) return;
 
         equipMenu->memberIndex_4fc_ = equipMenu->selectableMembers_4ec_[memberSlot];

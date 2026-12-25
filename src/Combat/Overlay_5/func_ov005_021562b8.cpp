@@ -16,7 +16,7 @@ struct Struct_02012fa4;
 
 struct Struct_ov005_02153ba4_2 {
     char unknown_0_[LOW_REGION(0x4f8, 0x4fc)];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
     char unknown_500_[LOW_REGION(0x56c - 0x4fc, 0x634 - 0x500)];
     unsigned short flags_634_;
 };
@@ -35,7 +35,7 @@ struct Struct_ov005_02153ba4 {
 
 struct Struct_ov005_02153954 {
     char unknown_0_[LOW_REGION(0x2d08, 0x2d90)];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     char unknown_3030_[0x3cf0 - 0x3030];
     char unknown_3cf0_[0x88];
     short unknown_3d78_;
@@ -43,7 +43,7 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3db8_;
     unsigned char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
     unsigned char unknown_3dbe_;
@@ -100,14 +100,14 @@ extern "C" ARM void func_ov005_021562b8(Struct_ov005_02153954* arg0) {
         func_ov005_0215690c(arg0, var0, var1);
         if (var0 > 0x83 && var1 > 0x15 && var1 < 0x2e) {
             SetEquipMenuMode_ov005_0215792c(arg0, 3);
-            arg0->unknown_3dbb_ = arg0->unknown_3dbc_;
+            arg0->selectionIndex_3dbb_ = arg0->unknown_3dbc_;
             PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, 0);
         }
         if (arg0->unknown_3d78_ < 0)
             return;
         if (arg0->unknown_3e07_ == arg0->unknown_3d78_) {
             if (arg0->unknown_3e06_ > 0) {
-                if (arg0->unknown_2d90_[arg0->unknown_3dbb_].itemId_0_ >= 0) {
+                if (arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].itemId_0_ >= 0) {
                     SetEquipMenuMode_ov005_0215792c(arg0, 5);
                     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
                     var3->flags_634_ &= ~1;

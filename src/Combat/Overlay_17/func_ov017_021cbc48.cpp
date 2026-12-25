@@ -21,7 +21,7 @@ struct Struct_ov017_021cbc48 {
 };
 
 struct Struct_ov017_021cbc48_2 {
-	unsigned char packetType_0_;
+	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
 	unsigned short fieldMonsterId_4_;
 	unsigned short battleZoneId_6_;
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov017_021cbc48(Struct_ov017_021cbc48* arg0) {
 	void* var0 = func_0202ae24();
 
 	Struct_ov017_021cbc48_2 var1;
-	var1.packetType_0_ = 0x64;
+	var1.kind_0_ = 0x64;
 	var1.fieldMonsterId_4_ = arg0->fieldMonsterId_0_;
 	var1.battleZoneId_6_ = arg0->battleZoneId_2_;
 	var1.unknown_8_ = arg0->unknown_4_;

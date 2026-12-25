@@ -59,7 +59,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
 
     arg0->flags_5a4_ |= 1;
     arg0->unknown_765_ = 1;
-    arg0->hasMapName_5a8_ = 0;
+    arg0->unknown_5a8_ = 0;
     arg0->isMinimapNameChanged_12_  = 0;
     arg0->isMapLoadFailed_9c7_ = 0;
     arg0->unknown_778_ = 0;

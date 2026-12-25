@@ -8,7 +8,7 @@ extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 
 struct Struct_ov004_021707e8_10 {
     char unknown_0_[0xc];
-    void* pTraitNameBuffer_c_;
+    void* pSkillEntryNameBuffer_c_;
     char unknown_10_[8];
     void* unknown_18_;
     char unknown_1c_[0xc];
@@ -32,8 +32,8 @@ extern "C" ARM int func_ov004_02163304(void* arg0) {
 
     data_ov004_021707e8.unknown_18_ = var4->Allocate(0x1000);
     memset(data_ov004_021707e8.unknown_18_, 0, 0x1000);
-    data_ov004_021707e8.pTraitNameBuffer_c_ = var4->Allocate(0x800);
-    memset(data_ov004_021707e8.pTraitNameBuffer_c_, 0, 0x800);
+    data_ov004_021707e8.pSkillEntryNameBuffer_c_ = var4->Allocate(0x800);
+    memset(data_ov004_021707e8.pSkillEntryNameBuffer_c_, 0, 0x800);
     data_ov004_021707e8.unknown_28_ = var4->Allocate(0x80);
     memset(data_ov004_021707e8.unknown_28_, 0, 0x80);
     return 0;

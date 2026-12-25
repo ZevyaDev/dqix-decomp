@@ -22,7 +22,7 @@ extern "C" void func_ov003_021701e4(void *arg0, int arg1);
 struct Struct_ov003_0216efdc_2;
 struct Struct_ov003_0216efdc_3;
 extern "C" Struct_ov003_0216efdc_3 *func_ov003_0216f414(Struct_ov003_0216efdc_2 *arg0, int arg1);
-extern "C" int func_0206dfb0(int arg0, unsigned char *arg1, int arg2);
+extern "C" int func_0206dfb0(int flagManager, unsigned char *flags, int flagIndex);
 extern "C" void SetFlag_0206df6c(void *flagManager, unsigned char *flags, int flagIndex, int isSet);
 
 struct Struct_ov003_0216efdc_3 {
@@ -57,11 +57,11 @@ struct Struct_ov003_0216efdc {
     signed char step_2_;
     char unknown_3_;
     unsigned char pageCount_4_;
-    unsigned char pageGuestCount_5_;
-    signed char cursorIndex_6_;
-    signed char touchedCursorIndex_7_;
-    unsigned char choiceIndex_8_;
-    signed char touchedChoiceIndex_9_;
+    unsigned char rowCount_5_;
+    signed char cursorRow_6_;
+    signed char touchedRow_7_;
+    unsigned char menuCursorIndex_8_;
+    signed char touchedMenuIndex_9_;
     char unknown_a_[2];
     short touchedGroupId_c_;
     short pressedGroupId_e_;
@@ -133,14 +133,14 @@ extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
             }
             int var7;
             if (arg0->page_0_ == arg0->pageCount_4_ && (var7 = var2 % 8) != 0) {
-                arg0->pageGuestCount_5_ = var7;
+                arg0->rowCount_5_ = var7;
             } else {
-                arg0->pageGuestCount_5_ = 8;
+                arg0->rowCount_5_ = 8;
             }
-            if (arg0->cursorIndex_6_ > arg0->pageGuestCount_5_ - 1) {
-                arg0->cursorIndex_6_ = arg0->pageGuestCount_5_ - 1;
+            if (arg0->cursorRow_6_ > arg0->rowCount_5_ - 1) {
+                arg0->cursorRow_6_ = arg0->rowCount_5_ - 1;
             }
-            arg0->touchedCursorIndex_7_  = -1;
+            arg0->touchedRow_7_  = -1;
             arg0->state_1_  = 2;
             arg0->step_2_ = 0;
         } else if (g_keyManager.TestKeyRepeat(0x20) != 0 || arg0->pressedGroupId_e_ == 0x10) {
@@ -150,33 +150,33 @@ extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
             }
             int var8;
             if (arg0->page_0_ == arg0->pageCount_4_ && (var8 = var2 % 8) != 0) {
-                arg0->pageGuestCount_5_ = var8;
+                arg0->rowCount_5_ = var8;
             } else {
-                arg0->pageGuestCount_5_ = 8;
+                arg0->rowCount_5_ = 8;
             }
-            if (arg0->cursorIndex_6_ > arg0->pageGuestCount_5_ - 1) {
-                arg0->cursorIndex_6_ = arg0->pageGuestCount_5_ - 1;
+            if (arg0->cursorRow_6_ > arg0->rowCount_5_ - 1) {
+                arg0->cursorRow_6_ = arg0->rowCount_5_ - 1;
             }
-            arg0->touchedCursorIndex_7_  = -1;
+            arg0->touchedRow_7_  = -1;
             arg0->state_1_  = 2;
             arg0->step_2_ = 0;
         } else if (g_keyManager.TestKeyRepeat(0x80) != 0) {
-            arg0->cursorIndex_6_ = arg0->cursorIndex_6_ + 1;
-            if (arg0->cursorIndex_6_ > arg0->pageGuestCount_5_ - 1) {
-                arg0->cursorIndex_6_ = 0;
+            arg0->cursorRow_6_ = arg0->cursorRow_6_ + 1;
+            if (arg0->cursorRow_6_ > arg0->rowCount_5_ - 1) {
+                arg0->cursorRow_6_ = 0;
             }
-            arg0->touchedCursorIndex_7_  = -1;
+            arg0->touchedRow_7_  = -1;
             arg0->state_1_  = 2;
             arg0->step_2_ = 0;
         } else if (g_keyManager.TestKeyRepeat(0x40) != 0) {
-            arg0->cursorIndex_6_ = arg0->cursorIndex_6_ - 1;
-            if (arg0->cursorIndex_6_ < 0) {
-                arg0->cursorIndex_6_ = arg0->pageGuestCount_5_ - 1;
-                if (arg0->cursorIndex_6_ < 0) {
-                    arg0->cursorIndex_6_ = 0;
+            arg0->cursorRow_6_ = arg0->cursorRow_6_ - 1;
+            if (arg0->cursorRow_6_ < 0) {
+                arg0->cursorRow_6_ = arg0->rowCount_5_ - 1;
+                if (arg0->cursorRow_6_ < 0) {
+                    arg0->cursorRow_6_ = 0;
                 }
             }
-            arg0->touchedCursorIndex_7_  = -1;
+            arg0->touchedRow_7_  = -1;
             arg0->state_1_  = 2;
             arg0->step_2_ = 0;
         } else {
@@ -186,9 +186,9 @@ extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
                     var9 = arg0->pressedGroupId_e_ - 6;
                 }
             }
-            if (g_keyManager.TestKeysPressed(0x401) != 0 || var9 == arg0->touchedCursorIndex_7_) {
-                arg0->choiceIndex_8_  = 0;
-                arg0->touchedChoiceIndex_9_  = -1;
+            if (g_keyManager.TestKeysPressed(0x401) != 0 || var9 == arg0->touchedRow_7_) {
+                arg0->menuCursorIndex_8_  = 0;
+                arg0->touchedMenuIndex_9_  = -1;
                 arg0->state_1_  = 5;
                 arg0->step_2_ = 0;
                 return;
@@ -202,12 +202,12 @@ extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
             if (g_touchInput.IsPressed() == 0) {
                 return;
             }
-            arg0->cursorIndex_6_ = arg0->touchedGroupId_c_ - 6;
-            if (arg0->cursorIndex_6_ > arg0->pageGuestCount_5_ - 1) {
-                arg0->cursorIndex_6_ = arg0->pageGuestCount_5_ - 1;
+            arg0->cursorRow_6_ = arg0->touchedGroupId_c_ - 6;
+            if (arg0->cursorRow_6_ > arg0->rowCount_5_ - 1) {
+                arg0->cursorRow_6_ = arg0->rowCount_5_ - 1;
             }
-            if (arg0->touchedCursorIndex_7_ != arg0->cursorIndex_6_) {
-                arg0->touchedCursorIndex_7_  = arg0->cursorIndex_6_;
+            if (arg0->touchedRow_7_ != arg0->cursorRow_6_) {
+                arg0->touchedRow_7_  = arg0->cursorRow_6_;
                 arg0->state_1_  = 2;
                 arg0->step_2_ = 0;
                 return;

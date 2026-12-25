@@ -13,7 +13,7 @@ struct MenuCursor_0205bb84;
 
 struct Struct_ov005_02153ba4_2 {
     char unknown_0_[R(0x4f8, 0x4fc)];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
     char unknown_500_[R(0x56c - 0x4fc, 0x634 - 0x500)];
     unsigned short flags_634_;
 };
@@ -33,12 +33,12 @@ struct Struct_ov005_02153ba4 {
 struct Struct_ov005_02153954 {
     char unknown_0_[R(0x196c, 0x19f4)];
     char unknown_19f4_[0x2d90 - 0x19f4];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     char unknown_3030_[0x3db8 - 0x3030];
     unsigned char unknown_3db8_;
     unsigned char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
     unsigned char unknown_3dbe_;
@@ -77,10 +77,10 @@ extern "C" ARM void UpdateEquipMenuEquippedItemSelection_ov005_0215751c(Struct_o
     if (!isUpPressed) {
         GameState::GetInstance();
         Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-        if (!CanChangeMemberEquipment_ov005_02157ae8(equipMenuUI, equipMenu->unknown_4fc_))
+        if (!CanChangeMemberEquipment_ov005_02157ae8(equipMenuUI, equipMenu->memberIndex_4fc_))
             return;
         if (IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI)) {
-            if (equipMenuUI->unknown_2d90_[equipMenuUI->unknown_3dbc_].itemId_0_ < 0) {
+            if (equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3dbc_].itemId_0_ < 0) {
                 isGoingToItemGrid = 1;
             } else {
                 SetEquipMenuMode_ov005_0215792c(equipMenuUI, 5);
@@ -92,18 +92,18 @@ extern "C" ARM void UpdateEquipMenuEquippedItemSelection_ov005_0215751c(Struct_o
     }
     if (isGoingToItemGrid) {
         SetEquipMenuMode_ov005_0215792c(equipMenuUI, 4);
-        equipMenuUI->unknown_3dbb_ = 8;
-        SetMenuCursorIndex_0205bb04(equipMenuUI->unknown_19f4_, equipMenuUI->unknown_3dbb_ - 8);
+        equipMenuUI->selectionIndex_3dbb_ = 8;
+        SetMenuCursorIndex_0205bb04(equipMenuUI->unknown_19f4_, equipMenuUI->selectionIndex_3dbb_ - 8);
         if (g_keyManager.TestKeysPressed(0x80))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
         else if (IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, equipMenuUI->unknown_3dbb_);
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, equipMenuUI->selectionIndex_3dbb_);
         return;
     }
     if (!SelectEquipMenuCategory_ov005_02158560(equipMenuUI, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)equipMenuUI->unknown_19f4_), 0))
         return;
-    equipMenuUI->unknown_3dbb_ = equipMenuUI->unknown_3dbc_;
+    equipMenuUI->selectionIndex_3dbb_ = equipMenuUI->unknown_3dbc_;
     equipMenuUI->flags_3dcc_ |= 0x100;
     FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
 }

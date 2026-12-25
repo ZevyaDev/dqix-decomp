@@ -17,10 +17,10 @@ enum { Enum_ov017_021cc730_2384 = 0x950 };
 
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 
 struct Struct_ov017_021cc730 {
-    unsigned char packetType_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     unsigned short memberIndex_4_0_:3;
     unsigned short level_4_3_:8;
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov017_021cc730(int arg0, unsigned char arg1, unsigned c
     Struct_ov017_021cc730 var4;
     int var5 = *(int*)((char*)var2 + Enum_ov017_021cc730_2384);
 
-    var4.packetType_0_ = 0xa;
+    var4.kind_0_ = 0xa;
     var4.memberIndex_4_0_ = (unsigned short)arg0;
     var4.level_4_3_ = *(unsigned short*)((char*)var2 + var5 * 2 + 0x16c);
     var4.vocation_5_3_ = (unsigned short)*(int*)((char*)var2 + Enum_ov017_021cc730_2384);

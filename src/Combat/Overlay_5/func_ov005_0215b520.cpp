@@ -19,7 +19,7 @@
 
 struct Struct_ov005_02153ba4_2 {
     char unknown_0_[REGION(0x4f8,0x4fc)];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 };
 
 extern "C" void func_020c51a4(int arg0);
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov005_0215b520(Struct_ov005_0215b520_2* arg0) {
         void* var1 = (void*)GameState::GetInstance();
         GameResources* var2 = GetGameResources();
         Struct_ov005_02153ba4_2* var3 = GetEquipMenu_ov017_021a193c((int*)var2->unknown_ptr_array_36fc[3]);
-        short* var4 = GetEquippedItems_02052e14((PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var1, var3->unknown_4fc_));
+        short* var4 = GetEquippedItems_02052e14((PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var1, var3->memberIndex_4fc_));
         arg0->unknown_3de8_ += arg0->unknown_3de4_;
         if (arg0->unknown_3de8_ >= 3) {
             arg0->unknown_3de8_ -= 3;
@@ -230,7 +230,7 @@ extern "C" ARM void func_ov005_0215b520(Struct_ov005_0215b520_2* arg0) {
         void* var15 = (void*)GameState::GetInstance();
         GameResources* var16 = GetGameResources();
         Struct_ov005_02153ba4_2* var17 = GetEquipMenu_ov017_021a193c((int*)var16->unknown_ptr_array_36fc[3]);
-        short* var18 = GetEquippedItems_02052e14((PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var15, var17->unknown_4fc_));
+        short* var18 = GetEquippedItems_02052e14((PartyMember_02052e14*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var15, var17->memberIndex_4fc_));
         arg0->unknown_3de8_ += arg0->unknown_3de4_;
         if (arg0->unknown_3de8_ >= 3) {
             arg0->unknown_3de8_ -= 3;

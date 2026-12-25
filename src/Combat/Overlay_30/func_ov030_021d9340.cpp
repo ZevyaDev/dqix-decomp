@@ -87,7 +87,7 @@ extern "C" void func_ov017_021c1e40(Struct_ov017_021913d0*);
 extern "C" void func_ov017_021c2688(unsigned char*);
 struct Struct_ov017_021adcb0;
 extern "C" void func_ov017_021c2744(Struct_ov017_021adcb0*);
-extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char partyMemberIndex);
+extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char casterIndex);
 struct Struct_ov017_02192700_2;
 extern "C" void ResetPartyMemberMessageTask_ov017_021c316c(Struct_ov017_02192700_2*, int);
 extern "C" void ResetBattleRecordsTask_ov017_021a967c(void* node, int protagonistObjectIndex);

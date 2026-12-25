@@ -27,11 +27,11 @@ struct Struct_ov017_021b7284_10 {
 };
 
 struct Struct_ov017_021c5284 {
-    unsigned char packetType_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     unsigned short battleId_4_;
     unsigned short battleZoneId_6_;
-    unsigned char memberIndex_8_;
+    unsigned char protagonistObjectIndex_8_;
     unsigned char unknown_9_;
     unsigned short encounterGroupId_a_;
     unsigned char surpriseSide_c_;
@@ -45,10 +45,10 @@ extern "C" ARM void func_ov017_021c5284(Struct_ov017_021b7284_10* arg0) {
     void* var0 = func_0202ae24();
 
     Struct_ov017_021c5284 var1;
-    var1.packetType_0_ = 0x3d;
+    var1.kind_0_ = 0x3d;
     var1.battleId_4_ = arg0->battleId_0_;
     var1.battleZoneId_6_ = arg0->battleZoneId_2_;
-    var1.memberIndex_8_ = arg0->unknown_4_;
+    var1.protagonistObjectIndex_8_ = arg0->unknown_4_;
     var1.unknown_9_ = arg0->isShipEncounter_5_;
     var1.encounterGroupId_a_ = arg0->encounterGroupId_6_;
     var1.surpriseSide_c_ = arg0->unknown_8_;

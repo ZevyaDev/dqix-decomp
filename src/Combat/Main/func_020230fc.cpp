@@ -30,8 +30,8 @@ extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData)
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
 extern "C" int DrawCanvasText_0205b234(void* canvas, short x, int y, char* text, int arg4, int arg5);
 
-// USA: DrawMapNamePlate_020230fc
-extern "C" ARM void DrawMapNamePlate_020230fc(Struct_02020554* subScreenDisplay, char* tileBuffer, int tileOffset) {
+// USA: DrawMapNamePlateText_020230fc
+extern "C" ARM void DrawMapNamePlateText_020230fc(Struct_02020554* subScreenDisplay, char* tileBuffer, int tileOffset) {
     short rectX[18];
     short rectY[18];
     short rectWidth[18];
@@ -58,13 +58,13 @@ extern "C" ARM void DrawMapNamePlate_020230fc(Struct_02020554* subScreenDisplay,
         rectHeight[i] = 0x10;
     }
 
-    subScreenDisplay->hasMapName_5a8_ = 0;
+    subScreenDisplay->unknown_5a8_ = 0;
 #if defined(jpn)
     if (var10->substruct_c_.jpbuffer[0] != 0) {
 #else
     if (subScreenDisplay->mapName_ba2_[0] != 0) {
 #endif
-        subScreenDisplay->hasMapName_5a8_ = 1;
+        subScreenDisplay->unknown_5a8_ = 1;
         BuildCanvasRects_02023064(rects, 0x12, rectX, rectY, rectWidth, rectHeight);
 
 #if defined(jpn)

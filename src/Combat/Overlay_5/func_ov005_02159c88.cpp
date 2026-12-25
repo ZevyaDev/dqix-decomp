@@ -10,7 +10,7 @@
 
 struct Struct_ov005_02153ba4_2 {
     char unknown_0_[REGION(0x4f8,0x4fc)];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 };
 
 extern "C" long labs(long);
@@ -163,7 +163,7 @@ extern "C" ARM void func_ov005_02159c88(Struct_ov005_02159c88_4* arg0) {
                     Struct_ov005_02159c88_2* var27 = var20->unknown_8_;
                     GameResources* var28 = GetGameResources();
                     Struct_ov005_02153ba4_2* var29 = GetEquipMenu_ov017_021a193c((int*)var28->unknown_ptr_array_36fc[3]);
-                    if (GetEquipRestrictions_020dd4c4(var29->unknown_4fc_, var26) != 0) {
+                    if (GetEquipRestrictions_020dd4c4(var29->memberIndex_4fc_, var26) != 0) {
                         int var30 = var20->unknown_c_;
                         int var31 = var20->unknown_10_;
                         Struct_ov005_02159c88 var32 = var27->position_1c_;

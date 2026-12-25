@@ -19,7 +19,7 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 
 struct Struct_ov017_021d3f00 {
     unsigned char phase_0_;
-    unsigned char unknown_1_;
+    unsigned char isEnteredAtTop_1_;
     unsigned char climbDirection_2_0_ : 4;
     unsigned char unknown_2_4_ : 4;
     unsigned char leaderObjectIndex_3_;
@@ -27,7 +27,7 @@ struct Struct_ov017_021d3f00 {
 };
 
 struct Struct_ov017_021d3f00_2 {
-    unsigned char packetType_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     struct Struct_ov017_021d3f00 body_4_;
     unsigned char unknown_c_[8];
@@ -43,9 +43,9 @@ extern "C" ARM void QueueLadderActionPacket_ov017_021d3f00(LadderAction_02037d10
 
     struct Struct_ov017_021d3f00_2 packet;
     struct Struct_ov017_021d3f00* body = &packet.body_4_;
-    packet.packetType_0_ = 0x3b;
+    packet.kind_0_ = 0x3b;
     body->phase_0_ = ladderAction->phase_1_;
-    body->unknown_1_ = ladderAction->isEnteredAtTop_3_;
+    body->isEnteredAtTop_1_ = ladderAction->isEnteredAtTop_3_;
     body->climbDirection_2_0_ = climbDirection;
     body->unknown_2_4_ = arg2;
     body->animationTime_4_ = ladderAction->pausedAnimationTime_48_;

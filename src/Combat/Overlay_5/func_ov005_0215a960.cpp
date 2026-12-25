@@ -7,7 +7,7 @@ struct Struct_ov005_02153954 {
 #else
     char unknown1_0_[0x3e0c];
 #endif
-    unsigned short unknown_3e0c_[20][3];
+    unsigned short digitGlyphs_3e0c_[20][3];
 };
 
 extern "C" char data_ov005_0215ce05[];
@@ -28,7 +28,7 @@ extern "C" ARM void BuildEquipMenuDigitGlyphs_ov005_0215a960(Struct_ov005_021539
 #endif
     for (int i = 0; i < 20; i++) {
         for (int j = 0; j < 3; j++)
-            equipMenuUI->unknown_3e0c_[i][j] = 0xffff;
+            equipMenuUI->digitGlyphs_3e0c_[i][j] = 0xffff;
 #if defined(jpn)
         char digitText[3];
         digitText[2] = 0;
@@ -41,12 +41,12 @@ extern "C" ARM void BuildEquipMenuDigitGlyphs_ov005_0215a960(Struct_ov005_021539
         }
         int digit = i % 10;
         digitText[1] += digit;
-        ConvertTextToMessageGlyphs_02045d14(messageWindow, digitText, equipMenuUI->unknown_3e0c_[i], 8);
+        ConvertTextToMessageGlyphs_02045d14(messageWindow, digitText, equipMenuUI->digitGlyphs_3e0c_[i], 8);
 #else
         int digit = i % 10;
         char digitText[2];
         sprintf(digitText, data_ov005_0215ce05, digit);
-        ConvertTextToMessageGlyphs_02045d14(messageWindow, digitText, equipMenuUI->unknown_3e0c_[i], 0);
+        ConvertTextToMessageGlyphs_02045d14(messageWindow, digitText, equipMenuUI->digitGlyphs_3e0c_[i], 0);
 #endif
         if (digit == 9) {
             UpdateMessageWindowGraphics_020439b0(messageWindow, 0);

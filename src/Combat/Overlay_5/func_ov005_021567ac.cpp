@@ -15,7 +15,7 @@ struct SoundEffectManager_02108760;
 
 struct Struct_ov005_02153ba4_2 {
     char unknown_0_[Enum_ov005_021567ac_1276];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
     char unknown_500_[Enum_ov005_021567ac_1588 - Enum_ov005_021567ac_1276 - 4];
     unsigned short flags_634_;
 };
@@ -35,14 +35,14 @@ struct Struct_ov005_02153ba4 {
 struct Struct_ov005_02153954 {
     char unknown_0_[Enum_ov005_021567ac_6644];
     char unknown_19f4_[0x2d90 - 0x19f4];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     char unknown_3030_[0x3d78 - 0x3030];
     short unknown_3d78_;
     char unknown_3d7a_[0x3db8 - 0x3d7a];
     unsigned char unknown_3db8_;
     unsigned char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
     unsigned char unknown_3dbe_;
@@ -68,20 +68,20 @@ extern "C" int GetTouchedEquipmentBagCell_ov005_02155670(Struct_ov005_02153954* 
 extern "C" ARM void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, int arg2) {
     GameState::GetInstance();
     Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var0->unknown_4fc_))
+    if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var0->memberIndex_4fc_))
         return;
     arg0->unknown_3d78_ = GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
     if (arg0->unknown_3d78_ >= 8 && arg0->unknown_3d78_ < 24) {
-        if (arg0->unknown_2d90_[arg0->unknown_3d78_].itemId_0_ == -1) {
+        if (arg0->itemSlots_2d90_[arg0->unknown_3d78_].itemId_0_ == -1) {
             arg0->unknown_3d78_ = -1;
             arg0->unknown_3dc0_ = -1;
             return;
         }
         SetEquipMenuMode_ov005_0215792c(arg0, 4);
-        arg0->unknown_3dbb_ = arg0->unknown_3d78_;
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
-        SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
-        arg0->unknown_3de0_ = (arg0->unknown_3dbb_ - 8) + arg0->unknown_3dbd_ * 16;
+        arg0->selectionIndex_3dbb_ = arg0->unknown_3d78_;
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
+        SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
+        arg0->unknown_3de0_ = (arg0->selectionIndex_3dbb_ - 8) + arg0->unknown_3dbd_ * 16;
         arg0->unknown_3dc0_ = 0;
         arg0->flags_3dcc_ |= 0x80;
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);

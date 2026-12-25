@@ -23,15 +23,15 @@ extern struct Struct_020fdc40_7 data_020fdc40;
 // USA: RunBMDJScript_0201f040
 extern "C" ARM void RunBMDJScript_0201f040(void* bmdjData, void* allocator, struct Struct_02013fb4* fileData, unsigned int fileSize) {
     unsigned int loadSize = fileSize;
-    int var1 = 0;
+    int isLoaderLocked = 0;
     struct Struct_02013fb4* scriptData = fileData;
     char script[0x430];
 
     if (scriptData == NULL) {
         int path;
         BackgroundLoader::AddLockGlobal();
-        path = var1;
-        var1 = 1;
+        path = isLoaderLocked;
+        isLoaderLocked = 1;
         scriptData = (struct Struct_02013fb4*)LoadFileIntoMemory((const char*)path, &g_fileScratchSpace, &loadSize);
     }
     if (scriptData != NULL) {
@@ -44,7 +44,7 @@ extern "C" ARM void RunBMDJScript_0201f040(void* bmdjData, void* allocator, stru
         data_020fdc40.pBMDJData_8_ = 0;
         data_020fdc40.pAllocator_4_ = 0;
     }
-    if (var1) {
+    if (isLoaderLocked) {
         BackgroundLoader::RemoveLockGlobal();
     }
 }

@@ -25,8 +25,8 @@ struct Struct_02108db0_3 {
 };
 extern struct Struct_02108db0_3 data_02108db0;
 
-// USA: LoadStringById_020727f8
-extern "C" ARM void LoadStringById_020727f8(void* stringList, const char* path, int stringId, void* destination, unsigned char skippedStringCount) {
+// USA: LoadStringByIdFromFile_020727f8
+extern "C" ARM void LoadStringByIdFromFile_020727f8(void* stringList, const char* path, int stringId, void* destination, unsigned char skippedStringCount) {
     unsigned int fileSize;
     char script[0x430];
 

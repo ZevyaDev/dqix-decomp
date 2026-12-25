@@ -240,7 +240,7 @@ int CollectAllEnemyCombatantIndices_ov000_0215ec1c(Struct_ov023_021edf54_14* bat
 int CalculateExperienceShare_ov023_021f4098(Struct_ov023_021edf54_16* battleScene, int partyMemberIndex, int experienceOverride);
 void RollBattleDrops_ov023_021f454c(Struct_ov023_021edf54_16* battleScene);
 void QueueBattleResultPacket_ov017_021cd218(unsigned short fieldMonsterId, unsigned short totalGold, unsigned short turnCount, unsigned short livingMemberMask, unsigned short resultMessageKind, unsigned short resultMonsterId);
-void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, int arg2, int arg3);
+void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, int isExperienceGiven, int arg3);
 void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMonsterId, char* drops, unsigned char dropCount, signed char dropRecipientMask);
 void func_ov017_021cd4c8(unsigned short arg0, unsigned short arg1, signed char arg2);
 int IsLocalWirelessGuest_0202c540(void* wireless);

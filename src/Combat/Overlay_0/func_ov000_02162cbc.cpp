@@ -17,7 +17,7 @@ struct Struct_ov000_02162cbc_3 {
 
 struct Struct_ov000_02162cbc {
     char unknown_0_[0xc1];
-    unsigned char unknown_c1_;
+    unsigned char flagsAndIdlePose_c1_;
     char unknown_c2_[0x138 - 0xc2];
     Struct_ov000_02162cbc_3* pCurrentStats_138_;
 };
@@ -46,7 +46,7 @@ extern "C" ARM void UpdateAllCombatantStatusDisplays_ov000_02162cbc(Struct_ov000
         if (!combatant) continue;
         SetCombatantOffBattlefieldIfDead_02049efc((struct Struct_02049efc_2*)combatant);
         if (combatant->pCurrentStats_138_->statusFlags_14_ & 1) continue;
-        combatant->unknown_c1_ &= ~0xf0;
+        combatant->flagsAndIdlePose_c1_ &= ~0xf0;
         UpdateCombatantStatusDisplay_ov000_02162dc4(battleScene, NULL, combatant, combatant->pCurrentStats_138_->inline_ov000_02162cbc(), combatant->pCurrentStats_138_->inline_ov000_02162cbc_2(), combatant->pCurrentStats_138_->inline_ov000_02162cbc_3(), 0, 0);
     }
 }

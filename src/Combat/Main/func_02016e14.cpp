@@ -48,7 +48,7 @@ struct Struct_02016e14 {
     short rotation_6_;
     Vector3i position_8_;
     Vector3i scale_14_;
-    struct Struct_02016e14_5* pEntryRecord_20_;
+    struct Struct_02016e14_5* pPlacement_20_;
     struct Struct_02016e14_4* pResource_24_;
     char unknown_28_[0x4];
     struct Struct_02016e14* pFirstChild_2c_;
@@ -56,7 +56,7 @@ struct Struct_02016e14 {
     char unknown_34_[0x4];
     short currentRotation_38_;
     char unknown_3a_[0x54 - 0x3a];
-    Object3D* pModelObject_54_;
+    Object3D* pObject3D_54_;
 };
 
 extern "C" void func_02016d8c(void* arg0);
@@ -67,7 +67,7 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
     GameState::GetInstance();
     LightingManager* var0 = LightingManager::GetInstance();
     struct Struct_02016e14_4* var1 = arg2->pResource_24_;
-    struct Struct_02016e14_5* var2 = arg2->pEntryRecord_20_;
+    struct Struct_02016e14_5* var2 = arg2->pPlacement_20_;
     int var3 = var0->timeOfDayIndex_;
 
     if ((arg0->unknown_832_ != 0 || arg0->unknown_833_ != 0) && arg0->unknown_8_ != NULL) {
@@ -92,7 +92,7 @@ extern "C" ARM void func_02016e14(struct Struct_02016e14_6* arg0, void* arg1, st
         if (var1->unknown_0_ == 0) {
             var5 = var1->unknown_4_;
         } else if (var1->unknown_0_ == 2) {
-            var6 = arg2->pModelObject_54_;
+            var6 = arg2->pObject3D_54_;
             if (var6 != NULL) {
                 var5 = var6->pModel_;
             }

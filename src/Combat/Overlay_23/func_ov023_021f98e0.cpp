@@ -57,21 +57,21 @@ extern "C" ARM void MoveMenuCursorToSelection_ov023_021f98e0(void* grid, void* m
     if (cursorObject != 0 && selectedObject != 0) {
         if (func_ov023_021f6f10(selectedObject) == 0) {
             struct Struct_ov009_0218aa28 spritePosition = selectedObject->inline_ov023_021f98e0_53();
-            struct Struct_ov009_0218aa28 spriteOffset = selectedObject->inline_ov023_021f98e0_36();
+            struct Struct_ov009_0218aa28 cursorOffset = selectedObject->inline_ov023_021f98e0_36();
             Vector3fix_Add(&spritePosition, (struct Struct_ov009_0218aa28*)((char*)grid + 0x2c), &spritePosition);
-            Vector3fix_Add(&spritePosition, &spriteOffset, &spritePosition);
+            Vector3fix_Add(&spritePosition, &cursorOffset, &spritePosition);
             cursorObject->inline_ov023_021f98e0_44(&spritePosition);
         } else if (func_ov023_021f6f10(selectedObject) == 8) {
             struct Struct_ov009_0218aa28 textPosition = GetMenuTextPosition_ov023_021f8b78(selectedObject, menu);
-            struct Struct_ov009_0218aa28 textOffset = selectedObject->inline_ov023_021f98e0_36();
+            struct Struct_ov009_0218aa28 cursorOffset = selectedObject->inline_ov023_021f98e0_36();
             Vector3fix_Add(&textPosition, (struct Struct_ov009_0218aa28*)((char*)grid + 0x2c), &textPosition);
-            Vector3fix_Add(&textPosition, &textOffset, &textPosition);
+            Vector3fix_Add(&textPosition, &cursorOffset, &textPosition);
             cursorObject->inline_ov023_021f98e0_44(&textPosition);
         } else if (func_ov023_021f6f10(selectedObject) == 1) {
             struct Struct_ov009_0218aa28 objectPosition = selectedObject->inline_ov023_021f98e0_53();
-            struct Struct_ov009_0218aa28 objectOffset = selectedObject->inline_ov023_021f98e0_36();
+            struct Struct_ov009_0218aa28 cursorOffset = selectedObject->inline_ov023_021f98e0_36();
             Vector3fix_Add(&objectPosition, (struct Struct_ov009_0218aa28*)((char*)grid + 0x2c), &objectPosition);
-            Vector3fix_Add(&objectPosition, &objectOffset, &objectPosition);
+            Vector3fix_Add(&objectPosition, &cursorOffset, &objectPosition);
             cursorObject->inline_ov023_021f98e0_44(&objectPosition);
         }
 

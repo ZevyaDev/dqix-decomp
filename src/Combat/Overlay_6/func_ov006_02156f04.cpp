@@ -35,26 +35,26 @@ struct Struct_ov006_02156f04 {
 
 struct Struct_ov006_02156e54 {
     char unknown_0_[0x70];
-    int unknown_70_;
+    int loadTaskId_70_;
     short unknown_74_;
-    short unknown_76_;
-    short unknown_78_;
+    short x_76_;
+    short y_78_;
     unsigned char unknown_7a_;
 };
 
 struct Struct_ov006_02154614 {
     char unknown_0_[Enum_ov006_02156f04_2196];
-    Struct_ov006_02156e54 unknown_894_[4];
+    Struct_ov006_02156e54 itemSprites_894_[4];
     char unknown_a84_[Enum_ov006_02156f04_4795 - Enum_ov006_02156f04_2196 - 4 * sizeof(Struct_ov006_02156e54)];
     unsigned char unknown_12bb_;
 };
 
-extern "C" void ResetItemIconSlots_ov006_02156e54(Struct_ov006_02154614* krakPotMainScreen);
+extern "C" void ResetItemSprites_ov006_02156e54(Struct_ov006_02154614* krakPotMainScreen);
 
 // USA: func_ov006_02156f04
 extern "C" ARM void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02156f04* arg1) {
-    ResetItemIconSlots_ov006_02156e54(arg0);
-    Struct_ov006_02156e54* var0 = arg0->unknown_894_;
+    ResetItemSprites_ov006_02156e54(arg0);
+    Struct_ov006_02156e54* var0 = arg0->itemSprites_894_;
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
     arg0->unknown_12bb_ = 0;
     for (unsigned char var2 = 0; var2 < 4; var2++) {
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov00
             int var4 = GetItemGraphicNumber_020de234(&arg1->unknown_0_, 0);
             char var5[0x40] = {0};
             sprintf(var5, gItemSpritePathFormat_ov006_021601e5, arg1->unknown_0_.unknown_12_4_, var4);
-            var0->unknown_70_ = var1->QueueLoadFile(var5, 0);
+            var0->loadTaskId_70_ = var1->QueueLoadFile(var5, 0);
             if (var2 != 0)
                 arg0->unknown_12bb_++;
         }

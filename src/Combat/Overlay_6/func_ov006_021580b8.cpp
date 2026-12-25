@@ -57,7 +57,7 @@ struct Struct_ov006_021580b8_2 {
 
 struct Struct_ov006_02156e54_2 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int pOAMEntries_14_;
     char unknown_18_[0x44 - 0x18];
     int unknown_44_;
     char unknown_48_[4];
@@ -286,7 +286,7 @@ extern "C" ARM void func_ov006_021580b8(KrakPotMenu_ov006_02157a60* arg0)
         }
         unsigned int var10 = func_0203be4c(func_0203bd08());
         arg0->unknown_3b8_.unknown_4c_ = 0;
-        arg0->unknown_3b8_.unknown_14_ = var10 + 0x1b8;
+        arg0->unknown_3b8_.pOAMEntries_14_ = var10 + 0x1b8;
         arg0->unknown_3b8_.unknown_44_ = 0x37;
         func_02076988((int*)&arg0->unknown_3b8_, 0x1000, 0x1000);
         DrawOBJSPRSprite_02075db0((Struct_02075db0*)&arg0->unknown_3b8_, var7 + 8, var8 + 8);

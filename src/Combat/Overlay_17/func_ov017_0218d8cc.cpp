@@ -17,7 +17,7 @@ struct Struct_ov017_0218d8cc {
 
 struct Struct_ov017_0218d8cc_2 {
     char unknown_0_[0x224];
-    unsigned char unknown_224_;
+    unsigned char isTouchActive_224_;
 };
 
 struct Struct_ov017_0218d8cc_3 {
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateInputDirection_ov017_0218d8cc(Struct_ov017_0218d8cc_3*
         Vector3fix_Add(&gameResources->inputDirection_4438_, &right, &gameResources->inputDirection_4438_);
     }
 
-    if (gameResources->pArrowSprites_4328_->unknown_224_) {
+    if (gameResources->pArrowSprites_4328_->isTouchActive_224_) {
         func_020968a4((unsigned char*)gameResources->pArrowSprites_4328_, &gameResources->inputDirection_4438_.x);
     }
     Vector3fix_Normalize(&gameResources->inputDirection_4438_, &gameResources->inputDirection_4438_);

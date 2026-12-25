@@ -22,8 +22,8 @@ extern "C" void OpenPanelMenu_ov000_02176634(void* battleUI, struct Struct_ov000
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(void* battleUI, int panelCount, int enemyTargetCount);
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
-// USA: UpdateBattleTacticsMemberMenu_ov000_0217d324
-extern "C" ARM void UpdateBattleTacticsMemberMenu_ov000_0217d324(char* battleUI, int panelCount, int enemyTargetCount) {
+// USA: UpdateBattleTacticsMemberList_ov000_0217d324
+extern "C" ARM void UpdateBattleTacticsMemberList_ov000_0217d324(char* battleUI, int panelCount, int enemyTargetCount) {
     *(unsigned short*)(battleUI + Enum_ov000_0217d324_7538) |= 0x100;
     int cursorIndex = GetCursorIndex_0205d794((struct Struct_0205c570*)(battleUI + 0x188));
     if (cursorIndex < 0) {

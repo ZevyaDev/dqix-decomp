@@ -52,7 +52,7 @@ struct Struct_ov017_021bb27c_7 {
 #endif
     SafeAllocator eventAllocator_7c_;
     char unknown_90_[0xa]; unsigned char isBattleTransitionQueued_9a_; char unknown_9b_[0x34]; unsigned char unknown_cf_;
-    char unknown_d0_[0x2d]; unsigned char isChainedEvent_fd_; char unknown_fe_; unsigned char isEventEnded_ff_;
+    char unknown_d0_[0x2d]; unsigned char unknown_fd_; char unknown_fe_; unsigned char isEventEnded_ff_;
     char unknown_100_[4]; unsigned char isMapDisplaySuspended_104_; char unknown_105_[3]; unsigned char unknown_108_;
     char unknown_109_[3]; unsigned char unknown_10c_; char unknown_10d_[9]; signed char starterMemberIndex_116_;
     char unknown_117_[0xd]; SafeAllocator questDisplayAllocator_124_; SafeAllocator* pQuestDisplayAllocator_138_;
@@ -204,7 +204,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     Struct_ov017_021bb27c* var24 = (Struct_ov017_021bb27c*)gameResources;
     if (eventTask->syncEventId_18_ == var24->unknown_44ac_) var24->unknown_44ac_ = 0;
     if (IsLocalWirelessOn_0202b7d8(wireless)) {
-        if (eventTask->state_a_ <= 2 && eventTask->isChainedEvent_fd_) return;
+        if (eventTask->state_a_ <= 2 && eventTask->unknown_fd_) return;
         Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
         if (zoneEntry->unknown_2_ && eventTask->unknown_108_) zoneEntry->unknown_e_ = 1;
         else func_ov017_021d035c(0, GetOwnPartyLeaderObjectIndex_020100b0(gameState), eventTask->unknown_108_);

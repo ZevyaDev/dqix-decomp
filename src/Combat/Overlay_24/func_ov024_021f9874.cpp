@@ -74,11 +74,11 @@ struct TacticAI_ov024_021f9874_3 {
     unsigned char unknown_2c_;
     char unknown_2d_[3];
     float randomWeight_30_;
-    unsigned char isChainEnemyTargeted_34_;
+    unsigned char hasChainBonus_34_;
     char unknown_35_[3];
     int option_38_;
-    int addedEffectOption_3c_;
-    unsigned char isAddedEffectOptionEnabled_40_;
+    int statusOption_3c_;
+    unsigned char unknown_40_;
     char unknown_41_[3];
     float relativeAttack_44_[4];
     unsigned char optionWeights_54_[0x28];
@@ -183,7 +183,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         {
             int enemyIndex = effect->targetIndex_6_;
             float damage = effect->amount_0_ * effect->unknown_9_.unknown_0_0_;
-            if (tacticAI->isChainEnemyTargeted_34_ != 0) damage *= 1.2f;
+            if (tacticAI->hasChainBonus_34_ != 0) damage *= 1.2f;
             enemyDamage[enemyIndex] += damage;
             if (enemyDamage[enemyIndex] >= tacticAI->estimatedEnemyHP_c4_[enemyIndex]) isEnemyDefeated[enemyIndex] = 10;
             scoredCategories.unknown_2_ = 1;
@@ -298,8 +298,8 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
 
         isOptionEnabled = 1;
         if (effect->unknown_9_.unknown_0_7_) {
-            optionWeight = 0.01f * tacticAI->optionWeights_54_[tacticAI->addedEffectOption_3c_];
-            isOptionEnabled = tacticAI->isAddedEffectOptionEnabled_40_;
+            optionWeight = 0.01f * tacticAI->optionWeights_54_[tacticAI->statusOption_3c_];
+            isOptionEnabled = tacticAI->unknown_40_;
         } else {
             optionWeight = 0.01f * tacticAI->optionWeights_54_[tacticAI->option_38_];
         }

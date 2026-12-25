@@ -159,7 +159,7 @@ int IsLocalWirelessGuest_0202c540(void* wireless);
 }
 
 #if defined(jpn)
-extern "C" void LoadStringById_020727f8(void*, const char*, int, void*, int);
+extern "C" void LoadStringByIdFromFile_020727f8(void*, const char*, int, void*, int);
 #endif
 
 // USA: UpdateBattleRecordsMenu_ov008_02185dc0
@@ -221,11 +221,11 @@ extern "C" ARM void UpdateBattleRecordsMenu_ov008_02185dc0(Struct_ov008_021842a0
                     char* commentText = commentFilePath + 0x80;
                     Struct_ov008_02185dc0 stringList;
                     ResetStringList_020727d8((StringList_020727d8*)&stringList);
-                    LoadStringById_020727f8(&stringList, data_ov008_0218b400, battleRecords->commentFileId_b16_, commentFilePath, 0);
+                    LoadStringByIdFromFile_020727f8(&stringList, data_ov008_0218b400, battleRecords->commentFileId_b16_, commentFilePath, 0);
                     Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
                     ResetStringList_020727d8((StringList_020727d8*)&stringList);
                     int gender = protagonist->unknown_150_->gender_49c_0_;
-                    LoadStringById_020727f8(&stringList, commentFilePath, battleRecords->commentId_b14_, commentText, gender);
+                    LoadStringByIdFromFile_020727f8(&stringList, commentFilePath, battleRecords->commentId_b14_, commentText, gender);
 #else
                     char* gp2Path = battleRecords->unknown_b8_;
                     char* innerFilePath = gp2Path + 0x80;

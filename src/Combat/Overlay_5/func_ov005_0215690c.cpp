@@ -31,7 +31,7 @@ struct Struct_ov005_02153ba4_2 {
 #else
     char unknown1_0_[0x4fc];
 #endif
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 #if defined(jpn)
     char unknown1_4fc_[0x56c - 0x4fc];
 #else
@@ -59,7 +59,7 @@ struct Struct_ov005_02153954 {
     char unknown1_0_[0x19f4];
 #endif
     char unknown_19f4_[0x2d90 - 0x19f4];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     char unknown_3030_[0x3d78 - 0x3030];
     short unknown_3d78_;
     char unknown_3d7a_[0x3d98 - 0x3d7a];
@@ -71,7 +71,7 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3db8_;
     unsigned char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
     unsigned char unknown_3dbe_;
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     var0 = GameState::GetInstance();
     unsigned char var2;
     Struct_ov005_02153ba4_2* var3 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    unsigned int var4 = var3->unknown_4fc_;
+    unsigned int var4 = var3->memberIndex_4fc_;
     if (!CanChangeMemberEquipment_ov005_02157ae8(arg0, var4))
         return;
     var1 = func_ov023_021e4e20((Struct_ov005_0215690c*)var3);
@@ -190,9 +190,9 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
                 var6 = data_ov005_0215cd58[var30];
                 if (arg0->unknown_3dbc_ != var6) {
                     SelectEquipMenuCategory_ov005_02158560(arg0, var6, 1);
-                    arg0->unknown_3dbb_ = 8;
+                    arg0->selectionIndex_3dbb_ = 8;
                     SetEquipMenuMode_ov005_0215792c(arg0, 4);
-                    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
+                    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
                     arg0->flags_3dcc_ |= 0x100;
                     FillEquipMenuItemGrid_ov005_021555c0(arg0);
                     return;
@@ -201,7 +201,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
         }
     } else if (arg1 > 0x84 && arg1 < 0x9d && arg2 > 0x16 && arg2 < 0x2d) {
         var6 = arg0->unknown_3dbc_;
-        var5 = arg0->unknown_2d90_[var6].itemId_0_;
+        var5 = arg0->itemSlots_2d90_[var6].itemId_0_;
     }
     if (var5 <= 0)
         return;
@@ -239,7 +239,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
     }
     SetEquipMenuMode_ov005_0215792c(arg0, 3);
     arg0->unknown_3d78_ = arg0->unknown_3dbc_;
-    arg0->unknown_3dbb_ = arg0->unknown_3d78_;
+    arg0->selectionIndex_3dbb_ = arg0->unknown_3d78_;
     SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3d78_);
     arg0->unknown_3dc0_ = 1;
     arg0->flags_3dcc_ |= 0x80;

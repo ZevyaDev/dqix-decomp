@@ -14,7 +14,7 @@ struct Struct_ov005_02156ecc_2;
 
 struct Struct_ov005_02153ba4_2 {
     char unknown_0_[R(0x4f8,0x4fc)];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
     char unknown_500_[R(0x56c - 0x4fc,0x634 - 0x500)];
     unsigned short flags_634_;
 };
@@ -43,7 +43,7 @@ struct Struct_ov005_02153ba4 {
 struct Struct_ov005_02153954 {
     char unknown_0_[R(0x196c,0x19f4)];
     char unknown_19f4_[0x2d90 - 0x19f4];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     Struct_ov005_02155d6c_2 unknown_3030_[24];
     Struct_ov005_02155d6c_2 unknown_3cf0_;
     short unknown_3d78_;
@@ -53,7 +53,7 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3db8_;
     unsigned char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
     unsigned char unknown_3dbe_;
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
     GameState::GetInstance();
     Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
     Vector3fix var1 = arg0->unknown_3cf0_.unknown_1c_;
-    Struct_ov005_02155d6c_2* var2 = arg0->unknown_2d90_[arg0->unknown_3d78_].pItemSprite_8_;
+    Struct_ov005_02155d6c_2* var2 = arg0->itemSlots_2d90_[arg0->unknown_3d78_].pItemSprite_8_;
     var1.z = 0;
     func_ov005_02157174((Struct_ov005_02156ecc*)var2, (Struct_ov005_02156ecc_2*)&var1);
     var2->unknown_82_ = 0;
@@ -93,16 +93,16 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
         var2->unknown_82_ = 0x1f;
     if (arg1 < 0x80) {
         if (arg0->unknown_3dc0_ == 0)
-            func_ov005_02157b74(arg0, arg0->unknown_2d90_[arg0->unknown_3d78_].itemId_0_, 0);
+            func_ov005_02157b74(arg0, arg0->itemSlots_2d90_[arg0->unknown_3d78_].itemId_0_, 0);
     } else if (arg2 > 0x15 && arg2 < 0x2e) {
         if (arg1 > 0x83 && arg0->unknown_3dc0_ == 0)
-            func_ov005_02157b74(arg0, arg0->unknown_2d90_[arg0->unknown_3d78_].itemId_0_, 0);
+            func_ov005_02157b74(arg0, arg0->itemSlots_2d90_[arg0->unknown_3d78_].itemId_0_, 0);
     } else if (arg2 > 0x30 && arg0->unknown_3dc0_ == 1) {
         func_ov005_02157b74(arg0, 0xffff, 0);
     }
     if (arg0->unknown_3dc0_ == 0) {
         int var3 = GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
-        if (var3 >= 8 && var3 < 24 && arg0->unknown_3dbb_ != var3) {
+        if (var3 >= 8 && var3 < 24 && arg0->selectionIndex_3dbb_ != var3) {
             short var4 = (var3 - 8) + arg0->unknown_3dbd_ * 16;
             char* var5 = (char*)GetParty_02010828(GameState::GetInstance());
             short* var6 = GetEquipmentBagItemIds_0207c5f8((unsigned char*)var5 + 0x1d4, data_ov005_0215cd48[arg0->unknown_3dbc_]);
@@ -118,11 +118,11 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
             arg0->flags_3dcc_ |= 0x40;
             arg0->unknown_3daa_ = 0;
             arg0->unknown_3de0_ = -1;
-            arg0->unknown_3dbb_ = var3;
+            arg0->selectionIndex_3dbb_ = var3;
         }
     }
-    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
-    SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
+    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
+    SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
     var0->flags_634_ |= 0x1 | 0x80;
     arg0->flags_3dcc_ |= 0x4 | 0x8;
 }

@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_02108dfc {
-    unsigned char isAccessFinished_0_;
+    unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short lockOwnerID_2_;
     char* pSaveBuffer_4_;
@@ -33,7 +33,7 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
         return 0;
     }
 
-    gSaveMemoryState_02108dfc.isAccessFinished_0_ = 0;
+    gSaveMemoryState_02108dfc.unknown_0_ = 0;
     int isSuccess = 1;
     LockSaveMemoryAccess_020d0040((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
 
@@ -62,7 +62,7 @@ extern "C" ARM int ReadSaveMemory_02075910(int offset, int destination, int leng
             isSuccess = 0;
         }
         UnlockSaveMemoryAccess_020d0050((int)gSaveMemoryState_02108dfc.lockOwnerID_2_);
-        gSaveMemoryState_02108dfc.isAccessFinished_0_ = 1;
+        gSaveMemoryState_02108dfc.unknown_0_ = 1;
     }
 
     return isSuccess;

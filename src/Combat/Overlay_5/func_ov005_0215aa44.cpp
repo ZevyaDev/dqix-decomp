@@ -27,7 +27,7 @@ struct Struct_ov005_02153954
     unsigned char unknown_3df4_[8];
     unsigned char unknown_3dfc_[8];
     char unknown_3e04_[LOW_REGION(0x3d84, 0x3e0c) - LOW_REGION(0x3d7c, 0x3e04)];
-    unsigned short unknown_3e0c_[20][3];
+    unsigned short digitGlyphs_3e0c_[20][3];
 };
 
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
@@ -52,44 +52,44 @@ extern "C" ARM void func_ov005_0215aa44(Struct_ov005_02153954* arg0)
     if (var3 != 0)
     {
 #if defined(jpn)
-        func_02045f3c(var0, arg0->unknown_3e0c_[var3], 0xc8, 0xa1, 0x7fff, 8, 0, 0);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var3], 0xc8, 0xa1, 0x7fff, 8, 0, 0);
 #else
-        func_02045f3c(var0, arg0->unknown_3e0c_[var3], 0xc8, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var3], 0xc8, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
 #endif
 #if defined(jpn)
-        func_02045f3c(var0, arg0->unknown_3e0c_[var2 % 10], 0xd0, 0xa1, 0x7fff, 8, 0, 0);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var2 % 10], 0xd0, 0xa1, 0x7fff, 8, 0, 0);
 #else
-        func_02045f3c(var0, arg0->unknown_3e0c_[var2 % 10], 0xd0, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var2 % 10], 0xd0, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
 #endif
     }
     else
     {
 #if defined(jpn)
-        func_02045f3c(var0, arg0->unknown_3e0c_[var2], 0xcc, 0xa1, 0x7fff, 8, 0, 0);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var2], 0xcc, 0xa1, 0x7fff, 8, 0, 0);
 #else
-        func_02045f3c(var0, arg0->unknown_3e0c_[var2], 0xcc, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var2], 0xcc, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
 #endif
     }
     var3 = var1 / 10;
     if (var3 != 0)
     {
 #if defined(jpn)
-        func_02045f3c(var0, arg0->unknown_3e0c_[var3], 0xa8, 0xa1, 0x7fff, 8, 0, 0);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var3], 0xa8, 0xa1, 0x7fff, 8, 0, 0);
 #else
-        func_02045f3c(var0, arg0->unknown_3e0c_[var3], 0xa8, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var3], 0xa8, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
 #endif
 #if defined(jpn)
-        func_02045f3c(var0, arg0->unknown_3e0c_[var1 % 10], 0xb0, 0xa1, 0x7fff, 8, 0, 0);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var1 % 10], 0xb0, 0xa1, 0x7fff, 8, 0, 0);
 #else
-        func_02045f3c(var0, arg0->unknown_3e0c_[var1 % 10], 0xb0, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var1 % 10], 0xb0, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
 #endif
     }
     else
     {
 #if defined(jpn)
-        func_02045f3c(var0, arg0->unknown_3e0c_[var1], 0xac, 0xa1, 0x7fff, 8, 0, 0);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var1], 0xac, 0xa1, 0x7fff, 8, 0, 0);
 #else
-        func_02045f3c(var0, arg0->unknown_3e0c_[var1], 0xac, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
+        func_02045f3c(var0, arg0->digitGlyphs_3e0c_[var1], 0xac, 0x9e, 0x7fff, 8, 0, 0, 0, 0x11);
 #endif
     }
     GXFIFO_END_VTXS = 0;

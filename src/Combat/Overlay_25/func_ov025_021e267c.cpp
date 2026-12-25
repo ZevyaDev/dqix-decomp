@@ -47,12 +47,12 @@ extern "C" ARM void ApplyGameObjectCharaFile_ov025_021e267c(int objectIndex, int
     void* allocator = GetCurrentAllocator_ov025_021e8a54((char*)bactResources);
     GameObject* object = gameState->GetGameObjectByIndex(objectIndex);
     if (!object) return;
-    struct Struct_ov025_021e267c_3* undoEntry = (struct Struct_ov025_021e267c_3*)((SafeAllocator*)allocator)->Allocate(0xc);
-    if (!undoEntry) return;
-    char* currentAnimName = *(char**)((char*)object + 0x14);
-    char animName[0x20];
-    if (currentAnimName) {
-        strcpy(animName, currentAnimName);
+    struct Struct_ov025_021e267c_3* record = (struct Struct_ov025_021e267c_3*)((SafeAllocator*)allocator)->Allocate(0xc);
+    if (!record) return;
+    char* currentAnimationName = *(char**)((char*)object + 0x14);
+    char animationName[0x20];
+    if (currentAnimationName) {
+        strcpy(animationName, currentAnimationName);
     }
     void* animationTime = (void*)((Object3D*)((struct Struct_ov025_021e267c*)object))->GetCurrentAnimationTime();
     struct ObjectArchiveLoadInfo_0203d028_11 loadInfo;
@@ -65,13 +65,13 @@ extern "C" ARM void ApplyGameObjectCharaFile_ov025_021e267c(int objectIndex, int
     unsigned char level = func_ov025_021e8ba4(levelResources);
     loadInfo.unknown_1c_ = level + 4;
     object->obj3D_.LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, (int (*)(BCFG::AnimationRecord*))animCallback);
-    if (currentAnimName) {
-        object->obj3D_.MaybeSetRegularAnimation((char const*)animName, 0);
+    if (currentAnimationName) {
+        object->obj3D_.MaybeSetRegularAnimation((char const*)animationName, 0);
         ((Object3D*)((struct Struct_0208f410*)object))->SetCurrentAnimationTime((unsigned int)animationTime);
     }
-    undoEntry->unknown_0_ = 0;
-    undoEntry->unknown_2_ = objectIndex;
-    undoEntry->unknown_4_ = loadInfo.unknown_1c_;
-    void* undoResources = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
-    AddBACTResourceRecord_ov025_021e8bac((struct Struct_ov025_021e267c_2*)undoResources, undoEntry);
+    record->unknown_0_ = 0;
+    record->unknown_2_ = objectIndex;
+    record->unknown_4_ = loadInfo.unknown_1c_;
+    void* recordResources = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
+    AddBACTResourceRecord_ov025_021e8bac((struct Struct_ov025_021e267c_2*)recordResources, record);
 }

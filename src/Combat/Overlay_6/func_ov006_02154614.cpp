@@ -62,7 +62,7 @@ struct Struct_ov006_02154614 {
     Object3D itemPositionObject_4e8_;
     char unknown_594_[0x38];
     char unknown_5cc_[0x2c8];
-    Struct_ov006_02156e54 unknown_894_[4];
+    Struct_ov006_02156e54 itemSprites_894_[4];
     SafeAllocator unknown_a84_[4];
     int loadTaskId_ad4_;
     int bgLoadTaskId_ad8_;
@@ -126,7 +126,7 @@ extern "C" ARM void func_ov006_02154614(Struct_ov006_02154614* arg0) {
     memset(arg0->unknown_594_, 0, sizeof(arg0->unknown_594_));
     arg0->unknown_18c_.ResetAllocatorPointer();
     for (unsigned char var0 = 0; var0 < 4; var0++) {
-        func_ov006_0215479c(&arg0->unknown_894_[var0]);
+        func_ov006_0215479c(&arg0->itemSprites_894_[var0]);
         arg0->unknown_a84_[var0].ResetAllocatorPointer();
     }
     arg0->loadTaskId_ad4_ = -1;

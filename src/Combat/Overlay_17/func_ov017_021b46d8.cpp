@@ -11,7 +11,7 @@ struct Struct_ov017_0219dc90_3 {
 	unsigned char step_10_;
 	unsigned char mapType_11_;
 	unsigned short bossMonsterId_12_;
-	int pMonsterPaddingSizes_14_;
+	int pPaddingSizes_14_;
 };
 
 // USA: ResetZoneMonsterLoadTask_ov017_021b46d8
@@ -23,7 +23,7 @@ extern "C" ARM void ResetZoneMonsterLoadTask_ov017_021b46d8(struct Struct_ov017_
 	task->loadTaskId_c_ = -1;
 	task->bossMonsterId_12_ = 0;
 #if !defined(jpn)
-	task->pMonsterPaddingSizes_14_ = 0;
+	task->pPaddingSizes_14_ = 0;
 #endif
 	task->mapType_11_ = 0;
 }

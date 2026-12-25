@@ -12,7 +12,7 @@ struct MenuCursor_0205bcdc;
 
 struct Struct_ov005_021571d0 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     char unknown_8_[0x30 - 0x8];
 };
 
@@ -51,12 +51,12 @@ struct Struct_ov005_02153954 {
     char unknown_e14_[LOW_REGION(0xee0, 0xee4) - 0xe14];
     Struct_ov005_02158ed0 unknown_ee4_;
     char unknown_f9c_[LOW_REGION(0x3d33, 0x3dbb) - LOW_REGION(0xee0, 0xee4) - sizeof(Struct_ov005_02158ed0)];
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     char unknown_3dbc_[LOW_REGION(0x3d54, 0x3ddc) - LOW_REGION(0x3d34, 0x3dbc)];
-    unsigned char unknown_3ddc_;
-    unsigned char unknown_3ddd_;
-    signed char unknown_3dde_;
-    unsigned char unknown_3ddf_;
+    unsigned char itemCommandStep_3ddc_;
+    unsigned char cursorChange_3ddd_;
+    signed char cursorIndex_3dde_;
+    unsigned char itemCommandState_3ddf_;
 
     Struct_ov005_02158ed0* inline_ov005_02158e04() { return &unknown_ee4_; }
 };
@@ -79,14 +79,14 @@ extern "C" ARM void func_ov005_02159904(Struct_ov005_02153954* arg0) {
     Struct_ov005_02158ed0* var0 = arg0->inline_ov005_02158e04();
     InitMenuCursors_0205c53c((Struct_0205c53c*)var0);
 #if defined(jpn)
-    if (arg0->unknown_3dbb_ >= 0 && arg0->unknown_3dbb_ < 8) {
+    if (arg0->selectionIndex_3dbb_ >= 0 && arg0->selectionIndex_3dbb_ < 8) {
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_4_, 1, 3, 0);
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_54_, 1, 3, 0);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_4_, 3);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_54_, 3);
-    var0->unknown_4_.unknown_4_ = 1;
-    var0->unknown_54_.unknown_4_ = 1;
-    int var1 = arg0->unknown_3dde_;
+    var0->unknown_4_.pageCount_4_ = 1;
+    var0->unknown_54_.pageCount_4_ = 1;
+    int var1 = arg0->cursorIndex_3dde_;
     SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&var0->unknown_4_, var1);
     SetMenuCursorIndex_0205bb04(&var0->unknown_54_, var1);
     } else {
@@ -94,23 +94,23 @@ extern "C" ARM void func_ov005_02159904(Struct_ov005_02153954* arg0) {
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_54_, 1, 4, 0);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_4_, 4);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_54_, 4);
-    var0->unknown_4_.unknown_4_ = 1;
-    var0->unknown_54_.unknown_4_ = 1;
-    int var2 = arg0->unknown_3dde_;
+    var0->unknown_4_.pageCount_4_ = 1;
+    var0->unknown_54_.pageCount_4_ = 1;
+    int var2 = arg0->cursorIndex_3dde_;
     SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&var0->unknown_4_, var2);
     SetMenuCursorIndex_0205bb04(&var0->unknown_54_, var2);
     }
 #else
     int var3 = 4;
-    if (arg0->unknown_3dbb_ >= 0 && arg0->unknown_3dbb_ < 8)
+    if (arg0->selectionIndex_3dbb_ >= 0 && arg0->selectionIndex_3dbb_ < 8)
         var3 = 3;
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_4_, 1, var3, 0);
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&var0->unknown_54_, 1, var3, 0);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_4_, var3);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&var0->unknown_54_, var3);
-    var0->unknown_4_.unknown_4_ = 1;
-    var0->unknown_54_.unknown_4_ = 1;
-    int var4 = arg0->unknown_3dde_;
+    var0->unknown_4_.pageCount_4_ = 1;
+    var0->unknown_54_.pageCount_4_ = 1;
+    int var4 = arg0->cursorIndex_3dde_;
     SetTouchMenuCursorIndex_0205bcdc((MenuCursor_0205bcdc*)&var0->unknown_4_, var4);
     SetMenuCursorIndex_0205bb04(&var0->unknown_54_, var4);
 #endif

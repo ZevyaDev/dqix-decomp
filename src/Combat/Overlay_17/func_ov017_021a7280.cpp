@@ -14,7 +14,7 @@
 extern "C" void* GetEffectManager_02057924(void* arg0);
 extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId);
 extern "C" void LoadFileTables_020a0c0c(void);
-extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
+extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 

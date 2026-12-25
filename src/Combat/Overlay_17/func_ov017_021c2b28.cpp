@@ -5,7 +5,7 @@ struct QueueNode_0204693c { signed char type_0_, isFinished_1_, isQueued_2_, isR
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c* node);
 
 // USA: ResetSafePassageTask_ov017_021c2b28
-extern "C" ARM void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char partyMemberIndex) {
+extern "C" ARM void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char casterIndex) {
     unsigned char* taskBytes = (unsigned char*)task;
     ResetQueueNode_0204693c((QueueNode_0204693c*)taskBytes);
     taskBytes[0] = 0x46;
@@ -15,5 +15,5 @@ extern "C" ARM void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned cha
     *(int*)(taskBytes + 0x90) = 0;
     taskBytes[0x96] = 0;
     taskBytes[0x94] = mode;
-    taskBytes[0x95] = partyMemberIndex;
+    taskBytes[0x95] = casterIndex;
 }

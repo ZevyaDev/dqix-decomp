@@ -9,7 +9,7 @@ extern int gMessageWindowSpritePathFormat_020ef7c4;
 struct Struct_0202f310 { char unknown_0_[0x28]; };
 
 // USA: LoadMessageWindowSprites_0202f310
-extern "C" ARM void LoadMessageWindowSprites_0202f310(char* sprites, void* allocator, void* arg2) {
+extern "C" ARM void LoadMessageWindowSprites_0202f310(char* sprites, void* allocator, void* iconArchiveFile) {
     struct Struct_0202f310 path;
     char* sprite;
     int i;

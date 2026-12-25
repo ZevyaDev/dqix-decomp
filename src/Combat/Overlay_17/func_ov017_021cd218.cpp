@@ -8,7 +8,7 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021cd218 {
-    unsigned char packetType_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     unsigned short fieldMonsterId_4_0_ : 16;
     unsigned short totalGold_6_0_ : 16;
@@ -25,7 +25,7 @@ extern "C" ARM void QueueBattleResultPacket_ov017_021cd218(unsigned short fieldM
     void* packetQueue = func_0202ae24();
 
     struct Struct_ov017_021cd218 packet;
-    packet.packetType_0_ = 0x66;
+    packet.kind_0_ = 0x66;
     packet.fieldMonsterId_4_0_ = fieldMonsterId;
     packet.totalGold_6_0_ = totalGold;
     packet.turnCount_8_0_ = turnCount;

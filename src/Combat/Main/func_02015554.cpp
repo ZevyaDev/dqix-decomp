@@ -72,16 +72,16 @@ extern "C" ARM void func_02015554(void *arg0, void *arg1) {
             }
         }
     }
-    if ((var0->flags_2_ & 0x100) && var0->pModelObject_54_) {
+    if ((var0->flags_2_ & 0x100) && var0->pObject3D_54_) {
         if (var0->unknown1_34_ == 0) {
-            var0->pModelObject_54_->SetAnimationPlaybackSpeed(0x1800, 0);
-            if (var0->pModelObject_54_->MaybeSetRegularAnimation(data_020ef1f3, 1))
+            var0->pObject3D_54_->SetAnimationPlaybackSpeed(0x1800, 0);
+            if (var0->pObject3D_54_->MaybeSetRegularAnimation(data_020ef1f3, 1))
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x12, 0);
-            else if (var0->pModelObject_54_->MaybeSetRegularAnimation(data_020ef1f8, 1))
+            else if (var0->pObject3D_54_->MaybeSetRegularAnimation(data_020ef1f8, 1))
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x62, 0);
             var0->unknown1_34_ = 1;
         } else if (var0->unknown1_34_ == 1) {
-            if (var0->pModelObject_54_->HasAnimationStopped()) {
+            if (var0->pObject3D_54_->HasAnimationStopped()) {
                 var0->unknown1_36_          = 500;
                 var0->unknown1_34_ = 2;
             }
@@ -90,9 +90,9 @@ extern "C" ARM void func_02015554(void *arg0, void *arg1) {
             if (var9 < var0->unknown1_36_) {
                 var0->unknown1_36_ -= var9;
             } else if (!IsJinglePlaying_0209ca2c(gMusicManager_02109bf4)) {
-                if (var0->pModelObject_54_->MaybeSetRegularAnimation(data_020ef1fe, 5))
+                if (var0->pObject3D_54_->MaybeSetRegularAnimation(data_020ef1fe, 5))
                     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x13, 0);
-                else if (var0->pModelObject_54_->MaybeSetRegularAnimation(data_020ef204, 5))
+                else if (var0->pObject3D_54_->MaybeSetRegularAnimation(data_020ef204, 5))
                     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x62, 0);
                 var0->flags_2_ &= ~0x100;
             }

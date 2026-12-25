@@ -32,16 +32,16 @@ extern "C" ARM void DrawBattleScene3D_ov000_02160b54(unsigned char* battleScene)
     }
     DrawBattleEnemies_ov000_02161020(battleScene);
     if (TestFlags04((GameResources*)gameResources, 4) == 0) {
-        GameObject* followedObject = gameState->GetGameObjectByIndex(*(short*)(battleScene + Enum_ov000_02160b54_28630));
-        GameObject* var3 = gameState->GetGameObjectByIndex(0xc8);
-        if (var3 != 0) {
-            if (followedObject != 0) {
-                *(Vector3i*)(&var3->obj3D_.position_.x) = *(Vector3i const*)(&followedObject->obj3D_.position_.x);
-                *(Vector3i*)(&var3->obj3D_.rotation_.x) = *(Vector3i const*)(&followedObject->obj3D_.rotation_.x);
-                const Vector3fix& scale = followedObject->obj3D_.GetScale();
-                ((Object3D*)((unsigned char*)var3))->SetScale(&scale);
+        GameObject* weaponHolder = gameState->GetGameObjectByIndex(*(short*)(battleScene + Enum_ov000_02160b54_28630));
+        GameObject* weaponObject = gameState->GetGameObjectByIndex(0xc8);
+        if (weaponObject != 0) {
+            if (weaponHolder != 0) {
+                *(Vector3i*)(&weaponObject->obj3D_.position_.x) = *(Vector3i const*)(&weaponHolder->obj3D_.position_.x);
+                *(Vector3i*)(&weaponObject->obj3D_.rotation_.x) = *(Vector3i const*)(&weaponHolder->obj3D_.rotation_.x);
+                const Vector3fix& scale = weaponHolder->obj3D_.GetScale();
+                ((Object3D*)((unsigned char*)weaponObject))->SetScale(&scale);
             }
-            var3->obj3D_.Draw(0);
+            weaponObject->obj3D_.Draw(0);
         }
     }
     Nitro3DRenderConfig::SubmitToFifo();

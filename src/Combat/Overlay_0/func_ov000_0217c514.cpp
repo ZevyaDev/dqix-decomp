@@ -25,8 +25,8 @@ extern "C" ARM int AddEquippedWeaponTypeBit_ov000_0217c514(int memberIndex, int 
     struct Struct_ov000_0217c514_2* weaponItemData = (struct Struct_ov000_0217c514_2*)GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)partyMember);
     if (!weaponItemData) return weaponTypeMask;
     if (weaponItemData->itemId_18_ > 0) {
-        int var3 = (weaponItemData->category_8_.category_0_0_ <= 7);
-        if (var3) {
+        int isEquipment = (weaponItemData->category_8_.category_0_0_ <= 7);
+        if (isEquipment) {
             if (weaponItemData->category_8_.subcategory_0_4_ <= 11) {
                 weaponTypeMask |= 1 << weaponItemData->category_8_.subcategory_0_4_;
             }

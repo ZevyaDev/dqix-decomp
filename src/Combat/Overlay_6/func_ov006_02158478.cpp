@@ -35,7 +35,7 @@ struct Struct_ov006_021580b8 {
 
 struct Struct_ov006_02156e54_2 {
     char unknown_0_[0x14];
-    unsigned int unknown_14_;
+    unsigned int pOAMEntries_14_;
     char unknown_18_[0x44 - 0x18];
     int unknown_44_;
     char unknown_48_[4];

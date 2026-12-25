@@ -11,7 +11,7 @@ enum { Enum_ov005_0215bed4_1276 = 0x4fc };
 struct Struct_ov005_02153ba4_2
 {
     char unknown_0_[Enum_ov005_0215bed4_1276];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 };
 
 struct Struct_ov005_02153954;
@@ -33,5 +33,5 @@ extern "C" ARM void func_ov005_0215bed4(Struct_ov005_02153954* arg0)
     }
     if (!var0)
         UpdateEquipMenuItemSelection_ov005_0215730c(arg0);
-    ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->unknown_4fc_, 0);
+    ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_, 0);
 }

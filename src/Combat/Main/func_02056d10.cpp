@@ -8,7 +8,7 @@ struct Struct_020556dc {
     unsigned char unknown_c_;
     unsigned char unknown_d_[0x28 - 0xd];
     unsigned int pAllocator_28_;
-    unsigned int pModelObject_2c_;
+    unsigned int pObject_2c_;
     unsigned int pBeffResource_30_;
     unsigned int pParticles_34_;
     unsigned char unknown_38_[0x39 - 0x38];
@@ -31,7 +31,7 @@ struct Struct_020556dc {
 extern "C" ARM void func_02056d10(struct Struct_020556dc* arg0) {
     func_02056b48(arg0);
     arg0->pBeffResource_30_ = 0;
-    arg0->pModelObject_2c_ = 0;
+    arg0->pObject_2c_ = 0;
     arg0->pAllocator_28_ = 0;
     arg0->unknown_c_ = 0;
     arg0->unknown_39_ = 0;

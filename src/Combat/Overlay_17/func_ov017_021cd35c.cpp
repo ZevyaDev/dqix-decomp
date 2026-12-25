@@ -11,7 +11,7 @@ struct Struct_ov017_021cd35c {
     unsigned short itemId_0_;
     unsigned short monsterId_2_0_ : 15;
     unsigned short unknown_3_7_ : 1;
-    unsigned char dropKind_4_;
+    unsigned char dropSlot_4_;
     signed char memberIndex_5_;
 };
 
@@ -20,7 +20,7 @@ struct Struct_ov017_021cd35c_2 {
     unsigned short itemId_2_;
     unsigned short monsterId_4_;
     signed char dropRecipientMask_6_;
-    unsigned char dropKind_7_;
+    unsigned char dropSlot_7_;
     signed char memberIndex_8_;
 };
 
@@ -37,7 +37,7 @@ extern "C" ARM void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMo
         for (i = 0; i < dropCount; i++, drops++) {
             body->itemId_2_ = drops->itemId_0_;
             body->monsterId_4_ = drops->monsterId_2_0_;
-            body->dropKind_7_ = drops->dropKind_4_;
+            body->dropSlot_7_ = drops->dropSlot_4_;
             body->memberIndex_8_ = drops->memberIndex_5_;
             if (i == dropCount - 1) body->dropRecipientMask_6_ = dropRecipientMask;
             else body->dropRecipientMask_6_ = noRecipientMask;

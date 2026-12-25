@@ -57,7 +57,7 @@ struct Struct_ov027_021d9e9c
 
 struct Struct_ov027_021d9e9c_2
 {
-    unsigned long startAddress_0_;
+    unsigned long romOffset_0_;
     unsigned char* pSourceBase_4_;
     unsigned char* pDestinationBase_8_;
     unsigned long size_c_;
@@ -212,7 +212,7 @@ extern "C" ARM int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned long 
             {
                 Struct_ov027_021d9e9c_2 var16;
                 const unsigned long(*var17)[2] = data_ov027_021dd8e4;
-                var16.startAddress_0_ = var6->unknown_20_;
+                var16.romOffset_0_ = var6->unknown_20_;
                 var16.pSourceBase_4_ = (unsigned char*)(var6->unknown_28_ - var6->unknown_20_);
                 var16.pDestinationBase_8_ = var4->cachedRanges_30_[1].unknown_8_ - var6->unknown_20_;
                 var16.size_c_ = arg2;

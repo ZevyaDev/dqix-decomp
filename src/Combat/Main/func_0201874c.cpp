@@ -35,9 +35,9 @@ extern "C" ARM void CloseDoor_0201874c(Zone3D* zone, Struct_020134e0::Struct_020
         doorEntry->slideTarget_3c_ = slideTarget;
         doorEntry->slideSpeed_3a_ = 0x266;
     } else {
-        if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 2) doorEntry->targetRotation_34_ = 128.68f + doorEntry->rotation_6_;
-        else doorEntry->targetRotation_34_ = doorEntry->rotation_6_ - 128.68f;
-        doorEntry->rotationSpeed_36_ = 0x199;
+        if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 2) doorEntry->unknown_34_ = 128.68f + doorEntry->rotation_6_;
+        else doorEntry->unknown_34_ = doorEntry->rotation_6_ - 128.68f;
+        doorEntry->unknown_36_ = 0x199;
         doorEntry->alpha_4_0_ = 0x1f;
         doorEntry->flags_2_ |= 0x80;
     }

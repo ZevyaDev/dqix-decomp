@@ -49,9 +49,9 @@ extern "C" ARM void InitMessageBGLayers_02044d0c(void) {
         for (i = 0; i < 6; i++) {
             StageMemoryToVRAM(VRAMSubregion_MainBG3Character, screenBuffer, i << 12, 0x1000, 1, 0);
         }
-        char* characterData = *(char**)(&data_02107800 + 4);
-        if (characterData + BG_UPLOAD_SOURCE_OFFSET != 0) {
-            StageMemoryToVRAM(VRAMSubregion_MainBG2Character, characterData + BG_UPLOAD_SOURCE_OFFSET, 0x20, BG_UPLOAD_SIZE, 1, 0);
+        char* windowTiles = *(char**)(&data_02107800 + 4);
+        if (windowTiles + BG_UPLOAD_SOURCE_OFFSET != 0) {
+            StageMemoryToVRAM(VRAMSubregion_MainBG2Character, windowTiles + BG_UPLOAD_SOURCE_OFFSET, 0x20, BG_UPLOAD_SIZE, 1, 0);
         }
     }
 

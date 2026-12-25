@@ -27,7 +27,7 @@ struct Struct_ov024_021e556c_3 {
     char unknown_c_[4];
     unsigned int flags_10_;
     char unknown_14_[4];
-    struct Struct_ov024_021e556c_2 effectFields_18_;
+    struct Struct_ov024_021e556c_2 unknown_18_;
 };
 
 struct Struct_ov024_021e556c_4 {
@@ -57,10 +57,10 @@ extern "C" ARM void func_ov024_021e556c(struct Struct_ov024_021e556c_4* arg0, in
     int var2 = (arg1 >= 0 && arg1 <= 3) ? 1 : 0;
     if (var2) return;
     if (arg3->unknown_8_.unknown_0_0_ == 0) return;
-    if (arg3->effectFields_18_.unknown_0_5_ == 1) {
+    if (arg3->unknown_18_.unknown_0_5_ == 1) {
         if (arg4 <= 0) return;
     }
-    if (arg3->effectFields_18_.unknown_1_4_ != 2) return;
+    if (arg3->unknown_18_.unknown_1_4_ != 2) return;
     if (arg0->unknown_75_ == 0) return;
     struct Struct_ov024_021e556c_5* var3 = (struct Struct_ov024_021e556c_5*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg2);
     if (var3 == 0) return;

@@ -6,7 +6,7 @@ extern "C" int func_020cf88c(void);
 
 struct Struct_02111818 {
     unsigned char unknown_0_[0xc];
-    unsigned int isRequestPending_c_;
+    unsigned int unknown_c_;
     unsigned int pCallback_10_;
     unsigned int pDestination_14_;
     unsigned char unknown_18_[4];
@@ -20,11 +20,11 @@ extern struct Struct_02111818 gClockState_02111818;
 // USA: RequestCurrentDate_020cf08c
 extern "C" ARM int RequestCurrentDate_020cf08c(int date, int callback, int callbackArgument) {
     unsigned int priorState = DisableIRQInterrupts();
-    if (gClockState_02111818.isRequestPending_c_ != 0) {
+    if (gClockState_02111818.unknown_c_ != 0) {
         SetIRQInterruptState(priorState);
         return 1;
     }
-    gClockState_02111818.isRequestPending_c_ = 1;
+    gClockState_02111818.unknown_c_ = 1;
     SetIRQInterruptState(priorState);
     gClockState_02111818.requestType_20_ = 0;
     gClockState_02111818.unknown_24_ = 0;

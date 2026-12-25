@@ -16,7 +16,7 @@ enum { Enum_ov017_021c6bc8_1816 = 0x718 };
 #define func_0202ae24 func_0202a9dc
 #endif
 
-extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
@@ -31,7 +31,7 @@ struct Struct_ov017_021c6bc8 {
 };
 
 struct Struct_ov017_021c6bc8_2 {
-    unsigned char packetType_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     struct Struct_ov017_021c6bc8 body_4_;
 };
@@ -44,7 +44,7 @@ extern "C" ARM void QueueBattleMemberStatusPackets_ov017_021c6bc8() {
     void* packetQueue = func_0202ae24();
 
     struct Struct_ov017_021c6bc8_2 packet;
-    packet.packetType_0_ = 0x6e;
+    packet.kind_0_ = 0x6e;
     struct Struct_ov017_021c6bc8* body = &packet.body_4_;
 
     for (int i = 0; i < 4; i++) {

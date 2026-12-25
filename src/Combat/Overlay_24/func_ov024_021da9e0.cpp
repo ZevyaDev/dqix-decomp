@@ -22,9 +22,9 @@ struct Struct_ov024_021da9e0_8 {
     char unknown_0_[4];
     struct Struct_ov024_021da9e0_5 idWord_4_;
     char unknown_8_[0x10];
-    struct Struct_ov024_021da9e0_6 effectFields_18_;
+    struct Struct_ov024_021da9e0_6 unknown_18_;
     char unknown_1c_[0xc];
-    struct Struct_ov024_021da9e0_7 defeatMessageIds_28_;
+    struct Struct_ov024_021da9e0_7 unknown_28_;
 };
 
 struct Struct_ov024_021da9e0_9 { int unknown_0_; struct Struct_ov024_021da9e0_9* unknown_4_; };
@@ -174,7 +174,7 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
     var14.unknown_0_ = 0;
     var14.unknown_4_ = 0;
     int var15 = 1;
-    if (arg3->effectFields_18_.unknown_0_0_ == 0x14 && arg6 == 0) var15 = 0;
+    if (arg3->unknown_18_.unknown_0_0_ == 0x14 && arg6 == 0) var15 = 0;
     if (var15) var14.unknown1_0_ = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, arg4);
     if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 0xe) || IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 0x17))
         arg0->unknown_70_ = 0;
@@ -204,7 +204,7 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
         arg0->pTarget_c_->unknown_18_[2] = 0;
         if (arg0->pCurrentAction_4_ && IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 2) && arg3->idWord_4_.unknown_0_0_ != 0x61) {
             if (inline_ov024_021da9e0(arg2))
-                AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, (unsigned short)arg3->defeatMessageIds_28_.unknown_0_0_);
+                AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, (unsigned short)arg3->unknown_28_.unknown_0_0_);
             arg0->pDefeatResult_68_ = var16;
         }
     } else if (!IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 0x29)) {
@@ -238,9 +238,9 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
         if (var23) AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, var23);
         if (arg0->pCurrentAction_4_ && IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var14.unknown1_0_, 2)) {
             if (inline_ov024_021da9e0(arg2))
-                AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, (unsigned short)arg3->defeatMessageIds_28_.unknown_0_0_);
+                AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, (unsigned short)arg3->unknown_28_.unknown_0_0_);
             else
-                AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, (unsigned short)arg3->defeatMessageIds_28_.unknown_1_2_);
+                AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var16, (unsigned short)arg3->unknown_28_.unknown_1_2_);
             *arg5 |= 2;
             arg0->pTarget_c_->unknown_0_[1] = 0;
             arg0->pTarget_c_->unknown_18_[1] = 0;

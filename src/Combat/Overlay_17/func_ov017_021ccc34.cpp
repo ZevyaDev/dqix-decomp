@@ -10,12 +10,12 @@
 #endif
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021ccc34 {
-    unsigned char packetType_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     unsigned char memberIndex_4_0_ : 3;
     unsigned char partIndex_4_3_ : 1;
@@ -39,7 +39,7 @@ extern "C" ARM void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int member
     void* packetQueue = func_0202ae24();
     struct Struct_ov017_021ccc34 packet;
     unsigned char sentMemberIndex = (unsigned char)memberIndex;
-    packet.packetType_0_ = 0xe;
+    packet.kind_0_ = 0xe;
     packet.memberIndex_4_0_ = sentMemberIndex;
     packet.partIndex_4_3_ = 0;
     int i;

@@ -10,7 +10,7 @@ struct Struct_ov017_021ab6b0_2 {
     unsigned char unknown_0_[0x566];
     unsigned short unknown_566_;
 };
-extern "C" Struct_ov017_021ab6b0_2* func_02053c6c(unsigned char* arg0);
+extern "C" Struct_ov017_021ab6b0_2* func_02053c6c(unsigned char* gameObject);
 
 struct Struct_ov017_021ab6b0 {
     unsigned short unknown_0_;

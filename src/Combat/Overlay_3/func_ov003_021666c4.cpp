@@ -49,7 +49,7 @@ struct Struct_ov003_021666c4_2 {
     Type_020b1300 unknown_468_[0x38];
     Type_ov002_0215ab60 pageIndex_4a0_;
     Type_020b1300 unknown_4a1_[0x1c];
-    Type_020b1300 firstEntryTextId_4bd_;
+    Type_020b1300 firstNameTextId_4bd_;
 };
 
 extern "C" void HideMenuLayoutWindowTexts_02080b54(void*, int);
@@ -69,7 +69,7 @@ extern "C" ARM void RefreshVisitWorldList_ov003_021666c4(Struct_ov003_021666c4_2
     HideMenuLayoutWindowTexts_02080b54(menuLayout, 16);
     int textId = 69;
     func_0202ae18();
-    menu->firstEntryTextId_4bd_ = textId;
+    menu->firstNameTextId_4bd_ = textId;
     int entryIndex = menu->pageIndex_4a0_ * 4;
     int pageEndIndex = entryIndex + 4;
     for (; entryIndex < pageEndIndex; textId = (Type_ov003_021666c4)(textId + 1), entryIndex++) {

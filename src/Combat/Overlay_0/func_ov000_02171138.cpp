@@ -58,8 +58,8 @@ extern "C" ARM void RefreshPartyMemberPanel_ov000_02171138(void* panel) {
     int vocation = *(int*)(memberData + REGION_OFFSET_2);
     *(unsigned char*)(panelBytes + REGION_OFFSET_3) = (unsigned char)vocation;
     vocation = *(int*)(memberData + REGION_OFFSET_2);
-    char* levelBase = memberData + vocation * 2 + 0x100;
-    unsigned short level = *(unsigned short*)(levelBase + 0x6c);
+    char* vocationLevelBase = memberData + vocation * 2 + 0x100;
+    unsigned short level = *(unsigned short*)(vocationLevelBase + 0x6c);
     *(unsigned char*)(panelBytes + REGION_OFFSET_4) = (unsigned char)level;
 
     short currHP = *(short*)(panelBytes + 0xc);

@@ -33,20 +33,20 @@ extern "C" struct Struct_0201f170* func_0201f170(struct Struct_0201ec00* arg0, i
 
 struct Struct_ov001_021601f8_3 {
     char unknown_0_[0x54];
-    Nitro3DModel* pModel_54_;
+    Nitro3DModel* rawInternalModel_54_;
 };
 
 struct Struct_ov001_021601f8_4 {
     char unknown_0_[0x8];
-    struct Struct_ov001_021601f8_3* unknown_8_;
+    struct Struct_ov001_021601f8_3* pModel_8_;
 };
 
 struct Struct_ov001_021601f8_5 {
     short unknown_0_;
     unsigned short unknown_2_;
     union {
-        struct Struct_ov001_021601f8_3* unknown_4_;
-        struct Struct_ov001_021601f8_4* unknown1_4_;
+        struct Struct_ov001_021601f8_3* pModel_4_;
+        struct Struct_ov001_021601f8_4* pObject3D_4_;
     };
 };
 
@@ -56,7 +56,7 @@ struct Struct_ov001_021601f8 {
     struct Struct_ov001_021601f8_5* pResource_24_;
     char unknown_28_[0x2c - 0x28];
     struct Struct_ov001_021601f8* pFirstChild_2c_;
-    struct Struct_ov001_021601f8* unknown_30_;
+    struct Struct_ov001_021601f8* pNextSibling_30_;
 };
 
 struct Struct_ov001_021601f8_2 {
@@ -82,15 +82,15 @@ extern "C" ARM void ApplyLightingToModelTree_ov001_021601f8(struct Struct_ov001_
     }
 
     if (resource != NULL) {
-        if (resource->unknown_0_ == 0 && resource->unknown_4_ != NULL && resource->unknown_4_->pModel_54_ != NULL && !(resource->unknown_2_ & 1)) {
+        if (resource->unknown_0_ == 0 && resource->pModel_4_ != NULL && resource->pModel_4_->rawInternalModel_54_ != NULL && !(resource->unknown_2_ & 1)) {
             if (var4 != NULL && !(var4->unknown_2_ & 0x20)) {
-                lightingManager->ModelTransformTintBrightnessContrast(resource->unknown_4_->pModel_54_);
+                lightingManager->ModelTransformTintBrightnessContrast(resource->pModel_4_->rawInternalModel_54_);
                 resource->unknown_2_ |= 1;
             }
-        } else if (resource->unknown_0_ == 2 && resource->unknown1_4_ != NULL && resource->unknown1_4_->unknown_8_ != NULL && resource->unknown1_4_->unknown_8_->pModel_54_ != NULL &&
+        } else if (resource->unknown_0_ == 2 && resource->pObject3D_4_ != NULL && resource->pObject3D_4_->pModel_8_ != NULL && resource->pObject3D_4_->pModel_8_->rawInternalModel_54_ != NULL &&
                    !(resource->unknown_2_ & 1)) {
             if (var4 != NULL && !(var4->unknown_2_ & 0x20)) {
-                lightingManager->ModelTransformTintBrightnessContrast(resource->unknown1_4_->unknown_8_->pModel_54_);
+                lightingManager->ModelTransformTintBrightnessContrast(resource->pObject3D_4_->pModel_8_->rawInternalModel_54_);
                 resource->unknown_2_ |= 1;
             }
         }
@@ -99,7 +99,7 @@ extern "C" ARM void ApplyLightingToModelTree_ov001_021601f8(struct Struct_ov001_
     if (entry->pFirstChild_2c_ != NULL) {
         ApplyLightingToModelTree_ov001_021601f8(entry->pFirstChild_2c_, arg1);
     }
-    if (entry->unknown_30_ != NULL) {
-        ApplyLightingToModelTree_ov001_021601f8(entry->unknown_30_, arg1);
+    if (entry->pNextSibling_30_ != NULL) {
+        ApplyLightingToModelTree_ov001_021601f8(entry->pNextSibling_30_, arg1);
     }
 }

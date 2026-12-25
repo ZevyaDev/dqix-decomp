@@ -26,7 +26,7 @@ struct Struct_ov031_0224cca8_2 {
     unsigned short fragmentEndBlocks_1c_[8];
     unsigned long startTimestamp_2c_;
     unsigned char* pData_30_;
-    unsigned char* pBuffer_34_;
+    unsigned char* pPacketBuffer_34_;
 };
 struct ProcessorContext;
 struct Struct_ov031_0224c980_3 {
@@ -105,18 +105,18 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     if (var10 == 8) {
         if (!var2 || var7 > 4096) return NULL;
         var3 = var2;
-        var3->pBuffer_34_ = static_cast<unsigned char*>(gIPStack_ov031_0224c980[0].unknown_14_(var1 + 14 + 4096));
-        if (!var3->pBuffer_34_) return NULL;
+        var3->pPacketBuffer_34_ = static_cast<unsigned char*>(gIPStack_ov031_0224c980[0].unknown_14_(var1 + 14 + 4096));
+        if (!var3->pPacketBuffer_34_) return NULL;
         var3->sourceAddress_0_ = var8;
         var3->packetId_6_ = var0;
         var3->totalBlockCount_8_ = 0;
         var3->startTimestamp_2c_ = GetCurrentTimestamp() >> 16;
-        var3->pData_30_ = var3->pBuffer_34_ + 14 + var1;
-        VectorizedInvertedMemcpy(arg0, var3->pBuffer_34_ + 14, var1);
+        var3->pData_30_ = var3->pPacketBuffer_34_ + 14 + var1;
+        VectorizedInvertedMemcpy(arg0, var3->pPacketBuffer_34_ + 14, var1);
     }
     if (var3->fragmentCount_4_ == 8 || var7 > 4096) {
         var3->fragmentCount_4_ = 0;
-        gIPStack_ov031_0224c980[0].unknown_40_(var3->pBuffer_34_);
+        gIPStack_ov031_0224c980[0].unknown_40_(var3->pPacketBuffer_34_);
         return NULL;
     }
     var9 = var4 + ((var6 + 7) >> 3);
@@ -142,7 +142,7 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
         }
     } while (var13 < var11);
     if (var14 < var12) return NULL;
-    unsigned char* var17 = var3->pBuffer_34_;
+    unsigned char* var17 = var3->pPacketBuffer_34_;
     Struct_ov031_02202b78* var18 = (Struct_ov031_02202b78*)(var17 + 14);
     unsigned short var19 = var3->totalDataLength_a_ + ((var18->unknown_0_ & 15) * 4);
     var18->unknown_2_ = (var19 >> 8) | (var19 << 8);

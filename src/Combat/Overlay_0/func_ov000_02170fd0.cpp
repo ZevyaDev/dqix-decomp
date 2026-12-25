@@ -9,9 +9,9 @@ struct Struct_ov000_02170fd0 {
 };
 
 // USA: OpenPanelCommandMenu_ov000_02170fd0
-extern "C" ARM void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int arg1) {
+extern "C" ARM void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int hasFrame) {
 	ClearPanelCommand_ov000_0217f518(panel);
 	if (panel->pWindowManager_38_ != 0) {
-		func_ov000_0217636c(panel, arg1);
+		func_ov000_0217636c(panel, hasFrame);
 	}
 }

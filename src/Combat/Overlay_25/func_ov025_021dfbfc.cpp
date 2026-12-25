@@ -14,7 +14,7 @@ struct Struct_ov025_021dfbfc_4 {
     int tactic_94c_;
 };
 
-extern "C" struct Struct_ov025_021dfbfc_4* func_02053c6c(unsigned char* arg0);
+extern "C" struct Struct_ov025_021dfbfc_4* func_02053c6c(unsigned char* gameObject);
 extern "C" void SetCombatantTarget_02049458(unsigned char* combatant, unsigned char targetIndex);
 
 struct Struct_ov025_021dfbfc {
@@ -63,19 +63,19 @@ extern "C" ARM void SetActionActorTargets_ov025_021dfbfc(Struct_ov025_021dfbfc_6
         struct Struct_ov025_021dfbfc_3* action = &battle->actions_821c_[i];
         for (struct Struct_ov025_021dfbfc_2* actor = action->pFirstActor_10_; actor != 0; actor = actor->pNext_30_) {
             int combatantIndex = actor->combatantIndex_20_;
-            int hasTargetUpdate = 0;
+            int var6 = 0;
             if (inline_ov025_021dfbfc(combatantIndex)) {
-                hasTargetUpdate = 1;
+                var6 = 1;
             } else {
                 GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, combatantIndex);
                 if (partyMember != 0) {
                     struct Struct_ov025_021dfbfc_4* memberData = func_02053c6c((unsigned char*)partyMember);
                     if (memberData != 0 && (signed char)memberData->tactic_94c_ != 5) {
-                        hasTargetUpdate = 1;
+                        var6 = 1;
                     }
                 }
             }
-            if (hasTargetUpdate) {
+            if (var6) {
                 GameObject* combatant = gameState->GetCombatantByIndex(combatantIndex);
                 if (combatant != 0 && action->pFirstTarget_14_ != 0) {
                     SetCombatantTarget_02049458((unsigned char*)combatant, action->pFirstTarget_14_->combatantIndex_e_);

@@ -71,7 +71,7 @@ struct Struct_ov006_02154614 {
     Object3D itemPositionObject_4e8_;
     char unknown_594_[0x38];
     char unknown_5cc_[0x2c8];
-    Struct_02000c9c_2 unknown_894_[4];
+    Struct_02000c9c_2 itemSprites_894_[4];
     SafeAllocator unknown_a84_[4];
     int loadTaskId_ad4_;
     int bgLoadTaskId_ad8_;

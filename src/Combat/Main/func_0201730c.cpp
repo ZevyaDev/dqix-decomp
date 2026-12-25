@@ -49,7 +49,7 @@ struct SPRSprite_0201730c_2 {
 };
 
 struct Struct_0201730c_4 {
-    short itemId_0_;
+    short unknown_0_;
     short unknown_2_;
     short unknown_4_;
     char unknown_6_[0x8 - 6];

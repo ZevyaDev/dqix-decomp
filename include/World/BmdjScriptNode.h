@@ -34,8 +34,8 @@ struct BMDJEntry_02016874_2 {
     BMDJEntry_02016874_2* pParent_28_;
     BMDJEntry_02016874_2* pFirstChild_2c_;
     unsigned char unknown_30_[4];
-    short targetRotation_34_;
-    short rotationSpeed_36_;
+    short unknown_34_;
+    short unknown_36_;
     short currentRotation_38_;
     short slideSpeed_3a_;
     Vector3i slideTarget_3c_;

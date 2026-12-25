@@ -24,7 +24,7 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3db8_;
     unsigned char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
     unsigned char unknown_3dbe_;
@@ -48,12 +48,12 @@ extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equi
 extern "C" ARM void func_ov005_0215742c(Struct_ov005_02153954* arg0) {
     if (g_keyManager.TestKeysPressed(0x80)) {
         SetEquipMenuMode_ov005_0215792c(arg0, 3);
-        arg0->unknown_3dbb_ = arg0->unknown_3dbc_;
+        arg0->selectionIndex_3dbb_ = arg0->unknown_3dbc_;
         if (g_keyManager.TestKeysPressed(0x80))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 2, 0);
         else if (IsEquipMenuConfirmPressed_ov005_02157190(arg0))
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
+        PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
         return;
     }
     if (!SelectEquipMenuCategory_ov005_02158560(arg0, GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_), 0))

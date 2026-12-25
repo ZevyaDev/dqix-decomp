@@ -5,14 +5,14 @@ struct Struct_ov004_021707e8_4 {
     unsigned char unknown1_0_[4];
     signed char pageCount_6_;
     unsigned char unknown_5_;
-    unsigned char category_7_;
+    unsigned char categoryEntryId_7_;
     unsigned char unknown_7_;
     signed char page_b_;
     unsigned char unknown_9_[3];
 #else
     unsigned char unknown_0_[6];
     signed char pageCount_6_;
-    unsigned char category_7_;
+    unsigned char categoryEntryId_7_;
     unsigned char unknown_8_[3];
     signed char page_b_;
 #endif
@@ -96,7 +96,7 @@ extern "C" ARM int func_ov004_02161c18(void* arg0) {
     struct Struct_ov004_02170b90_3* var14;
     struct Struct_ov004_02161c18* var15;
 
-    data_ov004_021707e8.category_7_ = 0x66;
+    data_ov004_021707e8.categoryEntryId_7_ = 0x66;
     var3 = 0;
     var2 = GetMenuObjectList_ov011_021849c8(arg0);
     if (data_ov004_021707e8.pageCount_6_ == 0) {

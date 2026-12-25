@@ -11,7 +11,7 @@ struct Struct_0205f9cc {
 extern char data_02108844;
 
 // USA: AppendTriggerByType_020643fc
-extern "C" ARM void AppendTriggerByType_020643fc(void* arg0, struct Struct_0205f9cc* trigger) {
+extern "C" ARM void AppendTriggerByType_020643fc(void* flagManager, struct Struct_0205f9cc* trigger) {
     struct Struct_0205f9cc* currentTrigger = *(struct Struct_0205f9cc**)(&data_02108844 + 0x47c);
     struct Struct_0205f9cc* previousTrigger;
     if (currentTrigger == NULL) {

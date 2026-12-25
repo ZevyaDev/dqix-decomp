@@ -2,7 +2,7 @@
 
 struct ActionActor_ov000_02160094 {
     char unknown_0_[0x1c];
-    short unknown_1c_;
+    short drainedCombatantIndex_1c_;
     char unknown_1e_[2];
     unsigned short combatantIndex_20_;
 };
@@ -38,7 +38,7 @@ extern "C" ARM void QueueResultMessages_ov025_021eaf48(char* bactResources, int 
     }
     short targetIndex = actorIndex;
     if (listOrder == 3) {
-        targetIndex = actor->unknown_1c_;
+        targetIndex = actor->drainedCombatantIndex_1c_;
     }
     struct Struct_ov025_021eaf48* message = result->pFirstMessage_8_;
     while (message != 0) {

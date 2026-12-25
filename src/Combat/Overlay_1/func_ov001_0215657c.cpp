@@ -23,7 +23,7 @@ struct Struct_ov001_0215657c_2 {
     unsigned short eventId_8_;
     unsigned short state_a_;
     char unknown_c_[0xa];
-    unsigned short entryEventId_16_;
+    unsigned short eventId_16_;
     unsigned short syncEventId_18_;
 #if defined(jpn)
     char unknown_1a_[0x76];
@@ -96,7 +96,7 @@ extern "C" ARM int func_ov001_0215657c(Struct_ov001_0215657c_2* arg0, void* arg1
     int var3 = 0;
     int var4 = 0;
     void* var5 = var1->unknown_ptr_3718;
-    if (arg0->entryEventId_16_ == arg0->receivedEventId_152_) var3 = 1;
+    if (arg0->eventId_16_ == arg0->receivedEventId_152_) var3 = 1;
     else if (arg0->syncEventId_18_ == arg0->receivedSyncEventId_158_) var3 = 1;
     else {
         Struct_ov001_0215657c* var6 = func_0205ec34();

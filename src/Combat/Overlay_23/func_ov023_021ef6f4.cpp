@@ -52,7 +52,7 @@ extern "C" void func_ov023_021f00f4(int*, int, int, int);
 extern "C" Vector3fix GetCombatantLineupPosition_02049b54(Combatant_02049b54_2*);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char*);
 extern "C" void ComputeCameraOrbit_0202ea4c(Struct_0202ea4c*);
-extern "C" void UpdateBattleCamera_ov000_0216d50c(void*);
+extern "C" void UpdateAnchoredBattleCamera_ov000_0216d50c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void PlayJingle_0209c6d8(void*, int);
 extern "C" void func_020117cc(char*, DetailedTreasureMapData*);
@@ -147,7 +147,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
         battleScene->battleCamera_c18_.target_10_ = cameraTarget;
         battleScene->battleCamera_c18_.eye_4_ = cameraEye;
         ComputeCameraOrbit_0202ea4c(&battleScene->battleCamera_c18_);
-        UpdateBattleCamera_ov000_0216d50c(&battleScene->battleCamera_c18_);
+        UpdateAnchoredBattleCamera_ov000_0216d50c(&battleScene->battleCamera_c18_);
         sprintf(text, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x1b));
         Struct_ov000_0217964c_2* namedBoss = GetEnemyByIndex_0200fea4(gameState, battleScene->bossObjectIndices_6e30_[0]);
         if (treasureMap->legacy_.bossID_ == 9) namedBoss = GetEnemyByIndex_0200fea4(gameState, battleScene->bossObjectIndices_6e30_[1]);

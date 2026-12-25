@@ -29,8 +29,8 @@ struct Struct_0203ef7c {
     short paletteStagingTaskID_5a_;
 };
 
-// USA: InitNPCSprite_0203ef7c
-extern "C" ARM void InitNPCSprite_0203ef7c(struct Struct_0203ef7c* sprite) {
+// USA: SetNPCSpriteDefaults_0203ef7c
+extern "C" ARM void SetNPCSpriteDefaults_0203ef7c(struct Struct_0203ef7c* sprite) {
     sprite->pSpriteCache_0_ = 0;
     sprite->slotIndex_28_ = -1;
     sprite->positionX_4_ = 0;

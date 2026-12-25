@@ -20,7 +20,7 @@ extern "C" ARM void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned cha
     for (int i = 0xc0; i < 0xc8; i++) {
         if (gameState->GetCombatantByIndex(i)) func_02049e00();
     }
-    unsigned char placementState = *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167dd8_2385);
-    placementState = (placementState & ~3) | 2;
-    *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167dd8_2385) = placementState;
+    unsigned char stagingFlags = *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167dd8_2385);
+    stagingFlags = (stagingFlags & ~3) | 2;
+    *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167dd8_2385) = stagingFlags;
 }

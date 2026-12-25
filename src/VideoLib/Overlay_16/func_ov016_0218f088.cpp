@@ -24,7 +24,7 @@ struct Struct_ov016_0218f088 {
 	unsigned int pictureBufferCount_a8_;
 	int pictureBufferIndices_ac_[6];
 	char unknown_c4_[8];
-	int decodedAudioBlockCount_cc_;
+	int decodedChannelBlockCount_cc_;
 	int audioChannelIndex_d0_;
 };
 
@@ -57,7 +57,7 @@ extern "C" ARM int func_ov016_0218f088(Struct_ov016_0218f088* arg0) {
 
 	arg0->unknown_64_[arg0->pictureBufferIndices_ac_[0]] = arg0->pDecodeContext_34_->unknown_3b4_;
 
-	arg0->decodedAudioBlockCount_cc_ = 0;
+	arg0->decodedChannelBlockCount_cc_ = 0;
 	arg0->audioChannelIndex_d0_ = 0;
 
 	for (var1 = 0; var1 < 6; var1++) {

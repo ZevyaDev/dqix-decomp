@@ -8,7 +8,7 @@ enum { Enum_ov000_0217f62c_7538 = 0x1d72 };
 extern "C" int func_ov000_0217f6bc(void* arg0);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 struct Struct_ov000_02170fd0;
-extern "C" void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int arg1);
+extern "C" void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int hasFrame);
 extern "C" void ExpandSelectedMemberPanel_ov000_02175258(void* battleUI);
 extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void* battleUI);
 

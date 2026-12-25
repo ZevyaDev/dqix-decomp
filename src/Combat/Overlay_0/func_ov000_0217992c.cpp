@@ -19,17 +19,17 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: OpenPanelMemberListWindow_ov000_0217992c
-extern "C" ARM void OpenPanelMemberListWindow_ov000_0217992c(char* battleUI, void* panel, int panelCount, int enemyTargetCount) {
+// USA: OpenPanelAllyTargetMenu_ov000_0217992c
+extern "C" ARM void OpenPanelAllyTargetMenu_ov000_0217992c(char* battleUI, void* panel, int panelCount, int enemyTargetCount) {
     if (panel == NULL) return;
 
     int panelX = *(int*)((char*)panel + 0x44);
     int panelY = *(int*)((char*)panel + 0x48);
     ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
 
-    signed char memberCount = *(signed char*)(battleUI + 0x78);
+    signed char allyTargetCount = *(signed char*)(battleUI + 0x78);
     char* windowManager = battleUI + 0x188;
-    if (memberCount == 3) {
+    if (allyTargetCount == 3) {
 #if defined(jpn)
         *(short*)(windowManager + 0xa0) = 0xa;
 #else

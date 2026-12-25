@@ -11,7 +11,7 @@ struct MenuCursor_0205bacc;
 
 struct Struct_ov005_021571d0 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     char unknown_8_[0x3c - 0x8];
     unsigned char hasColumnWrap_3c_;
     unsigned char hasRowWrap_3d_;
@@ -23,7 +23,7 @@ struct Struct_ov005_02153954 {
     char unknown_1a34_[0x3db8 - 0x19f4 - sizeof(Struct_ov005_021571d0)];
     unsigned char unknown_3db8_;
     char unknown_3db9_[0x3dbb - 0x3db9];
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
 };
 
@@ -80,7 +80,7 @@ extern "C" ARM void InitEquipMenuKeyCursor_ov005_021571d0(Struct_ov005_02153954*
         rowCount = 4;
         pageCount = 1;
         hasColumnWrap = 1;
-        cursorIndex = equipMenuUI->unknown_3dbb_ - 8;
+        cursorIndex = equipMenuUI->selectionIndex_3dbb_ - 8;
         itemCount = 0x10;
         hasRowWrap = 0;
         break;
@@ -88,7 +88,7 @@ extern "C" ARM void InitEquipMenuKeyCursor_ov005_021571d0(Struct_ov005_02153954*
     InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)&equipMenuUI->unknown_19f4_);
     SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&equipMenuUI->unknown_19f4_, columnCount, rowCount, isRowMajor);
     SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&equipMenuUI->unknown_19f4_, itemCount);
-    equipMenuUI->unknown_19f4_.unknown_4_ = pageCount;
+    equipMenuUI->unknown_19f4_.pageCount_4_ = pageCount;
     SetMenuCursorIndex_0205bb04(&equipMenuUI->unknown_19f4_, cursorIndex);
     equipMenuUI->unknown_19f4_.hasColumnWrap_3c_ = hasColumnWrap;
     equipMenuUI->unknown_19f4_.hasRowWrap_3d_ = hasRowWrap;

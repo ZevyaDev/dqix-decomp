@@ -34,10 +34,10 @@ struct Struct_ov024_021e80e4_9 {
     char unknown_0_[4];
     struct Struct_ov024_021e80e4_5 idWord_4_;
     char unknown_8_[0x10];
-    struct Struct_ov024_021e80e4_7 effectFields_18_;
+    struct Struct_ov024_021e80e4_7 unknown_18_;
     char unknown_1c_[8];
     struct Struct_ov024_021e80e4_8 resultMessageIds_24_;
-    struct Struct_ov024_021e80e4_8 defeatMessageIds_28_;
+    struct Struct_ov024_021e80e4_8 unknown_28_;
 };
 
 struct Struct_ov024_021e80e4_10 {
@@ -143,7 +143,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     unsigned char var10 = 1;
     int var11 = arg0->successCount_14_;
     int var12 = var11;
-    if (arg2->effectFields_18_.unknown_0_5_ == 1) {
+    if (arg2->unknown_18_.unknown_0_5_ == 1) {
         var11 = var12 = 0;
     }
     var0 = data_ov024_021fe800;
@@ -154,7 +154,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         int var15 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var14);
         struct Struct_ov024_021e80e4_11* var16;
         int var17 = 1;
-        if (arg2->effectFields_18_.unknown_0_5_ == 1) {
+        if (arg2->unknown_18_.unknown_0_5_ == 1) {
             var17 = 0;
             for (var16 = var14->unknown_0_; var16 != 0; var16 = var16->unknown_20_) {
                 if (func_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var16) != 0) {
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     int var24;
     var24 = var22 = 0;
     var23 = 0;
-    int var25 = arg2->effectFields_18_.unknown_0_5_;
+    int var25 = arg2->unknown_18_.unknown_0_5_;
     if (var25 == 1) {
         if (var3 > 1) {
             var24 = 3;
@@ -321,7 +321,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
 
     struct Struct_ov024_021e80e4_9* var38 = arg2;
     struct Struct_ov024_021e80e4_9* var39 = arg2;
-    if (arg2->effectFields_18_.unknown_0_5_ == 1 && arg4 != 0) {
+    if (arg2->unknown_18_.unknown_0_5_ == 1 && arg4 != 0) {
         struct Struct_ov024_021e80e4_2* var40 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, 0);
         if (var40 != 0) {
             if (IN_RANGE_021e80e4(var40->unknown_20_)) {
@@ -386,7 +386,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         }
     }
 
-    if (arg2->effectFields_18_.unknown_0_5_ == 1) {
+    if (arg2->unknown_18_.unknown_0_5_ == 1) {
         if (arg1->unknown_1a_ == 3 || arg1->unknown_1a_ == 0x261) {
             arg1->unknown_c_.unknown_0_0_ = 1;
             arg1->unknown_c_.unknown_0_1_ = 1;
@@ -408,10 +408,10 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     }
 
     if (arg3 == 0) return;
-    arg1->unknown_1e_ = var38->defeatMessageIds_28_.unknown_0_0_;
-    arg1->unknown_20_ = var39->defeatMessageIds_28_.unknown_1_2_;
+    arg1->unknown_1e_ = var38->unknown_28_.unknown_0_0_;
+    arg1->unknown_20_ = var39->unknown_28_.unknown_1_2_;
     if (arg4 == 0 && arg0->unknown_77_ == 0) return;
-    if (var39->defeatMessageIds_28_.unknown_0_0_ != 0) {
-        if (var39->defeatMessageIds_28_.unknown_1_2_ == 0) arg1->unknown_20_ = 9;
+    if (var39->unknown_28_.unknown_0_0_ != 0) {
+        if (var39->unknown_28_.unknown_1_2_ == 0) arg1->unknown_20_ = 9;
     }
 }

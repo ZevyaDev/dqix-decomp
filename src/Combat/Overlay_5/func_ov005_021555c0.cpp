@@ -35,7 +35,7 @@ struct Struct_ov005_02153ba4 {
 
 struct Struct_ov005_02153954 {
     char unknown_0_[R(0x2d08, 0x2d90)];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     char unknown_3030_[0x3dbc - 0x3030];
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
@@ -48,7 +48,7 @@ extern "C" ARM void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* 
     signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, gEquipMenuItemCategories_ov005_0215cd60[equipMenuUI->unknown_3dbc_]);
     signed char page = equipMenuUI->unknown_3dbd_;
     for (int i = 0; i < 16; i++) {
-        Struct_ov005_02153ba4* cell = &equipMenuUI->unknown_2d90_[i + 8];
+        Struct_ov005_02153ba4* cell = &equipMenuUI->itemSlots_2d90_[i + 8];
         int slot = i + page * 16;
         short itemId = itemIds[slot];
         signed char count = counts[slot];

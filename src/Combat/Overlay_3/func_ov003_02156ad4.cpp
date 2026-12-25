@@ -35,7 +35,7 @@ struct Struct_ov003_02156ad4_4 {
 #else
     char unknown1_100_[0x1e0 - 0x100];
 #endif
-    short mainCursorTextId_1e0_;
+    short menuCursorTextId_1e0_;
     char unknown_1e2_[4];
     short windowId_1e6_;
     char unknown_1e8_[0x1ec - 0x1e8];
@@ -73,10 +73,10 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
     int var2;
     if (arg0->step_1f9_ == 0) {
         arg0->windowId_1e6_ = 2;
-        if (arg0->mainCursorTextId_1e0_ < 0) {
-            arg0->mainCursorTextId_1e0_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->windowId_1e6_);
+        if (arg0->menuCursorTextId_1e0_ < 0) {
+            arg0->menuCursorTextId_1e0_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, arg0->windowId_1e6_);
         }
-        var0->unknown_36_ = arg0->mainCursorTextId_1e0_;
+        var0->unknown_36_ = arg0->menuCursorTextId_1e0_;
         OpenMenuLayoutWindow_020813ec(var0, arg0->windowId_1e6_);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
         arg0->pCursorTextId_8_ = 0;
@@ -86,13 +86,13 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
     if (arg0->step_1f9_ != 1) {
         return;
     }
-    arg0->pCursorTextId_8_ = &arg0->mainCursorTextId_1e0_;
+    arg0->pCursorTextId_8_ = &arg0->menuCursorTextId_1e0_;
     if (IsAbbeyConfirmPressed_ov003_021550dc(arg0) != 0) {
         PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
         ResetKeyRepeat_0208203c(arg0->unknown_80_);
         arg0->pCursorTextId_8_ = 0;
         void* var3 = _ZN9GameState11GetInstanceEv();
-        switch (arg0->mainCursorTextId_1e0_) {
+        switch (arg0->menuCursorTextId_1e0_) {
         case 8:
             if (arg0->unknown_1fb_ == 0) {
                 arg0->memberIndex_1f7_ = GetProtagonistObjectIndex_020100a8(var3);

@@ -40,7 +40,7 @@ extern "C" void func_0206f230(void* arg0, void* arg1, void* arg2, unsigned int a
 extern "C" void func_0206f230(void* arg0, void* arg1, void* arg2, unsigned int arg3, int arg4, int arg5, int arg6, int arg7);
 #endif
 
-extern "C" unsigned int LoadEnemyModelArchiveHeader_ov000_02166008(void* battleScene, GPCReadPair* reader, int arg2);
+extern "C" unsigned int LoadEnemyModelArchiveHeader_ov000_02166008(void* battleScene, GPCReadPair* reader, int isLoaderLockTaken);
 extern "C" void LoadEnemyModel_ov000_02166070(Struct_ov025_021e771c_3* battleScene, GPCReadPair* reader, int modelIndex, int monsterId, int isLockReleasedOnFailure, unsigned int bufferOffset);
 extern "C" void func_ov000_0216638c(void* arg0, GPCReadPair* arg1, int arg2);
 

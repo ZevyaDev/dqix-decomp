@@ -9,8 +9,8 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 
 struct Struct_02108fd4 {
-    void* pSkillCount_0_;
-    int pSkills_4_;
+    void* unknown_0_;
+    int unknown_4_;
     void* pSkillEntries_8_;
     void* pAllocator_c_;
 };
@@ -25,8 +25,8 @@ extern "C" ARM void LoadSkillEntryList_0208df20(struct Struct_0208df20* skillEnt
     skillEntries->pFirstEntry_0_ = 0;
     skillEntries->count_4_ = 0;
     data_02108fd4.pAllocator_c_ = allocator;
-    data_02108fd4.pSkills_4_ = skills;
-    data_02108fd4.pSkillCount_0_ = &skillCount;
+    data_02108fd4.unknown_4_ = skills;
+    data_02108fd4.unknown_0_ = &skillCount;
     data_02108fd4.pSkillEntries_8_ = skillEntries;
     ((Script*)((struct Struct_0201f040*)script))->Initialize();
     ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gSkillNameScriptOpcodes_020f1258);

@@ -11,7 +11,7 @@ struct QueueNode_0201bdac;
 struct Queue_0201bdac_2;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
-extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char partyMemberIndex);
+extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char casterIndex);
 
 struct Struct_ov017_021d24f0 {
     char unknown_0_[4];

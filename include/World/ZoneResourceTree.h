@@ -37,7 +37,7 @@ struct Struct_02015554 {
     unsigned char unknown_5_[3];
     Vector3i position_8_;
     char unknown_14_[0xc];
-    Struct_020177d4_4 *pEntryRecord_20_;
+    Struct_020177d4_4 *pPlacement_20_;
     Struct_02012ff0 *pResource_24_;
     Struct_02015554 *pParent_28_;
     Struct_02015554 *unknown_2c_;
@@ -57,7 +57,7 @@ struct Struct_02015554 {
     };
     Vector3i slideTarget_3c_;
     Vector3i slideDirection_48_;
-    Object3D *pModelObject_54_;
+    Object3D *pObject3D_54_;
     char unknown_58_[0x18];
 };
 

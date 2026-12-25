@@ -16,7 +16,7 @@ enum { Enum_ov017_021cf078_2128 = 0x850 };
 #endif
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" int func_02053c6c(unsigned char* arg0);
+extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
@@ -39,7 +39,7 @@ struct Struct_ov017_021cf078_3 {
 };
 
 struct Struct_ov017_021cf078_4 {
-    unsigned char packetType_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     struct {
         Struct_ov017_021cf078 unknown_0_[3];
@@ -61,7 +61,7 @@ extern "C" ARM void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberI
     Struct_ov017_021cf078_2* vocationSeedBonuses = &seedBonuses[vocation];
 
     Struct_ov017_021cf078_4 packet;
-    packet.packetType_0_ = 0x15;
+    packet.kind_0_ = 0x15;
     Struct_ov017_021cf078* bonuses = packet.body_4_.unknown_0_;
     bonuses[0].unknown_0_0_ = vocationSeedBonuses->bonuses_0_[0].unknown_0_0_;
     bonuses[0].unknown_1_2_ = vocationSeedBonuses->bonuses_0_[0].unknown_1_2_;

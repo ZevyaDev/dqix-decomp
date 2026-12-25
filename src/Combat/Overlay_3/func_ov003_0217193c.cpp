@@ -50,9 +50,9 @@ struct Struct_ov003_0217193c_5 {
 struct Struct_ov003_0217193c {
     unsigned char state_0_;
     char unknown_1_[3];
-    unsigned int remainingTime_4_;
+    unsigned int phaseTimeLeft_4_;
     char unknown_8_[0x199 - 8];
-    signed char partnerProtagonistObjectIndex_199_;
+    signed char protagonistObjectIndex_199_;
     char unknown_19a_[2];
     Struct_ov003_0217193c_2 unknown_19c_;
     unsigned char unknown_1b0_;
@@ -82,8 +82,8 @@ extern "C" ARM void func_ov003_0217193c(struct Struct_ov003_0217193c* arg0) {
     var2 = func_0202ae18();
     var3 = var1->GetEffectiveDeltaTime();
 
-    if (var3 < arg0->remainingTime_4_ && arg0->remainingConnectCount_732_ > 0) {
-        arg0->remainingTime_4_ -= var3;
+    if (var3 < arg0->phaseTimeLeft_4_ && arg0->remainingConnectCount_732_ > 0) {
+        arg0->phaseTimeLeft_4_ -= var3;
         var4 = GetFoundHostCount_0202bae4(var2);
         if (var4 == 0) return;
         var5 = 0;
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov003_0217193c(struct Struct_ov003_0217193c* arg0) {
                 if (var5 > 0 && arg0->unknown_1b1_.unknown_0_6_ != var0->unknown_65_.unknown_0_6_) break;
 #endif
                 func_0202b840((int*)var2, var6);
-                arg0->partnerProtagonistObjectIndex_199_ = 0;
+                arg0->protagonistObjectIndex_199_ = 0;
 #if !defined(jpn)
                 arg0->unknown_19c_ = var0->unknown_50_;
                 arg0->unknown_1b0_ = var0->unknown_64_;
@@ -110,10 +110,10 @@ extern "C" ARM void func_ov003_0217193c(struct Struct_ov003_0217193c* arg0) {
             }
         }
         if (var5 <= 0) return;
-        arg0->remainingTime_4_ = 0;
+        arg0->phaseTimeLeft_4_ = 0;
         arg0->remainingConnectCount_732_ = arg0->remainingConnectCount_732_ - 1;
     } else {
-        arg0->remainingTime_4_ = 0;
+        arg0->phaseTimeLeft_4_ = 0;
         StopLocalWireless_0202b0f4(var2);
         arg0->remainingSearchCount_731_--;
         if (arg0->remainingSearchCount_731_ > 0) {

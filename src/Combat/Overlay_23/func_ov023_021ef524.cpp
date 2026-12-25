@@ -89,7 +89,7 @@ extern "C" void func_ov023_021f00f4(int*, int, int, int);
 extern "C" Vector3fix GetCombatantLineupPosition_02049b54(Combatant_02049b54_2*);
 extern "C" void SetCombatantOnBattlefield_02049f28(unsigned char*);
 extern "C" void ComputeCameraOrbit_0202ea4c(Struct_0202ea4c*);
-extern "C" void UpdateBattleCamera_ov000_0216d50c(void*);
+extern "C" void UpdateAnchoredBattleCamera_ov000_0216d50c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void PlayJingle_0209c6d8(void*, int);
 extern "C" void func_020117cc(char*, DetailedTreasureMapData*);
@@ -180,7 +180,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
         arg0->unknown_b94_.target_10_ = var18;
         arg0->unknown_b94_.eye_4_ = var20;
         ComputeCameraOrbit_0202ea4c(&arg0->unknown_b94_);
-        UpdateBattleCamera_ov000_0216d50c(&arg0->unknown_b94_);
+        UpdateAnchoredBattleCamera_ov000_0216d50c(&arg0->unknown_b94_);
         sprintf(var5, FindStringInList_02072a68(&arg0->unknown_5af4_, 0x1b), var4->legacy_.bossName_);
         StartMessage_0204500c(var2, var5, 1);
         var2->unknown_17e2_ = 0;

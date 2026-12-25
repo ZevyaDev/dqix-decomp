@@ -8,7 +8,7 @@ struct ActiveZone_020fdd44;
 extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" void UpdateFieldMonsterSpawn_020733d8(void* activeZone, int unused);
 
-struct Struct_ov017_021a205c { unsigned short unknown_0_0_ : 3; unsigned short unknown_0_3_ : 1; unsigned short unknown_0_4_ : 12; };
+struct Struct_ov017_021a205c { unsigned short unknown_0_0_ : 3; unsigned short isMonsterLoadFinished_0_3_ : 1; unsigned short unknown_0_4_ : 12; };
 
 // USA: UpdateActiveZoneMonsterSpawns_ov017_021a205c
 extern "C" ARM void UpdateActiveZoneMonsterSpawns_ov017_021a205c(GameResources*) {
@@ -19,7 +19,7 @@ extern "C" ARM void UpdateActiveZoneMonsterSpawns_ov017_021a205c(GameResources*)
 		gameState->GetPartyMemberByIndex(i);
 		struct ActiveZone_02028bac* activeZone = GetActiveZoneByIndex_02028bac(zones, i);
 		struct Struct_ov017_021a205c* zoneFlags = (struct Struct_ov017_021a205c*)((unsigned char*)activeZone + 2);
-		if (zoneFlags->unknown_0_3_) {
+		if (zoneFlags->isMonsterLoadFinished_0_3_) {
 			UpdateFieldMonsterSpawn_020733d8(activeZone, 0);
 		}
 	}

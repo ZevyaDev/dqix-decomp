@@ -29,7 +29,7 @@ extern "C" ARM void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned c
             StopCombatantSidestep_02049ae4((unsigned char*)combatant);
         }
     }
-    unsigned char placementState = *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167e6c_2385);
-    placementState = (placementState & ~3) | 1;
-    *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167e6c_2385) = placementState;
+    unsigned char stagingFlags = *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167e6c_2385);
+    stagingFlags = (stagingFlags & ~3) | 1;
+    *(unsigned char*)(battleScene + 0x5000 + Enum_ov000_02167e6c_2385) = stagingFlags;
 }

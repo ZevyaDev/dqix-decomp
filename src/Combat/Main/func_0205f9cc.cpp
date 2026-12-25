@@ -26,7 +26,7 @@ struct Struct_0205ec40 {
 extern "C" void func_0205ec40(struct Struct_0205ec40* arg0);
 extern "C" void ParseConditionsAndActions_0205ec70(SafeAllocator* allocator, int parameterCount, struct Struct_0201c1c8* parameters, void* outConditions, void* outActions);
 struct Struct_0205f9cc;
-extern "C" void AppendTriggerByType_020643fc(void* arg0, struct Struct_0205f9cc* trigger);
+extern "C" void AppendTriggerByType_020643fc(void* flagManager, struct Struct_0205f9cc* trigger);
 
 extern char data_02108844;
 

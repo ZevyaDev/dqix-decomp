@@ -14,7 +14,7 @@ extern "C" int func_020d06fc(void* arg0);
 extern "C" void UnlockSaveMemoryAccess_020d0050(int lockOwnerID);
 
 struct Struct_02108dfc {
-    unsigned char isAccessFinished_0_;
+    unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short lockOwnerID_2_;
 };

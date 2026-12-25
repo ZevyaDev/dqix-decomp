@@ -26,13 +26,13 @@ struct Struct_0208f410_2 {
 
 struct Struct_0208f410_3 {
     char unknown_0_[8];
-    void* pModelObject_8_;
+    void* pObject_8_;
     Struct_0208f410_2* pFirstMarker_c_;
 };
 
 // USA: DrawFieldItemSpotMarkers_0208f410
-extern "C" ARM void DrawFieldItemSpotMarkers_0208f410(Struct_0208f410_3* markers) {
-    if (markers->pModelObject_8_ == 0) return;
+extern "C" ARM void DrawFieldItemSpotMarkers_0208f410(Struct_0208f410_3* itemSpotMarkers) {
+    if (itemSpotMarkers->pObject_8_ == 0) return;
 
     int gameResources = (int)GetGameResources();
     QueueNode_02015438** queue = *(QueueNode_02015438***)(gameResources + 0x3000 + Enum_0208f410_1788);
@@ -45,12 +45,12 @@ extern "C" ARM void DrawFieldItemSpotMarkers_0208f410(Struct_0208f410_3* markers
     if (currentMap == 0) return;
     if (HasFieldItemSpots_0208e824(itemSpots, currentMap + 5) == 0) return;
 
-    Struct_0208f410_2* marker = markers->pFirstMarker_c_;
+    Struct_0208f410_2* marker = itemSpotMarkers->pFirstMarker_c_;
     int applyClipping = 1;
     while (marker) {
-        ((Object3D*)((Struct_0208f410*)markers->pModelObject_8_))->SetCurrentAnimationTime(marker->animationTime_10_);
-        *(Vector3i*)((int*)((char*)markers->pModelObject_8_ + 0x44)) = *(Vector3i const*)((int*)&marker->position_4_);
-        ((Object3D*)markers->pModelObject_8_)->Draw(applyClipping);
+        ((Object3D*)((Struct_0208f410*)itemSpotMarkers->pObject_8_))->SetCurrentAnimationTime(marker->animationTime_10_);
+        *(Vector3i*)((int*)((char*)itemSpotMarkers->pObject_8_ + 0x44)) = *(Vector3i const*)((int*)&marker->position_4_);
+        ((Object3D*)itemSpotMarkers->pObject_8_)->Draw(applyClipping);
         marker = marker->pNext_14_;
     }
 }

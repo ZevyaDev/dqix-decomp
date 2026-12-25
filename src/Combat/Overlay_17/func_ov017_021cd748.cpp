@@ -41,7 +41,7 @@ struct Struct_ov017_021cd748_7 {
     char unknown_117_;
     unsigned short syncEventId_118_;
     char unknown_11a_[0x5e];
-    unsigned char isStoryReceived_178_0_ : 1;
+    unsigned char unknown_178_0_ : 1;
     unsigned char unknown_178_1_ : 7;
     unsigned char unknown_179_;
     unsigned char unknown_17a_;
@@ -128,13 +128,13 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
             if (var8 && IsLocalWirelessGuest_0202c540(arg4)) {
                 Struct_0206ea7c* var9 = func_0205ec34();
                 Struct_0206ea7c_2* var10 = func_0206ea7c(var9, var9->unknown_332_);
-                var2->isStoryReceived_178_0_ = 0;
+                var2->unknown_178_0_ = 0;
                 var2->unknown_178_1_ = 0;
                 var2->unknown_179_ = 0;
                 var2->unknown_17a_ = 0;
                 var2->storySubStep_17b_ = 0;
                 var2->dayTimer_17c_ = -1.0f;
-                var2->isStoryReceived_178_0_ = 1;
+                var2->unknown_178_0_ = 1;
                 var2->unknown_179_ = var10->unknown_0_;
                 var2->unknown_17a_ = var10->unknown_1_;
                 var2->storySubStep_17b_ = var10->unknown_2_;

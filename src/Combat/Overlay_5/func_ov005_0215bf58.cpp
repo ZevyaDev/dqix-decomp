@@ -13,7 +13,7 @@ enum { Enum_ov005_0215bf58_6584 = 0x19b8, Enum_ov005_0215bf58_11664 = 0x2d90, En
 struct Struct_ov005_02153ba4_2
 {
     char unknown_0_[Enum_ov005_0215bf58_1276];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 };
 
 struct ItemTable_0201099c_10;
@@ -32,9 +32,9 @@ struct Struct_ov005_02153954
     char unknown_df8_[Enum_ov005_0215bf58_6584 - 0xdf8];
     unsigned short unknown_19b8_;
     char unknown_19ba_[Enum_ov005_0215bf58_11664 - Enum_ov005_0215bf58_6584 - 2];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     char unknown_3030_[Enum_ov005_0215bf58_15803 - Enum_ov005_0215bf58_11664 - 24 * sizeof(Struct_ov005_02153ba4)];
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
 };
 
 extern "C" void func_ov005_021562b8(Struct_ov005_02153954* arg0);
@@ -56,8 +56,8 @@ extern "C" ARM void func_ov005_0215bf58(Struct_ov005_02153954* arg0)
     }
     if (!var0)
         UpdateEquipMenuItemSelection_ov005_0215730c(arg0);
-    int var1 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->unknown_4fc_;
-    ItemData_0201099c_9* var2 = FindItemData_020dedd0(arg0->unknown_df4_, arg0->unknown_2d90_[arg0->unknown_3dbb_].itemId_0_);
+    int var1 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_;
+    ItemData_0201099c_9* var2 = FindItemData_020dedd0(arg0->unknown_df4_, arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].itemId_0_);
     if (var2 != NULL)
     {
         if (GetEquipRestrictions_020dd4c4(var1, var2))

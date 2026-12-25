@@ -57,7 +57,7 @@ struct Struct_ov003_0216bcfc_3 {
     char unknown_12ba_[2];
     unsigned char unknown_12bc_;
     char unknown_12bd_[0x12d4 - 0x12bd];
-    SafeAllocator mainHeapBlockAllocator_12d4_;
+    SafeAllocator serviceAllocator_12d4_;
     char unknown_12e8_[0x1310 - 0x12e8];
     SafeAllocator spriteAllocator_1310_[1];
     char unknown_1324_[0x1334 - 0x1324];
@@ -116,10 +116,10 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
 #endif
         void *var4 = AllocateRoundedSize_02012d88((AllocatorUnion *) &gMainHeap_02114e20, 0x8000);
         VectorizedMemset(var4, 0, 0x8000);
-        arg0->mainHeapBlockAllocator_12d4_.CreateTypeA(var4, 0x8000);
-        arg0->mainHeapBlockAllocator_12d4_.Reset();
+        arg0->serviceAllocator_12d4_.CreateTypeA(var4, 0x8000);
+        arg0->serviceAllocator_12d4_.Reset();
         func_ov003_021700bc((Struct_ov003_0216bcfc *) arg0->unknown_410_);
-        func_ov003_0216e02c(arg0->unknown_410_, &arg0->mainHeapBlockAllocator_12d4_);
+        func_ov003_0216e02c(arg0->unknown_410_, &arg0->serviceAllocator_12d4_);
         arg0->pStringList_4e8_ = &arg0->unknown_1324_;
         char var5[0x20];
         memset(var5, 0, 0x20);
@@ -133,9 +133,9 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
     }
     if (arg0->step_6_ == 2) {
         CloseGuestList_ov003_021700dc(arg0->unknown_410_);
-        SignedAllocatorHeader *var6 = arg0->mainHeapBlockAllocator_12d4_.GetSignedAllocator();
+        SignedAllocatorHeader *var6 = arg0->serviceAllocator_12d4_.GetSignedAllocator();
         if (var6 != 0) {
-            arg0->mainHeapBlockAllocator_12d4_.Destroy();
+            arg0->serviceAllocator_12d4_.Destroy();
             func_02012da4((AllocatorUnion *) &gMainHeap_02114e20, var6);
         }
 #if defined(jpn)

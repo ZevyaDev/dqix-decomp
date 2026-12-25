@@ -50,7 +50,7 @@ struct Struct_ov012_02187adc
     char unknown_1369_[0x1370 - 0x1369];
     signed char pressedArrowIndex_13a8_;
     signed char unknown_13a9_;
-    unsigned char isLastArrowPressApplied_13aa_;
+    unsigned char unknown_13aa_;
     unsigned char enabledArrowFlags_13ab_;
     char unknown_1374_[0x1454 - 0x1374];
 #else
@@ -63,7 +63,7 @@ struct Struct_ov012_02187adc
     char unknown_13a1_[0x13a8 - 0x13a1];
     signed char pressedArrowIndex_13a8_;
     signed char unknown_13a9_;
-    unsigned char isLastArrowPressApplied_13aa_;
+    unsigned char unknown_13aa_;
     unsigned char enabledArrowFlags_13ab_;
     char unknown_13ac_[0x13fc - 0x13ac];
 #endif
@@ -124,14 +124,14 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         int var2 = func_ov023_021e63bc(arg0);
         if (g_keyManager.TestKeyRepeat(0x80) || var2 < 0)
         {
-            if (arg0->isLastArrowPressApplied_13aa_ != 0)
+            if (arg0->unknown_13aa_ != 0)
                 arg0->pressedArrowIndex_13a8_ = 3;
             if (arg0->unknown_13a9_ > -3)
                 arg0->unknown_13a9_--;
         }
         else if (g_keyManager.TestKeyRepeat(0x40) || var2 > 0)
         {
-            if (arg0->isLastArrowPressApplied_13aa_ != 0)
+            if (arg0->unknown_13aa_ != 0)
                 arg0->pressedArrowIndex_13a8_ = 2;
             if (arg0->unknown_13a9_ < 3)
                 arg0->unknown_13a9_++;
@@ -151,7 +151,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
                 var0 = 1;
                 arg0->birthMonth_13fe_--;
                 arg0->pressedArrowIndex_13a8_ = 3;
-                arg0->isLastArrowPressApplied_13aa_ = 1;
+                arg0->unknown_13aa_ = 1;
                 signed char var4 = var3.unknown_0_[arg0->birthMonth_13fe_ - 1];
                 if (arg0->birthDay_13ff_ > var4)
                 {
@@ -161,7 +161,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             }
             else
             {
-                arg0->isLastArrowPressApplied_13aa_ = 0;
+                arg0->unknown_13aa_ = 0;
             }
             arg0->unknown_13a9_ = 0;
         }
@@ -172,7 +172,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
                 var0 = 1;
                 arg0->birthMonth_13fe_++;
                 arg0->pressedArrowIndex_13a8_ = 2;
-                arg0->isLastArrowPressApplied_13aa_ = 1;
+                arg0->unknown_13aa_ = 1;
                 signed char var5 = var3.unknown_0_[arg0->birthMonth_13fe_ - 1];
                 if (arg0->birthDay_13ff_ > var5)
                 {
@@ -182,7 +182,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             }
             else
             {
-                arg0->isLastArrowPressApplied_13aa_ = 0;
+                arg0->unknown_13aa_ = 0;
             }
             arg0->unknown_13a9_ = 0;
         }

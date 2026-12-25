@@ -80,7 +80,7 @@ struct Struct_ov005_02153954 {
     char unknown_19f4_[0x1a34 - 0x19f4];
     char unknown_1a34_[0x1a70 - 0x1a34];
     Struct_ov005_02155d6c_2 unknown_1a70_[36];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     Struct_ov005_02155d6c_2 unknown_3030_[24];
     Struct_ov005_02155d6c_2 unknown_3cf0_;
     short unknown_3d78_;
@@ -107,7 +107,7 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3db8_;
     unsigned char unknown_3db9_;
     unsigned char unknown_3dba_;
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     unsigned char unknown_3dbc_;
     signed char unknown_3dbd_;
     unsigned char unknown_3dbe_;
@@ -124,10 +124,10 @@ struct Struct_ov005_02153954 {
     unsigned char unknown_3dd2_;
     unsigned char unknown_3dd3_;
     unsigned char unknown_3dd4_[8];
-    unsigned char unknown_3ddc_;
-    unsigned char unknown_3ddd_;
-    signed char unknown_3dde_;
-    unsigned char unknown_3ddf_;
+    unsigned char itemCommandStep_3ddc_;
+    unsigned char cursorChange_3ddd_;
+    signed char cursorIndex_3dde_;
+    unsigned char itemCommandState_3ddf_;
     short unknown_3de0_;
     short unknown_3de2_;
     int unknown_3de4_;
@@ -145,7 +145,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3e07_;
     short unknown_3e08_;
     short unknown_3e0a_;
-    unsigned short unknown_3e0c_[20][3];
+    unsigned short digitGlyphs_3e0c_[20][3];
     unsigned short unknown_3e84_[8][REGION(0xa,0x40)];
 #if !defined(jpn)
     unsigned char unknown_4284_[8];
@@ -225,15 +225,15 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     arg0->unknown_3d90_ = NULL;
     arg0->unknown_3d94_ = NULL;
     for (int var5 = 0; var5 < 24; var5++) {
-        arg0->unknown_2d90_[var5].itemId_0_ = -1;
-        arg0->unknown_2d90_[var5].unknown_2_ = 0;
-        arg0->unknown_2d90_[var5].unknown_3_ = 0;
-        arg0->unknown_2d90_[var5].unknown_4_ = NULL;
-        arg0->unknown_2d90_[var5].pItemSprite_8_ = NULL;
-        arg0->unknown_2d90_[var5].unknown_c_ = 0;
-        arg0->unknown_2d90_[var5].unknown_10_ = 0;
-        arg0->unknown_2d90_[var5].unknown_14_ = -1;
-        arg0->unknown_2d90_[var5].unknown_18_ = -1;
+        arg0->itemSlots_2d90_[var5].itemId_0_ = -1;
+        arg0->itemSlots_2d90_[var5].unknown_2_ = 0;
+        arg0->itemSlots_2d90_[var5].unknown_3_ = 0;
+        arg0->itemSlots_2d90_[var5].unknown_4_ = NULL;
+        arg0->itemSlots_2d90_[var5].pItemSprite_8_ = NULL;
+        arg0->itemSlots_2d90_[var5].unknown_c_ = 0;
+        arg0->itemSlots_2d90_[var5].unknown_10_ = 0;
+        arg0->itemSlots_2d90_[var5].unknown_14_ = -1;
+        arg0->itemSlots_2d90_[var5].unknown_18_ = -1;
     }
     GameState* var6 = GameState::GetInstance();
     char* var7 = (char*)GetParty_02010828(var6);
@@ -252,7 +252,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     arg0->unknown_3db8_ = 2;
     arg0->unknown_3db9_ = 2;
     arg0->unknown_3dba_ = 0;
-    arg0->unknown_3dbb_ = 0;
+    arg0->selectionIndex_3dbb_ = 0;
     arg0->unknown_3dbc_ = 0;
     arg0->unknown_3dbe_ = 0;
     arg0->unknown_3dbd_ = 0;
@@ -269,10 +269,10 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
     arg0->unknown_3dd3_ = 0;
     for (int var9 = 0; var9 < 8; var9++)
         arg0->unknown_3dd4_[var9] = 0;
-    arg0->unknown_3ddc_ = 0;
-    arg0->unknown_3ddd_ = 0;
-    arg0->unknown_3dde_ = 0;
-    arg0->unknown_3ddf_ = 0;
+    arg0->itemCommandStep_3ddc_ = 0;
+    arg0->cursorChange_3ddd_ = 0;
+    arg0->cursorIndex_3dde_ = 0;
+    arg0->itemCommandState_3ddf_ = 0;
     for (int var10 = 0; var10 < 8; var10++) {
 #if defined(jpn)
         memset(arg0->unknown_3e84_[var10], 0, sizeof(arg0->unknown_3e84_[var10]));

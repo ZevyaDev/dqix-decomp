@@ -11,17 +11,17 @@ struct Struct_ov005_02153954 {
     char unknown_0_[0xdf8];
     Struct_0201099c_3 unknown_df8_;
     char unknown_e00_[LOW_REGION(0xf80, 0xf84) - 0xdf8 - sizeof(Struct_0201099c_3)];
-    short unknown_f84_;
-    short unknown_f86_;
-    short unknown_f88_;
-    short unknown_f8a_;
+    short nextWidth_f84_;
+    short nextHeight_f86_;
+    short nextX_f88_;
+    short nextY_f8a_;
     char unknown_f8c_[LOW_REGION(0x3d33 - 0xf88, 0x3dbb - 0xf8c)];
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     char unknown_3dbc_[LOW_REGION(0x3d54, 0x3ddc) - LOW_REGION(0x3d34, 0x3dbc)];
-    unsigned char unknown_3ddc_;
-    unsigned char unknown_3ddd_;
-    signed char unknown_3dde_;
-    unsigned char unknown_3ddf_;
+    unsigned char itemCommandStep_3ddc_;
+    unsigned char cursorChange_3ddd_;
+    signed char cursorIndex_3dde_;
+    unsigned char itemCommandState_3ddf_;
 };
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -34,13 +34,13 @@ extern "C" void AppendText_02042058(char* buffer, const char* text);
 extern "C" ARM void BuildEquipMenuItemCommandText_ov005_02159a30(Struct_ov005_02153954* equipMenuUI, char* buffer, int hasFrame) {
     if (buffer == NULL)
         return;
-    int entryIndex = equipMenuUI->unknown_3dde_;
+    int entryIndex = equipMenuUI->cursorIndex_3dde_;
     if (hasFrame)
         AppendFrameTag_02041c08(buffer, entryIndex, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(buffer, entryIndex);
     int entryCount = 4;
     int isEquippedItem = 0;
-    if (equipMenuUI->unknown_3dbb_ >= 0 && equipMenuUI->unknown_3dbb_ < 8) {
+    if (equipMenuUI->selectionIndex_3dbb_ >= 0 && equipMenuUI->selectionIndex_3dbb_ < 8) {
         entryCount--;
         isEquippedItem = 1;
     }
@@ -78,9 +78,9 @@ extern "C" ARM void BuildEquipMenuItemCommandText_ov005_02159a30(Struct_ov005_02
     }
     int tileWidth = ((maxWidth + 0x1b) & ~7) >> 3;
     tileWidth += tileWidth & 1;
-    equipMenuUI->unknown_f84_ = tileWidth;
-    equipMenuUI->unknown_f86_ = 7;
-    equipMenuUI->unknown_f88_ = (0x20 - tileWidth) >> 1;
-    equipMenuUI->unknown_f8a_ = 9;
+    equipMenuUI->nextWidth_f84_ = tileWidth;
+    equipMenuUI->nextHeight_f86_ = 7;
+    equipMenuUI->nextX_f88_ = (0x20 - tileWidth) >> 1;
+    equipMenuUI->nextY_f8a_ = 9;
 #endif
 }

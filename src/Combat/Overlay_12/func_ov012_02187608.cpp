@@ -57,7 +57,7 @@ struct Struct_ov012_02187608
     char unknown_1369_[0x1370 - 0x1369];
     signed char pressedArrowIndex_13a8_;
     signed char unknown_13a9_;
-    unsigned char isLastArrowPressApplied_13aa_;
+    unsigned char unknown_13aa_;
     unsigned char enabledArrowFlags_13ab_;
     char unknown_1374_[0x1454 - 0x1374];
     unsigned short birthYear_13fc_;
@@ -76,7 +76,7 @@ struct Struct_ov012_02187608
     char unknown_13a1_[0x13a8 - 0x13a1];
     signed char pressedArrowIndex_13a8_;
     signed char unknown_13a9_;
-    unsigned char isLastArrowPressApplied_13aa_;
+    unsigned char unknown_13aa_;
     unsigned char enabledArrowFlags_13ab_;
     char unknown_13ac_[0x13fc - 0x13ac];
     unsigned short birthYear_13fc_;
@@ -154,14 +154,14 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         int var3 = func_ov023_021e63bc(arg0);
         if (g_keyManager.TestKeyRepeat(0x80) || var3 < 0)
         {
-            if (arg0->isLastArrowPressApplied_13aa_ != 0)
+            if (arg0->unknown_13aa_ != 0)
                 arg0->pressedArrowIndex_13a8_ = 1;
             if (arg0->unknown_13a9_ > -3)
                 arg0->unknown_13a9_--;
         }
         else if (g_keyManager.TestKeyRepeat(0x40) || var3 > 0)
         {
-            if (arg0->isLastArrowPressApplied_13aa_ != 0)
+            if (arg0->unknown_13aa_ != 0)
                 arg0->pressedArrowIndex_13a8_ = 0;
             if (arg0->unknown_13a9_ < 3)
                 arg0->unknown_13a9_++;
@@ -178,7 +178,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
                 var1 = 1;
                 arg0->birthYear_13fc_--;
                 arg0->pressedArrowIndex_13a8_ = 1;
-                arg0->isLastArrowPressApplied_13aa_ = 1;
+                arg0->unknown_13aa_ = 1;
                 if (arg0->birthYear_13fc_ % 4 != 0 && arg0->birthMonth_13fe_ == 2 && arg0->birthDay_13ff_ == 29)
                 {
                     arg0->birthDay_13ff_ = 28;
@@ -187,7 +187,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
             }
             else
             {
-                arg0->isLastArrowPressApplied_13aa_ = 0;
+                arg0->unknown_13aa_ = 0;
             }
             arg0->unknown_13a9_ = 0;
         }
@@ -198,7 +198,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
                 var1 = 1;
                 arg0->birthYear_13fc_++;
                 arg0->pressedArrowIndex_13a8_ = 0;
-                arg0->isLastArrowPressApplied_13aa_ = 1;
+                arg0->unknown_13aa_ = 1;
                 if (arg0->birthYear_13fc_ % 4 != 0 && arg0->birthMonth_13fe_ == 2 && arg0->birthDay_13ff_ == 29)
                 {
                     arg0->birthDay_13ff_ = 28;
@@ -207,7 +207,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
             }
             else
             {
-                arg0->isLastArrowPressApplied_13aa_ = 0;
+                arg0->unknown_13aa_ = 0;
             }
             arg0->unknown_13a9_ = 0;
         }
@@ -291,7 +291,7 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         arg0->isCursorShown_13a0_ = 1;
         arg0->pressedArrowIndex_13a8_ = -1;
         arg0->unknown_13a9_ = 0;
-        arg0->isLastArrowPressApplied_13aa_ = 0;
+        arg0->unknown_13aa_ = 0;
         arg0->step_1370_ = 1;
         return;
     }

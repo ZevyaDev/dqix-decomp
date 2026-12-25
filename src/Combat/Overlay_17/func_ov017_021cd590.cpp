@@ -16,11 +16,11 @@ struct Struct_ov017_021cd590 {
 };
 
 // USA: QueueBattleExperiencePacket_ov017_021cd590
-extern "C" ARM void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, unsigned int* experienceGains, unsigned char arg2, unsigned char arg3) {
+extern "C" ARM void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, unsigned int* experienceGains, unsigned char isExperienceGiven, unsigned char arg3) {
     void* packetQueue = func_0202ae24();
     unsigned char packet[0x14];
     Struct_ov017_021cd590* body = (Struct_ov017_021cd590*)(packet + 4);
-    body->unknown_e_ = arg2;
+    body->unknown_e_ = isExperienceGiven;
     packet[0] = 0x6a;
     body->fieldMonsterId_0_ = fieldMonsterId;
     for (int i = 0; i < 4; i++) {

@@ -5,7 +5,7 @@
 struct Struct_ov000_02170fd0;
 extern "C" void SyncPartyMemberPanelStatusFlags_ov000_02175754(void* battleUI);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
-extern "C" void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int arg1);
+extern "C" void OpenPanelCommandMenu_ov000_02170fd0(struct Struct_ov000_02170fd0* panel, int hasFrame);
 
 struct Struct_ov000_0217fa60 {
     char unknown_0_[0x24];

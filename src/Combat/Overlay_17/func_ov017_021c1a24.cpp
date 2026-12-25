@@ -20,7 +20,7 @@ struct Struct_ov017_021c1a24 {
 	char unknown_0_[8];
 	SafeAllocator allocator_8_;
 	unsigned char step_1c_;
-	unsigned char unknown_1d_;
+	unsigned char isOpenedFromField_1d_;
 	unsigned char unknown_1e_[2];
 	int pProfileMenu_20_;
 };
@@ -30,7 +30,7 @@ extern "C" ARM void FreeProfileSettingsTaskMemory_ov017_021c1a24(struct Struct_o
 	if (task->pProfileMenu_20_ != 0) {
 		task->pProfileMenu_20_ = 0;
 		#if !defined(jpn)
-		if (task->unknown_1d_ != 0) {
+		if (task->isOpenedFromField_1d_ != 0) {
 			func_020a1e54(1);
 		}
 		#endif

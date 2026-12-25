@@ -13,7 +13,7 @@ struct Struct_ov000_0216f2b8 {
     unsigned char unknown_260_;
 };
 
-extern "C" fix32_t ComputeBattleCameraMinEyeHeight_ov000_0216f210(struct Struct_ov000_0216f2b8* camera, fix32_t* outDistance);
+extern "C" fix32_t ComputeBattleCameraMinEyeHeight_ov000_0216f210(struct Struct_ov000_0216f2b8* camera, fix32_t* outEyeGroundDistance);
 extern "C" void SetCameraOrbitFromEye_0202eab8(struct Struct_ov000_0216f2b8* camera);
 
 // USA: func_ov000_0216f2b8

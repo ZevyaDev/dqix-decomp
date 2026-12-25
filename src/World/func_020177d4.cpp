@@ -53,7 +53,7 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
     for (int var16 = 0; var16 < var3; var16++) {
         Struct_020177d4_4 *var17 = reinterpret_cast<Struct_020177d4_4 *>(GetBMDJEntryRecord_0201f2a4(var2, var16));
         Struct_02015554 *var18  = &var0->unknown_44_[var16];
-        var18->pEntryRecord_20_                   = var17;
+        var18->pPlacement_20_                   = var17;
         var18->unknown_3a_                = 0;
         Vector3i var19              = var17->unknown_8_;
         if (var18->pParent_28_ == NULL) Vector3fix_Add(&var19, &var0->unknown_48_, &var19);
@@ -79,12 +79,12 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
             if (var21->contentKind_0_ == 1 && var21->pContent_4_ == 0) var18->pResource_24_ = NULL;
             if (var21->contentKind_0_ == 2 && var21->pContent_4_ == 0) var18->pResource_24_ = NULL;
             if (var21->contentKind_0_ == 2 && var18->pResource_24_ != NULL) {
-                var18->pModelObject_54_ = static_cast<Object3D *>(arg2->Allocate(sizeof(Object3D)));
-                if (var18->pModelObject_54_ == NULL) {
+                var18->pObject3D_54_ = static_cast<Object3D *>(arg2->Allocate(sizeof(Object3D)));
+                if (var18->pObject3D_54_ == NULL) {
                     var18->pResource_24_ = NULL;
                 } else {
-                    var18->pModelObject_54_->Initialize();
-                    var21->pContent_4_->ShallowCloneTo(var18->pModelObject_54_);
+                    var18->pObject3D_54_->Initialize();
+                    var21->pContent_4_->ShallowCloneTo(var18->pObject3D_54_);
                 }
             }
         }

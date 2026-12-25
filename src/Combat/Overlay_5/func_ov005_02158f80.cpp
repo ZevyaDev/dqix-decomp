@@ -9,12 +9,12 @@
 struct Struct_ov005_02153954 {
     char unknown_0_[LOW_REGION(0xee0, 0xee4)];
     char unknown_ee4_[LOW_REGION(0x3d33, 0x3dbb) - LOW_REGION(0xee0, 0xee4)];
-    signed char unknown_3dbb_;
+    signed char selectionIndex_3dbb_;
     char unknown_3dbc_[LOW_REGION(0x3d54, 0x3ddc) - LOW_REGION(0x3d34, 0x3dbc)];
-    unsigned char unknown_3ddc_;
-    unsigned char unknown_3ddd_;
-    signed char unknown_3dde_;
-    unsigned char unknown_3ddf_;
+    unsigned char itemCommandStep_3ddc_;
+    unsigned char cursorChange_3ddd_;
+    signed char cursorIndex_3dde_;
+    unsigned char itemCommandState_3ddf_;
 };
 
 struct SoundEffectManager_02108760;
@@ -38,47 +38,47 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0* windowMana
 
 // USA: UpdateEquipMenuItemCommandSelection_ov005_02158f80
 extern "C" ARM void UpdateEquipMenuItemCommandSelection_ov005_02158f80(Struct_ov005_02153954* equipMenuUI) {
-    if (equipMenuUI->unknown_3ddc_ == 0) {
+    if (equipMenuUI->itemCommandStep_3ddc_ == 0) {
         func_ov005_02159904(equipMenuUI);
         EnableTouchMenuCursor_0205cef8(equipMenuUI->unknown_ee4_);
         EnableKeyMenuCursor_0205cf04(equipMenuUI->unknown_ee4_);
-        equipMenuUI->unknown_3ddc_++;
-    } else if (equipMenuUI->unknown_3ddc_ == 1) {
-        equipMenuUI->unknown_3dde_ = GetCursorIndex_0205d794((Struct_0205c570*)equipMenuUI->unknown_ee4_);
+        equipMenuUI->itemCommandStep_3ddc_++;
+    } else if (equipMenuUI->itemCommandStep_3ddc_ == 1) {
+        equipMenuUI->cursorIndex_3dde_ = GetCursorIndex_0205d794((Struct_0205c570*)equipMenuUI->unknown_ee4_);
         if (IsEquipMenuConfirmPressed_ov005_02157190(equipMenuUI) | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)equipMenuUI->unknown_ee4_, 0x14)) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             DisableTouchMenuCursor_0205cf10(equipMenuUI->unknown_ee4_);
             DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)equipMenuUI->unknown_ee4_);
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)equipMenuUI->unknown_ee4_, 0);
-            if (equipMenuUI->unknown_3dbb_ >= 0 && equipMenuUI->unknown_3dbb_ < 8) {
-                switch (equipMenuUI->unknown_3dde_) {
+            if (equipMenuUI->selectionIndex_3dbb_ >= 0 && equipMenuUI->selectionIndex_3dbb_ < 8) {
+                switch (equipMenuUI->cursorIndex_3dde_) {
                 case 0:
-                    equipMenuUI->unknown_3ddf_ = 1;
+                    equipMenuUI->itemCommandState_3ddf_ = 1;
                     break;
                 case 1:
-                    equipMenuUI->unknown_3ddf_ = 3;
+                    equipMenuUI->itemCommandState_3ddf_ = 3;
                     break;
                 case 2:
-                    equipMenuUI->unknown_3ddf_ = 4;
+                    equipMenuUI->itemCommandState_3ddf_ = 4;
                     break;
                 }
             } else {
-                switch (equipMenuUI->unknown_3dde_) {
+                switch (equipMenuUI->cursorIndex_3dde_) {
                 case 0:
-                    equipMenuUI->unknown_3ddf_ = 1;
+                    equipMenuUI->itemCommandState_3ddf_ = 1;
                     break;
                 case 1:
-                    equipMenuUI->unknown_3ddf_ = 2;
+                    equipMenuUI->itemCommandState_3ddf_ = 2;
                     break;
                 case 2:
-                    equipMenuUI->unknown_3ddf_ = 3;
+                    equipMenuUI->itemCommandState_3ddf_ = 3;
                     break;
                 case 3:
-                    equipMenuUI->unknown_3ddf_ = 4;
+                    equipMenuUI->itemCommandState_3ddf_ = 4;
                     break;
                 }
             }
-            equipMenuUI->unknown_3ddc_ = 0;
+            equipMenuUI->itemCommandStep_3ddc_ = 0;
             return;
         }
         if (!g_keyManager.TestKeysPressed(2))
@@ -86,7 +86,7 @@ extern "C" ARM void UpdateEquipMenuItemCommandSelection_ov005_02158f80(Struct_ov
         DisableTouchMenuCursor_0205cf10(equipMenuUI->unknown_ee4_);
         DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)equipMenuUI->unknown_ee4_);
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)equipMenuUI->unknown_ee4_, 0);
-        equipMenuUI->unknown_3ddf_ = 4;
-        equipMenuUI->unknown_3ddc_ = 0;
+        equipMenuUI->itemCommandState_3ddf_ = 4;
+        equipMenuUI->itemCommandStep_3ddc_ = 0;
     }
 }

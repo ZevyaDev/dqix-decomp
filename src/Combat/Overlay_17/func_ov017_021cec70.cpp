@@ -2,7 +2,7 @@
 
 extern "C" void* GetEventSyncTable_020e3808(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
-extern "C" void SendEventSync_ov017_021cebcc(int, int, int);
+extern "C" void func_ov017_021cebcc(int, int, int);
 
 struct EventSyncEntry_020e385c;
 extern "C" void AddEventSyncPlayer_020e39d4(struct EventSyncEntry_020e385c* entry, int protagonistObjectIndex, int type, int eventId);
@@ -45,7 +45,7 @@ extern "C" ARM void func_ov017_021cec70(int arg0, struct Struct_ov017_021cec70* 
             AddEventSyncEntry_020e392c(var0, arg1->unknown_8_.unknown_4_, arg1->unknown_8_.unknown_0_);
             break;
         case 3:
-            SendEventSync_ov017_021cebcc(3, arg1->unknown_8_.unknown_4_, arg1->unknown_8_.unknown_0_);
+            func_ov017_021cebcc(3, arg1->unknown_8_.unknown_4_, arg1->unknown_8_.unknown_0_);
             break;
         }
     } else {

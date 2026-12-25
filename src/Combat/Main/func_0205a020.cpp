@@ -38,10 +38,10 @@ extern "C" ARM void UpdateCombatantEffectSlot_0205a020(unsigned char* slot, int 
     if (*(int*)(slot + 0xac) == 0) {
         if (*(int*)(slot + 0xb8) > 0) {
             int previousAnimationTime = *(int*)(slot + 0x28);
-            int soundTime = *(int*)(slot + 0xbc);
-            if (previousAnimationTime <= soundTime) {
+            int soundEffectTime = *(int*)(slot + 0xbc);
+            if (previousAnimationTime <= soundEffectTime) {
                 int animationTime = *(int*)(slot + 0x24);
-                if (soundTime < animationTime) {
+                if (soundEffectTime < animationTime) {
                     PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, *(int*)(slot + 0xb8), 0);
                 }
             }
@@ -63,10 +63,10 @@ extern "C" ARM void UpdateCombatantEffectSlot_0205a020(unsigned char* slot, int 
             }
         }
 
-        short* lifetimeTicks = (short*)(slot + 0xb6);
-        if (*lifetimeTicks > 0) {
-            *lifetimeTicks -= ticks;
-            if (*lifetimeTicks <= 0) {
+        short* lifetime = (short*)(slot + 0xb6);
+        if (*lifetime > 0) {
+            *lifetime -= ticks;
+            if (*lifetime <= 0) {
                 ResetEffectSlot_02059cc8(slot);
             }
         }

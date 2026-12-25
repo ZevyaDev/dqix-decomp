@@ -5,18 +5,18 @@ struct Struct_ov004_021707e8_5 {
     unsigned char unknown1_0_[4];
     signed char pageCount_6_;
     unsigned char unknown_5_;
-    unsigned char category_7_;
+    unsigned char categoryEntryId_7_;
     unsigned char unknown_7_;
     signed char page_b_;
     unsigned char unknown_9_[3];
 #else
     unsigned char unknown_0_[6];
     signed char pageCount_6_;
-    unsigned char category_7_;
+    unsigned char categoryEntryId_7_;
     unsigned char unknown_8_[3];
     signed char page_b_;
 #endif
-    char* pTraitNameBuffer_c_;
+    char* pSkillEntryNameBuffer_c_;
     unsigned char unknown_10_[0xc];
     int memberIndex_1c_;
 };
@@ -94,10 +94,10 @@ extern char data_ov004_02170527[];
 // JPN: func_ov004_02162108 (02162964)
 // USA: func_ov004_02162108
 extern "C" ARM int func_ov004_02162108(void* arg0) {
-    data_ov004_021707e8.category_7_ = 0x67;
+    data_ov004_021707e8.categoryEntryId_7_ = 0x67;
     int var0 = 0;
 #if !defined(jpn)
-    memset(data_ov004_021707e8.pTraitNameBuffer_c_, 0, 0x800);
+    memset(data_ov004_021707e8.pSkillEntryNameBuffer_c_, 0, 0x800);
 #endif
     void* var1 = GetMenuObjectList_ov011_021849c8(arg0);
     if (data_ov004_021707e8.pageCount_6_ == 0) {
@@ -188,7 +188,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
                         struct StringList_02072a68_2* var27;
                         Struct_ov004_02162108_2* var28;
                         var27 = GetMenuObjectStringList_ov023_021fa598(var24);
-                        var26 = data_ov004_021707e8.pTraitNameBuffer_c_ + (var21 + var16) * 0x80;
+                        var26 = data_ov004_021707e8.pSkillEntryNameBuffer_c_ + (var21 + var16) * 0x80;
                         memset(var26, 0, 0x80);
                         var25 = 0;
                         if (func_020d2f88(FindStringInList_02072a68(var27, var22), data_ov004_02170527)) var25 = 0x14;

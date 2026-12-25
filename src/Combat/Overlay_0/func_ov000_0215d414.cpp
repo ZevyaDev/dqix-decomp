@@ -25,12 +25,12 @@ struct Struct_ov000_0215d414_3 {
 struct Struct_ov000_0215d414_4 {
     char unknown_0_[0x81b0];
     unsigned char enemyCount_81b0_;
-    unsigned char livingEnemyCount_81b1_0_ : 4;
+    unsigned char aliveEnemyCount_81b1_0_ : 4;
     unsigned char enemyGroupCount_81b1_4_ : 2;
-    unsigned char kindCount_81b1_6_ : 2;
+    unsigned char monsterKindCount_81b1_6_ : 2;
     unsigned short leadMonsterId_81b2_;
     struct Struct_ov000_0215d414 enemyGroups_81b4_[3];
-    struct Struct_ov000_0215d414_3 enemyKinds_81fc_[3];
+    struct Struct_ov000_0215d414_3 monsterKinds_81fc_[3];
     char unknown_8214_[0x8e18 - 0x8214];
     unsigned char* pBattleSetup_8e18_;
     char unknown_8e1c_[0x8e49 - 0x8e1c];
@@ -51,13 +51,13 @@ extern "C" ARM void func_ov000_0215d414(struct Struct_ov000_0215d414_4* arg0, st
             int var5 = 0;
             int var6;
             for (var6 = 0; var6 < var2; var6++) {
-                if (arg0->enemyKinds_81fc_[var6].unknown_2_ == arg1->monsterIds_4_[var3]) {
+                if (arg0->monsterKinds_81fc_[var6].unknown_2_ == arg1->monsterIds_4_[var3]) {
                     var5 = 1;
                     break;
                 }
             }
             if (!var5) {
-                struct Struct_ov000_0215d414_3* var7 = &arg0->enemyKinds_81fc_[var2++];
+                struct Struct_ov000_0215d414_3* var7 = &arg0->monsterKinds_81fc_[var2++];
                 var7->unknown_2_ = arg1->monsterIds_4_[var3];
                 var7->unknown_0_ = 1;
                 var7->unknown_4_ = 0;
@@ -69,9 +69,9 @@ extern "C" ARM void func_ov000_0215d414(struct Struct_ov000_0215d414_4* arg0, st
             var1 += var4->unknown_a_0_;
         }
     }
-    arg0->kindCount_81b1_6_ = var2;
+    arg0->monsterKindCount_81b1_6_ = var2;
     arg0->enemyCount_81b0_ = var1;
-    arg0->livingEnemyCount_81b1_0_ = var1;
+    arg0->aliveEnemyCount_81b1_0_ = var1;
     arg0->enemyGroupCount_81b1_4_ = var0;
     arg0->leadMonsterId_81b2_ = arg1->leadMonsterId_a_;
     arg0->surpriseSide_8e49_ = arg0->pBattleSetup_8e18_[0x35];
