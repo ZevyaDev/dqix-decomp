@@ -172,7 +172,7 @@ UpdateGestureMenu_ov017_02199f08 kind:function(arm,size=0x280) addr:0x02199f08
 func_ov017_0219a188 kind:function(arm,size=0x4) addr:0x0219a188
 func_ov017_0219a18c kind:function(arm,size=0x1e4) addr:0x0219a18c
 func_ov017_0219a370 kind:function(arm,size=0x18) addr:0x0219a370
-func_ov017_0219a388 kind:function(arm,size=0x1bc) addr:0x0219a388
+OpenPartyTrickWindows_ov017_0219a388 kind:function(arm,size=0x1bc) addr:0x0219a388
 func_ov017_0219a544 kind:function(arm,size=0x100) addr:0x0219a544
 func_ov017_0219a644 kind:function(arm,size=0x30) addr:0x0219a644
 ResetInteractionPrompt_ov017_0219a674 kind:function(arm,size=0x44) addr:0x0219a674
@@ -227,7 +227,7 @@ func_ov017_021a01f4 kind:function(arm,size=0xfc) addr:0x021a01f4
 func_ov017_021a02f0 kind:function(arm,size=0x180) addr:0x021a02f0
 func_ov017_021a0470 kind:function(arm,size=0x9c) addr:0x021a0470
 FreeFieldAllocatorsForBattle_ov017_021a050c kind:function(arm,size=0x9c) addr:0x021a050c
-func_ov017_021a05a8 kind:function(arm,size=0x88) addr:0x021a05a8
+CreateResourceAllocators_ov017_021a05a8 kind:function(arm,size=0x88) addr:0x021a05a8
 func_ov017_021a0630 kind:function(arm,size=0x160) addr:0x021a0630
 func_ov017_021a0790 kind:function(arm,size=0x64) addr:0x021a0790
 CreateLayoutAllocators_ov017_021a07f4 kind:function(arm,size=0x170) addr:0x021a07f4
@@ -531,7 +531,7 @@ func_ov017_021b33d8 kind:function(arm,size=0x6c) addr:0x021b33d8
 func_ov017_021b3444 kind:function(arm,size=0x108) addr:0x021b3444
 func_ov017_021b354c kind:function(arm,size=0x14) addr:0x021b354c
 LoadPartyMemberEquipmentData_ov017_021b3560 kind:function(arm,size=0x118) addr:0x021b3560
-func_ov017_021b3678 kind:function(arm,size=0x108) addr:0x021b3678
+QueuePartyMemberItemBattleParamsLoad_ov017_021b3678 kind:function(arm,size=0x108) addr:0x021b3678
 LoadPartyMemberItemBattleParams_ov017_021b3780 kind:function(arm,size=0x148) addr:0x021b3780
 QueuePartyMemberModelFiles_ov017_021b38c8 kind:function(arm,size=0x54c) addr:0x021b38c8
 ApplyLoadedPartyMemberModels_ov017_021b3e14 kind:function(arm,size=0x8c4) addr:0x021b3e14
@@ -627,7 +627,7 @@ func_ov017_021ba124 kind:function(arm,size=0x15c) addr:0x021ba124
 func_ov017_021ba280 kind:function(arm,size=0x15c) addr:0x021ba280
 func_ov017_021ba3dc kind:function(arm,size=0x148) addr:0x021ba3dc
 func_ov017_021ba524 kind:function(arm,size=0x2ec) addr:0x021ba524
-func_ov017_021ba810 kind:function(arm,size=0xd0) addr:0x021ba810
+RunTalkScript_ov017_021ba810 kind:function(arm,size=0xd0) addr:0x021ba810
 QueueChurchTask_ov017_021ba8e0 kind:function(arm,size=0x2c) addr:0x021ba8e0
 func_ov017_021ba90c kind:function(arm,size=0x40) addr:0x021ba90c
 func_ov017_021ba94c kind:function(arm,size=0x4c) addr:0x021ba94c
@@ -1184,9 +1184,9 @@ SetScriptRefFloat_ov017_021d6148 kind:function(arm,size=0x14) addr:0x021d6148
 data_ov017_021d615c kind:data(any) addr:0x021d615c
 data_ov017_021d616c kind:data(any) addr:0x021d616c
 gInitialPartyMemberPolygonIDs_ov017_021d6186 kind:data(any) addr:0x021d6186
-data_ov017_021d618e kind:data(any) addr:0x021d618e
+gInitialPartyMemberPartObjectIndices_ov017_021d618e kind:data(any) addr:0x021d618e
 gInitialPartyMemberPartObjectIndices_ov017_021d619e kind:data(any) addr:0x021d619e
-data_ov017_021d61c0 kind:data(any) addr:0x021d61c0
+gPartyMemberPartObjectSlots_ov017_021d61c0 kind:data(any) addr:0x021d61c0
 data_ov017_021d61dc kind:data(any) addr:0x021d61dc
 gInitialPartyMemberPartObjectIndices_ov017_021d61fc kind:data(any) addr:0x021d61fc
 data_ov017_021d622c kind:data(any) addr:0x021d622c
@@ -1206,12 +1206,12 @@ gFixedViewCameraUpVector_ov017_021d642c kind:data(any) addr:0x021d642c
 data_ov017_021d6438 kind:data(any) addr:0x021d6438
 data_ov017_021d643c kind:data(any) addr:0x021d643c
 gPartyTrickWindowIds_ov017_021d6444 kind:data(any) addr:0x021d6444
-data_ov017_021d6448 kind:data(any) addr:0x021d6448
+gPartyTrickWindowTileYPositions_ov017_021d6448 kind:data(any) addr:0x021d6448
 gPartyTrickWindowTileXPositions_ov017_021d6450 kind:data(any) addr:0x021d6450
-data_ov017_021d6458 kind:data(any) addr:0x021d6458
+gPartyTrickWindowTileWidths_ov017_021d6458 kind:data(any) addr:0x021d6458
 gPartyTrickWindowTextWidths_ov017_021d6460 kind:data(any) addr:0x021d6460
 gPartyTrickSlotSearchOrder_ov017_021d6470 kind:data(any) addr:0x021d6470
-data_ov017_021d6484 kind:data(any) addr:0x021d6484
+gPartyTrickWindowSlots_ov017_021d6484 kind:data(any) addr:0x021d6484
 gDefaultPromptSpriteIndexTable_ov017_021d64a0 kind:data(any) addr:0x021d64a0
 gFieldIconSpriteIndices_ov017_021d64b0 kind:data(any) addr:0x021d64b0
 data_ov017_021d64f4 kind:data(any) addr:0x021d64f4
@@ -1262,7 +1262,7 @@ data_ov017_021d67c0 kind:data(any) addr:0x021d67c0
 gLayoutTextureArenaSizes_ov017_021d67d0 kind:data(any) addr:0x021d67d0
 data_ov017_021d67d4 kind:data(any) addr:0x021d67d4
 data_ov017_021d67d8 kind:data(any) addr:0x021d67d8
-data_ov017_021d67e8 kind:data(any) addr:0x021d67e8
+gReleasedAllocatorIndices_ov017_021d67e8 kind:data(any) addr:0x021d67e8
 gLayoutTextureArenaSizes_ov017_021d6800 kind:data(any) addr:0x021d6800
 data_ov017_021d6804 kind:data(any) addr:0x021d6804
 data_ov017_021d6808 kind:data(any) addr:0x021d6808
@@ -1274,9 +1274,9 @@ data_ov017_021d6834 kind:data(any) addr:0x021d6834
 gLayoutTextureArenaSizes_ov017_021d6850 kind:data(any) addr:0x021d6850
 data_ov017_021d6854 kind:data(any) addr:0x021d6854
 data_ov017_021d6858 kind:data(any) addr:0x021d6858
-data_ov017_021d6874 kind:data(any) addr:0x021d6874
+gResourceAllocatorSizeTable_ov017_021d6874 kind:data(any) addr:0x021d6874
 gResourceAllocatorSizeTable_ov017_021d6878 kind:data(any) addr:0x021d6878
-data_ov017_021d689c kind:data(any) addr:0x021d689c
+gLayoutAllocatorSizes_ov017_021d689c kind:data(any) addr:0x021d689c
 data_ov017_021d68a0 kind:data(any) addr:0x021d68a0
 data_ov017_021d68cc kind:data(any) addr:0x021d68cc
 gGameResourcesTextureArenaSizes_ov017_021d6924 kind:data(any) addr:0x021d6924
@@ -1310,8 +1310,8 @@ gEventPartyPlacements_ov017_021d6c20 kind:data(any) addr:0x021d6c20
 gGoldSpritePath_ov017_021d6ca4 kind:data(any) addr:0x021d6ca4
 gLootContainerStepHandlers_ov017_021d6cc4 kind:data(any) addr:0x021d6cc4
 data_ov017_021d6ce8 kind:data(any) addr:0x021d6ce8
-data_ov017_021d6cfc kind:data(any) addr:0x021d6cfc
-data_ov017_021d6d08 kind:data(any) addr:0x021d6d08
+gInitialLeaderGroupMemberIndices_ov017_021d6cfc kind:data(any) addr:0x021d6cfc
+gInitialLeaderGroupMemberIndices_ov017_021d6d08 kind:data(any) addr:0x021d6d08
 gPartSlotEquipmentSlots_ov017_021d6d0c kind:data(any) addr:0x021d6d0c
 gInitialPartyMemberIndicesInZone_ov017_021d6d18 kind:data(any) addr:0x021d6d18
 __sinit_ov017_021d6d28 kind:function(arm,size=0x98) addr:0x021d6d28
@@ -1475,7 +1475,7 @@ data_ov017_021d7c10 kind:data(any) addr:0x021d7c10
 data_ov017_021d7c2c kind:data(any) addr:0x021d7c2c
 data_ov017_021d7c3c kind:data(any) addr:0x021d7c3c
 gTalkScriptMatchedQuestIds_ov017_021d7c54 kind:data(any) addr:0x021d7c54
-data_ov017_021d7c58 kind:data(any) addr:0x021d7c58
+gTalkScriptOpcodes_ov017_021d7c58 kind:data(any) addr:0x021d7c58
 data_ov017_021d7c90 kind:data(any) addr:0x021d7c90
 data_ov017_021d7c95 kind:data(any) addr:0x021d7c95
 data_ov017_021d7cad kind:data(any) addr:0x021d7cad

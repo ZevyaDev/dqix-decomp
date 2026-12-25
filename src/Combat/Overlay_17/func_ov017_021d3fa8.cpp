@@ -20,7 +20,7 @@ struct Struct_ov017_021d3fa8_2 {
     unsigned char unknown_c1_2_ : 6;
 };
 struct Struct_ov017_021d6cfc { signed char unknown_0_[4]; };
-extern const Struct_ov017_021d6cfc data_ov017_021d6cfc, data_ov017_021d6d08;
+extern const Struct_ov017_021d6cfc gInitialLeaderGroupMemberIndices_ov017_021d6cfc, gInitialLeaderGroupMemberIndices_ov017_021d6d08;
 extern const char gLadderInAnimationName_ov017_021d82b1[], gLadderOutAnimationName_ov017_021d82bb[], gLadderLoopAnimationName_ov017_021d82c6[];
 extern "C" void GetLeaderGroupOfMember_020dc548(signed char, Struct_ov017_021d6cfc*, signed char*);
 extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
     if (var1 != 0 && var4 != 0) {
         var1->obj3D_.DisableFlag(0x1010);
         ResetLadderAction_02038508(var2);
-        Struct_ov017_021d6cfc var7 = data_ov017_021d6cfc;
+        Struct_ov017_021d6cfc var7 = gInitialLeaderGroupMemberIndices_ov017_021d6cfc;
         signed char var8 = 0;
         GetLeaderGroupOfMember_020dc548((signed char)arg1->unknown_7_, &var7, &var8);
         for (int var9 = 0; var9 < var8; var9++) {
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov017_021d3fa8(int arg0, Struct_ov017_021d3fa8* arg1, G
     if (var4 != 0 || (((Struct_ov017_021d3fa8_2*)var1)->unknown_c1_0_ & 2)) {
         ResetLadderAction_02038508(var2);
         if (var4 != 0) {
-            Struct_ov017_021d6cfc var13 = data_ov017_021d6d08;
+            Struct_ov017_021d6cfc var13 = gInitialLeaderGroupMemberIndices_ov017_021d6d08;
             signed char var14 = 0;
             GetLeaderGroupOfMember_020dc548((signed char)arg1->unknown_7_, &var13, &var14);
             for (int var15 = 0; var15 < var14; var15++) {

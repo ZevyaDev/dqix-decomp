@@ -7,7 +7,7 @@ extern "C" void func_020bd368(void*, int);
 extern "C" void func_020be6c4(int);
 extern "C" void ClearSoundHandle_020bc078(int* handle);
 extern "C" void SetSoundGroupVolume_020bbf34(int groupIndex, int volume);
-extern "C" void func_020bbf4c(int arg0, int arg1);
+extern "C" void SetSoundGroupMaxSlotCount_020bbf4c(int groupIndex, int maxSlotCount);
 extern "C" void func_020bbf6c(int arg0, void* arg1);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 extern "C" void func_ov031_02236900(void);
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_0223677c(void) {
 	int var2 = 0;
 	do {
 		SetSoundGroupVolume_020bbf34(var2, 0x7f);
-		func_020bbf4c(var2, 1);
+		SetSoundGroupMaxSlotCount_020bbf4c(var2, 1);
 		func_020bbf6c(var2, 0);
 		var2++;
 	} while (var2 < 0x20);

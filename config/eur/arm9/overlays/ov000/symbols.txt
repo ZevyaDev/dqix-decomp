@@ -883,11 +883,11 @@ data_ov000_02183018 kind:data(any) addr:0x02183018
 data_ov000_02183028 kind:data(any) addr:0x02183028
 data_ov000_02183034 kind:data(any) addr:0x02183034
 data_ov000_02183070 kind:data(any) addr:0x02183070
-data_ov000_021830b4 kind:data(any) addr:0x021830b4
+gInitialPartyLineupFacing_ov000_021830b4 kind:data(any) addr:0x021830b4
 gPartyCombatantFacingRotation_ov000_021830c0 kind:data(any) addr:0x021830c0
 gInitialCombatantCellPosition_ov000_021830cc kind:data(any) addr:0x021830cc
 data_ov000_021830d8 kind:data(any) addr:0x021830d8
-data_ov000_021830e4 kind:data(any) addr:0x021830e4
+gInitialPartyLineupPosition_ov000_021830e4 kind:data(any) addr:0x021830e4
 gInitialCombatantCellPosition_ov000_021830f0 kind:data(any) addr:0x021830f0
 gInitialCombatantCellPosition_ov000_021830fc kind:data(any) addr:0x021830fc
 gPartyFormationCellTable_ov000_02183108 kind:data(any) addr:0x02183108
@@ -898,7 +898,7 @@ data_ov000_021831d8 kind:data(any) addr:0x021831d8
 data_ov000_02183218 kind:data(any) addr:0x02183218
 gBattleEffectResourceIds_ov000_0218321c kind:data(any) addr:0x0218321c
 gBattleCameraYawSpeedTable_ov000_0218323c kind:data(any) addr:0x0218323c
-data_ov000_02183244 kind:data(any) addr:0x02183244
+gBattleCameraPartyYawTable_ov000_02183244 kind:data(any) addr:0x02183244
 data_ov000_0218324c kind:data(any) addr:0x0218324c
 data_ov000_02183254 kind:data(any) addr:0x02183254
 gBattleCameraRollTable_ov000_0218325c kind:data(any) addr:0x0218325c
@@ -929,13 +929,13 @@ gPartyCommandMenuOrder_ov000_021833e8 kind:data(any) addr:0x021833e8
 gPartyMemberPanelShakeXOffsets_ov000_021833f8 kind:data(any) addr:0x021833f8
 gPartyMemberPanelShakeYOffsets_ov000_02183408 kind:data(any) addr:0x02183408
 data_ov000_02183418 kind:data(any) addr:0x02183418
-data_ov000_0218342a kind:data(any) addr:0x0218342a
+gVocationCoOpDeGraceActionIds_ov000_0218342a kind:data(any) addr:0x0218342a
 gVocationCoupDeGraceActionIds_ov000_02183444 kind:data(any) addr:0x02183444
 data_ov000_02183460 kind:data(any) addr:0x02183460
 data_ov000_02183488 kind:data(any) addr:0x02183488
 data_ov000_0218348a kind:data(any) addr:0x0218348a
 data_ov000_0218348c kind:data(any) addr:0x0218348c
-data_ov000_021834bc kind:data(any) addr:0x021834bc
+gBattleMiscMenuStringIds_ov000_021834bc kind:data(any) addr:0x021834bc
 data_ov000_021834c4 kind:data(any) addr:0x021834c4
 gPanelMenuAttachedWindowPairs_ov000_021834cc kind:data(any) addr:0x021834cc
 data_ov000_021834cd kind:data(any) addr:0x021834cd
@@ -954,7 +954,7 @@ data_ov000_02183674 kind:data(any) addr:0x02183674
 gWirelessMenuSpriteYPositions_ov000_021836a0 kind:data(any) addr:0x021836a0
 data_ov000_021836b0 kind:data(any) addr:0x021836b0
 gSpritePositionBaseIndicesByLanguage_ov000_021836d0 kind:data(any) addr:0x021836d0
-data_ov000_021836d5 kind:data(any) addr:0x021836d5
+gChainDisplaySpritePositions_ov000_021836d5 kind:data(any) addr:0x021836d5
 data_ov000_021836d6 kind:data(any) addr:0x021836d6
 __sinit_ov000_02183710 kind:function(arm,size=0x84) addr:0x02183710
 __sinit_ov000_02183794 kind:function(arm,size=0x88) addr:0x02183794

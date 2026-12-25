@@ -16,8 +16,8 @@ extern "C" int AddEquipmentToBag_0207c378(struct EquipmentBag_020732cc* bag, int
 struct Party_02086a04;
 extern "C" int RemovePattyMember_02086a04(struct Party_02086a04* party, int id);
 
-extern unsigned short data_ov003_0217f494[9];
-extern unsigned short data_ov003_0217f4a6[9];
+extern unsigned short gPattyEquipmentSlotIndices_ov003_0217f494[9];
+extern unsigned short gPattyEquipmentBagCategories_ov003_0217f4a6[9];
 
 // USA: func_ov003_021668fc
 extern "C" ARM void func_ov003_021668fc(char* arg0) {
@@ -35,7 +35,7 @@ extern "C" ARM void func_ov003_021668fc(char* arg0) {
 
     unsigned int var6 = 9;
     char* var7 = (char*)var4;
-    char* var8 = (char*)data_ov003_0217f494;
+    char* var8 = (char*)gPattyEquipmentSlotIndices_ov003_0217f494;
     do {
         *(unsigned short*)var7 = *(unsigned short*)var8;
         var7 += 2;
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov003_021668fc(char* arg0) {
 
     unsigned int var9 = 9;
     char* var10 = (char*)var5;
-    char* var11 = (char*)data_ov003_0217f4a6;
+    char* var11 = (char*)gPattyEquipmentBagCategories_ov003_0217f4a6;
     do {
         *(unsigned short*)var10 = *(unsigned short*)var11;
         var10 += 2;

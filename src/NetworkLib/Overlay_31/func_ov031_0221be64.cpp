@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern unsigned char gUserIdScrambleByteOrder_ov031_022460c4[];
-extern unsigned char data_ov031_022460cc[];
+extern unsigned char gUserIdScrambleNibbleTable_ov031_022460cc[];
 
 // USA: func_ov031_0221be64
 extern "C" ARM unsigned long long func_ov031_0221be64(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3) {
@@ -30,7 +30,7 @@ extern "C" ARM unsigned long long func_ov031_0221be64(unsigned int arg0, unsigne
 	var3 = var0.unknown1_0_;
 	var8 = 0;
 	do {
-		*var3 = (data_ov031_022460cc[(*var3 >> 4) & 0xf] << 4) | data_ov031_022460cc[*var3 & 0xf];
+		*var3 = (gUserIdScrambleNibbleTable_ov031_022460cc[(*var3 >> 4) & 0xf] << 4) | gUserIdScrambleNibbleTable_ov031_022460cc[*var3 & 0xf];
 		var3++;
 		var8++;
 	} while (var8 < 5);

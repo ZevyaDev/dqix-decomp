@@ -13,7 +13,7 @@ typedef struct Struct_020d4c7c
         unsigned char unknown_1_;
         unsigned char unknown_2_[2];
         unsigned char* unknown_4_;
-    } unknown_4_[16];
+    } elements_4_[16];
 } Struct_020d4c7c;
 
 typedef struct Struct_020d4c7c_2
@@ -37,17 +37,17 @@ typedef struct Struct_ov031_02235a44_2
     unsigned short unknown_8_;
     unsigned short unknown_a_;
     unsigned short unknown_c_;
-    unsigned short unknown_e_;
-    Struct_020d4c7c_2* unknown_10_[16];
-    unsigned short unknown_50_[16];
+    unsigned short foundCount_e_;
+    Struct_020d4c7c_2* pDescriptions_10_[16];
+    unsigned short signalStrengths_50_[16];
 } Struct_ov031_02235a44_2;
 
 typedef struct Struct_ov031_02235a44
 {
-    unsigned char unknown_0_[32];
-    unsigned char unknown_20_[6];
-    unsigned short unknown_26_;
-    unsigned char unknown_28_;
+    unsigned char ssid_0_[32];
+    unsigned char address_20_[6];
+    unsigned short signalStrength_26_;
+    unsigned char securityType_28_;
     unsigned char unknown_29_;
 } Struct_ov031_02235a44;
 
@@ -55,47 +55,47 @@ extern "C" void func_020d4c7c(Struct_020d4c7c* arg0, const Struct_020d4c7c_2* ar
 
 extern char* gAccessPointSearch_ov031_02290cf8;
 extern unsigned char data_ov031_022491fc[6];
-extern unsigned char data_ov031_022491f8[4];
+extern unsigned char gSecurityElementSignature_ov031_022491f8[4];
 
-// USA: func_ov031_02235a44
-extern "C" ARM void func_ov031_02235a44(Struct_ov031_02235a44_2* arg0) {
-    Struct_020d4c7c_2* var0;
-    int var1, var2, var3, var4;
-    Struct_ov031_02235a44* var5;
-    Struct_020d4c7c var6;
-    Struct_ov031_02235a44* var7 = (Struct_ov031_02235a44*)(gAccessPointSearch_ov031_02290cf8 + 0x1300);
+// USA: StoreFoundAccessPoints_ov031_02235a44
+extern "C" ARM void StoreFoundAccessPoints_ov031_02235a44(Struct_ov031_02235a44_2* searchResult) {
+    Struct_020d4c7c_2* description;
+    int i, j, k, elementCount;
+    Struct_ov031_02235a44* accessPoint;
+    Struct_020d4c7c elementList;
+    Struct_ov031_02235a44* accessPoints = (Struct_ov031_02235a44*)(gAccessPointSearch_ov031_02290cf8 + 0x1300);
     InvalidateDataCacheRange(gAccessPointSearch_ov031_02290cf8 + 0xf00, 0x400);
-    for (var1 = 0; var1 < arg0->unknown_e_; var1++) {
-        var0 = arg0->unknown_10_[var1];
-        if (var0->unknown_c_[0] == 0 || var0->unknown_3c_ != 0) continue;
-        for (var2 = 0; var2 < 20; var2++) {
-            if (memcmp(var0->unknown_4_, var7[var2].unknown_20_, 6) == 0) break;
+    for (i = 0; i < searchResult->foundCount_e_; i++) {
+        description = searchResult->pDescriptions_10_[i];
+        if (description->unknown_c_[0] == 0 || description->unknown_3c_ != 0) continue;
+        for (j = 0; j < 20; j++) {
+            if (memcmp(description->unknown_4_, accessPoints[j].address_20_, 6) == 0) break;
         }
-        if (var2 == 20) {
-            for (var2 = 0; var2 < 20; var2++) {
-                if (memcmp(var7[var2].unknown_20_, data_ov031_022491fc, 6) == 0) break;
+        if (j == 20) {
+            for (j = 0; j < 20; j++) {
+                if (memcmp(accessPoints[j].address_20_, data_ov031_022491fc, 6) == 0) break;
             }
-            if (var2 == 20) return;
+            if (j == 20) return;
         }
-        var5 = &var7[var2];
-        VectorizedInvertedMemcpy(var0->unknown_4_, var5->unknown_20_, 6);
-        VectorizedInvertedMemcpy(var0->unknown_c_, var5->unknown_0_, 0x20);
-        var5->unknown_26_ = arg0->unknown_50_[var1];
-        if (!(var0->unknown_2c_ & 0x10)) {
-            var5->unknown_28_ = 0;
+        accessPoint = &accessPoints[j];
+        VectorizedInvertedMemcpy(description->unknown_4_, accessPoint->address_20_, 6);
+        VectorizedInvertedMemcpy(description->unknown_c_, accessPoint->ssid_0_, 0x20);
+        accessPoint->signalStrength_26_ = searchResult->signalStrengths_50_[i];
+        if (!(description->unknown_2c_ & 0x10)) {
+            accessPoint->securityType_28_ = 0;
             continue;
         }
-        var5->unknown_28_ = 1;
-        func_020d4c7c(&var6, var0);
-        var4 = var6.elementCount_0_;
-        for (var3 = 0; var3 < var4; var3++) {
-            if (var6.unknown_4_[var3].unknown_0_ == 0x30) {
-                var5->unknown_28_ = 2;
+        accessPoint->securityType_28_ = 1;
+        func_020d4c7c(&elementList, description);
+        elementCount = elementList.elementCount_0_;
+        for (k = 0; k < elementCount; k++) {
+            if (elementList.elements_4_[k].unknown_0_ == 0x30) {
+                accessPoint->securityType_28_ = 2;
                 break;
             }
-            if (var6.unknown_4_[var3].unknown_0_ == 0xdd && var6.unknown_4_[var3].unknown_1_ >= 4
-                && memcmp(var6.unknown_4_[var3].unknown_4_, data_ov031_022491f8, 4) == 0) {
-                var5->unknown_28_ = 2;
+            if (elementList.elements_4_[k].unknown_0_ == 0xdd && elementList.elements_4_[k].unknown_1_ >= 4
+                && memcmp(elementList.elements_4_[k].unknown_4_, gSecurityElementSignature_ov031_022491f8, 4) == 0) {
+                accessPoint->securityType_28_ = 2;
                 break;
             }
         }

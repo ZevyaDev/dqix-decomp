@@ -9,7 +9,7 @@ extern "C" void FreeLoadedFile_ov031_0223b710(void* fileData);
 extern "C" void HideScreenLayers_ov031_0223cbbc(int isSubScreen, int layerMask);
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int stepIndicatorMode, int hasButtonBar);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
-extern "C" void func_ov031_02228024(void);
+extern "C" void OpenWifiSetupMenuPage_ov031_02228024(void);
 extern "C" void func_ov031_02228bac(void);
 extern "C" void func_ov031_0222859c(void);
 extern "C" void func_ov031_02229e28(void);
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov031_022295ac(void) {
 
 	if (gOptionsPage_ov031_02290c5c.isOptionChosen_1_ == 0) {
 		SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, 0);
-		SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02228024);
+		SetWifiSetupFrameHandler_ov031_022274c0((int)OpenWifiSetupMenuPage_ov031_02228024);
 		return;
 	}
 

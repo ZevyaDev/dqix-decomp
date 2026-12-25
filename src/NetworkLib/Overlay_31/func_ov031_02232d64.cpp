@@ -4,7 +4,7 @@ struct Struct_ov031_02232d64 { unsigned char unknown_0_[0x1c]; unsigned char unk
 struct Struct_ov031_02290cc0_7 { unsigned char cursorIndex_0_; unsigned char unknown_1_[3]; Struct_ov031_02232d64* pWork_4_; };
 extern Struct_ov031_02290cc0_7 gConnectionListPage_ov031_02290cc0;
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
-extern "C" void func_ov031_02232ce8(void);
+extern "C" void ShowConnectionListCursor_ov031_02232ce8(void);
 
 // USA: func_ov031_02232d64
 extern "C" ARM void func_ov031_02232d64(int arg0) {
@@ -65,5 +65,5 @@ extern "C" ARM void func_ov031_02232d64(int arg0) {
 
     if (!var0) return;
     PlayWifiSetupSoundEffect_ov031_02236878(8);
-    func_ov031_02232ce8();
+    ShowConnectionListCursor_ov031_02232ce8();
 }

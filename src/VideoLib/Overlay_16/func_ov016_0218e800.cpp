@@ -100,7 +100,7 @@ struct Struct_ov016_0218e800_2 {
 };
 
 extern "C" void* AllocateMovieMemory_ov016_0218bc8c(unsigned int);
-extern "C" void* func_ov016_0218fcd4(void);
+extern "C" void* GetMovieFrameDecodeFunction_ov016_0218fcd4(void);
 extern "C" void* func_ov016_0218fd50(void);
 extern "C" void* func_ov016_0218fdc0(void);
 extern "C" void* func_ov016_0218fe30(void);
@@ -139,7 +139,7 @@ extern "C" ARM int func_ov016_0218e800(Struct_ov016_0218e800_2* arg0, Struct_ov0
 
     arg0->pDecodeContext_34_ = (Struct_ov016_0218e800_3*)AllocateMovieMemory_ov016_0218bc8c(sizeof(Struct_ov016_0218e800_3));
     func_020ca458(0, arg0->pDecodeContext_34_, sizeof(Struct_ov016_0218e800_3));
-    arg0->unknown_38_ = (int (*)(Struct_ov016_0218e800_3*))func_ov016_0218fcd4();
+    arg0->unknown_38_ = (int (*)(Struct_ov016_0218e800_3*))GetMovieFrameDecodeFunction_ov016_0218fcd4();
     arg0->pDecodeContext_34_->unknown_3c_ = func_ov016_0218fd50();
     arg0->pDecodeContext_34_->unknown_40_ = data_ov016_02191d78;
     arg0->pDecodeContext_34_->unknown_44_ = (unsigned char*)func_ov016_0218fe30() + 0x40;

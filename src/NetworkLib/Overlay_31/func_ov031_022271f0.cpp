@@ -21,7 +21,7 @@ extern "C" void SetMainDisplayAndBGMode_020c391c(int, int, int);
 extern "C" void WriteBrightnessRegister_020c39a0(short*, int);
 extern "C" void SetSubBGMode_020c3984(unsigned int);
 extern "C" void TurnOnMainDisplay_020c38d4();
-extern "C" void func_ov031_0223c308();
+extern "C" void InitScreenTextSystem_ov031_0223c308();
 extern "C" void func_ov031_0223d928();
 extern "C" void func_ov031_0223dabc();
 extern "C" void func_ov031_0223b79c();
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov031_022271f0() {
     DISPCNT &= ~0x38000000;
     DISPCNT &= ~0x07000000;
     REG_POWER_CONTROL &= ~0x8000;
-    func_ov031_0223c308();
+    InitScreenTextSystem_ov031_0223c308();
     func_ov031_0223d928();
     func_ov031_0223dabc();
     func_ov031_0223b79c();

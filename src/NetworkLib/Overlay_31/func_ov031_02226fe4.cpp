@@ -7,7 +7,7 @@ extern "C" void InitializeWifiSetupSystems_ov031_02227128(void);
 extern "C" void func_ov031_022271f0(void);
 extern "C" void func_ov031_0223677c(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int handler);
-extern "C" void func_ov031_02227d94(void);
+extern "C" void LoadWifiSetupResources_ov031_02227d94(void);
 extern "C" ARM void UpdateInput_ov031_0223d0a4(void);
 extern "C" void RunTaskList_ov031_0223e168(int listIndex);
 extern "C" void func_ov031_0223d704(void);
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov031_02226fe4(void* arg0, int arg1, unsigned int arg2) 
 	InitializeWifiSetupSystems_ov031_02227128();
 	func_ov031_022271f0();
 	func_ov031_0223677c();
-	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02227d94);
+	SetWifiSetupFrameHandler_ov031_022274c0((int)LoadWifiSetupResources_ov031_02227d94);
 	int var1 = 0;
 	do {
 		UpdateInput_ov031_0223d0a4();

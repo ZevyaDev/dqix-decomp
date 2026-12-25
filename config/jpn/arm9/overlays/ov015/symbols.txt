@@ -246,7 +246,7 @@ gCheckedMenuItemPrefix_ov015_02194517 kind:data(any) addr:0x02195104
 gUncheckedMenuItemPrefix_ov015_0219451b kind:data(any) addr:0x02195109
 gMotionMenuLabel_ov015_0219451f kind:data(any) addr:0x0219510e
 data_ov015_0219511b kind:data(any) addr:0x0219511b
-data_ov015_02194560 kind:bss addr:0x02195180
+gCharacterViewerMenuTables_ov015_02194560 kind:bss addr:0x02195180
 data_ov015_02195184 kind:bss addr:0x02195184
 data_ov015_02195190 kind:bss addr:0x02195190
 data_ov015_021951c0 kind:bss addr:0x021951c0

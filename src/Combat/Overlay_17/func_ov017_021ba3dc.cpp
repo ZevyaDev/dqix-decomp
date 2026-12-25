@@ -27,7 +27,7 @@ struct Struct_ov017_021d8438 {
 extern struct Struct_ov017_021d8438 gTalkScriptState_ov017_021d8438;
 
 struct Struct_ov017_021d7c54_5 {
-    signed char unknown_0_;
+    signed char questId_0_;
     signed char unknown_1_;
 };
 extern struct Struct_ov017_021d7c54_5 gTalkScriptMatchedQuestIds_ov017_021d7c54;

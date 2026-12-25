@@ -22,7 +22,7 @@ extern "C" void func_02043600(void* arg0, void* arg1);
 #include "Resource/MessageUpdate.h"
 #include "Graphics/TextureArena.h"
 extern "C" void CloseMessageWindow_02043124(void* window);
-extern "C" void func_020437bc(void* arg0, void* arg1, int arg2);
+extern "C" void WriteMessageWindowFrameTiles_020437bc(void* screenBuffer, void* frameRect, int frameStyle);
 
 struct Struct_0204394c;
 #if defined(jpn)
@@ -191,9 +191,9 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                 stageBounds:
                     if (messageWindow->isFrameVisible_19b1_ != 0) {
                         void* screenBuffer = TILE_MAP_BUFFER;
-                        func_020437bc(screenBuffer, &frameRect, 0);
-                        func_020437bc(screenBuffer, &var4, 1);
-                        func_020437bc(screenBuffer, &var5, 2);
+                        WriteMessageWindowFrameTiles_020437bc(screenBuffer, &frameRect, 0);
+                        WriteMessageWindowFrameTiles_020437bc(screenBuffer, &var4, 1);
+                        WriteMessageWindowFrameTiles_020437bc(screenBuffer, &var5, 2);
                         StageMemoryToVRAM(VRAMSubregion_MainBG2Screen, screenBuffer, 0, 0x800, 1, 0);
                     }
                 }

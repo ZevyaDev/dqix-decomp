@@ -24,7 +24,7 @@ struct Struct_02108da8_2 {
 
 extern "C" void func_02072560(struct Struct_02072560* arg0, struct Struct_02072398* arg1);
 
-extern Struct_02108da8_2 data_02108da8;
+extern Struct_02108da8_2 gShopScriptContext_02108da8;
 
 // USA: func_02072398
 extern "C" ARM int func_02072398(Script::Parameter* arg0, int arg1) {
@@ -54,6 +54,6 @@ extern "C" ARM int func_02072398(Script::Parameter* arg0, int arg1) {
     if (arg1 != 0) {
         var0.unknown_2a_ = arg0[0].ToInt();
     }
-    func_02072560(data_02108da8.unknown_4_, &var0);
+    func_02072560(gShopScriptContext_02108da8.unknown_4_, &var0);
     return 1;
 }

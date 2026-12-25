@@ -44,7 +44,7 @@ extern "C" Struct_ov000_02175808* FindPartyMemberPanel_ov000_02161318(Struct_ov0
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" int GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" void OpenPanelMenu_ov000_02176634(Struct_ov000_021735d0_3*, int, int, int, int);
-extern unsigned short data_ov000_0218342a[];
+extern unsigned short gVocationCoOpDeGraceActionIds_ov000_0218342a[];
 extern int data_ov000_02184288[3];
 extern int data_ov000_02183ff0;
 
@@ -60,12 +60,12 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
         Struct_ov000_02175808_3* var4 = (Struct_ov000_02175808_3*)var2->GetPartyMemberByIndex(var3);
         if (!var4) return;
         int var5 = var4->unknown_150_->unknown_950_;
-        if (arg0->unknown_20_ >= 0 && data_ov000_0218342a[var5] == 0x20a) continue;
+        if (arg0->unknown_20_ >= 0 && gVocationCoOpDeGraceActionIds_ov000_0218342a[var5] == 0x20a) continue;
         var0[var5] = 1;
     }
     for (signed char var6 = 0; var6 < 13; ++var6) {
         if (var0[var6]) {
-            func_ov000_021757ac(arg0, data_ov000_0218342a[var6]);
+            func_ov000_021757ac(arg0, gVocationCoOpDeGraceActionIds_ov000_0218342a[var6]);
             ++var1;
         }
     }

@@ -47,7 +47,7 @@ struct Struct_02108d70_2 {
     char unknown_20_[4];
     int unknown_24_;
 };
-extern struct Struct_02108d70_2 data_02108d70;
+extern struct Struct_02108d70_2 gEventListScriptContext_02108d70;
 
 // USA: func_02071044
 extern "C" ARM int func_02071044(struct Struct_02071044* arg0) {
@@ -57,28 +57,28 @@ extern "C" ARM int func_02071044(struct Struct_02071044* arg0) {
     void* var3;
     int var4;
 
-    if (data_02108d70.matchingEntryCount_10_ <= data_02108d70.unknown_24_) {
+    if (gEventListScriptContext_02108d70.matchingEntryCount_10_ <= gEventListScriptContext_02108d70.unknown_24_) {
         return 0;
     }
 
     var0 = ((Script::Parameter*)&arg0->unknown_0_)->ToInt();
     ((Script::Parameter*)&arg0->unknown_8_)->ToInt();
 
-    if (var0 == data_02108d70.unknown_1c_ || data_02108d70.unknown_0_ != 0) {
+    if (var0 == gEventListScriptContext_02108d70.unknown_1c_ || gEventListScriptContext_02108d70.unknown_0_ != 0) {
         ((Script::Parameter*)&arg0->unknown_10_)->ToInt();
         ((Script::Parameter*)&arg0->unknown_18_)->ToInt();
         ((Script::Parameter*)&arg0->unknown_20_)->ToInt();
         var1 = ((Script::Parameter*)&arg0->unknown_28_)->ToInt();
 
-        for (var2 = 0; var2 < data_02108d70.unknown_24_; var2++) {
-            if (data_02108d70.unknown_8_[var2].unknown_0_ == var1) {
+        for (var2 = 0; var2 < gEventListScriptContext_02108d70.unknown_24_; var2++) {
+            if (gEventListScriptContext_02108d70.unknown_8_[var2].unknown_0_ == var1) {
                 if (var1 < 0x5208 || var1 >= 0x9c40) {
                     return 0;
                 }
             }
         }
 
-        data_02108d70.unknown_8_[data_02108d70.unknown_24_].unknown_0_ = var1;
+        gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_0_ = var1;
 
         ((Script::Parameter*)&arg0->unknown_30_)->ToInt();
         var3 = (void*)((Script::Parameter*)&arg0->unknown_38_)->ToString();
@@ -86,18 +86,18 @@ extern "C" ARM int func_02071044(struct Struct_02071044* arg0) {
             return 0;
         }
 
-        memset(data_02108d70.unknown_8_[data_02108d70.unknown_24_].unknown_4_, 0, 0x20);
+        memset(gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, 0, 0x20);
 
         var4 = func_020d2ff0((const char*)var3);
         if (var4 < 0x1f) {
-            memcpy(data_02108d70.unknown_8_[data_02108d70.unknown_24_].unknown_4_, var3, var4);
+            memcpy(gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, var3, var4);
         } else {
-            memcpy(data_02108d70.unknown_8_[data_02108d70.unknown_24_].unknown_4_, var3, 0x1e);
-            data_02108d70.unknown_8_[data_02108d70.unknown_24_].unknown_22_ = 0;
+            memcpy(gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_4_, var3, 0x1e);
+            gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_22_ = 0;
         }
 
-        data_02108d70.unknown_8_[data_02108d70.unknown_24_].unknown_23_ = 0;
-        data_02108d70.unknown_24_++;
+        gEventListScriptContext_02108d70.unknown_8_[gEventListScriptContext_02108d70.unknown_24_].unknown_23_ = 0;
+        gEventListScriptContext_02108d70.unknown_24_++;
     }
 
     return 1;

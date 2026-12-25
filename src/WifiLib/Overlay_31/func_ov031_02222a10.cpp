@@ -16,7 +16,7 @@ struct Struct_ov031_0224f670_20 {
 };
 
 extern Struct_ov031_0224f670_20 gSimpleStartState_ov031_0224f670;
-extern ProcessorContext data_ov031_0224f71c;
+extern ProcessorContext gSimpleStartWorkerContext_ov031_0224f71c;
 bool IsContextInactive(ProcessorContext* context);
 extern "C" void ReportSimpleStartStatus_ov031_02222af0();
 extern "C" int func_ov031_0221fb38();
@@ -31,11 +31,11 @@ extern "C" THUMB int func_ov031_02222a10() {
             SleepCurrentContext(100);
         }
         SleepCurrentContext(500);
-        if (!IsContextInactive(&data_ov031_0224f71c)) {
+        if (!IsContextInactive(&gSimpleStartWorkerContext_ov031_0224f71c)) {
             do {
-                MarkContextReadyAndSwitch(&data_ov031_0224f71c);
-                AwaitContextCompletion(&data_ov031_0224f71c);
-            } while (!IsContextInactive(&data_ov031_0224f71c));
+                MarkContextReadyAndSwitch(&gSimpleStartWorkerContext_ov031_0224f71c);
+                AwaitContextCompletion(&gSimpleStartWorkerContext_ov031_0224f71c);
+            } while (!IsContextInactive(&gSimpleStartWorkerContext_ov031_0224f71c));
         }
         if (gSimpleStartState_ov031_0224f670.unknown_30_) {
             gSimpleStartState_ov031_0224f670.unknown_c_(gSimpleStartState_ov031_0224f670.unknown_30_);

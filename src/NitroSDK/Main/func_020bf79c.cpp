@@ -90,8 +90,8 @@ struct Struct_021103b0_6 {
 
 extern const signed char gNibbleDecodeStepIndexChanges_020e9338[16];
 extern const short gNibbleDecodeStepSizes_020e9348[89];
-extern struct Struct_021103b0_6 data_021103b0;
-extern Mutex data_021103c8;
+extern struct Struct_021103b0_6 gStreamPlayerState_021103b0;
+extern Mutex gNibbleDecodeBufferMutex_021103c8;
 
 static inline short inline_020bf79c(int arg0, Struct_020bf79c* arg1) {
     int var0;
@@ -241,8 +241,8 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
                 int var17;
 
                 if (var0->unknown_c0_ == 2) {
-                    LockMutex(&data_021103c8);
-                    var16 = data_021103b0.unknown_8_;
+                    LockMutex(&gNibbleDecodeBufferMutex_021103c8);
+                    var16 = gStreamPlayerState_021103b0.unknown_8_;
                 }
 
                 var17 = var0->unknown_16c_(var0, var16, var12, var9 + var13 * var5);
@@ -253,14 +253,14 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
                     var1 = 0;
                     var0->unknown_110_5_ = 1;
                     if (var0->unknown_c0_ == 2) {
-                        UnlockMutex(&data_021103c8);
+                        UnlockMutex(&gNibbleDecodeBufferMutex_021103c8);
                     }
                     break;
                 }
 
                 if (var0->unknown_c0_ == 2) {
                     Struct_020bf79c* var18 = &var0->unknown_f8_[var13];
-                    unsigned char* var19 = data_021103b0.unknown_8_;
+                    unsigned char* var19 = gStreamPlayerState_021103b0.unknown_8_;
                     short* var20 = (short*)var15;
                     unsigned int var21;
                     unsigned int var22;
@@ -288,7 +288,7 @@ extern "C" ARM void func_020bf79c(Struct_020bf79c_2* arg0) {
                         *var20++ = inline_020bf79c(*var19 & 0x0f, var18);
                         var21++;
                     }
-                    UnlockMutex(&data_021103c8);
+                    UnlockMutex(&gNibbleDecodeBufferMutex_021103c8);
                 }
             } else {
                 if (var0->unknown_110_6_) {

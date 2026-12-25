@@ -40,7 +40,7 @@ extern "C" void func_ov031_02235194(void);
 extern "C" void LoadToMainObjStandardPalette(int, int, unsigned int);
 extern "C" int func_ov031_0221b158(void* arg0);
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
-extern "C" void func_ov031_02236094(int arg0);
+extern "C" void LoadSavedConnectionForEditing_ov031_02236094(int connectionIndex);
 extern "C" void* VectorizedMemset(void* arg0, int arg1, int arg2);
 extern "C" void SetWifiSetupPageArguments_ov031_0222750c(int, int);
 extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int, int);
@@ -50,7 +50,7 @@ extern "C" void func_ov031_0222d720(void);
 extern "C" void func_ov031_02233a00(void);
 extern "C" void func_ov031_02230f00(void);
 extern "C" void func_ov031_02232508(void);
-extern "C" void func_ov031_02233248(void);
+extern "C" void OpenSetupMethodPage_ov031_02233248(void);
 
 // USA: CloseConnectionSettingsPage_ov031_0222f6f8
 extern "C" ARM void CloseConnectionSettingsPage_ov031_0222f6f8(void) {
@@ -140,10 +140,10 @@ extern "C" ARM void CloseConnectionSettingsPage_ov031_0222f6f8(void) {
             SetStepIndicatorAndButtonBarModes_ov031_022274d0(2, hasButtonBar);
             SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02232508);
         } else {
-            func_ov031_02236094(((unsigned char*)GetEditedConnectionSettings_ov031_02235c70())[0xf4]);
+            LoadSavedConnectionForEditing_ov031_02236094(((unsigned char*)GetEditedConnectionSettings_ov031_02235c70())[0xf4]);
             hasButtonBar = 1;
             SetStepIndicatorAndButtonBarModes_ov031_022274d0(0, hasButtonBar);
-            SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_02233248);
+            SetWifiSetupFrameHandler_ov031_022274c0((int)OpenSetupMethodPage_ov031_02233248);
         }
         break;
     }

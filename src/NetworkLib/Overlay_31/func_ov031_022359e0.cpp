@@ -7,7 +7,7 @@
 
 struct Struct_ov031_022358b4 { unsigned short unknown_0_; unsigned short unknown_2_; unsigned char unknown_4_[4]; unsigned short unknown_8_; };
 
-extern "C" void func_ov031_02235a44(struct Struct_ov031_022358b4* arg0);
+extern "C" void StoreFoundAccessPoints_ov031_02235a44(struct Struct_ov031_022358b4* searchResult);
 extern "C" int func_ov031_022358b4(void);
 extern "C" void func_020c9be0(void);
 
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_022359e0(struct Struct_ov031_022358b4* arg0) {
 	if (arg0->unknown_8_ != 5) {
 		goto def;
 	}
-	func_ov031_02235a44(arg0);
+	StoreFoundAccessPoints_ov031_02235a44(arg0);
 	func_ov031_022358b4();
 	return;
 case4:

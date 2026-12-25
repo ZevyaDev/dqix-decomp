@@ -48,7 +48,7 @@ extern "C" void func_020d6f0c(struct Struct_020d6f0c* arg0);
 extern "C" void func_020d6d18(struct Struct_020d6d18_2* arg0);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void RemoveEffectResource_02057f00(void* effectManager, int effectId);
-extern "C" void func_ov017_021a05a8(GameResources* arg0);
+extern "C" void CreateResourceAllocators_ov017_021a05a8(GameResources* gameResources);
 extern "C" void LoadFieldIcons_ov017_0219b624(GameResources* gameResources);
 extern "C" void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly);
 extern "C" void* func_0205ec34(void);
@@ -132,7 +132,7 @@ extern "C" ARM void UnloadBattleResources_ov000_0216873c(struct Struct_ov000_021
         battleScene->allocators_8_[i].Destroy();
     }
     if (func_ov000_02160fd4(battleScene, 1)) {
-        func_ov017_021a05a8(gameResources);
+        CreateResourceAllocators_ov017_021a05a8(gameResources);
     }
     LoadFieldIcons_ov017_0219b624(gameResources);
 #if !defined(jpn)

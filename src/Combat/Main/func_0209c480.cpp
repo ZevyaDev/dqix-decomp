@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_0209c0f4(int arg0, int arg1);
+extern "C" int IsMusicUnloadedForBattle_0209c0f4(int musicIndex, int battleMusicIndex);
 extern "C" void RestoreInitialSoundHeapState_0203aa44(void* manager);
 extern "C" int func_0203aa64(void* arg0);
 extern "C" void* func_020bc068(void* arg0, int);
@@ -31,7 +31,7 @@ struct Struct_0209c480 {
 extern "C" ARM void StartBattleMusic_0209c480(struct Struct_0209c480* manager, int battleMusicIndex) {
     if (manager->musicState_b0_ == 2) return;
     manager->musicState_b0_ = 2;
-    if (func_0209c0f4(manager->musicIndex_b8_, battleMusicIndex)) {
+    if (IsMusicUnloadedForBattle_0209c0f4(manager->musicIndex_b8_, battleMusicIndex)) {
         RestoreInitialSoundHeapState_0203aa44(manager);
         manager->heapState_b4_ = func_0203aa64(manager);
     } else {

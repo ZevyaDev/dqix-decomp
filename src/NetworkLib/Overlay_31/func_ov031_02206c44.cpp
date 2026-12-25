@@ -6,7 +6,7 @@ extern "C" int func_ov031_022050c4(void);
 extern "C" void func_ov031_02200524(int arg0);
 extern void SleepCurrentContext(unsigned int milliseconds);
 
-extern int data_ov031_0224e1c4;
+extern int gRequestedIPAddress_ov031_0224e1c4;
 extern int gLocalIPAddress_ov031_0224c9d0;
 
 struct Struct_ov031_02206c44 {
@@ -21,12 +21,12 @@ struct Struct_ov031_0224e1d0_2 {
 	char unknown_0_[0x1c];
 	int unknown_1c_;
 };
-extern Struct_ov031_0224e1d0_2 data_ov031_0224e1d0;
+extern Struct_ov031_0224e1d0_2 gIPStackStartupSettings_ov031_0224e1d0;
 
 // USA: func_ov031_02206c44
 extern "C" ARM int func_ov031_02206c44(void) {
-	if (data_ov031_0224e1c4 == 0) {
-		data_ov031_0224e1c4 = gLocalIPAddress_ov031_0224c9d0;
+	if (gRequestedIPAddress_ov031_0224e1c4 == 0) {
+		gRequestedIPAddress_ov031_0224e1c4 = gLocalIPAddress_ov031_0224c9d0;
 	}
 
 	int var0 = AdvanceIPStackShutdown_ov031_02206d90();
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov031_02206c44(void) {
 		func_ov031_02200534();
 		func_ov031_02200524(0);
 		if (gIPStackConfig_ov031_022496a4->unknown_28_ == 0) {
-			gIPStackConfig_ov031_022496a4->unknown_1c_(data_ov031_0224e1d0.unknown_1c_);
+			gIPStackConfig_ov031_022496a4->unknown_1c_(gIPStackStartupSettings_ov031_0224e1d0.unknown_1c_);
 		}
 		gIPStackConfig_ov031_022496a4 = 0;
 	}

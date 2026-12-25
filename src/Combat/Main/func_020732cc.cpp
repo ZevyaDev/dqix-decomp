@@ -21,7 +21,7 @@ struct Struct_020732cc_2 {
 };
 
 extern signed short gUnequippedAppearanceSlots_020e8854[];
-extern signed short data_020e8864[];
+extern signed short gAppearanceSlotEquipmentEntryIndices_020e8864[];
 
 #if defined(jpn)
 enum { Enum_020732cc_336 = 0x144 };
@@ -42,7 +42,7 @@ extern "C" ARM void func_020732cc(int arg0) {
         for (var4 = 0; var4 < 8; var4++) {
             signed short var7 = gUnequippedAppearanceSlots_020e8854[var4];
             char* var8 = *(char**)((char*)var3 + Enum_020732cc_336) + 0x194;
-            var6 = (struct Struct_020732cc_2*)(var8 + (unsigned char)data_020e8864[var7] * 0x20);
+            var6 = (struct Struct_020732cc_2*)(var8 + (unsigned char)gAppearanceSlotEquipmentEntryIndices_020e8864[var7] * 0x20);
             var5 = GetAppearance_02052e2c(
                 (struct Struct_02052e2c*)var3);
             if (var5 != NULL && var6 != NULL) {

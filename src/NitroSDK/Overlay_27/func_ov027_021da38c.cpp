@@ -13,7 +13,7 @@ extern "C" void func_ov027_021dd3cc(void* arg0);
 extern "C" void func_ov027_021dd330(void* arg0, unsigned int arg1);
 
 extern unsigned char* gMultibootParent_ov027_021e33ec;
-extern unsigned char data_ov027_021dd924;
+extern unsigned char gMultibootFileRegistrationCount_ov027_021dd924;
 
 // USA: func_ov027_021da38c
 extern "C" ARM int func_ov027_021da38c(void* arg0, void* arg1) {
@@ -67,7 +67,7 @@ extern "C" ARM int func_ov027_021da38c(void* arg0, void* arg1) {
 
     func_ov027_021dadac((Struct_ov027_021da38c*)(gMultibootParent_ov027_021e33ec + 0x186c + var5));
 
-    unsigned char var7 = data_ov027_021dd924;
+    unsigned char var7 = gMultibootFileRegistrationCount_ov027_021dd924;
     unsigned char var8 = var7 + 1;
     char* var9 = (char*)arg1 + 0x1e8;
     char* var10 = (char*)arg1 + 0x258;
@@ -77,7 +77,7 @@ extern "C" ARM int func_ov027_021da38c(void* arg0, void* arg1) {
     *(void**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd44) = arg1;
     *(char**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd54) = var9;
     *(char**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd58) = var10;
-    data_ov027_021dd924 = var8;
+    gMultibootFileRegistrationCount_ov027_021dd924 = var8;
 
     char* var11 = *(char**)(gMultibootParent_ov027_021e33ec + var5 + 0x1000 + 0xd54);
     if (*(int*)(var11 + 0x6c) != 0) {

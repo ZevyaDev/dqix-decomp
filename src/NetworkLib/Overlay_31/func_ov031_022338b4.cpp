@@ -4,7 +4,7 @@ struct Struct_ov031_02249198_3 { unsigned short unknown_0_, unknown_2_, unknown_
 struct Struct_ov031_02290cc8_6 { signed char unknown_0_; signed char unknown_1_; unsigned char unknown_2_; unsigned char unknown_3_; int unknown_4_; };
 extern Struct_ov031_02249198_3 gSetupMethodCursorPositions_ov031_02249198[][4];
 extern Struct_ov031_02290cc8_6 gSetupMethodPage_ov031_02290cc8;
-extern signed char data_ov031_0224912e[][4][4];
+extern signed char gSetupMethodNextItems_ov031_0224912e[][4][4];
 
 extern "C" int HasWifiSetupStartFlag_ov031_02227570(unsigned int);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
@@ -13,7 +13,7 @@ extern "C" void ShowCornerCursor_ov031_022237dc(unsigned short, unsigned short, 
 // USA: func_ov031_022338b4
 extern "C" ARM void func_ov031_022338b4(int arg0) {
     signed char var0 = gSetupMethodPage_ov031_02290cc8.unknown_1_;
-    signed char var1 = data_ov031_0224912e[HasWifiSetupStartFlag_ov031_02227570(1)][var0][arg0];
+    signed char var1 = gSetupMethodNextItems_ov031_0224912e[HasWifiSetupStartFlag_ov031_02227570(1)][var0][arg0];
     if (var1 == -1) return;
     if (var1 == 0) {
         gSetupMethodPage_ov031_02290cc8.unknown_0_ = var0;

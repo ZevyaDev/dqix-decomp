@@ -71,13 +71,13 @@ extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char* window, short char
 extern "C" void func_02021410(struct Struct_02021410* arg0, int arg1, int arg2);
 extern "C" void SetSubScreenFadeInHeld_020213fc(struct Struct_020213fc* subScreenDisplay, int isHeld);
 
-extern struct Struct_ov004_02170138 data_ov004_02170138;
+extern struct Struct_ov004_02170138 gFyggFlagIndices_ov004_02170138;
 
 // USA: ShowStorySoFar_ov004_0216aaec
 extern "C" ARM int ShowStorySoFar_ov004_0216aaec(void* menu) {
     GameState* gameState = GameState::GetInstance();
     struct Struct_ov004_0216aaec* flagManager = (struct Struct_ov004_0216aaec*)func_0205ec34();
-    struct Struct_ov004_02170138 fyggFlagIndices = data_ov004_02170138;
+    struct Struct_ov004_02170138 fyggFlagIndices = gFyggFlagIndices_ov004_02170138;
     unsigned char fyggCount = 0;
     int i;
     for (i = 0; i < 7; i++) {

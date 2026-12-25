@@ -89,5 +89,5 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
             }
         }
     }
-    func_0201310c(var0->unknown_44_);
+    UpdateNodeTreeTransforms_0201310c(var0->unknown_44_);
 }

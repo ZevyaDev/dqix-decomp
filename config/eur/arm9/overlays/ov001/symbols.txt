@@ -495,7 +495,7 @@ func_ov001_02163f60 kind:function(arm,size=0xa4) addr:0x02163f60
 func_ov001_02164004 kind:function(arm,size=0x7c) addr:0x02164004
 func_ov001_02164080 kind:function(arm,size=0x34) addr:0x02164080
 func_ov001_021640b4 kind:function(arm,size=0x60) addr:0x021640b4
-func_ov001_02164114 kind:function(arm,size=0x80) addr:0x02164114
+SetEventScriptNatives_ov001_02164114 kind:function(arm,size=0x80) addr:0x02164114
 func_ov001_02164194 kind:function(arm,size=0x4c) addr:0x02164194
 func_ov001_021641e0 kind:function(arm,size=0x34) addr:0x021641e0
 func_ov001_02164214 kind:function(arm,size=0x34) addr:0x02164214
@@ -542,7 +542,7 @@ gTimeOfDayDurations_ov001_02164d14 kind:data(any) addr:0x02164d14
 gTimeOfDayStartTimes_ov001_02164d24 kind:data(any) addr:0x02164d24
 gTimeOfDayStartTimes_ov001_02164d34 kind:data(any) addr:0x02164d34
 gPartyMemberPartObjectIndices_ov001_02164d44 kind:data(any) addr:0x02164d44
-data_ov001_02164d6c kind:data(any) addr:0x02164d6c
+gEventScriptOpcodes_ov001_02164d6c kind:data(any) addr:0x02164d6c
 gPCModelPathPrefix_ov001_021656f4 kind:data(any) addr:0x021656f4
 data_ov001_021656fd kind:data(any) addr:0x021656fd
 gCharacterFolderPrefix_ov001_02165706 kind:data(any) addr:0x02165706

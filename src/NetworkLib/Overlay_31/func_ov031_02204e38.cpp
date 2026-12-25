@@ -31,7 +31,7 @@ struct Struct_ov031_022496c4 {
 	unsigned short unknown_4_;
 	char unknown_6_[0x12];
 };
-extern Struct_ov031_022496c4 data_ov031_022496c4;
+extern Struct_ov031_022496c4 gConnectionSocketSettings_ov031_022496c4;
 extern int gLocalIPAddress_ov031_0224c9d0;
 
 struct Struct_ov031_02204e38_2 {
@@ -90,8 +90,8 @@ extern "C" ARM void func_ov031_02204e38(void) {
 
 	var3 = var1->unknown_30_ != 0 ? var1->unknown_30_ : 0x240;
 	var4 = var1->unknown_34_ != 0 ? var1->unknown_34_ : 0x10c0;
-	data_ov031_022496c4.unknown_2_ = var4;
-	data_ov031_022496c4.unknown_4_ = var4 / 2;
+	gConnectionSocketSettings_ov031_022496c4.unknown_2_ = var4;
+	gConnectionSocketSettings_ov031_022496c4.unknown_4_ = var4 / 2;
 	var0->unknown_24_ = var3 - 0x28;
 	gLocalIPAddress_ov031_0224c9d0 = 0;
 

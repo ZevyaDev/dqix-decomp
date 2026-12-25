@@ -7,7 +7,7 @@ extern "C" int GetPartyMemberHPLevel_02027bd0(int memberIndex);
 extern "C" int LoadToSubObjStandardPalette(int arg0, int arg1, unsigned int arg2);
 
 extern unsigned char gPartyHPLevelColorIndices_020e703e[];
-extern unsigned short data_020e7044[] __attribute__((aligned(4)));
+extern unsigned short gPartyHPLevelColors_020e7044[] __attribute__((aligned(4)));
 
 struct Struct_020fdc4c_8 {
     unsigned short unknown_0_;
@@ -46,7 +46,7 @@ extern "C" ARM void func_020276dc(Struct_020276dc* arg0) {
         arg0->unknown_0_ &= ~(3 << var4);
         arg0->unknown_0_ |= var6 << var4;
         {
-            const unsigned short* var8 = data_020e7044;
+            const unsigned short* var8 = gPartyHPLevelColors_020e7044;
             unsigned short* var9 = var2;
             var7 = 4;
             do { *var9++ = *var8++; } while (--var7);

@@ -17,7 +17,7 @@ extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int SetVocationLevel_020897b4(int memberIndex, int level, int vocation, int isSentToOtherConsoles, int isFullRestore, int levelFileData, int levelFileSize, int spellTableFileData, int spellTableFileSize);
 extern "C" int QueuePartyMemberModelLoad_ov017_0218f5a4(char* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
-extern char* data_020ee9cc[];
+extern char* gInitialVocationLevelFilePaths_020ee9cc[];
 extern char gVocationLevelDataPathFormat_020f2cbc;
 
 struct VocationLevelTask_020e3b8c_2 {
@@ -56,7 +56,7 @@ extern "C" ARM void UpdateVocationLevelTask_020e3c94(VocationLevelTask_020e3b8c_
         sprintf(levelDataPath, &gVocationLevelDataPathFormat_020f2cbc, task->vocation_c_);
         const char* filePaths[2];
         filePaths[0] = levelDataPath;
-        filePaths[1] = data_020ee9cc[1];
+        filePaths[1] = gInitialVocationLevelFilePaths_020ee9cc[1];
         for (int i = 0; i < 2; i++) {
             task->loadTaskIds_14_[i] = backgroundLoader->QueueLoadFile(filePaths[i], 0);
         }

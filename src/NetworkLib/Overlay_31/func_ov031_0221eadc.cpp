@@ -25,11 +25,11 @@ struct Struct_ov031_0224f4e0_2;
 
 #define DEBUG_PRINTF(...) ((void)0)
 
-extern Struct_ov031_0224f5c0 data_ov031_0224f5c0;
+extern Struct_ov031_0224f5c0 gAOSSAccessPointKeySettings_ov031_0224f5c0;
 extern Struct_ov031_0224f4e0_2 gAOSSWirelessEvents_ov031_0224f4e0;
-extern Struct_ov031_0224f500 data_ov031_0224f500 __attribute__((aligned(32)));
+extern Struct_ov031_0224f500 gAOSSAccessPointDescription_ov031_0224f500 __attribute__((aligned(32)));
 namespace DuplicatePool {
-    extern "C" Struct_ov031_0224f500 data_ov031_0224f500;
+    extern "C" Struct_ov031_0224f500 gAOSSAccessPointDescription_ov031_0224f500;
 }
 extern "C" ARM void func_ov031_0220eadc(void);
 extern "C" int func_ov031_0221f02c(int, unsigned char*, int, unsigned int);
@@ -58,18 +58,18 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
         var4 = 0xc0000;
     }
     var4 |= 0x30000;
-    VectorizedMemset(&data_ov031_0224f5c0, 0, sizeof(Struct_ov031_0224f5c0));
+    VectorizedMemset(&gAOSSAccessPointKeySettings_ov031_0224f5c0, 0, sizeof(Struct_ov031_0224f5c0));
     if (arg0->unknown_28_ == 5) {
-        data_ov031_0224f5c0.unknown_0_ = 1;
+        gAOSSAccessPointKeySettings_ov031_0224f5c0.unknown_0_ = 1;
     } else if (arg0->unknown_28_ == 13) {
-        data_ov031_0224f5c0.unknown_0_ = 2;
+        gAOSSAccessPointKeySettings_ov031_0224f5c0.unknown_0_ = 2;
     } else if (arg0->unknown_28_ == 16) {
-        data_ov031_0224f5c0.unknown_0_ = 3;
+        gAOSSAccessPointKeySettings_ov031_0224f5c0.unknown_0_ = 3;
     } else {
         return -1;
     }
-    data_ov031_0224f5c0.unknown_1_ = var3;
-    VectorizedInvertedMemcpy(arg0->unknown_2c_, (unsigned char*)&data_ov031_0224f5c0 + (var3 * 0x14 + 2), arg0->unknown_28_);
+    gAOSSAccessPointKeySettings_ov031_0224f5c0.unknown_1_ = var3;
+    VectorizedInvertedMemcpy(arg0->unknown_2c_, (unsigned char*)&gAOSSAccessPointKeySettings_ov031_0224f5c0 + (var3 * 0x14 + 2), arg0->unknown_28_);
     func_ov031_0220eadc();
     if (!func_ov031_0221f02c(0, arg0->unknown_4_, arg0->unknown_0_, 0x30bffe)) goto done;
     var5 = 0;
@@ -87,14 +87,14 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
         case 5:
             if (!var2) {
                 CancelAlarm(&var8);
-                if (func_ov031_0221efe8(&data_ov031_0224f500, 1) != 1) {
+                if (func_ov031_0221efe8(&gAOSSAccessPointDescription_ov031_0224f500, 1) != 1) {
                     var0 = 0;
                     break;
                 }
-                func_ov031_0221e774(arg0, &data_ov031_0224f500);
-                for (var6 = 0; var6 < DuplicatePool::data_ov031_0224f500.unknown_a_; var6++) {
+                func_ov031_0221e774(arg0, &gAOSSAccessPointDescription_ov031_0224f500);
+                for (var6 = 0; var6 < DuplicatePool::gAOSSAccessPointDescription_ov031_0224f500.unknown_a_; var6++) {
                 }
-                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, var4)) {
+                if (!func_ov031_0221f1e8(&gAOSSAccessPointDescription_ov031_0224f500, &gAOSSAccessPointKeySettings_ov031_0224f5c0, var4)) {
                     var0 = 0;
                     break;
                 }
@@ -102,8 +102,8 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
             }
             break;
         case 10:
-            func_ov031_0221e774(arg0, &data_ov031_0224f500);
-            if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, var4)) var0 = 0;
+            func_ov031_0221e774(arg0, &gAOSSAccessPointDescription_ov031_0224f500);
+            if (!func_ov031_0221f1e8(&gAOSSAccessPointDescription_ov031_0224f500, &gAOSSAccessPointKeySettings_ov031_0224f5c0, var4)) var0 = 0;
             break;
         case 12:
             var0 = 0;
@@ -111,7 +111,7 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
             break;
         case 13:
             if (++var5 < 3) {
-                if (!func_ov031_0221f1e8(&data_ov031_0224f500, &data_ov031_0224f5c0, var4)) var0 = 0;
+                if (!func_ov031_0221f1e8(&gAOSSAccessPointDescription_ov031_0224f500, &gAOSSAccessPointKeySettings_ov031_0224f5c0, var4)) var0 = 0;
             } else {
                 var0 = 0;
             }
@@ -130,6 +130,6 @@ extern "C" THUMB int func_ov031_0221eadc(Struct_ov031_0221eadc* arg0, void* arg1
     CancelAlarm(&var8);
     while (DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var7, 0) == 1) {}
 done:
-    func_ov031_0221e798(arg1, &data_ov031_0224f500, var1 == 0);
+    func_ov031_0221e798(arg1, &gAOSSAccessPointDescription_ov031_0224f500, var1 == 0);
     return var1;
 }

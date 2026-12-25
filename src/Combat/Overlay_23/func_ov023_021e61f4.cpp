@@ -4,7 +4,7 @@
 extern "C" int CalculateAge_02098f20(int birthYear, int birthMonth, int birthDay);
 
 struct Struct_ov023_021fd72c { int unknown_0_[12]; };
-extern struct Struct_ov023_021fd72c data_ov023_021fd72c;
+extern struct Struct_ov023_021fd72c gMonthDayCounts_ov023_021fd72c;
 
 // USA: func_ov023_021e61f4
 extern "C" ARM void func_ov023_021e61f4(void* arg0) {
@@ -13,7 +13,7 @@ extern "C" ARM void func_ov023_021e61f4(void* arg0) {
 #else
  enum {Enum_ov023_021e61f4_5035=0x13ab, Enum_ov023_021e61f4_5116=0x13fc, Enum_ov023_021e61f4_5118=0x13fe, Enum_ov023_021e61f4_5119=0x13ff};
 #endif
-    struct Struct_ov023_021fd72c var0 = data_ov023_021fd72c;
+    struct Struct_ov023_021fd72c var0 = gMonthDayCounts_ov023_021fd72c;
     char* var1 = (char*)arg0;
     *(unsigned char*)(var1 + Enum_ov023_021e61f4_5035) = 0;
 
