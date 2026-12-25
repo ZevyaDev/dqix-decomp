@@ -17,8 +17,8 @@ struct Struct_ov016_0219d1c0_5 {
 extern struct Struct_ov016_0219d1c0_5 gMovieDecoderTCMAllocator_ov016_0219d1c0;
 extern unsigned char data_ov016_0219cbe0[1];
 
-// USA: func_ov016_0218fdc0
-extern "C" ARM void* func_ov016_0218fdc0(void) {
+// USA: GetMovieColorClampTable_ov016_0218fdc0
+extern "C" ARM void* GetMovieColorClampTable_ov016_0218fdc0(void) {
     if (gMovieDecoderTCMAllocator_ov016_0219d1c0.pClampTable_0_ != NULL)
         goto done;
     if (gMovieDecoderTCMAllocator_ov016_0219d1c0.freeDTCMSize_c_ < 0x300)

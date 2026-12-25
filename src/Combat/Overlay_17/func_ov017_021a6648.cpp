@@ -52,7 +52,7 @@ extern "C" TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void RemoveFromQueue_02046a8c(Queue_02038598_5*, void*);
-extern "C" void func_ov017_021a6b30(Struct_ov017_021a6648_2*);
+extern "C" void ReleaseArrivalEffectResources_ov017_021a6b30(Struct_ov017_021a6648_2*);
 extern const char* gArrivalEffectPaths_ov017_021d771c[3];
 extern AllocatorUnion gMainHeap_02114e20;
 extern unsigned char gArrivalEffectTimings_ov017_021d6aa8[9];
@@ -154,7 +154,7 @@ extern "C" ARM void UpdateArrivalEffectTask_ov017_021a6648(Struct_ov017_021a6648
             ClearFlags00(gameResources, 0x800);
         }
         if (!task->unknown_b_ && IsTypeInQueue_02046b60(queue, 0x40)) RemoveFromQueue_02046a8c(queue, gameResources->unknown_ptr_array_3afc[0x27]);
-        func_ov017_021a6b30(task);
+        ReleaseArrivalEffectResources_ov017_021a6b30(task);
         task->isFinished_1_ = 1;
     }
 }

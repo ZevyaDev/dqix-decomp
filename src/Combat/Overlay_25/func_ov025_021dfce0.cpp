@@ -25,7 +25,7 @@ extern "C" int func_02049468(unsigned char*);
 extern "C" int func_0204948c(unsigned char*);
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
-extern "C" void func_0204947c(unsigned char*, unsigned char);
+extern "C" void SetCombatantFallbackTarget_0204947c(unsigned char*, unsigned char);
 extern "C" int func_ov000_02162864(void*, int);
 extern "C" int func_ov000_02162908(void*, int, int*);
 extern "C" int CollectCombatantEntries_ov025_021e1048(void*, Struct_ov025_021dfce0*);
@@ -48,8 +48,8 @@ extern "C" ARM void func_ov025_021dfce0(Struct_ov023_021edc08* arg0) {
         }
         if (func_0204948c((unsigned char*)var4) != 0xff) {
             GameObject* var6 = var0->GetCombatantByIndex(func_0204948c((unsigned char*)var4));
-            if (!var6) func_0204947c((unsigned char*)var4, 0xff);
-            else if (!IsCombatantOnBattlefield_02049ee8((unsigned char*)var6)) func_0204947c((unsigned char*)var4, 0xff);
+            if (!var6) SetCombatantFallbackTarget_0204947c((unsigned char*)var4, 0xff);
+            else if (!IsCombatantOnBattlefield_02049ee8((unsigned char*)var6)) SetCombatantFallbackTarget_0204947c((unsigned char*)var4, 0xff);
         }
     }
     for (int var7 = 0; var7 < var2; var7++) {
@@ -83,6 +83,6 @@ extern "C" ARM void func_ov025_021dfce0(Struct_ov023_021edc08* arg0) {
                 var12 = var18;
             }
         }
-        func_0204947c((unsigned char*)var8, var9);
+        SetCombatantFallbackTarget_0204947c((unsigned char*)var8, var9);
     }
 }

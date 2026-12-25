@@ -19,7 +19,7 @@ extern "C" ARM void* GetBGVRAMManager_0203b628(void);
 extern "C" void FadeOutSubScreen_02021428(void* subScreenDisplay, int duration);
 extern "C" void SetUpSubScreenBackgrounds_020209d0(void* subScreenDisplay);
 extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
-extern "C" void func_0203bd78(char* arg0);
+extern "C" void ResetOAMManagerSpriteText_0203bd78(char* oamManager);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 
 extern "C" int AppendBGCharacterData_0203b784(int* bgVRAMManager, int isSubScreen, int bgIndex, int characterData, unsigned int size, unsigned int tileCount);
@@ -121,7 +121,7 @@ extern "C" ARM void LoadWorldMapDisplay_020227dc(Struct_02020554* subScreenDispl
     SetUpSubScreenBackgrounds_020209d0(subScreenDisplay);
     ResetBGVRAMManager_0203b66c((char*)bgVRAMManager);
     allocator->Reset();
-    func_0203bd78(oamManager);
+    ResetOAMManagerSpriteText_0203bd78(oamManager);
     ResetOAMManager_0203bd24(oamManager);
 
     char blankTile[0x20];

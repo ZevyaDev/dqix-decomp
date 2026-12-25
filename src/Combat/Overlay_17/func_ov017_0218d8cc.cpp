@@ -8,7 +8,7 @@
 #define func_020100bc func_0200ff18
 #endif
 
-extern "C" void func_020968a4(unsigned char* arg0, int* arg1);
+extern "C" void GetArrowSpritesDirection_020968a4(unsigned char* arrowSprites, int* outDirection);
 
 struct Struct_ov017_0218d8cc {
     int unknown_0_;
@@ -81,7 +81,7 @@ extern "C" ARM void UpdateInputDirection_ov017_0218d8cc(Struct_ov017_0218d8cc_3*
     }
 
     if (gameResources->pArrowSprites_4328_->isTouchActive_224_) {
-        func_020968a4((unsigned char*)gameResources->pArrowSprites_4328_, &gameResources->inputDirection_4438_.x);
+        GetArrowSpritesDirection_020968a4((unsigned char*)gameResources->pArrowSprites_4328_, &gameResources->inputDirection_4438_.x);
     }
     Vector3fix_Normalize(&gameResources->inputDirection_4438_, &gameResources->inputDirection_4438_);
 }

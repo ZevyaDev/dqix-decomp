@@ -21,27 +21,27 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-// USA: func_ov023_021e8e34
-extern "C" ARM void func_ov023_021e8e34(void* arg0) {
-    if (*(int*)((char*)arg0 + 0x5f4) == 0) return;
-    char* var0 = *(char**)((char*)arg0 + 0x5d8);
-    GameState* var1 = GameState::GetInstance();
-    void* var2 = func_0202ae18();
-    int var3 = 0;
-    if (!IsLocalWirelessOn_0202b7d8((int*)var2)) {
-        GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var1, 0);
-        if (var4) var3 = func_02053c6c((unsigned char*)var4);
+// USA: AppendCenteredPlayerInfoName_ov023_021e8e34
+extern "C" ARM void AppendCenteredPlayerInfoName_ov023_021e8e34(void* playerInfoPanel) {
+    if (*(int*)((char*)playerInfoPanel + 0x5f4) == 0) return;
+    char* text = *(char**)((char*)playerInfoPanel + 0x5d8);
+    GameState* gameState = GameState::GetInstance();
+    void* localWireless = func_0202ae18();
+    int partyMemberData = 0;
+    if (!IsLocalWirelessOn_0202b7d8((int*)localWireless)) {
+        GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
+        if (partyMember) partyMemberData = func_02053c6c((unsigned char*)partyMember);
     } else {
-        int var5 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var2);
-        GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(var1, var5);
-        if (var6) var3 = func_02053c6c((unsigned char*)var6);
+        int protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)localWireless);
+        GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, protagonistObjectIndex);
+        if (partyMember) partyMemberData = func_02053c6c((unsigned char*)partyMember);
     }
-    if (var3 == 0) return;
-    char* var7 = (char*)var3 + 0x3c;
-    int var8 = strlen(var7);
-    int var9 = var8 * 5 + 6;
-    int var10 = (var9 / 8 + 1) * 8 - var8 * 5;
-    var10 = var10 / 2;
-    AppendXPositionTag_02041a28(var0, var10);
-    AppendText_02042058(var0, var7);
+    if (partyMemberData == 0) return;
+    char* name = (char*)partyMemberData + 0x3c;
+    int nameLength = strlen(name);
+    int paddedNameWidth = nameLength * 5 + 6;
+    int x = (paddedNameWidth / 8 + 1) * 8 - nameLength * 5;
+    x = x / 2;
+    AppendXPositionTag_02041a28(text, x);
+    AppendText_02042058(text, name);
 }

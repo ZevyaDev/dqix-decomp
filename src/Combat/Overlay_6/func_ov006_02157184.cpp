@@ -18,13 +18,13 @@ struct Struct_ov006_021571cc {
 
 struct Struct_ov006_02157184 {
     unsigned char unknown_0_[Enum_ov006_02157184_2786];
-    unsigned short unknown_ae2_;
-    Struct_ov006_021571cc unknown_ae4_;
+    unsigned short flags_ae2_;
+    Struct_ov006_021571cc itemInfoPanel_ae4_;
 };
 
-// USA: func_ov006_02157184
-extern "C" ARM void func_ov006_02157184(struct Struct_ov006_02157184* arg0) {
-    arg0->unknown_ae2_ &= ~0x40;
-    SetItemInfoPanelShown_ov023_021dcd90(&arg0->unknown_ae4_, 0);
-    CancelItemInfoLoads_ov006_02155508(arg0);
+// USA: HideKrakPotItemInfoPanel_ov006_02157184
+extern "C" ARM void HideKrakPotItemInfoPanel_ov006_02157184(struct Struct_ov006_02157184* krakPotMainScreen) {
+    krakPotMainScreen->flags_ae2_ &= ~0x40;
+    SetItemInfoPanelShown_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 0);
+    CancelItemInfoLoads_ov006_02155508(krakPotMainScreen);
 }

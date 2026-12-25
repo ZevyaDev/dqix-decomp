@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_020968a4
-extern "C" ARM void func_020968a4(unsigned char* arg0, int* arg1) {
-    arg1[0] = *(short*)(arg0 + 0x228);
-    arg1[1] = *(short*)(arg0 + 0x22a);
-    arg1[2] = *(short*)(arg0 + 0x22c);
+// USA: GetArrowSpritesDirection_020968a4
+extern "C" ARM void GetArrowSpritesDirection_020968a4(unsigned char* arrowSprites, int* outDirection) {
+    outDirection[0] = *(short*)(arrowSprites + 0x228);
+    outDirection[1] = *(short*)(arrowSprites + 0x22a);
+    outDirection[2] = *(short*)(arrowSprites + 0x22c);
 }

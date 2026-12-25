@@ -3,12 +3,12 @@
 
 struct Struct_0204027c_3 {
     char unknown_0_[0x38];
-    int unknown_38_;
+    int useCount_38_;
 };
 
 struct Struct_0204027c {
     unsigned int slotCount_0_;
-    unsigned char unknown_4_;
+    unsigned char loadCount_4_;
     unsigned char unknown_5_;
     unsigned char unknown_6_;
     unsigned char unknown_7_;
@@ -20,39 +20,39 @@ extern "C" int FindNPCSpriteSlotByName_02040404(struct NPCSpriteCache_0204027c_2
 extern "C" void LoadNPCSpriteData_0203fce0(void* spriteData, char* spriteName, int allocator);
 extern "C" void func_0203fd5c(void* arg0, void* arg1, int arg2, void* arg3);
 
-// USA: func_0204027c
-extern "C" ARM int func_0204027c(struct Struct_0204027c* arg0, const char* arg1, int arg2, void* arg3) {
-    int var0;
-    unsigned int var1;
+// USA: AcquireNPCSpriteSlot_0204027c
+extern "C" ARM int AcquireNPCSpriteSlot_0204027c(struct Struct_0204027c* spriteCache, const char* name, int allocator, void* fileData) {
+    int slotIndex;
+    unsigned int i;
     unsigned char var2;
-    if (arg0->pSlots_8_ == NULL) {
+    if (spriteCache->pSlots_8_ == NULL) {
         return -1;
     }
-    var2 = arg0->unknown_5_;
-    var0 = -1;
+    var2 = spriteCache->unknown_5_;
+    slotIndex = -1;
     if (var2 == 0) {
-        var0 = FindNPCSpriteSlotByName_02040404((struct NPCSpriteCache_0204027c_2*)arg0, arg1);
+        slotIndex = FindNPCSpriteSlotByName_02040404((struct NPCSpriteCache_0204027c_2*)spriteCache, name);
     }
-    if (var0 > -1) {
-        arg0->pSlots_8_[var0].unknown_38_++;
-        return var0;
+    if (slotIndex > -1) {
+        spriteCache->pSlots_8_[slotIndex].useCount_38_++;
+        return slotIndex;
     }
-    for (var1 = 0; var1 < arg0->slotCount_0_; var1++) {
-        if (arg0->pSlots_8_[var1].unknown_38_ < 0) {
-            var0 = var1;
+    for (i = 0; i < spriteCache->slotCount_0_; i++) {
+        if (spriteCache->pSlots_8_[i].useCount_38_ < 0) {
+            slotIndex = i;
             break;
         }
     }
-    if (var0 < 0) {
+    if (slotIndex < 0) {
         return -1;
     }
-    if (arg3 != NULL) {
-        func_0203fd5c((char*)&arg0->pSlots_8_[var0] + 0x10, (void*)arg1, arg2, arg3);
+    if (fileData != NULL) {
+        func_0203fd5c((char*)&spriteCache->pSlots_8_[slotIndex] + 0x10, (void*)name, allocator, fileData);
     } else {
-        LoadNPCSpriteData_0203fce0((char*)&arg0->pSlots_8_[var0] + 0x10, (char*)arg1, arg2);
+        LoadNPCSpriteData_0203fce0((char*)&spriteCache->pSlots_8_[slotIndex] + 0x10, (char*)name, allocator);
     }
-    arg0->pSlots_8_[var0].unknown_38_ = 0;
-    strcpy((char*)&arg0->pSlots_8_[var0], arg1);
-    arg0->unknown_4_++;
-    return var0;
+    spriteCache->pSlots_8_[slotIndex].useCount_38_ = 0;
+    strcpy((char*)&spriteCache->pSlots_8_[slotIndex], name);
+    spriteCache->loadCount_4_++;
+    return slotIndex;
 }

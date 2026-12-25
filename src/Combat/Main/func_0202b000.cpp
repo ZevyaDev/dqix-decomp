@@ -19,7 +19,7 @@ extern "C" void SaveAndDisableVCounterInterrupt_020d8654();
 extern "C" int GetNextClockSeededSequenceNumber_020d4dd4();
 extern "C" int func_0202d9e0();
 extern "C" int SetWirelessNotificationCallback_020d472c(void*);
-extern "C" void func_0202d688(int);
+extern "C" void SetWirelessScanGameId_0202d688(int);
 extern "C" int WaitForLocalWirelessLinkIdle_0202b1f4(LocalWireless_0202b000_2*, int);
 extern "C" void ResetLocalWirelessLink_0202dd28();
 extern "C" int func_020d5974(void*, int, int);
@@ -38,7 +38,7 @@ extern "C" ARM unsigned char StartLocalWireless_0202b000(LocalWireless_0202b000_
         SleepCurrentContext(1);
     }
     SetWirelessNotificationCallback_020d472c((void*)func_0202ae30);
-    func_0202d688(0x785);
+    SetWirelessScanGameId_0202d688(0x785);
     wireless->state_0_ = 1;
     int status = WaitForLocalWirelessLinkIdle_0202b1f4(wireless, 1);
     if (status) {

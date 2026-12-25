@@ -73,10 +73,10 @@ extern "C" void func_ov025_021dc0d8(void*);
 extern "C" void* func_02048ab4(void*, int);
 extern "C" void* func_ov025_021dfa9c(Struct_ov025_021dbe10_4*, char*);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
-extern "C" void* func_ov000_02169a58(void*, int);
+extern "C" void* FindBACTEntryById_ov000_02169a58(void*, int);
 extern "C" void ResetBACTResources_ov025_021e88d8(void*);
-extern "C" void func_ov025_021e8a40(char*, int, int);
-extern "C" void func_ov025_021e8a4c(char*, int);
+extern "C" void SetBACTBaseAllocatorAndTextureArena_ov025_021e8a40(char*, int, int);
+extern "C" void SetBACTBattle_ov025_021e8a4c(char*, int);
 extern "C" void StartBACTEntry_ov025_021e8d20(char*, void*);
 extern "C" void StageBattleAction_ov025_021db8d8(Struct_ov025_021dbe10_4*);
 extern "C" Struct_ov025_021dbe10_3* FindActionData_02079e2c(char*, int);
@@ -126,11 +126,11 @@ extern "C" ARM void StartBattleActionPlayback_ov025_021dbe10(Struct_ov025_021dbe
         void* secondHitEntry = func_ov025_021dfa9c(battleScene, battleScene->pBattle_29c_);
         if (secondHitEntry) bactEntry = secondHitEntry;
         if (GetUnwinnableBattleKind_ov000_0215fc60(battle) && actor->combatantIndex_20_ == 0)
-            bactEntry = func_ov000_02169a58(battleScene->pFirstBACTEntry_5724_, 0xdd);
+            bactEntry = FindBACTEntryById_ov000_02169a58(battleScene->pFirstBACTEntry_5724_, 0xdd);
         if (bactEntry) {
             ResetBACTResources_ov025_021e88d8(battleScene->bactResources_2a8_);
-            func_ov025_021e8a40(battleScene->bactResources_2a8_, (int)&battleScene->workAllocator_30_, (int)battleScene->textureArena_14c_);
-            func_ov025_021e8a4c(battleScene->bactResources_2a8_, (int)battleScene->pBattle_29c_);
+            SetBACTBaseAllocatorAndTextureArena_ov025_021e8a40(battleScene->bactResources_2a8_, (int)&battleScene->workAllocator_30_, (int)battleScene->textureArena_14c_);
+            SetBACTBattle_ov025_021e8a4c(battleScene->bactResources_2a8_, (int)battleScene->pBattle_29c_);
             StartBACTEntry_ov025_021e8d20(battleScene->bactResources_2a8_, bactEntry);
             StageBattleAction_ov025_021db8d8(battleScene);
         } else {

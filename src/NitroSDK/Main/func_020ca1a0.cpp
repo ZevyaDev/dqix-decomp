@@ -12,23 +12,23 @@ struct Struct_02111684_2 {
 };
 extern struct Struct_02111684_2 gGeometryFifoDMATransfer_02111684;
 
-// USA: func_020ca1a0
-extern "C" ARM void func_020ca1a0(void) {
-    unsigned int var0;
-    unsigned int var1;
+// USA: TransferNextGeometryFifoChunk_020ca1a0
+extern "C" ARM void TransferNextGeometryFifoChunk_020ca1a0(void) {
+    unsigned int sourceAddr;
+    unsigned int chunkLength;
     if (gGeometryFifoDMATransfer_02111684.remainingLength_c_ == 0) return;
-    var1 = gGeometryFifoDMATransfer_02111684.remainingLength_c_;
-    if (var1 >= 0x1d8) var1 = 0x1d8;
-    var0 = gGeometryFifoDMATransfer_02111684.sourceAddr_8_;
-    unsigned int var2 = *(unsigned int*)&gGeometryFifoDMATransfer_02111684.remainingLength_c_ - var1;
-    gGeometryFifoDMATransfer_02111684.remainingLength_c_ = var2;
-    gGeometryFifoDMATransfer_02111684.sourceAddr_8_ = var0 + var1;
-    if (var2 == 0) {
+    chunkLength = gGeometryFifoDMATransfer_02111684.remainingLength_c_;
+    if (chunkLength >= 0x1d8) chunkLength = 0x1d8;
+    sourceAddr = gGeometryFifoDMATransfer_02111684.sourceAddr_8_;
+    unsigned int remainingLength = *(unsigned int*)&gGeometryFifoDMATransfer_02111684.remainingLength_c_ - chunkLength;
+    gGeometryFifoDMATransfer_02111684.remainingLength_c_ = remainingLength;
+    gGeometryFifoDMATransfer_02111684.sourceAddr_8_ = sourceAddr + chunkLength;
+    if (remainingLength == 0) {
         SetDMACompletionCallback(gGeometryFifoDMATransfer_02111684.dmaChannel_4_, (DMACompletionCallback)func_020ca24c, 0);
-        ConfigureDMATransferAtomic(gGeometryFifoDMATransfer_02111684.dmaChannel_4_, var0, 0x04000400, 0xc4400000 | (var1 >> 2));
+        ConfigureDMATransferAtomic(gGeometryFifoDMATransfer_02111684.dmaChannel_4_, sourceAddr, 0x04000400, 0xc4400000 | (chunkLength >> 2));
         AcknowledgeSpecificInterrupts(0x200000);
     } else {
-        ConfigureDMATransferAtomic(gGeometryFifoDMATransfer_02111684.dmaChannel_4_, var0, 0x04000400, 0x84400000 | (var1 >> 2));
+        ConfigureDMATransferAtomic(gGeometryFifoDMATransfer_02111684.dmaChannel_4_, sourceAddr, 0x04000400, 0x84400000 | (chunkLength >> 2));
         AcknowledgeSpecificInterrupts(0x200000);
     }
 }

@@ -21,7 +21,7 @@ struct Struct_02040910 {
 };
 
 extern "C" void DrawPartyMember_ov017_0218eafc(int gameResources, int memberIndex);
-extern "C" int func_0203cd64(char* arg0, int arg1);
+extern "C" int UpdateNPCSpriteDirectionAndDraw_0203cd64(char* sprite, int camera);
 
 // USA: DrawNPC_02040910
 extern "C" ARM int DrawNPC_02040910(struct Struct_0203de84_4* npc, int camera) {
@@ -29,7 +29,7 @@ extern "C" ARM int DrawNPC_02040910(struct Struct_0203de84_4* npc, int camera) {
         ((Object3D*)npc->pHalo_10_)->Draw(1);
     }
     if (npc->pSprite_14_) {
-        return func_0203cd64((char*)npc->pSprite_14_, camera);
+        return UpdateNPCSpriteDirectionAndDraw_0203cd64((char*)npc->pSprite_14_, camera);
     }
     if (npc->pModelObject_18_) {
         struct Struct_02040910* modelObject = (struct Struct_02040910*)npc->pModelObject_18_;

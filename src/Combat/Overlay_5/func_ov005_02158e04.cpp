@@ -6,9 +6,6 @@
 #define LOW_REGION(j, u) (u)
 #endif
 
-#if defined(jpn)
-#define func_ov005_02158e04 func_ov005_0215a36c
-#endif
 
 struct Struct_ov005_02158e04 {
     char unknown_0_[0xc5];
@@ -40,28 +37,28 @@ extern "C" void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02153954*
 extern "C" void CloseEquipMenuItemCommand_ov005_02159850(Struct_ov005_02153954* equipMenuUI);
 extern "C" void RefreshEquipMenuItemCommandText_ov005_02158ed0(Struct_ov005_02153954* equipMenuUI);
 
-// USA: func_ov005_02158e04
-extern "C" ARM void func_ov005_02158e04(Struct_ov005_02153954* arg0, int arg1) {
-    Struct_ov005_02158e04* var0 = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)arg0->unknown_ee4_);
-    if (var0 != NULL && IsTextWindowReady_0204c7cc((unsigned char*)var0) && !(var0->unknown_c5_ & 2))
-        SetMenuCursorTouchedIndex_0205bc24(arg0->inline_ov005_02158e04() + 4, -1);
-    arg0->cursorChange_3ddd_ = UpdateTextWindowManager_0205d0e0(arg0->unknown_ee4_, arg1);
-    switch (arg0->itemCommandState_3ddf_) {
+// USA: UpdateEquipMenuItemCommand_ov005_02158e04
+extern "C" ARM void UpdateEquipMenuItemCommand_ov005_02158e04(Struct_ov005_02153954* equipMenuUI, int ticks) {
+    Struct_ov005_02158e04* cursorWindow = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)equipMenuUI->unknown_ee4_);
+    if (cursorWindow != NULL && IsTextWindowReady_0204c7cc((unsigned char*)cursorWindow) && !(cursorWindow->unknown_c5_ & 2))
+        SetMenuCursorTouchedIndex_0205bc24(equipMenuUI->inline_ov005_02158e04() + 4, -1);
+    equipMenuUI->cursorChange_3ddd_ = UpdateTextWindowManager_0205d0e0(equipMenuUI->unknown_ee4_, ticks);
+    switch (equipMenuUI->itemCommandState_3ddf_) {
     case 0:
-        UpdateEquipMenuItemCommandSelection_ov005_02158f80(arg0);
+        UpdateEquipMenuItemCommandSelection_ov005_02158f80(equipMenuUI);
         break;
     case 1:
-        func_ov005_0215916c(arg0);
+        func_ov005_0215916c(equipMenuUI);
         break;
     case 2:
-        func_ov005_02159208(arg0);
+        func_ov005_02159208(equipMenuUI);
         break;
     case 3:
-        UpdateEquipMenuItemDiscard_ov005_02159274(arg0);
+        UpdateEquipMenuItemDiscard_ov005_02159274(equipMenuUI);
         break;
     case 4:
-        CloseEquipMenuItemCommand_ov005_02159850(arg0);
+        CloseEquipMenuItemCommand_ov005_02159850(equipMenuUI);
         break;
     }
-    RefreshEquipMenuItemCommandText_ov005_02158ed0(arg0);
+    RefreshEquipMenuItemCommandText_ov005_02158ed0(equipMenuUI);
 }

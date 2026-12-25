@@ -4,7 +4,7 @@
 extern int data_ov014_02189800;
 
 struct Struct_ov014_021844c4;
-extern "C" ARM int func_ov014_02188bd0(struct Struct_ov014_021844c4* arg0);
+extern "C" ARM int ClearMonsterHaunts_ov014_02188bd0(struct Struct_ov014_021844c4* monsterHaunts);
 struct Struct_ov014_021845d4 {
 	int experience_0_;
 	short monsterId_4_;
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov014_021844c4(struct Struct_ov014_021844c4_3* arg0) {
 	arg0->unknown_4_ = 0;
 	arg0->unknown_8_ = 0;
 	ClearMonsterInfoTable_02096fb0(arg0->unknown_c_);
-	func_ov014_02188bd0((struct Struct_ov014_021844c4*)arg0->unknown_1c_);
+	ClearMonsterHaunts_ov014_02188bd0((struct Struct_ov014_021844c4*)arg0->unknown_1c_);
 	arg0->unknown_3c_ = 0;
 	arg0->unknown_40_ = 0;
 	arg0->unknown_44_ = 0;

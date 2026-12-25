@@ -24,7 +24,7 @@ extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e16c8_7*, const 
 extern "C" void func_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char*, Struct_ov025_021e16c8_2*, Struct_ov025_021e16c8_2*, void*, void*);
 extern "C" void func_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
 extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
-extern "C" void func_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
+extern "C" void MarkCombatantCells_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned int func_ov025_021e161c(int, int, unsigned char*, int);
 extern "C" void func_ov025_021e1c20(int, unsigned char*, unsigned char*, int, void*, void*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned char FindNearestCellInList_ov025_021e1480(int, unsigned char*, int);
@@ -101,7 +101,7 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
         }
     } else if (wantedDistance == cellDistances[GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_)]) isInPlace = 1;
     if (isInPlace) {
-        func_ov025_021e13e0(cellMap, combatantEntry);
+        MarkCombatantCells_ov025_021e13e0(cellMap, combatantEntry);
         if (isActor) {
             unsigned int reservedCell = func_ov025_021e161c(GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_), targetCell, cellDistances, wantedDistance);
             if (reservedCell != 255) {

@@ -18,7 +18,7 @@ extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, 
 extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
 extern "C" void OpenChurchGoldWindow_ov003_0215b478(void*);
 extern "C" void OpenChurchMemberListWindow_ov003_0215b8a0(void*);
-extern "C" void func_ov003_0215b5c4(void*);
+extern "C" void OpenChurchServiceMenu_ov003_0215b5c4(void*);
 
 // USA: UpdateChurchGreeting_ov003_02159b20
 extern "C" ARM void UpdateChurchGreeting_ov003_02159b20(void* church) {
@@ -45,7 +45,7 @@ extern "C" ARM void UpdateChurchGreeting_ov003_02159b20(void* church) {
 
     OpenChurchGoldWindow_ov003_0215b478(church);
     OpenChurchMemberListWindow_ov003_0215b8a0(church);
-    func_ov003_0215b5c4(church);
+    OpenChurchServiceMenu_ov003_0215b5c4(church);
 
     SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(churchBytes + 0xf4), 0, 0);
     SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(churchBytes + 0xf4), 1, 0);

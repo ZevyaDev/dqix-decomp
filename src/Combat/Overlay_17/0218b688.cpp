@@ -126,7 +126,7 @@ extern "C" char* func_0205ec34();
 extern "C" char* GetQuestManager_02094d6c();
 extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" void SetGameMode_0200fb94(char*, unsigned char);
-extern "C" void func_0205facc(void* arg0);
+extern "C" void ResetFlagManagerAndTriggers_0205facc(void* flagManager);
 extern "C" void ResetQuestManager_02095518(char*);
 extern "C" void ClearAlchemyRecipeEntries_020ac0dc();
 extern "C" void LoadQuestIdTable_02096524(void* questManager);
@@ -522,7 +522,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     char* questManager = GetQuestManager_02094d6c();
     if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState) == 0) {
         if (GetTitleState_0201201c(gameState) == 5 || GetGameMode_0200fb9c((char*)gameState) == 4) {
-            func_0205facc(flagManager);
+            ResetFlagManagerAndTriggers_0205facc(flagManager);
             ResetQuestManager_02095518((char*)questManager);
             ClearAlchemyRecipeEntries_020ac0dc();
         }

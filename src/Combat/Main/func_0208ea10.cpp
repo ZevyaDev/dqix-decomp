@@ -14,7 +14,7 @@ struct Struct_0208e9f4;
 extern "C" void ResetFieldItemSpotMarkers_0208e9f4(struct Struct_0208e9f4*);
 
 extern "C" void SetFieldItemSpotSetIndex_020120d4(unsigned char* gameState, unsigned char spotSetIndex);
-extern "C" void func_0208ec04(struct Struct_0208e9f4*);
+extern "C" void ClearFieldItemSpotItems_0208ec04(struct Struct_0208e9f4*);
 extern "C" void* GetFieldItemSpots_0208e0a8(void);
 extern "C" int rand(void);
 
@@ -60,7 +60,7 @@ extern "C" ARM void InitFieldItemSpots_0208ea10(void* itemSpotMarkers, int arg1)
         ResetFieldItemSpotMarkers_0208e9f4((struct Struct_0208e9f4*)itemSpotMarkers);
         SetFieldItemSpotSetIndex_020120d4(gameState, rand() % 8);
     } else {
-        func_0208ec04((struct Struct_0208e9f4*)itemSpotMarkers);
+        ClearFieldItemSpotItems_0208ec04((struct Struct_0208e9f4*)itemSpotMarkers);
         return;
     }
 

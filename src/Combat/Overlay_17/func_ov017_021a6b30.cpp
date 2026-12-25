@@ -19,17 +19,17 @@ struct Struct_ov017_021a6b30 {
     SafeAllocator allocator_10_;
 };
 
-// USA: func_ov017_021a6b30
-extern "C" ARM void func_ov017_021a6b30(struct Struct_ov017_021a6b30* arg0) {
-    RemoveEffectResource_02057f00(GetEffectManager_02057924(arg0), 0xc);
+// USA: ReleaseArrivalEffectResources_ov017_021a6b30
+extern "C" ARM void ReleaseArrivalEffectResources_ov017_021a6b30(struct Struct_ov017_021a6b30* task) {
+    RemoveEffectResource_02057f00(GetEffectManager_02057924(task), 0xc);
 
-    void* var0 = arg0->allocator_10_.GetSignedAllocator();
-    if (var0 != NULL) {
-        arg0->allocator_10_.Destroy();
-        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+    void* block = task->allocator_10_.GetSignedAllocator();
+    if (block != NULL) {
+        task->allocator_10_.Destroy();
+        func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
     }
 
-    RestoreTextureImageAllocationState((const unsigned int*)((int*)((char*)arg0 + 0x24)));
-    RestoreTexturePaletteAllocationState((const unsigned int*)((int*)((char*)arg0 + 0x4c)));
+    RestoreTextureImageAllocationState((const unsigned int*)((int*)((char*)task + 0x24)));
+    RestoreTexturePaletteAllocationState((const unsigned int*)((int*)((char*)task + 0x4c)));
     LoadFileTables_020a0c0c();
 }

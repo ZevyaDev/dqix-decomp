@@ -6,9 +6,9 @@ struct Struct_ov025_021e13e0_3 {
 };
 
 struct Struct_ov025_021e13e0 {
-    unsigned short unknown_0_;
+    unsigned short flags_0_;
     char unknown_2_[0x146];
-    Struct_ov025_021e13e0_3* unknown_148_;
+    Struct_ov025_021e13e0_3* pMonsterBattleData_148_;
 };
 
 struct Struct_ov025_021e13e0_2 {
@@ -28,26 +28,26 @@ static inline void inline_ov025_021e13e0(unsigned char* arg0, unsigned int arg1,
     }
 }
 
-// USA: func_ov025_021e13e0
-extern "C" ARM void func_ov025_021e13e0(unsigned char* arg0, Struct_ov025_021e13e0_2* arg1) {
-    if (arg1 == 0 || arg1->pCombatant_8_ == 0) {
+// USA: MarkCombatantCells_ov025_021e13e0
+extern "C" ARM void MarkCombatantCells_ov025_021e13e0(unsigned char* cellMap, Struct_ov025_021e13e0_2* combatantEntry) {
+    if (combatantEntry == 0 || combatantEntry->pCombatant_8_ == 0) {
         return;
     }
-    unsigned int var0 = GetCombatantCell_020493a4((unsigned char*)arg1->pCombatant_8_);
-    if (var0 < 0x51) {
-        inline_ov025_021e13e0(arg0, var0, arg1->cellMark_1_);
+    unsigned int cell = GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_);
+    if (cell < 0x51) {
+        inline_ov025_021e13e0(cellMap, cell, combatantEntry->cellMark_1_);
     }
-    var0 = GetCombatantReservedCell_020493ec((unsigned char*)arg1->pCombatant_8_);
-    if (var0 < 0x51) {
-        inline_ov025_021e13e0(arg0, var0, arg1->cellMark_1_);
+    cell = GetCombatantReservedCell_020493ec((unsigned char*)combatantEntry->pCombatant_8_);
+    if (cell < 0x51) {
+        inline_ov025_021e13e0(cellMap, cell, combatantEntry->cellMark_1_);
     }
-    Struct_ov025_021e13e0* var1 = arg1->pCombatant_8_;
-    if (!(var1->unknown_0_ & 0x400) || var1->unknown_148_ == 0) {
+    Struct_ov025_021e13e0* combatant = combatantEntry->pCombatant_8_;
+    if (!(combatant->flags_0_ & 0x400) || combatant->pMonsterBattleData_148_ == 0) {
         return;
     }
-    unsigned int var2 = (var1->unknown_148_->unknown_10_ << 1) >> 30;
-    if (var2 == 0) {
+    unsigned int ringCount = (combatant->pMonsterBattleData_148_->unknown_10_ << 1) >> 30;
+    if (ringCount == 0) {
         return;
     }
-    MarkSurroundingCells_ov025_021e12f8(arg0, var0, arg1->cellMark_1_, var2, 0, 0);
+    MarkSurroundingCells_ov025_021e12f8(cellMap, cell, combatantEntry->cellMark_1_, ringCount, 0, 0);
 }

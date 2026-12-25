@@ -23,10 +23,10 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 struct Struct_ov003_0215b5c4 {
     char unknown_0_[0x64];
-    char unknown_64_[0x7c - 0x64];
+    char stringList_64_[0x7c - 0x64];
     char* pTextBuffer_7c_;
     char unknown_80_[0xf4 - 0x80];
-    char unknown_f4_[0x194 - 0xf4];
+    char windowManager_f4_[0x194 - 0xf4];
     short windowWidth_194_;
     short windowHeight_196_;
     short windowTileX_198_;
@@ -43,41 +43,41 @@ struct Struct_ov003_0215b5c4 {
     unsigned char serviceCursor_584_;
     char unknown_585_[0x589 - 0x585];
     unsigned char optionCount_589_;
-    signed char unknown_58a_[1];
+    signed char options_58a_[1];
 };
 
-// USA: func_ov003_0215b5c4
-extern "C" ARM void func_ov003_0215b5c4(Struct_ov003_0215b5c4* arg0) {
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)arg0->unknown_f4_, 0, 2);
-    short var0 = (arg0->optionCount_589_ * 14 + 0x12) / 8;
+// USA: OpenChurchServiceMenu_ov003_0215b5c4
+extern "C" ARM void OpenChurchServiceMenu_ov003_0215b5c4(Struct_ov003_0215b5c4* church) {
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)church->windowManager_f4_, 0, 2);
+    short height = (church->optionCount_589_ * 14 + 0x12) / 8;
 #if defined(jpn)
-    short var4 = 0xb;
+    short width = 0xb;
 #else
-    int var1 = 0;
-    for (int var2 = 0; var2 < arg0->optionCount_589_; var2++) {
-        short var3 = func_020420e8(((StringList*)((struct Struct_0201099c_3*)arg0->unknown_64_))->GetString(arg0->unknown_58a_[var2]), 0);
-        if (var1 < var3) {
-            var1 = var3;
+    int maxTextWidth = 0;
+    for (int i = 0; i < church->optionCount_589_; i++) {
+        short textWidth = func_020420e8(((StringList*)((struct Struct_0201099c_3*)church->stringList_64_))->GetString(church->options_58a_[i]), 0);
+        if (maxTextWidth < textWidth) {
+            maxTextWidth = textWidth;
         }
     }
-    short var4 = (var1 + 0x18) >> 3;
+    short width = (maxTextWidth + 0x18) >> 3;
 #endif
-    arg0->windowWidth_194_ = var4;
-    arg0->windowHeight_196_ = var0;
-    arg0->windowTileX_198_ = 0x1f - var4;
-    arg0->windowTileY_19a_ = 2;
-    arg0->textX_19c_ = 0xc;
-    arg0->textY_19e_ = 8;
-    arg0->characterAdvance_1a0_ = 0xa;
-    arg0->lineHeight_1a2_ = 0xe;
-    arg0->nextWindowId_1a5_ = 1;
-    arg0->unknown_1a9_ = 1;
-    arg0->serviceCursor_584_ = 0;
-    memset(arg0->pTextBuffer_7c_, 0, Enum_ov003_0215b5c4_2400);
-    BuildChurchServiceMenuText_ov003_0215b6f0((char*)arg0, arg0->pTextBuffer_7c_, 0);
+    church->windowWidth_194_ = width;
+    church->windowHeight_196_ = height;
+    church->windowTileX_198_ = 0x1f - width;
+    church->windowTileY_19a_ = 2;
+    church->textX_19c_ = 0xc;
+    church->textY_19e_ = 8;
+    church->characterAdvance_1a0_ = 0xa;
+    church->lineHeight_1a2_ = 0xe;
+    church->nextWindowId_1a5_ = 1;
+    church->unknown_1a9_ = 1;
+    church->serviceCursor_584_ = 0;
+    memset(church->pTextBuffer_7c_, 0, Enum_ov003_0215b5c4_2400);
+    BuildChurchServiceMenuText_ov003_0215b6f0((char*)church, church->pTextBuffer_7c_, 0);
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0->unknown_f4_, arg0->pTextBuffer_7c_, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(church->windowManager_f4_, church->pTextBuffer_7c_, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0->unknown_f4_, arg0->pTextBuffer_7c_, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(church->windowManager_f4_, church->pTextBuffer_7c_, 0, 1, 0, 1, 0, 0);
 #endif
 }

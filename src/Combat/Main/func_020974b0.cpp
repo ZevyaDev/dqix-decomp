@@ -5,7 +5,7 @@ struct Struct_020974b0_2 {
     char unknown_4_[0xe];
     signed char family_12_;
     unsigned char isIncluded_13_0_ : 1;
-    unsigned char unknown_13_1_ : 1;
+    unsigned char isDefeated_13_1_ : 1;
     unsigned char unknown_13_2_ : 6;
     unsigned char* unknown_14_;
     unsigned char unknown_18_;
@@ -21,7 +21,7 @@ struct Struct_020974b0 {
 
 extern "C" void func_02097628(void*);
 extern "C" void func_020976e0(void*);
-extern "C" void func_02097844(struct Struct_020974b0_2**, int);
+extern "C" void DropMonsterListPagesWithoutDefeatedMonsters_02097844(struct Struct_020974b0_2**, int);
 
 extern "C" {
 // USA: FilterAndSortMonsterList_020974b0
@@ -68,7 +68,7 @@ extern "C" ARM struct Struct_020974b0_2* FilterAndSortMonsterList_020974b0(struc
         (*outItemCount)++;
         listItem = listItem->pNextItem_0_;
     }
-    func_02097844((struct Struct_020974b0_2**)&monsterList->unknown_0_, itemsPerPage);
+    DropMonsterListPagesWithoutDefeatedMonsters_02097844((struct Struct_020974b0_2**)&monsterList->unknown_0_, itemsPerPage);
     return monsterList->unknown_0_;
 }
 }

@@ -89,8 +89,8 @@ extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" void ResetBACTResources_ov025_021e88d8(char*);
-extern "C" void func_ov025_021e8a40(char*, int, int);
-extern "C" void func_ov025_021e8a4c(char*, int);
+extern "C" void SetBACTBaseAllocatorAndTextureArena_ov025_021e8a40(char*, int, int);
+extern "C" void SetBACTBattle_ov025_021e8a4c(char*, int);
 extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(void*, int, int, int, float);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void*, int, int);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
@@ -104,7 +104,7 @@ extern "C" void func_ov000_0216fd0c(Struct_ov000_0216fd0c*);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void IsStringFileLoaded_ov000_0216fd38(Struct_ov000_0216fd38*);
 extern "C" int GetCurrentAllocator_ov025_021e8a54(char*);
-extern "C" void func_ov000_0216fd80(Struct_ov000_0216fd80*, int);
+extern "C" void LoadListedActionMessages_ov000_0216fd80(Struct_ov000_0216fd80*, int);
 extern "C" char* GetBattleMessageString_ov000_0216fcfc(void*, int);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(MessageWindow_02021b84*, char*, int, int);
@@ -152,8 +152,8 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
                 actorCombatantIndex = actor->combatantIndex_20_;
                 if (battle->turnCount_8e20_ == 1 && actorCombatantIndex == 0xc0) {
                     ResetBACTResources_ov025_021e88d8(battleScene->bactResources_2a8_);
-                    func_ov025_021e8a40(battleScene->bactResources_2a8_, (int)&battleScene->workAllocator_30_, (int)battleScene->textureArena_14c_);
-                    func_ov025_021e8a4c(battleScene->bactResources_2a8_, (int)battle);
+                    SetBACTBaseAllocatorAndTextureArena_ov025_021e8a40(battleScene->bactResources_2a8_, (int)&battleScene->workAllocator_30_, (int)battleScene->textureArena_14c_);
+                    SetBACTBattle_ov025_021e8a4c(battleScene->bactResources_2a8_, (int)battle);
                     AimBattleCameraAtCombatant_ov000_0216df00(battleScene->battleCamera_c18_, actorCombatantIndex, 0, 0, 1.8f);
                     SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
                     SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 0, 1);
@@ -185,7 +185,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
         if (!queuedActionMessages->isLoaded_a0_) {
             IsStringFileLoaded_ov000_0216fd38((Struct_ov000_0216fd38*)queuedActionMessages);
             if (!queuedActionMessages->isLoaded_a0_) return;
-            func_ov000_0216fd80((Struct_ov000_0216fd80*)queuedActionMessages, GetCurrentAllocator_ov025_021e8a54(battleScene->bactResources_2a8_));
+            LoadListedActionMessages_ov000_0216fd80((Struct_ov000_0216fd80*)queuedActionMessages, GetCurrentAllocator_ov025_021e8a54(battleScene->bactResources_2a8_));
             firstPartyMember = GetPartyMemberBaseByIndex_0200ff1c(messageGameState, 0);
             messageFormat = 0;
             if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) == 1) messageFormat = GetBattleMessageString_ov000_0216fcfc(queuedActionMessages, 0x1ee);

@@ -16,44 +16,44 @@ extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 
 extern int data_ov000_021834e0[6];
 
-// USA: func_ov000_02177ac8
-extern "C" ARM void func_ov000_02177ac8(char* arg0, char* arg1) {
-    if (arg1 == NULL) {
+// USA: BuildBattleTacticsMenuText_ov000_02177ac8
+extern "C" ARM void BuildBattleTacticsMenuText_ov000_02177ac8(char* battleUI, char* text) {
+    if (text == NULL) {
         return;
     }
 #if defined(jpn)
     enum { Enum_ov000_02177ac8_7532 = 0x1fa4 };
-    int var0 = 0x4d;
+    int columnWidth = 0x4d;
 #else
     enum { Enum_ov000_02177ac8_7532 = 0x1d6c };
-    int var0 = 0;
+    int columnWidth = 0;
 #endif
-    signed char var1 = *(signed char*)(arg0 + Enum_ov000_02177ac8_7532);
+    signed char tacticRow = *(signed char*)(battleUI + Enum_ov000_02177ac8_7532);
 #if !defined(jpn)
-    for (int var2 = 0; var2 < 3; var2++) {
-        const char* var3 = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString((short)(var2 + 30014)));
-        int var4 = func_020420e8(var3, 0);
-        if (var0 < var4) {
-            var0 = var4;
+    for (int i = 0; i < 3; i++) {
+        const char* tacticName = (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(i + 30014)));
+        int textWidth = func_020420e8(tacticName, 0);
+        if (columnWidth < textWidth) {
+            columnWidth = textWidth;
         }
     }
 #endif
-    if (HasCursorFrame_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg1, var1, 8, 5, 5, 5);
+    if (HasCursorFrame_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(text, tacticRow, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var1);
-    for (int var5 = 0; var5 < 6; var5++) {
-        int var6 = data_ov000_021834e0[var5];
-        AppendMenuEntry_02041b70(arg1, var6, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString((short)(var6 + 30014))));
-        if (var5 == 5) {
+    AppendCursorTag_02041ea4(text, tacticRow);
+    for (int i = 0; i < 6; i++) {
+        int tactic = data_ov000_021834e0[i];
+        AppendMenuEntry_02041b70(text, tactic, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString((short)(tactic + 30014))));
+        if (i == 5) {
             break;
         }
-        int var7 = var5 & 1;
-        if (var7) {
-            AppendText_02042058(arg1, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + 0xb8)))->GetString(0)));
+        int isRightColumn = i & 1;
+        if (isRightColumn) {
+            AppendText_02042058(text, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(battleUI + 0xb8)))->GetString(0)));
         }
-        if (!var7) {
-            AppendXPositionTag_02041a28(arg1, var0 + 0x20);
+        if (!isRightColumn) {
+            AppendXPositionTag_02041a28(text, columnWidth + 0x20);
         }
     }
 }

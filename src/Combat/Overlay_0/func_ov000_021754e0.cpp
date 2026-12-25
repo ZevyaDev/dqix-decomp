@@ -7,14 +7,14 @@
 #endif
 
 
-struct Struct_ov000_021754e0 { char unknown_0_[REGION_OFFSET_0]; unsigned char unknown_43c_; };
+struct Struct_ov000_021754e0 { char unknown_0_[REGION_OFFSET_0]; unsigned char colorPulseFlags_43c_; };
 
 extern "C" struct Struct_ov000_021754e0* FindPartyMemberPanel_ov000_02161318(int, int);
 
-// USA: func_ov000_021754e0
-extern "C" ARM void func_ov000_021754e0(int arg0, int arg1) {
-    struct Struct_ov000_021754e0* var0 = FindPartyMemberPanel_ov000_02161318(arg0, arg1);
-    if (var0) {
-        var0->unknown_43c_ |= 0x2;
+// USA: RequestPartyMemberPanelColorPulseStop_ov000_021754e0
+extern "C" ARM void RequestPartyMemberPanelColorPulseStop_ov000_021754e0(int battleUI, int memberIndex) {
+    struct Struct_ov000_021754e0* panel = FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+    if (panel) {
+        panel->colorPulseFlags_43c_ |= 0x2;
     }
 }

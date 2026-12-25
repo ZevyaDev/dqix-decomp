@@ -85,7 +85,7 @@ extern "C" int GetStoryChapter_0201079c(char* gameState);
 extern "C" void LoadStringById_02072928(void* stringList, Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, unsigned char skippedStringCount);
 extern "C" int CompareStrings_020d3018(const char* left, const char* right);
 extern "C" int ParseDecimal_02005a94(signed char* string);
-extern "C" void func_ov017_021ba90c(Struct_ov017_0219bfb4* arg0);
+extern "C" void ResetChurchTask_ov017_021ba90c(Struct_ov017_0219bfb4* churchTask);
 extern "C" void func_ov004_021689d8(SafeAllocator* arg0, void* arg1);
 
 extern char data_ov017_021d75d0;
@@ -257,7 +257,7 @@ extern "C" ARM void SendPartyToReturnZone_ov017_0219bfb4(int visitType, unsigned
         messageNumber = ParseDecimal_02005a94((signed char*)messageNumberText);
     }
     if (messageNumber != 3) {
-        func_ov017_021ba90c((Struct_ov017_0219bfb4*)churchTask);
+        ResetChurchTask_ov017_021ba90c((Struct_ov017_0219bfb4*)churchTask);
         churchTask[0x20] = visitType;
         churchTask[0x21] = messageNumber;
         AppendToQueue_020469b4(queue, (QueueNode_0201bdac*)churchTask);

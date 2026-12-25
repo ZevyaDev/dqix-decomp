@@ -31,7 +31,7 @@ struct Struct_0205d594 {
 struct QuestManager_02065990_3;
 struct QuestDisplay_02065990_2;
 
-extern "C" short func_ov004_02166684(int arg0);
+extern "C" short GetSelectedQuestListIndex_ov004_02166684(int menu);
 extern "C" short GetSelectedQuestNumber_ov004_021666bc(void* menu, char* isExtraQuest);
 extern "C" struct QuestManager_02065990_3* GetQuestManager_02094d6c(void);
 extern "C" struct Struct_0205d594* func_0205ec34(void);
@@ -59,7 +59,7 @@ extern "C" static inline unsigned char* func_0205d594(struct Struct_0205d594* ar
 
 // USA: CancelSelectedQuest_ov004_02167434
 extern "C" ARM int CancelSelectedQuest_ov004_02167434(void* menu) {
-    short selectedIndex = func_ov004_02166684((int)menu);
+    short selectedIndex = GetSelectedQuestListIndex_ov004_02166684((int)menu);
     short shownQuestNumber;
     char isExtraQuest;
     short questNumber = GetSelectedQuestNumber_ov004_021666bc(menu, &isExtraQuest);

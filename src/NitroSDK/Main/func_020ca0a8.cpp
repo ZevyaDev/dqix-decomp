@@ -24,7 +24,7 @@ struct Struct_02111684
 
 extern Struct_02111684 gGeometryFifoDMATransfer_02111684;
 
-extern "C" void func_020ca1a0();
+extern "C" void TransferNextGeometryFifoChunk_020ca1a0();
 
 static inline void inline_020ca0a8(unsigned long arg0)
 {
@@ -74,9 +74,9 @@ extern "C" ARM void func_020ca0a8(unsigned long arg0, const void* arg1, unsigned
         gGeometryFifoDMATransfer_02111684.savedInterruptHandler_1c_ = GetInterruptHandler(0x200000);
 
         inline_020ca0a8(1);
-        SetInterruptHandler(0x200000, (const void*)func_020ca1a0);
+        SetInterruptHandler(0x200000, (const void*)TransferNextGeometryFifoChunk_020ca1a0);
         EnableSpecificInterrupts(0x200000);
-        func_020ca1a0();
+        TransferNextGeometryFifoChunk_020ca1a0();
 
         SetIRQInterruptState(var0);
     }

@@ -4,7 +4,7 @@
 extern "C" int CountListedEnemyGroups_ov000_0217538c(void* battleUI);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
 extern "C" int func_ov000_02175f80(void* arg0);
-extern "C" int func_ov000_0217608c(void* arg0);
+extern "C" int CountShownPartyMemberPanels_ov000_0217608c(void* battleUI);
 
 struct Struct_ov000_02184288 {
     int unknown_0_;
@@ -88,7 +88,7 @@ extern "C" ARM int func_ov000_02171210(struct Struct_ov000_02171210* arg0, struc
         int var4 = 1;
         if (data_ov000_02184288.pBattleUI_8_ != NULL) {
             var3 = func_ov000_02175f80(data_ov000_02184288.pBattleUI_8_);
-            var4 = func_ov000_0217608c(data_ov000_02184288.pBattleUI_8_);
+            var4 = CountShownPartyMemberPanels_ov000_0217608c(data_ov000_02184288.pBattleUI_8_);
         }
         switch (var1) {
         case 3:

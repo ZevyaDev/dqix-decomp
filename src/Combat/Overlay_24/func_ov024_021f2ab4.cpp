@@ -4,7 +4,7 @@
 
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 struct Struct_ov024_021e04e0;
-extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
+extern "C" int IsEnraged_ov024_021e05e4(struct Struct_ov024_021e04e0* combatant);
 struct Struct_02010088;
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" int GetEnragedTarget_ov024_021edf00(int* targetSelector, int actorIndex, short* targetIndices);
@@ -23,7 +23,7 @@ extern unsigned short gInitialCandidateCombatantIndices_ov024_021feb5c;
 extern "C" ARM int func_ov024_021f2ab4(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
 	GameObject* var0 = GetEnemyByID_ov000_021536f8(*arg0, arg1);
 	if (!var0) return 0;
-	if (func_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
+	if (IsEnraged_ov024_021e05e4((struct Struct_ov024_021e04e0*)var0)) {
 		GameObject* var1 = GetCombatantByID(*arg0, ((struct Struct_ov024_021f2ab4*)var0->currentStats_)->unknown_2e_);
 		if (var1 && !IsDead_02010088((struct Struct_02010088*)var1)) {
 			*arg3 = 1;

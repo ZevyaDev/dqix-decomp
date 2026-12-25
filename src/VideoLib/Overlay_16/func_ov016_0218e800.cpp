@@ -102,8 +102,8 @@ struct Struct_ov016_0218e800_2 {
 extern "C" void* AllocateMovieMemory_ov016_0218bc8c(unsigned int);
 extern "C" void* func_ov016_0218fcd4(void);
 extern "C" void* func_ov016_0218fd50(void);
-extern "C" void* func_ov016_0218fdc0(void);
-extern "C" void* func_ov016_0218fe30(void);
+extern "C" void* GetMovieColorClampTable_ov016_0218fdc0(void);
+extern "C" void* GetMovieByteClampTable_ov016_0218fe30(void);
 extern "C" void func_020ca458(unsigned int arg0, void* arg1, unsigned int arg2);
 extern unsigned char data_ov016_02191d78[];
 
@@ -142,10 +142,10 @@ extern "C" ARM int func_ov016_0218e800(Struct_ov016_0218e800_2* arg0, Struct_ov0
     arg0->unknown_38_ = (int (*)(Struct_ov016_0218e800_3*))func_ov016_0218fcd4();
     arg0->pDecodeContext_34_->unknown_3c_ = func_ov016_0218fd50();
     arg0->pDecodeContext_34_->unknown_40_ = data_ov016_02191d78;
-    arg0->pDecodeContext_34_->unknown_44_ = (unsigned char*)func_ov016_0218fe30() + 0x40;
+    arg0->pDecodeContext_34_->unknown_44_ = (unsigned char*)GetMovieByteClampTable_ov016_0218fe30() + 0x40;
     arg0->colorConversion_3c_.unknown_10_ = arg0->header_4_.unknown_c_;
     arg0->colorConversion_3c_.unknown_14_ = arg0->header_4_.unknown_10_;
-    arg0->colorConversion_3c_.unknown_18_ = (const unsigned char*)func_ov016_0218fdc0();
+    arg0->colorConversion_3c_.unknown_18_ = (const unsigned char*)GetMovieColorClampTable_ov016_0218fdc0();
     arg0->pDecodeContext_34_->unknown_4_ = arg0->header_4_.unknown_c_;
     arg0->pDecodeContext_34_->unknown_8_ = arg0->header_4_.unknown_10_;
 

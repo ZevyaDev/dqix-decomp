@@ -21,8 +21,8 @@ extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02012de8;
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 
-extern "C" void func_02026ebc(void* arg0);
-extern "C" void func_02027100(unsigned char* arg0);
+extern "C" void ResetMinimapOpaqueMetatileOBJModes_02026ebc(void* subScreenDisplay);
+extern "C" void DrawMapPartyMemberPanels_02027100(unsigned char* subScreenDisplay);
 
 extern "C" {
     void func_0202720c(void* arg0);
@@ -73,7 +73,7 @@ extern "C" ARM void DrawMapDisplay_020235c8(struct Struct_0202343c_3* subScreenD
     default:
         func_02024000(subScreenDisplay);
         DrawMapNamePlate_0202427c(subScreenDisplay);
-        func_02026ebc(subScreenDisplay);
+        ResetMinimapOpaqueMetatileOBJModes_02026ebc(subScreenDisplay);
         switch (subScreenDisplay->scrollMode_14_) {
         case 0:
             DrawScrollingMinimap_02024518(subScreenDisplay);
@@ -96,7 +96,7 @@ extern "C" ARM void DrawMapDisplay_020235c8(struct Struct_0202343c_3* subScreenD
 
     func_020276dc(subScreenDisplay);
     if (!(subScreenDisplay->partyPanelFlags_a97_ & 1)) {
-        func_02027100((unsigned char*)subScreenDisplay);
+        DrawMapPartyMemberPanels_02027100((unsigned char*)subScreenDisplay);
     }
 
     if (((struct Struct_020235c8*)((char*)gameState + 0x5000))->isPartyColorReloadRequested_ccc_1_) {

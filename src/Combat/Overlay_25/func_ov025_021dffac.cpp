@@ -29,7 +29,7 @@ extern "C" void SetCombatantDestinationCell_020493b8(unsigned char*, unsigned ch
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 extern "C" void func_02049400(unsigned char*, unsigned char);
 extern "C" int FindNearestCell_ov025_021e1540(int);
-extern "C" Struct_ov025_021dffac_7* func_ov025_021e1010(unsigned char*, int, int);
+extern "C" Struct_ov025_021dffac_7* FindCombatantEntry_ov025_021e1010(unsigned char*, int, int);
 extern "C" void func_ov025_021e110c(unsigned char*, Struct_ov025_021dffac_7*, int);
 extern "C" int IsCombatantImmobile_02048bd0(unsigned char*);
 extern "C" Struct_ov025_021dffac_8 GetCellPosition_ov000_0216f74c(int*);
@@ -80,11 +80,11 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
     }
     actorIndex = 0;
     if (currentAction->pFirstActor_10_) actorIndex = currentAction->pFirstActor_10_->combatantIndex_20_;
-    Struct_ov025_021dffac_7* actorEntry = func_ov025_021e1010((unsigned char*)combatants, combatantCount, actorIndex);
+    Struct_ov025_021dffac_7* actorEntry = FindCombatantEntry_ov025_021e1010((unsigned char*)combatants, combatantCount, actorIndex);
     if (!actorEntry) return 0;
     int targetIndex = -1;
     if (currentAction->pFirstTarget_14_) targetIndex = currentAction->pFirstTarget_14_->combatantIndex_e_;
-    Struct_ov025_021dffac_7* targetEntry = func_ov025_021e1010((unsigned char*)combatants, combatantCount, targetIndex);
+    Struct_ov025_021dffac_7* targetEntry = FindCombatantEntry_ov025_021e1010((unsigned char*)combatants, combatantCount, targetIndex);
     if (!targetEntry) return 0;
     if (actorIndex == targetIndex) return 1;
     unsigned char cellMap[81];
@@ -140,11 +140,11 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
             PlanCombatantDestination_ov025_021e16c8(actorEntry, targetEntry, cellMap, &actions[currentActionIndex], actionData, combatants, combatantCount);
             func_02049400((unsigned char*)actorEntry->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)targetEntry->pCombatant_8_));
         } else {
-            Struct_ov025_021dffac_7* laterActorEntry = func_ov025_021e1010((unsigned char*)combatants, combatantCount, actor->combatantIndex_20_);
+            Struct_ov025_021dffac_7* laterActorEntry = FindCombatantEntry_ov025_021e1010((unsigned char*)combatants, combatantCount, actor->combatantIndex_20_);
             if (laterActorEntry && laterActorEntry->isDisplaced_4_) func_ov025_021e1d54(laterActorEntry, cellMap);
             else if (laterActorEntry && GetCombatantCell_020493a4((unsigned char*)laterActorEntry->pCombatant_8_) != 0xff) {
                 int laterTargetIndex = func_ov025_021e1f08((unsigned char*)laterActorEntry->pCombatant_8_, (unsigned char*)action);
-                Struct_ov025_021dffac_7* laterTargetEntry = func_ov025_021e1010((unsigned char*)combatants, combatantCount, laterTargetIndex);
+                Struct_ov025_021dffac_7* laterTargetEntry = FindCombatantEntry_ov025_021e1010((unsigned char*)combatants, combatantCount, laterTargetIndex);
                 if (!laterTargetEntry) continue;
                 PlanCombatantDestination_ov025_021e16c8(laterActorEntry, laterTargetEntry, cellMap, &actions[currentActionIndex], actionData, combatants, combatantCount);
                 func_02049400((unsigned char*)laterActorEntry->pCombatant_8_, GetCombatantDestinationCell_020493c8((unsigned char*)laterTargetEntry->pCombatant_8_));
@@ -164,7 +164,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
                 if (plannedSlots[earlierSlot]) continue;
                 plannedSlots[earlierSlot] = 1;
             }
-            earlierActorEntry = func_ov025_021e1010((unsigned char*)combatants, combatantCount, earlierActorIndex);
+            earlierActorEntry = FindCombatantEntry_ov025_021e1010((unsigned char*)combatants, combatantCount, earlierActorIndex);
             GameObject* earlierActor = gameState->GetCombatantByIndex(earlierActorIndex);
             if (!earlierActor || !earlierActorEntry || !func_ov025_021e1f40(earlierActor, targetIndex)) continue;
             unsigned char reservedCell = GetCombatantReservedCell_020493ec((unsigned char*)earlierActor);
