@@ -61,7 +61,7 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
 
     subScreenDisplay->unknown_9bc_ = 0;
     subScreenDisplay->isBlinkPhase_9c0_ = 0;
-    data_020fdc4c.unknown_c_ = 0;
+    data_020fdc4c.blinkTimer_c_ = 0;
     subScreenDisplay->unknown_aa0_ = 0;
 
     VectorizedMemset(subScreenDisplay->unknown_aa2_, 0, 0x100);

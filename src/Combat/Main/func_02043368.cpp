@@ -36,7 +36,7 @@ struct MessageWindow_02043368_4 {
     struct SpriteSet_02043368_3* pSpriteSet_2d8_;
     char* pMetatiles_2dc_;
     struct SpriteAnimationList_02043368* pSpriteList_2e0_;
-    unsigned short unknown_2e4_;
+    unsigned short cursorSpriteId_2e4_;
     char unknown_2e6_[1];
     unsigned char spriteLoadState_2e7_;
 };
@@ -87,7 +87,7 @@ extern "C" ARM void UpdateMessageWindowSpriteLoad_02043368(struct MessageWindow_
                 spriteSet->metatileCount_4c_ = 6;
             }
             window->pSpriteSet_2d8_->pSpriteList_3c_ = window->pSpriteList_2e0_;
-            window->unknown_2e4_ = 0;
+            window->cursorSpriteId_2e4_ = 0;
 
             void* innerName;
             void* fileData;
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateMessageWindowSpriteLoad_02043368(struct MessageWindow_
         window->pSpriteSet_2d8_ = 0;
         window->pMetatiles_2dc_ = 0;
         window->pSpriteList_2e0_ = 0;
-        window->unknown_2e4_ = 0;
+        window->cursorSpriteId_2e4_ = 0;
         window->spriteLoadTaskId_2d0_ = -1;
         window->spriteLoadState_2e7_ = 0;
     }

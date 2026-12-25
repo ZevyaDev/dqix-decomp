@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0222336c;
-struct Struct_ov031_0222df84 { Struct_ov031_0222336c* unknown_0_; int unknown_4_; unsigned char unknown_8_[12]; };
+struct Struct_ov031_0222df84 { Struct_ov031_0222336c* pTextLayer_0_; int unknown_4_; unsigned char unknown_8_[12]; };
 struct Struct_ov031_02248ee0_2 { unsigned char unknown_0_[0xe]; unsigned short unknown_e_, unknown_10_; };
 extern Struct_ov031_0222df84* gAddressEntryPage_ov031_02290c98;
 extern Struct_ov031_02248ee0_2 gAddressEntryPageParameters_ov031_02248ee0;
@@ -17,7 +17,7 @@ extern "C" ARM void func_ov031_0222df84() {
     var0[1] = gAddressEntryPageParameters_ov031_02248ee0.unknown_10_;
     var0[2] = 11;
     var0[3] = 16;
-    FillTextLayer_ov031_0223ca40(gAddressEntryPage_ov031_02290c98->unknown_0_, 0);
+    FillTextLayer_ov031_0223ca40(gAddressEntryPage_ov031_02290c98->pTextLayer_0_, 0);
     unsigned short var1[2];
     var1[1] = 0;
     const unsigned char* var2 = data_ov031_02248f20;
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov031_0222df84() {
         var1[0] = var4->unknown_8_[var3];
         unsigned short var5 = *var2++;
         var0[0] = var5;
-        DrawTextInBox_ov031_0223c980(var4->unknown_0_, var5, var0[1], var0[2], var0[3], 2, 0x480, var1);
+        DrawTextInBox_ov031_0223c980(var4->pTextLayer_0_, var5, var0[1], var0[2], var0[3], 2, 0x480, var1);
     } while (++var3 < 12);
-    MarkTextLayerForUpload_ov031_0223caec(gAddressEntryPage_ov031_02290c98->unknown_0_);
+    MarkTextLayerForUpload_ov031_0223caec(gAddressEntryPage_ov031_02290c98->pTextLayer_0_);
 }

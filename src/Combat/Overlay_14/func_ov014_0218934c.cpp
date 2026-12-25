@@ -20,8 +20,8 @@ struct Struct_ov014_02188d48_3 {
     unsigned short unknown_6_;
     unsigned int unknown_8_0_ : 31;
     unsigned int unknown_b_7_ : 1;
-    Struct_ov014_02188d48* unknown_c_;
-    char* unknown_10_;
+    Struct_ov014_02188d48* pData_c_;
+    char* pStringData_10_;
 };
 
 static inline unsigned int inline_ov014_0218934c(unsigned int arg0) {

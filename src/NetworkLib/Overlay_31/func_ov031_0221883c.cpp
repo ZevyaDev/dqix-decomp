@@ -12,8 +12,8 @@ struct Struct_ov031_0221883c {
 
 struct Struct_ov031_02218528 {
 	void* unknown_0_;
-	int unknown_4_;
-	int unknown_8_;
+	int pWritePosition_4_;
+	int pEnd_8_;
 	int unknown_c_;
 };
 
@@ -34,9 +34,9 @@ extern "C" ARM int func_ov031_0221883c(void* arg0, Struct_ov031_02218528* arg1, 
 	var2(&gBufferFreeDebugLabel_ov031_02249f00, arg1->unknown_0_, 0);
 	if (var3 == NULL) return 0;
 
-	arg1->unknown_4_ = arg1->unknown_4_ + ((int)var3 - (int)arg1->unknown_0_);
+	arg1->pWritePosition_4_ = arg1->pWritePosition_4_ + ((int)var3 - (int)arg1->unknown_0_);
 	arg1->unknown_c_ = arg1->unknown_c_ + arg2;
 	arg1->unknown_0_ = var3;
-	arg1->unknown_8_ = (int)var3 + arg1->unknown_c_;
+	arg1->pEnd_8_ = (int)var3 + arg1->unknown_c_;
 	return 1;
 }

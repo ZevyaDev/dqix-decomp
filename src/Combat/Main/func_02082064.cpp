@@ -26,29 +26,29 @@ extern "C" ARM int func_02082064(Script::Parameter *arg0, int arg1) {
     var0.level_4_0_ = ++data_02108ef8;
     var0.requiredExperience_0_0_ = (arg0++)->ToInt();
     if (data_02108ef0 < data_02108ef8 && var0.requiredExperience_0_0_ <= data_02108eec) {
-        var0.unknown_8_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.unknown_8_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.unknown_8_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.unknown_c_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.unknown_c_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.unknown_10_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.unknown_c_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.unknown_10_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.unknown_10_.unknown_2_4_ = (arg0++)->ToInt();
+        var0.strengthAgilityAndResilience_8_.unknown_0_0_ = (arg0++)->ToInt();
+        var0.strengthAgilityAndResilience_8_.unknown_2_4_ = (arg0++)->ToInt();
+        var0.strengthAgilityAndResilience_8_.unknown_1_2_ = (arg0++)->ToInt();
+        var0.deftnessCharmAndMagicalMending_c_.unknown_0_0_ = (arg0++)->ToInt();
+        var0.deftnessCharmAndMagicalMending_c_.unknown_1_2_ = (arg0++)->ToInt();
+        var0.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_ = (arg0++)->ToInt();
+        var0.deftnessCharmAndMagicalMending_c_.unknown_2_4_ = (arg0++)->ToInt();
+        var0.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (arg0++)->ToInt();
+        var0.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (arg0++)->ToInt();
         var0.skillPoints_4_7_ = (arg0++)->ToInt();
         func_020823e4((Struct_02082064_2 *) &data_02108ef4->reachedLevelEntry_14_, (Struct_02082064_2 *) &var0);
         data_02108ee8 = 1;
     }
     if (data_02108ef8 == data_02108ef0) {
-        var0.unknown_8_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.unknown_8_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.unknown_8_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.unknown_c_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.unknown_c_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.unknown_10_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.unknown_c_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.unknown_10_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.unknown_10_.unknown_2_4_ = (arg0++)->ToInt();
+        var0.strengthAgilityAndResilience_8_.unknown_0_0_ = (arg0++)->ToInt();
+        var0.strengthAgilityAndResilience_8_.unknown_2_4_ = (arg0++)->ToInt();
+        var0.strengthAgilityAndResilience_8_.unknown_1_2_ = (arg0++)->ToInt();
+        var0.deftnessCharmAndMagicalMending_c_.unknown_0_0_ = (arg0++)->ToInt();
+        var0.deftnessCharmAndMagicalMending_c_.unknown_1_2_ = (arg0++)->ToInt();
+        var0.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_ = (arg0++)->ToInt();
+        var0.deftnessCharmAndMagicalMending_c_.unknown_2_4_ = (arg0++)->ToInt();
+        var0.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (arg0++)->ToInt();
+        var0.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (arg0++)->ToInt();
         var0.skillPoints_4_7_ = (arg0++)->ToInt();
         func_020823e4((Struct_02082064_2 *) &data_02108ef4->requestedLevelEntry_0_, (Struct_02082064_2 *) &var0);
     }
@@ -102,15 +102,15 @@ extern "C" ARM int ReadLevelEntries_02082490(void *destination, void *scriptData
     if (data_02108ee8 != 0) {
         levelEntries->levelUpGains_28_.level_4_0_      = (unsigned short) (levelEntries->reachedLevelEntry_14_.level_4_0_ - levelEntries->requestedLevelEntry_0_.level_4_0_);
         levelEntries->levelUpGains_28_.requiredExperience_0_0_         = levelEntries->reachedLevelEntry_14_.requiredExperience_0_0_ - levelEntries->requestedLevelEntry_0_.requiredExperience_0_0_;
-        levelEntries->levelUpGains_28_.unknown_8_.unknown_0_0_     = levelEntries->reachedLevelEntry_14_.unknown_8_.unknown_0_0_ - levelEntries->requestedLevelEntry_0_.unknown_8_.unknown_0_0_;
-        levelEntries->levelUpGains_28_.unknown_8_.unknown_2_4_    = levelEntries->reachedLevelEntry_14_.unknown_8_.unknown_2_4_ - levelEntries->requestedLevelEntry_0_.unknown_8_.unknown_2_4_;
-        levelEntries->levelUpGains_28_.unknown_8_.unknown_1_2_  = levelEntries->reachedLevelEntry_14_.unknown_8_.unknown_1_2_ - levelEntries->requestedLevelEntry_0_.unknown_8_.unknown_1_2_;
-        levelEntries->levelUpGains_28_.unknown_c_.unknown_0_0_     = levelEntries->reachedLevelEntry_14_.unknown_c_.unknown_0_0_ - levelEntries->requestedLevelEntry_0_.unknown_c_.unknown_0_0_;
-        levelEntries->levelUpGains_28_.unknown_c_.unknown_1_2_  = levelEntries->reachedLevelEntry_14_.unknown_c_.unknown_1_2_ - levelEntries->requestedLevelEntry_0_.unknown_c_.unknown_1_2_;
-        levelEntries->levelUpGains_28_.unknown_10_.unknown_0_0_    = levelEntries->reachedLevelEntry_14_.unknown_10_.unknown_0_0_ - levelEntries->requestedLevelEntry_0_.unknown_10_.unknown_0_0_;
-        levelEntries->levelUpGains_28_.unknown_c_.unknown_2_4_    = levelEntries->reachedLevelEntry_14_.unknown_c_.unknown_2_4_ - levelEntries->requestedLevelEntry_0_.unknown_c_.unknown_2_4_;
-        levelEntries->levelUpGains_28_.unknown_10_.unknown_1_2_ = levelEntries->reachedLevelEntry_14_.unknown_10_.unknown_1_2_ - levelEntries->requestedLevelEntry_0_.unknown_10_.unknown_1_2_;
-        levelEntries->levelUpGains_28_.unknown_10_.unknown_2_4_   = levelEntries->reachedLevelEntry_14_.unknown_10_.unknown_2_4_ - levelEntries->requestedLevelEntry_0_.unknown_10_.unknown_2_4_;
+        levelEntries->levelUpGains_28_.strengthAgilityAndResilience_8_.unknown_0_0_     = levelEntries->reachedLevelEntry_14_.strengthAgilityAndResilience_8_.unknown_0_0_ - levelEntries->requestedLevelEntry_0_.strengthAgilityAndResilience_8_.unknown_0_0_;
+        levelEntries->levelUpGains_28_.strengthAgilityAndResilience_8_.unknown_2_4_    = levelEntries->reachedLevelEntry_14_.strengthAgilityAndResilience_8_.unknown_2_4_ - levelEntries->requestedLevelEntry_0_.strengthAgilityAndResilience_8_.unknown_2_4_;
+        levelEntries->levelUpGains_28_.strengthAgilityAndResilience_8_.unknown_1_2_  = levelEntries->reachedLevelEntry_14_.strengthAgilityAndResilience_8_.unknown_1_2_ - levelEntries->requestedLevelEntry_0_.strengthAgilityAndResilience_8_.unknown_1_2_;
+        levelEntries->levelUpGains_28_.deftnessCharmAndMagicalMending_c_.unknown_0_0_     = levelEntries->reachedLevelEntry_14_.deftnessCharmAndMagicalMending_c_.unknown_0_0_ - levelEntries->requestedLevelEntry_0_.deftnessCharmAndMagicalMending_c_.unknown_0_0_;
+        levelEntries->levelUpGains_28_.deftnessCharmAndMagicalMending_c_.unknown_1_2_  = levelEntries->reachedLevelEntry_14_.deftnessCharmAndMagicalMending_c_.unknown_1_2_ - levelEntries->requestedLevelEntry_0_.deftnessCharmAndMagicalMending_c_.unknown_1_2_;
+        levelEntries->levelUpGains_28_.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_    = levelEntries->reachedLevelEntry_14_.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_ - levelEntries->requestedLevelEntry_0_.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_;
+        levelEntries->levelUpGains_28_.deftnessCharmAndMagicalMending_c_.unknown_2_4_    = levelEntries->reachedLevelEntry_14_.deftnessCharmAndMagicalMending_c_.unknown_2_4_ - levelEntries->requestedLevelEntry_0_.deftnessCharmAndMagicalMending_c_.unknown_2_4_;
+        levelEntries->levelUpGains_28_.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = levelEntries->reachedLevelEntry_14_.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ - levelEntries->requestedLevelEntry_0_.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_;
+        levelEntries->levelUpGains_28_.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_   = levelEntries->reachedLevelEntry_14_.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ - levelEntries->requestedLevelEntry_0_.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_;
         levelEntries->levelUpGains_28_.skillPoints_4_7_     = (unsigned short) (levelEntries->reachedLevelEntry_14_.skillPoints_4_7_ - levelEntries->requestedLevelEntry_0_.skillPoints_4_7_);
         return levelEntries->reachedLevelEntry_14_.level_4_0_;
     }

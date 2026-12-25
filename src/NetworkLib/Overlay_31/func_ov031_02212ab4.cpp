@@ -26,13 +26,13 @@ typedef void (*Type_ov031_02212ab4)(Enum_020019c8_B, Enum_020019c8, int);
 typedef void (*Type_020019c8)(void);
 
 struct Struct_ov031_02212ab4 {
-    Type_ov031_02212ab4 unknown_0_;
+    Type_ov031_02212ab4 pCallback_0_;
     Type_020019c8 unknown_4_;
     char unknown_8_[32];
     char unknown_28_[32];
     int unknown_48_;
     unsigned char unknown_4c_[0x9c0 - 0x4c];
-    ProcessorContext unknown_9c0_;
+    ProcessorContext context_9c0_;
 };
 extern Struct_ov031_02212ab4* data_ov031_0224e5c0;
 extern char gDownloadServiceCode_ov031_02249ab4[];
@@ -48,7 +48,7 @@ extern "C" ARM int func_ov031_02212ab4(Type_ov031_02212ab4 arg0, char* arg1, cha
     data_ov031_0224e5c0 = (Struct_ov031_02212ab4*)func_ov031_02212790((void*)0xa80, 32);
     data_ov031_0224e5c0->unknown_48_ = 0;
     VectorizedMemset(data_ov031_0224e5c0, 0, 0xa80);
-    data_ov031_0224e5c0->unknown_0_ = arg0;
+    data_ov031_0224e5c0->pCallback_0_ = arg0;
     strncpy(data_ov031_0224e5c0->unknown_8_, arg1, 31);
     strncpy(data_ov031_0224e5c0->unknown_28_, arg2, 31);
     if (!func_ov031_02212524(gDownloadServiceCode_ov031_02249ab4, data_ov031_0224e5c0->unknown_4c_)) {
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov031_02212ab4(Type_ov031_02212ab4 arg0, char* arg1, cha
         data_ov031_0224e5c0 = 0;
         return 0;
     }
-    PopulateContext(&data_ov031_0224e5c0->unknown_9c0_, (unsigned int)func_ov031_022128fc, 0, (unsigned int)&data_ov031_0224e5c0->unknown_9c0_, 0x800, 16);
-    MarkContextReadyAndSwitch(&data_ov031_0224e5c0->unknown_9c0_);
+    PopulateContext(&data_ov031_0224e5c0->context_9c0_, (unsigned int)func_ov031_022128fc, 0, (unsigned int)&data_ov031_0224e5c0->context_9c0_, 0x800, 16);
+    MarkContextReadyAndSwitch(&data_ov031_0224e5c0->context_9c0_);
     return 1;
 }

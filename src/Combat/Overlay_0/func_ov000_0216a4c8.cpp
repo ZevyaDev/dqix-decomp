@@ -17,21 +17,21 @@ extern char gPacExtension_ov000_02183fbc[];
 extern char gCHRExtension_ov000_02183fc1[];
 
 struct Struct_ov000_0216a4c8 {
-    int unknown_0_;
-    void* unknown_4_;
-    char* unknown_8_;
+    int opcode_0_;
+    void* pNext_4_;
+    char* pFileName_8_;
 };
 
 // USA: AppendBACTLoadFileCommand_ov000_0216a4c8
 extern "C" ARM int AppendBACTLoadFileCommand_ov000_0216a4c8(struct Struct_0201c3a4* params) {
     struct Struct_ov000_0216a4c8* var0 = (struct Struct_ov000_0216a4c8*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216a4c8));
-    var0->unknown_0_ = 0;
-    var0->unknown_4_ = 0;
-    var0->unknown_0_ = 0x12;
+    var0->opcode_0_ = 0;
+    var0->pNext_4_ = 0;
+    var0->opcode_0_ = 0x12;
     char* var1 = (char*)(extern void*)((Script::Parameter*)params)->ToString();
-    var0->unknown_8_ = (char*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(strlen(var1) + 1);
-    strcpy(var0->unknown_8_, var1);
-    char* var2 = strstr(var0->unknown_8_, gPacExtension_ov000_02183fbc);
+    var0->pFileName_8_ = (char*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(strlen(var1) + 1);
+    strcpy(var0->pFileName_8_, var1);
+    char* var2 = strstr(var0->pFileName_8_, gPacExtension_ov000_02183fbc);
     if (var2 != NULL) {
         strcpy(var2, gCHRExtension_ov000_02183fc1);
     }

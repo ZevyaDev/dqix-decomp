@@ -26,16 +26,16 @@ struct Layout_ov023_021e20f0_5 {
 
 struct Struct_ov023_021e20f0_6 {
     char unknown_0_[4];
-    int unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
+    int elementIdsOffset_4_;
+    short x_8_;
+    short y_a_;
     char unknown_c_[0xe - 0xc];
-    unsigned short unknown_e_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
-    unsigned short unknown_14_;
-    unsigned short unknown_16_;
-    unsigned short unknown_18_;
+    unsigned short elementCount_e_;
+    unsigned short id_10_;
+    unsigned short parentId_12_;
+    unsigned short firstChildId_14_;
+    unsigned short prevSiblingId_16_;
+    unsigned short nextSiblingId_18_;
 };
 
 struct LayoutGroup_ov023_021e20f0_7 {
@@ -54,13 +54,13 @@ struct LayoutGroup_ov023_021e20f0_7 {
 };
 
 struct Struct_ov023_021e20f0 {
-    int unknown_0_;
-    short unknown_4_;
-    short unknown_6_;
-    signed short unknown_8_;
+    int type_0_;
+    short x_4_;
+    short y_6_;
+    signed short id_8_;
     char unknown_a_[0x10 - 0xa];
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
+    unsigned short width_10_;
+    unsigned short height_12_;
 };
 
 struct Struct_ov023_021e20f0_2 { unsigned char unknown_0_0_ : 4; unsigned char unknown_0_4_ : 4; };
@@ -116,19 +116,19 @@ extern "C" ARM int LoadLayout_ov023_021e20f0(struct Layout_ov023_021e20f0_5* lay
         group->flags_16_ = 3;
         group->unknown_17_ = 0xff;
 
-        group->x_8_ = fileGroup->unknown_8_;
-        group->y_a_ = fileGroup->unknown_a_;
-        group->elementCount_2_ = fileGroup->unknown_e_;
-        group->pElementIds_4_ = allocator->Allocate(fileGroup->unknown_e_ * 2);
-        char* fileElementIds = (char*)fileData->elementIdsOffset_14_ + fileGroup->unknown_4_;
+        group->x_8_ = fileGroup->x_8_;
+        group->y_a_ = fileGroup->y_a_;
+        group->elementCount_2_ = fileGroup->elementCount_e_;
+        group->pElementIds_4_ = allocator->Allocate(fileGroup->elementCount_e_ * 2);
+        char* fileElementIds = (char*)fileData->elementIdsOffset_14_ + fileGroup->elementIdsOffset_4_;
         if (fileElementIds != 0) {
-            memcpy(group->pElementIds_4_, fileElementIds, fileGroup->unknown_e_ * 2);
+            memcpy(group->pElementIds_4_, fileElementIds, fileGroup->elementCount_e_ * 2);
         }
-        group->id_0_ = fileGroup->unknown_10_;
-        group->parentId_c_ = fileGroup->unknown_12_;
-        group->firstChildId_e_ = fileGroup->unknown_14_;
-        group->prevSiblingId_10_ = fileGroup->unknown_16_;
-        group->nextSiblingId_12_ = fileGroup->unknown_18_;
+        group->id_0_ = fileGroup->id_10_;
+        group->parentId_c_ = fileGroup->parentId_12_;
+        group->firstChildId_e_ = fileGroup->firstChildId_14_;
+        group->prevSiblingId_10_ = fileGroup->prevSiblingId_16_;
+        group->nextSiblingId_12_ = fileGroup->nextSiblingId_18_;
         layout->elementCount_16_ = layout->elementCount_16_ + group->elementCount_2_;
     }
 
@@ -152,11 +152,11 @@ extern "C" ARM int LoadLayout_ov023_021e20f0(struct Layout_ov023_021e20f0_5* lay
         element->content_c_ = 0;
         element->numberFormat_10_ = 0;
 
-        element->x_4_ = fileElement->unknown_4_;
-        element->y_6_ = fileElement->unknown_6_;
-        element->id_0_ = fileElement->unknown_8_;
+        element->x_4_ = fileElement->x_4_;
+        element->y_6_ = fileElement->y_6_;
+        element->id_0_ = fileElement->id_8_;
 
-        switch (fileElement->unknown_0_) {
+        switch (fileElement->type_0_) {
         case 0:
             element->type_2_ = 2;
             element->width_8_ = *(unsigned short*)((char*)fileElement + 0xc);
@@ -169,8 +169,8 @@ extern "C" ARM int LoadLayout_ov023_021e20f0(struct Layout_ov023_021e20f0_5* lay
             break;
         case 3:
             if (*(int*)((char*)fileElement + 0xc) == 0) {
-                element->width_8_ = fileElement->unknown_10_;
-                element->height_a_ = fileElement->unknown_12_;
+                element->width_8_ = fileElement->width_10_;
+                element->height_a_ = fileElement->height_12_;
             }
             break;
         case 2:

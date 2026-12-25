@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-struct Struct_ov031_02218528 { char* unknown_0_; char* unknown_4_; char* unknown_8_; int unknown_c_; };
+struct Struct_ov031_02218528 { char* unknown_0_; char* pWritePosition_4_; char* pEnd_8_; int unknown_c_; };
 extern "C" int func_ov031_0221883c(void* arg0, Struct_ov031_02218528* arg1, int arg2);
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov031_02218528(void* arg0, const char* arg1, const char*
 	int var2 = strlen(arg2);
 	var2 += (strlen(gHeaderLineFormat_ov031_02249ed0) - 4) + strlen(arg1);
 
-	int var3 = var1->unknown_8_ - var1->unknown_4_;
+	int var3 = var1->pEnd_8_ - var1->pWritePosition_4_;
 	if (var2 + 1 > var3) {
 		int var4 = var2 - var3 + 1;
 		if (func_ov031_0221883c(arg0, var1, var4) == 0) {
@@ -30,6 +30,6 @@ extern "C" ARM int func_ov031_02218528(void* arg0, const char* arg1, const char*
 	memmove(var7 + var2, var7, var8);
 	int var9 = FormatToSizedBuffer_020c7170(var7, var2 + 1, gHeaderLineFormat_ov031_02249ed0, arg1, arg2);
 	var7[var9] = var6;
-	var1->unknown_4_ = var1->unknown_4_ + var2;
+	var1->pWritePosition_4_ = var1->pWritePosition_4_ + var2;
 	return 0;
 }

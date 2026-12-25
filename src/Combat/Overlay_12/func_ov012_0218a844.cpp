@@ -12,7 +12,7 @@ struct Struct_0201099c_3;
 struct Struct_ov012_0218a844
 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     int unknown_8_[6];
 };
 
@@ -28,15 +28,15 @@ struct Struct_0201099c_22
 struct Struct_ov012_0218a844_2
 {
     char unknown_0_[LOW_REGION(0x90, 0xac)];
-    Struct_0201099c_22 unknown_ac_;
+    Struct_0201099c_22 windowManager_ac_;
     char unknown_1344_[LOW_REGION(0x1348, 0x1378) - LOW_REGION(0x131c, 0x1344)];
-    const char* unknown_1378_;
+    const char* pNewline_1378_;
     char unknown_137c_[LOW_REGION(0x1420, 0x13c8) - LOW_REGION(0x134c, 0x137c)];
     short* unknown_13c8_;
     char unknown_13cc_[LOW_REGION(0x1448, 0x13f0) - LOW_REGION(0x1424, 0x13cc)];
     int unknown_13f0_;
 
-    Struct_0201099c_22* inline_ov012_0218a844_2() { return &unknown_ac_; }
+    Struct_0201099c_22* inline_ov012_0218a844_2() { return &windowManager_ac_; }
 };
 
 extern "C" void AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMargin, int topMargin, int rightMargin, int bottomMargin);
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov012_0218a844(Struct_ov012_0218a844_2* arg0, char* arg
     int var2;
     Struct_ov012_0218a844* var3 = arg0->inline_ov012_0218a844_2()->inline_ov012_0218a844();
     int var4 = var3->unknown_8_[3];
-    int var5 = var3->unknown_4_;
+    int var5 = var3->pageCount_4_;
     int var6;
     int var7;
     GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var3, &var6, &var7);
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov012_0218a844(Struct_ov012_0218a844_2* arg0, char* arg
         if (var2 % 2 == 0)
         {
             if (var2 != var6)
-                AppendText_02042058(arg1, arg0->unknown_1378_);
+                AppendText_02042058(arg1, arg0->pNewline_1378_);
         }
         else
         {

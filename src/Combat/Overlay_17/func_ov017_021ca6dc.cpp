@@ -11,7 +11,7 @@ enum { Enum_ov017_021ca6dc_14104 = 0x3718 };
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 
 struct Struct_ov017_021ca6dc {
@@ -40,15 +40,15 @@ extern "C" void SetFourceType_02088818(struct ModifiableCombatStats_020886dc_2* 
 
 struct Struct_ov017_021ca6dc_3 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short fieldMonsterId_4_;
+    unsigned short combatantIndex_6_;
     struct Struct_ov017_021ca6dc unknown_8_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
+    unsigned char tensionStage_a_;
+    unsigned char nameSuffixIndex_b_;
+    unsigned short maxHP_c_;
+    unsigned short maxMP_e_;
+    unsigned short attack_10_;
+    unsigned short defense_12_;
 };
 
 // USA: func_ov017_021ca6dc
@@ -61,10 +61,10 @@ extern "C" ARM void func_ov017_021ca6dc(void* arg0, struct Struct_ov017_021ca6dc
     if (*(signed char*)((char*)var0 + 0x2a) == var1) {
         return;
     }
-    if (*(unsigned short*)((char*)var0 + 0x8) != arg1->unknown_4_) {
+    if (*(unsigned short*)((char*)var0 + 0x8) != arg1->fieldMonsterId_4_) {
         return;
     }
-    int var2 = arg1->unknown_6_ - 0xc0;
+    int var2 = arg1->combatantIndex_6_ - 0xc0;
     if (var2 < 0) {
         return;
     }
@@ -82,10 +82,10 @@ extern "C" ARM void func_ov017_021ca6dc(void* arg0, struct Struct_ov017_021ca6dc
     SetFourceType_02088818((struct ModifiableCombatStats_020886dc_2*)var3, var7);
     unsigned char var8 = arg1->unknown_8_.unknown_1_4_;
     var3->unknown_22_.unknown_1_4_ = var8;
-    var3->unknown_24_ = arg1->unknown_a_;
-    var3->unknown_25_ = arg1->unknown_b_;
-    var3->unknown_4_ = arg1->unknown_c_;
-    var3->unknown_6_ = arg1->unknown_e_;
-    var3->unknown_8_ = arg1->unknown_10_;
-    var3->unknown_a_ = arg1->unknown_12_;
+    var3->unknown_24_ = arg1->tensionStage_a_;
+    var3->unknown_25_ = arg1->nameSuffixIndex_b_;
+    var3->unknown_4_ = arg1->maxHP_c_;
+    var3->unknown_6_ = arg1->maxMP_e_;
+    var3->unknown_8_ = arg1->attack_10_;
+    var3->unknown_a_ = arg1->defense_12_;
 }

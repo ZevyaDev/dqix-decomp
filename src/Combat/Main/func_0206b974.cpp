@@ -9,9 +9,9 @@ struct Struct_0206b974_2
 {
     struct Struct_0206b974_3
     {
-        const char* unknown_0_;
-        int8_t unknown_4_;
-        int8_t unknown_5_0_ : 6;
+        const char* pCode_0_;
+        int8_t width_4_;
+        int8_t codeLength_5_0_ : 6;
         int8_t unknown_5_6_ : 1;
         int8_t unknown_5_7_ : 1;
         char unknown_6_[2];
@@ -28,7 +28,7 @@ class Struct_0206b974
 {
 public:
     char unknown_0_[0x70];
-    unsigned int unknown_70_;
+    unsigned int textCodeCount_70_;
 };
 
 extern "C" int FindFontGlyphIndex_020424e4(int, int);
@@ -45,7 +45,7 @@ extern "C" bool StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char
 struct Struct_020e7e04
 {
     char unknown_0_[2];
-    unsigned short unknown_2_;
+    unsigned short lineBreakCode_2_;
     char unknown_4_[0x20];
     short unknown_24_[2];
 } extern const data_020e7e04;
@@ -61,7 +61,7 @@ extern char data_020f0992[];
 
 struct Struct_020e7ec4
 {
-    char* unknown_0_;
+    char* pTagName_0_;
     int (*unknown_4_)(char* input, int* pX, int fontIndex, int margin);
 };
 
@@ -187,12 +187,12 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
             {
                 char* var18 = arg2 + 1;
                 for (const Struct_020e7ec4* var19 = data_020e7ec4;
-                    var19->unknown_0_ != NULL && var19->unknown_4_ != NULL; var19++)
+                    var19->pTagName_0_ != NULL && var19->unknown_4_ != NULL; var19++)
                 {
-                    if (!StringStartsWithIgnoreCase_020d85dc(var18, var19->unknown_0_))
+                    if (!StringStartsWithIgnoreCase_020d85dc(var18, var19->pTagName_0_))
                         continue;
 
-                    int var20 = var19->unknown_4_(var18 + func_020d2ff0(var19->unknown_0_), &var0, arg7, arg5);
+                    int var20 = var19->unknown_4_(var18 + func_020d2ff0(var19->pTagName_0_), &var0, arg7, arg5);
                     if (var20 != 1)
                     {
                         if (var20 == 2)
@@ -238,13 +238,13 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
         if (var16 >= 0)
         {
             Struct_0206b974_2::Struct_0206b974_3* var25 = GetFontGlyph_020425b4(var16, arg7);
-            var24 = var25->unknown_5_0_;
+            var24 = var25->codeLength_5_0_;
             unsigned char var26 = var16;
             int var27 = GetFontKerning_020425e4(var7, var26, arg7);
             var7 = var26;
-            var23 = var27 + var25->unknown_4_;
+            var23 = var27 + var25->width_4_;
 
-            var22 = (var25->unknown_0_[0] == '-');
+            var22 = (var25->pCode_0_[0] == '-');
             if (var22)
                 var9 = 0;
 
@@ -265,7 +265,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
                 }
                 if (arg6)
                 {
-                    memcpy(arg3, &data_020e7e04.unknown_2_, 2);
+                    memcpy(arg3, &data_020e7e04.lineBreakCode_2_, 2);
                     arg3 += 2;
                 }
                 else
@@ -278,7 +278,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
                 var9 = 0;
                 if (arg1)
                 {
-                    arg0->unknown_70_++;
+                    arg0->textCodeCount_70_++;
                 }
             }
             var23++;

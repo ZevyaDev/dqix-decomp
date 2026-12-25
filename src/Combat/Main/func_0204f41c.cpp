@@ -2,7 +2,7 @@
 
 struct Struct_0204f41c_2 {
     char unknown_0_[0xb6];
-    short unknown_b6_;
+    short lineHeight_b6_;
 };
 
 struct Struct_0204f41c {
@@ -46,13 +46,13 @@ extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg
         char var6 = *var4;
         char var7 = var4[1];
         if ((var6 == '\\' && var7 == 'n') || (var6 == '\r' && var7 == '\n')) {
-            arg2 += arg0->unknown_b6_;
+            arg2 += arg0->lineHeight_b6_;
             arg1 = var1;
             var4 += 2;
             continue;
         }
         if (var6 == '\n') {
-            arg2 += arg0->unknown_b6_;
+            arg2 += arg0->lineHeight_b6_;
             arg1 = var1;
             var4 += 1;
             continue;

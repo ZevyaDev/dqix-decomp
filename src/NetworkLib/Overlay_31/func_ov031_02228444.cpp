@@ -11,9 +11,9 @@ extern "C" void SetStepIndicatorAndButtonBarModes_ov031_022274d0(int, int);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 
 struct Struct_ov031_02290c50 {
-	unsigned char unknown_0_;
+	unsigned char cursorIndex_0_;
 	unsigned char unknown_1_[3];
-	int unknown_4_;
+	int pChosenButtonPalette_4_;
 };
 
 extern Struct_ov031_02290c50 data_ov031_02290c50;
@@ -25,11 +25,11 @@ extern "C" ARM void func_ov031_02228444(void) {
 
 	FreeCursorSprites_ov031_022238cc();
 	CloseSubScreenMessage_ov031_02223440();
-	FreeLoadedFile_ov031_0223b710(data_ov031_02290c50.unknown_4_);
+	FreeLoadedFile_ov031_0223b710(data_ov031_02290c50.pChosenButtonPalette_4_);
 	HideScreenLayers_ov031_0223cbbc(1, 1);
 	HideScreenLayers_ov031_0223cbbc(0, 0x14);
 
-	unsigned char var0 = data_ov031_02290c50.unknown_0_;
+	unsigned char var0 = data_ov031_02290c50.cursorIndex_0_;
 	if (var0 == 0) goto case0;
 	if (var0 == 1) goto case1;
 	return;

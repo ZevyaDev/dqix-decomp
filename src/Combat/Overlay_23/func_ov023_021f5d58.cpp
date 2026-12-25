@@ -19,7 +19,7 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 extern int gDownloadScriptOpcodes_ov023_021fe34c;
 
-struct Struct_ov023_021fff08_11 { char unknown_0_[0xc]; void* unknown_c_; void* unknown_10_; };
+struct Struct_ov023_021fff08_11 { char unknown_0_[0xc]; void* pDqvcBlock_c_; void* pMessageText_10_; };
 extern struct Struct_ov023_021fff08_11 data_ov023_021fff08;
 
 // USA: func_ov023_021f5d58
@@ -35,12 +35,12 @@ extern "C" ARM int func_ov023_021f5d58(unsigned char* arg0, int arg1, unsigned c
     ApplyRC4Keystream_ov031_02211938((unsigned char*)var1, arg0, arg1 - 4, arg2);
     char* var4 = (char*)GameState::GetInstance();
 #if defined(jpn)
-    data_ov023_021fff08.unknown_c_ = var4 + 0x5c0c;
+    data_ov023_021fff08.pDqvcBlock_c_ = var4 + 0x5c0c;
 #else
-    data_ov023_021fff08.unknown_c_ = var4 + 0x5e6c;
+    data_ov023_021fff08.pDqvcBlock_c_ = var4 + 0x5e6c;
 #endif
 
-    data_ov023_021fff08.unknown_10_ = 0;
+    data_ov023_021fff08.pMessageText_10_ = 0;
 #if defined(jpn)
     const void* var5;
     unsigned int var6;
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov023_021f5d58(unsigned char* arg0, int arg1, unsigned c
 
     ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
 #if defined(jpn)
-    char* var7 = (char*)data_ov023_021fff08.unknown_10_;
+    char* var7 = (char*)data_ov023_021fff08.pMessageText_10_;
     if (var7 == 0) return 0;
     memcpy(var4 + 0x5d20, var7, strlen(var7));
     if (!GetFileInNarc(arg2, data_ov023_021fd6a5, &var5, &var6, 0)) return 0;
@@ -64,11 +64,11 @@ extern "C" ARM int func_ov023_021f5d58(unsigned char* arg0, int arg1, unsigned c
     *(unsigned int*)(var4 + 0x5d1c) = var6;
 
 #else
-    if (data_ov023_021fff08.unknown_10_ == 0) {
+    if (data_ov023_021fff08.pMessageText_10_ == 0) {
         return 0;
     }
     memset(var4 + 0x5f80, 0, 0x200);
-    char* var8 = (char*)data_ov023_021fff08.unknown_10_;
+    char* var8 = (char*)data_ov023_021fff08.pMessageText_10_;
     memcpy(var4 + 0x5f80, var8, strlen(var8));
 
 #endif

@@ -3,14 +3,14 @@
 
 struct Struct_0204e3e0_2 {
     char unknown_0_[0xa4];
-    int unknown_a4_;
-    short unknown_a8_;
-    short unknown_aa_;
+    int characterDataSize_a4_;
+    short width_a8_;
+    short height_aa_;
     char unknown_ac_[4];
     short unknown_b0_;
     short unknown_b2_;
     char unknown_b4_[2];
-    short unknown_b6_;
+    short lineHeight_b6_;
 };
 
 struct Struct_0204e3e0 {
@@ -68,7 +68,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
     var7 = 0;
     var0 = 0;
     var8 = 0;
-    var10 = arg0->unknown_b6_;
+    var10 = arg0->lineHeight_b6_;
     var1 = arg0->unknown_b0_;
     var2 = arg0->unknown_b2_;
     var5 = 0xff;
@@ -79,7 +79,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
         if ((var18 == '\\' && var19 == 'n') || (var18 == '\r' && var19 == '\n')) {
             if (var3 < var1) var3 = var1;
             var1 = arg0->unknown_b0_;
-            var2 += arg0->unknown_b6_;
+            var2 += arg0->lineHeight_b6_;
             var12 += 2;
             var5 = 0xff;
             continue;
@@ -87,7 +87,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
         if (var18 == '\n') {
             if (var3 < var1) var3 = var1;
             var1 = arg0->unknown_b0_;
-            var2 += arg0->unknown_b6_;
+            var2 += arg0->lineHeight_b6_;
             var12 += 1;
             var5 = 0xff;
             continue;
@@ -172,25 +172,25 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
 
     if (var1 < var3) var1 = var3;
     if (var2 < var4) var2 = var4;
-    var2 = var2 + var10 - (arg0->unknown_b6_ - 10);
+    var2 = var2 + var10 - (arg0->lineHeight_b6_ - 10);
     if (((var1 + 3) & 7) <= 3) var1 += 4;
     int var25 = ((var1 + 7) & ~7) >> 3;
     int var26 = ((var2 + 7) & ~7) >> 3;
     if (var25 > 32) var25 = 32;
     if (var26 > 32) var26 = 32;
     if (arg4) {
-        if (arg0->unknown_a8_ < var25) arg0->unknown_a8_ = var25;
-        if (arg0->unknown_aa_ < var26) arg0->unknown_aa_ = var26;
+        if (arg0->width_a8_ < var25) arg0->width_a8_ = var25;
+        if (arg0->height_aa_ < var26) arg0->height_aa_ = var26;
     }
     if (arg3) {
         var2 -= arg0->unknown_b2_;
-        if ((arg0->unknown_aa_ << 3) - var2 < 7) arg0->unknown_aa_ = arg0->unknown_aa_ + 1;
-        arg0->unknown_b2_ = ((arg0->unknown_aa_ << 3) - var2) >> 1;
+        if ((arg0->height_aa_ << 3) - var2 < 7) arg0->height_aa_ = arg0->height_aa_ + 1;
+        arg0->unknown_b2_ = ((arg0->height_aa_ << 3) - var2) >> 1;
     }
     if (var7) {
         arg0->unknown_b2_ = arg0->unknown_b2_ + var0;
         if (arg3) arg0->unknown_b2_ = arg0->unknown_b2_ - 1;
     }
-    arg0->unknown_a4_ = (arg0->unknown_a8_ * arg0->unknown_aa_) << 5;
+    arg0->characterDataSize_a4_ = (arg0->width_a8_ * arg0->height_aa_) << 5;
     return var8;
 }

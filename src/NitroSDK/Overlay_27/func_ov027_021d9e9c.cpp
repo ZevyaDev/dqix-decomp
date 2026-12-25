@@ -21,7 +21,7 @@ struct Struct_ov027_021d9e9c_4
     unsigned long unknown_14_;
     void* unknown_18_;
     char unknown_1c_[0x14];
-    Struct_ov027_021d9e9c_3 unknown_30_[4];
+    Struct_ov027_021d9e9c_3 cachedRanges_30_[4];
 };
 
 struct Struct_ov027_021d9e9c_5
@@ -57,10 +57,10 @@ struct Struct_ov027_021d9e9c
 
 struct Struct_ov027_021d9e9c_2
 {
-    unsigned long unknown_0_;
-    unsigned char* unknown_4_;
-    unsigned char* unknown_8_;
-    unsigned long unknown_c_;
+    unsigned long startAddress_0_;
+    unsigned char* pSourceBase_4_;
+    unsigned char* pDestinationBase_8_;
+    unsigned long size_c_;
 };
 
 #define SEGMENT_BUFFER_MIN 0x164
@@ -212,10 +212,10 @@ extern "C" ARM int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned long 
             {
                 Struct_ov027_021d9e9c_2 var16;
                 const unsigned long(*var17)[2] = data_ov027_021dd8e4;
-                var16.unknown_0_ = var6->unknown_20_;
-                var16.unknown_4_ = (unsigned char*)(var6->unknown_28_ - var6->unknown_20_);
-                var16.unknown_8_ = var4->unknown_30_[1].unknown_8_ - var6->unknown_20_;
-                var16.unknown_c_ = arg2;
+                var16.startAddress_0_ = var6->unknown_20_;
+                var16.pSourceBase_4_ = (unsigned char*)(var6->unknown_28_ - var6->unknown_20_);
+                var16.pDestinationBase_8_ = var4->cachedRanges_30_[1].unknown_8_ - var6->unknown_20_;
+                var16.size_c_ = arg2;
                 func_ov027_021da314(&var16, SECURE_AREA_START, SECURE_AREA_END, true);
                 if ((*var17)[1] != 0)
                 {
@@ -224,7 +224,7 @@ extern "C" ARM int func_ov027_021d9e9c(NitroVM* arg0, void* arg1, unsigned long 
                         func_ov027_021da314(&var16, (*var17)[0], (*var17)[0] + (*var17)[1], false);
                     } while ((*++var17)[1] != 0);
                 }
-                unsigned char* var18 = var4->unknown_30_[1].unknown_8_;
+                unsigned char* var18 = var4->cachedRanges_30_[1].unknown_8_;
                 var18 += (unsigned long)AutoloadCallback - var6->unknown_28_;
                 *(unsigned long*)var18 = 0xe12fff1e;
             }

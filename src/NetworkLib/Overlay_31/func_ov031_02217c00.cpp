@@ -11,7 +11,7 @@ union Struct_ov031_02217c00 {
         int unknown_10_;
         int unknown_14_;
         int unknown_18_;
-    } unknown_0_;
+    } requestSettings_0_;
     unsigned int unknown1_0_[7];
 };
 struct Struct_ov031_02217c00_2 {
@@ -45,7 +45,7 @@ static inline Struct_ov031_02217c00_2::Header* inline_ov031_02217c00(Struct_ov03
 
 // USA: func_ov031_02217c00
 extern "C" ARM int func_ov031_02217c00(Struct_ov031_02217c00_2* arg0, Struct_ov031_02217c00* arg1) {
-    Type_ov031_02217c00 var0 = arg1->unknown_0_.unknown_c_;
+    Type_ov031_02217c00 var0 = arg1->requestSettings_0_.unknown_c_;
     VectorizedMemset(arg0, 0, 0x1c14);
     arg0->unknown_1a08_.unknown_28_ = -1;
     arg0->unknown_1a08_.unknown_2c_ = -1;
@@ -60,7 +60,7 @@ extern "C" ARM int func_ov031_02217c00(Struct_ov031_02217c00_2* arg0, Struct_ov0
         arg0->unknown_1000_.unknown_20_ = 1;
         return 1;
     }
-    switch (func_ov031_022187a4((char*)arg0, &arg0->unknown_1a08_, arg0->unknown_1000_.unknown_4_.unknown_0_.unknown_8_)) {
+    switch (func_ov031_022187a4((char*)arg0, &arg0->unknown_1a08_, arg0->unknown_1000_.unknown_4_.requestSettings_0_.unknown_8_)) {
     case 0: {
         Struct_ov031_02217c00_2::Header* var1 = inline_ov031_02217c00(arg0);
         int var2 = 1;
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov031_02217c00(Struct_ov031_02217c00_2* arg0, Struct_ov0
     default:
         break;
     }
-    switch (func_ov031_022188e4(arg0, arg1->unknown_0_.unknown_0_)) {
+    switch (func_ov031_022188e4(arg0, arg1->requestSettings_0_.unknown_0_)) {
     case 0: {
         Struct_ov031_02217c00_2::Header* var3 = inline_ov031_02217c00(arg0);
         int var4 = 1;

@@ -31,16 +31,16 @@ struct Struct_ov017_021cbcc0 {
 
 struct Struct_ov017_021cbcc0_2 {
     unsigned char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short fieldMonsterId_4_;
+    unsigned short battleZoneId_6_;
     unsigned int unknown_8_;
-    unsigned char unknown_c_;
-    signed char unknown_d_;
-    unsigned char unknown_e_;
-    unsigned char unknown_f_;
-    signed char unknown_10_;
+    unsigned char battleMemberMask_c_;
+    signed char ownerObjectIndex_d_;
+    unsigned char activeMemberMask_e_;
+    unsigned char livingEnemyMask_f_;
+    signed char surpriseSide_10_;
     unsigned char unknown_11_;
-    signed short unknown_12_;
+    signed short scriptedBattleId_12_;
 };
 
 // USA: func_ov017_021cbcc0
@@ -61,16 +61,16 @@ extern "C" ARM void func_ov017_021cbcc0(int arg0, Struct_ov017_021cbcc0_2* arg1,
     var7 = func_ov017_021b8468(var8);
     if (!var7) return;
 
-    var0 = arg1->unknown_4_;
+    var0 = arg1->fieldMonsterId_4_;
     var1 = var5->unknown_8_;
     var2 = arg1->unknown_8_;
-    var3 = arg1->unknown_e_;
-    var4 = arg1->unknown_f_;
+    var3 = arg1->activeMemberMask_e_;
+    var4 = arg1->livingEnemyMask_f_;
     if (var0 != var1) return;
 
     SetBattleSceneFlags_ov000_02160fa8(var7, 0x80000000);
     int var9 = GetProtagonistObjectIndex_020100a8(arg2);
-    if (!(arg1->unknown_c_ & (1 << var9))) return;
+    if (!(arg1->battleMemberMask_c_ & (1 << var9))) return;
 
     *(unsigned char*)((char*)var6 + 0x8e48) = (unsigned char)var2;
     func_ov000_0216872c(var7, var3, var4);
@@ -78,8 +78,8 @@ extern "C" ARM void func_ov017_021cbcc0(int arg0, Struct_ov017_021cbcc0_2* arg1,
     unsigned char var10[4];
     __clear(var10, 4);
     for (int var11 = 0; var11 < 4; var11++) {
-        if (arg1->unknown_c_ & (1 << var11)) var10[var11] = 1;
+        if (arg1->battleMemberMask_c_ & (1 << var11)) var10[var11] = 1;
         else var10[var11] = 0;
     }
-    StartBattleWithMembers_ov017_021b848c(var8, var10, arg1->unknown_d_, 1, arg1->unknown_6_, arg1->unknown_10_, 1, arg1->unknown_12_);
+    StartBattleWithMembers_ov017_021b848c(var8, var10, arg1->ownerObjectIndex_d_, 1, arg1->battleZoneId_6_, arg1->surpriseSide_10_, 1, arg1->scriptedBattleId_12_);
 }

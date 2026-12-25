@@ -31,9 +31,9 @@ struct Struct_02069234_4 {
 struct Struct_02069234 {
     void* unknown_0_[2];
     void* unknown_8_[2];
-    void* unknown_10_[2];
-    void* unknown_18_[2];
-    void* unknown_20_[2];
+    void* pTargetNouns_10_[2];
+    void* pItemNouns_18_[2];
+    void* pEnemyTargetNouns_20_[2];
     void* unknown_28_;
     void* unknown_2c_;
     char unknown_30_[0x37c];
@@ -145,10 +145,10 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
                         case 1: var10 = var15->unknown_5_; break;
                         case 2: var11 = var15->unknown_5_; break;
                         case 3: var12 = var15->unknown_5_; break;
-                        case 4: var13 = arg0->unknown_18_[var18]; break;
-                        case 5: var13 = arg0->unknown_20_[var18]; break;
+                        case 4: var13 = arg0->pItemNouns_18_[var18]; break;
+                        case 5: var13 = arg0->pEnemyTargetNouns_20_[var18]; break;
                         case 6: var13 = arg0->unknown_0_[var18]; break;
-                        case 7: var13 = arg0->unknown_10_[var18]; break;
+                        case 7: var13 = arg0->pTargetNouns_10_[var18]; break;
                         case 8: var13 = arg0->unknown_8_[var18]; break;
                         case 9: var13 = arg0->unknown_2c_; break;
                     }

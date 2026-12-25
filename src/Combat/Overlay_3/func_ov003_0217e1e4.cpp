@@ -34,7 +34,7 @@ struct Struct_ov003_0217e1e4 {
 
 struct Struct_ov003_0217e1e4_2 {
     char unknown_0_[Enum_ov003_0217e1e4_144];
-    struct Struct_ov003_0217e1e4* unknown_90_;
+    struct Struct_ov003_0217e1e4* pTextWindows_90_;
 };
 
 // USA: func_ov003_0217e1e4
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov003_0217e1e4(struct Struct_ov003_0217e1e4_2* arg0) {
         goto fail;
     }
     g_touchInput.GetTouchPoint(&var0, &var1);
-    struct TextWindow_0205d0e0* var2 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->unknown_90_, 0);
+    struct TextWindow_0205d0e0* var2 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)arg0->pTextWindows_90_, 0);
     if (var2 == NULL) {
         goto fail;
     }
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov003_0217e1e4(struct Struct_ov003_0217e1e4_2* arg0) {
     var4 += var5;
     var4 <<= 3;
     if (var4 - 16 <= var1 && var1 < var4) {
-        struct Struct_ov003_0217e1e4* var6 = arg0->unknown_90_;
+        struct Struct_ov003_0217e1e4* var6 = arg0->pTextWindows_90_;
         short var7 = var2->tileX_ac_ << 3;
         if (var0 >= var7 && var0 < var7 + 16) {
             ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)var6->unknown_54_, -1);

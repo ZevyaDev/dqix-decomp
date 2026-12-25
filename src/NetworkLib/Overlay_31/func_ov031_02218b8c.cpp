@@ -3,7 +3,7 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_ov031_02218b8c { char* unknown_0_; char* unknown_4_; };
-struct Struct_ov031_02218b8c_2 { Struct_ov031_02218b8c* unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov031_02218b8c_2 { Struct_ov031_02218b8c* pEntries_0_; int entryCapacity_4_; int entryCount_8_; };
 extern char data_ov031_02249df8[];
 extern char data_ov031_02249fb8[];
 extern char gHTTPResultKey_ov031_02249fbc[];
@@ -34,10 +34,10 @@ extern "C" ARM int func_ov031_02218b8c(void* arg0, int arg1) {
     char* var15;
     char* var16;
     int var17;
-    var0.unknown_0_ = (Struct_ov031_02218b8c*)((char*)arg0 + 0x1000 + 0xa38);
-    var0.unknown_4_ = 0x20;
-    var0.unknown_8_ = 0;
-    VectorizedMemset(var0.unknown_0_, 0, 0x100);
+    var0.pEntries_0_ = (Struct_ov031_02218b8c*)((char*)arg0 + 0x1000 + 0xa38);
+    var0.entryCapacity_4_ = 0x20;
+    var0.entryCount_8_ = 0;
+    VectorizedMemset(var0.pEntries_0_, 0, 0x100);
     var1 = *(char**)((char*)arg0 + 0x1000 + 0xa08);
     var2 = strstr(var1, data_ov031_02249df8);
     if (var2 == NULL) return 0;

@@ -62,22 +62,22 @@ struct PattyMember_0201099c_20 {
 struct Struct_02086f24 {
     signed char unknown_0_;
     char unknown_1_[3];
-    const char* unknown_4_;
-    unsigned char unknown_8_;
+    const char* pName_4_;
+    unsigned char gender_8_;
     char unknown_9_;
-    short unknown_a_;
+    short armModelId_a_;
     char unknown_c_[4];
-    unsigned char unknown_10_;
-    unsigned char unknown_11_;
-    unsigned char unknown_12_;
+    unsigned char skinColor_10_;
+    unsigned char hairColor_11_;
+    unsigned char eyeColor_12_;
     char unknown_13_;
-    float unknown_14_;
-    float unknown_18_;
-    short unknown_1c_[10];
+    float widthScale_14_;
+    float heightScale_18_;
+    short equipmentItemIds_1c_[10];
     unsigned char unknown_30_[13];
-    unsigned char unknown_3d_;
-    unsigned char unknown_3e_;
-    unsigned char unknown_3f_;
+    unsigned char vocation_3d_;
+    unsigned char color_3e_;
+    unsigned char specialPresetNumber_3f_;
 };
 
 struct Struct_0201099c_6 {
@@ -106,11 +106,11 @@ struct ItemData_0201099c_9 {
 };
 
 struct Struct_02086f24_2 {
-    Struct_02086f24_3 unknown_0_[4];
+    Struct_02086f24_3 stats_0_[4];
     unsigned char unknown_10_[0x2c];
     Struct_01ff8b48 unknown_3c_;
     unsigned char unknown_74_[0x120];
-    ItemData_0201099c_9 unknown_194_[11];
+    ItemData_0201099c_9 equipment_194_[11];
 #if defined(jpn)
     unsigned char unknown_2f4_[0x5d8];
 #else
@@ -178,7 +178,7 @@ static inline int inline_02086f24_2(int arg0) { return arg0 / 8; }
 
 static inline int inline_02086f24_3(int arg0) { return arg0 % 8; }
 
-static inline short inline_02086f24_4(const Struct_02086f24* arg0, int arg1) { return arg0->unknown_1c_[arg1]; }
+static inline short inline_02086f24_4(const Struct_02086f24* arg0, int arg1) { return arg0->equipmentItemIds_1c_[arg1]; }
 
 static inline unsigned short inline_02086f24_5(const Struct_01ff8b48* arg0) { SDK_NULL_ASSERT(arg0); return arg0->unknown_30_; }
 
@@ -218,26 +218,26 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
     int var13;
     if (var11 != NULL) {
         var0.unknown_0_6_ = 1;
-        var0.color_1_0_ = var11->unknown_3e_;
-        var0.unknown_13f_0_ = var11->unknown_3f_;
-        inline_02086f24(&var0, var11->unknown_3d_);
+        var0.color_1_0_ = var11->color_3e_;
+        var0.unknown_13f_0_ = var11->specialPresetNumber_3f_;
+        inline_02086f24(&var0, var11->vocation_3d_);
 #if defined(jpn)
-        sprintf((char*)var0.name_140_, data_020f1150, var11->unknown_4_);
+        sprintf((char*)var0.name_140_, data_020f1150, var11->pName_4_);
 #else
         __clear(var5, sizeof(var5));
-        func_020426bc(var11->unknown_4_, var5, 1);
+        func_020426bc(var11->pName_4_, var5, 1);
         memcpy(var0.name_140_, var5, sizeof(var5));
 #endif
         VectorizedInvertedMemcpy(var11->unknown_30_, var0.levels_2_, sizeof(var0.levels_2_));
         Struct_02086f24_8* var14 = &var0.appearance_160_;
-        VectorizedInvertedMemcpy(var11->unknown_1c_, var14->unknown_0_, sizeof(var14->unknown_0_));
-        var14->unknown_14_0_ = var11->unknown_8_;
-        var14->unknown_14_1_ = var11->unknown_10_;
-        var14->unknown_14_4_ = var11->unknown_12_;
-        var14->unknown_15_0_ = var11->unknown_11_;
-        var14->unknown_16_ = var11->unknown_a_;
-        var14->unknown_18_ = FX_F32_TO_FX16(var11->unknown_14_);
-        var14->unknown_1a_ = FX_F32_TO_FX16(var11->unknown_18_);
+        VectorizedInvertedMemcpy(var11->equipmentItemIds_1c_, var14->unknown_0_, sizeof(var14->unknown_0_));
+        var14->unknown_14_0_ = var11->gender_8_;
+        var14->unknown_14_1_ = var11->skinColor_10_;
+        var14->unknown_14_4_ = var11->eyeColor_12_;
+        var14->unknown_15_0_ = var11->hairColor_11_;
+        var14->unknown_16_ = var11->armModelId_a_;
+        var14->unknown_18_ = FX_F32_TO_FX16(var11->widthScale_14_);
+        var14->unknown_1a_ = FX_F32_TO_FX16(var11->heightScale_18_);
         InitPartyMemberData_02082828(&var2);
         BuildPartyMemberData_02082d6c(&var2, &var0);
         func_02082fc4(&var2, &var1);
@@ -253,30 +253,30 @@ extern "C" ARM int func_02086f24(Struct_02086f24_4* arg0, unsigned char arg1, Sa
         for (int var16 = 0; var16 < 10; var16++) {
             short var17 = inline_02086f24_4(var11, var16);
 #if defined(jpn)
-            func_020def44((int)&var2.unknown_194_[data_020e8a94[var16]], (int)g_fileScratchSpace, var8, var17);
+            func_020def44((int)&var2.equipment_194_[data_020e8a94[var16]], (int)g_fileScratchSpace, var8, var17);
 #else
-            func_020def44((int)&var2.unknown_194_[data_020e8a94[var16]], (int)var15, var8, var17);
+            func_020def44((int)&var2.equipment_194_[data_020e8a94[var16]], (int)var15, var8, var17);
 #endif
         }
         BackgroundLoader::RemoveLockGlobal();
         CalculatePartyMemberStats_02083e28(&var2, 0);
-        var0.stats_14c_[0].unknown_0_0_ = var2.unknown_0_[0].unknown_0_0_;
-        var0.stats_14c_[0].unknown_1_2_ = var2.unknown_0_[0].unknown_1_2_;
-        var0.stats_14c_[0].unknown_2_4_ = var2.unknown_0_[0].unknown_2_4_;
-        var0.stats_14c_[1].unknown_0_0_ = var2.unknown_0_[1].unknown_0_0_;
-        var0.stats_14c_[1].unknown_1_2_ = var2.unknown_0_[1].unknown_1_2_;
-        var0.stats_14c_[1].unknown_2_4_ = var2.unknown_0_[1].unknown_2_4_;
-        var0.stats_14c_[2].unknown_0_0_ = var2.unknown_0_[2].unknown_0_0_;
+        var0.stats_14c_[0].unknown_0_0_ = var2.stats_0_[0].unknown_0_0_;
+        var0.stats_14c_[0].unknown_1_2_ = var2.stats_0_[0].unknown_1_2_;
+        var0.stats_14c_[0].unknown_2_4_ = var2.stats_0_[0].unknown_2_4_;
+        var0.stats_14c_[1].unknown_0_0_ = var2.stats_0_[1].unknown_0_0_;
+        var0.stats_14c_[1].unknown_1_2_ = var2.stats_0_[1].unknown_1_2_;
+        var0.stats_14c_[1].unknown_2_4_ = var2.stats_0_[1].unknown_2_4_;
+        var0.stats_14c_[2].unknown_0_0_ = var2.stats_0_[2].unknown_0_0_;
         var0.stats_14c_[2].unknown_1_2_ = inline_02086f24_5(&var2.unknown_3c_);
         var0.stats_14c_[3].unknown_0_0_ = inline_02086f24_5(&var2.unknown_3c_) & 0x3ff;
         var0.stats_14c_[2].unknown_2_4_ = inline_02086f24_6(&var2.unknown_3c_);
         var0.stats_14c_[3].unknown_1_2_ = inline_02086f24_6(&var2.unknown_3c_);
         var0.stats_14c_[3].unknown_2_4_ = inline_02086f24_7(&var2.unknown_3c_);
         var0.defense_15c_0_ = inline_02086f24_8(&var2.unknown_3c_);
-        var0.style_15d_2_ = var2.unknown_0_[3].unknown_0_0_;
+        var0.style_15d_2_ = var2.stats_0_[3].unknown_0_0_;
         var0.remainingSkillPoints_f4_ = var1.requestedLevelEntry_0_.skillPoints_4_7_;
-        var0.experience_1c_[var11->unknown_3d_] = var1.requestedLevelEntry_0_.requiredExperience_0_0_;
-        var12 = var11->unknown_3d_;
+        var0.experience_1c_[var11->vocation_3d_] = var1.requestedLevelEntry_0_.requiredExperience_0_0_;
+        var12 = var11->vocation_3d_;
     } else {
         var13 = 0;
     }

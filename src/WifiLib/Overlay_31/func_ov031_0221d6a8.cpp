@@ -8,7 +8,7 @@ struct Struct_ov031_0221d6a8_2 {
 };
 
 struct Struct_ov031_0221d6a8 {
-    Struct_ov031_0221d3b0 unknown_0_;
+    Struct_ov031_0221d3b0 header_0_;
     Struct_ov031_0221d6a8_2 unknown_18_;
 };
 
@@ -29,17 +29,17 @@ extern char data_ov031_0224f440[8];
 extern "C" THUMB int func_ov031_0221d6a8(Struct_ov031_0221d6a8* arg0) {
     Struct_ov031_0221d6a8_2* var0 = &arg0->unknown_18_;
     char var1[8];
-    Memcpy_ov031_0221e51c(var1, &arg0->unknown_0_.unknown_10_, 8);
+    Memcpy_ov031_0221e51c(var1, &arg0->header_0_.unknown_10_, 8);
     if (ApplyAOSSCipher_ov031_0221e354(var1, 8, gAOSSCipherKey_ov031_0224b0dc,
                            GetStringLength_ov031_0221e650(gAOSSCipherKey_ov031_0224b0dc)) == -1) {
         SetAOSSSessionStatus_ov031_0221d060(2);
         return -100;
     }
-    int var2 = func_ov031_0221d79c(SwapBytes16_ov031_0221e638(arg0->unknown_0_.unknown_6_), var1);
+    int var2 = func_ov031_0221d79c(SwapBytes16_ov031_0221e638(arg0->header_0_.unknown_6_), var1);
     if (var2 != 0) return var2;
-    if (SwapBytes16_ov031_0221e638(arg0->unknown_0_.unknown_6_) == 0x1000)
+    if (SwapBytes16_ov031_0221e638(arg0->header_0_.unknown_6_) == 0x1000)
         Memcpy_ov031_0221e51c(data_ov031_0224f440, var1, 8);
-    if ((SwapBytes16_ov031_0221e638(arg0->unknown_0_.unknown_c_) & 15) == 0)
+    if ((SwapBytes16_ov031_0221e638(arg0->header_0_.unknown_c_) & 15) == 0)
         return 0;
     int var3 = SwapBytes16_ov031_0221e638(var0->unknown_0_);
     unsigned char* var4 = static_cast<unsigned char*>(AllocateAOSSMemory_ov031_0221c49c(var3));
@@ -47,7 +47,7 @@ extern "C" THUMB int func_ov031_0221d6a8(Struct_ov031_0221d6a8* arg0) {
         SetAOSSSessionStatus_ov031_0221d060(2);
         return 100;
     }
-    if (func_ov031_0221e164(var0->unknown_4_, var4, var3, arg0->unknown_0_.unknown_e_,
+    if (func_ov031_0221e164(var0->unknown_4_, var4, var3, arg0->header_0_.unknown_e_,
                           &var0->unknown_2_, data_ov031_0224f440, 8) < 0) {
         FreeAOSSMemory_ov031_0221c4ac((int)var4);
         if (func_ov031_0221d06c() == 2)
@@ -55,7 +55,7 @@ extern "C" THUMB int func_ov031_0221d6a8(Struct_ov031_0221d6a8* arg0) {
         return 200;
     }
     Memcpy_ov031_0221e51c(var0, var4, var3);
-    arg0->unknown_0_.unknown_a_ = SwapBytes16_ov031_0221e5f8((unsigned short)var3);
+    arg0->header_0_.unknown_a_ = SwapBytes16_ov031_0221e5f8((unsigned short)var3);
     FreeAOSSMemory_ov031_0221c4ac((int)var4);
     return 0;
 }

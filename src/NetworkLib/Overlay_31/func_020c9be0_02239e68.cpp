@@ -17,8 +17,8 @@ struct Struct_ov031_02239e68 {
 typedef void (*Type_0201282c)(int, void*, unsigned short);
 
 struct Struct_ov031_02290d18 {
-	Type_0201282c unknown_0_;
-	Struct_ov031_02239e68* unknown_4_;
+	Type_0201282c pLogFunction_0_;
+	Struct_ov031_02239e68* pWirelessSession_4_;
 };
 
 extern Struct_ov031_02290d18 data_ov031_02290d18;
@@ -29,18 +29,18 @@ extern void* gDecidedChannelLogFormat_ov031_0224c464;
 
 // USA: func_ov031_02239e68
 extern "C" ARM unsigned short func_ov031_02239e68(void) {
-	if (data_ov031_02290d18.unknown_4_->unknown_40_ != 7) {
+	if (data_ov031_02290d18.pWirelessSession_4_->unknown_40_ != 7) {
 		func_020c9be0();
 	}
 
 	func_ov031_02239368(1);
 
-	unsigned short var0 = func_ov031_02239ee0(data_ov031_02290d18.unknown_4_->unknown_60_);
-	data_ov031_02290d18.unknown_4_->unknown_5c_ = var0;
+	unsigned short var0 = func_ov031_02239ee0(data_ov031_02290d18.pWirelessSession_4_->unknown_60_);
+	data_ov031_02290d18.pWirelessSession_4_->unknown_5c_ = var0;
 
-	if (data_ov031_02290d18.unknown_0_) {
-		data_ov031_02290d18.unknown_0_(0x8000000, &gDecidedChannelLogFormat_ov031_0224c464, data_ov031_02290d18.unknown_4_->unknown_5c_);
+	if (data_ov031_02290d18.pLogFunction_0_) {
+		data_ov031_02290d18.pLogFunction_0_(0x8000000, &gDecidedChannelLogFormat_ov031_0224c464, data_ov031_02290d18.pWirelessSession_4_->unknown_5c_);
 	}
 
-	return data_ov031_02290d18.unknown_4_->unknown_5c_;
+	return data_ov031_02290d18.pWirelessSession_4_->unknown_5c_;
 }

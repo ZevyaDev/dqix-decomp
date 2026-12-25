@@ -16,10 +16,10 @@ enum { Enum_ov023_021dd4cc_1908 = 0x774, Enum_ov023_021dd4cc_1917 = 0x77d, Enum_
 
 struct Struct_ov023_021dd4cc {
     char unknown_0_[Enum_ov023_021dd4cc_1908];
-    unsigned short unknown_774_;
+    unsigned short flags_774_;
     char unknown_776_[Enum_ov023_021dd4cc_1917 - Enum_ov023_021dd4cc_1908 - sizeof(unsigned short)];
     signed char unknown_77d_;
-    signed char unknown_77e_;
+    signed char requestedSpriteSet_77e_;
     char unknown_77f_;
     int unknown_780_;
 };
@@ -32,15 +32,15 @@ extern "C" ARM void func_ov023_021dd4cc(Struct_ov023_021dd4cc* arg0, int arg1) {
         if (arg0->unknown_780_ < 0) return;
         var0->RemoveTask(arg0->unknown_780_);
         arg0->unknown_780_ = -1;
-        arg0->unknown_77e_ = arg0->unknown_77d_;
+        arg0->requestedSpriteSet_77e_ = arg0->unknown_77d_;
         return;
     }
-    signed char var2 = arg0->unknown_77e_;
+    signed char var2 = arg0->requestedSpriteSet_77e_;
     if (arg1 == var2) return;
     if (arg0->unknown_780_ >= 0) {
         var0->RemoveTask(arg0->unknown_780_);
         arg0->unknown_780_ = -1;
-        arg0->unknown_77e_ = -1;
+        arg0->requestedSpriteSet_77e_ = -1;
     }
     int var3;
     if (arg1 == 2) {
@@ -57,6 +57,6 @@ extern "C" ARM void func_ov023_021dd4cc(Struct_ov023_021dd4cc* arg0, int arg1) {
 #endif
     }
     arg0->unknown_780_ = var3;
-    arg0->unknown_774_ |= 8;
-    arg0->unknown_77e_ = (char)arg1;
+    arg0->flags_774_ |= 8;
+    arg0->requestedSpriteSet_77e_ = (char)arg1;
 }

@@ -22,8 +22,8 @@ struct Struct_ov031_0223f76c_2 {
     int unknown_4_;
     int unknown_8_;
     int unknown_c_;
-    void* unknown_10_;
-    int unknown_14_;
+    void* pEntries_10_;
+    int entryCount_14_;
     void* unknown_18_;
     void* unknown_1c_;
     void* unknown_20_;
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov031_0223f76c(Struct_ov031_0223ea84* arg0, Struct_ov031
     int var0;
     char* var1;
     int var2 = 0;
-    func_ov031_0223fb60(arg1->unknown_10_, arg1->unknown_14_ * sizeof(Struct_ov031_0223f76c));
+    func_ov031_0223fb60(arg1->pEntries_10_, arg1->entryCount_14_ * sizeof(Struct_ov031_0223f76c));
     if (func_ov031_022411e4(arg0, gContentLengthHeader_ov031_0224c760, &var1) > 0) {
         if (var1[0] == '0' && var1[1] == 0) return 1;
     }
@@ -42,13 +42,13 @@ extern "C" ARM int func_ov031_0223f76c(Struct_ov031_0223ea84* arg0, Struct_ov031
     if (var3 > 0) {
         int var4 = 0;
         int var5 = 0;
-        if (arg1->unknown_14_ > 0) {
+        if (arg1->entryCount_14_ > 0) {
             int var6 = 0;
             do {
                 if (var4 >= var3) { var2 = 1; break; }
                 int var7 = 0;
                 int var8 = var4;
-                Struct_ov031_0223f76c* var9 = (Struct_ov031_0223f76c*)((unsigned char*)arg1->unknown_10_ + var6);
+                Struct_ov031_0223f76c* var9 = (Struct_ov031_0223f76c*)((unsigned char*)arg1->pEntries_10_ + var6);
                 int var10 = 0;
                 var2 = 0;
                 if (var4 < var3) do {
@@ -111,7 +111,7 @@ extern "C" ARM int func_ov031_0223f76c(Struct_ov031_0223ea84* arg0, Struct_ov031
                 } while (var4 < var3);
                 ++var5;
                 var6 += sizeof(Struct_ov031_0223f76c);
-            } while (var5 < arg1->unknown_14_);
+            } while (var5 < arg1->entryCount_14_);
         }
     }
 done:

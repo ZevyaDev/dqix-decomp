@@ -17,11 +17,11 @@ struct Struct_ov031_0221a518 {
     void* unknown_1c24_;
 };
 struct Struct_ov031_0221a518_2 {
-    const char* unknown_0_;
+    const char* pURL_0_;
     int unknown_4_;
     unsigned int unknown_8_;
-    void* unknown_c_;
-    void* unknown_10_;
+    void* pAllocate_c_;
+    void* pFree_10_;
     int unknown_14_;
     int unknown_18_;
 };
@@ -49,12 +49,12 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
     if (data_ov031_0224e69c->unknown_1b40_.uniqueID && !IsContextInactive(&data_ov031_0224e69c->unknown_1b40_)) func_020c9be0();
     Struct_ov031_0221a518_2 var0;
     Struct_ov031_0221a518* var1 = data_ov031_0224e69c;
-    var0.unknown_0_ = data_ov031_02249b54;
+    var0.pURL_0_ = data_ov031_02249b54;
     var0.unknown_4_ = 0;
     var0.unknown_8_ = 0x1000;
-    var0.unknown_c_ = var1->unknown_0_;
-    var0.unknown_10_ = var1->unknown_4_;
-    if (strcmp(var0.unknown_0_, gAccountServerURL_ov031_0224a264) != 0) var0.unknown_14_ = 1;
+    var0.pAllocate_c_ = var1->unknown_0_;
+    var0.pFree_10_ = var1->unknown_4_;
+    if (strcmp(var0.pURL_0_, gAccountServerURL_ov031_0224a264) != 0) var0.unknown_14_ = 1;
     else var0.unknown_14_ = 0;
     var0.unknown_18_ = 20000;
     if (func_ov031_02217c00(var1->unknown_8_, &var0)) {

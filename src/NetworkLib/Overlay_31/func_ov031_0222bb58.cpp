@@ -27,7 +27,7 @@ struct Struct_ov031_0222bb58 {
 struct Struct_ov031_02290c8c_5 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    Struct_ov031_0222bb58* unknown_4_;
+    Struct_ov031_0222bb58* pWork_4_;
 };
 extern Struct_ov031_02290c8c_5 gAccessPointListPage_ov031_02290c8c;
 extern unsigned char gFullScreenTouchRect_ov031_022493b8;
@@ -35,18 +35,18 @@ extern unsigned char gAccessPointListTouchRects_ov031_02248e5c;
 
 // USA: func_ov031_0222bb58
 extern "C" ARM void func_ov031_0222bb58(void) {
-    if (gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_38_ != 0 || gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_57_ != 0) {
+    if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ != 0 || gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_57_ != 0) {
         return;
     }
 
     if (IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) {
-        gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_50_ = -1;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_50_ = -1;
         int var0 = 0;
         unsigned char* var1 = &gAccessPointListTouchRects_ov031_02248e5c;
         do {
             if (IsTouchPressInRect_ov031_0223d49c(var1)) {
                 if (var0 < 4) {
-                    gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_50_ = (signed char)var0;
+                    gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_50_ = (signed char)var0;
                     break;
                 }
                 SetButtonBarChoice_ov031_02222e20(1);
@@ -64,9 +64,9 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         int var3 = 0;
         do {
             if (func_ov031_0223d5ac(var2)) {
-                signed char var4 = gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_50_;
+                signed char var4 = gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_50_;
                 if (var4 != var3) break;
-                unsigned char var5 = gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_51_;
+                unsigned char var5 = gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_51_;
                 if (var3 >= var5) {
                     PlayWifiSetupSoundEffect_ov031_02236878(9);
                     break;
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x200)) {
-        gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
         return;
     }
     if (AreKeysPressedOrRepeated_ov031_0223d394(0x100)) {
@@ -103,7 +103,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x100)) {
-        gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
         return;
     }
     if (AreKeysPressedOrRepeated_ov031_0223d394(0x40)) {
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x40)) {
-        gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
         return;
     }
     if (AreKeysPressedOrRepeated_ov031_0223d394(0x80)) {
@@ -119,6 +119,6 @@ extern "C" ARM void func_ov031_0222bb58(void) {
         return;
     }
     if (AreKeysReleased_ov031_0223d3d4(0x80)) {
-        gAccessPointListPage_ov031_02290c8c.unknown_4_->unknown_59_ = 0;
+        gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_59_ = 0;
     }
 }
