@@ -6,7 +6,7 @@
 #endif
 
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberIndex);
 
 // USA: ClosePartyMemberPanelMenusUnderTactics_ov000_02175628
