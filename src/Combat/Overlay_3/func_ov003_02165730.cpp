@@ -32,7 +32,7 @@ extern "C" void* func_020d6c00(void);
 extern "C" Struct_ov003_02165278* GetNoticeQueue_020936f8(void);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" int func_02046708(struct GlobalFlags_02012de8* globalFlags, unsigned int mask);
+extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWindow);
 
 struct Struct_ov003_02165730 {

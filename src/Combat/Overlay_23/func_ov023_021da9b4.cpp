@@ -63,7 +63,7 @@ extern "C" ARM void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* ar
 }
 #else
 struct Struct_02000c9c_8;
-extern "C" ARM unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
+extern "C" ARM unsigned char func_0200fb08(struct Struct_02000c9c_8* arg0);
 
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimation_0205a254_2;

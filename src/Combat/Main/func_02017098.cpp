@@ -9,9 +9,9 @@ struct SPRSprite_02017098_3;
 struct SoundEffectManager_02108760;
 
 extern "C" struct Struct_02017098_4* GetPotOrBarrel_0201777c(struct Zone3D_02017098* zone, int index);
-extern "C" float _fflt(int value);
-extern "C" float _fmul(float a, float b);
-extern "C" int _ffix(float value);
+extern "C" float _fflt(int arg0);
+extern "C" float _fmul(float arg0, float arg1);
+extern "C" int _ffix(float arg0);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
 extern char data_020ef222[];

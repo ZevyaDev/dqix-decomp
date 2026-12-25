@@ -17,7 +17,7 @@ enum { Enum_0209d8a8_1816 = 0x718 };
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* GetQuestBattleScript_0209dccc();
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void* value);
-extern "C" void* func_ov017_021b8468(int battleManager);
+extern "C" void* func_ov017_021b8468(int arg0);
 extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);

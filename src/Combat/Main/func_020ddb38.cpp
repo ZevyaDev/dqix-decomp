@@ -28,7 +28,7 @@ struct Struct_020a0504;
 extern "C" int func_020ddb20(unsigned int* arg0);
 extern "C" void RemoveHeldItemByIndex_0208386c(struct PartyMemberData_02061c04_22* memberData, int index);
 extern "C" void* GetPanelItem_ov000_02171b9c(void* panel, int itemIndex);
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" void func_020a0504(struct Struct_020a0504* arg0, unsigned int arg1);
 extern "C" int SetBattleRecords_020ac494(void* records);
