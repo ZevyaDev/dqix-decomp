@@ -3,7 +3,6 @@
 #define func_ov005_02155d6c func_ov005_0215735c
 #define func_ov005_0215a2c8 func_ov005_0215b81c
 #define func_ov005_0215a418 func_ov005_0215b96c
-#define func_ov005_0215a620 func_ov005_0215bb74
 #define func_ov005_0215aa44 func_ov005_0215bf64
 #define func_ov005_0215ae7c func_ov005_0215c33c
 #else

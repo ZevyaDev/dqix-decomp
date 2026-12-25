@@ -123,7 +123,7 @@ struct Struct_ov000_02161e30_3;
 extern "C" void func_ov000_021620d8(Struct_ov000_02161e30_3*);
 extern "C" Struct_02048934* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* table, int monsterId);
 extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2* monsterTable, int monsterId);
-extern "C" void func_ov000_02167c28(unsigned char* arg0, int arg1);
+extern "C" void PlaceEnemyInLineup_ov000_02167c28(unsigned char* battleScene, int combatantIndex);
 extern "C" int func_ov000_02161bb8(unsigned char* arg0);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
 extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStats, int isMaxHPFixed);
@@ -180,7 +180,7 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
             Struct_ov000_021620f0_7* currentStats = &battleScene->pBattleSetup_2a0_->enemyCurrentStats_158_[enemySlot];
             InitModifiableCombatStats_020891cc(currentStats);
             if (!enemy) {
-                func_ov000_02167c28((unsigned char*)battleScene, enemySlot + 0xc0);
+                PlaceEnemyInLineup_ov000_02167c28((unsigned char*)battleScene, enemySlot + 0xc0);
                 enemy = &battleScene->enemies_5e24_[enemySlot];
                 InitEnemy_02048614((unsigned char*)enemy);
                 SetCombatantBattleState_02049c88(enemy, &battleScene->enemyBattleStates_6aa4_[enemySlot]);

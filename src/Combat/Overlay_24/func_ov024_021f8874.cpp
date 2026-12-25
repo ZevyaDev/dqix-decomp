@@ -23,7 +23,7 @@ struct Struct_ov024_021f8874_4 {
     unsigned int unknown_10_;
 };
 
-extern "C" int func_ov024_021f87dc(struct Struct_ov024_021f8874* arg0, struct Struct_ov024_021f8874_4* arg1, int* arg2);
+extern "C" int GetActionMPCost_ov024_021f87dc(struct Struct_ov024_021f8874* combatant, struct Struct_ov024_021f8874_4* actionData, int* mpCost);
 
 // USA: func_ov024_021f8874
 extern "C" ARM int func_ov024_021f8874(struct Struct_ov024_021f8874_2* arg0, struct Struct_ov024_021f8874_4* arg1, struct Struct_ov024_021f8874* arg2, int* arg3) {
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov024_021f8874(struct Struct_ov024_021f8874_2* arg0, str
     }
     int var2;
     if (var0) {
-        var2 = func_ov024_021f87dc(arg2, arg1, arg3);
+        var2 = GetActionMPCost_ov024_021f87dc(arg2, arg1, arg3);
     } else {
         var2 = arg1->unknown_8_0_;
     }

@@ -19,7 +19,7 @@ extern "C" void func_ov001_02164248(void* arg0, int arg1, int arg2, int arg3, in
 extern "C" void ResetEventObjectSlot_ov001_0215acb4(Struct_02000c9c_37* eventObjectSlot);
 extern "C" Struct_ov001_0215ab54* GetEventActorState_ov001_0215ab20(int actorIndex);
 extern "C" void ResetEventActorState_ov001_02159d9c(void* actorState);
-extern "C" void func_ov001_02159ea8(void* arg0, int arg1);
+extern "C" void SetEventActorIndex_ov001_02159ea8(void* actorState, int actorIndex);
 
 // USA: BindEventActor_ov001_0215ab54
 extern "C" ARM void BindEventActor_ov001_0215ab54(int objectType, int objectIndex, int actorIndex) {
@@ -50,6 +50,6 @@ extern "C" ARM void BindEventActor_ov001_0215ab54(int objectType, int objectInde
     Struct_ov001_0215ab54* actorState = GetEventActorState_ov001_0215ab20(actorIndex);
     if (actorState == NULL) return;
     ResetEventActorState_ov001_02159d9c(actorState);
-    func_ov001_02159ea8(actorState, actorIndex);
+    SetEventActorIndex_ov001_02159ea8(actorState, actorIndex);
     actorState->radius_90_ = radius;
 }

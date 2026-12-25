@@ -29,7 +29,7 @@ extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 struct PartyMember_02053f7c_3;
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3* member, unsigned short battleId, int isForced);
-extern "C" ARM void func_ov017_021c3f70(unsigned short arg0);
+extern "C" ARM void QueuePartyBattleIdPackets_ov017_021c3f70(unsigned short battleId);
 extern "C" void LoadFileTables_020a0c0c(void);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
@@ -76,7 +76,7 @@ extern "C" ARM void TearDownBattle_ov017_021b6f9c(char* battleManager) {
     GameObject* currentLeader = GameState::GetInstance()->GetUnknownGameObject();
     EnablePlayerControl_020397c0(currentLeader);
     SetPartyMemberBattleId_02053f7c((PartyMember_02053f7c_3*)currentLeader, 0, 0);
-    func_ov017_021c3f70(0);
+    QueuePartyBattleIdPackets_ov017_021c3f70(0);
 
     allocator->ResetAllocatorPointer();
     func_020a3578((Struct_020a3578*)(battleManager + 0x1c));

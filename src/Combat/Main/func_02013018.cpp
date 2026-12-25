@@ -31,32 +31,32 @@ struct Struct_02013018 {
     unsigned int upperMarginZ_6c_;
 };
 
-// USA: func_02013018
-extern "C" ARM void func_02013018(struct Struct_02013018 *arg0) {
-    arg0->id_0_ = 0xffff;
-    arg0->flags_2_ = 0;
-    arg0->alpha_4_0_ = 0x1f;
-    arg0->unknown_4_7_ = 0;
-    arg0->pPlacement_20_ = 0;
-    arg0->pResource_24_ = 0;
-    arg0->positionX_8_ = 0;
-    arg0->positionY_c_ = 0;
-    arg0->positionZ_10_ = 0;
-    arg0->rotation_6_ = 0;
-    arg0->scaleX_14_ = 0x1000;
-    arg0->scaleY_18_ = 0x1000;
-    arg0->scaleZ_1c_ = 0x1000;
-    arg0->pParent_28_ = 0;
-    arg0->pFirstChild_2c_ = 0;
-    arg0->pNextSibling_30_ = 0;
-    arg0->pObject3D_54_ = 0;
-    arg0->unknown_34_ = 0;
-    arg0->unknown_36_ = 0;
-    arg0->currentRotation_38_ = 0;
-    arg0->lowerMarginX_58_ = 0;
-    arg0->lowerMarginY_5c_ = 0;
-    arg0->lowerMarginZ_60_ = 0;
-    arg0->upperMarginX_64_ = 0;
-    arg0->upperMarginY_68_ = 0;
-    arg0->upperMarginZ_6c_ = 0;
+// USA: InitBMDJEntry_02013018
+extern "C" ARM void InitBMDJEntry_02013018(struct Struct_02013018 *entry) {
+    entry->id_0_ = 0xffff;
+    entry->flags_2_ = 0;
+    entry->alpha_4_0_ = 0x1f;
+    entry->unknown_4_7_ = 0;
+    entry->pPlacement_20_ = 0;
+    entry->pResource_24_ = 0;
+    entry->positionX_8_ = 0;
+    entry->positionY_c_ = 0;
+    entry->positionZ_10_ = 0;
+    entry->rotation_6_ = 0;
+    entry->scaleX_14_ = 0x1000;
+    entry->scaleY_18_ = 0x1000;
+    entry->scaleZ_1c_ = 0x1000;
+    entry->pParent_28_ = 0;
+    entry->pFirstChild_2c_ = 0;
+    entry->pNextSibling_30_ = 0;
+    entry->pObject3D_54_ = 0;
+    entry->unknown_34_ = 0;
+    entry->unknown_36_ = 0;
+    entry->currentRotation_38_ = 0;
+    entry->lowerMarginX_58_ = 0;
+    entry->lowerMarginY_5c_ = 0;
+    entry->lowerMarginZ_60_ = 0;
+    entry->upperMarginX_64_ = 0;
+    entry->upperMarginY_68_ = 0;
+    entry->upperMarginZ_6c_ = 0;
 }

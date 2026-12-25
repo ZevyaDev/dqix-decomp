@@ -56,7 +56,7 @@ int FindNPCSpriteSlotByName_02040404(void* spriteCache, const char* name);
 void ReleaseNPCSpriteSlot_0204039c(void* spriteCache, int spriteSlotIndex);
 void ResetNPC_02040504(int* npc);
 void SetNPCByIndex_0203dd10(void* npcManager, int index, int npc);
-void func_ov001_0215acd4(int arg0);
+void ResetEventObjectSlotByIndex_ov001_0215acd4(int actorIndex);
 }
 
 extern "C" void* GetNPCSpriteCache_0203d004(void* npcManager);
@@ -139,7 +139,7 @@ extern "C" ARM void TearDownEventActors_ov001_02154974(struct Struct_ov001_02154
         case 10:
             break;
         }
-        func_ov001_0215acd4(actorEntry->actorIndex_1_);
+        ResetEventObjectSlotByIndex_ov001_0215acd4(actorEntry->actorIndex_1_);
     }
 
     if (eventTask->unknown_f8_0_ == 0) {

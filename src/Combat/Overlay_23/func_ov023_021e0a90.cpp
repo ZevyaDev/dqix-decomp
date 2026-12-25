@@ -4,7 +4,7 @@
 
 struct Struct_020534ac;
 extern "C" void func_ov023_021db314(void* arg0, short* arg1, short* arg2);
-extern "C" void func_ov023_021e0eb8(void* arg0);
+extern "C" void LoadItemInfoPanelPlacesWindow_ov023_021e0eb8(void* panel);
 
 // USA: func_ov023_021e0a90
 extern "C" ARM int func_ov023_021e0a90(void* arg0) {
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov023_021e0a90(void* arg0) {
 
         ((BackgroundLoader*)(var0))->RemoveTask((int)(*(int*)((char*)arg0 + Enum_ov023_021e0a90_1864)));
         *(int*)((char*)arg0 + Enum_ov023_021e0a90_1864) = -1;
-        func_ov023_021e0eb8(arg0);
+        LoadItemInfoPanelPlacesWindow_ov023_021e0eb8(arg0);
         return 0xd;
     }
 

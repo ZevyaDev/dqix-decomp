@@ -21,7 +21,7 @@ extern "C" void ClearCallToArmsState_0200fb40(void* gameState);
 extern "C" int* GetNoticeQueue_020936f8(void);
 extern "C" void QueueNotice_02094030(int*, short, short, int);
 struct Struct_ov017_021c0124;
-extern "C" void func_ov017_021c0124(Struct_ov017_021c0124* arg0, unsigned char arg1);
+extern "C" void ResetCallToArmsTask_ov017_021c0124(Struct_ov017_021c0124* task, unsigned char callerIndex);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
@@ -100,6 +100,6 @@ extern "C" ARM void StartCallToArms_ov017_021bff8c(Struct_ov017_021bff8c* gameRe
         func_ov017_021cf4b0(protagonistObjectIndex, 1);
         QueueNotice_02094030(GetNoticeQueue_020936f8(), 0x2712, -1, callerIndex);
     }
-    func_ov017_021c0124(gameResources->pCallToArmsTask_3b1c_, callerIndex);
+    ResetCallToArmsTask_ov017_021c0124(gameResources->pCallToArmsTask_3b1c_, callerIndex);
     AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pCallToArmsTask_3b1c_);
 }

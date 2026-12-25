@@ -98,7 +98,7 @@ extern "C" Struct_ov000_0217964c_3* GetMessageWindow_020421a0();
 extern "C" int IsDead_02010088(struct Struct_02010088*);
 extern "C" void InitMemberNoun_020e4c74(void*, GameObject*);
 extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
-extern "C" void func_ov017_021c9ad4(unsigned short);
+extern "C" void QueueBattleEndPacket_ov017_021c9ad4(unsigned short);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
@@ -227,7 +227,7 @@ extern "C" ARM void UpdateFleeAttempt_ov026_021db090(BattleScene_ov000_02160da0*
             GameResources* gameResources = GetGameResources();
             GetZone3D_02012fe4();
             unsigned short fieldMonsterId = battleScene->unknown_2a0_->fieldMonsterId_8_;
-            func_ov017_021c9ad4(fieldMonsterId);
+            QueueBattleEndPacket_ov017_021c9ad4(fieldMonsterId);
             DespawnFieldMonster_ov017_021a23b0(gameResources, fieldMonsterId);
         } else if (battleScene->fleeResult_5950_ == 4) {
 #if defined(jpn)

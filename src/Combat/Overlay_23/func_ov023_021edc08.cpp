@@ -79,7 +79,7 @@ extern "C" void* func_0202ae18();
 extern "C" Struct_02081870* GetMessageWindow_020421a0();
 extern "C" unsigned int* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
-extern "C" void func_ov017_021c9ad4(unsigned short);
+extern "C" void QueueBattleEndPacket_ov017_021c9ad4(unsigned short);
 extern "C" void DespawnFieldMonster_ov017_021a23b0(GameResources*, int);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4*, int);
 extern "C" void ResetBattleCamera_ov000_0216d370(void*, int, int, int);
@@ -87,15 +87,15 @@ extern "C" void* GetEffectManager_02057924();
 extern "C" void RemoveEffectResource_02057f00(void*, int);
 extern "C" void DestroyCombatantSlotsAllocator_020d6f0c(Struct_020d6f0c*);
 extern "C" void func_020d6d18(Struct_020d6d18_2*);
-extern "C" void func_ov000_021823a4(char*);
+extern "C" void ReleaseHitsBanner_ov000_021823a4(char*);
 extern "C" BattleNumberPopups_0203a54c* GetBattleNumberPopups_02039e70();
 extern "C" void ReleaseBattleNumberPopupSprites_0203a54c(BattleNumberPopups_0203a54c*);
 extern "C" void ClearSkillTable_0209a338(SkillTable_0200f3a4_8*);
 extern "C" void ClearSpellTable_0209a804(int*);
-extern "C" void func_ov023_021f52a0(void*);
+extern "C" void InitExperienceAdjustTable_ov023_021f52a0(void*);
 extern "C" void ClearMonsterTable_0206efc4(void*);
 extern "C" void PushSubOverlay_020a1ef0(int);
-extern "C" void func_ov023_021f52f8(void*, void*);
+extern "C" void StartExperienceAdjustTableLoad_ov023_021f52f8(void*, void*);
 extern "C" int IsLocalWirelessGuest_0202c540(void*);
 extern "C" void ClearMessageParams_02046380(Struct_02081870*);
 extern "C" Struct_ov023_021edc08_3* GetZone3D_02012fe4();
@@ -129,7 +129,7 @@ extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6
     void* wireless = func_0202ae18();
     Struct_02081870* messageWindow = GetMessageWindow_020421a0();
     SetGlobalFlags_020466e4(func_020d6c00(), 0x20000);
-    func_ov017_021c9ad4(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
+    QueueBattleEndPacket_ov017_021c9ad4(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
     DespawnFieldMonster_ov017_021a23b0(gameResources, battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
     StopMusic_0209c678(&gMusicManager_02109bf4, 0);
     ResetBattleCamera_ov000_0216d370(battleScene->battleCamera_c18_, 0, 0, 1);
@@ -141,7 +141,7 @@ extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6
         func_020d6d18((Struct_020d6d18_2*)battleScene->pCombatantSlots_ea4_);
         battleScene->pCombatantSlots_ea4_ = 0;
     }
-    func_ov000_021823a4(battleScene->hitsBanner_6ffc_);
+    ReleaseHitsBanner_ov000_021823a4(battleScene->hitsBanner_6ffc_);
     ReleaseBattleNumberPopupSprites_0203a54c(GetBattleNumberPopups_02039e70());
     SafeAllocator* const allocator = inline_ov000_02166804(gameResources, 5);
     allocator->Reset();
@@ -165,10 +165,10 @@ extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6
     phaseState->memberRecordCount_2788_ = 0;
     ClearSkillTable_0209a338(&phaseState->skillTable_e8_);
     ClearSpellTable_0209a804(&phaseState->spellTable_f0_);
-    func_ov023_021f52a0(phaseState->experienceAdjustTable_f4_);
+    InitExperienceAdjustTable_ov023_021f52a0(phaseState->experienceAdjustTable_f4_);
     ClearMonsterTable_0206efc4(&phaseState->monsterTable_10c_);
     PushSubOverlay_020a1ef0(1);
-    func_ov023_021f52f8(_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->experienceAdjustTable_f4_, allocator);
+    StartExperienceAdjustTableLoad_ov023_021f52f8(_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_->experienceAdjustTable_f4_, allocator);
     if (IsLocalWirelessGuest_0202c540(wireless) && battleScene->pBattleSetup_2a0_->isLegacyMapBoss_25_) {
 #if defined(jpn)
         GameObject* var10 = var0->GetPartyMemberByIndex(0);

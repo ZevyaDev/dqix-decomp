@@ -25,7 +25,7 @@ extern "C" void func_ov000_021674f4(unsigned char* arg0, int arg1);
 extern "C" unsigned char* func_0208a9b4(void);
 extern "C" void func_0208b4c0(unsigned char* arg0);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
-extern "C" void func_ov000_021750e4(void* arg0);
+extern "C" void UpdatePartyMemberPanelHPColors_ov000_021750e4(void* battleUI);
 extern "C" void RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(void* battleUI);
 
 struct Struct_ov000_021640dc {
@@ -128,7 +128,7 @@ extern "C" ARM void FinishBattleSetup_ov000_021640dc(struct Struct_ov000_021640d
     battleScene->aliveEnemyCount_54bc_ = inline_ov000_021640dc(battleScene->pBattle_29c_)->aliveEnemyCount_1_0_;
     battleScene->battleUI_3760_.scriptedBattleId_20_ = battleScene->pBattleSetup_2a0_->scriptedBattleId_c_;
     battleScene->battleUI_3760_.ownerObjectIndex_1b_ = battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_;
-    func_ov000_021750e4(&battleScene->battleUI_3760_);
+    UpdatePartyMemberPanelHPColors_ov000_021750e4(&battleScene->battleUI_3760_);
     RefreshPartyMemberPanelPoisonTypes_ov000_021760d4(&battleScene->battleUI_3760_);
     ClearFlags00(gameResources, 0x10);
 }

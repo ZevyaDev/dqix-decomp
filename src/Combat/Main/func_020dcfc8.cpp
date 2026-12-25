@@ -12,25 +12,25 @@ extern int gItemDescriptionFileName_020f2a24;
 struct Struct_020dcfc8 { unsigned char unknown_0_[0x18]; };
 
 // JPN: func_020de9cc
-// USA: func_020dcfc8
-extern "C" ARM void func_020dcfc8(int arg0, char* arg1) {
-    if (arg0 > 0 && arg1 != NULL) {
+// USA: GetItemDescription_020dcfc8
+extern "C" ARM void GetItemDescription_020dcfc8(int itemId, char* buffer) {
+    if (itemId > 0 && buffer != NULL) {
 #if defined(jpn)
-        const char* var1;
-        arg1[0] = 0;
-        var1 = data_020f2ca0;
+        const char* natPath;
+        buffer[0] = 0;
+        natPath = data_020f2ca0;
 #else
-        int var2, var3;
-        arg1[0] = 0;
-        var3 = gItemDescriptionPath_020f2a3c;
-        var2 = gItemDescriptionFileName_020f2a24;
+        int natPath, gp2Path;
+        buffer[0] = 0;
+        gp2Path = gItemDescriptionPath_020f2a3c;
+        natPath = gItemDescriptionFileName_020f2a24;
 #endif
-        StringList var0;
-        ((StringList*)((StringTable_0201099c_14*)&var0))->Reset();
+        StringList stringList;
+        ((StringList*)((StringTable_0201099c_14*)&stringList))->Reset();
 #if defined(jpn)
-        GetStringFromNAT(arg1, var1, arg0, 0, true);
+        GetStringFromNAT(buffer, natPath, itemId, 0, true);
 #else
-        GetStringFromNAT((char*)((int)arg1), (const char*)((void*)var2), arg0, 0, 1, (const char*)(var3));
+        GetStringFromNAT((char*)((int)buffer), (const char*)((void*)natPath), itemId, 0, 1, (const char*)(gp2Path));
 #endif
     }
 }

@@ -16,7 +16,7 @@ extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void ResetDefeatedMonsterListMenu_ov014_02186a70(void* defeatedMonsterList);
 extern "C" void func_ov014_021868b8(void* arg0, SafeAllocator* arg1);
 extern "C" int func_ov014_02186bc8(void* arg0, unsigned int arg1);
-extern "C" void func_ov014_02186b30(void* arg0);
+extern "C" void ReleaseDefeatedMonsterListMenu_ov014_02186b30(void* defeatedMonsterList);
 extern "C" int UpdateVRAMBankSwitchLoad_02097a04(void* bankSwitch);
 extern "C" void RestoreVRAMBanks_02097b34(void* bankSwitch);
 extern char gMainHeap_02114e20;
@@ -76,7 +76,7 @@ extern "C" ARM void UpdateDefeatedMonsterListTask_ov017_021c03a4(Struct_ov017_02
     if (task->step_24_ != 3) {
         return;
     }
-    func_ov014_02186b30(task->pDefeatedMonsterList_20_);
+    ReleaseDefeatedMonsterListMenu_ov014_02186b30(task->pDefeatedMonsterList_20_);
     RestoreVRAMBanks_02097b34(task->pBankSwitch_1c_);
     FreeDefeatedMonsterListTaskMemory_ov017_021c0364(task);
     LoadFileTables_020a0c0c();

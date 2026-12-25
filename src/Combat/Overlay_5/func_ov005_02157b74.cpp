@@ -109,7 +109,7 @@ extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStat
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void AddEquipmentToBag_0207c378(char* bag, short itemId, int count, int category);
 extern "C" void ShowSelectedEquipItemInfo_ov005_021551fc(char*, int, int);
-extern "C" void func_ov005_02155544(Struct_ov005_02157b74_2* arg0);
+extern "C" void FillEquipMenuEquippedItemSlots_ov005_02155544(Struct_ov005_02157b74_2* equipMenuUI);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02157b74_2* equipMenuUI);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
@@ -192,7 +192,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         }
         arg0->unknown_2d90_[arg0->unknown_3dbb_].unknown_0_ = -1;
         ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
-        func_ov005_02155544(arg0);
+        FillEquipMenuEquippedItemSlots_ov005_02155544(arg0);
         arg0->unknown_3dcc_ |= 0x10;
         arg0->unknown_3da8_ = 0;
         arg0->unknown_3dac_ = arg0->unknown_3dbc_;
@@ -329,7 +329,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     }
 
     func_ov023_021e4e1c(var2, var4, arg1, gEquipMenuItemCategories_ov005_0215cd30[arg0->unknown_3dbc_]);
-    func_ov005_02155544(arg0);
+    FillEquipMenuEquippedItemSlots_ov005_02155544(arg0);
     arg0->unknown_3dcc_ |= 0x10;
     arg0->unknown_3da8_ = 0;
     arg0->unknown_3dac_ = arg0->unknown_3dbc_;

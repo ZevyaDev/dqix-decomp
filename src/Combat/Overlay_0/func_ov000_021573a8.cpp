@@ -10,7 +10,7 @@ class GameState {public:static GameState* GetInstance();GameObject* GetCombatant
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*,int);extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*,int);
 struct Struct_02085c80 {char unknown_0_[0x29c];unsigned int unknown_29c_0_:4,weaponType_29c_4_:5,unknown_29d_1_:23;char unknown_2a0_[0xc];short weaponItemId_2ac_;};
 extern "C" unsigned char* func_02053c6c(unsigned char*);
-extern "C" float func_02084fc8(char*);extern "C" int func_02085c80(Struct_02085c80*);
+extern "C" float GetEquipmentMPAbsorptionRate_02084fc8(char*);extern "C" int func_02085c80(Struct_02085c80*);
 struct Random;int NextRandomMax(Random*,int);float NextRandomFloatBetween(Random*,float,float);
 #define IsParty(n) ((n)>=0&&(n)<=3?1:0)
 // USA: RollMPAbsorption_ov000_021573a8
@@ -27,7 +27,7 @@ extern "C" ARM int RollMPAbsorption_ov000_021573a8(Random* random,int actorIndex
   {unsigned int maxMP=partyMember->inline_ov000_021573a8_2();unsigned int currMP=partyMember->inline_ov000_021573a8();if(currMP>=maxMP)return 0;}
   float susceptibility=(float)(int)target->unknown_138_->mpAbsorptionSusceptibility_49_;if(susceptibility<=0)return 0;
   susceptibility/=100.0f;
-  float equipmentAbsorptionRate=func_02084fc8((char*)memberData);
+  float equipmentAbsorptionRate=GetEquipmentMPAbsorptionRate_02084fc8((char*)memberData);
   float skillAbsorptionBonus=(float)func_02085c80(memberData);
   float absorptionRate=(equipmentAbsorptionRate+skillAbsorptionBonus)/100.0f;
   float maxAbsorption=(float)damage*absorptionRate;

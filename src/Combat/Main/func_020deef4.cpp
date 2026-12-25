@@ -13,10 +13,10 @@ struct Struct_020deef4 {
 extern "C" int func_020deeb8(int arg0, struct Struct_020deeb8* arg1, int arg2, int arg3, int arg4);
 extern "C" int FillItemTableByIds_020def98(int allocator, void* itemTable, void* fileTable, short* itemIds, int itemIdCount);
 
-// USA: func_020deef4
-extern "C" ARM int func_020deef4(int arg0, int arg1, int arg2, short* arg3, short arg4) {
-    struct Struct_020deef4 var0;
-    struct Struct_020deeb8 var1;
-    func_020deeb8((int)&var0, &var1, arg0, arg1, arg2);
-    return FillItemTableByIds_020def98(0, &var1, &var0, arg3, arg4);
+// USA: LoadItemsByIds_020deef4
+extern "C" ARM int LoadItemsByIds_020deef4(int items, int fileData, int fileSize, short* itemIds, short itemIdCount) {
+    struct Struct_020deef4 fileTable;
+    struct Struct_020deeb8 itemTable;
+    func_020deeb8((int)&fileTable, &itemTable, items, fileData, fileSize);
+    return FillItemTableByIds_020def98(0, &itemTable, &fileTable, itemIds, itemIdCount);
 }

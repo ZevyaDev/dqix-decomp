@@ -175,7 +175,7 @@ extern "C" int func_02085154(unsigned char* arg0);
 extern "C" int func_020851d8(unsigned char* arg0);
 int NextRandomMax(Random*, int);
 extern "C" int func_02085128(unsigned char* arg0);
-extern "C" void func_ov000_0215cd80(void*);
+extern "C" void ResetActionChain_ov000_0215cd80(void*);
 
 extern signed char data_ov024_021fe798[];
 struct Struct_ov024_021fe778 { float multipliers_0_[4]; };
@@ -537,7 +537,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
             actionRunner->pCurrentAction_4_->chainLevel_b_5_ = chainLevel;
         }
     } else {
-        func_ov000_0215cd80(actionRunner->pBattle_10_);
+        ResetActionChain_ov000_0215cd80(actionRunner->pBattle_10_);
     }
 
     int finalDamage = damage;

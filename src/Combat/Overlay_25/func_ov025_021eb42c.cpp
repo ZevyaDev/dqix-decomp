@@ -11,12 +11,12 @@ struct Struct_ov025_021e88d8 {
 extern "C" void ClearBattleEffectLoad_ov025_021e8a20(struct Struct_ov025_021e88d8* effectLoad);
 extern "C" int func_ov025_021eb188(void* arg0, struct Struct_ov025_021e88d8* arg1);
 
-// USA: func_ov025_021eb42c
-extern "C" ARM int func_ov025_021eb42c(void* arg0, short arg1, short arg2) {
-    struct Struct_ov025_021e88d8 var0;
-    ClearBattleEffectLoad_ov025_021e8a20(&var0);
-    var0.effectId_4_ = arg1;
-    var0.effectFileNumber_6_ = arg2;
-    var0.effectNameKind_8_ = 0;
-    return func_ov025_021eb188(arg0, &var0);
+// USA: QueueBattleEffectLoad_ov025_021eb42c
+extern "C" ARM int QueueBattleEffectLoad_ov025_021eb42c(void* bactResources, short effectId, short effectFileNumber) {
+    struct Struct_ov025_021e88d8 effectLoad;
+    ClearBattleEffectLoad_ov025_021e8a20(&effectLoad);
+    effectLoad.effectId_4_ = effectId;
+    effectLoad.effectFileNumber_6_ = effectFileNumber;
+    effectLoad.effectNameKind_8_ = 0;
+    return func_ov025_021eb188(bactResources, &effectLoad);
 }

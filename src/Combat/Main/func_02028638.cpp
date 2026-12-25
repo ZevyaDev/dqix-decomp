@@ -4,43 +4,43 @@ struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 extern "C" int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
 
 struct Struct_02028638 {
-    unsigned char unknown_0_;
+    unsigned char id_0_;
     unsigned char unknown_1_[3];
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
+    short positionX_4_;
+    short positionY_6_;
+    short positionZ_8_;
     unsigned char unknown_a_[6];
 };
 
 struct Struct_02028638_2 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char nodeCount_2_;
     unsigned char unknown_3_[1];
-    struct Struct_02028638* unknown_4_;
+    struct Struct_02028638* pNodes_4_;
 };
 
-// USA: func_02028638
-extern "C" ARM int func_02028638(struct Struct_02028638_2* arg0, struct Position_02028460_3* arg1) {
-    if (arg0->unknown_2_ == 0) return 0;
+// USA: FindNearestNodeId_02028638
+extern "C" ARM int FindNearestNodeId_02028638(struct Struct_02028638_2* graph, struct Position_02028460_3* position) {
+    if (graph->nodeCount_2_ == 0) return 0;
 
-    struct Struct_02028638* var0 = arg0->unknown_4_;
-    struct Position_02028460_3 var1;
-    var1.x_0_ = (int)var0[0].unknown_4_ << 12;
-    var1.y_4_ = (int)var0[0].unknown_6_ << 12;
-    var1.z_8_ = (int)var0[0].unknown_8_ << 12;
-    int var2 = 0;
-    int var3 = Vector3fix_Distance(arg1, &var1);
+    struct Struct_02028638* nodes = graph->pNodes_4_;
+    struct Position_02028460_3 firstNodePosition;
+    firstNodePosition.x_0_ = (int)nodes[0].positionX_4_ << 12;
+    firstNodePosition.y_4_ = (int)nodes[0].positionY_6_ << 12;
+    firstNodePosition.z_8_ = (int)nodes[0].positionZ_8_ << 12;
+    int nearestNodeId = 0;
+    int nearestDistance = Vector3fix_Distance(position, &firstNodePosition);
 
-    for (int var4 = 1; var4 < arg0->unknown_2_; var4++) {
-        struct Position_02028460_3 var5;
-        var5.x_0_ = (int)var0[var4].unknown_4_ << 12;
-        var5.y_4_ = (int)var0[var4].unknown_6_ << 12;
-        var5.z_8_ = (int)var0[var4].unknown_8_ << 12;
-        int var6 = Vector3fix_Distance(arg1, &var5);
-        if (var6 < var3) {
-            var2 = var0[var4].unknown_0_;
-            var3 = var6;
+    for (int i = 1; i < graph->nodeCount_2_; i++) {
+        struct Position_02028460_3 nodePosition;
+        nodePosition.x_0_ = (int)nodes[i].positionX_4_ << 12;
+        nodePosition.y_4_ = (int)nodes[i].positionY_6_ << 12;
+        nodePosition.z_8_ = (int)nodes[i].positionZ_8_ << 12;
+        int distance = Vector3fix_Distance(position, &nodePosition);
+        if (distance < nearestDistance) {
+            nearestNodeId = nodes[i].id_0_;
+            nearestDistance = distance;
         }
     }
-    return var2;
+    return nearestNodeId;
 }

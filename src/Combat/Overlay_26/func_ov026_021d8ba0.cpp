@@ -227,7 +227,7 @@ void ResetToPartyCommandMenu_ov000_02174c14(void*);
 void ShowIncapacitatedPanelStatusText_ov000_021814bc(void*);
 void FillPartyMemberPanel_ov026_021dc8fc( BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
 void* memset(void*, int, unsigned int);
-void func_ov000_0217fcc4(void*, int);
+void DeactivatePartyMemberPanelMenus_ov000_0217fcc4(void*, int);
 int IsLocalWirelessGuest_0202c540(int*);
 void func_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
 int func_ov026_021ddd84(GameResources*, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, int);
@@ -250,7 +250,7 @@ int IsNotLocalWirelessGuest_0202c508(int*);
 void func_ov000_02175be4(void*);
 void UpdateCoOpDeGraceIntro_ov026_021db5a4( BattleScene_ov000_02160da0*);
 void EndCoOpDeGraceIntro_ov026_021dbba8( BattleScene_ov000_02160da0*);
-void func_ov000_0217457c(void*, int);
+void RefreshPartyMemberPanelCommandTexts_ov000_0217457c(void*, int);
 unsigned char ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*);
 void* GetBattleCamera_ov000_02160f14( BattleScene_ov000_02160da0*);
 void SendCombatantCells_ov017_021c894c(unsigned short);
@@ -833,13 +833,13 @@ state1:
         }
         if (battle->turnCount_8e20_ == 0 && battleScene->pBattle_29c_->surpriseSide_8e49_ == 2) {
             func_ov000_02181364(battleScene->unknown_3760_);
-            func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
+            DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleScene->unknown_3760_, -1);
             battleScene->unknown_772f_ = 0;
         }
         if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
             if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
                 func_ov000_02181364(battleScene->unknown_3760_);
-                func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
+                DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleScene->unknown_3760_, -1);
                 func_ov000_021816e8(battleScene->unknown_3760_, -1);
                 func_ov000_02181694(battleScene->unknown_3760_, 0);
                 battleScene->unknown_772f_ = 0;
@@ -1060,7 +1060,7 @@ state1:
                 isCommandInputDone = 1;
             }
             if (isCommandInputDone) {
-                func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
+                DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleScene->unknown_3760_, -1);
             }
             if (func_ov000_02168720((char*)battleScene) > 0 || messageWindow->unknown_998_ != 0) {
                 isCommandInputDone = 0;
@@ -1132,8 +1132,8 @@ state1:
             battleScene->isCommandInputDone_54e0_ = isCommandInputDone ? 1 : 0;
             if (isCommandInputDone) {
                 CollapsePartyMemberPanels_ov000_021813d4(battleScene->unknown_3760_);
-                func_ov000_0217fcc4(battleScene->unknown_3760_, -1);
-                func_ov000_0217457c(battleScene->unknown_3760_, -1);
+                DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleScene->unknown_3760_, -1);
+                RefreshPartyMemberPanelCommandTexts_ov000_0217457c(battleScene->unknown_3760_, -1);
                 if (battleScene->unknown_7712_ == -1) {
                     battleScene->unknown_7710_ = 60;
                     UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);

@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
-struct Struct_020407c4 { unsigned int unknown_0_[3]; };
+struct Struct_020407c4 { unsigned int components_0_[3]; };
 struct Struct_020407c4_2;
-extern "C" void func_020407c4(Struct_020407c4* arg0, Struct_020407c4_2* arg1);
+extern "C" void GetNPCRotation_020407c4(Struct_020407c4* outRotation, Struct_020407c4_2* npc);
 
 struct Struct_ov001_021644c8 { int unknown_0_; char unknown_4_[8]; void* unknown_c_; };
 
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov001_021644c8(Struct_ov001_021644c8* arg0, int arg1, Ve
             Struct_020407c4 var2;
             var1 = var0->unknown_c_;
             if (var1 == 0) return 0;
-            func_020407c4(&var2, (Struct_020407c4_2*)var1);
+            GetNPCRotation_020407c4(&var2, (Struct_020407c4_2*)var1);
             *arg2 = *(Vector3i*)&var2;
             return 1;
         }

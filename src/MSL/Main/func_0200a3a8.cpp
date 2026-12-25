@@ -19,7 +19,7 @@ extern "C" int func_02009d1c(const Struct_020026b4* arg0, const Struct_020026b4*
 extern "C" int func_02009dfc(const Struct_020026b4* arg0, const Struct_020026b4* arg1);
 extern "C" void func_02009edc(Struct_020026b4* arg0, const Struct_020026b4* arg1, const Struct_020026b4* arg2);
 extern "C" void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value);
-extern "C" int func_0200aa74(double arg0);
+extern "C" int ClassifyDouble_0200aa74(double value);
 
 extern float data_020eecc4;
 extern double data_020eef34[];
@@ -105,7 +105,7 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
 
         result = MultiplyByPowerOfTwo_020091d8(result, remainingExponent);
 
-        if (func_0200aa74(result) == 2) {
+        if (ClassifyDouble_0200aa74(result) == 2) {
             result = 1.7976931348623157e+308;
         }
 
@@ -130,7 +130,7 @@ extern "C" ARM double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* dec
             while (1) {
                 if (isResultTooSmall) {
                     ++*neighborBits;
-                    if (func_0200aa74(neighbor) == 2) {
+                    if (ClassifyDouble_0200aa74(neighbor) == 2) {
                         goto done;
                     }
                 } else {

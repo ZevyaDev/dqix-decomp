@@ -8,7 +8,7 @@ struct Struct_020200c0_3 {
     short height_a_;
 };
 
-extern "C" void func_02020520(struct Struct_020200c0_3* arg0);
+extern "C" void ClearCanvasRect_02020520(struct Struct_020200c0_3* rect);
 
 // USA: BuildCanvasRects_02023064
 extern "C" ARM void BuildCanvasRects_02023064(struct Struct_020200c0_3* rects, unsigned int rectCount, short* rectXs, short* rectYs, short* rectWidths, short* rectHeights) {
@@ -16,7 +16,7 @@ extern "C" ARM void BuildCanvasRects_02023064(struct Struct_020200c0_3* rects, u
     unsigned int i;
     for (i = 0; i < rectCount; i++) {
         struct Struct_020200c0_3* rect = &rects[i];
-        func_02020520(rect);
+        ClearCanvasRect_02020520(rect);
         rect->characterOffset_0_ = characterOffset;
         rect->x_4_ = rectXs[i];
         rect->y_6_ = rectYs[i];

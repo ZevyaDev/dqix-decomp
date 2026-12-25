@@ -24,7 +24,7 @@ struct Struct_020fdc60_3 {
     unsigned char unknown_3_;
 };
 
-extern "C" void func_0201f9b8(Struct_020fdcb0_3 *arg0);
+extern "C" void ResetPartyStatsCacheEntry_0201f9b8(Struct_020fdcb0_3 *stats);
 extern "C" void func_0201f9e8(Struct_020fdc60_3 *arg0);
 extern "C" void ClearTreasureMarkers_02026644(char *subScreenDisplay);
 
@@ -52,7 +52,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     ResetSubScreenDisplay_02020720(arg0);
 
     for (int var0 = 0; var0 < 4; var0++) {
-        func_0201f9b8(&gPartyStatsCache_020fdcb0[var0]);
+        ResetPartyStatsCacheEntry_0201f9b8(&gPartyStatsCache_020fdcb0[var0]);
         (&data_020fdcce)[var0 * 0x20] = 0;
         func_0201f9e8((Struct_020fdc60_3 *) &gPartyMemberPanels_020fdc60[var0]);
     }
@@ -96,7 +96,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->worldMapImageLoadTaskId_a20_ = -1;
     arg0->worldMapSpriteLoadTaskId_a24_ = -1;
     arg0->worldMapScriptLoadTaskId_a28_ = -1;
-    arg0->unknown_a2c_ = -1;
+    arg0->treasureArchiveLoadTaskId_a2c_ = -1;
     arg0->shipMapPositionsLoadTaskId_a30_ = -1;
     for (int var1 = 0; var1 < 8; var1++) {
         arg0->imageLoadTaskIds_9d8_[var1] = -1;

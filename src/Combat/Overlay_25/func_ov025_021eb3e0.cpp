@@ -10,17 +10,17 @@ struct Struct_ov025_021e88d8 {
 
 extern "C" void ClearBattleEffectLoad_ov025_021e8a20(struct Struct_ov025_021e88d8* effectLoad);
 
-// USA: func_ov025_021eb3e0
-extern "C" ARM void* func_ov025_021eb3e0(void* arg0) {
-    struct Struct_ov025_021e88d8* var0 = (struct Struct_ov025_021e88d8*)((char*)arg0 + 0x194 + 0x400);
-    unsigned char var1 = 0;
-    while (var1 < 4) {
-        if (var0->loadState_9_ == 0) {
-            ClearBattleEffectLoad_ov025_021e8a20(var0);
-            return var0;
+// USA: FindFreeBattleEffectLoad_ov025_021eb3e0
+extern "C" ARM void* FindFreeBattleEffectLoad_ov025_021eb3e0(void* bactResources) {
+    struct Struct_ov025_021e88d8* effectLoad = (struct Struct_ov025_021e88d8*)((char*)bactResources + 0x194 + 0x400);
+    unsigned char i = 0;
+    while (i < 4) {
+        if (effectLoad->loadState_9_ == 0) {
+            ClearBattleEffectLoad_ov025_021e8a20(effectLoad);
+            return effectLoad;
         }
-        var1++;
-        var0++;
+        i++;
+        effectLoad++;
     }
     return 0;
 }

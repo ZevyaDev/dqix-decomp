@@ -22,7 +22,7 @@ extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
 extern "C" int FindNearestCell_ov025_021e1540(int);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e16c8_7*, const int*);
 extern "C" void func_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char*, Struct_ov025_021e16c8_2*, Struct_ov025_021e16c8_2*, void*, void*);
-extern "C" void func_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
+extern "C" void MarkCellDistances_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
 extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
 extern "C" void func_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
 extern "C" unsigned int func_ov025_021e161c(int, int, unsigned char*, int);
@@ -71,9 +71,9 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
         unsigned int extraRingCount = (targetMonsterBattleData->unknown_10_ << 1) >> 30;
         if (extraRingCount) { wantedDistance += extraRingCount; firstRing += extraRingCount; }
     }
-    func_ov025_021e120c(cellDistances, targetCell, wantedDistance, firstRing, 0);
+    MarkCellDistances_ov025_021e120c(cellDistances, targetCell, wantedDistance, firstRing, 0);
     if (isActor) {
-        func_ov025_021e120c(targetDistances, targetCell, wantedDistance, firstRing, 0);
+        MarkCellDistances_ov025_021e120c(targetDistances, targetCell, wantedDistance, firstRing, 0);
         inline_ov025_021e120c_2(targetDistances, targetCell, targetEntry->cellMark_1_);
         unsigned int fillRadius = 0;
         if (targetMonsterBattleData) {
@@ -127,7 +127,7 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
         Struct_ov025_021e16c8_6* currentActionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), action->actionId_0_);
         if (currentActionData && (currentActionData->unknown_18_ << 16) >> 28 != 2) {
             memset(nearDistances, 0, 81);
-            func_ov025_021e120c(nearDistances, targetCell, 1, firstRing, 0);
+            MarkCellDistances_ov025_021e120c(nearDistances, targetCell, 1, firstRing, 0);
             int currentCell = GetCombatantCell_020493a4((unsigned char*)combatantEntry->pCombatant_8_);
             if ((currentCell < 81 && nearDistances[currentCell] == 1) || targetCell == currentCell) destinationCell = (unsigned char)currentCell;
         }

@@ -10,7 +10,7 @@ extern "C" Struct_ov004_02154350_3* func_ov011_021845f8(void*, int);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" void func_ov004_02153b6c(void*, int, int, int, short*, short*);
-extern "C" void func_ov004_021545f0(Struct_ov004_02154350_2*, int, short, short, unsigned char, unsigned char);
+extern "C" void SetWardrobeCompletionCategoryEntry_ov004_021545f0(Struct_ov004_02154350_2*, int, short, short, unsigned char, unsigned char);
 extern "C" void ResetItemSortOrder_ov023_021e1518(void*);
 extern "C" void func_ov023_021e1474(Struct_ov002_0215b2c8*, ItemTable_0201099c_10*);
 extern Struct_ov004_02154350_2* gWardrobeCompletion_ov004_021707c0;
@@ -58,15 +58,15 @@ extern "C" ARM int func_ov004_02154350(void* arg0) {
     signed char var6;
     for (var6 = 0; var6 <= 11; var6++) {
         func_ov004_02153b6c(arg0, -1, 0, var6, &var3, &var4);
-        func_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, 0, var6, var4, var3);
+        SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, 0, var6, var4, var3);
         var5++;
     }
     for (var6 = 1; var6 <= 6; var6++, var5++) {
         func_ov004_02153b6c(arg0, -1, var6, -1, &var3, &var4);
-        func_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, var6, -1, var4, var3);
+        SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, var6, -1, var4, var3);
     }
     func_ov004_02153b6c(arg0, -1, 7, -1, &var3, &var4);
-    func_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, 7, -1, var4, var3);
+    SetWardrobeCompletionCategoryEntry_ov004_021545f0(gWardrobeCompletion_ov004_021707c0, var5, 7, -1, var4, var3);
     Struct_ov004_02154350_2* var7 = gWardrobeCompletion_ov004_021707c0;
     for (unsigned char var8 = 0; var8 < 20; var8++) {
         Struct_ov004_02154350* var9 = &var7->categoryEntries_0_[var8];

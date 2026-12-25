@@ -9,7 +9,7 @@ struct Struct_02048850_2;
 struct Struct_02010604;
 
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
-extern "C" void func_ov000_02167c28(unsigned char* arg0, int arg1);
+extern "C" void PlaceEnemyInLineup_ov000_02167c28(unsigned char* battleScene, int combatantIndex);
 extern "C" unsigned char* FindMonsterBattleData_02070fd0(struct Struct_02070b6c_3* table, int monsterId);
 extern "C" struct Struct_02048850_2* FindMonsterData_0206f4f0(struct Struct_0206f01c_2* monsterTable, int monsterId);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
@@ -59,7 +59,7 @@ extern "C" ARM void RebuildEnemyAsNextMonster_ov000_02161c0c(unsigned char* batt
     }
     if (enemyModel == 0) return;
 
-    func_ov000_02167c28(battleScene, combatantIndex);
+    PlaceEnemyInLineup_ov000_02167c28(battleScene, combatantIndex);
     unsigned short monsterId = *(unsigned short*)(enemy + 0x186);
     unsigned char groupIndex = enemy[0x18c];
     unsigned char nameSuffixIndex = enemy[0x18d];

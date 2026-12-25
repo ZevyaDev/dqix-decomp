@@ -115,7 +115,7 @@ extern "C" unsigned char GetRedirectStep_ov025_021dcc64(void* battleScene);
 extern "C" void func_ov025_021dcc58(void* arg0, unsigned char arg1);
 extern "C" int func_ov000_02162954(void* arg0);
 extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
-extern "C" void func_ov025_021ebb24(struct Struct_ov025_021ebb90_6* arg0);
+extern "C" void ResetResultDisplay_ov025_021ebb24(struct Struct_ov025_021ebb90_6* resultDisplay);
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2* action, int index);
 extern "C" struct Struct_ov025_021ebb90* FindActionData_02079e2c(char* actionTables, int actionId);
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov025_021ebb90(struct Struct_ov025_021e9778_4* arg0) {
                     if (var12[Enum_ov025_021ebb90_28414] != 4) return;
                     if (IsBattleMessageQueueIdle_ov025_021ed2f4(arg0->pMessageQueue_30c_) == 0) return;
                 }
-                func_ov025_021ebb24(&arg0->resultDisplays_0_[var17]);
+                ResetResultDisplay_ov025_021ebb24(&arg0->resultDisplays_0_[var17]);
                 if (arg0->displayCount_300_ != 0) arg0->displayCount_300_--;
                 continue;
             }

@@ -58,7 +58,7 @@ struct KeyManager {
     Struct_0200f3a4_11 palTimers_7f8c_[3];
 };
 extern "C" int func_02011fb4(unsigned char*, Struct_02011b68);
-extern "C" void func_0200fad4(Struct_0200f3a4_11*);
+extern "C" void ResetPalTimer_0200fad4(Struct_0200f3a4_11*);
 
 // USA: UpdatePalSharedTimes_02011b68
 extern "C" ARM void UpdatePalSharedTimes_02011b68(KeyManager* gameState) {
@@ -108,7 +108,7 @@ checkedKey:
             for (int j = 0; j < 3; j++) {
                 if (!gameState->palTimers_7f8c_[j].flags_6_.isActive_0_0_) {
                     Struct_0200f3a4_11* timer = &gameState->palTimers_7f8c_[j];
-                    func_0200fad4(timer);
+                    ResetPalTimer_0200fad4(timer);
                     gameState->palTimers_7f8c_[j].flags_6_.isActive_0_0_ = 1;
                     timer->playerId_0_ = newPlayerIds[i];
                     break;
@@ -139,6 +139,6 @@ checkedKey:
         }
     }
     for (int i = 0; i < 3; i++) {
-        if (!gameState->palTimers_7f8c_[i].flags_6_.isActive_0_0_) func_0200fad4(&gameState->palTimers_7f8c_[i]);
+        if (!gameState->palTimers_7f8c_[i].flags_6_.isActive_0_0_) ResetPalTimer_0200fad4(&gameState->palTimers_7f8c_[i]);
     }
 }

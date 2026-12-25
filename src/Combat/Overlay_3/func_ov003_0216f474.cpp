@@ -4,18 +4,18 @@
 extern "C" char *GetMessageWindow_020421a0(void);
 extern "C" char *GetZone3D_02012fe4(void);
 extern "C" void OpenGuestMenu_ov003_0216fc58(void *guestList, int isInRoyalSuite, int entryIndex);
-extern "C" void func_ov003_0216ff90(void *arg0);
-extern "C" void func_ov003_0216fe74(void *arg0, int arg1, int arg2, int arg3);
-extern "C" void func_ov003_02170960(void *arg0, int arg1, void *arg2);
+extern "C" void CloseGuestMenuWindow_ov003_0216ff90(void *guestList);
+extern "C" void RefreshGuestMenuWindow_ov003_0216fe74(void *guestList, int isInRoyalSuite, int arg2, int entryIndex);
+extern "C" void StartGuestListMessage_ov003_02170960(void *guestList, int stringId, void *guest);
 #if defined(jpn)
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2 *, int, char *);
 extern "C" void func_ov003_021701e4(void *arg0, int arg1);
 #define REGION_NOTIFY(self, a, item) func_ov003_021701e4(self, a)
 #else
-#define REGION_NOTIFY(self, a, item) func_ov003_02170960(self, a, item)
+#define REGION_NOTIFY(self, a, item) StartGuestListMessage_ov003_02170960(self, a, item)
 #endif
-extern "C" void func_ov003_02170898(void *arg0);
+extern "C" void RefreshGuestListPages_ov003_02170898(void *guestList);
 extern "C" void func_ov003_02170688(void *arg0);
 extern "C" void func_02098630(void *arg0, void *arg1, int arg2, int arg3);
 extern "C" int GetMessageChoice_020457e0(void *window);
@@ -30,7 +30,7 @@ struct Struct_02098eac;
 extern "C" Struct_ov003_0216f474 *func_ov003_0216f414(Struct_ov003_0216efdc_2 *arg0, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *manager, int soundEffectIndex, int handle);
 extern "C" int func_02098970(Struct_02098970 *arg0, Struct_02098970_2 *arg1);
-extern "C" void func_ov003_0216fb6c(char *arg0);
+extern "C" void ClearKeptGuestNumbers_ov003_0216fb6c(char *guestRecords);
 extern "C" int func_02098e70(Struct_02098e70 *arg0);
 extern "C" int func_02098eac(Struct_02098eac *arg0);
 
@@ -140,7 +140,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
         }
         if (g_keyManager.TestKeysPressed(2) != 0) {
             guestList->touchedRow_7_ = -1;
-            func_ov003_0216ff90(guestList);
+            CloseGuestMenuWindow_ov003_0216ff90(guestList);
             guestList->state_1_  = 2;
             guestList->step_2_ = 0;
         } else {
@@ -148,17 +148,17 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
                 switch (guestList->menuCursorIndex_8_) {
                     case 0:
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                        func_ov003_0216ff90(guestList);
+                        CloseGuestMenuWindow_ov003_0216ff90(guestList);
                         guestList->step_2_ = 2;
                         break;
                     case 1:
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                        func_ov003_0216ff90(guestList);
+                        CloseGuestMenuWindow_ov003_0216ff90(guestList);
                         guestList->step_2_ = 3;
                         break;
                     case 2:
                         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-                        func_ov003_0216ff90(guestList);
+                        CloseGuestMenuWindow_ov003_0216ff90(guestList);
                         guestList->touchedRow_7_  = -1;
                         guestList->state_1_  = 2;
                         guestList->step_2_ = 0;
@@ -173,9 +173,9 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             }
         }
         if (cursorGuest->suiteNumber_c_4_ == 9 || cursorGuest->suiteNumber_c_4_ == 0xa) {
-            func_ov003_0216fe74(guestList, 1, guestList->menuCursorIndex_8_, guestList->touchedMenuIndex_9_);
+            RefreshGuestMenuWindow_ov003_0216fe74(guestList, 1, guestList->menuCursorIndex_8_, guestList->touchedMenuIndex_9_);
         } else {
-            func_ov003_0216fe74(guestList, 0, guestList->menuCursorIndex_8_, guestList->touchedMenuIndex_9_);
+            RefreshGuestMenuWindow_ov003_0216fe74(guestList, 0, guestList->menuCursorIndex_8_, guestList->touchedMenuIndex_9_);
         }
     } else if (step == 2) {
         Struct_ov003_0216f474_3 *movedGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
@@ -187,12 +187,12 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             messageWindow->isOpen_998_   = 1;
             Struct_ov003_0216f474_3 guestCopy = *movedGuest;
             func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) movedGuest);
-            func_ov003_02170898(guestList);
+            RefreshGuestListPages_ov003_02170898(guestList);
             func_ov003_02170688(guestList);
-            func_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
+            ClearKeptGuestNumbers_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
             func_02098630(zone + Enum_ov003_0216f474_2112, &guestCopy, 0, 0);
-            func_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
-            func_ov003_02170898(guestList);
+            ClearKeptGuestNumbers_ov003_0216fb6c(zone + Enum_ov003_0216f474_2112);
+            RefreshGuestListPages_ov003_02170898(guestList);
             func_ov003_02170688(guestList);
             guestList->hasMovedGuest_16c_ = 1;
             guestList->flags_20_ |= 8;
@@ -213,7 +213,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
                     movedGuest->suiteNumber_c_4_ = 0xa;
                 }
                 movedGuest->isDrawnFromAppearance_f_6_ = 1;
-                func_ov003_02170898(guestList);
+                RefreshGuestListPages_ov003_02170898(guestList);
                 func_ov003_02170688(guestList);
                 guestList->hasMovedGuest_16c_ = 1;
                 guestList->flags_20_ |= 8;
@@ -225,7 +225,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
         SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, (char *) guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_]);
         func_ov003_021701e4(guestList, 0x26);
 #else
-        func_ov003_02170960(guestList, 0x26, guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_]);
+        StartGuestListMessage_ov003_02170960(guestList, 0x26, guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_]);
 #endif
         messageWindow->isOpen_998_ = 1;
         guestList->step_2_    = 0x65;
@@ -253,7 +253,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             if (guestList->isRemovalConfirmed_a_ != 0) {
                 REGION_NOTIFY(guestList, 0x27, leavingGuest);
                 if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) leavingGuest) != 0) {
-                    func_ov003_02170898(guestList);
+                    RefreshGuestListPages_ov003_02170898(guestList);
                     func_ov003_02170688(guestList);
                 }
                 guestList->flags_20_ |= 8;
@@ -284,7 +284,7 @@ extern "C" ARM void UpdateGuestMenu_ov003_0216f474(Struct_ov003_0216f474_4 *gues
             Struct_ov003_0216f474_3 *dismissedGuest = guestList->pGuests_f4_[(guestList->page_0_ - 1) * 8 + guestList->cursorRow_6_];
             if (GetMessageChoice_020457e0(messageWindow) == 0) {
                 if (func_02098970((Struct_02098970 *) (zone + Enum_ov003_0216f474_2112), (Struct_02098970_2 *) dismissedGuest) != 0) {
-                    func_ov003_02170898(guestList);
+                    RefreshGuestListPages_ov003_02170898(guestList);
                     func_ov003_02170688(guestList);
                 }
                 guestList->flags_20_ |= 8;

@@ -23,7 +23,7 @@ struct PartyMemberData_0206f81c;
 extern "C" void* FindEquippedItem_02083554(struct PartyMemberData_0206f81c* memberData, int itemId);
 
 struct Struct_020730e0_2;
-extern "C" int func_020de2a4(struct Struct_020730e0_2* arg0, int arg1, int arg2);
+extern "C" int GetItemSkinColorCount_020de2a4(struct Struct_020730e0_2* itemData, int isColorPair, int gender);
 
 extern "C" void GetPartyMemberModelParts_02072afc(int memberIndex, int* partObjectIndices, short* partModelIds);
 extern "C" void func_02099d34(void* arg0, int arg1, int arg2, int arg3);
@@ -83,7 +83,7 @@ extern "C" ARM void ApplyPartyMemberPartColors_020730e0(int memberIndex, int par
         if (!equippedItem) {
             return;
         }
-        skinColorPairCount = func_020de2a4((struct Struct_020730e0_2*)equippedItem, 1, appearance->unknown_14_.gender_0_0_);
+        skinColorPairCount = GetItemSkinColorCount_020de2a4((struct Struct_020730e0_2*)equippedItem, 1, appearance->unknown_14_.gender_0_0_);
     }
 
     partObject = gameState->GetGameObjectByIndex(partObjectIndices[partIndex]);

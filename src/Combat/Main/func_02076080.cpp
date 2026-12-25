@@ -11,7 +11,7 @@ struct Struct_02047b40_5 {
 };
 
 struct Struct_02076080;
-extern "C" void func_02076928(struct Struct_02076080* arg0, int arg1);
+extern "C" void SetOBJSPRSpriteAnimation_02076928(struct Struct_02076080* sprite, int animationIndex);
 
 extern "C" void LoadBitmapToOBJTiles_02076994(void* sprite, unsigned char* fileData, unsigned int vramOffset, unsigned int pieceWidth, unsigned int pieceHeight);
 
@@ -206,6 +206,6 @@ extern "C" ARM int LoadOBJSPRSprite_02076080(struct OBJSPRSprite_02076080_2* spr
     }
 
     sprite->isLoaded_5f_ = 1;
-    func_02076928((struct Struct_02076080*)sprite, 1);
+    SetOBJSPRSpriteAnimation_02076928((struct Struct_02076080*)sprite, 1);
     return 0;
 }

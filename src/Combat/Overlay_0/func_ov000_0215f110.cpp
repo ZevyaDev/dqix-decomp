@@ -7,30 +7,30 @@ extern "C" int ApplyStanceAction_ov000_021537b8(char* battle, short combatantInd
 extern "C" int IsConfused_ov000_021543f4(GameObject* combatant);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 
-// USA: func_ov000_0215f110
-extern "C" ARM void func_ov000_0215f110(char* arg0) {
-    char* var0 = arg0;
-    ActionTables_02108e10* var1 = GetActionTables_020797dc();
-    int var2 = 0;
-    while (var2 < *(int*)(var0 + 0x8000 + 0xe7c)) {
-        char* var3 = (char*)(*(int**)(var0 + 0x8000 + 0xe78)) + var2 * 0x28;
-        short var4 = *(short*)((char*)(*(void**)(var3 + 0x10)) + 0x20);
-        GameState* var5 = GameState::GetInstance();
-        GameObject* var6 = var5->GetCombatantByIndex(var4);
-        if (var6 == NULL) {
+// USA: ApplyStanceActions_ov000_0215f110
+extern "C" ARM void ApplyStanceActions_ov000_0215f110(char* battle) {
+    char* battleBytes = battle;
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+    int i = 0;
+    while (i < *(int*)(battleBytes + 0x8000 + 0xe7c)) {
+        char* action = (char*)(*(int**)(battleBytes + 0x8000 + 0xe78)) + i * 0x28;
+        short combatantIndex = *(short*)((char*)(*(void**)(action + 0x10)) + 0x20);
+        GameState* gameState = GameState::GetInstance();
+        GameObject* combatant = gameState->GetCombatantByIndex(combatantIndex);
+        if (combatant == NULL) {
             return;
         }
-        if (!IsConfused_ov000_021543f4(var6)) {
-            short var7 = *(short*)var3;
-            void* var8 = FindActionData_02079e2c((char*)var1, var7);
-            if (var8 != NULL) {
-                unsigned int var9 = *(unsigned int*)((char*)var8 + 8);
-                if (((var9 << 3) >> 31) != 0) {
-                    short var10 = *(short*)((char*)(*(void**)(var3 + 0x10)) + 0x20);
-                    ApplyStanceAction_ov000_021537b8(var0, var10, var3);
+        if (!IsConfused_ov000_021543f4(combatant)) {
+            short actionId = *(short*)action;
+            void* actionData = FindActionData_02079e2c((char*)actionTables, actionId);
+            if (actionData != NULL) {
+                unsigned int stanceFlagWord = *(unsigned int*)((char*)actionData + 8);
+                if (((stanceFlagWord << 3) >> 31) != 0) {
+                    short combatantIndex = *(short*)((char*)(*(void**)(action + 0x10)) + 0x20);
+                    ApplyStanceAction_ov000_021537b8(battleBytes, combatantIndex, action);
                 }
             }
         }
-        var2++;
+        i++;
     }
 }

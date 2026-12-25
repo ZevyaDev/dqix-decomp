@@ -56,7 +56,7 @@ struct Struct_ov023_021e540c {
 extern "C" unsigned short (*GetCharacterPalettes_02099cac())[2];
 extern "C" void GetAppearancePartItemIds_ov023_021e5fdc(void* memberIndex, short* partItemIds, short* appearance);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" int func_020de2a4(Struct_020730e0_2* arg0, int arg1, int arg2);
+extern "C" int GetItemSkinColorCount_020de2a4(Struct_020730e0_2* itemData, int isColorPair, int gender);
 extern short data_ov023_021fd68a[];
 
 // USA: StageCharacterModelPalettes_ov023_021e540c
@@ -83,7 +83,7 @@ extern "C" ARM void StageCharacterModelPalettes_ov023_021e540c(Struct_ov023_021e
           if (partTextureArena != NULL) {
             ItemData_0201099c_9* itemData = FindItemData_020dedd0(itemTable, (short)itemId);
             if (itemData != NULL && itemData->unknown_0_ != NULL) {
-                int skinColorCount = func_020de2a4((Struct_020730e0_2*)itemData, 0, gender);
+                int skinColorCount = GetItemSkinColorCount_020de2a4((Struct_020730e0_2*)itemData, 0, gender);
                 if (skinColorCount != 0) {
                     skinColorCount *= 2;
                     Model3D* partModel = characterModel->partObjects_0_[partIndex].pModel_;

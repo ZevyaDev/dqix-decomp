@@ -12,7 +12,7 @@ struct Struct_020026b4 {
 };
 
 extern "C" int func_0200aa60(double arg0);
-extern "C" int func_0200aa74(double arg0);
+extern "C" int ClassifyDouble_0200aa74(double value);
 extern "C" double func_0200911c(double arg0, int* arg1);
 extern "C" double MultiplyByPowerOfTwo_020091d8(double value, int powerOfTwo);
 extern "C" unsigned char CountSetBits64_0200a9cc(unsigned long long value);
@@ -37,11 +37,11 @@ extern "C" ARM void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, do
         return;
     }
 
-    if (!(func_0200aa74(value) > 2)) {
+    if (!(ClassifyDouble_0200aa74(value) > 2)) {
         decimal->unknown_0_ = isNegative;
         decimal->exponent_2_ = 0;
         decimal->unknown_4_.unknown_0_ = 1;
-        decimal->unknown_4_.unknown_1_[0] = func_0200aa74(value) == 1 ? 'N' : 'I';
+        decimal->unknown_4_.unknown_1_[0] = ClassifyDouble_0200aa74(value) == 1 ? 'N' : 'I';
         return;
     }
 

@@ -5,29 +5,29 @@ enum { Enum_ov000_0217fcc4_1096 = 0x488 };
 enum { Enum_ov000_0217fcc4_1096 = 0x448 };
 #endif
 
-// USA: func_ov000_0217fcc4
-extern "C" ARM void func_ov000_0217fcc4(void* arg0, int arg1) {
-    if (arg1 < 0) {
-        int var0;
-        for (var0 = 0; var0 < 4; var0++) {
-            signed char var1 = *((signed char*)arg0 + var0 + 0x6c);
-            void* var2 = (char*)arg0 + 0x158 + 0x800 + var1 * Enum_ov000_0217fcc4_1096;
-            if (*(int*)((char*)var2 + 0x4c) >= 0) {
-                unsigned char var3 = *((unsigned char*)var2 + 0x24);
-                var3 &= ~1;
-                *((unsigned char*)var2 + 0x24) = var3;
+// USA: DeactivatePartyMemberPanelMenus_ov000_0217fcc4
+extern "C" ARM void DeactivatePartyMemberPanelMenus_ov000_0217fcc4(void* battleUI, int memberIndex) {
+    if (memberIndex < 0) {
+        int i;
+        for (i = 0; i < 4; i++) {
+            signed char panelIndex = *((signed char*)battleUI + i + 0x6c);
+            void* panel = (char*)battleUI + 0x158 + 0x800 + panelIndex * Enum_ov000_0217fcc4_1096;
+            if (*(int*)((char*)panel + 0x4c) >= 0) {
+                unsigned char flags = *((unsigned char*)panel + 0x24);
+                flags &= ~1;
+                *((unsigned char*)panel + 0x24) = flags;
             }
         }
         return;
     }
-    int var4;
-    for (var4 = 0; var4 < 4; var4++) {
-        signed char var5 = *((signed char*)arg0 + var4 + 0x6c);
-        void* var6 = (char*)arg0 + 0x158 + 0x800 + var5 * Enum_ov000_0217fcc4_1096;
-        if (arg1 == *(int*)((char*)var6 + 0x4c)) {
-            unsigned char var7 = *((unsigned char*)var6 + 0x24);
-            var7 &= ~1;
-            *((unsigned char*)var6 + 0x24) = var7;
+    int i;
+    for (i = 0; i < 4; i++) {
+        signed char panelIndex = *((signed char*)battleUI + i + 0x6c);
+        void* panel = (char*)battleUI + 0x158 + 0x800 + panelIndex * Enum_ov000_0217fcc4_1096;
+        if (memberIndex == *(int*)((char*)panel + 0x4c)) {
+            unsigned char flags = *((unsigned char*)panel + 0x24);
+            flags &= ~1;
+            *((unsigned char*)panel + 0x24) = flags;
             return;
         }
     }

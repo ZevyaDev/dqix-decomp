@@ -7,16 +7,16 @@ extern "C" void func_ov000_021820fc(struct Struct_ov000_021820fc* arg0);
 
 struct Struct_ov000_02161e30_6 {
     Struct_02012fa4 unknown_0_[13];
-    Struct_ov000_021820fc unknown_6e8_;
+    Struct_ov000_021820fc chain_6e8_;
 };
 
-// USA: func_ov000_02182114
-extern "C" ARM void func_ov000_02182114(char* arg0)
+// USA: ResetHitsBanner_ov000_02182114
+extern "C" ARM void ResetHitsBanner_ov000_02182114(char* hitsBanner)
 {
-    Struct_ov000_02161e30_6* var0 = (Struct_ov000_02161e30_6*)arg0;
-    int var1;
-    for (var1 = 0; var1 < 13; var1++) {
-        ((SPRSprite*)(&var0->unknown_0_[var1]))->Reset();
+    Struct_ov000_02161e30_6* banner = (Struct_ov000_02161e30_6*)hitsBanner;
+    int i;
+    for (i = 0; i < 13; i++) {
+        ((SPRSprite*)(&banner->unknown_0_[i]))->Reset();
     }
-    func_ov000_021820fc(&var0->unknown_6e8_);
+    func_ov000_021820fc(&banner->chain_6e8_);
 }

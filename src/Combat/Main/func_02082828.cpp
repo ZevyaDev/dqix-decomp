@@ -87,7 +87,7 @@ extern "C" void InitModifiableCombatStats_020891cc(void*);
 extern "C" void func_02082cdc(Struct_02082cdc*);
 extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
 extern "C" void CopyAttributeSusceptibilities_02082d38(Struct_02082828*, Struct_02082828*);
-extern "C" void func_02083508(Struct_02082828_2*);
+extern "C" void InitPartyMemberEquipmentItems_02083508(Struct_02082828_2*);
 extern "C" void GetMACAddress_020c99ac(void*);
 extern char gDefaultPartyMemberNameFormat_020f1010[];
 extern char gStringFormat_020ef078[];
@@ -157,7 +157,7 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     memberData->keptTension_20_ = 0;
     memset(memberData->heldItems_454_, -1, 16);
     memset(memberData->unknown_464_, 0, 27);
-    func_02083508((Struct_02082828_2*)memberData);
+    InitPartyMemberEquipmentItems_02083508((Struct_02082828_2*)memberData);
     memset(memberData->learnedSkillEntries_8ec_, 0, 36);
     memset(memberData->learnedSpells_910_, 0, 9);
     for (unsigned char i = 0; i < 8; i++) {

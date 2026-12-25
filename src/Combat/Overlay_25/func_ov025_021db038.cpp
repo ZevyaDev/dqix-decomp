@@ -100,7 +100,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int)
 extern "C" void StartBattleActionPlayback_ov025_021dbe10(Struct_ov000_021537b8*);
 extern "C" void func_ov000_0216fe48(Struct_ov000_0216fe48*);
 extern "C" void func_ov000_0216fdf8(Struct_ov000_0216fdf8*, int);
-extern "C" void func_ov000_0216fd0c(Struct_ov000_0216fd0c*);
+extern "C" void QueueActionMessageLoad_ov000_0216fd0c(Struct_ov000_0216fd0c*);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void IsStringFileLoaded_ov000_0216fd38(Struct_ov000_0216fd38*);
 extern "C" int GetCurrentAllocator_ov025_021e8a54(char*);
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
         if (messageId > 0) {
             func_ov000_0216fe48((Struct_ov000_0216fe48*)actionMessages);
             func_ov000_0216fdf8((Struct_ov000_0216fdf8*)actionMessages, (short)messageId);
-            func_ov000_0216fd0c((Struct_ov000_0216fd0c*)actionMessages);
+            QueueActionMessageLoad_ov000_0216fd0c((Struct_ov000_0216fd0c*)actionMessages);
         }
     }
     if (func_ov000_02160fd4(battleScene, 0x1000000)) {

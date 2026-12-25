@@ -69,7 +69,7 @@ extern int data_ov025_021ef404;
 extern "C" void func_ov025_021dee20(Struct_ov025_021dbe10_4*);
 extern "C" BattleAction_ov000_0215440c_2* GetCurrentBattleAction_ov000_02160f20(void*);
 extern "C" Struct_ov025_021dbe10_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
-extern "C" void func_ov025_021dc0d8(void*);
+extern "C" void PlanBattleActionMovement_ov025_021dc0d8(void*);
 extern "C" void* func_02048ab4(void*, int);
 extern "C" void* func_ov025_021dfa9c(Struct_ov025_021dbe10_4*, char*);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
@@ -116,7 +116,7 @@ extern "C" ARM void StartBattleActionPlayback_ov025_021dbe10(Struct_ov025_021dbe
     battleScene->redirectMessageIndices_7744_[2] = 0xff;
     battleScene->stagingFlags_5951_ &= ~4;
     _ZZ21inline_ov025_021dcf14vE1s.unknown_c_ = 0;
-    func_ov025_021dc0d8(battleScene);
+    PlanBattleActionMovement_ov025_021dc0d8(battleScene);
     int isCameraFlagCleared = 1;
     GameObject* actorCombatant = gameState->GetCombatantByIndex(actor->combatantIndex_20_);
     if (actorCombatant) {

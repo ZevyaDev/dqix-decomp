@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov000_0216f708
-extern "C" ARM void func_ov000_0216f708(void* arg0, int arg1) {
-    *(int*)((char*)arg0 + 0x228) = arg1;
+// USA: SetPartyLineupWidth_ov000_0216f708
+extern "C" ARM void SetPartyLineupWidth_ov000_0216f708(void* camera, int lineupWidth) {
+    *(int*)((char*)camera + 0x228) = lineupWidth;
 }

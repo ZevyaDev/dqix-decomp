@@ -6,24 +6,24 @@ struct Struct_020286fc {
 };
 
 struct Struct_0201a300_6 {
-    unsigned char unknown_0_;           // 0x0
+    unsigned char nodeCapacity_0_;           // 0x0
     char unknown_1_[3];                   // 0x1..0x3
-    struct Struct_020286fc* unknown_4_;   // 0x4
+    struct Struct_020286fc* pNodes_4_;   // 0x4
 };
 
 struct Struct_02027d94;
 extern "C" void func_02027d94(struct Struct_02027d94* arg0);
 
-// USA: func_020286fc
-extern "C" ARM void func_020286fc(struct Struct_0201a300_6* arg0, SafeAllocator* arg1, int arg2) {
-    int var0;
-    arg0->unknown_4_ = (struct Struct_020286fc*)arg1->Allocate(arg2 * 16);
-    if (arg0->unknown_4_ == NULL) {
-        arg0->unknown_0_ = 0;
+// USA: AllocateNodeGraphNodes_020286fc
+extern "C" ARM void AllocateNodeGraphNodes_020286fc(struct Struct_0201a300_6* graph, SafeAllocator* allocator, int nodeCount) {
+    int i;
+    graph->pNodes_4_ = (struct Struct_020286fc*)allocator->Allocate(nodeCount * 16);
+    if (graph->pNodes_4_ == NULL) {
+        graph->nodeCapacity_0_ = 0;
         return;
     }
-    arg0->unknown_0_ = arg2;
-    for (var0 = 0; var0 < arg0->unknown_0_; var0++) {
-        func_02027d94((struct Struct_02027d94*)(arg0->unknown_4_ + var0));
+    graph->nodeCapacity_0_ = nodeCount;
+    for (i = 0; i < graph->nodeCapacity_0_; i++) {
+        func_02027d94((struct Struct_02027d94*)(graph->pNodes_4_ + i));
     }
 }

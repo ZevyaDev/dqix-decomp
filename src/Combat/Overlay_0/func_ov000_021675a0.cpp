@@ -34,8 +34,8 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(char* battle, short* 
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char* battle);
 extern "C" void SetCombatantLineupPosition_02049b20(unsigned char* combatant, int* position);
 extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int* rotation);
-extern "C" void func_ov000_0216f708(void* arg0, int arg1);
-extern "C" void func_ov000_0216f710(void* arg0, int arg1);
+extern "C" void SetPartyLineupWidth_ov000_0216f708(void* camera, int lineupWidth);
+extern "C" void SetPartyLineupHeight_ov000_0216f710(void* camera, int lineupHeight);
 
 extern int gPartyLineupFacingTable_ov000_02183158[][4];
 extern struct Struct_ov000_021830b4 data_ov000_021830e4;
@@ -75,6 +75,6 @@ extern "C" ARM void ArrangePartyLineup_ov000_021675a0(struct Struct_ov000_021675
         }
         x -= 0x1800;
     }
-    func_ov000_0216f708(camera, lineupWidth + 0x1000);
-    func_ov000_0216f710(camera, 0x1800);
+    SetPartyLineupWidth_ov000_0216f708(camera, lineupWidth + 0x1000);
+    SetPartyLineupHeight_ov000_0216f710(camera, 0x1800);
 }
