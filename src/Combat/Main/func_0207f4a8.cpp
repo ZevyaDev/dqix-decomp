@@ -15,13 +15,13 @@ struct MenuLayoutTextEntryList_0207f12c {
 
 struct Struct_0207f4a8 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short upTextId_18_;
     char unknown_1a_[2];
-    short unknown_1c_;
+    short downTextId_1c_;
     char unknown_1e_[2];
-    short unknown_20_;
+    short leftTextId_20_;
     char unknown_22_[2];
-    short unknown_24_;
+    short rightTextId_24_;
 };
 
 // USA: RunSetMenuLayoutTextEntryLinksCommand_0207f4a8
@@ -29,10 +29,10 @@ extern "C" ARM int RunSetMenuLayoutTextEntryLinksCommand_0207f4a8(struct Struct_
     struct MenuLayoutTextEntryList_0207f12c* textEntries = (struct MenuLayoutTextEntryList_0207f12c*)gMenuLayoutTextScriptContext_02108ee0.unknown_4_;
     struct Struct_0207f4a8* textEntry = (struct Struct_0207f4a8*)GetMenuLayoutTextEntryByIndex_0207f700((unsigned char*)textEntries, (short)(textEntries->count_4_ - 1));
     if (textEntry != NULL) {
-        textEntry->unknown_18_ = ((Script::Parameter*)params)->ToInt();
-        textEntry->unknown_1c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
-        textEntry->unknown_20_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x10)))->ToInt();
-        textEntry->unknown_24_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x18)))->ToInt();
+        textEntry->upTextId_18_ = ((Script::Parameter*)params)->ToInt();
+        textEntry->downTextId_1c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+        textEntry->leftTextId_20_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x10)))->ToInt();
+        textEntry->rightTextId_24_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x18)))->ToInt();
     }
     return 1;
 }

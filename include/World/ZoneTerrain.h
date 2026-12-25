@@ -7,9 +7,9 @@ class Zone3D;
 class Object3D;
 
 struct Struct_02018fbc_2 {
-    Vector3fix unknown_0_;
-    Vector3fix unknown_c_;
-    Vector3fix unknown_18_;
+    Vector3fix firstVertex_0_;
+    Vector3fix secondVertex_c_;
+    Vector3fix thirdVertex_18_;
     Vector3fix unknown_24_;
 };
 

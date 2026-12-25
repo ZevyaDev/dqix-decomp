@@ -3,7 +3,7 @@ struct Struct_020236dc;
 
 struct Struct_02024d48 {
     unsigned char unknown_0_[0x11];
-    unsigned char unknown_11_;
+    unsigned char isInBattle_11_;
     unsigned char unknown_12_;
 };
 
@@ -14,7 +14,7 @@ extern "C" ARM int func_02024d48(Struct_020236dc* arg0, int arg1) {
     int var2 = 1;
     unsigned char var3 = var0->unknown_12_;
     if (var3 != 0) {
-        if (var3 == 0 || var0->unknown_11_ != 0) {
+        if (var3 == 0 || var0->isInBattle_11_ != 0) {
             var2 = 0;
         }
     }

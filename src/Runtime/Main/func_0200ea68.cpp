@@ -7,7 +7,7 @@ struct Struct_0200ea68_2 {
     void* unknown_0_; int unknown_4_[6]; Struct_0200ea68 unknown_1c_;
 };
 struct Struct_0200ea68_3 {
-    int unknown_0_, pUnwindData_4_; unsigned char* unknown_8_;
+    int unknown_0_, pUnwindData_4_; unsigned char* pAction_8_;
     int unknown_c_, unknown_10_, unknown_14_;
 };
 struct Struct_0200ea68_4 { Struct_0200ea68_3 unknown_0_; Struct_0200ea68_2 unknown_18_; };
@@ -28,7 +28,7 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
     Struct_0200e984 var2;
     var0.unknown_0_.unknown_0_ = arg1->unknown_0_;
     var0.unknown_0_.pUnwindData_4_ = arg1->pUnwindData_4_;
-    var0.unknown_0_.unknown_8_ = arg1->unknown_8_;
+    var0.unknown_0_.pAction_8_ = arg1->pAction_8_;
     var0.unknown_0_.unknown_c_ = arg1->unknown_c_;
     var0.unknown_0_.unknown_10_ = arg1->unknown_10_;
     var0.unknown_0_.unknown_14_ = arg1->unknown_14_;
@@ -44,7 +44,7 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
     for (;;) {
         switch (var3) {
         case 12: {
-            unsigned char* var4 = var0.unknown_0_.unknown_8_;
+            unsigned char* var4 = var0.unknown_0_.pAction_8_;
             var1.unknown_0_ = (unsigned char*)(var4[1] | (var4[2] << 8) | (var4[3] << 16) | (var4[4] << 24));
             unsigned char* var5 = ReadUnsignedVariableLengthInt_0200d9e4(var4 + 5, &var1.unknown_4_);
             ReadSignedVariableLengthInt_0200d958(var5, &var1.unknown_8_);
@@ -52,10 +52,10 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
             goto done;
         }
         case 15: {
-            unsigned char* var6 = ReadUnsignedVariableLengthInt_0200d9e4(var0.unknown_0_.unknown_8_ + 1, &var2.unknown_0_);
+            unsigned char* var6 = ReadUnsignedVariableLengthInt_0200d9e4(var0.unknown_0_.pAction_8_ + 1, &var2.unknown_0_);
             var6 = ReadUnsignedVariableLengthInt_0200d9e4(var6, &var2.unknown_4_);
             var2.unknown_c_ = ReadSignedVariableLengthInt_0200d958(var6, &var2.unknown_8_);
-            if (!func_0200e984(arg0->unknown_0_, &var2)) func_0200ea08(arg0, arg1, &var2, var0.unknown_0_.unknown_8_);
+            if (!func_0200e984(arg0->unknown_0_, &var2)) func_0200ea08(arg0, arg1, &var2, var0.unknown_0_.pAction_8_);
             break;
         }
         case 0: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 13: case 16: case 17: case 18: case 19:
@@ -67,5 +67,5 @@ extern "C" ARM unsigned char* func_0200ea68(Struct_0200ea68_2* arg0, Struct_0200
         var3 = func_0200dbf8(&var0);
     }
 done:
-    return var0.unknown_0_.unknown_8_;
+    return var0.unknown_0_.pAction_8_;
 }

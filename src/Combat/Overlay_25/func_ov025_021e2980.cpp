@@ -22,7 +22,7 @@ struct Struct_ov025_021e2980_2 {
 struct Struct_ov025_021e2980_3 {
     Object3D unknown_0_;
     unsigned char unknown_ac_[0x12];
-    unsigned char unknown_be_;
+    unsigned char motion_be_;
 };
 struct Struct_ov025_021ef988_4 {
 #if defined(jpn)
@@ -31,7 +31,7 @@ struct Struct_ov025_021ef988_4 {
     unsigned char unknown1_0_[0x1c];
 #endif
 
-    unsigned int unknown_1c_;
+    unsigned int flags_1c_;
 };
 struct Struct_ov025_021e2980_4 {
 #if defined(jpn)
@@ -40,7 +40,7 @@ struct Struct_ov025_021e2980_4 {
     unsigned char unknown1_0_[0x6fd4];
 #endif
 
-    unsigned char unknown_6fd4_;
+    unsigned char hasLightingFadeStarted_6fd4_;
 };
 struct Struct_0204a438;
 struct Struct_0202df68;
@@ -74,7 +74,7 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
                 SetCameraFieldOfView_0202e9a4((Struct_0202df68*)var1, 0xf000);
                 var2->MaybeSetRegularAnimation(command->unknown_8_, command->unknown_c_);
                 UpdateBoneCamera_0204a170((int)var1);
-                data_ov025_021ef988.unknown_1c_ |= 8;
+                data_ov025_021ef988.flags_1c_ |= 8;
             }
         }
     } else {
@@ -87,7 +87,7 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
             if (var6->unknown_0_.unknown_0_ & 0x80) {
                 ClearCombatantPath_02048c90((Combatant_02048c90*)var6);
                 StopCombatantSidestep_02049ae4((unsigned char*)var6);
-                int var7 = var6->unknown_be_;
+                int var7 = var6->motion_be_;
                 if (var7 != 0 && var7 != 4 && var7 != 6)
                     SetMotion_02033b88((Struct_02010604*)var6, 0);
             }
@@ -102,9 +102,9 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
         LightingManager* var8 = LightingManager::GetInstance();
         if (!(command->unknown_f_ & 2) && action->unknown_0_ != 1 && action->unknown_0_ != 2 && action->unknown_0_ != 0xdb) {
             Struct_ov025_021e2980_4* var9 = GetBattleScene_ov000_02160130();
-            if (!var9->unknown_6fd4_) {
+            if (!var9->hasLightingFadeStarted_6fd4_) {
                 var8->BeginFade(0x999, 300);
-                var9->unknown_6fd4_ = 1;
+                var9->hasLightingFadeStarted_6fd4_ = 1;
             }
         }
         const char* var10 = command->unknown_8_;
@@ -116,11 +116,11 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
                 else PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x64, 0);
             }
             var8->BeginFade(0x4cc, 1000);
-            data_ov025_021ef988.unknown_1c_ |= 0x200;
+            data_ov025_021ef988.flags_1c_ |= 0x200;
         } else {
-            data_ov025_021ef988.unknown_1c_ |= 1;
+            data_ov025_021ef988.flags_1c_ |= 1;
         }
     }
-    data_ov025_021ef988.unknown_1c_ |= 4;
+    data_ov025_021ef988.flags_1c_ |= 4;
     return 1;
 }

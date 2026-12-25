@@ -3,7 +3,7 @@
 
 struct Struct_020e1e4c {
     char unknown_0_[8];
-    unsigned char unknown_8_;
+    unsigned char entryCount_8_;
 };
 
 extern "C" int GetTouchedCanvasEntry_020e1e4c(struct Struct_020e1e4c* canvasWindow);
@@ -21,7 +21,7 @@ struct YesNoWindow_020e269c {
 // USA: UpdateYesNoWindowSelection_020e269c
 extern "C" ARM void UpdateYesNoWindowSelection_020e269c(struct YesNoWindow_020e269c* yesNoWindow) {
     struct Struct_020e1e4c* var0 = yesNoWindow->pWindow_10_;
-    int var1 = var0->unknown_8_;
+    int var1 = var0->entryCount_8_;
     int var2 = GetTouchedCanvasEntry_020e1e4c(var0);
     if (var2 >= 0) {
         signed char cursorIndex = yesNoWindow->cursorIndex_14_;

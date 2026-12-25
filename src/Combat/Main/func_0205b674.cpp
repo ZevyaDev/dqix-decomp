@@ -33,7 +33,7 @@ extern "C" ARM void func_0205c9ac(Canvas_020200c0_4* arg0, short arg1, short arg
 }
 #else
 
-struct Struct_020200c0_2 { int unknown_0_; int unknown_4_; };
+struct Struct_020200c0_2 { int pCharacterData_0_; int pRects_4_; };
 
 extern "C" int func_02042658(void* arg0, int arg1);
 extern "C" void __clear(void* arg0, int arg1);
@@ -44,7 +44,7 @@ extern char gDecimalFormat_020f0518;
 // USA: func_0205b674
 extern "C" ARM void func_0205b674(struct Struct_020200c0_2* arg0, short arg1, int arg2, int arg3,
                                               unsigned char arg4, unsigned char arg5, unsigned char arg6, unsigned char arg7) {
-    if (arg0->unknown_0_ != 0 && arg0->unknown_4_ != 0) {
+    if (arg0->pCharacterData_0_ != 0 && arg0->pRects_4_ != 0) {
         int var0 = arg3;
         while ((var0 = var0 / 10) != 0) {}
         int var1 = func_02042658((void*)arg7, arg3);

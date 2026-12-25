@@ -403,7 +403,7 @@ data_ov025_021ef960 kind:bss addr:0x021ef960
 _ZZ21inline_ov025_021dcf14vE1s kind:bss addr:0x021ef974
 data_ov025_021ef988 kind:bss addr:0x021ef988
 data_ov025_021ef990 kind:bss addr:0x021ef990
-data_ov025_021ef994 kind:bss addr:0x021ef994
+gBACTState_ov025_021ef994 kind:bss addr:0x021ef994
 data_ov025_021ef9a4 kind:bss addr:0x021ef9a4
 data_ov025_021ef9a8 kind:bss addr:0x021ef9a8
 data_ov025_021ef9c0 kind:bss addr:0x021ef9c0

@@ -34,7 +34,7 @@ struct Struct_ov004_0216ea74_4 {
 };
 
 struct Struct_ov004_02171048 { char unknown_0_[4]; struct Struct_ov004_0216ea74_4* pScreen_4_; };
-extern Struct_ov004_02171048 data_ov004_02171048;
+extern Struct_ov004_02171048 gAdventureLogUpload_ov004_02171048;
 
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetZone3D_02012fe4(void);
@@ -73,12 +73,12 @@ struct Struct_ov004_0216ea74_3 {
 // USA: OpenAdventureLogUploadScreen_ov004_0216ea74
 extern "C" ARM int OpenAdventureLogUploadScreen_ov004_0216ea74(SafeAllocator* menu) {
     GameState* gameState = GameState::GetInstance();
-    data_ov004_02171048.pScreen_4_ = 0;
+    gAdventureLogUpload_ov004_02171048.pScreen_4_ = 0;
     Struct_ov004_0216ea74* heap = (Struct_ov004_0216ea74*)func_ov011_021845f8(menu, 0);
     if (!heap) return 0;
     SafeAllocator* allocator = &heap->allocator_4_;
     struct Struct_ov004_0216ea74_4* screen = (struct Struct_ov004_0216ea74_4*)allocator->Allocate(sizeof(Struct_ov004_0216ea74_4));
-    data_ov004_02171048.pScreen_4_ = screen;
+    gAdventureLogUpload_ov004_02171048.pScreen_4_ = screen;
     if (!screen) return 0;
 
     screen->savedFlags00_0_ = 0;
@@ -100,12 +100,12 @@ extern "C" ARM int OpenAdventureLogUploadScreen_ov004_0216ea74(SafeAllocator* me
     if (!zone3D) return 0;
     ZoneFeatures_0201e830* zoneFeatures = inline_ov004_0216ea74(zone3D);
     if (!zoneFeatures) return 0;
-    data_ov004_02171048.pScreen_4_->savedClearColor_c_ = GetZoneClearColor_0201e830(zoneFeatures);
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->savedClearColor_c_ = GetZoneClearColor_0201e830(zoneFeatures);
 
     GameResources* gameResources = GetGameResources();
-    data_ov004_02171048.pScreen_4_->savedFlags00_0_ = GetFlags00(gameResources);
-    data_ov004_02171048.pScreen_4_->savedFlags04_4_ = GetFlags04(gameResources);
-    data_ov004_02171048.pScreen_4_->savedFlags08_8_ = GetFlags08(gameResources);
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->savedFlags00_0_ = GetFlags00(gameResources);
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->savedFlags04_4_ = GetFlags04(gameResources);
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->savedFlags08_8_ = GetFlags08(gameResources);
     SetFlags00(gameResources, 4);
     SetFlags04(gameResources, 0x8de);
 
@@ -117,16 +117,16 @@ extern "C" ARM int OpenAdventureLogUploadScreen_ov004_0216ea74(SafeAllocator* me
     GetCurrentDate_020cf0fc((int)date);
     GetCurrentTime_020cf1a8((int)time);
 
-    data_ov004_02171048.pScreen_4_->openDateTime_38_.year_0_0_ = date[0] + 0x7d0;
-    data_ov004_02171048.pScreen_4_->openDateTime_38_.month_1_4_ = date[1];
-    data_ov004_02171048.pScreen_4_->openDateTime_38_.day_2_0_ = date[2];
-    data_ov004_02171048.pScreen_4_->openDateTime_38_.hour_2_5_ = time[0];
-    data_ov004_02171048.pScreen_4_->openDateTime_38_.minute_3_2_ = time[1];
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->openDateTime_38_.year_0_0_ = date[0] + 0x7d0;
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->openDateTime_38_.month_1_4_ = date[1];
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->openDateTime_38_.day_2_0_ = date[2];
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->openDateTime_38_.hour_2_5_ = time[0];
+    gAdventureLogUpload_ov004_02171048.pScreen_4_->openDateTime_38_.minute_3_2_ = time[1];
 
     Struct_ov004_0216ea74_2* wifiSaveBlock = &((Struct_ov004_0216ea74_3*)gameState)->wifiSaveBlock_6380_;
     if (wifiSaveBlock->uploadFlags_50_ & 1) {
-        if (func_ov017_021b2090(wifiSaveBlock->nextUploadDateTime_44_, data_ov004_02171048.pScreen_4_->openDateTime_38_) != 0) {
-            data_ov004_02171048.pScreen_4_->uploadState_2e_[2] = 1;
+        if (func_ov017_021b2090(wifiSaveBlock->nextUploadDateTime_44_, gAdventureLogUpload_ov004_02171048.pScreen_4_->openDateTime_38_) != 0) {
+            gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[2] = 1;
         }
     }
     return 0;

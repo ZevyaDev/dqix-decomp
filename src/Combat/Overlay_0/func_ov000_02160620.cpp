@@ -90,7 +90,7 @@ extern "C" void ReleaseBACTResources_ov025_021e9558(void*);
 extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void PushSubOverlay_020a1ef0(int);
 extern "C" void UnloadExtraSoundSet_0205eb80(void*);
-extern int data_ov000_02184220;
+extern int gBattleSceneContext_ov000_02184220;
 extern unsigned char gSoundEffectManager_02108760[0xd0];
 
 // USA: UpdateBattleScene_ov000_02160620
@@ -164,9 +164,9 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
         battleScene->flags_55f4_ &= ~0x2000000;
         battleScene->state_ea8_ = 4;
         battleScene->step_eac_ = 0;
-        data_ov000_02184220 = 1;
+        gBattleSceneContext_ov000_02184220 = 1;
     }
-    if (data_ov000_02184220) {
+    if (gBattleSceneContext_ov000_02184220) {
         if (battleScene->state_ea8_ == 7 || battleScene->state_ea8_ == 11) {
             ClearSubOverlayStack_020a1edc();
             PushSubOverlay_020a1ef0(3);
@@ -174,7 +174,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
             ClearSubOverlayStack_020a1edc();
             PushSubOverlay_020a1ef0(1);
         }
-        data_ov000_02184220 = 0;
+        gBattleSceneContext_ov000_02184220 = 0;
     }
     if (battleScene->slowMotionTimeLeft_6e46_) {
         unsigned int deltaTime = gameState->GetEffectiveDeltaTime();

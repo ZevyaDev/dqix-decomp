@@ -28,13 +28,13 @@ struct Struct_ov003_02174114 {
 };
 
 struct Struct_ov017_021960b8 {
-    unsigned int unknown_0_[2];
+    unsigned int flags_0_[2];
     char unknown_8_[Enum_ov017_021960b8_13912 - 0x8];
-    unsigned char unknown_3658_;
+    unsigned char spriteDragState_3658_;
     char unknown_3659_[Enum_ov017_021960b8_14076 - (Enum_ov017_021960b8_13912 + 1)];
     QueueNode_02015438** pTaskQueue_36fc_;
     char unknown_3700_[Enum_ov017_021960b8_17192 - (Enum_ov017_021960b8_14076 + 4)];
-    unsigned char* unknown_4328_;
+    unsigned char* pArrowSprites_4328_;
 };
 
 extern "C" void* GetColorFade_020704fc(void);
@@ -96,11 +96,11 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
         GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 3 &&
         GetQueueHeadType_02046b24(resources->pTaskQueue_36fc_) != 10) {
         if ((messageWindow->isOpen_998_ != 0 || messageWindow->unknown_19cb_ != 0) &&
-            TestFlags04((GameResources*)(resources->unknown_0_), 0x8000) == 0) {
+            TestFlags04((GameResources*)(resources->flags_0_), 0x8000) == 0) {
             DrawMessageWindow_020444e0((MessageWindow_020444e0*)messageWindow);
         }
         func_ov017_0219ad84(resources);
-        if (TestFlags04((GameResources*)(resources->unknown_0_), 4) == 0) {
+        if (TestFlags04((GameResources*)(resources->flags_0_), 4) == 0) {
             for (int i = 0; i < 4; i++) {
                 GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
                 if (member != NULL && member->obj3D_.GetFlag(1) == 0) {
@@ -110,11 +110,11 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
         }
     }
 
-    if (TestFlags04((GameResources*)(resources->unknown_0_), 0x800) == 0) {
+    if (TestFlags04((GameResources*)(resources->flags_0_), 0x800) == 0) {
         LightingManager::GetInstance()->DrawBackgroundGradient();
     }
 
-    if (TestFlags04((GameResources*)(resources->unknown_0_), 0x80) == 0 && resources->unknown_3658_ == 0 && currentLeader != NULL &&
+    if (TestFlags04((GameResources*)(resources->flags_0_), 0x80) == 0 && resources->spriteDragState_3658_ == 0 && currentLeader != NULL &&
         (IsControllable_02039820(currentLeader) != 0 || IsOnLadder_02039d7c((char*)currentLeader) != 0)) {
         if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0) {
             if (gIsFieldTouchHeld_ov017_021d8340 == 0) {
@@ -125,7 +125,7 @@ extern "C" ARM void DrawField2D_ov017_021960b8(Struct_ov017_021960b8* resources)
         } else {
             gIsFieldTouchHeld_ov017_021d8340 = 0;
         }
-        func_02096824(resources->unknown_4328_);
+        func_02096824(resources->pArrowSprites_4328_);
     }
 
     DrawWirelessIconAndNotice_02093f68((char*)GetNoticeQueue_020936f8());

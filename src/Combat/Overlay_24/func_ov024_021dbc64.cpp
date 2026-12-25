@@ -16,13 +16,13 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 
 struct Struct_ov024_021dbc64_3 {
 	unsigned int unknown_0_0_ : 10;
-	unsigned int unknown_1_2_ : 10;
-	unsigned int unknown_2_4_ : 10;
+	unsigned int secondMessageId_1_2_ : 10;
+	unsigned int thirdMessageId_2_4_ : 10;
 	unsigned int unknown_3_6_ : 2;
 };
 
-struct Struct_ov024_021dbc64_4 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
-struct Struct_ov024_021dbc64_5 { char unknown_0_[0x1c]; struct Struct_ov024_021dbc64_4 unknown_1c_; };
+struct Struct_ov024_021dbc64_4 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
+struct Struct_ov024_021dbc64_5 { char unknown_0_[0x1c]; struct Struct_ov024_021dbc64_4 flags_1c_; };
 struct Struct_ov024_021dbc64 {
 	char unknown_0_[0xc];
 	struct Struct_ov024_021dbc64_5* pTarget_c_;
@@ -31,7 +31,7 @@ struct Struct_ov024_021dbc64 {
 	char unknown_18_[0x75 - 0x18];
 	unsigned char isEffectApplied_75_;
 };
-struct Struct_ov024_021dbc64_2 { char unknown_0_[0x24]; struct Struct_ov024_021dbc64_3 unknown_24_; };
+struct Struct_ov024_021dbc64_2 { char unknown_0_[0x24]; struct Struct_ov024_021dbc64_3 resultMessageIds_24_; };
 
 // USA: ApplyCurePoisonEffect_ov024_021dbc64
 extern "C" ARM void* ApplyCurePoisonEffect_ov024_021dbc64(struct Struct_ov024_021dbc64* arg0, int arg1, int arg2, struct Struct_ov024_021dbc64_2* arg3, int arg4, int arg5, unsigned char arg6) {
@@ -47,12 +47,12 @@ extern "C" ARM void* ApplyCurePoisonEffect_ov024_021dbc64(struct Struct_ov024_02
 		SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var1, 0x11);
 		arg0->successCount_14_++;
 	} else {
-		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+		var2 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 		arg0->isEffectApplied_75_ = 0;
 	}
 	void* var3 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
 	if (!var3) return 0;
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var3, var2);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, var1.unknown1_0_, arg0->pTarget_c_->unknown_1c_.unknown_0_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, var1.unknown1_0_, arg0->pTarget_c_->flags_1c_.isCriticalHit_0_7_ != 0);
 	return var3;
 }

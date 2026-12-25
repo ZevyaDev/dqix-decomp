@@ -18,7 +18,7 @@ struct Struct_ov024_021ded48 {
 	unsigned int unknown_3_6_ : 2;
 };
 
-struct Struct_ov024_021ded48_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021ded48_2 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021ded48_3 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021ded48_4 {
 	char unknown_0_[0x20];
@@ -54,6 +54,6 @@ extern "C" ARM void* ApplyBlockChanceBuffEffect_ov024_021ded48(struct Struct_ov0
 	if (!var5) return 0;
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var4);
 	struct Struct_ov024_021ded48_2* var6 = (struct Struct_ov024_021ded48_2*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, var6->unknown_0_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, var6->isCriticalHit_0_7_ != 0);
 	return var5;
 }

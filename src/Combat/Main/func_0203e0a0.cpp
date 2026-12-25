@@ -31,7 +31,7 @@ struct NPCManager_0203e0a0_3 {
 struct Struct_0203e0a0_4 {
     unsigned char unknown_0_[0xc];
     unsigned int unknown_c_;
-    Struct_0203e0a0_4 *unknown_10_;
+    Struct_0203e0a0_4 *pNext_10_;
 };
 
 struct Struct_0203e0a0_5 {
@@ -40,7 +40,7 @@ struct Struct_0203e0a0_5 {
     unsigned char unknown_a_3_ : 3;
     unsigned char unknown_a_6_ : 2;
     unsigned char unknown_b_[0x29];
-    Struct_0203e0a0_4 *unknown_34_;
+    Struct_0203e0a0_4 *pFirstNode_34_;
 };
 
 // USA: SaveNPCStates_0203e0a0
@@ -82,14 +82,14 @@ extern "C" ARM void SaveNPCStates_0203e0a0(void *manager, unsigned short zoneId)
             savedState->activeNodeIndex_9_2_    = 0;
             Struct_0203e0a0_5 *placement = (Struct_0203e0a0_5 *) GetNPCPlacement_02040538((NPC_0203e0a0 *) npc);
             if (placement != NULL) {
-                Struct_0203e0a0_4 *node = placement->unknown_34_;
+                Struct_0203e0a0_4 *node = placement->pFirstNode_34_;
                 while (node != NULL) {
                     if (node->unknown_c_ != 0) {
                         break;
                     }
                     ++savedState->activeNodeIndex_9_2_;
-                    node = node->unknown_10_;
-                    if (node == placement->unknown_34_) {
+                    node = node->pNext_10_;
+                    if (node == placement->pFirstNode_34_) {
                         break;
                     }
                 }

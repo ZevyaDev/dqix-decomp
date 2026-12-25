@@ -76,7 +76,7 @@ extern "C" void func_ov025_021ebb90(Struct_ov025_021e9778_4* arg0);
 extern "C" void func_ov025_021e9a94(Struct_ov025_021e9778_5* arg0);
 extern "C" char* strcpy(char* arg0, const char* arg1);
 
-extern void* data_ov025_021ef994;
+extern void* gBACTState_ov025_021ef994;
 extern Type_02000c9c_17 data_ov025_021ef538[];
 extern unsigned int data_ov025_021ef9a4;
 extern char data_ov025_021ef8de[];
@@ -88,7 +88,7 @@ extern "C" ARM void UpdateBACTPlayback_ov025_021e9778(void* state) {
     void* battleScene = GetBattleScene_ov000_02160130();
     void* motionQueue = func_ov000_02160f00(battleScene);
     struct Struct_ov025_021e9778_8* action = (struct Struct_ov025_021e9778_8*)GetCurrentBattleAction_ov000_02160f20(battleScene);
-    data_ov025_021ef994 = state;
+    gBACTState_ov025_021ef994 = state;
     if ((*(unsigned short*)(stateBytes + 0x5ce)) != 0) {
         unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
         if (deltaTime < (unsigned int)(*(unsigned short*)(stateBytes + 0x5ce))) {

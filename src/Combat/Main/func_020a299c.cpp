@@ -17,9 +17,9 @@ struct Struct_020a299c {
     char unknown_0_[0x10];
     Struct_ov009_0218aa28 target_10_;
     char unknown_1c_[0x220 - 0x1c];
-    Struct_ov009_0218aa28 unknown_220_;
+    Struct_ov009_0218aa28 baseOrbit_220_;
     char unknown_22c_[0x245 - 0x22c];
-    unsigned char unknown_245_;
+    unsigned char stateFlags_245_;
     char unknown_246_[0x298 - 0x246];
     Struct_020a299c_3 unknown_298_;
 };
@@ -47,7 +47,7 @@ static inline int inline_02061c04_5(int arg0, int arg1) {
 
 // USA: func_020a299c
 extern "C" ARM int func_020a299c(struct Struct_020a299c* arg0, const struct Struct_ov009_0218aa28* arg1, const struct Struct_020a299c_2* arg2) {
-    if ((arg0->unknown_245_ & 4) == 0 && (arg0->unknown_245_ & 8) == 0) {
+    if ((arg0->stateFlags_245_ & 4) == 0 && (arg0->stateFlags_245_ & 8) == 0) {
         return 0;
     }
     struct Struct_ov009_0218aa28 var0 = arg2->unknown_44_;
@@ -59,13 +59,13 @@ extern "C" ARM int func_020a299c(struct Struct_020a299c* arg0, const struct Stru
         if (var3 > 0x1000) {
             var3 = 0x1000;
         }
-        if (arg0->unknown_245_ & 4) {
-            var1.unknown_0_ = fix32ReduceAngle0To2Pi(arg0->unknown_220_.unknown_0_ + inline_02061c04_5(fix32SignedAngleDistance(arg0->unknown_220_.unknown_0_, arg0->unknown_298_.unknown_14_.unknown_0_), var3));
-        } else if (arg0->unknown_245_ & 8) {
-            var1.unknown_0_ = arg0->unknown_220_.unknown_0_;
+        if (arg0->stateFlags_245_ & 4) {
+            var1.unknown_0_ = fix32ReduceAngle0To2Pi(arg0->baseOrbit_220_.unknown_0_ + inline_02061c04_5(fix32SignedAngleDistance(arg0->baseOrbit_220_.unknown_0_, arg0->unknown_298_.unknown_14_.unknown_0_), var3));
+        } else if (arg0->stateFlags_245_ & 8) {
+            var1.unknown_0_ = arg0->baseOrbit_220_.unknown_0_;
         }
-        var1.unknown_4_ = inline_02061c04_5(arg0->unknown_220_.unknown_4_, 0x1000 - var3) + inline_02061c04_5(arg0->unknown_298_.unknown_14_.unknown_4_, var3);
-        var1.unknown_8_ = inline_02061c04_5(arg0->unknown_220_.unknown_8_, 0x1000 - var3) + inline_02061c04_5(arg0->unknown_298_.unknown_14_.unknown_8_, var3);
+        var1.unknown_4_ = inline_02061c04_5(arg0->baseOrbit_220_.unknown_4_, 0x1000 - var3) + inline_02061c04_5(arg0->unknown_298_.unknown_14_.unknown_4_, var3);
+        var1.unknown_8_ = inline_02061c04_5(arg0->baseOrbit_220_.unknown_8_, 0x1000 - var3) + inline_02061c04_5(arg0->unknown_298_.unknown_14_.unknown_8_, var3);
         struct Struct_ov009_0218aa28 var4;
         struct Struct_ov009_0218aa28 var5;
         struct Struct_ov009_0218aa28 var6;

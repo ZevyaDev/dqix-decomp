@@ -3,19 +3,19 @@
 
 struct Struct_ov017_021d75b8 {
 #if defined(jpn)
-    float unknown_8_;
+    float nightDuration_8_;
     int treasureLoadTaskId_4_;
-    float unknown_14_;
+    float dayDuration_14_;
     float boundaryMargin_0_;
     float eveningDuration_10_;
-    float unknown_c_;
+    float morningDuration_c_;
 #else
     float boundaryMargin_0_;
     int treasureLoadTaskId_4_;
-    float unknown_8_;
-    float unknown_c_;
+    float nightDuration_8_;
+    float morningDuration_c_;
     float eveningDuration_10_;
-    float unknown_14_;
+    float dayDuration_14_;
 #endif
 };
 

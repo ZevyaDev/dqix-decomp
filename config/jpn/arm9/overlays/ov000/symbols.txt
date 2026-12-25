@@ -770,7 +770,7 @@ func_ov000_021816e8 kind:function(arm,size=0x54) addr:0x02182934
 func_ov000_0218173c kind:function(arm,size=0x40) addr:0x02182988
 CollectActionSideCombatantIndices_ov000_0218177c kind:function(arm,size=0x164) addr:0x021829c8
 CollectActionCombatantIndex_ov000_021818e0 kind:function(arm,size=0xb0) addr:0x02182b2c
-func_ov000_02181990 kind:function(arm,size=0x38) addr:0x02182bdc
+CollectEffectObjectIndex_ov000_02181990 kind:function(arm,size=0x38) addr:0x02182bdc
 func_ov000_021819c8 kind:function(arm,size=0x94) addr:0x02182c14
 func_ov000_02181a5c kind:function(arm,size=0x18) addr:0x02182ca8
 func_ov000_02181a74 kind:function(arm,size=0x18) addr:0x02182cc0
@@ -848,7 +848,7 @@ gInitialCandidateCombatantIndices_ov000_02182b24 kind:data(any) addr:0x02183bdc
 gInitialCandidateCombatantIndices_ov000_02182b34 kind:data(any) addr:0x02183bec
 gInitialAffectedCombatantIndices_ov000_02182b44 kind:data(any) addr:0x02183bfc
 gInitialSideCombatantIndices_ov000_02182b54 kind:data(any) addr:0x02183c0c
-data_ov000_02182b64 kind:data(any) addr:0x02183c1c
+gInitialEnemyGroupCombatantIndices_ov000_02182b64 kind:data(any) addr:0x02183c1c
 gInitialPickedTargetIndices_ov000_02182b74 kind:data(any) addr:0x02183c2c
 gInitialCandidateCombatantIndices_ov000_02182b84 kind:data(any) addr:0x02183c3c
 gInitialSideCombatantIndices_ov000_02182b94 kind:data(any) addr:0x02183c4c
@@ -866,7 +866,7 @@ gInitialEnemyCombatantIndices_ov000_02182c44 kind:data(any) addr:0x02183cfc
 gInitialActionActorIndices_ov000_02182c54 kind:data(any) addr:0x02183d0c
 gInitialPickedTargetIndices_ov000_02182c64 kind:data(any) addr:0x02183d1c
 gInitialPartyCombatantIndices_ov000_02182c74 kind:data(any) addr:0x02183d2c
-data_ov000_02182c84 kind:data(any) addr:0x02183d3c
+gInitialCombatantIndices_ov000_02182c84 kind:data(any) addr:0x02183d3c
 gInitialCandidateCombatantIndices_ov000_02182c94 kind:data(any) addr:0x02183d4c
 gInitialTargetWeights_ov000_02182ca4 kind:data(any) addr:0x02183d5c
 data_ov000_02182cb4 kind:data(any) addr:0x02183d6c
@@ -898,7 +898,7 @@ data_ov000_021830e4 kind:data(any) addr:0x02184190
 gInitialCombatantCellPosition_ov000_021830f0 kind:data(any) addr:0x0218419c
 gInitialCombatantCellPosition_ov000_021830fc kind:data(any) addr:0x021841a8
 gPartyFormationCellTable_ov000_02183108 kind:data(any) addr:0x021841b4
-data_ov000_02183118 kind:data(any) addr:0x021841c4
+gDefaultEnemyCellsByCount_ov000_02183118 kind:data(any) addr:0x021841c4
 gPartyLineupFacingTable_ov000_02183158 kind:data(any) addr:0x02184204
 data_ov000_02184244 kind:data(any) addr:0x02184244
 data_ov000_02184284 kind:data(any) addr:0x02184284
@@ -1036,7 +1036,7 @@ gComboMultiplierOnePointFiveSpriteSuffix_ov000_jpn_021852ec kind:data(any) addr:
 gComboLineSpriteSuffix_ov000_jpn_021852f0 kind:data(any) addr:0x021852f0
 gComboDamageSpriteSuffix_ov000_jpn_021852f6 kind:data(any) addr:0x021852f6
 gComboSpriteFileNameFormat_ov000_jpn_021852fc kind:data(any) addr:0x021852fc
-data_ov000_02184220 kind:bss addr:0x02185320
+gBattleSceneContext_ov000_02184220 kind:bss addr:0x02185320
 data_ov000_0218423c kind:bss addr:0x0218533c
 data_ov000_02184250 kind:bss addr:0x02185350
 gBACTParseState_ov000_02184264 kind:bss addr:0x02185364

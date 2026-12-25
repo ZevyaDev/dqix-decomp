@@ -14,7 +14,7 @@
 
 #include "Filesystem/BackgroundLoader.h"
 
-extern int data_ov000_02184220;
+extern int gBattleSceneContext_ov000_02184220;
 
 // USA: UpdateTurnProcessingLoad_ov000_02160de4
 extern "C" ARM void UpdateTurnProcessingLoad_ov000_02160de4(void* battleScene) {
@@ -26,5 +26,5 @@ extern "C" ARM void UpdateTurnProcessingLoad_ov000_02160de4(void* battleScene) {
     *(short*)((char*)battleScene + REGION_OFFSET_0 + REGION_OFFSET_1) = -1;
     *(int*)((char*)battleScene + REGION_OFFSET_2) = 0x11;
     *(int*)((char*)battleScene + REGION_OFFSET_3) = 0;
-    data_ov000_02184220 = 1;
+    gBattleSceneContext_ov000_02184220 = 1;
 }

@@ -17,16 +17,16 @@
 #include "Util/Random.h"
 
 struct Struct_ov000_021605d0 {
-	struct Random* unknown_0_;
-	int unknown_4_;
-	int unknown_8_;
+	struct Random* pBattle_0_;
+	int pBattleSetup_4_;
+	int pAllocator_8_;
 };
 
 // USA: func_ov000_021605d0
 extern "C" ARM void func_ov000_021605d0(unsigned char* arg0, struct Struct_ov000_021605d0* arg1) {
-	*(struct Random**)(arg0 + REGION_OFFSET_0) = arg1->unknown_0_;
-	*(int*)(arg0 + REGION_OFFSET_1) = arg1->unknown_4_;
-	*(int*)(arg0 + 0x4) = arg1->unknown_8_;
+	*(struct Random**)(arg0 + REGION_OFFSET_0) = arg1->pBattle_0_;
+	*(int*)(arg0 + REGION_OFFSET_1) = arg1->pBattleSetup_4_;
+	*(int*)(arg0 + 0x4) = arg1->pAllocator_8_;
 
 	struct Random* var0 = *(struct Random**)(arg0 + REGION_OFFSET_0);
 	if (var0 == NULL) return;

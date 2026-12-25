@@ -14,7 +14,7 @@ struct Struct_020015e8 {
 
 struct Struct_02111304_2 {
     int unknown_0_;
-    Struct_020015e8* unknown_4_;
+    Struct_020015e8* pActiveContext_4_;
 };
 
 struct Struct_020f2e60 {
@@ -35,13 +35,13 @@ extern Struct_020f2e60 gExitState_020f2e60;
 // USA: func_020015e8
 extern "C" ARM void func_020015e8() {
     if (TryLockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8) == 0) {
-        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.unknown_4_->unknown_6c_;
+        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.pActiveContext_4_->unknown_6c_;
         gRuntimeLockDepths_020f2f94 = 1;
-    } else if (gRuntimeLockOwners_020f2f70 == gContextScheduler_02111304.unknown_4_->unknown_6c_) {
+    } else if (gRuntimeLockOwners_020f2f70 == gContextScheduler_02111304.pActiveContext_4_->unknown_6c_) {
         gRuntimeLockDepths_020f2f94++;
     } else {
         LockMutex((Mutex*)&gRuntimeLockMutexes_020f2fb8);
-        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.unknown_4_->unknown_6c_;
+        gRuntimeLockOwners_020f2f70 = gContextScheduler_02111304.pActiveContext_4_->unknown_6c_;
         gRuntimeLockDepths_020f2f94 = 1;
     }
 

@@ -387,7 +387,7 @@ struct Struct_ov004_02157a28_3 {
 };
 
 struct Struct_ov004_0216fb90 { int slots_0_[8]; };
-extern Struct_ov004_0216fb90 data_ov004_0216fb90;
+extern Struct_ov004_0216fb90 gItemCategoryEquipmentSlots_ov004_0216fb90;
 
 struct Struct_ov004_02157a28_4 {
     SafeAllocator unknown_0_;
@@ -450,7 +450,7 @@ extern "C" ARM int EquipPurchasedDQVCItem_ov004_02157a28(void* menu, int isForce
         }
     }
     if (!isEquipment) return 0;
-    Struct_ov004_0216fb90 equipmentSlots = data_ov004_0216fb90;
+    Struct_ov004_0216fb90 equipmentSlots = gItemCategoryEquipmentSlots_ov004_0216fb90;
     int slot = equipmentSlots.slots_0_[i];
     if (slot < 0) return 0;
 
@@ -1544,7 +1544,7 @@ struct Struct_ov004_02158fec_4 {
 };
 struct Struct_ov004_0216fb28 { unsigned char categoryIcons_0_[9]; };
 extern const Struct_ov004_0216fb28 data_ov004_0216fb28 __attribute__((aligned(4)));
-extern const Vector3i data_ov004_0216fb34;
+extern const Vector3i gDQVCItemGridCursorOffset_ov004_0216fb34;
 extern "C" void* FindMenuTextLabel_ov004_02156f04(void*, int);
 extern "C" void func_ov023_021fb27c(void*, int);
 extern "C" int SetMenuGridCell_ov023_021f9b30(struct MenuGrid_ov004_02153e20*, short, unsigned int, unsigned int);
@@ -1623,7 +1623,7 @@ extern "C" ARM int ShowDQVCItemPage_ov004_02158fec(void* menu) {
     }
     ShowSelectedDQVCItemInfo_ov004_02158bd4(menu);
     if (((Struct_ov004_02158fec_4*)data_ov004_021707e0)->unknown_31_ == 0) {
-        Vector3i cursorOffset = data_ov004_0216fb34;
+        Vector3i cursorOffset = gDQVCItemGridCursorOffset_ov004_0216fb34;
         grid->cursorOffset_2c_ = cursorOffset;
         ((Struct_ov004_02158fec_4*)data_ov004_021707e0)->unknown_31_ = 0;
     }
@@ -1729,7 +1729,7 @@ enum { Enum_ov004_0215951c_336 = 0x144 };
 enum { Enum_ov004_0215951c_336 = 0x150 };
 #endif
 
-extern unsigned char data_ov004_0216fb10[8];
+extern unsigned char gEquipmentListEntryIndices_ov004_0216fb10[8];
 
 struct Struct_ov004_0215951c {
     int unknown_0_;
@@ -1775,7 +1775,7 @@ extern "C" ARM int func_ov004_0215951c(void* arg0) {
     unsigned char var4[8];
     int var5 = 8;
     unsigned char* var6 = var4;
-    unsigned char* var7 = data_ov004_0216fb10;
+    unsigned char* var7 = gEquipmentListEntryIndices_ov004_0216fb10;
     do {
         unsigned char var8 = *var7;
         var7++;
@@ -1839,7 +1839,7 @@ extern "C" void SetNoun_020e4b34(void* noun, int singularText, int pluralText, i
 extern "C" int GetEquippedItem_02052df8(struct Struct_02052df8* gameObject, int slot);
 
 struct Struct_ov004_0216fbb0 { unsigned int slots_0_[9]; };
-extern struct Struct_ov004_0216fbb0 data_ov004_0216fbb0;
+extern struct Struct_ov004_0216fbb0 gItemCategoryEquipmentSlots_ov004_0216fbb0;
 
 struct Struct_ov004_02159650_4 { char unknown_0_[8]; unsigned int category_8_0_ : 4; unsigned int unknown_8_4_ : 28; };
 struct Struct_ov004_02159650_5 { unsigned int unknown_0_0_ : 18; unsigned int isCursed_2_2_ : 1; unsigned int unknown_2_3_ : 13; };
@@ -1896,7 +1896,7 @@ extern "C" ARM int SetDQVCPurchaseMessageParams_ov004_02159650(void* menu) {
         unsigned int category = itemView->category_8_0_;
         int isEquipment = category <= 7;
         if (isEquipment) {
-            struct Struct_ov004_0216fbb0 equipmentSlots = data_ov004_0216fbb0;
+            struct Struct_ov004_0216fbb0 equipmentSlots = gItemCategoryEquipmentSlots_ov004_0216fbb0;
             int equippedItemId = GetEquippedItem_02052df8((struct Struct_02052df8*)member, equipmentSlots.slots_0_[category]);
             if (equippedItemId > 0) {
                 struct Struct_ov004_02159650_3* equippedItem = ((struct Struct_ov004_02159650_3*)FindItemData_020dedd0(itemTable, equippedItemId));
@@ -2209,7 +2209,7 @@ struct Struct_ov004_02159fcc_4 { char unknown_0_[0xe]; short purchaseItemId_e_; 
 struct Struct_ov004_0216fbf8 { int slots_0_[9]; };
 struct Struct_ov004_0216fb18 { unsigned char recordIndices_0_[8]; };
 struct Struct_ov004_02159fcc_5 { char unknown_0_[0x18]; void* pItemNoun_18_; };
-extern Struct_ov004_0216fbf8 data_ov004_0216fbf8;
+extern Struct_ov004_0216fbf8 gItemCategoryEquipmentSlots_ov004_0216fbf8;
 extern Struct_ov004_0216fb18 data_ov004_0216fb18;
 extern "C" int SetDQVCPurchaseMessageParams_ov004_02159650(void*);
 #if defined(jpn)
@@ -2238,7 +2238,7 @@ extern "C" ARM int TryEquipPurchasedDQVCItem_ov004_02159fcc(void* menu) {
         QueueMenuScriptEntry_ov011_021848a0(menu, 0x392);
         return 0;
     }
-    Struct_ov004_0216fbf8 equipmentSlots = data_ov004_0216fbf8;
+    Struct_ov004_0216fbf8 equipmentSlots = gItemCategoryEquipmentSlots_ov004_0216fbf8;
     int equippedItemId = GetEquippedItem_02052df8((Struct_02052df8*)member, equipmentSlots.slots_0_[item->category_8_0_]);
     if (equippedItemId > 0) {
         Struct_ov000_0215767c_8* equippedItem = ((Struct_ov000_0215767c_8*)FindItemData_020dedd0(itemTable, equippedItemId));
@@ -3865,13 +3865,13 @@ extern "C" ARM int AddDQVCShopkeeperSprite_ov004_0215c30c(void* menu) {
 }
 
 struct SPRSpriteNames_0204719c;
-extern int data_ov023_021fe3e4;
+extern int gSPRSpriteMenuObjectVtable_ov023_021fe3e4;
 
 // USA: func_ov004_0215c448
 extern "C" ARM void* func_ov004_0215c448(void* arg0) {
     SPRSpriteNames_0204719c* var0 = (SPRSpriteNames_0204719c*)((char*)arg0 + 0x34);
     void* var1 = (char*)arg0 + 0x20;
-    *(void**)arg0 = &data_ov023_021fe3e4;
+    *(void**)arg0 = &gSPRSpriteMenuObjectVtable_ov023_021fe3e4;
     ((SPRSprite::Names*)(var0))->Reset();
     ((SPRSprite*)(var1))->Reset();
 	return arg0;
@@ -4430,7 +4430,7 @@ extern "C" ARM int func_ov004_0215ce7c(void* arg0) {
 struct Struct_ov004_0215cec4 { char unknown_0_[0x32]; short memberSelection_32_[4]; short memberCount_3a_; };
 
 struct Struct_ov004_0216fb70 { int memberIndices_0_[4]; };
-extern Struct_ov004_0216fb70 data_ov004_0216fb70;
+extern Struct_ov004_0216fb70 gInitialDQVCMemberIndices_ov004_0216fb70;
 struct Struct_ov004_0215cec4_2 { short itemId_0_; };
 struct Struct_ov004_0215cec4_3 { char unknown_0_[8]; unsigned int category_8_0_ : 4; };
 extern "C" int IsItemEquippedByPartyMember_020dd718(int memberIndex, int itemId);
@@ -4485,7 +4485,7 @@ extern "C" ARM int ShowDQVCEquipComparison_ov004_0215cec4(void* menu) {
     Struct_ov004_0215cec4_9* statLabel = (Struct_ov004_0215cec4_9*)FindMenuTextLabel_ov004_02156f04(menu, 0x1d6);
     if (statLabel) statLabel->stringId_38_ = statLabelIndex + 0xb;
 
-    Struct_ov004_0216fb70 memberIndices = data_ov004_0216fb70;
+    Struct_ov004_0216fb70 memberIndices = gInitialDQVCMemberIndices_ov004_0216fb70;
     int memberCount;
     int i;
     Struct_ov004_0215cec4* screen = (Struct_ov004_0215cec4*)data_ov004_021707e0;
@@ -4745,7 +4745,7 @@ struct Struct_ov004_0215d738_2 { void* unknown_0_; char unknown_4_[0x1c]; int pT
 struct Struct_ov004_0215d738_3 { char unknown_0_[0x32]; short memberSelection_32_[4]; short memberCount_3a_; };
 
 struct Struct_ov004_0216fb80 { int unknown_0_[4]; };
-extern const Struct_ov004_0216fb80 data_ov004_0216fb80;
+extern const Struct_ov004_0216fb80 gInitialDQVCMemberIndices_ov004_0216fb80;
 
 // USA: ShowDQVCItemHeldCounts_ov004_0215d738
 extern "C" ARM int ShowDQVCItemHeldCounts_ov004_0215d738(void* menu) {
@@ -4760,7 +4760,7 @@ extern "C" ARM int ShowDQVCItemHeldCounts_ov004_0215d738(void* menu) {
     if (!FindItemData_020dedd0((struct ItemTable_0201099c_10*)itemTable, *entry)) return 0;
 
     int memberIndices[4];
-    *(Struct_ov004_0216fb80*)memberIndices = data_ov004_0216fb80;
+    *(Struct_ov004_0216fb80*)memberIndices = gInitialDQVCMemberIndices_ov004_0216fb80;
     int memberCount;
     int i;
     Struct_ov004_0215d738_3* screen = (Struct_ov004_0215d738_3*)data_ov004_021707e0;
@@ -4868,7 +4868,7 @@ struct Struct_ov004_0215db14 {
     unsigned char isDeliveryPending_9d_;
 };
 struct Struct_ov004_0216fb40 { int memberIndices_0_[4]; };
-extern Struct_ov004_0216fb40 data_ov004_0216fb40;
+extern Struct_ov004_0216fb40 gInitialDQVCMemberIndices_ov004_0216fb40;
 struct Struct_ov004_0215db14_2 { SafeAllocator unknown_0_; char itemTable_14_[0x18]; int pItemTable_2c_; char unknown_30_[8]; };
 struct Struct_ov004_0215db14_3 { char unknown_0_[0x130]; unsigned int* pStatus_130_; };
 extern "C" int PutPurchasedDQVCItemInBag_ov004_0215da0c(void*);
@@ -4888,7 +4888,7 @@ extern "C" ARM int GivePurchasedDQVCItem_ov004_0215db14(void* menu) {
     int freeSlotCount;
     int memberIndex;
     Struct_ov004_0216fb40 memberIndices;
-    COPY_ARRAY(memberIndices.memberIndices_0_, data_ov004_0216fb40.memberIndices_0_);
+    COPY_ARRAY(memberIndices.memberIndices_0_, gInitialDQVCMemberIndices_ov004_0216fb40.memberIndices_0_);
     int memberCount;
     int i;
     Struct_ov004_0215db14* screen;
@@ -4934,7 +4934,7 @@ extern "C" ARM int GivePurchasedDQVCItem_ov004_0215db14(void* menu) {
 extern "C" int EquipPurchasedDQVCItem_ov004_02157a28(void* menu, int isForced);
 struct Struct_ov004_0216fb20 { unsigned char unknown_0_[8]; };
 extern Struct_ov004_0216fb20 data_ov004_0216fb20;
-extern int data_ov004_0216fc1c[];
+extern int gItemCategoryEquipmentSlots_ov004_0216fc1c[];
 struct Entry { unsigned int unknown_0_; unsigned int unknown_4_; unsigned int unknown_8_0_ : 4; unsigned int unknown_8_4_ : 28; };
 struct Struct_ov000_021540fc_2 { unsigned int unknown_0_0_ : 27; unsigned int unknown_3_3_ : 1; unsigned int unknown_3_4_ : 1;
               unsigned int unknown_3_5_ : 1;  unsigned int unknown_3_6_ : 2; };
@@ -4976,7 +4976,7 @@ extern "C" ARM int func_ov004_0215dd3c(void* arg0) {
                     unsigned int var11 = ((Struct_ov004_0215dd3c*)(*(unsigned char**)((char*)var2 + 0x150) + 0x49c))->unknown_0_0_;
 #endif
                     if (!var5[var11]) {
-                        SetEquippedItem_02052d7c((Struct_02052d7c*)var2, data_ov004_0216fc1c[var6], (int)(-1));
+                        SetEquippedItem_02052d7c((Struct_02052d7c*)var2, gItemCategoryEquipmentSlots_ov004_0216fc1c[var6], (int)(-1));
                         if (var8) {
                             unsigned int var12 = ((Entry*)var8)->unknown_8_0_;
                             short var13 = *(short*)(var8 + 0x18);

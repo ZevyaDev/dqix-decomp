@@ -14,8 +14,8 @@ SetSceneSubBrightnessWithDurationMs_ov020_0218d800 kind:function(arm,size=0x54) 
 UpdateSceneTimer_ov020_0218d854 kind:function(arm,size=0x44) addr:0x0218e0a4
 IsSceneBrightnessFading_ov020_0218d898 kind:function(arm,size=0x40) addr:0x0218e0e8
 DestroyBootScene_ov020_0218d8d8 kind:function(arm,size=0x6c) addr:0x0218e128
-data_ov020_0218d944 kind:data(any) addr:0x0218e194
-data_ov020_0218d950 kind:data(any) addr:0x0218e1a0
+gLogoSubBGEntryIndices_ov020_0218d944 kind:data(any) addr:0x0218e194
+gLogoMainBGEntryIndices_ov020_0218d950 kind:data(any) addr:0x0218e1a0
 data_ov020_0218e1ac kind:data(any) addr:0x0218e1ac
 data_ov020_0218e1b8 kind:data(any) addr:0x0218e1b8
 data_ov020_0218e1c4 kind:data(any) addr:0x0218e1c4

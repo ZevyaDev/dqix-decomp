@@ -36,7 +36,7 @@ struct NPCManager_0203e0a0_3 {
 struct Struct_0203e0a0_4 {
     unsigned char unknown_0_[0xc];
     unsigned int unknown_c_;
-    Struct_0203e0a0_4 *unknown_10_;
+    Struct_0203e0a0_4 *pNext_10_;
 };
 
 struct Struct_0203e0a0_5 {
@@ -45,7 +45,7 @@ struct Struct_0203e0a0_5 {
     unsigned char unknown_a_3_ : 3;
     unsigned char unknown_a_6_ : 2;
     unsigned char unknown_b_[0x29];
-    Struct_0203e0a0_4 *unknown_34_;
+    Struct_0203e0a0_4 *pFirstNode_34_;
 };
 
 struct Struct_0203e2c4 {
@@ -101,7 +101,7 @@ extern "C" ARM void func_0203e2c4(void *arg0, unsigned short arg1) {
                 }
                 Struct_0203e0a0_5 *var10 = (Struct_0203e0a0_5 *) GetNPCPlacement_02040538((NPC_0203e0a0 *) var5);
                 if (var10 != NULL) {
-                    Struct_0203e0a0_4 *var11 = var10->unknown_34_;
+                    Struct_0203e0a0_4 *var11 = var10->pFirstNode_34_;
                     while (var11 != NULL) {
                         if (var1->activeNodeIndex_9_2_ == 0) {
                             var11->unknown_c_ = 1;
@@ -109,8 +109,8 @@ extern "C" ARM void func_0203e2c4(void *arg0, unsigned short arg1) {
                             var11->unknown_c_ = 0;
                         }
                         var1->activeNodeIndex_9_2_--;
-                        var11 = var11->unknown_10_;
-                        if (var11 == var10->unknown_34_) {
+                        var11 = var11->pNext_10_;
+                        if (var11 == var10->pFirstNode_34_) {
                             break;
                         }
                     }

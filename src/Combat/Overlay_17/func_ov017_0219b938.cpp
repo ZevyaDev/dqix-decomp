@@ -35,7 +35,7 @@ struct Struct_02000c9c_55 {
 
 struct Struct_ov017_0219b938_2 {
     char unknown_0_[0x9c];
-    SafeAllocator unknown_9c_;
+    SafeAllocator fieldIconAllocator_9c_;
 #if defined(jpn)
     char unknown1_b0_[0x4ac - 0x9c - sizeof(SafeAllocator)];
     char unknown_4fc_[0x2980 - 0x4ac];
@@ -43,13 +43,13 @@ struct Struct_ov017_0219b938_2 {
     char unknown_b0_[0x4fc - 0x9c - sizeof(SafeAllocator)];
     char unknown_4fc_[0x2b90 - 0x4fc];
 #endif
-    struct Struct_02000c9c_55 unknown_2b90_[0x14];
+    struct Struct_02000c9c_55 sprites_2b90_[0x14];
 #if defined(jpn)
     char unknown_3420_[0x4108 - 0x2980 - 0x14 * 0x88];
 #else
     char unknown_3630_[0x4328 - 0x2b90 - 0x14 * 0x88];
 #endif
-    struct Struct_020966a0* unknown_4328_;
+    struct Struct_020966a0* pArrowSprites_4328_;
 };
 
 // USA: UnloadFieldIcons_ov017_0219b938
@@ -57,15 +57,15 @@ extern "C" ARM void UnloadFieldIcons_ov017_0219b938(struct Struct_ov017_0219b938
     struct Struct_ov017_0219b938* zone = GetZone3D_02012fe4();
     zone->inline_ov017_0219b938(0)->Func0207e2e0();
     zone->inline_ov017_0219b938(1)->Func0207e2e0();
-    ReleaseArrowSprites_020966a0(gameResources->unknown_4328_);
+    ReleaseArrowSprites_020966a0(gameResources->pArrowSprites_4328_);
     struct Struct_ov017_021d64b0 spriteIndices = gFieldIconSpriteIndices_ov017_021d64b0;
     int i;
     for (i = 0; spriteIndices.indices_0_[i] >= 0; i++) {
-        ((SPRSprite*)(&gameResources->unknown_2b90_[spriteIndices.indices_0_[i]]))->Reset();
+        ((SPRSprite*)(&gameResources->sprites_2b90_[spriteIndices.indices_0_[i]]))->Reset();
     }
-    ((SPRSprite*)(&gameResources->unknown_2b90_[0x12]))->Reset();
-    ((SPRSprite*)(&gameResources->unknown_2b90_[0x13]))->Reset();
+    ((SPRSprite*)(&gameResources->sprites_2b90_[0x12]))->Reset();
+    ((SPRSprite*)(&gameResources->sprites_2b90_[0x13]))->Reset();
     SetItemSpotMarkerObject_0208f36c(GetFieldItemSpotMarkers_0208e9e8(), 0);
-    gameResources->unknown_9c_.Reset();
+    gameResources->fieldIconAllocator_9c_.Reset();
     ((TextureArena*)((struct TextureVRAMArea_0203d028*)gameResources->unknown_4fc_))->Reset();
 }

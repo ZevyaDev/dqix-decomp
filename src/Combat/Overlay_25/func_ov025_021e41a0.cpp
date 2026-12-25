@@ -36,18 +36,18 @@ struct EffectParams_02078398_2 {
     Vector3i unknown_44_;
 };
 struct BattleAction_ov000_0215440c_2;
-struct Struct_ov025_021e41a0_2 { unsigned char unknown_0_[0x20]; unsigned short unknown_20_; };
-struct Struct_ov025_021e41a0_3 { unsigned char unknown_0_[0xe]; short unknown_e_; };
+struct Struct_ov025_021e41a0_2 { unsigned char unknown_0_[0x20]; unsigned short combatantIndex_20_; };
+struct Struct_ov025_021e41a0_3 { unsigned char unknown_0_[0xe]; short combatantIndex_e_; };
 struct BattleAction_ov000_0215440c { unsigned char unknown_0_[9]; unsigned char targetCount_9_; };
 #if defined(jpn)
-struct Struct_ov025_021e41a0 { unsigned char unknown_0_[0x70f2]; unsigned short unknown_6f02_; };
+struct Struct_ov025_021e41a0 { unsigned char unknown_0_[0x70f2]; unsigned short lastEffectId_6f02_; };
 #else
-struct Struct_ov025_021e41a0 { unsigned char unknown_0_[0x6f02]; unsigned short unknown_6f02_; };
+struct Struct_ov025_021e41a0 { unsigned char unknown_0_[0x6f02]; unsigned short lastEffectId_6f02_; };
 #endif
 #if defined(jpn)
-struct Struct_ov025_021ef988_10 { unsigned char unknown_0_[4]; char* unknown_c_; };
+struct Struct_ov025_021ef988_10 { unsigned char unknown_0_[4]; char* pBACTState_c_; };
 #else
-struct Struct_ov025_021ef988_10 { unsigned char unknown_0_[0xc]; char* unknown_c_; };
+struct Struct_ov025_021ef988_10 { unsigned char unknown_0_[0xc]; char* pBACTState_c_; };
 #endif
 extern Struct_ov025_021ef988_10 data_ov025_021ef988;
 extern "C" void* GetEffectManager_02057924();
@@ -69,7 +69,7 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
     void* var1 = GetEffectManager_02057924();
     Struct_ov025_021e41a0_2* var2 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, 0);
     if (!var2) return 0;
-    int var3 = var2->unknown_20_;
+    int var3 = var2->combatantIndex_20_;
     GameObject* var4 = var0->GetGameObjectByIndex(var3);
     int var5 = var4->obj3D_.normalizedAnimationTime_;
     if (command->progressThreshold_18_ > 0 && var5 < command->progressThreshold_18_) return 0;
@@ -82,7 +82,7 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
         for (int var9 = 0; var9 < action->targetCount_9_; var9++) {
             Struct_ov025_021e41a0_3* var10 = GetActionTarget_ov000_021600f8(action, var9);
             if (var10) {
-                GameObject* var11 = var0->GetGameObjectByIndex(var10->unknown_e_);
+                GameObject* var11 = var0->GetGameObjectByIndex(var10->combatantIndex_e_);
                 if (var11) {
                     Vector3i var12 = var11->obj3D_.position_;
                     Vector3fix_Add(&var8, &var12, &var8);
@@ -97,13 +97,13 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
         Struct_ov025_021e41a0_3* var14 = GetActionTarget_ov000_021600f8(action, 0);
         Vector3i var15 = {command->offsetX_12_, command->offsetY_14_, command->offsetZ_16_};
         int var16 = 0;
-        int var17 = var14->unknown_e_;
+        int var17 = var14->combatantIndex_e_;
         if (var17 >= 0 && var17 <= 3) var16 = 1;
         if (!var16) inline_ov025_021e41a0(&var15, -1);
         Vector3fix_Add(&var8, &var15, &var8);
         var6.unknown_2c_ = var8;
         int var18 = 0;
-        int var19 = var14->unknown_e_;
+        int var19 = var14->combatantIndex_e_;
         if (var19 >= 0 && var19 <= 3) var18 = 1;
         var6.unknown_38_.y = var18 ? 0x3244 : 0;
         var7 = 0;
@@ -119,9 +119,9 @@ extern "C" ARM int RunBACTPlayEffectCommand_ov025_021e41a0(Struct_ov025_021e41a0
         var6.unknown_44_.z = 0x800;
     }
     Struct_ov025_021e41a0* var20 = GetBattleScene_ov000_02160130();
-    var20->unknown_6f02_ = command->effectId_e_;
+    var20->lastEffectId_6f02_ = command->effectId_e_;
     void* var21 = PlayEffect_02057fb4(var1, command->effectId_e_, &var6);
-    void** var22 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.unknown_c_, command->slotIndex_d_);
+    void** var22 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, command->slotIndex_d_);
     if (var22) *var22 = var21;
     return 1;
 }

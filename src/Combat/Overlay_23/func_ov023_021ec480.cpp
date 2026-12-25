@@ -49,15 +49,15 @@ struct Struct_ov023_021ec480_4 {
 #else
     char unknown_99c_[0x19ae - 0x99c];
 #endif
-    unsigned char unknown_19ae_;
+    unsigned char nextPageMarkerCounter_19ae_;
     char unknown_19af_[0x19b2 - 0x19af];
-    unsigned char unknown_19b2_;
+    unsigned char hasTextSound_19b2_;
 #if defined(jpn)
     char unknown_17e3_[0x17f9 - 0x17e3];
 #else
     char unknown_19b3_[0x19c8 - 0x19b3];
 #endif
-    unsigned char unknown_19c8_;
+    unsigned char hasSpeakerlessTextSound_19c8_;
 };
 
 struct Struct_ov023_021ec480 {
@@ -263,9 +263,9 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
 #else
             StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0, 0xe3);
 #endif
-            messageWindow->unknown_19b2_ = 0;
-            messageWindow->unknown_19c8_ = 0;
-            messageWindow->unknown_19ae_ = 0;
+            messageWindow->hasTextSound_19b2_ = 0;
+            messageWindow->hasSpeakerlessTextSound_19c8_ = 0;
+            messageWindow->nextPageMarkerCounter_19ae_ = 0;
         }
         else
         {
@@ -280,7 +280,7 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
     }
     if (step == 8)
     {
-        messageWindow->unknown_19ae_ = 0;
+        messageWindow->nextPageMarkerCounter_19ae_ = 0;
         if (IsJinglePlaying_0209ca2c(gMusicManager_02109bf4))
             return;
         arg0->unknown_432_++;
@@ -313,15 +313,15 @@ extern "C" ARM void UpdateAccoladeShow_ov023_021ec480(Struct_ov023_021ec480* arg
 #else
         StartMessage_0204500c(messageWindow, arg0->unknown_1c_, 0, 0xe3);
 #endif
-        messageWindow->unknown_19b2_ = 0;
-        messageWindow->unknown_19c8_ = 0;
-        messageWindow->unknown_19ae_ = 0;
+        messageWindow->hasTextSound_19b2_ = 0;
+        messageWindow->hasSpeakerlessTextSound_19c8_ = 0;
+        messageWindow->nextPageMarkerCounter_19ae_ = 0;
         QueueJingle_0209c830((MusicManager_02109bf4_2*)gMusicManager_02109bf4, 0x40);
         arg0->unknown_432_++;
     }
     if (step == 11)
     {
-        messageWindow->unknown_19ae_ = 0;
+        messageWindow->nextPageMarkerCounter_19ae_ = 0;
         if (IsJinglePlaying_0209ca2c(gMusicManager_02109bf4))
             return;
         if (!inline_ov023_021ec480(arg0))
