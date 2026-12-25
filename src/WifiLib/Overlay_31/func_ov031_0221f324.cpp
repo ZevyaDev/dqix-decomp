@@ -13,7 +13,7 @@ struct Struct_ov031_0224f670 {
     void *unknown_4c_;
     unsigned char unknown_50_[8];
     int unknown_58_;
-    int unknown_5c_;
+    int pAccessPoints_5c_;
     int unknown_60_;
 };
 extern Struct_ov031_0224f670 gSimpleStartState_ov031_0224f670;

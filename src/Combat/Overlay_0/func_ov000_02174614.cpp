@@ -12,7 +12,7 @@ struct Struct_ov000_02174614 {
 #else
     char unknown1_50_[0x87 - 0x50];
 #endif
-    unsigned char unknown_87_;
+    unsigned char isInParty_87_;
 #if defined(jpn)
     char unknown_c8_[0x488 - 0xc8];
 #else
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov000_02174614(Struct_ov000_02174614_2* arg0, int arg1)
         arg0->unknown_1d60_[arg0->unknown_1d68_] = 1;
         for (var1 = 0; var1 < 4; var1++) {
             var0 = &arg0->unknown_958_[arg0->unknown_6c_[var1]];
-            if (var0->memberIndex_4c_ >= 0 && var0->unknown_87_ != 0 && !IsPanelMemberIncapacitated_ov000_021719f8((int*)var0)) {
+            if (var0->memberIndex_4c_ >= 0 && var0->isInParty_87_ != 0 && !IsPanelMemberIncapacitated_ov000_021719f8((int*)var0)) {
                 ClearPanelCommand_ov000_0217f518(var0);
                 if (var0->unknown_38_ != 0) {
                     func_ov000_0217636c(var0, 0);

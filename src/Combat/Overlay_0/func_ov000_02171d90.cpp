@@ -17,7 +17,7 @@ struct ItemTable_0201099c_10;
 struct Struct_ov000_02171c04_3 {
     ItemTable_0201099c_10* unknown_0_;
     unsigned char unknown_4_[0x4c - 0x4];
-    int unknown_4c_;
+    int memberIndex_4c_;
 };
 
 extern "C" Struct_ov000_02171c04* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
@@ -28,7 +28,7 @@ extern "C" ARM Struct_ov000_02171c04* func_ov000_02171d90(Struct_ov000_02171c04_
     if (arg1 < 0) {
         return NULL;
     }
-    char* var0 = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->unknown_4c_);
+    char* var0 = (char*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->memberIndex_4c_);
     if (var0) {
         unsigned char var1[8];
         unsigned int var2 = sizeof(var1);

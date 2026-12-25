@@ -13,7 +13,7 @@ struct Struct_ov001_02157570_2 {
 struct Struct_ov001_02157570 {
     int unknown_0_;
     int y_4_;
-    int unknown_8_;
+    int z_8_;
 };
 extern "C" void func_ov001_02157570(struct Struct_ov001_02157570_2* arg0, struct Struct_ov001_02157570* arg1);
 

@@ -40,7 +40,7 @@ struct Struct_ov004_0215fdfc_3 {
 #else
     char unknown1_0_[0x150];
 #endif
-    Struct_ov004_0215fdfc_2* unknown_150_;
+    Struct_ov004_0215fdfc_2* pPartyMemberData_150_;
 };
 
 class Struct_ov004_0215fdfc_4 {
@@ -189,7 +189,7 @@ extern "C" ARM int func_ov004_0215fdfc(void* arg0) {
             if (IsNPCCompanion_02061bd8((struct PartyMember_0205faf4_11*)var1) == 0) var9 = 1;
         }
     }
-    int var10 = ((Struct_ov004_0215fdfc_3*)var1)->unknown_150_->unknown_950_;
+    int var10 = ((Struct_ov004_0215fdfc_3*)var1)->pPartyMemberData_150_->unknown_950_;
     data_ov004_021707e8.unknown_2_ = var10;
     data_ov004_021707e8.unknown_8_ = 0;
     data_ov004_021707e8.unknown_6c_ = 0;

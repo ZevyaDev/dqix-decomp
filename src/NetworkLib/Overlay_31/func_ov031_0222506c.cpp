@@ -14,13 +14,13 @@ extern "C" void SetSpritePosition_ov031_0223bbd8(void* sprite, int entryIndex, i
 extern unsigned short data_ov031_02248ac8[];
 extern unsigned short data_ov031_02248aca[];
 
-struct Struct_ov031_0222506c_2 { unsigned char unknown_0_[0x114]; Struct_ov031_02222c18* pCursorSprite_114_; unsigned char unknown_118_[0x121 - 0x118]; signed char unknown_121_; };
+struct Struct_ov031_0222506c_2 { unsigned char unknown_0_[0x114]; Struct_ov031_02222c18* pCursorSprite_114_; unsigned char unknown_118_[0x121 - 0x118]; signed char cursorKeyIndex_121_; };
 extern Struct_ov031_0222506c_2* gKeyboard_ov031_02250bfc;
 
 // USA: func_ov031_0222506c
 extern "C" ARM void func_ov031_0222506c(void) {
 	Struct_ov031_0222506c_2* var0 = gKeyboard_ov031_02250bfc;
-	signed char var1 = var0->unknown_121_;
+	signed char var1 = var0->cursorKeyIndex_121_;
 	char var2;
 	switch (var1) {
 	case 0x2f: var2 = 'B'; break;
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov031_0222506c(void) {
 
 	SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, 2);
 
-	int var4 = gKeyboard_ov031_02250bfc->unknown_121_ * 2;
+	int var4 = gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ * 2;
 	unsigned short var5 = data_ov031_02248ac8[var4];
 	unsigned short var6 = data_ov031_02248aca[var4];
 	SetSpritePosition_ov031_0223bbd8(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, var5, var6);

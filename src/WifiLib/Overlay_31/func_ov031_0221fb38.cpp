@@ -5,7 +5,7 @@ struct Struct_ov031_0224f670_13 {
     char unknown_0_[0xc];
     void (*unknown_c_)(void*);
     char unknown_10_[0x54 - 0x10];
-    void* unknown_54_;
+    void* pWork_54_;
 };
 extern Struct_ov031_0224f670_13 gSimpleStartState_ov031_0224f670;
 extern "C" int func_ov031_0221f7fc();
@@ -28,9 +28,9 @@ extern "C" THUMB int func_ov031_0221fb38() {
             } while (var1 != NULL);
         } while (var0 != 0);
     }
-    if (gSimpleStartState_ov031_0224f670.unknown_54_ != NULL) {
-        gSimpleStartState_ov031_0224f670.unknown_c_(gSimpleStartState_ov031_0224f670.unknown_54_);
-        gSimpleStartState_ov031_0224f670.unknown_54_ = NULL;
+    if (gSimpleStartState_ov031_0224f670.pWork_54_ != NULL) {
+        gSimpleStartState_ov031_0224f670.unknown_c_(gSimpleStartState_ov031_0224f670.pWork_54_);
+        gSimpleStartState_ov031_0224f670.pWork_54_ = NULL;
     }
     return 1;
 }

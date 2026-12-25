@@ -20,13 +20,13 @@ struct PacEntry_02020aec;
 struct Struct_ov003_021737e4 {
     void* unknown_0_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pCharacterData_8_;
     char unknown_c_[0xa8 - 0xc];
     short unknown_a8_;
-    short unknown_aa_;
+    short height_aa_;
     char unknown_ac_[0xb4 - 0xac];
-    short unknown_b4_;
-    short unknown_b6_;
+    short characterAdvance_b4_;
+    short lineHeight_b6_;
     char unknown_b8_[0xe0 - 0xb8];
 };
 
@@ -91,11 +91,11 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
         void* var8 = arg0->unknown_1_ ? var4[1] : var4[0];
         Struct_ov003_021737e4 var9;
         InitTextWindow_0204c684(&var9);
-        var9.unknown_8_ = (char*)var8 + 0x10;
+        var9.pCharacterData_8_ = (char*)var8 + 0x10;
         var9.unknown_a8_ = 0x20;
-        var9.unknown_aa_ = 8;
-        var9.unknown_b4_ = 0xc;
-        var9.unknown_b6_ = 0xc;
+        var9.height_aa_ = 8;
+        var9.characterAdvance_b4_ = 0xc;
+        var9.lineHeight_b6_ = 0xc;
         GetZone3D_02012fe4();
         char var10[0x100];
         char var11[0x100];
@@ -228,11 +228,11 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
         void* var29 = arg0->unknown_1_ ? var25[1] : var25[0];
         Struct_ov003_021737e4 var30;
         InitTextWindow_0204c684(&var30);
-        var30.unknown_8_ = (char*)var29 + 0x10;
+        var30.pCharacterData_8_ = (char*)var29 + 0x10;
         var30.unknown_a8_ = 0x20;
-        var30.unknown_aa_ = 8;
-        var30.unknown_b4_ = 0xc;
-        var30.unknown_b6_ = 0xc;
+        var30.height_aa_ = 8;
+        var30.characterAdvance_b4_ = 0xc;
+        var30.lineHeight_b6_ = 0xc;
         GetZone3D_02012fe4();
         if (arg0->unknown_1_ != 0) {
             char* var31[2] = {0};

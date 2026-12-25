@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_020c2f18 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_020c2f18 { int unknown_0_, unknown_4_, z_8_; };
 
 struct Struct_020c2f18_2 {
     volatile unsigned short divisionControl_0_;
@@ -21,7 +21,7 @@ extern "C" ARM void Vector3fix_Normalize(struct Struct_020c2f18* arg0, struct St
     long long var0 = (long long)arg0->unknown_0_ * arg0->unknown_0_;
     int var1 = arg0->unknown_4_;
     var0 += (long long)var1 * var1;
-    var0 += (long long)arg0->unknown_8_ * arg0->unknown_8_;
+    var0 += (long long)arg0->z_8_ * arg0->z_8_;
 
     struct Struct_020c2f18_2* var2 = (struct Struct_020c2f18_2*)0x4000280;
     var2->divisionControl_0_ = 2;
@@ -42,5 +42,5 @@ extern "C" ARM void Vector3fix_Normalize(struct Struct_020c2f18* arg0, struct St
     long long var5 = var4 * (long long)var3;
     arg1->unknown_0_ = (int)((var5 * (long long)arg0->unknown_0_ + (1LL << 44)) >> 45);
     arg1->unknown_4_ = (int)((var5 * (long long)arg0->unknown_4_ + (1LL << 44)) >> 45);
-    arg1->unknown_8_ = (int)((var5 * (long long)arg0->unknown_8_ + (1LL << 44)) >> 45);
+    arg1->z_8_ = (int)((var5 * (long long)arg0->z_8_ + (1LL << 44)) >> 45);
 }

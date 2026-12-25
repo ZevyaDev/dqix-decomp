@@ -15,7 +15,7 @@ struct Struct_ov000_0217df08_2 {
 
 struct Struct_ov000_0217df08_6 {
     char unknown_0_[0x144];
-    Struct_ov000_0217df08_2* unknown_144_;
+    Struct_ov000_0217df08_2* pMonsterData_144_;
 };
 
 struct Struct_ov000_0217df08_7 {
@@ -297,7 +297,7 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                 for (var38 = 0; var38 < arg2; var38++) {
                     Struct_ov000_0217df08_6* var43 = GetEnemyByIndex_0200fea4(var22, arg0->unknown_1d3c_[var38]);
                     if (var43 != 0) {
-                        var42 = var43->unknown_144_;
+                        var42 = var43->pMonsterData_144_;
                         if (var42 == 0) {
                             return;
                         }

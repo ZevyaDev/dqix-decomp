@@ -15,17 +15,17 @@ struct Struct_02049a74 {
 
 struct Struct_02048f64 {
     unsigned char unknown_0_[0x13c];
-    struct Struct_02049a74* unknown_13c_;
+    struct Struct_02049a74* pBattleState_13c_;
 };
 
 // USA: func_02049a74
 extern "C" ARM void func_02049a74(struct Struct_02048f64* arg0) {
-    if (arg0->unknown_13c_ == NULL) return;
+    if (arg0->pBattleState_13c_ == NULL) return;
     if (IsCombatantImmobile_02048bd0((unsigned char*)arg0)) return;
     if (IsCombatantShownIncapacitated_02048c68((unsigned char*)arg0)) return;
-    if (arg0->unknown_13c_->unknown_56_ == 0) return;
+    if (arg0->pBattleState_13c_->unknown_56_ == 0) return;
     if (IsDead_02010088((struct Struct_02010088*)arg0)) return;
     if (IsCombatantOnBattlefield_02049ee8((unsigned char*)arg0)) {
-        arg0->unknown_13c_->unknown_20_ |= 4;
+        arg0->pBattleState_13c_->unknown_20_ |= 4;
     }
 }

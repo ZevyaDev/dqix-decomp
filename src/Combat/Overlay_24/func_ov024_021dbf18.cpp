@@ -11,7 +11,7 @@ struct Struct_ov024_021dbf18 {
 
 struct Struct_ov024_021dbf18_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
 struct Struct_ov024_021dbf18_3 { char unknown_0_[0x1c]; struct Struct_ov024_021dbf18_2 unknown_1c_; };
-struct Struct_ov024_021dbf18_4 { char unknown_0_[0xc]; struct Struct_ov024_021dbf18_3* pTarget_c_; void* pBattle_10_; int unknown_14_; };
+struct Struct_ov024_021dbf18_4 { char unknown_0_[0xc]; struct Struct_ov024_021dbf18_3* pTarget_c_; void* pBattle_10_; int successCount_14_; };
 struct Struct_ov024_021dbf18_5 { char unknown_0_[0x20]; struct Struct_ov024_021dbf18 unknown_20_; struct Struct_ov024_021dbf18 unknown_24_; };
 struct Struct_ov024_021dbf18_6 { char unknown_0_[0x3b]; unsigned char unknown_3b_0_ : 1; unsigned char unknown_3b_1_ : 7; };
 
@@ -42,12 +42,12 @@ extern "C" ARM void* ApplyWakeUpEffect_ov024_021dbf18(struct Struct_ov024_021dbf
 			}
 			((struct Struct_ov024_021dbf18_6*)var0->currentStats_)->unknown_3b_0_ = 1;
 			var2 = 1;
-			arg0->unknown_14_++;
+			arg0->successCount_14_++;
 		}
 	}
 	if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var3, 0x19)) {
 		if (!var2) {
-			arg0->unknown_14_++;
+			arg0->successCount_14_++;
 			var2 = 1;
 		}
 		var1 = 0x173;

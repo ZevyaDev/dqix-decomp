@@ -10,7 +10,7 @@ extern short gAlmaMaterTriggerActionIds_ov024_021fe6e0[];
 
 struct Struct_ov024_021dd028_7 {
     char unknown_0_[0x10];
-    int unknown_10_;
+    int pBattle_10_;
 };
 
 struct Struct_ov024_021dd028_6 {
@@ -20,7 +20,7 @@ struct Struct_ov024_021dd028_6 {
 
 // USA: func_ov024_021ea78c
 extern "C" ARM int func_ov024_021ea78c(struct Struct_ov024_021dd028_7* arg0, int arg1, struct Struct_ov024_021dd028_6* arg2) {
-    GameObject* var0 = GetCombatantByID(arg0->unknown_10_, arg1);
+    GameObject* var0 = GetCombatantByID(arg0->pBattle_10_, arg1);
     if (!var0) return 0;
     if (!func_ov024_021e47dc((struct Struct_ov024_021e4604*)var0)) return 0;
     int var1 = 0;

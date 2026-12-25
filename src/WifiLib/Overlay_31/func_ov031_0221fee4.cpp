@@ -30,9 +30,9 @@ struct Struct_ov031_0224f670 {
     char unknown_1c_[0x38 - 0x1c];
     int unknown_38_;
     char unknown_3c_[0x5c - 0x3c];
-    Struct_ov031_0220ec04_3* unknown_5c_;
+    Struct_ov031_0220ec04_3* pAccessPoints_5c_;
     char unknown_60_[0x70 - 0x60];
-    int unknown_70_;
+    int accessPointCapacity_70_;
 };
 
 struct Struct_ov031_0224b114 {
@@ -78,7 +78,7 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
     char var8[0x20];
     Alarm var9;
 
-    var4 = gSimpleStartState_ov031_0224f670.unknown_70_ * sizeof(Struct_ov031_0221fd18_2) + sizeof(Struct_ov031_0221fd18);
+    var4 = gSimpleStartState_ov031_0224f670.accessPointCapacity_70_ * sizeof(Struct_ov031_0221fd18_2) + sizeof(Struct_ov031_0221fd18);
     var5 = func_ov031_0222288c(1, var4);
     if (NULL == var5 || (var6 = func_ov031_0222288c(1, var4)) == NULL)
         goto cleanup;
@@ -114,7 +114,7 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
                         var10 = 0;
                         break;
                     case 5: {
-                        int var13 = func_ov031_0221f698(gSimpleStartState_ov031_0224f670.unknown_5c_, gSimpleStartState_ov031_0224f670.unknown_70_);
+                        int var13 = func_ov031_0221f698(gSimpleStartState_ov031_0224f670.pAccessPoints_5c_, gSimpleStartState_ov031_0224f670.accessPointCapacity_70_);
                         if (var13 > var0) {
                             var0 = var13;
                             CancelAlarm(&var9);
@@ -141,11 +141,11 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
         if (gSimpleStartState_ov031_0224f670.unknown_10_ != 0)
             break;
         var3 = 0;
-        if (var0 >= gSimpleStartState_ov031_0224f670.unknown_70_) {
+        if (var0 >= gSimpleStartState_ov031_0224f670.accessPointCapacity_70_) {
             var0 = -6;
             goto cleanup;
         }
-        var12 = gSimpleStartState_ov031_0224f670.unknown_5c_;
+        var12 = gSimpleStartState_ov031_0224f670.pAccessPoints_5c_;
         var2 = 0;
         if (var0 > 0) {
             for (; var2 < var0; var2++) {

@@ -62,14 +62,14 @@ struct Struct_ov000_021554f4 {
 
 struct Struct_ov000_021554f4_2 {
     char unknown_0_[0x138];
-    Struct_ov000_021554f4_12* unknown_138_;
+    Struct_ov000_021554f4_12* pCurrentStats_138_;
     char unknown_13c_[0x144 - 0x13c];
     Struct_ov000_021554f4* pMonsterData_144_;
     char unknown_148_[0x181 - 0x148];
     unsigned char isRageMessagePending_181_;
     unsigned char isEnragedByAction_182_;
 
-    Struct_ov000_021554f4_12* inline_ov000_021554f4_7() { return unknown_138_; }
+    Struct_ov000_021554f4_12* inline_ov000_021554f4_7() { return pCurrentStats_138_; }
 };
 
 struct Struct_ov000_021554f4_3 {

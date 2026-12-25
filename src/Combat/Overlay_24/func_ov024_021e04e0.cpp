@@ -9,7 +9,7 @@ extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
 struct Struct_ov024_021e05e4 { char unknown_0_[0x18]; int unknown_18_; };
-struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* unknown_138_; };
+struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* pCurrentStats_138_; };
 extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
 
 struct Struct_ov024_021e04e0_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };

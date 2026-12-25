@@ -55,14 +55,14 @@ struct Struct_ov012_02187608
     char unknown_1342_[0x1368 - 0x1342];
     unsigned char isCursorShown_13a0_;
     char unknown_1369_[0x1370 - 0x1369];
-    signed char unknown_13a8_;
+    signed char pressedArrowIndex_13a8_;
     signed char unknown_13a9_;
-    unsigned char unknown_13aa_;
-    unsigned char unknown_13ab_;
+    unsigned char isLastArrowPressApplied_13aa_;
+    unsigned char enabledArrowFlags_13ab_;
     char unknown_1374_[0x1454 - 0x1374];
-    unsigned short unknown_13fc_;
-    unsigned char unknown_13fe_;
-    unsigned char unknown_13ff_;
+    unsigned short birthYear_13fc_;
+    unsigned char birthMonth_13fe_;
+    unsigned char birthDay_13ff_;
 };
 #else
 struct Struct_ov012_02187608
@@ -74,14 +74,14 @@ struct Struct_ov012_02187608
     char unknown_1372_[0x13a0 - 0x1372];
     unsigned char isCursorShown_13a0_;
     char unknown_13a1_[0x13a8 - 0x13a1];
-    signed char unknown_13a8_;
+    signed char pressedArrowIndex_13a8_;
     signed char unknown_13a9_;
-    unsigned char unknown_13aa_;
-    unsigned char unknown_13ab_;
+    unsigned char isLastArrowPressApplied_13aa_;
+    unsigned char enabledArrowFlags_13ab_;
     char unknown_13ac_[0x13fc - 0x13ac];
-    unsigned short unknown_13fc_;
-    unsigned char unknown_13fe_;
-    unsigned char unknown_13ff_;
+    unsigned short birthYear_13fc_;
+    unsigned char birthMonth_13fe_;
+    unsigned char birthDay_13ff_;
 };
 #endif
 
@@ -135,9 +135,9 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
     if (arg0->step_1370_ == 3)
     {
         GameState* var0 = GameState::GetInstance();
-        arg0->unknown_13fc_ = inline_ov012_02187608(var0)->unknown_0_0_;
-        arg0->unknown_13fe_ = inline_ov012_02187608(var0)->unknown_1_4_;
-        arg0->unknown_13ff_ = inline_ov012_02187608(var0)->unknown_2_0_;
+        arg0->birthYear_13fc_ = inline_ov012_02187608(var0)->unknown_0_0_;
+        arg0->birthMonth_13fe_ = inline_ov012_02187608(var0)->unknown_1_4_;
+        arg0->birthDay_13ff_ = inline_ov012_02187608(var0)->unknown_2_0_;
         SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_ac_, 0, 2);
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
         func_ov012_0218a054(arg0);
@@ -154,15 +154,15 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         int var3 = func_ov023_021e63bc(arg0);
         if (g_keyManager.TestKeyRepeat(0x80) || var3 < 0)
         {
-            if (arg0->unknown_13aa_ != 0)
-                arg0->unknown_13a8_ = 1;
+            if (arg0->isLastArrowPressApplied_13aa_ != 0)
+                arg0->pressedArrowIndex_13a8_ = 1;
             if (arg0->unknown_13a9_ > -3)
                 arg0->unknown_13a9_--;
         }
         else if (g_keyManager.TestKeyRepeat(0x40) || var3 > 0)
         {
-            if (arg0->unknown_13aa_ != 0)
-                arg0->unknown_13a8_ = 0;
+            if (arg0->isLastArrowPressApplied_13aa_ != 0)
+                arg0->pressedArrowIndex_13a8_ = 0;
             if (arg0->unknown_13a9_ < 3)
                 arg0->unknown_13a9_++;
         }
@@ -173,41 +173,41 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         func_ov023_021e61f4(arg0);
         if (g_keyManager.TestKeysPressed(0x80) || arg0->unknown_13a9_ <= -3)
         {
-            if (arg0->unknown_13ab_ & 2)
+            if (arg0->enabledArrowFlags_13ab_ & 2)
             {
                 var1 = 1;
-                arg0->unknown_13fc_--;
-                arg0->unknown_13a8_ = 1;
-                arg0->unknown_13aa_ = 1;
-                if (arg0->unknown_13fc_ % 4 != 0 && arg0->unknown_13fe_ == 2 && arg0->unknown_13ff_ == 29)
+                arg0->birthYear_13fc_--;
+                arg0->pressedArrowIndex_13a8_ = 1;
+                arg0->isLastArrowPressApplied_13aa_ = 1;
+                if (arg0->birthYear_13fc_ % 4 != 0 && arg0->birthMonth_13fe_ == 2 && arg0->birthDay_13ff_ == 29)
                 {
-                    arg0->unknown_13ff_ = 28;
+                    arg0->birthDay_13ff_ = 28;
                     RebuildProfileWindowText_ov012_02185bf0(arg0, 9, 1);
                 }
             }
             else
             {
-                arg0->unknown_13aa_ = 0;
+                arg0->isLastArrowPressApplied_13aa_ = 0;
             }
             arg0->unknown_13a9_ = 0;
         }
         else if (g_keyManager.TestKeysPressed(0x40) || arg0->unknown_13a9_ >= 3)
         {
-            if (arg0->unknown_13ab_ & 1)
+            if (arg0->enabledArrowFlags_13ab_ & 1)
             {
                 var1 = 1;
-                arg0->unknown_13fc_++;
-                arg0->unknown_13a8_ = 0;
-                arg0->unknown_13aa_ = 1;
-                if (arg0->unknown_13fc_ % 4 != 0 && arg0->unknown_13fe_ == 2 && arg0->unknown_13ff_ == 29)
+                arg0->birthYear_13fc_++;
+                arg0->pressedArrowIndex_13a8_ = 0;
+                arg0->isLastArrowPressApplied_13aa_ = 1;
+                if (arg0->birthYear_13fc_ % 4 != 0 && arg0->birthMonth_13fe_ == 2 && arg0->birthDay_13ff_ == 29)
                 {
-                    arg0->unknown_13ff_ = 28;
+                    arg0->birthDay_13ff_ = 28;
                     RebuildProfileWindowText_ov012_02185bf0(arg0, 9, 1);
                 }
             }
             else
             {
-                arg0->unknown_13aa_ = 0;
+                arg0->isLastArrowPressApplied_13aa_ = 0;
             }
             arg0->unknown_13a9_ = 0;
         }
@@ -250,11 +250,11 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
             Struct_ov012_02187608_2* var6 = inline_ov012_02187608(var5);
             RebuildProfileWindowText_ov012_02185bf0(arg0, arg0->activeWindowId_1371_, 1);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            var6->unknown_0_0_ = arg0->unknown_13fc_;
-            var6->unknown_1_4_ = arg0->unknown_13fe_;
-            var6->unknown_2_0_ = arg0->unknown_13ff_;
+            var6->unknown_0_0_ = arg0->birthYear_13fc_;
+            var6->unknown_1_4_ = arg0->birthMonth_13fe_;
+            var6->unknown_2_0_ = arg0->birthDay_13ff_;
             var6->unknown_3_4_ = 1;
-            var6->unknown_4_0_ = CalculateAge_02098f20(arg0->unknown_13fc_, arg0->unknown_13fe_, arg0->unknown_13ff_);
+            var6->unknown_4_0_ = CalculateAge_02098f20(arg0->birthYear_13fc_, arg0->birthMonth_13fe_, arg0->birthDay_13ff_);
 #if defined(jpn)
             func_ov012_0218bba0(arg0, 0, -1);
 #else
@@ -289,9 +289,9 @@ extern "C" ARM void func_ov012_02187608(Struct_ov012_02187608* arg0)
         ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
         func_ov012_0218943c(arg0);
         arg0->isCursorShown_13a0_ = 1;
-        arg0->unknown_13a8_ = -1;
+        arg0->pressedArrowIndex_13a8_ = -1;
         arg0->unknown_13a9_ = 0;
-        arg0->unknown_13aa_ = 0;
+        arg0->isLastArrowPressApplied_13aa_ = 0;
         arg0->step_1370_ = 1;
         return;
     }

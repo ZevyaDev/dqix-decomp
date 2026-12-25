@@ -8,7 +8,7 @@ extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int);
 
 struct Struct_ov031_022242ec {
     char unknown_0_[0x11e];
-    signed char unknown_11e_;
+    signed char touchedKeyIndex_11e_;
     char unknown_11f_[4];
     unsigned char unknown_123_;
     unsigned char unknown_124_;
@@ -27,7 +27,7 @@ extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_022493b8*);
 extern "C" ARM void func_ov031_022242ec() {
     Struct_ov031_022493b8 var0;
     if (!IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) return;
-    gKeyboard_ov031_02250bfc->unknown_11e_ = -1;
+    gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ = -1;
     {
         Struct_ov031_022489c4* var1;
         Struct_ov031_022489c4* var2;
@@ -43,7 +43,7 @@ extern "C" ARM void func_ov031_022242ec() {
                     return;
                 }
                 PlayWifiSetupSoundEffect_ov031_02236878(0);
-                gKeyboard_ov031_02250bfc->unknown_11e_ = var3;
+                gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ = var3;
                 return;
             }
             ++var3; ++var2;
@@ -64,7 +64,7 @@ extern "C" ARM void func_ov031_022242ec() {
                     return;
                 }
                 PlayWifiSetupSoundEffect_ov031_02236878(data_ov031_0224b43c[var6]);
-                gKeyboard_ov031_02250bfc->unknown_11e_ = var6 + 47;
+                gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ = var6 + 47;
                 return;
             }
             ++var6; ++var4; ++var5;
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov031_022242ec() {
             MakeTouchRect_ov031_0223cb34(var8, var7, &var0);
             if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
                 PlayWifiSetupSoundEffect_ov031_02236878(0);
-                gKeyboard_ov031_02250bfc->unknown_11e_ = var9 + 51;
+                gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ = var9 + 51;
                 return;
             }
             ++var9; ++var8;

@@ -5,7 +5,7 @@
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 
 struct Struct_ov024_021e05e4 { char unknown_0_[0x18]; int unknown_18_; };
-struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* unknown_138_; };
+struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* pCurrentStats_138_; };
 extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
 
 struct Struct_02010088_2 { char unknown_0_[0x14]; int statusFlags_14_; };

@@ -2,9 +2,9 @@
 
 struct Struct_ov031_0224f620_2 {
     int unknown_0_[2];
-    int unknown_8_;
+    int pStartSettings_8_;
     int unknown_c_[3];
-    int unknown_18_;
+    int state_18_;
 };
 
 extern Struct_ov031_0224f620_2 gAOSSWirelessState_ov031_0224f620;
@@ -15,7 +15,7 @@ extern "C" void func_ov031_0221ecc8(void);
 
 // USA: func_ov031_0221ef80
 extern "C" THUMB int func_ov031_0221ef80(void) {
-    switch (gAOSSWirelessState_ov031_0224f620.unknown_18_) {
+    switch (gAOSSWirelessState_ov031_0224f620.state_18_) {
     case 5:
         if (StartOrStopAccessPointSearch_ov031_0220cdd4(0, 0, 0) == 3) goto success;
         return 0;
@@ -23,7 +23,7 @@ extern "C" THUMB int func_ov031_0221ef80(void) {
         if (DisconnectFromAccessPoint_ov031_0220d214() == 3) goto success;
         return 0;
     case 1:
-        if (StartAccessPointWireless_ov031_0220cae0(gAOSSWirelessState_ov031_0224f620.unknown_8_, (int)func_ov031_0221ecc8) == 3) goto success;
+        if (StartAccessPointWireless_ov031_0220cae0(gAOSSWirelessState_ov031_0224f620.pStartSettings_8_, (int)func_ov031_0221ecc8) == 3) goto success;
         return 0;
     case 0:
     case 2:

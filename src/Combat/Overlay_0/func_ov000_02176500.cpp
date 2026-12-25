@@ -29,9 +29,9 @@ struct Struct_ov000_02176500_3 {
     char unknown_0_[4];
     struct Struct_0201099c_3* unknown_4_;
     char unknown_8_[0x1c - 0x8];
-    signed char unknown_1c_;
+    signed char commandType_1c_;
     char unknown_1d_[0x4c - 0x1d];
-    int unknown_4c_;
+    int memberIndex_4c_;
 };
 
 extern int gMemberCommandMenuOrder_ov000_021834f8[6];
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov000_02176500(struct Struct_ov000_02176500_3* arg0, ch
     if (arg1 == NULL || arg0->unknown_4_ == NULL) {
         return;
     }
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->unknown_4c_);
+    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0->memberIndex_4c_);
     if (var0 == NULL) {
         return;
     }
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov000_02176500(struct Struct_ov000_02176500_3* arg0, ch
     if (((struct Struct_ov000_02176500_2*)var0)->unknown_138_->unknown_3b_3_) {
         var1 = 1;
     }
-    int var2 = arg0->unknown_1c_;
+    int var2 = arg0->commandType_1c_;
     if (arg2) {
         AppendFrameTag_02041c08(arg1, var2, 8, 5, 5, 5);
     }

@@ -41,11 +41,11 @@ struct Struct_02037d88_2 {
     char unknown_c2_[(IS_JPN ? 0x16c : 0x178) - 0xc2];
     signed char unknown_178_[1];
     char unknown_179_[0x17c - 0x179];
-    signed char unknown_17c_;
-    signed char unknown_17d_;
+    signed char gestureCount_17c_;
+    signed char gestureIndex_17d_;
     signed char unknown_17e_;
     char unknown_17f_[0x180 - 0x17f];
-    int unknown_180_;
+    int animationLoadTaskId_180_;
     signed char unknown_184_;
     signed char unknown_185_;
     signed char unknown_186_;
@@ -90,9 +90,9 @@ extern "C" ARM int func_02052f44(struct Struct_02037d88_2* arg0, signed char* ar
         return 0;
     }
 
-    arg0->unknown_17c_ = var0;
-    arg0->unknown_17d_ = 0;
-    arg0->unknown_180_ = -1;
+    arg0->gestureCount_17c_ = var0;
+    arg0->gestureIndex_17d_ = 0;
+    arg0->animationLoadTaskId_180_ = -1;
     arg0->unknown_17e_ = 0;
     arg0->unknown_184_ = 0;
     arg0->unknown_190_ = 0;

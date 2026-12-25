@@ -38,15 +38,15 @@ struct ProfileMenu_ov023_021e6e60 {
     char unknown_13a1_[0x13c4 - 0x13a1];
 #endif
 
-    unsigned short unknown_13c4_0_ : 5; unsigned short accoladeCount_13c4_5_ : 11;
+    unsigned short dqLocationCount_13c4_0_ : 5; unsigned short accoladeCount_13c4_5_ : 11;
 #if defined(jpn)
     char unknown_141e_[0x142c - 0x141e];
 #else
     char unknown_13c6_[0x13d4 - 0x13c6];
 #endif
 
-    int unknown_13d4_; int unknown_13d8_; int unknown_13dc_; int unknown_13e0_; int unknown_13e4_;
-    int unknown_13e8_; int unknown_13ec_; int unknown_13f0_; int unknown_13f4_; int unknown_13f8_;
+    int cursorIndex_13d4_; int cursorIndex_13d8_; int cursorIndex_13dc_; int cursorIndex_13e0_; int cursorIndex_13e4_;
+    int cursorIndex_13e8_; int cursorIndex_13ec_; int cursorIndex_13f0_; int cursorIndex_13f4_; int cursorIndex_13f8_;
 };
 extern "C" void DisableTouchMenuCursor_0205cf10(void*);
 extern "C" void DisableKeyMenuCursor_0205cf1c(TextWindowManager_0205cf1c*);
@@ -66,30 +66,30 @@ extern "C" ARM void ConfigureProfileMenuCursors_ov023_021e6e60(ProfileMenu_ov023
     unsigned int itemCount;
     int cursorIndex;
     switch (menu->activeWindowId_1371_) {
-    case 1: pageCount = 1; itemCount = 6; columnCount = 1; rowCount = 6; cursorIndex = menu->unknown_13d4_; break;
-    case 2: pageCount = 1; itemCount = 4; columnCount = 1; rowCount = 4; cursorIndex = menu->unknown_13d8_; break;
+    case 1: pageCount = 1; itemCount = 6; columnCount = 1; rowCount = 6; cursorIndex = menu->cursorIndex_13d4_; break;
+    case 2: pageCount = 1; itemCount = 4; columnCount = 1; rowCount = 4; cursorIndex = menu->cursorIndex_13d8_; break;
 #if defined(jpn)
-    case 3: pageCount = 3; columnCount = 2; rowCount = 8; itemCount = 47; cursorIndex = menu->unknown_13dc_; break;
+    case 3: pageCount = 3; columnCount = 2; rowCount = 8; itemCount = 47; cursorIndex = menu->cursorIndex_13dc_; break;
 #else
-    case 3: columnCount = 2; rowCount = 8; pageCount = 12; itemCount = 192; cursorIndex = menu->unknown_13dc_; break;
+    case 3: columnCount = 2; rowCount = 8; pageCount = 12; itemCount = 192; cursorIndex = menu->cursorIndex_13dc_; break;
 #endif
 
-    case 4: pageCount = 1; rowCount = 8; columnCount = 1; itemCount = 8; cursorIndex = menu->unknown_13e0_; break;
+    case 4: pageCount = 1; rowCount = 8; columnCount = 1; itemCount = 8; cursorIndex = menu->cursorIndex_13e0_; break;
     case 5:
-        columnCount = 1; itemCount = menu->unknown_13c4_0_; pageCount = ((int)itemCount - 1) / 9 + 1;
+        columnCount = 1; itemCount = menu->dqLocationCount_13c4_0_; pageCount = ((int)itemCount - 1) / 9 + 1;
         rowCount = 9;
         if (itemCount < 9) rowCount = itemCount;
-        cursorIndex = menu->unknown_13e4_; break;
-    case 6: pageCount = 1; itemCount = 2; columnCount = 1; rowCount = 2; cursorIndex = menu->unknown_13f8_; break;
-    case 10: pageCount = 1; itemCount = 2; columnCount = 1; rowCount = 2; cursorIndex = menu->unknown_13e8_; break;
-    case 11: pageCount = 6; columnCount = 1; rowCount = 10; itemCount = 60; cursorIndex = menu->unknown_13ec_; break;
+        cursorIndex = menu->cursorIndex_13e4_; break;
+    case 6: pageCount = 1; itemCount = 2; columnCount = 1; rowCount = 2; cursorIndex = menu->cursorIndex_13f8_; break;
+    case 10: pageCount = 1; itemCount = 2; columnCount = 1; rowCount = 2; cursorIndex = menu->cursorIndex_13e8_; break;
+    case 11: pageCount = 6; columnCount = 1; rowCount = 10; itemCount = 60; cursorIndex = menu->cursorIndex_13ec_; break;
     case 12:
         columnCount = 2; isRowMajor = 1; itemCount = menu->accoladeCount_13c4_5_;
         pageCount = ((int)itemCount - 1) / 16 + 1;
         rowCount = ((int)itemCount - 1) / 2 + 1;
         if (rowCount > 8) rowCount = 8;
-        cursorIndex = menu->unknown_13f0_; break;
-    case 13: columnCount = 1; rowCount = 8; pageCount = 1; itemCount = 8; cursorIndex = menu->unknown_13f4_; break;
+        cursorIndex = menu->cursorIndex_13f0_; break;
+    case 13: columnCount = 1; rowCount = 8; pageCount = 1; itemCount = 8; cursorIndex = menu->cursorIndex_13f4_; break;
     default:
         DisableTouchMenuCursor_0205cf10(&menu->windowManager_ac_);
         DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c*)&menu->windowManager_ac_);

@@ -7,7 +7,7 @@ extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(int battle, short* in
 extern "C" void ChooseEnemyActionTargets_ov024_021ed8c0(void* targetSelector, int actorIndex, int action, int* count, short* targetIndices);
 
 struct Struct_ov024_021e05e4 { char unknown_0_[0x18]; int unknown_18_; };
-struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* unknown_138_; };
+struct Struct_ov024_021e04e0 { char unknown_0_[0x138]; struct Struct_ov024_021e05e4* pCurrentStats_138_; };
 extern "C" int func_ov024_021e05e4(struct Struct_ov024_021e04e0* arg0);
 
 struct Struct_ov024_021f2998 { char unknown_0_[0x2e]; short unknown_2e_; };

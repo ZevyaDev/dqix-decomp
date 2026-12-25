@@ -7,16 +7,16 @@ struct Struct_ov027_021da38c {
 
 struct Struct_ov027_021dd940 {
 	char unknown_0_[0x18];
-	struct Struct_ov027_021da38c *unknown_18_;
+	struct Struct_ov027_021da38c *pFirstHostInfo_18_;
 };
 
 extern struct Struct_ov027_021dd940 gMultibootHostInfoSender_ov027_021dd940;
 
 // USA: func_ov027_021dadac
 extern "C" ARM void func_ov027_021dadac(struct Struct_ov027_021da38c *arg0) {
-	struct Struct_ov027_021da38c *var0 = gMultibootHostInfoSender_ov027_021dd940.unknown_18_;
+	struct Struct_ov027_021da38c *var0 = gMultibootHostInfoSender_ov027_021dd940.pFirstHostInfo_18_;
 	if (var0 == NULL) {
-		gMultibootHostInfoSender_ov027_021dd940.unknown_18_ = arg0;
+		gMultibootHostInfoSender_ov027_021dd940.pFirstHostInfo_18_ = arg0;
 	} else {
 		struct Struct_ov027_021da38c *var1 = var0->unknown_4bc_;
 		if (var1 != NULL) {

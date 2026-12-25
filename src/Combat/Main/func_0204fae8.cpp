@@ -9,7 +9,7 @@ struct Struct_0204fae8 {
     short width_a8_;
     short height_aa_;
     unsigned char unknown_ac_[0xc5 - 0xac];
-    unsigned char unknown_c5_;
+    unsigned char flags_c5_;
 };
 extern "C" void func_0204e038(Struct_0204fae8*, char*, int, int, int, int, int, int);
 extern char data_020f0303[];
@@ -19,7 +19,7 @@ extern "C" ARM void func_0204fae8(Struct_0204fae8* arg0) {
     short var0 = 0;
     short var1 = (short)(arg0->height_aa_ << 3) - 11;
     short var2 = var0;
-    if (arg0->unknown_c5_ & 0x10) {
+    if (arg0->flags_c5_ & 0x10) {
         var1 += 3;
         var2 = 3;
     }

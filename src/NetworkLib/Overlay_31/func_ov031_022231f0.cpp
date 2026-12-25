@@ -4,7 +4,7 @@ struct Struct_ov031_022231f0 {
 	void* buttonSprites_0_[2];
 	void* pBackgroundSprite_8_;
 	unsigned int unknown_c_;
-	void* unknown_10_;
+	void* pPressTask_10_;
 };
 
 extern "C" ARM void QueueTaskRemoval_ov031_0223e2c0(int listIndex, int task);
@@ -24,8 +24,8 @@ extern Struct_ov031_022231f0* gButtonBar_ov031_02250ba8;
 extern "C" ARM void func_ov031_022231f0(int arg0) {
 	QueueTaskRemoval_ov031_0223e2c0(0, arg0);
 
-	if (gButtonBar_ov031_02250ba8->unknown_10_) {
-		QueueTaskRemoval_ov031_0223e2c0(0, (int)gButtonBar_ov031_02250ba8->unknown_10_);
+	if (gButtonBar_ov031_02250ba8->pPressTask_10_) {
+		QueueTaskRemoval_ov031_0223e2c0(0, (int)gButtonBar_ov031_02250ba8->pPressTask_10_);
 	}
 
 	int var0 = 0;

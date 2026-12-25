@@ -6,9 +6,9 @@ struct Struct_02053dc0;
 extern "C" Struct_ov000_02169850_3* GetBattleCommand_02053dc0(Struct_02053dc0*);
 struct Struct_ov000_02169850 {
     char unknown_0_[0x1d];
-    unsigned char unknown_1d_;
+    unsigned char enemyTargetSlot_1d_;
     char unknown_1e_[0x10];
-    signed char unknown_2e_;
+    signed char targetMemberIndex_2e_;
     char unknown_2f_[0x1d];
     int memberIndex_4c_;
 #if defined(jpn)
@@ -94,8 +94,8 @@ extern "C" ARM void func_ov000_02169850(Struct_ov000_02169850_2* arg0) {
             } else var4 = 0x1f6;
         }
         var3->unknown_0_ = var4;
-        int var9 = var5->unknown_2e_;
-        unsigned char var10 = var5->unknown_1d_;
+        int var9 = var5->targetMemberIndex_2e_;
+        unsigned char var10 = var5->enemyTargetSlot_1d_;
         if (inline_ov000_02169850(var9)) {
             var3->unknown_3_ = 0;
             var3->unknown_2_ = var9;

@@ -90,7 +90,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
         if (var17 != 0 && var16 > var17) {
             SetFieldMonsterState_02076ccc(arg0, 1);
             arg0->base_0_.searchWaitTime_154_ = 0;
-            arg0->unknown_17b_ = 1;
+            arg0->hasReachedOrLostTarget_17b_ = 1;
             if (IsLocalWirelessOn_0202b7d8((int*)var1) != 0) {
                 func_020794f8(arg0, 1, 0);
             }
@@ -102,7 +102,7 @@ extern "C" ARM void func_02077be0(FieldMonster_02076a8c* arg0) {
         GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var1) != 0) {
         return;
     }
-    if (var10 >= 0x1800 && arg0->unknown_17b_ == 0) {
+    if (var10 >= 0x1800 && arg0->hasReachedOrLostTarget_17b_ == 0) {
         return;
     }
     SetFieldMonsterState_02076ccc(arg0, 1);

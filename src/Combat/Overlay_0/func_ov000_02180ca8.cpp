@@ -38,14 +38,14 @@ struct Struct_ov000_02180ca8_5  {
     short unknown_c_;
     char unknown_e_[2];
     signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     char unknown_19_[3];
-    signed char unknown_1c_;
-    signed char unknown_1d_;
+    signed char commandType_1c_;
+    signed char enemyTargetSlot_1d_;
     char unknown_1e_[6];
     unsigned char unknown_24_;
     char unknown_25_[9];
-    signed char unknown_2e_;
+    signed char targetMemberIndex_2e_;
     char unknown_2f_[0x44 - 0x2f];
     int unknown_44_;
     int unknown_48_;
@@ -55,7 +55,7 @@ struct Struct_ov000_02180ca8_5  {
 #else
     char unknown1_50_[0x87 - 0x50];
 #endif
-    unsigned char unknown_87_;
+    unsigned char isInParty_87_;
 #if defined(jpn)
     char unknown_c8_[0x483 - 0xc8];
 #else
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
         var9->unknown_26_ = 0;
         ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var9));
     }
-    signed char var10 = arg1->unknown_10_[arg1->unknown_18_];
+    signed char var10 = arg1->unknown_10_[arg1->windowStackTop_18_];
     if (var10 == 0x67)  {
         return;
     }
@@ -166,16 +166,16 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
             var11->unknown_26_ = 1;
             ((OBJSpriteSet*)(arg0->unknown_11c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var11));
         }
-        if (arg1->unknown_1c_ == 6 || arg1->unknown_c_ == 0 || IsPanelMemberIncapacitated_ov000_021719f8(arg1->unknown_0_) || arg1->unknown_1c_ == 2 || arg1->unknown_443_ != 5)  {
+        if (arg1->commandType_1c_ == 6 || arg1->unknown_c_ == 0 || IsPanelMemberIncapacitated_ov000_021719f8(arg1->unknown_0_) || arg1->commandType_1c_ == 2 || arg1->unknown_443_ != 5)  {
             return;
         }
         int var12;
         Struct_0203c1c8* var13;
         int var14;
-        var14 = arg1->unknown_1d_;
-        var12 = arg1->unknown_2e_;
+        var14 = arg1->enemyTargetSlot_1d_;
+        var12 = arg1->targetMemberIndex_2e_;
         var6 = 3;
-        if (arg1->unknown_10_[arg1->unknown_18_] != 0x66)  {
+        if (arg1->unknown_10_[arg1->windowStackTop_18_] != 0x66)  {
             var6 = 0;
             int var15 = GetPartyMemberPanelHPLevel_ov000_02174e34((int)arg0, var12);
             if (var15 != -1)  {
@@ -267,7 +267,7 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
     }
     else  {
         Struct_0203c1c8* var30 = &arg0->unknown_1b54_;
-        if (IsPanelMemberIncapacitated_ov000_021719f8(arg1->unknown_0_) || arg1->unknown_87_)  {
+        if (IsPanelMemberIncapacitated_ov000_021719f8(arg1->unknown_0_) || arg1->isInParty_87_)  {
             return;
         }
         if (arg0->unknown_950_ == 0 && arg0->unknown_954_ == 2)  {

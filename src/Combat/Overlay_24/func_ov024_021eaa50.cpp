@@ -20,7 +20,7 @@ struct Struct_ov024_021eaa50_3 {
     unsigned int unknown_b_4_ : 1;
     unsigned int unknown_b_5_ : 3;
     unsigned int unknown_c_;
-    unsigned int unknown_10_;
+    unsigned int flags_10_;
     unsigned int unknown_14_;
     unsigned int unknown_18_0_ : 12;
     unsigned int unknown_19_4_ : 4;
@@ -123,12 +123,12 @@ extern "C" ARM int func_ov024_021eaa50(Struct_ov024_021ea4d0* arg0, Struct_ov024
         *(unsigned short*)(var1 + 2) = var12;
         *(unsigned char*)(var1 + 9) = 0;
         *(unsigned short*)var1 = var11;
-        if (var2->unknown_10_ & 1) *((unsigned char*)var5->currentStats_ + 0x3c) |= 8;
+        if (var2->flags_10_ & 1) *((unsigned char*)var5->currentStats_ + 0x3c) |= 8;
         else *((unsigned char*)var5->currentStats_ + 0x3c) |= 0x20;
         return var11;
     }
 
-    if ((var2->unknown_10_ & 1) && IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)var5)) {
+    if ((var2->flags_10_ & 1) && IsSpellcastingBlocked_ov024_021dd010((Struct_ov024_021dced0_2*)var5)) {
         unsigned short var13 = *(unsigned short*)var1;
         int var14 = 0x392;
         *(unsigned short*)(var1 + 2) = var13;
