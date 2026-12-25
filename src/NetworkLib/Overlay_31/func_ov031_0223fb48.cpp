@@ -4,7 +4,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-extern "C" int func_020d2ff0(const char* string);
+extern "C" int func_020d2ff0(const char* arg0);
 
 // USA: GetStringLength_ov031_0223fb48
 extern "C" ARM int GetStringLength_ov031_0223fb48(const char* string) {

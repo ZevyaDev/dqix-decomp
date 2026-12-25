@@ -22,7 +22,7 @@ extern "C" void EnableCameraTurning_020a27ac(void* camera);
 extern "C" int GetMessageWindow_020421a0(void);
 
 struct Struct_02015ef4 { unsigned int unknown_0_[3]; };
-extern "C" int func_0202ec84(void* camera, struct Struct_02015ef4* worldPosition, int* outX, int* outY);
+extern "C" int func_0202ec84(void* arg0, struct Struct_02015ef4* arg1, int* arg2, int* arg3);
 
 struct SPRSprite_02015ef4_2;
 

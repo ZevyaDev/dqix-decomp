@@ -10,7 +10,7 @@ extern "C" int RemoveItemFromBag_020a0a08(struct ItemBag_02061c04_23* bag, int i
 
 extern "C" int func_0207c894(void* arg0, int arg1, int arg2);
 
-extern "C" int func_02053c6c(unsigned char* gameObject);
+extern "C" int func_02053c6c(unsigned char* arg0);
 
 struct Struct_020838c4;
 extern "C" int RemoveHeldItem_020838c4(struct Struct_020838c4* memberData, int itemId);
