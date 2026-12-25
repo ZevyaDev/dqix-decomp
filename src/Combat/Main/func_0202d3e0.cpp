@@ -2,7 +2,6 @@
 #include "NitroSDK/RequestSubmission.h"
 
 #if defined(jpn)
-#define data_021023c0 data_02102100
 #define data_020ef7a8 data_020ef698
 #endif
 
@@ -17,7 +16,7 @@ struct Struct_021015a0_4 {
 };
 extern Struct_021015a0_4 gLocalWirelessLink_021015a0 __attribute__((aligned(4)));
 struct Struct_021023c0;
-extern Struct_021023c0 data_021023c0, gWirelessRecordShare_02102be0;
+extern Struct_021023c0 gTwoByteWirelessRecordShare_021023c0, gWirelessRecordShare_02102be0;
 extern int data_020ef7a8;
 extern "C" void SetLocalWirelessLinkError_0202c848(int);
 extern "C" void StopLocalWirelessLink_0202dd98();
@@ -40,7 +39,7 @@ extern "C" ARM void func_0202d3e0(Struct_0202d3e0* arg0) {
                     else if (gLocalWirelessLink_021015a0.unknown_10_ != 4) var0 = 0;
                     else {
                         gLocalWirelessLink_021015a0.unknown_10_ = 6;
-                        int var1 = func_020d68b4(&data_021023c0, 13);
+                        int var1 = func_020d68b4(&gTwoByteWirelessRecordShare_021023c0, 13);
                         if (var1 == 0) var0 = 1;
                         else { SetLocalWirelessLinkError_0202c848(var1); var0 = 0; }
                     }

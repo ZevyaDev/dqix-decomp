@@ -20,15 +20,6 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-#if defined(jpn)
-#define data_ov017_021d7d6c data_ov017_021d8544
-#define data_ov017_021d7d9e data_ov017_021d8576
-#define data_ov017_021d7db8 data_ov017_021d8590
-#define data_ov017_021d7dbb data_ov017_021d8593
-#define data_ov017_021d7dbf data_ov017_021d8597
-#define data_ov017_021d7de0 data_ov017_021d85b8
-#define data_ov017_021d7df9 data_ov017_021d85d1
-#endif
 
 struct Queue_02038598_5;
 struct Struct_02018300_3;
@@ -93,13 +84,13 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 void SetBrightness(GameResources* resources, int brightness, int duration);
 char* strstr(const char* arg0, const char* arg1);
 
-extern const char data_ov017_021d7d6c[];
-extern const char data_ov017_021d7d9e[];
-extern const char data_ov017_021d7db8[];
-extern const char data_ov017_021d7dbb[];
-extern const char data_ov017_021d7dbf[];
-extern const char data_ov017_021d7de0[];
-extern const char data_ov017_021d7df9[];
+extern const char gStandAnimationName_ov017_021d7d6c[];
+extern const char gZoneEntryEventListPath_ov017_021d7d9e[];
+extern const char gQuestersRestZonePrefix_ov017_021d7db8[];
+extern const char gQuestersRestLobbyZoneSuffix_ov017_021d7dbb[];
+extern const char gMiddleRangeEventListPath_ov017_021d7dbf[];
+extern const char gQuestEventListPath_ov017_021d7de0[];
+extern const char gLowRangeEventListPath_ov017_021d7df9[];
 
 // USA: UpdateEventStartState_ov017_021bbc10
 extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* eventTask) {
@@ -155,7 +146,7 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
         if (partyMember != NULL) {
             PauseMovementUpdate_02033fcc((Struct_02033fcc*)partyMember);
             if (IsOnLadder_02039d7c((char*)partyMember) == 0 || GetLadderAction_020399a8(partyMember)->phase_1_ != 2) {
-                partyMember->obj3D_.MaybeSetRegularAnimation(data_ov017_021d7d6c, 0x10);
+                partyMember->obj3D_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d7d6c, 0x10);
             }
             ResetFollowTrail_02039d24((unsigned char*)partyMember);
         }
@@ -171,11 +162,11 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
     loader->AddFence();
 
     if (eventTask->isZoneEntryEvent_9c_ != 0) {
-        eventTask->loadTaskId_74_ = loader->QueueLoadFile(data_ov017_021d7d9e, NULL);
+        eventTask->loadTaskId_74_ = loader->QueueLoadFile(gZoneEntryEventListPath_ov017_021d7d9e, NULL);
     } else if (eventTask->unknown_cc_ != 0) {
         char* mapRecord = *(char**)((char*)GetZone3D_02012fe4() + 8);
-        if (gameState->GetGameObjectByIndex(eventTask->objectIndex_cd_) == NULL || strstr(mapRecord + 5, data_ov017_021d7db8) == NULL ||
-            strstr(mapRecord + 5, data_ov017_021d7dbb) == NULL) {
+        if (gameState->GetGameObjectByIndex(eventTask->objectIndex_cd_) == NULL || strstr(mapRecord + 5, gQuestersRestZonePrefix_ov017_021d7db8) == NULL ||
+            strstr(mapRecord + 5, gQuestersRestLobbyZoneSuffix_ov017_021d7dbb) == NULL) {
             SetBrightness(gameResources, 0, 0x28);
             EndEventTask_ov017_021bb27c(eventTask);
             eventTask->isFinished_1_ = 1;
@@ -185,12 +176,12 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
     } else {
         unsigned int eventId = eventTask->eventId_8_;
         if (eventId >= 0x5208 && eventId < 0x9c40) {
-            eventTask->loadTaskId_74_ = loader->QueueLoadFile(data_ov017_021d7dbf, NULL);
+            eventTask->loadTaskId_74_ = loader->QueueLoadFile(gMiddleRangeEventListPath_ov017_021d7dbf, NULL);
             loader->GetNumQueuedTasks();
         } else if (eventId >= 0x9c40) {
-            eventTask->loadTaskId_74_ = loader->QueueLoadFile(data_ov017_021d7de0, NULL);
+            eventTask->loadTaskId_74_ = loader->QueueLoadFile(gQuestEventListPath_ov017_021d7de0, NULL);
         } else {
-            eventTask->loadTaskId_74_ = loader->QueueLoadFile(data_ov017_021d7df9, NULL);
+            eventTask->loadTaskId_74_ = loader->QueueLoadFile(gLowRangeEventListPath_ov017_021d7df9, NULL);
         }
     }
     return 1;

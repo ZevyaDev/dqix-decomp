@@ -1,10 +1,6 @@
 #include <globaldefs.h>
 #include "Graphics/OBJSpriteSet.h"
 
-#if defined(jpn)
-#define data_ov000_02183460 data_ov000_021844e8
-#define data_ov000_021833b0 data_ov000_0218445a
-#endif
 struct Struct_ov000_02174324 {
     char unknown_0_[0x25];
     unsigned char unknown_25_;
@@ -33,8 +29,8 @@ struct Struct_ov000_02174324_3 {
 
 extern "C" struct Struct_ov000_02174324* FindPartyMemberPanel_ov000_02161318(struct Struct_ov000_02174324_3* battleUI, int memberIndex);
 
-extern unsigned int data_ov000_02183460[];
-extern unsigned char data_ov000_021833b0[];
+extern unsigned int gPartyMemberPanelStatusIconFlags_ov000_02183460[];
+extern unsigned char gPartyMemberPanelStatusIconMetatileOffsets_ov000_021833b0[];
 
 // USA: func_ov000_02174324
 #if defined(jpn)
@@ -52,14 +48,14 @@ extern "C" ARM int func_ov000_02174324(struct Struct_ov000_02174324_3* arg0, int
     unsigned char var4;
     unsigned char var5;
 
-    while (data_ov000_02183460[var1] != 0) {
-        unsigned int var6 = data_ov000_02183460[var1];
+    while (gPartyMemberPanelStatusIconFlags_ov000_02183460[var1] != 0) {
+        unsigned int var6 = gPartyMemberPanelStatusIconFlags_ov000_02183460[var1];
         if (var0->unknown_28_ & var6) {
             if (var6 == 2 && var0->unknown_2f_ != 2 && var1 == 4) {
                 var1++;
                 continue;
             }
-            var4 = data_ov000_021833b0[var1] + 0x15;
+            var4 = gPartyMemberPanelStatusIconMetatileOffsets_ov000_021833b0[var1] + 0x15;
             var5 = arg1 + Enum_ov000_02174324_92;
             var2 = 1;
             break;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern void* data_ov031_0224e588;
+extern void* gDataTransferConnection_ov031_0224e588;
 
 extern "C" void func_ov031_0221038c(int arg0);
 extern "C" void func_ov031_02210618(void);
@@ -10,15 +10,15 @@ void UnblockContexts(struct BlockedContextList* list);
 
 // USA: func_ov031_022101e0
 extern "C" ARM int func_ov031_022101e0(void) {
-	if (data_ov031_0224e588 == NULL) {
+	if (gDataTransferConnection_ov031_0224e588 == NULL) {
 		return 1;
 	}
 	func_ov031_0221038c(2);
-	if (!IsContextInactive((ProcessorContext*)((char*)data_ov031_0224e588 + 0xa10))) {
+	if (!IsContextInactive((ProcessorContext*)((char*)gDataTransferConnection_ov031_0224e588 + 0xa10))) {
 		func_ov031_02210618();
 		return 0;
 	}
-	UnblockContexts((struct BlockedContextList*)((char*)data_ov031_0224e588 + 0xa04));
-	data_ov031_0224e588 = NULL;
+	UnblockContexts((struct BlockedContextList*)((char*)gDataTransferConnection_ov031_0224e588 + 0xa04));
+	gDataTransferConnection_ov031_0224e588 = NULL;
 	return 1;
 }

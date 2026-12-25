@@ -80,7 +80,7 @@ extern "C" void* func_0202ed74(void* arg0);
 extern "C" void func_02016d8c(void* arg0);
 extern "C" int func_020c56b0(int* arg0);
 
-extern Vector3i data_020e6e20;
+extern Vector3i gPotBarrelBoxTestScale_020e6e20;
 extern int gQuarterTurnAngles_020e6e64[4];
 
 // USA: func_0201730c
@@ -100,7 +100,7 @@ extern "C" ARM void func_0201730c(Struct_02016874_3* arg0) {
 
         Nitro3DRenderConfig::SetObjectPosition(&var4->unknown_8_.unknown_1c_);
 
-        Vector3i var5 = data_020e6e20;
+        Vector3i var5 = gPotBarrelBoxTestScale_020e6e20;
         Nitro3DRenderConfig::SetObjectScale(&var5);
         Nitro3DRenderConfig::SubmitToFifo();
 

@@ -23,17 +23,17 @@ extern Struct_ov031_022244d4* gKeyboard_ov031_02250bfc;
 extern Struct_ov031_022493b8_2 gFullScreenTouchRect_ov031_022493b8;
 extern Struct_ov031_022489c4_2 gKeyboardKeyPositions_ov031_02248a0c[47];
 extern Struct_ov031_022489c4_2 data_ov031_022489c8;
-extern unsigned char* data_ov031_0224b424[];
+extern unsigned char* gKeyboardKeyCodeTables_ov031_0224b424[];
 extern Struct_ov031_022489c4_2 data_ov031_022489ec[2];
-extern Struct_ov031_022489c4_2 data_ov031_022489fc[2];
+extern Struct_ov031_022489c4_2 gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc[2];
 extern unsigned char data_ov031_02248a04[];
 extern Struct_ov031_022489c4_2 gKeyboardButtonPositions_ov031_022489dc[2];
 extern Struct_ov031_022489c4_2 data_ov031_022489c4;
-extern unsigned char data_ov031_022489b8[];
+extern unsigned char gKeyboardButtonKeyCodes_ov031_022489b8[];
 extern Struct_ov031_022489c4_2 gKeyboardSpecialKeyPositions_ov031_022489e4;
 extern Struct_ov031_022489c4_2 data_ov031_022489f4;
 extern Struct_ov031_022489c4_2 data_ov031_022489e8;
-extern Struct_ov031_022489c4_2 data_ov031_022489f8;
+extern Struct_ov031_022489c4_2 gKeyboardShiftKeySize_ov031_022489f8;
 
 // USA: func_ov031_022244d4
 extern "C" ARM void func_ov031_022244d4(void) {
@@ -46,7 +46,7 @@ extern "C" ARM void func_ov031_022244d4(void) {
         if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
             Struct_ov031_022244d4* var2 = gKeyboard_ov031_02250bfc;
             if (var2->touchedKeyIndex_11e_ != var1) return;
-            var2->keyCode_11c_ = data_ov031_0224b424[var2->characterSet_11d_][var1];
+            var2->keyCode_11c_ = gKeyboardKeyCodeTables_ov031_0224b424[var2->characterSet_11d_][var1];
             if (gKeyboard_ov031_02250bfc->characterSet_11d_ == 1) {
                 func_ov031_02224f20(0);
             }
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_022244d4(void) {
             return;
         }
     }
-    Struct_ov031_022489c4_2* var3 = data_ov031_022489fc;
+    Struct_ov031_022489c4_2* var3 = gKeyboardSpaceAndDeleteKeySizes_ov031_022489fc;
     Struct_ov031_022489c4_2* var4 = data_ov031_022489ec;
     for (var1 = 2; var1 < 4; var1++, var3++, var4++) {
         MakeTouchRect_ov031_0223cb34(var4, var3, &var0);
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov031_022244d4(void) {
         if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
             Struct_ov031_022244d4* var6 = gKeyboard_ov031_02250bfc;
             if (var6->touchedKeyIndex_11e_ != var1 + 51) return;
-            var6->keyCode_11c_ = data_ov031_022489b8[var1];
+            var6->keyCode_11c_ = gKeyboardButtonKeyCodes_ov031_022489b8[var1];
             gKeyboard_ov031_02250bfc->cursorKeyIndex_121_ = var1 + 51;
             func_ov031_0222506c();
             return;
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov031_022244d4(void) {
         func_ov031_0222506c();
         return;
     }
-    MakeTouchRect_ov031_0223cb34(&data_ov031_022489e8, &data_ov031_022489f8, &var0);
+    MakeTouchRect_ov031_0223cb34(&data_ov031_022489e8, &gKeyboardShiftKeySize_ov031_022489f8, &var0);
     if (!IsTouchReleaseInRect_ov031_0223d5ac(&var0)) return;
     if (gKeyboard_ov031_02250bfc->touchedKeyIndex_11e_ != 48) return;
     func_ov031_022247ec();

@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov023_021fef74 data_ov023_021fe220
 #else
 #define R(j,u) (u)
 #endif
@@ -23,7 +22,7 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
-extern char data_ov023_021fef74;
+extern char gMapDisplayMenuObjectVtable_ov023_021fef74;
 
 struct Struct_ov011_021866e0 {
     int unknown_0_;
@@ -50,7 +49,7 @@ extern "C" ARM int func_ov011_021866e0(struct ScriptValue_ov011_02184c30* arg0, 
         return 0;
 
     Struct_ov011_021866e0_2 var5;
-    var5.unknown_0_ = &data_ov023_021fef74;
+    var5.unknown_0_ = &gMapDisplayMenuObjectVtable_ov023_021fef74;
     memcpy(var4, &var5, sizeof(Struct_ov011_021866e0_2));
     if (!func_ov023_021fba80(var4, (int)var2, var0, var1))
         return 0;

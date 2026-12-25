@@ -18,8 +18,8 @@ data_ov020_0218d944 kind:data(any) addr:0x0218e194
 data_ov020_0218d950 kind:data(any) addr:0x0218e1a0
 data_ov020_0218e1ac kind:data(any) addr:0x0218e1ac
 data_ov020_0218e1b8 kind:data(any) addr:0x0218e1b8
-data_ov020_0218e1c4 kind:data(any) addr:0x0218e1c4
-data_ov020_0218e1e0 kind:data(any) addr:0x0218e1e0
+gDebugMenuGameModes_ov020_0218d974 kind:data(any) addr:0x0218e1c4
+gDebugMenuQuickSaveGameModes_ov020_0218d990 kind:data(any) addr:0x0218e1e0
 gDebugMenuEntries_ov020_0218d9b0 kind:data(any) addr:0x0218e200
 gQuickSaveDebugMenuEntries_ov020_0218da90 kind:data(any) addr:0x0218e2e0
 __sinit_ov020_0218db90 kind:function(arm,size=0x18) addr:0x0218e3e0

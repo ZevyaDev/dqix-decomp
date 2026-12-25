@@ -29,7 +29,7 @@ extern "C" void func_02045f3c(void*, unsigned short*, int, int, int, int, int, i
 #else
 extern "C" void func_02045f3c(void*, Struct_ov005_0215b0a0*, int, int, int, int, int, int, int, int);
 #endif
-extern unsigned char data_ov005_0215cbfc[];
+extern unsigned char gEquipMenuSlots_ov005_0215cbfc[];
 #define REG_GEOMETRY ((volatile unsigned int*)0x04000444)
 #define REG_END (*(volatile unsigned int*)0x04000504)
 
@@ -47,10 +47,10 @@ extern "C" ARM void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_0
     if (equipMenuUI->mode_3db8_ == 0) {
         for (int i = 0; i < 8; i++) {
 #if defined(jpn)
-            if (FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[i]])) color = 0x7fff;
+            if (FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[gEquipMenuSlots_ov005_0215cbfc[i]])) color = 0x7fff;
             else color = 0x3def;
 #else
-            int color = FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[i]]) ? 0x7fff : 0x3def;
+            int color = FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[gEquipMenuSlots_ov005_0215cbfc[i]]) ? 0x7fff : 0x3def;
 #endif
             if (i == equipMenuUI->categoryIndex_3dbc_) color = 0xf0a;
             int y = i * 24;
@@ -72,10 +72,10 @@ extern "C" ARM void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_0
         }
     } else {
 #if defined(jpn)
-        if (FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[equipMenuUI->categoryIndex_3dbc_]])) color = 0x7fff;
+        if (FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[gEquipMenuSlots_ov005_0215cbfc[equipMenuUI->categoryIndex_3dbc_]])) color = 0x7fff;
         else color = 0x3def;
 #else
-        int color = FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[data_ov005_0215cbfc[equipMenuUI->categoryIndex_3dbc_]]) ? 0x7fff : 0x3def;
+        int color = FindItemData_020dedd0(equipMenuUI->pItemTable_df4_, equippedItems[gEquipMenuSlots_ov005_0215cbfc[equipMenuUI->categoryIndex_3dbc_]]) ? 0x7fff : 0x3def;
 #endif
         if (equipMenuUI->mode_3db8_ == 3) color = 0xf0a;
 #if !defined(jpn)

@@ -204,12 +204,12 @@ int NextRandomMax(struct Random* rng, int max);
 int NextRandomBetween(struct Random* rng, int lo, int hi);
 float NextRandomFloatBetween(struct Random* rng, float lo, float hi);
 
-extern unsigned char data_ov024_02200154[];
-extern const signed char data_ov024_021fefb0[];
-extern const unsigned char data_ov024_021ff084[];
-extern const unsigned char data_ov024_021ff0d8[];
-extern const unsigned char data_ov024_021ff12c[];
-extern const unsigned char data_ov024_021ff180[];
+extern unsigned char gArePanelUsableAbilitiesUpdated_ov024_02200154[];
+extern const signed char gTacticAIWeaponAttributePairs_ov024_021fefb0[];
+extern const unsigned char gShowNoMercyTacticOptionTable_ov024_021ff084[];
+extern const unsigned char gFightWiselyTacticOptionTable_ov024_021ff0d8[];
+extern const unsigned char gMixItUpTacticOptionTable_ov024_021ff12c[];
+extern const unsigned char gFocusOnHealingTacticOptionTable_ov024_021ff180[];
 
 static inline unsigned short inline_ov000_0215cd44(struct Struct_ov024_021f7478_10* arg0) { return arg0->pCurrentStats_138_->primaryStats.currHP; }
 static inline unsigned short inline_ov024_021dc700(struct Struct_ov024_021f7478_10* arg0) { return arg0->pCurrentStats_138_->primaryStats.maxHP; }
@@ -369,9 +369,9 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
     void* panel = FindPartyMemberPanel_ov024_021f69b4((char*)GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130()), tacticAI->memberIndex_4_);
     int count = CountPanelAbilities_ov000_021719c0((struct Struct_ov000_02171968*)panel);
     if (count > 0) {
-        if (data_ov024_02200154[tacticAI->memberIndex_4_] == 0) {
+        if (gArePanelUsableAbilitiesUpdated_ov024_02200154[tacticAI->memberIndex_4_] == 0) {
             UpdatePanelUsableAbilities_ov000_0217c32c(panel);
-            data_ov024_02200154[tacticAI->memberIndex_4_] = 1;
+            gArePanelUsableAbilitiesUpdated_ov024_02200154[tacticAI->memberIndex_4_] = 1;
         }
         for (int i = 0; i < count; i++) {
             if (!func_ov000_0217c4e8(panel, i)) continue;
@@ -421,7 +421,7 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
     }
 
     tacticAI->weaponAttribute_654_ = 0;
-    const signed char* pair = data_ov024_021fefb0;
+    const signed char* pair = gTacticAIWeaponAttributePairs_ov024_021fefb0;
     actor = (struct Struct_ov024_021f7478_10*)(Struct_0203d028_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, tacticAI->memberIndex_4_);
     if (actor != 0) {
         for (; pair[0] != -1; pair += 2) {
@@ -501,13 +501,13 @@ extern "C" ARM void PrepareTacticAI_ov024_021f7478(struct Struct_ov024_021f7478_
 
     struct Random* rng = (struct Random*)tacticAI->pBattle_0_;
     NextRandomFloat01(rng);
-    optionTable = data_ov024_021ff084;
+    optionTable = gShowNoMercyTacticOptionTable_ov024_021ff084;
     if (tacticAI->tactic_6_ == 1 || tacticAI->tactic_6_ == 4) {
-        optionTable = data_ov024_021ff0d8;
+        optionTable = gFightWiselyTacticOptionTable_ov024_021ff0d8;
     } else if (tacticAI->tactic_6_ == 2) {
-        optionTable = data_ov024_021ff12c;
+        optionTable = gMixItUpTacticOptionTable_ov024_021ff12c;
     } else if (tacticAI->tactic_6_ == 3) {
-        optionTable = data_ov024_021ff180;
+        optionTable = gFocusOnHealingTacticOptionTable_ov024_021ff180;
     }
     tacticAI->pOptionTable_28_ = optionTable;
     for (i = 0; i < 0x15; i++) {

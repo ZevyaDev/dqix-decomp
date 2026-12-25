@@ -3,7 +3,6 @@
 
 #if defined(jpn)
 #define data_ov031_0224b1d4 data_ov031_0224bdd4
-#define data_ov031_0224fb20 data_ov031_02250720
 #endif
 
 struct Struct_ov031_0224fb18 {
@@ -22,7 +21,7 @@ struct Struct_ov031_0224b114_2 {
     int unknown_4_;
 };
 extern Struct_ov031_0224b1d4 data_ov031_0224b1d4 __attribute__((aligned(4)));
-extern Struct_ov031_0224fb18 data_ov031_0224fb20;
+extern Struct_ov031_0224fb18 gSimpleStartAccessPointAddress_ov031_0224fb20;
 extern Struct_ov031_0224fb18 gSimpleStartMACAddress_ov031_0224fb18;
 extern Struct_ov031_0224b114_2 gSimpleStartParameters_ov031_0224b114;
 extern "C" int func_ov031_022205d8(void* arg0);
@@ -51,7 +50,7 @@ extern "C" THUMB int func_ov031_022205e4(Struct_ov031_022205e4* arg0) {
     var3[1] = var4[1];
     var3[2] = var4[2];
     var3[3] = var4[3];
-    COPY_ADDRESS(var2[1], data_ov031_0224fb20);
+    COPY_ADDRESS(var2[1], gSimpleStartAccessPointAddress_ov031_0224fb20);
     var2[1].unknown_0_[0] &= 0xfd;
     func_ov031_022205d8(&var2[0]);
     const Struct_ov031_0224fb18* var5 = &var2[0];

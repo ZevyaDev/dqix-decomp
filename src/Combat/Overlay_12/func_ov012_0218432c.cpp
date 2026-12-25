@@ -12,7 +12,6 @@
 #include "GameState/GameState.h"
 
 #if defined(jpn)
-#define data_ov012_0218afaa data_ov012_0218bd16
 #define data_ov012_0218afac data_ov012_0218bd18
 #endif
 struct Struct_ov012_0218432c {
@@ -23,14 +22,14 @@ struct Struct_ov012_0218432c {
 
 struct Struct_ov012_0218afaa { short unknown_0_; short unknown_2_; };
 
-extern struct Struct_ov012_0218afaa data_ov012_0218afaa[];
+extern struct Struct_ov012_0218afaa gProfileLocationIdRanges_ov012_0218afaa[];
 extern struct Struct_ov012_0218afaa data_ov012_0218afac[];
 
 // USA: func_ov012_0218432c
 extern "C" ARM int func_ov012_0218432c(int arg0) {
     char* var0 = (char*)GameState::GetInstance() + R(0x543c, 0x569c);
     int var1 = ((struct Struct_ov012_0218432c*)(var0 + 4))->unknown_1_1_;
-    short var2 = data_ov012_0218afaa[arg0].unknown_0_;
+    short var2 = gProfileLocationIdRanges_ov012_0218afaa[arg0].unknown_0_;
     if (var2 <= var1) {
         short var3 = data_ov012_0218afac[arg0].unknown_0_;
         if (var1 < var3) return var1 - var2;

@@ -71,10 +71,10 @@ func_ov012_0218adac kind:function(arm,size=0xc8) addr:0x0218adac
 func_ov012_0218ae74 kind:function(arm,size=0x100) addr:0x0218ae74
 data_ov012_0218af75 kind:data(any) addr:0x0218af75
 data_ov012_0218af78 kind:data(any) addr:0x0218af78
-data_ov012_0218af88 kind:data(any) addr:0x0218af88
+gProfileNestedChoiceWindows_ov012_0218af88 kind:data(any) addr:0x0218af88
 data_ov012_0218af92 kind:data(any) addr:0x0218af92
 data_ov012_0218af9e kind:data(any) addr:0x0218af9e
-data_ov012_0218afaa kind:data(any) addr:0x0218afaa
+gProfileLocationIdRanges_ov012_0218afaa kind:data(any) addr:0x0218afaa
 data_ov012_0218afac kind:data(any) addr:0x0218afac
 data_ov012_0218afbc kind:data(any) addr:0x0218afbc
 gProfileMenuTextWindowEntries_ov012_0218b008 kind:data(any) addr:0x0218b008

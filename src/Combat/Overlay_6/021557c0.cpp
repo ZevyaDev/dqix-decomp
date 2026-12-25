@@ -139,7 +139,6 @@ struct ItemTable_0201099c_10;
 extern "C" void __clear(void* arg0, int arg1);
 #if defined(jpn)
 extern "C" int func_020e12ec(char* arg0, const char* arg1);
-#define data_ov006_0215ff5c data_ov006_021612c0
 #endif
 extern "C" void func_020de848(void* arg0);
 extern "C" int LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
@@ -153,7 +152,7 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, 
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void func_ov023_021dceac(char* arg0, int arg1, int arg2, unsigned char arg3, unsigned char arg4, unsigned char arg5);
 
-extern unsigned char data_ov006_0215ff5c[8];
+extern unsigned char gEquipmentEntryIndices_ov006_0215ff5c[8];
 
 // USA: LoadKrakPotItemInfo_ov006_021557c0
 extern "C" ARM void LoadKrakPotItemInfo_ov006_021557c0(Struct_ov006_02154614* krakPotMainScreen) {
@@ -285,7 +284,7 @@ extern "C" ARM void LoadKrakPotItemInfo_ov006_021557c0(Struct_ov006_02154614* kr
                         + 0x150
 #endif
                     );
-                    Struct_ov000_02171c04* equippedItem = &characterData->equipment_194_[data_ov006_0215ff5c[j]];
+                    Struct_ov000_02171c04* equippedItem = &characterData->equipment_194_[gEquipmentEntryIndices_ov006_0215ff5c[j]];
                     if (equippedItem != 0) {
                         int isEquipment = equippedItem->category_8_0_ <= 7;
                         if (isEquipment) {

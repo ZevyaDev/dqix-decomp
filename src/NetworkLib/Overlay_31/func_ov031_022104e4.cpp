@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern void* data_ov031_0224e588;
+extern void* gDataTransferConnection_ov031_0224e588;
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int func_ov031_0220728c(int arg0, int arg1, int arg2);
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
@@ -11,12 +11,12 @@ extern "C" ARM int func_ov031_022104e4(unsigned char* arg0) {
     unsigned int var1 = var0;
     unsigned char* var2 = arg0;
     unsigned char* var3 = arg0;
-    if (data_ov031_0224e588 == NULL) {
+    if (gDataTransferConnection_ov031_0224e588 == NULL) {
         return var0 - 0x1c;
     }
     VectorizedMemset(arg0, 0, 0x414);
     do {
-        int var4 = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
+        int var4 = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
         var0 = func_ov031_0220728c(var4, (int)var3, 4 - var1);
         if (var0 > 0) {
             var1 += var0;
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov031_022104e4(unsigned char* arg0) {
     }
     if (var1 < var5) {
         do {
-            int var6 = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
+            int var6 = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
             var0 = func_ov031_0220728c(var6, (int)var3, var5 - var1);
             if (var0 > 0) {
                 var1 += var0;

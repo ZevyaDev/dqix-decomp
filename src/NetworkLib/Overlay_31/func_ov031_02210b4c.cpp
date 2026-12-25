@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern void* data_ov031_0224e588;
+extern void* gDataTransferConnection_ov031_0224e588;
 int LockMutex(Mutex*);
 
 struct Struct_ov031_02290f8c {
@@ -18,10 +18,10 @@ extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 
 // USA: func_ov031_02210b4c
 extern "C" ARM void func_ov031_02210b4c(void) {
-	int var0 = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
-	LockMutex((Mutex*)((char*)data_ov031_0224e588 + 0x1bc));
-	*(int*)((char*)data_ov031_0224e588 + 0x1b8) = -59;
-	UnlockMutex((Mutex*)((char*)data_ov031_0224e588 + 0x1bc));
+	int var0 = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
+	LockMutex((Mutex*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1bc));
+	*(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8) = -59;
+	UnlockMutex((Mutex*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1bc));
 
 	if (var0 >= 0) {
 		int var1 = CloseSocket_ov031_02207434((void*)var0);

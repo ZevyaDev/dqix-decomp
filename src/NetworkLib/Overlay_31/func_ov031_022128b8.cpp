@@ -10,13 +10,13 @@ struct Struct_ov031_022128b8 {
 	ProcessorContext context_9c0_;
 };
 
-extern Struct_ov031_022128b8* data_ov031_0224e5c0;
+extern Struct_ov031_022128b8* gDownloadClientWork_ov031_0224e5c0;
 
 // USA: func_ov031_022128b8
 extern "C" ARM void func_ov031_022128b8(void) {
-	AwaitContextCompletion(&data_ov031_0224e5c0->context_9c0_);
-	void (*var0)(void) = data_ov031_0224e5c0->unknown_4_;
-	func_ov031_022127a8(data_ov031_0224e5c0);
-	data_ov031_0224e5c0 = NULL;
+	AwaitContextCompletion(&gDownloadClientWork_ov031_0224e5c0->context_9c0_);
+	void (*var0)(void) = gDownloadClientWork_ov031_0224e5c0->unknown_4_;
+	func_ov031_022127a8(gDownloadClientWork_ov031_0224e5c0);
+	gDownloadClientWork_ov031_0224e5c0 = NULL;
 	if (var0 != NULL) var0();
 }

@@ -17,7 +17,7 @@ struct Struct_ov031_0224e60c {
 
 extern Struct_ov031_0224e60c gConnectionTest_ov031_0224e60c;
 extern unsigned char gConnectionTestAllocDebugLabel_ov031_0224a038;
-extern unsigned char data_ov031_0224a04c;
+extern unsigned char gConnectionTestHTTPAllocDebugLabel_ov031_0224a04c;
 extern "C" void VectorizedMemset(void* arg0, int arg1, int arg2);
 struct Struct_01ffd34c;
 struct Mutex;
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov031_02218fa0(Struct_ov031_02218fa0* arg0) {
     if (gConnectionTest_ov031_0224e60c.pRequest_14_ != NULL) {
         return 4;
     }
-    void* var2 = var0(&data_ov031_0224a04c, 0x1c14);
+    void* var2 = var0(&gConnectionTestHTTPAllocDebugLabel_ov031_0224a04c, 0x1c14);
     gConnectionTest_ov031_0224e60c.pRequest_14_ = var2;
     if (var2 == NULL) {
         return 4;

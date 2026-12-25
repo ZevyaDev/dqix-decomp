@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #if defined(jpn)
 #define data_ov004_0216fffa data_ov004_02170752
-#define data_ov004_0216fff8 data_ov004_02170750
 struct Struct_ov004_021680cc;
 struct Struct_ov004_021680cc_2 { char unknown_0_[0xe0]; void (*unknown_e0_)(Struct_ov004_021680cc*, int); };
 struct Struct_ov004_021680cc { Struct_ov004_021680cc_2* unknown_0_; };
@@ -26,7 +25,7 @@ extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_02
 extern "C" void RedrawMenuWindow_ov023_021f809c(void* window, void* menu);
 
 extern short data_ov004_0216fffa;
-extern short data_ov004_0216fff8;
+extern short gMiniMedalChoiceRewards_ov004_0216fff8;
 
 // USA: func_ov004_021680cc
 extern "C" ARM int func_ov004_021680cc(void* arg0) {
@@ -58,7 +57,7 @@ extern "C" ARM int func_ov004_021680cc(void* arg0) {
         if (func_ov024_021f6f10(var6) != 8) continue;
 
         short var7 = *(short*)((char*)&data_ov004_0216fffa + var5 * 4);
-        short var8 = *(short*)((char*)&data_ov004_0216fff8 + var5 * 4);
+        short var8 = *(short*)((char*)&gMiniMedalChoiceRewards_ov004_0216fff8 + var5 * 4);
 
         void* var9 = (void*)FindMenuItemTable_ov004_02167908(arg0, 5);
         if (!var9) continue;

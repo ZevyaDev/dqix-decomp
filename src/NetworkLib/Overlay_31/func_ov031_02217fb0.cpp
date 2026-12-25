@@ -18,24 +18,24 @@ struct Struct_ov031_02217fb0_2 {
     unsigned char unknown_0_[0x1000];
     Struct_ov031_02217fb0 unknown_1000_;
 };
-extern char data_ov031_02249df8[];
+extern char gHTTPHeaderEndSeparator_ov031_02249df8[];
 extern char gContentLengthHeaderPrefix_ov031_02249e14[];
-extern char data_ov031_02249e28[];
+extern char gHTTPLineBreak_ov031_02249e28[];
 extern "C" int ParseDecimal_02005a94(signed char*);
 
 // USA: func_ov031_02217fb0
 extern "C" ARM int func_ov031_02217fb0(Struct_ov031_02217fb0_2* arg0) {
     char* var0 = arg0->unknown_1000_.unknown_a08_.unknown_0_;
     Struct_ov031_02217fb0_3* var1 = &arg0->unknown_1000_.unknown_a08_;
-    if (strstr(var0, data_ov031_02249df8) == 0) return 0;
-    char* var2 = strstr(var0, data_ov031_02249df8) + 4;
+    if (strstr(var0, gHTTPHeaderEndSeparator_ov031_02249df8) == 0) return 0;
+    char* var2 = strstr(var0, gHTTPHeaderEndSeparator_ov031_02249df8) + 4;
     LockMutex(&arg0->unknown_1000_.unknown_a08_.unknown_10_);
     arg0->unknown_1000_.unknown_a34_ = var1->unknown_4_ - var2;
     UnlockMutex(&arg0->unknown_1000_.unknown_a08_.unknown_10_);
     char* var3 = strstr(var1->unknown_0_, gContentLengthHeaderPrefix_ov031_02249e14);
     if (var3 == 0) return 1;
     int var4 = strlen(gContentLengthHeaderPrefix_ov031_02249e14);
-    char* var5 = strstr(var3 + var4, data_ov031_02249e28);
+    char* var5 = strstr(var3 + var4, gHTTPLineBreak_ov031_02249e28);
     signed char var6 = *var5;
     *var5 = 0;
     LockMutex(&arg0->unknown_1000_.unknown_a08_.unknown_10_);

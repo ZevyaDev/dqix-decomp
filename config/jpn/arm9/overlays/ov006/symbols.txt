@@ -131,7 +131,7 @@ func_ov006_0215fd60 kind:function(arm,size=0xd4) addr:0x021610c4
 func_ov006_0215fe34 kind:function(arm,size=0x98) addr:0x02161198
 func_ov006_0215fecc kind:function(arm,size=0x88) addr:0x02161230
 data_ov006_021612b8 kind:data(any) addr:0x021612b8
-data_ov006_021612c0 kind:data(any) addr:0x021612c0
+gEquipmentEntryIndices_ov006_0215ff5c kind:data(any) addr:0x021612c0
 data_ov006_021612c8 kind:data(any) addr:0x021612c8
 data_ov006_021612d0 kind:data(any) addr:0x021612d0
 data_ov006_0215ff7c kind:data(any) addr:0x021612e0
@@ -145,7 +145,7 @@ gInitialAlchemyItemIds_ov006_0215ffda kind:data(any) addr:0x0216133e
 data_ov006_02161346 kind:data(any) addr:0x02161346
 gKrakPotItemListCapacities_ov006_0215fffe kind:data(any) addr:0x02161350
 data_ov006_02161364 kind:data(any) addr:0x02161364
-data_ov006_02161384 kind:data(any) addr:0x02161384
+gKrakPotItemCategories_ov006_02160030 kind:data(any) addr:0x02161384
 data_ov006_02160054 kind:data(any) addr:0x021613a8
 data_ov006_02160080 kind:data(any) addr:0x021613e0
 data_ov006_02160087 kind:data(any) addr:0x021613e7

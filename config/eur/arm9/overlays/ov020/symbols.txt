@@ -19,8 +19,8 @@ data_ov020_0218d944 kind:data(any) addr:0x0218d944
 data_ov020_0218d950 kind:data(any) addr:0x0218d950
 data_ov020_0218d95c kind:data(any) addr:0x0218d95c
 data_ov020_0218d968 kind:data(any) addr:0x0218d968
-data_ov020_0218d974 kind:data(any) addr:0x0218d974
-data_ov020_0218d990 kind:data(any) addr:0x0218d990
+gDebugMenuGameModes_ov020_0218d974 kind:data(any) addr:0x0218d974
+gDebugMenuQuickSaveGameModes_ov020_0218d990 kind:data(any) addr:0x0218d990
 gDebugMenuEntries_ov020_0218d9b0 kind:data(any) addr:0x0218d9b0
 gQuickSaveDebugMenuEntries_ov020_0218da90 kind:data(any) addr:0x0218da90
 __sinit_ov020_0218db90 kind:function(arm,size=0x18) addr:0x0218db90

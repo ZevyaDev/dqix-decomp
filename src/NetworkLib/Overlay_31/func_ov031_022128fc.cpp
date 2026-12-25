@@ -25,7 +25,7 @@ struct Struct_ov031_022128fc {
     char unknown_91_[1];
 };
 
-extern Struct_ov031_022128fc* data_ov031_0224e5c0;
+extern Struct_ov031_022128fc* gDownloadClientWork_ov031_0224e5c0;
 extern const char gDownloadURLWithoutHost_ov031_02249a8c[];
 extern const char gDownloadURLFormat_ov031_02249aa0[];
 
@@ -36,24 +36,24 @@ extern "C" ARM void func_ov031_022128fc() {
     for (;;) {
         int var2 = UpdateServiceHostRequest_ov031_02212598();
         if (var2 == 3) {
-            Struct_ov031_022128fc* var3 = data_ov031_0224e5c0;
+            Struct_ov031_022128fc* var3 = gDownloadClientWork_ov031_0224e5c0;
             unsigned int var4 = strlen(var3->unknown_50_);
             if (var4 + strlen(gDownloadURLWithoutHost_ov031_02249a8c) > 255) {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }
             FormatToSizedBuffer_020c7170(var0, 256, gDownloadURLFormat_ov031_02249aa0, var3->unknown_50_);
-            var3 = data_ov031_0224e5c0;
+            var3 = gDownloadClientWork_ov031_0224e5c0;
             int var5 = strlen(var3->unknown_91_);
             if (func_ov031_0221aae4((int)var3->unknown_91_, var5, var1, 400) < 0) {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }
-            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)func_ov031_02212790, (Type_ov031_022128fc_2)func_ov031_022127a8, var0, var1, data_ov031_0224e5c0->unknown_8_, data_ov031_0224e5c0->unknown_28_, (void*)func_ov031_022127c0)) {
+            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)func_ov031_02212790, (Type_ov031_022128fc_2)func_ov031_022127a8, var0, var1, gDownloadClientWork_ov031_0224e5c0->unknown_8_, gDownloadClientWork_ov031_0224e5c0->unknown_28_, (void*)func_ov031_022127c0)) {
                 func_ov031_022127c0(0, 8, -1);
                 return;
             }
-            data_ov031_0224e5c0->unknown_48_ = 1;
+            gDownloadClientWork_ov031_0224e5c0->unknown_48_ = 1;
             func_ov031_022127c0(0, 0, -1);
             return;
         }
@@ -61,7 +61,7 @@ extern "C" ARM void func_ov031_022128fc() {
             int var6;
             func_ov031_022119b0(&var6);
             SetNetworkError_ov031_02211b08(14, var6);
-            data_ov031_0224e5c0->unknown_0_(0, 3, -1);
+            gDownloadClientWork_ov031_0224e5c0->unknown_0_(0, 3, -1);
             return;
         }
         if (var2 == 5) func_ov031_022127c0(0, 6, -1);

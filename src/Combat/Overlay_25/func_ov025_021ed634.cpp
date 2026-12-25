@@ -88,7 +88,7 @@ struct Struct_ov025_021ed634_4 {
     unsigned char aliveCount_31_;
 };
 
-extern Struct_ov025_021ef020 data_ov025_021ef040;
+extern Struct_ov025_021ef020 gInitialDamagedCombatantIndices_ov025_021ef040;
 extern Struct_ov025_021ef020 data_ov025_021ef060;
 extern Struct_ov025_021ef020 data_ov025_021ef020;
 
@@ -223,7 +223,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
         int healTotal = 0;
         int defeatedCount = 0;
         int isPartyTarget = inline_ov025_021ed634(targetIndex) ? 1 : 0;
-        damagedTargets = data_ov025_021ef040;
+        damagedTargets = gInitialDamagedCombatantIndices_ov025_021ef040;
         int targetCounts[2];
         targetCounts[0] = 0;
         noDamageTargets = data_ov025_021ef060;

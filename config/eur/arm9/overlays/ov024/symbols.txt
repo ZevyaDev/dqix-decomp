@@ -598,7 +598,7 @@ data_ov024_021fe822 kind:data(any) addr:0x021fe822
 gInactiveTurnMessageTable_ov024_021fe840 kind:data(any) addr:0x021fe840
 data_ov024_021fe842 kind:data(any) addr:0x021fe842
 data_ov024_021fe860 kind:data(any) addr:0x021fe860
-data_ov024_021fe8b6 kind:data(any) addr:0x021fe8b6
+gInitialActionStatRangeTable_ov024_021fe8b6 kind:data(any) addr:0x021fe8b6
 data_ov024_021fe8f0 kind:data(any) addr:0x021fe8f0
 data_ov024_021fe910 kind:data(any) addr:0x021fe910 ambiguous
 gInitialHitTargetIndices_ov024_021fe930 kind:data(any) addr:0x021fe930
@@ -730,7 +730,7 @@ data_ov024_021fef74 kind:data(any) addr:0x021fef74 ambiguous
 gInitialEnemyCombatantIndices_ov024_021fef7c kind:data(any) addr:0x021fef7c
 data_ov024_021fef8c kind:data(any) addr:0x021fef8c
 data_ov024_021fefa0 kind:data(any) addr:0x021fefa0
-data_ov024_021fefb0 kind:data(any) addr:0x021fefb0
+gTacticAIWeaponAttributePairs_ov024_021fefb0 kind:data(any) addr:0x021fefb0
 data_ov024_021fefc2 kind:data(any) addr:0x021fefc2
 gInitialStatBuffWeights_ov024_021fefd6 kind:data(any) addr:0x021fefd6
 data_ov024_021fefea kind:data(any) addr:0x021fefea
@@ -739,13 +739,13 @@ gActionPickModes_ov024_021ff002 kind:data(any) addr:0x021ff002
 data_ov024_021ff003 kind:data(any) addr:0x021ff003
 data_ov024_021ff004 kind:data(any) addr:0x021ff004
 gInitialStatusEffectWeights_ov024_021ff026 kind:data(any) addr:0x021ff026
-data_ov024_021ff054 kind:data(any) addr:0x021ff054
+gTacticAITacticMethods_ov024_021ff054 kind:data(any) addr:0x021ff054
 data_ov024_021ff078 kind:data(any) addr:0x021ff078 ambiguous
-data_ov024_021ff084 kind:data(any) addr:0x021ff084
-data_ov024_021ff0d8 kind:data(any) addr:0x021ff0d8
-data_ov024_021ff12c kind:data(any) addr:0x021ff12c
+gShowNoMercyTacticOptionTable_ov024_021ff084 kind:data(any) addr:0x021ff084
+gFightWiselyTacticOptionTable_ov024_021ff0d8 kind:data(any) addr:0x021ff0d8
+gMixItUpTacticOptionTable_ov024_021ff12c kind:data(any) addr:0x021ff12c
 data_ov024_021ff17c kind:data(any) addr:0x021ff17c ambiguous
-data_ov024_021ff180 kind:data(any) addr:0x021ff180
+gFocusOnHealingTacticOptionTable_ov024_021ff180 kind:data(any) addr:0x021ff180
 gActionDamageMethods_ov024_021ff1e0 kind:data(any) addr:0x021ff1e0
 data_ov024_021ff280 kind:data(any) addr:0x021ff280 ambiguous
 data_ov024_021ff384 kind:data(any) addr:0x021ff384 ambiguous
@@ -767,4 +767,4 @@ data_ov024_021ffeac kind:data(any) addr:0x021ffeac
 data_ov024_02200140 kind:bss addr:0x02200140
 data_ov024_02200144 kind:bss addr:0x02200144
 gIsActionHandlerTableInitialized_ov024_02200150 kind:bss addr:0x02200150
-data_ov024_02200154 kind:bss addr:0x02200154
+gArePanelUsableAbilitiesUpdated_ov024_02200154 kind:bss addr:0x02200154

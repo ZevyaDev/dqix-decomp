@@ -23,7 +23,7 @@ extern "C" void FreeAOSSMemory_ov031_0221c4ac(int);
 extern "C" int func_ov031_0221d06c();
 extern "C" unsigned short SwapBytes16_ov031_0221e5f8(unsigned short);
 extern char gAOSSCipherKey_ov031_0224b0dc[8];
-extern char data_ov031_0224f440[8];
+extern char gAOSSSessionKey_ov031_0224f440[8];
 
 // USA: func_ov031_0221d6a8
 extern "C" THUMB int func_ov031_0221d6a8(Struct_ov031_0221d6a8* arg0) {
@@ -38,7 +38,7 @@ extern "C" THUMB int func_ov031_0221d6a8(Struct_ov031_0221d6a8* arg0) {
     int var2 = func_ov031_0221d79c(SwapBytes16_ov031_0221e638(arg0->header_0_.unknown_6_), var1);
     if (var2 != 0) return var2;
     if (SwapBytes16_ov031_0221e638(arg0->header_0_.unknown_6_) == 0x1000)
-        Memcpy_ov031_0221e51c(data_ov031_0224f440, var1, 8);
+        Memcpy_ov031_0221e51c(gAOSSSessionKey_ov031_0224f440, var1, 8);
     if ((SwapBytes16_ov031_0221e638(arg0->header_0_.unknown_c_) & 15) == 0)
         return 0;
     int var3 = SwapBytes16_ov031_0221e638(var0->unknown_0_);
@@ -48,7 +48,7 @@ extern "C" THUMB int func_ov031_0221d6a8(Struct_ov031_0221d6a8* arg0) {
         return 100;
     }
     if (func_ov031_0221e164(var0->unknown_4_, var4, var3, arg0->header_0_.unknown_e_,
-                          &var0->unknown_2_, data_ov031_0224f440, 8) < 0) {
+                          &var0->unknown_2_, gAOSSSessionKey_ov031_0224f440, 8) < 0) {
         FreeAOSSMemory_ov031_0221c4ac((int)var4);
         if (func_ov031_0221d06c() == 2)
             return 100;

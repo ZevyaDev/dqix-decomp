@@ -53,11 +53,11 @@ extern struct Struct_ov023_021ff9e0_11 data_ov023_021ff9e0;
 
 extern const short gItemStatRowElementIds_ov023_021fd5be[];
 extern const short gItemStatNameElementIds_ov023_021fd5c6[];
-extern const short data_ov023_021fd5ce[];
+extern const short gItemStatMinusSignElementIds_ov023_021fd5ce[];
 extern const short data_ov023_021fd5d6[];
 extern const short data_ov023_021fd5de[];
 extern const short gEquippedItemStatNameElementIds_ov023_021fd5e6[];
-extern const short data_ov023_021fd5ee[];
+extern const short gEquippedItemStatMarkElementIds_ov023_021fd5ee[];
 extern const short data_ov023_021fd5f6[];
 extern const short gCompareStatRowElementIds_ov023_021fd5fe[];
 extern const short gCompareStatNameElementIds_ov023_021fd606[];
@@ -168,11 +168,11 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             if (i < statCount) {
                 SetEntryOn(panel, rowGroupId);
                 SetEntryOn(panel, gItemStatNameElementIds_ov023_021fd5c6[i]);
-                SetEntryOff(panel, data_ov023_021fd5ce[i]);
+                SetEntryOff(panel, gItemStatMinusSignElementIds_ov023_021fd5ce[i]);
             } else {
                 SetEntryOff(panel, rowGroupId);
                 SetEntryOff(panel, gItemStatNameElementIds_ov023_021fd5c6[i]);
-                SetEntryOff(panel, data_ov023_021fd5ce[i]);
+                SetEntryOff(panel, gItemStatMinusSignElementIds_ov023_021fd5ce[i]);
             }
         }
         for (i = 0; i < statCount; i++) {
@@ -224,7 +224,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
                 break;
             default:
                 if (statValue < 0.0f) {
-                    minusSignGroupId = data_ov023_021fd5ce[i];
+                    minusSignGroupId = gItemStatMinusSignElementIds_ov023_021fd5ce[i];
                     SetEntryOn(panel, minusSignGroupId);
                     SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, minusSignGroupId, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x19)), 8, 0xf);
                 }
@@ -283,11 +283,11 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             if (i < statCount) {
                 SetEntryOn(panel, rowGroupId);
                 SetEntryOn(panel, gEquippedItemStatNameElementIds_ov023_021fd5e6[i]);
-                SetEntryOn(panel, data_ov023_021fd5ee[i]);
+                SetEntryOn(panel, gEquippedItemStatMarkElementIds_ov023_021fd5ee[i]);
             } else {
                 SetEntryOff(panel, rowGroupId);
                 SetEntryOff(panel, gEquippedItemStatNameElementIds_ov023_021fd5e6[i]);
-                SetEntryOff(panel, data_ov023_021fd5ee[i]);
+                SetEntryOff(panel, gEquippedItemStatMarkElementIds_ov023_021fd5ee[i]);
             }
         }
         for (i = 0; i < statCount; i++) {
@@ -343,7 +343,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
                 SetEntryOn(panel, data_ov023_021fd5f6[i]);
                 break;
             }
-            equippedMarkGroupId = data_ov023_021fd5ee[i];
+            equippedMarkGroupId = gEquippedItemStatMarkElementIds_ov023_021fd5ee[i];
             SetEntryOn(panel, equippedMarkGroupId);
             SetLayoutGroupText_ov023_021e23d0(panel->layout_cc_, equippedMarkGroupId, ((int)((StringList*)(data_ov023_021ff9e0.pStringList_14_))->GetString(0x22)), 8, 0xf);
         }

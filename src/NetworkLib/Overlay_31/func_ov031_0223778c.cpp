@@ -62,7 +62,7 @@ struct Struct_ov031_0223778c_2 { unsigned char unknown_0_[6]; unsigned char unkn
 struct Struct_ov031_0223778c_3 { unsigned char unknown_0_[0x1300]; Struct_ov031_0223778c_2 connectors_1300_[16]; void (*unknown_1370_)(int); };
 extern Struct_ov031_0223778c_3* gUSBConnectorSearch_ov031_02290d0c;
 extern unsigned char gUSBConnectorSSID_ov031_02249288[8];
-extern unsigned char data_ov031_02249280[6];
+extern unsigned char gEmptyUSBConnectorAddress_ov031_02249280[6];
 
 // USA: func_ov031_0223778c
 extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
@@ -93,7 +93,7 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
             var4 = var5->connectors_1300_;
             int var6 = 0;
             do {
-                if (memcmp(var4->unknown_0_, data_ov031_02249280, 6) == 0) {
+                if (memcmp(var4->unknown_0_, gEmptyUSBConnectorAddress_ov031_02249280, 6) == 0) {
                     VectorizedInvertedMemcpy(var0->unknown_4_, var5->connectors_1300_[var6].unknown_0_, 6);
                     gUSBConnectorSearch_ov031_02290d0c->connectors_1300_[var6].unknown_6_ = (var0->unknown_c_[9] & 1) != 0;
                     break;

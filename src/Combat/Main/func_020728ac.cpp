@@ -8,7 +8,7 @@ struct Struct_02013fb4;
 
 struct Struct_0201f040_3;
 
-extern int data_020f0cc8;
+extern int gStringListScriptOpcodes_020f0cc8;
 
 struct Struct_02108db0 {
     unsigned char unknown_0_;
@@ -31,7 +31,7 @@ extern "C" ARM void LoadStringList_020728ac(int stringList, int allocator, struc
     data_02108db0.unknown_4_ = 0;
     data_02108db0.unknown_0_ = skippedStringCount;
     ((Script*)((struct Struct_0201f040*)script))->Initialize();
-    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0cc8);
+    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gStringListScriptOpcodes_020f0cc8);
     ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptData, scriptSize);
     ((Script*)((struct Struct_0201f040_3*)script))->Execute();
 }

@@ -50,9 +50,6 @@ void MoveAllCombatantsToLineupPositions_ov000_02167e6c(BattleScene_ov000_02160da
 int func_02032370(int);
 }
 
-#if defined(jpn)
-#define data_ov026_021de6e8 data_ov026_021ded04
-#endif
 extern const char gCharacterAnimationArchivePath_ov026_021dee5c[];
 extern const char gPartyLineupCameraFileName_ov026_021dee77[];
 extern const char gCameraEyeBoneName_ov026_021dee84[];
@@ -65,7 +62,7 @@ struct Struct_ov026_021de6a0_3 { unsigned char unknown_0_[4]; unsigned char firs
 extern const Struct_ov026_021de6a0_3 data_ov026_021de6a0;
 struct Struct_ov026_021de6e8 { int partySizeScales_0_[4]; };
 struct Struct_ov026_021dc440 { signed char animationName_0_[2]; };
-extern const Struct_ov026_021de6e8 data_ov026_021de6e8;
+extern const Struct_ov026_021de6e8 gPartyLineupPartySizeScales_ov026_021de6e8;
 extern const char gPartyLineupPositionFileName_ov026_021dee8f[];
 struct Struct_ov026_021d8ba0_3 {
     char unknown_0_[8][3];
@@ -131,7 +128,7 @@ extern "C" ARM void LoadPartyLineupScene_ov026_021dc440(SafeAllocator* allocator
                         animationName = (const char*)randomAnimationName.animationName_0_;
                     }
                     cameraObject->MaybeSetRegularAnimation(animationName, 1);
-                    Struct_ov026_021de6e8 partySizeScales = data_ov026_021de6e8;
+                    Struct_ov026_021de6e8 partySizeScales = gPartyLineupPartySizeScales_ov026_021de6e8;
                     int baseScale = 0x10a;
                     int partySizeScale = partySizeScales.partySizeScales_0_[CountPartyMembersInBattle_020a35f8(battleSetup) - 1];
                     int horizontalScale = FIX32_MULTIPLY(baseScale, partySizeScale);

@@ -34,8 +34,8 @@ extern "C" void LoadNounTable_020e5604(void *nounTable, void *allocator, void *f
 extern "C" void *func_02053c6c(unsigned char *arg0);
 extern "C" void CalculatePartyMemberStats_02083e28(void *memberData, int outStats);
 
-extern "C" const char data_ov002_0216d300[];
-extern "C" const char data_ov002_0216d315[];
+extern "C" const char gAbilityNounTablePath_ov002_0216d300[];
+extern "C" const char gAbilityNounTableFileName_ov002_0216d315[];
 
 // USA: UpdateSkillPointAllocationScreen_ov002_02168354
 extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *menu) {
@@ -78,7 +78,7 @@ extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *menu) 
             if (file != 0) {
                 LoadStringList_020728ac(*(void **) (menu + 0x2448), menu + 0x64 + 0x800, file, fileSize, 0, 0, 0);
             }
-            file                       = ExtractFileFromGP2((const char*)(data_ov002_0216d300), (const char*)(data_ov002_0216d315), (unsigned int*)(&fileSize));
+            file                       = ExtractFileFromGP2((const char*)(gAbilityNounTablePath_ov002_0216d300), (const char*)(gAbilityNounTableFileName_ov002_0216d315), (unsigned int*)(&fileSize));
             *(void **) (menu + 0x244c) = ((SafeAllocator *) (menu + 0x64 + 0x800))->Allocate(0xc);
             InitNounTable_020e526c(*(void **) (menu + 0x244c));
             if (file != 0) {

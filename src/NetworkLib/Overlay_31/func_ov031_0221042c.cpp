@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern void* data_ov031_0224e588;
+extern void* gDataTransferConnection_ov031_0224e588;
 extern "C" void AbortDataTransferConnection_ov031_02210358(int errorKind, int errorCode);
 extern "C" ARM int func_ov031_02207360(int arg0, int arg1, int arg2);
 
@@ -8,7 +8,7 @@ extern "C" ARM int func_ov031_02207360(int arg0, int arg1, int arg2);
 extern "C" ARM int func_ov031_0221042c(unsigned char* arg0) {
     int var0 = 0;
     unsigned int var1;
-    if (data_ov031_0224e588 == NULL) {
+    if (gDataTransferConnection_ov031_0224e588 == NULL) {
         return var0 - 0x1c;
     }
     unsigned int var2 = *(unsigned int*)arg0;
@@ -19,7 +19,7 @@ extern "C" ARM int func_ov031_0221042c(unsigned char* arg0) {
     var1 = var0;
     if (var1 < var2) {
         do {
-            int var3 = *(int*)((char*)data_ov031_0224e588 + 0x1b8);
+            int var3 = *(int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
             var0 = func_ov031_02207360(var3, (int)arg0, var2 - var1);
             if (var0 > 0) {
                 var1 += var0;

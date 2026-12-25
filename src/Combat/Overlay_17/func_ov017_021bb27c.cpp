@@ -94,10 +94,7 @@ extern "C" void func_ov017_021921fc(const Vector3fix*, int, int);
 extern "C" void func_ov017_021d035c(unsigned char, unsigned char, unsigned char);
 extern "C" int TestPartyMemberFlags_02039790(void*, int);
 extern "C" void func_ov017_021bd4d0(Struct_ov017_021bb27c_7*, unsigned char, int, int);
-#if defined(jpn)
-#define data_ov017_021d7d6c data_ov017_021d8544
-#endif
-extern const char data_ov017_021d7d6c[], gLadderLoopAnimationName_ov017_021d7d72[];
+extern const char gStandAnimationName_ov017_021d7d6c[], gLadderLoopAnimationName_ov017_021d7d72[];
 extern AllocatorUnion gMainHeap_02114e20;
 extern const Struct_ov017_021d6c20 gEventPartyPlacements_ov017_021d6c20[3];
 
@@ -126,12 +123,12 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         ResumeMovementUpdate_02033fdc((Struct_02033fdc*)partyMember);
         SetMotionKeepingAnimation_02033b58((Struct_02033b58*)partyMember, 0);
         if (!IsOnLadder_02039d7c((char*)partyMember) || GetLadderAction_020399a8(partyMember)->phase_1_ != 2) {
-                partyMember->obj3D_.MaybeSetRegularAnimation(data_ov017_021d7d6c, 0x10);
+                partyMember->obj3D_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d7d6c, 0x10);
         } else if (eventTask->unknown_11_) {
                 ((Struct_ov017_021bb27c_2*)partyMember)->unknown_e0_ &= ~1;
                 partyMember->obj3D_.DisableFlag(0x1180);
                 ResetLadderAction_02038508(GetLadderAction_020399a8(partyMember));
-                partyMember->obj3D_.MaybeSetRegularAnimation(data_ov017_021d7d6c, 0x10);
+                partyMember->obj3D_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d7d6c, 0x10);
         } else partyMember->obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_ov017_021d7d72, 0);
         SetFacingInstantly_02033874((Struct_02033834*)partyMember, partyMember->obj3D_.rotation_.y);
         partyMember->obj3D_.DisableFlag(0x10);

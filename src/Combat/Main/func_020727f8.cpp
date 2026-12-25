@@ -12,7 +12,7 @@ struct Struct_0201f040_3;
 
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
-extern int data_020f0cc8;
+extern int gStringListScriptOpcodes_020f0cc8;
 
 struct Struct_02108db0_3 {
     unsigned char skippedStringCount_0_;
@@ -42,7 +42,7 @@ extern "C" ARM void LoadStringByIdFromFile_020727f8(void* stringList, const char
         data_02108db0.skippedStringCount_0_ = skippedStringCount;
 
         ((Script*)((struct Struct_0201f040*)script))->Initialize();
-        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0cc8);
+        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gStringListScriptOpcodes_020f0cc8);
         ((Script*)((struct Struct_0201f040_2*)script))->Load(fileData, fileSize);
         ((Script*)((struct Struct_0201f040_3*)script))->Execute();
     }
