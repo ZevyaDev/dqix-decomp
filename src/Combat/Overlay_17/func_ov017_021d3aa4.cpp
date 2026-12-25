@@ -17,10 +17,10 @@ extern "C" int func_ov017_021d3950(void* arg0);
 struct Struct_ov017_021d3aa4 {
     unsigned char unknown_0_[4];
     unsigned char unknown_4_;
-    signed char unknown_5_;
+    signed char takerObjectIndex_5_;
     unsigned char unknown_6_;
-    unsigned char unknown_7_;
-    Struct_0208ec78 unknown_8_;
+    unsigned char spotIndex_7_;
+    Struct_0208ec78 itemSpot_8_;
 };
 
 // USA: func_ov017_021d3aa4
@@ -32,9 +32,9 @@ extern "C" ARM void func_ov017_021d3aa4(int arg0, struct Struct_ov017_021d3aa4* 
         if (arg1->unknown_4_ != 1) return;
 
         if (func_ov017_021d3950(&arg1->unknown_4_) != 0) {
-            SendFieldItemSpotAction_ov017_021d38f8(1, arg0, arg1->unknown_6_, arg1->unknown_7_, &arg1->unknown_8_);
+            SendFieldItemSpotAction_ov017_021d38f8(1, arg0, arg1->unknown_6_, arg1->spotIndex_7_, &arg1->itemSpot_8_);
         } else {
-            SendFieldItemSpotAction_ov017_021d38f8(2, arg0, arg1->unknown_6_, arg1->unknown_7_, &arg1->unknown_8_);
+            SendFieldItemSpotAction_ov017_021d38f8(2, arg0, arg1->unknown_6_, arg1->spotIndex_7_, &arg1->itemSpot_8_);
         }
         return;
     }
@@ -42,17 +42,17 @@ extern "C" ARM void func_ov017_021d3aa4(int arg0, struct Struct_ov017_021d3aa4* 
     if (arg0 != 0) return;
 
     if (arg1->unknown_4_ == 0) {
-        int* var1 = func_020120b8(arg2, arg1->unknown_7_);
-        if (var1) *var1 = arg1->unknown_8_.word_0_;
+        int* var1 = func_020120b8(arg2, arg1->spotIndex_7_);
+        if (var1) *var1 = arg1->itemSpot_8_.word_0_;
     } else if (arg1->unknown_4_ == 1) {
         signed char var2 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-        if (arg1->unknown_5_ == var2) {
+        if (arg1->takerObjectIndex_5_ == var2) {
             if (var0[2] != 0) var0[9] = 1;
         }
         func_ov017_021d3950(&arg1->unknown_4_);
     } else if (arg1->unknown_4_ == 2) {
         signed char var3 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-        if (arg1->unknown_5_ == var3) {
+        if (arg1->takerObjectIndex_5_ == var3) {
             var0[9] = 2;
         }
     }

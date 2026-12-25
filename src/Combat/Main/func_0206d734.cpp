@@ -20,11 +20,11 @@ struct Struct_0206d734 {
     unsigned char unknown_0_[0xa];
     unsigned char unknown_a_;
     unsigned char unknown_b_[0x44 - 0xb];
-    unsigned short unknown_44_;
+    unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x60 - 0x46];
-    int unknown_60_;
+    int promptHeightOffset_60_;
     unsigned char unknown_64_[0x70 - 0x64];
-    struct Struct_0206d734* unknown_70_;
+    struct Struct_0206d734* pNextForNPC_70_;
 };
 
 // USA: func_0206d734
@@ -36,10 +36,10 @@ extern "C" ARM int func_0206d734(void* arg0, int arg1) {
         return 0;
     }
     while (var0 != 0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->unknown_70_;
+        var0 = var0->pNextForNPC_70_;
     }
     if (var0 == 0) {
         return 0;
@@ -49,7 +49,7 @@ extern "C" ARM int func_0206d734(void* arg0, int arg1) {
         var0->unknown_a_ = (var0->unknown_a_ & ~0x38) | ((var2 & 7) << 3);
     }
     if (arg1 > 2) {
-        var0->unknown_60_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+        var0->promptHeightOffset_60_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
     }
     return 1;
 }

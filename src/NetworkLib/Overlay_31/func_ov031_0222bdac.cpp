@@ -2,13 +2,13 @@
 
 struct Struct_ov031_0222bdac {
     unsigned char unknown_0_[0x38];
-    void* unknown_38_;
+    void* pRowScrollTask_38_;
     unsigned char unknown_3c_[4];
-    unsigned short unknown_40_;
+    unsigned short maxScrollY_40_;
     unsigned char unknown_42_[0xf];
-    unsigned char unknown_51_;
+    unsigned char accessPointCount_51_;
     unsigned char unknown_52_;
-    unsigned char unknown_53_;
+    unsigned char maxThumbOffset_53_;
     unsigned char unknown_54_;
     unsigned char unknown_55_;
     unsigned char unknown_56_;
@@ -33,7 +33,7 @@ extern "C" int FastIntModulus(int, int);
 
 // USA: func_ov031_0222bdac
 extern "C" ARM void func_ov031_0222bdac() {
-    if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_) return;
+    if (gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_) return;
     if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_) gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_--;
     switch (func_ov031_022351e4()) {
     case 1:
@@ -43,14 +43,14 @@ extern "C" ARM void func_ov031_0222bdac() {
     case 2:
         if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_) return;
         FreeCursorSprites_ov031_022238cc();
-        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
+        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->maxScrollY_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->maxThumbOffset_53_);
         DrawAccessPointList_ov031_0222c3b4();
         gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_55_ = 4;
         return;
     case 3: {
         gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_57_ = 0;
         EnableButtonBarInput_ov031_02222e80();
-        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_53_);
+        gAccessPointListPage_ov031_02290c8c.scrollY_2_ = FastIntDivide(gAccessPointListPage_ov031_02290c8c.pWork_4_->maxScrollY_40_ * func_ov031_022351d0(), gAccessPointListPage_ov031_02290c8c.pWork_4_->maxThumbOffset_53_);
         PlayWifiSetupSoundEffect_ov031_02236878(0x13);
         DrawAccessPointList_ov031_0222c3b4();
         int var0 = FastIntModulus(gAccessPointListPage_ov031_02290c8c.scrollY_2_, 0x1c);
@@ -59,10 +59,10 @@ extern "C" ARM void func_ov031_0222bdac() {
             return;
         }
         if (var0 < 0xe) {
-            gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c71c, 0, 0x78);
+            gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c71c, 0, 0x78);
             return;
         } else {
-            gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c7d8, 0, 0x78);
+            gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c7d8, 0, 0x78);
         }
         return;
     }
@@ -73,17 +73,17 @@ extern "C" ARM void func_ov031_0222bdac() {
             gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_58_ = 1;
         } else {
             PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-            gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c71c, 0, 0x78);
+            gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c71c, 0, 0x78);
         }
         return;
     case 6:
-        if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_51_ <= 4 || gAccessPointListPage_ov031_02290c8c.scrollY_2_ == gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_40_) {
+        if (gAccessPointListPage_ov031_02290c8c.pWork_4_->accessPointCount_51_ <= 4 || gAccessPointListPage_ov031_02290c8c.scrollY_2_ == gAccessPointListPage_ov031_02290c8c.pWork_4_->maxScrollY_40_) {
             if (gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_58_) return;
             PlayWifiSetupSoundEffect_ov031_02236878(9);
             gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_58_ = 1;
         } else {
             PlayWifiSetupSoundEffect_ov031_02236878(0x13);
-            gAccessPointListPage_ov031_02290c8c.pWork_4_->unknown_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c7d8, 0, 0x78);
+            gAccessPointListPage_ov031_02290c8c.pWork_4_->pRowScrollTask_38_ = AddTask_ov031_0223e218(0, (void*)func_ov031_0222c7d8, 0, 0x78);
         }
         return;
     case 5:

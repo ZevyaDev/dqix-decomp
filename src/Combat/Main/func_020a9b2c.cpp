@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
 extern "C" void* GetZone3D_02012fe4();
-extern "C" void VectorizedInvertedMemcpy(void* dst, const void* src, unsigned int size);
+extern "C" void VectorizedInvertedMemcpy(void* arg0, const void* arg1, unsigned int arg2);
 
 struct Struct_020a9b2c {
     unsigned char unknown_0_[0xd98];
-    unsigned int unknown_d98_;
-    unsigned int unknown_d9c_;
+    unsigned int occupiedSlotCount_d98_;
+    unsigned int guestTotal_d9c_;
     unsigned int unknown_da0_;
-    unsigned short unknown_da4_;
+    unsigned short questersRestLevel_da4_;
     unsigned char unknown_da6_;
 };
 
@@ -24,9 +24,9 @@ struct Struct_020a9b2c_3 {
 
 struct Struct_020a9b2c_4 {
     unsigned char unknown_0_[0xb34];
-    unsigned int unknown_b34_;
-    unsigned int unknown_b38_;
-    unsigned int unknown_b3c_;
+    unsigned int guestTotal_b34_;
+    unsigned int occupiedSlotCount_b38_;
+    unsigned int questersRestLevel_b3c_;
     unsigned char unknown_b40_[0x4];
     unsigned int unknown_b44_;
     unsigned char unknown_b48_[0x19];
@@ -54,10 +54,10 @@ extern "C" ARM int func_020a9b2c(Struct_020a9b2c_3* arg0) {
     Struct_020a9b2c* var1 = &var0->unknown_c00_;
     Struct_020a9b2c_6* var2 = static_cast<Struct_020a9b2c_6*>(GetZone3D_02012fe4());
     Struct_020a9b2c_5* var3 = &var2->unknown_840_;
-    var3->unknown_1000_.unknown_b38_ = var1->unknown_d98_;
-    var3->unknown_1000_.unknown_b34_ = var1->unknown_d9c_;
+    var3->unknown_1000_.occupiedSlotCount_b38_ = var1->occupiedSlotCount_d98_;
+    var3->unknown_1000_.guestTotal_b34_ = var1->guestTotal_d9c_;
     var3->unknown_1000_.unknown_b44_ = var1->unknown_da0_;
-    var3->unknown_1000_.unknown_b3c_ = var1->unknown_da4_ & 0xff;
+    var3->unknown_1000_.questersRestLevel_b3c_ = var1->questersRestLevel_da4_ & 0xff;
     var3->unknown_1000_.unknown_b61_ = var1->unknown_da6_ != 0;
     VectorizedInvertedMemcpy(arg0, var3, 0x1b30);
     return 1;

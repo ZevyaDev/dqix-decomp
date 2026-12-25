@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
 struct Struct_020b16d8_2 {
-    unsigned char* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    unsigned char unknown_c_;
+    unsigned char* pCharacterData_0_;
+    int widthInTiles_4_;
+    int heightInTiles_8_;
+    unsigned char bitsPerPixel_c_;
     unsigned char unknown_d_[3];
-    unsigned int unknown_10_;
+    unsigned int fittingOBJSizeShifts_10_;
 };
 
 struct Struct_020b10b4 {
@@ -68,7 +68,7 @@ extern "C" unsigned int func_020b10b4(unsigned int arg0, unsigned int arg1, unsi
 extern "C" void func_020b1300(struct Struct_020b16d8_6* arg0);
 
 static inline int inline_020b1540(const struct Struct_020b16d8_2* arg0) {
-    return 8 * 8 * arg0->unknown_c_ / 8;
+    return 8 * 8 * arg0->bitsPerPixel_c_ / 8;
 }
 
 static inline unsigned char inline_020b16d8(const struct Struct_020b16d8_3* arg0) {
@@ -102,8 +102,8 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
         int var11;
         int var12;
 
-        unsigned int var13 = (unsigned int)arg0->unknown_4_;
-        unsigned int var14 = (unsigned int)arg0->unknown_8_;
+        unsigned int var13 = (unsigned int)arg0->widthInTiles_4_;
+        unsigned int var14 = (unsigned int)arg0->heightInTiles_8_;
 
         unsigned int var15;
         unsigned int var16;
@@ -152,7 +152,7 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
 
     {
         struct Struct_020b16d8_6 var19;
-        unsigned char* const var20 = arg0->unknown_0_;
+        unsigned char* const var20 = arg0->pCharacterData_0_;
         union Struct_020b16d8 var21;
 
         var19.pGlyphBits_4_ = arg5->unknown_4_;
@@ -160,14 +160,14 @@ extern "C" ARM void func_020b16d8(const struct Struct_020b16d8_2* arg0, const st
         var19.glyphHeight_14_ = var9;
         var19.colorOffset_24_ = (unsigned int)(arg4 - 1);
         var19.glyphBitsPerPixel_1c_ = inline_020b16d8_3(arg1);
-        var19.destinationBitsPerPixel_20_ = arg0->unknown_c_;
+        var19.destinationBitsPerPixel_20_ = arg0->bitsPerPixel_c_;
         var19.bitsPerGlyphRow_18_ = inline_020b16d8_2(arg1) * var19.glyphBitsPerPixel_1c_;
 
-        var21.unknown_0_ = arg0->unknown_10_;
+        var21.unknown_0_ = arg0->fittingOBJSizeShifts_10_;
 
         {
-            const unsigned int var22 = (unsigned int)arg0->unknown_4_;
-            const unsigned int var23 = (unsigned int)arg0->unknown_8_;
+            const unsigned int var22 = (unsigned int)arg0->widthInTiles_4_;
+            const unsigned int var23 = (unsigned int)arg0->heightInTiles_8_;
             const unsigned int var24 = var21.unknown1_0_.unknown_0_0_;
             const unsigned int var25 = var21.unknown1_0_.unknown_1_0_;
 

@@ -13,9 +13,9 @@ struct Struct_020d5254 {
 };
 
 struct Struct_020d5254_2 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    int unknown_4_;
+    unsigned short command_0_;
+    unsigned short channel_2_;
+    int pResultBuffer_4_;
     unsigned short unknown_8_;
     unsigned char unknown_a_, unknown_b_, unknown_c_, unknown_d_, unknown_e_, unknown_f_;
 };
@@ -38,9 +38,9 @@ extern "C" ARM int func_020d5254(int arg0, struct Struct_020d5254* arg1) {
     }
     SetWirelessCommandCallback_020d404c(0xa, arg0);
     struct Struct_020d5254_2 var1;
-    var1.unknown_0_ = 0xa;
-    var1.unknown_2_ = arg1->unknown_4_;
-    var1.unknown_4_ = arg1->unknown_0_;
+    var1.command_0_ = 0xa;
+    var1.channel_2_ = arg1->unknown_4_;
+    var1.pResultBuffer_4_ = arg1->unknown_0_;
     var1.unknown_8_ = arg1->unknown_6_;
     var1.unknown_a_ = arg1->unknown_8_;
     var1.unknown_b_ = arg1->unknown_9_;

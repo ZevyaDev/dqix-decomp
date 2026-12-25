@@ -3,9 +3,9 @@
 #include "World/Object3D.h"
 
 struct Struct_02032fb8 {
-    unsigned short unknown_0_;
+    unsigned short packedBattleZone_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short packedEncounterGroup_4_;
     unsigned short unknown_6_;
 };
 

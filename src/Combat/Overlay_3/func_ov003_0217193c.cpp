@@ -38,11 +38,11 @@ struct Struct_ov003_0217193c_4 {
 
 struct Struct_ov003_0217193c_5 {
     char unknown_0_[0x50];
-    Struct_ov003_0217193c_2 unknown_50_;
-    unsigned char unknown_64_;
+    Struct_ov003_0217193c_2 playerName_50_;
+    unsigned char playerNameLength_64_;
     Struct_ov003_0217193c_4 unknown_65_;
     unsigned short unknown_66_;
-    Struct_ov003_0217193c_3 unknown_68_;
+    Struct_ov003_0217193c_3 playerId_68_;
     char unknown_6e_[2];
     int unknown_70_;
 };
@@ -89,18 +89,18 @@ extern "C" ARM void func_ov003_0217193c(struct Struct_ov003_0217193c* arg0) {
         var5 = 0;
         for (var6 = 0; var6 < var4; var6++) {
             var0 = (Struct_ov003_0217193c_5*)GetFoundHost_0202bad4((struct LocalWireless_0202bad4_2*)var2, var6);
-            if (func_ov003_02171d78(arg0, var0->unknown_68_.unknown_0_) == 0 && var0->unknown_65_.unknown_0_3_) {
+            if (func_ov003_02171d78(arg0, var0->playerId_68_.unknown_0_) == 0 && var0->unknown_65_.unknown_0_3_) {
 #if !defined(jpn)
                 if (var5 > 0 && arg0->unknown_1b1_.unknown_0_6_ != var0->unknown_65_.unknown_0_6_) break;
 #endif
                 func_0202b840((int*)var2, var6);
                 arg0->protagonistObjectIndex_199_ = 0;
 #if !defined(jpn)
-                arg0->unknown_19c_ = var0->unknown_50_;
-                arg0->unknown_1b0_ = var0->unknown_64_;
+                arg0->unknown_19c_ = var0->playerName_50_;
+                arg0->unknown_1b0_ = var0->playerNameLength_64_;
                 arg0->unknown_1b1_ = var0->unknown_65_;
                 arg0->unknown_1b2_ = var0->unknown_66_;
-                arg0->unknown_1b4_ = var0->unknown_68_;
+                arg0->unknown_1b4_ = var0->playerId_68_;
                 arg0->unknown_1bc_ = var0->unknown_70_;
 #endif
                 arg0->state_0_ = 6;

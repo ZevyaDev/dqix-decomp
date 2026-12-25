@@ -24,13 +24,13 @@ enum { Enum_0203ca24_m1 = -1 };
 
 struct Struct_0203ca24_3 {
     char unknown_0_[0x4];
-    int unknown_4_;
+    int positionX_4_;
     char unknown_8_[0x5c - 0x8];
-    int unknown_5c_;
+    int flags_5c_;
     char unknown_60_[0x94 - 0x60];
     unsigned char unknown_94_;
     char unknown_95_[0x98 - 0x95];
-    int unknown_98_;
+    int leaderPositionX_98_;
 };
 
 // USA: func_0203ca24
@@ -58,7 +58,7 @@ extern "C" ARM void func_0203ca24(struct Struct_0203ca24_3* arg0, void* arg1) {
     }
 
 pathB:
-    if (arg0->unknown_98_ > arg0->unknown_4_) {
+    if (arg0->leaderPositionX_98_ > arg0->positionX_4_) {
         memcpy(var0, gTalkDownRightAnimationName_020efd54, 11);
     } else {
         memcpy(var0, gTalkDownLeftAnimationName_020efd60, 11);
@@ -86,7 +86,7 @@ path2:
     data_020efc18 = 2;
 
 tail:
-    if (arg0->unknown_5c_ & 0x20) {
+    if (arg0->flags_5c_ & 0x20) {
         memcpy((char*)var0 + 11, gReturnAnimationSuffix_020efd84, 7);
         var0[19] = 0;
         arg0->unknown_94_--;

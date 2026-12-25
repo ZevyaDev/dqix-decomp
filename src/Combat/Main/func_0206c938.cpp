@@ -28,13 +28,13 @@ struct Struct_0206c938_2 {
 
 struct Struct_0206c938 {
     unsigned char unknown_0_[0x1f];
-    unsigned char unknown_1f_;
+    unsigned char movementType_1f_;
     unsigned char unknown_20_[0x34 - 0x20];
-    struct Struct_0206c938_2* unknown_34_;
+    struct Struct_0206c938_2* pFirstNode_34_;
     unsigned char unknown_38_[0x44 - 0x38];
-    unsigned short unknown_44_;
+    unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x70 - 0x46];
-    struct Struct_0206c938* unknown_70_;
+    struct Struct_0206c938* pNextForNPC_70_;
 };
 
 // USA: func_0206c938
@@ -57,13 +57,13 @@ extern "C" ARM int func_0206c938(void* arg0, int arg1) {
         return 0;
     }
     while (var0 != 0) {
-        if (var0->unknown_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) break;
-        var0 = var0->unknown_70_;
+        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) break;
+        var0 = var0->pNextForNPC_70_;
     }
     if (var0 == 0) {
         return 0;
     }
-    var0->unknown_1f_ = 10;
+    var0->movementType_1f_ = 10;
     var1 = (arg1 - 1) / 3;
     var2 = 0;
     for (var3 = 0; var3 < var1; var3++) {
@@ -74,13 +74,13 @@ extern "C" ARM int func_0206c938(void* arg0, int arg1) {
         arg0 = (void*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)arg0))->ToVec3fix((Vector3i*)var4->unknown_0_);
         var4->unknown_c_ = 0;
         if (var2 == 0) {
-            var0->unknown_34_ = var4;
+            var0->pFirstNode_34_ = var4;
         } else {
             var2->unknown_10_ = var4;
         }
         var2 = var4;
     }
-    var2->unknown_10_ = var0->unknown_34_;
+    var2->unknown_10_ = var0->pFirstNode_34_;
     var2->unknown_c_ = 1;
     return 1;
 }

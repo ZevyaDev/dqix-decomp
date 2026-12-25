@@ -23,8 +23,8 @@ extern "C" void StartJoinedBattle_0207dcf0(int battleId);
 
 struct Struct_ov017_021c5f54 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short battleId_4_;
+    unsigned short battleZoneId_6_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
     unsigned char unknown_a_;
@@ -37,15 +37,15 @@ extern "C" ARM void func_ov017_021c5f54(int arg0, Struct_ov017_021c5f54* arg1, i
         return;
     var0 = (BattleJoinRecord_0207d7f4*)GetBattleJoinTable_0207d78c();
     if (arg1->unknown_9_ == 0 && arg1->unknown_a_ == 0
-        && FindFieldMonsterById_ov017_021a278c(arg3, arg1->unknown_4_) == NULL
-        && FindBattleJoinRecord_0207d9bc(var0, arg1->unknown_4_) == NULL) {
-        ((void(*)(int, unsigned short))func_ov017_021c5e28)(arg0, arg1->unknown_4_);
+        && FindFieldMonsterById_ov017_021a278c(arg3, arg1->battleId_4_) == NULL
+        && FindBattleJoinRecord_0207d9bc(var0, arg1->battleId_4_) == NULL) {
+        ((void(*)(int, unsigned short))func_ov017_021c5e28)(arg0, arg1->battleId_4_);
         return;
     }
-    if (IsBattleJoinRecordComplete_0207d978(var0, arg1->unknown_4_))
+    if (IsBattleJoinRecordComplete_0207d978(var0, arg1->battleId_4_))
         return;
-    if (func_0207da30((unsigned char*)var0, arg1->unknown_4_, arg0))
+    if (func_0207da30((unsigned char*)var0, arg1->battleId_4_, arg0))
         return;
-    SetBattleJoinDecision_0207d7f4(var0, arg1->unknown_4_, arg0, arg1->unknown_8_, -1, arg1->unknown_6_, 0);
-    StartJoinedBattle_0207dcf0(arg1->unknown_4_);
+    SetBattleJoinDecision_0207d7f4(var0, arg1->battleId_4_, arg0, arg1->unknown_8_, -1, arg1->battleZoneId_6_, 0);
+    StartJoinedBattle_0207dcf0(arg1->battleId_4_);
 }
