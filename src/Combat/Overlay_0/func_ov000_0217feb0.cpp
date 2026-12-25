@@ -2,7 +2,7 @@
 
 struct Struct_ov000_0217feb0_2 {
     char unknown_0_[0x4c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0xc7 - 0x50];
 #else
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov000_0217feb0(struct Struct_ov000_0217feb0* arg0, unsi
     } else {
         for (int var2 = 0; var2 < 4; var2++) {
             struct Struct_ov000_0217feb0_2* var3 = inline_ov000_0217feb0(arg0, var2);
-            if (arg2 == var3->unknown_4c_) {
+            if (arg2 == var3->memberIndex_4c_) {
                 var3->unknown_87_ = arg1;
                 return;
             }

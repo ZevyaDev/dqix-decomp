@@ -5,8 +5,8 @@ extern "C" void* GetMenuCallbacks_ov011_02184a30(void* menu, unsigned int* outCa
 
 struct Struct_ov004_021632bc {
     char unknown_0_[0x1868];
-    void* unknown_1868_;
-    void* unknown_186c_;
+    void* pRotateLeftCallback_1868_;
+    void* pRotateRightCallback_186c_;
 };
 
 // USA: func_ov004_021632bc
@@ -15,7 +15,7 @@ extern "C" ARM int func_ov004_021632bc(void* arg0) {
     if (var0 == NULL) return 0;
     unsigned int var1 = 0;
     char* var2 = (char*)GetMenuCallbacks_ov011_02184a30(arg0, &var1);
-    var0->unknown_1868_ = var2 + 0x2c;
-    var0->unknown_186c_ = var2 + 0x30;
+    var0->pRotateLeftCallback_1868_ = var2 + 0x2c;
+    var0->pRotateRightCallback_186c_ = var2 + 0x30;
     return 0;
 }

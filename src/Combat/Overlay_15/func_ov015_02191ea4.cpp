@@ -10,8 +10,8 @@ extern "C" void PushViewerMenuPage_ov015_021931b4(struct Struct_ov015_02190d7c* 
 extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 
 struct Struct_ov015_02191ea4 {
-    int unknown_0_;
-    struct Struct_ov015_02191ea4* unknown_4_;
+    int pModel_0_;
+    struct Struct_ov015_02191ea4* pNext_4_;
 };
 
 struct Struct_ov015_02191ea4_2 {
@@ -32,14 +32,14 @@ extern "C" ARM void func_ov015_02191ea4(struct Struct_ov015_02191ea4_2* arg0, in
     }
 
     for (var0 = 0; var0 < arg1; var0++) {
-        var1 = var1->unknown_4_;
+        var1 = var1->pNext_4_;
     }
 
     if (var1 == 0) {
         return;
     }
 
-    arg0->pSelectedModel_34_ = var1->unknown_0_;
+    arg0->pSelectedModel_34_ = var1->pModel_0_;
     PushViewerMenuPage_ov015_021931b4((struct Struct_ov015_02190d7c*)arg0, arg0->unknown_1a4_);
     arg0->unknown_1a4_ = 0x25;
     BuildViewerMenu_ov015_02192700(arg0, 0);

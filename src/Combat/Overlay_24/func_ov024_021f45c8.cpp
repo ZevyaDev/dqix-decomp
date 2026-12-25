@@ -10,11 +10,11 @@ extern "C" void* FindEnemyModel_ov000_02162d88(void* battleScene, int monsterId)
 
 struct Struct_ov024_021f45c8 {
 	unsigned char unknown_0_;
-	unsigned char unknown_1_0_ : 4;
+	unsigned char aliveEnemyCount_1_0_ : 4;
 	unsigned char enemyGroupCount_1_4_ : 2;
 	unsigned char unknown_1_6_ : 2;
 	char unknown_2_[2];
-	unsigned short unknown_4_;
+	unsigned short monsterId_4_;
 	char unknown_6_[8];
 	unsigned char unknown_e_0_ : 4;
 	unsigned char unknown_e_4_ : 4;
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov024_021f45c8(struct Struct_ov024_021f45c8_2* arg0, int
 				int var6 = 0;
 				int var7;
 				for (var7 = 0; var7 < var4->enemyGroupCount_1_4_; var7++) {
-					if (var4[var7].unknown_4_ == var5.unknown_0_[var3]) {
+					if (var4[var7].monsterId_4_ == var5.unknown_0_[var3]) {
 						var6 = 1;
 						break;
 					}
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov024_021f45c8(struct Struct_ov024_021f45c8_2* arg0, int
 	}
 	int var8 = 5;
 	if (var0->obj3D_.unknown_2_ == 0x10a) var8 = 8;
-	if (var8 <= var4->unknown_1_0_) return 0;
+	if (var8 <= var4->aliveEnemyCount_1_0_) return 0;
 	*arg3 = 1;
 	*arg4 = arg1;
 	return 1;

@@ -14,14 +14,14 @@ struct Struct_ov004_02164c18 {
     char unknown_ad4_[Enum_ov004_02164c18_6388 - 99 * 0x1c];
     unsigned char mapCount_18f4_;
     char unknown_18f5_;
-    short unknown_18f6_;
-    short unknown_18f8_;
+    short page_18f6_;
+    short pageCount_18f8_;
 };
 
 struct Struct_ov004_02164c18_2 {
     char unknown_0_[0x5c];
-    short unknown_5c_;
-    short unknown_5e_;
+    short page_5c_;
+    short pageCount_5e_;
 };
 
 extern "C" void GetZone3D_02012fe4(GameState* arg0);
@@ -65,12 +65,12 @@ extern "C" ARM int func_ov004_02164c18(void* arg0) {
         if (func_ov023_021f6f10(var3) != 7) {
             return 0;
         }
-        gTreasureMapScreen_ov004_02171010->unknown_18f6_ = (var0 - 1) / 8;
+        gTreasureMapScreen_ov004_02171010->page_18f6_ = (var0 - 1) / 8;
         short var4 = (var0 - 1) % 8;
-        short var5 = gTreasureMapScreen_ov004_02171010->unknown_18f8_;
-        short var6 = gTreasureMapScreen_ov004_02171010->unknown_18f6_;
-        var3->unknown_5c_ = var6;
-        var3->unknown_5e_ = var5;
+        short var5 = gTreasureMapScreen_ov004_02171010->pageCount_18f8_;
+        short var6 = gTreasureMapScreen_ov004_02171010->page_18f6_;
+        var3->page_5c_ = var6;
+        var3->pageCount_5e_ = var5;
         SetMenuGridCursorRow_ov023_021f9ba8(var3, var4);
     }
 

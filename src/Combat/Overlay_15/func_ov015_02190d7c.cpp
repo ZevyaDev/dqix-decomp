@@ -23,8 +23,8 @@ struct Struct_ov015_0218f1c4;
 extern "C" ARM void UpdateViewerModel_ov015_0218f1c4(struct Struct_ov015_0218f1c4* viewerModel);
 
 struct Struct_ov015_02190d7c_3 {
-    int unknown_0_;
-    struct Struct_ov015_02190d7c_3* unknown_4_;
+    int pModel_0_;
+    struct Struct_ov015_02190d7c_3* pNext_4_;
 };
 
 struct Struct_ov015_02190d7c_4 {
@@ -52,8 +52,8 @@ extern "C" ARM void func_ov015_02190d7c(struct Struct_ov015_02190d7c_4* arg0) {
 
     struct Struct_ov015_02190d7c_3* var2 = arg0->unknown_2c_;
     while (var2 != 0) {
-        UpdateViewerModel_ov015_0218f1c4((struct Struct_ov015_0218f1c4*)var2->unknown_0_);
-        var2 = var2->unknown_4_;
+        UpdateViewerModel_ov015_0218f1c4((struct Struct_ov015_0218f1c4*)var2->pModel_0_);
+        var2 = var2->pNext_4_;
     }
 
     if (!g_keyManager.TestKeysPressed(4)) {

@@ -9,7 +9,7 @@ struct ScriptValue_ov011_02184c30 {
 
 struct Struct_ov011_02184de4 {
     ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
+    ScriptValue_ov011_02184c30 heapId_8_;
 };
 
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov011_02184de4(struct Struct_ov011_02184de4* arg0) {
 
     int var2 = func_ov011_02184c30(&arg0->unknown_0_);
     void* var3;
-    int var4 = func_ov011_02184c30(&arg0->unknown_8_);
+    int var4 = func_ov011_02184c30(&arg0->heapId_8_);
 
     void* var5 = FindHeapById_ov011_021842c8((unsigned char*)var1, var4);
     if (var5 != 0) return 0;

@@ -5,10 +5,10 @@ struct Struct_ov000_02176134;
 
 struct Struct_ov025_021e9edc_5 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
-    unsigned short unknown_22_;
+    unsigned short combatantIndex_20_;
+    unsigned short currHP_22_;
     char unknown_24_[0xc];
-    Struct_ov025_021e9edc_5* unknown_30_;
+    Struct_ov025_021e9edc_5* pNext_30_;
 };
 
 struct Struct_ov025_021e9edc {
@@ -51,16 +51,16 @@ extern "C" ARM void func_ov025_021e9edc(void* arg0) {
     }
     GameState* var2 = GameState::GetInstance();
     char* var3 = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
-    for (Struct_ov025_021e9edc_5* var4 = var1->unknown_10_; var4 != 0; var4 = var4->unknown_30_) {
-        int var5 = var4->unknown_20_;
-        unsigned short var6 = var4->unknown_22_;
+    for (Struct_ov025_021e9edc_5* var4 = var1->unknown_10_; var4 != 0; var4 = var4->pNext_30_) {
+        int var5 = var4->combatantIndex_20_;
+        unsigned short var6 = var4->currHP_22_;
         Struct_ov025_021e9edc_2* var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
         Struct_ov025_021e9edc_4* var8 = (Struct_ov025_021e9edc_4*)var2->GetCombatantByIndex(var5);
         if (var8 == 0) {
             continue;
         }
         if (inline_ov000_02169850(var5)) {
-            var6 = var4->unknown_22_;
+            var6 = var4->currHP_22_;
             var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
             var8 = (Struct_ov025_021e9edc_4*)var2->GetCombatantByIndex(var5);
         }

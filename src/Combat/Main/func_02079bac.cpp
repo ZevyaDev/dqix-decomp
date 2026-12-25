@@ -4,7 +4,7 @@
 #include "Resource/ActionDataTables.h"
 
 struct Struct_02079bac_3 {
-    unsigned int unknown_0_0_ : 12;
+    unsigned int entryCount_0_0_ : 12;
 };
 
 struct Struct_02079bac {

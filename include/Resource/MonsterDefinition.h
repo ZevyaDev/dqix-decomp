@@ -20,7 +20,7 @@ struct Struct_0206ef40 {
 
 struct Struct_0206f01c {
     unsigned int entryCount_0_0_ : 12;
-    unsigned int unknown_1_4_ : 19;
+    unsigned int stringsSize_1_4_ : 19;
     unsigned int isResolved_3_7_ : 1;
 };
 

@@ -32,9 +32,9 @@ struct Struct_ov012_0218a844_2
     char unknown_1344_[LOW_REGION(0x1348, 0x1378) - LOW_REGION(0x131c, 0x1344)];
     const char* pNewline_1378_;
     char unknown_137c_[LOW_REGION(0x1420, 0x13c8) - LOW_REGION(0x134c, 0x137c)];
-    short* unknown_13c8_;
+    short* pAccoladeIds_13c8_;
     char unknown_13cc_[LOW_REGION(0x1448, 0x13f0) - LOW_REGION(0x1424, 0x13cc)];
-    int unknown_13f0_;
+    int cursorIndex_13f0_;
 
     Struct_0201099c_22* inline_ov012_0218a844_2() { return &windowManager_ac_; }
 };
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov012_0218a844(Struct_ov012_0218a844_2* arg0, char* arg
     if (arg1 == 0)
         return;
 
-    int var0 = arg0->unknown_13f0_ & 0xf;
+    int var0 = arg0->cursorIndex_13f0_ & 0xf;
     if (arg2)
         AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
     AppendCursorTag_02041ea4(arg1, var0);
@@ -97,7 +97,7 @@ extern "C" ARM void func_ov012_0218a844(Struct_ov012_0218a844_2* arg0, char* arg
         {
             AppendXPositionTag_02041a28(arg1, LOW_REGION(0x7c, 0x88));
         }
-        AppendMenuEntry_02041b70(arg1, var2 & 0xf, ((StringList*)((Struct_0201099c_3*)arg0->unknown_1344_))->GetString(arg0->unknown_13c8_[var2]));
+        AppendMenuEntry_02041b70(arg1, var2 & 0xf, ((StringList*)((Struct_0201099c_3*)arg0->unknown_1344_))->GetString(arg0->pAccoladeIds_13c8_[var2]));
     }
     if (var5 > 1)
     {

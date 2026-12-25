@@ -15,7 +15,7 @@ extern "C" void BuildViewerMenu_ov015_02192700(void* scene, int textColor);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern AllocatorUnion gMainHeap_02114e20;
 
-struct Struct_ov015_02191af0 { void* unknown_0_; Struct_ov015_02191af0* unknown_4_; };
+struct Struct_ov015_02191af0 { void* pModel_0_; Struct_ov015_02191af0* pNext_4_; };
 
 struct Struct_ov015_02191af0_2 {
     char unknown_0_[0x2c];
@@ -34,18 +34,18 @@ extern "C" ARM void func_ov015_02191af0(Struct_ov015_02191af0_2* arg0, int arg1)
     }
     int var1 = 0;
     Struct_ov015_02191af0* var2 = 0;
-    Struct_ov015_02191af0* var3 = var0->unknown_4_;
+    Struct_ov015_02191af0* var3 = var0->pNext_4_;
     while (var1 < arg1) {
         var2 = var0;
         var0 = var3;
-        var3 = var3->unknown_4_;
+        var3 = var3->pNext_4_;
         var1++;
     }
-    FreeViewerModelBuffers_ov015_0218f0c4(var0->unknown_0_);
-    func_02012da4(&gMainHeap_02114e20, var0->unknown_0_);
+    FreeViewerModelBuffers_ov015_0218f0c4(var0->pModel_0_);
+    func_02012da4(&gMainHeap_02114e20, var0->pModel_0_);
     func_02012da4(&gMainHeap_02114e20, var0);
     if (var2 != 0) {
-        var2->unknown_4_ = var3;
+        var2->pNext_4_ = var3;
     } else {
         arg0->pFirstModelNode_2c_ = var3;
     }
