@@ -33,15 +33,15 @@ struct Struct_ov003_02169594 {
 
 struct Struct_ov003_02169594_2 {
     char unknown_0_[Enum_ov003_02169594_232];
-    struct Struct_ov003_02169594 unknown_e8_[2];
+    struct Struct_ov003_02169594 menuCursors_e8_[2];
     char unknown_188_[Enum_ov003_02169594_404 - Enum_ov003_02169594_392];
-    unsigned char unknown_194_;
+    unsigned char cursorWindowId_194_;
     char unknown_195_[Enum_ov003_02169594_1261 - Enum_ov003_02169594_405];
-    signed char unknown_4ed_;
-    signed char unknown_4ee_;
+    signed char menuCursorIndex_4ed_;
+    signed char digitCursorIndex_4ee_;
 };
 
-static inline struct Struct_ov003_02169594* inline_ov003_02169594(struct Struct_ov003_02169594_2* arg0, int arg1) { return &arg0->unknown_e8_[arg1]; }
+static inline struct Struct_ov003_02169594* inline_ov003_02169594(struct Struct_ov003_02169594_2* arg0, int arg1) { return &arg0->menuCursors_e8_[arg1]; }
 
 // USA: func_ov003_02169594
 extern "C" ARM void func_ov003_02169594(struct Struct_ov003_02169594_2* arg0) {
@@ -51,16 +51,16 @@ extern "C" ARM void func_ov003_02169594(struct Struct_ov003_02169594_2* arg0) {
     int var3;
     int var4;
 
-    switch (arg0->unknown_194_) {
+    switch (arg0->cursorWindowId_194_) {
     case 1:
         var0 = 1;
         var1 = 3;
         var2 = 3;
         var3 = 1;
-        var4 = arg0->unknown_4ed_;
+        var4 = arg0->menuCursorIndex_4ed_;
         break;
     case 2:
-        var4 = arg0->unknown_4ee_;
+        var4 = arg0->digitCursorIndex_4ee_;
         var0 = 4;
         var1 = 1;
         var2 = 4;

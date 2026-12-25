@@ -9,7 +9,7 @@ struct Struct_ov023_021f5448_2 {
     unsigned int unknown_0_0_ : 12;
     unsigned int unknown_1_4_ : 19;
     unsigned int unknown_3_7_ : 1;
-    void* unknown_4_;
+    void* pEntries_4_;
     void* unknown_8_;
 };
 
@@ -26,9 +26,9 @@ extern "C" ARM int func_ov023_021f5448(struct Struct_ov023_021f5448_2* arg0, Saf
         unsigned int var1 = arg0->unknown_1_4_;
 
         if (var0 != 0) {
-            arg0->unknown_4_ = arg1->Allocate(var0);
+            arg0->pEntries_4_ = arg1->Allocate(var0);
         } else {
-            arg0->unknown_4_ = 0;
+            arg0->pEntries_4_ = 0;
         }
         if (var1 != 0) {
             arg0->unknown_8_ = arg1->Allocate(var1);
@@ -36,8 +36,8 @@ extern "C" ARM int func_ov023_021f5448(struct Struct_ov023_021f5448_2* arg0, Saf
             arg0->unknown_8_ = 0;
         }
 
-        if (arg0->unknown_4_ != 0) {
-            memcpy(arg0->unknown_4_, (char*)arg2 + 4, var0);
+        if (arg0->pEntries_4_ != 0) {
+            memcpy(arg0->pEntries_4_, (char*)arg2 + 4, var0);
         }
         if (arg0->unknown_8_ != 0) {
             unsigned int var2 = func_ov023_021f5524((struct Struct_ov023_021f5448*)arg0) + 4;

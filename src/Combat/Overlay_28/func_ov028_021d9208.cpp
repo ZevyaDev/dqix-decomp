@@ -26,10 +26,10 @@ struct Struct_ov028_021d9208 {
 };
 
 struct Struct_ov028_021d9208_2 {
-    short unknown_0_;
-    short unknown_2_;
+    short rowNumber_0_;
+    short lineHeight_2_;
     Struct_ov028_021d9208 unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int pText_8_;
 };
 
 struct Struct_ov028_021d9208_3;
@@ -89,17 +89,17 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
 
 #if defined(jpn)
         unsigned int var19 = (*(int*)(arg0 + 0x60) >> 12) + 0xc0;
-        short var20 = var18->unknown_2_;
+        short var20 = var18->lineHeight_2_;
         unsigned int var21 = var20 + ((int)*(int*)(arg0 + 0x64) >> 12);
         if (var19 < var21) {
             goto fail;
         }
         *(int*)(arg0 + 0x64) += (var20 << 12);
 #else
-        short var22 = var18->unknown_0_;
+        short var22 = var18->rowNumber_0_;
         if (var3 != var22) {
             unsigned int var23 = (*(int*)(arg0 + 0x60) >> 12) + 0xc0;
-            short var24 = var18->unknown_2_;
+            short var24 = var18->lineHeight_2_;
             unsigned int var25 = var24 + (*(int*)(arg0 + 0x64) >> 12);
             if (var23 < var25) {
                 goto fail;
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
         var5 = 0;
         if (var18->unknown_4_.unknown_0_4_ != 0) {
             var4 = (unsigned char)var18->unknown_4_.unknown_0_0_;
-            char* var26 = (char*)var18->unknown_8_;
+            char* var26 = (char*)var18->pText_8_;
             if (var26 != NULL) {
                 InitTextWindow_0204c684(var9);
                 char* var27 = var26;
@@ -149,7 +149,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
         }
         var6 = 0;
         if (var18->unknown_4_.unknown1_0_4_ != 0) {
-            int var29 = func_020420e8((void*)var18->unknown_8_, var7);
+            int var29 = func_020420e8((void*)var18->pText_8_, var7);
             var6 = 0x88;
             switch (var18->unknown_4_.unknown1_0_4_) {
                 case 1:
@@ -169,16 +169,16 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
         *(short*)((char*)var15 + 0xb6) = var30 + 1;
 
 #if defined(jpn)
-        func_0204f41c(var15, var5, var8, (void*)var18->unknown_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var12, &var11);
+        func_0204f41c(var15, var5, var8, (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var12, &var11);
 #else
-        func_0204f41c(var15, var6, var8, (void*)var18->unknown_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var14, &var13, var7);
+        func_0204f41c(var15, var6, var8, (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var14, &var13, var7);
 #endif
 
         if ((unsigned int)var8 + var18->unknown_4_.unknown_0_0_ > 0x100) {
 #if defined(jpn)
-            func_0204f41c(var15, var5, (short)(var8 - 0x100), (void*)var18->unknown_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var12, &var11);
+            func_0204f41c(var15, var5, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var12, &var11);
 #else
-            func_0204f41c(var15, var6, (short)(var8 - 0x100), (void*)var18->unknown_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var14, &var13, var7);
+            func_0204f41c(var15, var6, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.unknown_0_0_, var18->unknown_4_.unknown_0_7_, &var14, &var13, var7);
 #endif
         }
 
@@ -187,7 +187,7 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
 #if defined(jpn)
 
 #else
-        var3 = var18->unknown_0_;
+        var3 = var18->rowNumber_0_;
 #endif
     }
 fail:

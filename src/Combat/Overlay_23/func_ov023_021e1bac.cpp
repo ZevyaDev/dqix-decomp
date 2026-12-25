@@ -2,12 +2,12 @@
 
 struct Struct_ov023_021e1bac_2 {
     char unknown_0_[0xa];
-    unsigned short unknown_a_;
+    unsigned short typeSortIndex_a_;
     char unknown_c_[0xe - 0xc];
     unsigned char unknown_e_0_ : 1;
     unsigned char unknown_e_1_ : 1;
-    unsigned char unknown_e_2_ : 6;
-    unsigned char unknown_f_;
+    unsigned char category_e_2_ : 6;
+    unsigned char subcategory_f_;
 };
 
 struct Struct_ov023_021e1bac {
@@ -26,19 +26,19 @@ extern "C" ARM void* func_ov023_021e1bac(Struct_ov023_021e1bac* arg0, int arg1, 
     for (short var5 = 0; var5 < var4; var5++) {
         var1 = &var3[var5];
         if (var1->unknown_e_0_) continue;
-        if (var0 < var1->unknown_a_) continue;
+        if (var0 < var1->typeSortIndex_a_) continue;
         if (arg1 == 0) {
-            int var6 = (var1->unknown_e_2_ <= 7);
+            int var6 = (var1->category_e_2_ <= 7);
             if (!var6) continue;
         } else if (arg2 >= 0 && arg3 >= 0) {
-            if (var1->unknown_f_ != arg3) continue;
-            if (var1->unknown_e_2_ != arg2) continue;
+            if (var1->subcategory_f_ != arg3) continue;
+            if (var1->category_e_2_ != arg2) continue;
         } else if (arg2 >= 0) {
-            if (var1->unknown_e_2_ != arg2) continue;
+            if (var1->category_e_2_ != arg2) continue;
         } else if (arg3 >= 0) {
-            if (var1->unknown_f_ != arg3) continue;
+            if (var1->subcategory_f_ != arg3) continue;
         }
-        var0 = var1->unknown_a_;
+        var0 = var1->typeSortIndex_a_;
         var2 = var1;
     }
     if (var2 != 0) {

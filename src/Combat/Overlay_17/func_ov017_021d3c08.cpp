@@ -13,10 +13,10 @@ extern "C" void func_ov017_021d3bbc(int arg0, int arg1, int arg2, int arg3);
 
 struct Struct_ov017_021d3c08 {
     unsigned char unknown_0_[4];
-    unsigned char unknown_4_;
-    signed char unknown_5_;
-    unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char messageKind_4_;
+    signed char buyerObjectIndex_5_;
+    unsigned char purchaseCount_6_;
+    unsigned char entryIndex_7_;
 };
 
 struct Struct_ov017_021d3c08_2 {
@@ -35,28 +35,28 @@ struct Struct_ov017_021d3c08_3 {
 // USA: func_ov017_021d3c08
 extern "C" ARM void func_ov017_021d3c08(int arg0, struct Struct_ov017_021d3c08* arg1, int arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
     struct Struct_ov017_021d3c08_2* var0 = (struct Struct_ov017_021d3c08_2*)((char*)arg2 + Enum_ov017_021d3c08_620 + 0x5c00);
-    if (arg1->unknown_4_ == 3 && IsNotLocalWirelessGuest_0202c508(arg4)) {
-        if (arg1->unknown_6_ <= var0[arg1->unknown_7_].unknown_8_0_) {
-            func_ov017_021d3bbc(arg1->unknown_7_, arg1->unknown_6_, 1, arg0);
+    if (arg1->messageKind_4_ == 3 && IsNotLocalWirelessGuest_0202c508(arg4)) {
+        if (arg1->purchaseCount_6_ <= var0[arg1->entryIndex_7_].unknown_8_0_) {
+            func_ov017_021d3bbc(arg1->entryIndex_7_, arg1->purchaseCount_6_, 1, arg0);
             struct Struct_ov017_021d3c08_3* var1 = (struct Struct_ov017_021d3c08_3*)((char*)var0 + 8);
-            var1[arg1->unknown_7_].unknown_0_0_ = var1[arg1->unknown_7_].unknown_0_0_ - arg1->unknown_6_;
+            var1[arg1->entryIndex_7_].unknown_0_0_ = var1[arg1->entryIndex_7_].unknown_0_0_ - arg1->purchaseCount_6_;
             return;
         }
-        func_ov017_021d3bbc(arg1->unknown_7_, arg1->unknown_6_, 2, arg0);
+        func_ov017_021d3bbc(arg1->entryIndex_7_, arg1->purchaseCount_6_, 2, arg0);
         return;
     }
-    if (arg1->unknown_4_ == 1) {
-        if (arg1->unknown_5_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
+    if (arg1->messageKind_4_ == 1) {
+        if (arg1->buyerObjectIndex_5_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
             unsigned short* var2 = (unsigned short*)((char*)var0 + 0x100 + 0xc);
             *var2 = (*var2 & ~0xe000) | 0x2000;
             return;
         }
         struct Struct_ov017_021d3c08_3* var3 = (struct Struct_ov017_021d3c08_3*)((char*)var0 + 8);
-        var3[arg1->unknown_7_].unknown_0_0_ = var3[arg1->unknown_7_].unknown_0_0_ - arg1->unknown_6_;
+        var3[arg1->entryIndex_7_].unknown_0_0_ = var3[arg1->entryIndex_7_].unknown_0_0_ - arg1->purchaseCount_6_;
         return;
     }
-    if (arg1->unknown_4_ == 2) {
-        if (arg1->unknown_5_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
+    if (arg1->messageKind_4_ == 2) {
+        if (arg1->buyerObjectIndex_5_ == GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
             unsigned short* var4 = (unsigned short*)((char*)var0 + 0x100 + 0xc);
             *var4 = (*var4 & ~0xe000) | 0x4000;
         }

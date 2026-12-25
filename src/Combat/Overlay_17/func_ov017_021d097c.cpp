@@ -11,17 +11,17 @@ extern "C" void RequestGuestReloadCheck_ov017_021a01bc(unsigned char* gameResour
 
 struct Struct_ov017_021d097c {
 	unsigned char unknown_0_[4];
-	unsigned char unknown_4_;
-	unsigned char unknown_5_;
-	unsigned short unknown_6_;
-	unsigned short unknown_8_;
+	unsigned char changeType_4_;
+	unsigned char slot_5_;
+	unsigned short index_6_;
+	unsigned short value_8_;
 };
 
 // USA: func_ov017_021d097c
 extern "C" ARM void func_ov017_021d097c(int arg0, Struct_ov017_021d097c* arg1, int arg2, unsigned char* arg3) {
 	void* var0 = func_0205ec34();
-	func_0206e748(var0, arg1->unknown_4_, arg1->unknown_5_, arg1->unknown_6_, arg1->unknown_8_);
-	if (arg1->unknown_4_ == 0 || arg1->unknown_4_ == 2 || arg1->unknown_4_ == 7) {
+	func_0206e748(var0, arg1->changeType_4_, arg1->slot_5_, arg1->index_6_, arg1->value_8_);
+	if (arg1->changeType_4_ == 0 || arg1->changeType_4_ == 2 || arg1->changeType_4_ == 7) {
 		RequestGuestReloadCheck_ov017_021a01bc(arg3);
 	}
 }

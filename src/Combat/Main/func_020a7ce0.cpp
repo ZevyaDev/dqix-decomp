@@ -15,9 +15,9 @@ extern "C" int _s32_div_f(int a, int b);
 
 struct Struct_020a7ce0 {
     char unknown_0_[0x44];
-    Vector3i unknown_44_;
+    Vector3i position_44_;
     char unknown_50_[0x144 - 0x50];
-    Vector3i unknown_144_;
+    Vector3i previousPosition_144_;
     int unknown_150_;
 };
 
@@ -29,8 +29,8 @@ extern "C" ARM void func_020a7ce0(struct Struct_020a7ce0* arg0) {
     void* var3 = *(void**)(var2 + Enum_020a7ce0_1844);
     if (((unsigned char*)var3)[3] != 0) return;
 
-    Vector3i var4 = arg0->unknown_44_;
-    int var5 = Vector3fix_Distance(&var4, &arg0->unknown_144_);
+    Vector3i var4 = arg0->position_44_;
+    int var5 = Vector3fix_Distance(&var4, &arg0->previousPosition_144_);
     arg0->unknown_150_ += var5;
     if (arg0->unknown_150_ >= 0x3000) {
         int var6 = _s32_div_f(arg0->unknown_150_, 0x3000);
@@ -38,7 +38,7 @@ extern "C" ARM void func_020a7ce0(struct Struct_020a7ce0* arg0) {
         *(int*)(var7 + Enum_020a7ce0_1940) -= var6;
         arg0->unknown_150_ -= var6 << 12;
     }
-    arg0->unknown_144_ = var4;
+    arg0->previousPosition_144_ = var4;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

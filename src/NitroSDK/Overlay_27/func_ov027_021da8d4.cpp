@@ -17,9 +17,9 @@ struct Struct_ov027_021da8d4 {
 
 struct Struct_ov027_021da8d4_2 {
 	int unknown_0_;
-	int unknown_4_;
-	int unknown_8_;
-	unsigned char unknown_c_;
+	int size_4_;
+	int filePosition_8_;
+	unsigned char romAreaIndex_c_;
 };
 
 // USA: func_ov027_021da8d4
@@ -42,13 +42,13 @@ extern "C" ARM int func_ov027_021da8d4(Struct_ov027_021da8d4_2 *arg0, Struct_ov0
 	Struct_ov027_021da8d4 *var4 = (Struct_ov027_021da8d4 *)((char *)arg3 + 0xc);
 	Struct_ov027_021da8d4 *var5 = var4 + var0;
 	int var6 = var5->unknown_8_ - var3;
-	arg0->unknown_4_ = var6;
+	arg0->size_4_ = var6;
 	int var7 = *(int *)((char *)gMultibootParent_ov027_021e33ec + 0x1000 + 0x318);
 	if ((unsigned int)var6 > (unsigned int)var7) {
-		arg0->unknown_4_ = var7;
+		arg0->size_4_ = var7;
 	}
-	arg0->unknown_8_ = var3 + arg1->unknown_0_[var0];
+	arg0->filePosition_8_ = var3 + arg1->unknown_0_[var0];
 	arg0->unknown_0_ = var3 + var5->unknown_0_;
-	arg0->unknown_c_ = (unsigned char)var0;
+	arg0->romAreaIndex_c_ = (unsigned char)var0;
 	return 1;
 }
