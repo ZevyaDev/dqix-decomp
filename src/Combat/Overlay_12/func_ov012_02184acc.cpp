@@ -40,7 +40,7 @@ struct Struct_ov012_02184acc_3
 struct Struct_01ff91ac_12
 {
     char unknown_0_[0x5400];
-    Struct_ov012_02184acc_3 unknown_5400_;
+    Struct_ov012_02184acc_3 profile_5400_;
 };
 
 struct Struct_01ff91ac_13
@@ -133,7 +133,7 @@ extern "C" Type_01ff91ac_5 gNullMemberFunctionPointer_020e6d5c;
 
 static inline Struct_ov012_02184acc_3* inline_ov012_02184acc(GameState* arg0)
 {
-    return &((Struct_01ff91ac_13*)arg0)->unknown_29c_.unknown_5400_;
+    return &((Struct_01ff91ac_13*)arg0)->unknown_29c_.profile_5400_;
 }
 
 // USA: UpdateProfileMenu_ov012_02184acc

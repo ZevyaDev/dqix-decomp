@@ -7,7 +7,7 @@ struct Struct_0210cfdc {
 };
 
 struct Struct_020cee68 {
-    struct Struct_0210cfdc* unknown_0_;
+    struct Struct_0210cfdc* pHead_0_;
 };
 
 // USA: func_020cee68
@@ -15,10 +15,10 @@ extern "C" ARM void func_020cee68(struct Struct_020cee68* arg0, struct Struct_02
     struct Struct_0210cfdc* var0;
     struct Struct_0210cfdc* var1;
     if (arg0 == 0) return;
-    var0 = arg0->unknown_0_;
+    var0 = arg0->pHead_0_;
     if (var0 == 0) {
         arg1->unknown_8_ = 0;
-        arg0->unknown_0_ = arg1;
+        arg0->pHead_0_ = arg1;
         return;
     }
     var1 = var0->unknown_8_;

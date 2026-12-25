@@ -31,7 +31,7 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 struct Party_02048150;
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
 struct Struct_0205420c;
-extern "C" void func_0205420c(struct Struct_0205420c* arg0, int arg1, int arg2);
+extern "C" void EndPartyMemberHidingFromMonsters_0205420c(struct Struct_0205420c* partyMember, int arg1, int arg2);
 extern "C" void RefreshCombatantTint_ov017_02191f4c(int gameResources, int combatantIndex);
 extern "C" void RestorePartyMemberPolygonIDs_ov017_02192400(int gameResources, int memberIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -135,7 +135,7 @@ extern "C" ARM int UpdateEventSetupScriptState_ov001_021557e0(struct Struct_ov00
                 continue;
             }
             if (IsInParty_02086ef0((struct Party_02048150*)party, i) != 0) {
-                func_0205420c((struct Struct_0205420c*)partyMemberBase, 1, 0);
+                EndPartyMemberHidingFromMonsters_0205420c((struct Struct_0205420c*)partyMemberBase, 1, 0);
             }
             RefreshCombatantTint_ov017_02191f4c((int)gameResources, i);
             RestorePartyMemberPolygonIDs_ov017_02192400((int)gameResources, i);

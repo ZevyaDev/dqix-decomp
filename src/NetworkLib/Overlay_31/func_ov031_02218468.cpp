@@ -6,9 +6,9 @@ extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSi
 
 struct Struct_ov031_02218468 {
     char* unknown_0_;
-    char* unknown_4_;
+    char* pWritePosition_4_;
     char* unknown_8_;
-    int unknown_c_;
+    int size_c_;
 };
 
 extern char gPostRequestHeaderFormat_ov031_02249e5c[];
@@ -30,8 +30,8 @@ extern "C" ARM int func_ov031_02218468(char* arg0) {
         return 1;
     }
 
-    int var7 = FormatToSizedBuffer_020c7170(var0->unknown_4_, var0->unknown_c_, var2,
+    int var7 = FormatToSizedBuffer_020c7170(var0->pWritePosition_4_, var0->size_c_, var2,
         *(char**)(arg0 + 0x1128), *(char**)(arg0 + 0x1124));
-    var0->unknown_4_ = var0->unknown_4_ + var7;
+    var0->pWritePosition_4_ = var0->pWritePosition_4_ + var7;
     return 0;
 }

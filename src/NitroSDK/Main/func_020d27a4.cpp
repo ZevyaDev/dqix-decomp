@@ -4,7 +4,7 @@ unsigned int DisableIRQInterrupts();
 unsigned int SetIRQInterruptState(int mask);
 
 struct Struct_020d27a4 {
-    struct Struct_020d27a4* unknown_0_;
+    struct Struct_020d27a4* pNext_0_;
 };
 struct Struct_02112780_8 {
     struct Struct_020d27a4* unknown_0_;
@@ -21,7 +21,7 @@ extern "C" ARM int func_020d27a4(void) {
     int var2 = 0;
     if (var1 != NULL) {
         do {
-            var1 = var1->unknown_0_;
+            var1 = var1->pNext_0_;
             var2++;
         } while (var1 != NULL);
     }

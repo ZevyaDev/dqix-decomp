@@ -12,8 +12,8 @@ extern "C" ARM unsigned long long func_ov031_022457e0(int arg0, Struct_ov031_022
 	if (!VerifyWifiAccountRecord_ov031_0221156c(&arg1)) return 0;
 	int var0 = func_ov031_022115d0(&arg1);
 	unsigned char var1[256];
-	struct Struct_ov031_022457e0 { int unknown_0_; unsigned int unknown_4_; } var2;
-	var2.unknown_0_ = var0;
+	struct Struct_ov031_022457e0 { int accountId_0_; unsigned int unknown_4_; } var2;
+	var2.accountId_0_ = var0;
 	var2.unknown_4_ = 0x5944514a;
 	func_020d1b28(var1, 7);
 	unsigned char var3 = func_020d1ca0(var1, (unsigned char*)&var2, 8);

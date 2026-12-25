@@ -11,8 +11,8 @@ extern "C" void LinkPartyFollowers_ov017_021907dc(int gameResources, int leaderI
 
 struct Struct_ov017_021cff0c {
 	unsigned char unknown_0_[4];
-	unsigned char unknown_4_;
-	unsigned char unknown_5_;
+	unsigned char recipientIndex_4_;
+	unsigned char memberIndex_5_;
 };
 
 // USA: func_ov017_021cff0c
@@ -23,13 +23,13 @@ extern "C" ARM void func_ov017_021cff0c(int arg0, Struct_ov017_021cff0c* arg1, G
  enum {Enum_ov017_021cff0c_1744=0x6d0};
 #endif
 	signed char var0 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-	if (arg1->unknown_4_ != var0) {
+	if (arg1->recipientIndex_4_ != var0) {
 		return;
 	}
 	RebuildPartyOrders_ov017_02191234(arg3);
 	unsigned char* var1 = *(unsigned char**)((unsigned char*)arg3 + 0x3000 + Enum_ov017_021cff0c_1744);
-	func_02026394(var1, arg1->unknown_5_);
-	int var2 = arg1->unknown_5_;
+	func_02026394(var1, arg1->memberIndex_5_);
+	int var2 = arg1->memberIndex_5_;
 	GameObject* var3 = GetCompanionByIndex_0200ff58(arg2, var2);
 	if (var3 != NULL) {
 		var2 = GetLeaderObjectIndex_020546a8(var3);

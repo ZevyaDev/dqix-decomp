@@ -14,13 +14,13 @@ struct Struct_ov023_021e0c80 {
     char unknown_0_;
     unsigned char unknown_1_;
     short unknown_2_;
-    char* unknown_4_;
+    char* pText_4_;
 };
 
 struct Struct_ov023_021e0c80_2 {
     short unknown_0_;
-    short unknown_2_;
-    struct Struct_ov023_021e0c80* unknown_4_;
+    short entryCount_2_;
+    struct Struct_ov023_021e0c80* pEntries_4_;
 };
 
 // USA: func_ov023_021e0c80
@@ -46,13 +46,13 @@ extern "C" ARM int func_ov023_021e0c80(void* arg0) {
         int var7;
         short var8;
         struct Struct_ov023_021e0c80* var9;
-        var9 = var6->unknown_4_;
-        var8 = var6->unknown_2_;
+        var9 = var6->pEntries_4_;
+        var8 = var6->entryCount_2_;
         for (var7 = 0; var7 < var8; var7++, var9++) {
-            if (var9->unknown_1_ == 0 || var9->unknown_4_ == 0) continue;
-            signed char var10 = var9->unknown_4_[0];
+            if (var9->unknown_1_ == 0 || var9->pText_4_ == 0) continue;
+            signed char var10 = var9->pText_4_[0];
             if (var10 < 0x30 || var10 > 0x39) continue;
-            short var11 = ParseDecimal_02005a94((signed char*)var9->unknown_4_);
+            short var11 = ParseDecimal_02005a94((signed char*)var9->pText_4_);
             short var12 = var11;
             signed char var13 = 0;
             if (10000 <= var11) {

@@ -13,9 +13,9 @@ extern "C" void DespawnFieldMonster_ov017_021a23b0(void* gameResources, int fiel
 
 struct Struct_ov017_021c5e80 {
 	unsigned char unknown_0_[4];
-	unsigned char unknown_4_;
+	unsigned char protagonistObjectIndex_4_;
 	unsigned char unknown_5_;
-	unsigned short unknown_6_;
+	unsigned short fieldMonsterId_6_;
 };
 
 // USA: func_ov017_021c5e80
@@ -25,10 +25,10 @@ extern "C" ARM void func_ov017_021c5e80(int arg0, Struct_ov017_021c5e80* arg1, i
 #else
  enum {Enum_ov017_021c5e80_1816=0x718};
 #endif
-	unsigned char var0 = arg1->unknown_4_;
+	unsigned char var0 = arg1->protagonistObjectIndex_4_;
 	unsigned short var1;
 	void* var2 = *(void**)(arg3 + 0x3000 + Enum_ov017_021c5e80_1816);
-	var1 = arg1->unknown_6_;
+	var1 = arg1->fieldMonsterId_6_;
 	signed char var3 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
 	if (var0 != var3) {
 		if (*((unsigned char*)var2 + 2) == 0) return;

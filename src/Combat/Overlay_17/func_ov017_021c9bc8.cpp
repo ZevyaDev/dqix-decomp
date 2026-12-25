@@ -20,7 +20,7 @@ extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" int func_ov017_021b8468(void* arg0);
 extern "C" void func_ov000_0216377c(struct Struct_ov000_0216377c* arg0, unsigned char arg1);
 
-struct Struct_ov017_021c9bc8 { char unknown_0_[4]; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Struct_ov017_021c9bc8 { char unknown_0_[4]; unsigned short fieldMonsterId_4_; unsigned short memberIndex_6_; };
 
 // USA: func_ov017_021c9bc8
 extern "C" ARM void func_ov017_021c9bc8(char arg0, struct Struct_ov017_021c9bc8* arg1, int arg2, char* arg3, void* arg4) {
@@ -30,8 +30,8 @@ extern "C" ARM void func_ov017_021c9bc8(char arg0, struct Struct_ov017_021c9bc8*
  enum {Enum_ov017_021c9bc8_14104=0x3718};
 #endif
 	void* var0 = GetBattleJoinTable_0207d78c();
-	unsigned int var1 = arg1->unknown_4_;
-	unsigned short var2 = arg1->unknown_6_;
+	unsigned int var1 = arg1->fieldMonsterId_4_;
+	unsigned short var2 = arg1->memberIndex_6_;
 	if (IsNotLocalWirelessGuest_0202c508(arg4)) {
 		RemoveMemberFromBattleJoinTable_0207da94((struct Struct_0207da94*)var0, var2 & 0xff);
 		SetBattleOwnerIfNone_0207db58((struct BattleJoinRecord_0207d7f4*)var0, (unsigned short)var1, arg0);

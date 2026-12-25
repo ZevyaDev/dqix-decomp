@@ -11,26 +11,26 @@ extern "C" void ReleaseJoinLockOfPlayer_020e3748(unsigned char* joinLock, int pl
 
 struct Struct_ov017_021ced84 {
 	unsigned char unknown_0_[4];
-	unsigned char unknown_4_;
-	unsigned char unknown_5_;
+	unsigned char command_4_;
+	unsigned char playerIndex_5_;
 };
 
 // USA: func_ov017_021ced84
 extern "C" ARM void func_ov017_021ced84(int arg0, Struct_ov017_021ced84* arg1, int arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
 	unsigned char* var0 = (unsigned char*)GetJoinLock_020e3580();
 	signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
-	if (arg1->unknown_5_ != var1) {
+	if (arg1->playerIndex_5_ != var1) {
 		return;
 	}
-	if (arg1->unknown_4_ == 0) {
+	if (arg1->command_4_ == 0) {
 		func_020e36c4(var0, arg0 & 0xff);
 		return;
 	}
-	if (arg1->unknown_4_ == 1) {
+	if (arg1->command_4_ == 1) {
 		GrantJoinLock_020e3778(var0);
 		return;
 	}
-	if (arg1->unknown_4_ != 2) {
+	if (arg1->command_4_ != 2) {
 		return;
 	}
 	ReleaseJoinLockOfPlayer_020e3748(var0, arg0 & 0xff);

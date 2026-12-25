@@ -5,7 +5,7 @@ struct Struct_ov004_021549e4 {
 };
 
 struct Struct_ov023_021e1da4 {
-    struct Struct_ov023_021e1da4* unknown_0_;
+    struct Struct_ov023_021e1da4* pNext_0_;
     char unknown_4_[4];
     short unknown_8_;
 };
@@ -23,7 +23,7 @@ extern "C" ARM short func_ov023_021e1da4(struct Struct_ov004_021549e4* arg0, int
             return var1;
         }
         var1 = var1 + 1;
-        var0 = var0->unknown_0_;
+        var0 = var0->pNext_0_;
     }
     return -1;
 }

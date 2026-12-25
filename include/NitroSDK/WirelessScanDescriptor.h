@@ -24,9 +24,9 @@ struct Struct_ov031_0220ec04_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
-    int unknown_4_;
+    int accessPointIndex_4_;
     Struct_ov031_0220ec04_2* unknown_8_;
-    Struct_ov031_0220ec04_2* unknown_c_;
+    Struct_ov031_0220ec04_2* pNext_c_;
     Struct_ov031_0220ec04_3 description_10_;
 };
 

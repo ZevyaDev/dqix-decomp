@@ -7,10 +7,10 @@ struct Struct_02012ff0 {
     short contentKind_0_;
     short unknown_2_;
     Object3D* pContent_4_;
-    Animation3D* unknown_8_;
-    Animation3D* unknown_c_;
-    Animation3D* unknown_10_;
-    Animation3D* unknown_14_;
+    Animation3D* pAnimation_8_;
+    Animation3D* pAnimation_c_;
+    Animation3D* pAnimation_10_;
+    Animation3D* pAnimation_14_;
 };
 
 struct Struct_02015134 {

@@ -15,8 +15,8 @@ struct Struct_ov031_022052b4 {
 };
 struct Struct_ov031_022052b4_2 {
     int (*unknown_0_)(void*);
-    Struct_ov031_022052b4* unknown_4_;
-    void* unknown_8_;
+    Struct_ov031_022052b4* pSocket_4_;
+    void* pResultQueue_8_;
     signed char unknown_c_, unknown_d_;
     unsigned char unknown_e_[2];
 };
@@ -37,8 +37,8 @@ extern "C" ARM void func_ov031_022052b4(void* arg0) {
         var1 = DisableIRQInterrupts();
         AddContextSwitchLock();
         DequeueValue_020c7ea0(arg0, NULL, 0);
-        if (var0->unknown_4_) var0->unknown_4_->unknown_6c_ = var2;
-        if (var0->unknown_8_) EnqueueValue_020c7e0c(var0->unknown_8_, var2, 0);
+        if (var0->pSocket_4_) var0->pSocket_4_->unknown_6c_ = var2;
+        if (var0->pResultQueue_8_) EnqueueValue_020c7e0c(var0->pResultQueue_8_, var2, 0);
         FreeSocketCommand_ov031_02205174((int)var0);
         RemoveContextSwitchLock();
         SetIRQInterruptState(var1);

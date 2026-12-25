@@ -31,127 +31,127 @@ enum Enum_020055e4 {
 
 typedef int (*Type_020055e4)(void* arg, int c, int action);
 
-// USA: func_020055e4
-extern "C" ARM unsigned long func_020055e4(int arg0, int arg1, Type_020055e4 arg2, void* arg3,
-                                           int* arg4, int* arg5, int* arg6) {
-    int var0 = Enum_020055e4_1;
-    int var1 = 0;
+// USA: ParseIntegerMagnitude_020055e4
+extern "C" ARM unsigned long ParseIntegerMagnitude_020055e4(int numberBase, int maxLength, Type_020055e4 readOrPutBackCharacter, void* stringReader,
+                                           int* outParsedLength, int* outIsNegative, int* arg6) {
+    int state = Enum_020055e4_1;
+    int characterCount = 0;
     int var2 = 0;
-    unsigned long var3 = 0;
-    unsigned long var4 = 0;
-    int var5;
+    unsigned long value = 0;
+    unsigned long maxValueBeforeMultiply = 0;
+    int character;
 
-    *arg5 = *arg6 = 0;
+    *outIsNegative = *arg6 = 0;
 
-    if (arg0 < 0 || arg0 == 1 || arg0 > 36 || arg1 < 1)
-        var0 = Enum_020055e4_64;
+    if (numberBase < 0 || numberBase == 1 || numberBase > 36 || maxLength < 1)
+        state = Enum_020055e4_64;
     else
-        var5 = (var1++, arg2(arg3, 0, 0));
+        character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
 
-    if (arg0)
-        var4 = 0xffffffff / arg0;
+    if (numberBase)
+        maxValueBeforeMultiply = 0xffffffff / numberBase;
 
-    while (var1 <= arg1 && var5 != -1 && !(var0 & (Enum_020055e4_32 | Enum_020055e4_64))) {
-        switch (var0) {
+    while (characterCount <= maxLength && character != -1 && !(state & (Enum_020055e4_32 | Enum_020055e4_64))) {
+        switch (state) {
             case Enum_020055e4_1:
-                if (inline_020055e4_3(var5)) {
-                    var5 = (var1++, arg2(arg3, 0, 0));
-                    var1--;
+                if (inline_020055e4_3(character)) {
+                    character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
+                    characterCount--;
                     var2++;
                     break;
                 }
 
-                if (var5 == '+')
-                    var5 = (var1++, arg2(arg3, 0, 0));
-                else if (var5 == '-') {
-                    var5 = (var1++, arg2(arg3, 0, 0));
-                    *arg5 = 1;
+                if (character == '+')
+                    character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
+                else if (character == '-') {
+                    character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
+                    *outIsNegative = 1;
                 }
 
-                var0 = Enum_020055e4_2;
+                state = Enum_020055e4_2;
                 break;
 
             case Enum_020055e4_2:
-                if (arg0 == 0 || arg0 == 16) {
-                    if (var5 == '0') {
-                        var0 = Enum_020055e4_4;
-                        var5 = (var1++, arg2(arg3, 0, 0));
+                if (numberBase == 0 || numberBase == 16) {
+                    if (character == '0') {
+                        state = Enum_020055e4_4;
+                        character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
                         break;
                     }
                 }
 
-                var0 = Enum_020055e4_8;
+                state = Enum_020055e4_8;
                 break;
 
             case Enum_020055e4_4:
-                if (var5 == 'X' || var5 == 'x') {
-                    arg0 = 16;
-                    var0 = Enum_020055e4_8;
-                    var5 = (var1++, arg2(arg3, 0, 0));
+                if (character == 'X' || character == 'x') {
+                    numberBase = 16;
+                    state = Enum_020055e4_8;
+                    character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
                     break;
                 }
 
-                if (arg0 == 0)
-                    arg0 = 8;
+                if (numberBase == 0)
+                    numberBase = 8;
 
-                var0 = Enum_020055e4_16;
+                state = Enum_020055e4_16;
                 break;
 
             case Enum_020055e4_8:
             case Enum_020055e4_16:
-                if (arg0 == 0)
-                    arg0 = 10;
+                if (numberBase == 0)
+                    numberBase = 10;
 
-                if (!var4)
-                    var4 = 0xffffffff / arg0;
+                if (!maxValueBeforeMultiply)
+                    maxValueBeforeMultiply = 0xffffffff / numberBase;
 
-                if (inline_020055e4_2(var5)) {
-                    if ((var5 -= '0') >= arg0) {
-                        if (var0 == Enum_020055e4_16)
-                            var0 = Enum_020055e4_32;
+                if (inline_020055e4_2(character)) {
+                    if ((character -= '0') >= numberBase) {
+                        if (state == Enum_020055e4_16)
+                            state = Enum_020055e4_32;
                         else
-                            var0 = Enum_020055e4_64;
+                            state = Enum_020055e4_64;
 
-                        var5 += '0';
+                        character += '0';
                         break;
                     }
-                } else if (!inline_020055e4(var5) || (inline_020055e4_4(var5) - 'A' + 10) >= arg0) {
-                    if (var0 == Enum_020055e4_16)
-                        var0 = Enum_020055e4_32;
+                } else if (!inline_020055e4(character) || (inline_020055e4_4(character) - 'A' + 10) >= numberBase) {
+                    if (state == Enum_020055e4_16)
+                        state = Enum_020055e4_32;
                     else
-                        var0 = Enum_020055e4_64;
+                        state = Enum_020055e4_64;
 
                     break;
                 } else
-                    var5 = inline_020055e4_4(var5) - 'A' + 10;
+                    character = inline_020055e4_4(character) - 'A' + 10;
 
-                if (var3 > var4)
+                if (value > maxValueBeforeMultiply)
                     *arg6 = 1;
 
-                var3 *= arg0;
+                value *= numberBase;
 
-                if (var5 > (0xffffffff - var3))
+                if (character > (0xffffffff - value))
                     *arg6 = 1;
 
-                var3 += var5;
+                value += character;
 
-                var0 = Enum_020055e4_16;
+                state = Enum_020055e4_16;
 
-                var5 = (var1++, arg2(arg3, 0, 0));
+                character = (characterCount++, readOrPutBackCharacter(stringReader, 0, 0));
                 break;
         }
     }
 
-    if (!(var0 & (Enum_020055e4_4 | Enum_020055e4_16 | Enum_020055e4_32))) {
-        var1 = 0;
-        var3 = 0;
-        *arg4 = 0;
+    if (!(state & (Enum_020055e4_4 | Enum_020055e4_16 | Enum_020055e4_32))) {
+        characterCount = 0;
+        value = 0;
+        *outParsedLength = 0;
     } else {
-        var1--;
-        *arg4 = var1 + var2;
+        characterCount--;
+        *outParsedLength = characterCount + var2;
     }
 
-    arg2(arg3, var5, 1);
+    readOrPutBackCharacter(stringReader, character, 1);
 
-    return var3;
+    return value;
 }

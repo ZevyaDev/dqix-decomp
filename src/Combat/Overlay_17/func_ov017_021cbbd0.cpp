@@ -9,9 +9,9 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 
 struct Struct_ov017_021cbbd0 { unsigned char unknown_0_[0x8]; unsigned short unknown_8_; };
 struct Struct_ov017_021cbbd0_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
+    unsigned short fieldMonsterId_4_;
     unsigned char unknown_6_[14];
 };
 
@@ -19,8 +19,8 @@ struct Struct_ov017_021cbbd0_2 {
 extern "C" ARM void func_ov017_021cbbd0(unsigned char* arg0) {
     Struct_ov017_021cbbd0_2 var0;
     void* var1 = func_0202ae24();
-    var0.unknown_0_ = 0x63;
+    var0.kind_0_ = 0x63;
     Struct_ov017_021cbbd0* var2 = *(Struct_ov017_021cbbd0**)(arg0 + 0x8e18);
-    var0.unknown_4_ = var2->unknown_8_;
+    var0.fieldMonsterId_4_ = var2->unknown_8_;
     QueueOutgoingPacket_0205e330(var1, &var0, 1);
 }

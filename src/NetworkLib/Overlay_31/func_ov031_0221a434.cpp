@@ -9,8 +9,8 @@ extern char* data_ov031_0224e69c;
 extern void* gServiceHostRequestAllocDebugLabel_ov031_0224a244;
 
 struct Struct_ov031_0221a434 {
-	Type_ov031_0221a434 unknown_0_;
-	void* unknown_4_;
+	Type_ov031_0221a434 pAllocate_0_;
+	void* pFree_4_;
 };
 
 // USA: func_ov031_0221a434
@@ -26,7 +26,7 @@ extern "C" ARM int func_ov031_0221a434(Type_ov031_0221a434 arg0, void* arg1) {
 		return 0;
 	}
 	VectorizedMemset(var0, 0, 0x1c20);
-	((Struct_ov031_0221a434*)data_ov031_0224e69c)->unknown_0_ = arg0;
-	((Struct_ov031_0221a434*)data_ov031_0224e69c)->unknown_4_ = arg1;
+	((Struct_ov031_0221a434*)data_ov031_0224e69c)->pAllocate_0_ = arg0;
+	((Struct_ov031_0221a434*)data_ov031_0224e69c)->pFree_4_ = arg1;
 	return 1;
 }

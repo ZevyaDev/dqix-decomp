@@ -14,7 +14,7 @@ struct Struct_020d5b5c {
 
 struct Struct_020d5b5c_2 {
     char unknown_0_[4];
-    struct Struct_020d5b5c* unknown_4_;
+    struct Struct_020d5b5c* pStatus_4_;
 };
 
 // USA: func_020d5b5c
@@ -24,8 +24,8 @@ extern "C" ARM int func_020d5b5c(int arg0, void* arg1, unsigned int arg2) {
     if (var1 != 0) {
         return var1;
     }
-    InvalidateDataCacheRange((char*)var0->unknown_4_ + 0x10, 4);
-    if (var0->unknown_4_->unknown_10_ == 1) {
+    InvalidateDataCacheRange((char*)var0->pStatus_4_ + 0x10, 4);
+    if (var0->pStatus_4_->unknown_10_ == 1) {
         return 3;
     }
     if (arg2 < 0x10) {

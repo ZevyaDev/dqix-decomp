@@ -101,7 +101,7 @@ struct BattleAction_ov000_0215440c_2;
 extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" void func_ov025_021ebb24(struct Struct_ov025_021ebb90_6* arg0);
 extern "C" int HasActionResultFlag_ov000_0215fd90(struct Struct_ov025_021ecc54_4* result, int flagIndex);
-extern "C" void func_ov025_021ed0b8(struct Struct_ov025_021ecc54_3* arg0, struct Struct_ov025_021ebb90_6* arg1);
+extern "C" void AddResultDisplay_ov025_021ed0b8(struct Struct_ov025_021ecc54_3* resultDisplays, struct Struct_ov025_021ebb90_6* resultDisplay);
 
 extern unsigned int data_ov025_021ef010[];
 extern const int gResultDisplaySides_ov025_021ef008[];
@@ -238,7 +238,7 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             if (var1.soundEffectIndex_22_ < 0) var1.flags_6_ |= 4;
             if (!var8) var1.flags_6_ |= 6;
             if (arg1->unknown_38_ != 0) var1.flags_6_ |= 0x40;
-            func_ov025_021ed0b8(arg0, &var1);
+            AddResultDisplay_ov025_021ed0b8(arg0, &var1);
         }
     }
     arg0->unknown_302_ = arg1->unknown_24_;

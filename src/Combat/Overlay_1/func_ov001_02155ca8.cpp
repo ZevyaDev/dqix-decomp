@@ -28,7 +28,7 @@ struct Struct_ov001_02155ca8 {
 #else
     char unknown1_c_[0xf8 - 0xc];
 #endif
-    unsigned int unknown_f8_0_ : 27;
+    unsigned int scriptFlags_f8_0_ : 27;
     unsigned int unknown_fb_3_ : 5;
 };
 
@@ -36,7 +36,7 @@ struct Struct_ov001_02155ca8 {
 extern "C" ARM int UpdateEventWirelessLockState_ov001_02155ca8(struct Struct_ov001_02155ca8* eventTask) {
     GameState* gameState = GameState::GetInstance();
     void* wireless = func_0202ae18();
-    if (eventTask->unknown_f8_0_ & 0x10) {
+    if (eventTask->scriptFlags_f8_0_ & 0x10) {
         if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
             void* lockTable = GetWirelessLockTable_020e2ff8();
             int lockStatus = GetWirelessLockStatus_020e34bc((struct WirelessLockTable_0208ab34*)lockTable, 1);

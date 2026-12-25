@@ -21,7 +21,7 @@ struct Struct_ov003_0216aa28 {
 
 struct Struct_02000c9c_86 {
     int unknown_0_;
-    struct Struct_ov003_0216aa28 unknown_4_[2];
+    struct Struct_ov003_0216aa28 menuCursors_4_[2];
 };
 
 struct Struct_0201099c_3;
@@ -63,7 +63,7 @@ extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window,
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char* window, int index, unsigned char width);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char* window, int index, unsigned char alignment);
 
-static inline struct Struct_ov003_0216aa28* inline_ov003_02169594(void* arg0) { SDK_NULL_ASSERT(arg0); return ((struct Struct_02000c9c_86*)arg0)->unknown_4_; }
+static inline struct Struct_ov003_0216aa28* inline_ov003_02169594(void* arg0) { SDK_NULL_ASSERT(arg0); return ((struct Struct_02000c9c_86*)arg0)->menuCursors_4_; }
 
 // USA: RefreshBankWindows_ov003_0216aa28
 extern "C" ARM void RefreshBankWindows_ov003_0216aa28(struct Struct_ov003_0216aa28_2* bank) {

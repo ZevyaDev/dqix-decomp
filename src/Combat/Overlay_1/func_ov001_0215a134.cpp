@@ -47,7 +47,7 @@ extern "C" int func_ov001_02164320(struct Struct_020130a8* arg0, int arg1, int a
 extern "C" int func_ov001_02164908(struct Struct_020130a8* arg0, int arg1, int arg2);
 extern "C" int func_ov001_021649d4(struct Struct_020130a8* arg0, int arg1, int arg2);
 extern "C" void ResetEventActorState_ov001_02159d9c(struct Struct_ov001_0215a134_2* actorState);
-extern "C" struct Struct_ov001_02159ef0* func_ov001_02159ef0(void* arg0, struct Struct_ov001_02159ef0* arg1);
+extern "C" struct Struct_ov001_02159ef0* ClearActorCommandAndGetNext_ov001_02159ef0(void* actorState, struct Struct_ov001_02159ef0* command);
 
 // USA: UpdateEventActor_ov001_0215a134
 extern "C" ARM void UpdateEventActor_ov001_0215a134(struct Struct_ov001_0215a134_2* actorState) {
@@ -111,7 +111,7 @@ extern "C" ARM void UpdateEventActor_ov001_0215a134(struct Struct_ov001_0215a134
                 command = NULL;
                 break;
             }
-            command = func_ov001_02159ef0(actorState, command);
+            command = ClearActorCommandAndGetNext_ov001_02159ef0(actorState, command);
         }
         *firstCommandLink = command;
         if (command == NULL) {

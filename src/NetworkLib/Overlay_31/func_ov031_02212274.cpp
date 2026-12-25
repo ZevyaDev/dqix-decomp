@@ -5,7 +5,7 @@
 
 struct Struct_ov031_02212274
 {
-    int unknown_0_;
+    int accessPointInfoNumber_0_;
     int unknown_4_;
     char unknown_8_[10];
     char unknown_12_[33];
@@ -37,10 +37,10 @@ extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
     arg0->unknown_4_ = 0xff;
     if (UpdateNetworkConnectionState_ov031_02211f24() != 4) return 0;
 
-    arg0->unknown_0_ = GetAccessPointInfoNumber_ov031_02213024();
-    if (arg0->unknown_0_ == 0xff || arg0->unknown_0_ > 99)
+    arg0->accessPointInfoNumber_0_ = GetAccessPointInfoNumber_ov031_02213024();
+    if (arg0->accessPointInfoNumber_0_ == 0xff || arg0->accessPointInfoNumber_0_ > 99)
     {
-        arg0->unknown_0_ = 99;
+        arg0->accessPointInfoNumber_0_ = 99;
         return 0;
     }
 
@@ -54,7 +54,7 @@ extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
     }
     VectorizedInvertedMemcpy(var1, arg0->unknown_33_, 6);
 
-    if (arg0->unknown_0_ >= 0 && arg0->unknown_0_ < 3)
+    if (arg0->accessPointInfoNumber_0_ >= 0 && arg0->accessPointInfoNumber_0_ < 3)
     {
         var3 = GetAccessPointSSID_ov031_0220f084(&var2);
         InvalidateDataCacheRange(var3, 32);

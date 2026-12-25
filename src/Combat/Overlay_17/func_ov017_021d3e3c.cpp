@@ -14,9 +14,9 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d3e3c {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    unsigned char unknown_4_;
+    unsigned char questersRestLevel_4_;
     unsigned char unknown_5_[14];
 };
 
@@ -25,7 +25,7 @@ extern "C" ARM void func_ov017_021d3e3c(unsigned char arg0) {
     if (IsLocalWirelessGuest_0202c540(func_0202ae18())) return;
     Struct_ov017_021d3e3c var0;
     void* var1 = func_0202ae24();
-    var0.unknown_0_ = 0xba;
-    var0.unknown_4_ = arg0;
+    var0.kind_0_ = 0xba;
+    var0.questersRestLevel_4_ = arg0;
     QueueOutgoingPacket_0205e330(var1, &var0, 0);
 }

@@ -58,11 +58,11 @@ extern "C" void func_0203c818(Struct_0203c818_2*, void*, int, int);
 extern "C" void func_02040f48(struct Struct_0203dd20* arg0, void* arg1);
 extern "C" int rand(void);
 extern "C" int GetCameraDistance_0202e800(void* camera);
-extern "C" void* func_0202ed6c(void* arg0);
+extern "C" void* GetCameraFieldOfViewPointer_0202ed6c(void* camera);
 
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" void func_0204117c(struct Struct_02040c2c_5* arg0, struct Position_02028460_3* arg1);
-extern "C" void func_02041298(struct Struct_02040c2c_4* arg0, int arg1);
+extern "C" void UpdateNPCModelObject_02041298(struct Struct_02040c2c_4* modelObject, int deltaTime);
 extern "C" void GetNPCPosition_020406f8(struct Struct_0203de84* outPosition, struct NPC_0203de84_2* npc);
 extern "C" void func_020407c4(struct Struct_020407c4* arg0, struct Struct_020407c4_2* arg1);
 
@@ -106,7 +106,7 @@ extern "C" ARM void UpdateNPC_02040c2c(struct Struct_0203dd20* npc, void* camera
             }
         }
     } else if (npc->pModelObject_18_ != 0) {
-        func_02041298((struct Struct_02040c2c_4*)npc->pModelObject_18_, deltaTime);
+        UpdateNPCModelObject_02041298((struct Struct_02040c2c_4*)npc->pModelObject_18_, deltaTime);
         if (npc->pModelObject_18_->obj3D_0_.pModel_ != 0 && npc->pModelObject_18_->obj3D_0_.pModel_->rawInternalModel_ != 0) {
             if (LightingManager::GetInstance() != 0) {
                 npc->pModelObject_18_->obj3D_0_.SetDiffuseColor(LightingManager::GetInstance()->modelDiffuseColor_);
@@ -148,7 +148,7 @@ extern "C" ARM void UpdateNPC_02040c2c(struct Struct_0203dd20* npc, void* camera
         haloPosition.unknown_0_[1] += 0x1000;
         if (npc->pSprite_14_ != 0) {
             unsigned char* cameraBytes = (unsigned char*)func_020100bc(GameState::GetInstance());
-            func_0202ed6c(cameraBytes);
+            GetCameraFieldOfViewPointer_0202ed6c(cameraBytes);
             float tripledDistance = (float)GetCameraDistance_0202e800(cameraBytes);
             tripledDistance *= 3.0f;
             int offsetDivisor = (int)tripledDistance;

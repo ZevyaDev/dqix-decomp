@@ -21,7 +21,7 @@ struct Struct_ov017_021cbff4 {
 
 struct Struct_ov017_021cbff4_2 {
 	unsigned char unknown_0_[4];
-	unsigned short unknown_4_;
+	unsigned short fieldMonsterId_4_;
 	unsigned char unknown_6_;
 };
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov017_021cbff4(int arg0, Struct_ov017_021cbff4_2* arg1,
 	if (!var0 || var0[3] == 0) return;
 	Struct_ov017_021cbff4* var1 = (Struct_ov017_021cbff4*)func_ov017_021b8478(var0);
 	if (!var1) return;
-	if (var1->unknown_8_ != arg1->unknown_4_) return;
+	if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
 	unsigned char* var2 = (unsigned char*)GameState::GetInstance();
 	var2[Enum_ov017_021cbff4_22312] = arg1->unknown_6_ != 0 ? 1 : 0;
 }

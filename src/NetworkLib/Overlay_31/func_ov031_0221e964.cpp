@@ -3,7 +3,7 @@
 
 struct Struct_ov031_0221e964_3 { unsigned char unknown_0_[0xc0]; };
 struct Struct_ov031_0221e964 { unsigned char unknown_0_[0x54]; };
-struct Struct_ov031_0221e964_2 { int unknown_0_; Struct_ov031_0221e964 unknown_4_[1]; };
+struct Struct_ov031_0221e964_2 { int accessPointCount_0_; Struct_ov031_0221e964 accessPoints_4_[1]; };
 struct Struct_ov031_0224f4c0_3 {
     void* (*unknown_0_)(unsigned int);
     unsigned char unknown_4_[8];
@@ -82,10 +82,10 @@ extern "C" THUMB int func_ov031_0221e964(Struct_ov031_0221e964_2** arg0) {
             }
             Struct_ov031_0221e964_2* var10 = (Struct_ov031_0221e964_2*)var9;
             *arg0 = var10;
-            var10->unknown_0_ = var3;
+            var10->accessPointCount_0_ = var3;
             int var11 = 0;
             if (var3 > 0) {
-            Struct_ov031_0221e964* var12 = var10->unknown_4_;
+            Struct_ov031_0221e964* var12 = var10->accessPoints_4_;
             do {
                 func_ov031_0221e6e8(var5, var12);
                 ++var11;
