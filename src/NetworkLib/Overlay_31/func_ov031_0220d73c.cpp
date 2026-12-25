@@ -3,7 +3,7 @@
 extern "C" int func_ov031_0220d570(int arg0);
 extern "C" int func_ov031_0220d8f4(int arg0);
 extern "C" unsigned short func_020d4be8(void);
-extern "C" void* VectorizedInvertedMemcpy(void* p0, void* p1, int n);
+extern "C" void* VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 
 extern int gAccessPointConnection_ov031_0224e53c;
 extern int gDefaultAccessPointAddress_ov031_02245fb0;

@@ -8,7 +8,7 @@
 extern char gSquareMarksTagFormat_020effcb;
 
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern "C" ARM int func_020d2ff0(const char* string);
+extern "C" ARM int func_020d2ff0(const char* arg0);
 
 // USA: func_02041f70
 extern "C" ARM int func_02041f70(char* arg0, int arg1, int arg2) {
