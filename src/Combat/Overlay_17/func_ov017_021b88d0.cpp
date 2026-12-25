@@ -24,7 +24,7 @@ struct Struct_ov017_021b88d0_2 {
 
 struct Struct_ov017_021b88d0_3 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
     char unknown_2_[0x20 - 0x02];
     unsigned char unknown_20_;
     char unknown_21_[0x24 - 0x21];
@@ -89,6 +89,6 @@ extern "C" ARM void func_ov017_021b88d0(struct Struct_ov017_021b88d0_3* arg0, in
         }
     } else if (arg0->unknown_20_ == 0) {
         TearDownBattle_ov017_021b6f9c(arg0);
-        arg0->unknown_1_ = 1;
+        arg0->isFinished_1_ = 1;
     }
 }

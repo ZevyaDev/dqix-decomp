@@ -26,15 +26,15 @@ struct Struct_ov023_021dad8c_3 {
     unsigned int unknown_7_2_ : 1; unsigned int unknown_7_3_ : 1; unsigned int unknown_7_4_ : 1;
     unsigned int unknown_7_5_ : 3;
 };
-struct Struct_ov023_021dad8c_2 { Struct_ov023_021dad8c_3* unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Struct_ov023_021dad8c_2 { Struct_ov023_021dad8c_3* pEntries_0_; unsigned short entryCapacity_4_; unsigned short entryCount_6_; };
 extern "C" int ResolveItemNamePointer_020de574(Struct_020de5b0*, Struct_ov000_021700dc*);
 extern "C" int PrepareLoadedItemTable_020de5b0(Struct_020de5b0*);
 
 // USA: func_ov023_021dad8c
 extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAllocator* arg1, Struct_ov005_02154da8* arg2, void* arg3) {
     if (!arg1 || !arg2 || !arg3) return;
-    arg0->unknown_4_ = 0;
-    arg0->unknown_6_ = 0;
+    arg0->entryCapacity_4_ = 0;
+    arg0->entryCount_6_ = 0;
     Struct_020de5b0 var0;
     memset(&var0, 0, sizeof(var0));
     int var1 = 0;
@@ -64,18 +64,18 @@ extern "C" ARM void func_ov023_021dad8c(Struct_ov023_021dad8c_2* arg0, SafeAlloc
         Struct_ov000_021700dc* var10 = var0.pEntries_c_;
         for (int var11 = 0; var11 < var9; ++var11, ++var10) {
             int var12 = var10->unknown_8_0_ <= 7 ? 1 : 0;
-            if (var12) ++arg0->unknown_4_;
+            if (var12) ++arg0->entryCapacity_4_;
         }
     }
-    Struct_ov023_021dad8c_3* var13 = (Struct_ov023_021dad8c_3*)arg1->Allocate(arg0->unknown_4_ * sizeof(Struct_ov023_021dad8c_3));
-    arg0->unknown_0_ = var13;
+    Struct_ov023_021dad8c_3* var13 = (Struct_ov023_021dad8c_3*)arg1->Allocate(arg0->entryCapacity_4_ * sizeof(Struct_ov023_021dad8c_3));
+    arg0->pEntries_0_ = var13;
     if (!var13) return;
     Struct_ov000_021700dc* var14 = var0.pEntries_c_;
     for (int var15 = 0; var15 < var9; ++var15, ++var14) {
         int var16 = var14->unknown_8_0_ <= 7 ? 1 : 0;
         Struct_ov023_021dad8c* var17;
         if (var16 && (var17 = var14->unknown_0_) != 0) {
-            ++arg0->unknown_6_;
+            ++arg0->entryCount_6_;
             var13->unknown_0_ = var14->unknown_18_;
             var13->unknown_2_0_ = (unsigned short)var14->unknown_8_0_;
             var13->unknown_4_0_ = var17->unknown_0_0_;

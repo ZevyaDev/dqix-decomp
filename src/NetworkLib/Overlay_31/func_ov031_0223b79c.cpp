@@ -8,10 +8,10 @@ struct Struct_ov031_0223b79c_2 {
 };
 struct Struct_ov031_0223b79c {
     unsigned char unknown_0_[0x200];
-    Struct_ov031_0223b79c_2 unknown_200_;
-    Struct_ov031_0223b79c_2 unknown_210_;
-    char* unknown_220_;
-    void* unknown_224_;
+    Struct_ov031_0223b79c_2 frontNode_200_;
+    Struct_ov031_0223b79c_2 backNode_210_;
+    char* pRangeList_220_;
+    void* pFreeStack_224_;
 };
 extern Struct_ov031_0223b79c* gOAMRangeAllocators_ov031_02290d28;
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(int, int);
@@ -33,15 +33,15 @@ extern "C" ARM void func_ov031_0223b79c(void) {
     int var1 = 0;
     do {
         void* var2 = reinterpret_cast<Type_ov031_0223b79c_2>(CreateFilledPointerStack_ov031_0223beec)(32, (int)inline_ov000_0217fa60_2(var1)->unknown_0_, 16);
-        inline_ov000_0217fa60_2(var1)->unknown_224_ = var2;
+        inline_ov000_0217fa60_2(var1)->pFreeStack_224_ = var2;
         char* var3 = func_ov031_0223d858();
-        inline_ov000_0217fa60_2(var1)->unknown_220_ = var3;
+        inline_ov000_0217fa60_2(var1)->pRangeList_220_ = var3;
         void* var4 = func_ov031_0223daa4(var0, 64);
-        inline_ov000_0217fa60_2(var1)->unknown_200_.unknown_8_ = var4;
+        inline_ov000_0217fa60_2(var1)->frontNode_200_.unknown_8_ = var4;
         char* var5 = (char*)func_ov031_0223daa4(var0, 127) + 8;
-        inline_ov000_0217fa60_2(var1)->unknown_210_.unknown_8_ = var5;
-        reinterpret_cast<Type_ov031_0223b79c>(func_ov031_0223d918)(inline_ov000_0217fa60_2(var1)->unknown_220_, &inline_ov000_0217fa60_2(var1)->unknown_200_);
-        reinterpret_cast<Type_ov031_0223b79c>(func_ov031_0223d908)(inline_ov000_0217fa60_2(var1)->unknown_220_, &inline_ov000_0217fa60_2(var1)->unknown_210_);
+        inline_ov000_0217fa60_2(var1)->backNode_210_.unknown_8_ = var5;
+        reinterpret_cast<Type_ov031_0223b79c>(func_ov031_0223d918)(inline_ov000_0217fa60_2(var1)->pRangeList_220_, &inline_ov000_0217fa60_2(var1)->frontNode_200_);
+        reinterpret_cast<Type_ov031_0223b79c>(func_ov031_0223d908)(inline_ov000_0217fa60_2(var1)->pRangeList_220_, &inline_ov000_0217fa60_2(var1)->backNode_210_);
         var1 += sizeof(Struct_ov031_0223b79c);
         var0++;
     } while (var0 < 2);

@@ -13,13 +13,13 @@ struct Struct_ov017_021d6318 {
 extern Struct_ov017_021d6318 data_ov017_021d6318;
 
 struct Struct_ov017_02193290 {
-    Struct_ov017_021d6318 unknown_0_;
+    Struct_ov017_021d6318 triangles_0_;
     unsigned char unknown_c0_[0x900 - 0xc0];
-    int unknown_900_;
-    int unknown_904_;
-    Vector3i unknown_908_;
+    int triangleCount_900_;
+    int scale_904_;
+    Vector3i origin_908_;
     int unknown_914_;
-    int unknown_918_;
+    int rotation_918_;
     unsigned char unknown_91c_[0x980 - 0x91c];
 };
 
@@ -65,11 +65,11 @@ extern "C" ARM int func_ov017_02193290(int arg0, int arg1, int arg2, Vector3i* a
         }
         Struct_ov017_02193290 var6;
         memset(&var6, 0, sizeof(var6));
-        memcpy(&var6.unknown_0_, &data_ov017_021d6318, sizeof(Struct_ov017_021d6318));
-        var6.unknown_900_ = 8;
-        var6.unknown_904_ = 1;
-        var6.unknown_908_ = var3->unknown_0_;
-        var6.unknown_918_ = var3->unknown_c_;
+        memcpy(&var6.triangles_0_, &data_ov017_021d6318, sizeof(Struct_ov017_021d6318));
+        var6.triangleCount_900_ = 8;
+        var6.scale_904_ = 1;
+        var6.origin_908_ = var3->unknown_0_;
+        var6.rotation_918_ = var3->unknown_c_;
         int var7 = 0;
         var1 += CollideObjectWithTriangles_ov017_02192b48(&var6, arg0, 8, arg1, 1, arg2, arg3, arg4, arg5, 1, &var7, 0, var2, arg6);
     }

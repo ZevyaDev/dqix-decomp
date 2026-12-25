@@ -8,13 +8,13 @@ struct Struct_ov031_0220e7b0 {
     unsigned short unknown_2170_;
     unsigned char unknown_2172_[0x2260 - 0x2172];
     int state_2260_;
-    unsigned int unknown_2264_;
+    unsigned int flags_2264_;
     unsigned char unknown_2268_[3];
     unsigned char unknown_226b_;
     unsigned char unknown_226c_[0x2282 - 0x226c];
     unsigned short unknown_2282_;
     unsigned char unknown_2284_[0x22f8 - 0x2284];
-    unsigned short unknown_22f8_;
+    unsigned short detailCode_22f8_;
 };
 extern Struct_ov031_0220e7b0 *gAccessPointConnection_ov031_0224e53c;
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
@@ -41,13 +41,13 @@ extern "C" ARM void func_ov031_0220e7b0(Struct_ov031_0220e7b0_2 *arg0) {
             ReportAccessPointRequestResult_ov031_0220d984(0, 0, 0, 0x8fb);
             return;
         case 8: {
-            unsigned short var1 = gAccessPointConnection_ov031_0224e53c->unknown_22f8_;
-            gAccessPointConnection_ov031_0224e53c->unknown_22f8_ = 0;
+            unsigned short var1 = gAccessPointConnection_ov031_0224e53c->detailCode_22f8_;
+            gAccessPointConnection_ov031_0224e53c->detailCode_22f8_ = 0;
             if (var1 == 0x12) {
                 Struct_ov031_0220e7b0* var2 = gAccessPointConnection_ov031_0224e53c;
                 if ((var2->unknown_2170_ & 0x24) != 0x24) {
                     var2->unknown_2170_ |= 0x24;
-                    unsigned int var3 = gAccessPointConnection_ov031_0224e53c->unknown_2264_;
+                    unsigned int var3 = gAccessPointConnection_ov031_0224e53c->flags_2264_;
                     if ((var3 & 0xc0000) == 0xc0000) var0 = 1;
                     int var4 = func_020d54d0((int)func_ov031_0220e258, &gAccessPointConnection_ov031_0224e53c->unknown_2140_, 0,
                                              (var3 & 0x30000) != 0x30000, var0);

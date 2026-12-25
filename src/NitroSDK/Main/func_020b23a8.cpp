@@ -10,8 +10,8 @@ extern "C" int func_020b1d70(struct Struct_020b1d70* arg0, struct Struct_020b1d7
 typedef Type_020b0a1c (*Type_020b23a8)(const void** ppChar);
 
 struct Struct_020b1020 {
-    void* unknown_0_;
-    Type_020b23a8 unknown_4_;
+    void* pFontData_0_;
+    Type_020b23a8 pReadCharacter_4_;
 };
 
 struct Struct_020b23a8 {
@@ -27,7 +27,7 @@ struct Struct_020b23a8_2 {
 };
 
 static inline Type_020b23a8 inline_020b23a8(const Struct_020b1020* arg0) {
-    return arg0->unknown_4_;
+    return arg0->pReadCharacter_4_;
 }
 
 // USA: func_020b23a8

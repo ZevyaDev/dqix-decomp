@@ -8,11 +8,11 @@ struct Struct_0201c1c8 {
 };
 
 struct Struct_ov003_0215e4c8 {
-    unsigned char unknown_0_;
-    signed char unknown_1_;
-    signed char unknown_2_;
-    signed char unknown_3_;
-    short* unknown_4_;
+    unsigned char layoutMask_0_;
+    signed char columnCount_1_;
+    signed char rowCount_2_;
+    signed char keyCount_3_;
+    short* pKeyIds_4_;
 };
 extern "C" void func_ov003_0215e4c8(struct Struct_ov003_0215e4c8* arg0);
 
@@ -29,15 +29,15 @@ extern struct Struct_ov003_02180cb8 gKeyListScriptContext_ov003_02180cb8;
 extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
     struct Struct_ov003_0215e4c8 var0;
     func_ov003_0215e4c8(&var0);
-    var0.unknown_0_ = ((Script::Parameter*)&arg0[0])->ToInt();
-    var0.unknown_1_ = ((Script::Parameter*)&arg0[1])->ToInt();
+    var0.layoutMask_0_ = ((Script::Parameter*)&arg0[0])->ToInt();
+    var0.columnCount_1_ = ((Script::Parameter*)&arg0[1])->ToInt();
     struct Struct_0201c1c8* var1 = &arg0[2];
     arg0 += 3;
-    var0.unknown_2_ = ((Script::Parameter*)var1)->ToInt();
-    var0.unknown_3_ = var0.unknown_1_ * var0.unknown_2_;
-    signed char var2 = var0.unknown_3_;
+    var0.rowCount_2_ = ((Script::Parameter*)var1)->ToInt();
+    var0.keyCount_3_ = var0.columnCount_1_ * var0.rowCount_2_;
+    signed char var2 = var0.keyCount_3_;
     short* var3 = (short*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.unknown_0_)->Allocate(var2 * 2);
-    var0.unknown_4_ = var3;
+    var0.pKeyIds_4_ = var3;
     if (var3 != NULL) {
         for (int var4 = 0; var4 < var2; var4++) {
             *var3 = ((Script::Parameter*)(arg0++))->ToInt();

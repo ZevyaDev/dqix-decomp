@@ -7,8 +7,8 @@ extern "C" void func_ov031_0223bf2c(Struct_ov031_0223bf2c);
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 struct Struct_ov031_0223b870 {
     char unknown_0_[0x220];
-    void* unknown_220_;
-    void* unknown_224_;
+    void* pRangeList_220_;
+    void* pFreeStack_224_;
 };
 extern Struct_ov031_0223b870* gOAMRangeAllocators_ov031_02290d28;
 extern Struct_ov031_0223b870* data_ov031_02290d28_arg;
@@ -29,8 +29,8 @@ extern "C" ARM void func_ov031_0223b870() {
     int var0 = 0;
     unsigned int var1 = 0;
     do {
-        inline_ov031_0223b870(((Struct_ov031_0223b870*)((char*)gOAMRangeAllocators_ov031_02290d28 + var1))->unknown_220_);
-        inline_ov031_0223b870_2(((Struct_ov031_0223b870*)((char*)gOAMRangeAllocators_ov031_02290d28 + var1))->unknown_224_);
+        inline_ov031_0223b870(((Struct_ov031_0223b870*)((char*)gOAMRangeAllocators_ov031_02290d28 + var1))->pRangeList_220_);
+        inline_ov031_0223b870_2(((Struct_ov031_0223b870*)((char*)gOAMRangeAllocators_ov031_02290d28 + var1))->pFreeStack_224_);
         var0++;
         var1 += sizeof(Struct_ov031_0223b870);
     } while (var0 < 2);

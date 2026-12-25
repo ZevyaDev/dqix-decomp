@@ -6,9 +6,9 @@ class BattleNumberPopups_0203a54c;
 extern "C" void func_0203a8d4(BattleNumberPopups_0203a54c* arg0);
 
 struct Struct_02104b60 {
-    struct Struct_02104b60* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
+    struct Struct_02104b60* pNext_0_;
+    int pDestructor_4_;
+    int pObject_8_;
 };
 
 extern "C" void __register_global_object(int arg0, int arg1, struct Struct_02104b60* arg2);

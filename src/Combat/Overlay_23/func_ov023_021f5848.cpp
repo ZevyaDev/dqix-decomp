@@ -32,7 +32,7 @@ struct Struct_ov023_021fff08_6 {
     char unknown_0_[1];
     unsigned char unknown_1_;
     char unknown_2_[2];
-    struct ItemTable_0201099c_10* unknown_4_;
+    struct ItemTable_0201099c_10* pItemTable_4_;
     char unknown_8_[4];
     struct Struct_ov023_021f5848_2* pDqvcBlock_c_;
 };
@@ -46,12 +46,12 @@ extern "C" ARM int func_ov023_021f5848(struct Struct_0201c1c8* arg0) {
     int var0 = ((Script::Parameter*)arg0)->ToInt();
     struct Struct_ov023_021f5848_2* var1 = data_ov023_021fff08.pDqvcBlock_c_;
     if (var0 == var1->unknown_f8_) {
-        if (data_ov023_021fff08.unknown_4_ == 0) {
+        if (data_ov023_021fff08.pItemTable_4_ == 0) {
             data_ov023_021fff08.unknown_1_ = 1;
             var1->unknown_10c_.unknown_0_0_ |= 2;
             return 0;
         }
-        struct Struct_ov023_021f5848_3* var2 = (struct Struct_ov023_021f5848_3*)FindItemData_020dedd0(data_ov023_021fff08.unknown_4_, (short)var0);
+        struct Struct_ov023_021f5848_3* var2 = (struct Struct_ov023_021f5848_3*)FindItemData_020dedd0(data_ov023_021fff08.pItemTable_4_, (short)var0);
         if (var2 == 0) {
             data_ov023_021fff08.unknown_1_ = 1;
             data_ov023_021fff08.pDqvcBlock_c_->unknown_10c_.unknown_0_0_ |= 2;

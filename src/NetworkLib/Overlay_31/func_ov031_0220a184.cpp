@@ -18,7 +18,7 @@ struct Struct_ov031_0220a184_2 {
 
 struct Struct_ov031_0220a184 {
     unsigned char unknown_0_[0xc];
-    Struct_ov031_0220a184_2* unknown_c_;
+    Struct_ov031_0220a184_2* pSSLConnection_c_;
 };
 
 extern "C" void SendTCPData_ov031_022037a8(const void*, int, int, int, Struct_ov031_0220a184*);
@@ -34,7 +34,7 @@ extern int (*gIPStackFreeFunction_ov031_0224c9c0)(void*);
 
 // USA: func_ov031_0220a184
 extern "C" ARM int func_ov031_0220a184(Struct_ov031_0220a184* arg0) {
-    Struct_ov031_0220a184_2* var0 = arg0->unknown_c_;
+    Struct_ov031_0220a184_2* var0 = arg0->pSSLConnection_c_;
     unsigned short* var1;
     unsigned short* var2;
     int var3;

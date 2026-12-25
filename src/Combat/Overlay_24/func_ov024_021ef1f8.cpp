@@ -12,7 +12,7 @@ struct Struct_ov024_021ef1f8 {
     unsigned char unknown_1_4_ : 2;
 };
 struct Struct_ov024_021ef1f8_2 { int unknown_0_; };
-struct Struct_ov024_021fea1c_3 { short unknown_0_[3]; };
+struct Struct_ov024_021fea1c_3 { short enemyGroupIndices_0_[3]; };
 struct Struct_ov024_021fed2c { short unknown_0_[8]; };
 extern struct Struct_ov024_021fea1c_3 data_ov024_021fea1c[4];
 extern struct Struct_ov024_021fed2c gInitialEnemyGroupCombatantIndices_ov024_021fed2c;
@@ -36,11 +36,11 @@ extern "C" ARM int func_ov024_021ef1f8(struct Struct_ov024_021ef1f8_2* arg0, int
             if (var8->currentStats_->defenseBuff >= 2) continue;
             if (!IsReflecting_ov024_021eda60(var8)) var6++;
         }
-        if (var6 > 0) var1.unknown_0_[var2++] = var3;
+        if (var6 > 0) var1.enemyGroupIndices_0_[var2++] = var3;
     }
     if (var2 <= 0) return 0;
 
     int var9 = NextRandomMax((struct Random*)arg0->unknown_0_, var2);
-    *arg3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(arg0->unknown_0_, arg4, 8, var1.unknown_0_[var9] & 0xff, 1);
+    *arg3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80(arg0->unknown_0_, arg4, 8, var1.enemyGroupIndices_0_[var9] & 0xff, 1);
     return 1;
 }

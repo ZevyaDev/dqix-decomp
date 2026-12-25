@@ -10,9 +10,9 @@ struct Struct_ov031_02223b60 {
 };
 
 struct Struct_ov031_02223b60_2 {
-	Struct_ov031_02223b60* unknown_0_;
+	Struct_ov031_02223b60* pOAMEntry_0_;
 	unsigned char unknown_4_[4];
-	signed char unknown_8_;
+	signed char spriteIdRowIndex_8_;
 };
 
 extern Struct_ov031_02223b60_2* gSignalStrengthIcon_ov031_02250bf8;
@@ -31,15 +31,15 @@ extern "C" ARM void func_ov031_02223b60(void) {
 	(void)*var0;
 	*var0 = var2;
 	Struct_ov031_02223b60_2* var3 = gSignalStrengthIcon_ov031_02250bf8;
-	int var4 = var3->unknown_8_;
-	Struct_ov031_02223b60* var5 = var3->unknown_0_;
+	int var4 = var3->spriteIdRowIndex_8_;
+	Struct_ov031_02223b60* var5 = var3->pOAMEntry_0_;
 	unsigned char var6 = *(unsigned char*)((gSignalStrengthSpriteIds_ov031_022489a4 + var4 * 4) + var1);
 	CopySpriteOAMEntries_ov031_0223bdb0(0, var6, (int)var5);
 
 	var3 = gSignalStrengthIcon_ov031_02250bf8;
-	var5 = var3->unknown_0_;
+	var5 = var3->pOAMEntry_0_;
 	var5->unknown_0_ = (var5->unknown_0_ & 0xfe00ff00) | 0x26 | 0xe50000;
 	var3 = gSignalStrengthIcon_ov031_02250bf8;
-	var5 = var3->unknown_0_;
+	var5 = var3->pOAMEntry_0_;
 	var5->unknown_4_ = (var5->unknown_4_ & ~0xc00) | 0x800;
 }

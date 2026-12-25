@@ -11,7 +11,7 @@ struct Struct_ov031_02211ca0_2 {
 
 struct Struct_ov031_0224e5b4_3 {
 	char unknown_0_[4];
-	Struct_ov031_02211ca0_2* unknown_4_;
+	Struct_ov031_02211ca0_2* pConnection_4_;
 };
 
 extern Struct_ov031_0224e5b4_3 gNetworkConnectionState_ov031_0224e5b4;
@@ -31,13 +31,13 @@ struct Struct_ov031_02211ca0 {
 
 // USA: func_ov031_02211ca0
 extern "C" ARM void func_ov031_02211ca0(void) {
-	Struct_ov031_02211ca0_2* var0 = gNetworkConnectionState_ov031_0224e5b4.unknown_4_;
+	Struct_ov031_02211ca0_2* var0 = gNetworkConnectionState_ov031_0224e5b4.pConnection_4_;
 	if (var0 != 0) {
 		if (var0->unknown_4_ == 1) {
 			Struct_ov031_02211ca0 var1;
 			VectorizedMemset(&var1, 0, 0xc);
 
-			var0 = gNetworkConnectionState_ov031_0224e5b4.unknown_4_;
+			var0 = gNetworkConnectionState_ov031_0224e5b4.pConnection_4_;
 			var1.unknown_8_ = (unsigned char)var0->unknown_8_;
 			var1.unknown_9_ = (unsigned char)var0->unknown_a_;
 			var1.unknown_0_ = func_ov031_02211b54;

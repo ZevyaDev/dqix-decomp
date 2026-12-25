@@ -13,7 +13,7 @@ struct Struct_ov031_0224c980_16 {
 	unsigned char unknown_24_[0x38 - 0x24];
 	unsigned int unknown_38_;
 	unsigned char unknown_3c_[0x4c - 0x3c];
-	unsigned int unknown_4c_;
+	unsigned int leaseTime_4c_;
 };
 extern Struct_ov031_0224c980_16 gIPStack_ov031_0224c980;
 
@@ -39,8 +39,8 @@ extern "C" ARM int func_ov031_02204710(int* arg0, int arg1) {
 	DeactivateConnection_ov031_02203250();
 
 	if (var0 == 2) {
-		*arg0 = gIPStack_ov031_0224c980.unknown_4c_ >> 1;
-		gIPStack_ov031_0224c980.unknown_38_ = (gIPStack_ov031_0224c980.unknown_4c_ + (gIPStack_ov031_0224c980.unknown_4c_ << 1)) >> 3;
+		*arg0 = gIPStack_ov031_0224c980.leaseTime_4c_ >> 1;
+		gIPStack_ov031_0224c980.unknown_38_ = (gIPStack_ov031_0224c980.leaseTime_4c_ + (gIPStack_ov031_0224c980.leaseTime_4c_ << 1)) >> 3;
 		return 1;
 	}
 
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov031_02204710(int* arg0, int arg1) {
 	case 1:
 		if (var2 < 0x3c) {
 			*arg0 = 1;
-			gIPStack_ov031_0224c980.unknown_38_ = gIPStack_ov031_0224c980.unknown_4c_ >> 3;
+			gIPStack_ov031_0224c980.unknown_38_ = gIPStack_ov031_0224c980.leaseTime_4c_ >> 3;
 		}
 		break;
 	case 2:

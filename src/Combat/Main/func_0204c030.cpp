@@ -70,9 +70,9 @@ struct Struct_0204c030 {
 
 struct Struct_0204c030_2 {
     Vector3s triangles_0_[96][4];
-    int unknown_900_;
-    int unknown_904_;
-    Vector3i unknown_908_;
+    int triangleCount_900_;
+    int scale_904_;
+    Vector3i origin_908_;
     Vector3i unknown_914_;
     unsigned char unknown_920_[96];
 };
@@ -161,7 +161,7 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
                     Vector3fix16Copy(&arg1->triangles_0_[var14][3], &var20->unknown_0_[3]);
                     if (arg0->unknown_0_->unknown_0_ == 3) arg1->unknown_920_[var14] = var20->unknown_1b_1_;
                     var14++;
-                    arg1->unknown_900_ = var14;
+                    arg1->triangleCount_900_ = var14;
                     if (var14 == 96) break;
                 }
             }
@@ -170,8 +170,8 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
     }
     for (int var22 = 0; var22 < var13; var22++) var0[var22]->unknown_1b_0_ = 0;
     if (sLastTotal != var14) sLastTotal = var14;
-    arg1->unknown_904_ = 1 << arg0->unknown_0_->unknown_4_;
-    arg1->unknown_908_ = arg0->unknown_30_;
+    arg1->scale_904_ = 1 << arg0->unknown_0_->unknown_4_;
+    arg1->origin_908_ = arg0->unknown_30_;
     arg1->unknown_914_ = arg0->unknown_3c_;
     return var14;
 }

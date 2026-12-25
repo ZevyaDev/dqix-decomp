@@ -31,8 +31,8 @@ struct Struct_02097cac_2
     unsigned int unknown_1b34_;
     unsigned int unknown_1b38_;
     unsigned char unknown_1b3c_[0x1b68 - 0x1b3c];
-    unsigned int unknown_1b68_[3];
-    int unknown_1b74_;
+    unsigned int keptGuestNumbers_1b68_[3];
+    int keptGuestCount_1b74_;
 };
 
 struct Struct_02098630_2
@@ -88,10 +88,10 @@ extern "C" ARM int func_02098630(Struct_02097cac_2* arg0, Struct_02098630* arg1,
     unsigned int var6 = var4->unknown_10_2_;
     for (int var7 = 0; var7 < 3; var7++)
     {
-        if (arg0->unknown_1b68_[var7] == 0xffffffff)
+        if (arg0->keptGuestNumbers_1b68_[var7] == 0xffffffff)
         {
-            arg0->unknown_1b68_[var7] = var6;
-            arg0->unknown_1b74_++;
+            arg0->keptGuestNumbers_1b68_[var7] = var6;
+            arg0->keptGuestCount_1b74_++;
             break;
         }
     }

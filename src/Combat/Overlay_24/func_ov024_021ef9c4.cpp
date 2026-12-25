@@ -25,7 +25,7 @@ static inline struct Struct_ov024_021ef9c4* inline_ov024_021ef9c4(struct Struct_
     return &arg0->unknown_81b0_;
 }
 
-struct Struct_ov024_021fea1c_4 { short unknown_0_[3]; };
+struct Struct_ov024_021fea1c_4 { short enemyGroupIndices_0_[3]; };
 struct Struct_ov024_021fed6c { short unknown_0_[8]; };
 
 extern struct Struct_ov024_021fea1c_4 data_ov024_021fea1c[];
@@ -49,10 +49,10 @@ extern "C" ARM int func_ov024_021ef9c4(struct Struct_ov024_021ef9c4_3* arg0, int
             if (var9->primaryStats.agility >= 999) continue;
             if (var9->agilityBuff < 2) var6++;
         }
-        if (var6 > 0) var1.unknown_0_[var2++] = var3;
+        if (var6 > 0) var1.enemyGroupIndices_0_[var2++] = var3;
     }
     if (var2 <= 0) return 0;
     int var10 = NextRandomMax(&arg0->unknown_0_->unknown_0_, var2);
-    *arg3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80((int)arg0->unknown_0_, arg4, 8, var1.unknown_0_[var10] & 0xff, 1);
+    *arg3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80((int)arg0->unknown_0_, arg4, 8, var1.enemyGroupIndices_0_[var10] & 0xff, 1);
     return 1;
 }

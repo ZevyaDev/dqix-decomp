@@ -4,7 +4,7 @@ struct OAMAllocation_ov031_02222ce4;
 extern "C" void SetSpritePriority_ov031_0223bcc8(OAMAllocation_ov031_02222ce4* sprite, int entryIndex, int priority);
 extern "C" void* AddTask_ov031_0223e218(void* listIndex, void* callback, void* callbackData, int priority);
 
-struct Struct_ov031_0224926a { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_ov031_0224926a { unsigned short unknown_0_; unsigned short y_2_; };
 extern Struct_ov031_0224926a gStepIndicatorPositions_ov031_0224926a[];
 extern unsigned char gStepIndicatorSpriteIds_ov031_0224924c[][5];
 extern unsigned char gStepIndicatorPaletteNumbers_ov031_0224925b[][5];
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_0223690c(int arg0) {
 		gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2] = CreateSprite_ov031_0223be70(1, *var0++, 1);
 		SetSpritePriority_ov031_0223bcc8((OAMAllocation_ov031_02222ce4*)gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, 0);
 		Struct_ov031_0224926a* var3 = &gStepIndicatorPositions_ov031_0224926a[var2];
-		SetSpritePosition_ov031_0223bbd8(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, -42, var3->unknown_2_);
+		SetSpritePosition_ov031_0223bbd8(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, -42, var3->y_2_);
 		SetSpriteModeAndPalette_ov031_0223bb58(gSubBG1ScreenData_ov031_02290d04.unknown_4_->unknown_0_[var2], -1, 0, *var1++);
 		var2++;
 	} while (var2 < 5);

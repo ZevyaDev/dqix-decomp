@@ -6,7 +6,7 @@
 
 
 struct Struct_ov027_021e33ec_4 {
-	void *unknown_0_;
+	void *pMultibootParent_0_;
 };
 
 extern struct Struct_ov027_021e33ec_4 gMultibootParent_ov027_021e33ec;
@@ -23,7 +23,7 @@ extern "C" ARM int func_ov027_021d9bdc(void) {
 	func_020ca390(0, var0, 0xa);
 
 	unsigned short var1 = 1;
-	char *var2 = (char*)gMultibootParent_ov027_021e33ec.unknown_0_;
+	char *var2 = (char*)gMultibootParent_ov027_021e33ec.pMultibootParent_0_;
 	do {
 		int var3 = *(int*)(var2 + (var1 << 2) + 0x14e4);
 		switch (var3) {

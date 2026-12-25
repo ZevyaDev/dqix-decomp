@@ -20,8 +20,8 @@ struct Struct_ov031_0220963c {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    unsigned char unknown_4_;
+    unsigned char lengthHigh_3_;
+    unsigned char lengthLow_4_;
     unsigned char unknown_5_[1];
 };
 
@@ -38,7 +38,7 @@ extern "C" void func_ov031_0220bab8(void*, void*, unsigned int);
 extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov031_0220963c* arg1) {
     unsigned char var0[0x30];
     unsigned char* var1 = arg1->unknown_5_;
-    int var2 = (arg1->unknown_3_ << 8) + arg1->unknown_4_;
+    int var2 = (arg1->lengthHigh_3_ << 8) + arg1->lengthLow_4_;
     switch (arg0->unknown_32_) {
     case 4:
         InitMD5Hash_ov031_0220afe0(arg0->unknown_3fc_);
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov0
         UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, var0, 0x30);
         UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->unknown_1cc_, 8);
         UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg1, 1);
-        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, &arg1->unknown_3_, var2 + 2);
+        UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, &arg1->lengthHigh_3_, var2 + 2);
         FinishMD5Hash_ov031_0220b0e0(arg0->unknown_3fc_, var1 + var2);
         InitMD5Hash_ov031_0220afe0(arg0->unknown_3fc_);
         UpdateMD5Hash_ov031_0220b028(arg0->unknown_3fc_, arg0->unknown_bc_, 16);
@@ -64,7 +64,7 @@ extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov0
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, var0, 0x28);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->unknown_1cc_, 8);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg1, 1);
-        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, &arg1->unknown_3_, var2 + 2);
+        UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, &arg1->lengthHigh_3_, var2 + 2);
         FinishSHA1Hash_ov031_0220b9ac(arg0->unknown_348_, var1 + var2);
         InitSHA1Hash_ov031_0220b8a0(arg0->unknown_348_);
         UpdateSHA1Hash_ov031_0220b8f4(arg0->unknown_348_, arg0->unknown_bc_, 20);
@@ -75,8 +75,8 @@ extern "C" ARM int func_ov031_0220963c(Struct_ov031_0220963c_2* arg0, Struct_ov0
         var2 += 20;
         break;
     }
-    arg1->unknown_3_ = var2 >> 8;
-    arg1->unknown_4_ = var2;
+    arg1->lengthHigh_3_ = var2 >> 8;
+    arg1->lengthLow_4_ = var2;
     func_ov031_0220bab8(arg0->unknown_c8_, arg1->unknown_5_, var2);
     func_ov031_022093d0(arg0->unknown_1d4_);
     return var2 + 5;

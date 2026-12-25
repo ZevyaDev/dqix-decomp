@@ -16,8 +16,8 @@ struct Struct_ov000_02169bf0 {
 };
 
 struct Struct_ov000_02184264_3 {
-    struct Struct_ov000_02169bf0* unknown_0_;
-    struct Struct_ov000_02169bf0* unknown_4_;
+    struct Struct_ov000_02169bf0* pFirstEntry_0_;
+    struct Struct_ov000_02169bf0* pLastEntry_4_;
     SafeAllocator* pAllocator_8_;
 };
 extern struct Struct_ov000_02184264_3 gBACTParseState_ov000_02184264;
@@ -43,15 +43,15 @@ extern "C" ARM int func_ov000_02169bf0(struct Struct_0201c1c8* arg0, int arg1) {
         var0->unknown_0_ = (unsigned short*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(var0->unknown_4_ * 2);
         memcpy(var0->unknown_0_, var1, var0->unknown_4_ * 2);
     }
-    struct Struct_ov000_02169bf0* var4 = gBACTParseState_ov000_02184264.unknown_4_;
+    struct Struct_ov000_02169bf0* var4 = gBACTParseState_ov000_02184264.pLastEntry_4_;
     if (var4 == 0) {
-        gBACTParseState_ov000_02184264.unknown_4_ = var0;
+        gBACTParseState_ov000_02184264.pLastEntry_4_ = var0;
     } else {
         var4->unknown_c_ = var0;
-        gBACTParseState_ov000_02184264.unknown_4_ = var0;
+        gBACTParseState_ov000_02184264.pLastEntry_4_ = var0;
     }
-    if (!gBACTParseState_ov000_02184264.unknown_0_) {
-        gBACTParseState_ov000_02184264.unknown_0_ = var0;
+    if (!gBACTParseState_ov000_02184264.pFirstEntry_0_) {
+        gBACTParseState_ov000_02184264.pFirstEntry_0_ = var0;
     }
     return 1;
 }

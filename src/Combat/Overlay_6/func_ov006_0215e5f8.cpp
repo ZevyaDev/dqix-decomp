@@ -7,7 +7,7 @@ extern "C" void HideMenuLayoutWindow_02080c04(struct MenuLayout_0207fdcc_2* menu
 
 struct Struct_ov006_0215e5f8 {
     char unknown_0_[0x394];
-    unsigned short unknown_394_;
+    unsigned short flags_394_;
 };
 
 // USA: func_ov006_0215e5f8
@@ -16,14 +16,14 @@ extern "C" ARM void func_ov006_0215e5f8(struct Struct_ov006_0215e5f8* arg0, stru
         return;
     }
     if (arg2 != 0) {
-        arg0->unknown_394_ |= 0x80;
+        arg0->flags_394_ |= 0x80;
         *arg3 = 1;
         ShowMenuLayoutWindow_02080c20(arg1, 0xd);
         ShowMenuLayoutWindow_02080c20(arg1, 0xe);
         ShowMenuLayoutWindow_02080c20(arg1, 0xf);
         ShowMenuLayoutWindow_02080c20(arg1, 9);
     } else {
-        arg0->unknown_394_ &= ~0x80;
+        arg0->flags_394_ &= ~0x80;
         *arg3 = 0;
         HideMenuLayoutWindow_02080c04(arg1, 0xd);
         HideMenuLayoutWindow_02080c04(arg1, 0xe);

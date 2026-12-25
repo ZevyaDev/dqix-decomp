@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
 struct Struct_0207ed48 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
-    short unknown_10_;
+    unsigned int pTextIds_0_;
+    unsigned int pHorizontalLineYs_4_;
+    short windowId_8_;
+    short tileX_a_;
+    short tileY_c_;
+    short width_e_;
+    short height_10_;
     unsigned char unknown_12_;
-    unsigned char unknown_13_;
-    unsigned char unknown_14_;
-    unsigned char unknown_15_;
+    unsigned char textCount_13_;
+    unsigned char horizontalLineCount_14_;
+    unsigned char flags_15_;
 };
 
 struct Struct_0207f018 {
@@ -32,16 +32,16 @@ extern "C" ARM void AppendMenuLayoutWindowEntry_0207f018(struct Struct_0207f018*
         return;
     }
     var1 = &windowEntries->unknown_0_[var0];
-    var1->unknown_0_ = entry->unknown_0_;
-    var1->unknown_4_ = entry->unknown_4_;
-    var1->unknown_8_ = entry->unknown_8_;
-    var1->unknown_a_ = entry->unknown_a_;
-    var1->unknown_c_ = entry->unknown_c_;
-    var1->unknown_e_ = entry->unknown_e_;
-    var1->unknown_10_ = entry->unknown_10_;
+    var1->pTextIds_0_ = entry->pTextIds_0_;
+    var1->pHorizontalLineYs_4_ = entry->pHorizontalLineYs_4_;
+    var1->windowId_8_ = entry->windowId_8_;
+    var1->tileX_a_ = entry->tileX_a_;
+    var1->tileY_c_ = entry->tileY_c_;
+    var1->width_e_ = entry->width_e_;
+    var1->height_10_ = entry->height_10_;
     var1->unknown_12_ = entry->unknown_12_;
-    var1->unknown_13_ = entry->unknown_13_;
-    var1->unknown_14_ = entry->unknown_14_;
-    var1->unknown_15_ = entry->unknown_15_;
+    var1->textCount_13_ = entry->textCount_13_;
+    var1->horizontalLineCount_14_ = entry->horizontalLineCount_14_;
+    var1->flags_15_ = entry->flags_15_;
     windowEntries->unknown_4_ = windowEntries->unknown_4_ + 1;
 }
