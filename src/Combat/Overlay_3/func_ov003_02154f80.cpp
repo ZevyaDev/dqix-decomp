@@ -15,14 +15,14 @@ struct Struct_02059cfc_2;
 struct Struct_02059cfc_3;
 extern "C" void SetObject3DPositionFromVector_02059f38(struct Struct_02059cfc_2* object, struct Struct_02059cfc_3* position);
 
-// USA: func_ov003_02154f80
-extern "C" ARM void func_ov003_02154f80(char* arg0) {
-    if (*(int*)(arg0 + Enum_ov003_02154f80_812) == 0) return;
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetPartyMemberByIndex(*(signed char*)(arg0 + Enum_ov003_02154f80_503));
-    if (var1 != 0) {
-        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)(arg0 + Enum_ov003_02154f80_640), (struct Struct_02059cfc_3*)((char*)var1 + 0x44));
+// USA: DrawAbbeyEffect_ov003_02154f80
+extern "C" ARM void DrawAbbeyEffect_ov003_02154f80(char* abbey) {
+    if (*(int*)(abbey + Enum_ov003_02154f80_812) == 0) return;
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = gameState->GetPartyMemberByIndex(*(signed char*)(abbey + Enum_ov003_02154f80_503));
+    if (partyMember != 0) {
+        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)(abbey + Enum_ov003_02154f80_640), (struct Struct_02059cfc_3*)((char*)partyMember + 0x44));
     }
-    ((Object3D*)(arg0 + Enum_ov003_02154f80_640))->AdvanceEffects();
-    ((Object3D*)(arg0 + Enum_ov003_02154f80_640))->Draw(1);
+    ((Object3D*)(abbey + Enum_ov003_02154f80_640))->AdvanceEffects();
+    ((Object3D*)(abbey + Enum_ov003_02154f80_640))->Draw(1);
 }

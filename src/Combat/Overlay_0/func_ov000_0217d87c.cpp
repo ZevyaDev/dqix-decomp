@@ -73,7 +73,7 @@ extern "C" int IsBattleMenuCancelPressed_ov000_0217c5f4(void*);
 extern "C" void UpdateTextWindowPageNumberShown_ov000_0217a9d0(int, int, int, TextWindowManager_0205d81c*);
 extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8*, int, int);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
-extern "C" int func_ov000_0218158c(void* arg0, int arg1);
+extern "C" int GetWeaponTypeAtMenuRow_ov000_0218158c(void* battleUI, int weaponTypeRow);
 extern "C" void func_020de848(void* arg0);
 extern "C" int LoadItemTableByIds_020de9a4(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, void* itemIds, unsigned short itemIdCount);
 extern "C" int func_0207c984(void* arg0, int arg1, int arg2, void* arg3, void* arg4);
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateBattleWeaponTypeMenu_ov000_0217d87c(Struct_ov000_02178
         battleUI->confirmDelayCount_956_ = 0;
         GameState* gameState = GameState::GetInstance();
         unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
-        int weaponType = func_ov000_0218158c(battleUI, battleUI->weaponTypeRow_1d6e_);
+        int weaponType = GetWeaponTypeAtMenuRow_ov000_0218158c(battleUI, battleUI->weaponTypeRow_1d6e_);
         if (func_0207c984(party + 0x1d4, memberIndex, weaponType & 0xff, battleUI->itemIds_26_, &battleUI->itemCount_66_) != 0) {
             return;
         }

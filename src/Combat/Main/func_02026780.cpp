@@ -14,7 +14,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void* GetZone3D_02012fe4(void);
 
 extern "C" void ClearTreasureMarkers_02026644(char* subScreenDisplay);
-extern "C" void func_020269e4(char* arg0, const void* arg1);
+extern "C" void AddTreasureMarker_020269e4(char* subScreenDisplay, const void* marker);
 
 struct Struct_02026780_4 {
     unsigned short uniqueID_0_;
@@ -147,7 +147,7 @@ extern "C" ARM int LoadTreasureMarkers_02026780(Struct_02020554* subScreenDispla
                     marker.position_10_.x = groupMapX + fix32_Divide(container->position_8_.x, 9830);
                     marker.position_10_.z = groupMapZ + fix32_Divide(container->position_8_.z, 9830);
                 }
-                func_020269e4((char*)subScreenDisplayView, &marker);
+                AddTreasureMarker_020269e4((char*)subScreenDisplayView, &marker);
             }
         }
 

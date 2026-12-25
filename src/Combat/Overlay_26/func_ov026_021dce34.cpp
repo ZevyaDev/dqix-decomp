@@ -106,7 +106,7 @@ extern "C" void AddPartyMemberToBattle_020a35cc(unsigned char*, unsigned char);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" Struct_ov026_021d8ba0_6* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
 extern "C" void SetBattleCommand_02053da0(char*, Struct_02053da0*);
-extern "C" void func_0208936c(char*, char*, char*);
+extern "C" void InitPartyMemberCombatStats_0208936c(char*, char*, char*);
 extern "C" void StopLadderAction_02039d84(Struct_02039d84*);
 extern "C" void ResumeMovementUpdate_02033fdc(Struct_02033fdc*);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
@@ -144,7 +144,7 @@ void PlacePartyInFormation_ov000_021676a8(BattleScene_ov000_02160da0*);
 void PositionPartyMemberPanels_ov000_02174b14(void*);
 void PositionPanelMenuWindows_ov000_0217a8f4(void*);
 void SendPartyTacticsAndPositions_ov017_021c847c();
-void func_ov000_0217fcc4(void*, int);
+void DeactivatePartyMemberPanelMenus_ov000_0217fcc4(void*, int);
 }
 
 // USA: AddPendingMembersToBattle_ov026_021dce34
@@ -189,7 +189,7 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             memset(&battleStates[memberIndex], 0, sizeof(Struct_ov026_021dce34_3));
             SetCombatantBattleState_02049c88(member, &battleStates[memberIndex]);
             SetBattleCommand_02053da0((char*)member, (Struct_02053da0*)&battleCommands[memberIndex]);
-            func_0208936c((char*)member->currentStats_, (char*)((Struct_ov023_021f2a48_2*)member)->pStatus_130_, (char*)member->baseStats_);
+            InitPartyMemberCombatStats_0208936c((char*)member->currentStats_, (char*)((Struct_ov023_021f2a48_2*)member)->pStatus_130_, (char*)member->baseStats_);
             FillPartyMemberPanel_ov026_021dc8fc(battleScene, battle, battleSetup, battleUI, skillTable, spellTable, memberIndex);
             StopGesture_020531f0(member);
             StopLadderAction_02039d84((Struct_02039d84*)member);
@@ -270,14 +270,14 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             SendBattleState_ov017_021cdf80((char*)battle, 1);
             SendPartyTacticsAndPositions_ov017_021c847c();
             if (battleSetup->surpriseSide_35_ == 2) {
-                func_ov000_0217fcc4(battleUI, -1);
+                DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleUI, -1);
             }
         }
     }
     if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
         if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
             func_ov000_02181364(battleUI);
-            func_ov000_0217fcc4(battleUI, -1);
+            DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleUI, -1);
             func_ov000_021816e8(battleUI, -1);
             func_ov000_02181694(battleUI, 0);
         } else {

@@ -148,7 +148,7 @@ struct Struct_02020554 {
     int worldMapImageLoadTaskId_a20_;
     int worldMapSpriteLoadTaskId_a24_;
     int worldMapScriptLoadTaskId_a28_;
-    int unknown_a2c_;
+    int treasureArchiveLoadTaskId_a2c_;
     int shipMapPositionsLoadTaskId_a30_;
     unsigned char unknown_a34_;
     unsigned char unknown_a35_[0x10];

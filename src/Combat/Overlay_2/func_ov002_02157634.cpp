@@ -133,7 +133,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" void func_020a818c(void* arg0, void* arg1);
-extern "C" void func_020a8304(void* arg0);
+extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
 extern "C" int StartEvac_ov017_021ab860(signed char userObjectIndex, int isWholeParty);
 extern "C" void func_ov016_0218b5c0(int arg0, int arg1);
 extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
@@ -210,7 +210,7 @@ extern "C" ARM void UseFieldItem_ov002_02157634(struct Struct_ov002_02157634_2* 
             menu->pDestinationList_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)menu->listAllocator_8a0_)->Allocate(0x10);
             func_020a8170(menu->pDestinationList_2474_);
             func_020a818c(menu->pDestinationList_2474_, menu->listAllocator_8a0_);
-            func_020a8304(menu->pDestinationList_2474_);
+            ListFlaggedDestinations_020a8304(menu->pDestinationList_2474_);
             if (menu->pDestinationList_2474_->entryCount_c_ == 0) {
                 menu->secondMessageId_1c2a_ = 0x7936;
                 menu->secondMessageId_1c2a_ = -1;

@@ -105,7 +105,7 @@ struct Struct_ov000_02180ca8_3  {
     int unknown_1d1c_[16];
     unsigned char unknown_1d5c_;
 };
-extern "C" int func_ov000_0217fe30(Struct_ov000_02180ca8_3*);
+extern "C" int IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(Struct_ov000_02180ca8_3*);
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int*);
 extern "C" int GetPartyMemberPanelHPLevel_ov000_02174e34(int, int);
 extern "C" Struct_0203c1c8* func_ov000_02174e1c(void*, int);
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
     var4 = var2 >> 3;
     var5 = var3 >> 3;
     GameObject* var8 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var7);
-    if (func_ov000_0217fe30(arg0) && var8 && arg1->unknown_c_ && ((Struct_ov000_02180ca8_2*)var8)->pCurrentStats_138_->unknown_3b_3_)  {
+    if (IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(arg0) && var8 && arg1->unknown_c_ && ((Struct_ov000_02180ca8_2*)var8)->pCurrentStats_138_->unknown_3b_3_)  {
         Struct_ov000_02180ca8_4* var9 = &arg0->unknown_170_[30];
         var9->unknown_14_ = 0;
         var9->unknown_18_ = (var3 + 7) << 12;
@@ -154,7 +154,7 @@ extern "C" ARM void func_ov000_02180ca8(Struct_ov000_02180ca8_3* arg0, Struct_ov
         return;
     }
     if (var10 >= 0x64)  {
-        if (var10 != 0x66 && func_ov000_0217fe30(arg0) && arg1->unknown_c_)  {
+        if (var10 != 0x66 && IsAnyPartyMemberPanelMenuActive_ov000_0217fe30(arg0) && arg1->unknown_c_)  {
             Struct_ov000_02180ca8_4* var11 = &arg0->unknown_170_[6];
             var11->unknown_14_ = 0xe0000;
             var11->unknown_18_ = (var3 + 7) << 12;

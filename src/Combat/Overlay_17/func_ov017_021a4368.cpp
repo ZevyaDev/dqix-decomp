@@ -14,7 +14,7 @@ extern "C" void CopyFieldMenuTaskToVRAM_ov017_021a5954(void*);
 extern "C" void func_ov017_021bae98(void*);
 extern "C" void CopyChurchTaskToVRAM_ov017_021babe0(void*);
 extern "C" void func_ov003_0217e598(int*);
-extern "C" void func_ov017_021bb8f0(char*);
+extern "C" void CopyEventTaskToVRAM_ov017_021bb8f0(char*);
 extern "C" void func_ov017_021b2f2c(void*);
 extern "C" void func_ov017_021b6b74(struct Struct_ov017_021a4368_3*);
 extern "C" void CopyCompanionCreationTaskToVRAM_ov003_0217eef4(struct Struct_ov003_0217eef4*);
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov017_021a4368(void* arg0, Struct_ov017_021a4368_2* arg
     case 15: func_ov017_021bae98(arg1); return;
     case 16: CopyChurchTaskToVRAM_ov017_021babe0(arg1); return;
     case 17: func_ov003_0217e598((int*)arg1); return;
-    case 4: func_ov017_021bb8f0((char*)arg1); return;
+    case 4: CopyEventTaskToVRAM_ov017_021bb8f0((char*)arg1); return;
     case 18: func_ov017_021b2f2c(arg1); return;
     case 23: func_ov017_021b6b74((Struct_ov017_021a4368_3*)arg1); return;
     case 24: CopyCompanionCreationTaskToVRAM_ov003_0217eef4((Struct_ov003_0217eef4*)arg1); return;

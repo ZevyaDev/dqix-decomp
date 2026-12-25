@@ -38,7 +38,7 @@ void* AllocateVRAMStagingMemory(unsigned int value);
 struct CanvasLayout_020e1288;
 extern "C" int GetFirstCanvasRectBytes_020e1288(CanvasLayout_020e1288*);
 extern "C" void func_020e2018(void* arg0);
-extern "C" void func_02020520(Struct_020200c0_3* arg0);
+extern "C" void ClearCanvasRect_02020520(Struct_020200c0_3* rect);
 struct Canvas_020200c0_4;
 extern "C" void InitCanvas_0205b20c(Canvas_020200c0_4*);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
@@ -57,7 +57,7 @@ extern "C" ARM void* BeginCanvasStaging_020e1f1c(Struct_020e1f1c_3* canvasWindow
         for (int i = 0; i < rectCount; i++) {
             Struct_020200c0_3* rect = &canvasWindow->pLayout_4_->pRects_0_[i];
             Struct_020e1f1c* rectDefinition = &canvasWindow->pLayout_4_->pRectDefinitions_8_[i];
-            func_02020520(rect);
+            ClearCanvasRect_02020520(rect);
             rect->characterOffset_0_ = rectDefinition->characterOffset_4_;
             rect->x_4_ = rectDefinition->x_8_;
             rect->y_6_ = rectDefinition->y_9_;

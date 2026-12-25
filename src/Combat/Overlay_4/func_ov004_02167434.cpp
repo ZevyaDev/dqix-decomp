@@ -39,7 +39,7 @@ extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3* qu
 extern "C" int CancelQuest_02095d30(struct QuestManager_02065990_3* questManager, int questId, int isFlagsCleared);
 extern "C" void BuildQuestLists_ov004_02166198(void);
 extern "C" void func_ov004_02165f2c(void);
-extern "C" void func_ov004_02165ef4(void* arg0);
+extern "C" void ResetQuestListPageNumbers_ov004_02165ef4(void* menu);
 extern "C" void MoveQuestListCursorToQuest_ov004_02166730(void* menu, int questNumber);
 extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void* menu, int id);
 extern "C" void ReloadQuestDisplay_0208bf28(struct QuestDisplay_02065990_2* display, int questNumber, unsigned char isExtraQuest);
@@ -81,7 +81,7 @@ extern "C" ARM int CancelSelectedQuest_ov004_02167434(void* menu) {
     struct Struct_ov004_02167434* questList = inline_ov004_02167434();
     struct Struct_ov004_02167434_2* quest = questList->pFirstShownQuest_8_;
     if (questList->shownQuestCount_4c_ != 0 && quest != 0) {
-        func_ov004_02165ef4(menu);
+        ResetQuestListPageNumbers_ov004_02165ef4(menu);
         short questIndex = 0;
         while (quest != 0 && selectedIndex != questIndex) {
             if (quest->pNext_8_ == 0) {

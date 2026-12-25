@@ -50,7 +50,7 @@ extern "C" EffectManager_02057de0_2* GetEffectManager_02057924();
 extern "C" void func_020c9be0();
 extern "C" void LoadEffectResource_02057de0(EffectManager_02057de0_2*, int, SafeAllocator*, int, int);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
-extern "C" void func_ov000_02182114(char*);
+extern "C" void ResetHitsBanner_ov000_02182114(char*);
 extern "C" void func_ov000_0218214c(void*, SafeAllocator*, const void*);
 extern "C" char* GetBattleNumberPopups_02039e70();
 extern "C" void ResetBattleNumberPopups_02039e7c(void*);
@@ -149,7 +149,7 @@ extern "C" ARM void LoadCommonBattleGraphics_ov000_02166a94(Struct_ov000_02166a9
         battleScene->cursorSprites_5600_[1].polygonID_0_ = 0x3e;
     }
     char* hitsBanner = battleScene->hitsBanner_6ffc_;
-    func_ov000_02182114(hitsBanner);
+    ResetHitsBanner_ov000_02182114(hitsBanner);
     func_ov000_0218214c(hitsBanner, sixthAllocator, g_fileScratchSpace);
     char* battleNumberPopups = GetBattleNumberPopups_02039e70();
     ResetBattleNumberPopups_02039e7c(battleNumberPopups);

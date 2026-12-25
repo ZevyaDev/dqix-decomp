@@ -32,11 +32,11 @@ extern "C" void UploadNPCSpriteTextures_0203dde0(Struct_0203dde0_2* npcManager);
 extern "C" void* func_0202ae18(void);
 extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, int alpha, int polygonId);
 extern "C" void DrawWorldEffects_02057a10(Struct_02057a10* effectManager);
-extern "C" void func_ov017_02196398(unsigned int* arg0);
+extern "C" void DrawFieldCharacters_ov017_02196398(unsigned int* gameResources);
 extern "C" void func_020a66a4(Struct_020a66a4_2* arg0);
 extern "C" void func_020aca30(Struct_020aca30* arg0);
 extern "C" void func_ov017_021b8420(void* arg0);
-extern "C" void func_ov017_021c164c(void* arg0);
+extern "C" void DrawAbbeyTask3D_ov017_021c164c(void* task);
 extern "C" void func_ov017_021b65d8(void* arg0);
 extern "C" void func_0208f820(Struct_0208f820* arg0);
 extern "C" Struct_0208f410_3* GetFieldItemSpotMarkers_0208e9e8();
@@ -144,7 +144,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
     if (gameResources->isEffectDrawnFirst_4488_ != 0 && TestFlags04((GameResources*)(gameResources->unknown_0_), 0x20) == 0) {
         DrawWorldEffects_02057a10(effectManager);
     }
-    func_ov017_02196398(gameResources->unknown_0_);
+    DrawFieldCharacters_ov017_02196398(gameResources->unknown_0_);
     if (TestFlags04((GameResources*)(gameResources->unknown_0_), 0x20000) == 0) {
         func_020a66a4((Struct_020a66a4_2*)gameResources);
     }
@@ -158,7 +158,7 @@ extern "C" ARM void DrawField3D_ov017_02195bbc(Struct_ov017_02195bbc* gameResour
         func_ov017_021b8420(gameResources->pBattleManager_3718_);
     }
     if (gameResources->unknown_3b50_[3] != 0) {
-        func_ov017_021c164c(gameResources->unknown_3b50_);
+        DrawAbbeyTask3D_ov017_021c164c(gameResources->unknown_3b50_);
     }
     if (gameResources->pBattleTransitionTask_3b5c_[3] != 0) {
         func_ov017_021b65d8(gameResources->pBattleTransitionTask_3b5c_);

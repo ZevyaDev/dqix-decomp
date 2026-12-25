@@ -29,7 +29,7 @@ extern "C" Struct_0206f7f4* GetFacilityTags_0206f504();
 extern "C" short func_0206f7f4(Struct_0206f7f4*, int);
 extern "C" void func_ov003_02158bb8(Struct_ov017_021ba998*);
 extern "C" void SetChurchVisitType_ov003_02159174(void*, unsigned char);
-extern "C" void func_ov003_02158a84(Struct_ov017_021ba998*, SafeAllocator*);
+extern "C" void AllocateChurchBuffers_ov003_02158a84(Struct_ov017_021ba998*, SafeAllocator*);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov003_02159240(void*);
 extern "C" int UpdateChurch_ov003_02158e94(Struct_ov017_021ba998*, int);
@@ -75,7 +75,7 @@ extern "C" ARM void UpdateChurchTask_ov017_021ba998(Struct_ov017_021ba998_2* chu
         func_ov003_02158bb8(churchTask->pChurch_1c_);
         SetChurchVisitType_ov003_02159174(churchTask->pChurch_1c_, churchTask->visitType_20_);
         churchTask->pChurch_1c_->stringFileIndex_5a0_ = churchTask->stringFileIndex_21_;
-        func_ov003_02158a84(churchTask->pChurch_1c_, &churchTask->allocator_8_);
+        AllocateChurchBuffers_ov003_02158a84(churchTask->pChurch_1c_, &churchTask->allocator_8_);
         ++churchTask->step_22_;
     } else if (churchTask->step_22_ == 1) {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4()) func_ov003_02159240(churchTask->pChurch_1c_);

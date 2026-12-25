@@ -64,7 +64,7 @@ struct Struct_020200c0_8 : GameObject {
 
 extern "C" Struct_020200c0_6* GetMessageWindow_020421a0(void);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" void func_02020520(struct Struct_020200c0_3* arg0);
+extern "C" void ClearCanvasRect_02020520(struct Struct_020200c0_3* rect);
 extern "C" void BuildCanvasRectsFromMetatile_0205b890(struct Struct_020200c0_3* rects, int rectCapacity, int metatile);
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
@@ -101,7 +101,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
     memcpy(characterData, (void*)0x06600000, 0x800);
 
     Struct_020200c0_3 rects;
-    func_02020520(&rects);
+    ClearCanvasRect_02020520(&rects);
     BuildCanvasRectsFromMetatile_0205b890(&rects, 1, metatile);
     Canvas_020200c0_4 canvas;
     InitCanvas_0205b20c(&canvas);
@@ -186,7 +186,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
     memcpy(characterData, (void*)0x06600000, 0x800);
 
     Struct_020200c0_3 rects;
-    func_02020520(&rects);
+    ClearCanvasRect_02020520(&rects);
     BuildCanvasRectsFromMetatile_0205b890(&rects, 1, metatile);
     Canvas_020200c0_4 canvas;
     InitCanvas_0205b20c(&canvas);

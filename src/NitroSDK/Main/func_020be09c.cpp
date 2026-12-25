@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_020bd79c(unsigned int arg0);
+extern "C" int GetSoundFileSize_020bd79c(unsigned int fileId);
 extern "C" int func_020bd7c4(unsigned int arg0, void* arg1, int arg2, int arg3);
 struct Struct_020bbf84_2;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
@@ -9,7 +9,7 @@ void CleanCacheRange(const void* addr, unsigned int size);
 
 // USA: func_020be09c
 extern "C" ARM void* func_020be09c(unsigned int arg0, Type_020bbf84 arg1, int arg2, int arg3, struct Struct_020bbf84_2* arg4) {
-    unsigned int var0 = func_020bd79c(arg0);
+    unsigned int var0 = GetSoundFileSize_020bd79c(arg0);
     if (!var0) {
         return 0;
     }

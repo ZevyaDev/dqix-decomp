@@ -53,7 +53,7 @@ extern "C" ARM void func_02029140(int arg0, int arg1, void* arg2) {
 #if defined(jpn)
     int var3 = *(((int*)&gScreenBitmap_020fe9a4) + 1);
 #else
-    int var3 = glyphBitmapContext.unknown_4_;
+    int var3 = glyphBitmapContext.textColorIndex_4_;
 #endif
     unsigned char var4 = (&gScreenBitmapTextColorIndices_020e7380)[var3];
 

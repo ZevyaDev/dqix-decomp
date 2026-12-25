@@ -45,7 +45,7 @@ struct Struct_ov024_021ea584_4 : GameObject {
     unsigned char* unknown_150_;
 };
 extern "C" int IsDoubleAttackWeaponEquipped_020850d0(unsigned char*);
-extern "C" void func_ov000_0215cd80(void*);
+extern "C" void ResetActionChain_ov000_0215cd80(void*);
 static inline int inline_ov000_02169850(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
 // USA: func_ov024_021ea584
@@ -72,5 +72,5 @@ extern "C" ARM void func_ov024_021ea584(Struct_ov024_021ea584* arg0, int arg1, i
         if (arg2 != arg0->pBattle_10_->unknown_8e50_) arg0->pBattle_10_->unknown_8e83_ = 0;
         arg0->pBattle_10_->unknown_8e50_ = arg2;
         arg0->pBattle_10_->unknown_8e58_ = arg0->pCurrentAction_4_;
-    } else func_ov000_0215cd80(arg0->pBattle_10_);
+    } else ResetActionChain_ov000_0215cd80(arg0->pBattle_10_);
 }

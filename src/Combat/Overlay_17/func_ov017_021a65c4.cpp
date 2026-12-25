@@ -5,7 +5,7 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 struct Struct_ov017_021a65c4;
 
-extern "C" void func_ov017_021a6608(Struct_ov017_021a65c4* arg0);
+extern "C" void ResetArrivalEffectTask_ov017_021a6608(Struct_ov017_021a65c4* task);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
 #if defined(jpn)
@@ -20,7 +20,7 @@ extern "C" ARM void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, u
 	char* resourcesBase = (char*)resources + 0x3000;
 	Queue_0201bdac_2* queue = *(Queue_0201bdac_2**)(resourcesBase + kList);
 	Struct_ov017_021a65c4* task = *(Struct_ov017_021a65c4**)(resourcesBase + kNode);
-	func_ov017_021a6608(task);
+	ResetArrivalEffectTask_ov017_021a6608(task);
 	*((unsigned char*)task + 0xc) = arrivalKind;
 	if (isBattleManagerKept != 0) {
 		*((unsigned char*)task + 0xb) = 1;

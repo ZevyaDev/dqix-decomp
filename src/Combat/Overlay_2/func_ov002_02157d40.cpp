@@ -124,7 +124,7 @@ extern "C" void SetEquippedItem_02052d7c(void* gameObject, signed char slot, int
 extern "C" void AddEquipmentToBag_0207c378(void* bag, short itemId, int count, unsigned int category);
 
 extern "C" void func_020a818c(void* arg0, void* arg1);
-extern "C" void func_020a8304(void* arg0);
+extern "C" void ListFlaggedDestinations_020a8304(void* destinationList);
 extern "C" void ResetActionContext_ov002_021536e0(void* actionContext);
 extern "C" int ApplyFieldActionEffects_ov002_021536ec(void* actionContext, void* request, int arg2);
 extern "C" void func_ov002_0216c42c(void* arg0, void* arg1, void* arg2);
@@ -500,7 +500,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 menu->pDestinationList_2474_ = (struct Struct_ov002_02157634_6*)((SafeAllocator*)menu->listAllocator_8a0_)->Allocate(0x10);
                 func_020a8170(menu->pDestinationList_2474_);
                 func_020a818c(menu->pDestinationList_2474_, menu->listAllocator_8a0_);
-                func_020a8304(menu->pDestinationList_2474_);
+                ListFlaggedDestinations_020a8304(menu->pDestinationList_2474_);
                 if (menu->pDestinationList_2474_->entryCount_c_ == 0) {
                     menu->secondMessageId_1c2a_ = -1;
                     menu->hasPendingMessage_248a_ = 1;

@@ -316,7 +316,7 @@ extern "C" short func_ov000_02154c68(void* arg0, int arg1, struct Struct_ov024_0
 extern "C" int RedirectToCoveringAlly_ov024_021e9b74(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* action);
 extern "C" int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_021ea4d0* actionRunner, short* actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* action, unsigned char* isReflected);
 extern "C" int func_ov024_021ea584(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3);
-extern "C" void func_ov000_0215cd80(void* arg0);
+extern "C" void ResetActionChain_ov000_0215cd80(void* battle);
 extern "C" int func_ov000_02156f98(void* arg0, int arg1, struct Struct_ov024_021eaa50_2* arg2);
 extern "C" int func_ov000_02156e30(void* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3);
 extern "C" int RollActionHit_ov000_02156648(void* battle, int attackerIndex, int targetIndex, struct Struct_ov024_021eb5d0_5* target, struct Struct_ov024_021eaa50_2* actionData, struct Struct_ov024_021eb5d0_9* action, int isHitGuaranteed);
@@ -647,7 +647,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             else actionRunner->pCurrentAction_4_->flags_c_.unknown_0_5_ = 1;
         }
         if (isCounterattack == 0 && actionRunner->isRedirected_77_ == 0) func_ov024_021ea584(actionRunner, currentActorIndex, currentTargetIndex, actionData);
-        else func_ov000_0215cd80(actionRunner->pBattle_10_);
+        else ResetActionChain_ov000_0215cd80(actionRunner->pBattle_10_);
         if (effectType != 0x12 && effectType != 0x21) {
             struct Struct_ov024_021eb5d0_12* currentTarget = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, currentTargetIndex);
             if (currentTarget == 0) continue;
@@ -767,7 +767,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             if (actionRunner->pTarget_c_->flags_1c_.unknown_0_1_ != 0 || actionRunner->pTarget_c_->flags_1c_.unknown_0_2_ != 0) {
                 isHit = 0;
                 damage = 0;
-                func_ov000_0215cd80(actionRunner->pBattle_10_);
+                ResetActionChain_ov000_0215cd80(actionRunner->pBattle_10_);
                 void* party = GetParty_02010828((GameState*)(Struct_0203d028_2*)GameState::GetInstance());
                 if (actionRunner->pTarget_c_->flags_1c_.unknown_0_2_ != 0) {
                     if (IsInParty_02086ef0((Party_02048150*)party, currentTargetIndex) != 0) {
@@ -786,7 +786,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
                     }
                 }
             }
-            func_ov000_0215cd80(actionRunner->pBattle_10_);
+            ResetActionChain_ov000_0215cd80(actionRunner->pBattle_10_);
         }
         actionRunner->isEffectApplied_75_ = 1;
         struct Struct_ov024_021eb5d0_6* result = (actionRunner->*data_ov024_021ff508[effectType])(currentActorIndex, currentTargetIndex, appliedActionData, damage, &damageState.flags_4_, isHit);

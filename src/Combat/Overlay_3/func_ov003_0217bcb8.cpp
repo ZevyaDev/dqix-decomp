@@ -10,9 +10,9 @@ struct Struct_ov003_02173c40 {
     class SafeAllocator modelAllocator_4_;
     class SafeAllocator subBGAllocator_18_;
     class SafeAllocator mainBGAllocator_2c_;
-    unsigned char unknown_40_[0x20];
-    unsigned char unknown_60_[0x20];
-    unsigned char unknown_80_[0xac];
+    unsigned char subBGLayer_40_[0x20];
+    unsigned char mainBGLayer_60_[0x20];
+    unsigned char enemyModel_80_[0xac];
     unsigned char unknown_12c_;
     signed char legacyBossID_12d_;
     int modelLoadTaskId_130_;
@@ -24,29 +24,29 @@ struct Struct_ov003_02173c40 {
     unsigned char unknown_142_;
     unsigned char unknown_143_;
     unsigned char unknown_144_[0x160 - 0x144];
-    int unknown_160_;
+    int pScrollingBackground_160_;
 };
 
-// USA: func_ov003_0217bcb8
-extern "C" ARM void func_ov003_0217bcb8(Struct_ov003_02173c40* arg0) {
-    arg0->pParentAllocator_0_ = 0;
-    arg0->modelAllocator_4_.ResetAllocatorPointer();
-    arg0->subBGAllocator_18_.ResetAllocatorPointer();
-    arg0->mainBGAllocator_2c_.ResetAllocatorPointer();
-    ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_40_))->Reset();
-    ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_60_))->Reset();
-    ((Object3D*)arg0->unknown_80_)->Initialize();
-    arg0->unknown_12c_ = 0;
-    int var0 = arg0->unknown_12c_ - 1;
-    arg0->legacyBossID_12d_ = var0;
-    arg0->modelLoadTaskId_130_ = var0;
-    arg0->enemyAppearanceBGLoadTaskId_134_ = var0;
-    arg0->scriptBGLoadTaskId_138_ = var0;
-    arg0->enemyAppearanceScriptLoadTaskId_13c_ = var0;
-    arg0->unknown_140_ = 0;
-    arg0->unknown_141_ = 0;
-    arg0->unknown_143_ = 0;
-    arg0->unknown_142_ = 0;
-    arg0->unknown_160_ = 0;
-    *(short*)((char*)arg0 + 0x15c) = 0;
+// USA: ResetLegacyBossMapGift_ov003_0217bcb8
+extern "C" ARM void ResetLegacyBossMapGift_ov003_0217bcb8(Struct_ov003_02173c40* legacyBossMapGift) {
+    legacyBossMapGift->pParentAllocator_0_ = 0;
+    legacyBossMapGift->modelAllocator_4_.ResetAllocatorPointer();
+    legacyBossMapGift->subBGAllocator_18_.ResetAllocatorPointer();
+    legacyBossMapGift->mainBGAllocator_2c_.ResetAllocatorPointer();
+    ((BGLayer*)((BGLayer_02020cb8*)legacyBossMapGift->subBGLayer_40_))->Reset();
+    ((BGLayer*)((BGLayer_02020cb8*)legacyBossMapGift->mainBGLayer_60_))->Reset();
+    ((Object3D*)legacyBossMapGift->enemyModel_80_)->Initialize();
+    legacyBossMapGift->unknown_12c_ = 0;
+    int noTaskId = legacyBossMapGift->unknown_12c_ - 1;
+    legacyBossMapGift->legacyBossID_12d_ = noTaskId;
+    legacyBossMapGift->modelLoadTaskId_130_ = noTaskId;
+    legacyBossMapGift->enemyAppearanceBGLoadTaskId_134_ = noTaskId;
+    legacyBossMapGift->scriptBGLoadTaskId_138_ = noTaskId;
+    legacyBossMapGift->enemyAppearanceScriptLoadTaskId_13c_ = noTaskId;
+    legacyBossMapGift->unknown_140_ = 0;
+    legacyBossMapGift->unknown_141_ = 0;
+    legacyBossMapGift->unknown_143_ = 0;
+    legacyBossMapGift->unknown_142_ = 0;
+    legacyBossMapGift->pScrollingBackground_160_ = 0;
+    *(short*)((char*)legacyBossMapGift + 0x15c) = 0;
 }

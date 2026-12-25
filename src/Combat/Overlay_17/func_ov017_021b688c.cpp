@@ -61,7 +61,7 @@ extern "C" void CreatePattyPavoMenuAllocators_ov003_0215f8cc(Struct_ov017_021b68
 extern "C" void DisableCameraTurning_020a27b8(unsigned char*);
 extern "C" int UpdatePattyPavoMenu_ov003_0215fce8(Struct_ov017_021b688c*, unsigned int);
 extern "C" void ClosePattyPavoMenu_ov003_0215fb94(Struct_ov017_021b688c*);
-extern "C" void func_ov017_021b67d8(Struct_ov017_021b688c_2*);
+extern "C" void FreePattyMenuTaskMemory_ov017_021b67d8(Struct_ov017_021b688c_2*);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
@@ -116,7 +116,7 @@ extern "C" ARM void UpdatePattyMenuTask_ov017_021b688c(Struct_ov017_021b688c_2* 
     } else if (task->step_1d_ == 3) {
         DISPCNT = (task->pPattyMenu_24_->savedMainScreenLayers_330_ << 8) | (DISPCNT & ~0x1f00);
         task->step_1d_++;
-        func_ov017_021b67d8(task);
+        FreePattyMenuTaskMemory_ov017_021b67d8(task);
         task->isFinished_1_ = 1;
         Queue_02038598_5* taskQueue = (Queue_02038598_5*)gameResources->unknown_ptr_array_36fc[0];
         if (IsTypeInQueue_02046b60(taskQueue, 4) || IsTypeInQueue_02046b60(taskQueue, 0x18)) {

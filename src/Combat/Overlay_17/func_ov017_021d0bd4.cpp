@@ -9,12 +9,12 @@ struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" void func_ov017_021954c4(void* arg0, int arg1);
 extern "C" void func_ov017_0219541c(void* arg0, int arg1, char* arg2);
-extern "C" void func_ov017_021afae8(unsigned char* arg0, int arg1);
-extern "C" void func_ov017_021afafc(unsigned char* arg0, int arg1);
+extern "C" void SetJoinPlayerPrepared_ov017_021afae8(unsigned char* joinTask, int senderIndex);
+extern "C" void SetJoinPlayerStatesApplied_ov017_021afafc(unsigned char* joinTask, int senderIndex);
 extern "C" void func_ov017_021afb10(void* arg0);
-extern "C" void func_ov017_021afb1c(void* arg0);
+extern "C" void SetJoinMemberDetailsSent_ov017_021afb1c(void* joinTask);
 extern "C" void func_ov017_021afb28(void* arg0);
-extern "C" void func_ov017_021afb34(void* arg0, int arg1);
+extern "C" void SetJoinPlayerReadyToFinish_ov017_021afb34(void* joinTask, int senderIndex);
 extern "C" void func_ov017_021afb84(void* arg0, int arg1);
 
 struct Struct_ov017_021d0bd4_2 {
@@ -62,12 +62,12 @@ extern "C" ARM void HandleJoinLeaveProgressPacket_ov017_021d0bd4(int senderIndex
     }
     case 1:
         if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0) {
-            func_ov017_021afae8(joinTask, (unsigned char)senderIndex);
+            SetJoinPlayerPrepared_ov017_021afae8(joinTask, (unsigned char)senderIndex);
         }
         break;
     case 2:
         if (GetOwnProtagonistObjectIndex_0202c1a4(wireless) == 0) {
-            func_ov017_021afafc(joinTask, (unsigned char)senderIndex);
+            SetJoinPlayerStatesApplied_ov017_021afafc(joinTask, (unsigned char)senderIndex);
         }
         break;
     case 3:
@@ -76,13 +76,13 @@ extern "C" ARM void HandleJoinLeaveProgressPacket_ov017_021d0bd4(int senderIndex
         }
         break;
     case 4:
-        func_ov017_021afb1c(joinTask);
+        SetJoinMemberDetailsSent_ov017_021afb1c(joinTask);
         break;
     case 5:
         func_ov017_021afb28(joinTask);
         break;
     case 6:
-        func_ov017_021afb34(joinTask, (unsigned char)senderIndex);
+        SetJoinPlayerReadyToFinish_ov017_021afb34(joinTask, (unsigned char)senderIndex);
         break;
     case 7:
         func_ov017_021afb84(joinTask, 2);

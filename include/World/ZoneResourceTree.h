@@ -13,7 +13,7 @@ struct Struct_020130b0;
 struct Struct_020130e0;
 struct Struct_020177d4_3;
 
-extern "C" void func_02013018(Struct_02013018 *arg0);
+extern "C" void InitBMDJEntry_02013018(Struct_02013018 *entry);
 extern "C" void func_020130b0(Struct_020130b0 *arg0, Struct_020130b0 *arg1);
 extern "C" void func_020130e0(Struct_020130e0 *arg0, Struct_020130e0 *arg1);
 extern "C" int func_0201f1b0(Struct_020177d4_3 *arg0, int arg1);

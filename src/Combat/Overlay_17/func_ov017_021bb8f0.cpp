@@ -5,21 +5,21 @@ extern "C" void func_0208be90(void*);
 extern "C" int IsOverlayLoaded_020a18f4(unsigned int overlayId);
 extern "C" void ReplaceMapWithBlankScreen_ov001_0215686c(int isOverlayLoaded);
 
-// USA: func_ov017_021bb8f0
-extern "C" ARM void func_ov017_021bb8f0(char* arg0) {
+// USA: CopyEventTaskToVRAM_ov017_021bb8f0
+extern "C" ARM void CopyEventTaskToVRAM_ov017_021bb8f0(char* eventTask) {
 	#if defined(jpn)
-    void* var0 = *(void**)(arg0 + 0x15c);
+    void* staffRollPlayer = *(void**)(eventTask + 0x15c);
 #else
-    void* var0 = *(void**)(arg0 + 0x160);
+    void* staffRollPlayer = *(void**)(eventTask + 0x160);
 #endif
-	if (var0 != NULL) func_ov028_021d9188(var0);
+	if (staffRollPlayer != NULL) func_ov028_021d9188(staffRollPlayer);
 	#if defined(jpn)
-    void* var1 = *(void**)(arg0 + 0x11c);
+    void* questDisplay = *(void**)(eventTask + 0x11c);
 #else
-    void* var1 = *(void**)(arg0 + 0x120);
+    void* questDisplay = *(void**)(eventTask + 0x120);
 #endif
-    if (var1 != NULL) func_0208be90(var1);
-	int var2 = IsOverlayLoaded_020a18f4(1);
-	if (var2 == 0) return;
-	ReplaceMapWithBlankScreen_ov001_0215686c(var2);
+    if (questDisplay != NULL) func_0208be90(questDisplay);
+	int isOverlayLoaded = IsOverlayLoaded_020a18f4(1);
+	if (isOverlayLoaded == 0) return;
+	ReplaceMapWithBlankScreen_ov001_0215686c(isOverlayLoaded);
 }

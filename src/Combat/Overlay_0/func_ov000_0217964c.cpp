@@ -12,7 +12,7 @@ enum { Enum_ov000_0217964c_92=0x28, Enum_ov000_0217964c_2400=0x800, Enum_ov000_0
 #else
 enum { Enum_ov000_0217964c_92=0x5c, Enum_ov000_0217964c_2400=0x960, Enum_ov000_0217964c_16=16, Enum_ov000_0217964c_8=8, Enum_ov000_0217964c_16_2=0x10, Enum_ov000_0217964c_5=5 };
 #endif
-extern "C" void func_020dcfc8(int arg0, char* arg1);
+extern "C" void GetItemDescription_020dcfc8(int itemId, char* buffer);
 struct Struct_ov000_0217964c {
     char unknown_0_[Enum_ov000_0217964c_92];
     char* pTextBuffer_5c_;
@@ -93,7 +93,7 @@ extern "C" ARM void ShowPanelItemDescription_ov000_0217964c(Struct_ov000_02176e3
     if (item->itemId_18_ <= 0) {
         return;
     }
-    func_020dcfc8(item->itemId_18_, textBuffer);
+    GetItemDescription_020dcfc8(item->itemId_18_, textBuffer);
 #if !defined(jpn)
     func_02046608(GetMessageWindow_020421a0(), 0xa, textBuffer, expandedText, 0x72, 0, 0);
 #endif

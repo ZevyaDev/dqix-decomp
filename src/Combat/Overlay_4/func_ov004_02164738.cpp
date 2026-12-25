@@ -34,8 +34,8 @@ extern "C" int RunTrigger_020649b0(void* flagManager, int triggerType, void* tri
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" int func_0201b5d8(int arg0);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
-extern "C" void func_020118fc(void* arg0);
-extern "C" void func_020119e8(void* arg0);
+extern "C" void ClearTreasureMapRequest_020118fc(void* gameState);
+extern "C" void ClearCanvassChoosingFlag_020119e8(void* gameState);
 extern "C" void ClearPendingMapName_02011ad4(char* gameState);
 extern "C" int GetMessageWindow_020421a0(void);
 
@@ -92,8 +92,8 @@ extern "C" ARM int CloseTreasureMapScreen_ov004_02164738(void* menu) {
         }
     }
 
-    func_020118fc(gameState);
-    func_020119e8(gameState);
+    ClearTreasureMapRequest_020118fc(gameState);
+    ClearCanvassChoosingFlag_020119e8(gameState);
     ClearPendingMapName_02011ad4((char*)gameState);
     *(unsigned char*)(GetMessageWindow_020421a0() + 0x1000 + Enum_ov004_02164738_2402) = 0;
     return 0;

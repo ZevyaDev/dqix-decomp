@@ -105,7 +105,7 @@ extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsDefeatedMonsterListCancelPressed_ov014_02186ff0(char*);
 extern "C" Struct_020a95a4_5* func_ov014_02187450(Struct_ov014_02187450*, Struct_ov014_02187450_2*);
 extern "C" void func_ov014_02184f10(Struct_ov014_02184f10*, int, int);
-extern "C" void func_ov014_02184e3c(unsigned char*);
+extern "C" void PlayNextMonsterAnimation_ov014_02184e3c(unsigned char*);
 
 extern "C" {
 void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov014_02186bc8* defeatedMonsterList);
@@ -186,7 +186,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
                 inline_ov014_02188010_2(defeatedMonsterList, confirmedMonsterListItem, inline_ov014_02188010(defeatedMonsterList, confirmedMonsterListItem));
             }
             else
-                func_ov014_02184e3c((unsigned char*)defeatedMonsterList);
+                PlayNextMonsterAnimation_ov014_02184e3c((unsigned char*)defeatedMonsterList);
         }
         else if (g_keyManager.TestKeysPressed(0x800))
             func_ov014_02184dcc(defeatedMonsterList);

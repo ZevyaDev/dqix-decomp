@@ -8,7 +8,7 @@ extern "C" void* func_ov023_021f6dd8(void* arg0, int arg1);
 extern "C" void ReserveOBJVRAMRange_ov023_021f6d14(void* objectList, void* range);
 
 struct Struct_02076080;
-extern "C" void func_02076928(struct Struct_02076080* arg0, int arg1);
+extern "C" void SetOBJSPRSpriteAnimation_02076928(struct Struct_02076080* sprite, int animationIndex);
 
 extern "C" {
     void LoadOBJSPRSprite_02076080(void* sprite, void* allocator, int fileData, int fileSize);
@@ -34,6 +34,6 @@ extern "C" ARM void LoadMenuObjectOBJSPRSprite_ov023_021fb9c4(void* object, void
     SafeAllocator* allocator = (SafeAllocator*)((char*)heap + 4);
     allocator->GetSizeWithLargestBlockRemoved();
     LoadOBJSPRSprite_02076080((char*)object + 0x20, (char*)heap + 4, fileData, fileSize);
-    func_02076928((struct Struct_02076080*)((char*)object + 0x20), 1);
+    SetOBJSPRSpriteAnimation_02076928((struct Struct_02076080*)((char*)object + 0x20), 1);
     allocator->GetSizeWithLargestBlockRemoved();
 }

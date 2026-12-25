@@ -11,19 +11,19 @@ struct Struct_0201c1c8 {
 };
 
 struct Struct_0205ec40 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned short zoneId_0_;
+    unsigned char startStoryChapter_2_;
+    unsigned char endStoryChapter_3_;
+    unsigned char startStoryStep_4_;
+    unsigned char endStoryStep_5_;
     unsigned char triggerType_6_;
-    int unknown_8_;
-    int unknown_c_;
+    int pConditions_8_;
+    int pActions_c_;
     int pNextSameType_10_;
     int pNextType_14_;
 };
 
-extern "C" void func_0205ec40(struct Struct_0205ec40* arg0);
+extern "C" void InitTrigger_0205ec40(struct Struct_0205ec40* trigger);
 extern "C" void ParseConditionsAndActions_0205ec70(SafeAllocator* allocator, int parameterCount, struct Struct_0201c1c8* parameters, void* outConditions, void* outActions);
 struct Struct_0205f9cc;
 extern "C" void AppendTriggerByType_020643fc(void* flagManager, struct Struct_0205f9cc* trigger);
@@ -56,15 +56,15 @@ extern "C" ARM int func_0205f9cc(struct Struct_0201c1c8* arg0, int arg1) {
         return 1;
     }
 
-    func_0205ec40(var9);
-    var9->unknown_0_ = var0;
-    var9->unknown_2_ = var1;
-    var9->unknown_3_ = var3;
-    var9->unknown_4_ = var2;
-    var9->unknown_5_ = var4;
+    InitTrigger_0205ec40(var9);
+    var9->zoneId_0_ = var0;
+    var9->startStoryChapter_2_ = var1;
+    var9->endStoryChapter_3_ = var3;
+    var9->startStoryStep_4_ = var2;
+    var9->endStoryStep_5_ = var4;
     var9->triggerType_6_ = ((Script::Parameter*)&arg0[5])->ToInt();
 
-    ParseConditionsAndActions_0205ec70(var8, arg1 - 6, &arg0[6], &var9->unknown_8_, &var9->unknown_c_);
+    ParseConditionsAndActions_0205ec70(var8, arg1 - 6, &arg0[6], &var9->pConditions_8_, &var9->pActions_c_);
 
     AppendTriggerByType_020643fc(&data_02108844, (struct Struct_0205f9cc*)var9);
     return 1;

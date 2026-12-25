@@ -46,15 +46,15 @@ extern "C" short* GetEquippedItems_02052e14(PartyMember_02052e14* gameObject);
 
 extern "C" unsigned char data_ov005_0215cbd4[8];
 
-// USA: func_ov005_02155544
-extern "C" ARM void func_ov005_02155544(Struct_ov005_02153954* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_ov005_02153ba4_2* var1 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, var1->memberIndex_4fc_);
-    short* var3 = GetEquippedItems_02052e14((PartyMember_02052e14*)var2);
-    for (int var4 = 0; var4 < 8; var4++) {
-        Struct_ov005_02153ba4* var5 = &arg0->itemSlots_2d90_[var4];
-        var5->itemId_0_ = var3[data_ov005_0215cbd4[var4]];
-        var5->unknown_2_ = 1;
+// USA: FillEquipMenuEquippedItemSlots_ov005_02155544
+extern "C" ARM void FillEquipMenuEquippedItemSlots_ov005_02155544(Struct_ov005_02153954* equipMenuUI) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, equipMenu->memberIndex_4fc_);
+    short* equippedItems = GetEquippedItems_02052e14((PartyMember_02052e14*)member);
+    for (int i = 0; i < 8; i++) {
+        Struct_ov005_02153ba4* itemSlot = &equipMenuUI->itemSlots_2d90_[i];
+        itemSlot->itemId_0_ = equippedItems[data_ov005_0215cbd4[i]];
+        itemSlot->unknown_2_ = 1;
     }
 }

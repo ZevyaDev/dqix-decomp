@@ -25,7 +25,7 @@ struct Struct_ov014_02184700_3 {
 };
 typedef void (Struct_ov014_02184700_3::*Type_02000c9c_9)();
 extern "C" {
-void func_ov014_02185c48(void*);
+void QueueMonsterListEmblemBGLoad_ov014_02185c48(void*);
 void* FindMonsterInfo_02097224(void*, short);
 extern void* data_ov014_02189800[4];
 extern Type_02000c9c_9 gNullMemberFunctionPointer_020e6d5c;
@@ -36,7 +36,7 @@ extern const char gRunAnimationName_ov014_021895ce[];
 }
 
 extern "C" ARM void UpdateMonsterPage_ov014_02184700(Struct_ov014_02184700_3* monsterPage) {
-    func_ov014_02185c48(monsterPage);
+    QueueMonsterListEmblemBGLoad_ov014_02185c48(monsterPage);
     if (monsterPage->pModelObject_40_) {
         monsterPage->pModelObject_40_->AdvanceEffects();
         int defaultFacing = 0;

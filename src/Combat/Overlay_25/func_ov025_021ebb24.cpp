@@ -29,27 +29,27 @@ struct Struct_ov025_021ebb24 {
     short resultElapsedTime_3c_;
 };
 
-// USA: func_ov025_021ebb24
-extern "C" ARM void func_ov025_021ebb24(struct Struct_ov025_021ebb24* arg0) {
-    arg0->pAction_0_ = 0;
-    arg0->entryIndex_4_0_ = 0;
-    arg0->entryKind_4_6_ = 0;
-    arg0->shownListOrder_5_ = 0;
-    arg0->elapsedTime_8_ = 0;
-    arg0->duration_c_ = 0;
-    arg0->effectTime_10_ = 0;
-    arg0->firstResultTime_14_ = 0;
-    arg0->resultInterval_18_ = 0;
-    arg0->unknown_1c_ = 0;
-    arg0->effectId_20_ = -1;
-    arg0->soundEffectIndex_22_ = -1;
-    arg0->soundEffectTime_24_ = 0;
-    arg0->flags_6_ = 0;
-    arg0->effectPositionFlags_28_ = 0;
-    arg0->effectTransformFlags_2c_ = 0;
-    arg0->unknown_30_ = 0;
-    arg0->unknown_2e_ = 0;
-    arg0->scaleMode_38_ = 0;
-    arg0->shownResultCount_3a_ = 0;
-    arg0->resultElapsedTime_3c_ = 0;
+// USA: ResetResultDisplay_ov025_021ebb24
+extern "C" ARM void ResetResultDisplay_ov025_021ebb24(struct Struct_ov025_021ebb24* resultDisplay) {
+    resultDisplay->pAction_0_ = 0;
+    resultDisplay->entryIndex_4_0_ = 0;
+    resultDisplay->entryKind_4_6_ = 0;
+    resultDisplay->shownListOrder_5_ = 0;
+    resultDisplay->elapsedTime_8_ = 0;
+    resultDisplay->duration_c_ = 0;
+    resultDisplay->effectTime_10_ = 0;
+    resultDisplay->firstResultTime_14_ = 0;
+    resultDisplay->resultInterval_18_ = 0;
+    resultDisplay->unknown_1c_ = 0;
+    resultDisplay->effectId_20_ = -1;
+    resultDisplay->soundEffectIndex_22_ = -1;
+    resultDisplay->soundEffectTime_24_ = 0;
+    resultDisplay->flags_6_ = 0;
+    resultDisplay->effectPositionFlags_28_ = 0;
+    resultDisplay->effectTransformFlags_2c_ = 0;
+    resultDisplay->unknown_30_ = 0;
+    resultDisplay->unknown_2e_ = 0;
+    resultDisplay->scaleMode_38_ = 0;
+    resultDisplay->shownResultCount_3a_ = 0;
+    resultDisplay->resultElapsedTime_3c_ = 0;
 }

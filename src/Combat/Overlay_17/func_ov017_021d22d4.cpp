@@ -9,25 +9,25 @@ extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d22d4 {
-    unsigned short unknown_0_0_ : 2;
-    unsigned short unknown_0_2_ : 14;
+    unsigned short joiningPlayerIndex_0_0_ : 2;
+    unsigned short worldStateOffset_0_2_ : 14;
 };
 
-// USA: func_ov017_021d22d4
-extern "C" ARM void func_ov017_021d22d4(unsigned short arg0, unsigned short arg1, void* arg2) {
-    void* var0 = func_0202ae24();
-    unsigned char var1[0x14];
-    Struct_ov017_021d22d4* var2 = (Struct_ov017_021d22d4*)(var1 + 4);
-    var1[0] = 0x9d;
-    var2->unknown_0_0_ = arg0;
-    var2->unknown_0_2_ = arg1;
+// USA: QueueWorldStateChunkPacket_ov017_021d22d4
+extern "C" ARM void QueueWorldStateChunkPacket_ov017_021d22d4(unsigned short joiningPlayerIndex, unsigned short worldStateOffset, void* worldState) {
+    void* packetQueue = func_0202ae24();
+    unsigned char packet[0x14];
+    Struct_ov017_021d22d4* body = (Struct_ov017_021d22d4*)(packet + 4);
+    packet[0] = 0x9d;
+    body->joiningPlayerIndex_0_0_ = joiningPlayerIndex;
+    body->worldStateOffset_0_2_ = worldStateOffset;
 
-    int var3 = 0xe;
-    if ((unsigned int)(arg1 + 0xe) > 0x2e0) {
-        var3 = 0x2e0 - arg1;
+    int chunkSize = 0xe;
+    if ((unsigned int)(worldStateOffset + 0xe) > 0x2e0) {
+        chunkSize = 0x2e0 - worldStateOffset;
     }
-    if (var3 >= 0) {
-        memcpy((unsigned char*)var2 + 2, (unsigned char*)arg2 + arg1, var3);
-        QueueOutgoingPacket_0205e330(var0, var1, 0);
+    if (chunkSize >= 0) {
+        memcpy((unsigned char*)body + 2, (unsigned char*)worldState + worldStateOffset, chunkSize);
+        QueueOutgoingPacket_0205e330(packetQueue, packet, 0);
     }
 }

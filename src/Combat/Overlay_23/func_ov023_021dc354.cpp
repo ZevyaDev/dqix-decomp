@@ -10,7 +10,7 @@ extern "C" void RemoveLoadTask_ov023_021db2e4(volatile int* loadTaskId);
 extern "C" int GetFontLoader_02094a00(void);
 extern "C" void CancelFontLoad_02094ab0(void* loader);
 struct Struct_02075cdc;
-extern "C" void func_02075d58(struct Struct_02075cdc* arg0);
+extern "C" void ResetOBJSPRSprite_02075d58(struct Struct_02075cdc* sprite);
 extern "C" void RestoreSavedBGControlAndLayers_ov023_021dcd18(void* panel);
 extern "C" void InitItemInfoPanel_ov023_021dc134(void* panel, int itemId, int isEmbedded);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
@@ -70,10 +70,10 @@ extern "C" ARM void ReleaseItemInfoPanel_ov023_021dc354(struct ItemInfoPanel_ov0
     }
 
     if (panel->pNextItemSprite_c8_) {
-        func_02075d58(panel->pNextItemSprite_c8_);
+        ResetOBJSPRSprite_02075d58(panel->pNextItemSprite_c8_);
     }
     if (panel->pItemSprite_c4_) {
-        func_02075d58(panel->pItemSprite_c4_);
+        ResetOBJSPRSprite_02075d58(panel->pItemSprite_c4_);
     }
 
     if (panel->isEmbedded_77b_ != 1) {

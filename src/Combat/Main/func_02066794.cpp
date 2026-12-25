@@ -3609,18 +3609,18 @@ extern "C" ARM void func_0206cf44(unsigned char* arg0) {
     SetMessageWindowRect_02042b98(arg0, 2, var7, 0xfc, var8);
 }
 
-extern "C" ARM void func_0206cfd4(char* arg0) {
-    short var0 = *(short*)(arg0 + Enum_0206b7b0_2324);
-    short var1 = *(short*)(arg0 + Enum_0206b7b0_2324 + 4);
-    short var2 = *(short*)(arg0 + Enum_0206b7b0_324 + 4);
-    short var3 = *(short*)(arg0 + Enum_0206b7b0_324 + 6);
-    short var4 = *(short*)(arg0 + Enum_0206b7b0_2324 + 2);
-    short var5 = var0 + var1 - var2;
-    if (var5 < 0) var5 = 0;
-    short var6 = var4 - var3;
-    if (var6 < 0) var6 = 0;
-    *(short*)(arg0 + Enum_0206b7b0_324) = var5;
-    *(short*)(arg0 + Enum_0206b7b0_324 + 2) = var6;
+extern "C" ARM void func_0206cfd4(char* messageWindow) {
+    short frameX = *(short*)(messageWindow + Enum_0206b7b0_2324);
+    short frameWidth = *(short*)(messageWindow + Enum_0206b7b0_2324 + 4);
+    short choiceListWidth = *(short*)(messageWindow + Enum_0206b7b0_324 + 4);
+    short choiceListHeight = *(short*)(messageWindow + Enum_0206b7b0_324 + 6);
+    short frameY = *(short*)(messageWindow + Enum_0206b7b0_2324 + 2);
+    short choiceListX = frameX + frameWidth - choiceListWidth;
+    if (choiceListX < 0) choiceListX = 0;
+    short choiceListY = frameY - choiceListHeight;
+    if (choiceListY < 0) choiceListY = 0;
+    *(short*)(messageWindow + Enum_0206b7b0_324) = choiceListX;
+    *(short*)(messageWindow + Enum_0206b7b0_324 + 2) = choiceListY;
 }
 
 extern "C" ARM void GetMessageWindowShakeOffset_0206b804(char* messageWindow, int* offsetX, int* offsetY) {

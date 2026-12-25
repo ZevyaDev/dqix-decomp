@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_020a8304_3 { unsigned char unknown_0_; unsigned char unknown_1_; char unknown_2_[0x2c - 2]; };
+struct Struct_020a8304_3 { unsigned char unknown_0_; unsigned char listIndex_1_; char unknown_2_[0x2c - 2]; };
 struct Struct_020a8304 {
     struct Struct_020a8304_3* pDestinations_0_;
     char unknown_4_[2];
@@ -13,35 +13,35 @@ struct Struct_020a8304_2 {
     struct Struct_020a8304_3* pDestinations_0_;
     char unknown_4_[2];
     unsigned short destinationCount_6_;
-    struct Struct_020a8304_3* unknown_8_;
-    unsigned short unknown_c_;
+    struct Struct_020a8304_3* pFirstDestination_8_;
+    unsigned short entryCount_c_;
 };
 
-// USA: func_020a8304
-extern "C" ARM void func_020a8304(struct Struct_020a8304_2* arg0) {
-    int var0;
-    for (var0 = 0; var0 < arg0->destinationCount_6_; var0++) {
-        struct Struct_020a8304_3* var1 = (struct Struct_020a8304_3*)((char*)arg0->pDestinations_0_ + var0 * 0x2c);
-        var1->unknown_1_ = 0xff;
+// USA: ListFlaggedDestinations_020a8304
+extern "C" ARM void ListFlaggedDestinations_020a8304(struct Struct_020a8304_2* destinationList) {
+    int i;
+    for (i = 0; i < destinationList->destinationCount_6_; i++) {
+        struct Struct_020a8304_3* destination = (struct Struct_020a8304_3*)((char*)destinationList->pDestinations_0_ + i * 0x2c);
+        destination->listIndex_1_ = 0xff;
     }
-    arg0->unknown_8_ = 0;
-    arg0->unknown_c_ = 0;
-    struct Struct_020a8304_3* var2 = func_020a8458((struct Struct_020a8304*)arg0);
-    if (var2 == 0) {
+    destinationList->pFirstDestination_8_ = 0;
+    destinationList->entryCount_c_ = 0;
+    struct Struct_020a8304_3* currentDestination = func_020a8458((struct Struct_020a8304*)destinationList);
+    if (currentDestination == 0) {
         return;
     }
-    arg0->unknown_8_ = var2;
-    var2->unknown_1_ = 0;
-    arg0->unknown_c_ = arg0->unknown_c_ + 1;
-    unsigned char var3 = 1;
-    while (var2 != 0) {
-        struct Struct_020a8304_3* var4 = func_020a8458((struct Struct_020a8304*)arg0);
-        *(int*)((char*)var2 + 0x28) = (int)var4;
-        if (var4 != 0) {
-            var4->unknown_1_ = var3;
-            var3 = (unsigned char)(var3 + 1);
-            arg0->unknown_c_ = arg0->unknown_c_ + 1;
+    destinationList->pFirstDestination_8_ = currentDestination;
+    currentDestination->listIndex_1_ = 0;
+    destinationList->entryCount_c_ = destinationList->entryCount_c_ + 1;
+    unsigned char listIndex = 1;
+    while (currentDestination != 0) {
+        struct Struct_020a8304_3* nextDestination = func_020a8458((struct Struct_020a8304*)destinationList);
+        *(int*)((char*)currentDestination + 0x28) = (int)nextDestination;
+        if (nextDestination != 0) {
+            nextDestination->listIndex_1_ = listIndex;
+            listIndex = (unsigned char)(listIndex + 1);
+            destinationList->entryCount_c_ = destinationList->entryCount_c_ + 1;
         }
-        var2 = var4;
+        currentDestination = nextDestination;
     }
 }

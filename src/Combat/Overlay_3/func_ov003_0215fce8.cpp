@@ -65,7 +65,7 @@ extern "C" void func_ov003_021604d0(struct Struct_ov003_0215fce8 *arg0);
 struct Struct_ov003_0215fce8_2;
 extern "C" void func_ov003_02160b2c(struct Struct_ov003_0215fce8_2 *arg0);
 extern "C" int func_ov003_02160cc0(char *arg0);
-extern "C" void func_ov003_02167494(void *arg0, int arg1);
+extern "C" void UpdatePattyMemberInfoPanel_ov003_02167494(void *memberInfoPanel, int ticks);
 extern "C" void UpdatePattyMenuFontLoad_ov003_02160ec4(void *pattyMenu);
 extern "C" void UpdatePattyMenuMessage_ov003_02160f4c(void *pattyMenu);
 extern "C" void SetNameTextSizes_ov003_02160794(void *pattyMenu);
@@ -134,7 +134,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
     *(int *) (pattyMenu + SO(0x460)) = ticks;
     void *subScreenPanel              = *(void **) (pattyMenu + SO(0x318));
     if (subScreenPanel != 0) {
-        func_ov003_02167494(subScreenPanel, ticks);
+        UpdatePattyMemberInfoPanel_ov003_02167494(subScreenPanel, ticks);
     }
     func_ov003_021604d0((struct Struct_ov003_0215fce8 *) pattyMenu);
     UpdatePattyMenuFontLoad_ov003_02160ec4(pattyMenu);

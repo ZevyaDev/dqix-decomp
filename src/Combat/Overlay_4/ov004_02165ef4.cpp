@@ -14,7 +14,7 @@ struct Struct_ov004_0217101c {
     struct Struct_ov004_02165f2c* unknown_8_;
     char unknown_c_[0x48 - 0xc];
     short unknown_48_[2];
-    short unknown_4c_;
+    short shownQuestCount_4c_;
     char unknown_4e_[2];
     unsigned char unknown_50_0_ : 6;
     unsigned char unknown_50_6_ : 1;
@@ -34,16 +34,16 @@ struct Struct_ov004_0217101c_2 {
 };
 extern struct Struct_ov004_0217101c_2 gQuestList_ov004_0217101c;
 
-// USA: func_ov004_02165ef4
-extern "C" ARM void func_ov004_02165ef4(void* arg0) {
+// USA: ResetQuestListPageNumbers_ov004_02165ef4
+extern "C" ARM void ResetQuestListPageNumbers_ov004_02165ef4(void* menu) {
     const short var2 = 8;
 #if !defined(jpn)
     const short var3 = 10;
 #endif
     const short var4 = 6;
-    short var0 = gQuestList_ov004_0217101c.inline_ov004_02165f2c()->unknown_4c_;
-    short var1 = (var0 + 7) / 8;
-    SetMenuGridPageNumbers_ov023_021f65b4(arg0, (void*)0x5b, 0, var1);
+    short shownQuestCount = gQuestList_ov004_0217101c.inline_ov004_02165f2c()->shownQuestCount_4c_;
+    short pageCount = (shownQuestCount + 7) / 8;
+    SetMenuGridPageNumbers_ov023_021f65b4(menu, (void*)0x5b, 0, pageCount);
 }
 
 // USA: func_ov004_02165f2c
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov004_02165f2c(void) {
     short var6;
     if (var0->unknown_50_7_ == 1) {
         var2 = var0->unknown_8_ = var0->unknown_0_[0];
-        var0->unknown_4c_ = var0->unknown_48_[0];
+        var0->shownQuestCount_4c_ = var0->unknown_48_[0];
         var4 = var0->unknown_48_[0];
         var3 = 0;
         {
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov004_02165f2c(void) {
                 var2 = var0->unknown_0_[1];
                 var5 = var8;
                 var0->unknown_8_ = var2;
-                var0->unknown_4c_ = var0->unknown_48_[1];
+                var0->shownQuestCount_4c_ = var0->unknown_48_[1];
                 var4 = var0->unknown_48_[1];
             }
             for (; *var5 != 0xff; var5++) {
@@ -101,12 +101,12 @@ extern "C" ARM void func_ov004_02165f2c(void) {
         short var11;
         var1 = var0->unknown_0_[0];
         var0->unknown_8_ = var1;
-        var0->unknown_4c_ = var0->unknown_48_[0];
+        var0->shownQuestCount_4c_ = var0->unknown_48_[0];
         var10 = var0->unknown_48_[0];
         if (var0->unknown_50_6_ == 1) {
             var1 = var0->unknown_0_[1];
             var0->unknown_8_ = var1;
-            var0->unknown_4c_ = var0->unknown_48_[1];
+            var0->shownQuestCount_4c_ = var0->unknown_48_[1];
             var10 = var0->unknown_48_[1];
         }
         for (var11 = 0; var11 < var10 - 1; var11++) {

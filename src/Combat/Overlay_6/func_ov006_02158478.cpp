@@ -7,9 +7,6 @@
 #endif
 #include <globaldefs.h>
 #include "Graphics/BGLayer.h"
-#if defined(jpn)
-#define func_ov006_02154fe4 func_ov006_02156730
-#endif
 
 struct MenuLayout_0207fdcc_2;
 struct BGLayer_02020cb8;
@@ -61,7 +58,7 @@ extern "C" void* GetSubBG0ScreenBase();
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" int func_ov006_02158080(MenuLayout_0207fdcc_2*, int);
 extern "C" Struct_ov006_02158478* FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2*, int);
-extern "C" void func_ov006_02154fe4(Struct_ov006_02154614*);
+extern "C" void CopyKrakPotMainScreenToVRAM_ov006_02154fe4(Struct_ov006_02154614*);
 extern "C" void func_ov006_02155480(Struct_ov006_02155480_2*);
 extern "C" int SetKrakPotRecipeShown_ov006_021570fc(Struct_ov006_02154614*, int);
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc*);
@@ -186,7 +183,7 @@ extern "C" ARM void CopyKrakPotMenuToVRAM_ov006_02158478(KrakPotMenu_ov006_02157
         ((BGLayer*)((BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
         ((BGLayer*)(&bgLayer))->BlitSprite((const BGLayer::Sprite*)(windowSprite), tileX, tileY, 0xffff);
     }
-    func_ov006_02154fe4(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
+    CopyKrakPotMainScreenToVRAM_ov006_02154fe4(R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));
     if (menu->isItemInfoPanelHideRequested_432_ != 0)
     {
         func_ov006_02155480((Struct_ov006_02155480_2*)R(*(Struct_ov006_02154614**)((char*)menu+8),menu->unknown_10_));

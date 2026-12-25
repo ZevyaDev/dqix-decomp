@@ -29,10 +29,10 @@ extern int gTriggerScriptOpcodes_020f05bc;
 
 struct Struct_02108844 {
     char unknown_0_[0x480];
-    int unknown_480_;
-    int unknown_484_;
-    int unknown_488_;
-    int unknown_48c_;
+    int pAllocator_480_;
+    int zoneId_484_;
+    int storyChapter_488_;
+    int storyStep_48c_;
 };
 
 struct Struct_02064574 {
@@ -44,10 +44,10 @@ struct Struct_02064574 {
 // USA: func_02064574
 extern "C" ARM void func_02064574(struct Struct_02108844* arg0, int arg1, struct Struct_02013fb4* arg2, int arg3, int arg4, int arg5, int arg6) {
     if (arg1 != 0 && arg2 != 0 && arg3 != 0) {
-        arg0->unknown_480_ = arg1;
-        arg0->unknown_484_ = arg4;
-        arg0->unknown_488_ = arg5;
-        arg0->unknown_48c_ = arg6;
+        arg0->pAllocator_480_ = arg1;
+        arg0->zoneId_484_ = arg4;
+        arg0->storyChapter_488_ = arg5;
+        arg0->storyStep_48c_ = arg6;
         struct Struct_0201f040 var0;
         ((Script*)&var0)->Initialize();
         ((Script*)&var0)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gTriggerScriptOpcodes_020f05bc);

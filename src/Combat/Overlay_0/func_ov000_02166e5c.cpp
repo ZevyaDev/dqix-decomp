@@ -138,7 +138,7 @@ struct Struct_02010604;
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
-extern "C" void func_0208936c(char*, char*, char*);
+extern "C" void InitPartyMemberCombatStats_0208936c(char*, char*, char*);
 extern "C" void SetPartyOrder_020114c0(char*, int, void*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern const char data_ov000_02183aa5[], data_ov000_021839e2[], data_ov000_02183abe[];
@@ -247,7 +247,7 @@ extern "C" ARM void func_ov000_02166e5c(Struct_ov000_02166e5c* arg0) {
     var15->unknown_f78_[var15->unknown_f7c_++] = 1;
     SetMotion_02033b88((Struct_02010604*)var6, 0);
     DisablePlayerControl_020397cc((Struct_02018300_3*)var6, 1);
-    func_0208936c(var6->unknown_138_, (char*)var6->unknown_130_, (char*)var6->unknown_134_);
+    InitPartyMemberCombatStats_0208936c(var6->unknown_138_, (char*)var6->unknown_130_, (char*)var6->unknown_134_);
     var6->unknown_c2_ |= 0x20;
     ((TextureArena*)(blocks_3.unknown_0_))->Save();
     int var16 = var13->unknown_10_0_;

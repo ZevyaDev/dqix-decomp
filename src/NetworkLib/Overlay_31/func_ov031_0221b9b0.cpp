@@ -21,7 +21,7 @@ struct Struct_ov031_0221b9b0_2 {
 
 extern "C" int func_ov031_0221afb4(void*);
 extern "C" int ReadConnectionSettings_ov031_0221aff8(int);
-extern "C" void func_020d1ba0(unsigned short*, unsigned short);
+extern "C" void BuildChecksumTable_020d1ba0(unsigned short*, unsigned short);
 extern "C" unsigned short func_020d1cc8(const unsigned short*, const unsigned char*, unsigned int);
 extern "C" int func_ov031_0221bcb8(Struct_ov031_0221b9b0*);
 extern "C" void func_ov031_0221b140(void*);
@@ -35,7 +35,7 @@ extern "C" ARM int CheckAndRepairConnectionSettings_ov031_0221b9b0(Struct_ov031_
     VectorizedMemset(workBuffer, 0, 0x700);
     if (!func_ov031_0221afb4(workBuffer))
         return -10001;
-    func_020d1ba0(workBuffer->checksumTable_500_, 0xa001);
+    BuildChecksumTable_020d1ba0(workBuffer->checksumTable_500_, 0xa001);
     if (!ReadConnectionSettings_ov031_0221aff8((int)workBuffer))
         return -10001;
 

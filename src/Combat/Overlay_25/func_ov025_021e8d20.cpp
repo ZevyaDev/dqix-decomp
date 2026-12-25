@@ -15,7 +15,7 @@ extern "C" void* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
 extern "C" void StopSoundEffect_0205eabc(void* manager, void* handle, int fadeDuration);
 extern "C" void* FindActionData_02079e2c(char*, int);
-extern "C" int func_ov025_021eb42c(void* arg0, short arg1, short arg2);
+extern "C" int QueueBattleEffectLoad_ov025_021eb42c(void* bactResources, short effectId, short effectFileNumber);
 extern "C" int func_ov025_021eb148(void*, short, int, unsigned char);
 extern "C" void* GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
@@ -28,7 +28,7 @@ extern "C" void SetBattleMessageQueueAction_ov025_021ed314(char*, int);
 struct Struct_ov000_0216fe48;
 extern "C" void func_ov000_0216fe48(Struct_ov000_0216fe48*);
 struct Struct_ov000_0216fd0c;
-extern "C" void func_ov000_0216fd0c(Struct_ov000_0216fd0c*);
+extern "C" void QueueActionMessageLoad_ov000_0216fd0c(Struct_ov000_0216fd0c*);
 #if defined(jpn)
 struct SafeAllocator;
 extern int data_ov025_021efb88;
@@ -158,10 +158,10 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
         Struct_ov000_0215b278* actor = (Struct_ov000_0215b278*)GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, isPartyActor);
         if (actor->combatantIndex_20_ <= 3) isPartyActor = 1;
         if (isPartyActor != 0) {
-            func_ov025_021eb42c(bactResources, 4, 0x14);
+            QueueBattleEffectLoad_ov025_021eb42c(bactResources, 4, 0x14);
             *(int*)(bactResources + 0x1c4) |= 2;
         } else {
-            func_ov025_021eb42c(bactResources, 4, 0x6f);
+            QueueBattleEffectLoad_ov025_021eb42c(bactResources, 4, 0x6f);
         }
     }
     for (int i = 0; i < action->targetCount_9_; i++) {
@@ -181,7 +181,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
                     }
                     isEnemyInvolved = 1;
                 } else {
-                    func_ov025_021eb42c(bactResources, 0x22, 1);
+                    QueueBattleEffectLoad_ov025_021eb42c(bactResources, 0x22, 1);
                 }
             } else if (redirectKind == 2) {
                 func_ov025_021eb148(bactResources, 0x20, 0x2c6, 3);
@@ -209,7 +209,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
                 void* result = GetTargetResult_ov000_0215fff4(target, k, listIndex);
                 if (result != 0 && result != 0) {
                     if (HasActionResultFlag_ov000_0215fd90(result, 0xd)) {
-                        func_ov025_021eb42c(bactResources, 0x1b, 0x3c);
+                        QueueBattleEffectLoad_ov025_021eb42c(bactResources, 0x1b, 0x3c);
                     }
                     if (HasActionResultFlag_ov000_0215fd90(result, 0xc)) {
                         func_ov025_021eb148(bactResources, 0x19, 0x38e, 2);
@@ -218,7 +218,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
                         if (((unsigned char*)result)[0x1c] != 0 && isEnemyInvolved != 0) {
                             unsigned int actionId = action->unknown_0_;
                             if (actionId == 0xf4 || actionId == 0xf5 || actionId == 0x48 || actionId == 0x70) {
-                                func_ov025_021eb42c(bactResources, 0x24, 0xb);
+                                QueueBattleEffectLoad_ov025_021eb42c(bactResources, 0x24, 0xb);
                             }
                         }
                     }
@@ -282,7 +282,7 @@ extern "C" ARM void StartBACTEntry_ov025_021e8d20(char* bactResources, char* ent
     SetBattleMessageQueueItemName_ov025_021ed324(bactResources + 0x5e8, 0);
     SetBattleMessageQueueAction_ov025_021ed314(bactResources + 0x5e8, (int)action);
     func_ov000_0216fe48((Struct_ov000_0216fe48*)(bactResources + 0x798));
-    func_ov000_0216fd0c((Struct_ov000_0216fd0c*)(bactResources + 0x798));
+    QueueActionMessageLoad_ov000_0216fd0c((Struct_ov000_0216fd0c*)(bactResources + 0x798));
     bactResources[0x87c] = 0;
     *(int*)(bactResources + 0x880) = -1;
     void* backgroundLoader = BackgroundLoader::GetInstance();

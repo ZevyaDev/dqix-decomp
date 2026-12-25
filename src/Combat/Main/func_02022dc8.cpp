@@ -48,7 +48,7 @@ struct GlobalFlags_02012de8;
 struct Struct_020214f0;
 extern Struct_020fdcb0_3 gPartyStatsCache_020fdcb0[4];
 extern Struct_020fdc60_3 gPartyMemberPanels_020fdc60[4];
-extern "C" void func_0201f9b8(Struct_020fdcb0_3*);
+extern "C" void ResetPartyStatsCacheEntry_0201f9b8(Struct_020fdcb0_3*);
 extern "C" void func_0201f9e8(Struct_020fdc60_3*);
 extern "C" unsigned short GetLevel_0202053c(void*);
 extern "C" GlobalFlags_02012de8* func_020d6c00(void);
@@ -59,7 +59,7 @@ extern "C" void func_02022644(Struct_02020554*);
 extern "C" void func_02022bb0(Struct_02020554*);
 #endif
 extern "C" void UpdateTreasureMapInfoMinimapLoad_020e0688(Struct_02020554*);
-extern "C" void func_02026694(Struct_02020554*);
+extern "C" void UpdateTreasureMarkerLoad_02026694(Struct_02020554*);
 extern "C" void UpdateMapDisplayLoad_020214f0(Struct_020214f0*);
 extern "C" void UpdatePartyMapIcons_02026bdc(Struct_02020554*, int);
 
@@ -67,7 +67,7 @@ extern "C" void UpdatePartyMapIcons_02026bdc(Struct_02020554*, int);
 extern "C" ARM void UpdateSubScreenDisplay_02022dc8(Struct_02020554* subScreenDisplay) {
     GameState* gameState = GameState::GetInstance();
     for (int i = 0; i < 4; ++i) {
-        if (!gameState->GetPartyMemberByIndex(i)) func_0201f9b8(&gPartyStatsCache_020fdcb0[i]);
+        if (!gameState->GetPartyMemberByIndex(i)) ResetPartyStatsCacheEntry_0201f9b8(&gPartyStatsCache_020fdcb0[i]);
     }
     int partyCount = subScreenDisplay->partyCount_75c_;
     if (partyCount) {
@@ -117,7 +117,7 @@ extern "C" ARM void UpdateSubScreenDisplay_02022dc8(Struct_02020554* subScreenDi
 #endif
     } else {
         if (subScreenDisplay->isMinimapLoadPending_9c5_ && subScreenDisplay->isTreasureMapInfoVisible_764_) UpdateTreasureMapInfoMinimapLoad_020e0688(subScreenDisplay);
-        if (subScreenDisplay->isTreasureMarkerLoadPending_9b8_) func_02026694(subScreenDisplay);
+        if (subScreenDisplay->isTreasureMarkerLoadPending_9b8_) UpdateTreasureMarkerLoad_02026694(subScreenDisplay);
         if (subScreenDisplay->isLoading_9c3_) UpdateMapDisplayLoad_020214f0((Struct_020214f0*)subScreenDisplay);
         else UpdatePartyMapIcons_02026bdc(subScreenDisplay, 1);
     }

@@ -13,7 +13,7 @@ struct Struct_02039df4;
 
 extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone_020fdd44* zones, int zoneId);
 
-extern "C" int func_02028638(void* arg0, void* arg1);
+extern "C" int FindNearestNodeId_02028638(void* graph, void* position);
 
 struct NodeGraph_020283fc;
 extern "C" int FindNodeGraphNodeIndex_020283fc(struct NodeGraph_020283fc* graph, int nodeId);
@@ -38,7 +38,7 @@ extern "C" ARM unsigned short FindFieldMonsterNearestNodeId_02079040(struct Stru
     if (activeZone == NULL) {
         return 0;
     }
-    nodeId = func_02028638((char*)activeZone + Enum_02079040_24, (char*)monster + 0x44);
+    nodeId = FindNearestNodeId_02028638((char*)activeZone + Enum_02079040_24, (char*)monster + 0x44);
     nodeIndex = FindNodeGraphNodeIndex_020283fc((struct NodeGraph_020283fc*)((char*)activeZone + Enum_02079040_24), nodeId);
     if (nodeIndex != -1) {
         monster->nodeIndex_b8_ = nodeIndex;
