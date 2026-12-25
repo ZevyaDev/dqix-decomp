@@ -51,7 +51,7 @@ struct Struct_02015ef4_7 {
 struct Struct_02015ef4_8 {
     Vector3i unknown_0_;
     short unknown_c_;
-    unsigned short unknown_e_;
+    unsigned short lidAngle_e_;
     unsigned short unknown_10_;
     short unknown_12_;
     signed char unknown_14_;
@@ -183,7 +183,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
         var6 = 1;
         if (var1->unknown_18_ == 1) {
             if (func_02015cd0(var1)) {
-                var1->unknown_e_ = 0x647a;
+                var1->lidAngle_e_ = 0x647a;
                 var1->unknown_16_ = 1;
                 if (var1->unknown_20_) {
                     ((SPRSprite*)((Struct_02012fa4*)var1->unknown_20_))->Release();
@@ -191,7 +191,7 @@ extern "C" ARM int func_02015ef4(Zone3D* arg0, int arg1) {
                 }
             }
         } else if (func_02015cd0(var1)) {
-            var1->unknown_e_ = 0x4000;
+            var1->lidAngle_e_ = 0x4000;
             var1->unknown_16_ = 8;
             if (var1->unknown_20_) {
                 ((SPRSprite*)((Struct_02012fa4*)var1->unknown_20_))->Release();

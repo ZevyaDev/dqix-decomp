@@ -56,7 +56,7 @@ struct Struct_ov017_021b7284_9 {
 
 union Struct_ov017_021b7284 {
     struct {
-        unsigned short unknown_0_[3];
+        unsigned short monsterIds_0_[3];
         unsigned short unknown_6_;
         unsigned char monsterCounts_8_[3];
     };
@@ -76,9 +76,9 @@ struct Struct_ov017_021b7284_3 {
 };
 
 struct Struct_ov000_021605d0 {
-    Struct_01ff91ac_22* unknown_0_;
-    Struct_01ff91ac_23* unknown_4_;
-    SafeAllocator* unknown_8_;
+    Struct_01ff91ac_22* pBattle_0_;
+    Struct_01ff91ac_23* pBattleSetup_4_;
+    SafeAllocator* pAllocator_8_;
 };
 
 struct Struct_ov017_021b7284_4 {
@@ -226,7 +226,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
         func_02074114(&battleManager->scriptedBattle_2c_, scriptedBattleId);
         Struct_02074060* scriptedBattle = &battleManager->scriptedBattle_2c_;
         for (i = 0; i < 3; i++) {
-            encounter.unknown_0_[i] = scriptedBattle->monsterIds_2_[i];
+            encounter.monsterIds_0_[i] = scriptedBattle->monsterIds_2_[i];
             encounter.monsterCounts_8_[i] = scriptedBattle->monsterCounts_8_[i];
         }
     } else {
@@ -247,7 +247,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             func_ov017_021b8b34(&drawnMonsters);
             func_0209b448((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)encounterGroupId, &drawnMonsters, activeZone);
             for (int i = 0; i < 3; i++) {
-                encounter.unknown_0_[i] = drawnMonsters.unknown_0_[i];
+                encounter.monsterIds_0_[i] = drawnMonsters.unknown_0_[i];
                 encounter.monsterCounts_8_[i] = drawnMonsters.unknown_6_[i];
             }
         } else {
@@ -277,7 +277,7 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
             func_ov017_021b8b34(&pickedMonsters);
             PickBattleEncounterMonsters_0209afd4((Struct_0209afd4_5*)activeZone->battleEncounterGroups_124_, (short)monsterId, (short)groupId, (short)monster->encounterGroupId_168_, &pickedMonsters, activeZone);
             for (int i = 0; i < 3; i++) {
-                encounter.unknown_0_[i] = pickedMonsters.unknown_0_[i];
+                encounter.monsterIds_0_[i] = pickedMonsters.unknown_0_[i];
                 encounter.monsterCounts_8_[i] = pickedMonsters.unknown_6_[i];
                 encounter.unknown_6_ = monsterId;
             }
@@ -285,9 +285,9 @@ extern "C" ARM void SetUpBattle_ov017_021b7284(Struct_ov017_021b7284_9* battleMa
     }
 done:
     chosenEncounter = encounter;
-    enemySetup.monsterIds_4_[0] = chosenEncounter.unknown_0_[0];
-    enemySetup.monsterIds_4_[1] = chosenEncounter.unknown_0_[1];
-    enemySetup.monsterIds_4_[2] = chosenEncounter.unknown_0_[2];
+    enemySetup.monsterIds_4_[0] = chosenEncounter.monsterIds_0_[0];
+    enemySetup.monsterIds_4_[1] = chosenEncounter.monsterIds_0_[1];
+    enemySetup.monsterIds_4_[2] = chosenEncounter.monsterIds_0_[2];
     enemySetup.leadMonsterId_a_ = chosenEncounter.unknown_6_;
     enemySetup.monsterCounts_c_[0] = chosenEncounter.monsterCounts_8_[0];
     enemySetup.monsterCounts_c_[1] = chosenEncounter.monsterCounts_8_[1];
@@ -300,9 +300,9 @@ done:
 #endif
     InitBattleScene_ov000_02160140(battleManager->pBattleScene_6ac_);
     func_ov017_02195540((unsigned char*)GetGameResources());
-    sceneParams.unknown_0_ = battleManager->pBattle_6b0_;
-    sceneParams.unknown_8_ = &battleManager->allocator_8_;
-    sceneParams.unknown_4_ = &battleManager->battleSetup_1c_;
+    sceneParams.pBattle_0_ = battleManager->pBattle_6b0_;
+    sceneParams.pAllocator_8_ = &battleManager->allocator_8_;
+    sceneParams.pBattleSetup_4_ = &battleManager->battleSetup_1c_;
     func_ov000_021605d0((unsigned char*)battleManager->pBattleScene_6ac_, &sceneParams);
     zone->unknown_105_ |= 1;
     func_0205859c(GetEffectManager_02057924());

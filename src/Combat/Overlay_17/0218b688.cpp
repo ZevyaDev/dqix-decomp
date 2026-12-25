@@ -276,7 +276,7 @@ struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void RecordEquippedWardrobeItems_0206e424(void* flagManager, int memberIndex);
 extern "C" void ResetWingsAndHaloTask_ov017_021bdbf0(unsigned char*);
-extern "C" void func_0202ad30();
+extern "C" void ClearPrintScreenBuffer_0202ad30();
 extern "C" void LoadScreenBufferToMainBG1_0202adf0();
 extern "C" void UpdateInput_02012efc();
 int IsBrightnessTransitionActive(GameResources*);
@@ -871,7 +871,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         ClearRequestedMovie_020115c0((Struct_02000c9c_14*)gameState);
     }
     FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
-    func_0202ad30();
+    ClearPrintScreenBuffer_0202ad30();
     LoadScreenBufferToMainBG1_0202adf0();
 
     for (;;) {

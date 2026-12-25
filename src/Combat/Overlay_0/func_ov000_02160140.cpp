@@ -157,7 +157,7 @@ struct Struct_ov000_02160140_2 {
 };
 
 struct Struct_ov000_02184220_3 { int isStateJustChanged_0_; Struct_ov000_02160140_2* pBattleScene_4_; };
-extern Struct_ov000_02184220_3 data_ov000_02184220;
+extern Struct_ov000_02184220_3 gBattleSceneContext_ov000_02184220;
 extern "C" void ResetZone_020134e0(void*);
 extern "C" void func_ov000_0216d2d0(void*);
 extern "C" void InitBattleUI_ov000_021723a8(void*, void*);
@@ -171,7 +171,7 @@ extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* batt
     battleScene->pBattleSetup_2a0_ = 0;
     battleScene->isUILoaded_55f8_ = 0;
     battleScene->unknown_55fc_ = 0;
-    data_ov000_02184220.pBattleScene_4_ = battleScene;
+    gBattleSceneContext_ov000_02184220.pBattleScene_4_ = battleScene;
     battleScene->flags_55f4_ = 0;
     battleScene->unknown_5710_ = 0;
     battleScene->fontLoadStep_5711_ = 0;
@@ -185,7 +185,7 @@ extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* batt
     func_ov000_02168230((char*)battleScene);
     battleScene->state_ea8_ = 0;
     battleScene->step_eac_ = 0;
-    data_ov000_02184220.isStateJustChanged_0_ = 1;
+    gBattleSceneContext_ov000_02184220.isStateJustChanged_0_ = 1;
 #if !defined(jpn)
     battleScene->pAllocationWindows_5574_ = 0;
 #endif
@@ -234,7 +234,7 @@ extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* batt
         InitEnemy_02048614(battleScene->enemies_5e24_[i]);
         memset(battleScene->enemyBattleStates_6aa4_[i], 0, 0x70);
     }
-    data_ov000_02184220.isStateJustChanged_0_ = 0;
+    gBattleSceneContext_ov000_02184220.isStateJustChanged_0_ = 0;
     battleScene->isTreasureMapDropped_6e24_ = 0;
     battleScene->treasureMapItemId_6e28_ = 0;
     battleScene->treasureMapType_6e2a_ = 1;

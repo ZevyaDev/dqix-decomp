@@ -80,7 +80,7 @@ unsigned char data_ov004_021707f0;
 unsigned char data_ov004_021707ef;
 short data_ov004_02170818[4];
 unsigned char data_ov004_02170820[12];
-unsigned char data_ov004_0217082c[12];
+unsigned char gAttributesScreenCameraDestructorNode_ov004_0217082c[12];
 unsigned char data_ov004_02170845[13];
 unsigned char gUnlockedVocationFlags_ov004_02170838[13];
 int data_ov004_02170854[13];
@@ -109,7 +109,7 @@ unsigned char data_ov004_021707ef;
 signed char data_ov004_021707ee;
 short data_ov004_02170818[4];
 unsigned char data_ov004_02170820[12];
-unsigned char data_ov004_0217082c[12];
+unsigned char gAttributesScreenCameraDestructorNode_ov004_0217082c[12];
 unsigned char data_ov004_02170845[13];
 unsigned char gUnlockedVocationFlags_ov004_02170838[13];
 int data_ov004_02170854[13];
@@ -119,7 +119,7 @@ extern int data_ov004_0216fe5c[13];
 extern unsigned char data_ov004_0216fdf4[8];
 extern int data_ov004_0216fe1c[8];
 extern char* data_ov004_021704a4[8][4];
-extern char data_ov004_021708c8[];
+extern char gAttributesScreenCamera_ov004_021708c8[];
 
 // USA: func_ov004_0215ef14
 extern "C" ARM void func_ov004_0215ef14() {
@@ -795,11 +795,11 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
     LoadPartyMemberColors_020dc7e8(2, (signed char)data_ov004_02170804);
     LoadPartyMemberColors_020dc7e8(5, (signed char)data_ov004_02170804);
     data_ov004_021707f8 = func_020100bc(gameState);
-    InitFollowCamera_020a2010(data_ov004_021708c8);
-    SetCameraEye_0202e5c0((struct Struct_ov004_0215f770_4*)data_ov004_021708c8, 0xb666, 0xa800, 0x42ccc);
-    SetCameraTarget_0202e5c8((unsigned char*)data_ov004_021708c8, 0xb666, 0xa800, 0);
-    DisableCameraFollow_020a27a0(data_ov004_021708c8);
-    SetCamera_020100c4(gameState, (int)data_ov004_021708c8);
+    InitFollowCamera_020a2010(gAttributesScreenCamera_ov004_021708c8);
+    SetCameraEye_0202e5c0((struct Struct_ov004_0215f770_4*)gAttributesScreenCamera_ov004_021708c8, 0xb666, 0xa800, 0x42ccc);
+    SetCameraTarget_0202e5c8((unsigned char*)gAttributesScreenCamera_ov004_021708c8, 0xb666, 0xa800, 0);
+    DisableCameraFollow_020a27a0(gAttributesScreenCamera_ov004_021708c8);
+    SetCamera_020100c4(gameState, (int)gAttributesScreenCamera_ov004_021708c8);
     FindMenuObject_ov004_0215e47c(menu, 9)->flags_c_ |= 0x80;
     paletteColor = 0x18c6;
     CleanInvalidateCacheRange((const void*)(&paletteColor), 2);
@@ -834,5 +834,5 @@ void force_data_into_file_section(void)
     data_ov004_021707fc = 0;
     data_ov004_02170808 = 0;
     data_ov004_0217080c = 0;
-    data_ov004_0217082c[0] = 0;
+    gAttributesScreenCameraDestructorNode_ov004_0217082c[0] = 0;
 }

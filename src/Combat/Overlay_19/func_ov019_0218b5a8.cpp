@@ -80,7 +80,7 @@ extern "C" void SetMessageWindowTextureArena_02042b30(void* window, void* textur
 extern "C" void InitMessageGlyphs_020432c4(MessageWindow_02021b84* window);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_020440b8(char* arg0, void* arg1, void* arg2);
-extern "C" void func_0202ad30();
+extern "C" void ClearPrintScreenBuffer_0202ad30();
 extern "C" void LoadScreenBufferToMainBG1_0202adf0();
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void WaitForVBlank_020c9820();
@@ -306,7 +306,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
         ((TextureArena*)(iconTextureArena))->Save();
         narc.Destroy();
     }
-    func_0202ad30();
+    ClearPrintScreenBuffer_0202ad30();
     LoadScreenBufferToMainBG1_0202adf0();
     *(int*)((char*)messageWindow + Enum_ov019_0218b5a8_728) = 0;
 #if defined(jpn)

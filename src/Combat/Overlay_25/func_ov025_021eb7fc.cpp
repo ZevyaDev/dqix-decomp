@@ -9,7 +9,7 @@ struct Struct_02033834;
 
 struct Struct_ov025_021eb7fc {
     char unknown_0_[0x1c4];
-    unsigned int unknown_1c4_;
+    unsigned int flags_1c4_;
 };
 
 struct Struct_ov025_021eb7fc_2 {
@@ -55,9 +55,9 @@ extern "C" ARM void func_ov025_021eb7fc(struct Struct_ov025_021eb7fc* arg0) {
     func_ov025_021eb00c((struct Struct_ov025_021e4450*)arg0);
     RestoreBattleZoneModelVisibility_ov000_02163710(var2, 0);
     ApplyPendingCombatantUpdates_ov025_021eb8e8(arg0);
-    if (!(arg0->unknown_1c4_ & 0x20)) {
+    if (!(arg0->flags_1c4_ & 0x20)) {
         ClearFlags04((GameResources*)var1, 0x400);
-        if (arg0->unknown_1c4_ & 0x80) {
+        if (arg0->flags_1c4_ & 0x80) {
             void* var4 = GetCurrentBattleAction_ov000_02160f20(var2);
             struct Struct_ov025_021eb7fc_4* var5 = GetActionActor_ov000_02160094((struct BattleAction_ov000_0215440c_2*)var4, 0);
             struct Struct_ov025_021eb7fc_5* var6 = GetActionTarget_ov000_021600f8((struct BattleAction_ov000_0215440c*)var4, 0);
@@ -71,5 +71,5 @@ extern "C" ARM void func_ov025_021eb7fc(struct Struct_ov025_021eb7fc* arg0) {
         }
         var3->unknown_278_ = 1;
     }
-    arg0->unknown_1c4_ |= 0x20;
+    arg0->flags_1c4_ |= 0x20;
 }

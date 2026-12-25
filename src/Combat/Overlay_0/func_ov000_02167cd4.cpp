@@ -13,7 +13,7 @@ extern "C" void __clear(void* arg0, int arg1);
 struct CellPosition_02048cf0 { int x_0_; int z_4_; };
 extern "C" struct CellPosition_02048cf0 GetCellPosition_ov000_0216f74c(int* cell);
 
-extern unsigned char data_ov000_02183118[][8];
+extern unsigned char gDefaultEnemyCellsByCount_ov000_02183118[][8];
 struct Struct_ov000_021830cc { unsigned int unknown_0_[3]; };
 extern struct Struct_ov000_021830cc gInitialCombatantCellPosition_ov000_021830cc;
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov000_02167cd4(unsigned char* arg0) {
     while (var4 < var3) {
         GameObject* var5 = var0->GetCombatantByIndex(var2[var4]);
         if (var5 != 0) {
-            int var6 = data_ov000_02183118[var3 - 1][var4];
+            int var6 = gDefaultEnemyCellsByCount_ov000_02183118[var3 - 1][var4];
             if (GetCombatantCell_020493a4((unsigned char*)var5) != 0xff) {
                 var6 = GetCombatantCell_020493a4((unsigned char*)var5);
             }

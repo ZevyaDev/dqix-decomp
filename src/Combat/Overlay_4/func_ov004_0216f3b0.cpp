@@ -14,7 +14,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
 struct Struct_ov004_02171048_4 { char unknown_0_[4]; unsigned char* unknown_4_; };
-extern Struct_ov004_02171048_4 data_ov004_02171048;
+extern Struct_ov004_02171048_4 gAdventureLogUpload_ov004_02171048;
 
 // USA: func_ov004_0216f3b0
 extern "C" ARM int func_ov004_0216f3b0(void* arg0) {
@@ -26,18 +26,18 @@ extern "C" ARM int func_ov004_0216f3b0(void* arg0) {
     void* var1 = *(void**)((char*)var0 + 0x3000 + 0x6fc);
     void* var2 = *(void**)((char*)var0 + 0x3000 + 0xb48);
 #endif
-    unsigned char var3 = data_ov004_02171048.unknown_4_[0x2e];
+    unsigned char var3 = gAdventureLogUpload_ov004_02171048.unknown_4_[0x2e];
 
     if (var3 == 0) {
         void* var4 = func_ov011_021845f8(arg0, 1);
         if (!var4) {
             QueueMenuScriptEntry_ov011_021848a0(arg0, 0xd2);
-            data_ov004_02171048.unknown_4_[0x2e] = 0;
+            gAdventureLogUpload_ov004_02171048.unknown_4_[0x2e] = 0;
             return 0;
         }
         ResetWirelessTask_ov017_021b1d44(var2, 2, 1);
         *(void**)((char*)var2 + 8) = (char*)var4 + 4;
-        data_ov004_02171048.unknown_4_[0x2e]++;
+        gAdventureLogUpload_ov004_02171048.unknown_4_[0x2e]++;
         goto returnOne;
     }
 
@@ -56,7 +56,7 @@ extern "C" ARM int func_ov004_0216f3b0(void* arg0) {
             }
             if (!func_ov017_021b204c((Struct_ov004_0215883c_3*)var2)) {
                 QueueMenuScriptEntry_ov011_021848a0(arg0, 0xc9);
-                data_ov004_02171048.unknown_4_[0x2e]++;
+                gAdventureLogUpload_ov004_02171048.unknown_4_[0x2e]++;
 
                 void* var5 = GetMenuObjectList_ov011_021849c8(arg0);
                 void* var6 = FindMenuObjectById_ov023_021f6880(var5, 0x97);

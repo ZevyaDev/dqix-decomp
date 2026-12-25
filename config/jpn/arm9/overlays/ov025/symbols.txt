@@ -393,7 +393,7 @@ gCombatantMotionHandlers_ov025_021ef93c kind:data(any) addr:0x021efc04
 data_ov025_021ef960 kind:bss addr:0x021efc20
 _ZZ21inline_ov025_021dcf14vE1s kind:bss addr:0x021efc34
 data_ov025_021ef988 kind:bss addr:0x021efc48
-data_ov025_021ef994 kind:bss addr:0x021efc4c
+gBACTState_ov025_021ef994 kind:bss addr:0x021efc4c
 data_ov025_021ef9a4 kind:bss addr:0x021efc54
 data_ov025_021ef990 kind:bss addr:0x021efc5c
 data_ov025_021ef9a8 kind:bss addr:0x021efc68

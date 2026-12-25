@@ -14,7 +14,7 @@ extern "C" void* memset(void*, int, unsigned int);
 extern "C" void* memcpy(void*, const void*, unsigned int);
 extern "C" void __clear(void*, unsigned int);
 extern "C" void ExpandInflectionTags_020e4864(char*, char*, int, int, int, int);
-extern void (*data_020ee9f0[])(char*, int);
+extern void (*gNounFormHandlers_020ee9f0[])(char*, int);
 struct Struct_020eea50 {
     signed char unknown_0_[4];
     const char* unknown_4_;
@@ -35,7 +35,7 @@ extern "C" ARM void func_020e4958(char** arg0, int arg1, int arg2, int arg3, int
     int var2 = arg4;
     if (var2 == -1) var2 = 0;
     var2 = var2 * 3;
-    data_020ee9f0[var2 + (var0 + arg3)](var1, arg1);
+    gNounFormHandlers_020ee9f0[var2 + (var0 + arg3)](var1, arg1);
     char var3[0x100];
     var0 = 1 - var0;
     __clear(var3, 0x100);

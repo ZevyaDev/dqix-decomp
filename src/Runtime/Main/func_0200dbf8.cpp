@@ -34,7 +34,7 @@ struct Struct_0200d958_3 {
 struct Struct_0200dbf8 {
     char* unknown_0_;
     char* pUnwindData_4_;
-    char* unknown_8_;
+    char* pAction_8_;
     void* unknown_c_;
     void* unknown_10_;
     int unknown_14_;
@@ -188,8 +188,8 @@ static inline char* inline_0200dbf8_17(char* arg0) {
 
 static inline void inline_0200dbf8_18(Struct_0200dbf8* arg0) {
     long var0;
-    ReadSignedVariableLengthInt_0200d958(arg0->unknown_8_ + 1, &var0);
-    arg0->unknown_8_ += var0;
+    ReadSignedVariableLengthInt_0200d958(arg0->pAction_8_ + 1, &var0);
+    arg0->pAction_8_ += var0;
 }
 
 // USA: func_0200dbf8
@@ -198,32 +198,32 @@ extern "C" ARM unsigned char func_0200dbf8(Struct_0200dbf8_2* arg0) {
     unsigned char var1;
 
     for (;;) {
-        if ((var0 = arg0->unknown_0_.unknown_8_) == 0 || ((var1 = *var0) & 0x80) != 0) {
+        if ((var0 = arg0->unknown_0_.pAction_8_) == 0 || ((var1 = *var0) & 0x80) != 0) {
             FindUnwindInfo_0200dad4(func_0200f1a0(&arg0->unknown_18_, &arg0->unknown_0_), &arg0->unknown_0_);
             if (arg0->unknown_0_.pUnwindData_4_ == 0)
                 return 0xff;
             func_0200f1fc(&arg0->unknown_18_, &arg0->unknown_0_);
-            if (arg0->unknown_0_.unknown_8_ != 0)
+            if (arg0->unknown_0_.pAction_8_ != 0)
                 break;
         } else {
             switch (var1 & 0x1f) {
-                case 2: arg0->unknown_0_.unknown_8_ = inline_0200dbf8(var0); break;
-                case 3: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_2(var0); break;
-                case 4: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_3(var0); break;
-                case 5: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_4(var0); break;
-                case 6: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_5(var0); break;
-                case 7: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_6(var0); break;
-                case 8: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_7(var0); break;
-                case 9: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_8(var0); break;
-                case 10: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_9(var0); break;
-                case 11: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_10(var0); break;
-                case 12: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_11(var0); break;
-                case 13: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_12(var0); break;
-                case 15: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_13(var0); break;
-                case 16: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_14(var0); break;
-                case 17: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_15(var0); break;
-                case 18: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_16(var0); break;
-                case 19: arg0->unknown_0_.unknown_8_ = inline_0200dbf8_17(var0); break;
+                case 2: arg0->unknown_0_.pAction_8_ = inline_0200dbf8(var0); break;
+                case 3: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_2(var0); break;
+                case 4: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_3(var0); break;
+                case 5: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_4(var0); break;
+                case 6: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_5(var0); break;
+                case 7: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_6(var0); break;
+                case 8: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_7(var0); break;
+                case 9: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_8(var0); break;
+                case 10: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_9(var0); break;
+                case 11: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_10(var0); break;
+                case 12: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_11(var0); break;
+                case 13: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_12(var0); break;
+                case 15: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_13(var0); break;
+                case 16: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_14(var0); break;
+                case 17: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_15(var0); break;
+                case 18: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_16(var0); break;
+                case 19: arg0->unknown_0_.pAction_8_ = inline_0200dbf8_17(var0); break;
                 default:
                     return 0xff;
             }
@@ -231,7 +231,7 @@ extern "C" ARM unsigned char func_0200dbf8(Struct_0200dbf8_2* arg0) {
         }
     }
 
-    while ((var1 = *arg0->unknown_0_.unknown_8_ & 0x1f) == 1)
+    while ((var1 = *arg0->unknown_0_.pAction_8_ & 0x1f) == 1)
         inline_0200dbf8_18(&arg0->unknown_0_);
     return var1;
 }

@@ -16,7 +16,7 @@ extern char gPrintSlashGlyphCharacter_020ef794;
 extern char gPrintPeriodGlyphCharacter_020ef797;
 extern char gPrintMinusGlyphCharacter_020ef79a;
 extern char gPrintPalette_020e7170;
-extern char data_020fe9cc;
+extern char gPrintScreenBuffer_020fe9cc;
 
 // USA: func_0202ac74
 extern "C" ARM void func_0202ac74() {
@@ -28,5 +28,5 @@ extern "C" ARM void func_0202ac74() {
     func_0202ab34(&gPrintPeriodGlyphCharacter_020ef797, 0x1, 0x2e);
     func_0202ab34(&gPrintMinusGlyphCharacter_020ef79a, 0x1, 0x2d);
     LoadToMainBGStandardPalette((int)&gPrintPalette_020e7170, 0, 0x200);
-    func_020ca458(0, &data_020fe9cc, 0x600);
+    func_020ca458(0, &gPrintScreenBuffer_020fe9cc, 0x600);
 }

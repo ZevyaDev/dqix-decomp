@@ -2,7 +2,7 @@
 #include "Filesystem/BackgroundLoader.h"
 #include "NitroSDK/OverlayId.h"
 
-extern int data_ov000_02184220;
+extern int gBattleSceneContext_ov000_02184220;
 
 struct BattleScene_ov000_02160da0 {
 #if defined(jpn)
@@ -24,6 +24,6 @@ struct BattleScene_ov000_02160da0 {
 extern "C" ARM void QueueTurnProcessingLoad_ov000_02160da0(BattleScene_ov000_02160da0* battleScene) {
     battleScene->unknown_ea8_ = 0x12;
     battleScene->step_eac_ = 0;
-    data_ov000_02184220 = 1;
+    gBattleSceneContext_ov000_02184220 = 1;
     battleScene->unknown_7730_ = BackgroundLoader::GetInstance()->QueueLoadOverlay(OVERLAY_ID(24));
 }

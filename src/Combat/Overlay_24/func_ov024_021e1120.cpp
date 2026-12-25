@@ -16,7 +16,7 @@ struct Struct_ov024_021e1120 {
 	unsigned int unknown_3_6_ : 2;
 };
 
-struct Struct_ov024_021e1120_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
+struct Struct_ov024_021e1120_2 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021e1120_3 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 struct Struct_ov024_021e1120_4 { char unknown_0_[0x20]; struct Struct_ov024_021e1120 messageIds_20_; struct Struct_ov024_021e1120 resultMessageIds_24_; };
 
@@ -36,6 +36,6 @@ extern "C" ARM void* ApplyHolyImpregnableEffect_ov024_021e1120(struct Struct_ov0
 	if (!var3) return 0;
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var3, var2);
 	struct Struct_ov024_021e1120_2* var4 = (struct Struct_ov024_021e1120_2*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, 0, 0, var4->unknown_0_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var3, var0, 0, 0, 0, var4->isCriticalHit_0_7_ != 0);
 	return var3;
 }

@@ -47,7 +47,7 @@ struct Struct_ov004_02171048_3 {
     char unknown_2_[2];
     Struct_ov004_0216ed9c_4* pScreen_4_;
 };
-extern Struct_ov004_02171048_3 data_ov004_02171048;
+extern Struct_ov004_02171048_3 gAdventureLogUpload_ov004_02171048;
 
 struct Struct_ov004_0217028c { unsigned int dayCounts_0_[12]; };
 extern Struct_ov004_0217028c gMonthDayCounts_ov004_0217028c;
@@ -109,7 +109,7 @@ extern "C" ARM int UpdateAdventureLogUpload_ov004_0216ed9c(void* menu) {
     char* wirelessTask = inline_ov004_0216ed9c(gameResources);
     StringList_02072a68_2* stringList = (StringList_02072a68_2*)func_ov004_0216ea38(menu, 4);
     int messageWindow = GetMessageWindow_020421a0();
-    unsigned char connectionStep = data_ov004_02171048.pScreen_4_->uploadState_2e_[0];
+    unsigned char connectionStep = gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[0];
 
     if (connectionStep == 2) {
         int signalStrength = GetWirelessSignalStrength_020d4ac8();
@@ -128,18 +128,18 @@ extern "C" ARM int UpdateAdventureLogUpload_ov004_0216ed9c(void* menu) {
             Struct_ov004_0216ed9c_3* droppedObject;
             int objectId;
             int connectionProgress = func_ov017_021b1fd4(wirelessTask) >> 12;
-            int newObjectCount = connectionProgress - data_ov004_02171048.pScreen_4_->placedObjectCount_48_;
+            int newObjectCount = connectionProgress - gAdventureLogUpload_ov004_02171048.pScreen_4_->placedObjectCount_48_;
             if (newObjectCount == 0) goto spawned;
 
             for (i = 0; i < newObjectCount; i++) {
                 column = rand() % 12;
-                screen = data_ov004_02171048.pScreen_4_;
+                screen = gAdventureLogUpload_ov004_02171048.pScreen_4_;
                 while (screen->columnHeights_3c_[column] >= 10) {
                     column = (column + 1) % 12;
                 }
                 screen->columnHeights_3c_[column]++;
 
-                updatedScreen = data_ov004_02171048.pScreen_4_;
+                updatedScreen = gAdventureLogUpload_ov004_02171048.pScreen_4_;
                 columnHeight = updatedScreen->columnHeights_3c_[column];
                 objectId = updatedScreen->placedObjectCount_48_ + 0x578 + i;
 
@@ -164,24 +164,24 @@ extern "C" ARM int UpdateAdventureLogUpload_ov004_0216ed9c(void* menu) {
                 if (!objectMover) goto spawned;
                 StartMenuObjectMove_ov023_021fa078(objectMover, menu, objectId, &targetPosition, 0xd000, 0xd000);
             }
-            data_ov004_02171048.pScreen_4_->placedObjectCount_48_ = connectionProgress;
+            gAdventureLogUpload_ov004_02171048.pScreen_4_->placedObjectCount_48_ = connectionProgress;
         }
 spawned:
 
         unsigned char sessionState = func_ov017_021b2024((Struct_ov004_021583a8_4*)wirelessTask);
         unsigned char sessionStep = func_ov017_021b2038((Struct_ov004_021583a8_5*)wirelessTask);
-        if (data_ov004_02171048.isUploadingMessageShown_1_ == 0 && sessionState == 5 && sessionStep == 0) {
+        if (gAdventureLogUpload_ov004_02171048.isUploadingMessageShown_1_ == 0 && sessionState == 5 && sessionStep == 0) {
             FUNC_0204500C((void*)messageWindow, FindStringInList_02072a68(stringList, 0xcc));
             *(int*)(messageWindow + Enum_ov004_0216ed9c_2456) = 1;
-            data_ov004_02171048.isUploadingMessageShown_1_ = 1;
+            gAdventureLogUpload_ov004_02171048.isUploadingMessageShown_1_ = 1;
         }
-        if (data_ov004_02171048.isUploadedMessageShown_0_ == 0 && sessionState == 5 && sessionStep == 5) {
+        if (gAdventureLogUpload_ov004_02171048.isUploadedMessageShown_0_ == 0 && sessionState == 5 && sessionStep == 5) {
             FUNC_0204500C((void*)messageWindow, FindStringInList_02072a68(stringList, 0xcd));
             *(int*)(messageWindow + Enum_ov004_0216ed9c_2456) = 1;
-            data_ov004_02171048.isUploadedMessageShown_0_ = 1;
+            gAdventureLogUpload_ov004_02171048.isUploadedMessageShown_0_ = 1;
         }
         if (*(int*)(gameResources + 0x4000 + Enum_ov004_0216ed9c_1172) == 0) {
-            data_ov004_02171048.pScreen_4_->uploadState_2e_[0]++;
+            gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[0]++;
             GameState::GetInstance();
         }
     } else if (connectionStep == 3) {
@@ -199,17 +199,17 @@ spawned:
             memcpy(messageText, userInfoErasedText, strlen(userInfoErasedText));
         } else if (func_ov017_021b1fe8((Struct_ov004_021583a8*)wirelessTask) & 2) {
             func_ov017_021b1fc0(wirelessTask);
-            data_ov004_02171048.pScreen_4_->uploadState_2e_[1] = 1;
+            gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[1] = 1;
             const char* successText = (const char*)FindStringInList_02072a68(stringList, 0xca);
             int successLength = strlen(successText);
             memcpy(messageText, successText, successLength);
-            if (data_ov004_02171048.pScreen_4_->uploadState_2e_[3]) {
+            if (gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[3]) {
                 const char* userInfoSavedText = (const char*)FindStringInList_02072a68(stringList, 0xd6);
                 memcpy(messageText + successLength, userInfoSavedText, strlen(userInfoSavedText));
             }
             QueueMenuScriptEntry_ov011_021848a0(menu, 0xca);
 
-            Struct_ov004_0216ed9c_4* successScreen = data_ov004_02171048.pScreen_4_;
+            Struct_ov004_0216ed9c_4* successScreen = gAdventureLogUpload_ov004_02171048.pScreen_4_;
             Struct_ov004_021589e8* nextUploadDateTime = &successScreen->openDateTime_38_;
             nextUploadDateTime->day_2_0_++;
             if (nextUploadDateTime->day_2_0_ == 0) nextUploadDateTime->day_2_0_ = 1;
@@ -222,7 +222,7 @@ spawned:
                     nextUploadDateTime->year_0_0_++;
                 }
             }
-            memcpy(&((Struct_ov004_0216ed9c*)((char*)gameState + Enum_ov004_0216ed9c_9088 + Enum_ov004_0216ed9c_16384))->nextUploadDateTime_44_, &data_ov004_02171048.pScreen_4_->openDateTime_38_, 4);
+            memcpy(&((Struct_ov004_0216ed9c*)((char*)gameState + Enum_ov004_0216ed9c_9088 + Enum_ov004_0216ed9c_16384))->nextUploadDateTime_44_, &gAdventureLogUpload_ov004_02171048.pScreen_4_->openDateTime_38_, 4);
             if (!WriteWifiSaveBlock_020ac7b4(0)) return 0;
             if (!WriteWifiSaveBlock_020ac7b4(1)) return 0;
         } else {
@@ -232,14 +232,14 @@ spawned:
             ClearMessageParams_02046380((void*)messageWindow);
             SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, errorCode);
             QueueMenuScriptEntry_ov011_021848a0(menu, 0xcb);
-            data_ov004_02171048.pScreen_4_->uploadState_2e_[1] = 0;
+            gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[1] = 0;
         }
 
         FUNC_0204500C((void*)messageWindow, *(char**)(messageWindow + Enum_ov004_0216ed9c_92));
         *(int*)(messageWindow + Enum_ov004_0216ed9c_2456) = 1;
         wirelessTask[1] = 1;
-        data_ov004_02171048.pScreen_4_->uploadState_2e_[0] = 0;
-        Struct_ov004_0216ed9c_4* resetScreen = data_ov004_02171048.pScreen_4_;
+        gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[0] = 0;
+        Struct_ov004_0216ed9c_4* resetScreen = gAdventureLogUpload_ov004_02171048.pScreen_4_;
         memset(resetScreen->columnHeights_3c_, 0, 0xc);
         resetScreen->placedObjectCount_48_ = 0;
         return 0;

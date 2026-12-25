@@ -93,13 +93,13 @@ struct Struct_ov017_021d1118_4 {
 struct Struct_ov017_021d1118_5 {
     char unknown_0_[0x186];
     unsigned char unknown_186_[0x49c - 0x186];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
 #if defined(jpn)
     char unknown_49d_[0x8b8 - 0x49d];
 #else
     char unknown1_49d_[0x950 - 0x49d];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov017_021d1118_6 {
@@ -165,8 +165,8 @@ extern "C" ARM void SendBattleRecords_ov017_021d1118(int recipientIndex, int sec
         protagonist = (Struct_ov017_021d1118_6*)gameState->GetProtagonist();
         if (protagonist) {
             memberData = protagonist->unknown_150_;
-            gender = memberData->unknown_49c_0_;
-            revocationCount = memberData->unknown_186_[memberData->unknown_950_];
+            gender = memberData->gender_49c_0_;
+            revocationCount = memberData->unknown_186_[memberData->vocation_950_];
         }
         RecordsSummary_ov017_021d1118_2 summary;
         VectorizedMemset(&summary, 0, sizeof(summary));

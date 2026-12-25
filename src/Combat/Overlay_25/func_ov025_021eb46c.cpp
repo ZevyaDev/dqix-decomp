@@ -10,7 +10,7 @@ struct Struct_ov025_021eb46c {
 
 struct Struct_ov025_021eb46c_2 {
     char unknown_0_[8];
-    unsigned char unknown_8_;
+    unsigned char actorCount_8_;
 };
 
 struct Struct_ov025_021eb46c_3 {
@@ -61,7 +61,7 @@ extern "C" void AddBACTResourceRecord_ov025_021e8bac(Struct_ov025_021e267c_2*, S
 extern char gCompanionMagicAnimationPath_ov025_021ef8fc[];
 extern char gCharacterMagicAnimationFileNameFormat_ov025_021ef916[];
 extern char gCharacterAnimationArchivePath_ov025_021ef91f[];
-extern Struct_ov025_021e9778* data_ov025_021ef994;
+extern Struct_ov025_021e9778* gBACTState_ov025_021ef994;
 
 // USA: func_ov025_021eb46c
 extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
@@ -79,7 +79,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
         if (arg0->unknown_1c8_ == 0) {
             Struct_ov025_021eb46c_2* var8 = (Struct_ov025_021eb46c_2*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
             arg0->unknown_1cc_ = -1;
-            if (var8->unknown_8_ == 1 && GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0) != NULL) {
+            if (var8->actorCount_8_ == 1 && GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0) != NULL) {
                 int var9 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0)->unknown_20_;
                 Struct_ov025_021eb46c_4* var10 = (Struct_ov025_021eb46c_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var9);
                 bool var11;
@@ -123,7 +123,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                             var2.unk_18 = 0;
                             var2.packageID = 0;
                             var2.allocator = var7;
-                            var2.packageID = data_ov025_021ef994->unknown_30_ + 4;
+                            var2.packageID = gBACTState_ov025_021ef994->unknown_30_ + 4;
                             var14->obj3D_.LoadFromCCHROrCMOTArchive(&var2, NULL);
                             var15->unknown_0_ = 0;
                             var15->unknown_2_ = var6;

@@ -974,7 +974,7 @@ data_ov023_021fe3b5 kind:data(any) addr:0x021fe3b5
 gDQVCDownloadCategoryKeyword_ov023_021fe3ba kind:data(any) addr:0x021fe3ba
 gQuestDownloadCategoryKeyword_ov023_021fe3c2 kind:data(any) addr:0x021fe3c2
 gRC4Key_ov023_021fe3c8 kind:data(any) addr:0x021fe3c8
-data_ov023_021fe3e4 kind:data(any) addr:0x021fe3e4
+gSPRSpriteMenuObjectVtable_ov023_021fe3e4 kind:data(any) addr:0x021fe3e4
 gDataPathFormat_ov023_021fe4e0 kind:data(any) addr:0x021fe4e0
 gBackgroundMenuObjectVtable_ov023_021fe4f0 kind:data(any) addr:0x021fe4f0
 gDataPathFormat_ov023_021fe5ec kind:data(any) addr:0x021fe5ec

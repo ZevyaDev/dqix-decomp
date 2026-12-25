@@ -20,10 +20,10 @@ extern Script::OpcodeLookupEntry data_020f1278[];
 extern Script::OpcodeLookupEntry data_020f1290[];
 
 struct Struct_0208e4f8 {
-    char unknown_0_[4];
+    char mapPrefix_0_[4];
     int unknown_4_;
     short unknown_8_;
-    unsigned char unknown_a_;
+    unsigned char isRespawnSettingsLoaded_a_;
 };
 
 extern "C" void func_0208e4f8(struct Struct_0208e4f8*);
@@ -41,7 +41,7 @@ extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpot
     }
     BackgroundLoader::AddLockGlobal();
     fileSize = 0;
-    if (memcmp(mapShortName, gGuardianFountainZoneName_020f12b8, 6) == 0 && memcmp(mapShortName, itemSpots->unknown_0_, 3) != 0 &&
+    if (memcmp(mapShortName, gGuardianFountainZoneName_020f12b8, 6) == 0 && memcmp(mapShortName, itemSpots->mapPrefix_0_, 3) != 0 &&
         LoadFileIntoMemory(gGuardianFountainItemSpotsScriptPath_020f12bf, g_fileScratchSpace, &fileSize)) {
         func_0208e4f8(itemSpots);
         Script guardianFountainScript;
@@ -49,13 +49,13 @@ extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpot
         guardianFountainScript.SetOpcodeLookup(data_020f1278);
         guardianFountainScript.Load(g_fileScratchSpace, fileSize);
         guardianFountainScript.Execute();
-        strncpy(itemSpots->unknown_0_, mapShortName, 3);
+        strncpy(itemSpots->mapPrefix_0_, mapShortName, 3);
     }
     if (mapShortName[0] != 'F') {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    if (memcmp(mapShortName, itemSpots->unknown_0_, 3) == 0) {
+    if (memcmp(mapShortName, itemSpots->mapPrefix_0_, 3) == 0) {
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
@@ -64,13 +64,13 @@ extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpot
     __clear(spotFileName, 0x40);
     sprintf(spotFileName, gFieldItemFileNameFormat_020f12d3, mapPrefix);
     if (LoadFileIntoMemory(gFieldItemArchivePath_020f12e1, g_fileScratchSpace, &fileSize)) {
-        if (itemSpots->unknown_a_ == 0 && GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f12fb, &entryFile, &entrySize, 0)) {
+        if (itemSpots->isRespawnSettingsLoaded_a_ == 0 && GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f12fb, &entryFile, &entrySize, 0)) {
             Script respawnSettingsScript;
             respawnSettingsScript.Initialize();
             respawnSettingsScript.SetOpcodeLookup(data_020f1290);
             respawnSettingsScript.Load(entryFile, entrySize);
             respawnSettingsScript.Execute();
-            itemSpots->unknown_a_ = 1;
+            itemSpots->isRespawnSettingsLoaded_a_ = 1;
         }
         func_0208e4f8(itemSpots);
         if (GetFileInNarc(g_fileScratchSpace, spotFileName, &entryFile, &entrySize, 0)) {
@@ -80,7 +80,7 @@ extern "C" ARM void LoadFieldItemSpots_0208e520(struct Struct_0208e4f8* itemSpot
             itemSpotsScript.Load(entryFile, entrySize);
             itemSpotsScript.Execute();
         }
-        strcpy(itemSpots->unknown_0_, mapPrefix);
+        strcpy(itemSpots->mapPrefix_0_, mapPrefix);
     }
     BackgroundLoader::RemoveLockGlobal();
 }

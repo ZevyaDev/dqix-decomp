@@ -4,7 +4,7 @@
 #endif
 
 struct CanvasRect_0205b1ac { int characterOffset_0_; short x_4_, y_6_, width_8_, height_a_; };
-struct Struct_0205b36c { const char* unknown_0_; signed char width_4_; unsigned char unknown_5_; short unknown_6_; };
+struct Struct_0205b36c { const char* unknown_0_; signed char width_4_; unsigned char unknown_5_; short bitmapX_6_; };
 struct Struct_0205b36c_2 { int unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; int unknown_8_; unsigned char* unknown_c_; };
 struct Struct_0205b36c_3 { unsigned char* pCharacterData_0_; CanvasRect_0205b1ac* pRects_4_; unsigned char rectCount_8_; };
 extern "C" int func_02042638(int);
@@ -61,11 +61,11 @@ extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, const unsigned char* 
 #else
 extern "C" ARM void func_0205b36c(Struct_0205b36c_3* arg0, Struct_0205b36c* arg1, short arg2, short arg3, unsigned char arg4, unsigned char arg5) {
     Struct_0205b36c_2* var24 = (Struct_0205b36c_2*)func_02042638(arg5);
-    short var25 = arg1->unknown_6_;
+    short var25 = arg1->bitmapX_6_;
     unsigned char var26 = arg4 << 4;
     unsigned char var27 = arg4 & 15;
     int var28 = var24->unknown_4_ >> 3;
-    signed char var29 = 7 - (arg1->unknown_6_ & 7);
+    signed char var29 = 7 - (arg1->bitmapX_6_ & 7);
     unsigned int var30 = arg0->rectCount_8_;
     CanvasRect_0205b1ac* var31 = arg0->pRects_4_;
     for (int var32 = 0; var32 < 12; ++var32) {

@@ -880,7 +880,7 @@ func_0202a9f4 kind:function(arm,size=0xa0) addr:0x0202a9f4
 func_0202aa94 kind:function(arm,size=0xa0) addr:0x0202aa94
 func_0202ab34 kind:function(arm,size=0x140) addr:0x0202ab34
 func_0202ac74 kind:function(arm,size=0xbc) addr:0x0202ac74
-func_0202ad30 kind:function(arm,size=0x1c) addr:0x0202ad30
+ClearPrintScreenBuffer_0202ad30 kind:function(arm,size=0x1c) addr:0x0202ad30
 func_0202ad4c kind:function(arm,size=0x4c) addr:0x0202ad4c
 func_0202ad98 kind:function(arm,size=0x58) addr:0x0202ad98
 LoadScreenBufferToMainBG1_0202adf0 kind:function(arm,size=0x28) addr:0x0202adf0
@@ -6315,7 +6315,7 @@ gCameraOrbitMotionSetterMethods_020e73e4 kind:data(any) addr:0x020e73e4
 data_020e73fc kind:data(any) addr:0x020e73fc
 data_020e743c kind:data(any) addr:0x020e743c
 data_020e74bc kind:data(any) addr:0x020e74bc
-data_020e74c8 kind:data(any) addr:0x020e74c8
+gShiftJISPunctuationTable_020e74c8 kind:data(any) addr:0x020e74c8
 gShiftJISSymbolTable_020e74ec kind:data(any) addr:0x020e74ec
 data_020e752c kind:data(any) addr:0x020e752c
 data_020e77b0 kind:data(any) addr:0x020e77b0
@@ -6360,8 +6360,8 @@ data_020e7ade kind:data(any) addr:0x020e7ade
 gMessageGlyphPalette_020e7af8 kind:data(any) addr:0x020e7af8
 data_020e7b18 kind:data(any) addr:0x020e7b18
 gInitialCombatantCellPosition_020e7b24 kind:data(any) addr:0x020e7b24
-data_020e7b30 kind:data(any) addr:0x020e7b30
-data_020e7b3c kind:data(any) addr:0x020e7b3c
+gCombatantSidestepUpVector_020e7b30 kind:data(any) addr:0x020e7b30
+gInitialCombatantCellPosition_020e7b3c kind:data(any) addr:0x020e7b3c
 gInitialCombatantCellPosition_020e7b48 kind:data(any) addr:0x020e7b48
 data_020e7b54 kind:data(any) addr:0x020e7b54
 regionLookupPalette$808 kind:data(any) addr:0x020e7b60 local
@@ -6392,7 +6392,7 @@ gKeyMenuHorizontalKeyFlags_020e7db4 kind:data(any) addr:0x020e7db4
 data_020e7db8 kind:data(any) addr:0x020e7db8
 gKeyMenuCursorSteps_020e7dc4 kind:data(any) addr:0x020e7dc4
 gSoundEffectVolumeScales_020e7dd4 kind:data(any) addr:0x020e7dd4
-data_020e7de8 kind:data(any) addr:0x020e7de8
+gQuestRandomItemIds_020e7de8 kind:data(any) addr:0x020e7de8
 data_020e7e04 kind:data(any) addr:0x020e7e04
 data_020e7e06 kind:data(any) addr:0x020e7e06
 data_020e7e08 kind:data(any) addr:0x020e7e08
@@ -6582,7 +6582,7 @@ gCanvasRectSizeTable_020ee958 kind:data(any) addr:0x020ee958
 gOffsetBoneName_020ee9b8 kind:data(any) addr:0x020ee9b8
 data_020ee9cc kind:data(any) addr:0x020ee9cc
 gInflectionEndings_020ee9d8 kind:data(any) addr:0x020ee9d8
-data_020ee9f0 kind:data(any) addr:0x020ee9f0
+gNounFormHandlers_020ee9f0 kind:data(any) addr:0x020ee9f0
 gGermanArticleTable_020eea08 kind:data(any) addr:0x020eea08
 data_020eea50 kind:data(any) addr:0x020eea50
 gInflectionEndingIndices_020eeab0 kind:data(any) addr:0x020eeab0
@@ -7640,7 +7640,7 @@ data_020fdd38 kind:bss addr:0x020fdd38
 gActiveZones_020fdd44 kind:bss addr:0x020fdd44
 gScreenBitmap_020fe9a4 kind:bss addr:0x020fe9a4
 gGlyphTileBuffer_020fe9ac kind:bss addr:0x020fe9ac
-data_020fe9cc kind:bss addr:0x020fe9cc
+gPrintScreenBuffer_020fe9cc kind:bss addr:0x020fe9cc
 _ZZ15inline_0202c04cvE1s kind:bss addr:0x020fefcc
 data_020fefd4 kind:bss addr:0x020fefd4
 data_020fefe0 kind:bss addr:0x020fefe0

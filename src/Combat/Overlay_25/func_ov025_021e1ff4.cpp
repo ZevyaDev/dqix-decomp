@@ -13,7 +13,7 @@ struct Struct_ov025_021e1ff4_2 {
     unsigned char unknown_0_;
     char unknown_1_[3];
     int unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned char* pCombatant_8_;
 };
 
 // USA: func_ov025_021e1ff4
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov025_021e1ff4(unsigned char* arg0, int arg1, unsigned 
             arg2[arg0[var0]] = 0xff;
         }
         for (int var1 = 0; var1 < arg6; var1++) {
-            unsigned char* var2 = arg5[var1].unknown_8_;
+            unsigned char* var2 = arg5[var1].pCombatant_8_;
             int var3 = arg5[var1].unknown_0_;
             if (var3 == arg3->objectIndex_4_ || var3 == arg4->objectIndex_4_) {
                 continue;

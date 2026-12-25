@@ -6,7 +6,7 @@ struct Struct_ov024_021fea1c;
 extern "C" int func_ov000_0215fb54(int, int, Struct_ov024_021fea1c*);
 extern "C" void* FindEnemyModel_ov000_02162d88(void*,int);
 extern "C" int SummonEnemy_ov000_02161380(void*,int,int,int);
-struct Struct_ov024_021dc2a0_8 {char unknown_0_[0xe];short unknown_e_;short unknown_10_;short unknown_12_;short unknown_14_;char unknown_16_;unsigned char unknown_17_;char unknown_18_[8];int unknown_20_;};
+struct Struct_ov024_021dc2a0_8 {char unknown_0_[0xe];short unknown_e_;short unknown_10_;short unknown_12_;short unknown_14_;char unknown_16_;unsigned char indexCount_17_;char unknown_18_[8];int pNext_20_;};
 extern "C" Struct_ov024_021dc2a0_8* GetNextActionTarget_ov000_0215e938(void*);
 struct Struct_ov000_0215fef0;
 extern "C" void func_ov000_0215fef0(Struct_ov000_0215fef0*);
@@ -52,15 +52,15 @@ extern "C" ARM void* func_ov024_021dc2a0(Struct_ov024_021dc2a0_6* arg0,short arg
                     Struct_ov024_021dc2a0_8* var10=GetNextActionTarget_ov000_0215e938(arg0->unknown_10_);
                     if(var10){
                         func_ov000_0215fef0((Struct_ov000_0215fef0*)var10);
-                        var10->unknown_20_=0;
+                        var10->pNext_20_=0;
                         var10->unknown_e_=var9;
-                        var10->unknown_17_=1;
+                        var10->indexCount_17_=1;
                         GameObject* var11=GetEnemyByID_ov000_021536f8((int)arg0->unknown_10_,var9);
                         if(var11){
                             Struct_ov024_021dc2a0_8* var12=GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
                             if(var12){
                                 func_ov000_0215fd7c(var12);
-                                var12->unknown_20_=0;
+                                var12->pNext_20_=0;
                                 var12->unknown_e_=((Struct_ov024_021dc2a0_7*)var11)->unknown_188_;
                                 var12->unknown_10_=((Struct_ov024_021dc2a0_7*)var11)->unknown_18a_;
                                 var12->unknown_12_=((Struct_ov024_021dc2a0_7*)var11)->unknown_188_;

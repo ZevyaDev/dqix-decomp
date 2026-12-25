@@ -13,7 +13,7 @@ struct Struct_ov017_0219b33c {
     int unknown_8_;
     int unknown_c_;
     short angleOffset_10_;
-    short unknown_12_;
+    short angleFromChest_12_;
 };
 
 extern const unsigned char gDefaultPromptSpriteIndexTable_ov017_021d64a0[15];
@@ -46,7 +46,7 @@ extern "C" ARM void SubmitInteractionPrompt_ov017_0219b33c(char* gameResources, 
     *(unsigned char*)(gameResources + Enum_ov017_0219b33c_14008) = candidate->unknown_4_;
     *(struct Struct_ov017_0219b33c_2*)(gameResources + Enum_ov017_0219b33c_14012) = *(struct Struct_ov017_0219b33c_2*)&candidate->unknown_8_;
     *(short*)(gameResources + Enum_ov017_0219b33c_14020) = candidate->angleOffset_10_;
-    *(short*)(gameResources + Enum_ov017_0219b33c_14022) = candidate->unknown_12_;
+    *(short*)(gameResources + Enum_ov017_0219b33c_14022) = candidate->angleFromChest_12_;
 
     if (candidate->spriteIndex_1_ != 0x12) return;
 

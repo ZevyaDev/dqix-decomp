@@ -53,7 +53,7 @@ struct ItemData_0208358c_2 {
 
 struct Struct_02083e28_11 {
     char unknown_0_[0x14];
-    struct Struct_02083e28_8 unknown_14_[5];
+    struct Struct_02083e28_8 attributeSusceptibilityModifiers_14_[5];
     short unknown_28_;
     char unknown_2a_[2];
 };
@@ -304,26 +304,26 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         for (int i = 0; i < 8; i++) {
             struct Struct_02083e28_11* var38 = &memberData->unknown_2f4_[i];
             if (var38->unknown_28_ > 0) {
-                var35[0] += var38->unknown_14_[0].unknown_0_0_;
-                var35[1] += var38->unknown_14_[0].unknown_1_0_;
-                var35[2] += var38->unknown_14_[0].unknown_2_0_;
-                var35[3] += var38->unknown_14_[0].unknown_3_0_;
-                var35[4] += var38->unknown_14_[1].unknown_0_0_;
-                var35[5] += var38->unknown_14_[1].unknown_1_0_;
-                var35[6] += var38->unknown_14_[1].unknown_2_0_;
-                var35[8] += var38->unknown_14_[1].unknown_3_0_;
-                var35[9] += var38->unknown_14_[2].unknown_0_0_;
-                var35[10] += var38->unknown_14_[2].unknown_1_0_;
-                var35[11] += var38->unknown_14_[2].unknown_2_0_;
-                var35[12] += var38->unknown_14_[2].unknown_3_0_;
-                var35[13] += var38->unknown_14_[3].unknown_0_0_;
-                var35[14] += var38->unknown_14_[3].unknown_1_0_;
-                var35[15] += var38->unknown_14_[3].unknown_2_0_;
-                var35[16] += var38->unknown_14_[3].unknown_3_0_;
-                var35[17] += var38->unknown_14_[4].unknown_0_0_;
-                var35[18] += var38->unknown_14_[4].unknown_1_0_;
-                var35[19] += var38->unknown_14_[4].unknown_2_0_;
-                var35[20] += var38->unknown_14_[4].unknown_3_0_;
+                var35[0] += var38->attributeSusceptibilityModifiers_14_[0].unknown_0_0_;
+                var35[1] += var38->attributeSusceptibilityModifiers_14_[0].unknown_1_0_;
+                var35[2] += var38->attributeSusceptibilityModifiers_14_[0].unknown_2_0_;
+                var35[3] += var38->attributeSusceptibilityModifiers_14_[0].unknown_3_0_;
+                var35[4] += var38->attributeSusceptibilityModifiers_14_[1].unknown_0_0_;
+                var35[5] += var38->attributeSusceptibilityModifiers_14_[1].unknown_1_0_;
+                var35[6] += var38->attributeSusceptibilityModifiers_14_[1].unknown_2_0_;
+                var35[8] += var38->attributeSusceptibilityModifiers_14_[1].unknown_3_0_;
+                var35[9] += var38->attributeSusceptibilityModifiers_14_[2].unknown_0_0_;
+                var35[10] += var38->attributeSusceptibilityModifiers_14_[2].unknown_1_0_;
+                var35[11] += var38->attributeSusceptibilityModifiers_14_[2].unknown_2_0_;
+                var35[12] += var38->attributeSusceptibilityModifiers_14_[2].unknown_3_0_;
+                var35[13] += var38->attributeSusceptibilityModifiers_14_[3].unknown_0_0_;
+                var35[14] += var38->attributeSusceptibilityModifiers_14_[3].unknown_1_0_;
+                var35[15] += var38->attributeSusceptibilityModifiers_14_[3].unknown_2_0_;
+                var35[16] += var38->attributeSusceptibilityModifiers_14_[3].unknown_3_0_;
+                var35[17] += var38->attributeSusceptibilityModifiers_14_[4].unknown_0_0_;
+                var35[18] += var38->attributeSusceptibilityModifiers_14_[4].unknown_1_0_;
+                var35[19] += var38->attributeSusceptibilityModifiers_14_[4].unknown_2_0_;
+                var35[20] += var38->attributeSusceptibilityModifiers_14_[4].unknown_3_0_;
             }
         }
         struct Struct_02083e28 var39;

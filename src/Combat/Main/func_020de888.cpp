@@ -27,7 +27,7 @@ struct Struct_020de888_2 {
         struct Struct_020de888 unknown1_0_;
     } unknown_8_;
     void* pEntries_c_;
-    void* unknown_10_;
+    void* nameText_10_;
 };
 
 // USA: func_020de888
@@ -47,12 +47,12 @@ extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, v
             arg0->pEntries_c_ = arg1->Allocate(var0);
         else
             arg0->pEntries_c_ = 0;
-        arg0->unknown_10_ = (var1 != 0) ? arg1->Allocate(var1) : 0;
+        arg0->nameText_10_ = (var1 != 0) ? arg1->Allocate(var1) : 0;
         if (arg0->pEntries_c_ != 0) {
             memcpy(arg0->pEntries_c_, (char*)arg2 + 0xc, var0);
         }
-        if (arg0->unknown_10_ != 0) {
-            memcpy(arg0->unknown_10_, (char*)arg2 + (func_020de7a4((Struct_020de714_3*)arg0) + 0xc), var1);
+        if (arg0->nameText_10_ != 0) {
+            memcpy(arg0->nameText_10_, (char*)arg2 + (func_020de7a4((Struct_020de714_3*)arg0) + 0xc), var1);
         }
         var2 = (Type_020de714)ResolveItemNamePointer_020de574;
         if (var2 != 0) {

@@ -1285,8 +1285,8 @@ data_ov017_021d692c kind:data(any) addr:0x021d692c
 gGameResourcesAllocatorSizes_ov017_021d6984 kind:data(any) addr:0x021d6984
 data_ov017_021d6988 kind:data(any) addr:0x021d6988
 gInputCooldownTaskTypes_ov017_021d6a34 kind:data(any) addr:0x021d6a34
-data_ov017_021d6a80 kind:data(any) addr:0x021d6a80
-data_ov017_021d6a8c kind:data(any) addr:0x021d6a8c
+gPutMapAwayButtonLeftEdges_ov017_021d6a80 kind:data(any) addr:0x021d6a80
+gPutMapAwayButtonBGLayerSettings_ov017_021d6a8c kind:data(any) addr:0x021d6a8c
 data_ov017_021d6a94 kind:data(any) addr:0x021d6a94
 data_ov017_021d6a9e kind:data(any) addr:0x021d6a9e
 gArrivalEffectTimings_ov017_021d6aa8 kind:data(any) addr:0x021d6aa8

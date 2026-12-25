@@ -951,7 +951,7 @@ gQuestDownloadCategoryKeyword_ov023_021fe3c2 kind:data(any) addr:0x021fd686
 gRC4Key_ov023_021fe3c8 kind:data(any) addr:0x021fd68c
 data_ov023_021fd69d kind:data(any) addr:0x021fd69d
 data_ov023_021fd6a5 kind:data(any) addr:0x021fd6a5
-data_ov023_021fe3e4 kind:data(any) addr:0x021fd6b8
+gSPRSpriteMenuObjectVtable_ov023_021fe3e4 kind:data(any) addr:0x021fd6b8
 gDataPathFormat_ov023_021fe4e0 kind:data(any) addr:0x021fd7b0
 gBackgroundMenuObjectVtable_ov023_021fe4f0 kind:data(any) addr:0x021fd7c0
 gDataPathFormat_ov023_jpn_021fd8b8 kind:data(any) addr:0x021fd8b8

@@ -27,8 +27,8 @@ extern "C" void func_020494c0(Struct_02048f64_2*);
 extern "C" int GetDistanceToSegment_02031468(Vector3i*, Vector3i*, Vector3i*, Vector3i*);
 extern "C" Struct_02107850 data_02107850;
 namespace ClipAlias0204956c { extern "C" Struct_02107850 data_02107850; }
-extern const Vector3i data_020e7b3c;
-extern const Vector3i data_020e7b30;
+extern const Vector3i gInitialCombatantCellPosition_020e7b3c;
+extern const Vector3i gCombatantSidestepUpVector_020e7b30;
 struct Struct_020e7b54 { int delays_0_[3]; };
 extern const Struct_020e7b54 data_020e7b54;
 extern const char gSidestepAnimationName_020f01a4[];
@@ -78,7 +78,7 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
             }
         }
         CellPosition_02048cf0 cellPosition = inline_0204956c(GetCombatantCell_020493a4(combatantBytes));
-        Vector3i cellCenter = data_020e7b3c;
+        Vector3i cellCenter = gInitialCombatantCellPosition_020e7b3c;
         cellCenter.x = cellPosition.x_0_;
         cellCenter.z = cellPosition.z_4_;
         Vector3i targetPosition = target->obj3D_.position_;
@@ -116,7 +116,7 @@ extern "C" ARM void UpdateCombatantSidestep_0204956c(Struct_0204956c_2* combatan
     Vector3i targetPosition = target->obj3D_.position_;
     Vector3i direction;
     Vector3fix_Subtract(&targetPosition, &position, &direction);
-    Vector3i upVector = data_020e7b30;
+    Vector3i upVector = gCombatantSidestepUpVector_020e7b30;
     switch (battleState->sidestepDirection_4e_) {
     case 0: Vector3fix_Normalize(&direction, &direction); break;
     case 1:

@@ -3,7 +3,7 @@
 #include "Resource/TextEncoding.h"
 
 extern Struct_020e743c gShiftJISSymbolTable_020e74ec[];
-extern Struct_020e743c data_020e74c8[];
+extern Struct_020e743c gShiftJISPunctuationTable_020e74c8[];
 extern Struct_020e743c data_020e74bc[];
 extern Struct_020e743c data_020e743c[];
 extern Struct_020e743c data_020e752c[];
@@ -37,7 +37,7 @@ extern "C" ARM void func_020328bc(unsigned char *arg0, unsigned short *arg1, uns
             } else if (var0 >= 0xff41 && var0 <= 0xff5a) {
                 var1 = var0 - 0x7cc0;
             } else {
-                var1 = func_02032e24(var0, data_020e74c8, 0x54);
+                var1 = func_02032e24(var0, gShiftJISPunctuationTable_020e74c8, 0x54);
             }
         } else if (var0 >= 0x3000 && var0 <= 0x30fe) {
             if (var0 >= 0x3041 && var0 <= 0x3093) {

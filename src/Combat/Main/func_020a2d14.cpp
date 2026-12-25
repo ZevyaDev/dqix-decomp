@@ -12,9 +12,9 @@ struct Struct_0202e6c0 {
     Vector3fix eye_4_;
     Vector3fix target_10_;
     char unknown_1c_[0x70 - 0x1C];
-    fix32_t unknown_70_;
-    fix32_t unknown_74_;
-    fix32_t unknown_78_;
+    fix32_t yaw_70_;
+    fix32_t height_74_;
+    fix32_t distance_78_;
     char unknown_7c_[0x218 - 0x7C];
     int keyControlMode_218_;
 };

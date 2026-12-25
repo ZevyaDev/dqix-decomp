@@ -17,7 +17,7 @@ struct Struct_0207ed48 {
 struct Struct_0207f018 {
     struct Struct_0207ed48* unknown_0_;
     short unknown_4_;
-    short unknown_6_;
+    short capacity_6_;
 };
 
 // USA: AppendMenuLayoutWindowEntry_0207f018
@@ -28,7 +28,7 @@ extern "C" ARM void AppendMenuLayoutWindowEntry_0207f018(struct Struct_0207f018*
         return;
     }
     var0 = windowEntries->unknown_4_;
-    if (windowEntries->unknown_6_ <= var0) {
+    if (windowEntries->capacity_6_ <= var0) {
         return;
     }
     var1 = &windowEntries->unknown_0_[var0];

@@ -18,7 +18,7 @@ struct Struct_020b23a8 {
     struct Struct_020b1d70* unknown_0_;
     const Struct_020b1020* pFont_4_;
     int unknown_8_;
-    int unknown_c_;
+    int lineSpacing_c_;
 };
 
 struct Struct_020b23a8_2 {

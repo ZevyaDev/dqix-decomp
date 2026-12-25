@@ -48,10 +48,10 @@ struct Struct_0201a600_10 {
 };
 
 struct Struct_0201a600 {
-    int unknown_0_;
+    int exitType_0_;
     int corners_4_[6];
     int destinationZoneId_1c_;
-    Vector3i unknown_20_[4];
+    Vector3i arrivalPositions_20_[4];
     short arrivalFacing_50_;
     short angle_52_;
     int maxDistanceSq_54_;
@@ -169,7 +169,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
 
     _ZN15Struct_020134e026AllocateZoneExits_0201e518EiP13SafeAllocator(zone->zoneFeatures_6c_, 2, allocator);
 
-    zoneExit.unknown_0_ = 0;
+    zoneExit.exitType_0_ = 0;
     zoneExit.destinationZoneId_1c_ = -1;
     zoneExit.arrivalFacing_50_ = 0;
     zoneExit.angle_52_ = 0;
@@ -179,18 +179,18 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
     zoneExit.center_58_[0] = 0;
     zoneExit.center_58_[1] = 0;
     zoneExit.center_58_[2] = 0;
-    zoneExit.unknown_20_[0].x = 0;
-    zoneExit.unknown_20_[0].y = 0;
-    zoneExit.unknown_20_[0].z = 0;
-    zoneExit.unknown_20_[1].x = 0;
-    zoneExit.unknown_20_[1].y = 0;
-    zoneExit.unknown_20_[1].z = 0;
-    zoneExit.unknown_20_[2].x = 0;
-    zoneExit.unknown_20_[2].y = 0;
-    zoneExit.unknown_20_[2].z = 0;
-    zoneExit.unknown_20_[3].x = 0;
-    zoneExit.unknown_20_[3].y = 0;
-    zoneExit.unknown_20_[3].z = 0;
+    zoneExit.arrivalPositions_20_[0].x = 0;
+    zoneExit.arrivalPositions_20_[0].y = 0;
+    zoneExit.arrivalPositions_20_[0].z = 0;
+    zoneExit.arrivalPositions_20_[1].x = 0;
+    zoneExit.arrivalPositions_20_[1].y = 0;
+    zoneExit.arrivalPositions_20_[1].z = 0;
+    zoneExit.arrivalPositions_20_[2].x = 0;
+    zoneExit.arrivalPositions_20_[2].y = 0;
+    zoneExit.arrivalPositions_20_[2].z = 0;
+    zoneExit.arrivalPositions_20_[3].x = 0;
+    zoneExit.arrivalPositions_20_[3].y = 0;
+    zoneExit.arrivalPositions_20_[3].z = 0;
     zoneExit.unknown_6c_ = -1;
 
     if (func_0201b5d8(zoneId)) {
@@ -282,7 +282,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
         zoneExit.destinationZoneId_1c_ = grotto->entranceZoneId_c_;
         Vector3i entrancePosition = grotto->entrancePosition_10_;
         entrancePosition.z += 0x2000;
-        zoneExit.unknown_20_[0] = zoneExit.unknown_20_[1] = zoneExit.unknown_20_[2] = zoneExit.unknown_20_[3] = entrancePosition;
+        zoneExit.arrivalPositions_20_[0] = zoneExit.arrivalPositions_20_[1] = zoneExit.arrivalPositions_20_[2] = zoneExit.arrivalPositions_20_[3] = entrancePosition;
     } else {
         zoneExit.destinationZoneId_1c_ = zoneId - 1;
     }

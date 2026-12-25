@@ -63,9 +63,9 @@ extern "C" ARM Vector3fix func_02019210(Zone3D* arg0, const Vector3fix* arg1,
                 for (int var13 = 0; var13 < var10; var13++, var11++) {
                     var12 = var8.unknown_904_ << 12;
                     UnpackCollisionTriangle_02031188(var11, &var8.triangles_0_[var13][0]);
-                    Vector3fixMultiplyScalar(&var11->unknown_0_, var12, &var11->unknown_0_);
-                    Vector3fixMultiplyScalar(&var11->unknown_c_, var12, &var11->unknown_c_);
-                    Vector3fixMultiplyScalar(&var11->unknown_18_, var12, &var11->unknown_18_);
+                    Vector3fixMultiplyScalar(&var11->firstVertex_0_, var12, &var11->firstVertex_0_);
+                    Vector3fixMultiplyScalar(&var11->secondVertex_c_, var12, &var11->secondVertex_c_);
+                    Vector3fixMultiplyScalar(&var11->thirdVertex_18_, var12, &var11->thirdVertex_18_);
                 }
                 Vector3fix var14 = var2;
                 Vector3fix var15 = var3;
