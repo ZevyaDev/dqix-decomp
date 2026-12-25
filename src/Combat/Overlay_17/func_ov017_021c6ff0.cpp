@@ -17,19 +17,19 @@ enum { Enum_ov017_021c6ff0_1816 = 0x718 };
 #define func_0202ae24 func_0202a9dc
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" void* func_0202ae24(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c6ff0 {
-    unsigned short unknown_0_;
-    unsigned short unknown_2_;
-    int unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
-    short unknown_c_;
-    short unknown_e_;
+    unsigned short fieldMonsterId_0_;
+    unsigned short memberIndex_2_;
+    int buffStages_4_;
+    short enthrallerIndex_8_;
+    short whippingBoyTargetIndex_a_;
+    short whippingBoyUserIndex_c_;
+    short rageTargetIndex_e_;
 };
 
 struct Struct_ov017_021c6ff0_2 {
@@ -57,13 +57,13 @@ extern "C" ARM void func_ov017_021c6ff0() {
         if (var7 == 0 || *(unsigned char*)(*(char**)((char*)var7 + 0x138) + 0x26) == 0) {
             continue;
         }
-        var5->unknown_0_ = *(unsigned short*)(var2 + 0x8);
-        var5->unknown_2_ = (unsigned short)var6;
-        memcpy(&var5->unknown_4_, *(char**)((char*)var7 + 0x138) + 0x58, 4);
-        var5->unknown_8_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x28);
-        var5->unknown_a_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x2a);
-        var5->unknown_c_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x2c);
-        var5->unknown_e_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x2e);
+        var5->fieldMonsterId_0_ = *(unsigned short*)(var2 + 0x8);
+        var5->memberIndex_2_ = (unsigned short)var6;
+        memcpy(&var5->buffStages_4_, *(char**)((char*)var7 + 0x138) + 0x58, 4);
+        var5->enthrallerIndex_8_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x28);
+        var5->whippingBoyTargetIndex_a_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x2a);
+        var5->whippingBoyUserIndex_c_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x2c);
+        var5->rageTargetIndex_e_ = *(short*)(*(char**)((char*)var7 + 0x138) + 0x2e);
         QueueOutgoingPacket_0205e330(var3, &var4, 0);
     }
 }

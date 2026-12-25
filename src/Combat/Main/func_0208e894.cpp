@@ -21,13 +21,13 @@ struct Struct_02108ff4 {
 };
 
 struct Struct_0208e894 {
-    unsigned int unknown_0_0_ : 9;
-    unsigned int unknown_1_1_ : 4;
-    unsigned int unknown_1_5_ : 4;
-    unsigned int unknown_2_1_ : 8;
-    unsigned int unknown_3_1_ : 4;
-    unsigned int unknown_3_5_ : 2;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int respawnCountdown_0_0_ : 9;
+    unsigned int positionCount_1_1_ : 4;
+    unsigned int minItemCount_1_5_ : 4;
+    unsigned int itemMask_2_1_ : 8;
+    unsigned int respawnPeriod_3_1_ : 4;
+    unsigned int condition_3_5_ : 2;
+    unsigned int isSetUp_3_7_ : 1;
 };
 
 // USA: func_0208e894
@@ -42,22 +42,22 @@ extern "C" ARM int func_0208e894(char* arg0) {
     int var7 = ((Script::Parameter*)((struct Struct_0201c1c8*)(arg0 + 0x38)))->ToInt();
     var0 = (struct Struct_0208e894*)((char*)GameState::GetInstance() + Enum_0208e894_220 + Enum_0208e894_23552);
     if (var4 == 8) {
-        var0[var2].unknown_0_0_ = 0;
-        var0[var2].unknown_1_1_ = var7;
-        var0[var2].unknown_2_1_ = 0;
-        var0[var2].unknown_3_1_ = _s32_div_f(var5, 30);
-        var0[var2].unknown_1_5_ = var6;
-        var0[var2].unknown_3_5_ = var3;
-        var0[var2].unknown_3_7_ = 1;
+        var0[var2].respawnCountdown_0_0_ = 0;
+        var0[var2].positionCount_1_1_ = var7;
+        var0[var2].itemMask_2_1_ = 0;
+        var0[var2].respawnPeriod_3_1_ = _s32_div_f(var5, 30);
+        var0[var2].minItemCount_1_5_ = var6;
+        var0[var2].condition_3_5_ = var3;
+        var0[var2].isSetUp_3_7_ = 1;
     } else {
         var1 = (struct Struct_02108ff4*)((char*)GetFieldItemSpots_0208e0a8() + 0x10);
-        var0[var2].unknown_0_0_ = 0;
-        var0[var2].unknown_1_1_ = var1[var4].unknown_3_;
-        var0[var2].unknown_2_1_ = 0;
-        var0[var2].unknown_3_1_ = _s32_div_f(var1[var4].unknown_0_, 30);
-        var0[var2].unknown_1_5_ = var1[var4].unknown_2_;
-        var0[var2].unknown_3_5_ = var3;
-        var0[var2].unknown_3_7_ = 1;
+        var0[var2].respawnCountdown_0_0_ = 0;
+        var0[var2].positionCount_1_1_ = var1[var4].unknown_3_;
+        var0[var2].itemMask_2_1_ = 0;
+        var0[var2].respawnPeriod_3_1_ = _s32_div_f(var1[var4].unknown_0_, 30);
+        var0[var2].minItemCount_1_5_ = var1[var4].unknown_2_;
+        var0[var2].condition_3_5_ = var3;
+        var0[var2].isSetUp_3_7_ = 1;
     }
     return 1;
 }

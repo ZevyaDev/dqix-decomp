@@ -4,15 +4,15 @@
 
 struct Struct_ov000_021741e0 {
     char unknown_0_[0xc];
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
+    int scaleX_c_;
+    int scaleY_10_;
+    int positionX_14_;
+    int positionY_18_;
     char unknown_1c_[0x20 - 0x1c];
-    unsigned short unknown_20_;
-    unsigned char unknown_22_;
+    unsigned short rotScaleDataIndex_20_;
+    unsigned char destinationObjIndex_22_;
     char unknown_23_[0x26 - 0x23];
-    unsigned char unknown_26_;
+    unsigned char priority_26_;
     char unknown_27_[0x28 - 0x27];
 };
 
@@ -42,12 +42,12 @@ extern "C" ARM void func_ov000_021741e0(void* arg0, float arg1, float arg2, int 
         }
     }
 
-    var2->unknown_14_ = var3;
-    var2->unknown_18_ = var4;
-    var2->unknown_c_ = var8;
-    var2->unknown_10_ = 0x1000;
-    var2->unknown_20_ = arg7;
-    var2->unknown_22_ = arg6;
-    var2->unknown_26_ = arg8;
+    var2->positionX_14_ = var3;
+    var2->positionY_18_ = var4;
+    var2->scaleX_c_ = var8;
+    var2->scaleY_10_ = 0x1000;
+    var2->rotScaleDataIndex_20_ = arg7;
+    var2->destinationObjIndex_22_ = arg6;
+    var2->priority_26_ = arg8;
     ((OBJSpriteSet*)((char*)arg0 + 0x11c))->DrawMetatile((OBJSpriteSet::Metatile*)(var2));
 }

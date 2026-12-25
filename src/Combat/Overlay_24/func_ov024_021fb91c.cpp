@@ -51,16 +51,16 @@ struct Struct_ov024_021fb91c {
     unsigned char* unknown_8e18_;
 };
 struct Struct_ov024_021fb91c_2 {
-    Struct_ov024_021fb91c* unknown_0_;
-    short unknown_4_;
+    Struct_ov024_021fb91c* pBattle_0_;
+    short memberIndex_4_;
     unsigned short unknown_6_;
-    GameObject* unknown_8_;
+    GameObject* pMember_8_;
     unsigned char unknown_c_[0x114 - 0xc];
-    float unknown_114_[4];
-    float unknown_124_;
-    int unknown_128_;
+    float memberHPRatio_114_[4];
+    float hpRatioThreshold_124_;
+    int lowestHPMemberIndex_128_;
     unsigned char unknown_12c_[0x25c - 0x12c];
-    Struct_ov024_021fb91c_6 unknown_25c_;
+    Struct_ov024_021fb91c_6 evaluation_25c_;
 };
 struct Struct_ov024_021fb91c_3 {
     PrimaryCombatStats unknown_0_;
@@ -87,19 +87,19 @@ static inline unsigned int inline_ov024_021fb91c(GameObject* arg0) { return arg0
 
 // USA: func_ov024_021fb91c
 extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
-    Struct_ov024_021fb91c_4* var0 = arg0->unknown_25c_.unknown_3f0_;
+    Struct_ov024_021fb91c_4* var0 = arg0->evaluation_25c_.unknown_3f0_;
     if (var0->unknown_9_0_ == 1) return;
-    float var1 = arg0->unknown_124_;
+    float var1 = arg0->hpRatioThreshold_124_;
     int var2 = 1;
-    if (arg0->unknown_114_[arg0->unknown_128_] >= var1) var2 = 0;
+    if (arg0->memberHPRatio_114_[arg0->lowestHPMemberIndex_128_] >= var1) var2 = 0;
     if (!var2 && var0->unknown_18_0_ == 0) return;
-    GameObject* var3 = arg0->unknown_8_;
+    GameObject* var3 = arg0->pMember_8_;
     func_02053c6c((unsigned char*)var3);
     GetActionTables_020797dc();
-    int var4 = arg0->unknown_25c_.unknown_3ec_;
+    int var4 = arg0->evaluation_25c_.unknown_3ec_;
     float var5 = 0;
     float var6 = 0;
-    func_ov024_021f8938(arg0, &var5, &var6, var4, arg0->unknown_25c_.unknown_3f0_, var3);
+    func_ov024_021f8938(arg0, &var5, &var6, var4, arg0->evaluation_25c_.unknown_3f0_, var3);
     if (var0->unknown_4_0_ == 0x21) {
         var5 = 999.0f;
         var6 = 999.0f;
@@ -114,15 +114,15 @@ extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
     ActionEffectList_ov024_021f6a1c var8;
     memset(&var8, 0, sizeof(var8));
     for (int var9 = 0; var9 < 4; ++var9) {
-        if (!IsPartyMemberInBattle_020a35e0(arg0->unknown_0_->unknown_8e18_, var9)) continue;
-        if (var0->unknown_17_4_ == 1 && var9 != arg0->unknown_4_) continue;
-        if (var0->unknown_17_4_ == 8 && var9 == arg0->unknown_4_) continue;
-        GameObject* var10 = GetCombatantByID((int)arg0->unknown_0_, (short)var9);
+        if (!IsPartyMemberInBattle_020a35e0(arg0->pBattle_0_->unknown_8e18_, var9)) continue;
+        if (var0->unknown_17_4_ == 1 && var9 != arg0->memberIndex_4_) continue;
+        if (var0->unknown_17_4_ == 8 && var9 == arg0->memberIndex_4_) continue;
+        GameObject* var10 = GetCombatantByID((int)arg0->pBattle_0_, (short)var9);
         if (!var10) continue;
         if (IsDead_02010088((Struct_02010088*)var10)) continue;
-        arg0->unknown_25c_.unknown_3f9_ = 1;
-        if (arg0->unknown_114_[var9] >= var1) arg0->unknown_25c_.unknown_3f9_ = 0;
-        if (!arg0->unknown_25c_.unknown_3f9_ && var0->unknown_18_0_ == 0) continue;
+        arg0->evaluation_25c_.unknown_3f9_ = 1;
+        if (arg0->memberHPRatio_114_[var9] >= var1) arg0->evaluation_25c_.unknown_3f9_ = 0;
+        if (!arg0->evaluation_25c_.unknown_3f9_ && var0->unknown_18_0_ == 0) continue;
         if ((var0->unknown_10_ & 0x400) && (((Struct_ov024_021fb91c_3*)var10->currentStats_)->unknown_14_ & 0x200)) continue;
         float var11 = var5;
         int var12 = var10->currentStats_->primaryStats.currHP;
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
         }
         var13 -= var12;
         if (var11 > (float)var13) var11 = (float)var13;
-        Struct_ov024_021fb91c_6* var16 = &arg0->unknown_25c_;
+        Struct_ov024_021fb91c_6* var16 = &arg0->evaluation_25c_;
         Struct_ov024_021fb91c_5 var17;
         var17.unknown_5_ = 0;
         var17.unknown_7_ = 100;
@@ -146,10 +146,10 @@ extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
         var17.unknown_6_ = var9;
         AppendActionEffect_ov024_021f6a1c(&var8, &var17);
         if (var0->unknown_18_0_ != 0) {
-            arg0->unknown_25c_.unknown_3fc_ = &var8;
+            arg0->evaluation_25c_.unknown_3fc_ = &var8;
             CopyActionEffect_ov024_021f6a4c(&var16->unknown_400_, &var17);
-            arg0->unknown_25c_.unknown_40c_ = var10;
-            arg0->unknown_25c_.unknown_410_ = var9;
+            arg0->evaluation_25c_.unknown_40c_ = var10;
+            arg0->evaluation_25c_.unknown_410_ = var9;
             func_ov024_021fd858(arg0);
         }
         if (var0->unknown_17_4_ == 2 || var0->unknown_17_4_ == 1 || var0->unknown_17_4_ == 8) {
@@ -158,7 +158,7 @@ extern "C" ARM void func_ov024_021fb91c(Struct_ov024_021fb91c_2* arg0) {
         }
     }
     if (var0->unknown_17_4_ == 4 || var0->unknown_17_4_ == 3) {
-        GetCombatantByID((int)arg0->unknown_0_, 0);
+        GetCombatantByID((int)arg0->pBattle_0_, 0);
         int var18 = (unsigned char)var3->obj3D_.unknown_4_;
         if (var0->unknown_17_4_ == 3) var18 = 0xff;
         RankCandidateAction_ov024_021f9874(arg0, &var8, 0, var18);

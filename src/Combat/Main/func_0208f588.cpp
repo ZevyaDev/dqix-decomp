@@ -9,13 +9,13 @@ struct Struct_02000c9c_26 {
 
 struct Struct_0208f588 {
     int unknown_0_;
-    void* unknown_4_;
-    unsigned int unknown_8_;
-    void* unknown_c_;
+    void* fileData_4_;
+    unsigned int fileSize_8_;
+    void* allocator_c_;
     int unknown_10_;
     int unknown_14_;
     int unknown_18_;
-    int unknown_1c_;
+    int packageID_1c_;
 };
 
 struct Struct_0208f588_2 {
@@ -73,15 +73,15 @@ extern "C" ARM int func_0208f588(struct Struct_0208f588_4* arg0, SafeAllocator* 
     arg0->unknown_b5_ = 1;
 
     var2.unknown_0_ = 0;
-    var2.unknown_4_ = 0;
-    var2.unknown_8_ = 0;
+    var2.fileData_4_ = 0;
+    var2.fileSize_8_ = 0;
     var2.unknown_10_ = 0;
     var2.unknown_14_ = 0;
     var2.unknown_18_ = 0;
-    var2.unknown_1c_ = 0;
-    var2.unknown_c_ = arg1;
-    var2.unknown_4_ = arg0->unknown_0_;
-    var2.unknown_8_ = arg0->unknown_4_;
+    var2.packageID_1c_ = 0;
+    var2.allocator_c_ = arg1;
+    var2.fileData_4_ = arg0->unknown_0_;
+    var2.fileSize_8_ = arg0->unknown_4_;
 
     ((TextureArena*)(arg2))->Restore();
     ((Object3D*)&arg0->unknown_8_)->Initialize();

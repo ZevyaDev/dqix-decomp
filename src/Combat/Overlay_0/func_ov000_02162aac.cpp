@@ -13,14 +13,14 @@
 #endif
 
 struct Struct_ov000_02162aac {
-    signed char unknown_0_;
-    signed char unknown_1_;
-    char unknown_2_;
-    unsigned char unknown_3_;
-    signed char unknown_4_;
+    signed char windowId_0_;
+    signed char commandType_1_;
+    char enemyTargetGroupIndex_2_;
+    unsigned char enemyTargetCombatantIndex_3_;
+    signed char targetMemberIndex_4_;
     char unknown_5_;
-    short unknown_6_;
-    unsigned short unknown_8_;
+    short itemId_6_;
+    unsigned short actionId_8_;
 };
 
 extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char* battleUI, int enemyTargetSlot);
@@ -46,11 +46,11 @@ extern "C" ARM void func_ov000_02162aac(void* arg0, int arg1, struct Struct_ov00
     int var4 = 0;
     while (var4 < 12) {
         int var5 = GetEnemyTargetCombatantIndex_ov000_021761ec((char*)arg0 + REGION_OFFSET_2 + REGION_OFFSET_3, var4);
-        if (arg2->unknown_3_ == var5) {
+        if (arg2->enemyTargetCombatantIndex_3_ == var5) {
             var3 = var4;
             break;
         }
         var4++;
     }
-    func_ov000_02174428((char*)arg0 + REGION_OFFSET_2 + REGION_OFFSET_3, arg1, arg2->unknown_0_, arg2->unknown_1_, (signed char)var3, arg2->unknown_6_, arg2->unknown_4_, arg2->unknown_8_);
+    func_ov000_02174428((char*)arg0 + REGION_OFFSET_2 + REGION_OFFSET_3, arg1, arg2->windowId_0_, arg2->commandType_1_, (signed char)var3, arg2->itemId_6_, arg2->targetMemberIndex_4_, arg2->actionId_8_);
 }
