@@ -11,8 +11,8 @@
 
 
 
-extern "C" void func_020ca390(int val, void* dst, unsigned int size);
-extern "C" void func_020ca458(unsigned int value, void* dest, int count);
+extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
+extern "C" void func_020ca458(unsigned int arg0, void* arg1, int arg2);
 extern "C" int Memcpy16Bit_020ca3b8(int src, int dst, int size);
 extern "C" CBool func_ov027_021dac74(const char* arg0, void* arg1, int arg2);
 extern "C" int func_ov027_021dad84(unsigned short* arg0);

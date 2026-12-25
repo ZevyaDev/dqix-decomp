@@ -6,7 +6,7 @@
 #endif
 
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
-extern "C" void* func_02053c6c(unsigned char* gameObject);
+extern "C" void* func_02053c6c(unsigned char* arg0);
 
 struct Struct_ov000_0217f6bc {
     char unknown_0_[0x18];
