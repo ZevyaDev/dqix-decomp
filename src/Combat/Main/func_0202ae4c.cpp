@@ -22,7 +22,7 @@ struct Struct_0202ae4c {
     unsigned char unknown_4a_;
     char unknown_4b_[0x5];
     char unknown_50_[0x14];
-    unsigned char unknown_64_;
+    unsigned char nameLength_64_;
 };
 
 // USA: func_0202ae4c
@@ -33,9 +33,9 @@ extern "C" ARM void func_0202ae4c(struct Struct_0202ae4c* arg0) {
 #endif
     if (arg0->unknown_3c_ != 0 && arg0->unknown_4a_ == 0x24) {
 #if defined(jpn)
-        VectorizedInvertedMemcpy(arg0->unknown_50_, var0, arg0->unknown_64_ << 1);
+        VectorizedInvertedMemcpy(arg0->unknown_50_, var0, arg0->nameLength_64_ << 1);
 #else
-        memcpy(var0, arg0->unknown_50_, arg0->unknown_64_);
+        memcpy(var0, arg0->unknown_50_, arg0->nameLength_64_);
 #endif
     } else {
         func_020d2f28(var0, data_020ef7a0, 0x15);

@@ -4,7 +4,7 @@ struct Struct_02071ffc_5 {
     char unknown_0_[0x10];
     unsigned int unknown_10_;
     int unknown_14_[2];
-    struct Struct_02071ffc_5* unknown_1c_;
+    struct Struct_02071ffc_5* pNext_1c_;
 };
 
 // USA: func_020722a4
@@ -32,11 +32,11 @@ extern "C" ARM void func_020722a4(struct Struct_02071ffc_5** arg0, int arg1) {
         if ((var6->unknown_10_ << 9) >> 31) var1++;
         var0++;
         var7 = var6;
-        var6 = var6->unknown_1c_;
+        var6 = var6->pNext_1c_;
         if (var0 == arg1 || var6 == 0) {
             if (var1 > 0) {
                 var2++;
-                if (var4 != 0) var4->unknown_1c_ = var3;
+                if (var4 != 0) var4->pNext_1c_ = var3;
                 else *arg0 = var3;
                 var4 = var7;
             }
@@ -48,8 +48,8 @@ extern "C" ARM void func_020722a4(struct Struct_02071ffc_5** arg0, int arg1) {
     }
 
     if (var2 == 0) {
-        if (var5 != 0) var5->unknown_1c_ = 0;
+        if (var5 != 0) var5->pNext_1c_ = 0;
     } else {
-        if (var4 != 0) var4->unknown_1c_ = 0;
+        if (var4 != 0) var4->pNext_1c_ = 0;
     }
 }

@@ -6,7 +6,7 @@
 #define func_02026b3c func_020264a0
 #endif
 
-struct Struct_0201f8d0 { Script::Parameter unknown_0_; Script::Parameter unknown_8_; };
+struct Struct_0201f8d0 { Script::Parameter zoneId_0_; Script::Parameter zoneName_8_; };
 struct Struct_0201f8d0_2;
 struct Struct_0201f8d0_3;
 #if defined(jpn)
@@ -28,8 +28,8 @@ extern "C" ARM int func_0201f8d0(struct Struct_0201f8d0* arg0, int arg1) {
     AllocateTreasureZones_02026b0c((struct Struct_0201f8d0_2*)var1, var0 & 0xff);
     struct Struct_0201f8d0* var2 = arg0;
     for (int var3 = 0; var3 < var0; var3++) {
-        int var4 = var2->unknown_0_.ToInt();
-        const Script::Parameter* var5 = &var2->unknown_8_;
+        int var4 = var2->zoneId_0_.ToInt();
+        const Script::Parameter* var5 = &var2->zoneName_8_;
         var2++;
         const char* var6 = var5->ToString();
         var1 = data_020fdc4c.pSubScreenDisplay_10_;
