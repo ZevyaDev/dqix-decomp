@@ -24,7 +24,7 @@ struct GlobalFlags_02012de8;
 extern "C" void *GetBGVRAMManager_0203b628();
 extern "C" void *GetZone3D_02012fe4();
 extern "C" void *func_020d6c00();
-extern "C" int func_02046708(GlobalFlags_02012de8 *globalFlags, unsigned int mask);
+extern "C" int func_02046708(GlobalFlags_02012de8 *arg0, unsigned int arg1);
 extern "C" void *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" void DrawMetatileAt_0202756c(void *subScreenDisplay, int positionX, int positionY, int metatileIndex, unsigned char destinationObjIndex, unsigned char priority,
