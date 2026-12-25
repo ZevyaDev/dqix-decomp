@@ -16,7 +16,7 @@ struct Struct_020abe84 {
 
 struct Struct_020abe84_2 {
     unsigned char unknown_0_[Enum_020abe84_30192];
-    Struct_020abe84 unknown_75f0_[308];
+    Struct_020abe84 monsterListEntries_75f0_[308];
 };
 
 static inline unsigned int inline_020abe84(const Struct_020abe84* arg0) { return arg0->defeatCount_0_0_; }
@@ -28,7 +28,7 @@ extern "C" int SetBattleRecords_020ac494(void*);
 // USA: SetDefeatedMonsterListEntries_020abe84
 extern "C" ARM int SetDefeatedMonsterListEntries_020abe84(void* arg0, short* monsterIds, Struct_020abe84* entries, int count) {
     BattleRecords_02061c04 records;
-    Struct_020abe84* monsterListEntries = reinterpret_cast<Struct_020abe84_2*>(GameState::GetInstance())->unknown_75f0_;
+    Struct_020abe84* monsterListEntries = reinterpret_cast<Struct_020abe84_2*>(GameState::GetInstance())->monsterListEntries_75f0_;
     int newMonsterCount = 0;
     int i;
     for (i = 0; i < count; i++) {

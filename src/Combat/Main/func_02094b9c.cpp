@@ -6,7 +6,7 @@ struct ZoneFeature_02094b9c_2 {
     int size_14_[3];
     char unknown_20_[0x02];
     short angle_22_;
-    int unknown_24_;
+    int maxDistanceSq_24_;
     int triggerFlags_28_;
 };
 
@@ -48,7 +48,7 @@ extern "C" ARM int IsInsideZoneFeature_02094b9c(struct ZoneFeature_02094b9c_2* f
     int isInVolume;
     int isBox = feature->size_14_[2] > 0;
     if (isBox) {
-        isInVolume = IsPointInRotatedBoundingBox_020321e0(position, &box, feature->angle_22_, &feature->center_8_[0], feature->unknown_24_);
+        isInVolume = IsPointInRotatedBoundingBox_020321e0(position, &box, feature->angle_22_, &feature->center_8_[0], feature->maxDistanceSq_24_);
     } else {
         cylinder.centerX_0_ = feature->center_8_[0];
         cylinder.minY_4_ = feature->center_8_[1];

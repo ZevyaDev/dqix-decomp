@@ -4,7 +4,7 @@
 struct Combatant_02048cf0_3;
 
 struct CellPosition_02048cf0 { int x_0_; int z_4_; };
-struct Struct_020e7b48 { int unknown_0_[3]; };
+struct Struct_020e7b48 { int position_0_[3]; };
 
 struct CombatantBattleState_02048cf0_2 {
     char unknown_0_[0x20];
@@ -51,13 +51,13 @@ extern "C" ARM void PlaceCombatantOnCell_02048cf0(struct Combatant_02048cf0_3* c
     if (cell != 0xff) {
         struct CellPosition_02048cf0 cellPosition = GetCellPosition_ov000_0216f74c(&cell);
         struct Struct_020e7b48 position = gInitialCombatantCellPosition_020e7b48;
-        position.unknown_0_[0] = cellPosition.x_0_;
-        position.unknown_0_[2] = cellPosition.z_4_;
+        position.position_0_[0] = cellPosition.x_0_;
+        position.position_0_[2] = cellPosition.z_4_;
         unsigned int flags = combatant->pBattleState_13c_->flags_20_;
-        SetCombatantCellPosition_02049bd4((unsigned char*)combatant, position.unknown_0_);
+        SetCombatantCellPosition_02049bd4((unsigned char*)combatant, position.position_0_);
         combatant->pBattleState_13c_->flags_20_ = flags;
         if (flags & 0x21) {
-            *(Vector3i*)combatant->position_44_ = *(Vector3i const*)position.unknown_0_;
+            *(Vector3i*)combatant->position_44_ = *(Vector3i const*)position.position_0_;
         }
     }
     SetCombatantCell_02049390((unsigned char*)combatant, cell & 0xff);

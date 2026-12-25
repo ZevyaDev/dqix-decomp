@@ -48,7 +48,7 @@ struct MenuLayoutTextEntry_020800fc_3 {
 };
 
 struct Struct_020800fc {
-    unsigned int unknown_0_;
+    unsigned int cursorFlags_0_;
 };
 
 extern "C" void* FindMenuLayoutWindowEntryByTextId_020810b4(unsigned char* menuLayout, short textId);
@@ -66,7 +66,7 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
     int touchY;
     int touchedTextId;
 
-    result.unknown_0_ = 0;
+    result.cursorFlags_0_ = 0;
     *cursorTextId = currentTextId;
     if (g_touchInput.pressed_ != 0) {
         windowEntry = (struct MenuLayoutWindowEntry_020800fc_4*)FindMenuLayoutWindowEntryByTextId_020810b4((unsigned char*)menuLayout, currentTextId);
@@ -82,41 +82,41 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
                 if ((short)(bottomRow << 3) - menuLayout->pageArrowHeight_3c_ <= touchY && touchY < (short)(bottomRow << 3)) {
                     short leftX = (short)(windowEntry->tileX_a_ << 3);
                     if (leftX <= touchX && touchX < leftX + menuLayout->pageArrowWidth_3b_) {
-                        result.unknown_0_ |= 0x20;
+                        result.cursorFlags_0_ |= 0x20;
                     }
                     if ((short)(rightColumn << 3) - menuLayout->pageArrowWidth_3b_ <= touchX && touchX < (short)(rightColumn << 3)) {
-                        result.unknown_0_ |= 0x10;
+                        result.cursorFlags_0_ |= 0x10;
                     }
                 }
             }
         }
-        return result.unknown_0_;
+        return result.cursorFlags_0_;
     }
 
     if (keyEvent == 0) {
-        return result.unknown_0_;
+        return result.cursorFlags_0_;
     }
     textEntry = FindMenuLayoutTextEntry_0207f6ac(&menuLayout->textEntries_4_, *cursorTextId);
     if (textEntry == NULL) {
-        return result.unknown_0_;
+        return result.cursorFlags_0_;
     }
     nextEntry = NULL;
     switch (key) {
     case 0x10:
         nextEntry = textEntry->pRightEntry_24_;
-        result.unknown_0_ |= 8;
+        result.cursorFlags_0_ |= 8;
         break;
     case 0x20:
         nextEntry = textEntry->pLeftEntry_20_;
-        result.unknown_0_ |= 4;
+        result.cursorFlags_0_ |= 4;
         break;
     case 0x40:
         nextEntry = textEntry->pUpEntry_18_;
-        result.unknown_0_ |= 1;
+        result.cursorFlags_0_ |= 1;
         break;
     case 0x80:
         nextEntry = textEntry->pDownEntry_1c_;
-        result.unknown_0_ |= 2;
+        result.cursorFlags_0_ |= 2;
         break;
     }
     if (nextEntry != NULL) {
@@ -132,14 +132,14 @@ extern "C" ARM int UpdateMenuLayoutCursor_020800fc(struct MenuLayout_020800fc_2*
         } else if (keyEvent == 2 && hasPages != 0) {
             switch (key) {
             case 0x10:
-                result.unknown_0_ |= 0x10;
+                result.cursorFlags_0_ |= 0x10;
                 break;
             case 0x20:
-                result.unknown_0_ |= 0x20;
+                result.cursorFlags_0_ |= 0x20;
                 break;
             }
         }
         *cursorTextId = textEntry->textId_4_;
     }
-    return result.unknown_0_;
+    return result.cursorFlags_0_;
 }

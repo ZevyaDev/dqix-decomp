@@ -19,7 +19,7 @@ extern int gMainHeap_02114e20;
 
 struct Struct_ov017_021b2c88 {
 	char unknown_0_[0xc];
-	SafeAllocator unknown_c_;
+	SafeAllocator allocator_c_;
 };
 
 // USA: func_ov017_021b2c88
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov017_021b2c88(struct Struct_ov017_021b2c88* arg0) {
 		gShopMenu_ov017_021d840c = 0;
 	}
 
-	void* var0 = arg0->unknown_c_.GetSignedAllocator();
-	arg0->unknown_c_.Destroy();
+	void* var0 = arg0->allocator_c_.GetSignedAllocator();
+	arg0->allocator_c_.Destroy();
 	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
 }

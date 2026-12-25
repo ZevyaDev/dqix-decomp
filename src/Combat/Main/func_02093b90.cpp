@@ -40,7 +40,7 @@ struct Struct_02093b90 {
 };
 struct Struct_02093b90_2 {
     Struct_02093b90 unknown_0_[16];
-    int unknown_340_;
+    int loadTaskId_340_;
     float unknown_344_;
     unsigned char text_348_[TEXT_LEN_02093b90];
     unsigned char unknown_3c8_0_:7, isSubScreen_3c8_7_:1;

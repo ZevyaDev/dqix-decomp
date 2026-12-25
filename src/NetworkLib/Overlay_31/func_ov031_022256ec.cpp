@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov031_022256ec_3 { unsigned char unknown_0_[0x60]; int* unknown_60_; };
+struct Struct_ov031_022256ec_3 { unsigned char unknown_0_[0x60]; int* pFirstKeySprite_60_; };
 
 struct Struct_ov031_022256ec { int unknown_0_; };
 struct Struct_ov031_022256ec_2 { int unknown_0_; };
@@ -13,7 +13,7 @@ extern "C" void func_ov031_02225760(void* arg0);
 // USA: func_ov031_022256ec
 extern "C" ARM void func_ov031_022256ec(void* arg0) {
     Struct_ov031_022256ec_3* var0 = gKeyboard_ov031_02250bfc;
-    int var1 = *var0->unknown_60_;
+    int var1 = *var0->pFirstKeySprite_60_;
     unsigned char var2 = *((unsigned char*)var0 + 0x11d);
     struct Struct_ov031_022256ec_2 var3;
     struct Struct_ov031_022256ec var4;

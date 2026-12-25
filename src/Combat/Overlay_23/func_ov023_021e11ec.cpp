@@ -4,15 +4,15 @@
 struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
 struct Struct_021e12cc {
-    int unknown_0_;
-    int unknown_4_;
-    short unknown_8_;
-    unsigned short unknown_a_;
-    unsigned short unknown_c_;
-    unsigned char unknown_e_0_ : 1;
+    int pNext_0_;
+    int pItemData_4_;
+    short itemId_8_;
+    unsigned short typeSortIndex_a_;
+    unsigned short nameSortIndex_c_;
+    unsigned char isListed_e_0_ : 1;
     unsigned char unknown_e_1_ : 1;
-    unsigned char unknown_e_2_ : 6;
-    unsigned char unknown_f_;
+    unsigned char category_e_2_ : 6;
+    unsigned char subcategory_f_;
 };
 extern "C" void func_ov023_021e12cc(struct Struct_021e12cc* arg0);
 extern "C" void func_ov023_021e1410(void* arg0, struct Struct_021e12cc* arg1);
@@ -45,11 +45,11 @@ extern "C" ARM int func_ov023_021e11ec(void* arg0) {
 
     struct Struct_021e12cc var4;
     func_ov023_021e12cc(&var4);
-    var4.unknown_8_ = var1;
-    var4.unknown_a_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 8)))->ToInt();
-    var4.unknown_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();
-    var4.unknown_e_2_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x18)))->ToInt();
-    var4.unknown_f_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x20)))->ToInt();
+    var4.itemId_8_ = var1;
+    var4.typeSortIndex_a_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 8)))->ToInt();
+    var4.nameSortIndex_c_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x10)))->ToInt();
+    var4.category_e_2_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x18)))->ToInt();
+    var4.subcategory_f_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)var0 + 0x20)))->ToInt();
     func_ov023_021e1410(gItemSortListScriptContext_ov023_021ffa34.unknown_c_, &var4);
     return 1;
 }

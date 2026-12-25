@@ -62,9 +62,9 @@ struct Struct_ov017_02192700_5 {
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 
 struct Struct_01ff91ac_18 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    short unknown_2_;
+    unsigned char kind_0_;
+    unsigned char spriteIndex_1_;
+    short targetIndex_2_;
     unsigned char unknown_4_;
     char unknown_5_[3];
     int unknown_8_;
@@ -98,21 +98,21 @@ static inline Struct_ov017_02192700_4* inline_ov017_02192700() {
     Struct_ov017_02192700_4* var0 = (Struct_ov017_02192700_4*)GetGameResources();
     Struct_01ff91ac_18 var1;
     ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var1);
-    var1.unknown_0_ = 1;
+    var1.kind_0_ = 1;
     SubmitInteractionPrompt_ov017_0219b33c(var0, &var1);
     return var0;
 }
 
 static inline void inline_ov017_02192700_2(Struct_01ff91ac_18* arg0) {
     ResetInteractionPrompt_ov017_0219a674((unsigned char*)arg0);
-    arg0->unknown_0_ = 0xd;
-    arg0->unknown_1_ = 0x11;
+    arg0->kind_0_ = 0xd;
+    arg0->spriteIndex_1_ = 0x11;
 }
 
 static inline void inline_ov017_02192700_3(Struct_ov017_02192700_4* arg0, Struct_ov017_02192700_5* arg1) {
     Struct_01ff91ac_18 var0;
     inline_ov017_02192700_2(&var0);
-    var0.unknown_2_ = arg1->obj3D_0_.unknown_4_;
+    var0.targetIndex_2_ = arg1->obj3D_0_.unknown_4_;
     SubmitInteractionPrompt_ov017_0219b33c(arg0, &var0);
 }
 

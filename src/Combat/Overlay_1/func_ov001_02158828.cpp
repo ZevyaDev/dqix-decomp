@@ -4,7 +4,7 @@
 extern char data_ov001_02164d10[];
 
 struct Struct_ov001_02158828 {
-    int unknown_0_;
+    int type_0_;
     unsigned char unknown_4_[0xc];
     unsigned char unknown_10_[0xc];
     int unknown_1c_;
@@ -16,7 +16,7 @@ struct Struct_ov001_02158828 {
 
 // USA: func_ov001_02158828
 extern "C" ARM void func_ov001_02158828(struct Struct_ov001_02158828* arg0) {
-    arg0->unknown_0_ = 0;
+    arg0->type_0_ = 0;
     memset(arg0->unknown_4_, 0, 0xc);
     memset(arg0->unknown_10_, 0, 0xc);
     arg0->unknown_1c_ = 0;

@@ -13,11 +13,11 @@ struct Struct_020557a4_2 {
     char unknown_8_[0x28];
     void* pBeffResource_30_;
     char unknown_34_[0x18];
-    float unknown_4c_;
+    float sizeStep_4c_;
     float unknown_50_;
     float unknown_54_;
     float unknown_58_;
-    unsigned short unknown_5c_;
+    unsigned short sizeKeyIndex_5c_;
     unsigned short unknown_5e_;
     unsigned short unknown_60_;
     unsigned short unknown_62_;
@@ -30,24 +30,24 @@ extern "C" ARM void func_020557a4(struct Struct_020557a4_2* arg0) {
     {
         if (*(unsigned char*)((char*)var0 + 0x10) <= 1)
             goto b2;
-        if (*(unsigned char*)((char*)var0 + 0x10) <= arg0->unknown_5c_)
+        if (*(unsigned char*)((char*)var0 + 0x10) <= arg0->sizeKeyIndex_5c_)
             goto b2;
         SignedAllocatorHeader* var1 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xec))->GetNthElement(arg0->unknown_5c_);
+            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xec))->GetNthElement(arg0->sizeKeyIndex_5c_);
         if (var1 == NULL)
             goto b2;
         if ((unsigned int)(**(int**)var1) >= (unsigned int)arg0->age_4_)
             goto b2;
-        arg0->unknown_5c_ = arg0->unknown_5c_ + 1;
-        if (arg0->unknown_5c_ >= *(unsigned char*)((char*)var0 + 0x10)) {
-            arg0->unknown_4c_ = 0;
+        arg0->sizeKeyIndex_5c_ = arg0->sizeKeyIndex_5c_ + 1;
+        if (arg0->sizeKeyIndex_5c_ >= *(unsigned char*)((char*)var0 + 0x10)) {
+            arg0->sizeStep_4c_ = 0;
             goto b2;
         }
         SignedAllocatorHeader* var2 =
-            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xec))->GetNthElement(arg0->unknown_5c_);
+            ((SignedAllocatorList*)((char*)arg0->pBeffResource_30_ + 0xec))->GetNthElement(arg0->sizeKeyIndex_5c_);
         if (var2 == NULL)
             goto b2;
-        arg0->unknown_4c_ = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var1, (Struct_020557a4*)var2);
+        arg0->sizeStep_4c_ = GetBeffKeyValueStep_020578e8((Struct_020557a4*)var1, (Struct_020557a4*)var2);
     }
 
 b2:

@@ -43,7 +43,7 @@ struct Struct_0201099c_3;
 
 struct Struct_020d9b34 {
     char unknown_0_[REGION_VALUE(0x24, 0x58)];
-    SafeAllocator unknown_58_;
+    SafeAllocator allocator_58_;
 };
 extern "C" void func_020d9d60(struct Struct_020d9b34* arg0);
 

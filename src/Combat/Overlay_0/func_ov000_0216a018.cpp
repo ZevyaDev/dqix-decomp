@@ -11,7 +11,7 @@ struct Struct_ov000_02184264_6 {
 extern struct Struct_ov000_02184264_6 gBACTParseState_ov000_02184264;
 
 struct Struct_ov000_0216a018 {
-    int unknown_0_;
+    int opcode_0_;
     int unknown_4_;
     short unknown_8_;
     short unknown_a_;
@@ -25,7 +25,7 @@ struct Struct_ov000_0216a018 {
 // USA: func_ov000_0216a018
 extern "C" ARM int func_ov000_0216a018(Script::Parameter* arg0, int arg1) {
     struct Struct_ov000_0216a018* var0 = (struct Struct_ov000_0216a018*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x18);
-    var0->unknown_0_ = 7;
+    var0->opcode_0_ = 7;
     if (arg1 == 0) {
         var0->unknown_8_ = 0;
         var0->unknown_a_ = -1;

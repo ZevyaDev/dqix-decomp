@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-struct Struct_ov014_02187228 { Struct_ov014_02187228* unknown_0_; };
+struct Struct_ov014_02187228 { Struct_ov014_02187228* pNextItem_0_; };
 
 extern "C" int GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov014_02187228(char* arg0, Struct_ov014_02187228* arg1)
         if (var3 % 16 == 0) { var2 = var1; var3 = 0; }
         if (var1 == arg1) break;
         var3 = (short)(var3 + 1);
-        var1 = var1->unknown_0_;
+        var1 = var1->pNextItem_0_;
     }
     if (var1 == 0) { var3 = 0; var2 = var4; }
     *(short*)(arg0 + 0x176) = *(short*)(arg0 + 0x176) + var3;

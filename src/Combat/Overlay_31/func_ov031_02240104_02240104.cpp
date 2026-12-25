@@ -6,7 +6,7 @@ extern Type_ov031_02240104 data_ov031_02290fc4;
 struct Struct_ov031_02240104 {
 	struct Struct_ov031_02240104* unknown_0_;
 	struct Struct_ov031_02240104* unknown_4_;
-	int unknown_8_;
+	int requestId_8_;
 	int unknown_c_;
 	int unknown_10_;
 };
@@ -32,10 +32,10 @@ extern "C" ARM int func_ov031_02240104(int arg0) {
 
 		int var2 = *(volatile int*)&gNextHTTPRequestId_ov031_02290fd8;
 		gNextHTTPRequestId_ov031_02290fd8 = *(volatile int*)&gNextHTTPRequestId_ov031_02290fd8 + 1;
-		var1->unknown_8_ = var2;
+		var1->requestId_8_ = var2;
 		var1->unknown_c_ = arg0;
 		var1->unknown_10_ = -1;
-		var0 = var1->unknown_8_;
+		var0 = var1->requestId_8_;
 		if (gNextHTTPRequestId_ov031_02290fd8 < 0) {
 			gNextHTTPRequestId_ov031_02290fd8 = 0;
 		}

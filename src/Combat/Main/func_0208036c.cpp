@@ -11,7 +11,7 @@ struct MenuLayoutTextEntry_020800fc_3 {
 };
 
 struct Struct_020800fc {
-    unsigned int unknown_0_;
+    unsigned int cursorFlags_0_;
 };
 
 // USA: func_0208036c
@@ -41,7 +41,7 @@ extern "C" ARM struct MenuLayoutTextEntry_020800fc_3* func_0208036c(void* arg0, 
         break;
     case 0x20:
         if (arg4) {
-            arg3->unknown_0_ |= 0x20;
+            arg3->cursorFlags_0_ |= 0x20;
         } else {
             while ((var1 = var0->pRightEntry_24_) != NULL) {
                 if (var1->flags_2a_ & 0x2) {
@@ -53,7 +53,7 @@ extern "C" ARM struct MenuLayoutTextEntry_020800fc_3* func_0208036c(void* arg0, 
         break;
     case 0x10:
         if (arg4) {
-            arg3->unknown_0_ |= 0x10;
+            arg3->cursorFlags_0_ |= 0x10;
         } else {
             while ((var1 = var0->pLeftEntry_20_) != NULL) {
                 if (var1->flags_2a_ & 0x2) {

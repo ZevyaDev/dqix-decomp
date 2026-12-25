@@ -7,7 +7,7 @@ struct Struct_ov031_0223c980_2 {
     signed char unknown_4_;
     unsigned char unknown_5_;
     unsigned char unknown_6_;
-    unsigned char unknown_7_;
+    unsigned char textDirection_7_;
 };
 struct Struct_ov031_0223c980 {
     unsigned char unknown_0_[8];
@@ -34,7 +34,7 @@ extern "C" void func_020b26e8(Struct_ov031_0223c980_4* arg0, int arg1, int arg2,
 extern "C" ARM void DrawTextInBox_ov031_0223c980(Struct_ov031_0223c980_5* textLayer, int x, int y, int width, int height, int color, int drawFlags, const char* text) {
     Struct_ov031_0223c980_3* font = textLayer->unknown_18_.pFont_4_;
     TextDirection_ov031_0223c980_6 direction = {0, 0};
-    switch (font->unknown_0_->unknown_8_->unknown_7_) {
+    switch (font->unknown_0_->unknown_8_->textDirection_7_) {
     case 0:
     case 7:
         direction.stepX_0_ = 1;

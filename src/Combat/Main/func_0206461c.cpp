@@ -9,10 +9,10 @@ struct FlagManager_0206461c {
     unsigned char unknown_0_[0x47c];
     int pTriggers_47c_;
     unsigned char unknown_480_[0x14];
-    int unknown_494_;
+    int pTriggerAreas_494_;
 };
 struct Struct_0206461c_2 {
-    unsigned short unknown_0_;
+    unsigned short zoneId_0_;
     unsigned char unknown_2_[3];
     char mapShortName_5_[3];
 };
@@ -43,14 +43,14 @@ extern "C" ARM int LoadZoneTriggers_0206461c(FlagManager_0206461c* flagManager, 
     int storyStep = GetStoryStep_020107d0((char*)gameState);
     allocator->Reset();
     flagManager->pTriggers_47c_ = 0;
-    flagManager->unknown_494_ = 0;
+    flagManager->pTriggerAreas_494_ = 0;
     memcpy(mapPrefix, currentMap->mapShortName_5_, 3);
     mapPrefix[3] = 0;
     if (mapPrefix[0] == 'F') mapPrefix[1] = 0;
     BackgroundLoader::AddLockGlobal();
     sprintf(path, gZoneTriggerPathFormat_020f05dc, mapPrefix);
     Struct_02013fb4* triggerScript = (Struct_02013fb4*)LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
-    if (triggerScript) func_02064574(staticFlagManager, (int)allocator, triggerScript, fileSize, currentMap->unknown_0_, storyChapter, storyStep);
+    if (triggerScript) func_02064574(staticFlagManager, (int)allocator, triggerScript, fileSize, currentMap->zoneId_0_, storyChapter, storyStep);
     BackgroundLoader::RemoveLockGlobal();
     LoadZoneQuestRecords_02095578(GetQuestManager_02094d6c());
     return 1;

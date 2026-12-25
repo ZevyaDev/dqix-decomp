@@ -11,13 +11,13 @@ struct Struct_ov003_0215eeb8 {
     char unknown_c_[4];
     int unknown_10_;
     char unknown_14_[0x1f - 0x14];
-    unsigned char unknown_1f_;
+    unsigned char font_1f_;
 };
 
 // USA: func_ov003_0215eeb8
 extern "C" ARM int func_ov003_0215eeb8(struct Struct_ov003_0215eeb8* arg0) {
     void* var0 = arg0->unknown_8_;
-    unsigned char var1 = arg0->unknown_1f_;
+    unsigned char var1 = arg0->font_1f_;
     char var2[0x100];
     int var3;
 

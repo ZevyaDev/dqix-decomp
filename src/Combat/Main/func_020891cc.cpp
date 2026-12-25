@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 struct Struct_020891cc_4 {
-    unsigned int unknown_0_0_ : 10;
+    unsigned int charm_0_0_ : 10;
     unsigned int unknown_1_2_ : 10;
     unsigned int unknown_2_4_ : 8;
     unsigned int unknown_3_4_ : 2;
@@ -76,7 +76,7 @@ extern "C" ARM void InitModifiableCombatStats_020891cc(struct ModifiableCombatSt
     stats->agility_c_ = 0;
     stats->attack_8_ = 0;
     stats->defense_a_ = 0;
-    stats->charmMagicalMightAndMagicalMending_10_.unknown_0_0_ = 0;
+    stats->charmMagicalMightAndMagicalMending_10_.charm_0_0_ = 0;
     *(unsigned int*)&stats->charmMagicalMightAndMagicalMending_10_ &= 0xfff003ff;
     *(unsigned int*)&stats->charmMagicalMightAndMagicalMending_10_ &= 0xc00fffff;
     memset(&stats->unknown_3e_, 0x64, sizeof(stats->unknown_3e_));

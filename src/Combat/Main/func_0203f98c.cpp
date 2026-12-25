@@ -20,7 +20,7 @@ struct Struct_0203f98c_2 {
     short unknown_2c_;
     short unknown_2e_;
     char unknown_30_[0x50 - 0x30];
-    unsigned int unknown_50_;
+    unsigned int flags_50_;
 };
 
 static inline void inline_0203f98c_3(unsigned int arg0, int arg1) {
@@ -43,10 +43,10 @@ extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_
     unsigned int var2 = arg1->unknown_0_ << 12;
     unsigned int var3 = arg1->unknown_2_ << 12;
 
-    if (arg0->unknown_50_ & 2) {
+    if (arg0->flags_50_ & 2) {
         var2 = (arg5 << 12) - (var0 + var2);
     }
-    if (arg0->unknown_50_ & 4) {
+    if (arg0->flags_50_ & 4) {
         var3 = (arg6 << 12) - (var1 + var3);
     }
 
@@ -59,8 +59,8 @@ extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_
     *(volatile unsigned int*)0x04000500 = 1;
     *(volatile unsigned int*)0x04000480 = arg0->unknown_2a_;
 
-    if (arg0->unknown_50_ & 2) {
-        if (arg0->unknown_50_ & 4) {
+    if (arg0->flags_50_ & 2) {
+        if (arg0->flags_50_ & 4) {
             WriteTexCoords_0203fc28(var0, 0);
             *(volatile unsigned int*)0x04000494 = 0x10000000;
             *(volatile unsigned int*)0x04000488 = 0;
@@ -80,7 +80,7 @@ extern "C" ARM void func_0203f98c(struct Struct_0203f98c_2* arg0, struct Struct_
             *(volatile unsigned int*)0x04000494 = 0;
         }
     } else {
-        if (arg0->unknown_50_ & 4) {
+        if (arg0->flags_50_ & 4) {
             *(volatile unsigned int*)0x04000488 = 0;
             *(volatile unsigned int*)0x04000494 = 0x10000000;
             WriteTexCoords_0203fc28(var0, 0);

@@ -5,7 +5,7 @@
 struct Sprite_02043368_2;
 
 struct Struct_020e8cd0 {
-    unsigned int unknown_0_[5];
+    unsigned int blockSizes_0_[5];
 };
 extern Struct_020e8cd0 gQuestDisplayBlockSizes_020e8cd0;
 
@@ -35,11 +35,11 @@ extern "C" ARM void AllocateQuestDisplay_0208b8c4(struct QuestDisplay_0208b8c4* 
     }
     Struct_020e8cd0 blockSizes;
     blockSizes = gQuestDisplayBlockSizes_020e8cd0;
-    blockSizes.unknown_0_[4] = lastBlockSize;
+    blockSizes.blockSizes_0_[4] = lastBlockSize;
 
     for (i = 0; i < 5; i++) {
         display->pAllocators_0_[i].ResetAllocatorPointer();
-        void* block = allocator->Allocate(blockSizes.unknown_0_[i]);
-        display->pAllocators_0_[i].CreateTypeA(block, blockSizes.unknown_0_[i]);
+        void* block = allocator->Allocate(blockSizes.blockSizes_0_[i]);
+        display->pAllocators_0_[i].CreateTypeA(block, blockSizes.blockSizes_0_[i]);
     }
 }
