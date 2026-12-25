@@ -77,7 +77,7 @@ struct Struct_ov023_021e5020_3
 };
 
 extern "C" void StageCharacterModelPalettes_ov023_021e540c(Struct_ov023_021e5020_3* characterModel);
-extern "C" void func_ov023_021e5e68(Struct_ov023_021e5020_3* arg0, int arg1, int arg2);
+extern "C" void SetCharacterModelScale_ov023_021e5e68(Struct_ov023_021e5020_3* characterModel, int widthScale, int heightScale);
 
 extern "C" const char gFemaleStandAnimationName_ov023_021fdce0[];
 extern "C" const char gStandAnimationName_ov023_021fdce9[];
@@ -193,7 +193,7 @@ extern "C" ARM void UpdateCharacterModelLoad_ov023_021e5020(Struct_ov023_021e502
                 SetObject3DRotationFromVector_ov023_021e60c4(&characterModel->partObjects_0_[6], (Struct_ov009_02188454*)&rotation);
                 SetObject3DRotationFromVector_ov023_021e60c4(&characterModel->partObjects_0_[1], (Struct_ov009_02188454*)&rotation);
                 SetObject3DRotationFromVector_ov023_021e60c4(&characterModel->partObjects_0_[5], (Struct_ov009_02188454*)&rotation);
-                func_ov023_021e5e68(characterModel, appearance->widthScale_18_, appearance->heightScale_1a_);
+                SetCharacterModelScale_ov023_021e5e68(characterModel, appearance->widthScale_18_, appearance->heightScale_1a_);
             }
 
             short partItemIds[10];

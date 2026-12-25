@@ -749,7 +749,7 @@ extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void func_ov009_02188bf8(unsigned char* arg0, int arg1, short* arg2, short* arg3);
 extern "C" int func_ov009_02188b14(void* arg0, int arg1, int arg2);
 extern "C" void* memcpy(void*, const void*, unsigned int);
-extern "C" void func_ov023_021e5e68(void*, int, int);
+extern "C" void SetCharacterModelScale_ov023_021e5e68(void*, int, int);
 extern "C" void func_ov023_021e6150(void* arg0, unsigned char arg1);
 extern "C" void SetTextWindowBuffers_0204c7a8(TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowManager, TextWindow_0205cf78_2* textWindows, unsigned char textWindowCapacity);
@@ -1645,8 +1645,8 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         equippedItems.itemIds_0_[3] = hairstyleItemId;
         memcpy(appearance, &equippedItems, 0x14);
         appearance->unknown_16_ = -1;
-        func_ov023_021e5e68(menu->unknown_7f0_[0], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->unknown_7f0_[1], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->unknown_7f0_[0], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->unknown_7f0_[1], (short)appearance->widthScale_18_, (short)appearance->heightScale_1a_);
 
         if (menu->unknown_da2_ != 0)
         {
@@ -2696,8 +2696,8 @@ extern "C" ARM void ShowNextCompanionModel_ov009_02188454(Struct_ov009_021842a0_
             Struct_ov009_02187b34* var10 = &arg0->unknown_d88_->unknown_488_;
             unsigned char var11 = arg0->unknown_da4_[var9];
             func_ov009_02188bf8((unsigned char*)arg0, var11, &var10->widthScale_18_, &var10->heightScale_1a_);
-            func_ov023_021e5e68(arg0->unknown_7f8_, var10->widthScale_18_, var10->heightScale_1a_);
-            func_ov023_021e5e68(arg0->unknown_7fc_, var10->widthScale_18_, var10->heightScale_1a_);
+            SetCharacterModelScale_ov023_021e5e68(arg0->unknown_7f8_, var10->widthScale_18_, var10->heightScale_1a_);
+            SetCharacterModelScale_ov023_021e5e68(arg0->unknown_7fc_, var10->widthScale_18_, var10->heightScale_1a_);
             arg0->unknown_d9c_ &= ~0x20000;
         }
         arg0->unknown_d9c_ &= ~4;
@@ -2809,8 +2809,8 @@ extern "C" ARM void ApplyCompanionCreationPick_ov009_02188944(CompanionCreationM
     else if (step == 2)
     {
         func_ov009_02188bf8((unsigned char*)menu, pickIndex, &appearance->widthScale_18_, &appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
-        func_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->pShownModel_7f8_, appearance->widthScale_18_, appearance->heightScale_1a_);
+        SetCharacterModelScale_ov023_021e5e68(menu->pNextModel_7fc_, appearance->widthScale_18_, appearance->heightScale_1a_);
     }
     else if (step == 5)
     {

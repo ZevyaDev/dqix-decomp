@@ -87,7 +87,7 @@ extern "C" void OpenMenuLayoutWindow_020813ec(Struct_ov003_0216201c *, int);
 extern "C" int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2 *);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *, int, int);
-extern "C" int func_ov003_02160854(Struct_ov003_02154af4_3 *);
+extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 extern "C" void QueueCompanionCreationTask_ov003_0217e5dc(Struct_ov003_02162f40_3 *, unsigned char);
 extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(Struct_ov003_02154af4_3 *);
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateRecruitFriendMenu_ov003_02162f40(Struct_ov003_02154af4
     } else if (step == 1) {
         pattyMenu->pCursorTextId_470_ = &pattyMenu->vocationCursorTextId_490_;
         SetMenuLayoutWindowPalette_02080c68(menuLayout, pattyMenu->activeWindowId_488_, 0);
-        if (func_ov003_02160854(pattyMenu) != 0) {
+        if (IsPattyMenuConfirmPressed_ov003_02160854(pattyMenu) != 0) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) pattyMenu->keyRepeat_308_);
             pattyMenu->pCursorTextId_470_        = 0;

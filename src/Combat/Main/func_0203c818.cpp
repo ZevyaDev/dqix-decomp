@@ -10,77 +10,77 @@ int fix32ReduceAngle0To2Pi(int angle);
 
 struct Struct_0203c818_2 {
     char unknown_0_[4];
-    Vector3fix unknown_4_;
+    Vector3fix position_4_;
     char unknown_10_[0x5c - 0x10];
-    int unknown_5c_;
-    int unknown_60_;
-    int unknown_64_;
-    int unknown_68_;
+    int flags_5c_;
+    int angle_60_;
+    int targetFacing_64_;
+    int turnSpeed_68_;
     Vector3fix unknown_6c_;
     char unknown_78_[0x88 - 0x78];
-    int unknown_88_;
+    int idleTime_88_;
 };
 
-// USA: func_0203c818
-extern "C" ARM void func_0203c818(Struct_0203c818_2* arg0, void* arg1, int arg2, int arg3) {
-    AdvanceNPCSpriteAnimation_0203f20c((Struct_0203c818_3*)arg0);
+// USA: UpdateNPCSprite_0203c818
+extern "C" ARM void UpdateNPCSprite_0203c818(Struct_0203c818_2* sprite, void* camera, int deltaTime, int tickCount) {
+    AdvanceNPCSpriteAnimation_0203f20c((Struct_0203c818_3*)sprite);
 
-    if ((arg0->unknown_5c_ & 0x10) || (arg0->unknown_5c_ & 0x20)) {
-        func_0203ca24(arg0, arg1);
+    if ((sprite->flags_5c_ & 0x10) || (sprite->flags_5c_ & 0x20)) {
+        func_0203ca24(sprite, camera);
     } else {
-        int var0;
-        int var1;
-        int var2;
+        int isTurning;
+        int turnStep;
+        int angleToTarget;
 
-        if (arg0->unknown_5c_ & 1) {
-            MoveNPCSpriteTowardTarget_0203c960((Struct_0203c818*)arg0);
+        if (sprite->flags_5c_ & 1) {
+            MoveNPCSpriteTowardTarget_0203c960((Struct_0203c818*)sprite);
         }
 
-        var0 = 0;
-        var1 = arg0->unknown_68_ * arg3;
-        var2 = 0;
+        isTurning = 0;
+        turnStep = sprite->turnSpeed_68_ * tickCount;
+        angleToTarget = 0;
 
-        if (arg0->unknown_60_ < arg0->unknown_64_) {
-            var2 = arg0->unknown_64_ - arg0->unknown_60_;
-            if (var2 > 0x3244) {
-                var2 -= 0x3244 * 2;
+        if (sprite->angle_60_ < sprite->targetFacing_64_) {
+            angleToTarget = sprite->targetFacing_64_ - sprite->angle_60_;
+            if (angleToTarget > 0x3244) {
+                angleToTarget -= 0x3244 * 2;
             }
-        } else if (arg0->unknown_64_ < arg0->unknown_60_) {
-            var2 = -(arg0->unknown_60_ - arg0->unknown_64_);
-            if (var2 < -0x3244) {
-                var2 += 0x3244 * 2;
+        } else if (sprite->targetFacing_64_ < sprite->angle_60_) {
+            angleToTarget = -(sprite->angle_60_ - sprite->targetFacing_64_);
+            if (angleToTarget < -0x3244) {
+                angleToTarget += 0x3244 * 2;
             }
         }
 
-        if (var2 > 0) {
-            if (var2 < var1) {
-                arg0->unknown_60_ = arg0->unknown_64_;
+        if (angleToTarget > 0) {
+            if (angleToTarget < turnStep) {
+                sprite->angle_60_ = sprite->targetFacing_64_;
             } else {
-                arg0->unknown_60_ = arg0->unknown_60_ + var1;
+                sprite->angle_60_ = sprite->angle_60_ + turnStep;
             }
-            arg0->unknown_5c_ |= 2;
-            var0 = 1;
-        } else if (var2 < 0) {
-            if (-var2 < var1) {
-                arg0->unknown_60_ = arg0->unknown_64_;
+            sprite->flags_5c_ |= 2;
+            isTurning = 1;
+        } else if (angleToTarget < 0) {
+            if (-angleToTarget < turnStep) {
+                sprite->angle_60_ = sprite->targetFacing_64_;
             } else {
-                arg0->unknown_60_ = arg0->unknown_60_ - var1;
+                sprite->angle_60_ = sprite->angle_60_ - turnStep;
             }
-            arg0->unknown_5c_ |= 2;
-            var0 = 1;
+            sprite->flags_5c_ |= 2;
+            isTurning = 1;
         }
 
-        if (var0 == 0) {
-            arg0->unknown_5c_ &= ~2;
+        if (isTurning == 0) {
+            sprite->flags_5c_ &= ~2;
         }
 
-        arg0->unknown_60_ = fix32ReduceAngle0To2Pi(arg0->unknown_60_);
-        arg0->unknown_6c_ = arg0->unknown_4_;
+        sprite->angle_60_ = fix32ReduceAngle0To2Pi(sprite->angle_60_);
+        sprite->unknown_6c_ = sprite->position_4_;
 
-        if (!(arg0->unknown_5c_ & 1)) {
-            arg0->unknown_88_ = arg0->unknown_88_ + arg2;
+        if (!(sprite->flags_5c_ & 1)) {
+            sprite->idleTime_88_ = sprite->idleTime_88_ + deltaTime;
         } else {
-            arg0->unknown_88_ = 0;
+            sprite->idleTime_88_ = 0;
         }
     }
 }

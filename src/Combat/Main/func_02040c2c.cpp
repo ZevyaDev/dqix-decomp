@@ -54,7 +54,7 @@ struct Struct_02040c2c {
 };
 
 struct Struct_0203c818_2;
-extern "C" void func_0203c818(Struct_0203c818_2*, void*, int, int);
+extern "C" void UpdateNPCSprite_0203c818(Struct_0203c818_2*, void*, int, int);
 extern "C" void func_02040f48(struct Struct_0203dd20* arg0, void* arg1);
 extern "C" int rand(void);
 extern "C" int GetCameraDistance_0202e800(void* camera);
@@ -75,7 +75,7 @@ extern "C" ARM void func_02040c2c(struct Struct_0203dd20* arg0, void* arg1, int 
     struct Struct_0203de84 var4;
 
     if (arg0->unknown_14_ != 0) {
-        func_0203c818(reinterpret_cast<Struct_0203c818_2*>(arg0->unknown_14_), arg1, arg2, arg3);
+        UpdateNPCSprite_0203c818(reinterpret_cast<Struct_0203c818_2*>(arg0->unknown_14_), arg1, arg2, arg3);
         struct LightingManager* var5 = LightingManager::GetInstance();
         if (var5 != 0) {
             arg0->unknown_14_->unknown_2a_ = var5->spriteDiffuseColor_;

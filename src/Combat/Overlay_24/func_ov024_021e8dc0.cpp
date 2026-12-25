@@ -11,12 +11,12 @@ struct Struct_ov024_021e8dc0 {
 	char unknown_14_[0x78 - 0x14];
 	unsigned char unknown_78_;
 	unsigned char unknown_79_;
-	unsigned char unknown_7a_;
+	unsigned char isMultiHit_7a_;
 };
 
 struct Struct_ov024_021e8dc0_2 {
 	char unknown_0_[4];
-	unsigned int unknown_4_0_ : 12;
+	unsigned int actionId_4_0_ : 12;
 	unsigned int unknown_5_4_ : 20;
 	char unknown_8_[0x10 - 0x8];
 	unsigned int flags_10_;
@@ -32,7 +32,7 @@ struct Struct_ov024_021e8dc0_3 {
 #else
 	char unknown1_0_[0x150];
 #endif
-	unsigned char* unknown_150_;
+	unsigned char* pPartyMemberData_150_;
 };
 
 struct Struct_ov024_021e8dc0_4 {
@@ -42,7 +42,7 @@ struct Struct_ov024_021e8dc0_4 {
 };
 
 struct Struct_ov024_021fe930 {
-	short unknown_0_[32];
+	short combatantIndices_0_[32];
 };
 
 extern struct Struct_ov024_021fe930 gInitialHitTargetIndices_ov024_021fe930;
@@ -51,40 +51,40 @@ static inline int inline_ov000_02169850(int arg0) {
 	return arg0 >= 0 && arg0 <= 3;
 }
 
-// USA: func_ov024_021e8dc0
-extern "C" ARM int func_ov024_021e8dc0(struct Struct_ov024_021e8dc0* arg0, int arg1, struct Struct_ov024_021e8dc0_2* arg2, short* arg3, int arg4) {
-	struct Random* var0 = arg0->pBattle_10_;
-	int var1 = 1;
-	switch (arg2->unknown_1d_6_) {
-		case 1: var1 = 2; break;
-		case 2: var1 = (int)NextRandomFloatBetween(var0, 3.0f, 4.0f); break;
-		case 6: var1 = 4; break;
-		case 9: var1 = 5; break;
+// USA: RepeatTargetIndicesPerHit_ov024_021e8dc0
+extern "C" ARM int RepeatTargetIndicesPerHit_ov024_021e8dc0(struct Struct_ov024_021e8dc0* actionRunner, int actorIndex, struct Struct_ov024_021e8dc0_2* actionData, short* targetIndices, int arg4) {
+	struct Random* random = actionRunner->pBattle_10_;
+	int hitCount = 1;
+	switch (actionData->unknown_1d_6_) {
+		case 1: hitCount = 2; break;
+		case 2: hitCount = (int)NextRandomFloatBetween(random, 3.0f, 4.0f); break;
+		case 6: hitCount = 4; break;
+		case 9: hitCount = 5; break;
 	}
-	if (var1 > 1) arg0->unknown_7a_ = 1;
-	if (inline_ov000_02169850(arg1)) {
-		struct Struct_ov024_021e8dc0_3* var2 = (struct Struct_ov024_021e8dc0_3*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
-		if (var2 && (arg2->flags_10_ & 0x100000) && IsDoubleAttackWeaponEquipped_020850d0(var2->unknown_150_)) {
-			arg0->unknown_7a_ = 1;
-			var1 *= 2;
+	if (hitCount > 1) actionRunner->isMultiHit_7a_ = 1;
+	if (inline_ov000_02169850(actorIndex)) {
+		struct Struct_ov024_021e8dc0_3* partyMember = (struct Struct_ov024_021e8dc0_3*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), actorIndex);
+		if (partyMember && (actionData->flags_10_ & 0x100000) && IsDoubleAttackWeaponEquipped_020850d0(partyMember->pPartyMemberData_150_)) {
+			actionRunner->isMultiHit_7a_ = 1;
+			hitCount *= 2;
 		}
-		if (arg2->unknown_4_0_ == 1) {
-			struct Struct_ov024_021e8dc0_4* var3 = (struct Struct_ov024_021e8dc0_4*)(var2->unknown_150_ + 0x2f4);
-			if (!var3) return var1;
-			if (!var3->unknown_0_1_ && !var3->unknown_0_0_ && func_ov000_021564cc(arg0->pBattle_10_, arg1)) {
-				arg0->unknown_78_ = 1;
-				arg0->unknown_7a_ = 1;
-				var1++;
+		if (actionData->actionId_4_0_ == 1) {
+			struct Struct_ov024_021e8dc0_4* attackScopeFlags = (struct Struct_ov024_021e8dc0_4*)(partyMember->pPartyMemberData_150_ + 0x2f4);
+			if (!attackScopeFlags) return hitCount;
+			if (!attackScopeFlags->unknown_0_1_ && !attackScopeFlags->unknown_0_0_ && func_ov000_021564cc(actionRunner->pBattle_10_, actorIndex)) {
+				actionRunner->unknown_78_ = 1;
+				actionRunner->isMultiHit_7a_ = 1;
+				hitCount++;
 			}
 		}
 	}
-	struct Struct_ov024_021fe930 var4 = gInitialHitTargetIndices_ov024_021fe930;
-	short var5 = 0;
-	for (int var6 = 0; var6 < var1; var6++) {
-		for (int var7 = 0; var7 < arg4; var7++) {
-			var4.unknown_0_[var5++] = arg3[var7];
+	struct Struct_ov024_021fe930 hitTargetIndices = gInitialHitTargetIndices_ov024_021fe930;
+	short hitTargetCount = 0;
+	for (int i = 0; i < hitCount; i++) {
+		for (int j = 0; j < arg4; j++) {
+			hitTargetIndices.combatantIndices_0_[hitTargetCount++] = targetIndices[j];
 		}
 	}
-	memcpy(arg3, &var4, var5 * 2);
-	return var5;
+	memcpy(targetIndices, &hitTargetIndices, hitTargetCount * 2);
+	return hitTargetCount;
 }

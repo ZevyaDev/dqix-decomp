@@ -25,24 +25,24 @@ struct Struct_ov023_021e5e68
     Object3D partObjects_0_[10];
 };
 
-// USA: func_ov023_021e5e68
-extern "C" ARM void func_ov023_021e5e68(Struct_ov023_021e5e68* arg0, int arg1, int arg2)
+// USA: SetCharacterModelScale_ov023_021e5e68
+extern "C" ARM void SetCharacterModelScale_ov023_021e5e68(Struct_ov023_021e5e68* characterModel, int widthScale, int heightScale)
 {
-    fix32_t var0 = inline_ov023_021e5e68(arg2, arg1);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_0].SetScale(var0, arg2, var0);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_6].SetScale(var0, arg2, var0);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_1].SetScale(var0, arg2, var0);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_5].SetScale(var0, arg2, var0);
+    fix32_t horizontalScale = inline_ov023_021e5e68(heightScale, widthScale);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_0].SetScale(horizontalScale, heightScale, horizontalScale);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_6].SetScale(horizontalScale, heightScale, horizontalScale);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_1].SetScale(horizontalScale, heightScale, horizontalScale);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_5].SetScale(horizontalScale, heightScale, horizontalScale);
 
-    short var1 = fix32_Divide(0x1000, var0);
-    short var2 = fix32_Divide(0x1000, arg2);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_8].SetScale(var1, var2, var1);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_9].SetScale(var1, var2, var1);
+    short inverseHorizontalScale = fix32_Divide(0x1000, horizontalScale);
+    short inverseHeightScale = fix32_Divide(0x1000, heightScale);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_8].SetScale(inverseHorizontalScale, inverseHeightScale, inverseHorizontalScale);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_9].SetScale(inverseHorizontalScale, inverseHeightScale, inverseHorizontalScale);
 
-    short var3 = inline_ov023_021e5e68(var1, 0x1000);
-    short var4 = inline_ov023_021e5e68(var2, 0x1000);
-    short var5 = inline_ov023_021e5e68(0x1000, var1);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_2].SetScale(var3, var4, var5);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_3].SetScale(var3, var4, var5);
-    arg0->partObjects_0_[Enum_ov023_021e5e68_7].SetScale(var3, var4, var5);
+    short counterScaleX = inline_ov023_021e5e68(inverseHorizontalScale, 0x1000);
+    short counterScaleY = inline_ov023_021e5e68(inverseHeightScale, 0x1000);
+    short counterScaleZ = inline_ov023_021e5e68(0x1000, inverseHorizontalScale);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_2].SetScale(counterScaleX, counterScaleY, counterScaleZ);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_3].SetScale(counterScaleX, counterScaleY, counterScaleZ);
+    characterModel->partObjects_0_[Enum_ov023_021e5e68_7].SetScale(counterScaleX, counterScaleY, counterScaleZ);
 }

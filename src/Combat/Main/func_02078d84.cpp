@@ -12,7 +12,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" int SetFieldMonsterState_02076ccc(void*, int);
 
 extern "C" void* func_0202ae18(void* arg0);
-extern "C" unsigned short func_02078e60(void* arg0, char* arg1);
+extern "C" unsigned short ChooseFieldMonsterNextNodeId_02078e60(void* monster, char* arg1);
 
 struct Struct_02078d84 {
     char unknown_0_[0x138];
@@ -47,12 +47,12 @@ extern "C" ARM void func_02078d84(struct Struct_02078d84* arg0) {
         if (SetFieldMonsterState_02076ccc(arg0, 2) != 0) {
             return;
         }
-        arg0->unknown_164_ = func_02078e60(arg0, &var1);
+        arg0->unknown_164_ = ChooseFieldMonsterNextNodeId_02078e60(arg0, &var1);
 #endif
         SetFieldMonsterState_02076ccc(arg0, 2);
         return;
     case 2:
-        arg0->unknown_164_ = func_02078e60(arg0, &var1);
+        arg0->unknown_164_ = ChooseFieldMonsterNextNodeId_02078e60(arg0, &var1);
         SetFieldMonsterState_02076ccc(arg0, 3);
         return;
     }

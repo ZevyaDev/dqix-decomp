@@ -127,7 +127,7 @@ extern "C" int func_ov017_021ba810(const void* arg0, unsigned int arg1, int arg2
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" unsigned char* GetFacilityTags_0206f504(void);
 extern "C" void ClearFacilityTags_0206f510(char* facilityTags);
-extern "C" int func_0206f550(unsigned char* arg0, char* arg1, char* arg2);
+extern "C" int ParseFacilityTags_0206f550(unsigned char* facilityTags, char* text, char* outText);
 extern "C" int QueueFacilityTask_0206f6cc(unsigned char* facilityTags, int tagIndex);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
@@ -309,7 +309,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         talkTask->loadTaskId_120_ = -1;
         unsigned char* facilityTags = GetFacilityTags_0206f504();
         ClearFacilityTags_0206f510((char*)facilityTags);
-        if (func_0206f550(facilityTags, buffer, textBuffer) != 0 && QueueFacilityTask_0206f6cc(facilityTags, 0) == 0) {
+        if (ParseFacilityTags_0206f550(facilityTags, buffer, textBuffer) != 0 && QueueFacilityTask_0206f6cc(facilityTags, 0) == 0) {
             talkTask->step_11c_ = 8;
             RequestFontLoad_02094b34(GetFontLoader_02094a00(), 0x6f, 0x1388, 1, 1);
             break;
