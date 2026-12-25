@@ -52,7 +52,7 @@ struct Struct_ov000_02170538_2 {
     int unknown_48_;
     int memberIndex_4c_;
     struct Struct_0203c1c8 commandText_50_;
-    struct Struct_0203c1c8 unknown_68_;
+    struct Struct_0203c1c8 nameText_68_;
     char unknown_80_[RG(0x87 - 0x80, 0xc7 - 0xc0)];
     unsigned char isInParty_87_;
     char unknown_88_[RG(0x443 - 0x88, 0x483 - 0xc8)];
@@ -87,14 +87,14 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
         int var2[2] = { arg0->unknown_48_ + 0xb, arg0->unknown_48_ + 0xb };
         struct Struct_ov000_02170538 var3 = data_ov000_021832f4.unknown_7c_;
         var3.unknown_0_[0] = var0;
-        func_ov000_021704d8(&arg0->unknown_68_, var1, var2, var3.unknown_0_);
+        func_ov000_021704d8(&arg0->nameText_68_, var1, var2, var3.unknown_0_);
         return;
     }
     int var4[2] = { arg0->unknown_44_ + RG(0x28, 0x2f) + arg1, arg0->unknown_44_ + 0x30 + arg1 };
     int var5[2] = { arg0->unknown_48_ + 8 + arg2, arg0->unknown_48_ + 8 + arg2 };
     struct Struct_ov000_02170538 var6 = data_ov000_021832f4.unknown_84_;
     var6.unknown_0_[0] = var0;
-    func_ov000_021704d8(&arg0->unknown_68_, var4, var5, var6.unknown_0_);
+    func_ov000_021704d8(&arg0->nameText_68_, var4, var5, var6.unknown_0_);
     if (arg0->unknown_10_[arg0->unknown_18_] == 0x67) return;
     int var7[2] = { arg0->unknown_44_ + 0xb3 + arg1, arg0->unknown_44_ + 0xb4 + arg1 };
     int var8[2][2] = { { arg0->unknown_48_ + 0xf + arg2, arg0->unknown_48_ + 0xf + arg2 }, { arg0->unknown_48_ + 8 + arg2, arg0->unknown_48_ + 8 + arg2 } };

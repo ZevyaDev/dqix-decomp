@@ -2,12 +2,12 @@
 #include "std_library_functions.h"
 
 struct Struct_ov025_021e2148_4 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char cellIndex_0_;
+    unsigned char totalCost_1_;
+    unsigned char pathCost_2_;
     unsigned char unknown_3_;
-    unsigned char unknown_4_;
-    unsigned char unknown_5_;
+    unsigned char parentCellIndex_4_;
+    unsigned char isBlocked_5_;
     char unknown_6_[2];
     Struct_ov025_021e2148_4* pNext_8_;
 };
@@ -75,17 +75,17 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
         if (arg0->unknown_4_ <= var4) {
             return 0;
         }
-        arg0->unknown_0_[var4].unknown_5_ = 1;
+        arg0->unknown_0_[var4].isBlocked_5_ = 1;
     }
 
     Struct_ov025_021e2148_4* var5 = &arg0->unknown_0_[arg1];
-    var5->unknown_0_ = arg1;
-    var5->unknown_1_ = 0;
-    var5->unknown_2_ = 0;
+    var5->cellIndex_0_ = arg1;
+    var5->totalCost_1_ = 0;
+    var5->pathCost_2_ = 0;
     var5->unknown_3_ = 0;
-    var5->unknown_4_ = 0xff;
+    var5->parentCellIndex_4_ = 0xff;
     var5->pNext_8_ = NULL;
-    var5->unknown_5_ = 0;
+    var5->isBlocked_5_ = 0;
     func_ov025_021e23d0((Struct_ov000_02171720*)&var0, (Struct_ov000_02171720_2*)var5);
 
     Struct_ov025_021e2148_4* var6;
@@ -94,14 +94,14 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
             return 0;
         }
         var6 = func_ov025_021e23e8((Struct_ov000_02171738*)&var0);
-        if (var6->unknown_0_ == arg2) {
+        if (var6->cellIndex_0_ == arg2) {
             break;
         }
         func_ov025_021e23d0((Struct_ov000_02171720*)&var1, (Struct_ov000_02171720_2*)var6);
 
         Struct_ov025_021e2148_3 var7;
         Struct_ov025_021e2148_3 var8;
-        int var9 = var6->unknown_0_;
+        int var9 = var6->cellIndex_0_;
         GetAdjacentCells_ov000_0216f82c(&var8, &var9);
         var7 = var8;
 
@@ -111,30 +111,30 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
                 continue;
             }
             Struct_ov025_021e2148_4* var12 = &arg0->unknown_0_[var11];
-            var12->unknown_0_ = var11;
+            var12->cellIndex_0_ = var11;
             if (arg0->unknown_4_ <= var11) {
                 return 0;
             }
-            if (var12->unknown_5_ != 0) {
+            if (var12->isBlocked_5_ != 0) {
                 continue;
             }
-            var6->unknown_2_ = var6->unknown_1_ - var6->unknown_3_;
-            int var13 = var6->unknown_2_ + 1;
+            var6->pathCost_2_ = var6->totalCost_1_ - var6->unknown_3_;
+            int var13 = var6->pathCost_2_ + 1;
             if (func_ov025_021e24a8(&var0, var12)) {
-                if (var13 < var12->unknown_1_) {
-                    var12->unknown_1_ = var13;
-                    var12->unknown_4_ = var6->unknown_0_;
+                if (var13 < var12->totalCost_1_) {
+                    var12->totalCost_1_ = var13;
+                    var12->parentCellIndex_4_ = var6->cellIndex_0_;
                 }
             } else if (func_ov025_021e24a8(&var1, var12)) {
-                if (var13 < var12->unknown_1_) {
-                    var12->unknown_1_ = var13;
-                    var12->unknown_4_ = var6->unknown_0_;
+                if (var13 < var12->totalCost_1_) {
+                    var12->totalCost_1_ = var13;
+                    var12->parentCellIndex_4_ = var6->cellIndex_0_;
                     func_ov025_021e244c((Struct_ov000_0217179c*)&var1, (Struct_ov000_0217179c_2*)var12);
                     func_ov025_021e23d0((Struct_ov000_02171720*)&var0, (Struct_ov000_02171720_2*)var12);
                 }
             } else {
-                var12->unknown_1_ = var13;
-                var12->unknown_4_ = var6->unknown_0_;
+                var12->totalCost_1_ = var13;
+                var12->parentCellIndex_4_ = var6->cellIndex_0_;
                 func_ov025_021e23d0((Struct_ov000_02171720*)&var0, (Struct_ov000_02171720_2*)var12);
             }
         }
@@ -143,12 +143,12 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
     Struct_ov025_021e2148_4* var14 = &arg0->unknown_0_[arg2];
     int var15 = 0;
     while (true) {
-        arg3[var15] = var14->unknown_0_;
+        arg3[var15] = var14->cellIndex_0_;
         var15++;
         if (arg4 <= var15) {
             break;
         }
-        int var16 = var14->unknown_4_;
+        int var16 = var14->parentCellIndex_4_;
         if (arg0->unknown_4_ <= var16) {
             break;
         }

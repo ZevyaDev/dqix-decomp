@@ -25,7 +25,7 @@ struct Struct_ov031_0222bb58 {
     unsigned char unknown_59_;
 };
 struct Struct_ov031_02290c8c_5 {
-    unsigned char unknown_0_;
+    unsigned char cursorIndex_0_;
     unsigned char unknown_1_[3];
     Struct_ov031_0222bb58* pWork_4_;
 };
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
                     break;
                 }
                 SetButtonBarChoice_ov031_02222e20(1);
-                gAccessPointListPage_ov031_02290c8c.unknown_0_ = (unsigned char)var0;
+                gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ = (unsigned char)var0;
                 ShowAccessPointListCursor_ov031_0222c8cc();
                 return;
             }
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov031_0222bb58(void) {
                     break;
                 }
                 SetButtonBarChoice_ov031_02222e20(1);
-                gAccessPointListPage_ov031_02290c8c.unknown_0_ = (unsigned char)var3;
+                gAccessPointListPage_ov031_02290c8c.cursorIndex_0_ = (unsigned char)var3;
                 ShowAccessPointListCursor_ov031_0222c8cc();
                 return;
             }

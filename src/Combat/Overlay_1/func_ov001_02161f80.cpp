@@ -11,15 +11,15 @@ struct Vector3i;
 extern "C" void InitZoneEntry_02070378(char*);
 
 struct Struct_ov001_02161f80 {
-    short unknown_0_;
-    char unknown_2_;
+    short zoneId_0_;
+    char isZoneChangeRequested_2_;
     char unknown_3_[4];
-    char unknown_7_;
+    char hasPosition_7_;
     char unknown_8_[8];
-    int unknown_10_[3];
-    short unknown_1c_;
+    int position_10_[3];
+    short rotationY_1c_;
     char unknown_1e_[2];
-    int unknown_20_;
+    int eventId_20_;
     char unknown_24_[0x68 - 0x24];
     char unknown_68_;
     char unknown_69_;
@@ -43,12 +43,12 @@ extern "C" ARM int func_ov001_02161f80(void* arg0, int arg1) {
         var3 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x28);
     }
     InitZoneEntry_02070378((char*)var2);
-    var2->unknown_2_ = 1;
-    var2->unknown_7_ = 1;
-    var2->unknown_0_ = (short)var5;
-    *(Vector3i*)var2->unknown_10_ = *(Vector3i const*)var0;
-    var2->unknown_1c_ = (short)var4;
-    var2->unknown_20_ = var3;
+    var2->isZoneChangeRequested_2_ = 1;
+    var2->hasPosition_7_ = 1;
+    var2->zoneId_0_ = (short)var5;
+    *(Vector3i*)var2->position_10_ = *(Vector3i const*)var0;
+    var2->rotationY_1c_ = (short)var4;
+    var2->eventId_20_ = var3;
     void* var7 = ((char*)GetGameResources()) + 0x3000;
 #if defined(jpn)
     void* var8 = *(void**)((char*)var7 + 0x524);

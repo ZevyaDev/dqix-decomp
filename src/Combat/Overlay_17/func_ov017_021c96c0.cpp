@@ -3,13 +3,13 @@
 
 struct Struct_ov017_021c96c0_3 {
     unsigned char unknown_0_[0x44];
-    Vector3i unknown_44_;
+    Vector3i position_44_;
     unsigned char unknown_50_[0x130 - 0x50];
-    int unknown_130_;
+    int state_130_;
     unsigned char unknown_134_[0x154 - 0x134];
-    int unknown_154_;
+    int searchWaitTime_154_;
     unsigned char unknown_158_[0x166 - 0x158];
-    short unknown_166_;
+    short targetObjectIndex_166_;
     unsigned char unknown_168_[0x17b - 0x168];
     unsigned char unknown_17b_;
     unsigned char unknown_17c_;
@@ -18,7 +18,7 @@ struct Struct_ov017_021c96c0_3 {
 struct Struct_ov017_021c96c0 {
     int unknown_0_;
     int unknown_4_;
-    Struct_ov017_021c96c0_3* unknown_8_;
+    Struct_ov017_021c96c0_3* pFieldMonster_8_;
 };
 
 struct Struct_ov017_021c96c0_2 {
@@ -34,16 +34,16 @@ struct Struct_ov017_021c96c0_2 {
 struct Struct_ov017_021c96c0_4 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
-    unsigned short unknown_4_;
+    unsigned short zoneId_4_;
     unsigned char unknown_6_0_ : 6;
     unsigned char unknown_6_6_ : 1;
     unsigned char unknown_6_7_ : 1;
     unsigned char unknown_7_0_ : 4;
-    signed char unknown_7_4_ : 4;
-    short unknown_8_;
-    short unknown_a_;
-    int unknown_c_;
-    int unknown_10_;
+    signed char targetObjectIndex_7_4_ : 4;
+    short targetFacing_8_;
+    short positionY_a_;
+    int positionX_c_;
+    int positionZ_10_;
 };
 
 struct Struct_02033f44;
@@ -61,56 +61,56 @@ extern "C" void SetFieldMonsterState_02076ccc(void*, int);
 extern "C" ARM void func_ov017_021c96c0(int arg0, Struct_ov017_021c96c0_4* arg1, int arg2, int arg3, void* arg4) {
     Struct_ov017_021c96c0_2* var0 = GetZone3D_02012fe4();
     Struct_ov017_021c96c0 var1;
-    if (!FindPacketFieldMonster_ov017_021d446c(&arg1->unknown_4_, &var1, arg1->unknown_6_0_)) return;
+    if (!FindPacketFieldMonster_ov017_021d446c(&arg1->zoneId_4_, &var1, arg1->unknown_6_0_)) return;
 
     if (arg1->unknown_6_0_ == 10) {
-        var1.unknown_8_->unknown_166_ = arg1->unknown_7_4_;
+        var1.pFieldMonster_8_->targetObjectIndex_166_ = arg1->targetObjectIndex_7_4_;
     }
 
     if (arg1->unknown_6_0_ == 1) {
         Vector3i var2;
-        var2.x = arg1->unknown_c_;
-        var2.y = arg1->unknown_a_ << 4;
-        var2.z = arg1->unknown_10_;
-        short var3 = arg1->unknown_8_;
+        var2.x = arg1->positionX_c_;
+        var2.y = arg1->positionY_a_ << 4;
+        var2.z = arg1->positionZ_10_;
+        short var3 = arg1->targetFacing_8_;
         int var4 = arg1->unknown_6_6_ ? 1 : 0;
         int var5 = arg1->unknown_6_7_ ? 1 : 0;
 
-        if (!(arg1->unknown_4_ == var0->currentZoneID_0_ && var1.unknown_8_->unknown_130_ == 1) && !(var2.x == 0 && var2.y == 0 && var2.z == 0)) {
+        if (!(arg1->zoneId_4_ == var0->currentZoneID_0_ && var1.pFieldMonster_8_->state_130_ == 1) && !(var2.x == 0 && var2.y == 0 && var2.z == 0)) {
             if (IsLocalWirelessGuest_0202c540(arg4)) {
-                if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)var1.unknown_8_) == 0) {
-                    var1.unknown_8_->unknown_44_ = var2;
+                if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)var1.pFieldMonster_8_) == 0) {
+                    var1.pFieldMonster_8_->position_44_ = var2;
                 } else {
                     const Vector3i& var6 = var2;
-                    var1.unknown_8_->unknown_44_ = var6;
+                    var1.pFieldMonster_8_->position_44_ = var6;
                 }
             } else {
-                var1.unknown_8_->unknown_44_ = var2;
+                var1.pFieldMonster_8_->position_44_ = var2;
             }
         }
 
-        if (arg1->unknown_4_ == var0->currentZoneID_0_ && var0->unknown_424_ == 0 && var1.unknown_8_->unknown_130_ != 1 &&
+        if (arg1->zoneId_4_ == var0->currentZoneID_0_ && var0->unknown_424_ == 0 && var1.pFieldMonster_8_->state_130_ != 1 &&
             !(var2.x == 0 && var2.y == 0 && var2.z == 0)) {
-            if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)var1.unknown_8_)) {
-                var2 = var1.unknown_8_->unknown_44_;
+            if (GetCollidedWallTriangle_02033f44((Struct_02033f44*)var1.pFieldMonster_8_)) {
+                var2 = var1.pFieldMonster_8_->position_44_;
             }
             var2.y = GetGroundHeight_02018fbc(var0, &var2);
-            var1.unknown_8_->unknown_44_ = var2;
+            var1.pFieldMonster_8_->position_44_ = var2;
         }
 
         if (var3 != 0) {
-            SetFacing_02033834((Struct_02033834_2*)var1.unknown_8_, var3);
+            SetFacing_02033834((Struct_02033834_2*)var1.pFieldMonster_8_, var3);
         }
         if (var4) {
-            var1.unknown_8_->unknown_17b_ = 1;
+            var1.pFieldMonster_8_->unknown_17b_ = 1;
         }
         if (var5) {
-            var1.unknown_8_->unknown_17c_ = 1;
+            var1.pFieldMonster_8_->unknown_17c_ = 1;
         }
-        if (var1.unknown_8_->unknown_130_ == 4 || var1.unknown_8_->unknown_130_ == 5 || var1.unknown_8_->unknown_130_ == 6) {
-            var1.unknown_8_->unknown_154_ = 0;
+        if (var1.pFieldMonster_8_->state_130_ == 4 || var1.pFieldMonster_8_->state_130_ == 5 || var1.pFieldMonster_8_->state_130_ == 6) {
+            var1.pFieldMonster_8_->searchWaitTime_154_ = 0;
         }
     }
 
-    SetFieldMonsterState_02076ccc(var1.unknown_8_, arg1->unknown_6_0_);
+    SetFieldMonsterState_02076ccc(var1.pFieldMonster_8_, arg1->unknown_6_0_);
 }

@@ -34,26 +34,26 @@ struct Struct_ov023_021e68cc_2 {
     char unknown_ac_[0x135c - 0xac];
 #endif
 
-    void* unknown_135c_;
+    void* pSpriteSet_135c_;
     char unknown_1360_[0x1364 - 0x1360];
-    Struct_ov023_021e68cc* unknown_1364_;
+    Struct_ov023_021e68cc* pMetatiles_1364_;
 #if defined(jpn)
 
 #else
     char unknown_1368_[0x1370 - 0x1368];
 #endif
 
-    unsigned char unknown_1370_;
-    unsigned char unknown_1371_;
+    unsigned char step_1370_;
+    unsigned char activeWindowId_1371_;
 #if defined(jpn)
     char unknown_1342_[0x1370 - 0x1342];
 #else
     char unknown_1372_[0x13a8 - 0x1372];
 #endif
 
-    signed char unknown_13a8_;
+    signed char pressedArrowIndex_13a8_;
     char unknown_13a9_[0x13ab - 0x13a9];
-    unsigned char unknown_13ab_;
+    unsigned char enabledArrowFlags_13ab_;
 };
 
 extern "C" Struct_ov023_021e68cc_3* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
@@ -65,10 +65,10 @@ extern "C" ARM void func_ov023_021e68cc(Struct_ov023_021e68cc_2* arg0) {
 #else
  enum {Enum_ov023_021e68cc_19=0x13};
 #endif
-    unsigned char var0 = arg0->unknown_1371_;
+    unsigned char var0 = arg0->activeWindowId_1371_;
     if (var0 != 7 && var0 != 8 && var0 != 9)
         return;
-    if (arg0->unknown_1370_ != 4)
+    if (arg0->step_1370_ != 4)
         return;
 
     int var1;
@@ -87,21 +87,21 @@ extern "C" ARM void func_ov023_021e68cc(Struct_ov023_021e68cc_2* arg0) {
                 var9 = 0xe;
                 var10 = -1;
             }
-            Struct_ov023_021e68cc* var11 = &arg0->unknown_1364_[var9];
+            Struct_ov023_021e68cc* var11 = &arg0->pMetatiles_1364_[var9];
             int var12 = var6 + var8;
             var11->unknown_14_ = var1;
             var11->unknown_18_ = var12 << 12;
             var11->unknown_22_ = var3++;
             var11->unknown_25_ = 7;
-            if (var2 == arg0->unknown_13a8_) {
+            if (var2 == arg0->pressedArrowIndex_13a8_) {
                 var11->unknown_14_ = var1;
                 var11->unknown_18_ = (var12 - var10) << 12;
             }
-            if (!(arg0->unknown_13ab_ & (1 << var2)))
+            if (!(arg0->enabledArrowFlags_13ab_ & (1 << var2)))
                 var11->unknown_25_ = 0xd;
-            ((OBJSpriteSet*)(arg0->unknown_135c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var11));
+            ((OBJSpriteSet*)(arg0->pSpriteSet_135c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var11));
             var2++;
         }
     }
-    arg0->unknown_13a8_ = -1;
+    arg0->pressedArrowIndex_13a8_ = -1;
 }
