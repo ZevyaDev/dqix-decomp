@@ -12,7 +12,7 @@ class Struct_ov023_021fc518 {
 public:
     unsigned short type_4_;
     unsigned short id_6_;
-    unsigned short unknown_8_;
+    unsigned short heapId_8_;
     unsigned short unknown_a_;
     unsigned char unknown_c_;
     char unknown_d_[3];
@@ -128,7 +128,7 @@ extern "C" ARM int func_ov023_021fc518(Struct_ov023_021fc518* arg0, void* arg1, 
     InitMenuObjectBase_ov023_021f6ed8((MenuObject_ov023_021f6ed8*)arg0);
     arg0->type_4_ = 5;
     arg0->id_6_ = arg2;
-    arg0->unknown_8_ = arg3;
+    arg0->heapId_8_ = arg3;
     arg0->unknown_a_ = 0;
     arg0->unknown_10_ = NULL;
     arg0->unknown_1864_0_ = 0;

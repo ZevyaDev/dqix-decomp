@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 #include "Resource/GameResources.h"
 
-struct Struct_ov017_021cd748_6 { char unknown_0_[4]; unsigned short unknown_4_; unsigned short unknown_6_; unsigned short unknown_8_; unsigned short unknown_a_; short unknown_c_; short unknown_e_; short unknown_10_; };
+struct Struct_ov017_021cd748_6 { char unknown_0_[4]; unsigned short unknown_4_; unsigned short unknown_6_; unsigned short eventId_8_; unsigned short unknown_a_; short unknown_c_; short unknown_e_; short unknown_10_; };
 struct Struct_ov017_021d1e50 { unsigned short zoneId_0_; char unknown_2_[5]; unsigned char hasPosition_7_; char unknown_8_[8]; Vector3i position_10_; unsigned short rotationY_1c_; char unknown_1e_[0x43]; unsigned char isStarflightArrival_61_; };
 struct Struct_ov017_021d1e50_2 {
     unsigned short currentZoneID_0_;
@@ -52,10 +52,10 @@ extern "C" ARM void HandleStarflightDestinationPacket_ov017_021d1e50(int senderI
     Struct_ov017_021d1e50_2* zone = GetZone3D_02012fe4();
     currentZoneID = zone->currentZoneID_0_;
     if (currentZoneID != 0x1901 && currentZoneID != 0x1902 && currentZoneID != 0x1903 && currentZoneID != 0x1904) return;
-    if (packet->unknown_8_ || packet->unknown_a_) {
+    if (packet->eventId_8_ || packet->unknown_a_) {
         eventTask = (Struct_ov017_021d1e50_3*)gameResources->unknown_ptr_array_371c[6];
         ResetEventTask_ov017_021baedc(eventTask, 1);
-        eventId = packet->unknown_8_;
+        eventId = packet->eventId_8_;
         int secondEventId = packet->unknown_a_;
         if (!eventId) { eventId = secondEventId; secondEventId = 0; }
         eventTask->eventId_8_ = eventId;

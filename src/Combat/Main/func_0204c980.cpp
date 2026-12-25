@@ -14,14 +14,14 @@ struct Struct_0204c980 {
     Struct_0204c980_2* pBGLayer_4_;
     void* pCharacterData_8_;
     short unknown_c_[4][18];
-    int unknown_9c_;
+    int state_9c_;
     unsigned int characterDataOffset_a0_;
     unsigned int characterDataSize_a4_;
     short width_a8_;
     short height_aa_;
     short unknown_ac_;
     short unknown_ae_;
-    short unknown_b0_;
+    short textX_b0_;
     char unknown_b2_[0xe];
     short shownRows_c0_;
     short unknown_c2_;
@@ -29,7 +29,7 @@ struct Struct_0204c980 {
     unsigned char flags_c5_;
     unsigned char unknown_c6_;
     unsigned char fontSize_c7_;
-    short unknown_c8_;
+    short spriteWidth_c8_;
     short unknown_ca_;
     int unknown_cc_;
     int unknown_d0_;
@@ -71,7 +71,7 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
         if (!(arg0->flags_c5_ & 0x10)) var2 -= 4;
         if (arg5) var2 = 256;
         char var3[0x800] = {};
-        func_02046608(GetMessageWindow_020421a0(), arg0->fontSize_c7_, arg1, var3, var2, arg0->unknown_b0_, arg6);
+        func_02046608(GetMessageWindow_020421a0(), arg0->fontSize_c7_, arg1, var3, var2, arg0->textX_b0_, arg6);
         short var4 = func_0204e3e0(arg0, var3, arg3, arg4, arg5, arg6);
         func_0204cd60(arg0, var3, var4, arg6);
 #endif
@@ -84,11 +84,11 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
             short var6 = arg0->height_aa_;
             short var7 = arg0->width_a8_;
             int var8 = var7 * var6 * 2;
-            arg0->unknown_c8_ = var7;
+            arg0->spriteWidth_c8_ = var7;
             arg0->unknown_ca_ = var6;
             arg0->unknown_d0_ = var8;
             arg0->unknown_c2_ = 0;
-            arg0->unknown_9c_ = 1;
+            arg0->state_9c_ = 1;
         } else {
             arg0->flags_c5_ |= 1;
             arg0->shownRows_c0_ = 0;
@@ -96,11 +96,11 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
             memset(arg0->unknown_d4_, 0, var9);
             short var10 = arg0->height_aa_;
             short var11 = arg0->width_a8_;
-            arg0->unknown_c8_ = var11;
+            arg0->spriteWidth_c8_ = var11;
             arg0->unknown_ca_ = var10;
             arg0->unknown_d0_ = var9;
             arg0->unknown_c2_ = 0;
-            arg0->unknown_9c_ = 1;
+            arg0->state_9c_ = 1;
         }
     }
 }

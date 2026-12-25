@@ -881,7 +881,7 @@ struct Struct_ov031_02201550 {
     unsigned char unknown_c_[0xc];
     unsigned short unknown_18_;
     unsigned char unknown_1a_[2];
-    unsigned int unknown_1c_;
+    unsigned int remoteIPAddress_1c_;
     unsigned char unknown_20_[4];
     unsigned int unknown_24_;
     unsigned int unknown_28_;
@@ -915,9 +915,9 @@ extern "C" ARM void func_ov031_02201550(unsigned char* arg0, unsigned int arg1, 
     *(unsigned short*)(var0 - 0xc) = SwapBytes16_02201550(var3);
     int var4 = (unsigned short)gLocalIPAddress_ov031_0224c9d0;
     *(unsigned short*)(var0 - 0xa) = SwapBytes16_02201550(var4);
-    var3 = (unsigned short)(arg2->unknown_1c_ >> 16);
+    var3 = (unsigned short)(arg2->remoteIPAddress_1c_ >> 16);
     *(unsigned short*)(var0 - 0x8) = SwapBytes16_02201550(var3);
-    var4 = (unsigned short)arg2->unknown_1c_;
+    var4 = (unsigned short)arg2->remoteIPAddress_1c_;
     *(unsigned short*)(var0 - 0x6) = SwapBytes16_02201550(var4);
     *(unsigned short*)(var0 - 0x4) = 0x600;
     *(unsigned short*)(var0 - 0x2) = SwapBytes16_02201550(var2);
@@ -947,7 +947,7 @@ extern "C" ARM void func_ov031_02201550(unsigned char* arg0, unsigned int arg1, 
     var6 = AddBytesToChecksum_ov031_022005b4(arg0, arg1, var6);
     int var7 = FinishChecksum_ov031_02200668((unsigned short)var6);
     *(unsigned short*)(var0 + 0x10) = SwapBytes16_02201550(var7);
-    SendIPPacket_ov031_0220116c(var0, var1, arg0, arg1, arg2->unknown_1c_, 6);
+    SendIPPacket_ov031_0220116c(var0, var1, arg0, arg1, arg2->remoteIPAddress_1c_, 6);
     arg2->unknown_28_ += arg1;
     if (arg3 & 3) {
         arg2->unknown_28_++;
@@ -1149,7 +1149,7 @@ struct Struct_ov031_02201c84_2 {
 
 struct Struct_01ff8300 { unsigned char unknown_0_[0x8]; void* unknown_8_; };
 
-struct Struct_ov031_02201c84_3 { unsigned char unknown_0_[0xc]; unsigned short unknown_c_; unsigned short unknown_e_; };
+struct Struct_ov031_02201c84_3 { unsigned char unknown_0_[0xc]; unsigned short sourceIPAddressHigh_c_; unsigned short sourceIPAddressLow_e_; };
 struct Struct_ov031_02201c84_4 { unsigned short unknown_0_; unsigned short unknown_2_; };
 
 // USA: func_ov031_02201c84
@@ -1170,8 +1170,8 @@ extern "C" ARM void* func_ov031_02201c84(Struct_ov031_02201c84_3* arg0, Struct_o
 						if (var0->unknown_18_ != var5) goto next;
 					}
 					if (var0->unknown_1c_ != 0) {
-						unsigned short var6 = arg0->unknown_e_;
-						unsigned short var7 = arg0->unknown_c_;
+						unsigned short var6 = arg0->sourceIPAddressLow_e_;
+						unsigned short var7 = arg0->sourceIPAddressHigh_c_;
 						unsigned short var8 = (unsigned short)((var7 >> 8) | (var7 << 8));
 						unsigned short var9 = (unsigned short)((var6 >> 8) | (var6 << 8));
 						unsigned int var10 = ((unsigned int)var8 << 0x10) | var9;
@@ -1323,7 +1323,7 @@ extern "C" ARM void func_ov031_02201fac(Struct_ov031_02201fac* arg0, Struct_ov03
 	return SendTCPControlSegment_ov031_02201f10((Struct_ov031_02201f10*)var0, 0x14, arg3);
 }
 
-struct Struct_ov031_022020e8 { unsigned char unknown_0_[0xc]; unsigned short unknown_c_; unsigned short unknown_e_; unsigned short unknown_10_; unsigned short unknown_12_; };
+struct Struct_ov031_022020e8 { unsigned char unknown_0_[0xc]; unsigned short sourceIPAddressHigh_c_; unsigned short sourceIPAddressLow_e_; unsigned short destinationIPAddressHigh_10_; unsigned short destinationIPAddressLow_12_; };
 struct Struct_ov031_022020e8_2 { unsigned short unknown_0_; unsigned char unknown_2_[2]; unsigned short unknown_4_; unsigned short unknown_6_; };
 struct Struct_ov031_022020e8_3 {
 	unsigned char unknown_0_[8];
@@ -1333,7 +1333,7 @@ struct Struct_ov031_022020e8_3 {
 	unsigned int unknown_14_;
 	unsigned short unknown_18_;
 	unsigned char unknown_1a_[0x1c - 0x18 - 2];
-	unsigned int unknown_1c_;
+	unsigned int remoteIPAddress_1c_;
 	unsigned char unknown_20_[0x24 - 0x1c - 4];
 	unsigned int unknown_24_;
 };
@@ -1344,9 +1344,9 @@ struct Struct_ov031_022020e8_3 {
 extern "C" ARM void func_ov031_022020e8(Struct_ov031_022020e8* arg0, Struct_ov031_022020e8_2* arg1, Struct_ov031_022020e8_3* arg2) {
 	arg2->unknown_8_ = 3;
 	arg2->unknown_10_ = (unsigned int)(GetCurrentTimestamp() >> 16);
-	arg2->unknown_14_ = ((unsigned int)SW16_022020e8(arg0->unknown_10_) << 16) | SW16_022020e8(arg0->unknown_12_);
+	arg2->unknown_14_ = ((unsigned int)SW16_022020e8(arg0->destinationIPAddressHigh_10_) << 16) | SW16_022020e8(arg0->destinationIPAddressLow_12_);
 	arg2->unknown_18_ = SW16_022020e8(arg1->unknown_0_);
-	arg2->unknown_1c_ = ((unsigned int)SW16_022020e8(arg0->unknown_c_) << 16) | SW16_022020e8(arg0->unknown_e_);
+	arg2->remoteIPAddress_1c_ = ((unsigned int)SW16_022020e8(arg0->sourceIPAddressHigh_c_) << 16) | SW16_022020e8(arg0->sourceIPAddressLow_e_);
 	arg2->unknown_24_ = (((unsigned int)SW16_022020e8(arg1->unknown_4_) << 16) | SW16_022020e8(arg1->unknown_6_)) + 1;
 	func_ov031_02201e70(arg1, arg2);
 	SendTCPControlSegment_ov031_02201f10((Struct_ov031_02201f10*)arg2, 0x12, 0);
@@ -1383,14 +1383,14 @@ extern "C" ARM int func_ov031_022021d4(void* arg0, void* arg1, int arg2) {
 
 void CycleCurrentPriorityContexts(void);
 
-struct Struct_ov031_0220225c { unsigned char unknown_0_[0xc]; unsigned short unknown_c_; unsigned short unknown_e_; unsigned short unknown_10_; unsigned short unknown_12_; };
+struct Struct_ov031_0220225c { unsigned char unknown_0_[0xc]; unsigned short sourceIPAddressHigh_c_; unsigned short sourceIPAddressLow_e_; unsigned short destinationIPAddressHigh_10_; unsigned short destinationIPAddressLow_12_; };
 
 // USA: func_ov031_0220225c
 extern "C" ARM void func_ov031_0220225c(Struct_ov031_0220225c* arg0, void* arg1, int arg2) {
-	unsigned short var0 = arg0->unknown_12_;
-	unsigned short var1 = arg0->unknown_10_;
-	unsigned short var2 = arg0->unknown_e_;
-	unsigned short var3 = arg0->unknown_c_;
+	unsigned short var0 = arg0->destinationIPAddressLow_12_;
+	unsigned short var1 = arg0->destinationIPAddressHigh_10_;
+	unsigned short var2 = arg0->sourceIPAddressLow_e_;
+	unsigned short var3 = arg0->sourceIPAddressHigh_c_;
 	unsigned short var4 = (unsigned short)((var3 >> 8) | (var3 << 8));
 	unsigned short var5 = (unsigned short)((var2 >> 8) | (var2 << 8));
 	unsigned short var6 = (unsigned short)((var1 >> 8) | (var1 << 8));

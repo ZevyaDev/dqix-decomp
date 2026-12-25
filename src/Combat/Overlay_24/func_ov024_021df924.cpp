@@ -79,10 +79,10 @@ struct Struct_ov024_021df924_4 {
     Struct_ov024_021df924_3 unknown_24_;
 };
 struct Struct_ov024_021df924_5 {
-    unsigned int unknown_0_0_ : 10;
+    unsigned int defeatCount_0_0_ : 10;
     unsigned int unknown_1_2_ : 1;
-    unsigned int unknown_1_3_ : 7;
-    unsigned int unknown_2_2_ : 7;
+    unsigned int firstDropCount_1_3_ : 7;
+    unsigned int secondDropCount_2_2_ : 7;
     unsigned int unknown_3_1_ : 7;
 };
 struct Struct_ov024_021df924_6 {
@@ -187,22 +187,22 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
             } else {
                 var14.unknown_2c_ = var22;
                 AddItemToPartyMember_0207ccf0(&var14, arg0->unknown_4_->unknown_4_, 1, arg1, 1, 0, 0);
-                var13.unknown_0_0_ = 0;
+                var13.defeatCount_0_0_ = 0;
                 var13.unknown_1_2_ = 0;
-                var13.unknown_1_3_ = 0;
-                var13.unknown_2_2_ = 0;
+                var13.firstDropCount_1_3_ = 0;
+                var13.secondDropCount_2_2_ = 0;
                 if (var1->pMonsterData_144_) {
                     short var23 = var1->pMonsterData_144_->unknown_10_;
                     if (GetDefeatedMonsterListEntries_020ac020(0, &var23, (int*)&var13, 1)) {
                         if (var15 == 0) {
-                            unsigned int var24 = var13.unknown_1_3_ + 1;
+                            unsigned int var24 = var13.firstDropCount_1_3_ + 1;
                             if (var24 > 99) var24 = 99;
-                            var13.unknown_1_3_ = var24;
+                            var13.firstDropCount_1_3_ = var24;
                         }
                         if (var15 == 1) {
-                            unsigned int var25 = var13.unknown_2_2_ + 1;
+                            unsigned int var25 = var13.secondDropCount_2_2_ + 1;
                             if (var25 > 99) var25 = 99;
-                            var13.unknown_2_2_ = var25;
+                            var13.secondDropCount_2_2_ = var25;
                         }
                         SetDefeatedMonsterListEntries_020abe84(0, &var23, &var13, 1);
                     }

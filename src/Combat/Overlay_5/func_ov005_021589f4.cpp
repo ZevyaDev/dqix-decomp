@@ -27,7 +27,7 @@ struct Struct_ov005_021589f4 {
 
 struct Struct_ov005_021589f4_2 {
     char unknown_0_[0xe10];
-    char* unknown_e10_;
+    char* pTextBuffer_e10_;
     char unknown_e14_[EQUIPMENT_PANEL_OFFSET - 0xe14];
     Struct_ov005_021589f4 unknown_ee4_;
     char unknown_f9c_[EQUIPMENT_MESSAGE_OFFSET - EQUIPMENT_PANEL_OFFSET - sizeof(Struct_ov005_021589f4)];
@@ -66,8 +66,8 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
     arg0->unknown_ee4_.unknown_b1_ = 0;
     arg0->unknown_ee4_.unknown_b5_ = 0;
     arg0->unknown_ee4_.unknown_b6_ = 0;
-    memset(arg0->unknown_e10_, 0, Enum_ov005_021589f4_2048);
-    int var3 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->unknown_e10_);
+    memset(arg0->pTextBuffer_e10_, 0, Enum_ov005_021589f4_2048);
+    int var3 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->pTextBuffer_e10_);
     unsigned char var4[4];
     bool var5 = false;
     __clear(var4, 4);
@@ -75,7 +75,7 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
         var5 = true;
         for (int var6 = 1; var6 < 4; var6++) var4[var6] = 2;
     }
-    OpenTextWindow_0205d304(var2, arg0->unknown_e10_, 0, var1, false, var5, var4);
+    OpenTextWindow_0205d304(var2, arg0->pTextBuffer_e10_, 0, var1, false, var5, var4);
 
 }
 #else
@@ -110,8 +110,8 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
     var9->unknown_b1_ = 0;
     var9->unknown_b5_ = 0;
     var9->unknown_b6_ = 0;
-    memset(arg0->unknown_e10_, 0, Enum_ov005_021589f4_2400);
-    int var10 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->unknown_e10_);
+    memset(arg0->pTextBuffer_e10_, 0, Enum_ov005_021589f4_2400);
+    int var10 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->pTextBuffer_e10_);
     unsigned char var11[4];
     bool var12 = false;
     __clear(var11, 4);
@@ -119,7 +119,7 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
         var12 = true;
         for (int var13 = 1; var13 < 4; var13++) var11[var13] = 2;
     }
-    OpenTextWindow_0205d304(var9, arg0->unknown_e10_, 0, var8, false, var12, var11, false);
+    OpenTextWindow_0205d304(var9, arg0->pTextBuffer_e10_, 0, var8, false, var12, var11, false);
 
 }
 #endif

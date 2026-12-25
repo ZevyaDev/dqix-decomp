@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0200da70 {
-    unsigned int unknown_0_;
+    unsigned int pFunctionStart_0_;
     unsigned int unknown_4_;
     int unknown_8_;
 };
@@ -14,10 +14,10 @@ extern "C" ARM void* func_0200da70(struct Struct_0200da70* arg0, int arg1, unsig
     do {
         int var2 = (var0 + var1) >> 1;
         struct Struct_0200da70* var3 = &arg0[var2];
-        if (arg2 < var3->unknown_0_) {
+        if (arg2 < var3->pFunctionStart_0_) {
             var1 = var2 - 1;
         } else {
-            unsigned int var4 = var3->unknown_0_ + (var3->unknown_4_ & ~1);
+            unsigned int var4 = var3->pFunctionStart_0_ + (var3->unknown_4_ & ~1);
             if (arg2 > var4) {
                 var0 = var2 + 1;
             } else {

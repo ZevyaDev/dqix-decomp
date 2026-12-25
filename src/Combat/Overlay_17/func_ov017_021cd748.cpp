@@ -14,7 +14,7 @@ struct Struct_ov017_021cd748_6 {
     char unknown_0_[4];
     unsigned short unknown_4_;
     unsigned short unknown_6_;
-    unsigned short unknown_8_;
+    unsigned short eventId_8_;
     unsigned short unknown_a_;
     unsigned short unknown_c_;
     unsigned char unknown_e_;
@@ -105,14 +105,14 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
             if (var6 == arg1->unknown_a_) var0 = 1;
         }
         if (!var0) return;
-        unsigned short var7 = arg1->unknown_8_;
+        unsigned short var7 = arg1->eventId_8_;
         if (!var7) var7 = arg1->unknown_6_;
         if (!var7) return;
         if (IsQueueEmpty_02046b08((void**)var4) || arg1->unknown_e_) {
             int var8 = 0;
             if (!var2->isRunning_3_) {
                 if (var2->isQueued_2_) {
-                    if (arg1->unknown_8_ == var2->syncEventId_118_) return;
+                    if (arg1->eventId_8_ == var2->syncEventId_118_) return;
                     var2->eventId_8_ = var7;
                     if (arg1->unknown_e_) var2->starterMemberIndex_116_ = arg0;
                     var8 = 1;

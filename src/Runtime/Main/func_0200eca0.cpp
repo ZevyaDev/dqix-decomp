@@ -11,7 +11,7 @@ struct Struct_0200eca0_2 {
 };
 
 struct Struct_0200eca0 {
-    unsigned int unknown_0_;
+    unsigned int pFunctionStart_0_;
     void* pUnwindData_4_;
     void* unknown_8_;
     void* unknown_c_;
@@ -56,5 +56,5 @@ extern "C" ARM void func_0200eca0(Struct_0200eca0_2* arg0) {
     ReadSignedVariableLengthInt_0200d958(var3, &var1.unknown_c_);
     UnwindStackToAction_0200df80(arg0, &var0, var2);
     func_0200ec44(arg0, var1.unknown_c_, var1.unknown_0_);
-    func_0200f2ec(arg0, &var0, var0.unknown_0_ + var1.unknown_8_);
+    func_0200f2ec(arg0, &var0, var0.pFunctionStart_0_ + var1.unknown_8_);
 }

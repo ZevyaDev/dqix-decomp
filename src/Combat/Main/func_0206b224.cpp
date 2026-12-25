@@ -20,37 +20,37 @@ extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_0206b224 {
     char unknown_0_[Enum_0206b224_76];
-    void* unknown_4c_;
-    void* unknown_50_;
-    void* unknown_54_;
-    unsigned char* unknown_58_;
+    void* pGlyphCodes_4c_;
+    void* pGlyphText_50_;
+    void* pPageStart_54_;
+    unsigned char* pPageBreak_58_;
     char unknown_5c_[4];
-    void* unknown_60_;
+    void* pFirstTextBuffer_60_;
 };
 
 // USA: func_0206b224
 extern "C" ARM void func_0206b224(struct Struct_0206b224* arg0) {
     ReleaseMessageTextGlyphs_0206b104(arg0);
-    memset(arg0->unknown_4c_, 0, Enum_0206b224_640);
-    memset(arg0->unknown_50_, 0, Enum_0206b224_640);
+    memset(arg0->pGlyphCodes_4c_, 0, Enum_0206b224_640);
+    memset(arg0->pGlyphText_50_, 0, Enum_0206b224_640);
 
 #if defined(jpn)
     int var0 = 2;
-    unsigned char* var1 = arg0->unknown_58_;
+    unsigned char* var1 = arg0->pPageBreak_58_;
 #else
     int var0 = 1;
-    unsigned char* var1 = arg0->unknown_58_;
+    unsigned char* var1 = arg0->pPageBreak_58_;
     if (var1[1] == 0xff) {
         var0 = 2;
     }
 #endif
-    arg0->unknown_54_ = var1 + var0;
-    arg0->unknown_58_ = var1 + var0;
+    arg0->pPageStart_54_ = var1 + var0;
+    arg0->pPageBreak_58_ = var1 + var0;
 
     CopyMessagePage_0206aa28(arg0);
 #if !defined(jpn)
-    WrapMessageText_0206b974(arg0, 1, arg0->unknown_50_, arg0->unknown_60_, 0xe3, 0, 1, 1);
-    int var2 = func_020d2ff0((const char*)arg0->unknown_60_);
-    memcpy(arg0->unknown_50_, arg0->unknown_60_, var2);
+    WrapMessageText_0206b974(arg0, 1, arg0->pGlyphText_50_, arg0->pFirstTextBuffer_60_, 0xe3, 0, 1, 1);
+    int var2 = func_020d2ff0((const char*)arg0->pFirstTextBuffer_60_);
+    memcpy(arg0->pGlyphText_50_, arg0->pFirstTextBuffer_60_, var2);
 #endif
 }

@@ -116,10 +116,10 @@ struct TacticAI_ov024_021f9874_3 {
 
 struct Struct_ov024_021f9874_5 {
     char unknown_0_[2];
-    unsigned char unknown_2_;
+    unsigned char isDamageScored_2_;
     char unknown_3_[2];
     unsigned char unknown_5_;
-    unsigned char unknown_6_;
+    unsigned char isHealScored_6_;
     unsigned char unknown_7_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
@@ -186,7 +186,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             if (tacticAI->hasChainBonus_34_ != 0) damage *= 1.2f;
             enemyDamage[enemyIndex] += damage;
             if (enemyDamage[enemyIndex] >= tacticAI->estimatedEnemyHP_c4_[enemyIndex]) isEnemyDefeated[enemyIndex] = 10;
-            scoredCategories.unknown_2_ = 1;
+            scoredCategories.isDamageScored_2_ = 1;
             if (effect->unknown_9_.unknown_0_6_) var17 = 1;
         }
     }
@@ -198,7 +198,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             if (effect->kind_8_ != 2) continue;
             if (effect->isEnemyTarget_5_ == 0) continue;
             deathChance[effect->targetIndex_6_] = 0.01f * effect->chance_7_;
-            scoredCategories.unknown_2_ = 1;
+            scoredCategories.isDamageScored_2_ = 1;
             hasDeathEffect = 1;
             if (effect->unknown_9_.unknown_0_6_) var17 = 1;
         }
@@ -207,7 +207,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
             int i;
             for (i = 0; i < effects->count_c0_; i++) {
                 float enemyHP;
-                scoredCategories.unknown_2_ = 1;
+                scoredCategories.isDamageScored_2_ = 1;
                 enemyHP = tacticAI->estimatedEnemyHP_c4_[i];
                 remainingHP = enemyHP - enemyDamage[i];
                 if (remainingHP <= 0.0f) continue;
@@ -234,7 +234,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         if (effect->kind_8_ == 3) {
             if (effect->isEnemyTarget_5_ != 0) continue;
             healAmounts[effect->targetIndex_6_] += effect->amount_0_;
-            scoredCategories.unknown_6_ = 1;
+            scoredCategories.isHealScored_6_ = 1;
         }
         if (effect->kind_8_ == 4 && effect->isEnemyTarget_5_ == 0) {
             var7[effect->targetIndex_6_] += effect->amount_0_;
@@ -245,7 +245,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     scores[13] = tacticAI->mpCost_650_;
     if (tacticAI->pCandidate_648_->unknown_3_ != 0) scores[13] += 30.0f;
 
-    if (scoredCategories.unknown_2_ != 0) {
+    if (scoredCategories.isDamageScored_2_ != 0) {
         float* var36 = enemyDamage;
         for (int i = 0; i < tacticAI->enemyCount_9c_; i++) {
             float damage = var36[i];
@@ -258,7 +258,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         if (tacticAI->pCandidate_648_->unknown_3_ != 0 && tacticAI->tactic_6_ != 0) scores[2] = 0.0f;
     }
 
-    if (scoredCategories.unknown_6_ != 0) {
+    if (scoredCategories.isHealScored_6_ != 0) {
         for (int memberIndex = 0; memberIndex < 4; memberIndex++) {
             int healAmount = healAmounts[memberIndex];
             if (healAmount == 0) continue;
@@ -288,7 +288,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     }
 
     if (tacticAI->pCandidate_648_->actionId_0_ == 0x28) {
-        scoredCategories.unknown_6_ = 1;
+        scoredCategories.isHealScored_6_ = 1;
         scores[6] = 400.0f;
     }
 
@@ -413,7 +413,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     }
 
     damageScore = 0.0f;
-    if (scoredCategories.unknown_2_ != 0) {
+    if (scoredCategories.isDamageScored_2_ != 0) {
         damageScore = scores[2];
         if (tacticAI->unknown_2c_ != 0) damageScore += scores[11];
         if (var17 != 0) damageScore *= tacticAI->randomWeight_30_;
@@ -428,7 +428,7 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
         rankEntry.score_4_ = scores[5] - 0.1f * scores[13];
         func_ov024_021f6830(tacticAI->reviveRanking_498_, &rankEntry);
     }
-    if (tacticAI->unknown_655_ != 0 && scoredCategories.unknown_6_ != 0) {
+    if (tacticAI->unknown_655_ != 0 && scoredCategories.isHealScored_6_ != 0) {
         rankEntry.score_4_ = scores[6] - 0.1f * scores[13];
         func_ov024_021f6830(tacticAI->healRanking_4c8_, &rankEntry);
     }

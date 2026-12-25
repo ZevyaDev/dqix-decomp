@@ -8,9 +8,9 @@ struct Struct_ov031_02248ee0 { unsigned char unknown_0_[8]; unsigned char unknow
 struct Struct_ov031_0222d720 { unsigned char unknown_0_[4]; unsigned short unknown_4_0_ : 10; unsigned short unknown_5_2_ : 2; };
 struct Struct_ov031_0222d720_2 {
     int pTextLayer_0_;
-    Struct_ov031_0222d720* unknown_4_;
+    Struct_ov031_0222d720* pCursorOAMEntry_4_;
     char unknown_8_[12];
-    unsigned char unknown_14_;
+    unsigned char octetIndex_14_;
     unsigned char unknown_15_;
 };
 
@@ -49,18 +49,18 @@ extern "C" ARM void func_ov031_0222d720(void) {
 
     Struct_ov031_0222d720_2* var3 = gAddressEntryPage_ov031_02290c98;
     if (memcmp(var3->unknown_8_, data_ov031_0224ba7c, 3) != 0) {
-        var3->unknown_14_ = 3;
+        var3->octetIndex_14_ = 3;
     } else {
         VectorizedMemset(var3->unknown_8_, 0, 0xc);
-        gAddressEntryPage_ov031_02290c98->unknown_14_ = 0;
+        gAddressEntryPage_ov031_02290c98->octetIndex_14_ = 0;
     }
     func_ov031_0222d894();
     ShowPageTitle_ov031_02223998(var2 + 0xb);
     ShowSubScreenMessage_ov031_0222336c(var1[var2], -1, 0);
     ShowStepIndicator_ov031_02223518(2);
     gAddressEntryPage_ov031_02290c98->pTextLayer_0_ = OpenScreenTextLayer_ov031_0223c560(0, 0);
-    gAddressEntryPage_ov031_02290c98->unknown_4_ = (Struct_ov031_0222d720*)CreateSpriteOAMEntry_ov031_0223be44(0, 0x3f);
-    gAddressEntryPage_ov031_02290c98->unknown_4_->unknown_5_2_ = 3;
+    gAddressEntryPage_ov031_02290c98->pCursorOAMEntry_4_ = (Struct_ov031_0222d720*)CreateSpriteOAMEntry_ov031_0223be44(0, 0x3f);
+    gAddressEntryPage_ov031_02290c98->pCursorOAMEntry_4_->unknown_5_2_ = 3;
     func_ov031_0222e048();
     func_ov031_0222df84();
     SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222d950);

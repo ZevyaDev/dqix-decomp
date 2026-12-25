@@ -61,8 +61,8 @@ struct Struct_ov031_02223c08_2 {
     Struct_ov031_02222b0c_4* specialKeySprites_ec_[4];
     OAMAllocation_ov031_02222ce4* buttonSprites_fc_[2];
     OAMAllocation_ov031_02222ce4* rowTextSprites_104_[4];
-    OAMAllocation_ov031_02222ce4* unknown_114_;
-    void* unknown_118_;
+    OAMAllocation_ov031_02222ce4* pCursorSprite_114_;
+    void* pTask_118_;
     unsigned char keyCode_11c_;
     unsigned char unknown_11d_;
     signed char unknown_11e_;
@@ -137,9 +137,9 @@ extern "C" ARM void func_ov031_02223c08() {
                 gKeyboard_ov031_02250bfc->rowTextSprites_104_[var4] = func_ov031_0223b8c4(0, var1, 1);
         }
     }
-    gKeyboard_ov031_02250bfc->unknown_114_ = CreateSprite_ov031_0223be70(0, 0x40, 1);
-    SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->unknown_114_, -1, 0x200, 0);
-    SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->unknown_114_, -1, 2);
-    gKeyboard_ov031_02250bfc->unknown_118_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02223ff8, 0, 0x78);
+    gKeyboard_ov031_02250bfc->pCursorSprite_114_ = CreateSprite_ov031_0223be70(0, 0x40, 1);
+    SetSpriteDisplayMode_ov031_0223bab4(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, 0x200, 0);
+    SetSpritePriority_ov031_0223bcc8(gKeyboard_ov031_02250bfc->pCursorSprite_114_, -1, 2);
+    gKeyboard_ov031_02250bfc->pTask_118_ = AddTask_ov031_0223e218(0, (void*)func_ov031_02223ff8, 0, 0x78);
     SetKeyboardRowY_ov031_02224ca4(gKeyboard_ov031_02250bfc->unknown_11d_, 0, 0xc0);
 }

@@ -5,7 +5,7 @@
 #include "Input/Input.h"
 #include "Resource/StringList.h"
 
-struct Struct_ov000_0217df08 { char* unknown_0_; char* unknown_4_; unsigned int unknown_8_; };
+struct Struct_ov000_0217df08 { char* pSingularText_0_; char* pPluralText_4_; unsigned int grammar_8_; };
 
 struct Struct_ov000_0217df08_2 {
     char unknown_0_[0xa];
@@ -25,17 +25,17 @@ struct Struct_ov000_0217df08_7 {
 
 struct Struct_ov000_0217df08_8 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pTargetNoun_10_;
     char unknown_14_[0x20 - 0x14];
-    Struct_ov000_0217df08* unknown_20_;
+    Struct_ov000_0217df08* pEnemyTargetNoun_20_;
     char unknown_24_[0x30 - 0x24];
-    signed char unknown_30_;
-    signed char unknown_31_;
+    signed char battleMemberCount_30_;
+    signed char livingMemberCount_31_;
     char unknown_32_[0x5c - 0x32];
-    char* unknown_5c_;
-    char* unknown_60_;
+    char* pTextBuffer_5c_;
+    char* pFirstTextBuffer_60_;
     char unknown_64_[0x998 - 0x64];
-    int unknown_998_;
+    int isOpen_998_;
 };
 
 struct Struct_ov000_0217df08_9 {
@@ -50,11 +50,11 @@ struct Struct_ov000_0217df08_9 {
     int unknown_1d3c_[8];
     char unknown_1d5c_[0x1d60 - 0x1d5c];
     signed char unknown_1d60_[8];
-    signed char unknown_1d68_;
+    signed char windowStackTop_1d68_;
     char unknown_1d69_[0x1d70 - 0x1d69];
     unsigned char unknown_1d70_;
     char unknown_1d71_;
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 
 extern "C" Struct_ov000_0217df08_8* GetMessageWindow_020421a0();
@@ -284,8 +284,8 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                 InitNoun_020e46c4(&var31);
                 InitNoun_020e46c4(&var32);
                 const char* var34 = ((StringList*)((Struct_0201099c_3*)arg0->unknown_b8_))->GetString(6);
-                char* var35 = var23->unknown_5c_;
-                char* var36 = var23->unknown_60_;
+                char* var35 = var23->pTextBuffer_5c_;
+                char* var36 = var23->pFirstTextBuffer_60_;
                 memset(var35, 0, 0x960);
                 memset(var36, 0, 0x960);
                 int var37 = -1;
@@ -319,8 +319,8 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                             InitEnemyNoun_020e4ce8(&var32, var44, 1);
                             InitEnemyNoun_020e4ce8(&var33, var44, 0);
                             InitPartyMemberNoun_020e4bf4(&var31, var45);
-                            var23->unknown_20_ = &var32;
-                            var23->unknown_10_ = &var31;
+                            var23->pEnemyTargetNoun_20_ = &var32;
+                            var23->pTargetNoun_10_ = &var31;
                             if (var40 != 0) {
                                 AppendText_02042058(var36, var34);
                             }
@@ -329,8 +329,8 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                             GetStringFromNAT((char*)(var35), (void*)(var25), var26, var41);
                             AppendText_02042058(var36, var35);
                             memset(var35, 0, 0x960);
-                            var23->unknown_30_ = var27;
-                            var23->unknown_31_ = var28;
+                            var23->battleMemberCount_30_ = var27;
+                            var23->livingMemberCount_31_ = var28;
                             func_02046608(var23, 0xc, var36, var35, 0xe3, 0, 1);
                             memset(var36, 0, 0x960);
                             sprintf(var36, var35);
@@ -351,37 +351,37 @@ extern "C" ARM void func_ov000_0217df08(Struct_ov000_0217df08_9* arg0, int arg1,
                     __clear(var47, 0x80);
                     char var48[0x80];
                     __clear(var48, 0x80);
-                    func_ov000_0217aa08(var32.unknown_0_, var47);
-                    func_ov000_0217aa08(var32.unknown_4_, var48);
-                    var32.unknown_0_ = var47;
-                    var32.unknown_4_ = var48;
+                    func_ov000_0217aa08(var32.pSingularText_0_, var47);
+                    func_ov000_0217aa08(var32.pPluralText_4_, var48);
+                    var32.pSingularText_0_ = var47;
+                    var32.pPluralText_4_ = var48;
                     CopyNoun_020e4f18(&var33, &var32, 2);
-                    var32.unknown_8_ &= ~0x80000000;
-                    var23->unknown_20_ = &var32;
+                    var32.grammar_8_ &= ~0x80000000;
+                    var23->pEnemyTargetNoun_20_ = &var32;
                     GetStringFromNAT((char*)(var36), (void*)(var25), var26, var46);
-                    var23->unknown_30_ = var27;
-                    var23->unknown_31_ = var28;
+                    var23->battleMemberCount_30_ = var27;
+                    var23->livingMemberCount_31_ = var28;
                     func_02046608(var23, 0xc, var36, var35, 0xe3, 0, 1);
                 }
-                var23->unknown_30_ = var27;
-                var23->unknown_31_ = var28;
+                var23->battleMemberCount_30_ = var27;
+                var23->livingMemberCount_31_ = var28;
                 StartMessage_0204500c(var23, var35, 0, 0xe3);
-                var23->unknown_998_ = 1;
-                var23->unknown_30_ = -1;
+                var23->isOpen_998_ = 1;
+                var23->battleMemberCount_30_ = -1;
             }
             var24->RemoveTask(arg0->unknown_90c_);
             arg0->unknown_90c_ = -1;
             arg0->unknown_1d70_++;
         }
     } else if (arg0->unknown_1d70_ == 2) {
-        if (var23->unknown_998_ == 0 || g_keyManager.TestKeysPressed(0x800) != 0) {
+        if (var23->isOpen_998_ == 0 || g_keyManager.TestKeysPressed(0x800) != 0) {
             CloseMessageWindow_02043124(var23);
             ResetMessageWindow_02043204((char*)var23);
             arg0->unknown_1d70_ = 0;
-            arg0->unknown_1d60_[arg0->unknown_1d68_] = 0;
-            arg0->unknown_1d68_ = arg0->unknown_1d68_ - 1;
+            arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0;
+            arg0->windowStackTop_1d68_ = arg0->windowStackTop_1d68_ - 1;
             ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg1, arg2);
-            arg0->unknown_1d72_ |= 0x100;
+            arg0->flags_1d72_ |= 0x100;
             RebuildBattleMenuWindowText_ov000_02176e3c(arg0, 0, 1, arg1, arg2, 0);
         }
     }

@@ -20,7 +20,7 @@ struct Struct_0200ea08 {
 };
 
 struct Struct_0200ea08_3 {
-    char* unknown_0_;
+    char* pFunctionStart_0_;
     char* unknown_4_;
     char* unknown_8_;
     void* unknown_c_;
@@ -53,5 +53,5 @@ extern "C" ARM void func_0200ea08(Struct_0200ea08* arg0, Struct_0200ea08_3* arg1
     var0->unknown_8_ = arg0->pDestructor_8_;
     var0->unknown_14_ = arg3;
 
-    func_0200f2ec(arg0, arg1, arg1->unknown_0_ + arg2->unknown_4_);
+    func_0200f2ec(arg0, arg1, arg1->pFunctionStart_0_ + arg2->unknown_4_);
 }

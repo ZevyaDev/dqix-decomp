@@ -19,15 +19,15 @@ struct Struct_ov000_021784d4 {
 
 struct Struct_ov000_021784d4_2 {
     char unknown_0_[0x79];
-    unsigned char unknown_79_;
+    unsigned char lineUpMemberCount_79_;
     char unknown_7a_[0x10e];
-    struct Struct_ov000_021784d4 unknown_188_;
+    struct Struct_ov000_021784d4 windowManager_188_;
 };
 
 struct Struct_ov000_021784d4_3 {
     char unknown_0_[0x44];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
 };
 
 struct Struct_ov000_02178074_4 {
@@ -54,12 +54,12 @@ extern "C" ARM void func_ov000_021784d4(struct Struct_ov000_021784d4_2* arg0, st
     if (arg1 == 0) {
         return;
     }
-    int var0 = arg1->unknown_44_;
-    int var1 = arg1->unknown_48_;
+    int var0 = arg1->x_44_;
+    int var1 = arg1->y_48_;
     GetParty_02010828(GameState::GetInstance());
-    unsigned char var2 = arg0->unknown_79_;
+    unsigned char var2 = arg0->lineUpMemberCount_79_;
     ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
-    struct Struct_ov000_021784d4* var3 = &arg0->unknown_188_;
+    struct Struct_ov000_021784d4* var3 = &arg0->windowManager_188_;
 #if defined(jpn)
     var3->nextWidth_a0_ = 0xa;
 #else
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov000_021784d4(struct Struct_ov000_021784d4_2* arg0, st
 #endif
     BuildBattleLineUpMenuText_ov000_02178648(arg0, var4);
 #if defined(jpn)
-    OpenTextWindow_0205d304(&arg0->unknown_188_, var4, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(&arg0->windowManager_188_, var4, 0, 1, 0, 1, 0);
 #else
     OpenTextWindow_0205d304(var3, var4, 0, 1, 0, 1, 0, 0);
 #endif
