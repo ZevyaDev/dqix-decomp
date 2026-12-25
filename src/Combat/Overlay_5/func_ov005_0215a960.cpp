@@ -10,7 +10,7 @@ struct Struct_ov005_02153954 {
     unsigned short digitGlyphs_3e0c_[20][3];
 };
 
-extern "C" char data_ov005_0215ce05[];
+extern "C" char gDecimalFormat_ov005_0215ce05[];
 
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int GetMessageWindow_020421a0();
@@ -45,7 +45,7 @@ extern "C" ARM void BuildEquipMenuDigitGlyphs_ov005_0215a960(Struct_ov005_021539
 #else
         int digit = i % 10;
         char digitText[2];
-        sprintf(digitText, data_ov005_0215ce05, digit);
+        sprintf(digitText, gDecimalFormat_ov005_0215ce05, digit);
         ConvertTextToMessageGlyphs_02045d14(messageWindow, digitText, equipMenuUI->digitGlyphs_3e0c_[i], 0);
 #endif
         if (digit == 9) {

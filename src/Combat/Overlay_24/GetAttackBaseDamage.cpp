@@ -55,11 +55,8 @@ struct Struct_ov024_021e7bc0_8 {
     Struct_ov024_021e7bc0_7* unknown_150_;
 };
 
-#if defined(jpn)
-#define data_ov024_021fe8b6 data_ov024_021ff082
-#endif
 extern "C" {
-extern const Struct_ov024_021e7bc0_6 data_ov024_021fe8b6;
+extern const Struct_ov024_021e7bc0_6 gInitialActionStatRangeTable_ov024_021fe8b6;
 }
 
 static inline unsigned short inline_ov024_021e7bc0(GameObject* arg0) {
@@ -109,7 +106,7 @@ ARM int GetAttackBaseDamage(int* param_1, int attackerId, int defenderId, int* p
                     var9 = var8;
                     var10 = 1;
                 }
-                Struct_ov024_021e7bc0_6 var11 = data_ov024_021fe8b6;
+                Struct_ov024_021e7bc0_6 var11 = gInitialActionStatRangeTable_ov024_021fe8b6;
                 var11.unknown_0_[0].unknown_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
                 var11.unknown_0_[1].unknown_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);
                 var11.unknown_0_[2].unknown_2_ = inline_ov024_021e7bc0_2(var6) + inline_ov024_021e7bc0(var6);

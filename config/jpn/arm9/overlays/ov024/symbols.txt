@@ -597,7 +597,7 @@ data_ov024_021fe822 kind:data(any) addr:0x021fefee
 gInactiveTurnMessageTable_ov024_021fe840 kind:data(any) addr:0x021ff00c
 data_ov024_021fe842 kind:data(any) addr:0x021ff00e
 data_ov024_021fe860 kind:data(any) addr:0x021ff02c
-data_ov024_021ff082 kind:data(any) addr:0x021ff082
+gInitialActionStatRangeTable_ov024_021fe8b6 kind:data(any) addr:0x021ff082
 data_ov024_021fe8f0 kind:data(any) addr:0x021ff0bc
 gInitialHitTargetIndices_ov024_021fe930 kind:data(any) addr:0x021ff0fc
 gDamageRatioChanceBonusTable_ov024_021fe970 kind:data(any) addr:0x021ff13c
@@ -723,7 +723,7 @@ gInitialEnemyCombatantIndices_ov024_021fef6c kind:data(any) addr:0x021ff738
 gInitialEnemyCombatantIndices_ov024_021fef7c kind:data(any) addr:0x021ff748
 data_ov024_021fef8c kind:data(any) addr:0x021ff758
 data_ov024_021fefa0 kind:data(any) addr:0x021ff76c
-data_ov024_021fefb0 kind:data(any) addr:0x021ff77c
+gTacticAIWeaponAttributePairs_ov024_021fefb0 kind:data(any) addr:0x021ff77c
 data_ov024_021fefc2 kind:data(any) addr:0x021ff78e
 gInitialStatBuffWeights_ov024_021fefd6 kind:data(any) addr:0x021ff7a2
 data_ov024_021fefea kind:data(any) addr:0x021ff7b6
@@ -732,11 +732,11 @@ gActionPickModes_ov024_021ff002 kind:data(any) addr:0x021ff7ce
 data_ov024_021ff003 kind:data(any) addr:0x021ff7cf
 data_ov024_021ff004 kind:data(any) addr:0x021ff7d0
 gInitialStatusEffectWeights_ov024_021ff026 kind:data(any) addr:0x021ff7f2
-data_ov024_021ff054 kind:data(any) addr:0x021ff820
-data_ov024_021ff084 kind:data(any) addr:0x021ff850
-data_ov024_021ff0d8 kind:data(any) addr:0x021ff8a4
-data_ov024_021ff12c kind:data(any) addr:0x021ff8f8
-data_ov024_021ff180 kind:data(any) addr:0x021ff94c
+gTacticAITacticMethods_ov024_021ff054 kind:data(any) addr:0x021ff820
+gShowNoMercyTacticOptionTable_ov024_021ff084 kind:data(any) addr:0x021ff850
+gFightWiselyTacticOptionTable_ov024_021ff0d8 kind:data(any) addr:0x021ff8a4
+gMixItUpTacticOptionTable_ov024_021ff12c kind:data(any) addr:0x021ff8f8
+gFocusOnHealingTacticOptionTable_ov024_021ff180 kind:data(any) addr:0x021ff94c
 gActionDamageMethods_ov024_021ff1e0 kind:data(any) addr:0x021ff9c0
 gActionAfterEffectMethods_ov024_021ff3f8 kind:data(any) addr:0x021ffbd8
 gActionStatusEffectMethods_ov024_021ff450 kind:data(any) addr:0x021ffc30
@@ -752,6 +752,6 @@ data_ov024_021ffeac kind:data(any) addr:0x0220068c
 data_ov024_02200140 kind:bss addr:0x02200920
 data_ov024_02200144 kind:bss addr:0x02200924
 gIsActionHandlerTableInitialized_ov024_02200150 kind:bss addr:0x02200930
-data_ov024_02200154 kind:bss addr:0x02200934
+gArePanelUsableAbilitiesUpdated_ov024_02200154 kind:bss addr:0x02200934
 data_ov024_021ff280 kind:data(any) addr:0x021ffa60 ambiguous
 data_ov024_021ff6b8 kind:data(any) addr:0x021ffe98 ambiguous

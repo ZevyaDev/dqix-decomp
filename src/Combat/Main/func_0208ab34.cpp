@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #if defined(jpn)
 #define data_020e8cc6 data_020e8de2
-#define data_020e8cc5 data_020e8de1
 #endif
 #include "GameState/GameState.h"
 
@@ -34,7 +33,7 @@ extern "C" void func_020e3468(WirelessLock_0208ab34_2*, int);
 extern "C" void func_0208ad1c(void*);
 extern "C" void ReleaseWirelessLock_020e3428(void*, int);
 extern unsigned char data_020e8cc6[];
-extern unsigned char data_020e8cc5[];
+extern unsigned char gShortWalkingEffectRunBonuses_020e8cc5[];
 
 // USA: func_0208ab34
 extern "C" ARM void func_0208ab34(Struct_0208ab34_4* arg0, void* arg1) {
@@ -50,7 +49,7 @@ extern "C" ARM void func_0208ab34(Struct_0208ab34_4* arg0, void* arg1) {
              (IsLocalWirelessOn_0202b7d8(var1) && var6 != 1)) &&
             !arg0->inline_0208ab34(var7, arg1)) {
             for (int var8 = 0; var8 < 3; ++var8) {
-                if (arg0->unknown_18_[var7] == data_020e8cc5[var8 * 2])
+                if (arg0->unknown_18_[var7] == gShortWalkingEffectRunBonuses_020e8cc5[var8 * 2])
                     arg0->unknown_7_[var7] += data_020e8cc6[var8 * 2];
             }
             arg0->unknown_18_[var7] = 0;

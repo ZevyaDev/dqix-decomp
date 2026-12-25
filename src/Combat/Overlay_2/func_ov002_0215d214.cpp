@@ -51,7 +51,7 @@ extern "C" void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int index, int number);
 extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3, int arg4, int arg5, unsigned char arg6);
 
-extern "C" unsigned char data_ov002_0216cac4[];
+extern "C" unsigned char gTargetStatusTextXPositions_ov002_0216cac4[];
 extern "C" unsigned char data_ov002_0216cac5[];
 extern "C" char gXYPositionTagPrefix_ov002_0216d280[];
 extern "C" char gDecimalFormat_ov002_0216d285[];
@@ -166,7 +166,7 @@ extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *a
         if (var20 >= 0) {
             int var22 = func_0200fb08((Struct_02000c9c_8 *) GameState::GetInstance());
             for (int var23 = 0; var23 < 5; var23++) {
-                if (var22 == data_ov002_0216cac4[var23 * 7]) {
+                if (var22 == gTargetStatusTextXPositions_ov002_0216cac4[var23 * 7]) {
                     var19 = (data_ov002_0216cac5 + var23 * 7 + var1.gender_b_0_)[var20 * 2];
                     break;
                 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/ProcessorContext.h"
 
-extern void* data_ov031_0224e588;
+extern void* gDataTransferConnection_ov031_0224e588;
 
 extern "C" void func_ov031_0221038c(int arg0);
 void UnblockContexts(struct BlockedContextList* list);
@@ -13,21 +13,21 @@ extern "C" ARM void func_ov031_02210e20(void) {
     char var0[0x414];
 
     func_ov031_0221038c(0);
-    UnblockContexts((struct BlockedContextList*)((char*)data_ov031_0224e588 + 0x204 + 0x800));
+    UnblockContexts((struct BlockedContextList*)((char*)gDataTransferConnection_ov031_0224e588 + 0x204 + 0x800));
 
-    int var1 = *(volatile int*)((char*)data_ov031_0224e588 + 0x1b8);
-    int var2 = *(volatile int*)data_ov031_0224e588;
+    int var1 = *(volatile int*)((char*)gDataTransferConnection_ov031_0224e588 + 0x1b8);
+    int var2 = *(volatile int*)gDataTransferConnection_ov031_0224e588;
     (void)var1;
     if (var2 != 7) return;
 
 Loop:
-    if (*(int*)((char*)data_ov031_0224e588 + 4) == 2) {
+    if (*(int*)((char*)gDataTransferConnection_ov031_0224e588 + 4) == 2) {
         SetDataTransferConnectionState_ov031_022103dc((void*)5);
         return;
     }
     {
         unsigned int var3 = (unsigned int)func_ov031_022104e4(var0);
-        void (*var4)(int, void*) = *(void(**)(int, void*))((char*)data_ov031_0224e588 + 0xa0c);
+        void (*var4)(int, void*) = *(void(**)(int, void*))((char*)gDataTransferConnection_ov031_0224e588 + 0xa0c);
         if (var4 != NULL) {
             var4(var3, var0);
         }
@@ -36,5 +36,5 @@ Loop:
             return;
         }
     }
-    if (*(int*)data_ov031_0224e588 == 7) goto Loop;
+    if (*(int*)gDataTransferConnection_ov031_0224e588 == 7) goto Loop;
 }

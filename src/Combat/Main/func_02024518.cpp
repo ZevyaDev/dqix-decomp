@@ -12,9 +12,7 @@
 
 #if defined(jpn)
 enum { Enum_02024518_2496 = 0x914, Enum_02024518_12 = 0x4c };
-#define data_020e7074 data_020e7940
 #define data_020e7076 data_020e7942
-#define data_020e7056 data_020e7922
 #define data_020e7057 data_020e7923
 #else
 enum { Enum_02024518_2496 = 0x9c0, Enum_02024518_12 = 12 };
@@ -60,9 +58,9 @@ struct BGImage_02020fc4_3;
 struct Struct_0202441c;
 struct Struct_02024d48;
 
-extern short data_020e7074[][2];
+extern short gMinimapAheadFacingRanges_020e7074[][2];
 extern short data_020e7076[][2];
-extern signed char data_020e7056[][2];
+extern signed char gMinimapAheadCellOffsets_020e7056[][2];
 extern signed char data_020e7057[][2];
 
 extern "C" void *GetBGVRAMManager_0203b628();
@@ -144,8 +142,8 @@ extern "C" ARM void DrawScrollingMinimap_02024518(Struct_02024518_4 *subScreenDi
                 leaderX        = leaderPosition.x;
                 leaderZ        = leaderPosition.z;
                 for (int i = 0; i < 7 && !isAheadCellFound; i++) {
-                    if (data_020e7074[i][0] >= facingDegrees && facingDegrees > data_020e7076[i][0]) {
-                        aheadCellColumn = (int) (((float) leaderX / 4096.0f + (float) data_020e7056[i][0]) / 8.0f);
+                    if (gMinimapAheadFacingRanges_020e7074[i][0] >= facingDegrees && facingDegrees > data_020e7076[i][0]) {
+                        aheadCellColumn = (int) (((float) leaderX / 4096.0f + (float) gMinimapAheadCellOffsets_020e7056[i][0]) / 8.0f);
                         aheadCellRow = (int) (((float) leaderZ / 4096.0f + (float) data_020e7057[i][0]) / 8.0f);
                         isAheadCellFound = 1;
                     }

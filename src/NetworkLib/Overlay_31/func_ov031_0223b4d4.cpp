@@ -10,9 +10,9 @@ struct Struct_ov031_0223b4d4 {
     NitroHandle unknown_88_;
     unsigned short unknown_e4_;
 };
-extern "C" Struct_ov031_0223b4d4* data_ov031_02290d24;
+extern "C" Struct_ov031_0223b4d4* gUtilityArchive_ov031_02290d24;
 namespace DuplicatePool {
-    extern "C" Struct_ov031_0223b4d4* data_ov031_02290d24;
+    extern "C" Struct_ov031_0223b4d4* gUtilityArchive_ov031_02290d24;
 }
 extern char data_ov031_0224c564[];
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
@@ -20,12 +20,12 @@ extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 // USA: func_ov031_0223b4d4
 extern "C" ARM void func_ov031_0223b4d4(void) {
     SetROMFilesystemRoot(data_ov031_0224c564);
-    NitroHandle_ReleaseFileTables(&data_ov031_02290d24->unknown_88_);
-    NitroHandle_Destroy(&data_ov031_02290d24->unknown_88_);
-    NitroHandle_RemoveFromHandleList(&data_ov031_02290d24->unknown_88_);
-    ReleaseLockOwnerID(data_ov031_02290d24->unknown_e4_);
-    data_ov031_02290d24->unknown_e4_ = 0;
-    FreeAndClearPointer_ov031_0223cf70(&data_ov031_02290d24->unknown_0_);
-    data_ov031_02290d24->unknown_0_ = NULL;
-    FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::data_ov031_02290d24);
+    NitroHandle_ReleaseFileTables(&gUtilityArchive_ov031_02290d24->unknown_88_);
+    NitroHandle_Destroy(&gUtilityArchive_ov031_02290d24->unknown_88_);
+    NitroHandle_RemoveFromHandleList(&gUtilityArchive_ov031_02290d24->unknown_88_);
+    ReleaseLockOwnerID(gUtilityArchive_ov031_02290d24->unknown_e4_);
+    gUtilityArchive_ov031_02290d24->unknown_e4_ = 0;
+    FreeAndClearPointer_ov031_0223cf70(&gUtilityArchive_ov031_02290d24->unknown_0_);
+    gUtilityArchive_ov031_02290d24->unknown_0_ = NULL;
+    FreeAndClearPointer_ov031_0223cf70((void**)&DuplicatePool::gUtilityArchive_ov031_02290d24);
 }

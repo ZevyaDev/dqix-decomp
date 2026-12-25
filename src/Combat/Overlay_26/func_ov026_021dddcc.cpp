@@ -1,9 +1,5 @@
 #if defined(jpn)
-#define data_ov026_021de7fa data_ov026_021ded16
 #define data_ov026_021de802 data_ov026_021ded1e
-#define data_ov026_021de812 data_ov026_021ded2e
-#define data_ov026_021de822 data_ov026_021ded3e
-#define data_ov026_021def00 data_ov026_021df660
 #define func_ov000_02171ffc func_ov000_02173834
 #endif
 #include <globaldefs.h>
@@ -116,11 +112,11 @@ double ComputeSine_02009424(double angle);
 void __clear(void* arg0, int arg1);
 }
 
-extern Struct_ov026_021de6cc data_ov026_021de7fa;
+extern Struct_ov026_021de6cc gInitialPartyCombatantIndices_ov026_021de7fa;
 extern Struct_ov026_021de802 data_ov026_021de802;
-extern Struct_ov026_021de802 data_ov026_021de812;
-extern Struct_ov026_021de802 data_ov026_021de822;
-extern Struct_ov026_021def00 data_ov026_021def00;
+extern Struct_ov026_021de802 gInitialGroupEnemyCombatantIndices_ov026_021de812;
+extern Struct_ov026_021de802 gInitialCursorTargetCombatantIndices_ov026_021de822;
+extern Struct_ov026_021def00 gEnemyTargetCursorBob_ov026_021def00;
 
 #define IN_RANGE(x) (((x) >= 0 && (x) <= 3) ? 1 : 0)
 
@@ -178,7 +174,7 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
         }
     }
 
-    partyIndices = data_ov026_021de7fa;
+    partyIndices = gInitialPartyCombatantIndices_ov026_021de7fa;
     partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, partyIndices.combatantIndices_0_, 4, 0);
     enemyIndices = data_ov026_021de802;
     enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(battle, enemyIndices.combatantIndices_0_, 8, 1);
@@ -220,7 +216,7 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
             break;
         case 4: {
             Struct_ov026_021de802 groupEnemyIndices;
-            groupEnemyIndices = data_ov026_021de812;
+            groupEnemyIndices = gInitialGroupEnemyCombatantIndices_ov026_021de812;
             targetCounts[i] = CollectEnemyGroupCombatantIndices_ov000_02153e78(battle, groupEnemyIndices.combatantIndices_0_, 8, targetGroupIndex, 1);
             if (memberIndex != battleScene->selectedMemberIndex_38dc_) {
                 int j;
@@ -250,16 +246,16 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
         cursorOffsets[enemySlot] = otherCursorCounts[enemySlot] * -5;
     }
 
-    data_ov026_021def00.bobAngle_4_ += 0.1f;
-    if (6.28f < data_ov026_021def00.bobAngle_4_) {
-        data_ov026_021def00.bobAngle_4_ -= 6.28f;
+    gEnemyTargetCursorBob_ov026_021def00.bobAngle_4_ += 0.1f;
+    if (6.28f < gEnemyTargetCursorBob_ov026_021def00.bobAngle_4_) {
+        gEnemyTargetCursorBob_ov026_021def00.bobAngle_4_ -= 6.28f;
     }
     {
-        float bobAngle = data_ov026_021def00.bobAngle_4_;
+        float bobAngle = gEnemyTargetCursorBob_ov026_021def00.bobAngle_4_;
         if (6.28f < bobAngle) {
             bobAngle -= 6.28f;
         }
-        data_ov026_021def00.bobSine_0_ = ComputeSine_02009424((double)(bobAngle));
+        gEnemyTargetCursorBob_ov026_021def00.bobSine_0_ = ComputeSine_02009424((double)(bobAngle));
     }
 
     for (k = 0; k < partyCount; k++) {
@@ -288,7 +284,7 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
         cursorTargetIndex = GetEnemyTargetCombatantIndex_ov000_021761ec(battleScene->unknown_3760_, cursorTargetIndex);
         targetScope = func_ov000_02171ffc(cursorPanel);
         Struct_ov026_021de802 targetIndices;
-        targetIndices = data_ov026_021de822;
+        targetIndices = gInitialCursorTargetCombatantIndices_ov026_021de822;
         targetCount = 0;
         switch (targetScope) {
         case 3:
@@ -325,8 +321,8 @@ extern "C" ARM void DrawEnemyTargetCursors_ov026_021dddcc(BattleScene_ov000_0216
                 bobDirection.coordinates_0_[0] = 1;
                 bobDirection.coordinates_0_[2] = 0;
                 Vector3fix_Normalize((const Vector3i*)(&bobDirection), (Vector3i*)(&bobOffset));
-                bobOffset.coordinates_0_[0] = (float)bobOffset.coordinates_0_[0] * (0.2f * data_ov026_021def00.bobSine_0_);
-                bobOffset.coordinates_0_[1] = (float)bobOffset.coordinates_0_[1] * (0.2f * data_ov026_021def00.bobSine_0_);
+                bobOffset.coordinates_0_[0] = (float)bobOffset.coordinates_0_[0] * (0.2f * gEnemyTargetCursorBob_ov026_021def00.bobSine_0_);
+                bobOffset.coordinates_0_[1] = (float)bobOffset.coordinates_0_[1] * (0.2f * gEnemyTargetCursorBob_ov026_021def00.bobSine_0_);
                 camera = func_020100bc(gameState);
                 cursorPosition = enemy->unknown_44_;
                 cursorPosition.coordinates_0_[1] += _ZNK8Object3D9GetHeightEv(enemy);

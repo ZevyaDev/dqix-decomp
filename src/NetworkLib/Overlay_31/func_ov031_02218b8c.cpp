@@ -4,14 +4,14 @@
 
 struct Struct_ov031_02218b8c { char* unknown_0_; char* unknown_4_; };
 struct Struct_ov031_02218b8c_2 { Struct_ov031_02218b8c* pEntries_0_; int entryCapacity_4_; int entryCount_8_; };
-extern char data_ov031_02249df8[];
-extern char data_ov031_02249fb8[];
+extern char gHTTPHeaderEndSeparator_ov031_02249df8[];
+extern char gHTTPStatusCodeSeparator_ov031_02249fb8[];
 extern char gHTTPResultKey_ov031_02249fbc[];
 extern char gHTTPOKStatusCode_ov031_02249fc8[];
-extern char data_ov031_02249e28[];
-extern char data_ov031_02249fcc[];
-extern char data_ov031_02249fd0[];
-extern char data_ov031_02249fd4[];
+extern char gHTTPLineBreak_ov031_02249e28[];
+extern char gHTTPHeaderValueSeparator_ov031_02249fcc[];
+extern char gResponseKeyValueSeparator_ov031_02249fd0[];
+extern char gResponseFieldSeparator_ov031_02249fd4[];
 extern "C" int func_ov031_02218a38(void* arg0, Struct_ov031_02218b8c_2* arg1, const char* arg2, const char* arg3);
 
 // USA: func_ov031_02218b8c
@@ -39,10 +39,10 @@ extern "C" ARM int func_ov031_02218b8c(void* arg0, int arg1) {
     var0.entryCount_8_ = 0;
     VectorizedMemset(var0.pEntries_0_, 0, 0x100);
     var1 = *(char**)((char*)arg0 + 0x1000 + 0xa08);
-    var2 = strstr(var1, data_ov031_02249df8);
+    var2 = strstr(var1, gHTTPHeaderEndSeparator_ov031_02249df8);
     if (var2 == NULL) return 0;
     var3 = var2 + 4 + strlen(var2 + 4);
-    var4 = strstr(var1, data_ov031_02249fb8);
+    var4 = strstr(var1, gHTTPStatusCodeSeparator_ov031_02249fb8);
     if (var4 == NULL) return 0;
     var5 = var4[4];
     var4[4] = 0;
@@ -52,16 +52,16 @@ extern "C" ARM int func_ov031_02218b8c(void* arg0, int arg1) {
     }
     var4[4] = var5;
     if (arg1 == 1 || strncmp(var4 + 1, gHTTPOKStatusCode_ov031_02249fc8, 3) != 0) return 1;
-    var9 = strstr(var4 + 5, data_ov031_02249e28);
+    var9 = strstr(var4 + 5, gHTTPLineBreak_ov031_02249e28);
     if (var9 == NULL) return 0;
     var9 += 2;
     while (var9[0] != '\r' && var9[1] != '\n') {
-        var15 = strstr(var9, data_ov031_02249fcc);
+        var15 = strstr(var9, gHTTPHeaderValueSeparator_ov031_02249fcc);
         if (var15 == NULL) break;
         var6 = *var15;
         var10 = var15 + 2;
         *var15 = 0;
-        var16 = strstr(var10, data_ov031_02249e28);
+        var16 = strstr(var10, gHTTPLineBreak_ov031_02249e28);
         if (var16 == NULL) {
             *var15 = var6;
             break;
@@ -80,13 +80,13 @@ extern "C" ARM int func_ov031_02218b8c(void* arg0, int arg1) {
     }
     var12 = var2 + 4;
     if (var12 < var3) do {
-        var7 = strstr(var12, data_ov031_02249fd0);
+        var7 = strstr(var12, gResponseKeyValueSeparator_ov031_02249fd0);
         if (var7 == NULL) break;
         var13 = *var7;
         var11 = var7 + 1;
         *var7 = 0;
-        var14 = strstr(var11, data_ov031_02249fd4);
-        if (var14 == NULL) var14 = strstr(var11, data_ov031_02249e28);
+        var14 = strstr(var11, gResponseFieldSeparator_ov031_02249fd4);
+        if (var14 == NULL) var14 = strstr(var11, gHTTPLineBreak_ov031_02249e28);
         if (var14 != NULL) {
             var8 = *var14;
             *var14 = 0;

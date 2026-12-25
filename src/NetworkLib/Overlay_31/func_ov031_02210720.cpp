@@ -10,14 +10,14 @@ struct Struct_ov031_02210720 {
 	int unknown_4_;
 };
 
-extern Struct_ov031_02210720* data_ov031_0224e588;
+extern Struct_ov031_02210720* gDataTransferConnection_ov031_0224e588;
 
 // USA: func_ov031_02210720
 extern "C" ARM void func_ov031_02210720(void) {
 	if (func_ov031_02211848()) {
 		func_ov031_0221038c(2);
 	}
-	switch (data_ov031_0224e588->unknown_4_) {
+	switch (gDataTransferConnection_ov031_0224e588->unknown_4_) {
 	case 1:
 		SetDataTransferConnectionState_ov031_022103dc((void*)2);
 		break;

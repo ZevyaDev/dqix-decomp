@@ -34,7 +34,7 @@ extern "C" void PlayEffect_02057fb4(void*, int, void*);
 extern "C" void* GetEffectSlotByObjectIndex_02058658(void*, int);
 extern "C" void func_0205a180(Struct_0205a180*);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
-extern char gStringFormat_020f2884[], data_020f2887[], gSoundEffectManager_02108760[];
+extern char gStringFormat_020f2884[], gVehicleEffectAnimationName_020f2887[], gSoundEffectManager_02108760[];
 
 // USA: func_020da31c
 extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
@@ -52,7 +52,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
             int var4 = arg0->unknown_8_;
             var3.parentObjectIndex_14_ = var4;
             var3.animationFlags_10_ = 0;
-            sprintf(var3.unknown_0_, gStringFormat_020f2884, data_020f2887);
+            sprintf(var3.unknown_0_, gStringFormat_020f2884, gVehicleEffectAnimationName_020f2887);
             var3.unknown_2c_.x = 0;
             var3.unknown_2c_.y = 0;
             var3.unknown_2c_.z = 0;
@@ -73,7 +73,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
         var7.unknown_44_.x = 200;
         var7.unknown_44_.y = 200;
         var7.unknown_44_.z = 200;
-        sprintf(var7.unknown_0_, gStringFormat_020f2884, data_020f2887);
+        sprintf(var7.unknown_0_, gStringFormat_020f2884, gVehicleEffectAnimationName_020f2887);
         var7.unknown_11_ |= 0x40;
         PlayEffect_02057fb4(var0, 0x15, &var7);
         break;
@@ -88,7 +88,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
             int var10 = arg0->unknown_8_;
             var9.parentObjectIndex_14_ = var10;
             var9.animationFlags_10_ = 0;
-            sprintf(var9.unknown_0_, gStringFormat_020f2884, data_020f2887);
+            sprintf(var9.unknown_0_, gStringFormat_020f2884, gVehicleEffectAnimationName_020f2887);
             var9.unknown_2c_.x = 0;
             var9.unknown_2c_.y = 0;
             var9.unknown_2c_.z = 0;
@@ -106,7 +106,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
         var11.unknown_44_.x = 225;
         var11.unknown_44_.y = 225;
         var11.unknown_44_.z = 225;
-        sprintf(var11.unknown_0_, gStringFormat_020f2884, data_020f2887);
+        sprintf(var11.unknown_0_, gStringFormat_020f2884, gVehicleEffectAnimationName_020f2887);
         PlayEffect_02057fb4(var0, 0x15, &var11);
         break;
     }
@@ -144,7 +144,7 @@ extern "C" ARM void func_020da31c(Struct_020da31c_3* arg0) {
                 var13.unknown_44_.x = 0x199;
                 var13.unknown_44_.y = 0x199;
                 var13.unknown_44_.z = 0x199;
-                sprintf(var13.unknown_0_, gStringFormat_020f2884, data_020f2887);
+                sprintf(var13.unknown_0_, gStringFormat_020f2884, gVehicleEffectAnimationName_020f2887);
                 var13.unknown_11_ |= 0xb8;
                 PlayEffect_02057fb4(var0, 0x16, &var13);
                 arg0->unknown_11_ = 1;

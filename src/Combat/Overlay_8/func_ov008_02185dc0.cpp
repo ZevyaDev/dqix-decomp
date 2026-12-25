@@ -3,7 +3,6 @@
 #define REGION_LAYOUT(j,u) j
 #define REGION_FLAG(obj,flag) ((obj)->flags_b18_ & (flag))
 #define REGION_MESSAGE(obj,shown) (!((obj)->flags_b18_ & 0x200))
-#define data_ov008_0218b400 data_ov008_0218c080
 #else
 #define REGION_LAYOUT(j,u) u
 #define REGION_FLAG(obj,flag) ((obj)->inline_ov008_02185a70(flag))
@@ -133,7 +132,7 @@ struct Struct_0201099c_3;
 struct MenuCursor_0205bb84;
 struct SoundEffectManager_02108760;
 
-extern char data_ov008_0218b400[] __attribute__((aligned(4)));
+extern char gCommentFileTablePath_ov008_0218b400[] __attribute__((aligned(4)));
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
@@ -221,7 +220,7 @@ extern "C" ARM void UpdateBattleRecordsMenu_ov008_02185dc0(Struct_ov008_021842a0
                     char* commentText = commentFilePath + 0x80;
                     Struct_ov008_02185dc0 stringList;
                     ResetStringList_020727d8((StringList_020727d8*)&stringList);
-                    LoadStringByIdFromFile_020727f8(&stringList, data_ov008_0218b400, battleRecords->commentFileId_b16_, commentFilePath, 0);
+                    LoadStringByIdFromFile_020727f8(&stringList, gCommentFileTablePath_ov008_0218b400, battleRecords->commentFileId_b16_, commentFilePath, 0);
                     Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
                     ResetStringList_020727d8((StringList_020727d8*)&stringList);
                     int gender = protagonist->unknown_150_->gender_49c_0_;
@@ -233,7 +232,7 @@ extern "C" ARM void UpdateBattleRecordsMenu_ov008_02185dc0(Struct_ov008_021842a0
                     BackgroundLoader::AddLockGlobal();
                     Struct_ov008_02185dc0 stringList;
                     unsigned int scriptSize;
-                    void* scriptData = LoadFileIntoMemory(data_ov008_0218b400, g_fileScratchSpace, &scriptSize);
+                    void* scriptData = LoadFileIntoMemory(gCommentFileTablePath_ov008_0218b400, g_fileScratchSpace, &scriptSize);
                     if (scriptData != NULL)
                     {
                         ResetStringList_020727d8((StringList_020727d8*)&stringList);

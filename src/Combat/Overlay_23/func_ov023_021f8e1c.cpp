@@ -115,7 +115,7 @@ extern "C" int GetTouchedPageStep_ov023_021f9da8(void* grid, void* menu, int tou
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern unsigned int gMenuDirectionRepeatTimer_ov023_021fff24;
-extern const unsigned short data_ov023_021fd922[];
+extern const unsigned short gMenuGridShortcutKeys_ov023_021fd922[];
 
 static inline int inline_ov023_021f8e1c_41() { return ReadBrightnessRegister_020c39c8((volatile unsigned short*)0x400006c); }
 static inline int inline_ov023_021f8e1c_42() { return ReadBrightnessRegister_020c39c8((volatile unsigned short*)0x400106c); }
@@ -156,7 +156,7 @@ extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid,
 
     if (!isScreenFaded) {
         for (int i = 0; i < 5; i++) {
-            if (g_keyManager.TestKeysPressed(data_ov023_021fd922[i])) {
+            if (g_keyManager.TestKeysPressed(gMenuGridShortcutKeys_ov023_021fd922[i])) {
                 int hasAction = 0;
                 if (keyScriptEntryIds[i] != 0) {
                     QueueMenuScriptEntry_ov011_021848a0(menu, keyScriptEntryIds[i]);

@@ -36,10 +36,7 @@ struct Struct_ov023_021f454c_7 {
 
 extern "C" struct Struct_ov023_021f454c_7* FindMonsterBattleData_02070fd0(struct Struct_02070b6c_3* table, int monsterId);
 
-#if defined(jpn)
-#define data_ov023_021fd888 data_ov023_021fcb3c
-#endif
-extern int data_ov023_021fd888[];
+extern int gMonsterDropRates_ov023_021fd888[];
 
 struct Struct_ov023_021f454c {
 #if defined(jpn)
@@ -239,7 +236,7 @@ extern "C" ARM void RollBattleDrops_ov023_021f454c(struct Struct_ov023_021f454c_
             if (IsSpecial(battleScene->pBattleSetup_2a0_) && mapBossMonsterId == monsterId) continue;
 
             secondDropRateIndex = monsterBattleData->dropRateIndex_3_;
-            int secondDropRate = data_ov023_021fd888[secondDropRateIndex];
+            int secondDropRate = gMonsterDropRates_ov023_021fd888[secondDropRateIndex];
             if (secondDropRate > 0) {
                 if (i > 0) {
                     int scaledSecondDropRate = secondDropRate * 100 / dropChancePercent;
@@ -262,7 +259,7 @@ extern "C" ARM void RollBattleDrops_ov023_021f454c(struct Struct_ov023_021f454c_
             }
 
             firstDropRateIndex = monsterBattleData->dropRateIndex_2_;
-            int firstDropRate = data_ov023_021fd888[firstDropRateIndex];
+            int firstDropRate = gMonsterDropRates_ov023_021fd888[firstDropRateIndex];
             if (firstDropRate <= 0) continue;
             if (i > 0) {
                 int scaledFirstDropRate = firstDropRate * 100 / dropChancePercent;

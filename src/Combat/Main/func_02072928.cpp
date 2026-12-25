@@ -22,7 +22,7 @@ struct Struct_02013fb4;
 
 struct Struct_0201f040_3;
 
-extern int data_020f0cc8;
+extern int gStringListScriptOpcodes_020f0cc8;
 
 struct Struct_02108db0_4 {
     unsigned char skippedStringCount_0_;
@@ -46,7 +46,7 @@ extern "C" ARM void LoadStringById_02072928(void* stringList, struct Struct_0201
 
     struct Struct_0201f040 script;
     ((Script*)&script)->Initialize();
-    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f0cc8);
+    ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gStringListScriptOpcodes_020f0cc8);
     ((Script*)((struct Struct_0201f040_2*)&script))->Load(scriptData, scriptSize);
     ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
 }

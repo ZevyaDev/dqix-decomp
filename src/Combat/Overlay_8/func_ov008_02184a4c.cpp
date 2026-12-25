@@ -2,11 +2,6 @@
 #include "Resource/FontBankLoader.h"
 #if defined(jpn)
 #define REGION_VALUE(j,u) j
-#define data_ov008_0218b400 data_ov008_0218c080
-#define data_ov008_0218b328 data_ov008_0218bf60
-#define data_ov008_0218b334 data_ov008_0218bf6c
-#define data_ov008_0218b31c data_ov008_0218bf78
-#define data_ov008_0218b48f data_ov008_0218c0f0
 #define func_ov008_02188d74 func_ov008_02189a9c
 #define func_ov008_0218712c func_ov008_02188008
 #else
@@ -47,20 +42,20 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void* __clear(void* arg0, int arg1);
 
 extern const char gClearAccoladeScriptPath_ov008_0218b3e4[];
-extern const char data_ov008_0218b400[];
+extern const char gCommentFileTablePath_ov008_0218b400[];
 extern const char gFallbackAccoladeScriptPath_ov008_0218b41d[];
 extern const char gBattleRecordsStringPath_ov008_0218b43c[];
 extern const char gBattleRecordsStringFileName_ov008_0218b455[];
 extern const char gStringFormat_ov008_0218b3e0[];
 extern const char gProfileTitlePathFormat_ov008_0218b465[];
 extern const char gProfileTitleFileNameFormat_ov008_0218b47c[];
-extern const char data_ov008_0218b48f[];
+extern const char gEmptyString_ov008_0218b48f[];
 extern int gMusicManager_02109bf4;
 
 struct Struct_ov008_0218b31c { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern const Struct_ov008_0218b31c data_ov008_0218b328;
-extern const Struct_ov008_0218b31c data_ov008_0218b334;
-extern const Struct_ov008_0218b31c data_ov008_0218b31c;
+extern const Struct_ov008_0218b31c gBattleRecordsModelScale_ov008_0218b328;
+extern const Struct_ov008_0218b31c gBattleRecordsModelPosition_ov008_0218b334;
+extern const Struct_ov008_0218b31c gBattleRecordsModelRotation_ov008_0218b31c;
 
 extern "C" int func_020d2ff0(const char* arg0);
 
@@ -331,7 +326,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 __clear(filename, 0x80);
                 Struct_ov008_02184a4c stringList;
                 ResetStringList_020727d8((StringList_020727d8*)&stringList);
-                LoadStringByIdFromFile_020727f8(&stringList, data_ov008_0218b400, 1000, filename, REGION_VALUE(1, 2));
+                LoadStringByIdFromFile_020727f8(&stringList, gCommentFileTablePath_ov008_0218b400, 1000, filename, REGION_VALUE(1, 2));
                 battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(filename, NULL);
                 battleRecords->flags_b18_ |= 0x400;
             }
@@ -497,11 +492,11 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             loadInfo.fileSize_8_ = modelFileLength;
             loadInfo.isCopiedToAllocator_10_ = 1;
             ((Object3D*)&battleRecords->obj3D_790_)->LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, (int (*)(BCFG::AnimationRecord*))NULL);
-            Struct_ov008_0218b31c scale = data_ov008_0218b328;
+            Struct_ov008_0218b31c scale = gBattleRecordsModelScale_ov008_0218b328;
             ((Object3D*)&battleRecords->obj3D_790_)->SetScale((Vector3i const*)&scale);
-            Struct_ov008_0218b31c position = data_ov008_0218b334;
+            Struct_ov008_0218b31c position = gBattleRecordsModelPosition_ov008_0218b334;
             battleRecords->inline_ov008_02184a4c_9()->inline_ov008_02184a4c_8(&position);
-            Struct_ov008_0218b31c rotation = data_ov008_0218b31c;
+            Struct_ov008_0218b31c rotation = gBattleRecordsModelRotation_ov008_0218b31c;
             *(Vector3i*)&battleRecords->modelRotation_7e0_ = *(Vector3i const*)&rotation;
             ((Object3D*)&battleRecords->obj3D_790_)->MaybeSetBCFGAnimation(0, 0);
         }
@@ -596,8 +591,8 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 memset(battleRecords->pTextBuffer_b8_, 0, REGION_VALUE(0x800, 0x960));
                 Struct_ov008_02184a4c stringList;
                 ResetStringList_020727d8((StringList_020727d8*)&stringList);
-                LoadStringByIdFromFile_020727f8(&stringList, data_ov008_0218b400, (short)commentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
-                if (CompareStrings_020d3018(battleRecords->pTextBuffer_b8_, data_ov008_0218b48f) == 0) {
+                LoadStringByIdFromFile_020727f8(&stringList, gCommentFileTablePath_ov008_0218b400, (short)commentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
+                if (CompareStrings_020d3018(battleRecords->pTextBuffer_b8_, gEmptyString_ov008_0218b48f) == 0) {
                     battleRecords->step_b11_ = 0xff;
                 } else {
                     battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(battleRecords->pTextBuffer_b8_, NULL);
@@ -652,7 +647,7 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
             memset(battleRecords->pTextBuffer_b8_, 0, REGION_VALUE(0x800, 0x960));
             Struct_ov008_02184a4c stringList;
             ResetStringList_020727d8((StringList_020727d8*)&stringList);
-            LoadStringByIdFromFile_020727f8(&stringList, data_ov008_0218b400, fallbackCommentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
+            LoadStringByIdFromFile_020727f8(&stringList, gCommentFileTablePath_ov008_0218b400, fallbackCommentFileId, battleRecords->pTextBuffer_b8_, REGION_VALUE(1, 2));
             battleRecords->loadTaskId_b20_ = backgroundLoader->QueueLoadFile(battleRecords->pTextBuffer_b8_, NULL);
             battleRecords->step_b11_ = 10;
             battleRecords->flags_b18_ |= 0x100;

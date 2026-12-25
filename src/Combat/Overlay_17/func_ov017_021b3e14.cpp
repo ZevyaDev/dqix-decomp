@@ -61,14 +61,9 @@ extern "C" unsigned short GetItemGraphicNumber_020de234(struct ItemData_02015ef4
 struct Struct_ov017_021d6b34 {
     int partIndices_0_[8];
 };
-#if defined(jpn)
-#define data_ov017_021d6b34 data_ov017_021d6f2c
-#define data_ov017_021d7add data_ov017_021d821f
-#define data_ov017_021d7ae3 data_ov017_021d8225
-#endif
-extern struct Struct_ov017_021d6b34 data_ov017_021d6b34;
-extern char data_ov017_021d7add[];
-extern char data_ov017_021d7ae3[];
+extern struct Struct_ov017_021d6b34 gPolygonIdPartIndices_ov017_021d6b34;
+extern char gBACTExtension_ov017_021d7add[];
+extern char gStandAnimationName_ov017_021d7ae3[];
 
 struct Struct_ov017_021b3e14 {
     char unknown_0_[8];
@@ -201,7 +196,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
         isPartySlot = 1;
     }
     if (isPartySlot) {
-        struct Struct_ov017_021d6b34 polygonIdParts = data_ov017_021d6b34;
+        struct Struct_ov017_021d6b34 polygonIdParts = gPolygonIdPartIndices_ov017_021d6b34;
         for (int j = 0; (i = polygonIdParts.partIndices_0_[j]) > -1; j++) {
             GameObject* part = gameState->GetGameObjectByIndex(partObjectIndices.unknown_0_[i]);
             if (part != NULL && part->obj3D_.pModel_ != NULL && part->obj3D_.pModel_->rawInternalModel_ != NULL) {
@@ -267,7 +262,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
             if (isPartyMemberInBattle) {
                 const void* bactFile;
                 unsigned int bactSize;
-                if (FindFilesInNarcBySubstring(fileData, data_ov017_021d7add, &bactFile, &bactSize, 1)) {
+                if (FindFilesInNarcBySubstring(fileData, gBACTExtension_ov017_021d7add, &bactFile, &bactSize, 1)) {
                     int bactParseResult;
                     ParseBACTData_ov000_0216d1c4((int)&modelMemory->allocator_540, (struct Struct_02013fb4*)bactFile, bactSize, &bactParseResult);
                     inline_ov000_021682ec(member, bactParseResult);
@@ -320,7 +315,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
             if (*(int*)((char*)member->pCurrentStats_138_ + 0x14) & 1) {
                 SetMotion_02033b88((struct Struct_02010604*)member, 4);
             } else {
-                member->obj3D_0_.MaybeSetRegularAnimation(data_ov017_021d7ae3, 0);
+                member->obj3D_0_.MaybeSetRegularAnimation(gStandAnimationName_ov017_021d7ae3, 0);
             }
             if (battle != 0) {
                 struct Struct_ov017_021b3e14_3* member = (struct Struct_ov017_021b3e14_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, task->memberIndex_8_);

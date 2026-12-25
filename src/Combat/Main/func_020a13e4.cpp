@@ -41,7 +41,7 @@ extern struct Struct_02109d94_2 data_02109d94;
 
 extern int gAccoladeTablePath_020f1917;
 extern int gAccoladeTableFileName_020f192c;
-extern int data_020f18ec;
+extern int gAccoladeTableScriptOpcodes_020f18ec;
 
 // USA: LoadAccoladeTable_020a13e4
 extern "C" ARM void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask) {
@@ -63,7 +63,7 @@ extern "C" ARM void LoadAccoladeTable_020a13e4(void* table, void* allocator, int
         if (scriptData != 0) {
             struct Struct_0201f040 runner;
             ((Script*)&runner)->Initialize();
-            ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f18ec);
+            ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gAccoladeTableScriptOpcodes_020f18ec);
             ((Script*)((struct Struct_0201f040_2*)&runner))->Load((struct Struct_02013fb4*)scriptData, scriptSize);
             ((Script*)((struct Struct_0201f040_3*)&runner))->Execute();
         }

@@ -1,7 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define func_ov024_021f6f10 func_ov024_021f5c80
-#define data_ov023_021ff5b4 data_ov023_021fe83c
 #else
 #define R(j,u) (u)
 #endif
@@ -26,7 +25,7 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c* objectList, struct MenuObject_ov004_0215c30c_2* object);
 
-extern char data_ov023_021ff5b4;
+extern char gCharacterModelMenuObjectVtable_ov023_021ff5b4;
 
 struct Struct_ov011_02187720 {
     int unknown_0_;
@@ -75,7 +74,7 @@ extern "C" ARM int func_ov011_02187720(struct ScriptValue_ov011_02184c30* arg0, 
     if (var1 == 0)
         return 0;
 
-    var0.unknown_0_ = &data_ov023_021ff5b4;
+    var0.unknown_0_ = &gCharacterModelMenuObjectVtable_ov023_021ff5b4;
     var3 = var0.unknown_20_;
     do {
         var2 = (SafeAllocator*)var3->unknown_6b8_;

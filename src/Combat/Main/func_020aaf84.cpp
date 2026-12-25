@@ -89,7 +89,7 @@ struct Struct_02011544;
 struct GlobalFlags_02038598_4;
 
 extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
-extern const char data_020f1bf0[];
+extern const char gSaveFormatVersionText_020f1bf0[];
 extern "C" int ReadSaveMemory_02075910(int, void*, unsigned int, int);
 extern "C" int ComputeCRC32_01ff85b8(void*, int);
 extern "C" Struct_020aaf84_4* func_0205ec34();
@@ -159,7 +159,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     else bodyOffset = 0x84;
     body = &((Struct_020aaf84*)g_fileScratchSpace)->body_28000_;
     if (!ReadSaveMemory_02075910(bodyOffset, body, 0x6f60, 0)) isLoadSucceeded = 0;
-    if (!strcmp(header.formatVersion_8_, data_020f1bf0) && isLoadSucceeded) {
+    if (!strcmp(header.formatVersion_8_, gSaveFormatVersionText_020f1bf0) && isLoadSucceeded) {
         if (ComputeCRC32_01ff85b8(body->partyData_4_, 0x6f5c) != body->checksum_0_) {
             gameStateView->unknown_5a68_ = isQuickSave ? 3 : 2;
             isLoadSucceeded = 0;
@@ -245,7 +245,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     else bodyOffset = 0x84;
     body = &((Struct_020aaf84*)g_fileScratchSpace)->body_28000_;
     if (!ReadSaveMemory_02075910(bodyOffset, body, 0x6f60, 0)) isLoadSucceeded = 0;
-    if (!strcmp(header.formatVersion_8_, data_020f1bf0) && isLoadSucceeded) {
+    if (!strcmp(header.formatVersion_8_, gSaveFormatVersionText_020f1bf0) && isLoadSucceeded) {
         if (ComputeCRC32_01ff85b8(body->partyData_4_, 0x6f5c) != body->checksum_0_) {
             gameStateView->errorType_5cc8_ = isQuickSave ? 3 : 2;
             isLoadSucceeded = 0;

@@ -2,7 +2,6 @@
 #if defined(jpn)
 #define REGION_LAYOUT(j,u) j
 #define REGION_FLAG(obj,flag) ((obj)->flags_b18_ & (flag))
-#define data_ov008_0218b400 data_ov008_0218c080
 #define func_ov008_0218712c func_ov008_02188008
 #else
 #define REGION_LAYOUT(j,u) u
@@ -159,7 +158,7 @@ struct Struct_0201099c_3;
 struct TextWindowManager_0205d81c;
 struct SoundEffectManager_02108760;
 
-extern char data_ov008_0218b400[] __attribute__((aligned(4)));
+extern char gCommentFileTablePath_ov008_0218b400[] __attribute__((aligned(4)));
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 extern "C" GameResources* GetResources_0200fb8c(int* gameState);
@@ -258,7 +257,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
             char* commentText = commentFilePath + 0x80;
             Struct_ov008_02185dc0 stringList;
             ResetStringList_020727d8((StringList_020727d8*)&stringList);
-            LoadStringByIdFromFile_020727f8(&stringList, data_ov008_0218b400, 1001, commentFilePath, 0);
+            LoadStringByIdFromFile_020727f8(&stringList, gCommentFileTablePath_ov008_0218b400, 1001, commentFilePath, 0);
             Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
             ResetStringList_020727d8((StringList_020727d8*)&stringList);
             unsigned char gender = protagonist->unknown_150_->gender_49c_0_;
@@ -270,7 +269,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
             BackgroundLoader::AddLockGlobal();
             Struct_ov008_02185dc0 stringList;
             unsigned int scriptSize;
-            void* scriptData = LoadFileIntoMemory(data_ov008_0218b400, g_fileScratchSpace, &scriptSize);
+            void* scriptData = LoadFileIntoMemory(gCommentFileTablePath_ov008_0218b400, g_fileScratchSpace, &scriptSize);
             if (scriptData != NULL)
             {
                 ResetStringList_020727d8((StringList_020727d8*)&stringList);

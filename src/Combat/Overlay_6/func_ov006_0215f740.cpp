@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 
 #if defined(jpn)
-#define data_ov006_02160030 data_ov006_02161384
 #define LOW_REGION(j, u) (j)
 #else
 #define LOW_REGION(j, u) (u)
@@ -106,7 +105,7 @@ struct Struct_ov006_02160030 {
 extern "C" short* func_ov006_0215919c(void* arg0);
 extern "C" void func_ov006_02155710(Struct_ov006_02154614* arg0, short arg1, signed char arg2);
 
-extern "C" const Struct_ov006_02160030 data_ov006_02160030;
+extern "C" const Struct_ov006_02160030 gKrakPotItemCategories_ov006_02160030;
 
 // USA: ShowCursorIngredientInfo_ov006_0215f740
 extern "C" ARM void ShowCursorIngredientInfo_ov006_0215f740(KrakPotMenu_ov006_02157a60* menu) {
@@ -115,7 +114,7 @@ extern "C" ARM void ShowCursorIngredientInfo_ov006_0215f740(KrakPotMenu_ov006_02
         return;
     unsigned short entryIndex = (unsigned short)(menu->page_388_ * 8);
     entryIndex += menu->unknown_364_ - 0x64;
-    Struct_ov006_02160030 itemCategoryTable = data_ov006_02160030;
+    Struct_ov006_02160030 itemCategoryTable = gKrakPotItemCategories_ov006_02160030;
     short categoryIndex = menu->categoryTextId_362_ - 0x5b;
     if (categoryIndex < 0)
         categoryIndex = 0;

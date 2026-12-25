@@ -51,8 +51,8 @@ struct Struct_020e7e04
 } extern const data_020e7e04;
 
 extern char data_020f08dc[];
-extern char data_020f0979[];
-extern char data_020f097c[];
+extern char gAsteriskSpeakerMark_020f0979[];
+extern char gFrenchAsteriskSpeakerMark_020f097c[];
 extern char gPageTag_020f0981[];
 extern char gSlashBlockEndTag_020f0988[];
 extern char gSoftHyphenTag_020f098c[];
@@ -77,8 +77,8 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
     int var3 = 0;
     int var4 = 0;
 
-    char* var5 = strstr(arg2, data_020f0979);
-    char* var6 = strstr(arg2, data_020f097c);
+    char* var5 = strstr(arg2, gAsteriskSpeakerMark_020f0979);
+    char* var6 = strstr(arg2, gFrenchAsteriskSpeakerMark_020f097c);
 
     if (var5 != NULL || var6 != NULL)
         var4 = 2;

@@ -131,7 +131,7 @@ func_ov006_0215fd60 kind:function(arm,size=0xd4) addr:0x0215fd60
 func_ov006_0215fe34 kind:function(arm,size=0x98) addr:0x0215fe34
 func_ov006_0215fecc kind:function(arm,size=0x88) addr:0x0215fecc
 data_ov006_0215ff54 kind:data(any) addr:0x0215ff54
-data_ov006_0215ff5c kind:data(any) addr:0x0215ff5c
+gEquipmentEntryIndices_ov006_0215ff5c kind:data(any) addr:0x0215ff5c
 data_ov006_0215ff64 kind:data(any) addr:0x0215ff64
 data_ov006_0215ff6c kind:data(any) addr:0x0215ff6c
 data_ov006_0215ff7c kind:data(any) addr:0x0215ff7c
@@ -147,7 +147,7 @@ data_ov006_0215ffea kind:data(any) addr:0x0215ffea
 data_ov006_0215fff4 kind:data(any) addr:0x0215fff4
 gKrakPotItemListCapacities_ov006_0215fffe kind:data(any) addr:0x0215fffe
 data_ov006_02160010 kind:data(any) addr:0x02160010
-data_ov006_02160030 kind:data(any) addr:0x02160030
+gKrakPotItemCategories_ov006_02160030 kind:data(any) addr:0x02160030
 data_ov006_02160054 kind:data(any) addr:0x02160054
 data_ov006_02160080 kind:data(any) addr:0x02160080
 data_ov006_02160087 kind:data(any) addr:0x02160087

@@ -4,7 +4,7 @@
 extern "C" void* GetWifiConnectionBuffer_ov031_022133f8(unsigned int bufferFlag);
 extern "C" int SearchAccessPointOnChannel_ov031_022151b0(void*, void*, int, int);
 extern int gDefaultAccessPointAddress_ov031_02245fb0;
-extern int data_ov031_02245fb8;
+extern int gDefaultAccessPointSSID_ov031_02245fb8;
 
 // USA: func_ov031_02214b64
 extern "C" ARM void func_ov031_02214b64(int arg0) {
@@ -13,7 +13,7 @@ extern "C" ARM void func_ov031_02214b64(int arg0) {
     case 3: {
         *(unsigned long long*)(var0 + 0xcb0) = GetCurrentTimestamp();
         int var1 = *(signed char*)(var0 + 0xd11);
-        SearchAccessPointOnChannel_ov031_022151b0(&gDefaultAccessPointAddress_ov031_02245fb0, &data_ov031_02245fb8, var1, 0x200000);
+        SearchAccessPointOnChannel_ov031_022151b0(&gDefaultAccessPointAddress_ov031_02245fb0, &gDefaultAccessPointSSID_ov031_02245fb8, var1, 0x200000);
         break;
     }
     case 4: {

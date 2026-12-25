@@ -71,16 +71,16 @@ struct Struct_ov000_021833ba {
     short unknown_2_[2];
 };
 
-extern char data_ov000_02183ff5[];
-extern char data_ov000_0218400f[];
+extern char gBattleUIStringPath_ov000_02183ff5[];
+extern char gBattleUIStringFileName_ov000_0218400f[];
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
-extern char data_ov000_02183302[];
+extern char gBattleItemTableCategories_ov000_02183302[];
 extern const short data_ov000_02183418[];
-extern char data_ov000_02184035[];
-extern char data_ov000_02184020[];
-extern char data_ov000_02184046[];
-extern Struct_ov000_021833ba data_ov000_021833ba[];
+extern char gBattleUISpriteFileName_ov000_02184035[];
+extern char gBattleUISpritePath_ov000_02184020[];
+extern char gBattleUIBGPath_ov000_02184046[];
+extern Struct_ov000_021833ba gBattleGaugeLabelPositions_ov000_021833ba[];
 extern Struct_ov000_021833ba data_ov000_021833bc[];
 extern Struct_ov000_021833ba data_ov000_021833be[];
 
@@ -239,9 +239,9 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
 #endif
 
 #if defined(jpn)
-        battleUI->loadTaskId_90c_ = loader->QueueLoadFile(data_ov000_02183ff5, 0);
+        battleUI->loadTaskId_90c_ = loader->QueueLoadFile(gBattleUIStringPath_ov000_02183ff5, 0);
 #else
-        battleUI->loadTaskId_90c_ = loader->QueueLoadFileInGP2(data_ov000_02183ff5, data_ov000_0218400f, 0);
+        battleUI->loadTaskId_90c_ = loader->QueueLoadFileInGP2(gBattleUIStringPath_ov000_02183ff5, gBattleUIStringFileName_ov000_0218400f, 0);
 #endif
 
         battleUI->step_908_++;
@@ -270,7 +270,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
             if (fileData != 0) {
                 battleUI->allocators_1a78_[4].Reset();
                 func_020de848(battleUI->itemTables_d0_[0]);
-                LoadItemTableByCategories_020dea64(battleUI->itemTables_d0_[0], &battleUI->allocators_1a78_[4], fileData, fileSize, data_ov000_02183302, 3);
+                LoadItemTableByCategories_020dea64(battleUI->itemTables_d0_[0], &battleUI->allocators_1a78_[4], fileData, fileSize, gBattleItemTableCategories_ov000_02183302, 3);
                 battleUI->allocators_1a78_[5].Reset();
                 func_020de848(battleUI->itemTables_d0_[1]);
                 __clear(itemIds, sizeof(itemIds));
@@ -346,9 +346,9 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
         battleUI->pSpriteSetSpriteList_158_ = battleUI->pSpriteList_174_;
 
 #if defined(jpn)
-        battleUI->loadTaskId_90c_ = loader->QueueLoadFile(data_ov000_02184020, 0);
+        battleUI->loadTaskId_90c_ = loader->QueueLoadFile(gBattleUISpritePath_ov000_02184020, 0);
 #else
-        battleUI->loadTaskId_90c_ = loader->QueueLoadFileInGP2(data_ov000_02184020, data_ov000_02184035, 0);
+        battleUI->loadTaskId_90c_ = loader->QueueLoadFileInGP2(gBattleUISpritePath_ov000_02184020, gBattleUISpriteFileName_ov000_02184035, 0);
 #endif
 
         battleUI->step_908_++;
@@ -414,7 +414,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
         ((BGLayer*)(bgLayer))->SetPriority(0);
         ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&battleUI->allocators_1a78_[3]));
 
-        battleUI->loadTaskId_90c_ = loader->QueueLoadFile(data_ov000_02184046, 0);
+        battleUI->loadTaskId_90c_ = loader->QueueLoadFile(gBattleUIBGPath_ov000_02184046, 0);
         battleUI->step_908_++;
     } else if (battleUI->step_908_ == 6) {
         if (loader->GetTaskStatus(battleUI->loadTaskId_90c_) != 0) {
@@ -436,7 +436,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
                         short hpTop;
                         short mpTop;
                         for (int j = 0; j < 2; j++) {
-                            left = data_ov000_021833ba[j].coordinate_0_;
+                            left = gBattleGaugeLabelPositions_ov000_021833ba[j].coordinate_0_;
                             hpTop = data_ov000_021833bc[j].coordinate_0_;
                             mpTop = data_ov000_021833be[j].coordinate_0_;
                             FillTextWindowRect_0204f914(&textWindow, 3, left, hpTop, left + 0x10, hpTop + 8);

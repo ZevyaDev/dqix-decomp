@@ -76,11 +76,10 @@ struct Struct_ov000_02183488 {
     short unknown_2_[2];
 };
 #if defined(jpn)
-#define data_ov000_02183488 data_ov000_02184510
 #define data_ov000_0218348a data_ov000_02184512
 #define data_ov000_0218348c data_ov000_02184514
 #endif
-extern Struct_ov000_02183488 data_ov000_02183488[];
+extern Struct_ov000_02183488 gCoupDeGraceHighlightColors_ov000_02183488[];
 extern Struct_ov000_02183488 data_ov000_0218348a[];
 extern Struct_ov000_02183488 data_ov000_0218348c[];
 
@@ -158,7 +157,7 @@ extern "C" ARM void DrawCoupDeGraceHighlight_ov000_021707f0(Struct_ov000_021707f
         isReady = 0;
         for (; isReady < 2; colorRow += 2, ++isReady) {
             int blinkColorRow = colorRow + isBlinkOn;
-            panel->highlightColors_430_[isReady] = data_ov000_02183488[blinkColorRow].colorComponent_0_ |
+            panel->highlightColors_430_[isReady] = gCoupDeGraceHighlightColors_ov000_02183488[blinkColorRow].colorComponent_0_ |
                 (data_ov000_0218348a[blinkColorRow].colorComponent_0_ << 5) | (data_ov000_0218348c[blinkColorRow].colorComponent_0_ << 10);
         }
     } else {
@@ -167,8 +166,8 @@ extern "C" ARM void DrawCoupDeGraceHighlight_ov000_021707f0(Struct_ov000_021707f
         for (; isReady < 2; colorRow += 2, ++isReady) {
             int startColorRow = colorRow;
             int endColorRow = colorRow + 1;
-            short red = data_ov000_02183488[startColorRow].colorComponent_0_ +
-                (int)((data_ov000_02183488[endColorRow].colorComponent_0_ - data_ov000_02183488[startColorRow].colorComponent_0_) * blendFactor);
+            short red = gCoupDeGraceHighlightColors_ov000_02183488[startColorRow].colorComponent_0_ +
+                (int)((gCoupDeGraceHighlightColors_ov000_02183488[endColorRow].colorComponent_0_ - gCoupDeGraceHighlightColors_ov000_02183488[startColorRow].colorComponent_0_) * blendFactor);
             short green = data_ov000_0218348a[startColorRow].colorComponent_0_ +
                 (int)((data_ov000_0218348a[endColorRow].colorComponent_0_ - data_ov000_0218348a[startColorRow].colorComponent_0_) * blendFactor);
             short blue = data_ov000_0218348c[startColorRow].colorComponent_0_ +

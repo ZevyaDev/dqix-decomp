@@ -7,7 +7,7 @@ struct Struct_ov031_0221087c {
 	volatile int unknown_40_;
 };
 
-extern void* volatile data_ov031_0224e588;
+extern void* volatile gDataTransferConnection_ov031_0224e588;
 
 extern "C" void SetDataTransferConnectionState_ov031_022103dc(void* state);
 extern "C" void EndDataTransferConnectRequest_ov031_022103f8(void* state);
@@ -19,7 +19,7 @@ void SleepCurrentContext(unsigned int ms);
 // USA: func_ov031_0221087c
 extern "C" ARM void func_ov031_0221087c(void) {
 	{
-		Struct_ov031_0221087c* var0 = (Struct_ov031_0221087c*)data_ov031_0224e588;
+		Struct_ov031_0221087c* var0 = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588;
 		if (var0->unknown_4_ == 1 && var0->unknown_40_ == 3) {
 			SetDataTransferConnectionState_ov031_022103dc((void*)4);
 			return;
@@ -27,21 +27,21 @@ extern "C" ARM void func_ov031_0221087c(void) {
 	}
 
 	{
-		Struct_ov031_0221087c* var1 = (Struct_ov031_0221087c*)data_ov031_0224e588;
+		Struct_ov031_0221087c* var1 = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588;
 		if (!StartServiceHostRequest_ov031_02212524((char*)var1 + 0x38, (char*)var1 + 0x44)) return;
 	}
 
 	Struct_ov031_0221087c* var2;
-	while ((var2 = (Struct_ov031_0221087c*)data_ov031_0224e588)->unknown_40_ != 3 && var2->unknown_40_ != 5 && var2->unknown_40_ != 4) {
+	while ((var2 = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588)->unknown_40_ != 3 && var2->unknown_40_ != 5 && var2->unknown_40_ != 4) {
 		int var3 = UpdateServiceHostRequest_ov031_02212598();
-		var2 = (Struct_ov031_0221087c*)data_ov031_0224e588;
+		var2 = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588;
 		var2->unknown_40_ = var3;
-		var2 = (Struct_ov031_0221087c*)data_ov031_0224e588;
+		var2 = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588;
 		switch (var2->unknown_40_) {
 		case 1:
 		case 2:
 			SleepCurrentContext(0x64);
-			var2 = (Struct_ov031_0221087c*)data_ov031_0224e588;
+			var2 = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588;
 			if (var2->unknown_4_ == 2) {
 				func_ov031_022125bc();
 			}
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov031_0221087c(void) {
 				SetDataTransferConnectionState_ov031_022103dc((void*)4);
 			} else {
 				EndDataTransferConnectRequest_ov031_022103f8((void*)1);
-				var2 = (Struct_ov031_0221087c*)data_ov031_0224e588;
+				var2 = (Struct_ov031_0221087c*)gDataTransferConnection_ov031_0224e588;
 				var2->unknown_40_;
 			}
 			break;

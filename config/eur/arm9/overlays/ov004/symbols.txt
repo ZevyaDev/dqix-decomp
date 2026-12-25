@@ -564,7 +564,7 @@ var4$14 kind:data(byte[2]) addr:0x0216ff98 local
 var2$10 kind:data(byte[2]) addr:0x0216ff9a local
 var3$12 kind:data(byte[2]) addr:0x0216ff9c local
 data_ov004_0216ffac kind:data(any) addr:0x0216ffac
-data_ov004_0216fff8 kind:data(any) addr:0x0216fff8
+gMiniMedalChoiceRewards_ov004_0216fff8 kind:data(any) addr:0x0216fff8
 data_ov004_0216fffa kind:data(any) addr:0x0216fffa
 gMiniMedalRewards_ov004_02170010 kind:data(any) addr:0x02170010
 data_ov004_02170012 kind:data(any) addr:0x02170012
@@ -581,7 +581,7 @@ gTitleMenuCallbacks_ov004_0217018c kind:data(any) addr:0x0217018c
 data_ov004_021701db kind:data(any) addr:0x021701db
 data_ov004_02170264 kind:data(any) addr:0x02170264
 gMonthDayCounts_ov004_0217028c kind:data(any) addr:0x0217028c
-data_ov004_021702bc kind:data(any) addr:0x021702bc
+gGrottoBossScriptedBattleIds_ov004_021702bc kind:data(any) addr:0x021702bc
 data_ov004_021702c0 kind:data(any) addr:0x021702c0
 __sinit_ov004_0217031c kind:function(arm,size=0x2c) addr:0x0217031c
 .p__sinit_ov004_0217031c kind:data(word) addr:0x02170348

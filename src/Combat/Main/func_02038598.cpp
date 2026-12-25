@@ -13,11 +13,6 @@
 #define func_020d6c00 func_020d8608
 #endif
 
-#if defined(jpn)
-#define data_020efb44 data_020efa34
-#define data_020efb4e data_020efa3e
-#define data_020efb5a data_020efa4a
-#endif
 
 static inline fix32_t inline_02038598(fix32_t arg0, fix32_t arg1) {
     return ((long long)arg0 * arg1 + 0x800LL) >> 12;
@@ -107,9 +102,9 @@ extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int)
 extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char*, int);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
-extern const char data_020efb44[];
-extern const char data_020efb4e[];
-extern const char data_020efb5a[];
+extern const char gLadderInAnimationName_020efb44[];
+extern const char gLadderLoopAnimationName_020efb4e[];
+extern const char gLadderOutAnimationName_020efb5a[];
 
 // USA: UpdateLadderAction_02038598
 extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
@@ -150,11 +145,11 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         ladderAction->phase_1_ = 1;
         ladderAction->fromPosition_24_.unknown1_0_ = object->gameObject_0_.obj3D_.position_;
         if (ladderAction->isEnteredAtTop_3_ == 0) {
-            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb44, 1);
+            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(gLadderInAnimationName_020efb44, 1);
             goto Exit;
         }
         if (ladderAction->isEnteredAtTop_3_ != 1) goto Exit;
-        object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb44, 1);
+        object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(gLadderInAnimationName_020efb44, 1);
         goto Exit;
     }
 
@@ -202,7 +197,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             func_02038500((Struct_02038500*)&position, targetPosition.x, targetPosition.y, targetPosition.z);
             object->gameObject_0_.obj3D_.position_ = position;
             ladderAction->phase_1_ = 2;
-            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 0);
+            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_020efb4e, 0);
             goto Exit;
         }
 
@@ -290,7 +285,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
 
         if (climbDirection == 1) {
             object->gameObject_0_.obj3D_.DisableFlag(0x1000);
-            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 0);
+            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_020efb4e, 0);
             if (ladderAction->lastClimbDirection_54_ != climbDirection || ladderAction->ticksSinceSend_4_ > 6) {
                 QueueLadderActionPacket_ov017_021d3f00(ladderAction, climbDirection, 0);
                 ladderAction->ticksSinceSend_4_ = 0;
@@ -301,7 +296,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
             }
         } else if (climbDirection == 2) {
             object->gameObject_0_.obj3D_.DisableFlag(0x1000);
-            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb4e, 4);
+            object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(gLadderLoopAnimationName_020efb4e, 4);
             if (ladderAction->lastClimbDirection_54_ != climbDirection || ladderAction->ticksSinceSend_4_ > 6) {
                 QueueLadderActionPacket_ov017_021d3f00(ladderAction, climbDirection, 0);
                 ladderAction->ticksSinceSend_4_ = 0;
@@ -351,7 +346,7 @@ extern "C" ARM void UpdateLadderAction_02038598(Struct_02038598_6* object) {
         position.y = ladderAction->loweredTopCenter_18_.unknown_0_[1];
         object->gameObject_0_.obj3D_.position_ = position;
         ladderAction->fromPosition_24_.unknown1_0_ = position;
-        object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(data_020efb5a, 1);
+        object->gameObject_0_.obj3D_.MaybeSetRegularAnimation(gLadderOutAnimationName_020efb5a, 1);
         ladderAction->phase_1_ = 4;
         QueueLadderActionPacket_ov017_021d3f00(ladderAction, 0, 0);
         goto Exit;

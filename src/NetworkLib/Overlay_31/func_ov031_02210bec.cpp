@@ -26,7 +26,7 @@ struct Struct_ov031_02210bec {
     char unknown_1b5_;
 };
 
-extern Struct_ov031_02210bec* data_ov031_0224e588;
+extern Struct_ov031_02210bec* gDataTransferConnection_ov031_0224e588;
 extern "C" void VectorizedMemset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int func_020d2ff0(const char* arg0);
 extern "C" int func_020d2f28(char* arg0, const char* arg1, int arg2);
@@ -44,21 +44,21 @@ extern "C" ARM void func_ov031_02210bec(void) {
     Struct_ov031_02210bec_2* var3 = (Struct_ov031_02210bec_2*)var2;
     unsigned int var4;
 
-    if (data_ov031_0224e588->unknown_40_ != 3) {
+    if (gDataTransferConnection_ov031_0224e588->unknown_40_ != 3) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     }
-    data_ov031_0224e588->unknown_1b5_ = 0;
-    var0 = func_020d2ff0(data_ov031_0224e588->unknown_89_);
+    gDataTransferConnection_ov031_0224e588->unknown_1b5_ = 0;
+    var0 = func_020d2ff0(gDataTransferConnection_ov031_0224e588->unknown_89_);
     var1 = var0 + 0x19;
     VectorizedMemset(var2, 0, sizeof(var2));
     var3->unknown_0_ = var1;
     var3->unknown_4_ = 0x44535359;
     var3->unknown_8_ = 0xd3;
     var3->unknown_c_ = 0;
-    var3->unknown_10_ = data_ov031_0224e588->unknown_28_;
-    var3->unknown_14_ = data_ov031_0224e588->unknown_2c_;
-    func_020d2f28(var3->unknown_18_, data_ov031_0224e588->unknown_89_, var0 + 1);
+    var3->unknown_10_ = gDataTransferConnection_ov031_0224e588->unknown_28_;
+    var3->unknown_14_ = gDataTransferConnection_ov031_0224e588->unknown_2c_;
+    func_020d2f28(var3->unknown_18_, gDataTransferConnection_ov031_0224e588->unknown_89_, var0 + 1);
     if (func_ov031_0221042c(var2) != var1) {
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
@@ -81,19 +81,19 @@ extern "C" ARM void func_ov031_02210bec(void) {
             AbortDataTransferConnection_ov031_02210358(2, -2);
             break;
         case 0x1d:
-            data_ov031_0224e588->unknown_40_ = 0;
-            VectorizedMemset(&data_ov031_0224e588->unknown_44_, 0, 0x174);
+            gDataTransferConnection_ov031_0224e588->unknown_40_ = 0;
+            VectorizedMemset(&gDataTransferConnection_ov031_0224e588->unknown_44_, 0, 0x174);
             SetDataTransferConnectionState_ov031_022103dc((void*)5);
             return;
         }
         EndDataTransferConnectRequest_ov031_022103f8((void*)5);
         return;
     case 0xd4:
-        if (data_ov031_0224e588->unknown_2c_ == 0) {
+        if (gDataTransferConnection_ov031_0224e588->unknown_2c_ == 0) {
             int var5 = var3->unknown_c_;
-            data_ov031_0224e588->unknown_2c_ = var5;
-            if (data_ov031_0224e588->unknown_30_ != NULL) {
-                data_ov031_0224e588->unknown_30_(var5);
+            gDataTransferConnection_ov031_0224e588->unknown_2c_ = var5;
+            if (gDataTransferConnection_ov031_0224e588->unknown_30_ != NULL) {
+                gDataTransferConnection_ov031_0224e588->unknown_30_(var5);
             }
         }
         SetDataTransferConnectionState_ov031_022103dc((void*)7);

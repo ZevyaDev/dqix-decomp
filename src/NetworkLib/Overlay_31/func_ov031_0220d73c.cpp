@@ -7,7 +7,7 @@ extern "C" void* VectorizedInvertedMemcpy(void* p0, void* p1, int n);
 
 extern int gAccessPointConnection_ov031_0224e53c;
 extern int gDefaultAccessPointAddress_ov031_02245fb0;
-extern int data_ov031_02245fb8;
+extern int gDefaultAccessPointSSID_ov031_02245fb8;
 
 // USA: func_ov031_0220d73c
 extern "C" ARM void func_ov031_0220d73c(void* arg0, char* arg1, int arg2) {
@@ -31,8 +31,8 @@ extern "C" ARM void func_ov031_0220d73c(void* arg0, char* arg1, int arg2) {
         VectorizedInvertedMemcpy(arg0, (char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x92, 6);
     }
 
-    if (arg1 == 0 || arg1 == (char*)&data_ov031_02245fb8) {
-        VectorizedInvertedMemcpy(&data_ov031_02245fb8, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);
+    if (arg1 == 0 || arg1 == (char*)&gDefaultAccessPointSSID_ov031_02245fb8) {
+        VectorizedInvertedMemcpy(&gDefaultAccessPointSSID_ov031_02245fb8, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);
         *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x9a) = 0;
     } else {
         VectorizedInvertedMemcpy(arg1, (char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x29c, 0x20);

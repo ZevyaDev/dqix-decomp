@@ -5,7 +5,6 @@
 #include "std_library_functions.h"
 
 #if defined(jpn)
-#define data_ov031_0224fb20 data_ov031_02250720
 #define data_ov031_0224fb80 data_ov031_02250780
 #endif
 
@@ -50,7 +49,7 @@ struct Struct_ov031_0224fb20 {
 extern Struct_ov031_0224f670 gSimpleStartState_ov031_0224f670;
 extern Struct_ov031_0224b114 gSimpleStartParameters_ov031_0224b114;
 extern char data_ov031_0224fb80[];
-extern Struct_ov031_0224fb20 data_ov031_0224fb20;
+extern Struct_ov031_0224fb20 gSimpleStartAccessPointAddress_ov031_0224fb20;
 
 extern "C" {
 int func_ov031_0221f698(Struct_ov031_0220ec04_3* arg0, int arg1);
@@ -174,13 +173,13 @@ extern "C" THUMB int func_ov031_0221fee4(void) {
                 gSimpleStartState_ov031_0224f670.unknown_18_ = var7;
                 strcpy(data_ov031_0224fb80, (char*)var15->unknown_4_);
                 var16 = var15->unknown_28_;
-                data_ov031_0224fb20.unknown_0_[0] = var16[0];
-                data_ov031_0224fb20.unknown_0_[1] = var16[1];
-                data_ov031_0224fb20.unknown_0_[2] = var16[2];
-                data_ov031_0224fb20.unknown_0_[3] = var16[3];
-                data_ov031_0224fb20.unknown_0_[4] = var16[4];
-                data_ov031_0224fb20.unknown_0_[5] = var16[5];
-                func_ov031_022228f4(var8, &data_ov031_0224fb20);
+                gSimpleStartAccessPointAddress_ov031_0224fb20.unknown_0_[0] = var16[0];
+                gSimpleStartAccessPointAddress_ov031_0224fb20.unknown_0_[1] = var16[1];
+                gSimpleStartAccessPointAddress_ov031_0224fb20.unknown_0_[2] = var16[2];
+                gSimpleStartAccessPointAddress_ov031_0224fb20.unknown_0_[3] = var16[3];
+                gSimpleStartAccessPointAddress_ov031_0224fb20.unknown_0_[4] = var16[4];
+                gSimpleStartAccessPointAddress_ov031_0224fb20.unknown_0_[5] = var16[5];
+                func_ov031_022228f4(var8, &gSimpleStartAccessPointAddress_ov031_0224fb20);
                 break;
             }
         }

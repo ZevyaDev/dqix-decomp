@@ -6,7 +6,7 @@ extern "C" int StartNextAccessPointSearch_ov031_02214fc8(void* connectionData, i
 extern "C" int SearchAccessPointOnChannel_ov031_022151b0(void*, void*, int, int);
 
 extern int gDefaultAccessPointAddress_ov031_02245fb0;
-extern int data_ov031_02245fb8;
+extern int gDefaultAccessPointSSID_ov031_02245fb8;
 
 // USA: func_ov031_02214c94
 extern "C" ARM int func_ov031_02214c94(char* arg0) {
@@ -20,7 +20,7 @@ extern "C" ARM int func_ov031_02214c94(char* arg0) {
 	}
 
 	*(unsigned long long*)(arg0 + 0xcb0) = GetCurrentTimestamp();
-	SearchAccessPointOnChannel_ov031_022151b0(&gDefaultAccessPointAddress_ov031_02245fb0, &data_ov031_02245fb8, *(signed char*)(arg0 + 0xd11), 0x200000);
+	SearchAccessPointOnChannel_ov031_022151b0(&gDefaultAccessPointAddress_ov031_02245fb0, &gDefaultAccessPointSSID_ov031_02245fb8, *(signed char*)(arg0 + 0xd11), 0x200000);
 ret3:
 	return 3;
 }

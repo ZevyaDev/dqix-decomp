@@ -8,14 +8,13 @@ struct Struct_02027974 {
 
 #if defined(jpn)
 enum { Enum_02027974_12 = 0x4c };
-#define data_020e7090 data_020e79a4
 #define data_020e7091 data_020e79a5
 #else
 enum { Enum_02027974_12 = 12 };
 #endif
 
 extern "C" unsigned short* GetZone3D_02012fe4();
-extern unsigned char data_020e7090[][2];
+extern unsigned char gFloorMapAdjacencyTiles_020e7090[][2];
 extern unsigned char data_020e7091[][2];
 
 // USA: func_02027974
@@ -29,7 +28,7 @@ extern "C" ARM void func_02027974(Struct_02027974* arg0, const unsigned char (*a
             unsigned char var5 = 0;
             unsigned char var6 = arg1[var3][var4];
             for (int var7 = 0; var7 < 47; var7++) {
-                if (var6 == data_020e7090[var7][0]) {
+                if (var6 == gFloorMapAdjacencyTiles_020e7090[var7][0]) {
                     var5 = data_020e7091[var7][0];
                     break;
                 }

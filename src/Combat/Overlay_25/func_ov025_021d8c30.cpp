@@ -242,15 +242,15 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SendPartyMemberStatusValues_ov017_021c9d2c(int memberIndex, int currHP, int maxHP, int currMP, int maxMP, int statusFlags, int keptTension, int updateDeathState, int recalculateStats);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern char data_ov025_021ef3d0[];
-extern char data_ov025_021ef3d5[];
-extern char data_ov025_021ef3e0[];
-extern char data_ov025_021ef3e8[];
-extern char data_ov025_021ef3ef[];
-extern char data_ov025_021ef3f5[];
-extern char data_ov025_021ef3fc[];
-extern const int data_ov025_021eeea4[];
-extern const int data_ov025_021eeebc[];
+extern char gDodgeAnimationName_ov025_021ef3d0[];
+extern char gPrimaryCounterAnimationName_ov025_021ef3d5[];
+extern char gCounterAnimationName_ov025_021ef3e0[];
+extern char gAttackRedirectAnimationName_ov025_021ef3e8[];
+extern char gGuardAnimationName_ov025_021ef3ef[];
+extern char gDamageAnimationName_ov025_021ef3f5[];
+extern char gEscapeAnimationName_ov025_021ef3fc[];
+extern const int gBattleNumberPopupXOffsets_ov025_021eeea4[];
+extern const int gBattleNumberPopupYOffsets_ov025_021eeebc[];
 
 static inline int inline_ov000_02169850(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
@@ -265,11 +265,11 @@ static inline unsigned char* inline_01ff91ac_3(ActionTarget_ov000_021600f8* arg0
 }
 
 static inline int inline_ov025_021d8c30(int arg0) {
-    return data_ov025_021eeea4[arg0];
+    return gBattleNumberPopupXOffsets_ov025_021eeea4[arg0];
 }
 
 static inline int inline_ov025_021d8c30_2(int arg0) {
-    return data_ov025_021eeebc[arg0];
+    return gBattleNumberPopupYOffsets_ov025_021eeebc[arg0];
 }
 
 static inline fix32_t inline_ov025_021d8c30_3(fix32_t arg0, fix32_t arg1) {
@@ -434,7 +434,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
     isDodging = 0;
     dodgeAnimationTime = 0;
     animationName = (const char*)combatant->obj3D_.activeAnimationRecord_;
-    if (animationName != 0 && strcmp(animationName, data_ov025_021ef3d0) == 0) {
+    if (animationName != 0 && strcmp(animationName, gDodgeAnimationName_ov025_021ef3d0) == 0) {
         isDodging = 1;
         dodgeAnimationTime = combatant->obj3D_.GetCurrentAnimationTime();
     }
@@ -506,8 +506,8 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x44, 0);
                 var24 = 1;
                 soundEffectIndex = -1;
-                if (!previousCombatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3d5, 9)) {
-                    previousCombatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3e0, 9);
+                if (!previousCombatant->obj3D_.MaybeSetRegularAnimation(gPrimaryCounterAnimationName_ov025_021ef3d5, 9)) {
+                    previousCombatant->obj3D_.MaybeSetRegularAnimation(gCounterAnimationName_ov025_021ef3e0, 9);
                 }
                 isDodging = 0;
                 if (!inline_ov000_02169850(previousCombatantIndex)) {
@@ -596,7 +596,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                 } else {
                     GameObject* previousEnemy = GetEnemyByIndex_0200fea4(gameState, previousCombatantIndex);
                     if (previousEnemy && (previousEnemy->obj3D_.unknown_2_ == 0x3c || previousEnemy->obj3D_.unknown_2_ == 0x3d)) {
-                        previousCombatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3e8, 0x19);
+                        previousCombatant->obj3D_.MaybeSetRegularAnimation(gAttackRedirectAnimationName_ov025_021ef3e8, 0x19);
                     }
                     effectCombatant = previousCombatant;
                     isEffectPending = 1;
@@ -719,7 +719,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             effectId = 0x1c;
         }
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x39, 0);
-        combatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3ef, 0x10);
+        combatant->obj3D_.MaybeSetRegularAnimation(gGuardAnimationName_ov025_021ef3ef, 0x10);
         isDodging = 0;
         var23 = 1;
     } else if (HasActionResultFlag_ov000_0215fd90(result, 4) || HasActionResultFlag_ov000_0215fd90(result, 5) || HasActionResultFlag_ov000_0215fd90(result, 0x26)) {
@@ -731,7 +731,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             }
             if (HasActionResultFlag_ov000_0215fd90(result, 5)) {
                 if (!isDodging) {
-                    combatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3d0, 1);
+                    combatant->obj3D_.MaybeSetRegularAnimation(gDodgeAnimationName_ov025_021ef3d0, 1);
                 }
             } else {
                 StartShake_02032fd0((struct Struct_02032fd0*)combatant, 0xcc, 0x12c);
@@ -740,7 +740,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
     }
 
     if (HasActionResultFlag_ov000_0215fd90(result, 0x2b)) {
-        combatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3f5, 1);
+        combatant->obj3D_.MaybeSetRegularAnimation(gDamageAnimationName_ov025_021ef3f5, 1);
     }
 
     currentBattleScene = GetBattleScene_ov000_02160130();
@@ -818,7 +818,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         }
         isOffBattlefield = 1;
     } else if (HasActionResultFlag_ov000_0215fd90(result, 0x24)) {
-        combatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3fc, 0);
+        combatant->obj3D_.MaybeSetRegularAnimation(gEscapeAnimationName_ov025_021ef3fc, 0);
         combatant->obj3D_.TransitionInheritedAlpha(0, 0x1f4);
         func_ov000_02167434(battleScene, combatant->obj3D_.GetTexturePaletteOffset());
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 9, 0);
@@ -887,7 +887,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
         skipFlash:
             if (((struct Struct_ov025_021d8c30_7*)((unsigned char*)combatant + 0xc1))->idlePose_0_4_ != 1 && !isDodging &&
                 IsCombatantOnBattlefield_02049ee8((unsigned char*)combatant)) {
-                combatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3f5, 9);
+                combatant->obj3D_.MaybeSetRegularAnimation(gDamageAnimationName_ov025_021ef3f5, 9);
             }
         }
 
@@ -1130,7 +1130,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
 
     *(unsigned int*)(battleScene + Enum_ov025_021d8c30_1132) |= 0x10;
     if (isDodging && !isOffBattlefield) {
-        combatant->obj3D_.MaybeSetRegularAnimation(data_ov025_021ef3d0, 1);
+        combatant->obj3D_.MaybeSetRegularAnimation(gDodgeAnimationName_ov025_021ef3d0, 1);
         combatant->obj3D_.SetCurrentAnimationTime(dodgeAnimationTime);
     }
     if (isOffBattlefield) {

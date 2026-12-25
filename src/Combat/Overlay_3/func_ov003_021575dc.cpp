@@ -25,7 +25,6 @@
 
 #if defined(jpn)
 #define data_ov003_0217f2e8 data_ov003_0217dfe8
-#define data_ov003_0217f2ce data_ov003_0217dfce
 extern char gProfileTitlePathFormat_ov003_jpn_0217e5f8;
 #endif
 
@@ -177,7 +176,7 @@ extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern short data_ov003_0217f2e8[];
 extern char gMusicManager_02109bf4;
-extern short data_ov003_0217f2ce[];
+extern short gVocationRevocationAccoladeIds_ov003_0217f2ce[];
 extern char gProfileTitlePathFormat_ov003_0217fdd0;
 extern char gProfileTitleFileNameFormat_ov003_0217fde7;
 
@@ -382,7 +381,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         for (int i = 1; i < 13; i++) {
             Struct_ov003_021575dc_6* protagonistData = protagonist->pPartyMemberData_150_;
             if (protagonistData->revocationCounts_186_[(unsigned char)i] >= 0xa) {
-                short accoladeId = data_ov003_0217f2ce[i];
+                short accoladeId = gVocationRevocationAccoladeIds_ov003_0217f2ce[i];
                 if (func_ov023_021ed6cc(accoladeId) == 0) {
                     idFilter[idFilterCount] = accoladeId;
                     idFilterCount++;

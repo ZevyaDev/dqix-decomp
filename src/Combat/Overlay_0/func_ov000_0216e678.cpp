@@ -17,9 +17,9 @@ int fix32_Divide(int,int);
 void Vector3fix_Add(const Vector3i*, const Vector3i*, Vector3i*);
 void ResetBattleCamera_ov000_0216d370(void*,int,int,int);
 int ComputeBattleCameraMinEyeHeight_ov000_0216f210(void*,int*);
-extern int data_ov000_02183fc8;
+extern int gIsActorTargetCameraSnapPending_ov000_02183fc8;
 struct Struct_ov000_02184270 { unsigned short viewChoice_0_,reachDelay_2_; int maxRollStep_4_,tallTargetCameraHeight_8_,tallTargetYawOffset_c_,maxTargetStep_10_,maxYawStep_14_; };
-extern Struct_ov000_02184270 data_ov000_02184270;
+extern Struct_ov000_02184270 gActorTargetCameraMotion_ov000_02184270;
 struct Struct_ov000_021832c4 { Vector3i orbits_0_[4]; };
 extern const Struct_ov000_021832c4 gInitialBattleCameraOrbits_ov000_021832c4;
 }
@@ -33,20 +33,20 @@ struct Struct_ov000_0216e678 {
 // USA: StartActorTargetCamera_ov000_0216e678
 extern "C" ARM void StartActorTargetCamera_ov000_0216e678(Struct_ov000_0216e678* camera, int actorIndex, int targetIndex, int isSnapSkipped, int isOrbitRandomized) {
     GameState* gameState = GameState::GetInstance();
-    if (!camera->isActorTargetViewActive_260_) data_ov000_02183fc8 = 1;
-    else data_ov000_02183fc8 = 0;
-    if (isSnapSkipped) data_ov000_02183fc8 = 0;
+    if (!camera->isActorTargetViewActive_260_) gIsActorTargetCameraSnapPending_ov000_02183fc8 = 1;
+    else gIsActorTargetCameraSnapPending_ov000_02183fc8 = 0;
+    if (isSnapSkipped) gIsActorTargetCameraSnapPending_ov000_02183fc8 = 0;
     ResetBattleCamera_ov000_0216d370(camera, 0, 1, 1);
     camera->isActorTargetViewActive_260_ = 1;
     camera->isTargetReached_261_ = 0;
     camera->actorIndex_262_ = actorIndex;
     camera->targetIndex_263_ = targetIndex;
-    data_ov000_02184270.maxTargetStep_10_ = 0;
-    data_ov000_02184270.maxYawStep_14_ = 0;
-    data_ov000_02184270.maxRollStep_4_ = 0;
-    data_ov000_02184270.reachDelay_2_ = 0;
+    gActorTargetCameraMotion_ov000_02184270.maxTargetStep_10_ = 0;
+    gActorTargetCameraMotion_ov000_02184270.maxYawStep_14_ = 0;
+    gActorTargetCameraMotion_ov000_02184270.maxRollStep_4_ = 0;
+    gActorTargetCameraMotion_ov000_02184270.reachDelay_2_ = 0;
     Random* random = camera->pBattle_21c_;
-    data_ov000_02184270.viewChoice_0_ = NextRandomMax(random, 100);
+    gActorTargetCameraMotion_ov000_02184270.viewChoice_0_ = NextRandomMax(random, 100);
     if (camera->shotsSinceRandomOrbit_25c_ >= 1 && (camera->shotsSinceRandomOrbit_25c_ == 5 || NextRandomMax(random, 5 - camera->shotsSinceRandomOrbit_25c_) == 0)) isOrbitRandomized = 1;
     if (isOrbitRandomized) {
         GameObject* actor = gameState->GetGameObjectByIndex(camera->actorIndex_262_);
@@ -77,13 +77,13 @@ extern "C" ARM void StartActorTargetCamera_ov000_0216e678(Struct_ov000_0216e678*
             cameraTarget.y = targetHeight / 2;
             if (cameraTarget.y < 0x2800) cameraTarget.y = 0x2800;
             newOrbit.y = (int)(4096.0f * (-1.8f + (0.6f - 0.8f * NextRandomFloat01(orbitRandom))));
-            data_ov000_02184270.tallTargetCameraHeight_8_ = newOrbit.y;
-            if (!isYawOffsetSkipped) data_ov000_02184270.tallTargetYawOffset_c_ = (int)(4096.0f * (1.0995574f - 0.7f * (3.1415927f * NextRandomFloat01(orbitRandom))));
+            gActorTargetCameraMotion_ov000_02184270.tallTargetCameraHeight_8_ = newOrbit.y;
+            if (!isYawOffsetSkipped) gActorTargetCameraMotion_ov000_02184270.tallTargetYawOffset_c_ = (int)(4096.0f * (1.0995574f - 0.7f * (3.1415927f * NextRandomFloat01(orbitRandom))));
             if (newOrbit.z < 0x8000) newOrbit.z = 0x8000;
         }
         SetCameraOrbitFromArray_0202e694(camera, &newOrbit.x);
         camera->shotsSinceRandomOrbit_25c_ = 0;
-        data_ov000_02184270.reachDelay_2_ = 5;
+        gActorTargetCameraMotion_ov000_02184270.reachDelay_2_ = 5;
         int eyeGroundDistance;
         camera->minEyeHeight_258_ = ComputeBattleCameraMinEyeHeight_ov000_0216f210(camera, &eyeGroundDistance);
     } else camera->shotsSinceRandomOrbit_25c_++;

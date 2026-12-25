@@ -65,19 +65,19 @@ ForceCloseBattleRecordsDialog_ov008_0218b240 kind:function(arm,size=0xc0) addr:0
 data_ov008_0218b300 kind:data(any) addr:0x0218bf44
 data_ov008_0218b30c kind:data(any) addr:0x0218bf50
 data_ov008_0218b314 kind:data(any) addr:0x0218bf58
-data_ov008_0218bf60 kind:data(any) addr:0x0218bf60
-data_ov008_0218bf6c kind:data(any) addr:0x0218bf6c
-data_ov008_0218bf78 kind:data(any) addr:0x0218bf78
+gBattleRecordsModelScale_ov008_0218b328 kind:data(any) addr:0x0218bf60
+gBattleRecordsModelPosition_ov008_0218b334 kind:data(any) addr:0x0218bf6c
+gBattleRecordsModelRotation_ov008_0218b31c kind:data(any) addr:0x0218bf78
 @996 kind:data(any) addr:0x0218bf84 local
 data_ov008_0218b340 kind:data(any) addr:0x0218bfc4
 data_ov008_0218b3b8 kind:data(any) addr:0x0218c03c
 gStringFormat_ov008_0218b3e0 kind:data(any) addr:0x0218c060
 gClearAccoladeScriptPath_ov008_0218b3e4 kind:data(any) addr:0x0218c064
-data_ov008_0218c080 kind:data(any) addr:0x0218c080
+gCommentFileTablePath_ov008_0218b400 kind:data(any) addr:0x0218c080
 gFallbackAccoladeScriptPath_ov008_0218b41d kind:data(any) addr:0x0218c09d
 gBattleRecordsStringPath_ov008_jpn_0218c0bc kind:data(any) addr:0x0218c0bc
 gProfileTitlePathFormat_ov008_jpn_0218c0d5 kind:data(any) addr:0x0218c0d5
-data_ov008_0218c0f0 kind:data(any) addr:0x0218c0f0
+gEmptyString_ov008_0218b48f kind:data(any) addr:0x0218c0f0
 data_ov008_0218c0f1 kind:data(any) addr:0x0218c0f1
 gStandAnimationName_ov008_0218b495 kind:data(any) addr:0x0218c0f6
 data_ov008_0218c0fc kind:data(any) addr:0x0218c0fc

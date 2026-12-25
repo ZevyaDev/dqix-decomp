@@ -7,7 +7,7 @@ struct Struct_ov031_0224f670_14 { unsigned char unknown_0_[0x10]; int unknown_10
 struct Struct_ov031_0224b114 { unsigned char unknown_0_[0xc]; unsigned int unknown_c_; };
 extern Struct_ov031_0224f670_14 gSimpleStartState_ov031_0224f670;
 extern Struct_ov031_0224b114 gSimpleStartParameters_ov031_0224b114;
-extern unsigned char data_ov031_0224b128[];
+extern unsigned char gSimpleStartIPStackSettings_ov031_0224b128[];
 extern "C" int func_ov031_0221f854(void*, void*, int);
 extern "C" void func_ov031_0221fa88(int);
 extern "C" unsigned int GetCurrentMilliseconds_ov031_02222870();
@@ -46,7 +46,7 @@ extern "C" THUMB int func_ov031_0221fb90() {
     while (DequeueSimpleStartWirelessEvent_ov031_0221fa20() != 0) {}
     if (var1 > 0) {
         gSimpleStartState_ov031_0224f670.unknown_20_ = 1;
-        if (StartIPStack_ov031_0220764c(data_ov031_0224b128) < 0) var1 = -2;
+        if (StartIPStack_ov031_0220764c(gSimpleStartIPStackSettings_ov031_0224b128) < 0) var1 = -2;
         else gSimpleStartState_ov031_0224f670.unknown_24_ = 1;
     }
     return var1;

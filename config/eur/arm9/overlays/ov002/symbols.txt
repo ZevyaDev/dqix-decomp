@@ -232,11 +232,11 @@ gMainMenuEntryOrder_ov002_0216ca58 kind:data(any) addr:0x0216ca58
 gTacticsColumnXPositions_ov002_0216ca70 kind:data(any) addr:0x0216ca70
 gPartyTrickEntrySlots_ov002_0216ca88 kind:data(any) addr:0x0216ca88
 gPartyTrickEntryYPositions_ov002_0216caa4 kind:data(any) addr:0x0216caa4
-data_ov002_0216cac4 kind:data(any) addr:0x0216cac4
+gTargetStatusTextXPositions_ov002_0216cac4 kind:data(any) addr:0x0216cac4
 data_ov002_0216cac5 kind:data(any) addr:0x0216cac5
 gLinkedRedrawActiveWindowIds_ov002_0216cae8 kind:data(any) addr:0x0216cae8
 gLinkedRedrawWindowIds_ov002_0216caec kind:data(any) addr:0x0216caec
-data_ov002_0216cb18 kind:data(any) addr:0x0216cb18
+gLinkedRedrawActiveWindowIds_ov002_0216cb18 kind:data(any) addr:0x0216cb18
 data_ov002_0216cb1c kind:data(any) addr:0x0216cb1c
 gTextWindowEntries_ov002_0216cb48 kind:data(any) addr:0x0216cb48
 gPartyMemberCardPaletteColor_ov002_0216cc86 kind:data(any) addr:0x0216cc86
@@ -259,7 +259,7 @@ data_ov002_0216cf66 kind:data(any) addr:0x0216cf66
 gItemSortListPath_ov002_0216cf83 kind:data(any) addr:0x0216cf83
 gItemSortListFileName_ov002_0216cf99 kind:data(any) addr:0x0216cf99
 data_ov002_0216cfac kind:data(any) addr:0x0216cfac
-data_ov002_0216d10c kind:data(any) addr:0x0216d10c
+gMenuTextBuilderMethods_ov002_0216d10c kind:data(any) addr:0x0216d10c
 gBlankMessageText_ov002_0216d26c kind:data(any) addr:0x0216d26c
 data_ov002_0216d26e kind:data(any) addr:0x0216d26e
 gRightAlignedItemCountFormat_ov002_0216d270 kind:data(any) addr:0x0216d270
@@ -276,8 +276,8 @@ gItemNameFileName_ov002_0216d2d2 kind:data(any) addr:0x0216d2d2
 data_ov002_0216d2e4 kind:data(any) addr:0x0216d2e4
 gPadWaitAddTag_ov002_0216d2ea kind:data(any) addr:0x0216d2ea
 gStringFormat_ov002_0216d2fc kind:data(any) addr:0x0216d2fc
-data_ov002_0216d300 kind:data(any) addr:0x0216d300
-data_ov002_0216d315 kind:data(any) addr:0x0216d315
+gAbilityNounTablePath_ov002_0216d300 kind:data(any) addr:0x0216d300
+gAbilityNounTableFileName_ov002_0216d315 kind:data(any) addr:0x0216d315
 gProfileTitlePathFormat_ov002_0216d326 kind:data(any) addr:0x0216d326
 gProfileTitleFileNameFormat_ov002_0216d33d kind:data(any) addr:0x0216d33d
 gSkillTablePath_ov002_0216d350 kind:data(any) addr:0x0216d350

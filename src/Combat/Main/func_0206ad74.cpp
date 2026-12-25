@@ -91,8 +91,8 @@ extern "C" int GetFontDefaultWidth_02042648(int);
 struct Struct_0204500c_4;
 extern "C" void ReleaseMessageTextGlyph_0206b198(Struct_0204500c_4*, unsigned short);
 extern char data_020f08dc[];
-extern char data_020f0979[];
-extern char data_020f097c[];
+extern char gAsteriskSpeakerMark_020f0979[];
+extern char gFrenchAsteriskSpeakerMark_020f097c[];
 extern "C" void __clear(void*, int);
 struct Struct_0206ad74 {
     unsigned char unknown_0_[0x50];
@@ -139,8 +139,8 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
     char* var7;
     char* var8 = arg0->unknown_50_;
     char* var9 = strstr(var8, data_020f08dc);
-    char* var10 = strstr(var8, data_020f0979);
-    char* var11 = strstr(var8, data_020f097c);
+    char* var10 = strstr(var8, gAsteriskSpeakerMark_020f0979);
+    char* var11 = strstr(var8, gFrenchAsteriskSpeakerMark_020f097c);
     var6 = GetFontDefaultWidth_02042648(arg0->unknown_19dc_);
     if (var9) {
         for (;;) {

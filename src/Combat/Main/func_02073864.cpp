@@ -16,7 +16,7 @@ struct Struct_02108db0 {
     Struct_02072a28* unknown_10_;
 };
 extern Struct_02108db0 data_02108db0;
-extern Script::OpcodeLookupEntry data_020f0cc8[];
+extern Script::OpcodeLookupEntry gStringListScriptOpcodes_020f0cc8[];
 
 // JPN: func_02073864
 extern "C" ARM void func_02073864(Struct_02072a28* arg0, SafeAllocator* arg1, const char* arg2, short* arg3, unsigned short arg4, unsigned char arg5) {
@@ -34,7 +34,7 @@ extern "C" ARM void func_02073864(Struct_02072a28* arg0, SafeAllocator* arg1, co
         data_02108db0.unknown_4_ = NULL;
         data_02108db0.unknown_0_ = arg5;
         var1.Initialize();
-        var1.SetOpcodeLookup(data_020f0cc8);
+        var1.SetOpcodeLookup(gStringListScriptOpcodes_020f0cc8);
         var1.Load(var2, var0);
         var1.Execute();
     }

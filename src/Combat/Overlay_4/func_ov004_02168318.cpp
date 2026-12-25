@@ -1,7 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define func_ov024_021f6f10 func_ov023_021f6f10
-#define data_ov004_0216fff8 data_ov004_02170750
 #define func_ov004_02167b78 func_ov004_02168074
 #else
 #define R(j,u) (u)
@@ -24,7 +23,7 @@ struct Struct_ov004_02170010_2 { short unknown_0_; short unknown_2_; };
 extern "C" int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_2* arg1);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
-extern char data_ov004_0216fff8;
+extern char gMiniMedalChoiceRewards_ov004_0216fff8;
 
 // USA: func_ov004_02168318
 extern "C" ARM int func_ov004_02168318(void* arg0) {
@@ -36,7 +35,7 @@ extern "C" ARM int func_ov004_02168318(void* arg0) {
     int var2 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var1);
     struct Struct_ov004_02170010_2* var3 = 0;
     if (var2 >= 0 && var2 < 6) {
-        var3 = (struct Struct_ov004_02170010_2*)(&data_ov004_0216fff8 + var2 * 4);
+        var3 = (struct Struct_ov004_02170010_2*)(&gMiniMedalChoiceRewards_ov004_0216fff8 + var2 * 4);
     }
     func_ov004_02167b78(arg0, var3);
 

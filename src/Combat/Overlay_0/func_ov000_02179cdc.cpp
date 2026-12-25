@@ -65,10 +65,7 @@ struct Struct_ov000_02179cdc_4 {
     Struct_ov000_02179cdc_3* unknown_150_;
 };
 
-#if defined(jpn)
-#define data_ov000_02183510 data_ov000_02184590
-#endif
-extern unsigned short data_ov000_02183510[];
+extern unsigned short gVocationCoupDeGraceActionIds_ov000_02183510[];
 
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0(void);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
@@ -114,7 +111,7 @@ extern "C" ARM void func_ov000_02179cdc(Struct_ov000_02176e3c* arg0, Struct_ov00
     if (var5 == 0) {
         return;
     }
-    Struct_0209a678* var6 = FindPanelActionData_ov000_02170cf8(arg1, data_ov000_02183510[var5->unknown_150_->unknown_950_]);
+    Struct_0209a678* var6 = FindPanelActionData_ov000_02170cf8(arg1, gVocationCoupDeGraceActionIds_ov000_02183510[var5->unknown_150_->unknown_950_]);
     GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var3, arg1->unknown_4c_);
     if (var7 == 0) {
         return;

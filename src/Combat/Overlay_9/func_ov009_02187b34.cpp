@@ -3,7 +3,6 @@
 #define data_ov009_0218aa28 data_ov009_0218ba04
 #define data_ov009_0218aa34 data_ov009_0218ba10
 #define data_ov009_0218aa98 data_ov009_0218ba4c
-#define data_ov009_0218acd9 data_ov009_0218bc3e
 #define data_ov009_0218ad41 data_ov009_0218bc71
 #else
 #define R(j,u) (u)
@@ -85,7 +84,7 @@ struct Struct_ov009_0218aa28 {
 extern const Struct_ov009_0218aa28 data_ov009_0218aa28;
 extern const Struct_ov009_0218aa28 data_ov009_0218aa34;
 extern const Struct_ov009_0218aa98 data_ov009_0218aa98;
-extern char data_ov009_0218acd9[];
+extern char gCharacterModelArchivePath_ov009_0218acd9[];
 extern char data_ov009_0218ad41[];
 extern char gMusicManager_02109bf4[];
 extern char gSoundEffectManager_02108760[];
@@ -189,7 +188,7 @@ extern "C" ARM void UpdateHeroCreationReveal_ov009_02187b34(Struct_ov009_021842a
         loadList.entries_0_[2].pAllocator_0_ = menu->unknown_b4_;
         loadList.entries_0_[2].pFileName_4_ = ((StringList*)((Struct_0201099c_3*)menu->stringList_e0_))->GetString(0x898);
         Struct_ov009_02187b34_2* entry = loadList.entries_0_;
-        const char* gp2 = data_ov009_0218acd9;
+        const char* gp2 = gCharacterModelArchivePath_ov009_0218acd9;
         for (; entry->pAllocator_0_ != NULL; entry++)
         {
             int taskId;
