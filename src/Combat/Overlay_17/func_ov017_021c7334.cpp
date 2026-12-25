@@ -15,8 +15,8 @@ enum { Enum_ov017_021c7334_14104 = 0x3718 };
 #define func_ov017_021b8468 func_ov017_021b8978
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" ARM void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" ARM int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 

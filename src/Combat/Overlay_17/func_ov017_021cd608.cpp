@@ -20,8 +20,8 @@ struct Struct_ov017_021cd608_3 {
     unsigned short unknown_8_;
 };
 
-extern "C" struct Struct_ov017_021cd608_3* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" struct Struct_ov017_021cd608_3* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" int SetBattleRecords_020ac494(void* records);
