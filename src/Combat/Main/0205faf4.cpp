@@ -166,7 +166,7 @@ static inline struct Struct_0205faf4_19* inline_0205faf4_5(void* arg0) {
 #define SUB150(c) (*(char**)((char*)(c) + REGION_VALUE(0x144, 0x150)))
 
 static inline int inline_0205faf4_6(struct Struct_0203d028_3* arg0) { SDK_NULL_ASSERT(arg0); return *(int*)(SUB150(arg0) + REGION_VALUE(0x8b8, 0x950)); }
-static inline int inline_0205faf4_7(struct Struct_0205faf4_14* extra) { SDK_NULL_ASSERT(extra); return EW(0x24); }
+static inline int inline_0205faf4_7(struct Struct_0205faf4_14* arg0) { SDK_NULL_ASSERT(arg0); return *(int*)((char*)arg0 + 0x24); }
 
 // USA: IsConditionMet_0205faf4
 extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager, void* condition, struct Struct_0205faf4_14* extra) {
