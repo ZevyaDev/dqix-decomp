@@ -10,7 +10,7 @@
 
 extern "C" void func_0208beb4(unsigned char* arg0);
 extern "C" void UpdateQuestDisplay_0208bb78(void* display, int ticks);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern AllocatorUnion gMainHeap_02114e20;
 
 struct Struct_ov001_02154e40 {

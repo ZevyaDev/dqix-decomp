@@ -11,7 +11,7 @@ struct Struct_020b18e8 {
     unsigned char bitsPerPixel_c_;
 };
 
-extern "C" void func_020ca458(unsigned int value, void *dest, int count);
+extern "C" void func_020ca458(unsigned int arg0, void *arg1, int arg2);
 
 // USA: func_020b18e8
 extern "C" ARM void func_020b18e8(struct Struct_020b18e8 *arg0, unsigned int arg1) {
