@@ -21,7 +21,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
-extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
+extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern int gMainHeap_02114e20;
 
 struct Struct_020d9b34 {
