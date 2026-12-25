@@ -11,7 +11,7 @@ extern "C" void func_020cad00(void);
 extern "C" void InitializeVCounterAlarmList_020c9288(void);
 extern "C" void func_020c9a54(void);
 extern "C" void func_020c745c(void);
-extern "C" void func_020c983c(void);
+extern "C" void InitializeResetCommandHandler_020c983c(void);
 extern "C" void func_020d15fc(void);
 void InitializeCardReading(void);
 extern "C" void func_020ce270(void);
@@ -30,7 +30,7 @@ extern "C" ARM void func_020c8368(void) {
     InitializeVCounterAlarmList_020c9288();
     func_020c9a54();
     func_020c745c();
-    func_020c983c();
+    InitializeResetCommandHandler_020c983c();
     func_020d15fc();
     InitializeCardReading();
     func_020ce270();

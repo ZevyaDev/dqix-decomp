@@ -182,7 +182,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void SendBattleState_ov017_021cdf80(Struct_ov000_02165490_14*, int);
 extern "C" void InitGPCReadPair_02079a3c(void*);
-extern "C" unsigned int func_ov000_02166008(void*, void*, int);
+extern "C" unsigned int LoadEnemyModelArchiveHeader_ov000_02166008(void*, void*, int);
 extern "C" void LoadEnemyModel_ov000_02166070(void*, void*, int, int, int, unsigned int);
 
 static inline char* inline_ov000_02165490(Struct_ov000_02165490_2* arg0) {
@@ -522,7 +522,7 @@ extern "C" ARM void LoadBattleMonsters_ov000_02165490(Struct_ov000_02165490_10* 
     }
 
     InitGPCReadPair_02079a3c(&reader);
-    unsigned int bufferOffset = func_ov000_02166008(battleScene, &reader, 0);
+    unsigned int bufferOffset = LoadEnemyModelArchiveHeader_ov000_02166008(battleScene, &reader, 0);
     for (int i = 0; i < modelMonsterCount; i++) {
         LoadEnemyModel_ov000_02166070(battleScene, &reader, i, modelMonsterIds[i], 0, bufferOffset);
     }

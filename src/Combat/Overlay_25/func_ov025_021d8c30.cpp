@@ -200,7 +200,7 @@ extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
 extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
 extern "C" void func_ov000_02163440(void* arg0, short arg1, unsigned short arg2, unsigned short arg3);
-extern "C" void func_0205ec20(void* arg0, void* arg1, int arg2);
+extern "C" void StopSoundEffect_0205ec20(void* manager, void* handle, int fadeDuration);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 extern "C" int InsertBattleMessage_ov025_021ed444(char* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
@@ -235,7 +235,7 @@ extern "C" void PlayExtraSoundEffect_0205ebfc(void* manager, int soundEffectInde
 extern "C" void SetChainDisplay_ov000_021823dc(unsigned char* chainDisplay, int chainLevel);
 extern "C" int func_ov000_02163c0c(void* arg0, int arg1);
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void func_ov000_02176134(struct Struct_ov000_02176134* arg0, short arg1);
+extern "C" void SetPartyMemberPanelHP_ov000_02176134(struct Struct_ov000_02176134* panel, short hp);
 extern "C" void SetPartyMemberPanelMP_ov000_02176150(struct Struct_ov000_021537b8_6* panel, short mp);
 extern "C" void SetPartyMemberPanelInactiveCause_ov000_0216ff20(char* panel, unsigned char inactiveCause);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -501,7 +501,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
                     func_ov000_02163440(battleScene, 0x199, 0x258, 0x32);
                 }
                 if (battleScene[Enum_ov025_021d8c30_28632]) {
-                    func_0205ec20(&gSoundEffectManager_02108760, 0, 0);
+                    StopSoundEffect_0205ec20(&gSoundEffectManager_02108760, 0, 0);
                 }
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x44, 0);
                 var24 = 1;
@@ -584,7 +584,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             } else if (target->redirectKinds_14_[i] == 4 || target->redirectKinds_14_[i] == 5) {
                 if (battleScene[Enum_ov025_021d8c30_30532] == previousCombatantIndex) continue;
                 if (battleScene[Enum_ov025_021d8c30_28632]) {
-                    func_0205ec20(&gSoundEffectManager_02108760, 0, 0);
+                    StopSoundEffect_0205ec20(&gSoundEffectManager_02108760, 0, 0);
                 }
                 PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 0x44, 0);
                 InsertBattleMessage_ov025_021ed444((char*)(battleScene + Enum_ov025_021d8c30_2192), 0x142, previousCombatantIndex, 0, 0, -1, 0);
@@ -1099,7 +1099,7 @@ extern "C" ARM int DisplayActionResult_ov025_021d8c30(unsigned char* battleScene
             if (listOrder != 1 || entryKind == 0) {
                 if (action->actionId_0_ != 0x3af && action->actionId_0_ != 0x39a && action->actionId_0_ != 0x3a0) {
                     short currHP = result->currHP_e_;
-                    func_ov000_02176134((struct Struct_ov000_02176134*)resultPanel, currHP);
+                    SetPartyMemberPanelHP_ov000_02176134((struct Struct_ov000_02176134*)resultPanel, currHP);
                     *(short*)(resultPanel + 0xc) = currHP;
                 }
             }

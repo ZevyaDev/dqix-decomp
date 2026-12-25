@@ -27,7 +27,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
-extern "C" void func_ov000_02176210(void* arg0, int arg1, int arg2);
+extern "C" void PositionAttachedWindowPair_ov000_02176210(void* windowManager, int windowId, int attachedWindowId);
 
 // USA: func_ov000_021794cc
 extern "C" ARM void func_ov000_021794cc(char* arg0, void* arg1, int arg2, int arg3) {
@@ -71,5 +71,5 @@ extern "C" ARM void func_ov000_021794cc(char* arg0, void* arg1, int arg2, int ar
 
     struct TextWindow_0205d0e0* var6 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)var2, 0x24);
     if (var6 != NULL) var6->palette_c2_ = 0;
-    func_ov000_02176210(arg0 + 0x188, 0x11, 0x24);
+    PositionAttachedWindowPair_ov000_02176210(arg0 + 0x188, 0x11, 0x24);
 }

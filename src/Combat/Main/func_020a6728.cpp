@@ -43,7 +43,7 @@ struct Struct_ov017_021d82fc { SafeAllocator* pAllocator_0_; char* pTextureArena
 extern "C" Struct_02095924_2* func_02011584(void*);
 extern "C" Struct_020a6728_2* func_02099950(Struct_02095924_2*, int);
 extern "C" void* GetShip_0200ffc0(Struct_0200ffc0*);
-extern "C" void func_020a75a0(char*);
+extern "C" void InitShip_020a75a0(char*);
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void ResumeMovementUpdate_02033fdc(Struct_02033fdc*);
@@ -78,7 +78,7 @@ extern "C" ARM void LoadShip_020a6728(GameResources* gameResources, int zoneId) 
     if (chrFileData == 0) return;
     Struct_020a6728* ship = (Struct_020a6728*)allocator->Allocate(0x170);
     if (ship == 0) return;
-    func_020a75a0((char*)ship);
+    InitShip_020a75a0((char*)ship);
     ObjectArchiveLoadInfo loadInfo;
     loadInfo.unk_0 = 0;
     loadInfo.fileData = 0;

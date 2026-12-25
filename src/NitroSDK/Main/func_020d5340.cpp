@@ -3,7 +3,7 @@
 
 extern "C" int CheckWirelessState_020d424c(int stateCount, int arg1, int arg2, int arg3);
 extern "C" void SetWirelessCommandCallback_020d404c(int command, int callback);
-extern "C" int func_020d4168(void* arg0, unsigned int arg1);
+extern "C" int SendWirelessRequest_020d4168(void* request, unsigned int requestSize);
 
 struct WirelessSearchSettings_02101680 {
     int unknown_0_;
@@ -70,6 +70,6 @@ extern "C" ARM int StartWirelessSearch_020d5340(int callback, struct WirelessSea
     request.unknown_36_ = searchSettings->unknown_34_;
     request.unknown_14_ = searchSettings->unknown_12_;
     VectorizedInvertedMemcpy(searchSettings->unknown_14_, request.unknown_16_, 0x20);
-    result = func_020d4168(&request, 0x3c);
+    result = SendWirelessRequest_020d4168(&request, 0x3c);
     return (result == 0) ? 2 : result;
 }

@@ -21,7 +21,7 @@ extern "C" {
     void func_02012d18(AllocatorUnion* arg0);
     void _Z23InitializeROMFilesystemi(int arg0);
     void _Z23ChangeROMLoadDMAChannelj(int arg0);
-    void func_020758a8(void);
+    void InitSaveMemory_020758a8(void);
     void func_020bbd14(void);
     void InitInputLock_020e1114(void);
     void HandleVBlankInterrupt_02012bd8(void);
@@ -55,7 +55,7 @@ extern "C" ARM void InitSystem_02012c34(void) {
     _Z24EnableSpecificInterruptsj(0x40000);
     _Z23InitializeROMFilesystemi(2);
     _Z23ChangeROMLoadDMAChannelj(2);
-    func_020758a8();
+    InitSaveMemory_020758a8();
     func_020bbd14();
     g_keyManager.Initialize();
     g_touchInput.Initialize();

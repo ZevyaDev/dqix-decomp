@@ -12,7 +12,7 @@ extern "C" void ResetLocalWirelessLink_0202dd28();
 extern "C" int func_020d68d0(void*);
 extern "C" void SetLocalWirelessLinkError_0202c848(int);
 extern "C" int func_0202d54c();
-extern "C" int func_020d5f88(void*);
+extern "C" int StopWirelessRecordShare_020d5f88(void*);
 extern "C" int func_0202cca4();
 
 static inline int inline_0202dd98() { return gLocalWirelessLink_021015a0.linkState_10_; }
@@ -46,7 +46,7 @@ extern "C" ARM void StopLocalWirelessLink_0202dd98() {
         break;
     }
     case 5:
-        if (func_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
+        if (StopWirelessRecordShare_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
     case 1:
         if (!func_0202d54c()) ResetLocalWirelessLink_0202dd28();
         break;
@@ -60,7 +60,7 @@ extern "C" ARM void StopLocalWirelessLink_0202dd98() {
         break;
     }
     case 4:
-        if (func_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
+        if (StopWirelessRecordShare_020d5f88(&gWirelessRecordShare_02102be0)) { ResetLocalWirelessLink_0202dd28(); break; }
     case 0:
         if (!func_0202cca4()) ResetLocalWirelessLink_0202dd28();
         break;

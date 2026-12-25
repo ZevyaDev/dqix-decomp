@@ -32,7 +32,7 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsign
 struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 struct Struct_02013fb4;
-extern "C" void func_ov000_0216d1c4(int arg0, struct Struct_02013fb4* arg1, int arg2, int* arg3);
+extern "C" void ParseBACTData_ov000_0216d1c4(int allocator, struct Struct_02013fb4* bactData, int bactSize, int* outFirstEntry);
 
 struct Struct_02053cf8;
 extern "C" void UsePartyMemberRenderConfigDiffuseColor_02053cf8(struct Struct_02053cf8* member);
@@ -269,7 +269,7 @@ extern "C" ARM int ApplyLoadedPartyMemberModels_ov017_021b3e14(struct Struct_ov0
                 unsigned int bactSize;
                 if (FindFilesInNarcBySubstring(fileData, data_ov017_021d7add, &bactFile, &bactSize, 1)) {
                     int bactParseResult;
-                    func_ov000_0216d1c4((int)&modelMemory->allocator_540, (struct Struct_02013fb4*)bactFile, bactSize, &bactParseResult);
+                    ParseBACTData_ov000_0216d1c4((int)&modelMemory->allocator_540, (struct Struct_02013fb4*)bactFile, bactSize, &bactParseResult);
                     inline_ov000_021682ec(member, bactParseResult);
                 }
             }

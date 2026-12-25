@@ -5,24 +5,24 @@ struct Struct_020d30b4 {
     char* pDestination_4_;
 };
 
-// USA: func_020d30b4
-extern "C" ARM void func_020d30b4(struct Struct_020d30b4* arg0, char arg1, int arg2) {
-    unsigned int var0;
-    unsigned int var1;
-    if (arg2 <= 0) {
+// USA: AppendRepeatedBoundedChar_020d30b4
+extern "C" ARM void AppendRepeatedBoundedChar_020d30b4(struct Struct_020d30b4* output, char character, int count) {
+    unsigned int i;
+    unsigned int writeCount;
+    if (count <= 0) {
         return;
     }
-    var1 = arg0->remainingLength_0_;
-    if (var1 > (unsigned int)arg2) {
-        var1 = arg2;
+    writeCount = output->remainingLength_0_;
+    if (writeCount > (unsigned int)count) {
+        writeCount = count;
     }
-    var0 = 0;
-    if (var0 < var1) {
+    i = 0;
+    if (i < writeCount) {
         do {
-            arg0->pDestination_4_[var0] = arg1;
-            var0++;
-        } while (var0 < var1);
+            output->pDestination_4_[i] = character;
+            i++;
+        } while (i < writeCount);
     }
-    arg0->remainingLength_0_ = arg0->remainingLength_0_ - var1;
-    arg0->pDestination_4_ = arg0->pDestination_4_ + arg2;
+    output->remainingLength_0_ = output->remainingLength_0_ - writeCount;
+    output->pDestination_4_ = output->pDestination_4_ + count;
 }

@@ -85,7 +85,7 @@ extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4*, int);
 extern "C" void ResetBattleCamera_ov000_0216d370(void*, int, int, int);
 extern "C" void* GetEffectManager_02057924();
 extern "C" void RemoveEffectResource_02057f00(void*, int);
-extern "C" void func_020d6f0c(Struct_020d6f0c*);
+extern "C" void DestroyCombatantSlotsAllocator_020d6f0c(Struct_020d6f0c*);
 extern "C" void func_020d6d18(Struct_020d6d18_2*);
 extern "C" void func_ov000_021823a4(char*);
 extern "C" BattleNumberPopups_0203a54c* GetBattleNumberPopups_02039e70();
@@ -137,7 +137,7 @@ extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6
     Struct_ov023_021fd870 removedEffectIds = gBattleEndRemovedEffectIds_ov023_021fd870;
     for (int* effectIdEntry = removedEffectIds.effectIds_0_; *effectIdEntry >= 0; ++effectIdEntry) RemoveEffectResource_02057f00(effectManager, *effectIdEntry);
     if (battleScene->pCombatantSlots_ea4_) {
-        func_020d6f0c(battleScene->pCombatantSlots_ea4_);
+        DestroyCombatantSlotsAllocator_020d6f0c(battleScene->pCombatantSlots_ea4_);
         func_020d6d18((Struct_020d6d18_2*)battleScene->pCombatantSlots_ea4_);
         battleScene->pCombatantSlots_ea4_ = 0;
     }

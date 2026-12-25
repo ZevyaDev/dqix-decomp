@@ -158,7 +158,7 @@ extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*
 extern "C" {
 void* func_0205ec34();
 void func_ov023_021f1818(void* arg0, int arg1);
-void func_ov023_021d8af8(void* arg0);
+void CloseResultPanel_ov023_021d8af8(void* resultPanel);
 void InitSkillPointAllocationWindows_ov013_02184360(Struct_ov023_021f1234_5* allocationWindows, void* battleUI);
 void CreateSkillPointAllocationWindowsAllocators_ov013_02184cf0(Struct_ov023_021f1234_5* allocationWindows, SafeAllocator* allocator);
 #if !defined(jpn)
@@ -200,7 +200,7 @@ extern "C" ARM int UpdateBattleEndSkillPointAllocationPhase_ov023_021f1234(Struc
         {
             func_ov023_021f1818(battleScene->battleUI_3760_, 1);
             CloseAndRedrawTextWindows_ov023_021d8b6c(battleScene->pResultPanel_5588_);
-            func_ov023_021d8af8(battleScene->pResultPanel_5588_);
+            CloseResultPanel_ov023_021d8af8(battleScene->pResultPanel_5588_);
             battleScene->pResultPanel_5588_ = NULL;
         }
         CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)&battleScene->battleUI_3760_[0x188], 1);

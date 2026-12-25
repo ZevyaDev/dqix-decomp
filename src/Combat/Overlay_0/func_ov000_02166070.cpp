@@ -63,7 +63,7 @@ extern "C" Struct_ov000_02166070_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*,
 extern "C" void func_020484d0(void*);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11*);
 extern "C" Struct_ov000_02166070_4* FindMonsterBattleData_02070fd0(struct Struct_02070b6c_3*, int);
-extern "C" void func_ov000_0216d1c4(int, struct Struct_02013fb4*, int, int*);
+extern "C" void ParseBACTData_ov000_0216d1c4(int, struct Struct_02013fb4*, int, int*);
 extern "C" void func_020484f8(Object3D*, Struct_020484f8_2*);
 extern "C" void _ZN8Object3D10SetField78Et(Object3D*, unsigned int);
 extern "C" void _ZN8Object3D10SetField7aEt(Object3D*, unsigned int);
@@ -134,7 +134,7 @@ extern "C" ARM void LoadEnemyModel_ov000_02166070(Struct_ov000_02166070_2* battl
     if (modelBACTData == 0) {
         enemyData.unknown_8_ = 0;
     } else {
-        func_ov000_0216d1c4((int)enemyAllocator, (Struct_02013fb4*)modelBACTData, modelBACTSize, &enemyData.unknown_8_);
+        ParseBACTData_ov000_0216d1c4((int)enemyAllocator, (Struct_02013fb4*)modelBACTData, modelBACTSize, &enemyData.unknown_8_);
     }
     func_020484f8(enemyModel, &enemyData);
     unsigned int soundSetToLoad = (unsigned short)enemyData.unknown_4_->soundSets_14_;

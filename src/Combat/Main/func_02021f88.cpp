@@ -28,7 +28,7 @@ extern "C" void* func_0203bd08(void);
 extern "C" void* GetBGVRAMManager_0203b628(void);
 extern "C" void func_02021428(void* arg0, int arg1);
 
-extern "C" void func_0203b66c(char* arg0);
+extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
@@ -41,7 +41,7 @@ struct PacEntry_02020aec;
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void VectorizedInvertedMemcpy(void* arg0, void* arg1, int arg2);
 extern "C" void WaitForVBlank_020c9820(void);
-extern "C" void func_02020aa0(void* arg0);
+extern "C" void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay);
 extern "C" void func_02027974(void* arg0, int arg1, void* arg2);
 #if defined(jpn)
 extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int loadTaskId, SafeAllocator* allocator);
@@ -180,7 +180,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
         ResetSubScreenDisplay_02020720(subScreenDisplay);
         subScreenDisplay->scrollMode_14_ = 0;
         func_02020838(subScreenDisplay);
-        func_0203b66c(bgVRAMManager);
+        ResetBGVRAMManager_0203b66c(bgVRAMManager);
         allocator->Reset();
         func_0203bd78(oamManager);
         ResetOAMManager_0203bd24(oamManager);
@@ -222,7 +222,7 @@ extern "C" ARM void LoadGrottoMapDisplay_02021f88(Struct_02020554* subScreenDisp
         LoadToSubObjVRAM((const void*)((int)tileBuffer), 0x2c20, character->tileDataSize_10_);
         BackgroundLoader::GetInstance()->RemoveTask(subScreenDisplay->floorLabelLoadTaskId_a14_);
         subScreenDisplay->floorLabelLoadTaskId_a14_ = -1;
-        func_02020aa0(subScreenDisplay);
+        DrawAllPartyMemberPanelTexts_02020aa0(subScreenDisplay);
         subScreenDisplay->imageCount_24_ = 0;
         subScreenDisplay->pieceCount_30_ = 0;
         if (func_0201b5b0(*zone)) {

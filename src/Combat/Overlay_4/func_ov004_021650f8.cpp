@@ -10,7 +10,7 @@ extern "C" unsigned char GetTreasureMapRequest_02011930(void* gameState, struct 
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char* gameState, void* canvassMap);
 extern "C" void ClearCanvassMap_02011a40(char* gameState);
-extern "C" void func_ov017_0218d77c(int arg0, int arg1);
+extern "C" void QueueInnReceptionTask_ov017_0218d77c(int gameResources, int entryMode);
 
 // USA: func_ov004_021650f8
 extern "C" ARM int func_ov004_021650f8(void* arg0) {
@@ -36,7 +36,7 @@ mainlogic:
 
     if (GetCanvassMapAndChoosingFlag_020119f8((char*)var0, NULL) != 0) {
         ClearCanvassMap_02011a40((char*)GameState::GetInstance());
-        func_ov017_0218d77c((int)((struct Struct_ov004_02164670*)GetGameResources()), 2);
+        QueueInnReceptionTask_ov017_0218d77c((int)((struct Struct_ov004_02164670*)GetGameResources()), 2);
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x64);
         goto end;
     }

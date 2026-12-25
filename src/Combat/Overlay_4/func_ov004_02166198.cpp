@@ -50,7 +50,7 @@ extern "C" unsigned char GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, u
 extern "C" int GetQuestState_0206e120(FlagManager_0205faf4_3*, int);
 extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13*, int);
 extern "C" int IsQuestCompleted_02096088(void*, int);
-extern "C" void func_ov004_021660f4();
+extern "C" void ClearShownQuestList_ov004_021660f4();
 struct Struct_ov004_0217101c_2 {
 #if defined(jpn)
     void** unknown_0_;
@@ -184,5 +184,5 @@ extern "C" ARM void BuildQuestLists_ov004_02166198() {
         quest->pNext_8_ = 0;
         (*filledCount)++;
     }
-    func_ov004_021660f4();
+    ClearShownQuestList_ov004_021660f4();
 }

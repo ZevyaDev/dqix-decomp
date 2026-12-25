@@ -44,7 +44,7 @@ extern "C" void* func_0202ae18(void);
 
 extern "C" void func_ov003_021612c0(void* arg0);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(void* pattyMenu);
-extern "C" int func_ov003_02160a68(void* arg0);
+extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(void* pattyMenu);
 extern "C" int func_ov003_02160854(void* arg0);
 extern "C" void func_ov003_0215f698(void* arg0, void* arg1);
 struct Struct_ov003_02164400_2;
@@ -254,7 +254,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
                 return;
             }
         }
-        if (func_ov003_02160a68(menu) == 0) return;
+        if (IsPattyPavoMenuCancelPressed_ov003_02160a68(menu) == 0) return;
         {
             ((struct Struct_ov003_02164400_3*)((char*)GetMessageWindow_020421a0() + 0x1000))->hasNextPageMarker_9ca_ = 1;
         }
@@ -373,7 +373,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
                 return;
             }
         }
-        if (func_ov003_02160a68(menu) == 0) return;
+        if (IsPattyPavoMenuCancelPressed_ov003_02160a68(menu) == 0) return;
         CloseMenuLayoutWindows_0207fe44((struct MenuLayout_0207fe44*)menuLayout);
         messageIds[0] = 1;
         menu[HI(0x4a3)] = 0xa;
@@ -433,7 +433,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
     }
     if (step == 0xe) {
         int isGivingUp = 0;
-        if (*(unsigned short*)(menu + HI(0x47a)) > 0x78 || func_ov003_02160a68(menu) != 0 ||
+        if (*(unsigned short*)(menu + HI(0x47a)) > 0x78 || IsPattyPavoMenuCancelPressed_ov003_02160a68(menu) != 0 ||
             g_touchInput.pressed_ != 0) {
             isGivingUp = 1;
         }

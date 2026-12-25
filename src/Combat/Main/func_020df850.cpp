@@ -29,7 +29,7 @@ struct Struct_020df850_4;
 
 typedef int (*Type_020df850)(struct Struct_020df850 *, struct Struct_020dfa68 *);
 
-extern "C" int func_020dfbc0(struct Struct_020df850_4 *);
+extern "C" int GetGroupAndEntryDataSize_020dfbc0(struct Struct_020df850_4 *);
 extern "C" int func_020df77c(struct Struct_020df850 *, struct Struct_020dfa68 *);
 extern "C" int func_020dfa68(struct Struct_020df850 *, Type_020df850);
 extern "C" int func_020dfabc(struct Struct_020df850_3 *, struct Struct_020df850_3 *, char *, Type_020df850);
@@ -59,7 +59,7 @@ extern "C" ARM int func_020df850(struct Struct_020df850_3 *arg0, SafeAllocator *
     if (arg4 < 0) {
         if (arg1 != NULL && arg2 != NULL) {
             memcpy(arg0, arg2, 8);
-            var6 = func_020dfbc0((struct Struct_020df850_4 *)arg0);
+            var6 = GetGroupAndEntryDataSize_020dfbc0((struct Struct_020df850_4 *)arg0);
             var7 = arg0->unknown_4_0_;
             if (var6)
                 arg0->pGroups_8_ = arg1->Allocate(var6);
@@ -68,7 +68,7 @@ extern "C" ARM int func_020df850(struct Struct_020df850_3 *arg0, SafeAllocator *
             arg0->unknown_c_ = var7 ? arg1->Allocate(var7) : NULL;
             if (arg0->pGroups_8_ != NULL) memcpy(arg0->pGroups_8_, (char *)arg2 + 8, var6);
             if (arg0->unknown_c_ != NULL)
-                memcpy(arg0->unknown_c_, (char *)arg2 + (func_020dfbc0((struct Struct_020df850_4 *)arg0) + 8), var7);
+                memcpy(arg0->unknown_c_, (char *)arg2 + (GetGroupAndEntryDataSize_020dfbc0((struct Struct_020df850_4 *)arg0) + 8), var7);
             if ((Type_020df850)func_020df77c) func_020dfa68((struct Struct_020df850 *)arg0, (Type_020df850)func_020df77c);
             arg0->unknown_5_7_ = 1;
         }
@@ -81,7 +81,7 @@ extern "C" ARM int func_020df850(struct Struct_020df850_3 *arg0, SafeAllocator *
             memset(arg0, 0, 0x10);
             arg0->groupCount_0_ = 1;
             arg0->entryCount_2_ = var2->unknown_2_;
-            arg0->pGroups_8_ = arg1->Allocate(func_020dfbc0((struct Struct_020df850_4 *)arg0));
+            arg0->pGroups_8_ = arg1->Allocate(GetGroupAndEntryDataSize_020dfbc0((struct Struct_020df850_4 *)arg0));
             if (arg0->pGroups_8_ != NULL) {
                 memcpy(arg0->pGroups_8_, var2, 8);
                 var3 = (struct Struct_020df850_2 *)arg0->pGroups_8_;

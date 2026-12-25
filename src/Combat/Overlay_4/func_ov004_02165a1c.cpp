@@ -10,7 +10,7 @@ extern "C" unsigned int GetMenuGridCursorRow_ov023_021f9bb0(struct MenuGrid_ov00
 extern "C" int GetSelectedTreasureMapIndex_ov004_021634dc(void* menu);
 extern "C" void func_02011a24(char* arg0, void* arg1);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
-extern "C" void func_ov017_0218d77c(GameResources* arg0, int arg1);
+extern "C" void QueueInnReceptionTask_ov017_0218d77c(GameResources* gameResources, int entryMode);
 
 extern char* gTreasureMapScreen_ov004_02171010;
 
@@ -36,6 +36,6 @@ extern "C" ARM int func_ov004_02165a1c(void* arg0) {
         func_02011a24((char*)var3, var4 + var2 * 0x1c);
     }
     QueueMenuScriptEntry_ov011_021848a0(arg0, 0x73);
-    func_ov017_0218d77c(GetGameResources(), 2);
+    QueueInnReceptionTask_ov017_0218d77c(GetGameResources(), 2);
     return 0;
 }

@@ -62,7 +62,7 @@ struct Struct_ov004_0217101c_3 {
 };
 
 extern "C" void* func_0205ec34();
-extern "C" void func_ov004_02166608(void*);
+extern "C" void RefreshQuestListModeLabels_ov004_02166608(void*);
 extern "C" MenuGrid_ov004_02153e20* func_ov023_021f6524(void*, int);
 extern "C" QuestManager_02065990_3* GetQuestManager_02094d6c();
 extern "C" void GetMessageWindow_020421a0();
@@ -112,7 +112,7 @@ static inline Struct_ov004_0215de9c* inline_ov004_02166bd8(Struct_ov004_0215de9c
 // JPN: RefreshQuestList_ov004_02166bd8
 extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
     func_0205ec34();
-    func_ov004_02166608(menu);
+    RefreshQuestListModeLabels_ov004_02166608(menu);
     short page = 0;
     short pageCount = 1;
     MenuGrid_ov004_02153e20* grid = func_ov023_021f6524(menu, 0x5b);

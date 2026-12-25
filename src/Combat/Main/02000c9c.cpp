@@ -68,7 +68,7 @@ extern "C" void func_ov031_02211c50(int arg0);
 extern "C" int func_0200fb08(Struct_02000c9c_8* arg0);
 extern "C" void func_ov031_0222708c(int arg0, int arg1);
 extern "C" int func_020d6c9c();
-extern "C" void func_020c983c();
+extern "C" void InitializeResetCommandHandler_020c983c();
 extern "C" void func_020c98f0(int arg0);
 void SetInterruptHandler(unsigned int mask, const void* handler);
 void EnableSpecificInterrupts(unsigned int mask);
@@ -389,7 +389,7 @@ extern "C" ARM void main() {
                 }
 #endif
                 func_020d6c9c();
-                func_020c983c();
+                InitializeResetCommandHandler_020c983c();
                 func_020c98f0(1);
                 LoadOverlay_020a1940(&OVERLAY_32_ID);
                 g_touchInput.Unpause();

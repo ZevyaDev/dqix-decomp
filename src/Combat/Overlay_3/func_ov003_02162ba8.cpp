@@ -45,7 +45,7 @@ extern "C" int func_ov003_02160854(unsigned char *);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760 *, int, int);
 extern "C" int func_ov003_02161544(void *);
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44 *);
-extern "C" int func_ov003_02160a68(unsigned char *);
+extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(unsigned char *);
 extern "C" unsigned char *func_02053c6c(unsigned char *);
 extern "C" void ResetPartyFollowTrails_ov003_02161480(unsigned char *);
 extern "C" void func_ov003_02166f40(unsigned char *);
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateDropOffFriendMenu_ov003_02162ba8(unsigned char *pattyM
                 pattyMenu[RO(0x4a4)]++;
             }
         } else {
-            if (func_ov003_02160a68(pattyMenu) == 0) return;
+            if (IsPattyPavoMenuCancelPressed_ov003_02160a68(pattyMenu) == 0) return;
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2 *) (pattyMenu + RO(0x308)));
             *(int *) (pattyMenu + RO(0x470)) = 0;
             CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44 *) menuLayout);

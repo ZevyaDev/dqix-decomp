@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory/HMRFAllocator.h"
 
-extern "C" void func_020bdbe0(SignedAllocatorList* arg0);
+extern "C" void InitializeAllocationList_020bdbe0(SignedAllocatorList* allocationList);
 
 struct Struct_020bdc24 {
     HMRFAllocator* pAllocator_0_;
@@ -13,7 +13,7 @@ extern "C" ARM int AddSoundHeapAllocationList_020bdc24(void* heap) {
     struct Struct_020bdc24* soundHeap = (struct Struct_020bdc24*)heap;
     void* allocationList = soundHeap->pAllocator_0_->Allocate(0x14, 4);
     if (allocationList == NULL) return 0;
-    func_020bdbe0((SignedAllocatorList*)allocationList);
+    InitializeAllocationList_020bdbe0((SignedAllocatorList*)allocationList);
     soundHeap->allocationLists_4_.InsertAtEnd((SignedAllocatorHeader*)allocationList);
     return 1;
 }

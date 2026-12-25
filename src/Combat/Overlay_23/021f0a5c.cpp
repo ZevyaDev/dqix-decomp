@@ -108,7 +108,7 @@ extern "C" unsigned char LearnVocationSpellsAboveLevel_0209aa54(void*, GameObjec
 struct Struct_ov023_021edf54;
 extern "C" int func_ov023_021eea98(Struct_ov023_021edf54*);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void*);
-extern "C" void func_ov023_021d8af8(Struct_ov023_021f03a0_2*);
+extern "C" void CloseResultPanel_ov023_021d8af8(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8cb4(void*, void*);
 extern "C" void SetResultPanelPartyOrder_ov023_021d9988(Struct_ov023_021d9988*, void*, unsigned int);
@@ -213,7 +213,7 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
     } else if (phaseState->state_0_ == 2) {
         if (battleScene->pResultPanel_5588_) {
             CloseAndRedrawTextWindows_ov023_021d8b6c(battleScene->pResultPanel_5588_);
-            func_ov023_021d8af8(battleScene->pResultPanel_5588_);
+            CloseResultPanel_ov023_021d8af8(battleScene->pResultPanel_5588_);
             battleScene->pResultPanel_5588_ = 0;
             return battleScene->step_eac_;
         }

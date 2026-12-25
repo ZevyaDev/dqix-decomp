@@ -176,7 +176,7 @@ struct Struct_ov008_02184a4c_13;
 extern "C" void func_ov008_02187664(Struct_ov008_02184a4c_13*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 #if defined(jpn)
-extern "C" void func_020727f8(void* arg0, const char* arg1, int arg2, void* arg3, unsigned char arg4);
+extern "C" void LoadStringById_020727f8(void* stringList, const char* path, int stringId, void* destination, unsigned char skippedStringCount);
 #endif
 
 extern "C" {
@@ -258,11 +258,11 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
             char* commentText = commentFilePath + 0x80;
             Struct_ov008_02185dc0 stringList;
             ResetStringList_020727d8((StringList_020727d8*)&stringList);
-            func_020727f8(&stringList, data_ov008_0218b400, 1001, commentFilePath, 0);
+            LoadStringById_020727f8(&stringList, data_ov008_0218b400, 1001, commentFilePath, 0);
             Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
             ResetStringList_020727d8((StringList_020727d8*)&stringList);
             unsigned char gender = protagonist->unknown_150_->gender_49c_0_;
-            func_020727f8(&stringList, commentFilePath, CLEAR_TITLE, commentText, gender);
+            LoadStringById_020727f8(&stringList, commentFilePath, CLEAR_TITLE, commentText, gender);
 #else
             char* gp2Path = battleRecords->unknown_b8_;
             char* innerFilePath = gp2Path + 0x80;

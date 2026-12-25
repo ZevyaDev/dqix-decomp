@@ -24,7 +24,7 @@ extern "C" int IsCameraTurningEnabled_020a27c4(struct Struct_020676e0* camera);
 extern "C" int func_ov003_02160854(void* arg0);
 
 struct Struct_ov003_02160a68;
-extern "C" int func_ov003_02160a68(struct Struct_ov003_02160a68* arg0);
+extern "C" int IsPattyPavoMenuCancelPressed_ov003_02160a68(struct Struct_ov003_02160a68* pattyMenu);
 
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -59,7 +59,7 @@ extern "C" ARM int UpdatePattyMenuYesNoChoice_ov003_02161344(char* pattyMenu) {
             answer = 1;
         }
     } else {
-        if (func_ov003_02160a68((struct Struct_ov003_02160a68*)pattyMenu) != 0) {
+        if (IsPattyPavoMenuCancelPressed_ov003_02160a68((struct Struct_ov003_02160a68*)pattyMenu) != 0) {
             answer = -1;
         }
     }

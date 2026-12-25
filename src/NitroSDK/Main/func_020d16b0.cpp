@@ -62,7 +62,7 @@ extern "C" void func_020d1564(int arg0);
 extern "C" unsigned int func_020d1540(int arg0, Struct_020d135c_3* arg1);
 
 extern "C" {
-    void func_020d14e4(unsigned short arg0, Struct_020d135c_3* arg1);
+    void AcquireGBABusWithIRQDisabled_020d14e4(unsigned short owner, Struct_020d135c_3* lockState);
     int func_020d135c();
     void func_020ca408(const void* arg0, void* arg1, unsigned int arg2);
     void WaitByLoop(int arg0);
@@ -87,7 +87,7 @@ extern "C" ARM void func_020d16b0() {
     var2 = *(volatile unsigned short*)0x04000208;
     *(volatile unsigned short*)0x04000208 = 1;
 
-    func_020d14e4(gIsGBAHeaderAcknowledged_0211214c.unknown_2_, &var0);
+    AcquireGBABusWithIRQDisabled_020d14e4(gIsGBAHeaderAcknowledged_0211214c.unknown_2_, &var0);
     {
         int var3 = (*(volatile unsigned short*)0x04000204 & 0x8000) >> 15;
         int var4[2];

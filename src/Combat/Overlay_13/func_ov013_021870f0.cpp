@@ -26,7 +26,7 @@ extern "C" void ClearSkillEntryList_0208df10(Struct_0208df10* skillEntries);
 extern "C" void* func_02053c6c(unsigned char* arg0);
 extern "C" signed char GetVocationSkill_020dd11c(unsigned int vocation, unsigned int index);
 struct Struct_0208df20;
-extern "C" void func_0208df20(Struct_0208df20* arg0, void* arg1, int arg2, int arg3, int arg4, void* arg5);
+extern "C" void LoadSkillEntryList_0208df20(Struct_0208df20* skillEntries, void* allocator, int skillNameFile, int skillNameFileSize, int skills, void* skillCount);
 struct BGLayer_02020cb8;
 struct BGLayer_02020cb8_5;
 struct BGLayer_0204b12c;
@@ -251,7 +251,7 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
                     skills = vocationSkills;
                 }
             }
-            func_0208df20((Struct_0208df20*)panel->skillEntryTable_c_, &panelAllocators[2], (int)skillNameFile, skillNameFileSize, (int)skills, (void*)5);
+            LoadSkillEntryList_0208df20((Struct_0208df20*)panel->skillEntryTable_c_, &panelAllocators[2], (int)skillNameFile, skillNameFileSize, (int)skills, (void*)5);
             loader->RemoveTask(panel->loadTaskId_5c_);
             panel->loadTaskId_5c_ = -1;
             panel->loadStep_66_++;

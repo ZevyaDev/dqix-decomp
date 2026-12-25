@@ -37,7 +37,7 @@ extern "C" void RebuildFieldPartyOrder_ov017_02191108(void*, int, int, int, int)
 extern "C" void CloseChurch_ov003_02158d4c(Struct_ov017_021ba998*);
 extern "C" int GetChurchSavedScreenLayers_ov003_0215916c(void*);
 extern "C" void EnablePlayerControl_020397c0(void*);
-extern "C" void func_ov017_021ba94c(Struct_ov017_021ba998_2*);
+extern "C" void FreeChurchTaskMemory_ov017_021ba94c(Struct_ov017_021ba998_2*);
 extern AllocatorUnion gMainHeap_02114e20;
 #define REG_DISPCNT (*(volatile unsigned int*)0x04000000)
 
@@ -90,7 +90,7 @@ extern "C" ARM void UpdateChurchTask_ov017_021ba998(Struct_ov017_021ba998_2* chu
         ClearFlags04((GameResources*)gameResources, 0xc0);
         EnablePlayerControl_020397c0(currentLeader);
         ClearCameraFlags_020a28b0(camera, 3);
-        func_ov017_021ba94c(churchTask);
+        FreeChurchTaskMemory_ov017_021ba94c(churchTask);
         LoadFileTables_020a0c0c();
         churchTask->isFinished_1_ = 1;
     }

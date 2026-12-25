@@ -49,7 +49,7 @@ extern "C" void func_0202f0c4(void* arg0, int arg1, int arg2);
 extern "C" void* GetColorFade_020704fc();
 struct Struct_020708c8;
 extern "C" void StartColorFadeToClear_020708c8(Struct_020708c8*, unsigned int);
-extern "C" void func_0209c278(void* arg0);
+extern "C" void ResetAndCloseMusicArchive_0209c278(void* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern "C" void func_ov028_021d9714();
@@ -163,7 +163,7 @@ extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov0
     REG_DISPSTAT_304 &= ~0x8000;
     if (TestFlags00(resources, 0x1000) != 0) {
 #if !defined(jpn)
-        func_0209c278(gMusicManager_02109bf4);
+        ResetAndCloseMusicArchive_0209c278(gMusicManager_02109bf4);
         OpenMusicArchive_0209c290(gMusicManager_02109bf4);
         LoadSoundEffectSet_0205ea20(gSoundEffectManager_02108760, 0x64);
 #endif

@@ -47,7 +47,7 @@ extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*,int);
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" {
 void GetZone3D_02012fe4();
-void* func_ov000_02174504(Struct_ov000_0217ab8c_2*);
+void* GetListedEnemyCount_ov000_02174504(Struct_ov000_0217ab8c_2*);
 int func_ov000_0217c2a0(void*);int FindSavedActionIndex_ov000_0217aa78(void*,int,int);
 void UpdatePanelUsableAbilities_ov000_0217c32c(void*);void func_ov000_02171c04(void*);
 }
@@ -67,7 +67,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
     bool isConfirmed=isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((TextWindowManager_0205da38*)panel->pWindowManager_38_,20);
     if(isConfirmed){
         panel->isTargetListReopening_444_=0;
-        data_ov000_02184294.unknown_0_=func_ov000_02174504(data_ov000_02184294.pBattleUI_8_);
+        data_ov000_02184294.unknown_0_=GetListedEnemyCount_ov000_02174504(data_ov000_02184294.pBattleUI_8_);
         switch(commandState->commandType_14_){
         case 0:
             panel->cursorMarkRebuildWindowId_43d_=panel->commandState_8_.windowStack_8_[panel->commandState_8_.windowStackTop_10_];

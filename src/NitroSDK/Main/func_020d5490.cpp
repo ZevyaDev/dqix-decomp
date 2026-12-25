@@ -4,12 +4,12 @@ extern "C" int CheckWirelessState_020d424c(int, int);
 extern "C" int SendWirelessCommand_020d40bc(int, int);
 extern "C" void SetWirelessCommandCallback_020d404c(int command, int callback);
 
-// USA: func_020d5490
-extern "C" ARM int func_020d5490(int arg0) {
-    int var0 = CheckWirelessState_020d424c(1, 5);
-    if (var0 != 0) return var0;
-    SetWirelessCommandCallback_020d404c(0xb, arg0);
-    var0 = SendWirelessCommand_020d40bc(0xb, 0);
-    if (var0 == 0) var0 = 2;
-    return var0;
+// USA: StopWirelessSearch_020d5490
+extern "C" ARM int StopWirelessSearch_020d5490(int callback) {
+    int result = CheckWirelessState_020d424c(1, 5);
+    if (result != 0) return result;
+    SetWirelessCommandCallback_020d404c(0xb, callback);
+    result = SendWirelessCommand_020d40bc(0xb, 0);
+    if (result == 0) result = 2;
+    return result;
 }

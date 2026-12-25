@@ -816,7 +816,7 @@ ARM int MessageWindow_02021b84::func_020656e4(int arg0) {
         npcTargetFacing_1844_);
 
     if (GetNPCTargetFacing_020409e0(var0) ==
-        func_02040a20(var0)) {
+        GetNPCFacing_02040a20(var0)) {
         isTurningNPC_19b6_ = 0;
         var1 = 0;
     }

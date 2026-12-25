@@ -17,11 +17,11 @@ enum { Enum_ov004_02166608_0 = 1 };
 enum { Enum_ov004_02166608_0 = 0 };
 #endif
 
-// USA: func_ov004_02166608
-extern "C" ARM void func_ov004_02166608(void* arg0) {
-	struct Struct_ov004_02166608* var0 = (&gQuestList_ov004_0217101c)[Enum_ov004_02166608_0];
-	SetMenuTextLabelStringId_ov023_021f645c(arg0, 0xaa, var0->isExtraQuestList_50_6_ + 1, 0xf);
-	func_ov023_021f6680(arg0, 0x15);
-	SetMenuTextLabelStringId_ov023_021f645c(arg0, 0xa0, var0->isSortedByStatus_50_7_ + 3, 0xf);
-	func_ov023_021f6680(arg0, 0x16);
+// USA: RefreshQuestListModeLabels_ov004_02166608
+extern "C" ARM void RefreshQuestListModeLabels_ov004_02166608(void* menu) {
+	struct Struct_ov004_02166608* questList = (&gQuestList_ov004_0217101c)[Enum_ov004_02166608_0];
+	SetMenuTextLabelStringId_ov023_021f645c(menu, 0xaa, questList->isExtraQuestList_50_6_ + 1, 0xf);
+	func_ov023_021f6680(menu, 0x15);
+	SetMenuTextLabelStringId_ov023_021f645c(menu, 0xa0, questList->isSortedByStatus_50_7_ + 3, 0xf);
+	func_ov023_021f6680(menu, 0x16);
 }

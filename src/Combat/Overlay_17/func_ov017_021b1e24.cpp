@@ -11,7 +11,7 @@ extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void func_ov031_02243518(void* arg0, int arg1);
 extern "C" void func_ov031_02243690(Struct_ov017_021b1e24* arg0);
 extern "C" void ResetAndCloseSoundEffectArchive_0205e92c(void* manager);
-extern "C" void func_0209c278(void* arg0);
+extern "C" void ResetAndCloseMusicArchive_0209c278(void* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
 extern char gSoundEffectManager_02108760;
@@ -67,7 +67,7 @@ extern "C" ARM void UpdateWirelessTask_ov017_021b1e24(Struct_ov017_021b1e24_3* w
         wirelessTask->allocator_c_.CreateTypeA(wirelessTask->pAllocator_8_->Allocate(blockSize), blockSize);
         wirelessTask->allocator_c_.Reset();
         ResetAndCloseSoundEffectArchive_0205e92c(&gSoundEffectManager_02108760);
-        func_0209c278(&gMusicManager_02109bf4);
+        ResetAndCloseMusicArchive_0209c278(&gMusicManager_02109bf4);
         LoadOverlay_020a1940(OVERLAY_ID(31));
         func_ov031_02243518(wirelessTask->pWirelessSession_24_, wirelessTask->modeFlags_21_);
         wirelessTask->pWirelessSession_24_->pAllocator_28_ = &wirelessTask->allocator_c_;
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateWirelessTask_ov017_021b1e24(Struct_ov017_021b1e24_3* w
         return;
     }
     LoadOverlay_020a1940(OVERLAY_ID(32));
-    func_0209c278(&gMusicManager_02109bf4);
+    ResetAndCloseMusicArchive_0209c278(&gMusicManager_02109bf4);
     OpenMusicArchive_0209c290(&gMusicManager_02109bf4);
     ResetAndCloseSoundEffectArchive_0205e92c(&gSoundEffectManager_02108760);
     LoadSoundEffectSet_0205ea20(&gSoundEffectManager_02108760, 100);

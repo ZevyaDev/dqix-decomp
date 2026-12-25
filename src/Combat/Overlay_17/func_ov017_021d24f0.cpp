@@ -11,7 +11,7 @@ struct QueueNode_0201bdac;
 struct Queue_0201bdac_2;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 
-extern "C" void func_ov017_021c2b28(void* arg0, unsigned char arg1, unsigned char arg2);
+extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char partyMemberIndex);
 
 struct Struct_ov017_021d24f0 {
     char unknown_0_[4];
@@ -36,6 +36,6 @@ extern "C" ARM void func_ov017_021d24f0(void* arg0, Struct_ov017_021d24f0* arg1,
     if (IsTypeInQueue_02046b60((struct Queue_02038598_5*)var1, 0x1a)) return;
     struct QueueNode_0201bdac* var4 = *(struct QueueNode_0201bdac**)((char*)var0 + 0x3000 + Enum_ov017_021d24f0_2992);
     if (*((unsigned char*)var4 + 2) != 0) return;
-    func_ov017_021c2b28((void*)var4, 1, arg1->unknown_4_);
+    ResetSafePassageTask_ov017_021c2b28((void*)var4, 1, arg1->unknown_4_);
     AppendToQueue_020469b4(var1, var4);
 }

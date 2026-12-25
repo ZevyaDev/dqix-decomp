@@ -20,7 +20,7 @@ struct NPC_0203dce4 {
 
 extern "C" void SetNPCFacing_02040af0(NPC_0203dce4* npc, int angle);
 extern "C" int GetNPCTargetFacing_020409e0(NPC_0203dce4* npc);
-extern "C" int func_02040a20(NPC_0203dce4* arg0);
+extern "C" int GetNPCFacing_02040a20(NPC_0203dce4* npc);
 
 extern "C" int GetSpriteFacing_0203cdd0(Struct_0203cdd0 *sprite);
 extern "C" int GetNPCData_02040528(int *npc);

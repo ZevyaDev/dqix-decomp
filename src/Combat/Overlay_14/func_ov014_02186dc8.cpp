@@ -15,10 +15,10 @@ struct MenuLayout_0207fd88;
 extern "C" unsigned int CopyMenuLayoutBGScreenDataToVRAM_0207fd88(MenuLayout_0207fd88*);
 extern "C" void DrawDefeatedMonsterPage_ov014_02185c90(char*);
 
-// USA: func_ov014_02186dc8
-extern "C" ARM void func_ov014_02186dc8(char* arg0) {
-    if (*(unsigned char*)(arg0 + 0x17a) != 0) {
-        CopyMenuLayoutBGScreenDataToVRAM_0207fd88((MenuLayout_0207fd88*)(*(unsigned int*)(arg0 + 0xc0)));
+// USA: CopyDefeatedMonsterListToVRAM_ov014_02186dc8
+extern "C" ARM void CopyDefeatedMonsterListToVRAM_ov014_02186dc8(char* defeatedMonsterList) {
+    if (*(unsigned char*)(defeatedMonsterList + 0x17a) != 0) {
+        CopyMenuLayoutBGScreenDataToVRAM_0207fd88((MenuLayout_0207fd88*)(*(unsigned int*)(defeatedMonsterList + 0xc0)));
     }
-    DrawDefeatedMonsterPage_ov014_02185c90(arg0);
+    DrawDefeatedMonsterPage_ov014_02185c90(defeatedMonsterList);
 }

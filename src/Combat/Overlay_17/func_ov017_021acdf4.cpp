@@ -155,7 +155,7 @@ extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
 extern "C" int GetCameraTargetObjectIndex_020a277c(void* camera);
 extern "C" void SetCameraTargetObjectIndex_020a2770(void* camera, short targetObjectIndex);
-extern "C" void func_0205ec20(void* arg0, void* arg1, int arg2);
+extern "C" void StopSoundEffect_0205ec20(void* manager, void* handle, int fadeDuration);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(GameResources* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void FreeTeleportTaskAllocator_ov017_021adb1c(Struct_ov017_021acdf4* task);
@@ -480,7 +480,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
             task->targetObjectIndex_1f_ = GetCameraTargetObjectIndex_020a277c(camera);
             SetCameraTargetObjectIndex_020a2770(camera, -1);
             *(Vector3i*)(camera + 0x10) = task->cameraTarget_20_;
-            func_0205ec20(&gSoundEffectManager_02108760, 0, 0);
+            StopSoundEffect_0205ec20(&gSoundEffectManager_02108760, 0, 0);
             PlayExtraSoundEffect_0205ebfc(&gSoundEffectManager_02108760, 1, 0);
             task->state_1c_++;
         }

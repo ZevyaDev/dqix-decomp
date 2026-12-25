@@ -81,7 +81,7 @@ extern "C" {
 Struct_ov014_02184f78* FilterAndSortMonsterList_020974b0(Struct_020974b0* monsterList, int family, int, bool isSortedByName, int, short* outItemCount);
 void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov014_02186bc8* defeatedMonsterList);
 void OpenMenuLayoutWindow_020813ec(Struct_ov000_0217ab8c* menuLayout, short windowId);
-bool func_ov014_02186f10(Struct_ov014_02186bc8* arg0);
+bool IsDefeatedMonsterListConfirmPressed_ov014_02186f10(Struct_ov014_02186bc8* defeatedMonsterList);
 }
 
 extern char gSoundEffectManager_02108760[];
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov014_02187c04(Struct_ov014_02186bc8* arg0)
     else if (arg0->stateStep_17b_ == 1)
     {
         arg0->pCursorTextId_d0_ = &arg0->unknown_172_;
-        if (func_ov014_02186f10(arg0))
+        if (IsDefeatedMonsterListConfirmPressed_ov014_02186f10(arg0))
         {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
             ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->keyRepeat_14c_);

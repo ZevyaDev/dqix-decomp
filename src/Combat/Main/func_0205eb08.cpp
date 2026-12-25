@@ -9,8 +9,8 @@ struct Struct_02108760_4 {
     int extraSetBaseHeapState_c0_;
 };
 
-// USA: func_0205eb08
-extern "C" ARM void func_0205eb08(struct Struct_02108760_4* arg0) {
-    RestoreSoundHeapState_0203aa80(arg0, arg0->baseSetHeapState_b8_);
-    arg0->extraSetBaseHeapState_c0_ = arg0->baseSetHeapState_b8_;
+// USA: RestoreBaseSetSoundHeapState_0205eb08
+extern "C" ARM void RestoreBaseSetSoundHeapState_0205eb08(struct Struct_02108760_4* manager) {
+    RestoreSoundHeapState_0203aa80(manager, manager->baseSetHeapState_b8_);
+    manager->extraSetBaseHeapState_c0_ = manager->baseSetHeapState_b8_;
 }

@@ -91,7 +91,7 @@ static inline void inline_ov027_021dc680(Struct_ov027_021dc680_3* arg0, const St
 
 int data_ov027_021dd8f8 = 1;
 
-extern "C" unsigned short func_020d4dd4(void);
+extern "C" unsigned short GetNextClockSeededSequenceNumber_020d4dd4(void);
 extern "C" void func_020ca3ec(int arg0, void* arg1, unsigned int arg2);
 extern "C" void func_020ca390(int arg0, void* arg1, unsigned int arg2);
 extern "C" unsigned int func_ov027_021dc618(void);
@@ -108,7 +108,7 @@ extern "C" ARM int func_ov027_021dc680(void* arg0, const Struct_ov027_021dc680_2
 	var0 = (Struct_ov027_021dc680_3*)(((unsigned int)arg0 + 31) & ~31);
 	var1 = (Struct_ov027_021dc680*)(((unsigned int)var0 + sizeof(Struct_ov027_021dc680_3) + 31) & ~31);
 	if (arg3 == 0x10000) {
-		arg3 = func_020d4dd4();
+		arg3 = GetNextClockSeededSequenceNumber_020d4dd4();
 	}
 	var2 = DisableIRQInterrupts();
 	data_ov027_021dd8f2 = 0xffff;

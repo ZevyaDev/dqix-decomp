@@ -8,18 +8,18 @@ extern int gMessageWindowSpritePathFormat_020ef7c4;
 
 struct Struct_0202f310 { char unknown_0_[0x28]; };
 
-// USA: func_0202f310
-extern "C" ARM void func_0202f310(char* arg0, void* arg1, void* arg2) {
-    struct Struct_0202f310 var0;
-    char* var1;
-    int var2;
-    var1 = arg0;
-    for (var2 = 0; var2 < 8; var2++) {
-        int var3;
-        sprintf((char*)(&var0), (const char*)(&gMessageWindowSpritePathFormat_020ef7c4), var2);
-        var3 = GetFileFromNARCInMemory((const char*)&var0);
-        ((SPRSprite*)(var1))->Reset();
-        ((SPRSprite*)(var1))->LoadFromSPR((const void*)(var3), (SafeAllocator*)(arg1));
-        var1 += 0x88;
+// USA: LoadMessageWindowSprites_0202f310
+extern "C" ARM void LoadMessageWindowSprites_0202f310(char* sprites, void* allocator, void* arg2) {
+    struct Struct_0202f310 path;
+    char* sprite;
+    int i;
+    sprite = sprites;
+    for (i = 0; i < 8; i++) {
+        int spriteFile;
+        sprintf((char*)(&path), (const char*)(&gMessageWindowSpritePathFormat_020ef7c4), i);
+        spriteFile = GetFileFromNARCInMemory((const char*)&path);
+        ((SPRSprite*)(sprite))->Reset();
+        ((SPRSprite*)(sprite))->LoadFromSPR((const void*)(spriteFile), (SafeAllocator*)(allocator));
+        sprite += 0x88;
     }
 }

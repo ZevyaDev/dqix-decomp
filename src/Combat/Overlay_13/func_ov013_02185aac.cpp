@@ -29,42 +29,42 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 
 extern int data_ov013_02187d98;
 
-// USA: func_ov013_02185aac
-extern "C" ARM void func_ov013_02185aac(unsigned char* arg0) {
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + R(0x34, 0x38)), 0, 2);
+// USA: OpenSkillPointAllocationYesNoWindow_ov013_02185aac
+extern "C" ARM void OpenSkillPointAllocationYesNoWindow_ov013_02185aac(unsigned char* allocationWindows) {
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(allocationWindows + R(0x34, 0x38)), 0, 2);
 
-    *(unsigned short*)(arg0 + R(0xd4, 0xd8)) = 7;
-    *(unsigned short*)(arg0 + R(0xd6, 0xda)) = 5;
-    *(unsigned short*)(arg0 + R(0xd8, 0xdc)) = 0x19;
-    *(unsigned short*)(arg0 + R(0xda, 0xde)) = 0x13;
-    *(unsigned short*)(arg0 + R(0xdc, 0xe0)) = 0xc;
-    *(unsigned short*)(arg0 + R(0xde, 0xe2)) = 7;
-    *(unsigned short*)(arg0 + R(0xe0, 0xe4)) = 0xa;
-    *(unsigned short*)(arg0 + R(0xe2, 0xe6)) = 0x10;
-    arg0[R(0xe5, 0xe9)] = 3;
+    *(unsigned short*)(allocationWindows + R(0xd4, 0xd8)) = 7;
+    *(unsigned short*)(allocationWindows + R(0xd6, 0xda)) = 5;
+    *(unsigned short*)(allocationWindows + R(0xd8, 0xdc)) = 0x19;
+    *(unsigned short*)(allocationWindows + R(0xda, 0xde)) = 0x13;
+    *(unsigned short*)(allocationWindows + R(0xdc, 0xe0)) = 0xc;
+    *(unsigned short*)(allocationWindows + R(0xde, 0xe2)) = 7;
+    *(unsigned short*)(allocationWindows + R(0xe0, 0xe4)) = 0xa;
+    *(unsigned short*)(allocationWindows + R(0xe2, 0xe6)) = 0x10;
+    allocationWindows[R(0xe5, 0xe9)] = 3;
 
-    if (arg0[R(0x5cc, 0x640)] != 0) arg0[R(0xe9, 0xed)] = 0;
-    else arg0[R(0xe9, 0xed)] = 1;
+    if (allocationWindows[R(0x5cc, 0x640)] != 0) allocationWindows[R(0xe9, 0xed)] = 0;
+    else allocationWindows[R(0xe9, 0xed)] = 1;
 
-    memset(*(void**)(arg0 + R(0x5e0, 0x658)), 0, R(0x800, 0x960));
+    memset(*(void**)(allocationWindows + R(0x5e0, 0x658)), 0, R(0x800, 0x960));
 
-    BuildSkillPointAllocationYesNoWindowText_ov013_02185be0(arg0, *(void**)(arg0 + R(0x5e0, 0x658)));
+    BuildSkillPointAllocationYesNoWindowText_ov013_02185be0(allocationWindows, *(void**)(allocationWindows + R(0x5e0, 0x658)));
 
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + R(0x34, 0x38), *(void**)(arg0 + R(0x5e0, 0x658)), 0, 0, 0, 1, (int)&data_ov013_02187d98);
+    OpenTextWindow_0205d304(allocationWindows + R(0x34, 0x38), *(void**)(allocationWindows + R(0x5e0, 0x658)), 0, 0, 0, 1, (int)&data_ov013_02187d98);
 #else
-    OpenTextWindow_0205d304(arg0 + R(0x34, 0x38), *(void**)(arg0 + R(0x5e0, 0x658)), 0, 0, 0, 1, (int)&data_ov013_02187d98, 1);
+    OpenTextWindow_0205d304(allocationWindows + R(0x34, 0x38), *(void**)(allocationWindows + R(0x5e0, 0x658)), 0, 0, 0, 1, (int)&data_ov013_02187d98, 1);
 #endif
 
-    arg0[R(0xe5, 0xe9)] = 3;
-    *(int*)(arg0 + R(0x3c, 0x40)) = 1;
-    *(int*)(arg0 + R(0x8c, 0x90)) = 1;
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(arg0 + R(0x38, 0x3c)), 1, 2, 0);
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(arg0 + R(0x88, 0x8c)), 1, 2, 0);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(arg0 + R(0x38, 0x3c)), 2);
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(arg0 + R(0x88, 0x8c)), 2);
+    allocationWindows[R(0xe5, 0xe9)] = 3;
+    *(int*)(allocationWindows + R(0x3c, 0x40)) = 1;
+    *(int*)(allocationWindows + R(0x8c, 0x90)) = 1;
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(allocationWindows + R(0x38, 0x3c)), 1, 2, 0);
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)(allocationWindows + R(0x88, 0x8c)), 1, 2, 0);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(allocationWindows + R(0x38, 0x3c)), 2);
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)(allocationWindows + R(0x88, 0x8c)), 2);
 
-    int var0 = *(int*)(arg0 + R(0x5e8, 0x660));
-    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(arg0 + R(0x38, 0x3c)), var0);
-    SetMenuCursorIndex_0205bb04(arg0 + R(0x88, 0x8c), var0);
+    int cursorIndex = *(int*)(allocationWindows + R(0x5e8, 0x660));
+    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)(allocationWindows + R(0x38, 0x3c)), cursorIndex);
+    SetMenuCursorIndex_0205bb04(allocationWindows + R(0x88, 0x8c), cursorIndex);
 }

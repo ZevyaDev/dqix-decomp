@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 #include "Memory/SafeAllocator.h"
 
-extern "C" ARM void func_020543ec(char* arg0, char* arg1);
+extern "C" ARM void InitPartyMemberSlotTextureArenas_020543ec(char* slot, char* textureArena);
 
 extern unsigned int gPartyMemberSlotAllocatorSizeTable_020e7c40[];
 
@@ -26,7 +26,7 @@ extern "C" ARM void InitPartyMemberSlotAllocators_020542b4(struct PartyMemberSlo
         slot->allocators_4_[i].CreateTypeA(block, blockSize);
     }
 
-    func_020543ec((char*)slot, textureArena);
+    InitPartyMemberSlotTextureArenas_020543ec((char*)slot, textureArena);
 
     block = sourceAllocator->Allocate(0x2000);
     VectorizedMemset(block, 0, 0x2000);

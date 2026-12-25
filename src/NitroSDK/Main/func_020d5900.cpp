@@ -13,7 +13,7 @@
 extern "C" void* GetWirelessDriver_020d41d8(void);
 extern "C" int CheckWirelessDriverStarted_020d41e8(void);
 extern "C" void SetWirelessCommandCallback_020d404c(int command, int callback);
-extern "C" int func_020d4168(void* arg0, unsigned int arg1);
+extern "C" int SendWirelessRequest_020d4168(void* request, unsigned int requestSize);
 extern "C" void func_020ca3ec(int arg0, void* arg1, int arg2);
 extern "C" void func_020ca408(void* arg0, void* arg1, int arg2);
 
@@ -33,6 +33,6 @@ extern "C" ARM int func_020d5900(int arg0, void* arg1) {
     func_020ca3ec(0, &var1, 0x20);
     var1.unknown_0_ = 0x23;
     func_020ca408(arg1, var1.unknown_4_, 0x1c);
-    int var2 = func_020d4168(&var1, 0x20);
+    int var2 = SendWirelessRequest_020d4168(&var1, 0x20);
     return (var2 == 0) ? 2 : var2;
 }

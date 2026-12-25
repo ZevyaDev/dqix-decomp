@@ -10,22 +10,22 @@ struct Struct_0205f9cc {
 
 extern char data_02108844;
 
-// USA: func_020643fc
-extern "C" ARM void func_020643fc(void* arg0, struct Struct_0205f9cc* arg1) {
-    struct Struct_0205f9cc* var0 = *(struct Struct_0205f9cc**)(&data_02108844 + 0x47c);
-    struct Struct_0205f9cc* var1;
-    if (var0 == NULL) {
-        *(struct Struct_0205f9cc**)(&data_02108844 + 0x47c) = arg1;
+// USA: AppendTriggerByType_020643fc
+extern "C" ARM void AppendTriggerByType_020643fc(void* arg0, struct Struct_0205f9cc* trigger) {
+    struct Struct_0205f9cc* currentTrigger = *(struct Struct_0205f9cc**)(&data_02108844 + 0x47c);
+    struct Struct_0205f9cc* previousTrigger;
+    if (currentTrigger == NULL) {
+        *(struct Struct_0205f9cc**)(&data_02108844 + 0x47c) = trigger;
         return;
     }
-    while (var0 != NULL) {
-        if (var0->triggerType_6_ == arg1->triggerType_6_) {
-            while (var0->pNextSameType_10_ != NULL) var0 = var0->pNextSameType_10_;
-            var0->pNextSameType_10_ = arg1;
+    while (currentTrigger != NULL) {
+        if (currentTrigger->triggerType_6_ == trigger->triggerType_6_) {
+            while (currentTrigger->pNextSameType_10_ != NULL) currentTrigger = currentTrigger->pNextSameType_10_;
+            currentTrigger->pNextSameType_10_ = trigger;
             return;
         }
-        var1 = var0;
-        var0 = var0->pNextType_14_;
+        previousTrigger = currentTrigger;
+        currentTrigger = currentTrigger->pNextType_14_;
     }
-    if (var0 == NULL) var1->pNextType_14_ = arg1;
+    if (currentTrigger == NULL) previousTrigger->pNextType_14_ = trigger;
 }

@@ -30,7 +30,7 @@ extern "C" void ClearStoryChapterFlags_0206e080(char* flagManager, int storyReco
 extern "C" void ClearStoryStepFlags_0206e0d0(char* flagManager, int storyRecordIndex);
 extern "C" void func_0206ebf4(char* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
-extern "C" void func_0206df14(unsigned char* arg0);
+extern "C" void ApplyStoryRecord_0206df14(unsigned char* flagManager);
 
 // USA: AdvanceStoryRecord_020703c8
 extern "C" ARM void AdvanceStoryRecord_020703c8(int storyRecordIndex, int chapter, int step, int subStep) {
@@ -56,5 +56,5 @@ extern "C" ARM void AdvanceStoryRecord_020703c8(int storyRecordIndex, int chapte
     if (IsLocalWirelessOn_0202b7d8(wireless) != 0 && IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
         SendFlagManagerChange_ov017_021d0924(2, storyRecordIndex, 0, subStep | (chapter << 10 | step << 5));
     }
-    func_0206df14((unsigned char*)flagManager);
+    ApplyStoryRecord_0206df14((unsigned char*)flagManager);
 }

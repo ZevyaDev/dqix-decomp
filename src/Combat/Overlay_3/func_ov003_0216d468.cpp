@@ -18,7 +18,7 @@ extern "C" void FillBGUnderTextWindows_0205da88(void*, int, int, int);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274*);
 extern "C" void func_ov003_0216d990(void* arg0);
 #if defined(jpn)
-extern "C" void func_ov003_0216dcf0(void* arg0);
+extern "C" void DrawInnReceptionCursorSprite_ov003_0216dcf0(void* reception);
 #else
 extern "C" void func_ov004_0216dcf0(void* arg0);
 #endif
@@ -41,7 +41,7 @@ extern "C" ARM void DrawInnReception2D_ov003_0216d468(void* reception) {
     }
     func_ov003_0216d990(receptionBytes);
 #if defined(jpn)
-    func_ov003_0216dcf0(receptionBytes);
+    DrawInnReceptionCursorSprite_ov003_0216dcf0(receptionBytes);
 #else
     func_ov004_0216dcf0(receptionBytes);
 #endif

@@ -20,7 +20,7 @@ extern "C" void StageBattleAction_ov025_021db8d8(void* battleScene);
 extern "C" void* func_ov000_02169a58(char* arg0, int arg1);
 
 struct Struct_02013fb4;
-extern "C" ARM void func_ov000_0216d1c4(int arg0, struct Struct_02013fb4* arg1, int arg2, int* arg3);
+extern "C" ARM void ParseBACTData_ov000_0216d1c4(int allocator, struct Struct_02013fb4* bactData, int bactSize, int* outFirstEntry);
 
 extern int data_ov025_021ef404;
 extern char data_ov025_021ef454[];
@@ -59,7 +59,7 @@ extern "C" ARM void StartLoadedBACTEntry_ov025_021dc694(void* battleScene) {
         unsigned int scriptSize = 0;
         if (GetFileInNarc(archiveFile, fileName, &scriptData, &scriptSize, 0)) {
             int bactEntry = 0;
-            func_ov000_0216d1c4((int)(sceneBytes + 0x30), (struct Struct_02013fb4*)scriptData, scriptSize, &bactEntry);
+            ParseBACTData_ov000_0216d1c4((int)(sceneBytes + 0x30), (struct Struct_02013fb4*)scriptData, scriptSize, &bactEntry);
             if (bactEntry != 0) {
                 ResetBACTResources_ov025_021e88d8(sceneBytes + Enum_ov025_021dc694_680);
                 func_ov025_021e8a40(sceneBytes + Enum_ov025_021dc694_680, (int)(sceneBytes + 0x30), (int)(sceneBytes + Enum_ov025_021dc694_332));

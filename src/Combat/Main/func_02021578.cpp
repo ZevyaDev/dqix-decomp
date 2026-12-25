@@ -31,7 +31,7 @@ extern "C" void func_02021428(void* arg0, int arg1);
 
 extern "C" int func_020420e8(void* arg0, int arg1);
 
-extern "C" void func_0203b66c(char* arg0);
+extern "C" void ResetBGVRAMManager_0203b66c(char* bgVRAMManager);
 extern "C" void func_0203bd78(char* arg0);
 extern "C" void ResetOAMManager_0203bd24(char* oamManager);
 extern "C" void FillBGScreenBuffer_0203b718(void* bgVRAMManager, int screen, int bg, int fillByte);
@@ -49,7 +49,7 @@ extern "C" void func_020211b0(char* arg0, int* arg1);
 #else
 #endif
 extern "C" int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWaitingForVBlank);
-extern "C" void func_02020aa0(void* arg0);
+extern "C" void DrawAllPartyMemberPanelTexts_02020aa0(void* subScreenDisplay);
 #if defined(jpn)
 extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int loadTaskId, SafeAllocator* allocator);
 #else
@@ -144,7 +144,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         if (IsBrightnessWithinValidRange((GameResources*)gameResources, true) != 0) return;
         ResetSubScreenDisplay_02020720(subScreenDisplay);
         func_02020838(subScreenDisplay);
-        func_0203b66c(bgVRAMManager);
+        ResetBGVRAMManager_0203b66c(bgVRAMManager);
         allocator->Reset();
         func_0203bd78(oamManager);
         ResetOAMManager_0203bd24(oamManager);
@@ -234,7 +234,7 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
         memcpy(subScreenDisplay->mapNameBackgroundTile_bf0_, subObjVRAM + 0x2c20, 0x40);
         UploadMapNamePlate_02023330(subScreenDisplay, 1);
 #endif
-        func_02020aa0(subScreenDisplay);
+        DrawAllPartyMemberPanelTexts_02020aa0(subScreenDisplay);
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     }
     if (subScreenDisplay->step_9c2_ == REGION_VALUE(5, 6)) {

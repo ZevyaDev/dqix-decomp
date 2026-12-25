@@ -21,14 +21,14 @@ struct Struct_ov017_021ba94c {
 	void* pChurch_1c_;
 };
 
-// USA: func_ov017_021ba94c
-extern "C" ARM void func_ov017_021ba94c(struct Struct_ov017_021ba94c* arg0) {
-	if (arg0->pChurch_1c_ != NULL) {
+// USA: FreeChurchTaskMemory_ov017_021ba94c
+extern "C" ARM void FreeChurchTaskMemory_ov017_021ba94c(struct Struct_ov017_021ba94c* task) {
+	if (task->pChurch_1c_ != NULL) {
 		func_020a1e54(1);
-		arg0->pChurch_1c_ = NULL;
+		task->pChurch_1c_ = NULL;
 	}
 
-	void* var0 = arg0->allocator_8_.GetSignedAllocator();
-	arg0->allocator_8_.Destroy();
-	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, var0);
+	void* block = task->allocator_8_.GetSignedAllocator();
+	task->allocator_8_.Destroy();
+	func_02012da4((AllocatorUnion*)&gMainHeap_02114e20, block);
 }

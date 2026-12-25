@@ -30,31 +30,31 @@ struct Struct_ov003_02160a68 {
     char unknown_0_[Enum_ov003_02160a68_804];
     struct MenuLayout_0207fdcc_2* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_02160a68_912 - Enum_ov003_02160a68_808];
-    struct YesNoWindow_020e28dc* unknown_390_;
+    struct YesNoWindow_020e28dc* pYesNoWindow_390_;
     char unknown_394_[Enum_ov003_02160a68_1160 - Enum_ov003_02160a68_916];
-    short unknown_488_;
+    short activeWindowId_488_;
 };
 
-// USA: func_ov003_02160a68
-extern "C" ARM int func_ov003_02160a68(struct Struct_ov003_02160a68* arg0) {
-    int var0 = 0;
-    unsigned char* var1 = (unsigned char*)GetResources_0200fb8c((int*)GameState::GetInstance());
+// USA: IsPattyPavoMenuCancelPressed_ov003_02160a68
+extern "C" ARM int IsPattyPavoMenuCancelPressed_ov003_02160a68(struct Struct_ov003_02160a68* pattyMenu) {
+    int isCancelPressed = 0;
+    unsigned char* gameResources = (unsigned char*)GetResources_0200fb8c((int*)GameState::GetInstance());
     if (g_keyManager.TestKeysPressed(2)) {
-        if (IsInputCooldownOver_ov017_021a4e70(var1)) {
-            var0 = 1;
+        if (IsInputCooldownOver_ov017_021a4e70(gameResources)) {
+            isCancelPressed = 1;
         }
     }
 
-    if (IsYesNoWindowOpen_020e28dc(arg0->unknown_390_)) {
-        if (IsYesNoWindowCancelPressed_020e2984(arg0->unknown_390_)) {
-            var0 = 1;
+    if (IsYesNoWindowOpen_020e28dc(pattyMenu->pYesNoWindow_390_)) {
+        if (IsYesNoWindowCancelPressed_020e2984(pattyMenu->pYesNoWindow_390_)) {
+            isCancelPressed = 1;
         }
     } else if (g_touchInput.pressed_ != 0) {
-        int var2, var3;
-        g_touchInput.GetTouchPoint(&var2, &var3);
-        if (!IsPointInMenuLayoutWindow_02080d54(arg0->pMenuLayout_324_, arg0->unknown_488_, (short)var2, (short)var3)) {
-            var0 = 1;
+        int touchX, touchY;
+        g_touchInput.GetTouchPoint(&touchX, &touchY);
+        if (!IsPointInMenuLayoutWindow_02080d54(pattyMenu->pMenuLayout_324_, pattyMenu->activeWindowId_488_, (short)touchX, (short)touchY)) {
+            isCancelPressed = 1;
         }
     }
-    return var0;
+    return isCancelPressed;
 }

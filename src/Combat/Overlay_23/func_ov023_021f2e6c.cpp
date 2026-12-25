@@ -47,7 +47,7 @@ struct Struct_ov023_021f2e6c_9 { int unknown_0_[0x15]; };
 extern "C" Struct_ov023_021f2e6c_4* GetQuestManager_02094d6c(void);
 extern "C" unsigned char* GetMessageWindow_020421a0(void);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void* panel);
-extern "C" void func_ov023_021d8af8(void* arg0);
+extern "C" void CloseResultPanel_ov023_021d8af8(void* resultPanel);
 extern "C" void func_ov000_0215fa84(void* arg0, short* arg1, short* arg2, short* arg3);
 struct QuestManager_0205faf4_7;
 extern "C" void* FindAcceptedQuest_02096134(QuestManager_0205faf4_7*, int);
@@ -155,7 +155,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
     if (state == 0) {
         if (*(void**)(battleScene + Enum_ov023_021f2e6c_21896) != 0) {
             CloseAndRedrawTextWindows_ov023_021d8b6c(*(void**)(battleScene + Enum_ov023_021f2e6c_21896));
-            func_ov023_021d8af8(*(void**)(battleScene + Enum_ov023_021f2e6c_21896));
+            CloseResultPanel_ov023_021d8af8(*(void**)(battleScene + Enum_ov023_021f2e6c_21896));
             *(void**)(battleScene + Enum_ov023_021f2e6c_21896) = 0;
         }
         *(void**)(battleScene + Enum_ov023_021f2e6c_21904) = 0;

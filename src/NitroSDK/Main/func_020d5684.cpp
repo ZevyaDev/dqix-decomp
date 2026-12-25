@@ -81,9 +81,9 @@ extern "C" void func_020ca408(const void* arg0, void* arg1, unsigned long arg2);
 extern "C" int CheckWirelessState_020d424c(int stateCount, ...);
 extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
 extern "C" int func_020d4900();
-extern "C" int func_020d4894();
+extern "C" int GetMinWirelessSendBufferSize_020d4894();
 extern "C" void SetWirelessCommandCallback_020d404c(int command, int callback);
-extern "C" int func_020d4168(void* arg0, unsigned int arg1);
+extern "C" int SendWirelessRequest_020d4168(void* request, unsigned int requestSize);
 
 // USA: func_020d5684
 extern "C" ARM int func_020d5684(Type_020d42e0 arg0, unsigned short* arg1, unsigned short arg2,
@@ -111,7 +111,7 @@ extern "C" ARM int func_020d5684(Type_020d42e0 arg0, unsigned short* arg1, unsig
     {
         if (arg2 < func_020d4900())
             return 6;
-        if (arg4 < func_020d4894())
+        if (arg4 < GetMinWirelessSendBufferSize_020d4894())
             return 6;
     }
     SetWirelessCommandCallback_020d404c(0xe, (int)arg0);
@@ -125,7 +125,7 @@ extern "C" ARM int func_020d5684(Type_020d42e0 arg0, unsigned short* arg1, unsig
         var3.unknown_10_ = arg4;
         func_020ca3ec(0, &var3.unknown_14_, sizeof(Struct_020d5684_3));
         func_020ca408(arg5, &var3.unknown_30_, sizeof(Struct_020d5684));
-        var0 = func_020d4168(&var3, sizeof(Struct_020d5684_2));
+        var0 = SendWirelessRequest_020d4168(&var3, sizeof(Struct_020d5684_2));
     }
     if (var0 != 0)
         return var0;

@@ -1,11 +1,11 @@
 #include <globaldefs.h>
 
 extern "C" int rand(void);
-extern "C" void func_0203ef7c(void*);
+extern "C" void InitNPCSprite_0203ef7c(void*);
 
 // USA: InitNPCSprite_0203c794
 extern "C" ARM void InitNPCSprite_0203c794(void* sprite) {
-    func_0203ef7c(sprite);
+    InitNPCSprite_0203ef7c(sprite);
     *(int*)((char*)sprite + 0x60) = 0;
     *(int*)((char*)sprite + 0x64) = 0;
     *(int*)((char*)sprite + 0x68) = 0x324;

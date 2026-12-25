@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_02026f34 func_02026898
-#endif
 #include "GameState/GameState.h"
 
 #if defined(jpn)
@@ -76,55 +73,55 @@ enum { Enum_02026f34_1880 = 0x6ac, Enum_02026f34_1884 = 0x6b0 };
 enum { Enum_02026f34_1880 = 0x758, Enum_02026f34_1884 = 0x75c };
 #endif
 
-// USA: func_02026f34
-extern "C" ARM void func_02026f34(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: UpdatePartyMemberPanels_02026f34
+extern "C" ARM void UpdatePartyMemberPanels_02026f34(void* display) {
+    unsigned char* subScreenDisplay = (unsigned char*)display;
     if (func_02046708((GlobalFlags_02012de8*)func_020d6c00(), 0x41)) return;
 
-    GameState* var1 = GameState::GetInstance();
-    unsigned int var2 = var1->GetEffectiveDeltaTime();
+    GameState* gameState = GameState::GetInstance();
+    unsigned int deltaTime = gameState->GetEffectiveDeltaTime();
 
-    for (int var3 = 0; var3 < var0[Enum_02026f34_1884]; var3++) {
-        unsigned char* var4 = var0 + var3;
-        unsigned char var5 = var4[Enum_02026f34_1880];
-        Struct_020fdc60_4* var6;
-        Struct_020fdcb0_5* var7;
-        unsigned int var8 = (unsigned char)(1 << var5);
+    for (int i = 0; i < subScreenDisplay[Enum_02026f34_1884]; i++) {
+        unsigned char* slotBase = subScreenDisplay + i;
+        unsigned char partyMemberIndex = slotBase[Enum_02026f34_1880];
+        Struct_020fdc60_4* panel;
+        Struct_020fdcb0_5* stats;
+        unsigned int memberBit = (unsigned char)(1 << partyMemberIndex);
 
-        if (!(var0[0x55d] & var8)) continue;
+        if (!(subScreenDisplay[0x55d] & memberBit)) continue;
 
-        var6 = (Struct_020fdc60_4*)((char*)gPartyMemberPanels_020fdc60 + var3 * 0x14);
-        var7 = (Struct_020fdcb0_5*)((char*)gPartyStatsCache_020fdcb0 + (var5 << 5));
-        void* var9 = var1->GetPartyMemberByIndex(var5);
-        if (var9 == NULL) continue;
+        panel = (Struct_020fdc60_4*)((char*)gPartyMemberPanels_020fdc60 + i * 0x14);
+        stats = (Struct_020fdcb0_5*)((char*)gPartyStatsCache_020fdcb0 + (partyMemberIndex << 5));
+        void* partyMember = gameState->GetPartyMemberByIndex(partyMemberIndex);
+        if (partyMember == NULL) continue;
 
-        int var10 = 0;
-        if (var7->hasStatsChanged_1c_) var10 = 0x7d0;
+        int showTime = 0;
+        if (stats->hasStatsChanged_1c_) showTime = 0x7d0;
 
-        if (var7->hasLabelChanged_1d_ || (var0[0x55e] & var8)) {
-            DrawPartyMemberPanelText_020200c0((signed char)var5, (char*)var0 + 0xe8 + var5 * 0x28);
-            var0[0x55e] &= ~var8;
+        if (stats->hasLabelChanged_1d_ || (subScreenDisplay[0x55e] & memberBit)) {
+            DrawPartyMemberPanelText_020200c0((signed char)partyMemberIndex, (char*)subScreenDisplay + 0xe8 + partyMemberIndex * 0x28);
+            subScreenDisplay[0x55e] &= ~memberBit;
         }
 
         if (gPartyMemberPanels_020fdc60[0].flags_2_ & 2) {
-            ShowPartyMemberPanel_0201fbac((struct Struct_0201fbac*)var6);
+            ShowPartyMemberPanel_0201fbac((struct Struct_0201fbac*)panel);
         } else {
-            if ((var6->flags_2_ & 1) && ((Struct_02026f34*)var9)->battleId_1b2_ == 0) {
-                var6->flags_2_ &= ~1;
-                var6->showTime_4_ = 0x7d0;
-            } else if (((Struct_02026f34*)var9)->battleId_1b2_ != 0) {
-                ShowPartyMemberPanel_0201fbac((struct Struct_0201fbac*)var6);
-                var6->flags_2_ |= 1;
-            } else if (var10 > 0 && (var0 + var5)[0x558]) {
-                ShowPartyMemberPanelForTime_0201fc40((struct Struct_0201fc40*)var6, var10);
+            if ((panel->flags_2_ & 1) && ((Struct_02026f34*)partyMember)->battleId_1b2_ == 0) {
+                panel->flags_2_ &= ~1;
+                panel->showTime_4_ = 0x7d0;
+            } else if (((Struct_02026f34*)partyMember)->battleId_1b2_ != 0) {
+                ShowPartyMemberPanel_0201fbac((struct Struct_0201fbac*)panel);
+                panel->flags_2_ |= 1;
+            } else if (showTime > 0 && (subScreenDisplay + partyMemberIndex)[0x558]) {
+                ShowPartyMemberPanelForTime_0201fc40((struct Struct_0201fc40*)panel, showTime);
             }
         }
-        ((Type_02026f34)UpdatePartyMemberPanelSlide_0201fa2c)(var6, var2, var5);
+        ((Type_02026f34)UpdatePartyMemberPanelSlide_0201fa2c)(panel, deltaTime, partyMemberIndex);
 
-        if (var7->hasStatsChanged_1c_) {
-            (var0 + var5)[0x558] = 1;
+        if (stats->hasStatsChanged_1c_) {
+            (subScreenDisplay + partyMemberIndex)[0x558] = 1;
         }
-        var7->hasLabelChanged_1d_ = 0;
-        var7->hasStatsChanged_1c_ = 0;
+        stats->hasLabelChanged_1d_ = 0;
+        stats->hasStatsChanged_1c_ = 0;
     }
 }

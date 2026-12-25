@@ -3,9 +3,9 @@
 struct Struct_020d3084;
 struct Struct_020d30b4;
 struct Struct_020d3108;
-extern "C" void func_020d3084(Struct_020d3084* arg0, int arg1);
-extern "C" void func_020d30b4(Struct_020d30b4* arg0, char arg1, int arg2);
-extern "C" void func_020d3108(Struct_020d3108* arg0, char* arg1, int arg2);
+extern "C" void AppendBoundedChar_020d3084(Struct_020d3084* output, int character);
+extern "C" void AppendRepeatedBoundedChar_020d30b4(Struct_020d30b4* output, char character, int count);
+extern "C" void AppendBoundedText_020d3108(Struct_020d3108* output, char* text, int count);
 
 struct Struct_020d3160 {
     unsigned long remainingLength_0_;
@@ -14,15 +14,15 @@ struct Struct_020d3160 {
 };
 
 static inline void inline_020d3160(Struct_020d3160* arg0, char arg1) {
-    func_020d3084((Struct_020d3084*)arg0, arg1);
+    AppendBoundedChar_020d3084((Struct_020d3084*)arg0, arg1);
 }
 
 static inline void inline_020d3160_2(Struct_020d3160* arg0, char arg1, int arg2) {
-    func_020d30b4((Struct_020d30b4*)arg0, arg1, arg2);
+    AppendRepeatedBoundedChar_020d30b4((Struct_020d30b4*)arg0, arg1, arg2);
 }
 
 static inline void inline_020d3160_3(Struct_020d3160* arg0, const char* arg1, int arg2) {
-    func_020d3108((Struct_020d3108*)arg0, (char*)arg1, arg2);
+    AppendBoundedText_020d3108((Struct_020d3108*)arg0, (char*)arg1, arg2);
 }
 
 #define va_arg(list, ty) (*(ty*)((list += 4) - 4))

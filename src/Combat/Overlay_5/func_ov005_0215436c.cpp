@@ -24,8 +24,8 @@ extern "C" void InitEquipMenuKeyCursor_ov005_021571d0(void* equipMenuUI);
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" int* GetBGVRAMManager_0203b628();
-extern "C" void func_0203b678(int* arg0, int arg1, int arg2);
-extern "C" void func_0203b66c(char*);
+extern "C" void ReserveFirstBGTile_0203b678(int* bgVRAMManager, int isSubScreen, int bgIndex);
+extern "C" void ResetBGVRAMManager_0203b66c(char*);
 extern "C" void ResetBGVRAMManager_0203b634(char*);
 struct BGLayer_02020cb8_5;
 struct BGLayer_0204b12c;
@@ -193,8 +193,8 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
         Set3DClearColorAndDepth_020c5588(0, 0, 0x7fff, 0, 0);
         SetFlags04((GameResources*)gameResources, 0x800);
         int* bgVRAMManager = GetBGVRAMManager_0203b628();
-        func_0203b678(bgVRAMManager, 0, 1);
-        func_0203b66c((char*)bgVRAMManager);
+        ReserveFirstBGTile_0203b678(bgVRAMManager, 0, 1);
+        ResetBGVRAMManager_0203b66c((char*)bgVRAMManager);
         ResetBGVRAMManager_0203b634((char*)bgVRAMManager);
 
         ((BGLayer*)((unsigned char*)&equipMenuUI->bgLayers_e84_[0]))->ConfigureTextMode(0);

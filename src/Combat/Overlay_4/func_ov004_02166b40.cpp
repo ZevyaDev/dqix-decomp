@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int GetMenuGridCursorCell_ov023_021f6558(void* menu, int gridId);
-extern "C" void func_ov004_021660f4(void);
+extern "C" void ClearShownQuestList_ov004_021660f4(void);
 extern "C" void func_ov004_02165f2c(void);
 extern "C" void func_ov004_02165ef4(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov004_02166b40(void* arg0) {
     }
 
     if (var2 != 0) {
-        func_ov004_021660f4();
+        ClearShownQuestList_ov004_021660f4();
         func_ov004_02165f2c();
         func_ov004_02165ef4(arg0);
         QueueMenuScriptEntry_ov011_021848a0(arg0, 0x12d);

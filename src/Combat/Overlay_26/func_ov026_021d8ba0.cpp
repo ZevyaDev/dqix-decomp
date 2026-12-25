@@ -163,7 +163,7 @@ extern "C" char* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int func_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void SetSpriteText_0203c108(Struct_0203c108_3*, char*);
-extern "C" void func_ov000_021744f4(int, void*);
+extern "C" void SetListedEnemyCount_ov000_021744f4(int, void*);
 extern "C" void func_ov000_02176054(void*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void* GetBattleCommand_02053dc0(Struct_02053dc0*);
@@ -783,7 +783,7 @@ state1:
                 }
             }
 #endif
-            func_ov000_021744f4((int)battleScene->unknown_3760_, (void*)listedEnemyCount);
+            SetListedEnemyCount_ov000_021744f4((int)battleScene->unknown_3760_, (void*)listedEnemyCount);
             groups = battle->unknown_81b0_;
             battleScene->aliveEnemyCount_54bc_ = groups->unknown_1_0_;
         }

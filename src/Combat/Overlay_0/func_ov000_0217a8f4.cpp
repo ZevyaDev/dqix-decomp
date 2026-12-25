@@ -42,7 +42,7 @@ extern Struct_ov000_02183548 gPanelWindowTileOffsetTable_ov000_02183548[];
 extern Struct_ov000_021834d4 gPanelMenuAttachedWindowPairs_ov000_021834d4[];
 
 extern "C" PartyMemberPanel_ov000_0217a8f4* FindPartyMemberPanel_ov000_02161318(BattleUI_ov000_0217a8f4_3* battleUI, int memberIndex);
-extern "C" void func_ov000_02176210(TextWindowManager_0205d81c* arg0, int arg1, int arg2);
+extern "C" void PositionAttachedWindowPair_ov000_02176210(TextWindowManager_0205d81c* windowManager, int windowId, int attachedWindowId);
 extern "C" void SetTouchMenuCursorEntryRects_0205d904(unsigned char* windowManager);
 
 // USA: PositionPanelMenuWindows_ov000_0217a8f4
@@ -68,11 +68,11 @@ extern "C" ARM void PositionPanelMenuWindows_ov000_0217a8f4(BattleUI_ov000_0217a
         }
     }
 #if defined(jpn)
-    func_ov000_02176210(&battleUI->windowManager_188_, 7, 33);
-    func_ov000_02176210(&battleUI->windowManager_188_, 15, 34);
-    func_ov000_02176210(&battleUI->windowManager_188_, 16, 35);
-    func_ov000_02176210(&battleUI->windowManager_188_, 17, 36);
-    func_ov000_02176210(&battleUI->windowManager_188_, 21, 22);
+    PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, 7, 33);
+    PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, 15, 34);
+    PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, 16, 35);
+    PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, 17, 36);
+    PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, 21, 22);
 
 #else
     Struct_ov000_021834d4* windowPair = gPanelMenuAttachedWindowPairs_ov000_021834d4;
@@ -80,7 +80,7 @@ extern "C" ARM void PositionPanelMenuWindows_ov000_0217a8f4(BattleUI_ov000_0217a
         if (windowPair->windowId_0_ == 0xff) {
             break;
         }
-        func_ov000_02176210(&battleUI->windowManager_188_, windowPair->windowId_0_, windowPair->attachedWindowId_1_);
+        PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, windowPair->windowId_0_, windowPair->attachedWindowId_1_);
         windowPair++;
     }
 

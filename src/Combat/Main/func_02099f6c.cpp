@@ -19,20 +19,20 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 extern char gWeaponPlacementPath_020f15d4[];
 extern char data_020f15c4[];
 
-// USA: func_02099f6c
-extern "C" ARM void func_02099f6c(char* arg0) {
-    int var0;
-    char var1[0x430];
+// USA: LoadWeaponPlacements_02099f6c
+extern "C" ARM void LoadWeaponPlacements_02099f6c(char* weaponPlacements) {
+    int fileSize;
+    char script[0x430];
 
-    memset(arg0, 0, 0x150);
+    memset(weaponPlacements, 0, 0x150);
     BackgroundLoader::AddLockGlobal();
 
-    struct Struct_02013fb4* var2 = (struct Struct_02013fb4*)LoadFileIntoMemory(gWeaponPlacementPath_020f15d4, g_fileScratchSpace, (unsigned int*)&var0);
-    if (var2 != 0) {
-        ((Script*)((struct Struct_0201f040*)var1))->Initialize();
-        ((Script*)var1)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f15c4);
-        ((Script*)((struct Struct_0201f040_2*)var1))->Load(var2, var0);
-        ((Script*)((struct Struct_0201f040_3*)var1))->Execute();
+    struct Struct_02013fb4* fileData = (struct Struct_02013fb4*)LoadFileIntoMemory(gWeaponPlacementPath_020f15d4, g_fileScratchSpace, (unsigned int*)&fileSize);
+    if (fileData != 0) {
+        ((Script*)((struct Struct_0201f040*)script))->Initialize();
+        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f15c4);
+        ((Script*)((struct Struct_0201f040_2*)script))->Load(fileData, fileSize);
+        ((Script*)((struct Struct_0201f040_3*)script))->Execute();
     }
     BackgroundLoader::RemoveLockGlobal();
 }

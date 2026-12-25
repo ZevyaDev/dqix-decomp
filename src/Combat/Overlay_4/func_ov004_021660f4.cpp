@@ -2,7 +2,7 @@
 
 struct Struct_ov004_021660f4 {
     char unknown_0_[8];
-    int unknown_8_;
+    int pNext_8_;
 };
 
 struct Struct_ov004_021660f4_2 {
@@ -21,33 +21,33 @@ extern struct Struct_ov004_021660f4_2* gQuestList_ov004_0217101c;
 #define CONTEXT_VALUE gQuestList_ov004_0217101c
 #endif
 
-// USA: func_ov004_021660f4
-extern "C" ARM void func_ov004_021660f4(void) {
-    struct Struct_ov004_021660f4* var0[2];
-    short var1[2];
+// USA: ClearShownQuestList_ov004_021660f4
+extern "C" ARM void ClearShownQuestList_ov004_021660f4(void) {
+    struct Struct_ov004_021660f4* questLists[2];
+    short questCounts[2];
 #if defined(jpn)
-    short var3 = 0;
+    short i = 0;
 #endif
-    struct Struct_ov004_021660f4_2* var2 = CONTEXT_VALUE;
-    var0[0] = var2->pQuestLists_0_[0];
-    var0[1] = var2->pQuestLists_0_[1];
-    var1[0] = var2->questCounts_48_[0];
-    var1[1] = var2->questCounts_48_[1];
+    struct Struct_ov004_021660f4_2* questList = CONTEXT_VALUE;
+    questLists[0] = questList->pQuestLists_0_[0];
+    questLists[1] = questList->pQuestLists_0_[1];
+    questCounts[0] = questList->questCounts_48_[0];
+    questCounts[1] = questList->questCounts_48_[1];
 
 #if defined(jpn)
-    for (; var3 < 2; var3++) {
+    for (; i < 2; i++) {
 #else
-    short var3;
-    for (var3 = 0; var3 < 2; var3++) {
+    short i;
+    for (i = 0; i < 2; i++) {
 #endif
-        struct Struct_ov004_021660f4* var4 = var0[var3];
-        short var5 = var1[var3];
-        short var6;
-        for (var6 = 0; var6 < var5; var6++) {
-            var4->unknown_8_ = 0;
-            var4 = (struct Struct_ov004_021660f4*)((char*)var4 + 0xc);
+        struct Struct_ov004_021660f4* quest = questLists[i];
+        short questCount = questCounts[i];
+        short j;
+        for (j = 0; j < questCount; j++) {
+            quest->pNext_8_ = 0;
+            quest = (struct Struct_ov004_021660f4*)((char*)quest + 0xc);
         }
     }
-    var2->pFirstShownQuest_8_ = 0;
-    var2->shownQuestCount_4c_ = 0;
+    questList->pFirstShownQuest_8_ = 0;
+    questList->shownQuestCount_4c_ = 0;
 }

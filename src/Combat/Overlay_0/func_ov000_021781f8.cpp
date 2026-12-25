@@ -27,39 +27,39 @@ struct Struct_ov000_021781f8 {
     int y_48_;
 };
 
-// USA: func_ov000_021781f8
-extern "C" ARM void func_ov000_021781f8(char* arg0, struct Struct_ov000_021781f8* arg1) {
-    char* var0;
-    char* var1;
+// USA: ShowItemDescriptionWindow_ov000_021781f8
+extern "C" ARM void ShowItemDescriptionWindow_ov000_021781f8(char* battleUI, struct Struct_ov000_021781f8* panel) {
+    char* shownText;
+    char* windowManager;
 #if !defined(jpn)
-    char var2[0x800];
+    char wrappedText[0x800];
 #endif
-    char* var3 = *(char**)(GetMessageWindow_020421a0() + Enum_ov000_021781f8_92);
-    memset(var3, 0, Enum_ov000_021781f8_2400);
-    func_020dcfc8(*(short*)(arg0 + 0x26 + *(signed char*)(arg0 + Enum_ov000_021781f8_7535) * 2), var3);
+    char* description = *(char**)(GetMessageWindow_020421a0() + Enum_ov000_021781f8_92);
+    memset(description, 0, Enum_ov000_021781f8_2400);
+    func_020dcfc8(*(short*)(battleUI + 0x26 + *(signed char*)(battleUI + Enum_ov000_021781f8_7535) * 2), description);
 #if !defined(jpn)
-    func_02046608(GetMessageWindow_020421a0(), 0xa, var3, var2, 0x72, 0, 0);
+    func_02046608(GetMessageWindow_020421a0(), 0xa, description, wrappedText, 0x72, 0, 0);
 #endif
-    var1 = arg0 + 0x188;
+    windowManager = battleUI + 0x188;
 #if defined(jpn)
-    var0 = var3;
+    shownText = description;
 #else
-    var0 = var2;
+    shownText = wrappedText;
 #endif
-    if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)var1, 0x21)) {
-        APPLY_TEXT((struct TextWindowManager_0205d5d0*)var1, 0x21, var0);
+    if (FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)windowManager, 0x21)) {
+        APPLY_TEXT((struct TextWindowManager_0205d5d0*)windowManager, 0x21, shownText);
         return;
     }
-    int var4 = arg1->x_44_;
-    int var5 = arg1->y_48_;
-    *(short*)(var1 + 0xa0) = Enum_ov000_021781f8_16;
-    *(short*)(var1 + 0xa2) = Enum_ov000_021781f8_8;
-    *(short*)(var1 + 0xa4) = (var4 >> 3) + Enum_ov000_021781f8_16_2;
-    *(short*)(var1 + 0xa6) = var5 >> 3;
-    *(short*)(var1 + 0xa8) = 7;
-    *(short*)(var1 + 0xaa) = Enum_ov000_021781f8_5;
-    *(short*)(var1 + 0xac) = 0xa;
-    *(short*)(var1 + 0xae) = 0xe;
-    *(unsigned char*)(var1 + 0xb1) = 0x21;
-    DRAW_TEXT(var1, var0);
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
+    *(short*)(windowManager + 0xa0) = Enum_ov000_021781f8_16;
+    *(short*)(windowManager + 0xa2) = Enum_ov000_021781f8_8;
+    *(short*)(windowManager + 0xa4) = (panelX >> 3) + Enum_ov000_021781f8_16_2;
+    *(short*)(windowManager + 0xa6) = panelY >> 3;
+    *(short*)(windowManager + 0xa8) = 7;
+    *(short*)(windowManager + 0xaa) = Enum_ov000_021781f8_5;
+    *(short*)(windowManager + 0xac) = 0xa;
+    *(short*)(windowManager + 0xae) = 0xe;
+    *(unsigned char*)(windowManager + 0xb1) = 0x21;
+    DRAW_TEXT(windowManager, shownText);
 }

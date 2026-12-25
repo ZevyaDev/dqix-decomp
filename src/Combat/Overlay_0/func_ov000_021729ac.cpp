@@ -45,8 +45,8 @@ extern "C" void func_02046608(void* arg0, int arg1, char* arg2, void* arg3, int 
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 extern "C" int* GetBGVRAMManager_0203b628();
-extern "C" void func_0203b678(int* arg0, int arg1, int arg2);
-extern "C" void func_0203b66c(char*);
+extern "C" void ReserveFirstBGTile_0203b678(int* bgVRAMManager, int isSubScreen, int bgIndex);
+extern "C" void ResetBGVRAMManager_0203b66c(char*);
 extern "C" void ResetBGVRAMManager_0203b634(char*);
 extern "C" void SetBG0SubControl_ov000_02172944(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
 extern "C" void SetBG1SubControl_ov000_02172978(int screenSize, int colorMode, int screenBase, int characterBase, int extPaletteSlot);
@@ -378,9 +378,9 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
         }
     } else if (battleUI->step_908_ == 5) {
         int* bgVRAMManager = GetBGVRAMManager_0203b628();
-        func_0203b678(bgVRAMManager, 1, 0);
-        func_0203b678(bgVRAMManager, 1, 1);
-        func_0203b66c((char*)bgVRAMManager);
+        ReserveFirstBGTile_0203b678(bgVRAMManager, 1, 0);
+        ReserveFirstBGTile_0203b678(bgVRAMManager, 1, 1);
+        ResetBGVRAMManager_0203b66c((char*)bgVRAMManager);
         ResetBGVRAMManager_0203b634((char*)bgVRAMManager);
         SetBG0SubControl_ov000_02172944(0, battleUI->savedSubBG0Control_180_.colorMode_0_7_, 5, battleUI->savedSubBG0Control_180_.characterBase_0_2_, battleUI->savedSubBG1Control_182_.extPaletteSlot_1_5_);
         SetBG1SubControl_ov000_02172978(0, battleUI->savedSubBG1Control_182_.colorMode_0_7_, 6, battleUI->savedSubBG1Control_182_.characterBase_0_2_, battleUI->savedSubBG1Control_182_.extPaletteSlot_1_5_);
