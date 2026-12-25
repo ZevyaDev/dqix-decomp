@@ -13,8 +13,8 @@ struct Struct_ov005_021571d0 {
     int unknown_0_;
     int unknown_4_;
     char unknown_8_[0x3c - 0x8];
-    unsigned char unknown_3c_;
-    unsigned char unknown_3d_;
+    unsigned char hasColumnWrap_3c_;
+    unsigned char hasRowWrap_3d_;
 };
 
 struct Struct_ov005_02153954 {
@@ -32,64 +32,64 @@ extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int colu
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
-// USA: func_ov005_021571d0
-extern "C" ARM void func_ov005_021571d0(Struct_ov005_02153954* arg0) {
-    int var0;
-    short var1;
-    int var2;
-    int var3;
-    int var4;
-    short var5;
-    unsigned char var6;
-    unsigned char var7;
-    switch (arg0->unknown_3db8_) {
+// USA: InitEquipMenuKeyCursor_ov005_021571d0
+extern "C" ARM void InitEquipMenuKeyCursor_ov005_021571d0(Struct_ov005_02153954* equipMenuUI) {
+    int columnCount;
+    short rowCount;
+    int isRowMajor;
+    int itemCount;
+    int pageCount;
+    short cursorIndex;
+    unsigned char hasColumnWrap;
+    unsigned char hasRowWrap;
+    switch (equipMenuUI->unknown_3db8_) {
     case 0:
-        var1 = 8;
-        var0 = 1;
-        var2 = 0;
-        var3 = 8;
-        var4 = 1;
-        var6 = 0;
-        var7 = 1;
-        var5 = arg0->unknown_3dbc_;
+        rowCount = 8;
+        columnCount = 1;
+        isRowMajor = 0;
+        itemCount = 8;
+        pageCount = 1;
+        hasColumnWrap = 0;
+        hasRowWrap = 1;
+        cursorIndex = equipMenuUI->unknown_3dbc_;
         break;
     case 2:
-        var1 = 1;
-        var0 = 8;
-        var2 = 0;
-        var4 = 1;
-        var3 = 8;
-        var6 = 1;
-        var7 = 0;
-        var5 = arg0->unknown_3dbc_;
+        rowCount = 1;
+        columnCount = 8;
+        isRowMajor = 0;
+        pageCount = 1;
+        itemCount = 8;
+        hasColumnWrap = 1;
+        hasRowWrap = 0;
+        cursorIndex = equipMenuUI->unknown_3dbc_;
         break;
     case 3:
-        var1 = 1;
-        var0 = 8;
-        var2 = 0;
-        var4 = 1;
-        var3 = 8;
-        var6 = 1;
-        var7 = 0;
-        var5 = arg0->unknown_3dbc_;
+        rowCount = 1;
+        columnCount = 8;
+        isRowMajor = 0;
+        pageCount = 1;
+        itemCount = 8;
+        hasColumnWrap = 1;
+        hasRowWrap = 0;
+        cursorIndex = equipMenuUI->unknown_3dbc_;
         break;
     case 4:
     case 6:
-        var2 = 1;
-        var0 = 4;
-        var1 = 4;
-        var4 = 1;
-        var6 = 1;
-        var5 = arg0->unknown_3dbb_ - 8;
-        var3 = 0x10;
-        var7 = 0;
+        isRowMajor = 1;
+        columnCount = 4;
+        rowCount = 4;
+        pageCount = 1;
+        hasColumnWrap = 1;
+        cursorIndex = equipMenuUI->unknown_3dbb_ - 8;
+        itemCount = 0x10;
+        hasRowWrap = 0;
         break;
     }
-    InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)&arg0->unknown_19f4_);
-    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&arg0->unknown_19f4_, var0, var1, var2);
-    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&arg0->unknown_19f4_, var3);
-    arg0->unknown_19f4_.unknown_4_ = var4;
-    SetMenuCursorIndex_0205bb04(&arg0->unknown_19f4_, var5);
-    arg0->unknown_19f4_.unknown_3c_ = var6;
-    arg0->unknown_19f4_.unknown_3d_ = var7;
+    InitKeyMenuCursor_0205bef8((KeyMenuCursor_0205bef8*)&equipMenuUI->unknown_19f4_);
+    SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)&equipMenuUI->unknown_19f4_, columnCount, rowCount, isRowMajor);
+    SetMenuCursorItemCount_0205bacc((MenuCursor_0205bacc*)&equipMenuUI->unknown_19f4_, itemCount);
+    equipMenuUI->unknown_19f4_.unknown_4_ = pageCount;
+    SetMenuCursorIndex_0205bb04(&equipMenuUI->unknown_19f4_, cursorIndex);
+    equipMenuUI->unknown_19f4_.hasColumnWrap_3c_ = hasColumnWrap;
+    equipMenuUI->unknown_19f4_.hasRowWrap_3d_ = hasRowWrap;
 }

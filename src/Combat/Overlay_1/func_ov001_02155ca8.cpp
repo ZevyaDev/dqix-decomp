@@ -18,7 +18,7 @@ struct WirelessLock_0208ab34_2;
 extern "C" void func_020e3468(struct WirelessLock_0208ab34_2* arg0, int arg1);
 extern "C" void QueueWirelessLockRequest_020e3368(unsigned char* lockTable, unsigned char lockId);
 struct Struct_ov001_02154de4;
-extern "C" int func_ov001_02154de4(struct Struct_ov001_02154de4* arg0);
+extern "C" int StartEventScriptOrQueueLoads_ov001_02154de4(struct Struct_ov001_02154de4* eventTask);
 
 struct Struct_ov001_02155ca8 {
     char unknown_0_[0xa];
@@ -54,5 +54,5 @@ extern "C" ARM int UpdateEventWirelessLockState_ov001_02155ca8(struct Struct_ov0
             }
         }
     }
-    return func_ov001_02154de4((struct Struct_ov001_02154de4*)eventTask);
+    return StartEventScriptOrQueueLoads_ov001_02154de4((struct Struct_ov001_02154de4*)eventTask);
 }

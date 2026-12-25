@@ -171,7 +171,7 @@ void SetNPCPlacement_02040530(struct Struct_ov001_021539d8* npc, void* placement
 void SetNPCData_02040520(struct Struct_ov001_021539d8* npc, struct Struct_ov001_021539d8_2* npcData);
 void LoadNPCSprite_0203f02c(struct Struct_ov001_021539d8_12* sprite, char* spriteFileName, SafeAllocator* allocator, struct Struct_ov001_021539d8_7* textureArena, void* fileData, unsigned int fileSize);
 void SetNPCSpriteAnimation_0203f138(struct Struct_ov001_021539d8_12* sprite, int animationIndex);
-void func_020408c8(struct Struct_ov001_021539d8* arg0, int arg1, int arg2, int arg3);
+void SetNPCScale_020408c8(struct Struct_ov001_021539d8* npc, int x, int y, int z);
 int FindFreeNPCSlot_0203e03c(void* npcManager);
 void SetNPCByIndex_0203dd10(void* npcManager, int index, struct Struct_ov001_021539d8* npc);
 int _Z26FindFilesInNarcBySubstringPKvPKcPS0_Pjj(void* arg0, const char* arg1, void** arg2, unsigned int* arg3, unsigned int arg4);
@@ -462,7 +462,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             }
             inline_ov001_021539d8(npc, actorEntry->filename_8_ + 9, allocator, textureArena, fileData, fileSize);
             inline_ov001_021539d8_2(npc, 1);
-            func_020408c8(npc, 0x8f, 0x8f, 0x8f);
+            SetNPCScale_020408c8(npc, 0x8f, 0x8f, 0x8f);
             actorEntry->index_2_ = FindFreeNPCSlot_0203e03c(npcManager);
             if (actorEntry->index_2_ != -1) {
                 SetNPCByIndex_0203dd10(npcManager, actorEntry->index_2_, npc);

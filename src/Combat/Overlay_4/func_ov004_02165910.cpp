@@ -10,7 +10,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void* grid, unsigned short row);
 extern "C" void RefreshTreasureMapList_ov004_02164084(void* menu);
-extern "C" int func_ov023_021f98e0(void*, void*);
+extern "C" int MoveMenuCursorToSelection_ov023_021f98e0(void*, void*);
 
 extern char* gTreasureMapScreen_ov004_02171010;
 
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov004_02165910(void* arg0) {
                 SetMenuGridCursorRow_ov023_021f9ba8(var2, (unsigned short)var0);
                 RefreshTreasureMapList_ov004_02164084(arg0);
                 SetMenuGridCursorRow_ov023_021f9ba8(var2, (unsigned short)var0);
-                func_ov023_021f98e0(var2, arg0);
+                MoveMenuCursorToSelection_ov023_021f98e0(var2, arg0);
             }
         }
     }

@@ -32,7 +32,7 @@ struct Party_02048150;
 extern "C" int IsInParty_02086ef0(struct Party_02048150* party, int objectIndex);
 struct Struct_0205420c;
 extern "C" void func_0205420c(struct Struct_0205420c* arg0, int arg1, int arg2);
-extern "C" void func_ov017_02191f4c(int arg0, int arg1);
+extern "C" void RefreshCombatantTint_ov017_02191f4c(int gameResources, int combatantIndex);
 extern "C" void RestorePartyMemberPolygonIDs_ov017_02192400(int gameResources, int memberIndex);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -40,7 +40,7 @@ extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameSt
 extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHeld);
 extern "C" void QueueWirelessLockRequest_020e3368(unsigned char* lockTable, unsigned char lockId);
 struct Struct_ov001_02154de4;
-extern "C" int func_ov001_02154de4(struct Struct_ov001_02154de4* arg0);
+extern "C" int StartEventScriptOrQueueLoads_ov001_02154de4(struct Struct_ov001_02154de4* eventTask);
 
 extern const char gStandAnimationName_ov001_02164bd1[];
 
@@ -137,7 +137,7 @@ extern "C" ARM int UpdateEventSetupScriptState_ov001_021557e0(struct Struct_ov00
             if (IsInParty_02086ef0((struct Party_02048150*)party, i) != 0) {
                 func_0205420c((struct Struct_0205420c*)partyMemberBase, 1, 0);
             }
-            func_ov017_02191f4c((int)gameResources, i);
+            RefreshCombatantTint_ov017_02191f4c((int)gameResources, i);
             RestorePartyMemberPolygonIDs_ov017_02192400((int)gameResources, i);
         }
         SetGlobalFlags_020466e4(globalFlags, 0x20000);
@@ -183,5 +183,5 @@ extern "C" ARM int UpdateEventSetupScriptState_ov001_021557e0(struct Struct_ov00
         QueueWirelessLockRequest_020e3368((unsigned char*)GetWirelessLockTable_020e2ff8(), 1);
         return 0x12;
     }
-    return func_ov001_02154de4((struct Struct_ov001_02154de4*)eventTask);
+    return StartEventScriptOrQueueLoads_ov001_02154de4((struct Struct_ov001_02154de4*)eventTask);
 }

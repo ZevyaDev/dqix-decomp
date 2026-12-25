@@ -24,7 +24,7 @@ extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8*, int, int);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(MenuLayout_02081164*, int, int);
 extern "C" void func_020806d8(void*, int, int, int, int);
-extern "C" int func_ov006_02154138(int*);
+extern "C" int UpdateAlchenomiconCount_ov006_02154138(int*);
 extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
 
 // USA: OpenAlchenomiconTitle_ov006_0215fa1c
@@ -45,7 +45,7 @@ extern "C" ARM void OpenAlchenomiconTitle_ov006_0215fa1c(Struct_ov006_0215fa1c* 
         ShowMenuLayoutText_02080b40(menuLayout, 0x57);
         func_020806d8(menuLayout, 0xd, 0x57, 1, Enum_ov006_0215fa1c_4);
         if (isCompletionShown) {
-            unsigned int madeRecipeCount = (unsigned short)func_ov006_02154138(&menu->recipeBook_74_);
+            unsigned int madeRecipeCount = (unsigned short)UpdateAlchenomiconCount_ov006_02154138(&menu->recipeBook_74_);
             float completion = (float)madeRecipeCount / 448.0f;
             completion *= 10000.0f;
             int completionHundredths = (int)completion;

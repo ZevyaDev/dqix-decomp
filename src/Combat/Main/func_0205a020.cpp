@@ -25,56 +25,56 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 
 extern int gSoundEffectManager_02108760;
 
-// USA: func_0205a020
-extern "C" ARM void func_0205a020(unsigned char* arg0, int arg1) {
+// USA: UpdateCombatantEffectSlot_0205a020
+extern "C" ARM void UpdateCombatantEffectSlot_0205a020(unsigned char* slot, int ticks) {
     GameState::GetInstance();
 
-    short* var0 = (short*)(arg0 + 0xb0);
-    if (*var0 > 0) {
-        *var0 -= arg1;
+    short* startDelay = (short*)(slot + 0xb0);
+    if (*startDelay > 0) {
+        *startDelay -= ticks;
         return;
     }
 
-    if (*(int*)(arg0 + 0xac) == 0) {
-        if (*(int*)(arg0 + 0xb8) > 0) {
-            int var1 = *(int*)(arg0 + 0x28);
-            int var2 = *(int*)(arg0 + 0xbc);
-            if (var1 <= var2) {
-                int var3 = *(int*)(arg0 + 0x24);
-                if (var2 < var3) {
-                    PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, *(int*)(arg0 + 0xb8), 0);
+    if (*(int*)(slot + 0xac) == 0) {
+        if (*(int*)(slot + 0xb8) > 0) {
+            int previousAnimationTime = *(int*)(slot + 0x28);
+            int soundTime = *(int*)(slot + 0xbc);
+            if (previousAnimationTime <= soundTime) {
+                int animationTime = *(int*)(slot + 0x24);
+                if (soundTime < animationTime) {
+                    PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, *(int*)(slot + 0xb8), 0);
                 }
             }
         }
 
-        struct Struct_0205a020 { char unknown_0_[0x44]; struct Struct_ov009_0218aa28 unknown_44_; };
-        struct Struct_ov009_0218aa28 var4 = ((struct Struct_0205a020*)arg0)->unknown_44_;
+        struct Struct_0205a020 { char unknown_0_[0x44]; struct Struct_ov009_0218aa28 position_44_; };
+        struct Struct_ov009_0218aa28 position = ((struct Struct_0205a020*)slot)->position_44_;
 
-        struct Struct_ov009_0218aa28 var5;
-        Vector3fixMultiplyScalar((Vector3i const*)(arg0 + 0xc0), arg1 << 12, (Vector3i*)&var5);
-        Vector3fix_Add((const Vector3fix*)&var4, (const Vector3fix*)&var5, (Vector3fix*)&var4);
-        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)arg0, (struct Struct_02059cfc_3*)&var4);
+        struct Struct_ov009_0218aa28 movement;
+        Vector3fixMultiplyScalar((Vector3i const*)(slot + 0xc0), ticks << 12, (Vector3i*)&movement);
+        Vector3fix_Add((const Vector3fix*)&position, (const Vector3fix*)&movement, (Vector3fix*)&position);
+        SetObject3DPositionFromVector_02059f38((struct Struct_02059cfc_2*)slot, (struct Struct_02059cfc_3*)&position);
 
-        ((Object3D*)arg0)->AdvanceEffects();
+        ((Object3D*)slot)->AdvanceEffects();
 
-        if (arg0[0x19] & 1) {
-            if (((Object3D*)((struct Struct_02059cfc_4*)arg0))->HasAnimationStopped()) {
-                ResetEffectSlot_02059cc8(arg0);
+        if (slot[0x19] & 1) {
+            if (((Object3D*)((struct Struct_02059cfc_4*)slot))->HasAnimationStopped()) {
+                ResetEffectSlot_02059cc8(slot);
             }
         }
 
-        short* var6 = (short*)(arg0 + 0xb6);
-        if (*var6 > 0) {
-            *var6 -= arg1;
-            if (*var6 <= 0) {
-                ResetEffectSlot_02059cc8(arg0);
+        short* lifetimeTicks = (short*)(slot + 0xb6);
+        if (*lifetimeTicks > 0) {
+            *lifetimeTicks -= ticks;
+            if (*lifetimeTicks <= 0) {
+                ResetEffectSlot_02059cc8(slot);
             }
         }
     } else {
-        if (HasBeffEmitterFinished_02057854(*(struct Struct_02057334_2**)(arg0 + 0x4)) == 1) {
-            ResetEffectSlot_02059cc8(arg0);
+        if (HasBeffEmitterFinished_02057854(*(struct Struct_02057334_2**)(slot + 0x4)) == 1) {
+            ResetEffectSlot_02059cc8(slot);
         } else {
-            UpdateEffectParticles_02055774((int*)arg0);
+            UpdateEffectParticles_02055774((int*)slot);
         }
     }
 }

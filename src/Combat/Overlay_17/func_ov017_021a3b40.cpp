@@ -18,7 +18,7 @@ extern "C" void func_ov017_021accfc(void*);
 struct Struct_ov017_021a3b40_3;
 extern "C" void func_ov017_021afa70(Struct_ov017_021a3b40_3* arg0);
 extern "C" void func_ov017_021c0538(void* arg0);
-extern "C" void func_ov017_021c11f0(void* arg0);
+extern "C" void DrawBattleRecordsTask2D_ov017_021c11f0(void* task);
 struct Struct_ov003_0217f218;
 extern "C" void DrawInnReceptionTask2D_ov003_0217f218(Struct_ov003_0217f218* task);
 extern "C" void DrawKrakPotTask2D_ov017_021b1cc4(void*);
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
 		func_ov017_021c0538(arg1);
 		break;
 	case 0x29:
-		func_ov017_021c11f0(arg1);
+		DrawBattleRecordsTask2D_ov017_021c11f0(arg1);
 		break;
 	case 0x2a:
 		DrawInnReceptionTask2D_ov003_0217f218((Struct_ov003_0217f218*)arg1);

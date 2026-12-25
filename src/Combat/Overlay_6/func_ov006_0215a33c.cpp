@@ -4,10 +4,10 @@
 #include "Filesystem/BackgroundLoader.h"
 
 #if defined(jpn)
-extern "C" void func_ov006_02156e54(void*);
+extern "C" void ResetItemIconSlots_ov006_02156e54(void*);
 extern const char* gItemDataPath_020f2a38;
 #else
-extern "C" void func_ov006_02156e54(void*);
+extern "C" void ResetItemIconSlots_ov006_02156e54(void*);
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 #endif
@@ -27,9 +27,9 @@ struct Struct_ov006_0215a33c {
 
 extern "C" ARM void func_ov006_0215a33c(Struct_ov006_0215a33c* arg0, int) {
 #if defined(jpn)
-    func_ov006_02156e54(arg0->unknown_8_);
+    ResetItemIconSlots_ov006_02156e54(arg0->unknown_8_);
 #else
-    func_ov006_02156e54(arg0->unknown_10_);
+    ResetItemIconSlots_ov006_02156e54(arg0->unknown_10_);
 #endif
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
     var0->AddFence();

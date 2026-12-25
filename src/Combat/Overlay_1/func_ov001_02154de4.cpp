@@ -15,7 +15,7 @@ extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 
 struct Struct_ov001_02154de4 {
 	unsigned char unknown_0_[0x4a];
-	unsigned short unknown_4a_;
+	unsigned short scriptEntryId_4a_;
 #if defined(jpn)
 	unsigned char unknown_4c_[0x104 - 0x4c];
 #else
@@ -24,17 +24,17 @@ struct Struct_ov001_02154de4 {
 	unsigned char unknown_108_;
 };
 
-// USA: func_ov001_02154de4
-extern "C" ARM int func_ov001_02154de4(struct Struct_ov001_02154de4* arg0) {
+// USA: StartEventScriptOrQueueLoads_ov001_02154de4
+extern "C" ARM int StartEventScriptOrQueueLoads_ov001_02154de4(struct Struct_ov001_02154de4* eventTask) {
 	if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
-		GameState* var0 = GameState::GetInstance();
-		unsigned char var1 = GetOwnPartyLeaderObjectIndex_020100b0(var0);
-		func_ov017_021d035c(1, var1 & 0xff, arg0->unknown_108_);
+		GameState* gameState = GameState::GetInstance();
+		unsigned char leaderIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
+		func_ov017_021d035c(1, leaderIndex & 0xff, eventTask->unknown_108_);
 	}
-	if (func_ov001_02154c64(arg0) != 0) {
+	if (func_ov001_02154c64(eventTask) != 0) {
 		return 0x11;
 	}
-	SetupEventActors_ov001_021539d8(arg0);
-	StartEventScriptEntry_ov001_02153948(arg0->unknown_4a_);
+	SetupEventActors_ov001_021539d8(eventTask);
+	StartEventScriptEntry_ov001_02153948(eventTask->scriptEntryId_4a_);
 	return 4;
 }

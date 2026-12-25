@@ -3,37 +3,37 @@
 
 
 struct Struct_0208baec {
-    int unknown_0_;
-    int unknown_4_;
+    int x_0_;
+    int y_4_;
     unsigned char unknown_8_[0xc - 0x8];
-    unsigned short unknown_c_;
+    unsigned short normalizedAngle_c_;
 };
 
 struct Struct_0208baec_2 {
     unsigned char unknown_0_[0xc];
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
-    int unknown_18_;
-    unsigned short unknown_1c_;
+    int scaleX_c_;
+    int scaleY_10_;
+    int positionX_14_;
+    int positionY_18_;
+    unsigned short normalizedAngle_1c_;
     unsigned short unknown_1e_;
-    unsigned short unknown_20_;
-    unsigned char unknown_22_;
+    unsigned short rotScaleDataIndex_20_;
+    unsigned char destinationObjIndex_22_;
 };
 
-// USA: func_0208baec
-extern "C" ARM void func_0208baec(int arg0, Struct_0208baec_2* arg1, Struct_0208baec* arg2, int arg3,
-                                         float arg4, int arg5, unsigned char arg6) {
-    arg1->unknown_22_ = (unsigned char)arg3;
-    ((OBJSpriteSet*)(arg0))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)arg1), 1, 1);
-    arg1->unknown_20_ = arg6;
-    int var0 = arg2->unknown_0_, var1 = arg2->unknown_4_;
-    int var2 = var0 - arg5;
-    int var3 = var1 - arg5;
-    arg1->unknown_14_ = var2 << 12;
-    arg1->unknown_18_ = var3 << 12;
-    arg1->unknown_c_ = (int)(arg4 * 4096.0f);
-    arg1->unknown_10_ = (int)(arg4 * 4096.0f);
-    arg1->unknown_1c_ = arg2->unknown_c_;
-    ((OBJSpriteSet*)(arg0))->DrawMetatile((OBJSpriteSet::Metatile*)(arg1));
+// USA: DrawQuestDisplayMetatile_0208baec
+extern "C" ARM void DrawQuestDisplayMetatile_0208baec(int spriteSet, Struct_0208baec_2* metatile, Struct_0208baec* placement, int destinationObjIndex,
+                                         float scale, int shakeOffset, unsigned char rotScaleDataIndex) {
+    metatile->destinationObjIndex_22_ = (unsigned char)destinationObjIndex;
+    ((OBJSpriteSet*)(spriteSet))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)metatile), 1, 1);
+    metatile->rotScaleDataIndex_20_ = rotScaleDataIndex;
+    int x = placement->x_0_, y = placement->y_4_;
+    int shakenX = x - shakeOffset;
+    int shakenY = y - shakeOffset;
+    metatile->positionX_14_ = shakenX << 12;
+    metatile->positionY_18_ = shakenY << 12;
+    metatile->scaleX_c_ = (int)(scale * 4096.0f);
+    metatile->scaleY_10_ = (int)(scale * 4096.0f);
+    metatile->normalizedAngle_1c_ = placement->normalizedAngle_c_;
+    ((OBJSpriteSet*)(spriteSet))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
 }

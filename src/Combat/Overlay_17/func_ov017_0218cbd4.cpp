@@ -36,7 +36,7 @@ extern "C" void* GetZoneAndSavedCamera_02010768(void*);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" Struct_0214e34c* GetTimedMessageQueue_020d7a50();
 extern "C" void* GetWirelessLockTable_020e2ff8();
-extern "C" void func_ov017_0218d8cc(GameResources*);
+extern "C" void UpdateInputDirection_ov017_0218d8cc(GameResources*);
 extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" int GetTitleState_0201201c(void*);
 void Stub(GameResources*);
@@ -58,7 +58,7 @@ extern "C" int GetCameraClassFlags_0202e09c(int);
 extern "C" void UpdateFollowCamera_020a20d8(void*);
 extern "C" void UpdateBattleCamera_ov000_0216d464(void*);
 extern "C" void UpdateBoneCamera_0204a170(void*);
-extern "C" void func_ov017_0218d0ec(GameResources*);
+extern "C" void UpdateDayTimer_ov017_0218d0ec(GameResources*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
 extern "C" void func_ov017_021a205c(GameResources*);
@@ -74,7 +74,7 @@ extern "C" void UpdateFieldItemSpots_0208ec78(void*);
 extern "C" void func_0208f4e4(unsigned char*);
 extern "C" void* func_0208a9b4();
 extern "C" void func_0208b088(Struct_0208b088*);
-extern "C" void func_0203dd20(Struct_0203dd20_2*);
+extern "C" void UpdateNPCs_0203dd20(Struct_0203dd20_2*);
 extern "C" void func_ov017_0218d06c(GameResources*);
 extern "C" void func_020da2fc(Struct_ov017_021d82fc_6*);
 extern "C" void UpdateEffects_020579b4(EffectManager_020579b4*, int);
@@ -107,7 +107,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
     Struct_0214e34c* timedMessageQueue = GetTimedMessageQueue_020d7a50();
     void* lockTable = GetWirelessLockTable_020e2ff8();
-    func_ov017_0218d8cc(gameResources);
+    UpdateInputDirection_ov017_0218d8cc(gameResources);
     int isTitleScreen = 0;
     if (GetGameMode_0200fb9c((char*)gameState) == 6 || GetTitleState_0201201c(gameState) == 5) isTitleScreen = 1;
     int hasExtraSleeps = 0;
@@ -142,7 +142,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         else if (GetCameraClassFlags_0202e09c((int)camera) & 8) UpdateBattleCamera_ov000_0216d464(camera);
         else if (GetCameraClassFlags_0202e09c((int)camera) & 16) UpdateBoneCamera_0204a170(camera);
     }
-    func_ov017_0218d0ec(gameResources);
+    UpdateDayTimer_ov017_0218d0ec(gameResources);
     if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 3) {
         if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless) == 0)
             func_ov017_021a205c(gameResources);
@@ -164,7 +164,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
             func_0208f4e4((unsigned char*)zone->unk_2664);
         }
         if (!((unsigned char*)gameResources->unknown_ptr_array_3afc[13])[2]) func_0208b088((Struct_0208b088*)func_0208a9b4());
-        func_0203dd20(npcManager);
+        UpdateNPCs_0203dd20(npcManager);
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
         func_ov017_0218d06c(gameResources);
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);

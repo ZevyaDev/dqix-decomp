@@ -109,9 +109,9 @@ extern "C" int GetMenuGridCursorIndex_ov023_021f9bc8(void* grid);
 extern "C" Struct_ov023_021f8e1c_3* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" void HighlightMenuTextLabel_ov023_021f88b8(void* window, void* menu, int textLabelId);
-extern "C" Struct_ov023_021f8e1c func_ov023_021f8b78(void* arg0, void* arg1);
-extern "C" void func_ov023_021f98e0(void* arg0, void* arg1);
-extern "C" int func_ov023_021f9da8(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" Struct_ov023_021f8e1c GetMenuTextPosition_ov023_021f8b78(void* textObject, void* menu);
+extern "C" void MoveMenuCursorToSelection_ov023_021f98e0(void* grid, void* menu);
+extern "C" int GetTouchedPageStep_ov023_021f9da8(void* grid, void* menu, int touchX, int touchY);
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern unsigned int gMenuDirectionRepeatTimer_ov023_021fff24;
@@ -323,7 +323,7 @@ extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid,
         int touchX;
         int touchY;
         g_touchInput.GetTouchPoint(&touchX, &touchY);
-        pageChange = func_ov023_021f9da8(grid, menu, touchX, touchY);
+        pageChange = GetTouchedPageStep_ov023_021f9da8(grid, menu, touchX, touchY);
         if (pageChange == 0) {
             int x;
             int y;
@@ -347,7 +347,7 @@ extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid,
                     width = ((SPRSprite*)((struct Struct_02047a5c*)sprite))->GetTextureWidth(0);
                     height = ((int)((SPRSprite*)((struct Struct_02047a3c*)sprite))->GetTextureHeight(0));
                 } else if (func_ov023_021f6f10(object) == 8) {
-                    const Struct_ov023_021f8e1c* textPosition = inline_ov023_021f8e1c_35(func_ov023_021f8b78(object, menu));
+                    const Struct_ov023_021f8e1c* textPosition = inline_ov023_021f8e1c_35(GetMenuTextPosition_ov023_021f8b78(object, menu));
                     position.x_0_ = textPosition->x_0_;
                     position.y_4_ = textPosition->y_4_;
                     position.z_8_ = textPosition->z_8_;
@@ -384,7 +384,7 @@ extern "C" ARM void UpdateMenuGrid_ov023_021f8e1c(Struct_ov023_021f8e1c_2* grid,
         ClearMenuGridRefreshPending_ov011_02184bcc((struct Menu_ov011_02184bcc*)menu);
     }
     if (grid->isCursorUpdatePending_38_) {
-        func_ov023_021f98e0(grid, menu);
+        MoveMenuCursorToSelection_ov023_021f98e0(grid, menu);
     }
 
     if (pageChange != 0) {

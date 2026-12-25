@@ -1239,7 +1239,7 @@ extern "C" ARM int func_ov009_02185ed8(unsigned int* arg0) {
     return (*arg0 & 0xFFF) << 1;
 }
 
-extern "C" ARM void func_ov009_02185ee8(void* arg0) {
+extern "C" ARM void DrawCompanionCreationMenu2D_ov009_02184bbc(void* arg0) {
     char* var0 = (char*)arg0;
     signed char var1 = *(signed char*)(var0 + (0xc1c));
     if (var1 == 0 || var1 == 0xc) {

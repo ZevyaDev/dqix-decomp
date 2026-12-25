@@ -40,38 +40,38 @@ extern "C" void AddBACTResourceRecord_ov025_021e8bac(struct Struct_ov025_021e267
 
 extern int data_ov025_021ef988;
 
-// USA: func_ov025_021e267c
-extern "C" ARM void func_ov025_021e267c(int arg0, int arg1, int arg2, int arg3) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
-    void* var2 = GetCurrentAllocator_ov025_021e8a54((char*)var1);
-    GameObject* var3 = var0->GetGameObjectByIndex(arg0);
-    if (!var3) return;
-    struct Struct_ov025_021e267c_3* var4 = (struct Struct_ov025_021e267c_3*)((SafeAllocator*)var2)->Allocate(0xc);
-    if (!var4) return;
-    char* var5 = *(char**)((char*)var3 + 0x14);
-    char var6[0x20];
-    if (var5) {
-        strcpy(var6, var5);
+// USA: ApplyGameObjectCharaFile_ov025_021e267c
+extern "C" ARM void ApplyGameObjectCharaFile_ov025_021e267c(int objectIndex, int fileData, int fileSize, int animCallback) {
+    GameState* gameState = GameState::GetInstance();
+    void* bactResources = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
+    void* allocator = GetCurrentAllocator_ov025_021e8a54((char*)bactResources);
+    GameObject* object = gameState->GetGameObjectByIndex(objectIndex);
+    if (!object) return;
+    struct Struct_ov025_021e267c_3* undoEntry = (struct Struct_ov025_021e267c_3*)((SafeAllocator*)allocator)->Allocate(0xc);
+    if (!undoEntry) return;
+    char* currentAnimName = *(char**)((char*)object + 0x14);
+    char animName[0x20];
+    if (currentAnimName) {
+        strcpy(animName, currentAnimName);
     }
-    void* var7 = (void*)((Object3D*)((struct Struct_ov025_021e267c*)var3))->GetCurrentAnimationTime();
-    struct ObjectArchiveLoadInfo_0203d028_11 var8;
-    ClearObjectArchiveLoadInfo_0203dafc(&var8);
-    void* var9 = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
-    var8.unknown_c_ = (int)var2;
-    var8.unknown_4_ = arg1;
-    var8.unknown_8_ = arg2;
-    var8.unknown_10_ = 1;
-    unsigned char var10 = func_ov025_021e8ba4(var9);
-    var8.unknown_1c_ = var10 + 4;
-    var3->obj3D_.LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&var8, (int (*)(BCFG::AnimationRecord*))arg3);
-    if (var5) {
-        var3->obj3D_.MaybeSetRegularAnimation((char const*)var6, 0);
-        ((Object3D*)((struct Struct_0208f410*)var3))->SetCurrentAnimationTime((unsigned int)var7);
+    void* animationTime = (void*)((Object3D*)((struct Struct_ov025_021e267c*)object))->GetCurrentAnimationTime();
+    struct ObjectArchiveLoadInfo_0203d028_11 loadInfo;
+    ClearObjectArchiveLoadInfo_0203dafc(&loadInfo);
+    void* levelResources = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
+    loadInfo.unknown_c_ = (int)allocator;
+    loadInfo.unknown_4_ = fileData;
+    loadInfo.unknown_8_ = fileSize;
+    loadInfo.unknown_10_ = 1;
+    unsigned char level = func_ov025_021e8ba4(levelResources);
+    loadInfo.unknown_1c_ = level + 4;
+    object->obj3D_.LoadFromCCHROrCMOTArchive((ObjectArchiveLoadInfo*)&loadInfo, (int (*)(BCFG::AnimationRecord*))animCallback);
+    if (currentAnimName) {
+        object->obj3D_.MaybeSetRegularAnimation((char const*)animName, 0);
+        ((Object3D*)((struct Struct_0208f410*)object))->SetCurrentAnimationTime((unsigned int)animationTime);
     }
-    var4->unknown_0_ = 0;
-    var4->unknown_2_ = arg0;
-    var4->unknown_4_ = var8.unknown_1c_;
-    void* var11 = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
-    AddBACTResourceRecord_ov025_021e8bac((struct Struct_ov025_021e267c_2*)var11, var4);
+    undoEntry->unknown_0_ = 0;
+    undoEntry->unknown_2_ = objectIndex;
+    undoEntry->unknown_4_ = loadInfo.unknown_1c_;
+    void* undoResources = *(void**)((char*)&data_ov025_021ef988 + Enum_ov025_021e267c_12);
+    AddBACTResourceRecord_ov025_021e8bac((struct Struct_ov025_021e267c_2*)undoResources, undoEntry);
 }

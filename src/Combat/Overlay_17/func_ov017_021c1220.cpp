@@ -2,8 +2,8 @@
 
 extern "C" void CopyBattleRecordsToVRAM_ov008_02184968(void* battleRecords);
 
-// USA: func_ov017_021c1220
-extern "C" ARM void func_ov017_021c1220(void* arg0) {
-    void* var0 = *(void**)((char*)arg0 + 0x1c);
-    if (var0) CopyBattleRecordsToVRAM_ov008_02184968(var0);
+// USA: CopyBattleRecordsTaskToVRAM_ov017_021c1220
+extern "C" ARM void CopyBattleRecordsTaskToVRAM_ov017_021c1220(void* task) {
+    void* battleRecords = *(void**)((char*)task + 0x1c);
+    if (battleRecords) CopyBattleRecordsToVRAM_ov008_02184968(battleRecords);
 }

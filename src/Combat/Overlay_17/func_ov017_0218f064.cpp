@@ -23,7 +23,7 @@ struct Struct_020545b8 {
     short unknown_0_;
     unsigned short unknown_2_;
     char unknown_4_[0x5d4];
-    SafeAllocator unknown_5d8_;
+    SafeAllocator allocator_5d8_;
 };
 struct Struct_ov017_0218f064_8 { char unknown_0_[0x70]; };
 #if defined(jpn)
@@ -65,7 +65,7 @@ enum { Enum_ov017_0218f064_720 = 0x2d0, Enum_ov017_0218f064_724 = 0x2d4, Enum_ov
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void func_0202ae18();
-extern "C" void func_020545b8(Struct_020545b8*);
+extern "C" void DestroyPartyMemberSlotAllocators_020545b8(Struct_020545b8*);
 extern "C" void InitPartyMemberSlotAllocators_020542b4(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
 extern "C" int func_ov017_021925e0();
 extern "C" void* func_ov017_021a11b4(Struct_ov017_0218f064_6*);
@@ -113,12 +113,12 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         if (!var6) return;
         SafeAllocator* var7 = gameResources->allocator_array_1a0;
         SafeAllocator* var8 = &var7[3];
-        allocator = &var6->unknown_5d8_;
+        allocator = &var6->allocator_5d8_;
         Struct_ov017_0218f064_8* var9 = inline_ov017_0218f064_2(gameResources);
         var8->Reset();
         Struct_ov017_0218f064_8* var10 = &var9[21];
         ((TextureArena*)((TextureVRAMArea_0203d028*)var10))->Reset();
-        func_020545b8(var6);
+        DestroyPartyMemberSlotAllocators_020545b8(var6);
         InitPartyMemberSlotAllocators_020542b4(var6, var8, var10);
     } else {
         if (func_ov017_021925e0()) {
@@ -128,11 +128,11 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
         }
         var6 = (Struct_020545b8*)func_ov017_021a11b4((Struct_ov017_0218f064_6*)gameResources);
         if (!var6) return;
-        allocator = &var6->unknown_5d8_;
+        allocator = &var6->allocator_5d8_;
         int var12 = var6->unknown_2_ + 1;
         SafeAllocator* var13 = &gameResources->allocator_array_38[var12];
         Struct_ov017_0218f064_8* var14 = &((Struct_ov017_0218f064_9*)gameResources)->unknown_2cc_[var12];
-        func_020545b8(var6);
+        DestroyPartyMemberSlotAllocators_020545b8(var6);
         if (kind == 4) func_02054464(var6, var13, var14);
         else InitPartyMemberSlotAllocators_020542b4(var6, var13, var14);
     }

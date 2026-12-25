@@ -19,7 +19,7 @@ struct Struct_ov006_02153cbc_3 {
 extern "C" {
 void func_ov006_02153e54(Struct_ov006_02153cbc*);
 void func_ov006_02153e8c(void*, Struct_ov006_02153cbc*);
-int func_ov006_02154138(void*);
+int UpdateAlchenomiconCount_ov006_02154138(void*);
 bool GetAlchemyRecipeStates_020ac2d4(int, short*, Struct_ov006_02153cbc*, int);
 void SetAlchemyRecipeStates_020ac104(void*, Struct_ov006_02153cbc*, int);
 Struct_ov006_02153cbc_2* FindAlchemyRecipe_02071d60(void*, short);
@@ -56,7 +56,7 @@ extern "C" ARM void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, sho
                 Struct_ov006_02153cbc_2* baseRecipe = FindAlchemyRecipe_02071d60(recipeList, baseRecipeId);
                 if (baseRecipe) baseRecipe->statBoundsFlagsAndSubcategory_10_ |= 0x400000;
             }
-            func_ov006_02154138(recipeBook);
+            UpdateAlchenomiconCount_ov006_02154138(recipeBook);
         }
     }
     unsigned int alchemyCount = 0;

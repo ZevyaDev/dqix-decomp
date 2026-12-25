@@ -35,7 +35,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_0203c0cc(struct Struct_0203c0cc* arg0);
 
 struct Struct_ov000_021723a8;
-extern "C" void func_ov000_0217228c(struct Struct_ov000_021723a8* arg0);
+extern "C" void RefreshPartyMemberPanelOrder_ov000_0217228c(struct Struct_ov000_021723a8* battleUI);
 extern "C" void func_ov000_0216ff28(void* arg0);
 extern "C" void func_ov000_0217feb0(struct Struct_ov000_021723a8* arg0, unsigned char arg1, int arg2);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(struct Struct_ov000_021723a8* battleUI);
@@ -233,7 +233,7 @@ extern "C" ARM void InitBattleUI_ov000_021723a8(struct Struct_ov000_021723a8* ba
         protagonistIndex = 0;
     }
     battleUI->selectedMemberIndex_17c_ = protagonistIndex;
-    func_ov000_0217228c(battleUI);
+    RefreshPartyMemberPanelOrder_ov000_0217228c(battleUI);
     func_0203c0cc(&battleUI->waitingText_1b54_);
     func_0203c0cc(&battleUI->allTargetsText_1b6c_);
     for (int i = 0; i < Enum_ov000_021723a8_9; i++) {

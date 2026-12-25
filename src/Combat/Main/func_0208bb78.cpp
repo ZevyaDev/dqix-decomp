@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-struct Struct_0208baec { int unknown_0_, unknown_4_; float unknown_8_; unsigned short unknown_c_; unsigned short unknown_e_; };
-struct Struct_0208baec_2 { unsigned char unknown_0_[0xc]; int unknown_c_, unknown_10_, unknown_14_, unknown_18_; unsigned short unknown_1c_; unsigned short unknown_1e_; unsigned short unknown_20_; unsigned char unknown_22_; unsigned char unknown_23_[5]; };
+struct Struct_0208baec { int x_0_, y_4_; float unknown_8_; unsigned short normalizedAngle_c_; unsigned short unknown_e_; };
+struct Struct_0208baec_2 { unsigned char unknown_0_[0xc]; int scaleX_c_, scaleY_10_, positionX_14_, positionY_18_; unsigned short normalizedAngle_1c_; unsigned short unknown_1e_; unsigned short rotScaleDataIndex_20_; unsigned char destinationObjIndex_22_; unsigned char unknown_23_[5]; };
 struct QuestDisplay_0208bb78 {
     unsigned char unknown_0_[0x60];
     Struct_0208baec_2 unknown_60_;
@@ -34,7 +34,7 @@ struct QuestManager_02065990_3;
 extern "C" int UpdateQuestDisplayShake_0208ca00(QuestDisplay_0208bb78*, int);
 extern "C" void LoadQuestDisplay_0208bf78(QuestDisplay_0208bb78*);
 extern "C" void func_0208b788(int, float, Struct_0208baec*, int);
-extern "C" int func_0208baec(int, Struct_0208baec_2*, Struct_0208baec*, int, float, int, unsigned char);
+extern "C" int DrawQuestDisplayMetatile_0208baec(int, Struct_0208baec_2*, Struct_0208baec*, int, float, int, unsigned char);
 extern "C" int GetResources_0200fb8c(int*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
@@ -76,28 +76,28 @@ extern "C" ARM int UpdateQuestDisplay_0208bb78(QuestDisplay_0208bb78* display, i
         metatileIndex = 0;
         if (hasSecondMetatile) metatileIndex = 1;
         if (display->displayFlags_da_ & 0x100) {
-            placement.unknown_4_ -= 16;
+            placement.y_4_ -= 16;
 #if defined(jpn)
-            func_0208baec((int)&display->unknown_60_, &display->unknown_b4_[metatileIndex], &placement, 0x40, scale, shakeOffset, 1);
+            DrawQuestDisplayMetatile_0208baec((int)&display->unknown_60_, &display->unknown_b4_[metatileIndex], &placement, 0x40, scale, shakeOffset, 1);
 #else
-            func_0208baec((int)&display->unknown_60_, &display->unknown_b4_[metatileIndex], &placement, 0x20, scale, shakeOffset, 1);
+            DrawQuestDisplayMetatile_0208baec((int)&display->unknown_60_, &display->unknown_b4_[metatileIndex], &placement, 0x20, scale, shakeOffset, 1);
 #endif
             Struct_0208baec secondPlacement;
             memcpy(&secondPlacement, &placement, sizeof(secondPlacement));
-            secondPlacement.unknown_4_ += 0x38;
+            secondPlacement.y_4_ += 0x38;
 #if !defined(jpn)
-            if (func_0200fb08((Struct_02000c9c_8*)gameState) == 5) secondPlacement.unknown_4_ += 16;
+            if (func_0200fb08((Struct_02000c9c_8*)gameState) == 5) secondPlacement.y_4_ += 16;
 #endif
 #if defined(jpn)
-            func_0208baec((int)&display->unknown_60_, &display->unknown_b4_[(unsigned char)(metatileIndex + 1)], &secondPlacement, 0x60, scale, shakeOffset, 1);
+            DrawQuestDisplayMetatile_0208baec((int)&display->unknown_60_, &display->unknown_b4_[(unsigned char)(metatileIndex + 1)], &secondPlacement, 0x60, scale, shakeOffset, 1);
 #else
-            func_0208baec((int)&display->unknown_60_, &display->unknown_b4_[(unsigned char)(metatileIndex + 1)], &secondPlacement, 0x30, scale, shakeOffset, 1);
+            DrawQuestDisplayMetatile_0208baec((int)&display->unknown_60_, &display->unknown_b4_[(unsigned char)(metatileIndex + 1)], &secondPlacement, 0x30, scale, shakeOffset, 1);
 #endif
         } else {
             int isVisible = 1;
             if (GetQueueHeadType_02046b24(queue) == 0x2d) metatileIndex = isVisible;
             else if (display->unknown_d8_ == 1) isVisible = 0;
-            if (isVisible) func_0208baec((int)&display->unknown_60_, &display->unknown_b4_[metatileIndex], &placement, 0x40, scale, shakeOffset, 1);
+            if (isVisible) DrawQuestDisplayMetatile_0208baec((int)&display->unknown_60_, &display->unknown_b4_[metatileIndex], &placement, 0x40, scale, shakeOffset, 1);
         }
     }
     if (display->unknown_d2_ != 9999 && display->unknown_d2_ >= 0 && display->unknown_d4_ != 0 && display->unknown_d4_ != 3 && GetQueueHeadType_02046b24(queue) != 0x2d) {
@@ -106,7 +106,7 @@ extern "C" ARM int UpdateQuestDisplay_0208bb78(QuestDisplay_0208bb78* display, i
         if (IsQuestCompleted_02096088(questManager, questId)) {
             Struct_0208baec markPlacement;
             func_0208b788(1, 1.0f, &markPlacement, 0);
-            func_0208baec((int)&display->unknown_60_, &display->unknown_b4_[1], &markPlacement, 0x20, markPlacement.unknown_8_, shakeOffset, 2);
+            DrawQuestDisplayMetatile_0208baec((int)&display->unknown_60_, &display->unknown_b4_[1], &markPlacement, 0x20, markPlacement.unknown_8_, shakeOffset, 2);
         }
     }
     return 0;

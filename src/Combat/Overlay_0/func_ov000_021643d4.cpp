@@ -232,7 +232,7 @@ extern "C" void SetBattleRecords_020ac494(void*);
 extern "C" void SetPartyWipedOut_0201075c(char*, unsigned char);
 extern "C" void SendCombatantCells_ov017_021c894c(int fieldMonsterId);
 extern "C" void SendCombatantCellPositions_ov017_021c8758(int fieldMonsterId);
-extern "C" void func_ov017_021c8654();
+extern "C" void SendPartyGold_ov017_021c8654();
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
 extern "C" void ClearActionLine_02048994();
 
@@ -457,7 +457,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     SetPartyWipedOut_0201075c((char*)gameState, 0);
     SendCombatantCells_ov017_021c894c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
     SendCombatantCellPositions_ov017_021c8758(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_);
-    func_ov017_021c8654();
+    SendPartyGold_ov017_021c8654();
     SendPartyTacticsAndPositions_ov017_021c847c();
     battleScene->cameraPresetId_77f0_ = -1;
     ClearActionLine_02048994();

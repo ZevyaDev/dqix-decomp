@@ -20,7 +20,7 @@ extern "C" void func_ov008_02188730(void* arg0);
 extern "C" void func_ov008_02188934(void* arg0);
 struct Struct_ov008_02184878;
 extern "C" void func_ov008_021889f8(struct Struct_ov008_02184878* arg0);
-extern "C" void func_ov008_02188870(void* arg0);
+extern "C" void DrawBattleRecordsMenuCursor_ov008_02188870(void* battleRecords);
 extern "C" void DrawAccoladeDisplay_ov023_021eb4b8(void* display);
 
 // USA: DrawBattleRecords2D_ov008_02184878
@@ -37,7 +37,7 @@ extern "C" ARM void DrawBattleRecords2D_ov008_02184878(char* battleRecords) {
     func_ov008_02188730(battleRecords);
     func_ov008_02188934(battleRecords);
     func_ov008_021889f8((struct Struct_ov008_02184878*)battleRecords);
-    func_ov008_02188870(battleRecords);
+    DrawBattleRecordsMenuCursor_ov008_02188870(battleRecords);
     if (*(void**)(battleRecords + 0xb08) != 0) {
         DrawAccoladeDisplay_ov023_021eb4b8(*(void**)(battleRecords + 0xb08));
     }

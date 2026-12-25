@@ -13,7 +13,7 @@ struct Struct_02047b40_5 {
 struct Struct_02076080;
 extern "C" void func_02076928(struct Struct_02076080* arg0, int arg1);
 
-extern "C" void func_02076994(void* arg0, unsigned char* arg1, unsigned int arg2, unsigned int arg3, unsigned int arg4);
+extern "C" void LoadBitmapToOBJTiles_02076994(void* sprite, unsigned char* fileData, unsigned int vramOffset, unsigned int pieceWidth, unsigned int pieceHeight);
 
 struct OBJSPRSprite_02076080_2 {
     int** pPieceCharOffsets_0_;
@@ -137,7 +137,7 @@ extern "C" ARM int LoadOBJSPRSprite_02076080(struct OBJSPRSprite_02076080_2* spr
                 byteCount = pixelCount;
             }
             sprite->pPieceCharOffsets_0_[i][j] = vramOffset >> boundaryShift;
-            func_02076994(sprite, fileData, sprite->pPieceCharOffsets_0_[i][j] << boundaryShift, pieceWidth, pieceHeight);
+            LoadBitmapToOBJTiles_02076994(sprite, fileData, sprite->pPieceCharOffsets_0_[i][j] << boundaryShift, pieceWidth, pieceHeight);
             fileData += byteCount;
             vramOffset += (byteCount + ((1 << boundaryShift) - 1)) & ~((1 << boundaryShift) - 1);
         }

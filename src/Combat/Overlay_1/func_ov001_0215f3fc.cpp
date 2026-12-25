@@ -69,7 +69,7 @@ extern "C" void SetNPCPlacement_02040530(int*, int);
 extern "C" void SetNPCData_02040520(int*, int);
 extern "C" void LoadNPCSprite_0203f02c(Struct_0203d028_14*, int, int, char*, int, int);
 extern "C" void SetNPCSpriteAnimation_0203f138(Struct_0203d028_14*, int);
-extern "C" void func_020408c8(Struct_0203d028_19*, short, short, short);
+extern "C" void SetNPCScale_020408c8(Struct_0203d028_19*, short, short, short);
 extern "C" void SetNPCByIndex_0203dd10(Struct_0203dd10*, unsigned int, int);
 extern const char gSPRExtension_ov001_021657ad[];
 extern const char gNPCSpritePathFormat_ov001_021657b2[];
@@ -219,7 +219,7 @@ extern "C" ARM int RunCreateSpriteNPCScriptCommand_ov001_0215f3fc(Struct_ov001_0
     {
         BackgroundLoader::RemoveLockGlobal();
     }
-    func_020408c8((Struct_0203d028_19*)npc, 0x8f, 0x8f, 0x8f);
+    SetNPCScale_020408c8((Struct_0203d028_19*)npc, 0x8f, 0x8f, 0x8f);
     SetNPCByIndex_0203dd10((Struct_0203dd10*)npcManager, npcIndex, (int)npc);
     return 1;
 }

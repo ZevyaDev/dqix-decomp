@@ -89,7 +89,7 @@ struct FontGlyph_0204254c { int unknown_0_; signed char width_4_; signed char co
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
 struct Struct_0204500c_4;
-extern "C" void func_0206b198(Struct_0204500c_4*, unsigned short);
+extern "C" void ReleaseMessageTextGlyph_0206b198(Struct_0204500c_4*, unsigned short);
 extern char data_020f08dc[];
 extern char data_020f0979[];
 extern char data_020f097c[];
@@ -189,7 +189,7 @@ extern "C" ARM void func_0206ad74(Struct_0206ad74* arg0) {
     }
     if (!arg0->unknown_19c2_ && var1) var3 = strcmp(arg0->unknown_1902_, var5);
     if (var3) {
-        for (int var19 = 0; var19 < arg0->unknown_1942_; var19++) func_0206b198((Struct_0204500c_4*)arg0, arg0->unknown_1882_[var19]);
+        for (int var19 = 0; var19 < arg0->unknown_1942_; var19++) ReleaseMessageTextGlyph_0206b198((Struct_0204500c_4*)arg0, arg0->unknown_1882_[var19]);
         memset(arg0->unknown_1882_, 0xff01, sizeof(arg0->unknown_1882_));
         memset(arg0->unknown_1902_, 0, sizeof(arg0->unknown_1902_));
         memcpy(arg0->unknown_1902_, var5, var1);

@@ -35,7 +35,7 @@ extern "C" unsigned char func_02042764(void* arg0);
 extern "C" char* FindGlyphForFontSize_02042a50(int fontSize, const char* character);
 extern "C" void FillTextWindowRect_0204cc68(Struct_0204daf8* textWindow, int colorIndex, short left, short top, short right, short bottom);
 extern "C" void FillTextWindowRect_0204f914(Struct_0204daf8* textWindow, int colorIndex, short left, short top, short right, short bottom);
-extern "C" void func_0204ea5c(Struct_0204daf8* arg0);
+extern "C" void DrawTextWindowCorners_0204ea5c(Struct_0204daf8* textWindow);
 extern "C" void DrawTextWindowFrame_0204ecb4(Struct_0204daf8* textWindow, int tileX, int tileY, int width, int height, signed char* margins);
 extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern "C" void DrawTextWindowHorizontalLine_0204f3bc(Struct_0204daf8* textWindow, int y);
@@ -175,7 +175,7 @@ extern "C" ARM void func_0204daf8(Struct_0204daf8* arg0, char* arg1, short arg2)
         var67 += arg0->unknown_db_[2];
         var69 -= arg0->unknown_db_[2] + arg0->unknown_db_[3];
         FillTextWindowRect_0204f914(arg0, 0x11, var67, var68, var69, var70);
-        func_0204ea5c(arg0);
+        DrawTextWindowCorners_0204ea5c(arg0);
         var41 = 0x11;
     }
 

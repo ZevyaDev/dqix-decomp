@@ -16,7 +16,7 @@ struct Struct_ov005_02153ba4_2 {
     char unknown_0_[R(0x4f8,0x4fc)];
     int unknown_4fc_;
     char unknown_500_[R(0x56c - 0x4fc,0x634 - 0x500)];
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 struct Struct_ov005_02155d6c_2 {
@@ -123,6 +123,6 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
     }
     PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->unknown_3dbb_);
     SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->unknown_3dbb_ - 8);
-    var0->unknown_634_ |= 0x1 | 0x80;
+    var0->flags_634_ |= 0x1 | 0x80;
     arg0->flags_3dcc_ |= 0x4 | 0x8;
 }

@@ -18,7 +18,7 @@ struct Struct_ov005_02153ba4_2 {
     char unknown_0_[LOW_REGION(0x4f8, 0x4fc)];
     int unknown_4fc_;
     char unknown_500_[LOW_REGION(0x56c - 0x4fc, 0x634 - 0x500)];
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 struct Struct_ov005_02153ba4 {
@@ -83,7 +83,7 @@ extern "C" ARM void func_ov005_021562b8(Struct_ov005_02153954* arg0) {
         if (var0 == 0 || var1 == 0)
             return;
         Struct_ov005_02153ba4_2* var3 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-        if (!(arg0->flags_3dcc_ & 0x400) && (var3->unknown_634_ & 0x800)) {
+        if (!(arg0->flags_3dcc_ & 0x400) && (var3->flags_634_ & 0x800)) {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x1b, 0);
             SetEquipMenuMode_ov005_0215792c(arg0, 1);
             return;
@@ -110,8 +110,8 @@ extern "C" ARM void func_ov005_021562b8(Struct_ov005_02153954* arg0) {
                 if (arg0->unknown_2d90_[arg0->unknown_3dbb_].itemId_0_ >= 0) {
                     SetEquipMenuMode_ov005_0215792c(arg0, 5);
                     PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-                    var3->unknown_634_ &= ~1;
-                    var3->unknown_634_ &= ~0x80;
+                    var3->flags_634_ &= ~1;
+                    var3->flags_634_ &= ~0x80;
                 }
                 ((SPRSprite*)((Struct_02012fa4*)arg0->unknown_3cf0_))->Release();
                 arg0->unknown_3d78_ = -1;

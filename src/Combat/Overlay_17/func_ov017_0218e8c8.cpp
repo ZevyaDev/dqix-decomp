@@ -38,7 +38,7 @@ extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsign
 extern "C" void DrawPartyMember_ov017_0218eafc(Struct_ov017_0218e8c8_2* gameResources, int memberIndex);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
 extern "C" int DrawGameObject_02032fdc(void* gameObject, int isClippingApplied, int drawnPosition);
-extern "C" void func_ov017_0218dba0(int arg0);
+extern "C" void DrawPartyMemberShadow_ov017_0218dba0(int memberIndex);
 
 // USA: DrawPartyMembers_ov017_0218e8c8
 extern "C" ARM void DrawPartyMembers_ov017_0218e8c8(Struct_ov017_0218e8c8_2* gameResources, int zoneId, int drawPass) {
@@ -94,6 +94,6 @@ extern "C" ARM void DrawPartyMembers_ov017_0218e8c8(Struct_ov017_0218e8c8_2* gam
 
     GameObject* extraFollower = gameState->GetPartyMemberByIndex(0xce);
     if (extraFollower != NULL && !IsFadeInOnMove_02039d68((unsigned char*)extraFollower) && DrawGameObject_02032fdc(extraFollower, 1, 0)) {
-        func_ov017_0218dba0(0xce);
+        DrawPartyMemberShadow_ov017_0218dba0(0xce);
     }
 }

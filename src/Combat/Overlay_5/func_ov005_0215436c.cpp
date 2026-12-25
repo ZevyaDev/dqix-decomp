@@ -20,7 +20,7 @@ extern "C" int GetResources_0200fb8c(int*);
 extern "C" void InitEquipMenuCells_ov005_02155424(void* equipMenuUI);
 extern "C" void func_ov005_02155544(void* arg0);
 extern "C" void FillEquipMenuItemGrid_ov005_021555c0(void* equipMenuUI);
-extern "C" void func_ov005_021571d0(void* arg0);
+extern "C" void InitEquipMenuKeyCursor_ov005_021571d0(void* equipMenuUI);
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" int* GetBGVRAMManager_0203b628();
@@ -357,7 +357,7 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
         equipMenuUI->depth_1a6c_ = 0x5000;
         equipMenuUI->mode_3db8_ = 0;
         equipMenuUI->flags_3dcc_.flagWord_0_ |= 0x400;
-        func_ov005_021571d0(equipMenuUI);
+        InitEquipMenuKeyCursor_ov005_021571d0(equipMenuUI);
         equipMenuUI->hasColumnWrap_1a30_ = 0;
         equipMenuUI->flags_3dcc_.flagBits_0_.unknown_0_2_ = 1;
         equipMenuUI->flags_3dcc_.flagBits_0_.unknown_0_3_ = 1;

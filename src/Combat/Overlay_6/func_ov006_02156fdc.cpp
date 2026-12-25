@@ -29,27 +29,27 @@ struct Struct_ov006_02154614 {
     SafeAllocator unknown_a84_[4];
 };
 
-// USA: func_ov006_02156fdc
-extern "C" ARM void func_ov006_02156fdc(Struct_ov006_02154614* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    Struct_ov006_02156e54* var1 = arg0->unknown_894_;
-    for (unsigned char var2 = 0; var2 < 4; var2++) {
-        if (var1->unknown_7a_) {
-            if (var0->GetTaskStatus(var1->unknown_70_)) {
-                void* var3;
-                unsigned int var4;
-                var0->GetLoadedFileByID(var1->unknown_70_, &var3, &var4);
-                if (var3 != 0) {
-                    arg0->unknown_a84_[var2].Reset();
-                    LoadOBJSPRSprite_02076080(&var1->unknown_0_, &arg0->unknown_a84_[var2], var3, var4);
+// USA: FinishItemIconLoads_ov006_02156fdc
+extern "C" ARM void FinishItemIconLoads_ov006_02156fdc(Struct_ov006_02154614* krakPotMainScreen) {
+    BackgroundLoader* loader = BackgroundLoader::GetInstance();
+    Struct_ov006_02156e54* slot = krakPotMainScreen->unknown_894_;
+    for (unsigned char i = 0; i < 4; i++) {
+        if (slot->unknown_7a_) {
+            if (loader->GetTaskStatus(slot->unknown_70_)) {
+                void* fileData;
+                unsigned int fileSize;
+                loader->GetLoadedFileByID(slot->unknown_70_, &fileData, &fileSize);
+                if (fileData != 0) {
+                    krakPotMainScreen->unknown_a84_[i].Reset();
+                    LoadOBJSPRSprite_02076080(&slot->unknown_0_, &krakPotMainScreen->unknown_a84_[i], fileData, fileSize);
                 }
-                var0->RemoveTask(var1->unknown_70_);
-                var1->unknown_70_ = -1;
-                var1->unknown_7a_ = 0;
+                loader->RemoveTask(slot->unknown_70_);
+                slot->unknown_70_ = -1;
+                slot->unknown_7a_ = 0;
             }
-            var1->unknown_76_ = 0x6f;
-            var1->unknown_78_ = -0x1a;
+            slot->unknown_76_ = 0x6f;
+            slot->unknown_78_ = -0x1a;
         }
-        var1++;
+        slot++;
     }
 }

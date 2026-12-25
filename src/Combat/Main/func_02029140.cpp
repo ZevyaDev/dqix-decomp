@@ -31,7 +31,7 @@ extern "C" ARM void func_02029140(int arg0, int arg1, void* arg2) {
 #if defined(jpn)
     if (gScreenBitmap_020fe9a4 == 0) return;
 #else
-    if (glyphBitmapContext.unknown_0_ == NULL) return;
+    if (glyphBitmapContext.pBitmap_0_ == NULL) return;
 #endif
     if (arg0 >= 0x100 || arg1 >= 0xc0) return;
     if (arg2 == 0) return;
@@ -46,7 +46,7 @@ extern "C" ARM void func_02029140(int arg0, int arg1, void* arg2) {
 #if defined(jpn)
     var0.unknown_8_ = gScreenBitmap_020fe9a4;
 #else
-    var0.unknown_8_ = glyphBitmapContext.unknown_0_;
+    var0.unknown_8_ = glyphBitmapContext.pBitmap_0_;
 #endif
     var0.unknown_c5_ = var2 & ~0x10;
 

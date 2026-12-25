@@ -55,7 +55,7 @@ extern "C" int IsErrorScreenRequested_02011570(Struct_02000c9c_9* gameState);
 extern "C" void ClearErrorScreenRequest_0201155c(Struct_02000c9c_11* gameState);
 extern "C" void* func_02012db0(AllocatorUnion* arg0, unsigned int arg1);
 extern "C" void func_02012dbc(AllocatorUnion* arg0, void* arg1, int arg2);
-extern "C" void func_0208660c(char* arg0);
+extern "C" void InitParty_0208660c(char* party);
 extern "C" void func_02099cb8(char* arg0);
 extern "C" int GetRequestedMovie_020115a8(GameState_02000c9c_12* gameState);
 extern "C" void SetRequestedMovie_020115b4(Struct_02000c9c_13* gameState, unsigned char movie);
@@ -268,7 +268,7 @@ extern "C" ARM void main() {
             RUNTITLE();
         }
         if (GetTitleState_0201201c(var0) != 5) {
-            func_0208660c(var1);
+            InitParty_0208660c(var1);
         }
         func_02099cb8(var4);
 

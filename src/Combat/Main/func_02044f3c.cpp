@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void ProcessMessageText_02067e98(unsigned char* arg0, int arg1);
-extern "C" void func_02044d0c(unsigned char* arg0);
+extern "C" void InitMessageBGLayers_02044d0c(unsigned char* arg0);
 
 struct Struct_0204394c;
 extern "C" void func_0204394c(struct Struct_0204394c* arg0);
@@ -22,7 +22,7 @@ extern "C" ARM void func_02044f3c(unsigned char* arg0, int arg1, int arg2) {
         (arg0 + 0x1000)[0x7df] = 0;
         (arg0 + 0x1000)[0x7fe] = 1;
         *(int*)(arg0 + 0xc) = 0;
-        func_02044d0c(arg0 + 0x1000);
+        InitMessageBGLayers_02044d0c(arg0 + 0x1000);
     }
     (arg0 + 0x1000)[0x7fd] = 0;
     ((Struct_02044f3c*)(arg0 + 0x1000 + 0x7ff))->unknown_0_0_ = 0;
@@ -53,7 +53,7 @@ extern "C" ARM void func_02044f3c(unsigned char* arg0, int arg1, int arg2) {
         (arg0 + 0x1000)[0x9af] = 0;
         (arg0 + 0x1000)[0x9cd] = 1;
         *(int*)(arg0 + 0x40) = 0;
-        func_02044d0c(arg0 + 0x1000);
+        InitMessageBGLayers_02044d0c(arg0 + 0x1000);
     }
     (arg0 + 0x1000)[0x9cc] = 0;
     (arg0 + 0x1000)[0x9ce] = 0;

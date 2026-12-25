@@ -16,32 +16,32 @@ extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 
 struct Struct_ov017_021c8654 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    int unknown_4_[4];
+    int goldByMember_4_[4];
 };
 
-// USA: func_ov017_021c8654
-extern "C" ARM void func_ov017_021c8654(void) {
-    GameState* var0 = GameState::GetInstance();
+// USA: SendPartyGold_ov017_021c8654
+extern "C" ARM void SendPartyGold_ov017_021c8654(void) {
+    GameState* gameState = GameState::GetInstance();
     func_0202ae18();
-    void* var1 = func_0202ae24();
-    struct Struct_ov017_021c8654 var2;
-    var2.unknown_0_ = 0x77;
-    int* var3 = var2.unknown_4_;
-    for (int var4 = 0; var4 < 4; var4++) {
-        var3[var4] = -1;
+    void* packetQueue = func_0202ae24();
+    struct Struct_ov017_021c8654 packet;
+    packet.kind_0_ = 0x77;
+    int* goldByMember = packet.goldByMember_4_;
+    for (int i = 0; i < 4; i++) {
+        goldByMember[i] = -1;
     }
 
-    unsigned char* var5 = (unsigned char*)GetParty_02010828(var0);
-    for (int var6 = 0; var6 < var5[0xf7c]; var6++) {
-        unsigned char* var7 = var5 + var6;
-        unsigned char var8 = var7[0xf78];
-        GameObject* var9 = GetCompanionByIndex_0200ff58(var0, var8);
-        if (var9 == NULL) {
-            var3[var8] = *(int*)(var5 + 0xf6c);
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    for (int i = 0; i < party[0xf7c]; i++) {
+        unsigned char* partyEntry = party + i;
+        unsigned char memberIndex = partyEntry[0xf78];
+        GameObject* companion = GetCompanionByIndex_0200ff58(gameState, memberIndex);
+        if (companion == NULL) {
+            goldByMember[memberIndex] = *(int*)(party + 0xf6c);
         }
     }
 
-    QueueOutgoingPacket_0205e330(var1, &var2, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

@@ -11,7 +11,7 @@ extern "C" void func_02029060();
 extern "C" void func_02028d58(int arg0);
 extern "C" void UpdateTextMenu_02029988(void* menu, int ticks);
 extern "C" void func_0202920c(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" void func_02029088();
+extern "C" void FlushScreenBitmap_02029088();
 extern "C" void func_020bbcb4();
 extern "C" void func_ov015_02190acc(void* arg0);
 
@@ -44,6 +44,6 @@ extern "C" ARM void RedrawViewerMenu_ov015_02190428(struct Struct_ov015_02190428
     int scrollBarY = (int)(24.0f + scene->scrollBarStep_34c_ * (float)(int)scene->firstVisibleIndex_328_);
     func_0202920c(0xf, 0x82, scrollBarY, 4, scene->scrollBarHeight_348_);
     func_ov015_02190acc(scene);
-    func_02029088();
+    FlushScreenBitmap_02029088();
     func_020bbcb4();
 }

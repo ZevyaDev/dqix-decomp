@@ -9,23 +9,23 @@ struct Struct_020545b8 {
     SafeAllocator unknown_540_;
     SafeAllocator unknown_554_;
     char unknown_568_[0x70];
-    SafeAllocator unknown_5d8_;
+    SafeAllocator allocator_5d8_;
 };
 
-// USA: func_020545b8
-extern "C" ARM void func_020545b8(struct Struct_020545b8* arg0) {
-    int var0;
-    for (var0 = 0; var0 < 10; var0++) {
-        if (arg0->unknown_4_[var0].GetSignedAllocator()) {
-            arg0->unknown_4_[var0].Destroy();
+// USA: DestroyPartyMemberSlotAllocators_020545b8
+extern "C" ARM void DestroyPartyMemberSlotAllocators_020545b8(struct Struct_020545b8* slot) {
+    int i;
+    for (i = 0; i < 10; i++) {
+        if (slot->unknown_4_[i].GetSignedAllocator()) {
+            slot->unknown_4_[i].Destroy();
         }
     }
-    SafeAllocator* var1[4] = { &arg0->unknown_52c_, &arg0->unknown_540_, &arg0->unknown_554_, &arg0->unknown_5d8_ };
-    int var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        SafeAllocator* var3 = var1[var2];
-        if (var3->GetSignedAllocator()) {
-            var3->Destroy();
+    SafeAllocator* otherAllocators[4] = { &slot->unknown_52c_, &slot->unknown_540_, &slot->unknown_554_, &slot->allocator_5d8_ };
+    int allocatorIndex;
+    for (allocatorIndex = 0; allocatorIndex < 4; allocatorIndex++) {
+        SafeAllocator* allocator = otherAllocators[allocatorIndex];
+        if (allocator->GetSignedAllocator()) {
+            allocator->Destroy();
         }
     }
 }

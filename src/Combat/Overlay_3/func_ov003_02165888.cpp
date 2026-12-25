@@ -25,7 +25,7 @@ extern "C" void SetMenuLayoutTextStringById_02080fe0(void*, int, int);
 extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8*, int, int);
 extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
-extern "C" void func_020808c8(void*, short, short*, short*);
+extern "C" void GetMenuLayoutTextSize_020808c8(void*, short, short*, short*);
 extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
 extern "C" void SetMenuLayoutWindowTransparent_02081198(struct MenuLayout_02081198* menuLayout, int windowId, int isTransparent);
 extern "C" void SetMenuLayoutWindowFrameless_02081164(struct MenuLayout_02081164* menuLayout, int windowId, int isFrameless);
@@ -137,7 +137,7 @@ extern "C" ARM void OpenDropOffMemberListWindow_ov003_02165888(Struct_ov003_0216
                     ShowMenuLayoutText_02080b40(var0, var3);
                     var5 = var15 + 0x59;
                     GetMenuLayoutTextOffset_02080828(var0, (short)var5, &var11, &var12);
-                    func_020808c8(var0, var5, &var13, &var14);
+                    GetMenuLayoutTextSize_020808c8(var0, var5, &var13, &var14);
                     SetMenuLayoutTextOffset_02080854(var0, var3, (short)(var11 + var13 + 1), (short)(var12 + 2));
                     SetMenuLayoutTextColor_02080cc0(var0, var3, var2);
                     ShowMenuLayoutText_02080b40(var0, var3);
@@ -272,7 +272,7 @@ extern "C" ARM void OpenDropOffMemberListWindow_ov003_02165888(Struct_ov003_0216
                     ShowMenuLayoutText_02080b40(menuLayout, revocationTextId);
                     vocationTextId = i + 0x59;
                     GetMenuLayoutTextOffset_02080828(menuLayout, (short)vocationTextId, &vocationTextX, &vocationTextY);
-                    func_020808c8(menuLayout, vocationTextId, &vocationTextWidth, &vocationTextHeight);
+                    GetMenuLayoutTextSize_020808c8(menuLayout, vocationTextId, &vocationTextWidth, &vocationTextHeight);
                     SetMenuLayoutTextOffset_02080854(menuLayout, revocationTextId, (short)(vocationTextX + vocationTextWidth + 1), vocationTextY);
                     SetMenuLayoutTextColor_02080cc0(menuLayout, revocationTextId, color);
                     ShowMenuLayoutText_02080b40(menuLayout, revocationTextId);

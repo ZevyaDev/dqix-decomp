@@ -6,13 +6,13 @@ struct Struct_0201099c_3;
 
 struct Struct_ov000_0217936c_2 {
     char unknown_0_[0x1e];
-    short unknown_1e_;
+    short abilityIndex_1e_;
 };
 
 struct Struct_ov000_0217936c {
     char unknown_0_[0xb8];
-    char unknown_b8_[0x1dc - 0xb8];
-    char unknown_1dc_[4];
+    char stringList_b8_[0x1dc - 0xb8];
+    char keyCursor_1dc_[4];
 };
 
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* cursor, int* outPageStartIndex, int* outPageEndIndex);
@@ -28,51 +28,51 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
-// USA: func_ov000_0217936c
-extern "C" ARM void func_ov000_0217936c(struct Struct_ov000_0217936c* arg0, struct Struct_ov000_0217936c_2* arg1, char* arg2) {
+// USA: BuildPanelAbilityListText_ov000_0217936c
+extern "C" ARM void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000_0217936c* battleUI, struct Struct_ov000_0217936c_2* panel, char* buffer) {
 #if !defined(jpn)
-    char var0[0x80];
-    char var1[0x80];
+    char expandedName[0x80];
+    char capitalizedName[0x80];
 #endif
-    int var2;
-    int var3;
-    if (arg1 == NULL || arg2 == NULL) {
+    int pageStartIndex;
+    int pageEndIndex;
+    if (panel == NULL || buffer == NULL) {
         return;
     }
-    GetMenuCursorPageRange_0205c508((struct MenuCursor_0205c508*)arg0->unknown_1dc_, &var2, &var3);
-    short var4 = var2;
-    short var5 = var3;
-    short var6 = arg1->unknown_1e_;
-    if (HasCursorFrame_ov000_0217542c(arg0)) {
-        AppendFrameTag_02041c08(arg2, var6 - var4, 8, 5, 5, 5);
+    GetMenuCursorPageRange_0205c508((struct MenuCursor_0205c508*)battleUI->keyCursor_1dc_, &pageStartIndex, &pageEndIndex);
+    short startIndex = pageStartIndex;
+    short endIndex = pageEndIndex;
+    short abilityIndex = panel->abilityIndex_1e_;
+    if (HasCursorFrame_ov000_0217542c(battleUI)) {
+        AppendFrameTag_02041c08(buffer, abilityIndex - startIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg2, var6 - var4);
-    for (short var7 = var4; var7 < var5; var7++) {
-        int* var8 = GetPanelAbility_ov000_0217199c(arg1, var7);
-        if (var8 == NULL) {
+    AppendCursorTag_02041ea4(buffer, abilityIndex - startIndex);
+    for (short i = startIndex; i < endIndex; i++) {
+        int* ability = GetPanelAbility_ov000_0217199c(panel, i);
+        if (ability == NULL) {
             continue;
         }
 #if defined(jpn)
-        if (func_ov000_0217c4e8(arg1, var7)) {
-            AppendTextColorTag_02041e70(arg2, 0xf);
+        if (func_ov000_0217c4e8(panel, i)) {
+            AppendTextColorTag_02041e70(buffer, 0xf);
         } else {
-            AppendTextColorTag_02041e70(arg2, 3);
+            AppendTextColorTag_02041e70(buffer, 3);
         }
-        AppendMenuEntry_02041b70(arg2, var7 - var4, (const char*)*var8);
+        AppendMenuEntry_02041b70(buffer, i - startIndex, (const char*)*ability);
 #else
-        int var9 = 3;
-        if (func_ov000_0217c4e8(arg1, var7)) {
-            var9 = 0xf;
+        int colorIndex = 3;
+        if (func_ov000_0217c4e8(panel, i)) {
+            colorIndex = 0xf;
         }
-        AppendTextColorTag_02041e70(arg2, var9);
-        __clear(var0, sizeof(var0));
-        __clear(var1, sizeof(var1));
-        ExpandInflectionTags_020e4864(*var8, var0, 1, 0, 0, 0);
-        CopyCapitalizedText_0206819c(var0, var1, 0);
-        AppendMenuEntry_02041b70(arg2, var7 - var4, var0);
+        AppendTextColorTag_02041e70(buffer, colorIndex);
+        __clear(expandedName, sizeof(expandedName));
+        __clear(capitalizedName, sizeof(capitalizedName));
+        ExpandInflectionTags_020e4864(*ability, expandedName, 1, 0, 0, 0);
+        CopyCapitalizedText_0206819c(expandedName, capitalizedName, 0);
+        AppendMenuEntry_02041b70(buffer, i - startIndex, expandedName);
 #endif
-        if (var7 != var5 - 1) {
-            AppendText_02042058(arg2, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_b8_))->GetString(0)));
+        if (i != endIndex - 1) {
+            AppendText_02042058(buffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)battleUI->stringList_b8_))->GetString(0)));
         }
     }
 }

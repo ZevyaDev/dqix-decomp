@@ -6,7 +6,6 @@
 #define func_ov005_0215a620 func_ov005_0215bb74
 #define func_ov005_0215aa44 func_ov005_0215bf64
 #define func_ov005_0215ae7c func_ov005_0215c33c
-#define func_ov005_0215b0a0 func_ov005_0215c4b4
 #else
 #define R(j,u) (u)
 #endif
@@ -48,7 +47,7 @@ extern "C" void DrawEquipMenuItemPanel_ov005_0215a720(Struct_ov005_02153954* equ
 extern "C" void func_ov005_0215a2c8(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215a3bc(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215aa44(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_0215acc0(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuItemCounts_ov005_0215acc0(Struct_ov005_02153954* equipMenuUI);
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_0205d1e0* windowManager);
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228* windowManager);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274* windowManager);
@@ -57,7 +56,7 @@ extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void DrawYesNoWindow_020e2794(YesNoWindow_020e2794_2* yesNoWindow, void* spriteSet);
 extern "C" void func_ov005_0215a7ec(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_0215a418(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_0215b0a0(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuEquippedItemNames_ov005_0215b0a0(Struct_ov005_02153954* equipMenuUI);
 
 // USA: func_ov005_02154ef0
 extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
@@ -100,7 +99,7 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
         func_ov005_0215a2c8(arg0);
         func_ov005_0215a3bc(arg0);
         func_ov005_0215aa44(arg0);
-        func_ov005_0215acc0(arg0);
+        DrawEquipMenuItemCounts_ov005_0215acc0(arg0);
         ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)arg0->unknown_ee4_);
         DrawTextWindows_0205d228((TextWindowManager_0205d228*)arg0->unknown_ee4_);
         FlushTextWindowManagerBGScreenData_0205d274((TextWindowManager_0205d274*)arg0->unknown_ee4_);
@@ -111,7 +110,7 @@ extern "C" ARM void func_ov005_02154ef0(Struct_ov005_02153954* arg0) {
     func_ov005_0215a7ec(arg0);
     func_ov005_0215a418(arg0);
     if (!(arg0->flags_3dcc_ & 0x200) && arg0->unknown_3e04_ <= 0) {
-        func_ov005_0215b0a0(arg0);
+        DrawEquipMenuEquippedItemNames_ov005_0215b0a0(arg0);
         return;
     }
     arg0->unknown_3e04_--;

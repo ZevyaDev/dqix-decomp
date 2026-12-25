@@ -12,7 +12,7 @@ extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" void UpdateBMDJEntries_02015518(void* zone, char* bmdj);
 extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UpdateZoneLoad_02013e18(Zone3D* zone);
-extern "C" void func_02017208(struct Struct_02015438_2* arg0);
+extern "C" void UpdatePotsAndBarrels_02017208(struct Struct_02015438_2* zone);
 extern "C" void func_020158cc(Zone3D* arg0);
 extern "C" void func_020a84e0();
 extern "C" void MarkZoneVisited_0201ba68(void*);
@@ -56,7 +56,7 @@ extern "C" ARM void UpdateZone_02015438(Zone3D* zone) {
         }
     }
 
-    func_02017208((struct Struct_02015438_2*)zone);
+    UpdatePotsAndBarrels_02017208((struct Struct_02015438_2*)zone);
     func_020158cc(zone);
     LightingManager::GetInstance()->RecomputeAdvancedLighting();
     func_020a84e0();

@@ -14,7 +14,7 @@ extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" int func_02046708(struct GlobalFlags_02012de8* arg0, unsigned int arg1);
 extern "C" int GetCombatantAppearanceFlags_ov017_02191b58(void*, int);
 extern "C" void func_ov017_02191e5c(int, int, short, unsigned char, unsigned short);
-extern "C" void func_ov017_02191f4c(int, int);
+extern "C" void RefreshCombatantTint_ov017_02191f4c(int, int);
 static inline int inline_ov017_02191cc0(GameObject* arg0) { return arg0->obj3D_.GetField06(); }
 extern "C" void func_ov017_0219230c(unsigned char* arg0, int arg1, int arg2);
 extern "C" void RestorePartyMemberPolygonIDs_ov017_02192400(unsigned char* gameResources, int memberIndex);
@@ -54,7 +54,7 @@ extern "C" ARM void UpdateCombatantAppearances_ov017_02191cc0(unsigned char* gam
             func_ov017_02191e5c((int)gameResources, i, alphaScale, 1, 0x79e8);
             func_ov017_0219230c(gameResources, i, 8);
         } else {
-            func_ov017_02191f4c((int)gameResources, i);
+            RefreshCombatantTint_ov017_02191f4c((int)gameResources, i);
             RestorePartyMemberPolygonIDs_ov017_02192400(gameResources, i);
         }
         unsigned char* storedAppearanceFlags = FindCombatantAppearanceFlags_ov017_0219219c(gameResources, i);

@@ -2,69 +2,69 @@
 
 struct Struct_ov023_021f9da8_3 {
     char unknown_0_[0x20];
-    unsigned short* unknown_20_;
-    unsigned short unknown_24_;
-    unsigned short unknown_26_;
+    unsigned short* pCells_20_;
+    unsigned short rowCount_24_;
+    unsigned short columnCount_26_;
 };
 
 struct Struct_ov023_021f9da8 {
     char unknown_0_[0xa8];
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short width_a8_;
+    short height_aa_;
+    short tileX_ac_;
+    short tileY_ae_;
 };
 
 struct Struct_ov023_021f9da8_2 {
     char unknown_0_[0x20];
-    Struct_ov023_021f9da8 unknown_20_;
-    Struct_ov023_021f9da8* inline_ov023_021f9da8() { return &unknown_20_; }
+    Struct_ov023_021f9da8 textWindow_20_;
+    Struct_ov023_021f9da8* inline_ov023_021f9da8() { return &textWindow_20_; }
 };
 
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" Struct_ov023_021f9da8_2* FindMenuWindowForText_ov023_021f9cb8(void* grid, void* menu, void* textObject);
 
-// USA: func_ov023_021f9da8
-extern "C" ARM int func_ov023_021f9da8(Struct_ov023_021f9da8_3* arg0, void* arg1, int arg2, int arg3) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg1);
-    unsigned short var1 = arg0->unknown_24_ * arg0->unknown_26_;
-    unsigned short var2;
-    for (var2 = 0; var2 < var1; var2++) {
-        void* var3 = FindMenuObjectById_ov023_021f6880(var0, arg0->unknown_20_[var2]);
-        Struct_ov023_021f9da8_2* var4 = FindMenuWindowForText_ov023_021f9cb8(arg0, arg1, var3);
-        if (var4 == 0) {
+// USA: GetTouchedPageStep_ov023_021f9da8
+extern "C" ARM int GetTouchedPageStep_ov023_021f9da8(Struct_ov023_021f9da8_3* grid, void* menu, int touchX, int touchY) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    unsigned short cellCount = grid->rowCount_24_ * grid->columnCount_26_;
+    unsigned short i;
+    for (i = 0; i < cellCount; i++) {
+        void* textObject = FindMenuObjectById_ov023_021f6880(objectList, grid->pCells_20_[i]);
+        Struct_ov023_021f9da8_2* window = FindMenuWindowForText_ov023_021f9cb8(grid, menu, textObject);
+        if (window == 0) {
             continue;
         }
-        Struct_ov023_021f9da8* var5 = var4->inline_ov023_021f9da8();
-        if (var5 == 0) {
+        Struct_ov023_021f9da8* textWindow = window->inline_ov023_021f9da8();
+        if (textWindow == 0) {
             continue;
         }
-        short var6 = var5->unknown_ae_ * 8;
-        short var7 = var5->unknown_ac_;
-        short var8 = var5->unknown_a8_;
-        var7 = var7 * 8;
-        var8 = var8 * 8;
-        short var9 = (short)(var5->unknown_aa_ * 8) + var6;
-        short var10 = var7 + var8;
-        short var11 = var7;
-        int var12 = 0;
-        if (var9 - 16 > arg3) {
+        short top = textWindow->tileY_ae_ * 8;
+        short left = textWindow->tileX_ac_;
+        short width = textWindow->width_a8_;
+        left = left * 8;
+        width = width * 8;
+        short bottom = (short)(textWindow->height_aa_ * 8) + top;
+        short right = left + width;
+        short leftCornerX = left;
+        int pageStep = 0;
+        if (bottom - 16 > touchY) {
             return 0;
         }
-        if (arg3 >= var9) {
+        if (touchY >= bottom) {
             return 0;
         }
-        if (var11 <= arg2 && arg2 < var11 + 16) {
-            var12--;
+        if (leftCornerX <= touchX && touchX < leftCornerX + 16) {
+            pageStep--;
         }
-        if (var10 - 16 > arg2) {
-            return var12;
+        if (right - 16 > touchX) {
+            return pageStep;
         }
-        if (arg2 < var10) {
-            var12 = 1;
+        if (touchX < right) {
+            pageStep = 1;
         }
-        return var12;
+        return pageStep;
     }
     return 0;
 }

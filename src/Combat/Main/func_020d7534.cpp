@@ -8,7 +8,7 @@ struct Vector3i;
 struct Struct_020d7534 { int unknown_0_; int unknown_4_; int unknown_8_; };
 extern "C" void func_020d74a4(void* arg0, int arg1, struct Struct_020d7534 arg2);
 
-extern "C" void func_0205a020(unsigned char* arg0, int arg1);
+extern "C" void UpdateCombatantEffectSlot_0205a020(unsigned char* slot, int ticks);
 
 struct Struct_020d7534_2 {
     char unknown_0_[0x50];
@@ -46,7 +46,7 @@ extern "C" ARM void func_020d7534(struct Struct_020d7534_2* arg0) {
                     }
                     *(Vector3i*)((int*)&var7->unknown_50_) = *(Vector3i const*)((int*)&var9);
                 }
-                func_0205a020((unsigned char*)&arg0[var2], var1);
+                UpdateCombatantEffectSlot_0205a020((unsigned char*)&arg0[var2], var1);
             }
         }
     }

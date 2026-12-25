@@ -7,7 +7,7 @@
 
 // USA: func_0202920c
 extern "C" ARM void func_0202920c(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    if (glyphBitmapContext.unknown_0_ == 0) return;
+    if (glyphBitmapContext.pBitmap_0_ == 0) return;
     if (arg1 + arg3 < 0) return;
     if (arg2 + arg4 < 0) return;
     if (arg1 >= 0x100 || arg2 >= 0xc0) return;
@@ -32,7 +32,7 @@ extern "C" ARM void func_0202920c(int arg0, int arg1, int arg2, int arg3, int ar
 
     var2 = arg0 & 0xff;
     var1 = (var2 << 4) & 0xff;
-    var3 = (unsigned char*)glyphBitmapContext.unknown_0_ + arg2 * 0x80 + arg1 / 2;
+    var3 = (unsigned char*)glyphBitmapContext.pBitmap_0_ + arg2 * 0x80 + arg1 / 2;
 
     for (var4 = 0; var4 < arg4; var4++) {
         var5 = var3;

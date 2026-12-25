@@ -58,7 +58,7 @@ extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* FindNPCById_0203df78(void* npcManager, int id);
 extern "C" int GetNPCData_02040528(int* npc);
 
-extern "C" void func_ov017_021b8d80(void*);
+extern "C" void EndTalkTask_ov017_021b8d80(void*);
 extern "C" void ResetTalkTask_ov017_021b8d1c(void* talkTask);
 
 extern "C" int GetFollowCamera_020100f8(char* gameState);
@@ -259,7 +259,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                     unsigned char* var23 = *(unsigned char**)((char*)gameResources + 0x3000 + REGION_VALUE(0x500, 0x710));
                     var22 = *(unsigned char*)(var23 + 3);
                     if (var22 != 0) {
-                        func_ov017_021b8d80(var23);
+                        EndTalkTask_ov017_021b8d80(var23);
                     }
                     unsigned char* var24 = *(unsigned char**)((char*)gameResources + 0x3000 + REGION_VALUE(0x50c, 0x71c));
                     var22 |= (*(unsigned char*)(var24 + 3) != 0 && *(unsigned char*)(var24 + 0x20) != 0);

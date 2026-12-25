@@ -33,7 +33,7 @@ extern "C" struct Struct_0201f170* func_0201f170(struct Struct_0201ec00* arg0, i
 
 struct Struct_ov001_021601f8_3 {
     char unknown_0_[0x54];
-    Nitro3DModel* unknown_54_;
+    Nitro3DModel* pModel_54_;
 };
 
 struct Struct_ov001_021601f8_4 {
@@ -51,55 +51,55 @@ struct Struct_ov001_021601f8_5 {
 };
 
 struct Struct_ov001_021601f8 {
-    unsigned short unknown_0_;
+    unsigned short id_0_;
     char unknown_2_[0x24 - 0x2];
-    struct Struct_ov001_021601f8_5* unknown_24_;
+    struct Struct_ov001_021601f8_5* pResource_24_;
     char unknown_28_[0x2c - 0x28];
-    struct Struct_ov001_021601f8* unknown_2c_;
+    struct Struct_ov001_021601f8* pFirstChild_2c_;
     struct Struct_ov001_021601f8* unknown_30_;
 };
 
 struct Struct_ov001_021601f8_2 {
     char unknown_0_[0x98];
-    int unknown_98_;
+    int timeOfDayIndex_98_;
 };
 
-// USA: func_ov001_021601f8
-extern "C" ARM void func_ov001_021601f8(struct Struct_ov001_021601f8* arg0, struct Struct_0201f2cc* arg1) {
+// USA: ApplyLightingToModelTree_ov001_021601f8
+extern "C" ARM void ApplyLightingToModelTree_ov001_021601f8(struct Struct_ov001_021601f8* entry, struct Struct_0201f2cc* arg1) {
     GetZone3D_02012fe4();
-    LightingManager* var0 = LightingManager::GetInstance();
-    struct Struct_ov001_021601f8_5* var1 = arg0->unknown_24_;
-    int var2 = ((struct Struct_ov001_021601f8_2*)var0)->unknown_98_;
-    struct Struct_0201f2cc_2* var3 = func_0201f2cc(arg1, arg0->unknown_0_);
+    LightingManager* lightingManager = LightingManager::GetInstance();
+    struct Struct_ov001_021601f8_5* resource = entry->pResource_24_;
+    int timeOfDayIndex = ((struct Struct_ov001_021601f8_2*)lightingManager)->timeOfDayIndex_98_;
+    struct Struct_0201f2cc_2* var3 = func_0201f2cc(arg1, entry->id_0_);
     struct Struct_0201f170* var4 = func_0201f170(&arg1->unknown_0_, var3->unknown_2_);
     struct Struct_0201f170* var5 = var4->unknown_8_;
     while (var5 != NULL) {
-        if (var5->unknown_0_ == var2) {
+        if (var5->unknown_0_ == timeOfDayIndex) {
             var4 = var5;
             break;
         }
         var5 = var5->unknown_8_;
     }
 
-    if (var1 != NULL) {
-        if (var1->unknown_0_ == 0 && var1->unknown_4_ != NULL && var1->unknown_4_->unknown_54_ != NULL && !(var1->unknown_2_ & 1)) {
+    if (resource != NULL) {
+        if (resource->unknown_0_ == 0 && resource->unknown_4_ != NULL && resource->unknown_4_->pModel_54_ != NULL && !(resource->unknown_2_ & 1)) {
             if (var4 != NULL && !(var4->unknown_2_ & 0x20)) {
-                var0->ModelTransformTintBrightnessContrast(var1->unknown_4_->unknown_54_);
-                var1->unknown_2_ |= 1;
+                lightingManager->ModelTransformTintBrightnessContrast(resource->unknown_4_->pModel_54_);
+                resource->unknown_2_ |= 1;
             }
-        } else if (var1->unknown_0_ == 2 && var1->unknown1_4_ != NULL && var1->unknown1_4_->unknown_8_ != NULL && var1->unknown1_4_->unknown_8_->unknown_54_ != NULL &&
-                   !(var1->unknown_2_ & 1)) {
+        } else if (resource->unknown_0_ == 2 && resource->unknown1_4_ != NULL && resource->unknown1_4_->unknown_8_ != NULL && resource->unknown1_4_->unknown_8_->pModel_54_ != NULL &&
+                   !(resource->unknown_2_ & 1)) {
             if (var4 != NULL && !(var4->unknown_2_ & 0x20)) {
-                var0->ModelTransformTintBrightnessContrast(var1->unknown1_4_->unknown_8_->unknown_54_);
-                var1->unknown_2_ |= 1;
+                lightingManager->ModelTransformTintBrightnessContrast(resource->unknown1_4_->unknown_8_->pModel_54_);
+                resource->unknown_2_ |= 1;
             }
         }
     }
 
-    if (arg0->unknown_2c_ != NULL) {
-        func_ov001_021601f8(arg0->unknown_2c_, arg1);
+    if (entry->pFirstChild_2c_ != NULL) {
+        ApplyLightingToModelTree_ov001_021601f8(entry->pFirstChild_2c_, arg1);
     }
-    if (arg0->unknown_30_ != NULL) {
-        func_ov001_021601f8(arg0->unknown_30_, arg1);
+    if (entry->unknown_30_ != NULL) {
+        ApplyLightingToModelTree_ov001_021601f8(entry->unknown_30_, arg1);
     }
 }

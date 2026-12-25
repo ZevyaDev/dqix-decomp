@@ -7,7 +7,7 @@
 #endif
 
 struct Struct_020545b8;
-extern "C" void func_020545b8(struct Struct_020545b8* arg0);
+extern "C" void DestroyPartyMemberSlotAllocators_020545b8(struct Struct_020545b8* slot);
 extern "C" int func_02012da4(AllocatorUnion*, void*);
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -24,7 +24,7 @@ extern "C" ARM void func_ov017_021a0470(char* arg0) {
 	int var1 = 0;
 	var0 = var0 + 0x1000;
 	for (; var1 < 4; var1++) {
-		func_020545b8((struct Struct_020545b8*)(var0 + var1 * 0x5ec));
+		DestroyPartyMemberSlotAllocators_020545b8((struct Struct_020545b8*)(var0 + var1 * 0x5ec));
 	}
 
 	for (int var2 = 0; data_ov017_021d68cc[var2] >= 0; var2++) {

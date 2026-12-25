@@ -13,7 +13,7 @@ struct MenuCursor_0205bb84;
 
 struct Struct_ov005_02153ba4_2 {
     char unknown_0_[R(0x56c, 0x634)];
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 struct Struct_ov005_02153954 {
@@ -40,39 +40,39 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, i
 extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 extern "C" int GetMenuCursorIndex_0205bb84(MenuCursor_0205bb84* cursor);
 extern "C" void func_ov005_0215742c(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_0215751c(Struct_ov005_02153954* arg0);
+extern "C" void UpdateEquipMenuEquippedItemSelection_ov005_0215751c(Struct_ov005_02153954* equipMenuUI);
 extern "C" void func_ov005_0215771c(Struct_ov005_02153954* arg0);
 
-// USA: func_ov005_0215730c
-extern "C" ARM void func_ov005_0215730c(Struct_ov005_02153954* arg0) {
+// USA: UpdateEquipMenuItemSelection_ov005_0215730c
+extern "C" ARM void UpdateEquipMenuItemSelection_ov005_0215730c(Struct_ov005_02153954* equipMenuUI) {
     if (g_keyManager.TestKeysPressed(2)) {
-        SetEquipMenuMode_ov005_0215792c(arg0, 1);
-        Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-        var0->unknown_634_ |= 0x800;
+        SetEquipMenuMode_ov005_0215792c(equipMenuUI, 1);
+        Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+        equipMenu->flags_634_ |= 0x800;
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 0x1b, 0);
         return;
     }
     if (g_keyManager.TestKeysPressed(4)) {
-        if (arg0->unknown_3db8_ == 2 || arg0->unknown_3db8_ == 3 || arg0->unknown_3db8_ == 4) {
-            SetEquipMenuMode_ov005_0215792c(arg0, 7);
-            arg0->flags_3dcc_ |= 0x80000;
+        if (equipMenuUI->unknown_3db8_ == 2 || equipMenuUI->unknown_3db8_ == 3 || equipMenuUI->unknown_3db8_ == 4) {
+            SetEquipMenuMode_ov005_0215792c(equipMenuUI, 7);
+            equipMenuUI->flags_3dcc_ |= 0x80000;
             return;
         }
     }
-    int var1 = GameState::GetInstance()->GetTickCount();
-    if (var1 == 0)
-        var1 = 1;
-    UpdateKeyMenuCursor_0205bf58(arg0->unknown_19f4_, var1);
-    GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_);
-    switch (arg0->unknown_3db8_) {
+    int tickCount = GameState::GetInstance()->GetTickCount();
+    if (tickCount == 0)
+        tickCount = 1;
+    UpdateKeyMenuCursor_0205bf58(equipMenuUI->unknown_19f4_, tickCount);
+    GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)equipMenuUI->unknown_19f4_);
+    switch (equipMenuUI->unknown_3db8_) {
     case 2:
-        func_ov005_0215742c(arg0);
+        func_ov005_0215742c(equipMenuUI);
         return;
     case 3:
-        func_ov005_0215751c(arg0);
+        UpdateEquipMenuEquippedItemSelection_ov005_0215751c(equipMenuUI);
         return;
     case 4:
-        func_ov005_0215771c(arg0);
+        func_ov005_0215771c(equipMenuUI);
         return;
     }
 }

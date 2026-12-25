@@ -4,56 +4,56 @@
 #include "World/Object3D.h"
 
 struct Struct_ov025_021df864_2 {
-    unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char stepIndex_0_;
+    unsigned char alpha_1_;
 };
 
 struct Struct_ov025_021df864 {
-    Object3D unknown_0_;
-    Object3D unknown_ac_;
-    Vector3fix unknown_158_;
-    Vector3fix unknown_164_;
+    Object3D partyModel_0_;
+    Object3D otherModel_ac_;
+    Vector3fix step_158_;
+    Vector3fix startPosition_164_;
     int unknown_170_;
-    unsigned char unknown_174_;
+    unsigned char objectIndex_174_;
     char unknown_175_;
-    Struct_ov025_021df864_2 unknown_176_[10];
+    Struct_ov025_021df864_2 entries_176_[10];
 };
 
-// USA: func_ov025_021df864
-extern "C" ARM void func_ov025_021df864(Struct_ov025_021df864* arg0) {
-    int var0;
-    int var1;
-    if (arg0->unknown_174_ <= 3) {
-        var1 = 1;
+// USA: DrawTargetArrows_ov025_021df864
+extern "C" ARM void DrawTargetArrows_ov025_021df864(Struct_ov025_021df864* targetArrows) {
+    int i;
+    int isPartyMember;
+    if (targetArrows->objectIndex_174_ <= 3) {
+        isPartyMember = 1;
     } else {
-        var1 = 0;
+        isPartyMember = 0;
     }
-    if (var1) {
-        for (var0 = 0; var0 < 10; var0++) {
-            Struct_ov025_021df864_2* var2 = &arg0->unknown_176_[var0];
-            if (var2->unknown_1_ != 0) {
-                Vector3fix var3;
-                Vector3fixMultiplyScalar(&arg0->unknown_158_, var2->unknown_0_ << 12, &var3);
-                Vector3fix_Add(&arg0->unknown_164_, &var3, &var3);
-                var3.y = 0x400;
-                Object3D* var4 = &arg0->unknown_0_;
-                var4->position_ = var3;
-                var4->SetInheritedAlpha(var2->unknown_1_);
-                var4->DrawMeshWithMaterial(true, 0, 0, 1);
+    if (isPartyMember) {
+        for (i = 0; i < 10; i++) {
+            Struct_ov025_021df864_2* partyEntry = &targetArrows->entries_176_[i];
+            if (partyEntry->alpha_1_ != 0) {
+                Vector3fix partyPosition;
+                Vector3fixMultiplyScalar(&targetArrows->step_158_, partyEntry->stepIndex_0_ << 12, &partyPosition);
+                Vector3fix_Add(&targetArrows->startPosition_164_, &partyPosition, &partyPosition);
+                partyPosition.y = 0x400;
+                Object3D* partyModel = &targetArrows->partyModel_0_;
+                partyModel->position_ = partyPosition;
+                partyModel->SetInheritedAlpha(partyEntry->alpha_1_);
+                partyModel->DrawMeshWithMaterial(true, 0, 0, 1);
             }
         }
     } else {
-        for (var0 = 0; var0 < 10; var0++) {
-            Struct_ov025_021df864_2* var5 = &arg0->unknown_176_[var0];
-            if (var5->unknown_1_ != 0) {
-                Vector3fix var6;
-                Vector3fixMultiplyScalar(&arg0->unknown_158_, var5->unknown_0_ << 12, &var6);
-                Vector3fix_Add(&arg0->unknown_164_, &var6, &var6);
-                var6.y = 0x400;
-                Object3D* var7 = &arg0->unknown_ac_;
-                var7->position_ = var6;
-                var7->SetInheritedAlpha(var5->unknown_1_);
-                var7->DrawMeshWithMaterial(true, 0, 0, 1);
+        for (i = 0; i < 10; i++) {
+            Struct_ov025_021df864_2* otherEntry = &targetArrows->entries_176_[i];
+            if (otherEntry->alpha_1_ != 0) {
+                Vector3fix otherPosition;
+                Vector3fixMultiplyScalar(&targetArrows->step_158_, otherEntry->stepIndex_0_ << 12, &otherPosition);
+                Vector3fix_Add(&targetArrows->startPosition_164_, &otherPosition, &otherPosition);
+                otherPosition.y = 0x400;
+                Object3D* otherModel = &targetArrows->otherModel_ac_;
+                otherModel->position_ = otherPosition;
+                otherModel->SetInheritedAlpha(otherEntry->alpha_1_);
+                otherModel->DrawMeshWithMaterial(true, 0, 0, 1);
             }
         }
     }

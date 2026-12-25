@@ -7,7 +7,7 @@ extern "C" void func_0206cb14(void*, int, unsigned short);
 #endif
 
 struct Struct_0204500c_4;
-extern "C" void func_0206b198(struct Struct_0204500c_4* arg0, unsigned short arg1);
+extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4* window, unsigned short code);
 extern "C" ARM bool IsControlCode_02044494(void* window, void* text);
 extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 
@@ -60,7 +60,7 @@ extern "C" ARM void ReleaseMessageTextGlyphs_0206b104(struct MessageWindow_0206b
             func_0206cb14(window, 12, *code);
             func_0206cb14(window, 6, *code);
 #else
-            func_0206b198((struct Struct_0204500c_4*)window, *code);
+            ReleaseMessageTextGlyph_0206b198((struct Struct_0204500c_4*)window, *code);
 #endif
         }
     }

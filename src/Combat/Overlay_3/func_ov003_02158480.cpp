@@ -34,7 +34,7 @@ extern "C" void SetMenuLayoutTextStringId_0208103c(void*, int, int);
 struct MenuLayout_02080fa8;
 extern "C" void SetMenuLayoutTextValue_02080fa8(MenuLayout_02080fa8*, int, int);
 extern "C" void GetMenuLayoutTextOffset_02080828(void*, int, short*, short*);
-extern "C" void func_020808c8(void*, int, short*, short*);
+extern "C" void GetMenuLayoutTextSize_020808c8(void*, int, short*, short*);
 extern "C" void SetMenuLayoutTextOffset_02080854(void*, int, int, int);
 extern "C" void SetMenuLayoutTextStringById_02080fe0(void*, int, int);
 struct MenuLayout_02080cc0;
@@ -95,7 +95,7 @@ extern "C" ARM void ShowAbbeyVocationList_ov003_02158480(Struct_ov003_02158334_3
 
                     short nameTextX, nameTextY, nameTextWidth, nameTextHeight;
                     GetMenuLayoutTextOffset_02080828(menuLayout, vocationNameTextId, &nameTextX, &nameTextY);
-                    func_020808c8(menuLayout, vocationNameTextId, &nameTextWidth, &nameTextHeight);
+                    GetMenuLayoutTextSize_020808c8(menuLayout, vocationNameTextId, &nameTextWidth, &nameTextHeight);
 #if defined(jpn)
                     SetMenuLayoutTextOffset_02080854(menuLayout, revocationTextId, (short)(nameTextX + nameTextWidth + 1), (short)(nameTextY + 2));
 #else

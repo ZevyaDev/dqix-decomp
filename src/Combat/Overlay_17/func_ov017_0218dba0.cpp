@@ -24,57 +24,57 @@ struct Struct_ov017_0218dba0;
 
 extern "C" void DrawShadow_0208f87c(const void* position, int color, int scale, int alpha, int polygonId);
 
-// USA: func_ov017_0218dba0
-extern "C" ARM void func_ov017_0218dba0(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetPartyMemberByIndex(arg0);
-    if (var1 == 0) {
+// USA: DrawPartyMemberShadow_ov017_0218dba0
+extern "C" ARM void DrawPartyMemberShadow_ov017_0218dba0(int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
+    if (member == 0) {
         return;
     }
-    if (IsInPitfall_0203402c((struct Struct_0203402c*)var1) != 0) {
+    if (IsInPitfall_0203402c((struct Struct_0203402c*)member) != 0) {
         return;
     }
 
-    unsigned short var2;
-    int var3;
-    void* var4;
+    unsigned short color;
+    int zoneShadowAlpha;
+    void* taskQueue;
 
-    void* var5 = GetGameResources();
-    var4 = *(void**)((char*)var5 + Enum_ov017_0218dba0_14076);
-    void* var6 = GetZone3D_02012fe4();
-    var2 = *(unsigned short*)((char*)var6 + Enum_ov017_0218dba0_56);
-    var3 = *(int*)((char*)var6 + Enum_ov017_0218dba0_60);
+    void* gameResources = GetGameResources();
+    taskQueue = *(void**)((char*)gameResources + Enum_ov017_0218dba0_14076);
+    void* zone = GetZone3D_02012fe4();
+    color = *(unsigned short*)((char*)zone + Enum_ov017_0218dba0_56);
+    zoneShadowAlpha = *(int*)((char*)zone + Enum_ov017_0218dba0_60);
 
-    Vector3fix var7 = var1->obj3D_.MaybeGetShadowSource();
+    Vector3fix shadowPosition = member->obj3D_.MaybeGetShadowSource();
 
-    int var8 = ((Object3D*)((struct Struct_ov017_0218dba0*)var1))->GetCombinedAlpha();
-    float var9 = (float)var3 / 31.0f;
-    int var10 = (int)(var9 * (float)var8);
+    int memberAlpha = ((Object3D*)((struct Struct_ov017_0218dba0*)member))->GetCombinedAlpha();
+    float alphaScale = (float)zoneShadowAlpha / 31.0f;
+    int shadowAlpha = (int)(alphaScale * (float)memberAlpha);
 
-    if (var1 != 0) {
-        LadderAction_02037d10* var11 = GetLadderAction_020399a8(var1);
-        if (var11->isOnLadder_0_ != 0) {
-            var11 = GetLadderAction_020399a8(var1);
-            unsigned char var12 = var11->phase_1_;
-            if (var12 == 1 || var12 == 4) {
-                var10 = var11->shadowAlpha_50_;
+    if (member != 0) {
+        LadderAction_02037d10* ladderAction = GetLadderAction_020399a8(member);
+        if (ladderAction->isOnLadder_0_ != 0) {
+            ladderAction = GetLadderAction_020399a8(member);
+            unsigned char ladderPhase = ladderAction->phase_1_;
+            if (ladderPhase == 1 || ladderPhase == 4) {
+                shadowAlpha = ladderAction->shadowAlpha_50_;
             }
-            if (var12 == 2 || var12 == 6) {
-                var10 = var11->shadowAlpha_50_;
-                var7.y = var11->shadowY_4c_;
+            if (ladderPhase == 2 || ladderPhase == 6) {
+                shadowAlpha = ladderAction->shadowAlpha_50_;
+                shadowPosition.y = ladderAction->shadowY_4c_;
             }
         }
     }
 
-    if (*(short*)((char*)GetZoneEntry_0200fd0c(var0) + 0x6c) == 0x270f) {
-        if (GetQueueHeadType_02046b24((struct QueueNode_02015438**)var4) == 3) {
-            var10 = 0;
+    if (*(short*)((char*)GetZoneEntry_0200fd0c(gameState) + 0x6c) == 0x270f) {
+        if (GetQueueHeadType_02046b24((struct QueueNode_02015438**)taskQueue) == 3) {
+            shadowAlpha = 0;
         }
     }
 
-    if (var1->obj3D_.GetFlag(0x10) == 0) {
-        int var13 = (int)(0.9f * (float)((Object3D*)((unsigned char*)var1))->GetRadius());
-        DrawShadow_0208f87c(&var7, var2, var13, var10, 8);
+    if (member->obj3D_.GetFlag(0x10) == 0) {
+        int scale = (int)(0.9f * (float)((Object3D*)((unsigned char*)member))->GetRadius());
+        DrawShadow_0208f87c(&shadowPosition, color, scale, shadowAlpha, 8);
     } else {
         Nitro3DRenderConfig::SubmitToFifo();
     }

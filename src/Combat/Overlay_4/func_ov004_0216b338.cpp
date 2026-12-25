@@ -15,7 +15,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void*, int);
-extern "C" int func_ov023_021f98e0(void*, void*);
+extern "C" int MoveMenuCursorToSelection_ov023_021f98e0(void*, void*);
 
 // USA: func_ov004_0216b338
 extern "C" ARM int func_ov004_0216b338(void* arg0, int arg1, int arg2) {
@@ -25,5 +25,5 @@ extern "C" ARM int func_ov004_0216b338(void* arg0, int arg1, int arg2) {
     if (var1 != 7) return var1;
     if (!var0) return var1;
     SetMenuGridCursorRow_ov023_021f9ba8(var0, (unsigned short)arg2);
-    return func_ov023_021f98e0(var0, arg0);
+    return MoveMenuCursorToSelection_ov023_021f98e0(var0, arg0);
 }

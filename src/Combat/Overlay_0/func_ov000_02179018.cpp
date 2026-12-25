@@ -45,7 +45,7 @@ extern "C" int GetMenuCursorItemCount_0205bafc(void* cursor);
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" void ShowPanelAbilityDescription_ov000_02179194(struct Struct_ov000_02179018* battleUI, struct Struct_ov000_02179018_2* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(struct Struct_ov000_02179018_2* panel, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217936c(struct Struct_ov000_02179018* arg0, struct Struct_ov000_02179018_2* arg1, void* arg2);
+extern "C" void BuildPanelAbilityListText_ov000_0217936c(struct Struct_ov000_02179018* battleUI, struct Struct_ov000_02179018_2* panel, void* buffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(struct TextWindowManager_0205d81c* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -88,7 +88,7 @@ extern "C" ARM void func_ov000_02179018(struct Struct_ov000_02179018* arg0, stru
     void* var4 = *(void**)(GetMessageWindow_020421a0() + 0x5c);
     memset(var4, 0, 0x960);
 #endif
-    func_ov000_0217936c(arg0, arg1, var4);
+    BuildPanelAbilityListText_ov000_0217936c(arg0, arg1, var4);
 #if defined(jpn)
     OpenTextWindow_0205d304(var2, var4, 0, 0, var3, 1, 0);
 #else

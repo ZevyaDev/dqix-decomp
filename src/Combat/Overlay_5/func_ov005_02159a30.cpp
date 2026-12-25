@@ -30,57 +30,57 @@ extern "C" int func_020420e8(const char* arg0, int arg1);
 extern "C" void AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char* text);
 extern "C" void AppendText_02042058(char* buffer, const char* text);
 
-// USA: func_ov005_02159a30
-extern "C" ARM void func_ov005_02159a30(Struct_ov005_02153954* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL)
+// USA: BuildEquipMenuItemCommandText_ov005_02159a30
+extern "C" ARM void BuildEquipMenuItemCommandText_ov005_02159a30(Struct_ov005_02153954* equipMenuUI, char* buffer, int hasFrame) {
+    if (buffer == NULL)
         return;
-    int var0 = arg0->unknown_3dde_;
-    if (arg2)
-        AppendFrameTag_02041c08(arg1, var0, 8, 5, 5, 5);
-    AppendCursorTag_02041ea4(arg1, var0);
-    int var1 = 4;
-    int var2 = 0;
-    if (arg0->unknown_3dbb_ >= 0 && arg0->unknown_3dbb_ < 8) {
-        var1--;
-        var2 = 1;
+    int entryIndex = equipMenuUI->unknown_3dde_;
+    if (hasFrame)
+        AppendFrameTag_02041c08(buffer, entryIndex, 8, 5, 5, 5);
+    AppendCursorTag_02041ea4(buffer, entryIndex);
+    int entryCount = 4;
+    int isEquippedItem = 0;
+    if (equipMenuUI->unknown_3dbb_ >= 0 && equipMenuUI->unknown_3dbb_ < 8) {
+        entryCount--;
+        isEquippedItem = 1;
     }
 #if defined(jpn)
-    for (int var3 = 0; var3 < var1; var3++) {
-        if (var2) {
-            if (var3 == 0)
-                AppendMenuEntry_02041b70(arg1, var3, ((StringList*)(&arg0->unknown_df8_))->GetString(4));
+    for (int i = 0; i < entryCount; i++) {
+        if (isEquippedItem) {
+            if (i == 0)
+                AppendMenuEntry_02041b70(buffer, i, ((StringList*)(&equipMenuUI->unknown_df8_))->GetString(4));
             else
-                AppendMenuEntry_02041b70(arg1, var3, ((StringList*)(&arg0->unknown_df8_))->GetString((short)(var3 + 1)));
+                AppendMenuEntry_02041b70(buffer, i, ((StringList*)(&equipMenuUI->unknown_df8_))->GetString((short)(i + 1)));
         } else {
-            AppendMenuEntry_02041b70(arg1, var3, ((StringList*)(&arg0->unknown_df8_))->GetString((short)var3));
+            AppendMenuEntry_02041b70(buffer, i, ((StringList*)(&equipMenuUI->unknown_df8_))->GetString((short)i));
         }
-        if (var3 != var1 - 1)
-            AppendText_02042058(arg1, ((StringList*)(&arg0->unknown_df8_))->GetString(0x64));
+        if (i != entryCount - 1)
+            AppendText_02042058(buffer, ((StringList*)(&equipMenuUI->unknown_df8_))->GetString(0x64));
     }
 #else
-    Struct_0201099c_3* var4 = &arg0->unknown_df8_;
-    const char* var5 = ((StringList*)(var4))->GetString(0x64);
-    int var6 = 0;
-    for (int var7 = 0; var7 < var1; var7++) {
-        short var8 = var7;
-        if (var2) {
-            var8++;
-            if (var7 == 0)
-                var8 = 4;
+    Struct_0201099c_3* stringList = &equipMenuUI->unknown_df8_;
+    const char* separator = ((StringList*)(stringList))->GetString(0x64);
+    int maxWidth = 0;
+    for (int i = 0; i < entryCount; i++) {
+        short stringId = i;
+        if (isEquippedItem) {
+            stringId++;
+            if (i == 0)
+                stringId = 4;
         }
-        const char* var9 = ((StringList*)(var4))->GetString(var8);
-        int var10 = func_020420e8(var9, 0);
-        if (var6 < var10)
-            var6 = var10;
-        AppendMenuEntry_02041b70(arg1, var7, var9);
-        if (var7 != var1 - 1)
-            AppendText_02042058(arg1, var5);
+        const char* text = ((StringList*)(stringList))->GetString(stringId);
+        int width = func_020420e8(text, 0);
+        if (maxWidth < width)
+            maxWidth = width;
+        AppendMenuEntry_02041b70(buffer, i, text);
+        if (i != entryCount - 1)
+            AppendText_02042058(buffer, separator);
     }
-    int var11 = ((var6 + 0x1b) & ~7) >> 3;
-    var11 += var11 & 1;
-    arg0->unknown_f84_ = var11;
-    arg0->unknown_f86_ = 7;
-    arg0->unknown_f88_ = (0x20 - var11) >> 1;
-    arg0->unknown_f8a_ = 9;
+    int tileWidth = ((maxWidth + 0x1b) & ~7) >> 3;
+    tileWidth += tileWidth & 1;
+    equipMenuUI->unknown_f84_ = tileWidth;
+    equipMenuUI->unknown_f86_ = 7;
+    equipMenuUI->unknown_f88_ = (0x20 - tileWidth) >> 1;
+    equipMenuUI->unknown_f8a_ = 9;
 #endif
 }

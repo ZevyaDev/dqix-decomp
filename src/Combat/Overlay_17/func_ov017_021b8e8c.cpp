@@ -90,7 +90,7 @@ struct Struct_ov017_021b8e8c_5 {
 };
 
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" void func_ov017_021b8d80(Struct_ov017_021b8e8c_5* arg0);
+extern "C" void EndTalkTask_ov017_021b8d80(Struct_ov017_021b8e8c_5* talkTask);
 extern "C" unsigned short* GetZone3D_02012fe4(void);
 extern "C" char* GetMessageWindow_020421a0(void);
 extern "C" void* GetNPCManager_0203cf4c(void);
@@ -174,7 +174,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
     unsigned char* talkCounts = (unsigned char*)resources->unknown_ptr_44c4;
 
     if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-        func_ov017_021b8d80(talkTask);
+        EndTalkTask_ov017_021b8d80(talkTask);
         ResetMessageWindow_02043204(messageWindow);
         CloseMessageWindow_02043124(messageWindow);
         EnableCameraTurning_020a27ac(camera);
@@ -392,7 +392,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
             EnableCameraTurning_020a27ac(camera);
         }
         talkTask->isFinished_1_ = 1;
-        func_ov017_021b8d80(talkTask);
+        EndTalkTask_ov017_021b8d80(talkTask);
         if (FindNPCById_0203df78(npcManager, talkTask->pNPCData_114_->npcId_0_) == NULL) {
             break;
         }
@@ -449,7 +449,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
                 EnableCameraTurning_020a27ac(camera);
             }
             talkTask->isFinished_1_ = 1;
-            func_ov017_021b8d80(talkTask);
+            EndTalkTask_ov017_021b8d80(talkTask);
         } else {
             talkTask->step_11c_ = 7;
         }
@@ -485,7 +485,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
             EnableCameraTurning_020a27ac(camera);
         }
         talkTask->isFinished_1_ = 1;
-        func_ov017_021b8d80(talkTask);
+        EndTalkTask_ov017_021b8d80(talkTask);
         break;
     }
 }

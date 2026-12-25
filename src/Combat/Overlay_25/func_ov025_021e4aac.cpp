@@ -9,7 +9,7 @@ extern "C" int ResolveCharaPackPath_ov025_021e24d0(char* path, char* outArchiveP
 struct Struct_ov025_021e4aac;
 struct Struct_ov001_0215e1cc;
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
-extern "C" void func_ov025_021e267c(int arg0, int arg1, int arg2, int arg3);
+extern "C" void ApplyGameObjectCharaFile_ov025_021e267c(int objectIndex, int fileData, int fileSize, int animCallback);
 struct Struct_ov025_021e27c8;
 extern "C" void RemoveBACTLoadTask_ov025_021eb084(struct Struct_ov025_021e27c8* arg0, int taskId);
 
@@ -62,7 +62,7 @@ extern "C" ARM int RunBACTApplyCharaFileCommand_ov025_021e4aac(struct Struct_ov0
         int indexCount = CollectObjectIndicesBySelector_ov000_021820bc(battle, action, command->selector_8_, (int)&indices[0]);
         if (indexCount > 0) {
             for (int i = 0; i < indexCount; i++) {
-                func_ov025_021e267c(indices[i], fileData, fileSize, 0);
+                ApplyGameObjectCharaFile_ov025_021e267c(indices[i], fileData, fileSize, 0);
             }
         }
     }

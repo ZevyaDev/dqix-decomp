@@ -33,12 +33,12 @@ extern "C" Struct_ov005_02158e04* GetCursorTextWindow_0205d8c4(TextWindowManager
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char*);
 extern "C" void SetMenuCursorTouchedIndex_0205bc24(void* cursor, int index);
 extern "C" unsigned char UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
-extern "C" void func_ov005_02158f80(Struct_ov005_02153954* arg0);
+extern "C" void UpdateEquipMenuItemCommandSelection_ov005_02158f80(Struct_ov005_02153954* equipMenuUI);
 extern "C" void func_ov005_0215916c(Struct_ov005_02153954* arg0);
 extern "C" void func_ov005_02159208(Struct_ov005_02153954* arg0);
 extern "C" void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02153954* equipMenuUI);
-extern "C" void func_ov005_02159850(Struct_ov005_02153954* arg0);
-extern "C" void func_ov005_02158ed0(Struct_ov005_02153954* arg0);
+extern "C" void CloseEquipMenuItemCommand_ov005_02159850(Struct_ov005_02153954* equipMenuUI);
+extern "C" void RefreshEquipMenuItemCommandText_ov005_02158ed0(Struct_ov005_02153954* equipMenuUI);
 
 // USA: func_ov005_02158e04
 extern "C" ARM void func_ov005_02158e04(Struct_ov005_02153954* arg0, int arg1) {
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov005_02158e04(Struct_ov005_02153954* arg0, int arg1) {
     arg0->unknown_3ddd_ = UpdateTextWindowManager_0205d0e0(arg0->unknown_ee4_, arg1);
     switch (arg0->unknown_3ddf_) {
     case 0:
-        func_ov005_02158f80(arg0);
+        UpdateEquipMenuItemCommandSelection_ov005_02158f80(arg0);
         break;
     case 1:
         func_ov005_0215916c(arg0);
@@ -60,8 +60,8 @@ extern "C" ARM void func_ov005_02158e04(Struct_ov005_02153954* arg0, int arg1) {
         UpdateEquipMenuItemDiscard_ov005_02159274(arg0);
         break;
     case 4:
-        func_ov005_02159850(arg0);
+        CloseEquipMenuItemCommand_ov005_02159850(arg0);
         break;
     }
-    func_ov005_02158ed0(arg0);
+    RefreshEquipMenuItemCommandText_ov005_02158ed0(arg0);
 }

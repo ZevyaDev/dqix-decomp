@@ -24,7 +24,7 @@ struct Struct_ov005_02153954 {
     signed char unknown_3df2_;
 };
 
-extern "C" void func_ov005_021571d0(Struct_ov005_02153954* arg0);
+extern "C" void InitEquipMenuKeyCursor_ov005_021571d0(Struct_ov005_02153954* equipMenuUI);
 
 // USA: SetEquipMenuMode_ov005_0215792c
 extern "C" ARM void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equipMenuUI, unsigned char mode) {
@@ -48,5 +48,5 @@ extern "C" ARM void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equip
         equipMenuUI->flags_3dcc_ &= ~0x1000;
     }
     if (equipMenuUI->unknown_3db8_ != 5 && equipMenuUI->unknown_3db8_ != 1 && equipMenuUI->unknown_3db8_ != 7)
-        func_ov005_021571d0(equipMenuUI);
+        InitEquipMenuKeyCursor_ov005_021571d0(equipMenuUI);
 }

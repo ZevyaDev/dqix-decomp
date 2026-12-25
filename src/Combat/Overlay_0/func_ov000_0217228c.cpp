@@ -9,56 +9,56 @@ extern "C" int IsPanelShown_ov000_0217f5dc(void* panel);
 
 struct Struct_ov000_0217228c {
     unsigned char unknown_0_[0x6c];
-    unsigned char unknown_6c_[4];
-    signed char unknown_70_[4];
+    unsigned char panelOrder_6c_[4];
+    signed char partyOrder_70_[4];
     unsigned char unknown_74_[5];
-    unsigned char unknown_79_;
+    unsigned char lineUpMemberCount_79_;
 };
 
-// USA: func_ov000_0217228c
-extern "C" ARM void func_ov000_0217228c(struct Struct_ov000_0217228c* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char var1[4];
-    int var2 = GetPartyOrder_020114ec((char*)var0, var1);
-    unsigned char var3[4];
-    __clear(var3, 4);
-    for (int var4 = 0; var4 < var2; var4++) {
-        arg0->unknown_6c_[var4] = var1[var4];
-        var3[var1[var4]] = 1;
+// USA: RefreshPartyMemberPanelOrder_ov000_0217228c
+extern "C" ARM void RefreshPartyMemberPanelOrder_ov000_0217228c(struct Struct_ov000_0217228c* battleUI) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char partyOrder[4];
+    int memberCount = GetPartyOrder_020114ec((char*)gameState, partyOrder);
+    unsigned char isListed[4];
+    __clear(isListed, 4);
+    for (int i = 0; i < memberCount; i++) {
+        battleUI->panelOrder_6c_[i] = partyOrder[i];
+        isListed[partyOrder[i]] = 1;
     }
-    for (; var2 < 4; var2++) {
-        for (int var5 = 0; var5 < 4; var5++) {
-            if (var3[var5] == 0) {
-                arg0->unknown_6c_[var2] = var5;
-                var3[var5] = 1;
+    for (; memberCount < 4; memberCount++) {
+        for (int i = 0; i < 4; i++) {
+            if (isListed[i] == 0) {
+                battleUI->panelOrder_6c_[memberCount] = i;
+                isListed[i] = 1;
                 break;
             }
         }
     }
 #if defined(jpn)
-    signed char var6[4];
+    signed char ownPartyOrder[4];
 #else
-    unsigned char var6[4];
+    unsigned char ownPartyOrder[4];
 #endif
-    unsigned char var7 = 0;
-    int var8 = GetOwnPartyOrder_02011494((char*)var0, var6);
-    for (int var9 = 0; var9 < 4; var9++) {
+    unsigned char lineUpMemberCount = 0;
+    int ownMemberCount = GetOwnPartyOrder_02011494((char*)gameState, ownPartyOrder);
+    for (int i = 0; i < 4; i++) {
 #if defined(jpn)
-        if (var9 < var8) {
-            arg0->unknown_70_[var9] = var6[var9];
+        if (i < ownMemberCount) {
+            battleUI->partyOrder_70_[i] = ownPartyOrder[i];
         } else {
-            arg0->unknown_70_[var9] = -1;
+            battleUI->partyOrder_70_[i] = -1;
         }
 #else
-        arg0->unknown_70_[var9] = -1;
-        if (var9 < var8) {
-            arg0->unknown_70_[var9] = var6[var9];
+        battleUI->partyOrder_70_[i] = -1;
+        if (i < ownMemberCount) {
+            battleUI->partyOrder_70_[i] = ownPartyOrder[i];
         }
 #endif
-        void* var10 = FindPartyMemberPanel_ov000_02161318(arg0, arg0->unknown_70_[var9]);
-        if (var10 != NULL && IsPanelShown_ov000_0217f5dc(var10) != 0) {
-            var7++;
+        void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, battleUI->partyOrder_70_[i]);
+        if (panel != NULL && IsPanelShown_ov000_0217f5dc(panel) != 0) {
+            lineUpMemberCount++;
         }
     }
-    arg0->unknown_79_ = var7;
+    battleUI->lineUpMemberCount_79_ = lineUpMemberCount;
 }
