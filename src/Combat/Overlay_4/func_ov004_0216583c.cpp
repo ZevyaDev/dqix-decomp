@@ -8,11 +8,11 @@ struct Struct_ov004_0216342c {
     unsigned char unknown_18f5_;
     short unknown_18f6_;
     short unknown_18f8_;
-    unsigned char unknown_18fa_;
-    unsigned char unknown_18fb_;
-    unsigned char unknown_18fc_;
-    unsigned char unknown_18fd_;
-    unsigned char unknown_18fe_;
+    unsigned char sortOrder_18fa_;
+    unsigned char lastSortOrder_18fb_;
+    unsigned char isInfoTextHidden_18fc_;
+    unsigned char isRefreshSkipped_18fd_;
+    unsigned char isOpening_18fe_;
     unsigned char unknown_18ff_[0x15];
 };
 
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov004_021660cc(void* arg0) {
 extern "C" ARM int func_ov004_0216583c(void* arg0) {
 #endif
     Struct_ov004_0216342c* var0 = (Struct_ov004_0216342c*)gTreasureMapScreen_ov004_02171010;
-    var0->unknown_18fd_ = 1;
+    var0->isRefreshSkipped_18fd_ = 1;
     QueueMenuScriptEntry_ov011_021848a0(arg0, 0x65);
     return 0;
 }

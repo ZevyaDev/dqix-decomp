@@ -9,7 +9,7 @@
 #endif
 
 
-struct Struct_ov000_02168230 { signed char unknown_0_; unsigned char unknown_1_; short unknown_2_; short unknown_4_; };
+struct Struct_ov000_02168230 { signed char memberIndex_0_; unsigned char unknown_1_; short unknown_2_; short unknown_4_; };
 extern "C" void func_ov000_02168268(struct Struct_ov000_02168230* arg0);
 
 // USA: func_ov000_02168230

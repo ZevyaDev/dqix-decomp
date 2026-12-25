@@ -17,11 +17,11 @@ enum { Enum_ov003_02171cf8_17556 = 0x4494 };
 extern "C" void UpdateWirelessTask_ov017_021b1e24(void* wirelessTask, void* queue);
 
 struct Struct_ov003_02171cf8 {
-	unsigned char unknown_0_;
+	unsigned char state_0_;
 	char unknown_1_[Enum_ov003_02171cf8_1840 - 0x1];
 	unsigned char unknown_730_;
-	unsigned char unknown_731_;
-	unsigned char unknown_732_;
+	unsigned char remainingSearchCount_731_;
+	unsigned char remainingConnectCount_732_;
 	unsigned char unknown_733_;
 };
 
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov003_02171cf8(struct Struct_ov003_02171cf8* arg0) {
 	}
 	var0 = (char*)GetGameResources();
 	*(int*)(var0 + Enum_ov003_02171cf8_17556) = 1;
-	arg0->unknown_0_ = 0;
-	arg0->unknown_731_ = 2;
-	arg0->unknown_732_ = 3;
+	arg0->state_0_ = 0;
+	arg0->remainingSearchCount_731_ = 2;
+	arg0->remainingConnectCount_732_ = 3;
 }

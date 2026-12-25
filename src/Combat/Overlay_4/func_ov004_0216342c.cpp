@@ -10,11 +10,11 @@ struct Struct_ov004_0216342c {
     unsigned char unknown_18f5_;
     short unknown_18f6_;
     short unknown_18f8_;
-    unsigned char unknown_18fa_;
-    unsigned char unknown_18fb_;
-    unsigned char unknown_18fc_;
-    unsigned char unknown_18fd_;
-    unsigned char unknown_18fe_;
+    unsigned char sortOrder_18fa_;
+    unsigned char lastSortOrder_18fb_;
+    unsigned char isInfoTextHidden_18fc_;
+    unsigned char isRefreshSkipped_18fd_;
+    unsigned char isOpening_18fe_;
     unsigned char unknown_18ff_[0x15];
 };
 
@@ -28,9 +28,9 @@ extern "C" ARM void func_ov004_0216342c(void* arg0) {
     GameResources* var0 = GetGameResources();
     VectorizedMemset(arg0, 0, sizeof(Struct_ov004_0216342c));
     Struct_ov004_0216342c* var1 = (Struct_ov004_0216342c*)arg0;
-    var1->unknown_18fa_ = ((unsigned char*)var0->unknown_41c8)[0x118];
-    var1->unknown_18fb_ = 0;
-    var1->unknown_18fc_ = 0;
-    var1->unknown_18fd_ = 0;
-    var1->unknown_18fe_ = 0;
+    var1->sortOrder_18fa_ = ((unsigned char*)var0->unknown_41c8)[0x118];
+    var1->lastSortOrder_18fb_ = 0;
+    var1->isInfoTextHidden_18fc_ = 0;
+    var1->isRefreshSkipped_18fd_ = 0;
+    var1->isOpening_18fe_ = 0;
 }

@@ -3,13 +3,13 @@
 
 struct Struct_020f1f14
 {
-    unsigned int unknown_0_;
-    unsigned int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int freeStart_0_;
+    unsigned int freeEnd_4_;
+    unsigned int isAvailable_8_;
     char unknown_c_[4];
-    unsigned short unknown_10_;
+    unsigned short blockIndex_10_;
     char unknown_12_[2];
-    unsigned int unknown_14_;
+    unsigned int blockOffset_14_;
 } extern data_020f1f14[5];
 
 extern Struct_020f1f14* data_020f1ef8[2];
@@ -51,14 +51,14 @@ extern "C" unsigned int inline_020f1f14_2(unsigned int arg0, bool arg1, unsigned
             
             var6 = data_020f1ef8[var3];
             
-            if (var6->unknown_8_ == 0)
+            if (var6->isAvailable_8_ == 0)
                 continue;
                 
-            var4 = var6->unknown_0_;
-            if (var6->unknown_4_ - var4 < var1)
+            var4 = var6->freeStart_0_;
+            if (var6->freeEnd_4_ - var4 < var1)
                 continue;
             
-            switch (var6->unknown_10_)
+            switch (var6->blockIndex_10_)
             {
             case 0:
                 var5 = &data_020f1f14[1];
@@ -70,14 +70,14 @@ extern "C" unsigned int inline_020f1f14_2(unsigned int arg0, bool arg1, unsigned
                 var5 = NULL;
                 break;
             }
-            if (var5->unknown_8_ == 0)
+            if (var5->isAvailable_8_ == 0)
                 continue;
-            if (var5->unknown_4_ - var5->unknown_0_ >= (var1 >> 1))
+            if (var5->freeEnd_4_ - var5->freeStart_0_ >= (var1 >> 1))
             {
-                var6->unknown_0_ += var1;
+                var6->freeStart_0_ += var1;
                 var2 = true;
-                var5->unknown_0_ += (var1 >> 1);
-                var0 = var4 + var6->unknown_14_;
+                var5->freeStart_0_ += (var1 >> 1);
+                var0 = var4 + var6->blockOffset_14_;
                 goto end;
             }
         } while (var3++, var3 < 2);
@@ -90,13 +90,13 @@ extern "C" unsigned int inline_020f1f14_2(unsigned int arg0, bool arg1, unsigned
         {
             Struct_020f1f14* var8;
             var8 = data_020f1f00[var7];
-            if (var8->unknown_8_ == 0)
+            if (var8->isAvailable_8_ == 0)
                 continue;
-            if (var8->unknown_4_ - var8->unknown_0_ >= var1)
+            if (var8->freeEnd_4_ - var8->freeStart_0_ >= var1)
             {
                 var2 = true;
-                var8->unknown_4_ = (volatile unsigned int&)var8->unknown_4_ - var1;
-                var0 = var8->unknown_4_ + var8->unknown_14_;
+                var8->freeEnd_4_ = (volatile unsigned int&)var8->freeEnd_4_ - var1;
+                var0 = var8->freeEnd_4_ + var8->blockOffset_14_;
                 goto end;
             }
         } while (var7++, var7 < 5);

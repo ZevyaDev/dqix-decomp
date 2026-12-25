@@ -15,11 +15,11 @@ extern "C" void QueueCombatantMotion_ov025_021eee48(struct Struct_ov025_021dcf14
 extern char gSkillInAnimationName_ov025_021ef834[];
 
 struct Struct_ov025_021e75a4 {
-    int unknown_0_;
-    int unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
-    int unknown_c_[3];
+    int motionType_0_;
+    int delayMs_4_;
+    short combatantIndex_8_;
+    short durationMs_a_;
+    int goalPosition_c_[3];
     void* unknown_18_;
 };
 
@@ -66,11 +66,11 @@ extern "C" ARM int func_ov025_021e75a4(void* arg0, void* arg1, struct Struct_ov0
             continue;
         }
         ClearCombatantMotion_ov025_021de110(&var12);
-        var12.unknown_0_ = 0;
-        var12.unknown_4_ = 0x12c;
-        var12.unknown_8_ = var13;
-        var12.unknown_a_ = 0x12c;
-        *(Vector3i*)((int*)var12.unknown_c_) = *(Vector3i const*)((int*)&var5);
+        var12.motionType_0_ = 0;
+        var12.delayMs_4_ = 0x12c;
+        var12.combatantIndex_8_ = var13;
+        var12.durationMs_a_ = 0x12c;
+        *(Vector3i*)((int*)var12.goalPosition_c_) = *(Vector3i const*)((int*)&var5);
         QueueCombatantMotion_ov025_021eee48(arg2, (struct Struct_ov025_021dcf14_8*)&var12);
         ((Object3D*)var14)->MaybeSetRegularAnimation((char const*)gSkillInAnimationName_ov025_021ef834, 0);
     }

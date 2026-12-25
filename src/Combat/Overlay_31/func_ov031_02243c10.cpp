@@ -14,13 +14,13 @@ struct Struct_ov031_02243c10 {
 	unsigned char unknown_0_[0x35];
 	unsigned char unknown_35_;
 	unsigned char unknown_36_[0x48 - 0x36];
-	void* unknown_48_;
-	void* unknown_4c_;
+	void* pNextFileData_48_;
+	void* pWorkBuffer_4c_;
 	unsigned char unknown_50_[0x374 - 0x50];
 	unsigned char unknown_374_;
 	unsigned char unknown_375_[0x37c - 0x375];
 	void* pBuffer_37c_;
-	unsigned int unknown_380_;
+	unsigned int bufferSize_380_;
 	unsigned char unknown_384_[0x438 - 0x384];
 	unsigned char unknown_438_;
 	unsigned char unknown_439_;
@@ -38,13 +38,13 @@ extern "C" ARM void func_ov031_02243c10(Struct_ov031_02243c10* arg0) {
 				return;
 			}
 			arg0->pBuffer_37c_ = &g_fileScratchSpace;
-			arg0->unknown_380_ = 0x30000;
+			arg0->bufferSize_380_ = 0x30000;
 		}
-		memset(arg0->pBuffer_37c_, 0, arg0->unknown_380_);
-		arg0->unknown_48_ = arg0->pBuffer_37c_;
+		memset(arg0->pBuffer_37c_, 0, arg0->bufferSize_380_);
+		arg0->pNextFileData_48_ = arg0->pBuffer_37c_;
 	skip374:
 		{
-			int var1 = func_ov031_02212cbc(arg0->unknown_4c_);
+			int var1 = func_ov031_02212cbc(arg0->pWorkBuffer_4c_);
 			arg0->unknown_439_ = 1;
 			if (var1 == 3) {
 				arg0->unknown_35_ = 8;

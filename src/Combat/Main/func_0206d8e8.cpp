@@ -19,10 +19,10 @@ struct Struct_02108cec {
 extern struct Struct_02108cec gNPCPlacementParseState_02108cec;
 
 struct Struct_0206d8e8_2 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int offsetX_0_;
+    int offsetY_4_;
+    int offsetZ_8_;
+    int radius_c_;
 };
 
 struct Struct_0206d8e8 {
@@ -53,10 +53,10 @@ extern "C" ARM int func_0206d8e8(void* arg0) {
     }
     var0->unknown_5c_ = (struct Struct_0206d8e8_2*)((SafeAllocator*)gNPCPlacementParseState_02108cec.pAllocator_14_)->Allocate(0x10);
     if (var0->unknown_5c_ != 0) {
-        var0->unknown_5c_->unknown_c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
-        var0->unknown_5c_->unknown_0_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
-        var0->unknown_5c_->unknown_4_ = 0;
-        var0->unknown_5c_->unknown_8_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
+        var0->unknown_5c_->radius_c_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 8)))->ToFloat());
+        var0->unknown_5c_->offsetX_0_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+        var0->unknown_5c_->offsetY_4_ = 0;
+        var0->unknown_5c_->offsetZ_8_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x18)))->ToFloat());
     }
     return 1;
 }

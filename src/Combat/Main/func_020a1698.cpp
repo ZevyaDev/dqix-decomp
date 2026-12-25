@@ -5,21 +5,21 @@ extern "C" void* func_020a171c(void* arg0, int arg1, void* arg2);
 
 struct Struct_020a1698 {
     unsigned int unknown_0_;
-    unsigned short unknown_4_;
+    unsigned short capacity_4_;
     unsigned short unknown_6_;
-    void* unknown_8_;
-    unsigned char* unknown_c_;
-    unsigned char unknown_10_;
+    void* pSortedEntries_8_;
+    unsigned char* pEntryBits_c_;
+    unsigned char sortOrder_10_;
 };
 
 // USA: func_020a1698
 extern "C" ARM void func_020a1698(Struct_020a1698* arg0, void* arg1) {
-    arg0->unknown_8_ = NULL;
-    memset(arg0->unknown_c_, 0, (arg0->unknown_4_ - 1) / 8 + 1);
+    arg0->pSortedEntries_8_ = NULL;
+    memset(arg0->pEntryBits_c_, 0, (arg0->capacity_4_ - 1) / 8 + 1);
 
     int var0 = 2;
-    arg0->unknown_8_ = func_020a171c(arg0, var0, arg1);
-    void* var1 = arg0->unknown_8_;
+    arg0->pSortedEntries_8_ = func_020a171c(arg0, var0, arg1);
+    void* var1 = arg0->pSortedEntries_8_;
     if (var1 != NULL) {
         while (var1 != NULL) {
             void* var2 = func_020a171c(arg0, var0, arg1);
@@ -27,5 +27,5 @@ extern "C" ARM void func_020a1698(Struct_020a1698* arg0, void* arg1) {
             var1 = var2;
         }
     }
-    arg0->unknown_10_ = 2;
+    arg0->sortOrder_10_ = 2;
 }
