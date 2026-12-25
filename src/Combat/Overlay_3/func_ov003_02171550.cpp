@@ -24,9 +24,9 @@ enum { Enum_ov003_02171550_1820 = 0x71c };
 
 struct LocalWireless_0202b2f0;
 struct Struct_ov003_02171550 {
-    unsigned char unknown_0_;
+    unsigned char state_0_;
     char unknown_1_[Enum_ov003_02171550_1840 - 1];
-    unsigned char unknown_730_;
+    unsigned char flags_730_;
 };
 
 extern "C" void* func_0202ae18(void);
@@ -41,41 +41,41 @@ extern "C" void RemoveLocalWirelessPlayer_0202c21c(struct LocalWireless_0202b2f0
 extern "C" void SetLocalWirelessPlayerJoined_0202c1e8(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 
-// USA: func_ov003_02171550
-extern "C" ARM void func_ov003_02171550(struct Struct_ov003_02171550* arg0) {
-    if (!(arg0->unknown_730_ & 1)) {
-        arg0->unknown_0_ = 8;
+// USA: StartTagModeHosting_ov003_02171550
+extern "C" ARM void StartTagModeHosting_ov003_02171550(struct Struct_ov003_02171550* tagMode) {
+    if (!(tagMode->flags_730_ & 1)) {
+        tagMode->state_0_ = 8;
         return;
     }
 
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    GameObject* var2 = var0->GetProtagonist();
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    GameObject* protagonist = gameState->GetProtagonist();
 
-    int var3 = StartLocalWireless_0202b000(var1);
-    if (var3 != 0) {
-        if (var3 == 3) return;
-        StopLocalWireless_0202b0f4(var1);
-        arg0->unknown_0_ = 0xa;
+    int startStatus = StartLocalWireless_0202b000(wireless);
+    if (startStatus != 0) {
+        if (startStatus == 3) return;
+        StopLocalWireless_0202b0f4(wireless);
+        tagMode->state_0_ = 0xa;
         return;
     }
 
-    func_0202b7ec(var1);
-    SetLocalWirelessPlayerName_0202c360(var1, *(int*)((char*)var2 + 0x134));
-    func_0202b2f0(var1);
-    func_0202c410(var1);
-    func_0202b828((unsigned char*)var1);
-    RemoveLocalWirelessPlayer_0202c21c((struct LocalWireless_0202b2f0*)var1, 0xf);
-    SetLocalWirelessPlayerJoined_0202c1e8((struct LocalWireless_0202b2f0*)var1, 0);
-    UpdateLocalWirelessPlayerCount_0202c288(var1);
+    func_0202b7ec(wireless);
+    SetLocalWirelessPlayerName_0202c360(wireless, *(int*)((char*)protagonist + 0x134));
+    func_0202b2f0(wireless);
+    func_0202c410(wireless);
+    func_0202b828((unsigned char*)wireless);
+    RemoveLocalWirelessPlayer_0202c21c((struct LocalWireless_0202b2f0*)wireless, 0xf);
+    SetLocalWirelessPlayerJoined_0202c1e8((struct LocalWireless_0202b2f0*)wireless, 0);
+    UpdateLocalWirelessPlayerCount_0202c288(wireless);
 
-    *(int*)((char*)arg0 + 4) = (rand() % 4 + 2) * 500;
+    *(int*)((char*)tagMode + 4) = (rand() % 4 + 2) * 500;
 
-    *(int*)((char*)arg0 + Enum_ov003_02171550_1836) = 0;
-    *(int*)((char*)arg0 + Enum_ov003_02171550_1828) = 0;
-    *(int*)((char*)arg0 + Enum_ov003_02171550_1820) = 0;
+    *(int*)((char*)tagMode + Enum_ov003_02171550_1836) = 0;
+    *(int*)((char*)tagMode + Enum_ov003_02171550_1828) = 0;
+    *(int*)((char*)tagMode + Enum_ov003_02171550_1820) = 0;
 #if !defined(jpn)
-    *(int*)((char*)arg0 + 0x720) = 0;
+    *(int*)((char*)tagMode + 0x720) = 0;
 #endif
-    arg0->unknown_0_ = 1;
+    tagMode->state_0_ = 1;
 }

@@ -15,10 +15,10 @@ struct Struct_02029634;
 
 struct Struct_ov015_0218c03c_2
 {
-    char unknown_0_[0x38];
-    short unknown_38_;
+    char pScene_0_[0x38];
+    short motionEntryIndex_38_;
     unsigned char unknown_3a_;
-    char unknown_3b_[0x44 - 0x3b];
+    char gender_3b_[0x44 - 0x3b];
     int unknown_44_;
     int unknown_48_;
     int unknown_4c_;
@@ -110,7 +110,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
             }
         }
         func_ov015_0219011c((Struct_ov015_0219011c*)arg0->unknown_30_, arg0->unknown_30_->unknown_4c_);
-        arg0->unknown_30_->unknown_38_ = func_ov015_02191284(&arg0->unknown_2c4_);
+        arg0->unknown_30_->motionEntryIndex_38_ = func_ov015_02191284(&arg0->unknown_2c4_);
         void* var4 = GetTextMenuEntry_0202a9ac((Struct_02029634*)&arg0->unknown_2c4_, func_ov015_02191284(&arg0->unknown_2c4_));
         if (var4 != NULL)
         {
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov015_02191294(Struct_ov015_02190acc* arg0)
     {
         func_ov015_0219011c((Struct_ov015_0219011c*)arg0->unknown_30_, arg0->unknown_30_->unknown_4c_);
         arg0->unknown_30_->unknown_3a_ = 0;
-        arg0->unknown_30_->unknown_38_ = -1;
+        arg0->unknown_30_->motionEntryIndex_38_ = -1;
         arg0->unknown_30_->unknown_44_ = 0;
         arg0->unknown_30_->unknown_4c_ = 0;
         arg0->unknown_194_ = 0;

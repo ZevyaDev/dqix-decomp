@@ -35,7 +35,7 @@ struct Struct_ov003_02174a80_7 {
 
 struct Struct_ov003_02174a80_8 {
     char unknown_0_[0x20];
-    int pCursorAnimationList_20_;
+    int pSpriteList_20_;
 };
 
 struct Struct_ov003_02174a80 {
@@ -368,7 +368,7 @@ extern "C" ARM void LoadShop_ov003_02174a80(Struct_ov003_02174a80_5* shop) {
             messageWindow->pSpriteSet_2d8_ = (char*)shop + Enum_ov003_02174a80_2008;
             messageWindow->pMetatiles_2dc_ = shop->pMetatiles_830_;
             if (shop->pYesNoWindow_0_ != 0) {
-                messageWindow->pSpriteList_2e0_ = shop->pYesNoWindow_0_->pCursorAnimationList_20_;
+                messageWindow->pSpriteList_2e0_ = shop->pYesNoWindow_0_->pSpriteList_20_;
             }
             messageWindow->cursorSpriteId_2e4_ = 0;
             messageWindow->isAnimationUpdateEnabled_2e6_ = 0;

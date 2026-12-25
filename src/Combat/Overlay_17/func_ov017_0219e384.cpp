@@ -348,7 +348,7 @@ extern "C" signed char* GetFollowCamera_020100f8(char*);
 struct Struct_0209c3b4_2;
 extern "C" void PlayMusic_0209c3b4(Struct_0209c3b4_2*, int);
 struct Struct_0201bdac_4;
-extern "C" int func_02086b98(Struct_0201bdac_4*);
+extern "C" int IsPartyDead_02086b98(Struct_0201bdac_4*);
 struct Struct_0209caa0;
 extern "C" void SetMusicVolumeHalved_0209caa0(Struct_0209caa0*, int);
 extern "C" void RestoreStoryProgressForZone_02064b98(unsigned char*, int);
@@ -359,7 +359,7 @@ extern "C" void func_0208f3a8(Struct_0208f3a8*);
 extern "C" void LoadZoneTriggers_0206461c(void* flagManager, void* currentMap);
 extern "C" void* GetQuestManager_02094d6c(void);
 extern "C" void func_02095b30(void* arg0, int arg1);
-extern "C" void func_02097ec8(void* arg0);
+extern "C" void SetUpQuestersRestZone_02097ec8(void* questersRest);
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
 extern "C" void func_ov017_0219e180(void* arg0, int arg1);
 extern "C" void BuildFieldItemSpotMarkers_0208f168(void* itemSpotMarkers, void* allocator);
@@ -825,7 +825,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		}
 		if (task->isMusicRestarted_a_ != 0) {
 			PlayMusic_0209c3b4((Struct_0209c3b4_2*)&gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(currentZoneId));
-			if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0 && func_02086b98((Struct_0201bdac_4*)party) != 0) {
+			if (IsLocalWirelessOn_0202b7d8((int*)wireless) != 0 && IsPartyDead_02086b98((Struct_0201bdac_4*)party) != 0) {
 				StopMusic_0209c678((MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0);
 			}
 		}
@@ -847,7 +847,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			func_02013cb0(zone, task->brokenPotOrBarrelMask_e_);
 			func_02018c74(zone, task->openDoorMask_10_);
 		}
-		func_02097ec8((char*)zone + Enum_ov017_0219e384_2112);
+		SetUpQuestersRestZone_02097ec8((char*)zone + Enum_ov017_0219e384_2112);
 		if ((zoneEntry->loadFlags_6e_ & 2) == 0) {
 			ReloadFieldObjects_ov017_021a2fa0(gameResources);
 		}

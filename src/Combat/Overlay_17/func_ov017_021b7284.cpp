@@ -160,14 +160,14 @@ extern "C" int func_02099a68(Struct_02099a68* arg0, unsigned short arg1);
 extern "C" Struct_ov017_021b7284_5* func_0209bdc8(Struct_0209bdc8* arg0, int arg1, unsigned int arg2);
 extern "C" void PickBattleEncounterMonsters_0209afd4(Struct_0209afd4_5* battleEncounterGroups, short monsterId, short groupId, short monsterGroupId, Struct_ov017_021b7284_2* pickedMonsters, Struct_ov017_021b7284_6* activeZone);
 extern "C" void func_ov000_0215d414(Struct_01ff91ac_22* arg0, Struct_ov017_021b7284_3* arg1);
-extern "C" void func_ov000_02160140(void* arg0);
+extern "C" void InitBattleScene_ov000_02160140(void* battleScene);
 extern "C" void func_ov017_02195540(unsigned char* arg0);
 extern "C" void func_ov000_021605d0(unsigned char* arg0, Struct_ov000_021605d0* arg1);
 extern "C" Struct_0205859c* GetEffectManager_02057924(void);
 extern "C" void func_0205859c(Struct_0205859c* arg0);
 extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
 struct Struct_0200ffc0;
-extern "C" void* func_0200ffc0(Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(Struct_0200ffc0* gameState);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3* member, unsigned short battleId, int isForced);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
@@ -298,7 +298,7 @@ done:
 #else
     battleManager->pBattleScene_6ac_ = battleManager->allocator_8_.Allocate(0x780c);
 #endif
-    func_ov000_02160140(battleManager->pBattleScene_6ac_);
+    InitBattleScene_ov000_02160140(battleManager->pBattleScene_6ac_);
     func_ov017_02195540((unsigned char*)GetGameResources());
     sceneParams.unknown_0_ = battleManager->pBattle_6b0_;
     sceneParams.unknown_8_ = &battleManager->allocator_8_;
@@ -310,7 +310,7 @@ done:
 
     if (battleManager->unknown_20_ != 0) {
         Struct_02018300_3* currentLeader = (Struct_02018300_3*)gameState->GetUnknownGameObject();
-        void* ship = func_0200ffc0((Struct_0200ffc0*)gameState);
+        void* ship = GetShip_0200ffc0((Struct_0200ffc0*)gameState);
         Struct_ov017_021b7284_8* party = (Struct_ov017_021b7284_8*)GetParty_02010828(gameState);
         DisablePlayerControl_020397cc(currentLeader, 1);
         currentLeader->moveSpeed_b2_ = 0;

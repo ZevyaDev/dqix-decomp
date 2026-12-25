@@ -20,7 +20,7 @@ struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void* func_020d6c00(void);
 extern "C" int* GetNoticeQueue_020936f8(void);
-extern "C" void func_020939dc(void* arg0);
+extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" void QueueNotice_02094030(int*, short, short, signed char);
 extern "C" void SetLoadingIndicator_020daf9c(int isShown, int isFadeWaitSkipped, int isScreenBlanked, int isMainScreenForced);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
@@ -49,7 +49,7 @@ extern "C" ARM unsigned char ConnectToSelectedHost_ov017_021aef80(void* task) {
     if (selectedHostIndex < 0) {
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x8020);
         int* noticeQueue = GetNoticeQueue_020936f8();
-        func_020939dc(noticeQueue);
+        StartNoticeQueue_020939dc(noticeQueue);
         QueueNotice_02094030(noticeQueue, 4, -1, 0);
         return 3;
     }

@@ -106,7 +106,7 @@ extern "C" void func_ov023_021e6808(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" void func_ov023_021e68d8(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, short stringId);
 extern "C" void func_ov012_0218bba0(Struct_ov012_02189314* arg0, int arg1, int arg2);
-extern "C" int func_ov012_02185db4(void* arg0, const char* arg1);
+extern "C" int HasBannedWord_ov012_02184d80(void* arg0, const char* arg1);
 extern "C" void SetTextWindowVisible_0205def8(void* windowManager, int isVisible, int windowId);
 extern "C" void func_ov012_02189d18(Struct_ov012_02189314* arg0);
 extern "C" Struct_ov012_02189314_3* GetMessageWindow_020421a0();
@@ -306,7 +306,7 @@ extern "C" ARM void func_ov012_02189314(Struct_ov012_02189314* arg0)
         if (var15)
         {
             GameState::GetInstance();
-            if (func_ov012_02185db4(arg0->unknown_14d8_, arg0->unknown_1428_))
+            if (HasBannedWord_ov012_02184d80(arg0->unknown_14d8_, arg0->unknown_1428_))
             {
                 SetTextWindowVisible_0205def8(arg0->unknown_90_, 0, 14);
                 arg0->unknown_1340_ = 10;

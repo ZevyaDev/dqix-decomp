@@ -2,8 +2,8 @@
 
 extern "C" void* GetWirelessLockTable_020e2ff8(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
-extern "C" void func_020e321c(void*, int, int);
-extern "C" void func_020e33b4(void*, int, int);
+extern "C" void RequestWirelessLock_020e321c(void*, int, int);
+extern "C" void ReleaseWirelessLockOfOwner_020e33b4(void*, int, int);
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
@@ -30,9 +30,9 @@ extern "C" ARM void func_ov017_021ceb28(int arg0, struct Struct_ov017_021ceb28* 
     int var1 = IsNotLocalWirelessGuest_0202c508(arg4);
     if (var1 != 0 && arg0 > 0) {
         if (arg1->unknown_4_ != 0) {
-            func_020e321c(var0, arg1->unknown_5_, arg1->unknown_7_);
+            RequestWirelessLock_020e321c(var0, arg1->unknown_5_, arg1->unknown_7_);
         } else {
-            func_020e33b4(var0, arg1->unknown_5_, arg1->unknown_7_);
+            ReleaseWirelessLockOfOwner_020e33b4(var0, arg1->unknown_5_, arg1->unknown_7_);
         }
         return;
     }

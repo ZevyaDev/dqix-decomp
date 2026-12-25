@@ -2,10 +2,10 @@
 
 struct Struct_0200ffd0 {
     char unknown_0_[0x330];
-    void* unknown_330_;
+    void* pStarflight_330_;
 };
 
-// USA: func_0200ffd0
-extern "C" ARM void* func_0200ffd0(struct Struct_0200ffd0* arg0) {
-    return arg0->unknown_330_ ? arg0->unknown_330_ : 0;
+// USA: GetStarflight_0200ffd0
+extern "C" ARM void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState) {
+    return gameState->pStarflight_330_ ? gameState->pStarflight_330_ : 0;
 }

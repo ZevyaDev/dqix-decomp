@@ -6,11 +6,11 @@
 
 union Struct_020026b4 {
     struct {
-        unsigned char unknown1_0_;
+        unsigned char isNegative_0_;
         char unknown_1_;
-        short unknown_2_;
+        short exponent_2_;
         unsigned char unknown_4_;
-        unsigned char unknown_5_[32];
+        unsigned char digits_5_[32];
     };
     unsigned short unknown_0_[19];
 };

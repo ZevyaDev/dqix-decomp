@@ -3,60 +3,60 @@
 #include "Graphics/Vector.h"
 
 struct Struct_020a0e4c {
-    int unknown_0_;
-    Vector3i unknown_4_;
-    Vector3i unknown_10_;
-    int unknown_1c_;
-    int unknown_20_;
-    int unknown_24_;
+    int motionType_0_;
+    Vector3i currentValue_4_;
+    Vector3i targetValue_10_;
+    int speed_1c_;
+    int maxSpeed_20_;
+    int acceleration_24_;
 };
 
-// USA: func_020a0e4c
-extern "C" ARM void func_020a0e4c(struct Struct_020a0e4c* arg0) {
-    float var0 = (float)GameState::GetInstance()->GetEffectiveDeltaTime() / 1000.0f;
-    int var1 = (int)(arg0->unknown_24_ * var0);
-    int var2 = (int)(arg0->unknown_1c_ * var0);
+// USA: UpdateAcceleratedCameraMotion_020a0e4c
+extern "C" ARM void UpdateAcceleratedCameraMotion_020a0e4c(struct Struct_020a0e4c* motion) {
+    float deltaSeconds = (float)GameState::GetInstance()->GetEffectiveDeltaTime() / 1000.0f;
+    int speedStep = (int)(motion->acceleration_24_ * deltaSeconds);
+    int moveStep = (int)(motion->speed_1c_ * deltaSeconds);
 
-    Vector3i var3;
-    Vector3fix_Subtract(&arg0->unknown_10_, &arg0->unknown_4_, &var3);
-    Vector3fix_Normalize(&var3, &var3);
-    int var4 = Vector3fix_Distance(&arg0->unknown_10_, &arg0->unknown_4_);
+    Vector3i direction;
+    Vector3fix_Subtract(&motion->targetValue_10_, &motion->currentValue_4_, &direction);
+    Vector3fix_Normalize(&direction, &direction);
+    int distance = Vector3fix_Distance(&motion->targetValue_10_, &motion->currentValue_4_);
 
-    float var5 = (float)var2 / 4096.0f;
-    float var6 = var5 * var5;
-    float var7 = (float)var1 / 4096.0f;
-    float var8 = 2.0f * var7;
-    float var9 = var6 / var8;
+    float moveStepFloat = (float)moveStep / 4096.0f;
+    float moveStepSquared = moveStepFloat * moveStepFloat;
+    float speedStepFloat = (float)speedStep / 4096.0f;
+    float doubleSpeedStep = 2.0f * speedStepFloat;
+    float brakingDistance = moveStepSquared / doubleSpeedStep;
 
-    if (var4 < var1) {
-        arg0->unknown_4_ = arg0->unknown_10_;
-        arg0->unknown_0_ = 0;
-    } else if ((int)(4096.0f * var9) < var4 + 0x199) {
-        int var10 = var2 + var1;
-        int var11 = (int)(var10 / var0);
-        arg0->unknown_1c_ = var11;
-        int var12 = arg0->unknown_20_;
-        if (var12 < var11) {
-            arg0->unknown_1c_ = var12;
-            var10 = (int)(var12 * var0);
+    if (distance < speedStep) {
+        motion->currentValue_4_ = motion->targetValue_10_;
+        motion->motionType_0_ = 0;
+    } else if ((int)(4096.0f * brakingDistance) < distance + 0x199) {
+        int raisedStep = moveStep + speedStep;
+        int raisedSpeed = (int)(raisedStep / deltaSeconds);
+        motion->speed_1c_ = raisedSpeed;
+        int maxSpeed = motion->maxSpeed_20_;
+        if (maxSpeed < raisedSpeed) {
+            motion->speed_1c_ = maxSpeed;
+            raisedStep = (int)(maxSpeed * deltaSeconds);
         }
-        Vector3i var13;
-        Vector3fixMultiplyScalar(&var3, var10, &var13);
-        Vector3fix_Add(&arg0->unknown_4_, &var13, &arg0->unknown_4_);
+        Vector3i accelerationOffset;
+        Vector3fixMultiplyScalar(&direction, raisedStep, &accelerationOffset);
+        Vector3fix_Add(&motion->currentValue_4_, &accelerationOffset, &motion->currentValue_4_);
     } else {
-        int var14 = var2 - var1;
-        int var15 = var4 / 2;
-        if (var14 > var15) {
-            var14 = var15;
+        int loweredStep = moveStep - speedStep;
+        int halfDistance = distance / 2;
+        if (loweredStep > halfDistance) {
+            loweredStep = halfDistance;
         }
-        arg0->unknown_1c_ = (int)(var14 / var0);
-        if (var14 < var1) {
-            arg0->unknown_4_ = arg0->unknown_10_;
-            arg0->unknown_0_ = 0;
+        motion->speed_1c_ = (int)(loweredStep / deltaSeconds);
+        if (loweredStep < speedStep) {
+            motion->currentValue_4_ = motion->targetValue_10_;
+            motion->motionType_0_ = 0;
         } else {
-            Vector3i var16;
-            Vector3fixMultiplyScalar(&var3, var14, &var16);
-            Vector3fix_Add(&arg0->unknown_4_, &var16, &arg0->unknown_4_);
+            Vector3i brakingOffset;
+            Vector3fixMultiplyScalar(&direction, loweredStep, &brakingOffset);
+            Vector3fix_Add(&motion->currentValue_4_, &brakingOffset, &motion->currentValue_4_);
         }
     }
 }

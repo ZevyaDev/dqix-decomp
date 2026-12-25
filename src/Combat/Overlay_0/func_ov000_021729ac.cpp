@@ -419,8 +419,8 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
     } else if (battleUI->step_908_ == 6) {
         if (loader->GetTaskStatus(battleUI->loadTaskId_90c_) != 0) {
             loader->GetLoadedFileByID(battleUI->loadTaskId_90c_, &graphicsPac, &graphicsPacSize);
-            int numFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)graphicsPac));
-            for (int i = 0; i < numFiles; i++) {
+            int graphicsFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)graphicsPac));
+            for (int i = 0; i < graphicsFileCount; i++) {
                 void* graphicsFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)graphicsPac), i, (const char**)(&graphicsFileName), (unsigned int*)(&graphicsFileSize));
                 if (graphicsFileData != 0) {
 #if !defined(jpn)
@@ -449,7 +449,7 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
                     }
 #endif
                     Struct_ov000_021729ac_5* graphicsLayer = &battleUI->bgLayers_8a4_[1];
-                    if (i == numFiles - 1) {
+                    if (i == graphicsFileCount - 1) {
                         graphicsLayer = &battleUI->bgLayers_8a4_[2];
                     }
                     ((BGLayer*)graphicsLayer)->ProcessGraphicsFile((const void*)graphicsFileData, (SafeAllocator*)(&battleUI->allocators_1a78_[3]), graphicsFileSize);

@@ -15,9 +15,9 @@ extern "C" void SetTextWindowVisible_0205def8(TextWindowManager_0205def8*, int, 
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 #if defined(jpn)
-extern "C" void func_ov000_02171e60(void*);
+extern "C" void ChoosePanelItem_ov000_02171e60(void*);
 #else
-extern "C" void func_ov000_02171e60(void*);
+extern "C" void ChoosePanelItem_ov000_02171e60(void*);
 #endif
 extern "C" int func_ov000_0217ab48(void*);
 extern "C" void func_ov000_0217629c(void*);
@@ -112,9 +112,9 @@ extern "C" ARM int UpdatePanelItemMenu_ov000_0217b8a4(Struct_ov000_0217b8a4_3* p
         SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x24);
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
 #if defined(jpn)
-        func_ov000_02171e60(panel);
+        ChoosePanelItem_ov000_02171e60(panel);
 #else
-        func_ov000_02171e60(panel);
+        ChoosePanelItem_ov000_02171e60(panel);
 #endif
         if (panel->windowStack_10_[panel->windowStackTop_18_] != 100) panel->pWindowManager_38_->cursorMarkWindowId_b8_ = 0x11;
         return panel->windowStack_10_[panel->windowStackTop_18_];

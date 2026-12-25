@@ -3,7 +3,7 @@
 struct Struct_020026b4 {
     unsigned char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short exponent_2_;
     struct {
         unsigned char unknown_0_;
         unsigned char unknown_1_[32];
@@ -53,11 +53,11 @@ extern "C" ARM void func_02009778(Struct_020026b4* arg0, const Struct_020026b4* 
         var0 /= 10;
     }
 
-    arg0->unknown_2_ = (short)(arg1->unknown_2_ + arg2->unknown_2_);
+    arg0->exponent_2_ = (short)(arg1->exponent_2_ + arg2->exponent_2_);
 
     if (var0) {
         *--var3 = (unsigned char)(var0);
-        arg0->unknown_2_++;
+        arg0->exponent_2_++;
     }
 
     for (var2 = 0; var2 < 32 && var3 < var4; var2++, var3++) {

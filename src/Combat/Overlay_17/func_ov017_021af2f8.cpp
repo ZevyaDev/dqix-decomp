@@ -32,7 +32,7 @@ extern "C" int GetLocalWirelessLinkState_0202d6a8(void);
 extern "C" void* func_020d6c00(void);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" int* GetNoticeQueue_020936f8(void);
-extern "C" void func_020939dc(void* arg0);
+extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" void QueueNotice_02094030(int*, short, short, signed char);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" int IsLocalWirelessPlayerConnected_0202bd34(LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -62,7 +62,7 @@ extern "C" ARM unsigned char WaitForJoinReply_ov017_021af2f8(Struct_ov017_021af2
     if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0) != 0 || GetLocalWirelessLinkState_0202d6a8() == 8) {
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x8020);
         int* noticeQueue = GetNoticeQueue_020936f8();
-        func_020939dc(noticeQueue);
+        StartNoticeQueue_020939dc(noticeQueue);
         QueueNotice_02094030(noticeQueue, 4, -1, 0);
         return 3;
     }

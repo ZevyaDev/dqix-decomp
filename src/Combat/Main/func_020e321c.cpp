@@ -20,40 +20,40 @@ extern "C" void func_020e303c(Struct_020e3004_2* arg0);
 
 extern "C" void func_ov017_021ceae4(unsigned char arg0, unsigned char arg1, unsigned char arg2);
 
-// USA: func_020e321c
-extern "C" ARM void func_020e321c(WirelessLock_0208ab34_2* arg0, int arg1, unsigned char arg2) {
-    int* var0 = (int*)func_0202ae18();
-    if (!IsLocalWirelessOn_0202b7d8(var0)) return;
+// USA: RequestWirelessLock_020e321c
+extern "C" ARM void RequestWirelessLock_020e321c(WirelessLock_0208ab34_2* locks, int lockId, unsigned char ownerObjectIndex) {
+    int* wireless = (int*)func_0202ae18();
+    if (!IsLocalWirelessOn_0202b7d8(wireless)) return;
 
-    if (IsNotLocalWirelessGuest_0202c508((LocalWireless_0202c508*)var0)) {
-        unsigned char var1 = 0;
-        WirelessLock_0208ab34_2* var2 = FindWirelessLock_020e3054(arg0, arg1);
-        if (var2 && var2->state_2_ == 1 && var2->ownerObjectIndex_0_ == arg2) return;
+    if (IsNotLocalWirelessGuest_0202c508((LocalWireless_0202c508*)wireless)) {
+        unsigned char isGranted = 0;
+        WirelessLock_0208ab34_2* lock = FindWirelessLock_020e3054(locks, lockId);
+        if (lock && lock->state_2_ == 1 && lock->ownerObjectIndex_0_ == ownerObjectIndex) return;
 
-        if (!var2 || var2->state_2_ == 0) {
-            if (!var2) {
-                var2 = (WirelessLock_0208ab34_2*)func_020e30a4((Struct_020e30a4*)arg0);
+        if (!lock || lock->state_2_ == 0) {
+            if (!lock) {
+                lock = (WirelessLock_0208ab34_2*)func_020e30a4((Struct_020e30a4*)locks);
             }
-            if (var2) {
-                func_020e303c((Struct_020e3004_2*)var2);
-                var2->lockId_1_ = (unsigned char)arg1;
-                var1 = 1;
-                var2->state_2_ = var1;
-                var2->ownerObjectIndex_0_ = arg2;
+            if (lock) {
+                func_020e303c((Struct_020e3004_2*)lock);
+                lock->lockId_1_ = (unsigned char)lockId;
+                isGranted = 1;
+                lock->state_2_ = isGranted;
+                lock->ownerObjectIndex_0_ = ownerObjectIndex;
             }
         }
 
-        if (arg2 == 0) return;
-        func_ov017_021ceae4(var1, arg1, arg2);
+        if (ownerObjectIndex == 0) return;
+        func_ov017_021ceae4(isGranted, lockId, ownerObjectIndex);
     } else {
-        func_ov017_021ceae4(1, arg1, arg2);
-        WirelessLock_0208ab34_2* var3 = FindWirelessLock_020e3054(arg0, arg1);
-        if (!var3) {
-            var3 = (WirelessLock_0208ab34_2*)func_020e30a4((Struct_020e30a4*)arg0);
+        func_ov017_021ceae4(1, lockId, ownerObjectIndex);
+        WirelessLock_0208ab34_2* requestedLock = FindWirelessLock_020e3054(locks, lockId);
+        if (!requestedLock) {
+            requestedLock = (WirelessLock_0208ab34_2*)func_020e30a4((Struct_020e30a4*)locks);
         }
-        func_020e303c((Struct_020e3004_2*)var3);
-        var3->lockId_1_ = (unsigned char)arg1;
-        var3->state_2_ = 2;
-        var3->ownerObjectIndex_0_ = arg2;
+        func_020e303c((Struct_020e3004_2*)requestedLock);
+        requestedLock->lockId_1_ = (unsigned char)lockId;
+        requestedLock->state_2_ = 2;
+        requestedLock->ownerObjectIndex_0_ = ownerObjectIndex;
     }
 }

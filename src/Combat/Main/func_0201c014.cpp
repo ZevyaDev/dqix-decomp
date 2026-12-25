@@ -34,22 +34,22 @@ extern "C" void* InitItemTable_020de824(void* itemTable);
 
 extern "C" void ResetZone_020134e0(void* zone);
 
-// USA: func_0201c014
-extern "C" ARM void* func_0201c014(void* arg0) {
-    ((SafeAllocator*)((char*)arg0 + Enum_0201c014_84))->ResetAllocatorPointer();
-    func_0201e248((Struct_020134e0*)((char*)arg0 + Enum_0201c014_108));
-    *(int*)((char*)arg0 + Enum_0201c014_244) = 0;
-    ((LightingInfo*)((char*)arg0 + Enum_0201c014_268))->Initialize();
-    __cxa_vec_ctor((char*)arg0 + Enum_0201c014_1176, 2, 0xac, (void*)_ZN7Model3DC1Ev, (void*)_ZN7Model3DD1Ev);
-    __cxa_vec_ctor((char*)arg0 + Enum_0201c014_1536, 4, 0x88, (void*)ConstructSPRSprite_0201c0e8, (void*)DestroySPRSprite_0201c108);
-    func_020982b4((char*)arg0 + Enum_0201c014_2112);
-    ActiveGrottoClass* var0 = (ActiveGrottoClass*)((char*)arg0 + Enum_0201c014_1004 + Enum_0201c014_8192);
-    ((FloorMap*)((char*)var0 + Enum_0201c014_456))->Clear();
-    var0->Clear();
-    func_0208f7ec((struct Struct_0201c014*)((char*)arg0 + Enum_0201c014_612 + 0x2400));
-    func_02094d00((struct Struct_020134e0_2*)((char*)arg0 + Enum_0201c014_804 + 0x2400));
-    ((SafeAllocator*)((char*)arg0 + Enum_0201c014_1840 + 0x2000))->ResetAllocatorPointer();
-    InitItemTable_020de824((char*)arg0 + Enum_0201c014_852 + 0x2400);
-    ResetZone_020134e0(arg0);
-    return arg0;
+// USA: ConstructZone3D_0201c014
+extern "C" ARM void* ConstructZone3D_0201c014(void* zone) {
+    ((SafeAllocator*)((char*)zone + Enum_0201c014_84))->ResetAllocatorPointer();
+    func_0201e248((Struct_020134e0*)((char*)zone + Enum_0201c014_108));
+    *(int*)((char*)zone + Enum_0201c014_244) = 0;
+    ((LightingInfo*)((char*)zone + Enum_0201c014_268))->Initialize();
+    __cxa_vec_ctor((char*)zone + Enum_0201c014_1176, 2, 0xac, (void*)_ZN7Model3DC1Ev, (void*)_ZN7Model3DD1Ev);
+    __cxa_vec_ctor((char*)zone + Enum_0201c014_1536, 4, 0x88, (void*)ConstructSPRSprite_0201c0e8, (void*)DestroySPRSprite_0201c108);
+    func_020982b4((char*)zone + Enum_0201c014_2112);
+    ActiveGrottoClass* grotto = (ActiveGrottoClass*)((char*)zone + Enum_0201c014_1004 + Enum_0201c014_8192);
+    ((FloorMap*)((char*)grotto + Enum_0201c014_456))->Clear();
+    grotto->Clear();
+    func_0208f7ec((struct Struct_0201c014*)((char*)zone + Enum_0201c014_612 + 0x2400));
+    func_02094d00((struct Struct_020134e0_2*)((char*)zone + Enum_0201c014_804 + 0x2400));
+    ((SafeAllocator*)((char*)zone + Enum_0201c014_1840 + 0x2000))->ResetAllocatorPointer();
+    InitItemTable_020de824((char*)zone + Enum_0201c014_852 + 0x2400);
+    ResetZone_020134e0(zone);
+    return zone;
 }

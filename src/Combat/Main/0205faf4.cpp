@@ -122,7 +122,7 @@ extern "C" int GetCurrentDate_020cf0fc(int date);
 extern "C" void* GetZone3D_02012fe4(void);
 struct Struct_0205faf4_12;
 extern "C" unsigned char func_02098ee8(struct Struct_0205faf4_12* arg0);
-extern "C" int func_02011b50(void* arg0, int arg1);
+extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
 struct FlagManager_0205faf4_13;
 extern "C" int IsQuestUnlocked_0206e2dc(struct FlagManager_0205faf4_13* flagManager, int questId);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
@@ -889,7 +889,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
         return var142.unknown_4_ == var143->unknown_1_4_ && var142.unknown_8_ == var143->unknown_2_0_;
     }
     case 505:
-        return func_02011b50((void*)GameState::GetInstance(), 1);
+        return TestRealmOfTheMightyFlags_02011b50((void*)GameState::GetInstance(), 1);
     case 506:
         return IsQuestUnlocked_0206e2dc((struct FlagManager_0205faf4_13*)flagManager, CU16(2));
     case 507:

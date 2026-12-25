@@ -34,7 +34,7 @@ extern "C" void LoadFileTables_020a0c0c(void);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_02017d68(void* arg0);
+extern "C" void RequestBMDJEntryVisibilityRestore_02017d68(void* zone);
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
@@ -101,7 +101,7 @@ extern "C" ARM void TearDownBattle_ov017_021b6f9c(char* battleManager) {
 
     void* zone = GetZone3D_02012fe4();
     if (isVisibilityRestoreAllowed != 0 && isPartyWipedOut == 0 && *(unsigned char*)(battleTransitionTask + 8) != 0) {
-        func_02017d68(zone);
+        RequestBMDJEntryVisibilityRestore_02017d68(zone);
     }
 
     ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x40000);

@@ -11,7 +11,7 @@ extern "C" ARM int func_02076738(Struct_02075cdc *arg0, const unsigned char *arg
     unsigned short var3;
     unsigned int var4;
     int var5;
-    if (arg0->unknown_5e_ == 0) {
+    if (arg0->isSubScreen_5e_ == 0) {
         var5 = (int) (DISPCNT & 0x300010);
     } else {
         var5 = (int) (DISPCNTSUB & 0x300010);

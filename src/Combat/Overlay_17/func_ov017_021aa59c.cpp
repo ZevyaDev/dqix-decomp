@@ -61,7 +61,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void ReleaseDeadPartyMenuTask_ov017_021aaf08(void* task);
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" int func_02086b98(struct Struct_0201bdac_4* arg0);
+extern "C" int IsPartyDead_02086b98(struct Struct_0201bdac_4* party);
 extern "C" void func_ov017_021ab010(void* arg0, int arg1);
 extern "C" int func_02046c78(struct Struct_02046c78* arg0);
 extern "C" void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int fadeDuration);
@@ -99,7 +99,7 @@ extern "C" unsigned char IsPartyWipedOut_02010750(char* gameState);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipAtSea, int arg3);
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void RemoveFromQueue_02046a8c(struct Queue_02038598_5* queue, void* node);
-extern "C" void func_02010604(GameState* arg0, int arg1, int arg2, int arg3);
+extern "C" void ReviveDeadPartyAtReturnZone_02010604(GameState* gameState, int isFromBattle, int isGoldHalved, int zoneId);
 extern "C" void SetPartyWipedOut_0201075c(char* gameState, unsigned char isWipedOut);
 extern "C" void ResetMusic_0209c20c(struct Struct_02109bf4_3* manager);
 
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
         task->isFinished_1_ = 1;
         return;
     }
-    if (!func_02086b98((Struct_0201bdac_4*)GetParty_02010828(gameState))) {
+    if (!IsPartyDead_02086b98((Struct_0201bdac_4*)GetParty_02010828(gameState))) {
         func_ov017_021ab010(task, 1);
         return;
     }
@@ -369,7 +369,7 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
             if (IsTypeInQueue_02046b60(queue, 0x40) != 0) {
                 RemoveFromQueue_02046a8c(queue, gameResources->unknown_ptr_array_3afc[39]);
             }
-            func_02010604(gameState, 0, IsPartyWipedOut_02010750((char*)gameState), 0);
+            ReviveDeadPartyAtReturnZone_02010604(gameState, 0, IsPartyWipedOut_02010750((char*)gameState), 0);
             SetPartyWipedOut_0201075c((char*)gameState, 0);
             DISPCNT = (DISPCNT & ~0x1f00) | (task->savedMainScreenLayers_c_ << 8);
             LoadFileTables_020a0c0c();

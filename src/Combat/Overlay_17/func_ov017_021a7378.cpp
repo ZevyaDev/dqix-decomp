@@ -110,7 +110,7 @@ struct Struct_ov017_021a7378_3 {
 extern "C" unsigned char* GetFollowCamera_020100f8(char* gameState);
 extern "C" Struct_ov000_0217964c_3* GetMessageWindow_020421a0();
 extern "C" Struct_ov017_021a7378_4* GetZone3D_02012fe4(void);
-extern "C" Struct_ov001_02158ae4_3* func_0200ffd0(Struct_0200ffd0* arg0);
+extern "C" Struct_ov001_02158ae4_3* GetStarflight_0200ffd0(Struct_0200ffd0* gameState);
 extern "C" void UpdateChoiceList_0205c904(unsigned char* choiceList, int ticks);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* queue);
@@ -153,7 +153,7 @@ extern "C" ARM void UpdateStarflightPromptTask_ov017_021a7378(Struct_ov017_021a7
     unsigned char* followCamera = GetFollowCamera_020100f8((char*)gameState);
     Struct_ov000_0217964c_3* messageWindow = GetMessageWindow_020421a0();
     Struct_ov017_021a7378_4* zone = GetZone3D_02012fe4();
-    Struct_ov001_02158ae4_3* starflight = func_0200ffd0((Struct_0200ffd0*)gameState);
+    Struct_ov001_02158ae4_3* starflight = GetStarflight_0200ffd0((Struct_0200ffd0*)gameState);
     UpdateChoiceList_0205c904(task->choiceList_24_, gameState->GetTickCount());
 
     if (task->step_8_ == 0) {
@@ -161,7 +161,7 @@ extern "C" ARM void UpdateStarflightPromptTask_ov017_021a7378(Struct_ov017_021a7
         task->savedMainScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
         DISPCNT = (DISPCNT & ~0x1f00) | 0x1100;
         ReleaseFileTablesForSpace_020a0cc4(Enum_ov017_021a7378_5120);
-        DisableStarflightControl_020ae38c((unsigned char*)func_0200ffd0((Struct_0200ffd0*)gameState));
+        DisableStarflightControl_020ae38c((unsigned char*)GetStarflight_0200ffd0((Struct_0200ffd0*)gameState));
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
         RequestSingleFontLoad_02094b30(fontLoader, 0x205, 0);
         if (UpdateFontLoad_02094b4c(fontLoader)) {
@@ -325,7 +325,7 @@ extern "C" ARM void UpdateStarflightPromptTask_ov017_021a7378(Struct_ov017_021a7
         if (messageWindow->messageState_9a0_ == 0) {
             ResetMessageWindow_02043204((char*)messageWindow);
             func_0205ce50(task->choiceList_24_);
-            EnableStarflightControl_020ae380((unsigned char*)func_0200ffd0((Struct_0200ffd0*)gameState));
+            EnableStarflightControl_020ae380((unsigned char*)GetStarflight_0200ffd0((Struct_0200ffd0*)gameState));
             ReleaseStarflightPromptTask_ov017_021a79f0(task);
             task->isFinished_1_ = 1;
         }

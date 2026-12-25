@@ -19,9 +19,9 @@ struct Struct_ov005_02159c24 {
 };
 
 // USA: InitEquipMenuYesNoWindow_ov005_02159c24
-extern "C" ARM void InitEquipMenuYesNoWindow_ov005_02159c24(Struct_ov005_02159c24* equipMenuUI, void* cursorAnimationList, void* spriteSet) {
+extern "C" ARM void InitEquipMenuYesNoWindow_ov005_02159c24(Struct_ov005_02159c24* equipMenuUI, void* spriteList, void* spriteSet) {
     equipMenuUI->allocator_280_.Reset();
     equipMenuUI->pYesNoWindow_e64_ = (YesNoWindow_020e2490*)equipMenuUI->allocator_280_.Allocate(0x24);
-    InitYesNoWindow_020e2490(equipMenuUI->pYesNoWindow_e64_, 0, 1, (void*)cursorAnimationList, &equipMenuUI->allocator_280_, Enum_ov005_02159c24_4, 0x40);
+    InitYesNoWindow_020e2490(equipMenuUI->pYesNoWindow_e64_, 0, 1, (void*)spriteList, &equipMenuUI->allocator_280_, Enum_ov005_02159c24_4, 0x40);
     equipMenuUI->pSpriteSet_e68_ = (void*)spriteSet;
 }

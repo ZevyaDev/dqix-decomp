@@ -25,7 +25,7 @@
 extern "C" void* func_0202ae18(void);
 extern "C" unsigned char* GetZone3D_02012fe4(void);
 struct Struct_0200ffc0;
-extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 struct QueueNode_02015438;
@@ -94,7 +94,7 @@ extern "C" ARM int TryStartShipEncounter_ov017_02196c4c(Struct_ov017_02196c4c* g
     unsigned char* zone = GetZone3D_02012fe4();
     unsigned short* activeZone = gameResources->pActiveZone_36f8_;
     GameObject* currentLeader = gameState->GetUnknownGameObject();
-    void* ship = func_0200ffc0((struct Struct_0200ffc0*)gameState);
+    void* ship = GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
     LightingManager* lightingManager;
     Struct_ov017_02196c4c_2* eventTask = (Struct_ov017_02196c4c_2*)GetGameResources()->unknown_ptr_array_371c[6];
     unsigned char* flagManager = func_0205ec34();

@@ -109,7 +109,6 @@ extern "C" ARM int func_ov004_021571d8(int arg0) {
 #define data_ov027_021dd8e0 data_ov027_021de1a0
 #define func_ov014_0218854c func_ov014_0218942c
 #define func_ov014_021885bc func_ov014_0218948c
-#define func_ov015_0219050c func_ov015_021910b0
 #endif
 
 extern "C" int rand(void);
@@ -182,7 +181,6 @@ extern "C" ARM void func_ov004_021571f4(void* arg0, int arg1) {
 #undef UpdateChurchMenuLoad_ov003_021594c4
 #undef func_ov014_0218854c
 #undef func_ov014_021885bc
-#undef func_ov015_0219050c
 
 struct StringListEntry_02072a68 { short id_0_; void* pText_4_; };
 struct StringList_02072a68_2 { struct StringListEntry_02072a68* unknown_0_; short capacity_4_; };
@@ -1127,11 +1125,11 @@ retTrue:
 }
 
 struct Struct_ov004_021589e8 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 5;
-    unsigned int unknown_3_2_ : 6;
+    unsigned int year_0_0_ : 12;
+    unsigned int month_1_4_ : 4;
+    unsigned int day_2_0_ : 5;
+    unsigned int hour_2_5_ : 5;
+    unsigned int minute_3_2_ : 6;
 };
 
 extern "C" int func_ov017_021b213c(Struct_ov004_021589e8 arg0, Struct_ov004_021589e8 arg1);

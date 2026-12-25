@@ -59,7 +59,7 @@ void SetNPCByIndex_0203dd10(void* npcManager, int index, int npc);
 void func_ov001_0215acd4(int arg0);
 }
 
-extern "C" void* func_0203d004(void* arg0);
+extern "C" void* GetNPCSpriteCache_0203d004(void* npcManager);
 
 extern char gStandAnimationName_ov001_02164bd1[];
 
@@ -125,7 +125,7 @@ extern "C" ARM void TearDownEventActors_ov001_02154974(struct Struct_ov001_02154
         case 3: {
             int* npc = GetNPCByIndex_0203dce4(npcManager, actorEntry->index_2_);
             if (npc != 0) {
-                void* spriteCache = func_0203d004(npcManager);
+                void* spriteCache = GetNPCSpriteCache_0203d004(npcManager);
                 func_0204039c(
                     spriteCache, FindNPCSpriteSlotByName_02040404(spriteCache, actorEntry->spriteFileName_11_));
                 func_02040504(npc);

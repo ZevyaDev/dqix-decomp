@@ -3,7 +3,7 @@
 typedef struct Struct_020026b4 {
     char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short exponent_2_;
     struct {
         unsigned char unknown_0_;
         unsigned char unknown_1_[32];
@@ -26,7 +26,7 @@ ARM void func_02009edc(Struct_020026b4* arg0, const Struct_020026b4* arg1, const
     if (var0 < arg2->unknown_4_.unknown_0_)
         var0 = arg2->unknown_4_.unknown_0_;
 
-    var1 = arg0->unknown_2_ - arg2->unknown_2_;
+    var1 = arg0->exponent_2_ - arg2->exponent_2_;
     var0 += var1;
 
     if (var0 > 32)
@@ -98,7 +98,7 @@ done:
 
     if (var3 > var2) {
         unsigned char var12 = (unsigned char)(var3 - var2);
-        arg0->unknown_2_ -= var12;
+        arg0->exponent_2_ -= var12;
         var4 = var2 + arg0->unknown_4_.unknown_0_;
         for (; var3 < var4; ++var3, ++var2)
             *var2 = *var3;

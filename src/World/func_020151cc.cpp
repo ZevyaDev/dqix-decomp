@@ -4,73 +4,73 @@
 #include "NitroSDK/Graphics3D/Graphics3D.h"
 #include "World/Zone3DTypes.h"
 
-// USA: func_020151cc
-extern "C" ARM int func_020151cc(Zone3D *arg0, Struct_02012ff0 *arg1, Struct_02014a24 *arg2) {
-    GameState *var0      = GameState::GetInstance();
-    SafeAllocator *var1  = arg0->pAllocator_68_;
-    char *var2          = (char *)(arg0->textureArena_50_);
-    LightingManager *var3 = LightingManager::GetInstance();
-    int var4         = static_cast<Struct_02014d80 *>(GetZoneEntry_0200fd0c(var0))->eventId_20_ < 0;
-    arg0->unknown_834_        = var4;
-    char var5[0x50];
-    unsigned int var6;
-    func_02014d18(arg2->unknown_4_, data_020ef1e8, var5);
-    const void *var7 = GetFileFromNARCInMemory(var5);
-    Object3D *var8;
-    if (var7 != NULL) {
-        arg1->unknown_4_    = static_cast<Object3D*>(var1->Allocate(sizeof(Object3D)));
-        void *var9 = DecompressLZ77FileIntoAllocatedSpace(&(*var1), var7, &var6);
-        if (var9 != NULL && arg1->unknown_4_ != 0) {
-            Object3D *var10 = arg1->unknown_4_;
-            var10->Initialize();
-            ((TextureArena*)(var2))->Restore();
-            var10 = arg1->unknown_4_;
-            var10->SetModelFromFile(var1, var9, var6, Model3D::TextureStagingMode_Normal);
-            ((TextureArena*)(var2))->Save();
-            Model3D *var11 = arg1->unknown_4_->pModel_;
-            if (var11 != NULL) {
-                Nitro3DTextureSet *var12 = var11->GetTEX0();
-                if (var12 != NULL) {
-                    arg0->textureImageMemory_ += Nitro3D_GetTextureBlock1Length((const Nitro3DTextureSet*)(var12));
-                    arg0->texturePaletteMemory_ += Nitro3D_GetTextureBlock4Length((const Nitro3DTextureSet*)(var12));
+// USA: LoadBMDJObject3D_020151cc
+extern "C" ARM int LoadBMDJObject3D_020151cc(Zone3D *zone, Struct_02012ff0 *slot, Struct_02014a24 *record) {
+    GameState *gameState      = GameState::GetInstance();
+    SafeAllocator *allocator  = zone->pAllocator_68_;
+    char *textureArena          = (char *)(zone->textureArena_50_);
+    LightingManager *lightingManager = LightingManager::GetInstance();
+    int isOutsideEvent         = static_cast<Struct_02014d80 *>(GetZoneEntry_0200fd0c(gameState))->eventId_20_ < 0;
+    zone->unknown_834_        = isOutsideEvent;
+    char filePath[0x50];
+    unsigned int unpackedSize;
+    func_02014d18(record->fileName_4_, data_020ef1e8, filePath);
+    const void *packedModelFile = GetFileFromNARCInMemory(filePath);
+    Object3D *object;
+    if (packedModelFile != NULL) {
+        slot->pContent_4_    = static_cast<Object3D*>(allocator->Allocate(sizeof(Object3D)));
+        void *modelFileData = DecompressLZ77FileIntoAllocatedSpace(&(*allocator), packedModelFile, &unpackedSize);
+        if (modelFileData != NULL && slot->pContent_4_ != 0) {
+            Object3D *newObject = slot->pContent_4_;
+            newObject->Initialize();
+            ((TextureArena*)(textureArena))->Restore();
+            newObject = slot->pContent_4_;
+            newObject->SetModelFromFile(allocator, modelFileData, unpackedSize, Model3D::TextureStagingMode_Normal);
+            ((TextureArena*)(textureArena))->Save();
+            Model3D *model = slot->pContent_4_->pModel_;
+            if (model != NULL) {
+                Nitro3DTextureSet *textureSet = model->GetTEX0();
+                if (textureSet != NULL) {
+                    zone->textureImageMemory_ += Nitro3D_GetTextureBlock1Length((const Nitro3DTextureSet*)(textureSet));
+                    zone->texturePaletteMemory_ += Nitro3D_GetTextureBlock4Length((const Nitro3DTextureSet*)(textureSet));
                 }
-                if (!(static_cast<unsigned char>(arg2->unknown_0_[2]) & 0x20) && var4) {
-                    var3->ModelTransformTintBrightnessContrast(var11->rawInternalModel_);
+                if (!(static_cast<unsigned char>(record->headerBytes_0_[2]) & 0x20) && isOutsideEvent) {
+                    lightingManager->ModelTransformTintBrightnessContrast(model->rawInternalModel_);
                 }
-                for (Zone3D::Model3DListNode *var13 = arg0->firstModel_418_; var13 != NULL; var13 = var13->pNext_) {
-                    var11->ApplyTexturesFromModel(&var13->model_);
-                    var11->SetTEX0(var13->model_.GetTEX0());
+                for (Zone3D::Model3DListNode *modelNode = zone->firstModel_418_; modelNode != NULL; modelNode = modelNode->pNext_) {
+                    model->ApplyTexturesFromModel(&modelNode->model_);
+                    model->SetTEX0(modelNode->model_.GetTEX0());
                 }
             }
         }
-        var8 = arg1->unknown_4_;
-        if (var8 == NULL || var8->pModel_ == NULL) {
-            arg1->unknown_0_ = -1;
+        object = slot->pContent_4_;
+        if (object == NULL || object->pModel_ == NULL) {
+            slot->contentKind_0_ = -1;
             return 0;
         }
     } else {
-        arg1->unknown_0_ = -1;
+        slot->contentKind_0_ = -1;
         return 0;
     }
-    if (var8 != NULL) {
-        Struct_020e6f48 var14 = gZoneObjectAnimationFileTable_020e6f48;
-        for (Struct_020151cc *var15 = var14.unknown_0_; var15->unknown_0_ != 0; var15++) {
-            if (var15->unknown_0_ & static_cast<unsigned char>(arg2->unknown_0_[2])) {
-                func_02014d18(arg2->unknown_4_, var15->unknown_8_, var5);
-                const void *var16 = GetFileFromNARCInMemory(var5);
-                if (var16 != NULL) {
-                    void *var17 = DecompressLZ77FileIntoAllocatedSpace(&(*var1), var16, &var6);
-                    if (var17 != NULL) {
-                        if (var15->unknown_4_ < 0) {
-                            var8->LoadType0AnimationPackageFromBCFGScript(var1, var17, var6);
+    if (object != NULL) {
+        Struct_020e6f48 animationFileTable = gZoneObjectAnimationFileTable_020e6f48;
+        for (Struct_020151cc *animationFile = animationFileTable.entries_0_; animationFile->flag_0_ != 0; animationFile++) {
+            if (animationFile->flag_0_ & static_cast<unsigned char>(record->headerBytes_0_[2])) {
+                func_02014d18(record->fileName_4_, animationFile->extension_8_, filePath);
+                const void *packedAnimationFile = GetFileFromNARCInMemory(filePath);
+                if (packedAnimationFile != NULL) {
+                    void *animationFileData = DecompressLZ77FileIntoAllocatedSpace(&(*allocator), packedAnimationFile, &unpackedSize);
+                    if (animationFileData != NULL) {
+                        if (animationFile->animationIndex_4_ < 0) {
+                            object->LoadType0AnimationPackageFromBCFGScript(allocator, animationFileData, unpackedSize);
                         } else {
-                            var8->LoadType0AnimationFromPersistentMemory(var15->unknown_4_, var1, var17, var6);
+                            object->LoadType0AnimationFromPersistentMemory(animationFile->animationIndex_4_, allocator, animationFileData, unpackedSize);
                         }
                     }
                 }
             }
         }
     }
-    arg1->unknown_0_ = 2;
+    slot->contentKind_0_ = 2;
     return 1;
 }

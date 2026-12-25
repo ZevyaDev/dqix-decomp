@@ -201,12 +201,12 @@ extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 struct Struct_02000c9c_9;
 extern "C" int IsErrorScreenRequested_02011570(Struct_02000c9c_9*);
 extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
-extern "C" void func_0208ea10(void* arg0, int arg1);
+extern "C" void InitFieldItemSpots_0208ea10(void* itemSpotMarkers, int arg1);
 unsigned long long GetCurrentTimestamp();
 extern "C" int GetOwnPartyOrder_02011494(char*, void*);
 extern "C" int AddJoiningPattyMembers_020dcd40();
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
-extern "C" void func_020897b4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" void SetVocationLevel_020897b4(int memberIndex, int level, int vocation, int isSentToOtherConsoles, int isFullRestore, int levelFileData, int levelFileSize, int spellTableFileData, int spellTableFileSize);
 extern "C" void CreateStartingPattyMembers_0201099c(void* gameState);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void SetStoryChapter_02010774(char*, int);
@@ -664,7 +664,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                 }
             }
             if (GetGameMode_0200fb9c((char*)gameState) != 5) {
-                func_0208ea10(GetFieldItemSpotMarkers_0208e9e8(), 1);
+                InitFieldItemSpots_0208ea10(GetFieldItemSpotMarkers_0208e9e8(), 1);
             }
             gameState->mainTimestamp_ = GetCurrentTimestamp();
             gameState->altTimestamp_ = GetCurrentTimestamp();
@@ -709,7 +709,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
         } else {
             CreatePartyMemberObject_ov017_0218f064(gameResources, 0, 0x200, 1, 0);
             if (isLoadedGame == 0) {
-                func_020897b4(0, 1, 6, 1, 1, 0, 0, 0, 0);
+                SetVocationLevel_020897b4(0, 1, 6, 1, 1, 0, 0, 0, 0);
                 CreateStartingPattyMembers_0201099c(gameState);
                 g_keyManager.RefreshKeys();
                 if (GetGameMode_0200fb9c((char*)gameState) == 0) {

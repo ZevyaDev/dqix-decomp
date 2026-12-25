@@ -24,7 +24,7 @@ extern "C" ARM int func_02015134(Zone3D* arg0, Struct_02012ff0* arg1, Struct_020
     void* var2 = *(void**)((char*)var0 + Enum_02015134_104);
     char var3[0x50];
     unsigned int var4;
-    func_02014d18(arg2->unknown_4_, &data_020ef1ee, var3);
+    func_02014d18(arg2->fileName_4_, &data_020ef1ee, var3);
     void* var5 = GetFileFromNARCInMemory(var3);
     if (var5) {
         var1->unknown_4_ = ((SafeAllocator*)var2)->Allocate(0x4c);

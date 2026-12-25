@@ -32,7 +32,7 @@ DestroySkillEntriesPanel_ov013_02186fa0 kind:function(arm,size=0x120) addr:0x021
 UpdateSkillEntriesPanel_ov013_021870c0 kind:function(arm,size=0x18) addr:0x021882fc
 LoadSkillEntriesPanel_ov013_021870f0 kind:function(arm,size=0x528) addr:0x02188314
 SetSkillEntriesPanelSkill_ov013_0218782c kind:function(arm,size=0x84) addr:0x0218883c
-func_ov013_021888c0 kind:function(arm,size=0x164) addr:0x021888c0
+ReloadSkillEntriesPanel_ov013_021878b0 kind:function(arm,size=0x164) addr:0x021888c0
 DrawSkillEntriesPanelText_ov013_02187a58 kind:function(arm,size=0x2a8) addr:0x02188a24
 data_ov013_02188ccc kind:data(any) addr:0x02188ccc
 data_ov013_02188cd0 kind:data(any) addr:0x02188cd0

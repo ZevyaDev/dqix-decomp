@@ -65,22 +65,22 @@ struct Struct_ov006_02154614 {
     void* unknown_1e0_;
     char unknown_1e4_[0x54];
     Object3D unknown_238_;
-    Object3D unknown_2e4_;
+    Object3D potObject_2e4_;
     Object3D unknown_390_;
-    Object3D unknown_43c_;
-    Object3D unknown_4e8_;
+    Object3D effectObject_43c_;
+    Object3D itemPositionObject_4e8_;
     char unknown_594_[0x38];
     char unknown_5cc_[0x2c8];
     Struct_ov006_02156e54 unknown_894_[4];
     SafeAllocator unknown_a84_[4];
     int loadTaskId_ad4_;
-    int unknown_ad8_;
+    int bgLoadTaskId_ad8_;
     unsigned char unknown_adc_;
     unsigned char unknown_add_;
     unsigned char itemInfoLoadStep_ade_;
-    unsigned char unknown_adf_;
+    unsigned char bgLoadStep_adf_;
     unsigned char unknown_ae0_;
-    unsigned char unknown_ae1_;
+    unsigned char animationStep_ae1_;
     unsigned short flags_ae2_;
     Struct_ov006_02154614_2 itemInfoPanel_ae4_;
     SafeAllocator* unknown_1280_;
@@ -111,80 +111,80 @@ extern char data_ov006_0216009e[];
 extern char gJoyAnimationName_ov006_021600a0[];
 extern char gStandAnimationName_ov006_021600a9[];
 
-// USA: func_ov006_02155068
-extern "C" ARM void func_ov006_02155068(Struct_ov006_02154614* arg0) {
-    unsigned int* var0 = (unsigned int*)GetResources_0200fb8c((int*)GameState::GetInstance());
-    unsigned short var1 = arg0->flags_ae2_;
-    if (var1 & 0x2000) {
-        SetFlags04((GameResources*)var0, 0x2000);
-        arg0->unknown_4e8_.MaybeSetRegularAnimation(data_ov006_02160080, 9);
-        arg0->unknown_4e8_.EnableFlag(0x1000);
+// USA: UpdateKrakPotAnimations_ov006_02155068
+extern "C" ARM void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614* krakPotMainScreen) {
+    unsigned int* gameResources = (unsigned int*)GetResources_0200fb8c((int*)GameState::GetInstance());
+    unsigned short flags = krakPotMainScreen->flags_ae2_;
+    if (flags & 0x2000) {
+        SetFlags04((GameResources*)gameResources, 0x2000);
+        krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(data_ov006_02160080, 9);
+        krakPotMainScreen->itemPositionObject_4e8_.EnableFlag(0x1000);
         return;
     }
-    if (var1 & 0x80) {
-        if (arg0->unknown_ae1_ == 0) {
+    if (flags & 0x80) {
+        if (krakPotMainScreen->animationStep_ae1_ == 0) {
             LoadExtraSoundSet_0205ebc0(gSoundEffectManager_02108760, 0x7a, 0x7a);
             PlayExtraSoundEffect_0205ebfc(gSoundEffectManager_02108760, 0, 0);
-            arg0->unknown_2e4_.MaybeSetRegularAnimation(data_ov006_02160080, 1);
-            arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_02160087, 1);
-            arg0->unknown_4e8_.MaybeSetRegularAnimation(data_ov006_02160080, 9);
-            arg0->unknown_4e8_.DisableFlag(0x1000);
-        } else if (arg0->unknown_ae1_ >= 1 && arg0->unknown_2e4_.HasAnimationStopped()) {
-            arg0->unknown_ae1_ = 0;
-            arg0->flags_ae2_ &= ~0x80;
-            arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_02160089, 1);
-            arg0->unknown_2e4_.MaybeSetRegularAnimation(gAlchemyAnimationName_ov006_0216008b, 0);
-            arg0->unknown_4e8_.StopCurrentAnimation();
+            krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(data_ov006_02160080, 1);
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(data_ov006_02160087, 1);
+            krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(data_ov006_02160080, 9);
+            krakPotMainScreen->itemPositionObject_4e8_.DisableFlag(0x1000);
+        } else if (krakPotMainScreen->animationStep_ae1_ >= 1 && krakPotMainScreen->potObject_2e4_.HasAnimationStopped()) {
+            krakPotMainScreen->animationStep_ae1_ = 0;
+            krakPotMainScreen->flags_ae2_ &= ~0x80;
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(data_ov006_02160089, 1);
+            krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gAlchemyAnimationName_ov006_0216008b, 0);
+            krakPotMainScreen->itemPositionObject_4e8_.StopCurrentAnimation();
             return;
         }
-        arg0->unknown_ae1_++;
+        krakPotMainScreen->animationStep_ae1_++;
         return;
     }
-    if (var1 & 0x100) {
-        if (!arg0->unknown_2e4_.HasAnimationReachedEnd())
+    if (flags & 0x100) {
+        if (!krakPotMainScreen->potObject_2e4_.HasAnimationReachedEnd())
             return;
-        if (arg0->unknown_ae1_ == 0) {
-            arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_02160092, 0);
-        } else if (arg0->unknown_ae1_ == 1) {
-            arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_02160094, 1);
-        } else if (arg0->unknown_ae1_ == 2) {
-            arg0->unknown_ae1_ = 0;
-            arg0->unknown_2e4_.StopCurrentAnimation();
-            arg0->unknown_2e4_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
-            arg0->unknown_43c_.MaybeSetRegularAnimation(data_ov006_0216009e, 0);
-            arg0->unknown_4e8_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
-            arg0->flags_ae2_ &= ~0x100;
+        if (krakPotMainScreen->animationStep_ae1_ == 0) {
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(data_ov006_02160092, 0);
+        } else if (krakPotMainScreen->animationStep_ae1_ == 1) {
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(data_ov006_02160094, 1);
+        } else if (krakPotMainScreen->animationStep_ae1_ == 2) {
+            krakPotMainScreen->animationStep_ae1_ = 0;
+            krakPotMainScreen->potObject_2e4_.StopCurrentAnimation();
+            krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
+            krakPotMainScreen->effectObject_43c_.MaybeSetRegularAnimation(data_ov006_0216009e, 0);
+            krakPotMainScreen->itemPositionObject_4e8_.MaybeSetRegularAnimation(gAlchemyOutAnimationName_ov006_02160096, 1);
+            krakPotMainScreen->flags_ae2_ &= ~0x100;
             return;
         }
-        arg0->unknown_ae1_++;
+        krakPotMainScreen->animationStep_ae1_++;
         return;
     }
-    if (var1 & 0x200) {
-        arg0->flags_ae2_ = var1 | 0x800;
-        if (!arg0->unknown_2e4_.HasAnimationStopped()) {
-            arg0->unknown_ae1_++;
+    if (flags & 0x200) {
+        krakPotMainScreen->flags_ae2_ = flags | 0x800;
+        if (!krakPotMainScreen->potObject_2e4_.HasAnimationStopped()) {
+            krakPotMainScreen->animationStep_ae1_++;
             return;
         }
-        ClearFlags04((GameResources*)var0, 0x2000);
+        ClearFlags04((GameResources*)gameResources, 0x2000);
         UnloadExtraSoundSet_0205ebec(gSoundEffectManager_02108760);
-        arg0->unknown_ae1_ = 0;
-        arg0->unknown_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);
-        arg0->unknown_43c_.StopCurrentAnimation();
-        arg0->flags_ae2_ &= ~0x200;
+        krakPotMainScreen->animationStep_ae1_ = 0;
+        krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);
+        krakPotMainScreen->effectObject_43c_.StopCurrentAnimation();
+        krakPotMainScreen->flags_ae2_ &= ~0x200;
         return;
     }
-    if (var1 & 0x400) {
-        if (arg0->unknown_2e4_.HasAnimationStopped()) {
-            arg0->unknown_ae1_ = 0;
-            arg0->unknown_2e4_.MaybeSetRegularAnimation(gStandAnimationName_ov006_021600a9, 0);
-            arg0->unknown_43c_.StopCurrentAnimation();
-            arg0->flags_ae2_ &= ~0x400;
+    if (flags & 0x400) {
+        if (krakPotMainScreen->potObject_2e4_.HasAnimationStopped()) {
+            krakPotMainScreen->animationStep_ae1_ = 0;
+            krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gStandAnimationName_ov006_021600a9, 0);
+            krakPotMainScreen->effectObject_43c_.StopCurrentAnimation();
+            krakPotMainScreen->flags_ae2_ &= ~0x400;
             return;
         }
-        arg0->unknown_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);
+        krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gJoyAnimationName_ov006_021600a0, 1);
         return;
     }
-    arg0->unknown_ae1_ = 0;
-    arg0->unknown_2e4_.MaybeSetRegularAnimation(gStandAnimationName_ov006_021600a9, 0);
-    arg0->unknown_43c_.StopCurrentAnimation();
+    krakPotMainScreen->animationStep_ae1_ = 0;
+    krakPotMainScreen->potObject_2e4_.MaybeSetRegularAnimation(gStandAnimationName_ov006_021600a9, 0);
+    krakPotMainScreen->effectObject_43c_.StopCurrentAnimation();
 }

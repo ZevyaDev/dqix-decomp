@@ -18,7 +18,7 @@ extern "C" void func_020a395c();
 struct Struct_020a9c14 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
-    TreasureMapMetadata unknown_2_[99];
+    TreasureMapMetadata maps_2_[99];
 };
 struct Struct_020a9c14_2 {
 #if defined(jpn)
@@ -26,7 +26,7 @@ struct Struct_020a9c14_2 {
 #else
     unsigned char unknown1_0_[0x6400];
 #endif
-    Struct_020a9c14 unknown_6400_;
+    Struct_020a9c14 treasureMaps_6400_;
 };
 struct Struct_020a9c14_3 {
 #if defined(jpn)
@@ -39,36 +39,36 @@ struct Struct_020a9c14_3 {
 struct Struct_020a9c14_4 { int unknown_0_; int unknown_4_; int unknown_8_; };
 typedef void (*Type_020a9c14)(char*, const void*, int, Struct_020a9c14_4, unsigned int, unsigned int);
 
-// USA: func_020a9c14
-extern "C" ARM int func_020a9c14(const void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Struct_020a9c14* var1 = &((Struct_020a9c14_3*)var0)->unknown_f4_.unknown_6400_;
-    memcpy(var1, arg0, 0xad6);
-    TreasureMapMetadata* var2 = var1->unknown_2_;
-    int var3 = 0;
-    while (var3 < 99) {
-        if (var2->GetInitialByteUnknownBit()) break;
-        if (var3 == 98) return 1;
-        var3++;
-        var2++;
+// USA: RestoreTreasureMaps_020a9c14
+extern "C" ARM int RestoreTreasureMaps_020a9c14(const void* savedTreasureMaps) {
+    GameState* gameState = GameState::GetInstance();
+    Struct_020a9c14* treasureMaps = &((Struct_020a9c14_3*)gameState)->unknown_f4_.treasureMaps_6400_;
+    memcpy(treasureMaps, savedTreasureMaps, 0xad6);
+    TreasureMapMetadata* treasureMap = treasureMaps->maps_2_;
+    int i = 0;
+    while (i < 99) {
+        if (treasureMap->GetInitialByteUnknownBit()) break;
+        if (i == 98) return 1;
+        i++;
+        treasureMap++;
     }
     func_020a3720();
-    DetailedTreasureMapData var4;
-    ExportDetailedTreasureMapData(var2, &var4, false, 0);
+    DetailedTreasureMapData mapDetails;
+    ExportDetailedTreasureMapData(treasureMap, &mapDetails, false, 0);
     func_020a395c();
-    if (var4.mapType_ == 1) {
-        reinterpret_cast<Type_020a9c14>(func_0201165c)((char*)var0, var2, var4.entranceZoneID_, *reinterpret_cast<Struct_020a9c14_4*>(&var4.entranceX_), var4.regular_.environ_, var4.regular_.startingMonsterRank_);
-    } else if (var4.mapType_ == 2) {
-        reinterpret_cast<Type_020a9c14>(func_0201165c)((char*)var0, var2, var4.entranceZoneID_, *reinterpret_cast<Struct_020a9c14_4*>(&var4.entranceX_), 0, 0);
+    if (mapDetails.mapType_ == 1) {
+        reinterpret_cast<Type_020a9c14>(func_0201165c)((char*)gameState, treasureMap, mapDetails.entranceZoneID_, *reinterpret_cast<Struct_020a9c14_4*>(&mapDetails.entranceX_), mapDetails.regular_.environ_, mapDetails.regular_.startingMonsterRank_);
+    } else if (mapDetails.mapType_ == 2) {
+        reinterpret_cast<Type_020a9c14>(func_0201165c)((char*)gameState, treasureMap, mapDetails.entranceZoneID_, *reinterpret_cast<Struct_020a9c14_4*>(&mapDetails.entranceX_), 0, 0);
     }
-    GrottoStruct* var5 = var0->GetGrottoStruct();
-    strcpy(var5->activeMapImageName, var4.mapImageName_);
-    if (var4.mapType_ == 1) {
-        sprintf(var5->activeMapNameNoLevel, var4.regular_.nameNoLevel_);
-        var5->activeMapLevel = var4.regular_.level_;
-    } else if (var4.mapType_ == 2) {
-        sprintf(var5->activeMapNameNoLevel, var4.legacy_.mapNameNoLevel_);
-        var5->activeMapLevel = var4.legacy_.level_;
+    GrottoStruct* grotto = gameState->GetGrottoStruct();
+    strcpy(grotto->activeMapImageName, mapDetails.mapImageName_);
+    if (mapDetails.mapType_ == 1) {
+        sprintf(grotto->activeMapNameNoLevel, mapDetails.regular_.nameNoLevel_);
+        grotto->activeMapLevel = mapDetails.regular_.level_;
+    } else if (mapDetails.mapType_ == 2) {
+        sprintf(grotto->activeMapNameNoLevel, mapDetails.legacy_.mapNameNoLevel_);
+        grotto->activeMapLevel = mapDetails.legacy_.level_;
     }
     return 1;
 }

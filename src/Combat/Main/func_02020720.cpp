@@ -41,19 +41,19 @@ extern "C" ARM void ResetSubScreenDisplay_02020720(Struct_02020554* subScreenDis
     for (int i = 0; i < 4; i++) {
         subScreenDisplay->unknown_560_[i] = -1;
         subScreenDisplay->unknown_570_[i] = 0;
-        subScreenDisplay->unknown_758_[i] = 0;
+        subScreenDisplay->partyOrder_758_[i] = 0;
         subScreenDisplay->unknown_558_[i] = 1;
     }
 
     ((BGLayer*)(&subScreenDisplay->floorMapLayer_4c_))->Reset();
 
-    subScreenDisplay->unknown_75c_ = 0;
+    subScreenDisplay->partyCount_75c_ = 0;
     subScreenDisplay->unknown_75d_ = 0;
     subScreenDisplay->unknown_77a_ = 0;
     subScreenDisplay->unknown_77c_ = 0;
     subScreenDisplay->unknown_9b4_ = 0;
     subScreenDisplay->unknown_760_ = 0;
-    subScreenDisplay->unknown_764_ = 0;
+    subScreenDisplay->isTreasureMapInfoVisible_764_ = 0;
     subScreenDisplay->unknown_766_ = 0;
     subScreenDisplay->hasTreasureMapImage_768_ = 1;
 

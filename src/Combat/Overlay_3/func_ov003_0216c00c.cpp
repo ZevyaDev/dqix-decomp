@@ -106,9 +106,9 @@ extern "C" void SetBattleRecords_020ac494(void* records);
 extern "C" void GetTreasureMaps_020ac760(void* treasureMaps);
 extern "C" void SetTreasureMaps_020ac734(void* treasureMaps);
 struct Struct_02011818;
-extern "C" void func_02011818(void*, Struct_02011818*);
+extern "C" void SetTreasureMapRequest_02011818(void*, Struct_02011818*);
 extern "C" void func_02011ab8(char*);
-extern "C" void func_02011a74(char*, unsigned int, char const*);
+extern "C" void SetTreasureMapRequestName_02011a74(char*, unsigned int, char const*);
 
 extern int gMusicManager_02109bf4;
 extern AllocatorUnion gMainHeap_02114e20;
@@ -138,13 +138,13 @@ static inline int inline_ov003_0216c00c_3(char* arg0) {
     return *(unsigned char*)(arg0 + 0x1000 + 8) == 5;
 }
 
-struct Struct_ov003_0216c00c_11 { char unknown_0_[0x1b34]; int unknown_1b34_; char unknown_1b38_[0x1b60 - 0x1b38]; unsigned char unknown_1b60_; };
+struct Struct_ov003_0216c00c_11 { char unknown_0_[0x1b34]; int unknown_1b34_; char unknown_1b38_[0x1b60 - 0x1b38]; unsigned char canCanvass_1b60_; };
 struct Struct_01ff91ac_33 { char unknown_0_[0x840]; struct Struct_ov003_0216c00c_11 unknown_840_; };
 static inline struct Struct_ov003_0216c00c_11* inline_ov003_0216c00c_4(void* arg0) { return &((struct Struct_01ff91ac_33*)arg0)->unknown_840_; }
 static inline int inline_ov003_0216c00c_5(struct Struct_ov003_0216c00c_11* arg0) { return arg0->unknown_1b34_; }
 static inline void inline_ov003_0216c00c_6(struct Struct_ov003_0216c00c_11* arg0, int arg1) { arg0->unknown_1b34_ = arg1; }
-static inline unsigned char inline_ov003_0216c00c_7(struct Struct_ov003_0216c00c_11* arg0) { return arg0->unknown_1b60_; }
-static inline void inline_ov003_0216c00c_8(struct Struct_ov003_0216c00c_11* arg0, unsigned char arg1) { arg0->unknown_1b60_ = arg1; }
+static inline unsigned char inline_ov003_0216c00c_7(struct Struct_ov003_0216c00c_11* arg0) { return arg0->canCanvass_1b60_; }
+static inline void inline_ov003_0216c00c_8(struct Struct_ov003_0216c00c_11* arg0, unsigned char arg1) { arg0->canCanvass_1b60_ = arg1; }
 #if defined(jpn)
 struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
@@ -643,14 +643,14 @@ phase2:;
         var62[6] = 1;
         void* var63 = func_ov017_021b1fb8(var61);
         strcpy(var62 + 7, (char*)var63);
-        func_02011818(var0, (Struct_02011818*)var62);
+        SetTreasureMapRequest_02011818(var0, (Struct_02011818*)var62);
         int var64 = func_ov017_021b1fb0(var61);
         char var65[0x20];
         sprintf(var65, data_ov003_0217e9b8, var64);
         func_02011ab8((char*)var0);
-        func_02011a74((char*)var0, 0, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString((short)(func_ov017_021b1fa8(var61) + 0x64))));
-        func_02011a74((char*)var0, 1, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString(0x64)));
-        func_02011a74((char*)var0, 3, var65);
+        SetTreasureMapRequestName_02011a74((char*)var0, 0, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString((short)(func_ov017_021b1fa8(var61) + 0x64))));
+        SetTreasureMapRequestName_02011a74((char*)var0, 1, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString(0x64)));
+        SetTreasureMapRequestName_02011a74((char*)var0, 3, var65);
         func_ov017_021a9ff0(1);
         *(short*)(reception + 6) = 0x14;
         return;
@@ -1157,7 +1157,7 @@ phase2:;
         mapView[6] = 1;
         void* discoveredBy = func_ov017_021b1fb8(legacyBossGift);
         strcpy(mapView + 7, (char*)discoveredBy);
-        func_02011818(gameState, (Struct_02011818*)mapView);
+        SetTreasureMapRequest_02011818(gameState, (Struct_02011818*)mapView);
         const char* lvText = GetGameString((eGameString)(1011));
         int level = func_ov017_021b1fb0(legacyBossGift);
         char levelText[0x20];
@@ -1167,7 +1167,7 @@ phase2:;
         const char* var140 = GetGameString((eGameString)(id));
         char buffer[0x40];
         sprintf(buffer, gLegacyBossMapNameFormat_ov003_02180201, var140, levelText);
-        func_02011a74((char*)gameState, 0, buffer);
+        SetTreasureMapRequestName_02011a74((char*)gameState, 0, buffer);
         func_ov017_021a9ff0(1);
         *(short*)(reception + 6) = 0x14;
         return;

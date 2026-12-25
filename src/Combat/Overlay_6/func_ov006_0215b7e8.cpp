@@ -109,7 +109,7 @@ struct KrakPotMenu_ov006_02157a60 {
     int unknown_3b8_[0x70 / 4];
     int spriteLoadTaskId_428_;
     signed char blinkTimer_42c_;
-    unsigned char unknown_42d_;
+    unsigned char waitCount_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
@@ -132,7 +132,7 @@ extern "C" unsigned char IsKrakPotCancelPressed_ov006_02158b78(KrakPotMenu_ov006
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, int, int);
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44* menuLayout);
 extern "C" Struct_ov006_0215b7e8* FindLayoutGroup_ov006_02157368(void* layout, short id);
-extern "C" void func_ov006_02158de0(KrakPotMenu_ov006_02157a60* arg0);
+extern "C" void BuildKrakPotItemLists_ov006_02158de0(KrakPotMenu_ov006_02157a60* menu);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2* menuLayout, int windowId);
 
 extern "C" char gSoundEffectManager_02108760[];
@@ -211,7 +211,7 @@ extern "C" ARM void UpdateKrakPotMainMenu_ov006_0215b7e8(KrakPotMenu_ov006_02157
                 break;
             case 3:
             {
-                func_ov006_02158de0(menu);
+                BuildKrakPotItemLists_ov006_02158de0(menu);
                 unsigned short* entryCounts = menu->pEntryCounts_50_;
                 unsigned char i;
                 int hasIngredients = 0;

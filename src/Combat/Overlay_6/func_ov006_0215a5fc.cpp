@@ -81,7 +81,7 @@ struct TextWindow_0207f7f0_2;
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(MenuLayout_0207f7f0*, TextWindow_0207f7f0_2*, int);
 extern "C" void CenterMenuLayoutText_0208108c(void*, int);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int*, int, int, int, int);
-extern "C" void func_ov006_02158de0(void*);
+extern "C" void BuildKrakPotItemLists_ov006_02158de0(void*);
 extern "C" void func_ov006_02153744(void*, void*, void*, int);
 struct Struct_02071ffc_4;
 extern "C" void func_02071ffc(Struct_02071ffc_4*, int, int, int, short, short*);
@@ -433,7 +433,7 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
         bgControl[3] = (bgControl[3] & ~3) | 3;
         *(volatile unsigned int*)0x04001000 = (*(volatile unsigned int*)0x04001000 & ~0x1f00) | 0x1f00;
         ColorEffect_ConfigureAlphaBlend((unsigned int*)((char*)bgControl + 0x48), 4, 0x18, 0xa, 6);
-        func_ov006_02158de0(menu);
+        BuildKrakPotItemLists_ov006_02158de0(menu);
         menu->state_38f_ = 1;
         menu->step_390_ = 0;
         func_ov006_02153744((char*)menu + REGIONAL_OFFSET(0x6c, 0x74), (char*)menu + REGIONAL_OFFSET(0x140, 0x14c), (void*)menu->pRecipeStates_38_, 0x1d8 - 1);

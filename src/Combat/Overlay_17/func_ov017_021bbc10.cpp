@@ -73,7 +73,7 @@ extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* queue);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
-extern "C" void func_02053ec8(void*, int);
+extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
 extern "C" void func_02053ed8(void* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState_02010834* gameState, int protagonistObjectIndex, int* outMemberObjectIndices, int* outMemberCount);
@@ -141,7 +141,7 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
         for (int i = 0; i < *(unsigned char*)(party + 0xf7c); i++) {
             GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, *(unsigned char*)(party + i + 0xf78));
             if (partyMemberBase != NULL) {
-                func_02053ec8(partyMemberBase, 3);
+                SetPartyMemberFieldAbsence_02053ec8(partyMemberBase, 3);
                 func_02053ed8(partyMemberBase);
             }
         }

@@ -18,7 +18,7 @@ struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4*, unsigned int);
 extern "C" void func_ov005_02154198(void*);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_02017d68(void* arg0);
+extern "C" void RequestBMDJEntryVisibilityRestore_02017d68(void* zone);
 extern "C" void func_ov023_021e4f18(void* arg0);
 extern "C" int GetMessageWindow_020421a0(void);
 struct MessageWindow_02045cac;
@@ -45,7 +45,7 @@ extern "C" ARM void ReleaseEquipMenuResources_ov023_021e2f38(void* equipMenu) {
     if (*(void**)(equipMenuBytes + 0x0) != 0) {
         func_ov005_02154198(*(void**)(equipMenuBytes + 0x0));
         *(void**)(equipMenuBytes + 0x0) = 0;
-        func_02017d68(GetZone3D_02012fe4());
+        RequestBMDJEntryVisibilityRestore_02017d68(GetZone3D_02012fe4());
     }
 
     func_ov023_021e4f18(*(void**)(equipMenuBytes + Enum_ov023_021e2f38_292));

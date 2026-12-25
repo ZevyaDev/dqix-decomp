@@ -55,7 +55,7 @@ extern "C" void StartMessage_0204500c(void*, const char*, int
     , int
 #endif
 );
-extern "C" int func_02011b50(void*, int);
+extern "C" int TestRealmOfTheMightyFlags_02011b50(void*, int);
 extern "C" void QueueRealmOfTheMightyMenuTask_ov017_0219c520();
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void EnablePlayerControl_020397c0(void*);
@@ -123,7 +123,7 @@ extern "C" ARM void UpdateVehicleDepartureTask_ov017_021c1af0(Struct_ov017_021c1
             task->step_8_ = 3;
         }
     } else if (task->step_8_ == 2) {
-        if (func_02011b50(gameState, 1)) {
+        if (TestRealmOfTheMightyFlags_02011b50(gameState, 1)) {
             QueueRealmOfTheMightyMenuTask_ov017_0219c520();
         }
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();

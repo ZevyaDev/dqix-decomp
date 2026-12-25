@@ -6,8 +6,8 @@
 
 struct Struct_ov015_0218bcb0_2
 {
-    void* unknown_0_;
-    unsigned char unknown_4_;
+    void* pTextureArenas_0_;
+    unsigned char isInUse_4_;
     char unknown_5_[3];
 };
 
@@ -15,133 +15,133 @@ struct Struct_0205563c;
 
 struct Struct_ov015_02193d80
 {
-    unsigned int unknown_0_[7];
+    unsigned int allocatorSizes_0_[7];
 };
 
 struct Struct_ov015_02193df0
 {
-    unsigned int unknown_0_[11][2];
+    unsigned int allocatorSizes_0_[11][2];
 };
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" Struct_ov015_0218bcb0_2* func_ov015_021931f8(char* arg0);
 extern "C" Struct_ov015_0218bcb0_2* func_ov015_0219322c(char* arg0);
 extern "C" Struct_ov015_0218bcb0_2* func_ov015_02193260(char* arg0);
-extern "C" void func_0205563c(Struct_0205563c* arg0);
+extern "C" void InitBeffEffect_0205563c(Struct_0205563c* beffEffect);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern const Struct_ov015_02193d80 data_ov015_02193d80;
 extern const Struct_ov015_02193df0 gViewerAllocatorSizeTable_ov015_02193df0;
 
-// USA: func_ov015_0218bcb0
-extern "C" ARM int func_ov015_0218bcb0(void* arg0)
+// USA: AllocateViewerModelBuffers_ov015_0218bcb0
+extern "C" ARM int AllocateViewerModelBuffers_ov015_0218bcb0(void* model)
 {
-    Struct_ov015_0218bcb0* var0 = static_cast<Struct_ov015_0218bcb0*>(arg0);
-    if (var0->unknown_1c_ == 0 || var0->unknown_1c_ == 1)
+    Struct_ov015_0218bcb0* viewerModel = static_cast<Struct_ov015_0218bcb0*>(model);
+    if (viewerModel->modelType_1c_ == 0 || viewerModel->modelType_1c_ == 1)
     {
-        Struct_ov015_02193df0 var1 = gViewerAllocatorSizeTable_ov015_02193df0;
-        var0->unknown_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(SafeAllocator));
-        if (var0->unknown_8_ == NULL)
+        Struct_ov015_02193df0 partAllocatorSizes = gViewerAllocatorSizeTable_ov015_02193df0;
+        viewerModel->pModelAllocators_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(SafeAllocator));
+        if (viewerModel->pModelAllocators_8_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
-        var0->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(Object3D));
-        if (var0->pModelObjects_24_ == NULL)
+        viewerModel->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(Object3D));
+        if (viewerModel->pModelObjects_24_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
-        for (int var2 = 0; var2 < 10; var2++)
+        for (int i = 0; i < 10; i++)
         {
-            var0->unknown_8_[var2].ResetAllocatorPointer();
-            void* var3 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var1.unknown_0_[var2][var0->unknown_1c_]);
-            if (var3 == NULL)
+            viewerModel->pModelAllocators_8_[i].ResetAllocatorPointer();
+            void* partBuffer = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, partAllocatorSizes.allocatorSizes_0_[i][viewerModel->modelType_1c_]);
+            if (partBuffer == NULL)
                 return 0;
-            var0->unknown_8_[var2].CreateTypeA(var3, var1.unknown_0_[var2][var0->unknown_1c_]);
-            var0->unknown_8_[var2].Reset();
-            var0->pModelObjects_24_[var2].Initialize();
+            viewerModel->pModelAllocators_8_[i].CreateTypeA(partBuffer, partAllocatorSizes.allocatorSizes_0_[i][viewerModel->modelType_1c_]);
+            viewerModel->pModelAllocators_8_[i].Reset();
+            viewerModel->pModelObjects_24_[i].Initialize();
         }
-        var0->unknown_20_ = (int*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(int));
-        if (var0->unknown_20_ == NULL)
+        viewerModel->pItemIds_20_ = (int*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 10 * sizeof(int));
+        if (viewerModel->pItemIds_20_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
-        memset(var0->unknown_20_, -1, 10 * sizeof(int));
-        var0->unknown_20_[0] = 0x32cf;
-        var0->unknown_20_[1] = 0x3f57;
-        var0->unknown_20_[2] = 0x233c;
-        var0->unknown_20_[3] = 0x2328;
-        var0->unknown_20_[4] = 0x2328;
-        var0->unknown_20_[5] = 0x36b7;
-        var0->unknown_20_[6] = 0x42e0;
-        if (var0->unknown_1c_ == 0)
-            var0->unknown_4_ = func_ov015_021931f8(var0->pScene_0_);
+        memset(viewerModel->pItemIds_20_, -1, 10 * sizeof(int));
+        viewerModel->pItemIds_20_[0] = 0x32cf;
+        viewerModel->pItemIds_20_[1] = 0x3f57;
+        viewerModel->pItemIds_20_[2] = 0x233c;
+        viewerModel->pItemIds_20_[3] = 0x2328;
+        viewerModel->pItemIds_20_[4] = 0x2328;
+        viewerModel->pItemIds_20_[5] = 0x36b7;
+        viewerModel->pItemIds_20_[6] = 0x42e0;
+        if (viewerModel->modelType_1c_ == 0)
+            viewerModel->pTextureArenaSlot_4_ = func_ov015_021931f8(viewerModel->pScene_0_);
         else
-            var0->unknown_4_ = func_ov015_0219322c(var0->pScene_0_);
-        if (var0->unknown_4_ == NULL)
+            viewerModel->pTextureArenaSlot_4_ = func_ov015_0219322c(viewerModel->pScene_0_);
+        if (viewerModel->pTextureArenaSlot_4_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
-        var0->unknown_4_->unknown_4_ = 1;
-        var0->animationBufferSize_18_ = var1.unknown_0_[10][var0->unknown_1c_];
-        var0->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0->animationBufferSize_18_);
-        if (var0->pAnimationBuffer_14_ == NULL)
+        viewerModel->pTextureArenaSlot_4_->isInUse_4_ = 1;
+        viewerModel->animationBufferSize_18_ = partAllocatorSizes.allocatorSizes_0_[10][viewerModel->modelType_1c_];
+        viewerModel->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, viewerModel->animationBufferSize_18_);
+        if (viewerModel->pAnimationBuffer_14_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
     }
     else
     {
-        Struct_ov015_02193d80 var4 = data_ov015_02193d80;
-        var0->unknown_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(SafeAllocator));
-        if (var0->unknown_8_ == NULL)
+        Struct_ov015_02193d80 modelAllocatorSizes = data_ov015_02193d80;
+        viewerModel->pModelAllocators_8_ = (SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(SafeAllocator));
+        if (viewerModel->pModelAllocators_8_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
-        var0->unknown_8_->ResetAllocatorPointer();
-        void* var5 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var4.unknown_0_[var0->unknown_1c_]);
-        if (var5 == NULL)
+        viewerModel->pModelAllocators_8_->ResetAllocatorPointer();
+        void* modelBuffer = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, modelAllocatorSizes.allocatorSizes_0_[viewerModel->modelType_1c_]);
+        if (modelBuffer == NULL)
             return 0;
-        var0->unknown_8_->CreateTypeA(var5, var4.unknown_0_[var0->unknown_1c_]);
-        var0->unknown_8_->Reset();
-        var0->unknown_4_ = func_ov015_02193260(var0->pScene_0_);
-        if (var0->unknown_4_ == NULL)
+        viewerModel->pModelAllocators_8_->CreateTypeA(modelBuffer, modelAllocatorSizes.allocatorSizes_0_[viewerModel->modelType_1c_]);
+        viewerModel->pModelAllocators_8_->Reset();
+        viewerModel->pTextureArenaSlot_4_ = func_ov015_02193260(viewerModel->pScene_0_);
+        if (viewerModel->pTextureArenaSlot_4_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
-        var0->unknown_4_->unknown_4_ = 1;
-        if (var0->unknown_1c_ == 2 || var0->unknown_1c_ == 3)
+        viewerModel->pTextureArenaSlot_4_->isInUse_4_ = 1;
+        if (viewerModel->modelType_1c_ == 2 || viewerModel->modelType_1c_ == 3)
         {
-            var0->animationBufferSize_18_ = 0xc000;
-            var0->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0->animationBufferSize_18_);
-            if (var0->pAnimationBuffer_14_ == NULL)
+            viewerModel->animationBufferSize_18_ = 0xc000;
+            viewerModel->pAnimationBuffer_14_ = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, viewerModel->animationBufferSize_18_);
+            if (viewerModel->pAnimationBuffer_14_ == NULL)
             {
-                func_ov015_0218f0c4(var0);
+                func_ov015_0218f0c4(viewerModel);
                 return 0;
             }
         }
-        var0->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(Object3D));
-        if (var0->pModelObjects_24_ == NULL)
+        viewerModel->pModelObjects_24_ = (Object3D*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(Object3D));
+        if (viewerModel->pModelObjects_24_ == NULL)
         {
-            func_ov015_0218f0c4(var0);
+            func_ov015_0218f0c4(viewerModel);
             return 0;
         }
-        var0->pModelObjects_24_->Initialize();
-        if (var0->unknown_1c_ == 4)
+        viewerModel->pModelObjects_24_->Initialize();
+        if (viewerModel->modelType_1c_ == 4)
         {
-            var0->unknown_28_ = (Struct_0205563c*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1c);
-            if (var0->unknown_28_ == NULL)
+            viewerModel->pEffectInstance_28_ = (Struct_0205563c*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x1c);
+            if (viewerModel->pEffectInstance_28_ == NULL)
             {
-                func_ov015_0218f0c4(var0);
+                func_ov015_0218f0c4(viewerModel);
                 return 0;
             }
-            func_0205563c(var0->unknown_28_);
+            InitBeffEffect_0205563c(viewerModel->pEffectInstance_28_);
         }
     }
     return 1;

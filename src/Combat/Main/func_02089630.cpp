@@ -7,35 +7,35 @@ extern "C" void func_02082d38(struct Struct_02082828* arg0, struct Struct_020828
 extern "C" void InitModifiableCombatStats_020891cc(void* stats, void* arg1, int arg2);
 
 struct Struct_02089630 {
-    unsigned int unknown_0_0_ : 10;
-    unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int charm_0_0_ : 10;
+    unsigned int magicalMight_1_2_ : 10;
+    unsigned int magicalMending_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 
-// USA: func_02089630
-extern "C" ARM void func_02089630(char* arg0, char* arg1, int arg2) {
-    InitModifiableCombatStats_020891cc(arg0, arg1, arg2);
-    struct Random* var0 = GetBTRandom();
+// USA: InitEnemyCombatStats_02089630
+extern "C" ARM void InitEnemyCombatStats_02089630(char* currentStats, char* baseStats, int isMaxHPFixed) {
+    InitModifiableCombatStats_020891cc(currentStats, baseStats, isMaxHPFixed);
+    struct Random* random = GetBTRandom();
 
-    if (arg2 != 0) {
-        unsigned short var1 = *(unsigned short*)(arg1 + 0x30);
-        *(unsigned short*)(arg0 + 0x4) = var1;
-        *(unsigned short*)(arg0 + 0x0) = var1;
+    if (isMaxHPFixed != 0) {
+        unsigned short fixedMaxHP = *(unsigned short*)(baseStats + 0x30);
+        *(unsigned short*)(currentStats + 0x4) = fixedMaxHP;
+        *(unsigned short*)(currentStats + 0x0) = fixedMaxHP;
     } else {
-        unsigned int var2 = *(unsigned short*)(arg1 + 0x30);
-        *(unsigned short*)(arg0 + 0x4) = (unsigned short)(unsigned int)(0.5f +
-            (float)var2 * NextRandomFloatBetween(var0, 0.8f, 1.0f));
-        *(unsigned short*)(arg0 + 0x0) = *(unsigned short*)(arg0 + 0x4);
+        unsigned int baseMaxHP = *(unsigned short*)(baseStats + 0x30);
+        *(unsigned short*)(currentStats + 0x4) = (unsigned short)(unsigned int)(0.5f +
+            (float)baseMaxHP * NextRandomFloatBetween(random, 0.8f, 1.0f));
+        *(unsigned short*)(currentStats + 0x0) = *(unsigned short*)(currentStats + 0x4);
     }
-    unsigned short var3 = *(unsigned short*)(arg1 + 0x32);
-    *(unsigned short*)(arg0 + 0x6) = var3;
-    *(unsigned short*)(arg0 + 0x2) = var3;
-    *(unsigned short*)(arg0 + 0xc) = *(unsigned short*)(arg1 + 0x38);
-    *(unsigned short*)(arg0 + 0x8) = *(unsigned short*)(arg1 + 0x34);
-    *(unsigned short*)(arg0 + 0xa) = *(unsigned short*)(arg1 + 0x36);
-    ((Struct_02089630*)(arg0 + 0x10))->unknown_0_0_ = (unsigned short)((Struct_02089630*)(arg1 + 0x3c))->unknown_0_0_;
-    ((Struct_02089630*)(arg0 + 0x10))->unknown_1_2_ = (unsigned short)((Struct_02089630*)(arg1 + 0x3c))->unknown_1_2_;
-    ((Struct_02089630*)(arg0 + 0x10))->unknown_2_4_ = (unsigned short)((Struct_02089630*)(arg1 + 0x3c))->unknown_2_4_;
-    func_02082d38((struct Struct_02082828*)(arg0 + 0x3e), (struct Struct_02082828*)(arg1 + 0x40));
+    unsigned short maxMP = *(unsigned short*)(baseStats + 0x32);
+    *(unsigned short*)(currentStats + 0x6) = maxMP;
+    *(unsigned short*)(currentStats + 0x2) = maxMP;
+    *(unsigned short*)(currentStats + 0xc) = *(unsigned short*)(baseStats + 0x38);
+    *(unsigned short*)(currentStats + 0x8) = *(unsigned short*)(baseStats + 0x34);
+    *(unsigned short*)(currentStats + 0xa) = *(unsigned short*)(baseStats + 0x36);
+    ((Struct_02089630*)(currentStats + 0x10))->charm_0_0_ = (unsigned short)((Struct_02089630*)(baseStats + 0x3c))->charm_0_0_;
+    ((Struct_02089630*)(currentStats + 0x10))->magicalMight_1_2_ = (unsigned short)((Struct_02089630*)(baseStats + 0x3c))->magicalMight_1_2_;
+    ((Struct_02089630*)(currentStats + 0x10))->magicalMending_2_4_ = (unsigned short)((Struct_02089630*)(baseStats + 0x3c))->magicalMending_2_4_;
+    func_02082d38((struct Struct_02082828*)(currentStats + 0x3e), (struct Struct_02082828*)(baseStats + 0x40));
 }

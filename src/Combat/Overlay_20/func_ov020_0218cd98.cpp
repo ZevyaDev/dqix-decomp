@@ -23,46 +23,46 @@ extern char gNintendoLogoBGPath_ov020_0218dcb3;
 
 struct Struct_ov020_0218cd98 {
     char unknown_0_[0x470];
-    SafeAllocator unknown_470_;
+    SafeAllocator allocator_470_;
 };
 
-// USA: func_ov020_0218cd98
-extern "C" ARM void func_ov020_0218cd98(struct Struct_ov020_0218cd98* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: LoadNintendoLogo_ov020_0218cd98
+extern "C" ARM void LoadNintendoLogo_ov020_0218cd98(struct Struct_ov020_0218cd98* scene) {
+    unsigned char* sceneBytes = (unsigned char*)scene;
 
     WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
-    arg0->unknown_470_.Reset();
+    scene->allocator_470_.Reset();
     MapVRAMBanksToSubBG(4);
     func_ov020_0218cd64(0, 1, 1, 1, 0);
 
-    ((BGLayer*)((BGLayer_02020cb8*)(var0 + 0xbc + 0x400)))->Reset();
-    ((BGLayer*)((unsigned char*)(var0 + 0xbc + 0x400)))->ConfigureTextMode(0);
+    ((BGLayer*)((BGLayer_02020cb8*)(sceneBytes + 0xbc + 0x400)))->Reset();
+    ((BGLayer*)((unsigned char*)(sceneBytes + 0xbc + 0x400)))->ConfigureTextMode(0);
 
-    BGLayer* var2 = (BGLayer*)(var0 + 0xbc + 0x400);
-    var2->engine_ = 1;
-    var2->bgIndex_ = 0;
-    var2->SetPriority(0);
+    BGLayer* subBGLayer = (BGLayer*)(sceneBytes + 0xbc + 0x400);
+    subBGLayer->engine_ = 1;
+    subBGLayer->bgIndex_ = 0;
+    subBGLayer->SetPriority(0);
 
-    ((BGLayer*)((BGLayer_0204b12c*)(var0 + 0xbc + 0x400)))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)&arg0->unknown_470_));
-    ((BGLayer*)((BGLayer_0204af38*)(var0 + 0xbc + 0x400)))->AllocateSprites(1, (SafeAllocator*)((SafeAllocator*)&arg0->unknown_470_));
-    ((BGLayer*)((BGLayer_02020cb8_5*)(var0 + 0xbc + 0x400)))->SetOffset(0, 0);
+    ((BGLayer*)((BGLayer_0204b12c*)(sceneBytes + 0xbc + 0x400)))->AllocateIndexBuffer((SafeAllocator*)((SafeAllocator*)&scene->allocator_470_));
+    ((BGLayer*)((BGLayer_0204af38*)(sceneBytes + 0xbc + 0x400)))->AllocateSprites(1, (SafeAllocator*)((SafeAllocator*)&scene->allocator_470_));
+    ((BGLayer*)((BGLayer_02020cb8_5*)(sceneBytes + 0xbc + 0x400)))->SetOffset(0, 0);
     BackgroundLoader::AddLockGlobal();
 
-    unsigned int var4 = 0;
-    LoadFileIntoMemory((const char*)&gNintendoLogoBGPath_ov020_0218dcb3, (void*)&g_fileScratchSpace, &var4);
-    int var5 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)&g_fileScratchSpace));
+    unsigned int pacSize = 0;
+    LoadFileIntoMemory((const char*)&gNintendoLogoBGPath_ov020_0218dcb3, (void*)&g_fileScratchSpace, &pacSize);
+    int entryCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)&g_fileScratchSpace));
 
-    for (int var6 = 0; var6 < var5; var6++) {
-        int var7;
-        void* var8;
-        void* var9 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)&g_fileScratchSpace), var6, (const char**)(&var8), (unsigned int*)(&var7));
-        if (var9 != 0) {
-            ((BGLayer*)(var0 + 0xbc + 0x400))->ProcessGraphicsFile((const void*)var9, (SafeAllocator*)(&arg0->unknown_470_), var7);
+    for (int i = 0; i < entryCount; i++) {
+        int entryLength;
+        void* filename;
+        void* fileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)&g_fileScratchSpace), i, (const char**)(&filename), (unsigned int*)(&entryLength));
+        if (fileData != 0) {
+            ((BGLayer*)(sceneBytes + 0xbc + 0x400))->ProcessGraphicsFile((const void*)fileData, (SafeAllocator*)(&scene->allocator_470_), entryLength);
         }
     }
 
-    ((BGLayer*)((BGLayer_0204b8d0*)(var0 + 0xbc + 0x400)))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
-    ((BGLayer*)((BGLayer_02020cb8_2*)(var0 + 0xbc + 0x400)))->CleanCacheAndUploadIndexBuffer((const void*)((void*)0));
+    ((BGLayer*)((BGLayer_0204b8d0*)(sceneBytes + 0xbc + 0x400)))->BlitSpriteByIndex(0, 0, 0, 0, 0, 0x20, 0x18, 0xffff);
+    ((BGLayer*)((BGLayer_02020cb8_2*)(sceneBytes + 0xbc + 0x400)))->CleanCacheAndUploadIndexBuffer((const void*)((void*)0));
     BackgroundLoader::RemoveLockGlobal();
 
     *(volatile unsigned short*)0x4000050 = 0;

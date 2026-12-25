@@ -31,7 +31,7 @@ extern "C" void func_02049400(unsigned char*, unsigned char);
 extern "C" int FindNearestCell_ov025_021e1540(int);
 extern "C" Struct_ov025_021dffac_7* func_ov025_021e1010(unsigned char*, int, int);
 extern "C" void func_ov025_021e110c(unsigned char*, Struct_ov025_021dffac_7*, int);
-extern "C" int func_02048bd0(unsigned char*);
+extern "C" int IsCombatantImmobile_02048bd0(unsigned char*);
 extern "C" Struct_ov025_021dffac_8 GetCellPosition_ov000_0216f74c(int*);
 extern "C" void __clear(void*, int);
 extern "C" int GetDistanceToSegment_02031468(const Vector3fix*, const Vector3fix*, const Vector3fix*, Vector3fix*);
@@ -119,7 +119,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
         if (currentActionIndex == i) {
             GameObject* targetObject = gameState->GetCombatantByIndex(targetIndex);
             unsigned short currentActionId = action->actionId_0_;
-            if (actorObject && targetObject && func_02048bd0((unsigned char*)actorObject) && (unsigned int)(currentActionId - 9) <= 2) {
+            if (actorObject && targetObject && IsCombatantImmobile_02048bd0((unsigned char*)actorObject) && (unsigned int)(currentActionId - 9) <= 2) {
                 COPY_ARRAY(actorPosition.components_0_, ((const Struct_ov025_021dffac_6*)&actorObject->obj3D_.position_)->components_0_);
                 COPY_ARRAY(targetPosition.components_0_, ((const Struct_ov025_021dffac_6*)&targetObject->obj3D_.position_)->components_0_);
                 int lineCellCount = 0;

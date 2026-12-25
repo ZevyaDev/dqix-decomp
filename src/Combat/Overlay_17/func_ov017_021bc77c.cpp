@@ -99,7 +99,7 @@ extern "C" void func_ov017_0219bf04(int arg0, int arg1);
 extern "C" void func_ov017_021c178c(unsigned char* arg0);
 extern "C" void func_ov017_021b8bb0(unsigned short arg0);
 extern "C" void InitZoneEntry_02070378(char*);
-extern "C" void func_02017d68(void* arg0);
+extern "C" void RequestBMDJEntryVisibilityRestore_02017d68(void* zone);
 extern "C" int GetCurrentOverlay_020a1eb0();
 #if defined(jpn)
 extern "C" void ClearBattleStateAfterEvent_ov001_02156b20(void*);
@@ -488,7 +488,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         *(short*)(zoneEntry + 0x1c) = *(int*)((unsigned char*)gameState + Enum_ov017_021bc77c_29168);
         *(int*)((unsigned char*)gameState + Enum_ov017_021bc77c_29172) = 0;
         SetBrightness(gameResources, -16, 0);
-        func_02017d68(GetZone3D_02012fe4());
+        RequestBMDJEntryVisibilityRestore_02017d68(GetZone3D_02012fe4());
     } else {
         if (GetCurrentOverlay_020a1eb0() == 1) {
 #if defined(jpn)

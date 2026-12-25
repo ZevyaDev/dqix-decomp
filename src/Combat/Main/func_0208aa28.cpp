@@ -21,38 +21,38 @@ enum { Enum_0208aa28_336 = 0x144 };
 enum { Enum_0208aa28_336 = 0x150 };
 #endif
 
-// USA: func_0208aa28
-extern "C" ARM int func_0208aa28(unsigned char* arg0, int arg1, int arg2) {
+// USA: CanTakeFloorDamage_0208aa28
+extern "C" ARM int CanTakeFloorDamage_0208aa28(unsigned char* floorDamage, int objectIndex, int isFloorDamagePrevented) {
     ((unsigned int*)GetGameResources());
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetGameObjectByIndex_0200ff94(var0, arg1);
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1);
-    if (var1 == NULL || (**(int**)((char*)var1 + 0x130) & 1)) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* object = GetGameObjectByIndex_0200ff94(gameState, objectIndex);
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, objectIndex);
+    if (object == NULL || (**(int**)((char*)object + 0x130) & 1)) {
         return 0;
     }
-    if (func_020855d0(*(unsigned char**)((char*)var2 + Enum_0208aa28_336)) != 0 || arg2 != 0) {
+    if (func_020855d0(*(unsigned char**)((char*)partyMember + Enum_0208aa28_336)) != 0 || isFloorDamagePrevented != 0) {
         return 0;
     }
-    unsigned short* var3 = (unsigned short*)func_02033fa0(var1);
-    switch (arg0[4]) {
+    unsigned short* groundAttributes = (unsigned short*)func_02033fa0(object);
+    switch (floorDamage[4]) {
         case 0:
-            if (!func_0204bdc0(var3)) return 0;
+            if (!func_0204bdc0(groundAttributes)) return 0;
             break;
         case 1:
-            if (!func_0204bdd8(var3)) return 0;
+            if (!func_0204bdd8(groundAttributes)) return 0;
             break;
         case 2:
-            if (!func_0204bdf0(var3)) return 0;
+            if (!func_0204bdf0(groundAttributes)) return 0;
             break;
         case 3:
-            if (!func_0204be08(var3)) return 0;
+            if (!func_0204be08(groundAttributes)) return 0;
             break;
         default:
             break;
     }
-    GameObject* var4 = var0->GetUnknownGameObject();
-    if (*(short*)((char*)var4 + 0xb2) == 0) {
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (*(short*)((char*)currentLeader + 0xb2) == 0) {
         return 0;
     }
-    return IsOnLadder_02039d7c((char*)var4) == 0 ? 1 : 0;
+    return IsOnLadder_02039d7c((char*)currentLeader) == 0 ? 1 : 0;
 }

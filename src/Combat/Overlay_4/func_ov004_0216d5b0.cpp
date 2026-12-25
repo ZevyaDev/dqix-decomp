@@ -13,7 +13,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
 extern "C" void* GetMenuObjectStringList_ov023_021fa598(void* object);
 extern "C" int GetMessageWindow_020421a0();
-extern "C" int func_020abb64(void);
+extern "C" int ClearSaveData_020abb64(void);
 struct StringList_02072a68_2;
 extern "C" void* FindStringInList_02072a68(struct StringList_02072a68_2* stringList, int stringId);
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov004_0216d5b0(void* arg0) {
     GameState* var2 = GameState::GetInstance();
     MessageWindow_02021b84* var3 = (MessageWindow_02021b84*)GetMessageWindow_020421a0();
 
-    if (func_020abb64() == 0) {
+    if (ClearSaveData_020abb64() == 0) {
         void* var4 = FindStringInList_02072a68(var1, 0x5dd);
 #if defined(jpn)
         StartMessage_0204500c(var3, (const char*)var4, 0);

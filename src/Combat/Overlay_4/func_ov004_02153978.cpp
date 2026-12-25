@@ -6,7 +6,6 @@
 #define data_ov027_021dd8e0 data_ov027_021de1a0
 #define func_ov014_0218854c func_ov014_0218942c
 #define func_ov014_021885bc func_ov014_0218948c
-#define func_ov015_0219050c func_ov015_021910b0
 #else
 #define R(j,u) (u)
 #endif

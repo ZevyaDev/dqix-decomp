@@ -43,7 +43,7 @@ struct TextureVRAMArea_0203d028;
 struct ItemTable_0201099c_10;
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" int func_ov015_0218c03c(void* arg0, char* arg1, int arg2, int arg3);
-extern "C" void func_ov015_0218c3a4(void* arg0, int arg1);
+extern "C" void ApplyViewerPartSkinColor_ov015_0218c3a4(void* model, int partIndex);
 extern "C" void LoadViewerDollAnimations_ov015_0218c920(void* model, int arg1);
 extern "C" void* GetCharacterPalettes_02099cac();
 void LockStagedTextureVRAMCopying();
@@ -185,7 +185,7 @@ extern "C" ARM int LoadViewerDollModel_ov015_0218d50c(Struct_ov015_0218d50c_3* m
         UnlockStagedTextureVRAMCopying();
     }
     for (int i = 0; data_ov015_02193d64[i] >= 0; i++) {
-        func_ov015_0218c3a4(model, data_ov015_02193d64[i]);
+        ApplyViewerPartSkinColor_ov015_0218c3a4(model, data_ov015_02193d64[i]);
     }
     if (isAnimationReloadNeeded) {
         LoadViewerDollAnimations_ov015_0218c920(model, 0);

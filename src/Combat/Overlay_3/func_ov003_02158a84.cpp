@@ -6,7 +6,7 @@
 struct SpriteAnimationList_02043368;
 struct YesNoWindow_020e2490;
 
-extern "C" void InitYesNoWindow_020e2490(YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* cursorAnimationList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex);
+extern "C" void InitYesNoWindow_020e2490(YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* spriteList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex);
 
 struct Struct_ov003_02158a84 {
     SafeAllocator unknown_0_;

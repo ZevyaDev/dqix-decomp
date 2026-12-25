@@ -103,7 +103,7 @@ extern "C" void EnablePlayerControl_020397c0(void* object);
 extern "C" void UnloadExtraSoundSet_0205ebec(void* manager);
 extern "C" void* func_0205ec34(void);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
-extern "C" int func_02011b50(void* arg0, int arg1);
+extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
@@ -272,7 +272,7 @@ extern "C" ARM void UpdateEvacTask_ov017_021abba8(Struct_ov017_021abba8* task, Q
                 unsigned char* flagManager = (unsigned char*)func_0205ec34();
                 SetFlag_0206df6c(flagManager, flagManager + 0x8c, 0x113d, 1);
             }
-            if (func_02011b50(gameState, 1) && task->isWholeParty_c_ != 0) {
+            if (TestRealmOfTheMightyFlags_02011b50(gameState, 1) && task->isWholeParty_c_ != 0) {
                 Queue_0201bdac_2* queue;
                 unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
                 queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];

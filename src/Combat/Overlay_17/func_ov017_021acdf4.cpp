@@ -127,7 +127,7 @@ extern "C" void QueueArrivalEffectTask_ov017_021a65c4(void* gameResources, unsig
 extern "C" void ResetZoneLoadTask_ov017_0219e310(unsigned char* task, int isFullReset);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void func_0200fb40(void* arg0);
-extern "C" int func_02011b50(void* arg0, int arg1);
+extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
 extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
@@ -400,7 +400,7 @@ extern "C" ARM void UpdateTeleportTask_ov017_021acdf4(Struct_ov017_021acdf4* tas
                 AppendToQueue_020469b4((Queue_0201bdac_2*)var28->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)var28->unknown_ptr_array_36fc[4]);
                 func_0200fb40(gameState);
                 QueueArrivalEffectTask_ov017_021a65c4(gameResources, 0, task->unknown_27d_);
-            } else if (func_02011b50(gameState, 1)) {
+            } else if (TestRealmOfTheMightyFlags_02011b50(gameState, 1)) {
                 Queue_0201bdac_2* queue;
                 unsigned char* menuTask = (unsigned char*)gameResources->unknown_ptr_array_3afc[0x14];
                 queue = (Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0];

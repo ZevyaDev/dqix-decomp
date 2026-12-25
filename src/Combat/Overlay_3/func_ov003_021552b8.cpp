@@ -11,7 +11,7 @@ struct Struct_0201099c_3;
 struct Struct_02046574_2;
 
 struct Struct_ov003_021552b8_2 {
-    void *pNoun_0_;
+    void *pActorNoun_0_;
     char unknown_4_[0xc];
     void *pTargetNoun_10_;
     char unknown_14_[0x28 - 0x14];
@@ -125,7 +125,7 @@ extern "C" ARM void UpdateAbbeyMessage_ov003_021552b8(Struct_ov003_021552b8_5 *a
         void *vocationName   = ((void*)((StringList*)((Struct_0201099c_3*)abbey->messages_e4_))->GetString((short) (vocation + 0x23)));
         Struct_ov003_021552b8 memberNoun;
         InitPartyMemberNoun_020e4bf4(&memberNoun, abbey->memberIndex_1f7_);
-        messageWindow->pNoun_0_  = &memberNoun;
+        messageWindow->pActorNoun_0_  = &memberNoun;
         messageWindow->pTargetNoun_10_ = &memberNoun;
         Struct_ov003_021552b8 vocationNoun;
         void *singularText = selectedVocationName;

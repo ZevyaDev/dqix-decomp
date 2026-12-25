@@ -28,10 +28,10 @@ struct Struct_ov015_0218b828_3
 
 struct Struct_ov015_0218c03c_2
 {
-    char unknown_0_[0x1c];
-    unsigned char unknown_1c_;
+    char pScene_0_[0x1c];
+    unsigned char modelType_1c_;
     char unknown_1d_[0x38 - 0x1d];
-    short unknown_38_;
+    short motionEntryIndex_38_;
 };
 
 struct Struct_ov015_02190e88
@@ -134,7 +134,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
                 func_ov015_0218f308(arg0->unknown_30_, var2->unknown_4_);
                 arg0->unknown_194_ = 1;
                 BuildViewerMenu_ov015_02192700(arg0, 0);
-                arg0->unknown_30_->unknown_38_ = 0;
+                arg0->unknown_30_->motionEntryIndex_38_ = 0;
                 func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
                 return;
             }
@@ -155,7 +155,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
             if (var5 != NULL && !g_keyManager.TestKeysHeld(0x200))
             {
                 arg0->unknown_30_ = var5;
-                switch (var5->unknown_1c_)
+                switch (var5->modelType_1c_)
                 {
                 case 0:
                 case 1:
@@ -171,7 +171,7 @@ extern "C" ARM void func_ov015_02190e88(Struct_ov015_02190acc* arg0)
                 default:
                     arg0->unknown_194_ = 1;
                     BuildViewerMenu_ov015_02192700(arg0, 0);
-                    arg0->unknown_30_->unknown_38_ = 0;
+                    arg0->unknown_30_->motionEntryIndex_38_ = 0;
                     func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
                     return;
                 }

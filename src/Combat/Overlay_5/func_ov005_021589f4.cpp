@@ -11,7 +11,7 @@ enum { Enum_ov005_021589f4_2400 = 0x960 };
 #include <std_library_functions.h>
 
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int func_ov005_02158b3c(void* arg0, void* arg1);
+extern "C" int BuildEquipMenuMessage_ov005_02158b3c(void* equipMenuUI, void* textBuffer);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, bool hasPageArrows, bool isSizedToText, void* margins);
 #else
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
     arg0->unknown_ee4_.unknown_b5_ = 0;
     arg0->unknown_ee4_.unknown_b6_ = 0;
     memset(arg0->unknown_e10_, 0, Enum_ov005_021589f4_2048);
-    int var3 = func_ov005_02158b3c(arg0, arg0->unknown_e10_);
+    int var3 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->unknown_e10_);
     unsigned char var4[4];
     bool var5 = false;
     __clear(var4, 4);
@@ -111,7 +111,7 @@ extern "C" ARM void func_ov005_021589f4(Struct_ov005_021589f4_2* arg0) {
     var9->unknown_b5_ = 0;
     var9->unknown_b6_ = 0;
     memset(arg0->unknown_e10_, 0, Enum_ov005_021589f4_2400);
-    int var10 = func_ov005_02158b3c(arg0, arg0->unknown_e10_);
+    int var10 = BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->unknown_e10_);
     unsigned char var11[4];
     bool var12 = false;
     __clear(var11, 4);

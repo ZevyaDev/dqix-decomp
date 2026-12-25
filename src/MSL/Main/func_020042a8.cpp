@@ -3,7 +3,7 @@
 typedef struct Struct_020026b4 {
     char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short exponent_2_;
     struct {
         unsigned char unknown_0_;
         unsigned char unknown_1_[32];
@@ -11,7 +11,7 @@ typedef struct Struct_020026b4 {
     } unknown_4_;
 } Struct_020026b4;
 
-extern "C" double func_0200a3a8(const Struct_020026b4* arg0);
+extern "C" double ConvertDecimalToDouble_0200a3a8(const Struct_020026b4* decimal);
 extern "C" double func_02001710(const char* arg0);
 
 extern int data_020eecc4[];
@@ -516,9 +516,9 @@ extern "C" ARM long double func_020042a8(int arg0, int (*arg1)(void*, int, int),
             else
                 return (var6 ? -HUGE_VAL : HUGE_VAL);
 
-        var5.unknown_2_ = (short)var8;
+        var5.exponent_2_ = (short)var8;
 
-        var10 = func_0200a3a8(&var5);
+        var10 = ConvertDecimalToDouble_0200a3a8(&var5);
 
         if (var10 != 0.0 && var10 < LDBL_MIN) {
             *arg4 = 1;

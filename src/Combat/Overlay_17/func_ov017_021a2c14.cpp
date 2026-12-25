@@ -27,7 +27,7 @@ extern "C" int GetStoryChapter_0201079c(char*);
 extern "C" int GetStoryStep_020107d0(char*);
 extern "C" int GetStorySubStep_02010804(char*);
 extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
-extern "C" NPCSpriteCache_0203d028_6* func_0203d004(void*);
+extern "C" NPCSpriteCache_0203d028_6* GetNPCSpriteCache_0203d004(void*);
 extern "C" void InitNPCSpriteCache_020401fc(NPCSpriteCache_0203d028_6*, unsigned int, SafeAllocator*);
 extern "C" void* GetNPCPlacementList_0203cffc(void*);
 extern "C" void* func_0203cff4(void*);
@@ -74,7 +74,7 @@ extern "C" ARM int LoadZoneNPCs_ov017_021a2c14(GameResources* gameResources, Zon
     BackgroundLoader::AddLockGlobal();
     sprintf(archivePath, gZoneNPCArchivePathFormat_ov017_021d76a6, mapPrefix);
     if (!LoadFileIntoMemory(archivePath, g_fileScratchSpace, &archiveSize)) {
-        InitNPCSpriteCache_020401fc(func_0203d004(npcManager), 12, allocator);
+        InitNPCSpriteCache_020401fc(GetNPCSpriteCache_0203d004(npcManager), 12, allocator);
         BackgroundLoader::RemoveLockGlobal();
         return 0;
     }

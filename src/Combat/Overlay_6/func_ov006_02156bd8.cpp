@@ -72,22 +72,22 @@ struct Struct_ov006_02154614 {
     void* unknown_1e0_;
     char unknown_1e4_[0x54];
     Object3D unknown_238_;
-    Object3D unknown_2e4_;
+    Object3D potObject_2e4_;
     Object3D unknown_390_;
-    Object3D unknown_43c_;
-    Object3D unknown_4e8_;
+    Object3D effectObject_43c_;
+    Object3D itemPositionObject_4e8_;
     char unknown_594_[0x38];
     char unknown_5cc_[0x2c8];
     Struct_ov006_02156e54 unknown_894_[4];
     SafeAllocator unknown_a84_[4];
     int loadTaskId_ad4_;
-    int unknown_ad8_;
+    int bgLoadTaskId_ad8_;
     unsigned char unknown_adc_;
     unsigned char unknown_add_;
     unsigned char itemInfoLoadStep_ade_;
-    unsigned char unknown_adf_;
+    unsigned char bgLoadStep_adf_;
     unsigned char unknown_ae0_;
-    unsigned char unknown_ae1_;
+    unsigned char animationStep_ae1_;
     unsigned short flags_ae2_;
     Struct_ov006_02154614_2 itemInfoPanel_ae4_;
     SafeAllocator* unknown_1280_;
@@ -120,45 +120,45 @@ extern "C" void func_ov023_021dcd90(Struct_ov006_02154614_2* arg0, unsigned char
 extern char gAlchemyEmblemBGPath_ov006_021601b6[];
 extern char gAlchemyPotRoomBGPath_ov006_021601cc[];
 
-// USA: func_ov006_02156bd8
-extern "C" ARM void func_ov006_02156bd8(Struct_ov006_02154614* arg0) {
-    if (!(arg0->flags_ae2_ & 1))
+// USA: LoadKrakPotMainScreenBG_ov006_02156bd8
+extern "C" ARM void LoadKrakPotMainScreenBG_ov006_02156bd8(Struct_ov006_02154614* krakPotMainScreen) {
+    if (!(krakPotMainScreen->flags_ae2_ & 1))
         return;
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (arg0->unknown_adf_ == 0) {
-        if (arg0->flags_ae2_ & 8)
-            arg0->unknown_ad8_ = var0->QueueLoadFile(gAlchemyEmblemBGPath_ov006_021601b6, 0);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (krakPotMainScreen->bgLoadStep_adf_ == 0) {
+        if (krakPotMainScreen->flags_ae2_ & 8)
+            krakPotMainScreen->bgLoadTaskId_ad8_ = backgroundLoader->QueueLoadFile(gAlchemyEmblemBGPath_ov006_021601b6, 0);
         else
-            arg0->unknown_ad8_ = var0->QueueLoadFile(gAlchemyPotRoomBGPath_ov006_021601cc, 0);
-        func_ov023_021dcd90(&arg0->itemInfoPanel_ae4_, 0);
-        arg0->unknown_adf_++;
-    } else if (arg0->unknown_adf_ == 1) {
-        if (var0->GetTaskStatus(arg0->unknown_ad8_)) {
-            void* var1;
-            void* var2;
-            unsigned int var3;
-            var0->GetLoadedFileByID(arg0->unknown_ad8_, &var2, &var3);
-            int var4 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var2));
-            Struct_ov003_021594c4 var5;
-            ((BGLayer*)((BGLayer_02020cb8*)&var5))->Reset();
-            ((BGLayer*)((unsigned char*)&var5))->ConfigureTextMode(0);
-            var5.isSubScreen_1c_0_ = 0;
-            var5.bgIndex_1c_4_ = 3;
-            ((BGLayer*)(&var5))->SetPriority(3);
-            ((BGLayer*)((BGLayer_02020cb8_5*)&var5))->SetOffset(0, 0);
-            for (int var6 = 0; var6 < var4; var6++) {
-                int var7;
-                void* var8 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var2), var6, (const char**)(&var1), (unsigned int*)(&var7));
-                if (var8 != 0) {
-                    ((BGLayer*)(&var5))->ProcessGraphicsFileMetadata((const void*)((char*)var8));
-                    ((BGLayer*)((BGLayer_02020cb8_6*)&var5))->StageGraphicsFileBuffer((const void*)((char*)var8));
+            krakPotMainScreen->bgLoadTaskId_ad8_ = backgroundLoader->QueueLoadFile(gAlchemyPotRoomBGPath_ov006_021601cc, 0);
+        func_ov023_021dcd90(&krakPotMainScreen->itemInfoPanel_ae4_, 0);
+        krakPotMainScreen->bgLoadStep_adf_++;
+    } else if (krakPotMainScreen->bgLoadStep_adf_ == 1) {
+        if (backgroundLoader->GetTaskStatus(krakPotMainScreen->bgLoadTaskId_ad8_)) {
+            void* filename;
+            void* pac;
+            unsigned int fileSize;
+            backgroundLoader->GetLoadedFileByID(krakPotMainScreen->bgLoadTaskId_ad8_, &pac, &fileSize);
+            int fileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
+            Struct_ov003_021594c4 bgLayer;
+            ((BGLayer*)((BGLayer_02020cb8*)&bgLayer))->Reset();
+            ((BGLayer*)((unsigned char*)&bgLayer))->ConfigureTextMode(0);
+            bgLayer.isSubScreen_1c_0_ = 0;
+            bgLayer.bgIndex_1c_4_ = 3;
+            ((BGLayer*)(&bgLayer))->SetPriority(3);
+            ((BGLayer*)((BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
+            for (int i = 0; i < fileCount; i++) {
+                int memberSize;
+                void* fileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&filename), (unsigned int*)(&memberSize));
+                if (fileData != 0) {
+                    ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char*)fileData));
+                    ((BGLayer*)((BGLayer_02020cb8_6*)&bgLayer))->StageGraphicsFileBuffer((const void*)((char*)fileData));
                 }
             }
-            var0->RemoveTask(arg0->unknown_ad8_);
-            arg0->unknown_ad8_ = -1;
-            arg0->unknown_adf_ = 0;
-            arg0->flags_ae2_ &= ~1;
-            arg0->flags_ae2_ &= ~4;
+            backgroundLoader->RemoveTask(krakPotMainScreen->bgLoadTaskId_ad8_);
+            krakPotMainScreen->bgLoadTaskId_ad8_ = -1;
+            krakPotMainScreen->bgLoadStep_adf_ = 0;
+            krakPotMainScreen->flags_ae2_ &= ~1;
+            krakPotMainScreen->flags_ae2_ &= ~4;
         }
     }
 }

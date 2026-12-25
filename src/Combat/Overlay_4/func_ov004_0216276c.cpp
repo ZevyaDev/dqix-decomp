@@ -26,20 +26,20 @@ public:
     virtual void inline_ov004_0216276c_15(); virtual void inline_ov004_0216276c_16(int); virtual void inline_ov004_0216276c_17();
     virtual void inline_ov004_0216276c_18(int);
     char unknown_4_[8];
-    unsigned char unknown_c_;
+    unsigned char flags_c_;
     char unknown_d_[0x2b];
-    short unknown_38_;
+    short stringId_38_;
 };
 struct Struct_ov004_0216276c {
     char unknown_0_[0x16c];
-    unsigned short unknown_16c_[13];
-    unsigned char unknown_186_[13];
+    unsigned short levels_16c_[13];
+    unsigned char revocationCounts_186_[13];
 };
 struct Struct_ov004_021707e8_6 {
 #if defined(jpn)
-    char unknown_0_[6]; unsigned char unknown1_7_; char unknown_7_[0x15];
+    char unknown_0_[6]; unsigned char categoryEntryId_7_; char unknown_7_[0x15];
 #else
-    char unknown1_0_[7]; unsigned char unknown1_7_; char unknown_8_[0x14];
+    char unknown1_0_[7]; unsigned char categoryEntryId_7_; char unknown_8_[0x14];
 #endif
     int memberIndex_1c_;
 };
@@ -61,87 +61,87 @@ extern "C" void func_ov004_0215e49c(void*, int, int);
 extern "C" int func_ov004_0215e4e8(void*, short);
 extern "C" Struct_ov004_0216276c_2* FindMenuObject_ov004_0215e47c(void*, int);
 
-// USA: func_ov004_0216276c
-extern "C" ARM int func_ov004_0216276c(void* arg0) {
-    data_ov004_021707e8.unknown1_7_ = 0x68;
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), data_ov004_021707e8.memberIndex_1c_);
-    if (!var0) return 0;
-    Struct_ov004_0216276c* var1 = func_02053c6c(((unsigned char*)(var0)));
-    if (!var1) return 0;
-    void* var2 = GetMenuObjectList_ov011_021849c8(arg0);
+// USA: ShowVocationLevels_ov004_0216276c
+extern "C" ARM int ShowVocationLevels_ov004_0216276c(void* menu) {
+    data_ov004_021707e8.categoryEntryId_7_ = 0x68;
+    GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), data_ov004_021707e8.memberIndex_1c_);
+    if (!member) return 0;
+    Struct_ov004_0216276c* memberData = func_02053c6c(((unsigned char*)(member)));
+    if (!memberData) return 0;
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
 #if !defined(jpn)
-    func_ov004_0215e574(arg0, 12, 255, 0, 0);
+    func_ov004_0215e574(menu, 12, 255, 0, 0);
 #endif
-    unsigned char var3 = 0;
-    while (var3 < 12) {
-        Struct_ov004_0216276c_2* var4 = FindMenuObjectById_ov023_021f6880(var2, var3 + 0x51);
-        if (!var4) { ++var3; continue; }
-        var4->unknown_c_ |= 8;
-        var4 = FindMenuObjectById_ov023_021f6880(var2, var3 + 13);
-        if (!var4) { ++var3; continue; }
-        var4->unknown_c_ |= 8;
-        var4 = FindMenuObjectById_ov023_021f6880(var2, var3 + 25);
-        if (!var4) { ++var3; continue; }
-        var4->unknown_c_ |= 8;
-        var4 = FindMenuObjectById_ov023_021f6880(var2, var3 + 38);
-        if (!var4) { ++var3; continue; }
-        var4->unknown_c_ |= 8;
-        ++var3;
+    unsigned char hiddenRow = 0;
+    while (hiddenRow < 12) {
+        Struct_ov004_0216276c_2* hiddenObject = FindMenuObjectById_ov023_021f6880(objectList, hiddenRow + 0x51);
+        if (!hiddenObject) { ++hiddenRow; continue; }
+        hiddenObject->flags_c_ |= 8;
+        hiddenObject = FindMenuObjectById_ov023_021f6880(objectList, hiddenRow + 13);
+        if (!hiddenObject) { ++hiddenRow; continue; }
+        hiddenObject->flags_c_ |= 8;
+        hiddenObject = FindMenuObjectById_ov023_021f6880(objectList, hiddenRow + 25);
+        if (!hiddenObject) { ++hiddenRow; continue; }
+        hiddenObject->flags_c_ |= 8;
+        hiddenObject = FindMenuObjectById_ov023_021f6880(objectList, hiddenRow + 38);
+        if (!hiddenObject) { ++hiddenRow; continue; }
+        hiddenObject->flags_c_ |= 8;
+        ++hiddenRow;
     }
-    unsigned char var5 = 0;
+    unsigned char shownRow = 0;
 #if defined(jpn)
-    int* var6 = data_ov004_021705c4;
-    unsigned char* var7 = data_ov004_021710d5;
+    int* vocations = data_ov004_021705c4;
+    unsigned char* unlockedVocationFlags = data_ov004_021710d5;
 #else
-    int* var6 = data_ov004_0216fe5c;
-    unsigned char* var7 = data_ov004_02170845;
+    int* vocations = data_ov004_0216fe5c;
+    unsigned char* unlockedVocationFlags = data_ov004_02170845;
 #endif
-    for (int var8 = 0; var8 < 12; ++var8) {
-        int var9 = var8 + 1;
-        if (!func_ov004_0215eb20(var0, var6[var9]) || !var7[var9]) continue;
-        Struct_ov004_0216276c_2* var10 = FindMenuObjectById_ov023_021f6880(var2, var5 + 13);
-        if (!var10) continue;
-        var10->unknown_c_ &= ~8;
-        var10 = FindMenuObjectById_ov023_021f6880(var2, var5 + 25);
-        if (!var10) continue;
-        var10->unknown_c_ &= ~8;
+    for (int i = 0; i < 12; ++i) {
+        int vocationOrderIndex = i + 1;
+        if (!func_ov004_0215eb20(member, vocations[vocationOrderIndex]) || !unlockedVocationFlags[vocationOrderIndex]) continue;
+        Struct_ov004_0216276c_2* rowObject = FindMenuObjectById_ov023_021f6880(objectList, shownRow + 13);
+        if (!rowObject) continue;
+        rowObject->flags_c_ &= ~8;
+        rowObject = FindMenuObjectById_ov023_021f6880(objectList, shownRow + 25);
+        if (!rowObject) continue;
+        rowObject->flags_c_ &= ~8;
         if (func_ov004_0215e460())
-            func_ov004_0215e49c(arg0, var5 + 13, 4);
+            func_ov004_0215e49c(menu, shownRow + 13, 4);
         else
-            func_ov004_0215e49c(arg0, var5 + 13, var6[var9] + 4);
-        func_ov004_0215e49c(arg0, var5 + 25, 0x1f1);
-        var10 = FindMenuObjectById_ov023_021f6880(var2, var5 + 0x51);
-        if (!var10) continue;
-        int var11 = var6[var8 + 1];
-        var10->inline_ov004_0216276c_18(var1->unknown_16c_[var11]);
-        var10->unknown_c_ &= ~8;
-        unsigned char var12 = var1->unknown_186_[var11];
-        if (var12 != 0) {
-            var10 = FindMenuObjectById_ov023_021f6880(var2, var5 + 38);
-            if (!var10) continue;
-            var10->unknown_c_ &= ~8;
-            int var13 = 13;
-            var13 += var5;
-            int var14 = func_ov004_0215e4e8(arg0, static_cast<short>(var13));
-            var10 = FindMenuObject_ov004_0215e47c(arg0, var13);
-            if (var10) {
-                Vector3i var15;
-                const Vector3i& var16 = var10->inline_ov004_0216276c_27();
-                var15 = var16;
-                var15.x += (var14 + 2) << 12;
+            func_ov004_0215e49c(menu, shownRow + 13, vocations[vocationOrderIndex] + 4);
+        func_ov004_0215e49c(menu, shownRow + 25, 0x1f1);
+        rowObject = FindMenuObjectById_ov023_021f6880(objectList, shownRow + 0x51);
+        if (!rowObject) continue;
+        int vocation = vocations[i + 1];
+        rowObject->inline_ov004_0216276c_18(memberData->levels_16c_[vocation]);
+        rowObject->flags_c_ &= ~8;
+        unsigned char revocationCount = memberData->revocationCounts_186_[vocation];
+        if (revocationCount != 0) {
+            rowObject = FindMenuObjectById_ov023_021f6880(objectList, shownRow + 38);
+            if (!rowObject) continue;
+            rowObject->flags_c_ &= ~8;
+            int nameObjectId = 13;
+            nameObjectId += shownRow;
+            int nameWidth = func_ov004_0215e4e8(menu, static_cast<short>(nameObjectId));
+            rowObject = FindMenuObject_ov004_0215e47c(menu, nameObjectId);
+            if (rowObject) {
+                Vector3i revocationPosition;
+                const Vector3i& namePosition = rowObject->inline_ov004_0216276c_27();
+                revocationPosition = namePosition;
+                revocationPosition.x += (nameWidth + 2) << 12;
 #if defined(jpn)
-                var15.y += 0x2000;
+                revocationPosition.y += 0x2000;
 #endif
-                var10 = FindMenuObject_ov004_0215e47c(arg0, var5 + 38);
-                if (var10) {
-                    var10->inline_ov004_0216276c_26(var15);
-                    var10->unknown_38_ = var12 + 0x1d3;
-                    if (var12 == 10) var10->inline_ov004_0216276c_16(13);
-                    else var10->inline_ov004_0216276c_16(5);
+                rowObject = FindMenuObject_ov004_0215e47c(menu, shownRow + 38);
+                if (rowObject) {
+                    rowObject->inline_ov004_0216276c_26(revocationPosition);
+                    rowObject->stringId_38_ = revocationCount + 0x1d3;
+                    if (revocationCount == 10) rowObject->inline_ov004_0216276c_16(13);
+                    else rowObject->inline_ov004_0216276c_16(5);
                 }
             }
         }
-        ++var5;
+        ++shownRow;
     }
     return 0;
 }

@@ -4,7 +4,7 @@ struct Struct_0208fa8c { unsigned short zoneId_0_; unsigned short previousZoneId
 struct Struct_02017a94;
 struct Struct_02097ec8_2 {
     char unknown_0_[0x1b3c];
-    int unknown_1b3c_;
+    int questersRestLevel_1b3c_;
 };
 
 extern "C" Struct_0208fa8c* GetZone3D_02012fe4();
@@ -18,7 +18,7 @@ extern "C" ARM int func_02098080(Struct_02097ec8_2* arg0) {
     Struct_0208fa8c* var0 = GetZone3D_02012fe4();
     int var1 = var0->zoneId_0_;
     int var2, var3;
-    var3 = arg0->unknown_1b3c_;
+    var3 = arg0->questersRestLevel_1b3c_;
     var2 = _s32_div_f(var0->zoneId_0_, 100) - 500;
 
     if (!IsQuestersRestZone_020981e4((int)arg0, var1)) return 0;

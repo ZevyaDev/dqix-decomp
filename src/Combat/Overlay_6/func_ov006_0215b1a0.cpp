@@ -21,7 +21,7 @@ struct Struct_ov000_0217ab8c {
 };
 
 struct Struct_ov006_0215b1a0 {
-    Struct_ov006_021537d0* unknown_0_;
+    Struct_ov006_021537d0* pFirstRecipe_0_;
     int unknown_4_[2];
 };
 
@@ -110,7 +110,7 @@ struct KrakPotMenu_ov006_02157a60 {
     int unknown_3b8_[0x70 / 4];
     int spriteLoadTaskId_428_;
     signed char blinkTimer_42c_;
-    unsigned char unknown_42d_;
+    unsigned char waitCount_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
@@ -135,132 +135,132 @@ extern "C" void func_ov006_02158c28(Struct_ov006_02158c28* arg0);
 
 extern "C" char gSoundEffectManager_02108760[];
 
-// USA: func_ov006_0215b1a0
-extern "C" ARM void func_ov006_0215b1a0(KrakPotMenu_ov006_02157a60* arg0) {
-    if (arg0->step_390_ == 0)
+// USA: UpdateKrakPotBrowsingCategoryChoice_ov006_0215b1a0
+extern "C" ARM void UpdateKrakPotBrowsingCategoryChoice_ov006_0215b1a0(KrakPotMenu_ov006_02157a60* menu) {
+    if (menu->step_390_ == 0)
     {
-        arg0->bgSpriteIndex_397_ = 2;
-        OpenAlchenomiconTitle_ov006_0215fa1c(arg0, 1);
-        arg0->activeWindowId_36e_ = 8;
-        if (arg0->unknown_366_ < 0)
-            arg0->unknown_366_ = 0x24;
-        arg0->unknown_14_->cursorTextId_36_ = arg0->unknown_366_;
-        OpenMenuLayoutWindow_020813ec(arg0->unknown_14_, arg0->activeWindowId_36e_);
-        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);
-        arg0->pCursorTextId_44_ = 0;
-        arg0->step_390_++;
+        menu->bgSpriteIndex_397_ = 2;
+        OpenAlchenomiconTitle_ov006_0215fa1c(menu, 1);
+        menu->activeWindowId_36e_ = 8;
+        if (menu->unknown_366_ < 0)
+            menu->unknown_366_ = 0x24;
+        menu->unknown_14_->cursorTextId_36_ = menu->unknown_366_;
+        OpenMenuLayoutWindow_020813ec(menu->unknown_14_, menu->activeWindowId_36e_);
+        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)menu->unknown_9c_);
+        menu->pCursorTextId_44_ = 0;
+        menu->step_390_++;
     }
-    else if (arg0->step_390_ == 1)
+    else if (menu->step_390_ == 1)
     {
-        arg0->pCursorTextId_44_ = &arg0->unknown_366_;
-        if (IsKrakPotConfirmPressed_ov006_02158a28(arg0))
+        menu->pCursorTextId_44_ = &menu->unknown_366_;
+        if (IsKrakPotConfirmPressed_ov006_02158a28(menu))
         {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);
-            int var0 = 0;
-            arg0->pCursorTextId_44_ = 0;
-            arg0->subcategoryTextId_368_ = -1;
-            arg0->recipeTextId_36a_ = -1;
-            arg0->categoryFilter_384_ = -1;
-            arg0->subcategoryFilter_385_ = -1;
-            switch (arg0->unknown_366_)
+            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)menu->unknown_9c_);
+            int isRecipeListNext = 0;
+            menu->pCursorTextId_44_ = 0;
+            menu->subcategoryTextId_368_ = -1;
+            menu->recipeTextId_36a_ = -1;
+            menu->categoryFilter_384_ = -1;
+            menu->subcategoryFilter_385_ = -1;
+            switch (menu->unknown_366_)
             {
             case 0x24:
-                var0 = 1;
+                isRecipeListNext = 1;
                 break;
             case 0x25:
-                arg0->categoryFilter_384_ = 0;
-                arg0->step_390_++;
+                menu->categoryFilter_384_ = 0;
+                menu->step_390_++;
                 break;
             case 0x26:
-                arg0->step_390_++;
+                menu->step_390_++;
                 break;
             case 0x27:
-                arg0->categoryFilter_384_ = 7;
-                var0 = 1;
+                menu->categoryFilter_384_ = 7;
+                isRecipeListNext = 1;
                 break;
             case 0x28:
-                arg0->categoryFilter_384_ = 8;
-                var0 = 1;
+                menu->categoryFilter_384_ = 8;
+                isRecipeListNext = 1;
                 break;
             }
-            if (var0)
+            if (isRecipeListNext)
             {
-                arg0->state_38f_ = 3;
-                arg0->step_390_ = 0;
-                func_ov006_0215729c(arg0->unknown_100_);
-                arg0->unknown_394_ |= 0x80;
+                menu->state_38f_ = 3;
+                menu->step_390_ = 0;
+                func_ov006_0215729c(menu->unknown_100_);
+                menu->unknown_394_ |= 0x80;
             }
-            short var1 = 0;
-            func_02071ffc((Struct_02071ffc_4*)&arg0->unknown_14c_, arg0->categoryFilter_384_, arg0->subcategoryFilter_385_, arg0->sortOrder_386_, 0x10, &var1);
-            Struct_ov006_021537d0* var2 = arg0->unknown_14c_.unknown_0_;
-            arg0->pFirstRecipe_2c_ = var2;
-            arg0->pPageFirstRecipe_30_ = var2;
-            func_ov006_02158cac(arg0);
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, 8);
+            short recipeCount = 0;
+            func_02071ffc((Struct_02071ffc_4*)&menu->unknown_14c_, menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &recipeCount);
+            Struct_ov006_021537d0* firstRecipe = menu->unknown_14c_.pFirstRecipe_0_;
+            menu->pFirstRecipe_2c_ = firstRecipe;
+            menu->pPageFirstRecipe_30_ = firstRecipe;
+            func_ov006_02158cac(menu);
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, 8);
             return;
         }
-        if (IsKrakPotCancelPressed_ov006_02158b78(arg0) || g_keyManager.TestKeysPressed(0x800))
+        if (IsKrakPotCancelPressed_ov006_02158b78(menu) || g_keyManager.TestKeysPressed(0x800))
         {
-            *arg0->pCursorTextId_44_ = -1;
-            arg0->pCursorTextId_44_ = 0;
-            arg0->state_38f_ = 0xc;
-            arg0->step_390_ = 0;
+            *menu->pCursorTextId_44_ = -1;
+            menu->pCursorTextId_44_ = 0;
+            menu->state_38f_ = 0xc;
+            menu->step_390_ = 0;
         }
     }
-    else if (arg0->step_390_ == 2)
+    else if (menu->step_390_ == 2)
     {
-        arg0->bgSpriteIndex_397_ = 2;
-        OpenAlchenomiconTitle_ov006_0215fa1c(arg0, 0);
-        short var3 = arg0->unknown_366_;
-        if (var3 == 0x25)
+        menu->bgSpriteIndex_397_ = 2;
+        OpenAlchenomiconTitle_ov006_0215fa1c(menu, 0);
+        short recipeCategoryTextId = menu->unknown_366_;
+        if (recipeCategoryTextId == 0x25)
         {
-            arg0->activeWindowId_36e_ = 0xc;
-            if (arg0->subcategoryTextId_368_ < 0)
-                arg0->subcategoryTextId_368_ = 0x48;
+            menu->activeWindowId_36e_ = 0xc;
+            if (menu->subcategoryTextId_368_ < 0)
+                menu->subcategoryTextId_368_ = 0x48;
         }
-        else if (var3 == 0x26)
+        else if (recipeCategoryTextId == 0x26)
         {
-            arg0->activeWindowId_36e_ = 0xb;
-            if (arg0->subcategoryTextId_368_ < 0)
-                arg0->subcategoryTextId_368_ = 0x40;
+            menu->activeWindowId_36e_ = 0xb;
+            if (menu->subcategoryTextId_368_ < 0)
+                menu->subcategoryTextId_368_ = 0x40;
         }
-        arg0->unknown_14_->cursorTextId_36_ = arg0->subcategoryTextId_368_;
-        OpenMenuLayoutWindow_020813ec(arg0->unknown_14_, arg0->activeWindowId_36e_);
-        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->unknown_9c_);
-        arg0->pCursorTextId_44_ = 0;
-        arg0->step_390_++;
+        menu->unknown_14_->cursorTextId_36_ = menu->subcategoryTextId_368_;
+        OpenMenuLayoutWindow_020813ec(menu->unknown_14_, menu->activeWindowId_36e_);
+        ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)menu->unknown_9c_);
+        menu->pCursorTextId_44_ = 0;
+        menu->step_390_++;
     }
-    else if (arg0->step_390_ == 3)
+    else if (menu->step_390_ == 3)
     {
-        arg0->pCursorTextId_44_ = &arg0->subcategoryTextId_368_;
-        if (IsKrakPotConfirmPressed_ov006_02158a28(arg0))
+        menu->pCursorTextId_44_ = &menu->subcategoryTextId_368_;
+        if (IsKrakPotConfirmPressed_ov006_02158a28(menu))
         {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            arg0->state_38f_ = 3;
-            arg0->step_390_ = 0;
-            arg0->pCursorTextId_44_ = 0;
-            arg0->recipeTextId_36a_ = -1;
-            func_ov006_0215745c(arg0->subcategoryTextId_368_, &arg0->categoryFilter_384_, &arg0->subcategoryFilter_385_);
-            short var4 = 0;
-            func_02071ffc((Struct_02071ffc_4*)&arg0->unknown_14c_, arg0->categoryFilter_384_, arg0->subcategoryFilter_385_, arg0->sortOrder_386_, 0x10, &var4);
-            Struct_ov006_021537d0* var5 = arg0->unknown_14c_.unknown_0_;
-            arg0->pFirstRecipe_2c_ = var5;
-            arg0->pPageFirstRecipe_30_ = var5;
-            func_ov006_02158cac(arg0);
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, arg0->activeWindowId_36e_);
-            arg0->state_38f_ = 3;
-            arg0->step_390_ = 0;
-            func_ov006_0215729c(arg0->unknown_100_);
-            arg0->unknown_394_ |= 0x80;
+            menu->state_38f_ = 3;
+            menu->step_390_ = 0;
+            menu->pCursorTextId_44_ = 0;
+            menu->recipeTextId_36a_ = -1;
+            func_ov006_0215745c(menu->subcategoryTextId_368_, &menu->categoryFilter_384_, &menu->subcategoryFilter_385_);
+            short subcategoryRecipeCount = 0;
+            func_02071ffc((Struct_02071ffc_4*)&menu->unknown_14c_, menu->categoryFilter_384_, menu->subcategoryFilter_385_, menu->sortOrder_386_, 0x10, &subcategoryRecipeCount);
+            Struct_ov006_021537d0* subcategoryFirstRecipe = menu->unknown_14c_.pFirstRecipe_0_;
+            menu->pFirstRecipe_2c_ = subcategoryFirstRecipe;
+            menu->pPageFirstRecipe_30_ = subcategoryFirstRecipe;
+            func_ov006_02158cac(menu);
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, menu->activeWindowId_36e_);
+            menu->state_38f_ = 3;
+            menu->step_390_ = 0;
+            func_ov006_0215729c(menu->unknown_100_);
+            menu->unknown_394_ |= 0x80;
             return;
         }
-        if (IsKrakPotCancelPressed_ov006_02158b78(arg0))
+        if (IsKrakPotCancelPressed_ov006_02158b78(menu))
         {
-            arg0->subcategoryTextId_368_ = -1;
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->unknown_14_, arg0->activeWindowId_36e_);
-            arg0->step_390_ = 0;
+            menu->subcategoryTextId_368_ = -1;
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)menu->unknown_14_, menu->activeWindowId_36e_);
+            menu->step_390_ = 0;
         }
-        func_ov006_02158c28((Struct_ov006_02158c28*)arg0);
+        func_ov006_02158c28((Struct_ov006_02158c28*)menu);
     }
 }

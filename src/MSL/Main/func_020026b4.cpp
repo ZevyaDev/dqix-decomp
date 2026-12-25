@@ -50,7 +50,7 @@ typedef struct {
 typedef struct Struct_020026b4 {
     char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short exponent_2_;
     struct {
         unsigned char unknown_0_;
         unsigned char unknown_1_[32];
@@ -267,7 +267,7 @@ extern "C" ARM void func_02002b90(Struct_020026b4* arg0, int arg1) {
 
     if (arg1 < 0) {
     return_zero:
-        arg0->unknown_2_        = 0;
+        arg0->exponent_2_        = 0;
         arg0->unknown_4_.unknown_0_ = 1;
         *arg0->unknown_4_.unknown_1_  = '0';
         return;
@@ -302,7 +302,7 @@ extern "C" ARM void func_02002b90(Struct_020026b4* arg0, int arg1) {
     }
 
     if (var2 != 0) {
-        arg0->unknown_2_ += 1;
+        arg0->exponent_2_ += 1;
         arg0->unknown_4_.unknown_0_ = 1;
         *arg0->unknown_4_.unknown_1_  = '1';
         return;
@@ -336,12 +336,12 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
 
     while (var0.unknown_4_.unknown_0_ > 1 && *--var2 == '0') {
         --var0.unknown_4_.unknown_0_;
-        ++var0.unknown_2_;
+        ++var0.exponent_2_;
     }
 
     switch (*var0.unknown_4_.unknown_1_) {
         case '0':
-            var0.unknown_2_ = 0;
+            var0.exponent_2_ = 0;
             break;
         case 'I':
             if (arg0 < 0) {
@@ -383,7 +383,7 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
             return var2;
     }
 
-    var0.unknown_2_ += var0.unknown_4_.unknown_0_ - 1;
+    var0.exponent_2_ += var0.unknown_4_.unknown_0_ - 1;
     var2    = arg1;
     *--var2 = 0;
 
@@ -395,7 +395,7 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
                 func_02002b90(&var0, arg2.unknown_c_);
             }
 
-            if (var0.unknown_2_ < -4 || var0.unknown_2_ >= arg2.unknown_c_) {
+            if (var0.exponent_2_ < -4 || var0.exponent_2_ >= arg2.unknown_c_) {
                 if (arg2.unknown_3_) {
                     --arg2.unknown_c_;
                 } else {
@@ -412,9 +412,9 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
             }
 
             if (arg2.unknown_3_) {
-                arg2.unknown_c_ -= var0.unknown_2_ + 1;
+                arg2.unknown_c_ -= var0.exponent_2_ + 1;
             } else {
-                if ((arg2.unknown_c_ = var0.unknown_4_.unknown_0_ - (var0.unknown_2_ + 1)) < 0) {
+                if ((arg2.unknown_c_ = var0.unknown_4_.unknown_0_ - (var0.exponent_2_ + 1)) < 0) {
                     arg2.unknown_c_ = 0;
                 }
             }
@@ -429,7 +429,7 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
                 func_02002b90(&var0, arg2.unknown_c_ + 1);
             }
 
-            var4    = var0.unknown_2_;
+            var4    = var0.exponent_2_;
             var6 = '+';
 
             if (var4 < 0) {
@@ -479,19 +479,19 @@ extern "C" ARM char* func_02002cb4(long double arg0, char* arg1, Struct_02001bdc
         case 'F':
         f_format:
 
-            if ((var8 = -var0.unknown_2_ + var0.unknown_4_.unknown_0_ - 1) < 0) {
+            if ((var8 = -var0.exponent_2_ + var0.unknown_4_.unknown_0_ - 1) < 0) {
                 var8 = 0;
             }
 
             if (var8 > arg2.unknown_c_) {
                 func_02002b90(&var0, var0.unknown_4_.unknown_0_ - (var8 - arg2.unknown_c_));
 
-                if ((var8 = -var0.unknown_2_ + var0.unknown_4_.unknown_0_ - 1) < 0) {
+                if ((var8 = -var0.exponent_2_ + var0.unknown_4_.unknown_0_ - 1) < 0) {
                     var8 = 0;
                 }
             }
 
-            if ((var7 = var0.unknown_2_ + 1) < 0) {
+            if ((var7 = var0.exponent_2_ + 1) < 0) {
                 var7 = 0;
             }
 

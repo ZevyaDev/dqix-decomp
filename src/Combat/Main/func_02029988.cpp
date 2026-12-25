@@ -68,7 +68,7 @@ struct Struct_02029988;
 extern "C" void func_02029634(Struct_02029988_2* arg0, int arg1);
 extern "C" Struct_02029988_3* GetTextMenuEntry_0202a9ac(Struct_02029634*, int);
 extern "C" void func_0202a91c(Struct_02029634_3*);
-extern "C" void func_0202a8cc(char*, int);
+extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" void func_0202ad98(int arg0, int arg1, int arg2, const char* arg3, ...);
 extern "C" void func_020290e8(int arg0, int arg1, const char* arg2, ...);
 extern "C" void func_0202a678(Struct_02029988*, int);
@@ -179,7 +179,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                                 return;
                             }
                             if (selectedEntry->entryType_0_ != 1) return;
-                            func_0202a8cc((char*)selectedEntry, 1);
+                            OpenTextMenu_0202a8cc((char*)selectedEntry, 1);
                             menu->state_6c_ = 4;
                             return;
                         }
@@ -369,7 +369,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
         if (selectedEntry != NULL && selectedEntry->entryType_0_ == 1) {
             UpdateTextMenu_02029988(selectedEntry, ticks);
             if (selectedEntry->state_6c_ == 1 ? 1 : 0) {
-                func_0202a8cc((char*)menu, 0);
+                OpenTextMenu_0202a8cc((char*)menu, 0);
             }
         }
     }

@@ -33,7 +33,7 @@ extern "C" int func_02094b5c(void* arg0, int arg1);
 extern "C" unsigned char GetOwnPartyLeaderObjectIndex_020100b0(GameState* gameState);
 extern "C" void func_020a8ac8(unsigned char* arg0, int arg1);
 extern "C" void func_020a8c4c(void* arg0, unsigned char arg1);
-extern "C" void func_020a8b0c(void* arg0, int arg1);
+extern "C" void LiftPartyMember_020a8b0c(void* lift, int partyMemberIndex);
 extern "C" void func_020a8d08(void* arg0, int arg1);
 extern "C" void func_020a87d0(void* arg0);
 struct Struct_020a84e0 {
@@ -88,7 +88,7 @@ extern "C" ARM void func_020a84e0() {
                 }
                 switch (var9[0]) {
                 case 2:
-                    func_020a8b0c(var9, var6->obj3D_.unknown_4_ & 0xff);
+                    LiftPartyMember_020a8b0c(var9, var6->obj3D_.unknown_4_ & 0xff);
                     break;
                 case 3:
                     func_020a8d08(var9, var6->obj3D_.unknown_4_ & 0xff);

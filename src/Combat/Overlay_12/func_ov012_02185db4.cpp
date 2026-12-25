@@ -21,8 +21,8 @@ inline int inline_ov012_02185db4(char arg0) {
     return (arg0 & 0x80) ? 2 : 1;
 }
 
-// JPN: func_ov012_02185db4
-extern "C" ARM int func_ov012_02185db4(Struct_ov012_02185db4* arg0, const char* arg1) {
+// JPN: HasBannedWord_ov012_02184d80
+extern "C" ARM int HasBannedWord_ov012_02184d80(Struct_ov012_02185db4* arg0, const char* arg1) {
     int var19;
     int var0 = strlen(arg1);
     while (*arg1 != 0 || var0 > 2) {

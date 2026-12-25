@@ -89,7 +89,7 @@ struct Struct_0202a944_2;
 struct Struct_0202a944;
 extern "C" void func_0202a944(Struct_0202a944_2*, Struct_0202a944*);
 extern "C" void func_0202a6c4(Struct_ov016_0218b5c4_8* arg0);
-extern "C" void func_0202a8cc(char*, int);
+extern "C" void OpenTextMenu_0202a8cc(char*, int);
 extern "C" void WaitForVBlank_020c9820();
 extern "C" void TurnOnMainDisplay_020c38d4();
 extern "C" int GetRequestedMovie_020115a8(GameState_02000c9c_12* gameState);
@@ -205,7 +205,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
     allocator->movieMenu_14_.isTouchEnabled_72_ = 1;
     allocator->movieMenu_14_.isPagingEnabled_70_ = 1;
     allocator->movieMenu_14_.pageStep_4c_ = 8;
-    func_0202a8cc((char*)&allocator->movieMenu_14_, 1);
+    OpenTextMenu_0202a8cc((char*)&allocator->movieMenu_14_, 1);
     WaitForVBlank_020c9820();
     TurnOnMainDisplay_020c38d4();
     DISPCNTSUB |= 0x10000;

@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_02053ec8
-extern "C" ARM void func_02053ec8(void* arg0, int arg1) {
+// USA: SetPartyMemberFieldAbsence_02053ec8
+extern "C" ARM void SetPartyMemberFieldAbsence_02053ec8(void* member, int fieldAbsence) {
 #if defined(jpn)
-    *(int*)((char*)arg0 + 0x14c) = arg1;
+    *(int*)((char*)member + 0x14c) = fieldAbsence;
 #else
-    *(int*)((char*)arg0 + 0x158) = arg1;
+    *(int*)((char*)member + 0x158) = fieldAbsence;
 #endif
 }

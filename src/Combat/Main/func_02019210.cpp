@@ -73,7 +73,7 @@ extern "C" ARM Vector3fix func_02019210(Zone3D* arg0, const Vector3fix* arg1,
                 Vector3fix_Subtract(&var3, &var8.unknown_908_, &var15);
                 Vector3fix var16;
                 if (func_020319d8(var9, var10, &var14, &var15, &var16) >= 0) {
-                    if (func_020315b8(var9, var10, &var16, arg3, &var16, 0) >= 0) {
+                    if (PushSphereOutOfWalls_020315b8(var9, var10, &var16, arg3, &var16, 0) >= 0) {
                         Vector3fix_Add(&var16, &var8.unknown_908_, &var3);
                         var0 = var3;
                     }

@@ -26,7 +26,7 @@ struct Struct_ov017_021b38c8_5 {
     Struct_ov017_021b38c8_4* unknown_154_;
     Struct_ov017_021b38c8_4* inline_ov017_021b38c8_2() { return unknown_154_; }
 };
-struct Struct_ov017_021b38c8_6 { char unknown_0_[8]; short armsItemId_8_; char unknown_a_[0x18-0xa]; short widthScale_18_, heightScale_1a_; };
+struct Struct_ov017_021b38c8_6 { char unknown_0_[8]; short armItemId_8_; char unknown_a_[0x18-0xa]; short widthScale_18_, heightScale_1a_; };
 struct Struct_ov017_021b38c8 {
     char unknown_0_[8]; short memberIndex_8_; char unknown_a_;
     unsigned char loadFlags_b_;
@@ -89,7 +89,7 @@ extern "C" ARM int QueuePartyMemberModelFiles_ov017_021b38c8(Struct_ov017_021b38
         part = gameState->GetGameObjectByIndex(partObjectIndices[0]);
         if (part) part->obj3D_.unknown_2_ = -1;
     }
-    if (partModelIds[0] != partyMemberBase->obj3D_.unknown_2_ && appearance->armsItemId_8_ < 0) {
+    if (partModelIds[0] != partyMemberBase->obj3D_.unknown_2_ && appearance->armItemId_8_ < 0) {
         part = gameState->GetGameObjectByIndex(partObjectIndices[5]);
         if (part) part->obj3D_.unknown_2_ = -1;
     }

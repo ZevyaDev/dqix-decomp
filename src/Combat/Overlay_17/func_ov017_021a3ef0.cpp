@@ -31,7 +31,7 @@ extern "C" void func_ov003_0217e5b0(Struct_ov003_0217e5b0* arg0);
 extern "C" void func_ov003_0217ef0c(Struct_ov003_0217ef0c* arg0);
 extern "C" void func_ov003_0217f260(Struct_ov003_0217f260* arg0);
 extern "C" void func_020e3ec0(Struct_020e3ec0* arg0);
-extern "C" void func_020d8484(Struct_020d80b0_3* arg0);
+extern "C" void EndTreasureMapTask_020d8484(Struct_020d80b0_3* task);
 extern "C" void func_ov017_021bb8d8(void* arg0);
 extern "C" void func_020dae98(Struct_020dae98* arg0);
 extern "C" void func_020d9db8(unsigned char* arg0);
@@ -160,7 +160,7 @@ extern "C" ARM void EndQueuedTasks_ov017_021a3ef0(Struct_ov017_021a3ef0_14* queu
 		case 64: func_ov017_021a7c1c((unsigned char*)node); break;
 		case 65: func_ov017_021a85bc((Struct_ov017_021a3ef0*)node); break;
 		case 66: func_ov017_021c235c((char*)node); break;
-		case 67: func_020d8484((Struct_020d80b0_3*)node); break;
+		case 67: EndTreasureMapTask_020d8484((Struct_020d80b0_3*)node); break;
 		case 68: func_ov017_021c2710((unsigned char*)node); break;
 		case 69: func_ov017_021c2b1c((unsigned char*)node); break;
 		case 70: func_ov017_021c30f8((Struct_ov017_021a3ef0_16*)node); break;

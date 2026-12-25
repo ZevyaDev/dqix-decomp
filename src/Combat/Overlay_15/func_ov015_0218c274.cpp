@@ -21,9 +21,9 @@ extern char gModelAnimationNameFormat_ov015_02194013[13];
 
 // USA: func_ov015_0218c274
 extern "C" ARM void func_ov015_0218c274(struct Struct_ov015_0218bcb0* arg0, char* arg1, int arg2) {
-    short var0 = (short)arg0->unknown_20_[8];
+    short var0 = (short)arg0->pItemIds_20_[8];
     struct ItemData_0201099c_9* var1 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)((char*)arg0->pScene_0_ + 0x4c), var0);
-    short var2 = (short)arg0->unknown_20_[0];
+    short var2 = (short)arg0->pItemIds_20_[0];
     struct ItemData_0201099c_9* var3 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)((char*)arg0->pScene_0_ + 0x4c), var2);
 
     int var4 = 0;
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov015_0218c274(struct Struct_ov015_0218bcb0* arg0, char
     __clear(var8, 4);
 
     char var9;
-    if (arg0->unknown_1c_ == 1) {
+    if (arg0->modelType_1c_ == 1) {
         strcpy(var8, gDollAnimationPrefix_ov015_0219400a);
         var9 = (arg0->gender_3b_ == 0) ? 'm' : 'w';
     } else {

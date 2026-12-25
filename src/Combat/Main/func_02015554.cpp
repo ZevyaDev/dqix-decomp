@@ -21,9 +21,9 @@ extern "C" ARM void func_02015554(void *arg0, void *arg1) {
     Struct_02015554 *var0 = static_cast<Struct_02015554 *>(arg1);
     GameState *var1               = GameState::GetInstance();
     Struct_02012ff0 *var2     = var0->unknown_24_;
-    if (!var2 || !var2->unknown_4_) return;
+    if (!var2 || !var2->pContent_4_) return;
     fix32_t var3 = var1->GetAnimationDeltaTime();
-    if (var2->unknown_0_ == 0) {
+    if (var2->contentKind_0_ == 0) {
         if (var2->unknown_8_) var2->unknown_8_->AdvanceTimer(var3);
         if (var2->unknown_c_) var2->unknown_c_->AdvanceTimer(var3);
         if (var2->unknown_10_) var2->unknown_10_->AdvanceTimer(var3);

@@ -105,7 +105,7 @@ extern "C" long long ComputeFixedPointCosine_020c32f8(int);
 extern "C" long long ComputeFixedPointSine_020c3260(int);
 extern "C" float ConvertInt64ToFloat_0200c700(long long);
 extern "C" int FindHighestGroundTriangleHit_020312bc(Struct_020312bc* triangles, int triangleCount, Vector3fix* segmentStart, Vector3fix* segmentEnd, Vector3fix* hitPoint);
-extern "C" int func_020315b8(Struct_020312bc* arg0, int arg1, Vector3fix* arg2, fix32_t arg3, Vector3fix* arg4, Vector3i* arg5);
+extern "C" int PushSphereOutOfWalls_020315b8(Struct_020312bc* triangles, int triangleCount, Vector3fix* sphereCenter, fix32_t sphereRadius, Vector3fix* outSphereCenter, Vector3i* previousPosition);
 extern "C" void func_02033f6c(void* arg0, Struct_02033f6c* arg1);
 extern "C" void func_02033fa8(void* arg0, Struct_02033f6c* arg1);
 extern "C" void func_02033edc(Struct_02033edc_2* arg0, Struct_02033edc* arg1);
@@ -229,7 +229,7 @@ extern "C" ARM int CollideObjectWithTriangles_ov017_02192b48(PackedTriangles_020
                 sphereRadius = quarterRadius;
             }
         }
-        int wallTriangleIndex = func_020315b8(triangles, triangleCount, &sphereCenter, sphereRadius, &hitPoint, previousPosition);
+        int wallTriangleIndex = PushSphereOutOfWalls_020315b8(triangles, triangleCount, &sphereCenter, sphereRadius, &hitPoint, previousPosition);
         if (wallTriangleIndex >= 0) {
             Mat3x3_Invert(&rotationMatrix, &rotationMatrix);
             Mat3x3_ApplyToVector(&hitPoint, &rotationMatrix, &hitPoint);

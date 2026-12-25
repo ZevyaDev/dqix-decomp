@@ -63,7 +63,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" struct Struct_0214e34c* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
-extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 extern "C" void func_020a7f40(unsigned char* arg0);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 #if defined(jpn)
@@ -92,7 +92,7 @@ extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2*
     if (step == 0) {
         struct Struct_0214e34c* timedMessageQueue = GetTimedMessageQueue_020d7a50();
         ClearTimedMessageQueue_020d7aa0((struct TimedMessageQueue_020d7aa0_2*)timedMessageQueue);
-        void* stoppedShip = func_0200ffc0((struct Struct_0200ffc0*)gameState);
+        void* stoppedShip = GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
         func_020a7f40((unsigned char*)stoppedShip);
 
         int isInsideBoatPrompt = task->isInsideBoatPrompt_10_;
@@ -127,7 +127,7 @@ extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2*
 
     ClearCameraFlags_020a28b0((unsigned char*)followCamera, 2);
     if (GetMessageChoice_020457e0(messageWindow) == 0) {
-        func_0200ffc0((struct Struct_0200ffc0*)gameState);
+        GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
         Struct_ov017_021a9454_3* zoneEntry = (Struct_ov017_021a9454_3*)GetZoneEntry_0200fd0c(gameState);
         VectorizedMemset(zoneEntry, 0, sizeof(*zoneEntry));
         zoneEntry->unknown_4_ = 1;
@@ -162,7 +162,7 @@ extern "C" ARM void UpdateShipPromptTask_ov017_021a9454(Struct_ov017_021a9454_2*
     }
 
     ResetMessageWindow_02043204((char*)messageWindow);
-    void* ship = func_0200ffc0((struct Struct_0200ffc0*)gameState);
+    void* ship = GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
     func_020a7f34((unsigned char*)ship);
     task->isFinished_1_ = 1;
 }

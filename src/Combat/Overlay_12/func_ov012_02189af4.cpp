@@ -11,11 +11,11 @@ struct MenuCursor_0205c508;
 struct MessageWindow_020465c0;
 struct Struct_ov012_02189af4 {
     int unknown_0_;
-    int unknown_4_;
+    int pageCount_4_;
     int unknown_8_;
     int unknown_c_;
     int unknown_10_;
-    int unknown_14_;
+    int page_14_;
 };
 
 struct Struct_ov012_02189af4_2 {
@@ -50,8 +50,8 @@ extern "C" ARM void func_ov012_02189af4(char* arg0, char* arg1, int arg2) {
     int var3;
     int var4;
     Struct_ov012_02189af4* var5 = ((Struct_ov012_02189af4_2*)(arg0 + 0x90))->inline_ov012_02189af4_3();
-    int var6 = var5->unknown_14_;
-    int var7 = var5->unknown_4_;
+    int var6 = var5->page_14_;
+    int var7 = var5->pageCount_4_;
     int var8, var9;
     GetMenuCursorPageRange_0205c508((MenuCursor_0205c508*)var5, &var8, &var9);
     var3 = var8 + (var9 + 1 - var8) / 2;

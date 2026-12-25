@@ -63,7 +63,7 @@ struct Struct_ov006_0215e69c_3 {
     char itemNames_170_[0x17c - 0x170];
 #endif
     char resultItem_17c_[0x1ec - 0x17c];
-    short nounId_1ec_;
+    short itemId_1ec_;
     char unknown_1ee_[0x37e - 0x1ee];
     short messageId_37e_;
     char unknown_380_[0x382 - 0x380];
@@ -96,7 +96,7 @@ struct Struct_ov006_0215e69c_3 {
 extern "C" int func_ov006_02153f24(void* arg0, int arg1);
 struct Struct_ov006_0215a33c;
 extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
-extern "C" int func_ov006_0215a384(Struct_ov006_0215e69c_3* arg0, int arg1);
+extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215e69c_3* menu, int isAlchemiracle);
 extern "C" void func_ov006_0215fe34(Struct_ov006_0215e69c_3* arg0, void* arg1);
 extern "C" int func_ov006_0215fecc(Struct_ov006_0215e69c_3* arg0);
 extern "C" void func_ov006_02159db0(Struct_ov006_0215e69c_3* arg0);
@@ -110,7 +110,7 @@ extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215e69c_3* arg0);
 extern "C" void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, int madeRecipeId, int baseRecipeId, void* recipeList);
 extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215e69c_4* arg1, int arg2);
-extern "C" void func_ov006_02158de0(Struct_ov006_0215e69c_3* arg0);
+extern "C" void BuildKrakPotItemLists_ov006_02158de0(Struct_ov006_0215e69c_3* menu);
 extern "C" unsigned int* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 struct SaveProgress_020a9ea4;
@@ -178,7 +178,7 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
         }
     } else if (menu->step_390_ == 1) {
         if (IsKrakPotAnyInputPressed_ov006_02158c70(menu) && menu->spriteLoadTaskId_428_ == -1) {
-            if (func_ov006_0215a384(menu, menu->inline_ov006_0215e69c())) {
+            if (FinishKrakPotItemDataLoad_ov006_0215a384(menu, menu->inline_ov006_0215e69c())) {
                 func_ov006_0215fe34(menu, menu->resultItem_17c_);
             }
         } else if (menu->spriteLoadTaskId_428_ != -1) {
@@ -242,7 +242,7 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
                 func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
                 page = menu->page_388_;
                 pageCount = menu->pageCount_389_;
-                func_ov006_02158de0(menu);
+                BuildKrakPotItemLists_ov006_02158de0(menu);
                 menu->page_388_ = page;
                 menu->pageCount_389_ = pageCount;
                 menu->step_390_++;
@@ -323,9 +323,9 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
         menu->isResultShown_3b4_ = 1;
 #if defined(jpn)
         SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f,
-            ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->nounId_1ec_)));
+            ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->itemId_1ec_)));
 #else
-        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->nounId_1ec_);
+        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->itemId_1ec_);
         if (noun != 0) {
             memset(*menu->pRowNames_4_, 0, 0x80);
             ExpandInflectionTags_020e4864(*noun, *menu->pRowNames_4_, 1, 0, 0, 0);
@@ -394,15 +394,15 @@ extern "C" ARM void UpdateKrakPotRecipeAlchemise_ov006_0215e69c(Struct_ov006_021
         func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
         page = menu->page_388_;
         pageCount = menu->pageCount_389_;
-        func_ov006_02158de0(menu);
+        BuildKrakPotItemLists_ov006_02158de0(menu);
         menu->page_388_ = page;
         menu->pageCount_389_ = pageCount;
         menu->isResultShown_3b4_ = 1;
 #if defined(jpn)
         SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f,
-            ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->nounId_1ec_)));
+            ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->itemId_1ec_)));
 #else
-        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->nounId_1ec_);
+        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->itemId_1ec_);
         if (noun != 0) {
             memset(*menu->pRowNames_4_, 0, 0x80);
             ExpandInflectionTags_020e4864(*noun, *menu->pRowNames_4_, 1, 0, 0, 0);

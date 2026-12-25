@@ -40,7 +40,7 @@ enum { Enum_ov003_021615bc_552 = 0x228, Enum_ov003_021615bc_200 = 0x464 - 0x39c,
 extern "C" void func_ov003_021602bc(void* arg0);
 extern "C" void func_ov003_021672e4(void* arg0, int arg1, int arg2);
 struct Struct_0205563c;
-extern "C" void func_0205563c(Struct_0205563c*);
+extern "C" void InitBeffEffect_0205563c(Struct_0205563c*);
 extern "C" void InitGameObject_02032e58(void* object);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int UpdateMenuLayoutLoad_0207f9f4(void* menuLayout);
@@ -169,7 +169,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         pattyMenu->pMemberNames_394_ = (void**)pattyMenu->objectAllocator_228_.Allocate(0x10);
         func_ov003_021602bc(pattyMenu);
         func_ov003_021672e4(pattyMenu->pMemberInfoPanel_318_, 0, -1);
-        func_0205563c((Struct_0205563c*)pattyMenu->unknown_31c_);
+        InitBeffEffect_0205563c((Struct_0205563c*)pattyMenu->unknown_31c_);
         InitGameObject_02032e58(pattyMenu->unknown_320_);
         ResetMenuLayout_0207f84c(pattyMenu->pMenuLayout_324_);
         for (int i = 0; i < 3; i++) {

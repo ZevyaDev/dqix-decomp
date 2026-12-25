@@ -16,10 +16,10 @@ struct Struct_ov000_02182c74 {
 
 struct Struct_ov000_0215767c_2 {
     char unknown_0_[0x81b1];
-    unsigned char unknown_81b1_0_ : 4;
+    unsigned char livingEnemyCount_81b1_0_ : 4;
     unsigned char unknown_81b1_4_ : 2;
     char unknown_81b2_[0x8e14 - 0x81b2];
-    signed char unknown_8e14_;
+    signed char battleOutcome_8e14_;
 };
 
 extern Struct_ov000_02182c74 gInitialPartyCombatantIndices_ov000_02182c74;
@@ -35,13 +35,13 @@ extern "C" ARM void func_ov000_02157d3c(Struct_ov000_0215767c_2* arg0, BattleAct
     func_ov000_02155e94(arg0);
     Struct_ov000_02182c74 var0 = gInitialPartyCombatantIndices_ov000_02182c74;
     if (CollectPartyCombatantIndices_ov000_0215e9fc(arg0, var0.combatantIndices_0_, 8, 9) <= 0) {
-        arg0->unknown_8e14_ = 2;
-    } else if (arg0->unknown_81b1_0_ == 0) {
-        arg0->unknown_8e14_ = 1;
+        arg0->battleOutcome_8e14_ = 2;
+    } else if (arg0->livingEnemyCount_81b1_0_ == 0) {
+        arg0->battleOutcome_8e14_ = 1;
     } else {
-        arg0->unknown_8e14_ = 0;
+        arg0->battleOutcome_8e14_ = 0;
     }
-    if (arg0->unknown_8e14_ == 0 && arg2 == 0) {
+    if (arg0->battleOutcome_8e14_ == 0 && arg2 == 0) {
         int var1;
         for (var1 = 0; var1 < arg1->actorCount_8_; var1++) {
             Struct_ov000_0215767c_8* var2 = GetActionActor_ov000_02160094(arg1, var1);

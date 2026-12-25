@@ -41,7 +41,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" void func_ov000_0217a19c(struct Struct_ov000_02179f94* arg0, void* arg1);
 extern "C" void ConfigureBattleMenuCursors_ov000_0217c638(struct Struct_ov000_02179f94* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217a2dc(struct Struct_ov000_02179f94* arg0, void* arg1, void* arg2);
+extern "C" void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_02179f94* battleUI, void* panel, void* text);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(struct TextWindowManager_0205d81c* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 #else
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov000_02179f94(struct Struct_ov000_02179f94* arg0, void
     void* var1 = *(void**)(GetMessageWindow_020421a0() + 0x5c);
     memset(var1, 0, 0x960);
 #endif
-    func_ov000_0217a2dc(arg0, arg1, var1);
+    BuildCoOpDeGraceMenuText_ov000_0217a2dc(arg0, arg1, var1);
 #if defined(jpn)
     OpenTextWindow_0205d304(var0, var1, 0, 1, 0, 1, 0);
 #else

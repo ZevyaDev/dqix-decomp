@@ -35,7 +35,7 @@ struct Struct_ov017_0219ff58_3 {
     unsigned int memberFlags_18c_;
 };
 
-extern "C" int func_02011b50(void* arg0, int arg1);
+extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
 extern "C" void func_02011b3c(void* arg0, unsigned char arg1);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
@@ -61,7 +61,7 @@ extern "C" ARM int SendPartyToTemple_ov017_0219ff58(unsigned char* gameResources
  enum { Enum_ov017_0219ff58_1804=0x70c, Enum_ov017_0219ff58_1788=0x6fc };
 #endif
     GameState* gameState = GameState::GetInstance();
-    if (func_02011b50(gameState, 1) != 0) {
+    if (TestRealmOfTheMightyFlags_02011b50(gameState, 1) != 0) {
         if (isPartyRestored != 0) {
             GetGameResources();
             signed char protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);

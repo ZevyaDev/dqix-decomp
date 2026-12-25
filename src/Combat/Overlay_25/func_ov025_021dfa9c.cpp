@@ -9,7 +9,7 @@ extern "C" struct ActionActor_ov000_02160094* GetActionActor_ov000_02160094(stru
 struct BattleAction_ov000_0215440c;
 struct ActionTarget_ov000_021600f8;
 extern "C" struct ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(struct BattleAction_ov000_0215440c* action, int index);
-extern "C" int func_02048bd0(unsigned char* arg0);
+extern "C" int IsCombatantImmobile_02048bd0(unsigned char* combatant);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* entry);
 extern "C" int func_02048ae0(void* arg0, int arg1, void* arg2, int arg3);
 
@@ -34,7 +34,7 @@ extern "C" ARM int func_ov025_021dfa9c(void* arg0, void* arg1) {
     if (var5 == NULL) goto fail;
     if (var2 <= 0) goto fail;
     if (var4 != 1) goto fail;
-    if (!func_02048bd0((unsigned char*)var5)) goto fail;
+    if (!IsCombatantImmobile_02048bd0((unsigned char*)var5)) goto fail;
 
     var6 = (char*)arg1 + 0x21c + 0x8000 + (var2 - 1) * 0x28;
     if (var6 == NULL) goto fail;

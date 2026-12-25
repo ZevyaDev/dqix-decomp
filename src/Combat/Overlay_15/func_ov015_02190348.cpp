@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define func_0208b610 func_0208bf04
 #else
 #define R(j,u) (u)
 #endif
@@ -15,7 +14,7 @@
 extern "C" void func_ov015_0218f22c(void* arg0);
 
 struct Struct_ov015_02190348 { int unknown_0_, unknown_4_, unknown_8_; };
-extern "C" void func_0208b610(struct Struct_ov015_02190348 arg0, unsigned short arg1, int arg2, int arg3, int arg4, short arg5);
+extern "C" void DrawBoxSides_0208b610(struct Struct_ov015_02190348 position, unsigned short color, int width, int height, int depth, short rotationY);
 
 struct Struct_ov015_02190348_2 { void* unknown_0_; struct Struct_ov015_02190348_2* unknown_4_; };
 
@@ -48,7 +47,7 @@ extern "C" ARM void func_ov015_02190348(struct Struct_ov015_02190348_3* arg0) {
     if (arg0->unknown_19c_) {
         GameState* var0 = GameState::GetInstance();
         void* var1 = func_020100bc(var0);
-        func_0208b610(*(struct Struct_ov015_02190348*)((char*)var1 + 0x10), 0x3dff, 0x800, 0x800, 0x800, 0);
+        DrawBoxSides_0208b610(*(struct Struct_ov015_02190348*)((char*)var1 + 0x10), 0x3dff, 0x800, 0x800, 0x800, 0);
     }
     struct Struct_ov015_02190348_2* var2 = arg0->unknown_2c_;
     while (var2 != 0) {

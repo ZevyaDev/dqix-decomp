@@ -8,7 +8,7 @@ enum { Enum_020a66a4_14076 = 0x36fc, Enum_020a66a4_1816 = 0x718 };
 #include "GameState/GameState.h"
 
 struct Struct_0200ffc0;
-extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 struct Queue_02046b1c;
@@ -38,7 +38,7 @@ extern "C" ARM void func_020a66a4(struct Struct_020a66a4_2* arg0) {
     void* var4;
     GameState* var5 = GameState::GetInstance();
     var1 = arg0->pTaskQueue_36fc_;
-    var0 = func_0200ffc0((struct Struct_0200ffc0*)var5);
+    var0 = GetShip_0200ffc0((struct Struct_0200ffc0*)var5);
     var2 = GetQueueHeadType_02046b24((struct QueueNode_02015438**)var1);
     GetQueueHead_02046b1c((struct Queue_02046b1c*)var1);
     struct Struct_020a66a4_3* var6 = (struct Struct_020a66a4_3*)((char*)arg0 + 0x3000);

@@ -10,8 +10,8 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02187e20 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
+    ScriptValue_ov011_02184c30 id_0_;
+    ScriptValue_ov011_02184c30 heapId_8_;
 };
 
 extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
@@ -48,25 +48,25 @@ struct Struct_ov011_02187e20_2 {
     Struct_ov011_02187e20_2() : pVtable_0_(&data_ov004_021705f8) {}
 };
 
-// USA: func_ov011_02187e20
-extern "C" ARM int func_ov011_02187e20(struct Struct_ov011_02187e20* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
-    int var1 = func_ov011_02184c30(&arg0->unknown_8_);
+// USA: AddCurrentMenuQuestDisplay_ov011_02187e20
+extern "C" ARM int AddCurrentMenuQuestDisplay_ov011_02187e20(struct Struct_ov011_02187e20* params) {
+    int id = func_ov011_02184c30(&params->id_0_);
+    int heapId = func_ov011_02184c30(&params->heapId_8_);
 
-    void* var2 = GetCurrentMenu_ov017_021b2164();
-    void* var3 = func_ov011_021845f8(var2, var1);
-    if (var3 == 0) return 0;
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* heap = func_ov011_021845f8(menu, heapId);
+    if (heap == 0) return 0;
 
-    ((SafeAllocator*)((char*)var3 + 4))->GetSizeWithLargestBlockRemoved();
-    void* var4 = ((SafeAllocator*)((char*)var3 + 4))->Allocate(0x118);
-    if (var4 == 0) return 0;
+    ((SafeAllocator*)((char*)heap + 4))->GetSizeWithLargestBlockRemoved();
+    void* object = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x118);
+    if (object == 0) return 0;
 
-    struct Struct_ov011_02187e20_2 var5;
-    memcpy(var4, &var5, sizeof(Struct_ov011_02187e20_2));
+    struct Struct_ov011_02187e20_2 objectTemplate;
+    memcpy(object, &objectTemplate, sizeof(Struct_ov011_02187e20_2));
 
-    if (func_ov004_02167820(var4, var2, var0, var1) == 0) return 0;
+    if (func_ov004_02167820(object, menu, id, heapId) == 0) return 0;
 
-    void* var7 = GetMenuObjectList_ov011_021849c8(var2);
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var7, (struct MenuObject_ov004_0215c30c_2*)var4);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

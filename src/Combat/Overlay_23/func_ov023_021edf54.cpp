@@ -244,7 +244,7 @@ void func_ov017_021cd590(unsigned short arg0, int* arg1, int arg2, int arg3);
 void func_ov017_021cd35c(unsigned short arg0, char* arg1, unsigned char arg2, signed char arg3);
 void func_ov017_021cd4c8(unsigned short arg0, unsigned short arg1, signed char arg2);
 int IsLocalWirelessGuest_0202c540(void* wireless);
-int func_020abe84(void* arg0, short* arg1, Struct_ov023_021ed7e0* arg2, int arg3);
+int SetDefeatedMonsterListEntries_020abe84(void* arg0, short* monsterIds, Struct_ov023_021ed7e0* entries, int count);
 int func_ov023_021f5150(Struct_ov023_021edf54_16* arg0, Struct_ov023_021edf54_15* arg1, int* arg2, int* arg3, int arg4);
 }
 
@@ -447,7 +447,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
             entry.unknown_0_0_ = totalDefeatCount;
             if (defeatedMonster->isFullyRecorded_6_ != 0)
                 entry.isFullyRecorded_1_2_ = defeatedMonster->isFullyRecorded_6_;
-            func_020abe84(0, &monsterListId, &entry, 1);
+            SetDefeatedMonsterListEntries_020abe84(0, &monsterListId, &entry, 1);
         }
     }
 

@@ -95,7 +95,7 @@ extern "C" void UpdateInput_02012efc();
 extern "C" int GetMessageChoice_020457e0(MessageWindow_02021b84* window);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void ResetSaveProgress_020a9ea4(SaveProgress_020a9ea4* progress);
-extern "C" int func_020ab7a8(void* arg0, int arg1);
+extern "C" int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCopySource);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
 extern "C" int func_ov019_0218c240(void* arg0);
@@ -417,7 +417,7 @@ extern "C" ARM void RunErrorScreen_ov019_0218b5a8(Struct_ov019_0218b5a8* gameRes
                     gameResources->penFlags_4c_ |= 1;
                     gameResources->unknown_50_++;
                 } else if (gameResources->unknown_50_ == 1) {
-                    int copyResult = func_020ab7a8(gameResources->progress_2c_, 1);
+                    int copyResult = CopySaveOverOtherCopy_020ab7a8(gameResources->progress_2c_, 1);
                     if (copyResult == 1) {
                         inline_ov019_0218b5a8(messageWindow, gameResources, 0);
                         messageWindow->isOpen_998_ = 1;

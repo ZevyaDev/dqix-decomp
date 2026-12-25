@@ -39,7 +39,7 @@ extern "C" void func_ov003_02167548(struct Struct_ov003_02160134* arg0);
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimation_0205a254_2;
 struct SpriteAnimationList_0205a330;
-extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* animationList, int index, short x, short y);
+extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* spriteList, int index, short x, short y);
 
 // USA: func_ov003_02160134
 extern "C" ARM void func_ov003_02160134(char* arg0) {

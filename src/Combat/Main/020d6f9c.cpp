@@ -4,9 +4,9 @@
 
 struct Struct_0205563c {
     int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int pEffectInstance_4_;
+    int pObject_8_;
+    int pBeffResource_c_;
     int unknown_10_;
     int unknown_14_;
     int unknown_18_;
@@ -15,7 +15,7 @@ struct Struct_020d6f9c_5 { unsigned char unknown_0_[0xe8]; Matrix4x3 transform_e
 struct Struct_02055660 { void* unknown_0_; void* pEffectInstance_4_; int unknown_8_; int unknown_c_; };
 
 extern "C" void ResetEffectSlot_02059cc8(unsigned char* slot);
-extern "C" void func_0205563c(Struct_0205563c* arg0);
+extern "C" void InitBeffEffect_0205563c(Struct_0205563c* beffEffect);
 extern "C" int func_02055660(Struct_02055660* arg0, int arg1, int arg2, int arg3);
 extern const Vector3fix gCombatantEffectModelScale_020ee20c;
 extern const Vector3fix gCombatantEffectSharedModelScale_020ee200;
@@ -176,7 +176,7 @@ extern "C" ARM void SetCombatantStatusEffect_020d6f9c(void* combatantSlots, int 
         combatantSlotsView->slots_0_[combatantIndex].soundEffectTime_bc_ = params.soundEffectTime_1c_;
         combatantSlotsView->slots_0_[combatantIndex].velocity_c0_ = params.velocity_20_;
         combatantSlotsView->slots_0_[combatantIndex].flags_cc_.unknown_0_1_ = params.flags_11_.isFixedView_0_0_ != 0;
-        func_0205563c(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffectWords_0_);
+        InitBeffEffect_0205563c(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffectWords_0_);
         func_02055660(&combatantSlotsView->slots_0_[combatantIndex].drawnEffect_0_.beffEffect_0_, (int)&effect->beffResource_c0_, (int)&effect->object_14_, (int)&combatantSlotsView->allocator_a28_);
         Matrix4x3 startTransform;
         Mat4x3_WriteIdentity(&startTransform);

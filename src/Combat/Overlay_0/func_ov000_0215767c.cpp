@@ -30,7 +30,7 @@ extern const Struct_ov000_02182ae4 gInitialActionActorIndices_ov000_02182c54,gIn
 int CollectPartyCombatantIndices_ov000_0215e9fc(void*,short*,int,int);int func_ov000_02159cb4(void*,int);int IsCombatantIncapacitated_ov000_02155f9c(void*,int,int);
 void func_ov024_021f73b8(Struct_ov000_0215767c_3*);void func_ov024_021f8f20(Struct_ov000_0215767c_3*,void*,int,Struct_ov000_0215767c_10*);
 int TryEnthrallEnemy_ov000_0215704c(void*,int);int func_0208a91c(int*,void*,int,int*,short*);
-int func_ov000_0215833c(void*,int,Struct_ov000_0215767c_10*);int func_ov000_0215f67c(void*,int);
+int TryRecoverFromIncapacitatingEffect_ov000_0215833c(void*,int,Struct_ov000_0215767c_10*);int func_ov000_0215f67c(void*,int);
 }
 inline int inline_ov000_021537b8(int arg0){return (arg0>=0&&arg0<=3)?1:0;}
 // USA: ResolveTurnAction_ov000_0215767c
@@ -65,7 +65,7 @@ extern "C" ARM void ResolveTurnAction_ov000_0215767c(Struct_ov000_0215767c_2* ba
  }
  for(signed char i=0;i<actorCount;i++){
   Struct_ov000_0215767c_8* actionActor=(Struct_ov000_0215767c_8*)GetNextActionActor_ov000_0215e918(battle);if(!actionActor)break;memset(actionActor,0,0x30);actionActor->drainedCombatantIndex_1c_=-1;actionActor->pNext_30_=0;int actorIndex=actorIndices.combatantIndices_0_[i];int hasRecovered=0;actionActor->unknown_20_=actorIndex;
-  if(!isPartyAction)hasRecovered=func_ov000_0215833c(battle,actorIndex,plannedAction);
+  if(!isPartyAction)hasRecovered=TryRecoverFromIncapacitatingEffect_ov000_0215833c(battle,actorIndex,plannedAction);
   GameObject* combatant=GameState::GetInstance()->GetCombatantByIndex(actorIndex);if(combatant)func_02089758((unsigned char*)combatant->unknown_138_);
   if(!hasRecovered){
    if(IsCombatantIncapacitated_ov000_02155f9c(battle,actorIndex,0)){plannedAction->unknown_0_=0x1f7;plannedAction->targetCount_9_=0;if(IsInactive_ov000_02156050(actor))actor->unknown_138_->unknown_3b_|=2;}

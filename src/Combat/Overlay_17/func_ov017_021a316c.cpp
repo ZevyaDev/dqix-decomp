@@ -23,9 +23,9 @@ struct Struct_0201c014;
 extern "C" void func_0208f7ec(struct Struct_0201c014* arg0);
 
 struct Struct_0200ffc0;
-extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 struct Struct_0200ffd0;
-extern "C" void* func_0200ffd0(struct Struct_0200ffd0* arg0);
+extern "C" void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState);
 
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState* gameState, int index);
 
@@ -82,10 +82,10 @@ extern "C" ARM void UnloadFieldObjects_ov017_021a316c(unsigned char* gameResourc
     ResetNPCManager_0203cfb4((struct NPCManager_0203cfb4*)GetNPCManager_0203cf4c());
     func_0208f7ec((struct Struct_0201c014*)(zone + Enum_ov017_021a316c_9828));
 
-    if (func_0200ffc0((struct Struct_0200ffc0*)gameState)) {
+    if (GetShip_0200ffc0((struct Struct_0200ffc0*)gameState)) {
         ClearGameObjectByIndex_0200fd48(gameState, 0xc9);
     }
-    if (func_0200ffd0((struct Struct_0200ffd0*)gameState)) {
+    if (GetStarflight_0200ffd0((struct Struct_0200ffd0*)gameState)) {
         ClearGameObjectByIndex_0200fd48(gameState, 0xca);
     }
 

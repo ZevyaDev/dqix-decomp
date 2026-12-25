@@ -16,8 +16,8 @@ struct Struct_ov015_02190e88
 
 struct Struct_ov015_0218bcb0_2
 {
-    Struct_ov005_02155d6c* unknown_0_;
-    unsigned char unknown_4_;
+    Struct_ov005_02155d6c* pTextureArenas_0_;
+    unsigned char isInUse_4_;
     char unknown_5_[3];
 };
 
@@ -67,12 +67,12 @@ extern "C" ARM void func_ov015_021933bc(Struct_ov015_02190acc* arg0)
     }
     for (int var2 = 0; var2 < 4; var2++)
     {
-        if (arg0->unknown_c4_[var2].unknown_0_ != NULL)
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_c4_[var2].unknown_0_);
-        if (arg0->unknown_e4_[var2].unknown_0_ != NULL)
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_e4_[var2].unknown_0_);
-        if (arg0->unknown_104_[var2].unknown_0_ != NULL)
-            func_02012da4(&gMainHeap_02114e20, arg0->unknown_104_[var2].unknown_0_);
+        if (arg0->unknown_c4_[var2].pTextureArenas_0_ != NULL)
+            func_02012da4(&gMainHeap_02114e20, arg0->unknown_c4_[var2].pTextureArenas_0_);
+        if (arg0->unknown_e4_[var2].pTextureArenas_0_ != NULL)
+            func_02012da4(&gMainHeap_02114e20, arg0->unknown_e4_[var2].pTextureArenas_0_);
+        if (arg0->unknown_104_[var2].pTextureArenas_0_ != NULL)
+            func_02012da4(&gMainHeap_02114e20, arg0->unknown_104_[var2].pTextureArenas_0_);
     }
     func_02012da4(&gMainHeap_02114e20, arg0->unknown_88_.GetSignedAllocator());
     func_02012da4(&gMainHeap_02114e20, arg0->unknown_9c_.GetSignedAllocator());

@@ -2,9 +2,9 @@
 
 struct Struct_ov015_0218c03c_2
 {
-    char unknown_0_[0x3a];
+    char pScene_0_[0x3a];
     unsigned char unknown_3a_;
-    char unknown_3b_[0x44 - 0x3b];
+    char gender_3b_[0x44 - 0x3b];
     int unknown_44_;
     int unknown_48_;
 };

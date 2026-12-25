@@ -105,7 +105,7 @@ extern "C" ARM void func_ov017_021b4a88(Struct_ov017_021b4a88* arg0) {
                 TileFeaturePlacementData* var22 = (TileFeaturePlacementData*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, sizeof(TileFeaturePlacementData) * 256);
                 var20->CalculateFloorMap(var16, var18, var19, &var21);
                 BuildGrottoTileMap_02019728(var1, var16, &var3, var22, &var21);
-                func_0201a300(var1, var16, arg0->unknown_8_, var22, &var21);
+                BuildGrottoNodeGraph_0201a300(var1, var16, arg0->unknown_8_, var22, &var21);
                 func_02012da4(&gMainHeap_02114e20, var22);
                 var21.Clear2();
             }

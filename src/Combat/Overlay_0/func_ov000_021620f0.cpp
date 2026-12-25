@@ -126,7 +126,7 @@ extern "C" Struct_02048850_2* FindMonsterData_0206f4f0(Struct_0206f01c_2* monste
 extern "C" void func_ov000_02167c28(unsigned char* arg0, int arg1);
 extern "C" int func_ov000_02161bb8(unsigned char* arg0);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
-extern "C" void func_02089630(void* arg0, void* arg1, int arg2);
+extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStats, int isMaxHPFixed);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState* gameState, int index, GameObject* object);
 extern "C" void func_ov000_02161274(GameObject* arg0);
@@ -184,7 +184,7 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
                 enemy = &battleScene->enemies_5e24_[enemySlot];
                 InitEnemy_02048614((unsigned char*)enemy);
                 SetCombatantBattleState_02049c88(enemy, &battleScene->enemyBattleStates_6aa4_[enemySlot]);
-                func_02089630(currentStats, monsterBattleData->baseStats_2c_, 0);
+                InitEnemyCombatStats_02089630(currentStats, monsterBattleData->baseStats_2c_, 0);
                 enemy->obj3D_0_.SetField06(battleScene->currentZoneID_ec8_);
                 enemy->pCurrentStats_138_ = currentStats;
                 enemy->pBaseStats_134_ = monsterBattleData->baseStats_2c_;

@@ -11,7 +11,7 @@
 #endif
 
 struct Struct_02075cdc;
-extern "C" void func_02075cdc(struct Struct_02075cdc* arg0);
+extern "C" void InitOBJSPRSprite_02075cdc(struct Struct_02075cdc* sprite);
 extern "C" void* func_0203bd08(void);
 extern "C" void* func_0203be4c(void);
 struct ItemData_02015ef4_4;
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov006_0215fe34(char* arg0, struct ItemData_02015ef4_4* 
 
     BackgroundLoader* var0 = BackgroundLoader::GetInstance();
 
-    func_02075cdc((struct Struct_02075cdc*)(arg0 + 0x3b8));
+    InitOBJSPRSprite_02075cdc((struct Struct_02075cdc*)(arg0 + 0x3b8));
     *(int*)(arg0 + 0x3f4) = 5;
     *(unsigned char*)(arg0 + 0x416) = 1;
 

@@ -6,7 +6,7 @@
 #include "Graphics/OBJSpriteSet.h"
 
 struct YesNoWindow_020e2490;
-extern "C" void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* cursorAnimationList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex);
+extern "C" void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* spriteList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex);
 struct BGLayer_02020cb8;
 extern "C" void InitTextWindow_0204c684(void*);
 struct Sprite_02043368_2;
@@ -38,7 +38,7 @@ struct Struct_ov003_021544ec_2 {
     struct YesNoWindow_020e2490* pYesNoWindow_1c_;
     int* pVocations_20_;
     struct Sprite_02043368_2* pMetatiles_24_;
-    void* pCursorAnimationList_28_;
+    void* pSpriteList_28_;
     char unknown_2c_[0x90 - 0x2c];
     char levelEntries_90_[0xfc - 0x90];
     char vocationTexts_fc_[0x114 - 0xfc];
@@ -62,9 +62,9 @@ extern "C" ARM void AllocateAbbeyMenuBuffers_ov003_021544ec(struct Struct_ov003_
         abbey->pMenuLayout_18_ = static_cast<MenuLayout_0207f7f0*>(allocator->Allocate(Enum_ov003_021544ec_128));
         abbey->pVocations_20_ = (int*)allocator->Allocate(0x30);
         abbey->pMetatiles_24_ = (struct Sprite_02043368_2*)allocator->Allocate(0x190);
-        abbey->pCursorAnimationList_28_ = allocator->Allocate(8);
+        abbey->pSpriteList_28_ = allocator->Allocate(8);
         abbey->pYesNoWindow_1c_ = (struct YesNoWindow_020e2490*)allocator->Allocate(0x24);
-        InitYesNoWindow_020e2490(abbey->pYesNoWindow_1c_, 0, 1, abbey->pCursorAnimationList_28_, allocator, Enum_ov003_021544ec_4, 0x40);
+        InitYesNoWindow_020e2490(abbey->pYesNoWindow_1c_, 0, 1, abbey->pSpriteList_28_, allocator, Enum_ov003_021544ec_4, 0x40);
 
         Struct_ov003_0217f320 allocatorSizes = gAbbeyAllocatorSizes_ov003_0217f320;
         for (unsigned char i = 0; i < 8; i++) {

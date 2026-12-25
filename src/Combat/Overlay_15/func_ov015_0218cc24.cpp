@@ -45,7 +45,7 @@ struct ItemTable_0201099c_10;
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" int func_ov015_0218c03c(void* arg0, char* arg1, int arg2, int arg3);
 extern "C" void LoadViewerPCAnimations_ov015_0218c538(void* model, int motionFileName);
-extern "C" void func_ov015_0218c3a4(void* arg0, int arg1);
+extern "C" void ApplyViewerPartSkinColor_ov015_0218c3a4(void* model, int partIndex);
 extern "C" void func_02099e18(void* arg0, int arg1, int arg2, int arg3);
 struct Struct_02040774_2;
 extern "C" void SetObject3DPosition_020407b4(Struct_02040774_2*, int, int, int);
@@ -220,7 +220,7 @@ extern "C" ARM int LoadViewerPCModel_ov015_0218cc24(Struct_ov015_0218cc24_2* mod
     }
     func_02099e18(model->inline_ov015_0218cc24(2)->pModel_, model->skinColor_3e_, model->hairColor_3c_, model->eyeColor_3d_);
     for (int i = 0; data_ov015_02193d48[i] >= 0; i++) {
-        func_ov015_0218c3a4(model, data_ov015_02193d48[i]);
+        ApplyViewerPartSkinColor_ov015_0218c3a4(model, data_ov015_02193d48[i]);
     }
     BackgroundLoader::RemoveLockGlobal();
     model->reloadState_2c_ = 0;

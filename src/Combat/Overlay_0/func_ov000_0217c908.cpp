@@ -28,7 +28,7 @@ extern "C" void func_ov000_0217de64(struct Struct_ov000_0217c908* arg0, int arg1
 extern "C" void func_ov000_0217df08(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217e46c(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
 extern "C" void func_ov000_0217e558(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
-extern "C" void func_ov000_0217e870(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
+extern "C" void UpdateCoOpDeGraceTargetMenu_ov000_0217e870(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleMenuMessage_ov000_0217eb28(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleMenuWindowText_ov000_02177038(struct Struct_ov000_0217c908* battleUI, int panel, int windowId, int panelCount, int enemyTargetCount);
 
@@ -89,7 +89,7 @@ extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908
         func_ov000_0217e558(battleUI, panelCount, enemyTargetCount);
         break;
     case 25:
-        func_ov000_0217e870(battleUI, panelCount, enemyTargetCount);
+        UpdateCoOpDeGraceTargetMenu_ov000_0217e870(battleUI, panelCount, enemyTargetCount);
         break;
     case 12:
     case 32:

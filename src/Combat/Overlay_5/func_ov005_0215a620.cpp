@@ -20,14 +20,14 @@ struct BGLayer_02020cb8_2;
 
 struct Struct_ov005_0215c530
 {
-    Struct_ov005_0215c530* unknown_0_;
+    Struct_ov005_0215c530* pNext_0_;
     char unknown_4_[4];
-    short unknown_8_;
+    short itemId_8_;
 };
 
 struct Struct_ov005_0215c530_2
 {
-    short unknown_0_;
+    short itemId_0_;
     char unknown_2_[0x1c - 2];
 };
 

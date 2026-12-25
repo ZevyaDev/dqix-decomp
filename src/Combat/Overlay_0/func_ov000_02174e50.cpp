@@ -8,44 +8,44 @@ extern "C" double ComputeSine_02009424(double angle);
 
 struct Struct_ov000_02174e50 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;
+    unsigned char flags_24_;
     char unknown_25_[0x40 - 0x25];
-    float unknown_40_;
+    float flashAngle_40_;
 #if defined(jpn)
     char unknown_44_[0xc0 - 0x44];
 #else
     char unknown1_44_[0x80 - 0x44];
 #endif
-    unsigned short unknown_80_;
+    unsigned short flashColor_80_;
 };
 
-// USA: func_ov000_02174e50
-extern "C" ARM void func_ov000_02174e50(char* arg0, int arg1) {
+// USA: UpdateShakingPanelColor_ov000_02174e50
+extern "C" ARM void UpdateShakingPanelColor_ov000_02174e50(char* battleUI, int memberIndex) {
     GameState::GetInstance();
-    struct Struct_ov000_02174e50* var0 = (struct Struct_ov000_02174e50*)FindPartyMemberPanel_ov000_02161318(arg0, arg1);
-    if (var0 != NULL) {
-        float var1 = var0->unknown_40_;
-        if (3.14f <= var1) {
-            unsigned short var2 = 0x7fff;
-            memcpy(*(void**)(arg0 + 0x178), &var2, 2);
-            ((BGLayer*)(arg0 + 0x8c4))->UploadPaletteData(arg1 + 2, 0xf, (const void*)(*(void**)(arg0 + 0x178)), 2);
-            var0->unknown_24_ &= ~8;
-            var0->unknown_40_ = 0.0f;
-            var0->unknown_80_ = 0x7fff;
+    struct Struct_ov000_02174e50* panel = (struct Struct_ov000_02174e50*)FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+    if (panel != NULL) {
+        float angle = panel->flashAngle_40_;
+        if (3.14f <= angle) {
+            unsigned short white = 0x7fff;
+            memcpy(*(void**)(battleUI + 0x178), &white, 2);
+            ((BGLayer*)(battleUI + 0x8c4))->UploadPaletteData(memberIndex + 2, 0xf, (const void*)(*(void**)(battleUI + 0x178)), 2);
+            panel->flags_24_ &= ~8;
+            panel->flashAngle_40_ = 0.0f;
+            panel->flashColor_80_ = 0x7fff;
         } else {
-            float var3 = ComputeSine_02009424((double)(var1 * 2.0f));
-            if (var3 < 0.0f) {
-                var3 = 0.0f - var3;
+            float whiteness = ComputeSine_02009424((double)(angle * 2.0f));
+            if (whiteness < 0.0f) {
+                whiteness = 0.0f - whiteness;
             }
-            var3 = 1.0f - var3;
-            int var4 = (int)(16.0f * var3) + 15;
-            int var5 = (int)(31.0f * var3);
-            if (var4 > 31) var4 = 31;
-            if (var5 > 31) var5 = 31;
-            unsigned short var6 = 0x1f | (var4 << 5) | (var5 << 10);
-            memcpy(*(void**)(arg0 + 0x178), &var6, 2);
-            ((BGLayer*)(arg0 + 0x8c4))->UploadPaletteData(arg1 + 2, 0xf, (const void*)(*(void**)(arg0 + 0x178)), 2);
-            var0->unknown_80_ = var6;
+            whiteness = 1.0f - whiteness;
+            int green = (int)(16.0f * whiteness) + 15;
+            int blue = (int)(31.0f * whiteness);
+            if (green > 31) green = 31;
+            if (blue > 31) blue = 31;
+            unsigned short flashColor = 0x1f | (green << 5) | (blue << 10);
+            memcpy(*(void**)(battleUI + 0x178), &flashColor, 2);
+            ((BGLayer*)(battleUI + 0x8c4))->UploadPaletteData(memberIndex + 2, 0xf, (const void*)(*(void**)(battleUI + 0x178)), 2);
+            panel->flashColor_80_ = flashColor;
         }
     }
 }

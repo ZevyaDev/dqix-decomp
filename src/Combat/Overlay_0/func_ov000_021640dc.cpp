@@ -14,7 +14,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags)
 extern "C" int func_ov000_02160fd4(void* arg0, int arg1);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources* gameResources);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
-extern "C" void func_020a367c(unsigned char* arg0, int arg1);
+extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char* battleSetup, int partyMemberIndex);
 
 extern "C" void func_ov017_021c8b78(unsigned short arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -82,7 +82,7 @@ struct Struct_ov000_021640dc_4 {
 };
 
 static inline void inline_ov000_02163db4(unsigned char* arg0, unsigned char arg1) {
-    func_020a367c(arg0, arg1);
+    RemovePartyMemberFromBattle_020a367c(arg0, arg1);
 }
 
 static inline struct Struct_ov000_021640dc* inline_ov000_021640dc(struct Struct_02000c9c_33* arg0) {

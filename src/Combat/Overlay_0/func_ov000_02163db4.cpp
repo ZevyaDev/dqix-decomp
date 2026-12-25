@@ -32,7 +32,7 @@ extern "C" int func_ov000_02160fd4(void*, int);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(GameResources*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void func_ov017_021c8b78(unsigned short);
-extern "C" void func_020a367c(unsigned char*, int);
+extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char*, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
 extern "C" int func_020535e0(int*);
@@ -74,7 +74,7 @@ struct Struct_ov000_02163db4_2 {
 #define REG_DISPLAY_CONTROL (*(volatile unsigned int*)0x04000000)
 #define REG_BLEND_CONTROL (*(volatile unsigned short*)0x04000050)
 static inline void inline_ov000_02163db4(unsigned char* arg0, unsigned char arg1) {
-    func_020a367c(arg0, arg1);
+    RemovePartyMemberFromBattle_020a367c(arg0, arg1);
 }
 
 // USA: SetUpBattleScene_ov000_02163db4

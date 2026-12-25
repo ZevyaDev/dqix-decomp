@@ -12,7 +12,7 @@ struct Struct_ov006_0215479c {
 
 // USA: func_ov006_0215479c
 extern "C" ARM void func_ov006_0215479c(struct Struct_ov006_0215479c* arg0) {
-    func_02075cdc(&arg0->unknown_0_);
+    InitOBJSPRSprite_02075cdc(&arg0->unknown_0_);
     arg0->unknown_70_ = -1;
     arg0->unknown_74_ = -1;
     arg0->unknown_7a_ = arg0->unknown_76_ = arg0->unknown_78_ = 0;

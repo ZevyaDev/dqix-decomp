@@ -23,8 +23,8 @@ struct Struct_02059720_4 {
 };
 extern "C" int IsBeffParticleExpired_02059a2c(Struct_02059720*);
 extern "C" void* GetBeffParticleSettings_02055108(Struct_020546c8*);
-extern "C" void* func_0200ffc0(Struct_0200ffc0*);
-extern "C" void* func_0200ffd0(Struct_0200ffd0*);
+extern "C" void* GetShip_0200ffc0(Struct_0200ffc0*);
+extern "C" void* GetStarflight_0200ffd0(Struct_0200ffd0*);
 extern "C" void AdvanceBeffParticleColorKeys_02058750(Struct_02059720_4*);
 extern "C" void AdvanceBeffParticleScaleKeys_020589b8(Struct_02059720_4*);
 extern "C" void AdvanceBeffParticleAngleKeys_02058b3c(Struct_02059720_4*);
@@ -70,10 +70,10 @@ extern "C" ARM void UpdateBeffParticle_02059720(Struct_02059720_4* particle) {
     AdvanceBeffParticleAngleKeys_02058b3c(particle);
     unsigned int var3 = 0;
     if (particle->unknown_2d_) {
-        Struct_02059720_3* var4 = (Struct_02059720_3*)func_0200ffc0((Struct_0200ffc0*)gameState);
+        Struct_02059720_3* var4 = (Struct_02059720_3*)GetShip_0200ffc0((Struct_0200ffc0*)gameState);
         if (var4) var3 = var4->unknown_130_;
     } else if (particle->unknown_2e_) {
-        Struct_02059720_3* var5 = (Struct_02059720_3*)func_0200ffd0((Struct_0200ffd0*)gameState);
+        Struct_02059720_3* var5 = (Struct_02059720_3*)GetStarflight_0200ffd0((Struct_0200ffd0*)gameState);
         if (var5) var3 = var5->unknown_130_;
     }
     if (particle->unknown_2d_ || particle->unknown_2e_) {

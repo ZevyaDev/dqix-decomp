@@ -31,20 +31,20 @@ extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, void*
 struct Struct_ov000_0217bdf4_4 {
     char unknown_0_[0x188];
 #if defined(jpn)
-    char unknown_188_[0x1faa - 0x188];
+    char windowManager_188_[0x1faa - 0x188];
 #else
-    char unknown_188_[0x1d72 - 0x188];
+    char windowManager_188_[0x1d72 - 0x188];
 #endif
-    unsigned short unknown_1d72_;
+    unsigned short flags_1d72_;
 };
 
 struct Struct_ov000_02184294_8 {
 #if defined(jpn)
     Struct_ov000_0217bdf4_4* pBattleUI_8_;
-    int unknown_0_;
+    int enemyTargetCount_0_;
     int panelCount_4_;
 #else
-    int unknown_0_;
+    int enemyTargetCount_0_;
     int panelCount_4_;
     Struct_ov000_0217bdf4_4* pBattleUI_8_;
 #endif
@@ -52,7 +52,7 @@ struct Struct_ov000_02184294_8 {
 
 struct Struct_ov000_0217bdf4 {
     int unknown_0_;
-    unsigned int unknown_4_0_ : 12;
+    unsigned int id_4_0_ : 12;
 };
 
 struct Struct_ov000_0217bdf4_2 {
@@ -61,73 +61,73 @@ struct Struct_ov000_0217bdf4_2 {
 #else
     char unknown1_0_[0x950];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 
 struct Struct_ov000_0217bdf4_3 {
     char unknown_0_[0x10];
-    signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStack_10_[8];
+    signed char windowStackTop_18_;
     char unknown_19_[0x1d - 0x19];
-    signed char unknown_1d_;
+    signed char enemyTargetSlot_1d_;
     char unknown_1e_[0x23 - 0x1e];
-    signed char unknown_23_;
+    signed char coupDeGraceRow_23_;
     char unknown_24_[0x26 - 0x24];
-    unsigned short unknown_26_;
+    unsigned short actionId_26_;
     char unknown_28_[0x38 - 0x28];
-    void* unknown_38_;
+    void* pWindowManager_38_;
     char unknown_3c_[0x4c - 0x3c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x484 - 0x50];
 #else
     char unknown1_50_[0x444 - 0x50];
 #endif
-    unsigned char unknown_444_;
+    unsigned char isTargetListReopening_444_;
 };
 
 extern Struct_ov000_02184294_8 data_ov000_02184294;
 extern char gSoundEffectManager_02108760;
 extern short data_ov000_02183658[];
 
-// USA: func_ov000_0217bdf4
-extern "C" ARM int func_ov000_0217bdf4(Struct_ov000_0217bdf4_3* arg0, int arg1, int arg2) {
-    data_ov000_02184294.pBattleUI_8_->unknown_1d72_ |= 0x100;
-    arg0->unknown_23_ = GetCursorIndex_0205d794((struct Struct_0205c570*)arg0->unknown_38_);
-    Struct_ov000_0217bdf4_4* var0 = data_ov000_02184294.pBattleUI_8_;
-    SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var0->unknown_188_, 1, 0x16);
-    int var1 = g_keyManager.TestKeysPressed(0x601);
-    int var2 = (var1 | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)arg0->unknown_38_, 0x14)) != 0;
-    if (var2 || arg0->unknown_444_ != 0) {
-        GameObject* var3 = GameState::GetInstance()->GetPartyMemberByIndex(arg0->unknown_4c_);
-        if (var3 == NULL) {
+// USA: UpdatePanelCoupDeGraceMenu_ov000_0217bdf4
+extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bdf4_3* panel, int panelCount, int enemyTargetCount) {
+    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    panel->coupDeGraceRow_23_ = GetCursorIndex_0205d794((struct Struct_0205c570*)panel->pWindowManager_38_);
+    Struct_ov000_0217bdf4_4* battleUI = data_ov000_02184294.pBattleUI_8_;
+    SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x16);
+    int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
+    int isConfirmed = (isConfirmKeyPressed | IsEntryTouchedAgain_0205da38((struct TextWindowManager_0205da38*)panel->pWindowManager_38_, 0x14)) != 0;
+    if (isConfirmed || panel->isTargetListReopening_444_ != 0) {
+        GameObject* partyMember = GameState::GetInstance()->GetPartyMemberByIndex(panel->memberIndex_4c_);
+        if (partyMember == NULL) {
             return -1;
         }
-        int var4 = ((Struct_ov000_0217bdf4_2*)func_02053c6c((unsigned char*)var3))->unknown_950_;
+        int vocation = ((Struct_ov000_0217bdf4_2*)func_02053c6c((unsigned char*)partyMember))->vocation_950_;
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760*)&gSoundEffectManager_02108760, 1, 0);
-        arg0->unknown_1d_ = 0;
-        ActionTables_02108e10* var5 = GetActionTables_020797dc();
-        if (var5 == NULL) {
+        panel->enemyTargetSlot_1d_ = 0;
+        ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+        if (actionTables == NULL) {
             return -1;
         }
-        Struct_ov000_0217bdf4* var6 = (Struct_ov000_0217bdf4*)FindActionData_02079e2c((char*)var5, data_ov000_02183658[var4]);
-        if (var6 == NULL) {
+        Struct_ov000_0217bdf4* action = (Struct_ov000_0217bdf4*)FindActionData_02079e2c((char*)actionTables, data_ov000_02183658[vocation]);
+        if (action == NULL) {
             return -1;
         }
-        arg0->unknown_26_ = var6->unknown_4_0_;
-        func_ov000_021718a4(arg0);
-        SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)var0->unknown_188_, 0, 0x16);
-        return arg0->unknown_10_[arg0->unknown_18_];
+        panel->actionId_26_ = action->id_4_0_;
+        func_ov000_021718a4(panel);
+        SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x16);
+        return panel->windowStack_10_[panel->windowStackTop_18_];
     }
-    if (func_ov000_0217ab48(arg0)) {
-        func_ov000_0217629c(arg0);
-        arg0->unknown_10_[arg0->unknown_18_] = 0;
-        arg0->unknown_18_--;
-        arg0->unknown_23_ = -1;
-        arg0->unknown_1d_ = -1;
-        arg0->unknown_26_ = 0;
-        ConfigurePanelMenuCursors_ov000_0217ab8c(arg0, arg1, arg2);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, arg0, arg0->unknown_10_[arg0->unknown_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.unknown_0_, 0);
+    if (func_ov000_0217ab48(panel)) {
+        func_ov000_0217629c(panel);
+        panel->windowStack_10_[panel->windowStackTop_18_] = 0;
+        panel->windowStackTop_18_--;
+        panel->coupDeGraceRow_23_ = -1;
+        panel->enemyTargetSlot_1d_ = -1;
+        panel->actionId_26_ = 0;
+        ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

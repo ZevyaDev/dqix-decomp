@@ -20,7 +20,7 @@ struct Struct_02071d60;
 struct Struct_ov006_02156f04 {
     ItemData_0208358c_2 unknown_0_;
     char unknown_20_[0x50];
-    short unknown_70_;
+    short itemId_70_;
 };
 
 struct Struct_ov006_021537d0 {
@@ -28,11 +28,11 @@ struct Struct_ov006_021537d0 {
     short resultItemId_2_;
     short unknown_4_[3];
     char unknown_a_[0xa];
-    short unknown_14_;
+    short alchemiracleRecipeId_14_;
 };
 
 struct Struct_ov006_0215ffda {
-    short unknown_0_[4];
+    short itemIds_0_[4];
 };
 
 struct Struct_ov006_02154614;
@@ -60,71 +60,71 @@ extern "C" void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov006_02
 
 extern "C" const Struct_ov006_0215ffda gInitialAlchemyItemIds_ov006_0215ffda;
 
-// USA: func_ov006_0215a384
-extern "C" ARM unsigned char func_ov006_0215a384(KrakPotMenu_ov006_02157a60* arg0, int arg1) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if (var0->GetTaskStatus(arg0->loadTaskId_354_)) {
-        void* var1;
-        unsigned int var2;
-        var0->GetLoadedFileByID(arg0->loadTaskId_354_, &var1, &var2);
-        if (var1 != 0) {
-            arg0->pAllocators_c_[8].Reset();
-            Struct_ov006_0215ffda var3 = gInitialAlchemyItemIds_ov006_0215ffda;
-            ItemData_0208358c_2 var4[4];
-            unsigned char var5;
-            for (var5 = 0; var5 < 4; var5++) {
-                func_ov006_02157c78((Struct_ov006_02157a60_2*)&arg0->unknown_17c_[var5]);
-                CopyItemData_020836e4(&var4[var5], &arg0->unknown_17c_[var5].unknown_0_);
+// USA: FinishKrakPotItemDataLoad_ov006_0215a384
+extern "C" ARM unsigned char FinishKrakPotItemDataLoad_ov006_0215a384(KrakPotMenu_ov006_02157a60* menu, int isAlchemiracle) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if (backgroundLoader->GetTaskStatus(menu->loadTaskId_354_)) {
+        void* fileData;
+        unsigned int fileSize;
+        backgroundLoader->GetLoadedFileByID(menu->loadTaskId_354_, &fileData, &fileSize);
+        if (fileData != 0) {
+            menu->pAllocators_c_[8].Reset();
+            Struct_ov006_0215ffda itemIds = gInitialAlchemyItemIds_ov006_0215ffda;
+            ItemData_0208358c_2 loadedItemData[4];
+            unsigned char i;
+            for (i = 0; i < 4; i++) {
+                func_ov006_02157c78((Struct_ov006_02157a60_2*)&menu->unknown_17c_[i]);
+                CopyItemData_020836e4(&loadedItemData[i], &menu->unknown_17c_[i].unknown_0_);
             }
-            Struct_ov006_021537d0* var6 = arg0->pRecipe_34_;
-            if (var6 != 0) {
-                if (arg1)
-                    var6 = FindAlchemyRecipe_02071d60((Struct_02071d60*)arg0->unknown_14c_, var6->unknown_14_);
-                short var7 = var6->resultItemId_2_;
-                arg0->unknown_17c_[0].unknown_70_ = var7;
-                var3.unknown_0_[0] = var7;
+            Struct_ov006_021537d0* recipe = menu->pRecipe_34_;
+            if (recipe != 0) {
+                if (isAlchemiracle)
+                    recipe = FindAlchemyRecipe_02071d60((Struct_02071d60*)menu->unknown_14c_, recipe->alchemiracleRecipeId_14_);
+                short resultItemId = recipe->resultItemId_2_;
+                menu->unknown_17c_[0].itemId_70_ = resultItemId;
+                itemIds.itemIds_0_[0] = resultItemId;
             }
-            short var8 = arg0->ingredientIds_378_[0];
-            arg0->unknown_17c_[1].unknown_70_ = var8;
-            var3.unknown_0_[1] = var8;
-            short var9 = arg0->ingredientIds_378_[1];
-            arg0->unknown_17c_[2].unknown_70_ = var9;
-            var3.unknown_0_[2] = var9;
-            short var10 = arg0->ingredientIds_378_[2];
-            arg0->unknown_17c_[3].unknown_70_ = var10;
-            var3.unknown_0_[3] = var10;
-            if (arg0->pRecipe_34_ != 0) {
-                if (var3.unknown_0_[1] < 0) {
-                    short var11 = arg0->pRecipe_34_->unknown_4_[0];
-                    arg0->unknown_17c_[1].unknown_70_ = var11;
-                    var3.unknown_0_[1] = var11;
+            short firstIngredientId = menu->ingredientIds_378_[0];
+            menu->unknown_17c_[1].itemId_70_ = firstIngredientId;
+            itemIds.itemIds_0_[1] = firstIngredientId;
+            short secondIngredientId = menu->ingredientIds_378_[1];
+            menu->unknown_17c_[2].itemId_70_ = secondIngredientId;
+            itemIds.itemIds_0_[2] = secondIngredientId;
+            short thirdIngredientId = menu->ingredientIds_378_[2];
+            menu->unknown_17c_[3].itemId_70_ = thirdIngredientId;
+            itemIds.itemIds_0_[3] = thirdIngredientId;
+            if (menu->pRecipe_34_ != 0) {
+                if (itemIds.itemIds_0_[1] < 0) {
+                    short recipeFirstIngredientId = menu->pRecipe_34_->unknown_4_[0];
+                    menu->unknown_17c_[1].itemId_70_ = recipeFirstIngredientId;
+                    itemIds.itemIds_0_[1] = recipeFirstIngredientId;
                 }
-                if (var3.unknown_0_[2] < 0) {
-                    short var12 = arg0->pRecipe_34_->unknown_4_[1];
-                    arg0->unknown_17c_[2].unknown_70_ = var12;
-                    var3.unknown_0_[2] = var12;
+                if (itemIds.itemIds_0_[2] < 0) {
+                    short recipeSecondIngredientId = menu->pRecipe_34_->unknown_4_[1];
+                    menu->unknown_17c_[2].itemId_70_ = recipeSecondIngredientId;
+                    itemIds.itemIds_0_[2] = recipeSecondIngredientId;
                 }
-                if (var3.unknown_0_[3] < 0) {
-                    short var13 = arg0->pRecipe_34_->unknown_4_[2];
-                    arg0->unknown_17c_[3].unknown_70_ = var13;
-                    var3.unknown_0_[3] = var13;
+                if (itemIds.itemIds_0_[3] < 0) {
+                    short recipeThirdIngredientId = menu->pRecipe_34_->unknown_4_[2];
+                    menu->unknown_17c_[3].itemId_70_ = recipeThirdIngredientId;
+                    itemIds.itemIds_0_[3] = recipeThirdIngredientId;
                 }
             }
-            func_020deef4((int)var4, (int)var1, var2, var3.unknown_0_, 4);
-            if (var3.unknown_0_[1] == var3.unknown_0_[2] && var3.unknown_0_[2] > 0)
-                CopyItemData_020836e4(&var4[2], &var4[1]);
-            if (var3.unknown_0_[1] == var3.unknown_0_[3] && var3.unknown_0_[3] > 0)
-                CopyItemData_020836e4(&var4[3], &var4[1]);
-            if (var3.unknown_0_[2] == var3.unknown_0_[3] && var3.unknown_0_[3] > 0)
-                CopyItemData_020836e4(&var4[3], &var4[2]);
-            for (var5 = 0; var5 < 4; var5++)
-                CopyItemData_020836e4(&arg0->unknown_17c_[var5].unknown_0_, &var4[var5]);
-            func_ov006_02156f04(arg0->unknown_10_, arg0->unknown_17c_);
+            func_020deef4((int)loadedItemData, (int)fileData, fileSize, itemIds.itemIds_0_, 4);
+            if (itemIds.itemIds_0_[1] == itemIds.itemIds_0_[2] && itemIds.itemIds_0_[2] > 0)
+                CopyItemData_020836e4(&loadedItemData[2], &loadedItemData[1]);
+            if (itemIds.itemIds_0_[1] == itemIds.itemIds_0_[3] && itemIds.itemIds_0_[3] > 0)
+                CopyItemData_020836e4(&loadedItemData[3], &loadedItemData[1]);
+            if (itemIds.itemIds_0_[2] == itemIds.itemIds_0_[3] && itemIds.itemIds_0_[3] > 0)
+                CopyItemData_020836e4(&loadedItemData[3], &loadedItemData[2]);
+            for (i = 0; i < 4; i++)
+                CopyItemData_020836e4(&menu->unknown_17c_[i].unknown_0_, &loadedItemData[i]);
+            func_ov006_02156f04(menu->unknown_10_, menu->unknown_17c_);
         }
-        var0->RemoveTask(arg0->loadTaskId_354_);
-        arg0->loadTaskId_354_ = -1;
+        backgroundLoader->RemoveTask(menu->loadTaskId_354_);
+        menu->loadTaskId_354_ = -1;
     }
-    if (arg0->loadTaskId_354_ == -1)
+    if (menu->loadTaskId_354_ == -1)
         return 1;
     return 0;
 }

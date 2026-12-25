@@ -76,7 +76,7 @@ extern "C" void SetMotionKeepingAnimation_02033b58(Struct_02033b58*, unsigned ch
 extern "C" int IsOnLadder_02039d7c(char*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
-extern "C" void func_02053ec8(void*, int);
+extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
 extern "C" void func_02053f04(void*);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
@@ -140,7 +140,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
         Struct_ov017_021bb27c_3* party = (Struct_ov017_021bb27c_3*)GetParty_02010828(gameState);
         for (int i = 0; i < party->unknown_f7c_; i++) {
             Struct_ov017_021bb27c_2* partyMemberBase = (Struct_ov017_021bb27c_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, party->unknown_f78_[i]);
-            if (partyMemberBase) { func_02053ec8(partyMemberBase, 0); func_02053f04(partyMemberBase); }
+            if (partyMemberBase) { SetPartyMemberFieldAbsence_02053ec8(partyMemberBase, 0); func_02053f04(partyMemberBase); }
         }
         if (eventTask->unknown_12_) {
             GetOwnPartyLeaderObjectIndex_020100b0(gameState);

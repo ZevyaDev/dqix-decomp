@@ -13,7 +13,7 @@ extern "C" unsigned short func_ov023_021f6f10(void*);
 extern "C" void* GetMenuObjectStringList_ov023_021fa598(void*);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void* func_020d6c00(void);
-extern "C" int func_020ab7a8(void* arg0, int arg1);
+extern "C" int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCopySource);
 struct GlobalFlags_02038598_4;
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
@@ -53,7 +53,7 @@ extern "C" ARM int RecoverAdventureLog_ov004_0216dd78(void* menu) {
     messageWindow->hasNextPageMarker_19ca_ = 0;
     messageWindow->isNextPageMarkerVisible_19af_ = 0;
 
-    int recoveryResult = func_020ab7a8((void*)data_ov004_02171034.pSaveProgress_10_, isRunning);
+    int recoveryResult = CopySaveOverOtherCopy_020ab7a8((void*)data_ov004_02171034.pSaveProgress_10_, isRunning);
     if (recoveryResult == 5) {
         ClearGlobalFlags_020466f4(globalFlags, 0x80);
         data_ov004_02171034.pSaveProgress_10_[1] = 0;

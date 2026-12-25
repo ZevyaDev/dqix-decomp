@@ -9,7 +9,7 @@ struct Struct_ov000_0215833c {
     unsigned char unknown_3c_6_ : 1;
     unsigned char unknown_3c_7_ : 1;
     char unknown_3d_[0x7f - 0x3d];
-    unsigned char unknown_7f_[3];
+    unsigned char wearOffCounts_7f_[3];
 };
 
 struct Struct_ov000_0215767c_10 {
@@ -34,54 +34,54 @@ extern "C" void ClearSleep_02088390(void* stats);
 extern "C" int IsConfused_ov000_021543f4(GameObject* combatant);
 extern "C" void ClearConfusion_020883fc(void* stats);
 
-// USA: func_ov000_0215833c
-extern "C" ARM int func_ov000_0215833c(struct Random* arg0, int arg1, Struct_ov000_0215767c_10* arg2) {
-    unsigned char* var0;
-    GameObject* var1 = GameState::GetInstance()->GetCombatantByIndex(arg1);
-    if (var1 == 0) {
+// USA: TryRecoverFromIncapacitatingEffect_ov000_0215833c
+extern "C" ARM int TryRecoverFromIncapacitatingEffect_ov000_0215833c(struct Random* random, int actorIndex, Struct_ov000_0215767c_10* plannedAction) {
+    unsigned char* wearOffCounts;
+    GameObject* actor = GameState::GetInstance()->GetCombatantByIndex(actorIndex);
+    if (actor == 0) {
         return 0;
     }
-    if (SLEEP(var1)->unknown_3c_6_) {
-        arg2->unknown_b_0_ = 1;
+    if (SLEEP(actor)->unknown_3c_6_) {
+        plannedAction->unknown_b_0_ = 1;
     }
-    float var2 = (float)NextRandomMax(arg0, 100) / 100.0f;
-    var0 = SLEEP(var1)->unknown_7f_;
+    float roll = (float)NextRandomMax(random, 100) / 100.0f;
+    wearOffCounts = SLEEP(actor)->wearOffCounts_7f_;
 
-    if (func_ov000_02156038(var1)) {
-        if (var0[0] != 0) {
-            int var3 = var0[0] - 1;
-            float var4 = data_ov000_02182ad4[var3 & 0xff];
-            var0[0] = var3;
-            if (var4 > var2) {
-                var0[0] = 0;
-                ClearParalysis_020882dc(var1->currentStats_);
-                arg2->unknown_0_ = 0x384;
-                arg2->targetCount_9_ = 0;
+    if (func_ov000_02156038(actor)) {
+        if (wearOffCounts[0] != 0) {
+            int paralysisWearOffCount = wearOffCounts[0] - 1;
+            float paralysisRecoveryChance = data_ov000_02182ad4[paralysisWearOffCount & 0xff];
+            wearOffCounts[0] = paralysisWearOffCount;
+            if (paralysisRecoveryChance > roll) {
+                wearOffCounts[0] = 0;
+                ClearParalysis_020882dc(actor->currentStats_);
+                plannedAction->unknown_0_ = 0x384;
+                plannedAction->targetCount_9_ = 0;
                 return 1;
             }
         }
-    } else if (IsAsleep_020882f8((unsigned char*)var1->currentStats_)) {
-        if (var0[1] != 0) {
-            int var5 = var0[1] - 1;
-            float var6 = data_ov000_02182bd4[var5 & 0xff];
-            var0[1] = var5;
-            if (var6 > var2) {
-                var0[1] = 0;
-                ClearSleep_02088390(var1->currentStats_);
-                arg2->unknown_0_ = 0x385;
-                arg2->targetCount_9_ = 0;
+    } else if (IsAsleep_020882f8((unsigned char*)actor->currentStats_)) {
+        if (wearOffCounts[1] != 0) {
+            int sleepWearOffCount = wearOffCounts[1] - 1;
+            float sleepRecoveryChance = data_ov000_02182bd4[sleepWearOffCount & 0xff];
+            wearOffCounts[1] = sleepWearOffCount;
+            if (sleepRecoveryChance > roll) {
+                wearOffCounts[1] = 0;
+                ClearSleep_02088390(actor->currentStats_);
+                plannedAction->unknown_0_ = 0x385;
+                plannedAction->targetCount_9_ = 0;
                 return 1;
             }
         }
-    } else if (IsConfused_ov000_021543f4(var1) && var0[2] != 0) {
-        int var7 = var0[2] - 1;
-        float var8 = data_ov000_02182ad4[var7 & 0xff];
-        var0[2] = var7;
-        if (var8 > var2) {
-            var0[2] = 0;
-            ClearConfusion_020883fc(var1->currentStats_);
-            arg2->unknown_0_ = 0x3aa;
-            arg2->targetCount_9_ = 0;
+    } else if (IsConfused_ov000_021543f4(actor) && wearOffCounts[2] != 0) {
+        int confusionWearOffCount = wearOffCounts[2] - 1;
+        float confusionRecoveryChance = data_ov000_02182ad4[confusionWearOffCount & 0xff];
+        wearOffCounts[2] = confusionWearOffCount;
+        if (confusionRecoveryChance > roll) {
+            wearOffCounts[2] = 0;
+            ClearConfusion_020883fc(actor->currentStats_);
+            plannedAction->unknown_0_ = 0x3aa;
+            plannedAction->targetCount_9_ = 0;
             return 1;
         }
     }

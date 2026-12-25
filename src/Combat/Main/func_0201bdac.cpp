@@ -33,7 +33,7 @@ extern "C" void func_020d9850(Struct_0201bdac_3* arg0);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 
 struct Struct_0201bdac_4;
-extern "C" int func_02086b98(Struct_0201bdac_4* arg0);
+extern "C" int IsPartyDead_02086b98(Struct_0201bdac_4* party);
 
 // USA: RunPendingZoneRequests_0201bdac
 extern "C" ARM void RunPendingZoneRequests_0201bdac(unsigned char* zone) {
@@ -76,7 +76,7 @@ extern "C" ARM void RunPendingZoneRequests_0201bdac(unsigned char* zone) {
     }
 
     if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-        if (func_02086b98((Struct_0201bdac_4*)party) != 0 || (*(zone + 0x2000 + Enum_0201bdac_1860) & 8)) {
+        if (IsPartyDead_02086b98((Struct_0201bdac_4*)party) != 0 || (*(zone + 0x2000 + Enum_0201bdac_1860) & 8)) {
             func_ov017_021aa4cc(gameResources, 1);
         }
     }

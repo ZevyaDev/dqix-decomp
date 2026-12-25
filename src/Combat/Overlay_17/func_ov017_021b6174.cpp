@@ -8,7 +8,7 @@
 
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_02017098(void* arg0, int arg1);
+extern "C" void BreakPotOrBarrel_02017098(void* zone, int index);
 struct ActiveZone_020fdd44;
 extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone_020fdd44* zones, int zoneId);
@@ -22,7 +22,7 @@ extern "C" ARM void func_ov017_021b6174(int arg0, int arg1, int arg2) {
 	void* var1 = func_0205ec34();
 	unsigned short var2 = *(unsigned short*)var0;
 	if (arg0 == var2) {
-		func_02017098(var0, arg1);
+		BreakPotOrBarrel_02017098(var0, arg1);
 	}
 	struct ActiveZone_020fdd44* var3 = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), arg0);
 	if (var3 != NULL) {

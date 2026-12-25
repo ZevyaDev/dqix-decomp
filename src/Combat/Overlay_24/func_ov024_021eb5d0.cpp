@@ -338,7 +338,7 @@ extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" void SetActionResultFlag_ov000_02159eac(void* battle, void* flags, unsigned char flagIndex);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*, void*, int);
 extern "C" void AppendTargetResult_ov000_0215ffc4(void* target, void* result, int listIndex);
-extern "C" int func_ov000_021573a8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int RollMPAbsorption_ov000_021573a8(void* random, int actorIndex, int targetIndex, int damage);
 extern "C" struct Struct_ov024_021eb5d0_6* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResult_ov000_0215ccbc(void* battle, struct Struct_ov024_021eb5d0_6* result, void* combatant, short amount, short currHP, int currMP, unsigned long long flags, unsigned char isCriticalHit);
 extern "C" struct Struct_ov024_021eb5d0_8* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
@@ -379,7 +379,7 @@ extern "C" void func_ov024_021e80e4(struct Struct_ov024_021ea4d0* arg0, struct S
 extern "C" unsigned short func_ov024_021e99d8(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eb5d0_9* arg1, struct Struct_ov024_021eaa50_2* arg2);
 extern "C" void* GetBattleScene_ov000_02160130();
 extern "C" char* GetBattleUI_ov000_02160f08(void* battleScene);
-extern "C" int func_020ddb38(int arg0, int arg1, void* arg2, void* arg3);
+extern "C" int ConsumeBattleItem_020ddb38(int memberIndex, int itemIndex, void* panel, void* random);
 extern "C" int IsProtagonistOrProtagonistCompanion_ov000_0215fd24(int, int);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(unsigned short memberIndex, int requestModelLoad);
 extern "C" void AddCombatantMessageResult_ov000_021584e8(void* battle, void* result, void* combatant, void* actor, int messageId, int flagIndex);
@@ -816,7 +816,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             }
             int absorbedMP = 0;
             if (appliedActionData->idWord_4_.id_0_0_ == 1 || appliedActionData->idWord_4_.id_0_0_ == 2) {
-                absorbedMP = func_ov000_021573a8(actionRunner->pBattle_10_, actorIndex, currentTargetIndex, targetDamage);
+                absorbedMP = RollMPAbsorption_ov000_021573a8(actionRunner->pBattle_10_, actorIndex, currentTargetIndex, targetDamage);
                 if (absorbedMP > 0) {
                     struct Struct_ov024_021eb5d0_12* absorbTarget = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, currentTargetIndex);
                     int targetMPLeft = 0;
@@ -1050,7 +1050,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
 found:
     battleUIBytes = battleUIBytes + 0xd0;
     if (battleUIBytes == 0) return;
-    if (func_020ddb38(userIndex, panel->selectedItemIndex_22_, panel, actionRunner->pBattle_10_) != 2) return;
+    if (ConsumeBattleItem_020ddb38(userIndex, panel->selectedItemIndex_22_, panel, actionRunner->pBattle_10_) != 2) return;
     if (IsProtagonistOrProtagonistCompanion_ov000_0215fd24((int)actionRunner->pBattle_10_, action->pFirstActor_10_->combatantIndex_20_) != 0) {
         SendPartyMemberEquippedItems_ov017_021c3fb4(action->pFirstActor_10_->combatantIndex_20_, 1);
     }

@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_02053ec8(void*, int);
+extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
 
 // USA: func_ov023_021f50fc
 extern "C" ARM void func_ov023_021f50fc(void) {
@@ -12,7 +12,7 @@ extern "C" ARM void func_ov023_021f50fc(void) {
         unsigned char* var3 = var1 + var2;
         GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, var3[0xf78]);
         if (var4 != 0) {
-            func_02053ec8(var4, 2);
+            SetPartyMemberFieldAbsence_02053ec8(var4, 2);
         }
     }
 }

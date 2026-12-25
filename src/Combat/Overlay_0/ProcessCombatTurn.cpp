@@ -75,7 +75,7 @@ struct Struct_ov000_0215767c_2 {
     char unknown_0_[0x8e00];
     unsigned char unknown_8e00_;
     char unknown_8e01_[0x8e14 - 0x8e01];
-    signed char unknown_8e14_;
+    signed char battleOutcome_8e14_;
     char unknown_8e15_[0x8e18 - 0x8e15];
     char* unknown_8e18_;
     char unknown_8e1c_[4];
@@ -163,7 +163,7 @@ extern "C" void MoveActorMessagesToNewAction_ov000_0215c2d0(void* battle, Struct
 extern "C" void SplitOmnipotenseTargets_ov000_0215b278(void* battle, Struct_ov000_0215767c_10* action);
 extern "C" void func_ov000_0215ae80(void* arg0);
 extern "C" void RaiseFeelTheBurnTension_ov000_0215b5a0(void* battle, Struct_ov000_0215767c_10* action);
-extern "C" void func_ov000_0215ab88(void* arg0);
+extern "C" void AppendRageActionsToTurn_ov000_0215ab88(void* battle);
 extern "C" void func_ov000_0215b198(void* arg0);
 extern "C" void EndRageAtGoneTargets_ov000_0215c4cc(void* battle);
 
@@ -502,7 +502,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         }
         func_ov000_02157d3c(arg0, var67, var66);
         arg0->unknown_8e24_++;
-        if (arg0->unknown_8e14_ != 0) {
+        if (arg0->battleOutcome_8e14_ != 0) {
             MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
             MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
             MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
@@ -515,7 +515,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         }
         func_ov000_0215ae80(arg0);
         RaiseFeelTheBurnTension_ov000_0215b5a0(arg0, var67);
-        func_ov000_0215ab88(arg0);
+        AppendRageActionsToTurn_ov000_0215ab88(arg0);
         func_ov000_0215b198(arg0);
         if (var66 == 0) {
             MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
@@ -594,19 +594,19 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                     RunBattleAction_ov024_021eb5d0(&var83, arg0, var72, var71, 1);
                     func_ov000_02157d3c(arg0, var72, 0);
                     arg0->unknown_8e24_++;
-                    if (arg0->unknown_8e14_ == 0) {
+                    if (arg0->battleOutcome_8e14_ == 0) {
                         SplitOmnipotenseTargets_ov000_0215b278(arg0, var67);
                     }
                     MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
-                    if (arg0->unknown_8e14_ == 0) {
+                    if (arg0->battleOutcome_8e14_ == 0) {
                         func_ov000_0215ae80(arg0);
                         RaiseFeelTheBurnTension_ov000_0215b5a0(arg0, var72);
-                        func_ov000_0215ab88(arg0);
+                        AppendRageActionsToTurn_ov000_0215ab88(arg0);
                         func_ov000_0215b198(arg0);
                     }
                     MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var72);
                     MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var72);
-                    if (arg0->unknown_8e14_ == 0) {
+                    if (arg0->battleOutcome_8e14_ == 0) {
                         EndRageAtGoneTargets_ov000_0215c4cc(arg0);
                     }
                 }
@@ -618,7 +618,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
             MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
         }
-        if (arg0->unknown_8e14_ != 0) {
+        if (arg0->battleOutcome_8e14_ != 0) {
             break;
         }
     }

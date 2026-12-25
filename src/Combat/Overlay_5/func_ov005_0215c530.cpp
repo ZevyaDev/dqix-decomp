@@ -11,56 +11,56 @@ enum Enum_ov005_0215c530
 struct Struct_ov005_0215c530_4
 {
     unsigned int unknown_0_0_ : 7;
-    unsigned int unknown_0_7_ : 4;
+    unsigned int equipmentType_0_7_ : 4;
     unsigned int unknown_1_3_ : 18;
-    unsigned int unknown_3_5_ : 1;
-    unsigned int unknown_3_6_ : 2;
-    unsigned int unknown_4_0_ : 12;
+    unsigned int isHeroOnly_3_5_ : 1;
+    unsigned int requiredRevocations_3_6_ : 2;
+    unsigned int vocationMask_4_0_ : 12;
     unsigned int unknown_5_4_ : 15;
-    unsigned int unknown_7_3_ : 1;
-    unsigned int unknown_7_4_ : 1;
-    unsigned int unknown_7_5_ : 1;
+    unsigned int isEquippableByMale_7_3_ : 1;
+    unsigned int isEquippableByFemale_7_4_ : 1;
+    unsigned int isGenderLockedWithAward_7_5_ : 1;
     unsigned int unknown_7_6_ : 2;
     char unknown_8_[0x20 - 8];
 };
 
 struct Struct_ov005_0215c530_6
 {
-    Struct_ov005_0215c530_4* unknown_0_;
+    Struct_ov005_0215c530_4* pEquipData_0_;
     int unknown_4_;
     unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
     char unknown_c_[0x18 - 0xc];
-    short unknown_18_;
+    short itemId_18_;
     char unknown_1a_[0x20 - 0x1a];
 };
 
 struct Struct_ov005_0215c530_7
 {
-    short unknown_0_;
-    unsigned short unknown_2_0_ : 4;
+    short itemId_0_;
+    unsigned short category_2_0_ : 4;
     unsigned short unknown_2_4_ : 12;
     unsigned int unknown_4_0_ : 7;
-    unsigned int unknown_4_7_ : 4;
-    unsigned int unknown_5_3_ : 12;
-    unsigned int unknown_6_7_ : 1;
-    unsigned int unknown_7_0_ : 2;
-    unsigned int unknown_7_2_ : 1;
-    unsigned int unknown_7_3_ : 1;
-    unsigned int unknown_7_4_ : 1;
+    unsigned int equipmentType_4_7_ : 4;
+    unsigned int vocationMask_5_3_ : 12;
+    unsigned int isHeroOnly_6_7_ : 1;
+    unsigned int requiredRevocations_7_0_ : 2;
+    unsigned int isEquippableByMale_7_2_ : 1;
+    unsigned int isEquippableByFemale_7_3_ : 1;
+    unsigned int isGenderLockedWithAward_7_4_ : 1;
     unsigned int unknown_7_5_ : 3;
 };
 
 struct Struct_ov005_0215c530
 {
-    Struct_ov005_0215c530* unknown_0_;
+    Struct_ov005_0215c530* pNext_0_;
     char unknown_4_[4];
-    short unknown_8_;
+    short itemId_8_;
 };
 
 struct Struct_ov005_0215c530_2
 {
-    short unknown_0_;
+    short itemId_0_;
     char unknown_2_[0x1c - 2];
 };
 
@@ -96,33 +96,33 @@ struct Struct_ov005_0215c530_3
 #else
     char unknown1_0_[0x1244];
 #endif
-    ItemInfoPanel_ov003_02178910 unknown_1244_;
+    ItemInfoPanel_ov003_02178910 itemInfoPanel_1244_;
 #if defined(jpn)
     char unknown_1934_[0x1958 - 0x1240 - sizeof(ItemInfoPanel_ov003_02178910)];
 #else
     char unknown_19bc_[0x19e0 - 0x1244 - sizeof(ItemInfoPanel_ov003_02178910)];
 #endif
-    Struct_ov005_0215c530* unknown_19e0_;
+    Struct_ov005_0215c530* pFirstSortEntry_19e0_;
     char unknown_19e4_[8];
-    Struct_01ff8b48_22 unknown_19ec_;
-    char unknown_19f4_[0x2d90 - 0x19f4];
+    Struct_01ff8b48_22 equipItemTable_19ec_;
+    char keyCursor_19f4_[0x2d90 - 0x19f4];
     Struct_ov005_0215c530_2 itemSlots_2d90_[24];
     char unknown_3030_[0x3d98 - 0x3030];
-    short unknown_3d98_[8];
+    short bagCapacities_3d98_[8];
     char unknown_3da8_[2];
-    unsigned char unknown_3daa_;
+    unsigned char bagIconStep_3daa_;
     char unknown_3dab_[0x3db9 - 0x3dab];
-    unsigned char unknown_3db9_;
+    unsigned char previousMode_3db9_;
     char unknown_3dba_[0x3dbb - 0x3dba];
     signed char selectionIndex_3dbb_;
     unsigned char categoryIndex_3dbc_;
-    signed char unknown_3dbd_;
+    signed char page_3dbd_;
     char unknown_3dbe_;
-    signed char unknown_3dbf_;
+    signed char previousPage_3dbf_;
     char unknown_3dc0_[0x3dcc - 0x3dc0];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[0x3dd4 - 0x3dd0];
-    unsigned char unknown_3dd4_[8];
+    unsigned char sortOrders_3dd4_[8];
 };
 
 struct Struct_ov005_0215c530_5
@@ -132,7 +132,7 @@ struct Struct_ov005_0215c530_5
 #else
     char unknown1_0_[0x4fc];
 #endif
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 };
 
 struct ItemData_02083508_2;
@@ -165,167 +165,167 @@ extern unsigned char data_ov005_0215cd08[];
 extern unsigned char data_ov005_0215cd00[];
 extern char gSoundEffectManager_02108760[];
 
-// USA: func_ov005_0215c530
-extern "C" ARM void func_ov005_0215c530(Struct_ov005_0215c530_3* arg0)
+// USA: SortEquipMenuBagItems_ov005_0215c530
+extern "C" ARM void SortEquipMenuBagItems_ov005_0215c530(Struct_ov005_0215c530_3* equipMenuUI)
 {
-    unsigned char* var0 = (unsigned char*)GetParty_02010828(GameState::GetInstance());
-    int var1 = arg0->unknown_3d98_[arg0->categoryIndex_3dbc_];
-    short* var2 = GetEquipmentBagItemIds_0207c5f8(var0 + 0x1d4, data_ov005_0215cd08[arg0->categoryIndex_3dbc_]);
-    signed char* var3 = GetEquipmentBagCounts_0207c60c(var0 + 0x1d4, data_ov005_0215cd08[arg0->categoryIndex_3dbc_]);
-    func_0207c51c(var0 + 0x1d4, data_ov005_0215cd00[arg0->categoryIndex_3dbc_]);
+    unsigned char* party = (unsigned char*)GetParty_02010828(GameState::GetInstance());
+    int capacity = equipMenuUI->bagCapacities_3d98_[equipMenuUI->categoryIndex_3dbc_];
+    short* itemIds = GetEquipmentBagItemIds_0207c5f8(party + 0x1d4, data_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
+    signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd08[equipMenuUI->categoryIndex_3dbc_]);
+    func_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
 
-    int var4 = 0;
-    int var5 = 0;
-    if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 0 || arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 1)
+    int isSorted = 0;
+    int isByEquippable = 0;
+    if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 0 || equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 1)
     {
-        ResetItemSortOrder_ov023_021e1518(&arg0->unknown_19e0_);
-        func_ov023_021e1b5c(&arg0->unknown_19e0_, -1, data_ov005_0215cd00[arg0->categoryIndex_3dbc_], -1);
-        var4 = 1;
+        ResetItemSortOrder_ov023_021e1518(&equipMenuUI->pFirstSortEntry_19e0_);
+        func_ov023_021e1b5c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
+        isSorted = 1;
     }
-    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 3)
+    else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 3)
     {
-        ResetItemSortOrder_ov023_021e1518(&arg0->unknown_19e0_);
-        func_ov023_021e1b0c(&arg0->unknown_19e0_, -1, data_ov005_0215cd00[arg0->categoryIndex_3dbc_], -1);
-        var4 = 1;
+        ResetItemSortOrder_ov023_021e1518(&equipMenuUI->pFirstSortEntry_19e0_);
+        func_ov023_021e1b0c(&equipMenuUI->pFirstSortEntry_19e0_, -1, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_], -1);
+        isSorted = 1;
     }
-    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 2)
+    else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 2)
     {
-        var5 = 1;
-        var4 = 1;
+        isByEquippable = 1;
+        isSorted = 1;
     }
 
-    if (var4)
+    if (isSorted)
     {
-        int var6 = arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].unknown_0_;
-        short var7[0x110];
-        unsigned char var8[0x110];
-        for (int var9 = 0; var9 < 0x110; var9++)
+        int selectedItemId = equipMenuUI->itemSlots_2d90_[equipMenuUI->selectionIndex_3dbb_].itemId_0_;
+        short sortedItemIds[0x110];
+        unsigned char sortedCounts[0x110];
+        for (int i = 0; i < 0x110; i++)
         {
-            var7[var9] = Enum_ov005_0215c530_m1;
-            var8[var9] = 0;
+            sortedItemIds[i] = Enum_ov005_0215c530_m1;
+            sortedCounts[i] = 0;
         }
-        if (!var5)
+        if (!isByEquippable)
         {
-            Struct_ov005_0215c530* var10 = arg0->unknown_19e0_;
-            int var11 = 0;
-            while (var10)
+            Struct_ov005_0215c530* sortEntry = equipMenuUI->pFirstSortEntry_19e0_;
+            int sortedCount = 0;
+            while (sortEntry)
             {
-                for (int var12 = 0; var12 < var1; var12++)
+                for (int i = 0; i < capacity; i++)
                 {
-                    if (var10->unknown_8_ == var2[var12])
+                    if (sortEntry->itemId_8_ == itemIds[i])
                     {
-                        var7[var11] = var2[var12];
-                        var8[var11] = var3[var12];
-                        var11++;
-                        var10 = var10->unknown_0_;
+                        sortedItemIds[sortedCount] = itemIds[i];
+                        sortedCounts[sortedCount] = counts[i];
+                        sortedCount++;
+                        sortEntry = sortEntry->pNext_0_;
                         break;
                     }
-                    if (var12 == var1 - 1)
-                        var10 = var10->unknown_0_;
+                    if (i == capacity - 1)
+                        sortEntry = sortEntry->pNext_0_;
                 }
             }
         }
         else
         {
-            signed char var13 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->unknown_4fc_;
-            Struct_ov005_0215c530_6 var14;
-            Struct_ov005_0215c530_4 var15;
-            InitItemData_020de1d4((ItemData_02083508_2*)&var14);
-            memset(&var15, 0, 0x20);
-            var14.unknown_0_ = &var15;
-            int var16 = 0;
-            int var17 = 0;
-            for (int var18 = 0; var18 < var1; var18++)
+            signed char memberIndex = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3])->memberIndex_4fc_;
+            Struct_ov005_0215c530_6 item;
+            Struct_ov005_0215c530_4 equipData;
+            InitItemData_020de1d4((ItemData_02083508_2*)&item);
+            memset(&equipData, 0, 0x20);
+            item.pEquipData_0_ = &equipData;
+            int equippableCount = 0;
+            int restrictedCount = 0;
+            for (int i = 0; i < capacity; i++)
             {
-                short var19 = var2[var18];
-                if (var19 > 0)
+                short itemId = itemIds[i];
+                if (itemId > 0)
                 {
-                    InitItemData_020de1d4((ItemData_02083508_2*)&var14);
-                    memset(&var15, 0, 0x20);
-                    Struct_ov005_0215c530_7* var20;
-                    var14.unknown_0_ = &var15;
-                    var20 = func_ov023_021db08c(&arg0->unknown_19ec_, var19);
-                    if (var20)
+                    InitItemData_020de1d4((ItemData_02083508_2*)&item);
+                    memset(&equipData, 0, 0x20);
+                    Struct_ov005_0215c530_7* equipRecord;
+                    item.pEquipData_0_ = &equipData;
+                    equipRecord = func_ov023_021db08c(&equipMenuUI->equipItemTable_19ec_, itemId);
+                    if (equipRecord)
                     {
-                        var14.unknown_18_ = var20->unknown_0_;
-                        var14.category_8_0_ = var20->unknown_2_0_;
-                        var15.unknown_0_0_ = var20->unknown_4_0_;
-                        var15.unknown_0_7_ = var20->unknown_4_7_;
-                        var15.unknown_4_0_ = var20->unknown_5_3_;
-                        var15.unknown_3_5_ = var20->unknown_6_7_;
-                        var15.unknown_3_6_ = var20->unknown_7_0_;
-                        var15.unknown_7_3_ = var20->unknown_7_2_;
-                        var15.unknown_7_4_ = var20->unknown_7_3_;
-                        var15.unknown_7_5_ = var20->unknown_7_4_;
+                        item.itemId_18_ = equipRecord->itemId_0_;
+                        item.category_8_0_ = equipRecord->category_2_0_;
+                        equipData.unknown_0_0_ = equipRecord->unknown_4_0_;
+                        equipData.equipmentType_0_7_ = equipRecord->equipmentType_4_7_;
+                        equipData.vocationMask_4_0_ = equipRecord->vocationMask_5_3_;
+                        equipData.isHeroOnly_3_5_ = equipRecord->isHeroOnly_6_7_;
+                        equipData.requiredRevocations_3_6_ = equipRecord->requiredRevocations_7_0_;
+                        equipData.isEquippableByMale_7_3_ = equipRecord->isEquippableByMale_7_2_;
+                        equipData.isEquippableByFemale_7_4_ = equipRecord->isEquippableByFemale_7_3_;
+                        equipData.isGenderLockedWithAward_7_5_ = equipRecord->isGenderLockedWithAward_7_4_;
                     }
-                    if (GetEquipRestrictions_020dd4c4(var13, &var14))
+                    if (GetEquipRestrictions_020dd4c4(memberIndex, &item))
                     {
-                        var17++;
+                        restrictedCount++;
                     }
                     else
                     {
-                        var7[var16] = var2[var18];
-                        var8[var16] = var3[var18];
-                        var16++;
-                        var2[var18] = Enum_ov005_0215c530_m1;
-                        var3[var18] = 0;
+                        sortedItemIds[equippableCount] = itemIds[i];
+                        sortedCounts[equippableCount] = counts[i];
+                        equippableCount++;
+                        itemIds[i] = Enum_ov005_0215c530_m1;
+                        counts[i] = 0;
                     }
                 }
             }
-            func_0207c51c(var0 + 0x1d4, data_ov005_0215cd00[arg0->categoryIndex_3dbc_]);
-            memcpy(var7 + var16, var2, var17 * 2);
-            memcpy(var8 + var16, var3, var17);
+            func_0207c51c(party + 0x1d4, data_ov005_0215cd00[equipMenuUI->categoryIndex_3dbc_]);
+            memcpy(sortedItemIds + equippableCount, itemIds, restrictedCount * 2);
+            memcpy(sortedCounts + equippableCount, counts, restrictedCount);
         }
-        memcpy(var2, var7, var1 * 2);
-        memcpy(var3, var8, var1);
+        memcpy(itemIds, sortedItemIds, capacity * 2);
+        memcpy(counts, sortedCounts, capacity);
 
-        int var21 = arg0->selectionIndex_3dbb_;
-        if (var21 >= 8 && var21 < 0x18)
+        int selectedCell = equipMenuUI->selectionIndex_3dbb_;
+        if (selectedCell >= 8 && selectedCell < 0x18)
         {
-            int var22 = -1;
-            for (int var23 = 0; var23 < var1; var23++)
+            int newSlot = -1;
+            for (int i = 0; i < capacity; i++)
             {
-                if (var6 == var2[var23])
+                if (selectedItemId == itemIds[i])
                 {
-                    var22 = (short)var23;
+                    newSlot = (short)i;
                     break;
                 }
             }
-            if (var22 >= 0)
+            if (newSlot >= 0)
             {
-                arg0->unknown_3dbf_ = arg0->unknown_3dbd_;
-                arg0->unknown_3dbd_ = var22 / 16;
-                int var24 = arg0->selectionIndex_3dbb_;
-                arg0->selectionIndex_3dbb_ = var22 % 16 + 8;
-                if (var24 != arg0->selectionIndex_3dbb_)
+                equipMenuUI->previousPage_3dbf_ = equipMenuUI->page_3dbd_;
+                equipMenuUI->page_3dbd_ = newSlot / 16;
+                int previousSelectionIndex = equipMenuUI->selectionIndex_3dbb_;
+                equipMenuUI->selectionIndex_3dbb_ = newSlot % 16 + 8;
+                if (previousSelectionIndex != equipMenuUI->selectionIndex_3dbb_)
                 {
-                    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, 4, (unsigned char)arg0->selectionIndex_3dbb_);
-                    SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
+                    PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, 4, (unsigned char)equipMenuUI->selectionIndex_3dbb_);
+                    SetMenuCursorIndex_0205bb04(equipMenuUI->keyCursor_19f4_, equipMenuUI->selectionIndex_3dbb_ - 8);
                 }
             }
         }
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
     }
 
-    if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 0 || arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 1)
+    if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 0 || equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 1)
     {
-        arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] = 3;
-        arg0->unknown_3dcc_ |= 0x800;
+        equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] = 3;
+        equipMenuUI->flags_3dcc_ |= 0x800;
     }
-    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 3)
+    else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 3)
     {
-        arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] = 2;
-        arg0->unknown_3dcc_ |= 0x800;
+        equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] = 2;
+        equipMenuUI->flags_3dcc_ |= 0x800;
     }
-    else if (arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] == 2)
+    else if (equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] == 2)
     {
-        arg0->unknown_3dd4_[arg0->categoryIndex_3dbc_] = 1;
-        arg0->unknown_3dcc_ |= 0x800;
+        equipMenuUI->sortOrders_3dd4_[equipMenuUI->categoryIndex_3dbc_] = 1;
+        equipMenuUI->flags_3dcc_ |= 0x800;
     }
-    FillEquipMenuItemGrid_ov005_021555c0(arg0);
-    Enum_ov005_0215c530 var25 = (Enum_ov005_0215c530)arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].unknown_0_;
-    SetItemInfoPanelItem_ov023_021dcae0(&arg0->unknown_1244_, var25);
-    arg0->unknown_3dcc_ |= 0x40;
-    arg0->unknown_3daa_ = 0;
-    SetEquipMenuMode_ov005_0215792c(arg0, arg0->unknown_3db9_);
+    FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
+    Enum_ov005_0215c530 shownItemId = (Enum_ov005_0215c530)equipMenuUI->itemSlots_2d90_[equipMenuUI->selectionIndex_3dbb_].itemId_0_;
+    SetItemInfoPanelItem_ov023_021dcae0(&equipMenuUI->itemInfoPanel_1244_, shownItemId);
+    equipMenuUI->flags_3dcc_ |= 0x40;
+    equipMenuUI->bagIconStep_3daa_ = 0;
+    SetEquipMenuMode_ov005_0215792c(equipMenuUI, equipMenuUI->previousMode_3db9_);
 }

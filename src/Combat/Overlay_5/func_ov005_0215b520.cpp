@@ -73,7 +73,7 @@ struct Struct_ov005_02153ba4 {
     signed char unknown_2_;
     unsigned char unknown_3_;
     void* unknown_4_;
-    Struct_ov005_0215b520* unknown_8_;
+    Struct_ov005_0215b520* pItemSprite_8_;
     int unknown_c_, unknown_10_, unknown_14_;
     short unknown_18_;
 };

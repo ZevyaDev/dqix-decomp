@@ -96,40 +96,40 @@ extern "C" ARM void func_ov015_0218f794(Struct_ov015_0218bcb0* arg0)
     unsigned short var1[0x20];
 
     Struct_ov015_0218f794* var2 = GetMessageWindow_020421a0();
-    if (arg0->unknown_1c_ == 0 || arg0->unknown_1c_ == 1)
+    if (arg0->modelType_1c_ == 0 || arg0->modelType_1c_ == 1)
     {
-        PRINT_HEAP(gFaceMemoryUsageFormat_ov015_0219417c, arg0->unknown_8_[2]);
+        PRINT_HEAP(gFaceMemoryUsageFormat_ov015_0219417c, arg0->pModelAllocators_8_[2]);
         PREPARE_TEXT();
         DRAW_LINE(0);
-        PRINT_HEAP(gHairMemoryUsageFormat_ov015_02194192, arg0->unknown_8_[3]);
+        PRINT_HEAP(gHairMemoryUsageFormat_ov015_02194192, arg0->pModelAllocators_8_[3]);
         PREPARE_TEXT();
         DRAW_LINE(0xa);
-        PRINT_HEAP(gHelmetMemoryUsageFormat_ov015_021941a8, arg0->unknown_8_[7]);
+        PRINT_HEAP(gHelmetMemoryUsageFormat_ov015_021941a8, arg0->pModelAllocators_8_[7]);
         PREPARE_TEXT();
         var2->unknown_19b0_ = 1;
         DRAW_LINE(0x14);
-        PRINT_HEAP(gClothesMemoryUsageFormat_ov015_021941be, arg0->unknown_8_[0]);
+        PRINT_HEAP(gClothesMemoryUsageFormat_ov015_021941be, arg0->pModelAllocators_8_[0]);
         PREPARE_TEXT();
         DRAW_LINE(0x1e);
-        PRINT_HEAP(gArmMemoryUsageFormat_ov015_021941d4, arg0->unknown_8_[5]);
+        PRINT_HEAP(gArmMemoryUsageFormat_ov015_021941d4, arg0->pModelAllocators_8_[5]);
         PREPARE_TEXT();
         DRAW_LINE(0x28);
-        PRINT_HEAP(gTrousersMemoryUsageFormat_ov015_021941ea, arg0->unknown_8_[1]);
+        PRINT_HEAP(gTrousersMemoryUsageFormat_ov015_021941ea, arg0->pModelAllocators_8_[1]);
         PREPARE_TEXT();
         DRAW_LINE(0x32);
-        PRINT_HEAP(gShoesMemoryUsageFormat_ov015_02194200, arg0->unknown_8_[6]);
+        PRINT_HEAP(gShoesMemoryUsageFormat_ov015_02194200, arg0->pModelAllocators_8_[6]);
         PREPARE_TEXT();
         DRAW_LINE(0x3c);
-        PRINT_HEAP(gWeaponMemoryUsageFormat_ov015_02194216, arg0->unknown_8_[8]);
+        PRINT_HEAP(gWeaponMemoryUsageFormat_ov015_02194216, arg0->pModelAllocators_8_[8]);
         PREPARE_TEXT();
         DRAW_LINE(0x46);
-        PRINT_HEAP(gShieldMemoryUsageFormat_ov015_0219422c, arg0->unknown_8_[9]);
+        PRINT_HEAP(gShieldMemoryUsageFormat_ov015_0219422c, arg0->pModelAllocators_8_[9]);
         PREPARE_TEXT();
         DRAW_LINE(0x50);
     }
     else
     {
-        PRINT_HEAP(gMemoryUsageFormat_ov015_02194242, arg0->unknown_8_[0]);
+        PRINT_HEAP(gMemoryUsageFormat_ov015_02194242, arg0->pModelAllocators_8_[0]);
         PREPARE_TEXT();
         DRAW_LINE(0);
     }

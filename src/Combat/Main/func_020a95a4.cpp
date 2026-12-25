@@ -109,7 +109,7 @@ struct Struct_020a95a4_6 {
     unsigned short equipmentItemIds_1f30_[0x3f0];
     unsigned char equipmentCounts_2710_[0x3f0];
     unsigned char unknown_2b00_[8];
-    unsigned char secondItemBag_2b08_[0x128];
+    unsigned char importantBag_2b08_[0x128];
     int gold_2c30_;
     int depositedGold_2c34_;
     int extraRosterSlots_2c38_;
@@ -228,7 +228,7 @@ extern "C" ARM int func_020a95a4(Struct_020a95a4_6* arg0, Struct_020a95a4_5* arg
         func_0207c6a8(var1->unknown_1d4_, var10, arg0->unknown_2b00_[var10]);
     }
 
-    memcpy(var1->unknown_e04_, arg0->secondItemBag_2b08_, sizeof(arg0->secondItemBag_2b08_));
+    memcpy(var1->unknown_e04_, arg0->importantBag_2b08_, sizeof(arg0->importantBag_2b08_));
     func_020a093c((struct Struct_0208660c*)var1->unknown_e04_, (int)var1->unknown_e10_, (int)var1->unknown_ecc_, 0x5e);
     var1->gold_f6c_ = arg0->gold_2c30_;
     var1->depositedGold_f68_ = arg0->depositedGold_2c34_;

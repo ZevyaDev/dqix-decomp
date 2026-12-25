@@ -90,7 +90,7 @@ extern "C" void func_020a1df8(int);
 extern "C" void PushSubOverlay_020a1ef0(int);
 extern "C" void SetMainScreenOnTop_ov017_021b1ca8(int);
 extern "C" void InitVRAMBankSwitch_020979c0(VRAMBankSwitch_020979c0*, unsigned char);
-extern "C" void func_ov006_02157a60(Struct_ov017_021b1564*);
+extern "C" void InitKrakPotMenu_ov006_02157a60(Struct_ov017_021b1564*);
 extern "C" void AllocateKrakPotMenuBuffers_ov006_021576a0(Struct_ov017_021b1564*, SafeAllocator*, void*);
 extern "C" int UpdateVRAMBankSwitchLoad_02097a04(VRAMBankSwitch_020979c0*);
 extern "C" void SaveMainBGControl_02074af4(void*);
@@ -102,7 +102,7 @@ extern "C" void UnloadZone_ov017_0219bf74();
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" void UnloadFieldObjects_ov017_021a316c(GameResources*);
 extern "C" void SuspendNPCGraphics_0203d008(unsigned char*);
-extern "C" int func_ov006_02157d7c(Struct_ov017_021b1564*, unsigned int);
+extern "C" int UpdateKrakPotMenu_ov006_02157d7c(Struct_ov017_021b1564*, unsigned int);
 extern "C" void ReleaseKrakPotMenu_ov006_02157cc0(Struct_ov017_021b1564*);
 extern "C" void RestoreVRAMBanks_02097b34(VRAMBankSwitch_020979c0*);
 extern "C" void FreeKrakPotTaskMemory_ov017_021b14ec(Struct_ov017_021b1564_7*);
@@ -212,7 +212,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
         PushSubOverlay_020a1ef0(1);
         SetMainScreenOnTop_ov017_021b1ca8(1);
         InitVRAMBankSwitch_020979c0(task->pBankSwitch_1c_, 2);
-        func_ov006_02157a60(data_ov017_021d83ec);
+        InitKrakPotMenu_ov006_02157a60(data_ov017_021d83ec);
         if (task->isOpenedFromRecordsMenu_49_) data_ov017_021d83ec->flags_394_ |= 2;
         AllocateKrakPotMenuBuffers_ov006_021576a0(data_ov017_021d83ec, &task->allocator_8_, characterDataBlock->characterData_1000_);
         ++task->state_48_;
@@ -241,7 +241,7 @@ extern "C" ARM void UpdateKrakPotTask_ov017_021b1564(Struct_ov017_021b1564_7* ta
     } else if (task->state_48_ == 4) {
         SuspendNPCGraphics_0203d008((unsigned char*)GetNPCManager_0203cf4c());
         unsigned int tickCount = GameState::GetInstance()->GetTickCount();
-        if (!func_ov006_02157d7c(data_ov017_021d83ec, tickCount)) return;
+        if (!UpdateKrakPotMenu_ov006_02157d7c(data_ov017_021d83ec, tickCount)) return;
         task->hasHostDisconnected_4a_ = data_ov017_021d83ec->hasHostDisconnected_434_;
         ++task->state_48_;
         return;

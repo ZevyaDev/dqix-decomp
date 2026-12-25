@@ -32,7 +32,7 @@ extern "C" void* GetZoneAndSavedCamera_02010768(void* gameState);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" void* GetNPCManager_0203cf4c(void);
-extern "C" void* func_0203d004(void* arg0);
+extern "C" void* GetNPCSpriteCache_0203d004(void* npcManager);
 extern "C" void* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" int* GetNPCData_02040528(int* npc);
 struct NPCSpriteCache_0204027c_2;
@@ -134,7 +134,7 @@ extern "C" ARM unsigned short UpdateEventHostLostState_ov001_02155dd0(Struct_ov0
         if (npc != 0) {
             unsigned char* npcData = (unsigned char*)GetNPCData_02040528(npc);
             if (npcData[2] == 3) {
-                Struct_0204039c* spriteCache = (Struct_0204039c*)func_0203d004(npcManager);
+                Struct_0204039c* spriteCache = (Struct_0204039c*)GetNPCSpriteCache_0203d004(npcManager);
 #if defined(jpn)
                 sprintf(spriteFileName, spriteFileNameFormat, npcData + 0x10);
 #else

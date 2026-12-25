@@ -119,7 +119,7 @@ extern "C" ARM void StartZoneMonsterLoad_ov017_021b478c(Struct_ov017_021b478c* t
         if (activeGrotto->floorMap_.pMapData == NULL || zone->unknown_424_ != 0) {
             return;
         }
-        func_0201a300(zone, floor, task->pActiveZone_8_, 0, 0);
+        BuildGrottoNodeGraph_0201a300(zone, floor, task->pActiveZone_8_, 0, 0);
     }
     task->pActiveZone_8_->hasNodeGraph_c_ = 1;
     task->loadTaskId_c_ = loader->QueueLoadFile(gZoneMonsterIdsScriptPath_ov017_021d7b3a, NULL);

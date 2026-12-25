@@ -38,7 +38,7 @@ struct Struct_ov003_02154af4_3 {
     char unknown_3ee_[2];
     unsigned char isQuestersRest_3f0_;
     unsigned char isReturningToReception_3f1_;
-    char unknown_3f2_;
+    char isFree_3f2_;
     unsigned char isUnattended_3f3_;
     unsigned char isHostDisconnected_3f4_;
     unsigned char isSleeping_3f5_;

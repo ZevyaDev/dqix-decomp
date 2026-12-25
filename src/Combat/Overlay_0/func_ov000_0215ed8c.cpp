@@ -27,7 +27,7 @@ struct Struct_ov000_0215ed8c_3 {
 };
 struct Struct_ov000_0215767c_2 {
     char unknown_0_[0x81b1];
-    unsigned char unknown_81b1_0_ : 4;
+    unsigned char livingEnemyCount_81b1_0_ : 4;
     unsigned char unknown_81b1_4_ : 2;
     unsigned char unknown_81b1_6_ : 2;
     char unknown_81b2_[2];
@@ -38,7 +38,7 @@ struct Struct_ov000_0215767c_2 {
 };
 extern "C" Struct_02070b6c_4* FindMonsterBattleData_02070fd0(Struct_02070b6c_3*, int);
 extern "C" int IsScriptedBattle_020a3694(int*);
-extern "C" void func_02089630(Struct_ov000_0215ed8c_4*, Struct_0200f3a4_15*, int);
+extern "C" void InitEnemyCombatStats_02089630(Struct_ov000_0215ed8c_4*, Struct_0200f3a4_15*, int);
 
 // USA: func_ov000_0215ed8c
 extern "C" ARM void func_ov000_0215ed8c(Struct_ov000_0215767c_2* arg0) {
@@ -68,7 +68,7 @@ extern "C" ARM void func_ov000_0215ed8c(Struct_ov000_0215767c_2* arg0) {
             var8 = &arg0->unknown_8e18_->unknown_158_[var3];
             var9 = FindMonsterBattleData_02070fd0(var0, var6);
             if (var9) {
-                func_02089630(var8, &var9->unknown_2c_, IsScriptedBattle_020a3694((int*)arg0->unknown_8e18_) != 0);
+                InitEnemyCombatStats_02089630(var8, &var9->unknown_2c_, IsScriptedBattle_020a3694((int*)arg0->unknown_8e18_) != 0);
                 for (;;) {
                     if (!(var2[var11].unknown_4_ & (1 << var2[var11].unknown_0_))) break;
                     ++var2[var11].unknown_0_;

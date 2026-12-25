@@ -38,7 +38,7 @@ extern "C" unsigned char* FindMenuLayoutWindow_02081da8(MenuLayout_0207fdcc_2* m
 extern "C" int IsYesNoWindowOpen_020e28dc(YesNoWindow_020e28dc* yesNoWindow);
 extern "C" int IsTextWindowOpen_0204c7e0(unsigned char* textWindow);
 extern "C" void GetMenuLayoutTextPosition_020809c4(void* menuLayout, int windowId, int textId, short* outX, short* outY);
-extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254* animationList, int index, short x, short y);
+extern "C" void SetSpriteAnimationPosition_020e27ec(SpriteAnimationList_0205a254* spriteList, int index, short x, short y);
 
 struct Struct_ov003_0216039c {
     char unknown_0_[Enum_ov003_0216039c_804];

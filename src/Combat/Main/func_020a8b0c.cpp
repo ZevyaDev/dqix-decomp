@@ -7,12 +7,12 @@ enum { Enum_020a8b0c_14076 = 0x36fc };
 #include <GameState/GameState.h>
 #include <std_library_functions.h>
 #include "Resource/GameResources.h"
-struct Struct_020a8b0c { char unknown_0_[4]; unsigned char unknown_4_; char unknown_5_[3]; int unknown_8_, unknown_c_, unknown_10_; signed char unknown_14_; };
-struct Struct_020a8b0c_2 { Object3D unknown_0_; short unknown_ac_, targetFacing_ae_; };
-struct Struct_020a8b0c_3 { char unknown_0_[0xc]; unsigned char unknown_c_; };
+struct Struct_020a8b0c { char unknown_0_[4]; unsigned char liftedMemberBits_4_; char unknown_5_[3]; int liftSpeed_8_, liftAcceleration_c_, maxLiftSpeed_10_; signed char companionAlpha_14_; };
+struct Struct_020a8b0c_2 { Object3D obj3D_0_; short fallSpeed_ac_, targetFacing_ae_; };
+struct Struct_020a8b0c_3 { char unknown_0_[0xc]; unsigned char hasEntrySound_c_; };
 struct QueueNode_02015438;
 struct Struct_020874bc;
-struct Struct_020a8b0c_4 { char unknown_0_[Enum_020a8b0c_14076]; QueueNode_02015438** unknown_36fc_; };
+struct Struct_020a8b0c_4 { char unknown_0_[Enum_020a8b0c_14076]; QueueNode_02015438** pTaskQueue_36fc_; };
 struct Struct_02018300_3;
 struct Struct_02033834;
 extern "C" Struct_020a8b0c_3* GetZoneEntry_0200fd0c(GameState*);
@@ -25,37 +25,37 @@ extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" void func_020874bc(Struct_020874bc*, int);
 int fix32abs(int);
 extern char gSoundEffectManager_02108760;
-// USA: func_020a8b0c
-extern "C" ARM void func_020a8b0c(Struct_020a8b0c* arg0, int arg1) {
-    if (!(arg0->unknown_4_ & (1<<arg1))) return;
-    GameState* var0 = GameState::GetInstance();
-    Struct_020a8b0c_2* var1 = (Struct_020a8b0c_2*)var0->GetPartyMemberByIndex(arg1);
-    Struct_020a8b0c_3* var2 = GetZoneEntry_0200fd0c(var0);
-    Struct_020874bc* var3;
-    QueueNode_02015438** var4 = ((Struct_020a8b0c_4*)GetGameResources())->unknown_36fc_;
-    var3 = (Struct_020874bc*)GetParty_02010828(var0);
-    int var5 = var1->unknown_ac_;
-    var2->unknown_c_ = 0;
-    DisablePlayerControl_020397cc((Struct_02018300_3*)var1, 1);
-    arg0->unknown_8_+=arg0->unknown_c_;
-    if (arg0->unknown_10_ < arg0->unknown_8_) arg0->unknown_8_ = arg0->unknown_10_;
-    int var6;
-    if (GetQueueHeadType_02046b24(var4) == 3) { var6 = -3686; var1->unknown_0_.DisableFlag(0x8000100); }
+// USA: LiftPartyMember_020a8b0c
+extern "C" ARM void LiftPartyMember_020a8b0c(Struct_020a8b0c* lift, int partyMemberIndex) {
+    if (!(lift->liftedMemberBits_4_ & (1<<partyMemberIndex))) return;
+    GameState* gameState = GameState::GetInstance();
+    Struct_020a8b0c_2* partyMember = (Struct_020a8b0c_2*)gameState->GetPartyMemberByIndex(partyMemberIndex);
+    Struct_020a8b0c_3* zoneEntry = GetZoneEntry_0200fd0c(gameState);
+    Struct_020874bc* party;
+    QueueNode_02015438** taskQueue = ((Struct_020a8b0c_4*)GetGameResources())->pTaskQueue_36fc_;
+    party = (Struct_020874bc*)GetParty_02010828(gameState);
+    int previousFallSpeed = partyMember->fallSpeed_ac_;
+    zoneEntry->hasEntrySound_c_ = 0;
+    DisablePlayerControl_020397cc((Struct_02018300_3*)partyMember, 1);
+    lift->liftSpeed_8_+=lift->liftAcceleration_c_;
+    if (lift->maxLiftSpeed_10_ < lift->liftSpeed_8_) lift->liftSpeed_8_ = lift->maxLiftSpeed_10_;
+    int newFallSpeed;
+    if (GetQueueHeadType_02046b24(taskQueue) == 3) { newFallSpeed = -3686; partyMember->obj3D_0_.DisableFlag(0x8000100); }
     else {
-        var6 = var5-arg0->unknown_8_;
-        if (fix32abs(var6) < 40) {
+        newFallSpeed = previousFallSpeed-lift->liftSpeed_8_;
+        if (fix32abs(newFallSpeed) < 40) {
             UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);
             LoadExtraSoundSet_0205eb54(&gSoundEffectManager_02108760, 114, 114);
             PlayExtraSoundEffect_0205eb90(&gSoundEffectManager_02108760, 3, 0);
         }
     }
-    var1->unknown_ac_ = var6;
-    if (var6 < 0) {
-        int var7 = var1->targetFacing_ae_;
-        SetFacingInstantly_02033874((Struct_02033834*)var1, var7+labs(var6));
-        func_020874bc(var3, arg0->unknown_14_);
-        int var8 = arg0->unknown_14_;
-        if (var8 > 0) var8--;
-        arg0->unknown_14_ = var8;
+    partyMember->fallSpeed_ac_ = newFallSpeed;
+    if (newFallSpeed < 0) {
+        int facing = partyMember->targetFacing_ae_;
+        SetFacingInstantly_02033874((Struct_02033834*)partyMember, facing+labs(newFallSpeed));
+        func_020874bc(party, lift->companionAlpha_14_);
+        int alpha = lift->companionAlpha_14_;
+        if (alpha > 0) alpha--;
+        lift->companionAlpha_14_ = alpha;
     }
 }

@@ -26,9 +26,9 @@ struct Struct_02011818 {
     signed char clearedBy_13_;
     char unknown_14_[0xc];
     unsigned int location_20_;
-    unsigned char unknown_24_;
+    unsigned char treasureDiscoveryFlags_24_;
     char unknown_25_;
-    unsigned short unknown_26_;
+    unsigned short legacyMinTurns_26_;
 };
 struct Struct_ov017_021a9bf8_2 { unsigned char count_0_; unsigned char unknown_1_; TreasureMapMetadata maps_2_[99]; };
 #if defined(jpn)
@@ -78,9 +78,9 @@ extern "C" void StartMessage_0204500c(char*, char*, int
 #endif
 );
 extern "C" int GetMessageChoice_020457e0(char*);
-extern "C" void func_02011818(void*, Struct_02011818*);
+extern "C" void SetTreasureMapRequest_02011818(void*, Struct_02011818*);
 extern "C" void func_02011ab8(char*);
-extern "C" void func_02011a74(char*, unsigned int, const char*);
+extern "C" void SetTreasureMapRequestName_02011a74(char*, unsigned int, const char*);
 extern "C" void func_ov017_021a9ff0(int);
 extern "C" void* func_0205ec34();
 extern "C" int RunTrigger_020649b0(void*, int, void*);
@@ -185,15 +185,15 @@ extern "C" ARM void UpdateTreasureMapRewardTask_ov017_021a9bf8(Struct_ov017_021a
             mapRequest.seedOrMinTurns_4_ = task->seedOrLegacyBossLevel_270_;
             mapRequest.unknown_6_ = 0;
             mapRequest.location_20_ = task->mapMetadata_a_.Location;
-            func_02011818(gameState, &mapRequest);
+            SetTreasureMapRequest_02011818(gameState, &mapRequest);
             func_02011ab8((char*)gameState);
 #if defined(jpn)
-            func_02011a74((char*)gameState, 0, task->mapNameParts_20c_[0]);
-            func_02011a74((char*)gameState, 1, task->mapNameParts_20c_[1]);
-            func_02011a74((char*)gameState, 2, task->mapNameParts_20c_[2]);
-            func_02011a74((char*)gameState, 3, task->mapNameParts_20c_[3]);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, task->mapNameParts_20c_[0]);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 1, task->mapNameParts_20c_[1]);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 2, task->mapNameParts_20c_[2]);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 3, task->mapNameParts_20c_[3]);
 #else
-            func_02011a74((char*)gameState, 0, task->mapName_1ec_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, task->mapName_1ec_);
 #endif
             func_ov017_021a9ff0(0);
             task->step_8_ = 5;

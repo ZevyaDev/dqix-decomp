@@ -93,12 +93,12 @@ extern "C" int IsSceneBrightnessFading_ov020_0218d898(void* scene);
 extern "C" void UpdateSceneBrightness_ov020_0218d644(void* scene);
 extern "C" void UpdateSceneTimer_ov020_0218d854(void* scene);
 extern "C" void SetBG1Control_ov020_0218c7bc(int, int, int, int, int);
-extern "C" void func_ov020_0218cd98(void* arg0);
+extern "C" void LoadNintendoLogo_ov020_0218cd98(void* scene);
 extern "C" void LoadSquareEnixAndMobiclipLogos_ov020_0218cf8c(void* scene);
 extern "C" void LoadCompanyLogo_ov020_0218d32c(void* scene, int isSquareEnixLogo);
 extern "C" void LoadBootMenuBackgrounds_ov020_0218c98c(void* scene);
 extern "C" void func_ov020_0218c7f0(char* arg0, int arg1, int arg2);
-extern "C" void func_ov020_0218c840(void* arg0);
+extern "C" void UpdateDebugMenu_ov020_0218c840(void* scene);
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, char* text, int, int, int, int, int);
@@ -149,8 +149,8 @@ struct Struct_ov020_0218b710_4 {
 };
 
 struct Struct_ov020_0218b710_5 {
-    int unknown_0_;
-    int unknown_4_;
+    int state_0_;
+    int frameCount_4_;
     char unknown_8_[0xc - 0x8];
     char choiceList_c_[0x2c - 0xc];
     char touchMenuCursor_2c_[0x7c - 0x2c];
@@ -392,7 +392,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         func_020bbcb4();
         Swap3DBuffers_020d86d0(0, 1);
 
-        while (scene->unknown_0_ != -1) {
+        while (scene->state_0_ != -1) {
             UpdateInput_02012efc();
             if (g_keyManager.TestKeysPressed(1) || g_keyManager.TestKeysPressed(2) ||
                 g_keyManager.TestKeysPressed(0x400) || g_keyManager.TestKeysPressed(0x800) ||
@@ -446,8 +446,8 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
     ((TextureArena*)(scene->textureArena_244_))->Restore();
     InitMessageGlyphs_020432c4(messageWindow);
     ((TextureArena*)(scene->textureArena_244_))->Save();
-    scene->unknown_0_ = 100;
-    scene->unknown_4_ = -1;
+    scene->state_0_ = 100;
+    scene->frameCount_4_ = -1;
 
     if (GetGameMode_0200fb9c((char*)gameState) == 6) {
         if (GetTitleState_0201201c(gameState) == 0) {
@@ -504,7 +504,7 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
             WAIT_TIMER(scene)
 #else
             Set3DClearColorAndDepth_020c5588(0x7fff, 0x1f, 0x7fff, 0, 0);
-            func_ov020_0218cd98(scene);
+            LoadNintendoLogo_ov020_0218cd98(scene);
             TurnOnMainDisplay_020c38d4();
             *(volatile unsigned int*)0x4001000 |= 0x10000;
             scene->timerMs_4e4_ = 2000;
@@ -649,20 +649,20 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         ResetOAMManager_0203bd24(oamManager);
         ResetSoundEffects_0205e8ec((SoundEffectManager_0205e8ec*)gSoundEffectManager_02108760);
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, 2);
-        while (scene->unknown_0_ != -1) {
+        while (scene->state_0_ != -1) {
             UpdateInput_02012efc();
-            if (++scene->unknown_4_ >= 0xffffff) {
-                scene->unknown_4_ = 1;
+            if (++scene->frameCount_4_ >= 0xffffff) {
+                scene->frameCount_4_ = 1;
             }
             ResetGeometryEngine_020c52e8();
             ResetMatrixStacks_020c5414();
             *(volatile unsigned short*)0x4000060 &= 0xcfdf;
-            switch (scene->unknown_0_) {
+            switch (scene->state_0_) {
             case 100:
-                func_ov020_0218c840(scene);
+                UpdateDebugMenu_ov020_0218c840(scene);
                 break;
             default:
-                scene->unknown_0_ = -1;
+                scene->state_0_ = -1;
                 break;
             }
             Swap3DBuffers_020d86d0(0, 1);

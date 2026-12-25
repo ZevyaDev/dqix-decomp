@@ -3,7 +3,7 @@
 
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimation_0205a254_2;
-extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* animationList, int index, short x, short y);
+extern "C" void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* spriteList, int index, short x, short y);
 
 struct SpriteAnimationList_0205a330;
 

@@ -5,9 +5,9 @@
 
 struct Struct_02099d34 {
     unsigned short unknown_0_[10][2];
-    unsigned short unknown_28_[8][2];
-    unsigned short unknown_48_[8][4];
-    unsigned short unknown_88_[8][8];
+    unsigned short twoColorSkinPalettes_28_[8][2];
+    unsigned short fourColorSkinPalettes_48_[8][4];
+    unsigned short eightColorSkinPalettes_88_[8][8];
     unsigned short unknown_108_[8][2];
     unsigned short unknown_128_;
 };
@@ -41,15 +41,15 @@ extern "C" ARM void func_02099d34(Model3D* arg0, int arg1, unsigned int arg2, in
 
     switch (arg1) {
     case 1:
-        var1 = (unsigned char*)&var4->unknown_28_[arg2];
+        var1 = (unsigned char*)&var4->twoColorSkinPalettes_28_[arg2];
         var2 = 2;
         break;
     case 2:
-        var1 = (unsigned char*)&var4->unknown_48_[arg2];
+        var1 = (unsigned char*)&var4->fourColorSkinPalettes_48_[arg2];
         var2 = 4;
         break;
     case 4:
-        var1 = (unsigned char*)&var4->unknown_88_[arg2];
+        var1 = (unsigned char*)&var4->eightColorSkinPalettes_88_[arg2];
         var2 = 8;
         break;
     }

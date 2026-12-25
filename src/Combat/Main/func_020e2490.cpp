@@ -26,11 +26,11 @@ struct YesNoWindow_020e2490 {
     short cursorAnimationIndex_1c_;
     signed char cursorAnimationFlags_1e_;
     signed char unknown_1f_;
-    void* pCursorAnimationList_20_;
+    void* pSpriteList_20_;
 };
 
 // USA: InitYesNoWindow_020e2490
-extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* cursorAnimationList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex) {
+extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoWindow, int isSubScreen, int displayWindowIndex, void* spriteList, SafeAllocator* allocator, int maxSpriteCount, unsigned char firstOAMIndex) {
     yesNoWindow->cursorAnimationIndex_1c_ = 0;
     yesNoWindow->cursorAnimationFlags_1e_ = 8;
     yesNoWindow->cursorX_18_ = 0;
@@ -43,7 +43,7 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
     yesNoWindow->unknown_8_ = allocator->Allocate(maxSpriteCount * 0xc);
     yesNoWindow->unknown_c_ = (unsigned char*)allocator->Allocate(0x40);
     yesNoWindow->pWindow_10_ = (unsigned char*)allocator->Allocate(0x4c);
-    yesNoWindow->pCursorAnimationList_20_ = cursorAnimationList;
+    yesNoWindow->pSpriteList_20_ = spriteList;
 
     int i;
     for (i = 0; i < maxSpriteCount; i++) {
@@ -61,7 +61,7 @@ extern "C" ARM void InitYesNoWindow_020e2490(struct YesNoWindow_020e2490* yesNoW
     InitCanvasWindow_020e15f8((char*)yesNoWindow->pWindow_10_, isSubScreen, displayWindowIndex);
     *(void**)(yesNoWindow->pWindow_10_ + 0x4) = yesNoWindow->unknown_c_;
 
-    if (yesNoWindow->pCursorAnimationList_20_ != NULL) {
-        ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)yesNoWindow->pCursorAnimationList_20_))->Reset();
+    if (yesNoWindow->pSpriteList_20_ != NULL) {
+        ((OBJSpriteSet::List*)((struct SpriteAnimationList_02043368*)yesNoWindow->pSpriteList_20_))->Reset();
     }
 }

@@ -25,7 +25,7 @@ extern "C" void func_020e3ed8(struct Struct_020e3b8c* arg0);
 struct VocationLevelTask_020e3b8c_2 {
     unsigned char type_0_;
     unsigned char unknown_1_[7];
-    unsigned char unknown_8_;
+    unsigned char isSentToOtherConsoles_8_;
     unsigned char memberIndex_9_;
     unsigned short level_a_;
     int vocation_c_;
@@ -66,7 +66,7 @@ extern "C" ARM void func_020e3b8c(char* arg0, int arg1, int arg2, int arg3, int 
     var0->memberIndex_9_ = (unsigned char)arg1;
     var0->level_a_ = (unsigned short)arg2;
     var0->vocation_c_ = arg3;
-    var0->unknown_8_ = (arg4 != 0) ? 1 : 0;
+    var0->isSentToOtherConsoles_8_ = (arg4 != 0) ? 1 : 0;
     var0->flags_20_ = arg5;
     var0->experience_10_ = arg6;
     var0->isFullRestore_24_ = arg7;

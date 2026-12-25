@@ -6,7 +6,7 @@ extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c* node);
 struct VocationLevelTask_020e3b8c_2 {
     unsigned char type_0_;    // 0
     unsigned char unknown_1_[7];   // 1..7
-    unsigned char unknown_8_;     // 8
+    unsigned char isSentToOtherConsoles_8_;     // 8
     unsigned char memberIndex_9_;     // 9
     unsigned short level_a_;   // 0xa
     int vocation_c_;              // 0xc
@@ -27,7 +27,7 @@ extern "C" ARM void ResetVocationLevelTask_020e3c34(VocationLevelTask_020e3b8c_2
     for (i = 0; i < 2; i++) {
         task->loadTaskIds_14_[i] = -1;
     }
-    task->unknown_8_ = 0;
+    task->isSentToOtherConsoles_8_ = 0;
     task->memberIndex_9_ = 0;
     task->level_a_ = 0;
     task->vocation_c_ = 0;

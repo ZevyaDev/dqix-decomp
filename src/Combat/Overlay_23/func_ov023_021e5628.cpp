@@ -23,13 +23,13 @@ extern char gChestBoneName_ov023_021fdd10;
 
 struct Struct_ov023_021e5628 {
     Object3D bodyObject_0_;
-    Object3D legsObject_ac_;
+    Object3D trousersObject_ac_;
     Object3D faceObject_158_;
     Object3D hairObject_204_;
     Object3D unknown_2b0_;
-    Object3D armsObject_35c_;
-    Object3D feetObject_408_;
-    Object3D headgearObject_4b4_;
+    Object3D armObject_35c_;
+    Object3D shoesObject_408_;
+    Object3D helmetObject_4b4_;
     Object3D weaponObject_560_;
     Object3D shieldObject_60c_;
     unsigned char unknown_6b8_[0xc10 - 0x6b8];
@@ -60,9 +60,9 @@ extern "C" ARM void DrawCharacterModel_ov023_021e5628(Struct_ov023_021e5628* cha
     if (characterModel->bodyObject_0_.unknown_2_ >= 0) {
         characterModel->bodyObject_0_.AdvanceEffects();
         fix32_t animationTime = characterModel->bodyObject_0_.animationTime_;
-        characterModel->feetObject_408_.SetCurrentAnimationTime(animationTime);
-        characterModel->legsObject_ac_.SetCurrentAnimationTime(animationTime);
-        characterModel->armsObject_35c_.SetCurrentAnimationTime(animationTime);
+        characterModel->shoesObject_408_.SetCurrentAnimationTime(animationTime);
+        characterModel->trousersObject_ac_.SetCurrentAnimationTime(animationTime);
+        characterModel->armObject_35c_.SetCurrentAnimationTime(animationTime);
     }
     if (characterModel->bodyObject_0_.unknown_2_ <= -1) return;
 
@@ -87,7 +87,7 @@ extern "C" ARM void DrawCharacterModel_ov023_021e5628(Struct_ov023_021e5628* cha
             characterModel->faceObject_158_.SendTransformToFifo();
             characterModel->faceObject_158_.DrawSimple2(false);
             characterModel->hairObject_204_.DrawSimple2(false);
-            characterModel->headgearObject_4b4_.DrawSimple2(false);
+            characterModel->helmetObject_4b4_.DrawSimple2(false);
 
             if (characterModel->isWeaponOnBothArms_c10_ != 0) {
                 boneIndex = bodyModel->GetBoneIndex(&gRightArmBoneName_ov023_021fdcf4);
@@ -126,10 +126,10 @@ extern "C" ARM void DrawCharacterModel_ov023_021e5628(Struct_ov023_021e5628* cha
     }
 
 skipMessages:
-    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->feetObject_408_);
-    characterModel->feetObject_408_.Draw(true);
-    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->legsObject_ac_);
-    characterModel->legsObject_ac_.Draw(true);
-    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->armsObject_35c_);
-    characterModel->armsObject_35c_.Draw(true);
+    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->shoesObject_408_);
+    characterModel->shoesObject_408_.Draw(true);
+    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->trousersObject_ac_);
+    characterModel->trousersObject_ac_.Draw(true);
+    characterModel->bodyObject_0_.ApplyAnimations(&characterModel->armObject_35c_);
+    characterModel->armObject_35c_.Draw(true);
 }

@@ -56,22 +56,22 @@ struct Struct_ov006_02154614 {
     void* unknown_1e0_;
     char unknown_1e4_[0x54];
     Object3D unknown_238_;
-    Object3D unknown_2e4_;
+    Object3D potObject_2e4_;
     Object3D unknown_390_;
-    Object3D unknown_43c_;
-    Object3D unknown_4e8_;
+    Object3D effectObject_43c_;
+    Object3D itemPositionObject_4e8_;
     char unknown_594_[0x38];
     char unknown_5cc_[0x2c8];
     Struct_ov006_02156e54 unknown_894_[4];
     SafeAllocator unknown_a84_[4];
     int loadTaskId_ad4_;
-    int unknown_ad8_;
+    int bgLoadTaskId_ad8_;
     unsigned char unknown_adc_;
     unsigned char unknown_add_;
     unsigned char itemInfoLoadStep_ade_;
-    unsigned char unknown_adf_;
+    unsigned char bgLoadStep_adf_;
     unsigned char unknown_ae0_;
-    unsigned char unknown_ae1_;
+    unsigned char animationStep_ae1_;
     unsigned short flags_ae2_;
     Struct_ov006_02154614_2 itemInfoPanel_ae4_;
     SafeAllocator* unknown_1280_;
@@ -119,10 +119,10 @@ extern "C" ARM void func_ov006_02154614(Struct_ov006_02154614* arg0) {
     arg0->itemInfoPanel_ae4_.flags_774_ |= 0x10 | 0x200;
     ((OBJSpriteSet*)(arg0->unknown_1e4_))->Reset();
     arg0->unknown_238_.Initialize();
-    arg0->unknown_2e4_.Initialize();
+    arg0->potObject_2e4_.Initialize();
     arg0->unknown_390_.Initialize();
-    arg0->unknown_43c_.Initialize();
-    arg0->unknown_4e8_.Initialize();
+    arg0->effectObject_43c_.Initialize();
+    arg0->itemPositionObject_4e8_.Initialize();
     memset(arg0->unknown_594_, 0, sizeof(arg0->unknown_594_));
     arg0->unknown_18c_.ResetAllocatorPointer();
     for (unsigned char var0 = 0; var0 < 4; var0++) {
@@ -130,11 +130,11 @@ extern "C" ARM void func_ov006_02154614(Struct_ov006_02154614* arg0) {
         arg0->unknown_a84_[var0].ResetAllocatorPointer();
     }
     arg0->loadTaskId_ad4_ = -1;
-    arg0->unknown_ad8_ = -1;
+    arg0->bgLoadTaskId_ad8_ = -1;
     arg0->unknown_adc_ = 0;
     arg0->unknown_add_ = 0;
     arg0->itemInfoLoadStep_ade_ = 0;
-    arg0->unknown_adf_ = 0;
+    arg0->bgLoadStep_adf_ = 0;
     arg0->unknown_ae0_ = 0;
     arg0->flags_ae2_ = 0;
     arg0->unknown_12bb_ = 0;

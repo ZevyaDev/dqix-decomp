@@ -25,7 +25,7 @@ extern "C" unsigned char* func_02053c6c(unsigned char* arg0);
 extern "C" int AddItemToBagThenHeldItems_0207cf30(void* itemContext, short itemId, int count, unsigned char isOverflowToHeldItems);
 extern "C" void RecordObtainedItem_0207cc18(void* itemContext, struct ItemData_0201099c_9* item);
 extern "C" int AddItemToEquipmentBag_0207d134(void* itemContext, short itemId, int count);
-extern "C" int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int arg2);
+extern "C" int AddItemToImportantBag_0207d200(struct Struct_0207ccf0_4* itemContext, short itemId, int count);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -87,7 +87,7 @@ extern "C" ARM int AddItemToPartyMember_0207ccf0(struct ItemContext_0207ccf0* it
             if (inline_0207ccf0(item->category_8_0_)) {
                 if (AddItemToEquipmentBag_0207d134(itemContext, itemId, (signed char)remainingCount)) result = 1;
             } else if (item->category_8_0_ == 9) {
-                if (func_0207d200((struct Struct_0207ccf0_4*)itemContext, itemId, (signed char)remainingCount)) result = 1;
+                if (AddItemToImportantBag_0207d200((struct Struct_0207ccf0_4*)itemContext, itemId, (signed char)remainingCount)) result = 1;
             } else {
                 if (AddItemToBagThenHeldItems_0207cf30(itemContext, itemId, remainingCount, isOverflowToHeldItems)) result = 1;
             }

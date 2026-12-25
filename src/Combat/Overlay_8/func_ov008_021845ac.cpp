@@ -120,7 +120,7 @@ struct GlobalFlags_02038598_4;
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" void ClearMessageGlyphs_02045cac(MessageWindow_02045cac* window);
 extern "C" void ResetMessageWindow_02043204(char* window);
-extern "C" void func_02017d68(void* arg0);
+extern "C" void RequestBMDJEntryVisibilityRestore_02017d68(void* zone);
 extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 
@@ -178,7 +178,7 @@ extern "C" ARM void DestroyBattleRecords_ov008_021845ac(Struct_ov008_021842a0_2*
     {
         if (battleRecords->isSubScreenOnly_b24_ == 0)
         {
-            func_02017d68(GetZone3D_02012fe4());
+            RequestBMDJEntryVisibilityRestore_02017d68(GetZone3D_02012fe4());
         }
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0xf);
     }

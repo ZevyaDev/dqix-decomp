@@ -8,7 +8,7 @@ struct Struct_ov000_0215767c_8 {
 
 struct Struct_ov000_0215ab88_2 {
     char unknown_0_[0xc];
-    short unknown_c_;
+    short rageTargetIndex_c_;
 };
 
 struct BattleAction_ov000_0215440c_2 {
@@ -22,7 +22,7 @@ struct Struct_ov000_0215ab88 {
     char unknown_0_[0x138];
     unsigned char* pCurrentStats_138_;
     char unknown_13c_[0x181 - 0x13c];
-    unsigned char unknown_181_;
+    unsigned char isRageMessagePending_181_;
 };
 
 struct Struct_ov000_0215767c_2 {
@@ -31,7 +31,7 @@ struct Struct_ov000_0215767c_2 {
     char unknown_6088_[0x8e08 - 0x6088];
     unsigned char unknown_8e08_;
     char unknown_8e09_[0x8e0b - 0x8e09];
-    unsigned char unknown_8e0b_;
+    unsigned char rageActionCount_8e0b_;
     char unknown_8e0c_[0x8e24 - 0x8e0c];
     int unknown_8e24_;
 };
@@ -56,48 +56,48 @@ static inline GameObject* inline_ov000_02153aa4(int arg0) {
     return var0->GetCombatantByIndex(arg0);
 }
 
-// USA: func_ov000_0215ab88
-extern "C" ARM void func_ov000_0215ab88(Struct_ov000_0215767c_2* arg0) {
-    int var0;
-    void* var1;
-    BattleAction_ov000_0215440c_2* var2;
-    Struct_ov000_0215767c_8* var3;
-    Struct_ov000_0215ab88_2* var4;
-    GameObject* var5;
-    GameObject* var6;
-    for (var0 = arg0->unknown_8e08_; var0 < arg0->unknown_8e0b_; var0++) {
-        var1 = GetNextBattleAction_ov000_0215e9d8(arg0);
-        if (var1 == 0) {
+// USA: AppendRageActionsToTurn_ov000_0215ab88
+extern "C" ARM void AppendRageActionsToTurn_ov000_0215ab88(Struct_ov000_0215767c_2* battle) {
+    int i;
+    void* turnAction;
+    BattleAction_ov000_0215440c_2* rageAction;
+    Struct_ov000_0215767c_8* actor;
+    Struct_ov000_0215ab88_2* target;
+    GameObject* enemy;
+    GameObject* rageTarget;
+    for (i = battle->unknown_8e08_; i < battle->rageActionCount_8e0b_; i++) {
+        turnAction = GetNextBattleAction_ov000_0215e9d8(battle);
+        if (turnAction == 0) {
             return;
         }
-        InitBattleAction_ov000_02160030(var1);
-        var2 = &arg0->unknown_6060_[var0];
-        var3 = GetActionActor_ov000_02160094(var2, 0);
-        if (var3 == 0) {
+        InitBattleAction_ov000_02160030(turnAction);
+        rageAction = &battle->unknown_6060_[i];
+        actor = GetActionActor_ov000_02160094(rageAction, 0);
+        if (actor == 0) {
             continue;
         }
-        var4 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var2, 0);
-        if (var4 == 0) {
+        target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)rageAction, 0);
+        if (target == 0) {
             continue;
         }
-        var5 = inline_ov000_0215ab88(var3->unknown_20_);
-        if (var5 == 0) {
+        enemy = inline_ov000_0215ab88(actor->unknown_20_);
+        if (enemy == 0) {
             continue;
         }
-        ((Struct_ov000_0215ab88*)var5)->unknown_181_ = 0;
-        if (IsDead_02010088((Struct_02010088*)var5)) {
+        ((Struct_ov000_0215ab88*)enemy)->isRageMessagePending_181_ = 0;
+        if (IsDead_02010088((Struct_02010088*)enemy)) {
             continue;
         }
-        if (HasLeftBattle_ov000_02153c0c(var5)) {
+        if (HasLeftBattle_ov000_02153c0c(enemy)) {
             continue;
         }
-        var6 = inline_ov000_02153aa4(var4->unknown_c_);
-        if (var6 == 0 || IsDead_02010088((Struct_02010088*)var6) || HasLeftBattle_ov000_02153c0c(var6)) {
-            ClearRage_02088e64(((Struct_ov000_0215ab88*)var5)->pCurrentStats_138_);
+        rageTarget = inline_ov000_02153aa4(target->rageTargetIndex_c_);
+        if (rageTarget == 0 || IsDead_02010088((Struct_02010088*)rageTarget) || HasLeftBattle_ov000_02153c0c(rageTarget)) {
+            ClearRage_02088e64(((Struct_ov000_0215ab88*)enemy)->pCurrentStats_138_);
             continue;
         }
-        memcpy(var1, var2, sizeof(BattleAction_ov000_0215440c_2));
-        arg0->unknown_8e24_++;
+        memcpy(turnAction, rageAction, sizeof(BattleAction_ov000_0215440c_2));
+        battle->unknown_8e24_++;
     }
-    arg0->unknown_8e08_ = arg0->unknown_8e0b_;
+    battle->unknown_8e08_ = battle->rageActionCount_8e0b_;
 }

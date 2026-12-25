@@ -45,5 +45,5 @@ extern "C" ARM int func_ov015_0218ef7c(Struct_ov015_0218ef7c_2* arg0, Struct_ov0
         arg0->unknown_1c_ = var0;
         break;
     }
-    return func_ov015_0218bcb0(arg0);
+    return AllocateViewerModelBuffers_ov015_0218bcb0(arg0);
 }

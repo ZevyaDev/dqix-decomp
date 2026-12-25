@@ -41,11 +41,11 @@ extern "C" ARM int FormatPartyMemberPartFileName_02072e94(char* fileName, int me
     Struct_02072e94* appearance = (Struct_02072e94*)GetAppearance_02052e2c((Struct_02052e2c*)partyMemberBase);
     int gender = appearance->gender_14_0_;
     int graphicNumber = GetItemGraphicNumber_020de234(itemData, appearance->gender_14_0_);
-    ItemData_02015ef4_4* headItemData = NULL;
+    ItemData_02015ef4_4* helmetItemData = NULL;
     ItemData_02015ef4_4* bodyItemData = NULL;
     if (equipment != NULL) {
         bodyItemData = (ItemData_02015ef4_4*)equipment;
-        headItemData = (ItemData_02015ef4_4*)((char*)equipment + 0xe0);
+        helmetItemData = (ItemData_02015ef4_4*)((char*)equipment + 0xe0);
     }
     Struct_020e8834 fileExtension = gCharacterModelExtension_020e8834;
     char variantSuffix[2] = {};
@@ -56,21 +56,21 @@ extern "C" ARM int FormatPartyMemberPartFileName_02072e94(char* fileName, int me
         variantSuffix[1] = 0;
         graphicNumber += appearance->hairColor_15_0_;
     }
-    int headGraphicNumber = -1;
-    if (headItemData != NULL && headItemData->itemId_18_ > -1) {
-        headGraphicNumber = GetItemGraphicNumber_020de234(headItemData, gender);
+    int helmetGraphicNumber = -1;
+    if (helmetItemData != NULL && helmetItemData->itemId_18_ > -1) {
+        helmetGraphicNumber = GetItemGraphicNumber_020de234(helmetItemData, gender);
     }
     if (partIndex == 3) {
         variantSuffix[0] = 'a';
         variantSuffix[1] = 0;
-        if (headGraphicNumber >= 0) {
-            unsigned int headGraphicGroup = headGraphicNumber / 100;
-            if (headGraphicGroup < 10) {
+        if (helmetGraphicNumber >= 0) {
+            unsigned int helmetGraphicGroup = helmetGraphicNumber / 100;
+            if (helmetGraphicGroup < 10) {
                 Struct_020e883c hairVariantLetters = gHairModelVariantLetterTable_020e883c;
-                char hairVariantLetter = hairVariantLetters.letters_0_[headGraphicGroup];
+                char hairVariantLetter = hairVariantLetters.letters_0_[helmetGraphicGroup];
                 if (hairVariantLetter == 0) return 0;
                 variantSuffix[0] = hairVariantLetter;
-                if (headGraphicGroup == 3 && gender == 0 && appearance->itemIds_0_[3] == 9001) {
+                if (helmetGraphicGroup == 3 && gender == 0 && appearance->itemIds_0_[3] == 9001) {
                     variantSuffix[0] = 'f';
                 }
             } else {

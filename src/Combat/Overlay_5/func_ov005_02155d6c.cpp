@@ -39,7 +39,7 @@ struct Struct_ov005_02153ba4 {
     signed char unknown_2_;
     unsigned char unknown_3_;
     Struct_ov005_02155d6c* unknown_4_;
-    Struct_ov005_02155d6c_2* unknown_8_;
+    Struct_ov005_02155d6c_2* pItemSprite_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
         } else if (arg0->unknown_3da8_ == 1) {
             Struct_ov005_02153ba4* var2 = &arg0->unknown_2d90_[arg0->unknown_3dac_];
             Struct_ov005_02155d6c* var3 = var2->unknown_4_;
-            Struct_ov005_02155d6c_2* var4 = var2->unknown_8_;
+            Struct_ov005_02155d6c_2* var4 = var2->pItemSprite_8_;
             if (var2->unknown_14_ == 0) {
                 ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var2);
                 ((TextureArena*)((char*)var3))->Restore();
@@ -132,7 +132,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                 Struct_ov005_02153ba4* var8 = &arg0->unknown_2d90_[var7];
                 Struct_ov005_02155d6c* var9 = var8->unknown_4_;
                 int var10 = var8->unknown_14_;
-                Struct_ov005_02155d6c_2* var11 = var8->unknown_8_;
+                Struct_ov005_02155d6c_2* var11 = var8->pItemSprite_8_;
                 if (var10 >= 0) {
                     ReleaseEquipMenuCellSprite_ov005_02155d38((Struct_ov005_021556e4_2*)var8);
                     ((TextureArena*)((char*)var9))->Restore();
@@ -167,7 +167,7 @@ extern "C" ARM void func_ov005_02155d6c(Struct_ov005_02153954* arg0) {
                     break;
                 Struct_ov005_02153ba4* var15 = &arg0->unknown_2d90_[var14];
                 Struct_ov005_02155d6c* var16 = var15->unknown_4_;
-                Struct_ov005_02155d6c_2* var17 = var15->unknown_8_;
+                Struct_ov005_02155d6c_2* var17 = var15->pItemSprite_8_;
                 if (var15->unknown_3_ != 0) {
                     var13++;
                     continue;

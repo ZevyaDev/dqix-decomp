@@ -23,36 +23,36 @@ extern "C" void func_02046608(void* arg0, unsigned char arg1, const char* arg2, 
 
 struct Struct_ov005_02158b3c_6 {
     char unknown_0_[LOW_REGION(0x4f8, 0x4fc)];
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 };
 
 struct Struct_ov005_02158b3c_7 {
     char unknown_0_[LOW_REGION(0x144, 0x150)];
-    void* unknown_150_;
+    void* pPartyMemberData_150_;
 };
 
 struct Struct_ov005_02158b3c {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
     char unknown_1a_[0x20 - 0x1a];
 };
 
 struct Struct_ov005_02158b3c_2 {
     char unknown_0_[0x10];
-    void* unknown_10_;
+    void* pTargetNoun_10_;
     void* unknown_14_;
-    void* unknown_18_;
+    void* pItemNoun_18_;
 };
 
 struct Struct_ov005_02158b3c_3 {
-    void* unknown_0_;
-    void* unknown_4_;
+    void* pSingularText_0_;
+    void* pPluralText_4_;
     void* unknown_8_;
 };
 
 struct Struct_ov005_02158b3c_4 {
-    char unknown_0_[0x80];
-    char unknown_80_[0x80];
+    char pluralText_0_[0x80];
+    char singularText_80_[0x80];
 };
 
 struct Struct_ov005_02153ba4 {
@@ -60,7 +60,7 @@ struct Struct_ov005_02153ba4 {
     signed char unknown_2_;
     unsigned char unknown_3_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pItemSprite_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -69,16 +69,16 @@ struct Struct_ov005_02153ba4 {
 
 struct Struct_ov005_02158b3c_5 {
     char unknown_0_[0xdf8];
-    Struct_0201099c_3 unknown_df8_;
+    Struct_0201099c_3 stringList_df8_;
     char unknown_e00_[LOW_REGION(0x2d08, 0x2d90) - 0xdf8 - sizeof(Struct_0201099c_3)];
-    Struct_ov005_02153ba4 unknown_2d90_[24];
+    Struct_ov005_02153ba4 itemSlots_2d90_[24];
     char unknown_3030_[0x3dbb - 0x3030];
-    signed char unknown_3dbb_;
-    unsigned char unknown_3dbc_;
+    signed char selectionIndex_3dbb_;
+    unsigned char categoryIndex_3dbc_;
     char unknown_3dbd_[LOW_REGION(0x3d44, 0x3dcc) - LOW_REGION(0x3d35, 0x3dbd)];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     char unknown_3dd0_[LOW_REGION(0x3d49, 0x3dd1) - LOW_REGION(0x3d48, 0x3dd0)];
-    unsigned char unknown_3dd1_;
+    unsigned char messageCode_3dd1_;
 };
 
 #if defined(jpn)
@@ -86,101 +86,101 @@ extern "C" void func_020de968(int arg0, char* arg1);
 extern "C" void SetMessageString_02046574(void*, int, char*);
 #endif
 
-// USA: func_ov005_02158b3c
-extern "C" ARM int func_ov005_02158b3c(void* arg0, void* arg1) {
-    if (arg1 == 0) return 0;
-    Struct_ov005_02158b3c_2* var0 = (Struct_ov005_02158b3c_2*)GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var0);
-    GameState* var1 = GameState::GetInstance();
+// USA: BuildEquipMenuMessage_ov005_02158b3c
+extern "C" ARM int BuildEquipMenuMessage_ov005_02158b3c(void* equipMenuUI, void* textBuffer) {
+    if (textBuffer == 0) return 0;
+    Struct_ov005_02158b3c_2* messageWindow = (Struct_ov005_02158b3c_2*)GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
+    GameState* gameState = GameState::GetInstance();
 #if defined(jpn)
-    int var3 = ((Struct_ov005_02158b3c_6*)GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]))->unknown_4fc_;
+    int memberIndex = ((Struct_ov005_02158b3c_6*)GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]))->memberIndex_4fc_;
 #else
-    Struct_ov005_02158b3c_6* var2 = (Struct_ov005_02158b3c_6*)GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    int var3 = var2->unknown_4fc_;
+    Struct_ov005_02158b3c_6* equipMenu = (Struct_ov005_02158b3c_6*)GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+    int memberIndex = equipMenu->memberIndex_4fc_;
 #endif
-    Struct_ov005_02158b3c_7* var4 = (Struct_ov005_02158b3c_7*)GetPartyMemberBaseByIndex_0200ff1c(var1, var3);
-    if (var4 == 0) return 0;
+    Struct_ov005_02158b3c_7* member = (Struct_ov005_02158b3c_7*)GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (member == 0) return 0;
 
 #if defined(jpn)
-    SetMessageString_02046574(var0, 1, *(char**)((char*)var4 + 0x134));
+    SetMessageString_02046574(messageWindow, 1, *(char**)((char*)member + 0x134));
 #else
-    Struct_ov005_02158b3c_3 var5;
-    InitPartyMemberNoun_020e4bf4(&var5, var3);
-    var0->unknown_10_ = &var5;
-    Struct_ov005_02158b3c_4 var6;
-    __clear(var6.unknown_80_, 0x80);
-    __clear(var6.unknown_0_, 0x80);
-    Struct_ov005_02158b3c_3 var7;
-    InitNoun_020e46c4(&var7);
-    var7.unknown_0_ = var6.unknown_80_;
-    var7.unknown_4_ = var6.unknown_0_;
+    Struct_ov005_02158b3c_3 memberNoun;
+    InitPartyMemberNoun_020e4bf4(&memberNoun, memberIndex);
+    messageWindow->pTargetNoun_10_ = &memberNoun;
+    Struct_ov005_02158b3c_4 itemNameBuffers;
+    __clear(itemNameBuffers.singularText_80_, 0x80);
+    __clear(itemNameBuffers.pluralText_0_, 0x80);
+    Struct_ov005_02158b3c_3 itemNoun;
+    InitNoun_020e46c4(&itemNoun);
+    itemNoun.pSingularText_0_ = itemNameBuffers.singularText_80_;
+    itemNoun.pPluralText_4_ = itemNameBuffers.pluralText_0_;
 
 #endif
-    Struct_ov005_02158b3c_5* var8 = (Struct_ov005_02158b3c_5*)arg0;
-    if (var8->unknown_3dcc_ & 0x8000) {
-        unsigned char var9 = func_ov005_0215a930(arg0, var8->unknown_3dbc_);
-        Struct_ov005_02158b3c* var10 = (Struct_ov005_02158b3c*)((char*)var4->unknown_150_ + 0x194) + var9;
-        if (var10) {
-            ClearMessageParams_02046380(var0);
+    Struct_ov005_02158b3c_5* menuUI = (Struct_ov005_02158b3c_5*)equipMenuUI;
+    if (menuUI->flags_3dcc_ & 0x8000) {
+        unsigned char equipmentSlot = func_ov005_0215a930(equipMenuUI, menuUI->categoryIndex_3dbc_);
+        Struct_ov005_02158b3c* equippedItem = (Struct_ov005_02158b3c*)((char*)member->pPartyMemberData_150_ + 0x194) + equipmentSlot;
+        if (equippedItem) {
+            ClearMessageParams_02046380(messageWindow);
 #if defined(jpn)
-            char var11[0x40];
-            __clear(var11, 0x40);
-            func_020de968(var10->unknown_18_, var11);
-            SetMessageString_02046574(var0, 0, var11);
+            char equippedItemName[0x40];
+            __clear(equippedItemName, 0x40);
+            func_020de968(equippedItem->itemId_18_, equippedItemName);
+            SetMessageString_02046574(messageWindow, 0, equippedItemName);
 #else
-            func_020dcf7c(var10->unknown_18_, &var7);
-            var0->unknown_18_ = &var7;
+            func_020dcf7c(equippedItem->itemId_18_, &itemNoun);
+            messageWindow->pItemNoun_18_ = &itemNoun;
 #endif
         }
-        var8->unknown_3dcc_ &= ~0x8000;
+        menuUI->flags_3dcc_ &= ~0x8000;
     } else {
-        signed char var12 = var8->unknown_3dbb_;
-        short var13 = var8->unknown_2d90_[var12].itemId_0_;
+        signed char selectedCell = menuUI->selectionIndex_3dbb_;
+        short itemId = menuUI->itemSlots_2d90_[selectedCell].itemId_0_;
 #if defined(jpn)
-        char var14[0x40];
-        __clear(var14, 0x40);
-        func_020de968(var13, var14);
-        SetMessageString_02046574(var0, 0, var14);
+        char itemName[0x40];
+        __clear(itemName, 0x40);
+        func_020de968(itemId, itemName);
+        SetMessageString_02046574(messageWindow, 0, itemName);
 #else
-        func_020dcf7c(var13, &var7);
-        var0->unknown_18_ = &var7;
+        func_020dcf7c(itemId, &itemNoun);
+        messageWindow->pItemNoun_18_ = &itemNoun;
 #endif
     }
 
-    int var15 = 0xe3;
-    unsigned char var16 = var8->unknown_3dd1_;
-    int var17 = -1;
-    if (var16 <= 7) var15 = 0xb4;
-    switch (var16) {
+    int wrapWidth = 0xe3;
+    unsigned char messageCode = menuUI->messageCode_3dd1_;
+    int stringId = -1;
+    if (messageCode <= 7) wrapWidth = 0xb4;
+    switch (messageCode) {
     case 0: break;
-    case 2: var17 = 0x2711; break;
-    case 3: var17 = 0x2712; break;
-    case 1: var17 = 0x2713; break;
-    case 4: var17 = 0x2714; break;
-    case 5: var17 = 0x2715; break;
-    case 6: var17 = 0x2716; break;
-    case 7: var17 = 0x2717; break;
-    case 8: var17 = 0x2af8; break;
-    case 9: var17 = 0x2af9; break;
-    case 10: var17 = 0x2afa; break;
-    case 11: var17 = 0x2afb; break;
-    case 12: var17 = 0x2afc; break;
-    case 13: var17 = 0x2afd; break;
-    case 14: var17 = 0x2afe; break;
+    case 2: stringId = 0x2711; break;
+    case 3: stringId = 0x2712; break;
+    case 1: stringId = 0x2713; break;
+    case 4: stringId = 0x2714; break;
+    case 5: stringId = 0x2715; break;
+    case 6: stringId = 0x2716; break;
+    case 7: stringId = 0x2717; break;
+    case 8: stringId = 0x2af8; break;
+    case 9: stringId = 0x2af9; break;
+    case 10: stringId = 0x2afa; break;
+    case 11: stringId = 0x2afb; break;
+    case 12: stringId = 0x2afc; break;
+    case 13: stringId = 0x2afd; break;
+    case 14: stringId = 0x2afe; break;
     }
 
-    if (var17 >= 0) {
-        sprintf((char*)arg1, ((char*)((StringList*)(&var8->unknown_df8_))->GetString(var17)));
+    if (stringId >= 0) {
+        sprintf((char*)textBuffer, ((char*)((StringList*)(&menuUI->stringList_df8_))->GetString(stringId)));
     }
 #if !defined(jpn)
-    char var18[0x800];
-    __clear(var18, 0x800);
-    func_02046608(var0, 10, (const char*)arg1, var18, var15, 0, 0);
-    sprintf((char*)arg1, var18);
+    char wrappedText[0x800];
+    __clear(wrappedText, 0x800);
+    func_02046608(messageWindow, 10, (const char*)textBuffer, wrappedText, wrapWidth, 0, 0);
+    sprintf((char*)textBuffer, wrappedText);
 
 #endif
-    if (var17 >= 0x2af8) {
-        if (var17 <= 0x2afe) return 1;
+    if (stringId >= 0x2af8) {
+        if (stringId <= 0x2afe) return 1;
     }
     return 0;
 }

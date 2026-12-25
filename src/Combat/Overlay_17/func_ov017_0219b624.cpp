@@ -29,7 +29,7 @@ extern "C" void* GetFieldItemSpotMarkers_0208e9e8();
 extern "C" void LoadArrowSprites_02096604(char*, int);
 extern "C" {
 Zone3D* GetZone3D_02012fe4();
-void func_02018d28(Zone3D*, SafeAllocator*, void*, unsigned int);
+void LoadChestModels_02018d28(Zone3D*, SafeAllocator*, void*, unsigned int);
 void GetEffectManager_02057924();
 void SetItemSpotMarkerObject_0208f36c(void*, Object3D*);
 void func_02013d24(Zone3D*);
@@ -64,7 +64,7 @@ extern "C" ARM void LoadFieldIcons_ov017_0219b624(GameResources* gameResources) 
         BackgroundLoader::RemoveLockGlobal();
         return;
     }
-    func_02018d28(zone, allocator, &g_fileScratchSpace, archiveSize);
+    LoadChestModels_02018d28(zone, allocator, &g_fileScratchSpace, archiveSize);
     char spritePath[0x50];
     int i = 0;
     for (; data_ov017_021d656c[i].spriteIndex_0_ >= 0; i++) {

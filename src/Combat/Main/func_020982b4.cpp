@@ -22,7 +22,7 @@ struct Struct_020982b4 {
     int ownSuiteGuestEventBits_b54_;
     int pPartyMemberSlot_b58_;
     int pPartyMemberData_b5c_;
-    unsigned char unknown_b60_;
+    unsigned char canCanvass_b60_;
     unsigned char unknown_b61_;
     unsigned char hasReceivedGuestRecords_b62_;
 };
@@ -42,7 +42,7 @@ extern "C" ARM void func_020982b4(Struct_020982b4_2* arg0) {
     var0->suiteGuestEventBits_b4c_ = var1;
     var0->ownSuiteGuestBits_b50_ = var1;
     var0->ownSuiteGuestEventBits_b54_ = var1;
-    var0->unknown_b60_ = 1;
+    var0->canCanvass_b60_ = 1;
     var0->unknown_b61_ = var1;
     var0->hasReceivedGuestRecords_b62_ = var1;
     *(unsigned short*)((char*)arg0 + 0x1b64) = var1;

@@ -67,7 +67,7 @@ extern "C" int IsLocalWirelessPlayerDisconnected_0202c578(LocalWireless_0202b2f0
 extern "C" GlobalFlags_02038598_4* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" void* GetNoticeQueue_020936f8();
-extern "C" void func_020939dc(void*);
+extern "C" void StartNoticeQueue_020939dc(void*);
 extern "C" void ClearNoticeQueue_02093a14(char*);
 extern "C" void QueueNotice_02094030(void*, int, int, int);
 extern "C" void func_ov000_0215fb04(void*, int);
@@ -115,7 +115,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
         if (IsLocalWirelessGuest_0202c540(wireless) && IsLocalWirelessPlayerDisconnected_0202c578(wireless, 0) && battleScene->isHostDisconnected_77d0_ == 0) {
             ClearGlobalFlags_020466f4(func_020d6c00(), 0x8020);
             void* noticeQueue = GetNoticeQueue_020936f8();
-            func_020939dc(noticeQueue);
+            StartNoticeQueue_020939dc(noticeQueue);
             ClearNoticeQueue_02093a14((char*)noticeQueue);
             QueueNotice_02094030(noticeQueue, 4, -1, 0);
             battleScene->isHostDisconnected_77d0_ = 1;

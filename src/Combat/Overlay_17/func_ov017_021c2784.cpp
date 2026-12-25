@@ -56,7 +56,7 @@ struct Struct_ov017_021c2784 {
     int monsterObjectIndex_c_;
     unsigned char step_10_;
     unsigned char isWhistleSkipped_11_;
-    unsigned short spawnedMonsterId_12_;
+    unsigned short spawnedFieldMonsterId_12_;
     int partyMemberIndex_14_;
     int monsterId_18_;
 };
@@ -123,9 +123,9 @@ extern "C" ARM void UpdateMonsterSummonTask_ov017_021c2784(Struct_ov017_021c2784
         }
         if (IsNotLocalWirelessGuest_0202c508(wireless)) {
             int targetMemberIndex = GetOwnPartyLeaderObjectIndex_020100b0(gameState);
-            int spawnedMonsterId = SummonFieldMonster_ov017_021a23e4((char*)gameResources, targetMemberIndex, 0, task->monsterId_18_);
-            task->spawnedMonsterId_12_ = (unsigned short)spawnedMonsterId;
-            if (task->spawnedMonsterId_12_ != 0) {
+            int spawnedFieldMonsterId = SummonFieldMonster_ov017_021a23e4((char*)gameResources, targetMemberIndex, 0, task->monsterId_18_);
+            task->spawnedFieldMonsterId_12_ = (unsigned short)spawnedFieldMonsterId;
+            if (task->spawnedFieldMonsterId_12_ != 0) {
                 task->step_10_ = 5;
                 return;
             }
@@ -181,8 +181,8 @@ extern "C" ARM void UpdateMonsterSummonTask_ov017_021c2784(Struct_ov017_021c2784
         task->waitTime_8_ = 0;
         return;
     } else if (task->step_10_ == 5) {
-        GameObject* monster = func_0200ffe0(gameState, task->spawnedMonsterId_12_);
-        if (task->spawnedMonsterId_12_ != 0) {
+        GameObject* monster = func_0200ffe0(gameState, task->spawnedFieldMonsterId_12_);
+        if (task->spawnedFieldMonsterId_12_ != 0) {
             if (monster == NULL) {
                 return;
             }

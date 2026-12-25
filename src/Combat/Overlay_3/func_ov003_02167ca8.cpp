@@ -5,8 +5,8 @@ struct PattyMember_0201099c_16;
 struct Struct_02086e50;
 struct Struct_ov003_02167b34_2;
 
-extern "C" ARM void func_ov003_02167e28(void* arg0, void* arg1, int arg2, unsigned char arg3,
-                                        int arg4, int arg5, int arg6);
+extern "C" ARM void FillMemberInfoPanelProfile_ov003_02167e28(void* memberInfoPanel, void* name, int gender, unsigned char vocation,
+                                        int revocationCount, int level, int experience);
 extern "C" ARM void func_ov003_02167fa4(void* arg0, int arg1, unsigned char* arg2);
 extern "C" void func_ov003_02168088(struct Struct_ov003_02167b34_2* arg0, int* arg1);
 extern "C" int OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8_2* arg0) {
         return;
     }
     int var1 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var0);
-    func_ov003_02167e28(arg0, (unsigned char*)var0 + 0x140, var0->unknown_174_0_, (unsigned char)var1,
+    FillMemberInfoPanelProfile_ov003_02167e28(arg0, (unsigned char*)var0 + 0x140, var0->unknown_174_0_, (unsigned char)var1,
                         var0->unknown_f_[var1], var0->unknown_2_[var1], var0->unknown_1c_[var1]);
     func_ov003_02167fa4(arg0, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var0) & 0xff, var0->unknown_f6_);
     int var2[12];
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8* arg0) {
     int var20 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var19);
     memset(arg0->unknown_2e_, 0, 0x30);
     func_02042764((unsigned char*)var19 + 0x140, arg0->unknown_2e_, 1);
-    func_ov003_02167e28(arg0, arg0->unknown_2e_, var19->unknown_174_0_, (unsigned char)var20,
+    FillMemberInfoPanelProfile_ov003_02167e28(arg0, arg0->unknown_2e_, var19->unknown_174_0_, (unsigned char)var20,
                         var19->unknown_f_[var20], var19->unknown_2_[var20], var19->unknown_1c_[var20]);
     func_ov003_02167fa4(arg0, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var19) & 0xff, var19->unknown_f6_);
     int var21[12];

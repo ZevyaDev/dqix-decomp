@@ -11,7 +11,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetFollowCamera_020100f8(char* gameState);
 struct Struct_0200ffd0;
-extern "C" void* func_0200ffd0(struct Struct_0200ffd0* arg0);
+extern "C" void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState);
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 extern "C" void func_020da77c(void* arg0, int arg1, void* arg2);
 extern "C" void LoadExtraSoundSet_0205ebc0(void* manager, int soundSetToLoad, int soundSet);
@@ -97,7 +97,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
     Struct_020acecc_2* zone = (Struct_020acecc_2*)GetZone3D_02012fe4();
     func_0202ae18();
     void* camera = GetFollowCamera_020100f8((char*)gameState);
-    Struct_020acecc_5* starflight = (Struct_020acecc_5*)func_0200ffd0((struct Struct_0200ffd0*)gameState);
+    Struct_020acecc_5* starflight = (Struct_020acecc_5*)GetStarflight_0200ffd0((struct Struct_0200ffd0*)gameState);
     Struct_020acecc_4* zoneEntry = (Struct_020acecc_4*)GetZoneEntry_0200fd0c(gameState);
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     gameState->GetPartyMemberByIndex(0);

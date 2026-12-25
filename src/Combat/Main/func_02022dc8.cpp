@@ -12,17 +12,17 @@
 #endif
 
 struct Struct_020fdcb0_3 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    unsigned char unknown_14_;
+    int currHP_0_;
+    int currMP_4_;
+    int maxHP_8_;
+    int maxMP_c_;
+    int vocation_10_;
+    unsigned char level_14_;
     unsigned char unknown_15_[3];
-    int unknown_18_;
-    unsigned char unknown_1c_;
-    unsigned char unknown_1d_;
-    unsigned char unknown_1e_;
+    int statusFlags_18_;
+    unsigned char hasStatsChanged_1c_;
+    unsigned char hasLabelChanged_1d_;
+    unsigned char isNextChangeIgnored_1e_;
     unsigned char unknown_1f_;
 };
 struct Struct_020fdc60_3 { unsigned char unknown_0_[0x14]; };
@@ -32,7 +32,7 @@ struct Struct_02022dc8 {
 #else
     unsigned char unknown1_0_[0x950];
 #endif
-    int unknown_950_;
+    int vocation_950_;
 };
 struct Struct_02022dc8_2 : GameObject {
 #if defined(jpn)
@@ -40,9 +40,9 @@ struct Struct_02022dc8_2 : GameObject {
 #else
     unsigned char unknown1_13c_[0x150 - 0x13c];
 #endif
-    Struct_02022dc8* unknown_150_;
+    Struct_02022dc8* pPartyMemberData_150_;
     unsigned char unknown_154_[0x38];
-    unsigned int unknown_18c_;
+    unsigned int memberFlags_18c_;
 };
 struct GlobalFlags_02012de8;
 struct Struct_020214f0;
@@ -63,62 +63,62 @@ extern "C" void func_02026694(Struct_02020554*);
 extern "C" void UpdateMapDisplayLoad_020214f0(Struct_020214f0*);
 extern "C" void func_02026bdc(Struct_02020554*, int);
 
-// USA: func_02022dc8
-extern "C" ARM void func_02022dc8(Struct_02020554* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    for (int var1 = 0; var1 < 4; ++var1) {
-        if (!var0->GetPartyMemberByIndex(var1)) func_0201f9b8(&gPartyStatsCache_020fdcb0[var1]);
+// USA: UpdateSubScreenDisplay_02022dc8
+extern "C" ARM void UpdateSubScreenDisplay_02022dc8(Struct_02020554* subScreenDisplay) {
+    GameState* gameState = GameState::GetInstance();
+    for (int i = 0; i < 4; ++i) {
+        if (!gameState->GetPartyMemberByIndex(i)) func_0201f9b8(&gPartyStatsCache_020fdcb0[i]);
     }
-    int var2 = arg0->unknown_75c_;
-    if (var2) {
-        for (int var3 = var2; var3 < 4; ++var3) func_0201f9e8(&gPartyMemberPanels_020fdc60[var3]);
+    int partyCount = subScreenDisplay->partyCount_75c_;
+    if (partyCount) {
+        for (int i = partyCount; i < 4; ++i) func_0201f9e8(&gPartyMemberPanels_020fdc60[i]);
     }
-    for (int var4 = 0; var4 < arg0->unknown_75c_; ++var4) {
-        int var5 = arg0->unknown_758_[var4];
-        unsigned char var6 = 1 << var5;
-        Struct_020fdcb0_3* var7 = &gPartyStatsCache_020fdcb0[var5];
-        Struct_02022dc8_2* var8 = (Struct_02022dc8_2*)var0->GetPartyMemberByIndex(var5);
-        if (!var8 || !(arg0->unknown_55d_ & var6)) continue;
-        int var9 = var8->unknown_ac_.unknown_84_->unknown_4_;
-        int var10 = var8->baseStats_->primaryStats.maxHP;
-        int var11 = var8->unknown_ac_.unknown_84_->unknown_6_;
-        int var12 = var8->baseStats_->primaryStats.maxMP;
-        int var13 = var8->unknown_150_->unknown_950_;
-        unsigned char var14 = GetLevel_0202053c(var8);
-        int var15 = var8->unknown_ac_.unknown_84_->unknown_0_;
-        var7->unknown_1d_ |= var7->unknown_10_ != var13;
-        var7->unknown_1d_ |= var7->unknown_14_ != var14;
-        var7->unknown_1d_ |= var7->unknown_18_ != var15;
-        if (var7->unknown_0_ >= 0) {
-            var7->unknown_1c_ |= var7->unknown_1d_;
-            var7->unknown_1c_ |= var7->unknown_0_ != var9;
-            var7->unknown_1c_ |= var7->unknown_4_ != var11;
-            var7->unknown_1c_ |= var7->unknown_8_ != var10;
-            var7->unknown_1c_ |= var7->unknown_c_ != var12;
+    for (int i = 0; i < subScreenDisplay->partyCount_75c_; ++i) {
+        int memberIndex = subScreenDisplay->partyOrder_758_[i];
+        unsigned char memberBit = 1 << memberIndex;
+        Struct_020fdcb0_3* stats = &gPartyStatsCache_020fdcb0[memberIndex];
+        Struct_02022dc8_2* member = (Struct_02022dc8_2*)gameState->GetPartyMemberByIndex(memberIndex);
+        if (!member || !(subScreenDisplay->panelUpdateMask_55d_ & memberBit)) continue;
+        int currHP = member->unknown_ac_.unknown_84_->unknown_4_;
+        int maxHP = member->baseStats_->primaryStats.maxHP;
+        int currMP = member->unknown_ac_.unknown_84_->unknown_6_;
+        int maxMP = member->baseStats_->primaryStats.maxMP;
+        int vocation = member->pPartyMemberData_150_->vocation_950_;
+        unsigned char level = GetLevel_0202053c(member);
+        int statusFlags = member->unknown_ac_.unknown_84_->unknown_0_;
+        stats->hasLabelChanged_1d_ |= stats->vocation_10_ != vocation;
+        stats->hasLabelChanged_1d_ |= stats->level_14_ != level;
+        stats->hasLabelChanged_1d_ |= stats->statusFlags_18_ != statusFlags;
+        if (stats->currHP_0_ >= 0) {
+            stats->hasStatsChanged_1c_ |= stats->hasLabelChanged_1d_;
+            stats->hasStatsChanged_1c_ |= stats->currHP_0_ != currHP;
+            stats->hasStatsChanged_1c_ |= stats->currMP_4_ != currMP;
+            stats->hasStatsChanged_1c_ |= stats->maxHP_8_ != maxHP;
+            stats->hasStatsChanged_1c_ |= stats->maxMP_c_ != maxMP;
         }
-        var7->unknown_0_ = var9;
-        var7->unknown_4_ = var11;
-        var7->unknown_8_ = var10;
-        var7->unknown_c_ = var12;
-        var7->unknown_10_ = var13;
-        var7->unknown_14_ = var14;
-        var7->unknown_18_ = var15;
-        if (var7->unknown_0_ > 0) var8->unknown_18c_ &= ~1;
-        if (var7->unknown_1e_) {
-            var7->unknown_1c_ = 0;
-            var7->unknown_1e_ = 0;
+        stats->currHP_0_ = currHP;
+        stats->currMP_4_ = currMP;
+        stats->maxHP_8_ = maxHP;
+        stats->maxMP_c_ = maxMP;
+        stats->vocation_10_ = vocation;
+        stats->level_14_ = level;
+        stats->statusFlags_18_ = statusFlags;
+        if (stats->currHP_0_ > 0) member->memberFlags_18c_ &= ~1;
+        if (stats->isNextChangeIgnored_1e_) {
+            stats->hasStatsChanged_1c_ = 0;
+            stats->isNextChangeIgnored_1e_ = 0;
         }
     }
     if (func_02046708(func_020d6c00(), 1)) {
 #if defined(jpn)
-        func_02022644(arg0);
+        func_02022644(subScreenDisplay);
 #else
-        func_02022bb0(arg0);
+        func_02022bb0(subScreenDisplay);
 #endif
     } else {
-        if (arg0->unknown_9c5_ && arg0->unknown_764_) UpdateTreasureMapInfoMinimapLoad_020e0688(arg0);
-        if (arg0->isTreasureMarkerLoadPending_9b8_) func_02026694(arg0);
-        if (arg0->isLoading_9c3_) UpdateMapDisplayLoad_020214f0((Struct_020214f0*)arg0);
-        else func_02026bdc(arg0, 1);
+        if (subScreenDisplay->isMinimapLoadPending_9c5_ && subScreenDisplay->isTreasureMapInfoVisible_764_) UpdateTreasureMapInfoMinimapLoad_020e0688(subScreenDisplay);
+        if (subScreenDisplay->isTreasureMarkerLoadPending_9b8_) func_02026694(subScreenDisplay);
+        if (subScreenDisplay->isLoading_9c3_) UpdateMapDisplayLoad_020214f0((Struct_020214f0*)subScreenDisplay);
+        else func_02026bdc(subScreenDisplay, 1);
     }
 }

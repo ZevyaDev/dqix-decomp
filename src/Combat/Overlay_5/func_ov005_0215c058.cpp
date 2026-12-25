@@ -16,7 +16,7 @@ struct Struct_ov005_0215c058
 #else
     char unknown1_0_[0x3708];
 #endif
-    int* unknown_3708_;
+    int* pEquipMenuTask_3708_;
 };
 
 struct Struct_ov005_0215c058_2
@@ -26,25 +26,25 @@ struct Struct_ov005_0215c058_2
 #else
     char unknown1_0_[0x4fc];
 #endif
-    int unknown_4fc_;
+    int memberIndex_4fc_;
 #if defined(jpn)
     char unknown1_4fc_[0x56c - 0x4fc];
 #else
     char unknown_500_[0x634 - 0x500];
 #endif
-    unsigned short unknown_634_;
+    unsigned short flags_634_;
 };
 
 struct Struct_ov005_0215c058_3
 {
-    void* unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    int unknown_14_;
+    void* pCorners_0_;
+    int cornerSize_4_;
+    int leftOffset_8_;
+    int rightOffset_c_;
+    int topOffset_10_;
+    int bottomOffset_14_;
     int unknown_18_[8];
-    int unknown_38_;
+    int depth_38_;
 };
 
 struct Struct_ov005_0215c058_4
@@ -54,21 +54,21 @@ struct Struct_ov005_0215c058_4
 #else
     char unknown1_0_[0x19f4];
 #endif
-    char unknown_19f4_[0x1a34 - 0x19f4];
-    void* unknown_1a34_;
+    char keyCursor_19f4_[0x1a34 - 0x19f4];
+    void* pCorners_1a34_;
     char unknown_1a38_[0x3daa - 0x1a38];
-    unsigned char unknown_3daa_;
+    unsigned char bagIconStep_3daa_;
     char unknown_3dab_[0x3db8 - 0x3dab];
     unsigned char mode_3db8_;
     char unknown_3db9_;
-    unsigned char unknown_3dba_;
+    unsigned char modeStep_3dba_;
     signed char selectionIndex_3dbb_;
     unsigned char categoryIndex_3dbc_;
-    signed char unknown_3dbd_;
+    signed char page_3dbd_;
     char unknown_3dbe_[0x3dcc - 0x3dbe];
-    struct { unsigned int unknown_0_0_ : 2; unsigned int unknown_0_2_ : 1; unsigned int unknown_0_3_ : 1; unsigned int unknown_0_4_ : 2; unsigned int unknown_0_6_ : 1; unsigned int unknown_0_7_ : 25; } unknown_3dcc_;
+    struct { unsigned int unknown_0_0_ : 2; unsigned int unknown_0_2_ : 1; unsigned int unknown_0_3_ : 1; unsigned int unknown_0_4_ : 2; unsigned int unknown_0_6_ : 1; unsigned int unknown_0_7_ : 25; } flags_3dcc_;
     char unknown_3dd0_[0x3de0 - 0x3dd0];
-    short unknown_3de0_;
+    short movedSlot_3de0_;
 };
 
 extern "C" Struct_ov005_0215c058_2* GetEquipMenu_ov017_021a193c(int*);
@@ -101,152 +101,152 @@ extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_0215c058_4* equipMe
 extern char gSoundEffectManager_02108760[];
 extern unsigned char data_ov005_0215cd10[];
 
-// USA: func_ov005_0215c058
-extern "C" ARM void func_ov005_0215c058(Struct_ov005_0215c058_4* arg0)
+// USA: UpdateEquipMenuItemMoveMode_ov005_0215c058
+extern "C" ARM void UpdateEquipMenuItemMoveMode_ov005_0215c058(Struct_ov005_0215c058_4* equipMenuUI)
 {
-    if (arg0->unknown_3dba_ == 0)
+    if (equipMenuUI->modeStep_3dba_ == 0)
     {
-        arg0->unknown_3de0_ = arg0->selectionIndex_3dbb_ - 8 + arg0->unknown_3dbd_ * 16;
+        equipMenuUI->movedSlot_3de0_ = equipMenuUI->selectionIndex_3dbb_ - 8 + equipMenuUI->page_3dbd_ * 16;
 #if defined(jpn)
-        arg0->unknown_1a34_ = (char*)arg0 + 0x29d8;
+        equipMenuUI->pCorners_1a34_ = (char*)equipMenuUI + 0x29d8;
 #else
-        arg0->unknown_1a34_ = (char*)arg0 + 0x2a60;
+        equipMenuUI->pCorners_1a34_ = (char*)equipMenuUI + 0x2a60;
 #endif
-        arg0->unknown_3dba_++;
+        equipMenuUI->modeStep_3dba_++;
     }
-    else if (arg0->unknown_3dba_ == 1)
+    else if (equipMenuUI->modeStep_3dba_ == 1)
     {
-        Struct_ov005_0215c058_2* var0 = GetEquipMenu_ov017_021a193c(((Struct_ov005_0215c058*)GetGameResources())->unknown_3708_);
-        ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, var0->unknown_4fc_, 0);
-        GameState* var1 = _ZN9GameState11GetInstanceEv();
-        int var2 = 0;
-        int var3 = 0;
+        Struct_ov005_0215c058_2* equipMenu = GetEquipMenu_ov017_021a193c(((Struct_ov005_0215c058*)GetGameResources())->pEquipMenuTask_3708_);
+        ShowSelectedEquipItemInfo_ov005_021551fc((char*)equipMenuUI, equipMenu->memberIndex_4fc_, 0);
+        GameState* gameState = _ZN9GameState11GetInstanceEv();
+        int isTouched = 0;
+        int isCellTouched = 0;
         if (g_touchInput.pressed_)
         {
-            int var4;
-            int var5;
-            var2 = 1;
-            g_touchInput.GetTouchPoint(&var4, &var5);
-            arg0->unknown_3dcc_.unknown_0_2_ = 0;
-            arg0->unknown_3dcc_.unknown_0_3_ = 1;
-            func_ov005_02156658(arg0, var4, var5);
-            int var6 = func_ov005_02155670(arg0, var4, var5);
-            if (var6 >= 8 && var6 < 0x18)
+            int touchX;
+            int touchY;
+            isTouched = 1;
+            g_touchInput.GetTouchPoint(&touchX, &touchY);
+            equipMenuUI->flags_3dcc_.unknown_0_2_ = 0;
+            equipMenuUI->flags_3dcc_.unknown_0_3_ = 1;
+            func_ov005_02156658(equipMenuUI, touchX, touchY);
+            int touchedCell = func_ov005_02155670(equipMenuUI, touchX, touchY);
+            if (touchedCell >= 8 && touchedCell < 0x18)
             {
-                arg0->selectionIndex_3dbb_ = var6;
-                var3 = 1;
-                SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
-                PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->mode_3db8_, arg0->selectionIndex_3dbb_);
+                equipMenuUI->selectionIndex_3dbb_ = touchedCell;
+                isCellTouched = 1;
+                SetMenuCursorIndex_0205bb04(equipMenuUI->keyCursor_19f4_, equipMenuUI->selectionIndex_3dbb_ - 8);
+                PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->mode_3db8_, equipMenuUI->selectionIndex_3dbb_);
             }
         }
         else if (g_touchInput.isRepeatValid_ != 0 && g_touchInput.currentReading_.isHeld != 0)
         {
-            var2 = 1;
+            isTouched = 1;
         }
         else if (g_touchInput.released_ != 0)
         {
-            var2 = 1;
+            isTouched = 1;
         }
 
-        if (!var2)
+        if (!isTouched)
         {
-            int var7 = _ZNK9GameState12GetTickCountEv(var1);
-            if (var7 == 0)
-                var7 = 1;
-            UpdateKeyMenuCursor_0205bf58(arg0->unknown_19f4_, var7);
-            int var8 = 0;
-            int var9 = (arg0->selectionIndex_3dbb_ - 8) % 4;
-            if (var9 == 0)
+            int tickCount = _ZNK9GameState12GetTickCountEv(gameState);
+            if (tickCount == 0)
+                tickCount = 1;
+            UpdateKeyMenuCursor_0205bf58(equipMenuUI->keyCursor_19f4_, tickCount);
+            int isPageChanged = 0;
+            int column = (equipMenuUI->selectionIndex_3dbb_ - 8) % 4;
+            if (column == 0)
             {
                 if (g_keyManager.TestKeysPressed(0x20))
-                    var8 = func_ov005_021585fc(arg0, -1);
+                    isPageChanged = func_ov005_021585fc(equipMenuUI, -1);
             }
-            else if (var9 == 3)
+            else if (column == 3)
             {
                 if (g_keyManager.TestKeysPressed(0x10))
-                    var8 = func_ov005_021585fc(arg0, 1);
+                    isPageChanged = func_ov005_021585fc(equipMenuUI, 1);
             }
-            if (var8)
-                FillEquipMenuItemGrid_ov005_021555c0(arg0);
+            if (isPageChanged)
+                FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
         }
 
-        short var10 = arg0->unknown_3dbd_ * 16;
-        short var11 = var10 + 16;
-        if (arg0->unknown_3de0_ >= var10 && arg0->unknown_3de0_ < var11)
+        short pageStartSlot = equipMenuUI->page_3dbd_ * 16;
+        short pageEndSlot = pageStartSlot + 16;
+        if (equipMenuUI->movedSlot_3de0_ >= pageStartSlot && equipMenuUI->movedSlot_3de0_ < pageEndSlot)
         {
-            Struct_ov005_0215c058_3 var12;
-            int var13;
-            int var14;
-            InitSelectionFrame_ov005_021536e0(&var12);
+            Struct_ov005_0215c058_3 movedItemFrame;
+            int cellX;
+            int cellY;
+            InitSelectionFrame_ov005_021536e0(&movedItemFrame);
 #if defined(jpn)
-            var12.unknown_0_ = (char*)arg0 + 0x27b8;
+            movedItemFrame.pCorners_0_ = (char*)equipMenuUI + 0x27b8;
 #else
-            var12.unknown_0_ = (char*)arg0 + 0x2840;
+            movedItemFrame.pCorners_0_ = (char*)equipMenuUI + 0x2840;
 #endif
-            var12.unknown_4_ = 0x8000;
-            var12.unknown_8_ = -0x3000;
-            var12.unknown_c_ = 0x3000;
-            var12.unknown_14_ = 0x3000;
-            var12.unknown_10_ = -0x3000;
-            func_ov005_021553b4(arg0, arg0->unknown_3de0_ % 16 + 8, &var13, &var14);
-            int var15 = var13 << 12;
-            int var16 = var14 << 12;
-            SetSelectionFrameTargetPosition_ov005_02154d18(&var12, var15, var16);
-            SetSelectionFramePosition_ov005_02154d34(&var12, var15, var16);
-            SetSelectionFrameTargetSize_ov005_02154d50(&var12, 0x18000, 0x18000);
-            SetSelectionFrameSize_ov005_02154d7c(&var12, 0x18000, 0x18000);
-            var12.unknown_38_ = 0x4800;
-            DrawSelectionFrame_ov005_021537bc(&var12, 0, 0x7fff);
+            movedItemFrame.cornerSize_4_ = 0x8000;
+            movedItemFrame.leftOffset_8_ = -0x3000;
+            movedItemFrame.rightOffset_c_ = 0x3000;
+            movedItemFrame.bottomOffset_14_ = 0x3000;
+            movedItemFrame.topOffset_10_ = -0x3000;
+            func_ov005_021553b4(equipMenuUI, equipMenuUI->movedSlot_3de0_ % 16 + 8, &cellX, &cellY);
+            int frameX = cellX << 12;
+            int frameY = cellY << 12;
+            SetSelectionFrameTargetPosition_ov005_02154d18(&movedItemFrame, frameX, frameY);
+            SetSelectionFramePosition_ov005_02154d34(&movedItemFrame, frameX, frameY);
+            SetSelectionFrameTargetSize_ov005_02154d50(&movedItemFrame, 0x18000, 0x18000);
+            SetSelectionFrameSize_ov005_02154d7c(&movedItemFrame, 0x18000, 0x18000);
+            movedItemFrame.depth_38_ = 0x4800;
+            DrawSelectionFrame_ov005_021537bc(&movedItemFrame, 0, 0x7fff);
         }
 
-        int var17 = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)arg0->unknown_19f4_) + 8;
-        if (var17 != arg0->selectionIndex_3dbb_)
+        int cursorSelectionIndex = GetMenuCursorIndex_0205bb84((MenuCursor_0205bb84*)equipMenuUI->keyCursor_19f4_) + 8;
+        if (cursorSelectionIndex != equipMenuUI->selectionIndex_3dbb_)
         {
-            arg0->selectionIndex_3dbb_ = var17;
+            equipMenuUI->selectionIndex_3dbb_ = cursorSelectionIndex;
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 2, 0);
-            PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->mode_3db8_, arg0->selectionIndex_3dbb_);
+            PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->mode_3db8_, equipMenuUI->selectionIndex_3dbb_);
         }
-        else if (var17 == arg0->selectionIndex_3dbb_)
+        else if (cursorSelectionIndex == equipMenuUI->selectionIndex_3dbb_)
         {
-        if (func_ov005_02157190(arg0) != 0 || var3)
+        if (func_ov005_02157190(equipMenuUI) != 0 || isCellTouched)
         {
-            short var18 = arg0->selectionIndex_3dbb_ - 8 + arg0->unknown_3dbd_ * 16;
-            unsigned char* var19 = GetParty_02010828(var1);
-            short* var20 = GetEquipmentBagItemIds_0207c5f8(var19 + 0x1d4, data_ov005_0215cd10[arg0->categoryIndex_3dbc_]);
-            signed char* var21 = GetEquipmentBagCounts_0207c60c(var19 + 0x1d4, data_ov005_0215cd10[arg0->categoryIndex_3dbc_]);
-            short var22 = var20[arg0->unknown_3de0_];
-            signed char var23 = var21[arg0->unknown_3de0_];
-            var20[arg0->unknown_3de0_] = var20[var18];
-            var21[arg0->unknown_3de0_] = var21[var18];
-            var20[var18] = var22;
-            var21[var18] = var23;
-            FillEquipMenuItemGrid_ov005_021555c0(arg0);
-            arg0->unknown_3dcc_.unknown_0_6_ = 1;
-            arg0->unknown_3daa_ = 0;
-            arg0->unknown_3de0_ = -1;
-            SetEquipMenuMode_ov005_0215792c(arg0, 4);
+            short targetSlot = equipMenuUI->selectionIndex_3dbb_ - 8 + equipMenuUI->page_3dbd_ * 16;
+            unsigned char* party = GetParty_02010828(gameState);
+            short* itemIds = GetEquipmentBagItemIds_0207c5f8(party + 0x1d4, data_ov005_0215cd10[equipMenuUI->categoryIndex_3dbc_]);
+            signed char* counts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd10[equipMenuUI->categoryIndex_3dbc_]);
+            short movedItemId = itemIds[equipMenuUI->movedSlot_3de0_];
+            signed char movedItemCount = counts[equipMenuUI->movedSlot_3de0_];
+            itemIds[equipMenuUI->movedSlot_3de0_] = itemIds[targetSlot];
+            counts[equipMenuUI->movedSlot_3de0_] = counts[targetSlot];
+            itemIds[targetSlot] = movedItemId;
+            counts[targetSlot] = movedItemCount;
+            FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
+            equipMenuUI->flags_3dcc_.unknown_0_6_ = 1;
+            equipMenuUI->bagIconStep_3daa_ = 0;
+            equipMenuUI->movedSlot_3de0_ = -1;
+            SetEquipMenuMode_ov005_0215792c(equipMenuUI, 4);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            var0->unknown_634_ |= 0x81;
+            equipMenu->flags_634_ |= 0x81;
 #if defined(jpn)
-            arg0->unknown_1a34_ = (char*)arg0 + 0x19e8;
+            equipMenuUI->pCorners_1a34_ = (char*)equipMenuUI + 0x19e8;
 #else
-            arg0->unknown_1a34_ = (char*)arg0 + 0x1a70;
+            equipMenuUI->pCorners_1a34_ = (char*)equipMenuUI + 0x1a70;
 #endif
-            arg0->unknown_3dcc_.unknown_0_2_ = 1;
-            arg0->unknown_3dcc_.unknown_0_3_ = 1;
+            equipMenuUI->flags_3dcc_.unknown_0_2_ = 1;
+            equipMenuUI->flags_3dcc_.unknown_0_3_ = 1;
         }
         else if (g_keyManager.TestKeysPressed(2))
         {
-            arg0->unknown_3de0_ = -1;
-            SetEquipMenuMode_ov005_0215792c(arg0, 4);
-            var0->unknown_634_ |= 0x81;
+            equipMenuUI->movedSlot_3de0_ = -1;
+            SetEquipMenuMode_ov005_0215792c(equipMenuUI, 4);
+            equipMenu->flags_634_ |= 0x81;
 #if defined(jpn)
-            arg0->unknown_1a34_ = (char*)arg0 + 0x19e8;
+            equipMenuUI->pCorners_1a34_ = (char*)equipMenuUI + 0x19e8;
 #else
-            arg0->unknown_1a34_ = (char*)arg0 + 0x1a70;
+            equipMenuUI->pCorners_1a34_ = (char*)equipMenuUI + 0x1a70;
 #endif
-            arg0->unknown_3dcc_.unknown_0_2_ = 1;
-            arg0->unknown_3dcc_.unknown_0_3_ = 1;
+            equipMenuUI->flags_3dcc_.unknown_0_2_ = 1;
+            equipMenuUI->flags_3dcc_.unknown_0_3_ = 1;
         }
         }
     }

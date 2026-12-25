@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
 struct Struct_0201a300 {
-    int unknown_0_;
-    int unknown_4_;
+    int pFirstNode_0_;
+    int pSecondNode_4_;
 };
 
 struct Struct_0201a300_12 {
@@ -21,7 +21,7 @@ extern "C" ARM void func_020281d8(struct Struct_0201a300_12* arg0, struct Struct
         return;
     }
     var0 = &arg0->unknown_8_[arg0->unknown_3_];
-    var0->unknown_0_ = arg1->unknown_0_;
-    var0->unknown_4_ = arg1->unknown_4_;
+    var0->pFirstNode_0_ = arg1->pFirstNode_0_;
+    var0->pSecondNode_4_ = arg1->pSecondNode_4_;
     arg0->unknown_3_++;
 }

@@ -78,7 +78,7 @@ struct Struct_02020554 {
     char backgroundImageName_548_[0x10];
     unsigned char unknown_558_[4];
     unsigned char isRedrawPending_55c_;
-    unsigned char unknown_55d_;
+    unsigned char panelUpdateMask_55d_;
     unsigned char unknown_55e_;
     unsigned char unknown_55f_;
     int unknown_560_[4];
@@ -95,12 +95,12 @@ struct Struct_02020554 {
     unsigned char unknown_5b4_[0x754 - 0x5b4];
 #endif
     Struct_02021f88* pZoneGroups_754_;
-    unsigned char unknown_758_[4];
-    unsigned char unknown_75c_;
+    unsigned char partyOrder_758_[4];
+    unsigned char partyCount_75c_;
     unsigned char unknown_75d_;
     unsigned char unknown_75e_[2];
     int unknown_760_;
-    unsigned char unknown_764_;
+    unsigned char isTreasureMapInfoVisible_764_;
     unsigned char unknown_765_;
     short unknown_766_;
     unsigned char hasTreasureMapImage_768_;
@@ -126,7 +126,7 @@ struct Struct_02020554 {
     signed char step_9c2_;
     unsigned char isLoading_9c3_;
     unsigned char isSubScreenFadeInPending_9c4_;
-    unsigned char unknown_9c5_;
+    unsigned char isMinimapLoadPending_9c5_;
     unsigned char unknown_9c6_;
     unsigned char isMapLoadFailed_9c7_;
     unsigned char subScreenFadeInDelay_9c8_;

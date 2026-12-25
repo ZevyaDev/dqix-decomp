@@ -70,7 +70,7 @@ struct Struct_ov017_021b790c {
 };
 
 struct Struct_ov017_021b790c_2 {
-    void* pNoun_0_;
+    void* pActorNoun_0_;
 #if defined(jpn)
     char unknown_4_[0x868 - 0x4];
     int unknown_998_;
@@ -194,7 +194,7 @@ extern "C" int RunBattleLostTrigger_02064a24(void*, Struct_02064a08*);
 extern "C" int func_02064a08(void*, Struct_02064a08*);
 extern "C" void RunDeferredTriggerActions_0206f81c(void* triggerResult);
 extern "C" int IsScriptedBattle_020a3694(int* battleSetup);
-extern "C" void func_02010604(GameState* arg0, int arg1, int arg2, int arg3);
+extern "C" void ReviveDeadPartyAtReturnZone_02010604(GameState* gameState, int isFromBattle, int isGoldHalved, int zoneId);
 extern "C" void EndBattleMusic_0209c530(void* manager);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void ResetMusic_0209c20c(Struct_02109bf4_3* manager);
@@ -242,7 +242,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" void func_ov017_021cbf18(unsigned char arg0, unsigned short arg1);
 extern "C" void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021b790c_4* battleManager, int battleId, int isMessageShown, int isFieldMonsterKept);
 extern "C" int RemoveDepartedPlayer_ov017_02195658(void* gameResources);
-extern "C" void func_020a367c(unsigned char* arg0, int arg1);
+extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char* battleSetup, int partyMemberIndex);
 extern "C" void func_02039758(void* arg0, int arg1);
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
@@ -347,10 +347,10 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         }
         if (IsPartyWipedOut_02010750((char*)gameState) != 0) {
             if (IsScriptedBattle_020a3694((int*)battleManager->battleSetup_1c_)) {
-                func_02010604(gameState, 1, 1, battleManager->unknown_3e_);
+                ReviveDeadPartyAtReturnZone_02010604(gameState, 1, 1, battleManager->unknown_3e_);
                 battleManager->battleFlags_6b6_ |= 0x2000;
             } else {
-                func_02010604(gameState, 1, 1, 0);
+                ReviveDeadPartyAtReturnZone_02010604(gameState, 1, 1, 0);
                 battleManager->battleFlags_6b6_ |= 0x2000;
             }
         }
@@ -443,7 +443,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             if (object != NULL) {
                 Struct_ov017_021b790c_8 noun;
                 InitMemberNoun_020e4c74(&noun, gameState->GetUnknownGameObject());
-                messageWindow->pNoun_0_ = &noun;
+                messageWindow->pActorNoun_0_ = &noun;
                 sprintf(format, (const char*)((int)GetGameString((eGameString)(0x20))));
                 func_02046608(messageWindow, 0xc, format, text, 0xe3, 0, 1);
             }
@@ -490,7 +490,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         }
         int departedPlayerIndex = RemoveDepartedPlayer_ov017_02195658(gameResources);
         if (departedPlayerIndex >= 0) {
-            func_020a367c(battleManager->battleSetup_1c_, (unsigned char)departedPlayerIndex);
+            RemovePartyMemberFromBattle_020a367c(battleManager->battleSetup_1c_, (unsigned char)departedPlayerIndex);
         }
         if (*(unsigned char*)(gameResources + 0x4000 + SCENE_EVENT_FLAG_021b790c) != 0) {
             CancelBattleJoin_ov017_021b86f8(battleManager, battleManager->battleId_24_, 0, 0);
@@ -511,7 +511,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         }
         int departedPlayerIndex = RemoveDepartedPlayer_ov017_02195658(gameResources);
         if (departedPlayerIndex >= 0) {
-            func_020a367c(battleManager->battleSetup_1c_, (unsigned char)departedPlayerIndex);
+            RemovePartyMemberFromBattle_020a367c(battleManager->battleSetup_1c_, (unsigned char)departedPlayerIndex);
         }
     } else if (state == 4) {
         if (battleManager->unknown_6c6_ != 0) {
@@ -547,7 +547,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             if (var44 != 0) {
                 if (GetPartyMemberBaseByIndex_0200ff1c(gameState, GetOwnPartyLeaderObjectIndex_020100b0(gameState)) != NULL) {
                     InitPartyMemberNoun_020e4bf4(&noun, GetOwnPartyLeaderObjectIndex_020100b0(gameState));
-                    messageWindow->pNoun_0_ = &noun;
+                    messageWindow->pActorNoun_0_ = &noun;
                     sprintf(text, (const char*)((int)GetGameString((eGameString)(0x21))));
                 }
             } else {
@@ -556,7 +556,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                     GameObject* leader = gameState->GetPartyMemberByIndex(GetPartyLeaderObjectIndex_02039888(owner));
                     if (leader != NULL) {
                         InitPartyMemberNoun_020e4bf4(&noun, leader->obj3D_.unknown_4_);
-                        messageWindow->pNoun_0_ = &noun;
+                        messageWindow->pActorNoun_0_ = &noun;
                         sprintf(text, (const char*)((int)GetGameString((eGameString)(0x22))));
                     }
                 }

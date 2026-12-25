@@ -13,53 +13,53 @@ extern "C" void CloseTextWindow_0204c804(void* textWindow);
 
 struct Struct_ov000_02174c14 {
     char unknown_0_[0xc];
-    short unknown_c_;
+    short currHP_c_;
     char unknown_e_[0x44 - 0xe];
-    int unknown_44_;
-    int unknown_48_;
-    int unknown_4c_;
+    int x_44_;
+    int y_48_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0xc7 - 0x50];
 #else
     char unknown1_50_[0x87 - 0x50];
 #endif
-    unsigned char unknown_87_;
+    unsigned char isInParty_87_;
     char unknown_88_[0x448 - 0x88];
 };
 
 struct Struct_ov000_02174c14_2 {
     char unknown_0_[0xac];
-    short unknown_ac_;
-    short unknown_ae_;
+    short tileX_ac_;
+    short tileY_ae_;
     char unknown_b0_[0xc2 - 0xb0];
-    short unknown_c2_;
+    short palette_c2_;
 };
 
-// USA: func_ov000_02174c14
-extern "C" ARM void func_ov000_02174c14(char* arg0) {
-    struct Struct_ov000_02174c14* var0;
-    int var1;
+// USA: ResetToPartyCommandMenu_ov000_02174c14
+extern "C" ARM void ResetToPartyCommandMenu_ov000_02174c14(char* battleUI) {
+    struct Struct_ov000_02174c14* panel;
+    int i;
 
-    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(arg0 + 0x188), 1);
-    memset(arg0 + Enum_ov000_02174c14_7520, 0, 8);
-    *(signed char*)(arg0 + Enum_ov000_02174c14_7528) = 0;
-    (arg0 + *(signed char*)(arg0 + Enum_ov000_02174c14_7528))[Enum_ov000_02174c14_7520] = 1;
+    CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(battleUI + 0x188), 1);
+    memset(battleUI + Enum_ov000_02174c14_7520, 0, 8);
+    *(signed char*)(battleUI + Enum_ov000_02174c14_7528) = 0;
+    (battleUI + *(signed char*)(battleUI + Enum_ov000_02174c14_7528))[Enum_ov000_02174c14_7520] = 1;
 
-    for (var1 = 0; var1 < 4; var1++) {
-        var0 = (struct Struct_ov000_02174c14*)(arg0 + 0x958) + *(signed char*)(arg0 + 0x6c + var1);
-        if (var0->unknown_4c_ < 0) continue;
-        if (var0->unknown_c_ == 0) continue;
-        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var0)) continue;
-        if (var0->unknown_87_ == 0) continue;
+    for (i = 0; i < 4; i++) {
+        panel = (struct Struct_ov000_02174c14*)(battleUI + 0x958) + *(signed char*)(battleUI + 0x6c + i);
+        if (panel->memberIndex_4c_ < 0) continue;
+        if (panel->currHP_c_ == 0) continue;
+        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) continue;
+        if (panel->isInParty_87_ == 0) continue;
 
-        struct Struct_ov000_02174c14_2* var2 = (struct Struct_ov000_02174c14_2*)(arg0 + 0x284);
-        int var3 = var0->unknown_44_;
-        int var4 = var0->unknown_48_;
-        CloseTextWindow_0204c804(var2);
-        var2->unknown_ac_ = (var3 >> 3) + 9;
-        var2->unknown_ae_ = var4 >> 3;
-        var2->unknown_c2_ = 0;
-        *(unsigned short*)(arg0 + Enum_ov000_02174c14_7538) |= 2;
+        struct Struct_ov000_02174c14_2* textWindow = (struct Struct_ov000_02174c14_2*)(battleUI + 0x284);
+        int panelX = panel->x_44_;
+        int panelY = panel->y_48_;
+        CloseTextWindow_0204c804(textWindow);
+        textWindow->tileX_ac_ = (panelX >> 3) + 9;
+        textWindow->tileY_ae_ = panelY >> 3;
+        textWindow->palette_c2_ = 0;
+        *(unsigned short*)(battleUI + Enum_ov000_02174c14_7538) |= 2;
         return;
     }
 }

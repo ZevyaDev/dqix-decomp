@@ -8,8 +8,8 @@
 
 struct Struct_0208baec_2 { unsigned char unknown_0_[0xc]; int unknown_c_, unknown_10_, unknown_14_, unknown_18_; unsigned short unknown_1c_; unsigned short unknown_1e_; unsigned short unknown_20_; unsigned char unknown_22_; unsigned char unknown_23_[5]; };
 
-struct Struct_0208cfcc { char unknown_0_[0x3c]; SafeAllocator unknown_3c_; };
-struct Struct_0208cfcc_2 { char unknown_0_[0x40]; Struct_0208baec_2* unknown_40_; char unknown_44_[8]; unsigned short unknown_4c_; char unknown_4e_[2]; unsigned char unknown_50_; char unknown_51_[3]; };
+struct Struct_0208cfcc { char unknown_0_[0x3c]; SafeAllocator spriteAllocator_3c_; };
+struct Struct_0208cfcc_2 { char unknown_0_[0x40]; Struct_0208baec_2* pMetatiles_40_; char unknown_44_[8]; unsigned short metatileCount_4c_; char unknown_4e_[2]; unsigned char isSubScreen_50_; char unknown_51_[3]; };
 struct QuestDisplay_02065990_2 {
     Struct_0208cfcc* unknown_0_;
     char unknown_4_[0x5c];
@@ -47,91 +47,91 @@ extern "C" void UnloadExtraSoundSet_0205eb80(void*);
 
 static inline int inline_0208cfcc(QuestDisplay_02065990_2* arg0) { return (arg0->displayFlags_da_ & 0x100) == 0; }
 
-// USA: func_0208cfcc
-extern "C" ARM void func_0208cfcc(QuestDisplay_02065990_2* arg0) {
-    Struct_0208cfcc* var0;
-    BackgroundLoader* var1;
-    GameResources* var2 = GetGameResources();
-    var1 = BackgroundLoader::GetInstance();
-    if (arg0->subStep_d5_ == 0) {
-        int var3 = inline_0208cfcc(arg0) == 0;
-        unsigned int var4 = 300;
-        if (var3) var4 = 150;
-        if (arg0->elapsedTicks_d0_ < var4) arg0->elapsedTicks_d0_ += GameState::GetInstance()->GetTickCount();
-        else if (var3) {
-            SetSubBrightness(var2, -4, 4);
+// USA: UpdateQuestDisplayResult_0208cfcc
+extern "C" ARM void UpdateQuestDisplayResult_0208cfcc(QuestDisplay_02065990_2* display) {
+    Struct_0208cfcc* allocators;
+    BackgroundLoader* backgroundLoader;
+    GameResources* gameResources = GetGameResources();
+    backgroundLoader = BackgroundLoader::GetInstance();
+    if (display->subStep_d5_ == 0) {
+        int isQuestFailed = inline_0208cfcc(display) == 0;
+        unsigned int waitTicks = 300;
+        if (isQuestFailed) waitTicks = 150;
+        if (display->elapsedTicks_d0_ < waitTicks) display->elapsedTicks_d0_ += GameState::GetInstance()->GetTickCount();
+        else if (isQuestFailed) {
+            SetSubBrightness(gameResources, -4, 4);
 #if defined(jpn)
-            arg0->unknown_c0_ = var1->QueueLoadFile(gQuestDisplaySpritePath_jpn_020f12cc, 0);
+            display->unknown_c0_ = backgroundLoader->QueueLoadFile(gQuestDisplaySpritePath_jpn_020f12cc, 0);
 #else
-            arg0->unknown_c0_ = var1->QueueLoadFileInGP2(gQuestDisplaySpritePath_020f11eb, gQuestDisplaySpriteFileName_020f11fe, 0);
+            display->unknown_c0_ = backgroundLoader->QueueLoadFileInGP2(gQuestDisplaySpritePath_020f11eb, gQuestDisplaySpriteFileName_020f11fe, 0);
 #endif
-            arg0->subStep_d5_++;
+            display->subStep_d5_++;
         } else {
-            ReloadQuestDisplay_0208bf28(arg0, arg0->questNumber_d2_, 0);
-            arg0->displayFlags_da_ |= 4;
-            arg0->shakePhase_c8_ = 0;
-            arg0->unknown_d7_ = 0;
-            arg0->subStep_d5_ = 2;
+            ReloadQuestDisplay_0208bf28(display, display->questNumber_d2_, 0);
+            display->displayFlags_da_ |= 4;
+            display->shakePhase_c8_ = 0;
+            display->unknown_d7_ = 0;
+            display->subStep_d5_ = 2;
         }
-    } else if (arg0->subStep_d5_ == 1) {
-        if (var1->GetTaskStatus(arg0->unknown_c0_)) {
-            var0 = arg0->unknown_0_;
-            var0->unknown_3c_.Reset();
-            void* var5;
-            void* var6;
-            unsigned int var7;
-            var1->GetLoadedFileByID(arg0->unknown_c0_, &var6, &var7);
-            int var8 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var6));
-            ((OBJSpriteSet*)((char*)&arg0->spriteSet_60_))->Reset();
-            arg0->spriteSet_60_.unknown_50_ = 1;
-            arg0->spriteSet_60_.unknown_40_ = arg0->pMetatiles_b4_;
-            arg0->spriteSet_60_.unknown_4c_ = 3;
-            for (int var9 = 0; var9 < var8; var9++) {
-                int var10;
-                void* var11 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var6), var9, (const char**)(&var5), (unsigned int*)(&var10));
-                ((OBJSpriteSet*)(&arg0->spriteSet_60_))->LoadFromNitroFile((void*)(var11), var10, (SafeAllocator*)(&var0->unknown_3c_));
+    } else if (display->subStep_d5_ == 1) {
+        if (backgroundLoader->GetTaskStatus(display->unknown_c0_)) {
+            allocators = display->unknown_0_;
+            allocators->spriteAllocator_3c_.Reset();
+            void* fileName;
+            void* pac;
+            unsigned int pacSize;
+            backgroundLoader->GetLoadedFileByID(display->unknown_c0_, &pac, &pacSize);
+            int fileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pac));
+            ((OBJSpriteSet*)((char*)&display->spriteSet_60_))->Reset();
+            display->spriteSet_60_.isSubScreen_50_ = 1;
+            display->spriteSet_60_.pMetatiles_40_ = display->pMetatiles_b4_;
+            display->spriteSet_60_.metatileCount_4c_ = 3;
+            for (int i = 0; i < fileCount; i++) {
+                int spriteFileSize;
+                void* spriteFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pac), i, (const char**)(&fileName), (unsigned int*)(&spriteFileSize));
+                ((OBJSpriteSet*)(&display->spriteSet_60_))->LoadFromNitroFile((void*)(spriteFile), spriteFileSize, (SafeAllocator*)(&allocators->spriteAllocator_3c_));
             }
-            ((OBJSpriteSet*)(&arg0->spriteSet_60_))->AssignOBJIndices((OBJSpriteSet::Metatile*)((char*)arg0->pMetatiles_b4_), 3, 64);
-            var1->RemoveTask(arg0->unknown_c0_);
-            arg0->unknown_c0_ = -1;
-            arg0->displayFlags_da_ |= 4;
-            arg0->shakePhase_c8_ = 0;
-            arg0->unknown_d7_ = 0;
-            arg0->subStep_d5_++;
+            ((OBJSpriteSet*)(&display->spriteSet_60_))->AssignOBJIndices((OBJSpriteSet::Metatile*)((char*)display->pMetatiles_b4_), 3, 64);
+            backgroundLoader->RemoveTask(display->unknown_c0_);
+            display->unknown_c0_ = -1;
+            display->displayFlags_da_ |= 4;
+            display->shakePhase_c8_ = 0;
+            display->unknown_d7_ = 0;
+            display->subStep_d5_++;
         }
-    } else if (arg0->subStep_d5_ == 2) {
+    } else if (display->subStep_d5_ == 2) {
         if (!IsSubBrightnessTransitionActive(GetGameResources())) {
-            ((OBJSpriteSet*)((int)&arg0->spriteSet_60_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->pMetatiles_b4_[0]), 1, 1);
-            ((OBJSpriteSet*)((int)&arg0->spriteSet_60_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&arg0->pMetatiles_b4_[1]), 1, 1);
-            arg0->keyframe_d8_ = 0;
-            arg0->keyframeProgress_cc_ = 0;
-            arg0->displayFlags_da_ &= ~1;
-            arg0->subStep_d5_++;
+            ((OBJSpriteSet*)((int)&display->spriteSet_60_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&display->pMetatiles_b4_[0]), 1, 1);
+            ((OBJSpriteSet*)((int)&display->spriteSet_60_))->SetMetatileTransformFlags((OBJSpriteSet::Metatile*)((char*)&display->pMetatiles_b4_[1]), 1, 1);
+            display->keyframe_d8_ = 0;
+            display->keyframeProgress_cc_ = 0;
+            display->displayFlags_da_ &= ~1;
+            display->subStep_d5_++;
         }
-    } else if (arg0->subStep_d5_ == 3) {
-        arg0->displayFlags_da_ |= 8;
-        if (arg0->keyframeProgress_cc_ < 1.0f) arg0->keyframeProgress_cc_ += 0.2f;
+    } else if (display->subStep_d5_ == 3) {
+        display->displayFlags_da_ |= 8;
+        if (display->keyframeProgress_cc_ < 1.0f) display->keyframeProgress_cc_ += 0.2f;
         else {
-            arg0->keyframeProgress_cc_ = 1.0f;
+            display->keyframeProgress_cc_ = 1.0f;
             LoadExtraSoundSet_0205eb54(gSoundEffectManager_02108760, 110, 110);
             PlayExtraSoundEffect_0205eb90(gSoundEffectManager_02108760, 0, 0);
-            arg0->subStep_d5_++;
-            arg0->countdown_d9_ = 30;
+            display->subStep_d5_++;
+            display->countdown_d9_ = 30;
         }
-    } else if (arg0->subStep_d5_ == 4) {
-        arg0->displayFlags_da_ |= 128;
-        arg0->subStep_d5_++;
-    } else if (arg0->subStep_d5_ == 5) {
-        if (!(arg0->displayFlags_da_ & 128)) {
-            arg0->keyframeProgress_cc_ += 0.2f;
-            if (1.0f < arg0->keyframeProgress_cc_) {
-                arg0->keyframeProgress_cc_ = 1.0f;
-                arg0->subStep_d5_++;
+    } else if (display->subStep_d5_ == 4) {
+        display->displayFlags_da_ |= 128;
+        display->subStep_d5_++;
+    } else if (display->subStep_d5_ == 5) {
+        if (!(display->displayFlags_da_ & 128)) {
+            display->keyframeProgress_cc_ += 0.2f;
+            if (1.0f < display->keyframeProgress_cc_) {
+                display->keyframeProgress_cc_ = 1.0f;
+                display->subStep_d5_++;
             }
         }
-    } else if (arg0->subStep_d5_ == 6 && arg0->countdown_d9_ == 0) {
+    } else if (display->subStep_d5_ == 6 && display->countdown_d9_ == 0) {
         UnloadExtraSoundSet_0205eb80(gSoundEffectManager_02108760);
-        arg0->unknown_d4_ = 1;
-        arg0->subStep_d5_ = 0;
+        display->unknown_d4_ = 1;
+        display->subStep_d5_ = 0;
     }
 }

@@ -6,7 +6,6 @@
 #define data_ov027_021dd8e0 data_ov027_021de1a0
 #define func_ov014_0218854c func_ov014_0218942c
 #define func_ov014_021885bc func_ov014_0218948c
-#define func_ov015_0219050c func_ov015_021910b0
 #else
 #define R(j,u) (u)
 #endif
@@ -28,7 +27,7 @@
 
 struct Struct_ov015_02193d38
 {
-    unsigned short unknown_0_[8];
+    unsigned short edgeColors_0_[8];
 };
 
 extern "C" void ResetGeometryEngine_020c52e8();
@@ -40,18 +39,18 @@ extern "C" void WriteAndLoadViewMatrix_020c57d4(int eyePosition, int upDirection
 extern "C" void SetOrthographicProjection_020c5770(int top, int bottom, int left, int right, int nearPlane, int farPlane, int matrixScale, int isLoadedAsProjection, void* projectionMatrix);
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void func_ov015_02190348(void* arg0);
-extern "C" void func_ov015_02190428(void* arg0);
-extern "C" void func_ov015_0219050c(void* arg0);
+extern "C" void RedrawViewerMenu_ov015_02190428(void* scene);
+extern "C" void DrawViewerInfoText_ov015_0219050c(void* scene);
 
 extern const Struct_ov015_02193d38 data_ov015_02193d38;
 extern const Vector3fix data_ov015_02193d14;
 extern const Vector3fix data_ov015_02193d2c;
 
-// USA: func_ov015_021901c8
-extern "C" ARM void func_ov015_021901c8(void* arg0)
+// USA: DrawCharaViewer_ov015_021901c8
+extern "C" ARM void DrawCharaViewer_ov015_021901c8(void* scene)
 {
-    GameState* var0 = GameState::GetInstance();
-    if (var0 == NULL)
+    GameState* gameState = GameState::GetInstance();
+    if (gameState == NULL)
         return;
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
@@ -60,28 +59,28 @@ extern "C" ARM void func_ov015_021901c8(void* arg0)
     DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x10;
     DISP3DCNT = (DISP3DCNT & ~0x3000) | 0x20;
     {
-        Struct_ov015_02193d38 var1 = data_ov015_02193d38;
-        func_020c555c((int)var1.unknown_0_);
+        Struct_ov015_02193d38 edgeColorTable = data_ov015_02193d38;
+        func_020c555c((int)edgeColorTable.edgeColors_0_);
     }
-    void* var2 = func_020100bc(var0);
-    if (var2 != NULL)
-        UpdateCamera_0202e0a4(var2);
+    void* camera = func_020100bc(gameState);
+    if (camera != NULL)
+        UpdateCamera_0202e0a4(camera);
     Nitro3DRenderConfig::SubmitToFifo();
     Nitro3D_FlushFifoQueue();
-    func_ov015_02190348(arg0);
+    func_ov015_02190348(scene);
     ResetGeometryEngine_020c52e8();
     ResetMatrixStacks_020c5414();
     GXFIFO_MATRIX_MODE = 0;
     {
-        Vector3fix var3 = data_ov015_02193d14;
-        Vector3fix var4 = {0};
-        Vector3fix var5 = data_ov015_02193d2c;
-        WriteAndLoadViewMatrix_020c57d4((int)&var4, (int)&var5, (int)&var3, 1, NULL);
+        Vector3fix targetPosition = data_ov015_02193d14;
+        Vector3fix eyePosition = {0};
+        Vector3fix upDirection = data_ov015_02193d2c;
+        WriteAndLoadViewMatrix_020c57d4((int)&eyePosition, (int)&upDirection, (int)&targetPosition, 1, NULL);
     }
     SetOrthographicProjection_020c5770(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, NULL);
     GXFIFO_MATRIX_MODE = 2;
-    func_ov015_02190428(arg0);
-    func_ov015_0219050c(arg0);
+    RedrawViewerMenu_ov015_02190428(scene);
+    DrawViewerInfoText_ov015_0219050c(scene);
     Swap3DBuffers_020d86d0(1, 0);
-    UpdateAndApplyBrightness((GameResources*)arg0);
+    UpdateAndApplyBrightness((GameResources*)scene);
 }

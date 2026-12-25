@@ -12,7 +12,7 @@ struct VRAMBackup_020e1368;
 struct VRAMBackup_020e1374;
 
 extern "C" void InitYesNoWindow_020e2490(YesNoWindow_020e2490 *yesNoWindow, int isSubScreen,
-                                                                                          int displayWindowIndex, void *cursorAnimationList, SafeAllocator *allocator,
+                                                                                          int displayWindowIndex, void *spriteList, SafeAllocator *allocator,
                                                                                           int maxSpriteCount, unsigned char firstOAMIndex);
 extern "C" void SetVRAMBackupSource_020e1368(VRAMBackup_020e1368 *backup, unsigned int offset, unsigned int size,
                                                                     unsigned char vramArea);

@@ -24,7 +24,7 @@ struct Struct_ov000_02175024 {
 };
 
 extern "C" void func_ov000_02170460(struct Struct_ov000_02170460* arg0, int arg1);
-extern "C" void func_ov000_02174e50(struct Struct_ov000_02175024* arg0, int arg1);
+extern "C" void UpdateShakingPanelColor_ov000_02174e50(struct Struct_ov000_02175024* battleUI, int memberIndex);
 
 extern const int gPartyMemberPanelShakeXOffsets_ov000_021833f8[];
 extern const int gPartyMemberPanelShakeYOffsets_ov000_02183408[];
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov000_02175024(struct Struct_ov000_02175024* arg0, int 
         if (!var3) continue;
         func_ov000_02170460(var0, arg1);
         if (var0->unknown_24_ & 8) {
-            func_ov000_02174e50(arg0, var2);
+            UpdateShakingPanelColor_ov000_02174e50(arg0, var2);
         }
     }
 

@@ -51,9 +51,9 @@ extern "C" void func_020211b0(char* arg0, int* arg1);
 extern "C" int UploadMapNamePlate_02023330(void* subScreenDisplay, int isWaitingForVBlank);
 extern "C" void func_02020aa0(void* arg0);
 #if defined(jpn)
-extern "C" void func_02020fc4(void* arg0, int arg1, SafeAllocator* arg2);
+extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int loadTaskId, SafeAllocator* allocator);
 #else
-extern "C" void func_02020fc4(void* arg0, int* arg1, SafeAllocator* arg2);
+extern "C" void LoadMinimapBackground_02020fc4(void* subScreenDisplay, int* loadTaskId, SafeAllocator* allocator);
 #endif
 extern "C" void func_020210f8(char* arg0, int* arg1, SafeAllocator* arg2);
 extern "C" void func_0202445c(void* arg0);
@@ -240,9 +240,9 @@ extern "C" ARM void LoadZoneMapDisplay_02021578(Struct_02020554* subScreenDispla
     if (subScreenDisplay->step_9c2_ == REGION_VALUE(5, 6)) {
         if (loader->GetTaskStatus(subScreenDisplay->backgroundImageLoadTaskId_9d4_) == 0) return;
 #if defined(jpn)
-        func_02020fc4((char*)subScreenDisplay, subScreenDisplay->backgroundImageLoadTaskId_9d4_, allocator);
+        LoadMinimapBackground_02020fc4((char*)subScreenDisplay, subScreenDisplay->backgroundImageLoadTaskId_9d4_, allocator);
 #else
-        func_02020fc4((char*)subScreenDisplay, &subScreenDisplay->backgroundImageLoadTaskId_9d4_, allocator);
+        LoadMinimapBackground_02020fc4((char*)subScreenDisplay, &subScreenDisplay->backgroundImageLoadTaskId_9d4_, allocator);
 #endif
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;
     }

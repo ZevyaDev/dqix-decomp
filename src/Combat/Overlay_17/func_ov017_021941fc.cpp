@@ -173,7 +173,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" void func_ov017_021cd6d8(struct Struct_02061c04_10* arg0);
 extern "C" void QueueReturnHomeTask_ov017_0219577c(int isWatchersWingsUsed, int isZoneEntryImmediate, int isErrorWindowImmediate);
 extern "C" void func_ov017_0219593c(void);
-extern "C" void func_020939dc(void* arg0);
+extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void ClearNoticeQueue_02093a14(char* noticeQueue);
@@ -291,7 +291,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
                 QueueReturnHomeTask_ov017_0219577c(0, 0, 0);
             } else {
                 func_ov017_0219593c();
-                func_020939dc(GetNoticeQueue_020936f8());
+                StartNoticeQueue_020939dc(GetNoticeQueue_020936f8());
             }
             isReturnStarted = 1;
         } else if (IsQueueEmpty_02046b08(queue) != 0 && *(unsigned char*)(gameResources + 0x4000 + Enum_ov017_021941fc_738) != 0) {

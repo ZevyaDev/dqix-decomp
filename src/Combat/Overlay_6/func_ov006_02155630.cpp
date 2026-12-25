@@ -70,22 +70,22 @@ struct Struct_ov006_02154614 {
     void* unknown_1e0_;
     char unknown_1e4_[0x54];
     Object3D unknown_238_;
-    Object3D unknown_2e4_;
+    Object3D potObject_2e4_;
     Object3D unknown_390_;
-    Object3D unknown_43c_;
-    Object3D unknown_4e8_;
+    Object3D effectObject_43c_;
+    Object3D itemPositionObject_4e8_;
     char unknown_594_[0x38];
     char unknown_5cc_[0x2c8];
     Struct_ov006_02156e54 unknown_894_[4];
     SafeAllocator unknown_a84_[4];
     int loadTaskId_ad4_;
-    int unknown_ad8_;
+    int bgLoadTaskId_ad8_;
     unsigned char unknown_adc_;
     unsigned char unknown_add_;
     unsigned char itemInfoLoadStep_ade_;
-    unsigned char unknown_adf_;
+    unsigned char bgLoadStep_adf_;
     unsigned char unknown_ae0_;
-    unsigned char unknown_ae1_;
+    unsigned char animationStep_ae1_;
     unsigned short flags_ae2_;
     Struct_ov006_02154614_2 itemInfoPanel_ae4_;
     SafeAllocator* unknown_1280_;
@@ -125,10 +125,10 @@ extern "C" ARM void func_ov006_02155630(Struct_ov006_02154614* arg0, Struct_ov00
     arg0->pRecipeState_1c0_ = arg2;
     arg0->pIngredientHeldCounts_1a8_ = arg3;
     arg0->flags_ae2_ = (arg0->flags_ae2_ | 2) & ~1;
-    if (arg0->unknown_ad8_ >= 0) {
-        var0->RemoveTask(arg0->unknown_ad8_);
-        arg0->unknown_ad8_ = -1;
+    if (arg0->bgLoadTaskId_ad8_ >= 0) {
+        var0->RemoveTask(arg0->bgLoadTaskId_ad8_);
+        arg0->bgLoadTaskId_ad8_ = -1;
     }
-    arg0->unknown_ad8_ = -1;
-    arg0->unknown_adf_ = 0;
+    arg0->bgLoadTaskId_ad8_ = -1;
+    arg0->bgLoadStep_adf_ = 0;
 }

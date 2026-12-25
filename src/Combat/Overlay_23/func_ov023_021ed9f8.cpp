@@ -6,7 +6,7 @@
 extern "C" int RemoveDepartedPlayer_ov017_02195658(void);
 extern "C" void* GetBattleJoinTable_0207d78c(void);
 extern "C" void RemovePartyMemberPanel_ov000_02174a50(void* battleUI, int memberIndex);
-extern "C" void func_020a367c(unsigned char* arg0, int arg1);
+extern "C" void RemovePartyMemberFromBattle_020a367c(unsigned char* battleSetup, int partyMemberIndex);
 
 struct Struct_0207da94;
 extern "C" void RemoveMemberFromBattleJoinTable_0207da94(struct Struct_0207da94* record, int memberIndex);
@@ -56,7 +56,7 @@ extern "C" ARM void UpdateBattleEndSequence_ov023_021ed9f8(char* battleScene) {
     if (departedPlayerIndex > 0) {
         void* battleJoinTable = GetBattleJoinTable_0207d78c();
         RemovePartyMemberPanel_ov000_02174a50(battleScene + Enum_ov023_021ed9f8_14176, departedPlayerIndex);
-        func_020a367c(battleSetup, departedPlayerIndex & 0xff);
+        RemovePartyMemberFromBattle_020a367c(battleSetup, departedPlayerIndex & 0xff);
         RemoveMemberFromBattleJoinTable_0207da94((struct Struct_0207da94*)battleJoinTable, (int)(unsigned char)departedPlayerIndex);
         if (departedPlayerIndex == (signed char)battleSetup[0x2a]) {
             for (int i = 0; i < 4; i++) {

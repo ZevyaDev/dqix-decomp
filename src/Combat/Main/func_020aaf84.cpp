@@ -16,7 +16,7 @@
 
 
 struct Struct_020a94f8_2 {
-    int unknown_0_;
+    int checksum_0_;
     unsigned char unknown_4_;
     unsigned char unknown_5_;
     unsigned char unknown_6_[2];
@@ -100,7 +100,7 @@ extern "C" int func_020a95a4(void*, void*, unsigned char*);
 #endif
 extern "C" int func_020a9a50(void*, void*, int);
 extern "C" void func_020a9b2c(void*);
-extern "C" void func_020a9c14(void*);
+extern "C" void RestoreTreasureMaps_020a9c14(void*);
 extern "C" void func_020a9e30(void*);
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" int func_020a94f8(Struct_020a94f8_2*, int);
@@ -186,7 +186,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     memcpy(gameStateView->unknown_72c4_, body->records_3dd8_, 0xec);
     func_020a9b2c(body->questersRestData_3ec4_);
     func_020a9ba4(body->messages_5a04_);
-    func_020a9c14(body->treasureMaps_5e08_);
+    RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_6*)GameState::GetInstance())->unknown_543c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {
         func_020a9d78(body->zoneEntry_695c_);
@@ -275,7 +275,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     memcpy(gameStateView->records_7504_, body->records_3dd8_, 0xec);
     func_020a9b2c(body->questersRestData_3ec4_);
     func_020a9ba4(body->messages_5a04_);
-    func_020a9c14(body->treasureMaps_5e08_);
+    RestoreTreasureMaps_020a9c14(body->treasureMaps_5e08_);
     memcpy(((Struct_020aaf84_2*)GameState::GetInstance())->profile_569c_, body->profile_68e0_, 0x7c);
     if (isQuickSave) {
         func_020a9d78(body->zoneEntry_695c_);

@@ -21,5 +21,5 @@ extern "C" ARM void func_ov015_0218f02c(struct Struct_ov015_0218f02c* arg0, int 
         case 6: arg0->modelType_1c_ = 6; break;
         case 7: arg0->modelType_1c_ = 4; break;
     }
-    func_ov015_0218bcb0(arg0);
+    AllocateViewerModelBuffers_ov015_0218bcb0(arg0);
 }

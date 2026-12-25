@@ -63,7 +63,7 @@ extern "C" void* GetZone3D_02012fe4();
 extern "C" void* GetFirstZoneFeatureOfType_0201e838(unsigned char*, unsigned int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" Struct_02018300_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
-extern "C" void func_02028c64(Struct_02018300_2*, int);
+extern "C" void MarkActiveZoneDoorOpen_02028c64(Struct_02018300_2*, int);
 extern "C" Struct_ov001_021561e0_3* func_0205ec34();
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
@@ -116,7 +116,7 @@ extern "C" ARM int UpdateEventTeardownState_ov001_021561e0(Struct_ov001_021561e0
         if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 0x200) {
             int doorIndex = func_02018bc4(zone, door);
             Struct_02018300_2* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zone->currentZoneID_);
-            if (activeZone) func_02028c64(activeZone, doorIndex);
+            if (activeZone) MarkActiveZoneDoorOpen_02028c64(activeZone, doorIndex);
             door->typeData_2c_.unknown1_0_.unknown_2_4_ &= ~0x200;
         }
         door = door->pNext_70_;

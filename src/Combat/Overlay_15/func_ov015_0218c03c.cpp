@@ -6,7 +6,7 @@ struct ItemData_02015ef4_4;
 
 struct Struct_ov005_021556e4
 {
-    void* unknown_0_;
+    void* pEquipData_0_;
     int unknown_4_;
     unsigned int unknown_8_;
     unsigned int unknown_c_;
@@ -26,11 +26,11 @@ struct Struct_ov015_0218c03c
 
 struct Struct_ov015_0218c03c_2
 {
-    Struct_ov015_0218c03c* unknown_0_;
-    char unknown_4_[0x1c];
-    int* unknown_20_;
-    char unknown_24_[0x3b - 0x24];
-    unsigned char unknown_3b_;
+    Struct_ov015_0218c03c* pScene_0_;
+    char pTextureArenaSlot_4_[0x1c];
+    int* pItemIds_20_;
+    char pModelObjects_24_[0x3b - 0x24];
+    unsigned char gender_3b_;
     unsigned char unknown_3c_;
 };
 
@@ -56,9 +56,9 @@ extern const char gCharacterPartFileNameFormat_ov015_02193ffa[];
 // USA: func_ov015_0218c03c
 extern "C" ARM bool func_ov015_0218c03c(Struct_ov015_0218c03c_2* arg0, char* arg1, unsigned int arg2, int arg3)
 {
-    Struct_ov005_021556e4* var0 = FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->unknown_0_->unknown_4c_, (short)arg0->unknown_20_[arg2]);
-    Struct_ov005_021556e4* var1 = FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->unknown_0_->unknown_4c_, (short)arg0->unknown_20_[7]);
-    int var2 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var0, arg0->unknown_3b_);
+    Struct_ov005_021556e4* var0 = FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->pScene_0_->unknown_4c_, (short)arg0->pItemIds_20_[arg2]);
+    Struct_ov005_021556e4* var1 = FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->pScene_0_->unknown_4c_, (short)arg0->pItemIds_20_[7]);
+    int var2 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var0, arg0->gender_3b_);
     Struct_ov015_02193cd4 var3 = gCharacterModelExtension_ov015_02193cd4;
     char var4[2] = {0};
     char var5[2] = {0};
@@ -80,7 +80,7 @@ extern "C" ARM bool func_ov015_0218c03c(Struct_ov015_0218c03c_2* arg0, char* arg
         var4[1] = 0;
         if (var1 != NULL && var1->unknown_18_ > -1)
         {
-            int var6 = (int)GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var1, arg0->unknown_3b_) / 100;
+            int var6 = (int)GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var1, arg0->gender_3b_) / 100;
             if ((unsigned int)var6 >= 10)
                 return false;
             Struct_ov015_02193ce5 var7 = gViewerHairModelVariantLetterTable_ov015_02193ce5;
@@ -88,7 +88,7 @@ extern "C" ARM bool func_ov015_0218c03c(Struct_ov015_0218c03c_2* arg0, char* arg
             if (var8 == 0)
                 return false;
             var4[0] = var8;
-            if (var6 == 3 && arg0->unknown_3b_ == 0 && var0->unknown_18_ == 0x2329)
+            if (var6 == 3 && arg0->gender_3b_ == 0 && var0->unknown_18_ == 0x2329)
                 var4[0] = 'f';
         }
         break;

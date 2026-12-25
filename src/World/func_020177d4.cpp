@@ -75,16 +75,16 @@ extern "C" ARM void func_020177d4(Zone3D *arg0, void *arg1, SafeAllocator *arg2)
 
         Struct_02012ff0 *var21 = var18->unknown_24_;
         if (var21 != NULL) {
-            if (var21->unknown_0_ == 0 && var21->unknown_4_ == 0) var18->unknown_24_ = NULL;
-            if (var21->unknown_0_ == 1 && var21->unknown_4_ == 0) var18->unknown_24_ = NULL;
-            if (var21->unknown_0_ == 2 && var21->unknown_4_ == 0) var18->unknown_24_ = NULL;
-            if (var21->unknown_0_ == 2 && var18->unknown_24_ != NULL) {
+            if (var21->contentKind_0_ == 0 && var21->pContent_4_ == 0) var18->unknown_24_ = NULL;
+            if (var21->contentKind_0_ == 1 && var21->pContent_4_ == 0) var18->unknown_24_ = NULL;
+            if (var21->contentKind_0_ == 2 && var21->pContent_4_ == 0) var18->unknown_24_ = NULL;
+            if (var21->contentKind_0_ == 2 && var18->unknown_24_ != NULL) {
                 var18->unknown_54_ = static_cast<Object3D *>(arg2->Allocate(sizeof(Object3D)));
                 if (var18->unknown_54_ == NULL) {
                     var18->unknown_24_ = NULL;
                 } else {
                     var18->unknown_54_->Initialize();
-                    var21->unknown_4_->ShallowCloneTo(var18->unknown_54_);
+                    var21->pContent_4_->ShallowCloneTo(var18->unknown_54_);
                 }
             }
         }

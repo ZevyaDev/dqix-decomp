@@ -2,11 +2,11 @@
 #include "GameState/GameState.h"
 
 struct Struct_ov004_021589e8 {
-    unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 4;
-    unsigned int unknown_2_0_ : 5;
-    unsigned int unknown_2_5_ : 5;
-    unsigned int unknown_3_2_ : 6;
+    unsigned int year_0_0_ : 12;
+    unsigned int month_1_4_ : 4;
+    unsigned int day_2_0_ : 5;
+    unsigned int hour_2_5_ : 5;
+    unsigned int minute_3_2_ : 6;
 };
 
 struct Struct_ov031_02243e34 {
@@ -109,11 +109,11 @@ extern "C" ARM void func_ov031_02243e34(void* arg0) {
             }
 #endif
             Struct_ov004_021589e8& var6 = *(Struct_ov004_021589e8*)(var0 + 0x378);
-            var6.unknown_0_0_ = var3.unknown_0_;
-            var6.unknown_1_4_ = var3.unknown_4_;
-            var6.unknown_2_0_ = var3.unknown_8_;
-            var6.unknown_2_5_ = var4.unknown_0_;
-            var6.unknown_3_2_ = var4.unknown_4_;
+            var6.year_0_0_ = var3.unknown_0_;
+            var6.month_1_4_ = var3.unknown_4_;
+            var6.day_2_0_ = var3.unknown_8_;
+            var6.hour_2_5_ = var4.unknown_0_;
+            var6.minute_3_2_ = var4.unknown_4_;
             var0[0x44] |= 4;
             if (var0[0x374] & 0x10) {
 #if defined(jpn)

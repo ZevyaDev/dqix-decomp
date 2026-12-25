@@ -10,7 +10,7 @@ enum { Enum_020ac910_23752 = 0x5cc8 };
 
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
 extern "C" int WriteSaveMemory_02075acc(int offset, void* source, unsigned int length, int isAsync);
-extern "C" void func_020abb64(void);
+extern "C" void ClearSaveData_020abb64(void);
 struct Struct_02011544;
 extern "C" void RequestErrorScreen_02011544(Struct_02011544* gameState);
 extern char gSaveSignature_020f1bf8[];
@@ -27,7 +27,7 @@ extern "C" ARM int func_020ac910() {
         return 0;
     }
     if (strcmp(var0, gSaveSignature_020f1bf8) != 0) {
-        func_020abb64();
+        ClearSaveData_020abb64();
         memcpy(var0, gSaveSignature_020f1bf8, 0x10);
         WriteSaveMemory_02075acc(0, var0, 0x10, 0);
     }

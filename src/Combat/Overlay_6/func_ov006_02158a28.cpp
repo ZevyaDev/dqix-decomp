@@ -117,7 +117,7 @@ struct KrakPotMenu_ov006_02157a60 {
     Struct_ov006_02156e54_2 unknown_3b8_;
     int spriteLoadTaskId_428_;
     signed char blinkTimer_42c_;
-    unsigned char unknown_42d_;
+    unsigned char waitCount_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;

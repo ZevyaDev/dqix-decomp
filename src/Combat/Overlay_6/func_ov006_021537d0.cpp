@@ -17,7 +17,7 @@ struct Struct_ov006_021537d0 {
     unsigned int unknown_12_4_ : 2;
     unsigned int unknown_12_6_ : 1;
     unsigned int unknown_12_7_ : 9;
-    short unknown_14_;
+    short alchemiracleRecipeId_14_;
     short unknown_16_;
     short unknown_18_;
     short unknown_1a_;

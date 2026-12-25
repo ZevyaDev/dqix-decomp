@@ -17,10 +17,10 @@ extern "C" ARM int func_02014a24(Zone3D *arg0, void *arg1) {
         Struct_02012ff0 *var5 = var0->unknown_40_;
         func_02012ff0(var5 + var3);
         if (var4 != NULL) {
-            if (reinterpret_cast<char *>(var4->unknown_4_)[3] == 'A') {
+            if (reinterpret_cast<char *>(var4->fileName_4_)[3] == 'A') {
                 func_02015134(arg0, var5 + var3, var4);
-            } else if (static_cast<unsigned char>(var4->unknown_0_[2]) & 0x10) {
-                func_020151cc(arg0, var5 + var3, var4);
+            } else if (static_cast<unsigned char>(var4->headerBytes_0_[2]) & 0x10) {
+                LoadBMDJObject3D_020151cc(arg0, var5 + var3, var4);
             } else {
                 LoadBMDJModel_02014d80(arg0, var0, var5 + var3, var4);
             }

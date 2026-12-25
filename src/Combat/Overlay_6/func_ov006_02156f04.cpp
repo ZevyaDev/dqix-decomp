@@ -30,7 +30,7 @@ struct Struct_ov006_02156f04 {
     ItemData_02015ef4_4 unknown_0_;
     char unknown_20_[0x20];
     char unknown_40_[0x30];
-    short unknown_70_;
+    short itemId_70_;
 };
 
 struct Struct_ov006_02156e54 {
@@ -58,7 +58,7 @@ extern "C" ARM void func_ov006_02156f04(Struct_ov006_02154614* arg0, Struct_ov00
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
     arg0->unknown_12bb_ = 0;
     for (unsigned char var2 = 0; var2 < 4; var2++) {
-        short var3 = arg1->unknown_70_;
+        short var3 = arg1->itemId_70_;
         var0->unknown_74_ = var3;
         if (var3 > 0) {
             var0->unknown_7a_ = 1;

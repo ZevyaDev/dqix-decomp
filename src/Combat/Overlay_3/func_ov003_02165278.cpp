@@ -26,7 +26,7 @@ struct GlobalFlags_02038598_4;
 
 struct Struct_ov003_02165278 {
     unsigned char unknown_0_[RG(0x3c9, 0x139)];
-    unsigned char unknown_3c9_0_ : 1;
+    unsigned char isRunning_3c9_0_ : 1;
 };
 
 struct Struct_ov003_02165278_2 {
@@ -54,7 +54,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" void ResetSaveProgress_020a9ea4(struct SaveProgress_020a9ea4* progress);
 extern "C" int UpdateSaveProgress_020aad1c(void* progress, void* scratchBuffer, int saveOptions, int isQuickSave);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
-extern "C" void func_020939dc(void* arg0);
+extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 extern "C" void StartLocalWirelessHosting_ov017_021c35ac(void);
 
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
             CloseMenuLayoutWindows_0207fe44(var3);
             arg0->unknown_484_ = 0x1a;
             arg0->unknown_4a4_++;
-            var1->unknown_3c9_0_ = 0;
+            var1->isRunning_3c9_0_ = 0;
         } else {
             arg0->unknown_488_ = -1;
             arg0->unknown_484_ = 0x3b;
@@ -117,7 +117,7 @@ extern "C" ARM void func_ov003_02165278(struct Struct_ov003_02165278_2* arg0) {
         BackgroundLoader::RemoveLockGlobal();
     } else if (var2 == 0x10) {
         StartLocalWirelessHosting_ov017_021c35ac();
-        func_020939dc(var1);
+        StartNoticeQueue_020939dc(var1);
         ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var0, 0x20);
         arg0->unknown_484_ = 0x1b;
         arg0->unknown_4a4_++;

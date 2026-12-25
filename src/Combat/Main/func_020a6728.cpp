@@ -42,7 +42,7 @@ struct Struct_02033fdc;
 struct Struct_ov017_021d82fc { SafeAllocator* pAllocator_0_; char* pTextureArena_4_; };
 extern "C" Struct_02095924_2* func_02011584(void*);
 extern "C" Struct_020a6728_2* func_02099950(Struct_02095924_2*, int);
-extern "C" void* func_0200ffc0(Struct_0200ffc0*);
+extern "C" void* GetShip_0200ffc0(Struct_0200ffc0*);
 extern "C" void func_020a75a0(char*);
 extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
@@ -71,7 +71,7 @@ extern "C" ARM void LoadShip_020a6728(GameResources* gameResources, int zoneId) 
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     SafeAllocator* allocator = &gameResources->allocator_array_38[7];
     char* textureArena = (char*)&gameResources->unknown_2cc_ + 0x310;
-    func_0200ffc0((Struct_0200ffc0*)gameState);
+    GetShip_0200ffc0((Struct_0200ffc0*)gameState);
     if (backgroundLoader->GetNumQueuedTasks() > 0) return;
     unsigned int chrFileSize;
     void* chrFileData = LoadFileIntoNewAllocation(gShipModelPath_020f1b52, allocator, &chrFileSize);

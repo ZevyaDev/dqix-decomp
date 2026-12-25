@@ -30,7 +30,7 @@ struct Struct_020200c0_5 {
 };
 
 struct Struct_020200c0_6 {
-    Struct_020200c0_5* pNoun_0_;
+    Struct_020200c0_5* pActorNoun_0_;
 #if defined(jpn)
     char unknown_4_[0x2c - 0x4];
     void* pWorkBuffer_2c_;
@@ -255,7 +255,7 @@ extern "C" ARM void DrawPartyMemberPanelText_020200c0(int partyMemberIndex, int 
         const char* statusString = GetGameString((eGameString)(var11));
         char statusText[0x80];
         __clear(statusText, 0x80);
-        messageWindow->pNoun_0_ = &noun;
+        messageWindow->pActorNoun_0_ = &noun;
         func_02046608(messageWindow, 10, statusString, statusText, 0x100, 0, 0);
         DrawCanvasText_0205b234(&canvas, (short)((0x40 - func_020420e8(statusText, 0)) >> 1), 0x2b, statusText, var10, 0);
     }

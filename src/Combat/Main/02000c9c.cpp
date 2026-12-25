@@ -25,7 +25,7 @@ struct Struct_02000c9c_18;
 
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void func_020c3898();
-extern "C" void func_02012c34();
+extern "C" void InitSystem_02012c34();
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_020a1838();
 extern "C" void LoadOverlay_020a1940(unsigned int* overlayId);
@@ -37,7 +37,7 @@ void PopulateOv33BackgroundLoader(void* buffer, unsigned int size, int count);
 extern "C" void InitVRAMStaging_020dc034();
 extern "C" Struct_02000c9c_18* func_020daf90();
 extern "C" void func_020dafd4();
-extern "C" void func_020db0f0(Struct_02000c9c_18* arg0);
+extern "C" void LoadLoadingIndicatorGraphics_020db0f0(Struct_02000c9c_18* indicator);
 extern "C" void StartLoadingIndicatorAlarm_020db228(void* indicator);
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
@@ -224,7 +224,7 @@ extern "C" ARM void main() {
     char* var1 = (char*)GetParty_02010828(var0);
     func_020c3898();
     DISPCNTSUB &= ~0x10000;
-    func_02012c34();
+    InitSystem_02012c34();
     LoadFileTables_020a0c0c();
     func_020a1838();
     LoadOverlay_020a1940(&OVERLAY_29_ID);
@@ -244,7 +244,7 @@ extern "C" ARM void main() {
     InitVRAMStaging_020dc034();
     Struct_02000c9c_18* var2 = func_020daf90();
     func_020dafd4();
-    func_020db0f0(var2);
+    LoadLoadingIndicatorGraphics_020db0f0(var2);
     StartLoadingIndicatorAlarm_020db228(var2);
     InitMusicManager_0209c174((MusicManager_02000c9c_16*)gMusicManager_02109bf4);
     OpenMusicArchive_0209c290(gMusicManager_02109bf4);

@@ -67,7 +67,7 @@ extern "C" ARM unsigned char func_0200fb08(struct Struct_02000c9c_8* gameState);
 
 struct SpriteAnimationList_0205a254;
 struct SpriteAnimation_0205a254_2;
-extern "C" ARM void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* animationList, int index, short x, short y);
+extern "C" ARM void SetSpriteAnimationPosition_020e27ec(struct SpriteAnimationList_0205a254* spriteList, int index, short x, short y);
 
 struct SpriteAnimationList_0205a330;
 

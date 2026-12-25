@@ -39,7 +39,7 @@ extern "C" int CountHeldItems_02083960(struct PartyMemberData_0207d300* memberDa
 extern "C" int AddItemToPartyMember_0207ccf0(struct Struct_0207ccf0_4* itemContext, int itemId, int count, int memberIndex, int isBagAllowed, int isOverflowToHeldItems, int arg6);
 extern "C" int AddItemToBagThenHeldItems_0207cf30(struct Struct_0207ccf0_4* itemContext, int itemId, int count, int isOverflowToHeldItems);
 extern "C" void AddItemToEquipmentBag_0207d134(struct Struct_0207ccf0_4* itemContext, int itemId, int count);
-extern "C" int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int arg2);
+extern "C" int AddItemToImportantBag_0207d200(struct Struct_0207ccf0_4* itemContext, short itemId, int count);
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -62,7 +62,7 @@ extern "C" ARM int AddItem_0207d300(struct Struct_0207ccf0_4* itemContext, short
         AddItemToEquipmentBag_0207d134(itemContext, itemId, count);
         result = 3;
     } else if (item->category_8_0_ == 9) {
-        func_0207d200(itemContext, itemId, count);
+        AddItemToImportantBag_0207d200(itemContext, itemId, count);
         result = 5;
     } else if (item->isStoredInBag_b_1_) {
         if (AddItemToBagThenHeldItems_0207cf30(itemContext, itemId, count, 0) != 0) {

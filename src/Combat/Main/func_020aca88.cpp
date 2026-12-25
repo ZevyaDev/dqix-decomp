@@ -32,7 +32,7 @@ struct Struct_0200ffd0;
 struct Struct_02033834;
 struct Struct_02033fdc;
 
-extern "C" void* func_0200ffd0(struct Struct_0200ffd0* arg0);
+extern "C" void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState);
 extern "C" void func_020ad59c(void* arg0);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 extern "C" void GetZone3D_02012fe4();
@@ -57,7 +57,7 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
         SafeAllocator* allocator = &gameResources->allocator_array_38[7];
         char* textureArena = ((Type_020aca88*)gameResources->unknown_2cc_)[7];
-        func_0200ffd0((struct Struct_0200ffd0*)gameState);
+        GetStarflight_0200ffd0((struct Struct_0200ffd0*)gameState);
         if (backgroundLoader->GetNumQueuedTasks() > 0) {
             return;
         }

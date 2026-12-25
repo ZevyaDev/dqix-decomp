@@ -51,7 +51,7 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int)
 extern "C" void StartMessage_0204500c(Struct_02081870*, const char*, int, int);
 extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0*);
 extern "C" int GetDefeatedMonsterListEntries_020ac020(void*, short*, int*, int);
-extern "C" void func_020abe84(void*, short*, Struct_ov023_021ed7e0*, int);
+extern "C" void SetDefeatedMonsterListEntries_020abe84(void*, short*, Struct_ov023_021ed7e0*, int);
 extern "C" int IsMessageDismissed_ov023_021f4fc8();
 
 // USA: UpdateBattleEndDropPhase_ov023_021f2a48
@@ -125,7 +125,7 @@ extern "C" ARM int UpdateBattleEndDropPhase_ov023_021f2a48(Struct_ov023_021f2a48
                 case 1: { unsigned int firstDropCount = listEntry.firstDropCount_1_3_ + 1; if (firstDropCount > 99) firstDropCount = 99; listEntry.firstDropCount_1_3_ = firstDropCount; break; }
                 case 2: { unsigned int secondDropCount = listEntry.secondDropCount_2_2_ + 1; if (secondDropCount > 99) secondDropCount = 99; listEntry.secondDropCount_2_2_ = secondDropCount; break; }
                 }
-                func_020abe84(0, &monsterListId, &listEntry, 1);
+                SetDefeatedMonsterListEntries_020abe84(0, &monsterListId, &listEntry, 1);
             }
         }
         ++phaseState->state_0_;

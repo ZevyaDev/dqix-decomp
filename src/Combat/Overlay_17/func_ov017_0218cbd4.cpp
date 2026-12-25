@@ -45,7 +45,7 @@ extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char*);
 extern "C" void UpdateZone_02015438(void*);
 extern "C" void SleepOrCycleCurrentContext_020d9834(int);
-extern "C" void func_02022dc8(void*);
+extern "C" void UpdateSubScreenDisplay_02022dc8(void*);
 extern "C" void UpdatePutMapAwayButton_ov017_021a624c(GameResources*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void UpdateMenuIconTouch_ov017_0219a6b8(GameResources*);
@@ -53,7 +53,7 @@ extern "C" void func_020966e0(void*);
 extern "C" void UpdateTaskQueue_ov017_021a3498(Queue_0203d028_4*);
 extern "C" void UpdateShipAndLanding_020a654c(GameResources*);
 extern "C" void func_020ac9ac(GameResources*);
-extern "C" void func_02011b68(GameState*);
+extern "C" void UpdatePalSharedTimes_02011b68(GameState*);
 extern "C" int GetCameraClassFlags_0202e09c(int);
 extern "C" void UpdateFollowCamera_020a20d8(void*);
 extern "C" void UpdateBattleCamera_ov000_0216d464(void*);
@@ -124,7 +124,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(1);
     }
     if (!isTitleScreen && *zoneAndSavedCamera) UpdateZone_02015438(*zoneAndSavedCamera);
-    func_02022dc8(gameResources->unknown_ptr_36d0);
+    UpdateSubScreenDisplay_02022dc8(gameResources->unknown_ptr_36d0);
     UpdatePutMapAwayButton_ov017_021a624c(gameResources);
     if (GetQueueHeadType_02046b24((QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[0]) != 3)
         UpdateMenuIconTouch_ov017_0219a6b8(gameResources);
@@ -135,7 +135,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[0]);
     UpdateShipAndLanding_020a654c(gameResources);
     func_020ac9ac(gameResources);
-    func_02011b68(gameState);
+    UpdatePalSharedTimes_02011b68(gameState);
     void* camera = func_020100bc(gameState);
     if (camera) {
         if (GetCameraClassFlags_0202e09c((int)camera) & 4) UpdateFollowCamera_020a20d8(camera);

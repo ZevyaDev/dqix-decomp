@@ -20,7 +20,7 @@ struct Struct_ov005_0215840c {
 };
 
 struct Struct_ov005_021556e4 {
-    Struct_ov005_0215840c* unknown_0_;
+    Struct_ov005_0215840c* pEquipData_0_;
     int unknown_4_;
     unsigned int unknown_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
@@ -69,8 +69,8 @@ extern "C" ARM int func_ov005_0215840c(Struct_ov005_02153954* arg0, int arg1) {
         if (var7 == NULL)
             continue;
         unsigned int var8[2];
-        var8[0] = var7->unknown_0_->unknown_7_3_;
-        var8[1] = var7->unknown_0_->unknown_7_4_;
+        var8[0] = var7->pEquipData_0_->unknown_7_3_;
+        var8[1] = var7->pEquipData_0_->unknown_7_4_;
         if (var8[var3] != 0)
             continue;
         short var9 = -1;

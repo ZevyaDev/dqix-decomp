@@ -15,13 +15,13 @@ extern "C" ARM void func_02028170(struct Struct_0201a300_10* arg0, struct Struct
     struct Struct_0201a300_3* var1;
     if (arg0->unknown_0_ <= var0) return;
     var1 = &arg0->unknown_4_[var0];
-    var1->unknown_0_ = arg1->unknown_0_;
-    var1->unknown_1_ = arg1->unknown_1_;
-    var1->unknown_2_ = arg1->unknown_2_;
-    var1->unknown_3_ = arg1->unknown_3_;
-    var1->unknown_4_ = arg1->unknown_4_;
-    var1->unknown_6_ = arg1->unknown_6_;
-    var1->unknown_8_ = arg1->unknown_8_;
-    var1->unknown_c_ = arg1->unknown_c_;
+    var1->id_0_ = arg1->id_0_;
+    var1->areaMask_1_ = arg1->areaMask_1_;
+    var1->linkCount_2_ = arg1->linkCount_2_;
+    var1->flags_3_ = arg1->flags_3_;
+    var1->positionX_4_ = arg1->positionX_4_;
+    var1->positionY_6_ = arg1->positionY_6_;
+    var1->positionZ_8_ = arg1->positionZ_8_;
+    var1->pLinks_c_ = arg1->pLinks_c_;
     arg0->unknown_2_++;
 }

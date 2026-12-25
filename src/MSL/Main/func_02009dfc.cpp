@@ -3,7 +3,7 @@
 typedef struct Struct_020026b4 {
     char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short exponent_2_;
     struct {
         unsigned char unknown_0_;
         unsigned char unknown_1_[32];
@@ -21,7 +21,7 @@ extern "C" ARM int func_02009dfc(const Struct_020026b4* arg0, const Struct_02002
     if (arg1->unknown_4_.unknown_1_[0] == 0)
         return 0;
 
-    if (arg0->unknown_2_ == arg1->unknown_2_) {
+    if (arg0->exponent_2_ == arg1->exponent_2_) {
         int var0;
         int var1 = arg0->unknown_4_.unknown_0_;
 
@@ -43,5 +43,5 @@ extern "C" ARM int func_02009dfc(const Struct_020026b4* arg0, const Struct_02002
         }
         return 0;
     }
-    return arg0->unknown_2_ < arg1->unknown_2_;
+    return arg0->exponent_2_ < arg1->exponent_2_;
 }

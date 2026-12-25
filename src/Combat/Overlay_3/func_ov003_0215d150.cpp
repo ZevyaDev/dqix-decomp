@@ -19,11 +19,11 @@ enum { Enum_ov003_0215d150_0 = 0, Enum_ov003_0215d150_0_2 = 0, Enum_ov003_0215d1
 
 struct Struct_ov003_0215d150_2 {
     char unknown_0_[0x5c + Enum_ov003_0215d150_0_2];
-    char *unknown_5c_;
+    char *pTextBuffer_5c_;
     char unknown_60_[0x998 - 0x60 + Enum_ov003_0215d150_0_3 - Enum_ov003_0215d150_0_2];
     int isOpen_998_;
     char unknown_99c_[4];
-    int unknown_9a0_;
+    int messageState_9a0_;
 };
 
 struct Struct_ov003_02154af4_3 {
@@ -36,9 +36,9 @@ struct Struct_ov003_02154af4_3 {
     unsigned char goldMode_3bb_;
     unsigned char state_3bc_;
     unsigned char unknown_3bd_[4];
-    signed char unknown_3c1_;
-    unsigned char unknown_3c2_;
-    unsigned char unknown_3c3_;
+    signed char cursorIndex_3c1_;
+    unsigned char isCursorShown_3c2_;
+    unsigned char guestCount_3c3_;
     char unknown_3c4_[0x3cc - 0x3c4];
     int totalPrice_3cc_;
     int unknown_3d0_;
@@ -48,7 +48,7 @@ struct Struct_ov003_02154af4_3 {
     char unknown_3ee_[2];
     unsigned char isQuestersRest_3f0_;
     unsigned char isReturningToReception_3f1_;
-    unsigned char unknown_3f2_;
+    unsigned char isFree_3f2_;
 };
 
 struct Struct_01ff91ac_29 {
@@ -96,123 +96,123 @@ extern "C" ARM int IsInnMenuCancelPressed_ov003_0215dd00(char *inn);
 
 extern int gSoundEffectManager_02108760;
 
-// USA: func_ov003_0215d150
-extern "C" ARM void func_ov003_0215d150(Struct_ov003_02154af4_3 *arg0) {
-    GameState *var0 = GameState::GetInstance();
-    Struct_ov003_0215d150_2 *var1       = GetMessageWindow_020421a0();
-    int *var2       = func_0202ae18();
-    Struct_ov003_0215d150 *var3      = GetZone3D_02012fe4();
+// USA: UpdateInnMenu_ov003_0215d150
+extern "C" ARM void UpdateInnMenu_ov003_0215d150(Struct_ov003_02154af4_3 *inn) {
+    GameState *gameState = GameState::GetInstance();
+    Struct_ov003_0215d150_2 *messageWindow       = GetMessageWindow_020421a0();
+    int *wireless       = func_0202ae18();
+    Struct_ov003_0215d150 *zone3D      = GetZone3D_02012fe4();
 
-    if (var1->unknown_9a0_ == 3) {
-        *(unsigned char *) ((char *) var1 + 0x1000 + 0x9ae + Enum_ov003_0215d150_0_4) = 0;
+    if (messageWindow->messageState_9a0_ == 3) {
+        *(unsigned char *) ((char *) messageWindow + 0x1000 + 0x9ae + Enum_ov003_0215d150_0_4) = 0;
     }
 
-    unsigned char var4 = arg0->step_3b8_;
-    int var5;
+    unsigned char step = inn->step_3b8_;
+    int greetingStringId;
 
-    if (var4 == 0) {
-        ClearMessageParams_02046380(var1);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, arg0->unknown_3c3_);
-        SetMessageNumberWidth_020465f0((unsigned char *) var1, 0, 0);
-        SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 1, arg0->totalPrice_3cc_);
-        SetMessageNumberWidth_020465f0((unsigned char *) var1, 1, 0);
+    if (step == 0) {
+        ClearMessageParams_02046380(messageWindow);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, inn->guestCount_3c3_);
+        SetMessageNumberWidth_020465f0((unsigned char *) messageWindow, 0, 0);
+        SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 1, inn->totalPrice_3cc_);
+        SetMessageNumberWidth_020465f0((unsigned char *) messageWindow, 1, 0);
 
-        int var6;
-        var6 = (arg0->unknown_3d0_ == 0) ? 1 : 0;
-        if (IsLocalWirelessOn_0202b7d8(var2) != 0) {
-            if (IsLocalWirelessGuest_0202c540(var2) != 0) {
-                var6 = 2;
+        int promptType;
+        promptType = (inn->unknown_3d0_ == 0) ? 1 : 0;
+        if (IsLocalWirelessOn_0202b7d8(wireless) != 0) {
+            if (IsLocalWirelessGuest_0202c540(wireless) != 0) {
+                promptType = 2;
             }
         }
-        var1->isOpen_998_ = 1;
+        messageWindow->isOpen_998_ = 1;
 
-        char *var7 = var1->unknown_5c_;
-        if (arg0->isQuestersRest_3f0_ != 0) {
-            SetMessageString_02046574((Struct_02046574_2*)var1, 0, (char*)(*(void **) ((char *) var0->GetPartyMemberByIndex(0) + 0x134)));
+        char *textBuffer = messageWindow->pTextBuffer_5c_;
+        if (inn->isQuestersRest_3f0_ != 0) {
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)(*(void **) ((char *) gameState->GetPartyMemberByIndex(0) + 0x134)));
 
-            int var8 = 0;
-            if (IsNotLocalWirelessGuest_0202c508(var2) != 0) {
-                var8 = (*(short *) ((char *) var0->GetUnknownGameObject() + 4) == 0) ? 1 : 0;
+            int isHost = 0;
+            if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
+                isHost = (*(short *) ((char *) gameState->GetUnknownGameObject() + 4) == 0) ? 1 : 0;
             }
 
-            if (var8 != 0) {
-                AppendText_02042058(var7, ((StringList*)(&arg0->unknown_64_))->GetString((short)0x64));
+            if (isHost != 0) {
+                AppendText_02042058(textBuffer, ((StringList*)(&inn->unknown_64_))->GetString((short)0x64));
             }
 
-            if (inline_ov003_0215d150_2(inline_ov003_0215d150(var3)) == 6) {
-                var5 = 0x67;
-            } else if (arg0->unknown_3d0_ != 0) {
-                var5 = 0x65;
+            if (inline_ov003_0215d150_2(inline_ov003_0215d150(zone3D)) == 6) {
+                greetingStringId = 0x67;
+            } else if (inn->unknown_3d0_ != 0) {
+                greetingStringId = 0x65;
             } else {
-                var5 = 0x68;
+                greetingStringId = 0x68;
             }
-            AppendText_02042058(var7, ((StringList*)(&arg0->unknown_64_))->GetString((short)var5));
+            AppendText_02042058(textBuffer, ((StringList*)(&inn->unknown_64_))->GetString((short)greetingStringId));
 
-            if (var8 == 0) {
-                AppendText_02042058(var7, ((StringList*)(&arg0->unknown_64_))->GetString((short)0x6f));
+            if (isHost == 0) {
+                AppendText_02042058(textBuffer, ((StringList*)(&inn->unknown_64_))->GetString((short)0x6f));
             } else {
-                int var9;
-                var9 = (arg0->unknown_3d0_ != 0) ? 0x66 : 0x69;
-                AppendText_02042058(var7, ((StringList*)(&arg0->unknown_64_))->GetString((short)var9));
+                int priceStringId;
+                priceStringId = (inn->unknown_3d0_ != 0) ? 0x66 : 0x69;
+                AppendText_02042058(textBuffer, ((StringList*)(&inn->unknown_64_))->GetString((short)priceStringId));
             }
         } else {
-            int var10 = var6 + 0x3e8;
-            AppendText_02042058(var7, ((StringList*)(&arg0->unknown_64_))->GetString((short)var10));
+            int promptStringId = promptType + 0x3e8;
+            AppendText_02042058(textBuffer, ((StringList*)(&inn->unknown_64_))->GetString((short)promptStringId));
         }
 
-        StartInnMessage_ov003_0215cab0((char *) arg0, var7);
-        arg0->step_3b8_ = arg0->step_3b8_ + 1;
+        StartInnMessage_ov003_0215cab0((char *) inn, textBuffer);
+        inn->step_3b8_ = inn->step_3b8_ + 1;
     }
 
-    if (var4 == 1) {
-        if (var1->unknown_9a0_ != 3) {
+    if (step == 1) {
+        if (messageWindow->messageState_9a0_ != 3) {
             return;
         }
-        arg0->isFontLoading_3ec_ = 1;
-        arg0->fontLoadStep_3ed_ = 0;
-        arg0->step_3b8_ = arg0->step_3b8_ + 1;
+        inn->isFontLoading_3ec_ = 1;
+        inn->fontLoadStep_3ed_ = 0;
+        inn->step_3b8_ = inn->step_3b8_ + 1;
     }
-    if (var4 == 2) {
-        if (arg0->isFontLoading_3ec_ != 0) {
+    if (step == 2) {
+        if (inn->isFontLoading_3ec_ != 0) {
             return;
         }
-        if (arg0->unknown_3f2_ == 0) {
-            OpenInnGoldWindow_ov003_0215ddc0((char *) arg0);
+        if (inn->isFree_3f2_ == 0) {
+            OpenInnGoldWindow_ov003_0215ddc0((char *) inn);
         }
-        func_ov003_0215df1c(arg0);
-        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_98_, 0, 0);
-        arg0->step_3b8_ = arg0->step_3b8_ + 1;
+        func_ov003_0215df1c(inn);
+        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)inn->unknown_98_, 0, 0);
+        inn->step_3b8_ = inn->step_3b8_ + 1;
     }
-    if (var4 == 3) {
-        arg0->unknown_3c1_ = 0;
-        SetupInnMenuCursors_ov003_0215dd3c((char *) arg0);
-        EnableTouchMenuCursor_0205cef8(arg0->unknown_98_);
-        EnableKeyMenuCursor_0205cf04(arg0->unknown_98_);
-        arg0->step_3b8_ = arg0->step_3b8_ + 1;
+    if (step == 3) {
+        inn->cursorIndex_3c1_ = 0;
+        SetupInnMenuCursors_ov003_0215dd3c((char *) inn);
+        EnableTouchMenuCursor_0205cef8(inn->unknown_98_);
+        EnableKeyMenuCursor_0205cf04(inn->unknown_98_);
+        inn->step_3b8_ = inn->step_3b8_ + 1;
     }
-    if (var4 == 4) {
-        arg0->unknown_3c2_ = 1;
-        arg0->unknown_3c1_ = GetCursorIndex_0205d794((Struct_0205c570 *) arg0->unknown_98_);
-        if (IsInnMenuConfirmPressed_ov003_0215dcb8((char *) arg0) != 0) {
-            arg0->unknown_3c2_ = 0;
-            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_98_, 0);
+    if (step == 4) {
+        inn->isCursorShown_3c2_ = 1;
+        inn->cursorIndex_3c1_ = GetCursorIndex_0205d794((Struct_0205c570 *) inn->unknown_98_);
+        if (IsInnMenuConfirmPressed_ov003_0215dcb8((char *) inn) != 0) {
+            inn->isCursorShown_3c2_ = 0;
+            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)inn->unknown_98_, 0);
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 1, 0);
-            DisableTouchMenuCursor_0205cf10(arg0->unknown_98_);
-            DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c *) arg0->unknown_98_);
-            switch (arg0->unknown_3bd_[arg0->unknown_3c1_]) {
-            case 0: arg0->state_3bc_ = 2; break;
-            case 1: arg0->state_3bc_ = 3; break;
-            case 2: arg0->state_3bc_ = 4; break;
+            DisableTouchMenuCursor_0205cf10(inn->unknown_98_);
+            DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c *) inn->unknown_98_);
+            switch (inn->unknown_3bd_[inn->cursorIndex_3c1_]) {
+            case 0: inn->state_3bc_ = 2; break;
+            case 1: inn->state_3bc_ = 3; break;
+            case 2: inn->state_3bc_ = 4; break;
             }
-            arg0->step_3b8_ = 0;
+            inn->step_3b8_ = 0;
         } else {
-            if (IsInnMenuCancelPressed_ov003_0215dd00((char *) arg0) != 0) {
-                arg0->unknown_3c2_ = 0;
-                CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_98_, 0);
-                DisableTouchMenuCursor_0205cf10(arg0->unknown_98_);
-                DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c *) arg0->unknown_98_);
-                arg0->state_3bc_ = 4;
-                arg0->step_3b8_ = 0;
+            if (IsInnMenuCancelPressed_ov003_0215dd00((char *) inn) != 0) {
+                inn->isCursorShown_3c2_ = 0;
+                CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)inn->unknown_98_, 0);
+                DisableTouchMenuCursor_0205cf10(inn->unknown_98_);
+                DisableKeyMenuCursor_0205cf1c((TextWindowManager_0205cf1c *) inn->unknown_98_);
+                inn->state_3bc_ = 4;
+                inn->step_3b8_ = 0;
             }
         }
     }

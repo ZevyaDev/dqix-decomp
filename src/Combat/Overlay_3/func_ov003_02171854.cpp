@@ -37,37 +37,37 @@ extern "C" void RemoveLocalWirelessPlayer_0202c21c(struct LocalWireless_0202b2f0
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 extern "C" unsigned int _u32_div_f(unsigned int arg0, unsigned int arg1);
 
-// USA: func_ov003_02171854
-extern "C" ARM void func_ov003_02171854(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae18();
-    GameObject* var2 = var0->GetProtagonist();
+// USA: StartTagModeHostSearch_ov003_02171854
+extern "C" ARM void StartTagModeHostSearch_ov003_02171854(char* tagMode) {
+    GameState* gameState = GameState::GetInstance();
+    void* wireless = func_0202ae18();
+    GameObject* protagonist = gameState->GetProtagonist();
 
-    int var3 = StartLocalWireless_0202b000(var1);
-    if (var3 != 0) {
-        if (var3 == 3) {
+    int startStatus = StartLocalWireless_0202b000(wireless);
+    if (startStatus != 0) {
+        if (startStatus == 3) {
             return;
         }
-        StopLocalWireless_0202b0f4(var1);
-        arg0[0] = 0xa;
+        StopLocalWireless_0202b0f4(wireless);
+        tagMode[0] = 0xa;
         return;
     }
 
-    func_0202b800((int*)var1);
-    SetLocalWirelessPlayerName_0202c360(var1, *(int*)((char*)var2 + 0x134));
-    func_0202b2f0(var1);
-    func_0202c410(var1);
-    RemoveLocalWirelessPlayer_0202c21c((struct LocalWireless_0202b2f0*)var1, 0xf);
-    UpdateLocalWirelessPlayerCount_0202c288(var1);
+    func_0202b800((int*)wireless);
+    SetLocalWirelessPlayerName_0202c360(wireless, *(int*)((char*)protagonist + 0x134));
+    func_0202b2f0(wireless);
+    func_0202c410(wireless);
+    RemoveLocalWirelessPlayer_0202c21c((struct LocalWireless_0202b2f0*)wireless, 0xf);
+    UpdateLocalWirelessPlayerCount_0202c288(wireless);
 
-    int var4 = (rand() % 4 + 2) * 500;
-    *(int*)(arg0 + 4) = var4;
+    int phaseTimeLeft = (rand() % 4 + 2) * 500;
+    *(int*)(tagMode + 4) = phaseTimeLeft;
 
-    *(unsigned int*)(arg0 + 4) = *(unsigned int*)(arg0 + 4) / 2 + *(unsigned int*)(arg0 + 4) / 2 * *(signed char*)(arg0 + Enum_ov003_02171854_1842) / 3;
+    *(unsigned int*)(tagMode + 4) = *(unsigned int*)(tagMode + 4) / 2 + *(unsigned int*)(tagMode + 4) / 2 * *(signed char*)(tagMode + Enum_ov003_02171854_1842) / 3;
 
-    *(int*)(arg0 + Enum_ov003_02171854_1836) = 0;
-    *(int*)(arg0 + Enum_ov003_02171854_1820) = 0;
-    *(int*)(arg0 + Enum_ov003_02171854_1824) = 0;
-    *(int*)(arg0 + Enum_ov003_02171854_1828) = 0;
-    arg0[0] = 5;
+    *(int*)(tagMode + Enum_ov003_02171854_1836) = 0;
+    *(int*)(tagMode + Enum_ov003_02171854_1820) = 0;
+    *(int*)(tagMode + Enum_ov003_02171854_1824) = 0;
+    *(int*)(tagMode + Enum_ov003_02171854_1828) = 0;
+    tagMode[0] = 5;
 }

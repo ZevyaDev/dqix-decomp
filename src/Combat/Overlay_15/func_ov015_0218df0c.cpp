@@ -30,59 +30,59 @@ struct Struct_ov015_02193cfc { unsigned int unknown_0_[3]; };
 extern char gNPCModelPathFormat_ov015_02194129;
 extern struct Struct_ov015_02193cfc data_ov015_02193cfc;
 
-// USA: func_ov015_0218df0c
-extern "C" ARM int func_ov015_0218df0c(void* arg0, int* arg1) {
-    if (arg1[1] == 0) {
+// USA: LoadViewerNPCModel_ov015_0218df0c
+extern "C" ARM int LoadViewerNPCModel_ov015_0218df0c(void* model, int* menuEntry) {
+    if (menuEntry[1] == 0) {
         return 0;
     }
 
-    char var0[0x20];
-    __clear(var0, 0x20);
+    char chrPath[0x20];
+    __clear(chrPath, 0x20);
 
-    ((SafeAllocator*)(*(void**)((char*)arg0 + 8)))->Reset();
+    ((SafeAllocator*)(*(void**)((char*)model + 8)))->Reset();
 
-    int var1 = 1;
-    struct TextureVRAMArea_0203d028* var2 = *(struct TextureVRAMArea_0203d028**)*(void**)((char*)arg0 + 4);
-    ((TextureArena*)(var2))->Reset();
-    ((TextureArena*)((char*)var2))->Restore();
+    int isLoaded = 1;
+    struct TextureVRAMArea_0203d028* textureArena = *(struct TextureVRAMArea_0203d028**)*(void**)((char*)model + 4);
+    ((TextureArena*)(textureArena))->Reset();
+    ((TextureArena*)((char*)textureArena))->Restore();
 
-    sprintf(var0, &gNPCModelPathFormat_ov015_02194129, arg1[1]);
+    sprintf(chrPath, &gNPCModelPathFormat_ov015_02194129, menuEntry[1]);
 
     BackgroundLoader::AddLockGlobal();
 
-    unsigned int var3 = 0;
-    void* var4 = LoadFileIntoMemory(var0, &g_fileScratchSpace, &var3);
+    unsigned int chrFileSize = 0;
+    void* loadedFile = LoadFileIntoMemory(chrPath, &g_fileScratchSpace, &chrFileSize);
 
-    if (var4 == 0) {
-        var1 = 0;
+    if (loadedFile == 0) {
+        isLoaded = 0;
     } else {
-        ObjectArchiveLoadInfo var5;
-        ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&var5);
-        SafeAllocator* var6 = *(SafeAllocator**)((char*)arg0 + 8);
-        unsigned int var7 = var3;
-        void* var8 = &g_fileScratchSpace;
-        int var9 = var1;
-        var5.fileData = var8;
-        var5.unk_8 = var7;
-        var5.allocator = var6;
-        var5.unk_10 = var9;
-        ((Object3D*)(*(void**)((char*)arg0 + 0x24)))->LoadFromCCHROrCMOTArchive(&var5, 0);
+        ObjectArchiveLoadInfo loadInfo;
+        ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
+        SafeAllocator* modelAllocator = *(SafeAllocator**)((char*)model + 8);
+        unsigned int fileSize = chrFileSize;
+        void* chrFileData = &g_fileScratchSpace;
+        int isCopiedToAllocator = isLoaded;
+        loadInfo.fileData = chrFileData;
+        loadInfo.unk_8 = fileSize;
+        loadInfo.allocator = modelAllocator;
+        loadInfo.unk_10 = isCopiedToAllocator;
+        ((Object3D*)(*(void**)((char*)model + 0x24)))->LoadFromCCHROrCMOTArchive(&loadInfo, 0);
 
-        struct Struct_ov015_02193cfc var10 = data_ov015_02193cfc;
-        ((Object3D*)((unsigned char*)*(void**)((char*)arg0 + 0x24)))->SetScale((Vector3i const*)&var10);
+        struct Struct_ov015_02193cfc scale = data_ov015_02193cfc;
+        ((Object3D*)((unsigned char*)*(void**)((char*)model + 0x24)))->SetScale((Vector3i const*)&scale);
 
-        ((Object3D*)(*(void**)((char*)arg0 + 0x24)))->MaybeSetBCFGAnimation(0, *(int*)((char*)arg0 + 0x44));
+        ((Object3D*)(*(void**)((char*)model + 0x24)))->MaybeSetBCFGAnimation(0, *(int*)((char*)model + 0x44));
     }
 
     BackgroundLoader::RemoveLockGlobal();
-    ((TextureArena*)((char*)var2))->Save();
+    ((TextureArena*)((char*)textureArena))->Save();
 
-    int var11;
-    if (var1 == 0) {
-        var11 = 0;
+    int isSuccess;
+    if (isLoaded == 0) {
+        isSuccess = 0;
     } else {
-        *(int*)((char*)arg0 + 0xc) = arg1[0];
-        var11 = 1;
+        *(int*)((char*)model + 0xc) = menuEntry[0];
+        isSuccess = 1;
     }
-    return var11;
+    return isSuccess;
 }

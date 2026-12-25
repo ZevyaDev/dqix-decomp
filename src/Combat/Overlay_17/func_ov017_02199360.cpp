@@ -16,7 +16,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void* GetZoneEntry_0200fd0c(GameState* gameState);
 struct Struct_0200ffc0;
-extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 struct Vector3i;
 extern "C" void InitZoneEntry_02070378(char* zoneEntry);
 extern "C" void QueueShipPositionPacket_ov017_021d1a18(int shipZoneId, int shipFeatureId, int isShipAtSea, int arg3);
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov017_02199360(void* arg0) {
     void* var2 = GetZone3D_02012fe4();
     void* var3 = *(void**)((char*)arg0 + Enum_ov017_02199360_14012);
     void* var4 = GetZoneEntry_0200fd0c(var0);
-    void* var5 = func_0200ffc0((struct Struct_0200ffc0*)var0);
+    void* var5 = GetShip_0200ffc0((struct Struct_0200ffc0*)var0);
 
     if (IsNotLocalWirelessGuest_0202c508(var1)) {
         *(Vector3i*)((int*)((char*)var2 + Enum_ov017_02199360_10100)) = *(Vector3i const*)((int*)((char*)var3 + 0x40));

@@ -39,36 +39,36 @@ extern "C" void StopLocalWireless_0202b0f4(void* wireless);
 extern "C" void func_ov003_02171e1c(void*, void*);
 extern "C" int AreAllOutgoingPacketsSent_0205e488(void* packetQueue);
 
-// USA: func_ov003_02171764
-extern "C" ARM void func_ov003_02171764(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct LocalWireless_0202b2f0* var1 = (struct LocalWireless_0202b2f0*)func_0202ae18();
-    void* var2 = func_0202ae24();
+// USA: FinishTagModeExchangeAsHost_ov003_02171764
+extern "C" ARM void FinishTagModeExchangeAsHost_ov003_02171764(char* tagMode) {
+    GameState* gameState = GameState::GetInstance();
+    struct LocalWireless_0202b2f0* wireless = (struct LocalWireless_0202b2f0*)func_0202ae18();
+    void* packetQueue = func_0202ae24();
 
-    if (IsLocalWirelessPlayerDisconnected_0202c578(var1, *(unsigned char*)(arg0 + 0x199)) != 0) {
-        if (IsNotLocalWirelessGuest_0202c508((struct LocalWireless_0202c508*)var1) != 0) {
+    if (IsLocalWirelessPlayerDisconnected_0202c578(wireless, *(unsigned char*)(tagMode + 0x199)) != 0) {
+        if (IsNotLocalWirelessGuest_0202c508((struct LocalWireless_0202c508*)wireless) != 0) {
             SendNotice_ov017_021d1810(4, -1, 0);
-            int* var3 = GetNoticeQueue_020936f8();
-            QueueNotice_02094030(var3, 4, -1, 0);
+            int* noticeQueue = GetNoticeQueue_020936f8();
+            QueueNotice_02094030(noticeQueue, 4, -1, 0);
         }
-        RemoveLocalWirelessPlayer_0202c21c(var1, *(unsigned char*)(arg0 + 0x199));
+        RemoveLocalWirelessPlayer_0202c21c(wireless, *(unsigned char*)(tagMode + 0x199));
     }
 
-    int var4 = var0->GetEffectiveDeltaTime();
-    *(int*)(arg0 + Enum_ov003_02171764_1836) = var4;
-    if ((unsigned int)var4 > 0xbb8) {
-        StopLocalWireless_0202b0f4(var1);
-        arg0[0] = 4;
+    int deltaTime = gameState->GetEffectiveDeltaTime();
+    *(int*)(tagMode + Enum_ov003_02171764_1836) = deltaTime;
+    if ((unsigned int)deltaTime > 0xbb8) {
+        StopLocalWireless_0202b0f4(wireless);
+        tagMode[0] = 4;
         return;
     }
 
-    if (*(int*)(arg0 + Enum_ov003_02171764_1824) != 0 && *(int*)(arg0 + Enum_ov003_02171764_1820) != 0) {
-        func_ov003_02171e1c(arg0, arg0 + Enum_ov003_02171764_686);
-        StopLocalWireless_0202b0f4(var1);
-        arg0[0] = 4;
+    if (*(int*)(tagMode + Enum_ov003_02171764_1824) != 0 && *(int*)(tagMode + Enum_ov003_02171764_1820) != 0) {
+        func_ov003_02171e1c(tagMode, tagMode + Enum_ov003_02171764_686);
+        StopLocalWireless_0202b0f4(wireless);
+        tagMode[0] = 4;
     }
 
-    if (AreAllOutgoingPacketsSent_0205e488(var2) != 0) {
-        *(int*)(arg0 + Enum_ov003_02171764_1824) = 1;
+    if (AreAllOutgoingPacketsSent_0205e488(packetQueue) != 0) {
+        *(int*)(tagMode + Enum_ov003_02171764_1824) = 1;
     }
 }

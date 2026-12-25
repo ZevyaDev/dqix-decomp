@@ -3,19 +3,19 @@
 
 struct Struct_0201bdac_4 {
     char unknown_0_[0xf78];
-    unsigned char unknown_f78_[4];
-    unsigned char unknown_f7c_;
+    unsigned char memberObjectIndices_f78_[4];
+    unsigned char memberCount_f7c_;
 };
 
-// USA: func_02086b98
-extern "C" ARM int func_02086b98(struct Struct_0201bdac_4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1;
-    for (var1 = 0; var1 < arg0->unknown_f7c_; var1++) {
-        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->unknown_f78_[var1]);
-        if (var2 != NULL) {
-            int* var3 = *(int**)((char*)var2 + 0x130);
-            if ((*var3 & 1) == 0) {
+// USA: IsPartyDead_02086b98
+extern "C" ARM int IsPartyDead_02086b98(struct Struct_0201bdac_4* party) {
+    GameState* gameState = GameState::GetInstance();
+    int i;
+    for (i = 0; i < party->memberCount_f7c_; i++) {
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, party->memberObjectIndices_f78_[i]);
+        if (member != NULL) {
+            int* statusFlags = *(int**)((char*)member + 0x130);
+            if ((*statusFlags & 1) == 0) {
                 return 0;
             }
         }

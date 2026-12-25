@@ -51,7 +51,7 @@ struct Struct_ov006_0215cc70_3 {
     char itemNames_170_[0x17c - 0x170];
 #endif
     char resultItem_17c_[0x1ec - 0x17c];
-    short nounId_1ec_;
+    short itemId_1ec_;
     char unknown_1ee_[0x364 - 0x1ee];
     short itemListTextId_364_;
     char unknown_366_[0x378 - 0x366];
@@ -90,7 +90,7 @@ struct Struct_ov006_02159094;
 extern "C" void func_ov006_02159094(Struct_ov006_02159094*);
 struct Struct_ov006_0215a33c;
 extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
-extern "C" int func_ov006_0215a384(Struct_ov006_0215cc70_3* arg0, int arg1);
+extern "C" int FinishKrakPotItemDataLoad_ov006_0215a384(Struct_ov006_0215cc70_3* menu, int isAlchemiracle);
 extern "C" void func_ov006_0215fe34(Struct_ov006_0215cc70_3* arg0, void* arg1);
 extern "C" int func_ov006_0215fecc(Struct_ov006_0215cc70_3* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -107,7 +107,7 @@ extern "C" void ShowMenuLayoutWindow_02080c20(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsKrakPotAnyInputPressed_ov006_02158c70(Struct_ov006_0215cc70_3* arg0);
 extern "C" void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, int madeRecipeId, int baseRecipeId, void* recipeList);
 extern "C" void func_ov006_0215759c(void* arg0, Struct_ov006_0215cc70* arg1, int arg2);
-extern "C" void func_ov006_02158de0(Struct_ov006_0215cc70_3* arg0);
+extern "C" void BuildKrakPotItemLists_ov006_02158de0(Struct_ov006_0215cc70_3* menu);
 extern "C" unsigned int* func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 struct SaveProgress_020a9ea4;
@@ -172,7 +172,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
         menu->step_390_++;
     } else if (menu->step_390_ == 2) {
         if (menu->spriteLoadTaskId_428_ == -1) {
-            if (func_ov006_0215a384(menu, 0)) {
+            if (FinishKrakPotItemDataLoad_ov006_0215a384(menu, 0)) {
                 func_ov006_0215fe34(menu, menu->resultItem_17c_);
             }
         } else if (func_ov006_0215fecc(menu)) {
@@ -231,7 +231,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
         }
     } else if (menu->step_390_ == 6) {
         if (IsKrakPotAnyInputPressed_ov006_02158c70(menu) && menu->spriteLoadTaskId_428_ == -1) {
-            if (func_ov006_0215a384(menu, menu->inline_ov006_0215cc70())) {
+            if (FinishKrakPotItemDataLoad_ov006_0215a384(menu, menu->inline_ov006_0215cc70())) {
                 func_ov006_0215fe34(menu, menu->resultItem_17c_);
             }
         } else if (menu->spriteLoadTaskId_428_ != -1) {
@@ -298,7 +298,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
                     RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
                 }
                 func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
-                func_ov006_02158de0(menu);
+                BuildKrakPotItemLists_ov006_02158de0(menu);
                 menu->itemListTextId_364_ = -1;
                 menu->step_390_++;
             }
@@ -386,9 +386,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
         menu->isResultShown_3b4_ = 1;
 #if defined(jpn)
         SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f,
-                                   ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->nounId_1ec_)));
+                                   ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->itemId_1ec_)));
 #else
-        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->nounId_1ec_);
+        noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->itemId_1ec_);
         if (noun != 0) {
             memset(*menu->pRowNames_4_, 0, 0x80);
             ExpandInflectionTags_020e4864(*noun, *menu->pRowNames_4_, 1, 0, 0, 0);
@@ -454,9 +454,9 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             menu->isResultShown_3b4_ = 1;
 #if defined(jpn)
             SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 0x7f,
-                                       ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->nounId_1ec_)));
+                                       ((int)((StringList*)((Struct_0201099c_3*)menu->itemNames_164_))->GetString(menu->itemId_1ec_)));
 #else
-            noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->nounId_1ec_);
+            noun = FindNounInTable_020e5294(menu->itemNames_170_, menu->itemId_1ec_);
             if (noun != 0) {
                 memset(*menu->pRowNames_4_, 0, 0x80);
                 ExpandInflectionTags_020e4864(*noun, *menu->pRowNames_4_, 1, 0, 0, 0);
@@ -467,7 +467,7 @@ extern "C" ARM void UpdateKrakPotAlchemise_ov006_0215cc70(Struct_ov006_0215cc70_
             OpenMenuLayoutWindow_020813ec(menu->pMenuLayout_14_, 0x12);
             RecordAlchemyRecipeMade_ov006_02153cbc(menu->recipeBook_74_, menu->pRecipe_34_->recipeId_0_, -1, menu->recipeList_14c_);
             func_ov006_0215759c(menu->resultItem_17c_, menu->pRecipe_34_, menu->batchCount_387_);
-            func_ov006_02158de0(menu);
+            BuildKrakPotItemLists_ov006_02158de0(menu);
             menu->itemListTextId_364_ = -1;
             menu->isJinglePlaying_42f_ = 1;
             QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x3e);

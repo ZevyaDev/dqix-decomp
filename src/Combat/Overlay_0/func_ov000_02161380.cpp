@@ -28,7 +28,7 @@ extern "C" int IsDead_02010088(Struct_02010088* object);
 extern "C" int func_ov000_02161bb8(unsigned char* arg0);
 extern "C" void func_02048934(void* arg0, Struct_02048934* arg1, Random* arg2);
 extern "C" void InitModifiableCombatStats_020891cc(void* stats);
-extern "C" void func_02089630(void* arg0, void* arg1, int arg2);
+extern "C" void InitEnemyCombatStats_02089630(void* currentStats, void* baseStats, int isMaxHPFixed);
 extern "C" void func_ov000_02161bec(unsigned char* arg0);
 extern "C" void InitEnemy_02048614(unsigned char* enemy);
 extern "C" void SetCombatantBattleState_02049c88(void* combatant, void* battleState);
@@ -278,7 +278,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
             unsigned short reusedMaxMP = reusedEnemy->maxMP_18a_;
             reusedEnemyStats = reusedEnemy->pCurrentStats_138_;
             InitModifiableCombatStats_020891cc(reusedEnemyStats);
-            func_02089630(reusedEnemyStats, monsterBattleData + 0x2c, 0);
+            InitEnemyCombatStats_02089630(reusedEnemyStats, monsterBattleData + 0x2c, 0);
             reusedEnemy->pCurrentStats_138_->currHP_0_ = reusedMaxHP;
             reusedEnemy->pCurrentStats_138_->maxHP_4_ = reusedMaxHP;
             reusedEnemy->pCurrentStats_138_->currMP_2_ = reusedMaxMP;
@@ -302,7 +302,7 @@ extern "C" ARM int SummonEnemy_ov000_02161380(Struct_ov000_02161380_10* battleSc
         if (newEnemy) {
             InitEnemy_02048614((unsigned char*)newEnemy);
             SetCombatantBattleState_02049c88(newEnemy, &battleScene->enemyBattleStates_6aa4_[enemySlot]);
-            func_02089630(newEnemyStats, monsterBattleData + 0x2c, 0);
+            InitEnemyCombatStats_02089630(newEnemyStats, monsterBattleData + 0x2c, 0);
             newEnemy->obj3D_0_.SetField06(battleScene->currentZoneID_ec8_);
             newEnemy->pCurrentStats_138_ = newEnemyStats;
             newEnemy->pBaseStats_134_ = monsterBattleData + 0x2c;

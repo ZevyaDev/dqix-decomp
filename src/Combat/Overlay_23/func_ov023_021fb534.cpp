@@ -18,7 +18,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" int FindFreeOBJIndices_ov023_021f6c90(void* objectList, int isSubScreen, int count);
 extern "C" ARM void ReserveOBJIndices_ov023_021f6bec(void* objectList, int isSubScreen, unsigned int firstIndex, unsigned int count);
 struct Struct_02075cdc;
-extern "C" void func_02075cdc(struct Struct_02075cdc* arg0);
+extern "C" void InitOBJSPRSprite_02075cdc(struct Struct_02075cdc* sprite);
 extern "C" void* func_0203bd08(void);
 extern "C" void* func_0203be40(void);
 extern "C" void* func_0203be4c(void);
@@ -38,7 +38,7 @@ extern "C" ARM int InitOBJSPRSpriteMenuObject_ov023_021fb534(void* object, void*
     void* objectList = GetMenuObjectList_ov011_021849c8(menu);
     int firstIndex = FindFreeOBJIndices_ov023_021f6c90(objectList, isSubScreen, 1);
     ReserveOBJIndices_ov023_021f6bec(objectList, isSubScreen, firstIndex, 1);
-    func_02075cdc((struct Struct_02075cdc*)((char*)object + 0x20));
+    InitOBJSPRSprite_02075cdc((struct Struct_02075cdc*)((char*)object + 0x20));
     void* oamBuffer;
     if (isSubScreen == 0) {
         func_0203bd08();

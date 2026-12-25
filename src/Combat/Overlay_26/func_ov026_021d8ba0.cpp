@@ -223,7 +223,7 @@ void ClearPanelCommand_ov000_0217f518(Struct_ov026_021d8ba0_6*);
 void GetPartyMemberCommand_ov000_02162c14( BattleScene_ov000_02160da0*, int, void*);
 void RestartPartyCommandInput_ov000_0217fa60(void*);
 void ExpandSelectedMemberPanel_ov000_02175258(void*);
-void func_ov000_02174c14(void*);
+void ResetToPartyCommandMenu_ov000_02174c14(void*);
 void ShowIncapacitatedPanelStatusText_ov000_021814bc(void*);
 void FillPartyMemberPanel_ov026_021dc8fc( BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
 void* memset(void*, int, unsigned int);
@@ -249,7 +249,7 @@ void func_ov026_021db3d8( BattleScene_ov000_02160da0*);
 int IsNotLocalWirelessGuest_0202c508(int*);
 void func_ov000_02175be4(void*);
 void UpdateCoOpDeGraceIntro_ov026_021db5a4( BattleScene_ov000_02160da0*);
-void func_ov026_021dbba8( BattleScene_ov000_02160da0*);
+void EndCoOpDeGraceIntro_ov026_021dbba8( BattleScene_ov000_02160da0*);
 void func_ov000_0217457c(void*, int);
 unsigned char ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*);
 void* GetBattleCamera_ov000_02160f14( BattleScene_ov000_02160da0*);
@@ -801,7 +801,7 @@ state1:
         RestartPartyCommandInput_ov000_0217fa60(battleScene->unknown_3760_);
         func_ov000_02176054(battleScene->unknown_3760_);
         ExpandSelectedMemberPanel_ov000_02175258(battleScene->unknown_3760_);
-        func_ov000_02174c14(battleScene->unknown_3760_);
+        ResetToPartyCommandMenu_ov000_02174c14(battleScene->unknown_3760_);
         ShowIncapacitatedPanelStatusText_ov000_021814bc(battleScene->unknown_3760_);
         battleScene->unknown_54d2_ &= ~0x600;
         if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
@@ -1126,7 +1126,7 @@ state1:
                 isCommandInputDone = 0;
             }
             if (battleScene->unknown_7749_ != 0 && battleScene->unknown_7712_ == 0) {
-                func_ov026_021dbba8(battleScene);
+                EndCoOpDeGraceIntro_ov026_021dbba8(battleScene);
                 func_ov000_0216118c(battleScene, 0);
             }
             battleScene->isCommandInputDone_54e0_ = isCommandInputDone ? 1 : 0;
@@ -1274,7 +1274,7 @@ state1:
                     return;
                 }
             }
-            func_ov026_021dbba8(battleScene);
+            EndCoOpDeGraceIntro_ov026_021dbba8(battleScene);
         }
         ((SafeAllocator*)battleScene->unknown_774c_)->Destroy();
         battleScene->unknown_7749_ = 0;

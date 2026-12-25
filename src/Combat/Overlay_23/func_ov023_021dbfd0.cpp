@@ -2,7 +2,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_02075cdc;
-extern "C" void func_02075cdc(struct Struct_02075cdc* arg0);
+extern "C" void InitOBJSPRSprite_02075cdc(struct Struct_02075cdc* sprite);
 
 struct ItemInfoPanel_ov023_021dbfd0 {
     SafeAllocator layoutAllocator_0_;                  // 0x00
@@ -44,8 +44,8 @@ extern "C" ARM void AllocateItemInfoPanelBuffers_ov023_021dbfd0(ItemInfoPanel_ov
     panel->pSpriteSetAllocator_44_ = (SafeAllocator*)allocator->Allocate(0x14);
     panel->pSpriteSetAllocator_44_->CreateTypeA(allocator->Allocate(0x180), 0x180);
 
-    func_02075cdc(panel->pItemSprite_c4_);
-    func_02075cdc(panel->pNextItemSprite_c8_);
+    InitOBJSPRSprite_02075cdc(panel->pItemSprite_c4_);
+    InitOBJSPRSprite_02075cdc(panel->pNextItemSprite_c8_);
 
     ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->isSubScreen_5e_ = *(signed char*)((char*)panel + Enum_ov023_021dbfd0_1916);
     ((Struct_ov023_021dbfd0_2*)panel->pItemSprite_c4_)->paletteIndex_3c_ = 0;

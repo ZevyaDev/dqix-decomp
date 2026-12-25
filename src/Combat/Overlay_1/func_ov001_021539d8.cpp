@@ -178,7 +178,7 @@ int _Z26FindFilesInNarcBySubstringPKvPKcPS0_Pjj(void* arg0, const char* arg1, vo
 void __clear(unsigned char* arg0, int arg1);
 }
 
-extern "C" int func_0203d004(void* arg0);
+extern "C" int GetNPCSpriteCache_0203d004(void* npcManager);
 
 static inline void inline_ov001_021539d8(struct Struct_ov001_021539d8* arg0, char* arg1, SafeAllocator* arg2,
                                         struct Struct_ov001_021539d8_7* arg3, void* arg4, unsigned int arg5) {
@@ -456,7 +456,7 @@ extern "C" ARM void SetupEventActors_ov001_021539d8(struct Struct_ov001_021539d8
             npc->pSprite_14_ = sprite;
             SetNPCPlacement_02040530(npc, placement);
             SetNPCData_02040520(npc, npcData);
-            spriteCache = func_0203d004(npcManager);
+            spriteCache = GetNPCSpriteCache_0203d004(npcManager);
             if (npc->pSprite_14_ != 0) {
                 npc->pSprite_14_->pSpriteCache_0_ = spriteCache;
             }

@@ -70,7 +70,7 @@ struct Struct_ov003_02173d40 {
     int savedMainScreenLayers_120_;
     int savedSubScreenLayers_124_;
     unsigned char unknown_128_[Enum_ov003_02173d40_300 - Enum_ov003_02173d40_296];
-    struct Struct_0205a244* pAnimationList_12c_;
+    struct Struct_0205a244* pSpriteList_12c_;
     unsigned char spriteSet_130_[Enum_ov003_02173d40_388 - Enum_ov003_02173d40_304];
     SafeAllocator allocators_184_[3];
     unsigned char unknown_1c0_[Enum_ov003_02173d40_456 - Enum_ov003_02173d40_448];
@@ -84,7 +84,7 @@ extern "C" ARM void CloseCanvassingScreen_ov003_02173d40(Struct_ov003_02173d40* 
     unsigned char* messageWindow = (unsigned char*)GetMessageWindow_020421a0();
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0x1000);
     messageWindow[0x1000 + Enum_ov003_02173d40_2494] = 0;
-    ((OBJSpriteSet::List*)(canvassingScreen->pAnimationList_12c_))->Destroy();
+    ((OBJSpriteSet::List*)(canvassingScreen->pSpriteList_12c_))->Destroy();
     ((OBJSpriteSet*)(canvassingScreen->spriteSet_130_))->Destroy();
     func_020a64e8(canvassingScreen->scrollingBackground_d8_);
     *(volatile int*)0x4001010 = 0;

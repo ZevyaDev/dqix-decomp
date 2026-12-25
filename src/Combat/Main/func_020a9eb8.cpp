@@ -212,7 +212,7 @@ struct Struct_020a95a4_6 {
     unsigned short equipmentItemIds_1f30_[0x3f0];
     unsigned char equipmentCounts_2710_[0x3f0];
     unsigned char unknown_2b00_[8];
-    unsigned char secondItemBag_2b08_[0x128];
+    unsigned char importantBag_2b08_[0x128];
     int gold_2c30_;
     int depositedGold_2c34_;
     int extraRosterSlots_2c38_;
@@ -376,7 +376,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void func_02012da4(AllocatorUnion* arg0, void* arg1);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 extern "C" void func_020a99d0(Struct_020a99d0_3* arg0, Struct_020a99d0_3* arg1);
-extern "C" int func_020ac7b4(int arg0);
+extern "C" int WriteWifiSaveBlock_020ac7b4(int isSecondCopy);
 extern "C" void SendReturnZone_ov017_021d0d58(void);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" ActiveZone_020fdd44* FindActiveZone_02028bd0(ActiveZone_020fdd44* zones, int zoneId);
@@ -464,7 +464,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
     header.payload_4_.hasSave_1_ = 1;
     header.checksum_0_ = inline_020a9eb8(&header, sizeof(header));
     WriteSaveMemory_02075acc(0x10, &header, sizeof(header), 0);
-    func_020ac7b4(0);
+    WriteWifiSaveBlock_020ac7b4(0);
 
 #if defined(jpn)
     fileOrigin = (char*)scratchBuffer - 0x84;
@@ -529,7 +529,7 @@ extern "C" ARM int WriteSaveData_020a9eb8(Struct_020a9eb8_15* progress, Struct_0
                 entryOffset += capacity;
                 source->unknown_2b00_[i] = func_0207c694(partyToSave->unknown_1d4_, i);
             }
-            memcpy(source->secondItemBag_2b08_, partyToSave->unknown_e04_, sizeof(partyToSave->unknown_e04_));
+            memcpy(source->importantBag_2b08_, partyToSave->unknown_e04_, sizeof(partyToSave->unknown_e04_));
             source->gold_2c30_ = partyToSave->gold_f6c_;
             source->depositedGold_2c34_ = partyToSave->depositedGold_f68_;
             source->extraRosterSlots_2c38_ = partyToSave->extraRosterSlots_f70_;

@@ -9,7 +9,6 @@
 
 #if defined(jpn)
 #define func_ov012_02185cf8 func_ov012_0218634c
-#define func_ov012_02184d80 func_ov012_02185db4
 #define data_ov012_0218b188 data_ov012_0218bea8
 #endif
 
@@ -119,7 +118,7 @@ extern "C" Struct_ov012_02184acc_2* GetMessageWindow_020421a0();
 extern "C" void func_ov012_0218adac(Struct_ov012_02184acc* arg0, int arg1, int arg2, int arg3);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void func_ov012_021845f8(void* arg0);
-extern "C" int func_ov012_02184d80(void* arg0, char* arg1);
+extern "C" int HasBannedWord_ov012_02184d80(void* bannedWordChecker, char* text);
 #if defined(jpn)
 struct LocalWireless_0202b2f0;
 extern "C" LocalWireless_0202b2f0* func_0202ae18();
@@ -186,7 +185,7 @@ extern "C" ARM int UpdateProfileMenu_ov012_02184acc(Struct_ov012_02184acc* profi
                 BackgroundLoader::FreeAllocationsGlobal();
                 func_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
 #endif
-                int isGreetingRefused = func_ov012_02184d80(profileMenu->bannedWordChecker_1480_, profileMenu->pInputText_13d0_);
+                int isGreetingRefused = HasBannedWord_ov012_02184d80(profileMenu->bannedWordChecker_1480_, profileMenu->pInputText_13d0_);
 #if !defined(jpn)
                 BackgroundLoader::RemoveLockGlobal();
 #endif

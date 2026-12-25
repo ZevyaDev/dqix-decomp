@@ -104,7 +104,7 @@ extern "C" void ResetQuestDisplay_0208b9a0(void* display, unsigned char arg1);
 extern "C" char* GetMessageWindow_020421a0(void);
 extern "C" void AllocateQuestDisplay_0208b8c4(QuestDisplay_0208b8c4* display, SafeAllocator* allocator);
 extern "C" void* GetNPCManager_0203cf4c(void);
-extern "C" void* func_0203d004(void* arg0);
+extern "C" void* GetNPCSpriteCache_0203d004(void* npcManager);
 extern "C" void InitNPCSpriteCache_020401fc(NPCSpriteCache_0203d028_6* spriteCache, unsigned int slotCount, SafeAllocator* allocator);
 extern "C" void func_ov001_0215a850(SafeAllocator* arg0);
 extern "C" void func_ov001_0215a8dc(void);
@@ -206,7 +206,7 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
 #endif
     }
     if ((eventTask->eventEntry_c_.flags_44_ & 1) || (eventTask->eventEntry_c_.flags_44_ & 4)) {
-        InitNPCSpriteCache_020401fc((NPCSpriteCache_0203d028_6*)func_0203d004(GetNPCManager_0203cf4c()), 0xc, &eventTask->eventAllocator_7c_);
+        InitNPCSpriteCache_020401fc((NPCSpriteCache_0203d028_6*)GetNPCSpriteCache_0203d004(GetNPCManager_0203cf4c()), 0xc, &eventTask->eventAllocator_7c_);
     }
     if (eventTask->eventEntry_c_.flags_44_ & 0x200) {
         eventTask->eventAllocator_7c_.GetMaxPossibleAllocation();

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int func_02084a64(unsigned char* arg0, int arg1);
+extern "C" int ApplySeed_02084a64(unsigned char* memberData, int actionId);
 extern "C" void CalculatePartyMemberStats_02083e28(unsigned char* memberData, int outStats);
 extern "C" void func_02089494(char* arg0, char* arg1, char* arg2);
 void ApplyCombatantBuffs(int world, int id);
@@ -46,7 +46,7 @@ extern "C" ARM void* func_ov024_021de54c(struct Struct_ov024_021de54c_4* arg0, i
 	struct Struct_ov024_021de54c* var0 = (struct Struct_ov024_021de54c*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg2);
 	if (!var0) return 0;
 	unsigned short var1;
-	if (func_02084a64(var0->unknown_150_, arg3->unknown_4_0_) > 0) {
+	if (ApplySeed_02084a64(var0->unknown_150_, arg3->unknown_4_0_) > 0) {
 		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->unknown_24_.unknown_0_0_);
 		CalculatePartyMemberStats_02083e28(var0->unknown_150_, 0);
 		func_02089494(var0->unknown_138_, var0->unknown_130_, var0->unknown_134_);

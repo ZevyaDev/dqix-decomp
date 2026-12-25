@@ -58,7 +58,7 @@ extern "C" struct MessageWindow_020444e0* GetMessageWindow_020421a0();
 extern "C" void DrawMessageWindow_020444e0(struct MessageWindow_020444e0* window);
 extern "C" void DrawSkillEntriesPanelSkillIcons_ov013_02187784(void* panel);
 extern "C" void DrawBattleUI_ov000_02173954(char* battleUI);
-extern "C" void func_0203a0b4(struct Struct_0203a588_2* arg0);
+extern "C" void DrawBattleNumberPopups_0203a0b4(struct Struct_0203a588_2* popups);
 extern "C" void func_ov000_0218251c(void* arg0);
 extern "C" void DrawEnemyTargetCursors_ov026_021dddcc(struct Struct_ov000_02160c84* battleScene);
 
@@ -82,7 +82,7 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
         } else if (!(battleScene->flags_55f4_ & 0x40000)) {
             DrawBattleUI_ov000_02173954(battleScene->unknown_3760_);
         }
-        func_0203a0b4(GetBattleNumberPopups_02039e70());
+        DrawBattleNumberPopups_0203a0b4(GetBattleNumberPopups_02039e70());
         func_ov000_0218251c(battleScene->unknown_6ffc_);
         if (battleScene->unknown_ea8_ == 7 && GetCurrentSubOverlay_020a1fa8() == 3) {
             DrawEnemyTargetCursors_ov026_021dddcc(battleScene);

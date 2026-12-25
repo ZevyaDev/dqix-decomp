@@ -29,76 +29,76 @@ extern char gFieldItemRespawnSettingsFileName_020f134a[];
 extern char gFieldItemFileNameFormat_020f1356[];
 
 struct Struct_0208ea10_3 {
-    unsigned int unknown_0_0_ : 9;
-    unsigned int unknown_1_1_ : 4;
-    unsigned int unknown_1_5_ : 4;
+    unsigned int respawnCountdown_0_0_ : 9;
+    unsigned int positionCount_1_1_ : 4;
+    unsigned int minItemCount_1_5_ : 4;
     unsigned int unknown_2_1_ : 8;
-    unsigned int unknown_3_1_ : 4;
-    unsigned int unknown_3_5_ : 2;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int respawnPeriod_3_1_ : 4;
+    unsigned int condition_3_5_ : 2;
+    unsigned int isSetUp_3_7_ : 1;
 };
 
 struct Struct_0208ea10 {
     union {
         unsigned int unknown_0_;
         struct Struct_0208ea10_3 unknown1_0_;
-    } unknown_0_;
+    } spotRecord_0_;
 };
 
-// USA: func_0208ea10
-extern "C" ARM void func_0208ea10(void* arg0, int arg1) {
-    char var0[0x430];
-    char var1[0x430];
-    char var2[0x40];
-    unsigned int var3;
-    unsigned int var4;
-    const void* var5;
+// USA: InitFieldItemSpots_0208ea10
+extern "C" ARM void InitFieldItemSpots_0208ea10(void* itemSpotMarkers, int arg1) {
+    char respawnSettingsScript[0x430];
+    char itemSpotsScript[0x430];
+    char spotFileName[0x40];
+    unsigned int fileSize;
+    unsigned int entrySize;
+    const void* entryFile;
 
-    unsigned char* var6 = (unsigned char*)GameState::GetInstance();
+    unsigned char* gameState = (unsigned char*)GameState::GetInstance();
 
-    if (var6[Enum_0208ea10_23770] == 8) {
-        func_0208e9f4((struct Struct_0208e9f4*)arg0);
-        func_020120d4(var6, rand() % 8);
+    if (gameState[Enum_0208ea10_23770] == 8) {
+        func_0208e9f4((struct Struct_0208e9f4*)itemSpotMarkers);
+        func_020120d4(gameState, rand() % 8);
     } else {
-        func_0208ec04((struct Struct_0208e9f4*)arg0);
+        func_0208ec04((struct Struct_0208e9f4*)itemSpotMarkers);
         return;
     }
 
     BackgroundLoader::AddLockGlobal();
-    __clear(var2, 0x40);
-    var3 = 0;
+    __clear(spotFileName, 0x40);
+    fileSize = 0;
 
-    if (LoadFileIntoMemory(gFieldItemArchivePath_020f1330, g_fileScratchSpace, &var3) != 0) {
-        if (GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f134a, &var5, &var4, 0) != 0) {
-            ((Script*)((struct Struct_0208ea10_2*)var0))->Initialize();
-            ((Script*)((struct Struct_0208ea10_2*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1308);
-            ((Script*)((struct Struct_0208ea10_2*)var0))->Load(var5, var4);
-            ((Script*)((struct Struct_0208ea10_2*)var0))->Execute();
+    if (LoadFileIntoMemory(gFieldItemArchivePath_020f1330, g_fileScratchSpace, &fileSize) != 0) {
+        if (GetFileInNarc(g_fileScratchSpace, gFieldItemRespawnSettingsFileName_020f134a, &entryFile, &entrySize, 0) != 0) {
+            ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->Initialize();
+            ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1308);
+            ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->Load(entryFile, entrySize);
+            ((Script*)((struct Struct_0208ea10_2*)respawnSettingsScript))->Execute();
             ((unsigned char*)GetFieldItemSpots_0208e0a8())[0xa] = 1;
         }
 
-        int var7;
-        for (var7 = 1; var7 <= 0x3f; var7++) {
-            sprintf(var2, gFieldItemFileNameFormat_020f1356, var7);
-            var3 = 0;
-            if (GetFileInNarc(g_fileScratchSpace, var2, &var5, &var4, 0) != 0) {
-                ((Script*)((struct Struct_0208ea10_2*)var1))->Initialize();
-                ((Script*)((struct Struct_0208ea10_2*)var1))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1308);
-                ((Script*)((struct Struct_0208ea10_2*)var1))->Load(var5, var4);
-                ((Script*)((struct Struct_0208ea10_2*)var1))->Execute();
+        int i;
+        for (i = 1; i <= 0x3f; i++) {
+            sprintf(spotFileName, gFieldItemFileNameFormat_020f1356, i);
+            fileSize = 0;
+            if (GetFileInNarc(g_fileScratchSpace, spotFileName, &entryFile, &entrySize, 0) != 0) {
+                ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->Initialize();
+                ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1308);
+                ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->Load(entryFile, entrySize);
+                ((Script*)((struct Struct_0208ea10_2*)itemSpotsScript))->Execute();
             }
         }
 
-        int var8;
-        for (var8 = 0; var8 < 2; var8++) {
-            struct Struct_0208ea10* var9 = &((struct Struct_0208ea10*)(var6 + Enum_0208ea10_23772))[var8 + 0x62];
-            var9->unknown_0_.unknown1_0_.unknown_3_7_ = 1;
-            var9->unknown_0_.unknown1_0_.unknown_3_1_ = 2;
-            var9->unknown_0_.unknown1_0_.unknown_1_1_ = 1;
-            var9->unknown_0_.unknown1_0_.unknown_1_5_ = 1;
-            var9->unknown_0_.unknown1_0_.unknown_3_5_ = 1;
-            var9->unknown_0_.unknown1_0_.unknown_0_0_ = 0;
-            var9->unknown_0_.unknown_0_ &= 0xfe01ffff;
+        int j;
+        for (j = 0; j < 2; j++) {
+            struct Struct_0208ea10* itemSpot = &((struct Struct_0208ea10*)(gameState + Enum_0208ea10_23772))[j + 0x62];
+            itemSpot->spotRecord_0_.unknown1_0_.isSetUp_3_7_ = 1;
+            itemSpot->spotRecord_0_.unknown1_0_.respawnPeriod_3_1_ = 2;
+            itemSpot->spotRecord_0_.unknown1_0_.positionCount_1_1_ = 1;
+            itemSpot->spotRecord_0_.unknown1_0_.minItemCount_1_5_ = 1;
+            itemSpot->spotRecord_0_.unknown1_0_.condition_3_5_ = 1;
+            itemSpot->spotRecord_0_.unknown1_0_.respawnCountdown_0_0_ = 0;
+            itemSpot->spotRecord_0_.unknown_0_ &= 0xfe01ffff;
         }
     }
 

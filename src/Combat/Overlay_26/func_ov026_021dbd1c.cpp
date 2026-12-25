@@ -59,7 +59,7 @@ extern "C" void func_ov017_021cc050(unsigned short arg0);
 
 extern "C" {
 int IsPartyMemberInBattle_020a35e0(Struct_ov000_0217e870_2* battleSetup, unsigned char partyMemberIndex);
-void func_020a367c(Struct_ov000_0217e870_2* arg0, unsigned char arg1);
+void RemovePartyMemberFromBattle_020a367c(Struct_ov000_0217e870_2* battleSetup, unsigned char partyMemberIndex);
 void RemoveMemberFromBattleJoinTable_0207da94(void* record, unsigned char memberIndex);
 void func_ov017_02191b40(GameResources* arg0, int arg1);
 int* func_0202ae18();
@@ -67,7 +67,7 @@ int IsNotLocalWirelessGuest_0202c508(int*);
 void RemovePartyMemberPanel_ov000_02174a50(Struct_ov026_021d8ba0_4*, int);
 void func_ov017_021c9b90(unsigned short, int);
 void func_ov000_0215fb04(Struct_ov000_02161e30*, int);
-void func_ov026_021dbf04(BattleScene_ov000_02160da0*);
+void RestartBattleCommandInput_ov026_021dbf04(BattleScene_ov000_02160da0*);
 }
 
 // USA: RemoveMemberFromBattle_ov026_021dbd1c
@@ -86,7 +86,7 @@ extern "C" ARM void RemoveMemberFromBattle_ov026_021dbd1c(BattleScene_ov000_0216
         battleScene->hasBattleMemberLeft_7748_ = 1;
     }
     RemovePartyMemberPanel_ov000_02174a50(battleUI, memberIndex);
-    func_020a367c(battleSetup, memberIndex);
+    RemovePartyMemberFromBattle_020a367c(battleSetup, memberIndex);
     RemoveMemberFromBattleJoinTable_0207da94(battleJoinTable, memberIndex);
     func_ov017_02191b40(gameResources, memberIndex);
 
@@ -100,7 +100,7 @@ extern "C" ARM void RemoveMemberFromBattle_ov026_021dbd1c(BattleScene_ov000_0216
     func_ov000_0215fb04(battle, memberIndex);
 
     if (isCommandInputRestarted && battleScene->step_eac_ != 0x11 && isMemberInBattle && IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleSetup)) {
-        func_ov026_021dbf04(battleScene);
+        RestartBattleCommandInput_ov026_021dbf04(battleScene);
         func_ov017_021cc050(battleSetup->fieldMonsterId_8_);
     }
 }

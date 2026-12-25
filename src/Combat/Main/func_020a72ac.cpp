@@ -39,7 +39,7 @@ struct Struct_020a72ac_3 {
 extern "C" void* func_0202ae18();
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void func_020a6aa4(Vector3i* arg0, int arg1, int arg2, int arg3);
-extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 extern "C" struct Struct_02017a94* FindFirstBMDJEntry_0201b600(Struct_02017a94* zone, int bmdjId, unsigned short entryId);
 extern "C" void SetBMDJEntryVisible_02013380(struct BMDJEntry_02013380* entry, int bmdjId, int isVisible);
 extern "C" void func_0201b8c8(struct Struct_02017a94* arg0, int arg1, int arg2, int arg3);
@@ -52,7 +52,7 @@ extern "C" ARM void UpdateShipPlacement_020a72ac(struct Struct_020a72ac_3* zone)
     GetGameResources();
     void* wireless = func_0202ae18();
     LightingManager::GetInstance();
-    Object3D* ship = static_cast<Object3D*>(func_0200ffc0((struct Struct_0200ffc0*)gameState));
+    Object3D* ship = static_cast<Object3D*>(GetShip_0200ffc0((struct Struct_0200ffc0*)gameState));
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     gameState->GetPartyMemberByIndex(0);
 

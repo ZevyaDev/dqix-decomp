@@ -26,113 +26,113 @@ extern char data_ov000_021851af[];
 
 struct Struct_ov000_0217a2dc {
     char unknown_0_[0x10];
-    unsigned short unknown_10_[5];
-    signed char unknown_1a_;
+    unsigned short actionIds_10_[5];
+    signed char actionCount_1a_;
 #if defined(jpn)
     char unknown_1b_[0x1fa5 - 0x1b];
 #else
     char unknown1_1b_[0x1d6d - 0x1b];
 #endif
-    signed char unknown_1d6d_;
+    signed char coOpActionRow_1d6d_;
     char unknown_1d6e_[0x1d81 - 0x1d6e];
-    unsigned char unknown_1d81_;
+    unsigned char windowRebuildStep_1d81_;
 };
 
-// USA: func_ov000_0217a2dc
-extern "C" ARM void func_ov000_0217a2dc(struct Struct_ov000_0217a2dc* arg0, int arg1, char* arg2) {
-    struct Struct_0201099c_3* var0 = (struct Struct_0201099c_3*)((char*)arg0 + 0xb8);
-    const char* var1 = (const char*)((int)((StringList*)(var0))->GetString(0x1f));
-    const char* var2 = (const char*)((int)((StringList*)(var0))->GetString(0));
-    signed char var3 = arg0->unknown_1d6d_;
-    AppendText_02042058(arg2, var2);
+// USA: BuildCoOpDeGraceMenuText_ov000_0217a2dc
+extern "C" ARM void BuildCoOpDeGraceMenuText_ov000_0217a2dc(struct Struct_ov000_0217a2dc* battleUI, int panel, char* text) {
+    struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)((char*)battleUI + 0xb8);
+    const char* coupDeGraceText = (const char*)((int)((StringList*)(stringList))->GetString(0x1f));
+    const char* separatorText = (const char*)((int)((StringList*)(stringList))->GetString(0));
+    signed char cursorIndex = battleUI->coOpActionRow_1d6d_;
+    AppendText_02042058(text, separatorText);
 
-    if (arg0->unknown_1d81_) {
-        if (HasCursorFrame_ov000_0217542c(arg0)) {
-            AppendFrameTag_02041c08(arg2, var3, 8, 5, 5, 5);
+    if (battleUI->windowRebuildStep_1d81_) {
+        if (HasCursorFrame_ov000_0217542c(battleUI)) {
+            AppendFrameTag_02041c08(text, cursorIndex, 8, 5, 5, 5);
         }
-        ActionTables_02108e10* var4 = GetActionTables_020797dc();
-        if (var4 == NULL) {
+        ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+        if (actionTables == NULL) {
             return;
         }
-        for (int var5 = 0; var5 < arg0->unknown_1a_; var5++) {
+        for (int i = 0; i < battleUI->actionCount_1a_; i++) {
 #if defined(jpn)
-            if (var5 == var3) {
-                AppendTextColorTag_02041e70(arg2, 5);
+            if (i == cursorIndex) {
+                AppendTextColorTag_02041e70(text, 5);
             } else {
-                AppendTextColorTag_02041e70(arg2, 3);
+                AppendTextColorTag_02041e70(text, 3);
             }
 #else
-            int var6 = 3;
-            if (var5 == var3) {
-                var6 = 5;
+            int colorIndex = 3;
+            if (i == cursorIndex) {
+                colorIndex = 5;
             }
-            AppendTextColorTag_02041e70(arg2, var6);
+            AppendTextColorTag_02041e70(text, colorIndex);
 #endif
-            if (arg0->unknown_10_[var5] == 0) {
-                AppendText_02042058(arg2, var1);
+            if (battleUI->actionIds_10_[i] == 0) {
+                AppendText_02042058(text, coupDeGraceText);
             } else {
-                const char** var7 = FindActionData_02079e2c((char*)var4, (short)arg0->unknown_10_[var5]);
-                if (var7 == NULL) {
+                const char** action = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
+                if (action == NULL) {
                     continue;
                 }
 #if defined(jpn)
-                char var8[0x40];
-                __clear(var8, sizeof(var8));
-                func_02041f50(*var7, var8);
-                AppendText_02042058(arg2, var8);
+                char plainActionName[0x40];
+                __clear(plainActionName, sizeof(plainActionName));
+                func_02041f50(*action, plainActionName);
+                AppendText_02042058(text, plainActionName);
 #else
-                AppendText_02042058(arg2, *var7);
+                AppendText_02042058(text, *action);
 #endif
             }
-            if (var5 == arg0->unknown_1a_ - 1) {
+            if (i == battleUI->actionCount_1a_ - 1) {
                 continue;
             }
-            AppendText_02042058(arg2, var2);
+            AppendText_02042058(text, separatorText);
         }
     } else {
-        if (HasCursorFrame_ov000_0217542c(arg0)) {
-            AppendFrameTag_02041c08(arg2, var3, 8, 5, 5, 5);
+        if (HasCursorFrame_ov000_0217542c(battleUI)) {
+            AppendFrameTag_02041c08(text, cursorIndex, 8, 5, 5, 5);
         }
-        AppendCursorTag_02041ea4(arg2, var3);
-        ActionTables_02108e10* var9 = GetActionTables_020797dc();
-        if (var9 == NULL) {
+        AppendCursorTag_02041ea4(text, cursorIndex);
+        ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+        if (actionTables == NULL) {
             return;
         }
-        for (int var10 = 0; var10 < arg0->unknown_1a_; var10++) {
-            if (arg0->unknown_10_[var10] == 0) {
-                AppendMenuEntry_02041b70(arg2, var10, var1);
+        for (int i = 0; i < battleUI->actionCount_1a_; i++) {
+            if (battleUI->actionIds_10_[i] == 0) {
+                AppendMenuEntry_02041b70(text, i, coupDeGraceText);
             } else {
-                const char** var11 = FindActionData_02079e2c((char*)var9, (short)arg0->unknown_10_[var10]);
-                if (var11 == NULL) {
+                const char** action = FindActionData_02079e2c((char*)actionTables, (short)battleUI->actionIds_10_[i]);
+                if (action == NULL) {
                     continue;
                 }
 #if defined(jpn)
-                char var12[0x40];
-                __clear(var12, sizeof(var12));
-                func_02041f50(*var11, var12);
-                AppendMenuEntry_02041b70(arg2, var10, var12);
+                char plainActionName[0x40];
+                __clear(plainActionName, sizeof(plainActionName));
+                func_02041f50(*action, plainActionName);
+                AppendMenuEntry_02041b70(text, i, plainActionName);
 #else
-                AppendMenuEntry_02041b70(arg2, var10, *var11);
+                AppendMenuEntry_02041b70(text, i, *action);
 #endif
             }
-            if (var10 == arg0->unknown_1a_ - 1) {
+            if (i == battleUI->actionCount_1a_ - 1) {
                 continue;
             }
-            AppendText_02042058(arg2, var2);
+            AppendText_02042058(text, separatorText);
         }
     }
 
-    AppendTextColorTag_02041e70(arg2, 0xf);
+    AppendTextColorTag_02041e70(text, 0xf);
 #if defined(jpn)
-    void* var13 = GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var13);
-    SetMessageString_02046574(var13, 0,
-        (const char*)((int)((StringList*)(var0))->GetString(0x21)));
-    AppendText_02042058(arg2, data_ov000_021851af);
+    void* messageWindow = GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageString_02046574(messageWindow, 0,
+        (const char*)((int)((StringList*)(stringList))->GetString(0x21)));
+    AppendText_02042058(text, data_ov000_021851af);
 #else
-    const char* var14 = (const char*)((int)((StringList*)(var0))->GetString(0x21));
-    AppendPositionTag_02041a90(arg2, (0xb0 - func_020420e8(var14, 0)) >> 1, 5);
-    AppendText_02042058(arg2, var14);
-    AppendHorizontalLineTag_02041cc0(arg2, 0x11);
+    const char* titleText = (const char*)((int)((StringList*)(stringList))->GetString(0x21));
+    AppendPositionTag_02041a90(text, (0xb0 - func_020420e8(titleText, 0)) >> 1, 5);
+    AppendText_02042058(text, titleText);
+    AppendHorizontalLineTag_02041cc0(text, 0x11);
 #endif
 }

@@ -43,7 +43,7 @@ extern "C" Zone3D* GetZone3D_02012fe4();
 extern "C" void* func_0205ec34();
 extern "C" int GetMessageWindow_020421a0();
 extern "C" int GetFollowCamera_020100f8(char*);
-extern "C" void func_020d8484(Struct_020d80b0_3*);
+extern "C" void EndTreasureMapTask_020d8484(Struct_020d80b0_3*);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*, int);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char*);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdateTreasureMapTask_020d80b0(Struct_020d80b0_3* task) {
     unsigned char* camera = (unsigned char*)GetFollowCamera_020100f8((char*)gameState);
     if (grotto->activeMapData.GetDiscoveryState() != 1) {
         task->step_8_ = 7;
-        func_020d8484(task);
+        EndTreasureMapTask_020d8484(task);
     }
     if (task->step_8_ == 0) {
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
@@ -158,7 +158,7 @@ extern "C" ARM void UpdateTreasureMapTask_020d80b0(Struct_020d80b0_3* task) {
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
         ClearLoadedFontSet_02094b38(fontLoader, 0x203);
         CancelFontLoad_02094ab0(fontLoader);
-        if (currentMap && !currentMap->unknown_c_low_) func_020d8484(task);
+        if (currentMap && !currentMap->unknown_c_low_) EndTreasureMapTask_020d8484(task);
         else {
             SetSubBrightness(gameResources, -16, 15);
             task->step_8_ = 8;
@@ -168,5 +168,5 @@ extern "C" ARM void UpdateTreasureMapTask_020d80b0(Struct_020d80b0_3* task) {
             RestartMapDisplay_020dc2d0(2);
             task->step_8_ = 9;
         }
-    } else if (task->step_8_ == 9) func_020d8484(task);
+    } else if (task->step_8_ == 9) EndTreasureMapTask_020d8484(task);
 }

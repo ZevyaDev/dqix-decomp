@@ -17,8 +17,8 @@ enum { Enum_ov012_02185f74_4988 = 0x137c, Enum_ov012_02185f74_5004 = 0x138c };
 struct Struct_ov012_02185f74_3
 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
     unsigned char unknown_1d_;
     char unknown_1e_[2];
 };
@@ -61,11 +61,11 @@ struct Struct_ov012_02185f74
     Struct_02000c9c_45 unknown_4_;
     Struct_02000c9c_42 unknown_54_;
     unsigned char unknown_94_, unknown_95_;
-    Struct_ov012_02185f74_3* unknown_98_;
+    Struct_ov012_02185f74_3* pBGLayers_98_;
     Struct_ov012_02185f74_4* unknown_9c_;
     unsigned short unknown_a0_, unknown_a2_, unknown_a4_, unknown_a6_;
     unsigned short unknown_a8_, unknown_aa_, unknown_ac_, unknown_ae_;
-    unsigned char unknown_b0_, unknown_b1_, unknown_b2_, unknown_b3_;
+    unsigned char unknown_b0_, unknown_b1_, bgLayerCount_b2_, unknown_b3_;
     unsigned char unknown_b4_, unknown_b5_, unknown_b6_, unknown_b7_, unknown_b8_;
 };
 
@@ -84,13 +84,13 @@ struct Struct_ov012_02185f74_2
     unsigned short unknown_1a_;
     unsigned int unknown_1c_;
 #if defined(jpn)
-    SafeAllocator unknown_20_[6];
+    SafeAllocator allocators_20_[6];
 #else
-    SafeAllocator unknown_20_[7];
+    SafeAllocator allocators_20_[7];
 #endif
     Struct_ov012_02185f74 windowManager_ac_;
-    Struct_ov012_02185f74_3 unknown_168_[3];
-    Struct_ov012_02185f74_4 unknown_1c8_[13];
+    Struct_ov012_02185f74_3 bgLayers_168_[3];
+    Struct_ov012_02185f74_4 textWindows_1c8_[13];
 };
 
 struct BGLayer_0204b12c;
@@ -108,62 +108,62 @@ extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowMa
 extern "C" const unsigned char data_ov012_0218af75[3];
 extern "C" const unsigned char data_ov012_0218af78[3];
 
-// USA: func_ov012_02185f74
-extern "C" ARM void func_ov012_02185f74(Struct_ov012_02185f74_2* arg0)
+// USA: LoadProfileMenuWindows_ov012_02185f74
+extern "C" ARM void LoadProfileMenuWindows_ov012_02185f74(Struct_ov012_02185f74_2* profileMenu)
 {
-    Struct_ov012_02185f74_3* var0;
-    int var1;
-    BackgroundLoader* var2;
-    Struct_ov012_02185f74_4* var3;
-    void* var4;
-    void* var5;
-    unsigned int var6;
-    int var7;
-    var2 = BackgroundLoader::GetInstance();
-    arg0->unknown_20_[0].Reset();
-    for (int var8 = 0; var8 < 3; var8++)
+    Struct_ov012_02185f74_3* bgLayer;
+    int innerFileCount;
+    BackgroundLoader* backgroundLoader;
+    Struct_ov012_02185f74_4* textWindow;
+    void* innerFileName;
+    void* pacFile;
+    unsigned int pacFileSize;
+    int innerFileSize;
+    backgroundLoader = BackgroundLoader::GetInstance();
+    profileMenu->allocators_20_[0].Reset();
+    for (int i = 0; i < 3; i++)
     {
-        var0 = &arg0->unknown_168_[var8];
-        ((BGLayer*)((unsigned char*)var0))->ConfigureTextMode(0);
-        var0->unknown_1c_0_ = 0;
-        var0->unknown_1c_4_ = data_ov012_0218af75[var8];
-        ((BGLayer*)(var0))->SetPriority(data_ov012_0218af78[var8]);
-        ((BGLayer*)((BGLayer_0204b12c*)var0))->AllocateIndexBuffer((SafeAllocator*)(&arg0->unknown_20_[0]));
-        ((BGLayer*)((BGLayer_02020cb8_5*)var0))->SetOffset(0, 0);
+        bgLayer = &profileMenu->bgLayers_168_[i];
+        ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
+        bgLayer->isSubScreen_1c_0_ = 0;
+        bgLayer->bgIndex_1c_4_ = data_ov012_0218af75[i];
+        ((BGLayer*)(bgLayer))->SetPriority(data_ov012_0218af78[i]);
+        ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&profileMenu->allocators_20_[0]));
+        ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
     }
     BG1CNT = (BG1CNT & 0x43) | 0x1d00;
     BG2CNT = (BG2CNT & 0x43) | 0x1e00;
     BG3CNT = (BG3CNT & 0x43) | 0x1f08;
     ColorEffect_ConfigureAlphaBlend(0x4000050, 2, 1, 10, 6);
 
-    var2->GetLoadedFileByID(*(int*)((char*)arg0 + Enum_ov012_02185f74_5004), &var5, &var6);
-    var1 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var5));
-    for (int var9 = 0; var9 < var1; var9++)
+    backgroundLoader->GetLoadedFileByID(*(int*)((char*)profileMenu + Enum_ov012_02185f74_5004), &pacFile, &pacFileSize);
+    innerFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)pacFile));
+    for (int i = 0; i < innerFileCount; i++)
     {
-        void* var10 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var5), var9, (const char**)(&var4), (unsigned int*)(&var7));
-        if (var10 != 0)
+        void* innerFile = GetFileInPACByIndex((void*)((PacEntry_02020aec*)pacFile), i, (const char**)(&innerFileName), (unsigned int*)(&innerFileSize));
+        if (innerFile != 0)
         {
-            ((BGLayer*)(&arg0->unknown_168_[1]))->ProcessGraphicsFile((const void*)var10, (SafeAllocator*)(&arg0->unknown_20_[0]), var7);
-            ((BGLayer*)(&arg0->unknown_168_[2]))->ProcessGraphicsFile((const void*)var10, (SafeAllocator*)(&arg0->unknown_20_[0]), var7);
+            ((BGLayer*)(&profileMenu->bgLayers_168_[1]))->ProcessGraphicsFile((const void*)innerFile, (SafeAllocator*)(&profileMenu->allocators_20_[0]), innerFileSize);
+            ((BGLayer*)(&profileMenu->bgLayers_168_[2]))->ProcessGraphicsFile((const void*)innerFile, (SafeAllocator*)(&profileMenu->allocators_20_[0]), innerFileSize);
         }
     }
-    for (int var11 = 0; var11 < 3; var11++)
+    for (int i = 0; i < 3; i++)
     {
-        var0 = &arg0->unknown_168_[var11];
-        ((BGLayer*)(var0))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
-        ((BGLayer*)((BGLayer_02020cb8_2*)var0))->CleanCacheAndUploadIndexBuffer((const void*)(0));
+        bgLayer = &profileMenu->bgLayers_168_[i];
+        ((BGLayer*)(bgLayer))->SetTileInRectangle(0, 0, 0, 0x20, 0x19, 0);
+        ((BGLayer*)((BGLayer_02020cb8_2*)bgLayer))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     }
-    char* var12 = (char*)arg0;
-    *(void**)(var12 + Enum_ov012_02185f74_4988) = arg0->unknown_20_[0].Allocate(0x7800);
-    for (int var13 = 0; var13 < 13; var13++)
+    char* profileMenuBytes = (char*)profileMenu;
+    *(void**)(profileMenuBytes + Enum_ov012_02185f74_4988) = profileMenu->allocators_20_[0].Allocate(0x7800);
+    for (int i = 0; i < 13; i++)
     {
-        var3 = &arg0->unknown_1c8_[var13];
-        SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)var3, &arg0->unknown_20_[0], (int)*(void**)(var12 + Enum_ov012_02185f74_4988), 0x800);
-        var3->pBGLayer_4_ = &arg0->unknown_168_[1];
+        textWindow = &profileMenu->textWindows_1c8_[i];
+        SetTextWindowBuffers_0204c7a8((TextWindow_0204c7a8*)textWindow, &profileMenu->allocators_20_[0], (int)*(void**)(profileMenuBytes + Enum_ov012_02185f74_4988), 0x800);
+        textWindow->pBGLayer_4_ = &profileMenu->bgLayers_168_[1];
     }
-    arg0->windowManager_ac_.unknown_98_ = arg0->unknown_168_;
-    arg0->windowManager_ac_.unknown_b2_ = 3;
-    SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&arg0->windowManager_ac_, (TextWindow_0205cf78_2*)arg0->unknown_1c8_, 13);
-    var2->RemoveTask(*(int*)((char*)arg0 + Enum_ov012_02185f74_5004));
-    *(int*)((char*)arg0 + Enum_ov012_02185f74_5004) = -1;
+    profileMenu->windowManager_ac_.pBGLayers_98_ = profileMenu->bgLayers_168_;
+    profileMenu->windowManager_ac_.bgLayerCount_b2_ = 3;
+    SetTextWindowArray_0205cf78((TextWindowManager_0205cf78*)&profileMenu->windowManager_ac_, (TextWindow_0205cf78_2*)profileMenu->textWindows_1c8_, 13);
+    backgroundLoader->RemoveTask(*(int*)((char*)profileMenu + Enum_ov012_02185f74_5004));
+    *(int*)((char*)profileMenu + Enum_ov012_02185f74_5004) = -1;
 }

@@ -26,11 +26,11 @@ extern struct Struct_0201a300_10* gNodeGraphScriptContext_020fdd30;
 extern "C" ARM int func_02027ce4(struct Struct_02027ce4* arg0) {
     struct Struct_0201a300_3 var0;
     func_02027d94((struct Struct_02027d94*)&var0);
-    var0.unknown_0_ = (unsigned char)((Script::Parameter*)&arg0->unknown_0_)->ToInt();
-    var0.unknown_1_ = (unsigned char)((Script::Parameter*)&arg0->unknown_8_)->ToInt();
-    var0.unknown_4_ = (short)((int)(4096.0f * ((Script::Parameter*)&arg0->unknown_10_)->ToFloat()) >> 12);
-    var0.unknown_6_ = (short)((int)(4096.0f * ((Script::Parameter*)&arg0->unknown_18_)->ToFloat()) >> 12);
-    var0.unknown_8_ = (short)((int)(4096.0f * ((Script::Parameter*)&arg0->unknown_20_)->ToFloat()) >> 12);
+    var0.id_0_ = (unsigned char)((Script::Parameter*)&arg0->unknown_0_)->ToInt();
+    var0.areaMask_1_ = (unsigned char)((Script::Parameter*)&arg0->unknown_8_)->ToInt();
+    var0.positionX_4_ = (short)((int)(4096.0f * ((Script::Parameter*)&arg0->unknown_10_)->ToFloat()) >> 12);
+    var0.positionY_6_ = (short)((int)(4096.0f * ((Script::Parameter*)&arg0->unknown_18_)->ToFloat()) >> 12);
+    var0.positionZ_8_ = (short)((int)(4096.0f * ((Script::Parameter*)&arg0->unknown_20_)->ToFloat()) >> 12);
     func_02028170(gNodeGraphScriptContext_020fdd30, &var0);
     return 1;
 }

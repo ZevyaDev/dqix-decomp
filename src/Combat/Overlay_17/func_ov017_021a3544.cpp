@@ -61,7 +61,7 @@ extern "C" {
     void UpdateEvacOfferTask_020d9870(void*, void*);
     void UpdateQuestCancelTask_020d9e44(void*, void*);
     void UpdateQuestMessageTask_020d9b34(void*, void*);
-    void func_020e3c94(void*, void*);
+    void UpdateVocationLevelTask_020e3c94(void*, void*);
     void UpdateGuestGrottoExitTask_ov017_021be468(void*, void*);
 }
 
@@ -285,7 +285,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         func_020dbcc4((Struct_020dbcc4*)task, queue);
         break;
     case 77:
-        func_020e3c94(task, queue);
+        UpdateVocationLevelTask_020e3c94(task, queue);
         break;
     case 78:
         UpdateGuestGrottoExitTask_ov017_021be468(task, queue);

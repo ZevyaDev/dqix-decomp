@@ -28,7 +28,7 @@ struct Struct_020a654c_3 {
 extern "C" void* GetZone3D_02012fe4();
 extern "C" void func_0202ae18();
 struct Struct_0200ffc0;
-extern "C" void* func_0200ffc0(Struct_0200ffc0*);
+extern "C" void* GetShip_0200ffc0(Struct_0200ffc0*);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 struct Queue_02046b1c;
@@ -49,7 +49,7 @@ extern "C" ARM void UpdateShipAndLanding_020a654c(struct Struct_020a654c* gameRe
     void* taskQueue = gameResources->pTaskQueue_36fc_;
     zone = (unsigned short*)GetZone3D_02012fe4();
     func_0202ae18();
-    void* ship = func_0200ffc0((Struct_0200ffc0*)gameState);
+    void* ship = GetShip_0200ffc0((Struct_0200ffc0*)gameState);
     ((GameState*)gameState)->GetUnknownGameObject();
     int queueHeadType = GetQueueHeadType_02046b24((QueueNode_02015438**)taskQueue);
     void* queueHead = GetQueueHead_02046b1c((Queue_02046b1c*)taskQueue);

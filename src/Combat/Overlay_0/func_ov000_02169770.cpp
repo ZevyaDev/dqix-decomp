@@ -35,7 +35,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void func_ov000_0215faa4(struct Random* arg0, unsigned int arg1, unsigned int arg2);
 extern "C" void func_ov000_02169850(void* arg0);
 extern "C" void ProcessCombatTurn(void* arg0, void* arg1);
-extern "C" void func_ov000_0215e6e8(void* arg0);
+extern "C" void EndBattleRound_ov000_0215e6e8(void* battle);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void* battleScene, int flags);
 extern "C" void QueueActionDisplayLoad_ov000_02160e48(void* battleScene);
 extern "C" void* func_0205ec34(void);
@@ -57,7 +57,7 @@ extern "C" ARM void ProcessBattleTurn_ov000_02169770(unsigned char* battleScene)
 
     if (*(unsigned char*)(battleScene + 0x5000 + REGION_OFFSET_4) != 2) {
         ProcessCombatTurn(battle, battleScene + 0x30);
-        func_ov000_0215e6e8(battle);
+        EndBattleRound_ov000_0215e6e8(battle);
     }
 
     ((class SafeAllocator*)(battleScene + 0x30))->Reset();

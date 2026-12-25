@@ -43,7 +43,7 @@ extern "C" int func_ov031_022115d0(void*);
 extern "C" void func_ov031_02211020(int, int);
 extern "C" void func_ov031_022110f0(void (*)(int));
 extern "C" int func_ov031_022111e0();
-extern "C" int func_020ab314(int*, int, int);
+extern "C" int LoadSaveDataAndImage_020ab314(int*, int, int);
 extern "C" void func_ov031_022120f8();
 extern "C" void* func_020d6c00();
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov031_02244660(Struct_02245528* arg0) {
     case 3: {
         memset((*(unsigned char**)(var1 + 0x37c)), 0, 0x6f60);
         int var5[2];
-        if (!func_020ab314(var5, 0, 0)) {
+        if (!LoadSaveDataAndImage_020ab314(var5, 0, 0)) {
             func_ov031_022120f8();
             ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x80);
             (*(unsigned char*)(var1 + 0x35)) = 7;

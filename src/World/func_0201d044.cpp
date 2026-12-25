@@ -1,117 +1,117 @@
 #include "World/ZoneWarpScript.h"
 #include <globaldefs.h>
 
-// USA: func_0201d044
-extern "C" ARM int func_0201d044(Script::Parameter* arg0, int arg1)
+// USA: RunAppendZoneFeatureCommand_0201d044
+extern "C" ARM int RunAppendZoneFeatureCommand_0201d044(Script::Parameter* params, int numParams)
 {
-    Struct_020134e0::Struct_02018300 var0;
-    var0.func_0201d424();
-    int var1 = (arg0++)->ToInt();
-    var0.type_4_ = var1;
-    bool var2 = false;
-    if (var0.type_4_ >= 10)
+    Struct_020134e0::Struct_02018300 feature;
+    feature.func_0201d424();
+    int featureType = (params++)->ToInt();
+    feature.type_4_ = featureType;
+    bool hasAngle = false;
+    if (feature.type_4_ >= 10)
     {
-        var0.type_4_ -= 10;
-        var2 = true;
+        feature.type_4_ -= 10;
+        hasAngle = true;
     }
 
-    Vector3fix var3;
-    arg0 = arg0->ToVec3fix(&var3);
-    var0.center_8_.unknown1_0_ = var3;
-    arg0 = arg0->ToVec3fix(&var3);
-    var0.size_14_.unknown1_0_ = var3;
+    Vector3fix paramVector;
+    params = params->ToVec3fix(&paramVector);
+    feature.center_8_.unknown1_0_ = paramVector;
+    params = params->ToVec3fix(&paramVector);
+    feature.size_14_.unknown1_0_ = paramVector;
 
-    if (var2)
+    if (hasAngle)
     {
-        fix32_t var4 = 4096.0f * (arg0++)->ToFloat();
-        var0.angle_22_ = fix32ReduceAngle0To2Pi(var4);
+        fix32_t angle = 4096.0f * (params++)->ToFloat();
+        feature.angle_22_ = fix32ReduceAngle0To2Pi(angle);
     }
-    var0.facing_20_ = 4096.0f * (arg0++)->ToFloat();
+    feature.facing_20_ = 4096.0f * (params++)->ToFloat();
 
-    fix32_t var5 = var0.size_14_.unknown1_0_.x / 2;
-    fix32_t var6 = var0.size_14_.unknown1_0_.z / 2;
-    fix32_t var7 = FIX32_MULTIPLY(var5, var5);
-    fix32_t var8 = FIX32_MULTIPLY(var6, var6);
-    var0.maxDistanceSq_24_ = var8;
-    var0.maxDistanceSq_24_ = var7 + var8;
+    fix32_t halfSizeX = feature.size_14_.unknown1_0_.x / 2;
+    fix32_t halfSizeZ = feature.size_14_.unknown1_0_.z / 2;
+    fix32_t halfSizeXSq = FIX32_MULTIPLY(halfSizeX, halfSizeX);
+    fix32_t halfSizeZSq = FIX32_MULTIPLY(halfSizeZ, halfSizeZ);
+    feature.maxDistanceSq_24_ = halfSizeZSq;
+    feature.maxDistanceSq_24_ = halfSizeXSq + halfSizeZSq;
 
-    if (var0.type_4_ == 2)
+    if (feature.type_4_ == 2)
     {
-        var0.typeData_2c_.unknown1_0_.unknown_0_ = (arg0++)->ToInt();
-        var0.typeData_2c_.unknown1_0_.unknown_1_ = (arg0++)->ToInt();
-        var0.typeData_2c_.unknown1_0_.unknown_2_4_ = (arg0++)->ToInt();
+        feature.typeData_2c_.unknown1_0_.unknown_0_ = (params++)->ToInt();
+        feature.typeData_2c_.unknown1_0_.unknown_1_ = (params++)->ToInt();
+        feature.typeData_2c_.unknown1_0_.unknown_2_4_ = (params++)->ToInt();
     }
-    else if (var0.type_4_ == 3)
+    else if (feature.type_4_ == 3)
     {
-        var0.typeData_2c_.unknown2_0_.unknown_0_ = (arg0++)->ToInt();
+        feature.typeData_2c_.unknown2_0_.unknown_0_ = (params++)->ToInt();
     }
-    else if (var0.type_4_ == 4)
+    else if (feature.type_4_ == 4)
     {
-        int var9 = (arg0++)->ToInt();
-        var0.typeData_2c_.unknown3_0_.unknown_1_ = -1;
-        var0.typeData_2c_.unknown3_0_.unknown_0_0_ = var9;
-        var0.typeData_2c_.unknown3_0_.unknown_0_7_ = 0;
-        switch (var0.typeData_2c_.unknown3_0_.unknown_0_0_)
+        int cameraMode = (params++)->ToInt();
+        feature.typeData_2c_.unknown3_0_.unknown_1_ = -1;
+        feature.typeData_2c_.unknown3_0_.unknown_0_0_ = cameraMode;
+        feature.typeData_2c_.unknown3_0_.unknown_0_7_ = 0;
+        switch (feature.typeData_2c_.unknown3_0_.unknown_0_0_)
         {
         case 0:
-            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_.y = 4096.0f * (arg0++)->ToFloat();
-            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_.z = 4096.0f * (arg0++)->ToFloat();
+            feature.typeData_2c_.unknown3_0_.unknown_4_.normal_0_.unknown1_0_.y = 4096.0f * (params++)->ToFloat();
+            feature.typeData_2c_.unknown3_0_.unknown_4_.normal_0_.unknown1_0_.z = 4096.0f * (params++)->ToFloat();
             break;
         case 1:
-            arg0 = arg0->ToVec3fix(&var3);
-            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_ = var3;
+            params = params->ToVec3fix(&paramVector);
+            feature.typeData_2c_.unknown3_0_.unknown_4_.normal_0_.unknown1_0_ = paramVector;
             break;
         case 2:
         case 3:
-            arg0 = arg0->ToVec3fix(&var3);
-            var0.typeData_2c_.unknown3_0_.unknown_4_.unknown_0_.unknown1_0_ = var3;
+            params = params->ToVec3fix(&paramVector);
+            feature.typeData_2c_.unknown3_0_.unknown_4_.normal_0_.unknown1_0_ = paramVector;
             break;
         case 4:
         case 5:
         {
-            Vector3fix var10;
-            Vector3fix var11;
-            arg0 = arg0->ToVec3fix(&var10);
-            arg0 = arg0->ToVec3fix(&var11);
-            Struct_0201d044 var12;
-            Vector3fix_Subtract(&var11, &var10, &var12.unknown_0_.unknown1_0_);
-            fix32_t var13 = Vector3fix_Length(&var12.unknown_0_.unknown1_0_);
-            Vector3fix_Normalize(&var12.unknown_0_.unknown1_0_, &var12.unknown_0_.unknown1_0_);
-            var12.unknown_c_ = Vector3fix_InnerProduct(&var12.unknown_0_.unknown1_0_, &var10);
-            Vector3fix var14  = { 0, 0, 0 };
-            if (var0.typeData_2c_.unknown3_0_.unknown_0_0_ == 4)
+            Vector3fix blendStart;
+            Vector3fix blendEnd;
+            params = params->ToVec3fix(&blendStart);
+            params = params->ToVec3fix(&blendEnd);
+            Struct_0201d044 blendPlane;
+            Vector3fix_Subtract(&blendEnd, &blendStart, &blendPlane.normal_0_.unknown1_0_);
+            fix32_t blendLength = Vector3fix_Length(&blendPlane.normal_0_.unknown1_0_);
+            Vector3fix_Normalize(&blendPlane.normal_0_.unknown1_0_, &blendPlane.normal_0_.unknown1_0_);
+            blendPlane.offset_c_ = Vector3fix_InnerProduct(&blendPlane.normal_0_.unknown1_0_, &blendStart);
+            Vector3fix orbit  = { 0, 0, 0 };
+            if (feature.typeData_2c_.unknown3_0_.unknown_0_0_ == 4)
             {
-                var14.x = 4096.0f * (arg0++)->ToFloat();
+                orbit.x = 4096.0f * (params++)->ToFloat();
             }
-            var14.y = 4096.0f * (arg0++)->ToFloat();
-            var14.z = 4096.0f * (arg0++)->ToFloat();
-            Vector3fix var15;
-            arg0 = arg0->ToVec3fix(&var15);
-            var0.typeData_2c_.unknown3_0_.unknown_4_.func_0201d474(var12);
-            var0.typeData_2c_.unknown3_0_.unknown_14_ = var13;
-            var0.typeData_2c_.unknown3_0_.unknown_18_ = var14;
-            var0.typeData_2c_.unknown3_0_.unknown_24_ = var15;
+            orbit.y = 4096.0f * (params++)->ToFloat();
+            orbit.z = 4096.0f * (params++)->ToFloat();
+            Vector3fix targetOffset;
+            params = params->ToVec3fix(&targetOffset);
+            feature.typeData_2c_.unknown3_0_.unknown_4_.func_0201d474(blendPlane);
+            feature.typeData_2c_.unknown3_0_.unknown_14_ = blendLength;
+            feature.typeData_2c_.unknown3_0_.unknown_18_ = orbit;
+            feature.typeData_2c_.unknown3_0_.unknown_24_ = targetOffset;
             break;
         }
         }
-        var0.typeData_2c_.unknown3_0_.unknown_30_.x = 0;
-        var0.typeData_2c_.unknown3_0_.unknown_30_.y = 0;
-        var0.typeData_2c_.unknown3_0_.unknown_30_.z = 0;
-        if (arg1 > 12)
+        feature.typeData_2c_.unknown3_0_.unknown_30_.x = 0;
+        feature.typeData_2c_.unknown3_0_.unknown_30_.y = 0;
+        feature.typeData_2c_.unknown3_0_.unknown_30_.z = 0;
+        if (numParams > 12)
         {
-            arg0 = arg0->ToVec3fix(&var3);
-            var0.typeData_2c_.unknown3_0_.unknown_30_ = var3;
+            params = params->ToVec3fix(&paramVector);
+            feature.typeData_2c_.unknown3_0_.unknown_30_ = paramVector;
         }
     }
-    else if (var0.type_4_ == 5)
+    else if (feature.type_4_ == 5)
     {
-        var0.typeData_2c_.unknown4_0_.unknown_0_ = (arg0++)->ToInt();
-        var0.typeData_2c_.unknown4_0_.unknown_2_ = (arg0++)->ToInt();
-        var0.typeData_2c_.unknown4_0_.unknown_4_ = 0;
+        feature.typeData_2c_.unknown4_0_.unknown_0_ = (params++)->ToInt();
+        feature.typeData_2c_.unknown4_0_.unknown_2_ = (params++)->ToInt();
+        feature.typeData_2c_.unknown4_0_.unknown_4_ = 0;
     }
 
-    Struct_020134e0* var16 = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
-    var0.pNext_70_ = NULL;
-    var16->func_0201e710(var0);
+    Struct_020134e0* zoneFeatures = gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_;
+    feature.pNext_70_ = NULL;
+    zoneFeatures->func_0201e710(feature);
     return 1;
 }

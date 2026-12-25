@@ -132,7 +132,7 @@ extern "C" void func_ov015_02190e88(void*);
 extern "C" void func_ov015_02191294(void*);
 extern "C" void func_ov015_02191668(void*);
 extern "C" void func_ov015_02190d7c(void*);
-extern "C" void func_ov015_021901c8(void*);
+extern "C" void DrawCharaViewer_ov015_021901c8(void*);
 extern "C" void CleanInvalidateOAMBuffers_0203bd88(void* arg0);
 extern "C" void PlayPendingSound_0203aa08(void*);
 extern "C" void UpdateSound_020bbd9c();
@@ -325,7 +325,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
             break;
         }
         func_ov015_02190d7c(scene);
-        func_ov015_021901c8(scene);
+        DrawCharaViewer_ov015_021901c8(scene);
         CleanInvalidateOAMBuffers_0203bd88(oamManager);
         PlayPendingSound_0203aa08(&gSoundEffectManager_02108760);
         UpdateSound_020bbd9c();

@@ -6,7 +6,7 @@
 #define func_020d6c00 func_020d8608
 #endif
 
-extern "C" int func_020ab7a8(void* arg0, int arg1);
+extern "C" int CopySaveOverOtherCopy_020ab7a8(void* progress, int isSecondCopySource);
 extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" void* func_020d6c00(void);
 struct GlobalFlags_02038598_4;
@@ -43,7 +43,7 @@ extern "C" ARM int BackUpAdventureLog_ov004_0216e258(void* menu) {
     GameState* gameState = GameState::GetInstance();
     BackgroundLoader::AddLockGlobal();
     BackgroundLoader::FreeAllocationsGlobal();
-    int backupResult = func_020ab7a8((void*)data_ov004_02171034.pSaveProgress_10_, 0);
+    int backupResult = CopySaveOverOtherCopy_020ab7a8((void*)data_ov004_02171034.pSaveProgress_10_, 0);
     int isRunning = 1;
     if (backupResult == 5) {
         SetGameMode_0200fb94((char*)gameState, 5);

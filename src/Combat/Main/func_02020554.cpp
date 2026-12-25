@@ -5,16 +5,16 @@
 #include "NitroSDK/Memory.h"
 
 struct Struct_020fdcb0_3 {
-    int unknown_0_;
-    int unknown_4_;
-    int unknown_8_;
-    int unknown_c_;
-    int unknown_10_;
-    unsigned char unknown_14_;
+    int currHP_0_;
+    int currMP_4_;
+    int maxHP_8_;
+    int maxMP_c_;
+    int vocation_10_;
+    unsigned char level_14_;
     char unknown_15_[0x3];
-    int unknown_18_;
-    unsigned char unknown_1c_;
-    unsigned char unknown_1d_;
+    int statusFlags_18_;
+    unsigned char hasStatsChanged_1c_;
+    unsigned char hasLabelChanged_1d_;
 };
 
 struct Struct_020fdc60_3 {
@@ -63,7 +63,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->isMinimapNameChanged_12_  = 0;
     arg0->isMapLoadFailed_9c7_ = 0;
     arg0->unknown_778_ = 0;
-    arg0->unknown_9c5_ = 0;
+    arg0->isMinimapLoadPending_9c5_ = 0;
     arg0->unknown_76c_ = 0;
     arg0->unknown_770_ = 0;
     arg0->unknown_774_ = 0;
@@ -76,7 +76,7 @@ extern "C" ARM void func_02020554(Struct_02020554 *arg0) {
     arg0->isTreasureMarkerLoadPending_9b8_  = 0;
     arg0->treasureMarkerLoadStep_9b9_  = 0;
     arg0->subScreenFadeInDelay_9c8_  = 0;
-    arg0->unknown_55d_   = 0xf;
+    arg0->panelUpdateMask_55d_   = 0xf;
     arg0->unknown_55e_  = 0;
     arg0->minimapSpriteLoadTaskId_9cc_ = -1;
 #if !defined(jpn)

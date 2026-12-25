@@ -42,7 +42,7 @@ extern "C" char gSoundEffectManager_02108760[];
 
 extern "C" void UpdateTextWindowManager_0205d0e0(void* windowManager);
 extern "C" void func_ov005_021589f4(Struct_ov005_02153954* arg0);
-extern "C" int func_ov005_02158b3c(void* arg0, void* arg1);
+extern "C" int BuildEquipMenuMessage_ov005_02158b3c(void* equipMenuUI, void* textBuffer);
 extern "C" Struct_ov005_02158e04* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" int IsTextWindowReady_0204c7cc(unsigned char*);
 extern "C" int func_ov005_02157190(void* arg0);
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov005_02158878(Struct_ov005_02153954* arg0) {
             arg0->unknown_3dd1_ = arg0->unknown_3dd2_;
             arg0->unknown_3dd2_ = 0;
             memset(arg0->unknown_e10_, var0, LOW_REGION(0x800, 0x960));
-            func_ov005_02158b3c(arg0, arg0->unknown_e10_);
+            BuildEquipMenuMessage_ov005_02158b3c(arg0, arg0->unknown_e10_);
 #if defined(jpn)
             SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&arg0->unknown_ee4_, var0, (int)arg0->unknown_e10_, 1);
 #else

@@ -30,30 +30,30 @@ struct Struct_0207ccf0_4 {
     void* pItemName_30_;
 };
 
-// USA: func_0207d200
-extern "C" ARM int func_0207d200(struct Struct_0207ccf0_4* arg0, short arg1, int arg2) {
-    int var0 = 0;
-    if (arg0->pItemTable_2c_ == NULL) {
-        LoadItemContextItemTable_0207d6dc((SafeAllocator*)arg0, (int)&arg1, 1);
-        var0 = 1;
+// USA: AddItemToImportantBag_0207d200
+extern "C" ARM int AddItemToImportantBag_0207d200(struct Struct_0207ccf0_4* itemContext, short itemId, int count) {
+    int hasLoadedItemTable = 0;
+    if (itemContext->pItemTable_2c_ == NULL) {
+        LoadItemContextItemTable_0207d6dc((SafeAllocator*)itemContext, (int)&itemId, 1);
+        hasLoadedItemTable = 1;
     }
-    int var1 = 0;
-    struct ItemData_0201099c_9* var2 = FindItemData_020dedd0(arg0->pItemTable_2c_, arg1);
-    if (var2 != NULL) {
-        GameState* var3 = GameState::GetInstance();
-        char* var4 = (char*)GetParty_02010828(var3) + 0xe04;
-        var1 = AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)var4, arg1, arg2);
-        if (var1) {
-            RecordObtainedItem_0207cc18(arg0, var2);
-            arg0->pItemName_30_ = *(void**)((char*)var2 + 4);
+    int isAdded = 0;
+    struct ItemData_0201099c_9* item = FindItemData_020dedd0(itemContext->pItemTable_2c_, itemId);
+    if (item != NULL) {
+        GameState* gameState = GameState::GetInstance();
+        char* importantBag = (char*)GetParty_02010828(gameState) + 0xe04;
+        isAdded = AddItemToBag_020a095c((struct ItemBag_0207cf30_4*)importantBag, itemId, count);
+        if (isAdded) {
+            RecordObtainedItem_0207cc18(itemContext, item);
+            itemContext->pItemName_30_ = *(void**)((char*)item + 4);
         }
     }
-    if (var0) {
-        SafeAllocator* var5 = (SafeAllocator*)arg0;
-        SignedAllocatorHeader* var6 = var5->GetSignedAllocator();
-        var5->Destroy();
-        func_02012da4(&gMainHeap_02114e20, var6);
-        arg0->pItemTable_2c_ = NULL;
+    if (hasLoadedItemTable) {
+        SafeAllocator* allocator = (SafeAllocator*)itemContext;
+        SignedAllocatorHeader* block = allocator->GetSignedAllocator();
+        allocator->Destroy();
+        func_02012da4(&gMainHeap_02114e20, block);
+        itemContext->pItemTable_2c_ = NULL;
     }
-    return var1;
+    return isAdded;
 }

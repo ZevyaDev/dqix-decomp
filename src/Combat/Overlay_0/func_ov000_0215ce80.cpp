@@ -18,7 +18,7 @@ struct Struct_ov000_0215767c_2 {
     Struct_ov000_0215ce80_3 unknown_5c60_[16];
     char unknown_6060_[0x81b0 - 0x6060];
     unsigned char unknown_81b0_;
-    unsigned char unknown_81b1_0_ : 4;
+    unsigned char livingEnemyCount_81b1_0_ : 4;
     unsigned char unknown_81b1_4_ : 2;
     unsigned char unknown_81b1_6_ : 2;
     short unknown_81b2_;
@@ -34,7 +34,7 @@ struct Struct_ov000_0215767c_2 {
     signed char unknown_8e06_;
     unsigned char unknown_8e07_;
     char unknown_8e08_[0x8e14 - 0x8e08];
-    signed char unknown_8e14_;
+    signed char battleOutcome_8e14_;
     unsigned char unknown_8e15_;
     char unknown_8e16_[2];
     int unknown_8e18_;
@@ -81,7 +81,7 @@ extern "C" ARM void func_ov000_0215ce80(Struct_ov000_0215767c_2* arg0) {
     arg0->unknown_8e28_ = 0;
     arg0->unknown_8e2c_ = 0;
     arg0->unknown_8e30_ = 0;
-    arg0->unknown_8e14_ = 0;
+    arg0->battleOutcome_8e14_ = 0;
     arg0->unknown_8e34_ = 0;
     arg0->unknown_8e15_ = 0;
     arg0->unknown_8e3c_ = 1.0f;
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov000_0215ce80(Struct_ov000_0215767c_2* arg0) {
     memset(arg0->unknown_8e44_, 0, sizeof(arg0->unknown_8e44_));
     memset(arg0->unknown_8e84_, 0, sizeof(arg0->unknown_8e84_));
     arg0->unknown_81b0_ = 0;
-    arg0->unknown_81b1_0_ = 0;
+    arg0->livingEnemyCount_81b1_0_ = 0;
     arg0->unknown_81b1_4_ = 0;
     arg0->unknown_81b1_6_ = 0;
     arg0->unknown_81b2_ = 0;

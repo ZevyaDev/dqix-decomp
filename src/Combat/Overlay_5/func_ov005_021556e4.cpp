@@ -15,7 +15,7 @@ struct SPRSprite_0203a46c;
 struct Struct_ov005_021556e4_2;
 
 struct Struct_ov005_021556e4 {
-    void* unknown_0_;
+    void* pEquipData_0_;
     int unknown_4_;
     unsigned int unknown_8_;
     unsigned int unknown_c_;
@@ -35,7 +35,7 @@ struct Struct_ov005_02153ba4 {
     signed char unknown_2_;
     unsigned char unknown_3_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pItemSprite_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;

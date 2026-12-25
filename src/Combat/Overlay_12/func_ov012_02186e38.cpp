@@ -33,7 +33,7 @@ enum {
 struct Struct_ov012_02186e38 {
     unsigned int unknown_0_;
     unsigned int unknown_4_0_ : 9;
-    int unknown_5_1_ : 10;
+    int locationId_5_1_ : 10;
     int unknown_6_3_ : 11;
     unsigned int unknown_7_6_ : 1;
     unsigned int unknown_7_7_ : 1;
@@ -72,51 +72,51 @@ extern "C" void func_ov012_0218adac(void* arg0, int arg1, int arg2, int arg3);
 #endif
 extern "C" void CloseProfileChoiceWindows_ov012_0218930c(void* profileMenu, int isSingleClose);
 
-// USA: func_ov012_02186e38
-extern "C" ARM void func_ov012_02186e38(char* arg0) {
-	unsigned char var0 = *(unsigned char*)(arg0 + Enum_ov012_02186e38_4976);
-	if (var0 == 0) {
-		*(unsigned char*)(arg0 + Enum_ov012_02186e38_5024) = 0;
-		int var1 = func_ov012_0218432c(0);
-		*(int*)(arg0 + Enum_ov012_02186e38_5084) = var1;
-		if (var1 < 0) *(int*)(arg0 + Enum_ov012_02186e38_5084) = 0;
+// USA: UpdateProfileCountryWindow_ov012_02186e38
+extern "C" ARM void UpdateProfileCountryWindow_ov012_02186e38(char* profileMenu) {
+	unsigned char step = *(unsigned char*)(profileMenu + Enum_ov012_02186e38_4976);
+	if (step == 0) {
+		*(unsigned char*)(profileMenu + Enum_ov012_02186e38_5024) = 0;
+		int savedLocationIndex = func_ov012_0218432c(0);
+		*(int*)(profileMenu + Enum_ov012_02186e38_5084) = savedLocationIndex;
+		if (savedLocationIndex < 0) *(int*)(profileMenu + Enum_ov012_02186e38_5084) = 0;
 
-		SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + Enum_ov012_02186e38_172), 0, 3);
-		ConfigureProfileMenuCursors_ov023_021e6e60(arg0);
-		func_ov012_02189a78(arg0);
-		(*(unsigned char*)(arg0 + Enum_ov012_02186e38_4976))++;
+		SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(profileMenu + Enum_ov012_02186e38_172), 0, 3);
+		ConfigureProfileMenuCursors_ov023_021e6e60(profileMenu);
+		func_ov012_02189a78(profileMenu);
+		(*(unsigned char*)(profileMenu + Enum_ov012_02186e38_4976))++;
 		return;
 	}
-	if (var0 != 1) return;
+	if (step != 1) return;
 
-	*(unsigned char*)(arg0 + Enum_ov012_02186e38_5024) = 1;
-	*(int*)(arg0 + Enum_ov012_02186e38_5084) = GetCursorIndex_0205d794((struct Struct_0205c570*)(arg0 + Enum_ov012_02186e38_172));
-	if (func_ov023_021e6448(arg0) != 0) {
-		*(int*)(arg0 + Enum_ov012_02186e38_5084) = GetCursorIndex_0205d794((struct Struct_0205c570*)(arg0 + Enum_ov012_02186e38_172));
+	*(unsigned char*)(profileMenu + Enum_ov012_02186e38_5024) = 1;
+	*(int*)(profileMenu + Enum_ov012_02186e38_5084) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + Enum_ov012_02186e38_172));
+	if (func_ov023_021e6448(profileMenu) != 0) {
+		*(int*)(profileMenu + Enum_ov012_02186e38_5084) = GetCursorIndex_0205d794((struct Struct_0205c570*)(profileMenu + Enum_ov012_02186e38_172));
 	}
 
-	if (IsProfileMenuConfirmPressed_ov023_021e6de4(arg0) != 0) {
+	if (IsProfileMenuConfirmPressed_ov023_021e6de4(profileMenu) != 0) {
 		PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-		void* var2 = GameState::GetInstance();
-		int var3 = *(int*)(arg0 + Enum_ov012_02186e38_5084);
-		void* var4 = FindStringInList_02072a68((struct StringList_02072a68_2*)(arg0 + Enum_ov012_02186e38_4924), (short)(var3 + Enum_ov012_02186e38_10310));
-		Struct_ov012_02186e38* var5 = inline_ov012_02186e38((GameState*)var2);
+		void* gameState = GameState::GetInstance();
+		int chosenIndex = *(int*)(profileMenu + Enum_ov012_02186e38_5084);
+		void* locationName = FindStringInList_02072a68((struct StringList_02072a68_2*)(profileMenu + Enum_ov012_02186e38_4924), (short)(chosenIndex + Enum_ov012_02186e38_10310));
+		Struct_ov012_02186e38* profile = inline_ov012_02186e38((GameState*)gameState);
 
-		memset(arg0 + Enum_ov012_02186e38_5184, 0, 0x40);
-		int var6 = strlen((char*)var4);
-		memcpy(arg0 + Enum_ov012_02186e38_5184, var4, var6);
+		memset(profileMenu + Enum_ov012_02186e38_5184, 0, 0x40);
+		int nameLength = strlen((char*)locationName);
+		memcpy(profileMenu + Enum_ov012_02186e38_5184, locationName, nameLength);
 
-		var5->unknown_5_1_ = *(unsigned int*)(arg0 + Enum_ov012_02186e38_5084) + Enum_ov012_02186e38_310;
+		profile->locationId_5_1_ = *(unsigned int*)(profileMenu + Enum_ov012_02186e38_5084) + Enum_ov012_02186e38_310;
 
 #if defined(jpn)
-		func_ov012_0218adac(arg0, 0, -1);
+		func_ov012_0218adac(profileMenu, 0, -1);
 #else
-		func_ov012_0218adac(arg0, 0, -1, 0);
+		func_ov012_0218adac(profileMenu, 0, -1, 0);
 #endif
-		CloseProfileChoiceWindows_ov012_0218930c(arg0, 0);
+		CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 0);
 		return;
 	}
 
-	if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)arg0) == 0) return;
-	CloseProfileChoiceWindows_ov012_0218930c(arg0, 1);
+	if (IsProfileMenuCancelPressed_ov023_021e6e20((struct ProfileMenu_ov012_02186a7c*)profileMenu) == 0) return;
+	CloseProfileChoiceWindows_ov012_0218930c(profileMenu, 1);
 }

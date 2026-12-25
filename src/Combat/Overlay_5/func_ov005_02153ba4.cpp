@@ -32,7 +32,7 @@ struct Struct_ov005_02153ba4 {
     signed char unknown_2_;
     unsigned char unknown_3_;
     void* unknown_4_;
-    Struct_ov005_02155d6c_2* unknown_8_;
+    Struct_ov005_02155d6c_2* pItemSprite_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -229,7 +229,7 @@ extern "C" ARM void func_ov005_02153ba4(Struct_ov005_02153954* arg0) {
         arg0->unknown_2d90_[var5].unknown_2_ = 0;
         arg0->unknown_2d90_[var5].unknown_3_ = 0;
         arg0->unknown_2d90_[var5].unknown_4_ = NULL;
-        arg0->unknown_2d90_[var5].unknown_8_ = NULL;
+        arg0->unknown_2d90_[var5].pItemSprite_8_ = NULL;
         arg0->unknown_2d90_[var5].unknown_c_ = 0;
         arg0->unknown_2d90_[var5].unknown_10_ = 0;
         arg0->unknown_2d90_[var5].unknown_14_ = -1;

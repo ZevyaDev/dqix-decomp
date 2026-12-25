@@ -53,7 +53,7 @@ struct Struct_ov008_02188f5c_4
     char name_6_[0xb];
     unsigned char unknown_11_;
     unsigned short unknown_12_0_ : 14;
-    unsigned short isUsed_13_6_ : 1;
+    unsigned short isInUse_13_6_ : 1;
     unsigned short unknown_13_7_ : 1;
     char unknown_14_[0x18];
 };
@@ -230,7 +230,7 @@ extern "C" ARM void InitBattleRecordsDialog_ov008_02188f5c(Struct_ov008_02188f5c
                 func_020426bc(memberData->name_3c_, nameGlyphIndices, 1);
                 memcpy(battleRecordsDialog->unknown_df0_.name_6_, nameGlyphIndices, sizeof(battleRecordsDialog->unknown_df0_.name_6_));
 #endif
-                battleRecordsDialog->unknown_df0_.isUsed_13_6_ = 1;
+                battleRecordsDialog->unknown_df0_.isInUse_13_6_ = 1;
                 if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()))
                 {
                     SendBattleRecordsRequest_ov017_021d1014(protagonistObjectIndex, 0, 0);

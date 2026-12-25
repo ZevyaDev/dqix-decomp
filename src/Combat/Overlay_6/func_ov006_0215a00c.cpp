@@ -70,7 +70,7 @@ struct Struct_ov006_0215a00c_5 {
 #else
     struct Struct_01ff8b48_23 itemNames_170_;
 #endif
-    short nounId_1ec_;
+    short itemId_1ec_;
     char unknown_1ee_[0x300 - 0x1ee];
     struct Struct_ov006_0215a00c_4 unknown_300_;
     char unknown_398_[0x3b0 - 0x398];
@@ -132,9 +132,9 @@ extern "C" ARM void TypeKrakPotMessage_ov006_0215a00c(struct Struct_ov006_0215a0
         unsigned short roundedChance = 0;
         if (menu->pRecipe_34_ != 0) {
 #if defined(jpn)
-            SetMessageString_02046574(messageWindow, 0, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->nounId_1ec_)));
+            SetMessageString_02046574(messageWindow, 0, (char*)((int)((StringList*)(&menu->itemNames_170_))->GetString(menu->itemId_1ec_)));
 #else
-            void* itemNoun = FindNounInTable_020e5294(&menu->itemNames_170_, menu->nounId_1ec_);
+            void* itemNoun = FindNounInTable_020e5294(&menu->itemNames_170_, menu->itemId_1ec_);
             if (itemNoun != 0) {
                 messageWindow->pItemNoun_18_ = itemNoun;
             }

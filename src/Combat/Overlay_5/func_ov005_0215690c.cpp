@@ -22,7 +22,7 @@ struct Struct_02052df8;
 
 struct Struct_ov005_0215690c_2 {
     char unknown_0_[0x50];
-    Vector3fix unknown_50_;
+    Vector3fix rotation_50_;
 };
 
 struct Struct_ov005_02153ba4_2 {
@@ -45,7 +45,7 @@ struct Struct_ov005_02153ba4 {
     signed char unknown_2_;
     unsigned char unknown_3_;
     void* unknown_4_;
-    void* unknown_8_;
+    void* pItemSprite_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -137,7 +137,7 @@ extern "C" ARM void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, i
         int var11;
         Matrix4x3 var12;
         Vector3fix var13[8];
-        var12 = RotationMatrixY(var1->unknown_50_.y);
+        var12 = RotationMatrixY(var1->rotation_50_.y);
         for (int var14 = 0; var14 < 8; var14++) {
             Mat4x3_ApplyToVector(&data_ov005_0215cc84[var14], &var12, &var13[var14]);
             func_0202ec84(var8, (Struct_02015ef4*)&var13[var14], &var7[var14], &var10[var14]);

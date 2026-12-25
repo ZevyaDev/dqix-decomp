@@ -28,18 +28,18 @@ struct Struct_ov015_0218b828_3
 
 struct Struct_ov005_021556e4
 {
-    char unknown_0_[0x18];
+    char pEquipData_0_[0x18];
     short unknown_18_;
 };
 
 struct Struct_ov015_0218c03c_2
 {
-    char unknown_0_[0x20];
-    int* unknown_20_;
-    char unknown_24_[0x38 - 0x24];
-    short unknown_38_;
+    char pScene_0_[0x20];
+    int* pItemIds_20_;
+    char pModelObjects_24_[0x38 - 0x24];
+    short motionEntryIndex_38_;
     unsigned char unknown_3a_;
-    unsigned char unknown_3b_;
+    unsigned char gender_3b_;
 };
 
 struct Struct_ov015_02190e88
@@ -142,7 +142,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
         func_ov015_0218f308(arg0->unknown_30_, var3->unknown_4_);
         arg0->unknown_194_ = 1;
         BuildViewerMenu_ov015_02192700(arg0, 0);
-        arg0->unknown_30_->unknown_38_ = 0;
+        arg0->unknown_30_->motionEntryIndex_38_ = 0;
         func_ov015_021900dc((Struct_ov015_021900dc*)arg0->unknown_30_);
         break;
     }
@@ -171,7 +171,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
         {
             func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, (unsigned char)var2, var3->unknown_8_);
             Struct_ov005_021556e4* var5 = func_020deda4((int)&arg0->unknown_4c_, 0x61,
-                (Struct_020deda4*)FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->unknown_4c_, (short)var4->unknown_0_->unknown_20_[0]));
+                (Struct_020deda4*)FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->unknown_4c_, (short)var4->unknown_0_->pItemIds_20_[0]));
             if (var5 != NULL)
                 func_ov015_0218ff7c((Struct_ov015_0218ff7c*)var4->unknown_0_, 5, var5->unknown_18_);
             else
@@ -179,7 +179,7 @@ extern "C" ARM void func_ov015_02192158(Struct_ov015_02190acc* arg0, int arg1)
         }
         else if (arg0->unknown_1a4_ == 16)
         {
-            if (arg0->unknown_30_->unknown_3b_ == 0)
+            if (arg0->unknown_30_->gender_3b_ == 0)
             {
                 switch (var3->unknown_8_)
                 {

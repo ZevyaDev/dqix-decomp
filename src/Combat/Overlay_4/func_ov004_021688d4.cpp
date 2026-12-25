@@ -26,7 +26,7 @@ extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" int func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void);
 
-extern "C" int func_02011b50(void* arg0, int arg1);
+extern "C" int TestRealmOfTheMightyFlags_02011b50(void* gameState, int flagMask);
 extern "C" void func_02011b3c(void* arg0, unsigned char arg1);
 
 struct SoundEffectManager_02108760;
@@ -71,7 +71,7 @@ extern "C" ARM int StartCelestriaTalk_ov004_021688d4(void) {
     func_0202ae18();
     if (IsNotLocalWirelessGuest_0202c508()) {
         GameState* gameState = GameState::GetInstance();
-        if (func_02011b50(gameState, 0x10)) {
+        if (TestRealmOfTheMightyFlags_02011b50(gameState, 0x10)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
         }
         func_02011b3c(gameState, 0x10);

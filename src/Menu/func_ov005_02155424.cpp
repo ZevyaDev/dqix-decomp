@@ -22,13 +22,13 @@ struct Struct_ov005_02155424_3 {
     unsigned char unknown_0_[0x304];
     Struct_ov005_0215436c_4 cellTextureArenas_304_[24];
     unsigned char unknown_d84_[R(0x2d08, 0x2d90) - 0x304 - 24 * 0x70];
-    Struct_ov005_02155424_2 cells_2d90_[24];
+    Struct_ov005_02155424_2 itemSlots_2d90_[24];
     Struct_ov005_02155424 cellSprites_3030_[24];
 };
 
 extern "C" ARM void InitEquipMenuCells_ov005_02155424(Struct_ov005_02155424_3* equipMenuUI) {
     for (int i = 0; i < 8; ++i) {
-        Struct_ov005_02155424_2* cell = &equipMenuUI->cells_2d90_[i];
+        Struct_ov005_02155424_2* cell = &equipMenuUI->itemSlots_2d90_[i];
         cell->pTextureArena_4_ = &equipMenuUI->cellTextureArenas_304_[i];
         cell->pItemSprite_8_ = &equipMenuUI->cellSprites_3030_[i];
         cell->positionX_c_ = 133 << 12;
@@ -39,7 +39,7 @@ extern "C" ARM void InitEquipMenuCells_ov005_02155424(Struct_ov005_02155424_3* e
         itemSprite->positionZ_24_ = 0;
     }
     for (int i = 0; i < 16; ++i) {
-        Struct_ov005_02155424_2* cell = &equipMenuUI->cells_2d90_[i + 8];
+        Struct_ov005_02155424_2* cell = &equipMenuUI->itemSlots_2d90_[i + 8];
         cell->pTextureArena_4_ = &equipMenuUI->cellTextureArenas_304_[i + 8];
         cell->pItemSprite_8_ = &equipMenuUI->cellSprites_3030_[i + 8];
         int column = (i % 16) % 4;

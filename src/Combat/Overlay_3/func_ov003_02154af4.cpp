@@ -6,16 +6,16 @@ enum { Enum_ov003_02154af4_400=0x18c, Enum_ov003_02154af4_336=0x144, Enum_ov003_
 #else
 enum { Enum_ov003_02154af4_400=0x190, Enum_ov003_02154af4_336=0x150, Enum_ov003_02154af4_2384=0x950, Enum_ov003_02154af4_54=0x36, Enum_ov003_02154af4_6574=0x19ae };
 #endif
-struct Status { unsigned int unknown_0_; unsigned short unknown_4_; unsigned short unknown_6_; };
+struct Status { unsigned int statusFlags_0_; unsigned short currHP_4_; unsigned short currMP_6_; };
 struct Struct_ov003_02154af4_4 { char unknown_0_[0x30]; unsigned short maxHP_30_; unsigned short maxMP_32_; };
 struct Struct_ov003_02154af4_5 { char unknown_0_[Enum_ov003_02154af4_2384]; unsigned int vocation_950_; };
 struct Struct_ov000_0217c638 { char unknown_0_[0x130]; Status* pStatus_130_; Struct_ov003_02154af4_4* pBaseStats_134_; char unknown_138_[Enum_ov003_02154af4_336-0x138]; Struct_ov003_02154af4_5* pPartyMemberData_150_;
- unsigned int inline_ov003_02154af4() const { return pStatus_130_->unknown_4_; }
+ unsigned int inline_ov003_02154af4() const { return pStatus_130_->currHP_4_; }
  unsigned int inline_ov003_02154af4_2() const { return pBaseStats_134_->maxHP_30_; }
- unsigned int inline_ov003_02154af4_3() const { return pStatus_130_->unknown_6_; }
+ unsigned int inline_ov003_02154af4_3() const { return pStatus_130_->currMP_6_; }
  unsigned int inline_ov003_02154af4_4() const { return pBaseStats_134_->maxMP_32_; }
  unsigned int inline_ov003_02154af4_5() const { return pPartyMemberData_150_->vocation_950_; }
- unsigned int inline_ov003_02154af4_6() const { return pStatus_130_->unknown_0_; }
+ unsigned int inline_ov003_02154af4_6() const { return pStatus_130_->statusFlags_0_; }
 };
 struct Struct_ov003_02154af4 { unsigned int statusFlags_0_; unsigned short currHP_4_, maxHP_6_; unsigned short currMP_8_,maxMP_a_; unsigned char level_c_, vocation_d_; char unknown_e_[2]; };
 struct Struct_ov003_02154af4_2 { char unknown_0_[Enum_ov003_02154af4_54]; short cursorTextId_36_; };
@@ -85,8 +85,8 @@ extern "C" ARM int UpdateAbbeyMenu_ov003_02154af4(Struct_ov003_02154af4_3* abbey
     unsigned int currHP=partyMember->inline_ov003_02154af4();
     unsigned int maxHP,currMP,maxMP,vocation,statusFlags;
     if(!(lastStats->currHP_4_==currHP && ((maxHP=partyMember->inline_ov003_02154af4_2()), lastStats->maxHP_6_==maxHP) && ((currMP=partyMember->inline_ov003_02154af4_3()), lastStats->currMP_8_==currMP) && ((maxMP=partyMember->inline_ov003_02154af4_4()), lastStats->maxMP_a_==maxMP) && ((vocation=partyMember->inline_ov003_02154af4_5()), lastStats->vocation_d_==vocation) && lastStats->level_c_==GetLevel_0202053c(partyMember) && ((statusFlags=partyMember->inline_ov003_02154af4_6()), lastStats->statusFlags_0_==statusFlags))) {
-     lastStats->currHP_4_=partyMember->pStatus_130_->unknown_4_; lastStats->maxHP_6_=partyMember->pBaseStats_134_->maxHP_30_; lastStats->currMP_8_=partyMember->pStatus_130_->unknown_6_; lastStats->maxMP_a_=partyMember->pBaseStats_134_->maxMP_32_;
-     lastStats->vocation_d_=partyMember->pPartyMemberData_150_->vocation_950_; lastStats->level_c_=GetLevel_0202053c(partyMember); isMemberListRedrawNeeded=true; lastStats->statusFlags_0_=partyMember->pStatus_130_->unknown_0_;
+     lastStats->currHP_4_=partyMember->pStatus_130_->currHP_4_; lastStats->maxHP_6_=partyMember->pBaseStats_134_->maxHP_30_; lastStats->currMP_8_=partyMember->pStatus_130_->currMP_6_; lastStats->maxMP_a_=partyMember->pBaseStats_134_->maxMP_32_;
+     lastStats->vocation_d_=partyMember->pPartyMemberData_150_->vocation_950_; lastStats->level_c_=GetLevel_0202053c(partyMember); isMemberListRedrawNeeded=true; lastStats->statusFlags_0_=partyMember->pStatus_130_->statusFlags_0_;
     }
    }
   }

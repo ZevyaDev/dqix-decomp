@@ -186,7 +186,7 @@ extern "C" int GetPartyLeaderObjectIndex_02039888(void*);
 void Vector3fixMultiplyScalar(const Vector3i* v, int s, Vector3i* out);
 extern "C" void FacePositionInstantly_020338d4(Struct_020338d4*, Struct_ov009_0218aa28*);
 extern "C" void SendObjectPosition_ov017_021cee78(int objectIndex, unsigned char isFacingInstant);
-extern "C" void func_02053ec8(void*, int);
+extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 struct LocalWireless_0202c1a4;
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
@@ -316,7 +316,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     protagonist->battleStartPosition_160_ = protagonist->position_44_;
     protagonist->battleStartRotation_16c_ = protagonist->rotation_50_;
     protagonist->battleStartZoneId_15c_ = ((Object3D*)protagonist)->GetField06();
-    func_02053ec8(protagonist, 1);
+    SetPartyMemberFieldAbsence_02053ec8(protagonist, 1);
     if (monster) {
         if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || !GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
             SetFieldMonsterState_02076ccc(monster, 9);
@@ -416,7 +416,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         func_ov000_02161300(battleScene, i);
         func_02039894((unsigned char*)partyMember);
         if (partyMember->unknown_0_ & 0x1000) {
-            func_02053ec8(partyMember, 1);
+            SetPartyMemberFieldAbsence_02053ec8(partyMember, 1);
         }
     }
     if (!IsLocalWirelessOn_0202b7d8((int*)wireless)) {

@@ -97,7 +97,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" Struct_ov000_0217964c_3* GetMessageWindow_020421a0();
 extern "C" int IsDead_02010088(struct Struct_02010088*);
 extern "C" void InitMemberNoun_020e4c74(void*, GameObject*);
-extern "C" void func_02053ec8(void*, int);
+extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
 extern "C" void func_ov017_021c9ad4(unsigned short);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void ResetMessageWindow_02043204(char*);
@@ -221,7 +221,7 @@ extern "C" ARM void UpdateFleeAttempt_ov026_021db090(BattleScene_ov000_02160da0*
             for (j = 0; j < party->memberCount_f7c_; j++) {
                 GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(partyGameState, party->memberObjectIndices_f78_[j]);
                 if (partyMember != NULL) {
-                    func_02053ec8(partyMember, 2);
+                    SetPartyMemberFieldAbsence_02053ec8(partyMember, 2);
                 }
             }
             GameResources* gameResources = GetGameResources();

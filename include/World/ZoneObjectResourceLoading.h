@@ -8,13 +8,13 @@
 #include "Graphics/TextureArena.h"
 
 struct Struct_020151cc {
-    unsigned int unknown_0_;
-    int unknown_4_;
-    char unknown_8_[8];
+    unsigned int flag_0_;
+    int animationIndex_4_;
+    char extension_8_[8];
 };
 
 struct Struct_020e6f48 {
-    Struct_020151cc unknown_0_[6];
+    Struct_020151cc entries_0_[6];
 };
 
 struct Struct_02014d80 {

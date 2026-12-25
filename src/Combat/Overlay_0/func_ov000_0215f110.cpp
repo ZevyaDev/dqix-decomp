@@ -2,7 +2,7 @@
 #include "Resource/ActionDataTables.h"
 #include "GameState/GameState.h"
 
-extern "C" int func_ov000_021537b8(char* arg0, short arg1, void* arg2);
+extern "C" int ApplyStanceAction_ov000_021537b8(char* battle, short combatantIndex, void* action);
 
 extern "C" int IsConfused_ov000_021543f4(GameObject* combatant);
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
@@ -27,7 +27,7 @@ extern "C" ARM void func_ov000_0215f110(char* arg0) {
                 unsigned int var9 = *(unsigned int*)((char*)var8 + 8);
                 if (((var9 << 3) >> 31) != 0) {
                     short var10 = *(short*)((char*)(*(void**)(var3 + 0x10)) + 0x20);
-                    func_ov000_021537b8(var0, var10, var3);
+                    ApplyStanceAction_ov000_021537b8(var0, var10, var3);
                 }
             }
         }

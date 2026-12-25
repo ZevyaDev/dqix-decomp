@@ -9,7 +9,7 @@ enum { Enum_020ac9ac_14076 = 0x36fc };
 
 extern "C" void* GetZone3D_02012fe4(GameState* arg0);
 struct Struct_0200ffd0;
-extern "C" void* func_0200ffd0(struct Struct_0200ffd0* arg0);
+extern "C" void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState);
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 struct Queue_02046b1c;
@@ -28,7 +28,7 @@ extern "C" ARM void func_020ac9ac(struct Struct_020ac9ac* arg0) {
     int var2;
     void* var3 = arg0->unknown_36fc_;
     GetZone3D_02012fe4(var0);
-    var1 = func_0200ffd0((struct Struct_0200ffd0*)var0);
+    var1 = GetStarflight_0200ffd0((struct Struct_0200ffd0*)var0);
     var2 = GetQueueHeadType_02046b24((struct QueueNode_02015438**)var3);
     int var4 = GetQueueHead_02046b1c((struct Queue_02046b1c*)var3);
     if (var1 == NULL) return;

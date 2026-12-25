@@ -22,8 +22,8 @@ union Struct_02014900
 // in 3D space...?
 struct Struct_0201d044
 {
-    Struct_02014900 unknown_0_;
-    fix32_t unknown_c_;
+    Struct_02014900 normal_0_;
+    fix32_t offset_c_;
 
     // copy assignment operator, but it's explicitly defined?!
     // if we make it implicit, it gets placed too early in the TU

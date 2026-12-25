@@ -64,22 +64,22 @@ struct Struct_ov006_02154614 {
     void* unknown_1e0_;
     char unknown_1e4_[0x54];
     Object3D unknown_238_;
-    Object3D unknown_2e4_;
+    Object3D potObject_2e4_;
     Object3D unknown_390_;
-    Object3D unknown_43c_;
-    Object3D unknown_4e8_;
+    Object3D effectObject_43c_;
+    Object3D itemPositionObject_4e8_;
     char unknown_594_[0x38];
     char unknown_5cc_[0x2c8];
     Struct_ov006_02156e54 unknown_894_[4];
     SafeAllocator unknown_a84_[4];
     int loadTaskId_ad4_;
-    int unknown_ad8_;
+    int bgLoadTaskId_ad8_;
     unsigned char unknown_adc_;
     unsigned char unknown_add_;
     unsigned char itemInfoLoadStep_ade_;
-    unsigned char unknown_adf_;
+    unsigned char bgLoadStep_adf_;
     unsigned char unknown_ae0_;
-    unsigned char unknown_ae1_;
+    unsigned char animationStep_ae1_;
     unsigned short flags_ae2_;
     Struct_ov006_02154614_2 itemInfoPanel_ae4_;
     SafeAllocator* unknown_1280_;
@@ -100,15 +100,15 @@ struct Struct_ov006_0215ff94 { Type_02000c9c_7 unknown_0_[3]; };
 extern struct Struct_ov006_0215ff94 gInitialKrakPotMainScreenStateMethods_ov006_0215ff94;
 extern Type_02000c9c_7 gNullMemberFunctionPointer_020e6d5c;
 
-extern "C" void func_ov006_02156bd8(Struct_ov006_02154614* arg0);
+extern "C" void LoadKrakPotMainScreenBG_ov006_02156bd8(Struct_ov006_02154614* krakPotMainScreen);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(MenuLayout_0207fc6c* menuLayout, int ticks);
 extern "C" void func_ov006_02156fdc(Struct_ov006_02154614* arg0);
 extern "C" void func_ov006_02156d70(Struct_ov006_02154614* arg0);
-extern "C" void func_ov006_02155068(Struct_ov006_02154614* arg0);
+extern "C" void UpdateKrakPotAnimations_ov006_02155068(Struct_ov006_02154614* krakPotMainScreen);
 
 // USA: func_ov006_021549ac
 extern "C" ARM void func_ov006_021549ac(Struct_ov006_02154614* arg0, int arg1) {
-    func_ov006_02156bd8(arg0);
+    LoadKrakPotMainScreenBG_ov006_02156bd8(arg0);
     MenuLayout_0207fc6c* var0 = (MenuLayout_0207fc6c*)arg0->unknown_1d4_;
     if (var0 != 0)
         UpdateMenuLayoutWindows_0207fc6c(var0, arg1);
@@ -119,6 +119,6 @@ extern "C" ARM void func_ov006_021549ac(Struct_ov006_02154614* arg0, int arg1) {
     var1.unknown_0_[2] = gNullMemberFunctionPointer_020e6d5c;
     if (var1.unknown_0_[arg0->unknown_adc_] != 0) {
         (arg0->*var1.unknown_0_[arg0->unknown_adc_])();
-        func_ov006_02155068(arg0);
+        UpdateKrakPotAnimations_ov006_02155068(arg0);
     }
 }

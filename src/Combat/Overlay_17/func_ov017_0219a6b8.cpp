@@ -23,7 +23,7 @@ extern "C" GlobalFlags_02012de8* func_020d6c00();
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" int func_02046708(GlobalFlags_02012de8*, unsigned int);
-extern "C" unsigned char* func_0200ffc0(Struct_0200ffc0*);
+extern "C" unsigned char* GetShip_0200ffc0(Struct_0200ffc0*);
 extern "C" int IsPerformingGesture_020535c8(signed char*);
 extern "C" int IsInPitfall_0203402c(Struct_0203402c*);
 extern "C" unsigned char IsOnLadder_02039d7c(char*);
@@ -45,7 +45,7 @@ extern "C" ARM void UpdateMenuIconTouch_ov017_0219a6b8(GameResources* gameResour
     if (func_02046708(globalFlags, 0x800)) return;
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     if (!currentLeader) return;
-    ship = func_0200ffc0((Struct_0200ffc0*)gameState);
+    ship = GetShip_0200ffc0((Struct_0200ffc0*)gameState);
     if (IsPerformingGesture_020535c8((signed char*)currentLeader)) return;
     if (g_keyManager.TestKeysHeld(2) && !gameResources->unknown_3658_[0]) return;
     if (IsInPitfall_0203402c((Struct_0203402c*)currentLeader)) return;

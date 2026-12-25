@@ -22,7 +22,7 @@ extern "C" void ShowVocationAttributes_ov004_0216033c(void*);
 extern "C" void func_ov004_02161514(void*);
 extern "C" void func_ov004_02161c18(void*);
 extern "C" void func_ov004_02162108(void*);
-extern "C" void func_ov004_0216276c(void*);
+extern "C" void ShowVocationLevels_ov004_0216276c(void*);
 extern "C" void func_ov023_021f66bc(void* arg0, int arg1, void* arg2);
 
 struct Struct_ov004_0215fdfc_2 {
@@ -271,7 +271,7 @@ extern "C" ARM int func_ov004_0215fdfc(void* arg0) {
         break;
     case 4:
         data_ov004_021707e8.unknown_6_ = 1;
-        func_ov004_0216276c(arg0);
+        ShowVocationLevels_ov004_0216276c(arg0);
         break;
     }
     LoadPartyMemberColors_020dc7e8(2, (signed char)data_ov004_021707e8.unknown_1c_);

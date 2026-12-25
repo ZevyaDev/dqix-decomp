@@ -31,8 +31,8 @@ extern unsigned char data_02114e00;
 extern AllocatorUnion gMainHeap_02114e20;
 extern int data_02114e50;
 
-// USA: func_02012c34
-extern "C" ARM void func_02012c34(void) {
+// USA: InitSystem_02012c34
+extern "C" ARM void InitSystem_02012c34(void) {
     func_020c8368();
     func_020c36ec();
     data_020f2270 = 0;
@@ -47,9 +47,9 @@ extern "C" ARM void func_02012c34(void) {
     _Z19SetInterruptHandlerjPKv(1, (const void*)HandleVBlankInterrupt_02012bd8);
     _Z24EnableSpecificInterruptsj(1);
     _Z24EnableSpecificInterruptsj(0xf08);
-    volatile unsigned short* var0 = (volatile unsigned short*)0x04000208;
-    *var0;
-    *var0 = 1;
+    volatile unsigned short* interruptMasterEnable = (volatile unsigned short*)0x04000208;
+    *interruptMasterEnable;
+    *interruptMasterEnable = 1;
     SetVBlankInterruptEnabled_020c3864(1);
     func_02012d18(&gMainHeap_02114e20);
     _Z24EnableSpecificInterruptsj(0x40000);

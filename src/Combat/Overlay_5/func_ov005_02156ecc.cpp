@@ -33,7 +33,7 @@ struct Struct_ov005_02153ba4 {
     signed char unknown_2_;
     unsigned char unknown_3_;
     void* unknown_4_;
-    Struct_ov005_02155d6c_2* unknown_8_;
+    Struct_ov005_02155d6c_2* pItemSprite_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -85,7 +85,7 @@ extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, i
     GameState::GetInstance();
     Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
     Vector3fix var1 = arg0->unknown_3cf0_.unknown_1c_;
-    Struct_ov005_02155d6c_2* var2 = arg0->unknown_2d90_[arg0->unknown_3d78_].unknown_8_;
+    Struct_ov005_02155d6c_2* var2 = arg0->unknown_2d90_[arg0->unknown_3d78_].pItemSprite_8_;
     var1.z = 0;
     func_ov005_02157174((Struct_ov005_02156ecc*)var2, (Struct_ov005_02156ecc_2*)&var1);
     var2->unknown_82_ = 0;

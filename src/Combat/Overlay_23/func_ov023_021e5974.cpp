@@ -172,7 +172,7 @@ extern "C" ARM void StartCharacterModelLoad_ov023_021e5974(Struct_ov023_021e5974
         {
             int graphicNumber;
             ItemData_02015ef4_4* bodyItemData = partItemData[0];
-            ItemData_02015ef4_4* headItemData = partItemData[7];
+            ItemData_02015ef4_4* helmetItemData = partItemData[7];
             int gender = memberData->appearance_488_.gender_14_0_;
             graphicNumber = GetItemGraphicNumber_020de234(itemData, gender);
             Struct_ov023_021fd678 fileExtension = gCharacterModelExtension_ov023_021fd678;
@@ -189,19 +189,19 @@ extern "C" ARM void StartCharacterModelLoad_ov023_021e5974(Struct_ov023_021e5974
             {
                 variantSuffix[0] = 'a';
                 variantSuffix[1] = 0;
-                if (headItemData != NULL && headItemData->itemId_18_ > -1)
+                if (helmetItemData != NULL && helmetItemData->itemId_18_ > -1)
                 {
-                    unsigned int headGraphicGroup = (unsigned int)GetItemGraphicNumber_020de234(headItemData, gender) / 100;
-                    if (headGraphicGroup < 10)
+                    unsigned int helmetGraphicGroup = (unsigned int)GetItemGraphicNumber_020de234(helmetItemData, gender) / 100;
+                    if (helmetGraphicGroup < 10)
                     {
-                        char hairVariantLetter = gHairModelVariantLetterTable_ov023_021fd680[headGraphicGroup];
+                        char hairVariantLetter = gHairModelVariantLetterTable_ov023_021fd680[helmetGraphicGroup];
                         if (hairVariantLetter == 0)
                         {
                             hasModelFile = false;
                             goto queue;
                         }
                         variantSuffix[0] = hairVariantLetter;
-                        if (headGraphicGroup == 3 && gender == 0 && appearance->itemIds_0_[3] == 0x2329)
+                        if (helmetGraphicGroup == 3 && gender == 0 && appearance->itemIds_0_[3] == 0x2329)
                             variantSuffix[0] = 'f';
                     }
                     else

@@ -25,11 +25,11 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_021869b8_5 {
-    ScriptValue_ov011_02184c30 unknown_0_;
-    ScriptValue_ov011_02184c30 unknown_8_;
-    ScriptValue_ov011_02184c30 unknown_10_;
-    ScriptValue_ov011_02184c30 unknown_18_;
-    ScriptValue_ov011_02184c30 unknown_20_;
+    ScriptValue_ov011_02184c30 id_0_;
+    ScriptValue_ov011_02184c30 heapId_8_;
+    ScriptValue_ov011_02184c30 panelFlags_10_;
+    ScriptValue_ov011_02184c30 itemTableObjectId_18_;
+    ScriptValue_ov011_02184c30 backgroundKind_20_;
 };
 
 extern "C" int func_ov009_02184c30(struct ScriptValue_ov011_02184c30* arg0);
@@ -39,10 +39,10 @@ extern "C" ARM void* GetMenuObjectList_ov011_021849c8(void* menu);
 
 struct Struct_ov011_021869b8 {
     char unknown_0_[0xe8];
-    int (*unknown_e8_)(void*);
+    int (*itemTableGetter_e8_)(void*);
 };
 struct Struct_ov011_021869b8_2 {
-    struct Struct_ov011_021869b8* unknown_0_;
+    struct Struct_ov011_021869b8* pVtable_0_;
 };
 extern "C" ARM struct Struct_ov011_021869b8_2* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 
@@ -91,42 +91,42 @@ struct Struct_ov011_021869b8_4 {
     Struct_ov011_021869b8_4() : unknown_0_(&data_ov024_021ff17c) {}
 };
 
-// USA: func_ov011_021869b8
-extern "C" ARM int func_ov011_021869b8(struct Struct_ov011_021869b8_5* arg0, int arg1) {
-    unsigned char var1;
-    void* var2;
-    void* var3;
-    void* var4;
-    int var5;
-    int var13[4];
-    struct Struct_ov011_021869b8_2* var11;
-    void* var12;
+// USA: AddCurrentMenuItemInfoPanel_ov011_021869b8
+extern "C" ARM int AddCurrentMenuItemInfoPanel_ov011_021869b8(struct Struct_ov011_021869b8_5* params, int numParams) {
+    unsigned char backgroundKind;
+    void* menu;
+    void* heap;
+    void* object;
+    int itemTable;
+    int paramValues[4];
+    struct Struct_ov011_021869b8_2* itemTableObject;
+    void* objectList;
 
-    var13[0] = func_ov009_02184c30(&arg0->unknown_0_);
-    var13[1] = func_ov009_02184c30(&arg0->unknown_8_);
-    var13[2] = func_ov009_02184c30(&arg0->unknown_10_);
-    var13[3] = func_ov009_02184c30(&arg0->unknown_18_);
+    paramValues[0] = func_ov009_02184c30(&params->id_0_);
+    paramValues[1] = func_ov009_02184c30(&params->heapId_8_);
+    paramValues[2] = func_ov009_02184c30(&params->panelFlags_10_);
+    paramValues[3] = func_ov009_02184c30(&params->itemTableObjectId_18_);
 
-    var1 = 0;
-    if (arg1 - 4) var1 = (unsigned char)func_ov009_02184c30(&arg0->unknown_20_);
+    backgroundKind = 0;
+    if (numParams - 4) backgroundKind = (unsigned char)func_ov009_02184c30(&params->backgroundKind_20_);
 
-    var2 = GetCurrentMenu_ov017_021b2164();
-    var3 = func_ov011_021845f8(var2, var13[1]);
-    if (var3 == 0) return 0;
+    menu = GetCurrentMenu_ov017_021b2164();
+    heap = func_ov011_021845f8(menu, paramValues[1]);
+    if (heap == 0) return 0;
 
-    ((SafeAllocator*)((char*)var3 + 4))->GetSizeWithLargestBlockRemoved();
-    var4 = ((SafeAllocator*)((char*)var3 + 4))->Allocate(R(0x738, 0x7bc));
-    if (var4 == 0) return 0;
+    ((SafeAllocator*)((char*)heap + 4))->GetSizeWithLargestBlockRemoved();
+    object = ((SafeAllocator*)((char*)heap + 4))->Allocate(R(0x738, 0x7bc));
+    if (object == 0) return 0;
 
-    var5 = 0;
-    var12 = GetMenuObjectList_ov011_021849c8(var2);
-    var11 = FindMenuObjectById_ov023_021f6880(var12, var13[3]);
-    if (var11 != 0) var5 = var11->unknown_0_->unknown_e8_(var11);
+    itemTable = 0;
+    objectList = GetMenuObjectList_ov011_021849c8(menu);
+    itemTableObject = FindMenuObjectById_ov023_021f6880(objectList, paramValues[3]);
+    if (itemTableObject != 0) itemTable = itemTableObject->pVtable_0_->itemTableGetter_e8_(itemTableObject);
 
-    struct Struct_ov011_021869b8_4 var0;
-    memcpy(var4, &var0, sizeof(Struct_ov011_021869b8_4));
+    struct Struct_ov011_021869b8_4 objectTemplate;
+    memcpy(object, &objectTemplate, sizeof(Struct_ov011_021869b8_4));
 
-    if (func_ov023_021fbd00(var4, var2, var13[0], var13[1], var13[2], var5, var1) == 0) return 0;
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var12, (struct MenuObject_ov004_0215c30c_2*)var4);
+    if (func_ov023_021fbd00(object, menu, paramValues[0], paramValues[1], paramValues[2], itemTable, backgroundKind) == 0) return 0;
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

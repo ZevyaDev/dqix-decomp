@@ -79,7 +79,7 @@ extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void func_ov000_021620d8(Struct_ov000_02161e30_3*);
 extern "C" void func_ov000_02167c28(unsigned char*, int);
 extern "C" void InitModifiableCombatStats_020891cc(Struct_ov000_02161e30_2*);
-extern "C" void func_02089630(Struct_ov000_02161e30_2*, void*, int);
+extern "C" void InitEnemyCombatStats_02089630(Struct_ov000_02161e30_2*, void*, int);
 extern "C" void func_02048850(Struct_02048850*, Struct_02048850_2*);
 extern "C" void func_02048934(void*, Struct_02048934*, Random*);
 extern "C" int func_ov000_02161bb8(Struct_ov000_02161e30_3*);
@@ -129,7 +129,7 @@ extern "C" ARM void MergeEnemyGroup_ov000_02161e30(Struct_ov000_02161e30* battle
     func_ov000_02167c28((unsigned char*)battleScene, combatantIndex);
     Struct_ov000_02161e30_2* currentStats = enemy->pCurrentStats_138_;
     InitModifiableCombatStats_020891cc(currentStats);
-    func_02089630(currentStats, inline_ov000_02161e30(monsterBattleData), 0);
+    InitEnemyCombatStats_02089630(currentStats, inline_ov000_02161e30(monsterBattleData), 0);
     enemy->pMonsterBattleData_148_ = monsterBattleData;
     int height = ((Object3D*)enemy)->GetHeight();
     int radius = ((Object3D*)enemy)->GetRadius();

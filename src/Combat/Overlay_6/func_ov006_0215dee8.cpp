@@ -123,7 +123,7 @@ struct KrakPotMenu_ov006_02157a60 {
     int unknown_3b8_[0x70 / 4];
     int spriteLoadTaskId_428_;
     signed char blinkTimer_42c_;
-    unsigned char unknown_42d_;
+    unsigned char waitCount_42d_;
     unsigned char nextStep_42e_;
     unsigned char isJinglePlaying_42f_;
     unsigned char isQuantityRaised_430_;
@@ -157,7 +157,7 @@ extern "C" void func_ov006_02159db0(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" signed char func_ov006_02159e50(KrakPotMenu_ov006_02157a60* arg0);
 struct Struct_ov006_0215a33c;
 extern "C" void func_ov006_0215a33c(Struct_ov006_0215a33c*, int);
-extern "C" unsigned char func_ov006_0215a384(KrakPotMenu_ov006_02157a60* arg0, int arg1);
+extern "C" unsigned char FinishKrakPotItemDataLoad_ov006_0215a384(KrakPotMenu_ov006_02157a60* menu, int isAlchemiracle);
 extern "C" void func_ov006_0215fe34(KrakPotMenu_ov006_02157a60* arg0, void* arg1);
 extern "C" unsigned char func_ov006_0215fecc(KrakPotMenu_ov006_02157a60* arg0);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
@@ -312,7 +312,7 @@ extern "C" ARM void UpdateKrakPotRecipeChoice_ov006_0215dee8(KrakPotMenu_ov006_0
         menu->blinkTimer_42c_ = 0;
         if (menu->spriteLoadTaskId_428_ == -1)
         {
-            unsigned char isItemLoaded = func_ov006_0215a384(menu, 0);
+            unsigned char isItemLoaded = FinishKrakPotItemDataLoad_ov006_0215a384(menu, 0);
             if (isItemLoaded == 0)
                 return;
             func_ov006_0215fe34(menu, menu->unknown_17c_);

@@ -87,37 +87,37 @@ void GetPartyMemberCommand_ov000_02162c14(BattleScene_ov000_02160da0*, int, Stru
 void func_ov017_021c6814(unsigned short, unsigned short, Struct_ov026_021d8ba0*, unsigned char, int, int);
 }
 
-// USA: func_ov026_021dbf04
-extern "C" ARM void func_ov026_021dbf04(BattleScene_ov000_02160da0* arg0) {
-    Struct_ov026_021d8ba0 var0;
+// USA: RestartBattleCommandInput_ov026_021dbf04
+extern "C" ARM void RestartBattleCommandInput_ov026_021dbf04(BattleScene_ov000_02160da0* battleScene) {
+    Struct_ov026_021d8ba0 command;
 
-    int var1 = arg0->step_eac_;
-    if (var1 == 0) {
-        arg0->step_eac_ = 0;
-    } else if (var1 != 0 && var1 != 1 && var1 != 2) {
-        arg0->step_eac_ = 3;
+    int step = battleScene->step_eac_;
+    if (step == 0) {
+        battleScene->step_eac_ = 0;
+    } else if (step != 0 && step != 1 && step != 2) {
+        battleScene->step_eac_ = 3;
     }
 
-    func_ov000_0217fcc4(&arg0->unknown_3760_, -1);
-    arg0->unknown_772f_ = 0;
-    memset(arg0->isMemberInputDone_54f4_, 0, sizeof(arg0->isMemberInputDone_54f4_));
+    func_ov000_0217fcc4(&battleScene->unknown_3760_, -1);
+    battleScene->unknown_772f_ = 0;
+    memset(battleScene->isMemberInputDone_54f4_, 0, sizeof(battleScene->isMemberInputDone_54f4_));
 
-    Struct_ov026_021d8ba0_5* var2 = (Struct_ov026_021d8ba0_5*)GetParty_02010828(GameState::GetInstance());
-    for (int var3 = 0; var3 < var2->memberCount_f7c_; var3++) {
-        int var4 = var2->unknown_f78_[var3];
-        Struct_ov026_021d8ba0_6* var5 = FindPartyMemberPanel_ov026_021dae60(&arg0->unknown_3760_, var4);
-        if (var5 != NULL) {
-            ClearPanelCommand_ov000_0217f518(var5);
-            GetPartyMemberCommand_ov000_02162c14(arg0, var4, &var0);
-            func_ov017_021c6814(arg0->unknown_2a0_->fieldMonsterId_8_, var4, &var0, 0, -1, 0);
+    Struct_ov026_021d8ba0_5* party = (Struct_ov026_021d8ba0_5*)GetParty_02010828(GameState::GetInstance());
+    for (int i = 0; i < party->memberCount_f7c_; i++) {
+        int memberIndex = party->unknown_f78_[i];
+        Struct_ov026_021d8ba0_6* panel = FindPartyMemberPanel_ov026_021dae60(&battleScene->unknown_3760_, memberIndex);
+        if (panel != NULL) {
+            ClearPanelCommand_ov000_0217f518(panel);
+            GetPartyMemberCommand_ov000_02162c14(battleScene, memberIndex, &command);
+            func_ov017_021c6814(battleScene->unknown_2a0_->fieldMonsterId_8_, memberIndex, &command, 0, -1, 0);
         }
     }
 
-    int var6 = func_ov000_02160fd4(arg0, 0x2000000);
-    arg0->flags_55f4_ = arg0->savedFlags_7734_;
-    if (var6) {
-        SetBattleSceneFlags_ov000_02160fa8(arg0, 0x2000000);
+    int isUnloadRequested = func_ov000_02160fd4(battleScene, 0x2000000);
+    battleScene->flags_55f4_ = battleScene->savedFlags_7734_;
+    if (isUnloadRequested) {
+        SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
     }
-    SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), arg0->unknown_7738_);
-    func_ov000_02176038((Struct_ov000_02176038*)&arg0->unknown_3760_);
+    SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), battleScene->unknown_7738_);
+    func_ov000_02176038((Struct_ov000_02176038*)&battleScene->unknown_3760_);
 }

@@ -10,7 +10,7 @@ struct Struct_020a94f8 {
     char unknown_4_[12];
 };
 struct Struct_020a94f8_2 {
-    int unknown_0_;
+    int checksum_0_;
     Struct_020a94f8 unknown_4_;
 };
 extern char gOldSaveFormatVersion_020f1be8;
@@ -26,7 +26,7 @@ extern "C" ARM int func_020a94f8(struct Struct_020a94f8_2* arg0, int arg1) {
         var1->unknown_5cc8_ = arg1 ? 3 : 2;
         return 0;
     }
-    if (ComputeCRC32_01ff85b8(&arg0->unknown_4_, sizeof(arg0->unknown_4_)) != arg0->unknown_0_) {
+    if (ComputeCRC32_01ff85b8(&arg0->unknown_4_, sizeof(arg0->unknown_4_)) != arg0->checksum_0_) {
         var1->unknown_5cc8_ = arg1 ? 3 : 2;
         return 0;
     }

@@ -14,7 +14,7 @@ public:
 
 struct Struct_ov005_0215840c_2 {
     char unknown_0_[0x454];
-    unsigned short unknown_454_[8];
+    unsigned short heldItems_454_[8];
 };
 
 struct GameObject {
@@ -50,37 +50,37 @@ extern "C" void func_ov006_021537c8(void* arg0, short** arg1, unsigned char** ar
 extern "C" const unsigned short gKrakPotItemListCapacities_ov006_0215fffe[9];
 extern "C" const int data_ov006_02160010[8];
 
-// USA: func_ov006_02158de0
-extern "C" ARM void func_ov006_02158de0(KrakPotMenu_ov006_02157a60* arg0) {
-    unsigned short var0[9];
-    memcpy(var0, gKrakPotItemListCapacities_ov006_0215fffe, sizeof(var0));
+// USA: BuildKrakPotItemLists_ov006_02158de0
+extern "C" ARM void BuildKrakPotItemLists_ov006_02158de0(KrakPotMenu_ov006_02157a60* menu) {
+    unsigned short listCapacities[9];
+    memcpy(listCapacities, gKrakPotItemListCapacities_ov006_0215fffe, sizeof(listCapacities));
 
-    for (unsigned char var1 = 0; var1 < 9; var1++) {
-        unsigned short var2 = var0[var1];
-        memset(arg0->unknown_48_[var1], -1, var2 * 2);
-        memset(arg0->unknown_4c_[var1], 0, var2);
-        arg0->pEntryCounts_50_[var1] = 0;
+    for (unsigned char i = 0; i < 9; i++) {
+        unsigned short capacity = listCapacities[i];
+        memset(menu->unknown_48_[i], -1, capacity * 2);
+        memset(menu->unknown_4c_[i], 0, capacity);
+        menu->pEntryCounts_50_[i] = 0;
     }
-    GameState* var3 = GameState::GetInstance();
-    Struct_ov000_02182a74* var4 = GetParty_02010828(var3);
-    for (unsigned short var5 = 0; var5 < 0x98; var5++)
-        func_ov006_02158fd8(arg0, 8, *(short*)((char*)var4 + 0xc + var5 * 2), *((char*)var4 + 0x13c + var5));
-    for (unsigned char var6 = 0; var6 < var4->memberCount_f7c_; var6++) {
-        GameObject* var7 = (GameObject*)GetPartyMemberBaseByIndex_0200ff1c(var3, var4->unknown_f78_[var6]);
-        if (var7 != 0) {
-            unsigned short* var8 = var7->unknown_150_->unknown_454_;
-            for (unsigned char var9 = 0; var9 < 8; var9++)
-                func_ov006_02158fd8(arg0, 8, var8[var9], 1);
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov000_02182a74* party = GetParty_02010828(gameState);
+    for (unsigned short i = 0; i < 0x98; i++)
+        func_ov006_02158fd8(menu, 8, *(short*)((char*)party + 0xc + i * 2), *((char*)party + 0x13c + i));
+    for (unsigned char i = 0; i < party->memberCount_f7c_; i++) {
+        GameObject* characterBase = (GameObject*)GetPartyMemberBaseByIndex_0200ff1c(gameState, party->unknown_f78_[i]);
+        if (characterBase != 0) {
+            unsigned short* heldItems = characterBase->unknown_150_->heldItems_454_;
+            for (unsigned char j = 0; j < 8; j++)
+                func_ov006_02158fd8(menu, 8, heldItems[j], 1);
         }
     }
-    for (unsigned char var10 = 0; var10 < 8; var10++) {
-        int var11 = data_ov006_02160010[var10];
-        short var12 = GetEquipmentBagCapacity_0207c620((unsigned char*)var4 + 0x1d4, var11);
-        short* var13 = GetEquipmentBagItemIds_0207c5f8((unsigned char*)var4 + 0x1d4, var11);
-        unsigned char* var14 = GetEquipmentBagCounts_0207c60c((char*)var4 + 0x1d4, var11);
-        for (short var15 = 0; var15 < var12; var15++)
-            func_ov006_02158fd8(arg0, var10, var13[var15], var14[var15]);
+    for (unsigned char i = 0; i < 8; i++) {
+        int category = data_ov006_02160010[i];
+        short bagCapacity = GetEquipmentBagCapacity_0207c620((unsigned char*)party + 0x1d4, category);
+        short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)party + 0x1d4, category);
+        unsigned char* bagItemCounts = GetEquipmentBagCounts_0207c60c((char*)party + 0x1d4, category);
+        for (short j = 0; j < bagCapacity; j++)
+            func_ov006_02158fd8(menu, i, bagItemIds[j], bagItemCounts[j]);
     }
-    SetKrakPotRecipeList_ov006_0215373c(arg0->unknown_74_, arg0->unknown_14c_);
-    func_ov006_021537c8(arg0->unknown_74_, arg0->unknown_48_, arg0->unknown_4c_, arg0->pEntryCounts_50_);
+    SetKrakPotRecipeList_ov006_0215373c(menu->unknown_74_, menu->unknown_14c_);
+    func_ov006_021537c8(menu->unknown_74_, menu->unknown_48_, menu->unknown_4c_, menu->pEntryCounts_50_);
 }

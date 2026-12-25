@@ -9,7 +9,7 @@ struct NPCManager_0203dce4_2 { char unknown_0_[0xc]; struct NPC_0203dce4* npcs_c
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce4_2* npcManager, int index);
 extern "C" int GetNPCData_02040528(int* npc);
-extern "C" void* func_0203d004(void*);
+extern "C" void* GetNPCSpriteCache_0203d004(void*);
 extern const char gNPCSpriteFileNameFormat_ov001_021657d4[];
 
 struct NPCSpriteCache_0204027c_2;
@@ -43,7 +43,7 @@ extern "C" ARM int RunRemoveNPCScriptCommand_ov001_0215f740(void* args) {
     }
     if (*(int*)((char*)npc + 0x14) != 0) {
         int npcData = GetNPCData_02040528(&npc->flags_0_);
-        struct NPCSpriteCache_0204027c_2* spriteCache = (struct NPCSpriteCache_0204027c_2*)func_0203d004(npcManager);
+        struct NPCSpriteCache_0204027c_2* spriteCache = (struct NPCSpriteCache_0204027c_2*)GetNPCSpriteCache_0203d004(npcManager);
         char spriteFileName[0x10];
 #if defined(jpn)
         sprintf(spriteFileName, gNPCSpriteFileNameFormat_ov001_021657d4, npcData + 16);

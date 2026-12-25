@@ -3,7 +3,7 @@
 struct Struct_020026b4 {
     unsigned char unknown_0_;
     char unknown_1_;
-    short unknown_2_;
+    short exponent_2_;
     struct {
         unsigned char unknown_0_;
         unsigned char unknown_1_[32];
@@ -25,39 +25,39 @@ static inline int inline_0200a180(double arg0) {
     return CountSetBits64_0200a9cc((var0 & -var0) - 1);
 }
 
-// USA: func_0200a180
-extern "C" ARM void func_0200a180(Struct_020026b4* arg0, double arg1) {
-    char var0 = (char)(func_0200aa60(arg1) != 0);
+// USA: ConvertDoubleToDecimal_0200a180
+extern "C" ARM void ConvertDoubleToDecimal_0200a180(Struct_020026b4* decimal, double value) {
+    char isNegative = (char)(func_0200aa60(value) != 0);
 
-    if (arg1 == 0) {
-        arg0->unknown_0_ = var0;
-        arg0->unknown_2_ = 0;
-        arg0->unknown_4_.unknown_0_ = 1;
-        arg0->unknown_4_.unknown_1_[0] = 0;
+    if (value == 0) {
+        decimal->unknown_0_ = isNegative;
+        decimal->exponent_2_ = 0;
+        decimal->unknown_4_.unknown_0_ = 1;
+        decimal->unknown_4_.unknown_1_[0] = 0;
         return;
     }
 
-    if (!(func_0200aa74(arg1) > 2)) {
-        arg0->unknown_0_ = var0;
-        arg0->unknown_2_ = 0;
-        arg0->unknown_4_.unknown_0_ = 1;
-        arg0->unknown_4_.unknown_1_[0] = func_0200aa74(arg1) == 1 ? 'N' : 'I';
+    if (!(func_0200aa74(value) > 2)) {
+        decimal->unknown_0_ = isNegative;
+        decimal->exponent_2_ = 0;
+        decimal->unknown_4_.unknown_0_ = 1;
+        decimal->unknown_4_.unknown_1_[0] = func_0200aa74(value) == 1 ? 'N' : 'I';
         return;
     }
 
-    if (var0 != 0) {
-        arg1 = -arg1;
+    if (isNegative != 0) {
+        value = -value;
     }
 
     {
-        int var1;
-        double var2 = func_0200911c(arg1, &var1);
-        int var3 = 53 - inline_0200a180(var2);
-        Struct_020026b4 var4, var5;
+        int binaryExponent;
+        double fraction = func_0200911c(value, &binaryExponent);
+        int fractionBits = 53 - inline_0200a180(fraction);
+        Struct_020026b4 fractionDecimal, powerOfTwoDecimal;
 
-        func_02009998(&var5, var1 - var3);
-        func_020096ac(&var4, (unsigned long long)func_020091d8(var2, var3));
-        func_02009778(arg0, &var4, &var5);
-        arg0->unknown_0_ = var0;
+        func_02009998(&powerOfTwoDecimal, binaryExponent - fractionBits);
+        func_020096ac(&fractionDecimal, (unsigned long long)func_020091d8(fraction, fractionBits));
+        func_02009778(decimal, &fractionDecimal, &powerOfTwoDecimal);
+        decimal->unknown_0_ = isNegative;
     }
 }

@@ -25,9 +25,9 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
 struct Struct_0200ffc0;
-extern "C" unsigned char* func_0200ffc0(Struct_0200ffc0*);
+extern "C" unsigned char* GetShip_0200ffc0(Struct_0200ffc0*);
 struct Struct_0200ffd0;
-extern "C" unsigned char* func_0200ffd0(Struct_0200ffd0*);
+extern "C" unsigned char* GetStarflight_0200ffd0(Struct_0200ffd0*);
 
 extern int gSoundEffectManager_02108760;
 
@@ -93,12 +93,12 @@ extern "C" ARM void func_02059cfc(unsigned char* arg0, int arg1, int arg2) {
 
         int var6 = 0;
         if (var0->unknown_cc_.unknown_0_4_) {
-            unsigned char* var7 = func_0200ffc0((Struct_0200ffc0*)var1);
+            unsigned char* var7 = GetShip_0200ffc0((Struct_0200ffc0*)var1);
             if (var7 != 0) {
                 var6 = *(int*)(var7 + 0x130);
             }
         } else if (var0->unknown_cc_.unknown_0_5_) {
-            unsigned char* var8 = func_0200ffd0((Struct_0200ffd0*)var1);
+            unsigned char* var8 = GetStarflight_0200ffd0((Struct_0200ffd0*)var1);
             if (var8 != 0) {
                 var6 = *(int*)(var8 + 0x130);
             }

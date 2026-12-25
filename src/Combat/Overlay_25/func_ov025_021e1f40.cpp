@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
-extern "C" int func_02048bd0(unsigned char*);
+extern "C" int IsCombatantImmobile_02048bd0(unsigned char*);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
 extern "C" int func_02048c68(unsigned char*);
 
@@ -19,7 +19,7 @@ extern "C" ARM int func_ov025_021e1f40(GameObject* arg0, int arg1) {
     if (arg1 == arg0->obj3D_.unknown_4_) {
         return 0;
     }
-    if (func_02048bd0((unsigned char*)arg0)) {
+    if (IsCombatantImmobile_02048bd0((unsigned char*)arg0)) {
         return 0;
     }
     if (GetCombatantCell_020493a4((unsigned char*)arg0) == 0xff) {

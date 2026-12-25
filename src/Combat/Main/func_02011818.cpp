@@ -13,9 +13,9 @@ struct Struct_02011818 {
     signed char clearedBy_13_;
     char unknown_14_[0xc];
     unsigned int location_20_;
-    unsigned char unknown_24_;
+    unsigned char treasureDiscoveryFlags_24_;
     char unknown_25_;
-    unsigned short unknown_26_;
+    unsigned short legacyMinTurns_26_;
 };
 
 #if defined(jpn)
@@ -24,31 +24,31 @@ enum { Enum_02011818_0 = 0x280, Enum_02011818_0_2 = 0x240 };
 enum { Enum_02011818_0 = 0, Enum_02011818_0_2 = 0 };
 #endif
 
-// USA: func_02011818
-extern "C" ARM void func_02011818(void* arg0, struct Struct_02011818* arg1) {
-    unsigned char* var0 = (unsigned char*)arg0;
-    var0[0x646c - Enum_02011818_0] = 1;
-    var0[0x646d - Enum_02011818_0] = arg1->unknown_6_;
-    var0[0x6470 - Enum_02011818_0] = arg1->mapType_0_;
-    if (arg1->mapType_0_ == 1) {
-        var0[0x6471 - Enum_02011818_0] = arg1->qualityOrLegacyBossID_1_;
-        *(unsigned short*)(var0 + (0x6472 - Enum_02011818_0)) = arg1->seedOrMinTurns_4_;
+// USA: SetTreasureMapRequest_02011818
+extern "C" ARM void SetTreasureMapRequest_02011818(void* gameState, struct Struct_02011818* mapRequest) {
+    unsigned char* gameStateBytes = (unsigned char*)gameState;
+    gameStateBytes[0x646c - Enum_02011818_0] = 1;
+    gameStateBytes[0x646d - Enum_02011818_0] = mapRequest->unknown_6_;
+    gameStateBytes[0x6470 - Enum_02011818_0] = mapRequest->mapType_0_;
+    if (mapRequest->mapType_0_ == 1) {
+        gameStateBytes[0x6471 - Enum_02011818_0] = mapRequest->qualityOrLegacyBossID_1_;
+        *(unsigned short*)(gameStateBytes + (0x6472 - Enum_02011818_0)) = mapRequest->seedOrMinTurns_4_;
     } else {
-        var0[0x6471 - Enum_02011818_0] = arg1->qualityOrLegacyBossID_1_;
-        *(unsigned short*)(var0 + (0x6472 - Enum_02011818_0)) = arg1->legacyBossLevel_2_;
-        if (arg1->unknown_26_ != 0) *(unsigned short*)(var0 + (0x647e - Enum_02011818_0)) = arg1->unknown_26_;
+        gameStateBytes[0x6471 - Enum_02011818_0] = mapRequest->qualityOrLegacyBossID_1_;
+        *(unsigned short*)(gameStateBytes + (0x6472 - Enum_02011818_0)) = mapRequest->legacyBossLevel_2_;
+        if (mapRequest->legacyMinTurns_26_ != 0) *(unsigned short*)(gameStateBytes + (0x647e - Enum_02011818_0)) = mapRequest->legacyMinTurns_26_;
     }
-    if (arg1->discoveredBy_7_ != 0) {
-        VectorizedInvertedMemcpy(&arg1->discoveredBy_7_, var0 + (0x64df - Enum_02011818_0_2), 0xa);
+    if (mapRequest->discoveredBy_7_ != 0) {
+        VectorizedInvertedMemcpy(&mapRequest->discoveredBy_7_, gameStateBytes + (0x64df - Enum_02011818_0_2), 0xa);
     } else {
-        var0[0x64df - Enum_02011818_0_2] = 0;
+        gameStateBytes[0x64df - Enum_02011818_0_2] = 0;
     }
-    if (arg1->clearedBy_13_ != 0) {
-        VectorizedInvertedMemcpy(&arg1->clearedBy_13_, var0 + (0x64e9 - Enum_02011818_0_2), 0xa);
+    if (mapRequest->clearedBy_13_ != 0) {
+        VectorizedInvertedMemcpy(&mapRequest->clearedBy_13_, gameStateBytes + (0x64e9 - Enum_02011818_0_2), 0xa);
     } else {
-        var0[0x64e9 - Enum_02011818_0_2] = 0;
+        gameStateBytes[0x64e9 - Enum_02011818_0_2] = 0;
     }
-    if (arg1->unknown_24_ != 0) var0[0x647c - Enum_02011818_0] = arg1->unknown_24_;
-    *(unsigned int*)(var0 + (0x6478 - Enum_02011818_0)) = arg1->location_20_;
-    *(int*)(var0 + (0x6474 - Enum_02011818_0)) = -1;
+    if (mapRequest->treasureDiscoveryFlags_24_ != 0) gameStateBytes[0x647c - Enum_02011818_0] = mapRequest->treasureDiscoveryFlags_24_;
+    *(unsigned int*)(gameStateBytes + (0x6478 - Enum_02011818_0)) = mapRequest->location_20_;
+    *(int*)(gameStateBytes + (0x6474 - Enum_02011818_0)) = -1;
 }

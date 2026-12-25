@@ -170,7 +170,7 @@ struct Struct_ov008_02189c70_11 {
 };
 
 struct Struct_ov008_02189c70_12 {
-    void* pNoun_0_;
+    void* pActorNoun_0_;
     char unknown_4_[0x10 - 4];
     void* pTargetNoun_10_;
 #if defined(jpn)
@@ -302,9 +302,9 @@ extern "C" unsigned char GetTreasureMapCount_02011804(GameState* gameState);
 extern "C" void GetTreasureMaps_020ac760(void* treasureMaps);
 extern "C" void SetTreasureMaps_020ac734(void* treasureMaps);
 struct Struct_02011818;
-extern "C" void func_02011818(void*, Struct_02011818*);
+extern "C" void SetTreasureMapRequest_02011818(void*, Struct_02011818*);
 extern "C" void func_02011ab8(char*);
-extern "C" void func_02011a74(char*, unsigned int, char const*);
+extern "C" void SetTreasureMapRequestName_02011a74(char*, unsigned int, char const*);
 extern "C" void func_ov017_021a9ff0(int arg0);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 struct Struct_02018300_3;
@@ -625,7 +625,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         SetNoun_020e4b34(targetNoun, nameText, nameText, 0, 0, 0, 0, battleRecordsDialog->pGuest_ebc_->gender_2e_0_, 0, 1, 0, 1);
         InitPartyMemberNoun_020e4bf4(leaderNoun, GetOwnPartyLeaderObjectIndex_020100b0(gameState));
         messageWindow->pTargetNoun_10_ = targetNoun;
-        messageWindow->pNoun_0_ = leaderNoun;
+        messageWindow->pActorNoun_0_ = leaderNoun;
 #endif
         if (GetTreasureMapCount_02011804(gameState) >= 0x63) {
 #if defined(jpn)
@@ -654,7 +654,7 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             StartMessage_0204500c(messageWindow, var54, 0);
 #else
             InitPartyMemberNoun_020e4bf4(leaderNoun, GetOwnPartyLeaderObjectIndex_020100b0(gameState));
-            messageWindow->pNoun_0_ = leaderNoun;
+            messageWindow->pActorNoun_0_ = leaderNoun;
             messageWindow->defaultCursorIndex_2c8_ = 1;
 #if defined(jpn)
             StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xcb), 0);
@@ -711,28 +711,28 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         mapRequest.treasureDiscoveryFlags_24_ = mapMetadata.treasureDiscoveryFlags_16_;
         if (mapRequest.mapType_0_ == 2) mapRequest.legacyMinTurns_26_ = mapMetadata.seedOrMinTurns_1a_;
         mapRequest.location_20_ = mapMetadata.location_15_;
-        func_02011818(gameState, (Struct_02011818*)&mapRequest);
+        SetTreasureMapRequest_02011818(gameState, (Struct_02011818*)&mapRequest);
 #if defined(jpn)
         if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 1) {
             Struct_ov008_02189c70_19* var61 = &pendingMapDetails.unknown_4c_.unknown_0_;
             func_02011ab8((char*)gameState);
-            func_02011a74((char*)gameState, 0, var61->unknown_3b_);
-            func_02011a74((char*)gameState, 1, var61->unknown_5b_);
-            func_02011a74((char*)gameState, 2, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xc8));
-            func_02011a74((char*)gameState, 3, var61->unknown_9b_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, var61->unknown_3b_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 1, var61->unknown_5b_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 2, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xc8));
+            SetTreasureMapRequestName_02011a74((char*)gameState, 3, var61->unknown_9b_);
         } else if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 2) {
             Struct_ov008_02189c70* var62 = &pendingMapDetails.unknown_4c_.unknown1_0_;
             func_02011ab8((char*)gameState);
-            func_02011a74((char*)gameState, 0, var62->unknown_90_);
-            func_02011a74((char*)gameState, 1, var62->unknown_b0_);
-            func_02011a74((char*)gameState, 3, var62->unknown_d0_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, var62->unknown_90_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 1, var62->unknown_b0_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 3, var62->unknown_d0_);
         }
 #else
         if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 1) {
             func_02011ab8((char*)gameState);
-            func_02011a74((char*)gameState, 0, pendingMapDetails.regularTopScreenName_af_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, pendingMapDetails.regularTopScreenName_af_);
         } else if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 2) {
-            func_02011a74((char*)gameState, 0, pendingMapDetails.legacyTopScreenName_144_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, pendingMapDetails.legacyTopScreenName_144_);
         }
 #endif
         *(unsigned int*)((char*)gameState + LOW_REGION(0x61f4,0x6474)) = battleRecordsDialog->pGuest_ebc_->packedGuestNumber_10_ >> 2;

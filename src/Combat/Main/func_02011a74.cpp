@@ -1,18 +1,18 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_02011a74
-extern "C" ARM void func_02011a74(char* arg0, unsigned int arg1, const char* arg2) {
-    if (arg2 == NULL) return;
+// USA: SetTreasureMapRequestName_02011a74
+extern "C" ARM void SetTreasureMapRequestName_02011a74(char* gameState, unsigned int partIndex, const char* mapName) {
+    if (mapName == NULL) return;
 #if defined(jpn)
-    char* var0 = arg0 + 0x621e;
+    char* nameBuffer = gameState + 0x621e;
 #else
-    char* var0 = arg0 + 0x649e;
+    char* nameBuffer = gameState + 0x649e;
 #endif
-    if (var0 == NULL) return;
-    if (arg1 > 3) return;
+    if (nameBuffer == NULL) return;
+    if (partIndex > 3) return;
 #if defined(jpn)
-    var0 += arg1 * 32;
+    nameBuffer += partIndex * 32;
 #endif
-    strcpy(var0, arg2);
+    strcpy(nameBuffer, mapName);
 }

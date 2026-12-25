@@ -8,7 +8,7 @@
 extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void SetVocation_02083ca0(unsigned char* memberData, int vocation);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_020897b4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
+extern "C" void SetVocationLevel_020897b4(int memberIndex, int level, int vocation, int isSentToOtherConsoles, int isFullRestore, int levelFileData, int levelFileSize, int spellTableFileData, int spellTableFileSize);
 extern "C" void func_020e3b8c(char* arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, unsigned char arg7);
 
 struct Struct_ov017_021cc830 {
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov017_021cc830(void* arg0, struct Struct_ov017_021cc830
     if (arg1->unknown_5_7_) {
         if (arg1->unknown_d_ != 0) {
             unsigned short var3 = *(unsigned short*)(var1 + 0x564);
-            func_020897b4(arg1->unknown_4_0_, arg1->unknown_4_3_, var2, 0, arg1->unknown_e_, 0, 0, 0, 0);
+            SetVocationLevel_020897b4(arg1->unknown_4_0_, arg1->unknown_4_3_, var2, 0, arg1->unknown_e_, 0, 0, 0, 0);
             if (GetProtagonistObjectIndex_020100a8(arg2) == arg1->unknown_4_0_) {
                 *(unsigned short*)(var1 + 0x564) = var3;
             }

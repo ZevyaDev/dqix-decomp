@@ -67,7 +67,7 @@ extern "C" void SetMenuLayoutWindowTextColor_02080cec(void* menuLayout, int wind
 extern "C" void CenterMenuLayoutText_0208108c(void* menuLayout, int textId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 extern "C" void ResetKeyRepeat_0208203c(struct KeyRepeat_02081f20_2* keyRepeat);
-extern "C" void func_020939dc(void* arg0);
+extern "C" void StartNoticeQueue_020939dc(void* noticeQueue);
 extern "C" void StopLocalWireless_0202b0f4(int* wireless);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int saveOptions, int isQuickSave);
@@ -220,7 +220,7 @@ extern "C" ARM void UpdateVisitWorld_ov003_02164400(unsigned char* menu) {
             StartLocalWirelessHostSearch_ov017_021c36a0();
             *(short*)(menu + HI(0x476)) = 0;
             *(short*)(menu + HI(0x478)) = 0;
-            func_020939dc((unsigned char*)noticeQueue);
+            StartNoticeQueue_020939dc((unsigned char*)noticeQueue);
             ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x20);
         }
         return;

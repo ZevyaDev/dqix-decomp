@@ -26,9 +26,9 @@ extern "C" void* GetFollowCamera_020100f8(char* gameState);
 struct Struct_0200ffc0
 {
     char unknown_0_[0x32c];
-    void* unknown_32c_;
+    void* pShip_32c_;
 };
-extern "C" void* func_0200ffc0(struct Struct_0200ffc0* arg0);
+extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 
 extern "C" void* GetZoneEntry_0200fd0c(GameState*);
 
@@ -129,7 +129,7 @@ extern "C" ARM void PlaceShipOnZoneEntry_020a6aac(unsigned int* gameResources, i
     void* wireless = func_0202ae18();
     func_0205ec34();
     Struct_020a6aac_2* camera = (Struct_020a6aac_2*)GetFollowCamera_020100f8((char*)gameState);
-    Struct_020a6aac_3* ship = (Struct_020a6aac_3*)func_0200ffc0((struct Struct_0200ffc0*)gameState);
+    Struct_020a6aac_3* ship = (Struct_020a6aac_3*)GetShip_0200ffc0((struct Struct_0200ffc0*)gameState);
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     Struct_020a6aac_4* zoneEntry = (Struct_020a6aac_4*)GetZoneEntry_0200fd0c(gameState);
 

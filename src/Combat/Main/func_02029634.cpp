@@ -16,7 +16,7 @@ extern "C" int func_0202a9f4(Struct_02029634_3*);
 extern "C" int func_0202aa94(Struct_02029634_3*);
 extern "C" Struct_02029634_2* GetTextMenuEntry_0202a9ac(Struct_02029634*, int);
 extern "C" void func_0202a91c(Struct_02029634_3*);
-extern "C" void func_0202a8cc(char*, int);
+extern "C" void OpenTextMenu_0202a8cc(char*, int);
 
 // USA: func_02029634
 extern "C" ARM void func_02029634(Struct_02029634_3* arg0, int arg1) {
@@ -91,7 +91,7 @@ extern "C" ARM void func_02029634(Struct_02029634_3* arg0, int arg1) {
             return;
         }
         if (var0->unknown_0_ != 1 || var0->unknown_38_ != 0) return;
-        func_0202a8cc(reinterpret_cast<char*>(var0), 1);
+        OpenTextMenu_0202a8cc(reinterpret_cast<char*>(var0), 1);
         arg0->unknown_6c_ = 4;
         return;
     }

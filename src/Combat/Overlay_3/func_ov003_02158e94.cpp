@@ -6,7 +6,6 @@
 #define data_ov027_021dd8e0 data_ov027_021de1a0
 #define func_ov014_0218854c func_ov014_0218942c
 #define func_ov014_021885bc func_ov014_0218948c
-#define func_ov015_0219050c func_ov015_021910b0
 #else
 #define R(j,u) (u)
 #endif
@@ -34,7 +33,7 @@ extern "C" void UpdateChurchMenuLoad_ov003_021594c4(void* church);
 extern "C" void UpdateChurchGreeting_ov003_02159b20(void* church);
 extern "C" void UpdateChurchServiceSelection_ov003_02159c04(void* church);
 extern "C" void UpdateChurchConfession_ov003_02159d0c(void* church, int tickCount);
-extern "C" void func_ov003_0215a5b4(void* arg0);
+extern "C" void UpdateChurchDivination_ov003_0215a5b4(void* church);
 extern "C" void UpdateChurchMemberService_ov003_0215a740(void* church, int unused, int firstStringIndex);
 extern "C" void func_ov003_0215af00(void* arg0);
 extern "C" void UpdateChurchPowerOffMessage_ov003_0215b1dc(void* church, int tickCount);
@@ -98,7 +97,7 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
         UpdateChurchConfession_ov003_02159d0c(church, tickCount);
         break;
     case 4:
-        func_ov003_0215a5b4(church);
+        UpdateChurchDivination_ov003_0215a5b4(church);
         break;
     case 5:
         UpdateChurchMemberService_ov003_0215a740(church, tickCount, 0x406);

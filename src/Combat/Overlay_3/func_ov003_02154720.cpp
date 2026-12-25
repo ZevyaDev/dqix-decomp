@@ -14,7 +14,7 @@ enum { Enum_ov003_02154720_76=0x4c };
 struct Struct_02000c9c_81 { unsigned int unknown_0_; unsigned short unknown_4_,unknown_6_,unknown_8_,unknown_a_; unsigned char unknown_c_,unknown_d_,unknown_e_[2]; };
 struct Struct_ov003_02154720 { char unknown_0_[0xf78]; unsigned char memberObjectIndices_f78_[4],memberCount_f7c_; };
 struct Struct_ov003_02154720_2 {
- void* pAllocators_0_;void* pVocationDisplay_4_;void* pCursorTextId_8_;void* pCharacterData_c_;void* pBGLayers_10_;void* pWindows_14_;void* pMenuLayout_18_;void* unknown_1c_;void* pVocations_20_;void* pMetatiles_24_;void* pCursorAnimationList_28_;
+ void* pAllocators_0_;void* pVocationDisplay_4_;void* pCursorTextId_8_;void* pCharacterData_c_;void* pBGLayers_10_;void* pWindows_14_;void* pMenuLayout_18_;void* unknown_1c_;void* pVocations_20_;void* pMetatiles_24_;void* pSpriteList_28_;
  char spriteSet_2c_[0x54];char keyRepeat_80_[0xc];char repeatedKey_8c_[4];char levelEntries_90_[0x54];char messages_e4_[0x18];char vocationTexts_fc_[0x18];char layout_114_[Enum_ov003_02154720_76];
  char bgControlSave_160_[0x10];unsigned char isMainSaved_170_,isSubSaved_171_;char unknown_172_[2];unsigned int savedMainScreenLayers_174_;
  char itemTable_178_[0x18];Struct_02000c9c_81 lastMemberStats_190_[4];int taskID_1d0_,elapsedTicks_1d4_,cursorMoveFlags_1d8_;unsigned int numTicks_1dc_;
@@ -48,7 +48,7 @@ extern "C" ARM void InitAbbeyMenu_ov003_02154720(void* abbeyAddress,unsigned cha
  *(volatile unsigned int*)0x04000000=(*(volatile unsigned int*)0x04000000&~0x1f00)|0x100;
  gameState=GameState::GetInstance();
  party=(Struct_ov003_02154720*)GetParty_02010828(gameState);
- abbey->pAllocators_0_=0;abbey->pVocationDisplay_4_=0;abbey->pCharacterData_c_=0;abbey->pCursorTextId_8_=0;abbey->pBGLayers_10_=0;abbey->pWindows_14_=0;abbey->pMenuLayout_18_=0;abbey->pVocations_20_=0;abbey->pMetatiles_24_=0;abbey->pCursorAnimationList_28_=0;
+ abbey->pAllocators_0_=0;abbey->pVocationDisplay_4_=0;abbey->pCharacterData_c_=0;abbey->pCursorTextId_8_=0;abbey->pBGLayers_10_=0;abbey->pWindows_14_=0;abbey->pMenuLayout_18_=0;abbey->pVocations_20_=0;abbey->pMetatiles_24_=0;abbey->pSpriteList_28_=0;
  ((OBJSpriteSet*)((char*)abbey->spriteSet_2c_))->Reset();
  InitKeyRepeat_02081ee4((KeyRepeat_02081ee4*)abbey->keyRepeat_80_, (RepeatedKey_02081ee4_2*)abbey->repeatedKey_8c_);
  ClearLevelEntries_0208247c(abbey->levelEntries_90_);

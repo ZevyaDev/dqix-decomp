@@ -13,7 +13,7 @@ struct Struct_ov000_02163c80 { char unknown_0_[Enum_ov000_02163c80_672]; unsigne
 struct Struct_0201bdac_4;
 struct Struct_02010088;
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
-extern "C" int func_02086b98(struct Struct_0201bdac_4* arg0);
+extern "C" int IsPartyDead_02086b98(struct Struct_0201bdac_4* party);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 
 // USA: IsMapBossKeptAfterDefeat_ov000_02163c80
@@ -29,7 +29,7 @@ extern "C" ARM int IsMapBossKeptAfterDefeat_ov000_02163c80(struct Struct_ov000_0
         if (IsPartyMemberInBattle_020a35e0(battleScene->pBattleSetup_2a0_, i & 0xff)) continue;
         if (!(**(int**)((char*)partyMember + 0x130) & 1)) isOutsidePartyDead = 0;
     }
-    int isPartyDead = func_02086b98(party) != 0;
+    int isPartyDead = IsPartyDead_02086b98(party) != 0;
     if (isBattleMembersOnly) {
         isPartyDead = 1;
         for (j = 0; j < 4; j++) {

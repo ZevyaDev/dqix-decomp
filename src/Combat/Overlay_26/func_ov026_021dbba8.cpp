@@ -14,7 +14,7 @@ struct Struct_02010604;
 
 struct Struct_020a212c_2 {
     char unknown_0_[0x4];
-    Vector3i unknown_4_;
+    Vector3i eye_4_;
     Vector3i target_10_;
     char unknown_1c_[0x54];
     Vector3i orbit_70_;
@@ -55,38 +55,38 @@ Struct_020a212c_2* GetBattleCamera_ov000_02160f14(BattleScene_ov000_02160da0*);
 void ResetBattleCamera_ov000_0216d370(Struct_020a212c_2*, int, int, int);
 }
 
-// USA: func_ov026_021dbba8
-extern "C" ARM void func_ov026_021dbba8(BattleScene_ov000_02160da0* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
+// USA: EndCoOpDeGraceIntro_ov026_021dbba8
+extern "C" ARM void EndCoOpDeGraceIntro_ov026_021dbba8(BattleScene_ov000_02160da0* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
 
     RemoveEffectResource_02057f00(GetEffectManager_02057924(), 0x12);
     RemoveEffectResource_02057f00(GetEffectManager_02057924(), 0x1d);
     RemoveEffectResource_02057f00(GetEffectManager_02057924(), 0x1e);
 
-    for (int var2 = 0; var2 < 4; var2++) {
-        if (IsPartyMemberInBattle_020a35e0((unsigned char*)arg0->unknown_2a0_, var2)) {
-            GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var0, var2);
-            if (var3 != NULL) {
-                var3->obj3D_.RemoveAnimationPackageByID(3);
-                SetMotion_02033b88((Struct_02010604*)var3, 0);
+    for (int i = 0; i < 4; i++) {
+        if (IsPartyMemberInBattle_020a35e0((unsigned char*)battleScene->unknown_2a0_, i)) {
+            GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+            if (partyMemberBase != NULL) {
+                partyMemberBase->obj3D_.RemoveAnimationPackageByID(3);
+                SetMotion_02033b88((Struct_02010604*)partyMemberBase, 0);
             }
         }
     }
 
-    Struct_020a212c_2* var4 = (Struct_020a212c_2*)func_020100bc(var0);
-    Struct_020a212c_2* var5 = GetBattleCamera_ov000_02160f14(arg0);
-    Vector3i var6 = var4->orbit_70_;
-    ResetBattleCamera_ov000_0216d370(var5, 1, 1, 1);
-    var5->target_10_ = var4->target_10_;
-    SetCameraOrbitFromArray_0202e694(var5, &var6.x);
-    var5->unknown_4_ = var4->unknown_4_;
-    SetCamera_020100c4(var0, (int)GetBattleCamera_ov000_02160f14(arg0));
-    ClearGameObjectByIndex_0200fd48(var0, 0xcf);
+    Struct_020a212c_2* camera = (Struct_020a212c_2*)func_020100bc(gameState);
+    Struct_020a212c_2* battleCamera = GetBattleCamera_ov000_02160f14(battleScene);
+    Vector3i orbit = camera->orbit_70_;
+    ResetBattleCamera_ov000_0216d370(battleCamera, 1, 1, 1);
+    battleCamera->target_10_ = camera->target_10_;
+    SetCameraOrbitFromArray_0202e694(battleCamera, &orbit.x);
+    battleCamera->eye_4_ = camera->eye_4_;
+    SetCamera_020100c4(gameState, (int)GetBattleCamera_ov000_02160f14(battleScene));
+    ClearGameObjectByIndex_0200fd48(gameState, 0xcf);
 
-    var1->RemoveTask(arg0->loadTaskId_7714_);
-    var1->RemoveTask(arg0->loadTaskId_771e_);
-    var1->RemoveTask(arg0->loadTaskId_7720_);
-    arg0->loadTaskId_7714_ = arg0->loadTaskId_771e_ = arg0->loadTaskId_7720_ = -1;
-    arg0->unknown_774c_.Reset();
+    backgroundLoader->RemoveTask(battleScene->loadTaskId_7714_);
+    backgroundLoader->RemoveTask(battleScene->loadTaskId_771e_);
+    backgroundLoader->RemoveTask(battleScene->loadTaskId_7720_);
+    battleScene->loadTaskId_7714_ = battleScene->loadTaskId_771e_ = battleScene->loadTaskId_7720_ = -1;
+    battleScene->unknown_774c_.Reset();
 }

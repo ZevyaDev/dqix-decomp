@@ -8,7 +8,7 @@ struct Struct_02010088;extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*,int);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
-struct Struct_ov000_021537b8_4 {char unknown_0_[8];unsigned int unknown_8_0_:8,unknown_9_0_:2,unknown_9_2_:22;char unknown_c_[8];unsigned int unknown_14_0_:28,targetScope_17_4_:4;unsigned int unknown_18_0_:5,effectType_18_5_:7,unknown_19_4_:20;unsigned int unknown_1c_0_:14,pickMode_1d_6_:5,unknown_1e_3_:13;};
+struct Struct_ov000_021537b8_4 {char unknown_0_[8];unsigned int mpCost_8_0_:8,unknown_9_0_:2,unknown_9_2_:22;char unknown_c_[8];unsigned int unknown_14_0_:28,targetScope_17_4_:4;unsigned int unknown_18_0_:5,effectType_18_5_:7,unknown_19_4_:20;unsigned int unknown_1c_0_:14,pickMode_1d_6_:5,unknown_1e_3_:13;};
 extern "C" Struct_ov000_021537b8_4* FindActionData_02079e2c(char*,int);extern "C" int GetEnemyActionChoiceTiming_ov000_02159d94(void*, int);
 struct Random;extern "C" int func_ov000_0215fbe0(Random*,int);int NextRandomMax(Random*,int);
 struct Entry { char unknown_0_[0x20]; short unknown_20_; };
