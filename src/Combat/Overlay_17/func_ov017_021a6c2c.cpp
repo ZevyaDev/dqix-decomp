@@ -42,7 +42,7 @@ struct Struct_ov017_021a6c2c_6 {
     unsigned short zoneId_0_; unsigned char isZoneChangePending_2_, unknown_3_, unknown_4_, isDefaultPlacementSkipped_5_, unknown_6_, hasPosition_7_;
     unsigned char unknown_8_, unknown_9_, unknown_a_; signed char unknown_b_; unsigned char hasEntrySound_c_, unknown_d_[3];
     int positionX_10_, positionY_14_, positionZ_18_; short unknown_1c_, lastScriptedBattleId_1e_; int unknown_20_[4];
-    char unknown_30_[0x3c]; short unknown_6c_; short unknown_6e_;
+    char unknown_30_[0x3c]; short ladderFeatureId_6c_; short unknown_6e_;
 };
 struct Struct_ov017_021a6c2c {
     unsigned char animName_0_; char unknown_1_[15]; unsigned char animationFlags_10_;
@@ -185,7 +185,7 @@ extern "C" ARM void UpdateStarflightBoardingTask_ov017_021a6c2c(Struct_ov017_021
         zoneEntry->unknown_b_ = -1;
         zoneEntry->unknown_20_[0] = -1; zoneEntry->unknown_20_[1] = -1;
         zoneEntry->unknown_20_[2] = -1; zoneEntry->unknown_20_[3] = -1;
-        zoneEntry->lastScriptedBattleId_1e_ = -1; zoneEntry->hasEntrySound_c_ = 0; zoneEntry->unknown_6c_ = -1;
+        zoneEntry->lastScriptedBattleId_1e_ = -1; zoneEntry->hasEntrySound_c_ = 0; zoneEntry->ladderFeatureId_6c_ = -1;
         zoneEntry->isZoneChangePending_2_ = 1; zoneEntry->hasPosition_7_ = 1; zoneEntry->isDefaultPlacementSkipped_5_ = 1;
         if (task->isSkyDestination_10_) zoneEntry->zoneId_0_ = 0x2774;
         else {

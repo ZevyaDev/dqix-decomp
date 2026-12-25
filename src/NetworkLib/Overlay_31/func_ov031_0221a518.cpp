@@ -19,11 +19,11 @@ struct Struct_ov031_0221a518 {
 struct Struct_ov031_0221a518_2 {
     const char* pURL_0_;
     int unknown_4_;
-    unsigned int unknown_8_;
+    unsigned int responseBufferSize_8_;
     void* pAllocate_c_;
     void* pFree_10_;
     int unknown_14_;
-    int unknown_18_;
+    int timeout_18_;
 };
 extern Struct_ov031_0221a518* data_ov031_0224e69c;
 extern const char* data_ov031_02249b54;
@@ -51,12 +51,12 @@ extern "C" ARM int func_ov031_0221a518(const void* arg0, void* arg1) {
     Struct_ov031_0221a518* var1 = data_ov031_0224e69c;
     var0.pURL_0_ = data_ov031_02249b54;
     var0.unknown_4_ = 0;
-    var0.unknown_8_ = 0x1000;
+    var0.responseBufferSize_8_ = 0x1000;
     var0.pAllocate_c_ = var1->unknown_0_;
     var0.pFree_10_ = var1->unknown_4_;
     if (strcmp(var0.pURL_0_, gAccountServerURL_ov031_0224a264) != 0) var0.unknown_14_ = 1;
     else var0.unknown_14_ = 0;
-    var0.unknown_18_ = 20000;
+    var0.timeout_18_ = 20000;
     if (func_ov031_02217c00(var1->unknown_8_, &var0)) {
         SetNetworkError_ov031_02211b08(9, -24100);
         return 0;

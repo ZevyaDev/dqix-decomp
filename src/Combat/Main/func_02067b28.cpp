@@ -5,17 +5,17 @@
 struct MessageWindow_02045c00_2;
 struct Struct_02067b28 {
     char unknown_0_[0x18];
-    unsigned short* unknown_4c_;
-    unsigned short* unknown_50_;
-    void* unknown_54_;
+    unsigned short* pGlyphCodes_4c_;
+    unsigned short* pGlyphText_50_;
+    void* pPageStart_54_;
     void* unknown_58_;
     char unknown_5c_[0x10];
-    unsigned int unknown_6c_;
-    unsigned int unknown_70_;
+    unsigned int glyphCodeCount_6c_;
+    unsigned int textCodeCount_70_;
     char unknown_74_[0x7c4];
     short unknown_934_, unknown_936_;
     char unknown_938_[0x7c];
-    unsigned int unknown_9b4_;
+    unsigned int usedGlyphSlotCount_9b4_;
     char unknown_9b8_[0xe00];
     unsigned char unknown_17b8_[0x80];
     char unknown_1838_[0x4a];
@@ -38,26 +38,26 @@ extern "C" int func_02046530(void*, unsigned short*, int, int);
 extern const char data_020f07ce[];
 
 extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
-    if (!arg0->unknown_54_ | !arg0->unknown_58_) return;
-    if (arg0->unknown_70_ <= arg0->unknown_6c_) return;
+    if (!arg0->pPageStart_54_ | !arg0->unknown_58_) return;
+    if (arg0->textCodeCount_70_ <= arg0->glyphCodeCount_6c_) return;
     char var0[3] = {0};
-    while (arg0->unknown_6c_ < arg0->unknown_70_) {
+    while (arg0->glyphCodeCount_6c_ < arg0->textCodeCount_70_) {
         unsigned short var1;
         unsigned short* var2;
         unsigned short* var3;
         int var4;
-        var2 = arg0->unknown_50_ + arg0->unknown_6c_;
+        var2 = arg0->pGlyphText_50_ + arg0->glyphCodeCount_6c_;
         var1 = *var2;
         var4 = arg0->unknown_19dc_;
-        var3 = arg0->unknown_4c_ + arg0->unknown_6c_;
+        var3 = arg0->pGlyphCodes_4c_ + arg0->glyphCodeCount_6c_;
         if (func_02069430(arg0, var1)) {
             if (var1 == 0xff37) arg0->unknown_17f2_ = 1;
             else if (var1 == 0xff38) arg0->unknown_17f2_ = 0;
             *var3 = var1;
-            ++arg0->unknown_6c_;
+            ++arg0->glyphCodeCount_6c_;
             int var5 = func_02069444(arg0, var1);
             memcpy(var3 + 1, var2 + 1, var5 * 2);
-            arg0->unknown_6c_ += var5;
+            arg0->glyphCodeCount_6c_ += var5;
             continue;
         }
         memcpy(var0, var2, 2);
@@ -85,8 +85,8 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
                 unsigned short var9 = func_02046530(arg0, (unsigned short*)var0, var7, var4);
                 if (!arg0->unknown_19c2_) arg0->unknown_1882_[arg0->unknown_1942_] = var9;
                 *var3 = var9;
-                ++arg0->unknown_6c_;
-                arg0->unknown_9b4_ = (arg0->unknown_9b4_ + 1) & 0x7f;
+                ++arg0->glyphCodeCount_6c_;
+                arg0->usedGlyphSlotCount_9b4_ = (arg0->usedGlyphSlotCount_9b4_ + 1) & 0x7f;
                 break;
             }
             unsigned short var10 = var8;
@@ -105,7 +105,7 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
             }
             *var3 = 0xff19;
         }
-        ++arg0->unknown_6c_;
+        ++arg0->glyphCodeCount_6c_;
     }
     if (!arg0->unknown_19c2_) {
         ++arg0->unknown_1942_;
@@ -123,19 +123,19 @@ struct FontGlyph_0204254c {
 struct MessageWindow_02045c00_2;
 struct Struct_02067b28 {
     char unknown_0_[0x4c];
-    unsigned short* unknown_4c_;
-    char* unknown_50_;
-    void* unknown_54_;
+    unsigned short* pGlyphCodes_4c_;
+    char* pGlyphText_50_;
+    void* pPageStart_54_;
     void* unknown_58_;
     char unknown_5c_[0x10];
-    unsigned int unknown_6c_;
-    unsigned int unknown_70_;
+    unsigned int glyphCodeCount_6c_;
+    unsigned int textCodeCount_70_;
     char unknown_74_[8];
     unsigned int unknown_7c_;
     char unknown_80_[0x8b4];
     short unknown_934_, unknown_936_;
     char unknown_938_[0x7c];
-    unsigned int unknown_9b4_;
+    unsigned int usedGlyphSlotCount_9b4_;
     char unknown_9b8_[0xe00];
     unsigned char unknown_17b8_[0x80];
     char unknown_1838_[0x4a];
@@ -161,21 +161,21 @@ extern char data_020f08dc[3];
 
 // USA: func_02067b28
 extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
-    if (!arg0->unknown_54_ || !arg0->unknown_58_) return;
-    if (arg0->unknown_70_ <= arg0->unknown_6c_) return;
-    while (arg0->unknown_6c_ < arg0->unknown_70_) {
-        char* var0 = arg0->unknown_50_ + arg0->unknown_7c_;
-        unsigned short* var1 = arg0->unknown_4c_ + arg0->unknown_6c_;
+    if (!arg0->pPageStart_54_ || !arg0->unknown_58_) return;
+    if (arg0->textCodeCount_70_ <= arg0->glyphCodeCount_6c_) return;
+    while (arg0->glyphCodeCount_6c_ < arg0->textCodeCount_70_) {
+        char* var0 = arg0->pGlyphText_50_ + arg0->unknown_7c_;
+        unsigned short* var1 = arg0->pGlyphCodes_4c_ + arg0->glyphCodeCount_6c_;
         unsigned short var2;
         memcpy(&var2, var0, 2);
         if (IsControlCode_02044494(arg0, &var2)) {
             *var1 = var2;
             arg0->unknown_7c_ += 2;
-            ++arg0->unknown_6c_;
+            ++arg0->glyphCodeCount_6c_;
             int var3 = GetControlCodeParamCount_02044420(arg0, &var2);
             memcpy(var1 + 1, var0 + 2, var3 * 2);
             arg0->unknown_7c_ += var3 * 2;
-            arg0->unknown_6c_ += var3;
+            arg0->glyphCodeCount_6c_ += var3;
             continue;
         }
         if (!arg0->unknown_19c2_) {
@@ -200,8 +200,8 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
                 unsigned short var7 = AddMessageGlyph_020459b8(arg0, (unsigned char)var5, var4, arg0->unknown_19dc_);
                 if (!arg0->unknown_19c2_) arg0->unknown_1882_[arg0->unknown_1942_] = var7;
                 *var1 = var7;
-                ++arg0->unknown_6c_;
-                arg0->unknown_9b4_ = (arg0->unknown_9b4_ + 1) & 0x7f;
+                ++arg0->glyphCodeCount_6c_;
+                arg0->usedGlyphSlotCount_9b4_ = (arg0->usedGlyphSlotCount_9b4_ + 1) & 0x7f;
                 break;
             }
             unsigned short var8 = var6;
@@ -222,7 +222,7 @@ extern "C" ARM void func_02067b28(Struct_02067b28* arg0) {
             *var1 = 0xff19;
             ++arg0->unknown_7c_;
         }
-        ++arg0->unknown_6c_;
+        ++arg0->glyphCodeCount_6c_;
     }
     if (!arg0->unknown_19c2_) {
         ++arg0->unknown_1942_;

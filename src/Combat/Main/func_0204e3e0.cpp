@@ -7,7 +7,7 @@ struct Struct_0204e3e0_2 {
     short width_a8_;
     short height_aa_;
     char unknown_ac_[4];
-    short unknown_b0_;
+    short textX_b0_;
     short unknown_b2_;
     char unknown_b4_[2];
     short lineHeight_b6_;
@@ -63,13 +63,13 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
     var12 = arg1;
     if (var12 == 0) return 0;
 
-    var3 = arg0->unknown_b0_;
+    var3 = arg0->textX_b0_;
     var4 = arg0->unknown_b2_;
     var7 = 0;
     var0 = 0;
     var8 = 0;
     var10 = arg0->lineHeight_b6_;
-    var1 = arg0->unknown_b0_;
+    var1 = arg0->textX_b0_;
     var2 = arg0->unknown_b2_;
     var5 = 0xff;
 
@@ -78,7 +78,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
         char var19 = var12[1];
         if ((var18 == '\\' && var19 == 'n') || (var18 == '\r' && var19 == '\n')) {
             if (var3 < var1) var3 = var1;
-            var1 = arg0->unknown_b0_;
+            var1 = arg0->textX_b0_;
             var2 += arg0->lineHeight_b6_;
             var12 += 2;
             var5 = 0xff;
@@ -86,7 +86,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
         }
         if (var18 == '\n') {
             if (var3 < var1) var3 = var1;
-            var1 = arg0->unknown_b0_;
+            var1 = arg0->textX_b0_;
             var2 += arg0->lineHeight_b6_;
             var12 += 1;
             var5 = 0xff;
@@ -130,7 +130,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
                 if (var7) {
                     if (var3 < var1) var3 = var1;
                     if (var4 < var2) var4 = var2;
-                    var1 = arg0->unknown_b0_;
+                    var1 = arg0->textX_b0_;
                     var2 = var0 + arg0->unknown_b2_;
                 }
             } else if (ParseTextTag_0204fc40(arg0, &var13, gRightAlignTag_020f02e7, var14, 1)) {

@@ -9,12 +9,12 @@ struct Struct_ov031_0224185c_7 {
 };
 
 struct Struct_ov031_0224185c_3 {
-    volatile int unknown_0_;
+    volatile int headerLength_0_;
     volatile int unknown_4_;
     int unknown_8_;
     int unknown_c_;
     char unknown_10_[0x1c - 0x10];
-    Struct_ov031_0224185c_7* unknown_1c_;
+    Struct_ov031_0224185c_7* pFirstBlock_1c_;
     signed char unknown_20_[0x400];
 };
 
@@ -38,18 +38,18 @@ struct Struct_ov031_0224185c_6 {
     int unknown_0_;
     int unknown_4_;
     int unknown_8_;
-    int unknown_c_;
+    int hostEndPosition_c_;
     int unknown_10_;
     int unknown_14_;
     int unknown_18_;
     int unknown_1c_;
-    void* unknown_20_;
-    char* unknown_24_;
+    void* pSSLConnection_20_;
+    char* pURL_24_;
     int unknown_28_;
     void* unknown_2c_;
     Struct_ov031_0224185c_3* pResponse_30_;
-    Struct_ov031_0224185c_4* unknown_34_;
-    Struct_ov031_0224185c_5* unknown_38_;
+    Struct_ov031_0224185c_4* pHeaders_34_;
+    Struct_ov031_0224185c_5* pFormFields_38_;
     void (*unknown_3c_)(int, Struct_ov031_0224185c_3*, void*);
     int unknown_40_;
     char unknown_44_[0x16];
@@ -64,7 +64,7 @@ struct Struct_ov031_0224185c {
 };
 
 struct Struct_ov031_0224185c_2 {
-    int unknown_0_;
+    int pSocket_0_;
     short unknown_4_;
     short unknown_6_;
 };
@@ -220,7 +220,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         var13 = 0;
         if (var17 >= 0) {
             var5.unknown_4_ = 9;
-            var5.unknown_0_ = var17;
+            var5.pSocket_0_ = var17;
             if (WaitForSocketEvents_ov031_0220783c(&var5, 1, 0xcc8d, 0) <= 0) {
                 var14 = 0;
             } else if (var5.unknown_6_ & 0xe0) {
@@ -240,8 +240,8 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 goto done;
             }
             if (var20->unknown_8_ != 0) {
-                var1 = var20->unknown_20_;
-                var20->unknown_20_ = 0;
+                var1 = var20->pSSLConnection_20_;
+                var20->pSSLConnection_20_ = 0;
             }
             LockHTTPRequestQueue_ov031_02240310();
             data_ov031_02290fcc->socket_10_ = var17;
@@ -254,8 +254,8 @@ extern "C" ARM void func_ov031_0224185c(void) {
             }
         } else {
             if (var20->unknown_8_ != 0) {
-                FreeSSLConnection_ov031_02241720(var20->unknown_20_);
-                var20->unknown_20_ = 0;
+                FreeSSLConnection_ov031_02241720(var20->pSSLConnection_20_);
+                var20->pSSLConnection_20_ = 0;
             }
             func_ov031_02241318();
             LockHTTPRequestQueue_ov031_02240310();
@@ -269,7 +269,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         }
         var2 = 0;
         var14 = 0;
-        var16 = GetStringLength_ov031_022415a8(var20->unknown_24_);
+        var16 = GetStringLength_ov031_022415a8(var20->pURL_24_);
         var13 = 10;
 
         switch (var20->unknown_40_) {
@@ -285,7 +285,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
         }
         if (var16 > var20->unknown_10_) {
             var24 = var16 - var20->unknown_10_;
-            if (var24 != 0) HTTP_SEND(var20->unknown_24_ + var20->unknown_10_, var24);
+            if (var24 != 0) HTTP_SEND(var20->pURL_24_ + var20->unknown_10_, var24);
         } else {
             HTTP_SEND(data_ov031_0224c7ac, 1);
         }
@@ -293,12 +293,12 @@ extern "C" ARM void func_ov031_0224185c(void) {
 
         var3 = var20->unknown_8_ != 0 ? 8 : 7;
         HTTP_SEND(gHostHeaderPrefix_ov031_0224c7bc, 6);
-        var24 = var20->unknown_c_ - var3;
-        if (var24 != 0) HTTP_SEND(var20->unknown_24_ + var3, var24);
+        var24 = var20->hostEndPosition_c_ - var3;
+        if (var24 != 0) HTTP_SEND(var20->pURL_24_ + var3, var24);
         HTTP_SEND(data_ov031_0224c7c4, 2);
 
         {
-            Struct_ov031_0224185c_4* var26 = func_ov031_0223ff38(&var20->unknown_34_);
+            Struct_ov031_0224185c_4* var26 = func_ov031_0223ff38(&var20->pHeaders_34_);
             while (var26 != 0) {
                 var24 = GetStringLength_ov031_022415a8(var26->unknown_8_);
                 if (var24 != 0) HTTP_SEND(var26->unknown_8_, var24);
@@ -307,7 +307,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 if (var24 != 0) HTTP_SEND(var26->unknown_c_, var24);
                 HTTP_SEND(data_ov031_0224c7c4, 2);
                 data_ov031_02290fc8(var26);
-                var26 = func_ov031_0223ff38(&var20->unknown_34_);
+                var26 = func_ov031_0223ff38(&var20->pHeaders_34_);
             }
         }
 
@@ -315,7 +315,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             Struct_ov031_0224185c_5* var27;
             Struct_ov031_0224185c_5* var28;
             var18 = 0;
-            var27 = var20->unknown_38_;
+            var27 = var20->pFormFields_38_;
             var11 = 0;
             var28 = var27;
             while (var28 != 0) {
@@ -334,7 +334,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     var18 += 2;
                     var18 += var27->unknown_10_;
                     var18 += 2;
-                    if (var27 == var20->unknown_38_->unknown_0_) break;
+                    if (var27 == var20->pFormFields_38_->unknown_0_) break;
                     var27 = var27->unknown_4_;
                 }
                 var18 += 0x18;
@@ -345,7 +345,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 while (var27 != 0) {
                     var18 = var18 + func_ov031_02242b5c(var27->unknown_8_) + 1;
                     var18 += func_ov031_02242b5c(var27->unknown_c_);
-                    if (var27 == var20->unknown_38_->unknown_0_) break;
+                    if (var27 == var20->pFormFields_38_->unknown_0_) break;
                     var27 = var27->unknown_4_;
                     var18++;
                 }
@@ -360,7 +360,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
 
         if (var20->unknown_40_ == 1) {
             if (var11 != 0) {
-                Struct_ov031_0224185c_5* var29 = var20->unknown_38_;
+                Struct_ov031_0224185c_5* var29 = var20->pFormFields_38_;
                 while (var29 != 0) {
                     HTTP_SEND(var20->unknown_44_, 0x14);
                     HTTP_SEND(data_ov031_0224c7c4, 2);
@@ -372,13 +372,13 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     HTTP_SEND(data_ov031_0224c7c4, 2);
                     if (var29->unknown_10_ != 0) HTTP_SEND(var29->unknown_c_, var29->unknown_10_);
                     HTTP_SEND(data_ov031_0224c7c4, 2);
-                    if (var29 == var20->unknown_38_->unknown_0_) break;
+                    if (var29 == var20->pFormFields_38_->unknown_0_) break;
                     var29 = var29->unknown_4_;
                 }
                 HTTP_SEND(var20->unknown_44_, 0x14);
                 HTTP_SEND(gMultipartEndSuffix_ov031_0224c848, 4);
             } else {
-                Struct_ov031_0224185c_5* var30 = var20->unknown_38_;
+                Struct_ov031_0224185c_5* var30 = var20->pFormFields_38_;
                 while (var30 != 0) {
                     for (var25 = 0; var30->unknown_8_[var25] != 0; var25++) {
                         var3 = func_ov031_02242bc4(var0, var30->unknown_8_[var25]);
@@ -389,7 +389,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                         var3 = func_ov031_02242bc4(var0, var30->unknown_c_[var25]);
                         if (var3 != 0) HTTP_SEND((char*)var0, var3);
                     }
-                    if (var30 == var20->unknown_38_->unknown_0_) break;
+                    if (var30 == var20->pFormFields_38_->unknown_0_) break;
                     HTTP_SEND(data_ov031_0224c854, 1);
                     var30 = var30->unknown_4_;
                 }
@@ -401,13 +401,13 @@ extern "C" ARM void func_ov031_0224185c(void) {
             if (var31 == 0) goto retry;
         }
 
-        var22->unknown_0_ = 0;
+        var22->headerLength_0_ = 0;
         var0[0] = 0;
         var0[1] = 0;
         var0[2] = 0;
         var0[3] = 0;
         {
-            Struct_ov031_0224185c_7* var32 = var22->unknown_1c_;
+            Struct_ov031_0224185c_7* var32 = var22->pFirstBlock_1c_;
             var13 = 7;
             var2 = 0;
             for (;;) {
@@ -424,7 +424,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                             var32 = var32->unknown_0_;
                         } else {
                             var32 = inline_ov031_0224185c();
-                            var22->unknown_1c_ = var32;
+                            var22->pFirstBlock_1c_ = var32;
                         }
                         if (var32 == 0) {
                             var13 = 1;
@@ -442,17 +442,17 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 var2 += var33;
                 if (var0[(var2 - 4) & 3] == '\r' && var0[(var2 - 3) & 3] == '\n' &&
                     var0[(var2 - 2) & 3] == '\r' && var0[(var2 - 1) & 3] == '\n') {
-                    var22->unknown_0_ = var2;
+                    var22->headerLength_0_ = var2;
                     break;
                 }
             }
         }
-        if (var22->unknown_0_ == 0) goto done;
+        if (var22->headerLength_0_ == 0) goto done;
 
         if (func_ov031_022406f8(var22, data_ov031_02291a04, 0, 0xe) == 0) goto done;
         if (func_ov031_02241540(data_ov031_02291a04, gHTTPVersionPrefix_ov031_0224c858, 5) != 0 || data_ov031_02291a04[8] != ' ') goto done;
         if (func_ov031_02242d3c(data_ov031_02291a0d, 3) < 0) goto done;
-        if (FindNextHTTPHeaderLine_ov031_022404e8(var22, 0xc, var22->unknown_0_, &var4) < 0) goto done;
+        if (FindNextHTTPHeaderLine_ov031_022404e8(var22, 0xc, var22->headerLength_0_, &var4) < 0) goto done;
 
         var16 = FindHTTPHeaderValue_ov031_022410d8(var22, gContentLengthHeader_ov031_0224c860, &var3);
         if (var16 == 0) {

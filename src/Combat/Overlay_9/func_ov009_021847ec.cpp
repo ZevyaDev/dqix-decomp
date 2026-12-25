@@ -22,8 +22,8 @@ struct Struct_ov009_021847ec {
     char unknown_0_[0x18];
 #endif
     char unknown_18_[0xc];
-    int unknown_24_;
-    short unknown_28_;
+    int pWordListFile_24_;
+    short wordListFileSize_28_;
 #if defined(jpn)
     unsigned short unknown_12_;
     int unknown_14_[2];
@@ -40,8 +40,8 @@ extern "C" int func_ov009_02185888(Struct_ov009_021847ec*);
 // USA: func_ov009_021847ec
 extern "C" ARM void func_ov009_021847ec(struct Struct_ov009_021847ec* arg0) {
     memset(arg0->unknown_18_, 0, 0xc);
-    arg0->unknown_24_ = 0;
-    arg0->unknown_28_ = 0;
+    arg0->pWordListFile_24_ = 0;
+    arg0->wordListFileSize_28_ = 0;
 #if defined(jpn)
     arg0->unknown_14_[0] = -1;
     arg0->unknown_14_[1] = -1;

@@ -3,16 +3,16 @@
 #include "NitroSDK/Timing.h"
 
 struct Struct_ov031_02202b78 {
-    unsigned char unknown_0_;
+    unsigned char headerLength_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short totalLength_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned char unknown_8_;
     unsigned char unknown_9_;
     unsigned short unknown_a_;
-    unsigned short unknown_c_;
-    unsigned short unknown_e_;
+    unsigned short sourceIPAddressHigh_c_;
+    unsigned short sourceIPAddressLow_e_;
     unsigned short unknown_10_;
     unsigned short unknown_12_;
 };
@@ -85,9 +85,9 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     *arg1 = 0;
     var5 = inline_ov031_02202b78(arg0->unknown_6_);
     if (!(var5 & 0x3fff)) return arg0;
-    var0 = arg0->unknown_0_;
-    unsigned short var15 = arg0->unknown_e_;
-    unsigned short var16 = arg0->unknown_c_;
+    var0 = arg0->headerLength_0_;
+    unsigned short var15 = arg0->sourceIPAddressLow_e_;
+    unsigned short var16 = arg0->sourceIPAddressHigh_c_;
     var1 = (var0 & 15) * 4;
     var8 = ((unsigned long)inline_ov031_02202b78(var16) << 16) | inline_ov031_02202b78(var15);
     var0 = arg0->unknown_4_;
@@ -99,7 +99,7 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
         if (!var3->fragmentCount_4_ && !var2) var2 = var3;
         ++var3;
     } while (var10 < 8);
-    var6 = inline_ov031_02202b78(arg0->unknown_2_) - var1;
+    var6 = inline_ov031_02202b78(arg0->totalLength_2_) - var1;
     var4 = var5 & 0x1fff;
     var7 = var6 + (var4 << 3);
     if (var10 == 8) {
@@ -144,8 +144,8 @@ extern "C" ARM Struct_ov031_02202b78* func_ov031_02202b78(Struct_ov031_02202b78*
     if (var14 < var12) return NULL;
     unsigned char* var17 = var3->pPacketBuffer_34_;
     Struct_ov031_02202b78* var18 = (Struct_ov031_02202b78*)(var17 + 14);
-    unsigned short var19 = var3->totalDataLength_a_ + ((var18->unknown_0_ & 15) * 4);
-    var18->unknown_2_ = (var19 >> 8) | (var19 << 8);
+    unsigned short var19 = var3->totalDataLength_a_ + ((var18->headerLength_0_ & 15) * 4);
+    var18->totalLength_2_ = (var19 >> 8) | (var19 << 8);
     var3->fragmentCount_4_ = 0;
     *arg1 = 1;
     return var18;

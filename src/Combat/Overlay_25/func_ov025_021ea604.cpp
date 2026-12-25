@@ -14,7 +14,7 @@ struct BattleAction_ov000_0215440c {
 };
 struct Struct_ov025_021ea604 { unsigned short unknown_0_; char unknown_2_[2]; Struct_ov025_021ea604* unknown_4_; };
 typedef unsigned long long Type_02000c9c_8;
-struct Struct_ov025_021ea604_2 { Type_02000c9c_8 unknown_0_; Struct_ov025_021ea604* unknown_8_; };
+struct Struct_ov025_021ea604_2 { Type_02000c9c_8 unknown_0_; Struct_ov025_021ea604* pFirstMessage_8_; };
 struct Struct_ov025_021ea604_3 {
     char unknown_0_[0x5c5];
     unsigned char unknown_5c5_;
@@ -60,7 +60,7 @@ extern "C" ARM void func_ov025_021ea604(Struct_ov025_021ea604_3* arg0, int arg1,
             bool var10 = var9;
             if ((var6 && var10) || (!var6 && !var10)) { var4 = 0; break; }
         }
-        for (Struct_ov025_021ea604* var11 = arg3->unknown_8_; var11; var11 = var11->unknown_4_) {
+        for (Struct_ov025_021ea604* var11 = arg3->pFirstMessage_8_; var11; var11 = var11->unknown_4_) {
             if (var11->unknown_0_ == 8) {
                 arg0->unknown_5d2_[arg0->unknown_5e4_] = GetLatestTargetCombatantIndex_ov000_0215ffa0(var2);
                 arg0->unknown_5e4_++;
@@ -90,7 +90,7 @@ extern "C" ARM void func_ov025_021ea604(Struct_ov025_021ea604_3* arg0, int arg1,
             if (var3) var17 = -2;
             func_ov025_021ea958(arg0, inline_ov025_021dfce0_2(var12) ? 1 : 0, var16, var17);
         }
-        for (Struct_ov025_021ea604* var18 = arg3->unknown_8_; var18; var18 = var18->unknown_4_) {
+        for (Struct_ov025_021ea604* var18 = arg3->pFirstMessage_8_; var18; var18 = var18->unknown_4_) {
             QueueBattleMessage_ov025_021ed380(arg0->unknown_5e8_, var18->unknown_0_, var12, 1, arg3, -1, 0);
         }
         if (arg0->unknown_5cc_ && HasActionResultFlag_ov000_0215fd90(arg3, 2)) QueueDefeatMessages_ov025_021ead5c(arg0, inline_ov025_021dfce0_2(var12) ? 1 : 0);

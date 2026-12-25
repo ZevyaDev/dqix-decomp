@@ -25,7 +25,7 @@ struct Struct_ov017_021d8438_5 {
 extern Struct_ov017_021d8438_5 gTalkScriptState_ov017_021d8438;
 
 struct Struct_ov017_021d7c54_4 {
-    signed char unknown_0_;
+    signed char questId_0_;
     signed char unknown_1_;
 };
 extern Struct_ov017_021d7c54_4 gTalkScriptMatchedQuestIds_ov017_021d7c54;
@@ -33,7 +33,7 @@ extern Struct_ov017_021d7c54_4 gTalkScriptMatchedQuestIds_ov017_021d7c54;
 // USA: func_ov017_021ba280
 extern "C" ARM int func_ov017_021ba280(Script::Parameter* arg0, int arg1) {
     if (gTalkScriptState_ov017_021d8438.pOverrideText_10_ != 0) return 1;
-    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_0_ > -1) return 1;
+    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ > -1) return 1;
     if (gTalkScriptState_ov017_021d8438.unknown_1_ != 0) return 1;
     if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ > -1) return 1;
 

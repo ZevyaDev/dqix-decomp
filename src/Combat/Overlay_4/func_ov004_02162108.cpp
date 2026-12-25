@@ -28,10 +28,10 @@ struct Struct_ov004_02162108 {
 };
 
 struct Struct_ov004_02170b90_4 {
-    struct Struct_ov004_02162108 unknown_0_[26];
+    struct Struct_ov004_02162108 skillSets_0_[26];
     unsigned char unknown_23c_;
     unsigned char unknown_23d_[2];
-    unsigned char unknown_23f_;
+    unsigned char pageCount_23f_;
 };
 
 class Struct_ov004_02162108_2 {
@@ -55,7 +55,7 @@ public:
     unsigned char unknown_4_[8];
     unsigned char unknown_c_;
     unsigned char unknown_d_[0x13];
-    void* unknown_20_;
+    void* pText_20_;
 };
 
 struct StringList_02072a68_2;
@@ -111,7 +111,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
     CenterMenuTextLabel_ov004_0215e574(arg0, 0xc, 0xff, 0, 0);
 #endif
 
-    if (data_ov004_02170b90[1].unknown_23f_ != 0) {
+    if (data_ov004_02170b90[1].pageCount_23f_ != 0) {
         for (int var4 = 0xd; var4 < 0xf; var4++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var4, 0x3a);
         for (int var5 = 0xf; var5 < 0x1d; var5++) SetMenuTextLabelStringId_ov004_0215e49c(arg0, var5, 0x11e);
         SetMenuTextLabelStringId_ov004_0215e49c(arg0, 0x31, 0x3a);
@@ -129,7 +129,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
 #else
         Struct_ov004_02170b90_4* var8 = &data_ov004_02170dd0;
 #endif
-        if (var8->unknown_23f_ <= 1) var8->unknown_23c_ = 0;
+        if (var8->pageCount_23f_ <= 1) var8->unknown_23c_ = 0;
         int var9 = var8->unknown_23c_;
         if (var9 >= 26) var9 = 0;
         int var10 = 0;
@@ -138,7 +138,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         int var12 = 0;
         for (int var13 = var9; var13 < 26; var13++) {
             int var14 = gSkillSetDisplayOrder_ov004_0216fe90[var13];
-            if (!var8->unknown_0_[var14 - 1].unknown_15_) continue;
+            if (!var8->skillSets_0_[var14 - 1].unknown_15_) continue;
             {
                 int var15 = data_ov004_021707e8.memberIndex_1c_;
                 int var16;
@@ -153,7 +153,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
 #endif
                 if (var18 == 0xf) var11[var10] = 1;
                 short var19 = var10 + 0xd;
-                var17 = var8->unknown_0_[var14 - 1].unknown_0_;
+                var17 = var8->skillSets_0_[var14 - 1].unknown_0_;
                 SetMenuTextLabelStringId_ov004_0215e49c(arg0, var19, var13 + 0x19f);
 #if !defined(jpn)
                 if (var10 == 0) {
@@ -194,7 +194,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
                         if (func_020d2f88(FindStringInList_02072a68(var27, var22), data_ov004_02170527)) var25 = 0x14;
                         func_02046608(GetMessageWindow_020421a0(), 0, FindStringInList_02072a68(var27, var22), var26, 0x78 - var25, 0, 0);
                         var28 = FindMenuObject_ov004_0215e47c(arg0, var19);
-                        if (var28 != 0 && func_ov023_021f6f10(var28) == 8) var28->unknown_20_ = var26;
+                        if (var28 != 0 && func_ov023_021f6f10(var28) == 8) var28->pText_20_ = var26;
                     }
 #endif
                     Struct_ov004_02162108_2* var29 = FindMenuObjectById_ov023_021f6880(var1, var19);
@@ -208,7 +208,7 @@ extern "C" ARM int func_ov004_02162108(void* arg0) {
         if (var12) {
             int var30 = 0;
             for (; var9 < 26; var9++) {
-                if (var8->unknown_0_[gSkillSetDisplayOrder_ov004_0216fe90[var9] - 1].unknown_15_) {
+                if (var8->skillSets_0_[gSkillSetDisplayOrder_ov004_0216fe90[var9] - 1].unknown_15_) {
                     var30 = 1;
                     break;
                 }

@@ -14,27 +14,27 @@ struct Struct_ov000_02178074 {
     char unknown_0_[0x58];
     int unknown_58_;
     char unknown_5c_[0x44];
-    short unknown_a0_;
-    short unknown_a2_;
-    short unknown_a4_;
-    short unknown_a6_;
-    short unknown_a8_;
+    short nextWidth_a0_;
+    short nextHeight_a2_;
+    short nextX_a4_;
+    short nextY_a6_;
+    short nextTextX_a8_;
     short nextTextY_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short nextCharacterAdvance_ac_;
+    short nextLineHeight_ae_;
     char unknown_b0_;
-    unsigned char unknown_b1_;
+    unsigned char nextWindowId_b1_;
 };
 
 struct Struct_ov000_02178074_2 {
     char unknown_0_[0x188];
-    struct Struct_ov000_02178074 unknown_188_;
+    struct Struct_ov000_02178074 windowManager_188_;
 };
 
 struct Struct_ov000_02178074_3 {
     char unknown_0_[0x44];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
 };
 
 struct Struct_ov000_02178074_4 {
@@ -63,28 +63,28 @@ extern "C" ARM void func_ov000_02178074(struct Struct_ov000_02178074_2* arg0, st
     if (arg1 == 0) {
         return;
     }
-    int var0 = arg1->unknown_44_;
-    int var1 = arg1->unknown_48_;
+    int var0 = arg1->x_44_;
+    int var1 = arg1->y_48_;
     ShowItemDescriptionWindow_ov000_021781f8(arg0, arg1);
     ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
-    struct Struct_ov000_02178074* var2 = &arg0->unknown_188_;
+    struct Struct_ov000_02178074* var2 = &arg0->windowManager_188_;
 #if defined(jpn)
-    var2->unknown_a0_ = 0x10;
+    var2->nextWidth_a0_ = 0x10;
 #else
-    var2->unknown_a0_ = 0x12;
+    var2->nextWidth_a0_ = 0x12;
 #endif
-    var2->unknown_a2_ = 9;
+    var2->nextHeight_a2_ = 9;
 #if defined(jpn)
-    var2->unknown_a4_ = (var0 >> 3) + 9;
+    var2->nextX_a4_ = (var0 >> 3) + 9;
 #else
-    var2->unknown_a4_ = (var0 >> 3) + 0xe;
+    var2->nextX_a4_ = (var0 >> 3) + 0xe;
 #endif
-    var2->unknown_a6_ = var1 >> 3;
-    var2->unknown_a8_ = 0xc;
+    var2->nextY_a6_ = var1 >> 3;
+    var2->nextTextX_a8_ = 0xc;
     var2->nextTextY_aa_ = 8;
-    var2->unknown_ac_ = 0xa;
-    var2->unknown_ae_ = 0xc;
-    var2->unknown_b1_ = 7;
+    var2->nextCharacterAdvance_ac_ = 0xa;
+    var2->nextLineHeight_ae_ = 0xc;
+    var2->nextWindowId_b1_ = 7;
 #if defined(jpn)
     char* var4;
 #endif
@@ -102,7 +102,7 @@ extern "C" ARM void func_ov000_02178074(struct Struct_ov000_02178074_2* arg0, st
     BuildBattleWeaponListText_ov000_0217831c(arg0, var4);
     int var5 = (var3 > 1) ? 1 : 0;
 #if defined(jpn)
-    OpenTextWindow_0205d304(&arg0->unknown_188_, var4, 0, 0, var5, 1, 0);
+    OpenTextWindow_0205d304(&arg0->windowManager_188_, var4, 0, 0, var5, 1, 0);
 #else
     OpenTextWindow_0205d304(var2, var4, 0, 0, var5, 1, 0, 0);
 #endif
@@ -111,12 +111,12 @@ extern "C" ARM void func_ov000_02178074(struct Struct_ov000_02178074_2* arg0, st
         var6->palette_c2_ = 0;
     }
 #if defined(jpn)
-    PositionAttachedWindowPair_ov000_02176210(&arg0->unknown_188_, 7, 0x21);
+    PositionAttachedWindowPair_ov000_02176210(&arg0->windowManager_188_, 7, 0x21);
 #else
     PositionAttachedWindowPair_ov000_02176210(var2, 7, 0x21);
 #endif
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)&arg0->unknown_188_, 7, (int)var4, 1);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)&arg0->windowManager_188_, 7, (int)var4, 1);
 #else
     SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)var2, 7, (int)var4, 1, 0);
 #endif

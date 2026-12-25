@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 struct Struct_ov031_02202e44 {
-    unsigned char unknown_0_;
+    unsigned char headerLength_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short totalLength_2_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned char unknown_8_;
@@ -32,16 +32,16 @@ extern "C" ARM void func_ov031_02202e44(Struct_ov031_02202e44* arg0, unsigned in
     unsigned int var1 = (inline_ov031_02202e44(arg0->destinationIPAddressHigh_10_) << 16) | inline_ov031_02202e44(arg0->destinationIPAddressLow_12_);
     if (var1 != var0) {
         if (!func_ov031_022007a4(var1)) return;
-        if (arg1 < inline_ov031_02202e44(arg0->unknown_2_)) return;
-        if (CalculateChecksum_ov031_02200684(arg0, (arg0->unknown_0_ & 15) << 2) != 0xffff) return;
+        if (arg1 < inline_ov031_02202e44(arg0->totalLength_2_)) return;
+        if (CalculateChecksum_ov031_02200684(arg0, (arg0->headerLength_0_ & 15) << 2) != 0xffff) return;
         if (gIPStack_ov031_0224c980.localIPAddress_50_ == DestinationAddress02202e44(arg0))
             func_ov031_02200e38((char*)arg0 - 8, SourceAddress02202e44(arg0), 1);
     }
     int var2;
     arg0 = func_ov031_02202b78(arg0, &var2);
     if (!arg0) return;
-    void* var3 = (char*)arg0 + ((arg0->unknown_0_ & 15) << 2);
-    unsigned int var4 = inline_ov031_02202e44(arg0->unknown_2_) - ((arg0->unknown_0_ & 15) << 2);
+    void* var3 = (char*)arg0 + ((arg0->headerLength_0_ & 15) << 2);
+    unsigned int var4 = inline_ov031_02202e44(arg0->totalLength_2_) - ((arg0->headerLength_0_ & 15) << 2);
     if (arg0->unknown_9_ == 17) func_ov031_0220296c(arg0, var3, var4);
     else if (gIPStack_ov031_0224c980.localIPAddress_50_) {
         if (arg0->unknown_9_ == 1) func_ov031_02201bb4(arg0, var3, var4);

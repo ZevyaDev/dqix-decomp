@@ -20,12 +20,12 @@ struct Struct_02018300_4 {
 struct Struct_020e6e74 { int unknown_0_[5]; };
 struct Struct_02018300_5 {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int zoneId_c_;
     char unknown_10_[0xc];
-    unsigned short unknown_1c_;
-    unsigned short unknown_1e_;
+    unsigned short doorBMDJId_1c_;
+    unsigned short doorEntryId_1e_;
     char unknown_20_[8];
-    short unknown_28_;
+    short doorFacing_28_;
     char unknown_2a_[0xa];
 };
 extern "C" void* func_0205ec34();
@@ -56,10 +56,10 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
     if (!isOpenedHere) {
         void* flagManager = func_0205ec34();
         Struct_02018300_5 triggerResult;
-        triggerResult.unknown_28_ = door->facing_20_;
-        triggerResult.unknown_1e_ = door->typeData_2c_.unknown1_0_.unknown_1_;
-        triggerResult.unknown_1c_ = door->typeData_2c_.unknown1_0_.unknown_0_;
-        triggerResult.unknown_c_ = zone->currentZoneID_;
+        triggerResult.doorFacing_28_ = door->facing_20_;
+        triggerResult.doorEntryId_1e_ = door->typeData_2c_.unknown1_0_.unknown_1_;
+        triggerResult.doorBMDJId_1c_ = door->typeData_2c_.unknown1_0_.unknown_0_;
+        triggerResult.zoneId_c_ = zone->currentZoneID_;
         RunTriggerActionsOfType_02064b24(flagManager, 17, 108, &triggerResult);
         RunTriggerActionsOfType_02064b24(flagManager, 3, 108, &triggerResult);
         if (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 4) {

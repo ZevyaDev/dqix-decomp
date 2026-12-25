@@ -26,31 +26,31 @@ struct Struct_02040540 {
 };
 
 struct Struct_0203d028_17 {
-    unsigned int unknown_0_;
+    unsigned int flags_0_;
     unsigned int unknown_4_;
     unsigned int unknown_8_;
     struct Struct_02040540* unknown_c_;
     unsigned int unknown_10_;
-    struct Struct_0203cec4* unknown_14_;
-    struct Struct_02037d88_8* unknown_18_;
+    struct Struct_0203cec4* pSprite_14_;
+    struct Struct_02037d88_8* pModelObject_18_;
 };
 
 // USA: func_02040540
 extern "C" ARM void func_02040540(struct Struct_0203d028_17* arg0) {
     if (arg0->unknown_c_ == NULL) return;
-    arg0->unknown_0_ |= arg0->unknown_c_->unknown_c_;
+    arg0->flags_0_ |= arg0->unknown_c_->unknown_c_;
 
-    if (arg0->unknown_14_ != NULL) {
-        if (arg0->unknown_0_ & 0x4) func_0203ceb4((unsigned char*)arg0->unknown_14_);
-        if (arg0->unknown_0_ & 0x10) SetNPCSpriteWalkAnimationEnabled_0203cec4(arg0->unknown_14_, 1);
-        if (arg0->unknown_0_ & 0x20) func_0203fc84((struct Struct_0203fc84*)arg0->unknown_14_, 0x10);
-        if (arg0->unknown_0_ & 0x100) ((struct Struct_02040540_2*)arg0->unknown_14_)->unknown_50_ |= 2;
-        if (arg0->unknown_0_ & 0x400) ((struct Struct_02040540_2*)arg0->unknown_14_)->unknown_50_ |= 4;
-        if (arg0->unknown_0_ & 0x800) ((struct Struct_02040540_2*)arg0->unknown_14_)->unknown_50_ |= 8;
-    } else if (arg0->unknown_18_ != NULL) {
-        if (arg0->unknown_0_ & 0x4) ((struct Struct_02040540_3*)arg0->unknown_18_)->unknown_ac_ |= 4;
-        if (arg0->unknown_0_ & 0x20) ((Object3D*)arg0->unknown_18_)->SetInheritedAlpha(0x10);
+    if (arg0->pSprite_14_ != NULL) {
+        if (arg0->flags_0_ & 0x4) func_0203ceb4((unsigned char*)arg0->pSprite_14_);
+        if (arg0->flags_0_ & 0x10) SetNPCSpriteWalkAnimationEnabled_0203cec4(arg0->pSprite_14_, 1);
+        if (arg0->flags_0_ & 0x20) func_0203fc84((struct Struct_0203fc84*)arg0->pSprite_14_, 0x10);
+        if (arg0->flags_0_ & 0x100) ((struct Struct_02040540_2*)arg0->pSprite_14_)->unknown_50_ |= 2;
+        if (arg0->flags_0_ & 0x400) ((struct Struct_02040540_2*)arg0->pSprite_14_)->unknown_50_ |= 4;
+        if (arg0->flags_0_ & 0x800) ((struct Struct_02040540_2*)arg0->pSprite_14_)->unknown_50_ |= 8;
+    } else if (arg0->pModelObject_18_ != NULL) {
+        if (arg0->flags_0_ & 0x4) ((struct Struct_02040540_3*)arg0->pModelObject_18_)->unknown_ac_ |= 4;
+        if (arg0->flags_0_ & 0x20) ((Object3D*)arg0->pModelObject_18_)->SetInheritedAlpha(0x10);
     }
 
-    if (arg0->unknown_0_ & 0x8) arg0->unknown_4_ = 0;
+    if (arg0->flags_0_ & 0x8) arg0->unknown_4_ = 0;
 }

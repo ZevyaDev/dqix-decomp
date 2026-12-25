@@ -16,8 +16,8 @@ struct Struct_ov000_02178d28 {
     char unknown_10_[0x20 - 0x10];
     signed char unknown_20_;
     char unknown_21_[0x44 - 0x21];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
     int unknown_4c_;
 };
 
@@ -145,8 +145,8 @@ extern "C" ARM void func_ov000_02178d28(Struct_ov000_02178d28_2* arg0, Struct_ov
 #endif
         return;
     }
-    int var11 = arg1->unknown_44_;
-    int var12 = arg1->unknown_48_;
+    int var11 = arg1->x_44_;
+    int var12 = arg1->y_48_;
 #if defined(jpn)
     var10->nextWidth_a0_ = 0xc;
 #else

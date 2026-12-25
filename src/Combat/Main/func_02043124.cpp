@@ -18,20 +18,20 @@ extern void* data_02107800;
 #endif
 struct Struct_02043124 {
     char unknown_0_[IS_JPN ? 4 : 0x38];
-    CanvasWindow_020e1cb8* unknown_38_;
+    CanvasWindow_020e1cb8* pCanvasWindow_38_;
     char unknown_3c_[IS_JPN ? 0x860 : 0x95c];
-    int unknown_998_, unknown_99c_, unknown_9a0_;
+    int unknown_998_, unknown_99c_, messageState_9a0_;
     char unknown_9a4_[IS_JPN ? 0xf89 : 0x1028];
-    unsigned char unknown_19cc_;
+    unsigned char isDrawnOnBG_19cc_;
 };
 #define REG_BG_OFFSET (*(volatile unsigned int*)0x04000018)
 #define REG_DISPCNT (*(volatile unsigned int*)0x04000000)
 // USA: CloseMessageWindow_02043124
 extern "C" ARM void CloseMessageWindow_02043124(Struct_02043124* window) {
-    window->unknown_9a0_ = 0;
+    window->messageState_9a0_ = 0;
     window->unknown_998_ = 0;
-    if (window->unknown_19cc_) {
-        window->unknown_19cc_ = 0;
+    if (window->isDrawnOnBG_19cc_) {
+        window->isDrawnOnBG_19cc_ = 0;
         #if defined(jpn)
         void* screenBuffer = data_02107800.unknown_30_;
 #else
@@ -45,8 +45,8 @@ extern "C" ARM void CloseMessageWindow_02043124(Struct_02043124* window) {
         REG_BG_OFFSET = 0;
         REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | 0x1300;
     }
-    if (window->unknown_38_) {
-        CloseCanvasWindow_020e1cb8(window->unknown_38_);
+    if (window->pCanvasWindow_38_) {
+        CloseCanvasWindow_020e1cb8(window->pCanvasWindow_38_);
     }
-    window->unknown_38_ = 0;
+    window->pCanvasWindow_38_ = 0;
 }
