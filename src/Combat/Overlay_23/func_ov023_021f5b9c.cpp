@@ -19,7 +19,7 @@ struct Struct_ov023_021f5b9c {
     int unknown_ac_;
 };
 
-struct Struct_ov023_021fff08_10 { char unknown_0_[4]; int unknown_4_; };
+struct Struct_ov023_021fff08_10 { char unknown_0_[4]; int pItemTable_4_; };
 extern struct Struct_ov023_021fff08_10 data_ov023_021fff08;
 
 // USA: func_ov023_021f5b9c
@@ -48,5 +48,5 @@ extern "C" ARM void func_ov023_021f5b9c(unsigned char* arg0, struct Struct_ov023
             var0->unknown_ac_ -= 4;
         }
     }
-    data_ov023_021fff08.unknown_4_ = 0;
+    data_ov023_021fff08.pItemTable_4_ = 0;
 }

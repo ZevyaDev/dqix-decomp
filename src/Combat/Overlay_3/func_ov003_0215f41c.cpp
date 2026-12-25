@@ -8,12 +8,12 @@
 extern "C" int func_020d2ff0(const char* arg0);
 
 struct Struct_ov003_0215f41c {
-    void* unknown_0_;
+    void* pSelectedKey_0_;
     void* pKeyList_4_;
     char unknown_8_[0x18 - 8];
     int unknown_18_;
-    short unknown_1c_;
-    unsigned char unknown_1e_;
+    short repeatedKey_1c_;
+    unsigned char activeLayout_1e_;
     char unknown_1f_;
     unsigned char unknown_20_;
 };
@@ -23,10 +23,10 @@ extern "C" ARM void func_ov003_0215f41c(struct Struct_ov003_0215f41c* arg0, char
     int var0;
     char* var1;
     short var2;
-    arg0->unknown_0_ = 0;
+    arg0->pSelectedKey_0_ = 0;
     arg0->unknown_18_ = 0;
-    arg0->unknown_1c_ = 0;
-    arg0->unknown_1e_ = 1;
+    arg0->repeatedKey_1c_ = 0;
+    arg0->activeLayout_1e_ = 1;
     arg0->unknown_20_ = 0;
     var0 = func_020d2ff0(arg1);
     char* var3 = (char*)arg0->pKeyList_4_;
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov003_0215f41c(struct Struct_ov003_0215f41c* arg0, char
         void* var5 = *(void**)(var1 + 4);
         if (var5 != 0) {
             if (memcmp(var5, arg1, var0) == 0) {
-                arg0->unknown_0_ = var1;
+                arg0->pSelectedKey_0_ = var1;
                 return;
             }
         }

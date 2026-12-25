@@ -9,7 +9,7 @@ struct Struct_ov031_022309b4 {
     unsigned char unknown_47_;
 };
 struct Struct_ov031_02290ca0_21 {
-    unsigned char unknown_0_;
+    unsigned char cursorItem_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
@@ -33,19 +33,19 @@ extern "C" void func_ov031_022306d4(int);
 extern "C" ARM void func_ov031_022309b4(int arg0) {
     unsigned char* var0 = GetEditedConnectionSettings_ov031_02235c70();
     int var1 = 0;
-    unsigned char var2 = gConnectionSettingsPage_ov031_02290ca0.unknown_0_;
+    unsigned char var2 = gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_;
     if (var2 == 8 && var0[0xf5] == 0) {
         if (arg0 == 0 || arg0 == 2) return;
     }
     switch (var2) {
     case 0:
-        if (arg0 == 1) gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 11;
+        if (arg0 == 1) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 11;
         else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.unknown_2_++;
         else var1 = 2;
         break;
     case 10:
         if (arg0 == 1) gConnectionSettingsPage_ov031_02290ca0.unknown_2_--;
-        else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_;
+        else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_;
         else var1 = 2;
         break;
     case 11:
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 1;
             return;
         } else if (arg0 == 3) {
-            gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 0;
+            gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 0;
             gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 0;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0;
             func_ov031_0222f9ec();
@@ -66,7 +66,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
     case 13:
         gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_ = var2;
         if (arg0 == 1) {
-            gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 10;
+            gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 10;
             gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 3;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0x91;
             func_ov031_0222f9ec();
@@ -77,9 +77,9 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_47_ = 1;
             return;
         } else if (var2 == 12) {
-            gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 13;
+            gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 13;
         } else {
-            gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 12;
+            gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 12;
         }
         break;
     default:
@@ -101,10 +101,10 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             return;
         }
         var1 = 2;
-        if (var2 == 2) gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 3;
-        else if (var2 == 3) gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 2;
-        else if (var2 == 7) gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 8;
-        else if (var2 == 8) gConnectionSettingsPage_ov031_02290ca0.unknown_0_ = 7;
+        if (var2 == 2) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 3;
+        else if (var2 == 3) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 2;
+        else if (var2 == 7) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 8;
+        else if (var2 == 8) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 7;
         else break;
         PlayWifiSetupSoundEffect_ov031_02236878(8);
         ShowConnectionSettingsCursor_ov031_022307fc();

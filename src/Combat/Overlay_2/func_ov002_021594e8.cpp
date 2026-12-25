@@ -54,18 +54,18 @@ struct Struct_ov002_021594e8 {
 struct Struct_ov002_021594e8_2 {
 #if defined(jpn)
     char unknown_0_[0x1a80];
-    int unknown_1bb8_;
-    int unknown_1bbc_;
+    int activeWindowId_1bb8_;
+    int nextWindowId_1bbc_;
     char unknown_1a88_[0x1aee - 0x1a88];
 #else
     char unknown1_0_[0x1bb8];
-    int unknown_1bb8_;
-    int unknown_1bbc_;
+    int activeWindowId_1bb8_;
+    int nextWindowId_1bbc_;
     char unknown_1bc0_[0x1c26 - 0x1bc0];
 #endif
-    short unknown_1c26_;
-    short unknown_1c28_;
-    short unknown_1c2a_;
+    short actionId_1c26_;
+    short messageId_1c28_;
+    short secondMessageId_1c2a_;
 };
 
 // USA: CastHealAllSpell_ov002_021594e8
@@ -76,26 +76,26 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
     void *partyActionContext;
     void *targetActionContext;
 
-    menu->unknown_1c26_                        = actionId;
+    menu->actionId_1c26_                        = actionId;
     GameState *gameState                     = GameState::GetInstance();
     ActionTables_02108e10* actionTables                         = GetActionTables_020797dc();
-    struct Struct_ov002_021594e8_3 *actionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->unknown_1c26_);
+    struct Struct_ov002_021594e8_3 *actionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->actionId_1c26_);
     GameObject *caster                  = GetGameObjectByIndex_0200ff94(gameState, casterIndex);
     int *wireless                     = func_0202ae18();
     int isCastDone                         = 0;
-    if (menu->unknown_1bb8_ == RG(0x17, 0x18)) {
-        menu->unknown_1c28_  = 0x232d;
-        menu->unknown_1c2a_ = 0x232b;
+    if (menu->activeWindowId_1bb8_ == RG(0x17, 0x18)) {
+        menu->messageId_1c28_  = 0x232d;
+        menu->secondMessageId_1c2a_ = 0x232b;
         int castResult   = 0;
-        if (menu->unknown_1c26_ == 0x22) {
+        if (menu->actionId_1c26_ == 0x22) {
             func_ov002_02157ce0((char *) &partyRequest);
             func_ov002_02157ce0((char *) &partyRequest);
-            struct Struct_ov002_021594e8_3 *partyActionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->unknown_1c26_);
+            struct Struct_ov002_021594e8_3 *partyActionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->actionId_1c26_);
             if (partyActionData != NULL) {
                 __clear(partyOrder, 4);
                 int memberCount = GetPartyOrder_020114ec((char *) gameState, partyOrder);
                 if (partyActionData->usableContexts_9_2_ & 1) {
-                    partyRequest.actionId_0_    = menu->unknown_1c26_;
+                    partyRequest.actionId_0_    = menu->actionId_1c26_;
                     partyRequest.casterIndex_2_ = casterIndex;
                     partyRequest.targetCount_3_ = memberCount;
                     for (int i = 0; i < memberCount; i++) {
@@ -107,12 +107,12 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
                 }
             }
         } else {
-            struct Struct_ov002_021594e8_3 *targetActionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->unknown_1c26_);
+            struct Struct_ov002_021594e8_3 *targetActionData = (struct Struct_ov002_021594e8_3 *) FindActionData_02079e2c((char*)actionTables, menu->actionId_1c26_);
             if (targetActionData != NULL && (targetActionData->usableContexts_9_2_ & 1)) {
                 func_ov016_0218b5c0(castResult, -1);
                 func_ov002_02157ce0((char *) &targetRequest);
                 func_ov002_02157ce0((char *) &targetRequest);
-                targetRequest.actionId_0_     = menu->unknown_1c26_;
+                targetRequest.actionId_0_     = menu->actionId_1c26_;
                 targetRequest.casterIndex_2_  = casterIndex;
                 targetRequest.targetCount_3_  = 1;
                 targetRequest.unknown_4_[0] = targetIndex;
@@ -122,20 +122,20 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
             }
         }
         if (castResult != 0) {
-            if (menu->unknown_1c26_ == 0x1f || menu->unknown_1c26_ == 0x1e || menu->unknown_1c26_ == 0x20 || menu->unknown_1c26_ == 0x21) {
-                menu->unknown_1c2a_ = 0x2339;
+            if (menu->actionId_1c26_ == 0x1f || menu->actionId_1c26_ == 0x1e || menu->actionId_1c26_ == 0x20 || menu->actionId_1c26_ == 0x21) {
+                menu->secondMessageId_1c2a_ = 0x2339;
                 isCastDone     = 1;
-            } else if (menu->unknown_1c26_ == 0x23) {
-                menu->unknown_1c2a_ = 0x794c;
+            } else if (menu->actionId_1c26_ == 0x23) {
+                menu->secondMessageId_1c2a_ = 0x794c;
                 isCastDone     = 1;
-            } else if (menu->unknown_1c26_ == 0x22) {
-                menu->unknown_1c2a_ = 0x2339;
+            } else if (menu->actionId_1c26_ == 0x22) {
+                menu->secondMessageId_1c2a_ = 0x2339;
                 isCastDone     = 1;
             }
         }
         PlaySoundEffect_0205eaa0((struct SoundEffectManager_02108760 *) &gSoundEffectManager_02108760, 0x64, 0);
-        menu->unknown_1bb8_     = RG(0x26, 0x29);
-        menu->unknown_1bbc_ = RG(0x17, 0x18);
+        menu->activeWindowId_1bb8_     = RG(0x26, 0x29);
+        menu->nextWindowId_1bbc_ = RG(0x17, 0x18);
     }
     if (isCastDone != 0) {
         SpendMP_02048350((struct PartyMember_02048350_2 *) caster, actionData->unknown_8_0_);

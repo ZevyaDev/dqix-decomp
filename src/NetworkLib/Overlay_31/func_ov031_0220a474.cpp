@@ -12,8 +12,8 @@ struct Struct_ov031_0220a474 {
 	unsigned char unknown_0_[0xc];
 	Struct_ov031_0220a474_2* pSSLConnection_c_;
 	unsigned char unknown_10_[0x18 - 0x10];
-	unsigned short unknown_18_;
-	int unknown_1c_;
+	unsigned short remotePort_18_;
+	int remoteIPAddress_1c_;
 };
 
 extern "C" void func_ov031_02209ff0(Struct_ov031_0220a474* arg0);
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov031_0220a474(Struct_ov031_0220a474* arg0) {
 		func_ov031_0220a184(arg0);
 		func_ov031_02208ef0(var0);
 		if (var0->unknown_30_ != 0) {
-			func_ov031_02207b44(var0, arg0->unknown_1c_, arg0->unknown_18_);
+			func_ov031_02207b44(var0, arg0->remoteIPAddress_1c_, arg0->remotePort_18_);
 		}
 		func_ov031_02208f50(var0);
 		func_ov031_02209e98(arg0);

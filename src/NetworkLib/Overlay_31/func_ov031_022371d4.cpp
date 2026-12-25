@@ -9,7 +9,7 @@ extern "C" void func_ov031_022372b0(void*);
 struct Struct_ov031_02290d04_14 { char unknown_0_[4]; int* pStepIndicator_4_; };
 extern Struct_ov031_02290d04_14 gSubBG1ScreenData_ov031_02290d04;
 
-struct Struct_ov031_0224926a_6 { unsigned short unknown_0_; unsigned short unknown_2_; };
+struct Struct_ov031_0224926a_6 { unsigned short unknown_0_; unsigned short y_2_; };
 extern Struct_ov031_0224926a_6 gStepIndicatorPositions_ov031_0224926a[];
 
 // USA: func_ov031_022371d4
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov031_022371d4(void* arg0) {
 		int var2 = 1;
 		do {
 			Struct_ov031_0224926a_6* var3 = &gStepIndicatorPositions_ov031_0224926a[var2];
-			SetSpritePosition_ov031_0223bbd8((void*)gSubBG1ScreenData_ov031_02290d04.pStepIndicator_4_[var2], -1, var0, var3->unknown_2_);
+			SetSpritePosition_ov031_0223bbd8((void*)gSubBG1ScreenData_ov031_02290d04.pStepIndicator_4_[var2], -1, var0, var3->y_2_);
 			var2++;
 		} while (var2 < 5);
 		return;
@@ -31,7 +31,7 @@ extern "C" ARM void func_ov031_022371d4(void* arg0) {
 		int var4 = 1;
 		do {
 			Struct_ov031_0224926a_6* var5 = &gStepIndicatorPositions_ov031_0224926a[var4];
-			SetSpritePosition_ov031_0223bbd8((void*)gSubBG1ScreenData_ov031_02290d04.pStepIndicator_4_[var4], -1, var0, var5->unknown_2_);
+			SetSpritePosition_ov031_0223bbd8((void*)gSubBG1ScreenData_ov031_02290d04.pStepIndicator_4_[var4], -1, var0, var5->y_2_);
 			var4++;
 		} while (var4 < 5);
 	}

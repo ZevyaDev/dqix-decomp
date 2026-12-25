@@ -22,7 +22,7 @@ struct Struct_ov031_0220dc40_2 {
     unsigned char unknown_2250_;
     unsigned char unknown_2251_;
     char unknown_2252_[0x12];
-    unsigned int unknown_2264_;
+    unsigned int flags_2264_;
     char unknown_2268_[0x18];
     short pendingRequest_2280_;
 };
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov031_0220dc40(Struct_ov031_0220dc40* arg0) {
         }
         case 0x27: {
             Struct_ov031_0220dc40_2* var2 = gAccessPointConnection_ov031_0224e53c;
-            unsigned int var3 = var2->unknown_2264_;
+            unsigned int var3 = var2->flags_2264_;
             unsigned short var4 = (var3 & 0xc0000) == 0xc0000 ? 1 : 0;
             var0 = func_020d54d0((void*)func_ov031_0220e258, var2->unknown_2140_, 0,
                                    (var3 & 0x30000) == 0x30000 ? 0 : 1, var4);

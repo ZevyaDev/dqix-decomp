@@ -8,12 +8,12 @@
 
 struct TextWindowEntry_ov012_0218b008 {
     unsigned char windowId_0_;
-    unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char textX_1_;
+    unsigned char textY_2_;
     signed char width_3_;
     signed char height_4_;
-    unsigned char unknown_5_;
-    unsigned char unknown_6_;
+    unsigned char characterAdvance_5_;
+    unsigned char lineHeight_6_;
 };
 extern struct TextWindowEntry_ov012_0218b008 gProfileMenuTextWindowEntries_ov012_0218b008[];
 
@@ -23,10 +23,10 @@ struct Struct_ov012_021893b4 {
     short nextHeight_a2_;
     short nextX_a4_;
     short nextY_a6_;
-    short unknown_a8_;
-    short unknown_aa_;
-    short unknown_ac_;
-    short unknown_ae_;
+    short nextTextX_a8_;
+    short nextTextY_aa_;
+    short nextCharacterAdvance_ac_;
+    short nextLineHeight_ae_;
     char unknown_b0_;
     unsigned char nextWindowId_b1_;
     char unknown_b2_[3];
@@ -46,18 +46,18 @@ extern "C" ARM void SetNextTextWindow_ov012_021893b4(void* profileMenu, int wind
             var0->nextWindowId_b1_ = windowEntry->windowId_0_;
             var0->nextX_a4_ = x;
             var0->nextY_a6_ = y;
-            var3 = windowEntry->unknown_2_;
-            var4 = windowEntry->unknown_1_;
-            var0->unknown_a8_ = var4;
-            var0->unknown_aa_ = var3;
+            var3 = windowEntry->textY_2_;
+            var4 = windowEntry->textX_1_;
+            var0->nextTextX_a8_ = var4;
+            var0->nextTextY_aa_ = var3;
             height = windowEntry->height_4_;
             width = windowEntry->width_3_;
             var0->nextWidth_a0_ = width;
             var0->nextHeight_a2_ = height;
-            var7 = windowEntry->unknown_6_;
-            var8 = windowEntry->unknown_5_;
-            var0->unknown_ac_ = var8;
-            var0->unknown_ae_ = var7;
+            var7 = windowEntry->lineHeight_6_;
+            var8 = windowEntry->characterAdvance_5_;
+            var0->nextCharacterAdvance_ac_ = var8;
+            var0->nextLineHeight_ae_ = var7;
             var0->unknown_b5_ = 1;
             return;
         }

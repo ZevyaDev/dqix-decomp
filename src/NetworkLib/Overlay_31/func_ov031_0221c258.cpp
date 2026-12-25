@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0221bfe8 {
-    unsigned long long unknown_0_;
-    unsigned long long unknown_8_;
-    unsigned short unknown_10_;
-    unsigned short unknown_12_;
+    unsigned long long userId_0_;
+    unsigned long long fallbackUserId_8_;
+    unsigned short password_10_;
+    unsigned short userIdSeed_12_;
 };
 struct Struct_020cf294 { unsigned int year_0_; unsigned int month_4_; unsigned int day_8_; unsigned int unknown_c_; };
 struct Struct_020cf294_2 { unsigned int unknown_0_; unsigned int unknown_4_; unsigned int unknown_8_; };
@@ -62,13 +62,13 @@ extern "C" ARM int func_ov031_0221c258(Struct_ov031_0221bfe8* arg0) {
     var5 = (unsigned int)(var0[0] << 16 | var0[1] << 8 | var0[2]) != 0x9bf ? 1 : 0;
     var6 = var0[3] << 16 | var0[4] << 8 | var0[5];
     inline_ov031_0221bfe8_5(&var4, (unsigned int)var3);
-    arg0->unknown_10_ = inline_ov031_0221bfe8(&var4, 1000);
-    arg0->unknown_8_ = 0;
-    while (arg0->unknown_8_ == 0) {
+    arg0->password_10_ = inline_ov031_0221bfe8(&var4, 1000);
+    arg0->fallbackUserId_8_ = 0;
+    while (arg0->fallbackUserId_8_ == 0) {
         inline_ov031_0221bfe8(&var4, 0);
-        while (var4.unknown_0_ == 0 || arg0->unknown_12_ == (unsigned short)var4.unknown_0_) inline_ov031_0221bfe8(&var4, 0);
-        arg0->unknown_12_ = (unsigned short)var4.unknown_0_;
-        arg0->unknown_8_ = func_ov031_0221be64(arg0->unknown_12_, var6, var5, 0);
+        while (var4.unknown_0_ == 0 || arg0->userIdSeed_12_ == (unsigned short)var4.unknown_0_) inline_ov031_0221bfe8(&var4, 0);
+        arg0->userIdSeed_12_ = (unsigned short)var4.unknown_0_;
+        arg0->fallbackUserId_8_ = func_ov031_0221be64(arg0->userIdSeed_12_, var6, var5, 0);
     }
     return 1;
 }

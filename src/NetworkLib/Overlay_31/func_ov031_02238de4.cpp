@@ -33,7 +33,7 @@ struct Struct_ov031_02238de4_5 {
 	struct Struct_ov031_02238de4_4 unknown_0_;
 	struct Struct_ov031_02238de4_3 unknown_e_[15];
 	unsigned char unknown_1d0_[0x1b140 - 0x1d0];
-	void* unknown_1b140_;
+	void* pWirelessBuffer_1b140_;
 	void* unknown_1b144_;
 };
 
@@ -160,8 +160,8 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 		}
 		{
 			struct Struct_ov031_02238de4_5* var9 = gDownloadPlayState_ov031_02290d14;
-			if (var9->unknown_1b140_ != NULL) {
-				var9->unknown_1b140_ = NULL;
+			if (var9->pWirelessBuffer_1b140_ != NULL) {
+				var9->pWirelessBuffer_1b140_ = NULL;
 			}
 		}
 		break;

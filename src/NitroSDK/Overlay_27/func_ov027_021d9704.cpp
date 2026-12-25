@@ -18,8 +18,8 @@ extern "C" void VectorizedMemset(void *arg0, int arg1, int arg2);
 extern "C" void VectorizedInvertedMemcpy(const void *arg0, void *arg1, int arg2);
 
 struct Struct_ov027_021d9704 {
-	unsigned char unknown_0_;
-	unsigned short unknown_2_;
+	unsigned char packetType_0_;
+	unsigned short fileIndex_2_;
 	unsigned short unknown_4_;
 };
 
@@ -81,8 +81,8 @@ extern "C" ARM int func_ov027_021d9704(void) {
 		struct Struct_ov027_021d9704 var8;
 		void *var9;
 
-		var8.unknown_0_ = 3;
-		var8.unknown_2_ = (unsigned short)var1;
+		var8.packetType_0_ = 3;
+		var8.fileIndex_2_ = (unsigned short)var1;
 		var9 = func_ov027_021dd638(&var8, var6);
 		if (var9 != NULL) {
 			VectorizedInvertedMemcpy((char *)gMultibootParent_ov027_021e33ec + 0x1400 + 0x388 + var1 * 0x5d4, var9, 0xe4);

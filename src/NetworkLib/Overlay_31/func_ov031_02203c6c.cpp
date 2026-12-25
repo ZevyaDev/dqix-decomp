@@ -7,7 +7,7 @@ struct Struct_ov031_0224c980_12 {
     int unknown_c_;
     unsigned int unknown_10_;
     unsigned char unknown_14_[0x18];
-    unsigned int unknown_2c_;
+    unsigned int gatewayIPAddress_2c_;
     unsigned char unknown_30_[0xc];
     void (*unknown_3c_)();
     void (*unknown_40_)(void*);
@@ -132,8 +132,8 @@ extern "C" ARM void func_ov031_02203c6c() {
             if (var3->unknown_0_ && (short)(var2 - var3->unknown_a_) > 957) var3->unknown_0_ = 0;
             var3++;
         } while (++var0 < 8);
-        if (gIPStack_ov031_0224c980.unknown_2c_ && --var4 == 0) {
-            SendARPRequest_ov031_02200ccc(gIPStack_ov031_0224c980.unknown_2c_);
+        if (gIPStack_ov031_0224c980.gatewayIPAddress_2c_ && --var4 == 0) {
+            SendARPRequest_ov031_02200ccc(gIPStack_ov031_0224c980.gatewayIPAddress_2c_);
             var4 = 105;
         }
         ProcessorContext* var7 = gContextScheduler_02111304.firstContext;

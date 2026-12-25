@@ -16,8 +16,8 @@ struct Struct_02018fbc_2 {
 struct Struct_02018fbc_3 {
     short triangles_0_[96][12];
     int unknown_900_;
-    int unknown_904_;
-    Vector3fix unknown_908_;
+    int scale_904_;
+    Vector3fix origin_908_;
     int unknown_914_;
     int unknown_918_;
     unsigned char unknown_91c_[0x980 - 0x91c];

@@ -19,12 +19,12 @@ struct Struct_ov031_0224c980_15 {
     unsigned int unknown_1c_;
     unsigned int dhcpServerIPAddress_20_;
     unsigned char unknown_24_[8];
-    unsigned int unknown_2c_;
+    unsigned int gatewayIPAddress_2c_;
     unsigned char unknown_30_[4];
     unsigned int requestedIPAddress_34_;
     unsigned char unknown_38_[0x10];
     int (*unknown_48_)();
-    unsigned int unknown_4c_;
+    unsigned int leaseTime_4c_;
     unsigned int localIPAddress_50_;
     unsigned char unknown_54_[0xc];
     unsigned int unknown_60_;
@@ -71,7 +71,7 @@ extern "C" ARM int func_ov031_02204368(int arg0, int arg1) {
                         gIPStack_ov031_0224c980.unknown_1c_ = READ_NETWORK32_02204368(var8 + 1);
                         break;
                     case 3:
-                        gIPStack_ov031_0224c980.unknown_2c_ = READ_NETWORK32_02204368(var8 + 1);
+                        gIPStack_ov031_0224c980.gatewayIPAddress_2c_ = READ_NETWORK32_02204368(var8 + 1);
                         break;
                     case 6:
                         if (var8[0] < 8) gIPStack_ov031_0224c980.unknown_64_ = 0;
@@ -79,7 +79,7 @@ extern "C" ARM int func_ov031_02204368(int arg0, int arg1) {
                         gIPStack_ov031_0224c980.unknown_60_ = READ_NETWORK32_02204368(var8 + 1);
                         break;
                     case 51:
-                        gIPStack_ov031_0224c980.unknown_4c_ = READ_NETWORK32_02204368(var8 + 1);
+                        gIPStack_ov031_0224c980.leaseTime_4c_ = READ_NETWORK32_02204368(var8 + 1);
                         break;
                     case 53:
                         switch (var8[1]) {

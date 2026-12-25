@@ -14,15 +14,15 @@ extern "C" void SetMenuLayoutTextValue_02080fa8(struct MenuLayout_02080fa8* menu
 
 struct Struct_ov006_021596f0 {
 	unsigned char unknown_0_[R(0xc, 0x14)];
-	void* unknown_14_;
+	void* pMenuLayout_14_;
 	unsigned char unknown_18_[0x100 - 0x18];
 	unsigned char unknown_100_[1];
 	unsigned char unknown_101_[R(0x36e - 0xf9, 0x36e - 0x101)];
-	unsigned short unknown_36e_;
+	unsigned short activeWindowId_36e_;
 	unsigned char unknown_370_[0x38b - 0x370];
-	unsigned char unknown_38b_;
+	unsigned char quantity_38b_;
 	unsigned char unknown_38c_[0x394 - 0x38c];
-	unsigned short unknown_394_;
+	unsigned short flags_394_;
 };
 
 // USA: func_ov006_021596f0
@@ -47,12 +47,12 @@ extern "C" ARM void func_ov006_021596f0(struct Struct_ov006_021596f0* arg0) {
 	var0 = FindLayoutGroup_ov006_02157368(&arg0->unknown_100_, 0x22);
 	if (var0 != NULL) ((unsigned char*)var0)[0x16] &= ~1;
 	DrawIngredientListPage_ov006_0215f4dc(arg0);
-	arg0->unknown_394_ |= 8;
-	arg0->unknown_36e_ = 6;
+	arg0->flags_394_ |= 8;
+	arg0->activeWindowId_36e_ = 6;
 	{
-		int var1 = arg0->unknown_38b_;
-		struct MenuLayout_02080fa8* var2 = (struct MenuLayout_02080fa8*)arg0->unknown_14_;
+		int var1 = arg0->quantity_38b_;
+		struct MenuLayout_02080fa8* var2 = (struct MenuLayout_02080fa8*)arg0->pMenuLayout_14_;
 		SetMenuLayoutTextValue_02080fa8(var2, 0x1f, var1);
 	}
-	OpenMenuLayoutWindow_020813ec(arg0->unknown_14_, 6);
+	OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_14_, 6);
 }

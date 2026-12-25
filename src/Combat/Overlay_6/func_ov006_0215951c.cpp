@@ -8,23 +8,23 @@
 
 struct Struct_ov006_0215951c {
     char unknown_0_[R(0x48, 0x50)];
-    unsigned short* unknown_50_;
+    unsigned short* pEntryCounts_50_;
     char unknown_54_[0x362 - R(0x4c, 0x54)];
-    short unknown_362_;
+    short categoryTextId_362_;
     char unknown_364_[0x388 - 0x364];
-    unsigned char unknown_388_;
-    unsigned char unknown_389_;
+    unsigned char page_388_;
+    unsigned char pageCount_389_;
 };
 
 // USA: func_ov006_0215951c
 extern "C" ARM void func_ov006_0215951c(struct Struct_ov006_0215951c* arg0) {
     int var0;
     short var1;
-    arg0->unknown_388_ = 0;
-    var1 = arg0->unknown_362_ - 0x5b;
-    var0 = (arg0->unknown_50_[var1] + 7) / 8;
-    arg0->unknown_389_ = var0;
+    arg0->page_388_ = 0;
+    var1 = arg0->categoryTextId_362_ - 0x5b;
+    var0 = (arg0->pEntryCounts_50_[var1] + 7) / 8;
+    arg0->pageCount_389_ = var0;
     if ((var0 & 0xff) == 0) {
-        arg0->unknown_389_ = 1;
+        arg0->pageCount_389_ = 1;
     }
 }

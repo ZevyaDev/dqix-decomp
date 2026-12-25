@@ -5,8 +5,8 @@ struct Struct_0200fd14_2 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
-    unsigned char unknown_4_;
+    unsigned char lengthHigh_3_;
+    unsigned char lengthLow_4_;
     unsigned char unknown_5_[1];
 };
 struct Struct_ov031_0220a87c { unsigned char unknown_0_[0x8]; unsigned char unknown_8_, unknown_9_; unsigned char unknown_a_[2]; void* pSSLConnection_c_; };
@@ -36,8 +36,8 @@ static inline int inline_ov031_0220a87c(const unsigned char* arg0, unsigned int 
         var5->unknown_0_ = 0x17;
         var5->unknown_1_ = 3;
         var5->unknown_2_ = 0;
-        var5->unknown_3_ = var0 >> 8;
-        var5->unknown_4_ = var0;
+        var5->lengthHigh_3_ = var0 >> 8;
+        var5->lengthLow_4_ = var0;
         unsigned int var6 = func_ov031_0220963c(arg5, var5);
         if (SendTCPData_ov031_022037a8(var5, var6, 0, 0, arg4) < var6) var0 = 0;
         gIPStackFreeFunction_ov031_0224c9c0(var5);
