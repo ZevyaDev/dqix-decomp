@@ -13,7 +13,7 @@ extern const char gWifiConnectionIdTextFormat_ov031_0224b8cc[];
 extern const char gEmptyWifiConnectionIdText_ov031_0224b8e0[];
 
 struct Struct_ov031_02228c60 {
-    unsigned long long unknown_0_;
+    unsigned long long userId_0_;
     unsigned long long unknown_8_;
     unsigned short unknown_10_;
     unsigned short unknown_12_;
@@ -37,7 +37,7 @@ extern "C" ARM void func_ov031_02228c60(void) {
     DrawTextInBox_ov031_0223c980(var0, 8, 0x40, 0xf0, 0x1c, 2, 0x480, var5);
 
     UnpackWifiCredentials_ov031_0221ae00(&var1);
-    var2 = var1.unknown_0_;
+    var2 = var1.userId_0_;
     if (var2 != 0) {
         var3[3] = (var2 % 10) * 1000;
         var2 /= 10;

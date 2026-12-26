@@ -9,25 +9,25 @@
 #define func_ov017_021b8468 func_ov017_021b8978
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
-extern "C" void* func_ov017_021b8468(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
+extern "C" void* func_ov017_021b8468(void* arg0);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 extern "C" void SetCombatantCell_02049390(unsigned char* combatant, unsigned char cell);
 
 struct Struct_ov017_021c8ab0 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021c8ab0_2 {
     unsigned char unknown_0_[4];
     unsigned char unknown_4_[8];
-    unsigned short unknown_c_;
+    unsigned short fieldMonsterId_c_;
 };
 
 struct Struct_ov017_021c8ab0_3 {
     unsigned char unknown_0_[4];
-    struct Struct_ov017_021c8ab0_2 unknown_4_;
+    struct Struct_ov017_021c8ab0_2 body_4_;
 };
 
 // USA: func_ov017_021c8ab0
@@ -43,8 +43,8 @@ extern "C" ARM void func_ov017_021c8ab0(int arg0, struct Struct_ov017_021c8ab0_3
     if (!func_ov017_021b8468(var0)) return;
     if (!GetBattle_ov017_021b8470(var0)) return;
 
-    struct Struct_ov017_021c8ab0_2* var2 = &arg1->unknown_4_;
-    if (var1->unknown_8_ != var2->unknown_c_) return;
+    struct Struct_ov017_021c8ab0_2* var2 = &arg1->body_4_;
+    if (var1->fieldMonsterId_8_ != var2->fieldMonsterId_c_) return;
 
     int var3;
     for (var3 = 0; var3 < 4; var3++) {

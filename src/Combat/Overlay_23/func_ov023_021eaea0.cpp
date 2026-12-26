@@ -6,7 +6,7 @@
 #define func_ov017_021b8478 func_ov017_021b8988
 #endif
 
-extern "C" void* func_ov017_021b8478(void* battleManager);
+extern "C" void* func_ov017_021b8478(void* arg0);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void SetScriptRefInt_ov017_021d6134(void* value, int number);
 
@@ -17,7 +17,7 @@ extern "C" bool func_0201b588(int arg0);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 
 struct Struct_ov023_021eaea0 {
-    unsigned int unknown_0_0_ : 7;
+    unsigned int highestRegularMapLevel_0_0_ : 7;
     unsigned int unknown_0_7_ : 7;
 };
 
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov023_021eaea0(void* arg0) {
                 if (var7->mapType_ == 1) {
                     char var8[0xb0];
                     GetBattleRecords_020ac4c0(var8);
-                    var0 = ((struct Struct_ov023_021eaea0*)(var8 + 0xc))->unknown_0_0_;
+                    var0 = ((struct Struct_ov023_021eaea0*)(var8 + 0xc))->highestRegularMapLevel_0_0_;
                 }
             }
         }

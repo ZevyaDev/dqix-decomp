@@ -6,9 +6,9 @@ extern "C" unsigned char GetOwnPartyOrder_02011494(char* gameState, void* outOwn
 extern "C" void SetScriptRefInt_ov017_021d6134(void*, int);
 
 #if defined(jpn)
-struct Struct_ov023_021ea46c { char unknown_0_[0x144]; char* unknown_150_; };
+struct Struct_ov023_021ea46c { char unknown_0_[0x144]; char* pPartyMemberData_150_; };
 #else
-struct Struct_ov023_021ea46c { char unknown_0_[0x150]; char* unknown_150_; };
+struct Struct_ov023_021ea46c { char unknown_0_[0x150]; char* pPartyMemberData_150_; };
 #endif
 
 // USA: func_ov023_021ea46c
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov023_021ea46c(void* arg0) {
 		unsigned char var5 = var1[var4];
 		struct Struct_ov023_021ea46c* var6 = (struct Struct_ov023_021ea46c*)GetPartyMemberBaseByIndex_0200ff1c(var0, var5);
 		if (var6) {
-			int var7 = *(int*)(var6->unknown_150_ + Enum_ov023_021ea46c_2384);
+			int var7 = *(int*)(var6->pPartyMemberData_150_ + Enum_ov023_021ea46c_2384);
 			if ((unsigned int)var7 <= 9) {
 				switch (var7) {
 					case 1:

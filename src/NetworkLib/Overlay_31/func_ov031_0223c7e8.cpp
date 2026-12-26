@@ -26,7 +26,7 @@ struct Struct_ov031_0223c7e8_5 {
     char unknown_0_[0x18];
     Struct_ov031_0223c7e8_4 unknown_18_;
 };
-struct Struct_ov031_0223c7e8_6 { signed char unknown_0_, unknown_1_; };
+struct Struct_ov031_0223c7e8_6 { signed char unknown_0_, y_1_; };
 
 extern "C" void func_020b25c4(Struct_ov031_0223c7e8_4* arg0, int arg1, int arg2, int arg3, int arg4, const char* arg5, Struct_ov031_0223c7e8_6 arg6);
 
@@ -41,7 +41,7 @@ extern "C" ARM void func_ov031_0223c7e8(Struct_ov031_0223c7e8_5* arg0, int arg1,
         break;
     case 1:
     case 2:
-        var1.unknown_1_ = 1;
+        var1.y_1_ = 1;
         break;
     case 3:
     case 4:
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov031_0223c7e8(Struct_ov031_0223c7e8_5* arg0, int arg1,
         break;
     case 5:
     case 6:
-        var1.unknown_1_ = -1;
+        var1.y_1_ = -1;
         break;
     }
     func_020b25c4(&arg0->unknown_18_, arg1, arg2, arg3, arg4, arg5, var1);

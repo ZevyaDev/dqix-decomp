@@ -19,7 +19,7 @@ extern "C" void func_ov031_0222d2bc(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_0222cdd0(void);
 
-struct Struct_ov031_0222cbe0 { unsigned char unknown_0_[4]; unsigned short unknown_4_0_ : 10; unsigned short unknown_5_2_ : 2; };
+struct Struct_ov031_0222cbe0 { unsigned char unknown_0_[4]; unsigned short unknown_4_0_ : 10; unsigned short priority_5_2_ : 2; };
 
 // USA: func_ov031_0222cbe0
 extern "C" ARM void func_ov031_0222cbe0(void) {
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov031_0222cbe0(void) {
 	int var5 = CreateSpriteOAMEntry_ov031_0223be44(0, 0x3e);
 	*(int*)((char*)gTextEntryPage_ov031_02290c94 + 4) = var5;
 	Struct_ov031_0222cbe0* var6 = *(Struct_ov031_0222cbe0**)((char*)gTextEntryPage_ov031_02290c94 + 4);
-	var6->unknown_5_2_ = 3;
+	var6->priority_5_2_ = 3;
 	func_ov031_0222d3b0();
 	func_ov031_0222d2bc();
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222cdd0);

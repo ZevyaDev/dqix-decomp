@@ -4,7 +4,7 @@ struct Struct_ov031_0224f670_18 {
     char unknown_0_[0x38];
     int unknown_38_;
     char unknown_3c_[0x78 - 0x3c];
-    int unknown_78_;
+    int resultCode_78_;
 };
 struct Struct_ov031_0224b114_4 {
     char unknown_0_[0xc];
@@ -19,7 +19,7 @@ extern "C" void ReportSimpleStartStatus_ov031_02222af0();
 // USA: func_ov031_02220ed4
 extern "C" THUMB void func_ov031_02220ed4() {
     int var0 = func_ov031_02220af0();
-    gSimpleStartState_ov031_0224f670.unknown_78_ = var0;
+    gSimpleStartState_ov031_0224f670.resultCode_78_ = var0;
     func_ov031_0221fcb4();
     if (var0 == 1) gSimpleStartState_ov031_0224f670.unknown_38_ = 6;
     else gSimpleStartState_ov031_0224f670.unknown_38_ = 7;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0224954c {
-    unsigned int unknown_0_[9];
+    unsigned int placeValues_0_[9];
 };
 
 extern Struct_ov031_0224954c gDecimalPlaceValues_ov031_0224954c;
@@ -9,7 +9,7 @@ extern Struct_ov031_0224954c gDecimalPlaceValues_ov031_0224954c;
 // USA: func_ov031_02242dd4
 extern "C" ARM int func_ov031_02242dd4(char* arg0, unsigned int arg1) {
     Struct_ov031_0224954c var0 = gDecimalPlaceValues_ov031_0224954c;
-    unsigned int* var1 = var0.unknown_0_;
+    unsigned int* var1 = var0.placeValues_0_;
     int var2;
     int var3 = 0;
     var2 = 0;

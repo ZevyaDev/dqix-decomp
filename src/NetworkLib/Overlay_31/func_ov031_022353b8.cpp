@@ -13,7 +13,7 @@ struct Struct_ov031_022353b8 {
     char unknown_0_[0x10];
     unsigned short x_10_;
     char unknown_12_[0x16 - 0x12];
-    unsigned short unknown_16_;
+    unsigned short dragStartTouchY_16_;
     unsigned char dragStartThumbOffset_18_;
     unsigned char trackHeight_19_;
     char unknown_1a_;
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov031_022353b8(void) {
             goto fail;
         }
 
-        int var2 = var0[1] - var1->unknown_16_;
+        int var2 = var0[1] - var1->dragStartTouchY_16_;
         int var3 = var1->dragStartThumbOffset_18_ + var2;
         if (var3 < 0) {
             var3 = 0;

@@ -27,13 +27,13 @@ extern char gSoundEffectManager_02108760[];
 struct Struct_ov000_0217dcf0 {
     char unknown_0_[0x3c];
     unsigned int unknown_3c_0_ : 30;
-    unsigned int unknown_3f_6_ : 1;
+    unsigned int isInBackLine_3f_6_ : 1;
     unsigned int unknown_3f_7_ : 1;
 };
 
 struct Struct_ov000_0217dcf0_2 {
     char unknown_0_[0x4c];
-    int unknown_4c_;
+    int memberIndex_4c_;
 #if defined(jpn)
     char unknown_50_[0x488 - 0x50];
 #else
@@ -52,13 +52,13 @@ extern "C" ARM void func_ov000_0217dcf0(char* arg0, int arg1, int arg2) {
         signed char var2 = *(signed char*)(arg0 + Enum_ov000_0217dcf0_7531);
         if (var2 < var1[0xf7c]) {
             struct Struct_ov000_0217dcf0_2* var3 = &((struct Struct_ov000_0217dcf0_2*)(arg0 + 0x958))[*(signed char*)(arg0 + var2 + 0x70)];
-            GameObject* var4 = var0->GetPartyMemberByIndex((signed char)var3->unknown_4c_);
+            GameObject* var4 = var0->GetPartyMemberByIndex((signed char)var3->memberIndex_4c_);
             if (var4 != NULL) {
                 struct Struct_ov000_0217dcf0* var5 = (struct Struct_ov000_0217dcf0*)var4->baseStats_;
-                unsigned short var6 = var5->unknown_3f_6_;
+                unsigned short var6 = var5->isInBackLine_3f_6_;
                 var6++;
                 var6 %= 2;
-                var5->unknown_3f_6_ = var6;
+                var5->isInBackLine_3f_6_ = var6;
                 RebuildBattleMenuWindowText_ov000_02176e3c(arg0, 0, *(signed char*)(arg0 + *(signed char*)(arg0 + Enum_ov000_0217dcf0_7528) + Enum_ov000_0217dcf0_7520), arg1, arg2, 0);
                 SendPartyTacticsAndPositions_ov017_021c847c();
             }
