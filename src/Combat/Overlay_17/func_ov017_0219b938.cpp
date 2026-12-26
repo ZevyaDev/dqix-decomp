@@ -13,9 +13,9 @@ struct Struct_ov017_0219b938 {
 #else
     char unknown1_0_[0x498];
 #endif
-    Model3D unknown_498_[2];
+    Model3D models_498_[2];
 
-    Model3D* inline_ov017_0219b938(int arg0) { return &unknown_498_[arg0]; }
+    Model3D* inline_ov017_0219b938(int arg0) { return &models_498_[arg0]; }
 };
 
 extern "C" struct Struct_ov017_0219b938* GetZone3D_02012fe4(void);

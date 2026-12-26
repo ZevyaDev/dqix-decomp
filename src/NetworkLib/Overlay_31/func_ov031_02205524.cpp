@@ -25,7 +25,7 @@ struct Struct_ov031_02205524_4 {
     Struct_ov031_02205620 unknown_f8_;
     int unknown_100_;
     int unknown_104_, unknown_108_;
-    Struct_ov031_02205524_3* unknown_10c_;
+    Struct_ov031_02205524_3* pSocket_10c_;
     char unknown_110_[1];
 };
 struct Struct_ov031_02205524_3 {
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov031_02205524(Struct_ov031_02205524_3* arg0, Struct_ov0
     if (arg1->unknown_6_) {
         Struct_ov031_02205524_4* var2 = (Struct_ov031_02205524_4*)var0;
         arg0->unknown_68_ = var2;
-        var2->unknown_10c_ = arg0;
+        var2->pSocket_10c_ = arg0;
         var0 = func_ov031_02205648((int)var2->unknown_110_, var2, &arg1->unknown_14_);
         var0 = func_ov031_02205620(var0, &arg0->unknown_48_, arg1->unknown_6_);
         var0 = func_ov031_02205620(var0, &arg0->unknown_58_, arg1->unknown_a_);

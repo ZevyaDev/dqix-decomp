@@ -5,7 +5,7 @@ struct Struct_ov031_0220528c;
 struct Struct_ov031_02206410_3 {
     unsigned char unknown_0_[0xf8];
     int unknown_f8_;
-    unsigned char* unknown_fc_;
+    unsigned char* pSendBuffer_fc_;
     unsigned short unknown_100_;
     unsigned char unknown_102_[0xa];
     Struct_ov031_0220528c* unknown_10c_;
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov031_02206410(Struct_ov031_02206410* arg0, const unsign
     if (!var1) return -33;
     if ((arg6 & 1) && arg0->socketType_73_ != 1) var1->unknown_d_ = 3;
     else var1->unknown_d_ = 0;
-    unsigned char* var2 = var0->unknown_fc_;
+    unsigned char* var2 = var0->pSendBuffer_fc_;
     int var3 = var0->unknown_f8_;
     int var4 = arg3 + arg2;
     if (var4 < var3) {

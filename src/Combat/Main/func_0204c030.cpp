@@ -60,7 +60,7 @@ struct Struct_0204c030 {
     Struct_0204c030_5* unknown_4_;
     unsigned char* unknown_8_;
     unsigned short* unknown_c_;
-    unsigned short* unknown_10_;
+    unsigned short* pTriangleIndices_10_;
     int unknown_14_;
     Struct_0204c030_3 unknown_18_;
     Vector3i unknown_30_;
@@ -148,7 +148,7 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
         int var17 = arg0->unknown_8_[var16];
         int var18 = arg0->unknown_c_[var16];
         for (int var19 = 0; var19 < var17; var19++) {
-            Struct_0204c030_5* var20 = &arg0->unknown_4_[arg0->unknown_10_[var18 + var19]];
+            Struct_0204c030_5* var20 = &arg0->unknown_4_[arg0->pTriangleIndices_10_[var18 + var19]];
             if (!var20->unknown_1b_0_) {
                 var20->unknown_1b_0_ = 1;
                 var0[var13++] = var20;

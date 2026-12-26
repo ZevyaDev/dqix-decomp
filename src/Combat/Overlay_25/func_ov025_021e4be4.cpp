@@ -42,7 +42,7 @@ struct Struct_ov025_021ef988_11 {
 
 struct Struct_ov025_021e4be4 {
     char unknown_0_[8];
-    char* unknown_8_;
+    char* pFileName_8_;
 };
 
 extern struct Struct_ov025_021ef988_11 data_ov025_021ef988;
@@ -65,7 +65,7 @@ extern "C" ARM int func_ov025_021e4be4(struct Struct_ov025_021e4be4* arg0) {
         var5++;
         var6++;
     } while (--var4);
-    strcat(var3, arg0->unknown_8_);
+    strcat(var3, arg0->pFileName_8_);
 
     void* var7;
     unsigned int var8;

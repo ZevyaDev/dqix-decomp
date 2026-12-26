@@ -43,7 +43,7 @@ struct Struct_ov003_0216efdc_4 {
 
 struct Struct_ov003_0216efdc_5 {
     unsigned char unknown_0_[0xb38];
-    int unknown_b38_;
+    int entryCount_b38_;
 };
 
 struct Struct_02010604_4 {
@@ -81,7 +81,7 @@ enum { Enum_ov003_0216efdc_6208 = 0x1840 };
 extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
     Struct_ov003_0216efdc_4 *var0     = (Struct_ov003_0216efdc_4 *) GetMessageWindow_020421a0();
     Struct_ov003_0216efdc_5 *var1 = (Struct_ov003_0216efdc_5 *) (GetZone3D_02012fe4() + Enum_ov003_0216efdc_6208);
-    int var2                = var1->unknown_b38_;
+    int var2                = var1->entryCount_b38_;
     int var3                  = arg0->step_2_;
     if (var3 == 0) {
         volatile unsigned short *var4 = (volatile unsigned short *) 0x4000008;

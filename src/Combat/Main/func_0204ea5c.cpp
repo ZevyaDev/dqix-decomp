@@ -26,7 +26,7 @@ struct Struct_0204cd60 {
     char unknown_b8_[2];
     short unknown_ba_;
     short unknown_bc_;
-    short unknown_be_;
+    short cursorMarkY_be_;
     char unknown_c0_[5];
     unsigned char flags_c5_;
     unsigned char unknown_c6_;

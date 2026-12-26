@@ -15,20 +15,20 @@ struct Struct_020be604_3 {
 };
 
 struct Struct_020d2d00_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_;
     Struct_020be604_3 unknown_2_;
 };
 
 struct Struct_020d2d00_3 {
-    unsigned long unknown_0_;
-    unsigned long unknown_4_;
+    unsigned long entryIndex_0_;
+    unsigned long subEntryIndex_4_;
 };
 
 struct Struct_020d2d00_4 {
     unsigned char unknown_0_[0x38];
-    unsigned long unknown_38_;
-    unsigned long unknown_3c_[1];
+    unsigned long entryCount_38_;
+    unsigned long entries_3c_[1];
 };
 
 struct Struct_020d2d00_5 {
@@ -53,12 +53,12 @@ struct Struct_020d2d00 {
 // USA: func_020d2d00
 extern "C" ARM int func_020d2d00(const Struct_020d2d00_4* arg0, Struct_020d2d00_2* arg1,
     Struct_020d2d00_3* arg2) {
-    if (arg2->unknown_0_ < arg0->unknown_38_) {
+    if (arg2->entryIndex_0_ < arg0->entryCount_38_) {
         do {
-            unsigned long var0 = arg0->unknown_3c_[arg2->unknown_0_];
-            arg1->unknown_0_ = var0;
+            unsigned long var0 = arg0->entries_3c_[arg2->entryIndex_0_];
+            arg1->kind_0_ = var0;
             var0 >>= 8;
-            switch (arg1->unknown_0_) {
+            switch (arg1->kind_0_) {
             case 1:
             case 2:
             case 3:
@@ -66,34 +66,34 @@ extern "C" ARM int func_020d2d00(const Struct_020d2d00_4* arg0, Struct_020d2d00_
             case 5:
                 *(Struct_020d2d00_5*)&arg1->unknown_2_ =
                     *(const Struct_020d2d00_5*)((const unsigned char*)arg0 + var0);
-                arg2->unknown_0_++;
+                arg2->entryIndex_0_++;
                 return true;
             case 16: {
                 const Struct_020d2d00_7* const var1 = (const Struct_020d2d00_7*)((const unsigned char*)arg0 + var0);
-                while (arg2->unknown_4_ < var1->unknown_1_ - var1->unknown_0_ + 1) {
+                while (arg2->subEntryIndex_4_ < var1->unknown_1_ - var1->unknown_0_ + 1) {
                     *(Struct_020d2d00_6*)arg1 =
-                        *(const Struct_020d2d00_6*)&var1->unknown_2_[arg2->unknown_4_];
-                    arg2->unknown_4_++;
+                        *(const Struct_020d2d00_6*)&var1->unknown_2_[arg2->subEntryIndex_4_];
+                    arg2->subEntryIndex_4_++;
                     return true;
                 }
                 break;
             }
             case 17: {
                 const Struct_020d2d00* const var2 = (const Struct_020d2d00*)((const unsigned char*)arg0 + var0);
-                while (arg2->unknown_4_ < 8) {
-                    if (var2->unknown_0_[arg2->unknown_4_] == 0)
+                while (arg2->subEntryIndex_4_ < 8) {
+                    if (var2->unknown_0_[arg2->subEntryIndex_4_] == 0)
                         break;
                     *(Struct_020d2d00_6*)arg1 =
-                        *(const Struct_020d2d00_6*)&var2->unknown_8_[arg2->unknown_4_];
-                    arg2->unknown_4_++;
+                        *(const Struct_020d2d00_6*)&var2->unknown_8_[arg2->subEntryIndex_4_];
+                    arg2->subEntryIndex_4_++;
                     return true;
                 }
                 break;
             }
             }
-            arg2->unknown_0_++;
-            arg2->unknown_4_ = 0;
-        } while (arg2->unknown_0_ < arg0->unknown_38_);
+            arg2->entryIndex_0_++;
+            arg2->subEntryIndex_4_ = 0;
+        } while (arg2->entryIndex_0_ < arg0->entryCount_38_);
     }
     return false;
 }

@@ -8,7 +8,7 @@
 
 struct Struct_ov006_02159108 {
 	unsigned char unknown_0_[R(0x40, 0x48)];
-	short** unknown_48_;
+	short** pItemIds_48_;
 	unsigned char** unknown_4c_;
 	unsigned short* pEntryCounts_50_;
 	unsigned char unknown_54_[0x372 - R(0x4c, 0x54)];
@@ -20,7 +20,7 @@ struct Struct_ov006_02159108 {
 
 // USA: func_ov006_02159108
 extern "C" ARM void func_ov006_02159108(struct Struct_ov006_02159108* arg0, int arg1, int arg2, int arg3) {
-	short* var0 = arg0->unknown_48_[arg1];
+	short* var0 = arg0->pItemIds_48_[arg1];
 	unsigned char* var1 = arg0->unknown_4c_[arg1];
 	unsigned short var2 = arg0->pEntryCounts_50_[arg1];
 	unsigned short var3;

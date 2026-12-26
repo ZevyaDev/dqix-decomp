@@ -7,7 +7,7 @@ struct Struct_ov025_021def64;
 
 struct Struct_ov025_021def64_2 {
     int coordinate_0_;
-    struct Struct_ov025_021def64_2* unknown_4_;
+    struct Struct_ov025_021def64_2* pPrevious_4_;
     struct Struct_ov025_021def64_2* pNext_8_;
     GameObject* pCombatant_c_;
 };

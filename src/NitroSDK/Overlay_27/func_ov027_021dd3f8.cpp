@@ -11,7 +11,7 @@ struct Struct_ov027_021dd3f8 {
 			unsigned int unknown_4_1_ : 31;
 		};
 	};
-	unsigned int unknown_8_;
+	unsigned int pFunction_8_;
 	unsigned int unknown_c_;
 };
 
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov027_021dd3f8(void* arg0, unsigned int arg1, unsigned 
 	int var4 = DisableIRQInterrupts();
 	var0->unknown_4_0_ = 1;
 	var0->unknown_4_1_ = var2;
-	var0->unknown_8_ = arg1;
+	var0->pFunction_8_ = arg1;
 	var0->unknown_c_ = arg2;
 
 	Struct_ov027_021dd3f8** var5 = (Struct_ov027_021dd3f8**)((char*)var1 + 0xc0);

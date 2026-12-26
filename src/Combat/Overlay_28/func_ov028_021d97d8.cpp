@@ -7,7 +7,7 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-struct Struct_ov028_021d97d8 { short unknown_0_; short unknown_2_; int unknown_4_; int unknown_8_; };
+struct Struct_ov028_021d97d8 { short unknown_0_; short height_2_; int unknown_4_; int unknown_8_; };
 struct Struct_ov028_021d97d8_2;
 extern "C" void func_ov028_021d999c(Struct_ov028_021d97d8_2* arg0, Struct_ov028_021d97d8* arg1);
 
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov028_021d97d8(void* arg0) {
     InitStaffRollLine_ov028_021d987c(&var0);
     var0.unknown_0_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
     var0.unknown_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-    var0.unknown_2_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
+    var0.height_2_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
     const char* var1 = (const char*)(void*)((Script::Parameter*)((struct Struct_0201c3a4*)((char*)arg0 + 0x18)))->ToString();
     if (var1 != 0) {
         int var2 = func_020d2ff0(var1);

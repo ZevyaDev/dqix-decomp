@@ -16,7 +16,7 @@ struct Struct_ov031_02205b48 {
 	short unknown_70_;
 	unsigned char unknown_72_;
 	signed char socketType_73_;
-	unsigned short unknown_74_;
+	unsigned short localPort_74_;
 };
 
 extern "C" void* func_ov031_02205c50(struct Struct_ov031_02205b48* arg0, int* arg1,
@@ -66,8 +66,8 @@ extern "C" ARM int func_ov031_02205b48(struct Struct_ov031_02205b48* arg0, void*
 			*arg3 = var1;
 			*arg4 = var3;
 		}
-		if (arg0->unknown_74_ == 0) {
-			arg0->unknown_74_ = var0;
+		if (arg0->localPort_74_ == 0) {
+			arg0->localPort_74_ = var0;
 		}
 	}
 	SetIRQInterruptState(var5);

@@ -23,7 +23,7 @@ extern const Struct_020ee218 data_020ee218;
 
 struct Struct_020d6d90_3 {
     char unknown_0_[0xa20];
-    Struct_020d6d90* unknown_a20_;
+    Struct_020d6d90* pEffects_a20_;
     char unknown_a24_[0xa3c - 0xa24];
     unsigned char unknown_a3c_;
 };
@@ -37,7 +37,7 @@ extern "C" ARM int func_020d6d90(Struct_020d6d90_3* arg0, const void* arg1, Safe
     Struct_020d6d90* var4;
 
     arg0->unknown_a3c_ = 0;
-    arg0->unknown_a20_ = NULL;
+    arg0->pEffects_a20_ = NULL;
 
     ((TextureArena*)(arg3))->Restore();
 
@@ -61,7 +61,7 @@ extern "C" ARM int func_020d6d90(Struct_020d6d90_3* arg0, const void* arg1, Safe
                     if (var4 != NULL) {
                         var4->pNext_1ec_ = var7;
                     } else {
-                        arg0->unknown_a20_ = var7;
+                        arg0->pEffects_a20_ = var7;
                     }
                     var4 = var7;
                 }

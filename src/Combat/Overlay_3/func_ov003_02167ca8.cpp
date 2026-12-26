@@ -36,7 +36,7 @@ struct Struct_ov003_02167ca8 {
     char unknown_14_[0x2e - 0x14];
     char unknown_2e_[0x30];
     char unknown_5e_[0x76 - 0x5e];
-    signed char unknown_76_;
+    signed char memberIndex_76_;
 };
 
 // USA: func_ov003_02167ca8
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8_2* arg0) {
 extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8* arg0) {
     Struct_ov003_02167ca8_3* var19 = (Struct_ov003_02167ca8_3*)func_02086e50(
         (Struct_02086e50*)GetParty_02010828(GameState::GetInstance()),
-        arg0->unknown_76_);
+        arg0->memberIndex_76_);
     if (var19 == 0) {
         return;
     }

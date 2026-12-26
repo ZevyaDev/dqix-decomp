@@ -20,7 +20,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" int func_ov023_021fad84(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
 
 struct Struct_ov011_02185d04 {
-    void* unknown_0_;
+    void* pVtable_0_;
     char unknown_4_[R(0x50,0x4c) - 4];
 };
 extern char data_ov024_021fec60;
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov011_02185d04(struct ScriptValue_ov011_02184c30* arg0) 
     if (!var6) return 0;
 
     Struct_ov011_02185d04 var7;
-    var7.unknown_0_ = &data_ov024_021fec60;
+    var7.pVtable_0_ = &data_ov024_021fec60;
     memcpy(var6, &var7, R(0x50,0x4c));
 
     if (!func_ov023_021fad84(var6, var4, var0, var1, var2, var3)) return 0;

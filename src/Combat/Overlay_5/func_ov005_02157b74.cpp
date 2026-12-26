@@ -19,7 +19,7 @@ struct GameState;
 
 struct Struct_ov005_02157b74_4 {
     unsigned int unknown_0_0_ : 27;
-    unsigned int unknown_3_3_ : 2;
+    unsigned int equipSoundKind_3_3_ : 2;
     unsigned int unknown_3_5_ : 3;
 };
 
@@ -304,9 +304,9 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         QueuePartyMemberStatusPacket_ov017_021c9e00(var4, 0, 0, 1);
     }
 
-    if (var13->unknown_0_->unknown_3_3_ == 1) {
+    if (var13->unknown_0_->equipSoundKind_3_3_ == 1) {
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 3, 0);
-    } else if (var13->unknown_0_->unknown_3_3_ == 2) {
+    } else if (var13->unknown_0_->equipSoundKind_3_3_ == 2) {
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 4, 0);
     }
 

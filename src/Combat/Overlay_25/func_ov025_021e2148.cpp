@@ -20,7 +20,7 @@ struct Struct_ov025_021e2148_2 {
     Struct_ov025_021e2148_4* unknown_0_;
     int unknown_4_;
     unsigned char unknown_8_[12];
-    unsigned char unknown_14_;
+    unsigned char blockedCellCount_14_;
 };
 
 struct Struct_ov025_021e2148_3 {
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov025_021e2148(Struct_ov025_021e2148_2* arg0, int arg1, 
     var1.pHead_0_ = NULL;
 
     unsigned char* var2 = arg0->unknown_8_;
-    for (int var3 = 0; var3 < arg0->unknown_14_; var3++) {
+    for (int var3 = 0; var3 < arg0->blockedCellCount_14_; var3++) {
         int var4 = var2[var3];
         if (arg0->unknown_4_ <= var4) {
             return 0;

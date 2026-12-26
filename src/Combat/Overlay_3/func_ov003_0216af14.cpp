@@ -28,7 +28,7 @@ struct Struct_ov003_0216af14_2 {
     unsigned char unknown_12c4_[Enum_ov003_0216af14_4820 - Enum_ov003_0216af14_4804];
     SafeAllocator unknown_12d4_;
     unsigned char unknown_12e8_[Enum_ov003_0216af14_5098 - Enum_ov003_0216af14_4820 - sizeof(SafeAllocator)];
-    unsigned char unknown_13ea_;
+    unsigned char isFontLoadEnabled_13ea_;
     unsigned char unknown_13eb_;
     unsigned char unknown_13ec_;
 };
@@ -65,7 +65,7 @@ extern "C" ARM int func_ov003_0216af14(Struct_ov003_0216af14_2* arg0) {
         func_ov003_0216d818((char*)arg0);
         return 0;
     }
-    if (arg0->unknown_13ea_ != 0) {
+    if (arg0->isFontLoadEnabled_13ea_ != 0) {
         UpdateInnReceptionFontLoad_ov003_0216d84c(arg0);
         if (arg0->unknown_13ec_ & 1) return 1;
     }

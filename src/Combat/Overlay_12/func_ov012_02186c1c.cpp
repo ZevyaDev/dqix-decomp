@@ -112,7 +112,7 @@ struct ProfileMenu_ov012_02186a7c;
 struct Struct_ov012_02186c1c_3 {
     char unknown_0_[4];
     unsigned int unknown_4_0_ : 9;
-    int unknown_5_1_ : 10;
+    int locationId_5_1_ : 10;
     unsigned int unknown_6_3_ : 13;
 };
 struct Struct_01ff8b48_9 {
@@ -158,7 +158,7 @@ extern "C" void CloseProfileChoiceWindows_ov012_0218930c(Struct_ov012_02185ab8*,
 extern "C" ARM void func_ov012_02186c1c(Struct_ov012_02185ab8* arg0) {
     if (arg0->unknown_1370_ == 0) {
         arg0->unknown_13a0_ = 0;
-        int var5 = inline_ov012_02186c1c_2(GameState::GetInstance())->unknown_5_1_;
+        int var5 = inline_ov012_02186c1c_2(GameState::GetInstance())->locationId_5_1_;
         int var6;
         if (var5 < 100) var6 = 2;
         else if (var5 < 200) var6 = 0;
@@ -202,7 +202,7 @@ extern "C" ARM void func_ov012_02186c1c(Struct_ov012_02185ab8* arg0) {
         case 3: {
             GameState* var8 = GameState::GetInstance();
             const char* var9 = (const char*)FindStringInList_02072a68(&arg0->unknown_133c_, 0x6d);
-            inline_ov012_02186c1c_2(var8)->unknown_5_1_ = 300;
+            inline_ov012_02186c1c_2(var8)->locationId_5_1_ = 300;
             memset(arg0->unknown_1440_, 0, sizeof(arg0->unknown_1440_));
             int var10 = strlen(var9);
             memcpy(arg0->unknown_1440_, var9, var10);

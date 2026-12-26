@@ -13,8 +13,8 @@ extern struct Struct_0214e33c data_0214e33c;
 
 struct Struct_020d78e0 {
     short unknown_0_;
-    short unknown_2_;
-    int unknown_4_;
+    short messageId_2_;
+    int pText_4_;
     void* unknown_8_;
 };
 
@@ -28,8 +28,8 @@ extern "C" ARM void func_020d78e0(void** arg0, void* arg1) {
     *var0 = var1;
     if (var1 == NULL) return;
     var1->unknown_0_ = -1;
-    var1->unknown_2_ = -1;
-    var1->unknown_4_ = 0;
+    var1->messageId_2_ = -1;
+    var1->pText_4_ = 0;
     var1->unknown_8_ = NULL;
     memcpy(*var0, arg1, 8);
 }
