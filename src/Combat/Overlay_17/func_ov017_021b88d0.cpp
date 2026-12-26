@@ -19,7 +19,7 @@ struct Struct_ov017_021b88d0 {
 
 struct Struct_ov017_021b88d0_2 {
     unsigned char unknown_0_[3];
-    unsigned char unknown_3_;
+    unsigned char pendingJoinCount_3_;
 };
 
 struct Struct_ov017_021b88d0_3 {
@@ -35,7 +35,7 @@ struct Struct_ov017_021b88d0_3 {
     struct Struct_ov000_0215fab0* pBattle_6b0_;
     unsigned short state_6b4_;
     char unknown_6b6_[0x6c0 - 0x6b6];
-    struct Struct_ov017_021b88d0_2 unknown_6c0_;
+    struct Struct_ov017_021b88d0_2 pendingJoins_6c0_;
 };
 
 extern "C" void __clear(void* arg0, int arg1);
@@ -77,7 +77,7 @@ extern "C" ARM void func_ov017_021b88d0(struct Struct_ov017_021b88d0_3* arg0, in
             if (arg0->pBattle_6b0_ != 0) {
                 AddPendingBattleJoin_ov000_0215fab0(arg0->pBattle_6b0_, var2[var6]);
             } else {
-                arg0->unknown_6c0_.unknown_0_[arg0->unknown_6c0_.unknown_3_++] = var2[var6];
+                arg0->pendingJoins_6c0_.unknown_0_[arg0->pendingJoins_6c0_.pendingJoinCount_3_++] = var2[var6];
             }
             struct Struct_ov017_021b88d0* var7 =
                 (struct Struct_ov017_021b88d0*)GetPartyMemberBaseByIndex_0200ff1c(var0, var2[var6]);

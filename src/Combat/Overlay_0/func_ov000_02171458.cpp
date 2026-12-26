@@ -13,7 +13,7 @@ struct Struct_0201099c_3;
 
 struct Struct_0203c108_3 {
     char unknown_0_[0x14];
-    short unknown_14_;
+    short slotIndex_14_;
 };
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
 

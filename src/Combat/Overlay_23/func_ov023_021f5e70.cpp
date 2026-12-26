@@ -57,7 +57,7 @@ struct Struct_ov023_021f5e70
     char unknown1_0_[0x5e6c];
 #endif
 
-    Struct_ov023_021f5e70_4 unknown_5e6c_;
+    Struct_ov023_021f5e70_4 dqvcBlock_5e6c_;
 };
 
 struct Struct_ov023_021f5e70_2
@@ -87,7 +87,7 @@ extern "C" ARM int func_ov023_021f5e70(unsigned char* arg0, int arg1, void* arg2
     InitRC4State_ov031_022118a8(&var3, var4, strlen(var4));
     ApplyRC4Keystream_ov031_02211938(&var3, arg0, arg1 - 4, arg2);
     arg0 = (unsigned char*)arg2;
-    Struct_ov023_021f5e70_4* var5 = &((Struct_ov023_021f5e70*)GameState::GetInstance())->unknown_5e6c_;
+    Struct_ov023_021f5e70_4* var5 = &((Struct_ov023_021f5e70*)GameState::GetInstance())->dqvcBlock_5e6c_;
     data_ov023_021fff08.unknown_2_ = 0;
     data_ov023_021fff08.unknown_3_ = 0;
     data_ov023_021fff08.pDqvcBlock_c_ = var5;

@@ -3,9 +3,9 @@
 
 struct Struct_ov031_02249ad4_2 {
     const signed char* unknown_0_;
-    const signed char* unknown_4_;
+    const signed char* pPreReorderXorKey_4_;
     const signed char* unknown_8_;
-    const signed char* unknown_c_;
+    const signed char* pPostReorderXorKey_c_;
 };
 
 extern Struct_ov031_02249ad4_2 gSSIDXorKeys_ov031_02249ad4;
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_02215948(const unsigned char* arg0, unsigned char
     {
         int var4 = 0;
         do {
-            arg1[var4] ^= gSSIDXorKeys_ov031_02249ad4.unknown_4_[var4];
+            arg1[var4] ^= gSSIDXorKeys_ov031_02249ad4.pPreReorderXorKey_4_[var4];
             var4++;
         } while (var4 < 13);
     }
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_02215948(const unsigned char* arg0, unsigned char
     {
         int var11 = 0;
         do {
-            arg1[var11] ^= gSSIDXorKeys_ov031_02249ad4.unknown_c_[var11];
+            arg1[var11] ^= gSSIDXorKeys_ov031_02249ad4.pPostReorderXorKey_c_[var11];
             var11++;
         } while (var11 < 13);
     }

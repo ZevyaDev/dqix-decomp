@@ -28,12 +28,12 @@ struct Struct_ov000_02171ffc_2 {
 
 struct Struct_ov000_02171ffc_3 {
     char unknown_0_[LOW_REGION(0x144, 0x150)];
-    struct Struct_ov000_02171ffc_2* unknown_150_;
+    struct Struct_ov000_02171ffc_2* pPartyMemberData_150_;
 };
 
 struct Struct_ov000_02171ffc_4 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov000_0215767c_8 {
@@ -90,8 +90,8 @@ extern "C" ARM int func_ov000_02171ffc(struct Struct_ov000_0215ab88* arg0) {
     if (var1 == 1) {
         if (var0 != 0) {
             struct Struct_ov000_02171ffc_4* var5 = (struct Struct_ov000_02171ffc_4*)GetEquippedWeaponItemData_02054000((struct PartyMember_02054000*)var0);
-            if (var5 != 0 && var5->unknown_18_ > 0) {
-                struct Struct_ov000_02171ffc* var6 = &var0->unknown_150_->unknown_2f4_;
+            if (var5 != 0 && var5->itemId_18_ > 0) {
+                struct Struct_ov000_02171ffc* var6 = &var0->pPartyMemberData_150_->unknown_2f4_;
                 if (var6->unknown_0_1_) {
                     var2 = 3;
                 } else if (var6->unknown_0_0_) {
@@ -109,10 +109,10 @@ extern "C" ARM int func_ov000_02171ffc(struct Struct_ov000_0215ab88* arg0) {
     }
     if (var2 == 6 && var0 != 0) {
 #if defined(jpn)
-        var2 = HasLearnedSkillEntry_02083b00((unsigned char*)var0->unknown_150_, 0xe6) ? 3 : 2;
+        var2 = HasLearnedSkillEntry_02083b00((unsigned char*)var0->pPartyMemberData_150_, 0xe6) ? 3 : 2;
 #else
         var2 = 2;
-        if (HasLearnedSkillEntry_02083b00((unsigned char*)var0->unknown_150_, 0xe6)) {
+        if (HasLearnedSkillEntry_02083b00((unsigned char*)var0->pPartyMemberData_150_, 0xe6)) {
             var2 = 3;
         }
 #endif

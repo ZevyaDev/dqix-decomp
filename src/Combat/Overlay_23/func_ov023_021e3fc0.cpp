@@ -9,7 +9,7 @@
 #define REG_POLYGON_ATTR (*(volatile unsigned int*)0x04000500)
 #define REG_TEXTURE_PARAM (*(volatile unsigned int*)0x04000504)
 
-struct Struct_02000c9c_69 { unsigned char unknown_0_[4]; unsigned short unknown_4_; };
+struct Struct_02000c9c_69 { unsigned char unknown_0_[4]; unsigned short currHP_4_; };
 struct Struct_ov023_021e3fc0_3 {
     unsigned char unknown_0_[0x16c];
     short unknown_16c_[0x198];
@@ -33,7 +33,7 @@ struct Struct_ov023_021e3fc0_4 {
 #endif
 
     Struct_ov023_021e3fc0_3* unknown_150_;
-    int inline_ov023_021e3fc0_2() const { return unknown_130_->unknown_4_; }
+    int inline_ov023_021e3fc0_2() const { return unknown_130_->currHP_4_; }
     Struct_ov023_021e3fc0_3* inline_ov023_021e3fc0() const { return unknown_150_; }
 };
 struct Struct_ov023_021e3fc0 {

@@ -53,7 +53,7 @@ struct Struct_ov003_0215e510_2 {
     struct Struct_0201c1c8 unknown_8_;
     struct Struct_0201c1c8 unknown_10_;
     struct Struct_0201c3a4 unknown_18_;
-    struct Struct_0201c3a4 unknown_20_;
+    struct Struct_0201c3a4 alternateText_20_;
     struct Struct_0201c1c8 unknown_28_;
     struct Struct_0201c1c8 unknown_30_;
     struct Struct_0201c1c8 unknown_38_;
@@ -84,7 +84,7 @@ extern "C" ARM int func_ov003_0215e510(struct Struct_ov003_0215e510_2* arg0) {
         }
     }
 
-    char* var4 = (char*)(void*)((Script::Parameter*)&arg0->unknown_20_)->ToString();
+    char* var4 = (char*)(void*)((Script::Parameter*)&arg0->alternateText_20_)->ToString();
     if (var4 != NULL) {
         int var5 = func_020d2ff0(var4);
         if (var5 != 0) {

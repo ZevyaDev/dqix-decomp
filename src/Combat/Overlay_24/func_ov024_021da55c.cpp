@@ -17,7 +17,7 @@ extern struct Struct_ov024_021ff1e0 gActionDamageMethods_ov024_021ff1e0[0x43];
 struct Struct_ov024_021da55c {
     char unknown_0_[0x18];
     unsigned int unknown_18_0_ : 18;
-    unsigned int unknown_1a_2_ : 9;
+    unsigned int damageMethodIndex_1a_2_ : 9;
     unsigned int unknown_1b_3_ : 5;
 };
 
@@ -42,7 +42,7 @@ extern "C" ARM int func_ov024_021da55c(int* arg0, int arg1, int arg2, int arg3, 
     if (arg5 == NULL) {
         return arg6;
     }
-    unsigned int var2 = arg5->unknown_1a_2_;
+    unsigned int var2 = arg5->damageMethodIndex_1a_2_;
     if (var2 >= 0x43) {
         return arg6;
     }

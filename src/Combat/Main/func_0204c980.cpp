@@ -5,8 +5,8 @@
 
 struct Struct_0204c980_2 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 4;
-    unsigned char unknown_1c_4_ : 4;
+    unsigned char isSubScreen_1c_0_ : 4;
+    unsigned char bgIndex_1c_4_ : 4;
 };
 
 struct Struct_0204c980 {
@@ -51,7 +51,7 @@ typedef void (*Type_0204c980)(const void*, unsigned int, unsigned int);
 
 inline int inline_0204c980(int arg0, int arg1) { return ((int)GetCharVRAMLoadProc(arg1, arg0)); }
 
-inline int inline_0204c980_2(Struct_0204c980_2* arg0) { return arg0->unknown_1c_4_; }
+inline int inline_0204c980_2(Struct_0204c980_2* arg0) { return arg0->bgIndex_1c_4_; }
 
 // USA: func_0204c980
 #if defined(jpn)
@@ -76,7 +76,7 @@ extern "C" ARM void func_0204c980(Struct_0204c980* arg0, const char* arg1, unsig
         func_0204cd60(arg0, var3, var4, arg6);
 #endif
         arg0->characterDataOffset_a0_ = arg2;
-        Type_0204c980 var5 = (Type_0204c980)inline_0204c980(inline_0204c980_2(arg0->pBGLayer_4_), arg0->pBGLayer_4_->unknown_1c_0_);
+        Type_0204c980 var5 = (Type_0204c980)inline_0204c980(inline_0204c980_2(arg0->pBGLayer_4_), arg0->pBGLayer_4_->isSubScreen_1c_0_);
         CleanInvalidateCacheRange((const void*)(arg0->pCharacterData_8_), arg0->characterDataSize_a4_);
         var5(arg0->pCharacterData_8_, arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);
         if (arg0->flags_c5_ & 1) {

@@ -16,7 +16,7 @@ struct Struct_02099d34
     unsigned short fourColorSkinPalettes_48_[8][4];
     unsigned short eightColorSkinPalettes_88_[8][8];
     unsigned short unknown_108_[8][2];
-    unsigned short unknown_128_;
+    unsigned short edgeColor_128_;
 };
 
 struct Struct_ov015_0218c03c_2
@@ -48,7 +48,7 @@ extern const Struct_ov015_02193d9c data_ov015_02193d9c;
 // USA: func_ov015_0218eb04
 extern "C" ARM void func_ov015_0218eb04(Struct_ov015_0218c03c_2* arg0)
 {
-    unsigned short var0 = GetCharacterPalettes_02099cac()->unknown_128_;
+    unsigned short var0 = GetCharacterPalettes_02099cac()->edgeColor_128_;
     unsigned short var1[8] = {var0, var0, var0, var0, var0, var0, var0, var0};
     func_020c555c((int)var1);
     arg0->quadCount_36_ = 0;

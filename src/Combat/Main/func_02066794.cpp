@@ -76,10 +76,10 @@ struct Struct_020657c8 {
 
 struct Struct_020657c8_2 {
     unsigned char unknown_0_[0x870];
-    int unknown_9a0_;
+    int messageState_9a0_;
     int unknown_9a4_;
-    int unknown_9a8_;
-    int unknown_9ac_;
+    int holdTicks_9a8_;
+    int holdElapsedTicks_9ac_;
     int unknown_9b0_;
     unsigned char unknown_9b4_[0x1000 - 0x884];
     struct Struct_020657c8 unknown_1000_;
@@ -856,19 +856,19 @@ extern "C" ARM int func_020657c8(struct Struct_020657c8_2* arg0, int arg1) {
     const char var4 = 0xf;
     const int var2 = 0x8444;
     if (var0 & 4) {
-        if (arg0->unknown_9a0_ == 0) {
+        if (arg0->messageState_9a0_ == 0) {
             if (var0 & 8) {
                 arg0->unknown_9b0_ = arg0->unknown_9b0_ + var2;
                 if (arg0->unknown_9b0_ >= var3) {
                     arg0->unknown_9b0_ = var3;
-                    arg0->unknown_9ac_ = 0;
+                    arg0->holdElapsedTicks_9ac_ = 0;
                     arg0->unknown_1000_.unknown_95b_ &= ~8;
                     arg0->unknown_1000_.unknown_95b_ |= 0x10;
                 }
             } else if (var0 & 0x10) {
-                arg0->unknown_9ac_ = arg0->unknown_9ac_ + arg1;
-                if (arg0->unknown_9a8_ <= arg0->unknown_9ac_) {
-                    arg0->unknown_9ac_ = arg0->unknown_9a8_;
+                arg0->holdElapsedTicks_9ac_ = arg0->holdElapsedTicks_9ac_ + arg1;
+                if (arg0->holdTicks_9a8_ <= arg0->holdElapsedTicks_9ac_) {
+                    arg0->holdElapsedTicks_9ac_ = arg0->holdTicks_9a8_;
                     arg0->unknown_1000_.unknown_95b_ &= ~0x10;
                     arg0->unknown_1000_.unknown_95b_ |= 0x20;
                 }

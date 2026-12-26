@@ -128,8 +128,8 @@ extern char gRealmOfTheMightyMenuFileName_020f0b56[];
 
 struct Struct_0206f81c_6 {
     char unknown_0_[0x164 - sizeof(SafeAllocator)];
-    SafeAllocator unknown_150_[2];
-    SafeAllocator* inline_0206f81c(int arg0) { return &unknown_150_[arg0]; }
+    SafeAllocator allocators_150_[2];
+    SafeAllocator* inline_0206f81c(int arg0) { return &allocators_150_[arg0]; }
 };
 
 struct ItemContext_0206f81c_7 {

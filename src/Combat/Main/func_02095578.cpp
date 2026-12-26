@@ -20,8 +20,8 @@ extern char data_02109418[] __attribute__((aligned(4)));
 
 struct Struct_02095578_2 {
     char unknown_0_[0x164 - sizeof(SafeAllocator)];
-    SafeAllocator unknown_150_[2];
-    SafeAllocator* inline_02095578(int arg0) { return &unknown_150_[arg0]; }
+    SafeAllocator allocators_150_[2];
+    SafeAllocator* inline_02095578(int arg0) { return &allocators_150_[arg0]; }
 };
 
 // USA: LoadZoneQuestRecords_02095578

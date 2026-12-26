@@ -90,11 +90,11 @@ struct Struct_ov000_021620f0_4 {
 };
 
 struct Struct_ov000_021620f0_5 {
-    Random unknown_0_;
+    Random random_0_;
     unsigned char unknown_20_[0x81b0 - sizeof(Random)];
     Struct_ov000_021620f0_4 encounter_81b0_;
 
-    Random* inline_ov000_021620f0() { return &unknown_0_; }
+    Random* inline_ov000_021620f0() { return &random_0_; }
 };
 
 struct Struct_ov000_021620f0_6 {

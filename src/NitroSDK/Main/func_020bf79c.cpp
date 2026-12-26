@@ -8,8 +8,8 @@ extern "C" void func_020bf658(struct Struct_020bf658_2* arg0);
 
 struct Struct_020bf79c {
     struct {
-        short unknown_0_;
-        unsigned char unknown_2_;
+        short currentSample_0_;
+        unsigned char stepTableIndex_2_;
         unsigned char unknown_3_;
     };
 };
@@ -99,8 +99,8 @@ static inline short inline_020bf79c(int arg0, Struct_020bf79c* arg1) {
     int var2;
     int var3;
 
-    var1 = arg1->unknown_0_;
-    var2 = arg1->unknown_2_;
+    var1 = arg1->currentSample_0_;
+    var2 = arg1->stepTableIndex_2_;
 
     var0 = gNibbleDecodeStepSizes_020e9348[var2];
 
@@ -122,8 +122,8 @@ static inline short inline_020bf79c(int arg0, Struct_020bf79c* arg1) {
     if (var2 < 0) var2 = 0;
     else if (var2 > 89 - 1) var2 = 89 - 1;
 
-    arg1->unknown_0_ = (short)var1;
-    arg1->unknown_2_ = (unsigned char)var2;
+    arg1->currentSample_0_ = (short)var1;
+    arg1->stepTableIndex_2_ = (unsigned char)var2;
 
     return (short)var1;
 }

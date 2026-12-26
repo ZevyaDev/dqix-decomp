@@ -29,7 +29,7 @@ struct Struct_ov024_021df924_9 {
 };
 struct Struct_ov024_021df924_10 {
     char unknown_0_[4];
-    unsigned int unknown_4_0_ : 10;
+    unsigned int deftness_4_0_ : 10;
     unsigned int unknown_5_2_ : 22;
 };
 struct Struct_ov024_021df924_11 : GameObject {
@@ -54,7 +54,7 @@ struct Struct_ov024_021df924_12 {
 struct Struct_ov024_021df924_13 {
     char unknown_0_[0x1c];
     unsigned char unknown_1c_0_ : 7;
-    unsigned char unknown_1c_7_ : 1;
+    unsigned char isCriticalHit_1c_7_ : 1;
 };
 struct Struct_ov024_021df924 {
     char unknown_0_[0x8e4a];
@@ -64,13 +64,13 @@ struct Struct_ov024_021df924_2 {
     int unknown_0_;
     Struct_ov024_021df924_12* unknown_4_;
     int unknown_8_;
-    Struct_ov024_021df924_13* unknown_c_;
+    Struct_ov024_021df924_13* pTarget_c_;
     Struct_ov024_021df924* unknown_10_;
 };
 struct Struct_ov024_021df924_3 {
     unsigned int unknown_0_0_ : 10;
     unsigned int unknown_1_2_ : 10;
-    unsigned int unknown_2_4_ : 10;
+    unsigned int thirdMessageId_2_4_ : 10;
     unsigned int unknown_3_6_ : 2;
 };
 struct Struct_ov024_021df924_4 {
@@ -133,7 +133,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
     unsigned short* var5;
     var4 = var2->unknown_2_;
     var5 = var2->unknown_4_;
-    short var6 = (unsigned short)var0->pPartyMemberData_150_->unknown_4_0_;
+    short var6 = (unsigned short)var0->pPartyMemberData_150_->deftness_4_0_;
     Random* var7 = (Random*)arg0->unknown_10_;
     float var8[2];
     var8[0] = NextRandomFloatBetween(var7, 0.0f, 100.0f);
@@ -224,12 +224,12 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
     } else if (!var9) {
         var28 = 0x25a;
     } else {
-        var28 = arg3->unknown_24_.unknown_2_4_;
+        var28 = arg3->unknown_24_.thirdMessageId_2_4_;
     }
     SetBattleRecords_020ac494(var26);
     void* var29 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
     if (!var29) return 0;
     if (var28) AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var29, var28);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var29, var1, 0, 0, 0, arg0->unknown_c_->unknown_1c_7_ != 0);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var29, var1, 0, 0, 0, arg0->pTarget_c_->isCriticalHit_1c_7_ != 0);
     return var29;
 }

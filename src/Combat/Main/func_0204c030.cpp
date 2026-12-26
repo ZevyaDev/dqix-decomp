@@ -21,8 +21,8 @@ struct Struct_0204c030_4 {
     short unknown_c_;
     char unknown_e_[0x18 - 0x0e];
     short unknown_18_;
-    unsigned int unknown_1c_;
-    unsigned int unknown_20_;
+    unsigned int columnCount_1c_;
+    unsigned int rowCount_20_;
 };
 
 struct Struct_0204c030_5 {
@@ -100,38 +100,38 @@ extern "C" ARM int func_0204c030(Struct_0204c030* arg0, Struct_0204c030_2* arg1,
         var2 = arg0->unknown_48_;
     } else {
         int var5 = (int)((float)fix32_Divide(var4 - arg0->unknown_0_->unknown_c_, arg0->unknown_0_->unknown_18_) / 4096.0f);
-        if (var5 >= 0 && var5 < arg0->unknown_0_->unknown_20_) {
+        if (var5 >= 0 && var5 < arg0->unknown_0_->rowCount_20_) {
             bool var6 = false;
             if (var5 % 2 == 0) {
                 int var7 = (int)((float)fix32_Divide(var3 - arg0->unknown_0_->unknown_8_, arg0->unknown_0_->unknown_18_) / 4096.0f);
-                if (var7 >= 0 && var7 < arg0->unknown_0_->unknown_1c_) var6 = true;
+                if (var7 >= 0 && var7 < arg0->unknown_0_->columnCount_1c_) var6 = true;
                 if (var6) {
-                    int var8 = var5 * arg0->unknown_0_->unknown_1c_ + var7 + var5 / 2;
-                    unsigned int var9 = arg0->unknown_0_->unknown_1c_;
+                    int var8 = var5 * arg0->unknown_0_->columnCount_1c_ + var7 + var5 / 2;
+                    unsigned int var9 = arg0->unknown_0_->columnCount_1c_;
                     var1[var2++] = var8;
                     if (var5 > 0) {
-                        var1[var2++] = var8 - arg0->unknown_0_->unknown_1c_;
-                        var1[var2++] = var8 - arg0->unknown_0_->unknown_1c_ - 1;
+                        var1[var2++] = var8 - arg0->unknown_0_->columnCount_1c_;
+                        var1[var2++] = var8 - arg0->unknown_0_->columnCount_1c_ - 1;
                     }
-                    if (var5 < arg0->unknown_0_->unknown_20_ - 1) {
-                        var1[var2++] = var8 + arg0->unknown_0_->unknown_1c_;
-                        var1[var2++] = var8 + arg0->unknown_0_->unknown_1c_ + 1;
+                    if (var5 < arg0->unknown_0_->rowCount_20_ - 1) {
+                        var1[var2++] = var8 + arg0->unknown_0_->columnCount_1c_;
+                        var1[var2++] = var8 + arg0->unknown_0_->columnCount_1c_ + 1;
                     }
                     if (var7 > 0) var1[var2++] = var8 - 1;
                     if (var7 < var9 - 1) var1[var2++] = var8 + 1;
                 }
             } else {
                 int var10 = (int)((float)fix32_Divide(var3 - arg0->unknown_0_->unknown_8_ + arg0->unknown_0_->unknown_18_ / 2, arg0->unknown_0_->unknown_18_) / 4096.0f);
-                if (var10 >= 0 && var10 < arg0->unknown_0_->unknown_1c_ + 1) var6 = true;
+                if (var10 >= 0 && var10 < arg0->unknown_0_->columnCount_1c_ + 1) var6 = true;
                 if (var6) {
-                    int var11 = var5 * arg0->unknown_0_->unknown_1c_ + var10 + var5 / 2;
-                    unsigned int var12 = arg0->unknown_0_->unknown_1c_;
+                    int var11 = var5 * arg0->unknown_0_->columnCount_1c_ + var10 + var5 / 2;
+                    unsigned int var12 = arg0->unknown_0_->columnCount_1c_;
                     var1[var2++] = var11;
                     if (var5 > 0) {
                         if (var10 > 0) var1[var2++] = var11 - var12 - 1;
                         if (var10 < var12) var1[var2++] = var11 - var12;
                     }
-                    if (var5 < arg0->unknown_0_->unknown_20_ - 1) {
+                    if (var5 < arg0->unknown_0_->rowCount_20_ - 1) {
                         if (var10 > 0) var1[var2++] = var11 + var12;
                         if (var10 < var12) var1[var2++] = var11 + var12 + 1;
                     }

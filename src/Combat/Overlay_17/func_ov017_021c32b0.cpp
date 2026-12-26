@@ -25,9 +25,9 @@ struct Struct_ov017_021c32b0_6 {
 #else
     unsigned char unknown1_0_[0x154];
 #endif
-    Struct_ov017_021c32b0_5* unknown_154_;
+    Struct_ov017_021c32b0_5* pModelMemory_154_;
 };
-struct Struct_ov017_021c32b0_7 { char unknown_0_[0x568]; unsigned short unknown_568_; };
+struct Struct_ov017_021c32b0_7 { char unknown_0_[0x568]; unsigned short objectIndex_568_; };
 extern "C" void ClearGameObjectByIndex_0200fd48(GameState*, int);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
 extern "C" Struct_ov017_021c32b0_7* func_02053c6c(unsigned char*);
@@ -82,8 +82,8 @@ extern "C" ARM void func_ov017_021c32b0(Struct_ov017_021c32b0* arg0, int arg1) {
         Struct_ov017_021c32b0_6* var8 = (Struct_ov017_021c32b0_6*)GetPartyMemberBaseByIndex_0200ff1c(var3, var7);
         if (var8) {
             Struct_ov017_021c32b0_7* var9 = func_02053c6c((unsigned char*)var8);
-            if (var9) var9->unknown_568_ = var7;
-            if (var8->unknown_154_) var8->unknown_154_->unknown_0_ = var7;
+            if (var9) var9->objectIndex_568_ = var7;
+            if (var8->pModelMemory_154_) var8->pModelMemory_154_->unknown_0_ = var7;
         }
         memcpy(&var2->unknown_445c_[var7], &var1[var6], sizeof(Struct_ov017_021c32b0_2));
         var6++;

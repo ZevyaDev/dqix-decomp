@@ -19,7 +19,7 @@ struct Struct_02014d80_3 {
     int fileName_4_;
     Struct_02014d80_3* pNextVariant_8_;
 };
-struct Struct_0201f368 { unsigned char unknown_0_[0x18]; const char* unknown_18_[8]; unsigned char unknown_38_; };
+struct Struct_0201f368 { unsigned char unknown_0_[0x18]; const char* textureFileNames_18_[8]; unsigned char textureFileNameCount_38_; };
 struct Struct_02014d80_4 { int unknown_0_; Struct_0201f368 unknown_4_; };
 struct Struct_02014d80_5 {
     unsigned int flag_0_;

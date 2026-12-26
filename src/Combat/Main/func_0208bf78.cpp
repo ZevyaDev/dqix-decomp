@@ -95,8 +95,8 @@ struct Struct_0208bf78_3 {
 
 struct Struct_02000c9c_25 {
     unsigned char unknown_0_[0x28];
-    SafeAllocator unknown_28_;
-    SafeAllocator* inline_0208bf78() { return &unknown_28_; }
+    SafeAllocator questMessageAllocator_28_;
+    SafeAllocator* inline_0208bf78() { return &questMessageAllocator_28_; }
 };
 
 struct Struct_0208bf78_4 {

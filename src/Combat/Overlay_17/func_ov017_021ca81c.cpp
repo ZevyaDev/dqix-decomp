@@ -24,7 +24,7 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 struct Struct_ov017_021ca81c_2 {
     char unknown_0_[2];
     unsigned char unknown_2_[8];
-    unsigned char unknown_a_0_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     char unknown_b_[0x18 - 0xb];
 };
@@ -32,7 +32,7 @@ struct Struct_ov017_021ca81c_2 {
 struct Struct_ov017_021ca81c_3 {
     unsigned char unknown_0_;
     unsigned char unknown_1_0_ : 4;
-    unsigned char unknown_1_4_ : 2;
+    unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     char unknown_2_[2];
     struct Struct_ov017_021ca81c_2 unknown_4_[1];
@@ -69,10 +69,10 @@ extern "C" ARM void func_ov017_021ca81c(struct Struct_ov017_021ca81c_3* arg0) {
     unsigned char* var1 = (unsigned char*)func_ov017_021b8478(var0);
     void* var2 = func_0202ae24();
 
-    for (int var3 = 0; var3 < arg0->unknown_1_4_; var3++) {
+    for (int var3 = 0; var3 < arg0->enemyGroupCount_1_4_; var3++) {
         struct Struct_ov017_021ca81c_2* var4 = &arg0->unknown_4_[var3];
         struct Struct_ov017_021ca81c var5;
-        for (int var6 = 0; var6 < var4->unknown_a_0_; var6++) {
+        for (int var6 = 0; var6 < var4->enemyCount_a_0_; var6++) {
             unsigned char var7 = var4->unknown_2_[var6];
             if (var7 >= 8) {
                 continue;

@@ -28,7 +28,7 @@ struct Struct_0203c108_3 {
     char unknown1_0_[0x10];
 #endif
     int priority_10_;
-    short unknown_14_;
+    short slotIndex_14_;
 };
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
 

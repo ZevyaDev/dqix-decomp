@@ -32,7 +32,7 @@ struct Struct_ov012_02187fe4_2
 struct Struct_02000c9c_50
 {
     char unknown_0_[0x5400];
-    Struct_ov012_02187fe4_2 unknown_5400_;
+    Struct_ov012_02187fe4_2 profile_5400_;
 };
 
 struct Struct_02000c9c_51
@@ -110,7 +110,7 @@ extern "C" char gSoundEffectManager_02108760[];
 
 static inline Struct_ov012_02187fe4_2* inline_ov012_02187fe4(GameState* arg0)
 {
-    return &((Struct_02000c9c_51*)arg0)->unknown_29c_.unknown_5400_;
+    return &((Struct_02000c9c_51*)arg0)->unknown_29c_.profile_5400_;
 }
 
 // USA: UpdateProfileBirthDayWindow_ov012_02187fe4

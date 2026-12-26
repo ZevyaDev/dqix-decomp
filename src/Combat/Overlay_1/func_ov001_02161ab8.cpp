@@ -5,14 +5,14 @@
 struct PartyMember_0205faf4_11;
 
 struct Struct_ov001_02161ab8 {
-    unsigned int unknown_0_;
+    unsigned int statusFlags_0_;
     unsigned short unknown_4_;
 };
 
 struct Struct_ov001_02161ab8_2 {
     unsigned char unknown_0_[0x56b];
     unsigned char unknown_56b_0_ : 4;
-    unsigned char unknown_56b_4_ : 4;
+    unsigned char presetIndex_56b_4_ : 4;
 };
 
 struct Struct_ov001_02161ab8_3 {
@@ -102,18 +102,18 @@ extern "C" ARM int func_ov001_02161ab8(char* arg0, int arg1) {
         Struct_ov001_02161ab8_2* var10 = var9->pPartyMemberData_150_;
         int var11;
         if (var10 != NULL) {
-            var11 = var10->unknown_56b_4_ != 0;
+            var11 = var10->presetIndex_56b_4_ != 0;
         } else {
             var11 = 0;
         }
         if (var11) {
-            var5 = (var10 != NULL ? var10->unknown_56b_4_ : 0) + 7;
+            var5 = (var10 != NULL ? var10->presetIndex_56b_4_ : 0) + 7;
         } else if (!(var9->unknown_0_ & 0x1000) && var9->unknown_4_ > 0 && var9->unknown_4_ < 4) {
             var5 = 14;
         }
         if (var9 != NULL) {
             Struct_ov001_02161ab8* var12 = var9->unknown_130_;
-            if (inline_ov000_0215a908_2(var12) <= 0 && (var12->unknown_0_ & 1)) {
+            if (inline_ov000_0215a908_2(var12) <= 0 && (var12->statusFlags_0_ & 1)) {
                 var4 = 1;
             } else {
                 var4 = 0;

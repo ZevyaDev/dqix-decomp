@@ -25,7 +25,7 @@ struct Struct_ov012_02187adc_2
 struct Struct_02000c9c_48
 {
     char unknown_0_[0x5400];
-    Struct_ov012_02187adc_2 unknown_5400_;
+    Struct_ov012_02187adc_2 profile_5400_;
 };
 
 struct Struct_02000c9c_49
@@ -111,7 +111,7 @@ extern "C" const Struct_ov012_0218af9e data_ov012_0218af9e;
 
 static inline Struct_ov012_02187adc_2* inline_ov012_02187adc(GameState* arg0)
 {
-    return &((Struct_02000c9c_49*)arg0)->unknown_29c_.unknown_5400_;
+    return &((Struct_02000c9c_49*)arg0)->unknown_29c_.profile_5400_;
 }
 
 // USA: func_ov012_02187adc

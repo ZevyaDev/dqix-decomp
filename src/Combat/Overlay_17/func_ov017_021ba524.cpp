@@ -29,7 +29,7 @@ static inline int inline_ov017_021ba524(FlagManager_0205faf4_3* arg0, int arg1, 
 
 struct Struct_ov017_021ba524 {
     char unknown_0_[4];
-    unsigned short unknown_4_;
+    unsigned short currHP_4_;
 };
 
 struct Struct_ov017_021d8438 {
@@ -58,7 +58,7 @@ extern "C" ARM int func_ov017_021ba524(Script::Parameter* arg0, int arg1) {
 
     GameObject* var1 = var0->GetGameObjectByIndex(0);
     struct Struct_ov017_021ba524* var2 = *(struct Struct_ov017_021ba524**)((char*)var1 + 0x130);
-    int var3 = var2->unknown_4_;
+    int var3 = var2->currHP_4_;
     if (var3 > 0) return 1;
 
     FlagManager_0205faf4_3* var4 = (FlagManager_0205faf4_3*)func_0205ec34();

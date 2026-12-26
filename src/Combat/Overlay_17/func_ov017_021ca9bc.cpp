@@ -96,7 +96,7 @@ struct Struct_ov017_021ca9bc_4 {
     char unknown_0_[8];
     unsigned short unknown_8_;
     char unknown_a_[0x158 - 0xa];
-    struct Struct_ov017_021ca9bc unknown_158_[8];
+    struct Struct_ov017_021ca9bc enemyCurrentStats_158_[8];
 };
 
 // USA: func_ov017_021ca9bc
@@ -114,7 +114,7 @@ extern "C" ARM void func_ov017_021ca9bc(struct Struct_ov017_021ca9bc_6* arg0) {
             if (var7 >= 8) {
                 continue;
             }
-            struct Struct_ov017_021ca9bc* var8 = &var1->unknown_158_[var7];
+            struct Struct_ov017_021ca9bc* var8 = &var1->enemyCurrentStats_158_[var7];
             struct Struct_ov017_021ca9bc_2* var9 = &var5.unknown_4_;
             var5.unknown_0_ = 0x5f;
             var9->fieldMonsterId_0_ = var1->unknown_8_;

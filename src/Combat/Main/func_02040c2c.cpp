@@ -41,9 +41,9 @@ struct Struct_02040c2c_2 {
     Vector3i unknown_6c_;
     Vector3i unknown_78_;
     int unknown_84_;
-    unsigned int unknown_88_;
+    unsigned int idleTime_88_;
 
-    unsigned int inline_02040c2c() { return unknown_88_; }
+    unsigned int inline_02040c2c() { return idleTime_88_; }
 };
 
 struct Struct_02040c2c {

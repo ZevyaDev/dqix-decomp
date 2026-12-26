@@ -22,9 +22,9 @@ struct Struct_ov031_02240890 {
 
 struct Struct_ov031_02240890_2 {
     char unknown_0_[0xc];
-    unsigned int unknown_c_;
+    unsigned int bufferSize_c_;
     char unknown_10_[8];
-    void* unknown_18_;
+    void* pBuffer_18_;
     char unknown_1c_[0x404];
 };
 
@@ -79,8 +79,8 @@ extern "C" ARM Struct_ov031_02218098_2* func_ov031_02240890(const char* arg0, in
         goto fail;
     }
     func_ov031_022415b4(var8->unknown_30_, sizeof(Struct_ov031_02240890_2));
-    var8->unknown_30_->unknown_18_ = arg2;
-    var8->unknown_30_->unknown_c_ = arg3;
+    var8->unknown_30_->pBuffer_18_ = arg2;
+    var8->unknown_30_->bufferSize_c_ = arg3;
 
     var1 = GetStringLength_ov031_022415a8(arg0);
     if (var1 <= 7) {

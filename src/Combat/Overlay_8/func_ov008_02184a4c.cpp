@@ -140,13 +140,13 @@ struct Struct_ov008_02184a4c_10 {
 
 struct Struct_01ff91ac_35 {
     char unknown_0_[0x49c];
-    unsigned char unknown_49c_0_ : 1;
+    unsigned char gender_49c_0_ : 1;
     unsigned char unknown_49c_1_ : 7;
 };
 struct Struct_ov008_02184a4c_11 {
     char unknown_0_[REGION_VALUE(0x144, 0x150)];
     Struct_01ff91ac_35* unknown_150_;
-    int inline_ov008_02184a4c_7() { return unknown_150_->unknown_49c_0_; }
+    int inline_ov008_02184a4c_7() { return unknown_150_->gender_49c_0_; }
 };
 
 struct Struct_01ff91ac_36 {

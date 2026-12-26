@@ -50,21 +50,21 @@ struct Struct_0200f3a4_12 {
 };
 
 struct Struct_0200f3a4 {
-    unsigned int unknown_0_0_ : 9;
-    unsigned int unknown_1_1_ : 10;
-    unsigned int unknown_2_3_ : 11;
+    unsigned int age_0_0_ : 9;
+    unsigned int locationId_1_1_ : 10;
+    unsigned int titleId_2_3_ : 11;
     unsigned int unknown_3_6_ : 1;
     unsigned int unknown_3_7_ : 1;
 };
 
 struct Struct_0200f3a4_2 {
-    unsigned int unknown_0_0_ : 7;
-    unsigned int unknown_0_7_ : 25;
+    unsigned int remainingStock_0_0_ : 7;
+    unsigned int price_0_7_ : 25;
 };
 
 struct Struct_0200f3a4_3 {
-    unsigned short unknown_0_0_ : 14;
-    unsigned short unknown_1_6_ : 1;
+    unsigned short sharedTimeHours_0_0_ : 14;
+    unsigned short isInUse_1_6_ : 1;
     unsigned short unknown_1_7_ : 1;
 };
 
@@ -192,10 +192,10 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isTitleSet_3_5_ = 0;
     ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isVocationTitle_3_6_ = 1;
     ((Struct_0200f3a4_12*)(var1 + J(0x569c)))->isAgeShown_3_7_ = 0;
-    ((Struct_0200f3a4*)(var1 + J(0x56a0)))->unknown_0_0_ = 0x1ff;
+    ((Struct_0200f3a4*)(var1 + J(0x56a0)))->age_0_0_ = 0x1ff;
     ((Struct_0200f3a4*)(var1 + J(0x56a0)))->unknown_3_6_ = 0;
-    ((Struct_0200f3a4*)(var1 + J(0x56a0)))->unknown_1_1_ = 300;
-    ((Struct_0200f3a4*)(var1 + J(0x56a0)))->unknown_2_3_ = 706;
+    ((Struct_0200f3a4*)(var1 + J(0x56a0)))->locationId_1_1_ = 300;
+    ((Struct_0200f3a4*)(var1 + J(0x56a0)))->titleId_2_3_ = 706;
     *(unsigned char*)(var1 + J(0x56a4)) = 0;
 
     ClearSkillTable_0209a338((SkillTable_0200f3a4_8*)(var1 + J(0x572c)));
@@ -206,8 +206,8 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
         *(short*)(var1 + var6 * 0x28 + J(0x5e70)) = -1;
         {
             Struct_0200f3a4_2* var7 = (Struct_0200f3a4_2*)(var1 + J(0x5e74) + var6 * 0x28);
-            var7->unknown_0_0_ = 0;
-            var7->unknown_0_7_ = 0;
+            var7->remainingStock_0_0_ = 0;
+            var7->price_0_7_ = 0;
         }
         memset(var1 + J(0x5e78) + var6 * 0x28, 0, 0xc);
         memset(var1 + J(0x5e84) + var6 * 0x28, 0, 0x12);
@@ -290,9 +290,9 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     for (int var9 = 0; var9 < 16; var9++) {
         VectorizedMemset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_0_, 0, 6);
         memset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_6_, 0, 0xb);
-        ((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_12_.unknown_0_0_ = 0;
+        ((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_12_.sharedTimeHours_0_0_ = 0;
         *(unsigned char*)(var1 + var9 * 0x2c + J(0x7211)) = 0;
-        ((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_12_.unknown_1_6_ = 0;
+        ((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_12_.isInUse_1_6_ = 0;
         VectorizedMemset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_14_, 0, 0x18);
     }
 

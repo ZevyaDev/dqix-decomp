@@ -12,13 +12,13 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 
 struct Struct_ov024_021de54c_2 {
 	unsigned int unknown_0_0_ : 10;
-	unsigned int unknown_1_2_ : 10;
+	unsigned int secondMessageId_1_2_ : 10;
 	unsigned int unknown_2_4_ : 10;
 	unsigned int unknown_3_6_ : 2;
 };
 
-struct Struct_ov024_021de54c_3 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char unknown_1c_7_ : 1; };
-struct Struct_ov024_021de54c_4 { char unknown_0_[0xc]; struct Struct_ov024_021de54c_3* unknown_c_; void* unknown_10_; int unknown_14_; };
+struct Struct_ov024_021de54c_3 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_ : 7; unsigned char isCriticalHit_1c_7_ : 1; };
+struct Struct_ov024_021de54c_4 { char unknown_0_[0xc]; struct Struct_ov024_021de54c_3* pTarget_c_; void* unknown_10_; int unknown_14_; };
 struct Struct_ov024_021de54c_5 {
 	char unknown_0_[4];
 	unsigned int unknown_4_0_ : 12;
@@ -53,11 +53,11 @@ extern "C" ARM void* func_ov024_021de54c(struct Struct_ov024_021de54c_4* arg0, i
 		ApplyCombatantBuffs((int)arg0->unknown_10_, arg2);
 		arg0->unknown_14_++;
 	} else {
-		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.unknown_1_2_, arg3->unknown_24_.unknown_2_4_);
+		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.unknown_2_4_);
 	}
 	void* var2 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
 	if (!var2) return 0;
 	AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var2, var1);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var2, var0, 0, 0, 0, arg0->unknown_c_->unknown_1c_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->unknown_10_, var2, var0, 0, 0, 0, arg0->pTarget_c_->isCriticalHit_1c_7_ != 0);
 	return var2;
 }

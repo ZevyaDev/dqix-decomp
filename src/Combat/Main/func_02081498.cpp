@@ -17,9 +17,9 @@ extern "C" void DrawTextWindowPageArrows_0204fae8(void* textWindow);
 
 struct Struct_02081498 {
     char unknown_0_[4];
-    short* unknown_4_;
+    short* pHorizontalLineYs_4_;
     char unknown_8_[0x14 - 8];
-    unsigned char unknown_14_;
+    unsigned char horizontalLineCount_14_;
 };
 extern "C" void func_02081530(void* arg0, void* arg1, struct Struct_02081498* arg2);
 
